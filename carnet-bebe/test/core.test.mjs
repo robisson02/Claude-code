@@ -95,3 +95,26 @@ test("le manifeste rouvre le carnet avec sa clé", async () => {
   const bad = await (await call(api, "GET", '/api/manifest?k="><script>', { key: null })).json();
   assert.equal(bad.start_url, "/");
 });
+
+test("le magasin est rouvert à chaque requête, car le jeton Netlify Blobs expire", async () => {
+  const base = fakeStore();
+  let valid = null;
+  // Comme sur Netlify : un magasin ouvert pour une requête cesse de fonctionner une fois son jeton expiré.
+  const open = () => {
+    const mine = {};
+    valid = mine;
+    const guard = (fn) => async (...args) => {
+      if (valid !== mine) throw new Error("Failed to decode token: Token expired");
+      return fn(...args);
+    };
+    return { get: guard(base.get), set: guard(base.set), setJSON: guard(base.setJSON), delete: guard(base.delete), list: guard(base.list) };
+  };
+  const api = createApi(open);
+  assert.equal((await call(api, "POST", "/api/claim")).status, 200);
+  valid = null; // le jeton de la requête précédente a expiré
+  assert.equal((await call(api, "PUT", "/api/event", { body: { day: DAY, id: "evenement-1", data: { t: "pipi", at: AT } } })).status, 200);
+  valid = null;
+  const res = await call(api, "GET", "/api/sync?days=" + DAY);
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).days[DAY].length, 1);
+});

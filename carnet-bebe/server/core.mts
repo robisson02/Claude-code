@@ -88,13 +88,17 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promis
   return out;
 }
 
-export function createApi(store: BlobStore) {
+// « open » rouvre le magasin à chaque requête : sur Netlify, le jeton d'accès aux Blobs est fourni
+// requête par requête et expire. Un magasin gardé d'une requête à l'autre finit par répondre
+// « Token expired » et tout le carnet tombe en erreur 500. Seuls l'empreinte et le cache sont gardés.
+export function createApi(source: BlobStore | (() => BlobStore)) {
+  const open = typeof source === "function" ? source : () => source;
   // L'empreinte du propriétaire ne change jamais une fois posée : on la garde tant que l'instance vit.
   let owner: string | null = null;
   // Événements déjà lus, validés par leur etag : une synchro sans nouveauté ne coûte qu'un « list » par jour.
   const cache = new Map<string, { etag: string; data: Record<string, unknown> | null }>();
 
-  async function auth(req: Request): Promise<number> {
+  async function auth(store: BlobStore, req: Request): Promise<number> {
     const key = req.headers.get("x-carnet-key") || "";
     if (!KEY_RE.test(key)) return 401;
     if (!owner) owner = (await store.get(OWNER, { type: "text" })) || null;
@@ -102,7 +106,7 @@ export function createApi(store: BlobStore) {
     return same(owner, sha(key)) ? 200 : 403;
   }
 
-  async function claim(req: Request) {
+  async function claim(store: BlobStore, req: Request) {
     const key = req.headers.get("x-carnet-key") || "";
     if (!KEY_RE.test(key)) return json({ error: "bad_key" }, 401);
     const kid = sha(key);
@@ -116,7 +120,7 @@ export function createApi(store: BlobStore) {
     return json({ error: "already_claimed" }, 409);
   }
 
-  async function readDay(day: string) {
+  async function readDay(store: BlobStore, day: string) {
     const prefix = "e/" + day + "/";
     const { blobs } = await store.list({ prefix });
     const items = blobs.slice(0, MAX_PER_DAY);
@@ -133,15 +137,15 @@ export function createApi(store: BlobStore) {
     return rows.filter(Boolean);
   }
 
-  async function sync(url: URL) {
+  async function sync(store: BlobStore, url: URL) {
     const days = [...new Set((url.searchParams.get("days") || "").split(","))].filter((d) => DAY_RE.test(d)).slice(0, 4);
     if (!days.length) return json({ error: "bad_days" }, 400);
     const out: Record<string, unknown> = {};
-    await Promise.all(days.map(async (day) => { out[day] = await readDay(day); }));
+    await Promise.all(days.map(async (day) => { out[day] = await readDay(store, day); }));
     return json({ days: out, t: Date.now() });
   }
 
-  async function putEvent(req: Request) {
+  async function putEvent(store: BlobStore, req: Request) {
     const body = await readBody(req);
     const data = body && cleanEvent(body.data);
     if (!body || !data || !DAY_RE.test(body.day) || !ID_RE.test(body.id)) return json({ error: "bad_event" }, 400);
@@ -153,7 +157,7 @@ export function createApi(store: BlobStore) {
     return json({ ok: true });
   }
 
-  async function deleteEvent(req: Request) {
+  async function deleteEvent(store: BlobStore, req: Request) {
     const body = await readBody(req);
     if (!body || !DAY_RE.test(body.day) || !ID_RE.test(body.id)) return json({ error: "bad_event" }, 400);
     const key = "e/" + body.day + "/" + body.id;
@@ -191,14 +195,15 @@ export function createApi(store: BlobStore) {
     const route = req.method + " " + url.pathname.replace(/\/+$/, "");
     try {
       if (route === "GET /api/manifest") return manifest(url);
-      if (route === "POST /api/claim") return await claim(req);
+      const store = open();
+      if (route === "POST /api/claim") return await claim(store, req);
       if (route !== "GET /api/sync" && route !== "PUT /api/event" && route !== "DELETE /api/event") return json({ error: "not_found" }, 404);
-      const status = await auth(req);
+      const status = await auth(store, req);
       if (status === 404) return json({ error: "unclaimed" }, 404);
       if (status !== 200) return json({ error: "forbidden" }, status);
-      if (route === "GET /api/sync") return await sync(url);
-      if (route === "PUT /api/event") return await putEvent(req);
-      return await deleteEvent(req);
+      if (route === "GET /api/sync") return await sync(store, url);
+      if (route === "PUT /api/event") return await putEvent(store, req);
+      return await deleteEvent(store, req);
     } catch (err) {
       console.error("carnet", route, err);
       return json({ error: "server" }, 500);
