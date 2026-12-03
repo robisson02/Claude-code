@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carnet de bébé</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carnet bébé">
+<meta name="theme-color" content="#F1F4F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1828" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Idée : le tableau de bord papier de la maternité. Bande jour (paille) et nuit (bleu),
+     traits d'encre pour chaque événement, et deux grands boutons ronds Gauche / Droit en tête. */
+  --bg: #F1F4F9;
+  --surface: #FFFFFF;
+  --ink: #17233A;
+  --muted: #55627A;
+  --line: #D3DAE6;
+  --day: #F6E08E;
+  --night: #BFD0EC;
+  --accent: #B92A56;
+  --on-accent: #FFFFFF;
+  --tt: #B92A56;
+  --pipi: #8F6A00;
+  --caca: #6F4E1E;
+  --temp: #1C6A96;
+  --ok: #23734A;
+  --warn: #9A5B00;
+  --danger: #B3261E;
+  --scrim: rgba(16, 24, 40, 0.5);
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", Verdana, "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F1828;
+    --surface: #19253C;
+    --ink: #EAF0FA;
+    --muted: #9AA8C0;
+    --line: #2B3A57;
+    --day: #7A6A26;
+    --night: #263A61;
+    --accent: #F27A9E;
+    --on-accent: #2A0A16;
+    --tt: #F27A9E;
+    --pipi: #E8C552;
+    --caca: #D0A468;
+    --temp: #74BCE8;
+    --ok: #6FD39B;
+    --warn: #F2B45A;
+    --danger: #FF8A80;
+    --scrim: rgba(3, 7, 15, 0.66);
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.app { max-width: 520px; margin: 0 auto; padding: 16px 16px 56px; display: flex; flex-direction: column; gap: 22px; }
+.main { display: flex; flex-direction: column; gap: 22px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.top-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.top h1 { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; margin: 0; line-height: 1.15; }
+.status { margin: 0; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.status[data-s="ok"] { color: var(--ok); }
+.status[data-s="warn"] { color: var(--warn); }
+.status[data-s="off"] { color: var(--danger); }
+.share-btn { flex: none; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--surface); font-weight: 700; }
+
+.notice { background: var(--surface); border-left: 4px solid var(--warn); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+.notice p { margin: 0; }
+
+/* Accueil : créer le carnet, ou lien non reconnu */
+.gate { background: var(--surface); border-radius: 18px; padding: 22px 18px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.gate h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: -0.015em; line-height: 1.1; }
+.gate p { margin: 0; max-width: 36em; }
+.gate .btn-primary { flex: none; align-self: stretch; }
+.gate .hint { text-align: left; }
+
+/* Tétée : la phrase et les deux seins */
+.feed { display: flex; flex-direction: column; gap: 14px; }
+.feed-line { font-family: var(--font-display); font-weight: 600; font-size: 26px; line-height: 1.12; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.side {
+  aspect-ratio: 1 / 0.86;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  background: var(--surface);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  padding: 10px;
+  transition: transform 0.08s ease-out;
+}
+.side:active { transform: scale(0.97); }
+.side:disabled { opacity: 0.45; transform: none; }
+.side-name { font-family: var(--font-display); font-weight: 700; font-size: 25px; letter-spacing: -0.01em; line-height: 1; }
+.side-sub { font-size: 13px; line-height: 1.2; color: var(--muted); white-space: pre-line; text-align: center; min-height: 2.4em; }
+.side.is-last { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.side.is-last .side-sub { color: inherit; }
+.hint { margin: 0; font-size: 13px; color: var(--muted); text-align: center; min-height: 1.4em; }
+
+/* Pipi, caca, température */
+.quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.q { text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 10px 12px; display: flex; flex-direction: column; gap: 6px; min-height: 84px; }
+.q:disabled { opacity: 0.45; }
+.q-top { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+.q-plus { margin-left: auto; font-size: 22px; line-height: 0.8; color: var(--muted); font-weight: 400; }
+.q-last { font-size: 13px; line-height: 1.25; color: var(--muted); }
+
+.glyph { width: 18px; height: 18px; flex: none; }
+.g-tt { color: var(--tt); }
+.g-pipi { color: var(--pipi); }
+.g-caca { color: var(--caca); }
+.g-temp { color: var(--temp); }
+.g-edit { color: var(--muted); width: 16px; height: 16px; }
+
+/* Le jour */
+.day { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--line); padding-top: 18px; }
+.daynav { display: flex; align-items: center; gap: 8px; }
+.daynav button { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); font-size: 24px; line-height: 1; padding: 0 0 3px; }
+.daynav button:disabled { opacity: 0.35; }
+.daynav h2 { flex: 1; min-width: 0; margin: 0; text-align: center; font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 1.2; text-wrap: balance; }
+.linklike { align-self: center; background: none; border: 0; padding: 8px; color: var(--accent); text-decoration: underline; font-size: 15px; margin-top: -8px; }
+.tally { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 15px; }
+.tally li { display: inline-flex; align-items: center; gap: 6px; }
+
+.strip { display: flex; flex-direction: column; gap: 4px; }
+.lane, .axis { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 8px; }
+.lane-name { font-size: 12.5px; color: var(--muted); }
+.track { position: relative; height: 22px; border-radius: 5px; overflow: hidden; background: linear-gradient(to right, var(--night) 0 29.1667%, var(--day) 29.1667% 75%, var(--night) 75% 100%); }
+.mark { position: absolute; top: 3px; bottom: 3px; width: 3px; min-width: 3px; margin-left: -1.5px; background: var(--ink); border-radius: 2px; }
+.mark.dur { margin-left: 0; }
+.strip.has-now .track::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--now, 0%); width: 2px; margin-left: -1px; background: var(--accent); }
+.ticks { position: relative; height: 18px; font-size: 12px; color: var(--muted); }
+.ticks span { position: absolute; top: 1px; transform: translateX(-50%); white-space: nowrap; }
+.ticks span:first-child { transform: none; }
+.ticks span:last-child { transform: translateX(-100%); }
+
+.log { list-style: none; margin: 0; padding: 0; }
+.log li + li { border-top: 1px solid var(--line); }
+.row { width: 100%; display: grid; grid-template-columns: 52px 18px minmax(0, 1fr) 16px; align-items: center; gap: 10px; padding: 12px 2px; min-height: 52px; background: none; border: 0; text-align: left; border-radius: 8px; }
+.row-time { font-weight: 700; }
+.row-name { font-weight: 700; }
+.row-detail { color: var(--muted); }
+.empty { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* Feuille de saisie */
+.scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 10; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; margin: 0 auto; max-width: 520px; max-height: 92%; overflow-y: auto; background: var(--surface); border-radius: 22px 22px 0 0; padding: 14px 16px 20px; animation: rise 0.18s ease-out; }
+.sheet:focus { outline: none; }
+@keyframes rise { from { transform: translateY(28px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sheet-head h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
+.sheet-close { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--bg); font-size: 22px; line-height: 1; padding: 0 0 2px; }
+.sheet-body { display: flex; flex-direction: column; gap: 16px; margin-top: 12px; }
+
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pick-wrap { position: relative; }
+.pick { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 104px; padding: 10px; border: 2.5px solid var(--line); border-radius: 18px; background: var(--bg); cursor: pointer; }
+.pick-box { position: relative; width: 28px; height: 28px; border: 2.5px solid var(--ink); border-radius: 8px; background: var(--surface); }
+.pick-name { font-family: var(--font-display); font-weight: 700; font-size: 21px; line-height: 1; }
+input:checked + .pick { border-color: var(--accent); }
+input:checked + .pick .pick-box { background: var(--accent); border-color: var(--accent); }
+input:checked + .pick .pick-box::after { content: ""; position: absolute; left: 7px; top: 2px; width: 8px; height: 14px; border: solid var(--on-accent); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+input:focus-visible + .pick { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pick-note { margin: -6px 0 0; font-size: 14px; color: var(--muted); min-height: 1.4em; }
+
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label, .group-label { font-size: 13px; color: var(--muted); margin: 0; }
+.field input, .text-input { width: 100%; min-width: 0; height: 48px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 17px; }
+.group { display: flex; flex-direction: column; gap: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 48px; padding: 6px 14px; display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--line); border-radius: 999px; background: var(--bg); }
+.chip b { font-family: var(--font-display); font-size: 18px; }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.sw { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--surface); box-shadow: 0 0 0 1px var(--muted); flex: none; }
+
+.stepper { display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; align-items: center; gap: 10px; }
+.stepper button { width: 64px; height: 64px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--bg); font-size: 32px; line-height: 1; padding: 0 0 4px; }
+.stepper-value { display: flex; align-items: baseline; justify-content: center; gap: 6px; font-family: var(--font-display); font-weight: 700; }
+.stepper-value input { width: 3.2em; height: 72px; border: 0; border-bottom: 2.5px solid var(--line); background: transparent; text-align: center; font-size: 44px; font-weight: 700; letter-spacing: -0.02em; padding: 0; border-radius: 0; }
+.stepper-value span { font-size: 22px; color: var(--muted); }
+
+/* Partager et installer */
+.share { gap: 22px; }
+.share .group { gap: 8px; }
+.group-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 17px; }
+.small { margin: 0; font-size: 14px; color: var(--muted); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn-line { min-height: 48px; padding: 0 16px; border-radius: 12px; border: 2px solid var(--ink); background: transparent; font-weight: 700; }
+.steps { margin: 0; padding-left: 1.3em; font-size: 15px; display: flex; flex-direction: column; gap: 4px; }
+
+.sheet-msg { margin: 14px 0 0; font-size: 14px; color: var(--danger); }
+.sheet-msg.info { color: var(--muted); }
+.sheet-msg:empty { display: none; }
+.sheet-actions { display: flex; gap: 10px; margin-top: 16px; }
+.btn-primary { flex: 1; min-height: 54px; padding: 0 14px; border: 0; border-radius: 14px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 17px; }
+.btn-primary:disabled { opacity: 0.6; }
+.btn-danger { min-height: 54px; padding: 0 14px; border: 2px solid var(--danger); border-radius: 14px; background: transparent; color: var(--danger); font-weight: 700; }
+
+.toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 30; max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--surface); font-size: 15px; text-align: center; }
+.toast.err { background: var(--danger); color: var(--surface); border-radius: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet { animation: none; }
+  .side { transition: none; }
+  .side:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="top-main">
+      <h1>Carnet de bébé</h1>
+      <p class="status" id="status" data-s="wait" role="status">Connexion…</p>
+    </div>
+    <button type="button" class="share-btn" id="share-open" hidden>Partager</button>
+  </header>
+
+  <div class="notice" id="notice" hidden></div>
+
+  <section class="gate" id="gate" aria-labelledby="gate-title" hidden>
+    <h2 id="gate-title">Bienvenue</h2>
+    <p id="gate-text"></p>
+    <button type="button" class="btn-primary" id="gate-create">Créer le carnet</button>
+    <p class="hint" id="gate-hint"></p>
+  </section>
+
+  <div class="main" id="main">
+    <section class="feed" aria-label="Tétées">
+      <p class="feed-line" id="feed-line">Connexion au carnet…</p>
+      <div class="sides">
+        <button type="button" class="side" id="side-G" disabled>
+          <span class="side-name">Gauche</span>
+          <span class="side-sub" id="side-G-sub"></span>
+        </button>
+        <button type="button" class="side" id="side-D" disabled>
+          <span class="side-name">Droit</span>
+          <span class="side-sub" id="side-D-sub"></span>
+        </button>
+      </div>
+      <p class="hint" id="feed-hint"></p>
+    </section>
+
+    <section class="quick" aria-label="Couches et température">
+      <button type="button" class="q" id="q-pipi" disabled>
+        <span class="q-top"><svg class="glyph g-pipi" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2c3.2 3.9 5.6 6.8 5.6 9.8a5.6 5.6 0 0 1-11.2 0c0-3 2.4-5.9 5.6-9.8z" fill="currentColor"/></svg>Pipi<span class="q-plus" aria-hidden="true">+</span></span>
+        <span class="q-last" id="q-pipi-last">…</span>
+      </button>
+      <button type="button" class="q" id="q-caca" disabled>
+        <span class="q-top"><svg class="glyph g-caca" viewBox="0 0 20 20" aria-hidden="true"><path d="M10.4 2.6c1.5 1.3 2.1 2.6 1.8 3.9 1.6.5 2.5 1.7 2.3 3.2 1.6.5 2.5 1.7 2.5 3.1 0 2.3-2.2 3.7-7 3.7s-7-1.4-7-3.7c0-1.4.9-2.6 2.5-3.1-.2-1.5.7-2.7 2.3-3.2.5-1.6 1.4-2.9 2.6-3.9z" fill="currentColor"/></svg>Caca<span class="q-plus" aria-hidden="true">+</span></span>
+        <span class="q-last" id="q-caca-last">…</span>
+      </button>
+      <button type="button" class="q" id="q-temp" disabled aria-label="Température">
+        <span class="q-top"><svg class="glyph g-temp" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4a2 2 0 0 1 4 0v6.9a4 4 0 1 1-4 0z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="14.2" r="1.9" fill="currentColor"/><path d="M10 7v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Temp.<span class="q-plus" aria-hidden="true">+</span></span>
+        <span class="q-last" id="q-temp-last">…</span>
+      </button>
+    </section>
+
+    <section class="day" aria-labelledby="day-title">
+      <div class="daynav">
+        <button type="button" id="day-prev" aria-label="Jour précédent">‹</button>
+        <h2 id="day-title">Aujourd'hui</h2>
+        <button type="button" id="day-next" aria-label="Jour suivant" disabled>›</button>
+      </div>
+      <button type="button" class="linklike" id="day-today" hidden>Revenir à aujourd'hui</button>
+      <ul class="tally" id="tally"></ul>
+      <div class="strip" id="strip" role="img" aria-label="Frise de la journée">
+        <div class="lane"><span class="lane-name">Tétée</span><div class="track" id="track-tt"></div></div>
+        <div class="lane"><span class="lane-name">Pipi</span><div class="track" id="track-pipi"></div></div>
+        <div class="lane"><span class="lane-name">Caca</span><div class="track" id="track-caca"></div></div>
+        <div class="lane"><span class="lane-name">Temp.</span><div class="track" id="track-temp"></div></div>
+        <div class="axis" aria-hidden="true"><span></span><div class="ticks"><span style="left:0%">0h</span><span style="left:29.1667%">7h</span><span style="left:50%">12h</span><span style="left:75%">18h</span><span style="left:100%">24h</span></div></div>
+      </div>
+      <ol class="log" id="log"></ol>
+      <p class="empty" id="empty" hidden></p>
+    </section>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1" hidden>
+  <form id="sheet-form" novalidate>
+    <div class="sheet-head">
+      <h2 id="sheet-title">Tétée</h2>
+      <button type="button" class="sheet-close" id="sheet-close" aria-label="Fermer">×</button>
+    </div>
+    <div class="sheet-body" id="sheet-body"></div>
+    <p class="sheet-msg" id="sheet-msg" role="alert"></p>
+    <div class="sheet-actions" id="sheet-actions">
+      <button type="button" class="btn-danger" id="sheet-delete" hidden>Supprimer</button>
+      <button type="submit" class="btn-primary" id="sheet-save">Enregistrer</button>
+    </div>
+  </form>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+'use strict';
+
+const MIN = 60000, HOUR = 3600000, DAY = 86400000;
+const POLL_MS = 15000;
+const NNBSP = ' ';
+const KEY_RE = /^[A-Za-z0-9_-]{22,64}$/;
+const $ = (id) => document.getElementById(id);
+const pad = (n) => String(n).padStart(2, '0');
+const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const NAME = { tt: 'Tétée', pipi: 'Pipi', caca: 'Caca', temp: 'Température' };
+const SIDE = { G: 'gauche', D: 'droit' };
+const QTY = { 1: ['+', 'un peu'], 2: ['++', 'moyen'], 3: ['+++', 'beaucoup'] };
+const COLORS = { noir: ['Noir', '#1E1B18'], vert: ['Vert foncé', '#3E4A22'], marron: ['Marron-vert', '#6E5A26'], jaune: ['Jaune', '#D8A51E'] };
+
+/* ---------- petits outils ---------- */
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) {
+    for (const k in attrs) {
+      const v = attrs[k];
+      if (v === false || v == null) continue;
+      if (k === 'class') el.className = v;
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+  }
+  for (const kid of kids) {
+    if (kid == null || kid === false) continue;
+    el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+
+const NS = 'http://www.w3.org/2000/svg';
+const RING = '<circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/>';
+const GLYPHS = {
+  'tt-': RING,
+  'tt-G': RING + '<path d="M10 2.5a7.5 7.5 0 0 0 0 15z" fill="currentColor"/>',
+  'tt-D': RING + '<path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/>',
+  'tt-GD': '<circle cx="10" cy="10" r="8.5" fill="currentColor"/>',
+  pipi: '<path d="M10 2.2c3.2 3.9 5.6 6.8 5.6 9.8a5.6 5.6 0 0 1-11.2 0c0-3 2.4-5.9 5.6-9.8z" fill="currentColor"/>',
+  caca: '<path d="M10.4 2.6c1.5 1.3 2.1 2.6 1.8 3.9 1.6.5 2.5 1.7 2.3 3.2 1.6.5 2.5 1.7 2.5 3.1 0 2.3-2.2 3.7-7 3.7s-7-1.4-7-3.7c0-1.4.9-2.6 2.5-3.1-.2-1.5.7-2.7 2.3-3.2.5-1.6 1.4-2.9 2.6-3.9z" fill="currentColor"/>',
+  temp: '<path d="M8 4a2 2 0 0 1 4 0v6.9a4 4 0 1 1-4 0z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="14.2" r="1.9" fill="currentColor"/><path d="M10 7v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  edit: '<path d="M3.5 16.5l1-4L13 4l3 3-8.5 8.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
+};
+function glyph(name, cls) {
+  const s = document.createElementNS(NS, 'svg');
+  s.setAttribute('viewBox', '0 0 20 20');
+  s.setAttribute('aria-hidden', 'true');
+  s.setAttribute('focusable', 'false');
+  s.setAttribute('class', 'glyph' + (cls ? ' ' + cls : ''));
+  s.innerHTML = GLYPHS[name] || '';
+  return s;
+}
+function glyphFor(e) {
+  if (e.t !== 'tt') return glyph(e.t, 'g-' + e.t);
+  return glyph('tt-' + (e.sides.includes('G') ? 'G' : '') + (e.sides.includes('D') ? 'D' : ''), 'g-tt');
+}
+
+function dayKey(ts) { const d = new Date(ts); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function dayNoon(key) { const p = key.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2], 12).getTime(); }
+function shiftDay(key, n) { const p = key.split('-').map(Number); return dayKey(new Date(p[0], p[1] - 1, p[2] + n, 12).getTime()); }
+function hm(ts) { const d = new Date(ts); return d.getHours() + 'h' + pad(d.getMinutes()); }
+function hhmm(ts) { const d = new Date(ts); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function combine(dateStr, timeStr) {
+  const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || ''), t = /^(\d{2}):(\d{2})/.exec(timeStr || '');
+  if (!d || !t) return NaN;
+  return new Date(+d[1], +d[2] - 1, +d[3], +t[1], +t[2]).getTime();
+}
+function parseNum(str) {
+  const s = String(str == null ? '' : str).trim().replace(',', '.');
+  if (!s) return null;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+function randomToken(bytes) {
+  const b = new Uint8Array(bytes);
+  crypto.getRandomValues(b);
+  let s = '';
+  for (const x of b) s += String.fromCharCode(x);
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+const fmtNum = (v) => String(Math.round(v * 10) / 10).replace('.', ',');
+const fmtTemp = (v) => v.toFixed(1).replace('.', ',') + NNBSP + '°C';
+
+const DF = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+const DFS = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' });
+
+function whenBare(ts, now) {
+  const k = dayKey(ts), t = dayKey(now);
+  if (k === t) return hm(ts);
+  if (k === shiftDay(t, -1)) return 'hier ' + hm(ts);
+  return DFS.format(new Date(ts)) + ' ' + hm(ts);
+}
+function whenShort(ts, now) {
+  const k = dayKey(ts), t = dayKey(now);
+  if (k === t) return 'à ' + hm(ts);
+  if (k === shiftDay(t, -1)) return 'hier à ' + hm(ts);
+  return 'le ' + DFS.format(new Date(ts)) + ' à ' + hm(ts);
+}
+/* Espaces insécables : « il y a 1 h 20 » ne se coupe jamais en deux lignes. */
+function ago(ts, now) {
+  const diff = now - ts;
+  if (diff < MIN) return "à l'instant";
+  if (diff < HOUR) return 'il y a ' + Math.floor(diff / MIN) + ' min';
+  if (diff < DAY) {
+    const hh = Math.floor(diff / HOUR), mm = Math.floor((diff % HOUR) / MIN);
+    return 'il y a ' + hh + ' h' + (mm ? ' ' + pad(mm) : '');
+  }
+  return whenShort(ts, now);
+}
+
+function detail(e) {
+  const p = [];
+  if (e.t === 'tt') {
+    if (e.sides.length) p.push(e.sides.map((s) => SIDE[s]).join(' puis '));
+    if (e.dur) p.push(e.dur + ' min');
+    if (e.ml) p.push((e.sides.length ? '+ ' : '') + fmtNum(e.ml) + NNBSP + 'mL de complément');
+  } else if (e.t === 'temp') {
+    p.push(fmtTemp(e.v));
+  } else {
+    if (e.q) p.push(QTY[e.q][0] + ' ' + QTY[e.q][1]);
+    if (e.c) p.push(COLORS[e.c][0].toLowerCase());
+  }
+  return p.join(', ');
+}
+
+/* Ce qui vient du serveur est revérifié : on ne garde que ce qui a la bonne forme. */
+function clean(id, day, d) {
+  if (!d || typeof d !== 'object' || typeof id !== 'string' || !NAME[d.t] || !isNum(d.at)) return null;
+  const e = { id: id, day: day, t: d.t, at: d.at };
+  if (e.t === 'tt') {
+    e.sides = [];
+    if (Array.isArray(d.sides)) for (const s of d.sides) if ((s === 'G' || s === 'D') && !e.sides.includes(s)) e.sides.push(s);
+    if (isNum(d.dur) && d.dur >= 1 && d.dur <= 240) e.dur = Math.round(d.dur);
+    if (isNum(d.ml) && d.ml > 0 && d.ml <= 500) e.ml = d.ml;
+  } else if (e.t === 'temp') {
+    if (!isNum(d.v) || d.v < 25 || d.v > 45) return null;
+    e.v = d.v;
+  } else {
+    if (d.q === 1 || d.q === 2 || d.q === 3) e.q = d.q;
+    if (e.t === 'caca' && typeof d.c === 'string' && Object.prototype.hasOwnProperty.call(COLORS, d.c)) e.c = d.c;
+  }
+  return e;
+}
+
+/* ---------- état et synchronisation ---------- */
+
+const state = {
+  key: null,
+  status: 'starting',     // starting | welcome | ready | badkey
+  taken: false,           // un carnet existe déjà avec une autre clé
+  gateMsg: '',
+  fails: 0,               // synchros ratées d'affilée
+  today: dayKey(Date.now()),
+  selected: null,         // null = on suit aujourd'hui
+  byDay: new Map(),       // jour -> événements, dernier état reçu du serveur
+  loaded: new Set(),      // jours reçus au moins une fois
+  pending: new Map()      // id -> { day, event, doneAt } : écritures confirmées, pas encore revues dans une synchro
+};
+const viewDay = () => state.selected || state.today;
+const canAdd = () => state.status === 'ready';
+const wantDays = () => new Set([state.today, shiftDay(state.today, -1), viewDay()]);
+const shareUrl = () => location.origin + '/?k=' + state.key;
+
+function eventsOf(day) {
+  const base = state.byDay.get(day) || [];
+  if (!state.pending.size) return base;
+  const out = base.filter((e) => !state.pending.has(e.id));
+  for (const p of state.pending.values()) if (p.event && p.day === day) out.push(p.event);
+  return out;
+}
+
+async function api(method, path, body) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 12000);
+  try {
+    const headers = { 'x-carnet-key': state.key || '' };
+    if (body) headers['content-type'] = 'application/json';
+    const res = await fetch(path, { method: method, headers: headers, body: body ? JSON.stringify(body) : undefined, cache: 'no-store', signal: ctrl.signal });
+    let data = null;
+    try { data = await res.json(); } catch (err) { /* réponse sans JSON */ }
+    if (!res.ok) {
+      const err = new Error('http ' + res.status);
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+/* Les écritures portent leur identifiant : les renvoyer une fois après une coupure ne crée pas de doublon. */
+async function retry(fn) {
+  try { return await fn(); }
+  catch (err) {
+    if (err && err.status && err.status < 500) throw err;
+    await sleep(500 + Math.random() * 700);
+    return await fn();
+  }
+}
+
+let flying = false, again = false;
+async function refresh() {
+  if (state.status !== 'ready') return;
+  if (flying) { again = true; return; }
+  flying = true;
+  const startedAt = Date.now();
+  const days = Array.from(wantDays());
+  try {
+    const out = await api('GET', '/api/sync?days=' + days.join(','));
+    for (const day of days) {
+      const raw = (out && out.days && out.days[day]) || [];
+      const list = [];
+      for (const d of raw) { const e = clean(d && d.id, day, d); if (e) list.push(e); }
+      state.byDay.set(day, list);
+      state.loaded.add(day);
+    }
+    for (const [id, p] of state.pending) if (startedAt > p.doneAt) state.pending.delete(id);
+    state.fails = 0;
+  } catch (err) {
+    if (err.status === 401 || err.status === 403) state.status = 'badkey';
+    else if (err.status === 404) state.status = 'welcome';
+    else state.fails += 1;
+  }
+  flying = false;
+  render();
+  if (again) { again = false; refresh(); }
+}
+
+async function writeEvent(original, data, day) {
+  const id = original ? original.id : randomToken(12);
+  await retry(() => api('PUT', '/api/event', { day: day, id: id, data: data }));
+  if (original && original.day !== day) await retry(() => api('DELETE', '/api/event', { day: original.day, id: id }));
+  state.pending.set(id, { day: day, event: clean(id, day, data), doneAt: Date.now() });
+  render();
+  refresh();
+}
+async function removeEvent(original) {
+  await retry(() => api('DELETE', '/api/event', { day: original.day, id: original.id }));
+  state.pending.set(original.id, { day: null, event: null, doneAt: Date.now() });
+  render();
+  refresh();
+}
+function explain(err) {
+  const st = err && err.status;
+  if (st === 401 || st === 403) { state.status = 'badkey'; render(); return 'Ce lien ne donne plus accès au carnet.'; }
+  if (st === 404) return 'Le carnet n’existe plus sur le serveur.';
+  if (st === 400) return 'Enregistrement refusé. Vérifiez les valeurs puis réessayez.';
+  return 'Connexion impossible. Vérifiez le réseau puis réessayez.';
+}
+
+/* La clé du carnet voyage dans le lien : l'icône d'écran d'accueil et le lien partagé la contiennent. */
+function persistKey() {
+  try { localStorage.setItem('carnet.key', state.key); } catch (err) { /* stockage indisponible : le lien suffit */ }
+  try {
+    const url = new URL(location.href);
+    if (url.searchParams.get('k') !== state.key) {
+      url.searchParams.set('k', state.key);
+      history.replaceState(null, '', url.pathname + url.search);
+    }
+  } catch (err) { /* adresse inchangée */ }
+  let link = document.querySelector('link[rel="manifest"]');
+  if (!link) { link = document.createElement('link'); link.rel = 'manifest'; document.head.append(link); }
+  link.href = '/api/manifest?k=' + encodeURIComponent(state.key);
+}
+async function createCarnet() {
+  const btn = $('gate-create');
+  btn.disabled = true;
+  btn.textContent = 'Création…';
+  if (!state.key) state.key = randomToken(18);
+  try {
+    await retry(() => api('POST', '/api/claim'));
+    persistKey();
+    state.status = 'ready';
+    state.gateMsg = '';
+    render();
+    refresh();
+    toast('Carnet créé. Touchez Partager pour l’envoyer à l’autre parent.', false, 6000);
+  } catch (err) {
+    if (err && err.status === 409) { state.key = null; state.taken = true; }
+    else state.gateMsg = 'Création impossible. Vérifiez le réseau puis réessayez.';
+    render();
+  }
+  btn.disabled = false;
+  btn.textContent = 'Créer le carnet';
+}
+
+/* ---------- affichage ---------- */
+
+function recent() { return eventsOf(state.today).concat(eventsOf(shiftDay(state.today, -1))); }
+function recentLoaded() { return state.loaded.has(state.today) && state.loaded.has(shiftDay(state.today, -1)); }
+function latest(list, now, pred) {
+  let best = null;
+  for (const e of list) {
+    if (e.at > now + 5 * MIN || !pred(e)) continue;
+    if (!best || e.at > best.at) best = e;
+  }
+  return best;
+}
+
+function renderGate() {
+  const gated = state.status === 'welcome' || state.status === 'badkey';
+  $('gate').hidden = !gated;
+  $('main').hidden = gated;
+  $('share-open').hidden = state.status !== 'ready';
+  if (!gated) return;
+  const create = $('gate-create');
+  if (state.status === 'badkey') {
+    $('gate-title').textContent = 'Lien non reconnu';
+    $('gate-text').textContent = 'Ce lien ne donne pas accès au carnet. Ouvrez le lien de partage complet envoyé par l’autre parent.';
+    $('gate-hint').textContent = '';
+    create.hidden = true;
+  } else if (state.taken) {
+    $('gate-title').textContent = 'Carnet déjà créé';
+    $('gate-text').textContent = 'Un carnet existe déjà ici. Pour y accéder, ouvrez le lien de partage envoyé par l’autre parent.';
+    $('gate-hint').textContent = '';
+    create.hidden = true;
+  } else {
+    $('gate-title').textContent = 'Bienvenue';
+    $('gate-text').textContent = state.gateMsg || 'Ce carnet note les tétées, les couches et la température de bébé. Il se synchronise entre vos téléphones grâce à un lien secret.';
+    $('gate-hint').textContent = 'Vous avez reçu un lien ? Ouvrez-le plutôt : il contient la clé du carnet.';
+    create.hidden = false;
+  }
+}
+
+function renderStatus() {
+  const el = $('status'), notice = $('notice');
+  let s = 'wait', text = 'Connexion…', msg = '';
+  el.hidden = state.status === 'welcome' || state.status === 'badkey';
+  if (state.status === 'ready') {
+    if (state.fails >= 2) {
+      s = 'warn'; text = 'Hors ligne ?';
+      msg = 'Le carnet ne répond pas pour l’instant. Ce qui est affiché peut ne pas être à jour.';
+    } else if (Array.from(wantDays()).every((d) => state.loaded.has(d))) {
+      s = 'ok'; text = 'Synchronisé';
+    } else {
+      text = 'Chargement…';
+    }
+  }
+  el.dataset.s = s;
+  el.textContent = text;
+  notice.replaceChildren();
+  if (msg) notice.append(h('p', null, msg));
+  notice.hidden = !msg;
+}
+
+function renderLive() {
+  const now = Date.now(), list = recent(), loaded = recentLoaded(), ready = state.status === 'ready';
+  const lastTT = latest(list, now, (e) => e.t === 'tt');
+  const lastSided = latest(list, now, (e) => e.t === 'tt' && e.sides.length > 0);
+  const line = $('feed-line');
+  if (!ready || !loaded) line.textContent = state.fails >= 2 ? 'Carnet injoignable.' : 'Connexion au carnet…';
+  else if (!lastTT) line.textContent = 'Aucune tétée notée depuis hier.';
+  else {
+    const d = now - lastTT.at;
+    if (d < MIN) line.textContent = "Dernière tétée à l'instant.";
+    else if (d < DAY) line.textContent = 'Dernière tétée ' + ago(lastTT.at, now) + ', à ' + hm(lastTT.at) + '.';
+    else line.textContent = 'Dernière tétée ' + whenShort(lastTT.at, now) + '.';
+  }
+
+  const lastSide = lastSided ? lastSided.sides[lastSided.sides.length - 1] : null;
+  for (const code of ['G', 'D']) {
+    const b = $('side-' + code), isLast = code === lastSide;
+    b.classList.toggle('is-last', isLast);
+    b.disabled = !canAdd();
+    let sub = '';
+    if (isLast) sub = 'dernier sein\n' + whenBare(lastSided.at, now);
+    else if (lastSided && lastSided.sides.includes(code)) sub = 'donné juste avant';
+    $('side-' + code + '-sub').textContent = sub;
+  }
+  $('feed-hint').textContent = canAdd() ? 'Touchez un sein pour noter une tétée.' : '';
+
+  for (const t of ['pipi', 'caca', 'temp']) {
+    const e = latest(list, now, (x) => x.t === t);
+    let text = '…';
+    if (ready && loaded) text = !e ? 'rien depuis hier' : t === 'temp' ? fmtTemp(e.v) + ', ' + ago(e.at, now) : ago(e.at, now);
+    $('q-' + t + '-last').textContent = text;
+    $('q-' + t).disabled = !canAdd();
+  }
+
+  const strip = $('strip'), isToday = viewDay() === state.today;
+  strip.classList.toggle('has-now', isToday);
+  if (isToday) {
+    const d = new Date(now);
+    strip.style.setProperty('--now', ((d.getHours() * 60 + d.getMinutes()) / 1440 * 100).toFixed(3) + '%');
+  }
+}
+
+function dayLabel(day) {
+  const s = DF.format(new Date(dayNoon(day)));
+  if (day === state.today) return "Aujourd'hui, " + s;
+  if (day === shiftDay(state.today, -1)) return 'Hier, ' + s;
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+function renderDay() {
+  const day = viewDay(), isToday = day === state.today;
+  const list = eventsOf(day).slice().sort((a, b) => b.at - a.at);
+
+  $('day-title').textContent = dayLabel(day);
+  $('day-next').disabled = isToday;
+  $('day-today').hidden = isToday;
+
+  const count = (t) => list.reduce((n, e) => n + (e.t === t ? 1 : 0), 0);
+  const nTT = count('tt'), nPipi = count('pipi'), nCaca = count('caca');
+  const parts = [
+    [glyph('tt-GD', 'g-tt'), nTT + (nTT > 1 ? ' tétées' : ' tétée')],
+    [glyph('pipi', 'g-pipi'), nPipi + (nPipi > 1 ? ' pipis' : ' pipi')],
+    [glyph('caca', 'g-caca'), nCaca + (nCaca > 1 ? ' cacas' : ' caca')]
+  ];
+  const lastTemp = list.find((e) => e.t === 'temp');
+  if (lastTemp) parts.push([glyph('temp', 'g-temp'), fmtTemp(lastTemp.v) + ' à ' + hm(lastTemp.at)]);
+  const tally = $('tally');
+  tally.replaceChildren();
+  for (const p of parts) tally.append(h('li', null, p[0], p[1]));
+  $('strip').setAttribute('aria-label', 'Frise de la journée, de 0h à 24h : ' + parts.map((p) => p[1]).join(', ') + '.');
+
+  for (const t of ['tt', 'pipi', 'caca', 'temp']) {
+    const track = $('track-' + t);
+    track.replaceChildren();
+    for (const e of list) {
+      if (e.t !== t) continue;
+      const d = new Date(e.at), m = d.getHours() * 60 + d.getMinutes();
+      const mark = h('span', { class: 'mark' });
+      mark.style.left = (m / 1440 * 100).toFixed(3) + '%';
+      if (t === 'tt' && e.dur) {
+        mark.classList.add('dur');
+        mark.style.width = (Math.min(e.dur, 1440 - m) / 1440 * 100).toFixed(3) + '%';
+      }
+      track.append(mark);
+    }
+  }
+
+  const log = $('log');
+  log.replaceChildren();
+  for (const e of list) {
+    const det = detail(e);
+    const main = h('span', { class: 'row-main' },
+      h('span', { class: 'row-name' }, NAME[e.t]),
+      det ? ' ' : null,
+      det ? h('span', { class: 'row-detail' }, det) : null);
+    const row = h('button', { type: 'button', class: 'row', 'aria-label': 'Modifier : ' + NAME[e.t] + ' à ' + hm(e.at) + (det ? ', ' + det : '') },
+      h('span', { class: 'row-time' }, hm(e.at)), glyphFor(e), main, glyph('edit', 'g-edit'));
+    row.addEventListener('click', () => openSheet(e.t, { event: e }));
+    log.append(h('li', null, row));
+  }
+
+  const empty = $('empty');
+  let text = '';
+  if (state.status === 'ready') {
+    if (!state.loaded.has(day)) text = 'Chargement du jour…';
+    else if (!list.length) text = isToday ? "Rien de noté aujourd'hui. Touchez Gauche ou Droit pour noter la première tétée." : 'Rien de noté ce jour-là.';
+  }
+  empty.textContent = text;
+  empty.hidden = !text;
+}
+
+function render() { renderGate(); renderStatus(); renderLive(); renderDay(); }
+
+/* ---------- feuilles : saisie, partage ---------- */
+
+let S = null, opener = null, toastTimer = 0, armTimer = 0;
+
+function toast(text, isErr, ms) {
+  const t = $('toast');
+  t.textContent = text;
+  t.classList.toggle('err', !!isErr);
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, ms || (isErr ? 7000 : 2500));
+}
+function setMsg(text, info) {
+  const m = $('sheet-msg');
+  m.textContent = text || '';
+  m.classList.toggle('info', !!info);
+}
+function saveLabel() {
+  if (!S || S.type === 'share') return;
+  const b = $('sheet-save');
+  if (S.busy) { b.textContent = 'Enregistrement…'; return; }
+  if (S.original) { b.textContent = 'Enregistrer les modifications'; return; }
+  if (S.type === 'temp') {
+    const n = parseNum($('f-temp').value);
+    b.textContent = n != null && n >= 30 && n <= 43 ? 'Enregistrer ' + fmtTemp(n) : 'Enregistrer la température';
+    return;
+  }
+  b.textContent = { tt: 'Enregistrer la tétée', pipi: 'Enregistrer le pipi', caca: 'Enregistrer le caca' }[S.type];
+}
+function setBusy(on) {
+  if (!S) return;
+  S.busy = on;
+  $('sheet-save').disabled = on;
+  $('sheet-delete').disabled = on;
+  saveLabel();
+}
+function showSheet() {
+  clearTimeout(toastTimer);
+  $('toast').hidden = true;
+  $('scrim').hidden = false;
+  $('sheet').hidden = false;
+  $('sheet').scrollTop = 0;
+  $('app').inert = true;
+  document.body.style.overflow = 'hidden';
+  $('sheet').focus();
+}
+function closeSheet() {
+  if (!S) return;
+  S = null;
+  clearTimeout(armTimer);
+  $('sheet').hidden = true;
+  $('scrim').hidden = true;
+  $('app').inert = false;
+  document.body.style.overflow = '';
+  if (opener && opener.isConnected && typeof opener.focus === 'function') opener.focus();
+  opener = null;
+}
+function field(id, label, input) { return h('div', { class: 'field' }, h('label', { for: id }, label), input); }
+function chipGroup(label, idBase, options, get, set) {
+  const wrap = h('div', { class: 'chips', role: 'group', 'aria-label': label });
+  const btns = [];
+  const paint = () => { for (const pair of btns) pair[0].setAttribute('aria-pressed', String(get() === pair[1])); };
+  for (const opt of options) {
+    const b = h('button', { type: 'button', class: 'chip', id: idBase + '-' + opt.val }, ...opt.kids);
+    b.addEventListener('click', () => { set(get() === opt.val ? null : opt.val); paint(); });
+    btns.push([b, opt.val]);
+    wrap.append(b);
+  }
+  paint();
+  return h('div', { class: 'group' }, h('p', { class: 'group-label' }, label), wrap);
+}
+function qtyGroup() {
+  const options = [1, 2, 3].map((n) => ({ val: n, kids: [h('b', null, QTY[n][0]), QTY[n][1]] }));
+  return chipGroup('Quantité (facultatif)', 'f-q', options, () => S.q, (v) => { S.q = v; });
+}
+
+function openSheet(type, opts) {
+  if (!canAdd()) return;
+  opts = opts || {};
+  const o = opts.event || null, now = Date.now();
+  opener = document.activeElement;
+  clearTimeout(armTimer);
+  S = {
+    type: type, original: o, timeTouched: false, busy: false, armed: false,
+    sides: o && o.sides ? o.sides.slice() : opts.side ? [opts.side] : [],
+    q: (o && o.q) || null, c: (o && o.c) || null, v: 37
+  };
+  const at = o ? o.at : now;
+  $('sheet-title').textContent = o ? 'Modifier : ' + NAME[type].toLowerCase() : NAME[type];
+  const body = $('sheet-body');
+  body.className = 'sheet-body';
+  body.replaceChildren();
+  setMsg('');
+
+  if (type === 'tt') {
+    const lastSided = o ? null : latest(recent(), now, (e) => e.t === 'tt' && e.sides.length > 0);
+    const reminder = lastSided ? 'La dernière fois : sein ' + SIDE[lastSided.sides[lastSided.sides.length - 1]] + ', ' + whenShort(lastSided.at, now) + '.' : '';
+    const note = h('p', { class: 'pick-note', id: 'f-side-note' });
+    const refreshNote = () => { note.textContent = S.sides.length === 2 ? 'Ordre noté : ' + S.sides.map((s) => SIDE[s]).join(' puis ') + '.' : reminder; };
+    const mk = (code, label) => {
+      const id = 'f-side-' + code;
+      const input = h('input', { type: 'checkbox', id: id, class: 'vh' });
+      input.checked = S.sides.includes(code);
+      input.addEventListener('change', () => {
+        S.sides = S.sides.filter((s) => s !== code);
+        if (input.checked) S.sides.push(code);
+        refreshNote();
+        setMsg('');
+      });
+      return h('div', { class: 'pick-wrap' }, input,
+        h('label', { class: 'pick', for: id }, h('span', { class: 'pick-box', 'aria-hidden': 'true' }), h('span', { class: 'pick-name' }, label)));
+    };
+    refreshNote();
+    body.append(h('div', { class: 'picks', role: 'group', 'aria-label': 'Sein donné' }, mk('G', 'Gauche'), mk('D', 'Droit')), note);
+  } else if (type === 'pipi') {
+    body.append(qtyGroup());
+  } else if (type === 'caca') {
+    const options = Object.keys(COLORS).map((k) => {
+      const sw = h('span', { class: 'sw', 'aria-hidden': 'true' });
+      sw.style.background = COLORS[k][1];
+      return { val: k, kids: [sw, COLORS[k][0]] };
+    });
+    body.append(qtyGroup(), chipGroup('Couleur (facultatif)', 'f-c', options, () => S.c, (v) => { S.c = v; }));
+  } else {
+    const lastT = latest(recent(), now, (e) => e.t === 'temp');
+    S.v = o ? o.v : lastT ? lastT.v : 37;
+    const input = h('input', { type: 'text', inputmode: 'decimal', id: 'f-temp', autocomplete: 'off', 'aria-label': 'Température en degrés Celsius', value: S.v.toFixed(1).replace('.', ',') });
+    const step = (delta) => {
+      const cur = parseNum(input.value);
+      S.v = Math.round(((cur == null ? S.v : cur) + delta) * 10) / 10;
+      input.value = S.v.toFixed(1).replace('.', ',');
+      setMsg('');
+      saveLabel();
+    };
+    input.addEventListener('input', () => { const n = parseNum(input.value); if (n != null) S.v = n; saveLabel(); });
+    const minus = h('button', { type: 'button', id: 'f-temp-minus', 'aria-label': 'Baisser de 0,1 degré' }, '−');
+    const plus = h('button', { type: 'button', id: 'f-temp-plus', 'aria-label': 'Monter de 0,1 degré' }, '+');
+    minus.addEventListener('click', () => step(-0.1));
+    plus.addEventListener('click', () => step(0.1));
+    body.append(h('div', { class: 'stepper' }, minus, h('div', { class: 'stepper-value' }, input, h('span', { 'aria-hidden': 'true' }, '°C')), plus));
+  }
+
+  const time = h('input', { type: 'time', id: 'f-time', value: hhmm(at) });
+  const date = h('input', { type: 'date', id: 'f-date', value: dayKey(at), max: dayKey(now) });
+  const touch = () => { if (S) S.timeTouched = true; };
+  time.addEventListener('input', touch);
+  date.addEventListener('input', touch);
+  body.append(h('div', { class: 'fields' }, field('f-time', type === 'tt' ? 'Début' : 'Heure', time), field('f-date', 'Jour', date)));
+
+  if (type === 'tt') {
+    const dur = h('input', { type: 'text', inputmode: 'numeric', id: 'f-dur', autocomplete: 'off', placeholder: 'facultatif', value: o && o.dur ? String(o.dur) : '' });
+    const ml = h('input', { type: 'text', inputmode: 'decimal', id: 'f-ml', autocomplete: 'off', placeholder: 'facultatif', value: o && o.ml ? fmtNum(o.ml) : '' });
+    body.append(h('div', { class: 'fields' }, field('f-dur', 'Durée (min)', dur), field('f-ml', 'Complément (mL)', ml)));
+  }
+
+  const del = $('sheet-delete');
+  del.hidden = !o;
+  del.textContent = 'Supprimer';
+  del.disabled = false;
+  $('sheet-save').disabled = false;
+  $('sheet-actions').hidden = false;
+  saveLabel();
+  showSheet();
+}
+
+async function copyText(text, done) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(done);
+  } catch (err) {
+    const ta = h('textarea', { class: 'vh', readonly: true });
+    ta.value = text;
+    document.body.append(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (err2) { ok = false; }
+    ta.remove();
+    toast(ok ? done : 'Copie impossible ici. Faites un appui long sur le texte pour le copier.', !ok);
+  }
+}
+
+/* Script du widget iPhone, à coller dans l'appli Scriptable. L'adresse et la clé du carnet y sont déjà. */
+function widgetScript() {
+  return [
+    '// Carnet de bébé : widget « dernier sein » pour Scriptable.',
+    'const SITE = ' + JSON.stringify(location.origin) + ';',
+    'const KEY = ' + JSON.stringify(state.key) + ';',
+    '',
+    'const pad = (n) => String(n).padStart(2, "0");',
+    'const dayKey = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());',
+    'const hm = (ts) => { const d = new Date(ts); return d.getHours() + "h" + pad(d.getMinutes()); };',
+    'const now = new Date();',
+    'const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 12);',
+    '',
+    'let events = [], failed = false;',
+    'try {',
+    '  const req = new Request(SITE + "/api/sync?days=" + dayKey(now) + "," + dayKey(yesterday));',
+    '  req.headers = { "x-carnet-key": KEY };',
+    '  req.timeoutInterval = 15;',
+    '  const data = await req.loadJSON();',
+    '  for (const list of Object.values(data.days || {})) events = events.concat(list);',
+    '} catch (e) {',
+    '  failed = true;',
+    '}',
+    '',
+    'const latest = (pred) => events.filter(pred).sort((a, b) => b.at - a.at)[0];',
+    'const when = (e) => (dayKey(new Date(e.at)) === dayKey(now) ? "" : "hier ") + hm(e.at);',
+    'const feed = latest((e) => e.t === "tt" && Array.isArray(e.sides) && e.sides.length > 0);',
+    'const pipi = latest((e) => e.t === "pipi");',
+    'const caca = latest((e) => e.t === "caca");',
+    '',
+    'const ink = Color.dynamic(new Color("#17233A"), new Color("#EAF0FA"));',
+    'const muted = Color.dynamic(new Color("#55627A"), new Color("#9AA8C0"));',
+    'const accent = Color.dynamic(new Color("#B92A56"), new Color("#F27A9E"));',
+    '',
+    'const w = new ListWidget();',
+    'w.backgroundColor = Color.dynamic(new Color("#FFFFFF"), new Color("#19253C"));',
+    'w.setPadding(14, 14, 14, 14);',
+    'w.url = SITE + "/?k=" + KEY;',
+    '',
+    'const title = w.addText("Dernier sein");',
+    'title.font = Font.mediumSystemFont(12);',
+    'title.textColor = muted;',
+    'w.addSpacer(2);',
+    'const side = w.addText(feed ? (feed.sides[feed.sides.length - 1] === "G" ? "Gauche" : "Droit") : "—");',
+    'side.font = Font.boldSystemFont(28);',
+    'side.textColor = accent;',
+    'side.minimumScaleFactor = 0.6;',
+    'const time = w.addText(feed ? "à " + when(feed) : failed ? "hors ligne" : "rien depuis hier");',
+    'time.font = Font.mediumSystemFont(15);',
+    'time.textColor = ink;',
+    'w.addSpacer();',
+    'for (const [label, e] of [["Pipi", pipi], ["Caca", caca]]) {',
+    '  const t = w.addText(label + " " + (e ? when(e) : "—"));',
+    '  t.font = Font.systemFont(12);',
+    '  t.textColor = muted;',
+    '}',
+    '',
+    'w.refreshAfterDate = new Date(Date.now() + 5 * 60 * 1000);',
+    'if (config.runsInWidget) Script.setWidget(w);',
+    'else await w.presentSmall();',
+    'Script.complete();',
+    ''
+  ].join('\n');
+}
+
+function openShare() {
+  if (state.status !== 'ready') return;
+  opener = document.activeElement;
+  clearTimeout(armTimer);
+  S = { type: 'share', busy: false };
+  $('sheet-title').textContent = 'Partager et installer';
+  const body = $('sheet-body');
+  body.className = 'sheet-body share';
+  body.replaceChildren();
+  setMsg('');
+
+  const link = shareUrl();
+  const input = h('input', { type: 'text', class: 'text-input', id: 'f-link', readonly: true, value: link, 'aria-label': 'Lien du carnet' });
+  input.addEventListener('focus', () => input.select());
+  const row = h('div', { class: 'btn-row' });
+  if (typeof navigator.share === 'function') {
+    const send = h('button', { type: 'button', class: 'btn-line', id: 'f-send' }, 'Envoyer le lien');
+    send.addEventListener('click', () => { navigator.share({ title: 'Carnet de bébé', url: link }).catch(() => {}); });
+    row.append(send);
+  }
+  const copy = h('button', { type: 'button', class: 'btn-line', id: 'f-copy' }, 'Copier le lien');
+  copy.addEventListener('click', () => copyText(link, 'Lien copié'));
+  row.append(copy);
+
+  const script = h('button', { type: 'button', class: 'btn-line', id: 'f-widget' }, 'Copier le script du widget');
+  script.addEventListener('click', () => copyText(widgetScript(), 'Script copié'));
+
+  body.append(
+    h('div', { class: 'group' },
+      h('p', { class: 'group-title' }, 'Lien du carnet'),
+      input, row,
+      h('p', { class: 'small' }, 'Toute personne qui a ce lien peut lire et modifier le carnet. Envoyez-le seulement à l’autre parent.')),
+    h('div', { class: 'group' },
+      h('p', { class: 'group-title' }, 'Sur l’écran d’accueil'),
+      h('p', { class: 'small' }, 'iPhone : ouvrez ce lien dans Safari, touchez Partager, puis « Sur l’écran d’accueil ».'),
+      h('p', { class: 'small' }, 'Android : dans Chrome, ouvrez le menu ⋮, puis « Ajouter à l’écran d’accueil ».')),
+    h('div', { class: 'group' },
+      h('p', { class: 'group-title' }, 'Widget iPhone'),
+      h('ol', { class: 'steps' },
+        h('li', null, 'Installez l’appli gratuite Scriptable depuis l’App Store.'),
+        h('li', null, 'Copiez le script ci-dessous, puis dans Scriptable touchez + et collez-le.'),
+        h('li', null, 'Sur l’écran d’accueil, ajoutez un widget Scriptable et choisissez ce script.')),
+      h('div', { class: 'btn-row' }, script),
+      h('p', { class: 'small' }, 'Le widget affiche le dernier sein et son heure. iOS le rafraîchit de lui-même, parfois avec quelques minutes de retard.'))
+  );
+
+  $('sheet-actions').hidden = true;
+  showSheet();
+}
+
+function buildData() {
+  const o = S.original, now = Date.now();
+  let at = o ? o.at : now;
+  if (S.timeTouched) {
+    at = combine($('f-date').value, $('f-time').value);
+    if (!Number.isFinite(at)) return { error: 'Indiquez le jour et l’heure.' };
+  }
+  if (at > now + 10 * MIN) return { error: 'Cette heure est dans le futur. Vérifiez le jour et l’heure.' };
+  const data = { t: S.type, at: at };
+  if (S.type === 'tt') {
+    const durRaw = $('f-dur').value.trim(), mlRaw = $('f-ml').value.trim();
+    if (durRaw) {
+      const dur = parseNum(durRaw);
+      if (dur == null || dur < 1 || dur > 240) return { error: 'La durée doit être comprise entre 1 et 240 minutes.' };
+      data.dur = Math.round(dur);
+    }
+    if (mlRaw) {
+      const ml = parseNum(mlRaw);
+      if (ml == null || ml <= 0 || ml > 500) return { error: 'Le complément doit être compris entre 0 et 500 mL.' };
+      data.ml = Math.round(ml * 10) / 10;
+    }
+    if (!S.sides.length && !data.ml) return { error: 'Cochez Gauche ou Droit, ou indiquez un complément.' };
+    data.sides = S.sides.slice();
+  } else if (S.type === 'temp') {
+    const v = parseNum($('f-temp').value);
+    if (v == null || v < 30 || v > 43) return { error: 'Indiquez une température entre 30 et 43 °C.' };
+    data.v = Math.round(v * 10) / 10;
+  } else {
+    if (S.q) data.q = S.q;
+    if (S.type === 'caca' && S.c) data.c = S.c;
+  }
+  return { data: data, day: dayKey(at) };
+}
+
+const DONE = { tt: 'Tétée enregistrée', pipi: 'Pipi enregistré', caca: 'Caca enregistré', temp: 'Température enregistrée' };
+
+async function run(me, work, doneText) {
+  setBusy(true);
+  setMsg('');
+  const slow = setTimeout(() => { if (S === me) setMsg('L’envoi prend du temps. Vérifiez le réseau ; l’enregistrement continue.', true); }, 8000);
+  try {
+    await work();
+    clearTimeout(slow);
+    if (S === me) closeSheet();
+    toast(doneText);
+  } catch (err) {
+    clearTimeout(slow);
+    const msg = explain(err);
+    if (S === me) { setBusy(false); setMsg(msg); }
+    else toast(msg, true);
+  }
+}
+
+function submitSheet(ev) {
+  ev.preventDefault();
+  if (!S || S.busy || S.type === 'share') return;
+  const built = buildData();
+  if (built.error) { setMsg(built.error); return; }
+  const me = S;
+  run(me, () => writeEvent(me.original, built.data, built.day), me.original ? 'Modification enregistrée' : DONE[me.type]);
+}
+
+function deleteFromSheet() {
+  if (!S || S.busy || !S.original) return;
+  const del = $('sheet-delete');
+  if (!S.armed) {
+    S.armed = true;
+    del.textContent = 'Confirmer la suppression';
+    const me = S;
+    armTimer = setTimeout(() => { if (S === me) { me.armed = false; del.textContent = 'Supprimer'; } }, 5000);
+    return;
+  }
+  clearTimeout(armTimer);
+  const me = S;
+  run(me, () => removeEvent(me.original), 'Événement supprimé');
+}
+
+/* ---------- démarrage ---------- */
+
+function tick() {
+  const t = dayKey(Date.now());
+  if (t !== state.today) {
+    state.today = t;
+    if (state.selected === t) state.selected = null;
+    render();
+  } else {
+    renderLive();
+  }
+}
+function goDay(delta) {
+  const next = shiftDay(viewDay(), delta);
+  if (next > state.today) return;
+  state.selected = next === state.today ? null : next;
+  render();
+  refresh();
+}
+
+$('side-G').addEventListener('click', () => openSheet('tt', { side: 'G' }));
+$('side-D').addEventListener('click', () => openSheet('tt', { side: 'D' }));
+for (const t of ['pipi', 'caca', 'temp']) $('q-' + t).addEventListener('click', () => openSheet(t));
+$('day-prev').addEventListener('click', () => goDay(-1));
+$('day-next').addEventListener('click', () => goDay(1));
+$('day-today').addEventListener('click', () => { state.selected = null; render(); refresh(); });
+$('share-open').addEventListener('click', openShare);
+$('gate-create').addEventListener('click', createCarnet);
+$('sheet-form').addEventListener('submit', submitSheet);
+$('sheet-delete').addEventListener('click', deleteFromSheet);
+$('sheet-close').addEventListener('click', closeSheet);
+$('scrim').addEventListener('click', closeSheet);
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && S) closeSheet(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick(); refresh(); } });
+window.addEventListener('online', refresh);
+setInterval(() => { tick(); if (!document.hidden) refresh(); }, POLL_MS);
+
+(function start() {
+  let key = null;
+  try { key = new URL(location.href).searchParams.get('k'); } catch (err) { key = null; }
+  if (!KEY_RE.test(key || '')) {
+    try { key = localStorage.getItem('carnet.key'); } catch (err) { key = null; }
+  }
+  if (KEY_RE.test(key || '')) {
+    state.key = key;
+    persistKey();
+    state.status = 'ready';
+    render();
+    refresh();
+  } else {
+    state.status = 'welcome';
+    render();
+  }
+})();
+})();
+</script>
+</body>
+</html>

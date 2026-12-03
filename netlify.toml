@@ -1,0 +1,18 @@
+# Netlify met en ligne le carnet de bébé (dossier carnet-bebe) : une page statique et une fonction /api/*.
+# Les autres dossiers du dépôt ne sont pas concernés.
+[build]
+  base = "carnet-bebe"
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Le carnet est privé : pas d'indexation, et le lien (qui contient la clé) ne fuit pas vers d'autres sites.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
