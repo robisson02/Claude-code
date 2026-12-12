@@ -515,6 +515,24 @@ index d2c7180..b3b265b 100644
          mCenterSuggestionTextToEnter = prefs.getBoolean(Settings.PREF_CENTER_SUGGESTION_TEXT_TO_ENTER, Defaults.PREF_CENTER_SUGGESTION_TEXT_TO_ENTER);
          float autoCorrectConfidence = prefs.getFloat(Settings.PREF_AUTO_CORRECT_CONFIDENCE, Defaults.PREF_AUTO_CORRECT_CONFIDENCE);
          // confidence -> threshold and score limit are just some formulas that give something similar to the old values, so that confidence can be in a nice 0-1 range
+diff --git a/app/src/main/java/helium314/keyboard/settings/preferences/BackupRestorePreference.kt b/app/src/main/java/helium314/keyboard/settings/preferences/BackupRestorePreference.kt
+index b397c8d..e77cb8e 100644
+--- a/app/src/main/java/helium314/keyboard/settings/preferences/BackupRestorePreference.kt
++++ b/app/src/main/java/helium314/keyboard/settings/preferences/BackupRestorePreference.kt
+@@ -224,6 +224,7 @@ private fun restoreLauncher(onError: (String) -> Unit): ManagedActivityResultLau
+                     throw Exception("nothing to restore in the given file")
+ 
+                 Database.copyFromDb(restoredDb, ctx)
++                helium314.keyboard.latin.correcteur.CorrecteurReel.recharger()
+                 filesDir2.deleteRecursively()
+                 deviceProtectedFilesDir2.deleteRecursively()
+                 if (Looper.myLooper() == null)
+@@ -348,4 +349,5 @@ private val backupFilePatterns by lazy { listOf(
+     "custom_font".toRegex(),
+     "custom_emoji_font".toRegex(),
+     "clipboard/.*".toRegex(),
++    "correcteur-reel-profil\\.json".toRegex(), // mots appris par le Correcteur Réel
+ ) }
 diff --git a/app/src/main/java/helium314/keyboard/settings/screens/AdvancedScreen.kt b/app/src/main/java/helium314/keyboard/settings/screens/AdvancedScreen.kt
 index 19a1b58..3de2b49 100644
 --- a/app/src/main/java/helium314/keyboard/settings/screens/AdvancedScreen.kt

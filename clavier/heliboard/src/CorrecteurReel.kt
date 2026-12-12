@@ -94,6 +94,30 @@ object CorrecteurReel {
         }
     }
 
+    /**
+     * Après une restauration de sauvegarde : reprend les mots appris de la sauvegarde.
+     * Si elle n'en contenait pas, garde ceux en mémoire et les réécrit, pour ne rien perdre.
+     */
+    @JvmStatic
+    fun recharger() {
+        synchronized(verrou) {
+            val correcteur = saisie?.correcteur ?: return
+            val fichier = fichierProfil ?: return
+            try {
+                if (fichier.exists()) {
+                    correcteur.profil = ProfilUtilisateur.importer(Json.parseToJsonElement(fichier.readText()), correcteur.lexique)
+                    aSauvegarder = false
+                } else {
+                    aSauvegarder = true
+                }
+            } catch (e: Throwable) {
+                Log.e(TAG, "profil restauré illisible", e)
+                aSauvegarder = true
+            }
+        }
+        sauvegarder()
+    }
+
     /** Le moteur ne travaille que pour une disposition française, si l'utilisateur ne l'a pas désactivé. */
     @JvmStatic
     fun actif(sv: SettingsValues): Boolean = sv.mCorrecteurReel && sv.mLocale.language == "fr" && saisie != null

@@ -68,6 +68,10 @@ fonctionne normalement pendant ce temps.
 Une nouvelle version s'installe en général par-dessus l'ancienne sans perdre ce que le clavier a appris
 (voir les limites plus bas).
 
+Les mots appris font partie de la sauvegarde du clavier : **Paramètres avancés › Sauvegarde et
+restauration › Sauvegarder** les enregistre dans un fichier (avec les réglages et le dictionnaire
+personnel), à recharger avec **Restaurer** après une réinstallation ou sur un autre téléphone.
+
 ## Confidentialité
 
 Tout se passe sur le téléphone : HeliBoard n'a pas l'autorisation d'accéder à Internet. Ce que le clavier
@@ -107,6 +111,7 @@ cd clavier/moteur && gradle test          # tests du moteur
 | `InputLogic.java`, `handleSeparatorEvent` | Après chaque mot, les mots précédents sont relus (`a` → `à` une fois `paris` tapé). |
 | `InputLogic.java`, `commitChosenWord` et `revertCommit` | Apprentissage, et mémorisation des corrections annulées. |
 | `LatinIME.java` | Chargement du dictionnaire au démarrage, sauvegarde de ce qui a été appris. |
+| `BackupRestorePreference.kt` | Les mots appris entrent dans la sauvegarde du clavier et sont relus après une restauration. |
 | `Settings`, `TextCorrectionScreen.kt` | Les deux réglages. |
 | `PointerTracker.java`, `TouchpadHandler.java`, `AdvancedScreen.kt` | Appui long sur espace : le clavier devient un pavé tactile pour le curseur. |
 | `KeyboardTheme.kt`, `Colors.kt`, `MainKeyboardView.java`, `Defaults.kt` | Thème « La Place des Artisans » par défaut (jour et nuit, touches avec bordures), village dessiné dans la barre d'espace. |
@@ -115,10 +120,12 @@ cd clavier/moteur && gradle test          # tests du moteur
 
 - C'est une version de démonstration (« debug ») de HeliBoard 4.3-beta1, renommée.
 - La clé de signature n'est pas dans le dépôt : GitHub la garde dans le cache des Actions, qui l'efface après
-  7 jours sans construction. Une construction après une longue pause signe donc avec une nouvelle clé, et
-  Android refuse alors la mise à jour : il faut désinstaller l'ancienne version (ce qui efface ce que le
-  clavier a appris) avant d'installer la nouvelle. Pour une clé permanente, il faudra la ranger dans les
-  secrets du dépôt.
+  7 jours sans usage. Le travail « Entretien de la clé du clavier » (`clavier-cle-entretien.yml`) la relit tous
+  les 3 jours pour l'empêcher. Si elle disparaît quand même (ce travail échoue alors, et GitHub prévient par
+  e-mail ; GitHub suspend aussi les travaux planifiés d'un dépôt public resté 60 jours sans activité), la
+  construction suivante signe avec une nouvelle clé et Android refuse la mise à jour : sauvegardez le clavier,
+  désinstallez l'ancienne version, installez la nouvelle, puis restaurez la sauvegarde. Pour une clé
+  permanente, il faudra la ranger dans les secrets du dépôt.
 - Seul le français est concerné ; dans les autres langues, HeliBoard fonctionne comme d'habitude.
 
 HeliBoard est distribué sous licence GPL-3.0 ; ce clavier, qui en est dérivé, l'est aussi.

@@ -1,0 +1,30 @@
+# GitHub efface un cache qui n'a pas servi depuis 7 jours. La clé de signature du clavier y est rangée
+# (voir clavier-apk.yml) : si elle disparaît, la version suivante ne s'installe plus par-dessus l'ancienne
+# et il faut désinstaller le clavier, ce qui efface ce qu'il a appris.
+# Ce petit travail relit le cache tous les 3 jours pour le garder en vie. Il échoue (et GitHub prévient par
+# e-mail) si la clé a disparu quand même.
+name: Entretien de la clé du clavier
+
+on:
+  schedule:
+    - cron: "17 4 */3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  garder-la-cle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Mêmes chemin et clé que dans clavier-apk.yml, sinon GitHub y voit un autre cache.
+      - name: Relire la clé de signature
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cle-clavier
+          key: cle-signature-clavier-correcteur-reel-v2
+          fail-on-cache-miss: true
+
+      - name: Vérifier
+        run: test -f ~/.cle-clavier/signature.jks && echo "Clé de signature présente."
