@@ -13,6 +13,13 @@ Ce que le moteur ajoute à HeliBoard quand la langue du clavier est le français
 - **apprentissage protégé** : vos prénoms, votre argot, vos abréviations sont appris, mais une forme sans
   accent d'un mot existant (`reel`) ne l'est jamais, même tapée cent fois.
 
+**La correction fonctionne dans toutes les applications**, messages privés compris. Certaines messageries
+demandent au clavier de ne pas proposer de suggestions, et beaucoup de champs d'une seule ligne ne demandent
+pas de correction automatique : comme le clavier Samsung, celui-ci passe outre, sauf dans les mots de passe,
+les adresses e-mail et les adresses web. Si une application se comporte mal (lettres en double, texte qui
+saute), désactivez dans l'application **Correction du texte › Toujours afficher les suggestions**, ou
+**Correction automatique avancée** pour la seule correction automatique.
+
 Comme sur un téléphone ordinaire, un **retour arrière juste après une correction l'annule**. Annuler deux fois
 la correction d'un mot inconnu (`mdr`) le fait apprendre ; annuler celle de `reel` ne change rien.
 

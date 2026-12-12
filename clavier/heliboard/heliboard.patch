@@ -394,7 +394,7 @@ index 8235e1f..fc9d039 100644
          // what user typed. Note: currently this is done much later in
          // LastComposedWord#didCommitTypedWord by string equality of the remembered
 diff --git a/app/src/main/java/helium314/keyboard/latin/settings/Defaults.kt b/app/src/main/java/helium314/keyboard/latin/settings/Defaults.kt
-index ae25420..24ea425 100644
+index ae25420..fe3e2b5 100644
 --- a/app/src/main/java/helium314/keyboard/latin/settings/Defaults.kt
 +++ b/app/src/main/java/helium314/keyboard/latin/settings/Defaults.kt
 @@ -47,9 +47,9 @@ object Defaults {
@@ -410,15 +410,25 @@ index ae25420..24ea425 100644
      @JvmField
      val PREF_THEME_DAY_NIGHT = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
      const val PREF_CUSTOM_ICON_NAMES = ""
-@@ -64,6 +64,8 @@ object Defaults {
+@@ -64,14 +64,16 @@ object Defaults {
      @JvmField
      var PREF_POPUP_ON = true
      const val PREF_AUTO_CORRECTION = true
+-    const val PREF_MORE_AUTO_CORRECTION = false
 +    const val PREF_CORRECTEUR_REEL = true
 +    const val PREF_CORRECTEUR_REEL_GRAMMAIRE = true
-     const val PREF_MORE_AUTO_CORRECTION = false
++    const val PREF_MORE_AUTO_CORRECTION = true
      const val PREF_AUTO_CORRECT_CONFIDENCE = 0.24f
      const val PREF_AUTOCORRECT_SHORTCUTS = true
+     const val PREF_BACKSPACE_REVERTS_AUTOCORRECT = true
+     const val PREF_AUTOCORRECT_CAPITALIZED_SUGGESTION = true
+     const val PREF_CENTER_SUGGESTION_TEXT_TO_ENTER = false
+     const val PREF_SHOW_SUGGESTIONS = true
+-    const val PREF_ALWAYS_SHOW_SUGGESTIONS = false
++    const val PREF_ALWAYS_SHOW_SUGGESTIONS = true
+     const val PREF_ALWAYS_SHOW_SUGGESTIONS_EXCEPT_WEB_TEXT = true
+     const val PREF_KEY_USE_PERSONALIZED_DICTS = true
+     const val PREF_KEY_USE_DOUBLE_SPACE_PERIOD = true
 @@ -88,7 +90,8 @@ object Defaults {
      @JvmField
      val PREF_SPLIT_SPACER_SCALE = Array(4) { DEFAULT_SIZE_SCALE }
