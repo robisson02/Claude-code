@@ -151,7 +151,7 @@ function ongletPanoplies(c: Contexte<unknown>, _e: Etat, a: Artisan): void {
   const somme = triees(total);
   if (somme.length) c.corps.append(titreSection('Ce qu’elles t’apportent'), h('div.total', null, somme.map(([x, v]) => h('span.total__un', null, iconeCarac(x, 20), texteStat(x, v)))));
   c.corps.append(h('div.panoplies', null, [...portees.sort((x, y) => y.portees - x.portees).map(p => p.id), ...dormantes.map(p => p.id)].map(id => h('section.carte.panoplie', null, blocPanoplie(a, id)))),
-    h('p.points__conseil', null, h('span.garde-robe__legende', null, h('i.est-porte'), 'porté'), h('span.garde-robe__legende', null, h('i.est-au-sac'), 'dans ton sac'), h('span.garde-robe__legende', null, h('i.est-absent'), 'à trouver')));
+    h('p.points__conseil', null, h('span.garde-robe__legende', null, h('i.est-porte'), 'porté'), h('span.garde-robe__legende', null, iconeUi('menu-sac', 20), 'dans ton sac'), h('span.garde-robe__legende', null, h('i.est-absent'), 'à trouver')));
 }
 
 function ongletApparence(c: Contexte<unknown>, e: Etat, a: Artisan): void {
@@ -168,9 +168,9 @@ function ongletApparence(c: Contexte<unknown>, e: Etat, a: Artisan): void {
 
 function ongletTitre(c: Contexte<unknown>, _e: Etat, a: Artisan): void {
   const l = systeme.titres(jeu.compte, a), choisir = (t: string | null) => { dire(systeme.choisirTitre(jeu.compte, a, t), t ? `On t’appellera « ${a.nom}, ${t} ».` : 'Plus de titre : ton prénom suffit.'); };
-  c.corps.append(h('div.enseigne', null, h('strong', null, a.nom), h('span', null, a.titre ?? nomDeClasse(a))));
-  if (!l.length) { c.corps.append(vide('Pas encore de titre. Les succès, les quêtes et les donjons en donnent.', 'menu-succes')); return; }
-  c.corps.append(titreSection('Mes titres', pluriel(l.length, 'gagné')), h('div.liste-titres', null,
+  const enseigne = h('div.enseigne', null, h('strong', null, a.nom), h('span', null, a.titre ?? nomDeClasse(a)));
+  if (!l.length) { c.corps.append(enseigne, vide('Pas encore de titre. Les succès, les quêtes et les donjons en donnent.', 'menu-succes')); return; }
+  c.corps.append(h('div.colonnes', null, h('section', { 'aria-label': 'Ton enseigne' }, enseigne), h('section', { 'aria-label': 'Mes titres' }, titreSection('Mes titres', pluriel(l.length, 'gagné')), h('div.liste-titres', null,
     ligne({ titre: 'Sans titre', detail: 'Juste ton prénom', choisi: !a.titre, cle: 'titre-', clic: () => choisir(null) }),
-    l.map(t => ligne({ icone: iconeUi('menu-succes', 34), titre: fr(t), choisi: a.titre === t, cle: `titre-${t}`, droite: a.titre === t ? iconeUi('menu-valider', 26) : null, clic: () => choisir(t) }))));
+    l.map(t => ligne({ icone: iconeUi('menu-succes', 34), titre: fr(t), choisi: a.titre === t, cle: `titre-${t}`, droite: a.titre === t ? iconeUi('menu-valider', 26) : null, clic: () => choisir(t) }))))));
 }

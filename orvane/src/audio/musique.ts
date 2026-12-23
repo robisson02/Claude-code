@@ -1,14 +1,16 @@
 // La musique : un morceau à la fois, en fondu. Le fichier s'il est là, sinon la nappe du même nom, jouée par le code. Entre deux
 // passages, un silence : on entend le lieu. Page cachée, on pose le disque ; il reprend au même endroit.
 import type { Ambiances } from './ambiances';
-import { ficheMusique, type FicheMusique, type NomMusique } from './manifeste';
+import { ficheMusique, nomMusique, type FicheMusique, type NomMusique } from './manifeste';
 import { Nappes } from './nappes';
 import type { Regie, Suiveur, Voix } from './regie';
 
 /** Les morceaux de public/ressources/musiques, relevés par Vite à la construction : un absent n'est jamais demandé au réseau. */
 let presents: string[] = [];
 try { presents = Object.keys(import.meta.glob('../../public/ressources/musiques/*.mp3')); } catch { /* outils Node */ }
-const FICHIERS: ReadonlySet<string> = new Set(presents.map(c => c.slice(c.lastIndexOf('/') + 1, -4)));
+const FICHIERS = rangerFichiers(presents);
+/** Nom du morceau → nom du fichier. */
+export function rangerFichiers(chemins: readonly string[]): ReadonlyMap<string, string> { return new Map(chemins.map(c => c.slice(c.lastIndexOf('/') + 1, -4)).map(f => [nomMusique(f), f])); }
 
 /** Une boucle enchaîne sur son début ces quelques secondes avant sa fin. */
 const RACCORD = 1.4;
@@ -123,7 +125,7 @@ class DisqueFichier implements Disque {
   readonly boucle: boolean;
   private platine: Platine | null = null;
   constructor(readonly id: string, private readonly fiche: FicheMusique, private readonly m: Musique) { this.boucle = fiche.silence[1] === 0; }
-  private prendre(): Platine { const p = this.m.platine(); p.charger(this, `./ressources/musiques/${encodeURIComponent(this.id)}.mp3`); return p; }
+  private prendre(): Platine { const p = this.m.platine(); p.charger(this, this.m.adresse(this.id)); return p; }
   jouer(d: number): void {
     const p = (this.platine ??= this.prendre());
     p.monter(d, VOLUME_FICHIER * (this.fiche.volume ?? 1), b => { if (p === this.platine) this.m.bloquer(this, b); });
@@ -162,10 +164,11 @@ export class Musique implements Suiveur {
   private readonly platines: Platine[] = [];
   private readonly nappes = new Nappes();
 
-  constructor(readonly regie: Regie, private readonly ambiances: Ambiances, private readonly fichiers: ReadonlySet<string> = FICHIERS) {}
+  constructor(readonly regie: Regie, private readonly ambiances: Ambiances, private readonly fichiers: ReadonlyMap<string, string> = FICHIERS) {}
 
   /** Change de morceau ; redemander celui qui joue ne fait rien. */
-  changer(id: string | null): void {
+  changer(nom: string | null): void {
+    const id = nom === null ? null : nomMusique(nom);
     if (id === this.voulue) return;
     const avant = this.disque, enchaine = id !== null && ficheDe(id).silence[1] === 0, d = enchaine ? 0.5 : 1.4;
     this.voulue = id; this.disque = null; this.tourne = false;
@@ -192,6 +195,7 @@ export class Musique implements Suiveur {
   async preparer(ids: readonly NomMusique[]): Promise<void> { for (const id of ids) if (!this.aFichier(id)) await this.nappes.demander(id); }
   get etat(): string { return this.voulue === null ? 'rien' : `${this.voulue} : ${this.bloquee ? 'attend un geste' : this.silence !== undefined ? 'silence' : !this.disque ? (this.charge ? 'se prépare' : 'muet') : `${this.disque.nappe ? 'nappe' : 'fichier'}${this.tourne ? '' : ', posé'}`}`; }
 
+  adresse(id: string): string { return `./ressources/musiques/${encodeURIComponent(this.fichiers.get(id) ?? id)}.mp3`; }
   private aFichier(id: string): boolean { return this.fichiers.has(id) && performance.now() - (this.rates.get(id) ?? -RANCUNE) >= RANCUNE; }
   private taire(): void { clearTimeout(this.silence); this.silence = undefined; }
   private charger(id: string, fiche: FicheMusique): void {

@@ -17,7 +17,7 @@
 .four__feu::before, .four__feu::after { content: ''; position: absolute; inset: 20% 4% -22%; background: radial-gradient(26% 46% at 28% 72%, rgb(255 236 150 / .85), transparent), radial-gradient(20% 58% at 52% 66%, rgb(255 220 120 / .8), transparent), radial-gradient(24% 42% at 74% 74%, rgb(255 236 150 / .8), transparent); filter: blur(9px); transform-origin: 50% 100%; animation: feu-danse 2.3s ease-in-out infinite alternate; }
 .four__feu::after { animation-duration: 1.7s; animation-direction: alternate-reverse; scale: -1 1; opacity: .7; }
 .titre__braises i { position: absolute; left: var(--x); bottom: 2%; width: var(--g); height: var(--g); border-radius: 50%; background: #FFD27A; box-shadow: 0 0 7px 2px rgb(255 150 50 / .85); opacity: 0; animation: braise var(--t) var(--d) linear infinite; }
-.titre--affiche .titre__decor { background: linear-gradient(rgb(0 0 0 / .05) 60%, rgb(12 5 2 / .5)), var(--affiche) 50% 30% / cover; } .titre--affiche .titre__decor > * { display: none; }
+.titre--affiche .titre__decor { background: linear-gradient(rgb(0 0 0 / .05) 60%, rgb(12 5 2 / .5)), var(--affiche) 50% 30% / cover; } .titre.titre--affiche .titre__decor > * { display: none; }
 
 .titre__scene { position: relative; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 8px; }
 .titre__enseigne { position: absolute; z-index: 1; left: 50%; bottom: calc(var(--h) - .46 * var(--t)); translate: -50% 0; }

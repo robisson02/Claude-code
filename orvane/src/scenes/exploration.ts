@@ -1,0 +1,450 @@
+// L'exploration : marcher, parler, récolter, prendre un passage, toucher un groupe. Une carte à la fois.
+import type { CarteJouable } from '../types/api';
+import type { Bord, Case, Direction } from '../types/commun';
+import type { MoyenVoyage, PassageDef, PnjDef } from '../types/contenu';
+import type { Artisan, EtatGroupe } from '../types/etat';
+import { GESTES, pasPour, son } from '../audio';
+import { D } from '../donnees';
+import { monde } from '../monde';
+import { bus } from '../noyau/bus';
+import { jeu } from '../noyau/jeu';
+import { nombre } from '../noyau/textes';
+import { type ArtisanVu, apparenceArtisan, artisanDePnj, oublierArtisans } from '../rendu/artisan';
+import type { Objet, VueCarte } from '../rendu/carte';
+import type { Apparence } from '../rendu/creature';
+import type { SuiteGestes } from '../rendu/gestes';
+import { type Image, image } from '../rendu/images';
+import { apparenceCreature, chargerCreatures } from '../rendu/monstres';
+import { type Pion, directionVers } from '../rendu/pion';
+import { systeme } from '../systeme';
+import { ui } from '../ui';
+import type { Plateau, Tenant } from './plateau';
+
+/** Ce qui dessine chaque moyen de voyage ; les ponts et les bords n'ont rien de plus que le terrain. */
+const DESSINS: Partial<Record<MoyenVoyage, string>> = {
+  'passe-plat': 'passe-plat', 'monte-plats': 'monte-plats', toboggan: 'toboggan', 'four-banal': 'four-banal', 'grande-pelle': 'grande-pelle', sieste: 'banc', barque: 'barque', cloche: 'cloche-voyage', escalier: 'escalier',
+  'tapis-roulant': 'tapis-roulant', chariot: 'chariot', porte: 'porte-salle', pont: 'pancarte', marche: 'pancarte'
+};
+const OPPOSE: Record<Bord, Bord> = { N: 'S', S: 'N', E: 'O', O: 'E' };
+/** Où l'on regarde en entrant par un bord. */
+const ENTREE: Record<Bord, Direction> = { N: 'SO', S: 'NE', E: 'NO', O: 'SE' };
+const NOTES = { facile: 0xb8f0a0, equilibre: 0xfff2d6, rude: 0xffb45c, mortel: 0xff6f5c } as const;
+const memes = (a: Case, b: Case): boolean => a[0] === b[0] && a[1] === b[1];
+const loin = (a: Case, b: Case): number => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
+
+interface GroupeVu { etat: EtatGroupe; pions: Pion[]; maison: Case; rayon: number; prochain: number }
+interface HabitantVu { def: PnjDef; pion: Pion; case: Case; regard: Direction }
+interface RecolteVue { uid: string; objet: Objet; pleine: boolean; case: Case; dessin: Case }
+interface PassageVu { def: PassageDef; case: Case; acces: Case; possible: boolean; raison?: string; objet: Objet | null }
+
+export class Exploration implements Tenant {
+  carte: CarteJouable | null = null;
+  private vue: VueCarte | null = null;
+  private moi: Pion | null = null;
+  private suiveurs: Pion[] = [];
+  /** Les dernières cases du meneur : la brigade marche dans ses pas. */
+  private trace: Case[] = [];
+  private readonly habitants = new Map<string, HabitantVu>();
+  private readonly groupes = new Map<string, GroupeVu>();
+  private readonly recoltes = new Map<string, RecolteVue>();
+  private passages: PassageVu[] = [];
+  /** Ce qu'on fera une fois arrivé. */
+  private intention: (() => void) | null = null;
+  private occupe = false;
+  private entree = 0;
+  private seconde = 0;
+  private derniereCase: Case | null = null;
+  private signature = '';
+  private readonly quitter: (() => void)[] = [];
+
+  constructor(private readonly p: Plateau) {
+    this.quitter.push(bus.sur('compte:change', () => { this.aRafraichir = true; }), bus.sur('artisan:change', () => { this.aRafraichir = true; }));
+  }
+  private aRafraichir = false;
+
+  // --- Entrer sur une carte -----------------------------------------------------------------------------------------------
+  /** Montre la carte où se trouve l'artisan qui mène. */
+  async entrer(o: { arrivee?: boolean } = {}): Promise<void> {
+    const n = ++this.entree, a = jeu.artisan, p = this.p;
+    this.occupe = true; this.intention = null;
+    await p.voiler();
+    if (n !== this.entree) return;
+    let carte: CarteJouable;
+    try { carte = monde.carte(a.position.carte); } catch (e) {
+      console.error('[exploration] carte illisible', a.position.carte, e);
+      systeme.arriver(jeu.compte, { carte: systeme.lieuDeRepos(jeu.compte, a) }); carte = monde.carte(jeu.artisan.position.carte);
+    }
+    this.vider();
+    p.tenir(null);
+    const brigade = systeme.brigade(jeu.compte), groupes = monde.groupes(jeu.compte, carte.id), habitants = carte.pnj.flatMap(q => (D.existe('pnj', q.id) ? [{ ...q, def: D.pnj(q.id) }] : [])).filter(q => !q.def.condition || systeme.evaluer(q.def.condition, jeu.compte, a));
+    const dessins = [...groupes.flatMap(g => g.membres.map(m => (D.existe('monstre', m.monstre) ? D.monstre(m.monstre).dessin : m.monstre))), ...habitants.flatMap(q => q.def.dessin.id ?? [])];
+    const [vue, moi, vus] = await Promise.all([
+      p.ouvrir(carte), Promise.all(brigade.map(b => apparenceArtisan(p.scene, b))),
+      Promise.all(habitants.map(q => (q.def.dessin.classe ? apparenceArtisan(p.scene, artisanDePnj(q.def.dessin)) : null))), chargerCreatures(p.scene, dessins)
+    ]);
+    if (!vue || n !== this.entree) return;
+    this.vue = vue; this.carte = carte;
+    this.passages = this.poserPassages(vue, carte);
+    this.poserRecoltes(vue, carte);
+    habitants.forEach((q, i) => this.ajouterHabitant(vue, q, vus[i] ?? null));
+    this.poserBrigade(vue, carte, brigade, moi);
+    for (const g of groupes) this.ajouterGroupe(vue, carte, g);
+    this.montrerSorties(vue, carte);
+    this.majSignaux();
+    oublierArtisans(p.scene, [...brigade, ...habitants.filter(q => q.def.dessin.classe).map(q => artisanDePnj(q.def.dessin))]);
+    p.tenir(this);
+    ui.hudExploration(true);
+    p.marges();
+    const q = this.moi!.pieds;
+    vue.camera.poser(q.x, q.y - 30, vue.camera.zoomNormal());
+    vue.camera.suivre(() => (this.moi ? { x: this.moi.pieds.x, y: this.moi.pieds.y - 30 } : null));
+    p.ciel?.heure(monde.heure(jeu.compte.monde.temps).heure);
+    this.ambiance(carte);
+    this.occupe = false; this.derniereCase = this.moi!.case; this.signature = signatureBrigade();
+    await p.devoiler();
+    if (n !== this.entree) return;
+    if (o.arrivee !== false) {
+      const z = D.zone(carte.zone), c = monde.coordonnees(carte.id);
+      ui.arrivee(carte.nom, `${z.nom}${c && jeu.compte.options.coordonnees !== false ? ` (${c[0]}, ${c[1]})` : ''}`);
+    }
+  }
+
+  /** Rend le plateau : on part au combat ou au titre. */
+  partir(): void { this.entree++; this.vider(); if (this.p.estTenuPar(this)) this.p.tenir(null); }
+  detruire(): void { this.partir(); this.quitter.forEach(f => f()); }
+  private vider(): void {
+    this.moi = null; this.suiveurs = []; this.trace = []; this.habitants.clear(); this.groupes.clear(); this.recoltes.clear(); this.passages = []; this.intention = null;
+    this.vue = null; this.carte = null;
+  }
+
+  private ambiance(c: CarteJouable): void {
+    const z = D.zone(c.zone);
+    son.musique(c.role === 'salle' || c.role === 'boss' ? 'donjon' : z.id === 'astrelier' || z.id === 'grand-etal' ? z.id : c.sombre ? 'sombre' : c.role === 'village' ? 'paisible' : z.musique || 'sauvage');
+    son.ambiance(z.ambiance ?? z.biome.style);
+    son.moment(monde.heure(jeu.compte.monde.temps).moment);
+  }
+
+  // --- Peupler ------------------------------------------------------------------------------------------------------------
+  private poserBrigade(vue: VueCarte, carte: CarteJouable, brigade: readonly Artisan[], vus: readonly (Apparence | null)[]): void {
+    const prises: Case[] = [], libre = (c: Case) => monde.caseLibre(carte, c, x => this.obstacle(x) || prises.some(q => memes(q, x))) ?? carte.depart, depart = libre(brigade[0]!.position.case);
+    brigade.forEach((a, i) => {
+      const v = vus[i]; if (!v) return;
+      const c = i ? libre(depart) : depart, pion = vue.ajouter(a.id, v, { case: c, camp: 'ami', regard: a.position.regard });
+      prises.push(c);
+      if (i) this.suiveurs.push(pion); else { this.moi = pion; pion.anneau(true); }
+    });
+    this.trace = [...prises].reverse();
+    this.noterPosition();
+  }
+  private ajouterHabitant(vue: VueCarte, q: { def: PnjDef; case: Case; regard: Direction }, vu: Apparence | null): void {
+    const { def } = q, a = def.dessin.id ? apparenceCreature(null, def.dessin.id, def.dessin.taille ?? 1.05) : vu;
+    if (!a) return;
+    const pion = vue.ajouter(`pnj:${def.id}`, a, { case: q.case, camp: 'neutre', regard: q.regard, echelle: def.dessin.id ? 1 : def.dessin.taille ?? 1 });
+    pion.etiquette(def.nom, 0xffe9bd, 12.5);
+    this.habitants.set(def.id, { def, pion, case: q.case, regard: q.regard });
+  }
+  private ajouterGroupe(vue: VueCarte, carte: CarteJouable, g: EtatGroupe): void {
+    const place = carte.groupes.find(x => x.uid === g.uid.split('.')[0]), prises = [...this.groupes.values()].flatMap(x => x.pions.map(q => q.case)), pions: Pion[] = [];
+    // Six bêtes sur la même place : quatre suffisent à dire « ils sont nombreux », le chef devant
+    g.membres.slice(0, 4).forEach((m, i) => {
+      const a = apparenceCreature(m.monstre); if (!a) return;
+      const c = monde.caseLibre(carte, i ? [g.case[0] - (i & 1), g.case[1] - (i >> 1 & 1)] : g.case, x => this.obstacle(x) || prises.some(q => memes(q, x)) || (this.moi ? memes(this.moi.case, x) : false)); if (!c) return;
+      prises.push(c);
+      const pion = vue.ajouter(`g:${g.uid}:${i}`, a, { case: c, camp: 'ennemi', regard: (['SO', 'SE', 'SO', 'NE'] as const)[(i + g.membres.length) % 4], echelle: i ? 0.86 : 1 });
+      pions.push(pion);
+    });
+    if (!pions.length) return;
+    const v: GroupeVu = { etat: g, pions, maison: place?.maison ?? g.case, rayon: place?.rayon ?? 3, prochain: vue.scene.time.now + 1500 + Math.random() * 5000 };
+    this.groupes.set(g.uid, v);
+    this.etiqueterGroupe(v);
+  }
+  private etiqueterGroupe(g: GroupeVu): void {
+    const d = monde.difficulte(jeu.compte, g.etat), total = g.etat.membres.reduce((s, m) => s + m.niveau, 0), n = g.etat.membres.length, arrivage = monde.arrivage(g.etat, jeu.compte.monde.temps);
+    g.pions[0]!.etiquette(n > 1 ? `Niveau ${total} (×${n})` : `Niveau ${total}`, g.etat.rare ? 0xffd23f : NOTES[d.note], 12.5);
+    // Une étoile d'or par tranche d'Arrivage ; les rares en ont une grande, d'une autre couleur
+    g.pions[0]!.marqueurs([...(g.etat.rare ? [{ fx: 'etoile', teinte: 0xff9a3d }] : []), ...Array.from({ length: Math.floor(arrivage / 34) + (arrivage >= 5 ? 1 : 0) }, () => ({ fx: 'etoile' }))]);
+  }
+
+  private poserPassages(vue: VueCarte, carte: CarteJouable): PassageVu[] {
+    const porte = D.zone(carte.zone).biome.decors.find(d => d.usage === 'donjon')?.id;
+    return monde.passages(jeu.compte, carte.id).map(q => {
+      const nom = q.passage.moyen === 'porte' && this.versDonjon(q.passage) && porte && image(porte) ? porte : DESSINS[q.passage.moyen], im = nom ? image(nom) : undefined;
+      return { def: q.passage, case: q.case, acces: q.acces, possible: q.possible, raison: q.raison, objet: im ? vue.poser(im, q.case, { k: 0, hauteur: Math.min(im.h / 3.2, 170) }) : null };
+    });
+  }
+  private versDonjon(d: PassageDef): string | null { return D.tout.donjons.find(x => x.salles.some(s => s.carte.id === d.vers) || x.sallesBoss.id === d.vers)?.id ?? null; }
+
+  private poserRecoltes(vue: VueCarte, carte: CarteJouable): void {
+    for (const r of monde.pointsDeRecolte(jeu.compte, carte.id)) {
+      const im = image(r.ressource.dessin); if (!im) continue;
+      const lieu = carte.recoltes.find(x => x.uid === r.uid)?.eau ?? r.case, vu = this.recoltes.get(r.uid);
+      if (vu && vu.pleine === r.pleine) continue;
+      vu?.objet.detruire();
+      this.recoltes.set(r.uid, { uid: r.uid, objet: poserRecolte(vue, im, lieu, r.pleine), pleine: r.pleine, case: r.case, dessin: lieu });
+    }
+  }
+  private montrerSorties(vue: VueCarte, carte: CarteJouable): void { vue.calques.poser('sorties', carte.sorties.flatMap(s => s.cases), 'sortie'); }
+
+  /** Les signes au-dessus des habitants. */
+  private majSignaux(): void {
+    for (const h of this.habitants.values()) {
+      const m = systeme.marqueurPnj(jeu.compte, jeu.artisan, h.def.id);
+      h.pion.signal(m === 'a-prendre' ? '!' : m === 'a-rendre' ? '?' : m === 'etape' ? '…' : null, m === 'a-rendre' ? 0x8df07a : m === 'etape' ? 0x9fd8ff : 0xffd23f);
+    }
+  }
+
+  // --- Marcher ------------------------------------------------------------------------------------------------------------
+  private obstacle(c: Case): boolean {
+    for (const h of this.habitants.values()) if (memes(h.case, c)) return true;
+    for (const r of this.recoltes.values()) if (r.dessin === r.case && r.pleine && memes(r.case, c)) return true;
+    return false;
+  }
+  private aller(vers: Case, puis: (() => void) | null = null, contre = false): boolean {
+    const { carte, moi, vue } = this;
+    if (!carte || !moi || !vue || this.occupe) return false;
+    const de = moi.prochaineCase(); let chemin: Case[] | null = null;
+    if (contre) {
+      if (loin(moi.case, vers) <= 1 && !moi.enMarche) { puis?.(); return true; }
+      const autour = ([[1, 0], [0, 1], [-1, 0], [0, -1]] as const).map(([x, y]): Case => [vers[0] + x, vers[1] + y]).filter(c => vue.terrain(c) === 'sol' && !this.obstacle(c));
+      for (const c of autour) { const k = memes(c, de) ? [de] : monde.chemin(carte, de, c, x => this.obstacle(x)); if (k && (!chemin || k.length < chemin.length)) chemin = k; }
+    } else chemin = monde.chemin(carte, de, vers, x => this.obstacle(x));
+    if (!chemin) return false;
+    const but = chemin[chemin.length - 1]!, n = this.entree;
+    this.intention = puis;
+    vue.calques.poser('destination', [but], 'destination');
+    vue.camera.suivre(() => (this.moi ? { x: this.moi.pieds.x, y: this.moi.pieds.y - 30 } : null));
+    const suite = moi.bifurquer(chemin);
+    this.suivreTrace(chemin);
+    void suite.then(() => {
+      if (n !== this.entree || !this.moi || !memes(this.moi.case, but)) return;
+      this.vue?.calques.poser('destination', [], 'destination');
+      const f = this.intention; this.intention = null;
+      this.noterPosition();
+      if (f) f(); else this.sortie(but);
+    });
+    return true;
+  }
+  /** La brigade suit, un pas derrière l'autre. */
+  private suivreTrace(chemin: readonly Case[]): void {
+    const de = chemin[0]!, k = this.trace.findIndex(c => memes(c, de)), piste = [...(k >= 0 ? this.trace.slice(0, k) : this.trace), ...chemin];
+    this.trace = piste.slice(-24);
+    this.suiveurs.forEach((s, i) => {
+      const but = piste.length - 2 - i; if (but < 0) return;
+      const ici = s.prochaineCase(); let d = -1;
+      for (let j = but; j >= 0; j--) if (memes(piste[j]!, ici)) { d = j; break; }
+      const route = d >= 0 ? piste.slice(d, but + 1) : (this.carte && monde.chemin(this.carte, ici, piste[but]!, x => this.obstacle(x))) || [ici];
+      if (route.length > 1) setTimeout(() => { if (!s.detruit) void s.bifurquer(route); }, 110 * (i + 1));
+    });
+  }
+  private noterPosition(): void {
+    if (!this.moi || !this.carte) return;
+    for (const a of systeme.brigade(jeu.compte)) a.position = { carte: this.carte.id, case: [...this.moi.case], regard: this.moi.corps.direction };
+  }
+
+  /** Une case de bord : on passe chez le voisin, à la même hauteur. */
+  private sortie(c: Case): void {
+    const s = this.carte?.sorties.find(x => x.cases.some(q => memes(q, c)));
+    if (s) void this.changer(s.vers, s.bord, c);
+  }
+  private async changer(vers: string, bord: Bord, c: Case): Promise<void> {
+    if (this.occupe || !this.carte) return;
+    this.occupe = true;
+    let la: Case | undefined;
+    try {
+      const v = monde.carte(vers), porte = v.sorties.find(s => s.vers === this.carte!.id) ?? v.sorties.find(s => s.bord === OPPOSE[bord]), axe = bord === 'N' || bord === 'S' ? 0 : 1;
+      la = porte?.cases.slice().sort((a, b) => Math.abs(a[axe] - c[axe]) - Math.abs(b[axe] - c[axe]))[0];
+    } catch (e) { console.error('[exploration] voisine illisible', vers, e); }
+    const r = systeme.arriver(jeu.compte, { carte: vers, ...(la ? { case: la } : {}), regard: ENTREE[OPPOSE[bord]], moyen: 'marche' });
+    this.occupe = false;
+    if (!r.ok) { ui.message(r.raison!, 'refus'); return; }
+    await this.entrer();
+  }
+
+  // --- Agir ---------------------------------------------------------------------------------------------------------------
+  private async parler(h: HabitantVu): Promise<void> {
+    if (!this.moi || this.occupe) return;
+    this.occupe = true;
+    this.moi.regarderVers(h.case); h.pion.regarderVers(this.moi.case);
+    son.jouer('dialogue');
+    try {
+      const { compte, artisan } = jeu;
+      await ui.dialogue(h.def, systeme.dialogue(compte, artisan, h.def));
+    } catch (e) { console.error('[exploration] dialogue', h.def.id, e); } finally { this.occupe = false; }
+    h.pion.orienter(h.regard);
+    this.rafraichir();
+  }
+  private async recolter(uid: string): Promise<void> {
+    const r = this.recoltes.get(uid), { carte, moi, vue } = this, point = carte && monde.pointsDeRecolte(jeu.compte, carte.id).find(x => x.uid === uid);
+    if (!r || !carte || !moi || !vue || !point || this.occupe) return;
+    if (!point.pleine) { ui.message('Il n’y a plus rien ici pour le moment. Ça repoussera.', 'info'); return; }
+    const peut = systeme.peutRecolter(jeu.artisan, point.ressource);
+    if (!peut.ok) { ui.message(peut.raison!, 'refus'); return; }
+    this.occupe = true;
+    moi.regarderVers(r.dessin);
+    const geste = GESTES[point.ressource.metier];
+    for (let i = 0; i < 2 && !moi.detruit; i++) { son.jouer(geste); await moi.animer('attaque', { duree: 560, vers: memes(r.dessin, moi.case) ? undefined : r.dessin }); }
+    this.occupe = false;
+    if (moi.detruit) return;
+    const x = systeme.recolter(jeu.compte, jeu.artisan, carte.id, uid);
+    if (!x.ok) { ui.message(x.raison ?? 'La récolte a échoué.', 'refus'); return; }
+    son.jouer('butin');
+    let k = 0;
+    for (const o of x.objets ?? []) vue.flotter(`+${o.n} ${systeme.objet(o.ref).nom}`, moi, { teinte: 0xfff2d6, corps: 15, retard: 160 * k++ });
+    if (x.doublon) vue.flotter('Coup d’œil !', moi, { teinte: 0xffd23f, corps: 16, retard: 160 * k++ });
+    if (x.xp) vue.flotter(`+${nombre(x.xp)} XP de métier`, moi, { teinte: 0x9fd8ff, corps: 13, retard: 160 * k });
+    if (x.niveaux) { son.jouer('niveau'); ui.message(`${D.metier(point.ressource.metier).nom} : niveau ${systeme.niveauMetier(jeu.artisan, point.ressource.metier)} !`, 'succes'); }
+    this.poserRecoltes(vue, carte);
+  }
+  private async emprunter(q: PassageVu): Promise<void> {
+    if (this.occupe || !this.carte) return;
+    const { def } = q, donjon = this.versDonjon(def);
+    this.moi?.regarderVers(q.case);
+    if (def.moyen === 'four-banal') {
+      const r = systeme.allumerFour(jeu.compte, this.carte.id);
+      if (r.ok && r.nouveau) { son.jouer('four'); ui.annonce('Four allumé !', 'Tu pourras y revenir de partout', 'zone'); }
+      await ui.ouvrir('voyage', def.vers && def.vers !== this.carte.id ? { vers: def.vers } : {}); return;
+    }
+    if (donjon) { await ui.ouvrir('donjon', { donjon }); return; }
+    if (!q.possible) { ui.message(q.raison ?? 'Ce passage est fermé.', 'refus'); return; }
+    if (def.prix && !(await ui.confirmer(`Ce voyage coûte ${nombre(def.prix)} Blé.`, { titre: def.texte, oui: 'En route !', non: 'Pas maintenant' }))) return;
+    const r = systeme.arriver(jeu.compte, { carte: def.vers, ...(def.versCase ? { case: def.versCase } : {}), moyen: def.moyen, ...(def.prix ? { prix: def.prix } : {}) });
+    if (!r.ok) { ui.message(r.raison!, 'refus'); return; }
+    son.jouer(def.moyen === 'porte' || def.moyen === 'escalier' ? 'porte' : 'voyage');
+    await this.entrer();
+  }
+
+  /** Va au contact d'un groupe ; faux si l'on ne peut pas l'atteindre. */
+  rejoindre(uid: string, puis: () => void): boolean {
+    const g = this.groupes.get(uid);
+    if (!g) return false;
+    g.prochain = Infinity;
+    return this.aller(g.pions[0]!.case, () => { this.moi?.regarderVers(g.pions[0]!.case); puis(); }, true);
+  }
+  groupe(uid: string): EtatGroupe | null { return this.groupes.get(uid)?.etat ?? null; }
+  get position(): Case { return this.moi?.case ?? jeu.artisan.position.case; }
+
+  /** Montre un lieu de cette carte. */
+  montrer(c: Case): void { const v = this.vue; if (!v) return; v.camera.suivre(null); const q = v.point(c); v.camera.aller(q.x, q.y); v.calques.poser('montre', [c], 'cible'); setTimeout(() => v.calques.poser('montre', [], 'cible'), 3500); }
+
+  // --- Doigts -------------------------------------------------------------------------------------------------------------
+  private viser(px: number, py: number): { habitant?: HabitantVu; groupe?: GroupeVu; recolte?: RecolteVue; passage?: PassageVu; case: Case | null } {
+    const v = this.vue!, m = v.camera.versMonde(px, py), marge = 9 / v.camera.zoom, c = v.caseEn(m.x, m.y);
+    const h = v.pionEn(m.x, m.y, marge, q => q !== this.moi && !this.suiveurs.includes(q));
+    if (h?.id.startsWith('pnj:')) return { habitant: this.habitants.get(h.id.slice(4)), case: c };
+    if (h?.id.startsWith('g:')) { const g = [...this.groupes.values()].find(x => x.pions.includes(h)); if (g) return { groupe: g, case: c }; }
+    const dans = (o: Objet | null | undefined): boolean => { if (!o) return false; const b = o.image.getBounds(); return m.x > b.x - marge && m.x < b.right + marge && m.y > b.y - marge && m.y < b.bottom + marge; };
+    const recolte = [...this.recoltes.values()].filter(r => (c && memes(r.dessin, c)) || dans(r.objet)).sort((a, b) => b.objet.image.depth - a.objet.image.depth)[0];
+    if (recolte && (recolte.pleine || (c && memes(recolte.dessin, c)))) return { recolte, case: c };
+    const passage = this.passages.filter(q => (c && (memes(q.case, c) || memes(q.acces, c))) || dans(q.objet)).sort((a, b) => (b.objet?.image.depth ?? 0) - (a.objet?.image.depth ?? 0))[0];
+    return passage ? { passage, case: c } : { case: c };
+  }
+
+  readonly gestes: SuiteGestes = {
+    toucher: (x, y) => {
+      if (this.occupe || !this.vue || !this.carte || !this.moi) return;
+      const q = this.viser(x, y);
+      if (q.habitant) { const h = q.habitant; if (!this.aller(h.case, () => void this.parler(h), true)) this.refuser(); return; }
+      if (q.groupe) { son.jouer('toucher'); void ui.ouvrir('fiche-groupe', { carte: this.carte.id, groupe: q.groupe.etat.uid }); return; }
+      if (q.recolte) { const r = q.recolte, surPlace = r.dessin !== r.case; if (!this.aller(r.case, () => void this.recolter(r.uid), !surPlace && r.pleine)) this.refuser(); return; }
+      if (q.passage) { const s = q.passage; if (!this.aller(s.acces, () => void this.emprunter(s))) this.refuser(); return; }
+      let c = q.case;
+      if (!c || this.vue.terrain(c) !== 'sol' || this.obstacle(c)) {
+        // Un peu à côté : la case libre la plus proche, si elle est vraiment toute proche
+        const m = this.vue.camera.versMonde(x, y), vise: Case = c ?? [Math.round(m.x / 64 + m.y / 32), Math.round(m.y / 32 - m.x / 64)], pres = monde.caseLibre(this.carte, vise, k => this.obstacle(k));
+        c = pres && loin(pres, vise) <= 3 ? pres : null;
+      }
+      if (!c) { this.refuser(); return; }
+      if (memes(c, this.moi.case) && !this.moi.enMarche) { this.sortie(c); return; }
+      son.jouer('toucher');
+      if (!this.aller(c)) this.refuser();
+    },
+    appuiLong: (x, y) => {
+      if (this.occupe || !this.vue || !this.carte) return;
+      const q = this.viser(x, y);
+      if (q.groupe) void ui.ouvrir('fiche-groupe', { carte: this.carte.id, groupe: q.groupe.etat.uid });
+      else if (q.recolte) { const d = monde.pointsDeRecolte(jeu.compte, this.carte.id).find(r => r.uid === q.recolte!.uid)?.ressource; if (d) ui.message(`${d.nom} : ${D.metier(d.metier).nom}, niveau ${d.niveau}.`, 'info'); }
+      else if (q.passage) ui.message(q.passage.def.texte, 'info');
+      else if (q.habitant) ui.message(q.habitant.def.titre ? `${q.habitant.def.nom}, ${q.habitant.def.titre}.` : q.habitant.def.nom, 'info');
+    },
+    glisser: (dx, dy) => { const c = this.vue?.camera; if (c) { c.suivre(null); c.glisser(dx, dy); } },
+    lacher: (x, y) => this.vue?.camera.lacher(x, y),
+    pincer: (f, x, y) => this.vue?.camera.pincer(f, x, y),
+    survol: p => {
+      const v = this.vue; if (!v || !p) { this.p.scene.game.canvas.style.cursor = ''; v?.calques.poser('survol', [], 'viseur'); return; }
+      const q = this.viser(p.x, p.y), sur = !!(q.habitant || q.groupe || q.recolte || q.passage);
+      this.p.scene.game.canvas.style.cursor = sur ? 'pointer' : '';
+      v.pointee = q.case; v.calques.poser('survol', !sur && q.case && v.terrain(q.case) === 'sol' ? [q.case] : [], 'viseur');
+    }
+  };
+  private refuser(): void { son.jouer('refus'); ui.message('Impossible d’aller là.', 'refus'); }
+
+  // --- Vivre --------------------------------------------------------------------------------------------------------------
+  maj(t: number, dt: number): void {
+    const { vue, moi, carte } = this;
+    if (!vue || !moi || !carte) return;
+    if (!this.derniereCase || !memes(this.derniereCase, [Math.round(moi.cx), Math.round(moi.cy)])) {
+      this.derniereCase = [Math.round(moi.cx), Math.round(moi.cy)];
+      if (moi.enMarche) son.jouer(pasPour(carte.matieres[this.derniereCase[1]]?.[this.derniereCase[0]] ?? ''));
+    }
+    if (!this.occupe) for (const g of this.groupes.values()) if (t > g.prochain) this.promener(g, t);
+    this.seconde += dt;
+    if (this.seconde < 1000) return;
+    const s = this.seconde / 1000; this.seconde = 0;
+    systeme.avancerTemps(jeu.compte, Math.min(s, 5));
+    const h = monde.heure(jeu.compte.monde.temps);
+    this.p.ciel?.heure(h.heure); son.moment(h.moment);
+    ui.majHud();
+    this.rafraichir();
+  }
+  /** Remet l'écran d'accord avec le compte : signes, récoltes, groupes, tenue. */
+  rafraichir(): void {
+    const { vue, carte } = this;
+    if (!vue || !carte || this.occupe) return;
+    this.poserRecoltes(vue, carte);
+    const la = monde.groupes(jeu.compte, carte.id), ids = new Set(la.map(g => g.uid));
+    for (const [uid, g] of this.groupes) if (!ids.has(uid)) { g.pions.forEach(q => vue.retirer(q.id)); this.groupes.delete(uid); }
+    for (const g of la) if (!this.groupes.has(g.uid)) this.ajouterGroupeCharge(vue, carte, g);
+    if (!this.aRafraichir) return;
+    this.aRafraichir = false;
+    this.majSignaux();
+    for (const g of this.groupes.values()) this.etiqueterGroupe(g);
+    const s = signatureBrigade();
+    if (s !== this.signature) { this.signature = s; void this.rhabiller(); }
+  }
+  private ajouterGroupeCharge(vue: VueCarte, carte: CarteJouable, g: EtatGroupe): void {
+    void chargerCreatures(this.p.scene, g.membres.map(m => D.monstre(m.monstre).dessin)).then(() => { if (this.vue === vue && !this.groupes.has(g.uid)) this.ajouterGroupe(vue, carte, g); });
+  }
+  /** La tenue, le chef ou la brigade ont changé : on redessine sans changer de carte. */
+  private async rhabiller(): Promise<void> {
+    const vue = this.vue, brigade = systeme.brigade(jeu.compte), vus = await Promise.all(brigade.map(b => apparenceArtisan(this.p.scene, b as ArtisanVu)));
+    if (!vue || this.vue !== vue || !this.carte) return;
+    for (const q of [this.moi, ...this.suiveurs]) if (q) vue.retirer(q.id);
+    this.moi = null; this.suiveurs = [];
+    this.poserBrigade(vue, this.carte, brigade, vus);
+  }
+  private promener(g: GroupeVu, t: number): void {
+    const { carte, vue } = this;
+    if (!carte || !vue) return;
+    g.prochain = t + 4000 + Math.random() * 6500;
+    const chef = g.pions[0]!, r = Math.max(1, Math.min(4, g.rayon)), but: Case = [g.maison[0] + Math.round((Math.random() * 2 - 1) * r), g.maison[1] + Math.round((Math.random() * 2 - 1) * r)], prises: Case[] = [...this.groupes.values()].filter(x => x !== g).flatMap(x => x.pions.map(q => q.case));
+    const occupee = (x: Case) => this.obstacle(x) || prises.some(q => memes(q, x)) || carte.sorties.some(s => s.cases.some(q => memes(q, x)));
+    g.pions.forEach((q, i) => {
+      const vers = monde.caseLibre(carte, i ? [but[0] - (i & 1), but[1] - (i >> 1 & 1)] : but, occupee); if (!vers) return;
+      const k = monde.chemin(carte, q.case, vers, x => this.obstacle(x));
+      if (!k || k.length < 2 || k.length > 8) { prises.push(q.case); return; }
+      prises.push(vers);
+      setTimeout(() => { if (!q.detruit) void q.marcher(k, 430); }, i * 260);
+    });
+    g.etat.case = [...chef.case];
+  }
+  recadrer(): void { if (this.moi && this.vue) this.vue.camera.poser(this.moi.pieds.x, this.moi.pieds.y - 30); }
+}
+
+/** Une ressource : entière, ou coupée court quand elle est vide. */
+function poserRecolte(vue: VueCarte, im: Image, c: Case, pleine: boolean): Objet {
+  const o = vue.poser(im, c, { hauteur: Math.min(im.h / 3.2, 58), k: 0.5, ombre: true });
+  if (!pleine) { o.image.setCrop(0, im.h * 0.7, im.w, im.h * 0.3); o.image.setTint(0xb8a88c); }
+  return o;
+}
+const signatureBrigade = (): string => JSON.stringify(systeme.brigade(jeu.compte).map(a => [a.id, a.apparence, Object.values(a.equipement ?? {}).map(o => o?.ref ?? '')]));
+export const directionEntre = directionVers;

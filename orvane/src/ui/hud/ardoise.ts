@@ -13,7 +13,7 @@ import { texteApercu, type Ligne } from './texte-apercu';
 
 const LIGNES_MAX = 4;
 const LANCERS: Record<SortDef['lancer'], string> = { libre: '', ligne: 'en ligne', diagonale: 'en diagonale', 'ligne+diagonale': 'en ligne ou en diagonale' };
-export const faitsSort = (s: SortDef, rayonMax = s.rayon.max): string =>
+const faitsSort = (s: SortDef, rayonMax = s.rayon.max): string =>
   [`${s.cm} CM`, texteRayon({ ...s.rayon, max: rayonMax }), LANCERS[s.lancer], s.vue || rayonMax < 2 ? '' : 'par-dessus les obstacles'].filter(Boolean).join(', ');
 
 const ligne = (l: Ligne, etat: EtatCombat): HTMLElement => {

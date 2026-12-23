@@ -23,7 +23,9 @@ export function creerBarre(g: Gestes): { racine: HTMLElement; maj(c: Combattant,
 
   const icone = (c: CaseBarre, qui: Combattant): HTMLElement => {
     if (c.objet) return D.existe('objet', c.objet.ref) ? iconeObjet(D.objet(c.objet.ref), 44) : iconeUi('menu-boutique', 44);
-    const s = qui.sorts.find(x => x.id === c.id);
+    // Le Coup d'outil montre l'outil : dans le contenu, son identifiant commence par celui de l'objet.
+    const s = qui.sorts.find(x => x.id === c.id), outil = c.emplacement === 0 ? c.id.slice(0, c.id.lastIndexOf('.')) : '';
+    if (outil && D.existe('objet', outil)) return iconeObjet(D.objet(outil), 46);
     return s ? iconeSort(s, 46) : iconeUi('ui-epee', 44);
   };
   const dessiner = (c: CaseBarre, qui: Combattant): HTMLElement => {

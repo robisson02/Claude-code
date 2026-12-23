@@ -4,7 +4,8 @@
     plan_atlas.py        puis   atlas.py [nom…]
 
 Atlas fixes : icônes d'objets (i:…), sorts par classe (s:…), icônes d'interface (u:…), effets (fx-…), chapeaux (h:…) et ustensiles (o:…).
-Les atlas de zones (créatures, décors) et les portraits s'ajoutent à partir de donnees/ et docs/casting/ (voir zones()).
+Atlas de zones, d'après docs/casting/ : c-<zone> (créatures, boss, habitants dessinés) et d-<zone> (décors, récoltes) ; « commis » : les sbires des Enseignes et les voyageurs.
+Un décor pas encore peint est remplacé par son cousin teinté (cousins.py).
 """
 import glob, json, os
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(os.path.dirname(ICI)); IMAGES = os.path.join(RACINE, "art", "images")
@@ -39,9 +40,55 @@ def fixes():
     return plan
 
 
+CASE = 64 * 3.2                                            # pixels d'atlas par case de hauteur (FINESSE_DECOR, src/rendu/decors.ts)
+HAUTS = {}
+for f in glob.glob(os.path.join(RACINE, "art", "listes", "*.json")):
+    L = json.load(open(f, encoding="utf-8"))
+    for pl in (L if isinstance(L, list) else L.get("planches", [L])):
+        for c in pl.get("cases", []):
+            if c.get("haut"): HAUTS.setdefault(c["nom"], c["haut"])
+
+
+def zones():
+    plan, vus, dec_vus = {}, set(), set(); D = set(fichiers("decors")); M = set(fichiers("monstres")); B = set(fichiers("boss"))
+    castings = {os.path.basename(f)[:-5]: json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob(os.path.join(RACINE, "docs", "casting", "*.json")))}
+    boss_de = {}
+    for z, d in castings.items():
+        if z[0] == "_": continue
+        boss = d.get("boss"); boss = boss if isinstance(boss, list) else [boss] if boss else []
+        # (id, taille) : hauteur en pixels proportionnelle à la taille à l'écran, bornée
+        cr = [(m["id"], m.get("taille", 1)) for m in d.get("monstres", []) + d.get("invites", [])] + [(b["id"], b.get("taille", 2)) for b in boss]
+        if d.get("compagnon"): cr.append((d["compagnon"]["id"], .7))
+        cr += [(p["id"], p.get("taille", 1)) for p in d.get("pnj", []) if p["id"] in M]
+        ims = []
+        for i, t in cr:
+            src = f"boss/{i}" if i in B else f"monstres/{i}" if i in M else None
+            if src is None or i in vus: continue
+            vus.add(i); ims.append({"nom": i, "source": src, "haut": round(min(440, max(190, 236 * t)))})
+        plan[f"c-{z}"] = {"max": 2048, "qualite": 86, "images": ims}
+        dd = []
+        for x in d.get("decors", []):
+            dd.append({"nom": x["id"], "source": ("decors/" if x["id"] in D else "cousins/") + x["id"], "haut": HAUTS.get(x["id"]) or round(x.get("hauteur", 1) * CASE)})
+        for x in d.get("recoltes", []):
+            if x["id"] in dec_vus: continue
+            dd.append({"nom": x["id"], "source": ("decors/" if x["id"] in D else "cousins/") + x["id"], "haut": min(HAUTS.get(x["id"]) or 154, 176)})
+        dec_vus |= {x["nom"] for x in dd}; plan[f"d-{z}"] = {"max": 2048, "qualite": 84, "images": dd}
+    # Ce qui reste : le chien boss final et ses deux aides, les sbires et les voyageurs
+    for i in ("colissos", "metrognome-presse", "neon-relais"):
+        if i in B and i not in vus: vus.add(i); plan["c-grand-fournil"]["images"].append({"nom": i, "source": f"boss/{i}", "haut": 440 if i == "colissos" else 300})
+    plan["commis"] = {"max": 2048, "qualite": 86, "images": [{"nom": i, "source": f"monstres/{i}", "haut": 226} for i in sorted(M - vus)]}
+    plan["communs"] = {"max": 2048, "images": [{"nom": i, "source": f"decors/{i}", "haut": HAUTS.get(i) or FIXES_COMMUNS[i]} for i in sorted(D - dec_vus) if i in FIXES_COMMUNS or HAUTS.get(i)]}
+    return plan
+
+
+# Les seize premiers décors communs, à l'œil
+FIXES_COMMUNS = {"pommier": 471, "rochers": 235, "mur-pierres": 194, "meule-paille": 256, "maison-normande": 594, "puits": 308, "etal": 348, "lanterne": 358, "four-pain": 348, "pancarte": 235, "caisses": 204, "tonneau": 174,
+                 "touffe-herbe": 102, "fleurs-champs": 102, "cailloux-fougere": 86, "cloture": 154}
+
+
 if __name__ == "__main__":
     chemin = os.path.join(RACINE, "art", "atlas.json"); ancien = json.load(open(chemin, encoding="utf-8")) if os.path.exists(chemin) else {}
-    plan = {**ancien, **fixes()}
+    plan = {**ancien, **fixes(), **zones()}; plan.pop("proto-monstres", None)
     for nom, a in plan.items():
         manque = [e["source"] for e in a["images"] if not existe(e["source"])]
         if manque: print(nom, "images absentes :", *manque)

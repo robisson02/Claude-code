@@ -2,12 +2,11 @@
 // sans oreille (mesures et spectrogrammes). tests/audio/controle.mjs s'en sert aussi.
 import { son } from '../src/audio';
 import { Ambiances, rendreLit, type Moment } from '../src/audio/ambiances';
-import { canauxDe, fabriquer } from '../src/audio/banque';
+import { canauxDe, fabriquerEffet } from '../src/audio/banque';
 import { NIVEAUX, crete, force } from '../src/audio/finition';
-import { AMBIANCES, EFFETS, MUSIQUES, NOMS_EFFETS, ficheEffet, type NomAmbiance, type NomEffet, type NomMusique } from '../src/audio/manifeste';
+import { AMBIANCES, EFFETS, MUSIQUES, NOMS_EFFETS, ficheEffet, versionsDe, type NomAmbiance, type NomEffet, type NomMusique } from '../src/audio/manifeste';
 import { Musique } from '../src/audio/musique';
 import { rendrePiece } from '../src/audio/nappes';
-import { RECETTES } from '../src/audio/recettes';
 import { Regie, VOIX_MAX, brancherSortie } from '../src/audio/regie';
 
 // --- Mesurer --------------------------------------------------------------------------------------------------------------
@@ -66,10 +65,10 @@ function dessiner(g: CanvasRenderingContext2D, b: AudioBuffer, X: number, Y: num
   }
 }
 const cibleDe = (nom: NomEffet): number => NIVEAUX[ficheEffet(nom)?.niveau ?? 'normal'];
-const effet = (nom: NomEffet, v = 0, sr = 48000): Promise<AudioBuffer | null> => fabriquer(nom, RECETTES[nom], v, sr, cibleDe(nom));
+const effet = (nom: NomEffet, v = 0, sr = 48000): Promise<AudioBuffer | null> => fabriquerEffet(nom, v, sr, () => true);
 /** Rend et mesure tous les bruitages, et les dessine sur une seule planche. */
 async function toutMesurer(toile: HTMLCanvasElement): Promise<Mesure[]> {
-  const liste = NOMS_EFFETS.flatMap(nom => Array.from({ length: ficheEffet(nom)?.variantes ?? 1 }, (_, v) => ({ nom, v }))), colonnes = 8, L = 190, H = 84, mesures: Mesure[] = [];
+  const liste = NOMS_EFFETS.flatMap(nom => Array.from({ length: versionsDe(ficheEffet(nom)) }, (_, v) => ({ nom, v }))), colonnes = 8, L = 190, H = 84, mesures: Mesure[] = [];
   toile.width = colonnes * (L + 8) + 8; toile.height = Math.ceil(liste.length / colonnes) * (H + 50) + 8;
   const g = toile.getContext('2d')!;
   g.fillStyle = '#0D2D2A'; g.fillRect(0, 0, toile.width, toile.height); g.font = '12px system-ui, sans-serif';
@@ -113,7 +112,7 @@ async function jouer(nom: NomEffet): Promise<void> {
   g.fillStyle = '#0D141C'; g.fillRect(0, 0, toile.width, toile.height); dessiner(g, b, 0, 0, 640, 168, Math.max(0.3, b.duration));
 }
 el('h2', 'Musiques'); choix<NomMusique>([[null, 'silence'], ...Object.entries(MUSIQUES).map(([id, f]) => [id as NomMusique, f.texte] as const)], id => { son.musique(id); }, null);
-el('h2', 'Fonds naturels'); choix<NomAmbiance>([[null, 'celui de la nappe'], ...Object.entries(AMBIANCES).map(([id, t]) => [id as NomAmbiance, t] as const)], nom => { son.ambiance(nom); }, null);
+el('h2', 'Fonds naturels'); choix<NomAmbiance>([[null, 'celui de la nappe'], ...Object.entries(AMBIANCES).map(([id, f]) => [id as NomAmbiance, f.texte] as const)], nom => { son.ambiance(nom); }, null);
 el('h2', 'Heure'); choix<Moment>([['aube', ''], ['jour', ''], ['soir', ''], ['nuit', '']], m => { if (m) son.moment(m); }, 'jour');
 for (const famille of [...new Set(Object.values(EFFETS).map(f => f.famille))]) {
   el('h2', famille[0]!.toUpperCase() + famille.slice(1)); const g = el('div', '', page, 'grille');
@@ -134,7 +133,7 @@ const enBase64 = (x: Float32Array): string => { const o = new Uint8Array(x.buffe
 const chronometrer = async (f: () => Promise<AudioBuffer | null>) => { const t = performance.now(), b = await f(); return b && { ms: performance.now() - t, sr: b.sampleRate, canaux: canauxDe(b).map(enBase64) }; };
 Object.assign(window, {
   son, Regie, Musique, Ambiances, brancherSortie, planche, VOIX_MAX,
-  effets: NOMS_EFFETS.map(nom => ({ nom, variantes: ficheEffet(nom)?.variantes ?? 1, niveau: ficheEffet(nom)?.niveau ?? 'normal', famille: ficheEffet(nom)?.famille })),
+  effets: NOMS_EFFETS.map(nom => ({ nom, variantes: versionsDe(ficheEffet(nom)), niveau: ficheEffet(nom)?.niveau ?? 'normal', famille: ficheEffet(nom)?.famille })),
   toutMesurer: async () => { const m = await toutMesurer(planche); montrer(m); return m; },
   rendreEffet: (nom: NomEffet, v = 0, sr = 48000) => chronometrer(() => effet(nom, v, sr)),
   rendreNappe: (nom: NomMusique) => chronometrer(() => rendrePiece(nom)),

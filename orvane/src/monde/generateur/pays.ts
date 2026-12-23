@@ -264,7 +264,7 @@ export function appliquerTraits(e: Ebauche): void {
   if (T.has('plage') && !(ctx.biome.style === 'cote' || ctx.biome.style === 'baie')) { if (!mer(e, 5, 3)) anse(e, 7.5, 3); }
   if (T.has('quai')) quai(e);
   if (T.has('gouffre')) { const p = placeLibre(e, 6.4, { min: 3, bord: 0.35 }); if (p) { creuserRond(e, { ...p, irregulier: 0.28 }, 'vide'); for (let k = 0; k < 5; k++) { const w = alea.suivant() * 6.28; grappe(e, p.u + Math.cos(w) * (p.r + 1.8), p.v + Math.sin(w) * (p.r + 1.8), 2, cat.roche, { menus: cat.menus, grand: false }); } } }
-  if (T.has('cour')) fermerCour(e);
+  if (T.has('cour') && !fermerCour(e)) eleverRuines(e, 1);
   if (T.has('jardin')) dessinerJardin(e);
   if (T.has('cimetiere')) creuserTombes(e);
   if (T.has('champs')) planterChamps(e, 3);

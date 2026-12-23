@@ -1,6 +1,6 @@
 // Page d'essai des panneaux du monde (développement seulement).
-// Adresse : ?panneau=fiche-groupe&rang=3&brigade=2&props={…}&clic=sélecteur;sélecteur&calme=1&vide=1
-// rang : la zone où l'on en est (ordre de zones-ordre.json) ; vide : un compte tout neuf ; reel : le contenu du jeu, sans les fiches.
+// Adresse : ?panneau=fiche-groupe&rang=3&brigade=2&props={…}&cas=porte,cle&clic=sélecteur;sélecteur&calme=1&vide=1
+// rang : la zone où l'on en est (ordre de zones-ordre.json) ; vide : un compte tout neuf ; reel : le contenu du jeu, sans les fiches ; cas : voir SITUATIONS.
 import { systeme } from '../src/systeme';
 import { jeu } from '../src/noyau/jeu';
 import { bus } from '../src/noyau/bus';
@@ -100,11 +100,33 @@ if (q.has('monde')) void (async () => {
   document.body.append(boite);
 })();
 
-// ?avant=… : quelques lignes de code avant d'ouvrir le panneau (poser l'artisan devant une porte, remplir son sac…)
-if (q.has('avant')) new Function('jeu', 'systeme', 'D', 'compte', 'a', q.get('avant')!)(jeu, systeme, D, compte, compte.artisans[0]);
+const panneau = q.get('panneau') ?? 'fiche-groupe', demandes = q.has('props') ? JSON.parse(q.get('props')!) as Record<string, unknown> : null;
 
-const panneau = q.get('panneau') ?? 'fiche-groupe';
-const props = q.has('props') ? JSON.parse(q.get('props')!) : panneau === 'fiche-groupe' ? groupeDEssai() : {};
+/** Les situations de l'adresse (?cas=porte,cle) : elles s'appliquent dans l'ordre, avant d'ouvrir le panneau. */
+const SITUATIONS: Record<string, () => void> = {
+  personne: () => { compte.artisans.length = 0; compte.brigade.length = 0; },
+  porte: () => { for (const a of compte.artisans) a.position.carte = donjon().porte.carte; },
+  cle: () => donner(donjon().cle, 1),
+  visite: () => { SITUATIONS.porte!(); SITUATIONS.cle!(); systeme.entrerDonjon(compte, donjon().id, 0); compte.monde.donjonEnCours!.salle = Math.min(2, donjon().salles.length); },
+  pause: () => { SITUATIONS.visite!(); systeme.sortirDonjon(compte); },
+  loin: () => { for (const a of compte.artisans) a.position.carte = D.zone(ici!).cartes.find(k => k.role !== 'village')!.id; },
+  commande: () => { const c = systeme.commandeDuJour(compte); donner(c.objet.id, c.n); },
+  rendre: () => { const a = compte.artisans[0]!, k = D.tout.quetes.find(x => x.zone === ici && x.type === 'principale')!, e = k.etapes.at(-1)!; a.quetes[k.id] = { etat: 'encours', etape: e.id, compteurs: e.objectifs.map(o => ('n' in o ? Number(o.n) : 1)) }; },
+  concours: () => { compte.monde.concours = { cote: 1240, victoires: 9, defaites: 3, serie: 4 }; },
+  service: () => {
+    systeme.commencerService(compte);
+    const s = compte.monde.serviceSansFin!, gens = compte.artisans.map(a => ({ nom: a.nom, classe: a.classe, niveau: a.niveau }));
+    s.meilleurEtage = 9;
+    Object.assign(s, { palmares: [{ etage: 9, temps: 10, artisans: gens }, { etage: 4, temps: 4, artisans: gens.slice(0, 1) }] });
+    s.enCours = { etage: 7, recettes: ['pate-levee', 'cafe-serre', 'pate-levee', 'coup-de-feu', 'croute-doree'], contraintes: ['monstres-epices', 'vaisselle-fragile', 'monstres-epices', 'cuisson-lente', 'service-rapide'] };
+  },
+  etage: () => { SITUATIONS.service!(); const e = compte.monde.serviceSansFin!.enCours!; e.recettes.push('coup-de-feu'); e.contraintes.push('sans-pain'); }
+};
+const donjon = () => D.donjon(typeof demandes?.donjon === 'string' ? demandes.donjon : D.zone(ici!).donjons[0]!);
+const donner = (ref: string, n: number): void => void systeme.ajouterObjet(compte.artisans[0]!, { uid: ref, ref, n });
+for (const nom of (q.get('cas') ?? '').split(',').filter(Boolean)) if (Object.hasOwn(SITUATIONS, nom)) SITUATIONS[nom]!(); else console.error(`Situation inconnue : ${nom}`);
+
+const props = demandes ?? (panneau === 'fiche-groupe' ? groupeDEssai() : {});
 if (!panneauExiste(panneau)) console.error(`Panneau pas encore écrit : ${panneau}`);
 void ouvrirPanneau(panneau, props);
 const clics = (q.get('clic') ?? '').split(';').filter(Boolean);

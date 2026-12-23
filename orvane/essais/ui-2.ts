@@ -5,6 +5,7 @@ import { jeu } from '../src/noyau/jeu';
 import { bus } from '../src/noyau/bus';
 import { contenuCourant } from '../src/donnees';
 import { ui } from '../src/ui';
+import { xpMetierNiveau } from '../src/systeme/metiers';
 import { ouvrirPanneau } from '../src/ui/panneaux';
 import type { CaracObjet, EmplacementObjet, ObjetDef, PanoplieDef, SortDef } from '../src/types/contenu';
 import type { ClasseId } from '../src/types/commun';
@@ -90,7 +91,8 @@ if (!neuf) {
   c.objets.forEach(o => { if (o.type === 'consommable' && o.niveau <= 70) donner(o.id, 1 + (o.id.length * 7) % 12); if (o.type === 'epice' && o.epice!.niveauEpice < 3 && o.id.length % 2) donner(o.id, 1 + o.id.length % 5); });
   donner('essai-cahier');
   systeme.marquerVus(moi, moi.sac.slice(6).map(o => o.uid));
-  for (const [m, n] of [['moissonneur', 34], ['cueilleur', 22], ['cuisinier', 41], ['outilleur', 28], ['couturier', 12]] as const) moi.metiers[m] = { niveau: n, xp: 0 };
+  for (const [m, n] of [['moissonneur', 34], ['cueilleur', 22], ['cuisinier', 41], ['outilleur', 28], ['couturier', 12]] as const) moi.metiers[m] = { niveau: n, xp: Math.round(xpMetierNiveau(n) + (xpMetierNiveau(n + 1) - xpMetierNiveau(n)) * (n % 7) / 8) };
+  compte.artisans.forEach((x, i) => { x.xp = Math.round(systeme.xpNiveau(x.niveau) + (systeme.xpNiveau(x.niveau + 1) - systeme.xpNiveau(x.niveau)) * (.64 - .17 * i)); });
   for (const id of ['essai-a', 'essai-b', 'essai-c']) compte.succes[id] = { obtenu: 1 };
   compte.bestiaire['mouton-sale'] = { vu: true, vaincus: 12 };
   compte.monde.temps = 5 * 1440 + 700;
@@ -98,7 +100,7 @@ if (!neuf) {
   for (const [ref, n, k] of [['avoine-folle', 30, 1], ['sel-gris', 20, 1.4], ['essai-tablier-lie', 1, 1]] as const) {
     if (ref.startsWith('essai')) donner(ref);
     const o = moi.sac.filter(x => x.ref === ref).at(-1)!;
-    systeme.mettreEnVente(compte, moi, o.uid, n, Math.round(systeme.prixConseille(compte, o, n) * k));
+    const m = Math.min(n, o.n); systeme.mettreEnVente(compte, moi, o.uid, m, Math.round(systeme.prixConseille(compte, o, m) * k));
   }
   compte.monde.comptoir.annonces[0]!.vendu = compte.monde.temps - 200;
   for (const [ref, n] of [['essai-bottes-pre', 1], ['orge-perlee', 60], ['pain-de-route', 12], ['fagot-de-four', 45]] as const) { donner(ref, n); const o = moi.sac.filter(x => x.ref === ref).at(-1)!; systeme.deposer(compte, moi, o.uid, Math.min(n, o.n)); }

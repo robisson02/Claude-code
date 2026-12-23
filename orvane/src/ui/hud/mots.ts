@@ -9,7 +9,7 @@ export const SENS_ETATS: Record<EtatId, string> = {
 };
 export const ETATS_BONS: readonly EtatId[] = ['plante', 'glissant', 'derobe', 'nappe', 'maree-haute', 'maree-basse', 'invulnerable'];
 
-export const NOMS_CARACS: Record<CaracBonus, string> = {
+const NOMS_CARACS: Record<CaracBonus, string> = {
   levure: 'Levure', rayon: 'Rayon', pas: 'Pas', cm: 'CM', conservation: 'Conservation', coupDeMaitre: 'Coup de maître', rideau: 'Rideau', fauxFuyant: 'Faux-fuyant', ouverture: 'Ouverture',
   degatsPct: 'dégâts', remontant: 'Remontant'
 };

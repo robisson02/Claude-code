@@ -46,6 +46,18 @@ const temoins = new Set<(nom: string | null) => void>();
 /** Seul le panneau du dessus reçoit le clavier. */
 const seulLeDessus = (): void => pile.forEach((o, i) => { o.racine.inert = i < pile.length - 1; });
 
+const rangees = (racine: Element): HTMLElement[] => [...racine.querySelectorAll<HTMLElement>('.onglets, .filtres')];
+/** Une rangée d'onglets ou de filtres garde sa place d'un dessin à l'autre, et ce qui est choisi reste en vue. */
+function remettreRangees(racine: Element, places: readonly number[]): void {
+  rangees(racine).forEach((r, i) => {
+    r.scrollLeft = places[i] ?? 0;
+    const choisi = r.querySelector('[aria-selected="true"], [aria-pressed="true"]');
+    if (!choisi) return;
+    const z = r.getBoundingClientRect(), a = choisi.getBoundingClientRect();
+    r.scrollLeft += Math.min(0, a.left - z.left - 14) + Math.max(0, a.right - z.right + 14);
+  });
+}
+
 export function installerPanneaux(racine: HTMLElement): void {
   hote = h('div.panneaux', { id: 'panneaux' });
   racine.append(hote);
@@ -73,7 +85,7 @@ export function ouvrirPanneau(nom: string, props: unknown = {}): Promise<void> {
   const o: Ouvert = {
     nom, def, props, etat: {}, racine, quitter: [], retour: document.activeElement, fini: [],
     redessiner() {
-      const y = corps.scrollTop, actif = document.activeElement as HTMLElement | null, cle = actif && racine.contains(actif) ? actif.dataset.cle ?? actif.id : '';
+      const y = corps.scrollTop, places = rangees(racine).map(r => r.scrollLeft), actif = document.activeElement as HTMLElement | null, cle = actif && racine.contains(actif) ? actif.dataset.cle ?? actif.id : '';
       const sel = actif instanceof HTMLInputElement && /text|search/.test(actif.type) ? [actif.selectionStart, actif.selectionEnd] as const : null;
       o.quitter.splice(0).forEach(f => f());
       vider(corps); vider(pied); vider(bande);
@@ -84,6 +96,7 @@ export function ouvrirPanneau(nom: string, props: unknown = {}): Promise<void> {
       });
       bande.hidden = !bande.childNodes.length; pied.hidden = !pied.childNodes.length;
       corps.scrollTop = y;
+      remettreRangees(racine, places);
       if (cle) { const e = racine.querySelector<HTMLElement>(`[data-cle="${CSS.escape(cle)}"], #${CSS.escape(cle)}`); e?.focus({ preventScroll: true }); if (sel && e instanceof HTMLInputElement) e.setSelectionRange(sel[0], sel[1]); }
     }
   };
@@ -120,5 +133,4 @@ export function fermerPanneau(nom?: string): boolean {
 export const retourPanneau = (): boolean => pile.length > 0 && !pile[pile.length - 1]!.def.bloquant && fermerPanneau();
 export const panneauOuvert = (): string | null => pile[pile.length - 1]?.nom ?? null;
 export const surPanneau = (f: (nom: string | null) => void): (() => void) => { temoins.add(f); return () => { temoins.delete(f); }; };
-export const rafraichirPanneaux = (): void => { for (const o of pile) o.redessiner(); };
 export { h, ajouter, type Enfant };

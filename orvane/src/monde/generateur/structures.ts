@@ -222,7 +222,7 @@ export function eleverRuines(e: Ebauche, n: number): number {
 
 /** Une cour fermée : murs au fond, une maison dans l'angle, le portail devant. */
 export function fermerCour(e: Ebauche): Rect | null {
-  const { t, alea, cat, sols } = e, r = rectLibre(e, [[9, 8], [8, 9], [8, 7], [7, 8], [7, 7], [6, 7], [7, 6], [6, 6]], { note: noteCote(e) });
+  const { t, alea, cat, sols } = e, r = rectLibre(e, [[9, 8], [8, 9], [8, 7], [7, 8], [7, 7], [6, 7], [7, 6], [6, 6], [6, 5], [5, 6], [5, 5]], { note: noteCote(e) });
   if (!r) return null;
   t.peindreCases(sols.second, dansRect(r), 0.9);
   const gauche = alea.chance(0.5), i = gauche ? indice(r.x + 2, r.y + 2) : indice(r.x + r.l - 2, r.y + 2);

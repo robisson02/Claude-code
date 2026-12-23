@@ -10,11 +10,12 @@ import { NOMS_CARAC } from '../../../systeme/constantes';
 import type { Demande, Resultat } from '../../../types/api';
 import type { Element } from '../../../types/commun';
 import type { BiomeDef, BossDef, MonstreDef } from '../../../types/contenu';
-import { caseObjet, fr } from '../../composants';
+import { caseObjet, fr as francais } from '../../composants';
 import { h, type Enfant } from '../../dom';
 import { ouvrirPanneau, panneauExiste } from '../../panneaux';
 
-export { fr };
+/** La typographie commune ; en plus, « Miette de nez × 3 » ne se coupe pas avant le nombre. */
+export const fr = (t: string): string => francais(t).replace(/ × (?=\d)/g, '\u00A0×\u00A0');
 
 export const ELEMENTS: readonly Element[] = ['F', 'E', 'T', 'S', 'C'];
 export const nomElement = (e: string): string => (e === 'N' ? 'Neutre' : NOMS_CARAC[e as Element] ?? e);

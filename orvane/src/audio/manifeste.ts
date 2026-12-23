@@ -17,6 +17,9 @@ export interface FicheEffet {
   priorite?: number;
   /** La musique s'efface le temps de l'entendre. */
   efface?: true;
+  /** Un enregistrement de public/ressources/sons/ qui remplace la recette, ou une liste (une version chacun) : 'porte.mp3'. Il est
+   *  coupé, fondu et mis au même niveau que les autres. S'il manque ou ne se lit pas, la recette joue. */
+  fichier?: string | readonly string[];
 }
 
 export const EFFETS = {
@@ -108,6 +111,8 @@ export const EFFETS = {
 export type NomEffet = keyof typeof EFFETS;
 export const NOMS_EFFETS = Object.keys(EFFETS) as NomEffet[];
 export const ficheEffet = (nom: string): FicheEffet | undefined => (EFFETS as Record<string, FicheEffet>)[nom];
+/** Combien de versions un bruitage possède. */
+export const versionsDe = (f: FicheEffet | undefined): number => (typeof f?.fichier === 'string' ? 1 : f?.fichier?.length || (f?.variantes ?? 1));
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Musiques et fonds naturels
@@ -115,16 +120,22 @@ export const ficheEffet = (nom: string): FicheEffet | undefined => (EFFETS as Re
 
 export type NomAmbiance = 'foret' | 'mer' | 'marche' | 'grotte' | 'neige' | 'nuit' | 'usine' | 'four';
 
+export interface FicheAmbiance {
+  texte: string;
+  /** Un enregistrement de public/ressources/sons/ qui remplace le fond fabriqué, le jour ou la nuit ; il tourne en boucle. */
+  fichier?: string;
+  fichierNuit?: string;
+}
 /** Fonds naturels : ce qu'on entend, et ce qu'ils disent la nuit. */
-export const AMBIANCES: Readonly<Record<NomAmbiance, string>> = {
-  foret: 'Le vent dans les feuilles, des oiseaux ; la nuit, des grillons et une chouette.',
-  mer: 'Des vagues qui vont et viennent, une mouette au loin.',
-  marche: 'La rumeur des étals, une caisse posée, une pièce qui tinte.',
-  grotte: 'Un souffle grave et des gouttes qui résonnent.',
-  neige: 'Un vent haut et feutré, un paquet de neige qui tombe.',
-  nuit: 'Des grillons, une brise, une chouette.',
-  usine: 'Un tapis roulant qui ronronne et cliquette en mesure.',
-  four: 'Un feu de bois : le ronron, les craquements, une bûche qui glisse.'
+export const AMBIANCES: Readonly<Record<NomAmbiance, FicheAmbiance>> = {
+  foret: { texte: 'Le vent dans les feuilles, des oiseaux ; la nuit, des grillons et une chouette.' },
+  mer: { texte: 'Des vagues qui vont et viennent, une mouette au loin.' },
+  marche: { texte: 'La rumeur des étals, une caisse posée, une pièce qui tinte.' },
+  grotte: { texte: 'Un souffle grave et des gouttes qui résonnent.' },
+  neige: { texte: 'Un vent haut et feutré, un paquet de neige qui tombe.' },
+  nuit: { texte: 'Des grillons, une brise, une chouette.' },
+  usine: { texte: 'Un tapis roulant qui ronronne et cliquette en mesure.' },
+  four: { texte: 'Un feu de bois : le ronron, les craquements, une bûche qui glisse.' }
 };
 
 export type NomMusique = 'titre' | 'astrelier' | 'grand-etal' | 'paisible' | 'sauvage' | 'sombre' | 'donjon' | 'combat' | 'boss' | 'final';
@@ -155,19 +166,24 @@ export const MUSIQUES: Readonly<Record<NomMusique, FicheMusique>> = {
   'final': { texte: 'L’Élé-Clair au Nid d’Orage.', silence: [0, 0], entree: 0.6, fond: null }
 };
 export const ficheMusique = (id: string): FicheMusique | undefined => (MUSIQUES as Record<string, FicheMusique>)[id];
+/** Les zones écrivent « pays-paisible » pour « paisible » : c'est le même morceau. */
+export const nomMusique = (id: string): string => id.replace(/^pays-/, '');
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Du monde vers le son
 // ---------------------------------------------------------------------------------------------------------------------
 
-const SOLS: readonly [RegExp, NomEffet][] = [
-  [/eau|mer|lac|riviere|vague|lait|bassin|marais|vase|boue|tourbe|flaque|creme/, 'pas-eau'],
-  [/neige|farine|glace|givre|meringue|puree/, 'pas-neige'],
-  [/planche|plancher|bois|ponton|parquet/, 'pas-bois'],
-  [/sable|sucre|dune|plage|craquel|biscuit|miette|gravier|gravillon/, 'pas-sable'],
-  [/pave|dalle|carrelage|tomette|damier|brique|ardoise|beton|bitume|asphalte|goudron|acier|metal|tole|roche|pierre|marbre|croute|craie|calcaire/, 'pas-pierre']
-];
-/** Le pas qui va avec une matière de sol (identifiants des biomes) ; herbe, terre, paille et inconnus : l'herbe. */
+/** Les sols qui ne font pas un bruit d'herbe, du plus précis au plus vague. On cherche des mots entiers : les « copeaux » ne sont pas de
+ *  l'eau. Aucun de ces mots ne doit figurer dans un nom de zone (« lac », « marais ») : il précède celui du sol. */
+const SOLS = ([
+  ['pas-eau', 'sables-d-olonne-caramel'], ['pas-neige', 'croute-de-sel'],
+  ['pas-bois', 'planche planches plancher bois ponton parquet plan-de-travail caille-botis carton tapis-roulant'],
+  ['pas-pierre', 'pave paves dalle dalles carrelage carreaux tomettes damier brique briques ardoise ardoises beton bitume asphalte goudron parking acier metal tole mailles roche pierre marbre calcaire croute digue passage rondelles grenailles lard caramel glace'],
+  ['pas-eau', 'eau mer flaque lait creme bouillon vase boue canal maree jus kirsch menthe levain cafe sauce oeillets pate'],
+  ['pas-neige', 'neige farine givre chantilly meringue blancs puree beurre fromage duvet genoise savarin'],
+  ['pas-sable', 'sable sucre dune plage sel cassonade poivre speculoos boudoirs biscuit biscuits galette craquele croutons miettes draille coquilles sciure gravier']
+] as const).map(([pas, mots]) => [new RegExp(`(^|-)(${mots.replaceAll(' ', '|')})(-|$)`), pas] as const);
+/** Le pas qui va avec une matière de sol (BiomeDef.sols, matières du générateur) ; herbe, terre, mousse, paille et inconnus : l'herbe. */
 export const pasPour = (matiere: string): NomEffet => SOLS.find(([r]) => r.test(matiere))?.[1] ?? 'pas-herbe';
 
 /** Le geste de chaque métier : récolte sur la carte, fabrication à l'établi. */

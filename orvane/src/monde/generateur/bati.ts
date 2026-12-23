@@ -2,13 +2,13 @@
 import type { Bord } from '../../types/commun';
 import { COMMUNS, MATIERE_PLANCHES, MATIERE_TAPIS, type Modele, tirer } from './catalogue';
 import { type Arene, type Ebauche, type Rect, centreRect, peserLesBords, placeLibre, pointSortie, rectLibre } from './ebauche';
-import { aplanirEaux, creuserFosse, distanceFosse, franchir, massif } from './formes';
+import { aplanirEaux, creuserFosse, distanceFosse, franchir, massif, planFosse } from './formes';
 import { CASES, CU, CV, TOUR, VOISINES, indice, indiceProche, indiceUV, paveDe, xDe, yDe } from './geometrie';
 import { poserAbris, poserCadre, poserDansEau, remplirMasse } from './masses';
 import { choisirArenes } from './nature';
 import { appliquerTraits, creuserMare, installerVillage, leverRelief, prevoirRiviere } from './pays';
 import {
-  amenagerPlace, borderDeMaisons, cercle, dansRect, deposer, devantures, dresserMerveille, dresserPorte, eleverRuines, equiperVillage, planterChamps, poserMaison, rangDEtals
+  amenagerPlace, borderDeMaisons, cercle, dansRect, deposer, devantures, dresserMerveille, dresserPorte, eleverRuines, equiperVillage, fermerCour, planterChamps, poserMaison, rangDEtals
 } from './structures';
 import { ARENE, BORDURE, CHEMIN, EAU, MASSE, PLEIN, PONT, RESERVE, SOL, STRUCTURE, VIDE } from './toile';
 import { type Point, type Trace, courbe, distanceTrace, ligne } from './traces';
@@ -215,6 +215,8 @@ function lampadaires(e: Ebauche, pas: number): void {
 // Les canaux : des parcelles carrées entre des fossés droits
 // ---------------------------------------------------------------------------------------------------------------------
 
+const LEGUMES = /chou|legume|courge|artichaut|poiro|poireau|carotte|navet|citrouille/;
+
 export function composerCanaux(e: Ebauche): void {
   const { t, alea, ctx, cat, style } = e, role = ctx.role;
   for (const i of CASES) t.relief[i] = 1;
@@ -247,7 +249,7 @@ export function composerCanaux(e: Ebauche): void {
   if (role === 'village') installerVillage(e, 7, 3);
   for (const x of ['lac', 'champs']) e.traits.delete(x);
   appliquerTraits(e);
-  planterChamps(e, role === 'village' ? 2 : 5, { bloquant: cat.obstacles.find(m => /chou|legume|courge|artichaut/.test(m.id)) ?? null, haies: 0.25 });
+  planterChamps(e, role === 'village' ? 2 : 5, { bloquant: cat.obstacles.findLast(m => LEGUMES.test(m.id.replace(`${ctx.zone}-`, ''))) ?? null, haies: 0.25 });
   // Des arbres têtards en rang le long de l'eau, des nénuphars dessus
   for (const i of CASES) {
     if (t.t[i] === EAU) { if (alea.chance(0.05)) t.poser(COMMUNS.nenuphar, i, { flou: 8 }); continue; }
@@ -263,21 +265,47 @@ export function composerCanaux(e: Ebauche): void {
 // Les îles : au milieu de l'eau ou du vide
 // ---------------------------------------------------------------------------------------------------------------------
 
+/** Le milieu de la plus large étendue d'eau entre les îles. */
+function auLarge(e: Ebauche): Arene {
+  let mieux: Arene = { u: 0, v: 44, r: 4.4 }, note = -Infinity;
+  for (const i of CASES) {
+    const u = CU[i]!, v = CV[i]!;
+    if (Math.abs(u) > 8 || v < 8 || v > 46) continue;
+    const n = Math.min(9, ...e.arenes.map(a => Math.hypot(u - a.u, v - a.v) - a.r), ...e.ctx.sorties.map(s => { const [a, b] = pointSortie(s, 2.5); return Math.hypot(u - a, v - b) - 1; })) - Math.hypot(u, v - 27) * 0.02;
+    if (n > note) { note = n; mieux = { u, v, r: 4.4 }; }
+  }
+  return mieux;
+}
+
 export function composerIles(e: Ebauche): void {
   const { t, alea, ctx, cat, sols, style, bruit } = e, role = ctx.role, nom = ctx.biome.style, seule = nom === 'ile' || role === 'ile', racines = nom === 'mangrove';
   const fond = style.bordFerme === 'vide' ? VIDE : EAU, haut = racines ? 0 : 1;
   peserLesBords(e);
   choisirArenes(e);
-  const autre = role === 'entree-donjon' ? e.arenes[1]! : null;
-  if (seule) { e.centre = { u: 0, v: 27, r: 8.6 }; e.arenes = [e.centre]; if (autre) e.arenes.push({ ...autre, u: autre.u * 0.6 }); }
+  const autre = role === 'entree-donjon' ? e.arenes[1]! : null, T = e.traits;
+  // Une île que coupe une rivière ou une faille : la clairière d'un côté, un bout de terre de l'autre, un pont entre les deux
+  const coupe = !seule || role === 'village' ? null : T.has('riviere-NS') ? 'NS' : T.has('riviere-EO') || T.has('pont') ? 'EO' : null, sens = coupe && alea.chance(0.5) ? -1 : 1;
+  if (seule) {
+    e.centre = { u: coupe === 'NS' ? sens * 3.2 : 0, v: coupe === 'EO' ? 27 + sens * 4.5 : 27, r: coupe ? 7.4 : 8.6 };
+    e.arenes = [e.centre];
+    if (autre) e.arenes.push({ ...autre, u: autre.u * 0.6 });
+    if (coupe) planFosse(e, coupe, { demi: 1.8, vide: fond === VIDE && !T.has('riviere-NS') && !T.has('riviere-EO'), pans: fond === VIDE, cote: -sens });
+  }
+  // Champs, cour, ruines… ont leur île, à la place de la petite clairière ou là où l'eau est la plus large
+  const seconde = e.arenes.find(a => a !== e.centre && a !== autre), large = !seule && role !== 'village' && ['champs', 'cour', 'ruines', 'jardin', 'cimetiere', 'grotte'].some(x => T.has(x)) ? seconde ?? auLarge(e) : null;
+  if (large) e.arenes = e.arenes.filter(a => a !== large);
   const c = e.centre, terres: (Arene & { aplat: number })[] = seule ? [{ u: 0, v: 26.5, r: 12.6, aplat: 1.55 }] : [{ ...c, r: c.r + 1.6, aplat: 1.15 }];
   for (const a of e.arenes) if (a !== c) terres.push({ ...a, r: a.r + 1.6, aplat: 1.1 });
+  if (large) terres.push({ ...large, r: Math.max(7.2, large.r + 2), aplat: 1.12 });
   if (!seule) for (const s of ctx.sorties) { const [u, v] = pointSortie(s, 2.5); terres.push({ u, v, r: 4.4, aplat: 1 }); }
   for (const a of e.arenes) t.ouvrir((u, v) => Math.hypot(u - a.u, (v - a.v) / 1.1) - a.r * (1 + 0.12 * bruit(u, v, 6)), ARENE);
   // Les ponts filent droit d'une île à l'autre
   const but: Point = [c.u, c.v], chemins: Trace[] = [];
   for (const s of ctx.sorties) { if (racines) { const p = pointSortie(s, 1), tr = courbe([p, [(p[0] + but[0]) / 2 + alea.entier(-3, 3), (p[1] + but[1]) / 2], but], style.chemin); e.traces.push(tr); t.ouvrir((u, v) => distanceTrace(tr, u, v), CHEMIN); chemins.push(tr); } else chemins.push(rue(e, pointSortie(s, 2), but, 1.5)); }
   for (const a of e.arenes) if (a !== c) chemins.push(rue(e, [a.u, a.v], but, 1.5));
+  if (large) { const d = Math.hypot(c.u - large.u, c.v - large.v) || 1, k = 6.4 / d; rue(e, [large.u + (c.u - large.u) * k, large.v + (c.v - large.v) * k], but, 1.5); }
+  if (coupe) { const w = e.fosse!.axe(coupe === 'EO' ? 0 : 27) - sens * (e.fosse!.demi + 3.6); rueAvecPont(e, coupe === 'EO' ? [0, w] : [w, 27], but, 1.5); }
+  else if (seule) for (const s of [-1, 1]) { if (T.has('chemin-NS')) rue(e, [0, 27 + s * 18], but, 1.5); if (T.has('chemin-EO')) rue(e, [s * 11, 27], but, 1.5); }
   const terre = (u: number, v: number): number => Math.min(...terres.map(a => Math.hypot(u - a.u, (v - a.v) / a.aplat) - a.r * (1 + (seule ? 0.13 : 0.2) * bruit(u + a.v, v - a.u, seule ? 7 : 4.5))));
   for (const i of CASES) {
     const [u, v] = racines ? [CU[i]!, CV[i]!] : paveDe(i), d = terre(u, v);
@@ -287,6 +315,7 @@ export function composerIles(e: Ebauche): void {
     if (t.a(i, ARENE)) continue;
     t.t[i] = fond; if (fond === EAU) t.relief[i] = 0;
   }
+  if (coupe) { creuserFosse(e); for (const f of e.travaux) f(); e.travaux = []; }
   t.mesurerRecul();
   leverRelief(e);
   t.peindre(sols.second, (u, v) => (fond === EAU ? -terre(u, v) - 1.7 : -terre(u, v) - 1), 1.3, 0.95);
@@ -327,11 +356,36 @@ function poserCadreIle(e: Ebauche, terre: (u: number, v: number) => number, epai
 // Sous terre : cavernes, catacombes, halle
 // ---------------------------------------------------------------------------------------------------------------------
 
+const pocheCreuse = ({ traits: T, fosse }: Ebauche): boolean => T.has('lac') || (T.has('gouffre') && !fosse?.vide);
+const veutUnePoche = (e: Ebauche): boolean => pocheCreuse(e) || e.traits.has('ruines') || e.traits.has('cour');
+/** Un lac, un gouffre, une ruine ou une cour ont leur poche dans la roche : ouverte sur une salle, à l'écart des passages et de la clairière. */
+function ouvrirPoche(e: Ebauche, carree: boolean): Arene | null {
+  const { t, alea } = e;
+  if (!veutUnePoche(e)) return null;
+  for (const r of [6.4, 5.7, 5, 4.2]) {
+    const choix: { valeur: Arene; poids: number }[] = [];
+    for (const i of CASES) {
+      const u = CU[i]!, v = CV[i]!, d = t.ouvert[i]!;
+      if (Math.abs(u) > 14.6 - r || v < r + 0.5 || v > 53.5 - r || d < 1.6 || d > r - 1.6 || (e.fosse && distanceFosse(e.fosse, u, v) < r + 1)) continue;
+      let pris = 0;
+      for (let dv = -5; dv <= 5; dv++) for (let du = -5; du <= 5; du++) { if ((du + dv) & 1 || Math.hypot(du, dv) > r - 0.8) continue; const q = indiceUV(u + du, v + dv); if (q >= 0 && t.a(q, RESERVE | ARENE)) pris++; }
+      if (pris <= 6) choix.push({ valeur: { u, v, r }, poids: (7 - pris) * d });
+    }
+    const p = alea.pondere(choix);
+    if (!p) continue;
+    const pave = distanceRect(autourDe(p.u, p.v, Math.round(r * 1.25), Math.round(r * 1.25)));
+    t.ouvrir(carree ? pave : (u, v) => Math.hypot(u - p.u, (v - p.v) / 1.08) - r * (1 + 0.14 * e.bruit(u - p.v, v + p.u, 5)), 0);
+    return p;
+  }
+  return null;
+}
+
 export function composerCaverne(e: Ebauche): void {
   const { t, alea, ctx, cat, sols, style } = e, role = ctx.role, carre = ctx.biome.style === 'catacombes';
   choisirArenes(e);
   prevoirRiviere(e);
   const c = e.centre, voulues = e.arenes.slice(), autre = role === 'entree-donjon' ? voulues[1]! : null, salles: Rect[] = [];
+  let poche: Arene | null = null;
   if (carre) {
     e.arenes = [];
     const n = role === 'village' || role === 'remarquable' ? 11 : 9;
@@ -340,6 +394,7 @@ export function composerCaverne(e: Ebauche): void {
     if (!autre && role !== 'remarquable') { const s = e.centre.u > 0 ? -1 : 1, r = autourDe(s * 9.4, e.centre.v + alea.entier(-2, 2), 5, 5); salles.push(r); ouvrirRect(e, r); rue(e, centreRect(r), [e.centre.u, e.centre.v], 1.3, false); }
     for (const a of e.arenes) if (a !== e.centre) rueAvecPont(e, [a.u, a.v], [e.centre.u, e.centre.v], 1.7);
     for (const s of ctx.sorties) { const but = s.bord === 'N' || s.bord === 'S' ? e.arenes.find(a => a !== e.centre && !autre && Math.abs(a.v - (s.bord === 'N' ? 10 : 44)) < 5) ?? e.centre : e.centre; rueAvecPont(e, pointSortie(s, 1), [but.u, but.v], style.chemin); }
+    poche = ouvrirPoche(e, true);
   } else {
     const relier = (a: Point, b: Point, w: number): void => {
       const pont = franchir(e, a, b), pts: Point[] = pont.length ? [a, pont[0]!, pont[1]!, b] : [a, [(a[0] + b[0]) / 2 + alea.entier(-3, 3), (a[1] + b[1]) / 2 + alea.entier(-2, 2)], b], tr = courbe(pts, x => w * (0.9 + 0.25 * Math.sin(x * 7 + a[0]) ** 2));
@@ -350,6 +405,7 @@ export function composerCaverne(e: Ebauche): void {
     // Des niches de côté, où dorment les tonneaux
     for (const s of [-1, 1]) if (alea.chance(0.75)) { const a = { u: s * 9.6, v: c.v + alea.entier(-9, 9), r: 3.6 }; e.arenes.push(a); relier([a.u, a.v], [c.u, c.v], 1.5); }
     for (const a of e.arenes) t.ouvrir((u, v) => Math.hypot(u - a.u, (v - a.v) / 1.12) - (a.r + 0.8) * (1 + 0.16 * e.bruit(u + a.v, v - a.u, 5)), ARENE);
+    poche = ouvrirPoche(e, false);
     // Des parois à grands pans : on ouvre par blocs de quatre cases
     for (const i of CASES) { const [u, v] = paveDe(i), q = indiceUV(u, v); if (q >= 0 && t.ouvert[i]! > 0 && t.ouvert[i]! < 1.1 && t.ouvert[q]! <= 0.2) { t.ouvert[i] = 0; } }
   }
@@ -360,9 +416,10 @@ export function composerCaverne(e: Ebauche): void {
   murer(e, { epais: 2.6 });
   if (autre) dresserPorte(e, e.arenes[1]!);
   if (role === 'remarquable') dresserMerveille(e, e.centre);
+  garnirPoche(e, poche);
   if (role === 'village') { const p = { ...e.centre, r: e.centre.r * 0.9 }; amenagerPlace(e, p); equiperVillage(e, p); adosserLarge(e, cat.maison, 5); rangDEtals(e, 3, p); }
   else if (!carre) adosserLarge(e, cat.obstacles.find(m => m.genre === 'tonneau') ?? cat.masse, alea.entier(3, 5), { echelle: 1.7, places: false });
-  for (const x of ['grotte', 'mur', 'bosquet', 'plage']) e.traits.delete(x);
+  for (const x of ['grotte', 'bosquet', 'plage']) e.traits.delete(x);
   appliquerTraitsSombres(e, salles);
   if (!carre) files(e, role === 'village' ? 1 : 3);
   if (carre) { adosser(e, 2, [cat.colonne, cat.tombe, ...cat.obstacles], 0.75); for (const r of salles) if (Math.min(r.l, r.h) >= 8 && role !== 'village') colonnade(e, r, 4, cat.colonne, 2); }
@@ -370,15 +427,21 @@ export function composerCaverne(e: Ebauche): void {
   if (role !== 'village') poserAbris(e, e.centre, alea.entier(...style.abris));
   t.peindre(sols.second, (u, v) => { const q = indiceUV(u, v); return q >= 0 ? -t.ouvert[q]! - 1.6 : 9; }, 1.4, 0.75);
 }
-/** Les traits qui ont un sens sous terre. */
+/** Ce que la poche abrite, avant que les murs se garnissent. */
+function garnirPoche(e: Ebauche, poche: Arene | null): void {
+  const { t, traits: T } = e;
+  if (pocheCreuse(e)) {
+    const a = poche ? { ...poche, r: poche.r * 1.25 } : discLibre(e, 4.2, 1.5);
+    if (a) { for (const i of CASES) if (Math.hypot(CU[i]! - a.u, CV[i]! - a.v) <= a.r && t.libre(i) && !t.a(i, ARENE)) t.t[i] = T.has('lac') ? EAU : VIDE; e.pris.push(a); }
+  }
+  if (T.has('cour') && !(e.ctx.biome.style === 'fournil' && fermerCour(e))) eleverRuines(e, 1);
+  if (T.has('ruines')) eleverRuines(e, 1);
+}
+/** Les autres traits qui ont un sens sous terre. */
 function appliquerTraitsSombres(e: Ebauche, salles: readonly Rect[]): void {
   const { t, alea, cat, traits: T } = e;
   if (T.has('cimetiere')) for (const r of salles.slice(1)) for (let y = 1; y < r.h - 1; y += 2) for (let x = 1; x < r.l - 1; x += 2) { const i = indice(r.x + x, r.y + y); if (t.libre(i) && alea.chance(0.85)) t.poser(cat.tombe, i, { flou: 1, miroir: false }); }
-  if (T.has('lac') || T.has('gouffre')) {
-    const a = discLibre(e, 4.2, 1.5);
-    if (a) { for (const i of CASES) if (Math.hypot(CU[i]! - a.u, CV[i]! - a.v) <= a.r && t.libre(i)) t.t[i] = T.has('lac') ? EAU : VIDE; e.pris.push(a); }
-  }
-  if (T.has('ruines') || T.has('cour')) eleverRuines(e, 1);
+  if (T.has('mur')) files(e, 2, [cat.mur]);
   if (T.has('etals')) rangDEtals(e, 4, e.centre);
   if (T.has('place') && e.ctx.role !== 'village' && e.ctx.role !== 'remarquable') amenagerPlace(e, { ...e.centre, r: e.centre.r * 0.8 });
   creuserMare(e);
@@ -394,7 +457,19 @@ export function composerHalle(e: Ebauche): void {
   const nef = autourDe(c.u * 0.5, c.v, 14, 13), salles: Rect[] = [nef];
   e.centre = ouvrirRect(e, nef);
   const s = alea.chance(0.5) ? 1 : -1;
-  for (const [u, v] of autre ? [[autre.u, autre.v], [-autre.u, 41]] : [[s * 6, 12], [-s * 6, 42]] as Point[]) { const r = autourDe(u!, v!, 8, 7); salles.push(r); const a = ouvrirRect(e, r); rueAvecPont(e, [a.u, a.v], [e.centre.u, e.centre.v], 2.4, false); }
+  const cotes: Point[] = autre ? [[autre.u, autre.v], [-autre.u, 41]] : [[s * 6, 12], [-s * 6, 42]];
+  // Un lac, un gouffre, une ruine ou une cour prennent la salle de côté que les sorties traversent le moins
+  const passage = ([u]: Point, b: Bord): number => Math.min(20, ...ctx.sorties.filter(x => x.bord === b).map(x => Math.abs(x.centre - u)));
+  const prise = !veutUnePoche(e) ? -1 : autre || passage(cotes[1]!, 'S') >= passage(cotes[0]!, 'N') ? 1 : 0;
+  let poche: Arene | null = null;
+  cotes.forEach(([u, v], k) => {
+    // Un bassin ou un gouffre touche la nef sur toute sa largeur ; les autres salles s'y relient par un couloir
+    const r = k === prise && pocheCreuse(e) ? autourDe(u * 0.83, v + (v < 27 ? 2 : -2), 8, 7) : autourDe(u, v, 8, 7), [cu, cv] = centreRect(r), d = Math.hypot(e.centre.u - cu, e.centre.v - cv);
+    if (k !== prise) { salles.push(r); ouvrirRect(e, r); rueAvecPont(e, [cu, cv], [e.centre.u, e.centre.v], 2.4, false); return; }
+    t.ouvrir(distanceRect(r), 0);
+    poche = { u: cu, v: cv, r: 5.6 };
+    rueAvecPont(e, [cu + (e.centre.u - cu) / d * 5.4, cv + (e.centre.v - cv) / d * 5.4], [e.centre.u, e.centre.v], 1.8, false);
+  });
   for (const x of ctx.sorties) rueAvecPont(e, pointSortie(x, 1), [e.centre.u, e.centre.v], style.chemin);
   creuserFosse(e);
   for (const f of e.travaux) f();
@@ -403,6 +478,7 @@ export function composerHalle(e: Ebauche): void {
   murer(e, { epais: 2.4 });
   if (autre) dresserPorte(e, e.arenes[1]!);
   if (role === 'remarquable') dresserMerveille(e, e.centre);
+  garnirPoche(e, poche);
   if (role === 'village') { const p = { ...e.centre, r: e.centre.r * 0.75 }; amenagerPlace(e, p); equiperVillage(e, p); rangDEtals(e, 3, p); }
   // Les fours en rang contre les murs du fond
   adosserLarge(e, cat.maison, role === 'village' ? 5 : 7);

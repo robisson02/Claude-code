@@ -10,7 +10,7 @@ import { nombreCourt, pluriel } from '../../noyau/textes';
 import { iconeObjet, iconeSort, iconeUi } from '../../rendu/icones';
 import type { SortDef } from '../../types/contenu';
 import type { Artisan } from '../../types/etat';
-import { ajouter, h, mouvementReduit } from '../dom';
+import { h, mouvementReduit } from '../dom';
 import { bouton, fr, ligne, onglets, titreSection, vide } from '../composants';
 import { definirPanneau, ouvrirPanneau, type Contexte } from '../panneaux';
 import { banc, type Banc } from './artisan/banc';

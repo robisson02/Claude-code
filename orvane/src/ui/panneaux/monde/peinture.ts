@@ -232,7 +232,7 @@ function garnir(o: Pinceau, p: Pays, debout: { y: number; dessiner(): void }[], 
   const al = creerAlea(`reliefs/${p.id}`), { n, tas } = recette(p.id), [bx, by] = p.bloc!, libre: [number, number, number][] = [];
   const poser = (x: number, y: number, f: Relief) => { const graine = al.entier(1, 1e9); debout.push({ y, dessiner: () => f(o, vers(x), vers(y), creerAlea(graine)) }); };
   const curiosite = (x: number, y: number, rayon: number, h: number, f: (g: relief.Toile, x: number, y: number, s: number, al: Alea) => void) => { libre.push([x, y - h * .3, rayon]); poser(x, y, r(h, (q, a, b, t, k) => f(q.g, a, b, t, k))); };
-  if (p.id === 'grand-etal') curiosite(3 * bx, 3 * by + .3, .58, .9, (g, x, y, h, k) => { s('maison-normande', .92)(o, x, y - h * .18, k); for (const d of [-.44, .44]) s('etal', .36)(o, x + d * U, y + (d > 0 ? -.05 : .04) * U, k); });
+  if (p.id === 'grand-etal') curiosite(3 * bx, 3 * by + .3, .58, .9, (_, x, y, h, k) => { s('maison-normande', .92)(o, x, y - h * .18, k); for (const d of [-.44, .44]) s('etal', .36)(o, x + d * U, y + (d > 0 ? -.05 : .04) * U, k); });
   if (p.id === 'pointe-de-brie') curiosite(-4.98, -2.95, .4, .86, relief.phare);
   if (p.id === 'sables-d-olonne') curiosite(3 * bx - .1, 3 * by + .3, .66, .86, relief.conserves);
   if (p.id === 'mont-saint-miche') curiosite(3 * bx - .15, 3 * by + .42, .95, 1.42, relief.abbaye);

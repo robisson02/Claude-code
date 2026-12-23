@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { D } from '../../src/donnees';
 import { systeme } from '../../src/systeme';
 import { CLASSES } from '../../src/types/commun';
-import { allureDuMetier, CHEMISES, CHEVEUX, elementsForts, nomAuHasard, ORDRE, PEAUX, sortsPhares, TABLIERS, TOQUES, YEUX } from '../../src/ui/panneaux/creation/metiers';
+import { allureDuMetier, CHEMISES, CHEVEUX, elementsForts, GALONS, nomAuHasard, ORDRE, PEAUX, sortsPhares, TABLIERS, YEUX } from '../../src/ui/panneaux/creation/metiers';
 
 const NOM_MAX = 20;
 
@@ -18,7 +18,7 @@ describe('la création d\'un artisan', () => {
     expect(new Set(elementsForts(c)).size).toBe(2);
   });
   it('n\'a que des teintes valides, jamais deux fois la même, toutes nommées', () => {
-    for (const l of [PEAUX, CHEVEUX, YEUX, TABLIERS, CHEMISES, TOQUES]) {
+    for (const l of [PEAUX, CHEVEUX, YEUX, TABLIERS, CHEMISES, GALONS]) {
       expect(l.every(([v, nom]) => /^#[0-9A-F]{6}$/i.test(v) && nom.length > 1)).toBe(true);
       expect(new Set(l.map(([v]) => v)).size).toBe(l.length);
     }
@@ -29,7 +29,7 @@ describe('la création d\'un artisan', () => {
       expect(PEAUX.map(([v]) => v)).toContain(a.peau);
       expect([...CHEVEUX.map(([v]) => v), '#5B9250']).toContain(a.cheveux);
       expect(CHEMISES.map(([v]) => v)).toContain(a.tenue[1]);
-      expect(TOQUES.map(([v]) => v)).toContain(a.tenue[2]);
+      expect(GALONS.map(([v]) => v)).toContain(a.tenue[2]);
     }
   });
   it('tire des noms que les systèmes acceptent tels quels, sans redonner le même', () => {

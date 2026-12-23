@@ -69,7 +69,7 @@ export function saisieBle(etiquette: string, valeur: number, max: number, raccou
 export const retexter = (b: HTMLElement, texte: Enfant): void => remplacer(b.querySelector('.bouton__texte')!, texte);
 
 /** Le prix écrit sur un bouton. */
-export const aPayer = (n: number): HTMLElement => h('span.a-payer', null, prix(n));
+export const aPayer = (n: number): HTMLElement => h('span.a-payer', null, h('span.lu', null, ' pour '), prix(n));
 
 /** Appui simple, ou répété tant qu'on garde le doigt dessus, de plus en plus vite : `agir` reçoit le pas et dit s'il reste à faire. */
 export function repeter(b: HTMLElement, agir: (pas: number) => boolean): void {
@@ -103,6 +103,13 @@ export function deuxColonnes(c: Pick<Contexte<unknown>, 'corps' | 'quitter' | 'r
   oeil.observe(c.corps);
   c.quitter(() => oeil.disconnect());
   return large;
+}
+/** Téléphone couché ? Alors les onglets montent dans la barre du titre (même seuil que dans artisan.css). */
+export function estCouche(c: Pick<Contexte<unknown>, 'quitter' | 'rafraichir'>): boolean {
+  const q = matchMedia('(min-width: 760px) and (max-height: 519px)'), tourner = () => c.rafraichir();
+  q.addEventListener('change', tourner);
+  c.quitter(() => q.removeEventListener('change', tourner));
+  return q.matches;
 }
 /** Refait un morceau d'écran ; la pièce qui avait le clavier le garde. */
 export function refaire(hote: HTMLElement, enfants: Enfant): void {

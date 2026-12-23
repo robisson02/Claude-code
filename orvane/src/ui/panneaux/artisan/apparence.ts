@@ -10,12 +10,13 @@ export const NUANCIERS = {
   tenue: [['#B4623A', 'Cuivre'], ['#8E2A2B', 'Lie-de-vin'], ['#C73B3B', 'Tomate'], ['#D98E1F', 'Safran'], ['#E9C46A', 'Beurre'], ['#5F8A3E', 'Basilic'], ['#1F5A50', 'Bouteille'], ['#2F6FA8', 'Bleu de travail'], ['#26364F', 'Encre'], ['#7A4E8C', 'Figue'], ['#D98C9C', 'Praline'], ['#FFFDF8', 'Blanc de service'], ['#C9BDA6', 'Lin'], ['#3B3632', 'Charbon']]
 } as const satisfies Record<string, readonly Nuance[]>;
 
-export type Reglage = 'peau' | 'cheveux' | 'yeux' | 'tablier' | 'chemise' | 'toque';
+export type Reglage = 'peau' | 'cheveux' | 'yeux' | 'tablier' | 'chemise' | 'galon';
 export const REGLAGES: readonly { id: Reglage; titre: string; nuancier: keyof typeof NUANCIERS }[] = [
   { id: 'peau', titre: 'Peau', nuancier: 'peau' }, { id: 'cheveux', titre: 'Cheveux', nuancier: 'cheveux' }, { id: 'yeux', titre: 'Yeux', nuancier: 'yeux' },
-  { id: 'tablier', titre: 'Tablier', nuancier: 'tenue' }, { id: 'chemise', titre: 'Chemise', nuancier: 'tenue' }, { id: 'toque', titre: 'Toque', nuancier: 'tenue' }
+  { id: 'tablier', titre: 'Tablier', nuancier: 'tenue' }, { id: 'chemise', titre: 'Chemise', nuancier: 'tenue' }, { id: 'galon', titre: 'Galon', nuancier: 'tenue' }
 ];
-const RANG = { tablier: 0, chemise: 1, toque: 2 } as const;
+/** Le galon : l'ourlet du tablier, et la toque portée si l'objet n'a pas sa propre couleur. */
+const RANG = { tablier: 0, chemise: 1, galon: 2 } as const;
 export const couleurDe = (a: ApparenceArtisan, r: Reglage): string => (r === 'peau' || r === 'cheveux' || r === 'yeux' ? a[r] : a.tenue[RANG[r]]);
 export function avecCouleur(a: ApparenceArtisan, r: Reglage, couleur: string): ApparenceArtisan {
   if (r === 'peau' || r === 'cheveux' || r === 'yeux') return { ...a, [r]: couleur };

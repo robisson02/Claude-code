@@ -13,7 +13,7 @@ import { bouton, caseObjet, element, filtres, fr, onglets, recherche, vide } fro
 import { definirPanneau, ouvrirPanneau } from '../panneaux';
 import { FEVES, NOMS_GENRES, NOMS_PLACES, nomDeClasse, ombrePlace } from './artisan/mots';
 import { TRIS, caseDuSac, cherche, meilleures, rangees, rayonDe, trier, type Rayon, type Tri } from './artisan/objets';
-import { bourse, choix, etatDe, parLots } from './artisan/pieces';
+import { bourse, choix, estCouche, etatDe, parLots } from './artisan/pieces';
 
 const RAYONS: { id: Rayon; texte: string; vide: string }[] = [
   { id: 'equipement', texte: 'Équipement', vide: 'Pas d’équipement dans le sac. Les établis en fabriquent, les monstres en laissent parfois.' },
@@ -30,7 +30,7 @@ definirPanneau({
   nom: 'sac', titre: 'Sac', icone: 'menu-sac', forme: 'large',
   rendre(c) {
     const a = jeu.artisan, e = etatDe<Etat>(c, { onglet: 'equipement', genre: 'tout', sorte: 'tout', tri: 'recent', mots: '', montres: 0 });
-    const tout = rangees(a.sac), mieux = meilleures(a);
+    const tout = rangees(a.sac), mieux = meilleures(a), couche = estCouche(c);
     const changer = (plus: Partial<Etat>) => { Object.assign(e, { montres: 0 }, plus); c.rafraichir(); };
 
     // --- L'artisan et ses emplacements ---
@@ -45,7 +45,7 @@ definirPanneau({
     };
     const k = systeme.caracteristiques(a), feves = FEVES.some(p => a.equipement[p]) || tout.some(r => r.def.equipement?.emplacement === 'feve');
     const vestiaire = h('section.vestiaire', { 'aria-label': 'Ce que tu portes' },
-      h('div.vestiaire__plaque', null, h('div', null, h('strong', null, a.nom), h('small', null, `${nomDeClasse(a)}, niveau ${a.niveau}`)), bourse(a.ble)),
+      couche ? null : h('div.vestiaire__plaque', null, h('div', null, h('strong', null, a.nom), h('small', null, `${nomDeClasse(a)}, niveau ${a.niveau}`)), bourse(a.ble)),
       h('div.vestiaire__scene', null,
         h('div.vestiaire__rang', null, GAUCHE.map(p => place(p))),
         h('div.vestiaire__artisan', null, h('span.vestiaire__socle', { 'aria-hidden': 'true' }), portraitArtisan(a, 210, { cadrage: 'entier', classe: 'vestiaire__portrait' }), place('mascotte', '.place--mascotte'), place('monture', '.place--monture'),
@@ -71,12 +71,14 @@ definirPanneau({
         cle: `sac-${r.inst.uid}`, mieux: mieux.has(r.inst.uid), grise: !!r.def.equipement && !systeme.conditionsPortees(a, r.inst).ok, clic: () => { void ouvrirPanneau('fiche-objet', { uid: r.inst.uid }); }
       }));
     };
+    const rayons = onglets(RAYONS.map(r => ({ id: r.id, texte: r.texte, badge: neufs(r.id) || null })), e.onglet, o => changer({ onglet: o, genre: 'tout', sorte: 'tout', mots: '' }));
+    if (couche) c.bande.append(bourse(a.ble), rayons);
     const reserve = h('section.reserve', { 'aria-label': 'Ce que tu transportes' },
-      h('div.reserve__tete', null, onglets(RAYONS.map(r => ({ id: r.id, texte: r.texte, badge: neufs(r.id) || null })), e.onglet, o => changer({ onglet: o, genre: 'tout', sorte: 'tout', mots: '' }))),
+      couche ? null : h('div.reserve__tete', null, rayons),
       e.onglet === 'equipement' && rayon.length + Number(e.genre !== 'tout') > 1
         ? filtres([{ id: 'tout' as const, texte: `Tout (${nombre(rayon.length)})` }, ...genres.map(g => ({ id: g, texte: NOMS_GENRES[g][1] }))], e.genre, genre => changer({ genre }))
         : sortes.length > 1 ? filtres([{ id: 'tout', texte: `Tout (${nombre(rayon.length)})` }, ...sortes.map(s => ({ id: s.id, texte: s.texte }))], e.sorte, sorte => changer({ sorte })) : null,
-      rayon.length > 5 ? h('div.outils-liste', null, recherche(e.mots, t => { e.mots = t; e.montres = 0; remplir(); }, 'Chercher dans le sac'), choix('Trier par', TRIS, e.tri, tri => changer({ tri }), 'tri')) : null,
+      rayon.length > 5 ? h('div.outils-liste', null, recherche(e.mots, t => { e.mots = t; e.montres = 0; remplir(); }, 'Chercher'), choix('Trier par', TRIS, e.tri, tri => changer({ tri }), 'tri')) : null,
       liste);
     c.corps.classList.add('corps--deux');
     c.corps.append(h('div.colonnes', null, vestiaire, reserve));

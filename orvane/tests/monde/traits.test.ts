@@ -87,3 +87,30 @@ describe('les traits', () => {
     expect(vus).toBeGreaterThanOrEqual(GRAINES * 0.8);
   });
 });
+
+/** Là où la place est comptée, le trait a sa poche, son île ou sa rivière à lui. */
+const LIEUX: { carte: string; ou: string; role: 'sauvage' | 'ile'; traits: string[][] }[] = [
+  { carte: 'caves.carte-6', ou: 'dans les caves', role: 'sauvage', traits: [['lac'], ['gouffre'], ['ruines'], ['cour']] },
+  { carte: 'patacombes.carte-2', ou: 'dans les catacombes', role: 'sauvage', traits: [['lac'], ['gouffre'], ['ruines'], ['cour']] },
+  { carte: 'fournil.carte-1', ou: 'dans le fournil', role: 'sauvage', traits: [['lac'], ['gouffre'], ['ruines'], ['cour']] },
+  { carte: 'astrelier.carte-2', ou: 'sur une île du ciel', role: 'ile', traits: [['lac'], ['cour'], ['ruines'], ['riviere-EO', 'pont'], ['riviere-NS', 'pont']] },
+  { carte: 'bayou.carte-8', ou: 'dans la mangrove', role: 'sauvage', traits: [['ruines'], ['cour'], ['jardin']] }
+];
+/** Les cases de vide que l'on voit depuis le sol, sans mur ni rebord entre les deux. */
+const auBordDuVide = ({ carte: c }: Detail): number => toutesLesCases(c, 'vide').filter(([x, y]) => [[1, 0], [0, 1], [-1, 0], [0, -1]].some(([dx, dy]) => c.terrain[y + dy!]?.[x + dx!] === 'sol')).length;
+
+describe('les traits, là où la place est comptée', () => {
+  beforeAll(() => { installerEssai([...new Set(LIEUX.map(l => l.carte.split('.')[0]!)), 'etal', 'centrale']); });
+  for (const { carte, ou, role, traits } of LIEUX) for (const demande of traits) it(`« ${demande.join(' + ')} » se voit ${ou}`, () => {
+    const base = { ...contexteDe(carte), role, pnj: [], passages: [] };
+    let vus = 0;
+    for (let g = 0; g < GRAINES; g++) {
+      const graine = `lieu/${g}`, avec = genererEnDetail({ ...base, traits: demande, graine }), sans = genererEnDetail({ ...base, traits: [], graine }), a = mesurer(avec), s = mesurer(sans);
+      expect(avec.defauts).toEqual([]);
+      if (demande[0] === 'gouffre' ? auBordDuVide(avec) >= auBordDuVide(sans) + 4 : demande[0]!.startsWith('riviere') ? a.planches >= 4 && a.nappe.n >= 15 : demande[0] === 'lac' ? a.nappe.n >= 12 && a.eau > s.eau
+        // Sous la roche, une cour n'est qu'un enclos de murs bas
+        : EFFETS[demande[0] === 'cour' && !['fournil', 'bayou', 'astrelier'].includes(carte.split('.')[0]!) ? 'ruines' : demande[0]!]!.voit(a, s)) vus++;
+    }
+    expect(vus).toBeGreaterThanOrEqual(GRAINES * 0.8);
+  });
+});

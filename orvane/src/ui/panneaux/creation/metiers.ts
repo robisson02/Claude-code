@@ -39,7 +39,8 @@ export const CHEVEUX: readonly Teinte[] = [['#2B211C', 'Réglisse'], ['#6B4A2E',
 export const YEUX: readonly Teinte[] = [['#4A3222', 'Noisette'], ['#8A5A1E', 'Miel'], ['#3B5E3A', 'Olive'], ['#3F6FA0', 'Bleuet'], ['#7A7F86', 'Ardoise']];
 export const TABLIERS: readonly Teinte[] = [['#8E2A2B', 'Lie-de-vin'], ['#2F5D8C', 'Bleu de travail'], ['#3F6B32', 'Feuille de laurier'], ['#D8A02C', 'Moutarde'], ['#D9869A', 'Dragée'], ['#2E2A28', 'Charbon']];
 export const CHEMISES: readonly Teinte[] = [['#FFFDF8', 'Farine'], ['#E8D8B8', 'Écrue'], ['#BFD3E3', 'Ciel'], ['#E3BFC4', 'Dragée'], ['#CBD8B2', 'Pistache'], ['#4A4440', 'Charbon']];
-export const TOQUES: readonly Teinte[] = [['#FFFFFF', 'Blanche'], ['#F0E6D2', 'Lin'], ['#8E2A2B', 'Lie-de-vin'], ['#2F5D8C', 'Bleu de travail'], ['#D8A02C', 'Moutarde'], ['#2E2A28', 'Charbon']];
+/** L'ourlet du tablier (la corde de la ceinture chez le Merlanceur), et la toque portée quand elle n'a pas sa couleur à elle. */
+export const GALONS: readonly Teinte[] = [['#FFFFFF', 'Blanc'], ['#D8A02C', 'Moutarde'], ['#8E2A2B', 'Lie-de-vin'], ['#2F5D8C', 'Bleu de travail'], ['#3F6B32', 'Feuille de laurier'], ['#2E2A28', 'Charbon']];
 
 export const allureDuMetier = (c: ClasseId, sexe: Sexe): ApparenceArtisan => ({ sexe, peau: METIERS[c].peau, cheveux: METIERS[c].cheveux, yeux: '#4A3222', tenue: [D.classe(c).couleur, '#FFFDF8', '#FFFFFF'] });
 

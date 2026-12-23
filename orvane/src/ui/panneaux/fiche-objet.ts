@@ -10,7 +10,7 @@ import type { CaracObjet, ObjetDef } from '../../types/contenu';
 import type { Artisan, Emplacement, InstanceObjet } from '../../types/etat';
 import { iconeObjet } from '../../rendu/icones';
 import { ajouter, h } from '../dom';
-import { QUALITES, bouton, caseObjet, ecart, filtres, fr, jauge, ligne, pastille, prix, quantite, titreSection } from '../composants';
+import { QUALITES, bouton, caseObjet, ecart, fr, jauge, ligne, pastille, prix, titreSection } from '../composants';
 import { definirPanneau, ouvrirPanneau, panneauExiste, type Contexte } from '../panneaux';
 import { choisir, confirmer } from '../base/boites';
 import { NOMS_GENRES, NOMS_PLACES, iconeCarac, nomCarac, nomDeClasse, sensCarac, signe, texteStat, triees, unite, type Stats } from './artisan/mots';

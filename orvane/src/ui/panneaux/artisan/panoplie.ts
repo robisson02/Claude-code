@@ -3,6 +3,7 @@ import { systeme } from '../../../systeme';
 import { EMPLACEMENTS } from '../../../systeme/constantes';
 import { D } from '../../../donnees';
 import type { Artisan, InstanceObjet } from '../../../types/etat';
+import { iconeUi } from '../../../rendu/icones';
 import { h } from '../../dom';
 import { caseObjet, fr, titreSection } from '../../composants';
 import { ouvrirPanneau } from '../../panneaux';
@@ -20,7 +21,7 @@ export function blocPanoplie(a: Artisan, id: string): HTMLElement[] {
     titreSection(fr(p.nom), `${n} / ${p.pieces.length}`),
     h('div.garde-robe', null, p.pieces.map(x => {
       const o = systeme.objet(x), moi = mien(a, x), au = !portes.has(x) && !!moi;
-      const b = caseObjet(o, { taille: 48, cle: `piece-${x}`, clic: () => { void ouvrirPanneau('fiche-objet', moi ? { uid: moi.uid } : { ref: x }); }, coin: au ? h('span.garde-robe__sac', { 'aria-hidden': 'true' }) : null });
+      const b = caseObjet(o, { taille: 48, cle: `piece-${x}`, clic: () => { void ouvrirPanneau('fiche-objet', moi ? { uid: moi.uid } : { ref: x }); }, coin: au ? h('span.garde-robe__sac', { 'aria-hidden': 'true' }, iconeUi('menu-sac', 20)) : null });
       b.classList.add(portes.has(x) ? 'est-porte' : au ? 'est-au-sac' : 'est-absent');
       b.title = `${o.nom}, ${portes.has(x) ? 'porté' : au ? 'dans ton sac' : 'à trouver'}`;
       b.setAttribute('aria-label', b.title);

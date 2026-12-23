@@ -13,7 +13,7 @@ import { h } from '../dom';
 import { definirPanneau, ouvrirPanneau } from '../panneaux';
 import { ouTrouver } from './artisan/objets';
 import { connue } from './monde/betes';
-import { decor, demander, fr, monstreDe, nomCarte, portrait, reussi, ruban, scene, voirMonstre, voirObjet } from './monde/commun';
+import { decor, demander, fr, meneur, monstreDe, nomCarte, portrait, reussi, ruban, scene, voirMonstre, voirObjet } from './monde/commun';
 import { cadeaux } from './monde/quete';
 
 /** Les monstres d'une salle pour la brigade du moment, un portrait par espèce. */
@@ -28,7 +28,7 @@ definirPanneau<{ donjon: string }>({
   nom: 'donjon', titre: 'Le donjon', icone: 'menu-verrou', forme: 'feuille',
   rendre(c) {
     const d = D.existe('donjon', c.props.donjon) ? D.donjon(c.props.donjon) : null;
-    if (!d || !jeu.charge) { c.corps.append(vide('Cette porte est peinte sur le mur. Bien peinte, d’ailleurs.', 'menu-verrou')); c.pied.append(bouton('Fermer', { genre: 'discret', clic: c.fermer })); return; }
+    if (!d || !meneur()) { c.corps.append(vide(d ? 'Il faut au moins un artisan pour pousser cette porte.' : 'Cette porte est peinte sur le mur. Bien peinte, d’ailleurs.', 'menu-verrou')); c.pied.append(bouton('Fermer', { genre: 'discret', clic: c.fermer })); return; }
     const compte = jeu.compte, moi = jeu.artisan, tous = systeme.brigade(compte), boss = monstreDe(d.boss), fini = compte.monde.donjonsFinis[d.id], fois = fini?.fois ?? 0, battu = fois > 0;
     const v = systeme.visite(compte), enCours = v && v.type !== 'fini' ? v : null, ici = enCours?.donjon.id === d.id ? enCours : null, ailleurs = enCours && !ici ? enCours : null, devant = moi.position.carte === d.porte.carte;
     const ouverte = systeme.difficulteOuverte(compte, d.id), dur = ici ? ici.difficulte : Math.min(ouverte, (c.etat.dur as number | undefined) ?? 0);

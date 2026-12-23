@@ -1,9 +1,11 @@
 // L'atelier sonore : les outils avec lesquels chaque bruitage est fabriqué, dans un contexte hors ligne. Cinq gestes :
 // souffler (bruit filtré), frapper (corps résonant), égrener (pluie de petits grains), frotter (accroche et lâche), chanter
 // (sinus, FM, corde pincée). Les couches s'ajoutent ; piece() met le tout dans une pièce. Temps en secondes.
+// Une recette ne fait que commander : chaque geste est noté (plus) puis exécuté à son tour par batir(), en rendant la main.
 import { creerAlea } from '../noyau/alea';
 import type { Alea } from '../types/commun';
 import { MATIERES, type Matiere } from './matieres';
+import { dUneTraite, paquets } from './souffle';
 
 /** Suite de points [instant, valeur], l'instant compté depuis le début de la couche. */
 export type Points = readonly (readonly [number, number])[];
@@ -32,26 +34,30 @@ const bruits = new Map<string, AudioBuffer>();
 const DUREE_BRUIT = 3;
 
 /** Trois secondes de bruit, gardées : blanc, rose (−3 dB par octave) ou brun (−6 dB). */
-function bruitDe(ctx: BaseAudioContext, couleur: Couleur): AudioBuffer {
-  const cle = `${couleur}${ctx.sampleRate}`, connu = bruits.get(cle);
-  if (connu) return connu;
-  const n = Math.round(ctx.sampleRate * DUREE_BRUIT), tampon = ctx.createBuffer(1, n, ctx.sampleRate), x = tampon.getChannelData(0), h = creerAlea(cle);
-  let a = 0, b = 0, c = 0, brun = 0;
-  for (let i = 0; i < n; i++) {
-    const w = h.suivant() * 2 - 1;
-    if (couleur === 'blanc') x[i] = w;
-    else if (couleur === 'rose') { a = 0.99765 * a + w * 0.099046; b = 0.963 * b + w * 0.2965164; c = 0.57 * c + w * 1.0526913; x[i] = a + b + c + w * 0.1848; }
-    else { brun += (w - brun) * 0.012; x[i] = brun; }
+function* faireBruit(sr: number, couleur: Couleur): Generator<void, void> {
+  const n = Math.round(sr * DUREE_BRUIT), tampon = new AudioBuffer({ length: n, numberOfChannels: 1, sampleRate: sr }), x = tampon.getChannelData(0), h = creerAlea(`${couleur}${sr}`);
+  let a = 0, b = 0, c = 0, brun = 0, e = 0;
+  for (const [de, fin] of paquets(0, n)) {
+    for (let i = de; i < fin; i++) {
+      const w = h.suivant() * 2 - 1;
+      if (couleur === 'blanc') x[i] = w;
+      else if (couleur === 'rose') { a = 0.99765 * a + w * 0.099046; b = 0.963 * b + w * 0.2965164; c = 0.57 * c + w * 1.0526913; x[i] = a + b + c + w * 0.1848; }
+      else { brun += (w - brun) * 0.012; x[i] = brun; }
+      e += x[i]! * x[i]!;
+    }
+    yield;
   }
-  let e = 0;
-  for (let i = 0; i < n; i++) e += x[i]! * x[i]!;
   const k = 0.35 / Math.sqrt(e / n);
   for (let i = 0; i < n; i++) x[i]! *= k;
   // La fin rejoint le début : le bruit se répète sans saut.
-  const f = Math.round(ctx.sampleRate * 0.05);
+  const f = Math.round(sr * 0.05);
   for (let i = 0; i < f; i++) { const k = i / f; x[n - f + i] = x[n - f + i]! * Math.sqrt(1 - k) + x[i]! * Math.sqrt(k); }
-  bruits.set(cle, tampon);
-  return tampon;
+  bruits.set(`${couleur}${sr}`, tampon);
+}
+function bruitDe(sr: number, couleur: Couleur): AudioBuffer {
+  const cle = `${couleur}${sr}`;
+  if (!bruits.has(cle)) dUneTraite(faireBruit(sr, couleur));
+  return bruits.get(cle)!;
 }
 
 const milieu = (c: Courbe): number => (typeof c === 'number' ? c : Math.exp(c.reduce((s, [, v]) => s + Math.log(v), 0) / c.length));
@@ -87,6 +93,7 @@ export class Atelier {
   /** Tout ce qui n'a pas de destination arrive ici. */
   readonly sortie: GainNode;
   private readonly bout: BiquadFilterNode;
+  private readonly commandes: (() => Generator<void, void> | void)[] = [];
 
   constructor(readonly ctx: BaseAudioContext, graine: string, readonly stereo = false) {
     this.alea = creerAlea(graine);
@@ -94,6 +101,14 @@ export class Atelier {
     this.bout = ctx.createBiquadFilter();
     this.bout.type = 'highpass'; this.bout.frequency.value = 38; this.bout.Q.value = -3;
     this.sortie.connect(this.bout); this.bout.connect(ctx.destination);
+  }
+
+  /** Note un geste à faire en son temps. */
+  plus(geste: () => Generator<void, void> | void): void { this.commandes.push(geste); }
+  /** Exécute les gestes notés, l'un après l'autre (un geste peut en commander d'autres). */
+  *batir(): Generator<void, void> {
+    for (let i = 0; i < this.commandes.length; i++) { const suite = this.commandes[i]!(); if (suite) yield* suite; yield; }
+    this.commandes.length = 0;
   }
 
   entre(min: number, max: number): number { return min + this.alea.suivant() * (max - min); }
@@ -166,58 +181,70 @@ export class Atelier {
   }
   /** Joue un signal calculé échantillon par échantillon. */
   jouer(x: Float32Array<ArrayBuffer>, c: Couche): void {
-    const s = this.ctx.createBufferSource(), b = this.ctx.createBuffer(1, x.length, this.ctx.sampleRate), t = c.t ?? 0;
-    b.copyToChannel(x, 0); s.buffer = b;
-    this.couche(s, t, c.env || c.r !== undefined ? c : { ...c, a: 0.0005, m: x.length / this.ctx.sampleRate, r: 0.002 });
-    s.start(t);
+    this.plus(() => {
+      const s = this.ctx.createBufferSource(), b = this.ctx.createBuffer(1, x.length, this.ctx.sampleRate), t = c.t ?? 0;
+      b.copyToChannel(x, 0); s.buffer = b;
+      this.couche(s, t, c.env || c.r !== undefined ? c : { ...c, a: 0.0005, m: x.length / this.ctx.sampleRate, r: 0.002 });
+      s.start(t);
+    });
   }
 
   // --- Les gestes ---------------------------------------------------------------------------------------------------
 
   /** Souffler : du bruit, sculpté par ses filtres et son enveloppe. */
   bruit(c: Couche & { couleur?: Couleur } = {}): void {
-    const s = this.ctx.createBufferSource(), t = c.t ?? 0, couleur = c.couleur ?? 'blanc';
-    s.buffer = bruitDe(this.ctx, couleur); s.loop = true;
-    const fin = this.couche(s, t, { ...c, g: (c.g ?? 1) * Math.min(30, 1.4 / reste(couleur, c.filtres ?? [], this.ctx.sampleRate)) });
-    s.start(t, this.alea.suivant() * (DUREE_BRUIT - 0.2)); s.stop(fin);
+    const { ctx } = this, couleur = c.couleur ?? 'blanc';
+    if (!bruits.has(`${couleur}${ctx.sampleRate}`)) this.plus(() => faireBruit(ctx.sampleRate, couleur));
+    this.plus(() => {
+      const s = ctx.createBufferSource(), t = c.t ?? 0;
+      s.buffer = bruitDe(ctx.sampleRate, couleur); s.loop = true;
+      const fin = this.couche(s, t, { ...c, g: (c.g ?? 1) * Math.min(30, 1.4 / reste(couleur, c.filtres ?? [], ctx.sampleRate)) });
+      s.start(t, this.alea.suivant() * (DUREE_BRUIT - 0.2)); s.stop(fin);
+    });
   }
 
   /** Chanter une note tenue : sinus, triangle ou onde douce. */
   ton(c: Couche & { f: Courbe; onde?: OscillatorType | PeriodicWave; vibrato?: readonly [number, number, number?] }): void {
-    const o = this.ctx.createOscillator(), t = c.t ?? 0;
-    if (typeof c.onde === 'object') o.setPeriodicWave(c.onde); else o.type = c.onde ?? 'sine';
-    this.courbe(o.frequency, t, c.f);
-    const fin = this.couche(o, t, c);
-    if (c.vibrato) this.onduler(o.detune, t, fin - t, c.vibrato[0], c.vibrato[1], c.vibrato[2] ?? 0);
-    o.start(t); o.stop(fin);
+    this.plus(() => {
+      const o = this.ctx.createOscillator(), t = c.t ?? 0;
+      if (typeof c.onde === 'object') o.setPeriodicWave(c.onde); else o.type = c.onde ?? 'sine';
+      this.courbe(o.frequency, t, c.f);
+      const fin = this.couche(o, t, c);
+      if (c.vibrato) this.onduler(o.detune, t, fin - t, c.vibrato[0], c.vibrato[1], c.vibrato[2] ?? 0);
+      o.start(t); o.stop(fin);
+    });
   }
 
   /** Chanter en FM : une porteuse que `rapport` fois sa fréquence fait briller, selon la courbe `indice`. */
   fm(c: Couche & { f: number; rapport: number; indice: Courbe }): void {
-    const { ctx } = this, t = c.t ?? 0, p = ctx.createOscillator(), m = ctx.createOscillator(), i = ctx.createGain(), k = c.f * c.rapport;
-    p.frequency.value = c.f; m.frequency.value = k;
-    this.courbe(i.gain, t, typeof c.indice === 'number' ? c.indice * k : c.indice.map(([x, v]) => [x, v * k] as const));
-    m.connect(i); i.connect(p.frequency);
-    const fin = this.couche(p, t, c);
-    p.start(t); m.start(t); p.stop(fin); m.stop(fin);
+    this.plus(() => {
+      const { ctx } = this, t = c.t ?? 0, p = ctx.createOscillator(), m = ctx.createOscillator(), i = ctx.createGain(), k = c.f * c.rapport;
+      p.frequency.value = c.f; m.frequency.value = k;
+      this.courbe(i.gain, t, typeof c.indice === 'number' ? c.indice * k : c.indice.map(([x, v]) => [x, v * k] as const));
+      m.connect(i); i.connect(p.frequency);
+      const fin = this.couche(p, t, c);
+      p.start(t); m.start(t); p.stop(fin); m.stop(fin);
+    });
   }
 
   /** Frapper un corps : chaque mode est une sinusoïde amortie, plus le bruit bref du contact.
    *  `duree` : tient plus ou moins longtemps ; `eclat` : aigus plus ou moins forts ; `contact` : dureté de la mailloche. */
   frappe(matiere: Matiere, c: { t?: number; f?: number; g?: number; duree?: number; eclat?: number; contact?: number; pan?: number; vers?: AudioNode } = {}): void {
-    const m = MATIERES[matiere], t = c.t ?? 0, g = c.g ?? 1, f = c.f ?? m.f, eclat = c.eclat ?? 1, dest = c.vers ?? this.sortie;
-    let sortie: AudioNode = dest;
-    if (c.pan && this.stereo) { const p = this.ctx.createStereoPanner(); p.pan.value = c.pan; p.connect(dest); sortie = p; }
-    m.modes.forEach(([rapport, force, tient], i) => {
-      const hz = f * this.environ(rapport, m.ecart), v = g * this.environ(force, 0.12) * eclat ** (i / 2), r = tient * (c.duree ?? 1);
-      if (hz > this.ctx.sampleRate * 0.45 || v < 0.002) return;
-      const o = this.ctx.createOscillator(), e = this.ctx.createGain();
-      o.frequency.value = hz;
-      e.gain.value = v; e.gain.setValueAtTime(v, t); e.gain.setTargetAtTime(0, t + 0.0005, r);
-      o.connect(e); e.connect(sortie); o.start(t); o.stop(t + r * 7 + 0.01);
+    this.plus(() => {
+      const m = MATIERES[matiere], t = c.t ?? 0, g = c.g ?? 1, f = c.f ?? m.f, eclat = c.eclat ?? 1, dest = c.vers ?? this.sortie;
+      let sortie: AudioNode = dest;
+      if (c.pan && this.stereo) { const p = this.ctx.createStereoPanner(); p.pan.value = c.pan; p.connect(dest); sortie = p; }
+      m.modes.forEach(([rapport, force, tient], i) => {
+        const hz = f * this.environ(rapport, m.ecart), v = g * this.environ(force, 0.12) * eclat ** (i / 2), r = tient * (c.duree ?? 1);
+        if (hz > this.ctx.sampleRate * 0.45 || v < 0.002) return;
+        const o = this.ctx.createOscillator(), e = this.ctx.createGain();
+        o.frequency.value = hz;
+        e.gain.value = v; e.gain.setValueAtTime(v, t); e.gain.setTargetAtTime(0, t + 0.0005, r);
+        o.connect(e); e.connect(sortie); o.start(t); o.stop(t + r * 7 + 0.01);
+      });
+      const [fc, rc, gc] = m.contact, k = c.contact ?? 1;
+      if (gc * k > 0) this.bruit({ t, g: g * gc * k, a: 0.0006, r: rc, filtres: [['bandpass', Math.min(fc * eclat ** 0.5, 8000), 0.8]], vers: sortie });
     });
-    const [fc, rc, gc] = m.contact, k = c.contact ?? 1;
-    if (gc * k > 0) this.bruit({ t, g: g * gc * k, a: 0.0006, r: rc, filtres: [['bandpass', Math.min(fc * eclat ** 0.5, 8000), 0.8]], vers: sortie });
   }
 
   /** Égrener : `n` petits grains au hasard sur la durée `d`. Genres : sec (craquement), bulle (goutte, plus aiguë en mourant),
@@ -225,8 +252,10 @@ export class Atelier {
   grains(c: Couche & {
     d: number; n: number; f: readonly [number, number]; tient: readonly [number, number]; genre?: 'sec' | 'bulle' | 'verre' | 'paille';
     profil?: (x: number) => number; ecart?: number;
-  }): void {
+  }): void { this.plus(() => this.egrener(c)); }
+  private *egrener(c: Parameters<Atelier['grains']>[0]): Generator<void, void> {
     const sr = this.ctx.sampleRate, x = new Float32Array(Math.ceil((c.d + c.tient[1] * 6) * sr)), genre = c.genre ?? 'sec', { alea } = this;
+    let faits = 0;
     for (let i = 0; i < c.n; i++) {
       let u = alea.suivant();
       if (c.profil) for (let k = 0; k < 20 && alea.suivant() > c.profil(u); k++) u = alea.suivant();
@@ -244,15 +273,18 @@ export class Atelier {
         const s = c1 * s1 - s0; s0 = s1; s1 = s;
         if (genre === 'verre') { const r = c2 * r1 - r0; r0 = r1; r1 = r; x[debut + k]! += (s + 0.4 * r * e2) * g * 0.7; e2 *= meurt; } else x[debut + k]! += (s * 0.55 + (alea.suivant() - 0.5) * 0.9) * g;
       }
+      if ((faits += Math.max(0, n)) > 8192) { faits = 0; yield; }
     }
     let max = 0;
-    for (let i = 0; i < x.length; i++) max = Math.max(max, Math.abs(x[i]!));
+    for (let i = 0; i < x.length; i++) { const v = Math.abs(x[i]!); if (v > max) max = v; }
+    yield;
     if (max > 0) for (let i = 0; i < x.length; i++) x[i]! /= max;
     this.jouer(x, c);
   }
 
   /** Frotter : une suite d'accroches et de lâchers irréguliers, à faire résonner par ses filtres (gond, craie, corde). */
-  frottement(c: Couche & { d: number; cadence: Courbe; jeu?: number }): void {
+  frottement(c: Couche & { d: number; cadence: Courbe; jeu?: number }): void { this.plus(() => this.frotter(c)); }
+  private *frotter(c: Parameters<Atelier['frottement']>[0]): Generator<void, void> {
     const sr = this.ctx.sampleRate, x = new Float32Array(Math.ceil(c.d * sr)), jeu = c.jeu ?? 0.08, cadence = c.cadence;
     const a = (s: number): number => {
       if (typeof cadence === 'number') return cadence;
@@ -261,7 +293,8 @@ export class Atelier {
       const [x0, y0] = cadence[i - 1]!, [x1, y1] = cadence[i]!;
       return y0 * (y1 / y0) ** ((s - x0) / (x1 - x0));
     };
-    for (let s = 0; s < c.d;) {
+    for (let s = 0, n = 0; s < c.d; n++) {
+      if (n % 200 === 199) yield;
       const v = 0.55 + 0.45 * this.alea.suivant(), i = Math.floor(s * sr);
       for (let k = 0; k < 24 && i + k < x.length; k++) x[i + k]! += v * Math.exp(-k / 6) * (0.7 + 0.6 * (this.alea.suivant() - 0.5));
       s += (1 + jeu * (this.alea.suivant() + this.alea.suivant() - 1) * 2) / a(s);
@@ -274,7 +307,8 @@ export class Atelier {
   }
 
   /** Pincer une corde (Karplus-Strong). `clarte` : attaque brillante (1) ou ronde (0) ; `tient` : secondes. */
-  corde(c: Couche & { f: number; tient?: number; clarte?: number }): void {
+  corde(c: Couche & { f: number; tient?: number; clarte?: number }): void { this.plus(() => this.pincer(c)); }
+  private *pincer(c: Parameters<Atelier['corde']>[0]): Generator<void, void> {
     const sr = this.ctx.sampleRate, tient = c.tient ?? 1.2, periode = sr / c.f - 0.5, n = Math.floor(periode), frac = periode - n, clarte = c.clarte ?? 0.5;
     const x = new Float32Array(Math.ceil(tient * sr)), l = new Float32Array(n + 1), perte = Math.exp((-6.9 / (tient * 0.9)) / c.f);
     let lisse = 0, moyenne = 0;
@@ -284,9 +318,12 @@ export class Atelier {
     const cran = Math.max(1, Math.round(n / 5)), depart = Float32Array.from(l, (v, i) => v - moyenne - (l[(i + cran) % (n + 1)]! - moyenne) * 0.8);
     l.set(depart);
     let i = 0, prec = 0;
-    for (let k = 0; k < x.length; k++) {
-      const j = (i + 1) % (n + 1), v = l[i]! * (1 - frac) + l[j]! * frac;
-      x[k] = v; l[i] = (v + prec) * 0.5 * perte; prec = v; i = j;
+    for (const [de, fin] of paquets(0, x.length)) {
+      for (let k = de; k < fin; k++) {
+        const j = i === n ? 0 : i + 1, v = l[i]! * (1 - frac) + l[j]! * frac;
+        x[k] = v; l[i] = (v + prec) * 0.5 * perte; prec = v; i = j;
+      }
+      yield;
     }
     const f = Math.floor(sr * 0.03);
     for (let k = 0; k < f; k++) x[x.length - 1 - k]! *= k / f;
@@ -295,30 +332,46 @@ export class Atelier {
 
   // --- La pièce, le corps -------------------------------------------------------------------------------------------
 
-  private reponse(duree: number, clarte: number): AudioBuffer {
+  /** La réponse d'une pièce : quelques murs, puis un bruit qui s'éteint en s'assourdissant. */
+  private *reponse(duree: number, clarte: number): Generator<void, Float32Array[]> {
     // Coupée aux trois quarts : le reste, 40 dB plus bas, ne s'entend plus et coûte autant à calculer.
-    const { ctx } = this, sr = ctx.sampleRate, tout = duree * sr, n = Math.ceil(tout * 0.75), b = ctx.createBuffer(this.stereo ? 2 : 1, n, sr);
-    for (let c = 0; c < b.numberOfChannels; c++) {
-      const x = b.getChannelData(c), retard = Math.floor(sr * this.entre(0.004, 0.009));
-      const meurt = Math.exp(-6.2 / tout), ouvre = (2 * Math.PI * clarte) / sr, montee = sr * 0.003;
-      let y = 0, v = 1;
-      for (let i = retard, j = 0; i < n; i++, j++, v *= meurt) {
-        y += ((this.alea.suivant() * 2 - 1) * (j < montee ? (v * j) / montee : v) - y) * Math.min(1, ouvre * (1 - (0.75 * j) / tout));
-        x[i] = y;
+    const sr = this.ctx.sampleRate, tout = duree * sr, n = Math.ceil(tout * 0.75), canaux: Float32Array[] = [];
+    for (let c = 0; c < (this.stereo ? 2 : 1); c++) {
+      const x = new Float32Array(n), retard = Math.floor(sr * this.entre(0.004, 0.009)), meurt = Math.exp(-6.2 / tout), ouvre = (2 * Math.PI * clarte) / sr, montee = sr * 0.003;
+      let y = 0, v = 1, e = 0;
+      for (const [de, fin] of paquets(retard, n)) {
+        for (let i = de; i < fin; i++, v *= meurt) {
+          const j = i - retard;
+          y += ((this.alea.suivant() * 2 - 1) * (j < montee ? (v * j) / montee : v) - y) * Math.min(1, ouvre * (1 - (0.75 * j) / tout));
+          x[i] = i < n - 480 ? y : (y * (n - 1 - i)) / 480;
+        }
+        yield;
       }
-      for (let e = 0; e < 5; e++) { const i = Math.floor(sr * this.entre(0.006, Math.min(0.045, duree * 0.4))); if (i < n) x[i]! += this.entre(-0.5, 0.5); }
-      let e = 0;
-      for (let i = 0; i < n; i++) { if (i >= n - 480) x[i]! *= (n - 1 - i) / 480; e += x[i]! * x[i]!; }
-      for (let i = 0; i < n; i++) x[i]! /= Math.sqrt(e);
+      for (let m = 0; m < 5; m++) { const i = Math.floor(sr * this.entre(0.006, Math.min(0.045, duree * 0.4))); if (i < n) x[i]! += this.entre(-0.5, 0.5); }
+      for (let i = 0; i < n; i++) e += x[i]! * x[i]!;
+      const k = 1 / Math.sqrt(e);
+      for (let i = 0; i < n; i++) x[i]! *= k;
+      canaux.push(x); yield;
     }
-    return b;
+    return canaux;
   }
   /** Une porte vers `sortie` à travers une pièce : `duree` de l'écho, `part` de l'écho face au son direct, `clarte` (coupure en Hz). */
   salle(duree: number, part: number, clarte = 3200, sortie: AudioNode = this.sortie): GainNode {
-    const entree = this.ctx.createGain(), echo = this.ctx.createConvolver(), g = this.ctx.createGain();
-    echo.normalize = false; echo.buffer = this.reponse(duree, clarte); g.gain.value = part;
-    entree.connect(sortie); entree.connect(echo); echo.connect(g); g.connect(sortie);
+    const { ctx } = this, entree = ctx.createGain(), g = ctx.createGain();
+    g.gain.value = part; entree.connect(sortie); g.connect(sortie);
+    this.plus(() => this.poserEcho(entree, g, duree, clarte));
     return entree;
+  }
+  /** Un long écho se pose par morceaux, chacun dans son convolueur, l'un après l'autre : la somme est la même, sans long calcul. */
+  private *poserEcho(entree: AudioNode, sortie: AudioNode, duree: number, clarte: number): Generator<void, void> {
+    const { ctx } = this, canaux = yield* this.reponse(duree, clarte), n = canaux[0]!.length;
+    for (const [de, fin] of paquets(0, n, 10240)) {
+      const echo = ctx.createConvolver(), b = ctx.createBuffer(canaux.length, fin - de, ctx.sampleRate), retard = de / ctx.sampleRate;
+      canaux.forEach((x, c) => { b.copyToChannel(x.subarray(de, fin) as Float32Array<ArrayBuffer>, c); });
+      echo.normalize = false; echo.buffer = b; echo.connect(sortie);
+      if (de) { const d = ctx.createDelay(retard + 0.1); d.delayTime.value = retard; entree.connect(d); d.connect(echo); } else entree.connect(echo);
+      yield;
+    }
   }
   /** Met tout le bruitage dans une pièce. À appeler une fois. */
   piece(duree: number, part: number, clarte = 3200): void {

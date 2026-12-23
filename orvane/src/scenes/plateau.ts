@@ -1,0 +1,104 @@
+// Le plateau : une seule scène Phaser, une carte à la fois, et celui qui la tient (exploration ou combat).
+import * as Phaser from 'phaser';
+import type { CarteJouable } from '../types/api';
+import { D } from '../donnees';
+import { jeu } from '../noyau/jeu';
+import { stockage } from '../noyau/stockage';
+import { type Qualite, VueCarte } from '../rendu/carte';
+import { Ciel } from '../rendu/ciel';
+import { type Ecran, creerEcran } from '../rendu/ecran';
+import { Gestes, type SuiteGestes } from '../rendu/gestes';
+import { zoneLibre } from '../ui';
+
+/** Celui qui tient le plateau : il reçoit les gestes et le temps. */
+export interface Tenant {
+  readonly gestes: SuiteGestes;
+  maj(t: number, dt: number): void;
+  /** L'écran a changé de taille, ou l'interface a bougé. */
+  recadrer?(): void;
+}
+
+const RANGS: readonly Qualite[] = ['basse', 'normale', 'haute'];
+const sansGestes: SuiteGestes = {};
+const reduites = (): boolean => { const o = jeu.charge ? jeu.compte.options.animationsReduites : 'systeme'; return o === 'systeme' ? matchMedia('(prefers-reduced-motion: reduce)').matches : o; };
+
+class Scene extends Phaser.Scene {
+  constructor(private readonly pret: (s: Phaser.Scene) => void, private readonly image: (t: number, dt: number) => void) { super('plateau'); }
+  create(): void { this.pret(this); }
+  override update(t: number, dt: number): void { this.image(t, dt); }
+}
+
+export class Plateau {
+  scene!: Phaser.Scene;
+  ecran!: Ecran;
+  vue: VueCarte | null = null;
+  ciel: Ciel | null = null;
+  gestes!: Gestes;
+  private tenant: Tenant | null = null;
+  private ouverture = 0;
+  private mesure = { somme: 0, n: 0, repos: 0 };
+
+  /** Monte la toile et attend que Phaser soit prêt. */
+  async monter(parent: string): Promise<void> {
+    await new Promise<void>(fini => {
+      const scene = new Scene(s => { this.scene = s; fini(); }, (t, dt) => this.maj(t, dt));
+      this.ecran = creerEcran(parent, scene as never, this.qualite);
+    });
+    this.gestes = new Gestes(this.scene.game.canvas, sansGestes);
+    this.scene.scale.on('resize', () => { this.vue?.camera.redimensionner(this.ecran.densite); this.marges(); this.tenant?.recadrer?.(); });
+  }
+
+  /** La finesse voulue : celle des réglages, ou celle que ce téléphone tient bien. */
+  get qualite(): Qualite {
+    const q = jeu.charge ? jeu.compte.options.qualite : 'auto';
+    return q !== 'auto' ? q : (stockage.lire('qualite') as Qualite | null) ?? 'haute';
+  }
+  get reduit(): boolean { return reduites(); }
+
+  tenir(t: Tenant | null): void { this.tenant = t; this.gestes.oublier(); this.gestes.suite = t?.gestes ?? sansGestes; this.marges(); }
+  estTenuPar(t: Tenant): boolean { return this.tenant === t; }
+  /** Relit la place que prend l'interface. */
+  marges(): void { this.vue?.camera.reglerMarges(zoneLibre()); }
+
+  /** Ouvre une carte à la place de la précédente. Null si une autre ouverture est passée devant. */
+  async ouvrir(carte: CarteJouable): Promise<VueCarte | null> {
+    const n = ++this.ouverture;
+    this.fermer();
+    this.ecran.regler(this.qualite);
+    const v = await VueCarte.ouvrir(this.scene, carte, D.zone(carte.zone).biome, { qualite: this.qualite, densite: this.ecran.densite });
+    if (n !== this.ouverture) { v.detruire(); return null; }
+    this.vue = v;
+    this.ciel = new Ciel(v, { qualite: this.qualite, reduit: this.reduit });
+    this.marges();
+    this.mesure = { somme: 0, n: 0, repos: 40 };
+    return v;
+  }
+  fermer(): void { this.ciel?.detruire(); this.ciel = null; this.vue?.detruire(); this.vue = null; }
+
+  /** Voile entre deux cartes. */
+  voiler(ms = 150): Promise<void> { return this.fondu('fadeOut', ms); }
+  devoiler(ms = 260): Promise<void> { return this.fondu('fadeIn', ms); }
+  private fondu(sens: 'fadeOut' | 'fadeIn', ms: number): Promise<void> {
+    const c = this.scene.cameras.main;
+    c.resetFX();
+    return new Promise(f => { let fait = false; const fin = () => { if (!fait) { fait = true; f(); } }; c[sens](ms, 22, 16, 12, (_: unknown, k: number) => { if (k >= 1) fin(); }); setTimeout(fin, ms + 400); });
+  }
+
+  private maj(t: number, dt: number): void {
+    this.vue?.maj(t, dt);
+    this.tenant?.maj(t, dt);
+    this.jauger();
+  }
+  /** Qualité automatique : trois secondes trop lentes de suite, et l'on passe au cran du dessous. */
+  private jauger(): void {
+    if (!this.vue || !jeu.charge || jeu.compte.options.qualite !== 'auto' || document.hidden) return;
+    const m = this.mesure, d = this.scene.game.loop.rawDelta;
+    if (m.repos > 0) { m.repos--; return; }
+    if (d > 400) return;
+    m.somme += d; m.n++;
+    if (m.somme < 3000) return;
+    const moyenne = m.somme / m.n, rang = RANGS.indexOf(this.qualite);
+    this.mesure = { somme: 0, n: 0, repos: 30 };
+    if (moyenne > 30 && rang > 0) { stockage.ecrire('qualite', RANGS[rang - 1]!); this.ecran.regler(RANGS[rang - 1]!); this.vue.camera.redimensionner(this.ecran.densite); }
+  }
+}

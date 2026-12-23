@@ -7,7 +7,7 @@ import type { CaracObjet } from '../../../types/contenu';
 import type { Artisan, InstanceObjet } from '../../../types/etat';
 import { iconeObjet, iconeUi } from '../../../rendu/icones';
 import { ajouter, h } from '../../dom';
-import { bouton, caseObjet, filtres, fr, recherche, titreSection, vide } from '../../composants';
+import { bouton, filtres, fr, recherche, titreSection, vide } from '../../composants';
 import { ouvrirPanneau, type Contexte } from '../../panneaux';
 import { iconeCarac, nomCarac, signe, texteStat, triees, unite } from './mots';
 import { caseDuSac, cherche, rangees, trier, type Rangee } from './objets';

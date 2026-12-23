@@ -8,7 +8,7 @@ import { iconeObjet, iconeUi, portraitArtisan } from '../../rendu/icones';
 import { bouton, ligne, prix, titreSection, vide } from '../composants';
 import { h } from '../dom';
 import { definirPanneau, ouvrirPanneau } from '../panneaux';
-import { decor, demander, imageSol, niveauxDe, nomCarte, nomZone, paletteDe, reussi, ruban, scene, zoneDeCarte } from './monde/commun';
+import { decor, demander, imageSol, meneur, niveauxDe, nomCarte, nomZone, paletteDe, reussi, ruban, scene, zoneDeCarte } from './monde/commun';
 import { solDe } from './monde/peinture';
 
 interface Four { carte: string; zone: string; nom: string; niveaux: string; pas: number | null; prix: number }
@@ -25,6 +25,7 @@ function fours(de: string): Four[] {
 definirPanneau<{ vers?: string }>({
   nom: 'voyage', titre: 'Le Four banal', icone: 'el-feu', forme: 'feuille',
   rendre(c) {
+    if (!meneur()) { c.corps.append(vide('Le four est chaud, mais il n’y a encore personne pour y passer.', 'el-feu')); c.pied.append(bouton('Fermer', { genre: 'discret', clic: c.fermer })); return; }
     const compte = jeu.compte, moi = jeu.artisan, de = moi.position.carte, pret = compte.monde.fours.includes(de), liste = fours(de);
     const choisi = liste.find(f => f.carte === ((c.etat.vers as string | undefined) ?? c.props.vers)) ?? (pret ? liste[0] : undefined), trop = !!choisi && choisi.prix > moi.ble;
     const retour = moi.sac.find(x => x.ref === 'retour-au-four');

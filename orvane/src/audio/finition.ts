@@ -1,5 +1,7 @@
 // La finition : chaque bruitage rendu est coupé au plus juste, fondu aux deux bouts (jamais de clic), amené au même niveau à
-// l'oreille que les autres et ses crêtes sont arrondies. Calcul pur sur des échantillons : testé sans navigateur.
+// l'oreille que les autres et ses crêtes sont arrondies. Calcul pur sur des échantillons : testé sans navigateur. Les fonctions
+// génératrices rendent la main en route (voir souffle.ts).
+import { dUneTraite, paquets } from './souffle';
 
 /** Force voulue, en décibels (mesure « rapide » d'un sonomètre, voir force()). */
 export const NIVEAUX = { discret: -24, normal: -18.5, fort: -15.5 } as const;
@@ -9,7 +11,7 @@ const COUDE = 0.6;
 
 /** Énergie, échantillon par échantillon, de ce qu'entend un joueur au bout d'un petit haut-parleur : les graves s'effacent (passe-haut
  *  à 190 Hz), la présence ressort (+4 dB au-dessus de 1 500 Hz). Moyenne des canaux. */
-function energie(canaux: readonly Float32Array[], sr: number): Float32Array {
+function* energie(canaux: readonly Float32Array[], sr: number): Generator<void, Float32Array> {
   let w = (2 * Math.PI * 190) / sr, c = Math.cos(w), al = Math.sin(w) / Math.SQRT2, a0 = 1 + al;
   const b = (1 + c) / 2 / a0, p1 = (-2 * c) / a0, p2 = (1 - al) / a0, A = 10 ** (4 / 40), r = 2 * Math.sqrt(A);
   w = (2 * Math.PI * 1500) / sr; c = Math.cos(w); al = Math.sin(w) / Math.SQRT2; a0 = A + 1 - (A - 1) * c + r * al;
@@ -17,25 +19,29 @@ function energie(canaux: readonly Float32Array[], sr: number): Float32Array {
   const e = new Float32Array(canaux[0]?.length ?? 0), part = 1 / canaux.length;
   for (const x of canaux) {
     let u1 = 0, u2 = 0, v1 = 0, v2 = 0;
-    for (let i = 0; i < e.length; i++) {
-      const y = b * x[i]! + u1; u1 = -2 * b * x[i]! - p1 * y + u2; u2 = b * x[i]! - p2 * y;
-      const z = h0 * y + v1; v1 = h1 * y - q1 * z + v2; v2 = h2 * y - q2 * z;
-      e[i]! += z * z * part;
+    for (const [de, fin] of paquets(0, e.length)) {
+      for (let i = de; i < fin; i++) {
+        const y = b * x[i]! + u1; u1 = -2 * b * x[i]! - p1 * y + u2; u2 = b * x[i]! - p2 * y;
+        const z = h0 * y + v1; v1 = h1 * y - q1 * z + v2; v2 = h2 * y - q2 * z;
+        e[i]! += z * z * part;
+      }
+      yield;
     }
   }
   return e;
 }
 /** Force à l'oreille : maximum de l'énergie pondérée, moyennée sur 125 ms comme un sonomètre en position « rapide ». En dB. */
-export function force(canaux: readonly Float32Array[], sr: number): number {
-  const x = energie(canaux, sr), k = 1 / (0.125 * sr);
+export function* forceDe(canaux: readonly Float32Array[], sr: number): Generator<void, number> {
+  const x = yield* energie(canaux, sr), k = 1 / (0.125 * sr);
   let e = 0, max = 0;
   for (let i = 0; i < x.length; i++) { e += (x[i]! - e) * k; if (e > max) max = e; }
   return max > 0 ? 10 * Math.log10(max) : -120;
 }
+export const force = (canaux: readonly Float32Array[], sr: number): number => dUneTraite(forceDe(canaux, sr));
 /** Niveau moyen à l'oreille, en dB : pour les fonds, qui durent. */
-export function moyenne(canaux: readonly Float32Array[], sr: number): number {
+export function* moyenneDe(canaux: readonly Float32Array[], sr: number): Generator<void, number> {
   let e = 0;
-  const x = energie(canaux, sr);
+  const x = yield* energie(canaux, sr);
   for (let i = 0; i < x.length; i++) e += x[i]!;
   return e > 0 ? 10 * Math.log10(e / x.length) : -120;
 }
@@ -59,31 +65,38 @@ function bords(canaux: readonly Float32Array[], sr: number, max: number): [numbe
 }
 
 /** Coupe, fond et met à niveau. `cible` : force voulue, en dB. Renvoie de nouveaux canaux (vides si le son est muet). */
-export function finir(canaux: readonly Float32Array[], sr: number, cible: number): Float32Array<ArrayBuffer>[] {
+export function* finition(canaux: readonly Float32Array[], sr: number, cible: number): Generator<void, Float32Array<ArrayBuffer>[]> {
   const max = crete(canaux);
   if (!(max > 1e-5)) return [];
+  yield;
   const [debut, fin] = bords(canaux, sr, max), sorties = canaux.map(x => x.slice(debut, fin) as Float32Array<ArrayBuffer>), n = fin - debut;
   const montee = Math.min(Math.round(sr * 0.001), n >> 2), descente = Math.min(Math.round(sr * 0.3), Math.round(n * 0.35));
   for (const x of sorties) {
     for (let i = 0; i < montee; i++) x[i]! *= 0.5 - 0.5 * Math.cos((Math.PI * i) / montee);
     for (let i = 0; i < descente; i++) x[n - 1 - i]! *= 0.5 - 0.5 * Math.cos((Math.PI * i) / descente);
   }
-  let gain = 10 ** ((cible - force(sorties, sr)) / 20);
-  if (max * gain <= COUDE) return sorties.map(x => arrondir(x, gain));
+  yield;
+  let gain = 10 ** ((cible - (yield* forceDe(sorties, sr))) / 20);
+  if (max * gain <= COUDE) return yield* arrondir(sorties, gain);
   // Arrondir une crête enlève un peu de force : deux passages suffisent.
   for (let tour = 0; tour < 2; tour++) {
-    const essai = sorties.map(x => arrondir(x, gain)), ecart = cible - force(essai, sr);
+    const essai = yield* arrondir(sorties, gain), ecart = cible - (yield* forceDe(essai, sr));
     if (Math.abs(ecart) < 0.3) return essai;
     gain *= 10 ** (Math.min(4, ecart) / 20);
   }
-  return sorties.map(x => arrondir(x, gain));
+  return yield* arrondir(sorties, gain);
 }
+export const finir = (canaux: readonly Float32Array[], sr: number, cible: number): Float32Array<ArrayBuffer>[] => dUneTraite(finition(canaux, sr, cible));
 /** Volume, puis arrondi au-dessus du coude : jamais plus que CRETE, sans arête. */
-function arrondir(x: Float32Array, gain: number): Float32Array<ArrayBuffer> {
-  const y = new Float32Array(x.length), h = CRETE - COUDE;
-  for (let i = 0; i < x.length; i++) {
-    const v = x[i]! * gain, a = Math.abs(v);
-    y[i] = a <= COUDE ? v : Math.sign(v) * (COUDE + h * Math.tanh((a - COUDE) / h));
+function* arrondir(canaux: readonly Float32Array[], gain: number): Generator<void, Float32Array<ArrayBuffer>[]> {
+  const h = CRETE - COUDE, sorties: Float32Array<ArrayBuffer>[] = [];
+  for (const x of canaux) {
+    const y = new Float32Array(x.length);
+    for (const [de, fin] of paquets(0, x.length, 16384)) {
+      for (let i = de; i < fin; i++) { const v = x[i]! * gain, a = Math.abs(v); y[i] = a <= COUDE ? v : Math.sign(v) * (COUDE + h * Math.tanh((a - COUDE) / h)); }
+      yield;
+    }
+    sorties.push(y);
   }
-  return y;
+  return sorties;
 }

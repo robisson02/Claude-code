@@ -7,6 +7,7 @@ import { Atelier } from './atelier';
 import { canauxDe, enTampon, horsLigne } from './banque';
 import { accordeon, basse, celesta, choeur, cor, flute, kalimba, marimba, nappe, pincee, type Jeu } from './instruments';
 import { MUSIQUES, type NomMusique } from './manifeste';
+import { attendre, derouler } from './souffle';
 
 /** Un instrument : ce qu'il joue, les secondes qui restent après la note, s'il est frappé (il sonne tout seul), s'il est large. */
 interface Instrument { joue: (a: Atelier, j: Jeu) => void; reste: number; frappe?: true; large?: true }
@@ -222,25 +223,24 @@ const PIECES: Readonly<Record<NomMusique, Piece>> = {
   } }
 };
 
-/** Rend la main au jeu si l'on calcule depuis plus de quelques millisecondes. */
-function souffleur(): () => Promise<void> | undefined {
-  let t = performance.now();
-  return () => (performance.now() - t < 5 ? undefined : new Promise<void>(ok => { setTimeout(() => { t = performance.now(); ok(); }, 0); }));
-}
-
 /** Rend une pièce : chaque son une fois, puis leur mélange par simple addition, puis l'écho sur le tout. Une boucle (combat, boss,
  *  final) garde sa queue : la fin déborde sur le début, sans couture. */
-export async function rendrePiece(nom: NomMusique): Promise<AudioBuffer | null> {
-  const Hors = horsLigne(), piece = PIECES[nom];
-  if (!Hors) return null;
-  const pas = 60 / piece.bpm, p = new Partition(nom, pas), respirer = souffleur();
+export async function rendrePiece(nom: NomMusique): Promise<AudioBuffer | null> { return horsLigne() && derouler(jouerPiece(nom)); }
+function* jouerPiece(nom: NomMusique): Generator<unknown, AudioBuffer, unknown> {
+  const Hors = horsLigne()!, piece = PIECES[nom], pas = 60 / piece.bpm, p = new Partition(nom, pas);
   piece.faire(p);
-  const prets = new Map<string, Float32Array[]>();
+  yield;
+  const prets = new Map<string, Float32Array[]>(), enVol: [string, Promise<AudioBuffer>][] = [];
+  // Trois rendus en même temps, pendant qu'on prépare le suivant.
+  const ranger = function* (): Generator<unknown, void, unknown> { const [cle, b] = enVol.shift()!; prets.set(cle, raccourcir(canauxDe(yield* attendre(b)))); };
   for (const [cle, son] of p.sons) {
-    const ctx = new Hors(son.large ? 2 : 1, Math.ceil(son.d * SR), SR);
-    son.faire(new Atelier(ctx, `${nom} ${cle}`, son.large));
-    prets.set(cle, raccourcir(canauxDe(await ctx.startRendering())));
+    const ctx = new Hors(son.large ? 2 : 1, Math.ceil(son.d * SR), SR), a = new Atelier(ctx, `${nom} ${cle}`, son.large);
+    son.faire(a);
+    yield* a.batir();
+    enVol.push([cle, ctx.startRendering()]);
+    if (enVol.length > 2) yield* ranger();
   }
+  while (enVol.length) yield* ranger();
   const n = Math.round(piece.temps * pas * SR), queue = Math.round((piece.echo[0] + 0.8) * SR), melange = [new Float32Array(n + queue), new Float32Array(n + queue)] as const;
   for (const c of p.coups) {
     const son = prets.get(c.son)!, de = Math.round(c.t * SR), angle = ((c.pan + 1) * Math.PI) / 4;
@@ -249,18 +249,21 @@ export async function rendrePiece(nom: NomMusique): Promise<AudioBuffer | null> 
       const x = son[Math.min(cote, son.length - 1)]!, y = melange[cote], g = c.g * (cote ? Math.sin(angle) : Math.cos(angle)) * Math.SQRT2 * 0.8, fin = Math.min(x.length, y.length - de);
       for (let i = 0; i < fin; i++) y[de + i]! += x[i]! * g;
     }
-    await respirer();
+    yield;
   }
   const ctx = new Hors(2, n + queue, SR), a = new Atelier(ctx, nom, true), s = ctx.createBufferSource();
   s.buffer = enTampon(melange, SR); s.connect(a.sortie); s.start();
   a.sortie.gain.value = piece.gain; a.piece(...piece.echo);
-  const b = await ctx.startRendering();
+  yield* a.batir();
+  const b = yield* attendre(ctx.startRendering());
   if (MUSIQUES[nom].silence[1] > 0) return b;
-  return enTampon(canauxDe(b).map(x => {
+  const boucle: Float32Array<ArrayBuffer>[] = [];
+  for (const x of canauxDe(b)) {
     const y = x.slice(0, n) as Float32Array<ArrayBuffer>;
     for (let i = 0; i < queue; i++) y[i]! += x[n + i]!;
-    return y;
-  }), SR);
+    boucle.push(y); yield;
+  }
+  return enTampon(boucle, SR);
 }
 /** Enlève la fin inaudible, avec un court fondu. */
 function raccourcir(canaux: Float32Array[]): Float32Array[] {

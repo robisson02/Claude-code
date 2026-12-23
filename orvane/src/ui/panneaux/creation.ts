@@ -11,7 +11,7 @@ import { aide } from '../base/bulles';
 import { bouton, element, fr, onglets, pastille } from '../composants';
 import { h, type Enfant } from '../dom';
 import { definirPanneau, fermerPanneau, ouvrirPanneau, panneauExiste, type Contexte } from '../panneaux';
-import { allureDuMetier, CHEMISES, CHEVEUX, difficulte, DIFFICULTES, elementsForts, nomAuHasard, ORDRE, PEAUX, sortsPhares, TABLIERS, TOQUES, YEUX, type Teinte } from './creation/metiers';
+import { allureDuMetier, CHEMISES, CHEVEUX, difficulte, DIFFICULTES, elementsForts, GALONS, nomAuHasard, ORDRE, PEAUX, sortsPhares, TABLIERS, YEUX, type Teinte } from './creation/metiers';
 
 type Pas = 'metier' | 'allure' | 'nom';
 interface Brouillon { pas: Pas; classe: ClasseId; apparence: ApparenceArtisan; retouche: boolean; nom: string; rythme: OptionsJeu['rythmeXp'] | null }
@@ -54,17 +54,18 @@ function metier(d: Brouillon, choisir: (c: ClasseId) => void): Enfant {
 }
 
 function allure(d: Brouillon, changer: (a: Partial<ApparenceArtisan>) => void): Enfant {
-  const { apparence: a } = d, tenue = (i: 0 | 1 | 2, v: string): Partial<ApparenceArtisan> => ({ tenue: a.tenue.map((x, k) => (k === i ? v : x)) as ApparenceArtisan['tenue'] });
-  const rangee = (titre: string, liste: readonly Teinte[], valeur: string, poser: (v: string) => void) => {
-    const complete: readonly Teinte[] = liste.some(([v]) => v === valeur) ? liste : [[valeur, 'Couleur du métier'], ...liste];
-    return h('div.teintes', { role: 'radiogroup', 'aria-label': titre }, h('span.teintes__titre', null, titre, h('small', null, complete.find(([v]) => v === valeur)![1])), h('div.teintes__liste', null, complete.map(([v, nom]) => h('button.teinte', {
+  const { apparence: a } = d, base = allureDuMetier(d.classe, a.sexe), tenue = (i: 0 | 1 | 2, v: string): Partial<ApparenceArtisan> => ({ tenue: a.tenue.map((x, k) => (k === i ? v : x)) as ApparenceArtisan['tenue'] });
+  const rangee = (titre: string, liste: readonly Teinte[], valeur: string, duMetier: string, poser: (v: string) => void) => {
+    // La teinte du métier reste toujours proposée, même absente de la palette ; celle d'un métier quitté aussi, tant qu'elle est portée.
+    const plus = ([[duMetier, 'Couleur du métier'], [valeur, 'Couleur gardée']] as Teinte[]).filter(([v], k, l) => !liste.some(([x]) => x === v) && l.findIndex(([x]) => x === v) === k), tout = [...plus, ...liste];
+    return h('div.teintes', { role: 'radiogroup', 'aria-label': titre }, h('span.teintes__titre', null, titre, h('small', null, tout.find(([v]) => v === valeur)![1])), h('div.teintes__liste', null, tout.map(([v, nom]) => h('button.teinte', {
       type: 'button', role: 'radio', 'aria-checked': String(v === valeur), 'aria-label': nom, title: nom, data: { cle: `${titre}-${v}` }, style: { '--teinte': v }, onclick: () => poser(v)
     }, v === valeur ? iconeUi('menu-valider', 22) : null))));
   };
   return [
     h('div.bascule.bascule--creation', { role: 'radiogroup', 'aria-label': 'Femme ou homme' }, ([['f', 'Artisane'], ['h', 'Artisan']] as const).map(([s, nom]) => h('button.bascule__choix', { type: 'button', role: 'radio', 'aria-checked': String(a.sexe === s), data: { cle: `sexe-${s}` }, onclick: () => changer({ sexe: s }) }, h('strong', null, nom)))),
-    rangee('Peau', PEAUX, a.peau, v => changer({ peau: v })), rangee('Cheveux', CHEVEUX, a.cheveux, v => changer({ cheveux: v })), rangee('Yeux', YEUX, a.yeux, v => changer({ yeux: v })),
-    rangee('Tablier', TABLIERS, a.tenue[0], v => changer(tenue(0, v))), rangee('Chemise', CHEMISES, a.tenue[1], v => changer(tenue(1, v))), rangee('Toque', TOQUES, a.tenue[2], v => changer(tenue(2, v)))
+    rangee('Peau', PEAUX, a.peau, base.peau, v => changer({ peau: v })), rangee('Cheveux', CHEVEUX, a.cheveux, base.cheveux, v => changer({ cheveux: v })), rangee('Yeux', YEUX, a.yeux, base.yeux, v => changer({ yeux: v })),
+    rangee('Tablier', TABLIERS, a.tenue[0], base.tenue[0], v => changer(tenue(0, v))), rangee('Chemise', CHEMISES, a.tenue[1], base.tenue[1], v => changer(tenue(1, v))), rangee('Galon', GALONS, a.tenue[2], base.tenue[2], v => changer(tenue(2, v)))
   ];
 }
 
@@ -102,18 +103,22 @@ definirPanneau({
     const choisir = (classe: ClasseId) => { d.classe = classe; d.apparence = d.retouche ? { ...d.apparence } : allureDuMetier(classe, d.apparence.sexe); c.rafraichir(); };
     const changer = (a: Partial<ApparenceArtisan>) => { Object.assign(d.apparence, a); if (!a.sexe) d.retouche = true; c.rafraichir(); };
     const tourner = (n: number) => choisir(ORDRE[(ORDRE.indexOf(d.classe) + n + ORDRE.length) % ORDRE.length]!);
-    const hasard = () => { const un = (l: readonly Teinte[]) => l[Math.floor(Math.random() * l.length)]![0]; changer({ peau: un(PEAUX), cheveux: un(CHEVEUX), yeux: un(YEUX), tenue: [un(TABLIERS), un(CHEMISES), un(TOQUES)] }); };
+    const hasard = () => { const un = (l: readonly Teinte[]) => l[Math.floor(Math.random() * l.length)]![0]; changer({ peau: un(PEAUX), cheveux: un(CHEVEUX), yeux: un(YEUX), tenue: [un(TABLIERS), un(CHEMISES), un(GALONS)] }); };
     const fleche = (n: -1 | 1) => h('button.estrade__fleche', { type: 'button', 'aria-label': n < 0 ? 'Métier précédent' : 'Métier suivant', data: { sens: n < 0 ? 'avant' : 'apres', cle: `fleche${n}` }, onclick: () => tourner(n) }, h('img', { src: './ressources/ui/fleche.webp', alt: '' }));
     const plaque = h('div.estrade__plaque', null, h('strong', null, d.pas === 'nom' && d.nom.trim() ? d.nom : nomDeClasse(d)), h('small', null, d.pas === 'nom' ? nomDeClasse(d) : D.classe(d.classe).metier));
     const estrade = scene(d, avant ?? null, [d.pas === 'metier' ? [fleche(-1), fleche(1)] : [], d.pas === 'allure' ? bouton('Au hasard', { petit: true, cle: 'hasard', clic: hasard }) : [], plaque]);
     c.etat.scene = estrade;
     if (!avant) glisser(estrade, n => { if (b?.pas === 'metier') tourner(n); });
     c.bande.append(onglets(PAS, d.pas, aller));
-    c.corps.append(h('div.creation', { data: { pas: d.pas } }, estrade, h('div.creation__choix', null, d.pas === 'metier' ? metier(d, choisir) : d.pas === 'allure' ? allure(d, changer) : identite(d, c.rafraichir))));
+    const choix = h('div.creation__choix', null, d.pas === 'metier' ? metier(d, choisir) : d.pas === 'allure' ? allure(d, changer) : identite(d, c.rafraichir));
+    c.corps.append(h('div.creation', { data: { pas: d.pas } }, estrade, choix));
     const choisie = c.corps.querySelector<HTMLElement>('.metier-rond[aria-checked="true"]'), ruban = choisie?.parentElement;
     if (ruban) ruban.scrollLeft = choisie.offsetLeft - ruban.clientWidth / 2 + choisie.offsetWidth / 2;
     if (i > 0) c.pied.append(bouton('Retour', { genre: 'discret', cle: 'retour', clic: () => aller(PAS[i - 1]!.id) }));
     c.pied.append(i < 2 ? bouton(i ? 'Suite' : fr(`Devenir ${nomDeClasse(d).toLowerCase()}`), { genre: 'principal', cle: 'suite', clic: () => aller(PAS[i + 1]!.id) }) : bouton(fr('En cuisine !'), { genre: 'principal', cle: 'finir', clic: () => finir(d) }));
+    // Une teinte choisie en bas de la liste ne doit pas la renvoyer en haut. En dernier : le pied change la hauteur de la liste.
+    choix.scrollTop = Number(c.etat.y) || 0;
+    c.quitter(() => { c.etat.y = choix.scrollTop; });
   }
 });
 

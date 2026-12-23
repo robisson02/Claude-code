@@ -14,7 +14,7 @@ const entre = (min: number, max: number, signe = ''): string => (min === max ? `
 const cases = (chemin: readonly unknown[]): string => pluriel(chemin.length - 1, 'case');
 
 /** Un effet en deux ou trois mots, ou rien s'il se voit déjà ailleurs (dégâts, soins, bouclier). */
-export function motEffet(e: Evenement): string | null {
+function motEffet(e: Evenement): string | null {
   switch (e.type) {
     case 'pousse': return `repoussé de ${cases(e.chemin)}`;
     case 'attire': return `attiré de ${cases(e.chemin)}`;

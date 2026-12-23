@@ -1,0 +1,173 @@
+// La vue d'une carte : sol peint, décors, personnages, cases colorées, caméra. Les scènes d'exploration et de combat la partagent.
+import * as Phaser from 'phaser';
+import type { CarteJouable } from '../types/api';
+import type { Case } from '../types/commun';
+import type { BiomeDef } from '../types/contenu';
+import { CameraCarte } from './camera';
+import { Calques } from './calques';
+import { PALIER, PLAN, caseEn, pointX, pointY, profondeur } from './constantes';
+import type { Apparence } from './creature';
+import { type DecorPose, creerOmbreRonde, imageDecor, ombresDecors, poserDecors } from './decors';
+import { creerPolice, ecrire } from './glyphes';
+import { type Image, atlasDe, chargerAtlas } from './images';
+import { type OptionsPion, Pion, type Terrain, texturePion } from './pion';
+import { SolPeint } from './sol/peintre';
+
+export type Qualite = 'haute' | 'normale' | 'basse';
+export interface OptionsVue { qualite: Qualite; /** Pixels d'écran par pixel de page. */ densite: number }
+
+interface DecorVu { pose: DecorPose; image: Phaser.GameObjects.Image; haut: boolean; alpha: number; vise: number; souple: number }
+interface Flottant { o: Phaser.GameObjects.BitmapText; x: number; y: number; dx: number; debut: number; duree: number; taille: number; cible: string; pion: Pion | null }
+export interface OptionsFlottant { teinte?: number; corps?: number; duree?: number; retard?: number }
+/** Une chose posée sur la carte (récolte, passage, coffre…), avec son ombre. */
+export interface Objet { image: Phaser.GameObjects.Image; ombre: Phaser.GameObjects.Image | null; case: Case; source: Image; detruire(): void }
+
+const PLANTES = /herbe|fleur|touffe|arbre|roseau|buisson|pommier|palmier|pin\b|sapin|chou|ble\b|epi|feuill|fougere|haie|vigne|algue|plante|champi/;
+
+export class VueCarte implements Terrain {
+  readonly camera: CameraCarte;
+  readonly calques: Calques;
+  readonly pions = new Map<string, Pion>();
+  readonly decors: DecorVu[] = [];
+  readonly poses: DecorPose[];
+  sol!: SolPeint;
+  vitesse = 1;
+  /** Appelés à chaque image, après les personnages (lumière, météo, effets). */
+  readonly suite = new Set<(t: number, dt: number) => void>();
+  /** Case montrée du doigt : les grands décors qui la cachent s'effacent. */
+  pointee: Case | null = null;
+  detruite = false;
+  private readonly flottants: Flottant[] = [];
+  private readonly objets = new Set<Objet>();
+  private compteur = 0;
+
+  private constructor(readonly scene: Phaser.Scene, readonly carte: CarteJouable, readonly biome: BiomeDef, readonly options: OptionsVue) {
+    this.poses = poserDecors(carte);
+    this.camera = new CameraCarte(scene, carte.boite, options.densite);
+    creerOmbreRonde(scene); texturePion(scene);
+    this.calques = new Calques(scene, c => this.point(c));
+  }
+
+  /** Charge ce qu'il faut et monte la carte. Null si l'on est déjà reparti ailleurs. */
+  static async ouvrir(scene: Phaser.Scene, carte: CarteJouable, biome: BiomeDef, options: OptionsVue): Promise<VueCarte> {
+    const v = new VueCarte(scene, carte, biome, options), q = options.qualite;
+    const finesse = q === 'haute' ? 2 : q === 'normale' ? 1.6 : 1.15;
+    const atlas = new Set(['communs', 'icones-ui', 'effets']);
+    for (const d of carte.decors) { const a = imageDecor(d.id); if (a) atlas.add(atlasDe(a.nom)!); }
+    await Promise.all([chargerAtlas(scene, [...atlas]), creerPolice(scene)]);
+    if (v.detruite) return v;
+    v.sol = await SolPeint.peindre(scene, carte, { finesse: Math.min(finesse, Math.max(1.15, options.densite)), flancs: biome.flancs, dessus: () => ombresDecors(scene, v.poses) });
+    if (v.detruite) { v.sol.detruire(); return v; }
+    v.poserDecorsVus();
+    scene.cameras.main.setBackgroundColor(assombrir(biome.palette.ombre, 0.42));
+    return v;
+  }
+
+  private poserDecorsVus(): void {
+    for (const d of this.poses) {
+      const i = this.scene.add.image(d.x, d.y, d.image.cle, d.image.nom).setOrigin(d.miroir ? 1 - d.piedX / d.w : d.piedX / d.w, 1).setScale(d.w / d.image.w, d.h / d.image.h).setFlipX(d.miroir).setDepth(d.prof);
+      // Deux arbres pareils n'ont jamais tout à fait la même lumière
+      const g = 1 - 0.09 * alea(d.case[0], d.case[1]), r = Math.round(255 * g), b = Math.round(255 * (g - 0.02 + 0.04 * alea(d.case[1], d.case[0])));
+      i.setTint((r << 16) | (Math.round(255 * Math.min(1, g + 0.01)) << 8) | Math.min(255, b));
+      this.decors.push({ pose: d, image: i, haut: d.h > 74, alpha: 1, vise: 1, souple: this.options.qualite === 'haute' && PLANTES.test(d.id) ? 0.006 + 0.5 / d.h : 0 });
+    }
+  }
+
+  // --- Géométrie ---------------------------------------------------------------------------------------------------------
+  relief(c: Case): number { return this.carte.relief[c[1]]?.[c[0]] ?? 0; }
+  hauteurCase(c: Case): number { return this.relief(c) * PALIER; }
+  /** Centre d'une case à l'écran du monde, relief compris. */
+  point(c: Case): { x: number; y: number } { return { x: pointX(c[0], c[1]), y: pointY(c[0], c[1]) - this.hauteurCase(c) }; }
+  /** Case sous un point du monde (la plus haute d'abord), ou null hors du terrain. */
+  caseEn(X: number, Y: number): Case | null {
+    for (let r = 3; r >= 0; r--) { const c = caseEn(X, Y + r * PALIER); if (this.relief(c) === r && (this.carte.terrain[c[1]]?.[c[0]] ?? 'vide') !== 'vide') return c; }
+    return null;
+  }
+  terrain(c: Case): 'sol' | 'plein' | 'vide' | 'eau' { return this.carte.terrain[c[1]]?.[c[0]] ?? 'vide'; }
+
+  // --- Personnages --------------------------------------------------------------------------------------------------------
+  ajouter(id: string, a: Apparence, o: OptionsPion): Pion {
+    this.pions.get(id)?.detruire();
+    const p = new Pion(this, id, a, o);
+    this.pions.set(id, p);
+    return p;
+  }
+  retirer(id: string): void { this.pions.get(id)?.detruire(); this.pions.delete(id); }
+  /** Le personnage touché : celui de devant l'emporte. */
+  pionEn(X: number, Y: number, marge = 0, filtre: (p: Pion) => boolean = () => true): Pion | null {
+    let m: Pion | null = null;
+    for (const p of this.pions.values()) if (filtre(p) && p.contient(X, Y, marge) && (!m || p.cx + p.cy > m.cx + m.cy)) m = p;
+    return m;
+  }
+
+  // --- Choses posées ------------------------------------------------------------------------------------------------------
+  /** Pose une image peinte sur une case. `hauteur` en unités monde (sinon sa taille naturelle). */
+  poser(source: Image, c: Case, o: { hauteur?: number; echelle?: number; k?: number; ombre?: boolean; decalage?: [number, number]; miroir?: boolean } = {}): Objet {
+    const p = this.point(c), s = o.hauteur ? o.hauteur / source.h : (o.echelle ?? 1) / 3.2, x = p.x + (o.decalage?.[0] ?? 0), y = p.y + 6 + (o.decalage?.[1] ?? 0);
+    const image = this.scene.add.image(x, y, source.cle, source.nom).setOrigin(o.miroir ? 1 - source.piedX / source.w : source.piedX / source.w, 0.98).setScale(s).setFlipX(!!o.miroir).setDepth(profondeur(c[0], c[1], o.k ?? 1));
+    const ombre = o.ombre === false ? null : this.scene.add.image(x + 3, y - 2, 'ombre-ronde').setTint(0x10180f).setAlpha(0.55).setDisplaySize(Math.max(18, source.base * s * 1.7), Math.max(9, source.base * s * 0.85)).setDepth(-789);
+    const objet: Objet = { image, ombre, case: c, source, detruire: () => { image.destroy(); ombre?.destroy(); this.objets.delete(objet); } };
+    this.objets.add(objet);
+    return objet;
+  }
+
+  // --- Textes qui montent -------------------------------------------------------------------------------------------------
+  flotter(texte: string, ou: Pion | { x: number; y: number }, o: OptionsFlottant = {}): void {
+    const pion = ou instanceof Pion ? ou : null, p = pion ? pion.tete : (ou as { x: number; y: number }), cible = pion ? pion.id : `${Math.round(p.x)},${Math.round(p.y)}`, t = this.scene.time.now;
+    const recents = this.flottants.filter(f => f.cible === cible && t - f.debut < 520).length, corps = (o.corps ?? 22) / Math.max(0.6, Math.min(1.15, this.camera.zoom / 0.85));
+    const e = ecrire(this.scene, texte, corps, o.teinte ?? 0xffffff).setDepth(PLAN.textes + 10).setAlpha(0);
+    this.flottants.push({ o: e, x: p.x, y: p.y + 6, dx: recents ? (recents & 1 ? 1 : -1) * (8 + recents * 7) : 0, debut: t + (o.retard ?? 0) + recents * 110, duree: (o.duree ?? 1150) / Math.sqrt(this.vitesse), taille: e.scale, cible, pion });
+  }
+  private majFlottants(t: number): void {
+    for (let i = this.flottants.length - 1; i >= 0; i--) {
+      const f = this.flottants[i]!, k = (t - f.debut) / f.duree;
+      if (k < 0) continue;
+      if (k >= 1) { f.o.destroy(); this.flottants.splice(i, 1); continue; }
+      const pop = k < 0.14 ? 0.5 + 0.75 * (k / 0.14) : k < 0.26 ? 1.25 - 0.25 * ((k - 0.14) / 0.12) : 1, monte = 1 - (1 - k) * (1 - k);
+      f.o.setPosition(f.x + f.dx * Math.min(1, k * 4), f.y - 8 - 40 * monte).setScale(f.taille * pop).setAlpha(k > 0.72 ? (1 - k) / 0.28 : 1);
+    }
+  }
+
+  // --- Vie ----------------------------------------------------------------------------------------------------------------
+  /** Les grands décors s'effacent devant les personnages et la case pointée. */
+  private majDecors(t: number, dt: number): void {
+    if (++this.compteur % 4 === 0) {
+      const pions = [...this.pions.values()].map(p => ({ b: p.corps.boite, prof: profondeur(p.cx, p.cy, 5) }));
+      if (this.pointee) { const p = this.point(this.pointee); pions.push({ b: { x: p.x - 16, y: p.y - 22, w: 32, h: 26 }, prof: profondeur(this.pointee[0], this.pointee[1], 5) }); }
+      for (const d of this.decors) {
+        if (!d.haut) continue;
+        const q = d.pose, x0 = q.x - q.piedX + q.w * 0.14, x1 = x0 + q.w * 0.72, y0 = q.y - q.h * 0.94, y1 = q.y - 14;
+        d.vise = pions.some(p => p.prof < q.prof && p.b.x + p.b.w * 0.7 > x0 && p.b.x + p.b.w * 0.3 < x1 && p.b.y + p.b.h * 0.85 > y0 && p.b.y + p.b.h * 0.3 < y1) ? 0.36 : 1;
+      }
+    }
+    for (const d of this.decors) {
+      if (d.alpha !== d.vise) { const k = 1 - Math.exp(-dt / 90); d.alpha += (d.vise - d.alpha) * k; if (Math.abs(d.alpha - d.vise) < 0.01) d.alpha = d.vise; d.image.setAlpha(d.alpha); }
+      if (d.souple) d.image.setRotation(Math.sin(t / 900 + d.pose.x * 0.013) * d.souple + Math.sin(t / 430 + d.pose.y * 0.02) * d.souple * 0.35);
+    }
+  }
+
+  maj(t: number, dt: number): void {
+    if (this.detruite || !this.sol) return;
+    for (const p of this.pions.values()) p.maj(t, dt);
+    this.majDecors(t, dt); this.calques.maj(t); this.majFlottants(t);
+    this.camera.maj(dt);
+    for (const f of this.suite) f(t, dt);
+  }
+
+  detruire(): void {
+    if (this.detruite) return;
+    this.detruite = true;
+    for (const p of this.pions.values()) p.detruire(); this.pions.clear();
+    for (const o of [...this.objets]) o.detruire();
+    for (const f of this.flottants) f.o.destroy(); this.flottants.length = 0;
+    for (const d of this.decors) d.image.destroy(); this.decors.length = 0;
+    this.calques.detruire(); this.suite.clear(); this.sol?.detruire();
+  }
+}
+
+const alea = (x: number, y: number): number => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+/** Couleur de fond : l'ombre de la zone, encore plus sombre. */
+export function assombrir(hex: string, k: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgb(${Math.round((n >> 16 & 255) * k)},${Math.round((n >> 8 & 255) * k)},${Math.round((n & 255) * k)})`;
+}

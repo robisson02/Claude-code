@@ -4,7 +4,7 @@ import { systeme } from '../src/systeme';
 import type { Compte } from '../src/types/etat';
 
 export function enBalade(c: Compte, q: URLSearchParams): void {
-  const zone = D.zone(D.existe('zone', q.get('zone') ?? '') ? q.get('zone')! : 'pres-sales'), village = zone.cartes.find(k => k.role === 'village') ?? zone.cartes[0]!, a = c.artisans[0];
+  const zone = D.zone([q.get('zone') ?? '', 'pres-sales'].find(z => D.existe('zone', z)) ?? D.tout.zones[0]!.id), village = zone.cartes.find(k => k.role === 'village') ?? zone.cartes[0]!, a = c.artisans[0];
   c.monde.temps = 1440 * 3 + Number(q.get('heure') ?? 10) * 60;
   c.monde.cartesVues = zone.cartes.slice(0, 4).map(k => k.id);
   c.artisans.forEach((x, i) => { x.position = { carte: q.get('carte') ?? village.id, case: [6, 6], regard: 'SE' }; x.ble = 12450; x.victuailles = Math.round(systeme.caracteristiques(x).victuaillesMax * (1 - .22 * (i + 1))); });

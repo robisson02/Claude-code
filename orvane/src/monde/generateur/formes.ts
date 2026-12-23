@@ -2,7 +2,7 @@
 import type { Bord } from '../../types/commun';
 import { matiereDuPont } from './catalogue';
 import { type Ebauche, type Fosse, auBord } from './ebauche';
-import { CASES, CU, CV, UM, VM, VOISINES, borne, indice, indiceProche, lisse, paveDe, xDe, yDe } from './geometrie';
+import { CASES, CU, CV, UM, VM, TOUR, VOISINES, borne, indice, indiceProche, lisse, paveDe, xDe, yDe } from './geometrie';
 import { ACCES, ARENE, CHEMIN, EAU, GUE, MASSE, PLEIN, PONT, RESERVE, SOL, SORTIE, STRUCTURE, VIDE } from './toile';
 import type { Point } from './traces';
 
@@ -13,7 +13,7 @@ const GRAINE_BORD: Record<Bord, number> = { N: 31, E: 77, S: 113, O: 159 };
 // ---------------------------------------------------------------------------------------------------------------------
 
 /** Décide le cours d'une rivière (ou d'une faille) d'un bord à l'autre, à côté de la clairière. */
-export function planFosse(e: Ebauche, sens: 'NS' | 'EO', o: { demi: number; vide?: boolean; gue?: boolean; ecart?: number; pans?: boolean }): Fosse {
+export function planFosse(e: Ebauche, sens: 'NS' | 'EO', o: { demi: number; vide?: boolean; gue?: boolean; ecart?: number; pans?: boolean; cote?: number }): Fosse {
   const { alea, centre } = e, ns = sens === 'NS';
   const bouts = (ns ? ['N', 'S'] : ['O', 'E']) as [Bord, Bord];
   const a = bouts.map(b => {
@@ -26,8 +26,8 @@ export function planFosse(e: Ebauche, sens: 'NS' | 'EO', o: { demi: number; vide
   const c = ns ? centre.u : centre.v, s = ns ? centre.v : centre.u, debut = ns ? 0 : -UM, fin = ns ? VM : UM;
   // Elle passe du côté où elle a le moins à tourner, et laisse la clairière entière.
   const ecart = o.ecart ?? centre.r + o.demi + 1.4, limite = UM - 2.4 - o.demi;
-  let cote = (a[0] + a[1]) / 2 >= c ? 1 : -1;
-  if (ns && Math.abs(c + cote * ecart) > limite && Math.abs(c - cote * ecart) < Math.abs(c + cote * ecart)) cote = -cote;
+  let cote = o.cote ?? ((a[0] + a[1]) / 2 >= c ? 1 : -1);
+  if (ns && !o.cote && Math.abs(c + cote * ecart) > limite && Math.abs(c - cote * ecart) < Math.abs(c + cote * ecart)) cote = -cote;
   const milieu = ns ? borne(c + cote * ecart, -limite, limite) : borne(c + cote * ecart, 8, 46);
   const phase = alea.suivant() * 6.28, amp = o.pans ? 0 : ns ? 0.9 : 1.3, tm = borne((s - debut) / (fin - debut), 0.28, 0.72);
   const souple = (x: number): number => {
@@ -111,18 +111,35 @@ export function franchir(e: Ebauche, a: Point, b: Point): Point[] {
   return sensDe(passage);
 }
 
-/** Creuse le lit ; les ponts et les sorties restent. Un chemin qui déborde n'en garde que les bords : là où il barrerait tout le lit, il devient un gué (ou des planches). */
+/**
+ * Creuse le lit ; les ponts, les gués et les sorties restent. Ce qui déborde d'un chemin est emporté : le long d'un pont, en langue, en îlot.
+ * Là où un chemin joint les deux rives loin de tout pont, il devient un gué (ou des planches au-dessus d'une faille).
+ */
 export function creuserFosse(e: Ebauche): void {
   const f = e.fosse, { t } = e;
   if (!f) return;
+  const fond = f.vide ? VIDE : EAU, creux = (i: number): number => distanceFosse(f, CU[i]!, CV[i]!), noyer = (i: number): void => { t.t[i] = fond; t.marque[i]! &= ~(CHEMIN | ACCES | ARENE); };
+  const pont = Array.from(CASES).filter(i => t.a(i, PONT | GUE)), pres = new Set(pont);
+  for (let tour = 0; tour < 2; tour++) for (const i of [...pres]) for (let k = i * 8; k < i * 8 + 8; k++) if (TOUR[k]! >= 0) pres.add(TOUR[k]!);
+  let deborde: number[] = [];
   for (const i of CASES) {
-    const d = distanceFosse(f, CU[i]!, CV[i]!);
-    if (d > 0 || t.t[i] !== SOL) continue;
-    if (!t.a(i, RESERVE)) t.t[i] = f.vide ? VIDE : EAU;
-    else if (d < -0.7 && !t.a(i, PONT | GUE | SORTIE)) {
-      t.marquer(i, f.vide ? PONT : GUE);
-      if (f.vide) e.travaux.push(() => { if (t.t[i] === SOL) t.franche[i] = matiereDuPont(e.ctx.biome.style); });
-    }
+    if (t.t[i] !== SOL || creux(i) > 0 || t.a(i, PONT | GUE | SORTIE)) continue;
+    if (t.a(i, RESERVE) && !pres.has(i)) deborde.push(i); else noyer(i);
+  }
+  for (let use = true; use;) {
+    use = false;
+    deborde = deborde.filter(i => { if ([0, 1, 2, 3].filter(d => t.estSol(VOISINES[i * 4 + d]!)).length > 1) return true; noyer(i); use = true; return false; });
+  }
+  const vu = new Uint8Array(t.t.length);
+  for (const i of CASES) {
+    if (vu[i] || t.t[i] !== SOL) continue;
+    const ile = [i]; vu[i] = 1;
+    for (let k = 0; k < ile.length; k++) for (let j = ile[k]! * 4; j < ile[k]! * 4 + 4; j++) { const q = VOISINES[j]!; if (t.estSol(q) && !vu[q]) { vu[q] = 1; ile.push(q); } }
+    if (ile.length < 9 && !ile.some(q => t.a(q, SORTIE | PONT | GUE))) ile.forEach(noyer);
+  }
+  for (const i of deborde) if (t.t[i] === SOL && creux(i) < -0.7) {
+    t.marquer(i, f.vide ? PONT : GUE);
+    if (f.vide) e.travaux.push(() => { if (t.t[i] === SOL) t.franche[i] = matiereDuPont(e.ctx.biome.style); });
   }
 }
 

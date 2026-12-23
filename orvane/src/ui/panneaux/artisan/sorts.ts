@@ -276,7 +276,7 @@ export function regles(b: Banc, s: Sort): string[] {
 // Les petits plans en losanges
 // ---------------------------------------------------------------------------------------------------------------------
 
-function svg(tag: string, attrs: Record<string, string | number>, ...enfants: (Element | null)[]): SVGElement {
+export function svg(tag: string, attrs: Record<string, string | number>, ...enfants: (Element | null)[]): SVGElement {
   const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
   e.append(...enfants.filter((x): x is Element => !!x));

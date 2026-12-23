@@ -8,7 +8,7 @@ type Reponse = NoeudDialogue['reponses'][number];
 const A_ANNONCER = new Set<Condition['type']>(['objet', 'metier', 'ble', 'four-allume', 'zone-liberee', 'heure']);
 
 /** Vrai si tout ce qui manque mérite d'être annoncé. */
-export function annoncable(c: Condition, remplie: (c: Condition) => boolean): boolean {
+function annoncable(c: Condition, remplie: (c: Condition) => boolean): boolean {
   if (remplie(c)) return true;
   if (c.type === 'et' || c.type === 'ou') return c.conditions.every(x => annoncable(x, remplie));
   // Un niveau maximal dépassé ne se rattrape pas.

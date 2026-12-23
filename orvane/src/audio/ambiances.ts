@@ -1,12 +1,13 @@
 // Les fonds naturels, à bas volume : un lit de quelques secondes qui tourne sans couture (vent, vagues, feu, rumeur), et de
 // petites touches qui passent au hasard (oiseau, goutte, mouette, chouette, pièce qui tinte). L'heure change ce qu'on entend.
 import { Atelier } from './atelier';
-import { canauxDe, enTampon, fabriquer, horsLigne } from './banque';
-import { moyenne } from './finition';
+import { canauxDe, enTampon, fabriquer, horsLigne, lire } from './banque';
+import { moyenneDe } from './finition';
 import { sonnette } from './instruments';
 import { AMBIANCES, ambiancePour, type NomAmbiance } from './manifeste';
 import type { Recette } from './recettes';
 import { FREQUENCE, type Regie, type Suiveur, type Voix } from './regie';
+import { attendre, derouler, paquets } from './souffle';
 
 export type Moment = 'aube' | 'jour' | 'soir' | 'nuit';
 interface Lit { /** Durée de la boucle, en secondes. */ d: number; faire(a: Atelier, d: number, nuit: boolean): void }
@@ -28,17 +29,14 @@ function vent(a: Atelier, d: number, f: number, g: number, o: { q?: number; vite
 }
 /** Des grillons : trois petits coups serrés, une pause, chacun à son allure. */
 function grillons(a: Atelier, d: number, g: number): void {
-  for (const [f, rythme, part, pan] of [[4150, 0.62, 1, -0.6], [4480, 0.78, 0.65, 0.55], [3900, 0.95, 0.45, 0.05]] as const) {
-    const sr = a.ctx.sampleRate, x = new Float32Array(Math.ceil(d * sr));
+  for (const [f, rythme, part, pan] of [[4150, 0.62, 1, -0.6], [4480, 0.78, 0.65, 0.55], [3900, 0.95, 0.45, 0.05]] as const) a.plus(() => {
+    const sr = a.ctx.sampleRate, n = Math.floor(0.024 * sr), coup = Float32Array.from({ length: n }, (_, i) => Math.sin((Math.PI * i) / n) ** 2 * Math.sin((2 * Math.PI * f * i) / sr)), x = new Float32Array(Math.ceil(d * sr));
     for (let t = a.entre(0, rythme); t < d - 0.2; t += a.environ(rythme, 0.08)) {
       const force = a.entre(0.6, 1);
-      for (let k = 0; k < 3; k++) {
-        const de = Math.floor((t + k * 0.034) * sr), n = Math.floor(0.024 * sr);
-        for (let i = 0; i < n; i++) x[de + i]! += force * Math.sin((Math.PI * i) / n) ** 2 * Math.sin((2 * Math.PI * f * i) / sr);
-      }
+      for (let k = 0; k < 3; k++) for (let i = 0, de = Math.floor((t + k * 0.034) * sr); i < n; i++) x[de + i]! += force * coup[i]!;
     }
     a.jouer(x, { g: g * part, pan });
-  }
+  });
 }
 /** Des feuilles qui frémissent par rafales, à gauche puis à droite. */
 const feuilles = (a: Atelier, d: number, g: number): void => { for (const pan of [-0.7, 0.7]) a.bruit({ g, env: [[0, 1], [d, 1]], tremble: [0.7, 1], pan, filtres: [['bandpass', 3000, 0.7], ['lowpass', 5600]] }); };
@@ -55,7 +53,7 @@ function rumeur(a: Atelier, d: number, bavards: number, g: number): void {
         env.push([u + s * 0.3, a.entre(0.55, 1)], [u + s * 0.75, 0.5], [u + s, 0.08]); ton.push([u + s * 0.5, grave * a.entre(0.95, 1.28) * (1 - (0.16 * k) / syllabes)]); voyelle.push([u + s * 0.5, a.entre(360, 760)]);
         u += s;
       }
-      a.ton({ t: debut, f: ton, onde, g: force, env, pan, vers: a.corps([[voyelle, 2.6, 1], [a.entre(1000, 1700), 4, 0.5]], loin, debut) });
+      a.plus(() => { a.ton({ t: debut, f: ton, onde, g: force, env, pan, vers: a.corps([[voyelle, 2.6, 1], [a.entre(1000, 1700), 4, 0.5]], loin, debut) }); });
       t = debut + u;
     }
   }
@@ -157,19 +155,30 @@ const TOUCHES: Readonly<Record<NomAmbiance, { /** Secondes entre deux touches. *
     a.grains({ d: 0.35, n: 30, f: [700, 3200], tient: [0.0008, 0.004], profil: x => Math.sin(Math.PI * x), g: 0.7 }); a.frappe('planche', { t: 0.14, f: 210, g: 0.5, duree: 0.6 }); a.bruit({ t: 0.1, couleur: 'rose', g: 0.4, env: [[0, 0], [0.12, 1], [0.7, 0]], tremble: [14, 0.6], filtres: [['lowpass', 900]] }); a.piece(0.4, 0.2, 2000); } }] }
 };
 
-/** Rend un lit et noue sa boucle : ce qui dépasse la fin se fond dans le début. */
+/** Rend un lit (ou lit l'enregistrement qui le remplace) et noue sa boucle : ce qui dépasse la fin se fond dans le début. */
 export async function rendreLit(nom: NomAmbiance, nuit: boolean): Promise<AudioBuffer | null> {
-  const Hors = horsLigne(), lit = LITS[nom];
-  if (!Hors) return null;
-  const n = Math.round(lit.d * SR), k = Math.round(COUTURE * SR), ctx = new Hors(2, n + k, SR), a = new Atelier(ctx, `${nom}${nuit ? ' nuit' : ''}`, true);
-  lit.faire(a, lit.d + COUTURE, nuit);
-  const brut = canauxDe(await ctx.startRendering()), gain = 10 ** ((NIVEAU_LIT - moyenne(brut, SR)) / 20);
-  return enTampon(brut.map(x => {
-    const y = x.slice(0, n) as Float32Array<ArrayBuffer>;
-    for (let i = 0; i < k; i++) { const u = (i / k) * (Math.PI / 2); y[i] = y[i]! * Math.sin(u) + x[n + i]! * Math.cos(u); }
-    for (let i = 0; i < n; i++) y[i]! *= gain;
-    return y;
-  }), SR);
+  const fiche = AMBIANCES[nom], fichier = nuit ? fiche.fichierNuit : fiche.fichier, lu = fichier ? await lire(fichier, SR) : null;
+  return horsLigne() && derouler(faireLit(nom, nuit, lu && lu.duration > 3 * COUTURE ? canauxDe(lu) : null));
+}
+function* faireLit(nom: NomAmbiance, nuit: boolean, lu: Float32Array[] | null): Generator<unknown, AudioBuffer, unknown> {
+  const Hors = horsLigne()!, lit = LITS[nom], k = Math.round(COUTURE * SR), sorties: Float32Array<ArrayBuffer>[] = [];
+  let brut = lu;
+  if (!brut) {
+    const ctx = new Hors(2, Math.round(lit.d * SR) + k, SR), a = new Atelier(ctx, `${nom}${nuit ? ' nuit' : ''}`, true);
+    lit.faire(a, lit.d + COUTURE, nuit);
+    yield* a.batir();
+    brut = canauxDe(yield* attendre(ctx.startRendering()));
+  }
+  const n = brut[0]!.length - k, gain = 10 ** ((NIVEAU_LIT - (yield* moyenneDe(brut, SR))) / 20);
+  for (const x of brut) {
+    const y = new Float32Array(n);
+    for (const [de, fin] of paquets(0, n, 32768)) {
+      for (let i = de; i < fin; i++) { const u = (i / k) * (Math.PI / 2); y[i] = gain * (i < k ? x[i]! * Math.sin(u) + x[n + i]! * Math.cos(u) : x[i]!); }
+      yield;
+    }
+    sorties.push(y);
+  }
+  return enTampon(sorties, SR);
 }
 
 export class Ambiances implements Suiveur {

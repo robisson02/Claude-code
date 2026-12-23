@@ -52,11 +52,11 @@ definirPanneau<Props>({
       h('ul.page-sort__faits', null, faits(b, s).map(f => h('li', null, f.icone, h('b', null, f.valeur), h('small', null, f.nom)))),
       titreSection('Ce qu’il fait'), listeEffets(effets), h('p.page-sort__note', null, fr(noteChiffres(b, a, s))),
       titreSection('Où il porte'),
-      h('div.page-sort__plans', null,
+      s.cible === 'soi' && !zone ? null : h('div.page-sort__plans', null,
         s.cible === 'soi' ? null : h('figure', null, planRayon(b, s), h('figcaption', null, h('b', null, fr(texteRayon(s, rayonMax(b.moi, s)))), h('small', null, 'les cases que tu peux viser'))),
         zone ? h('figure', null, planZone(s, zone.zone), h('figcaption', null, h('b', null, fr(texteZone(zone.zone))), h('small', null, fr(zone.zone.baisse !== false && zone.zone.forme !== 'case' && aChiffres(s) ? `−${CONST.ZONE.baissePct} % par case loin du centre` : zone.pose ? 'autour de ce que tu poses' : s.touche === 'allies' ? 'tous les alliés dedans' : 'tous les ennemis dedans')))) : null),
       h('ul.page-sort__regles', null, regles(b, s).map(r => h('li', null, fr(r)))),
-      ...(s.classe && s.emplacement ? rangs(s, niveau, a) : []),
+      ...(s.classe && s.emplacement ? rangs(s, a) : []),
       ...(paire ? comparer(b, s, paire, connu![version === 'base' ? 'declinaison' : 'base']!, voir) : [])
     ]);
 
@@ -77,7 +77,7 @@ function noteChiffres(b: Banc, a: Artisan | null, s: Sort): string {
 }
 
 /** Un sort s'améliore deux fois quand l'artisan le dépasse. */
-function rangs(s: Sort, niveau: number, a: Artisan | null): HTMLElement[] {
+function rangs(s: Sort, a: Artisan | null): HTMLElement[] {
   const rang = s.rang ?? 1, R = CONST.RANGS;
   const depuis = (r: number): number => { for (let n = s.niveau; n <= R.niveauMax; n++) if (rangSort(s.niveau, n) >= r) return n; return R.niveauMax; };
   return [titreSection('Son rang', a ? `rang ${rang} sur 3` : null), h('ol.page-sort__rangs', null, [1, 2, 3].map(r => h(`li${r === rang ? '.est-la' : r < rang ? '.est-fait' : ''}`, { 'aria-current': r === rang ? 'true' : null },

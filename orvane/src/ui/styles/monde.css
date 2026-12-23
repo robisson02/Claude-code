@@ -1,5 +1,10 @@
 /* Les panneaux du monde : fiche de groupe, quêtes, carte, bestiaire, donjons, succès…
    Hors de la couche « commun », ces règles l'emportent partout : elles sont donc enfermées dans mes panneaux. */
+/* Les animations restent dehors : @keyframes n'a pas le droit d'être dans une règle. */
+@keyframes monde-parait { from { opacity: 0; } }
+@keyframes monde-toque { 50% { transform: translateY(-7px); } }
+@keyframes voyage-lueur { from { transform: scale(.88); opacity: .75; } to { transform: scale(1.18); opacity: 1; } }
+
 .panneau:is([data-panneau='fiche-groupe'], [data-panneau='quetes'], [data-panneau='carte'], [data-panneau='voyage'], [data-panneau='bestiaire'], [data-panneau='fiche-monstre'], [data-panneau='donjon'], [data-panneau='succes'], [data-panneau='commande'], [data-panneau='lexique'], [data-panneau='reglages'], [data-panneau='concours'], [data-panneau='service']) {
 /* --- Scène peinte, rubans, cases ------------------------------------------------------------------------------------ */
 .scene { position: relative; isolation: isolate; overflow: hidden; border-radius: 14px; background: linear-gradient(var(--ciel-haut), var(--ciel-bas) 58%); box-shadow: 0 0 0 3px #5E3A1E, 0 0 0 4.5px #D9AE6A, 0 4px 10px rgb(50 25 5 / .4); margin: 5px; }
@@ -151,7 +156,6 @@
 .monde__mer { position: absolute; inset: -400px; background-image: url('/ressources/sols/creme.webp'); will-change: transform; }
 .monde__plan { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; --z: 50; --r: clamp(21px, calc(var(--z) * .56px), 44px); }
 .monde__toile { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: translate(calc(var(--z) * var(--demi) * -1px), calc(var(--z) * var(--demi) * -1px)) scale(calc(var(--z) * var(--k))); animation: monde-parait .5s ease-out; }
-@keyframes monde-parait { from { opacity: 0; } }
 .monde__attente { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); z-index: 4; padding: 12px 22px; border-radius: 12px; font: 700 1.05rem/1.3 var(--titre); color: #FFF3D6; background: rgb(50 26 10 / .86); box-shadow: 0 0 0 2px #E2BC78; }
 
 .monde__nom, .monde__repere, .monde__but, .monde__plan > .monde__toque { position: absolute; left: calc(var(--x) * var(--z) * 1px); top: calc(var(--y) * var(--z) * 1px); }
@@ -177,7 +181,6 @@
 .monde__toque { width: 46px; height: 41px; background: url('/ressources/ui/toque-or.webp') center / contain no-repeat; filter: drop-shadow(0 2px 2px rgb(40 18 0 / .6)); }
 .monde__plan > .monde__toque { z-index: 4; margin: -48px 0 0 -23px; pointer-events: none; animation: monde-toque 1.5s ease-in-out infinite; }
 .monde__plan > .monde__toque::after { content: ''; position: absolute; left: 50%; bottom: -9px; width: 0; height: 0; margin-left: -8px; border: 8px solid transparent; border-top: 11px solid #C9882F; border-bottom: 0; }
-@keyframes monde-toque { 50% { transform: translateY(-7px); } }
 .monde__but { z-index: 3; width: 44px; height: 44px; margin: -54px 0 0 -22px; display: grid; place-items: center; pointer-events: none; animation: monde-toque 1.7s ease-in-out infinite; }
 .monde__but::before { content: ''; position: absolute; inset: 0; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); background: linear-gradient(45deg, #A3261F, #E2571E); box-shadow: inset 0 0 0 2.5px #FFE2A0, 0 2px 5px rgb(40 18 0 / .55); }
 .monde__but .icone { position: relative; }
@@ -237,7 +240,6 @@
 .voyage__qui .icone { position: relative; margin-bottom: -6px; filter: drop-shadow(0 2px 2px rgb(30 15 0 / .4)); }
 .voyage__four .decor { position: relative; }
 .voyage__lueur { position: absolute; left: 50%; top: 46%; width: 56px; height: 46px; margin-left: -28px; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 206 110 / .95), rgb(255 130 30 / .45) 55%, transparent); mix-blend-mode: screen; animation: voyage-lueur 1.1s ease-in-out infinite alternate; }
-@keyframes voyage-lueur { from { transform: scale(.88); opacity: .75; } to { transform: scale(1.18); opacity: 1; } }
 .voyage__loin { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 13px; line-height: 1.35; background: #F8E3B5; box-shadow: inset 0 0 0 2px #C98A2B; }
 .voyage__loin strong { display: block; font: 700 1.06rem/1.25 var(--titre); }
 .voyage__loin .decor { flex: none; filter: grayscale(.6) drop-shadow(0 2px 2px rgb(30 15 0 / .35)); }
@@ -614,7 +616,7 @@
   .pose > .icone, .porte__boss .icone { width: 160px !important; height: 160px !important; }
   &[data-panneau='bestiaire'] > .panneau__bande { display: flex; align-items: center; gap: 12px; }
   &[data-panneau='bestiaire'] > .panneau__pied { display: none; }
-  .recherche { flex: 0 0 172px; }
+  .recherche { flex: 0 0 198px; }
   .tranche { flex: 1; min-width: 0; margin: 0 -10px 0 0; mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); }
   .vedettes { height: 158px; }
   .vedette .icone { width: 112px !important; height: 112px !important; }

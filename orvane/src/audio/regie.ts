@@ -1,7 +1,7 @@
 // La régie : le contexte audio, les volumes, les douze voix. Elle s'éveille au premier geste, se tait quand la page se cache,
 // et se fait oublier là où il n'y a pas de son.
 import { Banque } from './banque';
-import { NOMS_EFFETS, ficheEffet, type NomEffet } from './manifeste';
+import { NOMS_EFFETS, ficheEffet, versionsDe, type NomEffet } from './manifeste';
 
 /** Jamais plus de voix à la fois, musique et fonds compris. */
 export const VOIX_MAX = 12;
@@ -81,8 +81,8 @@ export class Regie {
       document.addEventListener('visibilitychange', () => { this.cacher(document.hidden); });
       addEventListener('pagehide', () => { this.cacher(true, true); });
       addEventListener('pageshow', () => { this.cacher(document.hidden); });
-      // Les bruitages se fabriquent sans attendre le geste : le tout premier toucher s'entend déjà.
-      if (fabrique()) { this.banque = new Banque(FREQUENCE); setTimeout(() => { this.banque?.preparer(NOMS_EFFETS); }, 800); this.accorder(); }
+      // Contexte et bruitages se préparent sans attendre le geste : le tout premier toucher s'entend, et ne fait rien attendre.
+      if (fabrique()) { this.banque = new Banque(FREQUENCE); this.accorder(); setTimeout(() => { if (!this.ctx) this.construire(); this.banque?.preparer(NOMS_EFFETS); }, 800); }
     }
     // Hors d'un geste, le navigateur refuserait : on attend le prochain.
     if (navigator.userActivation && !navigator.userActivation.hasBeenActive) this.armer(); else this.eveiller();
@@ -117,7 +117,7 @@ export class Regie {
       const maitre = g(brancherSortie(ctx)), efface = g(maitre);
       this.bus = { maitre, efface, musique: g(efface, gainDe(this.v.musique)), effets: g(maitre, gainDe(this.v.sons)), fonds: g(maitre, gainDe(this.v.sons)) };
       this.ctx = ctx;
-      ctx.addEventListener('statechange', () => { if (ctx.state === 'running') { if (!this.bloque) this.desarmer(); } else if (this.audible) this.armer(); });
+      ctx.addEventListener('statechange', () => { if (ctx.state === 'running') { if (!this.bloque) this.desarmer(); if (!this.debloque) { this.debloque = true; this.accorder(); } } else if (this.audible) this.armer(); });
     } catch (e) { console.warn('Son indisponible', e); this.ctx = null; }
   }
   /** Le jeu est à l'écran et au moins un volume est ouvert. */
@@ -216,11 +216,11 @@ export class Regie {
     const fiche = ficheEffet(nom), { banque } = this;
     if (!fiche) { if (!this.inconnus.has(nom)) { this.inconnus.add(nom); console.warn(`Bruitage inconnu : ${nom}`); } return; }
     if (!banque || !this.entend()) return;
-    const effet = nom as NomEffet, n = fiche.variantes ?? 1, delai = Math.max(0, o.delai ?? 0);
+    const effet = nom as NomEffet, n = versionsDe(fiche), delai = Math.max(0, o.delai ?? 0);
     // Jamais deux fois de suite la même version.
     let v = 0;
     if (n > 1) { const dernier = this.tirage.get(nom); v = Math.floor(Math.random() * (dernier === undefined ? n : n - 1)); if (dernier !== undefined && v >= dernier) v++; this.tirage.set(nom, v); }
-    if (delai > 60) { void banque.demander(effet, v); setTimeout(() => { this.jouer(nom, { ...o, delai: 0 }); }, delai); return; }
+    if (delai > 60) { void banque.demander(effet, v, true); setTimeout(() => { this.jouer(nom, { ...o, delai: 0 }); }, delai); return; }
     // Cinq cibles touchées ensemble ne font pas cinq fois le même bruit : les suivantes s'étalent, plus doux ; au-delà de trois, rien.
     const t0 = performance.now(), recents = (this.recents.get(nom) ?? []).filter(t => t0 - t < 45), rang = recents.length;
     if (rang >= 3) return;
@@ -234,7 +234,7 @@ export class Regie {
       if (joue && fiche.efface) this.effacer(b.duration / vitesse);
     };
     const pret = banque.prendre(effet, v);
-    if (pret) emettre(pret); else void banque.demander(effet, v).then(emettre);
+    if (pret) emettre(pret); else void banque.demander(effet, v, true).then(emettre);
   }
   private entend(): boolean { return this.actif('sons') && (this.ctx?.state === 'running' || performance.now() - this.reveil < 1000); }
   /** La musique se retire derrière un jingle, puis revient. */

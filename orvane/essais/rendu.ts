@@ -16,7 +16,7 @@ new Phaser.Game({
     async create(this: Phaser.Scene) {
       const carte: CarteJouable = await (await fetch(`/essais/cartes/${q.get('carte') ?? 'champs'}.json`)).json();
       const decors = poserDecors(carte), t0 = performance.now();
-      await chargerAtlas(this, ['communs', 'proto-monstres']);
+      await chargerAtlas(this, ['communs', 'c-pres-sales']);
       const t1 = performance.now(), sol = await SolPeint.peindre(this, carte, { finesse: num('finesse', 2), flancs: q.get('flancs') ?? 'terre', dessus: () => ombresDecors(this, decors) });
       for (const d of decors) this.add.image(d.x, d.y, d.image.cle, d.image.nom).setOrigin(d.miroir ? 1 - d.piedX / d.w : d.piedX / d.w, 1).setScale(d.w / d.image.w, d.h / d.image.h).setFlipX(d.miroir).setDepth(d.prof);
       const corps: Corps[] = [], anims = (q.get('anims') ?? 'repos,marche,attaque,incantation,coup,victoire,repos,repos').split(',');
