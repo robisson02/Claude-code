@@ -64,7 +64,7 @@ export function construire(fichiers: Fichiers): Contenu {
     }
     if (nom === 'courbes') { c.courbes = json as Courbes; continue; }
     if (nom === 'zone') { const z = json as ZoneDef; if (c.zones.has(z.id)) c.problemes.push(`${chemin} : zone « ${z.id} » en double`); c.zones.set(z.id, z); continue; }
-    if (nom === 'donjon') { const d = json as DonjonDef; if (d && d.id) c.donjons.set(d.id, d); continue; }
+    if (nom === 'donjon' || nom === 'donjons') { ranger(c.donjons, Array.isArray(json) ? json : [json], chemin); continue; }
     if (nom === 'calendrier') { c.calendrier = json as JourCalendrier[]; continue; }
     if (nom === 'classes') { for (const k of json as ClasseDef[]) c.classes.set(k.id, k); continue; }
     const tables: Record<string, Map<string, { id: string }>> = {

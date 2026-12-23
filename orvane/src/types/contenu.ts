@@ -418,7 +418,8 @@ export interface ZoneDef {
   rares: string[];
   groupes: GroupeDef[];
   recoltes: { ressource: string; densite: number }[];
-  donjon: string | null;
+  /** Donjons de la zone, dans l'ordre (un seul en général, deux au Grand Fournil, aucun à Grand-Étal). */
+  donjons: string[];
   musique: string;
   ambiance?: string;
   /** Texte montré à la première arrivée. */

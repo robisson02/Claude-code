@@ -70,7 +70,7 @@ dans le rapport. Personne ne fait de commit git ; le chef de projet s'en charge.
   boutiques.json, succes.json, calendrier.json, zones-ordre.json.
 - `sorts/<classe>.json` : liste de 16 paires `{ base, declinaison }` (reprises du grimoire équilibré : `ancien/grimoire.js`).
 - `zones/<zone>/` : zone.json (ZoneDef), monstres.json (MonstreDef[]), boss.json (BossDef[]), objets.json, panoplies.json, recettes.json,
-  recoltes.json, pnj.json, dialogues.json, quetes.json, donjon.json (DonjonDef), boutiques.json. Un fichier absent = vide.
+  recoltes.json, pnj.json, dialogues.json, quetes.json, donjons.json (DonjonDef[]), boutiques.json. Un fichier absent = vide.
 - Identifiants uniques dans tout le jeu, en minuscules sans accents, tirets. `npm run valider` vérifie formats, références, budgets,
   niveaux, accessibilité (chaque objet demandé par une recette ou une quête peut s'obtenir avant le niveau où on le demande), connexité.
 - Accès : `src/donnees/index.ts` (`D.monstre(id)`, `D.objet(id)`, `D.zone(id)`, `D.toutes.monstres`…), qui lève une erreur claire si l'id manque.
