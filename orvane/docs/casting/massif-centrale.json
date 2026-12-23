@@ -1,0 +1,286 @@
+{
+  "zone": "massif-centrale", "nom": "Le Massif-Centrale", "niveaux": [185, 192],
+  "ambiance": "Ciel de béton et klaxons au loin : les tapis roulants ronronnent, les prospectus tombent comme de la neige, et l'air sent le carton, le gazole et la pastille de menthe.",
+  "palette": { "dominante": "#8C949B", "appui": "#4B545D", "accent": "#F2A61B", "ciel": ["#7C8793", "#CBD0D2"], "ombre": "#2B3138" },
+  "lumiere": { "jour": "#EEF1F2", "soir": "#E3C6A8", "nuit": "#8798B8" },
+  "meteo": "prospectus",
+  "panorama": "Wide painted landscape: concrete ledges with yellow-striped edges and drifts of fallen paper leaflets in the foreground, endless roundabouts and moving walkways climbing grey terraces in the middle, stacked parking decks piled like mountain peaks, a volcano of wooden pallets spitting fluttering blank paper, tiny trucks far away, cold overcast sky, hard silver light with amber lamps.",
+  "sols": [
+    {
+      "id": "massif-centrale-beton", "nom": "béton brut", "usage": "base",
+      "visuel": "Seamless top-down poured concrete, cool light grey, tiny air bubbles and fine pebbles evenly spread, faint regular formwork lines, slight damp tint, smooth yet gritty texture, flat even light."
+    },
+    {
+      "id": "massif-centrale-bitume", "nom": "bitume de rond-point", "usage": "secondaire",
+      "visuel": "Seamless top-down dark asphalt with dense fine grain, charcoal grey, narrow worn stripes of amber road paint repeated at regular intervals, faint tyre polish, clean rough texture, flat even light."
+    },
+    {
+      "id": "massif-centrale-tapis-roulant", "nom": "tapis roulant", "usage": "chemin",
+      "visuel": "Seamless top-down moving walkway belt, ribbed black rubber with regular fine grooves, thin brushed steel slats at even intervals, light dust along the ridges, crisp mechanical texture, flat even light."
+    }
+  ],
+  "monstres": [
+    {
+      "id": "rond-point-virgule", "nom": "Rond-Point-Virgule",
+      "jeu": "Rond-point + point-virgule : il vous fait tourner en rond, puis vous coupe net.", "nouveau": false, "rare": false, "role": "controleur",
+      "comportement": "tire", "famille": "route", "taille": 1.2, "element": "S",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Sens giratoire : fait tourner d'une case, autour de lui, tous ceux qui le touchent.",
+        "Couper la phrase en deux : le prochain sort de la cible ne fait que la moitié de son effet ; l'autre moitié arrive au tour suivant.",
+        "Retour à la case départ : la cible repart exactement là où elle a commencé son tour."
+      ],
+      "ressource": { "id": "point-de-suspension", "nom": "Point de suspension", "icone": "ressort", "couleurs": ["#9AA3A8", "#F2A61B"] }
+    },
+    {
+      "id": "transpalettosaure", "nom": "Transpalettosaure",
+      "jeu": "Transpalette + -saure : le dinosaure des entrepôts, avec ses deux fourches.", "nouveau": false, "rare": false, "role": "tank", "comportement": "colle",
+      "famille": "engin", "taille": 1.6, "element": "T",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Levée de fourches : soulève sa cible et la pose trois cases plus loin.",
+        "Bip, bip, bip : recule de trois cases et bouscule tout ce qu'il ne regarde pas.",
+        "Remettre une couche : ajoute une palette devant lui et gagne un gros bouclier."
+      ],
+      "ressource": { "id": "fourchette-haute", "nom": "Fourchette haute", "icone": "croc", "couleurs": ["#9A8F7A", "#F2A61B"] }
+    },
+    {
+      "id": "neon-neandertal", "nom": "Néon-Néandertal",
+      "jeu": "Néandertal + néon : l'homme des cavernes éclairé au tube.", "nouveau": false, "rare": false, "role": "melee", "comportement": "colle",
+      "famille": "lumiere", "taille": 1.2, "element": "C",
+      "visuel": "déjà peint",
+      "sorts": [
+        "La découverte de l'interrupteur : allume tout en cône et aveugle un tour.",
+        "Coup de massue lumineuse : un gros coup, qui rebondit sur le voisin.",
+        "L'âge du néon : tant qu'il reste allumé, il tape un peu plus fort à chaque tour."
+      ],
+      "ressource": { "id": "tube-de-l-ete", "nom": "Tube de l'été", "icone": "neon", "couleurs": ["#EAF6FF", "#8FB3C9"] }
+    },
+    {
+      "id": "semoule-remorque", "nom": "Semoule-Remorque",
+      "jeu": "Semi-remorque + semoule : un poids lourd à poils qui pédale dedans.", "nouveau": true, "rare": false, "role": "soutien", "comportement": "soutien",
+      "famille": "engin", "taille": 1.6, "element": "F",
+      "visuel": "Stocky short-legged buffalo shaped like a truck, chrome radiator grille for a grin, shaggy brown fringe, big round headlight eyes, open wooden trailer fused to his back heaped with fluffy golden semolina, fat wheels for hooves.",
+      "sorts": [
+        "Benne soit qui mal y pense : déverse sa remorque en rond ; dans la semoule, chaque Pas en coûte deux.",
+        "Ravitailler les troupes : une louche de semoule chaude pour chaque voisin de son camp, qui reprend des Victuailles.",
+        "Coup de klaxon : recule d'une case tous ceux qui lui barrent la route."
+      ],
+      "ressource": { "id": "cardan-de-lait", "nom": "Cardan de lait", "icone": "boulon", "couleurs": ["#C7CDD1", "#F0E6CF"] }
+    },
+    {
+      "id": "cone-glace", "nom": "Cône-Glacé",
+      "jeu": "Cône de chantier + cornet de glace : il bloque la route, et il jette un froid.", "nouveau": true, "rare": false, "role": "tireur", "comportement": "tire",
+      "famille": "route", "taille": 0.9, "element": "E",
+      "visuel": "Upright orange traffic cone creature with worn rubber skin and one white band, two melting scoops of vanilla ice cream piled on its tip, wafer stick as an antenna, stubby feet, icicle eyebrows, stern bossy stare.",
+      "sorts": [
+        "Jeter un froid : lance une boule de glace à cinq cases ; la cible perd 1 Pas.",
+        "Rue barrée : pose deux petits cônes qui bouchent deux cases pendant deux tours.",
+        "Fondre en larmes : quand il tombe, il laisse une flaque où tout le monde glisse."
+      ],
+      "ressource": { "id": "boule-a-zero", "nom": "Boule à zéro", "icone": "glace", "couleurs": ["#F3E9C8", "#E8742A"] }
+    },
+    {
+      "id": "cerf-veau-lent", "nom": "Cerf-Veau-Lent",
+      "jeu": "Cerf-volant + veau + cerveau lent : mi-cerf, mi-veau, un volant entre les bois, et personne n'ose le doubler.", "nouveau": true, "rare": true,
+      "role": "tank", "comportement": "colle", "famille": "gibier", "taille": 1.7, "element": "S",
+      "visuel": "Huge slow stag with the soft sleepy face of a calf, caramel-brown hide, wide antlers gripping a big black truck steering wheel, amber warning lamps on the tips, reflective striped harness, half-closed eyes, chewing calmly.",
+      "sorts": [
+        "Convoi exceptionnel : n'avance que d'une case, mais rien ne l'arrête, et tout ce qu'il touche recule de deux.",
+        "Donner un coup de volant : tourne ses bois d'un quart de tour ; toute la rangée glisse du même côté.",
+        "Temps de réaction : les coups reçus pendant ce tour ne lui font mal qu'au suivant."
+      ],
+      "ressource": { "id": "andouiller-de-vire", "nom": "Andouiller de Vire", "icone": "corne", "couleurs": ["#8C6A44", "#2F2B28"] }
+    }
+  ],
+  "boss": {
+    "id": "rat-co", "nom": "Le Rat-Co", "titre": "Sa Majesté des Rats-bais", "taille": 2.4,
+    "visuel": "déjà peint",
+    "ressource": { "id": "capsule-consignee", "nom": "Capsule consignée", "icone": "capsule", "couleurs": ["#C8A23C", "#7A2E26"] }
+  },
+  "invites": [
+    {
+      "id": "rat-bais", "nom": "Rat-bais", "taille": 0.6,
+      "visuel": "Small scruffy brown rat sprinting on its hind legs, oversized blank yellow price sticker worn as a cape, bottle-cap helmet, tiny burlap sack over the shoulder leaking golden wheat grains, crooked cheeky grin."
+    }
+  ],
+  "compagnon": {
+    "genre": "mascotte", "id": "chat-riot", "nom": "Chat-riot",
+    "jeu": "Chariot + chat : un chaton né dans un chariot, qui ronronne quand on le pousse.",
+    "visuel": "Small kitten whose body is a tiny wire shopping cart on four squeaky wheels, fluffy grey head and ringed tail, paws resting on the front edge, blank leaflet folded into a hat, happy squint.",
+    "obtention": "Il dort au milieu du Rond-Point-d'Interrogation : fais trois fois le tour sans le réveiller, et il te suit partout, un peu de travers."
+  },
+  "decors": [
+    {
+      "id": "massif-centrale-mille-parkings", "nom": "Mille-parkings", "usage": "obstacle", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Stack of thin concrete parking decks layered like a mille-feuille pastry, creamy custard-coloured gaps between crisp grey slabs, tiny cars peeking out, white glazed top with chevron lines, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "massif-centrale-grue-yere", "nom": "Grue-yère", "usage": "obstacle", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Small construction crane whose mast and arm are carved from pale yellow holey cheese, smooth waxy surface, round holes instead of girders, steel hook hanging from twine, concrete block base, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "massif-centrale-palette-tectonique", "nom": "Palette tectonique", "usage": "obstacle", "bloquant": true, "hauteur": 1.3,
+      "visuel": "Pile of thick wooden pallets pushed up and folded like a mountain range, splintered pine planks buckling into sharp ridges, grey concrete dust, two bent nails, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "massif-centrale-papiers-glaces", "nom": "Papiers glacés", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+      "visuel": "Small drift of glossy blank leaflets frozen together like a snowbank, crisp white paper edges coated with pale blue frost, one sheet folded into a tiny boat, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "massif-centrale-trefle-a-quatre-voies", "nom": "Trèfle à quatre voies", "usage": "ambiance", "bloquant": false, "hauteur": 0.5,
+      "visuel": "Lucky four-leaf clover whose round leaves are tiny looping asphalt roads with amber centre lines, thin green stem breaking through a chip of concrete, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "massif-centrale-chat-let", "nom": "Chat-let", "usage": "village", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Cosy mountain chalet built from cardboard boxes, roof folded into two pointed cat ears, round arched door like a cat flap, balcony of pallet slats, warm light in slit-shaped windows, isometric view, no ground."
+    },
+    {
+      "id": "massif-centrale-arbre-a-chats", "nom": "Arbre à chats", "usage": "village", "bloquant": true, "hauteur": 2,
+      "visuel": "Tall village lamp-tree for cats, rope-wrapped trunk, padded carpet platforms like leaves, hanging bell-shaped lanterns and wool pompoms, salvaged blank road signs as branches, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "massif-centrale-rat-porte", "nom": "La Rat-porte", "usage": "donjon", "bloquant": true, "hauteur": 2.6,
+      "visuel": "Rooftop gateway of crushed shopping carts pressed into a giant rat face, two round yellow lamps for eyes, black rubber strips as a mouth, whiskers of bent steel rods, bottle-cap crown, isometric view, no ground."
+    },
+    {
+      "id": "massif-centrale-puy-de-promo", "nom": "Le Puy-de-Promo", "usage": "remarquable", "bloquant": true, "hauteur": 3.8,
+      "visuel": "Volcano built of hundreds of stacked wooden pallets, dark slatted slopes, glowing amber crater spitting a thick bouquet of blank yellow leaflets, moving walkway spiralling up its side, concrete boulders at the foot, isometric view, no ground."
+    }
+  ],
+  "recoltes": [
+    {
+      "id": "lentilles-de-contact", "nom": "Lentilles de contact", "metier": "moissonneur", "niveau": 186,
+      "visuel": "Low lentil plant with feathery green leaves, open pods holding round glossy green lentils that stare like tiny eyes, thin curling tendrils, crumbs of black volcanic gravel, isometric three-quarter view, no ground.",
+      "objet": { "id": "lentille-clairvoyante", "nom": "Lentille clairvoyante", "icone": "graines", "couleurs": ["#7E9A5A", "#C9D6B2"] }
+    },
+    {
+      "id": "herbe-a-chats", "nom": "Herbe à chats", "metier": "cueilleur", "niveau": 188,
+      "visuel": "Dense soft tuft of bright green cat grass, silvery tips bending as if stroked, small lilac catnip flowers, one tiny brass bell caught on a blade, isometric three-quarter view, no ground.",
+      "objet": { "id": "brin-de-folie", "nom": "Brin de folie", "icone": "herbes", "couleurs": ["#8FB060", "#B9A3CF"] }
+    },
+    {
+      "id": "basalte-la", "nom": "Basalte-là", "metier": "saunier", "niveau": 189,
+      "visuel": "Cluster of dark hexagonal basalt columns raised like a stop barrier, matte charcoal stone with glittering sugar-like specks, yellow painted band around the tallest, sharp clean edges, isometric three-quarter view, no ground.",
+      "objet": { "id": "basalte-obeissant", "nom": "Basalte obéissant", "icone": "pierre", "couleurs": ["#3A3F45", "#8C949B"] }
+    }
+  ],
+  "cartes": [
+    {
+      "id": "massif-centrale.plat-du-detour", "nom": "Le Plat-du-Détour", "pos": [0, 0], "role": "sauvage", "traits": ["place", "colline"],
+      "texte": "Tous les camions s'y arrêtent pour manger, et aucun n'avait prévu de passer par là."
+    },
+    {
+      "id": "massif-centrale.col-roule", "nom": "Le Col-Roulé", "pos": [1, 0], "role": "sauvage", "traits": ["chemin-NS", "colline", "falaise-N"],
+      "texte": "Un col si froid et si serré que la route a remonté le sien jusqu'aux oreilles."
+    },
+    {
+      "id": "massif-centrale.ceinture-et-bretelles", "nom": "La Ceinture-et-Bretelles", "pos": [2, 0], "role": "sauvage", "traits": ["croisement", "pont"],
+      "texte": "Un périphérique, seize bretelles, et malgré tout cela, rien ne tient."
+    },
+    {
+      "id": "massif-centrale.rond-point-d-interrogation", "nom": "Le Rond-Point-d'Interrogation", "pos": [0, 1], "role": "sauvage", "traits": ["croisement", "place"],
+      "texte": "Douze sorties, aucun panneau, et une question qui revient à chaque tour."
+    },
+    {
+      "id": "massif-centrale.chaine-des-prix", "nom": "La Chaîne des Prix", "pos": [1, 1], "role": "remarquable", "traits": ["sommet", "rochers"],
+      "texte": "Une chaîne de montagnes à remises, avec un vieux volcan de palettes au milieu : quand il gronde, tout baisse de moitié."
+    },
+    {
+      "id": "massif-centrale.centrale-a-chats", "nom": "La Centrale-à-Chats", "pos": [2, 1], "role": "village", "traits": ["place", "etals", "cour"],
+      "texte": "Le seul endroit du Massif où l'on ne négocie rien : on ronronne, et ensuite on voit."
+    },
+    {
+      "id": "massif-centrale.dernier-kilometre", "nom": "Le Dernier Kilomètre", "pos": [0, 2], "role": "sauvage", "traits": ["chemin-EO", "mur"],
+      "texte": "Il est toujours un peu plus long que prévu, et personne n'en a jamais vu la fin."
+    },
+    {
+      "id": "massif-centrale.pic-des-ventes", "nom": "Le Pic-des-Ventes", "pos": [1, 2], "role": "sauvage", "traits": ["sommet", "falaise-S"],
+      "texte": "On y monte très vite au mois de décembre, et l'on redescend sur les fesses en janvier."
+    },
+    {
+      "id": "massif-centrale.toit-et-moi", "nom": "Le Toit-et-Moi", "pos": [2, 2], "role": "entree-donjon", "traits": ["cour", "mur", "place"],
+      "texte": "Un toit d'entrepôt grand comme un village, avec vue sur d'autres toits ; on y serait bien à deux, sans les rats."
+    }
+  ],
+  "pnj": [
+    {
+      "id": "chat-boite", "nom": "Le Chat Boîté", "titre": "chef de la résistance, dans son carton", "carte": "massif-centrale.centrale-a-chats", "role": "quete",
+      "visuel": "Sly ginger cat standing upright inside a brown cardboard box worn like a coat, head and paws through cut-out holes, tall scuffed leather boots below, twine belt with a loading hook, confident half-smile.",
+      "caractere": "Il est entré dans un carton pour voir, il y était bien, et il y dirige la résistance."
+    },
+    {
+      "id": "camille-honneur", "nom": "Camille Honneur", "titre": "camionneuse au grand cœur", "carte": "massif-centrale.centrale-a-chats", "role": "voyage",
+      "classe": "bouchevalier", "sexe": "f",
+      "caractere": "Elle a fait neuf fois le tour d'Orvane, surtout à cause des ronds-points."
+    },
+    {
+      "id": "dede-stockage", "nom": "Dédé Stockage", "titre": "marchand d'exemplaires uniques", "carte": "massif-centrale.centrale-a-chats", "role": "marchand",
+      "classe": "pateladin", "sexe": "h",
+      "caractere": "Il a de tout, en un seul exemplaire, et il ne sait plus où."
+    },
+    {
+      "id": "ella-stique", "nom": "Ella Stique", "titre": "couturière de bretelles d'autoroute", "carte": "massif-centrale.centrale-a-chats", "role": "etabli",
+      "classe": "fromagicien", "sexe": "f",
+      "caractere": "Elle arrange tout avec un élastique, et elle revient toujours à son point de départ."
+    },
+    {
+      "id": "otto-matique", "nom": "Otto Matique", "titre": "portier des Rat-yons", "carte": "massif-centrale.toit-et-moi", "role": "donjon", "classe": "traitreur",
+      "sexe": "h",
+      "caractere": "Il ouvre avant qu'on frappe, et il répond avant qu'on demande."
+    }
+  ],
+  "donjon": {
+    "id": "rat-yons", "nom": "Les Rat-yons",
+    "salles": ["Le Rat-yon Bricolage", "Le Rat-yon Papeterie", "Le Rat-yon de Soleil"], "salleBoss": "Le Trône à Roulettes",
+    "cle": { "id": "rat-cle", "nom": "Rat-clé" }, "carte": "massif-centrale.toit-et-moi",
+    "defis": [
+      "Ne jamais laisser trois Rats-bais debout en même temps.",
+      "Vaincre sans subir une seule Rat-fle.",
+      "Lui faire recracher jusqu'au dernier grain de Blé volé avant la fin."
+    ]
+  },
+  "panoplie": {
+    "id": "panoplie-chat-pardeur", "nom": "Panoplie du Chat-pardeur", "couleurs": ["#4B545D", "#F2A61B"],
+    "pieces": {
+      "toque": "Chat-peau à oreilles", "tablier": "Chat-suble fluo", "medaille": "Chat-pelet de grelots", "bague": "Bague à chaton",
+      "ceinture": "Ceinture queue-de-chat", "sabots": "Sabots à coussinets"
+    }
+  },
+  "panoplieBoss": {
+    "id": "panoplie-rat-pace", "nom": "Panoplie du Rat-pace", "couleurs": ["#7A2E26", "#C8A23C"],
+    "pieces": { "toque": "Couronne de capsules", "tablier": "Cape rat-piécée", "medaille": "Médaille rat-dieuse", "outil": "Rat-pe à prix" }, "outilFamille": "rape"
+  },
+  "quetes": {
+    "chapitre": {
+      "titre": "Chat alors !", "donneur": "chat-boite",
+      "etapes": [
+        "À la Centrale-à-Chats, écouter le Chat Boîté : toutes les nuits, des Rats-bais descendent des toits et repartent les joues pleines de Blé.",
+        "Au Rond-Point-d'Interrogation, trouver la bonne sortie : il y en a douze, et onze reviennent au même endroit.",
+        "Au Plat-du-Détour, sortir quatre camions de la semoule et demander à Camille Honneur où ils allaient tous : au même endroit.",
+        "Sur la Chaîne des Prix, grimper au Puy-de-Promo avec le Compagnon du Tour et regarder par-dessus le bord : tout au fond, ça sent la fournée.",
+        "Au Toit-et-Moi, obtenir une Rat-clé auprès d'Otto Matique, qui l'avait déjà préparée.",
+        "Traverser les Rat-yons et faire descendre le Rat-Co de son trône à roulettes."
+      ]
+    },
+    "secondaires": [
+      {
+        "titre": "Chercher à quatre pattes", "donneur": "ella-stique",
+        "resume": "Ella Stique a perdu ses lentilles dans un champ de lentilles, et elle n'y voit plus assez pour les chercher. Récolte des Lentilles de contact jusqu'à trouver les deux qui te regardent."
+      },
+      {
+        "titre": "Tout droit", "donneur": "camille-honneur",
+        "resume": "Camille Honneur doit livrer un seul fromage à Fort-Mage, et le Massif l'oblige à passer par trente-deux ronds-points. Dégage-lui une ligne droite par le Col-Roulé, en dégivrant les Cônes-Glacés un par un."
+      },
+      {
+        "titre": "Unique en deux exemplaires", "donneur": "dede-stockage",
+        "resume": "Dédé Stockage a retrouvé un objet dont il n'existe qu'un seul exemplaire, et il en a vendu deux. Convaincs l'un des acheteurs de rendre le sien, ou aide un artisan à en fabriquer un autre, à la main."
+      }
+    ]
+  },
+  "liberee": "Les prospectus ont cessé de tomber, la Centrale-à-Chats en a fait des nids pour tout l'hiver, et les camions repartent vers les marchés par la première sortie. Au fond du Puy-de-Promo, l'escalier du Grand Fournil est ouvert, et il en monte une odeur de four froid.",
+  "secrets": [
+    "Au Dernier Kilomètre, la route s'arrête net devant une boîte aux lettres géante et vide ; une fois l'histoire finie, on y entend grincer un tapis roulant.",
+    "Au Rond-Point-d'Interrogation, faire sept fois le tour sans sortir fait apparaître un point au milieu de la pelouse, et sous le point, un coffre."
+  ]
+}

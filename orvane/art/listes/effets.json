@@ -1,0 +1,116 @@
+[
+ {
+  "id": "effets",
+  "genre": "effets",
+  "grille": "6x4",
+  "haut": 420,
+  "cases": [
+   {
+    "nom": "fx-flamme",
+    "visuel": "tall curling flame, orange and yellow",
+    "signe": "*"
+   },
+   {
+    "nom": "fx-brasier",
+    "visuel": "wide low ring of small flames seen slightly from above",
+    "signe": "*"
+   },
+   {
+    "nom": "fx-explosion",
+    "visuel": "round fiery burst with embers",
+    "signe": "*"
+   },
+   {
+    "nom": "fx-eclabousse",
+    "visuel": "crown-shaped water splash, turquoise"
+   },
+   {
+    "nom": "fx-vague",
+    "visuel": "curling small wave seen from the side, turquoise and white foam"
+   },
+   {
+    "nom": "fx-bulles",
+    "visuel": "cluster of floating soap-like bubbles, pale blue"
+   },
+   {
+    "nom": "fx-rocher",
+    "visuel": "chunk of brown earth with flying soil clods"
+   },
+   {
+    "nom": "fx-pic",
+    "visuel": "sharp earthen spike bursting upward with cracked soil"
+   },
+   {
+    "nom": "fx-poussiere",
+    "visuel": "puff of beige dust"
+   },
+   {
+    "nom": "fx-tourbillon",
+    "visuel": "small white and teal wind whirl, vertical"
+   },
+   {
+    "nom": "fx-croissant",
+    "visuel": "curved white and teal wind blade"
+   },
+   {
+    "nom": "fx-plumes",
+    "visuel": "small burst of white feathers"
+   },
+   {
+    "nom": "fx-eclair",
+    "visuel": "vertical jagged golden lightning bolt",
+    "signe": "*"
+   },
+   {
+    "nom": "fx-arc",
+    "visuel": "round crackling electric ball, golden and pale blue",
+    "signe": "*"
+   },
+   {
+    "nom": "fx-farine",
+    "visuel": "big soft cloud of white flour"
+   },
+   {
+    "nom": "fx-creme",
+    "visuel": "thick splat of white cream seen from above"
+   },
+   {
+    "nom": "fx-caramel",
+    "visuel": "glossy splat of amber caramel seen from above"
+   },
+   {
+    "nom": "fx-miettes",
+    "visuel": "scatter of golden crumbs flying outward"
+   },
+   {
+    "nom": "fx-etoiles",
+    "visuel": "ring of small golden stars",
+    "signe": "*"
+   },
+   {
+    "nom": "fx-coeur",
+    "visuel": "warm green and gold healing sparkles rising in a spiral",
+    "signe": "*"
+   },
+   {
+    "nom": "fx-bouclier",
+    "visuel": "translucent golden dome bubble with a bright rim",
+    "signe": "*"
+   },
+   {
+    "nom": "fx-taille",
+    "visuel": "bright white curved slash trail"
+   },
+   {
+    "nom": "fx-impact",
+    "visuel": "sharp white and yellow comic impact star, without any text",
+    "signe": "*"
+   },
+   {
+    "nom": "fx-fumee",
+    "visuel": "dark grey smoke puff with soft edges"
+   }
+  ],
+  "prompt": "Sprite sheet of visual effects for an isometric fantasy cooking game: 24 separate effect sprites.\n\nLayout: a strict grid of 6 columns by 4 rows, one effect per cell, centred, with wide empty margins; no effect touches another or the edges.\n\nStyle: hand-painted stylised game effects, painterly brush shapes, luminous where it makes sense, soft feathered edges fading into transparency for smoke, flour, light and wind, crisp edges for solid pieces, vivid colours. No outline around light and smoke.\n\nRow 1:\n1. tall curling flame, orange and yellow.\n2. wide low ring of small flames seen slightly from above.\n3. round fiery burst with embers.\n4. crown-shaped water splash, turquoise.\n5. curling small wave seen from the side, turquoise and white foam.\n6. cluster of floating soap-like bubbles, pale blue.\nRow 2:\n7. chunk of brown earth with flying soil clods.\n8. sharp earthen spike bursting upward with cracked soil.\n9. puff of beige dust.\n10. small white and teal wind whirl, vertical.\n11. curved white and teal wind blade.\n12. small burst of white feathers.\nRow 3:\n13. vertical jagged golden lightning bolt.\n14. round crackling electric ball, golden and pale blue.\n15. big soft cloud of white flour.\n16. thick splat of white cream seen from above.\n17. glossy splat of amber caramel seen from above.\n18. scatter of golden crumbs flying outward.\nRow 4:\n19. ring of small golden stars.\n20. warm green and gold healing sparkles rising in a spiral.\n21. translucent golden dome bubble with a bright rim.\n22. bright white curved slash trail.\n23. sharp white and yellow comic impact star, without any text.\n24. dark grey smoke puff with soft edges."
+ }
+]

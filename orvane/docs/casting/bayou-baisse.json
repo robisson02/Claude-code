@@ -1,0 +1,195 @@
+{
+  "zone": "bayou-baisse", "nom": "Le Bayou-Baisse", "niveaux": [129, 136],
+  "ambiance": "Un jour orange qui filtre à travers la vapeur, une odeur de safran, d'ail et de fenouil, et de grosses bulles qui éclatent en mesure, comme une fanfare sous l'eau.",
+  "palette": { "dominante": "#E0821B", "appui": "#4C6A36", "accent": "#B9371B", "ciel": ["#EFAE45", "#FCE6AC"], "ombre": "#33291C" },
+  "lumiere": { "jour": "#FFEFC8", "soir": "#FFBF7A", "nuit": "#98A88C" },
+  "meteo": "brume",
+  "panorama": "Wide painted swamp: in the foreground golden crouton stepping stones floating on steaming orange broth with shining oil eyes, in the middle giant fennel bulbs standing on tangled stilt roots, feathery green fronds, crooked wooden balcony houses on piles with lit lanterns, an old paddle-wheel steamer, far away dark warehouse roofs drowned in saffron mist, low hazy amber sun, thick warm light.",
+
+  "sols": [
+    { "id": "bayou-baisse-vase-de-rouille", "nom": "vase de rouille", "usage": "base",
+      "visuel": "Seamless top-down swamp mud like thick spicy garlic sauce, velvety brick-orange paste flecked with saffron threads and fine breadcrumbs, gentle smeared folds, moist satin texture, evenly spread, flat light." },
+    { "id": "bayou-baisse-mousse-de-fenouil", "nom": "mousse de fenouil", "usage": "secondaire",
+      "visuel": "Seamless top-down carpet of feathery fennel fronds, dense soft dark-green and lime strands woven together, fine and regular like deep moss, damp velvety texture, evenly spread, flat light." },
+    { "id": "bayou-baisse-croutons", "nom": "gué de croûtons", "usage": "chemin",
+      "visuel": "Seamless top-down path of toasted bread croutons packed tightly together, small golden squares rubbed with garlic and oil, crunchy open crumb, darker grilled edges, joints soaked with orange broth, flat even light." },
+    { "id": "bayou-baisse-bouillon", "nom": "bouillon aux yeux d'or", "usage": "eau",
+      "visuel": "Seamless top-down hot orange fish broth, translucent saffron liquid evenly covered with round golden oil eyes, tiny simmering bubbles, faint wisps of steam, glossy, flat light." }
+  ],
+
+  "monstres": [
+    { "id": "rascasse-tete", "nom": "Rascasse-tête", "jeu": "Rascasse + casse-tête : un poisson tout en épines, impossible à attraper.",
+      "nouveau": false, "rare": false, "role": "tank", "comportement": "colle", "famille": "poisson", "taille": 1, "element": "T",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Par où le prendre ? : ses épines renvoient une part de chaque coup porté au contact.",
+        "Prise de tête : la cible perd 1 CM à essayer de comprendre ce qu'il lui veut.",
+        "Tout est à refaire : échange sa place avec un allié, et il faut recommencer le puzzle depuis le début."
+      ],
+      "ressource": { "id": "epine-du-pied", "nom": "Épine du pied", "icone": "arete", "couleurs": ["#C2401C", "#F0C27A"] } },
+    { "id": "safran-tome", "nom": "Safran-tôme", "jeu": "Safran + fantôme : un spectre doré des brumes.",
+      "nouveau": false, "rare": false, "role": "embusque", "comportement": "embusque", "famille": "epice", "taille": 1, "element": "S",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Passe-marmite : traverse murs, arbres et artisans, et ressort dans le dos de quelqu'un.",
+        "Trois pistils suffisent : dépose une pincée d'or sur sa cible ; à la troisième, tout éclate d'un coup.",
+        "Vapeur dorée : couvre un rond de deux cases d'une brume où l'on ne voit plus qu'à une case."
+      ],
+      "ressource": { "id": "pistil-de-fantome", "nom": "Pistil de fantôme", "icone": "epices", "couleurs": ["#E8A01E", "#FFF3C4"] } },
+    { "id": "grondin-grognon", "nom": "Grondin-grognon", "jeu": "Le grondin, un poisson qui grogne vraiment, toujours de mauvaise humeur.",
+      "nouveau": false, "rare": false, "role": "melee", "comportement": "colle", "famille": "poisson", "taille": 1, "element": "F",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Grognement : râle en cône ; ceux qui l'entendent reculent de deux cases.",
+        "Gonflé à bloc : s'il n'a touché personne à ce tour, son prochain coup fait moitié plus mal.",
+        "Grogne générale : toute la bande râle avec lui et frappe plus fort pendant un tour."
+      ],
+      "ressource": { "id": "nageoire-grognonne", "nom": "Nageoire grognonne", "icone": "nageoire", "couleurs": ["#C9542B", "#F2D2A0"] } },
+    { "id": "moulestique", "nom": "Moulestique", "jeu": "Moule + moustique : deux coquilles qui vrombissent et une paille qui pompe le bouillon des autres.",
+      "nouveau": true, "rare": false, "role": "tireur", "comportement": "tire", "famille": "coquillage", "taille": 0.8, "element": "E",
+      "visuel": "Plump mosquito with a soft orange mussel-flesh body, two glossy blue-black mussel shells for buzzing wings, pearly inside, long striped paper straw for a stinger, thin wiry legs, greedy sparkling eyes.",
+      "sorts": [
+        "Petite soif : allonge sa paille jusqu'à quatre cases et garde pour lui la moitié des Victuailles retirées.",
+        "Ça gratte ! : la cible perd 1 CM à se gratter à son prochain tour.",
+        "Fermé comme une moule : referme ses coquilles ; presque rien ne passe, mais il ne bouge plus jusqu'à son prochain tour."
+      ],
+      "ressource": { "id": "aile-de-moule", "nom": "Aile de moule", "icone": "coquillage", "couleurs": ["#2C3A63", "#D9DEE8"] } },
+    { "id": "croutale", "nom": "Croûtale", "jeu": "Crotale + croûton : sa sonnette est frottée à l'ail, on l'entend, et surtout on la sent venir.",
+      "nouveau": true, "rare": false, "role": "controleur", "comportement": "colle", "famille": "pain", "taille": 1.1, "element": "C",
+      "visuel": "Coiled rattlesnake threaded from toasted bread croutons like beads on a string, crunchy golden-brown cubes, garlic-clove rattle at the tail tip, forked saffron-thread tongue, flecks of parsley, sly narrowed eyes.",
+      "sorts": [
+        "À table ! : agite sa sonnette ; tous ceux qui l'entendent à deux cases se retournent et perdent 1 Pas.",
+        "Étreinte croustillante : s'enroule autour d'un artisan voisin, qui reste enraciné un tour.",
+        "Morsure à l'ail : Brûlé deux tours, et les voisins de la cible reculent d'une case, par politesse."
+      ],
+      "ressource": { "id": "crouton-a-sonnette", "nom": "Croûton à sonnette", "icone": "clochette", "couleurs": ["#D69A45", "#FFF1D0"] } },
+    { "id": "homardi-gras", "nom": "Homardi-Gras", "jeu": "Homard + Mardi gras : partout où il passe c'est carnaval, et il repart toujours à reculons.",
+      "nouveau": true, "rare": true, "role": "soutien", "comportement": "soutien", "famille": "crustace", "taille": 1.4, "element": "S",
+      "visuel": "Big proud lobster dressed for carnival, glossy deep-red shell draped with purple, green and gold garlands, feathered half-mask over its eyes, strings of beads, one claw holding a dented brass trumpet, dancing pose.",
+      "sorts": [
+        "En avant la fanfare ! : toute sa bande gagne 1 Pas et frappe plus fort pendant un tour.",
+        "Pince-moi, je rêve : attrape un artisan à deux cases et le fait valser jusqu'à une autre case voisine.",
+        "Pluie de colliers : lance ses perles sur un rond de deux cases ; tout le sol devient glissant."
+      ],
+      "ressource": { "id": "perle-de-carnaval", "nom": "Perle de carnaval", "icone": "perle", "couleurs": ["#6B3FA0", "#E0A72E"] } }
+  ],
+
+  "boss": { "id": "costaud-croc", "nom": "Le Costaud-Croc", "titre": "Le gros bras du gros format", "taille": 2.4, "visuel": "déjà peint",
+    "ressource": { "id": "ecaille-format-familial", "nom": "Écaille format familial", "icone": "ecaille", "couleurs": ["#4F7A3A", "#C9D27A"] } },
+  "invites": [
+    { "id": "carte-de-membre", "nom": "Carte de membre", "taille": 0.7,
+      "visuel": "Thick golden membership card standing upright on two tiny crocodile feet, plain embossed surface completely blank, one corner missing with clear bite marks, worn red cord through a hole, smug little grin along its bottom edge." }
+  ],
+  "compagnon": { "genre": "mascotte", "id": "ra-thon-laveur", "nom": "Ra-thon laveur",
+    "jeu": "Raton laveur + thon : il rince tout ce qu'il mange dans la soupe, et s'étonne à chaque fois que ce soit salé.",
+    "visuel": "Chubby raccoon with a black bandit mask and soft grey cheeks, the lower half of its body a sleek silver-blue tuna with a ringed tail fin, tiny paws scrubbing a soaked crouton, delighted grin.",
+    "obtention": "Lui tendre sept croûtons d'affilée : il lave chacun d'eux, le regarde fondre, et décide que tu portes chance." },
+
+  "decors": [
+    { "id": "bayou-baisse-cypres-de-chez-vous", "nom": "Cyprès de chez vous", "usage": "obstacle", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Swamp cypress with a swollen flared trunk and knobbly knee roots, stringy reddish bark, dark feathery crown, long pale strands of angel-hair pasta hanging from the branches like moss, isometric three-quarter view, no ground." },
+    { "id": "bayou-baisse-paletuvier-a-l-etuvee", "nom": "Palétuvier à l'étuvée", "usage": "obstacle", "bloquant": true, "hauteur": 1.9,
+      "visuel": "Giant pale-green fennel bulb standing on a tangle of arched stilt roots like a mangrove tree, ribbed juicy layers, feathery fronds on top, soft steam escaping between the layers, isometric three-quarter view, no ground." },
+    { "id": "bayou-baisse-vieux-crouton", "nom": "Vieux croûton", "usage": "obstacle", "bloquant": true, "hauteur": 1,
+      "visuel": "Big rough chunk of toasted country bread stranded like a boulder, deep golden crust with a grumpy wrinkled fold, airy crumb soaked orange at the base, garlic clove stuck on top, isometric three-quarter view, no ground." },
+    { "id": "bayou-baisse-nenu-phare", "nom": "Nénu-phare", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+      "visuel": "Round slice of lemon lying flat like a lily pad, translucent yellow segments, thin green peel rim, small glowing candle-shaped flower in the middle, warm lantern light, isometric three-quarter view, no ground." },
+    { "id": "bayou-baisse-moules-qui-baillent", "nom": "Moules qui bâillent", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+      "visuel": "Small cluster of blue-black mussels with shells wide open as if yawning, pearly insides, plump orange flesh like sleepy tongues, one strand of green seaweed, isometric three-quarter view, no ground." },
+    { "id": "bayou-baisse-maison-a-balconfits", "nom": "Maison à balconfits", "usage": "village", "bloquant": true, "hauteur": 2.7,
+      "visuel": "Two-storey wooden house on stilts, peeling saffron-yellow planks, lacy wrought-iron balconies hung with candied oranges and strings of garlic, green shutters, small tin roof, windows glowing warm, isometric view, no ground." },
+    { "id": "bayou-baisse-bouton-de-fievre", "nom": "Le Bouton de Fièvre", "usage": "village", "bloquant": true, "hauteur": 1.4,
+      "visuel": "Huge polished brass stove knob standing on a low brick pedestal like a monument, ridged grip worn by hands, one glowing red dot turned to the far side, heat shimmer around it, plain blank dial, isometric view, no ground." },
+    { "id": "bayou-baisse-porte-entrepot-marecage", "nom": "La Porte de l'Entrepôt-Marécage", "usage": "donjon", "bloquant": true, "hauteur": 3,
+      "visuel": "Rusty corrugated-metal warehouse front half sunk in reeds, its raised roller door lined with huge ivory teeth like a crocodile jaw, two giant oil drums on either side, vines on the roof, darkness inside, isometric view, no ground." },
+    { "id": "bayou-baisse-bateau-a-aubergines", "nom": "Le Bateau à Aubergines", "usage": "remarquable", "bloquant": true, "hauteur": 4,
+      "visuel": "Old paddle steamer with two white wooden decks and peeling paint, great side wheel made of glossy purple eggplants, twin tall funnels like pepper mills, onion garlands, tomato-red trim, isometric view, no ground." }
+  ],
+
+  "recoltes": [
+    { "id": "vive-voix", "nom": "Vive-voix", "metier": "pecheur", "niveau": 130,
+      "visuel": "Slender sand-coloured weever fish standing upright on its tail like a tenor, mouth wide open in song, spiky dark dorsal fin, faint golden stripes, big upward-looking eyes, small splash of orange broth below, isometric three-quarter view, no ground.",
+      "objet": { "id": "filet-de-voix", "nom": "Filet de voix", "icone": "nageoire", "couleurs": ["#C9A66B", "#F6E9C8"] } },
+    { "id": "crocus-pocus", "nom": "Crocus-pocus", "metier": "cueilleur", "niveau": 132,
+      "visuel": "Cluster of purple crocuses growing from a small mossy clump, long glowing orange stigmas rising like tiny magic wands, golden sparks of pollen floating above, isometric three-quarter view, no ground.",
+      "objet": { "id": "safran-du-bayou", "nom": "Safran du bayou", "icone": "epices", "couleurs": ["#E8791E"] } },
+    { "id": "riz-jaune", "nom": "Riz jaune", "metier": "moissonneur", "niveau": 134,
+      "visuel": "Tuft of wild marsh rice with drooping heavy ears, plump saffron-yellow grains slightly split open like rows of tiny grins, slender green stems, droplets of orange broth, isometric three-quarter view, no ground.",
+      "objet": { "id": "poignee-de-riz-jaune", "nom": "Poignée de riz jaune", "icone": "graines", "couleurs": ["#F0B92D"] } },
+    { "id": "rouille-sauvage", "nom": "Rouille sauvage", "metier": "saunier", "niveau": 136,
+      "visuel": "Small rocky outcrop crusted with flaky rust-red mineral layers like dried spicy sauce, white garlic-coloured crystals in the cracks, orange powder gathered in the hollows, isometric three-quarter view, no ground.",
+      "objet": { "id": "rouille-en-poudre", "nom": "Rouille en poudre", "icone": "argile", "couleurs": ["#C2401C"] } }
+  ],
+
+  "cartes": [
+    { "id": "bayou-baisse.yeux-du-bouillon", "nom": "Les Yeux-du-Bouillon", "pos": [0, 0], "role": "sauvage", "traits": ["lac"],
+      "texte": "De grands ronds dorés qui vous suivent du regard, et qui clignent chaque fois qu'une bulle remonte." },
+    { "id": "bayou-baisse.mangegrove", "nom": "La Mangegrove", "pos": [1, 0], "role": "sauvage", "traits": ["bosquet", "riviere-EO"],
+      "texte": "Une forêt sur échasses où tout se mange, y compris, les jours sans, le promeneur." },
+    { "id": "bayou-baisse.gue-a-pain", "nom": "Le Gué-à-Pain", "pos": [2, 0], "role": "sauvage", "traits": ["riviere-EO", "pont", "chemin-NS"],
+      "texte": "On traverse sur des croûtons, et l'embuscade commence toujours au beau milieu." },
+    { "id": "bayou-baisse.mississi-pissaladiere", "nom": "Le Mississi-Pissaladière", "pos": [0, 1], "role": "remarquable", "traits": ["riviere-NS", "quai"],
+      "texte": "Le grand fleuve d'oignons confits, où le Bateau à Aubergines attend la crue depuis trente ans." },
+    { "id": "bayou-baisse.nouvelle-aioleans", "nom": "La Nouvelle-Aïoléans", "pos": [1, 1], "role": "village", "traits": ["place", "etals", "quai"],
+      "texte": "La ville remonte ses pilotis chaque fois que la soupe monte : tout le monde habite déjà au deuxième." },
+    { "id": "bayou-baisse.ail-leurs", "nom": "Ail-Leurs", "pos": [2, 1], "role": "sauvage", "traits": ["champs", "chemin-NS"],
+      "texte": "Un champ d'ail si vaste que ceux qui y travaillent ont toujours l'esprit un peu ailleurs." },
+    { "id": "bayou-baisse.cour-des-grands-formats", "nom": "La Cour des Grands Formats", "pos": [0, 2], "role": "entree-donjon", "traits": ["cour", "quai"],
+      "texte": "Tout y est six fois trop grand, même la file d'attente : ici, on joue dans la cour des grands." },
+    { "id": "bayou-baisse.cheveu-sur-la-soupe", "nom": "Le Cheveu-sur-la-Soupe", "pos": [1, 2], "role": "sauvage", "traits": ["lac", "pont"],
+      "texte": "Un seul roseau, très long, planté au milieu du bouillon : on y arrive toujours au mauvais moment." },
+    { "id": "bayou-baisse.baisses-eaux", "nom": "Les Baisses-Eaux", "pos": [2, 2], "role": "sauvage", "traits": ["plage", "ruines"],
+      "texte": "Ici les prix baissent, l'eau aussi, et il ne reste au fond que des étiquettes." }
+  ],
+
+  "pnj": [
+    { "id": "mamie-jote", "nom": "Mamie Jote", "titre": "gardienne du feu doux", "carte": "bayou-baisse.nouvelle-aioleans", "role": "quete",
+      "visuel": "Elderly catfish lady with long white drooping whiskers, moss-green wrinkled skin, tiny steamed-up round spectacles, thick knitted saffron-coloured shawl over a long linen dress, leaning on a huge worn wooden ladle, warm stubborn smile.",
+      "caractere": "Elle parle si bas et si longtemps que tout finit par cuire, même les disputes." },
+    { "id": "louise-iane", "nom": "Louise Iane", "titre": "épicière du deuxième étage", "carte": "bayou-baisse.nouvelle-aioleans", "role": "marchand", "classe": "traitreur", "sexe": "f",
+      "caractere": "Elle vend au balcon et à la corde : le panier monte, la monnaie descend, et les nouvelles vont dans les deux sens." },
+    { "id": "capitaine-larouille", "nom": "Capitaine Larouille", "titre": "commandant du Bateau à Aubergines", "carte": "bayou-baisse.mississi-pissaladiere", "role": "quete", "classe": "merlanceur", "sexe": "h",
+      "caractere": "Il ordonne le grand départ tous les matins, et personne n'ose lui dire que l'ancre est restée au fond." },
+    { "id": "gus-dail", "nom": "Gus Dail", "titre": "producteur d'ail, de père en gousse", "carte": "bayou-baisse.ail-leurs", "role": "quete", "classe": "legumancien", "sexe": "h",
+      "caractere": "Il parle de très près, et les gens reculent en souriant jusqu'à la carte suivante." },
+    { "id": "abdon-minal", "nom": "Abdon Minal", "titre": "entraîneur, spécialiste de la tablette de chocolat", "carte": "bayou-baisse.cour-des-grands-formats", "role": "donjon", "classe": "bouchevalier", "sexe": "h",
+      "caractere": "Il compte tout par séries de dix, y compris les bonjours." }
+  ],
+
+  "donjon": { "id": "entrepot-marecage", "nom": "L'Entrepôt-Marécage",
+    "salles": ["Le Sas en Croco", "La Salle des Poids-Chiches", "Le Salon des Membres Supérieurs"], "salleBoss": "La Cuve à Gros Bouillons",
+    "cle": { "id": "cle-de-bras", "nom": "Clé de bras" }, "carte": "bayou-baisse.cour-des-grands-formats",
+    "defis": [
+      "Vaincre sans que la carte de membre reste une seule fois par terre à la fin d'une manche.",
+      "Finir un tour avec toute la brigade à l'abri sous son menton.",
+      "Vaincre sans qu'aucun artisan subisse les trois morsures d'affilée."
+    ] },
+  "panoplie": { "id": "panoplie-du-soupe-irant", "nom": "Panoplie du Soupe-irant", "couleurs": ["#E0821B", "#4C6A36"],
+    "pieces": { "toque": "Couvre-chef de cuisine", "tablier": "La Bar-boteuse", "medaille": "Médaille de saint-pierre", "bague": "L'Aïolliance", "ceinture": "Ceinture noire de seiche", "sabots": "Cuissardines" } },
+  "panoplieBoss": { "id": "panoplie-gros-biscottos", "nom": "Panoplie des Gros Biscottos", "couleurs": ["#4F7A3A", "#D8D3C4"],
+    "pieces": { "toque": "La Grande Gueule", "tablier": "Débardeur format familial", "medaille": "La Dent-rée rare", "outil": "L'Haltère-native" }, "outilFamille": "rouleau" },
+
+  "quetes": {
+    "chapitre": { "titre": "Quand ça bout, tu baisses", "donneur": "mamie-jote",
+      "etapes": [
+        "À La Nouvelle-Aïoléans, écouter Mamie Jote : au bayou on baisse tous les prix, mais plus personne ne baisse le feu, et la soupe déborde.",
+        "Essayer de tourner le Bouton de Fièvre avec tout le village : il est coincé au maximum, et quelqu'un le tient de l'autre côté.",
+        "Remonter le Mississi-Pissaladière et trouver le Compagnon du Tour sur son Vieux croûton, qui goûte la soupe, grimace et montre l'Entrepôt.",
+        "À la Cour des Grands Formats, gagner une Clé de bras contre Abdon Minal, au bras de fer, en autant d'essais qu'il faudra.",
+        "Traverser l'Entrepôt-Marécage, faire lâcher le feu au Costaud-Croc, baisser enfin, et repêcher la Fève légendaire qui attendait au fond de la marmite."
+      ] },
+    "secondaires": [
+      { "titre": "Va voir ail-leurs si j'y suis", "donneur": "gus-dail",
+        "resume": "Gus Dail croit s'être perdu dans son propre champ et te demande d'aller voir à l'autre bout s'il y est. Il y est : à toi de trouver lequel des deux est un Safran-tôme avant que l'aïoli ne tourne." },
+      { "titre": "La goutte qui fait déborder la vase", "donneur": "capitaine-larouille",
+        "resume": "Le Bateau à Aubergines flotterait déjà, jure le capitaine, s'il ne manquait pas une goutte. Va la chercher aux Yeux-du-Bouillon, dans une cuillère, et rapporte-la sans la renverser." },
+      { "titre": "Baisse d'un thon !", "donneur": "louise-iane",
+        "resume": "Une bande de Ra-thons laveurs rince la marchandise de Louise Iane dans la soupe et la remet en rayon toute molle. Négocie avec leur chef, qui parle très fort, jusqu'à ce qu'il baisse d'un thon." }
+    ]
+  },
+  "liberee": "À La Nouvelle-Aïoléans, la fièvre est tombée : le gros bouton est sur feu doux, la soupe frémit, et l'on redécouvre des rez-de-chaussée où le couvert était encore mis. Le soir, la fanfare joue aux balcons, et tout le monde descend dans la rue avec son bol.",
+  "secrets": [
+    "Arriver au Cheveu-sur-la-Soupe à minuit pile : le roseau s'écarte et découvre un coffre, visiblement très gêné.",
+    "Dans la Mangegrove, l'un des Vieux croûtons ronfle ; lui parler trois fois de suite, et il finit par donner un trésor pour avoir la paix."
+  ]
+}

@@ -118,6 +118,32 @@ def cases(alpha, cols, ligs):
     lab, n = ndi.label(ndi.binary_dilation(masque, iterations=2))
     if not n:
         return {}, lab
+    # deux dessins qui se touchent : on coupe au plus étroit, près de la limite des cases
+    ch, cw = H / ligs, W / cols
+    coupes = 0
+    for i, b in enumerate(ndi.find_objects(lab), 1):
+        for axe, pas, nb in ((0, ch, ligs), (1, cw, cols)):
+            d, f = b[axe].start, b[axe].stop
+            if f - d < pas * 1.45:
+                continue
+            for q in range(1, nb):
+                y = q * pas
+                if y - d < pas * .4 or f - y < pas * .4:
+                    continue
+                y0, y1 = max(d + 1, int(y - pas * .16)), min(f - 1, int(y + pas * .16))
+                bande = (lab[y0:y1, b[1]] == i) if axe == 0 else (lab[b[0], y0:y1] == i)
+                largeur = bande.sum(1 - axe)
+                k = y0 + int(np.argmin(largeur + np.abs(np.arange(y0, y1) - y) * .05))
+                if largeur.min() > pas * .34:
+                    continue
+                if axe == 0:
+                    lab[k - 2:k + 3, b[1]] = np.where(lab[k - 2:k + 3, b[1]] == i, 0, lab[k - 2:k + 3, b[1]])
+                else:
+                    lab[b[0], k - 2:k + 3] = np.where(lab[b[0], k - 2:k + 3] == i, 0, lab[b[0], k - 2:k + 3])
+                coupes += 1
+    if coupes:
+        lab, n = ndi.label(lab > 0)
+        masque &= lab > 0
     boites = ndi.find_objects(lab)
     poids = ndi.sum_labels(masque, lab, np.arange(1, n + 1))
     centres = ndi.center_of_mass(masque, lab, np.arange(1, n + 1))
@@ -128,10 +154,14 @@ def cases(alpha, cols, ligs):
         cy, cx = centres[i]
         k = min(ligs - 1, int(cy / H * ligs)) * cols + min(cols - 1, int(cx / W * cols))
         par.setdefault(k, []).append((poids[i], boites[i], i + 1)); tenue[i] = k
+    vides = set(range(cols * ligs)) - set(par)
     for i in range(n):
         if i in tenue or poids[i] < 30:
             continue
         cy, cx = centres[i]
+        k = min(ligs - 1, int(cy / H * ligs)) * cols + min(cols - 1, int(cx / W * cols))
+        if k in vides:                                    # une case faite seulement de petits morceaux (miettes, bulles)
+            par.setdefault(k, []).append((poids[i], boites[i], i + 1)); continue
         mieux = None
         for j in gros:
             b = boites[j]

@@ -1,0 +1,286 @@
+{
+  "zone": "cote-de-boeuf", "nom": "La Côte de Bœuf", "niveaux": [169, 176],
+  "ambiance": "Vent du large et odeur de grillade : les vagues salent les falaises rouges, les cloches des vaches répondent aux phares, et au coucher du soleil, tout est à point.",
+  "palette": { "dominante": "#B4483C", "appui": "#F0DCC8", "accent": "#6FA04A", "ciel": ["#5FA3C4", "#F7D9B0"], "ombre": "#5A241F" },
+  "lumiere": { "jour": "#FFF4E2", "soir": "#FFC79A", "nuit": "#8EA2D0" },
+  "meteo": "embruns",
+  "panorama": "Wide painted coastline: windswept emerald pasture of curly parsley-like grass in the foreground, towering cliffs of deep red stone marbled with creamy white veins in the middle, a lighthouse carved from a giant marrow bone shining above, teal sea breaking into salt-crystal foam, a huge cracked block of grey rock salt far below, golden evening light.",
+  "sols": [
+    {
+      "id": "cote-de-boeuf-herbe", "nom": "herbe persillée", "usage": "base",
+      "visuel": "Seamless top-down lush coastal pasture of dense curly parsley-like grass, deep and bright green tufts packed tightly together, faint salty sparkle on the tips, springy regular texture, evenly spread, flat even light."
+    },
+    {
+      "id": "cote-de-boeuf-roche", "nom": "roche marbrée", "usage": "secondaire",
+      "visuel": "Seamless top-down polished red rock marbled all over with creamy white fat-like veins, deep ruby and warm cream, smooth slightly waxy sheen, fine natural cracks, dense regular pattern, flat even light."
+    },
+    {
+      "id": "cote-de-boeuf-poivre", "nom": "sentier poivre et sel", "usage": "chemin",
+      "visuel": "Seamless top-down gravel path of crushed black peppercorns and coarse white salt crystals evenly mixed, crunchy glittering grains tightly packed, hint of warm red dust beneath, flat even light."
+    },
+    {
+      "id": "cote-de-boeuf-mer", "nom": "mer salée à point", "usage": "eau",
+      "visuel": "Seamless top-down deep teal sea, gentle regular ripples edged with lacy white foam made of tiny salt crystals, darker bottle-green depths, glassy highlights, fresh and clean, flat even light."
+    }
+  ],
+  "monstres": [
+    {
+      "id": "veau-tour", "nom": "Veau-tour",
+      "jeu": "Veau + vautour : il plane au-dessus des falaises.", "nouveau": false, "rare": false, "role": "tireur", "comportement": "tire", "famille": "boeuf",
+      "taille": 1.2, "element": "S",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Tourner autour du pot : plane en rond autour d'une cible, puis pique du côté qu'elle ne surveille pas.",
+        "Pleurer comme un veau : verse de grosses larmes en cône ; tout le monde glisse.",
+        "Prendre de la hauteur : monte hors d'atteinte jusqu'à son prochain tour, et repère le plus fatigué."
+      ],
+      "ressource": { "id": "cuir-de-haut-vol", "nom": "Cuir de haut vol", "icone": "cuir", "couleurs": ["#8A5A3A", "#EADBC4"] }
+    },
+    {
+      "id": "onglet-griffu", "nom": "Onglet-griffu",
+      "jeu": "L'onglet (le morceau) + ongle : une bête à griffes.", "nouveau": false, "rare": false, "role": "melee", "comportement": "colle", "famille": "boeuf",
+      "taille": 1.2, "element": "T",
+      "visuel": "déjà peint",
+      "sorts": [
+        "À l'échalote : griffe en arc de cercle ; la cible a les larmes aux yeux et perd 1 Rayon.",
+        "Toutes griffes dehors : ses deux prochains coups passent à travers les boucliers.",
+        "Se faire les ongles : aiguise ses griffes sur la roche ; son prochain coup fait très mal."
+      ],
+      "ressource": { "id": "ongle-incarne", "nom": "Ongle incarné", "icone": "griffe", "couleurs": ["#E8D6B8", "#B4483C"] }
+    },
+    {
+      "id": "bavette-bavarde", "nom": "Bavette-bavarde",
+      "jeu": "Bavette + bavarde : elle parle sans arrêt pour vous distraire.", "nouveau": false, "rare": false, "role": "soutien", "comportement": "soutien",
+      "famille": "boeuf", "taille": 1.1, "element": "C",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Tailler une bavette : fait la conversation à un artisan ; tant qu'il reste à côté d'elle, il joue avec 1 CM de moins.",
+        "Couper la parole : la cible ne peut plus soigner ni protéger personne pendant un tour.",
+        "Faire du boniment : flatte tous ses voisins, qui gagnent un peu de Levure et beaucoup d'assurance."
+      ],
+      "ressource": { "id": "langue-bien-pendue", "nom": "Langue bien pendue", "icone": "viande-tranche", "couleurs": ["#B4483C", "#F0DCC8"] }
+    },
+    {
+      "id": "faux-filet", "nom": "Faux-Filet",
+      "jeu": "Le faux-filet, le morceau, avec une vraie faux et un vrai filet.", "nouveau": true, "rare": false, "role": "controleur", "comportement": "colle",
+      "famille": "boeuf", "taille": 1.2, "element": "E",
+      "visuel": "Tall quiet reaper made of one thick marbled steak, creamy ribbon of fat folded like a hood over its brow, long rusty scythe in one hand, knotted fishing net full of seashells over the shoulder, calm sleepy eyes.",
+      "sorts": [
+        "Filet mignon : lance son filet, pas mignon du tout, sur un rond annoncé ; tous ceux qui y restent sont Enracinés un tour.",
+        "Coup de faux : balaie les trois cases devant lui.",
+        "Faux départ : fait semblant de tomber, se relève aussitôt et recule tous ses voisins de deux cases."
+      ],
+      "ressource": { "id": "filet-garni", "nom": "Filet garni", "icone": "toile", "couleurs": ["#C8B48A", "#B4483C"] }
+    },
+    {
+      "id": "boeuf-carotte", "nom": "Bœuf-Carotte",
+      "jeu": "Le bœuf carottes : il suit la sienne partout, et gare à qui se met entre les deux.", "nouveau": true, "rare": false, "role": "tank",
+      "comportement": "colle", "famille": "boeuf", "taille": 1.5, "element": "T",
+      "visuel": "Massive glossy russet ox with a curly braised coat, thick stubborn neck, long stick strapped to his forehead dangling one bright orange carrot just in front of his nose, crossed determined eyes, bay leaf behind one ear.",
+      "sorts": [
+        "Suivre sa carotte : avance de deux cases tout droit, quoi qu'il arrive, et pousse ce qui gêne.",
+        "Souffler comme un bœuf : un cône de vent chaud qui recule tout le monde d'une case.",
+        "Peau de vache : tant qu'il n'a pas bougé, les coups lui font un quart de mal en moins."
+      ],
+      "ressource": { "id": "corne-de-brume", "nom": "Corne de brume", "icone": "corne", "couleurs": ["#D9C7A4", "#5A3A28"] }
+    },
+    {
+      "id": "capitaine-rhum-steak", "nom": "Capitaine Rhum-Steak",
+      "jeu": "Rumsteck + rhum : un vieux morceau de pirate, flambé plus d'une fois.", "nouveau": true, "rare": true, "role": "melee", "comportement": "colle",
+      "famille": "boeuf", "taille": 1.5, "element": "F",
+      "visuel": "Swaggering pirate made of a thick seared rump steak, char-grilled stripes across his chest, worn leather tricorn hat, butcher's hook for one hand, marrow-bone peg leg, small wooden rum keg at his belt, roguish one-eyed grin.",
+      "sorts": [
+        "Branle-bas de côtes : saute sur une case libre à quatre cases et frappe tout autour en retombant.",
+        "Flambé maison : crache une gorgée de rhum en flammes, en cône ; Brûlés deux tours.",
+        "Croc de bouche-trou : attrape un artisan à trois cases et le ramène au bout de son crochet."
+      ],
+      "ressource": { "id": "jambe-de-boeuf", "nom": "Jambe de bœuf", "icone": "os", "couleurs": ["#EADCC0", "#7A4A2B"] }
+    }
+  ],
+  "boss": {
+    "id": "mammoutarde", "nom": "Le Mammoutarde", "titre": "Celui à qui elle monte au nez", "taille": 2.8,
+    "visuel": "déjà peint",
+    "ressource": { "id": "moutarde-tres-a-l-ancienne", "nom": "Moutarde très à l'ancienne", "icone": "confiture-pot", "couleurs": ["#D9A21B", "#7A5A12"] }
+  },
+  "invites": [],
+  "compagnon": {
+    "genre": "monture", "id": "charolais-a-voile", "nom": "Charolais-à-voile",
+    "jeu": "Char à voile + charolais : un bœuf blanc gréé comme un bateau, qui part tout seul dès que le vent se lève.",
+    "visuel": "Big cream-white ox harnessed inside a light wooden sand yacht, tall patched red sail rising above his back, small spoked wheels beside his hooves, curly forelock blown backward, worn leather saddle, blissful windswept smile.",
+    "obtention": "Recouds sa voile avec trois Cuirs de haut vol et gagne la course du Plancher-des-Vaches : le vent fait le reste."
+  },
+  "decors": [
+    {
+      "id": "cote-de-boeuf-aiguillette", "nom": "Aiguillette", "usage": "obstacle", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Slender needle rock of deep red stone marbled with creamy white veins, narrow waist and leaning tip, tuft of curly green grass on top, coarse salt crystals crusting its foot, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "cote-de-boeuf-bosquet-garni", "nom": "Bosquet garni", "usage": "obstacle", "bloquant": true, "hauteur": 1.8,
+      "visuel": "Small grove tied together with butcher's twine like a giant bunch of cooking herbs, bay-leaf branches, thyme bushes and parsley fronds around a leek-white trunk, fresh deep greens, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "cote-de-boeuf-pave-au-gros-sel", "nom": "Pavé au gros sel", "usage": "obstacle", "bloquant": true, "hauteur": 1,
+      "visuel": "Thick square boulder like a seared steak block, brown char-striped crust, ruby-red marbled sides, generous coarse salt crystals on top, round knob of butter-coloured stone melting over one edge, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "cote-de-boeuf-boutons-d-os", "nom": "Boutons d'os", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+      "visuel": "Little clump of buttercups whose flowers are polished bone buttons with four holes, golden centres, slim curly green stems, fresh small leaves, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "cote-de-boeuf-gras-vier", "nom": "Gras-vier", "usage": "ambiance", "bloquant": false, "hauteur": 0.3,
+      "visuel": "Small heap of smooth sea pebbles marbled red and creamy white like tiny steaks, a few coarse salt grains between them, wet glossy shine, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "cote-de-boeuf-gite-a-la-noix", "nom": "Le Gîte à la Noix", "usage": "village", "bloquant": true, "hauteur": 2.4,
+      "visuel": "Stout seaside guesthouse, giant wrinkled half walnut shell as its roof, walls of dark red marbled stone, round portholes with blue shutters, rope railing around a little porch, short marrow-bone chimney, isometric view, no ground."
+    },
+    {
+      "id": "cote-de-boeuf-billot-doux", "nom": "Billot-doux", "usage": "village", "bloquant": true, "hauteur": 1.2,
+      "visuel": "Thick round butcher's block used as a village letterbox, maple top worn into a soft heart-shaped hollow, brass slot in its side, red ribbon bow, blank envelopes peeking out, three sturdy legs, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "cote-de-boeuf-goulot-d-etranglement", "nom": "Le Goulot-d'Étranglement", "usage": "donjon", "bloquant": true, "hauteur": 2.6,
+      "visuel": "Cave entrance that is the neck of a gigantic grey stoneware mustard jar stuck in a cliff of coarse salt, chipped glazed rim, dripping golden mustard crust, cork lid pushed aside, sea-worn steps, isometric view, no ground."
+    },
+    {
+      "id": "cote-de-boeuf-phare-a-moelle", "nom": "Le Phare-à-Moelle", "usage": "remarquable", "bloquant": true, "hauteur": 3.8,
+      "visuel": "Tall lighthouse carved from one gigantic upright marrow bone, smooth ivory shaft with stairs spiralling outside, glowing golden marrow as its lamp, base of red marbled rock, little round windows, iron balcony, isometric view, no ground."
+    }
+  ],
+  "recoltes": [
+    {
+      "id": "merlan-du-boucher", "nom": "Merlan du boucher", "metier": "pecheur", "niveau": 170,
+      "visuel": "Silver whiting curved in mid-leap, flank marbled red and white like fine beef, butcher's twine neatly tied around its middle, bright surprised eye, glossy wet scales, isometric three-quarter view, no ground.",
+      "objet": { "id": "merlan-ficele", "nom": "Merlan ficelé", "icone": "nageoire", "couleurs": ["#B9C4CC", "#B4483C"] }
+    },
+    {
+      "id": "monte-au-nez", "nom": "Monte-au-nez", "metier": "cueilleur", "niveau": 172,
+      "visuel": "Bushy mustard plant with clusters of tiny bright yellow flowers, long seed pods bursting with golden beads, peppery leaves curling up like tickled noses, one bead of dew, isometric three-quarter view, no ground.",
+      "objet": { "id": "graine-d-eternuement", "nom": "Graine d'éternuement", "icone": "graines", "couleurs": ["#D9A21B", "#6F7A2A"] }
+    },
+    {
+      "id": "foin-gras", "nom": "Foin-gras", "metier": "moissonneur", "niveau": 173,
+      "visuel": "Plump little haystack of golden-green salted hay with a glossy buttery sheen, neatly tied with butcher's twine, clover and parsley stems poking out, isometric three-quarter view, no ground.",
+      "objet": { "id": "botte-de-foin-gras", "nom": "Botte de foin-gras", "icone": "epis", "couleurs": ["#C9B45A", "#6FA04A"] }
+    },
+    {
+      "id": "pierre-a-lecher", "nom": "Pierre à lécher", "metier": "saunier", "niveau": 175,
+      "visuel": "Big block of pale grey rock salt worn into smooth hollows by cow tongues, frosted crystals along its edges, thick rope handle through a hole, faint amber veins, isometric three-quarter view, no ground.",
+      "objet": { "id": "sel-bien-leche", "nom": "Sel bien léché", "icone": "sel-cristal", "couleurs": ["#DDE3E6", "#E3C79A"] }
+    }
+  ],
+  "cartes": [
+    {
+      "id": "cote-de-boeuf.cote-a-cote", "nom": "Le Côte-à-Côte", "pos": [0, 0], "role": "sauvage", "traits": ["falaise-N", "rochers", "gouffre"],
+      "texte": "Deux falaises se tiennent là depuis toujours, l'une contre l'autre, et la mer n'a jamais réussi à les fâcher."
+    },
+    {
+      "id": "cote-de-boeuf.cap-a-l-os", "nom": "Le Cap-à-l'Os", "pos": [1, 0], "role": "remarquable", "traits": ["falaise-N", "sommet"],
+      "texte": "Le bout du bout : en creusant pour bâtir le phare, on est tombé sur un os, et on a gardé l'os."
+    },
+    {
+      "id": "cote-de-boeuf.bas-morceaux", "nom": "Les Bas-Morceaux", "pos": [2, 0], "role": "entree-donjon", "traits": ["plage", "falaise-S", "rochers"],
+      "texte": "Tout ce qui tombe des falaises finit ici ; à marée basse, une crique qui pique les yeux s'ouvre au milieu."
+    },
+    {
+      "id": "cote-de-boeuf.basse-cote", "nom": "La Basse-Côte", "pos": [0, 1], "role": "sauvage", "traits": ["plage", "rochers"],
+      "texte": "Une petite plage tendre et modeste, que les gens du coin préfèrent de loin aux grandes falaises."
+    },
+    {
+      "id": "cote-de-boeuf.bifteck-les-bains", "nom": "Bifteck-les-Bains", "pos": [1, 1], "role": "village", "traits": ["place", "etals", "quai"],
+      "texte": "Station balnéaire de première catégorie : on s'y baigne à point, on s'y sèche au torchon."
+    },
+    {
+      "id": "cote-de-boeuf.tournedos-a-la-mer", "nom": "Le Tournedos-à-la-Mer", "pos": [2, 1], "role": "sauvage", "traits": ["chemin-NS", "falaise-N", "colline"],
+      "texte": "Le sentier est si étroit qu'on le suit de côté, le nez contre la roche et le dos au plus beau paysage du monde."
+    },
+    {
+      "id": "cote-de-boeuf.plancher-des-vaches", "nom": "Le Plancher-des-Vaches", "pos": [0, 2], "role": "sauvage", "traits": ["champs", "clairiere"],
+      "texte": "Les marins l'embrassent en descendant de bateau ; les vaches trouvent ça un peu familier."
+    },
+    {
+      "id": "cote-de-boeuf.pre-carre", "nom": "Le Pré-Carré", "pos": [1, 2], "role": "sauvage", "traits": ["champs", "chemin-NS", "mur"],
+      "texte": "Quatre côtés, quatre barrières et un taureau qui tient beaucoup à la géométrie."
+    },
+    {
+      "id": "cote-de-boeuf.plat-de-cotes", "nom": "Le Plat-de-Côtes", "pos": [2, 2], "role": "sauvage", "traits": ["colline", "bosquet"],
+      "texte": "C'est la partie plate de la côte : on y monte quand même tout le temps."
+    }
+  ],
+  "pnj": [
+    {
+      "id": "pere-sillade", "nom": "Le Père Sillade", "titre": "gardien du Phare-à-Moelle, descendu exprès", "carte": "cote-de-boeuf.bifteck-les-bains", "role": "quete",
+      "visuel": "Old grey-muzzled bull standing upright like a sailor, big curly beard of fresh green parsley, shiny yellow oilskin coat, knitted cap between his horns, lantern carved from a marrow bone, weathered kind eyes.",
+      "caractere": "Il a tout vu passer en mer, et il fait toujours semblant d'avoir vu pire."
+    },
+    {
+      "id": "rose-bif", "nom": "Rose Bif", "titre": "patronne du Gîte à la Noix", "carte": "cote-de-boeuf.bifteck-les-bains", "role": "marchand",
+      "classe": "bouchevalier", "sexe": "f",
+      "caractere": "Elle pose la même question à tout le monde, « Bleu, saignant ou à point ? », même pour le café."
+    },
+    {
+      "id": "sir-loin", "nom": "Sir Loin", "titre": "touriste venu de très loin", "carte": "cote-de-boeuf.pre-carre", "role": "quete", "classe": "traitreur",
+      "sexe": "h",
+      "caractere": "Il voulait voir une côte de bœuf ; on lui a montré la mer, et il attend toujours l'assiette."
+    },
+    {
+      "id": "tante-recote", "nom": "Tante Recôte", "titre": "garde-côtes de mère en fille", "carte": "cote-de-boeuf.bas-morceaux", "role": "donjon",
+      "classe": "merlanceur", "sexe": "f",
+      "caractere": "Elle compte les côtes chaque soir avant de fermer, et elle recompte."
+    }
+  ],
+  "donjon": {
+    "id": "crique-extra-forte", "nom": "La Crique Extra-Forte",
+    "salles": ["Le Couloir qui Pique", "La Grotte aux Cornichons", "Le Mouchoir de Poche"], "salleBoss": "Le Fond du Pot",
+    "cle": { "id": "cle-a-corned-beef", "nom": "Clé à corned-beef" }, "carte": "cote-de-boeuf.bas-morceaux",
+    "defis": [
+      "Vaincre avant son troisième éternuement.",
+      "Finir sans qu'aucun artisan ait été aveuglé.",
+      "Vaincre sans lancer un seul sort d'Eaudace : on le garde au sel jusqu'au bout."
+    ]
+  },
+  "panoplie": {
+    "id": "panoplie-cow-boeuf", "nom": "Panoplie du Cow-bœuf", "couleurs": ["#B4483C", "#F0DCC8"],
+    "pieces": {
+      "toque": "Chapeau à large bord de mer", "tablier": "La Grande bavette", "medaille": "Médaille d'aloyauté", "bague": "Anneau de mufle",
+      "ceinture": "Ceinture tour-de-rein", "sabots": "Santi-gras"
+    }
+  },
+  "panoplieBoss": {
+    "id": "panoplie-extra-fort", "nom": "Panoplie de l'Extra-fort", "couleurs": ["#D9A21B", "#8C8F92"],
+    "pieces": { "toque": "Le Couvercle-chef", "tablier": "Plastron de grès ou de force", "medaille": "La Larme à l'œil", "outil": "La Légitime Défense" },
+    "outilFamille": "louche"
+  },
+  "quetes": {
+    "chapitre": {
+      "titre": "Défendre son bifteck", "donneur": "pere-sillade",
+      "etapes": [
+        "À Bifteck-les-Bains, écouter le Père Sillade : depuis trois nuits, son phare éclaire quelque chose qui éternue au pied des falaises.",
+        "Au Cap-à-l'Os, reprendre la lampe du Phare-à-Moelle aux Veaux-tours, qui la couvent en espérant que ça éclose.",
+        "Sur la Basse-Côte, ramasser avec le Compagnon du Tour les morceaux de gros sel rejetés par la mer : ils sont tièdes, et ils piquent le nez.",
+        "Au Tournedos-à-la-Mer, faire taire une Bavette-bavarde, puis la laisser reparler assez longtemps pour qu'elle avoue où s'ouvre la crique.",
+        "Aux Bas-Morceaux, obtenir une Clé à corned-beef auprès de Tante Recôte, à marée basse.",
+        "Descendre dans la Crique Extra-Forte et moucher le Mammoutarde."
+      ]
+    },
+    "secondaires": [
+      {
+        "titre": "La carotte et le bâton", "donneur": "rose-bif",
+        "resume": "Un Bœuf-Carotte a suivi sa carotte jusque dans la salle à manger du Gîte à la Noix, et il bloque le buffet. Trouve une carotte plus belle que la sienne et ramène-le au Pré-Carré, sans jamais le laisser la rattraper."
+      },
+      {
+        "titre": "Sir Loin de tout", "donneur": "sir-loin",
+        "resume": "Entre le Plat-de-Côtes et la mer, Sir Loin a perdu ses bagages, son chemin et l'heure du thé. Retrouve au moins l'heure du thé : pour le reste, il dit qu'il n'est pas pressé."
+      },
+      {
+        "titre": "Se tenir les côtes", "donneur": "tante-recote",
+        "resume": "Tante Recôte a recompté trois fois, et il manque une côte depuis mardi. Fais le tour des falaises avec son mètre ruban, et ne lui dis pas trop vite que la mer en reprend un morceau chaque hiver."
+      }
+    ]
+  },
+  "liberee": "La mer a fondu ce qui restait du bloc de sel, et Bifteck-les-Bains en a rempli toutes ses salières pour dix ans. Sur la grande table de la plage trône un pot de moutarde tout à fait ordinaire, et chacun se mouche poliment avant de se servir.",
+  "secrets": [
+    "Au Plancher-des-Vaches, une seule vache regarde dans l'autre sens : suivre son regard jusqu'au bord mène à un escalier taillé dans la falaise, et à un coffre.",
+    "La nuit, le Phare-à-Moelle s'arrête une seconde sur un rocher du Côte-à-Côte : c'est là que le Capitaine Rhum-Steak a enterré sa première poêle."
+  ]
+}

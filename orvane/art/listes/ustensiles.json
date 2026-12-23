@@ -1,0 +1,75 @@
+[
+ {
+  "id": "ustensiles",
+  "genre": "habits",
+  "grille": "4x4",
+  "haut": 420,
+  "cases": [
+   {
+    "nom": "rouleau",
+    "visuel": "big rolling pin, pale wood cylinder, red handles, blue rings"
+   },
+   {
+    "nom": "couteau",
+    "visuel": "long chef's knife, steel blade, red handle, blue rivets"
+   },
+   {
+    "nom": "hachoir",
+    "visuel": "heavy butcher's cleaver, steel blade, red handle, blue ring"
+   },
+   {
+    "nom": "louche",
+    "visuel": "deep soup ladle, steel bowl, red handle, blue hanging cord"
+   },
+   {
+    "nom": "fouet",
+    "visuel": "balloon whisk, steel wires, red handle, blue ring"
+   },
+   {
+    "nom": "spatule",
+    "visuel": "long wooden spatula, pale wood blade, red handle, blue ring"
+   },
+   {
+    "nom": "harpon",
+    "visuel": "fishing harpoon with a barbed steel tip, red shaft, blue rope binding"
+   },
+   {
+    "nom": "canne",
+    "visuel": "fishing rod with a hook and a small float, red rod, blue line reel"
+   },
+   {
+    "nom": "rape",
+    "visuel": "cheese grater club, steel perforated box, red handle, blue ring"
+   },
+   {
+    "nom": "poele",
+    "visuel": "heavy frying pan, black iron pan, red handle, blue hanging ring"
+   },
+   {
+    "nom": "pelle",
+    "visuel": "baker's peel, flat pale wood blade, red shaft, blue ribbon"
+   },
+   {
+    "nom": "serpette",
+    "visuel": "curved harvest sickle, steel blade, red handle, blue ring"
+   },
+   {
+    "nom": "pilon",
+    "visuel": "giant pestle, pale stone head, red handle, blue ring"
+   },
+   {
+    "nom": "ciseau",
+    "visuel": "huge kitchen scissors, steel blades, red finger loops, blue screw"
+   },
+   {
+    "nom": "fourchette",
+    "visuel": "giant serving fork with three prongs, steel, red handle, blue ring"
+   },
+   {
+    "nom": "plateau",
+    "visuel": "round waiter's serving tray with a small dome on it, steel, red rim, blue napkin"
+   }
+  ],
+  "prompt": "Sprite sheet of hand-held cooking tools used as weapons in an isometric fantasy game: 16 separate tools.\n\nLayout: a strict grid of 4 columns by 4 rows, one tool per cell, centred, with clear empty margins; no tool touches another or the edges.\n\nView: every tool stands perfectly VERTICAL, its handle at the BOTTOM and its working end at the TOP, as if a hand held the lower end of the handle; slight three-quarter volume. No hand, no arm.\n\nStyle: hand-painted game art with rich tactile materials, chunky slightly oversized heroic proportions, warm light from the upper left, thin dark brown ink outline, crisp clean edges.\n\nCOLOUR RULE, very important: the main material of every object is painted ONLY in shades of pure saturated red (#D01818: deep red shadows, bright red lights); its secondary part, when there is one, ONLY in shades of pure saturated blue (#1846D8). Metal, wood, straw, rope, bread crumb, bone and glass keep natural muted colours. No other bright colour anywhere: no green, no yellow, no orange, no purple.\n\nRow 1:\n1. big rolling pin, pale wood cylinder, red handles, blue rings.\n2. long chef's knife, steel blade, red handle, blue rivets.\n3. heavy butcher's cleaver, steel blade, red handle, blue ring.\n4. deep soup ladle, steel bowl, red handle, blue hanging cord.\nRow 2:\n5. balloon whisk, steel wires, red handle, blue ring.\n6. long wooden spatula, pale wood blade, red handle, blue ring.\n7. fishing harpoon with a barbed steel tip, red shaft, blue rope binding.\n8. fishing rod with a hook and a small float, red rod, blue line reel.\nRow 3:\n9. cheese grater club, steel perforated box, red handle, blue ring.\n10. heavy frying pan, black iron pan, red handle, blue hanging ring.\n11. baker's peel, flat pale wood blade, red shaft, blue ribbon.\n12. curved harvest sickle, steel blade, red handle, blue ring.\nRow 4:\n13. giant pestle, pale stone head, red handle, blue ring.\n14. huge kitchen scissors, steel blades, red finger loops, blue screw.\n15. giant serving fork with three prongs, steel, red handle, blue ring.\n16. round waiter's serving tray with a small dome on it, steel, red rim, blue napkin."
+ }
+]

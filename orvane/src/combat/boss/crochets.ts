@@ -1,5 +1,6 @@
 // Le moteur appelle ici la mécanique du boss, aux moments prévus par MecaniqueBoss (types.ts). Règles communes à tous les crochets :
 // le boss est debout, on n'est pas dans un aperçu, et une erreur du module devient un avertissement (le combat continue).
+import type { ElementSort } from '../../types/commun';
 import { bas, borne, refus, reussite } from '../base';
 import { trouver, verifActif } from '../combattants';
 import type { Acteur, Coup, Etat } from '../interne';
@@ -62,11 +63,20 @@ export function modifierDegats(etat: Etat, cible: Acteur, valeur: number, coup: 
 export function apresDegats(etat: Etat, cible: Acteur, valeur: number, perdu: number, coup: Coup, ev: Evenement[]): void {
   if (etat.boss) appeler(etat, ev, (m, ctx) => m.apresDegats?.(ctx, { ...infos(etat, cible, valeur, coup), perdu }), { tombe: cible });
 }
-/** Pour les défis « sans élément » : les éléments dont les artisans se sont servis (etat.boss.memoire.elements). */
-export function noterElement(etat: Etat, coup: Coup): void {
-  if (!etat.boss || coup.element === 'N' || coup.ecrasement || trouver(etat, coup.source)?.camp !== 'artisans') return;
-  const m = etat.boss.memoire as { elements?: Record<string, boolean> };
-  (m.elements ??= {})[coup.element] = true;
+
+// Ce que le moteur note lui-même pour les défis de donjon, dans etat.boss.memoire : `elements` (éléments des sorts et des dégâts des
+// artisans), `objets` (sortis du sac) et `defis['sans-pain']`. Les autres défis viennent des modules (outils.ts, `defi`).
+type Notes = { elements?: Record<string, boolean>; objets?: Record<string, number>; defis?: Record<string, boolean> };
+export const NOTES_DE_DEPART = (): Notes => ({ defis: { 'sans-pain': true } });
+export function noterElement(etat: Etat, source: string | null, element: ElementSort): void {
+  if (!etat.boss || element === 'N' || trouver(etat, source)?.camp !== 'artisans') return;
+  ((etat.boss.memoire as Notes).elements ??= {})[element] = true;
+}
+export function noterObjet(etat: Etat, ref: string): void {
+  if (!etat.boss) return;
+  const m = etat.boss.memoire as Notes, o = (m.objets ??= {});
+  o[ref] = (o[ref] ?? 0) + 1;
+  if (ref === 'pain-de-route') (m.defis ??= {})['sans-pain'] = false;
 }
 /** Vrai si le module garde ce combattant debout (il lui reste alors au moins 1 Victuaille). */
 export function avantChute(etat: Etat, c: Acteur, ev: Evenement[]): boolean {

@@ -1,0 +1,195 @@
+{
+  "zone": "lac-tose", "nom": "Le Lac-Tose", "niveaux": [62, 68],
+  "ambiance": "Un matin blanc et doux qui dure toute la journée : ça sent la crème et le beurre frais, le lait clapote sous les pontons, et les voix arrivent comme à travers une serviette.",
+  "palette": { "dominante": "#EAF2F6", "appui": "#F3D67C", "accent": "#3F8DB8", "ciel": ["#B9D6E8", "#FFF7E2"], "ombre": "#6C8BA3" },
+  "lumiere": { "jour": "#FFFDF4", "soir": "#FFE0B8", "nuit": "#A3B5EA" },
+  "meteo": "brume",
+  "panorama": "Wide painted lake of milk at soft dawn. In the foreground glossy butter banks with curled knife scrapes, in the middle perfectly white water under creamy mist, big cream water lilies, rounded islets of fresh cheese, a wooden jetty and chalets with upturned boat roofs, far away a gigantic broken clay pitcher pouring a white waterfall, pale blue and butter-yellow light.",
+
+  "sols": [
+    { "id": "lac-tose-beurre", "nom": "beurre tartiné", "usage": "base",
+      "visuel": "Seamless top-down ground of freshly spread butter, soft pale yellow, shallow regular knife swirls and smooth low ridges, fine salt crystals sprinkled evenly, satin creamy sheen, thick tender texture, even pattern, flat light." },
+    { "id": "lac-tose-fromage-frais", "nom": "fromage frais", "usage": "secondaire",
+      "visuel": "Seamless top-down fresh white cheese ground, moist snowy curds tightly packed together, faint woven imprint of a draining basket, cool bluish shadows in the dimples, soft grainy texture, even regular pattern, flat light." },
+    { "id": "lac-tose-caille-botis", "nom": "caillé-botis", "usage": "chemin",
+      "visuel": "Seamless top-down boardwalk of pale whitewashed wooden slats laid side by side, narrow dark gaps, milk-stained grain, small round wooden pegs in neat rows, smooth worn surface, cream and grey tones, regular pattern, flat light." },
+    { "id": "lac-tose-lait", "nom": "lait entier", "usage": "eau",
+      "visuel": "Seamless top-down surface of fresh whole milk, pure creamy white with faint blue shadows, slow regular ripples, soft satin reflections, fine tiny bubbles spread evenly, smooth silky liquid, no objects." }
+  ],
+
+  "monstres": [
+    { "id": "caille-man", "nom": "Caillé-man", "jeu": "Lait caillé + caïman.",
+      "nouveau": false, "rare": false, "role": "embusque", "comportement": "embusque", "famille": "reptile", "taille": 1.35, "element": "T",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Entre deux laits : plonge, disparaît un tour et ressort à côté de sa proie.",
+        "Moulé à la louche : referme la mâchoire sur un artisan et l'enracine un tour.",
+        "Sang-froid : souffle un froid de laiterie sur trois cases ; les artisans touchés perdent 1 Pas."
+      ],
+      "ressource": { "id": "ecaille-de-caille", "nom": "Écaille de caillé", "icone": "ecaille", "couleurs": ["#F7F1DE", "#E8CF7A"] } },
+    { "id": "lait-mure", "nom": "Lait-mure", "jeu": "Lait + lémure : un fantôme pâle des brumes.",
+      "nouveau": false, "rare": false, "role": "controleur", "comportement": "tire", "famille": "fantome", "taille": 0.95, "element": "S",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Grands yeux : fixe un artisan jusqu'à le mettre mal à l'aise ; il perd 1 CM à son prochain tour.",
+        "Drap de brume : pose un nuage de trois cases ; celui qui s'y trouve n'y voit plus rien (aveuglé un tour).",
+        "Lait-gère comme l'air : traverse les obstacles et les artisans, et personne ne le retient au passage."
+      ],
+      "ressource": { "id": "nuit-blanche", "nom": "Nuit blanche", "icone": "fiole", "couleurs": ["#EEF3F7", "#8FA9BF"] } },
+    { "id": "lait-viathan", "nom": "Lait-viathan", "jeu": "Lait + Léviathan : le serpent du lac.",
+      "nouveau": false, "rare": false, "role": "melee", "comportement": "colle", "famille": "reptile", "taille": 1.7, "element": "E",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Raz-de-lait : soulève une vague en ligne droite qui repousse de deux cases.",
+        "Vite débordé : monte d'un cran à chaque coup reçu, comme le lait sur le feu ; au troisième, il éclabousse tous ses voisins.",
+        "Moustache de lait : enroule un artisan au contact et l'enracine un tour ; il en ressort avec une belle moustache blanche."
+      ],
+      "ressource": { "id": "dent-de-lait", "nom": "Dent de lait", "icone": "croc", "couleurs": ["#FFFBEF", "#D9CDA8"] } },
+    { "id": "burrataureau", "nom": "Burrataureau", "jeu": "Burrata + taureau : tout rond, tout blanc, avec un cœur tendre qu'il vaut mieux ne pas percer.",
+      "nouveau": true, "rare": false, "role": "tank", "comportement": "colle", "famille": "fromage", "taille": 1.4, "element": "T",
+      "visuel": "Round glossy white bull shaped like a plump fresh cheese pouch, smooth stretched milky skin, topknot tied with green rush leaves between two cream-coloured horns, thick cream leaking from the seams, stubby legs, offended glare.",
+      "sorts": [
+        "Voir blanc : désigne un artisan, gratte le beurre du sabot et fonce sur lui au tour suivant ; on a le temps de s'écarter.",
+        "Débordement de tendresse : à la moitié de ses Victuailles, il se perce et noie de crème toutes les cases voisines (−1 Pas).",
+        "Prendre par les cornes : attrape un artisan au contact et l'envoie deux cases plus loin."
+      ],
+      "ressource": { "id": "creme-coeur", "nom": "Crème-cœur", "icone": "creme-bol", "couleurs": ["#FFF9EA", "#CFE0B5"] } },
+    { "id": "baba-yaourt", "nom": "Baba-Yaourt", "jeu": "Baba Yaga + yaourt : une sorcière de pot, qui soigne les siens à la petite cuillère.",
+      "nouveau": true, "rare": false, "role": "soigneur", "comportement": "soigne", "famille": "laitage", "taille": 0.95, "element": "E",
+      "visuel": "Tiny old witch creature living in a stoneware yoghurt pot walking on two chicken feet, peeled foil lid folded into a pointed hat, wrinkly creamy white face, jam-red nose, long wooden spoon held like a broom, sly kind smile.",
+      "sorts": [
+        "« Une cuillère pour… » : rend des Victuailles à trois amis, une cuillère chacun, en les appelant par leur nom.",
+        "Ferments actifs : ses soins continuent tout seuls pendant deux tours.",
+        "Opercule : colle son couvercle sur la bouche d'un artisan (silence un tour), après avoir bien léché le dessous."
+      ],
+      "ressource": { "id": "creme-antirides", "nom": "Crème antirides", "icone": "confiture-pot", "couleurs": ["#FBF4E6", "#9CC3D4"] } },
+    { "id": "cygne-exterieur-de-richesse", "nom": "Cygne-Extérieur-de-Richesse", "jeu": "Un signe extérieur de richesse, avec des palmes : il étale son beurre, ses perles et ses manières.",
+      "nouveau": true, "rare": true, "role": "tireur", "comportement": "tire", "famille": "oiseau", "taille": 1.35, "element": "C",
+      "visuel": "Proud swan carved from gleaming golden butter, curled butter shavings as feathers, long elegant neck wrapped in strings of pearls, tiny gold crown, silver butter-knife wing tips, half-closed snobbish eyes, beak held very high.",
+      "sorts": [
+        "Étaler son beurre : tartine une ligne de cases ; y marcher coûte 1 Pas, et beaucoup de dignité.",
+        "Collier de perles : lance une perle qui rebondit sur trois artisans.",
+        "Se hausser du col : se dresse sur ses palmes ; tant que personne ne le touche, ses coups portent une case plus loin."
+      ],
+      "ressource": { "id": "chant-du-cygne", "nom": "Chant du cygne", "icone": "plume", "couleurs": ["#F6D777", "#FFFFFF"] } }
+  ],
+
+  "boss": { "id": "al-djinn", "nom": "L'Al-Djinn", "titre": "Le Génie longue conservation", "taille": 2, "visuel": "déjà peint",
+    "ressource": { "id": "trait-de-genie", "nom": "Trait de génie", "icone": "fiole", "couleurs": ["#F4F7FA", "#7FB2CC"] } },
+  "invites": [
+    { "id": "bouchon-a-vice", "nom": "Bouchon-à-Vice", "taille": 0.7,
+      "visuel": "Chubby white screw cap creature with deep ribbed edges, spinning on a short threaded neck, milk droplets flying off, small stubborn face with puffed cheeks, tiny clenched fists, smooth glossy shine, completely blank top." }
+  ],
+  "compagnon": { "genre": "monture", "id": "veau-l-au-vent", "nom": "Veau-l'au-vent",
+    "jeu": "Vol-au-vent + veau : une croûte feuilletée sur le dos, quatre sabots, et il décolle au premier courant d'air.",
+    "visuel": "Cheerful young white calf mount with golden puff-pastry wings layered like feathers, saddle shaped like a round flaky pastry case, cream-splashed caramel patches, tiny bell collar, long soft eyelashes, hooves lifting off lightly.",
+    "obtention": "Ramasser les neuf plumes feuilletées que le vent a semées, une par carte, et l'appeler à partir du niveau 62 à Adieu Veau, Vache, Cochon." },
+
+  "decors": [
+    { "id": "lac-tose-pin-beurre", "nom": "Pin beurré", "usage": "obstacle", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Tall lakeside pine tree with drooping branches thickly spread with pale yellow butter like snow, soft drips, blue-green needles poking through, honey-coloured trunk like toasted bread crust, isometric three-quarter view, no ground." },
+    { "id": "lac-tose-motte-de-passe", "nom": "Motte de passe", "usage": "obstacle", "bloquant": true, "hauteur": 1.2,
+      "visuel": "Big round butter mound shaped by ridged wooden paddles, deep geometric grooves and a carved flower pattern, keyhole-shaped notch in front, glossy golden yellow, a few salt crystals, isometric three-quarter view, no ground." },
+    { "id": "lac-tose-pedalait", "nom": "Pédalait", "usage": "obstacle", "bloquant": true, "hauteur": 1.4,
+      "visuel": "Old swan-shaped pedal boat stranded and tilted on its side, chipped white enamel paint, long curved neck, rusty pedals, milk dripping from the seats, tuft of water lilies growing inside, isometric three-quarter view, no ground." },
+    { "id": "lac-tose-creme-fleurette", "nom": "Crème fleurette", "usage": "ambiance", "bloquant": false, "hauteur": 0.3,
+      "visuel": "Bunch of tiny meadow flowers piped in whipped cream, soft white petals with butter-yellow centres, slim green stems, two closed buds, delicate drops of milk on the leaves, isometric three-quarter view, no ground." },
+    { "id": "lac-tose-lotus-et-bouche-cousue", "nom": "Lotus et bouche cousue", "usage": "ambiance", "bloquant": false, "hauteur": 0.45,
+      "visuel": "Large closed lotus bud of smooth cream petals stitched shut with red and white kitchen twine, seam curved like a tiny smile, resting on a round blue-green lily pad beaded with milk, isometric three-quarter view, no ground." },
+    { "id": "lac-tose-chalaitier", "nom": "Le Chalaitier", "usage": "village", "bloquant": true, "hauteur": 2.5,
+      "visuel": "Lakeside chalet with whitewashed plank walls and a roof made of an upturned wooden fishing boat, blue shutters, shelves of cheese wheels under the eaves, big copper milk churn by the door, isometric view, no ground." },
+    { "id": "lac-tose-reverbeurre", "nom": "Réverbeurre", "usage": "village", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Street lamp with a slim blue enamel post and a glass dome sheltering a glowing block of butter, melted golden drips running down the pole into a small dish, soft warm light, isometric three-quarter view, no ground." },
+    { "id": "lac-tose-porte-brique-magique", "nom": "La Porte de la Brique Magique", "usage": "donjon", "bloquant": true, "hauteur": 3,
+      "visuel": "Gigantic milk carton standing like a tower, plain white cardboard with one soft blue wave, completely blank, folded gable top, huge screw cap puffing white smoke, arched door cut in the side, butter steps, isometric view, no ground." },
+    { "id": "lac-tose-pot-au-lait-de-perrette", "nom": "Le Pot au Lait de Perrette", "usage": "remarquable", "bloquant": true, "hauteur": 4,
+      "visuel": "Colossal cracked clay milk jug lying on its side, glazed cream and blue earthenware, jagged broken rim from which a thick white milk waterfall pours, moss and tiny houses tucked in the cracks, isometric view, no ground." }
+  ],
+
+  "recoltes": [
+    { "id": "banc-de-bremes-fraiches", "nom": "Banc de brèmes fraîches", "metier": "pecheur", "niveau": 63,
+      "visuel": "Small round fishing hole in a crust of thick cream, three flat silvery bream with butter-yellow fins circling in white milk, a dollop of cream on one nose, small wooden float, isometric three-quarter view, no ground.",
+      "objet": { "id": "breme-fraiche", "nom": "Brème fraîche", "icone": "nageoire", "couleurs": ["#DDE7EC", "#F1D98A"] } },
+    { "id": "riziere-au-lait", "nom": "Rizière au lait", "metier": "moissonneur", "niveau": 65,
+      "visuel": "Small square paddy plot flooded with milk, slender green rice stalks bending under plump pearly grains, neat low butter borders, a cinnamon stick planted in one corner, isometric three-quarter view, no ground.",
+      "objet": { "id": "riz-au-lait-sur-pied", "nom": "Riz au lait sur pied", "icone": "epis", "couleurs": ["#F4E9C8", "#B7C77A"] } },
+    { "id": "craie-miere", "nom": "Craie-mière", "metier": "saunier", "niveau": 66,
+      "visuel": "Outcrop of pure white chalk shaped like stacked cheese wheels, powdery soft edges, faint blue veins, a smear of butter-yellow clay, a few loose chalk sticks at the foot, isometric three-quarter view, no ground.",
+      "objet": { "id": "baton-de-craie-miere", "nom": "Bâton de craie-mière", "icone": "craie", "couleurs": ["#F6F4EA", "#BFD3DE"] } },
+    { "id": "bois-du-lait", "nom": "Bois-du-lait", "metier": "bucheron", "niveau": 67,
+      "visuel": "Pale tree stump with milky white sap flowing from a small wooden tap into a tin pail, creamy smooth bark, two leafy shoots, wet white rings on the cut top, isometric three-quarter view, no ground.",
+      "objet": { "id": "buche-de-bois-du-lait", "nom": "Bûche de bois-du-lait", "icone": "buche", "couleurs": ["#EFE6D2", "#C9AE84"] } }
+  ],
+
+  "cartes": [
+    { "id": "lac-tose.faisselle-a-faire", "nom": "La Faisselle à Faire", "pos": [0, 0], "role": "sauvage", "traits": ["lac", "quai"],
+      "texte": "Des milliers de faisselles empilées au bord du lac, et personne ne se souvient de qui c'est le tour." },
+    { "id": "lac-tose.lait-legance", "nom": "Lait-Légance", "pos": [1, 0], "role": "sauvage", "traits": ["lac", "jardin"],
+      "texte": "L'îlot le plus chic du lac : on y marche sur la pointe des sabots, et les canards se vouvoient." },
+    { "id": "lac-tose.lait-sur-le-feu", "nom": "Le Lait sur le Feu", "pos": [2, 0], "role": "sauvage", "traits": ["lac", "rochers"],
+      "texte": "Une source chaude à surveiller sans cligner des yeux : dès qu'on regarde ailleurs, elle déborde." },
+    { "id": "lac-tose.compte-pour-du-beurre", "nom": "Compte-pour-du-Beurre", "pos": [0, 1], "role": "sauvage", "traits": ["plage", "champs"],
+      "texte": "Une rive si jaune et si douce que les combats n'y comptent pas ; enfin, c'est ce que disent les perdants." },
+    { "id": "lac-tose.peau-du-lait", "nom": "La Peau du Lait", "pos": [1, 1], "role": "sauvage", "traits": ["lac", "pont"],
+      "texte": "Au milieu du lac, la peau est assez épaisse pour qu'on marche dessus : certains adorent, d'autres la poussent au bord." },
+    { "id": "lac-tose.beurre-et-l-argent-du-beurre", "nom": "Le Beurre et l'Argent du Beurre", "pos": [2, 1], "role": "entree-donjon", "traits": ["quai", "falaise-N"],
+      "texte": "On voudrait les deux, et cela tombe bien : la Brique, juste en face, promet justement les deux." },
+    { "id": "lac-tose.grande-motte-de-beurre", "nom": "La Grande Motte de Beurre", "pos": [0, 2], "role": "village", "traits": ["quai", "place", "etals"],
+      "texte": "Un port bâti sur une motte : l'été, les maisons glissent un peu, et l'on change de voisins sans déménager." },
+    { "id": "lac-tose.adieu-veau-vache-cochon", "nom": "Adieu Veau, Vache, Cochon", "pos": [1, 2], "role": "remarquable", "traits": ["plage", "ruines"],
+      "texte": "Un pot géant couché sur la rive, et le lac qui en coule encore : c'est ici que tout a été renversé." },
+    { "id": "lac-tose.nuage-de-lait", "nom": "Le Nuage de Lait", "pos": [2, 2], "role": "sauvage", "traits": ["lac", "bosquet"],
+      "texte": "Un seul nuage, posé sur l'eau, qui demande à chaque passant s'il en veut un peu dans son thé." }
+  ],
+
+  "pnj": [
+    { "id": "perrette", "nom": "Perrette", "titre": "loutre à lait", "carte": "lac-tose.grande-motte-de-beurre", "role": "quete",
+      "visuel": "Graceful otter standing upright with sleek caramel-brown fur, white ruffled bonnet, blue striped apron, balancing a tall glazed clay milk jug on her head with one paw, eyes lost in a daydream, milk on her whiskers.",
+      "caractere": "Elle a déjà dépensé en rêve l'argent de la semaine prochaine, et elle a des projets pour le reste." },
+    { "id": "maud-zarella", "nom": "Maud Zarella", "titre": "crémière sans sourire", "carte": "lac-tose.grande-motte-de-beurre", "role": "marchand", "classe": "fromagicien", "sexe": "f",
+      "caractere": "Elle a échangé son sourire contre un vœu, et depuis, elle rend la monnaie en soupirant." },
+    { "id": "phil-acouper-lebeurre", "nom": "Phil Acouper-Lebeurre", "titre": "inventeur du fil à couper le beurre", "carte": "lac-tose.grande-motte-de-beurre", "role": "etabli", "classe": "levainqueur", "sexe": "h",
+      "caractere": "Il n'a pas inventé l'eau chaude ; le fil à couper le beurre, si, et il en est encore tout ému." },
+    { "id": "aude-vaisselle", "nom": "Aude Vaisselle", "titre": "laveuse de faisselles", "carte": "lac-tose.faisselle-a-faire", "role": "quete", "classe": "merlanceur", "sexe": "f",
+      "caractere": "Elle lave, son frère essuie, et elle attend son frère depuis sept ans." },
+    { "id": "jean-voeux", "nom": "Jean Vœux", "titre": "gardien de la Brique", "carte": "lac-tose.beurre-et-l-argent-du-beurre", "role": "donjon", "classe": "pateladin", "sexe": "h",
+      "caractere": "Quoi qu'on lui montre, il répond « J'en veux » ; c'est comme ça qu'il a fini gardien, contre un tabouret." }
+  ],
+
+  "donjon": { "id": "brique-magique", "nom": "La Brique Magique",
+    "salles": ["L'Ouverture Facile", "Bien-Agiter-Avant-d'Ouvrir", "Le Salon de Longue Conservation"], "salleBoss": "En-Vœux-Tu-en-Voilà",
+    "cle": { "id": "paille-partout", "nom": "Paille-partout" }, "carte": "lac-tose.beurre-et-l-argent-du-beurre",
+    "defis": [
+      "« Sans façon » : gagner sans qu'aucun artisan n'ait accepté de vœu.",
+      "« Ça se fête » : faire sauter les trois bouchons dans la même manche.",
+      "« Promesse tenue » : accepter un vœu et ne laisser tomber aucun artisan pendant ses deux tours de malus."
+    ] },
+  "panoplie": { "id": "panoplie-cremier-choix", "nom": "Panoplie de Crémier-Choix", "couleurs": ["#EAF2F6", "#3F8DB8"],
+    "pieces": { "toque": "Bonnet Blanc et Blanc Bonnet", "tablier": "Gilet de Sauve-Laitage", "medaille": "Lait-gion d'Honneur", "bague": "Bague-Atelle", "ceinture": "Ceinture Allégée", "sabots": "Pantoufles de Verre de Lait" } },
+  "panoplieBoss": { "id": "panoplie-lait-mille-et-une-nuits", "nom": "Panoplie des Lait-Mille-et-Une-Nuits", "couleurs": ["#F4F7FA", "#2F5E8C"],
+    "pieces": { "toque": "Tur-bouchon", "tablier": "Blue-Djinn", "medaille": "Meilleurs Vœux", "outil": "L'Affaire Louche" }, "outilFamille": "louche" },
+
+  "quetes": {
+    "chapitre": { "titre": "Adieu vœux, vache, cochon", "donneur": "perrette",
+      "etapes": [
+        "À La Grande Motte de Beurre, écouter Perrette : sur le chemin du marché, un génie lui a proposé trois vœux, et elle a dit oui aux trois.",
+        "Retrouver à Compte-pour-du-Beurre le veau, la vache et le cochon de ses vœux, et leur annoncer gentiment que la partie agréable est terminée.",
+        "Sur La Peau du Lait, repêcher le Compagnon du Tour : il avait souhaité marcher sur le lac, sans demander jusqu'à quand.",
+        "Relire le contrat avec Jean Vœux : tout y est écrit très clairement et en très gros, et c'est bien ça le plus vexant.",
+        "Obtenir un Paille-partout, entrer dans la Brique Magique et renfermer l'Al-Djinn chez lui en faisant sauter ses trois bouchons."
+      ] },
+    "secondaires": [
+      { "titre": "Le sourire de la crémière", "donneur": "maud-zarella",
+        "resume": "Maud Zarella ne sourit plus, et son beurre s'en ressent. Essaie une blague, un bouquet et un fromage en forme de cœur : un seul des trois marche, et ce n'est pas la blague." },
+      { "titre": "C'est toujours les mêmes", "donneur": "aude-vaisselle",
+        "resume": "Aude Vaisselle lave les faisselles depuis sept ans et attend toujours son frère pour les essuyer. Retrouve-le sur Le Nuage de Lait, où il s'est absenté deux minutes, et rapporte au moins le torchon." },
+      { "titre": "Perdre le fil", "donneur": "phil-acouper-lebeurre",
+        "resume": "Phil Acouper-Lebeurre a perdu le fil, le seul, le vrai, et tout le port tartine des mottes entières. Tire sur tout ce qui dépasse de l'eau, mais doucement : l'un de ces fils est la moustache d'un Lait-viathan." }
+    ]
+  },
+  "liberee": "La Grande Motte de Beurre a retrouvé le beurre, l'argent du beurre et, surtout, le sourire de la crémière. La brume se lève enfin le matin, juste assez pour voir passer Perrette, un pot tout neuf sur la tête, qui regarde maintenant où elle met les pattes.",
+  "secrets": [
+    "À La Peau du Lait, un rond un peu plus sombre trahit une peau plus fine : en sautant dessus à pieds joints, on descend dans une cloche de verre où l'on conserve la première goutte du lac.",
+    "À Adieu Veau, Vache, Cochon, trois éclats du pot géant s'emboîtent encore : remis en place, ils reforment l'anse, et derrière l'anse, il y a une porte."
+  ]
+}

@@ -1,0 +1,618 @@
+[
+ {
+  "id": "so-01",
+  "genre": "sorts",
+  "grille": "8x6",
+  "haut": 176,
+  "cases": [
+   {
+    "nom": "levainqueur-1",
+    "visuel": "huge fist made of dough punching forward with flour burst"
+   },
+   {
+    "nom": "levainqueur-2",
+    "visuel": "baking tray of plump golden rolls just out of the oven, steam"
+   },
+   {
+    "nom": "levainqueur-3",
+    "visuel": "round crusty loaf leaping like a ball with speed lines"
+   },
+   {
+    "nom": "levainqueur-4",
+    "visuel": "spray of golden bread crumbs flying like grapeshot"
+   },
+   {
+    "nom": "levainqueur-5",
+    "visuel": "glowing round loaf with a soft golden halo"
+   },
+   {
+    "nom": "levainqueur-6",
+    "visuel": "long baguette used as a magic wand, sparkling tip"
+   },
+   {
+    "nom": "levainqueur-7",
+    "visuel": "small domed stone bread oven with roaring fire inside"
+   },
+   {
+    "nom": "levainqueur-8",
+    "visuel": "soggy bread loaf dripping with water"
+   },
+   {
+    "nom": "levainqueur-9",
+    "visuel": "two floury hands stretching a long strip of dough"
+   },
+   {
+    "nom": "levainqueur-10",
+    "visuel": "thin baguette crackling with electric arcs",
+    "signe": "*"
+   },
+   {
+    "nom": "levainqueur-11",
+    "visuel": "dough ball rising and swelling above a bowl"
+   },
+   {
+    "nom": "levainqueur-12",
+    "visuel": "golden puff-pastry king cake with a paper crown on top"
+   },
+   {
+    "nom": "levainqueur-13",
+    "visuel": "brioche shooting across like a comet with a golden tail",
+    "signe": "*"
+   },
+   {
+    "nom": "levainqueur-14",
+    "visuel": "small cute dough golem with raw dough arms"
+   },
+   {
+    "nom": "levainqueur-15",
+    "visuel": "slice of french toast soaked in egg and milk, dripping"
+   },
+   {
+    "nom": "levainqueur-16",
+    "visuel": "giant round loaf splitting open with fire light inside"
+   },
+   {
+    "nom": "patissorcier-1",
+    "visuel": "two cream puffs hugging each other, whipped cream"
+   },
+   {
+    "nom": "patissorcier-2",
+    "visuel": "spatula coating a cake with shiny pale icing like a shield"
+   },
+   {
+    "nom": "patissorcier-3",
+    "visuel": "flying crepe folded like a magic carpet"
+   },
+   {
+    "nom": "patissorcier-4",
+    "visuel": "heart-shaped sweet with soft pink cream and a gentle glow"
+   },
+   {
+    "nom": "patissorcier-5",
+    "visuel": "balloon whisk striking down with a cream splash"
+   },
+   {
+    "nom": "patissorcier-6",
+    "visuel": "whirling tornado of white meringue"
+   },
+   {
+    "nom": "patissorcier-7",
+    "visuel": "wobbling caramel custard on fire with blue flames"
+   },
+   {
+    "nom": "patissorcier-8",
+    "visuel": "chocolate eclair shaped like a lightning bolt with sparks",
+    "signe": "*"
+   },
+   {
+    "nom": "patissorcier-9",
+    "visuel": "floating meringue island on yellow custard"
+   },
+   {
+    "nom": "patissorcier-10",
+    "visuel": "stack of thin flaky pastry sheets flying apart like blades"
+   },
+   {
+    "nom": "patissorcier-11",
+    "visuel": "tall wedding cake with three tiers"
+   },
+   {
+    "nom": "patissorcier-12",
+    "visuel": "ring-shaped choux pastry with almonds spinning like a wheel"
+   },
+   {
+    "nom": "patissorcier-13",
+    "visuel": "elegant layered chocolate opera cake with a gold leaf"
+   },
+   {
+    "nom": "patissorcier-14",
+    "visuel": "ladyfinger charlotte cake with red berries and a ribbon"
+   },
+   {
+    "nom": "patissorcier-15",
+    "visuel": "small pastry well filled with glossy caramel, a heart above"
+   },
+   {
+    "nom": "patissorcier-16",
+    "visuel": "tall croquembouche cone wrapped in glowing sugar threads",
+    "signe": "*"
+   },
+   {
+    "nom": "bouchevalier-1",
+    "visuel": "cleaver cutting a clean slice of raw steak"
+   },
+   {
+    "nom": "bouchevalier-2",
+    "visuel": "large steel butcher's hook on a chain"
+   },
+   {
+    "nom": "bouchevalier-3",
+    "visuel": "big marrow bone held like a shield"
+   },
+   {
+    "nom": "bouchevalier-4",
+    "visuel": "flaming barbecue grill with glowing coals"
+   },
+   {
+    "nom": "bouchevalier-5",
+    "visuel": "woolly sheep being leapfrogged, jump arc"
+   },
+   {
+    "nom": "bouchevalier-6",
+    "visuel": "cuts of meat in a tray under shiny cling film"
+   },
+   {
+    "nom": "bouchevalier-7",
+    "visuel": "steak soaking in a bowl of herb marinade"
+   },
+   {
+    "nom": "bouchevalier-8",
+    "visuel": "spiked meat tenderizer mallet slamming down"
+   },
+   {
+    "nom": "bouchevalier-9",
+    "visuel": "heavy round wooden chopping block with cleaver marks"
+   },
+   {
+    "nom": "bouchevalier-10",
+    "visuel": "strong boot kicking sideways with an impact star"
+   },
+   {
+    "nom": "bouchevalier-11",
+    "visuel": "round tied beef tournedos spinning with a curved arrow trail"
+   },
+   {
+    "nom": "bouchevalier-12",
+    "visuel": "rack of ribs shaped like chainmail armour"
+   },
+   {
+    "nom": "bouchevalier-13",
+    "visuel": "sharpening steel against a knife blade with sparks"
+   },
+   {
+    "nom": "bouchevalier-14",
+    "visuel": "huge raw prime beef roast falling with impact lines"
+   },
+   {
+    "nom": "bouchevalier-15",
+    "visuel": "half rare half seared steak with a small flame"
+   },
+   {
+    "nom": "bouchevalier-16",
+    "visuel": "royal crown above a frosty cold-room door with ice mist"
+   }
+  ],
+  "prompt": "Icon sheet of spells for a cosy fantasy cooking game: 48 separate spell icons.\n\nLayout: a strict grid of 8 columns by 6 rows, one icon per cell, centred, all the same visual size and filling about 80 percent of their cell, with clear empty margins; no icon touches another or the edges.\n\nView: each icon is one single bold motif with a clear action, dynamic diagonal composition, readable at very small size.\n\nStyle: hand-painted game icons with rich tactile food textures, warm light from the upper left, vivid appetising saturated colours, strong contrast between light and dark, thin dark brown ink outline, crisp clean edges. Family-friendly.\n\nRow 1:\n1. huge fist made of dough punching forward with flour burst.\n2. baking tray of plump golden rolls just out of the oven, steam.\n3. round crusty loaf leaping like a ball with speed lines.\n4. spray of golden bread crumbs flying like grapeshot.\n5. glowing round loaf with a soft golden halo.\n6. long baguette used as a magic wand, sparkling tip.\n7. small domed stone bread oven with roaring fire inside.\n8. soggy bread loaf dripping with water.\nRow 2:\n9. two floury hands stretching a long strip of dough.\n10. thin baguette crackling with electric arcs.\n11. dough ball rising and swelling above a bowl.\n12. golden puff-pastry king cake with a paper crown on top.\n13. brioche shooting across like a comet with a golden tail.\n14. small cute dough golem with raw dough arms.\n15. slice of french toast soaked in egg and milk, dripping.\n16. giant round loaf splitting open with fire light inside.\nRow 3:\n17. two cream puffs hugging each other, whipped cream.\n18. spatula coating a cake with shiny pale icing like a shield.\n19. flying crepe folded like a magic carpet.\n20. heart-shaped sweet with soft pink cream and a gentle glow.\n21. balloon whisk striking down with a cream splash.\n22. whirling tornado of white meringue.\n23. wobbling caramel custard on fire with blue flames.\n24. chocolate eclair shaped like a lightning bolt with sparks.\nRow 4:\n25. floating meringue island on yellow custard.\n26. stack of thin flaky pastry sheets flying apart like blades.\n27. tall wedding cake with three tiers.\n28. ring-shaped choux pastry with almonds spinning like a wheel.\n29. elegant layered chocolate opera cake with a gold leaf.\n30. ladyfinger charlotte cake with red berries and a ribbon.\n31. small pastry well filled with glossy caramel, a heart above.\n32. tall croquembouche cone wrapped in glowing sugar threads.\nRow 5:\n33. cleaver cutting a clean slice of raw steak.\n34. large steel butcher's hook on a chain.\n35. big marrow bone held like a shield.\n36. flaming barbecue grill with glowing coals.\n37. woolly sheep being leapfrogged, jump arc.\n38. cuts of meat in a tray under shiny cling film.\n39. steak soaking in a bowl of herb marinade.\n40. spiked meat tenderizer mallet slamming down.\nRow 6:\n41. heavy round wooden chopping block with cleaver marks.\n42. strong boot kicking sideways with an impact star.\n43. round tied beef tournedos spinning with a curved arrow trail.\n44. rack of ribs shaped like chainmail armour.\n45. sharpening steel against a knife blade with sparks.\n46. huge raw prime beef roast falling with impact lines.\n47. half rare half seared steak with a small flame.\n48. royal crown above a frosty cold-room door with ice mist."
+ },
+ {
+  "id": "so-02",
+  "genre": "sorts",
+  "grille": "8x6",
+  "haut": 176,
+  "cases": [
+   {
+    "nom": "pateladin-1",
+    "visuel": "dry sausage swung like a club with impact lines"
+   },
+   {
+    "nom": "pateladin-2",
+    "visuel": "small wooden smokehouse with smoke coming out"
+   },
+   {
+    "nom": "pateladin-3",
+    "visuel": "open jar of rillettes with a warm healing glow"
+   },
+   {
+    "nom": "pateladin-4",
+    "visuel": "small sausage on fire flying like a rocket"
+   },
+   {
+    "nom": "pateladin-5",
+    "visuel": "whole ham bouncing with a curved jump trail"
+   },
+   {
+    "nom": "pateladin-6",
+    "visuel": "terrine loaf in an earthenware dish with a slice cut"
+   },
+   {
+    "nom": "pateladin-7",
+    "visuel": "golden pate in crust shaped like a shield"
+   },
+   {
+    "nom": "pateladin-8",
+    "visuel": "chain of sausages twirling like a lasso"
+   },
+   {
+    "nom": "pateladin-9",
+    "visuel": "barrel of brine splashing salty water"
+   },
+   {
+    "nom": "pateladin-10",
+    "visuel": "thick white smoke cloud with a soft halo"
+   },
+   {
+    "nom": "pateladin-11",
+    "visuel": "short fat sausage with electric arcs around it",
+    "signe": "*"
+   },
+   {
+    "nom": "pateladin-12",
+    "visuel": "coiled black pudding with puffed cheeks"
+   },
+   {
+    "nom": "pateladin-13",
+    "visuel": "rain of small bacon cubes falling diagonally"
+   },
+   {
+    "nom": "pateladin-14",
+    "visuel": "pink ham hock dripping with broth"
+   },
+   {
+    "nom": "pateladin-15",
+    "visuel": "large cured sausage inside a four-point compass star"
+   },
+   {
+    "nom": "pateladin-16",
+    "visuel": "grand wooden platter overflowing with cured meats, steam"
+   },
+   {
+    "nom": "fromagicien-1",
+    "visuel": "wedge of blue cheese inside a small storm cloud with lightning",
+    "signe": "*"
+   },
+   {
+    "nom": "fromagicien-2",
+    "visuel": "whole cheese wheel ramming forward with impact lines"
+   },
+   {
+    "nom": "fromagicien-3",
+    "visuel": "wave of melted cheese with a skid trail"
+   },
+   {
+    "nom": "fromagicien-4",
+    "visuel": "fondue pot with a flame and dripping cheese"
+   },
+   {
+    "nom": "fromagicien-5",
+    "visuel": "small bowl of pale milk whey with a drop splash"
+   },
+   {
+    "nom": "fromagicien-6",
+    "visuel": "wooden shelf with three cheeses ageing and a small hourglass"
+   },
+   {
+    "nom": "fromagicien-7",
+    "visuel": "soft white bloomy cheese covered with tiny mould flowers"
+   },
+   {
+    "nom": "fromagicien-8",
+    "visuel": "round hole in a yellow cheese sucking air like a vortex"
+   },
+   {
+    "nom": "fromagicien-9",
+    "visuel": "frozen curdled milk block with cracks"
+   },
+   {
+    "nom": "fromagicien-10",
+    "visuel": "blue-veined cheese wedge breathing out strong green fumes"
+   },
+   {
+    "nom": "fromagicien-11",
+    "visuel": "wavy green stink cloud with a wrinkled nose shape"
+   },
+   {
+    "nom": "fromagicien-12",
+    "visuel": "hard cheese wheel like a clock face with two plain hands and no digits"
+   },
+   {
+    "nom": "fromagicien-13",
+    "visuel": "cheese wheel rolling downhill with dust"
+   },
+   {
+    "nom": "fromagicien-14",
+    "visuel": "arched cellar door with cheese shelves inside"
+   },
+   {
+    "nom": "fromagicien-15",
+    "visuel": "round soft cheese in a spruce box flowing like lava"
+   },
+   {
+    "nom": "fromagicien-16",
+    "visuel": "majestic golden cheese wheel with rays and a laurel wreath"
+   },
+   {
+    "nom": "merlanceur-1",
+    "visuel": "barbed harpoon thrown with a water trail"
+   },
+   {
+    "nom": "merlanceur-2",
+    "visuel": "single sharp shining fish scale flying like a blade"
+   },
+   {
+    "nom": "merlanceur-3",
+    "visuel": "carp leaping out of water in an arc"
+   },
+   {
+    "nom": "merlanceur-4",
+    "visuel": "fishing net thrown wide open"
+   },
+   {
+    "nom": "merlanceur-5",
+    "visuel": "rising wave with an upward swirl"
+   },
+   {
+    "nom": "merlanceur-6",
+    "visuel": "coiled electric eel with bright arcs",
+    "signe": "*"
+   },
+   {
+    "nom": "merlanceur-7",
+    "visuel": "steaming pot of fish soup with a claw sticking out"
+   },
+   {
+    "nom": "merlanceur-8",
+    "visuel": "flat ray fish pushing a shock wave"
+   },
+   {
+    "nom": "merlanceur-9",
+    "visuel": "large steel fish hook on a line"
+   },
+   {
+    "nom": "merlanceur-10",
+    "visuel": "big tuna wrapped in lightning",
+    "signe": "*"
+   },
+   {
+    "nom": "merlanceur-11",
+    "visuel": "school of small silver sardines swimming in a circle"
+   },
+   {
+    "nom": "merlanceur-12",
+    "visuel": "wooden tub full of blue water with bubbles"
+   },
+   {
+    "nom": "merlanceur-13",
+    "visuel": "ebbing wave leaving wet sand and a starfish"
+   },
+   {
+    "nom": "merlanceur-14",
+    "visuel": "hammerhead shark charging"
+   },
+   {
+    "nom": "merlanceur-15",
+    "visuel": "giant curling tsunami wave"
+   },
+   {
+    "nom": "merlanceur-16",
+    "visuel": "overflowing fishing net full of golden glowing fish"
+   }
+  ],
+  "prompt": "Icon sheet of spells for a cosy fantasy cooking game: 48 separate spell icons.\n\nLayout: a strict grid of 8 columns by 6 rows, one icon per cell, centred, all the same visual size and filling about 80 percent of their cell, with clear empty margins; no icon touches another or the edges.\n\nView: each icon is one single bold motif with a clear action, dynamic diagonal composition, readable at very small size.\n\nStyle: hand-painted game icons with rich tactile food textures, warm light from the upper left, vivid appetising saturated colours, strong contrast between light and dark, thin dark brown ink outline, crisp clean edges. Family-friendly.\n\nRow 1:\n1. dry sausage swung like a club with impact lines.\n2. small wooden smokehouse with smoke coming out.\n3. open jar of rillettes with a warm healing glow.\n4. small sausage on fire flying like a rocket.\n5. whole ham bouncing with a curved jump trail.\n6. terrine loaf in an earthenware dish with a slice cut.\n7. golden pate in crust shaped like a shield.\n8. chain of sausages twirling like a lasso.\nRow 2:\n9. barrel of brine splashing salty water.\n10. thick white smoke cloud with a soft halo.\n11. short fat sausage with electric arcs around it.\n12. coiled black pudding with puffed cheeks.\n13. rain of small bacon cubes falling diagonally.\n14. pink ham hock dripping with broth.\n15. large cured sausage inside a four-point compass star.\n16. grand wooden platter overflowing with cured meats, steam.\nRow 3:\n17. wedge of blue cheese inside a small storm cloud with lightning.\n18. whole cheese wheel ramming forward with impact lines.\n19. wave of melted cheese with a skid trail.\n20. fondue pot with a flame and dripping cheese.\n21. small bowl of pale milk whey with a drop splash.\n22. wooden shelf with three cheeses ageing and a small hourglass.\n23. soft white bloomy cheese covered with tiny mould flowers.\n24. round hole in a yellow cheese sucking air like a vortex.\nRow 4:\n25. frozen curdled milk block with cracks.\n26. blue-veined cheese wedge breathing out strong green fumes.\n27. wavy green stink cloud with a wrinkled nose shape.\n28. hard cheese wheel like a clock face with two plain hands and no digits.\n29. cheese wheel rolling downhill with dust.\n30. arched cellar door with cheese shelves inside.\n31. round soft cheese in a spruce box flowing like lava.\n32. majestic golden cheese wheel with rays and a laurel wreath.\nRow 5:\n33. barbed harpoon thrown with a water trail.\n34. single sharp shining fish scale flying like a blade.\n35. carp leaping out of water in an arc.\n36. fishing net thrown wide open.\n37. rising wave with an upward swirl.\n38. coiled electric eel with bright arcs.\n39. steaming pot of fish soup with a claw sticking out.\n40. flat ray fish pushing a shock wave.\nRow 6:\n41. large steel fish hook on a line.\n42. big tuna wrapped in lightning.\n43. school of small silver sardines swimming in a circle.\n44. wooden tub full of blue water with bubbles.\n45. ebbing wave leaving wet sand and a starfish.\n46. hammerhead shark charging.\n47. giant curling tsunami wave.\n48. overflowing fishing net full of golden glowing fish."
+ },
+ {
+  "id": "so-03",
+  "genre": "sorts",
+  "grille": "8x6",
+  "haut": 176,
+  "cases": [
+   {
+    "nom": "traitreur-1",
+    "visuel": "green olive on a sharp cocktail pick"
+   },
+   {
+    "nom": "traitreur-2",
+    "visuel": "tiny appetizer with a hidden steel trap underneath"
+   },
+   {
+    "nom": "traitreur-3",
+    "visuel": "silver tray held by a white glove vanishing in shadow"
+   },
+   {
+    "nom": "traitreur-4",
+    "visuel": "spinning table knife flying"
+   },
+   {
+    "nom": "traitreur-5",
+    "visuel": "small layered appetizer glass with a sharp shard"
+   },
+   {
+    "nom": "traitreur-6",
+    "visuel": "hot little puff pastries on a spoon, steam and embers"
+   },
+   {
+    "nom": "traitreur-7",
+    "visuel": "small canape toast pushed like a sled"
+   },
+   {
+    "nom": "traitreur-8",
+    "visuel": "elegant plated dish under a raised silver dome"
+   },
+   {
+    "nom": "traitreur-9",
+    "visuel": "puff pastry vol-au-vent with a tiny chess queen crown"
+   },
+   {
+    "nom": "traitreur-10",
+    "visuel": "cocktail glass exploding with colourful splashes"
+   },
+   {
+    "nom": "traitreur-11",
+    "visuel": "long buffet table with magnet-like curved lines pulling in"
+   },
+   {
+    "nom": "traitreur-12",
+    "visuel": "overturned table with flying dishes"
+   },
+   {
+    "nom": "traitreur-13",
+    "visuel": "frying pan with a tall flash of fire"
+   },
+   {
+    "nom": "traitreur-14",
+    "visuel": "gift box dessert with a spring and cream splat"
+   },
+   {
+    "nom": "traitreur-15",
+    "visuel": "fork, knife and spoon joined by electric arcs",
+    "signe": "*"
+   },
+   {
+    "nom": "traitreur-16",
+    "visuel": "dark banquet table with candles and a crossed dagger and fork"
+   },
+   {
+    "nom": "legumancien-1",
+    "visuel": "hand-shaped trowel sowing seeds in brown soil"
+   },
+   {
+    "nom": "legumancien-2",
+    "visuel": "big turnip falling like a bell"
+   },
+   {
+    "nom": "legumancien-3",
+    "visuel": "two leek seedlings swapping places with curved arrows"
+   },
+   {
+    "nom": "legumancien-4",
+    "visuel": "burning red chilli pepper"
+   },
+   {
+    "nom": "legumancien-5",
+    "visuel": "steaming bowl of vegetable broth with a green shield glow"
+   },
+   {
+    "nom": "legumancien-6",
+    "visuel": "thick green pea soup fog"
+   },
+   {
+    "nom": "legumancien-7",
+    "visuel": "dandelion head with seeds blown away"
+   },
+   {
+    "nom": "legumancien-8",
+    "visuel": "round pumpkin knight with a leaf helmet"
+   },
+   {
+    "nom": "legumancien-9",
+    "visuel": "glowing radish with electric energy rings",
+    "signe": "*"
+   },
+   {
+    "nom": "legumancien-10",
+    "visuel": "thick roots knotted around a boot"
+   },
+   {
+    "nom": "legumancien-11",
+    "visuel": "onion with one big shiny tear"
+   },
+   {
+    "nom": "legumancien-12",
+    "visuel": "carnivorous cauliflower with leafy jaws"
+   },
+   {
+    "nom": "legumancien-13",
+    "visuel": "hot baked potato smoking and glowing red"
+   },
+   {
+    "nom": "legumancien-14",
+    "visuel": "straw scarecrow with a carrot nose"
+   },
+   {
+    "nom": "legumancien-15",
+    "visuel": "celery stalk plugged like an electric cable, sparks",
+    "signe": "*"
+   },
+   {
+    "nom": "legumancien-16",
+    "visuel": "overflowing horn of plenty with giant vegetables"
+   },
+   {
+    "nom": "griffes",
+    "visuel": "three deep claw slashes in the air"
+   },
+   {
+    "nom": "morsure",
+    "visuel": "snapping toothy jaws"
+   },
+   {
+    "nom": "charge",
+    "visuel": "horned head charging with dust"
+   },
+   {
+    "nom": "jet",
+    "visuel": "rock thrown with speed lines"
+   },
+   {
+    "nom": "crachat",
+    "visuel": "green sticky splat"
+   },
+   {
+    "nom": "cri",
+    "visuel": "open beak with shouting sound waves"
+   },
+   {
+    "nom": "venin",
+    "visuel": "dripping purple poison drop with bubbles"
+   },
+   {
+    "nom": "racines",
+    "visuel": "brown roots bursting out of soil"
+   },
+   {
+    "nom": "carapace",
+    "visuel": "closed turtle-like shell with a steel shine"
+   },
+   {
+    "nom": "soin",
+    "visuel": "two green leaves around a warm glowing drop"
+   },
+   {
+    "nom": "renfort",
+    "visuel": "small war horn made of bread crust"
+   },
+   {
+    "nom": "regard",
+    "visuel": "single glowing hypnotic yellow eye with rings",
+    "signe": "*"
+   },
+   {
+    "nom": "queue",
+    "visuel": "spiky tail sweeping with a motion trail"
+   },
+   {
+    "nom": "etincelle",
+    "visuel": "small ball of lightning",
+    "signe": "*"
+   },
+   {
+    "nom": "bond",
+    "visuel": "spring-loaded frog-like leap arc with dust"
+   },
+   {
+    "nom": "gel",
+    "visuel": "cluster of sharp ice spikes"
+   }
+  ],
+  "prompt": "Icon sheet of spells for a cosy fantasy cooking game: 48 separate spell icons.\n\nLayout: a strict grid of 8 columns by 6 rows, one icon per cell, centred, all the same visual size and filling about 80 percent of their cell, with clear empty margins; no icon touches another or the edges.\n\nView: each icon is one single bold motif with a clear action, dynamic diagonal composition, readable at very small size.\n\nStyle: hand-painted game icons with rich tactile food textures, warm light from the upper left, vivid appetising saturated colours, strong contrast between light and dark, thin dark brown ink outline, crisp clean edges. Family-friendly.\n\nRow 1:\n1. green olive on a sharp cocktail pick.\n2. tiny appetizer with a hidden steel trap underneath.\n3. silver tray held by a white glove vanishing in shadow.\n4. spinning table knife flying.\n5. small layered appetizer glass with a sharp shard.\n6. hot little puff pastries on a spoon, steam and embers.\n7. small canape toast pushed like a sled.\n8. elegant plated dish under a raised silver dome.\nRow 2:\n9. puff pastry vol-au-vent with a tiny chess queen crown.\n10. cocktail glass exploding with colourful splashes.\n11. long buffet table with magnet-like curved lines pulling in.\n12. overturned table with flying dishes.\n13. frying pan with a tall flash of fire.\n14. gift box dessert with a spring and cream splat.\n15. fork, knife and spoon joined by electric arcs.\n16. dark banquet table with candles and a crossed dagger and fork.\nRow 3:\n17. hand-shaped trowel sowing seeds in brown soil.\n18. big turnip falling like a bell.\n19. two leek seedlings swapping places with curved arrows.\n20. burning red chilli pepper.\n21. steaming bowl of vegetable broth with a green shield glow.\n22. thick green pea soup fog.\n23. dandelion head with seeds blown away.\n24. round pumpkin knight with a leaf helmet.\nRow 4:\n25. glowing radish with electric energy rings.\n26. thick roots knotted around a boot.\n27. onion with one big shiny tear.\n28. carnivorous cauliflower with leafy jaws.\n29. hot baked potato smoking and glowing red.\n30. straw scarecrow with a carrot nose.\n31. celery stalk plugged like an electric cable, sparks.\n32. overflowing horn of plenty with giant vegetables.\nRow 5:\n33. three deep claw slashes in the air.\n34. snapping toothy jaws.\n35. horned head charging with dust.\n36. rock thrown with speed lines.\n37. green sticky splat.\n38. open beak with shouting sound waves.\n39. dripping purple poison drop with bubbles.\n40. brown roots bursting out of soil.\nRow 6:\n41. closed turtle-like shell with a steel shine.\n42. two green leaves around a warm glowing drop.\n43. small war horn made of bread crust.\n44. single glowing hypnotic yellow eye with rings.\n45. spiky tail sweeping with a motion trail.\n46. small ball of lightning.\n47. spring-loaded frog-like leap arc with dust.\n48. cluster of sharp ice spikes."
+ }
+]

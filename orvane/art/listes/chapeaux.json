@@ -1,0 +1,107 @@
+[
+ {
+  "id": "chapeaux",
+  "genre": "habits",
+  "grille": "6x4",
+  "haut": 300,
+  "cases": [
+   {
+    "nom": "toque-avant",
+    "visuel": "tall puffy pleated chef's toque, red cloth, blue headband, FRONT view"
+   },
+   {
+    "nom": "calot-avant",
+    "visuel": "flat folded kitchen side cap, red cloth, blue piping, FRONT view"
+   },
+   {
+    "nom": "beret-avant",
+    "visuel": "wide soft felt beret tilted to one side, red felt, blue leather rim, tiny stem, FRONT view"
+   },
+   {
+    "nom": "casquette-avant",
+    "visuel": "flat newsboy cap with a short visor, red tweed, blue button and visor edge, FRONT view"
+   },
+   {
+    "nom": "bonnet-avant",
+    "visuel": "thick cable-knit winter beanie, red wool, blue fold and big blue pompom, FRONT view"
+   },
+   {
+    "nom": "chapeau-avant",
+    "visuel": "wide-brimmed soft farmer's hat, red felt, blue ribbon band, FRONT view"
+   },
+   {
+    "nom": "toque-arriere",
+    "visuel": "tall puffy pleated chef's toque, red cloth, blue headband, BACK view of the same hat"
+   },
+   {
+    "nom": "calot-arriere",
+    "visuel": "flat folded kitchen side cap, red cloth, blue piping, BACK view of the same hat"
+   },
+   {
+    "nom": "beret-arriere",
+    "visuel": "wide soft felt beret tilted to one side, red felt, blue leather rim, tiny stem, BACK view of the same hat"
+   },
+   {
+    "nom": "casquette-arriere",
+    "visuel": "flat newsboy cap with a short visor, red tweed, blue button and visor edge, BACK view of the same hat"
+   },
+   {
+    "nom": "bonnet-arriere",
+    "visuel": "thick cable-knit winter beanie, red wool, blue fold and big blue pompom, BACK view of the same hat"
+   },
+   {
+    "nom": "chapeau-arriere",
+    "visuel": "wide-brimmed soft farmer's hat, red felt, blue ribbon band, BACK view of the same hat"
+   },
+   {
+    "nom": "couronne-avant",
+    "visuel": "chunky royal crown with rounded points, polished steel frame filled with red enamel and red velvet, blue gems, FRONT view"
+   },
+   {
+    "nom": "foulard-avant",
+    "visuel": "cooking headscarf tied at the nape with a big knot, red cloth, blue hem, FRONT view"
+   },
+   {
+    "nom": "casque-avant",
+    "visuel": "rounded cooking-pot helmet with rivets and two small side handles, red enamelled metal, blue rim, FRONT view"
+   },
+   {
+    "nom": "serre-tete-avant",
+    "visuel": "wide twisted cloth headband with a floppy front bow, red cloth, blue bow, FRONT view"
+   },
+   {
+    "nom": "capuche-avant",
+    "visuel": "pointed cloak hood with a small shoulder cape, red cloth, blue lining and blue edge, FRONT view"
+   },
+   {
+    "nom": "cloche-avant",
+    "visuel": "shiny serving-dome lid worn as a hat, red enamelled metal, blue knob on top, FRONT view"
+   },
+   {
+    "nom": "couronne-arriere",
+    "visuel": "chunky royal crown with rounded points, polished steel frame filled with red enamel and red velvet, blue gems, BACK view of the same hat"
+   },
+   {
+    "nom": "foulard-arriere",
+    "visuel": "cooking headscarf tied at the nape with a big knot, red cloth, blue hem, BACK view of the same hat"
+   },
+   {
+    "nom": "casque-arriere",
+    "visuel": "rounded cooking-pot helmet with rivets and two small side handles, red enamelled metal, blue rim, BACK view of the same hat"
+   },
+   {
+    "nom": "serre-tete-arriere",
+    "visuel": "wide twisted cloth headband with a floppy front bow, red cloth, blue bow, BACK view of the same hat"
+   },
+   {
+    "nom": "capuche-arriere",
+    "visuel": "pointed cloak hood with a small shoulder cape, red cloth, blue lining and blue edge, BACK view of the same hat"
+   },
+   {
+    "nom": "cloche-arriere",
+    "visuel": "shiny serving-dome lid worn as a hat, red enamelled metal, blue knob on top, BACK view of the same hat"
+   }
+  ],
+  "prompt": "Sprite sheet of hats for an isometric fantasy cooking game: 12 different hats, each shown twice (front and back), 24 separate drawings.\n\nLayout: a strict grid of 6 columns by 4 rows, one hat per cell, centred, all at the same scale, with wide empty margins; no hat touches another or the edges. Row 1 shows hats 1 to 6 from the front, row 2 the same six hats from the back, row 3 hats 7 to 12 from the front, row 4 the same six from the back.\n\nView: each hat is EMPTY, floating, exactly as it would sit on the head of a character seen in three-quarter view from slightly above. FRONT view: the head would look toward the LOWER LEFT of the image. BACK view: the head would look toward the UPPER RIGHT, away from us. The opening at the bottom is a flat ellipse. No head, no face, no hair, no mannequin.\n\nStyle: hand-painted game art with rich tactile fabric, warm light from the upper left, thin dark brown ink outline, crisp clean edges.\n\nCOLOUR RULE, very important: the main material of every object is painted ONLY in shades of pure saturated red (#D01818: deep red shadows, bright red lights); its secondary part, when there is one, ONLY in shades of pure saturated blue (#1846D8). Metal, wood, straw, rope, bread crumb, bone and glass keep natural muted colours. No other bright colour anywhere: no green, no yellow, no orange, no purple.\n\nRow 1:\n1. tall puffy pleated chef's toque, red cloth, blue headband, FRONT view.\n2. flat folded kitchen side cap, red cloth, blue piping, FRONT view.\n3. wide soft felt beret tilted to one side, red felt, blue leather rim, tiny stem, FRONT view.\n4. flat newsboy cap with a short visor, red tweed, blue button and visor edge, FRONT view.\n5. thick cable-knit winter beanie, red wool, blue fold and big blue pompom, FRONT view.\n6. wide-brimmed soft farmer's hat, red felt, blue ribbon band, FRONT view.\nRow 2:\n7. tall puffy pleated chef's toque, red cloth, blue headband, BACK view of the same hat.\n8. flat folded kitchen side cap, red cloth, blue piping, BACK view of the same hat.\n9. wide soft felt beret tilted to one side, red felt, blue leather rim, tiny stem, BACK view of the same hat.\n10. flat newsboy cap with a short visor, red tweed, blue button and visor edge, BACK view of the same hat.\n11. thick cable-knit winter beanie, red wool, blue fold and big blue pompom, BACK view of the same hat.\n12. wide-brimmed soft farmer's hat, red felt, blue ribbon band, BACK view of the same hat.\nRow 3:\n13. chunky royal crown with rounded points, polished steel frame filled with red enamel and red velvet, blue gems, FRONT view.\n14. cooking headscarf tied at the nape with a big knot, red cloth, blue hem, FRONT view.\n15. rounded cooking-pot helmet with rivets and two small side handles, red enamelled metal, blue rim, FRONT view.\n16. wide twisted cloth headband with a floppy front bow, red cloth, blue bow, FRONT view.\n17. pointed cloak hood with a small shoulder cape, red cloth, blue lining and blue edge, FRONT view.\n18. shiny serving-dome lid worn as a hat, red enamelled metal, blue knob on top, FRONT view.\nRow 4:\n19. chunky royal crown with rounded points, polished steel frame filled with red enamel and red velvet, blue gems, BACK view of the same hat.\n20. cooking headscarf tied at the nape with a big knot, red cloth, blue hem, BACK view of the same hat.\n21. rounded cooking-pot helmet with rivets and two small side handles, red enamelled metal, blue rim, BACK view of the same hat.\n22. wide twisted cloth headband with a floppy front bow, red cloth, blue bow, BACK view of the same hat.\n23. pointed cloak hood with a small shoulder cape, red cloth, blue lining and blue edge, BACK view of the same hat.\n24. shiny serving-dome lid worn as a hat, red enamelled metal, blue knob on top, BACK view of the same hat."
+ }
+]

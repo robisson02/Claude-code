@@ -21,8 +21,10 @@ function nouvelleManche(etat: Etat, ev: Evenement[]): void {
 export function demarrerTourSuivant(etat: Etat, ev: Evenement[]): void {
   for (let garde = 0; garde < 500 && etat.phase === 'combat'; garde++) {
     if (++etat.indexActif >= etat.frise.length) {
-      etat.indexActif = 0;
+      // Personne ne joue pendant le changement de manche : un retrait attend le prochain tour, un nouveau venu peut passer en tête.
+      etat.indexActif = -1;
       nouvelleManche(etat, ev);
+      etat.indexActif = 0;
       verifierFin(etat, ev);
       if ((etat.phase as string) !== 'combat') return;
     }

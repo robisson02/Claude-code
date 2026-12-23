@@ -2,7 +2,7 @@
 import type { Case } from '../types/commun';
 import { acteurDArtisan } from './artisan';
 import { copie, copieCase, distance, entier, estCase, graine32, hasard, meme, melanger, refus, reussite } from './base';
-import { bossDebutManche, bossPreparer } from './boss/crochets';
+import { bossDebutManche, bossPreparer, NOTES_DE_DEPART } from './boss/crochets';
 import { mecanique } from './boss/index';
 import { caracEff, orienter, trouver } from './combattants';
 import { regler } from './commandes';
@@ -83,7 +83,7 @@ function installerBoss(etat: Etat, voulue: string | undefined): void {
   if (!b) { if (voulue) etat.avertissements.push('Pas de boss dans ce combat pour la mécanique « ' + voulue + ' »'); return; }
   const id = voulue ?? b.interne.mecanique;
   if (!id) return;
-  etat.boss = { mecanique: id, boss: b.id, phase: 1, jauges: [], annonces: [], consigne: '', memoire: {} };
+  etat.boss = { mecanique: id, boss: b.id, phase: 1, jauges: [], annonces: [], consigne: '', memoire: { ...NOTES_DE_DEPART() } };
   if (mecanique(id)) bossPreparer(etat);
   else etat.avertissements.push('Mécanique de boss inconnue : « ' + id + ' » (le boss se bat comme un monstre ordinaire)');
 }

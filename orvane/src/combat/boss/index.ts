@@ -1,11 +1,17 @@
 // Le registre des mécaniques de boss : un module par boss, à ajouter ici. Mode d'emploi : GUIDE.md.
 import type { MecaniqueBoss } from '../types';
+import { vivaloup } from './vivaloup';
 
-const MODULES: readonly MecaniqueBoss[] = [];
-const registre = new Map(MODULES.map(m => [m.id, m]));
+/** Lus au premier appel seulement : les modules et le moteur s'importent les uns les autres. */
+const modules = (): MecaniqueBoss[] => [
+  vivaloup
+];
+
+let registre: Map<string, MecaniqueBoss> | null = null;
+const tous = (): Map<string, MecaniqueBoss> => (registre ??= new Map(modules().map(m => [m.id, m])));
 
 /** La mécanique de ce nom, ou null : le boss se bat alors comme un monstre ordinaire. */
-export const mecanique = (id: string | null | undefined): MecaniqueBoss | null => (id ? registre.get(id) ?? null : null);
+export const mecanique = (id: string | null | undefined): MecaniqueBoss | null => (id ? tous().get(id) ?? null : null);
 /** Ajoute (ou remplace) une mécanique : essais et outils. */
-export const enregistrer = (m: MecaniqueBoss): void => { registre.set(m.id, m); };
-export const mecaniquesConnues = (): string[] => [...registre.keys()];
+export const enregistrer = (m: MecaniqueBoss): void => { tous().set(m.id, m); };
+export const mecaniquesConnues = (): string[] => [...tous().keys()];

@@ -1,0 +1,187 @@
+{
+  "zone": "grand-etal", "nom": "Grand-Étal", "niveaux": null,
+  "ambiance": "Une ville entière qui sent le pain, le café et le poireau mouillé : ça crie les prix, ça goûte avant d'acheter, ça se donne des nouvelles, et tout là-haut, sur le beffroi, un nid grossit.",
+  "palette": { "dominante": "#2F6B57", "appui": "#E8D3A8", "accent": "#D9483B", "ciel": ["#7FB7D6", "#FCE7C2"], "ombre": "#3B3350" },
+  "lumiere": { "jour": "#FFF6E6", "soir": "#FFD3A0", "nuit": "#8F9CCB" },
+  "meteo": null,
+  "panorama": "Wide painted city landscape in clear golden morning light: in the foreground a round market square of honey-coloured stone with striped awnings and overflowing stalls, in the middle great bottle-green cast-iron market halls with glass roofs, crooked half-timbered shop-houses leaning on each other, a tall brick belfry crowned by a huge untidy nest of twigs, far away a calm pale-yellow custard sea dotted with tiny boats.",
+
+  "sols": [
+    { "id": "grand-etal-paves", "nom": "pavés de marché", "usage": "base",
+      "visuel": "Seamless top-down cobblestones laid in a tight repeating fan pattern, honey-coloured limestone setts rounded like small crusty rolls, darker sandy joints, softly polished by thousands of footsteps, evenly spread, flat light." },
+    { "id": "grand-etal-carreaux-de-ciment", "nom": "carreaux de ciment", "usage": "secondaire",
+      "visuel": "Seamless top-down encaustic cement tiles, small geometric star pattern in bottle green, cream and ochre, matte mineral surface gently faded by footsteps, fine straight joints, dense regular repeat, flat light." },
+    { "id": "grand-etal-ardoises", "nom": "dalles d'ardoise", "usage": "chemin",
+      "visuel": "Seamless top-down large blue-grey slate slabs, layered split-stone texture, faint wiped chalk smears and soft white dust, thin pale joints, slightly rounded edges, calm regular pattern, flat light." },
+    { "id": "grand-etal-mer-de-creme", "nom": "mer de crème anglaise", "usage": "eau",
+      "visuel": "Seamless top-down surface of smooth pale-yellow custard sea, slow silky ripples folding over each other, tiny black vanilla specks evenly scattered, glossy creamy sheen, soft warm highlights, no edges, flat light." }
+  ],
+
+  "monstres": [
+    { "id": "chat-pelure", "nom": "Chat-Pelure", "habitant": true, "jeu": "Chat + chapelure : le chat des halles, qui suit les boulangers à la trace, miette après miette.",
+      "nouveau": false, "rare": false, "role": "soutien", "comportement": "fuit", "famille": "animal", "taille": 0.7, "element": "F",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Frotti-frotta : se frotte à tes sabots et y laisse un peu de chapelure ; tous les pigeons de la place te trouvent soudain très sympathique.",
+        "Sieste sur la balance : s'endort sur le plateau d'un étal ; le prix monte, et personne n'ose le réveiller."
+      ],
+      "ressource": { "id": "chapelure-de-chat", "nom": "Chapelure de chat", "icone": "miettes", "couleurs": ["#D9A35B", "#F4E3C1"] } },
+    { "id": "chien-de-garde-manger", "nom": "Chien-de-Garde-Manger", "habitant": true, "jeu": "Chien de garde + garde-manger : il veille sur les réserves de toute la ville, et il n'a jamais goûté à rien, enfin, presque.",
+      "nouveau": false, "rare": false, "role": "soutien", "comportement": "immobile", "famille": "animal", "taille": 1.1, "element": "T",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Tour de ronde : compte les bocaux d'un battement de queue, et recommence depuis le début s'il en manque un.",
+        "Donner la patte : la donne volontiers, puis garde la tienne jusqu'à ce que tu aies dit ce que tu viens chercher."
+      ],
+      "ressource": { "id": "os-a-moelleux", "nom": "Os à moelleux", "icone": "os", "couleurs": ["#F2E6CC", "#C98F4E"] } },
+    { "id": "mouette-frite", "nom": "Mouette-Frite", "habitant": true, "jeu": "Mouette + moules-frites : elle chaparde les frites en terrasse, puis revient demander s'il y a de la sauce.",
+      "nouveau": false, "rare": false, "role": "soutien", "comportement": "fuit", "famille": "animal", "taille": 0.7, "element": "S",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Vol à l'étalage : passe au ras des tables, et le cornet pèse tout de suite moins lourd.",
+        "Rire en cornet : éclate de rire si fort que toute la terrasse se retourne ; pendant ce temps, sa cousine se sert."
+      ],
+      "ressource": { "id": "frite-de-seconde-main", "nom": "Frite de seconde main", "icone": "pomme-de-terre", "couleurs": ["#F0C04A", "#C98A2E"] } },
+    { "id": "pauvre-diable", "nom": "Pauvre-Diable", "habitant": true, "jeu": "Le diable qui porte les caisses du marché : tout le monde le plaint, et tout le monde lui en rajoute une.",
+      "nouveau": true, "rare": false, "role": "soutien", "comportement": "fuit", "famille": "objet", "taille": 1, "element": "T",
+      "visuel": "Small living hand truck of worn red iron and wood, two curled handle ends like little horns, kind tired eyes, squeaky wheel feet, leather strap tail with an arrow tip, balancing a wobbly tower of blank fruit crates.",
+      "sorts": [
+        "Rendre service : porte ton panier jusqu'au bout de la rue, même quand tu allais dans l'autre sens.",
+        "Se faire tirer par la queue : quand la fin du mois arrive, il suit les passants avec de grands yeux ; un peu d'huile sur la roue et il repart en sifflant."
+      ],
+      "ressource": { "id": "cheville-ouvriere", "nom": "Cheville ouvrière", "icone": "boulon", "couleurs": ["#B5443A", "#8E8A84"] } },
+    { "id": "parasol-idaire", "nom": "Parasol-idaire", "habitant": true, "jeu": "Parasol + solidaire : un parasol de marché qui ne supporte pas de voir quelqu'un en plein soleil.",
+      "nouveau": true, "rare": false, "role": "soutien", "comportement": "fuit", "famille": "objet", "taille": 1.3, "element": "S",
+      "visuel": "Tall walking market parasol on one sturdy wooden leg, wide scalloped canopy of cream and green stripes worn like a big hat, gentle half-moon eyes under the fringe, two slim spoke arms opened to shelter someone, worried tender smile.",
+      "sorts": [
+        "Se serrer un peu : se penche dès que le soleil tape, et il y a toujours de la place pour un de plus.",
+        "Coup de vent : s'envole au moindre courant d'air, fait le tour du beffroi et revient en s'excusant."
+      ],
+      "ressource": { "id": "coin-d-ombre", "nom": "Coin d'ombre", "icone": "tissu", "couleurs": ["#3F7F63", "#F3E6C8"] } },
+    { "id": "coq-au-vent", "nom": "Coq-au-Vent", "habitant": true, "jeu": "Coq au vin + girouette : le coq de cuivre du beffroi, chassé de son perchoir par un nid, et qui cherche le vent à pied.",
+      "nouveau": true, "rare": true, "role": "soutien", "comportement": "fuit", "famille": "objet", "taille": 1, "element": "S",
+      "visuel": "Proud weathercock come to life, hammered copper feathers with turquoise patina, flat curled tail like cut metal, small arrow still fixed under its feet, flame-shaped red comb, one creaky knee, head turned sharply sideways, dignified offended stare.",
+      "sorts": [
+        "Prendre le vent : tourne la tête, toujours du bon côté ; en suivant son bec, on trouve souvent quelque chose.",
+        "Cocorico rouillé : réveille la ville à midi, car il a perdu l'heure en perdant le beffroi."
+      ],
+      "ressource": { "id": "vent-frais-du-matin", "nom": "Vent frais du matin", "icone": "fiole", "couleurs": ["#7FC4B4", "#E9F4EC"] } }
+  ],
+
+  "boss": { "id": "moineau-prix", "nom": "Le Moineau-Prix", "titre": "Petit bec, grande surface", "taille": 1.6, "visuel": "déjà peint",
+    "ressource": { "id": "brindille-d-embrouille", "nom": "Brindille d'embrouille", "icone": "branche", "couleurs": ["#8A6237", "#D94A3D"] } },
+  "invites": [],
+  "compagnon": { "genre": "mascotte", "id": "chaton-gateau", "nom": "Chaton-Gâteau",
+    "jeu": "Un petit chat, un petit gâteau, et personne n'a jamais su dire lequel des deux on avait le plus envie de croquer.",
+    "visuel": "Round kitten made of fluffy golden sponge cake, vanilla cream belly, piped cream whiskers, ears like two thin crisp biscuits, a glossy cherry held in the curl of its tail, icing-sugar paws, enormous pleading green eyes.",
+    "obtention": "Il adopte l'artisan qui a goûté à tous les étals de la ville dans la même journée, sans dire une seule fois « j'ai plus faim »." },
+
+  "decors": [
+    { "id": "grand-etal-arbre-a-pain", "nom": "Arbre à pain", "usage": "obstacle", "bloquant": true, "hauteur": 2,
+      "visuel": "Stocky town tree with bark like the split crust of a country loaf, round golden rolls growing among small glossy leaves, wrought-iron collar around the trunk, one roll pecked by birds, isometric three-quarter view, no ground." },
+    { "id": "grand-etal-charrette-a-bras-ouverts", "nom": "Charrette à bras ouverts", "usage": "obstacle", "bloquant": true, "hauteur": 1.3,
+      "visuel": "Old wooden greengrocer's handcart with two big spoked wheels, its two long shafts spread wide like welcoming arms, heaped with glossy tomatoes, melons, cherries and leeks, cream canvas cover tied back like a bonnet, isometric three-quarter view, no ground." },
+    { "id": "grand-etal-panier-perce", "nom": "Panier percé", "usage": "obstacle", "bloquant": true, "hauteur": 1.1,
+      "visuel": "Enormous woven wicker basket tipped on its side, big hole in the bottom badly patched with string, oranges and golden wheat grains spilling out, frayed handle, honey-coloured willow, helpless posture, isometric three-quarter view, no ground." },
+    { "id": "grand-etal-sous-les-paves-la-sauge", "nom": "Sous les pavés, la sauge", "usage": "ambiance", "bloquant": false, "hauteur": 0.35,
+      "visuel": "Soft tuft of silvery sage pushing up between two lifted cobblestones, velvety grey-green leaves, slim violet flower spike, one stone tipped askew on top like a little hat, tiny dewdrops, isometric three-quarter view, no ground." },
+    { "id": "grand-etal-ardoise-laissee", "nom": "Ardoise laissée", "usage": "ambiance", "bloquant": false, "hauteur": 0.6,
+      "visuel": "Small folding bistro slate on crooked wooden legs, completely blank black surface with wiped chalk smears, stub of white chalk on a string, forgotten coffee cup balanced on top, isometric three-quarter view, no ground." },
+    { "id": "grand-etal-echoppe-la", "nom": "Échoppe-là", "usage": "village", "bloquant": true, "hauteur": 2.7,
+      "visuel": "Narrow leaning half-timbered shop-house, dark green shopfront with a rolled striped awning, counter window crowded with crates, crooked mossy tile roof worn like a cap, warm lamplit attic, blank hanging sign, isometric view, no ground." },
+    { "id": "grand-etal-manege-en-chantilly", "nom": "Manège en Chantilly", "usage": "village", "bloquant": true, "hauteur": 2.4,
+      "visuel": "Small old-fashioned merry-go-round built like a frosted cake, scalloped roof of piped whipped cream, twisted barley-sugar poles, wooden geese, snails and pigs to ride, golden bulbs, pale mint panels, isometric view, no ground." },
+    { "id": "grand-etal-escalier-des-patacombes", "nom": "L'Escalier des Patacombes", "usage": "donjon", "bloquant": true, "hauteur": 2.4,
+      "visuel": "Round archway built like a golden raised pie crust, spiral stone stairs going down into earthy darkness, potatoes set in the walls with tiny green sprouts, two hollow turnip lanterns, thin cold mist, isometric view, no ground." },
+    { "id": "grand-etal-beffroi", "nom": "Le Beffroi des Halles", "usage": "remarquable", "bloquant": true, "hauteur": 4,
+      "visuel": "Tall slender red-brick belfry with bottle-green iron galleries, round clock face completely blank with two crooked hands, copper roof half hidden under an enormous untidy nest of twigs, ribbons and blank tags, isometric view, no ground." }
+  ],
+
+  "recoltes": [
+    { "id": "carre-de-radis-cal", "nom": "Carré de radis-cal", "metier": "cueilleur", "niveau": 10,
+      "visuel": "Tight little square of plump radishes with perfectly cube-shaped crimson roots half showing, white tips, crisp bright leaves combed in neat rows, crumbs of dark soil clinging to them, isometric three-quarter view, no ground.",
+      "objet": { "id": "radis-cal", "nom": "Radis-cal", "icone": "racine", "couleurs": ["#C8324B", "#F6EFE2"] } },
+    { "id": "ribambelle-de-poissons-d-avril", "nom": "Ribambelle de poissons d'avril", "metier": "pecheur", "niveau": 12,
+      "visuel": "Three playful paper fish cut from cream and pale-blue wrapping paper, leaping out of a small swirl of yellow custard, crooked scissor-cut fins, a strip of sticky tape on one back, cheeky smiles, isometric three-quarter view, no ground.",
+      "objet": { "id": "poisson-d-avril", "nom": "Poisson d'avril", "icone": "nageoire", "couleurs": ["#9CC7DA", "#F7EBCB"] } },
+    { "id": "caisse-claire", "nom": "Caisse claire", "metier": "bucheron", "niveau": 14,
+      "visuel": "Small stack of pale poplar fruit crates laced with string like a snare drum, two wooden spoons resting across the top like drumsticks, thin splintery slats, a few straw wisps, isometric three-quarter view, no ground.",
+      "objet": { "id": "latte-au-lait", "nom": "Latte au lait", "icone": "branche", "couleurs": ["#EAD7B2", "#C9A877"] } }
+  ],
+
+  "cartes": [
+    { "id": "grand-etal.quai", "nom": "Le Quai-Dira-t-on", "pos": [0, 0], "role": "village", "traits": ["quai"],
+      "texte": "Les barques de crème y accostent, les nouvelles aussi, et elles en repartent toujours un peu plus grosses." },
+    { "id": "grand-etal.halles", "nom": "Les Halles-Truistes", "pos": [1, 0], "role": "remarquable", "traits": ["etals", "place"],
+      "texte": "Huit étals sous une verrière, au pied du beffroi : celui qui a trop donne à celui qui manque, puis ils se disputent pour savoir lequel doit dire merci." },
+    { "id": "grand-etal.garde-manger", "nom": "La Cour Sous-Toutes-Réserves", "pos": [2, 0], "role": "village", "traits": ["cour"],
+      "texte": "Le garde-manger de la ville : on y dépose tout ce qu'on n'a pas encore eu le temps de manger, et un gros chien fait semblant de ne pas avoir faim." },
+    { "id": "grand-etal.comptoir", "nom": "Le Comptoir des Bons Comptes", "pos": [0, 1], "role": "village", "traits": ["place", "etals"],
+      "texte": "On y vend, on y achète, on y passe commande ; les bons comptes font les bons amis, et les très bons comptes paient leur tournée." },
+    { "id": "grand-etal.place", "nom": "La Place du Marché-Conclu", "pos": [1, 1], "role": "village", "traits": ["place"],
+      "texte": "Le milieu du monde, d'après ceux qui y habitent : un manège, un arbre à pain, et une poignée de main tous les trois pas." },
+    { "id": "grand-etal.ateliers", "nom": "La Rue de la Main-à-la-Pâte", "pos": [2, 1], "role": "village", "traits": ["chemin-EO", "etals"],
+      "texte": "Huit portes, huit métiers, huit odeurs : on ressort de chaque atelier avec du neuf dans les mains et de la farine dans les oreilles." },
+    { "id": "grand-etal.square", "nom": "Le Square des Racines Carrées", "pos": [0, 2], "role": "village", "traits": ["jardin"],
+      "texte": "Un potager de poche où tout pousse à angle droit ; on y vient pour le calme, on y reste pour les radis." },
+    { "id": "grand-etal.descente", "nom": "La Bonne Descente", "pos": [1, 2], "role": "village", "traits": ["gouffre", "chemin-NS"],
+      "texte": "L'escalier des Patacombes s'ouvre entre deux caves : il faut une bonne descente pour y aller, et une bonne montée pour en revenir." },
+    { "id": "grand-etal.arene", "nom": "L'Arène-Claude", "pos": [2, 2], "role": "village", "traits": ["place", "mur"],
+      "texte": "Une arène ronde comme une prune, où se tient le Concours des Halles : on s'y mesure entre brigades, on s'y régale, et tout finit à la même table." }
+  ],
+
+  "pnj": [
+    { "id": "mere-fournil", "nom": "Mère Fournil", "titre": "boulangère de la toute première fournée", "carte": "grand-etal.place", "role": "quete",
+      "visuel": "Round motherly baker, bell-shaped midnight-green dress, generous cream apron with golden trim, tall white baker's hat pinned with a tiny golden wheat ear, silver bun, rosy cheeks, flour to the elbows, wooden clogs, rolling pin tucked under one arm.",
+      "caractere": "Elle nourrit d'abord, elle écoute ensuite, et elle ne donne un conseil qu'à la deuxième tartine." },
+    { "id": "compagnon-du-tour", "nom": "Le Compagnon du Tour", "titre": "apprenti voyageur, dit Demi-Tour", "carte": "grand-etal.place", "role": "quete",
+      "visuel": "Lanky young apprentice with a freckled hopeful face, floppy cap stuck with a feather, patched apron sewn from the fabrics of many lands, tall walking stick tied with coloured ribbons, bundle on the shoulder leaking crumbs, two mismatched clogs.",
+      "caractere": "Il part toujours devant toi et arrive toujours derrière ; d'après lui, c'est Orvane qui tourne dans le mauvais sens." },
+    { "id": "eva-lever", "nom": "Eva Lever", "titre": "maîtresse des Levainqueurs", "carte": "grand-etal.ateliers", "role": "atelier", "classe": "levainqueur", "sexe": "f",
+      "caractere": "Elle se lève à deux heures, sa pâte à quatre, la ville à six ; elle trouve que tout le monde traîne." },
+    { "id": "sacha-rine", "nom": "Sacha Rine", "titre": "maître des Pâtissorciers", "carte": "grand-etal.place", "role": "marchand", "classe": "patissorcier", "sexe": "h",
+      "caractere": "Il met du sucre partout, surtout dans les mauvaises nouvelles." },
+    { "id": "gontran-chelard", "nom": "Gontran Chelard", "titre": "maître des Bouchevaliers, arbitre du Concours", "carte": "grand-etal.arene", "role": "quete", "classe": "bouchevalier", "sexe": "h",
+      "caractere": "Large comme une porte et tendre comme un filet ; il s'excuse auprès du pain avant de le couper." },
+    { "id": "henri-yettes", "nom": "Henri Yettes", "titre": "maître des Pateladins", "carte": "grand-etal.halles", "role": "marchand", "classe": "pateladin", "sexe": "h",
+      "caractere": "Il tartine : quand il commence une histoire, il en met toujours jusqu'aux bords." },
+    { "id": "camille-embert", "nom": "Camille Embert", "titre": "maîtresse des Fromagiciens, gardienne des réserves", "carte": "grand-etal.garde-manger", "role": "banque", "classe": "fromagicien", "sexe": "f",
+      "caractere": "Un peu ferme au premier abord, coulante dès qu'on la laisse à température ambiante." },
+    { "id": "lou-demer", "nom": "Lou Demer", "titre": "maîtresse des Merlanceurs, patronne du quai", "carte": "grand-etal.quai", "role": "voyage", "classe": "merlanceur", "sexe": "f",
+      "caractere": "Elle rit quand ça tangue, s'ennuie quand c'est plat, et ne descend à terre que pour les frites." },
+    { "id": "judas-bricot", "nom": "Judas Bricot", "titre": "maître des Traîtreurs", "carte": "grand-etal.comptoir", "role": "comptoir", "classe": "traitreur", "sexe": "h",
+      "caractere": "Il vend la mèche, la recette et parfois la surprise, mais jamais un ami." },
+    { "id": "betty-rave", "nom": "Betty Rave", "titre": "maîtresse des Légumanciens", "carte": "grand-etal.square", "role": "quete", "classe": "legumancien", "sexe": "f",
+      "caractere": "Elle parle à ses légumes ; le plus gênant, c'est le silence poli pendant qu'elle attend la réponse." }
+  ],
+
+  "donjon": null,
+  "panoplie": { "id": "panoplie-de-camelot", "nom": "Panoplie de Camelot", "couleurs": ["#2F6B57", "#D8B45A"],
+    "pieces": { "toque": "Heaume-lette", "tablier": "Cotte de Filet à Provisions", "medaille": "Médaille de la Tarte Ronde", "bague": "Bague de Merlan l'Enchanteur", "ceinture": "Fourreau d'Excali-Beurre", "sabots": "Sabots de Lance-Lots" } },
+  "panoplieBoss": { "id": "panoplie-de-la-corporation", "nom": "Panoplie de la Corporation des Huit", "couleurs": ["#22304F", "#E3BE62"],
+    "pieces": { "toque": "Toque Huit-Reflets", "tablier": "Tablier Tiré-à-Huit-Épingles", "medaille": "La Huitième Merveille", "outil": "Rouleau d'Honneur" }, "outilFamille": "rouleau" },
+
+  "quetes": {
+    "chapitre": { "titre": "Petit à petit, l'oiseau fait son prix", "donneur": "mere-fournil",
+      "etapes": [
+        "Porter la lettre de Mère Fournil aux huit maîtres de la Corporation : chacun la lit, la corrige et y ajoute une faute.",
+        "Aux Halles-Truistes, comprendre pourquoi un rideau refuse de se lever : une brindille est coincée dans la serrure, avec une étiquette au bout.",
+        "Retrouver le Coq-au-Vent, qui cherche le vent à pied depuis qu'un nid lui a pris sa place ; il sait exactement où, et il le crie sur tous les toits qu'il n'a plus.",
+        "Faire vivre le marché : vendre, fabriquer, livrer, jusqu'à ce que le bruit des étals couvre celui du bec.",
+        "Monter au Nid-de-Prix, tout en haut du beffroi, et convaincre le Moineau-Prix d'aller nicher ailleurs, une miette dans chaque main."
+      ] },
+    "secondaires": [
+      { "titre": "Le diable est dans le détail", "donneur": "judas-bricot",
+        "resume": "Le Pauvre-Diable a livré huit caisses, et une seule à la bonne porte. Une ficelle, une feuille, une odeur : trouve les petites différences et rends chaque caisse à son maître avant midi." },
+      { "titre": "Qui vole une frite…", "donneur": "lou-demer",
+        "resume": "La Mouette-Frite nie tout, la bouche pleine. Remonte la piste des cornets vides, du Quai jusqu'au Square, et tu verras pour quels petits becs elle volait." },
+      { "titre": "Que le meilleur gagne-pain", "donneur": "gontran-chelard",
+        "resume": "Le Concours des Halles est ouvert, et personne n'ose entrer le premier. Affronte la brigade de Gontran Chelard à l'Arène-Claude : qui perd met le couvert, qui gagne aussi." }
+    ]
+  },
+  "liberee": "Le beffroi sonne de nouveau l'heure du casse-croûte, et le Coq-au-Vent a repris sa place, la crête dans le vent. Du grand nid, on a chauffé tous les fours pendant trois jours ; on a gardé quelques brindilles pour le Moineau, s'il promet de rester petit.",
+  "secrets": [
+    "Aux Halles-Truistes, une motte de beurre plus haute que les autres cache un manche doré : c'est Excali-Beurre, et qui la retire sans rien étaler devient roi de la tartine.",
+    "Un avis de passage est coincé sous la porte de la Cour Sous-Toutes-Réserves : il annonce un très grand colis pour « après la fin », et personne ne sait la fin de quoi."
+  ]
+}

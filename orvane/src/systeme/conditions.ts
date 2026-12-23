@@ -11,7 +11,8 @@ import { enumerer } from './outils';
 
 export const zoneDeCarte = (carte: string): string | null => (D.existe('carte', carte) ? D.carte(carte).zone : null);
 export const nomZone = (id: string): string => (D.existe('zone', id) ? D.zone(id).nom : 'une zone inconnue');
-const possede = (artisan: Artisan, ref: string): number => compter(artisan, ref) + pieces(artisan.equipement).filter(([, o]) => o.ref === ref).length;
+/** Exemplaires au sac ou portés. */
+export const possede = (artisan: Artisan, ref: string): number => compter(artisan, ref) + pieces(artisan.equipement).filter(([, o]) => o.ref === ref).length;
 
 /** Vrai sans condition. Une condition que le jeu ne connaît pas est fausse. */
 export function evaluer(condition: Condition | undefined, compte: Compte, artisan: Artisan): boolean {

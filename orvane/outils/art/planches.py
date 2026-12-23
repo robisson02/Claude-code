@@ -7,7 +7,7 @@
     planches.py couper [id…]               découpe les planches rangées dans art/images/<genre>/
     planches.py vue <id> sortie.png        contrôle visuel sur fond sombre et clair
 
-Une planche est décrite dans art/listes/*.json :
+Une planche est décrite dans art/listes/*.json (un champ « prompt » remplace la demande automatique : habits, sorts, effets, interface) :
     { "id", "genre", "grille": "4x4", "haut": 260, "cases": [ { "nom", "visuel", "signe"? } … ] }
 `signe` : « * » objet lumineux ou vaporeux, « + » vraies teintes violettes, « - » case à ignorer.
 """

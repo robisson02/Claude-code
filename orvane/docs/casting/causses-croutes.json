@@ -4,11 +4,11 @@
   "palette": { "dominante": "#D8CDB2", "appui": "#8F9C5C", "accent": "#C4472F", "ciel": ["#3F8FD6", "#EAF2E8"], "ombre": "#4B4A5E" },
   "lumiere": { "jour": "#FFFAF0", "soir": "#FFD6A0", "nuit": "#93A4E2" },
   "meteo": null,
-  "panorama": "Wide painted limestone plateau under an immense dry blue sky: in the foreground pale cracked rock like broken bread crust, tufts of sage grass and a red checkered picnic cloth caught on a thistle, in the middle endless low dry-stone walls, round loaf-shaped stone huts and deep crumbly chasms, a giant thumb-shaped rock on the horizon, crisp white sunlight, a few tiny clouds.",
+  "panorama": "Wide painted limestone plateau under an immense dry blue sky. In the foreground pale cracked rock like broken bread crust, tufts of sage grass and a red checkered picnic cloth caught on a thistle, in the middle endless low dry-stone walls, round loaf-shaped stone huts and deep crumbly chasms, a giant thumb-shaped rock on the horizon, crisp white sunlight, a few tiny clouds.",
 
   "sols": [
     { "id": "causses-croutes-herbe", "nom": "herbe rase", "usage": "base",
-      "visuel": "Seamless top-down dry upland turf, very short sage-green and straw-coloured grass, springy thyme cushions, crumbs of pale limestone scattered evenly, sun-bleached and combed by the wind, rough woolly texture, flat light." },
+      "visuel": "Seamless top-down dry upland turf, very short dense blades of sage-green and straw-coloured grass, fine pale limestone grit dusted evenly between them, sun-bleached and combed by the wind, rough woolly texture, regular pattern, flat light." },
     { "id": "causses-croutes-calcaire", "nom": "calcaire en croûte", "usage": "secondaire",
       "visuel": "Seamless top-down limestone pavement cracked like the crust of a country loaf, chalky cream slabs floured with white dust, deep warm-grey fissures, toasted ochre edges, dry grainy texture, evenly spread, flat light." },
     { "id": "causses-croutes-draille", "nom": "draille de miettes", "usage": "chemin",
@@ -16,58 +16,58 @@
   ],
 
   "monstres": [
-    { "id": "brebis-cuit", "nom": "Brebis-cuit", "jeu": "Brebis + biscuit : une brebis rassise et croustillante, qui s'émiette quand on la frappe.",
+    { "id": "brebis-cuit", "nom": "Brebis-cuit", "jeu": "Brebis + biscuit : une brebis rassise et croustillante, qui s'émiette quand on la frappe.",
       "nouveau": false, "rare": false, "role": "melee", "comportement": "colle", "famille": "mouton", "taille": 1.05, "element": "T",
       "visuel": "déjà peint",
       "sorts": [
-        "Charge rassise : fonce tête baissée et repousse sa cible d'une case.",
-        "S'émietter : chaque coup reçu sème des miettes autour d'elle ; ses amies les grignotent et reprennent des Victuailles.",
-        "Bêle-mêle : bêle un grand coup ; toutes les brebis voisines se serrent contre elle et gagnent du Rideau."
+        "Charge rassise : fonce tête baissée et repousse sa cible d'une case.",
+        "S'émietter : chaque coup reçu sème des miettes autour d'elle ; ses amies les grignotent et reprennent des Victuailles.",
+        "Bêle-mêle : bêle un grand coup ; toutes les brebis voisines se serrent contre elle et gagnent du Rideau."
       ],
       "ressource": { "id": "toison-d-orge", "nom": "Toison d'orge", "icone": "laine", "couleurs": ["#E3B96A", "#F5E3B8"] } },
-    { "id": "herisson-saucisson", "nom": "Hérisson-saucisson", "jeu": "Hérisson + saucisson : piqué de grains de poivre, il roule en boule.",
+    { "id": "herisson-saucisson", "nom": "Hérisson-saucisson", "jeu": "Hérisson + saucisson : piqué de grains de poivre, il roule en boule.",
       "nouveau": false, "rare": false, "role": "controleur", "comportement": "colle", "famille": "charcuterie", "taille": 0.9, "element": "F",
       "visuel": "déjà peint",
       "sorts": [
-        "En boule : se roule et traverse jusqu'à quatre cases ; tout ce qu'il frôle prend un grain de poivre.",
-        "Qui s'y pique : renvoie une volée de piquants à celui qui le frappe au contact.",
-        "Moulin à poivre : tourne sur lui-même ; ses voisins éternuent et perdent 1 CM."
+        "En boule : se roule et traverse jusqu'à quatre cases ; tout ce qu'il frôle prend un grain de poivre.",
+        "Qui s'y pique : renvoie une volée de piquants à celui qui le frappe au contact.",
+        "Moulin à poivre : tourne sur lui-même ; ses voisins éternuent et perdent 1 CM."
       ],
       "ressource": { "id": "peau-de-saucisson", "nom": "Peau de saucisson", "icone": "cuir", "couleurs": ["#B9825A", "#EADCC8"] } },
-    { "id": "fougasse-fugace", "nom": "Fougasse-fugace", "jeu": "Fougasse + fugace : elle apparaît, frappe et disparaît.",
+    { "id": "fougasse-fugace", "nom": "Fougasse-fugace", "jeu": "Fougasse + fugace : elle apparaît, frappe et disparaît.",
       "nouveau": false, "rare": false, "role": "embusque", "comportement": "embusque", "famille": "pain", "taille": 1, "element": "S",
       "visuel": "déjà peint",
       "sorts": [
-        "Ni vue ni mangée : disparaît un tour entier (dérobée), puis frappe dans le dos.",
-        "Courant d'air : passe au travers d'un muret ou d'un artisan et ressort de l'autre côté.",
-        "Trou de mie-moire : la cible oublie le dernier sort qu'elle a lancé, et ne peut pas le refaire au tour suivant."
+        "Ni vue ni mangée : disparaît un tour entier (dérobée), puis frappe dans le dos.",
+        "Courant d'air : passe au travers d'un muret ou d'un artisan et ressort de l'autre côté.",
+        "Mie-rage : la cible croit avoir rêvé le dernier sort qu'elle a lancé, et ne peut pas le refaire au tour suivant."
       ],
       "ressource": { "id": "trou-de-fougasse", "nom": "Trou de fougasse", "icone": "miettes", "couleurs": ["#D9A24E", "#7C8A3C"] } },
-    { "id": "grillon-pain", "nom": "Grillon-pain", "jeu": "Grillon + grille-pain : il chante tout l'été, et quand il a fini de chanter, ça saute.",
+    { "id": "grillon-pain", "nom": "Grillon-pain", "jeu": "Grillon + grille-pain : il chante tout l'été, et quand il a fini de chanter, ça saute.",
       "nouveau": true, "rare": false, "role": "tireur", "comportement": "tire", "famille": "insecte", "taille": 0.85, "element": "C",
       "visuel": "Plump cricket whose body is a dented brushed-chrome toaster, two slices of golden toast raised from its back like wings, long springy wire antennae, glowing orange slots, bent copper legs, cheeky grin.",
       "sorts": [
-        "« Ça saute ! » : éjecte une tartine brûlante à cinq cases ; elle rebondit sur le voisin.",
-        "Thermostat : chauffe un tour entier et rougit ; sa prochaine tartine part deux fois plus fort.",
-        "Concert de l'été : chante si fort que les artisans voisins ne s'entendent plus penser (silence un tour, une fois par combat)."
+        "« Ça saute ! » : éjecte une tartine brûlante à cinq cases ; elle rebondit sur le voisin.",
+        "Thermostat : chauffe un tour entier et rougit ; sa prochaine tartine part deux fois plus fort.",
+        "Concert de l'été : chante si fort que les artisans voisins ne s'entendent plus penser (silence un tour, une fois par combat)."
       ],
       "ressource": { "id": "toast-a-porter", "nom": "Toast à porter", "icone": "biscuit", "couleurs": ["#C98A3E", "#F0D29A"] } },
-    { "id": "dur-a-cuire", "nom": "Dur-à-cuire", "jeu": "Un dur à cuire, au sens propre : un pain passé trois fois au four, et devenu plus solide que la roche.",
+    { "id": "dur-a-cuire", "nom": "Dur-à-cuire", "jeu": "Un dur à cuire, au sens propre : un pain passé trois fois au four, et devenu plus solide que la roche.",
       "nouveau": true, "rare": false, "role": "tank", "comportement": "colle", "famille": "pain", "taille": 1.4, "element": "T",
       "visuel": "Hulking golem of stale country bread, boulder-like grey-brown crust with deep floury cracks, dense dry crumb showing at the joints, small ember-orange eyes, huge loaf fists, thyme growing on its shoulders like moss, grumpy jaw.",
       "sorts": [
-        "Croûte que croûte : se plante devant un ami et prend les coups à sa place jusqu'à son prochain tour.",
-        "Distribution de pains : un coup de miche à chaque voisin, sans oublier personne.",
-        "Rassis et fier de l'être : chaque tour passé sans bouger lui donne un bouclier de plus."
+        "Se prendre un pain : se plante devant un ami et encaisse les coups à sa place jusqu'à son prochain tour.",
+        "Distribution de pains : un coup de miche à chaque voisin, sans oublier personne.",
+        "Rassis et fier de l'être : chaque tour passé sans bouger lui donne un bouclier de plus."
       ],
       "ressource": { "id": "croute-terrestre", "nom": "Croûte terrestre", "icone": "pierre", "couleurs": ["#8C6A44", "#C9A878"] } },
-    { "id": "bete-a-manger-du-foin", "nom": "Bête-à-manger-du-foin", "jeu": "La terrible Bête des Causses, dont tout le pays a peur, et qui est bête à manger du foin : elle ne mange même que ça.",
+    { "id": "bete-a-manger-du-foin", "nom": "Bête-à-manger-du-foin", "jeu": "La terrible Bête des Causses, dont tout le pays a peur, et qui est bête à manger du foin : elle ne mange même que ça.",
       "nouveau": true, "rare": true, "role": "melee", "comportement": "colle", "famille": "loup", "taille": 1.6, "element": "S",
       "visuel": "Huge shaggy wolf-like beast made of golden hay, tousled straw mane stuck with dried cornflowers and thistles, blunt cow-like teeth chewing a mouthful of stalks, big kind amber eyes trying hard to look fierce.",
       "sorts": [
-        "Tout un foin : hurle, et le foin vole ; les artisans proches reculent d'une case et n'y voient plus rien (aveuglés un tour).",
-        "Faim de loup : dévore une botte de foin et reprend des Victuailles, en s'essuyant les babines.",
-        "Une aiguille là-dedans : cache une aiguille dans son pelage ; le prochain qui la frappe au contact la trouve."
+        "Tout un foin : hurle, et le foin vole ; les artisans proches reculent d'une case et n'y voient plus rien (aveuglés un tour).",
+        "Faim de loup : dévore une botte de foin et reprend des Victuailles, en s'essuyant les babines.",
+        "Une aiguille là-dedans : cache une aiguille dans son pelage ; le prochain qui la frappe au contact la trouve."
       ],
       "ressource": { "id": "aiguille-dans-le-foin", "nom": "Aiguille dans le foin", "icone": "epis", "couleurs": ["#E2B84E", "#B9C0C4"] } }
   ],
@@ -79,7 +79,7 @@
       "visuel": "Detached lizard tail standing upright and wriggling all by itself, bumpy olive-green scales, a crest of blank white price tags flapping along its back, curled tip waving one enticing blank red tag, no face, comically busy." }
   ],
   "compagnon": { "genre": "mascotte", "id": "lapain-nain", "nom": "Lapain nain",
-    "jeu": "Lapin nain + pain : il sort du terrier comme on sort du four, tiède et un peu gonflé.",
+    "jeu": "Lapin nain + pain : il sort du terrier comme on sort du four, tiède et un peu gonflé.",
     "visuel": "Tiny round bunny shaped like a soft bread roll, golden glossy crust, two long scored baguette ears, fluffy white crumb tail and belly, flour-dusted nose, shiny raisin eyes, curled up warm and cosy.",
     "obtention": "Semer des miettes trois matins de suite devant le terrier de La Faim des Haricots, puis faire semblant de regarder ailleurs." },
 
@@ -94,7 +94,7 @@
       "visuel": "Wild tuft of thyme growing in every direction like crazy uncombed hair, tiny grey-green leaves, twisted woody stems, small pale violet flowers, one sprig standing straight up, isometric three-quarter view, no ground." },
     { "id": "causses-croutes-chardons-ardents", "nom": "Chardons ardents", "usage": "ambiance", "bloquant": false, "hauteur": 0.5,
       "visuel": "Cluster of three spiny thistles with silvery star-shaped leaves, round heads glowing deep ember orange and red like hot coals, dry papery spikes, light grey ash on the tips, isometric three-quarter view, no ground." },
-    { "id": "causses-croutes-caselle-croute", "nom": "Caselle-croûte", "usage": "village", "bloquant": true, "hauteur": 2.4,
+    { "id": "causses-croutes-hutte-a-pain", "nom": "Hutte à Pain", "usage": "village", "bloquant": true, "hauteur": 2.4,
       "visuel": "Round dry-stone shepherd hut shaped like a giant scored country loaf, floury domed roof with toasted cross cuts, thick crusty walls, small blue wooden door, red checkered curtain, string of garlic, isometric view, no ground." },
     { "id": "causses-croutes-fontaine-de-farine", "nom": "Fontaine de farine", "usage": "village", "bloquant": true, "hauteur": 1.3,
       "visuel": "Old limestone village fountain pouring soft white flour instead of water, powdery stream falling from a carved spout into a round basin, flour heaped in a ring with one shiny egg yolk in the middle, isometric three-quarter view, no ground." },
@@ -123,31 +123,31 @@
     { "id": "causses-croutes.plateau-repas", "nom": "Le Plateau-Repas", "pos": [0, 0], "role": "sauvage", "traits": ["champs", "mur"],
       "texte": "Un plateau si plat que les brebis s'y servent toutes seules, sans même faire la queue." },
     { "id": "causses-croutes.table-d-orientation", "nom": "La Table d'Orientation", "pos": [1, 0], "role": "sauvage", "traits": ["sommet", "rochers"],
-      "texte": "Quatre couverts, un par point cardinal : le nord à la fourchette, le sud au couteau, et le vent au service." },
+      "texte": "Quatre couverts, un par point cardinal : le nord à la fourchette, le sud au couteau, et le vent au service." },
     { "id": "causses-croutes.gaufre-sans-fond", "nom": "La Gaufre sans Fond", "pos": [2, 0], "role": "sauvage", "traits": ["gouffre", "rochers"],
-      "texte": "Des trous bien carrés à perte de vue : on y jette une pierre, on tend l'oreille, et on attend toujours." },
+      "texte": "Des trous bien carrés à perte de vue : on y jette une pierre, on tend l'oreille, et on attend toujours." },
     { "id": "causses-croutes.pain-sec-les-eaux", "nom": "Pain-Sec-les-Eaux", "pos": [0, 1], "role": "village", "traits": ["place", "mur", "etals"],
-      "texte": "Une station thermale sans une goutte d'eau : on y prend des bains de farine et des cures de croûte." },
+      "texte": "Une station thermale sans une goutte d'eau : on y prend des bains de farine et des cures de croûte." },
     { "id": "causses-croutes.sur-le-pouce", "nom": "Sur-le-Pouce", "pos": [1, 1], "role": "remarquable", "traits": ["colline", "place"],
-      "texte": "Le rocher géant où l'on mange sur le pouce : la vue est belle, mais il ne faut pas être plus de trois sur l'ongle." },
+      "texte": "Le rocher géant où l'on mange sur le pouce : la vue est belle, mais il ne faut pas être plus de trois sur l'ongle." },
     { "id": "causses-croutes.causse-perdu", "nom": "Le Causse Perdu", "pos": [2, 1], "role": "sauvage", "traits": ["champs", "mur"],
       "texte": "Personne n'y croit, personne n'y va, et quelqu'un y a planté un parapluie ouvert, au cas où." },
     { "id": "causses-croutes.gite-et-le-couvert", "nom": "Le Gîte et le Couvert", "pos": [0, 2], "role": "sauvage", "traits": ["ruines", "cour"],
-      "texte": "Une bergerie sans toit : le couvert est mis, et le gîte est à la belle étoile." },
+      "texte": "Une bergerie sans toit : le couvert est mis, et le gîte est à la belle étoile." },
     { "id": "causses-croutes.faim-des-haricots", "nom": "La Faim des Haricots", "pos": [1, 2], "role": "sauvage", "traits": ["champs", "jardin"],
       "texte": "Trois rangs de haricots si secs et si affamés qu'ils ont mangé leurs tuteurs." },
     { "id": "causses-croutes.grande-lezarde", "nom": "La Grande Lézarde", "pos": [2, 2], "role": "entree-donjon", "traits": ["falaise-N", "rochers"],
-      "texte": "Une fissure plein sud, toujours tiède : on y passe la tête pour voir, et on y reste pour la sieste." }
+      "texte": "Une fissure plein sud, toujours tiède : on y passe la tête pour voir, et on y reste pour la sieste." }
   ],
 
   "pnj": [
     { "id": "causse-toujours", "nom": "Causse-Toujours", "titre": "berger et vieux croûton", "carte": "causses-croutes.pain-sec-les-eaux", "role": "quete",
       "visuel": "Elderly shepherd character who is one big square toasted bread crouton, rough golden crust body, bushy crumb eyebrows and moustache, black wool beret, brown wool cape, long breadstick crook, twinkling talkative smile.",
-      "caractere": "« Cause toujours », lui a-t-on dit un jour ; il a trouvé que c'était un bon conseil." },
+      "caractere": "« Cause toujours », lui a-t-on dit un jour ; il a trouvé que c'était un bon conseil." },
     { "id": "cass-dalle", "nom": "Cass Dalle", "titre": "sandwichière", "carte": "causses-croutes.pain-sec-les-eaux", "role": "marchand", "classe": "traitreur", "sexe": "f",
       "caractere": "Ses casse-dalle sont si hauts qu'elle les vend avec le mode d'emploi pour la mâchoire." },
     { "id": "ella-ladalle", "nom": "Ella Ladalle", "titre": "affamée professionnelle", "carte": "causses-croutes.sur-le-pouce", "role": "quete", "classe": "levainqueur", "sexe": "f",
-      "caractere": "Elle a la dalle du matin au soir ; elle a même escaladé le Pouce pour voir s'il ne restait rien sous l'ongle." },
+      "caractere": "Elle a la dalle du matin au soir ; elle a même escaladé le Pouce pour voir s'il ne restait rien sous l'ongle." },
     { "id": "alain-proviste", "nom": "Alain Proviste", "titre": "invité surprise", "carte": "causses-croutes.gite-et-le-couvert", "role": "quete", "classe": "pateladin", "sexe": "h",
       "caractere": "Il arrive toujours à l'improviste, à l'heure exacte du repas, et il apporte les excuses." },
     { "id": "pierre-seche", "nom": "Pierre Sèche", "titre": "muretier à l'humour très sec", "carte": "causses-croutes.grande-lezarde", "role": "donjon", "classe": "bouchevalier", "sexe": "h",
@@ -158,9 +158,9 @@
     "salles": ["La Remise aux Remises", "La Crevasse Tout-Doit-Disparaître", "Le Couloir où l'on Fait la Queue"], "salleBoss": "Le Soldarium",
     "cle": { "id": "cle-de-croute", "nom": "Clé de croûte" }, "carte": "causses-croutes.grande-lezarde",
     "defis": [
-      "« Sans queue ni tête, mais surtout sans queue » : gagner sans frapper une seule Queue-leurre-leurre.",
-      "« L'ombre au tableau » : porter le dernier coup au Lézard-Prix pendant qu'il est à l'ombre d'un muret.",
-      "« Sans casser la croûte » : finir le combat sans manger un seul pain de route."
+      "« Sans queue ni tête, mais surtout sans queue » : gagner sans frapper une seule Queue-leurre-leurre.",
+      "« L'ombre au tableau » : porter le dernier coup au Lézard-Prix pendant qu'il est à l'ombre d'un muret.",
+      "« Sans casser la croûte » : finir le combat sans manger un seul pain de route."
     ] },
   "panoplie": { "id": "panoplie-casse-croute", "nom": "Panoplie du Casse-Croûte", "couleurs": ["#8F9C5C", "#C4472F"],
     "pieces": { "toque": "Béret-sistible", "tablier": "De Cape et d'Épi", "medaille": "Croûte de Guerre", "bague": "Bague-Ette", "ceinture": "Serre-la-Ceinture", "sabots": "Godillots en Croûte de Cuir" } },
@@ -170,24 +170,24 @@
   "quetes": {
     "chapitre": { "titre": "Il y a un lézard", "donneur": "causse-toujours",
       "etapes": [
-        "À Pain-Sec-les-Eaux, écouter Causse-Toujours jusqu'au bout : au milieu de tout le reste, il finit par dire que ses brebis disparaissent et qu'il y a un lézard quelque part.",
+        "À Pain-Sec-les-Eaux, écouter Causse-Toujours jusqu'au bout : au milieu de tout le reste, il finit par dire que ses brebis disparaissent et qu'il y a un lézard quelque part.",
         "Au Plateau-Repas, ramener trois Brebis-cuit parties une par une derrière une étiquette qui remue au bout d'une queue.",
-        "Suivre les étiquettes perdues jusqu'à La Table d'Orientation : les quatre couverts montrent maintenant tous le même endroit, La Grande Lézarde.",
-        "Au Gîte et le Couvert, aider le Compagnon du Tour à relever un muret : ce n'est pas le bruit qui ralentit un lézard, c'est l'ombre.",
+        "Suivre les étiquettes perdues jusqu'à La Table d'Orientation : les quatre couverts montrent maintenant tous le même endroit, La Grande Lézarde.",
+        "Au Gîte et le Couvert, aider le Compagnon du Tour à relever un muret : ce n'est pas le bruit qui ralentit un lézard, c'est l'ombre.",
         "Obtenir une Clé de croûte auprès de Pierre Sèche, descendre dans le Pierrier des Prix Cassés et viser la tête du Lézard-Prix, jamais la queue."
       ] },
     "secondaires": [
       { "titre": "Elle a la dalle", "donneur": "ella-ladalle",
         "resume": "Ella Ladalle veut monter le plus grand casse-croûte du monde sur l'ongle du Pouce. Apporte-lui le pain, la garniture et une échelle, puis empêche-la de commencer sans les autres." },
       { "titre": "En faire tout un foin", "donneur": "cass-dalle",
-        "resume": "Une Bête terrible rôde au Causse Perdu : elle a vidé trois granges, et elle n'a pas touché une seule brebis. Approche-la avec une botte de foin sous le bras, et demande-lui poliment ce qu'elle a contre la viande." },
+        "resume": "Une Bête terrible rôde au Causse Perdu : elle a vidé trois granges, et elle n'a pas touché une seule brebis. Approche-la avec une botte de foin sous le bras, et demande-lui poliment ce qu'elle a contre la viande." },
       { "titre": "Un couvert de plus", "donneur": "alain-proviste",
         "resume": "Alain Proviste s'est invité à trois tables le même soir, et il n'a qu'un seul estomac. Cours d'un repas à l'autre pour goûter à sa place, et reviens lui dire où était le meilleur dessert." }
     ]
   },
-  "liberee": "À Pain-Sec-les-Eaux, la fontaine coule de nouveau, une belle farine blanche à volonté, et les enfants s'y roulent avant d'aller se faire dorer au soleil. Causse-Toujours annonce à tout le monde qu'il n'y a « plus de lézard » ; il l'annonce encore le soir, et le lendemain aussi.",
+  "liberee": "À Pain-Sec-les-Eaux, la fontaine coule de nouveau, une belle farine blanche à volonté, et les enfants s'y roulent avant d'aller se faire dorer au soleil. Causse-Toujours annonce à tout le monde qu'il n'y a « plus de lézard » ; il l'annonce encore le soir, et le lendemain aussi.",
   "secrets": [
-    "Derrière l'ongle du Pouce, à midi pile, l'ombre du rocher montre un panier de pique-nique oublié : le pain est dur, mais le saucisson est d'époque.",
-    "À La Gaufre sans Fond, un seul des trous a un fond ; on y trouve un coffre, une lanterne et un Grillon-pain qui demande de ne pas l'ébruiter."
+    "Derrière l'ongle du Pouce, à midi pile, l'ombre du rocher montre un panier de pique-nique oublié : le pain est dur, mais le saucisson est d'époque.",
+    "À La Gaufre sans Fond, un seul des trous a un fond ; on y trouve un coffre, une lanterne et un Grillon-pain qui demande de ne pas l'ébruiter."
   ]
 }

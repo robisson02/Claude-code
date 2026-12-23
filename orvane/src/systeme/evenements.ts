@@ -73,11 +73,14 @@ export function signaler(compte: Compte, evenement: EvenementJeu): string[] {
   return signalerPour(compte, PERSONNELS.includes(evenement.type) ? tous.slice(0, 1) : tous, evenement);
 }
 
-/** Met des objets au sac et le fait savoir (quêtes, collections). Renvoie ceux qui existent. */
-export function recevoir(compte: Compte, artisan: Artisan, objets: readonly InstanceObjet[]): InstanceObjet[] {
+/** Met des objets au sac et le fait savoir (quêtes, collections). Renvoie ceux qui existent ; `quetes` reçoit les quêtes que cela fait avancer. */
+export function recevoir(compte: Compte, artisan: Artisan, objets: readonly InstanceObjet[], quetes?: Set<string>): InstanceObjet[] {
   return grouper('objet', () => {
     const recus = objets.filter(o => mettreAuSac(compte, artisan, o));
-    for (const o of recus) { changement('objet', artisan); signalerPour(compte, [artisan], { type: 'objet-obtenu', objet: o.ref, n: o.n }); }
+    for (const o of recus) {
+      changement('objet', artisan);
+      for (const q of signalerPour(compte, [artisan], { type: 'objet-obtenu', objet: o.ref, n: o.n })) quetes?.add(q);
+    }
     return recus;
   });
 }

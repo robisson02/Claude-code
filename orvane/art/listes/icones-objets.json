@@ -1,0 +1,813 @@
+[
+ {
+  "id": "ico-01",
+  "genre": "icones",
+  "grille": "8x6",
+  "haut": 176,
+  "cases": [
+   {
+    "nom": "pain-rond",
+    "visuel": "round rustic loaf, red crust with a scored cross showing pale crumb"
+   },
+   {
+    "nom": "baguette",
+    "visuel": "two crossed baguettes, red crust, pale scores"
+   },
+   {
+    "nom": "croissant",
+    "visuel": "fat glossy croissant, red layers"
+   },
+   {
+    "nom": "brioche",
+    "visuel": "brioche with a round head in a fluted shape, red crust, blue paper cup"
+   },
+   {
+    "nom": "biscuit",
+    "visuel": "two scalloped sandwich biscuits, red, blue jam filling"
+   },
+   {
+    "nom": "galette",
+    "visuel": "round flat galette with criss-cross pattern, red"
+   },
+   {
+    "nom": "pate-crue",
+    "visuel": "soft ball of raw dough with a thumb hollow, pale red"
+   },
+   {
+    "nom": "farine-sac",
+    "visuel": "small flour sack tied at the neck, red cloth, blue cord, white powder spilling"
+   },
+   {
+    "nom": "farine-tas",
+    "visuel": "neat heap of fine powder, red"
+   },
+   {
+    "nom": "levain-pot",
+    "visuel": "glass jar of bubbling sourdough overflowing, red dough, blue cloth lid"
+   },
+   {
+    "nom": "miettes",
+    "visuel": "small pile of big crumbs, red"
+   },
+   {
+    "nom": "gateau-part",
+    "visuel": "slice of layer cake, red sponge, blue cream layers"
+   },
+   {
+    "nom": "tarte",
+    "visuel": "small round fruit tart, red fruit, blue glaze lattice"
+   },
+   {
+    "nom": "meringue",
+    "visuel": "swirled meringue peak, red"
+   },
+   {
+    "nom": "bonbon",
+    "visuel": "twisted wrapped sweet, red wrapper, blue stripes"
+   },
+   {
+    "nom": "chocolat",
+    "visuel": "broken bar of plain squares, red"
+   },
+   {
+    "nom": "caramel",
+    "visuel": "glossy soft caramel cube dripping, red"
+   },
+   {
+    "nom": "sucre-cube",
+    "visuel": "three stacked sugar cubes, red, sparkling"
+   },
+   {
+    "nom": "miel-pot",
+    "visuel": "honey pot with a wooden dipper, red honey, blue pot"
+   },
+   {
+    "nom": "confiture-pot",
+    "visuel": "jam jar with a cloth lid, red jam, blue cloth"
+   },
+   {
+    "nom": "fromage-meule",
+    "visuel": "whole cheese wheel with one wedge cut out, red rind, pale inside"
+   },
+   {
+    "nom": "fromage-part",
+    "visuel": "wedge of cheese with holes, red"
+   },
+   {
+    "nom": "beurre-motte",
+    "visuel": "butter pat on a small board, red butter with a curl"
+   },
+   {
+    "nom": "lait-bouteille",
+    "visuel": "glass milk bottle, red milk, blue cap"
+   },
+   {
+    "nom": "creme-bol",
+    "visuel": "bowl of whipped cream with a peak, red cream, blue bowl"
+   },
+   {
+    "nom": "oeuf",
+    "visuel": "big egg with speckles, red shell, blue specks"
+   },
+   {
+    "nom": "viande-tranche",
+    "visuel": "thick raw steak, red meat, pale fat edge"
+   },
+   {
+    "nom": "jambon",
+    "visuel": "whole ham on the bone, red skin, blue string net"
+   },
+   {
+    "nom": "saucisson",
+    "visuel": "dry cured sausage with two cut slices, red skin, blue string"
+   },
+   {
+    "nom": "saucisse",
+    "visuel": "linked pair of sausages, red"
+   },
+   {
+    "nom": "os",
+    "visuel": "big cartoon bone, red"
+   },
+   {
+    "nom": "gras",
+    "visuel": "soft chunk of fat, pale red"
+   },
+   {
+    "nom": "cuir",
+    "visuel": "rolled piece of leather tied with a cord, red leather, blue cord"
+   },
+   {
+    "nom": "corne",
+    "visuel": "curved ribbed horn, red"
+   },
+   {
+    "nom": "sabot-corne",
+    "visuel": "animal hoof, red"
+   },
+   {
+    "nom": "griffe",
+    "visuel": "three curved claws in a row, red"
+   },
+   {
+    "nom": "croc",
+    "visuel": "big pointed fang, red, blue root"
+   },
+   {
+    "nom": "queue",
+    "visuel": "curly tail with a tuft, red, blue tuft"
+   },
+   {
+    "nom": "plume",
+    "visuel": "large elegant feather, red, blue tip"
+   },
+   {
+    "nom": "laine",
+    "visuel": "fluffy ball of wool with a loose strand, red"
+   },
+   {
+    "nom": "fourrure",
+    "visuel": "folded thick fur pelt, red"
+   },
+   {
+    "nom": "ecaille",
+    "visuel": "three overlapping fish scales, red, blue shine"
+   },
+   {
+    "nom": "coquillage",
+    "visuel": "scallop shell, red ribs, blue edge"
+   },
+   {
+    "nom": "perle",
+    "visuel": "round pearl in an open oyster shell, red pearl, blue shell"
+   },
+   {
+    "nom": "arete",
+    "visuel": "fish skeleton with head and tail, red"
+   },
+   {
+    "nom": "nageoire",
+    "visuel": "spiny fan-shaped fin, red membrane, blue spines"
+   },
+   {
+    "nom": "tentacule",
+    "visuel": "curled tentacle with suckers, red, blue suckers"
+   },
+   {
+    "nom": "carapace",
+    "visuel": "domed shell plate, red, blue pattern"
+   }
+  ],
+  "prompt": "Icon sheet for the inventory of a cosy fantasy cooking game: 48 separate item icons.\n\nLayout: a strict grid of 8 columns by 6 rows, one icon per cell, centred, all the same visual size, with clear empty margins; no icon touches another or the edges.\n\nView: each item is one single chunky object in a friendly three-quarter view, readable at very small size.\n\nStyle: hand-painted game icons with rich tactile materials, soft warm light from the upper left, small bright highlights, thin dark brown ink outline, simple bold shapes, crisp clean edges.\n\nCOLOUR RULE, very important: the main material of every object is painted ONLY in shades of pure saturated red (#D01818: deep red shadows, bright red lights); its secondary part, when there is one, ONLY in shades of pure saturated blue (#1846D8). Metal, wood, straw, rope, bread crumb, bone and glass keep natural muted colours. No other bright colour anywhere: no green, no yellow, no orange, no purple.\n\nRow 1:\n1. round rustic loaf, red crust with a scored cross showing pale crumb.\n2. two crossed baguettes, red crust, pale scores.\n3. fat glossy croissant, red layers.\n4. brioche with a round head in a fluted shape, red crust, blue paper cup.\n5. two scalloped sandwich biscuits, red, blue jam filling.\n6. round flat galette with criss-cross pattern, red.\n7. soft ball of raw dough with a thumb hollow, pale red.\n8. small flour sack tied at the neck, red cloth, blue cord, white powder spilling.\nRow 2:\n9. neat heap of fine powder, red.\n10. glass jar of bubbling sourdough overflowing, red dough, blue cloth lid.\n11. small pile of big crumbs, red.\n12. slice of layer cake, red sponge, blue cream layers.\n13. small round fruit tart, red fruit, blue glaze lattice.\n14. swirled meringue peak, red.\n15. twisted wrapped sweet, red wrapper, blue stripes.\n16. broken bar of plain squares, red.\nRow 3:\n17. glossy soft caramel cube dripping, red.\n18. three stacked sugar cubes, red, sparkling.\n19. honey pot with a wooden dipper, red honey, blue pot.\n20. jam jar with a cloth lid, red jam, blue cloth.\n21. whole cheese wheel with one wedge cut out, red rind, pale inside.\n22. wedge of cheese with holes, red.\n23. butter pat on a small board, red butter with a curl.\n24. glass milk bottle, red milk, blue cap.\nRow 4:\n25. bowl of whipped cream with a peak, red cream, blue bowl.\n26. big egg with speckles, red shell, blue specks.\n27. thick raw steak, red meat, pale fat edge.\n28. whole ham on the bone, red skin, blue string net.\n29. dry cured sausage with two cut slices, red skin, blue string.\n30. linked pair of sausages, red.\n31. big cartoon bone, red.\n32. soft chunk of fat, pale red.\nRow 5:\n33. rolled piece of leather tied with a cord, red leather, blue cord.\n34. curved ribbed horn, red.\n35. animal hoof, red.\n36. three curved claws in a row, red.\n37. big pointed fang, red, blue root.\n38. curly tail with a tuft, red, blue tuft.\n39. large elegant feather, red, blue tip.\n40. fluffy ball of wool with a loose strand, red.\nRow 6:\n41. folded thick fur pelt, red.\n42. three overlapping fish scales, red, blue shine.\n43. scallop shell, red ribs, blue edge.\n44. round pearl in an open oyster shell, red pearl, blue shell.\n45. fish skeleton with head and tail, red.\n46. spiny fan-shaped fin, red membrane, blue spines.\n47. curled tentacle with suckers, red, blue suckers.\n48. domed shell plate, red, blue pattern."
+ },
+ {
+  "id": "ico-02",
+  "genre": "icones",
+  "grille": "8x6",
+  "haut": 176,
+  "cases": [
+   {
+    "nom": "pince",
+    "visuel": "big crab claw, red"
+   },
+   {
+    "nom": "aile",
+    "visuel": "single small wing with veins, red, blue veins"
+   },
+   {
+    "nom": "toile",
+    "visuel": "neat spider web with a silk bobbin, red thread, blue bobbin"
+   },
+   {
+    "nom": "venin",
+    "visuel": "small vial with a dripping drop, red liquid, blue stopper"
+   },
+   {
+    "nom": "mue",
+    "visuel": "papery shed insect skin, pale red"
+   },
+   {
+    "nom": "feuille",
+    "visuel": "broad veined leaf, red, blue veins"
+   },
+   {
+    "nom": "herbes",
+    "visuel": "tied bunch of kitchen herbs, red leaves, blue string"
+   },
+   {
+    "nom": "fleur",
+    "visuel": "single open flower with round petals, red petals, blue heart"
+   },
+   {
+    "nom": "graines",
+    "visuel": "small heap of plump seeds, red"
+   },
+   {
+    "nom": "gousse",
+    "visuel": "open pea pod with round peas, red pod, blue peas"
+   },
+   {
+    "nom": "baies",
+    "visuel": "cluster of round berries on a sprig, red berries, blue leaf"
+   },
+   {
+    "nom": "pomme",
+    "visuel": "shiny apple with a stem and leaf, red, blue leaf"
+   },
+   {
+    "nom": "agrume",
+    "visuel": "citrus fruit cut in half, red rind and segments"
+   },
+   {
+    "nom": "noix",
+    "visuel": "walnut half open in its shell, red shell"
+   },
+   {
+    "nom": "champignon",
+    "visuel": "chunky mushroom, red cap, blue spots"
+   },
+   {
+    "nom": "racine",
+    "visuel": "knobbly ginger-like root, red"
+   },
+   {
+    "nom": "oignon",
+    "visuel": "onion bulb with sprout, red skin, blue sprout"
+   },
+   {
+    "nom": "ail",
+    "visuel": "garlic bulb with one loose clove, red skin"
+   },
+   {
+    "nom": "piment",
+    "visuel": "curved chilli pepper, red, blue stalk"
+   },
+   {
+    "nom": "pomme-de-terre",
+    "visuel": "lumpy potato with sprouting eyes, red skin, blue sprouts"
+   },
+   {
+    "nom": "chou",
+    "visuel": "round leafy cabbage, red leaves"
+   },
+   {
+    "nom": "carotte",
+    "visuel": "fat carrot with leafy top, red root, blue leaves"
+   },
+   {
+    "nom": "epis",
+    "visuel": "three tied ears of wheat, red, blue ribbon"
+   },
+   {
+    "nom": "houblon",
+    "visuel": "hop cones on a stem, red cones, blue leaf"
+   },
+   {
+    "nom": "algue",
+    "visuel": "wavy ribbon seaweed, red"
+   },
+   {
+    "nom": "epices",
+    "visuel": "small open spice sack with a wooden scoop, red powder, blue sack"
+   },
+   {
+    "nom": "buche",
+    "visuel": "two short cut logs, red bark, pale wood rings"
+   },
+   {
+    "nom": "branche",
+    "visuel": "forked branch with a small leaf, red bark, blue leaf"
+   },
+   {
+    "nom": "ecorce",
+    "visuel": "curled piece of tree bark, red"
+   },
+   {
+    "nom": "liege",
+    "visuel": "block of cork with one stopper, red"
+   },
+   {
+    "nom": "resine",
+    "visuel": "translucent drop of resin on a chip of wood, red resin"
+   },
+   {
+    "nom": "sel-cristal",
+    "visuel": "cluster of cubic salt crystals, red"
+   },
+   {
+    "nom": "sel-tas",
+    "visuel": "heap of coarse salt with a tiny wooden rake, red"
+   },
+   {
+    "nom": "craie",
+    "visuel": "rough block of chalk with a broken corner, red"
+   },
+   {
+    "nom": "pierre",
+    "visuel": "chunky rough stone, red, blue mineral vein"
+   },
+   {
+    "nom": "lingot",
+    "visuel": "stack of two metal ingots, red"
+   },
+   {
+    "nom": "charbon",
+    "visuel": "two lumps of coal with sharp facets, red"
+   },
+   {
+    "nom": "braise",
+    "visuel": "glowing ember lump with small sparks, red",
+    "signe": "*"
+   },
+   {
+    "nom": "gemme",
+    "visuel": "large cut gemstone, red facets"
+   },
+   {
+    "nom": "glace",
+    "visuel": "melting block of clear ice, red"
+   },
+   {
+    "nom": "sable",
+    "visuel": "small heap of sand with ripples, red"
+   },
+   {
+    "nom": "argile",
+    "visuel": "lump of wet clay with finger marks, red"
+   },
+   {
+    "nom": "etiquette",
+    "visuel": "blank price tag with a string, red tag, blue string"
+   },
+   {
+    "nom": "ticket",
+    "visuel": "long curling blank paper receipt, red"
+   },
+   {
+    "nom": "carton",
+    "visuel": "small open cardboard box, red, blue tape"
+   },
+   {
+    "nom": "ressort",
+    "visuel": "metal coil spring, red"
+   },
+   {
+    "nom": "boulon",
+    "visuel": "chunky bolt and nut, red bolt, blue nut"
+   },
+   {
+    "nom": "neon",
+    "visuel": "glowing bent neon tube on two clips, red light",
+    "signe": "*"
+   }
+  ],
+  "prompt": "Icon sheet for the inventory of a cosy fantasy cooking game: 48 separate item icons.\n\nLayout: a strict grid of 8 columns by 6 rows, one icon per cell, centred, all the same visual size, with clear empty margins; no icon touches another or the edges.\n\nView: each item is one single chunky object in a friendly three-quarter view, readable at very small size.\n\nStyle: hand-painted game icons with rich tactile materials, soft warm light from the upper left, small bright highlights, thin dark brown ink outline, simple bold shapes, crisp clean edges.\n\nCOLOUR RULE, very important: the main material of every object is painted ONLY in shades of pure saturated red (#D01818: deep red shadows, bright red lights); its secondary part, when there is one, ONLY in shades of pure saturated blue (#1846D8). Metal, wood, straw, rope, bread crumb, bone and glass keep natural muted colours. No other bright colour anywhere: no green, no yellow, no orange, no purple.\n\nRow 1:\n1. big crab claw, red.\n2. single small wing with veins, red, blue veins.\n3. neat spider web with a silk bobbin, red thread, blue bobbin.\n4. small vial with a dripping drop, red liquid, blue stopper.\n5. papery shed insect skin, pale red.\n6. broad veined leaf, red, blue veins.\n7. tied bunch of kitchen herbs, red leaves, blue string.\n8. single open flower with round petals, red petals, blue heart.\nRow 2:\n9. small heap of plump seeds, red.\n10. open pea pod with round peas, red pod, blue peas.\n11. cluster of round berries on a sprig, red berries, blue leaf.\n12. shiny apple with a stem and leaf, red, blue leaf.\n13. citrus fruit cut in half, red rind and segments.\n14. walnut half open in its shell, red shell.\n15. chunky mushroom, red cap, blue spots.\n16. knobbly ginger-like root, red.\nRow 3:\n17. onion bulb with sprout, red skin, blue sprout.\n18. garlic bulb with one loose clove, red skin.\n19. curved chilli pepper, red, blue stalk.\n20. lumpy potato with sprouting eyes, red skin, blue sprouts.\n21. round leafy cabbage, red leaves.\n22. fat carrot with leafy top, red root, blue leaves.\n23. three tied ears of wheat, red, blue ribbon.\n24. hop cones on a stem, red cones, blue leaf.\nRow 4:\n25. wavy ribbon seaweed, red.\n26. small open spice sack with a wooden scoop, red powder, blue sack.\n27. two short cut logs, red bark, pale wood rings.\n28. forked branch with a small leaf, red bark, blue leaf.\n29. curled piece of tree bark, red.\n30. block of cork with one stopper, red.\n31. translucent drop of resin on a chip of wood, red resin.\n32. cluster of cubic salt crystals, red.\nRow 5:\n33. heap of coarse salt with a tiny wooden rake, red.\n34. rough block of chalk with a broken corner, red.\n35. chunky rough stone, red, blue mineral vein.\n36. stack of two metal ingots, red.\n37. two lumps of coal with sharp facets, red.\n38. glowing ember lump with small sparks, red.\n39. large cut gemstone, red facets.\n40. melting block of clear ice, red.\nRow 6:\n41. small heap of sand with ripples, red.\n42. lump of wet clay with finger marks, red.\n43. blank price tag with a string, red tag, blue string.\n44. long curling blank paper receipt, red.\n45. small open cardboard box, red, blue tape.\n46. metal coil spring, red.\n47. chunky bolt and nut, red bolt, blue nut.\n48. glowing bent neon tube on two clips, red light."
+ },
+ {
+  "id": "ico-03",
+  "genre": "icones",
+  "grille": "8x6",
+  "haut": 176,
+  "cases": [
+   {
+    "nom": "cable",
+    "visuel": "coiled electric cable with a plug, red cable, blue plug"
+   },
+   {
+    "nom": "tole",
+    "visuel": "corrugated metal sheet with a bent corner, red"
+   },
+   {
+    "nom": "film",
+    "visuel": "roll of transparent cling film, red film, blue tube"
+   },
+   {
+    "nom": "bouchon",
+    "visuel": "bottle cork with a wire cage, red"
+   },
+   {
+    "nom": "capsule",
+    "visuel": "crimped bottle cap, red, blue inside"
+   },
+   {
+    "nom": "jeton",
+    "visuel": "thick plain round token with a rim, red, blue rim"
+   },
+   {
+    "nom": "roue",
+    "visuel": "small shopping cart castor wheel, red wheel, blue fork"
+   },
+   {
+    "nom": "puce",
+    "visuel": "tiny electronic chip with legs, red"
+   },
+   {
+    "nom": "ampoule",
+    "visuel": "round light bulb, red glow, blue socket",
+    "signe": "*"
+   },
+   {
+    "nom": "fiole",
+    "visuel": "round potion flask with a cork, red liquid, blue ribbon"
+   },
+   {
+    "nom": "soupe-bol",
+    "visuel": "steaming bowl of soup with a spoon, red soup, blue bowl"
+   },
+   {
+    "nom": "bouteille",
+    "visuel": "wax-sealed corked bottle, red glass, blue wax"
+   },
+   {
+    "nom": "tasse",
+    "visuel": "cup of hot drink on a saucer, red cup, blue saucer"
+   },
+   {
+    "nom": "gourde",
+    "visuel": "leather water gourd with a strap, red, blue strap"
+   },
+   {
+    "nom": "pain-de-route",
+    "visuel": "small travel loaf wrapped in cloth, red crust, blue cloth"
+   },
+   {
+    "nom": "sandwich",
+    "visuel": "thick baguette sandwich, red bread, blue filling"
+   },
+   {
+    "nom": "conserve",
+    "visuel": "closed tin can with a ring pull and a blank label, red label, blue lid"
+   },
+   {
+    "nom": "cle",
+    "visuel": "ornate old key, red metal, blue bow gem"
+   },
+   {
+    "nom": "cle-croute",
+    "visuel": "key made of bread crust, red crust"
+   },
+   {
+    "nom": "lettre",
+    "visuel": "sealed envelope with a wax seal, red paper, blue seal"
+   },
+   {
+    "nom": "parchemin",
+    "visuel": "rolled parchment scroll with a ribbon, red paper, blue ribbon"
+   },
+   {
+    "nom": "livre",
+    "visuel": "thick closed book with metal corners, red cover, blue bookmark"
+   },
+   {
+    "nom": "plan",
+    "visuel": "folded map with blank drawing lines, red paper, blue lines"
+   },
+   {
+    "nom": "clochette",
+    "visuel": "small hand bell, red metal, blue handle"
+   },
+   {
+    "nom": "panier",
+    "visuel": "wicker basket with a cloth, red wicker, blue cloth"
+   },
+   {
+    "nom": "coffret",
+    "visuel": "small wooden casket with a lock, red wood, blue lock"
+   },
+   {
+    "nom": "ficelle",
+    "visuel": "ball of kitchen twine, red"
+   },
+   {
+    "nom": "tissu",
+    "visuel": "neatly folded cloth, red, blue stitching"
+   },
+   {
+    "nom": "poudre-etoile",
+    "visuel": "open pouch with sparkling dust rising, red dust, blue pouch",
+    "signe": "*"
+   },
+   {
+    "nom": "cendre",
+    "visuel": "small heap of ash with a wisp of smoke, red"
+   },
+   {
+    "nom": "encre",
+    "visuel": "ink bottle with a quill, red ink, blue quill"
+   },
+   {
+    "nom": "tablier",
+    "visuel": "kitchen apron with a front pocket, red cloth, blue pocket and ties"
+   },
+   {
+    "nom": "blouse",
+    "visuel": "buttoned chef's jacket, red cloth, blue buttons and collar"
+   },
+   {
+    "nom": "tunique",
+    "visuel": "long belted tunic, red cloth, blue belt"
+   },
+   {
+    "nom": "gilet",
+    "visuel": "sleeveless waistcoat, red cloth, blue lining and buttons"
+   },
+   {
+    "nom": "veste",
+    "visuel": "thick work jacket, red leather, blue collar"
+   },
+   {
+    "nom": "cape",
+    "visuel": "short hooded cape with a clasp, red cloth, blue lining"
+   },
+   {
+    "nom": "salopette",
+    "visuel": "dungarees with two buttons, red cloth, blue buttons"
+   },
+   {
+    "nom": "plastron",
+    "visuel": "rounded chest armour like a pot lid with rivets, red metal, blue straps"
+   },
+   {
+    "nom": "cordon",
+    "visuel": "knotted rope belt with tassels, red rope, blue tassels"
+   },
+   {
+    "nom": "ceinture",
+    "visuel": "wide belt with a big buckle, red leather, blue buckle"
+   },
+   {
+    "nom": "sacoche",
+    "visuel": "belt pouch with a flap, red leather, blue clasp"
+   },
+   {
+    "nom": "chaine",
+    "visuel": "thick chain belt with a medallion, red links, blue medallion"
+   },
+   {
+    "nom": "sabots",
+    "visuel": "pair of carved wooden clogs, red wood, blue lining"
+   },
+   {
+    "nom": "bottes",
+    "visuel": "pair of sturdy boots, red leather, blue laces"
+   },
+   {
+    "nom": "chaussons",
+    "visuel": "pair of puffy slippers, red cloth, blue pompoms"
+   },
+   {
+    "nom": "souliers",
+    "visuel": "pair of smart buckled shoes, red leather, blue buckles"
+   },
+   {
+    "nom": "espadrilles",
+    "visuel": "pair of rope-soled canvas shoes, red canvas, blue ribbons"
+   }
+  ],
+  "prompt": "Icon sheet for the inventory of a cosy fantasy cooking game: 48 separate item icons.\n\nLayout: a strict grid of 8 columns by 6 rows, one icon per cell, centred, all the same visual size, with clear empty margins; no icon touches another or the edges.\n\nView: each item is one single chunky object in a friendly three-quarter view, readable at very small size.\n\nStyle: hand-painted game icons with rich tactile materials, soft warm light from the upper left, small bright highlights, thin dark brown ink outline, simple bold shapes, crisp clean edges.\n\nCOLOUR RULE, very important: the main material of every object is painted ONLY in shades of pure saturated red (#D01818: deep red shadows, bright red lights); its secondary part, when there is one, ONLY in shades of pure saturated blue (#1846D8). Metal, wood, straw, rope, bread crumb, bone and glass keep natural muted colours. No other bright colour anywhere: no green, no yellow, no orange, no purple.\n\nRow 1:\n1. coiled electric cable with a plug, red cable, blue plug.\n2. corrugated metal sheet with a bent corner, red.\n3. roll of transparent cling film, red film, blue tube.\n4. bottle cork with a wire cage, red.\n5. crimped bottle cap, red, blue inside.\n6. thick plain round token with a rim, red, blue rim.\n7. small shopping cart castor wheel, red wheel, blue fork.\n8. tiny electronic chip with legs, red.\nRow 2:\n9. round light bulb, red glow, blue socket.\n10. round potion flask with a cork, red liquid, blue ribbon.\n11. steaming bowl of soup with a spoon, red soup, blue bowl.\n12. wax-sealed corked bottle, red glass, blue wax.\n13. cup of hot drink on a saucer, red cup, blue saucer.\n14. leather water gourd with a strap, red, blue strap.\n15. small travel loaf wrapped in cloth, red crust, blue cloth.\n16. thick baguette sandwich, red bread, blue filling.\nRow 3:\n17. closed tin can with a ring pull and a blank label, red label, blue lid.\n18. ornate old key, red metal, blue bow gem.\n19. key made of bread crust, red crust.\n20. sealed envelope with a wax seal, red paper, blue seal.\n21. rolled parchment scroll with a ribbon, red paper, blue ribbon.\n22. thick closed book with metal corners, red cover, blue bookmark.\n23. folded map with blank drawing lines, red paper, blue lines.\n24. small hand bell, red metal, blue handle.\nRow 4:\n25. wicker basket with a cloth, red wicker, blue cloth.\n26. small wooden casket with a lock, red wood, blue lock.\n27. ball of kitchen twine, red.\n28. neatly folded cloth, red, blue stitching.\n29. open pouch with sparkling dust rising, red dust, blue pouch.\n30. small heap of ash with a wisp of smoke, red.\n31. ink bottle with a quill, red ink, blue quill.\n32. kitchen apron with a front pocket, red cloth, blue pocket and ties.\nRow 5:\n33. buttoned chef's jacket, red cloth, blue buttons and collar.\n34. long belted tunic, red cloth, blue belt.\n35. sleeveless waistcoat, red cloth, blue lining and buttons.\n36. thick work jacket, red leather, blue collar.\n37. short hooded cape with a clasp, red cloth, blue lining.\n38. dungarees with two buttons, red cloth, blue buttons.\n39. rounded chest armour like a pot lid with rivets, red metal, blue straps.\n40. knotted rope belt with tassels, red rope, blue tassels.\nRow 6:\n41. wide belt with a big buckle, red leather, blue buckle.\n42. belt pouch with a flap, red leather, blue clasp.\n43. thick chain belt with a medallion, red links, blue medallion.\n44. pair of carved wooden clogs, red wood, blue lining.\n45. pair of sturdy boots, red leather, blue laces.\n46. pair of puffy slippers, red cloth, blue pompoms.\n47. pair of smart buckled shoes, red leather, blue buckles.\n48. pair of rope-soled canvas shoes, red canvas, blue ribbons."
+ },
+ {
+  "id": "ico-04",
+  "genre": "icones",
+  "grille": "8x6",
+  "haut": 176,
+  "cases": [
+   {
+    "nom": "medaille",
+    "visuel": "round medal hanging from a ribbon, red metal, blue ribbon"
+   },
+   {
+    "nom": "collier",
+    "visuel": "necklace of big beads, red beads, blue pendant"
+   },
+   {
+    "nom": "broche",
+    "visuel": "ornate round brooch with a pin, red enamel, blue stone"
+   },
+   {
+    "nom": "bague",
+    "visuel": "ring with a large round gemstone, steel band, red stone, blue prongs"
+   },
+   {
+    "nom": "anneau",
+    "visuel": "thick carved band ring, red metal, blue inlay"
+   },
+   {
+    "nom": "feve",
+    "visuel": "tiny glazed porcelain charm shaped like a crowned bean, red glaze, blue crown"
+   },
+   {
+    "nom": "coeur",
+    "visuel": "plump glossy heart, red"
+   },
+   {
+    "nom": "ui-ble",
+    "visuel": "single golden ear of wheat bent like a coin, warm gold"
+   },
+   {
+    "nom": "ui-xp",
+    "visuel": "puffy golden five-point star made of shiny brioche"
+   },
+   {
+    "nom": "ui-cm",
+    "visuel": "two flour-dusted hands clapping, warm skin tones, small puff of flour"
+   },
+   {
+    "nom": "ui-pas",
+    "visuel": "single wooden clog footprint with speed lines, warm brown"
+   },
+   {
+    "nom": "ui-rayon",
+    "visuel": "round wooden target board with a toothpick in the centre"
+   },
+   {
+    "nom": "ui-bouclier",
+    "visuel": "round shield made of golden bread crust with a steel rim"
+   },
+   {
+    "nom": "ui-epee",
+    "visuel": "crossed kitchen knife and rolling pin"
+   },
+   {
+    "nom": "ui-sablier",
+    "visuel": "small hourglass filled with golden flour, wooden frame"
+   },
+   {
+    "nom": "el-feu",
+    "visuel": "stylised flame, orange and yellow, flambé style",
+    "signe": "*"
+   },
+   {
+    "nom": "el-eau",
+    "visuel": "big glossy water drop, deep blue and turquoise"
+   },
+   {
+    "nom": "el-terre",
+    "visuel": "mound of rich brown soil with a green sprout"
+   },
+   {
+    "nom": "el-air",
+    "visuel": "swirl of white and pale teal wind with a tiny feather"
+   },
+   {
+    "nom": "el-eclair",
+    "visuel": "chunky golden lightning bolt with bright sparks",
+    "signe": "*"
+   },
+   {
+    "nom": "el-neutre",
+    "visuel": "smooth ivory pebble with a soft swirl"
+   },
+   {
+    "nom": "menu-sac",
+    "visuel": "brown leather backpack with a rolled blanket"
+   },
+   {
+    "nom": "menu-artisan",
+    "visuel": "folded chef's jacket and toque, white and blue"
+   },
+   {
+    "nom": "menu-sorts",
+    "visuel": "thick old recipe book with a glowing page, brown leather"
+   },
+   {
+    "nom": "menu-metiers",
+    "visuel": "crossed sickle and hammer over a wheat ear"
+   },
+   {
+    "nom": "menu-quetes",
+    "visuel": "rolled parchment with a red wax seal"
+   },
+   {
+    "nom": "menu-carte",
+    "visuel": "unfolded treasure map with a compass"
+   },
+   {
+    "nom": "menu-bestiaire",
+    "visuel": "open notebook with a drawn paw print"
+   },
+   {
+    "nom": "menu-succes",
+    "visuel": "golden trophy cup shaped like a cooking pot"
+   },
+   {
+    "nom": "menu-reglages",
+    "visuel": "brass gear wheel with a small wooden spoon"
+   },
+   {
+    "nom": "menu-aide",
+    "visuel": "round blue bubble holding a glowing lamp"
+   },
+   {
+    "nom": "menu-comptoir",
+    "visuel": "market stall counter with a striped awning"
+   },
+   {
+    "nom": "menu-brigade",
+    "visuel": "three small chef's hats side by side"
+   },
+   {
+    "nom": "menu-son",
+    "visuel": "brass horn bell with two sound waves"
+   },
+   {
+    "nom": "menu-pause",
+    "visuel": "folded white napkin with a silver fork"
+   },
+   {
+    "nom": "menu-valider",
+    "visuel": "thick green check mark made of chives"
+   },
+   {
+    "nom": "menu-fermer",
+    "visuel": "thick red cross made of two crossed peppers"
+   },
+   {
+    "nom": "menu-retour",
+    "visuel": "curved arrow made of golden puff pastry, pointing left"
+   },
+   {
+    "nom": "menu-verrou",
+    "visuel": "closed brass padlock"
+   },
+   {
+    "nom": "menu-coffre",
+    "visuel": "wooden treasure chest full of golden coins"
+   },
+   {
+    "nom": "menu-calendrier",
+    "visuel": "blank wall calendar page with a red bow"
+   },
+   {
+    "nom": "menu-oeil",
+    "visuel": "friendly open eye with a brown iris"
+   },
+   {
+    "nom": "menu-lumiere",
+    "visuel": "small lit lantern with warm light",
+    "signe": "*"
+   },
+   {
+    "nom": "menu-boutique",
+    "visuel": "striped shopping basket full of fresh bread"
+   },
+   {
+    "nom": "menu-messages",
+    "visuel": "speech bubble shaped like a toasted bread slice"
+   },
+   {
+    "nom": "menu-monde",
+    "visuel": "small globe with green lands and blue seas on a wooden stand"
+   },
+   {
+    "nom": "menu-plus",
+    "visuel": "round button made of a golden biscuit with a raised plus sign"
+   },
+   {
+    "nom": "menu-moins",
+    "visuel": "round button made of a golden biscuit with a raised minus sign"
+   }
+  ],
+  "prompt": "Icon sheet for the inventory of a cosy fantasy cooking game: 48 separate item icons.\n\nLayout: a strict grid of 8 columns by 6 rows, one icon per cell, centred, all the same visual size, with clear empty margins; no icon touches another or the edges.\n\nView: each item is one single chunky object in a friendly three-quarter view, readable at very small size.\n\nStyle: hand-painted game icons with rich tactile materials, soft warm light from the upper left, small bright highlights, thin dark brown ink outline, simple bold shapes, crisp clean edges.\n\nCOLOUR RULE, very important: the main material of icons 1 to 7 is painted ONLY in shades of pure saturated red (#D01818: deep red shadows, bright red lights); its secondary part, when there is one, ONLY in shades of pure saturated blue (#1846D8). Metal, wood, straw, rope, bread crumb, bone and glass keep natural muted colours.  Icons 8 to 48 do NOT follow this rule: they use their own natural, warm, appetising colours.\n\nRow 1:\n1. round medal hanging from a ribbon, red metal, blue ribbon.\n2. necklace of big beads, red beads, blue pendant.\n3. ornate round brooch with a pin, red enamel, blue stone.\n4. ring with a large round gemstone, steel band, red stone, blue prongs.\n5. thick carved band ring, red metal, blue inlay.\n6. tiny glazed porcelain charm shaped like a crowned bean, red glaze, blue crown.\n7. plump glossy heart, red.\n8. single golden ear of wheat bent like a coin, warm gold.\nRow 2:\n9. puffy golden five-point star made of shiny brioche.\n10. two flour-dusted hands clapping, warm skin tones, small puff of flour.\n11. single wooden clog footprint with speed lines, warm brown.\n12. round wooden target board with a toothpick in the centre.\n13. round shield made of golden bread crust with a steel rim.\n14. crossed kitchen knife and rolling pin.\n15. small hourglass filled with golden flour, wooden frame.\n16. stylised flame, orange and yellow, flambé style.\nRow 3:\n17. big glossy water drop, deep blue and turquoise.\n18. mound of rich brown soil with a green sprout.\n19. swirl of white and pale teal wind with a tiny feather.\n20. chunky golden lightning bolt with bright sparks.\n21. smooth ivory pebble with a soft swirl.\n22. brown leather backpack with a rolled blanket.\n23. folded chef's jacket and toque, white and blue.\n24. thick old recipe book with a glowing page, brown leather.\nRow 4:\n25. crossed sickle and hammer over a wheat ear.\n26. rolled parchment with a red wax seal.\n27. unfolded treasure map with a compass.\n28. open notebook with a drawn paw print.\n29. golden trophy cup shaped like a cooking pot.\n30. brass gear wheel with a small wooden spoon.\n31. round blue bubble holding a glowing lamp.\n32. market stall counter with a striped awning.\nRow 5:\n33. three small chef's hats side by side.\n34. brass horn bell with two sound waves.\n35. folded white napkin with a silver fork.\n36. thick green check mark made of chives.\n37. thick red cross made of two crossed peppers.\n38. curved arrow made of golden puff pastry, pointing left.\n39. closed brass padlock.\n40. wooden treasure chest full of golden coins.\nRow 6:\n41. blank wall calendar page with a red bow.\n42. friendly open eye with a brown iris.\n43. small lit lantern with warm light.\n44. striped shopping basket full of fresh bread.\n45. speech bubble shaped like a toasted bread slice.\n46. small globe with green lands and blue seas on a wooden stand.\n47. round button made of a golden biscuit with a raised plus sign.\n48. round button made of a golden biscuit with a raised minus sign."
+ }
+]

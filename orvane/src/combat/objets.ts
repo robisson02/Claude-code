@@ -3,6 +3,7 @@ import { D } from '../donnees';
 import type { Case } from '../types/commun';
 import type { CaseBarre } from '../types/api';
 import type { EffetConso } from '../types/contenu';
+import { noterObjet } from './boss/crochets';
 import { arrondi, bas, copieCase, distance, estCase, meme, refus, reussite } from './base';
 import { maxVictuailles, orienter, trouver, verifActif } from './combattants';
 import { CONST, ETATS_GENANTS } from './constantes';
@@ -72,6 +73,7 @@ export function utiliserObjet(etat: Etat, id: string, ref: string, cs?: Case): R
   c.objets[ref]!--;
   if (cible !== c) orienter(c, copieCase(cible.case!));
   ev.push({ type: 'objet', id: c.id, ref, reste: c.objets[ref]!, cm: CONST.OBJETS.cm });
+  noterObjet(etat, ref);
   for (const e of o!.effets) {
     if (estSoin(e)) {
       soigner(etat, c, c, valeurSoin(c, e), { pain: ref === PAIN, sortId: 'sac.' + ref, fait: c.nom + ' a mangé ' + (ref === PAIN ? 'un Pain de route' : '« ' + o!.nom + ' »') }, ev);

@@ -1,0 +1,289 @@
+{
+  "zone": "gorges-du-lardon", "nom": "Les Gorges du Lardon", "niveaux": [76, 82],
+  "ambiance": "Un canyon couleur de lard fumé où le soleil ne descend qu'à midi : en bas le bouillon gronde, les fumoirs toussotent, et l'écho répond la bouche pleine.",
+  "palette": { "dominante": "#9A3F35", "appui": "#F3DFC6", "accent": "#6F8F3C", "ciel": ["#7E9FB0", "#F2C89A"], "ombre": "#3E1F22" },
+  "lumiere": { "jour": "#FFEEDE", "soir": "#FFB98A", "nuit": "#8C86B8" },
+  "meteo": "cendres",
+  "panorama": "Wide painted vertiginous canyon in warm smoky noon light: in the foreground a ledge of crisp striped bacon rock with gherkin-shaped cacti and juniper bushes, in the middle towering cliffs layered in burgundy and ivory, a slender suspension bridge of sausages and smokehouse doors glowing in the rock, a steaming golden broth torrent far below, endless striped mesas fading into blue-grey smoke.",
+
+  "sols": [
+    {
+      "id": "gorges-du-lardon-lard", "nom": "lard fumé", "usage": "base",
+      "visuel": "Seamless top-down ground of smoked bacon rock, broad soft wavy bands of dusty burgundy and warm ivory, gentle low contrast, matte cured surface, fine salt grain and cracked pepper specks, perfectly even, flat light."
+    },
+    {
+      "id": "gorges-du-lardon-sciure", "nom": "sciure de fumoir", "usage": "secondaire",
+      "visuel": "Seamless top-down ground of smokehouse sawdust, soft pale tan and toasted brown curls packed with fine dust, fluffy dry wood texture, warm straw tones with a few darker grains, perfectly even, flat light."
+    },
+    {
+      "id": "gorges-du-lardon-rondelles", "nom": "pavé de saucisson", "usage": "chemin",
+      "visuel": "Seamless top-down paving of thick dry-sausage slices packed tightly like round cobbles, dark red discs with ivory fat specks and white floury rinds, crushed pepper filling the joints, matte cured texture, evenly spread, flat light."
+    },
+    {
+      "id": "gorges-du-lardon-bouillon", "nom": "bouillon", "usage": "eau",
+      "visuel": "Seamless top-down surface of clear golden broth, deep amber, covered with small shimmering round eyes of fat, slow faint swirls, tiny flecks of parsley evenly mixed in, warm glossy shine, evenly spread."
+    }
+  ],
+
+  "monstres": [
+    {
+      "id": "rosette-roquette", "nom": "Rosette-Roquette", "jeu": "Rosette (le saucisson) + roquette (la fusée) : un saucisson qui décolle et explose.",
+      "nouveau": false, "rare": false, "role": "tireur", "comportement": "tire", "famille": "charcuterie", "taille": 0.95, "element": "F", "visuel": "déjà peint",
+      "sorts": [
+        "Trois, deux, un… : elle montre d'avance la case qu'elle vise ; au tour suivant, elle retombe dessus et tout explose en croix.",
+        "Décollage immédiat : dès qu'on la serre de trop près, elle s'envole et se repose cinq cases plus loin.",
+        "Bouquet final : quand on la bat, ses rondelles volent et piquent tous ses voisins, amis compris."
+      ],
+      "ressource": { "id": "meche-de-rosette", "nom": "Mèche de rosette", "icone": "ficelle", "couleurs": ["#E8D9BE", "#C8452E"] }
+    },
+    {
+      "id": "andouille-fripouille", "nom": "Andouille-Fripouille", "jeu": "Andouille + fripouille : une saucisse filoute qui vole et s'enfuit.", "nouveau": false,
+      "rare": false, "role": "embusque", "comportement": "fuit", "famille": "charcuterie", "taille": 0.9, "element": "C", "visuel": "déjà peint",
+      "sorts": [
+        "Main basse : elle chipe 1 CM à un artisan et file trois cases plus loin.",
+        "Filer à l'andouillaise : elle disparaît jusqu'à son prochain tour, en sifflotant.",
+        "La main dans le sac : battue, elle laisse tomber tout ce qu'elle a volé, plus un petit extra pour se faire pardonner."
+      ],
+      "ressource": { "id": "tripe-de-fripouille", "nom": "Tripe de fripouille", "icone": "saucisse", "couleurs": ["#8A5A48", "#E3C6A8"] }
+    },
+    {
+      "id": "jambon-dissant", "nom": "Jambon-dissant", "jeu": "Jambon + bondissant : il saute de falaise en falaise.", "nouveau": false, "rare": false, "role": "melee",
+      "comportement": "colle", "famille": "charcuterie", "taille": 1.1, "element": "T", "visuel": "déjà peint",
+      "sorts": [
+        "À saute-falaise : il bondit par-dessus un combattant et frappe à l'atterrissage.",
+        "Retomber sur sa patte : il n'en a qu'une, mais il ne la rate jamais, et tous ses voisins reculent d'une case.",
+        "Coup de talon : au troisième bond, il tape deux fois plus fort, puis souffle un tour."
+      ],
+      "ressource": { "id": "os-a-ressort", "nom": "Os à ressort", "icone": "os", "couleurs": ["#F2E6CF", "#C98A7A"] }
+    },
+    {
+      "id": "coyotelette", "nom": "Coyotelette", "jeu": "Coyote + côtelette : il hurle à la lune dès que la braise rougit.", "nouveau": true, "rare": false,
+      "role": "melee", "comportement": "colle", "famille": "canide", "taille": 1, "element": "F",
+      "visuel": "Lean sly coyote whose flank is a thick grilled cutlet, char-marked russet meat edged with crisp golden fat, long curved rib bone for a tail with a white frilled paper cuff on its tip, big ears, hungry grin.",
+      "sorts": [
+        "Hurler à la braise : il hurle, et tous ses amis tapent plus fort au tour suivant.",
+        "Jusqu'à l'os : plus sa cible est entamée, plus il mord fort.",
+        "Saisi à point : s'il n'a pas bougé de son tour, il grille sur place, et son prochain coup Brûle."
+      ],
+      "ressource": { "id": "papillote-de-coyote", "nom": "Papillote de coyote", "icone": "bonbon", "couleurs": ["#F7F1E3", "#B5482E"] }
+    },
+    {
+      "id": "boudin-constrictor", "nom": "Boudin-Constrictor", "jeu": "Boudin + boa constrictor : il serre, il serre, et c'est vous qui êtes cuit.", "nouveau": true,
+      "rare": false, "role": "controleur", "comportement": "colle", "famille": "charcuterie", "taille": 1.15, "element": "E",
+      "visuel": "Giant sausage snake coiled upright, tight glossy near-black burgundy casing flecked with cream, body pinched at intervals by kitchen twine, collar of caramelised apple slices, knotted twine tail tip, sulky heavy-lidded eyes, pouting mouth.",
+      "sorts": [
+        "Câlin de boudin : il s'enroule autour d'un artisan au contact ; Enraciné, il perd des Victuailles tant que personne ne pousse la bête.",
+        "Ficelé comme un rôti : il attrape une cible à trois cases en ligne, la ramène et lui retire 1 Pas.",
+        "Bouderie : vexé par un coup de maître, il se couvre d'un bouclier et ne regarde plus personne pendant un tour."
+      ],
+      "ressource": { "id": "mue-de-boudin", "nom": "Mue de boudin", "icone": "mue", "couleurs": ["#4A1F28", "#E9D2B0"] }
+    },
+    {
+      "id": "condor-bleu", "nom": "Condor-Bleu",
+      "jeu": "Condor + cordon-bleu : un rapace pané, fourré au jambon et au fromage, qui plane très au-dessus de sa catégorie.", "nouveau": true, "rare": true,
+      "role": "tireur", "comportement": "tire", "famille": "oiseau", "taille": 1.45, "element": "S",
+      "visuel": "Majestic condor standing upright, huge half-folded wings coated in crunchy golden breadcrumbs, bald blue-grey head, frilly ruff of ham slices around its neck, melted cheese stretching between the wing layers, hooked beak, haughty half-closed eyes.",
+      "sorts": [
+        "Courant ascendant : il soulève un artisan et le repose trois cases plus loin, jamais là où il faudrait.",
+        "Pluie de chapelure : il bat des ailes, et un cône de miettes grillées aveugle un tour.",
+        "Cœur fondant : touché à la Flambée, sa panure craque et son fromage nappe toutes les cases voisines."
+      ],
+      "ressource": { "id": "plume-panee", "nom": "Plume panée", "icone": "plume", "couleurs": ["#D9A24A", "#6F8CA0"] }
+    }
+  ],
+  "boss": {
+    "id": "net-taupe", "nom": "La Net-Taupe", "titre": "La Taupe-Modèle", "taille": 1.9, "visuel": "déjà peint",
+    "ressource": { "id": "griffe-sans-bavure", "nom": "Griffe sans bavure", "icone": "griffe", "couleurs": ["#C9D2D8", "#2E2B33"] }
+  },
+  "invites": [
+    {
+      "id": "taupiniere-marchande", "nom": "Taupinière marchande", "taille": 0.8,
+      "visuel": "Molehill of dark crumbly earth mixed with broken cream floor tiles, perfectly round hole on top with a tiny steel escalator handrail sticking out, one neatly cut root, crisp square edges all around, isometric three-quarter view, no ground."
+    }
+  ],
+  "compagnon": {
+    "genre": "mascotte", "id": "rouge-gorge-des-gorges", "nom": "Rouge-Gorge", "jeu": "Rouge-gorge + gorges : ici, la gorge est rouge parce qu'elle est en lard.",
+    "visuel": "Tiny round robin with soft toast-brown feathers, bright breast made of one crinkled smoked bacon rasher in burgundy and ivory stripes, twig legs, shiny peppercorn eyes, crumbs on its beak, chest puffed up proudly.",
+    "obtention": "Il se pose sur l'épaule de qui rend sa voix à l'écho, au bout de « Un chat dans la gorge »."
+  },
+
+  "decors": [
+    {
+      "id": "gorges-du-lardon-lard-doise", "nom": "Lard-doise", "usage": "obstacle", "bloquant": true, "hauteur": 1.6,
+      "visuel": "Jagged leaning slab of layered rock, thin sheets of blue-grey slate alternating with smoked bacon stripes in burgundy and ivory, pepper crystals on the edges, crisp curled top, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "gorges-du-lardon-lard-buste", "nom": "Lard-buste", "usage": "obstacle", "bloquant": true, "hauteur": 1.2,
+      "visuel": "Bushy shrub whose leaves are curly crisp bacon rashers, burgundy and golden with ivory ripples, twisted smoked branches, dark blue juniper berries tucked between the curls, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "gorges-du-lardon-cornichactus", "nom": "Cornichactus", "usage": "obstacle", "bloquant": true, "hauteur": 1.9,
+      "visuel": "Tall desert cactus made of bumpy green gherkins joined together, two raised arms, tiny pale spines, glossy vinegar sheen, small yellow dill flower on top, stiff cheerful posture, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "gorges-du-lardon-poivre-a-terre", "nom": "Poivre-à-terre", "usage": "ambiance", "bloquant": false, "hauteur": 0.3,
+      "visuel": "Small spill of giant wrinkled black peppercorns like fallen pebbles, one cracked open showing a cream centre, a dried bay leaf stuck between them, matte dusty texture, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "gorges-du-lardon-ficelle-du-vent", "nom": "Ficelle-du-vent", "usage": "ambiance", "bloquant": false, "hauteur": 0.6,
+      "visuel": "Round loose tumbleweed made of tangled butcher's twine, red and white threads, a bay leaf and a lost clothes-peg caught inside, airy frayed texture, slightly squashed on one side, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "gorges-du-lardon-maison-a-porc-he", "nom": "Maison à porc-he", "usage": "village", "bloquant": true, "hauteur": 2.5,
+      "visuel": "Cosy cave house carved in a block of burgundy and ivory striped rock, rounded wooden porch shaped like a friendly snout with two small round windows, green shutters, hams hanging from the beam, brick chimney, isometric view, no ground."
+    },
+    {
+      "id": "gorges-du-lardon-seche-saucisses", "nom": "Sèche-saucisses", "usage": "village", "bloquant": true, "hauteur": 1.5,
+      "visuel": "Wooden drying rack with two posts and a tiny tiled roof, rows of floured dry sausages hanging like laundry on clothes-pegs, one striped woollen sock lost among them, wicker basket below, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "gorges-du-lardon-porte-des-galeries", "nom": "La Porte des Galeries Taupinières", "usage": "donjon", "bloquant": true, "hauteur": 2.7,
+      "visuel": "Giant molehill of dark earth bursting from a striped bacon cliff, gleaming glass sliding doors set inside, steel frame scored by huge claws, blank sign above, two potted gherkins trimmed perfectly square, isometric view, no ground."
+    },
+    {
+      "id": "gorges-du-lardon-pont-de-saucisson", "nom": "Le Pont de Saucisson", "usage": "remarquable", "bloquant": true, "hauteur": 2.4,
+      "visuel": "Suspension bridge section built of charcuterie, two stout wooden posts wrapped in twine, walkway of thick sausage slices as planks, handrails of floury linked sausages, one slice missing with bite marks, isometric view, no ground."
+    }
+  ],
+
+  "recoltes": [
+    {
+      "id": "chene-alimentaire", "nom": "Chêne alimentaire", "metier": "bucheron", "niveau": 76,
+      "visuel": "Gnarled old oak whose trunk grows in thick rounded links like a heavy chain, bark dark and shiny as cured ham, crisp russet leaves, fat acorns hanging from loops of twine, isometric three-quarter view, no ground.",
+      "objet": { "id": "maillon-de-chene", "nom": "Maillon de chêne", "icone": "buche", "couleurs": ["#7A4A30", "#D9B07A"] }
+    },
+    {
+      "id": "remous-de-carpe-accio", "nom": "Remous de carpe-accio", "metier": "pecheur", "niveau": 78,
+      "visuel": "Natural bowl of striped rock brimming with amber broth, two flat ruby-red carp sliced paper-thin leaping out, lemon-slice fins, sprinkled pepper, tiny golden drops, isometric three-quarter view, no ground.",
+      "objet": { "id": "carpe-accio", "nom": "Carpe-accio", "icone": "viande-tranche", "couleurs": ["#B5443C", "#F3DFC6"] }
+    },
+    {
+      "id": "saloir-des-quatre-salaisons", "nom": "Saloir des quatre-salaisons", "metier": "saunier", "niveau": 80,
+      "visuel": "Old oak salting tub split open by time, bent iron hoops, overflowing with coarse pearly grey and amber salt crystals, bay leaves and peppercorns caught between them, isometric three-quarter view, no ground.",
+      "objet": { "id": "sel-des-quatre-salaisons", "nom": "Sel des quatre-salaisons", "icone": "sel-tas", "couleurs": ["#E9E2D6", "#C99A5B"] }
+    },
+    {
+      "id": "genevrier-de-cheval", "nom": "Genévrier de cheval", "metier": "cueilleur", "niveau": 82,
+      "visuel": "Wind-bent juniper bush shaped like a small rearing horse, needle-sharp blue-green foliage, clusters of dusty dark blue berries, twisted reddish trunk, tufted branch like a tail, isometric three-quarter view, no ground.",
+      "objet": { "id": "genievre-de-cheval", "nom": "Genièvre de cheval", "icone": "baies", "couleurs": ["#33405F", "#8FA0B8"] }
+    }
+  ],
+
+  "cartes": [
+    {
+      "id": "gorges-du-lardon.court-bouillon", "nom": "Le Court-Bouillon", "pos": [0, 0], "role": "sauvage", "traits": ["riviere-NS", "rochers"],
+      "texte": "La crème des Monts d'Or y tombe dans un torrent si court qu'il bout avant d'arriver : ça fait un velouté."
+    },
+    {
+      "id": "gorges-du-lardon.gorge-deployee", "nom": "La Gorge-Déployée", "pos": [1, 0], "role": "sauvage", "traits": ["gouffre", "falaise-N"],
+      "texte": "On y rit plus fort qu'ailleurs, parce que l'écho rit avec vous, toujours une demi-seconde trop tard."
+    },
+    {
+      "id": "gorges-du-lardon.grand-baconyon", "nom": "Le Grand Baconyon", "pos": [2, 0], "role": "sauvage", "traits": ["falaise-N", "falaise-S"],
+      "texte": "Mille mètres de strates, une tranche par siècle : les savants y lisent l'histoire du pays, des années maigres aux années grasses."
+    },
+    {
+      "id": "gorges-du-lardon.pont-de-saucisson", "nom": "Le Pont de Saucisson", "pos": [0, 1], "role": "remarquable", "traits": ["riviere-NS", "pont", "chemin-EO"],
+      "texte": "Un pont tout en rondelles au-dessus du bouillon : il tient depuis cent ans, à condition de ne pas traverser à midi."
+    },
+    {
+      "id": "gorges-du-lardon.bourg-en-graisse", "nom": "Bourg-en-Graisse", "pos": [1, 1], "role": "village", "traits": ["place", "etals", "croisement"],
+      "texte": "Des maisons creusées dans la falaise, des saucissons aux fenêtres : ici, on étend le dîner à côté des chaussettes."
+    },
+    {
+      "id": "gorges-du-lardon.vallee-de-la-mort-adelle", "nom": "La Vallée de la Mort-Adelle", "pos": [2, 1], "role": "sauvage", "traits": ["rochers", "chemin-NS"],
+      "texte": "Un nom qui fait trembler, et pourtant : personne n'en est jamais revenu le ventre vide."
+    },
+    {
+      "id": "gorges-du-lardon.brouil-lard", "nom": "Le Brouil-Lard", "pos": [0, 2], "role": "sauvage", "traits": ["riviere-NS", "rochers"],
+      "texte": "Le torrent y finit en vapeur, et les fumoirs font le reste : on n'y voit rien, mais on sait ce qu'on mange ce soir."
+    },
+    {
+      "id": "gorges-du-lardon.farce-west", "nom": "Le Farce-West", "pos": [1, 2], "role": "sauvage", "traits": ["chemin-NS", "ruines", "etals"],
+      "texte": "Une rue, un saloir aux portes battantes et beaucoup de poussière : ici, les comptes se règlent au cornichon, à midi pile."
+    },
+    {
+      "id": "gorges-du-lardon.coupe-gorge", "nom": "Le Coupe-Gorge", "pos": [2, 2], "role": "entree-donjon", "traits": ["grotte", "falaise-N"],
+      "texte": "Un raccourci où plus rien ne dépasse, ni un caillou ni une moustache : la Net-Taupe est déjà passée."
+    }
+  ],
+
+  "pnj": [
+    {
+      "id": "professeur-couenne", "nom": "Professeur Couenne", "titre": "lard-chéologue", "carte": "gorges-du-lardon.bourg-en-graisse", "role": "quete",
+      "visuel": "Elderly badger standing upright, silver and black striped fur, round brass spectacles on the snout tip, dusty canvas explorer jacket full of pockets, bacon-striped bow tie, thick shaving brush in one paw, rolled blank plan under the arm.",
+      "caractere": "Il date une falaise au premier coup de dent, et note le résultat dans un carnet transparent de gras."
+    },
+    {
+      "id": "jean-bonneau", "nom": "Jean Bonneau", "titre": "charcutier de père en fils", "carte": "gorges-du-lardon.bourg-en-graisse", "role": "marchand",
+      "classe": "pateladin", "sexe": "h", "caractere": "Dans la famille, tous les garçons s'appellent Jean : c'est plus simple pour passer commande."
+    },
+    {
+      "id": "marie-nade", "nom": "Marie Nade", "titre": "maîtresse du fumoir", "carte": "gorges-du-lardon.gorge-deployee", "role": "quete", "classe": "bouchevalier",
+      "sexe": "f", "caractere": "Elle laisse tout reposer une nuit : les jambons, les colères et les réponses."
+    },
+    {
+      "id": "jean-passe", "nom": "Jean Passe", "titre": "garde-pont, cousin de Jean Bonneau", "carte": "gorges-du-lardon.pont-de-saucisson", "role": "voyage",
+      "classe": "levainqueur", "sexe": "h",
+      "caractere": "« Jean Passe, et des meilleures ! » lance-t-il à chaque voyageur, en recomptant les tranches du pont derrière lui."
+    },
+    {
+      "id": "andy-ouillette", "nom": "Andy Ouillette", "titre": "chairif du Farce-West", "carte": "gorges-du-lardon.coupe-gorge", "role": "donjon",
+      "classe": "traitreur", "sexe": "h", "caractere": "Il a arrêté la Net-Taupe trois fois ; trois fois, elle a creusé."
+    }
+  ],
+
+  "donjon": {
+    "id": "galeries-taupinieres", "nom": "Les Galeries Taupinières", "salles": ["Le Taupe-Départ", "Le Taupe-Niveau", "Le Taupe-Secret"], "salleBoss": "La Place-Nette",
+    "cle": { "id": "cle-de-sous-sol", "nom": "Clé de Sous-Sol" }, "carte": "gorges-du-lardon.coupe-gorge",
+    "defis": [
+      "« Jamais deux fois la même sortie » : gagner sans que la Net-Taupe remonte deux fois par la même taupinière.",
+      "« Rien qui dépasse » : vaincre la Net-Taupe sans lancer un seul bonus ; de toute façon, elle les nettoie.",
+      "« Les pieds sur terre » : boucher cinq taupinières avec ses pieds dans le même combat."
+    ]
+  },
+  "panoplie": {
+    "id": "panoplie-du-lard-tisan", "nom": "Panoplie du Lard-tisan", "couleurs": ["#9A3F35", "#F3DFC6"],
+    "pieces": {
+      "toque": "Fou-Lard", "tablier": "Lard-Mure", "medaille": "Rondelle d'Honneur", "bague": "Bague en Lard-gent", "ceinture": "Chapelet de Saucisses",
+      "sabots": "Jambonnières"
+    }
+  },
+  "panoplieBoss": {
+    "id": "panoplie-de-la-taupe-modele", "nom": "Panoplie de la Taupe-Modèle", "couleurs": ["#2E2B33", "#C9D2D8"],
+    "pieces": { "toque": "Haut-de-Taupe", "tablier": "Tablier Sans-un-Pli", "medaille": "Médaille du Taupe-Dix", "outil": "Coupe-Net" }, "outilFamille": "couteau"
+  },
+
+  "quetes": {
+    "chapitre": {
+      "titre": "Taupe là !", "donneur": "professeur-couenne",
+      "etapes": [
+        "À Bourg-en-Graisse, le Professeur Couenne montre la falaise : quelqu'un a coupé net tout ce qui dépassait, même les points de ses i.",
+        "Au Grand Baconyon, retrouver trois tranches de falaise disparues : elles sont rangées sous terre, par ordre de taille.",
+        "Au Pont de Saucisson, relayer le Compagnon du Tour, qui remplace une tranche coupée en tenant les deux bouts du pont depuis le matin.",
+        "Dans la Vallée de la Mort-Adelle, monter à pieds joints sur les taupinières : quand toutes les sorties sont bouchées, la Net-Taupe doit bien sortir ailleurs.",
+        "Au Coupe-Gorge, convaincre le chairif Andy Ouillette de confier la Clé de Sous-Sol à quelqu'un qui sait creuser une question.",
+        "Descendre dans les Galeries Taupinières et toper là avec la Net-Taupe, une bonne fois pour toutes."
+      ]
+    },
+    "secondaires": [
+      {
+        "titre": "Un chat dans la gorge", "donneur": "marie-nade",
+        "resume": "Depuis trois jours, l'écho de la Gorge-Déployée est enroué : il ne répond plus que « miaou ». Descends chercher le chat coincé tout au fond, et l'écho, pour te remercier, chantera une chanson en entier."
+      },
+      {
+        "titre": "Le lard de la fugue", "donneur": "jean-bonneau",
+        "resume": "Son plus beau jambon s'est sauvé pendant la sieste, et il saute mieux que tout le monde. Poursuis-le de falaise en falaise, écoute ses raisons, et trouve-lui un métier où l'on bondit : facteur, par exemple."
+      },
+      {
+        "titre": "Couper les ponts", "donneur": "jean-passe",
+        "resume": "Chaque nuit, une tranche du pont disparaît, et chaque matin le pont est un peu plus court. Monte la garde avec du pain et des cornichons : c'est le meilleur moyen d'attraper quelqu'un qui a faim."
+      }
+    ]
+  },
+  "liberee": "Les galeries sont rebouchées, et tout ce qui dépassait a retrouvé sa place : les balcons, les jambons, les moustaches. Le soir, Bourg-en-Graisse dresse une planche longue comme la rue, et l'écho demande s'il reste des cornichons.",
+  "secrets": [
+    "Sous la troisième tranche du Pont de Saucisson, une ficelle descend jusqu'à une grotte où sèche un jambon centenaire, avec un coffre pour lui tenir compagnie.",
+    "À la Gorge-Déployée, dire « s'il te plaît » très poliment : l'écho ne répète pas, il répond, et il indique un coffre."
+  ]
+}

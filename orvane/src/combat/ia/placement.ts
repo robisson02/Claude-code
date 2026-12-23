@@ -46,7 +46,7 @@ export function finDeTour(v: Savoir): Case | null {
   const blesse = c.comportement === 'soigne' || c.comportement === 'soutien' ? allieAuPlusMal(v) : null;
 
   const noter = (x: number, y: number, cout: number): number => {
-    const i = y * L + x, risque = danger(v, x, y) / k, contact = auContact(v, x, y);
+    const i = y * L + x, risque = v.prudence * danger(v, x, y) / k, contact = auContact(v, x, y);
     let s = -v.sol[i]! / k * 2 - cout * 0.15;
     if (regle === 'sans-contact' && contact) s -= 300;
     if (regle === 'service-en-salle' && c.interne.tour.caseDebut && x === c.interne.tour.caseDebut[0] && y === c.interne.tour.caseDebut[1]) s -= 200;
@@ -56,10 +56,10 @@ export function finDeTour(v: Savoir): Case | null {
     }
     const d = ennemiProche(v, x, y);
     if (contact) s -= 100;
-    else if (d < T.min) s -= (T.min - d) * 15;
+    else if (d < T.min) s -= (T.min - d) * 15 * v.prudence;
     else if (d > max) s -= (Math.min(v.marche[i]!, d + 25) - max) * 8;
     else s += 20;
-    if (tireur && !voit(v, x, y, tireur.x, tireur.y)) s += 12;
+    if (tireur && !voit(v, x, y, tireur.x, tireur.y)) s += 12 * v.prudence;
     if (c.comportement === 'embusque' || c.comportement === 'fuit') for (const m of v.menaces) if (!voit(v, x, y, m.x, m.y)) s += 5;
     if (blesse) s -= Math.max(0, distance([x, y], blesse.case!) - 4) * 6;
     return s - risque * 0.4;

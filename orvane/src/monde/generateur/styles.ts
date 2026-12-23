@@ -46,7 +46,7 @@ const avec = (o: Partial<ReglageStyle>): ReglageStyle => ({ ...nature, ...o });
 
 export const STYLES: Record<string, ReglageStyle> = {
   champs: avec({ cadre: [-1, 6.5], grappes: [0, 1], abris: [4, 5], taches: 0.22, habitudes: [['champs', 0.7]] }),
-  ville: avec({ squelette: 'ville', clairiere: [7, 8.5], chemin: 1.9, trace: 1, abris: [4, 6], ambiance: 0.5, taches: 0.2, bergesFranches: true }),
+  ville: avec({ squelette: 'ville', clairiere: [7, 8.5], chemin: 1.35, trace: 1, abris: [4, 6], ambiance: 0.5, taches: 0.2, bergesFranches: true }),
   cote: avec({ cadre: [-1.5, 5.5], masses: ['roche', 'arbre', 'haie'], bordFerme: 'eau', taches: 0.25, habitudes: [['rochers', 0.4]] }),
   desert: avec({ cadre: [-2.6, 4.6], masses: ['roche', 'meule', 'colonne'], grands: 0.4, grappes: [1, 2], trace: 0.55, ambiance: 0.55, taches: 0.45, tailleTaches: 11, sousMasse: 0.6 }),
   plateau: avec({ cadre: [-2, 5], masses: ['roche', 'arbre', 'mur'], bordFerme: 'vide', ambiance: 0.9, habitudes: [['mur', 0.35]] }),

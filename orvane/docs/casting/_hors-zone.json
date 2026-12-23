@@ -1,0 +1,147 @@
+{
+  "mer-de-creme": {
+    "zone": "mer-de-creme", "nom": "La Mer de Crème anglaise", "niveaux": null, "combat": false, "bloc": [-2, -1],
+    "ambiance": "Cinq heures de l'après-midi à toute heure : une mer jaune pâle, tiède et lisse, une brume qui sent la vanille, et quelqu'un, quelque part, qui remue une petite cuillère.",
+    "traversee": "On la traverse en Barque de crème, une vieille saucière à rames, depuis Port-Ridge et sans un seul combat : on pêche, on regarde, et l'on arrive toujours quand le thé est prêt.",
+    "palette": { "dominante": "#F2DDA0", "appui": "#E3B45C", "accent": "#7A4A2B", "ciel": ["#BFD3DA", "#FBE7C0"], "ombre": "#8A6A3A" },
+    "lumiere": { "jour": "#FFF5DC", "soir": "#FFD3A0", "nuit": "#A3B0D0" },
+    "meteo": "brume",
+    "panorama": "Wide painted seascape: smooth pale yellow custard sea speckled with tiny black vanilla seeds in the foreground, a little gravy-boat vessel with teaspoon oars, shortbread piers and a teapot-shaped inn in the middle, a ring of giant standing scones rising from a small island, tall white sugar cliffs far away, milky vanilla mist, gentle late-afternoon light.",
+    "sols": [
+      {
+        "id": "mer-de-creme-creme", "nom": "crème anglaise", "usage": "eau",
+        "visuel": "Seamless top-down surface of a smooth pale yellow custard sea, silky slow ripples, fine black vanilla specks evenly scattered, soft creamy highlights, thick pourable sheen, regular pattern, flat even light."
+      },
+      {
+        "id": "mer-de-creme-ponton", "nom": "ponton de sablé", "usage": "base",
+        "visuel": "Seamless top-down pier of thick shortbread slabs laid side by side, pale golden buttery biscuit with neat rows of fork pricks, fine sugar crust, crumbly joints, regular pattern, flat even light."
+      }
+    ],
+    "decors": [
+      {
+        "id": "mer-de-creme-ecueil-a-dessert", "nom": "Écueil à dessert", "usage": "obstacle", "bloquant": true, "hauteur": 1.4,
+        "visuel": "Dark round plum pudding reef standing like a rock, glossy raisins and candied peel studding its sides, pale custard dripping from the top, small sprig of holly, isometric three-quarter view, no ground."
+      },
+      {
+        "id": "mer-de-creme-vanille-flottee", "nom": "Vanille flottée", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+        "visuel": "Drifting bundle of long dark vanilla pods tied with raffia like driftwood, glossy wrinkled skins, tiny black seeds clinging to the ends, one pale orchid flower caught inside, isometric three-quarter view, no ground."
+      },
+      {
+        "id": "mer-de-creme-iceberg-amote", "nom": "Iceberg-amote", "usage": "ambiance", "bloquant": false, "hauteur": 0.6,
+        "visuel": "Small chunk of pale blue ice standing upright, a bright yellow-green bergamot slice frozen in its side, curl of knobbly peel on top, frosted sugar edges, one tea leaf stuck on it, isometric three-quarter view, no ground."
+      },
+      {
+        "id": "mer-de-creme-auberge-du-the-hier", "nom": "L'Auberge du Thé-Hier", "usage": "village", "bloquant": true, "hauteur": 2.6,
+        "visuel": "Cosy inn inside a giant cream porcelain teapot, curved spout as a chimney, round door under the handle, tiny windows with lace curtains, painted blue wheat pattern, shortbread terrace, isometric view, no ground."
+      },
+      {
+        "id": "mer-de-creme-barque-sauciere", "nom": "Barque-saucière", "usage": "village", "bloquant": true, "hauteur": 1.2,
+        "visuel": "Small rowing boat made from an old silver gravy boat, curved pouring lip as its bow, two long teaspoons as oars, folded tea-towel cushion, little lantern hanging from the handle, isometric three-quarter view, no ground."
+      },
+      {
+        "id": "mer-de-creme-scone-henge", "nom": "Scone-Henge", "usage": "remarquable", "bloquant": true, "hauteur": 3,
+        "visuel": "Ring of giant golden scones standing upright like ancient megaliths, craggy floury tops, flat scones laid across as lintels, thick clotted cream and dark strawberry jam oozing between them, tufts of moss, isometric view, no ground."
+      }
+    ],
+    "recoltes": [
+      {
+        "id": "thetards", "nom": "Thétards", "metier": "pecheur", "niveau": 30,
+        "visuel": "Little shoal of tea-bag tadpoles, plump paper pouch bodies filled with dark leaves, long string tails with blank paper tags, round black eyes, amber tint, isometric three-quarter view, no ground.",
+        "objet": { "id": "thetard-infuse", "nom": "Thétard infusé", "icone": "tasse", "couleurs": ["#B5763A", "#F2DDA0"] }
+      },
+      {
+        "id": "cremevettes", "nom": "Crèmevettes", "metier": "pecheur", "niveau": 70,
+        "visuel": "Small cluster of plump curled shrimps, glossy whipped-cream bodies banded with caramel shell, long spun-sugar whiskers, biscuit-crumb tails, curious bead eyes, isometric three-quarter view, no ground.",
+        "objet": { "id": "cremevette-grise", "nom": "Crèmevette grise", "icone": "pince", "couleurs": ["#F2DDA0", "#C98A3F"] }
+      },
+      {
+        "id": "fish-and-chic", "nom": "Fish-and-chic", "metier": "pecheur", "niveau": 115,
+        "visuel": "Elegant slim fish standing on its tail fin, crisp golden batter worn like a tailored coat, blue silk scarf, tiny black bowler hat, chip-shaped cane under one fin, haughty sideways look, isometric three-quarter view, no ground.",
+        "objet": { "id": "filet-tres-chic", "nom": "Filet très chic", "icone": "nageoire", "couleurs": ["#E2B25B", "#2F4A6B"] }
+      }
+    ],
+    "cartes": [
+      {
+        "id": "mer-de-creme.nuage-de-lait", "nom": "Le Nuage de Lait", "pos": [0, 0], "role": "sauvage", "traits": ["lac"],
+        "texte": "Il descend sur la mer à cinq heures précises et la rend toute douce ; au nord, on aperçoit les Îles Flottantes."
+      },
+      {
+        "id": "mer-de-creme.manche-a-air", "nom": "La Manche-à-Air", "pos": [1, 0], "role": "sauvage", "traits": ["lac", "rochers"],
+        "texte": "Un bras de mer où le vent se retrousse avant de travailler."
+      },
+      {
+        "id": "mer-de-creme.pas-de-cakelais", "nom": "Le Pas-de-Cakelais", "pos": [2, 0], "role": "sauvage", "traits": ["lac", "falaise-S"],
+        "texte": "Le passage le plus étroit, entre deux tranches de cake : par temps clair, on compte les raisins d'en face."
+      },
+      {
+        "id": "mer-de-creme.triangle-des-sandwichs", "nom": "Le Triangle-des-Sandwichs", "pos": [0, 1], "role": "sauvage", "traits": ["lac", "rochers"],
+        "texte": "Trois récifs de pain de mie sans croûte : tout ce qui passe au milieu disparaît, surtout au concombre."
+      },
+      {
+        "id": "mer-de-creme.pot-au-noir", "nom": "Le Pot-au-Noir", "pos": [1, 1], "role": "sauvage", "traits": ["lac"],
+        "texte": "Au milieu de la mer, une eau noire et brûlante qu'on a laissée infuser trop longtemps."
+      },
+      {
+        "id": "mer-de-creme.port-ridge", "nom": "Port-Ridge", "pos": [2, 1], "role": "village", "traits": ["quai", "place", "etals"],
+        "texte": "Le port des départs, tiède et un peu épais, à deux pas de la Pointe-de-Brie ; on y sert la même chose tous les matins, et personne ne s'en plaint."
+      },
+      {
+        "id": "mer-de-creme.falaises-de-douceur", "nom": "Les Falaises-de-Douceur", "pos": [0, 2], "role": "sauvage", "traits": ["plage", "falaise-N"],
+        "texte": "De hautes falaises de sucre blanc, que les marins lèchent en secret quand ils se croient seuls."
+      },
+      {
+        "id": "mer-de-creme.mer-d-huile", "nom": "La Mer-d'Huile", "pos": [1, 2], "role": "sauvage", "traits": ["lac", "quai"],
+        "texte": "Pas une ride, pas un souffle : c'est ici que la cloche à plongée descend vers les Abyscuits."
+      },
+      {
+        "id": "mer-de-creme.scone-henge", "nom": "Scone-Henge", "pos": [2, 2], "role": "remarquable", "traits": ["plage", "rochers", "place"],
+        "texte": "Un cercle de scones dressés là il y a cinq mille ans ; on ne sait pas par qui, mais on sait à quelle heure."
+      }
+    ],
+    "pnj": [
+      {
+        "id": "capitaine-custard", "nom": "Capitaine Custard", "titre": "passeur de la Mer de Crème", "carte": "mer-de-creme.port-ridge", "role": "voyage",
+        "visuel": "Old wrinkled bulldog in a navy captain's cap and brass-buttoned coat, cream custard moustache on his heavy jowls, teaspoon tucked behind one ear, sturdy bowed legs, white gloves, dignified sleepy stare.",
+        "caractere": "Il traverse par tous les temps, sauf à l'heure du thé, et c'est toujours l'heure du thé."
+      },
+      {
+        "id": "miss-terre", "nom": "Miss Terre", "titre": "vigie et chercheuse d'énigmes", "carte": "mer-de-creme.scone-henge", "role": "quete", "classe": "merlanceur",
+        "sexe": "f",
+        "caractere": "Elle crie « Terre ! » à chaque biscuit qui dépasse."
+      },
+      {
+        "id": "lord-dinaire", "nom": "Lord Dinaire", "titre": "marchand de choses courantes", "carte": "mer-de-creme.port-ridge", "role": "marchand",
+        "classe": "traitreur", "sexe": "h",
+        "caractere": "Il ne vend que de l'ordinaire, mais avec un tel accent qu'on l'achète deux fois."
+      }
+    ],
+    "secrets": [
+      "Au milieu de Scone-Henge, à cinq heures précises, l'ombre du plus grand scone montre du doigt un scone creux : il y a une théière encore chaude dedans, et un coffre dessous.",
+      "Au Pot-au-Noir, pêcher une petite cuillère et la reposer dans l'eau noire dans le bon sens : le tourbillon s'arrête, dit merci, et laisse remonter ce qu'il gardait au fond."
+    ]
+  },
+  "colissos": {
+    "id": "colissos", "nom": "Le Colissos", "titre": "Le colis que personne n'a commandé", "niveau": 200, "taille": 2.8,
+    "visuel": "déjà peint",
+    "jeu": "Colis + colosse : un géant de carton et de ficelle, livré par erreur.",
+    "lieu": "Livré par erreur sur la place de Grand-Étal, une fois l'histoire finie ; son bon de livraison mène au Dernier Kilomètre, dans le Massif-Centrale.",
+    "mecanique": [
+      "Il ne marche pas, il est livré : à chaque manche, un tapis roulant sort du sol et le dépose ailleurs, sur des cases montrées un tour à l'avance.",
+      "Un tour sur deux, ses Colis-bris lâchent un carton sur une case annoncée ; s'il s'ouvre, un ancien boss « reconditionné » en sort, avec un quart de ses Victuailles et un seul de ses coups.",
+      "Se tenir devant le carton au moment où il tombe suffit à le refuser : il repart d'où il vient, et l'une des trois ficelles du Colissos casse.",
+      "« Retour gratuit » renvoie une attaque sur deux, et un tampon rouge annonce toujours laquelle ; quand ses trois ficelles ont cassé, son cachet de cire se décolle, et pendant deux tours tous les coups comptent double."
+    ],
+    "invites": [
+      {
+        "id": "colis-bri", "nom": "Colis-bri", "taille": 0.5,
+        "visuel": "Tiny hummingbird-like drone with a small brown paper parcel as its body, four stiff cardboard propellers as wings, long brass nib beak, string legs, round glass eyes, busy worried look."
+      }
+    ],
+    "ressource": { "id": "accuse-de-reception", "nom": "Accusé de réception", "icone": "lettre", "couleurs": ["#E9DCC0", "#A8332A"] },
+    "defis": [
+      "Refuser trois colis sans en laisser un seul s'ouvrir.",
+      "Le vaincre en vingt-quatre manches au plus : c'était promis.",
+      "Ne jamais se faire renvoyer sa propre attaque."
+    ]
+  }
+}

@@ -44,7 +44,7 @@ export function terrain(etat: { carte: CarteEtat }, c: Case): Terrain {
 /** Case de sol qu'aucune case spéciale ne barre. */
 export function praticable(etat: Etat, x: number, y: number): boolean {
   if (terrainXY(etat.carte, x, y) !== 'sol') return false;
-  for (const o of etat.sol) if (o.bloque && o.case[0] === x && o.case[1] === y) return false;
+  for (const o of etat.sol) if (o.bloque) for (const k of o.cases) if (k[0] === x && k[1] === y) return false;
   return true;
 }
 export function casesSol(etat: { carte: CarteEtat }): Case[] {

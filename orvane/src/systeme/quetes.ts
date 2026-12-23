@@ -157,6 +157,10 @@ export function avancerQuetes(compte: Compte, artisan: Artisan, evenement: Evene
   }
   return changees;
 }
+/** Après un changement du contenu, une étape peut être déjà remplie sans que rien ne vienne la faire avancer : on la fait avancer. */
+export function relancerQuetes(compte: Compte, artisan: Artisan): void {
+  for (const id of Object.keys(artisan.quetes)) { const x = enCours(artisan, id); if (x) poursuivre(compte, artisan, x.q, x.e); }
+}
 /** On parle à ce PNJ : il prend ce qu'on lui rapporte, si tout y est. Renvoie ce qu'il a pris. */
 export function remettre(compte: Compte, artisan: Artisan, pnj: string): { objet: string; n: number }[] {
   const pris: { objet: string; n: number }[] = [];

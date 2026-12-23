@@ -1,0 +1,282 @@
+{
+  "zone": "friches-cassees", "nom": "Les Friches-Cassées", "niveaux": [177, 184],
+  "ambiance": "Ciel gris et rideaux de fer qui claquent : le vent pousse des chariots vides entre les herbes folles, et quelque part, une enseigne éteinte grésille encore un peu, par habitude.",
+  "palette": { "dominante": "#7C7A72", "appui": "#A65A35", "accent": "#8DB05A", "ciel": ["#8E97A0", "#D9CBA6"], "ombre": "#35332F" },
+  "lumiere": { "jour": "#F1ECDC", "soir": "#E6B98C", "nuit": "#7F8FB0" },
+  "meteo": "feuilles",
+  "panorama": "Wide painted landscape: cracked grey parking lot bursting with tall wild grasses in the foreground, rusty shopping carts tangled in bindweed, long derelict shopping halls with crooked shutters in the middle, a huge dead neon fruit bowl wrapped in ivy, faded warehouses far away, pale windy sky, soft silvery light with a touch of rust.",
+  "sols": [
+    {
+      "id": "friches-cassees-bitume", "nom": "bitume en miettes", "usage": "base",
+      "visuel": "Seamless top-down cracked old asphalt, weathered mid-grey with fine crumbling edges, thin green moss evenly filling every crack, faint worn traces of pale paint, rough dusty regular texture, flat even light."
+    },
+    {
+      "id": "friches-cassees-carrelage", "nom": "carrelage cassé", "usage": "secondaire",
+      "visuel": "Seamless top-down abandoned shop floor of small square ceramic tiles, faded cream and dull green checkerboard, chipped corners, dusty worn glaze, green moss in the joints, regular pattern, flat even light."
+    },
+    {
+      "id": "friches-cassees-carton", "nom": "chemin de carton", "usage": "chemin",
+      "visuel": "Seamless top-down path of flattened corrugated cardboard sheets laid edge to edge, warm kraft brown, visible regular wavy ridges, soft creases, thin strips of plain brown tape, dry fibrous texture, flat even light."
+    }
+  ],
+  "monstres": [
+    {
+      "id": "liche-lorraine", "nom": "Liche-Lorraine",
+      "jeu": "Quiche lorraine + liche (sorcier mort-vivant) : elle ranime ses compagnons tombés.", "nouveau": false, "rare": false, "role": "invocateur",
+      "comportement": "invoque", "famille": "fantome", "taille": 1.1, "element": "F",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Revenir en parts : relève un compagnon tombé, coupé en huit et beaucoup plus faible.",
+        "Lever de lardons : fait sortir du sol deux lardons grognons qui collent aux chevilles.",
+        "Appareil maudit : verse en rond une nappe d'œufs battus brûlante."
+      ],
+      "ressource": { "id": "part-d-ombre", "nom": "Part d'ombre", "icone": "tarte", "couleurs": ["#D9A84A", "#5A5148"] }
+    },
+    {
+      "id": "arete-toi", "nom": "Arête-toi",
+      "jeu": "Arête de poisson + « arrête-toi ! » : un squelette de poisson qui immobilise.", "nouveau": false, "rare": false, "role": "controleur",
+      "comportement": "colle", "famille": "fantome", "taille": 1.1, "element": "E",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Arrêt obligatoire : tout artisan qui finit son tour à côté de lui reste Enraciné.",
+        "En travers de la gorge : dresse une rangée d'arêtes en travers du chemin, pendant deux tours.",
+        "Noyer le poisson : se rend tout flou ; les coups de loin lui passent entre les côtes pendant un tour."
+      ],
+      "ressource": { "id": "arete-de-bus", "nom": "Arête de bus", "icone": "arete", "couleurs": ["#E6EBE4", "#7FA7A0"] }
+    },
+    {
+      "id": "chariognard", "nom": "Chariognard",
+      "jeu": "Chariot + charognard : un caddie fou qui fonce sur les blessés.", "nouveau": false, "rare": false, "role": "embusque", "comportement": "embusque",
+      "famille": "ferraille", "taille": 1.1, "element": "C",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Fondre sur les restes : se jette sur le plus blessé, jusqu'à cinq cases.",
+        "Mettre au panier : ramasse un artisan et le dépose trois cases plus loin.",
+        "Avoir une roue qui coince : fonce tout droit, tourne sans prévenir, et bouscule de deux cases ce qu'il croise."
+      ],
+      "ressource": { "id": "roue-de-secousse", "nom": "Roue de secousse", "icone": "roue", "couleurs": ["#8A5A3A", "#6E7478"] }
+    },
+    {
+      "id": "rideau-d-enfer", "nom": "Rideau-d'Enfer",
+      "jeu": "Rideau de fer + d'enfer : il claque, il grince, et il ne laisse passer personne.", "nouveau": true, "rare": false, "role": "tank", "comportement": "colle",
+      "famille": "ferraille", "taille": 1.4, "element": "T",
+      "visuel": "Angry rolled steel shop shutter standing on two bent hinge legs, rusty corrugated slats for a body, half-lifted bottom edge snapping like a jaw, two orange slits for eyes, heavy padlock swinging as a chin, peeling cream paint.",
+      "sorts": [
+        "Baisser le rideau : s'abat en travers de trois cases ; on ne voit plus rien au travers pendant un tour.",
+        "Fermeture exceptionnelle : se referme sur un artisan voisin, Enraciné un tour.",
+        "Grincer des dents : pousse un bruit si affreux que tous ses voisins perdent 1 CM."
+      ],
+      "ressource": { "id": "fer-meture-definitive", "nom": "Fer-meture définitive", "icone": "tole", "couleurs": ["#8B8F91", "#A65A35"] }
+    },
+    {
+      "id": "revenant-des-courses", "nom": "Revenant-des-Courses",
+      "jeu": "Un revenant qui revient des courses depuis vingt ans : il cherche toujours où il s'est garé.", "nouveau": true, "rare": false, "role": "soutien",
+      "comportement": "soutien", "famille": "fantome", "taille": 1, "element": "S",
+      "visuel": "Gentle ghost made of crumpled brown paper bags, soft creased folds for a body, two round worried eyes, a stuffed shopping bag hanging from each hand with leeks and a baguette sticking out, worn woolly scarf.",
+      "sorts": [
+        "Je suis garé où, déjà : fait échanger leur place à deux combattants, puis s'excuse longuement.",
+        "J'ai oublié le beurre : revient sur ses pas et rend des Victuailles à l'allié le plus proche.",
+        "Sac percé : sème des conserves derrière lui ; marcher dessus fait glisser."
+      ],
+      "ressource": { "id": "commission-oubliee", "nom": "Commission oubliée", "icone": "panier", "couleurs": ["#B98A5A", "#8DB05A"] }
+    },
+    {
+      "id": "fantomate", "nom": "Fantomate",
+      "jeu": "Fantôme + tomate : la dernière vraie tomate du rayon hante les friches, pour qu'on se souvienne du goût.", "nouveau": true, "rare": true, "role": "melee",
+      "comportement": "colle", "famille": "fantome", "taille": 1.5, "element": "C",
+      "visuel": "Huge plump ribbed old-variety tomato haunting under a tattered sheet of white greengrocer's paper, deep glossy red skin showing through the tears, two dark round eye holes, leafy green stem worn like a crown, trailing chain of dried vines.",
+      "sorts": [
+        "Hanter les papilles : marque un artisan, qui ne pense plus qu'au goût d'avant et perd 1 CM.",
+        "Faire coulis-ser : traverse tout ce qui se trouve sur sa ligne et laisse derrière elle une traînée où l'on glisse.",
+        "Se faire concentré : rapetisse de moitié ; plus petite, plus rapide, et beaucoup plus forte pendant deux tours."
+      ],
+      "ressource": { "id": "gout-d-avant", "nom": "Goût d'avant", "icone": "pomme", "couleurs": ["#C8321F", "#5E8C3A"] }
+    }
+  ],
+  "boss": {
+    "id": "contenant", "nom": "Le Contenant", "titre": "Beaucoup d'emballage pour pas grand-chose", "taille": 2.8,
+    "visuel": "déjà peint",
+    "ressource": { "id": "huitieme-couche", "nom": "Huitième couche", "icone": "carton", "couleurs": ["#B98A56", "#D7E3E6"] }
+  },
+  "invites": [
+    {
+      "id": "petit-biscuit", "nom": "Biscourt", "taille": 0.5,
+      "visuel": "Tiny round golden shortbread biscuit with crimped edges sprinting in panic, short crumbly legs, one bite missing from the top, huge scared eyes, sugar grains sparkling on its back, crumbs bouncing off behind."
+    }
+  ],
+  "compagnon": {
+    "genre": "monture", "id": "bon-petit-diable", "nom": "Bon-Petit-Diable",
+    "jeu": "Le diable à deux roues qui porte les caisses + un bon petit diable : rouge, cornu et toujours prêt à rendre service.",
+    "visuel": "Sturdy little two-wheeled hand truck come alive, worn red enamel frame with two curved handles like devil horns, chubby rubber tyres, wide metal toe plate as a grinning jaw, tufted leather saddle strapped on, pointed rope tail.",
+    "obtention": "Il rôde derrière le Dernier Rayon : il faut le tirer trois fois par la queue sans se faire renverser."
+  },
+  "decors": [
+    {
+      "id": "friches-cassees-chari-vari", "nom": "Chari-vari", "usage": "obstacle", "bloquant": true, "hauteur": 1.2,
+      "visuel": "Tangled pile of rusty shopping carts nested crookedly into one another, peeling chrome wire and orange rust, white bindweed climbing through the mesh, one wheel still up in the air, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "friches-cassees-rayon-fraisier", "nom": "Rayon fraisier", "usage": "obstacle", "bloquant": true, "hauteur": 1.1,
+      "visuel": "Abandoned open display fridge turned into a planter, chipped cream enamel and rust, shelves overflowing with wild strawberry plants, ripe red berries and white flowers spilling over the edge, moss on top, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "friches-cassees-poteau-feu", "nom": "Poteau-feu", "usage": "obstacle", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Leaning rusty traffic light on a bent pole, its three round lamps replaced by a slice of braised beef, a carrot disc and a leek slice, peeling grey paint, ivy climbing up, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "friches-cassees-fines-herbes-folles", "nom": "Fines herbes folles", "usage": "ambiance", "bloquant": false, "hauteur": 0.6,
+      "visuel": "Wild tuft of kitchen herbs gone crazy, chives, tarragon and dill shooting in every direction, tiny purple flowers like fireworks, bursting through a chunk of cracked asphalt, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "friches-cassees-prix-casses", "nom": "Prix cassés", "usage": "ambiance", "bloquant": false, "hauteur": 0.3,
+      "visuel": "Small heap of shattered ceramic price tags like broken plates, cream-coloured shards with plain green borders, completely blank, one bent little metal stand, dust and moss, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "friches-cassees-maison-faite-maison", "nom": "Maison faite maison", "usage": "village", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Homemade cottage of patched cardboard boxes and salvaged shop panels, kraft-brown walls stitched with neat twine crosses, corrugated roof, herbs growing in tin cans on the sill, round paper window glowing, isometric view, no ground."
+    },
+    {
+      "id": "friches-cassees-chariot-des-quatre-saisons", "nom": "Chariot des quatre saisons", "usage": "village", "bloquant": true, "hauteur": 1.4,
+      "visuel": "Rusty shopping cart rebuilt as a market barrow, big wooden wheels, striped canvas parasol, crates of radishes, squash, apples and leeks, a different seasonal branch tied at each corner, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "friches-cassees-emballage-perdu", "nom": "L'Emballage-Perdu", "usage": "donjon", "bloquant": true, "hauteur": 2.6,
+      "visuel": "Dungeon entrance made of giant cardboard boxes nested one inside another like a tunnel, each one smaller and darker, torn flaps folded into a porch, strips of plain brown tape, packing foam spilling over the sill, isometric view, no ground."
+    },
+    {
+      "id": "friches-cassees-nature-morte", "nom": "La Nature-Morte", "usage": "remarquable", "bloquant": true, "hauteur": 3.6,
+      "visuel": "Colossal dead neon shop sign shaped like a fruit bowl, unlit white tubes outlining apple, pear and grapes, rusty steel frame leaning on two legs, thick ivy and real wild fruits growing through it, isometric view, no ground."
+    }
+  ],
+  "recoltes": [
+    {
+      "id": "prunier-verbal", "nom": "Prunier-verbal", "metier": "cueilleur", "niveau": 178,
+      "visuel": "Small twisted plum tree growing through cracked asphalt, dusty violet plums hanging beside folded blank paper slips tucked like parking tickets, silvery bark, few bright leaves, isometric three-quarter view, no ground.",
+      "objet": { "id": "prune-majoree", "nom": "Prune majorée", "icone": "baies", "couleurs": ["#5E3A78", "#B9A8CC"] }
+    },
+    {
+      "id": "mine-de-rien", "nom": "Mine de rien", "metier": "saunier", "niveau": 180,
+      "visuel": "Modest hole in broken pavement framed by two crooked planks, grey metal nuggets and old zinc sheets glinting inside, tiny rusty cart on a short rail, innocent-looking little heap, isometric three-quarter view, no ground.",
+      "objet": { "id": "zinc-de-comptoir", "nom": "Zinc de comptoir", "icone": "lingot", "couleurs": ["#AEB6BA", "#7C7A72"] }
+    },
+    {
+      "id": "palettuvier", "nom": "Palettuvier", "metier": "bucheron", "niveau": 183,
+      "visuel": "Strange mangrove tree grown from wooden pallets, slatted planks fanning into arched roots, rough splintered pine trunk, round tuft of green leaves on top, a few bent nails, isometric three-quarter view, no ground.",
+      "objet": { "id": "planche-de-salut", "nom": "Planche de salut", "icone": "buche", "couleurs": ["#B98E5E", "#8DB05A"] }
+    }
+  ],
+  "cartes": [
+    {
+      "id": "friches-cassees.plein-de-vide", "nom": "Le Plein de Vide", "pos": [0, 0], "role": "sauvage", "traits": ["place", "ruines", "chemin-EO"],
+      "texte": "Une vieille station où l'on faisait le plein : les pompes ne donnent plus que du vent, mais elles en donnent beaucoup."
+    },
+    {
+      "id": "friches-cassees.parking-aux-prunes", "nom": "Le Parking aux Prunes", "pos": [1, 0], "role": "sauvage", "traits": ["place", "bosquet"],
+      "texte": "Mille places, pas une voiture, et des pruniers qui distribuent encore des amendes, pour ne pas perdre la main."
+    },
+    {
+      "id": "friches-cassees.terrain-vague-a-l-ame", "nom": "Le Terrain Vague-à-l'Âme", "pos": [2, 0], "role": "sauvage", "traits": ["clairiere", "ruines"],
+      "texte": "Un terrain si vague qu'il ne sait plus ce qu'on devait y construire ; on y soupire très bien."
+    },
+    {
+      "id": "friches-cassees.carton-pate", "nom": "Carton-Pâte", "pos": [0, 1], "role": "village", "traits": ["place", "etals", "jardin"],
+      "texte": "Un village monté en une nuit avec des cartons de récupération ; il tient par la ficelle, et surtout par l'entêtement."
+    },
+    {
+      "id": "friches-cassees.grande-surface", "nom": "La Grande Surface", "pos": [1, 1], "role": "remarquable", "traits": ["place", "ruines", "champs"],
+      "texte": "Le toit est parti, l'herbe est entrée, et c'est enfin une très belle surface."
+    },
+    {
+      "id": "friches-cassees.galere-marchande", "nom": "La Galère-Marchande", "pos": [2, 1], "role": "sauvage", "traits": ["ruines", "mur", "chemin-NS"],
+      "texte": "Cent rideaux de fer qui claquent en cadence, comme des rames, et personne à la barre."
+    },
+    {
+      "id": "friches-cassees.fond-de-commerce", "nom": "Le Fond-de-Commerce", "pos": [0, 2], "role": "sauvage", "traits": ["gouffre", "ruines"],
+      "texte": "Le sol a cédé un soir d'inventaire ; depuis, on cherche toujours le fond."
+    },
+    {
+      "id": "friches-cassees.dernier-rayon", "nom": "Le Dernier Rayon", "pos": [1, 2], "role": "sauvage", "traits": ["ruines", "mur", "chemin-EO"],
+      "texte": "Le soleil n'y passe qu'une minute par jour, entre deux étagères, et tout le monde vient la voir."
+    },
+    {
+      "id": "friches-cassees.retour-a-l-emballeur", "nom": "Le Retour-à-l'Emballeur", "pos": [2, 2], "role": "entree-donjon", "traits": ["cour", "ruines", "mur"],
+      "texte": "C'est ici que reviennent tous les emballages vides, et ils ont fini par s'emboîter."
+    }
+  ],
+  "pnj": [
+    {
+      "id": "mere-fermeboutique", "nom": "Mère Fermeboutique", "titre": "fermière de parking", "carte": "friches-cassees.carton-pate", "role": "quete",
+      "visuel": "Round terracotta flowerpot standing like a stout farmer, wild chive tuft for hair, cracked clay face with a warm gap-toothed smile, patched kraft-paper apron, tiny watering can in one hand, radishes growing from her pockets.",
+      "caractere": "Elle a tout vu fermer, alors elle ouvre : un sillon de plus chaque matin, entre deux lignes blanches."
+    },
+    {
+      "id": "ade-zif", "nom": "Adé Zif", "titre": "marchande de presque neuf", "carte": "friches-cassees.carton-pate", "role": "marchand", "classe": "patissorcier",
+      "sexe": "f",
+      "caractere": "Elle recolle tout : les cartons, les assiettes et les amis fâchés."
+    },
+    {
+      "id": "jean-seigne", "nom": "Jean Seigne", "titre": "peintre d'enseignes", "carte": "friches-cassees.grande-surface", "role": "quete", "classe": "traitreur",
+      "sexe": "h",
+      "caractere": "Il repeint les enseignes éteintes au nom des artisans, et il ajoute toujours un accent là où il reste de la place."
+    },
+    {
+      "id": "guy-chet", "nom": "Guy Chet", "titre": "gardien du dernier guichet", "carte": "friches-cassees.retour-a-l-emballeur", "role": "donjon",
+      "classe": "pateladin", "sexe": "h",
+      "caractere": "Il fait prendre un numéro à tout le monde, et c'est toujours le un."
+    }
+  ],
+  "donjon": {
+    "id": "boite-dans-la-boite", "nom": "La Boîte dans la Boîte",
+    "salles": ["La Boîte de Dehors", "La Boîte de Dedans", "La Boîte d'Encore Dedans"], "salleBoss": "Le Fond de la Boîte",
+    "cle": { "id": "cle-en-main", "nom": "Clé en main" }, "carte": "friches-cassees.retour-a-l-emballeur",
+    "defis": [
+      "Attraper le Biscourt pendant le tour même où il sort de l'étiquette.",
+      "Faire éclater toutes les bulles de la couche de papier bulle.",
+      "Vaincre sans qu'aucun sort ait été renvoyé par le film."
+    ]
+  },
+  "panoplie": {
+    "id": "panoplie-fond-de-tiroir", "nom": "Panoplie du Fond de tiroir", "couleurs": ["#7C7A72", "#8DB05A"],
+    "pieces": {
+      "toque": "Casquette plate-forme", "tablier": "Gilet pare-bulles", "medaille": "Capsule temporelle", "bague": "Opercule des poètes disparus",
+      "ceinture": "Ceinture colle-au-corps", "sabots": "Sabots roule-ma-poule"
+    }
+  },
+  "panoplieBoss": {
+    "id": "panoplie-suremballe", "nom": "Panoplie du Suremballé", "couleurs": ["#B98A56", "#D7E3E6"],
+    "pieces": { "toque": "Boîte crânienne", "tablier": "Cape de film catastrophe", "medaille": "Cœur fragile", "outil": "Ouvre-boîte de nuit" },
+    "outilFamille": "couteau"
+  },
+  "quetes": {
+    "chapitre": {
+      "titre": "Carton plein", "donneur": "mere-fermeboutique",
+      "etapes": [
+        "À Carton-Pâte, écouter Mère Fermeboutique : cette nuit, quelqu'un a emballé ses radis un par un.",
+        "Au Parking aux Prunes, déballer cinq arbres mis sous carton et chasser les Chariognards qui attendaient les restes.",
+        "À la Grande Surface, délivrer le Compagnon du Tour, coincé dans une boîte, elle-même dans une boîte : il jure qu'il demandait seulement son chemin.",
+        "Au Dernier Rayon, relever un Rideau-d'Enfer et suivre la flèche peinte derrière : elle montre le haut, et la suivante montre un autre haut.",
+        "Au Retour-à-l'Emballeur, prendre le numéro un, attendre son tour et obtenir une Clé en main auprès de Guy Chet.",
+        "Entrer dans la Boîte dans la Boîte et éplucher le Contenant jusqu'à la dernière couche."
+      ]
+    },
+    "secondaires": [
+      {
+        "titre": "J'enseigne, tu enseignes", "donneur": "jean-seigne",
+        "resume": "Jean Seigne veut rallumer la Nature-Morte, mais il a oublié la couleur des pommes. Rapporte-lui un vrai fruit de chaque saison, et tiens l'échelle pendant qu'il hésite."
+      },
+      {
+        "titre": "La liste de courses", "donneur": "ade-zif",
+        "resume": "Un Revenant-des-Courses cherche sa voiture depuis vingt ans, et ses surgelés commencent à s'inquiéter. Retrouve sa place au Parking aux Prunes et lis-lui sa liste jusqu'au bout : il ne lui manquait que le beurre."
+      },
+      {
+        "titre": "Compter pour des prunes", "donneur": "mere-fermeboutique",
+        "resume": "Mère Fermeboutique a reçu douze amendes pour stationnement prolongé de carottes. Fais-les sauter, ou fais-les mijoter : elle veut bien en tirer de la confiture."
+      }
+    ]
+  },
+  "liberee": "Les cartons vides ont servi à isoler toutes les maisons de Carton-Pâte, et les rideaux de fer, remontés une bonne fois, font de très belles tonnelles. Au milieu du parking, on vend enfin des carottes sans sachet, sans film et sans étiquette, et tout le monde les a reconnues.",
+  "secrets": [
+    "Au Terrain Vague-à-l'Âme, un chariot tourne toujours autour du même point : en creusant au milieu du cercle, on trouve la pièce qu'il attend depuis des années, et un coffre dessous.",
+    "Dans la Galère-Marchande, un seul rideau de fer n'est pas rouillé : frapper trois coups, puis deux, et quelqu'un le remonte de l'intérieur."
+  ]
+}

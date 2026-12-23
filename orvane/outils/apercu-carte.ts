@@ -7,7 +7,7 @@ import { deflateSync } from 'node:zlib';
 import type { CarteJouable } from '../src/types/api';
 import type { ZoneDef } from '../src/types/contenu';
 import { graineDe } from '../src/noyau/alea';
-import { type Genre, genreDecor } from '../src/monde/generateur/catalogue';
+import { type Genre, lireGenres } from '../src/monde/generateur/catalogue';
 
 type RVB = [number, number, number];
 const hex = (s: string): RVB => [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)];
@@ -124,6 +124,7 @@ export function dessiner(carte: CarteJouable, zone: ZoneDef, o: OptionsApercu = 
   const couches = (carte.melange ?? []).map(m => ({ c: col(m.matiere), p: m.poids, eau: m.matiere === (zone.biome.sols.eau ?? 'eau') }));
   const franches = new Set((carte.melange ?? []).map(m => m.matiere)); franches.add(zone.biome.sols.base);
   const base = col(zone.biome.sols.base), flanc = col(zone.biome.flancs), ombre = hex(zone.biome.palette.ombre), accent = hex(zone.biome.palette.accent);
+  const genreDe = lireGenres(zone.biome, zone.id);
   const feuille = o.feuilles ? hex(o.feuilles) : mele(hex(zone.biome.palette.dominante), [110, 140, 70], 0.55);
 
   const sol = (x: number, y: number): void => {
@@ -175,7 +176,7 @@ export function dessiner(carte: CarteJouable, zone: ZoneDef, o: OptionsApercu = 
   };
 
   const decor = (d: CarteJouable['decors'][number]): void => {
-    const [x, y] = d.case, [ex, ey] = d.emprise ?? [1, 1], def = zone.biome.decors.find(k => k.id === d.id), genre: Genre = def?.usage === 'donjon' ? 'porte' : def?.usage === 'village' && ex > 1 ? 'maison' : genreDecor(d.id, d.bloquant);
+    const [x, y] = d.case, [ex, ey] = d.emprise ?? [1, 1], def = zone.biome.decors.find(k => k.id === d.id), genre: Genre = def?.usage === 'donjon' ? 'porte' : def?.usage === 'village' && ex > 1 ? 'maison' : genreDe(d.id, d.bloquant);
     const H = (def?.hauteur ?? HAUTEUR[genre]) * d.echelle * 64, z = Math.max(0, R(x, y)) * HP, g = graineDe(d.id), v = (g >>> 3) % 7 / 7;
     const mx = x - (ex - 1) / 2, my = y - (ey - 1) / 2, [px, py] = ecran(mx, my), cx = px + d.decalage[0], cy = py + d.decalage[1] - z, w = 26 * d.echelle * (ex > 1 ? 1.25 : 1);
     const bois: RVB = mele([120, 86, 56], accent, 0.12), pierre = lumiere(mele(flanc, [190, 182, 168], 0.35), 0.95 + 0.12 * v);

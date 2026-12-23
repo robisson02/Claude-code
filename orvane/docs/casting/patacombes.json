@@ -1,0 +1,285 @@
+{
+  "zone": "patacombes", "nom": "Les Patacombes", "niveaux": [161, 168],
+  "ambiance": "Des lanternes basses sur des murs de pommes de terre, une odeur de terre fraîche, et si peu de bruit qu'on entend germer les patates.",
+  "palette": { "dominante": "#8A6A42", "appui": "#C9A66B", "accent": "#57B7B5", "ciel": ["#1E1712", "#3B2C1F"], "ombre": "#1B130D" },
+  "lumiere": { "jour": "#F0DFC4", "soir": "#E2C7A0", "nuit": "#A9A7C4" },
+  "meteo": null,
+  "panorama": "Wide painted underground view: packed brown earth and a small warm lantern in the foreground, long vaulted galleries whose walls are thousands of neatly stacked golden potatoes in the middle, identical arches repeating one behind another, a still canal of clear cold turquoise water reflecting them, pale sprouts hanging like lace, hushed amber light fading into deep brown shadow.",
+  "sols": [
+    {
+      "id": "patacombes-terre-de-pomme", "nom": "terre de pomme", "usage": "base",
+      "visuel": "Seamless top-down packed dark brown earth of a deep potato cellar, soft crumbly loam with fine pale rootlets evenly woven in, faint golden dust, gentle trampled grain, cool velvety texture, flat even light."
+    },
+    {
+      "id": "patacombes-pave-de-pommes", "nom": "pavé de pommes", "usage": "secondaire",
+      "visuel": "Seamless top-down floor of small round potatoes set tightly together like cobblestones, thin smooth golden-brown skins with little eyes and freckles, dark earth in the joints, polished by footsteps, flat even light."
+    },
+    {
+      "id": "patacombes-grande-dalle", "nom": "la grande dalle", "usage": "chemin",
+      "visuel": "Seamless top-down crypt paving of large worn limestone slabs, warm beige stone with shallow hollows, thin earthy joints, faint starchy white bloom, fine scratches, calm regular pattern, flat even light."
+    },
+    {
+      "id": "patacombes-eau-claire", "nom": "eau claire", "usage": "eau",
+      "visuel": "Seamless top-down surface of perfectly clear cold water over an even bed of tiny pale pebbles, pure turquoise and glassy green, delicate web of light ripples, completely clean, crisp and fresh, flat even light."
+    }
+  ],
+  "monstres": [
+    {
+      "id": "patate-chaude", "nom": "Patate-Chaude",
+      "jeu": "La patate chaude qu'on se refile : elle explose au bout de deux tours, il faut la passer à un ennemi.", "nouveau": false, "rare": false, "role": "melee",
+      "comportement": "colle", "famille": "patate", "taille": 0.9, "element": "F",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Refiler la patate : se colle à un artisan ; dans deux tours elle explose, sauf s'il l'a passée au voisin.",
+        "Avoir la patate : gagne 1 Pas et tape un peu plus fort à chaque tour où personne ne la touche.",
+        "Vendre la mèche : quand elle tombe, elle éclate et brûle toutes les cases autour d'elle."
+      ],
+      "ressource": { "id": "meche-vendue", "nom": "Mèche vendue", "icone": "ficelle", "couleurs": ["#C8A878", "#E2662C"] }
+    },
+    {
+      "id": "pomme-fatale", "nom": "Pomme-Fatale",
+      "jeu": "Femme fatale + pomme de terre : elle charme et enracine sur place.", "nouveau": false, "rare": false, "role": "controleur", "comportement": "tire",
+      "famille": "patate", "taille": 1, "element": "S",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Faire les yeux doux : elle en a partout ; un artisan charmé avance de deux cases vers elle.",
+        "Prendre racine : la cible reste plantée là un tour entier, toute rêveuse.",
+        "Poser un lapin : se dérobe jusqu'à son prochain tour, et le rendez-vous frappe dans le vide."
+      ],
+      "ressource": { "id": "oeil-de-velours", "nom": "Œil de velours", "icone": "tissu", "couleurs": ["#6B4A8A", "#D8B56A"] }
+    },
+    {
+      "id": "hache-parmentier", "nom": "Hache-Parmentier",
+      "jeu": "Hachis parmentier + hache : une purée gratinée qui fend tout.", "nouveau": false, "rare": false, "role": "tank", "comportement": "colle",
+      "famille": "patate", "taille": 1.2, "element": "T",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Tomber en hachis : fend en ligne droite les deux cases devant lui.",
+        "Couche par couche : à chaque tiers de ses Victuailles perdu, une couche tombe et il gagne 1 Pas.",
+        "Gratiner : se couvre d'une croûte dorée, bouclier pour lui, Brûlé pour qui le touche."
+      ],
+      "ressource": { "id": "dessus-du-gratin", "nom": "Dessus du gratin", "icone": "galette", "couleurs": ["#D99A3C", "#F0DCA8"] }
+    },
+    {
+      "id": "squelette-frites", "nom": "Squelette-Frites",
+      "jeu": "Squelette + steak-frites : tout en os, tout en frites, et croustillant jusqu'à la moelle.", "nouveau": true, "rare": false, "role": "tireur",
+      "comportement": "tire", "famille": "patate", "taille": 1.1, "element": "F",
+      "visuel": "Lanky skeleton built entirely from golden french fries, curved crispy fries for ribs, knobbly fried dumplings for joints, round potato skull with bright salt-white eyes, paper cone worn as a quiver, handful of fries ready to throw, goofy grin.",
+      "sorts": [
+        "Allumettes : lance trois frites très fines, qui prennent feu à l'arrivée.",
+        "Se désosser : s'éparpille au premier coup reçu et se remonte trois cases plus loin.",
+        "Second bain : la première fois qu'il tombe, il replonge dans l'huile et se relève tout doré, avec un quart de ses Victuailles."
+      ],
+      "ressource": { "id": "frite-a-moelle", "nom": "Frite à moelle", "icone": "os", "couleurs": ["#E9B54A", "#FFF0C8"] }
+    },
+    {
+      "id": "vite-lotte", "nom": "Vite-lotte",
+      "jeu": "La vitelotte, la patate violette, + une lotte très pressée, avec sa loupiote sur le front.", "nouveau": true, "rare": false, "role": "embusque",
+      "comportement": "embusque", "famille": "patate", "taille": 1, "element": "E",
+      "visuel": "Squat anglerfish with wrinkled deep violet potato skin, huge wide mouth with blunt pale teeth, stubby fin-legs ready to sprint, small amber lantern bulb hanging from a sprout above her brow, marbled purple belly, sly look.",
+      "sorts": [
+        "Loupiote : allume sa petite lampe ; l'artisan le plus proche fait un pas vers la lumière.",
+        "Vite fait, bien fait : traverse cinq cases d'un trait, frappe dans le dos et repart.",
+        "Extinction des feux : éteint tout et reste Dérobée jusqu'à ce qu'elle frappe."
+      ],
+      "ressource": { "id": "loupi-lotte", "nom": "Loupi-lotte", "icone": "ampoule", "couleurs": ["#F0B84A", "#5B3A78"] }
+    },
+    {
+      "id": "cavalier-de-l-apocachips", "nom": "Cavalier de l'Apocachips",
+      "jeu": "Cavalier de l'Apocalypse + chips : il galope dans un terrible bruit de paquet froissé.", "nouveau": true, "rare": true, "role": "melee",
+      "comportement": "colle", "famille": "patate", "taille": 1.6, "element": "C",
+      "visuel": "Solemn knight riding a sturdy horse-shaped potato, both covered in overlapping armour of golden rippled crisps sprinkled with sea salt, tattered brown paper cape, long wooden skewer as a lance, hollow helmet with two bright eyes.",
+      "sorts": [
+        "Craquer pour quelqu'un : charge en ligne droite sur sa cible et bouscule tout le monde au passage, en craquant.",
+        "Paquet de nerfs : chaque coup reçu fait voler des éclats de chips qui piquent ses voisins.",
+        "Fond de paquet : sous un quart de ses Victuailles, il secoue en rond tout ce qui lui reste, miettes et gros sel."
+      ],
+      "ressource": { "id": "cotte-de-chips", "nom": "Cotte de chips", "icone": "carapace", "couleurs": ["#E8C05A", "#FFF3CF"] }
+    }
+  ],
+  "boss": {
+    "id": "brochet-dore", "nom": "Le Brochet-Doré", "titre": "Le poisson qui tourne en rond", "taille": 2.4,
+    "visuel": "déjà peint",
+    "ressource": { "id": "ecaille-toute-pareille", "nom": "Écaille toute pareille", "icone": "ecaille", "couleurs": ["#D9B23C", "#3F6B4A"] }
+  },
+  "invites": [],
+  "compagnon": {
+    "genre": "monture", "id": "tubermule", "nom": "Tubermule",
+    "jeu": "Tubercule + mule : aussi solide que l'un, aussi têtue que l'autre.",
+    "visuel": "Stocky friendly mule made of one big knobbly golden potato, smooth earthy skin with freckled eyes, mane and tail of pale green sprouts, woven jute saddle with rope stirrups, long floppy ears, stubborn half-smile.",
+    "obtention": "C'est elle que montait le Cavalier de l'Apocachips : bats-le trois fois, et elle se choisit un cavalier moins bruyant."
+  },
+  "decors": [
+    {
+      "id": "patacombes-mur-mur", "nom": "Mur-mûr", "usage": "obstacle", "bloquant": true, "hauteur": 1.4,
+      "visuel": "Low ossuary wall of neatly stacked ripe golden potatoes, a few set like round faces whispering to one another with hollow little eyes and pursed mouths, dark earth in the gaps, thin pale sprouts, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "patacombes-colonne-vertebrale", "nom": "Colonne vertébrale", "usage": "obstacle", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Round vault pillar made of flattened potatoes stacked like a giant spine, smooth golden-brown vertebrae with knobbly ridges, worn limestone base and capital, thin garland of green sprouts winding around, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "patacombes-gratincophage", "nom": "Gratincophage", "usage": "obstacle", "bloquant": true, "hauteur": 1,
+      "visuel": "Old stone sarcophagus topped with a thick bubbling potato gratin crust instead of a lid, crackled golden-brown cream spilling over the edge, carved limestone sides, wooden serving spoon stuck upright, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "patacombes-patates-a-l-oeil", "nom": "Patates à l'œil", "usage": "ambiance", "bloquant": false, "hauteur": 0.3,
+      "visuel": "Three small golden potatoes huddled together, each with one round curious eye wide open, thin pale sprouts like eyelashes, crumbs of dark earth, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "patacombes-epluchurne", "nom": "Épluchurne", "usage": "ambiance", "bloquant": false, "hauteur": 0.6,
+      "visuel": "Small glazed clay urn brimming with curled potato peelings like ribbons, warm brown pottery with a carved wave band, one long peel spiralling over the rim, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "patacombes-maison-en-robe-des-champs", "nom": "Maison en robe des champs", "usage": "village", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Cosy round house carved in one giant baked potato, crinkled brown skin peeled open like a coat around the door, fluffy pale walls inside glowing warmly, dented tin roof with a stubby chimney, jute curtains, isometric view, no ground."
+    },
+    {
+      "id": "patacombes-cornet-de-lueurs", "nom": "Cornet de lueurs", "usage": "village", "bloquant": true, "hauteur": 1.6,
+      "visuel": "Street lamp shaped like a tall woven paper cone full of thick golden fries glowing from within, twisted wrought-iron post, warm amber light, coarse grains of salt sparkling, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "patacombes-porte-a-flots", "nom": "La Porte-à-Flots", "usage": "donjon", "bloquant": true, "hauteur": 2.6,
+      "visuel": "Leaning limestone archway standing in a carved stone basin of clear turquoise water, two round sluice doors of verdigris bronze, side pillars of stacked golden potatoes, thin sheet of water sliding over the threshold, isometric view, no ground."
+    },
+    {
+      "id": "patacombes-nappe-phreatique", "nom": "La Nappe Phréatique", "usage": "remarquable", "bloquant": true, "hauteur": 2,
+      "visuel": "Huge round stone table carved from the rock, clear water welling up at its centre and falling evenly over the edge like a pleated lace tablecloth, turquoise folds, two worn stone benches beside it, isometric view, no ground."
+    }
+  ],
+  "recoltes": [
+    {
+      "id": "germes-de-discorde", "nom": "Germes de discorde", "metier": "cueilleur", "niveau": 162,
+      "visuel": "Tangle of pale potato sprouts caught in a quarrel, two knotted shoots pulling each other's leaves, violet tips, small green leaflets raised like fists, clod of dark earth at the root, isometric three-quarter view, no ground.",
+      "objet": { "id": "germe-reconcilie", "nom": "Germe réconcilié", "icone": "racine", "couleurs": ["#C9C27A", "#8A5FA0"] }
+    },
+    {
+      "id": "sel-pulcre", "nom": "Sel-pulcre", "metier": "saunier", "niveau": 164,
+      "visuel": "Row of white salt crystals grown like miniature chapels, tiny pointed roofs and arched niches, frosted edges, faint turquoise glints, base of dark damp stone, isometric three-quarter view, no ground.",
+      "objet": { "id": "sel-d-outre-tombe", "nom": "Sel d'outre-tombe", "icone": "sel-tas", "couleurs": ["#E9E4DA", "#BFE0DE"] }
+    },
+    {
+      "id": "ecrevisses-sans-fin", "nom": "Écrevisses-sans-fin", "metier": "pecheur", "niveau": 167,
+      "visuel": "Blue-grey crayfish with a long tail twisted into a perfect steel screw thread, bristling whiskers, two raised claws, perched on one wet limestone pebble, glossy clean shell, isometric three-quarter view, no ground.",
+      "objet": { "id": "queue-de-vis", "nom": "Queue de vis", "icone": "pince", "couleurs": ["#5B7C8A", "#C9D3D6"] }
+    }
+  ],
+  "cartes": [
+    {
+      "id": "patacombes.sous-chef-lieu", "nom": "Le Sous-Chef-Lieu", "pos": null, "role": "village", "traits": ["place", "etals", "grotte"],
+      "texte": "Le village du dessous, au pied de l'escalier de Grand-Étal : tout le monde y est l'adjoint de quelqu'un. À l'est, une arche mène à la Croisée des Mêmes-Chemins."
+    },
+    {
+      "id": "patacombes.croisee", "nom": "La Croisée des Mêmes-Chemins", "pos": null, "role": "sauvage", "traits": ["croisement", "grotte"],
+      "texte": "Quatre galeries, quatre fois la même : à l'ouest le Sous-Chef-Lieu, au nord le Purégatoire, à l'est la Friture-sur-la-Ligne, au sud le Cul-de-Sac-à-Patates."
+    },
+    {
+      "id": "patacombes.puregatoire", "nom": "Le Purégatoire", "pos": null, "role": "sauvage", "traits": ["grotte", "cimetiere"],
+      "texte": "On y attend de savoir si l'on finira en gratin ou en soupe. Au sud, la Croisée des Mêmes-Chemins ; au nord, le Dortoir en Robe-de-Chambre."
+    },
+    {
+      "id": "patacombes.dortoir", "nom": "Le Dortoir en Robe-de-Chambre", "pos": null, "role": "sauvage", "traits": ["grotte", "cour", "mur"],
+      "texte": "Mille pommes de terre y dorment, chacune dans sa niche, et il est défendu d'éplucher après dix heures. Une seule sortie, au sud, vers le Purégatoire."
+    },
+    {
+      "id": "patacombes.friture", "nom": "La Friture-sur-la-Ligne", "pos": null, "role": "sauvage", "traits": ["grotte", "chemin-EO"],
+      "texte": "Un long couloir où l'écho grésille si fort qu'on n'entend que la moitié des phrases. À l'ouest, la Croisée des Mêmes-Chemins ; à l'est, les Épluchettes."
+    },
+    {
+      "id": "patacombes.epluchettes", "nom": "Les Épluchettes", "pos": null, "role": "sauvage", "traits": ["grotte", "gouffre"],
+      "texte": "Les oubliettes d'autrefois, remplies d'épluchures à ras bord : on y tombe toujours, mais on rebondit. À l'ouest, la Friture-sur-la-Ligne ; au sud, la Nappe Phréatique."
+    },
+    {
+      "id": "patacombes.nappe-phreatique", "nom": "La Nappe Phréatique", "pos": null, "role": "remarquable", "traits": ["grotte", "lac"],
+      "texte": "Une table de pierre où l'eau est mise tous les jours, et bien repassée. Au nord, les Épluchettes ; à l'ouest, le Quai-ce-que-c'est."
+    },
+    {
+      "id": "patacombes.quai", "nom": "Le Quai-ce-que-c'est", "pos": null, "role": "entree-donjon", "traits": ["quai", "riviere-EO", "grotte"],
+      "texte": "Tout le monde s'arrête au bord de l'eau et pose la même question. À l'est, la Nappe Phréatique ; en barque, la porte des Cryptes Noyées."
+    },
+    {
+      "id": "patacombes.cul-de-sac", "nom": "Le Cul-de-Sac-à-Patates", "pos": null, "role": "sauvage", "traits": ["grotte", "mur"],
+      "texte": "La galerie s'arrête net contre un mur de sacs, et le plus vexé, c'est le mur. Une seule sortie, au nord, vers la Croisée des Mêmes-Chemins."
+    }
+  ],
+  "pnj": [
+    {
+      "id": "croquette-mort", "nom": "Croquette-Mort", "titre": "gardien des galeries", "carte": "patacombes.sous-chef-lieu", "role": "quete",
+      "visuel": "Thin solemn golden croquette standing upright, crunchy crumbed coat, tall black felt top hat with a trailing ribbon, tiny black bow tie, small brass lantern in one hand, long kind face with heavy eyelids.",
+      "caractere": "Il parle tout bas pour ne pas réveiller les patates, et il rit très fort, une fois par an."
+    },
+    {
+      "id": "la-dauphine", "nom": "La Dauphine", "titre": "future reine des lieux, elle attend", "carte": "patacombes.sous-chef-lieu", "role": "quete",
+      "classe": "patissorcier", "sexe": "f",
+      "caractere": "Ronde, dorée, gonflée d'orgueil : elle attend sa couronne depuis trois récoltes et n'a jamais voulu s'asseoir en attendant."
+    },
+    {
+      "id": "la-duchesse", "nom": "La Duchesse", "titre": "marchande de tout ce qui pousse dans le noir", "carte": "patacombes.sous-chef-lieu", "role": "marchand",
+      "classe": "traitreur", "sexe": "f",
+      "caractere": "Elle refait son chignon en spirale entre deux clients et ne parle d'argent qu'à voix basse."
+    },
+    {
+      "id": "cousin-germain", "nom": "Cousin Germain", "titre": "cousin de tout le monde, bricoleur du village", "carte": "patacombes.sous-chef-lieu", "role": "etabli",
+      "classe": "legumancien", "sexe": "h",
+      "caractere": "Il a toujours une idée qui germe, le plus souvent derrière l'oreille."
+    },
+    {
+      "id": "passe-puree", "nom": "Passe-Purée", "titre": "passeur de l'eau claire", "carte": "patacombes.quai", "role": "donjon", "classe": "merlanceur", "sexe": "h",
+      "caractere": "Sa barque est une passoire : il rame vite, et il écope encore plus vite."
+    }
+  ],
+  "donjon": {
+    "id": "cryptes-noyees", "nom": "Les Cryptes Noyées",
+    "salles": ["La Crypte Pareille", "L'Autre Crypte Pareille", "La Crypte Encore Pareille"], "salleBoss": "Le Grand Circuit",
+    "cle": { "id": "cle-psydre", "nom": "Clé-psydre" }, "carte": "patacombes.quai",
+    "defis": [
+      "Finir sans qu'aucun artisan ait été poussé par le courant.",
+      "Vaincre sans lancer un seul sort d'Éclair.",
+      "Bloquer le brochet trois fois avec un barrage de pommes de terre."
+    ]
+  },
+  "panoplie": {
+    "id": "panoplie-patachon", "nom": "Panoplie du Patachon", "couleurs": ["#8A6A42", "#C9A66B"],
+    "pieces": {
+      "toque": "Bonnet d'épluchures", "tablier": "La Robe des champs", "medaille": "L'Ordre de la Frite", "bague": "L'Œil-de-patate",
+      "ceinture": "Ceinture sac-à-patates", "sabots": "Sabots pommes-sautées"
+    }
+  },
+  "panoplieBoss": {
+    "id": "panoplie-circuit-court", "nom": "Panoplie du Circuit court", "couleurs": ["#3F6B4A", "#D9B23C"],
+    "pieces": { "toque": "Coiffe à rebrousse-écailles", "tablier": "Cotte tout-pareil", "medaille": "Le Revers de la médaille", "outil": "Brochette à brochet" },
+    "outilFamille": "harpon"
+  },
+  "quetes": {
+    "chapitre": {
+      "titre": "En avoir gros sur la patate", "donneur": "croquette-mort",
+      "etapes": [
+        "Descendre l'escalier de Grand-Étal jusqu'au Sous-Chef-Lieu, où Croquette-Mort chuchote que quelque chose tourne en rond, tout en bas.",
+        "À la Croisée des Mêmes-Chemins, marquer les quatre galeries à la craie ; le Compagnon du Tour, lui, en est déjà à son neuvième tour.",
+        "Au Dortoir en Robe-de-Chambre, rendormir les patates réveillées par les vagues et désamorcer trois Patates-Chaudes.",
+        "À la Nappe Phréatique, regarder l'eau sans faire de bruit : la même vague, au même endroit, toutes les sept minutes.",
+        "Au Quai-ce-que-c'est, obtenir une Clé-psydre auprès de Passe-Purée et traverser avant que sa barque ne coule.",
+        "Entrer dans les Cryptes Noyées et faire sortir le Brochet-Doré de son circuit."
+      ]
+    },
+    "secondaires": [
+      {
+        "titre": "Le trône à trois pieds", "donneur": "la-dauphine",
+        "resume": "La Dauphine et la Duchesse, qui sont cousines, se disputent le seul fauteuil du village, et il lui manque un pied. Départage-les au concours du plus beau chignon, ou fabrique un deuxième fauteuil et sauve la famille."
+      },
+      {
+        "titre": "Passer la patate chaude", "donneur": "cousin-germain",
+        "resume": "Cousin Germain a reçu une Patate-Chaude par erreur, et depuis ce matin elle a fait le tour du village. Accompagne-la de main en main jusqu'aux Épluchettes : personne n'a le droit de la garder plus d'un tour."
+      },
+      {
+        "titre": "Mené en bateau", "donneur": "passe-puree",
+        "resume": "La barque de Passe-Purée fuit par cent huit trous, et il refuse d'en changer : elle lui vient de sa grand-mère. Récolte de quoi en boucher cent sept, et laisse-lui le dernier, c'est par là qu'il regarde les écrevisses."
+      }
+    ]
+  },
+  "liberee": "L'eau claire s'est retirée des cryptes, et le Sous-Chef-Lieu a accroché une lanterne à chaque croisement : aucune ne ressemble à une autre, et plus personne ne se perd. Le brochet tourne toujours, mais dans l'autre sens et en prenant son temps, et Croquette-Mort règle sa montre dessus.",
+  "secrets": [
+    "Au Cul-de-Sac-à-Patates, une pomme de terre du mur est froide et bien lisse : c'est un bouton, et derrière le mur attendent un lit de camp, un jeu de dames et un coffre.",
+    "À la Croisée des Mêmes-Chemins, faire quatre fois de suite l'aller-retour par la même galerie, sans se tromper : au cinquième passage, quelqu'un a laissé un mot et un goûter au milieu du croisement."
+  ]
+}

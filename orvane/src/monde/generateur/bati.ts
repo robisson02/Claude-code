@@ -10,7 +10,7 @@ import { appliquerTraits, installerVillage, leverRelief, prevoirRiviere } from '
 import {
   amenagerPlace, borderDeMaisons, cercle, dansRect, deposer, devantures, dresserMerveille, dresserPorte, eleverRuines, equiperVillage, planterChamps, poserMaison, rangDEtals
 } from './structures';
-import { ARENE, CHEMIN, EAU, MASSE, PLEIN, PONT, RESERVE, SOL, STRUCTURE, VIDE } from './toile';
+import { ARENE, BORDURE, CHEMIN, EAU, MASSE, PLEIN, PONT, RESERVE, SOL, STRUCTURE, VIDE } from './toile';
 import { type Point, type Trace, courbe, distanceTrace, ligne } from './traces';
 
 const RAC = Math.SQRT2;
@@ -160,10 +160,10 @@ export function composerVille(e: Ebauche): void {
   prevoirRiviere(e);
   const large = village || role === 'remarquable' ? 11 : e.traits.has('place') || e.traits.has('croisement') ? 9 : 8, place = autourDe(c.u, c.v, large - alea.entier(0, 1), large - alea.entier(0, 1));
   e.centre = ouvrirRect(e, place);
-  for (const s of ctx.sorties) rueAvecPont(e, pointSortie(s, 1), [e.centre.u, e.centre.v], e.style.chemin + 0.2);
-  if (esplanade) { const r = autourDe(esplanade.u, esplanade.v, 7, 6); ouvrirRect(e, r); rue(e, centreRect(r), [e.centre.u, e.centre.v], 1.6); }
+  for (const s of ctx.sorties) rueAvecPont(e, pointSortie(s, 1), [e.centre.u, e.centre.v], e.style.chemin);
+  if (esplanade) { const r = autourDe(esplanade.u, esplanade.v, 7, 6); ouvrirRect(e, r); rue(e, centreRect(r), [e.centre.u, e.centre.v], 1.2); }
   // Une seconde petite place au bord d'une rue
-  if (!village && !esplanade && role !== 'remarquable') { const s = e.centre.u > 0 ? -1 : 1, r = autourDe(s * 5.5, alea.chance(0.5) ? 11 : 44, 6, 6); ouvrirRect(e, r); rue(e, centreRect(r), [e.centre.u, e.centre.v], 1.5); }
+  if (!village && !esplanade && role !== 'remarquable') { const s = e.centre.u > 0 ? -1 : 1, r = autourDe(s * 5.5, alea.chance(0.5) ? 11 : 44, 6, 6); ouvrirRect(e, r); rue(e, centreRect(r), [e.centre.u, e.centre.v], 1.2); }
   creuserFosse(e);
   for (const f of e.travaux) f();
   e.travaux = [];
@@ -195,7 +195,7 @@ function murets(e: Ebauche, part: number): void {
   const { t, cat, bruit } = e;
   for (const i of CASES) {
     if (!t.libre(i) || t.a(i, STRUCTURE | ARENE)) continue;
-    const no = VOISINES[i * 4 + 2]!, ne = VOISINES[i * 4 + 3]!, rueNO = no >= 0 && t.a(no, CHEMIN | ARENE) && t.t[no] === SOL, rueNE = ne >= 0 && t.a(ne, CHEMIN | ARENE) && t.t[ne] === SOL;
+    const no = VOISINES[i * 4 + 2]!, ne = VOISINES[i * 4 + 3]!, rueNO = t.estSol(no) && t.a(no, BORDURE | ARENE), rueNE = t.estSol(ne) && t.a(ne, BORDURE | ARENE);
     if (rueNO === rueNE || bruit(CU[i]!, CV[i]!, 5) > part * 2 - 1.25) continue;
     t.poser(cat.mur, i, { flou: 0, miroir: rueNO });
   }
@@ -205,7 +205,7 @@ function lampadaires(e: Ebauche, pas: number): void {
   const { t, cat } = e, poses: number[] = [];
   for (const i of CASES) {
     if (!t.libre(i) || t.a(i, STRUCTURE) || t.issues(i) < 2 || cat.lampe.hauteur > t.hautMax(i) + 1.4) continue;
-    if (t.ouvert[i]! > 1.6 || t.ouvert[i]! < -0.9 || poses.some(p => Math.hypot(CU[p]! - CU[i]!, CV[p]! - CV[i]!) < pas)) continue;
+    if (t.ouvert[i]! > 2.3 || t.ouvert[i]! < -0.9 || poses.some(p => Math.hypot(CU[p]! - CU[i]!, CV[p]! - CV[i]!) < pas)) continue;
     if (t.poser(cat.lampe, i, { flou: 0 })) poses.push(i);
   }
 }
@@ -441,6 +441,7 @@ export function composerSalle(e: Ebauche): void {
   if (coupe) for (const i of CASES) if (coins(i)) { t.ouvert[i] = 1; t.marque[i]! &= ~ARENE; }
   if (coupe) t.mesurerRecul();
   murer(e, { epais: 2 });
+  if (suivantY) entree(e, indice(seuil.x + 1, seuil.y + 1), indice(seuil.x + 1, seuil.y + 2)); else entree(e, indice(seuil.x + 1, seuil.y + 1), indice(seuil.x + 2, seuil.y + 1));
   const allee = (i: number): boolean => t.t[i] === SOL && (suivantY ? Math.abs(xDe(i) - Math.floor(mx)) <= 1 : Math.abs(yDe(i) - Math.floor(my)) <= 1);
   t.peindreCases(sols.chemin, allee, 1);
   t.peindreCases(sols.second, i => t.t[i] === SOL && !allee(i) && (Math.min(xDe(i) - r.x, yDe(i) - r.y, r.x + r.l - 1 - xDe(i), r.y + r.h - 1 - yDe(i)) < 1), 0.9);
@@ -468,24 +469,38 @@ export function composerSalle(e: Ebauche): void {
   poserAbris(e, { ...e.centre, r: e.centre.r * 1.05 }, boss ? 3 : 4, { modeles: cat.obstacles.filter(m => m.hauteur <= 1.6) });
 }
 
-/** Une pièce : comptoir, étagères au fond, table au milieu. */
+/** Par où l'on est entré : le seuil et le mur juste derrière. */
+function entree(e: Ebauche, seuil: number, mur: number): void {
+  if (seuil < 0 || mur < 0 || e.t.t[seuil] !== SOL) return;
+  if (e.t.t[mur] === VIDE) { e.t.t[mur] = PLEIN; e.t.franche[mur] = e.sols.flancs; }
+  if (e.t.t[mur] === PLEIN) e.scenes.porte = { i: mur, acces: seuil };
+}
+
+/** Une pièce : comptoir au fond, étagères le long des murs, établi, tapis. Large ou profonde, dans un sens ou dans l'autre. */
 export function composerInterieur(e: Ebauche): void {
-  const { t, cat, sols, ctx } = e, r = autourDe(0, 27, 9, 8);
+  const { t, cat, sols, ctx, alea } = e, l = alea.entier(8, 10), h = alea.entier(7, 9), retourne = alea.chance(0.5), r = retourne ? autourDe(0, 27, h, l) : autourDe(0, 27, l, h);
+  // (a, b) : a le long du mur du fond, b vers la porte
+  const en = (a: number, b: number): number => (retourne ? indice(r.x + b, r.y + a) : indice(r.x + a, r.y + b)), seuil = alea.entier(2, l - 3), cote = alea.chance(0.5);
   e.arenes = [];
   e.centre = ouvrirRect(e, r);
-  const mx = r.x + 4, porte = { x: mx - 1, y: r.y + r.h, l: 2, h: 1 };
-  t.ouvrir(distanceRect(porte), CHEMIN);
+  t.ouvrir(distanceRect(retourne ? { x: r.x + h, y: r.y + seuil, l: 1, h: 2 } : { x: r.x + seuil, y: r.y + h, l: 2, h: 1 }), CHEMIN);
   t.mesurerRecul();
   murer(e, { epais: 1.6 });
-  for (const i of CASES) if (t.t[i] === SOL && !ctx.biome.sols.base.includes('dalle')) t.franche[i] = MATIERE_PLANCHES;
-  t.peindreCases(sols.chemin, i => dansRect({ x: mx - 1, y: r.y + 3, l: 3, h: 3 })(i), 1);
-  // Le comptoir coupe la pièce ; le marchand se tient au bout
-  for (let k = 0; k < 4; k++) t.poser(k % 3 === 0 ? COMMUNS.caisse : cat.etal, indice(r.x + 1 + k, r.y + 2), { flou: 0, miroir: false, echelle: 0.8 });
-  const m = indice(r.x + 5, r.y + 2); if (m >= 0) e.places.push({ genre: 'etal', i: m });
+  entree(e, en(seuil, h), en(seuil, h + 1));
+  if (!ctx.biome.sols.base.includes('dalle')) for (const i of CASES) if (t.t[i] === SOL) t.franche[i] = MATIERE_PLANCHES;
+  // Un tapis devant l'entrée : la matière des chemins du pays
+  const tapis = new Set<number>(); for (let b = h - 4; b < h - 1; b++) for (let a = seuil - 1; a < seuil + 3; a++) tapis.add(en(a, b));
+  for (const i of tapis) if (i >= 0 && t.t[i] === SOL) t.franche[i] = '';
+  t.peindreCases(sols.chemin, i => tapis.has(i), 1);
+  // Le comptoir part d'un mur ; le marchand se tient au bout
+  const place = (a: number): number => (cote ? a : l - 1 - a);
+  for (let k = 0; k < 4; k++) t.poser(k % 3 === 0 ? COMMUNS.caisse : cat.etal, en(place(1 + k), 2), { flou: 0, miroir: retourne, echelle: 0.8 });
+  e.places.push({ genre: 'etal', i: en(place(5), 2) });
   adosser(e, 1, [...cat.caisses, ...cat.empilables], 0.75);
-  t.poser(COMMUNS.etabli, indice(r.x + 6, r.y + 5), { flou: 0 });
-  const b = indice(r.x + 6, r.y + 6); if (b >= 0) e.places.push({ genre: 'etabli', i: b });
-  t.poser(cat.lampe.hauteur < 2 ? cat.lampe : COMMUNS.lanterne, indice(r.x + 1, r.y + r.h - 1), { flou: 0 });
+  const bout = place(l - 3); let etabli = -1;
+  for (const [a, b] of [[bout, h - 3], [bout, h - 2], [place(1), h - 2]] as const) if (etabli < 0 && !t.a(en(a, b), CHEMIN) && t.poser(COMMUNS.etabli, en(a, b), { flou: 0 })) etabli = en(a, b);
+  if (etabli >= 0) for (const i of [VOISINES[etabli * 4 + 3]!, VOISINES[etabli * 4 + 2]!, VOISINES[etabli * 4 + 1]!]) if (t.libre(i)) e.places.push({ genre: 'etabli', i });
+  t.poser(cat.lampe.hauteur < 2 ? cat.lampe : COMMUNS.lanterne, en(place(0), h - 1), { flou: 0 });
 }
 
 /** Les fosses et leurs bords dans les lieux taillés : distance exportée pour les placements. */

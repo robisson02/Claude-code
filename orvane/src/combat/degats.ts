@@ -83,7 +83,7 @@ export function infliger(etat: Etat, cible: Acteur, valeur: number, coup: Coup, 
     ...(coup.ecrasement ? { ecrasement: true } : {}), ...(coup.rebond ? { rebond: true } : {}), ...(coup.etat ? { etat: coup.etat } : {}),
     ...(coup.objet ? { objet: coup.objet } : {}), ...(raison ? { raison } : {})
   });
-  if (valeur > 0) noterElement(etat, coup);
+  if (valeur > 0 && !coup.ecrasement) noterElement(etat, coup.source, coup.element);
   if (cible.victuailles <= 0) tomber(etat, cible, coup, ev);
   apresDegats(etat, cible, valeur, pris, coup, ev);
   return pris;

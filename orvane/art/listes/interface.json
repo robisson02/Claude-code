@@ -1,0 +1,130 @@
+[
+ {
+  "id": "ui-matieres",
+  "genre": "sols",
+  "grille": "4x3",
+  "cases": [
+   {
+    "nom": "ui-parchemin",
+    "visuel": "warm cream baking parchment paper with very faint fibres"
+   },
+   {
+    "nom": "ui-kraft",
+    "visuel": "light brown kraft paper with fine fibres"
+   },
+   {
+    "nom": "ui-bois",
+    "visuel": "medium brown oiled oak planks, straight horizontal planks with fine grain"
+   },
+   {
+    "nom": "ui-bois-sombre",
+    "visuel": "dark walnut wood, continuous fine horizontal grain"
+   },
+   {
+    "nom": "ui-ardoise",
+    "visuel": "dark charcoal school slate with faint chalk dust"
+   },
+   {
+    "nom": "ui-lin",
+    "visuel": "natural beige linen cloth, tight regular weave"
+   },
+   {
+    "nom": "ui-vichy",
+    "visuel": "red and white gingham tablecloth, small regular checks"
+   },
+   {
+    "nom": "ui-cuivre",
+    "visuel": "hammered warm copper, small regular dents"
+   },
+   {
+    "nom": "ui-marbre",
+    "visuel": "cream marble with very soft pale veins"
+   },
+   {
+    "nom": "ui-cuir",
+    "visuel": "brown stitched leather, fine even pebbled grain without any stitching"
+   },
+   {
+    "nom": "ui-croute",
+    "visuel": "golden bread crust, fine crackled texture with flour dust"
+   },
+   {
+    "nom": "ui-velours",
+    "visuel": "deep green velvet, soft even nap"
+   }
+  ]
+ },
+ {
+  "id": "ui-ornements",
+  "genre": "ui",
+  "grille": "4x4",
+  "haut": 460,
+  "cases": [
+   {
+    "nom": "ui-cadre-coin",
+    "visuel": "ornate corner piece of a carved wooden picture frame with wheat ears, top left corner"
+   },
+   {
+    "nom": "ui-cadre-haut",
+    "visuel": "straight horizontal section of the same carved wooden frame with wheat ears"
+   },
+   {
+    "nom": "ui-ruban",
+    "visuel": "wide red ribbon banner with folded ends, empty"
+   },
+   {
+    "nom": "ui-ruban-or",
+    "visuel": "wide golden ribbon banner with folded ends, empty"
+   },
+   {
+    "nom": "ui-sceau",
+    "visuel": "round red wax seal with a wheat ear stamped in it"
+   },
+   {
+    "nom": "ui-medaillon",
+    "visuel": "round golden medallion frame, empty dark centre"
+   },
+   {
+    "nom": "ui-bouton-pain",
+    "visuel": "wide rounded button made of golden bread crust, smooth empty centre"
+   },
+   {
+    "nom": "ui-bouton-cuivre",
+    "visuel": "wide rounded button made of polished copper, smooth empty centre"
+   },
+   {
+    "nom": "ui-bouton-ardoise",
+    "visuel": "wide rounded button made of dark slate with a thin wooden rim, empty centre"
+   },
+   {
+    "nom": "ui-assiette",
+    "visuel": "round white porcelain plate with a thin gold rim seen from directly above, empty"
+   },
+   {
+    "nom": "ui-planche",
+    "visuel": "small wooden cutting board with a hanging hole, empty"
+   },
+   {
+    "nom": "ui-etiquette",
+    "visuel": "blank cream price tag with a string and metal eyelet"
+   },
+   {
+    "nom": "ui-pince",
+    "visuel": "wooden clothes peg"
+   },
+   {
+    "nom": "ui-epis",
+    "visuel": "two crossed ears of wheat tied with a small red ribbon"
+   },
+   {
+    "nom": "ui-toque-or",
+    "visuel": "golden chef's hat emblem"
+   },
+   {
+    "nom": "ui-fleche",
+    "visuel": "chunky curved arrow made of golden pastry pointing down"
+   }
+  ],
+  "prompt": "Sheet of interface ornaments for a cosy fantasy cooking game: 16 separate pieces.\n\nLayout: a strict grid of 4 columns by 4 rows, one piece per cell, centred, with clear empty margins; no piece touches another or the edges.\n\nView: every piece is seen flat, straight from the front, no perspective.\n\nStyle: hand-painted game interface art with rich tactile materials (wood, bread crust, copper, wax, porcelain), soft light from the upper left, thin dark brown outline, crisp clean edges.\n\nRow 1:\n1. ornate corner piece of a carved wooden picture frame with wheat ears, top left corner.\n2. straight horizontal section of the same carved wooden frame with wheat ears.\n3. wide red ribbon banner with folded ends, empty.\n4. wide golden ribbon banner with folded ends, empty.\nRow 2:\n5. round red wax seal with a wheat ear stamped in it.\n6. round golden medallion frame, empty dark centre.\n7. wide rounded button made of golden bread crust, smooth empty centre.\n8. wide rounded button made of polished copper, smooth empty centre.\nRow 3:\n9. wide rounded button made of dark slate with a thin wooden rim, empty centre.\n10. round white porcelain plate with a thin gold rim seen from directly above, empty.\n11. small wooden cutting board with a hanging hole, empty.\n12. blank cream price tag with a string and metal eyelet.\nRow 4:\n13. wooden clothes peg.\n14. two crossed ears of wheat tied with a small red ribbon.\n15. golden chef's hat emblem.\n16. chunky curved arrow made of golden pastry pointing down."
+ }
+]

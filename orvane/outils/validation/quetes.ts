@@ -2,7 +2,7 @@
 import type { ActionDialogue, ObjectifDef, QueteDef } from '../../src/types/contenu';
 import { BLE, XP } from '../courbes';
 import { satisfaire } from './conditions';
-import { champ, fourchetteDeZone, niveauDeZone, ref, verifierNiveau, zoneAVenir, type Contexte, type Entree } from './contenu';
+import { champ, fourchetteDeZone, ref, verifierNiveau, zoneAVenir, type Contexte, type Entree } from './contenu';
 import { exigerObjet, type Obtention } from './obtention';
 import { suggestion, type Lieu } from './rapport';
 
@@ -240,4 +240,3 @@ function succes(x: Contexte): void {
     if (k.type === 'cartes') for (const id of k.cartes) ref(x, c.cartes, id, l, 'la carte');
   }
 }
-export { niveauDeZone };

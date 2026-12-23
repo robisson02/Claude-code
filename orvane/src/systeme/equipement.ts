@@ -66,8 +66,8 @@ const statsDe = (artisan: Artisan, p: Emplacement): Stats => (artisan.equipement
 /** Pièces retirées parce que des points ont été repris : elles se remettent seules quand leur condition redevient vraie. */
 const aRemettre = new WeakMap<Artisan, { place: Emplacement; uid: string }[]>();
 
-/** Remet au sac ce dont la condition n'est plus vraie ; une pièce retirée peut en entraîner d'autres. */
-export function retirerInvalides(artisan: Artisan): { place: Emplacement; uid: string }[] {
+/** Remet au sac ce dont la condition n'est plus vraie ; une pièce retirée peut en entraîner d'autres. `dire` : comment le faire savoir. */
+export function retirerInvalides(artisan: Artisan, dire: (texte: string) => void = annoncer): { place: Emplacement; uid: string }[] {
   const retirees: { place: Emplacement; uid: string }[] = [];
   for (let i = 0; i < EMPLACEMENTS.length; i++) {
     const trop = pieces(artisan.equipement).map(([place, o]) => ({ place, o, raison: empechement(artisan, o, sans(artisan.equipement, place)) })).find(x => x.raison);
@@ -75,7 +75,7 @@ export function retirerInvalides(artisan: Artisan): { place: Emplacement; uid: s
     delete artisan.equipement[trop.place];
     ranger(artisan.sac, trop.o, porte(artisan));
     retirees.push({ place: trop.place, uid: trop.o.uid });
-    annoncer(`Retour au sac : ${trop.raison}`);
+    dire(`Retour au sac : ${trop.raison}`);
   }
   return retirees;
 }

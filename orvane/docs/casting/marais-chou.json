@@ -1,0 +1,283 @@
+{
+  "zone": "marais-chou", "nom": "Le Marais-Chou", "niveaux": [90, 96],
+  "ambiance": "Une lumière de petit matin tamisée par la brume, une odeur de terre mouillée et de persil, des perches qui clapotent, et des choux qui grincent dès qu'on les frôle.",
+  "palette": { "dominante": "#5F8F5A", "appui": "#3C3A2A", "accent": "#7A4F8F", "ciel": ["#A9BFB4", "#E9E8CE"], "ombre": "#23302A" },
+  "lumiere": { "jour": "#EEF7EA", "soir": "#E6C9A8", "nuit": "#7F95B5" },
+  "meteo": "brume",
+  "panorama": "Wide painted market-garden marsh in early morning mist: in the foreground a still dark-green canal with duckweed, leek reeds and an empty flat wooden barge, in the middle floating vegetable plots, endless rows of frilly blue-green and purple cabbages, drooping willows and a cabbage-roofed cottage, far away one cathedral-sized cabbage fading into low pale fog, soft lemon sunlight breaking through.",
+
+  "sols": [
+    {
+      "id": "marais-chou-persil", "nom": "mousse de persil", "usage": "base",
+      "visuel": "Seamless top-down carpet of dense curly parsley moss, deep fresh green with bluish hollows, tight frilly leaflets packed like thick soft wool, tiny dew beads evenly spread, springy damp texture, flat light."
+    },
+    {
+      "id": "marais-chou-terreau", "nom": "terreau noir", "usage": "secondaire",
+      "visuel": "Seamless top-down rich black-brown potting soil, moist crumbly grains combed in soft shallow regular furrows, fine pale root hairs and tiny straw flecks mixed in, dark velvety texture, perfectly even, flat light."
+    },
+    {
+      "id": "marais-chou-poireaux", "nom": "chemin de poireaux", "usage": "chemin",
+      "visuel": "Seamless top-down corduroy path of leeks laid tightly side by side, smooth glossy stems shading from ivory to fresh green, fine lengthwise ribs, a little dark mud in the joints, regular and even, flat light."
+    },
+    {
+      "id": "marais-chou-canal", "nom": "canal aux lentilles", "usage": "eau",
+      "visuel": "Seamless top-down surface of still dark-green canal water, evenly covered with tiny round bright green duckweed like floating lentils, bottle-green depth showing in the gaps, soft morning gleam."
+    }
+  ],
+
+  "monstres": [
+    {
+      "id": "chou-fleur", "nom": "Chou-Fleur", "jeu": "Le chou qui se prend pour une fleur.", "nouveau": false, "rare": false, "role": "soigneur",
+      "comportement": "soigne", "famille": "legume", "taille": 0.9, "element": "S", "visuel": "déjà peint",
+      "sorts": [
+        "Dites-le avec des choux : il offre un bouquet à un ami, qui reprend des Victuailles.",
+        "Un peu, beaucoup… : il effeuille un artisan, et lui retire un bonus à chaque pétale.",
+        "S'épanouir : si personne ne l'a touché de tout le tour, il s'ouvre en grand, et ses soins montent d'un cran."
+      ],
+      "ressource": { "id": "petale-de-chou-fleur", "nom": "Pétale de chou-fleur", "icone": "fleur", "couleurs": ["#F7F2DF", "#7FA36A"] }
+    },
+    {
+      "id": "navet-tueur", "nom": "Navet-tueur", "jeu": "Navet + tueur, et « navetteur » : il fait l'aller-retour entre vous et la brume.", "nouveau": false,
+      "rare": false, "role": "embusque", "comportement": "embusque", "famille": "legume", "taille": 0.95, "element": "C", "visuel": "déjà peint",
+      "sorts": [
+        "La Navette : il part de sa place, frappe, et rentre chez lui dans le même tour.",
+        "Coup de navet : dans le dos, ça compte double.",
+        "Heure de pointe : plus il y a de Navets-tueurs sur le terrain, plus ils sont pressés ; 1 Pas de plus par collègue."
+      ],
+      "ressource": { "id": "ticket-de-navette", "nom": "Ticket de navette", "icone": "ticket", "couleurs": ["#F1E8F5", "#8A4F8F"] }
+    },
+    {
+      "id": "artichaut-chaud", "nom": "Artichaut-chaud", "jeu": "Un cœur d'artichaut qui prend feu, et qui s'enflamme pour un rien.", "nouveau": false, "rare": false,
+      "role": "tireur", "comportement": "tire", "famille": "legume", "taille": 1, "element": "F", "visuel": "déjà peint",
+      "sorts": [
+        "Cœur à prendre : il tombe amoureux du dernier qui l'a touché, et lui tire dessus en premier.",
+        "Feuille à feuille : il lance trois feuilles brûlantes, une par cible ; il lui en reste toujours.",
+        "Retour de flamme : frappé au contact, il s'embrase et Brûle son voisin."
+      ],
+      "ressource": { "id": "feuille-roussie", "nom": "Feuille roussie", "icone": "feuille", "couleurs": ["#7A8B4A", "#C8582E"] }
+    },
+    {
+      "id": "brocolin-maillard", "nom": "Brocolin-Maillard",
+      "jeu": "Brocoli + colin-maillard : les yeux bandés, il cherche à tâtons, et il finit toujours par trouver quelqu'un.", "nouveau": true, "rare": false,
+      "role": "controleur", "comportement": "colle", "famille": "legume", "taille": 1, "element": "S",
+      "visuel": "Round-headed broccoli creature walking with arms stretched out, dense bumpy blue-green floret hair, thick pale stem body, checked tea towel knotted over its eyes, tongue sticking out in concentration, small root feet on tiptoe.",
+      "sorts": [
+        "À tâtons : il avance les bras tendus et attrape le premier qu'il touche, ami ou ennemi ; Enraciné un tour.",
+        "« C'est toi le chat ! » : il passe son bandeau à sa cible, Aveuglée un tour, et c'est elle qui cherche.",
+        "« Tu chauffes ! » : dès qu'un artisan passe tout près, il se tourne vers lui et gagne 1 Pas."
+      ],
+      "ressource": { "id": "bandeau-a-carreaux", "nom": "Bandeau à carreaux", "icone": "tissu", "couleurs": ["#F4F0E4", "#5E8C5A"] }
+    },
+    {
+      "id": "crapotiron", "nom": "Crapotiron", "jeu": "Crapaud + potiron : assis au bord du canal, il attend que le dîner vienne à lui.", "nouveau": true, "rare": false,
+      "role": "tank", "comportement": "colle", "famille": "amphibien", "taille": 1.2, "element": "T",
+      "visuel": "Huge squat toad shaped like a ribbed pumpkin, bright orange waxy skin with small warty bumps, curly green stem and one leaf worn like a hat, golden eyes, very wide satisfied mouth, webbed feet, puffed pale throat.",
+      "sorts": [
+        "Donner sa langue au chou : il la lance à trois cases, attrape une cible et la ramène au contact.",
+        "Plus gros que le bœuf : il gonfle à chaque coup reçu et gagne un bouclier ; au quatrième, il éclate de rire et dégonfle.",
+        "Que des pépins : il crache ses graines en cône ; ça pique, et ça retire 1 Pas à qui marche dessus."
+      ],
+      "ressource": { "id": "pepin-de-crapotiron", "nom": "Pépin de crapotiron", "icone": "graines", "couleurs": ["#F0E3C0", "#D9772A"] }
+    },
+    {
+      "id": "feve-follet", "nom": "Fève-Follet", "jeu": "Fève + feu follet : il fait courir tous les chercheurs de fèves, et ce n'est jamais celle qu'on croit.",
+      "nouveau": true, "rare": true, "role": "embusque", "comportement": "fuit", "famille": "legende", "taille": 0.95, "element": "C",
+      "visuel": "Mischievous broad-bean sprite, plump pale-green bean body with a cheeky face, fuzzy split pod worn as a hooded cloak, swirl of solid jade-green flame for hair, tiny lantern carved from a dried bean, caught mid-hop, finger on its lips.",
+      "sorts": [
+        "« Par ici ! » : il danse au bord de la brume et attire d'une case tous ceux qui le regardent.",
+        "Trois petites lumières : il se dédouble deux fois ; une seule des trois est la bonne, et elle rigole.",
+        "« Qui a la fève ? » : il se cache dans l'un de ses amis ; qui frappe le bon devient roi du tour et gagne 1 CM."
+      ],
+      "ressource": { "id": "cosse-follette", "nom": "Cosse follette", "icone": "gousse", "couleurs": ["#8FC27A", "#E9F5C8"] }
+    }
+  ],
+  "boss": {
+    "id": "grande-frayeur", "nom": "La Grande Frayeur", "titre": "Le Grand Méchant Flou", "taille": 2.3, "visuel": "déjà peint",
+    "ressource": { "id": "sueur-froide", "nom": "Sueur froide", "icone": "fiole", "couleurs": ["#A9C7C9", "#5E8C5A"] }
+  },
+  "invites": [],
+  "compagnon": {
+    "genre": "mascotte", "id": "chou-cas", "nom": "Chou-Cas", "jeu": "Choucas + chou : un petit oiseau violet, né dans un chou, comme tout le monde.",
+    "visuel": "Small round jackdaw whose plumage is overlapping purple red-cabbage leaves with crisp white veins, pale silver eyes, tiny dark beak holding a shiny brass button, frilly leaf crest, chest puffed up, head tilted.",
+    "obtention": "Un œuf violet attend derrière la septième feuille du Chou-lossal ; il éclôt dans la poche de qui marche sans faire de bruit."
+  },
+
+  "decors": [
+    {
+      "id": "marais-chou-saule-meuniere", "nom": "Saule-Meunière", "usage": "obstacle", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Weeping willow with long drooping strands of curly parsley, pale trunk dusted with white flour, thin lemon slices hanging among the strands, golden buttery drips, melancholy stoop, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "marais-chou-mon-p-tit-chou", "nom": "Mon P'tit Chou", "usage": "obstacle", "bloquant": true, "hauteur": 1.3,
+      "visuel": "Savoy cabbage as big as a cart, crinkled blue-green leaves with pale raised veins, outer leaves drooping like a skirt, tightly folded heart, fat dew beads, one tiny snail, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "marais-chou-poiroseaux", "nom": "Poiroseaux", "usage": "obstacle", "bloquant": true, "hauteur": 1.8,
+      "visuel": "Dense clump of towering leeks growing like reeds, clean white shafts, fanned ribbed blue-green leaves, two brown velvety cattail heads, beard-like roots gripping a small tuft of mud, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "marais-chou-nenufarci", "nom": "Nénufarci", "usage": "ambiance", "bloquant": false, "hauteur": 0.35,
+      "visuel": "Round glossy green lily pad carrying a small stuffed tomato instead of a flower, red skin lid tipped like a hat, golden breadcrumb filling, drops of dew, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "marais-chou-fans-de-carottes", "nom": "Fans-de-Carottes", "usage": "ambiance", "bloquant": false, "hauteur": 0.5,
+      "visuel": "Three fat orange carrots half pulled out of a pinch of soil, feathery green tops raised high like the arms of a cheering crowd, little roots spread like toes, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "marais-chou-chou-miere", "nom": "Chou-mière", "usage": "village", "bloquant": true, "hauteur": 2.5,
+      "visuel": "Small cottage with whitewashed wattle walls and a roof made of one enormous upside-down cabbage, crinkled leaves drooping over tiny lit windows, crooked clay-pot chimney, rubber boots by the door, isometric view, no ground."
+    },
+    {
+      "id": "marais-chou-barquette", "nom": "Barquette du marché", "usage": "village", "bloquant": true, "hauteur": 1.4,
+      "visuel": "Flat-bottomed wooden market boat used as a stall, crates of radishes, leeks and lettuces in neat rows, patched green awning on two poles, rope tied to a mossy mooring post, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "marais-chou-grille-du-potager", "nom": "La Grille du Potager Brumisé", "usage": "donjon", "bloquant": true, "hauteur": 2.7,
+      "visuel": "Greenhouse gateway of dark green iron and fogged glass panes, two long straw-stuffed burlap sleeves crossed over it like a barrier, brass mist nozzles along the arch, dry vines, big crate-wood hat on top, isometric view, no ground."
+    },
+    {
+      "id": "marais-chou-chou-lossal", "nom": "Le Chou-lossal", "usage": "remarquable", "bloquant": true, "hauteur": 4,
+      "visuel": "Cathedral-sized cabbage, monumental crinkled blue-green leaves rising like buttresses, small wooden door and round windows cut in its heart, spiral staircase of celery stalks, tiny bronze bell on top, violet shadows in the folds, isometric view, no ground."
+    }
+  ],
+
+  "recoltes": [
+    {
+      "id": "touffe-de-cressondo", "nom": "Touffe de cressondo", "metier": "cueilleur", "niveau": 90,
+      "visuel": "Cushion of watercress growing in rising steps, from tiny on the left to very tall on the right like organ pipes, glossy round dark-green leaves, hair-fine white roots, water drops, isometric three-quarter view, no ground.",
+      "objet": { "id": "cressondo", "nom": "Cressondo", "icone": "herbes", "couleurs": ["#3F7A4A", "#BFE0A0"] }
+    },
+    {
+      "id": "nappe-de-lentilles", "nom": "Nappe de lentilles", "metier": "pecheur", "niveau": 92,
+      "visuel": "Wicker landing net resting on a thick cushion of bright green duckweed, every leaf a tiny glossy round lens catching the light, one blue dragonfly perched on the rim, isometric three-quarter view, no ground.",
+      "objet": { "id": "lentilles-a-perte-de-vue", "nom": "Lentilles à perte de vue", "icone": "graines", "couleurs": ["#7FC36A", "#D8F0C0"] }
+    },
+    {
+      "id": "rigole-a-riz", "nom": "Rigole à riz", "metier": "moissonneur", "niveau": 94,
+      "visuel": "Short mossy wooden trough planted with ripe rice, drooping golden panicles shaking as if laughing, bright green blades, round pale grains spilled along the rim, isometric three-quarter view, no ground.",
+      "objet": { "id": "riz-gole", "nom": "Riz-gole", "icone": "epis", "couleurs": ["#E3C76A", "#F6F0DC"] }
+    },
+    {
+      "id": "saule-dat", "nom": "Saule-dat", "metier": "bucheron", "niveau": 96,
+      "visuel": "Stubby pollard willow standing bolt upright like a little sentry, round knobbly head bristling with straight reddish wicker shoots, two short branches held stiff at its sides, silvery bark, isometric three-quarter view, no ground.",
+      "objet": { "id": "osier-au-garde-a-vous", "nom": "Osier au garde-à-vous", "icone": "branche", "couleurs": ["#A5673F", "#C9B28A"] }
+    }
+  ],
+
+  "cartes": [
+    {
+      "id": "marais-chou.legubrumes", "nom": "Les Légubrumes", "pos": [0, 0], "role": "sauvage", "traits": ["lac", "jardin"],
+      "texte": "Des potagers flottants perdus dans le brouillard : on entend pousser les courges, et on préférerait ne pas."
+    },
+    {
+      "id": "marais-chou.carottes-sont-cuites", "nom": "Les Carottes-sont-Cuites", "pos": [1, 0], "role": "entree-donjon", "traits": ["jardin", "mur", "chemin-NS"],
+      "texte": "Le bout du dernier rang : après, il n'y a plus que la brume, et l'on comprend d'où vient le nom."
+    },
+    {
+      "id": "marais-chou.chou-lossal", "nom": "Le Chou-lossal", "pos": [2, 0], "role": "remarquable", "traits": ["lac"],
+      "texte": "Un chou grand comme une cathédrale : on y entre par la troisième feuille, et l'on chuchote sans savoir pourquoi."
+    },
+    {
+      "id": "marais-chou.plates-bandes", "nom": "Les Plates-Bandes", "pos": [0, 1], "role": "sauvage", "traits": ["champs", "riviere-EO"],
+      "texte": "On est bien obligé de marcher dessus, et chaque fois, ça vexe quelqu'un."
+    },
+    {
+      "id": "marais-chou.brumexelles", "nom": "Brumexelles", "pos": [1, 1], "role": "village", "traits": ["place", "etals", "riviere-EO", "pont"],
+      "texte": "Un bourg sur pilotis au milieu des petits choux : tout s'y livre en barque, même les bonjours."
+    },
+    {
+      "id": "marais-chou.grande-chou-rave", "nom": "La Grande Chou-Rave", "pos": [2, 1], "role": "sauvage", "traits": ["champs", "riviere-EO"],
+      "texte": "Le jour, un champ de choux-raves bien sages ; la nuit, on jurerait que ça danse."
+    },
+    {
+      "id": "marais-chou.marecageot", "nom": "Le Marécageot", "pos": [0, 2], "role": "sauvage", "traits": ["lac", "bosquet"],
+      "texte": "Un vieux marécage où viennent s'échouer tous les cageots perdus : c'est bancal, mais c'est empilé avec soin."
+    },
+    {
+      "id": "marais-chou.chou-route", "nom": "La Chou-Route", "pos": [1, 2], "role": "sauvage", "traits": ["chemin-NS", "champs"],
+      "texte": "La grande route du sud, bordée de choux des deux côtés : on la suit les yeux fermés, ça sent le dimanche."
+    },
+    {
+      "id": "marais-chou.embarcad-herbes", "nom": "L'Embarcad'Herbes", "pos": [2, 2], "role": "sauvage", "traits": ["quai", "lac"],
+      "texte": "Persil, ciboulette, estragon : ici, toutes les fines herbes prennent le bateau de huit heures."
+    }
+  ],
+
+  "pnj": [
+    {
+      "id": "gaston-ragoudin", "nom": "Gaston Ragoûdin", "titre": "batelier du marais", "carte": "marais-chou.embarcad-herbes", "role": "voyage",
+      "visuel": "Stout coypu standing upright, shaggy wet chestnut fur, two big bright-orange front teeth like carrot sticks, wide woven straw hat trimmed with duckweed, rolled linen sleeves, rubber waders, leaning on a long wooden boat pole, jovial squint.",
+      "caractere": "Il rame debout, parle assis, et grignote sa perche quand le client l'agace."
+    },
+    {
+      "id": "omar-aicher", "nom": "Omar Aîcher", "titre": "maraîcher sans épouvantail", "carte": "marais-chou.brumexelles", "role": "quete", "classe": "legumancien",
+      "sexe": "h", "caractere": "Il parle à ses légumes, et il attend toujours poliment la réponse."
+    },
+    {
+      "id": "ruth-abaga", "nom": "Ruth Abaga", "titre": "marchande de légumes oubliés", "carte": "marais-chou.brumexelles", "role": "marchand", "classe": "traitreur",
+      "sexe": "f", "caractere": "Elle vend des légumes oubliés, et elle se souvient très bien de qui les a oubliés."
+    },
+    {
+      "id": "tobie-nambour", "nom": "Tobie Nambour", "titre": "colporteur de nouvelles", "carte": "marais-chou.marecageot", "role": "quete", "classe": "levainqueur",
+      "sexe": "h", "caractere": "Il en a vu des vertes et des pas mûres, et il les raconte toujours dans cet ordre."
+    },
+    {
+      "id": "harry-cover", "nom": "Harry Cover", "titre": "veilleur du dernier rang", "carte": "marais-chou.carottes-sont-cuites", "role": "donjon",
+      "classe": "merlanceur", "sexe": "h", "caractere": "Grand, maigre et vert de peur : il tient la clé à deux mains, pour l'empêcher de tinter."
+    }
+  ],
+
+  "donjon": {
+    "id": "potager-brumise", "nom": "Le Potager Brumisé", "salles": ["La Serre-Fesses", "L'Allée des Sueurs-Froides", "La Chambre Froid-dans-le-Dos"],
+    "salleBoss": "Le Carré de Pleine-Brume", "cle": { "id": "cle-des-champs", "nom": "Clé des Champs" }, "carte": "marais-chou.carottes-sont-cuites",
+    "defis": [
+      "« Éclaircies en fin de journée » : dissiper la brume trois fois à la Flambée dans le même combat.",
+      "« Retourner sa veste » : gagner avec deux légumes du marais passés du bon côté.",
+      "« Même pas peur » : ne jamais reculer devant son cri, pas même d'une case."
+    ]
+  },
+  "panoplie": {
+    "id": "panoplie-du-maraichic", "nom": "Panoplie du Maraîchic", "couleurs": ["#5F8F5A", "#7A4F8F"],
+    "pieces": {
+      "toque": "Chapeau Feuille-de-Chou", "tablier": "Pelure d'Oignon", "medaille": "Cœur d'Artichaut", "bague": "Bague au Petit Pois",
+      "ceinture": "Ceinture Maraîchère", "sabots": "Bottes en Caout-Chou"
+    }
+  },
+  "panoplieBoss": {
+    "id": "panoplie-de-la-peur-bleue", "nom": "Panoplie de la Peur-Bleue", "couleurs": ["#7A8FA6", "#C9A55B"],
+    "pieces": { "toque": "Casquagette", "tablier": "Veste d'Homme de Paille", "medaille": "Frousse de Secours", "outil": "Fausse Frayeur" }, "outilFamille": "serpette"
+  },
+
+  "quetes": {
+    "chapitre": {
+      "titre": "Plus de peur que de mâche", "donneur": "omar-aicher",
+      "etapes": [
+        "À Brumexelles, Omar Aîcher n'ose plus sortir : son épouvantail est parti un matin, avec son chapeau, sa veste et toute la récolte.",
+        "Prendre la barque de Gaston Ragoûdin et relever trois traces de paille dans les Légubrumes.",
+        "Aux Plates-Bandes, retrouver le Compagnon du Tour, qui tourne autour du même chou depuis hier en croyant avancer.",
+        "À la Grande Chou-Rave, apaiser un légume du marais au lieu de le battre : il rentre tout seul à la maison, et il ramène ses frères.",
+        "Aux Carottes-sont-Cuites, allumer quatre feux pour trouer la brume, puis recevoir la Clé des Champs des mains tremblantes de Harry Cover.",
+        "Entrer dans le Potager Brumisé, et dire « bouh » à la Grande Frayeur avant elle."
+      ]
+    },
+    "secondaires": [
+      {
+        "titre": "Ménager la chèvre et le chou", "donneur": "gaston-ragoudin",
+        "resume": "Gaston doit faire passer une chèvre, un chou et un loup d'une rive à l'autre, dans une barque à deux places. Tout le monde connaît la solution, sauf le loup, qui a le mal de mer."
+      },
+      {
+        "titre": "Faire le poireau", "donneur": "ruth-abaga",
+        "resume": "Ruth Abaga te demande d'attendre quelqu'un au bord du canal, sans bouger, et elle ne dit pas qui. Au bout d'un moment, un vrai poireau s'installe à côté de toi : c'était lui, et il s'excuse du retard."
+      },
+      {
+        "titre": "Des vertes et des pas mûres", "donneur": "tobie-nambour",
+        "resume": "Tobie Nambour jure qu'il a vu un poireau danser, un chou chanter et un navet dire bonjour. Vérifie ses trois histoires une par une : deux sont fausses, et la troisième te demande l'heure."
+      }
+    ]
+  },
+  "liberee": "La brume se lève pour la première fois depuis des mois, et tout le monde découvre que Brumexelles a un clocher. L'épouvantail est rentré au potager : il sert de perchoir aux Chou-Cas et, maintenant, c'est lui qui a un peu peur.",
+  "secrets": [
+    "À la Grande Chou-Rave, revenir de nuit : les choux-raves dansent en rond, et celui du milieu est assis sur un coffre.",
+    "Dans le Chou-lossal, écarter la feuille qui bouge quand il n'y a pas de vent : un escalier de céleri descend jusqu'au cœur, et à un coffre bien au frais."
+  ]
+}

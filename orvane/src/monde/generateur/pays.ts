@@ -6,7 +6,7 @@ import { amarrage, aplanirEaux, butte, creuserRond, falaise, ligneBrisee, massif
 import { CASES, CU, CV, TOUR, VOISINES, borne, indice, indiceUV, paveDe, xDe, yDe } from './geometrie';
 import { grappe, poserAbris, poserCadre, poserDansEau } from './masses';
 import { choisirArenes, ouvrir, tracerChemins } from './nature';
-import { ARENE, CHEMIN, EAU, PLEIN, RESERVE, SOL, STRUCTURE, VIDE } from './toile';
+import { ACCES, ARENE, CHEMIN, EAU, PLEIN, RESERVE, SOL, STRUCTURE, VIDE } from './toile';
 import {
   amenagerPlace, border, borderDeMaisons, cercle, cloturer, creuserTombes, dansRect, deposer, dessinerJardin, dresserMerveille, dresserPorte, eleverRuines, equiperVillage, fermerCour,
   planterChamps, rangDEtals, tirerMur
@@ -95,6 +95,7 @@ function quai(e: Ebauche): void {
   const a = amarrage(e, 3, e.centre);
   if (!a) return;
   const cases = ponton(e, a.i, a.dir, a.longueur + 1), bout = cases[cases.length - 1];
+  for (let k = a.i * 8; k < a.i * 8 + 8; k++) t.marquer(TOUR[k]!, ACCES);
   if (bout !== undefined) e.places.push({ genre: 'quai', i: bout });
   for (const c of cases) for (let k = c * 4; k < c * 4 + 4; k++) { const q = VOISINES[k]!; if (q >= 0 && t.t[q] === EAU && alea.chance(0.22)) poserDansEau(e, q, COMMUNS.poteau, 0.95); }
   for (let k = a.i * 8; k < a.i * 8 + 8; k++) { const q = TOUR[k]!; if (t.libre(q) && !t.franche[q] && t.issues(q) === 4 && alea.chance(0.3)) t.poser(tirer(alea, cat.caisses) ?? COMMUNS.caisse, q, { flou: 3 }); }

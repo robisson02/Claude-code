@@ -82,7 +82,11 @@ function frapper(q: number, b: Brique, d: number, avecBaisse: boolean, poids: nu
   const a = (100 + (el === 'N' ? 0 : v.c.affinites[el as Element] || 0) + levure) / 100 * conservation(q, el) * mult * renfort * (avecBaisse ? baisse(d) : 1);
   let bas = b.min! * a, haut = b.max! * a, mbas = (b.maitre?.[0] ?? b.min!) * a, mhaut = (b.maitre?.[1] ?? b.max!) * a;
   if (boss && n === 0 && haut > 0) {
+    // Le module juge le coup depuis la case envisagée (de face, de dos…).
+    const ici = v.c.case;
+    v.c.case = depuis;
     const m = modifierDegats(v.etat, v.tous[q]!, haut, coup(el));
+    v.c.case = ici;
     if (m) { const r = m.valeur / haut; bas *= r; haut *= r; mbas *= r; mhaut *= r; }
   }
   min[n]![q]! += bas; max[n]![q]! += haut; mmin[n]![q]! += mbas; mmax[n]![q]! += mhaut;

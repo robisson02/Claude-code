@@ -80,7 +80,12 @@ function creerActions(etat: Etat, l: { ev: Evenement[] }): ActionsBoss {
       // Un artisan soigné par la mécanique ne rate pas « Sans sel » : personne de la brigade n'a soigné.
       soigner(etat, c.camp === 'artisans' ? null : boss(), c, nombreSur(valeur), {}, l.ev);
     },
-    etat(cible, nom, tours, couches) { const c = vivant(cible); if (c) poserEtat(etat, boss().id, c, { etat: nom, tours, ...(couches ? { couches } : {}) }, l.ev, null); },
+    etat(cible, nom, tours, couches) {
+      const c = vivant(cible), b = boss();
+      // Le Brûlé d'un boss fait, à chaque tour et par couche, un quart de son coup de référence.
+      const valeur = nom === 'brule' && b.interne.reference ? Math.max(1, arrondi(b.interne.reference.degats * 0.25)) : undefined;
+      if (c) poserEtat(etat, b.id, c, { etat: nom, tours, ...(couches ? { couches } : {}), ...(valeur ? { valeur } : {}) }, l.ev, null);
+    },
     retirerEtat(cible, nom) { const c = vivant(cible); if (c) filtrerEtats(c, e => e.etat !== nom, l.ev); },
     retrait(cible, quoi, n) { const c = vivant(cible); if (c) appliquerRetrait(etat, c, quoi, nombreSur(n), l.ev); },
     invoquer(monstre, cs, o = {}) {
@@ -146,16 +151,16 @@ function creerActions(etat: Etat, l: { ev: Evenement[] }): ActionsBoss {
     poserCase(cs, o) {
       const b = boss(), effets = copie(o.effets ?? []) as Brique[], id = 'o' + prochainId(etat), tours = nombreSur(o.tours);
       if (b.interne.reference) convertirPuissance(effets, b.interne.reference);
-      const element = effets.find(x => x.element)?.element ?? 'N';
+      const element = effets.find(x => x.element)?.element ?? 'N', cases = o.cases?.length ? o.cases.map(copieCase) : [copieCase(cs)];
       const objet: ObjetSol = {
-        id, quoi: 'case-speciale', poseur: b.id, camp: b.camp, sortId: null, nom: o.texte || o.aspect, element, case: copieCase(cs), cases: [copieCase(cs)],
+        id, quoi: 'case-speciale', poseur: b.id, camp: b.camp, sortId: null, nom: o.texte || o.aspect, element, case: copieCase(cs), cases,
         tours, reste: tours, declenche: o.declenche ?? (effets.length ? 'debut' : null), zone: normaliserZone(), touche: o.touche ?? 'ennemis',
         effets: normaliserBriques(effets, element), cache: false, entite: null, aspect: o.aspect, texte: o.texte, origine: copieCase(cs), maitre: 0, emplacement: null,
-        declenches: {}, commis: null, renfort: null, bloque: !!o.bloque && !occupantReel(etat, cs)
+        declenches: {}, commis: null, renfort: null, bloque: !!o.bloque && !cases.some(k => occupantReel(etat, k))
       };
       etat.sol.push(objet);
       l.ev.push({
-        type: 'pose', objet: id, quoi: 'case-speciale', case: copieCase(cs), cases: [copieCase(cs)], poseur: b.id, camp: b.camp, tours, cache: false, entite: null,
+        type: 'pose', objet: id, quoi: 'case-speciale', case: copieCase(cs), cases: cases.map(copieCase), poseur: b.id, camp: b.camp, tours, cache: false, entite: null,
         sortId: null, aspect: o.aspect
       });
       return id;
@@ -167,8 +172,9 @@ function creerActions(etat: Etat, l: { ev: Evenement[] }): ActionsBoss {
       l.ev.push({ type: 'boss-annonce', annonce: copie(annonce) });
     },
     jauge(j) {
+      // Un maximum nul retire la jauge.
       const liste = etat.boss!.jauges, i = liste.findIndex(x => x.id === j.id);
-      if (i < 0) liste.push(copie(j)); else liste[i] = copie(j);
+      if (j.max <= 0) { if (i < 0) return; liste.splice(i, 1); } else if (i < 0) liste.push(copie(j)); else liste[i] = copie(j);
       majJauges();
     },
     consigne(texte) { if (etat.boss!.consigne !== texte) { etat.boss!.consigne = texte; majJauges(); } },

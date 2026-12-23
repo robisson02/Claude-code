@@ -1,0 +1,296 @@
+{
+  "zone": "mont-saint-miche", "nom": "Le Mont-Saint-Miche", "niveaux": [145, 152],
+  "ambiance": "Un petit matin blond sur la baie de farine : ça sent le levain et la croûte chaude, la marée monte en bullant, et les haut-parleurs couvrent les matines.",
+  "palette": { "dominante": "#E9DCC0", "appui": "#C58A3F", "accent": "#5E8C87", "ciel": ["#B9C9D6", "#F6E3BF"], "ombre": "#6B5138" },
+  "lumiere": { "jour": "#FFF6E6", "soir": "#F3C9A0", "nuit": "#8FA3C8" },
+  "meteo": "brume",
+  "panorama": "Wide painted landscape: rippled tidal flats of pale flour in the foreground, shallow streams of bubbling cream-coloured sourdough catching the light, a causeway of old bread slabs leading to a colossal round golden loaf rising from the bay, an abbey of crusty towers and buttresses on its summit, soft wheat-coloured mist, pearly morning sky, low warm sun.",
+  "sols": [
+    {
+      "id": "mont-saint-miche-farine", "nom": "grève de farine", "usage": "base",
+      "visuel": "Seamless top-down tidal flat of fine pale flour, regular wavy ripples left by the tide, creamy ivory with faint golden bran specks evenly mixed in, powdery velvety texture, flat even light."
+    },
+    {
+      "id": "mont-saint-miche-croute", "nom": "pavé de croûte", "usage": "secondaire",
+      "visuel": "Seamless top-down paving of rounded bread-crust cobbles set tightly together, crackled golden-brown tops dusted with white flour, darker caramelised edges, crumb-coloured joints, crunchy regular texture, flat even light."
+    },
+    {
+      "id": "mont-saint-miche-digue", "nom": "chaussée de pain rassis", "usage": "chemin",
+      "visuel": "Seamless top-down causeway of large flat slices of stale bread laid side by side, dry pale crumb full of small air holes, thin toasted brown edges, worn smooth, regular pattern, flat even light."
+    },
+    {
+      "id": "mont-saint-miche-levain", "nom": "marée de levain", "usage": "eau",
+      "visuel": "Seamless top-down surface of liquid sourdough, thick glossy cream-coloured batter with slow even swirls, countless small round bubbles and fine lacy foam, faint golden sheen, smooth stretchy texture, flat even light."
+    }
+  ],
+  "monstres": [
+    {
+      "id": "gargouille-fenouille", "nom": "Gargouille-Fenouille",
+      "jeu": "Gargouille + fenouil : une statue-légume qui crache de l'eau anisée.", "nouveau": false, "rare": false, "role": "tireur", "comportement": "tire",
+      "famille": "legume", "taille": 1.1, "element": "E",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Gargarisme : crache un long jet anisé en ligne droite ; le premier touché recule d'une case.",
+        "Anis-thésie : souffle un nuage d'anis qui engourdit ; la cible perd 1 CM à son prochain tour.",
+        "Rester de pierre : se fige un tour entier ; presque rien ne la blesse, mais elle ne crache plus."
+      ],
+      "ressource": { "id": "gargouillis-anise", "nom": "Gargouillis anisé", "icone": "fiole", "couleurs": ["#BFD9A0", "#EEF5E0"] }
+    },
+    {
+      "id": "croissant-de-lune", "nom": "Croissant-de-lune",
+      "jeu": "Le croissant de boulangerie et le croissant de lune : plus fort à marée haute.", "nouveau": false, "rare": false, "role": "melee", "comportement": "colle",
+      "famille": "pain", "taille": 1, "element": "C",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Pleine lune : quand la marée de levain est haute, il gonfle et frappe un tiers plus fort.",
+        "Croc-en-lune : fauche en arc de cercle les trois cases devant lui, et la cible du milieu trébuche d'une case.",
+        "Bonnet de nuit : bâille au nez d'un artisan, qui bâille aussi et perd 1 Pas."
+      ],
+      "ressource": { "id": "quartier-de-lune", "nom": "Quartier de lune", "icone": "croissant", "couleurs": ["#E0A045", "#FFF1CF"] }
+    },
+    {
+      "id": "maree-chaussee", "nom": "Marée-Chaussée",
+      "jeu": "Maréchaussée + marée : une vague qui vous arrête (immobilise) quand elle monte.", "nouveau": false, "rare": false, "role": "controleur",
+      "comportement": "colle", "famille": "maree", "taille": 1.2, "element": "E",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Halte à l'eau : une vague passe les menottes à sa cible, Enracinée un tour.",
+        "Procès-verbulle : colle une amende à un artisan ; s'il fait plus de deux Pas à son prochain tour, il paie en Victuailles.",
+        "Garde à flot : tire la cible contre elle et la garde au frais."
+      ],
+      "ressource": { "id": "amende-salee", "nom": "Amende salée", "icone": "noix", "couleurs": ["#C9A06A", "#F2EADB"] }
+    },
+    {
+      "id": "cloche-pied", "nom": "Cloche-pied",
+      "jeu": "Sauter à cloche-pied + la cloche de l'abbaye : les haut-parleurs l'ont mise dehors, alors elle saute, vexée, sur un seul pied.", "nouveau": true,
+      "rare": false, "role": "melee", "comportement": "colle", "famille": "cloche", "taille": 1, "element": "S",
+      "visuel": "Small old bronze bell hopping on one sturdy leg in a laced wooden clog, turquoise verdigris streaks over warm polished metal, two offended round eyes under the rim, clapper hanging out like a tongue, frayed rope tuft on top.",
+      "sorts": [
+        "À pieds joints, enfin, à pied joint : saute par-dessus un combattant et retombe derrière lui dans un grand dong.",
+        "Se faire sonner les cloches : résonne en rond ; tous ses voisins reculent d'une case.",
+        "Tintamarre : chaque coup reçu la fait sonner plus fort ; au troisième, elle assourdit tout le monde autour, silence un tour."
+      ],
+      "ressource": { "id": "battant-neuf", "nom": "Battant neuf", "icone": "clochette", "couleurs": ["#C08A3E", "#6F9A8D"] }
+    },
+    {
+      "id": "asperge-benite", "nom": "Asperge-bénite",
+      "jeu": "L'asperge + l'eau bénite dont on asperge : elle arrose ses amis pour les remettre debout.", "nouveau": true, "rare": false, "role": "soigneur",
+      "comportement": "soigne", "famille": "legume", "taille": 1.1, "element": "E",
+      "visuel": "Tall thin white asparagus standing like a kindly little monk, tight violet-tipped bud worn as a hood, ivory fibrous stalk with peeling ribbons like a robe, tiny wooden bucket in one hand, dripping bristle brush in the other, serene smile.",
+      "sorts": [
+        "Aspersion : arrose en croix tous ses amis, qui reprennent des Victuailles.",
+        "Eau de cuisson : rince un allié et lui enlève tout ce qui le gênait.",
+        "Le meilleur, c'est la pointe : se penche vers l'allié le plus mal en point et lui donne un bouclier."
+      ],
+      "ressource": { "id": "botte-secrete", "nom": "Botte secrète", "icone": "herbes", "couleurs": ["#E9E4C9", "#9B7FA8"] }
+    },
+    {
+      "id": "quasi-moelleux", "nom": "Quasi-Moelleux",
+      "jeu": "Quasimodo + moelleux : l'ancien sonneur de l'abbaye, un pain bossu à la croûte dure et au cœur tendre.", "nouveau": true, "rare": true, "role": "tank",
+      "comportement": "colle", "famille": "pain", "taille": 1.5, "element": "T",
+      "visuel": "Big hunchbacked country loaf with a lopsided crusty hump, one large gentle eye half hidden under a fold of crust, soft pale crumb showing through the cracks, thick bell rope coiled over his shoulder, strong doughy arms, shy crooked smile.",
+      "sorts": [
+        "Tirer sur la corde : attrape un artisan à quatre cases et le ramène contre lui.",
+        "Rouler sa bosse : fonce en boule sur quatre cases et écarte tout ce qu'il touche.",
+        "Cœur tendre : quand il ne reste plus que lui, il reprend un peu de mie à chaque tour."
+      ],
+      "ressource": { "id": "mie-sericorde", "nom": "Mie-séricorde", "icone": "miettes", "couleurs": ["#E8D2A6", "#B98A4A"] }
+    }
+  ],
+  "boss": {
+    "id": "haut-chant", "nom": "Le Haut-Chant", "titre": "Le clocher qui chante à tue-tête", "taille": 2.7,
+    "visuel": "déjà peint",
+    "ressource": { "id": "corde-vocale", "nom": "Corde vocale", "icone": "ficelle", "couleurs": ["#C9A56B", "#8C6A3A"] }
+  },
+  "invites": [
+    {
+      "id": "cornet-a-reclame", "nom": "Cornet-à-réclame", "taille": 1,
+      "visuel": "Big brass loudspeaker horn shaped like a rolled pastry cone, bolted to a chunk of golden crusty wall, dented bell mouth wide open like a shouting face, coiled wire behind, smug squinting eyes."
+    }
+  ],
+  "compagnon": {
+    "genre": "mascotte", "id": "phoque-accia", "nom": "Phoque-accia",
+    "jeu": "Phoque + focaccia : un petit phoque de la baie, doré à l'huile d'olive et piqué de romarin.",
+    "visuel": "Plump baby seal made of golden focaccia bread, dimpled oily crust glistening on its back, sprigs of rosemary and salt flakes on top, soft airy crumb belly, two floury flippers, huge shiny black eyes.",
+    "obtention": "Il s'est échoué sur la Grève de la Faim : garde-lui le dos bien huilé jusqu'à la marée suivante, et il refuse de repartir."
+  },
+  "decors": [
+    {
+      "id": "mont-saint-miche-arc-goutant", "nom": "Arc-goûtant", "usage": "obstacle", "bloquant": true, "hauteur": 2,
+      "visuel": "Slender flying buttress of golden bread crust, half arch leaning on a stout pillar, crackled caramel surface, pale crumb showing where it has been nibbled, flour gathered on every ledge, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "mont-saint-miche-croute-que-coute", "nom": "Croûte-que-coûte", "usage": "obstacle", "bloquant": true, "hauteur": 1.2,
+      "visuel": "Stubborn boulder made of one enormous bread heel, thick dark cracked crust worn round by a thousand tides, floury high-water lines, small barnacles and a clenched rocky jaw, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "mont-saint-miche-bouchot-a-oreille", "nom": "Bouchot-à-oreille", "usage": "obstacle", "bloquant": true, "hauteur": 1.4,
+      "visuel": "Thick weathered wooden sea post wrapped in rope, covered with glossy blue-black mussels opened like little listening ears, collar of cream-coloured sourdough foam around the base, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "mont-saint-miche-coques-a-la-coque", "nom": "Coques-à-la-coque", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+      "visuel": "Three pale ribbed cockle shells standing in tiny egg cups, tops cracked open like soft-boiled eggs, runny golden yolk inside, one thin bread soldier leaning out, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "mont-saint-miche-bulles-papales", "nom": "Bulles papales", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+      "visuel": "Cluster of plump shiny sourdough bubbles swelling like little domes, stretchy cream-coloured skin, one popped open like a crater, small blank red wax seal stuck on the biggest one, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "mont-saint-miche-maison-a-pains-de-bois", "nom": "Maison à pains-de-bois", "usage": "village", "bloquant": true, "hauteur": 2.4,
+      "visuel": "Narrow crooked two-storey village house, walls of soft ivory crumb held by a timber frame of long crusty baguettes, roof of overlapping golden crust tiles, tiny round windows glowing, flour on the chimney, isometric view, no ground."
+    },
+    {
+      "id": "mont-saint-miche-lutrin-a-tartines", "nom": "Lutrin à tartines", "usage": "village", "bloquant": true, "hauteur": 1.2,
+      "visuel": "Carved oak lectern standing in a village square, holding a huge open book whose pages are two thick slices of bread spread with butter and amber jam, knife as a bookmark, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "mont-saint-miche-porte-voix", "nom": "La Porte-Voix", "usage": "donjon", "bloquant": true, "hauteur": 3,
+      "visuel": "Abbey gateway of golden crust framed by a double row of dented brass loudspeaker horns instead of carved saints, heavy burnt-crust doors with iron studs, loose cables hanging, crooked pinnacles, isometric view, no ground."
+    },
+    {
+      "id": "mont-saint-miche-gros-bourdon", "nom": "Le Gros-Bourdon", "usage": "remarquable", "bloquant": true, "hauteur": 3.2,
+      "visuel": "Colossal bronze bell fallen on its side, thick turquoise verdigris over golden metal, broken crown loops, floury tide marks, warm dark hollow mouth big enough to shelter in, small ladder leaning against it, isometric view, no ground."
+    }
+  ],
+  "recoltes": [
+    {
+      "id": "ble-nedictin", "nom": "Blé-nédictin", "metier": "moissonneur", "niveau": 145,
+      "visuel": "Tall clump of blond wheat with heavy ears bowed like monks in prayer, each stem wearing a little brown husk hood, coarse rope tied around the middle like a belt, isometric three-quarter view, no ground.",
+      "objet": { "id": "grain-de-chapelet", "nom": "Grain de chapelet", "icone": "epis", "couleurs": ["#DDB35A", "#8A6238"] }
+    },
+    {
+      "id": "couteaux-a-pain", "nom": "Couteaux-à-pain", "metier": "pecheur", "niveau": 147,
+      "visuel": "Cluster of long razor clams standing upright like bread knives, glossy honey-brown shells with serrated golden edges, handle-shaped tops, creamy foot peeking out below, dusted with flour, isometric three-quarter view, no ground.",
+      "objet": { "id": "couteau-de-maree-basse", "nom": "Couteau de marée basse", "icone": "coquillage", "couleurs": ["#B9863F", "#F2E3C2"] }
+    },
+    {
+      "id": "sel-lule", "nom": "Sel-lule", "metier": "saunier", "niveau": 149,
+      "visuel": "Small cluster of square salt crystals stacked like monks' cells, each hollow cube with a tiny arched doorway, frosted white with straw-gold glints, crisp edges powdered with flour, isometric three-quarter view, no ground.",
+      "objet": { "id": "sel-de-retraite", "nom": "Sel de retraite", "icone": "sel-cristal", "couleurs": ["#EFE6D2", "#D8BE8A"] }
+    },
+    {
+      "id": "simple-comme-bonjour", "nom": "Simple comme bonjour", "metier": "cueilleur", "niveau": 151,
+      "visuel": "Neat round clump of healing herbs, soft grey-green sage leaves, small yellow and blue flowers opening like waving hands, thin hemp string around the stems, beads of dew, isometric three-quarter view, no ground.",
+      "objet": { "id": "bouquet-de-bonjours", "nom": "Bouquet de bonjours", "icone": "herbes", "couleurs": ["#8FA97C", "#E5C65A"] }
+    }
+  ],
+  "cartes": [
+    {
+      "id": "mont-saint-miche.chemin-de-croute", "nom": "Le Chemin de Croûte", "pos": [0, 0], "role": "sauvage", "traits": ["mur", "falaise-N", "chemin-EO"],
+      "texte": "Le rempart fait tout le tour de la miche : les gardes d'autrefois en ont grignoté la moitié pendant les rondes."
+    },
+    {
+      "id": "mont-saint-miche.parvis", "nom": "Le Parvis Sonnant et Trébuchant", "pos": [1, 0], "role": "entree-donjon", "traits": ["cour", "place", "mur"],
+      "texte": "On y sonnait les cloches et on y trébuche toujours : la troisième marche n'a jamais été à la bonne hauteur."
+    },
+    {
+      "id": "mont-saint-miche.cloitre", "nom": "Le Cloître des Matines-Tartines", "pos": [2, 0], "role": "sauvage", "traits": ["cour", "jardin", "mur"],
+      "texte": "On s'y lève à quatre heures pour prier un peu et déjeuner beaucoup."
+    },
+    {
+      "id": "mont-saint-miche.coup-de-bourdon", "nom": "Le Coup-de-Bourdon", "pos": [0, 1], "role": "remarquable", "traits": ["plage", "rochers"],
+      "texte": "La plus grosse cloche de l'abbaye est tombée là le jour où la réclame a commencé ; depuis, tous ceux qui passent soupirent."
+    },
+    {
+      "id": "mont-saint-miche.grande-rue", "nom": "La Grande Rue des Petits-Pains", "pos": [1, 1], "role": "village", "traits": ["place", "etals", "chemin-NS"],
+      "texte": "Une seule rue, qui monte tout le temps : on y vend beaucoup de pains, surtout à ceux qui n'arrivent pas en haut."
+    },
+    {
+      "id": "mont-saint-miche.gue-ridon", "nom": "Le Gué-Ridon", "pos": [2, 1], "role": "sauvage", "traits": ["riviere-NS", "plage"],
+      "texte": "On traverse en sautant d'une petite table ronde à l'autre, et l'usage veut qu'on dise bonjour à chacune."
+    },
+    {
+      "id": "mont-saint-miche.roule-dans-la-farine", "nom": "Le Roulé-dans-la-Farine", "pos": [0, 2], "role": "sauvage", "traits": ["plage", "lac"],
+      "texte": "On croit marcher dessus, on finit dedans : tout le monde, ici, s'est fait rouler au moins une fois."
+    },
+    {
+      "id": "mont-saint-miche.digue-dong", "nom": "La Digue-Dong", "pos": [1, 2], "role": "sauvage", "traits": ["chemin-NS", "pont"],
+      "texte": "La chaussée de pain rassis mène droit au Mont ; elle fait « dong » quand on tape du pied, et personne n'y résiste."
+    },
+    {
+      "id": "mont-saint-miche.greve-de-la-faim", "nom": "La Grève de la Faim", "pos": [2, 2], "role": "sauvage", "traits": ["plage", "rochers"],
+      "texte": "Une plage immense, magnifique, et pas un sandwich à la ronde."
+    }
+  ],
+  "pnj": [
+    {
+      "id": "frere-toque", "nom": "Frère Toque", "titre": "boulanger de l'abbaye, un peu toqué", "carte": "mont-saint-miche.grande-rue", "role": "quete",
+      "visuel": "Round little monk made of a golden bread roll, cross-slashed crusty head under a tall white pleated chef's hat, coarse brown sackcloth robe, rope belt hung with wheat ears, floury cheeks, finger on his lips, twinkling eyes.",
+      "caractere": "Il a fait vœu de silence, et il en parle tout le temps."
+    },
+    {
+      "id": "soeur-angelique", "nom": "Sœur Angélique", "titre": "confiturière en chef", "carte": "mont-saint-miche.grande-rue", "role": "marchand",
+      "classe": "patissorcier", "sexe": "f",
+      "caractere": "Douce comme un fruit confit, et tout aussi collante quand elle a une bonne œuvre à vous confier."
+    },
+    {
+      "id": "pere-igord", "nom": "Père Igord", "titre": "abbé du Mont, grand amateur de truffes", "carte": "mont-saint-miche.grande-rue", "role": "quete",
+      "classe": "levainqueur", "sexe": "h",
+      "caractere": "Il bénit tout ce qui sort du four, et goûte pour vérifier que ça a bien pris."
+    },
+    {
+      "id": "frere-jatte", "nom": "Frère Jatte", "titre": "sonneur de matines, quand il se réveille", "carte": "mont-saint-miche.cloitre", "role": "quete",
+      "classe": "fromagicien", "sexe": "h",
+      "caractere": "Il dort debout, il dort assis, et il jure qu'il ne faisait que reposer la pâte."
+    },
+    {
+      "id": "soeur-tympan", "nom": "Sœur Tympan", "titre": "portière du Clocher", "carte": "mont-saint-miche.parvis", "role": "donjon", "classe": "bouchevalier",
+      "sexe": "f",
+      "caractere": "Elle s'est bouché les oreilles à la mie de pain et répond à côté, mais avec beaucoup de cœur."
+    }
+  ],
+  "donjon": {
+    "id": "clocher-des-reclames", "nom": "Le Clocher des Réclames",
+    "salles": ["La Nef aux Gondoles", "Le Prospectorium", "L'Escalier en Colimiche"], "salleBoss": "La Chambre des Écho-nomies",
+    "cle": { "id": "cle-de-sole", "nom": "Clé de sole" }, "carte": "mont-saint-miche.parvis",
+    "defis": [
+      "Casser les trois haut-parleurs pendant la même manche.",
+      "Vaincre sans jamais se boucher les oreilles.",
+      "Finir sans qu'aucun artisan ait été noyé par la marée de levain."
+    ]
+  },
+  "panoplie": {
+    "id": "panoplie-mitron-mitre", "nom": "Panoplie du Mitron mitré", "couleurs": ["#E9DCC0", "#C58A3F"],
+    "pieces": {
+      "toque": "Mitre de mitron", "tablier": "La Bure-lesque", "medaille": "Chapelet de croûtons", "bague": "Auréole de beurre", "ceinture": "La Corde sensible",
+      "sabots": "Sandal-wichs"
+    }
+  },
+  "panoplieBoss": {
+    "id": "panoplie-tapage-nocturne", "nom": "Panoplie du Tapage nocturne", "couleurs": ["#B98A3C", "#4E5A63"],
+    "pieces": { "toque": "Casque anti-bruits-de-couloir", "tablier": "Tablier tambour-battant", "medaille": "Le Décibel au bois dormant", "outil": "La Pelle du large" },
+    "outilFamille": "pelle"
+  },
+  "quetes": {
+    "chapitre": {
+      "titre": "Sonnez les matines", "donneur": "frere-toque",
+      "etapes": [
+        "Dans la Grande Rue des Petits-Pains, écouter Frère Toque, ou du moins essayer : les haut-parleurs chantent la réclame plus fort que lui.",
+        "Sur la Digue-Dong, rattraper quatre Cloches-pied, les petites cloches mises à la porte, et leur promettre un toit.",
+        "Au Cloître des Matines-Tartines, réveiller Frère Jatte, qui dort depuis qu'on n'entend plus sonner l'heure.",
+        "Au Coup-de-Bourdon, remettre la grosse cloche debout à marée basse, avec le Compagnon du Tour et une très longue corde.",
+        "Sur le Parvis Sonnant et Trébuchant, obtenir une Clé de sole auprès de Sœur Tympan, en faisant de grands signes.",
+        "Monter au Clocher des Réclames et faire taire le Haut-Chant."
+      ]
+    },
+    "secondaires": [
+      {
+        "titre": "Dormez-vous ?", "donneur": "frere-jatte",
+        "resume": "Depuis qu'on l'a réveillé, Frère Jatte n'arrive plus à se rendormir, et il en devient presque ponctuel. Trouve-lui un oreiller de mie bien aérée sur la Grève de la Faim et chante-lui la bonne chanson, sans réclame au milieu."
+      },
+      {
+        "titre": "Amende honorable", "donneur": "pere-igord",
+        "resume": "La Marée-Chaussée a verbalisé toute l'abbaye pour tapage nocturne : douze amendes, toutes très salées. Va plaider la cause du Père Igord au Roulé-dans-la-Farine, en commençant par battre les témoins."
+      },
+      {
+        "titre": "Le pot aux roses", "donneur": "soeur-angelique",
+        "resume": "Chaque nuit, quelqu'un vide les pots de confiture de Sœur Angélique et les rend lavés, ce qui l'inquiète encore plus. Monte la garde au cloître et découvre le pot aux roses : il est caché derrière celui aux fraises."
+      }
+    ]
+  },
+  "liberee": "Le clocher se tait enfin, les vraies cloches reviennent à cloche-pied reprendre leur place, et la Grande Rue se remplit au premier coup de midi. Frère Toque a rompu son vœu de silence pour crier « À table ! », et depuis, il ne dit plus que ça.",
+  "secrets": [
+    "Au Roulé-dans-la-Farine, à marée basse, la pointe d'un clocheton dépasse de la grève : creuser trois fois au même endroit déterre une chapelle grande comme une armoire, avec un coffre dedans.",
+    "Au Cloître des Matines-Tartines, marcher sur les dalles dans l'ordre de « Frère Jacques » fait sonner un carillon de petits pains et ouvre la niche du fond."
+  ]
+}

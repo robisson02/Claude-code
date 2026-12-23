@@ -1,0 +1,287 @@
+{
+  "zone": "purenees", "nom": "Les Purénées", "niveaux": [97, 104],
+  "ambiance": "Un grand froid blanc qui sent le beurre et la muscade : la purée tombe à gros flocons, les cloches des refuges tintent, et la neige fait « flop » au lieu de craquer.",
+  "palette": { "dominante": "#F4E9C6", "appui": "#A8D4E8", "accent": "#B6322C", "ciel": ["#7FB2D9", "#F6F0DC"], "ombre": "#6B4A35" },
+  "lumiere": { "jour": "#F7F8FF", "soir": "#FFD3B0", "nuit": "#90A8DA" },
+  "meteo": "neige",
+  "panorama": "Wide painted snowy mountain range sculpted from mashed potato in soft morning light: in the foreground fork-ridged creamy snow, frosted fir trees and a small potato-shaped shepherd hut with red shutters, in the middle rounded buttery peaks with melting butter streams and a volcano holding a lake of dark gravy, far away one needle-sharp blue ice spire under a pale cold sky with big slow snowflakes.",
+
+  "sols": [
+    {
+      "id": "purenees-neige", "nom": "neige de purée", "usage": "base",
+      "visuel": "Seamless top-down mashed potato snow, ivory and pale butter yellow, soft parallel fork ridges, tiny creamy lumps, faint even dusting of nutmeg, thick velvety texture, perfectly even, flat light."
+    },
+    {
+      "id": "purenees-glace", "nom": "glace à la crème", "usage": "secondaire",
+      "visuel": "Seamless top-down ground of frozen fresh cream, pale blue-white satin ice, fine hairline cracks, delicate feathery frost patterns, milky depth, smooth and slightly slippery, perfectly even, flat light."
+    },
+    {
+      "id": "purenees-grenailles", "nom": "pavé de grenailles", "usage": "chemin",
+      "visuel": "Seamless top-down paving of small round new potatoes packed like cobblestones, thin golden-brown skins, creamy mash pressed in the joints, fine coarse-salt sparkle, warm waxy texture, evenly spread, flat light."
+    },
+    {
+      "id": "purenees-jus", "nom": "jus de rôti", "usage": "eau",
+      "visuel": "Seamless top-down surface of dark glossy roasting gravy, deep mahogany brown, slow lazy swirls, tiny golden pearls of fat evenly scattered, rich lacquer shine, evenly spread."
+    }
+  ],
+
+  "monstres": [
+    {
+      "id": "patou-patate", "nom": "Patou-Patate", "jeu": "Patou (le grand chien blanc des bergers) + patate : un gardien de troupeau en purée.", "nouveau": false,
+      "rare": false, "role": "tank", "comportement": "colle", "famille": "canide", "taille": 1.25, "element": "T", "visuel": "déjà peint",
+      "sorts": [
+        "Le meilleur ami de l'ours : il se colle à un ami et encaisse la moitié de ses coups, sans se plaindre.",
+        "Faire la fête : il pose ses deux pattes sur les épaules d'un artisan, qui recule d'une case ; c'est sans méchanceté.",
+        "« Tout le monde est là ? » : tant que tous ses amis sont debout, sa Conservation monte ; s'il en manque un, il le cherche."
+      ],
+      "ressource": { "id": "croquette-de-patou", "nom": "Croquette de Patou", "icone": "pomme-de-terre", "couleurs": ["#E2B04E", "#F4E9C6"] }
+    },
+    {
+      "id": "ours-garbure", "nom": "Ours-garbure", "jeu": "Ours + garbure, la bonne grosse soupe du Béarn : un ours qui mijote.", "nouveau": false, "rare": false,
+      "role": "melee", "comportement": "colle", "famille": "ours", "taille": 1.35, "element": "F", "visuel": "déjà peint",
+      "sorts": [
+        "Mijoter : chaque tour passé sans frapper le réchauffe ; le coup d'après fait deux fois plus mal.",
+        "Le couvercle qui saute : touché deux fois dans le même tour, il déborde, éclabousse ses voisins et les laisse Brûlés.",
+        "Coup de louche : il en sert une pleine en cône, et ne demande pas si l'on a encore faim."
+      ],
+      "ressource": { "id": "fond-de-garbure", "nom": "Fond de garbure", "icone": "soupe-bol", "couleurs": ["#C9863A", "#7F9A4A"] }
+    },
+    {
+      "id": "aligot-gator", "nom": "Aligot-gator", "jeu": "Aligot (la purée qui file au fromage) + alligator : une mâchoire qui file et qui colle.", "nouveau": false,
+      "rare": false, "role": "controleur", "comportement": "colle", "famille": "reptile", "taille": 1.25, "element": "E", "visuel": "déjà peint",
+      "sorts": [
+        "Filer le parfait aligot : un fil de fromage le relie à sa cible ; plus elle s'éloigne, plus elle y laisse de Pas.",
+        "Mâchoire élastique : il mord à trois cases et ramène la cible au contact.",
+        "Queue filante : il balaie tous ses voisins et les laisse Ramollis un tour."
+      ],
+      "ressource": { "id": "fil-d-aligot", "nom": "Fil d'aligot", "icone": "ficelle", "couleurs": ["#F6E3A0"] }
+    },
+    {
+      "id": "iceberger", "nom": "Iceberger", "jeu": "Iceberg + berger : on ne voit jamais que le dixième de son mauvais caractère.", "nouveau": true, "rare": false,
+      "role": "invocateur", "comportement": "invoque", "famille": "glace", "taille": 1.4, "element": "E",
+      "visuel": "Stern old shepherd shaped like a walking iceberg, broad faceted blue-white ice body wider at the base, thick frost beard, bright red felt beret, woolly sheepskin over the shoulders, long crook made of one single icicle.",
+      "sorts": [
+        "Siffler le chien : il met deux doigts dans sa barbe, et un Patou-Patate arrive au tour suivant.",
+        "La partie immergée : sous la moitié de ses Victuailles, on découvre tout le reste ; il gagne un énorme bouclier de glace.",
+        "Le marchand de glace est passé : sa cible pique du nez et perd 2 CM."
+      ],
+      "ressource": { "id": "laine-de-glace", "nom": "Laine de glace", "icone": "laine", "couleurs": ["#D6ECF5", "#8FC0DA"] }
+    },
+    {
+      "id": "mauvais-glacon", "nom": "Mauvais-Glaçon", "jeu": "Mauvais garçon + glaçon : il fond pour les belles causes, mais il ne l'avouera jamais.", "nouveau": true,
+      "rare": false, "role": "embusque", "comportement": "embusque", "famille": "glace", "taille": 0.85, "element": "S",
+      "visuel": "Cocky ice-cube creature with arms and legs, cloudy blue-white cube body with melting rounded corners, slicked-back frost quiff, black leather jacket with raised collar, tiny icicle toothpick between its lips, crooked smirk, hands in pockets.",
+      "sorts": [
+        "Pas froid aux yeux : il surgit, fixe tout le monde, et tous ses voisins perdent 1 CM.",
+        "Coup d'épaule : il bouscule sa cible, qui glisse tout droit jusqu'au premier obstacle.",
+        "Briser la glace : quand on le bat, il éclate et laisse une case bien glissante à la place."
+      ],
+      "ressource": { "id": "glacon-mal-eleve", "nom": "Glaçon mal élevé", "icone": "glace", "couleurs": ["#BFE3F2", "#2E3440"] }
+    },
+    {
+      "id": "spag-yeti", "nom": "Spag-Yéti", "jeu": "Spaghetti + yéti : personne ne l'a jamais vu en entier, il y a toujours une nouille devant.", "nouveau": true,
+      "rare": true, "role": "melee", "comportement": "colle", "famille": "legende", "taille": 1.65, "element": "E",
+      "visuel": "Towering yeti covered in long tangled spaghetti instead of fur, creamy yellow strands stiff with frost, frozen-blue face and huge hands, silver fork stuck in its shoulder, shy buck-toothed smile, two round black olive eyes.",
+      "sorts": [
+        "Al dente : tant qu'aucune Flambée ne l'a cuit, il encaisse moitié moins.",
+        "S'emmêler les nouilles : il attache deux artisans ensemble ; si l'un avance, l'autre suit.",
+        "Aspirer la nouille : il ramène d'un coup toute une ligne d'artisans jusqu'à lui, avec le bruit."
+      ],
+      "ressource": { "id": "fourrure-al-dente", "nom": "Fourrure al dente", "icone": "fourrure", "couleurs": ["#F2DFA0", "#A8D4E8"] }
+    }
+  ],
+  "boss": {
+    "id": "pic-arctique", "nom": "Le Pic-Arctique", "titre": "Le Bec-à-Glace", "taille": 1.9, "visuel": "déjà peint",
+    "ressource": { "id": "plume-de-givre", "nom": "Plume de givre", "icone": "plume", "couleurs": ["#DDF0F8", "#8FC0DA"] }
+  },
+  "invites": [
+    {
+      "id": "pain-de-glace", "nom": "Pain de glace", "taille": 1,
+      "visuel": "Loaf-shaped block of thick frosted ice scored on top like country bread, pale blue crust dusted with snow, dark round furry silhouette trapped inside, first hairline cracks showing, isometric three-quarter view, no ground."
+    }
+  ],
+  "compagnon": {
+    "genre": "mascotte", "id": "patou-petit", "nom": "Patou-Petit", "jeu": "Patou + petit : il n'est « pas tout petit », il attend juste que ça gonfle.",
+    "visuel": "Fluffy puppy made of whipped mashed potato, round creamy-white body with fork-ridged fur, butter-yellow floppy ears, small pat of butter melting on its head, red checked scarf, oversized paws, happy tongue out.",
+    "obtention": "Au bout de « Onze à la douzaine », le plus petit de la portée refuse de rester au refuge : il vous suit, et il fait semblant de rien."
+  },
+
+  "decors": [
+    {
+      "id": "purenees-epice-a-zero", "nom": "Épicé-à-Zéro", "usage": "obstacle", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Tall snow-laden fir tree, trunk drilled with neat round holes, a small frosted parcel tucked into each one, branches heaped with scoops of creamy snow, icicles hanging in rows, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "purenees-sorbetier", "nom": "Sorbetier des oiseleurs", "usage": "obstacle", "bloquant": true, "hauteur": 2,
+      "visuel": "Slender mountain tree whose berry clusters are little scoops of bright orange-red sorbet, crisp waffle-patterned bark, frosted green leaves, soft snow resting on the branches, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "purenees-rocher-duchesse", "nom": "Rocher duchesse", "usage": "obstacle", "bloquant": true, "hauteur": 1.3,
+      "visuel": "Boulder shaped like a giant piped potato swirl, golden-browned ridges spiralling up to a point, creamy broken edge on one side, small cap of fresh snow, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "purenees-perce-puree", "nom": "Perce-purée", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+      "visuel": "Small tuft of white snowdrops and bright green chives pushing up through a dollop of fork-ridged mashed potato, one golden butter drop melting beside them, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "purenees-muscailloux", "nom": "Muscailloux", "usage": "ambiance", "bloquant": false, "hauteur": 0.3,
+      "visuel": "Three smooth brown nutmegs lying like mountain pebbles, one cut in half to show its marbled veins, fine grated shavings around them, light snow dusting, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "purenees-home-de-terre", "nom": "Home-de-Terre", "usage": "village", "bloquant": true, "hauteur": 2.4,
+      "visuel": "Cosy round hut shaped like a big unpeeled potato, earthy brown skin with small round portholes, grey slate cap roof under snow, red wooden shutters, little round door, woodpile and braided garlic, isometric view, no ground."
+    },
+    {
+      "id": "purenees-moulin-a-puree", "nom": "Moulin-à-purée", "usage": "village", "bloquant": true, "hauteur": 1.7,
+      "visuel": "Giant old tin food mill standing on three sturdy legs like a village monument, long crank with a red wooden knob, ribbons of creamy mash curling out underneath, snow on the rim, isometric view, no ground."
+    },
+    {
+      "id": "purenees-porte-de-la-chaine", "nom": "La Porte de la Chaîne du Froid", "usage": "donjon", "bloquant": true, "hauteur": 2.8,
+      "visuel": "Thick brushed-steel cold-room door with a huge lever handle, set in a jagged arch of blue ice, heavy frosted chains across it, icicles like teeth, plain blank panel, neat round pecked holes, isometric view, no ground."
+    },
+    {
+      "id": "purenees-puy-de-jus", "nom": "Le Puy-de-Jus", "usage": "remarquable", "bloquant": true, "hauteur": 3.8,
+      "visuel": "Volcano of mashed potato with steep fork-ridged ivory slopes, butter melting down its flanks, crater brimming with glossy dark brown gravy spilling over one lip, sprig of parsley on the rim, isometric view, no ground."
+    }
+  ],
+
+  "recoltes": [
+    {
+      "id": "touffe-d-aie-des-ours", "nom": "Touffe d'aïe-des-ours", "metier": "cueilleur", "niveau": 97,
+      "visuel": "Clump of broad glossy green leaves with starry white flowers, small white bulbs showing at the base, one leaf notched by a big bite mark, snow at its foot, isometric three-quarter view, no ground.",
+      "objet": { "id": "aie-des-ours", "nom": "Aïe-des-ours", "icone": "ail", "couleurs": ["#F4F1E2", "#6F9A4A"] }
+    },
+    {
+      "id": "trou-a-truites-au-bleu", "nom": "Trou à truites au bleu", "metier": "pecheur", "niveau": 99,
+      "visuel": "Small round fishing hole in a thick slab of pale ice, speckled trout with chattering blue lips popping out of it, tiny knitted red scarf round its neck, frost around the rim, isometric three-quarter view, no ground.",
+      "objet": { "id": "truite-au-bleu", "nom": "Truite au bleu", "icone": "nageoire", "couleurs": ["#6FA8D0", "#D9C79A"] }
+    },
+    {
+      "id": "rocher-a-fleur-de-gel", "nom": "Rocher à fleur de gel", "metier": "saunier", "niveau": 101,
+      "visuel": "Chunk of deep blue ice covered in delicate white frost blades opening like petals, sparkling crystal edges, light powder snow gathered in the hollows, isometric three-quarter view, no ground.",
+      "objet": { "id": "fleur-de-gel", "nom": "Fleur de gel", "icone": "glace", "couleurs": ["#EAF6FB", "#8FC0DA"] }
+    },
+    {
+      "id": "tronc-de-buche-glacee", "nom": "Tronc de bûche glacée", "metier": "bucheron", "niveau": 103,
+      "visuel": "Fallen frozen log with bark rippled like dark chocolate and dusted with frost, cut end showing neat vanilla and caramel swirl rings, small wooden saw stuck in it, isometric three-quarter view, no ground.",
+      "objet": { "id": "buche-glacee", "nom": "Bûche glacée", "icone": "buche", "couleurs": ["#5A3420", "#F4E9C6"] }
+    }
+  ],
+
+  "cartes": [
+    {
+      "id": "purenees.cirque-de-gavarniture", "nom": "Le Cirque de Gavarniture", "pos": [0, 0], "role": "sauvage", "traits": ["falaise-N", "clairiere"],
+      "texte": "Un amphithéâtre de purée où les cascades gelées servent de garniture : pas un clown à l'horizon, mais on applaudit quand même."
+    },
+    {
+      "id": "purenees.col-du-tourmollet", "nom": "Le Col du Tourmollet", "pos": [1, 0], "role": "sauvage", "traits": ["chemin-NS", "colline"],
+      "texte": "Vingt et un virages, et chacun fait le mollet un peu plus rond."
+    },
+    {
+      "id": "purenees.glacier-artisanal", "nom": "Le Glacier-Artisanal", "pos": [2, 0], "role": "sauvage", "traits": ["lac", "rochers"],
+      "texte": "Un vrai glacier, fait maison depuis la dernière ère glaciaire : deux boules minimum."
+    },
+    {
+      "id": "purenees.pic-du-midi-et-demi", "nom": "Le Pic du Midi-et-Demi", "pos": [0, 1], "role": "sauvage", "traits": ["sommet"],
+      "texte": "Tout en haut, la cloche du déjeuner sonne toujours avec une demi-heure de retard, et personne n'ose se plaindre."
+    },
+    {
+      "id": "purenees.il-etait-une-foie", "nom": "Il-Était-Une-Foie", "pos": [1, 1], "role": "village", "traits": ["place", "etals", "croisement"],
+      "texte": "Le village où toutes les histoires commencent pareil, et où elles finissent toujours à table."
+    },
+    {
+      "id": "purenees.col-de-passez-muscade", "nom": "Le Col de Passez-Muscade", "pos": [2, 1], "role": "sauvage", "traits": ["chemin-EO", "falaise-N"],
+      "texte": "On y entre d'un côté, on en ressort de l'autre, et personne n'a vu comment."
+    },
+    {
+      "id": "purenees.maillon-faible", "nom": "Le Maillon-Faible", "pos": [0, 2], "role": "entree-donjon", "traits": ["gouffre", "cour", "falaise-N"],
+      "texte": "Une seule chaîne ferme la porte, un seul maillon a l'air de céder, et tout le monde tire sur celui d'à côté."
+    },
+    {
+      "id": "purenees.puy-de-jus", "nom": "Le Puy-de-Jus", "pos": [1, 2], "role": "remarquable", "traits": ["sommet"],
+      "texte": "Le volcan que tout enfant a creusé un jour dans son assiette, en vrai, et en beaucoup plus chaud."
+    },
+    {
+      "id": "purenees.gave-de-peau", "nom": "Le Gave-de-Peau", "pos": [2, 2], "role": "sauvage", "traits": ["riviere-EO", "pont"],
+      "texte": "Un torrent de jus qui charrie des épluchures : les pêcheurs y lancent du pain, et c'est le pain qu'ils remontent."
+    }
+  ],
+
+  "pnj": [
+    {
+      "id": "rob-dechambre", "nom": "Rob Dechambre", "titre": "gardien de refuge", "carte": "purenees.il-etait-une-foie", "role": "quete",
+      "visuel": "Plump unpeeled potato standing upright in a quilted burgundy dressing gown and checked slippers, earthy brown skin, sleepy kind eyes, woolly nightcap, tin candle holder in one hand, gentle worried smile, tiny green sprout on one cheek.",
+      "caractere": "Il accueille tout le monde en robe de chambre, dit « Oh, purée ! » pour tout, et laisse toujours une assiette de plus sur la table."
+    },
+    {
+      "id": "marie-foy-deveau", "nom": "Marie-Foy Deveau", "titre": "marchande à la criée douce", "carte": "purenees.il-etait-une-foie", "role": "marchand",
+      "classe": "bouchevalier", "sexe": "f", "caractere": "Elle pèse le foie au gramme près, et les histoires à la louche."
+    },
+    {
+      "id": "angele-hure", "nom": "Angèle Hure", "titre": "gardienne de la Chaîne du Froid", "carte": "purenees.maillon-faible", "role": "donjon",
+      "classe": "fromagicien", "sexe": "f", "caractere": "Elle a les doigts si froids qu'elle tend la clé avec des pincettes ; surtout, ne lui serrez pas la main."
+    },
+    {
+      "id": "guy-don", "nom": "Guy Don", "titre": "grimpeur au maillot jaune d'œuf", "carte": "purenees.col-du-tourmollet", "role": "quete", "classe": "levainqueur",
+      "sexe": "h", "caractere": "Il attaque le col tous les matins, et tous les matins le col se défend très bien."
+    },
+    {
+      "id": "ray-chaud", "nom": "Ray Chaud", "titre": "liftier du monte-plats", "carte": "purenees.pic-du-midi-et-demi", "role": "voyage", "classe": "traitreur",
+      "sexe": "h", "caractere": "Le seul homme des Purénées en manches courtes : il monte les plats, descend les voyageurs, et souffle sur les deux."
+    }
+  ],
+
+  "donjon": {
+    "id": "chaine-du-froid", "nom": "La Chaîne du Froid", "salles": ["Le Sas-Caille", "Le Rayon-Givré", "L'Igloo-Glou"], "salleBoss": "Le Plat qui se Mange Froid",
+    "cle": { "id": "cle-mentine-givree", "nom": "Clé-Mentine givrée" }, "carte": "purenees.maillon-faible",
+    "defis": [
+      "« Le maillon fort » : ne jamais laisser la chaîne de glace éclater.",
+      "« À découvert » : faire fondre toutes les pièces de son armure de givre avant sa première vague de décongelés.",
+      "« Service minute » : ne laisser aucun artisan gelé plus d'un tour."
+    ]
+  },
+  "panoplie": {
+    "id": "panoplie-du-pureneen", "nom": "Panoplie du Purénéen", "couleurs": ["#F4E9C6", "#B6322C"],
+    "pieces": {
+      "toque": "Béret-Naise", "tablier": "Pèle-Rine de Patate", "medaille": "Noisette de Beurre", "bague": "Alliance Jambon-Purée", "ceinture": "Ceinture de Flan-elle",
+      "sabots": "Espadrillettes"
+    }
+  },
+  "panoplieBoss": {
+    "id": "panoplie-du-pic-de-froid", "nom": "Panoplie du Pic-de-Froid", "couleurs": ["#A8D4E8", "#4A6A8A"],
+    "pieces": { "toque": "Bonnet de Givré", "tablier": "Glaglabardine", "medaille": "Flocon d'Avoine", "outil": "Pic-Assiette" }, "outilFamille": "harpon"
+  },
+
+  "quetes": {
+    "chapitre": {
+      "titre": "Un plat qui se mange chaud", "donneur": "rob-dechambre",
+      "etapes": [
+        "À Il-Était-Une-Foie, Rob Dechambre ouvre ses marmites : même la soupe a des glaçons, et le dîner du village a disparu.",
+        "Au Glacier-Artisanal, dégeler le Compagnon du Tour, pris au milieu d'une phrase ; il la termine, et c'était important : les plats sont rangés dans les sapins.",
+        "Au Pic du Midi-et-Demi, sonner la cloche du déjeuner : du fond des troncs, les plats surgelés répondent.",
+        "Porter un plat chaud du Puy-de-Jus jusqu'au village sans le laisser refroidir, en criant « Chaud devant ! » à chaque carte.",
+        "Au Maillon-Faible, obtenir la Clé-Mentine givrée auprès d'Angèle Hure ; il faut d'abord lui réchauffer les mains.",
+        "Remonter la Chaîne du Froid et décrocher le Pic-Arctique de son perchoir : au fond du nid, entre deux plats, brille une petite fève de porcelaine brune."
+      ]
+    },
+    "secondaires": [
+      {
+        "titre": "Onze à la douzaine", "donneur": "rob-dechambre",
+        "resume": "Un Patou-Patate pleure devant le refuge : il gardait douze moutons, et il n'en compte plus que onze. Cherche le douzième sur trois cartes ; c'était un nuage, mais ne le lui dis pas trop vite."
+      },
+      {
+        "titre": "Le maillot jaune d'œuf", "donneur": "guy-don",
+        "resume": "Guy Don perd la course tous les jours, alors qu'il court tout seul. Monte le Tourmollet avec lui, virage après virage : le premier en haut porte le maillot, et le maillot tache."
+      },
+      {
+        "titre": "Une foie, deux foies, trois foies, adjugé !", "donneur": "marie-foy-deveau",
+        "resume": "Marie-Foy met aux enchères les plats retrouvés dans la neige, et personne ne sait plus à qui ils sont. Fais goûter chacun pour qu'il reconnaisse le sien, et rachète en douce celui de Rob Dechambre."
+      }
+    ]
+  },
+  "liberee": "Le dîner est revenu à table, fumant, et chacun a reconnu son plat à l'odeur. Avec ce qu'il reste de glace, Il-Était-Une-Foie ouvre un comptoir à sorbets, et l'on y fait la queue en moufles.",
+  "secrets": [
+    "Au Col de Passez-Muscade, trois noix géantes sont posées dans la neige : l'une cache un coffre, et elles changent de place dès qu'on cligne des yeux.",
+    "Au Puy-de-Jus, jeter un croûton dans le cratère : le jus baisse d'un cran et découvre la porte d'une cave bien chaude, avec un coffre au fond."
+  ]
+}

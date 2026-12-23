@@ -40,7 +40,7 @@ const MOTS: readonly [Genre, RegExp][] = [
   ['tonneau', /tonneau|barrique|fut($|-)|baril|jarre|bidon|cuve|seau|marmite|chaudron|petrin|amphore|bocal|pot($|-)/],
   ['caisse', /caisse|palette|cageot|carton|coffre|conteneur|container|chariot|caddie|cagette|colis|casier|sac($|-|s)|panier|etagere|armoire/],
   ['meule', /meule|botte|tas($|-)|pile|motte|taupiniere|termitiere|butte|monticule|mulon|dune|congere|pyramide/],
-  ['arbre', /arbre|chene|pin($|-)|sapin|cerisier|pommier|poirier|saule|baobab|baba|palmier|cypres|platane|peuplier|hetre|bouleau|olivier|figuier|buis|bambou|cannelle|corail|laminaire|champignon|tronc|souche|vigne|genevrier|meleze|arbuste|cactus|racine|paletuvier|fenouil|acacia|noyer|chataignier|vanille|houblon|kelp|algue|amandier|manguier|poireau|chou|ajonc|genet|roseliere|buisson|houx|caprier/],
+  ['arbre', /arbre|chene|pin($|-)|sapin|cerisier|pommier|poirier|saule|baobab|baba|palmier|cypres|platane|peuplier|hetre|bouleau|olivier|figuier|buis|bambou|cannelle|corail|laminaire|champignon|tronc|souche|vigne|genevrier|meleze|arbuste|cactus|racine|paletuvier|fenouil|acacia|noyer|chataignier|vanille|houblon|kelp|algue|amandier|manguier|poireau|chou|ajonc|genet|roseliere|buisson|houx|caprier|cocot|platan|laitue|artichaut|asperge|brocoli/],
   ['roche', /roch|roc($|-)|pierre|bloc|menhir|caillou|stalagmite|stalactite|falaise|piton|eboulis|cristal|pilon|dalle|galet|aiguille|sucre|sel($|-)|craie|glace|lard|recif|debris|gravat|epave|beton/],
   ['plante', /touffe|herbe|fleur|ronce|roseau|oyat|epi($|-)|vanille|jonc|bruyere|mousse|fougere|trefle|salicorne|nenuphar|lichen|persil|ciboulette|chardon|miette|feuille/]
 ];
@@ -53,8 +53,10 @@ const PLANTE = MOTS[MOTS.length - 1]![1];
 export function genreDecor(id: string, bloquant = true): Genre {
   if (!bloquant && PLANTE.test(id)) return 'plante';
   for (const [g, r] of MOTS) if (r.test(id)) return g;
-  return 'divers';
+  return /ier($|-)/.test(id) ? 'arbre' : 'divers';
 }
+/** Un nom qui ne dit rien (« cage dorée ») : la taille décide de la place dans les masses. */
+const parTaille = (hauteur: number): Genre => (hauteur >= 1.85 ? 'arbre' : hauteur >= 1.05 ? 'roche' : 'divers');
 
 function modele(id: string, o: Partial<Modele> = {}): Modele {
   const bloquant = o.bloquant ?? true, genre = o.genre ?? genreDecor(id, bloquant);
@@ -127,8 +129,20 @@ export interface Catalogue {
   pousses: Modele[];
 }
 
-export function creerCatalogue(biome: BiomeDef, preference: readonly Genre[]): Catalogue {
+/** Le genre de chaque décor d'un pays. Quand tous les décors portent l'identifiant de leur zone en tête, il ne dit rien de leur forme : on l'ôte. */
+export function lireGenres(biome: BiomeDef, zone: string): (id: string, bloquant: boolean) => Genre {
+  const tete = `${zone}-`, commun = zone !== '' && biome.decors.length > 0 && biome.decors.every(d => d.id.startsWith(tete));
+  const court = (id: string): string => (commun && id.startsWith(tete) ? id.slice(tete.length) : id);
+  return (id, bloquant) => {
+    const g = genreDecor(court(id), bloquant), d = g === 'divers' ? biome.decors.find(k => k.id === id) : undefined;
+    return d?.bloquant && d.hauteur && (d.usage ?? 'obstacle') === 'obstacle' ? parTaille(d.hauteur) : g;
+  };
+}
+
+export function creerCatalogue(biome: BiomeDef, preference: readonly Genre[], zone = ''): Catalogue {
+  const genreDe = lireGenres(biome, zone);
   const tous = biome.decors.map(d => modele(d.id, {
+    genre: genreDe(d.id, d.bloquant),
     bloquant: d.bloquant, densite: d.densite > 0 ? d.densite : 0.01,
     ...(d.taille ? { taille: d.taille } : {}), ...(d.pres ? { pres: d.pres } : {}), ...(d.usage ? { usage: d.usage } : {}), ...(d.hauteur ? { hauteur: d.hauteur } : {})
   }));

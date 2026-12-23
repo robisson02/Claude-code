@@ -2,11 +2,13 @@
 import type { CarteJouable } from '../../types/api';
 import { MATIERE_PLANCHES, tirer } from './catalogue';
 import type { Ebauche } from './ebauche';
-import { CASES, COINS, COTE, COTE_COINS, CU, CV, KU, KV, N, TOUR, VOISINES, caseDe, lisse } from './geometrie';
-import { ARENE, CHEMIN, EAU, GUE, MASSE, PLEIN, PONT, RESERVE, SOL, SORTIE, STRUCTURE, VIDE } from './toile';
+import { CASES, COINS, COTE, COTE_COINS, CU, CV, KU, KV, N, TOUR, VOISINES, caseDe, indice, lisse, xDe, yDe } from './geometrie';
+import { ARENE, BORDURE, CHEMIN, EAU, GUE, MASSE, PLEIN, PONT, RANGS_MAX, RESERVE, SOL, SORTIE, STRUCTURE, VIDE } from './toile';
 import { distanceTrace } from './traces';
 
 const DIST = new Int16Array(N);
+/** Un bout de terre isolé plus petit que cela reste un décor : on ne lui jette pas de pont. */
+const GRAND_MORCEAU = 34;
 
 /** Une marche de plus d'un palier entre deux cases de sol ne se franchit pas : on l'adoucit. */
 export function adoucirRelief(e: Ebauche): void {
@@ -45,9 +47,9 @@ export function relierLeSol(e: Ebauche): void {
         const bloc = [i]; vus.add(i);
         for (let k = 0; k < bloc.length; k++) for (let j = bloc[k]! * 4; j < bloc[k]! * 4 + 4; j++) { const q = VOISINES[j]!; if (q >= 0 && t.t[q] === SOL && !vus.has(q)) { vus.add(q); bloc.push(q); } }
         if (bloc.length > grand.length) grand = bloc;
-        if (bloc.length < 14) for (const q of bloc) boucher(e, q);
+        if (bloc.length < GRAND_MORCEAU) for (const q of bloc) boucher(e, q);
       }
-      if (grand.length < 14) continue;
+      if (grand.length < GRAND_MORCEAU) continue;
       important = grand[0]!;
     }
     percer(e, important);
@@ -64,9 +66,59 @@ function boucher(e: Ebauche, i: number): void {
   for (let k = i * 4; k < i * 4 + 4; k++) { const q = VOISINES[k]!; if (q >= 0 && t.t[q] === EAU) eau++; if (q >= 0 && t.t[q] === VIDE) vide++; }
   if (eau >= 2) { t.t[i] = EAU; t.franche[i] = ''; return; }
   if (vide >= 2) { t.t[i] = VIDE; return; }
-  const m = tirer(alea, cat.menus) ?? cat.masse, haut = cat.arbre.hauteur * 0.9 <= t.hautMax(i) && alea.chance(0.3) ? cat.arbre : m;
-  if (alea.chance(e.style.squelette === 'nature' ? 0.7 : 0.4)) t.poser(haut, i, { force: true, flou: 8 });
+  const serre = t.tropSerre(i), bas = cat.menus.filter(m => m.hauteur * m.taille[1] <= (serre ? 1.2 : Math.min(9, t.hautMax(i) + 0.3)));
+  const m = !serre && cat.arbre.hauteur * 0.9 <= t.hautMax(i) && alea.chance(0.3) ? cat.arbre : tirer(alea, bas);
+  if (m && !t.a(i, BORDURE) && alea.chance(e.style.squelette === 'nature' ? 0.7 : 0.4)) t.poser(m, i, { force: true, flou: 8 });
   else { const p = tirer(alea, cat.ambiance); if (p && alea.chance(0.6)) t.poser(p, i, { flou: 10 }); t.t[i] = PLEIN; t.marquer(i, MASSE); }
+}
+
+/**
+ * Le filet de sécurité du regard : devant un endroit où l'on marche, jamais plus de deux rangs serrés de décors hauts, et rien de
+ * bloquant collé à un chemin. Ce qui dépasse s'en va ; la place devient une clairière si on peut y entrer, un sous-bois sinon.
+ */
+export function eclaircir(e: Ebauche): number {
+  const { t } = e; let coupes = 0;
+  for (let tour = 0; tour < 4; tour++) {
+    const trop = decorsMalPlaces(e);
+    if (!trop.length) break;
+    for (const i of trop) { t.retirer(i); coupes++; }
+    relierLeSol(e);
+  }
+  return coupes;
+}
+/** Un bout de mur, de haie ou de barrière tout seul ne veut rien dire : on l'enlève. */
+export function retirerOrphelins(e: Ebauche): void {
+  const { t } = e; let n = 0;
+  for (const p of t.poses) {
+    if (!p || p.garde || p.ex > 1 || p.ey > 1 || !(p.genre === 'mur' || p.genre === 'haie' || p.genre === 'cloture')) continue;
+    let suite = false;
+    for (let k = p.i * 4; k < p.i * 4 + 4; k++) { const q = VOISINES[k]!; if (q >= 0 && t.pose(q)?.genre === p.genre) suite = true; }
+    if (!suite && !t.a(p.i, MASSE)) { t.retirer(p.i); n++; }
+  }
+  if (n) relierLeSol(e);
+}
+/** Une case de chaque décor qui gêne : troisième rang, ou collé à un chemin. */
+export function decorsMalPlaces(e: Ebauche): number[] {
+  const { t } = e, rang = new Uint8Array(33), dernier = new Int16Array(33).fill(-1), seuls = new Uint8Array(33).fill(1), vu = new Uint8Array(33), trop = new Set<number>(), out: number[] = [];
+  const ecarter = (i: number): void => { const n = t.dessus[i]!; if (n && !trop.has(n)) { trop.add(n); out.push(i); } };
+  for (const i of CASES) {
+    const c = CU[i]! + 16, n = t.dessus[i]!;
+    if (t.t[i] === SOL) { vu[c] = 1; rang[c] = 0; continue; }
+    const p = t.pose(i);
+    if (p?.bloquant && !p.garde && !trop.has(n) && t.a(i, BORDURE | CHEMIN | SORTIE)) ecarter(i);
+    if (!t.haut(i) || trop.has(n)) { rang[c] = 0; continue; }
+    if (!vu[c]) continue;
+    if (rang[c] === 0) seuls[c] = 1; else if (dernier[c] !== n) seuls[c] = 0;
+    dernier[c] = n; rang[c]!++;
+    // Une seule grande chose (la merveille, une porte) a le droit d'être profonde.
+    if (rang[c]! > RANGS_MAX && !seuls[c]) {
+      // Ce qu'on garde fait partir son voisin de derrière
+      if (!p!.garde) { ecarter(i); rang[c] = 0; continue; }
+      let q = i; while (q >= 0 && t.dessus[q] === n) q = indice(xDe(q) - 1, yDe(q) - 1);
+      if (q >= 0 && t.haut(q) && !t.pose(q)!.garde) ecarter(q);
+    }
+  }
+  return out;
 }
 
 /** Ouvre le passage le moins coûteux entre une case perdue et le reste du sol. */
@@ -84,7 +136,7 @@ function percer(e: Ebauche, de: number): void {
     for (let j = i * 4; j < i * 4 + 4; j++) {
       const q = VOISINES[j]!;
       if (q < 0) continue;
-      const c = cout[i]! + prix[t.t[q]!]!;
+      const c = cout[i]! + prix[t.t[q]!]! + (t.pose(q)?.garde ? 500 : 0);
       if (c < cout[q]!) { if (cout[q] === Infinity) file.push(q); cout[q] = c; prec[q] = i; }
     }
   }
@@ -149,12 +201,12 @@ function coucheEau(e: Ebauche): void {
 // ---------------------------------------------------------------------------------------------------------------------
 
 /** Sème touffes, fleurs et cailloux : au pied des masses, au bord des chemins et de l'eau, par petites familles. */
-export function semer(e: Ebauche): void {
+export function semer(e: Ebauche, pris?: Uint8Array): void {
   const { t, alea, cat, style, bruit } = e;
   if (!cat.ambiance.length || style.ambiance <= 0) return;
   const familles = cat.ambiance;
   for (const i of CASES) {
-    if (t.t[i] !== SOL || t.dessus[i] || t.a(i, SORTIE | PONT | STRUCTURE) || t.franche[i]) continue;
+    if (t.t[i] !== SOL || t.dessus[i] || t.a(i, SORTIE | PONT | STRUCTURE) || t.franche[i] || pris?.[i]) continue;
     let pied = 0, eau = 0;
     for (let k = i * 8; k < i * 8 + 8; k++) { const q = TOUR[k]!; if (q < 0) continue; if (t.t[q] === PLEIN) pied++; else if (t.t[q] === EAU) eau++; }
     const touffe = Math.max(0, bruit(CU[i]! + 200, CV[i]!, 4.2) + 0.4 * bruit(CU[i]!, CV[i]! + 90, 2) - 0.12), chemin = t.a(i, CHEMIN), arene = t.a(i, ARENE);

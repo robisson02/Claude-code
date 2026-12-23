@@ -184,6 +184,7 @@ function zoneEssai(f: Fiche): { zone: ZoneDef; donjon: DonjonDef; monstres: Mons
   const village = f.cartes.findIndex(c => c.startsWith('village')), porte = f.cartes.findIndex(c => c.startsWith('entree-donjon'));
   const roles: PnjDef['role'][] = ['marchand', 'etabli', 'quete', 'ambiance'];
   const pnj = roles.map((role): PnjDef => ({ id: `${f.id}-pnj-${role}`, nom: `${role} de ${f.nom}`, carte: slug(f.id, village), dessin: { genre: 'artisan' } as unknown as PnjDef['dessin'], role, dialogue: 'essai' }));
+  pnj.push({ id: `${f.id}-pnj-artisan`, nom: `Artisan de ${f.nom}`, carte: `${f.id}.interieur`, dessin: { genre: 'artisan' } as unknown as PnjDef['dessin'], role: 'atelier', dialogue: 'essai' });
   pnj.push({ id: `${f.id}-pnj-gardien`, nom: `Gardien de ${f.nom}`, carte: slug(f.id, porte), dessin: { genre: 'artisan' } as unknown as PnjDef['dessin'], role: 'donjon', dialogue: 'essai' });
   const { sols } = f;
   const zone: ZoneDef = {
@@ -195,14 +196,17 @@ function zoneEssai(f: Fiche): { zone: ZoneDef; donjon: DonjonDef; monstres: Mons
       decors: f.decors.map(([nom, usage, hauteur]) => ({ id: nom, usage, hauteur, densite: 1, bloquant: usage !== 'ambiance' })),
       lumiere: { jour: '#fff6e6', soir: '#f2b48a', nuit: '#5a6aa8' }, ...(f.meteo ? { meteo: { type: f.meteo, frequence: 0.3 } } : {}), style: f.style
     },
-    cartes: f.cartes.map((c, k): CarteDef => {
+    cartes: [...f.cartes.map((c, k): CarteDef => {
       const [role, ...traits] = c.split(' ') as [CarteDef['role'], ...string[]], x = k % 3, y = (k / 3) | 0;
       const voisin = (dx: number, dy: number) => (x + dx < 0 || x + dx > 2 || y + dy < 0 || y + dy > 2 ? undefined : slug(f.id, k + dx + 3 * dy));
       const liens = f.bloc || role === 'ile' || f.style === 'ile' ? undefined : { N: voisin(0, -1) ?? null, E: voisin(1, 0) ?? null, S: voisin(0, 1) ?? null, O: voisin(-1, 0) ?? null };
       const sorties = liens ?? FERMES[f.id]?.[k];
       return { id: slug(f.id, k), nom: `La carte ${NOMS[k]}`, pos: f.bloc ? [x, y] : null, role, traits, ...(sorties ? { sorties } : {}) };
-    }),
-    passages: f.parent ? [{ id: `${f.id}-escalier`, moyen: 'escalier', carte: slug(f.parent, 4), vers: slug(f.id, village), texte: 'Descendre' }] : [],
+    }), { id: `${f.id}.interieur`, nom: 'L’atelier', pos: null, role: 'interieur', traits: [] }],
+    passages: [
+      ...(f.parent ? [{ id: `${f.id}-escalier`, moyen: 'escalier' as const, carte: slug(f.parent, 4), vers: slug(f.id, village), texte: 'Descendre' }] : []),
+      { id: `${f.id}-atelier`, moyen: 'porte', carte: slug(f.id, village), vers: `${f.id}.interieur`, texte: 'Entrer dans l’atelier' }
+    ],
     monstres: monstres.filter(m => !m.rare).map(m => m.id), rares: [`${f.id}-rare`],
     groupes: f.niveaux ? [
       { composition: [`${f.id}-brute`], poids: 3 }, { composition: [`${f.id}-brute`, `${f.id}-piqueur`], poids: 3 }, { composition: [`${f.id}-piqueur`, `${f.id}-cracheur`], poids: 2 },

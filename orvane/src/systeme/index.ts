@@ -1,22 +1,66 @@
-// Les systèmes : comptes, artisans, objets, métiers, commerce, quêtes, donjons, succès (contrat ModuleSysteme). SQUELETTE.
+// Les systèmes : comptes, artisans, objets, métiers, commerce, quêtes, donjons, succès (contrat ModuleSysteme, et un peu plus).
+// Le reste du jeu et les tests importent toujours `systeme` d'ici : ce module et src/noyau/jeu.ts se connaissent l'un l'autre, et
+// commencer par un autre fichier du dossier casserait l'ordre de chargement.
 import type { ModuleSysteme } from '../types/api';
+import { apercuAssaisonnement, assaisonner, texteEpice } from './assaisonnement';
+import { bonusDuJour, commandeDuJour, ficheDuJour, livrerCommande } from './calendrier';
+import { caracteristiques, caracteristiquesAvec } from './caracteristiques';
+import { acheter, boutique, deposer, deposerBle, prixDeRachat, reprendre, reprendreBle, vendre } from './commerce';
+import {
+  artisanActif, brigade, changerOptions, choisirTitre, confier, creerArtisan, definirBrigade, mener, nouveauCompte, peutCreerArtisan, supprimerArtisan
+} from './compte';
+import { acheterAuComptoir, articlesDuComptoir, comptoir, mettreEnVente, prixConseille, retirerAnnonce, tournerComptoir } from './comptoir';
+import { evaluer, expliquer } from './conditions';
+import { utiliserObjet } from './consommables';
+import { xpNiveau } from './courbes';
+import { dialogue, executer, noeudDialogue, texteRecompenses } from './dialogues';
+import { combatDonjon, difficulteOuverte, donjon, entrerDonjon, quitterDonjon, salleSuivante, sortirDonjon, visite } from './donjons';
+import { conditionsPortees, desequiper, equiper, equiperMeilleur, meilleurEquipement, panoplies, prioritesConseillees } from './equipement';
+import { repasDe } from './etendu';
+import { ajouterObjet, recevoir, rencontrer, signaler } from './evenements';
+import { finDeCombat } from './fin-de-combat';
+import { coupDoeil, fabriquer, metier, niveauMetier, peutRecolter, progresMetier, recettes, recolter, xpRecette } from './metiers';
+import { gagnerXp, progresNiveau } from './niveaux';
+import { compter, creerObjets, marquerVus, objet, prixObjet, qualiteJet, retirerObjet, statsObjet, tirerObjet } from './objets';
+import { coutPoints, placerPoint, pointsPossibles, repartir, reprendrePoints } from './points';
+import { preparerCombat } from './preparation';
+import {
+  abandonnerQuete, accepterQuete, empechementQuete, marqueurPnj, progression, quetesARendre, quetesEnCours, quetesProposees, suivreQuete, terminerQuete
+} from './quetes';
+import { chargerCompte, importerAncien } from './sauvegarde';
+import { barre, choisirSort, coupDOutilDe, objetsDeCombat, rangerBarre, raisonVerrou, sortsConnus, sortsEquipes } from './sorts';
+import { pointsDeSucces, succes, titres } from './succes';
+import { allumerFour, arriver, avancerTemps, lieuDeRepos, retourAuFour, voyagerParFour } from './voyage';
 
-const non = (nom: string): never => { throw new Error(`systeme.${nom} : pas encore fait`); };
+const contrat = {
+  // Compte et artisans
+  nouveauCompte, chargerCompte, creerArtisan, artisanActif, brigade, caracteristiques, xpNiveau, gagnerXp, sortsConnus, sortsEquipes, placerPoint, repartir,
+  reprendrePoints, preparerCombat,
+  // Objets, sac, équipement
+  objet, tirerObjet, statsObjet, qualiteJet, prixObjet, ajouterObjet, retirerObjet, compter, equiper, desequiper, conditionsPortees, meilleurEquipement,
+  panoplies, utiliserObjet, assaisonner,
+  // Fin de combat, métiers
+  finDeCombat, metier, peutRecolter, recolter, recettes, fabriquer,
+  // Commerce
+  boutique, acheter, vendre, comptoir, mettreEnVente, acheterAuComptoir, tournerComptoir, deposer, reprendre,
+  // Quêtes et dialogues
+  evaluer, quetesProposees, accepterQuete, signaler, progression, terminerQuete, dialogue, executer,
+  // Donjons, succès, calendrier
+  donjon, entrerDonjon, salleSuivante, quitterDonjon, succes, commandeDuJour
+} satisfies ModuleSysteme;
 
-export const systeme: ModuleSysteme = {
-  nouveauCompte: () => non('nouveauCompte'), chargerCompte: () => non('chargerCompte'), creerArtisan: () => non('creerArtisan'),
-  artisanActif: () => non('artisanActif'), brigade: () => non('brigade'), caracteristiques: () => non('caracteristiques'),
-  xpNiveau: () => 0, gagnerXp: () => non('gagnerXp'), sortsConnus: () => [], sortsEquipes: () => [],
-  placerPoint: () => non('placerPoint'), repartir: () => {}, reprendrePoints: () => {}, preparerCombat: () => non('preparerCombat'),
-  objet: () => non('objet'), tirerObjet: () => non('tirerObjet'), statsObjet: () => ({}), qualiteJet: () => 1, prixObjet: () => 0,
-  ajouterObjet: () => {}, retirerObjet: () => false, compter: () => 0, equiper: () => non('equiper'), desequiper: () => non('desequiper'),
-  conditionsPortees: () => ({ ok: false }), meilleurEquipement: () => [], panoplies: () => [], utiliserObjet: () => ({ ok: false }),
-  assaisonner: () => ({ ok: false, reussite: 'ratee' }), finDeCombat: () => non('finDeCombat'), metier: () => non('metier'),
-  peutRecolter: () => ({ ok: false }), recolter: () => ({ ok: false }), recettes: () => [], fabriquer: () => ({ ok: false }),
-  boutique: () => non('boutique'), acheter: () => ({ ok: false }), vendre: () => ({ ok: false }), comptoir: () => ({ cours: () => 0, annonces: [] }),
-  mettreEnVente: () => ({ ok: false }), acheterAuComptoir: () => ({ ok: false }), tournerComptoir: () => [], deposer: () => ({ ok: false }),
-  reprendre: () => ({ ok: false }), evaluer: () => true, quetesProposees: () => [], accepterQuete: () => ({ ok: false }), signaler: () => [],
-  progression: () => null, terminerQuete: () => ({ ok: false }), dialogue: () => non('dialogue'), executer: () => ({ effets: [], textes: [] }),
-  donjon: () => non('donjon'), entrerDonjon: () => ({ ok: false }), salleSuivante: () => ({ type: 'fini', salle: 0 }), quitterDonjon: () => {},
-  succes: () => [], commandeDuJour: () => non('commandeDuJour')
+/** Ce que le contrat ne prévoit pas et dont l'écran a besoin. */
+const enPlus = {
+  importerAncien, peutCreerArtisan, supprimerArtisan, definirBrigade, mener, confier, changerOptions, choisirTitre, titres, pointsDeSucces,
+  caracteristiquesAvec, progresNiveau, coutPoints, pointsPossibles, repasDe,
+  choisirSort, raisonVerrou, coupDOutilDe, barre, rangerBarre, objetsDeCombat,
+  creerObjets, recevoir, marquerVus, equiperMeilleur, prioritesConseillees, apercuAssaisonnement, texteEpice,
+  niveauMetier, progresMetier, coupDoeil, xpRecette,
+  prixDeRachat, deposerBle, reprendreBle, prixConseille, retirerAnnonce, articlesDuComptoir,
+  expliquer, quetesEnCours, quetesARendre, empechementQuete, abandonnerQuete, suivreQuete, marqueurPnj, noeudDialogue, texteRecompenses, rencontrer,
+  arriver, allumerFour, voyagerParFour, retourAuFour, lieuDeRepos, avancerTemps,
+  visite, difficulteOuverte, sortirDonjon, combatDonjon,
+  livrerCommande, bonusDuJour, ficheDuJour
 };
+
+export const systeme = { ...contrat, ...enPlus };

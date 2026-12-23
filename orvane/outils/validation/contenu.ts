@@ -92,6 +92,8 @@ export function lireContenu(fichiers: Record<string, unknown>, casting: Casting[
     const chemin = normaliser(brut), morceaux = chemin.split('/'), nom = morceaux.at(-1)!.replace(/\.json$/, '');
     const dossier = morceaux[0]!, zone = dossier === 'zones' ? morceaux[1] ?? '?' : dossier;
     const lieu: Lieu = { zone, fichier: chemin, ou: '' };
+    // Les fiches d'auteurs ont leur propre lecteur (outils/monter-zones.ts).
+    if (dossier === 'fiches') continue;
     c.fichiers++;
     if (json instanceof Error) { r.faute('chargement', lieu, `le fichier ne se lit pas : ${json.message}`, 'Vérifie les virgules, les guillemets et les crochets autour de l\'endroit indiqué.'); continue; }
     if (dossier === 'sorts') {
@@ -154,6 +156,8 @@ export interface Contexte {
   mecaniques: readonly string[];
   /** Décors et sols communs déjà dessinés. */
   dessinsCommuns: ReadonlySet<string>;
+  /** Des fiches de casting ont été données : on peut dire laquelle manque. */
+  casting: boolean;
 }
 
 /** Zone encore à écrire dont le casting (ou l'identifiant) annonce ce nom, ou null. */
@@ -179,7 +183,7 @@ export function idsDuCasting(k: Casting): Set<string> {
 }
 
 /** Cherche une référence et dit clairement ce qui manque. */
-export function ref<T>(x: Contexte, table: ReadonlyMap<string, Entree<T>>, id: string, lieu: Lieu, quoi: string): Entree<T> | undefined {
+export function ref<E extends Entree<unknown>>(x: Contexte, table: ReadonlyMap<string, E>, id: string, lieu: Lieu, quoi: string): E | undefined {
   const e = table.get(id);
   if (e) return e;
   const zone = zoneAVenir(x.c, id);

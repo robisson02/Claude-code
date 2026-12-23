@@ -1,0 +1,294 @@
+{
+  "zone": "monts-d-or", "nom": "Les Monts d'Or", "niveaux": [69, 75],
+  "ambiance": "Une lumière de miel sur des pentes orange, une odeur de croûte lavée et d'épicéa, des cloches au loin et, de temps en temps, un gros « ploc » de fromage qui coule.",
+  "palette": { "dominante": "#E08A2E", "appui": "#F7DFA0", "accent": "#3D5DA8", "ciel": ["#6FB4D6", "#FCE7B8"], "ombre": "#5B3420" },
+  "lumiere": { "jour": "#FFF3DC", "soir": "#FFC98A", "nuit": "#8F9FD0" },
+  "meteo": null,
+  "panorama": "Wide painted alpine landscape in honey light: in the foreground a wrinkled orange cheese-rind slope with golden turf, in the middle dark wooden ageing chalets, tall lazy golden larches and a warm cream waterfall pouring between wheel-shaped boulders strapped in spruce bark, far away melting cheese peaks under a soft blue sky, the highest one carved into a colossal open-mouthed stone face.",
+
+  "sols": [
+    {
+      "id": "monts-d-or-croute", "nom": "croûte lavée", "usage": "base",
+      "visuel": "Seamless top-down ground of washed cheese rind, apricot orange, softly wrinkled in fine wavy folds, slightly sticky satin sheen, thin white bloom settled in the creases, tiny pits, perfectly even, flat light."
+    },
+    {
+      "id": "monts-d-or-alpage", "nom": "alpage doré", "usage": "secondaire",
+      "visuel": "Seamless top-down alpine turf of short dense honey-gold blades brushed by the wind, evenly mixed with fine shreds like grated cheese, soft felted texture, warm straw and pale green tones, flat light."
+    },
+    {
+      "id": "monts-d-or-planches", "nom": "planches d'affinage", "usage": "chemin",
+      "visuel": "Seamless top-down old spruce ripening boards laid side by side, deep honey-brown grain, faint round orange rings left by cheese wheels, coarse salt caught in the joints, worn matte wood, evenly spread, flat light."
+    },
+    {
+      "id": "monts-d-or-creme", "nom": "crème chaude", "usage": "eau",
+      "visuel": "Seamless top-down surface of warm thick cream, ivory and pale butter yellow, slow glossy folds and lazy swirls, small golden eyes of melted butter, rich satin shine, evenly spread."
+    }
+  ],
+
+  "monstres": [
+    {
+      "id": "raclette", "nom": "Raclette", "jeu": "Le fromage à raclette qui vous racle pour de bon : c'est ce qu'on appelle prendre une raclée.", "nouveau": false,
+      "rare": false, "role": "melee", "comportement": "colle", "famille": "fromage", "taille": 1, "element": "T", "visuel": "déjà peint",
+      "sorts": [
+        "La Raclée : elle racle la cible au contact et lui entame sa Conservation pour deux tours.",
+        "Fil à la patte : un fil de fromage rattrape qui s'éloigne, le ramène d'une case et lui retire 1 Pas.",
+        "« Encore une petite part ? » : elle repasse sous le gril et reprend des Victuailles, une seule fois par combat."
+      ],
+      "ressource": { "id": "raclure-de-raclette", "nom": "Raclure de raclette", "icone": "fromage-part", "couleurs": ["#E9A13B", "#F8DE9A"] }
+    },
+    {
+      "id": "chevre-chaud", "nom": "Chèvre-chaud", "jeu": "La tartine de chèvre chaud, mais avec toute la chèvre : elle sort à l'instant du four.", "nouveau": false,
+      "rare": false, "role": "melee", "comportement": "colle", "famille": "chevre", "taille": 1.05, "element": "F", "visuel": "déjà peint",
+      "sorts": [
+        "Coup de chaud : elle charge en ligne droite et laisse la cible Brûlée pour deux tours.",
+        "Bêêê-chamel : son bêlement nappe trois cases devant elle ; on y glisse, et on y glisse chaud.",
+        "Devenir chèvre : plus on la tape, plus elle tape ; ses coups montent de 15 %, trois fois au plus."
+      ],
+      "ressource": { "id": "barbichette-au-miel", "nom": "Barbichette au miel", "icone": "laine", "couleurs": ["#F1D9A2", "#D9952F"] }
+    },
+    {
+      "id": "tomme-hawk", "nom": "Tomme-hawk", "jeu": "Tomme + tomahawk : une hache de fromage qui revient comme un boomerang.", "nouveau": false, "rare": false,
+      "role": "tireur", "comportement": "tire", "famille": "fromage", "taille": 0.95, "element": "S", "visuel": "déjà peint",
+      "sorts": [
+        "Retour à l'envoyeur : elle part en ligne et revient ; on la prend une fois à l'aller, une fois au retour.",
+        "De plus en plus épais : plus la cible est loin, plus la tranche est grosse.",
+        "Enterrer la hache : elle se plante dans le sol et attend ; le premier qui passe la déterre avec le tibia."
+      ],
+      "ressource": { "id": "croute-affutee", "nom": "Croûte affûtée", "icone": "ecaille", "couleurs": ["#9C8462", "#F3E2B4"] }
+    },
+    {
+      "id": "meuh-le", "nom": "Meuh-le", "jeu": "Meule + « meuh » : une vache ronde comme un fromage, qui mugit en roulant.", "nouveau": true, "rare": false,
+      "role": "tank", "comportement": "colle", "famille": "vache", "taille": 1.25, "element": "T",
+      "visuel": "Stocky cow whose whole body is one huge upright cheese wheel, amber rind with chocolate-brown patches, missing wedge showing creamy holes, short sturdy hooves, sleepy sweet face, curved horns, big brass bell, tail of melted cheese.",
+      "sorts": [
+        "Roule, ma meule : elle roule tout droit jusqu'au premier obstacle et pousse ce qu'elle croise.",
+        "Meuh-glement : un long « meuh » couvre tous ses voisins d'un bouclier de croûte.",
+        "Regarder passer les trains : elle rumine un tour sans bouger, et sa Conservation monte d'un cran."
+      ],
+      "ressource": { "id": "boite-a-meuh", "nom": "Boîte à meuh", "icone": "conserve", "couleurs": ["#E9C46A", "#6B3F22"] }
+    },
+    {
+      "id": "marmotte-de-beurre", "nom": "Marmotte-de-Beurre", "jeu": "Marmotte + motte de beurre : elle dort six mois, et elle fond les six autres.", "nouveau": true,
+      "rare": false, "role": "soigneur", "comportement": "soigne", "famille": "rongeur", "taille": 0.75, "element": "E",
+      "visuel": "Chubby marmot sculpted from fresh butter, pale yellow body with ridged wooden-mould patterns on the belly, softly melting edges, curled butter shavings as fur, two buck teeth, heavy sleepy eyelids, tiny paws folded over its tummy.",
+      "sorts": [
+        "Du beurre dans les épinards : elle tartine un ami à trois cases, qui reprend des Victuailles.",
+        "Savonnette au beurre : elle graisse la case d'un artisan ; au premier pas, il part en glissade.",
+        "Hibernation : elle ferme les yeux un tour et plus rien ne l'atteint ; elle ronfle, mais elle ne soigne plus personne."
+      ],
+      "ressource": { "id": "motte-de-marmotte", "nom": "Motte de marmotte", "icone": "beurre-motte", "couleurs": ["#F6D978"] }
+    },
+    {
+      "id": "gratin-dahuphinois", "nom": "Gratin Dahuphinois",
+      "jeu": "Gratin dauphinois + dahu, la bête de montagne que tout le monde cherche : elle a les pattes plus courtes d'un côté.", "nouveau": true, "rare": true,
+      "role": "embusque", "comportement": "embusque", "famille": "legende", "taille": 1.35, "element": "C",
+      "visuel": "Proud wild mountain goat built of layered potato slices and thick cream, back covered with a bubbling golden-brown gratin crust, left legs clearly shorter than the right so it stands tilted, long ringed horns, smug sideways glance.",
+      "sorts": [
+        "À flanc de coteau : il tourne autour de sa cible, toujours dans le même sens, et frappe de côté.",
+        "Ni vu ni dahu : il disparaît un tour, puis on le retrouve trois cases plus loin, gratiné et content.",
+        "Les pattes en l'air : touché dans le dos, il se retourne par réflexe, perd l'équilibre et passe son tour."
+      ],
+      "ressource": { "id": "sabot-court-de-dahu", "nom": "Sabot court de dahu", "icone": "sabot-corne", "couleurs": ["#D9973A", "#7A4A22"] }
+    }
+  ],
+  "boss": {
+    "id": "idole", "nom": "L'Idole", "titre": "La Statue-Quo", "taille": 2.2, "visuel": "déjà peint",
+    "ressource": { "id": "bout-du-nez-de-l-idole", "nom": "Bout du nez de l'Idole", "icone": "pierre", "couleurs": ["#D08A4A", "#8A5630"] }
+  },
+  "invites": [
+    {
+      "id": "fidele-au-poste", "nom": "Fidèle-au-Poste", "taille": 0.85,
+      "visuel": "Small squat stone worshipper like a rough mini statue, honey-orange sandstone, moss hair, huge round adoring eyes, flat nose, wire basket worn as a hat, stubby arms stretched forward, running, old wooden television strapped on its back."
+    },
+    {
+      "id": "arrivage-tombe-du-ciel", "nom": "Arrivage tombé du ciel", "taille": 0.8,
+      "visuel": "Open pine crate split by a fall, bursting with straw and odd treasures: a cordless drill, one yellow swim fin, a tiny copper raclette grill, a rolled camping mat, plain blank sides, isometric three-quarter view, no ground."
+    }
+  ],
+  "compagnon": {
+    "genre": "monture", "id": "bouquetin-garni", "nom": "Bouquetin garni",
+    "jeu": "Bouquetin + bouquet garni : ses cornes sont deux fagots de thym et de laurier, bien ficelés.",
+    "visuel": "Sturdy ibex with thick chestnut and cream wool, enormous backswept horns made of bundled thyme, bay leaves and parsley tied tightly with kitchen twine, small worn leather saddle, copper ladle stirrups, strong hooves, calm proud look.",
+    "obtention": "Au bout de « La chasse au dahu », les traces ne mènent pas au dahu : elles mènent à lui, et il tend le dos."
+  },
+
+  "decors": [
+    {
+      "id": "monts-d-or-rocher-a-coeur-coulant", "nom": "Rocher à cœur coulant", "usage": "obstacle", "bloquant": true, "hauteur": 1.1,
+      "visuel": "Round boulder shaped like a soft mountain cheese, wavy apricot rind dusted with white bloom, strapped by a wide band of dark spruce bark, one broken side oozing thick ivory cream, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "monts-d-or-meleze-a-l-aise", "nom": "Mélèze-à-l'Aise", "usage": "obstacle", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Tall golden larch leaning back lazily like someone having a rest, twisted reddish trunk, feathery drooping branches whose needles look like fine grated orange cheese, roots crossed like legs, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "monts-d-or-cairnembert", "nom": "Cairnembert", "usage": "obstacle", "bloquant": true, "hauteur": 1.4,
+      "visuel": "Mountain trail cairn of stacked flat round cheeses with velvety white rinds, biggest at the bottom, slightly sagging, one wedge missing and showing creamy yellow paste, a twig on top, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "monts-d-or-boutons-d-or", "nom": "Boutons-d'or cousus main", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+      "visuel": "Small tuft of alpine flowers, deep-blue gentian trumpets and buttercups whose golden heads are shiny brass jacket buttons with thread in the holes, fine green stems, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "monts-d-or-cloche-a-fromage", "nom": "Cloche à fromage perdue", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+      "visuel": "Dented brass cowbell lying on its side, worn embroidered leather strap, small wedge of holey yellow cheese hanging inside in place of the clapper, soft green patina, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "monts-d-or-chalet-reux", "nom": "Chalet-reux", "usage": "village", "bloquant": true, "hauteur": 2.6,
+      "visuel": "Small ageing chalet of dark honey-brown spruce logs on a stone base, thick cheese-rind roof with melted cheese hanging from the eaves like icicles, round wheels stacked on the balcony, blue shutters, isometric view, no ground."
+    },
+    {
+      "id": "monts-d-or-fondaine", "nom": "Fondaine", "usage": "village", "bloquant": true, "hauteur": 1.4,
+      "visuel": "Village fountain whose basin is a giant orange enamel fondue pot on a stone base, curved copper spout pouring thick golden melted cheese, long wooden-handled forks with bread cubes leaning on the rim, isometric view, no ground."
+    },
+    {
+      "id": "monts-d-or-porte-du-temple", "nom": "La Porte du Temple des Arrivages", "usage": "donjon", "bloquant": true, "hauteur": 2.8,
+      "visuel": "Temple gateway carved in honey-orange rock, two fat columns shaped like stacked crates, blank cloth banners, dark doorway like an open mouth, stone slide below it scattering swim fins, an umbrella and a kayak, isometric view, no ground."
+    },
+    {
+      "id": "monts-d-or-visage-de-l-idole", "nom": "Le Visage de l'Idole", "usage": "remarquable", "bloquant": true, "hauteur": 4,
+      "visuel": "Colossal solemn stone face leaning out of a chunk of orange cliff, heavy half-closed eyelids, long flat nose, mouth wide open like a cave, melted-cheese snow on its brow, tiny candles along its chin, isometric view, no ground."
+    }
+  ],
+
+  "recoltes": [
+    {
+      "id": "touffe-de-bon-vieux-thym", "nom": "Touffe de bon vieux thym", "metier": "cueilleur", "niveau": 69,
+      "visuel": "Low round cushion of very old wild thyme clinging to a small grey stone, twisted woody stems, tiny silvery-green leaves, pale lilac flowers, long beard of lichen hanging from one branch, isometric three-quarter view, no ground.",
+      "objet": { "id": "bon-vieux-thym", "nom": "Bon vieux thym", "icone": "herbes", "couleurs": ["#8A9B62", "#B9A3C9"] }
+    },
+    {
+      "id": "epicea-a-sangles", "nom": "Épicéa à sangles", "metier": "bucheron", "niveau": 71,
+      "visuel": "Fallen spruce trunk half peeled, long supple ribbons of reddish inner bark curling away like leather belts, amber resin drops, small two-handled peeling knife stuck in the wood, isometric three-quarter view, no ground.",
+      "objet": { "id": "sangle-d-epicea", "nom": "Sangle d'épicéa", "icone": "ecorce", "couleurs": ["#9A5B34"] }
+    },
+    {
+      "id": "regain-d-alpage", "nom": "Regain d'alpage", "metier": "moissonneur", "niveau": 73,
+      "visuel": "Small fluffy dome of freshly cut golden-green alpine hay on wooden drying stakes, clover heads tucked in, loose springy blades sticking out in every direction, isometric three-quarter view, no ground.",
+      "objet": { "id": "regain-d-energie", "nom": "Regain d'énergie", "icone": "epis", "couleurs": ["#C9B24A", "#7F9A4A"] }
+    },
+    {
+      "id": "filon-de-vieille-meule", "nom": "Filon de vieille meule", "metier": "saunier", "niveau": 75,
+      "visuel": "Cracked outcrop of very old hard cheese, grainy amber flakes, veins of crunchy white crystals sparkling in the cracks, small chisel stuck in one of them, golden crumbs piled below, isometric three-quarter view, no ground.",
+      "objet": { "id": "cristal-qui-croque", "nom": "Cristal qui croque", "icone": "sel-cristal", "couleurs": ["#FFF3D0", "#E7B65A"] }
+    }
+  ],
+
+  "cartes": [
+    {
+      "id": "monts-d-or.alpage-blanche", "nom": "L'Alpage-Blanche", "pos": [0, 0], "role": "sauvage", "traits": ["champs", "riviere-NS"],
+      "texte": "Un grand alpage nappé de crème, sans une trace de pas : devant lui, tout le monde cherche ses mots."
+    },
+    {
+      "id": "monts-d-or.nez-ve", "nom": "Le Nez-Vé de l'Idole", "pos": [1, 0], "role": "remarquable", "traits": ["sommet", "falaise-N"],
+      "texte": "Un visage de pierre grand comme une falaise, un névé de fromage au bout du nez : on campe dessous, mais jamais longtemps."
+    },
+    {
+      "id": "monts-d-or.mont-de-piete", "nom": "Le Mont-de-Piété", "pos": [2, 0], "role": "entree-donjon", "traits": ["cour", "ruines", "falaise-N"],
+      "texte": "On y dépose une meule, on repart avec une perceuse ; tout au bout s'ouvre le Temple des Arrivages."
+    },
+    {
+      "id": "monts-d-or.camembertville", "nom": "Camembertville", "pos": [0, 1], "role": "village", "traits": ["place", "etals", "riviere-NS", "pont"],
+      "texte": "Le bourg des affineurs, tout en balcons : les caves sont vides, et les kayaks s'empilent devant les portes."
+    },
+    {
+      "id": "monts-d-or.plateau-de-fromages", "nom": "Le Plateau de Fromages", "pos": [1, 1], "role": "sauvage", "traits": ["croisement", "rochers"],
+      "texte": "Un vrai plateau, bien plat, où chaque rocher est un fromage : on commence par le plus doux, on finit par le plus fort."
+    },
+    {
+      "id": "monts-d-or.chalet-perche", "nom": "Le Chalet-Perché", "pos": [2, 1], "role": "sauvage", "traits": ["colline", "rochers"],
+      "texte": "Un refuge posé tout en haut d'un piton : personne n'a jamais réussi à le toucher, alors il gagne toujours."
+    },
+    {
+      "id": "monts-d-or.creme-aillere", "nom": "La Crème-aillère", "pos": [0, 2], "role": "sauvage", "traits": ["riviere-NS", "falaise-N"],
+      "texte": "Un vieux petit train grimpe le long d'une cascade de crème chaude ; il patine, il siffle, et il sent bon."
+    },
+    {
+      "id": "monts-d-or.col-lant", "nom": "Le Col-Lant", "pos": [1, 2], "role": "sauvage", "traits": ["chemin-NS", "rochers"],
+      "texte": "Un col nappé de fromage fondu : monter, ça va ; c'est lever le pied qui prend la matinée."
+    },
+    {
+      "id": "monts-d-or.tomme-boggan", "nom": "Le Tomme-Boggan", "pos": [2, 2], "role": "sauvage", "traits": ["colline", "gouffre"],
+      "texte": "Une glissade de fromage fondu, creusée par des siècles de tommes pressées, qui file d'une traite vers les Gorges du Lardon."
+    }
+  ],
+
+  "pnj": [
+    {
+      "id": "reine-blochon", "nom": "Reine Blochon", "titre": "affineuse et mairesse", "carte": "monts-d-or.camembertville", "role": "quete", "classe": "fromagicien",
+      "sexe": "f", "caractere": "Elle tape sur les meules pour savoir si elles sont à point, et sur la table pour tout le reste."
+    },
+    {
+      "id": "marty-flette", "nom": "Marty Flette", "titre": "cantinier d'altitude", "carte": "monts-d-or.camembertville", "role": "marchand", "classe": "traitreur",
+      "sexe": "h", "caractere": "Il jure que tout se rattrape avec des lardons, du fromage et quarante minutes de four, même les chagrins."
+    },
+    {
+      "id": "saint-bernard-l-ermite", "nom": "Saint-Bernard-l'Ermite", "titre": "gardien du dernier refuge", "carte": "monts-d-or.chalet-perche", "role": "quete",
+      "visuel": "Old Saint Bernard dog standing upright, massive shaggy russet and cream fur, droopy kind eyes, heavy jowls, green felt hat with a feather, worn wool cape, carved walking stick, small wooden barrel at his neck dripping melted cheese.",
+      "caractere": "Il vit seul, parle peu et retrouve toujours tout le monde ; son tonnelet contient de la fondue, parce qu'un voyageur perdu, ça a surtout faim."
+    },
+    {
+      "id": "vincent-glier", "nom": "Vincent Glier", "titre": "sanglier de métier : il lève les sangles d'épicéa", "carte": "monts-d-or.plateau-de-fromages",
+      "role": "quete", "classe": "bouchevalier", "sexe": "h", "caractere": "Un grand timide à la barbe pleine de résine, qui en a assez qu'on lui lance des glands."
+    },
+    {
+      "id": "adele-weiss", "nom": "Adèle Weiss", "titre": "gardienne du parvis", "carte": "monts-d-or.mont-de-piete", "role": "donjon", "classe": "patissorcier",
+      "sexe": "f", "caractere": "Elle vend la clé du Temple, des fleurs séchées et, depuis peu, des palmes ; elle ne pose pas de questions, elle en a trop."
+    }
+  ],
+
+  "donjon": {
+    "id": "temple-des-arrivages", "nom": "Le Temple des Arrivages", "salles": ["Le Parvis-à-Vis", "L'Allée-Luia", "La Sacri-Stock"], "salleBoss": "L'Autel des Ventes",
+    "cle": { "id": "cle-de-saint-frusquin", "nom": "Clé de Saint-Frusquin" }, "carte": "monts-d-or.mont-de-piete",
+    "defis": [
+      "« Rien à déclarer » : vaincre l'Idole sans ramasser un seul arrivage.",
+      "« Premier arrivé, premier servi » : se servir de cinq arrivages avant que les Fidèles ne les attrapent.",
+      "« Perdre la tête une seule fois » : cautériser à la Flambée chaque tête de gondole abattue, pour qu'aucune ne repousse."
+    ]
+  },
+  "panoplie": {
+    "id": "panoplie-fondu-de-montagne", "nom": "Panoplie du Fondu de Montagne", "couleurs": ["#E08A2E", "#3D5DA8"],
+    "pieces": {
+      "toque": "Passe-Montagne d'Or", "tablier": "Anoraclette", "medaille": "Croix de Savoie-Faire", "bague": "Bague au Doigt et à l'Œil",
+      "ceinture": "Sangle de Sanglier", "sabots": "Raclettes à Neige"
+    }
+  },
+  "panoplieBoss": {
+    "id": "panoplie-de-l-idolatre", "nom": "Panoplie de l'Idolâtre", "couleurs": ["#D08A4A", "#4FA3B8"],
+    "pieces": { "toque": "Masque et Tuba d'Altitude", "tablier": "Gilet de Kayak d'Alpage", "medaille": "Collier de Fidélité", "outil": "Sacré Poêlon" },
+    "outilFamille": "poele"
+  },
+
+  "quetes": {
+    "chapitre": {
+      "titre": "Qui d'or dîne", "donneur": "reine-blochon",
+      "etapes": [
+        "À Camembertville, Reine Blochon ouvre ses caves : plus une seule meule, mais douze kayaks bien alignés.",
+        "Au Col-Lant, décoller les Meuh-les qui grimpent toutes seules vers le sommet, comme si quelqu'un les appelait pour le dîner.",
+        "Au Chalet-Perché, retrouver le Compagnon du Tour, tout fier de la perceuse qu'il a eue pour rien : il l'a échangée contre ses outils.",
+        "Monter au Nez-Vé et surveiller la bouche de l'Idole une nuit entière : il y entre des fromages, il en sort des palmes.",
+        "Au Mont-de-Piété, obtenir la Clé de Saint-Frusquin auprès d'Adèle Weiss, qui l'a rangée avec tout le reste.",
+        "Traverser le Temple des Arrivages et faire taire l'Idole : entre ses dents brille une petite fève de porcelaine bleue."
+      ]
+    },
+    "secondaires": [
+      {
+        "titre": "La chasse au dahu", "donneur": "saint-bernard-l-ermite",
+        "resume": "Tout le pays l'a vu, personne ne l'a touché : suis ses traces sur trois cartes, et crie bien fort dans son dos. Au bout du chemin, ce n'est pas un dahu qui t'attend, c'est un Bouquetin garni, déjà sellé."
+      },
+      {
+        "titre": "Vingt sangliers", "donneur": "vincent-glier",
+        "resume": "On t'annonce vingt sangliers au Plateau de Fromages, et il n'y en a qu'un : Vincent Glier, artisan, qui lève les sangles d'écorce autour des fromages. Rapporte-lui six sangles d'épicéa, puis va expliquer la différence aux chasseurs."
+      },
+      {
+        "titre": "Kayak, à l'endroit comme à l'envers", "donneur": "marty-flette",
+        "resume": "Marty a reçu un kayak de l'Idole, et il n'y a pas une goutte d'eau à deux mille mètres. Traîne-le jusqu'à la cascade de la Crème-aillère, ferme les yeux, et descends."
+      }
+    ]
+  },
+  "liberee": "Les meules sont revenues sur leurs planches, et Camembertville rouvre ses volets bleus un par un. Dans la bouche de l'Idole, les affineurs ont installé une table de douze couverts : elle a enfin quelque chose de bon à raconter.",
+  "secrets": [
+    "Derrière la cascade de la Crème-aillère, un wagon oublié sert de cave : dedans, un coffre et une meule de cent ans et demi.",
+    "Au Nez-Vé, il faut grimper dans la narine gauche de l'Idole : elle éternue, et on atterrit sur le toit du Chalet-Perché, à côté d'un coffre."
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "zone": "grand-fournil", "nom": "Le Grand Fournil", "niveaux": [193, 200],
+  "ambiance": "Chaleur de four et poussière de farine : les pétrins battent comme des cœurs, les tapis roulants cliquettent en mesure, et sous les dalles, une lumière blanche grésille.",
+  "palette": { "dominante": "#A9502F", "appui": "#F0D9B0", "accent": "#FF9A2E", "ciel": ["#2A130E", "#8C3A1E"], "ombre": "#2B120C" },
+  "lumiere": { "jour": "#FFE2C2", "soir": "#FFC890", "nuit": "#D9A18C" },
+  "meteo": "cendres",
+  "panorama": "Wide painted view inside a cathedral-sized brick bakery: terracotta tiles dusted with flour and cracks of white light in the foreground, kneading troughs as large as lakes in the middle, conveyor belts crossing between giant brick arches, hundreds of oven mouths shining orange, copper chains and hanging peels, golden haze high above, fierce warm glow from below.",
+  "sols": [
+    {
+      "id": "grand-fournil-tomettes", "nom": "tomettes de fournil", "usage": "base",
+      "visuel": "Seamless top-down floor of hexagonal terracotta tiles, warm burnt orange and brick red, worn glossy centres, white flour packed in the joints, soft baked texture, regular pattern, flat even light."
+    },
+    {
+      "id": "grand-fournil-briques", "nom": "briques réfractaires", "usage": "secondaire",
+      "visuel": "Seamless top-down oven floor of pale refractory bricks in neat herringbone, sand and ochre tones darkened by fire, fine ash dust, hairline heat cracks, dry gritty texture, flat even light."
+    },
+    {
+      "id": "grand-fournil-mailles", "nom": "tapis d'enfournement", "usage": "chemin",
+      "visuel": "Seamless top-down oven conveyor of interlocking steel wire mesh, dark blued metal with warm copper reflections, regular tight links, floury residue, faint orange glow between the wires, flat even light."
+    },
+    {
+      "id": "grand-fournil-pate", "nom": "lac de pâte", "usage": "eau",
+      "visuel": "Seamless top-down surface of soft bread dough, silky ivory folds slowly stretching, plump rounded bubbles evenly spread, light bloom of flour, elastic satin texture, faint warm reflections, flat even light."
+    }
+  ],
+  "monstres": [
+    {
+      "id": "brioche-stressee", "nom": "Brioche-stressée",
+      "jeu": "Brioche tressée + stressée : elle tremble et frappe au hasard.", "nouveau": false, "rare": false, "role": "melee", "comportement": "colle",
+      "famille": "pain", "taille": 1.1, "element": "C",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Crise de mie : tremble de partout et frappe trois fois, chaque fois un voisin au hasard.",
+        "La boule au ventre : plus il y a de monde autour d'elle, plus elle tape fort.",
+        "Se faire des nœuds : serre sa tresse autour d'un artisan, qui perd 1 Pas."
+      ],
+      "ressource": { "id": "nerf-en-pelote", "nom": "Nerf en pelote", "icone": "laine", "couleurs": ["#D98A3A", "#F7DFA8"] }
+    },
+    {
+      "id": "baguette-magique", "nom": "Baguette-magique",
+      "jeu": "La baguette de pain et la baguette magique : elle échange les places.", "nouveau": false, "rare": false, "role": "tireur", "comportement": "tire",
+      "famille": "pain", "taille": 1.1, "element": "S",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Abracadabaguette : échange la place d'un artisan avec celle d'un de ses alliés.",
+        "D'un coup de baguette : lance un éclat doré à six cases.",
+        "Tour de passe-pâte : fait disparaître un allié blessé pendant un tour entier."
+      ],
+      "ressource": { "id": "poudre-de-perlimpinpain", "nom": "Poudre de perlimpinpain", "icone": "poudre-etoile", "couleurs": ["#F2D58A", "#FFF6DC"] }
+    },
+    {
+      "id": "four-mi", "nom": "Four-mi",
+      "jeu": "Four + fourmi : elle porte un four sur le dos et crache des braises.", "nouveau": false, "rare": false, "role": "tank", "comportement": "colle",
+      "famille": "four", "taille": 1.4, "element": "F",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Préchauffer : ne fait rien ce tour-ci, mais frappe deux fois plus fort au suivant.",
+        "Dix fois son poids : soulève un artisan et le repose derrière elle.",
+        "Cracher des braises : sème trois cases brûlantes devant elle."
+      ],
+      "ressource": { "id": "four-millement", "nom": "Four-millement", "icone": "braise", "couleurs": ["#F0742A", "#5A2A1A"] }
+    },
+    {
+      "id": "tapi-roulant", "nom": "Tapi-Roulant",
+      "jeu": "Tapis roulant + tapi dans l'ombre : on croit marcher dessus, et c'est lui qui vous marche dessus.", "nouveau": true, "rare": false, "role": "embusque",
+      "comportement": "embusque", "famille": "engin", "taille": 1.2, "element": "T",
+      "visuel": "Low crouching panther-like beast made of a looping black rubber conveyor belt, steel rollers as spine and paws, ribbed treads rippling, two narrow amber lights for eyes, flattened ears of folded rubber, sneaky grin.",
+      "sorts": [
+        "Tapi dans l'ombre : s'aplatit, devient une case de tapis et reste Dérobé jusqu'à ce qu'on marche dessus.",
+        "Faire défiler : fait glisser de deux cases tous ceux qui se tiennent sur la même ligne que lui.",
+        "Tirer le tapis sous les pieds : frappe dans le dos ; la cible tombe assise et perd 1 CM."
+      ],
+      "ressource": { "id": "griffe-antiderapante", "nom": "Griffe antidérapante", "icone": "griffe", "couleurs": ["#2B2B2E", "#FF9A2E"] }
+    },
+    {
+      "id": "minute-rit", "nom": "Minute-Rit",
+      "jeu": "Minuterie + il rit : un minuteur de cuisine hilare, surtout quand vous êtes en retard.", "nouveau": true, "rare": false, "role": "controleur",
+      "comportement": "tire", "famille": "horloge", "taille": 0.8, "element": "E",
+      "visuel": "Round chrome kitchen timer laughing so hard its lid pops open, completely blank cream dial for a face with one red pointer as a nose, happy tears, two little bells as ears, short spring legs, gleeful grin.",
+      "sorts": [
+        "Plus que dix secondes : presse un artisan, qui perd 1 CM à son prochain tour.",
+        "Rira bien qui rira le dernier : se remonte ; dans deux tours il sonne, et frappe tout le monde en rond.",
+        "Fou rire : contagieux ; la cible et ses voisins tapent moins fort pendant un tour, le temps de reprendre leur souffle."
+      ],
+      "ressource": { "id": "ressort-comique", "nom": "Ressort comique", "icone": "ressort", "couleurs": ["#C7CDD1", "#C8432B"] }
+    },
+    {
+      "id": "petrinfernal", "nom": "Pétrinfernal",
+      "jeu": "Pétrin + infernal : on s'y met très facilement, on en sort beaucoup moins bien.", "nouveau": true, "rare": true, "role": "tank", "comportement": "colle",
+      "famille": "engin", "taille": 1.8, "element": "T",
+      "visuel": "Giant old copper kneading trough lumbering on four cast-iron legs, thick spiral hook arm turning above, mass of ivory dough overflowing like a jowl, riveted brass rim, furnace-red eyes deep inside, grumpy growl.",
+      "sorts": [
+        "Mettre dans le pétrin : attrape un artisan et le garde un tour ; on l'en sort en poussant la machine.",
+        "Tour de bras : balaie en rond et fait tourner d'une case tous ses voisins.",
+        "Laisser reposer : dort un tour sous un torchon ; si personne ne le dérange, il se réveille avec un énorme bouclier."
+      ],
+      "ressource": { "id": "main-a-la-pate", "nom": "Main à la pâte", "icone": "pate-crue", "couleurs": ["#F0E2C4", "#B5713A"] }
+    }
+  ],
+  "boss": [
+    {
+      "id": "metrognome", "nom": "Le Métrognome", "titre": "Petit chef d'orchestre", "taille": 2.6,
+      "visuel": "déjà peint",
+      "ressource": { "id": "demi-mesure", "nom": "Demi-mesure", "icone": "lingot", "couleurs": ["#C9A24A", "#6E4A2C"] }
+    },
+    {
+      "id": "ele-clair", "nom": "L'Élé-Clair", "titre": "Le Grand Court-Jus", "taille": 3,
+      "visuel": "déjà peint",
+      "ressource": { "id": "coup-de-jus", "nom": "Coup de jus", "icone": "neon", "couleurs": ["#EAF6FF", "#BFD7FF"] }
+    }
+  ],
+  "invites": [
+    {
+      "id": "neon-relais", "nom": "Néon-relais", "taille": 1.2,
+      "visuel": "Tall lamp-like relay planted on a rusty iron tripod, tight coil of storm-white neon tube inside a wire cage, stacked porcelain insulators like little hats, frayed black cable tail, one blinking round eye."
+    },
+    {
+      "id": "etincelle-volee", "nom": "Étincelle volée", "taille": 0.6,
+      "visuel": "Little éclair pastry come alive and crackling with white lightning veins, glossy pale icing, golden choux body, tiny running legs, wide frightened eyes, compact zigzag sparks close to its skin."
+    }
+  ],
+  "compagnon": {
+    "genre": "mascotte", "id": "salamande", "nom": "Salamande",
+    "jeu": "Salamandre + amande : la bête qui dort dans le feu et le gril qui dore les plats portent le même nom ; celle-ci est dorée aux amandes.",
+    "visuel": "Small plump salamander covered in overlapping toasted flaked almonds like golden scales, ember-orange belly, sugar-glazed shiny back, curled tail, sleepy happy eyes, tiny flour-dusted toes.",
+    "obtention": "Elle dort dans le seul four encore tiède de la Cendrillonnière : rallume-le sans la réveiller, et elle s'installe sur ton épaule."
+  },
+  "decors": [
+    {
+      "id": "grand-fournil-pilier-de-fournil", "nom": "Pilier de fournil", "usage": "obstacle", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Thick round brick pillar of an ancient bakery, soot-darkened arches starting at its top, iron ring hung with long wooden peels and copper moulds, flour piled at the foot, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "grand-fournil-sac-de-noeuds", "nom": "Sac de nœuds", "usage": "obstacle", "bloquant": true, "hauteur": 1.1,
+      "visuel": "Slumped pile of plump burlap flour sacks tied together with one enormous tangle of knotted rope, white powder on the seams, coarse woven texture, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "grand-fournil-echelle-sociale", "nom": "Échelle sociale", "usage": "obstacle", "bloquant": true, "hauteur": 1.8,
+      "visuel": "Tall wheeled steel baker's rack with six shelves of loaves, humble dark rolls at the bottom, plump golden ones above, a single fancy glazed crown loaf on top, flour dust, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "grand-fournil-braisillons", "nom": "Braisillons", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+      "visuel": "Nest of glowing orange embers shaped like tiny fluffy chicks huddled together, charcoal-black wings, warm cracked light inside, soft grey ash around them, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "grand-fournil-tas-mise", "nom": "Tas-misé", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+      "visuel": "Perfect little cone of freshly sifted white flour like fine snow, round wooden sieve leaning against it, tiny avalanche on one side, velvety powder, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "grand-fournil-maison-mere", "nom": "La Maison mère", "usage": "village", "bloquant": true, "hauteur": 2.6,
+      "visuel": "Round motherly house built around an old brick oven, arched glowing mouth as front door, plump dough-like plaster walls, terracotta roof sagging like a bonnet, two small warm windows for eyes, isometric view, no ground."
+    },
+    {
+      "id": "grand-fournil-levain-quatre-heures", "nom": "Le Levain-Quatre-Heures", "usage": "village", "bloquant": true, "hauteur": 1.6,
+      "visuel": "Huge communal stoneware crock of bubbling sourdough, creamy dough dome lifting its wooden lid, drips down the glazed ribbed sides, checkered cloth around the neck, wooden paddle and short ladder leaning, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "grand-fournil-porte-battant-la-mesure", "nom": "La Porte Battant-la-Mesure", "usage": "donjon", "bloquant": true, "hauteur": 2.8,
+      "visuel": "Monumental pyramid-shaped gate like a giant wooden metronome, polished walnut panels, long steel pendulum swinging across twin doors, brass gears, black conveyor belt running in as a threshold, isometric view, no ground."
+    },
+    {
+      "id": "grand-fournil-premier-four", "nom": "Le Premier Four", "usage": "remarquable", "bloquant": true, "hauteur": 4,
+      "visuel": "Colossal ancient stone oven shaped like a domed temple, cracked soot-black bricks, cold dark mouth big enough to enter, stone stairs going down inside with a thin white flickering glow, ash drifts, isometric view, no ground."
+    }
+  ],
+  "recoltes": [
+    {
+      "id": "ble-noir-de-monde", "nom": "Blé noir-de-monde", "metier": "moissonneur", "niveau": 194,
+      "visuel": "Crowded clump of buckwheat packed shoulder to shoulder, reddish stems, white flower clusters, dozens of dark triangular grains like tiny faces squeezing together, isometric three-quarter view, no ground.",
+      "objet": { "id": "sarrasin-bouscule", "nom": "Sarrasin bousculé", "icone": "graines", "couleurs": ["#3A3230", "#E9DCC0"] }
+    },
+    {
+      "id": "derriere-les-fagots", "nom": "Derrière-les-fagots", "metier": "bucheron", "niveau": 196,
+      "visuel": "Dusty bundle of fine old vine and oak branches hidden behind a stack of ordinary firewood, tied with a faded ribbon, silvery bark, honey-coloured cut ends, isometric three-quarter view, no ground.",
+      "objet": { "id": "fagot-des-grands-jours", "nom": "Fagot des grands jours", "icone": "branche", "couleurs": ["#8A5E3A", "#D9B27A"] }
+    },
+    {
+      "id": "brique-refractaire", "nom": "Brique réfractaire", "metier": "saunier", "niveau": 199,
+      "visuel": "Single stubborn brick standing apart from a small fallen pile, arms crossed, sand-coloured fireclay with scorched edges, frowning face, glowing crack down its side, isometric three-quarter view, no ground.",
+      "objet": { "id": "brique-convaincue", "nom": "Brique convaincue", "icone": "argile", "couleurs": ["#C98A5A", "#F0D9B0"] }
+    }
+  ],
+  "cartes": [
+    {
+      "id": "grand-fournil.allee-des-petits-fours", "nom": "L'Allée des Petits Fours", "pos": null, "role": "sauvage", "traits": ["chemin-NS", "mur"],
+      "texte": "On y descend par le cratère du Puy-de-Promo, entre deux rangées de fours hauts comme trois pommes. Au sud, la Mie-Temps."
+    },
+    {
+      "id": "grand-fournil.mie-temps", "nom": "La Mie-Temps", "pos": null, "role": "village", "traits": ["place", "etals", "cour"],
+      "texte": "Le seul coin du Fournil où l'on a le droit de souffler. Au nord, l'Allée des Petits Fours ; à l'ouest, le Train-Train-Quotidien ; à l'est, la Chambre-de-Pousse-Toi ; au sud, le Beau Pétrin."
+    },
+    {
+      "id": "grand-fournil.train-train", "nom": "Le Train-Train-Quotidien", "pos": null, "role": "sauvage", "traits": ["chemin-EO", "chemin-NS"],
+      "texte": "Les tapis partent tous les jours à la même heure pour le même endroit, et ils reviennent. À l'est, la Mie-Temps ; au sud, le Courant-qui-Passe."
+    },
+    {
+      "id": "grand-fournil.chambre-de-pousse-toi", "nom": "La Chambre-de-Pousse-Toi", "pos": null, "role": "sauvage", "traits": ["cour", "mur"],
+      "texte": "Les pâtes y doublent de volume toutes les heures et ne s'excusent jamais. À l'ouest, la Mie-Temps ; au sud, la Cendrillonnière."
+    },
+    {
+      "id": "grand-fournil.beau-petrin", "nom": "Le Beau Pétrin", "pos": null, "role": "sauvage", "traits": ["lac", "pont"],
+      "texte": "Un lac de pâte où l'on se met très facilement. Au nord, la Mie-Temps ; au sud, le Pas-Cadencé, à condition d'en sortir."
+    },
+    {
+      "id": "grand-fournil.cendrillonniere", "nom": "La Cendrillonnière", "pos": null, "role": "sauvage", "traits": ["ruines", "place"],
+      "texte": "La plus vieille salle, grise de cendre jusqu'aux genoux, où tous les fours s'éteignent à minuit. Une seule sortie, au nord, vers la Chambre-de-Pousse-Toi."
+    },
+    {
+      "id": "grand-fournil.courant-qui-passe", "nom": "Le Courant-qui-Passe", "pos": null, "role": "sauvage", "traits": ["gouffre", "mur"],
+      "texte": "Un gros câble blanc y plonge dans une fissure, et l'on sent ses cheveux se lever pour regarder. Une seule sortie, au nord, vers le Train-Train-Quotidien."
+    },
+    {
+      "id": "grand-fournil.pas-cadence", "nom": "Le Pas-Cadencé", "pos": null, "role": "entree-donjon", "traits": ["cour", "place"],
+      "texte": "Impossible d'y marcher autrement qu'en mesure. Au nord, le Beau Pétrin ; au sud, derrière le balancier, le Four-Tout-Premier."
+    },
+    {
+      "id": "grand-fournil.four-tout-premier", "nom": "Le Four-Tout-Premier", "pos": null, "role": "remarquable", "traits": ["place", "ruines"],
+      "texte": "Le premier four du monde, froid et grand ouvert : l'escalier du Nid d'Orage descend dans sa gueule. Au nord, le Pas-Cadencé, une fois le Métrognome arrêté."
+    }
+  ],
+  "pnj": [
+    {
+      "id": "vieux-crouton", "nom": "Le Vieux Croûton", "titre": "mémoire du Fournil", "carte": "grand-fournil.mie-temps", "role": "quete",
+      "visuel": "Tiny bent old baker made of a hard bread heel, deeply cracked brown crust wrinkles, bushy white flour beard, linen cap, long worn wooden peel as a walking stick, bright amused eyes.",
+      "caractere": "Dur dehors, dur dedans ; mais trempe-le dans une soupe, et il te raconte la première fournée du monde."
+    },
+    {
+      "id": "madeleine", "nom": "Madeleine", "titre": "marchande au grand cœur", "carte": "grand-fournil.mie-temps", "role": "marchand", "classe": "patissorcier",
+      "sexe": "f",
+      "caractere": "Elle pleure à chaque vente, de joie ou de chagrin, et glisse un mouchoir dans chaque paquet."
+    },
+    {
+      "id": "honore", "nom": "Honoré", "titre": "maître de cérémonie", "carte": "grand-fournil.mie-temps", "role": "quete", "classe": "levainqueur", "sexe": "h",
+      "caractere": "« Très honoré ! » Il le dit à tout le monde, même aux sacs de farine."
+    },
+    {
+      "id": "minute-papillon", "nom": "Minute-Papillon", "titre": "portière de la Salle des Cadences", "carte": "grand-fournil.pas-cadence", "role": "donjon",
+      "classe": "fromagicien", "sexe": "f",
+      "caractere": "Elle est la seule à ne jamais se presser, et les tapis roulants ne le lui pardonnent pas."
+    },
+    {
+      "id": "ampere-noel", "nom": "Ampère Noël", "titre": "électricien, tous réseaux", "carte": "grand-fournil.four-tout-premier", "role": "donjon",
+      "classe": "pateladin", "sexe": "h",
+      "caractere": "Il remet le courant partout, et il ne passe jamais par la porte."
+    }
+  ],
+  "donjon": [
+    {
+      "id": "salle-des-cadences", "nom": "La Salle des Cadences",
+      "salles": ["Le Couloir du Tic", "Le Couloir du Tac", "La Salle du Contretemps"], "salleBoss": "La Démesure",
+      "cle": { "id": "cle-a-remonter-le-temps", "nom": "Clé à remonter le temps" }, "carte": "grand-fournil.pas-cadence",
+      "defis": [
+        "Vaincre sans jouer une seule action hors du rythme.",
+        "Bloquer le balancier deux fois dans le même combat.",
+        "Rallumer tous les fours de la salle avant de le vaincre."
+      ]
+    },
+    {
+      "id": "nid-d-orage", "nom": "Le Nid d'Orage",
+      "salles": ["L'Escalier Haute Tension", "Le Couloir des Plombs qui Sautent", "La Chambre des Braises Froides"], "salleBoss": "Le Foyer",
+      "cle": { "id": "cle-de-contact", "nom": "Clé de contact" }, "carte": "grand-fournil.four-tout-premier",
+      "defis": [
+        "Faire sauter les trois néons-relais avec des sorts d'Éclair, et rien d'autre.",
+        "Rapporter les trois étincelles sans que le dragon en avale une seule.",
+        "Arrêter le dragon deux fois en se postant sur le foyer."
+      ]
+    }
+  ],
+  "panoplie": {
+    "id": "panoplie-four-et-moulin", "nom": "Panoplie du Four et du Moulin", "couleurs": ["#A9502F", "#F0D9B0"],
+    "pieces": {
+      "toque": "Toque haute-fournée", "tablier": "Tablier de première fournée", "medaille": "Le Grain à moudre", "bague": "Anneau de fumée",
+      "ceinture": "Ceinture de feu", "sabots": "Sabots pieds-dans-le-plat"
+    }
+  },
+  "panoplieBoss": {
+    "id": "panoplie-derniere-minute", "nom": "Panoplie de la Dernière minute", "couleurs": ["#6E4A2C", "#C9A24A"],
+    "pieces": { "toque": "Bonnet du Tic", "tablier": "Gilet du Tac", "medaille": "Médaille du Toc", "outil": "Fouet à trois temps" }, "outilFamille": "fouet"
+  },
+  "panoplieBossFinal": {
+    "id": "panoplie-eclair-de-genie", "nom": "Panoplie de l'Éclair de génie", "couleurs": ["#EAF6FF", "#3A4F8C"],
+    "pieces": { "toque": "Toque coup-de-tonnerre", "tablier": "Tablier paratonnerre", "medaille": "L'Idée lumineuse", "outil": "Rouleau de tonnerre" },
+    "outilFamille": "rouleau"
+  },
+  "quetes": {
+    "chapitre": {
+      "titre": "Pas de fumée sans four", "donneur": "vieux-crouton",
+      "etapes": [
+        "À l'Allée des Petits Fours, poser les Fèves légendaires dans la grande galette de pierre qui ferme le passage : la porte du Grand Fournil attend sa part depuis toujours.",
+        "À la Mie-Temps, écouter le Vieux Croûton raconter la première fournée du monde, puis arrêter au Train-Train-Quotidien trois tapis qui n'emportent plus rien nulle part.",
+        "Au Beau Pétrin, repêcher le Compagnon du Tour, tombé dedans jusqu'au cou : il a fini son tour d'Orvane, et il ne manque plus à son chef-d'œuvre que du feu.",
+        "Au Pas-Cadencé, obtenir une Clé à remonter le temps auprès de Minute-Papillon et arrêter le Métrognome dans la Salle des Cadences.",
+        "Au Four-Tout-Premier, demander une Clé de contact à Ampère Noël et descendre l'escalier que le balancier bloquait.",
+        "Au fond du Nid d'Orage, reprendre l'Éclair à l'Élé-Clair et rallumer le premier four du monde."
+      ]
+    },
+    "secondaires": [
+      {
+        "titre": "Pleurer comme une Madeleine", "donneur": "madeleine",
+        "resume": "Madeleine n'a plus une larme, et sans elles, sa pâte est trop sèche. Raconte-lui l'histoire la plus triste d'Orvane, ou épluche des oignons avec elle : les deux marchent."
+      },
+      {
+        "titre": "Être au courant", "donneur": "ampere-noel",
+        "resume": "Ampère Noël cherche d'où vient le courant du Courant-qui-Passe, parce qu'il passe sans jamais dire bonjour. Suis le câble jusqu'au bout sans marcher sur une seule étincelle, et débranche ce que tu trouves."
+      },
+      {
+        "titre": "Un discours bien cuit", "donneur": "honore",
+        "resume": "Honoré prépare un discours pour le jour où le four se rallumera, et il en est à la page quarante. Trouve-lui un public patient à la Cendrillonnière, et coupe les pages qui brûlent."
+      }
+    ]
+  },
+  "liberee": "Le premier four du monde s'est rallumé, et toute la Mie-Temps sent le pain chaud ; les tapis roulants, débranchés, servent de bancs à ceux qui attendent la fournée. À la fenêtre du Vieux Croûton, un tout petit néon grésille doucement : il éclaire juste assez pour lire l'heure, et il a l'air content.",
+  "secrets": [
+    "À la Cendrillonnière, un sabot de verre attend son pied sous la cendre : il ne va qu'aux artisans qui entrent après minuit, et il ouvre un four muré.",
+    "À la Chambre-de-Pousse-Toi, rester une minute sans bouger : la pâte lève sous tes pieds et te monte jusqu'à une corniche, avec un coffre et la plus vieille recette de pain du monde."
+  ]
+}

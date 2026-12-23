@@ -29,6 +29,8 @@ export interface Contexte {
   /** Nombre de maisons de groupes à prévoir. */
   groupes: number;
   decorsFixes: NonNullable<CarteDef['decorsFixes']>;
+  /** Ce qu'il faut ajouter aux cases du contenu pour trouver celles de la toile (les plans y sont centrés). */
+  decalage: [number, number];
   plan?: readonly string[];
   legende?: Record<string, string>;
 }

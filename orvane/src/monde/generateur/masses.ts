@@ -1,18 +1,20 @@
 // Les masses : ce qui remplit les bords et les coins (forêt, éboulis…), les bosquets, les abris de la clairière.
 // Règle de vue : rien de haut juste devant un chemin ou une clairière (Toile.hautMax), le joueur doit voir où il marche.
-import { type Modele, type Pres, tirer } from './catalogue';
+import { HAUT, type Modele, type Pres, tirer } from './catalogue';
 import { type Arene, type Ebauche, auBord, poidsSecteur } from './ebauche';
 import { CASES, CU, CV, TOUR, indice, indiceUV, xDe, yDe } from './geometrie';
-import { ARENE, EAU, MASSE, PLEIN, RESERVE, SOL, STRUCTURE } from './toile';
+import { ARENE, BORDURE, EAU, MASSE, PLEIN, RESERVE, SOL, STRUCTURE } from './toile';
 
+/** Hauteur permise à cet endroit : ni devant un chemin, ni au troisième rang d'une masse. */
+const plafond = (e: Ebauche, i: number, marge = 0): number => Math.min(e.t.hautMax(i) + marge, e.t.tropSerre(i) ? HAUT : 99);
 /** Un modèle qui ne cache rien, posé à cet endroit. */
 function quiTient(e: Ebauche, i: number, premier: Modele, autres: readonly Modele[], marge = 0): Modele | null {
-  const max = e.t.hautMax(i) + marge;
+  const max = plafond(e, i, marge);
   if (premier.hauteur * premier.taille[0] <= max) return premier;
   const bas = autres.filter(m => m.hauteur * m.taille[0] <= max);
   return bas.length ? tirer(e.alea, bas) ?? null : null;
 }
-const taillePour = (e: Ebauche, i: number, m: Modele, t: number, marge = 0): number => Math.max(m.taille[0] * 0.8, Math.min(m.taille[0] + (m.taille[1] - m.taille[0]) * t, (e.t.hautMax(i) + marge) / m.hauteur));
+const taillePour = (e: Ebauche, i: number, m: Modele, t: number, marge = 0): number => Math.max(m.taille[0] * 0.8, Math.min(m.taille[0] + (m.taille[1] - m.taille[0]) * t, plafond(e, i, marge) / m.hauteur));
 
 /** Le cadre : des masses au bord de la carte, épaisses dans les coins lourds, ouvertes ailleurs. */
 export function poserCadre(e: Ebauche): void {
@@ -37,7 +39,7 @@ export function remplirMasse(e: Ebauche, cases: readonly number[], o: { masse?: 
   for (const i of alea.melange(cases)) {
     if (!alea.chance(masse.genre === 'arbre' ? grands : grands * 0.45)) continue;
     const x = xDe(i), y = yDe(i), bloc = [i, indice(x - 1, y), indice(x, y - 1), indice(x - 1, y - 1)], echelle = ((masse.genre === 'arbre' ? 1.25 : 1.12) + alea.suivant() * 0.28) * masse.taille[1];
-    if (!bloc.every(q => dans.has(q) && t.libre(q)) || masse.hauteur * echelle > t.hautMax(i) + 0.3) continue;
+    if (!bloc.every(q => dans.has(q) && t.libre(q)) || masse.hauteur * echelle > t.hautMax(i) + 0.3 || t.tropSerre(i, 2, 2)) continue;
     t.poserLarge(masse, i, 2, 2, { echelle, flou: 7 });
   }
   for (const i of cases) {
@@ -57,7 +59,7 @@ export function grappe(e: Ebauche, u: number, v: number, n: number, m: Modele, o
   if (!chef) return 0;
   let poses = 0;
   const grandeur = (1.28 + alea.suivant() * 0.25) * chef.taille[1];
-  if (o.grand !== false && n >= 4 && chef.hauteur * grandeur <= t.hautMax(c) + 0.4 && t.poserLarge(chef, c, 2, 2, { echelle: grandeur, flou: 4 })) poses++;
+  if (o.grand !== false && n >= 4 && chef.hauteur * grandeur <= t.hautMax(c) + 0.4 && !t.tropSerre(c, 2, 2) && t.poserLarge(chef, c, 2, 2, { echelle: grandeur, flou: 4 })) poses++;
   else if (t.poser(chef, c, { echelle: taillePour(e, c, chef, 1.2, 0.3), flou: 4 })) poses++;
   if (!poses) return 0;
   // De proche en proche, étiré dans une direction
@@ -90,7 +92,7 @@ export function poserAbris(e: Ebauche, a: Arene, n: number, o: { modeles?: reado
     const i = indiceUV(Math.round(u), Math.round(v) + ((Math.round(u) + Math.round(v)) & 1));
     if (i < 0 || !t.libre(i) || t.a(i, STRUCTURE) || poses.some(([pu, pv]) => Math.hypot(pu - CU[i]!, pv - CV[i]!) < 3.8)) continue;
     // Dans la moitié basse, rien de haut : la clairière reste visible.
-    const bas = v > a.v + 1, liste = bas ? modeles.filter(m => m.hauteur <= 1.45) : modeles, m = tirer(alea, liste.length ? liste : modeles, o.pres);
+    const bas = v > a.v + 1 || t.tropSerre(i), liste = bas ? modeles.filter(m => m.hauteur <= 1.45) : modeles, m = tirer(alea, liste.length ? liste : modeles, o.pres);
     if (!m) continue;
     if (m.genre === 'mur' || m.genre === 'cloture' || m.genre === 'haie') {
       // Un pan de mur : deux ou trois morceaux en ligne
@@ -108,7 +110,7 @@ export function poserAbris(e: Ebauche, a: Arene, n: number, o: { modeles?: reado
 /** Un décor posé les pieds dans l'eau : la case devient pleine, et garde la matière de l'eau. */
 export function poserDansEau(e: Ebauche, i: number, m: Modele, echelle?: number): boolean {
   const { t } = e;
-  if (i < 0 || t.t[i] !== EAU || t.dessus[i]) return false;
+  if (i < 0 || t.t[i] !== EAU || t.dessus[i] || t.a(i, BORDURE) || t.tropSerre(i)) return false;
   t.t[i] = SOL;
   const ok = t.poser(m, i, { force: true, flou: 7, ...(echelle ? { echelle } : {}) });
   if (ok) t.franche[i] = e.sols.eau; else t.t[i] = EAU;

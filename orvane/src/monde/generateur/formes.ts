@@ -1,9 +1,9 @@
 // Les grandes formes du terrain : rivières, failles, lacs, rivages, parois, falaises et buttes.
 import type { Bord } from '../../types/commun';
 import { MATIERE_PLANCHES } from './catalogue';
-import { type Ebauche, type Fosse } from './ebauche';
+import { type Ebauche, type Fosse, auBord } from './ebauche';
 import { CASES, CU, CV, UM, VM, VOISINES, borne, indice, indiceProche, lisse, paveDe, xDe, yDe } from './geometrie';
-import { ACCES, ARENE, CHEMIN, EAU, GUE, MASSE, PLEIN, PONT, RESERVE, SOL, STRUCTURE, VIDE } from './toile';
+import { ACCES, ARENE, CHEMIN, EAU, GUE, MASSE, PLEIN, PONT, RESERVE, SOL, SORTIE, STRUCTURE, VIDE } from './toile';
 import type { Point } from './traces';
 
 const GRAINE_BORD: Record<Bord, number> = { N: 31, E: 77, S: 113, O: 159 };
@@ -223,23 +223,25 @@ export function ponton(e: Ebauche, depuis: number, dir: readonly [number, number
   for (let k = 0; k < longueur; k++) for (const w of [0, 1]) {
     const i = indice(x0 + dx * k + (dy ? w : 0), y0 + dy * k + (dx ? w : 0));
     if (i < 0 || t.dessus[i] || (t.t[i] !== EAU && t.t[i] !== SOL)) continue;
-    t.t[i] = SOL; t.franche[i] = MATIERE_PLANCHES; t.marquer(i, PONT | CHEMIN);
+    t.t[i] = SOL; t.franche[i] = MATIERE_PLANCHES; t.marquer(i, PONT);
     cases.push(i);
   }
   return cases;
 }
 
-/** Cherche où planter un ponton : une case de sol dont une direction donne sur au moins `n` cases d'eau. */
+/** Cherche où planter un ponton de deux cases de large : une berge bien en vue, d'où l'on avance d'au moins `n` cases sur l'eau. */
 export function amarrage(e: Ebauche, n: number, pres?: { u: number; v: number }): { i: number; dir: [number, number]; longueur: number } | null {
   const { t, alea } = e, choix: { valeur: { i: number; dir: [number, number]; longueur: number }; poids: number }[] = [];
   const DIRS: [number, number][] = [[1, 0], [0, 1], [-1, 0], [0, -1]];
   for (const i of CASES) {
-    if (t.t[i] !== SOL || t.dessus[i]) continue;
-    DIRS.forEach((dir, d) => {
-      if (VOISINES[i * 4 + d]! < 0 || t.t[VOISINES[i * 4 + d]!] !== EAU) return;
+    if (t.t[i] !== SOL || t.dessus[i] || auBord(i) < 3 || t.a(i, SORTIE | CHEMIN)) continue;
+    const x = xDe(i), y = yDe(i);
+    DIRS.forEach(([dx, dy]) => {
+      const cote = indice(x + (dy ? 1 : 0), y + (dx ? 1 : 0)), eau = (k: number, w: number): boolean => { const q = indice(x + dx * k + (dy ? w : 0), y + dy * k + (dx ? w : 0)); return q >= 0 && t.t[q] === EAU && !t.dessus[q] && auBord(q) >= 1.5; };
+      if (cote < 0 || t.t[cote] !== SOL || t.dessus[cote]) return;
       let k = 0;
-      while (k < 7) { const q = indice(xDe(i) + dir[0] * (k + 1), yDe(i) + dir[1] * (k + 1)); if (q < 0 || t.t[q] !== EAU) break; k++; }
-      if (k >= n) choix.push({ valeur: { i, dir, longueur: Math.min(k, 6) }, poids: k * (pres ? 1 / (1 + Math.hypot(CU[i]! - pres.u, CV[i]! - pres.v) * 0.25) : 1) });
+      while (k < 7 && eau(k + 1, 0) && eau(k + 1, 1)) k++;
+      if (k >= n) choix.push({ valeur: { i, dir: [dx, dy], longueur: Math.min(k, 6) }, poids: k / Math.pow(1 + (pres ? Math.hypot(CU[i]! - pres.u, CV[i]! - pres.v) * 0.2 : 0), 3) });
     });
   }
   return alea.pondere(choix) ?? null;

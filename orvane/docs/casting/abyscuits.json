@@ -18,58 +18,58 @@
   ],
 
   "monstres": [
-    { "id": "raie-glisse", "nom": "Raie-glisse", "jeu": "Raie + réglisse : une raie noire et souple qui fouette.",
+    { "id": "raie-glisse", "nom": "Raie-glisse", "jeu": "Raie + réglisse : une raie noire et souple qui fouette.",
       "nouveau": false, "rare": false, "role": "melee", "comportement": "colle", "famille": "poisson", "taille": 1.1, "element": "T",
       "visuel": "déjà peint",
       "sorts": [
-        "La raie au milieu : se glisse entre deux artisans et fouette des deux côtés à la fois.",
-        "Pas de réglisse : lisse le sol en ligne droite devant elle ; ceux qui s'y trouvent dérapent de deux cases.",
-        "Nœud coulant : enroule sa queue autour d'une cible, qui perd 2 Pas."
+        "La raie au milieu : se glisse entre deux artisans et fouette des deux côtés à la fois.",
+        "Piste de réglisse : lisse le sol en ligne droite devant elle ; ceux qui s'y trouvent dérapent de deux cases.",
+        "Nœud de lacet : enroule sa queue autour d'une cible, qui perd 2 Pas."
       ],
       "ressource": { "id": "lacet-de-reglisse", "nom": "Lacet de réglisse", "icone": "ficelle", "couleurs": ["#1D1A20", "#4A4552"] } },
-    { "id": "anguille-sous-brioche", "nom": "Anguille-sous-Brioche", "jeu": "Il y a anguille sous roche, ici sous brioche : elle attaque par surprise.",
+    { "id": "anguille-sous-brioche", "nom": "Anguille-sous-Brioche", "jeu": "Il y a anguille sous roche, ici sous brioche : elle attaque par surprise.",
       "nouveau": false, "rare": false, "role": "embusque", "comportement": "embusque", "famille": "poisson", "taille": 1.1, "element": "C",
       "visuel": "déjà peint",
       "sorts": [
-        "Coup fourré : jaillit de sa brioche et frappe dans le dos, deux fois plus fort si elle était Dérobée.",
-        "Courant alternatif : une décharge à trois cases, qui saute ensuite sur le voisin le plus proche.",
-        "Rentrer dans sa brioche : se cache et devient Dérobée jusqu'à son prochain tour."
+        "Coup fourré : jaillit de sa brioche et frappe dans le dos, deux fois plus fort si elle était Dérobée.",
+        "Courant alternatif : une décharge à trois cases, qui saute ensuite sur le voisin le plus proche.",
+        "Se mettre à couvert : rentre dans sa brioche et devient Dérobée jusqu'à son prochain tour."
       ],
       "ressource": { "id": "mue-briochee", "nom": "Mue briochée", "icone": "mue", "couleurs": ["#D9A441", "#3A3F5C"] } },
-    { "id": "hareng-saurcier", "nom": "Hareng-Saurcier", "jeu": "Hareng saur + sorcier : un poisson fumé qui jette des sorts de brume.",
+    { "id": "hareng-saurcier", "nom": "Hareng-Saurcier", "jeu": "Hareng saur + sorcier : un poisson fumé qui jette des sorts de brume.",
       "nouveau": false, "rare": false, "role": "tireur", "comportement": "tire", "famille": "poisson", "taille": 1, "element": "S",
       "visuel": "déjà peint",
       "sorts": [
-        "Mauvais saur : lance un maléfice à cinq cases ; la cible est Ramollie deux tours et sent le poisson toute la soirée.",
-        "Écran de fumoir : noie un rond de deux cases dans la fumée ; dedans, on ne voit plus à plus d'une case.",
-        "Serrez les harengs ! : attire tous les artisans d'une case vers un même point, bien rangés tête-bêche."
+        "Mauvais saur : lance un maléfice à cinq cases ; la cible est Ramollie deux tours et sent le poisson toute la soirée.",
+        "Écran de fumoir : noie un rond de deux cases dans la fumée ; dedans, on ne voit plus à plus d'une case.",
+        "Serrez les harengs ! : attire tous les artisans d'une case vers un même point, bien rangés tête-bêche."
       ],
       "ressource": { "id": "arete-ensaurcelee", "nom": "Arête ensaurcelée", "icone": "arete", "couleurs": ["#B57A3C", "#F1DDB5"] } },
-    { "id": "medusable", "nom": "Médusablé", "jeu": "Méduse + sablé : une cloche de biscuit, une traîne de gelée, et tout le monde en reste médusé.",
+    { "id": "medusable", "nom": "Médusablé", "jeu": "Méduse + sablé : une cloche de biscuit, une traîne de gelée, et tout le monde en reste médusé.",
       "nouveau": true, "rare": false, "role": "soigneur", "comportement": "soigne", "famille": "biscuit", "taille": 1, "element": "E",
       "visuel": "Floating jellyfish whose round bell is a golden shortbread biscuit with scalloped edges and coarse sugar on top, long translucent turquoise and ruby jelly tentacles, soft inner glow, two calm dreamy eyes under the rim.",
       "sorts": [
-        "Cœur de gelée : rend des Victuailles à un allié et l'enrobe d'un petit bouclier sucré.",
-        "Médusé : effleure une cible ; bouche bée, elle perd 1 CM à son prochain tour.",
-        "Rincer l'assiette : enlève d'un coup tout ce qui gêne un allié."
+        "Cœur de gelée : rend des Victuailles à un allié et l'enrobe d'un petit bouclier sucré.",
+        "Médusé : effleure une cible ; bouche bée, elle perd 1 CM à son prochain tour.",
+        "Rincer l'assiette : enlève d'un coup tout ce qui gêne un allié."
       ],
       "ressource": { "id": "gelee-royale-des-fonds", "nom": "Gelée royale des fonds", "icone": "confiture-pot", "couleurs": ["#63E6D2", "#B3243A"] } },
-    { "id": "oursin-guimauve", "nom": "Oursin-guimauve", "jeu": "Oursin + ourson guimauve : il a l'air tout mou, il l'est, et c'est bien pour cela qu'on reste collé.",
+    { "id": "oursin-guimauve", "nom": "Oursin-guimauve", "jeu": "Oursin + ourson guimauve : il a l'air tout mou, il l'est, et c'est bien pour cela qu'on reste collé.",
       "nouveau": true, "rare": false, "role": "tank", "comportement": "colle", "famille": "sucrerie", "taille": 1, "element": "F",
       "visuel": "Round teddy-bear-shaped sea urchin of squishy white marshmallow coated in shiny milk chocolate, dozens of soft floppy chocolate spikes, small round ears, open hug-ready arms, innocent smile, one spike bitten off showing fluffy inside.",
       "sorts": [
-        "Gros câlin : serre un artisan voisin ; tant qu'il le tient, ni l'un ni l'autre ne bouge.",
-        "Qui s'y frotte s'y colle : renvoie une part des coups reçus au contact et retire 1 Pas à l'attaquant.",
-        "Chocolat chaud : fond un instant et éclabousse tous ses voisins ; Brûlés deux tours."
+        "Serrons-nous les coudes : serre un artisan voisin ; tant qu'il le tient, ni l'un ni l'autre ne bouge.",
+        "Qui s'y frotte s'y colle : renvoie une part des coups reçus au contact et retire 1 Pas à l'attaquant.",
+        "Chocolat chaud : fond un instant et éclabousse tous ses voisins ; Brûlés deux tours."
       ],
       "ressource": { "id": "piquant-tout-mou", "nom": "Piquant tout mou", "icone": "bonbon", "couleurs": ["#7B4A2B", "#FFF6EC"] } },
-    { "id": "cala-marbre", "nom": "Cala-marbré", "jeu": "Calamar + gâteau marbré : le vieux rival du cachalot, et le seul des deux qui se coupe en tranches.",
+    { "id": "cala-marbre", "nom": "Cala-marbré", "jeu": "Calamar + gâteau marbré : le vieux rival du cachalot, et le seul des deux qui se coupe en tranches.",
       "nouveau": true, "rare": true, "role": "controleur", "comportement": "colle", "famille": "biscuit", "taille": 1.5, "element": "E",
       "visuel": "Giant squid made of moist marble cake, pointed loaf-shaped body swirled with dark chocolate and pale vanilla sponge, golden crusty top, thick curling tentacles lined with round biscuit suckers, one scarred brow, proud old-sailor stare.",
       "sorts": [
-        "À bras ouverts : ramène contre lui tous les artisans à trois cases à la ronde.",
-        "Encre au chocolat : crache un cône qui aveugle un tour et laisse le sol glissant.",
-        "Deux pâtes dans un seul moule : à la moitié de ses Victuailles, il se coupe en deux petits, un chocolat et un vanille."
+        "À bras ouverts : ramène contre lui tous les artisans à trois cases à la ronde.",
+        "Encre au chocolat : crache un cône qui aveugle un tour et laisse le sol glissant.",
+        "Deux pâtes dans un seul moule : à la moitié de ses Victuailles, il se coupe en deux petits, un chocolat et un vanille."
       ],
       "ressource": { "id": "encre-marbree", "nom": "Encre marbrée", "icone": "encre", "couleurs": ["#3A2217", "#F0DDB8"] } }
   ],
@@ -81,7 +81,7 @@
       "visuel": "Stocky wooden shipping pallet creature standing on a two-wheeled iron hand truck, gap between its planks forming a toothy grin, two small red chilli-pepper horns, golden mustard glaze dripping down, one taped box on its head." }
   ],
   "compagnon": { "genre": "monture", "id": "hippo-campagne", "nom": "Hippo-campagne",
-    "jeu": "Hippocampe + pain de campagne : il n'a jamais vu un pré de sa vie, mais il en parle très bien.",
+    "jeu": "Hippocampe + pain de campagne : il n'a jamais vu un pré de sa vie, mais il en parle très bien.",
     "visuel": "Seahorse mount baked from rustic country bread, thick cracked floury crust along its curved neck and curled tail, soft crumb belly, mane of golden wheat ears, small worn leather saddle, round dreamy eyes.",
     "obtention": "Lui apporter, aux Grands Fonds de Tarte, un bouquet d'herbes cueillies en surface dans trois pays différents." },
 
@@ -107,7 +107,7 @@
   ],
 
   "recoltes": [
-    { "id": "poisson-langue-de-chat", "nom": "Langue-de-poisson-chat", "metier": "pecheur", "niveau": 122,
+    { "id": "poisson-langue-de-chat", "nom": "Poisson-langue-de-chat", "metier": "pecheur", "niveau": 122,
       "visuel": "Whiskered catfish with a flat elongated body like a thin butter biscuit, crisp brown edges, pale smooth belly, cheeky tongue sticking out, small swirl of bubbles around the tail, isometric three-quarter view, no ground.",
       "objet": { "id": "langue-de-poisson-chat", "nom": "Langue de poisson-chat", "icone": "biscuit", "couleurs": ["#EBCB8B", "#B8793A"] } },
     { "id": "malt-de-mer", "nom": "Malt de mer", "metier": "moissonneur", "niveau": 124,
@@ -123,17 +123,17 @@
 
   "cartes": [
     { "id": "abyscuits.fosse-des-madeleines", "nom": "La Fosse des Madeleines", "pos": [0, 0], "role": "sauvage", "traits": ["gouffre", "rochers"],
-      "texte": "Le point le plus profond du monde connu : on y laisse tomber une madeleine, et l'on se souvient de tout." },
+      "texte": "Le point le plus profond du monde connu : on y laisse tomber une madeleine, et l'on se souvient de tout." },
     { "id": "abyscuits.cafe-allonge", "nom": "Le Café Allongé", "pos": [1, 0], "role": "sauvage", "traits": ["lac", "plage"],
       "texte": "Un lac noir et tiède, allongé là depuis la nuit des temps, et qui n'a jamais fermé l'œil." },
     { "id": "abyscuits.recif-des-boudoirs", "nom": "Le Récif des Boudoirs", "pos": [2, 0], "role": "sauvage", "traits": ["rochers", "grotte"],
       "texte": "On vient y bouder en paix, chacun dans son trou, jusqu'à l'heure du goûter." },
     { "id": "abyscuits.gueule-du-lot", "nom": "La Gueule du Lot", "pos": [0, 1], "role": "entree-donjon", "traits": ["gouffre", "quai"],
-      "texte": "Tout le monde conseille de ne pas s'y jeter ; c'est pourtant la seule entrée." },
+      "texte": "Tout le monde conseille de ne pas s'y jeter ; c'est pourtant la seule entrée." },
     { "id": "abyscuits.epave-du-cargateau", "nom": "L'Épave du Cargâteau", "pos": [1, 1], "role": "remarquable", "traits": ["ruines", "place"],
-      "texte": "Il transportait trois mille palettes de biscuits et une seule bouée : tout a coulé, sauf la bouée." },
+      "texte": "Il transportait trois mille palettes de biscuits et une seule bouée : tout a coulé, sauf la bouée." },
     { "id": "abyscuits.trempette-les-bains", "nom": "Trempette-les-Bains", "pos": [2, 1], "role": "village", "traits": ["place", "etals"],
-      "texte": "La station thermale des biscuits, sous sa grande cloche de verre : on s'y trempe trois secondes, jamais quatre." },
+      "texte": "La station thermale des biscuits, sous sa grande cloche de verre : on s'y trempe trois secondes, jamais quatre." },
     { "id": "abyscuits.bas-fondants", "nom": "Les Bas-Fondants", "pos": [0, 2], "role": "sauvage", "traits": ["rochers", "grotte"],
       "texte": "Un quartier mal famé et très moelleux, où les cheminées fument du chocolat toute la nuit." },
     { "id": "abyscuits.grands-fonds-de-tarte", "nom": "Les Grands Fonds de Tarte", "pos": [1, 2], "role": "sauvage", "traits": ["champs", "colline"],
@@ -146,18 +146,18 @@
     { "id": "firmin-laplonge", "nom": "Firmin Laplonge", "titre": "plongeur, dans les deux sens du terme", "carte": "abyscuits.trempette-les-bains", "role": "quete",
       "visuel": "Stout deep-sea diver in a patched cream canvas suit, helmet made from an upturned copper saucepan with a brass porthole showing only darkness, long yellow rubber gloves, scrubbing brush on his belt, cluster of soap bubbles.",
       "caractere": "Il lave la vaisselle du fond de la mer et trouve qu'en bas, au moins, ça trempe tout seul." },
-    { "id": "marie-nee", "nom": "Marie Née", "titre": "épicière au long cours", "carte": "abyscuits.trempette-les-bains", "role": "marchand", "classe": "merlanceur", "sexe": "f",
-      "caractere": "Elle laisse reposer ses réponses toute une nuit, et le lendemain elles sont bien meilleures." },
+    { "id": "barbara-cuda", "nom": "Barbara Cuda", "titre": "épicière, prix mordants", "carte": "abyscuits.trempette-les-bains", "role": "marchand", "classe": "merlanceur", "sexe": "f",
+      "caractere": "Elle sourit beaucoup, avec toutes ses dents, et personne n'a encore osé marchander." },
     { "id": "anna-vette", "nom": "Anna Vette", "titre": "pilote de la cloche à plongée", "carte": "abyscuits.trempette-les-bains", "role": "voyage", "classe": "levainqueur", "sexe": "f",
       "caractere": "Elle descend, elle remonte, elle redescend, et ne comprend pas qu'on puisse avoir envie de tourner à gauche." },
-    { "id": "bernard-lermite", "nom": "Bernard Lermite", "titre": "locataire de l'épave, sixième coquille", "carte": "abyscuits.epave-du-cargateau", "role": "quete", "classe": "fromagicien", "sexe": "h",
-      "caractere": "Il déménage tous les mois et cherche toujours quelque chose d'un peu plus grand, avec vue." },
+    { "id": "alain-terieur", "nom": "Alain Térieur", "titre": "locataire de l'épave, sixième coquille", "carte": "abyscuits.epave-du-cargateau", "role": "quete", "classe": "fromagicien", "sexe": "h",
+      "caractere": "Il ne sort jamais, sauf pour déménager, et cherche toujours quelque chose d'un peu plus grand, avec vue." },
     { "id": "jonas-avale", "nom": "Jonas Avalé", "titre": "avalé trois fois, recraché trois fois", "carte": "abyscuits.gueule-du-lot", "role": "donjon", "classe": "traitreur", "sexe": "h",
       "caractere": "Il connaît l'intérieur du cachalot comme sa poche et regrette surtout l'absence de fenêtres." }
   ],
 
   "donjon": { "id": "ventre-entrepot", "nom": "Le Ventre-Entrepôt",
-    "salles": ["Le Quai de Mâchement", "La Luette Finale", "L'Estomac dans les Cartons"], "salleBoss": "La Réserve Naturelle",
+    "salles": ["Le Quai de Mâchement", "La Luette Finale", "L'Estomac dans les Cartons"], "salleBoss": "Le Panse-Bête",
     "cle": { "id": "cle-de-douze", "nom": "Clé de douze" }, "carte": "abyscuits.gueule-du-lot",
     "defis": [
       "Briser les trois palettes en deux tours, depuis le ventre du cachalot.",
@@ -165,31 +165,31 @@
       "Vaincre sans qu'aucun artisan finisse un tour sur une case de soldes."
     ] },
   "panoplie": { "id": "panoplie-grand-bleu-de-travail", "nom": "Panoplie du Grand Bleu de Travail", "couleurs": ["#1B5A73", "#D8A25C"],
-    "pieces": { "toque": "Casserole de Plongée", "tablier": "L'Imperméa-Beurre", "medaille": "Perle de Culture Générale", "bague": "Anneau-Mone", "ceinture": "Ceinture de Plomb-Cake", "sabots": "Palmiers de Plongée" } },
+    "pieces": { "toque": "Casserole de plongée", "tablier": "L'Imperméa-beurre", "medaille": "Perle de culture générale", "bague": "Anneau-mone", "ceinture": "Ceinture de plomb-cake", "sabots": "Palmiers de plongée" } },
   "panoplieBoss": { "id": "panoplie-cachalot-de-consolation", "nom": "Panoplie du Cachalot de Consolation", "couleurs": ["#35566B", "#C9D3D6"],
-    "pieces": { "toque": "Bonnet de Bain-Marie", "tablier": "Cape au Large", "medaille": "L'Ambre Gri-Gri", "outil": "Le Harpon-Neuf" }, "outilFamille": "harpon" },
+    "pieces": { "toque": "Bonnet de bain-marie", "tablier": "Cape au large", "medaille": "L'Ambre gri-gri", "outil": "Le Harpon-Neuf" }, "outilFamille": "harpon" },
 
   "quetes": {
     "chapitre": { "titre": "Vingt mille-feuilles sous les mers", "donneur": "firmin-laplonge",
       "etapes": [
-        "À Trempette-les-Bains, aider Firmin Laplonge à compter la vaisselle : tout arrive désormais par douze, même les petites cuillères.",
+        "À Trempette-les-Bains, aider Firmin Laplonge à compter la vaisselle : tout arrive désormais par douze, même les petites cuillères.",
         "Remonter la piste des palettes, du Récif des Boudoirs jusqu'à l'Épave du Cargâteau.",
         "Retrouver le Compagnon du Tour, qui retient son souffle au bord du Café Allongé depuis un temps qu'il refuse d'avouer.",
         "Délivrer, aux Grands Fonds de Tarte, un banc de poissons emballés trois par trois.",
         "Emprunter une Clé de douze à Jonas Avalé, se jeter dans la Gueule du Lot et faire recracher au Promo-Cachalot tout ce qu'il a pris en gros."
       ] },
     "secondaires": [
-      { "titre": "Cherche deux-pièces avec vue", "donneur": "bernard-lermite",
-        "resume": "Bernard Lermite veut déménager, mais aucune boîte ne lui va : trop ronde, trop sonore, trop près de l'arrêt de la cloche. Visite trois coquilles avec lui et garde ton calme jusqu'à la remise des clés." },
+      { "titre": "Cherche deux-pièces avec vue", "donneur": "alain-terieur",
+        "resume": "Alain Térieur veut déménager, mais aucune boîte ne lui va : trop ronde, trop sonore, trop près de l'arrêt de la cloche. Visite trois coquilles avec lui et garde ton calme jusqu'à la remise des clés." },
       { "titre": "Boire la tasse", "donneur": "anna-vette",
-        "resume": "Quelqu'un a bu un bon mètre du Café Allongé pendant la nuit, et la cloche d'Anna Vette racle le fond. Interroge les Médusablés du bord : ils n'ont pas dormi depuis, et ils ont très envie de parler." },
-      { "titre": "Laisser mariner", "donneur": "marie-nee",
-        "resume": "Marie Née gardait un secret en bocal, il a trop mariné et il s'est échappé. Rattrape-le dans les Bas-Fondants avant qu'il n'arrive aux oreilles des harengs, qui répètent tout." }
+        "resume": "Quelqu'un a bu un bon mètre du Café Allongé pendant la nuit, et la cloche d'Anna Vette racle le fond. Interroge les Médusablés du bord : ils n'ont pas dormi depuis, et ils ont très envie de parler." },
+      { "titre": "La vérité sort du bocal", "donneur": "barbara-cuda",
+        "resume": "Barbara Cuda gardait un secret en bocal, il a trop mariné et il s'est échappé. Rattrape-le dans les Bas-Fondants avant qu'il n'arrive aux oreilles des harengs, qui répètent tout." }
     ]
   },
-  "liberee": "À Trempette-les-Bains, les palettes sont devenues des bancs, des tables et une piste de danse, et les biscuits se choisissent de nouveau un par un. Firmin Laplonge n'a plus que six assiettes à laver : il dit que ça lui manque, mais son casque sourit.",
+  "liberee": "À Trempette-les-Bains, les palettes sont devenues des bancs, des tables et une piste de danse, et les biscuits se choisissent de nouveau un par un. Firmin Laplonge n'a plus que six assiettes à laver : il dit que ça lui manque, mais son casque sourit.",
   "secrets": [
-    "Laisser tomber une madeleine dans la Fosse des Madeleines : une minute plus tard, un coffre remonte, avec un souvenir d'enfance à l'intérieur.",
-    "Au Banc Public, rester assis une nuit entière au milieu des poissons : au matin, le banc se déplace et découvre l'entrée d'une petite grotte."
+    "Laisser tomber une madeleine dans la Fosse des Madeleines : une minute plus tard, un coffre remonte, avec un souvenir d'enfance à l'intérieur.",
+    "Au Banc Public, rester assis une nuit entière au milieu des poissons : au matin, le banc se déplace et découvre l'entrée d'une petite grotte."
   ]
 }

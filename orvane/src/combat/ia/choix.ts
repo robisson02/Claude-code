@@ -25,7 +25,7 @@ const sac = new Float64Array(CM), masque = new Int32Array(CM);
 const PEUR: Record<string, number> = { colle: 0.15, tire: 0.45, soutien: 0.5, soigne: 0.5, embusque: 0.3, invoque: 0.55, fuit: 0.7, immobile: 0 };
 
 function noterPositions(v: Savoir): void {
-  const { c, k } = v, peur = (PEUR[c.comportement] ?? 0.3) * (1 + 0.6 * (1 - c.victuailles / Math.max(1, c.victuaillesMax)));
+  const { c, k } = v, peur = v.prudence * (PEUR[c.comportement] ?? 0.3) * (1 + 0.6 * (1 - c.victuailles / Math.max(1, c.victuaillesMax)));
   np = 0;
   const ajouter = (x: number, y: number, cm: number, pas: number, cout: number) => {
     if (np >= PLACES) return;

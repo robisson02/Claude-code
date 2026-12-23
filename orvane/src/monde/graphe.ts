@@ -162,6 +162,6 @@ export function contexteDe(id: string): Contexte {
     passages: n.passages.map(p => ({ passage: p, moyen: p.moyen, ...(p.case ? { case: p.case } : {}) })),
     recoltes: recoltes.map(r => ({ ...r, metier: metiers.get(r.ressource)?.metier ?? null })),
     groupes: def.groupes ? def.groupes.nombre[1] : MAISONS[def.role],
-    decorsFixes: def.decorsFixes ?? [], ...(def.plan ? { plan: def.plan } : {}), ...(def.legende ? { legende: def.legende } : {})
+    decorsFixes: def.decorsFixes ?? [], decalage: [0, 0], ...(def.plan ? { plan: def.plan } : {}), ...(def.legende ? { legende: def.legende } : {})
   };
 }

@@ -1,0 +1,288 @@
+{
+  "zone": "caves-de-roquefort-knox", "nom": "Les Caves de Roquefort-Knox", "niveaux": [153, 160],
+  "ambiance": "Une nuit fraîche sous le plateau : l'eau goutte, les bleus luisent sur leurs étagères comme des veilleuses, et ça sent la croûte, la pierre mouillée et le secret bien gardé.",
+  "palette": { "dominante": "#3B5563", "appui": "#8FB3A9", "accent": "#D9A441", "ciel": ["#141C2B", "#2E4552"], "ombre": "#10161F" },
+  "lumiere": { "jour": "#D5E0EA", "soir": "#C2CFE0", "nuit": "#8C9CC0" },
+  "meteo": null,
+  "panorama": "Wide painted view of a fortified cheese cave: wet blue-grey limestone floor and small glowing mushrooms in the foreground, long oak shelves of softly shining blue cheese wheels in the middle, colossal round vault doors of brass and steel set between dripping stalactites, heaps of golden coins far away, cool teal darkness, warm pools of lantern light.",
+  "sols": [
+    {
+      "id": "caves-de-roquefort-knox-roche", "nom": "roche persillée", "usage": "base",
+      "visuel": "Seamless top-down damp limestone cave floor, cool blue-grey stone threaded all over with fine blue-green veins like ripe blue cheese, smooth shallow hollows, creamy grain, tiny wet glints, regular texture, flat even light."
+    },
+    {
+      "id": "caves-de-roquefort-knox-mycelium", "nom": "tapis de mycélium", "usage": "secondaire",
+      "visuel": "Seamless top-down carpet of white mushroom mycelium spreading over dark damp earth, dense lace of fine branching threads, downy felted texture, faint pale blue tint, evenly spread, flat even light."
+    },
+    {
+      "id": "caves-de-roquefort-knox-dalles-blindees", "nom": "dalles blindées", "usage": "chemin",
+      "visuel": "Seamless top-down floor of square riveted vault plates, brushed steel framed with worn brass edges, neat rows of round rivets, light scratches, pale cheese dust in the joints, regular pattern, flat even light."
+    }
+  ],
+  "monstres": [
+    {
+      "id": "stalac-tomme", "nom": "Stalac-tomme",
+      "jeu": "Stalactite + tomme : elle vous tombe dessus du plafond.", "nouveau": false, "rare": false, "role": "embusque", "comportement": "embusque",
+      "famille": "fromage", "taille": 1, "element": "T",
+      "visuel": "déjà peint",
+      "sorts": [
+        "La chute des cours : se décroche du plafond et s'écrase en rond sur une case annoncée un tour avant.",
+        "Gagner sa croûte : à chaque tour où personne ne la touche, elle s'épaissit et gagne un bouclier.",
+        "Couler de source : laisse sous elle une flaque de fromage fondu où l'on glisse."
+      ],
+      "ressource": { "id": "pointe-de-chute", "nom": "Pointe de chute", "icone": "fromage-part", "couleurs": ["#E4C77A", "#8A7A5C"] }
+    },
+    {
+      "id": "chauve-saucisse", "nom": "Chauve-saucisse",
+      "jeu": "Chauve-souris + saucisse : elle pend au plafond comme les saucissons qui sèchent.", "nouveau": false, "rare": false, "role": "melee",
+      "comportement": "colle", "famille": "charcuterie", "taille": 0.9, "element": "S",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Écho-lard-cation : repère sa cible les yeux fermés, même Dérobée, et la marque pour toute la bande.",
+        "Vol de nuit : pique un artisan, lui chipe un peu de Victuailles et repart se pendre trois cases plus loin.",
+        "Saucissonner : s'enroule autour d'une cible, qui perd 2 Pas."
+      ],
+      "ressource": { "id": "aile-a-l-ail", "nom": "Aile à l'ail", "icone": "aile", "couleurs": ["#8E3B32", "#E9D7C0"] }
+    },
+    {
+      "id": "mimolette-mitraillette", "nom": "Mimolette-Mitraillette",
+      "jeu": "Mimolette + mitraillette : une boule de fromage qui tire des billes de croûte en rafale.", "nouveau": false, "rare": false, "role": "tireur",
+      "comportement": "tire", "famille": "fromage", "taille": 1, "element": "F",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Rafale affinée : trois billes de croûte en ligne droite ; la dernière recule la cible d'une case.",
+        "Tirer à boulets rouges : un gros boulet brûlant à six cases, qui laisse la cible Brûlée.",
+        "Perdre la boule : à court de billes, roule se mettre à l'abri et recharge."
+      ],
+      "ressource": { "id": "bille-en-tete", "nom": "Bille en tête", "icone": "perle", "couleurs": ["#E88A2E"] }
+    },
+    {
+      "id": "coffre-fort-en-gueule", "nom": "Coffre-fort-en-gueule",
+      "jeu": "Coffre-fort + fort en gueule : il garde tout, et il le crie bien fort.", "nouveau": true, "rare": false, "role": "tank", "comportement": "colle",
+      "famille": "coffre", "taille": 1.3, "element": "T",
+      "visuel": "Squat iron safe on four stubby brass feet, its round door a giant waxed cheese wheel swinging open like a huge mouth, rivets for teeth, spoked handle for a nose, angry little eyes, golden coins rattling inside.",
+      "sorts": [
+        "Claquer la porte : referme sa meule au nez de l'artisan devant lui et le recule de deux cases.",
+        "Fermé à double tour : se verrouille jusqu'à son prochain tour ; plus rien n'entre, mais il ne bouge plus.",
+        "Mettre à gauche : avale le bouclier d'un artisan et le garde pour lui."
+      ],
+      "ressource": { "id": "combinaison-gagnante", "nom": "Combinaison gagnante", "icone": "boulon", "couleurs": ["#8D98A0", "#D9A441"] }
+    },
+    {
+      "id": "cepe-tique", "nom": "Cèpe-tique",
+      "jeu": "Cèpe + sceptique : un champignon qui ne croit à rien, et surtout pas à vos bonus.", "nouveau": true, "rare": false, "role": "controleur",
+      "comportement": "tire", "famille": "champignon", "taille": 0.9, "element": "C",
+      "visuel": "Portly brown cep mushroom with a suede cap tilted over one raised eyebrow, thick cream-coloured stem like a big belly, arms firmly crossed, thin doubtful mouth, tiny round spectacles, crumbs of damp earth on his foot.",
+      "sorts": [
+        "J'en doute fort : retire le dernier bonus d'un artisan, parce qu'il n'y croit pas une seconde.",
+        "Je demande à voir : souffle ses spores au visage d'une cible, Aveugle un tour.",
+        "Émettre des réserves : sème le doute en rond ; tout le monde perd 1 Rayon pendant deux tours."
+      ],
+      "ressource": { "id": "benefice-du-doute", "nom": "Bénéfice du doute", "icone": "champignon", "couleurs": ["#8A5A34", "#EADBC0"] }
+    },
+    {
+      "id": "escarmagot", "nom": "Escarmagot",
+      "jeu": "Escargot + magot : il porte tout son trésor sur son dos, et il ne prête rien.", "nouveau": true, "rare": true, "role": "tank", "comportement": "fuit",
+      "famille": "coffre", "taille": 1.5, "element": "E",
+      "visuel": "Giant snail whose spiral shell is a bank vault of brushed steel and brass, rivets following the whorl, gold coins spilling from the opening, glistening body speckled with butter and parsley, monocle on one eye stalk, smug thrifty smile.",
+      "sorts": [
+        "Prendre la fuite, d'une case : s'éloigne à toute allure, c'est-à-dire d'une case, en laissant derrière lui une traînée où l'on glisse.",
+        "Rentrer dans sa coquille : se referme et renvoie une partie des coups jusqu'à son prochain tour.",
+        "Jeter l'argent par les fenêtres : crache une volée de pièces en cône ; ça pique, mais le vainqueur garde le Blé."
+      ],
+      "ressource": { "id": "coquille-fort", "nom": "Coquille-fort", "icone": "coquillage", "couleurs": ["#B9C2C6", "#D9A441"] }
+    }
+  ],
+  "boss": {
+    "id": "champ-pignon", "nom": "Le Champ-Pignon", "titre": "Champion toutes caves confondues", "taille": 2.5,
+    "visuel": "déjà peint",
+    "ressource": { "id": "gant-de-veloute", "nom": "Gant de velouté", "icone": "cuir", "couleurs": ["#9C3B30", "#E6D3B4"] }
+  },
+  "invites": [
+    {
+      "id": "spore-boutique", "nom": "Spore-boutique", "taille": 1,
+      "visuel": "Tiny shop sprouting like a fat mushroom, cream and grey striped cap folded into an awning, round stem pierced by a little door and window, blank sign, damp mycelium roots at the foot, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "franchignon", "nom": "Franchignon", "taille": 0.6,
+      "visuel": "Tiny perfectly round button mushroom wearing two oversized boxing gloves, smooth ivory cap pulled down like a helmet, long white root trailing behind like a cord, eager obedient grin."
+    }
+  ],
+  "compagnon": {
+    "genre": "mascotte", "id": "penny-cilline", "nom": "Penny-Cilline",
+    "jeu": "Pénicilline + Penny : une petite moisissure de cave qui a un prénom, et une pièce bien à elle.",
+    "visuel": "Fluffy round ball of blue-green mould with velvety fur, huge shiny eyes, tiny paws hugging one big golden coin, powdery white puffs for ears, crumb of creamy cheese on her nose.",
+    "obtention": "Sa pièce est tombée dans le Gouffre Financier : va la repêcher tout au fond, et Penny ne te quitte plus."
+  },
+  "decors": [
+    {
+      "id": "caves-de-roquefort-knox-stalagmiette", "nom": "Stalagmiette", "usage": "obstacle", "bloquant": true, "hauteur": 1.8,
+      "visuel": "Cluster of stalagmites built from stacked cheese crumbs and creamy limestone, dripping ivory points, thin blue veins running down, golden crumbs piled at the foot, damp shine, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "caves-de-roquefort-knox-bleus-de-travail", "nom": "Étagère de bleus de travail", "usage": "obstacle", "bloquant": true, "hauteur": 1.6,
+      "visuel": "Tall oak ripening shelf loaded with round blue cheeses, each rind buttoned up like a little blue work jacket, velvety grey-blue mould, straw mats, brass lantern hanging on the side, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "caves-de-roquefort-knox-beurre-en-barre", "nom": "Beurre-en-barre", "usage": "obstacle", "bloquant": true, "hauteur": 1,
+      "visuel": "Neat pile of glossy butter ingots stacked like gold bars, soft rounded edges, golden sheen, one curl shaved by a knife on top, slips of parchment between the layers, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "caves-de-roquefort-knox-petits-gris-mine", "nom": "Petits-gris-mine", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+      "visuel": "Huddle of five small grey mushrooms with drooping felt caps and long sulky faces, silver-grey velvet tops, pale ribbed gills, bit of damp moss at the foot, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "caves-de-roquefort-knox-sous-au-sol", "nom": "Sous-au-sol", "usage": "ambiance", "bloquant": false, "hauteur": 0.3,
+      "visuel": "Little scatter of dull golden coins shaped like wheat grains, half buried in white mushroom threads, one coin standing on its edge, soft glints, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "caves-de-roquefort-knox-maison-a-double-tour", "nom": "Maison à double tour", "usage": "village", "bloquant": true, "hauteur": 2.6,
+      "visuel": "Small fortified cave house with two squat round towers, thick limestone walls, enormous keyhole-shaped brass doorway with a spoked vault wheel, roofs of cheese rind, warm little windows, isometric view, no ground."
+    },
+    {
+      "id": "caves-de-roquefort-knox-reverbleu", "nom": "Réverbleu", "usage": "village", "bloquant": true, "hauteur": 1.8,
+      "visuel": "Old wrought-iron street lamp whose lantern holds a wedge of softly glowing blue cheese, teal light, curled iron vines around the post, tiny cheese crumbs on the stone base, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "caves-de-roquefort-knox-pied-de-porte", "nom": "Le Pied-de-Porte", "usage": "donjon", "bloquant": true, "hauteur": 2.8,
+      "visuel": "Colossal mushroom foot used as a gateway, fibrous ivory trunk split by a heavy round door, worn red leather boxing gloves hanging on each side, huge drooping brown cap as a porch, white roots, isometric view, no ground."
+    },
+    {
+      "id": "caves-de-roquefort-knox-coffre-fourme", "nom": "Le Coffre-Fourme", "usage": "remarquable", "bloquant": true, "hauteur": 3.4,
+      "visuel": "Gigantic round vault shaped like a cheese wheel standing on its edge, thick amber rind banded with riveted steel, spoked brass handwheel, door ajar on a creamy golden interior full of coins, isometric view, no ground."
+    }
+  ],
+  "recoltes": [
+    {
+      "id": "pleurotes-a-chaudes-larmes", "nom": "Pleurotes à chaudes larmes", "metier": "cueilleur", "niveau": 154,
+      "visuel": "Cluster of oyster mushrooms fanning out from a damp oak log, smooth pearly grey caps, big clear drops rolling off their edges like tears, tiny sad mouths under the gills, isometric three-quarter view, no ground.",
+      "objet": { "id": "pleurote-console", "nom": "Pleurote consolé", "icone": "champignon", "couleurs": ["#B9BEC4", "#EFE8DC"] }
+    },
+    {
+      "id": "coup-de-veine", "nom": "Coup de veine", "metier": "saunier", "niveau": 156,
+      "visuel": "Rough chunk of dark rock split open by a bright vein of blue-green mineral and brassy gold, crystals glittering like ripe blue cheese, fresh pick marks, isometric three-quarter view, no ground.",
+      "objet": { "id": "minerai-persille", "nom": "Minerai persillé", "icone": "gemme", "couleurs": ["#3F7C8A", "#D9A441"] }
+    },
+    {
+      "id": "poutre-monnaie", "nom": "Poutre-monnaie", "metier": "bucheron", "niveau": 159,
+      "visuel": "Old oak mine beam propped upright, split and swollen like a fat purse, brass clasp biting its top, golden wheat-grain coins wedged in the cracks, splintered honey-brown grain, isometric three-quarter view, no ground.",
+      "objet": { "id": "bois-de-coffre", "nom": "Bois qui a du coffre", "icone": "buche", "couleurs": ["#8A6238", "#D9A441"] }
+    }
+  ],
+  "cartes": [
+    {
+      "id": "caves-de-roquefort-knox.petit-creux", "nom": "Le Petit Creux", "pos": [0, 0], "role": "sauvage", "traits": ["grotte", "rochers"],
+      "texte": "Une grotte de rien du tout, où l'on a toujours faim vers onze heures."
+    },
+    {
+      "id": "caves-de-roquefort-knox.courant-d-ail", "nom": "Le Courant d'Ail", "pos": [1, 0], "role": "sauvage", "traits": ["grotte", "chemin-EO"],
+      "texte": "Un long couloir où sèchent des milliers de tresses : le vent y passe, et l'on ne vous parle plus que de loin."
+    },
+    {
+      "id": "caves-de-roquefort-knox.goutte-a-gout", "nom": "Le Goutte-à-Goût", "pos": [2, 0], "role": "sauvage", "traits": ["grotte", "lac"],
+      "texte": "Une goutte toutes les six secondes depuis mille ans : on commence tout juste à sentir la noisette."
+    },
+    {
+      "id": "caves-de-roquefort-knox.planche-a-billets", "nom": "La Planche à Billets", "pos": [0, 1], "role": "sauvage", "traits": ["grotte", "pont", "gouffre"],
+      "texte": "Une planche à fromages longue comme un pont, qu'on traverse en posant un pied devant l'autre et un morceau de côté."
+    },
+    {
+      "id": "caves-de-roquefort-knox.fort-mage", "nom": "Fort-Mage", "pos": [1, 1], "role": "village", "traits": ["place", "etals", "mur"],
+      "texte": "Le village des affineurs, avec ses trois murailles, ses deux ponts-levis et sa seule odeur."
+    },
+    {
+      "id": "caves-de-roquefort-knox.gouffre-financier", "nom": "Le Gouffre Financier", "pos": [2, 1], "role": "sauvage", "traits": ["gouffre", "grotte", "falaise-S"],
+      "texte": "Tout ce qu'on y met disparaît : les pièces, les bonnes idées et une fois, une brouette."
+    },
+    {
+      "id": "caves-de-roquefort-knox.rue-des-sosie-ssons", "nom": "La Rue des Sosie-ssons", "pos": [0, 2], "role": "entree-donjon",
+      "traits": ["grotte", "chemin-NS", "place"],
+      "texte": "Vingt petites boutiques, toutes pareilles ; la vingt et unième aussi, mais celle-là, c'est la porte."
+    },
+    {
+      "id": "caves-de-roquefort-knox.chambre-forte-en-gout", "nom": "La Chambre-Forte-en-Goût", "pos": [1, 2], "role": "remarquable",
+      "traits": ["grotte", "cour", "mur"],
+      "texte": "La réserve de Blé d'Orvane dort ici, dans un coffre si bien affiné qu'on ne l'ouvre qu'avec du pain."
+    },
+    {
+      "id": "caves-de-roquefort-knox.cave-qui-se-rebiffe", "nom": "La Cave qui se Rebiffe", "pos": [2, 2], "role": "sauvage", "traits": ["grotte", "ruines", "mur"],
+      "texte": "La dernière galerie sans boutique : on y a entassé des tonneaux en travers, et on y chante faux exprès."
+    }
+  ],
+  "pnj": [
+    {
+      "id": "tom-dessavoie", "nom": "Tom Dessavoie", "titre": "affineur, chef de la Cave qui se Rebiffe", "carte": "caves-de-roquefort-knox.fort-mage", "role": "quete",
+      "classe": "fromagicien", "sexe": "h",
+      "caractere": "Croûte grise et cœur tendre : il ne cédera pas un pouce de cave, mais il veut bien partager son casse-croûte."
+    },
+    {
+      "id": "emma-mental", "nom": "Emma Mental", "titre": "comptable de la réserve de Blé", "carte": "caves-de-roquefort-knox.fort-mage", "role": "marchand",
+      "classe": "fromagicien", "sexe": "f",
+      "caractere": "Elle fait tous ses comptes de tête, et il y a quelques trous."
+    },
+    {
+      "id": "uppercuit", "nom": "Uppercuit", "titre": "ancien champion de quartier, reconverti aux fourneaux", "carte": "caves-de-roquefort-knox.fort-mage",
+      "role": "quete", "classe": "bouchevalier", "sexe": "h",
+      "caractere": "Il a raccroché les gants pour enfiler les maniques, et il salue encore la foule avant de goûter la sauce."
+    },
+    {
+      "id": "souris-d-agneau", "nom": "Souris-d'Agneau", "titre": "gardienne des mille clés", "carte": "caves-de-roquefort-knox.rue-des-sosie-ssons", "role": "donjon",
+      "visuel": "Plump little mouse wrapped in a curly cream lamb's-wool coat, round velvety ears, big iron ring of brass keys on her belt, small lantern in one paw, sprig of rosemary behind her ear, stern motherly look.",
+      "caractere": "C'est la seule souris du monde à qui l'on ait confié un fromage, et elle n'y a jamais touché ; elle vous regarde, pour voir si vous riez."
+    }
+  ],
+  "donjon": {
+    "id": "franchignonniere", "nom": "La Franchignonnière",
+    "salles": ["La Galerie des Boutiques Jumelles", "La Salle des Mycé-liens", "Le Vestiaire des Gnons"], "salleBoss": "Le Ring-ard",
+    "cle": { "id": "cle-sous-la-porte", "nom": "Clé sous la porte" }, "carte": "caves-de-roquefort-knox.rue-des-sosie-ssons",
+    "defis": [
+      "Vaincre sans laisser une seule spore-boutique ouvrir ses portes.",
+      "Vaincre en douze manches au plus : au-delà, on compte les points.",
+      "Finir sans qu'aucun artisan ait encaissé un Champi-Gnon complet, les trois coups à la suite."
+    ]
+  },
+  "panoplie": {
+    "id": "panoplie-perceur-de-meules", "nom": "Panoplie du Perceur de meules", "couleurs": ["#3B5563", "#8FB3A9"],
+    "pieces": {
+      "toque": "Cagoule caillée", "tablier": "Bleu de cave", "medaille": "Jeton de présure", "bague": "Bague passe-partomme", "ceinture": "Ceinture à combinaisons",
+      "sabots": "Sabots pied-de-biche"
+    }
+  },
+  "panoplieBoss": {
+    "id": "panoplie-poids-lard", "nom": "Panoplie du Poids-lard", "couleurs": ["#9C3B30", "#E6D3B4"],
+    "pieces": { "toque": "Casque à gnons", "tablier": "Peignoir en velours côtelette", "medaille": "Le Poing final", "outil": "Poêle à marrons" },
+    "outilFamille": "poele"
+  },
+  "quetes": {
+    "chapitre": {
+      "titre": "Pignon sur cave", "donneur": "tom-dessavoie",
+      "etapes": [
+        "À Fort-Mage, écouter Tom Dessavoie compter les boutiques poussées dans la nuit : il y en avait trois hier, il y en a trente.",
+        "Au Petit Creux, fermer cinq spore-boutiques avant l'heure d'ouverture, sous le nez des Cèpes-tiques qui n'en croient pas leurs yeux.",
+        "À la Planche à Billets, suivre avec le Compagnon du Tour le fil blanc qui relie toutes les boutiques : l'affaire est cousue de ce fil-là.",
+        "Dans la Chambre-Forte-en-Goût, vérifier avec Emma Mental que la réserve de Blé est entière, et chasser les Chauves-saucisses qui la comptaient aussi.",
+        "Dans la Rue des Sosie-ssons, trouver la vraie porte parmi vingt et une, et obtenir une Clé sous la porte auprès de Souris-d'Agneau.",
+        "Entrer dans la Franchignonnière et envoyer le Champ-Pignon au tapis."
+      ]
+    },
+    "secondaires": [
+      {
+        "titre": "Calcul mental", "donneur": "emma-mental",
+        "resume": "Emma Mental a perdu un zéro dans ses comptes, et la réserve paraît dix fois trop petite. Retrouve-le au fond du Gouffre Financier : il est rond, il est creux, et il roule vite."
+      },
+      {
+        "titre": "Remettre les gants", "donneur": "uppercuit",
+        "resume": "Uppercuit voudrait montrer son vieux crochet du gauche une dernière fois, mais ses gants sont accrochés trop haut, et ses souvenirs aussi. Bats trois Coffres-forts-en-gueule sans reculer d'une case, et il descendra l'échelle."
+      },
+      {
+        "titre": "Quand le chat n'est pas là", "donneur": "souris-d-agneau",
+        "resume": "Une clé manque au trousseau de Souris-d'Agneau, la toute petite, celle du garde-manger. Suis les miettes dans la Cave qui se Rebiffe : les souris dansent, et c'est elle qui avait organisé le bal."
+      }
+    ]
+  },
+  "liberee": "Les boutiques jumelles ont rapetissé jusqu'à redevenir de simples champignons, et on les vend au panier, sur un vrai étal de Fort-Mage. Les bleus brillent si fort sur leurs étagères que le village a pu éteindre la moitié de ses Réverbleus.",
+  "secrets": [
+    "Au Courant d'Ail, une tresse pend plus bas que les autres : la tirer fait pivoter tout un rayonnage, et derrière dort une cave oubliée, avec son coffre.",
+    "Au Coffre-Fourme, tourner le volant sept fois à gauche et une fois à droite entrouvre la porte, juste assez pour passer la main : il y a une part pour toi."
+  ]
+}

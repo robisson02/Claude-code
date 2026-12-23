@@ -1,0 +1,197 @@
+{
+  "zone": "pres-sales", "nom": "Les Prés-Salés", "niveaux": [13, 19],
+  "ambiance": "Un ciel nacré, un vent qui colle aux lèvres, une odeur d'algue, de laine mouillée et de foin salé ; on entend mille clochettes bien avant de voir le premier mouton.",
+  "palette": { "dominante": "#8FAE8B", "appui": "#F4F1EA", "accent": "#B5523B", "ciel": ["#8FB9C9", "#F6E9DC"], "ombre": "#3E5560" },
+  "lumiere": { "jour": "#FBF7EC", "soir": "#FFD9C2", "nuit": "#94A7CE" },
+  "meteo": "embruns",
+  "panorama": "Wide painted coastal landscape under a pearly sky: in the foreground short silvery-green salt meadows cut by winding tidal channels, countless tiny cream sheep scattered like crumbs, in the middle mirror-flat salt pans in neat squares with little white pyramids of salt, low cottages with knitted woollen roofs, one shaggy standing stone, far away a thin band of grey-blue sea in soft misty light.",
+
+  "sols": [
+    { "id": "pres-sales-herbe", "nom": "herbe salée", "usage": "base",
+      "visuel": "Seamless top-down short salt-meadow grass, silvery sage green, dense fine blades all combed by the wind in one direction, tiny salt crystals glittering between them, soft springy texture, evenly spread, flat light." },
+    { "id": "pres-sales-croute-de-sel", "nom": "croûte de sel", "usage": "secondaire",
+      "visuel": "Seamless top-down dried sea-salt crust, off-white with pale grey tints, cracked into small interlocking honeycomb plates with slightly raised crunchy rims, fine crystalline sparkle, evenly spread, flat light." },
+    { "id": "pres-sales-coquilles-pilees", "nom": "coquilles pilées", "usage": "chemin",
+      "visuel": "Seamless top-down path of finely crushed seashells, cream, pearl grey and pale apricot fragments packed tightly together in pale sand, crunchy even texture, dense regular mix, no whole shells, flat light." },
+    { "id": "pres-sales-oeillets", "nom": "eau d'œillet", "usage": "eau",
+      "visuel": "Seamless top-down shallow salt-pan water, clear grey-green over pale clay, thin floating veils of forming salt crystals, very calm fine ripples, pearly sky reflections, even texture, no edges, flat light." }
+  ],
+
+  "monstres": [
+    { "id": "bouc-emissaire", "nom": "Bouc-émissaire", "jeu": "Le bouc à qui l'on fait tout porter : les paquets, les reproches, et les coups des copains.",
+      "nouveau": false, "rare": false, "role": "tank", "comportement": "colle", "famille": "chevre", "taille": 1.1, "element": "T",
+      "visuel": "déjà peint",
+      "sorts": [
+        "« C'est encore ma faute » : pendant deux tours, la moitié des dégâts de ses voisins retombe sur lui ; il soupire, et il encaisse.",
+        "Vider son sac : quand il en a assez porté, il rend tout d'un coup, cornes en avant.",
+        "Charger la mule : prend sur son dos l'altération d'un allié, et part avec."
+      ],
+      "ressource": { "id": "bouc-d-oreille", "nom": "Bouc d'oreille", "icone": "clochette", "couleurs": ["#C9973F", "#6B4A33"] } },
+    { "id": "sali-corne", "nom": "Sali-corne", "jeu": "La salicorne, la petite plante croquante des marais, devenue une bête à corne qui charge.",
+      "nouveau": false, "rare": false, "role": "melee", "comportement": "colle", "famille": "salicorne", "taille": 1.2, "element": "E",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Charge au jus : fonce tout droit sur quatre cases et pousse ce qu'elle trouve au bout.",
+        "Croquante sous la corne : si elle finit sa course contre un obstacle, elle s'assomme un peu, et l'obstacle aussi.",
+        "Plante verte : reste immobile un tour entier et reprend des Victuailles au soleil."
+      ],
+      "ressource": { "id": "pointe-de-sel", "nom": "Pointe de sel", "icone": "sel-cristal", "couleurs": ["#E9F0EC", "#7FA37A"] } },
+    { "id": "grain-de-sel", "nom": "Grain-de-Sel", "jeu": "Mettre son grain de sel : un cristal qui se mêle de tous les combats et donne son avis à tout le monde.",
+      "nouveau": false, "rare": false, "role": "soutien", "comportement": "soutien", "famille": "sel", "taille": 0.9, "element": "C",
+      "visuel": "déjà peint",
+      "sorts": [
+        "« Si je peux me permettre… » : conseille l'allié le plus proche, qui frappe plus fort au prochain tour ; personne n'avait rien demandé.",
+        "Pincée de trop : saupoudre une case ; les sabots y piquent et la langue aussi.",
+        "Avoir le dernier mot : s'il tombe, il éclate en miettes salées autour de lui."
+      ],
+      "ressource": { "id": "cristal-mele-tout", "nom": "Cristal mêle-tout", "icone": "gemme", "couleurs": ["#F3DAD2", "#D98E7C"] } },
+    { "id": "aigrette-douce", "nom": "Aigrette-Douce", "jeu": "Aigrette + aigre-douce : le bel oiseau blanc des marais, charmante d'un côté, piquante de l'autre.",
+      "nouveau": true, "rare": false, "role": "tireur", "comportement": "tire", "famille": "oiseau", "taille": 1.2, "element": "S",
+      "visuel": "Slender white egret with a long elegant neck, lower half of its plumes dipped in glossy amber sweet-and-sour glaze, spray of pepper-red crest feathers, thin black legs, needle beak, one tender eye and one sour squinting eye.",
+      "sorts": [
+        "Plume au vinaigre : tire tout droit à cinq cases ; ça pique les yeux, et un peu l'amour-propre.",
+        "Plume au miel : colle les sabots d'un artisan, ou soigne un voisin, selon l'humeur du moment.",
+        "Sur une patte : si elle n'a pas bougé de tout le tour, elle voit une case plus loin."
+      ],
+      "ressource": { "id": "plume-mi-figue-mi-raisin", "nom": "Plume mi-figue mi-raisin", "icone": "plume", "couleurs": ["#F6F1E6", "#C9772F"] } },
+    { "id": "berger-allume", "nom": "Berger-Allumé", "jeu": "Berger allemand + allumé : un chien de berger avec une lanterne dans la gueule et une idée fixe, ranger tout le monde en ligne.",
+      "nouveau": true, "rare": false, "role": "controleur", "comportement": "colle", "famille": "canide", "taille": 1.1, "element": "F",
+      "visuel": "Shaggy sheepdog whose fur tips glow like embers, small brass storm lantern swinging from its teeth, wild round eyes each looking a different way, thick knitted scarf, salt-crusted paws, tail throwing sparks like a festive sparkler.",
+      "sorts": [
+        "En rang par deux : aboie, et toute la brigade glisse d'une case du même côté.",
+        "Courir après sa queue : tourne sur lui-même et roussit un peu tout ce qui le touche.",
+        "« Au pied ! » : ramène un artisan contre lui, puis lui lèche la joue, pour s'excuser."
+      ],
+      "ressource": { "id": "poil-a-frire", "nom": "Poil à frire", "icone": "fourrure", "couleurs": ["#D9772B", "#3B3029"] } },
+    { "id": "mouton-a-cinq-pattes", "nom": "Mouton-à-cinq-pattes", "jeu": "La perle rare, version laine : tout le monde le cherche, et avec cinq pattes, il court plus vite que tout le monde.",
+      "nouveau": true, "rare": true, "role": "melee", "comportement": "embusque", "famille": "mouton", "taille": 1, "element": "T",
+      "visuel": "Round cloud-like sheep with cream wool and five sturdy legs of slightly different lengths, the extra front one wearing a red striped sock, springy curl on the forehead, tiny brass bell, astonished proud face, caught mid-dance.",
+      "sorts": [
+        "Cinquième patte : quatre petits coups, tout le monde se croit tranquille, et puis le cinquième.",
+        "Pas de côté : saute par-dessus un artisan et retombe toujours sur ses pattes, il y en a bien une.",
+        "Faire bande à part : disparaît dans l'herbe rase, ce qui devrait être impossible."
+      ],
+      "ressource": { "id": "sabot-de-rechange", "nom": "Sabot de rechange", "icone": "sabot-corne", "couleurs": ["#5A463C", "#E6D9C4"] } }
+  ],
+
+  "boss": { "id": "vivaloup", "nom": "Le Vivaloup", "titre": "Il vous mange la laine sur le dos", "taille": 1.8, "visuel": "déjà peint",
+    "ressource": { "id": "laine-du-grand-mechant-doux", "nom": "Laine du Grand Méchant Doux", "icone": "laine", "couleurs": ["#F1ECDF", "#8B8F99"] } },
+  "invites": [
+    { "id": "mouton-sale", "nom": "Mouton salé", "taille": 0.9,
+      "visuel": "Plump sheep with a gentle dark face and cream wool crusted all over with sparkling sea-salt crystals, sprigs of green samphire tucked in its curls, short dark legs, innocent sideways glance, blank paper tag half hidden in the fleece." }
+  ],
+  "compagnon": { "genre": "mascotte", "id": "agneau-pascal", "nom": "Agneau-Pascal",
+    "jeu": "L'agneau de Pâques, celui en biscuit saupoudré de sucre : il s'appelle Pascal, et il y tient beaucoup.",
+    "visuel": "Tiny lamb baked from golden sponge cake, thick snowfall of icing sugar on its back, visible mould seam down the nose, almond ears, toasted caramel hooves, sky-blue ribbon with a small bell, soft trusting black eyes.",
+    "obtention": "Sam Endort l'offre à qui compte tout le troupeau du Pré-Dateur sans bâiller une seule fois ; c'est toujours le dernier de la file." },
+
+  "decors": [
+    { "id": "pres-sales-foin-de-non-recevoir", "nom": "Foin de non-recevoir", "usage": "obstacle", "bloquant": true, "hauteur": 1.2,
+      "visuel": "Huge round bale of golden-green salty hay tied with blue rope, stiff stalks crossed at the front like folded arms, dried samphire sprigs sticking out, frosting of salt on top, stubborn posture, isometric three-quarter view, no ground." },
+    { "id": "pres-sales-tres-gros-sel", "nom": "Très Gros Sel", "usage": "obstacle", "bloquant": true, "hauteur": 1.6,
+      "visuel": "One single grain of grey sea salt as big as a boulder, rough cubic crystal with chipped corners, milky translucent core glowing softly, smaller crystals clustered at its foot, damp glitter, isometric three-quarter view, no ground." },
+    { "id": "pres-sales-pin-de-sel", "nom": "Pin-de-sel", "usage": "obstacle", "bloquant": true, "hauteur": 2.1,
+      "visuel": "Windswept coastal pine leaning to one side, flat crown made of layered white salt crust instead of needles, twisted grey trunk with pearly cracks, little crystal cones, tuft of wool caught on a branch, isometric three-quarter view, no ground." },
+    { "id": "pres-sales-moutons-de-poussiere", "nom": "Moutons de poussière", "usage": "ambiance", "bloquant": false, "hauteur": 0.35,
+      "visuel": "Two tiny round fluff balls of grey dust and lost wool, stubby twig legs, sleepy dot eyes, a crumb and a bit of red thread caught in the fuzz, leaning on each other, isometric three-quarter view, no ground." },
+    { "id": "pres-sales-coques-en-stock", "nom": "Coques en stock", "usage": "ambiance", "bloquant": false, "hauteur": 0.35,
+      "visuel": "Neat little pyramid of ribbed cream cockle shells stacked like tins in a shop, a few half open, strands of green seaweed, wet pearly shine, small blank wooden tag leaning against it, isometric three-quarter view, no ground." },
+    { "id": "pres-sales-tricottage", "nom": "Tricottage", "usage": "village", "bloquant": true, "hauteur": 2.3,
+      "visuel": "Low whitewashed stone cottage wearing a thick hand-knitted wool roof in cream and brick-red cable stitch, fluffy bobble on the chimney, round windows like buttons, giant knitting needles as roof beams, soft smoke, isometric view, no ground." },
+    { "id": "pres-sales-compte-moutons", "nom": "Compte-moutons", "usage": "village", "bloquant": true, "hauteur": 1.6,
+      "visuel": "Giant weathered driftwood abacus taller than a shepherd, rows of fluffy white wool balls as beads and a single black one, brass rods, small bell on top, striped nightcap hung on one corner, isometric three-quarter view, no ground." },
+    { "id": "pres-sales-porte-de-la-bergerie", "nom": "La Porte de la Bergerie-Supérette", "usage": "donjon", "bloquant": true, "hauteur": 2.6,
+      "visuel": "Long stone sheepfold with a low mossy roof, rolling metal shutter half raised as a gate, brass shop bell above it, wire baskets full of hay, warm light inside, one grey furry tail sticking out, isometric view, no ground." },
+    { "id": "pres-sales-menhirsute", "nom": "Le Menhirsute", "usage": "remarquable", "bloquant": true, "hauteur": 3.2,
+      "visuel": "Tall ancient standing stone completely covered in long shaggy cream and grey wool, grumpy half-asleep stone face peeking out, lichen patches, small braids tied with ribbons, salt on its shoulders, isometric view, no ground." }
+  ],
+
+  "recoltes": [
+    { "id": "trefle-de-plaisanterie", "nom": "Trèfle de plaisanterie", "metier": "moissonneur", "niveau": 13,
+      "visuel": "Small dense clump of plump salt-meadow clover, bright green leaves with pale smile-shaped markings, a few round cream flower heads shaking as if giggling, tiny salt crystals on the rims, isometric three-quarter view, no ground.",
+      "objet": { "id": "trefle-a-quatre-heures", "nom": "Trèfle à quatre-heures", "icone": "feuille", "couleurs": ["#6FA25A", "#EDE7D2"] } },
+    { "id": "perce-pierre-feuille-ciseaux", "nom": "Perce-pierre-feuille-ciseaux", "metier": "cueilleur", "niveau": 15,
+      "visuel": "Rock samphire bursting through a split grey pebble, juicy jointed green stems, some leaves flat like little open hands, some forked like tiny scissors, some curled into fists, reddish tips, salt dew, isometric three-quarter view, no ground.",
+      "objet": { "id": "feuille-qui-bat-la-pierre", "nom": "Feuille qui bat la pierre", "icone": "algue", "couleurs": ["#5E9466", "#B5523B"] } },
+    { "id": "fleur-de-sel-en-bouton", "nom": "Fleur de sel en bouton", "metier": "saunier", "niveau": 17,
+      "visuel": "Delicate flower grown entirely from white salt flakes, half-closed crystal petals layered like a rose bud, frosted grey stem, two curled mineral leaves, faint pearly glow, loose flakes at its foot, isometric three-quarter view, no ground.",
+      "objet": { "id": "petale-de-sel", "nom": "Pétale de sel", "icone": "sel-tas", "couleurs": ["#FBFAF5", "#C7D6DC"] } },
+    { "id": "trou-de-palourdes", "nom": "Trou de palourdes", "metier": "pecheur", "niveau": 18,
+      "visuel": "Cluster of three plump clams half buried in a small mound of wet grey sand, shells curved and folded like human ears, cream and brown stripes, one spouting a thin jet of water, listening intently, isometric three-quarter view, no ground.",
+      "objet": { "id": "palourde-oreille", "nom": "Palourde-oreille", "icone": "coquillage", "couleurs": ["#E8DAC0", "#8C6B4F"] } }
+  ],
+
+  "cartes": [
+    { "id": "pres-sales.pre-cipice", "nom": "Le Pré-Cipice", "pos": [0, 0], "role": "sauvage", "traits": ["falaise-N", "champs"],
+      "texte": "Un pré qui s'arrête d'un coup, au-dessus de la mer ; les moutons y broutent à reculons, pour être sûrs." },
+    { "id": "pres-sales.saline-d-attente", "nom": "La Saline d'Attente", "pos": [1, 0], "role": "sauvage", "traits": ["lac"],
+      "texte": "Des bassins bien rangés où l'eau patiente jusqu'à devenir sel : on prend un numéro, on s'assoit, et ça sèche quand ça veut." },
+    { "id": "pres-sales.vases-communicantes", "nom": "Les Vases Communicantes", "pos": [2, 0], "role": "sauvage", "traits": ["riviere-NS"],
+      "texte": "Des chenaux de vase reliés les uns aux autres : le secret qu'on souffle dans le premier ressort, tout mouillé, dans le dernier." },
+    { "id": "pres-sales.laisse-de-mer", "nom": "La Laisse de Mer", "pos": [0, 1], "role": "sauvage", "traits": ["plage"],
+      "texte": "La marée y promène ses algues au bout d'une longue ligne brune ; elle tire fort, mais elle revient toujours." },
+    { "id": "pres-sales.bele-ile-en-pres", "nom": "Bêle-Île-en-Prés", "pos": [1, 1], "role": "village", "traits": ["place"],
+      "texte": "Un bourg bas, blanc et tricoté serré, où l'on s'appelle de porte en porte sans jamais savoir qui a bêlé le premier." },
+    { "id": "pres-sales.pre-ambule", "nom": "Le Pré-Ambule", "pos": [2, 1], "role": "sauvage", "traits": ["champs", "chemin-EO"],
+      "texte": "Le premier pré en venant de Grand-Étal : il annonce tout le reste, avec des phrases un peu longues et beaucoup de moutons entre les virgules." },
+    { "id": "pres-sales.sel-dorado", "nom": "Le Sel-Dorado", "pos": [0, 2], "role": "sauvage", "traits": ["rochers", "colline"],
+      "texte": "Des montagnes de sel qui flambent au couchant comme un trésor ; on y a cherché de l'or, et on en est revenu avec soif." },
+    { "id": "pres-sales.pre-historique", "nom": "Le Pré-Historique", "pos": [1, 2], "role": "remarquable", "traits": ["clairiere"],
+      "texte": "Au milieu de l'herbe rase, le Menhirsute dort debout depuis toujours ; on le peigne une fois par an, et il grogne." },
+    { "id": "pres-sales.pre-dateur", "nom": "Le Pré-Dateur", "pos": [2, 2], "role": "entree-donjon", "traits": ["champs", "mur"],
+      "texte": "Six moutons devant une vieille bergerie, toujours six ; pourtant, d'après le berger, il n'en a que cinq." }
+  ],
+
+  "pnj": [
+    { "id": "mouette-saunier", "nom": "La Mouette Sérieuse", "titre": "chef des paludiers, cousine de la Mouette-Frite", "carte": "pres-sales.bele-ile-en-pres", "role": "quete",
+      "visuel": "Stern seagull standing upright like a person, cream linen work smock, leather belt with small pouches, sturdy orange feet, crust of white salt on its shoulders, very long wooden salt rake resting on one wing, severe unimpressed eyes.",
+      "caractere": "Elle n'a ri qu'une fois, il y a neuf ans, et elle a présenté ses excuses." },
+    { "id": "panurge", "nom": "Panurge", "titre": "berger très suivi", "carte": "pres-sales.pre-ambule", "role": "quete", "classe": "fromagicien", "sexe": "h",
+      "caractere": "Quand il s'arrête, tout le monde s'arrête ; il n'a pas osé éternuer depuis des années." },
+    { "id": "gilles-edelaine", "nom": "Gilles Édelaine", "titre": "tricoteur de toits", "carte": "pres-sales.bele-ile-en-pres", "role": "quete", "classe": "traitreur", "sexe": "h",
+      "caractere": "Il tricote même en marchant, et retrouve toujours sa maison en remontant le fil." },
+    { "id": "flore-desel", "nom": "Flore Desel", "titre": "épicière à la pincée", "carte": "pres-sales.bele-ile-en-pres", "role": "marchand", "classe": "merlanceur", "sexe": "f",
+      "caractere": "Elle ne vend rien par paquets : une pincée, un sourire, et elle arrondit toujours au grain du dessus." },
+    { "id": "sam-endort", "nom": "Sam Endort", "titre": "compteur de moutons de nuit", "carte": "pres-sales.pre-dateur", "role": "donjon", "classe": "pateladin", "sexe": "h",
+      "caractere": "Il bâille si bien que la marée s'arrête pour le regarder, puis bâille à son tour." }
+  ],
+
+  "donjon": {
+    "id": "bergerie-superette", "nom": "La Bergerie-Supérette",
+    "salles": ["La File de Panurge", "Le Rayon Ovins", "La Tonte à Crédit"], "salleBoss": "Le Loup dans la Bergerie",
+    "cle": { "id": "cle-des-songes", "nom": "Clé des Songes" }, "carte": "pres-sales.pre-dateur",
+    "defis": [
+      "Il y a loup sous laine : démasquer le Vivaloup du premier coup, sans frapper un seul vrai mouton.",
+      "Vite tondu : vaincre le Vivaloup en sept manches au plus.",
+      "Sans prendre une seule corne : gagner en laissant debout les deux Sali-cornes qu'il appelle."
+    ]
+  },
+  "panoplie": { "id": "panoplie-du-pre-sale", "nom": "Panoplie du Pré-Salé", "couleurs": ["#8FAE8B", "#F4F1EA"],
+    "pieces": { "toque": "Suroît-Disant", "tablier": "Tablier Laine-de-Rien", "medaille": "Cloche du Mérite", "bague": "Agneau de Fiançailles", "ceinture": "Ceinture de Sel-curité", "sabots": "Bottes de Foin" } },
+  "panoplieBoss": { "id": "panoplie-a-pas-de-loup", "nom": "Panoplie à Pas de Loup", "couleurs": ["#7C818C", "#F1ECDF"],
+    "pieces": { "toque": "Toque Tête-de-Loup", "tablier": "Cape en Mouton Retourné", "medaille": "Médaille du Loup Blanc", "outil": "Couteau Faim-de-Loup" }, "outilFamille": "couteau" },
+
+  "quetes": {
+    "chapitre": { "titre": "Revenons à nos moutons", "donneur": "mouette-saunier",
+      "etapes": [
+        "À Bêle-Île-en-Prés, recompter le troupeau avec la Mouette Sérieuse : il y a un mouton de trop, et c'est bien la première fois que quelqu'un s'en plaint.",
+        "Suivre, de la Laisse de Mer jusqu'au Pré-Ambule, une piste de touffes de laine qui sentent le chien mouillé ; le Compagnon du Tour la suit aussi, mais dans l'autre sens.",
+        "Rapporter à Panurge les clochettes perdues : quand tout le troupeau sonne ensemble, l'une d'elles sonne comme une porte de boutique.",
+        "Veiller une nuit au Pré-Dateur avec Sam Endort, compter jusqu'au bout sans s'endormir, et gagner la Clé des Songes.",
+        "Entrer dans la Bergerie-Supérette, regarder six moutons bien en face, et trouver celui qui a de si grandes dents."
+      ] },
+    "secondaires": [
+      { "titre": "Le compte est mouton", "donneur": "sam-endort",
+        "resume": "Sam Endort s'endort toujours au même mouton, le quarante-deuxième. Compte la suite à sa place, apprends leurs noms, et découvre ce que celui-là murmure aux gens fatigués." },
+      { "titre": "Laine perdue, dix de retrouvées", "donneur": "gilles-edelaine",
+        "resume": "Dans la nuit, le toit de Gilles Édelaine s'est détricoté, et le fil traverse trois prés. Suis-le en faisant la pelote : au bout, quelqu'un s'est fait une écharpe, et elle lui va très bien." },
+      { "titre": "Un mouton peut en cacher un autre", "donneur": "panurge",
+        "resume": "Derrière chaque mouton de Panurge, il y en a un autre, et derrière l'autre, des traces de pattes bien trop pointues. Passe le troupeau en revue, et méfie-toi de celui qui bêle avec un accent." }
+    ]
+  },
+  "liberee": "La clochette du Vivaloup pend au-dessus de l'épicerie de Flore Desel, et elle ne sonne plus que pour les vrais clients. Les moutons dorment de nouveau sur leurs deux oreilles, et quelquefois sur celles du voisin.",
+  "secrets": [
+    "Au Pré-Historique, faire trois fois le tour du Menhirsute dans le sens du poil : il éternue, et tout ce que les bergers ont perdu dans sa laine retombe d'un coup.",
+    "À la Saline d'Attente, prendre un numéro et attendre pour de bon, sans bouger, une minute entière : un petit guichet s'ouvre dans la plus grosse montagne de sel."
+  ]
+}

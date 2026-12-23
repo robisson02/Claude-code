@@ -1,0 +1,199 @@
+{
+  "zone": "astrelier", "nom": "L'Astrelier", "niveaux": [1, 12],
+  "ambiance": "Un plafond de nuit où brillent des étoiles en sucre, un voile de sucre glace qui descend sans se presser, une odeur de pain chaud, et le ronron des fours qui ne dorment jamais.",
+  "palette": { "dominante": "#2B3A67", "appui": "#F3E6CC", "accent": "#F5C453", "ciel": ["#141B3C", "#4F5596"], "ombre": "#1A1730" },
+  "lumiere": { "jour": "#FFF1DA", "soir": "#FFDDB4", "nuit": "#A3ABDC" },
+  "meteo": "neige",
+  "panorama": "Wide painted indoor night landscape: in the foreground a floating island of pale floured maple worktop with a rolling pin as long as a bridge, in the middle giant copper bowls, kneading troughs and a glowing brick oven on drifting islands joined by a ribbon of luminous starry milk, far away tall rails of hanging aprons, overhead an indigo ceiling studded with amber sugar stars, soft golden lamplight.",
+
+  "sols": [
+    { "id": "astrelier-plan-de-travail", "nom": "plan de travail fariné", "usage": "base",
+      "visuel": "Seamless top-down surface of pale maple worktop, fine honey-coloured wood grain with faint criss-crossed knife marks, thin veil of white flour caught in the grooves, silky matte texture, evenly spread, warm flat light." },
+    { "id": "astrelier-tomettes", "nom": "tomettes de cuisine", "usage": "secondaire",
+      "visuel": "Seamless top-down hexagonal terracotta tiles, warm brick red and apricot tones, softly worn glaze, cream mortar joints filled with flour, tiny baked speckles, tight regular pattern, flat even light." },
+    { "id": "astrelier-torchons", "nom": "chemin de torchons", "usage": "chemin",
+      "visuel": "Seamless top-down thick woven linen kitchen towel, cream threads crossed by slim midnight-blue stripes, visible coarse weave, soft pressed folds, light dusting of flour, dense regular pattern, flat even light." },
+    { "id": "astrelier-lait-d-etoiles", "nom": "lait d'étoiles", "usage": "eau",
+      "visuel": "Seamless top-down surface of luminous whole milk swirled with deep indigo, slow creamy ripples, countless tiny golden sugar sparkles evenly scattered, silky opaque sheen, soft inner glow, no edges." }
+  ],
+
+  "monstres": [
+    { "id": "croque-monsieur", "nom": "Croque-Monsieur", "jeu": "Le sandwich le plus poli du monde : il soulève son chapeau, puis il croque vraiment les passants.",
+      "nouveau": false, "rare": false, "role": "melee", "comportement": "colle", "famille": "pain", "taille": 1.1, "element": "F",
+      "visuel": "déjà peint",
+      "sorts": [
+        "« Après vous ! » : salue, laisse passer, puis croque dans le dos ; la politesse d'abord, les dents ensuite.",
+        "Fromage qui file : lance un long fil de fromage fondu à trois cases et ramène la cible tout contre lui.",
+        "Bien gratiné : sous la moitié de ses Victuailles, sa croûte durcit (bouclier) et il ne dit même plus bonjour."
+      ],
+      "ressource": { "id": "moustache-au-gruyere", "nom": "Moustache au gruyère", "icone": "fromage-part", "couleurs": ["#F2B83C", "#C97A2B"] } },
+    { "id": "pain-perdu", "nom": "Pain perdu", "jeu": "Une tranche qui s'est perdue dans l'atelier, et qui vous perd avec elle.",
+      "nouveau": false, "rare": false, "role": "controleur", "comportement": "tire", "famille": "pain", "taille": 1, "element": "E",
+      "visuel": "déjà peint",
+      "sorts": [
+        "« C'est par où ? » : tient son plan à l'envers et échange sa place avec un artisan ; plus personne ne sait où il est.",
+        "Trempé jusqu'à la mie : éclabousse de lait sucré une petite croix de cases ; les sabots collent (−1 Pas pendant deux tours).",
+        "Tourner en rond : la cible perd 2 de Rayon à son prochain tour, le temps de retrouver le nord."
+      ],
+      "ressource": { "id": "plan-a-l-envers", "nom": "Plan à l'envers", "icone": "plan", "couleurs": ["#E9D3A2", "#9A6B3B"] } },
+    { "id": "mie-graine", "nom": "Mie-graine", "jeu": "Mie + migraine : une boule de mie pleine de graines qui vous tape sur la tête.",
+      "nouveau": false, "rare": false, "role": "embusque", "comportement": "embusque", "famille": "pain", "taille": 0.8, "element": "S",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Tape-sur-la-tête : bondit, tambourine sur une toque et repart aussitôt ; la cible perd 1 CM à son prochain tour.",
+        "« Moins de bruit ! » : crie bien plus fort que tout le monde ; ceux qui la touchent reculent d'une case.",
+        "Aux quatre vents : sème trois graines autour d'elle ; marcher dessus pique un peu, et ça croque surtout très fort."
+      ],
+      "ressource": { "id": "graine-de-tournis", "nom": "Graine de tournis", "icone": "graines", "couleurs": ["#3E3A36", "#D8C7A0"] } },
+    { "id": "grumeau", "nom": "Grumeau", "jeu": "La petite boule de pâte que personne n'a réussi à écraser, et qui l'a très mal pris.",
+      "nouveau": true, "rare": false, "role": "melee", "comportement": "colle", "famille": "pate", "taille": 0.8, "element": "T",
+      "visuel": "Small lump of wet pancake batter, glossy cream-coloured and gooey, bumpy skin with pockets of raw white flour, two mismatched round eyes under floury frowning brows, stubby dripping arms, thick wobbling rounded base, naughty grin.",
+      "sorts": [
+        "Coup de pâte : claque au contact, mollement, mais de bon cœur.",
+        "Pâte collante : laisse derrière lui une petite tache qui retient les sabots (−1 Pas).",
+        "Faire bloc : deux Grumeaux côte à côte s'agglutinent et gagnent chacun un petit bouclier."
+      ],
+      "ressource": { "id": "pate-de-velours", "nom": "Pâte de velours", "icone": "pate-crue", "couleurs": ["#E9DCC0", "#C9B48A"] } },
+    { "id": "mie-tron", "nom": "Mie-tron", "jeu": "Mie + mitron : un apprenti boulanger tout en mie, qui lance des miettes plus vite qu'il ne pétrit.",
+      "nouveau": true, "rare": false, "role": "tireur", "comportement": "tire", "famille": "pain", "taille": 0.9, "element": "F",
+      "visuel": "Little baker's apprentice made entirely of airy white bread crumb, pear-shaped body full of tiny holes, crusty golden elbows and knees, crooked paper hat, miniature floury apron, one arm raised with a pinch of crumbs, cheeky gap-toothed smile.",
+      "sorts": [
+        "Poignée de miettes : lance à quatre cases ; ça gratte, et ça rentre partout.",
+        "Pincée de farine : souffle un nuage blanc sur la cible, aveuglée jusqu'à la fin de son tour.",
+        "Première fournée : s'il n'a pas bougé depuis un tour, il tire trois boulettes d'un coup, toutes chaudes."
+      ],
+      "ressource": { "id": "farine-de-mie", "nom": "Farine de mie", "icone": "farine-tas", "couleurs": ["#F6EEDC", "#D9B67C"] } },
+    { "id": "grumeau-chef", "nom": "Grumeau chef", "jeu": "Le plus gros grumeau de l'atelier : à force de ne pas se laisser écraser, il a pris du galon, et de la croûte.",
+      "nouveau": true, "rare": true, "role": "tank", "comportement": "colle", "famille": "pate", "taille": 1.35, "element": "T",
+      "visuel": "Big proud lump of batter with patches of golden baked crust, thick drooping dough moustache, dented saucepan worn as a crown, wooden whisk held like a sceptre, floury drips running down like a royal cape, bossy raised eyebrows.",
+      "sorts": [
+        "Écrase-pâton : lève les deux bras, prévient très fort, puis s'aplatit au tour suivant sur une croix de cases.",
+        "Service, s'il vous pâte : appelle un Grumeau, qui arrive en traînant des pieds.",
+        "Grosse pâte : un coup lourd et mou qui repousse de deux cases."
+      ],
+      "ressource": { "id": "levain-du-chef", "nom": "Levain du chef", "icone": "levain-pot", "couleurs": ["#EBD9B0", "#A9743A"] } }
+  ],
+
+  "boss": { "id": "proxi-mite", "nom": "La Proxi-Mite", "titre": "Toujours collée à vos basques", "taille": 1.7, "visuel": "déjà peint",
+    "ressource": { "id": "tissu-de-mensonges", "nom": "Tissu de mensonges", "icone": "tissu", "couleurs": ["#8FA3B8", "#E9DFC8"] } },
+  "invites": [
+    { "id": "cocon-tinu", "nom": "Cocon-tinu", "taille": 0.8,
+      "visuel": "Fat oval cocoon spun from frayed grey and cream apron threads, buttoned down the front like a waistcoat, two sleepy glowing eyes peeking through a gap, warm amber light inside, one blank tag dangling on a string." },
+    { "id": "mite-a-jour", "nom": "Mite-à-jour", "taille": 0.6,
+      "visuel": "Tiny plump clothes moth with a cream powder-puff collar and dusty beige wings, each wing tip tied with a blank tag, huge shiny black eyes, feathery antennae, a nibbled scrap of blue apron cloth hanging from its mouth." }
+  ],
+  "compagnon": { "genre": "mascotte", "id": "poussin-d-etoile", "nom": "Poussin-d'Étoile",
+    "jeu": "Poussin + poussière d'étoile : un poussin sablé tombé du plafond, et qui brille encore un peu.",
+    "visuel": "Fluffy round chick made of crumbly golden shortbread, icing-sugar down, a glowing star-shaped sugar crystal on its forehead, tiny scalloped biscuit wings, little orange feet, trail of sparkling crumbs at its tail, big amazed black eyes.",
+    "obtention": "Il se décroche du plafond quand on a touché les sept étoiles filées cachées sur les îles, et il atterrit toujours dans la toque." },
+
+  "decors": [
+    { "id": "astrelier-fouet-pleureur", "nom": "Fouet pleureur", "usage": "obstacle", "bloquant": true, "hauteur": 2.1,
+      "visuel": "Giant wire whisk planted handle-down like a weeping tree, thin steel loops arching and drooping all around, dripping with strings of glossy white batter, gnarled wooden handle as the trunk, isometric three-quarter view, no ground." },
+    { "id": "astrelier-rouleau-compresseur", "nom": "Rouleau compresseur", "usage": "obstacle", "bloquant": true, "hauteur": 1.1,
+      "visuel": "Enormous old rolling pin lying on its side like a fallen log, honey-coloured beech worn smooth, cracked varnish, two fat turned handles, thick band of dried dough stuck around the middle, isometric three-quarter view, no ground." },
+    { "id": "astrelier-sac-ripant", "nom": "Sac-ripant", "usage": "obstacle", "bloquant": true, "hauteur": 1.4,
+      "visuel": "One huge fat burlap flour sack slouching sideways as if to trip someone, folds of coarse cloth forming a sly grin, tangled rope around its neck, white flour leaking from a seam, plain blank fabric, isometric three-quarter view, no ground." },
+    { "id": "astrelier-pinceaux-en-herbe", "nom": "Pinceaux en herbe", "usage": "ambiance", "bloquant": false, "hauteur": 0.5,
+      "visuel": "Small tuft of pastry brushes planted handle-down and fanned out like wild grass, pale boar bristles tipped with shiny golden egg wash, slim wooden stems of different heights, isometric three-quarter view, no ground." },
+    { "id": "astrelier-etoile-filee", "nom": "Étoile filée", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+      "visuel": "Small fallen star made of fine spun-sugar threads, amber and translucent like a glass bird nest, one cracked point, soft golden glow inside, crumbs of icing sugar stuck to it, isometric three-quarter view, no ground." },
+    { "id": "astrelier-observatourte", "nom": "L'Observatourte", "usage": "village", "bloquant": true, "hauteur": 2.6,
+      "visuel": "Round cottage shaped like a tall domed savoury pie, golden braided crust roof split open to let out a long brass telescope, pastry-leaf ornaments, small arched oven door, warm lamplit portholes, flaky egg-washed walls, isometric view, no ground." },
+    { "id": "astrelier-moulin-a-paroles", "nom": "Le Moulin à Paroles", "usage": "village", "bloquant": true, "hauteur": 1.6,
+      "visuel": "Giant old wooden coffee grinder on turned legs, brass gramophone horn sprouting from the top, cast-iron crank handle, little drawer hanging open like a chattering mouth full of beans, polished walnut and worn brass, isometric three-quarter view, no ground." },
+    { "id": "astrelier-armoire-a-glacage", "nom": "L'Armoire à Glaçage", "usage": "donjon", "bloquant": true, "hauteur": 2.9,
+      "visuel": "Colossal carved oak wardrobe with doors ajar, thick white royal icing dripping from its cornice like snow, aprons of every colour spilling out, moth-nibbled lace edges, round brass knobs, warm light leaking through tiny holes, isometric view, no ground." },
+    { "id": "astrelier-grand-moule", "nom": "Le Grand Moule", "usage": "remarquable", "bloquant": true, "hauteur": 3.6,
+      "visuel": "Colossal upturned fluted copper cake mould as big as a chapel, hammered reddish metal, green patina in the grooves, sugar crust around the rim, small arched door, sleepy dented face, steam rising from its chimney, isometric view, no ground." }
+  ],
+
+  "recoltes": [
+    { "id": "meteo-riz", "nom": "Météo-riz", "metier": "moissonneur", "niveau": 2,
+      "visuel": "Small tuft of silvery rice stalks bursting out of a cracked toasted meteorite, heavy ears of glowing pearly grains, puffed rice crumbs smoking gently around the crack, isometric three-quarter view, no ground.",
+      "objet": { "id": "riz-tombe-du-ciel", "nom": "Riz tombé du ciel", "icone": "graines", "couleurs": ["#F4EFE0", "#F2C45A"] } },
+    { "id": "carambolier-filant", "nom": "Carambolier filant", "metier": "cueilleur", "niveau": 5,
+      "visuel": "Slender climbing vine on a wooden spoon stake, loaded with glossy yellow star fruits trailing faint golden glitter, waxy ribbed skin, curly tendrils, small dark leaves, isometric three-quarter view, no ground.",
+      "objet": { "id": "carambole-filante", "nom": "Carambole filante", "icone": "agrume", "couleurs": ["#F3CE3E", "#8DA83A"] } },
+    { "id": "banc-de-constellottes", "nom": "Banc de constellottes", "metier": "pecheur", "niveau": 8,
+      "visuel": "Plump midnight-blue monkfish half leaping out of a small swirl of glowing milk, tiny star lantern dangling before its wide friendly mouth, silver speckles joined by fine lines across its back, isometric three-quarter view, no ground.",
+      "objet": { "id": "constellotte", "nom": "Constellotte", "icone": "nageoire", "couleurs": ["#3A4A8C", "#F5D77A"] } },
+    { "id": "cuillere-a-souche", "nom": "Cuillère à souche", "metier": "bucheron", "niveau": 10,
+      "visuel": "Old tree stump sprouting giant wooden spoons instead of branches, round smooth bowls turned upward, pale honey growth rings, rough bark below, one fresh green shoot, a small hatchet notch, isometric three-quarter view, no ground.",
+      "objet": { "id": "bois-de-cuillere", "nom": "Bois de cuillère", "icone": "buche", "couleurs": ["#C58F55", "#8A5B33"] } }
+  ],
+
+  "cartes": [
+    { "id": "astrelier.etabli", "nom": "L'Établi", "pos": null, "role": "sauvage", "traits": ["clairiere"],
+      "texte": "Là où tout commence : on touche la constellation de son métier, on monte sur la grande balance de la Pesée, et l'on rejoint la Halle par la planche à découper." },
+    { "id": "astrelier.halle-des-ebauches", "nom": "La Halle des Ébauches", "pos": null, "role": "village", "traits": ["place", "etals"],
+      "texte": "La place de tous les débutants, avec un four toujours allumé et mille questions ; la planche mène à l'Établi, la Voie lactée au Fourneau, et le passe-plat monte à la Penderie." },
+    { "id": "astrelier.voie-lactee", "nom": "La Voie lactée", "pos": null, "role": "sauvage", "traits": ["pont", "riviere-EO"],
+      "texte": "Un pont de lait d'étoiles entre la Halle et le Fourneau, avec un embranchement vers la Grande Casserole ; on y marche sans se mouiller, sauf si l'on s'arrête pour boire." },
+    { "id": "astrelier.fourneau", "nom": "Le Fourneau", "pos": null, "role": "sauvage", "traits": ["cour", "chemin-EO"],
+      "texte": "L'île des premiers combats et de Mère Fournil : la Voie lactée ramène à la Halle, le monte-plats grimpe à la Penderie, et l'odeur de pâte tiède conduit à la Chambre à Lever." },
+    { "id": "astrelier.chambre-a-lever", "nom": "La Chambre à Lever", "pos": null, "role": "sauvage", "traits": ["clairiere", "colline"],
+      "texte": "On y borde la pâte sous des torchons tièdes et l'on parle tout bas ; elle touche le Fourneau d'un côté, le Grand Chariot de l'autre, et l'on en ressort toujours un peu plus gros." },
+    { "id": "astrelier.grande-casserole", "nom": "La Grande Casserole", "pos": null, "role": "sauvage", "traits": ["lac", "chemin-NS"],
+      "texte": "La seule constellation où l'on puisse faire cuire des pâtes : son manche sert de pont depuis la Voie lactée, et son bec verseur donne tout droit sur le Grand Chariot." },
+    { "id": "astrelier.grand-chariot", "nom": "Le Grand Chariot à Desserts", "pos": null, "role": "sauvage", "traits": ["colline", "chemin-NS"],
+      "texte": "Une constellation à roulettes, chargée de trois étages de gâteaux : on y monte de la Chambre à Lever ou de la Grande Casserole, et elle descend toute seule jusqu'au Moule." },
+    { "id": "astrelier.penderie", "nom": "La Penderie des Tabliers", "pos": null, "role": "entree-donjon", "traits": ["sommet", "mur"],
+      "texte": "L'île la plus haute, où sèchent les tabliers de tous les métiers : passe-plat vers la Halle, monte-plats vers le Fourneau, et un toboggan-crêpe vers le Moule qui ne se remonte pas." },
+    { "id": "astrelier.moule", "nom": "Le Moule", "pos": null, "role": "remarquable", "traits": ["place", "gouffre"],
+      "texte": "Tout en bas, une forêt de moules à gâteaux autour du Grand Moule qui ronfle ; on y arrive par le Grand Chariot ou par le toboggan, et la Grande Pelle y enfourne les artisans prêts pour Grand-Étal." }
+  ],
+
+  "pnj": [
+    { "id": "ebauche-bee", "nom": "Ébauche-Bée", "titre": "la première Ébauche, jamais finie", "carte": "astrelier.halle-des-ebauches", "role": "quete",
+      "visuel": "Small unfinished apprentice figure modelled in raw star dough, smooth cream skin with sparkling sugar specks and thumbprints still visible, round wide-open mouth, huge amazed eyes, one mitten hand still a rough ball, oversized paper hat, tiny blue apron.",
+      "caractere": "Tout l'émerveille depuis trois cents ans, un four, un bouton, un artisan qui passe ; elle n'a toujours pas refermé la bouche." },
+    { "id": "mere-fournil-du-fourneau", "nom": "Mère Fournil", "titre": "cheffe du Fourneau", "carte": "astrelier.fourneau", "role": "quete", "classe": "levainqueur", "sexe": "f", "dessin": "mere-fournil",
+      "caractere": "Elle a mis au four la moitié des artisans d'Orvane, se souvient de toutes les cuissons, et n'en a raté aucune ; enfin, presque." },
+    { "id": "anna-gramme", "nom": "Anna Gramme", "titre": "peseuse à la Pesée", "carte": "astrelier.etabli", "role": "quete", "classe": "patissorcier", "sexe": "f",
+      "caractere": "Elle pèse tout, même ses mots, puis elle les remet dans un meilleur ordre." },
+    { "id": "octave-bidon", "nom": "Octave Bidon", "titre": "laitier, dit la Voix lactée", "carte": "astrelier.halle-des-ebauches", "role": "marchand", "classe": "fromagicien", "sexe": "h",
+      "caractere": "Il chante le prix de chaque chose ; quand il rate une note, le lait tourne et il fait une remise." },
+    { "id": "nath-phtaline", "nom": "Nath Phtaline", "titre": "gardienne du vestiaire", "carte": "astrelier.penderie", "role": "donjon", "classe": "traitreur", "sexe": "f",
+      "caractere": "Elle sent un peu fort, parle un peu fort, et aucune mite n'a jamais osé la regarder dans les yeux." }
+  ],
+
+  "donjon": {
+    "id": "penderie-des-tabliers", "nom": "La Penderie des Tabliers",
+    "salles": ["Le Veste-ibule", "Le Cintre Commercial", "Le Rayon Prêt-à-Dévorer"], "salleBoss": "Le Fond du Placard",
+    "cle": { "id": "cle-antimite", "nom": "Clé antimite" }, "carte": "astrelier.penderie",
+    "defis": [
+      "Manches courtes : vaincre la Proxi-Mite en huit manches au plus.",
+      "Nettoyage à sec : vaincre sans lancer un seul sort d'Eaudace.",
+      "Fermé pour inventaire : écraser tous les Cocon-tinus avant qu'un seul n'éclose."
+    ]
+  },
+  "panoplie": { "id": "panoplie-du-grumeau", "nom": "Panoplie du Grumeau", "couleurs": ["#E9DCC0", "#B98A55"],
+    "pieces": { "toque": "Toque farineuse", "tablier": "Tablier taché", "medaille": "Médaille en Pâte à Sel", "bague": "Bague qui Colle aux Doigts", "ceinture": "Cordon Presque Bleu", "sabots": "Sabots collants" } },
+  "panoplieBoss": { "id": "panoplie-pret-a-grignoter", "nom": "Panoplie Prêt-à-Grignoter", "couleurs": ["#8FA3B8", "#C9A46A"],
+    "pieces": { "toque": "Toque du Mar-Miton", "tablier": "Tablier en Dentelle de Mite", "medaille": "Médaille de Proximité", "outil": "Rouleau Dyna-Mite" }, "outilFamille": "rouleau" },
+
+  "quetes": {
+    "chapitre": { "titre": "Rendre son tablier", "donneur": "mere-fournil-du-fourneau",
+      "etapes": [
+        "Au Fourneau, faire son « Premier service » avec Mère Fournil : trois Grumeaux à aplatir, et une toque à remettre droite.",
+        "À la Halle des Ébauches, compter les tabliers troués avec un apprenti pressé de partir, qui noue le sien à l'envers : on l'appelle le Compagnon du Tour, et ce n'est qu'un début.",
+        "Suivre la poudre d'aile jusqu'à la Chambre à Lever, où quelque chose grignote les torchons pendant que la pâte dort.",
+        "Rapporter à Nath Phtaline trois Graines de tournis et une Moustache au gruyère : elle en fait une Clé antimite, et il ne faut pas demander comment.",
+        "Entrer dans la Penderie des Tabliers, ouvrir toutes les portes en grand et décoller la Proxi-Mite."
+      ] },
+    "secondaires": [
+      { "titre": "Le tour de l'Astrelier", "donneur": "ebauche-bee",
+        "resume": "Ébauche-Bée voudrait tout voir sans quitter la Halle. Fais le tour des îles à sa place, un pont, un passe-plat, un monte-plats, un toboggan et deux fours à allumer, puis reviens tout lui raconter." },
+      { "titre": "Décliner sa première recette", "donneur": "anna-gramme",
+        "resume": "Un même sort, deux façons de le servir : Anna Gramme montre comment une pincée en plus ou en moins change tout. Essaie ta première déclinaison sur un Grumeau, puis dis laquelle avait le plus de goût." },
+      { "titre": "Le Moule et la Manière", "donneur": "mere-fournil-du-fourneau",
+        "resume": "Avant de partir pour le grand monde, chaque artisan doit passer au Grand Moule sans s'y laisser enfermer. Réveille-le poliment, tiens le temps de la cuisson, et ressors du bon côté." }
+    ]
+  },
+  "liberee": "Les tabliers neufs claquent de nouveau sur les fils de la Halle, et chaque Ébauche porte le sien, sans un seul trou. Nath Phtaline a enfin rangé ses boules antimites ; elle en garde une dans sa poche, au cas où.",
+  "secrets": [
+    "Sur le Grand Chariot à Desserts, un doigt a tracé une flèche dans le sucre glace : elle montre un Sac-ripant qui n'a pas la conscience tranquille, car il est assis sur un coffre.",
+    "Sur la Grande Casserole, s'asseoir une minute entière sans rien faire fait tomber du plafond la septième étoile filée, celle qui manque toujours au compte."
+  ]
+}

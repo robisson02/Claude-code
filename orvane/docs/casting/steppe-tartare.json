@@ -1,0 +1,193 @@
+{
+  "zone": "steppe-tartare", "nom": "La Steppe-Tartare", "niveaux": [137, 144],
+  "ambiance": "Un ciel immense où le jaune d'œuf met deux heures à se coucher, une odeur d'herbe sèche et de poivre, et un vent qui éternue.",
+  "palette": { "dominante": "#A89C4A", "appui": "#8E2A2E", "accent": "#FFB400", "ciel": ["#7E8CB9", "#FFC765"], "ombre": "#3C2F3A" },
+  "lumiere": { "jour": "#FFF5DC", "soir": "#FFB878", "nuit": "#909ACB" },
+  "meteo": "sable",
+  "panorama": "Wide painted steppe under an enormous sky: in the foreground tall blond grasses and wild caper bushes bent by dry wind, in the middle rolling hills of coarse dark-red minced beef tufted with chives, a circle of toasted bread fingers standing like ancient stones, small round cream-coloured tents, far away a giant egg yolk sinking on the horizon like a sun, golden and lilac evening light.",
+
+  "sols": [
+    { "id": "steppe-tartare-herbe-blonde", "nom": "herbe blonde", "usage": "base",
+      "visuel": "Seamless top-down dry steppe grass, dense short blond and olive blades all combed by the wind in one direction, fine straw texture with soft darker waves, evenly spread, flat light." },
+    { "id": "steppe-tartare-terre-hachee", "nom": "terre hachée", "usage": "secondaire",
+      "visuel": "Seamless top-down ground of coarsely minced beef, dense short strands in deep ruby and burgundy with fine creamy flecks of fat, gentle regular furrows left by a fork, fresh matte texture, evenly spread, flat light." },
+    { "id": "steppe-tartare-poivre-concasse", "nom": "piste de poivre", "usage": "chemin",
+      "visuel": "Seamless top-down track of cracked black pepper, charcoal and grey-beige crushed grains packed tight, tiny sparkles of coarse salt, dry gravelly texture, evenly spread, flat light." }
+  ],
+
+  "monstres": [
+    { "id": "capricorne", "nom": "Câpricorne", "jeu": "Câpre + capricorne : un bouquetin aux cornes de câpres.",
+      "nouveau": false, "rare": false, "role": "melee", "comportement": "colle", "famille": "chevre", "taille": 1.2, "element": "T",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Tête de bois et cornes de câpres : charge en ligne et pousse sa cible de trois cases ; contre un obstacle, elle est étourdie.",
+        "Câprice : change d'avis en plein combat ; il se débarrasse de tout ce qui le gêne et choisit une nouvelle proie.",
+        "Saute-artisan : passe par-dessus quelqu'un et retombe juste derrière lui."
+      ],
+      "ressource": { "id": "corne-de-capre", "nom": "Corne de câpre", "icone": "corne", "couleurs": ["#6E7F3A", "#C9C08A"] } },
+    { "id": "cheval-de-frisee", "nom": "Cheval-de-frisée", "jeu": "Cheval de frise (l'obstacle hérissé) + salade frisée.",
+      "nouveau": false, "rare": false, "role": "tank", "comportement": "immobile", "famille": "legume", "taille": 1.2, "element": "S",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Barrage frisé : hérisse tout autour de lui un anneau de feuilles ; y entrer pique et coupe la course.",
+        "Au galop, sur place : rue dans tous les sens ; ses voisins reculent de deux cases, lui d'aucune.",
+        "Coup de vinaigrette : arrose un cône ; les cibles deviennent glissantes pendant un tour."
+      ],
+      "ressource": { "id": "feuille-de-frise", "nom": "Feuille de frise", "icone": "chou", "couleurs": ["#B9C85A", "#F1F0C4"] } },
+    { "id": "tarte-arentule", "nom": "Tarte-arentule", "jeu": "Tarte + tarentule.",
+      "nouveau": false, "rare": false, "role": "controleur", "comportement": "tire", "famille": "tarte", "taille": 1.1, "element": "F",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Croisillons : tisse une grille de pâte sur un carré de neuf cases ; qui la traverse perd 2 Pas.",
+        "Fil de confiture : attrape une cible à quatre cases et la tire de trois cases vers elle.",
+        "Tarte en pleine figure : aveugle un tour ; la cible peut se lécher, mais ça ne va pas plus vite."
+      ],
+      "ressource": { "id": "toile-a-croisillons", "nom": "Toile à croisillons", "icone": "toile", "couleurs": ["#D9A05B", "#A8322B"] } },
+    { "id": "loup-des-steaks", "nom": "Loup-des-Steaks", "jeu": "Loup des steppes + steak : il chasse en bande, toujours entre l'entrée et le dessert.",
+      "nouveau": true, "rare": false, "role": "embusque", "comportement": "embusque", "famille": "viande", "taille": 1.2, "element": "C",
+      "visuel": "Lean steppe wolf whose shaggy coat is made of thin overlapping slices of marbled beef, deep burgundy with creamy fat lines, dark grill stripes across its back, parsley-sprig tail tip, narrow amber eyes, hungry smile.",
+      "sorts": [
+        "À point nommé : attend son heure, puis frappe bien plus fort l'artisan qui s'est éloigné de la brigade.",
+        "Loupé ! : laisse sur place une fausse silhouette et se décale de deux cases ; le prochain coup tombe dans le vide.",
+        "Meute saisie : chaque loup voisin de la même cible ajoute sa part au coup."
+      ],
+      "ressource": { "id": "fourrure-persillee", "nom": "Fourrure persillée", "icone": "fourrure", "couleurs": ["#8E2A2E", "#F0D9C4"] } },
+    { "id": "corni-chien", "nom": "Corni-chien", "jeu": "Cornichon + chien de prairie : il monte la garde tout droit au bord de son trou et aboie d'une voix très aigre.",
+      "nouveau": true, "rare": false, "role": "soutien", "comportement": "soutien", "famille": "legume", "taille": 0.7, "element": "E",
+      "visuel": "Small prairie dog shaped from a bumpy green gherkin, standing bolt upright on short hind legs, tiny paws folded on its belly, glossy vinegar shine, pearl-onion nose, stubby stem tail, mouth open in a sharp bark.",
+      "sorts": [
+        "Sentinelle : montre de la patte l'artisan le mieux caché ; il est Marqué, et toute la bande le vise.",
+        "Aboiement aigre : un jet de vinaigre à trois cases, qui laisse la cible Attendrie un tour.",
+        "Tous au terrier ! : plonge dans son trou et ressort à côté d'un allié, qu'il couvre d'un petit bouclier."
+      ],
+      "ressource": { "id": "queue-de-cornichon", "nom": "Queue de cornichon", "icone": "queue", "couleurs": ["#5E8C3A", "#C8D67A"] } },
+    { "id": "oeuf-a-cheval", "nom": "Œuf-à-Cheval", "jeu": "Un œuf à cheval, c'est un œuf posé sur un steak ; celui-ci tient aussi les rênes.",
+      "nouveau": true, "rare": true, "role": "melee", "comportement": "colle", "famille": "oeuf", "taille": 1.4, "element": "F",
+      "visuel": "Proud fried-egg rider with crispy frilled white flowing behind like a cape, shiny golden yolk for a head, determined eyebrows, thin leather reins, sitting on a stocky little horse shaped from grilled minced beef.",
+      "sorts": [
+        "Au grand galop : charge en ligne droite sur cinq cases et bouscule tout ce qui dépasse.",
+        "L'œuf du maître : désigne une cible ; le premier coup qu'elle reçoit ensuite est un Coup de Maître.",
+        "Mettre pied à terre : à la moitié de ses Victuailles, il descend de selle, et il faut battre l'œuf et le cheval."
+      ],
+      "ressource": { "id": "jaune-au-galop", "nom": "Jaune au galop", "icone": "oeuf", "couleurs": ["#FFB400", "#FFFDF4"] } }
+  ],
+
+  "boss": { "id": "casse-rhino", "nom": "Le Géant Casse-Rhino", "titre": "Il casse les prix, les murs et les pieds", "taille": 2.6, "visuel": "déjà peint",
+    "ressource": { "id": "corne-en-tole-ondulee", "nom": "Corne en tôle ondulée", "icone": "corne", "couleurs": ["#9AA3A8", "#E0A02E"] } },
+  "invites": [
+    { "id": "pochette-surprise", "nom": "Pochette-surprise", "taille": 0.9,
+      "visuel": "Cone-shaped paper goodie bag hopping on two springy legs, faded yellow and red stripes, twisted top bursting with paper streamers and tiny wrapped sweets, wide mischievous grin cut into the paper, completely blank surface." }
+  ],
+  "compagnon": { "genre": "monture", "id": "yackourt", "nom": "Yackourt",
+    "jeu": "Yack + yaourt : il fait son yaourt tout seul en marchant, il suffit d'ajouter la confiture.",
+    "visuel": "Shaggy yak whose long flowing coat is thick creamy white yogurt falling in heavy glossy folds, short curved horns like wooden spoons, blueberry stains on its fringe, padded red felt saddle, placid half-asleep gaze.",
+    "obtention": "Suivre un Yackourt sauvage du Câpre-Horn jusqu'à Oulan-Batavia sans jamais le dépasser : il se retourne, il réfléchit, et il t'adopte." },
+
+  "decors": [
+    { "id": "steppe-tartare-mouillette-levee", "nom": "Mouillette levée", "usage": "obstacle", "bloquant": true, "hauteur": 2,
+      "visuel": "Tall standing stone shaped like a toasted bread finger planted upright, golden crisp crust with open crumb, tip dipped in glossy egg yolk dripping down, chive tufts at the foot, isometric three-quarter view, no ground." },
+    { "id": "steppe-tartare-butte-teck", "nom": "Butte-teck", "usage": "obstacle", "bloquant": true, "hauteur": 1.2,
+      "visuel": "Steep little hillock of coarse dark-red minced beef shaped with a fork, regular furrows on its sides, hollow top holding diced shallots and capers, one crooked grass tuft, isometric three-quarter view, no ground." },
+    { "id": "steppe-tartare-arbre-a-caprices", "nom": "Arbre à câprices", "usage": "obstacle", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Lone wind-bent tree leaning hard to one side, twisted grey trunk, round silvery-green leaves, branches heavy with plump olive-green caper buds, a few white blossoms with long violet stamens, isometric three-quarter view, no ground." },
+    { "id": "steppe-tartare-persil-fleur", "nom": "Persil-fleur", "usage": "ambiance", "bloquant": false, "hauteur": 0.5,
+      "visuel": "Small tuft of curly bright-green parsley, two tiny white flower heads leaning together as if whispering about someone, crisp ruffled leaves, slender stems, isometric three-quarter view, no ground." },
+    { "id": "steppe-tartare-roule-ma-frisee", "nom": "Roule-ma-frisée", "usage": "ambiance", "bloquant": false, "hauteur": 0.5,
+      "visuel": "Round tumbleweed made of dry curly endive leaves, pale yellow heart, frizzy green-brown tips, light tangled ball tilted as if rolling in the wind, a few loose strands, isometric three-quarter view, no ground." },
+    { "id": "steppe-tartare-yaourte", "nom": "Yaourte", "usage": "village", "bloquant": true, "hauteur": 2,
+      "visuel": "Round felt tent shaped like an upside-down earthenware yogurt pot, creamy glazed bands and braided wool ropes, small carved wooden door, curled foil lid as a chimney cap, wisp of steam, isometric view, no ground." },
+    { "id": "steppe-tartare-braseroti", "nom": "Braserôti", "usage": "village", "bloquant": true, "hauteur": 1.4,
+      "visuel": "Big hammered-iron fire bowl on three legs filled with glowing embers, golden string-tied roast turning on a spit above it, glossy crackling skin, copper ladles hanging from hooks, warm light, isometric view, no ground." },
+    { "id": "steppe-tartare-porte-jeux-concours", "nom": "La Porte des Jeux-Concours", "usage": "donjon", "bloquant": true, "hauteur": 3,
+      "visuel": "Garish sheet-metal hangar gate shaped like a rhino head, riveted grey horn above the dark doorway, two round drums for eyes, strings of mismatched coloured bulbs, faded bunting, drifts of confetti, plain blank panels, isometric view, no ground." },
+    { "id": "steppe-tartare-coquetier-du-couchant", "nom": "Le Coquetier du Couchant", "usage": "remarquable", "bloquant": true, "hauteur": 4,
+      "visuel": "Monumental carved stone egg cup as tall as a tower, worn steps winding around its foot, a huge glowing golden yolk resting inside like a setting sun, warm light spilling over the chipped rim, isometric view, no ground." }
+  ],
+
+  "recoltes": [
+    { "id": "capre-diem", "nom": "Câpre diem", "metier": "cueilleur", "niveau": 138,
+      "visuel": "Thorny low caper bush with arching stems, plump olive-green buds in tight clusters, round fleshy leaves, one white blossom wide open with long violet stamens facing the light, isometric three-quarter view, no ground.",
+      "objet": { "id": "capre-du-jour", "nom": "Câpre du jour", "icone": "baies", "couleurs": ["#6E7F3A"] } },
+    { "id": "orge-de-barbarie", "nom": "Orge de Barbarie", "metier": "moissonneur", "niveau": 140,
+      "visuel": "Clump of tall wild barley whose stems stand in rising order like organ pipes, golden bronze stalks, heavy whiskered ears, long beards bent by the wind, isometric three-quarter view, no ground.",
+      "objet": { "id": "grain-de-barbarie", "nom": "Grain de Barbarie", "icone": "epis", "couleurs": ["#D8B04A"] } },
+    { "id": "selle-de-sel", "nom": "Selle de sel", "metier": "saunier", "niveau": 142,
+      "visuel": "Block of rough grey-white rock salt worn into the shape of a riding saddle, smooth hollow in the middle, sparkling crystals along the edges, faint reddish mineral streaks, isometric three-quarter view, no ground.",
+      "objet": { "id": "sel-de-cheval", "nom": "Sel de cheval", "icone": "sel-cristal", "couleurs": ["#E9E4DC", "#B98A78"] } },
+    { "id": "buisson-a-allumettes", "nom": "Buisson à allumettes", "metier": "bucheron", "niveau": 144,
+      "visuel": "Dry low shrub with straight golden twigs like thin crispy french fries, each tip ending in a small round red bud like a match head, sprinkle of salt crystals, brittle texture, isometric three-quarter view, no ground.",
+      "objet": { "id": "bois-de-pomme-allumette", "nom": "Bois de pomme allumette", "icone": "branche", "couleurs": ["#E0B04C", "#B9371B"] } }
+  ],
+
+  "cartes": [
+    { "id": "steppe-tartare.collines-du-hache-menu", "nom": "Les Collines du Haché-Menu", "pos": [0, 0], "role": "sauvage", "traits": ["colline", "falaise-N"],
+      "texte": "Des buttes rouges hachées si fin que même l'écho y revient en petits morceaux." },
+    { "id": "steppe-tartare.concours-de-circonstances", "nom": "Le Concours-de-Circonstances", "pos": [1, 0], "role": "entree-donjon", "traits": ["place", "chemin-NS"],
+      "texte": "Personne n'y vient exprès : on y arrive par hasard, et l'on a déjà un bulletin à la main." },
+    { "id": "steppe-tartare.capre-horn", "nom": "Le Câpre-Horn", "pos": [2, 0], "role": "sauvage", "traits": ["falaise-N", "rochers"],
+      "texte": "Le dernier rocher avant le vide, où le vent retourne les parapluies, les chapeaux et les opinions." },
+    { "id": "steppe-tartare.samarviande", "nom": "Samarviande", "pos": [0, 1], "role": "sauvage", "traits": ["ruines", "etals", "chemin-NS"],
+      "texte": "La grande étape des caravanes d'autrefois : il en reste des arches, des crochets et une odeur de grillade." },
+    { "id": "steppe-tartare.oeuf-au-plat-pays", "nom": "L'Œuf-au-Plat-Pays", "pos": [1, 1], "role": "remarquable", "traits": ["place", "chemin-NS"],
+      "texte": "Le pays le plus plat du monde, avec un seul coquetier au milieu : c'est là que le soleil vient se coucher." },
+    { "id": "steppe-tartare.mouillettes-levees", "nom": "Les Mouillettes-Levées", "pos": [2, 1], "role": "sauvage", "traits": ["cimetiere", "clairiere"],
+      "texte": "Douze mouillettes dressées en rond par des géants, un matin où l'œuf était trop cuit." },
+    { "id": "steppe-tartare.route-de-la-sauce", "nom": "La Route de la Sauce", "pos": [0, 2], "role": "sauvage", "traits": ["chemin-EO", "champs"],
+      "texte": "Les caravanes y transportaient le poivre, l'échalote et la moutarde, et n'arrivaient jamais sans avoir goûté." },
+    { "id": "steppe-tartare.oulan-batavia", "nom": "Oulan-Batavia", "pos": [1, 2], "role": "village", "traits": ["place", "etals", "chemin-EO"],
+      "texte": "Un village de Yaourtes posé dans l'herbe, qu'on déplace de trois pas dès que la salade commence à flétrir." },
+    { "id": "steppe-tartare.hautes-herbes-de-provence", "nom": "Les Hautes-Herbes de Provence", "pos": [2, 2], "role": "sauvage", "traits": ["champs", "bosquet"],
+      "texte": "Du thym et du romarin hauts comme des maisons : on s'y perd en trois pas, et l'on en ressort parfumé." }
+  ],
+
+  "pnj": [
+    { "id": "grand-khanape", "nom": "Le Grand Khanapé", "titre": "seigneur de la steppe, assis depuis un an", "carte": "steppe-tartare.oulan-batavia", "role": "quete",
+      "visuel": "Plump toast-bread ruler spread with ruby beef tartare and topped with a tiny quail egg, tall felt hat trimmed with fur, embroidered wool robe, sprawled across a button-tufted velvet sofa, blissfully half-closed eyes.",
+      "caractere": "Il règne allongé depuis qu'il a gagné ce canapé au tirage, et il appelle ça prendre du recul." },
+    { "id": "taras-boulgour", "nom": "Taras Boulgour", "titre": "marchand au grain près", "carte": "steppe-tartare.oulan-batavia", "role": "marchand", "classe": "traitreur", "sexe": "h",
+      "caractere": "Il compte les grains un par un, à voix haute, et recommence du début si on lui dit bonjour." },
+    { "id": "natacha-lote", "nom": "Natacha Lote", "titre": "éleveuse de Yackourts", "carte": "steppe-tartare.route-de-la-sauce", "role": "quete", "classe": "legumancien", "sexe": "f",
+      "caractere": "Elle fait pleurer tout le monde, surtout quand elle raconte ses bons souvenirs." },
+    { "id": "michel-stroganoff", "nom": "Michel Stroganoff", "titre": "courrier de la steppe", "carte": "steppe-tartare.samarviande", "role": "quete", "classe": "bouchevalier", "sexe": "h",
+      "caractere": "Il a juré de porter son message jusqu'au bout du monde, mais il s'arrête dès que ça sent les oignons." },
+    { "id": "maitre-rumsteck", "nom": "Maître Rumsteck", "titre": "huissier des jeux-concours", "carte": "steppe-tartare.concours-de-circonstances", "role": "donjon", "classe": "fromagicien", "sexe": "h",
+      "caractere": "Il lit le règlement jusqu'à la dernière ligne et garde une clé pour ceux qui sont encore réveillés." }
+  ],
+
+  "donjon": { "id": "salle-des-jeux-concours", "nom": "La Salle des Jeux-Concours",
+    "salles": ["Le Règlement à Rallonge", "Le Bocal aux Haricots", "La Salle des Pas-Perdants"], "salleBoss": "Le Casse du Siècle",
+    "cle": { "id": "mot-cle", "nom": "Mot-clé" }, "carte": "steppe-tartare.concours-de-circonstances",
+    "defis": [
+      "Faire s'assommer le Casse-Rhino trois fois contre un rocher.",
+      "Vaincre sans qu'un seul artisan soit touché par une charge.",
+      "Vaincre alors qu'il reste encore au moins un rocher debout."
+    ] },
+  "panoplie": { "id": "panoplie-horde-d-oeuvre", "nom": "Panoplie de la Horde-d'Œuvre", "couleurs": ["#A89C4A", "#8E2A2E"],
+    "pieces": { "toque": "Chapkaviar", "tablier": "Le Tartan tartare", "medaille": "Collier de bœuf", "bague": "Bague aux petits oignons", "ceinture": "Ceinture à point", "sabots": "Bottes de persil" } },
+  "panoplieBoss": { "id": "panoplie-rhino-feroce", "nom": "Panoplie du Rhino-Féroce", "couleurs": ["#8C969C", "#E0A02E"],
+    "pieces": { "toque": "Le Casque-Rhino", "tablier": "La Tôle-érance zéro", "medaille": "La Corne d'abondance", "outil": "Le Hache-tag" }, "outilFamille": "hachoir" },
+
+  "quetes": {
+    "chapitre": { "titre": "Qui l'eût cru ?", "donneur": "grand-khanape",
+      "etapes": [
+        "À Oulan-Batavia, tirer le Grand Khanapé de sa sieste et lui demander pourquoi toute la steppe remplit des bulletins au lieu de garder les bêtes.",
+        "Ramener à Natacha Lote trois Yackourts égarés dans les Hautes-Herbes de Provence.",
+        "Rattraper Michel Stroganoff à Samarviande et lire enfin son message : le Compagnon du Tour y rappelle qu'on peut très bien dîner sans avoir gagné.",
+        "Attendre le coucher du jaune à l'Œuf-au-Plat-Pays : dans la lumière rasante, on voit où le Casse-Rhino entasse ses prix cassés.",
+        "Obtenir un Mot-clé de Maître Rumsteck, traverser la Salle des Jeux-Concours et laisser le Casse-Rhino se casser le nez tout seul."
+      ] },
+    "secondaires": [
+      { "titre": "Monter à cru", "donneur": "natacha-lote",
+        "resume": "Le dernier Yackourt de Natacha Lote n'a jamais été monté, et il fond de contrariété dès qu'on le brusque. Reste sur son dos jusqu'au soir, sans selle, sans cuillère et sans confiture." },
+      { "titre": "Regarde de tous tes œufs", "donneur": "michel-stroganoff",
+        "resume": "Chaque matin, un cavalier jaune et blanc double Michel Stroganoff sans même lui dire bonjour. Poste-toi à l'aube sur la Route de la Sauce, ouvre l'œil et coupe la route à l'Œuf-à-Cheval." },
+      { "titre": "Bande de cornichons !", "donneur": "taras-boulgour",
+        "resume": "Les Corni-chiens ont creusé leur terrier juste sous l'étal de Taras Boulgour, et ses bocaux se vident par le fond. Fais signer la paix aux deux camps, puis rends les couvercles : ils s'en servaient de tambours." }
+    ]
+  },
+  "liberee": "À Oulan-Batavia, le Grand Khanapé s'est levé : il a marché jusqu'aux troupeaux, il a trouvé cela très loin, et il y est retourné le lendemain. On ne tire plus rien au sort : quand il y a à manger, il y en a pour tout le monde.",
+  "secrets": [
+    "Aux Mouillettes-Levées, on en compte toujours douze, sauf au coucher du jaune, où les ombres en dessinent une treizième : creuser au bout.",
+    "Au milieu des Hautes-Herbes de Provence, un carré parfaitement tondu, une chaise et un livre : quelqu'un vient y lire, et il laisse chaque fois une part de gâteau."
+  ]
+}

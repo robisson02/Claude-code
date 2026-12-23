@@ -1,0 +1,197 @@
+{
+  "zone": "foret-noire", "nom": "La Forêt-Noire", "niveaux": [55, 61],
+  "ambiance": "Il fait sombre comme dans une boîte de chocolats fermée ; ça sent la cerise et le cacao, les copeaux craquent sous les pas, et quelque part un coucou se trompe d'heure.",
+  "palette": { "dominante": "#3A231B", "appui": "#F4EADF", "accent": "#A8152C", "ciel": ["#1E1A30", "#6C3450"], "ombre": "#140C13" },
+  "lumiere": { "jour": "#EFE2EA", "soir": "#E9B59C", "nuit": "#7F86CC" },
+  "meteo": "feuilles",
+  "panorama": "Wide painted dark forest of giant cherry trees with chocolate-bark trunks. In the foreground whipped-cream undergrowth, curled chocolate shavings and a ruby stream between cream banks, in the middle big glossy red cherries hanging like lanterns in the gloom and a gingerbread village with warm windows, far away a gaunt castle with closed shutters on the highest hill, huge pale moon, plum-coloured night sky.",
+
+  "sols": [
+    { "id": "foret-noire-copeaux", "nom": "copeaux de chocolat", "usage": "base",
+      "visuel": "Seamless top-down forest floor of curled dark and milk chocolate shavings, thin glossy ribbons and flakes densely layered like dead leaves, cocoa powder between them, rich brown tones, even regular pattern, flat light." },
+    { "id": "foret-noire-chantilly", "nom": "chantilly", "usage": "secondaire",
+      "visuel": "Seamless top-down whipped cream ground, soft ivory swirls and gentle low peaks repeating evenly, satin folds, fine even dusting of cocoa powder, thick airy texture, regular pattern, soft flat light." },
+    { "id": "foret-noire-genoise", "nom": "génoise au cacao", "usage": "chemin",
+      "visuel": "Seamless top-down path of moist cocoa sponge cake, even open crumb with tiny bubbles, deep warm brown evenly soaked with dark cherry syrup, springy porous texture slightly flattened by footsteps, regular pattern, flat light." },
+    { "id": "foret-noire-kirsch", "nom": "ruisseau de kirsch", "usage": "eau",
+      "visuel": "Seamless top-down surface of clear ruby cherry syrup, deep garnet depth, smooth regular ripples with bright crimson highlights, fine pale bubbles spread evenly, jewel-like glossy liquid, no objects." }
+  ],
+
+  "monstres": [
+    { "id": "kirschouette", "nom": "Kirschouette", "jeu": "Kirsch + chouette : ronde comme une cerise, et le noyau toujours prêt.",
+      "nouveau": false, "rare": false, "role": "tireur", "comportement": "tire", "famille": "oiseau", "taille": 1, "element": "F",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Coup de noyau : crache un noyau en ligne droite, jusqu'à six cases.",
+        "Cerise flambée : arrose une croix de cases et y met le feu ; ça brûle encore au tour suivant.",
+        "« C'est chouette ! » : hulule un compliment à un ami, dont la Levure monte pour deux tours."
+      ],
+      "ressource": { "id": "chouette-plume", "nom": "Chouette plume", "icone": "plume", "couleurs": ["#5A2A1C", "#C8324A"] } },
+    { "id": "sanglier-chantilly", "nom": "Sanglier-chantilly", "jeu": "Un sanglier tout en crème fouettée : énorme, furieux, et très léger.",
+      "nouveau": false, "rare": false, "role": "tank", "comportement": "colle", "famille": "gibier", "taille": 1.35, "element": "E",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Cerise sur le groin : charge en ligne droite et repousse de deux cases ce qu'il trouve au bout.",
+        "Monter en chantilly : se hérisse, double de volume et gagne un gros bouclier.",
+        "Traînée de crème : nappe les cases qu'il traverse ; un artisan qui y met le sabot perd 1 Pas."
+      ],
+      "ressource": { "id": "defense-de-fumer", "nom": "Défense de fumer", "icone": "corne", "couleurs": ["#F3E3C8", "#8A5A34"] } },
+    { "id": "citrouille-garou", "nom": "Citrouille-garou", "jeu": "Citrouille + loup-garou : elle se transforme les nuits de pleine lune, et elle a bien choisi sa forêt.",
+      "nouveau": false, "rare": false, "role": "melee", "comportement": "colle", "famille": "loup", "taille": 1.35, "element": "T",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Lune rousse : une manche sur trois, la pleine lune se lève ; ses coups montent et elle gagne 1 Pas.",
+        "Cri-trouille : hurle, et la trouille fait reculer d'une case tous les artisans voisins.",
+        "Coup de courge : griffe au contact ; la cible est attendrie deux tours."
+      ],
+      "ressource": { "id": "poil-de-citrouille", "nom": "Poil de citrouille", "icone": "fourrure", "couleurs": ["#7A4A2A", "#E0782A"] } },
+    { "id": "coucoulis", "nom": "Coucoulis", "jeu": "Coucou + coulis : il sort de sa pendule en chocolat sans prévenir, et ça éclabousse.",
+      "nouveau": true, "rare": false, "role": "embusque", "comportement": "embusque", "famille": "oiseau", "taille": 1, "element": "C",
+      "visuel": "Glossy chocolate cuckoo clock standing on two bird legs, peaked roof carved with cocoa leaves, plain blank biscuit dial, little doors flung open, cherry-red syrupy bird springing out on a coil, pine-cone weights swinging, startled eyes.",
+      "sorts": [
+        "« Coucou, c'est moi ! » : surgit dans le dos d'un artisan, jusqu'à cinq cases, et l'éclabousse.",
+        "Changement d'heure : prend 1 CM à sa cible et le garde pour lui ; on ne sait jamais si on le perd ou si on le gagne.",
+        "Remonté à bloc : s'il n'a pris aucun coup dans la manche, il tend ses ressorts et frappe deux fois."
+      ],
+      "ressource": { "id": "coulis-du-temps", "nom": "Coulis du temps", "icone": "confiture-pot", "couleurs": ["#A8152C", "#5B2E1C"] } },
+    { "id": "ecoeureuil", "nom": "Écœureuil", "jeu": "Écureuil + écœurer : il offre ses noisettes à la crème à tout le monde, et il insiste.",
+      "nouveau": true, "rare": false, "role": "controleur", "comportement": "tire", "famille": "gibier", "taille": 0.9, "element": "T",
+      "visuel": "Overstuffed squirrel with a huge tail piped from hazelnut praline cream, glossy chocolate-brown fur, round cheeks bulging with nuts, sticky caramel paws offering one more oversized cream-covered hazelnut, queasy greenish face, half-closed eyes.",
+      "sorts": [
+        "« C'est de bon cœur ! » : gave un artisan de crème ; les soins qu'il reçoit sont divisés par deux pendant deux tours.",
+        "Trop, c'est trop : la cible a le ventre si plein qu'elle devient pesante pendant deux tours et perd 1 Pas.",
+        "Réserve d'hiver : enterre une noisette sous une case ; elle éclate quand on marche dessus."
+      ],
+      "ressource": { "id": "noisette-de-trop", "nom": "Noisette de trop", "icone": "noix", "couleurs": ["#9A5E2E", "#F1E2C4"] } },
+    { "id": "fantome-de-l-opera", "nom": "Fantôme-de-l'Opéra", "jeu": "Le gâteau opéra et son fantôme : six couches de café et de chocolat qui chantent faux toute la nuit.",
+      "nouveau": true, "rare": true, "role": "invocateur", "comportement": "invoque", "famille": "fantome", "taille": 1.35, "element": "S",
+      "visuel": "Floating ghost shaped like a tall slice of layered opera cake, thin even stripes of coffee sponge, buttercream and dark chocolate, mirror-glossy glazed top with gold leaf flakes, translucent sugar veil worn as a cape, sorrowful hollow eyes.",
+      "sorts": [
+        "Fausse note : pousse un cri en cône ; les artisans touchés restent sans voix (silence un tour).",
+        "Petits choux de l'Opéra : appelle deux choux à la crème en tutu de papier, qui dansent dans les jambes des artisans (−1 Pas).",
+        "Baisser de rideau : s'enroule dans son voile, disparaît et traverse les murs jusqu'à son prochain tour."
+      ],
+      "ressource": { "id": "feuille-d-or-de-l-opera", "nom": "Feuille d'or de l'Opéra", "icone": "feuille", "couleurs": ["#E3B23C", "#3B2016"] } }
+  ],
+
+  "boss": { "id": "nozferatu", "nom": "Le Nozfératu", "titre": "Le Comte à Dormir Debout", "taille": 1.8, "visuel": "déjà peint",
+    "ressource": { "id": "carton-plein", "nom": "Carton plein", "icone": "carton", "couleurs": ["#B88A5A", "#6B4A30"] } },
+  "invites": [
+    { "id": "zombiscuit", "nom": "Zombiscuit", "taille": 0.9,
+      "visuel": "Shambling gingerbread biscuit man, stale cracked brown dough, one icing button missing, a big bite taken out of one shoulder, blank faded tag dangling from one side, arms stretched forward, droopy white icing eyes." },
+    { "id": "carton-surprise", "nom": "Carton-Surprise", "taille": 0.8,
+      "visuel": "Battered corrugated cardboard box standing on four stubby folded flaps, lid half open with two curious glowing eyes inside, torn packing tape, crushed corner, one striped ribbon poking out like a tongue, completely blank." }
+  ],
+  "compagnon": { "genre": "monture", "id": "cerf-ise", "nom": "Cerf-ise",
+    "jeu": "Cerf + cerise : ses bois fleurissent au printemps et donnent trois bons kilos en juin.",
+    "visuel": "Elegant stag mount with dark chocolate velvet coat, branching antlers like cherry twigs full of glossy red cherries and small green leaves, whipped-cream white chest ruff, cocoa hooves, quilted burgundy saddle, gentle noble gaze.",
+    "obtention": "L'apprivoiser à La Clairière-de-Lune, à partir du niveau 60, avec un panier de Guignes noires, sans bouger ni éternuer." },
+
+  "decors": [
+    { "id": "foret-noire-cerisier-noir", "nom": "Cerisier 70 % cacao", "usage": "obstacle", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Giant cherry tree with a thick trunk of dark chocolate bark snapped into glossy ridges, twisted branches, dense burgundy-black foliage, big shiny red cherries in pairs, whipped cream piled like snow in the forks, isometric three-quarter view, no ground." },
+    { "id": "foret-noire-tre-buche", "nom": "Tré-bûche", "usage": "obstacle", "bloquant": true, "hauteur": 0.9,
+      "visuel": "Fallen Yule-log cake trunk lying on its side, rolled sponge spiral visible at the cut end, fork-scraped chocolate buttercream bark, meringue mushrooms and sugar frost on top, isometric three-quarter view, no ground." },
+    { "id": "foret-noire-rocher-praline", "nom": "Rocher praliné", "usage": "obstacle", "bloquant": true, "hauteur": 1.1,
+      "visuel": "Round knobbly boulder of milk chocolate packed with crushed hazelnuts and crisp wafer bits, one side broken open showing creamy praline and a whole nut, light cocoa dust, isometric three-quarter view, no ground." },
+    { "id": "foret-noire-chantillerelles", "nom": "Chantillerelles", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+      "visuel": "Cluster of small trumpet-shaped golden mushrooms, each cup filled with a neat swirl of whipped cream and one chocolate speck, ribbed velvety undersides, slender pale stems, isometric three-quarter view, no ground." },
+    { "id": "foret-noire-copeaux-d-abord", "nom": "Copeaux-d'abord", "usage": "ambiance", "bloquant": false, "hauteur": 0.3,
+      "visuel": "Small drift of large curled chocolate shavings, dark, milk and white ribbons heaped like autumn leaves, one fallen cherry with its stem, light cocoa dusting, crisp thin edges, isometric three-quarter view, no ground." },
+    { "id": "foret-noire-hansel-et-bretzel", "nom": "Chez Hansel et Bretzel", "usage": "village", "bloquant": true, "hauteur": 2.8,
+      "visuel": "Gingerbread house with thick spiced-biscuit walls, steep roof of chocolate tiles edged in white icing, giant shiny pretzel hanging above the round door, candied fruit windows glowing warm, cinnamon-stick chimney, isometric view, no ground." },
+    { "id": "foret-noire-griotte-loupiote", "nom": "Griotte-Loupiote", "usage": "village", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Lamp post of dark wrought iron curving like a cherry stem, ending in two big glowing ruby-glass cherries, one green enamel leaf, a dollop of whipped cream around the foot, warm crimson light, isometric three-quarter view, no ground." },
+    { "id": "foret-noire-porte-chateau", "nom": "La Porte du Château des Fins de Série", "usage": "donjon", "bloquant": true, "hauteur": 3,
+      "visuel": "Gothic castle gate of dark chocolate stone, two narrow towers with tightly closed shutters, portcullis made of stacked wooden pallets, battered cardboard boxes and stretch film piled by the doors, crooked bat weathervane, isometric view, no ground." },
+    { "id": "foret-noire-cerise-sur-le-gateau", "nom": "La Cerise sur le Gâteau", "usage": "remarquable", "bloquant": true, "hauteur": 4,
+      "visuel": "Enormous layered black forest cake rising like a round hill, dark sponge strata, thick cream bands, chocolate shavings on the slopes, spiral steps cut into the side, one gigantic glossy cherry on top, isometric view, no ground." }
+  ],
+
+  "recoltes": [
+    { "id": "cerisier-porte-guigne", "nom": "Cerisier porte-guigne", "metier": "cueilleur", "niveau": 56,
+      "visuel": "Small crooked cherry tree where everything goes wrong, bent trunk, nearly black cherries hanging in unlucky clusters, one snapped branch, a ladder missing two rungs, dark green leaves, isometric three-quarter view, no ground.",
+      "objet": { "id": "guigne-noire", "nom": "Guigne noire", "icone": "baies", "couleurs": ["#4A0F1E", "#8C1B33"] } },
+    { "id": "truites-bien-cuites", "nom": "Truites bien cuites", "metier": "pecheur", "niveau": 57,
+      "visuel": "Small round pool of ruby cherry syrup ringed by cream banks and dark smooth stones, two tipsy speckled trout floating on their backs with rosy cheeks and dizzy smiles, hiccup bubbles, isometric three-quarter view, no ground.",
+      "objet": { "id": "truite-au-kirsch", "nom": "Truite au kirsch", "icone": "nageoire", "couleurs": ["#B5656A", "#C9B79C"] } },
+    { "id": "peut-hetre", "nom": "Peut-hêtre", "metier": "bucheron", "niveau": 58,
+      "visuel": "Hesitant young beech tree leaning both ways at once, smooth silver-grey bark, trunk split in two as if undecided, copper leaves, one branch scratching its own crown like a puzzled head, isometric three-quarter view, no ground.",
+      "objet": { "id": "buche-de-peut-hetre", "nom": "Bûche de peut-hêtre", "icone": "buche", "couleurs": ["#C9A27A", "#8B8F8C"] } },
+    { "id": "filon-de-pepites", "nom": "Filon de pépites", "metier": "saunier", "niveau": 60,
+      "visuel": "Rocky vein of dark chocolate chips shining like ore inside a broken block of pale cookie-dough stone, glossy drops and chunky facets, small golden sparkles, crumbly edges, isometric three-quarter view, no ground.",
+      "objet": { "id": "pepite-de-chocolat", "nom": "Pépite de chocolat", "icone": "chocolat", "couleurs": ["#3B2016", "#8A5A3A"] } }
+  ],
+
+  "cartes": [
+    { "id": "foret-noire.sous-bois-de-chantilly", "nom": "Le Sous-Bois de Chantilly", "pos": [0, 0], "role": "sauvage", "traits": ["bosquet", "clairiere"],
+      "texte": "On s'y enfonce jusqu'aux genoux, et personne ne se presse d'en sortir." },
+    { "id": "foret-noire.coulee-douce", "nom": "La Coulée Douce", "pos": [1, 0], "role": "sauvage", "traits": ["riviere-NS", "pont"],
+      "texte": "Un ruisseau de kirsch qui prend son temps ; après trois gorgées, les truites aussi." },
+    { "id": "foret-noire.ca-sent-le-sapin", "nom": "Ça-Sent-le-Sapin", "pos": [2, 0], "role": "entree-donjon", "traits": ["colline", "mur"],
+      "texte": "La plus haute colline de la forêt : un seul sapin, un château aux volets clos, et une drôle d'odeur de carton." },
+    { "id": "foret-noire.bedaine-bedaine", "nom": "Bedaine-Bedaine", "pos": [0, 1], "role": "village", "traits": ["place", "etals"],
+      "texte": "La ville de cure de la Forêt-Noire : trois semaines de repos, deux gâteaux par jour, et un cran de ceinture offert." },
+    { "id": "foret-noire.cerise-sur-le-gateau", "nom": "La Cerise sur le Gâteau", "pos": [1, 1], "role": "remarquable", "traits": ["colline", "sommet"],
+      "texte": "Une colline en forme de gâteau, ou l'inverse ; tout en haut, une cerise géante que personne n'a encore osé prendre." },
+    { "id": "foret-noire.clairiere-de-lune", "nom": "La Clairière-de-Lune", "pos": [2, 1], "role": "sauvage", "traits": ["clairiere", "lac"],
+      "texte": "La lune y descend chaque nuit se regarder dans un étang de kirsch, et repart un peu de travers." },
+    { "id": "foret-noire.mille-feuilles-mortes", "nom": "Les Mille-Feuilles Mortes", "pos": [0, 2], "role": "sauvage", "traits": ["bosquet", "chemin-NS"],
+      "texte": "Le garde forestier les compte une par une : il en est à neuf cent quatre-vingt-dix-neuf." },
+    { "id": "foret-noire.bois-gourmand", "nom": "Le Bois Gourmand", "pos": [1, 2], "role": "sauvage", "traits": ["bosquet", "chemin-EO"],
+      "texte": "Un bois qui grignote les sentiers : on y entre par un chemin, on en sort par une bouchée." },
+    { "id": "foret-noire.part-du-loup", "nom": "La Part du Loup", "pos": [2, 2], "role": "sauvage", "traits": ["falaise-N", "grotte"],
+      "texte": "Une part de gâteau taillée dans la falaise : le loup l'a marquée de ses dents, pour qu'il n'y ait pas de malentendu." }
+  ],
+
+  "pnj": [
+    { "id": "petit-chapon-rouge", "nom": "Le Petit Chapon Rouge", "titre": "porteur de galette et de petit pot de beurre", "carte": "foret-noire.bedaine-bedaine", "role": "quete",
+      "visuel": "Plump little rooster with creamy feathers wearing a hooded cherry-red velvet cape, his comb poking out of the hood, wicker basket holding a golden galette and a small butter pot, shiny boots, brave wary look.",
+      "caractere": "Il ne parle jamais aux inconnus ; il te l'explique d'ailleurs pendant dix minutes." },
+    { "id": "bretzel", "nom": "Bretzel", "titre": "boulangère aux bras croisés", "carte": "foret-noire.bedaine-bedaine", "role": "marchand", "classe": "levainqueur", "sexe": "f",
+      "caractere": "Toujours les bras croisés : ce n'est pas de la mauvaise humeur, elle est faite comme ça." },
+    { "id": "justin-copeau", "nom": "Justin Copeau", "titre": "horloger-chocolatier", "carte": "foret-noire.bedaine-bedaine", "role": "etabli", "classe": "patissorcier", "sexe": "h",
+      "caractere": "« Juste un copeau », dit-il en se resservant ; sa dernière pendule n'a déjà plus de toit." },
+    { "id": "marc-assin", "nom": "Marc Assin", "titre": "garde forestier", "carte": "foret-noire.mille-feuilles-mortes", "role": "quete", "classe": "bouchevalier", "sexe": "h",
+      "caractere": "En pull rayé été comme hiver, il fonce d'abord et demande les papiers ensuite." },
+    { "id": "igor-gonzola", "nom": "Igor Gonzola", "titre": "concierge du château", "carte": "foret-noire.ca-sent-le-sapin", "role": "donjon", "classe": "fromagicien", "sexe": "h",
+      "caractere": "Il ouvre les portes dans un grincement terrible ; les gonds sont très bien huilés, c'est lui qui grince." }
+  ],
+
+  "donjon": { "id": "chateau-des-fins-de-serie", "nom": "Le Château des Fins de Série",
+    "salles": ["L'Entrée Froide", "La Galerie des Glaces", "L'Escalier de Service-Après-Vente"], "salleBoss": "Le Caveau des Invendus",
+    "cle": { "id": "pied-de-biche", "nom": "Pied-de-biche en nougatine" }, "carte": "foret-noire.ca-sent-le-sapin",
+    "defis": [
+      "« Au grand jour » : ouvrir tous les volets du château avant la fin du combat.",
+      "« Pas un éclair de génie » : vaincre le Nozfératu sans lancer un seul sort Éclair.",
+      "« Liquidation totale » : porter le dernier coup quand plus aucun invendu ne tient debout."
+    ] },
+  "panoplie": { "id": "panoplie-gateau-forestier", "nom": "Panoplie du Gâteau Forestier", "couleurs": ["#A8152C", "#3A231B"],
+    "pieces": { "toque": "Bigarreau-de-Forme", "tablier": "Manteau de Mousse au Chocolat", "medaille": "Médaille en Chocolat", "bague": "Noyau Dur", "ceinture": "Ceinture de Bûche-Rond", "sabots": "Chaussons aux Cerises" } },
+  "panoplieBoss": { "id": "panoplie-comte-a-bon-compte", "nom": "Panoplie du Comte à Bon Compte", "couleurs": ["#2A2230", "#B88A5A"],
+    "pieces": { "toque": "Couvre-Feu", "tablier": "Cape ou Pas Cape", "medaille": "Méd-Ail", "outil": "Couteau aux Dents Longues" }, "outilFamille": "couteau" },
+
+  "quetes": {
+    "chapitre": { "titre": "Pour des queues de cerises", "donneur": "petit-chapon-rouge",
+      "etapes": [
+        "À Bedaine-Bedaine, faire le tour des cueilleurs avec le Petit Chapon Rouge : tous leurs paniers ont été payés en queues de cerises, livrées la nuit, dans des cartons.",
+        "Porter la galette chez la Mère-Grand à travers Les Mille-Feuilles Mortes et Le Bois Gourmand, sans parler aux inconnus et sans entamer le petit pot de beurre.",
+        "Trouver une Tête-de-Gondole en bonnet de nuit dans le lit de la Mère-Grand : « Comme vous avez de grands rayons ! — C'est pour mieux te vendre, mon enfant ! »",
+        "Sortir la vraie Mère-Grand du carton où elle était rangée avec le Compagnon du Tour, puis monter tous ensemble sur La Cerise sur le Gâteau pour repérer le château.",
+        "Emprunter un Pied-de-biche à Igor Gonzola, entrer dans le Château des Fins de Série et ouvrir les volets au nez du Nozfératu."
+      ] },
+    "secondaires": [
+      { "titre": "La grève des coucous", "donneur": "justin-copeau",
+        "resume": "Les coucous de Justin Copeau sonnent quand ça leur chante, et ça leur chante à trois heures du matin. Va négocier avec leur meneur, un Coucoulis très remonté." },
+      { "titre": "Il en manque une", "donneur": "marc-assin",
+        "resume": "Marc Assin compte les feuilles des Mille-Feuilles Mortes, et il en manque toujours une pour arriver à mille. Retrouve la dernière, ou fabriques-en une jolie : il fonce trop vite pour voir la différence." },
+      { "titre": "Suivre les miettes", "donneur": "bretzel",
+        "resume": "Son frère Hansel est parti dans le bois en semant des bretzels pour retrouver son chemin, et les Écœureuils ont suivi derrière. Ramène-le avant qu'il ne tombe sur une maison encore plus appétissante que la sienne." }
+    ]
+  },
+  "liberee": "Les volets du château restent grands ouverts, et la lumière descend jusqu'à Bedaine-Bedaine, où les cueilleurs sont enfin payés en Blé sonnant et croustillant. Les cartons vides servent de luges sur les pentes du gâteau, et Igor Gonzola vend les tickets en grinçant de plaisir.",
+  "secrets": [
+    "Au sommet de La Cerise sur le Gâteau, la queue de la cerise est une échelle : tout en haut, il y a un coffre, et la plus belle vue de la forêt.",
+    "À La Part du Loup, la nuit seulement, une lumière brille au fond de la grotte : le loup et le Petit Chapon Rouge y jouent aux cartes, et ils n'aiment pas du tout qu'on le raconte."
+  ]
+}

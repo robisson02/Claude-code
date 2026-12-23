@@ -1,0 +1,292 @@
+{
+  "zone": "grande-savarine", "nom": "La Grande Savarine", "niveaux": [83, 89],
+  "ambiance": "Une fin d'après-midi qui n'en finit pas : l'herbe sent la vanille chaude, le sol gorgé de sirop fait « squitch » sous le pied et, au loin, quelqu'un ricane.",
+  "palette": { "dominante": "#E6C479", "appui": "#8C4B22", "accent": "#1FA67A", "ciel": ["#5E3A78", "#FFB067"], "ombre": "#4A2418" },
+  "lumiere": { "jour": "#FFF1D2", "soir": "#FF9F6E", "nuit": "#8A7CC0" },
+  "meteo": null,
+  "panorama": "Wide painted sweet savanna at golden sunset: in the foreground tall straw-blond vanilla grass with black pods and a mint-green waterhole edged with sugar, in the middle fat sponge-cake baobabs, flat-topped caramel acacias and termite mounds of stacked cream puffs, far away a gigantic glazed ring-cake mountain with a whipped-cream summit glowing under a plum and apricot sky.",
+
+  "sols": [
+    {
+      "id": "grande-savarine-herbe", "nom": "herbe à vanille", "usage": "base",
+      "visuel": "Seamless top-down dry savanna grass, short brushed straw-blond tufts like fine sugar threads, dense and regular, sprinkled with black vanilla specks and toasted gold glints, warm soft texture, perfectly even, flat light."
+    },
+    {
+      "id": "grande-savarine-savarin", "nom": "savarin imbibé", "usage": "secondaire",
+      "visuel": "Seamless top-down syrup-soaked sponge cake, moist golden-brown crumb with small open holes, glossy amber syrup gleaming in every pore, springy sticky texture, perfectly even, flat light."
+    },
+    {
+      "id": "grande-savarine-cassonade", "nom": "piste de cassonade", "usage": "chemin",
+      "visuel": "Seamless top-down packed brown sugar track, coarse sparkling amber grains, soft regular ripples pressed by many feet, a little darker caramel in the hollows, sandy crunchy texture, evenly spread, flat light."
+    },
+    {
+      "id": "grande-savarine-menthe", "nom": "menthe à l'eau", "usage": "eau",
+      "visuel": "Seamless top-down surface of clear mint syrup water, bright emerald melting into pale jade, gentle regular ripples, tiny fizzy bubbles and sugar glints evenly spread, fresh glassy shine."
+    }
+  ],
+
+  "monstres": [
+    {
+      "id": "gnou-gat", "nom": "Gnou-gat", "jeu": "Gnou + nougat : il charge en troupeau, collant et dur à la fois.", "nouveau": false, "rare": false, "role": "melee",
+      "comportement": "colle", "famille": "antilope", "taille": 1.15, "element": "T", "visuel": "déjà peint",
+      "sorts": [
+        "Charge du troupeau : il fonce en ligne droite, et frappe plus fort pour chaque Gnou-gat encore debout.",
+        "« Ça colle ? » : qui le touche reste accroché ; pour s'en aller, il faut y laisser 2 Pas.",
+        "Dur sous la dent : les petits coups lui font à peine mal, mais une Flambée le ramollit et tout redevient possible."
+      ],
+      "ressource": { "id": "corne-de-nougat", "nom": "Corne de nougat", "icone": "corne", "couleurs": ["#F5E9D2", "#B9D08B"] }
+    },
+    {
+      "id": "hippopotarte", "nom": "Hippopotarte", "jeu": "Hippopotame + tarte : il s'assied sur vous.", "nouveau": false, "rare": false, "role": "tank",
+      "comportement": "colle", "famille": "tarte", "taille": 1.3, "element": "E", "visuel": "déjà peint",
+      "sorts": [
+        "Assis ! : il s'assied sur un artisan au contact, qui ne peut plus bouger d'un tour et en garde la trace.",
+        "Fond de tarte : il s'enfonce dans son moule et gagne un gros bouclier de pâte brisée.",
+        "Bâillement : il ouvre une gueule large comme un four et attire tout ce qui se trouve en ligne, jusqu'à trois cases."
+      ],
+      "ressource": { "id": "fond-de-culotte-brisee", "nom": "Fond de culotte brisée", "icone": "tarte", "couleurs": ["#D9A45B", "#B5473A"] }
+    },
+    {
+      "id": "phaco-pas-cher", "nom": "Phaco-pas-Cher", "jeu": "Phacochère + pas cher : il brade ses coups, faibles mais nombreux.", "nouveau": false, "rare": false,
+      "role": "melee", "comportement": "colle", "famille": "sanglier", "taille": 1, "element": "C", "visuel": "déjà peint",
+      "sorts": [
+        "Trois pour le prix d'un : trois petits coups de défense à la suite ; le troisième tape un peu plus fort.",
+        "À prix d'ami : chaque coup entame la Conservation de sa cible, un petit peu, et ça finit par faire beaucoup.",
+        "Liquidation totale : sous la moitié de ses Victuailles, il brade tout ce qu'il lui reste et frappe une fois de plus par tour."
+      ],
+      "ressource": { "id": "defense-bradee", "nom": "Défense bradée", "icone": "croc", "couleurs": ["#F4EBD8", "#C49A5A"] }
+    },
+    {
+      "id": "buffle-a-volonte", "nom": "Buffle-à-Volonté", "jeu": "Buffet à volonté + buffle : il porte le repas sur son dos, et l'on peut se resservir.",
+      "nouveau": true, "rare": false, "role": "soigneur", "comportement": "soigne", "famille": "bovin", "taille": 1.3, "element": "S",
+      "visuel": "Massive gentle buffalo with glossy dark chocolate-brown hide, wide curved horns, its broad flat back laid out as a buffet: crisp white tablecloth, tiered stand of golden pastries, wobbly amber jelly dome, checked napkin knotted under its chin.",
+      "sorts": [
+        "« Servez-vous ! » : tous ses amis au contact reprennent des Victuailles.",
+        "Une petite faim : il se ressert à chaque début de tour, tant qu'on ne l'a pas éloigné de ses convives.",
+        "Coup de nappe : il secoue sa nappe et repousse d'une case tous les artisans qui s'accoudent."
+      ],
+      "ressource": { "id": "nappe-de-buffle", "nom": "Nappe de buffle", "icone": "tissu", "couleurs": ["#FBF6EA", "#B5302B"] }
+    },
+    {
+      "id": "baba-bouin", "nom": "Baba-bouin", "jeu": "Babouin + baba : trempé de sirop jusqu'aux oreilles, et ravi d'en faire profiter les autres.", "nouveau": true,
+      "rare": false, "role": "tireur", "comportement": "tire", "famille": "singe", "taille": 0.95, "element": "E",
+      "visuel": "Lanky baboon made of golden syrup-soaked sponge cake, glossy dripping fur, thick mane shaped like a ring cake around its face, whipped-cream tuft with a cherry on top, long curling tail, cheeky grin, orange slice ready to throw.",
+      "sorts": [
+        "Giclée de sirop : il crache à cinq cases ; la case reste nappée, et l'on y glisse pendant deux tours.",
+        "Faire la grimace : il tire une langue si longue que la cible ferme les yeux ; Aveuglée un tour.",
+        "Courage, grimpons : dès qu'on l'approche, il saute hors de portée et se rassied loin de tout le monde."
+      ],
+      "ressource": { "id": "queue-de-baba", "nom": "Queue de baba", "icone": "queue", "couleurs": ["#D48A32", "#FFF4DE"] }
+    },
+    {
+      "id": "elephondant", "nom": "Éléphondant", "jeu": "Éléphant + fondant au chocolat : une mémoire énorme et un cœur coulant.", "nouveau": true, "rare": true,
+      "role": "tank", "comportement": "colle", "famille": "elephant", "taille": 1.6, "element": "F",
+      "visuel": "Majestic elephant of dark moist chocolate cake, cracked crusty hide dusted with icing sugar, glossy molten chocolate oozing from one crack in its side, big ears like thin chocolate shavings, white sugar tusks, tender watery eyes.",
+      "sorts": [
+        "Cœur coulant : quand il perd la moitié de ses Victuailles, son cœur s'ouvre et nappe de chocolat brûlant toutes les cases voisines.",
+        "Une mémoire d'éléphondant : il rend toujours le dernier coup reçu, à la bonne personne et au gramme près.",
+        "Trompe-l'œil : un coup de trompe qui aveugle et repousse de deux cases."
+      ],
+      "ressource": { "id": "coeur-d-elephondant", "nom": "Cœur d'éléphondant", "icone": "chocolat", "couleurs": ["#4A2416", "#8C4B22"] }
+    }
+  ],
+  "boss": {
+    "id": "hyene-bric-a-brac", "nom": "La Hyène-Bric-à-Brac", "titre": "La Ricaneuse-Enregistreuse", "taille": 1.7, "visuel": "déjà peint",
+    "ressource": { "id": "eclat-de-rire", "nom": "Éclat de rire", "icone": "gemme", "couleurs": ["#F2C14E", "#8FD3D1"] }
+  },
+  "invites": [
+    {
+      "id": "rit-quiqui", "nom": "Rit-Quiqui", "taille": 0.7,
+      "visuel": "Tiny hyena cub with oversized ears, spotted sandy fur, little cape of milky bubble wrap tied at the neck, shiny alarm clock held proudly between its teeth, tail up, eyes squeezed shut with laughter."
+    },
+    {
+      "id": "coup-de-coeur", "nom": "Coup de cœur", "taille": 0.7,
+      "visuel": "Irresistible little heap of knick-knacks, small tin watering can, striped ball and skein of yellow wool tied together with a big glossy red ribbon and one blank heart-shaped tag, isometric three-quarter view, no ground."
+    }
+  ],
+  "compagnon": {
+    "genre": "monture", "id": "clou-de-girafe", "nom": "Clou-de-Girafe",
+    "jeu": "Clou de girofle + girafe : c'est le clou du spectacle, et il faut une échelle pour le voir de face.",
+    "visuel": "Elegant giraffe with gingerbread-brown patches separated by white icing lines, very long neck, two little horns shaped like giant dried cloves, short mane of orange zest, small woven saddle with spice pouches, long lashes, serene smile.",
+    "obtention": "Au bout de « Peigner la girafe », il s'agenouille et laisse monter celui qui a tenu le peigne jusqu'au dernier nœud."
+  },
+
+  "decors": [
+    {
+      "id": "grande-savarine-baobaba", "nom": "Baobaba", "usage": "obstacle", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Fat baobab tree whose swollen trunk is golden syrup-soaked sponge cake, open crumb, glossy amber drips, stubby root-like branches tipped with whipped-cream tufts and single dark cherries, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "grande-savarine-acacia-ramel", "nom": "Acacia-ramel", "usage": "obstacle", "bloquant": true, "hauteur": 2,
+      "visuel": "Umbrella-shaped acacia with a thin twisted cinnamon-brown trunk and a wide flat crown of spun caramel threads, amber, glassy and crisp, tiny sugar thorns along the branches, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "grande-savarine-croquembrousse", "nom": "Croquembrousse", "usage": "obstacle", "bloquant": true, "hauteur": 1.6,
+      "visuel": "Tall pointed termite mound built of golden cream puffs glued with shiny caramel, small dark round openings, fine spun-sugar threads wrapped around, a few leaning puffs slipping at its foot, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "grande-savarine-folle-vanille", "nom": "Folle-vanille", "usage": "ambiance", "bloquant": false, "hauteur": 0.6,
+      "visuel": "Tuft of tall dry blond grass blades bending in every direction, long glossy black vanilla pods drooping between them, two small cream orchids at the base, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "grande-savarine-fruits-qu-on-fuit", "nom": "Fruits-qu'on-fuit", "usage": "ambiance", "bloquant": false, "hauteur": 0.3,
+      "visuel": "Handful of jewel-like candied fruits lying like pebbles, green angelica stick, glazed red cherry, curl of orange peel, amber melon cube, sugar-crusted and sticky, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "grande-savarine-case-croute", "nom": "Case-croûte", "usage": "village", "bloquant": true, "hauteur": 2.4,
+      "visuel": "Round village hut with a wall of upright golden ladyfinger biscuits tied by a wide mint satin ribbon, conical roof of flaky braided pie crust, small arched doorway with a beaded curtain, clay pot beside it, isometric view, no ground."
+    },
+    {
+      "id": "grande-savarine-the-atre", "nom": "Thé-Âtre", "usage": "village", "bloquant": true, "hauteur": 1.6,
+      "visuel": "Giant hammered brass teapot sitting on a round stone hearth like a village monument, curved spout pouring mint-green tea into a ring of little glasses, fresh mint leaves sticking out of the lid, isometric three-quarter view, no ground."
+    },
+    {
+      "id": "grande-savarine-gueule-du-terrier", "nom": "La Gueule du Terrier", "usage": "donjon", "bloquant": true, "hauteur": 2.6,
+      "visuel": "Burrow entrance shaped like a laughing hyena mouth, built from piled-up bric-a-brac: watering cans, alarm clocks, baskets, balls of wool, garden rakes as teeth, blank heart-shaped tags dangling everywhere, dark tunnel inside, isometric view, no ground."
+    },
+    {
+      "id": "grande-savarine-kili-mange-gateau", "nom": "Le Kili-Mange-Gâteau", "usage": "remarquable", "bloquant": true, "hauteur": 4,
+      "visuel": "Gigantic mountain shaped like a fluted ring cake, golden-brown soaked sponge slopes, amber syrup glaze running down the flutes, crater overflowing with snowy whipped cream, candied cherry boulders near the summit, isometric view, no ground."
+    }
+  ],
+
+  "recoltes": [
+    {
+      "id": "vanillier-nu-pieds", "nom": "Vanillier nu-pieds", "metier": "bucheron", "niveau": 83,
+      "visuel": "Climbing vanilla vine curled around a small dead trunk, long glossy black pods hanging in bunches, pale aerial roots dangling above the base like bare toes, thick waxy leaves, isometric three-quarter view, no ground.",
+      "objet": { "id": "vanille-nu-pieds", "nom": "Vanille-nu-pieds", "icone": "gousse", "couleurs": ["#2E1D16", "#C9A36A"] }
+    },
+    {
+      "id": "branche-a-pain-de-singe", "nom": "Branche à pain de singe", "metier": "cueilleur", "niveau": 85,
+      "visuel": "Low stubby baobab branch rooted like a bush, three velvety brown fruits shaped like small crusty loaves hanging from it, one cracked open on powdery white pulp, isometric three-quarter view, no ground.",
+      "objet": { "id": "pain-de-singe", "nom": "Pain de singe", "icone": "noix", "couleurs": ["#8A6B45", "#F7EEDC"] }
+    },
+    {
+      "id": "touffe-de-mil-excuses", "nom": "Touffe de mil-excuses", "metier": "moissonneur", "niveau": 87,
+      "visuel": "Clump of tall pearl millet with heavy golden seed heads all bowed low as if apologising, blue-green ribbon leaves folded like clasped hands, round shiny grains, isometric three-quarter view, no ground.",
+      "objet": { "id": "mil-excuses", "nom": "Mil-excuses", "icone": "epis", "couleurs": ["#D9B65A", "#7F9A6A"] }
+    },
+    {
+      "id": "rocher-de-sucre-candide", "nom": "Rocher de sucre candide", "metier": "saunier", "niveau": 89,
+      "visuel": "Cluster of big honey-amber rock-sugar crystals growing from a pale sugar boulder, clean sparkling facets, innocent round softness at the base, one crystal strung on a cotton thread, isometric three-quarter view, no ground.",
+      "objet": { "id": "sucre-candide", "nom": "Sucre candide", "icone": "sel-cristal", "couleurs": ["#E0A040", "#FFF1D2"] }
+    }
+  ],
+
+  "cartes": [
+    {
+      "id": "grande-savarine.piste-de-vanille-part", "nom": "La Piste de Vanille-Part", "pos": [0, 0], "role": "sauvage", "traits": ["champs", "chemin-EO"],
+      "texte": "Une piste bordée de hautes herbes à vanille, qui va toujours tout droit, et toujours nulle part."
+    },
+    {
+      "id": "grande-savarine.case-depart", "nom": "La Case-Départ", "pos": [1, 0], "role": "sauvage", "traits": ["chemin-NS", "clairiere"],
+      "texte": "Tous les voyages commencent ici, et la plupart y reviennent sans avoir rien touché en passant."
+    },
+    {
+      "id": "grande-savarine.reserve-naturelle", "nom": "La Réserve-Naturelle", "pos": [2, 0], "role": "sauvage", "traits": ["bosquet", "clairiere"],
+      "texte": "On y protège les dernières parts de gâteau sauvages : on regarde, on respire fort, et on ne touche pas."
+    },
+    {
+      "id": "grande-savarine.safari-golo", "nom": "Le Safari-Golo", "pos": [0, 1], "role": "sauvage", "traits": ["champs", "rochers"],
+      "texte": "On vient y observer les bêtes en silence ; hélas, à la première blague, tout le troupeau s'étrangle."
+    },
+    {
+      "id": "grande-savarine.ouaga-doux-gout", "nom": "Ouaga-Doux-Goût", "pos": [1, 1], "role": "village", "traits": ["place", "etals", "croisement"],
+      "texte": "La capitale du goûter : on y sert le thé à la menthe à toute heure, et la politesse avec."
+    },
+    {
+      "id": "grande-savarine.plaine-du-sirop-co", "nom": "La Plaine du Sirop-Co", "pos": [2, 1], "role": "sauvage", "traits": ["champs", "colline"],
+      "texte": "Un vent chaud et collant y souffle toute l'année : on en ressort toujours un peu plus sucré qu'en arrivant."
+    },
+    {
+      "id": "grande-savarine.kili-mange-gateau", "nom": "Le Kili-Mange-Gâteau", "pos": [0, 2], "role": "remarquable", "traits": ["sommet"],
+      "texte": "Le toit de la Savarine : un savarin haut comme une montagne, avec ses neiges éternelles de chantilly."
+    },
+    {
+      "id": "grande-savarine.mare-menthe-a-l-eau", "nom": "La Mare-Menthe-à-l'Eau", "pos": [1, 2], "role": "sauvage", "traits": ["lac", "bosquet"],
+      "texte": "Le seul point d'eau du monde où les bêtes sauvages font la queue, chacune avec sa paille."
+    },
+    {
+      "id": "grande-savarine.tohu-baba", "nom": "Le Tohu-Baba", "pos": [2, 2], "role": "entree-donjon", "traits": ["rochers", "grotte"],
+      "texte": "Un fouillis de choses trouvées, achetées, oubliées : au milieu, le Terrier du Coup de Cœur ouvre grand la gueule."
+    }
+  ],
+
+  "pnj": [
+    {
+      "id": "marabout-de-ficelle", "nom": "Marabout-de-Ficelle", "titre": "maître-emballeur", "carte": "grande-savarine.ouaga-doux-gout", "role": "quete",
+      "visuel": "Tall marabou stork standing upright, bald speckled head, long grey beak, black and white plumage like a tailcoat, white pastry chef's jacket, stack of plain cake boxes tied with string under one wing, spool of red twine at the belt.",
+      "caractere": "Dès qu'il finit une phrase, quelqu'un enchaîne sur son dernier mot, et ça peut durer jusqu'au soir."
+    },
+    {
+      "id": "tata-tin", "nom": "Tata Tin", "titre": "pâtissière à l'envers", "carte": "grande-savarine.ouaga-doux-gout", "role": "marchand", "classe": "patissorcier",
+      "sexe": "f", "caractere": "Elle renverse tout ce qu'elle touche, et c'est toujours meilleur comme ça."
+    },
+    {
+      "id": "leo-part", "nom": "Léo Part", "titre": "guide de safari", "carte": "grande-savarine.safari-golo", "role": "quete", "classe": "merlanceur", "sexe": "h",
+      "caractere": "Il connaît tous les animaux de la Savarine, surtout de dos, parce qu'ils couraient."
+    },
+    {
+      "id": "lily-monade", "nom": "Lily Monade", "titre": "gardienne de la mare", "carte": "grande-savarine.mare-menthe-a-l-eau", "role": "quete",
+      "classe": "legumancien", "sexe": "f", "caractere": "Elle pétille dès le matin, compte les glaçons tous les soirs, et appelle chacun par son prénom."
+    },
+    {
+      "id": "guy-mauve", "nom": "Guy Mauve", "titre": "portier du Terrier, trop tendre pour ce métier", "carte": "grande-savarine.tohu-baba", "role": "donjon",
+      "classe": "levainqueur", "sexe": "h", "caractere": "Il ne sait pas dire non : il garde la porte, et quatorze arrosoirs dont il n'a pas besoin."
+    }
+  ],
+
+  "donjon": {
+    "id": "terrier-du-coup-de-coeur", "nom": "Le Terrier du Coup de Cœur", "salles": ["Le Bric", "Le Brac", "Le Broc"], "salleBoss": "La Caisse de Résonance",
+    "cle": { "id": "cle-d-impulsion", "nom": "Clé d'Impulsion" }, "carte": "grande-savarine.tohu-baba",
+    "defis": [
+      "« Juste pour les yeux » : vaincre la Hyène-Bric-à-Brac sans ramasser un seul coup de cœur.",
+      "« Allez, un dernier » : craquer six fois dans le même combat, et gagner quand même.",
+      "« Rire jaune » : l'isoler de toute sa meute avant son premier fou rire."
+    ]
+  },
+  "panoplie": {
+    "id": "panoplie-du-baba-cool", "nom": "Panoplie du Baba-Cool", "couleurs": ["#E6C479", "#1FA67A"],
+    "pieces": {
+      "toque": "Bandeau de Baba", "tablier": "Gilet à Frangipanes", "medaille": "Médaille Peace-Tache", "bague": "Anneau-Nanas", "ceinture": "Ceinture Cool-is",
+      "sabots": "Sandaloukoums"
+    }
+  },
+  "panoplieBoss": {
+    "id": "panoplie-du-fou-rire", "nom": "Panoplie du Fou-Rire", "couleurs": ["#C9A36A", "#8FC7C9"],
+    "pieces": { "toque": "Arrosoir d'Été", "tablier": "Veste Coince-la-Bulle", "medaille": "Réveil en Sautoir", "outil": "Pelle-Mêle" }, "outilFamille": "pelle"
+  },
+
+  "quetes": {
+    "chapitre": {
+      "titre": "Rira bien qui rira le dessert", "donneur": "marabout-de-ficelle",
+      "etapes": [
+        "À Ouaga-Doux-Goût, le Marabout-de-Ficelle n'a plus un seul gâteau à emballer : tout le village a dépensé son Blé en arrosoirs.",
+        "À la Réserve-Naturelle, reprendre aux Phaco-pas-Cher les parts de gâteau sauvage qu'ils bradent à la sauvette.",
+        "Au Safari-Golo, suivre les rires avec Léo Part jusqu'au Compagnon du Tour, qui a craqué pour onze réveils : il n'a plus un Blé, mais il n'est plus jamais en retard.",
+        "Dans la Plaine du Sirop-Co, passer devant cinq occasions en or sans en ramasser une seule : c'est bien plus dur que de se battre.",
+        "Au Tohu-Baba, obtenir la Clé d'Impulsion, que Guy Mauve laisse juste au bord de sa caisse, à portée de main.",
+        "Entrer dans le Terrier du Coup de Cœur, garder les mains dans ses poches, et rire le dernier."
+      ]
+    },
+    "secondaires": [
+      {
+        "titre": "Peigner la girafe", "donneur": "tata-tin",
+        "resume": "Un Clou-de-Girafe s'est roulé dans le caramel : il a des nœuds du front jusqu'à la queue, et il en a honte. Il te faut un peigne à glaçage, trois escabeaux et toute la patience du monde."
+      },
+      {
+        "titre": "C'est pas la mare à boire", "donneur": "lily-monade",
+        "resume": "La mare baisse d'un verre par heure, et Lily Monade compte les glaçons en soupirant. Suis la très longue paille qui part du bord, traverse toute la savane derrière elle, et fais connaissance avec ce qui boit au bout."
+      },
+      {
+        "titre": "Un éléphondant, ça trempe énormément", "donneur": "leo-part",
+        "resume": "Un Éléphondant attend depuis vingt ans la moitié de biscuit qu'on lui a promise, et bien sûr, il n'a rien oublié. Retrouve la recette, recuis le biscuit, et viens le tremper avec lui."
+      }
+    ]
+  },
+  "liberee": "Les arrosoirs arrosent, les réveils réveillent, et chaque chose a trouvé quelqu'un qui en avait vraiment besoin. Au grand goûter d'Ouaga-Doux-Goût, on coupe le savarin en autant de parts qu'il y a de gens, et les petits de la hyène tiennent la nappe entre leurs dents.",
+  "secrets": [
+    "Au sommet du Kili-Mange-Gâteau, il faut creuser dans la chantilly : on y trouve un coffre, et une cerise grosse comme une porte.",
+    "À la Mare-Menthe-à-l'Eau, souffler dans la plus grande paille : les bulles soulèvent un îlot de sucre, et le coffre qui dormait dessous."
+  ]
+}

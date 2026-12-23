@@ -42,6 +42,9 @@ export function calculerObtention(x: Contexte): Obtention {
     if (b?.sain) for (const g of b.def.gardes) voir(g.monstre, d.def.niveau);
   }
   for (const b of c.boss.values()) if (b.sain && b.zone === 'grand-etal') voir(b.id, b.def.niveaux[0]);
+  // Tant que toutes les zones ne sont pas là, les sbires, boutiques et récoltes communes sont supposés présents quelque part.
+  const complet = c.ordre.length > 0 && c.ordre.every(o => c.zones.has(o.id));
+  if (!complet) for (const m of c.monstres.values()) if (m.sain && m.zone === 'communs') voir(m.id, 10);
   // Un PNJ parle depuis sa carte ; ses actions valent à partir du niveau de sa zone et de ses conditions.
   const parle = new Map<string, number>();
   for (const p of c.pnj.values()) if (p.sain) {
@@ -62,8 +65,6 @@ export function calculerObtention(x: Contexte): Obtention {
       if (a.type === 'combat') for (const m of a.groupe) voir(m, niveau);
     }
   }
-  // Tant que toutes les zones ne sont pas là, les boutiques et récoltes communes sont supposées ouvertes et placées.
-  const complet = c.ordre.length > 0 && c.ordre.every(o => c.zones.has(o.id));
   if (!complet) for (const b of c.boutiques.values()) if (b.zone === 'communs') ouvrir(b.id, Math.min(boutiques.get(b.id) ?? Infinity, 1));
   const vend = (b: string, dit: string) => {
     const e = c.boutiques.get(b), n = boutiques.get(b);

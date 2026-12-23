@@ -1,9 +1,9 @@
 // Les structures : ce que des mains ont bâti ou rangé. Maisons, étals, places, champs, murs, ruines, tombes, porte de donjon.
 import { COMMUNS, type Modele, tirer } from './catalogue';
 import { type Arene, type Ebauche, type Rect, casesRect, centreRect, occuper, rectLibre } from './ebauche';
-import { CASES, COTE, CU, CV, VOISINES, indice, indiceUV, paveDe, xDe, yDe } from './geometrie';
+import { CASES, COTE, CU, CV, TOUR, VOISINES, indice, indiceUV, paveDe, xDe, yDe } from './geometrie';
 import { massif } from './formes';
-import { ACCES, ARENE, CHEMIN, PLEIN, RESERVE, SOL, STRUCTURE } from './toile';
+import { ACCES, ARENE, BORDURE, PLEIN, RESERVE, SOL, STRUCTURE } from './toile';
 import type { Trace } from './traces';
 
 const proche = (u: number, v: number): number => { const a = Math.round(u), b = Math.round(v); return indiceUV(a, b + ((a + b) & 1)); };
@@ -33,7 +33,7 @@ export function borderDeMaisons(e: Ebauche, n: number, o: { autour?: Arene; rayo
   while (faites < n) {
     let mieux = -1, sens = false, note = -Infinity;
     for (const i of CASES) {
-      if (t.t[i] !== SOL || t.dessus[i] || m.hauteur > t.hautMax(i) + 0.55 || !t.tient(i, 2, 2)) continue;
+      if (t.t[i] !== SOL || t.dessus[i] || m.hauteur > t.hautMax(i) + 0.55 || !t.tient(i, 2, 2) || t.tropSerre(i, 2, 2)) continue;
       const x = xDe(i), y = yDe(i);
       if ([i, indice(x - 1, y), indice(x, y - 1), indice(x - 1, y - 1)].some(q => t.a(q, ARENE | STRUCTURE))) continue;
       for (const miroir of [false, true]) {
@@ -76,7 +76,7 @@ export function amenagerPlace(e: Ebauche, a: Arene, o: { objet?: Modele | null; 
   const { t, cat, bruit } = e;
   t.peindre(e.sols.chemin, (u, v) => Math.hypot(u - a.u, (v - a.v) / 1.06) - a.r * 0.86 + bruit(u, v, 3) * 0.5, 0.8, 1);
   const c = proche(a.u, a.v - 0.5), objet = o.objet === undefined ? cat.objetPlace : o.objet;
-  if (objet && c >= 0 && t.libre(c) === false && t.a(c, CHEMIN)) t.marque[c]! &= ~CHEMIN;
+  if (objet && c >= 0) { t.dechemin(c); for (let k = c * 8; k < c * 8 + 8; k++) t.dechemin(TOUR[k]!); }
   if (objet && c >= 0) {
     if (t.poser(objet, c, { force: true, flou: 0 })) { t.marquer(c, STRUCTURE); e.pris.push({ u: a.u, v: a.v, r: 1.5 }); }
     for (const d of [0, 1]) { const q = VOISINES[c * 4 + d]!; if (q >= 0) e.places.push({ genre: 'place', i: q }); }
@@ -274,7 +274,7 @@ export function border(e: Ebauche, tr: Trace, pas: number, ecart: number, m: Mod
       for (const c of o.cotes ?? [-1, 1]) {
         const d = c * (tr.demi[k]! + ecart), i = proche(u + nu * d, v + nv * d);
         if (i < 0 || !t.libre(i) || t.a(i, STRUCTURE | ARENE) || !alea.chance(o.part ?? 1)) continue;
-        if (m.hauteur * m.taille[0] > t.hautMax(i) + 1.6) continue;
+        if (m.hauteur * m.taille[0] > t.hautMax(i) + 1.6 || t.tropSerre(i)) continue;
         if (o.grand ? t.poserLarge(m, i, 2, 2, { flou: 1, echelle: 1.3 * m.taille[1] }) : t.poser(m, i, { flou: 1, echelle: m.taille[1] })) { t.marquer(i, STRUCTURE); poses++; }
       }
     }
@@ -290,19 +290,19 @@ export function border(e: Ebauche, tr: Trace, pas: number, ecart: number, m: Mod
 export function dresserPorte(e: Ebauche, a: Arene): void {
   const { t, alea, cat, bruit } = e;
   let mieux = -1, miroir = false, note = -Infinity;
-  for (const i of CASES) {
+  // Tout au fond si possible ; dans une salle étroite, un peu plus près
+  for (const marge of [0, 3, 7]) for (const i of mieux < 0 ? CASES : []) {
     const d = CV[i]! - (a.v - a.r);
-    if (Math.abs(CU[i]! - a.u) > a.r || d > 2 || d < -4) continue;
+    if (Math.abs(CU[i]! - a.u) > a.r + marge || d > 2 + marge || d < -4 - marge) continue;
     const x = xDe(i), y = yDe(i);
     for (const m of [false, true]) {
       const cases = [i, indice(x - 1, y), indice(x, y - 1), indice(x - 1, y - 1)], dev = devantures(i, m);
-      if (cases.some(q => q < 0 || t.t[q] !== SOL || t.dessus[q] || t.a(q, RESERVE)) || dev.some(q => q < 0 || t.t[q] !== SOL || t.dessus[q])) continue;
+      if (!t.tient(i, 2, 2, true) || cases.some(q => t.a(q, RESERVE)) || dev.some(q => q < 0 || t.t[q] !== SOL || t.dessus[q])) continue;
       const s = -Math.abs(CU[i]! - a.u) * 0.7 - Math.abs(d) * 0.6 + (m === a.u < 0 ? 0.8 : 0) + alea.suivant() * 0.5;
       if (s > note) { note = s; mieux = i; miroir = m; }
     }
   }
-  if (mieux < 0) return;
-  t.poserLarge(cat.porte, mieux, 2, 2, { miroir, flou: 0, echelle: 1 });
+  if (mieux < 0 || !t.poserLarge(cat.porte, mieux, 2, 2, { miroir, flou: 0, echelle: 1, force: true, garde: true })) return;
   const [d1, d2] = devantures(mieux, miroir), pu = CU[mieux]!, pv = CV[mieux]!;
   for (const q of [d1, d2]) t.marquer(q, ACCES | STRUCTURE);
   e.scenes.porte = { i: mieux, acces: d1 };
@@ -328,6 +328,8 @@ export function dresserMerveille(e: Ebauche, a: Arene, o: { socle?: boolean; cou
   for (let dy = 0; dy < n; dy++) for (let dx = 0; dx < n; dx++) { const q = indice(x - dx, y - dy); if (q >= 0) { if (t.dessus[q]) t.retirer(q); t.marque[q]! &= ~RESERVE; if (t.t[q] !== SOL) t.t[q] = SOL; } }
   if (!t.poserLarge(m, i, n, n, { flou: 0, miroir: false, echelle: 1, force: true })) return 0;
   const cu = CU[i]!, cv = CV[i]! - (n - 1);
+  // Le chemin s'arrête au pied du socle : on en fait le tour
+  for (const q of CASES) if (Math.max(Math.abs(xDe(q) - (x - (n - 1) / 2)), Math.abs(yDe(q) - (y - (n - 1) / 2))) <= n / 2 + 1.5) t.dechemin(q);
   if (o.socle !== false) for (const q of CASES) { const dx = Math.abs(xDe(q) - (x - (n - 1) / 2)), dy = Math.abs(yDe(q) - (y - (n - 1) / 2)); if (Math.max(dx, dy) <= n / 2 + 1 && t.relief[q]! < 3 && t.t[q] !== 0) { t.relief[q]!++; t.marquer(q, STRUCTURE); } }
   t.peindre(e.sols.chemin, (u, v) => Math.hypot(u - cu, v - cv) - (n + 3.2) + bruit(u, v, 3) * 0.6, 0.9, 1);
   if (o.couronne !== null) cercle(e, { u: cu, v: cv, r: n + 4.2 }, 6, o.couronne ?? cat.lampe, { depart: 0.52 });

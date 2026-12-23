@@ -1,5 +1,6 @@
 // Lancer un sort : contrôles, cases visables, barre, exécution.
 import type { Case } from '../types/commun';
+import { noterElement } from './boss/crochets';
 import type { Brique } from '../types/contenu';
 import type { CaseBarre } from '../types/api';
 import { copieCase, distance, estCase, meme, pluriel, refus, reussite } from './base';
@@ -147,6 +148,7 @@ export function executerSort(etat: Etat, c: Acteur, sort: Sort, cs: Case, ev: Ev
   if (!meme(cs, c.case)) orienter(c, cs);
   const renforts = c.interne.renforts.slice(), force = etat.interne.apercu, maitre = tirerMaitre(etat, chanceMaitre(c, sort.maitre), force), origine = copieCase(c.case!);
   ev.push({ type: 'lancer', id: c.id, sortId: sort.id, nom: sort.nom, element: sort.element, case: copieCase(cs), maitre, cm: sort.cm });
+  noterElement(etat, c.id, sort.element);
   if (etatDe(c, 'derobe')) ev.push({ type: 'revele', id: c.id, case: copieCase(c.case!) });
   appliquerEffets(contexte(etat, c, sort, cs, origine, maitre, ev, force, sort), sort.effets, ciblesTouchees(etat, c, sort.zone, sort.touche, origine, cs));
   for (const r of renforts) if (r.fois > 0 && correspond(sort, r.quoi)) r.restant--;

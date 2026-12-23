@@ -299,7 +299,7 @@ export interface ActionsBoss {
   deplacer(id: string, chemin: Case[]): void;
   teleporter(id: string, case_: Case): void;
   pousser(cible: string, dir: Case, cases: number): void;
-  poserCase(case_: Case, opts: { aspect: string; texte: string; tours: number; effets?: Brique[]; declenche?: 'debut' | 'entree' | 'fin'; touche?: 'ennemis' | 'allies'; bloque?: boolean }): string;
+  poserCase(case_: Case, opts: { aspect: string; texte: string; tours: number; effets?: Brique[]; declenche?: 'debut' | 'entree' | 'fin'; touche?: 'ennemis' | 'allies'; bloque?: boolean; cases?: Case[] }): string;
   retirerCase(objet: string): void;
   annoncer(annonce: Omit<AnnonceBoss, 'tour'> & { dansTours: number }): void;
   jauge(j: JaugeBoss): void;

@@ -42,9 +42,12 @@ export interface Savoir {
   /** Pas à faire pour toucher l'ennemi le plus proche. */
   marche: Int16Array;
   fragile: Acteur | null;
-  /** Commande que la brigade essaie de tenir. */
+  /** Commande que la brigade essaie de tenir ; elle y renonce si le service traîne. */
   regle: string | null;
+  /** 1 au début, 0 quand le combat s'éternise : plus personne ne se cache, il faut bien finir. */
+  prudence: number;
 }
+const PATIENCE = { commande: 10, prudence: 10, courage: 24 };
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Analyse d'un sort, faite une fois
@@ -155,7 +158,7 @@ export function savoirDe(etat: Etat, c: Acteur): Savoir {
   }
   qui.fill(0);
   for (let y = 0, i = 0; y < hauteur; y++) for (let x = 0; x < largeur; x++, i++) murs[i] = terrainXY(etat.carte, x, y) === 'sol' ? 0 : 1;
-  for (const o of etat.sol) if (o.bloque) murs[o.case[1] * largeur + o.case[0]] = 1;
+  for (const o of etat.sol) if (o.bloque) for (const k of o.cases) if (k[0] >= 0 && k[1] >= 0 && k[0] < largeur && k[1] < hauteur) murs[k[1] * largeur + k[0]] = 1;
   grilleVue(etat, vue, c.id);
 
   const tous: Acteur[] = [c], ennemis: Acteur[] = [], allies: Acteur[] = [];
@@ -169,13 +172,14 @@ export function savoirDe(etat: Etat, c: Acteur): Savoir {
   if (interet.length < tous.length) interet = new Float64Array(tous.length * 2);
   const v: Savoir = {
     etat, c, largeur, hauteur, k: Math.max(0.5, courbe('D', c.niveau) / COUP_DE_BASE), tous, qui, vue, murs, ennemis, allies, interet, sol, marche, fragile: null, regle: null,
+    prudence: Math.max(0, Math.min(1, (PATIENCE.courage - etat.manche) / (PATIENCE.courage - PATIENCE.prudence))),
     menaces: ennemis.map(e => {
       const rayon = porteeDegats(e), sonne = etatDe(e, 'etourdi') !== null;
       return { e, x: e.case![0], y: e.case![1], rayon, portee: Math.max(0, e.pasBase + sommeBonus(e, 'pas')) + rayon, degats: sonne ? 0 : degatsParTour(e) };
     })
   };
   const k = etat.commande;
-  if (c.camp === 'artisans' && k?.choisie && k.respectee) v.regle = k.choisie;
+  if (c.camp === 'artisans' && k?.choisie && k.respectee && etat.manche <= PATIENCE.commande) v.regle = k.choisie;
   noterInteret(v);
   noterSol(v);
   noterMarche(v);
