@@ -1,0 +1,192 @@
+// Les formes douces des effets et du ciel : halos, gouttes, miettes, volutes, plumes… peintes par le calcul, une seule fois par partie.
+// Les formes « grises » (volute, goutte, miette…) se teintent de l'ombre à la lumière ; voir MATIERE dans lot.ts.
+import type * as Phaser from 'phaser';
+import { image } from '../images';
+
+export const FORMES = 'fx-formes';
+const COTE = 1024, MARGE = 4;
+
+type G = CanvasRenderingContext2D;
+type Peintre = (g: G, x: number, y: number, w: number, h: number) => void;
+
+// --- Petits outils --------------------------------------------------------------------------------------------------------
+const doux = (a: number, b: number, v: number): number => { const k = Math.min(1, Math.max(0, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
+const hasard = (x: number, y: number): number => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+function bruit(x: number, y: number): number {
+  const i = Math.floor(x), j = Math.floor(y), u = doux(0, 1, x - i), v = doux(0, 1, y - j), a = hasard(i, j), b = hasard(i + 1, j), c = hasard(i, j + 1), d = hasard(i + 1, j + 1);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+const nuage = (x: number, y: number): number => bruit(x, y) * 0.53 + bruit(x * 2.1 + 7, y * 2.1) * 0.27 + bruit(x * 4.3, y * 4.3 + 3) * 0.14 + bruit(x * 8.7 + 1, y * 8.7) * 0.06;
+
+/** Peint point par point ; `f` reçoit la place (−1 à 1) et rend l'opacité, la clarté se donne par `clarte`. */
+let clarte = 1;
+const points = (f: (x: number, y: number) => number): Peintre => (g, X, Y, w, h) => {
+  const im = g.createImageData(w, h), d = im.data;
+  for (let j = 0, o = 0; j < h; j++) for (let i = 0; i < w; i++, o += 4) {
+    clarte = 1;
+    const a = f((i + 0.5) / w * 2 - 1, (j + 0.5) / h * 2 - 1), l = Math.max(0, Math.min(1, clarte)) * 255;
+    d[o] = d[o + 1] = d[o + 2] = l; d[o + 3] = Math.max(0, Math.min(1, a)) * 255;
+  }
+  g.putImageData(im, X, Y);
+};
+const trace = (f: (g: G, w: number, h: number) => void): Peintre => (g, x, y, w, h) => { g.save(); g.translate(x, y); g.beginPath(); g.rect(0, 0, w, h); g.clip(); g.beginPath(); f(g, w, h); g.restore(); };
+
+// --- Volumes ----------------------------------------------------------------------------------------------------------------
+/** Une bouffée : des boules fondues ensemble, éclairées d'en haut à gauche. Bord effiloché. */
+const volute = (graine: number): Peintre => (g, X, Y, w, h) => {
+  const n = 9, b = Array.from({ length: n }, (_, i) => { const a = i / n * 6.283 + hasard(graine, i) * 0.9, d = i ? 0.3 + 0.18 * hasard(i, graine) : 0; return { x: Math.cos(a) * d * 1.05, y: Math.sin(a) * d * 0.95 + 0.03, r: i ? 0.27 + 0.16 * hasard(graine + 3, i) : 0.46 }; });
+  const H = new Float32Array(w * h), im = g.createImageData(w, h), d = im.data;
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const x = (i + 0.5) / w * 2 - 1, y = (j + 0.5) / h * 2 - 1, e = (nuage(x * 3.2 + graine * 5, y * 3.2 + graine) - 0.5) * 0.24;
+    let s = 0;
+    for (const q of b) { const k = 1 - ((x - q.x) ** 2 + (y - q.y) ** 2) / (q.r + e) ** 2; if (k > 0) { const v = Math.sqrt(k) * q.r; s = v > s ? v + s * 0.12 : s + v * 0.12; } }
+    H[j * w + i] = s;
+  }
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const o = j * w + i, s = H[o]!, dx = (H[o + (i < w - 1 ? 1 : 0)]! - H[o - (i ? 1 : 0)]!) * w * 0.25, dy = (H[o + (j < h - 1 ? w : 0)]! - H[o - (j ? w : 0)]!) * h * 0.25, nz = 1 / Math.sqrt(1 + dx * dx + dy * dy);
+    const l = 0.46 + 0.42 * (dx * 0.52 + dy * 0.78 + 0.5) * nz + 0.2 * s, a = doux(0.02, 0.3, s) * 0.96;
+    d[o * 4] = d[o * 4 + 1] = d[o * 4 + 2] = Math.max(0, Math.min(1, l)) * 255; d[o * 4 + 3] = a * 255;
+  }
+  g.putImageData(im, X, Y);
+};
+/** Miette, caillou, motte : un bloc irrégulier et grenu. */
+const miette = (graine: number, coins: number, grain: number): Peintre => points((x, y) => {
+  const a = Math.atan2(y, x), r = Math.hypot(x, y), R = 0.7 + 0.2 * (nuage(Math.cos(a) * coins + graine * 9, Math.sin(a) * coins + graine) - 0.5) * 2, k = r / R;
+  if (k > 1.12) return 0;
+  const z = Math.sqrt(Math.max(0, 1 - k * k)), n = nuage(x * 4 + graine * 3, y * 4) - 0.5;
+  clarte = 0.4 + 0.42 * z + (-x * 0.3 - y * 0.42) * (1.1 - z * 0.4) + n * grain - (k > 0.86 ? 0.22 : 0);
+  return doux(1.06, 0.93, k);
+});
+
+// --- Traits -----------------------------------------------------------------------------------------------------------------
+const branches = (n: number, graine: number): Float32Array => {
+  const t = new Float32Array(720);
+  for (let i = 0; i < n; i++) { const c = (i + hasard(graine, i) * 0.8) / n * 720, l = 4 + 16 * hasard(i, graine), f = 0.35 + 0.65 * hasard(i + 9, graine); for (let k = -40; k <= 40; k++) { const o = ((Math.round(c) + k) % 720 + 720) % 720; t[o] = Math.max(t[o]!, f * Math.exp(-((k / l) ** 2) * 2)); } }
+  return t;
+};
+const RAYONS = branches(23, 4);
+const polygone = (g: G, p: readonly number[]): void => { g.beginPath(); for (let i = 0; i < p.length; i += 2) g.lineTo(p[i]!, p[i + 1]!); g.closePath(); };
+const etoile = (g: G, cx: number, cy: number, R: number, r: number, n = 5, tour = 0): void => { g.beginPath(); for (let i = 0; i < n * 2; i++) { const a = -Math.PI / 2 + tour + i * Math.PI / n, q = i & 1 ? r : R; g.lineTo(cx + Math.cos(a) * q, cy + Math.sin(a) * q); } g.closePath(); };
+
+/** Un signe blanc cerné de sombre, comme la police du plateau : on le teinte à la volée. */
+const signe = (f: (g: G) => void, l = 6): Peintre => trace(g => {
+  g.translate(32, 32); g.lineCap = g.lineJoin = 'round';
+  g.strokeStyle = g.fillStyle = 'rgba(16,10,8,.92)'; g.lineWidth = l + 9; f(g); g.stroke();
+  g.strokeStyle = g.fillStyle = '#fff'; g.lineWidth = l; f(g); g.stroke();
+});
+
+const PEINTRES: Record<string, [number, number, Peintre]> = {
+  // Lumière
+  halo: [128, 128, points((x, y) => { const r = x * x + y * y; return Math.max(0, Math.exp(-4.2 * r) - 0.015) * 1.0153 * doux(1, 0.8, r); })],
+  point: [48, 48, points((x, y) => doux(0.94, 0.4, Math.hypot(x, y)))],
+  anneau: [256, 256, points((x, y) => { const r = Math.hypot(x, y), R = 0.88; return r > R ? doux(R + 0.09, R, r) : Math.pow(r / R, 9) * 0.85 + Math.pow(r / R, 40) * 0.15; })],
+  souffle: [256, 256, points((x, y) => { const r = Math.hypot(x, y), a = Math.atan2(y, x), n = nuage(Math.cos(a) * 4 + 5, Math.sin(a) * 4 + 5), m = nuage(x * 5, y * 5); return doux(0.99, 0.62 + 0.3 * n, r) * Math.pow(r, 2.4) * (0.35 + 0.9 * n) * (0.65 + 0.6 * m); })],
+  rayons: [256, 256, points((x, y) => { const r = Math.hypot(x, y), t = (Math.atan2(y, x) / 6.28318 + 1) % 1 * 720, i = Math.floor(t), f = RAYONS[i % 720]! * (1 - t + i) + RAYONS[(i + 1) % 720]! * (t - i); return Math.pow(Math.max(0, 1 - r / (0.45 + 0.55 * f)), 1.25) * f * doux(0, 0.07, r) + Math.exp(-r * r * 38); })],
+  trait: [128, 24, points((x, y) => { const u = (x + 1) / 2, l = (0.12 + 0.8 * Math.pow(u, 1.3)) * (u > 0.88 ? Math.sqrt(Math.max(0, 1 - ((u - 0.88) / 0.12) ** 2)) : 1); return l > 0.01 ? doux(1, 0.15, Math.abs(y) / l) * Math.pow(u, 1.2) : 0; })],
+  eclat: [96, 96, points((x, y) => { const X = Math.abs(x), Y = Math.abs(y), r = Math.hypot(x, y), f = (u: number, v: number) => Math.pow(Math.max(0, 1 - u), 2.2) * Math.exp(-((v / (0.018 + 0.05 * (1 - u))) ** 2)), p = Math.abs(x + y) * 0.707, q = Math.abs(x - y) * 0.707; return f(X, Y) + f(Y, X) + 0.5 * (f(p * 1.7, q) + f(q * 1.7, p)) + 0.75 * Math.exp(-r * r * 26); })],
+  bande: [32, 64, points((_x, y) => doux(1, 0.1, Math.abs(y)))],
+  coup: [256, 64, points((x, y) => {
+    // Un coup de pinceau : les poils laissent des stries, la queue s'effiloche
+    const u = (x + 1) / 2, s = nuage(y * 9 + 20, u * 2.4), t = bruit(y * 15 + 4, u * 1.5), bord = 0.94 - 0.35 * Math.pow(1 - u, 2);
+    return doux(bord, bord - 0.32, Math.abs(y)) * doux(-0.05, 0.55, u - 0.55 * t * (1 - u)) * (0.38 + 0.9 * s) * doux(1, 0.95, u);
+  })],
+  // Matières grises
+  'volute-a': [160, 160, volute(1)], 'volute-b': [160, 160, volute(2)], 'volute-c': [160, 160, volute(5)],
+  goutte: [64, 64, points((x, y) => { const k = Math.hypot(x, y) / 0.86; clarte = 0.34 + 0.3 * doux(0.95, 0.2, k) + 0.12 * doux(-0.2, 0.7, y) + 0.75 * doux(0.34, 0.12, Math.hypot(x + 0.32, y + 0.36)) + 0.18 * doux(0.5, 0.9, y) * doux(0.95, 0.7, k); return doux(1.03, 0.9, k); })],
+  bulle: [64, 64, points((x, y) => { const k = Math.hypot(x, y) / 0.9; return doux(1.03, 0.94, k) * (0.1 + 0.62 * Math.pow(Math.min(1, k), 6)) + 0.9 * doux(0.2, 0.08, Math.hypot((x + 0.36) * 0.8, y + 0.42)) + 0.4 * doux(0.14, 0.02, Math.hypot(x - 0.42, y - 0.4)); })],
+  'miette-a': [48, 48, miette(1, 1.2, 0.6)], 'miette-b': [48, 48, miette(4, 1.7, 0.7)], 'miette-c': [48, 48, miette(7, 0.9, 0.5)],
+  plume: [128, 48, trace((g, w, h) => {
+    const c = h / 2, f = g.createLinearGradient(0, c - 18, 0, c + 18); f.addColorStop(0, '#fff'); f.addColorStop(0.5, '#e8e8e8'); f.addColorStop(0.53, '#c4c4c4'); f.addColorStop(1, '#9a9a9a');
+    g.moveTo(8, c + 3); g.bezierCurveTo(24, c - 16, 74, c - 26, w - 5, c - 6); g.bezierCurveTo(w - 16, c + 5, 70, c + 24, 24, c + 9); g.closePath(); g.fillStyle = f; g.fill();
+    g.globalCompositeOperation = 'destination-out'; g.lineWidth = 2.2; g.strokeStyle = 'rgba(0,0,0,.8)';
+    for (const [x, y, u, v] of [[60, c - 21, 70, c - 6], [92, c - 20, 97, c - 7], [54, c + 19, 66, c + 3], [84, c + 15, 92, c + 1]] as const) { g.beginPath(); g.moveTo(x, y); g.lineTo(u, v); g.stroke(); }
+    g.globalCompositeOperation = 'source-over'; g.lineWidth = 2; g.strokeStyle = '#8a8a8a'; g.beginPath(); g.moveTo(2, c + 7); g.quadraticCurveTo(60, c - 2, w - 10, c - 6); g.stroke();
+  })],
+  feuille: [64, 40, trace((g, w, h) => {
+    const c = h / 2, f = g.createLinearGradient(0, 4, 0, h - 4); f.addColorStop(0, '#fff'); f.addColorStop(0.48, '#b4b4b4'); f.addColorStop(0.52, '#808080'); f.addColorStop(1, '#5c5c5c');
+    g.moveTo(3, c + 2); g.bezierCurveTo(16, c - 20, 42, c - 19, w - 3, c - 2); g.bezierCurveTo(42, c + 18, 18, c + 18, 3, c + 2); g.fillStyle = f; g.fill();
+    g.strokeStyle = 'rgba(40,40,40,.75)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(3, c + 2); g.quadraticCurveTo(30, c - 3, w - 6, c - 2); g.stroke();
+  })],
+  petale: [40, 32, trace((g, w, h) => { const f = g.createRadialGradient(w * 0.4, h * 0.35, 2, w / 2, h / 2, w * 0.6); f.addColorStop(0, '#fff'); f.addColorStop(1, '#9c9c9c'); g.moveTo(2, h * 0.55); g.bezierCurveTo(8, 0, w - 8, 0, w - 2, h * 0.36); g.bezierCurveTo(w - 9, h * 0.6, w - 12, h, 14, h - 3); g.closePath(); g.fillStyle = f; g.fill(); })],
+  // Flocons : sucre glace, purée, cristal de sucre
+  'flocon-a': [32, 32, points((x, y) => { const r = Math.hypot(x, y); return doux(1, 0.25, r) * 0.95; })],
+  'flocon-b': [48, 48, points((x, y) => { const a = Math.atan2(y, x), r = Math.hypot(x, y), R = 0.66 + 0.34 * nuage(Math.cos(a) * 1.4 + 3, Math.sin(a) * 1.4 + 8); clarte = 0.72 + 0.3 * (nuage(x * 2.4 + 2, y * 2.4) - 0.4) - 0.24 * y - 0.12 * x; return doux(R, R - 0.24, r); })],
+  'flocon-c': [48, 48, trace((g, w) => { g.translate(w / 2, w / 2); g.lineCap = 'round'; g.strokeStyle = '#fff'; for (let i = 0; i < 6; i++) { g.rotate(Math.PI / 3); g.lineWidth = 3; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -21); g.stroke(); g.lineWidth = 2.2; g.beginPath(); g.moveTo(-6, -18); g.lineTo(0, -11.5); g.lineTo(6, -18); g.stroke(); } })],
+  // Papiers qui volent : deux prospectus
+  'papier-a': [64, 56, trace(g => { polygone(g, [6, 14, 50, 4, 59, 40, 15, 52]); g.fillStyle = '#fbf6ea'; g.fill(); polygone(g, [6, 14, 50, 4, 52.6, 14, 8.4, 24.4]); g.fillStyle = '#d8402f'; g.fill(); g.fillStyle = '#f6c93b'; g.beginPath(); g.arc(24, 36, 7, 0, 7); g.fill(); g.strokeStyle = '#7d766a'; g.lineWidth = 2; g.beginPath(); for (const k of [0, 6, 12]) { g.moveTo(35 + k * 0.25, 26 + k); g.lineTo(51 + k * 0.25, 22.4 + k); } g.stroke(); polygone(g, [6, 14, 50, 4, 59, 40, 15, 52]); g.strokeStyle = 'rgba(70,58,44,.55)'; g.lineWidth = 1.4; g.stroke(); })],
+  'papier-b': [64, 56, trace(g => { g.moveTo(5, 22); g.quadraticCurveTo(26, 2, 58, 12); g.quadraticCurveTo(48, 28, 54, 42); g.quadraticCurveTo(28, 34, 10, 50); g.quadraticCurveTo(14, 34, 5, 22); g.fillStyle = '#fff3c9'; g.fill(); g.strokeStyle = 'rgba(70,58,44,.55)'; g.lineWidth = 1.4; g.stroke(); g.strokeStyle = '#2f7d5b'; g.lineWidth = 5; g.beginPath(); g.moveTo(15, 23); g.quadraticCurveTo(30, 12, 48, 17); g.stroke(); g.strokeStyle = '#8d8676'; g.lineWidth = 1.8; for (const k of [0, 5, 10]) { g.beginPath(); g.moveTo(18, 31 + k); g.quadraticCurveTo(30, 23 + k, 46, 26 + k); g.stroke(); } })],
+  // Sol fendu
+  fissure: [192, 192, trace((g, w) => {
+    const c = w / 2; g.translate(c, c); g.lineCap = g.lineJoin = 'round';
+    for (let i = 0; i < 9; i++) {
+      let a = i / 9 * 6.283 + hasard(i, 2) * 0.5, x = 0, y = 0; const n = 5 + Math.floor(hasard(3, i) * 3), pas = (c - 8) / n * (0.62 + 0.38 * hasard(i, 6)), p = [[0, 0]];
+      for (let k = 0; k < n; k++) { a += (hasard(i, k + 11) - 0.5) * 0.95; x += Math.cos(a) * pas; y += Math.sin(a) * pas; p.push([x, y]); }
+      for (let k = 1; k < p.length; k++) { const f = 1 - k / p.length; g.strokeStyle = `rgba(22,14,9,${0.35 + 0.6 * f})`; g.lineWidth = 1.2 + 6.5 * f; g.beginPath(); g.moveTo(p[k - 1]![0]!, p[k - 1]![1]!); g.lineTo(p[k]![0]!, p[k]![1]!); g.stroke(); }
+      const q = p[2]!, b = a + 1.1; g.lineWidth = 2; g.strokeStyle = 'rgba(22,14,9,.6)'; g.beginPath(); g.moveTo(q[0]!, q[1]!); g.lineTo(q[0]! + Math.cos(b) * 20, q[1]! + Math.sin(b) * 20); g.stroke();
+    }
+  })],
+  // La cloche de verre, qui sert de bouclier
+  cloche: [256, 272, trace((g, w) => {
+    const c = w / 2, b = 232, dome = (k: number) => { g.beginPath(); g.moveTo(c - 112 * k, b); g.bezierCurveTo(c - 122 * k, b - 150 * k, c - 78 * k, b - 190 * k, c, b - 190 * k); g.bezierCurveTo(c + 78 * k, b - 190 * k, c + 122 * k, b - 150 * k, c + 112 * k, b); };
+    g.save(); g.beginPath(); g.ellipse(c, b, 114, 30, 0, 0, 7); g.fillStyle = 'rgba(190,235,255,.16)'; g.fill(); g.lineWidth = 5; g.strokeStyle = 'rgba(225,246,255,.55)'; g.stroke(); g.restore();
+    dome(1); g.ellipse(c, b, 112, 29, 0, 0, Math.PI); g.closePath();
+    const v = g.createRadialGradient(c - 10, b - 74, 30, c, b - 80, 150); v.addColorStop(0, 'rgba(190,232,255,.05)'); v.addColorStop(0.55, 'rgba(178,226,255,.14)'); v.addColorStop(0.8, 'rgba(196,236,255,.42)'); v.addColorStop(1, 'rgba(236,250,255,.85)');
+    g.fillStyle = v; g.fill();
+    dome(1); g.lineWidth = 4.5; g.strokeStyle = 'rgba(240,252,255,.95)'; g.stroke(); dome(0.955); g.lineWidth = 2; g.strokeStyle = 'rgba(150,212,246,.6)'; g.stroke();
+    // Reflets : une grande virgule à gauche, deux petites à droite
+    g.lineCap = 'round'; g.strokeStyle = 'rgba(255,255,255,.88)'; g.lineWidth = 13; g.beginPath(); g.moveTo(c - 88, b - 62); g.bezierCurveTo(c - 88, b - 112, c - 74, b - 142, c - 48, b - 158); g.stroke();
+    g.lineWidth = 8; g.beginPath(); g.moveTo(c - 85, b - 34); g.lineTo(c - 86, b - 40); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.42)'; g.lineWidth = 7; g.beginPath(); g.moveTo(c + 90, b - 34); g.bezierCurveTo(c + 95, b - 72, c + 90, b - 104, c + 74, b - 132); g.stroke();
+    // Socle doré, et le bouton du dessus
+    g.beginPath(); g.ellipse(c, b, 114, 30, 0, 0.02, Math.PI - 0.02); g.lineWidth = 11; g.strokeStyle = 'rgba(96,58,16,.85)'; g.stroke(); g.lineWidth = 7.5; g.strokeStyle = '#f2bd4e'; g.stroke(); g.lineWidth = 2.4; g.strokeStyle = '#fff0bd'; g.beginPath(); g.ellipse(c, b - 2, 113, 29, 0, 0.5, Math.PI - 0.9); g.stroke();
+    const o = g.createRadialGradient(c - 6, 20, 2, c, 26, 20); o.addColorStop(0, '#fffbe0'); o.addColorStop(0.35, '#f8cf63'); o.addColorStop(1, '#a5681c');
+    g.fillStyle = '#b87a24'; g.beginPath(); g.ellipse(c, 44, 13, 5.5, 0, 0, 7); g.fill(); g.fillStyle = o; g.beginPath(); g.arc(c, 26, 16, 0, 7); g.fill(); g.lineWidth = 2.5; g.strokeStyle = 'rgba(84,48,12,.8)'; g.stroke();
+  })],
+  etoile: [64, 64, trace(g => { g.lineJoin = 'round'; etoile(g, 32, 34, 25, 11.5); g.strokeStyle = 'rgba(92,48,8,.9)'; g.lineWidth = 9; g.stroke(); const f = g.createLinearGradient(16, 8, 46, 58); f.addColorStop(0, '#fffbd6'); f.addColorStop(0.45, '#ffd74a'); f.addColorStop(1, '#ee951c'); g.fillStyle = f; g.fill(); g.strokeStyle = '#ffe88f'; g.lineWidth = 2.4; g.stroke(); })],
+  // Signes des états
+  'signe-haut': [64, 64, signe(g => { g.beginPath(); g.moveTo(-15, 3); g.lineTo(0, -14); g.lineTo(15, 3); g.moveTo(0, -12); g.lineTo(0, 17); }, 8)],
+  'signe-bas': [64, 64, signe(g => { g.beginPath(); g.moveTo(-15, -3); g.lineTo(0, 14); g.lineTo(15, -3); g.moveTo(0, 12); g.lineTo(0, -17); }, 8)],
+  'signe-spirale': [64, 64, signe(g => { g.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * 13.4, r = 2 + i * 0.44; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } }, 5)],
+  'signe-cible': [64, 64, signe(g => { g.beginPath(); g.arc(0, 0, 13, 0, 7); for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) { g.moveTo(x * 8, y * 8); g.lineTo(x * 21, y * 21); } }, 5)],
+  'signe-oeil': [64, 64, signe(g => { g.beginPath(); g.moveTo(-20, 0); g.quadraticCurveTo(0, -20, 20, 0); g.quadraticCurveTo(0, 20, -20, 0); g.moveTo(4, 0); g.arc(0, 0, 4, 0, 7); g.moveTo(-17, 17); g.lineTo(17, -17); }, 5)],
+  'signe-muet': [64, 64, signe(g => { g.beginPath(); g.roundRect(-20, -17, 40, 26, 9); g.moveTo(-7, 9); g.lineTo(-10, 19); g.lineTo(3, 9); g.moveTo(-7, -10); g.lineTo(7, 2); g.moveTo(7, -10); g.lineTo(-7, 2); }, 5)],
+  'signe-pas': [64, 64, signe(g => { g.beginPath(); g.moveTo(-9, -18); g.lineTo(-9, 4); g.quadraticCurveTo(-9, 14, 2, 14); g.lineTo(16, 14); g.quadraticCurveTo(17, 4, 6, 1); g.lineTo(3, -18); g.closePath(); }, 5)],
+  'signe-cadenas': [64, 64, signe(g => { g.beginPath(); g.roundRect(-14, -3, 28, 21, 4); g.moveTo(-9, -4); g.lineTo(-9, -9); g.arc(0, -9, 9, Math.PI, 0); g.lineTo(9, -4); }, 5)],
+  'signe-poids': [64, 64, signe(g => { g.beginPath(); g.moveTo(-11, -4); g.lineTo(11, -4); g.lineTo(18, 17); g.lineTo(-18, 17); g.closePath(); g.moveTo(6, -11); g.arc(0, -11, 6, 0, 7); }, 5)],
+  'signe-couronne': [64, 64, signe(g => { g.beginPath(); g.moveTo(-18, 13); g.lineTo(-20, -11); g.lineTo(-9, 0); g.lineTo(0, -16); g.lineTo(9, 0); g.lineTo(20, -11); g.lineTo(18, 13); g.closePath(); }, 5)],
+  'signe-sablier': [64, 64, signe(g => { g.beginPath(); g.moveTo(-13, -18); g.lineTo(13, -18); g.lineTo(-13, 18); g.lineTo(13, 18); g.closePath(); }, 5)],
+  'signe-coeur': [64, 64, signe(g => { g.beginPath(); g.moveTo(0, 17); g.bezierCurveTo(-30, -3, -14, -23, 0, -8); g.bezierCurveTo(14, -23, 30, -3, 0, 17); g.closePath(); g.moveTo(3, -7); g.lineTo(-4, 0); g.lineTo(4, 5); g.lineTo(-1, 12); }, 4)]
+};
+
+// --- Le plan de la feuille, connu avant même de la peindre -----------------------------------------------------------------
+export interface Cadre { /** 0 : formes calculées ; 1 : images peintes de l'atlas « effets ». */ tex: 0 | 1; u0: number; v0: number; u1: number; v1: number; w: number; h: number; /** Point d'appui, de 0 à 1. */ px: number }
+export const CADRES: Cadre[] = [];
+const numeros = new Map<string, number>(), places = new Map<string, [number, number]>();
+{
+  let x = MARGE, y = MARGE, rang = 0;
+  for (const [nom, [w, h]] of Object.entries(PEINTRES).sort((a, b) => b[1][1] - a[1][1] || b[1][0] - a[1][0])) {
+    if (x + w + MARGE > COTE) { x = MARGE; y += rang + MARGE * 2; rang = 0; }
+    places.set(nom, [x, y]); rang = Math.max(rang, h);
+    numeros.set(nom, CADRES.push({ tex: 0, u0: x / COTE, v0: 1 - y / COTE, u1: (x + w) / COTE, v1: 1 - (y + h) / COTE, w, h, px: 0.5 }) - 1);
+    x += w + MARGE * 2;
+  }
+  if (y + rang > COTE) throw new Error('La feuille des formes déborde');
+}
+/** Numéro d'une forme calculée (« halo ») ou d'une image peinte (« fx-flamme »). */
+export function cadre(nom: string): number {
+  let n = numeros.get(nom);
+  if (n === undefined) {
+    const i = image(nom);
+    if (!i) throw new Error(`Forme inconnue : ${nom}`);
+    numeros.set(nom, (n = CADRES.push({ tex: 1, u0: i.x / i.tl, v0: 1 - i.y / i.th, u1: (i.x + i.w) / i.tl, v1: 1 - (i.y + i.h) / i.th, w: i.w, h: i.h, px: i.piedX / i.w }) - 1));
+  }
+  return n;
+}
+
+/** Peint la feuille des formes, une fois. La toile est gardée en mémoire : Phaser la renvoie lui-même après une perte du contexte graphique. */
+export function creerFormes(scene: Phaser.Scene): void {
+  if (scene.textures.exists(FORMES)) return;
+  const t = scene.textures.createCanvas(FORMES, COTE, COTE)!;
+  for (const [nom, [w, h, f]] of Object.entries(PEINTRES)) { const [x, y] = places.get(nom)!; f(t.context, x, y, w, h); t.add(nom, 0, x, y, w, h); }
+  t.refresh();
+}

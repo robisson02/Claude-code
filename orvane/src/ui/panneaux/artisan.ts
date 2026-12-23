@@ -17,7 +17,7 @@ import { definirPanneau, type Contexte } from '../panneaux';
 import { effetSecondaire, iconeCarac, nomCarac, nomDeClasse, nomElement, sensCarac, texteStat, triees, unite, valeursDe, type Stats } from './artisan/mots';
 import { NUANCIERS, REGLAGES, avecCouleur, choixCouleur, couleurDe } from './artisan/apparence';
 import { blocPanoplie } from './artisan/panoplie';
-import { dire, etatDe, repeter } from './artisan/pieces';
+import { deuxColonnes, dire, etatDe, repeter } from './artisan/pieces';
 
 type Onglet = 'valeurs' | 'panoplies' | 'apparence' | 'titre';
 type Lieu = Element | 'victuailles';
@@ -38,7 +38,7 @@ definirPanneau<{ onglet?: Onglet }>({
     c.bande.append(onglets<Onglet>([
       { id: 'valeurs', texte: 'Caractéristiques', badge: e.onglet === 'valeurs' ? null : reste || null }, { id: 'panoplies', texte: 'Panoplies' }, { id: 'apparence', texte: 'Apparence' }, { id: 'titre', texte: 'Titre' }
     ], e.onglet, o => { e.onglet = o; c.rafraichir(); c.corps.scrollTop = 0; }));
-    c.corps.classList.add('corps--deux');
+    deuxColonnes(c);
     ({ valeurs: ongletValeurs, panoplies: ongletPanoplies, apparence: ongletApparence, titre: ongletTitre })[e.onglet](c, e, a);
   }
 });

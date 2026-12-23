@@ -16,7 +16,7 @@ import { SolPeint } from './sol/peintre';
 export type Qualite = 'haute' | 'normale' | 'basse';
 export interface OptionsVue { qualite: Qualite; /** Pixels d'écran par pixel de page. */ densite: number }
 
-interface DecorVu { pose: DecorPose; image: Phaser.GameObjects.Image; haut: boolean; alpha: number; vise: number; souple: number }
+interface DecorVu { pose: DecorPose; image: Phaser.GameObjects.Image; haut: boolean; alpha: number; vise: number; souple: number; gene: boolean }
 interface Flottant { o: Phaser.GameObjects.BitmapText; x: number; y: number; dx: number; debut: number; duree: number; taille: number; cible: string; pion: Pion | null }
 export interface OptionsFlottant { teinte?: number; corps?: number; duree?: number; retard?: number }
 /** Une chose posée sur la carte (récolte, passage, coffre…), avec son ombre. */
@@ -69,7 +69,7 @@ export class VueCarte implements Terrain {
       // Deux arbres pareils n'ont jamais tout à fait la même lumière
       const g = 1 - 0.09 * alea(d.case[0], d.case[1]), r = Math.round(255 * g), b = Math.round(255 * (g - 0.02 + 0.04 * alea(d.case[1], d.case[0])));
       i.setTint((r << 16) | (Math.round(255 * Math.min(1, g + 0.01)) << 8) | Math.min(255, b));
-      this.decors.push({ pose: d, image: i, haut: d.h > 74, alpha: 1, vise: 1, souple: this.options.qualite === 'haute' && PLANTES.test(d.id) ? 0.006 + 0.5 / d.h : 0 });
+      this.decors.push({ pose: d, image: i, haut: d.h > 74, alpha: 1, vise: 1, souple: this.options.qualite === 'haute' && PLANTES.test(d.id) ? 0.006 + 0.5 / d.h : 0, gene: false });
     }
   }
 
@@ -129,6 +129,15 @@ export class VueCarte implements Terrain {
   }
 
   // --- Vie ----------------------------------------------------------------------------------------------------------------
+  /** Ces cases doivent se voir (portée d'un sort, places de départ) : ce qui se dresse devant elles s'efface tant qu'on en a besoin. */
+  degager(cases: readonly Case[]): void {
+    const pts = cases.map(c => ({ ...this.point(c), prof: profondeur(c[0], c[1], 5) }));
+    for (const d of this.decors) {
+      if (!d.haut) continue;
+      const q = d.pose, x0 = q.x - q.piedX + q.w * 0.1, x1 = x0 + q.w * 0.8, y0 = q.y - q.h * 0.94;
+      d.gene = pts.some(p => p.prof < q.prof && p.x > x0 && p.x < x1 && p.y > y0 && p.y < q.y - 8);
+    }
+  }
   /** Les grands décors s'effacent devant les personnages et la case pointée. */
   private majDecors(t: number, dt: number): void {
     if (++this.compteur % 4 === 0) {
@@ -137,7 +146,7 @@ export class VueCarte implements Terrain {
       for (const d of this.decors) {
         if (!d.haut) continue;
         const q = d.pose, x0 = q.x - q.piedX + q.w * 0.14, x1 = x0 + q.w * 0.72, y0 = q.y - q.h * 0.94, y1 = q.y - 14;
-        d.vise = pions.some(p => p.prof < q.prof && p.b.x + p.b.w * 0.7 > x0 && p.b.x + p.b.w * 0.3 < x1 && p.b.y + p.b.h * 0.85 > y0 && p.b.y + p.b.h * 0.3 < y1) ? 0.36 : 1;
+        d.vise = d.gene ? 0.3 : pions.some(p => p.prof < q.prof && p.b.x + p.b.w * 0.7 > x0 && p.b.x + p.b.w * 0.3 < x1 && p.b.y + p.b.h * 0.85 > y0 && p.b.y + p.b.h * 0.3 < y1) ? 0.36 : 1;
       }
     }
     for (const d of this.decors) {
@@ -154,12 +163,17 @@ export class VueCarte implements Terrain {
     for (const f of this.suite) f(t, dt);
   }
 
-  detruire(): void {
-    if (this.detruite) return;
-    this.detruite = true;
+  /** Enlève tout ce qui n'est pas le décor : une autre scène reprend la même carte. */
+  vider(): void {
     for (const p of this.pions.values()) p.detruire(); this.pions.clear();
     for (const o of [...this.objets]) o.detruire();
     for (const f of this.flottants) f.o.destroy(); this.flottants.length = 0;
+    this.calques.toutEffacer(); this.degager([]); this.pointee = null; this.vitesse = 1; this.camera.suivre(null);
+  }
+  detruire(): void {
+    if (this.detruite) return;
+    this.vider();
+    this.detruite = true;
     for (const d of this.decors) d.image.destroy(); this.decors.length = 0;
     this.calques.detruire(); this.suite.clear(); this.sol?.detruire();
   }

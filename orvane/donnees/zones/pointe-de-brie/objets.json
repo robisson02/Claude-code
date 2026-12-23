@@ -1,0 +1,418 @@
+[
+  {
+    "id": "ecaille-mal-elevee",
+    "nom": "Écaille mal élevée",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 30,
+    "prix": 45,
+    "texte": "Pose-la à plat : elle se relève. Par pur esprit de contradiction.",
+    "icone": { "forme": "ecaille", "couleurs": ["#6E8FA3", "#D9C9A3"] }
+  },
+  {
+    "id": "pince-monseigneur",
+    "nom": "Pince-monseigneur",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 30,
+    "prix": 45,
+    "texte": "Elle ouvre toutes les portes. Appelle-la Monseigneur, elle ira plus vite.",
+    "icone": { "forme": "pince", "couleurs": ["#C4532F", "#3B2E2C"] }
+  },
+  {
+    "id": "coquille-farceuse",
+    "nom": "Coquille farceuse",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 30,
+    "prix": 45,
+    "texte": "On y entend la mer. C'est la coquille qui l'imite, et elle force un peu.",
+    "icone": { "forme": "coquillage", "couleurs": ["#D9C7A0", "#6E8F5A"] }
+  },
+  {
+    "id": "gras-du-bras",
+    "nom": "Gras du bras",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 30,
+    "prix": 45,
+    "texte": "Le seul morceau de l'étoile qui n'ait jamais fait la roue.",
+    "icone": { "forme": "saucisse", "couleurs": ["#B5432B", "#F0A55A"] }
+  },
+  {
+    "id": "ordonnance-illisible",
+    "nom": "Ordonnance illisible",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 30,
+    "prix": 45,
+    "texte": "« Prendre trois… » Trois quoi ? « … avant le… » Le quoi ? Bon courage.",
+    "icone": { "forme": "parchemin", "couleurs": ["#F4EEDD", "#E5825A"] }
+  },
+  {
+    "id": "perle-de-cancre",
+    "nom": "Perle de cancre",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 33,
+    "prix": 150,
+    "texte": "Trouvée tout au fond, près du radiateur.",
+    "icone": { "forme": "perle", "couleurs": ["#F2ECE4", "#C3A9D6"] }
+  },
+  {
+    "id": "perle-d-appel",
+    "nom": "Perle d'appel",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 33,
+    "prix": 300,
+    "texte": "Elle brille, on entre, et on ressort avec trois seaux et une bâche.",
+    "icone": { "forme": "perle", "couleurs": ["#FFF6E4", "#F0A24A"] }
+  },
+  {
+    "id": "lieu-commun",
+    "nom": "Lieu commun",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 28,
+    "prix": 20,
+    "texte": "« Il fait frais pour la saison. » Il le dit toute l'année.",
+    "icone": { "forme": "nageoire", "couleurs": ["#8FA3A6", "#E9E4D6"] }
+  },
+  {
+    "id": "craie-dit-a-long-terme",
+    "nom": "Craie-dit à long terme",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 30,
+    "prix": 20,
+    "texte": "On note ce soir, on paie plus tard. L'ardoise a une très bonne mémoire.",
+    "icone": { "forme": "craie", "couleurs": ["#FAF8F0", "#C9C3B2"] }
+  },
+  {
+    "id": "feuille-de-pissen-littoral",
+    "nom": "Feuille de pissen-littoral",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 31,
+    "prix": 25,
+    "texte": "Salée d'avance. La mer a toujours eu la main lourde.",
+    "icone": { "forme": "feuille", "couleurs": ["#4F8F7A", "#F2C93A"] }
+  },
+  {
+    "id": "bout-de-mat-chin",
+    "nom": "Bout de mât-chin",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 33,
+    "prix": 25,
+    "texte": "Mais si, tu sais bien : le truc, au milieu du bateau. Le bout du mât-chin.",
+    "icone": { "forme": "buche", "couleurs": ["#C9A06A", "#7E5A3A"] }
+  },
+  {
+    "id": "cle-de-huit",
+    "nom": "Clé de Huit",
+    "type": "cle",
+    "niveau": 32,
+    "prix": 240,
+    "texte": "Elle ouvre tout ce qui ferme à huit heures. Sauf à huit heures.",
+    "icone": { "forme": "cle", "couleurs": ["#F08A3C", "#3B4A63"] }
+  },
+  {
+    "id": "bonnet-a-pompon-l-eveque",
+    "nom": "Bonnet à Pompon-l'Évêque",
+    "type": "equipement",
+    "niveau": 32,
+    "prix": 950,
+    "texte": "Le pompon sent un peu. C'est à ça qu'on voit qu'il est à point.",
+    "icone": { "forme": "bonnet", "couleurs": ["#EFE3C8", "#2F7F86"], "motif": "rayures", "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "S": [14, 22], "fauxFuyant": [2, 4], "levure": [4, 6] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-brie-coleur",
+      "apparence": { "forme": "bonnet", "couleurs": ["#EFE3C8", "#2F7F86"], "motif": "rayures", "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "cire-jaune-d-oeuf",
+    "nom": "Ciré Jaune d'Œuf",
+    "type": "equipement",
+    "niveau": 33,
+    "prix": 980,
+    "texte": "Imperméable dehors, coulant dedans. Trois minutes, pas une de plus.",
+    "icone": { "forme": "veste", "couleurs": ["#EFE3C8", "#2F7F86"] },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "S": [15, 23], "fauxFuyant": [2, 4], "victuailles": [37, 56] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-brie-coleur",
+      "apparence": { "forme": "veste", "couleurs": ["#EFE3C8", "#2F7F86"] }
+    }
+  },
+  {
+    "id": "ancre-de-seiche",
+    "nom": "Ancre de Seiche",
+    "type": "equipement",
+    "niveau": 31,
+    "prix": 910,
+    "texte": "Elle n'a jamais retenu un bateau, mais elle a signé de très belles lettres.",
+    "icone": { "forme": "medaille", "couleurs": ["#EFE3C8", "#2F7F86"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "S": [14, 21], "fauxFuyant": [2, 4], "coupDeMaitre": [1, 1] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-brie-coleur"
+    }
+  },
+  {
+    "id": "bague-de-perle-impinpin",
+    "nom": "Bague de Perle-Impinpin",
+    "type": "equipement",
+    "niveau": 30,
+    "prix": 880,
+    "texte": "Guérit de tout, sauf de l'envie d'en avoir une deuxième.",
+    "icone": { "forme": "bague", "couleurs": ["#EFE3C8", "#2F7F86"] },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "S": [20, 31], "fauxFuyant": [2, 3] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-brie-coleur"
+    }
+  },
+  {
+    "id": "noeud-plat-du-jour",
+    "nom": "Nœud Plat du Jour",
+    "type": "equipement",
+    "niveau": 29,
+    "prix": 850,
+    "texte": "Il change tous les midis. Aujourd'hui : comme hier, avec du persil.",
+    "icone": { "forme": "cordon", "couleurs": ["#EFE3C8", "#2F7F86"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "S": [13, 20], "fauxFuyant": [2, 3], "conservationS": [2, 3] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-brie-coleur",
+      "apparence": { "forme": "cordon", "couleurs": ["#EFE3C8", "#2F7F86"] }
+    }
+  },
+  {
+    "id": "bottes-de-sept-lieus",
+    "nom": "Bottes de Sept Lieus",
+    "type": "equipement",
+    "niveau": 28,
+    "prix": 810,
+    "texte": "Sept lieus par paire : trois à gauche, trois à droite, et un qui marche devant.",
+    "icone": { "forme": "bottes", "couleurs": ["#EFE3C8", "#2F7F86"], "motif": "ecailles" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "S": [13, 20], "fauxFuyant": [4, 7] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-brie-coleur",
+      "apparence": { "forme": "bottes", "couleurs": ["#EFE3C8", "#2F7F86"], "motif": "ecailles" }
+    }
+  },
+  {
+    "id": "perle-ruque",
+    "nom": "Perle-Ruque",
+    "type": "equipement",
+    "niveau": 33,
+    "prix": 1480,
+    "texte": "Huit cents perles, pas un cheveu. Évite de te pencher : ça roule.",
+    "icone": { "forme": "serre-tete", "couleurs": ["#5B4A75", "#F0A24A"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "C": [16, 25], "ouverture": [40, 62], "levure": [4, 6] },
+      "qualite": "boss",
+      "panoplie": "panoplie-des-trois-huit",
+      "apparence": { "forme": "serre-tete", "couleurs": ["#5B4A75", "#F0A24A"] }
+    }
+  },
+  {
+    "id": "tablier-rideau-de-mer",
+    "nom": "Tablier Rideau-de-Mer",
+    "type": "equipement",
+    "niveau": 33,
+    "prix": 1480,
+    "texte": "Baissé, il dit « Fermé ». Levé, on voit tes genoux.",
+    "icone": { "forme": "tablier", "couleurs": ["#5B4A75", "#F0A24A"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "C": [16, 25], "ouverture": [40, 62], "victuailles": [40, 62] },
+      "qualite": "boss",
+      "panoplie": "panoplie-des-trois-huit",
+      "apparence": { "forme": "tablier", "couleurs": ["#5B4A75", "#F0A24A"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "croix-d-huitre-mer",
+    "nom": "Croix d'Huître-Mer",
+    "type": "equipement",
+    "niveau": 33,
+    "prix": 1480,
+    "texte": "Décernée pour trente ans de fermeture sans interruption.",
+    "icone": { "forme": "medaille", "couleurs": ["#5B4A75", "#F0A24A"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "C": [16, 25], "ouverture": [40, 62], "coupDeMaitre": [1, 2] },
+      "qualite": "boss",
+      "panoplie": "panoplie-des-trois-huit"
+    }
+  },
+  {
+    "id": "harpon-ctuel",
+    "nom": "Harpon-ctuel",
+    "type": "equipement",
+    "niveau": 33,
+    "prix": 1480,
+    "texte": "Il pointe le matin, il pointe le soir. Entre les deux, il pique.",
+    "icone": { "forme": "harpon", "couleurs": ["#5B4A75", "#F0A24A"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "C": [24, 37], "ouverture": [40, 62] },
+      "qualite": "boss",
+      "panoplie": "panoplie-des-trois-huit",
+      "apparence": { "forme": "harpon", "couleurs": ["#5B4A75", "#F0A24A"] },
+      "outil": {
+        "famille": "harpon",
+        "attaque": {
+          "id": "harpon-ctuel.pique-a-l-heure",
+          "nom": "Piqué à l'heure",
+          "emplacement": 0,
+          "niveau": 33,
+          "element": "C",
+          "cm": 4,
+          "rayon": { "min": 2, "max": 5, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "C", "puissance": 2.05 }],
+          "texte": "Il part à l'heure, il arrive à l'heure. C'est toujours la cible qui est en retard."
+        }
+      }
+    }
+  },
+  {
+    "id": "petit-morse-ceau",
+    "nom": "Petit Morse-ceau",
+    "type": "equipement",
+    "niveau": 30,
+    "prix": 660,
+    "texte": "Il fond dès qu'on le regarde gentiment. Alors on le regarde de travers, et ça le fait fondre aussi.",
+    "icone": { "forme": "mascotte", "couleurs": ["#F08A3C", "#EFE3C8"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "victuailles": [58, 89], "remontant": [3, 4] },
+      "qualite": "soigne",
+      "mascotte": { "dessin": "petit-morse-ceau" }
+    }
+  },
+  {
+    "id": "tranche-de-brume",
+    "nom": "Tranche de brume",
+    "texte": "Épaisse d'un doigt. On ne voit plus lequel.",
+    "type": "quete",
+    "niveau": 29,
+    "prix": 0,
+    "icone": { "forme": "fromage-part", "couleurs": ["#EDF1EF", "#B4C2C6"] }
+  },
+  {
+    "id": "panier-d-objets-trouves",
+    "nom": "Panier d'objets trouvés",
+    "texte": "Trouvés avant d'être perdus. C'est bien là le problème.",
+    "type": "quete",
+    "niveau": 31,
+    "prix": 0,
+    "icone": { "forme": "panier", "couleurs": ["#F08A3C", "#2F7F86"] }
+  },
+  {
+    "id": "pain-perdu-en-mer",
+    "nom": "Pain perdu en mer",
+    "texte": "On l'a repêché ce matin, doré des deux côtés. Il refuse de dire où il était.",
+    "type": "consommable",
+    "niveau": 28,
+    "prix": 25,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#F08A3C", "#2F7F86"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 63 }], "parCombat": 3 }
+  },
+  {
+    "id": "bouillabaisse-maree",
+    "nom": "Bouillabaisse-marée",
+    "texte": "Deux fois par jour, elle se retire du bol. Attends un peu : elle revient.",
+    "type": "consommable",
+    "niveau": 30,
+    "prix": 45,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#F08A3C", "#2F7F86"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 270 }] }
+  },
+  {
+    "id": "filet-de-sole-itude",
+    "nom": "Filet de sole-itude",
+    "texte": "Se mange seul, face à la mer. À deux, c'est un autre plat, et il est très bon aussi.",
+    "type": "consommable",
+    "niveau": 32,
+    "prix": 95,
+    "icone": { "forme": "tarte", "couleurs": ["#F08A3C", "#2F7F86"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "fauxFuyant", "valeur": 4, "minutes": 12 }] }
+  },
+  {
+    "id": "louche-a-babord",
+    "nom": "Louche à bâbord",
+    "type": "equipement",
+    "niveau": 29,
+    "prix": 630,
+    "texte": "Elle te sert à droite en regardant à gauche.",
+    "icone": { "forme": "louche", "couleurs": ["#F08A3C", "#2F7F86"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "F": [18, 28], "victuailles": [30, 46] },
+      "qualite": "soigne",
+      "apparence": { "forme": "louche", "couleurs": ["#F08A3C", "#2F7F86"] },
+      "outil": {
+        "famille": "louche",
+        "attaque": {
+          "id": "louche-a-babord.coup-de-louche",
+          "nom": "Coup de louche",
+          "emplacement": 0,
+          "niveau": 29,
+          "element": "F",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "F", "puissance": 2.25 }],
+          "texte": "Une bonne portion, et du rab."
+        }
+      }
+    }
+  },
+  {
+    "id": "medaille-de-sauve-tartine",
+    "nom": "Médaille de sauve-tartine",
+    "type": "equipement",
+    "niveau": 31,
+    "prix": 690,
+    "texte": "Pour une tartine rattrapée au vol, côté beurre, par temps de brume.",
+    "icone": { "forme": "medaille", "couleurs": ["#F08A3C", "#2F7F86"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "T": [13, 19], "victuailles": [32, 49], "coupDeMaitre": [1, 1] },
+      "qualite": "soigne"
+    }
+  }
+]

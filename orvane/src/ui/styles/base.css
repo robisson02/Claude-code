@@ -47,15 +47,17 @@
 @keyframes annonce-part { to { opacity: 0; transform: translate(-50%, -62%) scale(.94); } }
 
 /* --- L'écriteau d'arrivée --- */
-.arrivee { position: absolute; left: 50%; top: calc(var(--haut) + 148px); display: grid; justify-items: center; gap: 1px; min-width: 190px; max-width: 84%; padding: 11px 26px 13px; text-align: center; color: #FBF3DF; border-radius: 9px; transform: translateX(-50%); transform-origin: 50% -150px;
+.arrivee { position: absolute; left: 0; right: 0; top: calc(var(--haut) + 172px); display: grid; justify-items: center; gap: 1px; width: max-content; min-width: 190px; max-width: 84%; margin: 0 auto; padding: 11px 26px 13px; text-align: center; color: #FBF3DF; border-radius: 9px; transform-origin: 50% -150px;
   background: url('/ressources/ui/ardoise.webp') #2D3236; background-size: 300px; box-shadow: inset 0 0 22px rgb(0 0 0 / .55), 0 0 0 5px #6B4326, 0 0 0 6.5px #D0A264, 0 9px 18px rgb(15 8 0 / .5); animation: arrivee-descend .5s cubic-bezier(.25, 1.3, .45, 1) both; }
 .arrivee::before, .arrivee::after { content: ''; position: absolute; bottom: calc(100% + 5px); height: 240px; width: 5px; border-radius: 3px; background: repeating-linear-gradient(155deg, #E3C28C 0 4px, #9A7340 4px 7px); box-shadow: 1px 1px 2px rgb(0 0 0 / .45); }
 .arrivee::before { left: 22%; } .arrivee::after { right: 22%; }
 .arrivee.part { animation: arrivee-remonte .26s ease-in both; }
 .arrivee__titre { font: 800 1.42rem/1.12 var(--titre); text-shadow: 0 0 9px rgb(255 255 255 / .22), 0 1px 2px #000; text-wrap: balance; }
 .arrivee__sous { font-size: .94rem; color: #EBCB90; }
-@keyframes arrivee-descend { from { transform: translate(-50%, -260px) rotate(2deg); } 60% { transform: translate(-50%, 6px) rotate(-1.2deg); } }
-@keyframes arrivee-remonte { to { transform: translate(-50%, -280px); } }
+@keyframes arrivee-descend { from { transform: translateY(-300px) rotate(2deg); } 60% { transform: translateY(6px) rotate(-1.2deg); } }
+@keyframes arrivee-remonte { to { transform: translateY(-310px); } }
+/* Écran large : le milieu du haut est libre, l'écriteau y pend plus court, à gauche de la barre d'outils. */
+@media (min-width: 640px) { .arrivee { right: 70px; top: calc(var(--haut) + 64px); } }
 
 /* --- Les fenêtres qui attendent une réponse --- */
 .boite-voile { position: absolute; inset: 0; display: grid; place-items: center; padding: calc(34px + var(--haut)) 18px calc(18px + var(--bas)); background: rgb(10 20 16 / .58); animation: fondu .16s both; }

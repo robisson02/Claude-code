@@ -52,7 +52,7 @@ export function creerArdoise(annuler: () => void): { racine: HTMLElement; maj(v:
         const portee = moi && infos.moi && sort ? sort.rayon.max + (sort.rayon.modifiable ? Math.max(0, moi.carac.rayon) : 0) : sort?.rayon.max;
         redessiner(JSON.stringify([infos.choisi, phrase, portee]), () => [
           tete(icone(), nom, sort ? faitsSort(sort, portee) : ''), sort?.texte ? h('p.dit__effet', null, fr(sort.texte)) : objet?.texte ? h('p.dit__effet', null, fr(objet.texte)) : null,
-          h('p.dit__phrase', null, fr(phrase || 'Touche une case dorée.'))]);
+          h('p.dit__phrase', null, fr(phrase || 'Touche une case bleue.'))]);
       } else redessiner(phrase, () => h('p.dit__phrase', null, fr(phrase)));
     }
   };

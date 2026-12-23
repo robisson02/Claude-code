@@ -9,6 +9,8 @@ export interface Defilement<T> {
   /** Durée d'affichage, en ms, selon le nombre de choses qui attendent derrière. */
   duree(x: T, attente: number): number;
   pareil(a: T, b: T): boolean;
+  /** Passe même quand la file est retenue : l'entrée d'un boss n'attend pas la fin du combat. */
+  urgente(x: T): boolean;
   plusTard(f: () => void, ms: number): void;
 }
 
@@ -35,7 +37,7 @@ export class FileDAttente<T> {
   get longueur(): number { return this.attente.length + (this.montree ? 1 : 0); }
 
   private suivante(): void {
-    const x = this.retenue ? undefined : this.attente.shift();
+    const i = this.retenue ? this.attente.findIndex(a => this.o.urgente(a)) : 0, x = i < 0 ? undefined : this.attente.splice(i, 1)[0];
     if (x === undefined) { if (this.montree) { this.montree = null; this.o.cacher(); } return; }
     const d = this.o.duree(x, this.attente.length);
     this.montree = x;

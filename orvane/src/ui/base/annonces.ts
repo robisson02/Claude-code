@@ -31,12 +31,13 @@ const file = new FileDAttente<Annonce>({
   cacher() { partir(affiche); affiche = null; },
   duree: (_, attente) => (attente > 1 ? DUREE_PRESSEE : DUREE),
   pareil: (a, b) => a.titre === b.titre && a.genre === b.genre,
+  urgente: a => a.genre === 'boss',
   plusTard: (f, ms) => { setTimeout(f, ms); }
 });
 
 export const annonce = (titre: string, sousTitre = '', genre: GenreAnnonce = 'succes'): void => { file.ajouter({ titre: fr(titre), sous: fr(sousTitre), genre }); };
 const retenues = new Set<string>();
-/** Pendant un combat, l'addition, le titre… les annonces attendent. `qui` : l'écran qui les retient, puis les relâche. */
+/** Pendant un combat, l'addition, le titre… les annonces attendent, sauf l'entrée d'un boss. `qui` : l'écran qui les retient, puis les relâche. */
 export function retenirAnnonces(qui: string, oui: boolean): void {
   if (oui) retenues.add(qui); else retenues.delete(qui);
   file.retenir(retenues.size > 0);
@@ -45,11 +46,11 @@ export function retenirAnnonces(qui: string, oui: boolean): void {
 export const annoncesDites = (genres: GenreAnnonce[]): void => file.oublier(a => genres.includes(a.genre));
 
 let ecriteau: HTMLElement | null = null, minuterie = 0;
-/** L'écriteau descend, donne le nom du lieu, et remonte. Une nouvelle arrivée remplace l'ancienne. */
+/** L'écriteau descend derrière le HUD (ses cordes ne barrent rien), donne le nom du lieu, et remonte. Une nouvelle arrivée remplace l'ancienne. */
 export function arrivee(titre: string, sousTitre = ''): void {
   clearTimeout(minuterie);
   partir(ecriteau);
   ecriteau = h('div.arrivee', { role: 'status' }, h('strong.arrivee__titre', null, fr(titre)), sousTitre ? h('span.arrivee__sous', null, fr(sousTitre)) : null);
-  couche('annonces').append(ecriteau);
+  couche('hud').prepend(ecriteau);
   minuterie = window.setTimeout(() => { partir(ecriteau); ecriteau = null; }, 1600);
 }

@@ -114,7 +114,7 @@ export function placer(etat: Etat, id: string, cs: Case): ResultatAction {
   if (!c) return refus('Combattant inconnu');
   if (c.genre !== 'artisan') return refus('Seuls les artisans choisissent leur case');
   if (!estCase(cs)) return refus('Case invalide');
-  if (!departsArtisans(etat).some(k => meme(k, cs))) return refus('Il faut choisir une case de départ dorée');
+  if (!departsArtisans(etat).some(k => meme(k, cs))) return refus('Il faut choisir une case de départ bleue');
   const o = occupantReel(etat, cs), ev: Evenement[] = [];
   if (o === c) return reussite([]);
   if (o && o.genre !== 'artisan') return refus('Case déjà prise');

@@ -8,7 +8,7 @@ describe('les annonces', () => {
   const tour = () => prevus.shift()?.();
   beforeEach(() => {
     vues = []; prevus = []; cachees = 0;
-    file = new FileDAttente<string>({ montrer: x => { vues.push(x); }, cacher: () => { cachees++; }, duree: () => 100, pareil: (a, b) => a === b, plusTard: f => { prevus.push(f); } });
+    file = new FileDAttente<string>({ montrer: x => { vues.push(x); }, cacher: () => { cachees++; }, duree: () => 100, pareil: (a, b) => a === b, urgente: x => x === 'boss', plusTard: f => { prevus.push(f); } });
   });
 
   it('passent une par une, dans l\'ordre, puis l\'écran se libère', () => {
@@ -31,6 +31,14 @@ describe('les annonces', () => {
     expect(vues).toEqual(['niveau']);
     file.retenir(false);
     expect(vues).toEqual(['niveau', 'succès']);
+  });
+  it('laissent entrer un boss en plein combat, sans relâcher les autres', () => {
+    file.retenir(true); file.ajouter('niveau'); file.ajouter('boss');
+    expect(vues).toEqual(['boss']);
+    tour();
+    expect(vues).toEqual(['boss']);
+    file.retenir(false);
+    expect(vues).toEqual(['boss', 'niveau']);
   });
   it('oublient ce que l\'addition a déjà dit', () => {
     file.retenir(true); file.ajouter('niveau'); file.ajouter('zone');

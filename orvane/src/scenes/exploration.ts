@@ -101,12 +101,12 @@ export class Exploration implements Tenant {
     p.ciel?.heure(monde.heure(jeu.compte.monde.temps).heure);
     this.ambiance(carte);
     this.occupe = false; this.derniereCase = this.moi!.case; this.signature = signatureBrigade();
-    await p.devoiler();
-    if (n !== this.entree) return;
-    if (o.arrivee !== false) {
+    // On peut déjà jouer pendant que l'image s'éclaire
+    void p.devoiler().then(() => {
+      if (n !== this.entree || o.arrivee === false) return;
       const z = D.zone(carte.zone), c = monde.coordonnees(carte.id);
       ui.arrivee(carte.nom, `${z.nom}${c && jeu.compte.options.coordonnees !== false ? ` (${c[0]}, ${c[1]})` : ''}`);
-    }
+    });
   }
 
   /** Rend le plateau : on part au combat ou au titre. */

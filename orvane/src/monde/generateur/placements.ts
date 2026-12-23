@@ -69,15 +69,15 @@ export function placer(e: Ebauche, voulus?: { a: number[]; m: number[] }): VieEt
   const voisin = (i: number, f: (q: number) => boolean): number => { for (let k = i * 4; k < i * 4 + 4; k++) { const q = VOISINES[k]!; if (q >= 0 && f(q)) return q; } return -1; };
 
   // ---------- Passages ----------
-  const passages: Vie['passages'] = [], poses: number[] = [];
-  const inscrire = (k: number, i: number, acces: number): void => { passages.push({ passage: ctx.passages[k]!.passage, case: caseDe(i), acces: caseDe(acces) }); t.marquer(acces, ACCES); poses.push(i); if (!t.dessus[i]) vue.dresser(i, 60, 80); };
+  const passages: Vie['passages'] = [], poses: number[] = [], devants = [e.scenes.four?.acces, e.scenes.porte?.acces];
+  const inscrire = (k: number, i: number, acces: number): void => { passages.push({ passage: ctx.passages[k]!.passage, case: caseDe(i), acces: caseDe(acces) }); t.marquer(acces, ACCES); poses.push(i); devants.push(acces); if (!t.dessus[i]) vue.dresser(i, 60, 80); };
   const SEUILS: readonly MoyenVoyage[] = ['porte', 'escalier', 'monte-plats', 'cloche', 'passe-plat'];
   ctx.passages.forEach((p, k) => {
     const scene = p.moyen === 'four-banal' ? e.scenes.four : p.moyen === 'porte' || (SEUILS.includes(p.moyen) && ctx.role === 'entree-donjon') ? e.scenes.porte : undefined;
     if (scene && !poses.includes(scene.i) && accessible(scene.acces)) return inscrire(k, scene.i, scene.acces);
     if (p.moyen === 'porte' && !p.case && !clos) {
       // La porte d'une maison : on se tient devant
-      const mur = (q: number): number => voisin(q, w => t.t[w] === PLEIN && t.pose(w)?.genre === 'maison'), loin = (q: number): number => Math.hypot(CU[q]! - e.centre.u, CV[q]! - e.centre.v), devant = e.places.filter(x => x.genre === 'maison' && passe(x.i) && !t.a(x.i, ACCES) && mur(x.i) >= 0).sort((a, b) => loin(a.i) + 12 * cache[a.i]! - loin(b.i) - 12 * cache[b.i]!)[alea.entier(0, 1)];
+      const mur = (q: number): number => voisin(q, w => { const m = t.pose(w); return !!m && m.ex > 1 && (m.genre === 'maison' || m.id === e.cat.maison.id); }), loin = (q: number): number => Math.hypot(CU[q]! - e.centre.u, CV[q]! - e.centre.v), devant = e.places.filter(x => x.genre === 'maison' && passe(x.i) && !devants.includes(x.i) && mur(x.i) >= 0).sort((a, b) => loin(a.i) + 12 * cache[a.i]! - loin(b.i) - 12 * cache[b.i]!)[alea.entier(0, 1)];
       if (devant) return inscrire(k, mur(devant.i), devant.i);
     }
     let i = p.case ? indice(p.case[0] + ctx.decalage[0], p.case[1] + ctx.decalage[1]) : -1;

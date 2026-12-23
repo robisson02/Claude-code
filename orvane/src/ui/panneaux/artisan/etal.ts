@@ -46,6 +46,7 @@ export function etal(c: Contexte<unknown>, e: EtatEtal, articles: readonly Artic
     e.n = 1;
     for (const b of hote.querySelectorAll<HTMLElement>('.article')) b.setAttribute('aria-pressed', String(b.dataset.cle === `article-${e.article}`));
     enMain();
+    cote.scrollTop = 0;
   };
   const remplir = () => {
     const nom = (x: Article, y: Article) => x.def.nom.localeCompare(y.def.nom, 'fr');

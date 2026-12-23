@@ -63,6 +63,8 @@ export class Plateau {
   /** Ouvre une carte à la place de la précédente. Null si une autre ouverture est passée devant. */
   async ouvrir(carte: CarteJouable): Promise<VueCarte | null> {
     const n = ++this.ouverture;
+    // La même carte, déjà peinte : on la vide et on la garde (d'un combat à l'exploration, et retour)
+    if (this.vue && !this.vue.detruite && this.vue.carte === carte && this.vue.options.qualite === this.qualite) { this.vue.vider(); this.marges(); return this.vue; }
     this.fermer();
     this.ecran.regler(this.qualite);
     const v = await VueCarte.ouvrir(this.scene, carte, D.zone(carte.zone).biome, { qualite: this.qualite, densite: this.ecran.densite });

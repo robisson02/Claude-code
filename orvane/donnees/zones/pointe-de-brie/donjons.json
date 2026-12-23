@@ -1,0 +1,70 @@
+[
+  {
+    "id": "parc-a-horaires",
+    "zone": "pointe-de-brie",
+    "nom": "Le Parc à Horaires",
+    "niveau": 33,
+    "cle": "cle-de-huit",
+    "porte": { "carte": "pointe-de-brie.parc-metre" },
+    "salles": [
+      {
+        "carte": {
+          "id": "pointe-de-brie.parc-a-horaires-1",
+          "nom": "L'Heure Creuse",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "chemin-EO"],
+          "texte": "Cette heure-là est si creuse qu'on y descend par une échelle. En bas, quelqu'un attend son tour depuis mardi."
+        },
+        "groupes": [
+          ["sans-contact", "bar-bare"],
+          ["sans-contact", "bar-bare", "tourteau-pilleur", "bar-bare"],
+          ["sans-contact", "bar-bare", "tourteau-pilleur", "bar-bare"],
+          ["sans-contact", "bar-bare", "tourteau-pilleur", "bar-bare", "sans-contact"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "pointe-de-brie.parc-a-horaires-2",
+          "nom": "L'Heure de Pointe",
+          "pos": null,
+          "role": "salle",
+          "traits": ["rochers", "croisement"],
+          "texte": "Ici, tout le monde arrive en même temps. Et tout le monde pique."
+        },
+        "groupes": [
+          ["fil-d-attente", "bulutin", "crevette-erinaire"],
+          ["fil-d-attente", "bulutin", "crevette-erinaire", "sans-contact"],
+          ["fil-d-attente", "bulutin", "crevette-erinaire", "sans-contact", "bar-bare"],
+          ["fil-d-attente", "bulutin", "crevette-erinaire", "sans-contact", "bar-bare", "fil-d-attente"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "pointe-de-brie.parc-a-horaires-3",
+          "nom": "L'Heure H comme Huître",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "place"],
+          "texte": "Derrière le rideau, une grosse voix compte jusqu'à huit, puis recommence. On ne lui a jamais appris neuf."
+        },
+        "groupes": [
+          ["automate-de-caisse", "etoile-de-merguez", "bulutin"],
+          ["automate-de-caisse", "etoile-de-merguez", "bulutin", "etoile-de-merguez", "tourteau-pilleur"],
+          ["automate-de-caisse", "etoile-de-merguez", "bulutin", "etoile-de-merguez", "tourteau-pilleur", "bulutin"],
+          ["automate-de-caisse", "etoile-de-merguez", "bulutin", "etoile-de-merguez", "tourteau-pilleur", "bulutin", "bar-bare"]
+        ]
+      }
+    ],
+    "boss": "huit-a-huitre",
+    "sallesBoss": {
+      "id": "pointe-de-brie.parc-a-horaires-boss",
+      "nom": "L'Huître-Clos",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 590, "objets": [{ "objet": "perle-d-appel", "n": 2 }], "titre": "Sans rendez-vous" },
+    "texte": "« Ouvert de huit heures à huit heures », dit l'écriteau. Personne n'a jamais su si c'était toute la journée, ou pas du tout."
+  }
+]

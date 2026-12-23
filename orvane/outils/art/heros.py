@@ -37,9 +37,9 @@ CLASSES = {
         ceinture=(((21, 24, 82, 52),), ((28, 25, 78, 53),), ((21, 24, 82, 50),), ((28, 24, 78, 52),)),
         sabots=(((8, 78, 84, 101),),) * 4,
         pain=(([(0, 53), (8, 51), (20, 52), (26, 55), (26, 72), (0, 72)], [(67, 69), (71, 66), (84, 64.5), (101, 64), (101, 86), (80, 86), (69.5, 80.5), (65.8, 75)]),
-              ([(0, 61), (8, 62.5), (20, 68), (31, 69.5), (30, 73.5), (26, 78), (18, 82), (0, 83)], [(73, 54), (82, 57), (92, 59), (101, 57.5), (101, 71), (73, 71)]),
+              ([(0, 61), (8, 62.5), (20, 68), (31, 69.5), (30, 73.5), (26, 78), (18, 82), (0, 83)], [(75.6, 54), (82, 57), (92, 59), (101, 57.5), (101, 71), (81.5, 69.7), (78.6, 65), (76.6, 60)]),
               ([(0, 51), (10, 50.5), (22, 51), (28, 54), (28, 72), (0, 72)], [(67, 67), (71, 64), (86, 61.5), (101, 61.5), (101, 83), (80, 83), (69.5, 78.5), (65.8, 73)]),
-              ([(0, 59.5), (8, 60), (20, 65.5), (31, 67.5), (30, 71), (26, 75), (18, 79), (0, 80)], [(73, 53), (84, 58), (101, 58), (101, 71), (73, 71)])),
+              ([(0, 59.5), (8, 60), (20, 65.5), (31, 67.5), (30, 71), (26, 75), (18, 79), (0, 80)], [(74.5, 53), (84, 58), (101, 58), (101, 71), (83, 68.4), (80, 65), (77.3, 60.4), (75.5, 57)])),
         toile=([(21, 57), (72, 57), (72, 88), (52, 88), (52, 82), (21, 82)], [(22, 57), (84, 57), (84, 83), (55, 83), (55, 90), (22, 90)]) * 2),
     "patissorcier": dict(haut=205, buste=((54, -1, 60), (54, -1, 60)), cou=(52, 49, 52, 49),
         tete=((57, 14, 47, 0), (57, 14, 46, 0), (59, 14, 50, 0), (55, 14, 48, 0)), main=((8, 62), (95, 60), (7, 64), (92, 62)),
@@ -53,7 +53,7 @@ CLASSES = {
                ([(32.5, 67), (36, 64.8), (38, 67), (40, 68), (42, 65.8), (44, 69), (47, 72), (47, 78), (41.5, 79.8), (37.5, 78.7), (36.5, 76.8), (30, 77.3), (27.5, 75), (29, 70)],)),
         ceinture=(((30, 61, 66, 71),), ((38, 61, 73, 70),), ((28, 61, 62, 71),), ((38, 61, 70, 70),)), sabots=(((36, 87, 70, 101),),) * 4),
     "bouchevalier": dict(haut=270, buste=((49, -1, 44), (51, -1, 44)), cou=(30, 21, 28, 22),
-        tete=((48, 7, 24, 0), (52, 8, 27, 0), (48, 8, 32, 0), (52, 8, 34, 0)), main=((8, 62), (93, 55), (8, 62), (91, 57)),
+        tete=((48, 5.2, 23, 0), (52, 7, 27, 0), (48, 7.4, 32, 0), (52, 8, 34, 0)), main=((8, 62), (93, 55), (8, 62), (91, 57)),
         yeux=(((38.3, 11.0, 1.6, 1.5), (47.0, 11.7, 2.1, 1.6)), ((38.1, 14.0, 1.7, 1.6), (47.2, 14.5, 2.2, 1.9))),
         galon=((17, 65, 66), None, (15, 65, 66), None), taches=True, gris=.10, bande=(.3, 2.0),
         acier=(([(7.8, 32.6), (12.3, 18.9), (22.5, 12), (32.8, 10.3), (33.8, 12.9), (30.7, 18.9), (25.6, 32.6), (21.5, 36), (20.5, 46.3), (3, 43), (0, 34)], [(62.5, 30), (64.5, 24), (69.5, 16.5), (75.5, 12.5), (85, 12), (101, 15), (101, 49), (80, 50.5), (78.9, 41.2), (67.6, 36.9)]),
@@ -99,10 +99,12 @@ CLASSES = {
                   ([(26.5, 45), (33, 46.5), (45, 47), (55, 46.6), (65, 45.3), (65, 47.5), (66, 50), (68, 54), (64, 57), (58, 55), (53, 49.5), (40, 49), (30, 48.4), (26.5, 47)],),
                   ([(30, 46), (37, 47.5), (48, 47.8), (57, 47.4), (64, 46.6), (64, 48.4), (56, 49.5), (48, 50.1), (38, 49.6), (30, 48)],)),
         sabots=(((0, 73.6, 53, 94), (55, 76.6, 96, 101)), ((4, 79.2, 54, 101), (56, 76, 94, 96)), ((0, 74.2, 53, 94), (55, 77.2, 96, 101)), ((4, 80.4, 54, 101), (56, 76.4, 94, 96)))),
-    "traitreur": dict(haut=205, buste=((54, -1, 50), (50, -1, 50)), cou=(43, 43, 43, 43),
+    "traitreur": dict(haut=205, buste=((54, -1, 50), (50, -1, 50)), cou=(43, 43, 43, 43), col=38, ombre=.55, gris=.12,
         tete=((72, 15, 44, 12), (66, 14, 44, 10), (70, 15, 46, 12), (62, 14, 46, 10)), main=((10, 60), (92, 63), (8, 62), (91, 63)),
         yeux=(((42.4, 27.8, 1.5, 1.5), (60.6, 28.4, 2.9, 1.8)), ((40.0, 29.7, 1.8, 1.9), (60.3, 29.7, 3.2, 2.2))),
         galon=((20, 54, 64), (55, 82, 64), (20, 56, 64), (53, 81, 64)),
+        moins=(([(38, 54), (41, 55), (46, 55.5), (52, 57), (56, 58), (58, 57.2), (62, 57.3), (66.5, 56.5), (66.5, 59.5), (60, 60.3), (55, 60), (48, 59), (42, 57), (37, 56)],), ((43, 55, 74, 60),),
+               ([(38, 54.3), (41, 55.3), (46, 55.8), (52, 57.3), (56, 58.3), (58, 57.5), (62, 57.6), (66.5, 56.8), (66.5, 59.8), (60, 60.6), (55, 60.3), (48, 59.3), (42, 57.3), (37, 56.3)],), ((41, 55, 72, 60),)),
         meche=((), ([(56, 8), (60, 7.5), (67, 7.8), (69.5, 9.5), (68, 11), (62, 12.4), (58, 12.6), (57, 11.3), (57.7, 10)],), (), ([(50.7, 11.8), (49.5, 9.5), (51, 7.8), (58, 6.8), (62.5, 8), (62.5, 10), (58, 11.2), (53, 11.8)],)),
         ceinture=(([(38, 54), (41, 55), (46, 55.5), (52, 57), (56, 58), (58, 57.2), (62, 57.3), (66.5, 56.5), (66.5, 59.5), (60, 60.3), (55, 60), (48, 59), (42, 57), (37, 56)],),
                   ([(44, 55.5), (50, 57), (58, 57), (64, 56), (70, 55.3), (74, 55), (74, 57.5), (70, 58.7), (62, 59.3), (54, 59.6), (47, 58.8), (43.5, 57.5)],),
@@ -162,9 +164,10 @@ def ourlet(t, g, H, L, bande=(.8, 3.0)):
     bon = c.any(0)
     if bon.sum() < 12:
         return r
-    n = c.shape[0]; bas = np.where(bon, n - 1 - np.argmax(c[::-1], 0), 0).astype(np.float32); ix = np.arange(len(bas)); bas = np.interp(ix, ix[bon], bas[bon])
-    bas = flou(ndi.median_filter(bas, 15, mode="nearest"), 5); d = (bas[None] - np.arange(n)[:, None]) * np.cos(np.arctan(np.gradient(bas)))[None]
-    r[y0:, x0:x1] = c & (d > H * bande[0] / 100) & (d < H * bande[1] / 100) & (np.abs(np.gradient(bas)) < 1.5)[None]
+    n = c.shape[0]; ix = np.arange(c.shape[1]); u = ix / len(ix) * 2 - 1; bas = np.where(bon, n - 1 - np.argmax(c[::-1], 0), 0).astype(np.float32); poids = bon.astype(np.float32)
+    for _ in range(12):                                    # une courbe douce, sourde aux accidents du bord
+        doux = np.polyval(np.polyfit(u, bas, 3, w=poids + 1e-6), u); poids = bon / (1 + ((bas - doux) / (H * .004)) ** 2)
+    d = (doux[None] - np.arange(n)[:, None]) * np.cos(np.arctan(np.gradient(doux)))[None]; r[y0:, x0:x1] = c & (d > H * bande[0] / 100) & (d < H * bande[1] / 100)
     return r
 
 
@@ -182,9 +185,11 @@ def preparer(a, nom, i):
     for cle, t0, t1, g in (("effacer", 60, 130, 1.2), ("meche", 196, 250, .8)):   # taches de la peinture : on y prolonge la peau, ou les cheveux
         z = Z(de(cle)); h, s, v = tsv(a); ok = (h > t0) & (h < t1) & (s > .3) & (al > .9)
         if z.any():
-            z &= ~ok | (cle == "effacer"); ok &= ~z; bord = .42 + .58 * lisse(0, r * .8, ndi.distance_transform_edt(al > .5))
+            z = z & (~ok | (cle == "effacer")); ok &= ~z; bord = .42 + .58 * lisse(0, r * .8, ndi.distance_transform_edt(al > .5))
             a[z] = (np.stack([flou(a[..., c] * ok, r * g) for c in range(3)], -1) / np.maximum(flou(ok, r * g), 1e-4)[..., None] * bord[..., None])[z]
-    h, s, v = tsv(a); lum = clarte(a); hr = (h + 180) % 360 - 180
+    h, s, v = tsv(a); lum = clarte(a); hr = (h + 180) % 360 - 180; moins = Z(de("moins")) & (hr > -32) & (hr < 17) & (s > .45)
+    if moins.any():                                        # du cuir rougi redevient du cuir
+        a[moins] = np.clip(lum[..., None] * np.array([1.62, .82, .42], np.float32), 0, 1)[moins]; h, s, v = tsv(a); lum = clarte(a); hr = (h + 180) % 360 - 180
     yeux = np.zeros((H, L), bool); fond = np.zeros((H, L), bool)
     for cx, cy, rx, ry in (K["yeux"][i // 2] if i % 2 == 0 else ()):
         d = ((x - cx * L / 100) / (rx * r)) ** 2 + ((y - cy * H / 100) / (ry * r)) ** 2; yeux |= d < 1; fond |= d < .74
@@ -193,7 +198,7 @@ def preparer(a, nom, i):
     vert = (h > 56) & (h < 176) & (s > .20) & (v > .05)
     bleu = (h >= 186) & (h < 264) & (s > .20) & (v > .04)
     rouge = (hr > -32) & (hr < 13.5) & (s > .50) & (v > .07)
-    creme = (h > 18) & (h < 54) & (s > K.get("gris", .06)) & (((s < .44) & (v > .42)) | ((s < K.get("ombre", .46)) & (v > .46))) & ~Z(de("sabots"))
+    creme = (h > 18) & (h < 54) & (s > K.get("gris", .06)) & (((s < .44) & (v > .42)) | ((s < K.get("ombre", .46)) & (v > .46))) & ~Z(de("sabots")) & (py > K.get("col", 0))
     or_ = (h > 26) & (h < 52) & (s > .36) & (v > .42)
 
     # la peau remplit le visage : joues dorées, lèvres, narines et traits compris
@@ -204,12 +209,11 @@ def preparer(a, nom, i):
     chev = bleu | (fermer(bleu, r * (1.2 if nom == "patissorcier" else .7)) & ~vert & ((s < .16) | ((h > 150) & (h < 285)) | (v < .12)) & ~yeux)
     peau &= ~chev
     # le tablier, ses plis sombres ; les piqûres dorées restent dorées
-    plus, moins = Z(de("plus")), Z(de("moins")); rouge = (rouge & ~moins & ~peau) | (plus & ~peau & ~chev & (s > .42) & (hr < 30) & ~or_)
-    a = np.where((moins & (hr > -32) & (hr < 17) & (s > .45))[..., None], lum[..., None] * np.array([1.62, .82, .42], np.float32), a)   # du cuir rougi redevient du cuir
+    plus = Z(de("plus")); rouge = (rouge & ~peau) | (plus & ~peau & ~chev & (s > .42) & (hr < 30) & ~or_)
     tabl = (rouge | (fermer(rouge, r * (.45 if i % 2 == 0 or not K.get("taches") else 1.1)) & ~(or_ & (i % 2 == 0 or not K.get("taches"))) & ~moins)) & ~peau & ~chev
     toile = Z([K["toile"][i]]) & ~(pain > .5) & (s < .50) & (v > .17) & ~peau & ~chev & ~tabl if K.get("toile") else np.zeros_like(peau)
     if toile.any():
-        toile = fermer(toile, r * .9) & Z([K["toile"][i]]) & ~peau & ~chev & ~tabl & ~(pain > .5) & (v > .13) & (s < .62); c, n = ndi.label(toile); t = np.bincount(c.ravel()); t[0] = 0; toile = t[c] > H * 1.2
+        toile = fermer(toile, r * .9) & Z([K["toile"][i]]) & ~peau & ~chev & ~tabl & ~(pain > .5) & (v > .13) & ((s < .62) | ((py < 77) & (hr > 14))); c, n = ndi.label(toile); t = np.bincount(c.ravel()); t[0] = 0; toile = t[c] > H * 1.2
     acier = Z(de("acier"))                                 # le métal garde sa couleur
     creme &= ~peau & ~chev & ~tabl & ~toile & ~yeux & ~acier & (pain < .2)
     chem = fermer(creme, r * .9) & ~peau & ~chev & ~tabl & ~toile & ~yeux & ~acier & (v > .24) & (s < .66) & (pain < .2)
@@ -228,7 +232,7 @@ def preparer(a, nom, i):
 
     # clartés ramenées à 1 pour le ton moyen de chaque zone
     G = np.zeros((H, L, 3), np.float32); moy = {}
-    for m, p, exposant in ((peau, .56, .95), (chev, .60, .90), (tabl, .56, .95), (chem, .80, 1.0), (dore, .60, 1.0)):
+    for m, p, exposant in ((peau, .64, .95), (chev, .60, .90), (tabl, .56, .95), (chem, .86, 1.25), (dore, .60, 1.0)):
         k = milieu(lum, m & (al > .5), p); G[m] = np.clip((lum[m] / k) ** exposant * .5, 0, 1)[:, None]
     # joues, nez et lèvres : d'autant plus roses que la peinture s'éloigne du vert
     rose = flou(np.where(peau, 1 - lisse(12, 64, np.where(h > 300, 0, h)), 0), r * .12) * peau * lisse(.10, .30, v)
@@ -259,7 +263,7 @@ def preparer(a, nom, i):
     A = np.where((nat & ~iris)[..., None], N, G); A[toile] = N[toile]; A[iris] = G[iris] * iris_w[iris][:, None] + N[iris] * (1 - iris_w[iris][:, None])
     parts = [peau, chev, tabl & ~galon, chem, iris, galon, ceint, sab]; M = np.stack([flou(m, .6) if n != IRIS else m * iris_w for n, m in enumerate(parts)], -1)
     if pain.any():                                         # la peau se fond dans la croûte
-        g = np.clip((lum / milieu(lum, peau)) ** .95 * .5, 0, 1)[..., None]; pb = pain[..., None]; ici = (peau | (nat & (flou(peau, r * .8) > .02))) & (pain > .01)
+        g = np.clip((lum / milieu(lum, peau & (al > .5), .64)) ** .95 * .5, 0, 1)[..., None]; pb = pain[..., None]; ici = (peau | (nat & (flou(peau, r * .8) > .02))) & (pain > .01)
         A[ici] = (N * pb + g * (1 - pb))[ici]; M[ici, PEAU] = (1 - pain)[ici]
     M /= np.maximum(1, M.sum(-1, keepdims=True))
     cuirs = [milieu(lum, z, .55) if z.sum() > 30 else 0 for z in (ceint, sab)]
@@ -284,6 +288,12 @@ def sources(n, noms):
     return r
 
 
+def visage(K, i, forme):
+    """Le milieu des yeux (en %) et leur écart (en % de la hauteur) ; de dos, à la même hauteur, au milieu de la tête."""
+    (ax, ay, *_), (bx, by, *_) = K["yeux"][i // 2]; h, l = forme
+    return [round((ax + bx) / 2 if i % 2 == 0 else K["tete"][i][0], 1), round((ay + by) / 2, 1), round((bx - ax) * (l if i % 2 == 0 else l * .97) / h, 2)]
+
+
 def planche(tache):
     n, noms = tache; t = time.time(); vues = sources(n, noms); plan, dit = {}, []
     for nom in dict.fromkeys(v.split("-")[0] for v in vues):
@@ -297,7 +307,7 @@ def planche(tache):
                 m = np.round(np.dstack([M, np.zeros((h, l, 1))]) * (A[..., 3:] > .02) * 15) * 17
                 for k in range(3):
                     masques[k * H + Y:k * H + Y + h, X:X + l] = m[..., 3 * k:3 * k + 3]
-                plan[nom]["vues"][VUES[i]] = {"r": [X, Y, l, h], "pied": appui(A[..., 3]), "tete": K["tete"][i], "main": K["main"][i], "buste": K["buste"][i % 2], "cuir": [round(c, 3) for c in cuirs]}
+                plan[nom]["vues"][VUES[i]] = {"r": [X, Y, l, h], "pied": appui(A[..., 3]), "tete": K["tete"][i], "main": K["main"][i], "buste": K["buste"][i % 2], "yeux": visage(K, i, A.shape[:2]), "cuir": [round(c, 3) for c in cuirs]}
                 x += l + 2 * MARGE
             f = os.path.join(SORTIE, f"{nom}-{sexe}")
             Image.fromarray(base, "RGBA").save(f + ".webp", quality=86, method=5, alpha_quality=90)

@@ -6,8 +6,9 @@ import { bus } from '../noyau/bus';
 import { jeu } from '../noyau/jeu';
 import { pluriel } from '../noyau/textes';
 import { D } from '../donnees';
-import { fermerPanneau, ouvrirPanneau, panneauOuvert, retourPanneau } from './panneaux';
+import { fermerPanneau, garderPanneaux, ouvrirPanneau, panneauOuvert, retourPanneau } from './panneaux';
 import { installerCouches } from './base/couches';
+import { suivreMouvement } from './base/mouvement';
 export { zoneLibre } from './base/couches';
 import { message } from './base/messages';
 import { annonce, arrivee } from './base/annonces';
@@ -22,6 +23,10 @@ import { hudExploration, majHud } from './hud/exploration';
 // Chaque panneau est un fichier qui s'inscrit lui-même (definirPanneau).
 import.meta.glob('./panneaux/*.ts', { eager: true });
 
+/** Ce qui se consulte en plein combat ou devant l'addition. Le reste ferait voyager la brigade ou viderait son sac au mauvais moment. */
+const EN_SERVICE = new Set(['fiche-monstre', 'fiche-sort', 'fiche-objet', 'bestiaire', 'lexique', 'reglages', 'titre', 'creation']);
+const occupe = (): string | null => (additionOuverte() ? 'Règle d’abord l’addition.' : document.documentElement.classList.contains('en-combat') ? 'Finis d’abord ton service.' : null);
+
 /** Les grands moments s'annoncent d'eux-mêmes : personne n'a besoin de les demander. */
 function ecouter(): void {
   bus.sur('message', m => message(m.texte, m.genre));
@@ -34,8 +39,9 @@ function ecouter(): void {
 }
 
 export const ui: ModuleUI = {
-  monter(racine) { installerCouches(racine); ecouter(); },
-  ouvrir: ouvrirPanneau,
+  monter(racine) { installerCouches(racine); suivreMouvement(); ecouter(); garderPanneaux(nom => (EN_SERVICE.has(nom) ? null : occupe())); },
+  // Une scène sait ce qu'elle fait : elle ouvre toujours.
+  ouvrir: (nom, props) => ouvrirPanneau(nom, props, true),
   fermer: fermerPanneau,
   ouvert: () => (boiteOuverte() ? 'boite' : panneauOuvert() ?? (additionOuverte() ? 'addition' : dialogueOuvert() ? 'dialogue' : null)),
   retour: () => fermerBulle() || fermerBoite() || retourPanneau() || fermerAddition() || quitterDialogue(),

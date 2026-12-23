@@ -174,5 +174,4 @@ button.ligne[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--or-vif), 0 3px 1
 .interrupteur[aria-checked='true'] .interrupteur__levier::after { transform: translateX(24px); }
 
 .calme *, .calme *::before, .calme *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
 }

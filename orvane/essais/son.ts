@@ -134,6 +134,7 @@ const chronometrer = async (f: () => Promise<AudioBuffer | null>) => { const t =
 Object.assign(window, {
   son, Regie, Musique, Ambiances, brancherSortie, planche, VOIX_MAX,
   effets: NOMS_EFFETS.map(nom => ({ nom, variantes: versionsDe(ficheEffet(nom)), niveau: ficheEffet(nom)?.niveau ?? 'normal', famille: ficheEffet(nom)?.famille })),
+  musiques: Object.keys(MUSIQUES), fonds: [...Object.keys(AMBIANCES), 'foret#nuit', 'marche#nuit'],
   toutMesurer: async () => { const m = await toutMesurer(planche); montrer(m); return m; },
   rendreEffet: (nom: NomEffet, v = 0, sr = 48000) => chronometrer(() => effet(nom, v, sr)),
   rendreNappe: (nom: NomMusique) => chronometrer(() => rendrePiece(nom)),

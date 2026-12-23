@@ -1,0 +1,25 @@
+[
+  {
+    "id": "pointe-de-brie.etal",
+    "nom": "L'étal d'Elvire Debord",
+    "articles": [
+      { "objet": "pain-retrouve" },
+      { "objet": "jour-avec-pain" },
+      { "objet": "soupe-sans-grimace" },
+      { "objet": "retour-au-four" },
+      { "objet": "pain-perdu-en-mer" },
+      { "objet": "bouillabaisse-maree" },
+      { "objet": "filet-de-sole-itude" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "pointe-de-brie.guichet",
+    "nom": "Le guichet de Ponce Tuel",
+    "articles": [{ "objet": "cle-de-huit" }],
+    "rachete": ["ressource"]
+  }
+]

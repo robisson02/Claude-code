@@ -25,7 +25,7 @@ export function creerFiche(fermer: () => void): { racine: HTMLElement; maj(etat:
       return b;
     }), bonus = c.bonus.map(b => h('span', { class: `etat etat--${b.valeur > 0 ? 'bon' : 'mauvais'}` }, texteBonus(b.carac, b.valeur), b.tours > 0 ? h('small', null, `${b.tours} t.`) : null));
     const caracs: [string, number, string?][] = [['Ouverture', c.carac.ouverture], ['Rideau', c.carac.rideau], ['Faux-fuyant', c.carac.fauxFuyant], ['Coup de maître', c.carac.coupDeMaitre, ' %'], ['Rayon', c.carac.rayon]];
-    const complete = c.monstre && panneauExiste('fiche-monstre') ? bouton('Fiche complète', { genre: 'ardoise', petit: true, clic: () => { void ouvrirPanneau('fiche-monstre', { monstre: c.monstre }); } }) : null;
+    const complete = c.monstre && panneauExiste('fiche-monstre') ? bouton('Fiche complète', { genre: 'ardoise', petit: true, clic: () => { void ouvrirPanneau('fiche-monstre', { monstre: c.monstre, niveau: c.niveau, devant: true }); } }) : null;
     return [
       h('div.fiche__tete', null, h('span.fiche__portrait', null, portraitDe(c, 50)),
         h('span.fiche__noms', null, h('strong', null, c.nom), h('small', null, `${nature(c)}, niveau ${c.niveau}`)),

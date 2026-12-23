@@ -1,0 +1,103 @@
+[
+  {
+    "id": "huit-a-huitre",
+    "nom": "Le Huit-à-Huître",
+    "zone": "pointe-de-brie",
+    "niveaux": [33, 33],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "animal",
+    "multiplicateurs": { "victuailles": 6.5, "degats": 1.25 },
+    "cm": 9,
+    "pas": 3,
+    "ouverture": 1.2,
+    "rideau": 1.5,
+    "fauxFuyant": 0,
+    "conservation": { "E": 25, "C": -15 },
+    "sorts": [
+      {
+        "id": "huit-a-huitre.coup-de-patron",
+        "nom": "Coup de patron",
+        "niveau": 1,
+        "element": "E",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.9 }],
+        "texte": "Un bon coup, en attendant mieux.",
+        "icone": "griffes"
+      },
+      {
+        "id": "huit-a-huitre.du-balai",
+        "nom": "Du balai",
+        "niveau": 1,
+        "element": "E",
+        "cm": 4,
+        "rayon": { "min": 0, "max": 0, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "soi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 2,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "rond", "taille": 2, "tailleMin": 1 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1.1 }],
+        "texte": "Il fait de la place autour de lui, à deux cases.",
+        "priorite": 1.5,
+        "icone": "queue"
+      }
+    ],
+    "butin": [
+      { "objet": "perle-d-appel", "taux": 100, "n": [2, 3] },
+      { "objet": "perle-ruque", "taux": 12 },
+      { "objet": "tablier-rideau-de-mer", "taux": 12 },
+      { "objet": "croix-d-huitre-mer", "taux": 12 },
+      { "objet": "harpon-ctuel", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "huit-a-huitre",
+    "taille": 2,
+    "texte": "Il se fait attendre. Les gens importants font toujours ça.",
+    "mecanique": "huit-a-huitre",
+    "titre": "Ferme toujours juste quand vous arrivez",
+    "affiche": "huit-a-huitre",
+    "gardes": [{ "monstre": "bar-bare", "n": [0, 1, 1, 2] }, { "monstre": "tourteau-pilleur", "n": [0, 0, 1, 1] }],
+    "phases": [
+      { "nom": "Tour de chauffe", "annonce": "Il s'échauffe !", "texte": "Un combat ordinaire, en attendant ses vraies règles." }
+    ],
+    "conseils": ["Il n'a pas encore de secret : frappe, soigne, recommence."],
+    "defis": [
+      {
+        "id": "huit-bras-casses",
+        "nom": "Huit bras cassés",
+        "texte": "Couper les huit bras avant de toucher le cœur une seule fois.",
+        "condition": { "type": "mecanique", "cle": "huit-bras-casses" }
+      },
+      {
+        "id": "lire-l-ecriteau",
+        "nom": "Lire l'écriteau",
+        "texte": "Gagner sans qu'un seul sort soit renvoyé par la coquille fermée.",
+        "condition": { "type": "mecanique", "cle": "lire-l-ecriteau" }
+      },
+      {
+        "id": "les-pieds-au-sec",
+        "nom": "Les pieds au sec",
+        "texte": "Gagner sans qu'un seul artisan se laisse surprendre par la marée.",
+        "condition": { "type": "mecanique", "cle": "les-pieds-au-sec" }
+      }
+    ]
+  }
+]

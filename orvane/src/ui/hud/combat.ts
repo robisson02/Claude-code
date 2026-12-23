@@ -116,7 +116,7 @@ function creer(etat0: EtatCombat, a: ActionsHudCombat): Hud {
     if (refus) return refus;
     if (infos.message) return infos.message;
     if (infos.moi === null) return actif ? `${actif.nom} joue…` : '';
-    if (infos.choisi) return 'Touche une case dorée.';
+    if (infos.choisi) return 'Touche une case bleue.';
     const marche = (moi()?.pas ?? 0) > 0, sort = cases.some(c => c.disponible);
     return marche && sort ? 'À toi : marche, ou choisis un sort.' : sort ? 'À toi : plus de Pas, choisis un sort.' : marche ? 'À toi : il te reste des Pas.' : 'Plus rien à faire : finis ton tour.';
   }

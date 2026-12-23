@@ -43,4 +43,4 @@ export function appuiLong(e: HTMLElement, f: () => void, delai = 420): void {
   e.addEventListener('click', ev => { if (fait) { ev.stopImmediatePropagation(); ev.preventDefault(); fait = false; } }, true);
 }
 
-export const mouvementReduit = (): boolean => document.documentElement.classList.contains('calme') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const mouvementReduit = (): boolean => document.documentElement.classList.contains('calme');

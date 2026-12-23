@@ -34,7 +34,7 @@ export const monde: ModuleMonde = {
   arrivage: arrivageDe,
   difficulte: difficulteDe,
   pointsDeRecolte: (compte, id) => pointsDe(compte, carte(id)),
-  passages: (compte, id) => passagesDe(carte(id), compte),
+  passages: (compte, id) => passagesDe(carte(id), compte, carte),
   prixVoyage,
   heure: t => ({ heure: horloge.heure(t), moment: horloge.moment(t) })
 };

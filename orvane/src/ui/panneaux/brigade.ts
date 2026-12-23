@@ -59,7 +59,7 @@ definirPanneau({
       rang < 0 ? bouton('Partir seul', { genre: 'cuivre', cle: 'seul', etiquette: fr(`Jouer ${a.nom}, sans la brigade`), clic: () => { dire(systeme.mener(compte, a.id), `${a.nom} reprend la route en solo.`); } }) : null,
       rang >= 0 && membres.length > 1 ? bouton('Au repos', { genre: 'ardoise', cle: 'repos', clic: () => { ranger(ids.filter(x => x !== a.id), `${a.nom} va se reposer.`); } }) : null
     ].filter(Boolean);
-    const fiche = h('section.employe', { 'aria-label': a.nom },
+    const fiche = h('section.employe', { 'aria-label': a.nom, data: { sujet: a.id } },
       h('header.employe__tete', null, h('span.employe__buste', null, portraitArtisan(a, 74)), h('div', null, h('h3', null, a.nom), h('p', null, `${nomDeClasse(a)} de niveau ${a.niveau}`), a.titre ? pastille(fr(a.titre), 'or') : null)),
       h('dl.employe__jauges', null, h('dt', { title: 'Victuailles' }, iconeUi('coeur', 26), h('span.lu', null, 'Victuailles')), h('dd', null, jauge(Math.min(a.victuailles, k.victuaillesMax), k.victuaillesMax, { genre: 'vie' })), h('dt', { title: 'XP' }, iconeUi('ui-xp', 26), h('span.lu', null, 'XP')), h('dd', null, jauge(p.xp, p.total, { texte: `${Math.floor(p.part * 100)} %` }))),
       ou ? h('p.employe__lieu', null, iconeUi('menu-carte', 24), fr(`T’attend ici : ${ou}`)) : null,

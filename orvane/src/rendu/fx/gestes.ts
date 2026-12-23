@@ -1,0 +1,178 @@
+// Les cinq gestes d'un sort, avant l'impact : le revers au contact, le projectile, la zone, le soutien, la pose.
+import type { Case, ElementSort } from '../../types/commun';
+import type { Cible, Regie } from './regie';
+import { LUEUR, MATIERE } from './lot';
+import { ANNEAU, BRILLE, FARINE, FLASH, FOUDRE, FUMEE, HALO, HALO_SOL, HERBE, LANGUE, MATIERES, type Matiere, MONTE, POINT, POUDRE, RESSERRE, SOUFFLE, TERRE, VAPEUR } from './matieres';
+import { type GrainPret, type Ruban, alea, entre, grain } from './nuee';
+
+const PI = Math.PI, borne = (v: number, a: number, b: number): number => (v < a ? a : v > b ? b : v);
+const sortie = (k: number): number => 1 - (1 - k) * (1 - k), lisse = (k: number): number => k * k * (3 - 2 * k);
+
+// --- Rubans ------------------------------------------------------------------------------------------------------------------
+/** Un coup de pinceau en arc de cercle : la tête file, la queue la rattrape. */
+export function balayer(r: Regie, m: Matiere, cx: number, cy: number, rayon: number, a0: number, a1: number, large: number, duree: number, retard = 0, aplat = 0.86, semis: GrainPret | null = null): void {
+  const ru = r.air.ruban(); if (!ru) return;
+  ru.regler('coup', LUEUR, m.clair, m.vif, 1, 0.75, 0.55, 0.5, 0xffffff);
+  const total = duree + 150;
+  let reste = 0;
+  r.acte(retard, total, (k, dt) => {
+    const q = k * total / duree, tete = sortie(Math.min(1, q)), queue = lisse(borne((q - 0.35) / (total / duree - 0.35), 0, 1)) * 0.96;
+    ru.vider();
+    for (let i = 0; i < 20; i++) { const u = tete + (queue - tete) * i / 19, a = a0 + (a1 - a0) * u, R = rayon * (1 + 0.12 * Math.sin(u * PI)), p = i / 19; ru.point(cx + Math.cos(a) * R, cy + Math.sin(a) * R * aplat, large * Math.sin(Math.min(1, p * 2.6 + 0.12) * PI / 2) * Math.pow(1 - p, 0.62)); }
+    ru.alphaA = q < 1 ? 1 : 1 - (q - 1) / (total / duree - 1); ru.alphaB = ru.alphaA * 0.75;
+    if (semis && q < 1) for (reste += dt / 13; reste >= 1; reste--) { const a = a0 + (a1 - a0) * tete, s = a1 > a0 ? 1 : -1; r.air.jeter(semis, 1, cx + Math.cos(a) * rayon, cy + Math.sin(a) * rayon * aplat, 0, 5, 0.75, 0.9, a + s * PI / 2, 1.2); }
+  }, () => r.air.rendre(ru));
+}
+/** Un arc de sucre : ligne brisée qui se retord sans cesse. */
+export function foudroyer(r: Regie, x0: number, y0: number, x1: number, y1: number, large: number, duree: number, retard = 0, ecart = 15, vif = 0xffd23a): void {
+  const ru = r.air.ruban(); if (!ru) return;
+  ru.regler('bande', LUEUR, vif, vif, 0.95, 0.95, 0.3, 0.36, 0xffffff);
+  const l = Math.hypot(x1 - x0, y1 - y0) || 1, n = borne(Math.round(l / 13), 4, 22), nx = -(y1 - y0) / l, ny = (x1 - x0) / l;
+  let age = 99;
+  r.acte(retard, duree, (k, dt) => {
+    if ((age += dt) >= 42) {
+      age = 0; ru.vider();
+      for (let i = 0; i <= n; i++) { const u = 1 - i / n, e = i && i < n ? (alea() - 0.5) * 2 * ecart * (0.45 + 0.75 * Math.sin(u * PI)) : 0; ru.point(x0 + (x1 - x0) * u + nx * e, y0 + (y1 - y0) * u + ny * e, large * (0.75 + 0.5 * alea())); }
+    }
+    ru.alphaA = ru.alphaB = 0.95 * (k < 0.55 ? 1 : (1 - k) / 0.45);
+  }, () => r.air.rendre(ru));
+}
+/** Une spirale qui grimpe autour d'un corps. */
+function vrille(r: Regie, c: Cible, teinte: number, clair: number, phase: number, duree: number, retard = 0): void {
+  const ru = r.air.ruban(); if (!ru) return;
+  ru.regler('trait', LUEUR, clair, teinte, 1, 0, 0.3, 0.45, 0xffffff);
+  r.acte(retard, duree, k => {
+    ru.vider();
+    const t = sortie(k) * 1.25, H = c.h * 1.02;
+    for (let i = 0; i < 18; i++) { const u = t - i * 0.03; if (u < 0) break; const a = phase + u * 7.6, R = 30 * (1 - 0.3 * u); ru.point(c.x + Math.cos(a) * R, c.y - 4 - u * H + Math.sin(a) * R * 0.42, 5.4 * (1 - i / 18) * (0.72 + 0.28 * Math.sin(a))); }
+    ru.alphaA = k < 0.7 ? 1 : (1 - k) / 0.3;
+  }, () => r.air.rendre(ru));
+}
+
+// --- Projectile ------------------------------------------------------------------------------------------------------------------
+interface Vol { x0: number; y0: number; z0: number; x1: number; y1: number; z1: number; haut: number; duree: number }
+/** Fait voler la tête d'une matière avec sa traîne ; `arrive` est appelée au bout. */
+function voler(r: Regie, e: ElementSort, v: Vol, echelle: number, retard: number, arrive: () => void): void {
+  const m = MATIERES[e], traine = r.air.ruban(), lueur = m.vif;
+  if (traine) traine.regler(e === 'S' ? 'coup' : e === 'F' ? 'coup' : 'trait', LUEUR, e === 'T' ? 0xe8c08a : m.clair, m.vif, e === 'T' || e === 'N' ? 0.55 : 0.95, 0, e === 'E' ? 0.75 : 0.5, 0.42, 0xffffff);
+  let reste = 0, tour = alea() * 6;
+  const semis = (e === 'T' || e === 'N' ? 30 : 15) / (r.budget.finesse > 0.9 ? 1 : 1.5);
+  r.acte(retard, v.duree, (k, dt) => {
+    const u = e === 'S' ? k : k * k * 0.35 + k * 0.65, x = v.x0 + (v.x1 - v.x0) * u, y = v.y0 + (v.y1 - v.y0) * u + (e === 'S' ? Math.sin(k * PI * 2) * 9 : 0), z = v.z0 + (v.z1 - v.z0) * u + 4 * v.haut * u * (1 - u);
+    const X = x, Y = y - z, du = 0.02, x2 = v.x0 + (v.x1 - v.x0) * (u - du), z2 = v.z0 + (v.z1 - v.z0) * (u - du) + 4 * v.haut * (u - du) * (1 - u + du), a = Math.atan2(Y - (v.y0 + (v.y1 - v.y0) * (u - du) - z2), X - x2);
+    tour += dt * (e === 'S' ? 0.03 : e === 'T' ? 0.012 : 0.017);
+    r.air.poser(HALO, X, Y, 0, 0.62 * echelle, 0, dt * 0.1 - 60, lueur, -1, 0.42);
+    if (e === 'F') { r.air.poser(m.tete, X, Y, 0, echelle, a + PI / 2 + PI, -dt * 0.5); r.air.poser(POINT, X + Math.cos(a) * 7, Y + Math.sin(a) * 7, 0, 0.55 * echelle, 0, -40, 0xffe9a0, -1, 0.9); }
+    else r.air.poser(m.tete, X, Y, 0, echelle * (e === 'C' ? 0.9 + 0.3 * alea() : 1), e === 'E' ? 0 : tour, -dt * 0.5);
+    r.sol.poser(HALO_SOL, x, y, 0, 0.36 * echelle, 0, -120, e === 'T' || e === 'N' ? 0x000000 : lueur, e === 'T' || e === 'N' ? 0x660000 : -1, 0.5);
+    if (traine) { traine.pousser(X, Y, 13); traine.tailler((e === 'F' ? 15 : e === 'S' ? 12 : e === 'E' ? 13 : 8) * echelle); }
+    for (reste += dt / semis; reste >= 1; reste--) r.air.jeter(m.trainee, 1, X, Y, 0, 5, 0.8, echelle, a + PI, 1.4);
+  }, () => {
+    arrive();
+    if (traine) { const a0 = traine.alphaA; r.acte(0, 110, k => { traine.alphaA = a0 * (1 - k); if (traine.n > 2) traine.n--; }, () => r.air.rendre(traine)); }
+  });
+}
+/** Petit départ : souffle et lueur au bout des mains. */
+function depart(r: Regie, m: Matiere, x: number, y: number, a: number): void {
+  r.air.poser(HALO, x, y, 0, 0.75, 0, 0, m.vif, -1, 0.9); r.air.poser(FLASH, x, y, 0, 0.42, 0, 0, m.clair, 0x590000);
+  r.air.jeter(m.trainee, 5, x, y, 0, 4, 2.2, 1, a, 1.5);
+}
+
+// --- Zone ---------------------------------------------------------------------------------------------------------------------------
+const COMETE = grain({ forme: 'trait', mode: LUEUR, sombre: 0.45, vie: [130, 130], taille: [62, 62], monte: [-1250, -1250], file: 0.02, sort: 0.05, essentiel: true });
+const LAME = grain({ forme: 'fx-pic', vie: [430, 520], taille: [46, 62], pousse: [0.95, 1], surgit: 0.3, sort: 0.3, pied: true, angle: [-0.12, 0.12] });
+const COURONNE = grain({ forme: 'fx-eclabousse', vie: [340, 420], taille: [50, 64], pousse: [0.75, 1.12], surgit: 0.4, sort: 0.45, pied: true });
+const TOURBILLON = grain({ forme: 'fx-tourbillon', vie: [620, 620], taille: [138, 138], pousse: [0.7, 1.12], surgit: 0.25, entre: 0.1, sort: 0.4, pied: true, frisson: 60, alpha: 0.95, essentiel: true });
+const ECLAT_BOIS = grain({ forme: 'fx-impact', vie: [230, 280], taille: [52, 66], pousse: [0.7, 1.1], surgit: 0.4, sort: 0.45, angle: [-0.7, 0.7] });
+
+/** Une matière tombe (ou jaillit) sur une case. `d` : densité des petits grains, selon le nombre de cases. */
+function frapper(r: Regie, e: ElementSort, x: number, y: number, d: number): void {
+  const m = MATIERES[e], n = (k: number): number => (alea() < k * d - Math.floor(k * d) ? 1 : 0) + Math.floor(k * d);
+  r.sol.poser(HALO_SOL, x, y, 0, 0.62, 0, 0, m.vif, -1, 0.85);
+  if (e === 'F') { r.air.poser(LANGUE, x + entre(-9, 9), y + 5, 0, 1.08); if (d > 0.45) r.air.poser(LANGUE, x + entre(-17, 17), y - 1, 0, 0.72, 0, 60); r.air.jeter(m.trainee, n(3), x, y, 6, 14); r.air.jeter(FUMEE, n(0.8), x, y, 26, 8, 0.8, 0.8, 0, PI * 2, 120); }
+  else if (e === 'E') { r.air.poser(COURONNE, x, y + 6, 0, 1); r.sol.poser(ANNEAU, x, y, 0, 0.42, 0, 60, m.clair, -1, 0.8); r.air.jeter(m.eclats, n(4), x, y, 4, 8, 0.75, 0.8); r.air.jeter(VAPEUR, n(0.7), x, y, 10, 10, 0.8, 0.75, 0, PI * 2, 100); }
+  else if (e === 'T') { r.air.poser(LAME, x, y + 6, 0, 1); r.air.jeter(m.eclats, n(3), x, y, 4, 8, 0.8, 0.75); r.sol.jeter(TERRE, n(1.6), x, y, 2, 8, 0.6, 0.8); }
+  else if (e === 'S') { r.air.jeter(FARINE, n(2.2), x, y, 5, 10, 0.7, 0.9); r.air.jeter(m.eclats, n(1.7), x, y, 14, 10, 0.75, 0.9); }
+  else if (e === 'C') { r.air.poser(FOUDRE, x, y + 3, 0, 1.15); r.air.poser(POINT, x, y - 2, 0, 0.8, 0, 0, 0xffffff); r.air.jeter(m.eclats, n(4), x, y, 5, 5, 0.7, 0.85); }
+  else { r.air.poser(ECLAT_BOIS, x, y - 8, 0, 1); r.air.jeter(POUDRE, n(2), x, y, 2, 8, 0.8, 0.8); r.air.jeter(m.menu, n(1.4), x, y, 8, 6, 0.8); }
+}
+/** Ce qui tombe du ciel juste avant de frapper. */
+function pleuvoir(r: Regie, e: ElementSort, x: number, y: number, retard: number): void {
+  const m = MATIERES[e];
+  if (e === 'F' || e === 'E' || e === 'N') r.air.poser(COMETE, x, y - 4, 166, e === 'N' ? 0.8 : 1, 0, Math.max(0, retard - 130), e === 'F' ? 0xffb04a : m.clair);
+}
+
+/** Répartit les coups d'une zone du centre vers les bords ; au plus `max` cases dessinées, les plus en vue. */
+export function parCases(r: Regie, cases: readonly Case[], centre: { x: number; y: number }, max: number, debut: number, etale: number, f: (x: number, y: number, retard: number, d: number) => void): void {
+  const pts = cases.map(c => { const p = r.vue.point(c); return { x: p.x, y: p.y, d: Math.hypot(p.x - centre.x, (p.y - centre.y) * 2) }; });
+  if (pts.length > max) { const cam = r.vue.camera.centre; for (const p of pts) p.d = p.d * 0.3 + Math.hypot(p.x - cam.x, p.y - cam.y) * (0.5 + alea()); }
+  pts.sort((a, b) => a.d - b.d); pts.length = Math.min(max, pts.length);
+  const loin = Math.max(1, pts[pts.length - 1]?.d ?? 1), d = borne(9 / pts.length, 0.25, 1.15) * (r.budget.finesse > 0.9 ? 1 : 0.7);
+  for (const p of pts) f(p.x, p.y, debut + etale * p.d / loin, d);
+}
+
+// --- Les cinq gestes ------------------------------------------------------------------------------------------------------------------
+export function auContact(r: Regie, e: ElementSort, de: Cible, vers: Cible, maitre: boolean): Promise<void> {
+  const m = MATIERES[e], x = vers.x, y = vers.y - vers.coeur, a = Math.atan2(y - (de.y - de.coeur), x - de.x), s = Math.cos(a) >= -0.001 ? 1 : -1, g = borne(vers.h / 84, 0.85, 1.7) * (maitre ? 1.2 : 1), R = 43 * g, cx = x - Math.cos(a) * 26 * g, cy = y - Math.sin(a) * 26 * g;
+  if (e === 'C') { balayer(r, m, cx, cy, R, a - 1.45 * s, a + 1.3 * s, 11 * g, 120, 30, 0.9, m.eclats); foudroyer(r, cx - Math.cos(a) * 14, cy - 40 * g, x + Math.cos(a) * 8, y + 20 * g, 9, 190, 60, 12); }
+  else if (e === 'S') { balayer(r, m, cx, cy, R * 1.08, a - 1.6 * s, a + 1.25 * s, 11 * g, 130, 10, 0.86, m.trainee); balayer(r, m, cx, cy + 4, R * 0.78, a + 1.5 * s, a - 1.2 * s, 8 * g, 120, 70, 0.8); }
+  else if (e === 'T') { balayer(r, m, cx - 6 * s, cy + 10, R * 1.18, a - 1.75 * s, a + 0.85 * s, 19 * g, 135, 30, 1, m.trainee); }
+  else balayer(r, m, cx, cy, R, a - 1.55 * s, a + 1.3 * s, (e === 'N' ? 14 : 17) * g, 135, 25, 0.88, m.trainee);
+  return r.attendre(e === 'T' ? 165 : 150);
+}
+
+export function auLoin(r: Regie, e: ElementSort, de: Cible, vers: Cible, maitre: boolean): Promise<void> {
+  const m = MATIERES[e], zx = vers.pion ? vers.coeur : 6, a = Math.atan2(vers.y - zx - de.y + de.coeur, vers.x - de.x), x0 = de.x + Math.cos(a) * 20, y0 = de.y + Math.sin(a) * 10, l = Math.hypot(vers.x - x0, vers.y - y0), g = maitre ? 1.35 : 1;
+  depart(r, m, x0, y0 - de.coeur - 4, a);
+  if (e === 'C') {
+    // Le sucre se tend, puis part d'un coup
+    r.air.jeter(m.menu, 5, x0, y0, de.coeur + 4, 12, 0.6, 1);
+    r.air.poser(m.tete, x0, y0, de.coeur + 4, 0.8 * g, 0, 30); r.air.poser(m.tete, x0, y0, de.coeur + 4, 1.1 * g, 0.6, 80);
+    const X = vers.x, Y = vers.y - zx, X0 = x0, Y0 = y0 - de.coeur - 4, h = borne(l * 0.07, 9, 22);
+    foudroyer(r, X0, Y0, X, Y, 11 * g, 230, 130, h); foudroyer(r, X0, Y0, X, Y, 6 * g, 200, 145, h * 1.5, 0xff9ad0); if (maitre) foudroyer(r, X0, Y0, X, Y, 8, 220, 160, h * 1.8, 0xffa62a);
+    for (let i = 1; i < 5; i++) r.air.jeter(m.eclats, 2, X0 + (X - X0) * i / 5, Y0 + (Y - Y0) * i / 5, 0, 8, 0.5, 0.8, 0, PI * 2, 140);
+    return r.attendre(165);
+  }
+  const duree = borne(150 + l * 0.52, 190, 390);
+  voler(r, e, { x0, y0, z0: de.coeur + 4, x1: vers.x, y1: vers.y, z1: zx, haut: m.cloche * borne(l / 200, 0.35, 1.5), duree }, g, 50, () => { r.air.jeter(m.trainee, 4, vers.x, vers.y, zx, 6, 2); });
+  return r.attendre(duree + 50);
+}
+
+export function enZone(r: Regie, e: ElementSort, de: Cible, vers: Cible, cases: readonly Case[], maitre: boolean): Promise<void> {
+  const m = MATIERES[e], centre = { x: vers.x, y: vers.y }, impact = 340, etale = borne(cases.length * 14, 0, 150), max = r.budget.finesse > 0.9 ? 21 : r.budget.finesse > 0.5 ? 14 : 9;
+  // On voit d'abord où cela tombe : un anneau se referme, le lanceur lève les bras
+  const loin = borne(Math.max(...cases.map(c => { const p = r.vue.point(c); return Math.hypot(p.x - centre.x, (p.y - centre.y) * 2); }), 24) + 26, 40, 250), k = loin / 60;
+  r.sol.poser(RESSERRE, centre.x, centre.y, 0, k * 1.05, 0, 0, m.vif); r.air.poser(HALO, de.x, de.y, de.coeur + 26, 0.8, 0, 0, m.vif, -1, 0.9); r.air.jeter(m.trainee, 6, de.x, de.y, de.coeur + 20, 8, 1.6, 1, -PI / 2, 2.4);
+  parCases(r, cases, centre, max, impact - 60, etale, (x, y, t, d) => { pleuvoir(r, e, x, y, t); r.puis(t, () => frapper(r, e, x, y, d)); });
+  r.puis(impact - 60, () => {
+    r.sol.poser(ANNEAU, centre.x, centre.y, 0, k * 0.95, 0, 0, m.clair, -1, 0.9); r.sol.poser(HALO_SOL, centre.x, centre.y, 0, k * 0.85, 0, 0, m.vif, -1, 0.8);
+    r.lueurs.allumer(centre.x, centre.y, loin * 1.7, m.vif, 0.9, 520);
+    if (e === 'S') { r.air.poser(TOURBILLON, centre.x, centre.y + 8, 0, borne(k * 0.8, 0.8, 1.5)); for (let i = 0; i < 3; i++) balayer(r, m, centre.x, centre.y - 14 - i * 22, 26 * k * (0.7 + i * 0.18), i * 2, i * 2 + 5.4, 9, 260, i * 40, 0.45); }
+    if (e === 'N' || e === 'T') r.sol.poser(SOUFFLE, centre.x, centre.y, 0, k * 0.95, 0, 0, e === 'T' ? 0xe9c593 : -1, e === 'T' ? 0x7a5230 : -1);
+    if (maitre) r.secouer(3);
+  });
+  return r.attendre(impact);
+}
+
+export function enSoutien(r: Regie, e: ElementSort, de: Cible, vers: Cible, maitre: boolean): Promise<void> {
+  const m = MATIERES[e], teinte = e === 'N' ? 0xffd86b : m.vif, clair = e === 'N' ? 0xfff6d0 : m.clair, g = maitre ? 1.3 : 1, loin = Math.hypot(de.x - vers.x, de.y - vers.y) > 20;
+  const retard = loin ? 130 : 0;
+  if (loin) {
+    // Une pincée lancée à l'allié
+    const ru: Ruban | null = r.air.ruban(); ru?.regler('trait', LUEUR, clair, teinte, 0.9, 0, 0.3, 0.45);
+    r.acte(0, 190, k => { const u = lisse(k), x = de.x + (vers.x - de.x) * u, y = de.y - de.coeur + (vers.y - vers.coeur - de.y + de.coeur) * u - 150 * u * (1 - u); ru?.pousser(x, y, 12); ru?.tailler(7); r.air.jeter(BRILLE, 1, x, y, 0, 6, 0.4, 0.7, 0, PI * 2, 0, 0, clair); r.air.poser(POINT, x, y, 0, 0.35, 0, -50, clair); }, () => r.air.rendre(ru));
+  }
+  r.sol.poser(RESSERRE, vers.x, vers.y, 0, 0.95 * g, 0, retard, teinte); r.sol.poser(HALO_SOL, vers.x, vers.y, 0, 0.75 * g, 0, retard + 120, teinte);
+  for (let i = 0; i < 2; i++) { r.air.poser(MONTE, vers.x, vers.y, 0, g, 0, retard + 90 + i * 130, i ? clair : teinte); vrille(r, vers, teinte, clair, i * PI, 520, retard + 60); }
+  r.air.jeter(BRILLE, 11, vers.x, vers.y, 8, 26, 1.1, 1, 0, PI * 2, retard + 60, 260, clair);
+  return r.attendre(retard + 210);
+}
+
+export function enPose(r: Regie, e: ElementSort, de: Cible, vers: Cible): Promise<void> {
+  const m = MATIERES[e], l = Math.hypot(vers.x - de.x, vers.y - de.y), duree = borne(210 + l * 0.35, 220, 330);
+  depart(r, m, de.x + (vers.x > de.x ? 12 : -12), de.y - de.coeur - 6, Math.atan2(vers.y - de.y, vers.x - de.x));
+  r.sol.poser(RESSERRE, vers.x, vers.y, 0, 0.55, 0, 40, m.vif);
+  voler(r, e, { x0: de.x, y0: de.y, z0: de.coeur + 8, x1: vers.x, y1: vers.y, z1: 4, haut: 44 + l * 0.12, duree }, 0.62, 30, () => { r.sol.poser(ANNEAU, vers.x, vers.y, 0, 0.5, 0, 0, m.clair); r.sol.jeter(e === 'T' ? TERRE : POUDRE, 5, vers.x, vers.y, 0, 6, 0.7, 0.7); });
+  return r.attendre(duree + 30);
+}
+export { FARINE, HERBE, MATIERE };

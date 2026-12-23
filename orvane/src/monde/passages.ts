@@ -1,10 +1,13 @@
 // Les passages d'une carte (porte, barque, monte-plats, Four banal…) : possibles ou non pour le meneur, et pourquoi. Et le prix des voyages.
 import type { CarteJouable, ModuleMonde } from '../types/api';
 import type { PassageDef } from '../types/contenu';
+import type { Case } from '../types/commun';
 import type { Compte } from '../types/etat';
 import { D } from '../donnees';
 import { nombre } from '../noyau/textes';
 import { systeme } from '../systeme';
+import { caseLibre } from './chemins';
+import { decalagePlan } from './generateur/plans';
 import { noeud } from './graphe';
 
 /** Ce qui empêche de passer, en une phrase, ou null. */
@@ -17,10 +20,19 @@ function empechement(p: PassageDef, compte: Compte): string | null {
   return p.prix && chef.ble < p.prix ? `Ce voyage coûte ${nombre(p.prix)} Blé, tu en as ${nombre(chef.ble)}.` : null;
 }
 
-export function passagesDe(carte: CarteJouable, compte: Compte): ReturnType<ModuleMonde['passages']> {
+/** Où l'on arrive : la case voulue par le contenu, sinon devant le passage qui ramène d'où l'on vient. */
+function arrivee(p: PassageDef, la: CarteJouable): Case | null {
+  const memes = (a: Case, b: Case): boolean => a[0] === b[0] && a[1] === b[1], plan = noeud(p.vers).def.plan, [dx, dy] = plan ? decalagePlan(plan).decalage : [0, 0];
+  const voulue: Case | null = p.versCase ? [p.versCase[0] + dx, p.versCase[1] + dy] : null, retours = la.passages.filter(q => q.passage.vers === p.carte);
+  const retour = voulue ? la.passages.find(q => memes(q.case, voulue)) : retours.find(q => q.passage.id === `${p.id}.retour` || p.id === `${q.passage.id}.retour`) ?? retours.find(q => q.passage.moyen === p.moyen) ?? retours[0];
+  const c = retour?.acces ?? voulue;
+  return c && caseLibre(la, c, x => la.pnj.some(q => memes(q.case, x)));
+}
+/** `lire` donne la carte d'arrivée : chaque passage rendu porte la case où l'on se retrouve (sauf vers un donjon ou un four). */
+export function passagesDe(carte: CarteJouable, compte: Compte, lire: (id: string) => CarteJouable): ReturnType<ModuleMonde['passages']> {
   return carte.passages.map(p => {
-    const raison = empechement(p.passage, compte);
-    return { passage: p.passage, case: p.case, acces: p.acces, possible: raison === null, ...(raison === null ? {} : { raison }) };
+    const raison = empechement(p.passage, compte), { vers, versCase, sensUnique } = p.passage, la = vers === carte.id || (sensUnique && !versCase) ? null : arrivee(p.passage, lire(vers));
+    return { passage: la ? { ...p.passage, versCase: la } : p.passage, case: p.case, acces: p.acces, possible: raison === null, ...(raison === null ? {} : { raison }) };
   });
 }
 

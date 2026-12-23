@@ -1,0 +1,90 @@
+[
+  {
+    "id": "pointe-de-brie.liberee",
+    "nom": "Ouvert jusqu'à plus d'heure",
+    "categorie": "monde",
+    "texte": "Libère la zone « La Pointe-de-Brie ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "pointe-de-brie" }
+  },
+  {
+    "id": "pointe-de-brie.bestiaire",
+    "nom": "Un beau panier de crabes",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « La Pointe-de-Brie », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "bar-bare",
+        "tourteau-pilleur",
+        "bulutin",
+        "etoile-de-merguez",
+        "crevette-erinaire",
+        "perle-rare",
+        "huit-a-huitre"
+      ]
+    }
+  },
+  {
+    "id": "pointe-de-brie.defi-1",
+    "nom": "Huit bras cassés",
+    "categorie": "donjon",
+    "texte": "Couper les huit bras avant de toucher le cœur une seule fois.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "parc-a-horaires", "defi": "huit-bras-casses" }
+  },
+  {
+    "id": "pointe-de-brie.defi-2",
+    "nom": "Lire l'écriteau",
+    "categorie": "donjon",
+    "texte": "Gagner sans qu'un seul sort soit renvoyé par la coquille fermée.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "parc-a-horaires", "defi": "lire-l-ecriteau" }
+  },
+  {
+    "id": "pointe-de-brie.defi-3",
+    "nom": "Les pieds au sec",
+    "categorie": "donjon",
+    "texte": "Gagner sans qu'un seul artisan se laisse surprendre par la marée.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "parc-a-horaires", "defi": "les-pieds-au-sec" }
+  },
+  {
+    "id": "pointe-de-brie.cartes",
+    "nom": "Doubler tous les caps",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « La Pointe-de-Brie ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "pointe-de-brie.pointe-du-couteau",
+        "pointe-de-brie.butte-du-phare-ci",
+        "pointe-de-brie.falaise-faite-a-coeur",
+        "pointe-de-brie.cap-de-bonne-pitance",
+        "pointe-de-brie.port-tion",
+        "pointe-de-brie.anse-chois",
+        "pointe-de-brie.parc-metre",
+        "pointe-de-brie.baie-chamel",
+        "pointe-de-brie.plage-de-cuisson"
+      ]
+    }
+  },
+  {
+    "id": "pointe-de-brie.panoplie",
+    "nom": "Brie-coleur du dimanche",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Brie-Coleur.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-du-brie-coleur" }
+  },
+  {
+    "id": "pointe-de-brie.chapitre",
+    "nom": "L'heure, c'est l'huître",
+    "categorie": "quete",
+    "texte": "Termine « Fermé comme une huître ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "ferme-comme-une-huitre" }
+  }
+]

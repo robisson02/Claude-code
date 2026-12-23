@@ -134,7 +134,7 @@ const OISEAUX: readonly Touche[] = [
 const CHOUETTE: Touche = { part: 2, force: -33, quand: SOIR, d: 3.4, variantes: 2, faire(a, v) { hulule(a, 0, 0.42, 0.5); hulule(a, v ? 0.9 : 0.75, 0.18, 0.35); hulule(a, v ? 1.2 : 1.02, 0.18, 0.4); hulule(a, v ? 1.5 : 1.3, 0.62, 0.5); a.piece(1.4, 0.7, 1500); } };
 const GOUTTES: Touche = { part: 3, force: -31, d: 2.6, variantes: 4, faire(a, v) { goutte(a, 0, a.entre(620, 1300), 0.6); if (v % 2) goutte(a, a.entre(0.16, 0.4), a.entre(700, 1500), 0.35); a.piece(1.9, 0.9, 2600); } };
 
-const TOUCHES: Readonly<Record<NomAmbiance, { /** Secondes entre deux touches. */ pause: readonly [number, number]; liste: readonly Touche[] }>> = {
+export const TOUCHES: Readonly<Record<NomAmbiance, { /** Secondes entre deux touches. */ pause: readonly [number, number]; liste: readonly Touche[] }>> = {
   foret: { pause: [3.5, 9], liste: [...OISEAUX, CHOUETTE] },
   mer: { pause: [8, 20], liste: [{ part: 1, force: -34, quand: ['aube', 'jour', 'soir'], d: 2.8, variantes: 3, faire(a, v) { // mouettes au loin
     const bec = a.corps([[1250, 3, 1], [2500, 4, 0.5]]), onde = a.onde('mouette', () => [1, 0.8, 0.7, 0.5, 0.35, 0.2]);

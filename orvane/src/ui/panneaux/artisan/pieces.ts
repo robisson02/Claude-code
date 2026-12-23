@@ -96,12 +96,21 @@ export function garderDefilement(c: { etat: Record<string, unknown> }, e: HTMLEl
   e.addEventListener('scroll', () => { c.etat[cle] = e.scrollTop; }, { passive: true });
   e.scrollTop = Number(c.etat[cle]) || 0;
 }
-/** Y a-t-il la place pour deux colonnes ? Le panneau se redessine quand la réponse change (téléphone qui tourne, fenêtre étirée). */
-export function deuxColonnes(c: Pick<Contexte<unknown>, 'corps' | 'quitter' | 'rafraichir'>, mini = 660): boolean {
+/** Y a-t-il la place pour deux colonnes ? Le panneau se redessine quand la réponse change (téléphone qui tourne, fenêtre étirée).
+ *  La colonne de gauche garde sa hauteur de défilement tant qu'elle parle du même sujet (`data-sujet`). */
+export function deuxColonnes(c: Pick<Contexte<unknown>, 'corps' | 'etat' | 'quitter' | 'rafraichir'>, mini = 660): boolean {
   c.corps.classList.add('corps--deux');
   const large = c.corps.clientWidth >= mini, oeil = new ResizeObserver(() => { if (c.corps.clientWidth && c.corps.clientWidth >= mini !== large) c.rafraichir(); });
   oeil.observe(c.corps);
   c.quitter(() => oeil.disconnect());
+  // Une fois le pied du panneau en place : avant, la hauteur n'est pas encore la bonne et la place serait rognée.
+  queueMicrotask(() => {
+    const g = c.corps.querySelector<HTMLElement>('.colonnes > :first-child');
+    if (!g) return;
+    const sujet = g.dataset.sujet ?? g.className;
+    if (c.etat.sujetColonne !== sujet) Object.assign(c.etat, { sujetColonne: sujet, yColonne: 0 });
+    garderDefilement(c, g, 'yColonne');
+  });
   return large;
 }
 /** Téléphone couché ? Alors les onglets montent dans la barre du titre (même seuil que dans artisan.css). */

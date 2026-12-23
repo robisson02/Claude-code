@@ -73,7 +73,7 @@ export function construire(fichiers: Fichiers): Contenu {
       quetes: c.quetes as never, boutiques: c.boutiques as never, succes: c.succes as never
     };
     const table = tables[nom];
-    if (!table) { if (nom !== 'zones-ordre') c.problemes.push(`${chemin} : fichier inconnu, ignoré`); continue; }
+    if (!table) { if (nom !== 'zones-ordre' && nom !== 'lexique') c.problemes.push(`${chemin} : fichier inconnu, ignoré`); continue; }
     ranger(table as Map<string, { id: string }>, json, chemin);
   }
 

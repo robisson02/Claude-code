@@ -1,0 +1,343 @@
+{
+  "zone": "pointe-de-brie",
+  "sousTitre": "Un bout du monde bien fait, un peu coulant sur les bords",
+  "arrivee": "La brume sent l'iode, le fromage et le pain grillé. Au bout du quai, une boulangerie ouverte, une crêperie ouverte, un port ouvert. Tu fais un pas. Clac. Clac. Clac.",
+  "style": "cote",
+  "flancs": "pointe-de-brie-pate-coulante",
+  "meteo": 0.4,
+
+  "monstres": {
+    "bar-bare": {
+      "texte": "Il débarque en hurlant, défonce la porte, puis s'essuie longuement les nageoires sur le paillasson. Sa mère y tient.",
+      "repliques": ["Pas de quartier ! Surtout pas de citron !"],
+      "sorts": [
+        "Coup de bar | 3 cm, contact, croix 1 : degats | La hache d'os tombe sur une case, et les quatre voisines tremblent avec elle.",
+        "Tournée générale ! | 3 cm, soi, terrain, allies, attente 1, relance 4 : +20% degats 2t allies | Il hurle : ses amis font 20 % de dégâts en plus pendant deux tours, et ils hurlent aussi.",
+        "Sans manières | 2 cm, relance 2 : degats 0.35 + pousse 1 | Il te bouscule d'une case. Il ne dit pas pardon, mais on voit qu'il y pense."
+      ]
+    },
+    "tourteau-pilleur": {
+      "texte": "Il a vidé tous les casiers du port. Le sien, par contre, est bien rempli.",
+      "repliques": ["Je n'ai rien volé : j'ai pincé."],
+      "sorts": [
+        "Coup de pince | 3 cm : degats | Une pince de chaque côté, et toi au milieu.",
+        "Pince-sans-rire | 3 cm, relance 3 : degats 0.6 + enracine 1t | Il t'attrape et te tient : tu ne marches plus pendant un tour. Il ne sourit même pas.",
+        "Marcher de travers | 2 cm, 1-3 diagonale, relance 2 : bond | Il file jusqu'à trois cases, en diagonale seulement. Tout droit, il ne sait pas."
+      ]
+    },
+    "bulutin": {
+      "texte": "Il noue entre eux les lacets des passants, même ceux des sabots. Personne ne sait comment il fait, et lui non plus.",
+      "repliques": ["Derrière toi ! Non, l'autre derrière."],
+      "sorts": [
+        "Toc, toc | 3 cm : degats 0.7 + si dos : degats 0.5 | Un petit coup de coquille. Dans le dos, il en ajoute un second, et il pouffe.",
+        "Double nœud | 3 cm, 1-4 sans-vue, relance 2 : dans-le-dos + retire 2 pas | Il surgit derrière toi et attache tes deux sabots ensemble : 2 Pas de moins.",
+        "Tirer la langue | 2 cm, soi, relance 3 : bouclier 1.2 2t | Il rentre dans sa coquille avec une grimace. Le bouclier tient deux tours, la grimace un peu plus."
+      ]
+    },
+    "etoile-de-merguez": {
+      "texte": "Cinq bras, cinq avis sur la cuisson. Elle fait la roue dès qu'on la regarde, et aussi quand on ne la regarde pas.",
+      "repliques": ["Dans cinq minutes, tu me retournes ?"],
+      "sorts": [
+        "Goutte de gras | 3 cm, 2-5 : degats | Lancée de deux à cinq cases. Au contact, elle n'ose pas : ça tache.",
+        "Faire la roue | 3 cm, 2-4 ligne, cible caseLibre, relance 2 : bond + pose nappe croix 1 2t entree : degats 0.3 | Elle roule tout droit, jusqu'à quatre cases, et sème des braises autour d'elle. Pendant deux tours, qui marche dessus se brûle.",
+        "Un de perdu | 3 cm, soi, relance 3 : soin 0.8 | Elle lâche un bras, en fait pousser un neuf et reprend des Victuailles. Le vieux bras boude."
+      ]
+    },
+    "crevette-erinaire": {
+      "texte": "Elle soigne toutes les bêtes du cap, même celles qui vont bien. Ses ordonnances sont illisibles : on guérit un peu au hasard.",
+      "repliques": ["Ça va piquer un peu. Surtout toi."],
+      "sorts": [
+        "Piqûre de rappel | 3 cm, 1-4 : degats 0.55 + brule 0.3 1t | Une piqûre maintenant, une petite au tour suivant. C'est le rappel.",
+        "« Faites aaah » | 3 cm, 1-5, cible allie, 1 par tour : soin 1 | Elle soigne un ami, qui fait « aaah » très fort. On sait donc tout de suite qui.",
+        "Bandage serré | 3 cm, 0-4, relance 3 : dissipe etats + bouclier 0.8 2t | Elle ôte à un ami tout ce qui le gêne et l'emballe dans un bouclier de gaze, pour deux tours."
+      ]
+    },
+    "perle-rare": {
+      "texte": "Tout le monde la cherche : elle le sait, et elle a mis des rideaux. Frappe toujours, elle regarde qui c'est, et elle n'ouvre pas.",
+      "repliques": ["Je suis sortie. Laisse un mot."],
+      "sorts": [
+        "Coup d'éclat | 3 cm, 2-6 ligne : degats | Un rayon de nacre, tout droit et très loin. Décale-toi d'une case, et elle boude.",
+        "Éclat de nacre | 3 cm, 1-1 ligne, ligne 3, relance 3 : aveugle 2 1t | Un éclair tout droit, sur quatre cases. Qui la regardait ne vise plus à plus de deux cases, pendant un tour.",
+        "Se faire désirer | 2 cm, 1-3, relance 2 : bond | Elle s'éloigne de trois cases, sans jamais avoir l'air pressée.",
+        { "sort": "Perle de culture | 2 cm, 1-2, relance 4 : invoque | Elle pose une fausse perle en sucre. Ça ne fait rien du tout, mais ça brille, et on tape dessus.",
+          "commis": { "nom": "Fausse perle", "victuailles": 0.25, "cm": 0, "pas": 0, "comportement": "immobile", "sorts": [] } }
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "« Ouvert de huit heures à huit heures », dit l'écriteau. Personne n'a jamais su si c'était toute la journée, ou pas du tout.",
+    "titre": "Sans rendez-vous",
+    "salles": [
+      "Cette heure-là est si creuse qu'on y descend par une échelle. En bas, quelqu'un attend son tour depuis mardi.",
+      "Ici, tout le monde arrive en même temps. Et tout le monde pique.",
+      "Derrière le rideau, une grosse voix compte jusqu'à huit, puis recommence. On ne lui a jamais appris neuf."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "S2 fauxFuyant1",
+    "pieces": {
+      "toque": "bonnet rayures bouton | Le pompon sent un peu. C'est à ça qu'on voit qu'il est à point.",
+      "tablier": "veste | Imperméable dehors, coulant dedans. Trois minutes, pas une de plus.",
+      "medaille": "medaille ruban | Elle n'a jamais retenu un bateau, mais elle a signé de très belles lettres.",
+      "bague": "bague | Guérit de tout, sauf de l'envie d'en avoir une deuxième.",
+      "ceinture": "cordon | Il change tous les midis. Aujourd'hui : comme hier, avec du persil.",
+      "sabots": "bottes ecailles | Sept lieus par paire : trois à gauche, trois à droite, et un qui marche devant."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "C2 ouverture1",
+    "coup": "Piqué à l'heure | Il part à l'heure, il arrive à l'heure. C'est toujours la cible qui est en retard.",
+    "pieces": {
+      "toque": "serre-tete | Huit cents perles, pas un cheveu. Évite de te pencher : ça roule.",
+      "tablier": "tablier rayures | Baissé, il dit « Fermé ». Levé, on voit tes genoux.",
+      "medaille": "medaille ruban | Décernée pour trente ans de fermeture sans interruption.",
+      "outil": "Il pointe le matin, il pointe le soir. Entre les deux, il pique."
+    }
+  },
+  "compagnon": { "profil": "victuailles2 remontant1", "texte": "Il fond dès qu'on le regarde gentiment. Alors on le regarde de travers, et ça le fait fondre aussi." },
+
+  "objets": {
+    "ecaille-mal-elevee": "Pose-la à plat : elle se relève. Par pur esprit de contradiction.",
+    "pince-monseigneur": "Elle ouvre toutes les portes. Appelle-la Monseigneur, elle ira plus vite.",
+    "coquille-farceuse": "On y entend la mer. C'est la coquille qui l'imite, et elle force un peu.",
+    "gras-du-bras": "Le seul morceau de l'étoile qui n'ait jamais fait la roue.",
+    "ordonnance-illisible": "« Prendre trois… » Trois quoi ? « … avant le… » Le quoi ? Bon courage.",
+    "perle-de-cancre": "Trouvée tout au fond, près du radiateur.",
+    "perle-d-appel": "Elle brille, on entre, et on ressort avec trois seaux et une bâche.",
+    "lieu-commun": "« Il fait frais pour la saison. » Il le dit toute l'année.",
+    "craie-dit-a-long-terme": "On note ce soir, on paie plus tard. L'ardoise a une très bonne mémoire.",
+    "feuille-de-pissen-littoral": "Salée d'avance. La mer a toujours eu la main lourde.",
+    "bout-de-mat-chin": "Mais si, tu sais bien : le truc, au milieu du bateau. Le bout du mât-chin.",
+    "cle-de-huit": "Elle ouvre tout ce qui ferme à huit heures. Sauf à huit heures."
+  },
+  "nouveaux": [
+    "quete | Tranche de brume | fromage-part #EDF1EF #B4C2C6, bulutin 50% | Épaisse d'un doigt. On ne voit plus lequel.",
+    "quete | Panier d'objets trouvés | panier | Trouvés avant d'être perdus. C'est bien là le problème.",
+    "pain | Pain perdu en mer | On l'a repêché ce matin, doré des deux côtés. Il refuse de dire où il était.",
+    "soupe | Bouillabaisse-marée | Deux fois par jour, elle se retire du bol. Attends un peu : elle revient.",
+    "plat | Filet de sole-itude | donne faux-fuyant | Se mange seul, face à la mer. À deux, c'est un autre plat, et il est très bon aussi.",
+    "outil louche | Louche à bâbord | F2 victuailles1 | Elle te sert à droite en regardant à gauche.",
+    "medaille | Médaille de sauve-tartine | T2 victuailles1, allure medaille ruban | Pour une tartine rattrapée au vol, côté beurre, par temps de brume."
+  ],
+
+  "pnj": {
+    "gael-et-saucisse": {
+      "accueil": "Fermé. (Sous son bras, le teckel lève les yeux au ciel.)",
+      "libere": "Ouvert. (Saucisse a mis son ciré du dimanche.)",
+      "bavardages": [
+        ["C'est vrai que ton chien a toujours raison ?", "Non. (Saucisse le regarde.) … Oui."],
+        ["Que voit-on, du haut du phare ?", ["La mer. Et la nuit, des éclairs. Toujours au même endroit.", "> Un orage ?", "Un orage, ça bouge. (Saucisse grogne, le nez vers les montagnes.)"]]
+      ],
+      "adieu": "Au revoir, Saucisse !"
+    },
+    "elvire-debord": {
+      "accueil": "Un brie de trois semaines, crémeux à cœur, dix Blés le… oh, la belle mouette ! Huit.",
+      "libere": "On ne ferme plus ! J'allais ranger, et puis un client, et puis minuit, et puis… tu veux un brie ? Cinq.",
+      "bavardages": [["Tu finis tes phrases, quelquefois ?", ["Toujours ! C'est une question de… Tu savais que les moules dorment debout ?", "> De quoi parlait-on ?", "Des moules. Ne change pas tout le temps de sujet, on s'y perd."]]]
+    },
+    "corinne-debrume": {
+      "accueil": "BONJOUR ! (Au large, un bateau s'arrête.) … Pas vous, monsieur ! Continuez !",
+      "libere": "Le phare marche toute la nuit. Alors, je me repose la voix. (Un temps.) C'est MERVEILLEUX ! … Pardon, messieurs !",
+      "bavardages": [["Tu ne parles jamais tout bas ?", ["Si, pour les secrets.", "> Tu m'en dis un ?", "J'ADORE LE GRUYÈRE ! (Trois bateaux et tout le pays du brie sont maintenant au courant.)"]]],
+      "adieu": "AU REVOIR, CORINNE !"
+    },
+    "jean-demeaux": {
+      "accueil": "Attention, recule d'un pas, j'en fais une. « Elle coule, ma falaise ? C'est qu'elle est bien faite ! » … Voilà. Tu peux te rapprocher.",
+      "libere": "Accroche-toi à quelque chose. Le phare est rallumé, et c'est… « phare-amineux ». Je suis désolé. J'avais prévenu.",
+      "bavardages": [["Comment affine-t-on une falaise ?", "Comme un fromage : on la retourne tous les deux jours. J'en suis au premier essai."]]
+    },
+    "ponce-tuel": {
+      "accueil": "Bonjour. (Il regarde sa montre, note l'heure du bonjour et range son carnet.) C'est à quel sujet ?",
+      "libere": "Les horloges n'ont plus d'aiguilles. Je suis peut-être en retard. (Un temps.) C'est très agréable.",
+      "bavardages": [
+        ["Que se passe-t-il, dans ce parc ?", "Aucune idée. J'arrive à l'heure, je repars à l'heure. Entre les deux, je mange mon sandwich."],
+        ["Un conseil, avant que j'entre ?", "Lis l'écriteau. Quand c'est fermé, ne lance rien sur la coquille : la maison ne reprend pas, elle renvoie."]
+      ]
+    },
+    "compagnon-du-tour": { "carte": "baie-chamel", "quand": "quete chapitre encours e2", "accueil": "Terre ! Terre ! … Elle recule, non ?" },
+    "maitre-tourteau": {
+      "nom": "Maître Tourteau", "titre": "s'est enfermé tout seul, par principe", "carte": "anse-chois", "dessin": "tourteau-pilleur", "quand": "quete un-casier-bien-rempli encours",
+      "accueil": "Je ne parlerai qu'en présence de mon avocat-crevettes."
+    },
+    "petit-paquet": {
+      "nom": "Un petit paquet blanc", "titre": "déposé par la grande marée", "carte": "plage-de-cuisson", "dessin": "petit-morse-ceau", "quand": "quete s-o-s-en-morse encours",
+      "accueil": "(Ça respire.)"
+    }
+  },
+
+  "chapitre": {
+    "offre": [
+      "> Tout est fermé, ici ?",
+      "(Il montre la boulangerie. Clac. Il montre la poissonnerie. Clac. Il montre la mer : elle s'en va.)",
+      "> Même la marée a des horaires ?",
+      "Maintenant, oui. (Le teckel soupire par le nez. Lui, il l'avait dit.) Et la lampe du phare s'éteint à huit heures.",
+      "> Et les bateaux rentrent à…",
+      "Neuf. En plus, des Tourteaux campent devant la porte. (Le teckel te tend la patte, très sérieux.)",
+      "> (Lui serrer la patte.) On y va.", "> Je reviendrai quand ce sera ouvert."
+    ],
+    "encours": "(Saucisse regarde l'horizon, puis toi, puis l'horizon.) Voilà. Pareil que lui.",
+    "etapes": [
+      { "faire": ["visiter butte-du-phare-ci", "tuer tourteau-pilleur x3"],
+        "texte": "Monter à la Butte du Phare-Ci : la lampe ne brille plus que de huit à huit, les bateaux rentrent à neuf, et des Tourteaux-pilleurs campent devant la porte." },
+      { "faire": "parler compagnon-du-tour",
+        "dit": [
+          "(Tout est blanc, et ça sent la muscade. Du haut du cap, une voix : « ATTRAPE ! » Une corne de brume tombe à tes pieds.)",
+          "> (Souffler dedans.)",
+          "(Une barque sort du blanc. Puis une autre. La troisième s'éloigne, très décidée.) Terre ! Terre ! J'arrive !",
+          ">! Rame plus fort ! | (Il rame plus fort. On ne le voit presque plus.)", "> Rame dans l'autre sens !",
+          "… Tiens, la terre revient ! Elle a mis le temps. Merci !",
+          "> Que faisais-tu au milieu de la baie ?",
+          "Mère Fournil m'a dit : « Suis la côte. » Je l'ai suivie. À un moment, il n'y en avait plus.",
+          "> Et maintenant, tu rentres ?",
+          "Jamais ! Je file aux Sablés-d'Olonne : on y dort comme des bébés. Toi, garde la corne. Le gardien du Parc n'obéit qu'aux heures qui sonnent.",
+          "> Euh… les Sablés, c'est de l'autre côté."
+        ] },
+      { "faire": "parler ponce-tuel",
+        "dit": [
+          "La clé se donne à huit heures pile. Le guichet ouvre à neuf. Les réclamations se déposent entre les deux.",
+          ">! Je reviens à huit heures. | Le guichet sera fermé.", ">! Je reviens à neuf heures. | La clé sera rangée.", "> (Souffler huit coups dans la corne.)",
+          "… Six. Sept. Huit. (Le guichet est fermé, mais sa main sort toute seule, la clé au bout.)",
+          "> Merci ! {donner cle-de-huit}",
+          "Quelqu'un à l'heure… (Il note le jour, la minute, et souligne deux fois.)",
+          "> (Repartir à l'heure.)"
+        ] },
+      { "faire": "donjon" }
+    ],
+    "rendue": [
+      "(Toutes les portes du port s'ouvrent d'un coup. Ça fait un grand courant d'air, et il sent le pain.) Ouvert.",
+      "> Et la grosse perle ?",
+      "Là-haut, dans la lampe. Elle éclaire. Toute la nuit. (Il renifle.) C'est la brume.",
+      "> Bien sûr. C'est la brume.",
+      "(Saucisse approuve. Il entre à la boulangerie et ressort avec une baguette plus longue que lui, c'est dire.) … Tiens. De sa part.",
+      "> Merci, Saucisse."
+    ]
+  },
+  "secondaires": [
+    {
+      "offre": [
+        "> Tu as l'air triste, pour un homme drôle.",
+        "Assieds-toi, c'est ma meilleure. Un brie et un camembert se disputent depuis trois heures. Midi sonne, un enfant arrive avec du pain. Et là, le brie dit…",
+        "> Il dit ?",
+        "Je ne sais plus ! J'ai perdu la chute. La falaise n'a gardé que « le Meaux… ». Le phare et le teckel ont le reste. Sans elle, je n'ai plus le cœur à affiner.",
+        "> Je vais te la recoller.", "> Je préfère ne pas savoir la fin."
+      ],
+      "encours": "« Et là, le brie dit : le Meaux… » Non. Sans la fin, ça ne tient pas debout. Même toi, tu ne grimaces pas.",
+      "etapes": [
+        { "faire": ["visiter butte-du-phare-ci", "tuer bulutin x2"], "texte": "Monter au Phare-Ci : sa lampe écrit un bout de la chute sur la brume, et des Bulutins s'amusent à mélanger les lettres." },
+        { "faire": "parler gael-et-saucisse", "texte": "Demander à Saucisse le dernier bout de la chute.",
+          "dit": [
+            "Le phare a écrit : « … de la… ». C'est tout. (Saucisse regarde ton sac, puis le pain dans ton sac, puis toi, avec beaucoup de patience.)",
+            ">! Il veut sortir ? | (Saucisse ferme les yeux. C'est long, un humain.)", "> Il a… faim ?",
+            "Faim. (Le teckel remue la queue. C'était ça, le dernier mot. C'est toujours ça.)",
+            "> (Partager le pain.) Merci, Saucisse."
+          ] },
+        { "faire": "parler jean-demeaux", "texte": "Dire enfin la chute à Jean Demeaux, et ne pas rire avant la fin.",
+          "dit": [
+            "Tu l'as ? Attends, je m'assois. L'enfant arrive avec du pain. Et là, le brie dit…",
+            "> « J'ai le Meaux de la faim ! »", ">! « J'en ai gros sur la croûte ! » | Non. Mais garde-la, elle est terrible.",
+            "(Silence. Une mouette s'en va. Un petit bout de falaise aussi.) C'est elle. C'est exactement elle. Qu'est-ce qu'elle est mauvaise !",
+            "> (Rire quand même.)", "> (Regarder la mer, longtemps.)",
+            "Merci. Des semaines que je n'avais consterné personne. Allez, au travail : j'ai une falaise à retourner.",
+            "> Bon courage à la falaise."
+          ] }
+      ]
+    },
+    {
+      "offre": [
+        "> On y voit très clair, ce matin.",
+        "JUSTEMENT ! (Une mouette tombe d'un piquet.) La brume était si épaisse que des petits malins l'ont coupée en tranches, et vendue ! Il n'en reste plus de quoi cacher une moule.",
+        "> Qui achète de la brume ?",
+        "Les Bulutins, pour se cacher derrière. Et Elvire en a une part sur son étal. Rapporte-les-MOI ! … S'il te plaît.",
+        "> D'ACCORD !", "> Pardon ? Je n'ai rien entendu."
+      ],
+      "encours": "Quatre tranches ! Avec TROIS, on lui voit encore les pieds, à ce cap.",
+      "etapes": [
+        { "faire": "parler elvire-debord", "texte": "Racheter la part de brume qu'Elvire Debord a mise sur son étal.",
+          "dit": [
+            "De la brume de pays, coupée main, vingt Blés la tranche ! C'est mon cousin qui la cueille à l'aube. D'ailleurs, il me doit… Quinze.",
+            "> (Ne rien dire.)",
+            "… une brouette. Rouge. Il l'a repeinte, le bandit ! Tu sais ce que ça vaut, une brouette ? Dix.",
+            "> (Continuer à ne rien dire.)",
+            "Tu es dur en affaires, toi ! Bon. Cadeau. Et ne le répète pas à mon cousin.",
+            "> Plaisir de discuter avec toi. {donner tranche-de-brume}"
+          ] },
+        { "faire": "rapporter tranche-de-brume x4 a corinne-debrume", "texte": "Reprendre les autres tranches aux Bulutins, puis rapporter les quatre à Corinne Debrume.",
+          "dit": [
+            "Tiens-moi les coins. (Elle secoue les tranches comme une nappe. La mer disparaît. Puis le cap. Puis vos pieds.)",
+            "> On ne voit plus rien.",
+            "(Tout bas, pour une fois.) C'est beau, hein ?",
+            "> (Écouter la brume.)",
+            "Un cap, ça se devine, ça ne se regarde pas. Merci. (Elle a chuchoté. Au large, un bateau s'arrête quand même.)",
+            "> (Rentrer à tâtons.)"
+          ] }
+      ]
+    },
+    {
+      "offre": [
+        "> Tes casiers sont bien pleins, dis donc.",
+        "Pleins de Tourteaux ! Ils ont tout vidé, et puis ils se sont enfermés dedans, avec la clé, par… tiens, il va pleuvoir. Par erreur !",
+        "> Et leur chef ?",
+        "À l'Anse-Chois. Fais l'inventaire avec lui, et on rendra à chacun son… oh, le joli nuage !",
+        "> Je vais faire l'inventaire.", "> Je reste regarder le nuage."
+      ],
+      "encours": "Mes Tourteaux ? Je les adore, avec une bonne mayonnaise et… Comme amis ! Je voulais dire : comme amis.",
+      "etapes": [
+        { "faire": "parler maitre-tourteau", "texte": "À l'Anse-Chois, faire l'inventaire des casiers avec le chef des Tourteaux.",
+          "dit": [
+            "Pour commencer, mon casier était vierge. Jusqu'à ce que je m'assoie dedans.",
+            "> Et tout ça, derrière toi ?",
+            "Un os, un peu mâché. Et un dictionnaire de rimes, taché de brie. Je n'ai jamais vu ces objets de ma vie.",
+            "> Tu es assis dessus.",
+            "De côté. Ça ne compte pas. … Bon, prends le panier. Et reviens à l'heure des visites : on s'ennuie, là-dedans.",
+            "> C'est promis. {donner panier-d-objets-trouves}"
+          ] },
+        { "faire": "rapporter panier-d-objets-trouves a elvire-debord", "texte": "Trier le panier avec Elvire Debord : chaque chose à la bonne personne.",
+          "dit": [
+            "Voyons ça. Un os, un peu mâché. À qui ?",
+            ">! À Gaël. | Gaël mâche ses mots, pas ses os.", "> À Saucisse.",
+            "Voilà qui est… oh, un livre ! Un dictionnaire de rimes, taché de brie. À qui ?",
+            "> À Jean Demeaux, hélas.",
+            "Hélas ! On va le lui rendre, il faut être honnête. … Demain. Laissons passer une journée tranquille.",
+            "> Disons après-demain."
+          ] },
+        { "faire": "parler maitre-tourteau", "texte": "Revenir à l'Anse-Chois à l'heure des visites, et ouvrir les casiers.",
+          "dit": [
+            "L'heure des visites ? Entre donc ! … Ah, non. C'est toi qui ouvres.",
+            "> (Ouvrir le casier.)",
+            "(Douze Tourteaux sortent, regardent le ciel, le trouvent un peu haut, et rentrent l'un après l'autre.)",
+            "> Mais vous étiez libres !",
+            "On en a parlé entre nous. C'est petit, c'est humide, et c'est chez nous. Dis à Elvire qu'on lui paiera un loyer. Avec ses sous.",
+            "> Je lui dirai pour le loyer."
+          ] }
+      ]
+    },
+    {
+      "titre": "S.O.S. en morse", "donneur": "gael-et-saucisse", "niveau": 33, "apres": "quete chapitre faite",
+      "resume": "Depuis que le Phare-Ci est rallumé, sa lampe envoie des signaux, et quelqu'un lui répond, en bas, sur la plage. La grande marée a quelque chose à te confier.",
+      "offre": [
+        "> Tu ne dors pas ?",
+        "La nuit, la lampe clignote. Et sur la plage, quelqu'un répond. (Saucisse pose une tranche de pain à tes pieds.)",
+        "> En morse ?",
+        "On dirait.",
+        "> J'y vais. Avec le pain.", "> J'attends qu'il fasse jour."
+      ],
+      "encours": "(Saucisse a fait de la place dans son panier. Il n'en parle pas. Mais il a fait de la place.)",
+      "etapes": [
+        { "faire": "parler petit-paquet", "texte": "Attendre la grande marée sur la Plage de Cuisson, avec un bout de pain. Et ne pas le manger.",
+          "dit": [
+            "(Le sable est tiède. La mer se retire sur la pointe des pieds et laisse un petit paquet blanc. Il a des moustaches.)",
+            ">! (Sortir un couteau.) | (Il a compris. Il recule, sans te quitter des yeux. Il en a de très grands.)", "> (Poser le pain, et regarder ailleurs.)",
+            "(Un temps. Un tout petit bruit de croûte. Quelque chose de doux s'appuie contre ta jambe, et fond un peu.)",
+            "> (Ne plus bouger du tout.)",
+            "(Vous regardez la mer revenir. Elle en a pour six heures. C'est parfait.)",
+            "> Viens, petit. On rentre. {donner petit-morse-ceau}"
+          ] },
+        { "faire": "parler gael-et-saucisse", "texte": "Présenter le petit à Saucisse.",
+          "dit": ["Un morse. (Saucisse va chercher son deuxième ciré. Il le pose devant le petit, et regarde ailleurs, lui aussi.)", "> (Regarder ailleurs, tous ensemble.)"] }
+      ]
+    }
+  ],
+  "succes": { "liberee": "Ouvert jusqu'à plus d'heure", "bestiaire": "Un beau panier de crabes", "cartes": "Doubler tous les caps", "panoplie": "Brie-coleur du dimanche", "quetes": "L'heure, c'est l'huître" }
+}

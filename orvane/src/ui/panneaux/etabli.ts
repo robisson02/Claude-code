@@ -47,7 +47,7 @@ definirPanneau<Props>({
     const cote = carnet(c, e, a, liste, ouvrir, large);
     if (!choisie) { c.corps.append(cote); return; }
     const x = recetteOuverte(c, e, choisie.recette, lecture);
-    c.corps.append(h('div.colonnes', null, h('section.recette-ouverte', { 'aria-label': 'La recette' }, h('h3.recette-ouverte__nom', null, fr(systeme.objet(choisie.recette.objet).nom)), x.corps, h('div.recette-ouverte__pied', null, x.pied)), cote));
+    c.corps.append(h('div.colonnes', null, h('section.recette-ouverte', { 'aria-label': 'La recette', data: { sujet: e.recette } }, h('h3.recette-ouverte__nom', null, fr(systeme.objet(choisie.recette.objet).nom)), x.corps, h('div.recette-ouverte__pied', null, x.pied)), cote));
   }
 });
 

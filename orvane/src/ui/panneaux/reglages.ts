@@ -40,10 +40,16 @@ async function copier(zone: HTMLTextAreaElement): Promise<void> {
   catch { if (document.execCommand('copy')) message('Copié. Garde-le dans un endroit sûr.', 'succes'); else message('Le texte est sélectionné : copie-le à la main.', 'info'); }
 }
 
+/** Vrai du premier tour à l'addition : la régie ignore alors toute demande, et changer de partie laisserait la brigade sans artisans. */
+const enCombat = (): boolean => document.documentElement.classList.contains('en-combat');
+/** Le combat a pu commencer sous les réglages déjà ouverts (on marche vers un groupe) : on regarde encore au moment d'agir. */
+function refuse(): boolean { const oui = enCombat(); if (oui) message('Finis d’abord ton combat.', 'refus'); return oui; }
+
 function sauvegarde(fermer: () => void, dansLeJeu: boolean): HTMLElement {
+  if (enCombat()) return h('section', null, titreSection('Ta partie'), h('p.note', null, 'Finis d’abord ton combat. Ensuite, tu pourras l’exporter, l’importer ou l’effacer ici.'));
   const compte = jeu.compte, atelier = h('div.sauvegarde');
   const montrer = (...quoi: Enfant[]) => { atelier.replaceChildren(h('div.sauvegarde__boite', null, ...quoi)); atelier.scrollIntoView({ block: 'nearest' }); };
-  const installer = (c: Compte, dit: string) => { jeu.installer(c); if (!jeu.sauver()) message('Ce téléphone refuse d’enregistrer : garde bien ton texte de sauvegarde.', 'refus'); fermer(); demander({ quoi: 'titre' }); message(dit, 'succes'); };
+  const installer = (c: Compte, dit: string) => { if (refuse()) return; jeu.installer(c); if (!jeu.sauver()) message('Ce téléphone refuse d’enregistrer : garde bien ton texte de sauvegarde.', 'refus'); fermer(); demander({ quoi: 'titre' }); message(dit, 'succes'); };
   const exporter = async () => {
     const zone = h('textarea', { readonly: true, rows: 4, 'aria-label': 'Ta sauvegarde', spellcheck: 'false' }) as HTMLTextAreaElement;
     zone.value = await exporterCode(compte);
@@ -65,12 +71,13 @@ function sauvegarde(fermer: () => void, dansLeJeu: boolean): HTMLElement {
   const effacer = async () => {
     if (!await confirmer(fr(`${pluriel(compte.artisans.length, 'artisan')} : ${quiEstLa(compte)}. Tout partira à la plonge.`), { titre: 'Effacer ta partie ?', oui: 'Effacer', non: 'Garder', danger: true })) return;
     if (!await confirmer('Personne ne pourra la retrouver, pas même Mère Fournil. Tu en es bien sûr ?', { titre: 'Vraiment tout effacer ?', oui: 'Oui, tout effacer', non: 'Non, je garde', danger: true })) return;
+    if (refuse()) return;
     stockage.effacer('compte');
     installer(systeme.nouveauCompte(), 'Tout est effacé. Le plan de travail est propre.');
   };
   return h('section', null, titreSection('Ta partie'), h('p.note', null, 'Elle s’enregistre toute seule, sur cet appareil seulement.'), h('div.rangee', null,
     compte.artisans.length ? bouton('Exporter', { icone: 'menu-coffre', cle: 'exporter', clic: () => void exporter() }) : null, bouton('Importer', { icone: 'menu-sac', cle: 'importer', clic: importer })), atelier,
-    compte.artisans.length ? h('div.rangee', null, dansLeJeu ? bouton('Écran titre', { genre: 'ardoise', cle: 'titre', clic: () => { jeu.sauver(); fermer(); demander({ quoi: 'titre' }); } }) : null, bouton('Tout effacer', { genre: 'danger', cle: 'effacer', clic: () => void effacer() })) : null);
+    compte.artisans.length ? h('div.rangee', null, dansLeJeu ? bouton('Écran titre', { genre: 'ardoise', cle: 'titre', clic: () => { if (refuse()) return; jeu.sauver(); fermer(); demander({ quoi: 'titre' }); } }) : null, bouton('Tout effacer', { genre: 'danger', cle: 'effacer', clic: () => void effacer() })) : null);
 }
 
 definirPanneau({

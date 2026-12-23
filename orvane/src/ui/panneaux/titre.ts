@@ -14,8 +14,8 @@ import { definirPanneau, fermerPanneau, ouvrirPanneau, panneauExiste, surPanneau
 import { allureDuMetier, ORDRE } from './creation/metiers';
 
 const BRAISES = 14, NOM = 'Orvane', TAILLE = 270;
-/** Sans artisan, quatre métiers posent pour la vitrine. */
-const VITRINE = [['bouchevalier', 'h'], ['levainqueur', 'f'], ['patissorcier', 'h'], ['merlanceur', 'f']] as const;
+/** Sans artisan, quatre métiers posent pour la vitrine : chacun à sa place (en % de la largeur), selon sa carrure. */
+const VITRINE = [['bouchevalier', 'h', 18], ['levainqueur', 'f', 43], ['patissorcier', 'h', 67], ['merlanceur', 'f', 88]] as const;
 
 /** Ce qui garnit les deux étagères du mur : une forme peinte et ses couleurs. */
 const ETAGERES: readonly (readonly [forme: string, ...couleurs: string[]])[][] = [
@@ -50,8 +50,8 @@ function chercherAffiche(e: HTMLElement): void {
 function lieu(a: Artisan): string { try { return D.existe('carte', a.position.carte) ? monde.zoneDe(a.position.carte).nom : ''; } catch { return ''; } }
 
 function comptoir(chef: Artisan | null): Enfant {
-  const { compte } = jeu, poser = (dessin: HTMLElement) => h('span.titre__pose', null, dessin);
-  if (!chef) return h('div.titre__artisans.titre__artisans--vitrine', { 'aria-hidden': 'true' }, VITRINE.map(([c, s]) => poser(portraitArtisan({ classe: ORDRE.includes(c) ? c : ORDRE[0]!, apparence: allureDuMetier(c, s) }, TAILLE, { cadrage: 'entier' }))));
+  const { compte } = jeu, poser = (dessin: HTMLElement, x?: number) => h('span.titre__pose', { style: x === undefined ? null : { left: `${x}%` } }, dessin);
+  if (!chef) return h('div.titre__artisans.titre__artisans--vitrine', { 'aria-hidden': 'true' }, VITRINE.map(([c, s, x]) => poser(portraitArtisan({ classe: ORDRE.includes(c) ? c : ORDRE[0]!, apparence: allureDuMetier(c, s) }, TAILLE, { cadrage: 'entier' }), x)));
   return h('div.titre__artisans', { role: 'radiogroup', 'aria-label': 'Qui mène la brigade ?', data: { n: compte.artisans.length } }, compte.artisans.map(a => h('button.titre__artisan', {
     type: 'button', role: 'radio', 'aria-checked': String(a === chef), 'aria-label': `${a.nom}, ${D.classe(a.classe).nom}, niveau ${a.niveau}`, data: { cle: `mene-${a.id}` }, onclick: () => { if (a === chef) return; const r = systeme.mener(compte, a.id); if (r.ok) jeu.changement('brigade'); else message(r.raison ?? '', 'refus'); }
   }, poser(portraitArtisan(a, TAILLE, { cadrage: 'entier' })), h('span.titre__qui', null, h('strong', null, a.nom), h('small', null, fr(`niv. ${a.niveau}`))))));

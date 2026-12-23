@@ -1,0 +1,1135 @@
+[
+  {
+    "id": "ferme-comme-une-huitre.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Tout est blanc, et ça sent la muscade. Du haut du cap, une voix : « ATTRAPE ! » Une corne de brume tombe à tes pieds.)",
+        "reponses": [{ "texte": "(Souffler dedans.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Une barque sort du blanc. Puis une autre. La troisième s'éloigne, très décidée.) Terre ! Terre ! J'arrive !",
+        "reponses": [
+          { "texte": "Rame plus fort !", "vers": "dit-2-non-1" },
+          { "texte": "Rame dans l'autre sens !", "vers": "dit-3" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "… Tiens, la terre revient ! Elle a mis le temps. Merci !",
+        "reponses": [{ "texte": "Que faisais-tu au milieu de la baie ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Mère Fournil m'a dit : « Suis la côte. » Je l'ai suivie. À un moment, il n'y en avait plus.",
+        "reponses": [{ "texte": "Et maintenant, tu rentres ?", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "Jamais ! Je file aux Sablés-d'Olonne : on y dort comme des bébés. Toi, garde la corne. Le gardien du Parc n'obéit qu'aux heures qui sonnent.",
+        "reponses": [{ "texte": "Euh… les Sablés, c'est de l'autre côté." }]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "(Il rame plus fort. On ne le voit presque plus.)",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "ferme-comme-une-huitre.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "La clé se donne à huit heures pile. Le guichet ouvre à neuf. Les réclamations se déposent entre les deux.",
+        "reponses": [
+          { "texte": "Je reviens à huit heures.", "vers": "dit-non-1" },
+          { "texte": "Je reviens à neuf heures.", "vers": "dit-non-2" },
+          { "texte": "(Souffler huit coups dans la corne.)", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "… Six. Sept. Huit. (Le guichet est fermé, mais sa main sort toute seule, la clé au bout.)",
+        "reponses": [{ "texte": "Merci !", "actions": [{ "type": "donner", "objet": "cle-de-huit", "n": 1 }], "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Quelqu'un à l'heure… (Il note le jour, la minute, et souligne deux fois.)",
+        "reponses": [{ "texte": "(Repartir à l'heure.)" }]
+      },
+      { "id": "dit-non-1", "texte": "Le guichet sera fermé.", "reponses": [{ "texte": "Voyons…", "vers": "dit" }] },
+      { "id": "dit-non-2", "texte": "La clé sera rangée.", "reponses": [{ "texte": "Je réessaie.", "vers": "dit" }] }
+    ]
+  },
+  {
+    "id": "ferme-comme-une-huitre.e5",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Toutes les portes du port s'ouvrent d'un coup. Ça fait un grand courant d'air, et il sent le pain.) Ouvert.",
+        "reponses": [{ "texte": "Et la grosse perle ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Là-haut, dans la lampe. Elle éclaire. Toute la nuit. (Il renifle.) C'est la brume.",
+        "reponses": [{ "texte": "Bien sûr. C'est la brume.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Saucisse approuve. Il entre à la boulangerie et ressort avec une baguette plus longue que lui, c'est dire.) … Tiens. De sa part.",
+        "reponses": [{ "texte": "Merci, Saucisse.", "actions": [{ "type": "terminer-quete", "quete": "ferme-comme-une-huitre" }] }]
+      }
+    ]
+  },
+  {
+    "id": "jeux-de-meaux.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Le phare a écrit : « … de la… ». C'est tout. (Saucisse regarde ton sac, puis le pain dans ton sac, puis toi, avec beaucoup de patience.)",
+        "reponses": [{ "texte": "Il veut sortir ?", "vers": "dit-non-1" }, { "texte": "Il a… faim ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Faim. (Le teckel remue la queue. C'était ça, le dernier mot. C'est toujours ça.)",
+        "reponses": [{ "texte": "(Partager le pain.) Merci, Saucisse." }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Saucisse ferme les yeux. C'est long, un humain.)",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "jeux-de-meaux.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Tu l'as ? Attends, je m'assois. L'enfant arrive avec du pain. Et là, le brie dit…",
+        "reponses": [
+          { "texte": "« J'ai le Meaux de la faim ! »", "vers": "dit-2" },
+          { "texte": "« J'en ai gros sur la croûte ! »", "vers": "dit-non-1" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Silence. Une mouette s'en va. Un petit bout de falaise aussi.) C'est elle. C'est exactement elle. Qu'est-ce qu'elle est mauvaise !",
+        "reponses": [
+          { "texte": "(Rire quand même.)", "vers": "dit-3" },
+          { "texte": "(Regarder la mer, longtemps.)", "vers": "dit-3" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Merci. Des semaines que je n'avais consterné personne. Allez, au travail : j'ai une falaise à retourner.",
+        "reponses": [{ "texte": "Bon courage à la falaise.", "actions": [{ "type": "terminer-quete", "quete": "jeux-de-meaux" }] }]
+      },
+      { "id": "dit-non-1", "texte": "Non. Mais garde-la, elle est terrible.", "reponses": [{ "texte": "Voyons…", "vers": "dit" }] }
+    ]
+  },
+  {
+    "id": "a-couper-au-couteau.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "De la brume de pays, coupée main, vingt Blés la tranche ! C'est mon cousin qui la cueille à l'aube. D'ailleurs, il me doit… Quinze.",
+        "reponses": [{ "texte": "(Ne rien dire.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "… une brouette. Rouge. Il l'a repeinte, le bandit ! Tu sais ce que ça vaut, une brouette ? Dix.",
+        "reponses": [{ "texte": "(Continuer à ne rien dire.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Tu es dur en affaires, toi ! Bon. Cadeau. Et ne le répète pas à mon cousin.",
+        "reponses": [
+          { "texte": "Plaisir de discuter avec toi.", "actions": [{ "type": "donner", "objet": "tranche-de-brume", "n": 1 }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "a-couper-au-couteau.e2",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "tranche-de-brume", "n": 4 } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Tiens-moi les coins. (Elle secoue les tranches comme une nappe. La mer disparaît. Puis le cap. Puis vos pieds.)",
+        "reponses": [{ "texte": "On ne voit plus rien.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Tout bas, pour une fois.) C'est beau, hein ?",
+        "reponses": [{ "texte": "(Écouter la brume.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Un cap, ça se devine, ça ne se regarde pas. Merci. (Elle a chuchoté. Au large, un bateau s'arrête quand même.)",
+        "reponses": [{ "texte": "(Rentrer à tâtons.)", "actions": [{ "type": "terminer-quete", "quete": "a-couper-au-couteau" }] }]
+      },
+      {
+        "id": "attend",
+        "texte": "Quatre tranches ! Avec TROIS, on lui voit encore les pieds, à ce cap.",
+        "reponses": [{ "texte": "Encore un peu de patience." }]
+      }
+    ]
+  },
+  {
+    "id": "un-casier-bien-rempli.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Pour commencer, mon casier était vierge. Jusqu'à ce que je m'assoie dedans.",
+        "reponses": [{ "texte": "Et tout ça, derrière toi ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Un os, un peu mâché. Et un dictionnaire de rimes, taché de brie. Je n'ai jamais vu ces objets de ma vie.",
+        "reponses": [{ "texte": "Tu es assis dessus.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "De côté. Ça ne compte pas. … Bon, prends le panier. Et reviens à l'heure des visites : on s'ennuie, là-dedans.",
+        "reponses": [{ "texte": "C'est promis.", "actions": [{ "type": "donner", "objet": "panier-d-objets-trouves", "n": 1 }] }]
+      }
+    ]
+  },
+  {
+    "id": "un-casier-bien-rempli.e2",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "panier-d-objets-trouves" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Voyons ça. Un os, un peu mâché. À qui ?",
+        "reponses": [{ "texte": "À Gaël.", "vers": "dit-non-1" }, { "texte": "À Saucisse.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Voilà qui est… oh, un livre ! Un dictionnaire de rimes, taché de brie. À qui ?",
+        "reponses": [{ "texte": "À Jean Demeaux, hélas.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Hélas ! On va le lui rendre, il faut être honnête. … Demain. Laissons passer une journée tranquille.",
+        "reponses": [{ "texte": "Disons après-demain." }]
+      },
+      { "id": "dit-non-1", "texte": "Gaël mâche ses mots, pas ses os.", "reponses": [{ "texte": "Je réessaie.", "vers": "dit" }] },
+      {
+        "id": "attend",
+        "texte": "Mes Tourteaux ? Je les adore, avec une bonne mayonnaise et… Comme amis ! Je voulais dire : comme amis.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "pointe-de-brie.etal" }] },
+          { "texte": "Encore un peu de patience." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "un-casier-bien-rempli.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "L'heure des visites ? Entre donc ! … Ah, non. C'est toi qui ouvres.",
+        "reponses": [{ "texte": "(Ouvrir le casier.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Douze Tourteaux sortent, regardent le ciel, le trouvent un peu haut, et rentrent l'un après l'autre.)",
+        "reponses": [{ "texte": "Mais vous étiez libres !", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "On en a parlé entre nous. C'est petit, c'est humide, et c'est chez nous. Dis à Elvire qu'on lui paiera un loyer. Avec ses sous.",
+        "reponses": [
+          { "texte": "Je lui dirai pour le loyer.", "actions": [{ "type": "terminer-quete", "quete": "un-casier-bien-rempli" }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s-o-s-en-morse.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Le sable est tiède. La mer se retire sur la pointe des pieds et laisse un petit paquet blanc. Il a des moustaches.)",
+        "reponses": [
+          { "texte": "(Sortir un couteau.)", "vers": "dit-non-1" },
+          { "texte": "(Poser le pain, et regarder ailleurs.)", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Un temps. Un tout petit bruit de croûte. Quelque chose de doux s'appuie contre ta jambe, et fond un peu.)",
+        "reponses": [{ "texte": "(Ne plus bouger du tout.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Vous regardez la mer revenir. Elle en a pour six heures. C'est parfait.)",
+        "reponses": [
+          { "texte": "Viens, petit. On rentre.", "actions": [{ "type": "donner", "objet": "petit-morse-ceau", "n": 1 }] }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Il a compris. Il recule, sans te quitter des yeux. Il en a de très grands.)",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "s-o-s-en-morse.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Un morse. (Saucisse va chercher son deuxième ciré. Il le pose devant le petit, et regarde ailleurs, lui aussi.)",
+        "reponses": [
+          { "texte": "(Regarder ailleurs, tous ensemble.)", "actions": [{ "type": "terminer-quete", "quete": "s-o-s-en-morse" }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gael-et-saucisse.dialogue",
+    "entrees": [
+      { "noeud": "q1-encours", "condition": { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "encours" } },
+      { "noeud": "q2-encours", "condition": { "type": "quete", "quete": "s-o-s-en-morse", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "pointe-de-brie" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "q1-offre",
+        "texte": "(Il montre la boulangerie. Clac. Il montre la poissonnerie. Clac. Il montre la mer : elle s'en va.)",
+        "reponses": [{ "texte": "Même la marée a des horaires ?", "vers": "q1-offre-2" }]
+      },
+      {
+        "id": "q1-offre-2",
+        "texte": "Maintenant, oui. (Le teckel soupire par le nez. Lui, il l'avait dit.) Et la lampe du phare s'éteint à huit heures.",
+        "reponses": [{ "texte": "Et les bateaux rentrent à…", "vers": "q1-offre-3" }]
+      },
+      {
+        "id": "q1-offre-3",
+        "texte": "Neuf. En plus, des Tourteaux campent devant la porte. (Le teckel te tend la patte, très sérieux.)",
+        "reponses": [
+          {
+            "texte": "(Lui serrer la patte.) On y va.",
+            "actions": [{ "type": "accepter-quete", "quete": "ferme-comme-une-huitre" }]
+          },
+          { "texte": "Je reviendrai quand ce sera ouvert." }
+        ]
+      },
+      {
+        "id": "q1-plus-tard",
+        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Ça sent le roussi » (Les Faubourguignons). Et reviens au moins au niveau 24.",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "q2-offre",
+        "texte": "La nuit, la lampe clignote. Et sur la plage, quelqu'un répond. (Saucisse pose une tranche de pain à tes pieds.)",
+        "reponses": [{ "texte": "En morse ?", "vers": "q2-offre-2" }]
+      },
+      {
+        "id": "q2-offre-2",
+        "texte": "On dirait.",
+        "reponses": [
+          { "texte": "J'y vais. Avec le pain.", "actions": [{ "type": "accepter-quete", "quete": "s-o-s-en-morse" }] },
+          { "texte": "J'attends qu'il fasse jour." }
+        ]
+      },
+      {
+        "id": "q2-plus-tard",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 30, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Non. (Saucisse le regarde.) … Oui.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Au revoir, Saucisse !" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "La mer. Et la nuit, des éclairs. Toujours au même endroit.",
+        "reponses": [{ "texte": "Un orage ?", "vers": "bavardage-2-2" }]
+      },
+      {
+        "id": "bavardage-2-2",
+        "texte": "Un orage, ça bouge. (Saucisse grogne, le nez vers les montagnes.)",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Au revoir, Saucisse !" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Tout est fermé, ici ?",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "jamais" },
+                { "type": "niveau", "min": 24 },
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tout est fermé, ici ?",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "jamais" },
+                {
+                  "type": "non",
+                  "condition": {
+                    "type": "et",
+                    "conditions": [
+                      { "type": "niveau", "min": 24 },
+                      { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "texte": "Tu ne dors pas ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "s-o-s-en-morse", "etat": "jamais" },
+                { "type": "niveau", "min": 30 },
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tu ne dors pas ?",
+            "vers": "q2-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "s-o-s-en-morse", "etat": "jamais" },
+                {
+                  "type": "non",
+                  "condition": {
+                    "type": "et",
+                    "conditions": [
+                      { "type": "niveau", "min": 30 },
+                      { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          { "texte": "C'est vrai que ton chien a toujours raison ?", "vers": "bavardage-1" },
+          { "texte": "Que voit-on, du haut du phare ?", "vers": "bavardage-2" },
+          { "texte": "Au revoir, Saucisse !" }
+        ]
+      },
+      {
+        "id": "q1-encours",
+        "texte": "(Saucisse regarde l'horizon, puis toi, puis l'horizon.) Voilà. Pareil que lui.",
+        "reponses": [
+          {
+            "texte": "Tu ne dors pas ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "s-o-s-en-morse", "etat": "jamais" },
+                { "type": "niveau", "min": 30 },
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tu ne dors pas ?",
+            "vers": "q2-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "s-o-s-en-morse", "etat": "jamais" },
+                {
+                  "type": "non",
+                  "condition": {
+                    "type": "et",
+                    "conditions": [
+                      { "type": "niveau", "min": 30 },
+                      { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          { "texte": "C'est vrai que ton chien a toujours raison ?", "vers": "bavardage-1" },
+          { "texte": "Que voit-on, du haut du phare ?", "vers": "bavardage-2" },
+          { "texte": "Au revoir, Saucisse !" }
+        ]
+      },
+      {
+        "id": "q2-encours",
+        "texte": "(Saucisse a fait de la place dans son panier. Il n'en parle pas. Mais il a fait de la place.)",
+        "reponses": [
+          {
+            "texte": "Tout est fermé, ici ?",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "jamais" },
+                { "type": "niveau", "min": 24 },
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tout est fermé, ici ?",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "jamais" },
+                {
+                  "type": "non",
+                  "condition": {
+                    "type": "et",
+                    "conditions": [
+                      { "type": "niveau", "min": 24 },
+                      { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          { "texte": "C'est vrai que ton chien a toujours raison ?", "vers": "bavardage-1" },
+          { "texte": "Que voit-on, du haut du phare ?", "vers": "bavardage-2" },
+          { "texte": "Au revoir, Saucisse !" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Ouvert. (Saucisse a mis son ciré du dimanche.)",
+        "reponses": [
+          {
+            "texte": "Tout est fermé, ici ?",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "jamais" },
+                { "type": "niveau", "min": 24 },
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tout est fermé, ici ?",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "jamais" },
+                {
+                  "type": "non",
+                  "condition": {
+                    "type": "et",
+                    "conditions": [
+                      { "type": "niveau", "min": 24 },
+                      { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "texte": "Tu ne dors pas ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "s-o-s-en-morse", "etat": "jamais" },
+                { "type": "niveau", "min": 30 },
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tu ne dors pas ?",
+            "vers": "q2-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "s-o-s-en-morse", "etat": "jamais" },
+                {
+                  "type": "non",
+                  "condition": {
+                    "type": "et",
+                    "conditions": [
+                      { "type": "niveau", "min": 30 },
+                      { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          { "texte": "C'est vrai que ton chien a toujours raison ?", "vers": "bavardage-1" },
+          { "texte": "Que voit-on, du haut du phare ?", "vers": "bavardage-2" },
+          { "texte": "Au revoir, Saucisse !" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Fermé. (Sous son bras, le teckel lève les yeux au ciel.)",
+        "reponses": [
+          {
+            "texte": "Tout est fermé, ici ?",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "jamais" },
+                { "type": "niveau", "min": 24 },
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tout est fermé, ici ?",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "jamais" },
+                {
+                  "type": "non",
+                  "condition": {
+                    "type": "et",
+                    "conditions": [
+                      { "type": "niveau", "min": 24 },
+                      { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "texte": "Tu ne dors pas ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "s-o-s-en-morse", "etat": "jamais" },
+                { "type": "niveau", "min": 30 },
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tu ne dors pas ?",
+            "vers": "q2-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "s-o-s-en-morse", "etat": "jamais" },
+                {
+                  "type": "non",
+                  "condition": {
+                    "type": "et",
+                    "conditions": [
+                      { "type": "niveau", "min": 30 },
+                      { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          { "texte": "C'est vrai que ton chien a toujours raison ?", "vers": "bavardage-1" },
+          { "texte": "Que voit-on, du haut du phare ?", "vers": "bavardage-2" },
+          { "texte": "Au revoir, Saucisse !" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elvire-debord.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "un-casier-bien-rempli", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "pointe-de-brie" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Pleins de Tourteaux ! Ils ont tout vidé, et puis ils se sont enfermés dedans, avec la clé, par… tiens, il va pleuvoir. Par erreur !",
+        "reponses": [{ "texte": "Et leur chef ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "À l'Anse-Chois. Fais l'inventaire avec lui, et on rendra à chacun son… oh, le joli nuage !",
+        "reponses": [
+          { "texte": "Je vais faire l'inventaire.", "actions": [{ "type": "accepter-quete", "quete": "un-casier-bien-rempli" }] },
+          { "texte": "Je reste regarder le nuage." }
+        ]
+      },
+      {
+        "id": "plus-tard",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 28, on en reparlera.",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Toujours ! C'est une question de… Tu savais que les moules dorment debout ?",
+        "reponses": [{ "texte": "De quoi parlait-on ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Des moules. Ne change pas tout le temps de sujet, on s'y perd.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Je file." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Tes casiers sont bien pleins, dis donc.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-casier-bien-rempli", "etat": "jamais" },
+                { "type": "niveau", "min": 28 }
+              ]
+            }
+          },
+          {
+            "texte": "Tes casiers sont bien pleins, dis donc.",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-casier-bien-rempli", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 28 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "pointe-de-brie.etal" }] },
+          { "texte": "Tu finis tes phrases, quelquefois ?", "vers": "bavardage-1" },
+          { "texte": "Bonne journée !" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Mes Tourteaux ? Je les adore, avec une bonne mayonnaise et… Comme amis ! Je voulais dire : comme amis.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "pointe-de-brie.etal" }] },
+          { "texte": "Tu finis tes phrases, quelquefois ?", "vers": "bavardage-1" },
+          { "texte": "À bientôt !" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "On ne ferme plus ! J'allais ranger, et puis un client, et puis minuit, et puis… tu veux un brie ? Cinq.",
+        "reponses": [
+          {
+            "texte": "Tes casiers sont bien pleins, dis donc.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-casier-bien-rempli", "etat": "jamais" },
+                { "type": "niveau", "min": 28 }
+              ]
+            }
+          },
+          {
+            "texte": "Tes casiers sont bien pleins, dis donc.",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-casier-bien-rempli", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 28 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "pointe-de-brie.etal" }] },
+          { "texte": "Tu finis tes phrases, quelquefois ?", "vers": "bavardage-1" },
+          { "texte": "Je file." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Un brie de trois semaines, crémeux à cœur, dix Blés le… oh, la belle mouette ! Huit.",
+        "reponses": [
+          {
+            "texte": "Tes casiers sont bien pleins, dis donc.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-casier-bien-rempli", "etat": "jamais" },
+                { "type": "niveau", "min": 28 }
+              ]
+            }
+          },
+          {
+            "texte": "Tes casiers sont bien pleins, dis donc.",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-casier-bien-rempli", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 28 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "pointe-de-brie.etal" }] },
+          { "texte": "Tu finis tes phrases, quelquefois ?", "vers": "bavardage-1" },
+          { "texte": "Bonne journée !" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "corinne-debrume.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "a-couper-au-couteau", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "pointe-de-brie" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "JUSTEMENT ! (Une mouette tombe d'un piquet.) La brume était si épaisse que des petits malins l'ont coupée en tranches, et vendue ! Il n'en reste plus de quoi cacher une moule.",
+        "reponses": [{ "texte": "Qui achète de la brume ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Les Bulutins, pour se cacher derrière. Et Elvire en a une part sur son étal. Rapporte-les-MOI ! … S'il te plaît.",
+        "reponses": [
+          { "texte": "D'ACCORD !", "actions": [{ "type": "accepter-quete", "quete": "a-couper-au-couteau" }] },
+          { "texte": "Pardon ? Je n'ai rien entendu." }
+        ]
+      },
+      {
+        "id": "plus-tard",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 26, on en reparlera.",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Si, pour les secrets.",
+        "reponses": [{ "texte": "Tu m'en dis un ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "J'ADORE LE GRUYÈRE ! (Trois bateaux et tout le pays du brie sont maintenant au courant.)",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "AU REVOIR, CORINNE !" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "On y voit très clair, ce matin.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "a-couper-au-couteau", "etat": "jamais" },
+                { "type": "niveau", "min": 26 }
+              ]
+            }
+          },
+          {
+            "texte": "On y voit très clair, ce matin.",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "a-couper-au-couteau", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 26 } }
+              ]
+            }
+          },
+          { "texte": "Tu ne parles jamais tout bas ?", "vers": "bavardage-1" },
+          { "texte": "AU REVOIR, CORINNE !" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Quatre tranches ! Avec TROIS, on lui voit encore les pieds, à ce cap.",
+        "reponses": [{ "texte": "Tu ne parles jamais tout bas ?", "vers": "bavardage-1" }, { "texte": "AU REVOIR, CORINNE !" }]
+      },
+      {
+        "id": "libere",
+        "texte": "Le phare marche toute la nuit. Alors, je me repose la voix. (Un temps.) C'est MERVEILLEUX ! … Pardon, messieurs !",
+        "reponses": [
+          {
+            "texte": "On y voit très clair, ce matin.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "a-couper-au-couteau", "etat": "jamais" },
+                { "type": "niveau", "min": 26 }
+              ]
+            }
+          },
+          {
+            "texte": "On y voit très clair, ce matin.",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "a-couper-au-couteau", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 26 } }
+              ]
+            }
+          },
+          { "texte": "Tu ne parles jamais tout bas ?", "vers": "bavardage-1" },
+          { "texte": "AU REVOIR, CORINNE !" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "BONJOUR ! (Au large, un bateau s'arrête.) … Pas vous, monsieur ! Continuez !",
+        "reponses": [
+          {
+            "texte": "On y voit très clair, ce matin.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "a-couper-au-couteau", "etat": "jamais" },
+                { "type": "niveau", "min": 26 }
+              ]
+            }
+          },
+          {
+            "texte": "On y voit très clair, ce matin.",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "a-couper-au-couteau", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 26 } }
+              ]
+            }
+          },
+          { "texte": "Tu ne parles jamais tout bas ?", "vers": "bavardage-1" },
+          { "texte": "AU REVOIR, CORINNE !" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jean-demeaux.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "jeux-de-meaux", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "pointe-de-brie" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Assieds-toi, c'est ma meilleure. Un brie et un camembert se disputent depuis trois heures. Midi sonne, un enfant arrive avec du pain. Et là, le brie dit…",
+        "reponses": [{ "texte": "Il dit ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Je ne sais plus ! J'ai perdu la chute. La falaise n'a gardé que « le Meaux… ». Le phare et le teckel ont le reste. Sans elle, je n'ai plus le cœur à affiner.",
+        "reponses": [
+          { "texte": "Je vais te la recoller.", "actions": [{ "type": "accepter-quete", "quete": "jeux-de-meaux" }] },
+          { "texte": "Je préfère ne pas savoir la fin." }
+        ]
+      },
+      {
+        "id": "plus-tard",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 25, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Comme un fromage : on la retourne tous les deux jours. J'en suis au premier essai.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Tu as l'air triste, pour un homme drôle.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "jeux-de-meaux", "etat": "jamais" }, { "type": "niveau", "min": 25 }]
+            }
+          },
+          {
+            "texte": "Tu as l'air triste, pour un homme drôle.",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "jeux-de-meaux", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 25 } }
+              ]
+            }
+          },
+          { "texte": "Comment affine-t-on une falaise ?", "vers": "bavardage-1" },
+          { "texte": "À bientôt !" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "« Et là, le brie dit : le Meaux… » Non. Sans la fin, ça ne tient pas debout. Même toi, tu ne grimaces pas.",
+        "reponses": [{ "texte": "Comment affine-t-on une falaise ?", "vers": "bavardage-1" }, { "texte": "Je file." }]
+      },
+      {
+        "id": "libere",
+        "texte": "Accroche-toi à quelque chose. Le phare est rallumé, et c'est… « phare-amineux ». Je suis désolé. J'avais prévenu.",
+        "reponses": [
+          {
+            "texte": "Tu as l'air triste, pour un homme drôle.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "jeux-de-meaux", "etat": "jamais" }, { "type": "niveau", "min": 25 }]
+            }
+          },
+          {
+            "texte": "Tu as l'air triste, pour un homme drôle.",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "jeux-de-meaux", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 25 } }
+              ]
+            }
+          },
+          { "texte": "Comment affine-t-on une falaise ?", "vers": "bavardage-1" },
+          { "texte": "Bonne journée !" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Attention, recule d'un pas, j'en fais une. « Elle coule, ma falaise ? C'est qu'elle est bien faite ! » … Voilà. Tu peux te rapprocher.",
+        "reponses": [
+          {
+            "texte": "Tu as l'air triste, pour un homme drôle.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "jeux-de-meaux", "etat": "jamais" }, { "type": "niveau", "min": 25 }]
+            }
+          },
+          {
+            "texte": "Tu as l'air triste, pour un homme drôle.",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "jeux-de-meaux", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 25 } }
+              ]
+            }
+          },
+          { "texte": "Comment affine-t-on une falaise ?", "vers": "bavardage-1" },
+          { "texte": "À bientôt !" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ponce-tuel.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "pointe-de-brie" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Aucune idée. J'arrive à l'heure, je repars à l'heure. Entre les deux, je mange mon sandwich.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Lis l'écriteau. Quand c'est fermé, ne lance rien sur la coquille : la maison ne reprend pas, elle renvoie.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "À bientôt !" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "pointe-de-brie.guichet" }] },
+          { "texte": "Que se passe-t-il, dans ce parc ?", "vers": "bavardage-1" },
+          { "texte": "Un conseil, avant que j'entre ?", "vers": "bavardage-2" },
+          { "texte": "Je file." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Les horloges n'ont plus d'aiguilles. Je suis peut-être en retard. (Un temps.) C'est très agréable.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "pointe-de-brie.guichet" }] },
+          { "texte": "Que se passe-t-il, dans ce parc ?", "vers": "bavardage-1" },
+          { "texte": "Un conseil, avant que j'entre ?", "vers": "bavardage-2" },
+          { "texte": "Bonne journée !" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Bonjour. (Il regarde sa montre, note l'heure du bonjour et range son carnet.) C'est à quel sujet ?",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "pointe-de-brie.guichet" }] },
+          { "texte": "Que se passe-t-il, dans ce parc ?", "vers": "bavardage-1" },
+          { "texte": "Un conseil, avant que j'entre ?", "vers": "bavardage-2" },
+          { "texte": "À bientôt !" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compagnon-du-tour-pointe-de-brie.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "Terre ! Terre ! … Elle recule, non ?", "reponses": [{ "texte": "Bonne journée !" }] }]
+  },
+  {
+    "id": "maitre-tourteau.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Je ne parlerai qu'en présence de mon avocat-crevettes.",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      }
+    ]
+  },
+  {
+    "id": "petit-paquet.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "(Ça respire.)", "reponses": [{ "texte": "Bonne journée !" }] }]
+  }
+]

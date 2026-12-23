@@ -1,0 +1,169 @@
+[
+  {
+    "id": "ferme-comme-une-huitre",
+    "nom": "Fermé comme une huître",
+    "type": "principale",
+    "zone": "pointe-de-brie",
+    "niveau": 27,
+    "donneur": "gael-et-saucisse",
+    "prealables": [{ "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" }],
+    "resume": "À Port-Tion, comprendre pourquoi tout ferme juste au moment où l'on arrive : la boulangerie, le quai, et même la marée, qui a maintenant des horaires.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Monter à la Butte du Phare-Ci : la lampe ne brille plus que de huit à huit, les bateaux rentrent à neuf, et des Tourteaux-pilleurs campent devant la porte.",
+        "objectifs": [
+          { "type": "visiter", "carte": "pointe-de-brie.butte-du-phare-ci" },
+          { "type": "tuer", "monstre": "tourteau-pilleur", "n": 3 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Souffler dans la corne de Corinne Debrume pour guider trois barques perdues dans la Baie-Chamel ; le Compagnon du Tour est dans la dernière, et il rame à l'envers.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-pointe-de-brie" }],
+        "dialogue": "ferme-comme-une-huitre.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Obtenir la Clé de Huit auprès de Ponce Tuel, qui ne la donne qu'à huit heures pile, et qui n'ouvre son guichet qu'à neuf.",
+        "objectifs": [{ "type": "parler", "pnj": "ponce-tuel" }],
+        "dialogue": "ferme-comme-une-huitre.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Entrer à marée basse dans le Parc à Horaires, et tenir jusqu'à ce que la cloche du Huit-à-Huître sonne enfin « Ouvert ».",
+        "objectifs": [{ "type": "donjon", "donjon": "parc-a-horaires" }]
+      },
+      {
+        "id": "e5",
+        "texte": "Retourne voir Gaël et Saucisse.",
+        "objectifs": [{ "type": "parler", "pnj": "gael-et-saucisse" }],
+        "dialogue": "ferme-comme-une-huitre.e5"
+      }
+    ],
+    "recompenses": {
+      "xp": 1800,
+      "ble": 170,
+      "choix": [
+        { "objet": "bonnet-a-pompon-l-eveque", "n": 1 },
+        { "objet": "ancre-de-seiche", "n": 1 },
+        { "objet": "bottes-de-sept-lieus", "n": 1 }
+      ]
+    },
+    "chapitre": 5
+  },
+  {
+    "id": "jeux-de-meaux",
+    "nom": "Jeux de Meaux",
+    "type": "secondaire",
+    "zone": "pointe-de-brie",
+    "niveau": 28,
+    "donneur": "jean-demeaux",
+    "prealables": [],
+    "resume": "Jean Demeaux a perdu la chute de son meilleur jeu de mots, et il n'a plus le cœur à affiner. La falaise, le phare et le teckel en ont gardé chacun un morceau : recolle-les, et tâche de ne pas rire avant la fin.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Monter au Phare-Ci : sa lampe écrit un bout de la chute sur la brume, et des Bulutins s'amusent à mélanger les lettres.",
+        "objectifs": [
+          { "type": "visiter", "carte": "pointe-de-brie.butte-du-phare-ci" },
+          { "type": "tuer", "monstre": "bulutin", "n": 2 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Demander à Saucisse le dernier bout de la chute.",
+        "objectifs": [{ "type": "parler", "pnj": "gael-et-saucisse" }],
+        "dialogue": "jeux-de-meaux.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Dire enfin la chute à Jean Demeaux, et ne pas rire avant la fin.",
+        "objectifs": [{ "type": "parler", "pnj": "jean-demeaux" }],
+        "dialogue": "jeux-de-meaux.e3"
+      }
+    ],
+    "recompenses": { "xp": 495, "ble": 46, "objets": [{ "objet": "pain-perdu-en-mer", "n": 3 }] }
+  },
+  {
+    "id": "a-couper-au-couteau",
+    "nom": "À couper au couteau",
+    "type": "secondaire",
+    "zone": "pointe-de-brie",
+    "niveau": 29,
+    "donneur": "corinne-debrume",
+    "prealables": [],
+    "resume": "La brume était si épaisse ce matin que des petits malins l'ont vendue en tranches, et il n'en reste plus assez pour cacher le cap. Rachète les parts une par une, puis rends à la pointe un peu de son mystère.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Racheter la part de brume qu'Elvire Debord a mise sur son étal.",
+        "objectifs": [{ "type": "parler", "pnj": "elvire-debord" }],
+        "dialogue": "a-couper-au-couteau.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Reprendre les autres tranches aux Bulutins, puis rapporter les quatre à Corinne Debrume.",
+        "objectifs": [{ "type": "rapporter", "objet": "tranche-de-brume", "n": 4, "a": "corinne-debrume" }],
+        "dialogue": "a-couper-au-couteau.e2"
+      }
+    ],
+    "recompenses": { "xp": 495, "ble": 45, "objets": [{ "objet": "bouillabaisse-maree", "n": 2 }] }
+  },
+  {
+    "id": "un-casier-bien-rempli",
+    "nom": "Un casier bien rempli",
+    "type": "secondaire",
+    "zone": "pointe-de-brie",
+    "niveau": 31,
+    "donneur": "elvire-debord",
+    "prealables": [],
+    "resume": "Les Tourteaux-pilleurs ont vidé tous les casiers d'Elvire Debord, puis se sont enfermés dedans par erreur. Fais l'inventaire, rends à chacun ce qui est à lui, et reviens les libérer à l'heure des visites.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "À l'Anse-Chois, faire l'inventaire des casiers avec le chef des Tourteaux.",
+        "objectifs": [{ "type": "parler", "pnj": "maitre-tourteau" }],
+        "dialogue": "un-casier-bien-rempli.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Trier le panier avec Elvire Debord : chaque chose à la bonne personne.",
+        "objectifs": [{ "type": "rapporter", "objet": "panier-d-objets-trouves", "n": 1, "a": "elvire-debord" }],
+        "dialogue": "un-casier-bien-rempli.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Revenir à l'Anse-Chois à l'heure des visites, et ouvrir les casiers.",
+        "objectifs": [{ "type": "parler", "pnj": "maitre-tourteau" }],
+        "dialogue": "un-casier-bien-rempli.e3"
+      }
+    ],
+    "recompenses": { "xp": 495, "ble": 44, "objets": [{ "objet": "filet-de-sole-itude", "n": 2 }] }
+  },
+  {
+    "id": "s-o-s-en-morse",
+    "nom": "S.O.S. en morse",
+    "type": "secondaire",
+    "zone": "pointe-de-brie",
+    "niveau": 33,
+    "donneur": "gael-et-saucisse",
+    "prealables": [{ "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }],
+    "resume": "Depuis que le Phare-Ci est rallumé, sa lampe envoie des signaux, et quelqu'un lui répond, en bas, sur la plage. La grande marée a quelque chose à te confier.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Attendre la grande marée sur la Plage de Cuisson, avec un bout de pain. Et ne pas le manger.",
+        "objectifs": [{ "type": "parler", "pnj": "petit-paquet" }],
+        "dialogue": "s-o-s-en-morse.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Présenter le petit à Saucisse.",
+        "objectifs": [{ "type": "parler", "pnj": "gael-et-saucisse" }],
+        "dialogue": "s-o-s-en-morse.e2"
+      }
+    ],
+    "recompenses": { "xp": 495, "ble": 43, "objets": [{ "objet": "pain-perdu-en-mer", "n": 3 }] }
+  }
+]

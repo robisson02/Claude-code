@@ -16,6 +16,10 @@ describe('fr', () => {
     expect(fr('C\'est cuit !')).toBe(`C’est cuit${FINE}!`);
     expect(fr('Il reste 3 CM et 12500 Blé')).toBe(`Il reste 3${INSECABLE}CM et 12500${INSECABLE}Blé`);
   });
+  it('garde les coordonnées d\'un seul tenant, avec de vrais moins', () => {
+    expect(fr('La Pointe-de-Brie (-3, 12)')).toBe(`La Pointe-de-Brie (−3,${INSECABLE}12)`);
+    expect(fr('Rends-toi en [-1, -4], puis reviens (10 Blé, 2 pains)')).toBe(`Rends-toi en [−1,${INSECABLE}−4], puis reviens (10${INSECABLE}Blé, 2${INSECABLE}pains)`);
+  });
   it('contracte les articles des noms propres, et eux seuls', () => {
     expect(fr('Parler à Le Compagnon du Tour')).toBe('Parler au Compagnon du Tour');
     expect(fr('Va à Les Sablés-d\'Olonne')).toBe('Va aux Sablés-d’Olonne');

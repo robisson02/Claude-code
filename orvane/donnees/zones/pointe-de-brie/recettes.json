@@ -1,0 +1,225 @@
+[
+  {
+    "id": "recette.cle-de-huit",
+    "metier": "outilleur",
+    "niveau": 32,
+    "objet": "cle-de-huit",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "ecaille-mal-elevee", "n": 2 },
+      { "objet": "lieu-commun", "n": 2 }
+    ],
+    "xp": 50
+  },
+  {
+    "id": "recette.bonnet-a-pompon-l-eveque",
+    "metier": "couturier",
+    "niveau": 32,
+    "objet": "bonnet-a-pompon-l-eveque",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "pince-monseigneur", "n": 3 },
+      { "objet": "coquille-farceuse", "n": 2 },
+      { "objet": "craie-dit-a-long-terme", "n": 4 },
+      { "objet": "toile-a-torchon", "n": 2 }
+    ],
+    "xp": 59
+  },
+  {
+    "id": "recette.cire-jaune-d-oeuf",
+    "metier": "couturier",
+    "niveau": 33,
+    "objet": "cire-jaune-d-oeuf",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "gras-du-bras", "n": 4 },
+      { "objet": "ordonnance-illisible", "n": 2 },
+      { "objet": "feuille-de-pissen-littoral", "n": 2 },
+      { "objet": "toile-a-torchon", "n": 2 },
+      { "objet": "perle-de-cancre", "n": 1 },
+      { "objet": "bout-de-mat-chin", "n": 2 }
+    ],
+    "xp": 77
+  },
+  {
+    "id": "recette.ancre-de-seiche",
+    "metier": "orfevre",
+    "niveau": 31,
+    "objet": "ancre-de-seiche",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ecaille-mal-elevee", "n": 4 },
+      { "objet": "pince-monseigneur", "n": 2 },
+      { "objet": "lieu-commun", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 57
+  },
+  {
+    "id": "recette.bague-de-perle-impinpin",
+    "metier": "orfevre",
+    "niveau": 30,
+    "objet": "bague-de-perle-impinpin",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "coquille-farceuse", "n": 4 },
+      { "objet": "gras-du-bras", "n": 2 },
+      { "objet": "lieu-commun", "n": 2 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 56
+  },
+  {
+    "id": "recette.noeud-plat-du-jour",
+    "metier": "sabotier",
+    "niveau": 29,
+    "objet": "noeud-plat-du-jour",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ordonnance-illisible", "n": 3 },
+      { "objet": "ecaille-mal-elevee", "n": 2 },
+      { "objet": "lieu-commun", "n": 3 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 55
+  },
+  {
+    "id": "recette.bottes-de-sept-lieus",
+    "metier": "sabotier",
+    "niveau": 28,
+    "objet": "bottes-de-sept-lieus",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "pince-monseigneur", "n": 3 },
+      { "objet": "coquille-farceuse", "n": 2 },
+      { "objet": "lieu-commun", "n": 4 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 53
+  },
+  {
+    "id": "recette.perle-ruque",
+    "metier": "couturier",
+    "niveau": 33,
+    "objet": "perle-ruque",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "perle-d-appel", "n": 2 },
+      { "objet": "gras-du-bras", "n": 3 },
+      { "objet": "perle-de-cancre", "n": 1 },
+      { "objet": "toile-a-torchon", "n": 2 },
+      { "objet": "ressort-de-caisse", "n": 2 }
+    ],
+    "xp": 69
+  },
+  {
+    "id": "recette.tablier-rideau-de-mer",
+    "metier": "couturier",
+    "niveau": 33,
+    "objet": "tablier-rideau-de-mer",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "perle-d-appel", "n": 2 },
+      { "objet": "ordonnance-illisible", "n": 3 },
+      { "objet": "perle-de-cancre", "n": 1 },
+      { "objet": "toile-a-torchon", "n": 2 },
+      { "objet": "boulon-tetu", "n": 2 }
+    ],
+    "xp": 69
+  },
+  {
+    "id": "recette.croix-d-huitre-mer",
+    "metier": "orfevre",
+    "niveau": 33,
+    "objet": "croix-d-huitre-mer",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "perle-d-appel", "n": 2 },
+      { "objet": "ecaille-mal-elevee", "n": 4 },
+      { "objet": "perle-de-cancre", "n": 1 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 },
+      { "objet": "jeton-de-chariot", "n": 2 }
+    ],
+    "xp": 69
+  },
+  {
+    "id": "recette.harpon-ctuel",
+    "metier": "outilleur",
+    "niveau": 33,
+    "objet": "harpon-ctuel",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "perle-d-appel", "n": 2 },
+      { "objet": "pince-monseigneur", "n": 4 },
+      { "objet": "perle-de-cancre", "n": 1 },
+      { "objet": "feuille-de-fer-blanc", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 69
+  },
+  {
+    "id": "recette.pain-perdu-en-mer",
+    "metier": "cuisinier",
+    "niveau": 28,
+    "objet": "pain-perdu-en-mer",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "orge-perlee", "n": 3 },
+      { "objet": "lieu-commun", "n": 2 },
+      { "objet": "coquille-farceuse", "n": 1 }
+    ],
+    "xp": 46
+  },
+  {
+    "id": "recette.bouillabaisse-maree",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "bouillabaisse-maree",
+    "quantite": 2,
+    "ingredients": [{ "objet": "lieu-commun", "n": 3 }, { "objet": "thym-du-talus", "n": 2 }, { "objet": "gras-du-bras", "n": 1 }],
+    "xp": 48
+  },
+  {
+    "id": "recette.filet-de-sole-itude",
+    "metier": "cuisinier",
+    "niveau": 32,
+    "objet": "filet-de-sole-itude",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "lieu-commun", "n": 3 },
+      { "objet": "ordonnance-illisible", "n": 2 },
+      { "objet": "orge-perlee", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 59
+  },
+  {
+    "id": "recette.louche-a-babord",
+    "metier": "outilleur",
+    "niveau": 29,
+    "objet": "louche-a-babord",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ecaille-mal-elevee", "n": 2 },
+      { "objet": "lieu-commun", "n": 3 },
+      { "objet": "feuille-de-fer-blanc", "n": 1 },
+      { "objet": "pince-monseigneur", "n": 1 }
+    ],
+    "xp": 55
+  },
+  {
+    "id": "recette.medaille-de-sauve-tartine",
+    "metier": "orfevre",
+    "niveau": 31,
+    "objet": "medaille-de-sauve-tartine",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "coquille-farceuse", "n": 3 },
+      { "objet": "feuille-de-pissen-littoral", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "gras-du-bras", "n": 1 }
+    ],
+    "xp": 57
+  }
+]

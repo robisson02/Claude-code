@@ -22,7 +22,7 @@ export function accordeon(a: Atelier, { t, f, g = 0.16, d = 0.3, pan, vers }: Je
 /** Flûte de cuisine : presque un sinus, avec du souffle. */
 export function flute(a: Atelier, { t, f, g = 0.2, d = 0.4, pan, vers }: Jeu): void {
   const h = hz(f), onde = a.onde('flute', () => [1, 0.16, 0.07, 0.02]);
-  a.ton({ t, f: [[0, h * 0.985], [0.05, h]], onde, g, a: 0.045, m: Math.max(0, d - 0.045), r: 0.06, pan, vers, vibrato: [5.2, 14, 0.18] });
+  a.ton({ t, f: [[0, h * 0.985], [0.05, h]], onde, g, a: 0.045, m: Math.max(0, d - 0.045), r: 0.06, pan, vers, vibrato: [5.2, 7, 0.25] });
   a.bruit({ t, g: g * 0.055, env: [[0, 0], [0.025, 1], [0.12, 0.45], [Math.max(0.14, d), 0.3], [Math.max(0.14, d) + 0.08, 0]], pan, vers, filtres: [['bandpass', h * 1.5, 2.5], ['lowpass', 5000]] });
 }
 /** Cor feutré : l'éclat vient avec le souffle, puis s'arrondit. */

@@ -4,7 +4,8 @@ import { effetPour } from '../../src/audio/evenements';
 import { EFFETS } from '../../src/audio/manifeste';
 import type { Addition, AnnonceBoss, Evenement } from '../../src/combat/types';
 
-type De<T extends Evenement['type']> = Omit<Extract<Evenement, { type: T }>, 'type'>;
+/** Les champs de l'événement `T` (plusieurs noms peuvent partager une forme). */
+type De<T extends Evenement['type'], E = Evenement> = E extends { type: infer U } ? (T extends U ? Omit<E, 'type'> : never) : never;
 const c = [3, 4] as [number, number], gens = { source: 'a', cible: 'b' };
 /** Un exemple de chaque : la compilation échoue si un événement nouveau n'y est pas. */
 const EXEMPLES: { readonly [T in Evenement['type']]: De<T> } = {
@@ -14,7 +15,7 @@ const EXEMPLES: { readonly [T in Evenement['type']]: De<T> } = {
   degats: { ...gens, valeur: 10, absorbe: 0, perdu: 10, entame: 0, victuailles: 90, max: 100, element: 'E', maitre: false, sortId: 's' }, soin: { ...gens, valeur: 5, brut: 5, maitre: false, victuailles: 95, max: 100, sortId: 's' },
   bouclier: { ...gens, valeur: 10, total: 10, tours: 2 }, pousse: { ...gens, chemin: [c] }, attire: { ...gens, chemin: [c] }, ramene: { ...gens, chemin: [c] }, ecrasement: { ...gens, cases: 2, valeur: 12, heurte: null },
   resiste: { cible: 'b', etat: 'derobe' }, bond: { id: 'a', de: c, vers: c }, echange: { id: 'a', avec: 'b', de: c, vers: c }, 'dans-le-dos': { id: 'a', cible: 'b', de: c, vers: c },
-  etat: { action: 'pose', cible: 'b', etat: 'derobe', tours: 2, couches: 1, source: 'a' }, retrait: { cible: 'b', quoi: 'cm', n: 1, demande: 2 }, bonus: { action: 'pose', cible: 'b', carac: 'puissance', valeur: 10, tours: 2 } as De<'bonus'>,
+  etat: { action: 'pose', cible: 'b', etat: 'derobe', tours: 2, couches: 1, source: 'a' }, retrait: { cible: 'b', quoi: 'cm', n: 1, demande: 2 }, bonus: { action: 'pose', cible: 'b', carac: 'cm', valeur: 10, tours: 2 },
   'gain-cm': { cible: 'a', n: 1, cause: null }, entame: { cible: 'b', part: 0.1, tours: 2 }, rebond: { de: 'b', vers: 'd', case: c, n: 1 }, renforce: { id: 'a', quoi: 'x', valeur: 1, tours: 2, fois: 1 }, maree: { id: 'a', etat: 'maree-haute' },
   pose: { objet: 'o', quoi: 'piege', case: c, cases: [c], poseur: 'a', camp: 'artisans', tours: 3, cache: true, entite: null, sortId: 's' }, cuisson: { objet: 'o', reste: 1 }, declenchement: { objet: 'o', quoi: 'piege', case: c },
   disparait: { objet: 'o', quoi: 'piege', entite: null, raison: 'temps', poseur: 'a', camp: 'artisans' }, invoque: { id: 'i', maitre: 'a', nom: 'Pâton', case: c, victuailles: 10, dessin: null }, tombe: { id: 'b', genre: 'monstre', case: c, par: 'a' },

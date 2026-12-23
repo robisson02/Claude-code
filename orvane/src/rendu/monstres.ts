@@ -25,5 +25,17 @@ export function apparenceCreature(id: string | null, dessin?: string | null, tai
   const hauteur = TAILLE_CREATURE * t * (large > 1.15 ? 1 / Math.sqrt(large / 1.15) : 1);
   return { avant: im, hauteur, vif: Math.min(1.25, Math.max(0.6, 1.12 - 0.22 * (t - 0.6))), flotte: (m && (m.famille === 'fantome' || VOLE.test(m.famille))) || FLOTTE.test(nom) ? 13 : undefined };
 }
+/** Les renforts des artisans n'ont pas (encore) leur peinture à eux : chacun emprunte celle d'un cousin. [image, taille] */
+const RENFORTS: Record<string, [string, number]> = {
+  'Radis furieux': ['bete-rave', 0.62], 'Radis survolté': ['navet-tueur', 0.62], 'Citrouille de garde': ['citrouille-garou', 0.8], 'Chou-fleur carnivore': ['chou-fleur', 0.8], 'Chou-marin': ['chou-cas', 0.75],
+  'Pissenlit géant': ['fleurs-champs', 0.8], Geindre: ['mie-tron', 0.85], Cave: ['tonneau', 0.72], 'Citrouille-lanterne': ['lanterne', 0.8], Épouvantail: ['poteau', 0.95], Épouvantonnerre: ['torche', 0.95],
+  'Pièce montée': ['foret-noire-cerise-sur-le-gateau', 0.9]
+};
+/** L'image d'un Commis ou d'un Ustensile, d'après son dessin, sinon d'après son nom. */
+export const dessinRenfort = (nom: string, dessin: string | null): string => (dessin && imageCreature(dessin) ? dessin : RENFORTS[nom]?.[0] ?? 'four-pain');
+export function apparenceRenfort(nom: string, dessin: string | null, taille = 1): Apparence | null {
+  const propre = dessin && imageCreature(dessin), r = RENFORTS[nom];
+  return apparenceCreature(null, propre ? dessin : r?.[0] ?? 'four-pain', propre ? taille : r?.[1] ?? 0.62);
+}
 /** Charge les peintures d'une liste de créatures (par dessin). */
 export const chargerCreatures = (scene: Scene, dessins: readonly string[]): Promise<void> => chargerAtlas(scene, [...new Set(dessins.flatMap(d => atlasCreature(d) ?? []))]);

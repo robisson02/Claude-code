@@ -1,0 +1,42 @@
+[
+  {
+    "id": "lieu-de-rendez-vous",
+    "nom": "Lieu de rendez-vous",
+    "metier": "pecheur",
+    "niveau": 28,
+    "objet": "lieu-commun",
+    "dessin": "lieu-de-rendez-vous",
+    "repousse": 230,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "filon-de-craie-dit",
+    "nom": "Filon de craie-dit",
+    "metier": "saunier",
+    "niveau": 30,
+    "objet": "craie-dit-a-long-terme",
+    "dessin": "filon-de-craie-dit",
+    "repousse": 230,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "pissen-littoral",
+    "nom": "Pissen-littoral",
+    "metier": "cueilleur",
+    "niveau": 31,
+    "objet": "feuille-de-pissen-littoral",
+    "dessin": "pissen-littoral",
+    "repousse": 240,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "mat-tiere-premiere",
+    "nom": "Mât-tière première",
+    "metier": "bucheron",
+    "niveau": 33,
+    "objet": "bout-de-mat-chin",
+    "dessin": "mat-tiere-premiere",
+    "repousse": 240,
+    "quantite": [1, 3]
+  }
+]

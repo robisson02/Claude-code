@@ -360,7 +360,7 @@ const pocheCreuse = ({ traits: T, fosse }: Ebauche): boolean => T.has('lac') || 
 const veutUnePoche = (e: Ebauche): boolean => pocheCreuse(e) || e.traits.has('ruines') || e.traits.has('cour');
 /** Un lac, un gouffre, une ruine ou une cour ont leur poche dans la roche : ouverte sur une salle, à l'écart des passages et de la clairière. */
 function ouvrirPoche(e: Ebauche, carree: boolean): Arene | null {
-  const { t, alea } = e;
+  const { t, alea } = e, creux = pocheCreuse(e);
   if (!veutUnePoche(e)) return null;
   for (const r of [6.4, 5.7, 5, 4.2]) {
     const choix: { valeur: Arene; poids: number }[] = [];
@@ -369,7 +369,8 @@ function ouvrirPoche(e: Ebauche, carree: boolean): Arene | null {
       if (Math.abs(u) > 14.6 - r || v < r + 0.5 || v > 53.5 - r || d < 1.6 || d > r - 1.6 || (e.fosse && distanceFosse(e.fosse, u, v) < r + 1)) continue;
       let pris = 0;
       for (let dv = -5; dv <= 5; dv++) for (let du = -5; du <= 5; du++) { if ((du + dv) & 1 || Math.hypot(du, dv) > r - 0.8) continue; const q = indiceUV(u + du, v + dv); if (q >= 0 && t.a(q, RESERVE | ARENE)) pris++; }
-      if (pris <= 6) choix.push({ valeur: { u, v, r }, poids: (7 - pris) * d });
+      // Un lac, un gouffre se voient de la salle, sur un long côté ; une ruine, une cour ont besoin de toute leur place
+      if (pris <= (creux ? 11 : 6)) choix.push({ valeur: { u, v, r }, poids: creux ? (1 + pris) ** 2 : (7 - pris) * d });
     }
     const p = alea.pondere(choix);
     if (!p) continue;
@@ -432,7 +433,13 @@ function garnirPoche(e: Ebauche, poche: Arene | null): void {
   const { t, traits: T } = e;
   if (pocheCreuse(e)) {
     const a = poche ? { ...poche, r: poche.r * 1.25 } : discLibre(e, 4.2, 1.5);
-    if (a) { for (const i of CASES) if (Math.hypot(CU[i]! - a.u, CV[i]! - a.v) <= a.r && t.libre(i) && !t.a(i, ARENE)) t.t[i] = T.has('lac') ? EAU : VIDE; e.pris.push(a); }
+    if (a) {
+      const lac = T.has('lac'), dedans = new Set(Array.from(CASES).filter(i => Math.hypot(CU[i]! - a.u, CV[i]! - a.v) <= a.r && t.libre(i) && !t.a(i, ARENE)));
+      // Au bord d'un lac, une rive d'une case du côté de la clairière : on en fait le tour pour pêcher
+      const du = e.centre.u - a.u, dv = e.centre.v - a.v, x = dv + du, y = dv - du, vers = [...(Math.abs(x) > Math.abs(y) * 0.4 ? [x > 0 ? 0 : 2] : []), ...(Math.abs(y) > Math.abs(x) * 0.4 ? [y > 0 ? 1 : 3] : [])];
+      for (const i of dedans) if (!lac || vers.every(d => dedans.has(VOISINES[i * 4 + d]!))) t.t[i] = lac ? EAU : VIDE;
+      e.pris.push(a);
+    }
   }
   if (T.has('cour') && !(e.ctx.biome.style === 'fournil' && fermerCour(e))) eleverRuines(e, 1);
   if (T.has('ruines')) eleverRuines(e, 1);

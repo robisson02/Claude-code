@@ -13,7 +13,7 @@ import { bouton, caseObjet, element, filtres, fr, onglets, recherche, vide } fro
 import { definirPanneau, ouvrirPanneau } from '../panneaux';
 import { FEVES, NOMS_GENRES, NOMS_PLACES, nomDeClasse, ombrePlace } from './artisan/mots';
 import { TRIS, caseDuSac, cherche, meilleures, rangees, rayonDe, trier, type Rayon, type Tri } from './artisan/objets';
-import { bourse, choix, estCouche, etatDe, parLots } from './artisan/pieces';
+import { bourse, choix, deuxColonnes, estCouche, etatDe, parLots } from './artisan/pieces';
 
 const RAYONS: { id: Rayon; texte: string; vide: string }[] = [
   { id: 'equipement', texte: 'Équipement', vide: 'Pas d’équipement dans le sac. Les établis en fabriquent, les monstres en laissent parfois.' },
@@ -80,7 +80,7 @@ definirPanneau({
         : sortes.length > 1 ? filtres([{ id: 'tout', texte: `Tout (${nombre(rayon.length)})` }, ...sortes.map(s => ({ id: s.id, texte: s.texte }))], e.sorte, sorte => changer({ sorte })) : null,
       rayon.length > 5 ? h('div.outils-liste', null, recherche(e.mots, t => { e.mots = t; e.montres = 0; remplir(); }, 'Chercher'), choix('Trier par', TRIS, e.tri, tri => changer({ tri }), 'tri')) : null,
       liste);
-    c.corps.classList.add('corps--deux');
+    deuxColonnes(c);
     c.corps.append(h('div.colonnes', null, vestiaire, reserve));
     remplir();
     // Ce qu'on a eu sous les yeux n'est plus « nouveau » la prochaine fois.

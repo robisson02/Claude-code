@@ -104,6 +104,7 @@ const panneau = q.get('panneau') ?? 'fiche-groupe', demandes = q.has('props') ? 
 
 /** Les situations de l'adresse (?cas=porte,cle) : elles s'appliquent dans l'ordre, avant d'ouvrir le panneau. */
 const SITUATIONS: Record<string, () => void> = {
+  combat: () => { document.documentElement.classList.add('en-combat'); },
   personne: () => { compte.artisans.length = 0; compte.brigade.length = 0; },
   porte: () => { for (const a of compte.artisans) a.position.carte = donjon().porte.carte; },
   cle: () => donner(donjon().cle, 1),

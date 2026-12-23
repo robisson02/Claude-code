@@ -1,0 +1,115 @@
+[
+  {
+    "id": "gael-et-saucisse",
+    "nom": "Gaël et Saucisse",
+    "titre": "gardien du phare et son teckel",
+    "carte": "pointe-de-brie.port-tion",
+    "dessin": { "id": "gael-et-saucisse" },
+    "role": "quete",
+    "dialogue": "gael-et-saucisse.dialogue"
+  },
+  {
+    "id": "elvire-debord",
+    "nom": "Elvire Debord",
+    "titre": "marchande à la Barque à Fromages",
+    "carte": "pointe-de-brie.port-tion",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "f",
+      "peau": "#F3D3B3",
+      "cheveux": "#A8743F",
+      "tenue": [
+        { "forme": "bonnet", "couleurs": ["#F08A3C", "#EFE3C8"] },
+        { "forme": "veste", "couleurs": ["#EFE3C8", "#2F7F86"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "pointe-de-brie.etal",
+    "dialogue": "elvire-debord.dialogue"
+  },
+  {
+    "id": "corinne-debrume",
+    "nom": "Corinne Debrume",
+    "titre": "souffleuse de corne, même par temps clair",
+    "carte": "pointe-de-brie.cap-de-bonne-pitance",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "f",
+      "peau": "#C98F62",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "bonnet", "couleurs": ["#F08A3C", "#EFE3C8"] },
+        { "forme": "veste", "couleurs": ["#EFE3C8", "#2F7F86"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "corinne-debrume.dialogue"
+  },
+  {
+    "id": "jean-demeaux",
+    "nom": "Jean Demeaux",
+    "titre": "affineur de falaise",
+    "carte": "pointe-de-brie.falaise-faite-a-coeur",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#2B2019",
+      "tenue": [
+        { "forme": "bonnet", "couleurs": ["#F08A3C", "#F4F1EA"] },
+        { "forme": "veste", "couleurs": ["#F4F1EA", "#EFE3C8"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "jean-demeaux.dialogue"
+  },
+  {
+    "id": "ponce-tuel",
+    "nom": "Ponce Tuel",
+    "titre": "gardien des horaires",
+    "carte": "pointe-de-brie.parc-metre",
+    "dessin": {
+      "classe": "pateladin",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#2B2019",
+      "tenue": [
+        { "forme": "bonnet", "couleurs": ["#F4F1EA", "#2F7F86"] },
+        { "forme": "veste", "couleurs": ["#2F7F86", "#F08A3C"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "pointe-de-brie.guichet",
+    "dialogue": "ponce-tuel.dialogue"
+  },
+  {
+    "id": "compagnon-du-tour-pointe-de-brie",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "pointe-de-brie.baie-chamel",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-pointe-de-brie.dialogue",
+    "condition": { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "maitre-tourteau",
+    "nom": "Maître Tourteau",
+    "titre": "s'est enfermé tout seul, par principe",
+    "carte": "pointe-de-brie.anse-chois",
+    "dessin": { "id": "tourteau-pilleur" },
+    "role": "ambiance",
+    "dialogue": "maitre-tourteau.dialogue",
+    "condition": { "type": "quete", "quete": "un-casier-bien-rempli", "etat": "encours" }
+  },
+  {
+    "id": "petit-paquet",
+    "nom": "Un petit paquet blanc",
+    "titre": "déposé par la grande marée",
+    "carte": "pointe-de-brie.plage-de-cuisson",
+    "dessin": { "id": "petit-morse-ceau" },
+    "role": "ambiance",
+    "dialogue": "petit-paquet.dialogue",
+    "condition": { "type": "quete", "quete": "s-o-s-en-morse", "etat": "encours" }
+  }
+]

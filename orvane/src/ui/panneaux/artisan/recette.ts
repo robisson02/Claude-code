@@ -26,9 +26,9 @@ export function recetteOuverte(c: Contexte<unknown>, e: Atelier, r: RecetteDef, 
     const f = systeme.fabriquer(jeu.compte, a, r.id, e.n);
     if (!dire(f)) return;
     e.sortie = { recette: r.id, objets: f.objets ?? [], n: e.n * r.quantite, xp: f.xp ?? 0, niveaux: f.niveaux ?? 0 };
+    c.etat.yColonne = 0;
     c.rafraichir();
     c.corps.scrollTop = 0;
-    c.corps.querySelector('.recette-ouverte')?.scrollTo(0, 0);
   };
   const xp = systeme.xpRecette(r) * jeu.compte.options.rythmeXp, texte = () => [sortie ? 'Encore' : 'Fabriquer', e.n * r.quantite > 1 ? ` ${nombre(e.n * r.quantite)}` : '', h('small.bouton__xp', null, ` +${nombre(xp * e.n)} XP`)];
   const faire = bouton(texte(), { genre: 'principal', cle: 'fabriquer', desactive: !etat.possible, raison: 'Il manque des ingrédients.', clic: fabriquer });
