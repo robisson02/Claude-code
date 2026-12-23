@@ -14,3 +14,7 @@ ancien/essais/debut/
 ancien/essais/tmp-*
 ancien/essais/*-journal.txt
 ancien/proto/captures/
+
+# images découpées, refaites par outils/art/planches.py couper
+art/images/
+__pycache__/

@@ -1,0 +1,447 @@
+[
+ {
+  "id": "c01",
+  "genre": "monstres",
+  "grille": "3x2",
+  "haut": 270,
+  "cases": [
+   {
+    "nom": "bouc-emissaire",
+    "visuel": "A sturdy brown goat carrying a market load on its back: wooden crate of vegetables, bread, lavender, copper pans and small sacks"
+   },
+   {
+    "nom": "sali-corne",
+    "visuel": "A round four-legged beast covered in glossy green succulent samphire segments, one horn of coarse salt crystals"
+   },
+   {
+    "nom": "grain-de-sel",
+    "visuel": "An angry-faced cluster of pale rose salt crystals",
+    "signe": "+"
+   },
+   {
+    "nom": "mouton-sale",
+    "visuel": "A sheep whose wool is crusted with sea salt and sprigs of samphire"
+   },
+   {
+    "nom": "vivaloup",
+    "visuel": "A grinning grey wolf wearing a white sheepskin and a big brass bell"
+   },
+   {
+    "nom": "mouette-saunier",
+    "visuel": "A seagull salt-worker in a linen shirt holding a long wooden salt rake"
+   }
+  ]
+ },
+ {
+  "id": "e01",
+  "genre": "monstres",
+  "grille": "4x3",
+  "haut": 270,
+  "cases": [
+   {
+    "nom": "pigeon-aux-petits-pois",
+    "visuel": ""
+   },
+   {
+    "nom": "chat-teaubriand",
+    "visuel": ""
+   },
+   {
+    "nom": "poubelle-helene",
+    "visuel": "",
+    "signe": "*"
+   },
+   {
+    "nom": "bar-bare",
+    "visuel": ""
+   },
+   {
+    "nom": "tourteau-pilleur",
+    "visuel": ""
+   },
+   {
+    "nom": "bulutin",
+    "visuel": ""
+   },
+   {
+    "nom": "chameau-mille",
+    "visuel": ""
+   },
+   {
+    "nom": "scorpi-oignon",
+    "visuel": ""
+   },
+   {
+    "nom": "cara-vanille",
+    "visuel": ""
+   },
+   {
+    "nom": "brebis-cuit",
+    "visuel": ""
+   },
+   {
+    "nom": "herisson-saucisson",
+    "visuel": ""
+   },
+   {
+    "nom": "fougasse-fugace",
+    "visuel": ""
+   }
+  ]
+ },
+ {
+  "id": "c02",
+  "genre": "monstres",
+  "grille": "4x3",
+  "haut": 270,
+  "cases": [
+   {
+    "nom": "caille-ou",
+    "visuel": ""
+   },
+   {
+    "nom": "poule-ardente",
+    "visuel": ""
+   },
+   {
+    "nom": "poule-mouillee",
+    "visuel": ""
+   },
+   {
+    "nom": "kirschouette",
+    "visuel": "",
+    "signe": "+"
+   },
+   {
+    "nom": "sanglier-chantilly",
+    "visuel": ""
+   },
+   {
+    "nom": "citrouille-garou",
+    "visuel": ""
+   },
+   {
+    "nom": "caille-man",
+    "visuel": ""
+   },
+   {
+    "nom": "lait-mure",
+    "visuel": "",
+    "signe": "*"
+   },
+   {
+    "nom": "lait-viathan",
+    "visuel": ""
+   },
+   {
+    "nom": "raclette",
+    "visuel": ""
+   },
+   {
+    "nom": "chevre-chaud",
+    "visuel": "",
+    "signe": "*"
+   },
+   {
+    "nom": "tomme-hawk",
+    "visuel": ""
+   }
+  ]
+ },
+ {
+  "id": "c03",
+  "genre": "monstres",
+  "grille": "4x3",
+  "haut": 270,
+  "cases": [
+   {
+    "nom": "rosette-roquette",
+    "visuel": ""
+   },
+   {
+    "nom": "andouille-fripouille",
+    "visuel": ""
+   },
+   {
+    "nom": "jambon-dissant",
+    "visuel": ""
+   },
+   {
+    "nom": "gnou-gat",
+    "visuel": ""
+   },
+   {
+    "nom": "hippopotarte",
+    "visuel": ""
+   },
+   {
+    "nom": "phaco-pas-cher",
+    "visuel": ""
+   },
+   {
+    "nom": "chou-fleur",
+    "visuel": ""
+   },
+   {
+    "nom": "navet-tueur",
+    "visuel": "",
+    "signe": "+"
+   },
+   {
+    "nom": "artichaut-chaud",
+    "visuel": "",
+    "signe": "+"
+   },
+   {
+    "nom": "patou-patate",
+    "visuel": ""
+   },
+   {
+    "nom": "ours-garbure",
+    "visuel": ""
+   },
+   {
+    "nom": "aligot-gator",
+    "visuel": ""
+   }
+  ]
+ },
+ {
+  "id": "c04",
+  "genre": "monstres",
+  "grille": "4x3",
+  "haut": 270,
+  "cases": [
+   {
+    "nom": "bouchon-bougon",
+    "visuel": ""
+   },
+   {
+    "nom": "piment-peage",
+    "visuel": "",
+    "signe": "+"
+   },
+   {
+    "nom": "clou-de-crevaison",
+    "visuel": ""
+   },
+   {
+    "nom": "oeuf-en-neige",
+    "visuel": ""
+   },
+   {
+    "nom": "meringue-volante",
+    "visuel": ""
+   },
+   {
+    "nom": "caramel-eon",
+    "visuel": ""
+   },
+   {
+    "nom": "raie-glisse",
+    "visuel": ""
+   },
+   {
+    "nom": "anguille-sous-brioche",
+    "visuel": ""
+   },
+   {
+    "nom": "hareng-saurcier",
+    "visuel": "",
+    "signe": "*"
+   },
+   {
+    "nom": "rascasse-tete",
+    "visuel": "",
+    "signe": "+"
+   },
+   {
+    "nom": "safran-tome",
+    "visuel": "",
+    "signe": "*"
+   },
+   {
+    "nom": "grondin-grognon",
+    "visuel": "",
+    "signe": "+"
+   }
+  ]
+ },
+ {
+  "id": "c05",
+  "genre": "monstres",
+  "grille": "4x3",
+  "haut": 270,
+  "cases": [
+   {
+    "nom": "capricorne",
+    "visuel": ""
+   },
+   {
+    "nom": "cheval-de-frisee",
+    "visuel": ""
+   },
+   {
+    "nom": "tarte-arentule",
+    "visuel": ""
+   },
+   {
+    "nom": "gargouille-fenouille",
+    "visuel": ""
+   },
+   {
+    "nom": "croissant-de-lune",
+    "visuel": "",
+    "signe": "*"
+   },
+   {
+    "nom": "maree-chaussee",
+    "visuel": "",
+    "signe": "*"
+   },
+   {
+    "nom": "stalac-tomme",
+    "visuel": ""
+   },
+   {
+    "nom": "chauve-saucisse",
+    "visuel": ""
+   },
+   {
+    "nom": "mimolette-mitraillette",
+    "visuel": "",
+    "signe": "*"
+   },
+   {
+    "nom": "patate-chaude",
+    "visuel": "",
+    "signe": "*"
+   },
+   {
+    "nom": "rebut-c05",
+    "visuel": "",
+    "signe": "-"
+   },
+   {
+    "nom": "hache-parmentier",
+    "visuel": ""
+   }
+  ]
+ },
+ {
+  "id": "c06",
+  "genre": "monstres",
+  "grille": "4x3",
+  "haut": 270,
+  "cases": [
+   {
+    "nom": "veau-tour",
+    "visuel": ""
+   },
+   {
+    "nom": "onglet-griffu",
+    "visuel": ""
+   },
+   {
+    "nom": "bavette-bavarde",
+    "visuel": ""
+   },
+   {
+    "nom": "liche-lorraine",
+    "visuel": "",
+    "signe": "*"
+   },
+   {
+    "nom": "arete-toi",
+    "visuel": "",
+    "signe": "*"
+   },
+   {
+    "nom": "chariognard",
+    "visuel": ""
+   },
+   {
+    "nom": "rond-point-virgule",
+    "visuel": ""
+   },
+   {
+    "nom": "transpalettosaure",
+    "visuel": ""
+   },
+   {
+    "nom": "neon-neandertal",
+    "visuel": "",
+    "signe": "*"
+   },
+   {
+    "nom": "brioche-stressee",
+    "visuel": ""
+   },
+   {
+    "nom": "baguette-magique",
+    "visuel": "",
+    "signe": "*"
+   },
+   {
+    "nom": "four-mi",
+    "visuel": ""
+   }
+  ]
+ },
+ {
+  "id": "c07",
+  "genre": "monstres",
+  "grille": "4x3",
+  "haut": 270,
+  "cases": [
+   {
+    "nom": "croque-monsieur",
+    "visuel": "A gentleman toasted ham-and-cheese sandwich standing on two thin legs, golden grilled bread body, melted cheese dripping like a moustache, small black bowler hat, monocle and cane"
+   },
+   {
+    "nom": "pain-perdu",
+    "visuel": "A lost-looking slice of stale bread soaked in egg and sugar, big worried eyes, holding a tiny folded paper map and a little bundle on a stick, glossy caramelised crust"
+   },
+   {
+    "nom": "mie-graine",
+    "visuel": "A grumpy round bread roll made of soft crumb with a throbbing headache, covered with poppy, sesame and sunflower seeds, an ice bag on its head, squinting eyes"
+   },
+   {
+    "nom": "grumeau",
+    "visuel": "A small lump of wet pancake batter, cream-coloured and gooey, dusted with raw flour pockets, two mismatched round eyes, wobbling on its own puddle-shaped base, naughty grin"
+   },
+   {
+    "nom": "mie-tron",
+    "visuel": "A little robot knight made of cubes of white bread crumb with crusty brown bread armour plates, a toaster-slot visor glowing orange, stubby arms"
+   },
+   {
+    "nom": "grumeau-chef",
+    "visuel": "A big proud lump of batter wearing a dented saucepan as a crown and a wooden whisk as a sceptre, floury drips like a royal cape, bossy eyebrows"
+   },
+   {
+    "nom": "pomme-fatale",
+    "visuel": "A round lumpy golden potato in film-noir style, wide-brimmed black felt hat tilted over one suspicious eye, turned-up beige trench-coat collar, green sprouts as curly hair, small potted purple flower; a pure potato body with tiny feet"
+   },
+   {
+    "nom": "pantin-de-pate",
+    "visuel": "A wooden training dummy covered with soft bread dough, stitched flour-sack chest with a target ring made of icing, two stick arms, a smiling face drawn with raisins, planted on a single wooden post"
+   },
+   {
+    "nom": "chat-pelure",
+    "visuel": "A cat whose tall hat and fluffy tail are made of long curling orange and apple peels, soft cream fur, amused half-closed eyes, sitting upright"
+   },
+   {
+    "nom": "chien-de-garde-manger",
+    "visuel": "A big friendly guard dog with a barrel chest, wearing a pantry key ring as a collar and a small shelf of jam jars strapped on its back, wagging tail"
+   },
+   {
+    "nom": "mouette-frite",
+    "visuel": "A cheeky seagull holding a golden french fry in its beak, wings folded over a stolen blank paper cone of fries, plump white and grey feathers"
+   },
+   {
+    "nom": "petit-biscuit",
+    "visuel": "A tiny golden rectangular butter biscuit with scalloped edges running away in panic, tiny legs and arms, big scared eyes, crumbs flying behind"
+   }
+  ]
+ }
+]

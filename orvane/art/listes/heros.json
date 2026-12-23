@@ -1,0 +1,198 @@
+[
+ {
+  "id": "heros-1",
+  "genre": "heros",
+  "grille": "4x2",
+  "haut": 500,
+  "prompt": "Character sheet for an isometric fantasy game about food craftsmen: 8 full-body stylised cartoon characters in a strict grid of 4 columns by 2 rows, one per cell, fully visible and centred with clear empty margins; no character touches another or the edges of the image.\n\nColumns: column 1 = the man seen from the FRONT, body turned toward the LOWER LEFT; column 2 = the SAME man seen from BEHIND, body turned toward the UPPER LEFT, we see his back; column 3 = the woman seen from the FRONT, turned toward the LOWER LEFT; column 4 = the SAME woman seen from BEHIND, turned toward the UPPER LEFT, we see her back. Each back view shows exactly the same clothes, hair and body as its front view.\n\nView: isometric three-quarter view from slightly above. Neutral standing pose, arms a little away from the body, both hands closed as if holding a handle but EMPTY, feet flat, bareheaded (no hat).\n\nStyle: hand-painted game art with rich tactile materials (linen weave, leather, brushed steel), warm light from the upper left, soft golden rim light, thin dark brown ink outline of varying width, crisp clean edges, chunky readable silhouettes with large heads, big expressive friendly eyes. Family-friendly, fully clothed.\n\nCOLOUR CODE, very important because the colours will be replaced later: ALL SKIN (face, ears, neck, arms, hands) is painted in shades of pure leaf GREEN. ALL HAIR, eyebrows, beards and moustaches are painted in shades of pure BLUE. THE APRON is painted in shades of pure RED. Everything else (shirt, trousers, belt, boots, buckles, straps) uses only neutral cream, beige, brown leather, dark brown and grey steel. No other green, blue or red anywhere.\n\nRow 1, the BAKER WARRIOR: body built for kneading: bulging barrel chest and round shoulders, very narrow waist, short planted legs, two ENORMOUS round fists hanging at hip height, each fist scored with a cross on top like a loaf of bread. The head is shaped like a slice of sandwich bread: square jaw, domed top slightly overhanging on each side. Rolled-up cream linen shirt, checked grey and cream baker's trousers, wooden clogs. The man has short tousled hair and thick eyebrows; the woman has two short thick braids.\nRow 2, the PASTRY SORCERER: a tiny light body like a soufflé FLOATING a little above the ground with very small feet pointing down, a perfectly round head like a choux bun. The hair is a piped swirl of meringue rising into a twisted point that curls BACKWARD like a wizard's hat made of sugar. Puffy cream tunic with a ruffled collar and golden-brown piping, small belt with piping nozzles. The man has a tiny curled moustache; the woman has two extra meringue curls at the cheeks.",
+  "cases": [
+   {
+    "nom": "levainqueur-m-avant",
+    "visuel": "",
+    "haut": 500
+   },
+   {
+    "nom": "levainqueur-m-arriere",
+    "visuel": "",
+    "haut": 500
+   },
+   {
+    "nom": "levainqueur-f-avant",
+    "visuel": "",
+    "haut": 500
+   },
+   {
+    "nom": "levainqueur-f-arriere",
+    "visuel": "",
+    "haut": 500
+   },
+   {
+    "nom": "patissorcier-m-avant",
+    "visuel": "",
+    "haut": 410
+   },
+   {
+    "nom": "patissorcier-m-arriere",
+    "visuel": "",
+    "haut": 410
+   },
+   {
+    "nom": "patissorcier-f-avant",
+    "visuel": "",
+    "haut": 410
+   },
+   {
+    "nom": "patissorcier-f-arriere",
+    "visuel": "",
+    "haut": 410
+   }
+  ]
+ },
+ {
+  "id": "heros-2",
+  "genre": "heros",
+  "grille": "4x2",
+  "haut": 500,
+  "prompt": "Character sheet for an isometric fantasy game about food craftsmen: 8 full-body stylised cartoon characters in a strict grid of 4 columns by 2 rows, one per cell, fully visible and centred with clear empty margins; no character touches another or the edges of the image.\n\nColumns: column 1 = the man seen from the FRONT, body turned toward the LOWER LEFT; column 2 = the SAME man seen from BEHIND, body turned toward the UPPER LEFT, we see his back; column 3 = the woman seen from the FRONT, turned toward the LOWER LEFT; column 4 = the SAME woman seen from BEHIND, turned toward the UPPER LEFT, we see her back. Each back view shows exactly the same clothes, hair and body as its front view.\n\nView: isometric three-quarter view from slightly above. Neutral standing pose, arms a little away from the body, both hands closed as if holding a handle but EMPTY, feet flat, bareheaded (no hat).\n\nStyle: hand-painted game art with rich tactile materials (linen weave, leather, brushed steel), warm light from the upper left, soft golden rim light, thin dark brown ink outline of varying width, crisp clean edges, chunky readable silhouettes with large heads, big expressive friendly eyes. Family-friendly, fully clothed.\n\nCOLOUR CODE, very important because the colours will be replaced later: ALL SKIN (face, ears, neck, arms, hands) is painted in shades of pure leaf GREEN. ALL HAIR, eyebrows, beards and moustaches are painted in shades of pure BLUE. THE APRON is painted in shades of pure RED. Everything else (shirt, trousers, belt, boots, buckles, straps) uses only neutral cream, beige, brown leather, dark brown and grey steel. No other green, blue or red anywhere.\n\nRow 1, the BUTCHER KNIGHT: an almost SQUARE massive block WITHOUT A NECK: two huge flat-topped shoulders with bevelled edges rise higher than the chin and frame a small round head, like a castle keep between two towers. Thick arms, short legs set wide apart. Cream shirt under steel pauldrons, chainmail sleeves, heavy boots. The man has a shaved head with a big square beard; the woman has a very short bob and a determined smile.\nRow 2, the CHARCUTERIE PALADIN: a slim, straight, noble body with a SHIELD-SHAPED head: wide flat forehead narrowing to a pointed chin. A clearly visible RING OF PEARL-GREY SMOKE floats horizontally around the chest like a fallen halo, separated from the body by an empty gap. Quilted cream gambeson, light steel shoulder plates, brown boots; the apron is worn like a paladin's tabard. The man has swept-back hair and a goatee; the woman has a long straight ponytail.",
+  "cases": [
+   {
+    "nom": "bouchevalier-m-avant",
+    "visuel": "",
+    "haut": 540
+   },
+   {
+    "nom": "bouchevalier-m-arriere",
+    "visuel": "",
+    "haut": 540
+   },
+   {
+    "nom": "bouchevalier-f-avant",
+    "visuel": "",
+    "haut": 540
+   },
+   {
+    "nom": "bouchevalier-f-arriere",
+    "visuel": "",
+    "haut": 540
+   },
+   {
+    "nom": "pateladin-m-avant",
+    "visuel": "",
+    "haut": 480
+   },
+   {
+    "nom": "pateladin-m-arriere",
+    "visuel": "",
+    "haut": 480
+   },
+   {
+    "nom": "pateladin-f-avant",
+    "visuel": "",
+    "haut": 480
+   },
+   {
+    "nom": "pateladin-f-arriere",
+    "visuel": "",
+    "haut": 480
+   }
+  ]
+ },
+ {
+  "id": "heros-3",
+  "genre": "heros",
+  "grille": "4x2",
+  "haut": 500,
+  "prompt": "Character sheet for an isometric fantasy game about food craftsmen: 8 full-body stylised cartoon characters in a strict grid of 4 columns by 2 rows, one per cell, fully visible and centred with clear empty margins; no character touches another or the edges of the image.\n\nColumns: column 1 = the man seen from the FRONT, body turned toward the LOWER LEFT; column 2 = the SAME man seen from BEHIND, body turned toward the UPPER LEFT, we see his back; column 3 = the woman seen from the FRONT, turned toward the LOWER LEFT; column 4 = the SAME woman seen from BEHIND, turned toward the UPPER LEFT, we see her back. Each back view shows exactly the same clothes, hair and body as its front view.\n\nView: isometric three-quarter view from slightly above. Neutral standing pose, arms a little away from the body, both hands closed as if holding a handle but EMPTY, feet flat, bareheaded (no hat).\n\nStyle: hand-painted game art with rich tactile materials (linen weave, leather, brushed steel), warm light from the upper left, soft golden rim light, thin dark brown ink outline of varying width, crisp clean edges, chunky readable silhouettes with large heads, big expressive friendly eyes. Family-friendly, fully clothed.\n\nCOLOUR CODE, very important because the colours will be replaced later: ALL SKIN (face, ears, neck, arms, hands) is painted in shades of pure leaf GREEN. ALL HAIR, eyebrows, beards and moustaches are painted in shades of pure BLUE. THE APRON is painted in shades of pure RED. Everything else (shirt, trousers, belt, boots, buckles, straps) uses only neutral cream, beige, brown leather, dark brown and grey steel. No other green, blue or red anywhere.\n\nRow 1, the CHEESE MAGICIAN: a compact lively body on short legs with a VERY WIDE head, flat on top with straight sides like a wheel of cheese. Behind the head stands a BIG ROUND COLLAR made of golden cheese rind pierced by three large holes, like an open stage curtain, wider than the shoulders. Cream magician's shirt with bow tie, brown waistcoat, short brown boots. The man has a fringe and a pointed moustache; the woman has a fringe and two side curls.\nRow 2, the FISH THROWER: the TALLEST and most slender figure: very long neck, long legs, very long arms reaching down to mid-thigh, an olive-shaped narrow head. A tall spiny DORSAL FIN like a sail runs down the back, high near the neck and sloping down to the waist, clearly visible from the front and from behind, painted BLUE like the hair. Cream oilskin vest, brown waders, rope belt. The man has short wet spiky hair; the woman has a high wet ponytail.",
+  "cases": [
+   {
+    "nom": "fromagicien-m-avant",
+    "visuel": "",
+    "haut": 470
+   },
+   {
+    "nom": "fromagicien-m-arriere",
+    "visuel": "",
+    "haut": 470
+   },
+   {
+    "nom": "fromagicien-f-avant",
+    "visuel": "",
+    "haut": 470
+   },
+   {
+    "nom": "fromagicien-f-arriere",
+    "visuel": "",
+    "haut": 470
+   },
+   {
+    "nom": "merlanceur-m-avant",
+    "visuel": "",
+    "haut": 570
+   },
+   {
+    "nom": "merlanceur-m-arriere",
+    "visuel": "",
+    "haut": 570
+   },
+   {
+    "nom": "merlanceur-f-avant",
+    "visuel": "",
+    "haut": 570
+   },
+   {
+    "nom": "merlanceur-f-arriere",
+    "visuel": "",
+    "haut": 570
+   }
+  ]
+ },
+ {
+  "id": "heros-4",
+  "genre": "heros",
+  "grille": "4x2",
+  "haut": 500,
+  "prompt": "Character sheet for an isometric fantasy game about food craftsmen: 8 full-body stylised cartoon characters in a strict grid of 4 columns by 2 rows, one per cell, fully visible and centred with clear empty margins; no character touches another or the edges of the image.\n\nColumns: column 1 = the man seen from the FRONT, body turned toward the LOWER LEFT; column 2 = the SAME man seen from BEHIND, body turned toward the UPPER LEFT, we see his back; column 3 = the woman seen from the FRONT, turned toward the LOWER LEFT; column 4 = the SAME woman seen from BEHIND, turned toward the UPPER LEFT, we see her back. Each back view shows exactly the same clothes, hair and body as its front view.\n\nView: isometric three-quarter view from slightly above. Neutral standing pose, arms a little away from the body, both hands closed as if holding a handle but EMPTY, feet flat, bareheaded (no hat).\n\nStyle: hand-painted game art with rich tactile materials (linen weave, leather, brushed steel), warm light from the upper left, soft golden rim light, thin dark brown ink outline of varying width, crisp clean edges, chunky readable silhouettes with large heads, big expressive friendly eyes. Family-friendly, fully clothed.\n\nCOLOUR CODE, very important because the colours will be replaced later: ALL SKIN (face, ears, neck, arms, hands) is painted in shades of pure leaf GREEN. ALL HAIR, eyebrows, beards and moustaches are painted in shades of pure BLUE. THE APRON is painted in shades of pure RED. Everything else (shirt, trousers, belt, boots, buckles, straps) uses only neutral cream, beige, brown leather, dark brown and grey steel. No other green, blue or red anywhere.\n\nRow 1, the CATERER ROGUE: small, thin and supple, standing on TIPTOE, with a TEARDROP-SHAPED head. From the pointed top of the head one stiff lock of hair rises then bends sharply FORWARD and becomes a wooden cocktail pick hanging in front of the face with a big BLACK OLIVE skewered on it. Slim cream shirt, dark brown waiter's vest, soft brown shoes, napkin over the belt. The man has a thin moustache and sly eyes; the woman has long lashes and a sly smile.\nRow 2, the VEGETABLE NECROMANCER: a tall beanpole: two VERY LONG straight legs like garden stakes, longer than all the rest of the body, ending in pointed feet planted down, a short torso and a BIG ROUND head with full cheeks like a radish. The hair is a leafy tuft like radish leaves, painted BLUE. Cream gardener's shirt with patched elbows, brown shorts, string belt with seed pouches. The man has bushy eyebrows and a short beard; the woman has a leafy bun with two long leaves.",
+  "cases": [
+   {
+    "nom": "traitreur-m-avant",
+    "visuel": "",
+    "haut": 410
+   },
+   {
+    "nom": "traitreur-m-arriere",
+    "visuel": "",
+    "haut": 410
+   },
+   {
+    "nom": "traitreur-f-avant",
+    "visuel": "",
+    "haut": 410
+   },
+   {
+    "nom": "traitreur-f-arriere",
+    "visuel": "",
+    "haut": 410
+   },
+   {
+    "nom": "legumancien-m-avant",
+    "visuel": "",
+    "haut": 570
+   },
+   {
+    "nom": "legumancien-m-arriere",
+    "visuel": "",
+    "haut": 570
+   },
+   {
+    "nom": "legumancien-f-avant",
+    "visuel": "",
+    "haut": 570
+   },
+   {
+    "nom": "legumancien-f-arriere",
+    "visuel": "",
+    "haut": 570
+   }
+  ]
+ }
+]
