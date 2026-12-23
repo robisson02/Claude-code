@@ -3,7 +3,9 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { monde, verifierCarte } from '../../src/monde';
 import { type Detail, compterAbris, generer, genererEnDetail } from '../../src/monde/generateur';
 import { decorsMalPlaces } from '../../src/monde/generateur/finitions';
+import { indice } from '../../src/monde/generateur/geometrie';
 import { STYLES } from '../../src/monde/generateur/styles';
+import { GUE, PONT } from '../../src/monde/generateur/toile';
 import { contexteDe, noeud } from '../../src/monde/graphe';
 import type { Case } from '../../src/types/commun';
 import { atteintes, cle, couvre, installerEssai, terrain, toutesLesCases } from './outils';
@@ -48,7 +50,8 @@ describe('toutes les cartes', () => {
       for (const quoi of ['sol', 'plein', 'eau']) for (const [x, y] of toutesLesCases(c, quoi)) if (Math.abs(x - y) > 14 || x + y < 14 || x + y > 68) return `case (${x}, ${y}) hors de l'écran`;
       const { x, y, w, h } = c.boite;
       for (const [a, b] of toutesLesCases(c, 'sol')) if ((a - b) * 32 < x || (a - b) * 32 > x + w || (a + b) * 16 < y || (a + b) * 16 > y + h) return `la boîte ne contient pas (${a}, ${b})`;
-      return w <= 960 && h <= 960 ? undefined : `boîte de ${w} × ${h}`;
+      const max = c.role === 'salle' || c.role === 'boss' || c.role === 'interieur' ? 1088 : 960;
+      return w <= max && h <= max ? undefined : `boîte de ${w} × ${h}`;
     })).toEqual([]);
   });
 
@@ -150,6 +153,61 @@ describe('les deux règles du rendu', () => {
   });
   it('aucun décor bloquant collé au chemin principal, jamais plus de 2 rangs hauts serrés devant une zone où l\'on marche', () => {
     expect(partout(({ ebauche }) => { const n = decorsMalPlaces(ebauche).length; return n > 0 && `${n} décors mal placés`; })).toEqual([]);
+  });
+});
+
+describe('les sols que le rendu sait peindre', () => {
+  const eauDe = (id: string) => noeud(id).zone.biome.sols.eau ?? 'eau', coins = (g: number[][], x: number, y: number) => [g[y]![x]!, g[y]![x + 1]!, g[y + 1]![x]!, g[y + 1]![x + 1]!];
+
+  it('au plus trois matières fondues en plus de l\'eau, et une seule à bord net', () => {
+    expect(partout(({ carte: c }, id) => {
+      const fondues = (c.melange ?? []).map(m => m.matiere), nettes = new Set(c.matieres.flat().filter(m => m && m !== noeud(id).zone.biome.sols.base && m !== eauDe(id) && !fondues.includes(m)));
+      if (new Set(fondues).size !== fondues.length) return 'une matière en double';
+      if (fondues.filter(m => m !== eauDe(id)).length > 3) return `trop de couches : ${fondues.join(', ')}`;
+      return nettes.size > 1 && `trop de matières nettes : ${[...nettes].join(', ')}`;
+    })).toEqual([]);
+  });
+
+  /** Part d'une case que le rendu montre en eau : il mélange les poids des quatre coins et passe à l'eau au-dessus de la moitié. */
+  const mouillee = (g: number[][], x: number, y: number): number => {
+    const [a, b, c, d] = coins(g, x, y); let n = 0;
+    for (let j = 0.05; j < 1; j += 0.1) for (let i = 0.05; i < 1; i += 0.1) if (a! * (1 - i) * (1 - j) + b! * i * (1 - j) + c! * (1 - i) * j + d! * i * j > 0.5) n++;
+    return n / 100;
+  };
+
+  it('l\'eau a l\'air d\'eau, et le sol où l\'on marche a l\'air sec', () => {
+    let avec = 0, seches = 0, trempees = 0;
+    expect(partout(({ carte: c, ebauche: { t } }, id) => {
+      const m = c.melange?.find(x => x.matiere === eauDe(id));
+      if (!m) return undefined;
+      avec++;
+      // Tout ou rien : quand la couche existe, elle couvre toute l'eau de la carte
+      for (const [x, y] of toutesLesCases(c, 'eau')) if (mouillee(m.poids, x, y) < 0.5) return `l'eau manque en (${x}, ${y})`;
+      // Au sec, sauf aux gués et sous les planches d'un pont
+      for (const [x, y] of toutesLesCases(c, 'sol')) if (!t.a(indice(x, y), GUE | PONT)) { seches++; const p = mouillee(m.poids, x, y); if (p > 0.5) trempees++; if (p > 0.8) return `l'eau noie (${x}, ${y})`; }
+      return undefined;
+    })).toEqual([]);
+    expect(avec).toBeGreaterThan(50);
+    expect(trempees / seches).toBeLessThan(0.015);
+  });
+
+  it('chaque case montre une matière, le vide n\'en montre pas, et les poids vont de 0 à 1', () => {
+    expect(partout(({ carte: c }) => {
+      for (let y = 0; y < c.hauteur; y++) for (let x = 0; x < c.largeur; x++) if ((c.terrain[y]![x] === 'vide') !== (c.matieres[y]![x] === '')) return `(${x}, ${y}) : terrain ${c.terrain[y]![x]}, matière « ${c.matieres[y]![x]} »`;
+      for (const m of c.melange ?? []) {
+        if (m.poids.length !== c.hauteur + 1 || m.poids.some(l => l.length !== c.largeur + 1)) return `${m.matiere} : il faut un poids par coin de case`;
+        if (m.poids.flat().some(p => !(p >= 0 && p <= 1))) return `${m.matiere} : poids hors de 0 à 1`;
+      }
+      return undefined;
+    })).toEqual([]);
+  });
+
+  it('un pont reste en planches bien nettes, même là où le chemin est déjà en planches', () => {
+    const base = contexteDe('pres.carte-2'), poser = (chemin: string) => {
+      const d = genererEnDetail({ ...base, biome: { ...base.biome, sols: { ...base.biome.sols, chemin } } }), ponts = d.carte.matieres.flat().filter(m => /^planches/.test(m) && m !== chemin);
+      return { ponts, fondues: (d.carte.melange ?? []).map(m => m.matiere) };
+    };
+    for (const chemin of ['terre', 'planches']) { const { ponts, fondues } = poser(chemin); expect(ponts.length, chemin).toBeGreaterThan(3); for (const p of ponts) expect(fondues).not.toContain(p); }
   });
 });
 

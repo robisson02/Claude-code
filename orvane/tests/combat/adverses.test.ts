@@ -936,13 +936,16 @@ essai('K8 Minuteur : 45 s à chaque tour, sans report du temps non utilisé, que
   for (let i = 0; i < 6; i++) { assert.strictEqual(R.tempsDuTour(e), 45); evs.push(...passer(e)); }
   assert.ok(de(evs, 'tour').every(t => t.minuteur === 45));
 });
-essai('K9 Minuteur : en groupe (2 artisans), il reste actif même si l\'option le coupe (seul le solo peut le désactiver)', 'Contrat décision 4 : « En solo il est actif par défaut et désactivable. » Rapport §3.5 : en groupe, un artisan absent voit ses tours passés automatiquement (il faut un Minuteur).', () => {
-  const e = R.creerCombat({ carte: { lignes: grille(6, 6) }, artisans: [{ id: 'a', classe: 'levainqueur', case: [0, 0] }, { id: 'b', classe: 'merlanceur', case: [1, 0] }], monstres: [fiche({ id: 'm', case: [5, 5] })], options: { minuteur: false, commande: 'aucune' } });
-  R.commencer(e);
-  assert.strictEqual(R.tempsDuTour(e), 45, 'Minuteur à ' + R.tempsDuTour(e) + ' pour un groupe de 2');
+essai('K9 Minuteur : le réglage du joueur est respecté, seul comme en brigade', 'Contrat décision 4 : « Il est actif par défaut et désactivable, seul comme en brigade. »', () => {
+  const duo = (minuteur?: boolean) => {
+    const e = R.creerCombat({ carte: { lignes: grille(6, 6) }, artisans: [{ id: 'a', classe: 'levainqueur', case: [0, 0] }, { id: 'b', classe: 'merlanceur', case: [1, 0] }], monstres: [fiche({ id: 'm', case: [5, 5] })], options: { commande: 'aucune', ...(minuteur === undefined ? {} : { minuteur }) } });
+    R.commencer(e);
+    return R.tempsDuTour(e);
+  };
+  assert.deepStrictEqual([duo(), duo(true), duo(false)], [45, 45, 0]);
   const s = R.creerCombat({ carte: { lignes: grille(6, 6) }, artisans: [{ id: 'a', classe: 'levainqueur', case: [0, 0] }], monstres: [fiche({ id: 'm', case: [5, 5] })], options: { minuteur: false, commande: 'aucune', depart: 0 } });
   R.rejoindre(s, { id: 'b', classe: 'merlanceur' }); R.commencer(s);
-  assert.strictEqual(R.tempsDuTour(s), 45, 'solo sans Minuteur rejoint par un allié : ' + R.tempsDuTour(s));
+  assert.strictEqual(R.tempsDuTour(s), 0, 'solo sans Minuteur rejoint par un allié : ' + R.tempsDuTour(s));
 });
 essai('K10 fiche : +1 CM au niveau 100 ; effets secondaires des affinités (décision 5)', 'Contrat décisions 5 et 6 : Terroir → Rideau (+1/10), Soufflé → Faux-fuyant (+1/10), Éclair → Ouverture (+2/point), Flambée → Coup de maître (+1 %/20), Eaudace → Victuailles (+1/2) ; +1 CM au niveau 100.', () => {
   assert.deepStrictEqual([R.deriverArtisan({ niveau: 99 }).cm, R.deriverArtisan({ niveau: 100 }).cm], [6, 7]);

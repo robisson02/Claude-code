@@ -1,0 +1,72 @@
+// Les petites fenêtres qui attendent une réponse : confirmer, choisir. Elles passent au-dessus de tout.
+import type { OptionChoix } from '../../types/api';
+import { h, type Enfant } from '../dom';
+import { bouton, fr, ligne } from '../composants';
+import { iconeUi } from '../../rendu/icones';
+import { couche, fenetre } from './couches';
+
+interface Boite { racine: HTMLElement; repondre(v: string | null): void }
+const pile: Boite[] = [];
+export const boiteOuverte = (): boolean => pile.length > 0;
+/** Répond « non » (ou rien) à la fenêtre du dessus. */
+export function fermerBoite(): boolean {
+  const b = pile[pile.length - 1];
+  b?.repondre(null);
+  return !!b;
+}
+
+let clavier = false;
+function ouvrir(titre: string | undefined, role: 'alertdialog' | 'dialog', monter: (repondre: (v: string | null) => void) => { corps: Enfant; pied: Enfant }): Promise<string | null> {
+  if (!clavier) {
+    clavier = true;
+    // Avant les panneaux : Échap ne ferme que la fenêtre du dessus.
+    addEventListener('keydown', e => { if (e.key === 'Escape' && fermerBoite()) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  }
+  return new Promise(tenir => {
+    const avant = document.activeElement;
+    const b: Boite = {
+      racine: h('div.boite-voile', { onpointerdown: (e: PointerEvent) => { if (e.target === b.racine) b.repondre(null); } }),
+      repondre(v) {
+        const i = pile.indexOf(b);
+        if (i < 0) return;
+        pile.splice(i, 1);
+        b.racine.classList.add('part');
+        b.racine.inert = true;
+        setTimeout(() => b.racine.remove(), 180);
+        fenetre('boites', pile.length > 0);
+        if (avant instanceof HTMLElement && avant.isConnected) avant.focus({ preventScroll: true });
+        tenir(v);
+      }
+    };
+    const { corps, pied } = monter(v => b.repondre(v));
+    b.racine.append(h('section.boite', { role, 'aria-modal': 'true', 'aria-label': titre ?? 'Question', tabindex: '-1' },
+      titre ? h('h2.boite__titre', null, fr(titre)) : null, h('div.boite__corps', null, corps), h('footer.boite__pied', null, pied)));
+    pile.push(b);
+    couche('boites').append(b.racine);
+    fenetre('boites', true);
+    (b.racine.querySelector<HTMLElement>('[data-cle="defaut"]') ?? b.racine.querySelector<HTMLElement>('.boite')!).focus({ preventScroll: true });
+  });
+}
+
+export async function confirmer(texte: string, o: { titre?: string; oui?: string; non?: string; danger?: boolean } = {}): Promise<boolean> {
+  const v = await ouvrir(o.titre, 'alertdialog', repondre => ({
+    corps: h('p.boite__texte', null, fr(texte)),
+    pied: [
+      bouton(o.non ?? 'Non', { genre: 'discret', clic: () => repondre(null), cle: o.danger ? 'defaut' : '' }),
+      bouton(o.oui ?? 'Oui', { genre: o.danger ? 'danger' : 'principal', clic: () => repondre('oui'), cle: o.danger ? '' : 'defaut' })
+    ]
+  }));
+  return v === 'oui';
+}
+
+export function choisir(titre: string, options: OptionChoix[], o: { texte?: string; annuler?: string } = {}): Promise<string | null> {
+  return ouvrir(titre, 'dialog', repondre => ({
+    corps: [
+      o.texte ? h('p.boite__texte', null, fr(o.texte)) : null,
+      h('div.boite__options', null, options.map(x => ligne({
+        icone: x.icone ? iconeUi(x.icone, 34) : null, titre: fr(x.texte), detail: x.detail ? fr(x.detail) : undefined, grise: x.desactive, ...(x.desactive ? {} : { clic: () => repondre(x.id) })
+      })))
+    ],
+    pied: bouton(o.annuler ?? 'Annuler', { genre: 'discret', clic: () => repondre(null) })
+  }));
+}

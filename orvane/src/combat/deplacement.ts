@@ -111,7 +111,7 @@ function decrire(L: Etiquette): ApercuDeplacement {
 export function deplacementsPossibles(etat: Etat, id: string, o: { sansRideau?: boolean } = {}): ApercuDeplacement[] {
   const c = trouver(etat, id);
   if (!c || !c.vivant || !c.case || etat.phase === 'fin' || etatDe(c, 'enracine')) return [];
-  return [...planifier(etat, c, { ...reserves(etat, c), sansRideau: o.sansRideau }).values()].map(decrire);
+  return [...planifier(etat, c, { ...reserves(etat, c), sansRideau: o?.sansRideau }).values()].map(decrire);
 }
 function versCase(etat: Etat, c: Acteur, cs: Case): Etiquette | string {
   if (!estCase(cs)) return 'Case invalide';
@@ -181,4 +181,3 @@ export function entreeCase(etat: Etat, c: Acteur, ev: Evenement[], avant?: () =>
   return false;
 }
 /** Clé d'une case, pour les tables des mécaniques. */
-export { cle };

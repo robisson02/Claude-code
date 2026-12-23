@@ -13,7 +13,7 @@ En cas de désaccord entre le rapport et ce fichier, ce fichier gagne.
    l'aperçu le montre avant). Faux-fuyant ≥ 2 × Rideau ou l'état Glissant : sortie sans perte. Cette règle remplace « au moins 1 Pas gardé » du rapport (§3.7).
 2. **Les zones de dégâts ne touchent JAMAIS les alliés** (ni le lanceur). Une zone de dégâts touche les ennemis ; une zone de soutien touche les alliés. Le champ `touche` vaut donc "ennemis" pour tout sort qui fait des dégâts, "allies" pour un sort de soutien. ("tous" n'existe plus.)
 3. **Le soin est réservé au Pâtissorcier et au Pâtéladin** (brique `soin`, sur soi ou sur un allié). Aucune autre classe n'a de brique `soin`. Les autres se soignent avec le « Pain de route » du Sac : objet, 2 CM, 1 fois par tour, soigne 12 + 2 × niveau / 10 (arrondi bas), 3 par combat.
-4. **Minuteur : 45 secondes par tour**, sans report du temps non utilisé. En solo il est actif par défaut et désactivable. Trois tours passés d'affilée font quitter le service en groupe seulement ; en solo, le Minuteur passe le tour et rien de plus (choix fait après les essais du prototype : sur téléphone, on peut être interrompu).
+4. **Minuteur : 45 secondes par tour**, sans report du temps non utilisé. Il est actif par défaut et désactivable, seul comme en brigade (une même personne joue toute la brigade : personne d'autre n'attend). Trois tours passés d'affilée font quitter le service en groupe seulement ; en solo, le Minuteur passe le tour et rien de plus (choix fait après les essais du prototype : sur téléphone, on peut être interrompu).
 5. Effets secondaires des affinités (VALIDÉS par l'utilisateur, à garder dans une table de constantes) : Terroir → Rideau (+1 par 10 points), Soufflé → Faux-fuyant (+1 par 10), Éclair → Ouverture (+2 par point), Flambée → Coup de maître (+1 % par 20 points), Eaudace → Victuailles (+1 par 2 points).
 6. +1 CM au niveau 100. Chef-d'œuvre au niveau 200 (et sa déclinaison aussi au niveau 200).
 7. Phaser pour le prototype et le vrai jeu, le plus possible.
@@ -110,3 +110,52 @@ Potager = `pose` "graine" qui devient un Commis.
 - Pose d'Ustensile : champ facultatif `nom`.
 - Un allié poussé ou heurté ne prend jamais d'Écrasement (décision 2).
 - Attendri : −10 % de Conservation à 1 couche, −15 % à 2 couches.
+
+## 6. Ce que le jeu complet ajoute (moteur TypeScript, décembre 2026)
+
+Aucune règle des §1 à §5 ne change. Ce qui suit est nouveau : brigade, monstres de zone, boss, sac, Service du soir. Tous les nombres sont dans `constantes.ts`.
+
+### Plafonds (bible, §2)
+
+12 CM, 6 Pas, +6 de Rayon, 6 Commis (l'ancien moteur s'arrêtait à 11, 6, 5 et 5). 1 à 4 artisans, 1 à 8 monstres au départ.
+
+### États de monstres et de boss
+
+| État | À l'écran | Effet | Durée par défaut |
+|---|---|---|---|
+| `etourdi` | Étourdi | son prochain tour saute (0 CM, 0 Pas) ; posé pendant son tour, il le vide aussitôt | 1 |
+| `invulnerable` | Invulnérable | aucun dégât (les états, poussées et retraits passent) | 1 |
+| `silence` | Silence | un artisan n'a plus que son Coup d'outil ; un monstre, que son premier sort | 1 |
+| `marque` | Marqué | +10 % de dégâts reçus (`valeur` : un autre taux) ; les monstres le visent d'abord | 2 |
+| `pesant` | Lesté | il ne peut ni bondir, ni passer dans le dos, ni changer de place (et personne ne prend la sienne) ; il marche, et on peut le pousser | 2 |
+| `aveugle` | Aveuglé | aucun sort au-delà de 2 cases (`valeur` : une autre limite) | 1 |
+
+Une seule couche chacun. **Brûlé posé par un module de boss** : ¼ du coup de référence du boss par couche et par tour, au lieu de 5.
+
+### Briques réservées aux monstres
+
+- `vole` (`quoi` : `cm`, `pas` ou `victuailles`). CM et Pas volés suivent le plafond des retraits (2 et 2), et le voleur les gagne. Victuailles : il se soigne de 50 % des dégâts que ce sort vient de faire (`part` pour un autre taux).
+- `dissipe` (`quoi` : `bonus`, `boucliers`, `etats`, `tout` ; tout par défaut). Sur un ennemi : ses bonus, ses boucliers et ses états favorables. Sur un allié : ses malus et ses états gênants. La Marée ne se dissipe pas.
+- `puissance` (à la place de `min` et `max`) : multiple du coup de référence D(niveau) × `multiplicateurs.degats`, tiré à ± 15 %. Pour un soin ou un bouclier, la référence est D(niveau) seul. `victuaillesPuissance` d'un Commis de monstre : multiple de H(niveau).
+- Coup d'outil : `puissance` = multiple de D(niveau de l'objet). Repère : 0,6 par CM sur une cible, moins en zone.
+
+### Le sac
+
+2 CM, **un objet par tour**. Tout ce qui rend des Victuailles est un **repas** : les repas partagent leur limite (`parCombat`, 3 pour les pains), quelle que soit la sorte. Un objet qui blesse ou qui gêne se lance de 1 à 5 cases, avec la vue. N'importe quel repas rate le défi « sans pain ».
+
+### Boss
+
+- **Adaptation** : Victuailles, dégâts et soins à 45, 70, 85 et 100 % pour 1, 2, 3 et 4 artisans ; gardes selon la fiche ; les renforts appelés pendant le combat suivent le même facteur.
+- **Service du soir** (difficulté 1, 2, 3) : Victuailles × 1,2 / 1,4 / 1,65 ; dégâts × 1,12 / 1,24 / 1,38 pour tous les monstres ; à 3 ou 4 artisans, un garde de plus de la première sorte dès 2, un de chaque à 3. Repère mesuré : à équipement ordinaire, l'ordinateur gagne avec environ 3, 3 à 12 et 6 à 20 niveaux de plus que le boss.
+- **Mécaniques** : un module par boss (`boss/GUIDE.md`). Un module inconnu ou en panne donne un boss ordinaire et un avertissement, jamais une erreur.
+- **Cases spéciales** : posées par un module, visibles de tous, avec un aspect et un texte. Un aspect qui commence par « danger » est évité par l'IA, même sans effet.
+- **Une chute peut être empêchée** par le module ; un combattant peut **changer de camp**. La victoire attend tous les ennemis encore debout dans le camp des monstres : le module dont le boss tombe retire lui-même les renforts qui dépendent de lui.
+- **Blé volé** par un boss : retiré de l'Addition de celui qui s'est fait voler, jamais sous 0.
+
+### Addition d'une brigade
+
+XP des monstres × 1 / 1,15 / 1,35 / 1,6 pour 1, 2, 3, 4 artisans, partagée selon les niveaux, puis Savoir-faire, écart de niveau, Commande, Arrivage. Blé en parts égales, sans perdre un grain. L'Arrivage agrandit aussi les chances de butin. Un artisan tombé est servi comme les autres ; celui qui a rendu son tablier n'a rien.
+
+### Règles spéciales (Service sans fin)
+
+`options.modificateurs` : liste d'ids de `MODIFICATEURS` (`modificateurs.ts` : 7 recettes, 7 contraintes, chacune avec son nom et sa phrase). Elles se cumulent. Une règle inconnue est ignorée et signalée.

@@ -1,7 +1,8 @@
 // Aides communes aux essais du monde. Les vérifications sont réécrites ici sans rien prendre au générateur : il ne se juge pas lui-même.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { installer } from '../../src/donnees';
+import { coutAffinite } from '../../src/combat/artisan';
+import { D, installer } from '../../src/donnees';
 import type { Contenu } from '../../src/donnees/charge';
 import { systeme } from '../../src/systeme';
 import type { CarteJouable } from '../../src/types/api';
@@ -24,6 +25,19 @@ export function compteDe(...niveaux: number[]): Compte {
   const compte = systeme.nouveauCompte();
   niveaux.forEach((niveau, k) => systeme.creerArtisan(compte, { nom: `Artisan ${'abcd'[k]}`, classe: CLASSES[k]!, niveau, apparence: { sexe: 'f', peau: '#eeccaa', cheveux: '#333333', yeux: '#333333', tenue: ['#ffffff', '#ffffff', '#ffffff'] } }));
   systeme.definirBrigade(compte, compte.artisans.map(a => a.id));
+  return compte;
+}
+
+/** Une brigade habillée comme le prévoit la courbe de son niveau : deux tiers des points dans une affinité, le reste en Victuailles. */
+export function compteHabille(...niveaux: number[]): Compte {
+  const compte = compteDe(...niveaux);
+  for (const a of compte.artisans) {
+    const points = 5 * (a.niveau - 1), eq = D.courbes.EQUIPEMENT[a.niveau]!;
+    let n = 0;
+    while (coutAffinite(n + 1) <= points * 2 / 3) n++;
+    // Pas d'objets dans le monde d'essai : ce qu'apporte l'équipement est ajouté au capital
+    a.capital = { affinites: { ...a.capital.affinites, T: n + eq.affinite }, victuailles: points - coutAffinite(n) + eq.victuailles };
+  }
   return compte;
 }
 

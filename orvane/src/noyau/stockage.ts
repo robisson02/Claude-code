@@ -20,6 +20,8 @@ export const stockage = {
     }
     return null;
   },
+  /** Texte de la sauvegarde principale, même abîmé : le module système sait en récupérer une partie. */
+  texte(nom: string): string | null { return lireBrut(`${CLE}.${nom}`); },
   /** Écrit, en gardant l'ancienne version comme secours. Renvoie false si seul le secours en mémoire a marché. */
   ecrire(nom: string, valeur: unknown): boolean {
     const texte = JSON.stringify(valeur);

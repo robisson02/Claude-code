@@ -6,8 +6,8 @@ import type { Lieu } from './rapport';
 
 /** Longueurs conseillées, en signes ; le double est une faute. docs/CONTENU.md les reprend. */
 export const LONGUEURS = {
-  nom: 36, nomSort: 30, titre: 48, texteObjet: 160, texteMonstre: 240, texteSort: 150, replique: 70, sousTitre: 90, arrivee: 260, liberee: 320, carte: 170, passage: 70,
-  donjon: 260, noeud: 280, reponse: 60, resume: 280, etape: 150, phase: 170, conseil: 170, defi: 150, succes: 130, fete: 40, long: 400
+  nom: 36, nomSort: 32, titre: 54, texteObjet: 160, texteMonstre: 240, texteSort: 150, replique: 70, sousTitre: 90, arrivee: 260, liberee: 320, carte: 200, passage: 70,
+  donjon: 260, noeud: 280, reponse: 60, resume: 280, etape: 210, phase: 170, conseil: 170, defi: 150, succes: 130, fete: 40, long: 400
 } as const;
 type Longueur = keyof typeof LONGUEURS;
 
@@ -67,13 +67,13 @@ export function verifierTextes(x: Contexte): void {
   }
 
   // Deux choses différentes, un seul nom : on ne sait plus laquelle on cherche.
-  const uniques = <T extends { nom: string }>(table: Table<T>, quoi: string): void => {
+  const uniques = <T extends { nom: string }>(table: Table<T>, quoi: string, parZone = false): void => {
     const vus = new Map<string, string>();
     tous(table, (d, l, e) => {
-      const cle = d.nom.toLowerCase(), deja = vus.get(cle);
-      if (deja) r.avertir('id-double', champ(l, 'nom'), `« ${d.nom} » est aussi le nom de ${quoi} « ${deja} »`, 'Change l\'un des deux noms.');
+      const cle = (parZone ? `${e.zone}|` : '') + d.nom.toLowerCase(), deja = vus.get(cle);
+      if (deja) r.avertir('id-double', champ(l, 'nom'), `« ${d.nom} » : ${quoi} « ${deja} » s'appelle déjà ainsi`, 'Change l\'un des deux noms.');
       else vus.set(cle, e.id);
     });
   };
-  uniques(c.objets, 'l\'objet'); uniques(c.monstres, 'du monstre'); uniques(c.pnj, 'du PNJ'); uniques(c.quetes, 'la quête'); uniques(c.panoplies, 'la panoplie'); uniques(c.donjons, 'du donjon');
+  uniques(c.objets, 'l\'objet'); uniques(c.monstres, 'le monstre'); uniques(c.pnj, 'le PNJ', true); uniques(c.quetes, 'la quête'); uniques(c.panoplies, 'la panoplie'); uniques(c.donjons, 'le donjon');
 }

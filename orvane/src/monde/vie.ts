@@ -3,7 +3,7 @@
 import type { CarteJouable, ModuleMonde } from '../types/api';
 import type { Alea, Plage } from '../types/commun';
 import type { BossDef, CarteDef, Courbes, DonjonDef, MonstreDef, ZoneDef } from '../types/contenu';
-import type { Artisan, Compte, EtatGroupe } from '../types/etat';
+import type { Compte, EtatGroupe } from '../types/etat';
 import { coutAffinite, deriverArtisan } from '../combat/artisan';
 import { CONST } from '../combat/constantes';
 import { adaptationBoss, courbe } from '../combat/monstres';

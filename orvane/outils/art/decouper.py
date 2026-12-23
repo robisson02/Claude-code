@@ -118,8 +118,26 @@ def cases(alpha, cols, ligs):
     lab, n = ndi.label(ndi.binary_dilation(masque, iterations=2))
     if not n:
         return {}, lab
-    # deux dessins qui se touchent : on coupe au plus étroit, près de la limite des cases
     ch, cw = H / ligs, W / cols
+    # deux dessins qui se touchent par un bord flou se séparent en demandant plus d'opacité ; le flou suit le plus proche
+    trop = [i for i, b in enumerate(ndi.find_objects(lab), 1) if b[0].stop - b[0].start > ch * 1.12 or b[1].stop - b[1].start > cw * 1.12]
+    for i in trop:
+        b = ndi.find_objects(lab)[i - 1]; ici = lab[b] == i
+        for seuil in (.35, .6, .85, .97):
+            dur, m = ndi.label(ici & (alpha[b] > seuil))
+            p = ndi.sum_labels(np.ones(dur.shape), dur, np.arange(1, m + 1)) if m else np.zeros(0)
+            gros = [k + 1 for k in range(m) if p[k] > ch * cw * .04]
+            if len(gros) < 2:
+                continue
+            graines = np.where(np.isin(dur, gros), dur, 0)
+            # les morceaux libérés (pattes, antennes) rejoignent la grosse tache dont ils sont le plus près
+            ij = ndi.distance_transform_edt(graines == 0, return_distances=False, return_indices=True)
+            zone = graines[ij[0], ij[1]]
+            for r, k in enumerate(gros[1:], 1):
+                lab[b][ici & (zone == k)] = n + r
+            n += len(gros) - 1
+            break
+    # deux dessins soudés : on coupe au plus étroit, près de la limite des cases
     coupes = 0
     for i, b in enumerate(ndi.find_objects(lab), 1):
         for axe, pas, nb in ((0, ch, ligs), (1, cw, cols)):
@@ -142,7 +160,9 @@ def cases(alpha, cols, ligs):
                     lab[b[0], k - 2:k + 3] = np.where(lab[b[0], k - 2:k + 3] == i, 0, lab[b[0], k - 2:k + 3])
                 coupes += 1
     if coupes:
-        lab, n = ndi.label(lab > 0)
+        ancien, m = lab, n; lab = np.zeros_like(ancien); n = 0
+        for i in range(1, m + 1):
+            t, k = ndi.label(ancien == i); lab[t > 0] = t[t > 0] + n; n += k
         masque &= lab > 0
     boites = ndi.find_objects(lab)
     poids = ndi.sum_labels(masque, lab, np.arange(1, n + 1))

@@ -123,8 +123,8 @@ export function verifierCarte(c: CarteJouable, attendu?: Attendu): string[] {
   for (const g of c.groupes) {
     const i = en(g.maison); let air = 0;
     if (!atteint(i)) { d.push(`maison de groupe ${g.uid} hors d'atteinte`); continue; }
-    for (let k = i * 8; k < i * 8 + 8; k++) if (atteint(TOUR[k]!)) air++;
-    if (air < 5) d.push(`maison de groupe ${g.uid} trop à l'étroit`);
+    for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) if (atteint(en([g.maison[0] + a, g.maison[1] + b]))) air++;
+    if (air < 12) d.push(`maison de groupe ${g.uid} trop à l'étroit`);
   }
   if (attendu) {
     if (c.sorties.length !== attendu.sorties) d.push(`${c.sorties.length} sorties sur ${attendu.sorties}`);

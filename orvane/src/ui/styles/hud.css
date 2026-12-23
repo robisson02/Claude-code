@@ -1,0 +1,73 @@
+/* Le HUD d'exploration. Debout : le médaillon et le lieu en haut, l'étagère des panneaux en bas. Couché et sur ordinateur : l'étagère
+   passe à droite. Le terrain reste libre partout ailleurs. */
+.en-balade { --bandes-y: 154px; }
+.he { position: absolute; inset: 0; pointer-events: none; color: var(--creme); animation: fondu .3s both; }
+.he.part { animation: fondu-sort .22s both; }
+.he button { pointer-events: auto; }
+
+/* --- L'artisan : un médaillon d'épis, sa plaque de cuir, sa brigade --- */
+.he__gauche { position: absolute; top: calc(4px + var(--haut)); left: calc(4px + var(--gauche)); display: grid; justify-items: start; }
+.profil { position: relative; display: flex; align-items: center; text-align: left; }
+.medaillon { position: relative; z-index: 1; flex: none; display: block; width: 86px; height: 90px; transition: transform .1s; } .profil:active .medaillon { transform: scale(.96); }
+.medaillon__cadre { position: absolute; inset: 0; background: url('/ressources/ui/medaillon.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 3px 4px rgb(10 5 0 / .55)); }
+.medaillon__portrait { position: absolute; z-index: 1; left: 50%; top: 51.5%; display: grid; place-items: center; width: 60px; height: 60px; overflow: hidden; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle at 42% 30%, #8A6B4C, #2A1A0E); box-shadow: inset 0 0 0 1.5px rgb(255 226 160 / .55), inset 0 0 12px rgb(0 0 0 / .6); }
+.medaillon__niveau { position: absolute; z-index: 2; left: 50%; bottom: -3px; min-width: 34px; padding: 2px 8px 3px; text-align: center; transform: translateX(-50%); border-radius: 11px; font: 800 1.02rem/1.1 var(--titre); color: #3B1E06; background: linear-gradient(#FCE3A0, #DE9F3C 60%, #B4701F); box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 0 0 1.5px #5A3312, 0 2px 4px rgb(10 5 0 / .5); }
+.profil__texte { display: grid; gap: 1px; width: clamp(112px, 34vw, 150px); margin: -8px 0 0 -26px; padding: 5px 8px 6px 30px; border-radius: 0 14px 14px 0; background: linear-gradient(rgb(255 225 170 / .1), rgb(0 0 0 / .32)), url('/ressources/ui/bois-sombre.webp') #3A2416; background-size: auto, 240px; box-shadow: inset 0 1px 0 rgb(255 220 170 / .35), 0 0 0 1.5px #C79A55, 0 4px 10px rgb(15 8 0 / .45); }
+.profil__nom { overflow: hidden; font: 700 .95rem/1.2 var(--titre); white-space: nowrap; text-overflow: ellipsis; text-shadow: 0 1px 2px #000; }
+.profil .jauge { height: 18px; margin: 2px; box-shadow: inset 0 2px 5px rgb(0 0 0 / .6), 0 0 0 1.5px #B98A4C; } .profil .jauge__texte { font-size: 13px; line-height: 18px; }
+.profil .jauge--xp { height: 16px; } .profil .jauge--xp .jauge__texte { line-height: 16px; }
+.equipe { display: grid; gap: 1px; margin: 7px 0 0 2px; }
+.equipier { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; }
+.equipier::before { content: ''; position: absolute; inset: 2px; border-radius: 50%; background: conic-gradient(#E4573B calc(var(--vie) * 1turn), rgb(20 10 4 / .9) 0); box-shadow: 0 0 0 1.5px #C79A55, 0 3px 6px rgb(10 5 0 / .5); }
+.equipier__portrait { position: relative; display: grid; place-items: center; width: 34px; height: 34px; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 42% 30%, #8A6B4C, #2A1A0E); }
+
+/* --- Le lieu : une enseigne pendue au bord --- */
+.he__droite { position: absolute; top: calc(7px + var(--haut)); right: calc(7px + var(--droite)); display: grid; gap: 9px; justify-items: end; max-width: calc(100% - 14px); }
+.lieu { display: grid; justify-items: end; gap: 1px; max-width: clamp(136px, 41vw, 240px); min-height: 44px; padding: 5px 10px 6px 12px; text-align: right; border-radius: 13px; background: linear-gradient(rgb(255 225 170 / .1), rgb(0 0 0 / .32)), url('/ressources/ui/bois-sombre.webp') #3A2416; background-size: auto, 240px; box-shadow: inset 0 1px 0 rgb(255 220 170 / .35), 0 0 0 1.5px #C79A55, 0 4px 10px rgb(15 8 0 / .45); }
+.lieu__nom { font: 800 1rem/1.12 var(--titre); text-shadow: 0 1px 2px #000; text-wrap: balance; }
+.lieu__ligne { display: flex; align-items: center; gap: 8px; font-size: .88rem; line-height: 1.2; color: #EBD3A4; font-variant-numeric: tabular-nums; } .lieu__coord:empty { display: none; }
+.lieu__heure { display: inline-flex; align-items: center; gap: 5px; }
+.lieu__astre { position: relative; overflow: hidden; width: 30px; height: 19px; border-radius: 9px 9px 4px 4px; background: linear-gradient(#5FB0E0, #CDEBF7); box-shadow: 0 0 0 1.5px #C79A55; }
+.lieu__astre::before { content: ''; position: absolute; left: calc(var(--course) * 20px); top: calc(3px + 26px * (var(--course) - .5) * (var(--course) - .5)); width: 9px; height: 9px; border-radius: 50%; background: #FFE27A; box-shadow: 0 0 6px 2px rgb(255 226 120 / .9); }
+.lieu__astre::after { content: ''; position: absolute; inset: auto -2px 0; height: 5px; border-radius: 50% 50% 0 0; background: #5B8F45; }
+.lieu__astre[data-moment='aube'] { background: linear-gradient(#7F9FD0, #FFC48A); } .lieu__astre[data-moment='soir'] { background: linear-gradient(#5D5A9C, #FF9B5E); }
+.lieu__astre[data-moment='nuit'] { background: linear-gradient(#0D1838, #2C3D70); } .lieu__astre[data-moment='nuit']::before { left: 12px; top: 3px; background: #F4F0DC; box-shadow: inset 2.5px -1px 0 #A9B0C8, 0 0 5px rgb(220 230 255 / .7); } .lieu__astre[data-moment='nuit']::after { background: #1F3A35; }
+.lieu__ble { display: inline-flex; align-items: center; gap: 3px; font: 800 1.06rem/1.2 var(--titre); color: #FFE3A0; font-variant-numeric: tabular-nums; }
+
+/* --- La quête suivie : une fiche de papier épinglée --- */
+.suivi { display: flex; align-items: center; gap: 8px; max-width: min(250px, 100vw - 74px); min-height: 46px; padding: 5px 12px 6px 8px; text-align: left; color: var(--encre); border-radius: 4px 12px 12px 4px; background: linear-gradient(rgb(255 252 242 / .65), rgb(255 244 216 / .35)), url('/ressources/ui/kraft.webp') #E8D2A8; background-size: auto, 220px; box-shadow: var(--relief), inset 4px 0 0 #3C85B8, 0 0 0 1px rgb(110 74 30 / .6), 0 4px 9px rgb(15 8 0 / .4); }
+.suivi__texte { display: grid; min-width: 0; font-size: .9rem; line-height: 1.22; } .suivi__texte strong { overflow: hidden; font: 700 .95rem/1.2 var(--titre); white-space: nowrap; text-overflow: ellipsis; }
+.suivi__texte > span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } .suivi__texte b { font-variant-numeric: tabular-nums; }
+.suivi[data-prete] { box-shadow: var(--relief), inset 4px 0 0 #E0A020, 0 0 0 2px var(--or-vif), 0 0 14px rgb(255 205 90 / .65); } .suivi[data-prete] .suivi__texte > span { font-weight: 700; color: #7A4A00; }
+
+/* --- L'étagère des panneaux --- */
+.barre { position: absolute; inset: auto 0 0; display: flex; justify-content: center; gap: clamp(2px, 1.4vw, 12px); padding: 7px calc(5px + var(--droite)) calc(4px + var(--bas)) calc(5px + var(--gauche)); pointer-events: auto; background: linear-gradient(rgb(255 225 170 / .08), rgb(0 0 0 / .4)), url('/ressources/ui/bois-sombre.webp') #3A2416; background-size: auto, 256px; box-shadow: inset 0 3px 0 #C79A55, inset 0 4.5px 0 rgb(70 38 12 / .8), inset 0 14px 16px -10px rgb(0 0 0 / .6), 0 -4px 14px rgb(15 8 0 / .4); }
+.outil { flex: 0 1 62px; display: grid; justify-items: center; gap: 1px; min-width: 0; padding-top: 3px; border-radius: 12px; } .outil:active .rond { transform: scale(.92); }
+.outil__nom { font: 700 .85rem/1.2 var(--titre); color: #F6E3BC; text-shadow: 0 1px 2px #000; }
+@media (hover: hover) { .outil:hover .rond { filter: brightness(1.13); } .outil:hover .outil__nom { color: #FFF6DF; } }
+
+@media (min-width: 640px) and (max-height: 519px), (min-width: 900px) {
+  .en-balade { --bandes-y: 12px; }
+  .he { --etagere: calc(68px + var(--droite)); }
+  .barre { inset: 0 0 0 auto; flex-direction: column; gap: 0; width: var(--etagere); justify-content: center; padding: calc(4px + var(--haut)) var(--droite) calc(4px + var(--bas)) 3px; background-size: auto, 256px; box-shadow: inset 3px 0 0 #C79A55, inset 4.5px 0 0 rgb(70 38 12 / .8), inset 16px 0 16px -10px rgb(0 0 0 / .6), -4px 0 14px rgb(15 8 0 / .4); }
+  .outil { flex: 0 1 78px; align-content: center; padding: 0; } .outil .rond { width: 46px; height: 46px; } .outil .rond .icone { width: 32px !important; height: 32px !important; }
+  .he__droite { right: calc(9px + var(--etagere)); }
+  .profil__texte { width: 158px; }
+  .suivi { max-width: 270px; }
+}
+@media (min-width: 900px) and (min-height: 520px) {
+  .en-balade { --bandes-y: 18px; }
+  .he { --etagere: calc(80px + var(--droite)); }
+  .he__gauche { top: calc(10px + var(--haut)); left: calc(10px + var(--gauche)); } .he__droite { top: calc(13px + var(--haut)); right: calc(15px + var(--etagere)); }
+  .outil { flex-basis: 86px; } .outil .rond { width: 56px; height: 56px; } .outil .rond .icone { width: 38px !important; height: 38px !important; } .outil__nom { font-size: .92rem; }
+  .lieu { max-width: 280px; padding: 8px 14px 9px 16px; } .lieu__nom { font-size: 1.12rem; } .suivi { max-width: 320px; }
+}
+
+/* --- La feuille « Plus » --- */
+.tuiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+.tuile { position: relative; display: grid; grid-template-columns: 50px 1fr; align-content: center; column-gap: 9px; min-height: 70px; padding: 8px 10px 8px 7px; text-align: left; border-radius: 13px; background: linear-gradient(rgb(255 252 242 / .72), rgb(255 246 224 / .45)), url('/ressources/ui/kraft.webp') #E8D2A8; background-size: auto, 220px; box-shadow: var(--relief), 0 0 0 1.5px rgb(122 84 38 / .5); }
+.tuile__icone { grid-row: span 2; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: radial-gradient(circle at 34% 26%, rgb(255 236 190 / .4), transparent 46%), url('/ressources/ui/cuir.webp') #5B371F; background-size: auto, 180px; box-shadow: inset 0 0 0 2px #E2BC78, inset 0 -4px 8px rgb(20 8 0 / .5), 0 2px 4px rgb(40 20 5 / .45); align-self: center; } .tuile__icone .icone { width: 34px !important; height: 34px !important; }
+.tuile strong { align-self: end; font: 800 1rem/1.12 var(--titre); overflow-wrap: anywhere; } .tuile small { font-size: .86rem; line-height: 1.2; color: var(--encre-2); overflow-wrap: anywhere; }
+.tuile:active { transform: scale(.98); }
+.tuile__neuf { position: absolute; top: -3px; right: -3px; width: 15px; height: 15px; border-radius: 50%; background: #D8412A; box-shadow: 0 0 0 2.5px #FFF3D6; }
+@media (max-width: 379px) { .tuile { grid-template-columns: 42px 1fr; column-gap: 7px; } .tuile__icone { width: 42px; height: 42px; } .tuile__icone .icone { width: 29px !important; height: 29px !important; } .tuile strong { font-size: .95rem; } }

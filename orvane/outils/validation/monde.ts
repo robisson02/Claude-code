@@ -25,7 +25,7 @@ export function verifierMonde(x: Contexte): void {
   donjons(x);
   joindre(x);
   if (c.ordre.length) for (const o of c.ordre) if (!c.zones.has(o.id) && x.strict) {
-    r.faute('zone-absente', { zone: o.id, fichier: `zones/${o.id}/zone.json`, ou: '' }, `la zone « ${o.nom} » n'est pas écrite`, 'Suis docs/CONTENU.md et prends les Prés-Salés pour modèle.');
+    r.faute('zone-absente', { zone: o.id, fichier: `zones/${o.id}/zone.json`, ou: '' }, `la zone « ${o.nom} » n'est pas écrite`, `Écris donnees/fiches/${o.id}.json (docs/CONTENU.md ; modèle : sables-d-olonne.json), puis « npm run monter ${o.id} ».`);
   }
 }
 
@@ -128,7 +128,7 @@ function donjons(x: Contexte): void {
     const cle = ref(x, c.objets, d.cle, champ(l, 'cle'), 'la clé');
     if (cle?.sain && cle.def.type !== 'cle') r.faute('reference', champ(l, 'cle'), `« ${d.cle} » est de type « ${cle.def.type} »`, 'La clé d\'un donjon a le type « cle ».');
     const porte = ref(x, c.cartes, d.porte.carte, champ(l, 'porte.carte'), 'la carte de la porte');
-    if (porte && porte.def.role !== 'entree-donjon' && porte.def.role !== 'village') r.avertir('carte', champ(l, 'porte.carte'), `la porte est sur une carte « ${porte.def.role} »`, 'Mets-la sur la carte « entree-donjon ».');
+    if (porte && !['entree-donjon', 'village', 'remarquable'].includes(porte.def.role)) r.avertir('carte', champ(l, 'porte.carte'), `la porte est sur une carte « ${porte.def.role} »`, 'Mets-la sur la carte « entree-donjon ».');
     if (porte && ![...c.pnj.values()].some(p => p.sain && p.def.role === 'donjon' && p.def.carte === d.porte.carte)) r.avertir('carte', champ(l, 'porte.carte'), 'pas de gardien devant la porte', 'Un PNJ de rôle « donjon » vend la clé et explique la règle.');
     if (d.salles.length !== 3) r.avertir('carte', champ(l, 'salles'), `${d.salles.length} salle(s)`, 'Trois salles, puis celle du boss (BIBLE §9).');
     let sbires = 0;

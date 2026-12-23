@@ -6,7 +6,7 @@ import { aplanirEaux, creuserFosse, distanceFosse, franchir, massif } from './fo
 import { CASES, CU, CV, TOUR, VOISINES, indice, indiceProche, indiceUV, paveDe, xDe, yDe } from './geometrie';
 import { poserAbris, poserCadre, poserDansEau, remplirMasse } from './masses';
 import { choisirArenes } from './nature';
-import { appliquerTraits, installerVillage, leverRelief, prevoirRiviere } from './pays';
+import { appliquerTraits, creuserMare, installerVillage, leverRelief, prevoirRiviere } from './pays';
 import {
   amenagerPlace, borderDeMaisons, cercle, dansRect, deposer, devantures, dresserMerveille, dresserPorte, eleverRuines, equiperVillage, planterChamps, poserMaison, rangDEtals
 } from './structures';
@@ -174,6 +174,7 @@ export function composerVille(e: Ebauche): void {
   if (role === 'remarquable') dresserMerveille(e, e.centre);
   if (village) installerVillage(e, 6, e.traits.has('etals') ? 5 : 3);
   appliquerTraits(e);
+  creuserMare(e);
   // Les façades sur rue, puis les toits serrés derrière
   borderDeMaisons(e, village ? 6 : 12, { recul: 1.6 });
   borderDeMaisons(e, 8, { recul: 6 });
@@ -215,7 +216,7 @@ function lampadaires(e: Ebauche, pas: number): void {
 // ---------------------------------------------------------------------------------------------------------------------
 
 export function composerCanaux(e: Ebauche): void {
-  const { t, alea, ctx, cat, sols, style } = e, role = ctx.role;
+  const { t, alea, ctx, cat, style } = e, role = ctx.role;
   for (const i of CASES) t.relief[i] = 1;
   peserLesBords(e);
   choisirArenes(e);
@@ -294,11 +295,12 @@ export function composerIles(e: Ebauche): void {
   if (role === 'village' || (seule && e.traits.has('place'))) installerVillage(e, seule ? 6 : 5, e.traits.has('etals') ? 3 : 2);
   for (const x of ['plage']) e.traits.delete(x);
   appliquerTraits(e);
+  creuserMare(e);
   aplanirEaux(e);
   // Îlots perdus et arbres les pieds dans l'eau : la mer n'est pas vide
   if (fond === EAU) {
     for (let k = 0; k < (racines ? 26 : 5); k++) {
-      const eau = [...CASES].filter(i => t.t[i] === EAU && !t.dessus[i] && (racines || TOUR.subarray(i * 8, i * 8 + 8).every(q => q >= 0 && t.t[q] === EAU))), i = alea.choix(eau), m = racines ? (alea.chance(0.7) ? cat.arbre : tirer(alea, cat.menus)) : tirer(alea, cat.obstacles);
+      const eau = [...CASES].filter(i => t.t[i] === EAU && !t.dessus[i] && (racines || (Math.abs(CU[i]!) < 12 && CV[i]! > 3 && CV[i]! < 51 && TOUR.subarray(i * 8, i * 8 + 8).every(q => q >= 0 && t.t[q] === EAU)))), i = alea.choix(eau), m = racines ? (alea.chance(0.7) ? cat.arbre : tirer(alea, cat.menus)) : tirer(alea, cat.obstacles);
       if (i === undefined || !m) break;
       if (m.hauteur > t.hautMax(i) + 0.2) continue;
       if (racines) { poserDansEau(e, i, m); if (alea.chance(0.5)) poserDansEau(e, TOUR[i * 8 + alea.entier(0, 7)]!, m); continue; }
@@ -379,6 +381,7 @@ function appliquerTraitsSombres(e: Ebauche, salles: readonly Rect[]): void {
   if (T.has('ruines') || T.has('cour')) eleverRuines(e, 1);
   if (T.has('etals')) rangDEtals(e, 4, e.centre);
   if (T.has('place') && e.ctx.role !== 'village' && e.ctx.role !== 'remarquable') amenagerPlace(e, { ...e.centre, r: e.centre.r * 0.8 });
+  creuserMare(e);
 }
 
 /** Le fournil : une halle de briques, des fours au fond, des tapis roulants, des piliers. */

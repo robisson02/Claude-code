@@ -13,7 +13,9 @@ spéciales, murets, paliers et phases, leurres, face et dos, annonce « à l'abr
 2. Copier le squelette du §2 dans `<id>.ts`. L'`id` du module est `BossDef.mecanique` (en général l'id du boss).
 3. L'inscrire dans `boss/index.ts` : un `import` et un nom dans `modules()`. Rien d'autre à brancher.
 4. Écrire une fiche d'essai dans `tests/combat/fiches-boss.ts` (si `donnees/` n'a pas encore la vraie) et `tests/combat/boss-<id>.test.ts`.
-5. Mesurer (§7), régler, relire la liste du §8.
+5. Mesurer (§8), régler, relire « Avant de rendre » (fin du §8).
+
+`boss/index.ts` et `fiches-boss.ts` sont partagés : n'y ajouter que vos lignes, sans jamais réécrire le fichier entier.
 
 ## 2. Squelette
 
@@ -81,7 +83,8 @@ Le contexte donne aussi `etat` (à lire), `boss`, `memoire`, `alea` (le seul has
 - `invoquer(monstre, case, { nom?, victuailles?, niveau? })` rend l'id, ou `null` (14 monstres debout au plus). Sans XP ni butin.
 - `retirer(id, texte)` : il s'en va, sans tomber. `deplacer(id, chemin)` · `teleporter(id, case)` · `pousser(id, direction, cases)`.
 - `poserCase(case, { aspect, texte, tours, cases?, effets?, declenche?, touche?, bloque? })` rend un id pour `retirerCase`. `tours: 0` =
-  permanente. Plusieurs cases = un seul objet avec `cases`. `effets` : des briques de sorts, en `puissance`.
+  permanente. Plusieurs cases = un seul objet avec `cases`. `effets` : des briques de sorts, en `puissance`. Un `aspect` qui commence par
+  `danger` (« danger:parking ») est évité par les alliés de l'ordinateur même sans `effets`.
 - `terrain(case, 'sol' | 'plein' | 'vide')` : une case occupée ne se transforme pas. Pour l'eau qui monte : `noyer` / `assecher`.
 - `annoncer({ id, texte, cases, type, dansTours })`, `type` : `danger` (à quitter), `sur` (seules sûres), `cible`, `info`. **L'IA des
   artisans obéit** à `danger` et `sur` : une attaque non annoncée ainsi touchera toujours les alliés de l'ordinateur.
@@ -167,7 +170,12 @@ Essais attendus (voir `boss-lezard-prix.test.ts`) : chaque règle, une fois avec
 `npx tsx tests/combat/mesure-boss.ts <id> combats=30 v=6 d=1.6` donne victoires, manches et Victuailles restantes ; `v` et `d` remplacent les
 multiplicateurs de la fiche. À viser, à niveau égal : **90 à 100 % de victoires** pour l'ordinateur, seul **90 %** au moins avec 5 à 30 % de
 Victuailles restantes, 8 à 15 manches. Un boss qui se soigne ou se protège demande un `v` plus bas (Lézard-Prix : 6 ; Vivaloup : 10). Régler
-d'abord `v` (durée), puis `d` (danger), enfin les `gardes` pour les brigades de 3 et 4, que l'adaptation du moteur avantage.
+d'abord `v` (durée), puis `d` (danger), enfin les `gardes` pour les brigades de 3 et 4, que l'adaptation du moteur avantage. `soir=1` à `soir=3` :
+le Service du soir, fait pour une brigade plus forte que le boss ; perdre à niveau égal y est normal.
 
-**Avant de rendre** : `npx tsc --noEmit` · `npx vitest run tests/combat/boss-<id>.test.ts` · aucune variable de module · tout est annoncé ·
+Deux essais prennent chaque boss tout seuls dès que sa fiche existe : `contenu-reel` (1 à 4 artisans jusqu'au bout, sans avertissement, reprise
+depuis le JSON) et `textes` (typographie, accents, mots d'un autre jeu, vraies marques).
+
+**Avant de rendre** : `npx tsc --noEmit` · `npx vitest run tests/combat/boss-<id>.test.ts tests/combat/contenu-reel.test.ts
+tests/combat/textes.test.ts` · aucune variable de module · tout est annoncé ·
 seul et à quatre · une consigne qui dit quoi faire · les fiches attendues et les clés de défis sont écrites en tête du module.

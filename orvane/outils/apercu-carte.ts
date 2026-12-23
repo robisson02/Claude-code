@@ -147,9 +147,15 @@ export function dessiner(carte: CarteJouable, zone: ZoneDef, o: OptionsApercu = 
           const p0 = k.p[y]!, p1 = k.p[y + 1]!;
           let w = (p0[x]! * (1 - fx) + p0[x + 1]! * fx) * (1 - fy) + (p1[x]! * (1 - fx) + p1[x + 1]! * fx) * fy;
           if (w <= 0) continue;
+          if (k.eau) {
+            // Comme le vrai rendu : mince, l'eau laisse voir le fond ; épaisse, elle le cache
+            const b = w + bruit((cx + i) >> 1, (cy + j) >> 1) * 0.3, mouille = Math.max(0, Math.min(1, (b - 0.43) / 0.14)), large = Math.max(0, Math.min(1, (w - 0.5) / 0.45));
+            c = mele(c, mele(lumiere(mele(c, k.c, 0.38), 1.1), k.c, large), mouille); if (mouille > 0.6 && large > 0.2) eau = true;
+            continue;
+          }
           // Bord un peu déchiré, comme au pinceau
           w = Math.max(0, Math.min(1, (w - 0.5) * 2.6 + 0.5 + bruit((cx + i) >> 1, (cy + j) >> 1) * 0.35));
-          c = mele(c, k.c, w); if (k.eau && w > 0.6) eau = true;
+          c = mele(c, k.c, w);
         }
         const g = bruit(cx + i, cy + j) * 0.07 + bruit((cx + i) >> 3, (cy + j) >> 2) * 0.06;
         let k = 1.0 + g;
@@ -229,7 +235,7 @@ export function dessiner(carte: CarteJouable, zone: ZoneDef, o: OptionsApercu = 
         return;
       }
       case 'caisse': boite(mx - 0.33, my - 0.33, mx + 0.33, my + 0.33, z, H * 0.8, mele(bois, [205, 165, 110], 0.4 + v * 0.3)); return;
-      case 'tonneau': im.boule(cx, cy - 2, 16, 9, bois, 1, 0.2); im.poly([[cx - 16, cy - 3], [cx + 16, cy - 3], [cx + 16, cy - H * 0.75], [cx - 16, cy - H * 0.75]], mele(bois, accent, 0.15)); im.boule(cx, cy - H * 0.75, 16, 8, lumiere(bois, 1.25), 1, 0.1); return;
+      case 'tonneau': { const q = 16 * (ex + ey) / 2; im.boule(cx, cy - 2, q, q * 0.55, bois, 1, 0.2); im.poly([[cx - q, cy - 3], [cx + q, cy - 3], [cx + q, cy - H * 0.75], [cx - q, cy - H * 0.75]], mele(bois, accent, 0.15)); im.boule(cx, cy - H * 0.75, q, q * 0.5, lumiere(bois, 1.25), 1, 0.1); return; }
       case 'tombe': boite(mx - 0.3, my - 0.14, mx + 0.3, my + 0.14, z, H * 0.85, pierre); return;
       case 'colonne': if (/poteau|pieu/.test(d.id)) { im.poly([[cx - 5, cy], [cx + 5, cy], [cx + 4, cy - H], [cx - 4, cy - H]], bois); im.boule(cx, cy - H, 5, 3, lumiere(bois, 1.3), 1, 0); return; } im.boule(cx, cy, 15, 8, pierre, 1, 0); im.poly([[cx - 13, cy], [cx + 13, cy], [cx + 11, cy - H], [cx - 11, cy - H]], lumiere(pierre, 0.85)); im.poly([[cx - 13, cy], [cx - 2, cy], [cx - 2, cy - H], [cx - 11, cy - H]], lumiere(pierre, 1.02)); im.boule(cx, cy - H, 14, 7, lumiere(pierre, 1.15), 1, 0); return;
       case 'lampe': im.trait(cx, cy, cx, cy - H, bois, 4); im.boule(cx, cy - H, 26, 22, [255, 214, 120], 0.3, 0); im.boule(cx, cy - H, 8, 9, [255, 236, 170], 1, 0); return;

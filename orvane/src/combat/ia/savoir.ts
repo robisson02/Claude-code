@@ -213,7 +213,7 @@ function noterSol(v: Savoir): void {
   const { etat, c } = v;
   v.sol.fill(0);
   for (const o of etat.sol) {
-    if ((o.quoi !== 'nappe' && o.quoi !== 'case-speciale') || (!o.effets.length && o.aspect !== 'danger')) continue;
+    if ((o.quoi !== 'nappe' && o.quoi !== 'case-speciale') || (!o.effets.length && !o.aspect?.startsWith('danger'))) continue;
     const poseur = etat.combattants.find(k => k.id === o.poseur);
     if (!poseur || !filtreTouche(poseur, c, o.touche)) continue;
     let prix = 0;
@@ -222,20 +222,21 @@ function noterSol(v: Savoir): void {
       else if (b.type === 'soin' || b.type === 'bouclier') prix -= (b.type === 'soin' ? (b.min! + b.max!) / 2 : b.valeur ?? 0) * 0.5;
       else if (b.type === 'etat' || b.type === 'retire') prix += (o.touche === 'allies' ? -5 : 6) * v.k;
     });
-    if (o.aspect === 'danger') prix = Math.max(prix, 10 * v.k);
+    if (o.aspect?.startsWith('danger')) prix = Math.max(prix, 10 * v.k);
     for (const k of o.cases) v.sol[k[1] * v.largeur + k[0]]! += prix;
   }
   if (!etat.boss || c.camp !== 'artisans') return;
   // Une attaque annoncée vaut mieux qu'on perde son tour à l'éviter.
   const grave = Math.max(25 * v.k, maxVictuailles(c) * 0.6);
+  const ajouter = (cases: readonly Case[], prix: number) => { for (const k of cases) if (k[0] >= 0 && k[1] >= 0 && k[0] < v.largeur && k[1] < v.hauteur) v.sol[k[1] * v.largeur + k[0]]! += prix; };
   let sur = false;
   for (const a of etat.boss.annonces) {
-    if (a.type === 'danger') for (const k of a.cases) if (k[0] >= 0 && k[1] >= 0 && k[0] < v.largeur && k[1] < v.hauteur) v.sol[k[1] * v.largeur + k[0]]! += grave;
+    if (a.type === 'danger') ajouter(a.cases, grave);
     if (a.type === 'sur' && a.cases.length) sur = true;
   }
   if (!sur) return;
   for (let i = 0; i < v.sol.length; i++) v.sol[i]! += grave;
-  for (const a of etat.boss.annonces) if (a.type === 'sur') for (const k of a.cases) v.sol[k[1] * v.largeur + k[0]]! -= grave;
+  for (const a of etat.boss.annonces) if (a.type === 'sur') ajouter(a.cases, -grave);
 }
 /** Remplit `dist` avec les Pas à faire pour atteindre les cases de départ (on traverse les combattants). */
 export function distancesMarche(v: Savoir, dist: Int16Array, departs: readonly Case[]): void {

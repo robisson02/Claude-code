@@ -2,7 +2,7 @@
 import { D } from '../../donnees';
 import type { Case } from '../../types/commun';
 import type { Brique, MonstreDef } from '../../types/contenu';
-import { aleaDe, arrondi, borne, copie, copieCase, distance, estCase, meme, prochainId } from '../base';
+import { aleaDe, arrondi, borne, copie, copieCase, distance, estCase, meme, prochainId, typo } from '../base';
 import { effacerTraces } from '../chute';
 import { nombre, orienter, trouver, vivantsDe } from '../combattants';
 import { entrerDansLaFrise } from '../commis';
@@ -71,12 +71,12 @@ function creerActions(etat: Etat, l: { ev: Evenement[] }): ActionsBoss {
       if (!c) return;
       const jet = nombreSur(o.puissance ? valeur * (b.interne.reference?.degats ?? 0) : valeur), sort = o.sort ?? null;
       const v = calculerDegats(b, c, jet, { element, sort, dist: 0, baisse: false });
-      infliger(etat, c, v, { source: b.id, sortId: sort?.id ?? null, element, sort, ...(o.raison ? { raison: o.raison } : {}) }, l.ev);
+      infliger(etat, c, v, { source: b.id, sortId: sort?.id ?? null, element, sort, ...(o.raison ? { raison: typo(o.raison) } : {}) }, l.ev);
     },
     soin(cible, valeur, raison) {
       const c = vivant(cible);
       if (!c) return;
-      if (raison && c.case) l.ev.push({ type: 'boss-effet', effet: 'soin', vers: [copieCase(c.case)], texte: raison });
+      if (raison && c.case) l.ev.push({ type: 'boss-effet', effet: 'soin', vers: [copieCase(c.case)], texte: typo(raison) });
       // Un artisan soigné par la mécanique ne rate pas « Sans sel » : personne de la brigade n'a soigné.
       soigner(etat, c.camp === 'artisans' ? null : boss(), c, nombreSur(valeur), {}, l.ev);
     },
@@ -96,7 +96,7 @@ function creerActions(etat: Etat, l: { ev: Evenement[] }): ActionsBoss {
       // Un renfort suit la brigade comme son boss, sauf facteur donné.
       const f = adaptationBoss(nombre(etat, 'artisan')), id = def.id + '.' + prochainId(etat);
       const m = instancierMonstre(def, o.niveau ?? borne(b.niveau, def.niveaux[0], def.niveaux[1]), id, { victuailles: o.victuailles ?? f, degats: f });
-      const k = acteurDeMonstre(o.nom ? { ...m, nom: o.nom } : m, id, etat.options);
+      const k = acteurDeMonstre(o.nom ? { ...m, nom: typo(o.nom) } : m, id, etat.options);
       modifierActeur(etat.options.modificateurs, k);
       k.maitre = o.maitre ?? null;
       k.boss = false;
@@ -113,7 +113,7 @@ function creerActions(etat: Etat, l: { ev: Evenement[] }): ActionsBoss {
     retirer(id, raison) {
       const c = vivant(id);
       if (!c) return;
-      if (raison) l.ev.push({ type: 'boss-effet', effet: 'depart', de: c.case ? copieCase(c.case) : null, texte: raison });
+      if (raison) l.ev.push({ type: 'boss-effet', effet: 'depart', de: c.case ? copieCase(c.case) : null, texte: typo(raison) });
       c.vivant = false;
       c.case = null;
       l.ev.push({ type: 'quitte', id });
@@ -154,9 +154,9 @@ function creerActions(etat: Etat, l: { ev: Evenement[] }): ActionsBoss {
       if (b.interne.reference) convertirPuissance(effets, b.interne.reference);
       const element = effets.find(x => x.element)?.element ?? 'N', cases = o.cases?.length ? o.cases.map(copieCase) : [copieCase(cs)];
       const objet: ObjetSol = {
-        id, quoi: 'case-speciale', poseur: b.id, camp: b.camp, sortId: null, nom: o.texte || o.aspect, element, case: copieCase(cs), cases,
+        id, quoi: 'case-speciale', poseur: b.id, camp: b.camp, sortId: null, nom: typo(o.texte || o.aspect), element, case: copieCase(cs), cases,
         tours, reste: tours, declenche: o.declenche ?? (effets.length ? 'debut' : null), zone: normaliserZone(), touche: o.touche ?? 'ennemis',
-        effets: normaliserBriques(effets, element), cache: false, entite: null, aspect: o.aspect, texte: o.texte, origine: copieCase(cs), maitre: 0, emplacement: null,
+        effets: normaliserBriques(effets, element), cache: false, entite: null, aspect: o.aspect, texte: typo(o.texte), origine: copieCase(cs), maitre: 0, emplacement: null,
         declenches: {}, commis: null, renfort: null, bloque: !!o.bloque && !cases.some(k => occupantReel(etat, k))
       };
       etat.sol.push(objet);
@@ -168,26 +168,26 @@ function creerActions(etat: Etat, l: { ev: Evenement[] }): ActionsBoss {
     },
     retirerCase(objet) { if (etat.sol.some(o => o.id === objet && o.quoi === 'case-speciale')) retirerObjet(etat, objet, l.ev, 'boss'); },
     annoncer(a) {
-      const annonce = { id: a.id, texte: a.texte, cases: a.cases.map(copieCase), type: a.type, tour: etat.manche + Math.max(0, Math.round(a.dansTours) || 0) };
+      const annonce = { id: a.id, texte: typo(a.texte), cases: a.cases.map(copieCase), type: a.type, tour: etat.manche + Math.max(0, Math.round(a.dansTours) || 0) };
       etat.boss!.annonces = [...etat.boss!.annonces.filter(x => x.id !== a.id), annonce];
       l.ev.push({ type: 'boss-annonce', annonce: copie(annonce) });
     },
     jauge(j) {
       // Un maximum nul retire la jauge.
-      const liste = etat.boss!.jauges, i = liste.findIndex(x => x.id === j.id);
-      if (j.max <= 0) { if (i < 0) return; liste.splice(i, 1); } else if (i < 0) liste.push(copie(j)); else liste[i] = copie(j);
+      const liste = etat.boss!.jauges, i = liste.findIndex(x => x.id === j.id), prete = { ...copie(j), nom: typo(j.nom), ...(j.texte ? { texte: typo(j.texte) } : {}) };
+      if (j.max <= 0) { if (i < 0) return; liste.splice(i, 1); } else if (i < 0) liste.push(prete); else liste[i] = prete;
       majJauges();
     },
-    consigne(texte) { if (etat.boss!.consigne !== texte) { etat.boss!.consigne = texte; majJauges(); } },
+    consigne(texte) { const t = typo(texte); if (etat.boss!.consigne !== t) { etat.boss!.consigne = t; majJauges(); } },
     phase(n) {
       const eb = etat.boss!;
       if (eb.phase === n) return;
       eb.phase = n;
       const b = boss(), p = b.monstre && D.existe('boss', b.monstre) ? D.boss(b.monstre).phases[n - 1] : undefined;
-      l.ev.push({ type: 'boss-phase', phase: n, nom: p?.nom ?? 'Phase ' + n, annonce: p?.annonce ?? b.nom + ' change de recette !' });
+      l.ev.push({ type: 'boss-phase', phase: n, nom: typo(p?.nom ?? 'Phase ' + n), annonce: typo(p?.annonce ?? b.nom + ' change de recette !') });
     },
     effet(effet, o = {}) {
-      l.ev.push({ type: 'boss-effet', effet, ...(o.de ? { de: copieCase(o.de) } : {}), ...(o.vers ? { vers: o.vers.map(copieCase) } : {}), ...(o.texte ? { texte: o.texte } : {}) });
+      l.ev.push({ type: 'boss-effet', effet, ...(o.de ? { de: copieCase(o.de) } : {}), ...(o.vers ? { vers: o.vers.map(copieCase) } : {}), ...(o.texte ? { texte: typo(o.texte) } : {}) });
     },
     terrain(cs, type) {
       const ligne = estCase(cs) ? etat.carte.lignes[cs[1]] : undefined;

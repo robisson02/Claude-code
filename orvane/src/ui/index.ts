@@ -1,20 +1,46 @@
-// L'interface HTML (HUD, panneaux, dialogues). SQUELETTE : remplacé par l'équipe de l'interface (contrat : ModuleUI, src/types/api.ts).
+// L'interface du jeu (contrat ModuleUI) : les couches de l'écran, les panneaux, les HUD, les messages et les conversations.
 import './styles.css';
+import './styles/base.css';
 import type { ModuleUI } from '../types/api';
-import { fermerPanneau, installerPanneaux, ouvrirPanneau, panneauOuvert, retourPanneau } from './panneaux';
+import { bus } from '../noyau/bus';
+import { jeu } from '../noyau/jeu';
+import { pluriel } from '../noyau/textes';
+import { D } from '../donnees';
+import { fermerPanneau, ouvrirPanneau, panneauOuvert, retourPanneau } from './panneaux';
+import { installerCouches } from './base/couches';
+export { zoneLibre } from './base/couches';
+import { message } from './base/messages';
+import { annonce, arrivee } from './base/annonces';
+import { boiteOuverte, choisir, confirmer, fermerBoite } from './base/boites';
+import { fermerBulle } from './base/bulles';
+import { chargement } from './base/chargement';
+import { dialogue, dialogueOuvert, quitterDialogue } from './base/dialogue';
+import { addition, additionOuverte, fermerAddition } from './hud/addition';
+import { hudCombat, majCombat } from './hud/combat';
+import { hudExploration, majHud } from './hud/exploration';
+
+// Chaque panneau est un fichier qui s'inscrit lui-même (definirPanneau).
+import.meta.glob('./panneaux/*.ts', { eager: true });
+
+/** Les grands moments s'annoncent d'eux-mêmes : personne n'a besoin de les demander. */
+function ecouter(): void {
+  bus.sur('message', m => message(m.texte, m.genre));
+  bus.sur('niveau:gagne', n => {
+    const a = jeu.compte.artisans.find(x => x.id === n.id), sorts = n.sorts.length ? ` et ${n.sorts.length > 1 ? `${n.sorts.length} nouveaux sorts` : `le sort « ${n.sorts[0]!.nom} »`}` : '';
+    annonce(`Niveau ${n.niveau} !`, `${a?.nom ?? 'Ton artisan'} gagne ${pluriel(n.points, 'point')} à placer${sorts}`, 'niveau');
+  });
+  bus.sur('succes:obtenu', s => annonce(s.succes.nom, 'Succès obtenu', 'succes'));
+  bus.sur('zone:liberee', z => { if (D.existe('zone', z.zone)) annonce('Zone libérée !', D.zone(z.zone).nom, 'zone'); });
+}
 
 export const ui: ModuleUI = {
-  monter(racine) { installerPanneaux(racine); },
+  monter(racine) { installerCouches(racine); ecouter(); },
   ouvrir: ouvrirPanneau,
   fermer: fermerPanneau,
-  ouvert: panneauOuvert,
-  retour: retourPanneau,
-  hudExploration() {}, majHud() {}, hudCombat() {}, majCombat() {},
-  message() {},
-  async confirmer() { return true; },
-  async choisir() { return null; },
-  async dialogue() {},
-  arrivee() {}, annonce() {},
-  async addition() {},
-  chargement() {}
+  ouvert: () => (boiteOuverte() ? 'boite' : panneauOuvert() ?? (additionOuverte() ? 'addition' : dialogueOuvert() ? 'dialogue' : null)),
+  retour: () => fermerBulle() || fermerBoite() || retourPanneau() || fermerAddition() || quitterDialogue(),
+  hudExploration, majHud,
+  hudCombat, majCombat,
+  message, confirmer, choisir, dialogue, arrivee, annonce,
+  addition, chargement
 };

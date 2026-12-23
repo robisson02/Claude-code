@@ -1,5 +1,6 @@
 // Petits outils du moteur : arrondis, cases, refus, et le hasard (la graine vit dans etat.alea).
 import { graineDe } from '../noyau/alea';
+import { espaces } from '../noyau/textes';
 import type { Alea, Case } from '../types/commun';
 import type { Evenement, ResultatAction } from './types';
 import type { Etat } from './interne';
@@ -22,7 +23,14 @@ export const pluriel = (n: number, mot: string): string => n + ' ' + mot + (Math
 /** Une case est un couple d'entiers : [2.5, 0] ou ['2', '0'] n'existe pas. */
 export const estCase = (c: unknown): c is Case => Array.isArray(c) && c.length === 2 && Number.isInteger(c[0]) && Number.isInteger(c[1]);
 
-export const refus = (raison: string): { ok: false; raison: string } => ({ ok: false, raison });
+const composes = new Map<string, string>();
+/** Un texte prêt à afficher : espaces insécables devant : ; ! ? % ». Le moteur compare ses raisons avant ce passage, jamais après. */
+export function typo(t: string): string {
+  let x = composes.get(t);
+  if (x === undefined) { if (composes.size > 800) composes.clear(); composes.set(t, x = espaces(t)); }
+  return x;
+}
+export const refus = (raison: string): { ok: false; raison: string } => ({ ok: false, raison: typo(raison) });
 export const reussite = (evenements: Evenement[]): ResultatAction => ({ ok: true, evenements });
 
 export function prochainId(etat: Etat): number { return ++etat.interne.compteur; }

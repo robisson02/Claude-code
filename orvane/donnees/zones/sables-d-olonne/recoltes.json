@@ -1,0 +1,42 @@
+[
+  {
+    "id": "dattier-du-jour",
+    "nom": "Dattier du jour",
+    "metier": "cueilleur",
+    "niveau": 35,
+    "objet": "datte-du-jour",
+    "dessin": "dattier-du-jour",
+    "repousse": 240,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "couscoussier-sauvage",
+    "nom": "Couscoussier sauvage",
+    "metier": "moissonneur",
+    "niveau": 36,
+    "objet": "semoule-a-pedaler",
+    "dessin": "couscoussier-sauvage",
+    "repousse": 240,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "rosier-des-sables",
+    "nom": "Rosier des sablés",
+    "metier": "saunier",
+    "niveau": 38,
+    "objet": "rose-des-sables",
+    "dessin": "rosier-des-sables",
+    "repousse": 250,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "bois-sans-soif",
+    "nom": "Bois-sans-soif",
+    "metier": "bucheron",
+    "niveau": 39,
+    "objet": "buche-sans-soif",
+    "dessin": "bois-sans-soif",
+    "repousse": 250,
+    "quantite": [1, 3]
+  }
+]

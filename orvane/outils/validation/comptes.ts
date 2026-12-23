@@ -1,6 +1,7 @@
 // Ce qu'une zone doit contenir : tout ce que son casting annonce, sous le même nom, et assez de choses à faire.
 // Et les tables communes : calendrier, courbes, ordre des zones.
 import { calculerCourbes, verifierCourbes } from '../courbes';
+import { adversaires, bossDe, donjonsDe, panopliesDeBoss } from '../lib/casting';
 import { champ, ref, type Contexte, type Entree, type Table } from './contenu';
 import type { Obtention } from './obtention';
 import type { Lieu } from './rapport';
@@ -20,14 +21,14 @@ export function verifierComptes(x: Contexte): void {
         if (!t) r.avertir('comptes', { zone, fichier: `zones/${zone}/${fichier}.json`, ou: d.id }, `${quoi} « ${d.nom} » (${d.id}) du casting manque`, 'Tout le casting sera peint : écris sa fiche.');
         else if (nom !== undefined && nom !== d.nom) r.avertir('comptes', champ(t.lieu, 'nom'), `« ${nom} », mais le casting dit « ${d.nom} »`, 'Reprends le nom du casting : il est définitif.');
       };
-      for (const m of k.monstres ?? []) { present(c.monstres, m, 'le monstre', 'monstres'); present(c.objets, m.ressource, 'la ressource', 'objets'); }
+      for (const m of adversaires(k)) { present(c.monstres, m, 'le monstre', 'monstres'); present(c.objets, m.ressource, 'la ressource', 'objets'); }
       for (const m of k.invites ?? []) present(c.monstres, m, 'l\'invité', 'monstres');
-      present(c.boss, k.boss, 'le boss', 'boss'); present(c.objets, k.boss?.ressource, 'la ressource du boss', 'objets');
+      for (const b of bossDe(k)) { present(c.boss, b, 'le boss', 'boss'); present(c.objets, b.ressource, 'la ressource du boss', 'objets'); }
       for (const p of k.recoltes ?? []) { present(c.recoltes, p, 'le point de récolte', 'recoltes'); present(c.objets, p.objet, 'la récolte', 'objets'); }
       for (const p of k.cartes ?? []) present(c.cartes, p, 'la carte', 'zone');
       for (const p of k.pnj ?? []) present(c.pnj, p, 'le personnage', 'pnj');
-      present(c.donjons, k.donjon, 'le donjon', 'donjons'); present(c.objets, k.donjon?.cle, 'la clé', 'objets');
-      present(c.panoplies, k.panoplie, 'la panoplie', 'panoplies'); present(c.panoplies, k.panoplieBoss, 'la panoplie du boss', 'panoplies');
+      for (const d of donjonsDe(k)) { present(c.donjons, d, 'le donjon', 'donjons'); present(c.objets, d.cle, 'la clé', 'objets'); }
+      present(c.panoplies, k.panoplie, 'la panoplie', 'panoplies'); for (const p of panopliesDeBoss(k)) present(c.panoplies, p, 'la panoplie du boss', 'panoplies');
       if (k.compagnon && ![...c.objets.values()].some(o => o.sain && (o.def.equipement?.mascotte?.dessin === k.compagnon!.id || o.def.equipement?.monture?.dessin === k.compagnon!.id))) {
         r.avertir('comptes', { zone, fichier: `zones/${zone}/objets.json`, ou: k.compagnon.id }, `personne ne donne « ${k.compagnon.nom} »`, 'Écris-le comme un équipement : mascotte ou monture.');
       }

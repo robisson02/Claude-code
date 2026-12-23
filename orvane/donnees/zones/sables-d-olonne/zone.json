@@ -1,0 +1,164 @@
+{
+  "id": "sables-d-olonne",
+  "nom": "Les Sablés-d'Olonne",
+  "sousTitre": "Le seul désert où l'on n'est jamais privé de dessert",
+  "niveaux": [34, 40],
+  "bloc": [-1, 1],
+  "biome": {
+    "palette": {
+      "dominante": "#E3B565",
+      "appui": "#B5652B",
+      "accent": "#35C2B8",
+      "ciel": ["#58B7C4", "#FFE2A6"],
+      "ombre": "#6B3E1E"
+    },
+    "sols": {
+      "base": "sables-d-olonne-sable",
+      "secondaires": ["sables-d-olonne-galette"],
+      "chemin": "sables-d-olonne-biscuits",
+      "eau": "sables-d-olonne-caramel"
+    },
+    "flancs": "craquele",
+    "decors": [
+      { "id": "sables-d-olonne-palmier-au-beurre", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.1 },
+      { "id": "sables-d-olonne-pyramide-alimentaire", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.4 },
+      { "id": "sables-d-olonne-colonne-seche", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.8 },
+      { "id": "sables-d-olonne-figuier-de-barbe-a-papa", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.7 },
+      { "id": "sables-d-olonne-boite-de-nuit", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
+      { "id": "sables-d-olonne-auberge-du-dromadort", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.5 },
+      { "id": "sables-d-olonne-puits-c-est-tout", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.5 },
+      { "id": "sables-d-olonne-porte-pyramide", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 3 },
+      { "id": "sables-d-olonne-sphinx", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.6 }
+    ],
+    "lumiere": { "jour": "#FFF3DC", "soir": "#FFC68C", "nuit": "#8F9BE0" },
+    "style": "desert",
+    "meteo": { "type": "sable", "frequence": 0.25 }
+  },
+  "cartes": [
+    {
+      "id": "sables-d-olonne.dune-part",
+      "nom": "Dune-Part",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["colline", "rochers"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "D'une part, il y a cette dune ; d'autre part, il y a l'autre, et les gens d'ici n'en disent jamais plus."
+    },
+    {
+      "id": "sables-d-olonne.desert-a-la-carte",
+      "nom": "Le Désert à la Carte",
+      "pos": [1, 0],
+      "role": "sauvage",
+      "traits": ["chemin-EO", "clairiere"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "On y choisit son chemin comme un plat : dune nature, dune nappée ou dune du jour."
+    },
+    {
+      "id": "sables-d-olonne.caramel-serail",
+      "nom": "Le Caramel-Sérail",
+      "pos": [2, 0],
+      "role": "village",
+      "traits": ["place", "etals", "lac"],
+      "texte": "Des tentes rayées autour d'une oasis de caramel : toutes les caravanes s'y arrêtent pour tremper un biscuit, et quelquefois les pieds."
+    },
+    {
+      "id": "sables-d-olonne.dune-autre-part",
+      "nom": "Dune-Autre-Part",
+      "pos": [0, 1],
+      "role": "sauvage",
+      "traits": ["rochers", "grotte"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Toujours un peu plus loin que prévu, avec une grotte fermée par une dalle de biscuit qui n'écoute personne."
+    },
+    {
+      "id": "sables-d-olonne.sphinx-aux-devinaigrettes",
+      "nom": "Le Sphinx aux Devinaigrettes",
+      "pos": [1, 1],
+      "role": "remarquable",
+      "traits": ["ruines", "place"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Il pose une question, la noie dans la vinaigrette, et boude depuis qu'on lui a croqué le nez."
+    },
+    {
+      "id": "sables-d-olonne.dune-seule-bouchee",
+      "nom": "Dune-Seule-Bouchée",
+      "pos": [2, 1],
+      "role": "sauvage",
+      "traits": ["colline", "sommet"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "La plus petite dune du désert : un gourmand l'a finie deux fois, et elle est revenue avec le vent."
+    },
+    {
+      "id": "sables-d-olonne.sables-mouvants",
+      "nom": "Les Sablés Mouvants",
+      "pos": [0, 2],
+      "role": "sauvage",
+      "traits": ["gouffre", "chemin-NS"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "Plus on se débat, plus on s'enfonce ; plus on s'enfonce, plus on grignote."
+    },
+    {
+      "id": "sables-d-olonne.vallee-des-rayons",
+      "nom": "La Vallée des Rayons",
+      "pos": [1, 2],
+      "role": "entree-donjon",
+      "traits": ["ruines", "falaise-N"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "Rayons de soleil ou rayons de magasin ? Au pied de la Pyramide de Conserves, on ne fait plus la différence."
+    },
+    {
+      "id": "sables-d-olonne.mirage-aux-alouettes",
+      "nom": "Le Mirage aux Alouettes",
+      "pos": [2, 2],
+      "role": "sauvage",
+      "traits": ["lac", "bosquet"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Une oasis de néon qui recule à mesure qu'on avance ; les alouettes sans tête, elles, foncent toujours dedans."
+    }
+  ],
+  "passages": [],
+  "monstres": ["chameau-mille", "scorpi-oignon", "cara-vanille", "scarabeignet", "sucricate"],
+  "rares": ["pharaoignon"],
+  "groupes": [
+    { "composition": ["chameau-mille", "scorpi-oignon", "cara-vanille"], "poids": 3 },
+    { "composition": ["scarabeignet", "sucricate", "sucricate"], "poids": 3 },
+    { "composition": ["scorpi-oignon", "scorpi-oignon", "cara-vanille"], "poids": 3 },
+    { "composition": ["chameau-mille", "scarabeignet"], "poids": 3 },
+    { "composition": ["chameau-mille", "cara-vanille", "sucricate"], "poids": 3 },
+    { "composition": ["scarabeignet", "scarabeignet"], "poids": 3 },
+    { "composition": ["chameau-mille", "cara-vanille", "sucricate", "sucricate"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["scorpi-oignon", "scorpi-oignon", "scorpi-oignon", "cara-vanille"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["chameau-mille", "cara-vanille", "scarabeignet", "scarabeignet"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["chameau-mille", "scorpi-oignon", "scarabeignet", "sucricate", "sucricate"], "poids": 3, "brigadeMin": 3 },
+    {
+      "composition": ["chameau-mille", "chameau-mille", "scorpi-oignon", "cara-vanille", "scarabeignet"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["scorpi-oignon", "cara-vanille", "cara-vanille", "cara-vanille", "scarabeignet", "sucricate"],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    {
+      "composition": ["chameau-mille", "chameau-mille", "scarabeignet", "sucricate", "sucricate", "sucricate"],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "dattier-du-jour", "densite": 3 },
+    { "ressource": "couscoussier-sauvage", "densite": 3 },
+    { "ressource": "rosier-des-sables", "densite": 3 },
+    { "ressource": "bois-sans-soif", "densite": 3 },
+    { "ressource": "champ-d-orge", "densite": 0.5 },
+    { "ressource": "touffe-de-thym", "densite": 0.5 },
+    { "ressource": "trou-a-ecrevisses", "densite": 1.5 },
+    { "ressource": "filon-de-fer-blanc", "densite": 0.5 },
+    { "ressource": "chene-a-rouleaux", "densite": 0.5 }
+  ],
+  "donjons": ["pyramide-de-conserves"],
+  "musique": "pays-paisible",
+  "texteArrivee": "Crac, crac, crac : ici, les dunes sont en sablé et le vent sent le beurre chaud. Au loin, une pyramide de conserves brille toute la nuit. Plus personne ne dort, et même les chameaux ont fini de compter les moutons.",
+  "texteLiberee": "Les néons de la Pyramide s'éteignent, la nuit redevient noire, et tout le Caramel-Sérail ronfle enfin à l'unisson. Les bandes du Sparadrap servent de voiles d'ombre au-dessus des étals, et plus personne n'y reste collé, sauf les gourmands."
+}

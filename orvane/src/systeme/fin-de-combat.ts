@@ -10,6 +10,7 @@ import type { ButinDef, DefiDonjon, DonjonDef } from '../types/contenu';
 import type { Artisan, Compte } from '../types/etat';
 import { caracteristiques } from './caracteristiques';
 import { brigade } from './compte';
+import { matchFini } from './concours';
 import { possede, zoneDeCarte } from './conditions';
 import { NIVEAU_MAX, SERVICE_DU_SOIR } from './constantes';
 import { defDonjon } from './donjons';
@@ -18,6 +19,7 @@ import { bleRecu, gagnerXp, xpRecue } from './niveaux';
 import { compter, consommer, creerObjets, defObjet } from './objets';
 import { aleaNeuf, borner, entier, graineNeuve } from './outils';
 import { manquePourQuete } from './quetes';
+import { etageFini, gainsDuService } from './service';
 import { annoncer, changement, emettre, grouper } from './signaux';
 import { verifierSucces } from './succes';
 import { lieuDeRepos, poser } from './voyage';
@@ -75,6 +77,8 @@ function regler(compte: Compte, etat: Etat, contexte: ContexteCombat, r: Resulta
 
   for (const s of servis) r.parArtisan[s.a.id] = servir(compte, s, etat, contexte, r, { d: bossVaincu ? d : null, boss: bossVaincu, dur, quetes });
 
+  if (contexte.special === 'service-sans-fin') etageFini(compte, r.victoire, artisans, dire);
+  if (contexte.special === 'concours') matchFini(compte, contexte.groupe, r.victoire, dire);
   // Perdu : la brigade se réveille au four, sans rien avoir laissé derrière elle.
   if (!r.victoire && servis.length && contexte.special !== 'didacticiel' && contexte.special !== 'concours') {
     const groupe = [...new Set([...brigade(compte), ...artisans])];
@@ -84,7 +88,7 @@ function regler(compte: Compte, etat: Etat, contexte: ContexteCombat, r: Resulta
   r.quetes = [...quetes];
   r.succes = D.tout.succes.filter(s => compte.succes[s.id] && !dejaObtenus.has(s.id));
   emettre('combat:fin', { resultat: r });
-  if (r.victoire && contexte.groupe) monde.groupeVaincu(compte, contexte.carteId, contexte.groupe);
+  if (r.victoire && contexte.groupe && contexte.special !== 'concours') monde.groupeVaincu(compte, contexte.carteId, contexte.groupe);
 }
 
 /** Objets du sac utilisés, Victuailles restantes. Le didacticiel ne coûte rien, le Concours pas une Victuaille. */
@@ -104,7 +108,7 @@ interface Suite { d: DonjonDef | null; boss: string | null; dur: number; quetes:
 function servir(compte: Compte, { a, c }: Servi, etat: Etat, contexte: ContexteCombat, r: ResultatFinDeCombat, { d, boss, dur, quetes }: Suite): Ligne {
   const ligne: Ligne = { xp: 0, ble: 0, objets: [], niveaux: 0, sortsGagnes: [], pointsGagnes: 0 }, { addition } = etat.resultat!;
   if (c.interne.abandon) return ligne;
-  const gains = 1 + SERVICE_DU_SOIR.gains * dur, alea = aleaNeuf(compte, 'butin'), lots = new Map<string, number>(), premier = !!d && premierPassage(compte, d, a);
+  const gains = contexte.special === 'service-sans-fin' ? gainsDuService(compte) : 1 + SERVICE_DU_SOIR.gains * dur, alea = aleaNeuf(compte, 'butin'), lots = new Map<string, number>(), premier = !!d && premierPassage(compte, d, a);
   const donner = (ref: string, n: number) => { if (n > 0) lots.set(ref, (lots.get(ref) ?? 0) + n); };
   let ble = Math.round(entier(addition.ble[a.id], 0) * gains);
   if (r.victoire) {

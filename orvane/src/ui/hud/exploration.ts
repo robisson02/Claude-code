@@ -1,0 +1,123 @@
+// Le HUD d'exploration : qui tu es, où tu es, ta quête, et la barre des panneaux. Le terrain reste libre entre les pièces.
+import '../styles/hud.css';
+import './plus';
+import { D } from '../../donnees';
+import { monde } from '../../monde';
+import { bus } from '../../noyau/bus';
+import { jeu } from '../../noyau/jeu';
+import { nombre, nombreCourt } from '../../noyau/textes';
+import { iconeUi, portraitArtisan } from '../../rendu/icones';
+import { systeme } from '../../systeme';
+import type { Artisan } from '../../types/etat';
+import { h } from '../dom';
+import { fr, jauge } from '../composants';
+import { couche } from '../base/couches';
+import { infobulle } from '../base/bulles';
+import { ouvrirPanneau, panneauExiste } from '../panneaux';
+import { nouvelles } from './plus';
+import { partie, poserAttribut, poserStyle, poserTexte } from './outils';
+
+interface Hud { racine: HTMLElement; maj(): void; fermer(): void }
+let hud: Hud | null = null;
+/** Des sorts gagnés que le joueur n'a pas encore regardés. */
+let sortsNeufs = 0;
+bus.sur('niveau:gagne', n => { sortsNeufs += n.sorts.length; });
+
+const BARRE = [
+  { nom: 'sac', texte: 'Sac', icone: 'menu-sac', compte: (a: Artisan) => a.sac.filter(o => o.nouveau).length },
+  { nom: 'artisan', texte: 'Artisan', icone: 'menu-artisan', compte: (a: Artisan) => systeme.caracteristiques(a).capital.reste },
+  { nom: 'sorts', texte: 'Sorts', icone: 'menu-sorts', compte: () => sortsNeufs },
+  { nom: 'quetes', texte: 'Quêtes', icone: 'menu-quetes', compte: (a: Artisan) => systeme.quetesARendre(a).length },
+  { nom: 'carte', texte: 'Carte', icone: 'menu-monde', compte: () => 0 },
+  { nom: 'plus', texte: 'Plus', icone: 'menu-plus', compte: (a: Artisan) => nouvelles(jeu.compte, a) }
+];
+const MOMENTS = { aube: 'l’aube', jour: 'le jour', soir: 'le soir', nuit: 'la nuit' };
+const allure = (a: Artisan): string => JSON.stringify([a.id, a.apparence, Object.values(a.equipement).map(o => o?.ref)]);
+
+function creer(): Hud {
+  const ouvrir = (nom: string, props?: unknown) => { if (nom === 'sorts') sortsNeufs = 0; void ouvrirPanneau(nom, props); maj(); };
+
+  // --- En haut à gauche : l'artisan et sa brigade ---
+  const portrait = h('span.medaillon__portrait'), niveau = h('b.medaillon__niveau'), nom = h('strong.profil__nom'), vie = h('span'), xp = h('span');
+  const profil = h('button.profil', { type: 'button', onclick: () => ouvrir('artisan') }, h('span.medaillon', null, portrait, h('span.medaillon__cadre'), niveau), h('span.profil__texte', null, nom, vie, xp));
+  const equipe = h('div.equipe', { role: 'group', 'aria-label': 'Ta brigade' });
+  // --- En haut à droite : le lieu, l'heure, la bourse ---
+  const pays = h('strong.lieu__nom'), coord = h('span.lieu__coord'), astre = h('span.lieu__astre', { 'aria-hidden': 'true' }), heure = h('span'), ble = h('span.lieu__ble');
+  const lieu = h('button.lieu', { type: 'button', onclick: () => ouvrir('carte') }, pays, h('span.lieu__ligne', null, coord, h('span.lieu__heure', null, astre, heure)), ble);
+  // --- La quête suivie ---
+  const suivi = h('button.suivi', { type: 'button', onclick: () => ouvrir('quetes', jeu.artisan.queteSuivie ? { quete: jeu.artisan.queteSuivie } : {}) });
+  // --- La barre ---
+  const outils = BARRE.map((o, i) => {
+    const badge = h('span.badge', { hidden: true }), b = h('button.outil', { type: 'button', 'aria-label': o.texte, 'aria-keyshortcuts': String(i + 1), data: { cle: `outil-${o.nom}` }, onclick: () => ouvrir(o.nom) }, h('span.rond', null, iconeUi(o.icone, 36), badge), h('span.outil__nom', null, o.texte));
+    infobulle(b, () => `${o.texte} (touche ${i + 1})`);
+    return { ...o, b, badge };
+  });
+  const barre = h('nav.barre', { 'aria-label': 'Panneaux', data: { occupe: 'oui' } }, outils.map(o => o.b));
+  const racine = h('div.he', null, h('div.he__gauche', null, profil, equipe), h('div.he__droite', null, lieu, suivi), barre);
+
+  const dPortrait = partie(portrait), dVie = partie(vie), dXp = partie(xp), dEquipe = partie(equipe), dBle = partie(ble), dSuivi = partie(suivi);
+
+  function majQuete(a: Artisan): void {
+    const id = a.queteSuivie, p = id && D.existe('quete', id) ? systeme.progression(a, id) : null, prete = !!id && systeme.quetesARendre(a).some(q => q.id === id);
+    const suite = p?.objectifs.find(o => o.fait < o.total) ?? p?.objectifs[p.objectifs.length - 1];
+    suivi.hidden = !p || !panneauExiste('quetes');
+    if (!p || !id) return;
+    poserAttribut(suivi, 'data-prete', prete ? 'oui' : null);
+    const texte = prete ? 'C’est fait : va le dire !' : suite ? fr(suite.texte) : fr(p.etape.texte), compte = !prete && suite && suite.total > 1 ? `${nombre(suite.fait)}/${nombre(suite.total)}` : '';
+    dSuivi(`${id}/${texte}/${compte}/${prete}`, () => [iconeUi(prete ? 'menu-succes' : 'menu-quetes', 26), h('span.suivi__texte', null, h('strong', null, fr(D.quete(id).nom)), h('span', null, texte, compte ? h('b', null, ` ${compte}`) : null))]);
+    poserAttribut(suivi, 'aria-label', `Quête suivie : ${D.quete(id).nom}. ${texte} ${compte}`);
+  }
+
+  function maj(): void {
+    if (!jeu.charge || !jeu.compte.artisans.length) return;
+    const { compte, artisan: a } = jeu, max = systeme.caracteristiques(a).victuaillesMax, progres = systeme.progresNiveau(a), autres = systeme.brigade(compte).filter(x => x !== a);
+    dPortrait(allure(a), () => portraitArtisan(a, 64));
+    poserTexte(niveau, String(a.niveau));
+    poserTexte(nom, a.nom);
+    dVie(`${Math.round(a.victuailles)}/${max}`, () => jauge(a.victuailles, max, { genre: 'vie' }));
+    dXp(progres.part.toFixed(3), () => jauge(progres.xp, progres.total, { genre: 'xp', texte: fr(`${Math.floor(100 * progres.part)} % XP`) }));
+    poserAttribut(profil, 'aria-label', `${a.nom}, niveau ${a.niveau}, ${Math.round(a.victuailles)} Victuailles sur ${max}`);
+    equipe.hidden = !autres.length;
+    dEquipe(JSON.stringify(autres.map(x => [allure(x), x.niveau, Math.round(100 * x.victuailles / systeme.caracteristiques(x).victuaillesMax)])), () => autres.map(x => h('button.equipier', {
+      type: 'button', 'aria-label': `${x.nom}, niveau ${x.niveau}`, data: { cle: `equipier-${x.id}` }, style: { '--vie': Math.min(1, x.victuailles / systeme.caracteristiques(x).victuaillesMax) }, onclick: () => ouvrir('brigade')
+    }, h('span.equipier__portrait', null, portraitArtisan(x, 34)))));
+
+    const { carte } = a.position, zone = D.existe('carte', carte) ? monde.zoneDe(carte) : null, xy = compte.options.coordonnees ? monde.coordonnees(carte) : null, t = monde.heure(compte.monde.temps);
+    poserTexte(pays, fr(zone?.nom ?? 'Orvane'));
+    const donjon = compte.monde.donjonEnCours, salles = donjon && D.existe('donjon', donjon.donjon) ? D.donjon(donjon.donjon).salles.length + 1 : 0;
+    poserTexte(coord, xy ? `[${xy.map(n => String(n).replace('-', '−')).join(', ')}]` : donjon && salles ? fr(`Salle ${donjon.salle + 1} sur ${salles}`) : '');
+    poserTexte(heure, fr(`${Math.floor(t.heure)} h`));
+    poserAttribut(astre, 'data-moment', t.moment);
+    // Le soleil fait sa course de 6 h à 21 h ; la lune prend la suite.
+    poserStyle(astre, '--course', String(Math.round(((t.heure + 24 - 6) % 24) / 15 * 100) / 100));
+    dBle(String(a.ble), () => [nombreCourt(a.ble), iconeUi('ui-ble', 22), h('span.lu', null, ' Blé')]);
+    poserAttribut(lieu, 'aria-label', `${zone?.nom ?? 'Orvane'}${xy ? `, coordonnées ${xy.join(', ')}` : ''}, ${Math.floor(t.heure)} heures, ${MOMENTS[t.moment]}. ${nombre(a.ble)} Blé. Ouvrir la carte`);
+    majQuete(a);
+    for (const o of outils) {
+      const n = o.compte(a);
+      o.b.hidden = !panneauExiste(o.nom);
+      o.badge.hidden = !n;
+      if (n) poserTexte(o.badge, n > 99 ? '99+' : String(n));
+      poserAttribut(o.b, 'aria-label', n ? `${o.texte} (${n})` : o.texte);
+    }
+  }
+  // Les comptes changent parfois dix fois dans la même action : un seul dessin par image.
+  let prevu = 0;
+  const bientot = () => { if (!prevu) prevu = requestAnimationFrame(() => { prevu = 0; maj(); }); };
+  const lacher = [bus.sur('compte:change', bientot), bus.sur('artisan:change', bientot), bus.sur('quete:change', bientot), bus.sur('niveau:gagne', bientot)];
+  const touches = (e: KeyboardEvent) => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || couche('hud').inert || (e.target as Element | null)?.matches?.('input, textarea, select')) return;
+    const o = /^[1-6]$/.test(e.key) ? outils[Number(e.key) - 1] : undefined;
+    if (o && !o.b.hidden) { e.preventDefault(); o.b.click(); }
+  };
+  addEventListener('keydown', touches);
+  return { racine, maj, fermer() { removeEventListener('keydown', touches); cancelAnimationFrame(prevu); lacher.forEach(f => f()); racine.classList.add('part'); racine.inert = true; setTimeout(() => racine.remove(), 240); } };
+}
+
+export function hudExploration(visible: boolean): void {
+  document.documentElement.classList.toggle('en-balade', visible);
+  if (!visible) { hud?.fermer(); hud = null; return; }
+  if (!hud) { hud = creer(); couche('hud').append(hud.racine); }
+  hud.maj();
+}
+export const majHud = (): void => hud?.maj();

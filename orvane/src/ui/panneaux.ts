@@ -98,7 +98,10 @@ export function ouvrirPanneau(nom: string, props: unknown = {}): Promise<void> {
 export function fermerPanneau(nom?: string): boolean {
   const i = nom === undefined ? pile.length - 1 : pile.findIndex(o => o.nom === nom);
   if (i < 0) return false;
-  for (const o of pile.splice(i).reverse()) {
+  const fermes = pile.splice(i).reverse();
+  // Avant de rendre le clavier à ce qui est dessous : tant qu'un panneau est ouvert, il n'y a pas droit (base/couches.ts).
+  for (const t of temoins) t(pile[pile.length - 1]?.nom ?? null);
+  for (const o of fermes) {
     o.quitter.splice(0).forEach(f => f());
     o.racine.classList.remove('voile--ouvert');
     o.racine.classList.add('voile--ferme');
@@ -107,7 +110,6 @@ export function fermerPanneau(nom?: string): boolean {
     if (o.retour instanceof HTMLElement && o.retour.isConnected) o.retour.focus({ preventScroll: true });
     o.fini.splice(0).forEach(f => f());
   }
-  for (const t of temoins) t(pile[pile.length - 1]?.nom ?? null);
   return true;
 }
 /** Le retour du téléphone : ferme le panneau du dessus s'il se ferme. */

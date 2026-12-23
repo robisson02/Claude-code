@@ -1,0 +1,104 @@
+[
+  {
+    "id": "marchand-de-sables",
+    "nom": "Le Marchand de Sablés",
+    "titre": "endormeur de métier",
+    "carte": "sables-d-olonne.caramel-serail",
+    "dessin": { "id": "marchand-de-sables" },
+    "role": "quete",
+    "dialogue": "marchand-de-sables.dialogue"
+  },
+  {
+    "id": "ali-baba-au-rhum",
+    "nom": "Ali Baba-au-Rhum",
+    "titre": "marchand aux quarante valeurs",
+    "carte": "sables-d-olonne.caramel-serail",
+    "dessin": {
+      "classe": "patissorcier",
+      "sexe": "h",
+      "peau": "#F3D3B3",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "foulard", "couleurs": ["#E3B565", "#F4F1EA"] },
+        { "forme": "tunique", "couleurs": ["#F4F1EA", "#B5652B"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "sables-d-olonne.etal",
+    "dialogue": "ali-baba-au-rhum.dialogue"
+  },
+  {
+    "id": "sheherasalade",
+    "nom": "Shéhérasalade",
+    "titre": "conteuse aux mille et une feuilles",
+    "carte": "sables-d-olonne.caramel-serail",
+    "dessin": {
+      "classe": "legumancien",
+      "sexe": "f",
+      "peau": "#9A6840",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "foulard", "couleurs": ["#35C2B8", "#B5652B"] },
+        { "forme": "tunique", "couleurs": ["#B5652B", "#F4F1EA"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "sheherasalade.dialogue"
+  },
+  {
+    "id": "sarah-masse-miettes",
+    "nom": "Sarah Masse-Miettes",
+    "titre": "balayeuse de dunes",
+    "carte": "sables-d-olonne.dune-seule-bouchee",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "f",
+      "peau": "#6E4527",
+      "cheveux": "#A8743F",
+      "tenue": [
+        { "forme": "foulard", "couleurs": ["#F4F1EA", "#35C2B8"] },
+        { "forme": "tunique", "couleurs": ["#35C2B8", "#E3B565"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "sarah-masse-miettes.dialogue"
+  },
+  {
+    "id": "sardrine-alhuile",
+    "nom": "Sardrine Alhuile",
+    "titre": "gardienne de la Pyramide",
+    "carte": "sables-d-olonne.vallee-des-rayons",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "f",
+      "peau": "#9A6840",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "foulard", "couleurs": ["#F4F1EA", "#B5652B"] },
+        { "forme": "tunique", "couleurs": ["#B5652B", "#35C2B8"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "sables-d-olonne.guichet",
+    "dialogue": "sardrine-alhuile.dialogue"
+  },
+  {
+    "id": "sphinx",
+    "nom": "Le Sphinx",
+    "titre": "et son interprète à grandes oreilles",
+    "carte": "sables-d-olonne.sphinx-aux-devinaigrettes",
+    "dessin": { "id": "fennectar" },
+    "role": "ambiance",
+    "dialogue": "sphinx.dialogue"
+  },
+  {
+    "id": "compagnon-du-tour-sables-d-olonne",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "sables-d-olonne.dune-autre-part",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-sables-d-olonne.dialogue",
+    "condition": { "type": "quete", "quete": "prives-de-desert", "etat": "encours", "etape": "e3" }
+  }
+]

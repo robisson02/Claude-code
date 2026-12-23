@@ -139,5 +139,5 @@ export const NIVEAUX_EMPLACEMENTS: Record<number, [number, number]> = {
 export const nomEtat: Record<EtatId, string> = {
   brule: 'Brûlé', ramolli: 'Ramolli', enracine: 'Enraciné', plante: 'Planté', glissant: 'Glissant', derobe: 'Dérobé', nappe: 'Nappé',
   fume: 'Fumé', attendri: 'Attendri', affine: 'Affiné', feve: 'Fève', 'maree-haute': 'Marée haute', 'maree-basse': 'Marée basse',
-  etourdi: 'Étourdi', invulnerable: 'Invulnérable', silence: 'Silence', marque: 'Marqué', pesant: 'Pesant', aveugle: 'Aveuglé'
+  etourdi: 'Étourdi', invulnerable: 'Invulnérable', silence: 'Silence', marque: 'Marqué', pesant: 'Lesté', aveugle: 'Aveuglé'
 };

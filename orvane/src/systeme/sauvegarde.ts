@@ -1,4 +1,5 @@
 // Charger une sauvegarde, quelle qu'elle soit : saine (rien ne change), ancienne, incomplète, coupée en deux, ou celle du premier prototype.
+import { MODIFICATEURS } from '../combat/modificateurs';
 import { D } from '../donnees';
 import { JOURNEE } from '../noyau/horloge';
 import { stockage } from '../noyau/stockage';
@@ -202,12 +203,7 @@ function mondeSur({ compte, note }: Atelier, neuf: EtatMonde): void {
     textes(f, 'defis');
   }
   nombres(table(m, 'coffresOuverts'));
-  const service = table(m, 'serviceSansFin'), etage = service.enCours;
-  nombreSur(service, 'meilleurEtage', 0);
-  if (etage !== undefined) {
-    if (!estObjet(etage) || lisible(etage.etage) === null) delete service.enCours;
-    else { nombreSur(etage, 'etage', 1, 1); textes(etage, 'recettes'); textes(etage, 'contraintes'); }
-  }
+  serviceSur(table(m, 'serviceSansFin'), temps);
   const concours = table(m, 'concours');
   nombreSur(concours, 'cote', neuf.concours.cote, 0, 10_000);
   nombreSur(concours, 'victoires', 0);
@@ -217,6 +213,28 @@ function mondeSur({ compte, note }: Atelier, neuf: EtatMonde): void {
   nombreSur(jour, 'jour', 0, 0, 366);
   if (typeof jour.faite !== 'boolean') jour.faite = false;
   if (m.moineau !== undefined && (!estObjet(m.moineau) || lisible(m.moineau.progression) === null || lisible(m.moineau.semaine) === null)) delete m.moineau;
+}
+/** Le Service sans fin : les mêmes règles peuvent revenir, une de chaque sorte par étage déjà fait. */
+function serviceSur(service: Brut, temps: number): void {
+  const en = service.enCours;
+  nombreSur(service, 'meilleurEtage', 0);
+  if (en !== undefined) {
+    if (!estObjet(en) || lisible(en.etage) === null) delete service.enCours;
+    else {
+      nombreSur(en, 'etage', 1, 1);
+      const de = (cle: 'recettes' | 'contraintes', genre: string) => suite(en[cle]).filter(id => typeof id === 'string' && Object.hasOwn(MODIFICATEURS, id) && MODIFICATEURS[id]!.genre === genre);
+      const recettes = de('recettes', 'recette'), contraintes = de('contraintes', 'contrainte'), n = Math.min(recettes.length, contraintes.length, (en.etage as number) - 1);
+      for (const [cle, l] of [['recettes', recettes], ['contraintes', contraintes]] as const) if (!Array.isArray(en[cle]) || en[cle].length !== n) en[cle] = l.slice(0, n);
+    }
+  }
+  if (service.palmares === undefined) return;
+  const lus = suite(service.palmares), bons = lus.filter(p => {
+    if (!estObjet(p) || !lisible(p.etage) || !Array.isArray(p.artisans)) return false;
+    nombreSur(p, 'etage', 1, 1);
+    nombreSur(p, 'temps', temps, 0, temps, false);
+    return p.artisans.every(a => estObjet(a) && typeof a.nom === 'string' && typeof a.classe === 'string' && lisible(a.niveau) !== null);
+  });
+  if (!Array.isArray(service.palmares) || bons.length !== lus.length) service.palmares = bons;
 }
 function groupeSur(g: unknown, temps: number): boolean {
   if (!estObjet(g) || typeof g.uid !== 'string' || !Array.isArray(g.case) || g.case.length !== 2 || !g.case.every(v => lisible(v) !== null)) return false;

@@ -80,7 +80,9 @@ const seconde = (c: Couleur): Couleur => [c[0] * .55 + 20, c[1] * .5 + 14, c[2] 
 /** Icône d'un objet du contenu. */
 export function iconeObjet(def: Pick<ObjetDef, 'icone'> | { icone: { forme: string; couleurs: string[] } }, taille = 48, o: OptionsIcone = {}): HTMLCanvasElement {
   const c = toile(taille, o.classe), { forme, couleurs } = def.icone, c1 = couleur(couleurs[0]), c2 = couleurs[1] ? couleur(couleurs[1]) : seconde(c1);
-  void peinte(`i:${forme}`, c1, c2).then(i => i ? centrer(c, i, 0, 0, i.width, i.height, o.miroir) : manquante(c));
+  // Les toques et les ustensiles sont peints avec les habits.
+  const nom = [`i:${forme}`, `o:${forme}`, `h:${forme}-avant`].find(n => ou.has(n)) ?? `i:${forme}`;
+  void peinte(nom, c1, c2).then(i => i ? centrer(c, i, 0, 0, i.width, i.height, o.miroir) : manquante(c));
   return c;
 }
 

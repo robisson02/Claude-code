@@ -21,6 +21,7 @@ sys.path.insert(0, ICI)
 
 LUMIERE = "warm light from the upper left, soft golden rim light, thin dark brown ink outline of varying width, crisp clean edges"
 COULEURS = "warm appetising saturated colours"
+LISSE = " Clean smooth digital painting with sharp detail: no canvas grain, no woven, knitted or mesh pattern laid over the picture."
 SAGE = "Family-friendly: every body is a cartoon animal, food or object body, never a realistic or undressed human body."
 MOTS = {1: "one", 2: "two", 3: "three", 4: "four", 6: "six", 8: "eight"}
 
@@ -29,22 +30,22 @@ GENRES = {
         titre="Sprite sheet for an isometric fantasy game: {n} separate food-pun creatures.",
         place="one creature per cell, fully visible and centred in its own cell with wide empty margins; no creature touches another creature or the edges of the image. All creatures have a similar size and visual weight.",
         vue="three-quarter view from slightly above, as in an isometric tactical game; every creature faces toward the LOWER LEFT of the image, full body.",
-        style="hand-painted game art with rich tactile materials, " + LUMIERE + ", chunky readable silhouettes with slightly large heads, " + COULEURS + ", expressive faces. " + SAGE),
+        style="hand-painted game art with rich tactile materials, " + LUMIERE + ", chunky readable silhouettes with slightly large heads, " + COULEURS + ", expressive faces. " + SAGE + LISSE),
     "boss": dict(
         titre="Sprite sheet for an isometric fantasy game: {n} separate, imposing, funny boss creatures.",
         place="one creature per cell, fully visible and centred in its own cell, filling most of it but with clear empty margins; no creature touches another creature or the edges of the image.",
         vue="three-quarter view from slightly above, as in an isometric tactical game; every creature faces toward the LOWER LEFT of the image, full body.",
-        style="hand-painted game art with rich tactile materials and lots of detail, " + LUMIERE + ", powerful readable silhouettes, warm saturated colours, strong expressive faces. " + SAGE),
+        style="hand-painted game art with rich tactile materials and lots of detail, " + LUMIERE + ", powerful readable silhouettes, warm saturated colours, strong expressive faces. " + SAGE + LISSE),
     "decors": dict(
         titre="Decor sheet for an isometric fantasy game: {n} separate scenery objects.",
         place="one object per cell, fully visible and centred in its own cell with clear empty margins; no object touches another or the edges of the image.",
         vue="every object is seen in the same isometric three-quarter view from above (like a tactical isometric game board, about 30 degrees), standing upright, no ground under it, no cast shadow.",
-        style="hand-painted game art with rich tactile materials, " + LUMIERE + ", chunky readable silhouettes, " + COULEURS + "."),
+        style="hand-painted game art with rich tactile materials, " + LUMIERE + ", chunky readable silhouettes, " + COULEURS + "." + LISSE),
     "sols": dict(
-        titre="Texture atlas for a video game: {n} square ground material swatches.",
+        titre="Ultra-sharp texture atlas for a video game: {n} square ground material swatches.",
         place="all swatches exactly the same size, touching edge to edge, no gaps, no borders, no labels.",
-        vue="every swatch is a ground surface seen from DIRECTLY ABOVE (flat top-down orthographic view, no perspective, no horizon), filling its whole square with an even, dense, fine-grained, regular pattern made of many small details, like a seamless tileable texture: no single big object, no vignette, no cast shadow, uniform brightness from edge to edge.",
-        style="hand-painted fantasy game textures, very rich tactile detail, crisp brush strokes, warm soft light, moderate contrast, appetising saturated colours.", fond=False),
+        vue="every swatch is a ground surface seen from DIRECTLY ABOVE (flat top-down orthographic view, no perspective, no horizon). Scale: each swatch covers about four metres of ground, so its elements are SMALL and numerous: ten to fourteen tiles, stones, planks, leaves or ripples across the width, evenly spread and regular, like a seamless tileable texture. No single big object, no large swirl, no vignette, no cast shadow, uniform brightness from edge to edge.",
+        style="premium fantasy game environment textures, needle-sharp micro detail everywhere (grains, fibres, pores, chips, tiny highlights and tiny shadows between elements), strong local contrast, clear colour variation from one element to the next, warm saturated appetising colours. No blur, no soft focus, no canvas grain, no woven or mesh pattern laid over the picture.", fond=False),
     "icones": dict(
         titre="Icon sheet for the inventory of a cosy fantasy food game: {n} separate item icons.",
         place="one icon per cell, fully visible and centred in its own cell with clear empty margins, all icons the same size; no icon touches another or the edges of the image.",

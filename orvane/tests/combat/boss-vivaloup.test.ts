@@ -5,10 +5,11 @@ import { combat, combatPlus } from '../../src/combat';
 import { distance } from '../../src/combat/base';
 import type { Etat } from '../../src/combat/interne';
 import { combatDeBoss } from './brigade';
-import { actif, C, clair, contenuEssai, D, de, eq, jouer, L, mk, ok, passer, raison, Sp, verifierEtat } from './fiches';
+import { actif, C, clair, contenuEssai, D, de, eq, jouer, jusqua, L, mk, ok, PAIN, passer, raison, Sp, verifierEtat } from './fiches';
 import { BOUC, MOUTON, SALI_CORNE, VIVALOUP } from './fiches-boss';
 
-beforeAll(() => contenuEssai({ monstres: [MOUTON, SALI_CORNE, BOUC], boss: [VIVALOUP], courbes: true }));
+const NOIX = { ...PAIN, id: 'pain-noix', nom: 'Pain aux noix' };
+beforeAll(() => contenuEssai({ monstres: [MOUTON, SALI_CORNE, BOUC], boss: [VIVALOUP], objets: [NOIX], courbes: true }));
 
 const moutons = (e: Etat) => e.combattants.filter(c => c.vivant && c.monstre === 'mouton-sale');
 const COUP = Sp({ id: 'coup', cm: 1, effets: [D(5)] }), RIEN = Sp({ id: 'rien', cm: 0, effets: [] });
@@ -192,6 +193,16 @@ describe('le loup est là', () => {
     assert.deepEqual(e.boss!.memoire.defis, { 'sans-pain': true, 'nez-creux': true, 'sans-corne': true });
     assert.deepEqual(e.chutes, ['vivaloup'], 'les autres sont partis, pas tombés');
     verifierEtat(e);
+  });
+  test('le défi « sans pain » : n\'importe quel pain le rate, pas seulement le Pain de route', () => {
+    for (const ref of ['pain-de-route', 'pain-noix']) {
+      const e = montre(), a = C(e, 'a');
+      jusqua(e, 'a');
+      a.objets[ref] = 1;
+      a.victuailles = 1;
+      ok(combat.utiliserObjet(e as never, 'a', ref));
+      assert.equal((e.boss!.memoire.defis as Record<string, boolean>)['sans-pain'], false, ref);
+    }
   });
   test('une Sali-corne tombée : défi raté', () => {
     const e = montre(), k = e.combattants.find(c => c.monstre === 'sali-corne')!;

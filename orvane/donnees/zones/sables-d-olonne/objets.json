@@ -1,0 +1,446 @@
+[
+  {
+    "id": "bosse-a-infuser",
+    "nom": "Bosse à infuser",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 37,
+    "prix": 55,
+    "texte": "Trois minutes dans l'eau chaude, et tu dors jusqu'à jeudi.",
+    "icone": { "forme": "fleur", "couleurs": ["#F6F0DC", "#E9B93B"] }
+  },
+  {
+    "id": "larme-fatale",
+    "nom": "Larme fatale",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 37,
+    "prix": 55,
+    "texte": "Une seule larme. La sienne ou la tienne, on ne sait plus.",
+    "icone": { "forme": "venin", "couleurs": ["#D9E8A6", "#B0702E"] }
+  },
+  {
+    "id": "gousse-cafe",
+    "nom": "Gousse-café",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 37,
+    "prix": 55,
+    "texte": "À servir après le repas, pour faire descendre la caravane.",
+    "icone": { "forme": "gousse", "couleurs": ["#3B2418", "#C99A5B"] }
+  },
+  {
+    "id": "carapate",
+    "nom": "Carapâte",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 37,
+    "prix": 55,
+    "texte": "Dure dehors, moelleuse dedans. Son propriétaire s'est carapaté.",
+    "icone": { "forme": "carapace", "couleurs": ["#D9973F", "#FFF6E6"] }
+  },
+  {
+    "id": "sucre-d-orgueil",
+    "nom": "Sucre d'orgueil",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 37,
+    "prix": 55,
+    "texte": "Il refuse de fondre en public.",
+    "icone": { "forme": "bonbon", "couleurs": ["#E8A23D", "#FFF6E2"] }
+  },
+  {
+    "id": "pelure-d-or",
+    "nom": "Pelure d'or",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 40,
+    "prix": 185,
+    "texte": "Mille ans de règne, un demi-millimètre d'épaisseur.",
+    "icone": { "forme": "oignon", "couleurs": ["#E0A63A", "#8E4A22"] }
+  },
+  {
+    "id": "bande-originale",
+    "nom": "Bande originale",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 40,
+    "prix": 370,
+    "texte": "La musique du film, version qui colle aux doigts.",
+    "icone": { "forme": "tissu", "couleurs": ["#E8CFA4", "#B98A5A"] }
+  },
+  {
+    "id": "datte-du-jour",
+    "nom": "Datte du jour",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 35,
+    "prix": 25,
+    "texte": "À consommer le jour même. Heureusement, il en revient un tous les matins.",
+    "icone": { "forme": "baies", "couleurs": ["#7A3E1D", "#C98232"] }
+  },
+  {
+    "id": "semoule-a-pedaler",
+    "nom": "Semoule à pédaler",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 36,
+    "prix": 25,
+    "texte": "Plus tu pédales dedans, moins tu avances. Mais quel mollet !",
+    "icone": { "forme": "graines", "couleurs": ["#EFCB74", "#FFF1CC"] }
+  },
+  {
+    "id": "rose-des-sables",
+    "nom": "Rose des sablés",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 38,
+    "prix": 30,
+    "texte": "Une fleur en sablé : on l'offre, on la croque, on s'excuse.",
+    "icone": { "forme": "gemme", "couleurs": ["#E9B45C", "#FFF0CF"] }
+  },
+  {
+    "id": "buche-sans-soif",
+    "nom": "Bûche sans soif",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 39,
+    "prix": 30,
+    "texte": "Elle n'a pas bu depuis trois étés. Elle brûle d'envie de le dire.",
+    "icone": { "forme": "buche", "couleurs": ["#C7B08A", "#7D5A38"] }
+  },
+  {
+    "id": "cle-a-sardines",
+    "nom": "Clé à sardines",
+    "type": "cle",
+    "niveau": 39,
+    "prix": 300,
+    "texte": "On accroche, on enroule, et la pyramide s'ouvre. Attention à l'huile.",
+    "icone": { "forme": "cle", "couleurs": ["#35C2B8", "#6B3E1E"] }
+  },
+  {
+    "id": "cheche-midi",
+    "nom": "Chèche-Midi",
+    "type": "equipement",
+    "niveau": 39,
+    "prix": 1200,
+    "texte": "Noué à midi pile. À treize heures, il faut tout recommencer.",
+    "icone": { "forme": "foulard", "couleurs": ["#E3B565", "#35C2B8"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "E": [17, 26], "victuailles": [42, 65], "levure": [4, 6] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-gens-du-dessert",
+      "apparence": { "forme": "foulard", "couleurs": ["#E3B565", "#35C2B8"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "djellabaguette",
+    "nom": "Djellabaguette",
+    "type": "equipement",
+    "niveau": 40,
+    "prix": 1240,
+    "texte": "Longue, souple, et croustillante aux coutures.",
+    "icone": { "forme": "tunique", "couleurs": ["#E3B565", "#35C2B8"], "motif": "broderie" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "E": [17, 27], "victuailles": [87, 133] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-gens-du-dessert",
+      "apparence": { "forme": "tunique", "couleurs": ["#E3B565", "#35C2B8"], "motif": "broderie" }
+    }
+  },
+  {
+    "id": "palmier-d-or",
+    "nom": "Palmier d'Or",
+    "type": "equipement",
+    "niveau": 38,
+    "prix": 1160,
+    "texte": "Décerné au meilleur biscuit du désert. Les autres candidats ont été mangés.",
+    "icone": { "forme": "medaille", "couleurs": ["#E3B565", "#35C2B8"], "ornement": "epi" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "E": [17, 25], "victuailles": [41, 64], "coupDeMaitre": [1, 2] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-gens-du-dessert"
+    }
+  },
+  {
+    "id": "bague-datte",
+    "nom": "Bague-Datte",
+    "type": "equipement",
+    "niveau": 37,
+    "prix": 1130,
+    "texte": "« On se voit quand ? » Tu tends la main : voilà la datte.",
+    "icone": { "forme": "anneau", "couleurs": ["#E3B565", "#35C2B8"] },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "E": [24, 37], "victuailles": [41, 62] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-gens-du-dessert"
+    }
+  },
+  {
+    "id": "taille-de-sablier",
+    "nom": "Taille de Sablier",
+    "type": "equipement",
+    "niveau": 36,
+    "prix": 1090,
+    "texte": "Elle donne une taille de sablier, à condition de se retourner toutes les trois minutes.",
+    "icone": { "forme": "cordon", "couleurs": ["#E3B565", "#35C2B8"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "E": [16, 24], "victuailles": [40, 61], "conservationE": [3, 4] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-gens-du-dessert",
+      "apparence": { "forme": "cordon", "couleurs": ["#E3B565", "#35C2B8"] }
+    }
+  },
+  {
+    "id": "babouches-a-nourrir",
+    "nom": "Babouches à Nourrir",
+    "type": "equipement",
+    "niveau": 35,
+    "prix": 1060,
+    "texte": "Une bouche à chaque pied. Elles réclament surtout vers seize heures.",
+    "icone": { "forme": "chaussons", "couleurs": ["#E3B565", "#35C2B8"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "E": [15, 24], "victuailles": [39, 59], "fauxFuyant": [3, 4] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-gens-du-dessert",
+      "apparence": { "forme": "chaussons", "couleurs": ["#E3B565", "#35C2B8"], "motif": "pois" }
+    }
+  },
+  {
+    "id": "bande-a-part",
+    "nom": "Bande à Part",
+    "type": "equipement",
+    "niveau": 40,
+    "prix": 1860,
+    "texte": "Pour ceux qui préfèrent manger seuls, au fond de la cantine.",
+    "icone": { "forme": "bonnet", "couleurs": ["#E8CFA4", "#B5652B"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "T": [19, 29], "rideau": [3, 5], "levure": [5, 7] },
+      "qualite": "boss",
+      "panoplie": "panoplie-toute-la-bande",
+      "apparence": { "forme": "bonnet", "couleurs": ["#E8CFA4", "#B5652B"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "bande-dessinee",
+    "nom": "Bande Dessinée",
+    "type": "equipement",
+    "niveau": 40,
+    "prix": 1860,
+    "texte": "Chaque bande raconte une histoire. À la fin, tout le monde reste collé.",
+    "icone": { "forme": "plastron", "couleurs": ["#E8CFA4", "#B5652B"] },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "T": [19, 29], "rideau": [3, 5], "victuailles": [47, 72] },
+      "qualite": "boss",
+      "panoplie": "panoplie-toute-la-bande",
+      "apparence": { "forme": "plastron", "couleurs": ["#E8CFA4", "#B5652B"] }
+    }
+  },
+  {
+    "id": "bande-annonce",
+    "nom": "Bande-Annonce",
+    "type": "equipement",
+    "niveau": 40,
+    "prix": 1860,
+    "texte": "Prochainement, sur toutes les poitrines.",
+    "icone": { "forme": "broche", "couleurs": ["#E8CFA4", "#B5652B"] },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "T": [19, 29], "rideau": [3, 5], "coupDeMaitre": [1, 2] },
+      "qualite": "boss",
+      "panoplie": "panoplie-toute-la-bande"
+    }
+  },
+  {
+    "id": "contrebande",
+    "nom": "Contrebande",
+    "type": "equipement",
+    "niveau": 40,
+    "prix": 1860,
+    "texte": "Un rouleau passé sous le manteau. Le manteau est resté collé.",
+    "icone": { "forme": "rouleau", "couleurs": ["#E8CFA4", "#B5652B"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "T": [28, 43], "rideau": [3, 5] },
+      "qualite": "boss",
+      "panoplie": "panoplie-toute-la-bande",
+      "apparence": { "forme": "rouleau", "couleurs": ["#E8CFA4", "#B5652B"] },
+      "outil": {
+        "famille": "rouleau",
+        "attaque": {
+          "id": "contrebande.arrache-surprise",
+          "nom": "Arraché surprise",
+          "emplacement": 0,
+          "niveau": 40,
+          "element": "T",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "travers", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 2 }],
+          "texte": "D'un coup sec : il paraît que ça fait moins mal."
+        }
+      }
+    }
+  },
+  {
+    "id": "fennectar",
+    "nom": "Fennectar",
+    "type": "equipement",
+    "niveau": 37,
+    "prix": 850,
+    "texte": "Avec ces oreilles-là, il entend un verre de jus se remplir à trois dunes d'ici. Le tien, de préférence.",
+    "icone": { "forme": "mascotte", "couleurs": ["#35C2B8", "#E3B565"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "ouverture": [69, 105], "victuailles": [34, 53] },
+      "qualite": "soigne",
+      "mascotte": { "dessin": "fennectar" }
+    }
+  },
+  {
+    "id": "poignee-de-sable-fin",
+    "nom": "Poignée de sablé fin",
+    "texte": "Si fin qu'on s'endort en le comptant. Un grain, deux grains, trois gr…",
+    "type": "quete",
+    "niveau": 34,
+    "prix": 0,
+    "icone": { "forme": "sable", "couleurs": ["#35C2B8", "#B5652B"] }
+  },
+  {
+    "id": "miette-de-nez",
+    "nom": "Miette de nez",
+    "texte": "Du sablé vieux de mille ans. Encore croustillant.",
+    "type": "quete",
+    "niveau": 35,
+    "prix": 0,
+    "icone": { "forme": "miettes", "couleurs": ["#35C2B8", "#B5652B"] }
+  },
+  {
+    "id": "nez-du-sphinx",
+    "nom": "Nez du Sphinx",
+    "texte": "Croqué une fois, sur le côté. Il renifle encore un peu.",
+    "type": "quete",
+    "niveau": 35,
+    "prix": 0,
+    "icone": { "forme": "biscuit", "couleurs": ["#35C2B8", "#B5652B"] }
+  },
+  {
+    "id": "feuille-envolee",
+    "nom": "Feuille envolée",
+    "texte": "Une page de salade. Il manque le début, la fin, et un filet d'huile.",
+    "type": "quete",
+    "niveau": 37,
+    "prix": 0,
+    "icone": { "forme": "feuille", "couleurs": ["#7FB04A", "#4E7A2C"] }
+  },
+  {
+    "id": "boule-en-cavale",
+    "nom": "Boule en cavale",
+    "texte": "Ronde, tiède, fourrée. Elle roule dès qu'on la pose.",
+    "type": "quete",
+    "niveau": 39,
+    "prix": 0,
+    "icone": { "forme": "brioche", "couleurs": ["#35C2B8", "#B5652B"] }
+  },
+  {
+    "id": "sand-wich",
+    "nom": "Sand-wich",
+    "texte": "Du sable entre deux tranches. C'est du sablé, détends-toi.",
+    "type": "consommable",
+    "niveau": 35,
+    "prix": 30,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#35C2B8", "#B5652B"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 75 }], "parCombat": 3 }
+  },
+  {
+    "id": "harira-bien-qui-rira-le-dernier",
+    "nom": "Harira bien qui rira le dernier",
+    "texte": "Très épicée. Ceux qui ont ri les premiers cherchent encore un verre d'eau.",
+    "type": "consommable",
+    "niveau": 37,
+    "prix": 55,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#35C2B8", "#B5652B"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 320 }] }
+  },
+  {
+    "id": "couscous-toujours",
+    "nom": "Couscous toujours",
+    "texte": "Cause toujours : j'ai la bouche pleine.",
+    "type": "consommable",
+    "niveau": 39,
+    "prix": 120,
+    "icone": { "forme": "tarte", "couleurs": ["#35C2B8", "#B5652B"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "ouverture", "valeur": 32, "minutes": 12 }] }
+  },
+  {
+    "id": "canne-a-sucre",
+    "nom": "Canne à sucre",
+    "type": "equipement",
+    "niveau": 36,
+    "prix": 820,
+    "texte": "On lance, ça mord, et la moitié de la dune vient avec.",
+    "icone": { "forme": "canne", "couleurs": ["#35C2B8", "#B5652B"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "E": [22, 33], "victuailles": [36, 55] },
+      "qualite": "soigne",
+      "apparence": { "forme": "canne", "couleurs": ["#35C2B8", "#B5652B"] },
+      "outil": {
+        "famille": "canne-a-peche",
+        "attaque": {
+          "id": "canne-a-sucre.coup-de-canne",
+          "nom": "Coup de canne",
+          "emplacement": 0,
+          "niveau": 36,
+          "element": "E",
+          "cm": 4,
+          "rayon": { "min": 2, "max": 5, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "E", "puissance": 1.85 }, { "type": "attire", "cases": 1 }],
+          "texte": "Ça mord ! On ramène doucement."
+        }
+      }
+    }
+  },
+  {
+    "id": "chapeau-d-eau",
+    "nom": "Chapeau d'eau",
+    "type": "equipement",
+    "niveau": 38,
+    "prix": 870,
+    "texte": "Trois litres de réserve, portés sur la tête. Évite de saluer.",
+    "icone": { "forme": "chapeau", "couleurs": ["#35C2B8", "#B5652B"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "F": [15, 23], "victuailles": [38, 58], "levure": [4, 6] },
+      "qualite": "soigne",
+      "apparence": { "forme": "chapeau", "couleurs": ["#35C2B8", "#B5652B"] }
+    }
+  }
+]

@@ -1,6 +1,6 @@
 // Les grandes formes du terrain : rivières, failles, lacs, rivages, parois, falaises et buttes.
 import type { Bord } from '../../types/commun';
-import { MATIERE_PLANCHES } from './catalogue';
+import { matiereDuPont } from './catalogue';
 import { type Ebauche, type Fosse, auBord } from './ebauche';
 import { CASES, CU, CV, UM, VM, VOISINES, borne, indice, indiceProche, lisse, paveDe, xDe, yDe } from './geometrie';
 import { ACCES, ARENE, CHEMIN, EAU, GUE, MASSE, PLEIN, PONT, RESERVE, SOL, SORTIE, STRUCTURE, VIDE } from './toile';
@@ -18,7 +18,10 @@ export function planFosse(e: Ebauche, sens: 'NS' | 'EO', o: { demi: number; vide
   const bouts = (ns ? ['N', 'S'] : ['O', 'E']) as [Bord, Bord];
   const a = bouts.map(b => {
     const s = e.ctx.sorties.find(x => x.bord === b);
-    return s ? s.riviere : ns ? alea.entier(-9, 9) : alea.entier(14, 42);
+    if (!s) return ns ? alea.entier(-9, 9) : alea.entier(14, 42);
+    // Ni sur le chemin de la sortie, ni dans un coin de l'écran
+    if (Math.abs(s.riviere - s.centre) >= (ns ? 5 : 8) && (ns || (s.riviere >= 10 && s.riviere <= 44))) return s.riviere;
+    return ns ? s.centre + (s.centre > 0 ? -7 : 7) : s.centre + (s.centre > 27 ? -11 : 11);
   }) as [number, number];
   const c = ns ? centre.u : centre.v, s = ns ? centre.v : centre.u, debut = ns ? 0 : -UM, fin = ns ? VM : UM;
   // Elle passe du côté où elle a le moins à tourner, et laisse la clairière entière.
@@ -66,14 +69,24 @@ export function franchir(e: Ebauche, a: Point, b: Point): Point[] {
   p = f.sens === 'NS' ? [f.axe(s), s] : [s, f.axe(s)];
   const proche = f.passages.find(q => Math.hypot((q.avant[0] + q.apres[0]) / 2 - p[0], (q.avant[1] + q.apres[1]) / 2 - p[1]) < 13);
   if (proche) return sensDe(proche);
-  // Le pont suit un axe de la grille (x : vers le bas à droite, y : vers le bas à gauche), celui qui penche comme le trajet.
-  const suivantX = (b[0] - a[0]) * (b[1] - a[1]) >= 0, c = indiceProche(p[0], p[1]), cx = xDe(c), cy = yDe(c);
-  const en = (k: number, w: number): number => (suivantX ? indice(cx + k, cy + w) : indice(cx + w, cy + k));
-  const mouille = (k: number): boolean => [0, 1].some(w => { const i = en(k, w); return i >= 0 && distanceFosse(f, CU[i]!, CV[i]!) < 0.35; });
-  let k0 = 0, k1 = 0;
-  while (k0 > -9 && mouille(k0 - 1)) k0--;
-  while (k1 < 9 && mouille(k1 + 1)) k1++;
-  const bout = (k: number): Point => { const x = suivantX ? cx + k : cx + 0.5, y = suivantX ? cy + 0.5 : cy + k; return [x - y, x + y - 14]; };
+  // Le pont suit un axe de la grille (x : vers le bas à droite, y : vers le bas à gauche). On le jette là où l'eau est la moins large sans trop s'écarter du trajet,
+  // un peu plus volontiers dans le sens où il penche : jamais dans la longueur de la rivière.
+  const penche = (b[0] - a[0]) * (b[1] - a[1]) >= 0;
+  const essayer = (ecart: number, suivantX: boolean) => {
+    const w0 = f.sens === 'NS' ? borne(s + ecart, 7, 47) : borne(s + ecart, -9, 9), c = f.sens === 'NS' ? indiceProche(f.axe(w0), w0) : indiceProche(w0, f.axe(w0)), cx = xDe(c), cy = yDe(c);
+    const en = (k: number, w: number): number => (suivantX ? indice(cx + k, cy + w) : indice(cx + w, cy + k));
+    const mouille = (k: number): boolean => [0, 1].some(w => { const i = en(k, w); return i >= 0 && distanceFosse(f, CU[i]!, CV[i]!) < 0.35; });
+    let k0 = 0, k1 = 0;
+    while (k0 > -9 && mouille(k0 - 1)) k0--;
+    while (k1 < 9 && mouille(k1 + 1)) k1++;
+    const bout = (k: number): Point => { const x = suivantX ? cx + k : cx + 0.5, y = suivantX ? cy + 0.5 : cy + k; return [x - y, x + y - 14]; };
+    // Les deux bouts tombent chacun sur sa rive, et bien dans la carte
+    const bouts = [bout(k0 - 2), bout(k1 + 2)] as const, bon = coteFosse(f, bouts[0]) !== coteFosse(f, bouts[1]) && bouts.every(q => Math.abs(q[0]) < UM && q[1] > 1 && q[1] < VM - 1);
+    return { en, bout, k0, k1, cout: k1 - k0 + Math.abs(ecart) * 0.45 + (suivantX === penche ? 0 : 1.2) + (bon ? 0 : 20) };
+  };
+  let choix = essayer(0, penche);
+  for (let ecart = -8; ecart <= 8; ecart++) for (const suivantX of [true, false]) { const q = essayer(ecart, suivantX); if (q.cout < choix.cout) choix = q; }
+  const { en, bout, k0, k1 } = choix;
   const tablier: number[] = [];
   for (let k = k0 - 1; k <= k1 + 1; k++) for (const w of [0, 1]) {
     const i = en(k, w);
@@ -84,7 +97,7 @@ export function franchir(e: Ebauche, a: Point, b: Point): Point[] {
   for (const k of [k0 - 2, k1 + 2]) { const [u, v] = bout(k); for (const i of CASES) if (Math.hypot(CU[i]! - u, CV[i]! - v) <= 2.1) t.marquer(i, ACCES | CHEMIN); }
   const passage = { avant: bout(k0 - 2), apres: bout(k1 + 2) };
   f.passages.push(passage);
-  if (!f.gue) e.travaux.push(() => { for (const i of tablier) if (t.t[i] === SOL) t.franche[i] = MATIERE_PLANCHES; });
+  if (!f.gue) e.travaux.push(() => { for (const i of tablier) if (t.t[i] === SOL) t.franche[i] = matiereDuPont(e.ctx.biome.style); });
   return sensDe(passage);
 }
 
@@ -223,7 +236,7 @@ export function ponton(e: Ebauche, depuis: number, dir: readonly [number, number
   for (let k = 0; k < longueur; k++) for (const w of [0, 1]) {
     const i = indice(x0 + dx * k + (dy ? w : 0), y0 + dy * k + (dx ? w : 0));
     if (i < 0 || t.dessus[i] || (t.t[i] !== EAU && t.t[i] !== SOL)) continue;
-    t.t[i] = SOL; t.franche[i] = MATIERE_PLANCHES; t.marquer(i, PONT);
+    t.t[i] = SOL; t.franche[i] = matiereDuPont(e.ctx.biome.style); t.marquer(i, PONT);
     cases.push(i);
   }
   return cases;

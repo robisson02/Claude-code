@@ -94,6 +94,8 @@ export interface SortDef {
   change?: string;
   /** Sorts de monstres : priorité pour l'IA (1 par défaut ; 2 = dès que possible). */
   priorite?: number;
+  /** Sorts de monstres : image commune (griffes, morsure, charge, jet, crachat, cri, venin, racines, carapace, soin, renfort, regard, queue, etincelle, bond, gel). */
+  icone?: string;
 }
 
 export interface CommisDef {

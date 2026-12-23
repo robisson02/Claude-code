@@ -2,17 +2,12 @@
 // 1 à 4 artisans de son niveau, tous joués par l'ordinateur. `v` et `d` remplacent les multiplicateurs de sa fiche (Victuailles, dégâts)
 // pour chercher le bon réglage. Contenu : donnees/, complété par les fiches d'essai.
 import { serviceDuSoir } from '../../src/combat';
-import { contenuCourant } from '../../src/donnees';
-import { chargerDisque } from '../../outils/charge-disque';
-import { mesurer } from './brigade';
-import * as essai from './fiches-boss';
+import { mesurer, toutInstaller } from './brigade';
 
 const [id = 'vivaloup', ...reste] = process.argv.slice(2), lu = Object.fromEntries(reste.map(a => a.split('='))) as Record<string, string>;
 const nombre = (cle: string, sinon: number) => { const x = Number(lu[cle]); return Number.isFinite(x) ? x : sinon; };
 const combats = nombre('combats', 20), difficulte = nombre('soir', 0);
-chargerDisque();
-const c = contenuCourant();
-for (const f of Object.values(essai)) { if (f.role === 'boss') { if (!c.boss.has(f.id)) c.boss.set(f.id, f as never); } else if (!c.monstres.has(f.id)) c.monstres.set(f.id, f); }
+const c = toutInstaller();
 const fiche = c.boss.get(id);
 if (!fiche) { console.error('Boss inconnu : ' + id + '. Connus : ' + [...c.boss.keys()].join(', ')); process.exit(1); }
 const m = fiche.multiplicateurs, boss = { ...fiche, multiplicateurs: { victuailles: nombre('v', m.victuailles), degats: nombre('d', m.degats) } };

@@ -1,0 +1,497 @@
+[
+ {
+  "id": "zs-01",
+  "genre": "sols",
+  "grille": "4x3",
+  "cases": [
+   {
+    "nom": "astrelier-plan-de-travail",
+    "visuel": "pale maple worktop, fine honey-coloured wood grain with faint criss-crossed knife marks, thin veil of white flour caught in the grooves, silky matte texture, evenly spread, warm flat light"
+   },
+   {
+    "nom": "astrelier-tomettes",
+    "visuel": "hexagonal terracotta tiles, warm brick red and apricot tones, softly worn glaze, cream mortar joints filled with flour, tiny baked speckles, tight regular pattern, flat even light"
+   },
+   {
+    "nom": "astrelier-torchons",
+    "visuel": "thick woven linen kitchen towel, cream threads crossed by slim midnight-blue stripes, visible coarse weave, soft pressed folds, light dusting of flour, dense regular pattern, flat even light"
+   },
+   {
+    "nom": "astrelier-lait-d-etoiles",
+    "visuel": "luminous whole milk swirled with deep indigo, slow creamy ripples, countless tiny golden sugar sparkles evenly scattered, silky opaque sheen, soft inner glow, no edges"
+   },
+   {
+    "nom": "grand-etal-paves",
+    "visuel": "cobblestones laid in a tight repeating fan pattern, honey-coloured limestone setts rounded like small crusty rolls, darker sandy joints, softly polished by thousands of footsteps, evenly spread, flat light"
+   },
+   {
+    "nom": "grand-etal-carreaux-de-ciment",
+    "visuel": "encaustic cement tiles, small geometric star pattern in bottle green, cream and ochre, matte mineral surface gently faded by footsteps, fine straight joints, dense regular repeat, flat light"
+   },
+   {
+    "nom": "grand-etal-ardoises",
+    "visuel": "large blue-grey slate slabs, layered split-stone texture, faint wiped chalk smears and soft white dust, thin pale joints, slightly rounded edges, calm regular pattern, flat light"
+   },
+   {
+    "nom": "grand-etal-mer-de-creme",
+    "visuel": "smooth pale-yellow custard sea, slow silky ripples folding over each other, tiny black vanilla specks evenly scattered, glossy creamy sheen, soft warm highlights, no edges, flat light"
+   },
+   {
+    "nom": "pres-sales-herbe",
+    "visuel": "short salt-meadow grass, silvery sage green, dense fine blades all combed by the wind in one direction, tiny salt crystals glittering between them, soft springy texture, evenly spread, flat light"
+   },
+   {
+    "nom": "pres-sales-croute-de-sel",
+    "visuel": "dried sea-salt crust, off-white with pale grey tints, cracked into small interlocking honeycomb plates with slightly raised crunchy rims, fine crystalline sparkle, evenly spread, flat light"
+   },
+   {
+    "nom": "pres-sales-coquilles-pilees",
+    "visuel": "path of finely crushed seashells, cream, pearl grey and pale apricot fragments packed tightly together in pale sand, crunchy even texture, dense regular mix, no whole shells, flat light"
+   },
+   {
+    "nom": "pres-sales-oeillets",
+    "visuel": "shallow salt-pan water, clear grey-green over pale clay, thin floating veils of forming salt crystals, very calm fine ripples, pearly sky reflections, even texture, no edges, flat light"
+   }
+  ]
+ },
+ {
+  "id": "zs-02",
+  "genre": "sols",
+  "grille": "4x3",
+  "cases": [
+   {
+    "nom": "faubourguignons-paves-mijotes",
+    "visuel": "cobblestones rounded like tender cubes of slow-cooked beef, deep wine-brown and chestnut tones, glossy reduced-sauce glaze in the joints, soft worn edges, dense even pattern, flat light"
+   },
+   {
+    "nom": "faubourguignons-briques-en-epi",
+    "visuel": "old brick paving in a tight herringbone pattern, burgundy, rust and burnt-orange tones, soot-darkened joints, softly rounded corners, faint damp sheen, dense regular repeat, flat light"
+   },
+   {
+    "nom": "faubourguignons-passage-cloute",
+    "visuel": "pale onion-cream stone slabs covered in dense, perfectly regular rows of small dark clove-shaped metal studs, satin surface, thin brown joints, neat repeating pattern, evenly lit, flat light"
+   },
+   {
+    "nom": "faubourguignons-sauce-au-vin",
+    "visuel": "thick dark red wine sauce, slow glossy ripples, mahogany and garnet reflections, tiny golden butter droplets evenly scattered, silky reduced texture, no edges, flat light"
+   },
+   {
+    "nom": "pointe-de-brie-duvet",
+    "visuel": "velvety white cheese rind, fine downy bloom with faint ivory and straw-coloured streaks left by ripening mats, soft shallow dimples, powdery matte texture, evenly spread, flat light"
+   },
+   {
+    "nom": "pointe-de-brie-pate-coulante",
+    "visuel": "ripe soft cheese paste, pale golden butter-yellow, slow creamy folds and tiny round holes, satin sheen, smooth melting texture, evenly spread, no crust, flat light"
+   },
+   {
+    "nom": "pointe-de-brie-paillon",
+    "visuel": "woven rye-straw mat, long golden straws laid side by side and stitched with pale string at regular intervals, dry rustic texture slightly flattened by footsteps, dense regular pattern, flat light"
+   },
+   {
+    "nom": "pointe-de-brie-maree",
+    "visuel": "deep teal tidal seawater, crisp small ripples, pearly grey-green reflections, fine threads of white foam evenly scattered, cold clear depth, no edges, flat light"
+   },
+   {
+    "nom": "sables-d-olonne-sable",
+    "visuel": "crumbled golden shortbread sand, soft wind-rippled waves of buttery crumbs, fine sparkling sugar grains, warm honey tones with slightly toasted ridges, dry sandy texture, perfectly even, flat light"
+   },
+   {
+    "nom": "sables-d-olonne-galette",
+    "visuel": "baked biscuit crust, deep amber and toasted brown, egg-washed satin sheen, fine crackle lines, tiny regular fork holes pricked all over, crisp buttery texture, evenly spread, flat light"
+   },
+   {
+    "nom": "sables-d-olonne-biscuits",
+    "visuel": "rectangular dry butter biscuits laid like staggered tiles, softly scalloped edges, pale golden centres and browned rims, crumbs packed in the joints, matte baked texture, plain unmarked surfaces, flat light"
+   },
+   {
+    "nom": "sables-d-olonne-caramel",
+    "visuel": "glossy salted butter caramel, thick amber and copper liquid with slow regular satin swirls, pale golden highlights, fine white sea salt sprinkled evenly, deep sticky shine, no objects"
+   }
+  ]
+ },
+ {
+  "id": "zs-03",
+  "genre": "sols",
+  "grille": "4x3",
+  "cases": [
+   {
+    "nom": "causses-croutes-herbe",
+    "visuel": "dry upland turf, very short dense blades of sage-green and straw-coloured grass, fine pale limestone grit dusted evenly between them, sun-bleached and combed by the wind, rough woolly texture, regular pattern, flat light"
+   },
+   {
+    "nom": "causses-croutes-calcaire",
+    "visuel": "limestone pavement cracked like the crust of a country loaf, chalky cream slabs floured with white dust, deep warm-grey fissures, toasted ochre edges, dry grainy texture, evenly spread, flat light"
+   },
+   {
+    "nom": "causses-croutes-draille",
+    "visuel": "sheep track of packed pale breadcrumbs and fine limestone gravel, beige and oat tones, softly trampled, tiny golden crust flakes mixed in evenly, dry crunchy texture, flat light"
+   },
+   {
+    "nom": "hauts-de-cuisse-bruyere",
+    "visuel": "wet moorland carpet, deep olive and rust-coloured moss tightly interwoven with fine plum-tinted heather twigs, no blossoms, dense regular pattern, spongy and soft like a thick woollen blanket, flat light"
+   },
+   {
+    "nom": "hauts-de-cuisse-tourbe",
+    "visuel": "moist peat ground like crumbled dark chocolate cake, rich espresso-brown crumbs, fine fibres and hair-thin roots, soft damp sheen, evenly spread, velvety crumbly texture, flat light"
+   },
+   {
+    "nom": "hauts-de-cuisse-coquilles",
+    "visuel": "path of crushed eggshells pressed flat, cream, white and speckled tan fragments fitted together like mosaic, hairline cracks, thin brown soil in the gaps, matte brittle texture, evenly spread, flat light"
+   },
+   {
+    "nom": "hauts-de-cuisse-bouillon",
+    "visuel": "clear dark golden-brown broth, deep amber water with soft regular ripples, tiny shining golden fat droplets sprinkled evenly, thin lace of cream-coloured foam, warm glossy liquid, no plants, no objects"
+   },
+   {
+    "nom": "foret-noire-copeaux",
+    "visuel": "forest floor of curled dark and milk chocolate shavings, thin glossy ribbons and flakes densely layered like dead leaves, cocoa powder between them, rich brown tones, even regular pattern, flat light"
+   },
+   {
+    "nom": "foret-noire-chantilly",
+    "visuel": "whipped cream ground, soft ivory swirls and gentle low peaks repeating evenly, satin folds, fine even dusting of cocoa powder, thick airy texture, regular pattern, soft flat light"
+   },
+   {
+    "nom": "foret-noire-genoise",
+    "visuel": "path of moist cocoa sponge cake, even open crumb with tiny bubbles, deep warm brown evenly soaked with dark cherry syrup, springy porous texture slightly flattened by footsteps, regular pattern, flat light"
+   },
+   {
+    "nom": "foret-noire-kirsch",
+    "visuel": "clear ruby cherry syrup, deep garnet depth, smooth regular ripples with bright crimson highlights, fine pale bubbles spread evenly, jewel-like glossy liquid, no objects"
+   },
+   {
+    "nom": "lac-tose-beurre",
+    "visuel": "freshly spread butter, soft pale yellow, shallow regular knife swirls and smooth low ridges, fine salt crystals sprinkled evenly, satin creamy sheen, thick tender texture, even pattern, flat light"
+   }
+  ]
+ },
+ {
+  "id": "zs-04",
+  "genre": "sols",
+  "grille": "4x3",
+  "cases": [
+   {
+    "nom": "lac-tose-fromage-frais",
+    "visuel": "fresh white cheese ground, moist snowy curds tightly packed together, faint woven imprint of a draining basket, cool bluish shadows in the dimples, soft grainy texture, even regular pattern, flat light"
+   },
+   {
+    "nom": "lac-tose-caille-botis",
+    "visuel": "boardwalk of pale whitewashed wooden slats laid side by side, narrow dark gaps, milk-stained grain, small round wooden pegs in neat rows, smooth worn surface, cream and grey tones, regular pattern, flat light"
+   },
+   {
+    "nom": "lac-tose-lait",
+    "visuel": "fresh whole milk, pure creamy white with faint blue shadows, slow regular ripples, soft satin reflections, fine tiny bubbles spread evenly, smooth silky liquid, no objects"
+   },
+   {
+    "nom": "monts-d-or-croute",
+    "visuel": "washed cheese rind, apricot orange, softly wrinkled in fine wavy folds, slightly sticky satin sheen, thin white bloom settled in the creases, tiny pits, perfectly even, flat light"
+   },
+   {
+    "nom": "monts-d-or-alpage",
+    "visuel": "alpine turf of short dense honey-gold blades brushed by the wind, evenly mixed with fine shreds like grated cheese, soft felted texture, warm straw and pale green tones, flat light"
+   },
+   {
+    "nom": "monts-d-or-planches",
+    "visuel": "old spruce ripening boards laid side by side, deep honey-brown grain, faint round orange rings left by cheese wheels, coarse salt caught in the joints, worn matte wood, evenly spread, flat light"
+   },
+   {
+    "nom": "monts-d-or-creme",
+    "visuel": "warm thick cream, ivory and pale butter yellow, slow glossy folds and lazy swirls, small golden eyes of melted butter, rich satin shine, evenly spread"
+   },
+   {
+    "nom": "gorges-du-lardon-lard",
+    "visuel": "smoked bacon rock, broad soft wavy bands of dusty burgundy and warm ivory, gentle low contrast, matte cured surface, fine salt grain and cracked pepper specks, perfectly even, flat light"
+   },
+   {
+    "nom": "gorges-du-lardon-sciure",
+    "visuel": "smokehouse sawdust, soft pale tan and toasted brown curls packed with fine dust, fluffy dry wood texture, warm straw tones with a few darker grains, perfectly even, flat light"
+   },
+   {
+    "nom": "gorges-du-lardon-rondelles",
+    "visuel": "thick dry-sausage slices packed tightly like round cobbles, dark red discs with ivory fat specks and white floury rinds, crushed pepper filling the joints, matte cured texture, evenly spread, flat light"
+   },
+   {
+    "nom": "gorges-du-lardon-bouillon",
+    "visuel": "clear golden broth, deep amber, covered with small shimmering round eyes of fat, slow faint swirls, tiny flecks of parsley evenly mixed in, warm glossy shine, evenly spread"
+   },
+   {
+    "nom": "grande-savarine-herbe",
+    "visuel": "dry savanna grass, short brushed straw-blond tufts like fine sugar threads, dense and regular, sprinkled with black vanilla specks and toasted gold glints, warm soft texture, perfectly even, flat light"
+   }
+  ]
+ },
+ {
+  "id": "zs-05",
+  "genre": "sols",
+  "grille": "4x3",
+  "cases": [
+   {
+    "nom": "grande-savarine-savarin",
+    "visuel": "syrup-soaked sponge cake, moist golden-brown crumb with small open holes, glossy amber syrup gleaming in every pore, springy sticky texture, perfectly even, flat light"
+   },
+   {
+    "nom": "grande-savarine-cassonade",
+    "visuel": "packed brown sugar track, coarse sparkling amber grains, soft regular ripples pressed by many feet, a little darker caramel in the hollows, sandy crunchy texture, evenly spread, flat light"
+   },
+   {
+    "nom": "grande-savarine-menthe",
+    "visuel": "clear mint syrup water, bright emerald melting into pale jade, gentle regular ripples, tiny fizzy bubbles and sugar glints evenly spread, fresh glassy shine"
+   },
+   {
+    "nom": "marais-chou-persil",
+    "visuel": "carpet of dense curly parsley moss, deep fresh green with bluish hollows, tight frilly leaflets packed like thick soft wool, tiny dew beads evenly spread, springy damp texture, flat light"
+   },
+   {
+    "nom": "marais-chou-terreau",
+    "visuel": "rich black-brown potting soil, moist crumbly grains combed in soft shallow regular furrows, fine pale root hairs and tiny straw flecks mixed in, dark velvety texture, perfectly even, flat light"
+   },
+   {
+    "nom": "marais-chou-poireaux",
+    "visuel": "corduroy path of leeks laid tightly side by side, smooth glossy stems shading from ivory to fresh green, fine lengthwise ribs, a little dark mud in the joints, regular and even, flat light"
+   },
+   {
+    "nom": "marais-chou-canal",
+    "visuel": "still dark-green canal water, evenly covered with tiny round bright green duckweed like floating lentils, bottle-green depth showing in the gaps, soft morning gleam"
+   },
+   {
+    "nom": "purenees-neige",
+    "visuel": "mashed potato snow, ivory and pale butter yellow, soft parallel fork ridges, tiny creamy lumps, faint even dusting of nutmeg, thick velvety texture, perfectly even, flat light"
+   },
+   {
+    "nom": "purenees-glace",
+    "visuel": "frozen fresh cream, pale blue-white satin ice, fine hairline cracks, delicate feathery frost patterns, milky depth, smooth and slightly slippery, perfectly even, flat light"
+   },
+   {
+    "nom": "purenees-grenailles",
+    "visuel": "small round new potatoes packed like cobblestones, thin golden-brown skins, creamy mash pressed in the joints, fine coarse-salt sparkle, warm waxy texture, evenly spread, flat light"
+   },
+   {
+    "nom": "purenees-jus",
+    "visuel": "dark glossy roasting gravy, deep mahogany brown, slow lazy swirls, tiny golden pearls of fat evenly scattered, rich lacquer shine, evenly spread"
+   },
+   {
+    "nom": "nationale-sept-epices-terre",
+    "visuel": "packed warm earth dusted with paprika and turmeric, velvety rust and ochre swirls, evenly sprinkled with crushed coriander seeds and cumin grains, dry powdery texture, flat even light"
+   }
+  ]
+ },
+ {
+  "id": "zs-06",
+  "genre": "sols",
+  "grille": "4x3",
+  "cases": [
+   {
+    "nom": "nationale-sept-epices-parking",
+    "visuel": "old parking concrete, dusty pale grey slab with a fine even network of hairline cracks, powdery traces of worn-away white paint all over, tiny gravel grain, tired rough texture, evenly spread, flat light"
+   },
+   {
+    "nom": "nationale-sept-epices-bitume",
+    "visuel": "asphalt made of black sesame seeds pressed into dark soft tar, flecks of grey poppy seed and pale sesame, slightly sticky satin grain, perfectly even, flat light"
+   },
+   {
+    "nom": "iles-flottantes-meringue",
+    "visuel": "baked meringue, ivory white with soft toasted-beige swirls, low ripples left by a spatula, hairline cracks and a light powder of icing sugar, matte and crisp, evenly spread, flat light"
+   },
+   {
+    "nom": "iles-flottantes-mousse-de-blancs",
+    "visuel": "whipped egg whites, bright white satin foam with tiny bubbles and shallow soft peaks, faint lilac-blue shading in the hollows, airy and moist, evenly spread, flat light"
+   },
+   {
+    "nom": "iles-flottantes-caramel",
+    "visuel": "sheet of hard amber caramel, glassy translucent golden-brown slab with tiny trapped air bubbles, thin crackle lines and fine spun-sugar threads, glossy, evenly spread, flat light"
+   },
+   {
+    "nom": "iles-flottantes-creme-anglaise",
+    "visuel": "custard sea, silky pale-yellow cream with slow soft ripples, countless tiny black vanilla specks and faint trails of foam, thick and glossy, evenly spread, flat light"
+   },
+   {
+    "nom": "abyscuits-speculoos",
+    "visuel": "sea floor of finely crushed spiced biscuit, warm cinnamon-brown sand with darker sugar specks, gentle regular ripples shaped by the current, soft crumbly grain, faint teal tint, evenly spread, flat light"
+   },
+   {
+    "nom": "abyscuits-boudoirs",
+    "visuel": "bed of ladyfinger biscuits pressed side by side, pale golden sponge ribs crusted with sugar crystals, soaked darker along the joints, soft spongy texture, regular pattern, flat even light"
+   },
+   {
+    "nom": "abyscuits-dalles-au-beurre",
+    "visuel": "rectangular butter biscuits with scalloped edges, plain golden surface pricked with tiny regular holes, narrow joints filled with fine crumbs, gently worn by water, flat even light"
+   },
+   {
+    "nom": "abyscuits-cafe-noir",
+    "visuel": "deep black coffee, very dark brown liquid with thin swirls of hazelnut foam, slow soft ripples, faint turquoise glimmers under the surface, glossy, evenly spread, flat light"
+   },
+   {
+    "nom": "bayou-baisse-vase-de-rouille",
+    "visuel": "swamp mud like thick spicy garlic sauce, velvety brick-orange paste flecked with saffron threads and fine breadcrumbs, gentle smeared folds, moist satin texture, evenly spread, flat light"
+   },
+   {
+    "nom": "bayou-baisse-mousse-de-fenouil",
+    "visuel": "carpet of feathery fennel fronds, dense soft dark-green and lime strands woven together, fine and regular like deep moss, damp velvety texture, evenly spread, flat light"
+   }
+  ]
+ },
+ {
+  "id": "zs-07",
+  "genre": "sols",
+  "grille": "4x3",
+  "cases": [
+   {
+    "nom": "bayou-baisse-croutons",
+    "visuel": "path of toasted bread croutons packed tightly together, small golden squares rubbed with garlic and oil, crunchy open crumb, darker grilled edges, joints soaked with orange broth, flat even light"
+   },
+   {
+    "nom": "bayou-baisse-bouillon",
+    "visuel": "hot orange fish broth, translucent saffron liquid evenly covered with round golden oil eyes, tiny simmering bubbles, faint wisps of steam, glossy, flat light"
+   },
+   {
+    "nom": "steppe-tartare-herbe-blonde",
+    "visuel": "dry steppe grass, dense short blond and olive blades all combed by the wind in one direction, fine straw texture with soft darker waves, evenly spread, flat light"
+   },
+   {
+    "nom": "steppe-tartare-terre-hachee",
+    "visuel": "coarsely minced beef, dense short strands in deep ruby and burgundy with fine creamy flecks of fat, gentle regular furrows left by a fork, fresh matte texture, evenly spread, flat light"
+   },
+   {
+    "nom": "steppe-tartare-poivre-concasse",
+    "visuel": "track of cracked black pepper, charcoal and grey-beige crushed grains packed tight, tiny sparkles of coarse salt, dry gravelly texture, evenly spread, flat light"
+   },
+   {
+    "nom": "mont-saint-miche-farine",
+    "visuel": "tidal flat of fine pale flour, regular wavy ripples left by the tide, creamy ivory with faint golden bran specks evenly mixed in, powdery velvety texture, flat even light"
+   },
+   {
+    "nom": "mont-saint-miche-croute",
+    "visuel": "rounded bread-crust cobbles set tightly together, crackled golden-brown tops dusted with white flour, darker caramelised edges, crumb-coloured joints, crunchy regular texture, flat even light"
+   },
+   {
+    "nom": "mont-saint-miche-digue",
+    "visuel": "causeway of large flat slices of stale bread laid side by side, dry pale crumb full of small air holes, thin toasted brown edges, worn smooth, regular pattern, flat even light"
+   },
+   {
+    "nom": "mont-saint-miche-levain",
+    "visuel": "liquid sourdough, thick glossy cream-coloured batter with slow even swirls, countless small round bubbles and fine lacy foam, faint golden sheen, smooth stretchy texture, flat even light"
+   },
+   {
+    "nom": "caves-de-roquefort-knox-roche",
+    "visuel": "damp limestone cave floor, cool blue-grey stone threaded all over with fine blue-green veins like ripe blue cheese, smooth shallow hollows, creamy grain, tiny wet glints, regular texture, flat even light"
+   },
+   {
+    "nom": "caves-de-roquefort-knox-mycelium",
+    "visuel": "carpet of white mushroom mycelium spreading over dark damp earth, dense lace of fine branching threads, downy felted texture, faint pale blue tint, evenly spread, flat even light"
+   },
+   {
+    "nom": "caves-de-roquefort-knox-dalles-blindees",
+    "visuel": "floor of square riveted vault plates, brushed steel framed with worn brass edges, neat rows of round rivets, light scratches, pale cheese dust in the joints, regular pattern, flat even light"
+   }
+  ]
+ },
+ {
+  "id": "zs-08",
+  "genre": "sols",
+  "grille": "4x3",
+  "cases": [
+   {
+    "nom": "patacombes-terre-de-pomme",
+    "visuel": "packed dark brown earth of a deep potato cellar, soft crumbly loam with fine pale rootlets evenly woven in, faint golden dust, gentle trampled grain, cool velvety texture, flat even light"
+   },
+   {
+    "nom": "patacombes-pave-de-pommes",
+    "visuel": "floor of small round potatoes set tightly together like cobblestones, thin smooth golden-brown skins with little eyes and freckles, dark earth in the joints, polished by footsteps, flat even light"
+   },
+   {
+    "nom": "patacombes-grande-dalle",
+    "visuel": "crypt paving of large worn limestone slabs, warm beige stone with shallow hollows, thin earthy joints, faint starchy white bloom, fine scratches, calm regular pattern, flat even light"
+   },
+   {
+    "nom": "patacombes-eau-claire",
+    "visuel": "perfectly clear cold water over an even bed of tiny pale pebbles, pure turquoise and glassy green, delicate web of light ripples, completely clean, crisp and fresh, flat even light"
+   },
+   {
+    "nom": "cote-de-boeuf-herbe",
+    "visuel": "lush coastal pasture of dense curly parsley-like grass, deep and bright green tufts packed tightly together, faint salty sparkle on the tips, springy regular texture, evenly spread, flat even light"
+   },
+   {
+    "nom": "cote-de-boeuf-roche",
+    "visuel": "polished red rock marbled all over with creamy white fat-like veins, deep ruby and warm cream, smooth slightly waxy sheen, fine natural cracks, dense regular pattern, flat even light"
+   },
+   {
+    "nom": "cote-de-boeuf-poivre",
+    "visuel": "gravel path of crushed black peppercorns and coarse white salt crystals evenly mixed, crunchy glittering grains tightly packed, hint of warm red dust beneath, flat even light"
+   },
+   {
+    "nom": "cote-de-boeuf-mer",
+    "visuel": "deep teal sea, gentle regular ripples edged with lacy white foam made of tiny salt crystals, darker bottle-green depths, glassy highlights, fresh and clean, flat even light"
+   },
+   {
+    "nom": "friches-cassees-bitume",
+    "visuel": "cracked old asphalt, weathered mid-grey with fine crumbling edges, thin green moss evenly filling every crack, faint worn traces of pale paint, rough dusty regular texture, flat even light"
+   },
+   {
+    "nom": "friches-cassees-carrelage",
+    "visuel": "abandoned shop floor of small square ceramic tiles, faded cream and dull green checkerboard, chipped corners, dusty worn glaze, green moss in the joints, regular pattern, flat even light"
+   },
+   {
+    "nom": "friches-cassees-carton",
+    "visuel": "path of flattened corrugated cardboard sheets laid edge to edge, warm kraft brown, visible regular wavy ridges, soft creases, thin strips of plain brown tape, dry fibrous texture, flat even light"
+   },
+   {
+    "nom": "massif-centrale-beton",
+    "visuel": "poured concrete, cool light grey, tiny air bubbles and fine pebbles evenly spread, faint regular formwork lines, slight damp tint, smooth yet gritty texture, flat even light"
+   }
+  ]
+ },
+ {
+  "id": "zs-09",
+  "genre": "sols",
+  "grille": "4x3",
+  "cases": [
+   {
+    "nom": "massif-centrale-bitume",
+    "visuel": "dark asphalt with dense fine grain, charcoal grey, narrow worn stripes of amber road paint repeated at regular intervals, faint tyre polish, clean rough texture, flat even light"
+   },
+   {
+    "nom": "massif-centrale-tapis-roulant",
+    "visuel": "moving walkway belt, ribbed black rubber with regular fine grooves, thin brushed steel slats at even intervals, light dust along the ridges, crisp mechanical texture, flat even light"
+   },
+   {
+    "nom": "grand-fournil-tomettes",
+    "visuel": "floor of hexagonal terracotta tiles, warm burnt orange and brick red, worn glossy centres, white flour packed in the joints, soft baked texture, regular pattern, flat even light"
+   },
+   {
+    "nom": "grand-fournil-briques",
+    "visuel": "oven floor of pale refractory bricks in neat herringbone, sand and ochre tones darkened by fire, fine ash dust, hairline heat cracks, dry gritty texture, flat even light"
+   },
+   {
+    "nom": "grand-fournil-mailles",
+    "visuel": "oven conveyor of interlocking steel wire mesh, dark blued metal with warm copper reflections, regular tight links, floury residue, faint orange glow between the wires, flat even light"
+   },
+   {
+    "nom": "grand-fournil-pate",
+    "visuel": "soft bread dough, silky ivory folds slowly stretching, plump rounded bubbles evenly spread, light bloom of flour, elastic satin texture, faint warm reflections, flat even light"
+   },
+   {
+    "nom": "mer-de-creme-creme",
+    "visuel": "a smooth pale yellow custard sea, silky slow ripples, fine black vanilla specks evenly scattered, soft creamy highlights, thick pourable sheen, regular pattern, flat even light"
+   },
+   {
+    "nom": "mer-de-creme-ponton",
+    "visuel": "pier of thick shortbread slabs laid side by side, pale golden buttery biscuit with neat rows of fork pricks, fine sugar crust, crumbly joints, regular pattern, flat even light"
+   },
+   {
+    "nom": "herbe-drue",
+    "visuel": "dense short meadow grass, thousands of fine overlapping blades in several fresh greens, tiny clover leaves, no flowers, soft even light"
+   },
+   {
+    "nom": "terre-battue",
+    "visuel": "packed brown earth path, fine grit, tiny pebbles, faint cracks and scattered straw bits, dry matte texture, even light"
+   },
+   {
+    "nom": "carrelage-fournil",
+    "visuel": "old bakery floor of small square terracotta tiles in a regular grid, worn satin glaze, flour dust in the joints, even light"
+   },
+   {
+    "nom": "pierre-de-cave",
+    "visuel": "large irregular grey-beige cellar flagstones fitted tightly, chiselled surface, thin dark mortar joints, light moss traces, even light"
+   }
+  ]
+ }
+]

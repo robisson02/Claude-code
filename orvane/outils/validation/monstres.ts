@@ -2,6 +2,7 @@
 import { CLASSES } from '../../src/types/commun';
 import type { Brique, MonstreDef, SortDef } from '../../src/types/contenu';
 import { D } from '../courbes';
+import { bossDe } from '../lib/casting';
 import { champ, ref, verifierNiveau, victuaillesReference, type Contexte, type Entree } from './contenu';
 import { parcourir, verifierGrimoireDeClasse, verifierSort } from './sorts';
 
@@ -46,7 +47,7 @@ export function verifierMonstres(x: Contexte): void {
 
     // Ce que valent ses multiplicateurs
     const { victuailles: V, degats: G } = m.multiplicateurs, tour = puissanceParTour(m), attaque = m.sorts.some(s => puissanceDe(s.effets) > 0);
-    const large = boss ? { v: [3, 14], t: [1.2, 6], xp: [4, 14] } : { v: [0.3, 2.5], t: [0.5, 2.6], xp: [0.4, 3.5] };
+    const large = boss ? { v: [3, 14], t: [1.2, 6], xp: [4, 14] } : { v: [0.3, 2.5], t: [0.5, 2.6], xp: [0.4, m.rare ? 6 : 3.5] };
     if (V < large.v[0]! || V > large.v[1]!) r.avertir('monstre', champ(l, 'multiplicateurs.victuailles'), `${V} fois les Victuailles d'un monstre normal`, `D'ordinaire entre ${large.v[0]} et ${large.v[1]}${boss ? ' pour un boss (brigade de quatre)' : ''}.`);
     if (!attaque) r.avertir('monstre', champ(l, 'sorts'), 'il n\'a aucun coup', 'Même un soutien se défend : donne-lui une petite attaque.');
     else if (tour > large.t[1]! * 1.6) r.faute('monstre', champ(l, 'sorts'), `un tour peut enlever ${tour.toFixed(1)} coups de référence, soit ${part(tour, m)} des Victuailles`, 'Baisse les puissances ou le multiplicateur de dégâts : un monstre normal fait 2 coups par tour.');
@@ -75,7 +76,7 @@ export function verifierMonstres(x: Contexte): void {
 
     // Dessin : le casting fait foi
     const k = m.zone ? c.casting.get(m.zone) : undefined;
-    const connus = k && [...(k.monstres ?? []), ...(k.boss ? [k.boss] : []), ...(k.invites ?? []), ...(k.compagnon ? [k.compagnon] : [])].map(d => d.id);
+    const connus = k && [...(k.monstres ?? []), ...bossDe(k), ...(k.invites ?? []), ...(k.compagnon ? [k.compagnon] : [])].map(d => d.id);
     if (sbire ? m.dessin !== m.id : connus && !connus.includes(m.dessin) && !c.monstres.get(m.dessin)) {
       r.faute('dessin', champ(l, 'dessin'), `aucun dessin prévu pour « ${m.dessin} »`, sbire ? `Le dessin d'un sbire porte son nom : « ${m.id} ».` : `Dessins du casting : ${connus!.join(', ')}.`);
     }
@@ -93,8 +94,8 @@ export function verifierMonstres(x: Contexte): void {
       if (g.n.some((n, j) => j && n < g.n[j - 1]!)) r.avertir('boss', champ(ou, 'n'), `gardes pour 1, 2, 3 et 4 artisans : ${g.n.join(', ')}`, 'Jamais moins de gardes quand la brigade grandit.');
     });
     for (let i = 0; i < 4; i++) { const n = b.gardes.reduce((s, g) => s + g.n[i]!, 1); if (n > 8) r.faute('boss', champ(l, 'gardes'), `${n} ennemis pour ${i + 1} artisan(s)`, 'Huit au plus, boss compris.'); }
-    const k = b.zone ? c.casting.get(b.zone) : undefined;
-    if (k?.boss && b.affiche !== k.boss.id && b.affiche !== `${k.boss.id}-affiche`) r.faute('dessin', champ(l, 'affiche'), `affiche inconnue « ${b.affiche} »`, `Écris « ${k.boss.id} ».`);
+    const affiches = bossDe(b.zone ? c.casting.get(b.zone) : undefined).map(k => k.id);
+    if (affiches.length && !affiches.some(a => b.affiche === a || b.affiche === `${a}-affiche`)) r.faute('dessin', champ(l, 'affiche'), `affiche inconnue « ${b.affiche} »`, `Écris « ${affiches.includes(b.id) ? b.id : affiches[0]} ».`);
     if (![...c.donjons.values()].some(d => d.sain && d.def.boss === b.id) && b.zone !== 'grand-etal') r.avertir('boss', l, 'aucun donjon ne mène à lui', 'Cite-le dans donjons.json.');
   }
 

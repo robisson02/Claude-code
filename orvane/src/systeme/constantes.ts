@@ -124,3 +124,27 @@ export const SERVICE_DU_SOIR = { max: 3, gains: 0.15, butin: 0.25 };
 
 /** Livrer la Commande du jour : la moitié du prix des objets en plus, et l'XP de deux combats. */
 export const COMMANDE_DU_JOUR = { ble: 1.5, combats: 2, joursGardes: 400 };
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Service sans fin, Concours des Halles
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** Ce que chaque étage ajoute : Victuailles et dégâts des monstres, leur nombre, les gains. */
+export const SERVICE_SANS_FIN = {
+  victuailles: 0.06, degats: 0.04, nombre: 0.1, gains: 0.04, gainsMax: 3,
+  /** Un boss déjà vaincu revient tous les cinq étages. */
+  boss: 5,
+  /** Part des Victuailles rendue après chaque étage. */
+  repos: 0.3,
+  /** Recettes et contraintes proposées entre deux étages, et celles qui ne servent plus à rien au-delà de tant de fois. */
+  propositions: 3, auPlus: { 'sans-pain': 1, 'cuisine-etroite': 2 } as Record<string, number>,
+  palmares: 10
+};
+/** Cote façon échecs : 32 points en jeu ; à l'affiche, trois brigades parmi les sept plus proches. */
+export const CONCOURS = {
+  k: 32, affiche: 3, proches: 7,
+  /** Cotes de la plus faible à la plus forte des brigades, à quelques points près selon les jours, et leur force : 1 = un artisan bien équipé. */
+  cotes: [760, 2200], derive: 40, force: [0.7, 1.35],
+  /** Part des points de caractéristique mise dans l'élément principal ; le reste va aux Victuailles. */
+  affinite: 0.7
+};

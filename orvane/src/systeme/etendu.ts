@@ -1,12 +1,17 @@
-// Ce que les systèmes gardent en plus dans la sauvegarde, sans changer les types communs : plats en cours, choses mises de côté.
+// Ce que les systèmes gardent en plus dans la sauvegarde, sans changer les types communs : plats en cours, choses mises de côté, palmarès.
+import type { ClasseId } from '../types/commun';
 import type { CaracBonus } from '../types/contenu';
-import type { Artisan, Compte, EtatQuete, InstanceObjet } from '../types/etat';
+import type { Artisan, Compte, EtatMonde, EtatQuete, InstanceObjet } from '../types/etat';
 import { compteCourant } from './outils';
 
 /** Bonus d'un plat mangé hors combat, jusqu'à l'instant `fin` (temps de jeu, en secondes). */
 export interface Repas { ref: string; carac: CaracBonus; valeur: number; fin: number }
 /** Objets et quêtes que le contenu ne connaît plus : ils reviennent d'eux-mêmes s'ils reviennent au jeu. */
 export interface MisDeCote { objets: InstanceObjet[]; quetes: { artisan: string; id: string; etat: EtatQuete }[] }
+
+/** Un Service sans fin terminé : étages faits, instant (temps de jeu), brigade du jour. */
+export interface PassageService { etage: number; temps: number; artisans: { nom: string; classe: ClasseId; niveau: number }[] }
+export type ServiceEtendu = EtatMonde['serviceSansFin'] & { palmares?: PassageService[] };
 
 export type ArtisanEtendu = Artisan & { repas?: Repas[] };
 export type CompteEtendu = Compte & { misDeCote?: MisDeCote };

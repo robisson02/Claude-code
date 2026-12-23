@@ -33,6 +33,37 @@ def chemin_min(cout):
     return x
 
 
+def petit(a, cote=240):
+    im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)); k = cote / im.height
+    b = np.asarray(im.resize((max(8, round(im.width * k)), cote), Image.BOX)).astype(np.float32) / 255
+    return b - ndi.uniform_filter(b, (cote // 6, cote // 6, 0), mode="nearest") * .6, k
+
+
+def accorder(a, part=.17):
+    """Choisit la largeur qui tombe juste sur le motif (carreaux, briques, vagues), et redresse la pente si besoin."""
+    H, W, _ = a.shape; b, k = petit(a); h, w, _ = b.shape; r = round(w * part); m = round(h * .035)
+    ref = b[m:h - m, :r]; mieux = (1e9, w - r, 0)
+    for n in range(round(w * .58), w - r + 1):
+        for d in range(-m, m + 1):
+            e = float(((b[m + d:h - m + d, n:n + r] - ref) ** 2).mean()) * (1 + .12 * (w - r - n) / w + .1 * abs(d) / m)
+            if e < mieux[0]:
+                mieux = (e, n, d)
+    _, n, d = mieux
+    # affinage à la taille réelle, puis cisaillement : la colonne x monte de d·x/n
+    r2 = round(W * part); m2 = round(H * .05); g = a.mean(-1); ref = g[m2:H - m2:2, :r2:2]; fin = (1e9, 0, 0)
+    for nn in range(max(8, round(n / k) - 4), min(W - r2, round(n / k) + 4) + 1):
+        for dd in range(round(d / k) - 4, round(d / k) + 5):
+            if abs(dd) >= m2: continue
+            e = float(((g[m2 + dd:H - m2 + dd:2, nn:nn + r2:2] - ref) ** 2).mean())
+            if e < fin[0]: fin = (e, nn, dd)
+    _, n, d = fin; large = n + r2; out = a[:, :large]
+    if d:
+        ys, xs = np.mgrid[0:H, 0:large].astype(np.float32); ys += d * xs / n
+        out = np.stack([ndi.map_coordinates(a[:, :large, i], [ys, xs], order=1, mode="nearest") for i in range(3)], -1)
+        out = out[max(0, -d):H - max(0, d)] if abs(d) < H * .1 else out
+    return out, r2
+
+
 def coudre(a, r):
     """Rend la largeur répétable : les r dernières colonnes sont fondues dans les r premières."""
     H, W, _ = a.shape; n = W - r
@@ -51,9 +82,9 @@ def repetable(im, cote=512, droit=False, couture=True, plat=.7):
     c = min(a.shape[:2]); a = a[:c, :c]
     a = aplatir(a, 0 if droit else plat)
     if couture and not droit:
-        r = c // 5
-        a = coudre(a, r); a = coudre(a.transpose(1, 0, 2), r).transpose(1, 0, 2)
+        a = coudre(*accorder(a)); b, r = accorder(a.transpose(1, 0, 2)); a = coudre(b, r).transpose(1, 0, 2)
     im = Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8))
+    im = im.resize((max(im.size),) * 2, Image.LANCZOS) if im.width != im.height else im
     # réduction en boucle : on entoure d'une bande répétée pour que le filtre ne casse pas la couture
     m = im.width // 8; t = np.asarray(im); t = np.pad(t, ((m, m), (m, m), (0, 0)), mode="wrap")
     k = cote / im.width; g = Image.fromarray(t).resize((round(t.shape[1] * k), round(t.shape[0] * k)), Image.LANCZOS)

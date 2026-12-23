@@ -1,0 +1,70 @@
+[
+  {
+    "id": "pyramide-de-conserves",
+    "zone": "sables-d-olonne",
+    "nom": "La Pyramide de Conserves",
+    "niveau": 40,
+    "cle": "cle-a-sardines",
+    "porte": { "carte": "sables-d-olonne.vallee-des-rayons" },
+    "salles": [
+      {
+        "carte": {
+          "id": "sables-d-olonne.pyramide-de-conserves-1",
+          "nom": "L'Antichambre Froide",
+          "pos": null,
+          "role": "salle",
+          "traits": ["grotte", "gouffre"],
+          "texte": "Il fait froid, il fait noir, et quelqu'un a déjà pris ta place dans la boîte."
+        },
+        "groupes": [
+          ["code-barreaux", "chameau-mille"],
+          ["code-barreaux", "chameau-mille", "sucricate", "cara-vanille"],
+          ["code-barreaux", "chameau-mille", "sucricate", "cara-vanille", "scorpi-oignon"],
+          ["code-barreaux", "chameau-mille", "sucricate", "cara-vanille", "scorpi-oignon", "scorpi-oignon"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "sables-d-olonne.pyramide-de-conserves-2",
+          "nom": "La Salle des Mises en Boîte",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "chemin-EO"],
+          "texte": "Ici, on met tout en boîte : les petits pois, les visiteurs, les petits pois."
+        },
+        "groupes": [
+          ["tete-de-gondole", "scarabeignet"],
+          ["tete-de-gondole", "scarabeignet", "cara-vanille", "sucricate"],
+          ["tete-de-gondole", "scarabeignet", "cara-vanille", "sucricate", "sucricate"],
+          ["tete-de-gondole", "scarabeignet", "cara-vanille", "sucricate", "sucricate", "code-barreaux"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "sables-d-olonne.pyramide-de-conserves-3",
+          "nom": "Le Couloir Serré-comme-des-Sardines",
+          "pos": null,
+          "role": "salle",
+          "traits": ["ruines", "cour"],
+          "texte": "Avance de profil. Non, de l'autre profil."
+        },
+        "groupes": [
+          ["rupture-de-stock", "scorpi-oignon", "sucricate"],
+          ["rupture-de-stock", "scorpi-oignon", "sucricate", "scarabeignet", "code-barreaux"],
+          ["rupture-de-stock", "scorpi-oignon", "sucricate", "scarabeignet", "code-barreaux", "code-barreaux"],
+          ["rupture-de-stock", "scorpi-oignon", "sucricate", "scarabeignet", "code-barreaux", "code-barreaux", "sucricate"]
+        ]
+      }
+    ],
+    "boss": "sparadrap",
+    "sallesBoss": {
+      "id": "sables-d-olonne.pyramide-de-conserves-boss",
+      "nom": "La Chambre Tout-en-Carton",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 744, "objets": [{ "objet": "bande-originale", "n": 2 }], "titre": "Décolleur de momies" },
+    "texte": "Une pyramide entière de boîtes de conserve, sans porte ni fenêtre. À consommer avant : dans très, très longtemps. Elle s'ouvre à la clé à sardines, en roulant bien le couvercle."
+  }
+]

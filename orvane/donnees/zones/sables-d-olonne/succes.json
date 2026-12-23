@@ -1,0 +1,82 @@
+[
+  {
+    "id": "sables-d-olonne.liberee",
+    "nom": "Extinction des feux",
+    "categorie": "monde",
+    "texte": "Libère la zone « Les Sablés-d'Olonne ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "sables-d-olonne" }
+  },
+  {
+    "id": "sables-d-olonne.bestiaire",
+    "nom": "Chacun cherche son chameau",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « Les Sablés-d'Olonne », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": ["chameau-mille", "scorpi-oignon", "cara-vanille", "scarabeignet", "sucricate", "pharaoignon", "sparadrap"]
+    }
+  },
+  {
+    "id": "sables-d-olonne.defi-1",
+    "nom": "Non merci, je regarde",
+    "categorie": "donjon",
+    "texte": "Gagner sans qu'aucun artisan ne devienne Adhérent.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "pyramide-de-conserves", "defi": "non-merci-je-regarde" }
+  },
+  {
+    "id": "sables-d-olonne.defi-2",
+    "nom": "À froid",
+    "categorie": "donjon",
+    "texte": "Vaincre le Sparadrap sans lancer un seul sort de Flambée.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "pyramide-de-conserves", "defi": "a-froid" }
+  },
+  {
+    "id": "sables-d-olonne.defi-3",
+    "nom": "Vite fait, bien emballé",
+    "categorie": "donjon",
+    "texte": "Finir le combat en dix manches au plus.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "pyramide-de-conserves", "defi": "vite-fait-bien-emballe" }
+  },
+  {
+    "id": "sables-d-olonne.cartes",
+    "nom": "Traversée du dessert",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Les Sablés-d'Olonne ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "sables-d-olonne.dune-part",
+        "sables-d-olonne.desert-a-la-carte",
+        "sables-d-olonne.caramel-serail",
+        "sables-d-olonne.dune-autre-part",
+        "sables-d-olonne.sphinx-aux-devinaigrettes",
+        "sables-d-olonne.dune-seule-bouchee",
+        "sables-d-olonne.sables-mouvants",
+        "sables-d-olonne.vallee-des-rayons",
+        "sables-d-olonne.mirage-aux-alouettes"
+      ]
+    }
+  },
+  {
+    "id": "sables-d-olonne.panoplie",
+    "nom": "Le dessert et le dessus",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie des Gens du Dessert.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-gens-du-dessert" }
+  },
+  {
+    "id": "sables-d-olonne.chapitre",
+    "nom": "Dune pierre deux coups",
+    "categorie": "quete",
+    "texte": "Termine « Privés de désert ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "prives-de-desert" }
+  }
+]

@@ -1,0 +1,1003 @@
+[
+  {
+    "id": "prives-de-desert.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Vite, avant que je m'endorme : il me faut… il me faut… (Ses yeux se ferment.)",
+        "reponses": [
+          { "texte": "Une berceuse ?", "vers": "dit-non-1" },
+          { "texte": "(Croquer une biscotte tout près de son oreille.)", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Aaah ! Du sablé ! Trois poignées, bien fines. Les Chameaux-mille se couchent dessus, à Dune-Part et au Désert à la Carte.",
+        "reponses": [{ "texte": "D'accord !" }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "Zzz… (Très mauvaise idée. Il ronfle en rythme.)",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "prives-de-desert.e2",
+    "entrees": [
+      { "noeud": "dit", "condition": { "type": "objet", "objet": "poignee-de-sable-fin", "n": 3 } },
+      { "noeud": "attend" }
+    ],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Du fin, du beau ! Un grain, deux grains… non, surtout, ne pas compter.",
+        "reponses": [{ "texte": "Continue.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Avec ça, le camp dormira une heure. Pour le reste, il faut éteindre la Pyramide. Un jeune apprenti est parti voir, vers Dune-Autre-Part. Il n'est pas revenu.",
+        "reponses": [{ "texte": "J'y vais !" }]
+      },
+      {
+        "id": "attend",
+        "texte": "Trois poignées, bien fines. Les Chameaux-mille dorment dessus… comme je les comprends.",
+        "reponses": [{ "texte": "Encore un peu de patience." }]
+      }
+    ]
+  },
+  {
+    "id": "prives-de-desert.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Mmmpf ! Mmmpf mpf ! (Des bandes collantes l'emballent des pieds à la tête.)",
+        "reponses": [
+          { "texte": "(Tirer d'un coup sec.)", "vers": "dit-non-1" },
+          { "texte": "(Décoller un coin, tout doucement.)", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Merci ! Deux jours que je respire par le nez. Le Sparadrap m'a proposé une carte de fidélité. J'ai dit non. Il s'est vexé.",
+        "reponses": [{ "texte": "Et alors ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Sa Pyramide n'a pas de porte. Le Sphinx sait comment on entre, mais il ne parle qu'en devinaigrettes. Moi, je file : on m'attend aux Causses-Croûtes.",
+        "reponses": [{ "texte": "Compris." }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "MMMPF ! (Ça, tout le désert l'a compris.)",
+        "reponses": [{ "texte": "Voyons…", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "prives-de-desert.e4",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Le Sphinx dit : « Je monte sans jambes, et je retombe si tu claques la porte. »",
+        "reponses": [{ "texte": "Un escalier ?", "vers": "dit-non-1" }, { "texte": "Un soufflé !", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "« Plus tu m'épluches, plus tu pleures. »",
+        "reponses": [{ "texte": "Mes factures ?", "vers": "dit-2-non-2" }, { "texte": "Un oignon !", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "« Comment entre-t-on dans une pyramide de conserves ? »",
+        "reponses": [{ "texte": "On frappe ?", "vers": "dit-3-non-3" }, { "texte": "Avec une clé à sardines !", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Juste, juste et juste ! Sardrine en vend, à la Vallée des Rayons. Et mon petit frère te suit déjà : il adore les gens qui trouvent.",
+        "reponses": [{ "texte": "Bienvenue, grandes oreilles !", "actions": [{ "type": "donner", "objet": "fennectar", "n": 1 }] }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "Un escalier qui retombe ? Change vite de maison.",
+        "reponses": [{ "texte": "Je réessaie.", "vers": "dit" }]
+      },
+      {
+        "id": "dit-2-non-2",
+        "texte": "C'est vrai aussi. Mais non.",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-3-non-3",
+        "texte": "Sur une boîte ? Elle ne répondra pas : elle est pleine.",
+        "reponses": [{ "texte": "Voyons…", "vers": "dit-3" }]
+      }
+    ]
+  },
+  {
+    "id": "prives-de-desert.e6",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "La nuit ! Toute noire, toute neuve ! Tu entends ?",
+        "reponses": [{ "texte": "Non, rien.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Voilà. C'est ça, le silence. Enfin, sauf le crac. Tiens, choisis, avant que je m'end… zzz.",
+        "reponses": [{ "texte": "Avec plaisir !", "actions": [{ "type": "terminer-quete", "quete": "prives-de-desert" }] }]
+      }
+    ]
+  },
+  {
+    "id": "qui-a-croque-le-nez-du-sphinx.e1",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "miette-de-nez", "n": 3 } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Sablé, beurre, et une pointe de… bave d'oreiller ? Le coupable croque en dormant !",
+        "reponses": [{ "texte": "Et ensuite ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Et qui dort debout, ici, à toute heure ? Va voir le Marchand de Sablés. Doucement.",
+        "reponses": [{ "texte": "D'accord !" }]
+      },
+      { "id": "attend", "texte": "Il me faut encore 3 × Miette de nez.", "reponses": [{ "texte": "Je m'en occupe." }] }
+    ]
+  },
+  {
+    "id": "qui-a-croque-le-nez-du-sphinx.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Le nez du Sphinx ? Jamais ! Je dormais ! Je dormais même très bien : je rêvais d'un énorme sablé…",
+        "reponses": [{ "texte": "En forme de nez ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "… Oh. (Il fouille son sac.) Tiens. Dis-lui que je regrette. Et que c'était délicieux.",
+        "reponses": [
+          { "texte": "Je dirai surtout le début.", "actions": [{ "type": "donner", "objet": "nez-du-sphinx", "n": 1 }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qui-a-croque-le-nez-du-sphinx.e3",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "nez-du-sphinx" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Une seule bouchée ! Un peu de sucre glace, et il respirera comme neuf. Affaire classée. Et balayée.",
+        "reponses": [
+          { "texte": "C'était un plaisir.", "actions": [{ "type": "terminer-quete", "quete": "qui-a-croque-le-nez-du-sphinx" }] }
+        ]
+      },
+      { "id": "attend", "texte": "Il me faut encore Nez du Sphinx.", "reponses": [{ "texte": "J'y retourne." }] }
+    ]
+  },
+  {
+    "id": "raconte-moi-des-salades.e1",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "feuille-envolee", "n": 4 } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Mes feuilles ! Voyons… La laitue entre dans la grotte, le calife a une faim de loup… et là, il manque la toute dernière phrase. À toi !",
+        "reponses": [
+          { "texte": "« Et ils vécurent heureux, sans croûtons. »", "vers": "dit-2" },
+          { "texte": "« Et le calife reprit du dessert. »", "vers": "dit-2" },
+          { "texte": "« La suite demain. »", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Magnifique. J'en ai les feuilles qui tremblent. Ce soir, tout le camp dormira content, et toi, tu manges à l'œil.",
+        "reponses": [{ "texte": "Avec plaisir !", "actions": [{ "type": "terminer-quete", "quete": "raconte-moi-des-salades" }] }]
+      },
+      {
+        "id": "attend",
+        "texte": "Il me faut encore 4 × Feuille envolée.",
+        "reponses": [{ "texte": "Encore un peu de patience." }]
+      }
+    ]
+  },
+  {
+    "id": "ali-baba-et-les-quarante-valeurs.e1",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "boule-en-cavale" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Ma quarantième ! Attention, j'ouvre… (Un jet de confiture, puis un tout petit papier.)",
+        "reponses": [{ "texte": "Qu'est-ce qu'il dit ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "« La quarantième valeur, c'est le partage. » … Oh. Bon. Tiens, c'est pour toi. Prends vite, avant que je relise.",
+        "reponses": [
+          { "texte": "Quand tu veux.", "actions": [{ "type": "terminer-quete", "quete": "ali-baba-et-les-quarante-valeurs" }] }
+        ]
+      },
+      {
+        "id": "attend",
+        "texte": "Il me faut encore Boule en cavale.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "sables-d-olonne.etal" }] },
+          { "texte": "Encore un peu de patience." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marchand-de-sables.dialogue",
+    "entrees": [
+      { "noeud": "encours-prives-de-desert", "condition": { "type": "quete", "quete": "prives-de-desert", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "sables-d-olonne" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre-prives-de-desert",
+        "texte": "(Il dort debout, un sac vide à la main.) … plus de sablé… plus de nuit… zzz…",
+        "reponses": [{ "texte": "(Le secouer doucement.)", "vers": "offre-prives-de-desert-2" }]
+      },
+      {
+        "id": "offre-prives-de-desert-2",
+        "texte": "Hm ? Oh, un artisan ! Les néons de la Pyramide ne s'éteignent jamais. Plus personne ne dort, sauf moi, et au pire mom… zzz.",
+        "reponses": [
+          { "texte": "Reste avec moi ! Je vais t'aider.", "actions": [{ "type": "accepter-quete", "quete": "prives-de-desert" }] },
+          { "texte": "Dors, je repasserai." }
+        ]
+      },
+      {
+        "id": "plus-tard-prives-de-desert",
+        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Fermé comme une huître » (La Pointe-de-Brie). Et reviens au moins au niveau 31.",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Je passe le soir, je lance du sablé dans les yeux, et les gens dorment.",
+        "reponses": [{ "texte": "Dans les yeux ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Dans la bouche, c'est un autre métier. Et un autre tarif.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Dors bien !" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Un souci ?",
+            "vers": "offre-prives-de-desert",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "prives-de-desert", "etat": "jamais" },
+                { "type": "niveau", "min": 31 },
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Un souci ?",
+            "vers": "plus-tard-prives-de-desert",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "prives-de-desert", "etat": "jamais" },
+                {
+                  "type": "non",
+                  "condition": {
+                    "type": "et",
+                    "conditions": [
+                      { "type": "niveau", "min": 31 },
+                      { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          { "texte": "C'est quoi, ton métier ?", "vers": "bavardage-1" },
+          { "texte": "Dors bien !" }
+        ]
+      },
+      {
+        "id": "encours-prives-de-desert",
+        "texte": "Zzz… hm ? Je ne dormais pas. Je vérifiais mes paupières.",
+        "reponses": [
+          {
+            "texte": "Un souci ?",
+            "vers": "offre-prives-de-desert",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "prives-de-desert", "etat": "jamais" },
+                { "type": "niveau", "min": 31 },
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Un souci ?",
+            "vers": "plus-tard-prives-de-desert",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "prives-de-desert", "etat": "jamais" },
+                {
+                  "type": "non",
+                  "condition": {
+                    "type": "et",
+                    "conditions": [
+                      { "type": "niveau", "min": 31 },
+                      { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          { "texte": "C'est quoi, ton métier ?", "vers": "bavardage-1" },
+          { "texte": "Dors bien !" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Il fait nuit ! Une nuit toute noire, toute neuve ! Je n'ai jamais aussi bien dor…",
+        "reponses": [
+          {
+            "texte": "Un souci ?",
+            "vers": "offre-prives-de-desert",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "prives-de-desert", "etat": "jamais" },
+                { "type": "niveau", "min": 31 },
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Un souci ?",
+            "vers": "plus-tard-prives-de-desert",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "prives-de-desert", "etat": "jamais" },
+                {
+                  "type": "non",
+                  "condition": {
+                    "type": "et",
+                    "conditions": [
+                      { "type": "niveau", "min": 31 },
+                      { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          { "texte": "C'est quoi, ton métier ?", "vers": "bavardage-1" },
+          { "texte": "Dors bien !" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Bonjour… le sablé, c'est ici… enfin, c'était… (Il s'endort debout, très professionnellement.)",
+        "reponses": [
+          {
+            "texte": "Un souci ?",
+            "vers": "offre-prives-de-desert",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "prives-de-desert", "etat": "jamais" },
+                { "type": "niveau", "min": 31 },
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Un souci ?",
+            "vers": "plus-tard-prives-de-desert",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "prives-de-desert", "etat": "jamais" },
+                {
+                  "type": "non",
+                  "condition": {
+                    "type": "et",
+                    "conditions": [
+                      { "type": "niveau", "min": 31 },
+                      { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          { "texte": "C'est quoi, ton métier ?", "vers": "bavardage-1" },
+          { "texte": "Dors bien !" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ali-baba-au-rhum.dialogue",
+    "entrees": [
+      {
+        "noeud": "encours-ali-baba-et-les-quarante-valeurs",
+        "condition": { "type": "quete", "quete": "ali-baba-et-les-quarante-valeurs", "etat": "encours" }
+      },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "sables-d-olonne" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre-ali-baba-et-les-quarante-valeurs",
+        "texte": "Chut ! Trente-neuf valeurs sûres, oui. La quarantième est partie en roulant : un Scarabeignet l'a prise pour sa boule.",
+        "reponses": [{ "texte": "Et ensuite ?", "vers": "offre-ali-baba-et-les-quarante-valeurs-2" }]
+      },
+      {
+        "id": "offre-ali-baba-et-les-quarante-valeurs-2",
+        "texte": "Rattrape-la, et ouvrons-la ensemble. Elle est pleine de confiture, et d'autre chose.",
+        "reponses": [
+          { "texte": "Ça roule !", "actions": [{ "type": "accepter-quete", "quete": "ali-baba-et-les-quarante-valeurs" }] },
+          { "texte": "Compte sans moi." }
+        ]
+      },
+      {
+        "id": "plus-tard-ali-baba-et-les-quarante-valeurs",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 36, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Un : la franchise. Deux : la fraîcheur. Trois : le beurre…",
+        "reponses": [{ "texte": "(Attendre.)", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "… Trente-neuf : la ponctualité. Quarante : euh. Repasse demain, à l'heure.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Il ne t'en manque pas une ?",
+            "vers": "offre-ali-baba-et-les-quarante-valeurs",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ali-baba-et-les-quarante-valeurs", "etat": "jamais" },
+                { "type": "niveau", "min": 36 }
+              ]
+            }
+          },
+          {
+            "texte": "Il ne t'en manque pas une ?",
+            "vers": "plus-tard-ali-baba-et-les-quarante-valeurs",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ali-baba-et-les-quarante-valeurs", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 36 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "sables-d-olonne.etal" }] },
+          { "texte": "Récite-moi tes quarante valeurs.", "vers": "bavardage-1" },
+          { "texte": "À bientôt !" }
+        ]
+      },
+      {
+        "id": "encours-ali-baba-et-les-quarante-valeurs",
+        "texte": "Elle est ronde et elle roule. Si tu la vois passer, cours.",
+        "reponses": [
+          {
+            "texte": "Il ne t'en manque pas une ?",
+            "vers": "offre-ali-baba-et-les-quarante-valeurs",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ali-baba-et-les-quarante-valeurs", "etat": "jamais" },
+                { "type": "niveau", "min": 36 }
+              ]
+            }
+          },
+          {
+            "texte": "Il ne t'en manque pas une ?",
+            "vers": "plus-tard-ali-baba-et-les-quarante-valeurs",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ali-baba-et-les-quarante-valeurs", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 36 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "sables-d-olonne.etal" }] },
+          { "texte": "Récite-moi tes quarante valeurs.", "vers": "bavardage-1" },
+          { "texte": "Je file." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Depuis que la Pyramide est éteinte, je vends de la vraie nuit. Ça part comme des petits pains.",
+        "reponses": [
+          {
+            "texte": "Il ne t'en manque pas une ?",
+            "vers": "offre-ali-baba-et-les-quarante-valeurs",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ali-baba-et-les-quarante-valeurs", "etat": "jamais" },
+                { "type": "niveau", "min": 36 }
+              ]
+            }
+          },
+          {
+            "texte": "Il ne t'en manque pas une ?",
+            "vers": "plus-tard-ali-baba-et-les-quarante-valeurs",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ali-baba-et-les-quarante-valeurs", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 36 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "sables-d-olonne.etal" }] },
+          { "texte": "Récite-moi tes quarante valeurs.", "vers": "bavardage-1" },
+          { "texte": "Bonne journée !" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Bienvenue chez Ali Baba ! Quarante valeurs sûres : la franchise, la fraîcheur, le beurre, et trente-sept autres.",
+        "reponses": [
+          {
+            "texte": "Il ne t'en manque pas une ?",
+            "vers": "offre-ali-baba-et-les-quarante-valeurs",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ali-baba-et-les-quarante-valeurs", "etat": "jamais" },
+                { "type": "niveau", "min": 36 }
+              ]
+            }
+          },
+          {
+            "texte": "Il ne t'en manque pas une ?",
+            "vers": "plus-tard-ali-baba-et-les-quarante-valeurs",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ali-baba-et-les-quarante-valeurs", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 36 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "sables-d-olonne.etal" }] },
+          { "texte": "Récite-moi tes quarante valeurs.", "vers": "bavardage-1" },
+          { "texte": "À bientôt !" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sheherasalade.dialogue",
+    "entrees": [
+      {
+        "noeud": "encours-raconte-moi-des-salades",
+        "condition": { "type": "quete", "quete": "raconte-moi-des-salades", "etat": "encours" }
+      },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "sables-d-olonne" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre-raconte-moi-des-salades",
+        "texte": "J'ai perdu la fin de mon histoire ! Un coup de vent, quatre feuilles envolées, et tout le camp attend depuis trois nuits.",
+        "reponses": [{ "texte": "Et ensuite ?", "vers": "offre-raconte-moi-des-salades-2" }]
+      },
+      {
+        "id": "offre-raconte-moi-des-salades-2",
+        "texte": "Les Cara-vanilles et les Sucricates les ont ramassées. Pour se faire de l'ombre, les ignares !",
+        "reponses": [
+          { "texte": "Je te les rapporte.", "actions": [{ "type": "accepter-quete", "quete": "raconte-moi-des-salades" }] },
+          { "texte": "Je préfère les livres d'images." }
+        ]
+      },
+      {
+        "id": "plus-tard-raconte-moi-des-salades",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 34, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "La laitue entre dans la grotte. Elle se retourne, et là, elle voit… (Elle bâille.) Oh, il est tard.",
+        "reponses": [{ "texte": "Ah non !", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "C'est mon métier, voyons. Si je finis, qui revient demain ?",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Pourquoi cet air perdu ?",
+            "vers": "offre-raconte-moi-des-salades",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "raconte-moi-des-salades", "etat": "jamais" },
+                { "type": "niveau", "min": 34 }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi cet air perdu ?",
+            "vers": "plus-tard-raconte-moi-des-salades",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "raconte-moi-des-salades", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 34 } }
+              ]
+            }
+          },
+          { "texte": "Raconte-moi une histoire !", "vers": "bavardage-1" },
+          { "texte": "À bientôt !" }
+        ]
+      },
+      {
+        "id": "encours-raconte-moi-des-salades",
+        "texte": "Quatre feuilles, vertes, un peu croquantes. Si tu trouves aussi la vinaigrette, je prends.",
+        "reponses": [
+          {
+            "texte": "Pourquoi cet air perdu ?",
+            "vers": "offre-raconte-moi-des-salades",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "raconte-moi-des-salades", "etat": "jamais" },
+                { "type": "niveau", "min": 34 }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi cet air perdu ?",
+            "vers": "plus-tard-raconte-moi-des-salades",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "raconte-moi-des-salades", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 34 } }
+              ]
+            }
+          },
+          { "texte": "Raconte-moi une histoire !", "vers": "bavardage-1" },
+          { "texte": "Je file." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Enfin une vraie nuit, pour de vrais contes ! Le Sparadrap m'en inspire un. C'est collant, mais on s'y attache.",
+        "reponses": [
+          {
+            "texte": "Pourquoi cet air perdu ?",
+            "vers": "offre-raconte-moi-des-salades",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "raconte-moi-des-salades", "etat": "jamais" },
+                { "type": "niveau", "min": 34 }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi cet air perdu ?",
+            "vers": "plus-tard-raconte-moi-des-salades",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "raconte-moi-des-salades", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 34 } }
+              ]
+            }
+          },
+          { "texte": "Raconte-moi une histoire !", "vers": "bavardage-1" },
+          { "texte": "Bonne journée !" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Il était une feuille… Assieds-toi, c'est long. Et c'est meilleur quand on ne coupe pas.",
+        "reponses": [
+          {
+            "texte": "Pourquoi cet air perdu ?",
+            "vers": "offre-raconte-moi-des-salades",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "raconte-moi-des-salades", "etat": "jamais" },
+                { "type": "niveau", "min": 34 }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi cet air perdu ?",
+            "vers": "plus-tard-raconte-moi-des-salades",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "raconte-moi-des-salades", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 34 } }
+              ]
+            }
+          },
+          { "texte": "Raconte-moi une histoire !", "vers": "bavardage-1" },
+          { "texte": "À bientôt !" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sarah-masse-miettes.dialogue",
+    "entrees": [
+      {
+        "noeud": "encours-qui-a-croque-le-nez-du-sphinx",
+        "condition": { "type": "quete", "quete": "qui-a-croque-le-nez-du-sphinx", "etat": "encours" }
+      },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "sables-d-olonne" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre-qui-a-croque-le-nez-du-sphinx",
+        "texte": "Moi, non. Le Sphinx, si : son nez ! Quelqu'un l'a croqué, et il a mis des miettes PARTOUT. Sur MON désert.",
+        "reponses": [{ "texte": "Et ensuite ?", "vers": "offre-qui-a-croque-le-nez-du-sphinx-2" }]
+      },
+      {
+        "id": "offre-qui-a-croque-le-nez-du-sphinx-2",
+        "texte": "Les Scorpi-oignons en ont plein les pinces. Rapporte-m'en trois : je reconnaîtrais une miette entre mille.",
+        "reponses": [
+          {
+            "texte": "Une enquête ? J'en suis !",
+            "actions": [{ "type": "accepter-quete", "quete": "qui-a-croque-le-nez-du-sphinx" }]
+          },
+          { "texte": "Pas aujourd'hui, j'ai déjà du pain sur la planche." }
+        ]
+      },
+      {
+        "id": "plus-tard-qui-a-croque-le-nez-du-sphinx",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 32, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Je recommence. Mais lui et moi, on se respecte : il fait les matins, je fais les après-midi.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Tu as perdu quelque chose ?",
+            "vers": "offre-qui-a-croque-le-nez-du-sphinx",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "qui-a-croque-le-nez-du-sphinx", "etat": "jamais" },
+                { "type": "niveau", "min": 32 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu as perdu quelque chose ?",
+            "vers": "plus-tard-qui-a-croque-le-nez-du-sphinx",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "qui-a-croque-le-nez-du-sphinx", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 32 } }
+              ]
+            }
+          },
+          { "texte": "Et quand il y a du vent ?", "vers": "bavardage-1" },
+          { "texte": "À bientôt !" }
+        ]
+      },
+      {
+        "id": "encours-qui-a-croque-le-nez-du-sphinx",
+        "texte": "Alors, ces miettes ? Regarde sous les Scorpi-oignons. Pas avec les mains.",
+        "reponses": [
+          {
+            "texte": "Tu as perdu quelque chose ?",
+            "vers": "offre-qui-a-croque-le-nez-du-sphinx",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "qui-a-croque-le-nez-du-sphinx", "etat": "jamais" },
+                { "type": "niveau", "min": 32 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu as perdu quelque chose ?",
+            "vers": "plus-tard-qui-a-croque-le-nez-du-sphinx",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "qui-a-croque-le-nez-du-sphinx", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 32 } }
+              ]
+            }
+          },
+          { "texte": "Et quand il y a du vent ?", "vers": "bavardage-1" },
+          { "texte": "Je file." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Le Sparadrap laissait des bouts de bande partout. Je les ai gardés : on ne trouve pas mieux pour ramasser les miettes.",
+        "reponses": [
+          {
+            "texte": "Tu as perdu quelque chose ?",
+            "vers": "offre-qui-a-croque-le-nez-du-sphinx",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "qui-a-croque-le-nez-du-sphinx", "etat": "jamais" },
+                { "type": "niveau", "min": 32 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu as perdu quelque chose ?",
+            "vers": "plus-tard-qui-a-croque-le-nez-du-sphinx",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "qui-a-croque-le-nez-du-sphinx", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 32 } }
+              ]
+            }
+          },
+          { "texte": "Et quand il y a du vent ?", "vers": "bavardage-1" },
+          { "texte": "Bonne journée !" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Vingt ans que je balaie le désert. Et regarde le résultat ! (Elle montre un carré très propre, grand comme une nappe.)",
+        "reponses": [
+          {
+            "texte": "Tu as perdu quelque chose ?",
+            "vers": "offre-qui-a-croque-le-nez-du-sphinx",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "qui-a-croque-le-nez-du-sphinx", "etat": "jamais" },
+                { "type": "niveau", "min": 32 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu as perdu quelque chose ?",
+            "vers": "plus-tard-qui-a-croque-le-nez-du-sphinx",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "qui-a-croque-le-nez-du-sphinx", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 32 } }
+              ]
+            }
+          },
+          { "texte": "Et quand il y a du vent ?", "vers": "bavardage-1" },
+          { "texte": "À bientôt !" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sardrine-alhuile.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "sables-d-olonne" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Le Sparadrap. Au début, il tenait une petite boutique. Maintenant, il la tient vraiment : elle est collée.",
+        "reponses": [{ "texte": "Raconte.", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "S'il te propose de devenir Adhérent, dis non. Et si c'est trop tard, appelle un ami. Ou une allumette.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Je file." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "sables-d-olonne.guichet" }] },
+          { "texte": "Il y a quoi, là-dedans ?", "vers": "bavardage-1" },
+          { "texte": "Bonne journée !" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "La Pyramide est vide ! J'ai enfin une chambre à moi. J'y ai mis mon lit : il tient tout juste, debout.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "sables-d-olonne.guichet" }] },
+          { "texte": "Il y a quoi, là-dedans ?", "vers": "bavardage-1" },
+          { "texte": "À bientôt !" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Halte ! Ici, on entre un par un, tête-bêche, et sans faire de vagues. Clé obligatoire.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "sables-d-olonne.guichet" }] },
+          { "texte": "Il y a quoi, là-dedans ?", "vers": "bavardage-1" },
+          { "texte": "Je file." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sphinx.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "sables-d-olonne" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "« Je suis au milieu du désert, et pourtant on me trouve à la fin du dessert. »",
+        "reponses": [{ "texte": "Le café ?", "vers": "bavardage-1-non-1" }, { "texte": "La lettre R ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "« Presque ! La faim. » Il triche un peu. Il est très vieux.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1-non-1",
+        "texte": "Le café ? Dans un désert ? Et pourquoi pas une terrasse ?",
+        "reponses": [{ "texte": "Voyons…", "vers": "bavardage-1" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [{ "texte": "Une petite devinaigrette ?", "vers": "bavardage-1" }, { "texte": "Je file." }]
+      },
+      {
+        "id": "libere",
+        "texte": "Le Sphinx dit que la nuit est belle. Il dit aussi « Atchoum », mais ça, c'est personnel.",
+        "reponses": [{ "texte": "Une petite devinaigrette ?", "vers": "bavardage-1" }, { "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "accueil",
+        "texte": "Le Sphinx parle du nez. Enfin, il n'en a plus, alors je traduis. Il dit : « Atchoum. » C'est sa devinaigrette la plus facile.",
+        "reponses": [{ "texte": "Une petite devinaigrette ?", "vers": "bavardage-1" }, { "texte": "À bientôt !" }]
+      }
+    ]
+  },
+  {
+    "id": "compagnon-du-tour-sables-d-olonne.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "Mmmpf ! Mmmpf mpf !", "reponses": [{ "texte": "Bonne journée !" }] }]
+  }
+]

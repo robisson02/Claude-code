@@ -1,8 +1,8 @@
 // Les dernières touches : réparations (tout le sol se rejoint), matières en fondu, petits décors, et la carte finale.
 import type { CarteJouable } from '../../types/api';
-import { MATIERE_PLANCHES, tirer } from './catalogue';
+import { COMMUNS, MATIERE_PLANCHES, MATIERE_TAPIS, matiereDuPont, tirer } from './catalogue';
 import type { Ebauche } from './ebauche';
-import { CASES, COINS, COTE, COTE_COINS, CU, CV, KU, KV, N, TOUR, VOISINES, caseDe, indice, lisse, xDe, yDe } from './geometrie';
+import { CASES, COINS, COTE, COTE_COINS, CU, CV, KU, KV, N, N_COINS, TOUR, UM, VM, VOISINES, caseDe, indice, lisse, xDe, yDe } from './geometrie';
 import { ARENE, BORDURE, CHEMIN, EAU, GUE, MASSE, PLEIN, PONT, RANGS_MAX, RESERVE, SOL, SORTIE, STRUCTURE, VIDE } from './toile';
 import { distanceTrace } from './traces';
 
@@ -78,7 +78,7 @@ function boucher(e: Ebauche, i: number): void {
  */
 export function eclaircir(e: Ebauche): number {
   const { t } = e; let coupes = 0;
-  for (let tour = 0; tour < 4; tour++) {
+  for (let tour = 0; tour < 9; tour++) {
     const trop = decorsMalPlaces(e);
     if (!trop.length) break;
     for (const i of trop) { t.retirer(i); coupes++; }
@@ -95,7 +95,7 @@ export function retirerOrphelins(e: Ebauche): void {
     for (let k = p.i * 4; k < p.i * 4 + 4; k++) { const q = VOISINES[k]!; if (q >= 0 && t.pose(q)?.genre === p.genre) suite = true; }
     if (!suite && !t.a(p.i, MASSE)) { t.retirer(p.i); n++; }
   }
-  if (n) relierLeSol(e);
+  if (n) { relierLeSol(e); eclaircir(e); }
 }
 /** Une case de chaque décor qui gêne : troisième rang, ou collé à un chemin. */
 export function decorsMalPlaces(e: Ebauche): number[] {
@@ -143,7 +143,7 @@ function percer(e: Ebauche, de: number): void {
   for (let i = but; i >= 0; i = prec[i]!) {
     if (t.dessus[i]) t.retirer(i);
     if (t.t[i] !== SOL) {
-      t.franche[i] = t.t[i] === PLEIN ? '' : MATIERE_PLANCHES;
+      t.franche[i] = t.t[i] === PLEIN ? '' : matiereDuPont(e.ctx.biome.style);
       if (t.t[i] !== PLEIN) t.marquer(i, PONT);
       t.t[i] = SOL;
     }
@@ -176,27 +176,62 @@ export function peindreSols(e: Ebauche): void {
   if (e.ctx.plan) for (const m of new Set([sols.second, sols.tiers, sols.chemin])) if (m !== sols.base && CASES.some(i => t.franche[i] === m)) t.peindreCases(m, i => t.franche[i] === m, 1);
 }
 
-/** Une case d'eau est toujours peinte entière ; cette couche dit seulement comment l'eau mouille ses rives. Pas de fondu au pied d'une berge haute. */
+/**
+ * La couche d'eau, tout ou rien : ou bien elle couvre toutes les cases d'eau de la carte et déborde un peu sur leurs rives, ou bien elle manque et l'eau suit
+ * le bord des cases (quais, canaux, berges hautes). Aux gués elle reste mince : on voit le fond.
+ */
 function coucheEau(e: Ebauche): void {
-  const { t, sols, style } = e, vu = new Uint8Array(N);
-  let c: Float32Array | null = null;
-  const mouiller = (i: number, p: number): void => {
-    c ??= t.couche(sols.eau);
-    const k = i + ((i / COTE) | 0);
-    for (const q of [k, k + 1, k + COTE_COINS, k + COTE_COINS + 1]) c[q] = Math.min(1, Math.max(c[q]!, p) + 0.06);
-  };
-  if (!style.bergesFranches) for (const i of CASES) {
-    if (t.t[i] !== EAU || vu[i]) continue;
-    const nappe = [i]; let rives = 0, hautes = 0; vu[i] = 1;
-    for (let k = 0; k < nappe.length; k++) for (let j = nappe[k]! * 4; j < nappe[k]! * 4 + 4; j++) {
-      const q = VOISINES[j]!;
-      if (q < 0) continue;
-      if (t.t[q] === EAU) { if (!vu[q]) { vu[q] = 1; nappe.push(q); } } else if (t.t[q] !== VIDE) { rives++; if (t.relief[q]! > t.relief[nappe[k]!]!) hautes++; }
+  const { t, sols, style } = e;
+  if (style.bergesFranches) return;
+  const eau = (i: number): boolean => t.t[i] === EAU || t.franche[i] === sols.eau, mouilles = new Uint8Array(N_COINS), secs = new Uint8Array(N_COINS), hautes = new Uint8Array(N_COINS), gues = new Uint8Array(N_COINS);
+  let rives = 0, falaises = 0;
+  for (const i of CASES) {
+    const k = i + ((i / COTE) | 0);                        // coin (x, y) de la case
+    if (t.a(i, GUE) && t.t[i] === SOL) for (const d of QUATRE_COINS) gues[k + d] = 1;
+    if (!eau(i)) { if (t.t[i] !== VIDE) for (const d of QUATRE_COINS) secs[k + d]!++; continue; }
+    for (const d of QUATRE_COINS) mouilles[k + d] = 1;
+    for (let d = 0; d < 4; d++) {
+      const q = VOISINES[i * 4 + d]!;
+      if (q < 0 || eau(q) || t.t[q] === VIDE) continue;
+      rives++;
+      if (t.relief[q]! > t.relief[i]!) { falaises++; for (const c of COINS_COTE[d]!) hautes[k + c] = 1; }
     }
-    if (hautes <= rives * 0.4) for (const q of nappe) mouiller(q, 0.74);
   }
-  for (const i of CASES) if (t.a(i, GUE) && t.t[i] === SOL) mouiller(i, 0.52);
+  if (!rives || falaises > rives * 0.4) return;
+  const c = t.couche(sols.eau);
+  for (const k of COINS) c[k] = mouilles[k] ? (gues[k] ? 0.62 : hautes[k] ? 0.55 : RIVE[secs[k]!]!) : gues[k] ? 0.47 : 0;
+  // Une langue de terre, ou un filet d'eau, d'une case de large n'a que des rives : l'une se noierait, l'autre s'interromprait
+  for (const i of CASES) if (!eau(i) && t.t[i] !== VIDE && !t.a(i, GUE | PONT)) { const k = i + ((i / COTE) | 0); if (QUATRE_COINS.reduce((s, d) => s + c[k + d]!, 0) > 2) for (const d of QUATRE_COINS) c[k + d] = Math.min(c[k + d]!, 0.44); }
+  for (const i of CASES) if (eau(i)) { const k = i + ((i / COTE) | 0); if (QUATRE_COINS.every(d => c[k + d]! < 0.75)) for (const d of QUATRE_COINS) if (c[k + d]! > 0.5) c[k + d] = 0.7; }
 }
+/** Poids de l'eau à un coin qu'elle touche, selon le nombre de cases sèches autour : le bord de l'eau passe à la limite des cases, on voit où l'on marche. */
+const RIVE = [0.98, 0.62, 0.57, 0.54] as const;
+/** Ce que le rendu sait peindre : trois matières fondues en plus de l'eau, et une seule à bord net. */
+const COUCHES_MAX = 3;
+/**
+ * Garde nette la matière où l'on marche (planches, tapis) ; la roche des hauteurs, puis ce qu'un plan demande en plus, passent en couches qui couvrent
+ * exactement leurs cases. S'il y a trop de couches, la moins étendue des taches du pays s'en va.
+ */
+function tenirDansLeRendu(e: Ebauche): void {
+  const { t, sols } = e, n = new Map<string, number>(), surQuoi = [MATIERE_PLANCHES, MATIERE_TAPIS];
+  // Un pays dont le chemin est déjà en planches : son pont prend un autre nom, pour rester net au-dessus de l'eau
+  for (const m of surQuoi) if (m === sols.base || t.couches.has(m)) for (const i of CASES) if (t.franche[i] === m) t.franche[i] = `${m}-pont`;
+  for (const i of CASES) { const m = t.franche[i]; if (m && t.t[i] !== VIDE && m !== sols.base && m !== sols.eau) n.set(m, (n.get(m) ?? 0) + 1); }
+  const rang = (m: string): number => (surQuoi.some(q => m.startsWith(q)) ? 2 : m === sols.flancs ? 0 : 1);
+  const [nette] = [...n.keys()].filter(m => !t.couches.has(m)).sort((a, b) => rang(b) - rang(a) || n.get(b)! - n.get(a)!);
+  for (const m of n.keys()) {
+    if (m === nette) continue;
+    const c = t.couche(m), dedans = new Uint8Array(N_COINS), autour = new Uint8Array(N_COINS);
+    for (const i of CASES) if (t.t[i] !== VIDE) for (const d of QUATRE_COINS) { const k = i + ((i / COTE) | 0) + d; autour[k]!++; if (t.franche[i] === m) dedans[k]!++; }
+    for (const k of COINS) if (dedans[k]) c[k] = Math.max(c[k]!, dedans[k] === autour[k] ? 0.98 : 0.66);
+  }
+  const poids = (m: string): number => t.couches.get(m)!.reduce((s, x) => s + x, 0);
+  const taches = [...new Set([sols.second, sols.tiers])].filter(m => t.couches.has(m) && !n.has(m)).sort((a, b) => poids(a) - poids(b));
+  while (taches.length && [...t.couches.keys()].filter(m => m !== sols.eau && m !== sols.base).length > COUCHES_MAX) t.couches.delete(taches.shift()!);
+}
+
+/** Les quatre coins d'une case, puis les deux qu'elle partage avec sa voisine de chaque côté (+x, +y, −x, −y). */
+const QUATRE_COINS = [0, 1, COTE_COINS, COTE_COINS + 1] as const, COINS_COTE = [[1, COTE_COINS + 1], [COTE_COINS, COTE_COINS + 1], [0, COTE_COINS], [0, 1]] as const;
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Petits décors
@@ -205,6 +240,8 @@ function coucheEau(e: Ebauche): void {
 /** Sème touffes, fleurs et cailloux : au pied des masses, au bord des chemins et de l'eau, par petites familles. */
 export function semer(e: Ebauche, pris?: Uint8Array): void {
   const { t, alea, cat, style, bruit } = e;
+  // Des pierres basses dans l'eau, de part et d'autre d'un gué : on voit de loin par où passer
+  for (const i of CASES) if (t.t[i] === EAU && !t.dessus[i] && !pris?.[i] && [0, 1, 2, 3].some(d => { const q = VOISINES[i * 4 + d]!; return q >= 0 && t.t[q] === SOL && t.a(q, GUE); }) && alea.chance(0.7)) t.poser(COMMUNS.pierresGue, i, { flou: 5 });
   if (!cat.ambiance.length || style.ambiance <= 0) return;
   const familles = cat.ambiance;
   for (const i of CASES) {
@@ -231,6 +268,7 @@ export type CarteSansVie = Omit<CarteJouable, 'sorties' | 'departs' | 'recoltes'
 
 export function exporter(e: Ebauche): CarteSansVie {
   const { t, ctx, sols } = e;
+  tenirDansLeRendu(e);
   coucheEau(e);
   // Ordre de peinture : la seconde matière, la troisième, le chemin, l'eau par-dessus.
   const autres = [sols.second, sols.tiers, ...t.couches.keys()].filter(m => m !== sols.chemin && m !== sols.eau);
@@ -246,13 +284,17 @@ export function exporter(e: Ebauche): CarteSansVie {
     return m;
   };
   const poses = t.poses.filter(p => p !== null).sort((a, b) => CV[a.i]! - CV[b.i]! || CU[a.i]! - CU[b.i]!);
-  let u0 = 99, u1 = -99, v0 = 99, v1 = -99;
-  for (const i of CASES) if (t.t[i] !== VIDE) { u0 = Math.min(u0, CU[i]!); u1 = Math.max(u1, CU[i]!); v0 = Math.min(v0, CV[i]!); v1 = Math.max(v1, CV[i]!); }
+  // La boîte : tout l'écran dehors, même au bord du vide ; un lieu clos et deux cases de vide autour. Au-delà, le rendu prolonge ce qu'il y trouve.
+  const clos = ctx.role === 'salle' || ctx.role === 'boss' || ctx.role === 'interieur';
+  let u0 = -UM, u1 = UM, v0 = 0, v1 = VM;
+  if (clos || ctx.plan) {
+    u0 = 99; u1 = -99; v0 = 99; v1 = -99;
+    for (const i of CASES) if (t.t[i] !== VIDE) { u0 = Math.min(u0, CU[i]! - 2); u1 = Math.max(u1, CU[i]! + 2); v0 = Math.min(v0, CV[i]! - 2); v1 = Math.max(v1, CV[i]! + 2); }
+  }
   const melange = couches.map(({ matiere, c }) => ({
     matiere,
     poids: Array.from({ length: COTE_COINS }, (_, y) => Array.from({ length: COTE_COINS }, (_, x) => rond2(c[y * COTE_COINS + x]!)))
   }));
-  const clos = ctx.role === 'salle' || ctx.role === 'boss' || ctx.role === 'interieur';
   return {
     id: ctx.id, nom: ctx.nom, zone: ctx.zone, role: ctx.role, largeur: COTE, hauteur: COTE,
     terrain: grille<(typeof TERRAIN)[number]>(i => TERRAIN[t.t[i]!]!, 'vide'),

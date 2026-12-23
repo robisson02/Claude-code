@@ -1,14 +1,14 @@
 // Les Commandes : proposition, choix, bonus, et contrôle en direct pendant le combat.
-import { borne, refus, reussite } from './base';
+import { borne, refus, reussite, typo } from './base';
 import { nombre, trouver } from './combattants';
 import { COMMANDES, CONST } from './constantes';
 import type { Acteur, Coup, Etat } from './interne';
 import type { Evenement, ResultatAction } from './types';
 
-/** Ce qui dépend du nombre d'artisans : le Minuteur (seul le solo peut le couper) et le bonus de chaque Commande. */
+/** Le Minuteur suit le réglage du joueur (il joue toute sa brigade, personne d'autre n'attend) ; le bonus de chaque Commande dépend du nombre d'artisans. */
 export function regler(etat: Etat): void {
   const nbA = nombre(etat, 'artisan'), nbM = nombre(etat, 'monstre'), k = etat.commande;
-  etat.minuteur.actif = etat.options.minuteur !== false || nbA > 1;
+  etat.minuteur.actif = etat.options.minuteur !== false;
   if (!k) return;
   for (const id of k.proposees) {
     const b = COMMANDES[id]!.difficulte * Math.sqrt(Math.max(1, nbM) / Math.max(1, nbA));
@@ -39,7 +39,7 @@ export function violerCommande(etat: Etat, id: string, c: Acteur | null, ev: Eve
   if (!k || k.choisie !== id || !k.respectee) return;
   const def = COMMANDES[id]!;
   k.respectee = false;
-  k.raison = def.nom + ' : ' + fait;
+  k.raison = typo(def.nom + ' : ' + fait);
   ev.push({ type: 'commande', commande: id, respectee: false, par: c ? c.id : null, raison: k.raison, regle: def.regle });
 }
 /** Un monstre est tombé : « À la chaîne » et « Fait main ». Les renforts d'un boss ne comptent pas. */

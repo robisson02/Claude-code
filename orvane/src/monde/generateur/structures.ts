@@ -3,7 +3,7 @@ import { COMMUNS, type Modele, tirer } from './catalogue';
 import { type Arene, type Ebauche, type Rect, casesRect, centreRect, occuper, rectLibre } from './ebauche';
 import { CASES, COTE, CU, CV, TOUR, VOISINES, indice, indiceUV, paveDe, xDe, yDe } from './geometrie';
 import { massif } from './formes';
-import { ACCES, ARENE, BORDURE, PLEIN, RESERVE, SOL, STRUCTURE } from './toile';
+import { ACCES, ARENE, PLEIN, RESERVE, SOL, STRUCTURE } from './toile';
 import type { Trace } from './traces';
 
 const proche = (u: number, v: number): number => { const a = Math.round(u), b = Math.round(v); return indiceUV(a, b + ((a + b) & 1)); };
@@ -111,7 +111,7 @@ export function rangDEtals(e: Ebauche, n: number, pres: Arene): number {
 
 /** Un établi et un Four banal au bord de la place, du côté du fond. */
 export function equiperVillage(e: Ebauche, a: Arene): void {
-  const { t, alea, cat } = e;
+  const { t, alea } = e;
   const bord = (n: number, haut: boolean): number => {
     let mieux = -1, note = -Infinity;
     for (const i of CASES) {
@@ -136,7 +136,6 @@ export function equiperVillage(e: Ebauche, a: Arene): void {
     e.places.push({ genre: 'etabli', i: acces });
     e.pris.push({ u: CU[etabli]!, v: CV[etabli]!, r: 1.01 });
   }
-  void cat;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

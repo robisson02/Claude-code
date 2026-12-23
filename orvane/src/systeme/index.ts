@@ -10,6 +10,7 @@ import {
   artisanActif, brigade, changerOptions, choisirTitre, confier, creerArtisan, definirBrigade, mener, nouveauCompte, peutCreerArtisan, supprimerArtisan
 } from './compte';
 import { acheterAuComptoir, articlesDuComptoir, comptoir, mettreEnVente, prixConseille, retirerAnnonce, tournerComptoir } from './comptoir';
+import { combatConcours, concours } from './concours';
 import { evaluer, expliquer } from './conditions';
 import { utiliserObjet } from './consommables';
 import { xpNiveau } from './courbes';
@@ -28,6 +29,7 @@ import {
   abandonnerQuete, accepterQuete, empechementQuete, marqueurPnj, progression, quetesARendre, quetesEnCours, quetesProposees, suivreQuete, terminerQuete
 } from './quetes';
 import { chargerCompte, importerAncien } from './sauvegarde';
+import { arreterService, choisirService, combatService, commencerService, serviceSansFin } from './service';
 import { barre, choisirSort, coupDOutilDe, objetsDeCombat, rangerBarre, raisonVerrou, sortsConnus, sortsEquipes } from './sorts';
 import { pointsDeSucces, succes, titres } from './succes';
 import { allumerFour, arriver, avancerTemps, lieuDeRepos, retourAuFour, voyagerParFour } from './voyage';
@@ -60,7 +62,8 @@ const enPlus = {
   expliquer, quetesEnCours, quetesARendre, empechementQuete, abandonnerQuete, suivreQuete, marqueurPnj, noeudDialogue, texteRecompenses, rencontrer,
   arriver, allumerFour, voyagerParFour, retourAuFour, lieuDeRepos, avancerTemps,
   visite, difficulteOuverte, sortirDonjon, combatDonjon,
-  livrerCommande, bonusDuJour, ficheDuJour
+  livrerCommande, bonusDuJour, ficheDuJour,
+  serviceSansFin, commencerService, choisirService, combatService, arreterService, concours, combatConcours
 };
 
 export const systeme = { ...contrat, ...enPlus };

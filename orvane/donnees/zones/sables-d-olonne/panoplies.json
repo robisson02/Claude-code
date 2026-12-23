@@ -1,0 +1,22 @@
+[
+  {
+    "id": "panoplie-gens-du-dessert",
+    "nom": "Panoplie des Gens du Dessert",
+    "niveau": 40,
+    "pieces": ["cheche-midi", "djellabaguette", "palmier-d-or", "bague-datte", "taille-de-sablier", "babouches-a-nourrir"],
+    "bonus": {
+      "2": { "E": 9, "victuailles": 22 },
+      "3": { "E": 17, "victuailles": 44 },
+      "4": { "E": 26, "victuailles": 66 },
+      "5": { "E": 35, "victuailles": 87 },
+      "6": { "E": 44, "victuailles": 109 }
+    }
+  },
+  {
+    "id": "panoplie-toute-la-bande",
+    "nom": "Panoplie de Toute la Bande",
+    "niveau": 40,
+    "pieces": ["bande-a-part", "bande-dessinee", "bande-annonce", "contrebande"],
+    "bonus": { "2": { "T": 11, "rideau": 2 }, "3": { "T": 22, "rideau": 4 }, "4": { "T": 34, "rideau": 6 } }
+  }
+]

@@ -102,6 +102,8 @@ export function artisanActif(compte: Compte): Artisan {
   if (!a) throw new Error('Ce compte n\'a pas encore d\'artisan');
   return a;
 }
+/** Niveau moyen, pour des adversaires à sa mesure. */
+export const niveauMoyen = (artisans: readonly Artisan[]): number => Math.round(artisans.reduce((s, a) => s + a.niveau, 0) / artisans.length) || 1;
 /** La brigade, le meneur en premier. */
 export function brigade(compte: Compte): Artisan[] {
   if (!compte.artisans.length) return [];

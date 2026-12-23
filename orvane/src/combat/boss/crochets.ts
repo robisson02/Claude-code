@@ -1,7 +1,7 @@
 // Le moteur appelle ici la mécanique du boss, aux moments prévus par MecaniqueBoss (types.ts). Règles communes à tous les crochets :
 // le boss est debout, on n'est pas dans un aperçu, et une erreur du module devient un avertissement (le combat continue).
 import type { Case, ElementSort } from '../../types/commun';
-import { bas, borne, copieCase, refus, reussite } from '../base';
+import { bas, borne, copieCase, refus, reussite, typo } from '../base';
 import { trouver, verifActif } from '../combattants';
 import { casesZone } from '../grille';
 import type { Acteur, Coup, Etat, Sort } from '../interne';
@@ -62,7 +62,7 @@ export function modifierDegats(etat: Etat, cible: Acteur, valeur: number, coup: 
   const r = appeler(etat, [], (m, ctx) => m.modifierDegats!(ctx, infos(etat, cible, valeur, coup)), { muet: true });
   if (r === undefined || r === null) return null;
   const v = typeof r === 'number' ? r : r.valeur;
-  return { valeur: Number.isFinite(v) ? Math.max(0, bas(v)) : valeur, ...(typeof r === 'number' ? {} : { raison: r.raison }) };
+  return { valeur: Number.isFinite(v) ? Math.max(0, bas(v)) : valeur, ...(typeof r === 'number' ? {} : { raison: typo(r.raison) }) };
 }
 export function apresDegats(etat: Etat, cible: Acteur, valeur: number, perdu: number, avant: number, ou: Case | null, coup: Coup, ev: Evenement[]): void {
   if (etat.boss) appeler(etat, ev, (m, ctx) => m.apresDegats?.(ctx, { ...infos(etat, cible, valeur, coup), perdu, avant, ou }), { tombe: cible });
@@ -76,11 +76,11 @@ export function noterElement(etat: Etat, source: string | null, element: Element
   if (!etat.boss || element === 'N' || trouver(etat, source)?.camp !== 'artisans') return;
   ((etat.boss.memoire as Notes).elements ??= {})[element] = true;
 }
-export function noterObjet(etat: Etat, ref: string): void {
+export function noterObjet(etat: Etat, ref: string, repas: boolean): void {
   if (!etat.boss) return;
   const m = etat.boss.memoire as Notes, o = (m.objets ??= {});
   o[ref] = (o[ref] ?? 0) + 1;
-  if (ref === 'pain-de-route') (m.defis ??= {})['sans-pain'] = false;
+  if (repas) (m.defis ??= {})['sans-pain'] = false;
 }
 /** Vrai si le module garde ce combattant debout (il lui reste alors au moins 1 Victuaille). */
 export function avantChute(etat: Etat, c: Acteur, ev: Evenement[]): boolean {
@@ -108,7 +108,7 @@ export function actionsDuBoss(etat: Etat, id: string): ActionDeBoss[] {
   const liste = appeler(etat, [], (m, ctx) => m.actionsJoueur?.(ctx, enPublic(c)), { muet: true }) ?? [], r = verifActif(etat, id);
   return liste.map(a => {
     const raison = r ?? (a.disponible ? (c.cm < a.cm ? 'Pas assez de coups de main (' + a.cm + ' CM)' : null) : a.raison ?? 'Pas maintenant');
-    return { id: a.id, nom: a.nom, cm: a.cm, disponible: !raison, texte: a.texte, ...(raison ? { raison } : {}) };
+    return { id: a.id, nom: typo(a.nom), cm: a.cm, disponible: !raison, texte: typo(a.texte), ...(raison ? { raison: typo(raison) } : {}) };
   });
 }
 /** L'action que le module conseille à un artisan joué par l'ordinateur, ou null. */

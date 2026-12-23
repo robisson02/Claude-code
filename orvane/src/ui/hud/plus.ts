@@ -1,0 +1,35 @@
+// La feuille « Plus » : tout ce qui n'a pas sa place dans la barre du bas. Une tuile par panneau, avec sa nouvelle du jour.
+import { definirPanneau, ouvrirPanneau, panneauExiste } from '../panneaux';
+import { h } from '../dom';
+import { fr } from '../composants';
+import { iconeUi } from '../../rendu/icones';
+import { nombre, pluriel } from '../../noyau/textes';
+import { jeu } from '../../noyau/jeu';
+import { systeme } from '../../systeme';
+import type { Artisan, Compte } from '../../types/etat';
+
+interface Tuile { nom: string; titre: string; icone: string; detail(c: Compte, a: Artisan): string; vif?(c: Compte, a: Artisan): boolean; si?(c: Compte): boolean }
+const vendues = (c: Compte): number => c.monde.comptoir.annonces.filter(a => a.vendu !== undefined).length;
+const TUILES: Tuile[] = [
+  { nom: 'commande', titre: 'Commande du jour', icone: 'menu-calendrier', detail: c => (systeme.commandeDuJour(c).faite ? 'Livrée, à demain !' : `À livrer : ${systeme.commandeDuJour(c).objet.nom}`), vif: c => !systeme.commandeDuJour(c).faite },
+  { nom: 'metiers', titre: 'Métiers', icone: 'menu-metiers', detail: (_, a) => { const l = Object.values(a.metiers); return l.length ? `Meilleur : niveau ${Math.max(...l.map(m => m!.niveau))}` : 'Récolter, fabriquer'; } },
+  { nom: 'brigade', titre: 'Brigade', icone: 'menu-brigade', detail: c => pluriel(c.brigade.length, 'artisan') },
+  { nom: 'comptoir', titre: 'Comptoir', icone: 'menu-comptoir', detail: c => (vendues(c) ? `${pluriel(vendues(c), 'vente')} à encaisser` : 'Vendre aux autres'), vif: c => vendues(c) > 0, si: c => c.monde.cartesVues.length > 1 },
+  { nom: 'bestiaire', titre: 'Bestiaire', icone: 'menu-bestiaire', detail: () => 'Qui craint quoi' },
+  { nom: 'succes', titre: 'Succès', icone: 'menu-succes', detail: c => { const { points, total } = systeme.pointsDeSucces(c); return `${nombre(points)} points sur ${nombre(total)}`; } },
+  { nom: 'concours', titre: 'Concours', icone: 'ui-epee', detail: c => `Cote ${nombre(c.monde.concours.cote)}` },
+  { nom: 'service', titre: 'Service sans fin', icone: 'ui-sablier', detail: c => (c.monde.serviceSansFin.meilleurEtage ? `Record : étage ${c.monde.serviceSansFin.meilleurEtage}` : 'Jusqu’où tiendras-tu ?') },
+  { nom: 'lexique', titre: 'Lexique', icone: 'menu-aide', detail: () => 'Tous les mots du jeu' },
+  { nom: 'reglages', titre: 'Réglages', icone: 'menu-reglages', detail: () => 'Son, vitesse, sauvegarde' }
+];
+export const nouvelles = (c: Compte, a: Artisan): number => TUILES.filter(t => panneauExiste(t.nom) && (t.si?.(c) ?? true) && t.vif?.(c, a)).length;
+
+definirPanneau({
+  nom: 'plus', titre: 'Et aussi…', icone: 'menu-plus', forme: 'feuille',
+  rendre(c) {
+    const { compte, artisan } = jeu;
+    c.corps.append(h('div.tuiles', null, TUILES.filter(t => panneauExiste(t.nom) && (t.si?.(compte) ?? true)).map(t => h('button.tuile', {
+      type: 'button', data: { cle: `tuile-${t.nom}` }, onclick: () => { c.fermer(); void ouvrirPanneau(t.nom); }
+    }, h('span.tuile__icone', null, iconeUi(t.icone, 42)), h('strong', null, t.titre), h('small', null, fr(t.detail(compte, artisan))), t.vif?.(compte, artisan) ? h('span.tuile__neuf', { 'aria-label': 'du nouveau' }) : null))));
+  }
+});

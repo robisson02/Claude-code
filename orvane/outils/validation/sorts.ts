@@ -33,8 +33,11 @@ type TypeChamp = 'texte' | 'nombre' | 'objet' | 'liste' | 'oui-non' | 'texte?' |
 const CHAMPS: Record<string, TypeChamp> = {
   id: 'texte', nom: 'texte', classe: 'texte?', emplacement: 'nombre?', declinaisonDe: 'texte?', niveau: 'nombre', element: 'texte', cm: 'nombre', rayon: 'objet',
   lancer: 'texte', vue: 'oui-non', cible: 'texte', parTour: 'nombre', parCible: 'nombre', relance: 'nombre', relanceInitiale: 'nombre', plafondPose: 'nombre',
-  maitre: 'nombre', zone: 'objet', touche: 'texte', effets: 'liste', texte: 'texte', change: 'texte', priorite: 'nombre'
+  maitre: 'nombre', zone: 'objet', touche: 'texte', effets: 'liste', texte: 'texte', change: 'texte', priorite: 'nombre', icone: 'texte'
 };
+/** Images communes des sorts de monstres (art/listes/icones-sorts.json). */
+export const ICONES_SORTS: readonly string[] = ['griffes', 'morsure', 'charge', 'jet', 'crachat', 'cri', 'venin', 'racines', 'carapace', 'soin', 'renfort', 'regard',
+  'queue', 'etincelle', 'bond', 'gel'];
 /** Toujours exigés, quel que soit le genre de sort. */
 const EXIGES = ['id', 'nom', 'niveau', 'element', 'cm', 'rayon', 'lancer', 'vue', 'cible', 'parTour', 'parCible', 'relance', 'relanceInitiale', 'maitre', 'zone', 'touche', 'effets'];
 const EXIGES_COMMIS = ['id', 'nom', 'element', 'cm', 'rayon', 'cible', 'effets'];
@@ -219,6 +222,7 @@ export function verifierSort(sort: SortDef, genre: GenreSort = 'classe'): Proble
   if (!aDegats && !aSoin && s.maitre) faute('maitre', 'coup de maître sans dégâts ni soin', 'Mets maitre 0.');
   if (!(s.maitre >= 0 && s.maitre <= 25) && s.maitre !== undefined) faute('maitre', `coup de maître à ${s.maitre} %`, 'De 0 à 25.');
 
+  if (s.icone !== undefined && !ICONES_SORTS.includes(s.icone)) faute('icone', `image de sort inconnue « ${s.icone} »`, (suggestion(s.icone, ICONES_SORTS).trim() || `Permises : ${ICONES_SORTS.join(', ')}.`));
   if (monstre) {
     if (s.vue === false && max > 1 && aDegats) avis('vue', 'ce coup traverse les murs : se cacher ne sert plus à rien', 'Mets vue true, sauf si c\'est le sujet du monstre.');
     if (aDegats && s.cm >= 5 && !s.relance && s.parTour !== 1) avis('parTour', `un coup à ${s.cm} CM peut être lancé plusieurs fois par tour`, 'Mets parTour 1.');

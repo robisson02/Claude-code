@@ -1,0 +1,128 @@
+[
+  {
+    "id": "prives-de-desert",
+    "nom": "Privés de désert",
+    "type": "principale",
+    "zone": "sables-d-olonne",
+    "niveau": 34,
+    "donneur": "marchand-de-sables",
+    "prealables": [{ "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }],
+    "resume": "Les néons de la Pyramide brillent toute la nuit : le désert ne dort plus, et le Marchand de Sablés n'a plus un grain pour l'aider. Il faut éteindre tout ça, et décoller celui qui a allumé.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Caramel-Sérail, tenir le Marchand de Sablés éveillé le temps d'une phrase : depuis que les néons de la Pyramide brillent toute la nuit, plus personne ne dort, et lui n'a plus un grain de sable en stock.",
+        "objectifs": [{ "type": "parler", "pnj": "marchand-de-sables" }],
+        "dialogue": "prives-de-desert.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Remplir son sac à Dune-Part et au Désert à la Carte : trois poignées de sablé bien fin, prises sous le nez des Chameaux-mille.",
+        "objectifs": [{ "type": "rapporter", "objet": "poignee-de-sable-fin", "n": 3, "a": "marchand-de-sables" }],
+        "dialogue": "prives-de-desert.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "À Dune-Autre-Part, retrouver le Compagnon du Tour, emballé des pieds à la tête par des bandes collantes, et le déballer sans tirer trop fort.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-sables-d-olonne" }],
+        "dialogue": "prives-de-desert.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Demander au Sphinx comment on entre dans une pyramide sans porte : il répond toujours, mais en devinaigrettes.",
+        "objectifs": [{ "type": "parler", "pnj": "sphinx" }],
+        "dialogue": "prives-de-desert.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Obtenir une Clé à sardines auprès de Sardrine Alhuile, enrouler le couvercle de la Pyramide de Conserves et décoller le Sparadrap de son trône.",
+        "objectifs": [{ "type": "donjon", "donjon": "pyramide-de-conserves" }]
+      },
+      {
+        "id": "e6",
+        "texte": "Retourne voir Le Marchand de Sablés.",
+        "objectifs": [{ "type": "parler", "pnj": "marchand-de-sables" }],
+        "dialogue": "prives-de-desert.e6"
+      }
+    ],
+    "recompenses": {
+      "xp": 3100,
+      "ble": 265,
+      "choix": [
+        { "objet": "cheche-midi", "n": 1 },
+        { "objet": "palmier-d-or", "n": 1 },
+        { "objet": "babouches-a-nourrir", "n": 1 }
+      ]
+    },
+    "chapitre": 6
+  },
+  {
+    "id": "qui-a-croque-le-nez-du-sphinx",
+    "nom": "Qui a croqué le nez du Sphinx ?",
+    "type": "secondaire",
+    "zone": "sables-d-olonne",
+    "niveau": 35,
+    "donneur": "sarah-masse-miettes",
+    "prealables": [],
+    "resume": "Le Sphinx parle du nez depuis qu'il n'en a plus. Suis la piste de miettes de dune en dune avec Sarah Masse-Miettes, et ramène le coupable, ou au moins les restes.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Rapporte à Sarah Masse-Miettes : Miette de nez × 3.",
+        "objectifs": [{ "type": "rapporter", "objet": "miette-de-nez", "n": 3, "a": "sarah-masse-miettes" }],
+        "dialogue": "qui-a-croque-le-nez-du-sphinx.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Parle à Le Marchand de Sablés.",
+        "objectifs": [{ "type": "parler", "pnj": "marchand-de-sables" }],
+        "dialogue": "qui-a-croque-le-nez-du-sphinx.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporte à Sarah Masse-Miettes : Nez du Sphinx.",
+        "objectifs": [{ "type": "rapporter", "objet": "nez-du-sphinx", "n": 1, "a": "sarah-masse-miettes" }],
+        "dialogue": "qui-a-croque-le-nez-du-sphinx.e3"
+      }
+    ],
+    "recompenses": { "xp": 845, "ble": 72, "objets": [{ "objet": "sand-wich", "n": 3 }] }
+  },
+  {
+    "id": "raconte-moi-des-salades",
+    "nom": "Raconte-moi des salades",
+    "type": "secondaire",
+    "zone": "sables-d-olonne",
+    "niveau": 37,
+    "donneur": "sheherasalade",
+    "prealables": [],
+    "resume": "Shéhérasalade a perdu la fin de son histoire, et tout le camp l'attend depuis trois nuits. Retrouve les quatre feuilles envolées, remets-les dans l'ordre et choisis toi-même la dernière phrase.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Rapporte à Shéhérasalade : Feuille envolée × 4.",
+        "objectifs": [{ "type": "rapporter", "objet": "feuille-envolee", "n": 4, "a": "sheherasalade" }],
+        "dialogue": "raconte-moi-des-salades.e1"
+      }
+    ],
+    "recompenses": { "xp": 845, "ble": 70, "objets": [{ "objet": "sand-wich", "n": 3 }] }
+  },
+  {
+    "id": "ali-baba-et-les-quarante-valeurs",
+    "nom": "Ali Baba et les quarante valeurs",
+    "type": "secondaire",
+    "zone": "sables-d-olonne",
+    "niveau": 39,
+    "donneur": "ali-baba-au-rhum",
+    "prealables": [],
+    "resume": "Ali Baba-au-Rhum n'a plus que trente-neuf valeurs sûres : la quarantième est partie en roulant. Rattrape la boule du Scarabeignet et ouvre-la doucement, elle est pleine de confiture, et d'autre chose.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Rapporte à Ali Baba-au-Rhum : Boule en cavale.",
+        "objectifs": [{ "type": "rapporter", "objet": "boule-en-cavale", "n": 1, "a": "ali-baba-au-rhum" }],
+        "dialogue": "ali-baba-et-les-quarante-valeurs.e1"
+      }
+    ],
+    "recompenses": { "xp": 845, "ble": 69, "objets": [{ "objet": "sand-wich", "n": 3 }] }
+  }
+]

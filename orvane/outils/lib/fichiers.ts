@@ -1,7 +1,7 @@
 // Lit donnees/ et docs/casting/ sur le disque pour les outils. Un JSON cassé devient une Error : à chaque outil de le dire.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import type { Casting } from '../validation/contenu';
+import { fichesDuFichier, type Casting } from './casting';
 import { DONNEES, RACINE } from './json';
 
 const CASTING = join(RACINE, 'docs', 'casting');
@@ -37,8 +37,8 @@ export const lireFiches = (): Record<string, unknown> => lireDossier(join(DONNEE
 export function lireCastings(): { fiches: Casting[]; illisibles: { fichier: string; erreur: string }[] } {
   const fiches: Casting[] = [], illisibles: { fichier: string; erreur: string }[] = [];
   for (const [nom, v] of Object.entries(lireDossier(CASTING))) {
-    if (v instanceof Error || !v || typeof (v as Casting).zone !== 'string') illisibles.push({ fichier: `docs/casting/${nom}`, erreur: v instanceof Error ? v.message : 'il manque le champ « zone »' });
-    else fiches.push(v as Casting);
+    const l = v instanceof Error ? [] : fichesDuFichier(nom, v);
+    if (l.length) fiches.push(...l); else illisibles.push({ fichier: `docs/casting/${nom}`, erreur: v instanceof Error ? v.message : 'il manque le champ « zone »' });
   }
   return { fiches, illisibles };
 }

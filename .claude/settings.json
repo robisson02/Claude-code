@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "mcp__Elevenlabs_MCP__creative_generate_image",
+      "mcp__Elevenlabs_MCP__creative_generate_in_flow",
+      "mcp__Elevenlabs_MCP__creative_get_flow_run_status"
+    ]
+  }
+}

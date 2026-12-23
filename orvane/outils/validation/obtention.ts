@@ -81,7 +81,7 @@ export function calculerObtention(x: Contexte): Obtention {
   for (const e of c.recoltes.values()) if (e.sain) {
     let n = Infinity;
     for (const z of zonesSaines) if (z.recoltes.some(k => k.ressource === e.id) || z.cartes.some(k => k.recoltes?.some(q => q.ressource === e.id))) n = Math.min(n, niveauDeZone(c, z.id));
-    if (n === Infinity && e.zone === 'communs' && !complet) n = 1;
+    if (e.zone === 'communs' && !complet) n = 1;
     if (n === Infinity) continue;
     recoltes.set(e.id, Math.max(n, e.def.niveau));
     ajouter(e.def.objet, Math.max(n, e.def.niveau), `la récolte « ${e.def.nom} »`);

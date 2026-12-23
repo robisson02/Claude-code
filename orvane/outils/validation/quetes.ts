@@ -1,6 +1,7 @@
 // PNJ, dialogues, quêtes, boutiques, succès : tout ce qui se dit mène quelque part, et chaque quête peut se finir.
 import type { ActionDialogue, ObjectifDef, QueteDef } from '../../src/types/contenu';
-import { BLE, XP } from '../courbes';
+import { BLE, T, XP } from '../courbes';
+import { dessinsDePersonnages } from '../lib/casting';
 import { satisfaire } from './conditions';
 import { champ, fourchetteDeZone, ref, verifierNiveau, zoneAVenir, type Contexte, type Entree } from './contenu';
 import { exigerObjet, type Obtention } from './obtention';
@@ -23,8 +24,11 @@ function pnj(x: Contexte): void {
     else if (p.role === 'marchand') r.faute('champ-manquant', champ(l, 'boutique'), 'un marchand sans boutique', 'Ajoute « boutique ».');
     if (!p.dessin.id && !p.dessin.classe) r.faute('dessin', champ(l, 'dessin'), 'on ne sait pas comment le dessiner', 'Donne « id » (personnage du casting) ou « classe » et « sexe ».');
     if (p.dessin.id && p.dessin.classe) r.avertir('dessin', champ(l, 'dessin'), '« id » et « classe » à la fois', 'Garde « id » : la classe ne servirait à rien.');
+    // Un personnage peut être peint par la fiche d'une autre zone (Mère Fournil, le Compagnon du Tour), ou prendre les traits d'une bête du pays.
     const k = c.casting.get(e.zone);
-    if (p.dessin.id && k?.pnj && !k.pnj.some(d => d.visuel && d.id === p.dessin.id) && !x.dessinsCommuns.has(p.dessin.id)) r.avertir('dessin', champ(l, 'dessin.id'), `aucun dessin prévu pour « ${p.dessin.id} »`, `Personnage du casting : ${k.pnj.filter(d => d.visuel).map(d => d.id).join(', ') || 'aucun'}. Sinon, choisis une classe.`);
+    if (p.dessin.id && k && ![...c.casting.values()].some(z => dessinsDePersonnages(z).includes(p.dessin.id!)) && !x.dessinsCommuns.has(p.dessin.id)) {
+      r.avertir('dessin', champ(l, 'dessin.id'), `aucun dessin prévu pour « ${p.dessin.id} »`, `Dessins du casting : ${dessinsDePersonnages(k).slice(0, 20).join(', ')}. Sinon, choisis une classe.${suggestion(p.dessin.id, dessinsDePersonnages(k))}`);
+    }
     if (p.condition) satisfaire(x, p.condition, champ(l, 'condition'));
   }
 }
@@ -83,7 +87,8 @@ function dialogues(x: Contexte): void {
       const ou = champ(l, `noeuds › ${n.id}`);
       if (!vus.has(n.id)) r.avertir('dialogue', ou, 'aucune réponse ne mène à ce nœud', 'Relie-le par « vers », ou retire-le.');
       else if (!sortie.has(n.id)) r.faute('dialogue', ou, 'on tourne en rond sans pouvoir s\'en aller', 'Ajoute une réponse sans « vers » : elle ferme le dialogue.');
-      if (n.reponses.length > 4) r.avertir('dialogue', ou, `${n.reponses.length} réponses : trop pour un téléphone`, 'Quatre au plus : regroupe-les.');
+      // Celles qui ont une condition se montrent rarement toutes ensemble.
+      if (n.reponses.filter(q => !q.condition).length > 4 || n.reponses.length > 7) r.avertir('dialogue', ou, `${n.reponses.length} réponses : trop pour un téléphone`, 'Quatre au plus : regroupe-les.');
       if (n.reponses.length && n.reponses.every(q => q.condition)) r.avertir('dialogue', ou, 'toutes ses réponses ont une condition : on pourrait rester bloqué', 'Garde une réponse sans condition.');
       n.reponses.forEach((q, i) => {
         const la = champ(ou, `reponses[${i}]`);
@@ -130,7 +135,9 @@ function quetes(x: Contexte, o: Obtention): void {
         chapitres.set(q.chapitre, q.id);
       }
       if (e.zone !== 'communs' && fourchetteDeZone(c, e.zone) && !q.etapes.at(-1)!.objectifs.concat(q.etapes.at(-2)?.objectifs ?? []).some(b => b.type === 'vaincre-boss' || b.type === 'donjon')) r.avertir('quete', champ(l, 'etapes'), 'le chapitre ne finit pas au donjon', 'Le boss vaincu libère la zone (BIBLE §8) : finis par « donjon » ou « vaincre-boss ».');
-      if (q.etapes.length < 3 || q.etapes.length > 6) r.avertir('quete', champ(l, 'etapes'), `${q.etapes.length} étape(s) pour un chapitre`, 'De trois à six (BIBLE §8).');
+      // « Retourne voir ton donneur » ne compte pas : ce n'est que la remise des prix.
+      const etapes = q.etapes.length - Number(q.etapes.at(-1)!.objectifs.every(b => b.type === 'parler' && b.pnj === q.donneur));
+      if (etapes < 3 || etapes > 6) r.avertir('quete', champ(l, 'etapes'), `${etapes} étape(s) pour un chapitre`, 'De trois à six (BIBLE §8).');
     }
     const ids = new Set<string>(), f = fourchetteDeZone(c, e.zone);
     q.etapes.forEach((p, i) => {
@@ -209,14 +216,19 @@ function objectif(x: Contexte, o: Obtention, e: Entree<QueteDef>, b: ObjectifDef
   }
 }
 
-/** Une quête rapporte de 2 à 25 combats selon sa longueur ; au-delà, on ne combattrait plus. */
+/** Toute l'XP qu'il faut pour monter les niveaux d'une zone. Les quêtes en donnent environ 40 % (BIBLE §2) : 22 % le chapitre, 6 % chaque quête secondaire. */
+export const xpDeZone = ([bas, haut]: readonly [number, number]): number => { let s = 0; for (let n = bas; n <= haut; n++) s += T(n) * XP(n); return s; };
+export const PART_QUETE = { principale: 0.22, secondaire: 0.06 };
+
+/** Une quête de zone rapporte une part de la zone ; les autres, de 2 à 15 monstres de son niveau. */
 function recompenses(x: Contexte, e: Entree<QueteDef>): void {
   const { c, r } = x, q = e.def, l = champ(e.lieu, 'recompenses'), { xp = 0, ble = 0, objets = [], choix = [] } = q.recompenses;
-  const combats = xp / XP(q.niveau), bles = ble / BLE(q.niveau), haut = q.type === 'principale' ? 30 : 15;
-  if (!xp && q.type !== 'didacticiel') r.avertir('quete', champ(l, 'xp'), 'aucune XP', `Environ ${Math.round(XP(q.niveau) * 5)} (5 monstres de niveau ${q.niveau}) pour une petite quête.`);
-  else if (combats > haut * 2) r.faute('quete', champ(l, 'xp'), `${xp} XP : autant que ${Math.round(combats)} monstres`, `${Math.round(XP(q.niveau) * haut)} au plus.`);
-  else if (combats > haut || (combats < 1.5 && q.type !== 'didacticiel')) r.avertir('quete', champ(l, 'xp'), `${xp} XP : autant que ${combats.toFixed(1)} monstre(s) de niveau ${q.niveau}`, `Entre ${Math.round(XP(q.niveau) * 3)} et ${Math.round(XP(q.niveau) * haut)}.`);
-  if (bles > haut * 3) r.avertir('quete', champ(l, 'ble'), `${ble} Blé : autant que ${Math.round(bles)} monstres`, `${Math.round(BLE(q.niveau) * haut)} au plus.`);
+  const f = fourchetteDeZone(c, e.zone), visee = f ? xpDeZone(f) * (q.type === 'principale' ? PART_QUETE.principale : PART_QUETE.secondaire) / XP(q.niveau) : 5;
+  const combats = xp / XP(q.niveau), bles = ble / BLE(q.niveau), haut = Math.max(q.type === 'principale' ? visee * 1.9 : visee * 2.5, 4), bas = Math.min(visee * 0.4, 1.5);
+  if (!xp && q.type !== 'didacticiel') r.avertir('quete', champ(l, 'xp'), 'aucune XP', `Environ ${Math.round(XP(q.niveau) * visee)} (${visee.toFixed(1)} monstres de niveau ${q.niveau}).`);
+  else if (combats > haut * 2) r.faute('quete', champ(l, 'xp'), `${xp} XP : autant que ${Math.round(combats)} monstres`, `Environ ${Math.round(XP(q.niveau) * visee)}, ${Math.round(XP(q.niveau) * haut)} au plus.`);
+  else if (combats > haut || (combats < bas && q.type !== 'didacticiel')) r.avertir('quete', champ(l, 'xp'), `${xp} XP : autant que ${combats.toFixed(1)} monstre(s) de niveau ${q.niveau}`, `Environ ${Math.round(XP(q.niveau) * visee)}.`);
+  if (bles > haut * 4) r.avertir('quete', champ(l, 'ble'), `${ble} Blé : autant que ${Math.round(bles)} monstres`, `${Math.round(BLE(q.niveau) * haut)} au plus.`);
   for (const [k, lots] of [['objets', objets], ['choix', choix]] as const) lots.forEach((p, i) => {
     const d = ref(x, c.objets, p.objet, champ(l, `${k}[${i}]`), 'la récompense');
     if (d?.sain && e.zone !== 'communs' && d.def.niveau > q.niveau + 10) r.avertir('niveau', champ(l, `${k}[${i}]`), `« ${d.def.nom} » est de niveau ${d.def.niveau}, la quête de niveau ${q.niveau}`, 'Donne quelque chose qui serve tout de suite.');

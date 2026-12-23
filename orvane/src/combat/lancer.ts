@@ -3,7 +3,7 @@ import type { Case } from '../types/commun';
 import { apresSort, noterElement } from './boss/crochets';
 import type { Brique } from '../types/contenu';
 import type { CaseBarre } from '../types/api';
-import { copieCase, distance, estCase, meme, pluriel, refus, reussite } from './base';
+import { copieCase, distance, estCase, meme, pluriel, refus, reussite, typo } from './base';
 import { caracEff, commisDe, etatDe, orienter, piegesDe, sortDe, trouver, verifActif } from './combattants';
 import { violerCommande } from './commandes';
 import { CONST } from './constantes';
@@ -29,7 +29,7 @@ const permisEnSilence = (c: Acteur, sort: Sort): boolean => (c.genre === 'artisa
 /** Contrôles qui ne dépendent pas de la case (le bouton se grise). */
 export function raisonSort(etat: Etat, c: Acteur, sort: Sort): string | null {
   if (etatDe(c, 'silence') && !permisEnSilence(c, sort)) return c.genre === 'artisan' ? 'Silence : seulement le Coup d\'outil' : 'Silence';
-  if (etatDe(c, 'pesant') && aBrique(sort.effets, deplaceLanceur)) return 'Pesant : impossible de bondir ou de changer de place';
+  if (etatDe(c, 'pesant') && aBrique(sort.effets, deplaceLanceur)) return 'Lesté : impossible de bondir ou de changer de place';
   if (c.cm < sort.cm) return 'Pas assez de coups de main (' + sort.cm + ' CM)';
   const r = c.relances[sort.id] || 0, dejaLances = c.interne.tour.lances[sort.id] || 0;
   if (r > 0) return 'Revient dans ' + pluriel(r, 'tour');
@@ -92,6 +92,8 @@ export function raisonCase(etat: Etat, c: Acteur, sort: Sort, cs: Case, o: { ori
 }
 export const raisonLancer = (etat: Etat, c: Acteur, sort: Sort, cs: Case): string | null => raisonSort(etat, c, sort) ?? raisonCase(etat, c, sort, cs);
 
+const affichee = (raison: string | null): string | null => raison && typo(raison);
+
 export function casesVisables(etat: Etat, id: string, sortId: string): { disponible: boolean; raison: string | null; cases: { case: Case; vue: boolean; visable: boolean; raison: string | null }[] } {
   const c = trouver(etat, id);
   if (!c || !c.vivant || !c.case) return { disponible: false, raison: 'Combattant absent', cases: [] };
@@ -104,9 +106,9 @@ export function casesVisables(etat: Etat, id: string, sortId: string): { disponi
     const cs: Case = [c.case[0] + dx, c.case[1] + dy];
     if (terrain(etat, cs) !== 'sol') continue;
     const r = raisonCase(etat, c, sort, cs);
-    cases.push({ case: cs, vue: r !== 'Pas de vue' && !r?.startsWith('Il faut lancer'), visable: !r && !r0, raison: r ?? r0 });
+    cases.push({ case: cs, vue: r !== 'Pas de vue' && !r?.startsWith('Il faut lancer'), visable: !r && !r0, raison: affichee(r ?? r0) });
   }
-  return { disponible: !r0, raison: r0, cases };
+  return { disponible: !r0, raison: affichee(r0), cases };
 }
 /** La barre : les sorts, puis les objets de combat du sac. */
 export function barre(etat: Etat, id: string): CaseBarre[] {
@@ -117,7 +119,7 @@ export function barre(etat: Etat, id: string): CaseBarre[] {
     const raison = r0 ?? raisonSort(etat, c, s);
     return {
       id: s.id, nom: s.nom, element: s.element, cm: s.cm, emplacement: s.emplacement ?? -1, rang: s.rang || 1,
-      rayon: { min: s.rayon.min, max: rayonMax(c, s), modifiable: s.rayon.modifiable }, disponible: !raison, raison, relance: c.relances[s.id] || 0,
+      rayon: { min: s.rayon.min, max: rayonMax(c, s), modifiable: s.rayon.modifiable }, disponible: !raison, raison: affichee(raison), relance: c.relances[s.id] || 0,
       lancesCeTour: c.interne.tour.lances[s.id] || 0, parTour: s.parTour, chanceMaitre: chanceMaitre(c, s.maitre)
     };
   });

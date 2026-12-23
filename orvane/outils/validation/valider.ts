@@ -1,6 +1,7 @@
 // Toutes les vérifications, dans l'ordre. Sans accès au disque : les essais et outils/valider-contenu.ts lui donnent les fichiers.
 import { verifierCommuns, verifierComptes } from './comptes';
-import { lireContenu, type Casting, type Contexte } from './contenu';
+import type { Casting } from '../lib/casting';
+import { lireContenu, type Contexte } from './contenu';
 import { verifierMonde } from './monde';
 import { verifierMonstres } from './monstres';
 import { verifierObjets } from './objets';

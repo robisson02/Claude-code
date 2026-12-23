@@ -6,7 +6,7 @@ import { COMMUNS, MATIERE_PLANCHES, type Modele, genreDecor } from './catalogue'
 import type { Contexte } from './contexte';
 import type { Ebauche } from './ebauche';
 import { massif } from './formes';
-import { CASES, CU, CV, UM, VM, VOISINES, indice, xDe, yDe } from './geometrie';
+import { CASES, CU, CV, TOUR, UM, VM, VOISINES, indice, xDe, yDe } from './geometrie';
 import { ACCES, ARENE, EAU, PLEIN, PONT, SOL, SORTIE, STRUCTURE, VIDE } from './toile';
 
 const BORD: Record<string, Bord> = { '<': 'O', '>': 'E', '^': 'N', v: 'S' };
@@ -112,7 +112,9 @@ export function lirePlan(e: Ebauche, plan: readonly string[], legende: Record<st
   // Les bords que le plan ne montre pas : le bout de sol le plus proche de ce bord
   for (const s of ctx.sorties) {
     if (lu.sorties[s.bord]?.length) continue;
-    const loin = (i: number): number => (s.bord === 'N' ? CV[i]! : s.bord === 'S' ? -CV[i]! : s.bord === 'E' ? -CU[i]! : CU[i]!);
+    // Un décor collé à la sortie la boucherait à l'œil : on préfère un bout de sol dégagé
+    const colle = (i: number): boolean => TOUR.subarray(i * 8, i * 8 + 8).some(q => q >= 0 && t.pose(q)?.bloquant === true);
+    const loin = (i: number): number => (s.bord === 'N' ? CV[i]! : s.bord === 'S' ? -CV[i]! : s.bord === 'E' ? -CU[i]! : CU[i]!) + (colle(i) ? 4 : 0);
     const sol = [...CASES].filter(i => t.estSol(i) && !t.a(i, SORTIE)).sort((a, b) => loin(a) - loin(b)), tete = sol[0];
     if (tete === undefined) continue;
     const cases = sol.filter(i => loin(i) <= loin(tete) + 1 && Math.abs(xDe(i) - xDe(tete)) + Math.abs(yDe(i) - yDe(tete)) <= 4).slice(0, 5);

@@ -139,6 +139,12 @@ function frontiere(a: string, b: string, bord: Bord, route: boolean): { centre: 
 const MAISONS: Record<CarteDef['role'], number> = { village: 0, sauvage: 4, 'entree-donjon': 2, remarquable: 3, salle: 1, boss: 1, interieur: 0, ile: 0 };
 const POINTS: Record<CarteDef['role'], [number, number]> = { village: [0, 2], sauvage: [5, 8], 'entree-donjon': [2, 4], remarquable: [3, 6], salle: [0, 0], boss: [0, 0], interieur: [0, 0], ile: [2, 4] };
 
+/** Une carte où il y a toujours de l'eau : par ses traits, ou parce que c'est un pays d'eau. */
+function mouillee(def: CarteDef, z: ZoneDef, ferme: boolean): boolean {
+  const { style } = z.biome;
+  return def.traits.some(t => t === 'lac' || t === 'quai' || t === 'plage' || t.startsWith('riviere')) || ['lac', 'archipel', 'mangrove', 'marais'].includes(style) || (ferme && (style === 'cote' || style === 'baie'));
+}
+
 /** Tout ce que le générateur doit savoir pour composer la carte. */
 export function contexteDe(id: string): Contexte {
   const n = noeud(id), { def, zone } = n;
@@ -151,7 +157,9 @@ export function contexteDe(id: string): Contexte {
   let recoltes = (def.recoltes ?? []).map(r => ({ ressource: r.ressource, n: r.n }));
   if (!def.recoltes) {
     const [min, max] = POINTS[def.role], total = al.entier(min, max), compte = new Map<string, number>();
-    const choix = (zone.recoltes ?? []).map(r => ({ valeur: r.ressource, poids: r.densite }));
+    // On pêche là où il y a de l'eau
+    const eau = mouillee(def, zone, sorties.length < 4), ailleurs = zone.cartes.some(c => mouillee(c, zone, false));
+    const choix = (zone.recoltes ?? []).map(r => ({ valeur: r.ressource, poids: r.densite * (contenuCourant().recoltes.get(r.ressource)?.metier !== 'pecheur' ? 1 : eau ? 1.6 : ailleurs ? 0 : 0.3) }));
     for (let k = 0; k < total; k++) { const r = al.pondere(choix); if (r) compte.set(r, (compte.get(r) ?? 0) + 1); }
     recoltes = [...compte].map(([ressource, nb]) => ({ ressource, n: nb }));
   }

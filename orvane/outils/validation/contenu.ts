@@ -4,7 +4,8 @@ import type {
   RecetteDef, RessourceRecolteDef, SortDef, SuccesDef, ZoneDef
 } from '../../src/types/contenu';
 import { D as COUP, EQUIPEMENT_REFERENCE } from '../courbes';
-import type { Forme } from './forme';
+import type { Casting } from '../lib/casting';
+import { slug, type Forme } from './forme';
 import * as F from './formes-contenu';
 import { suggestion, type Code, type Lieu, type Rapport } from './rapport';
 
@@ -12,19 +13,6 @@ export interface Entree<T> { id: string; def: T; lieu: Lieu; zone: string; /** F
 export type Table<T> = Map<string, Entree<T>>;
 export interface CarteSituee extends Entree<CarteDef> { zoneId: string; donjon?: string }
 export interface ZoneOrdre { id: string; nom: string; niveaux: [number, number] | null; bloc: [number, number] | null; boss: string[] }
-
-/** Une fiche de docs/casting/ (docs/CASTING.md) : seulement ce que le validateur lit. */
-export interface Casting {
-  zone: string; nom?: string;
-  sols?: { id: string }[]; decors?: { id: string }[];
-  monstres?: { id: string; nom: string; rare?: boolean; ressource?: { id: string; nom: string } }[];
-  boss?: { id: string; nom: string; ressource?: { id: string; nom: string } };
-  invites?: { id: string; nom: string }[]; compagnon?: { id: string; nom: string };
-  recoltes?: { id: string; nom: string; objet?: { id: string; nom: string } }[];
-  cartes?: { id: string; nom: string }[]; pnj?: { id: string; nom: string; visuel?: string }[];
-  donjon?: { id: string; nom: string; cle?: { id: string; nom: string } };
-  panoplie?: { id: string; nom: string }; panoplieBoss?: { id: string; nom: string };
-}
 
 export interface Contenu {
   zones: Table<ZoneDef>; monstres: Table<MonstreDef>; boss: Table<BossDef>; objets: Table<ObjetDef>; panoplies: Table<PanoplieDef>; recettes: Table<RecetteDef>;
@@ -178,16 +166,27 @@ export function idsDuCasting(k: Casting): Set<string> {
       else if (v && typeof v === 'object') { const id = (v as { id?: unknown }).id; if (typeof id === 'string') s!.add(id); Object.values(v).forEach(voir); }
     };
     voir(k);
+    // Une quête prend pour identifiant son titre (outils/montage/histoires.ts).
+    for (const q of [k.quetes?.chapitre, ...(k.quetes?.secondaires ?? [])]) if (q?.titre) s.add(slug(q.titre));
   }
   return s;
 }
 
+const annonces = new WeakMap<Rapport, Set<string>>();
 /** Cherche une référence et dit clairement ce qui manque. */
 export function ref<E extends Entree<unknown>>(x: Contexte, table: ReadonlyMap<string, E>, id: string, lieu: Lieu, quoi: string): E | undefined {
   const e = table.get(id);
   if (e) return e;
   const zone = zoneAVenir(x.c, id);
-  if (zone && !x.strict) { x.r.avertir('zone-absente', lieu, `${quoi} « ${id} » viendra avec la zone « ${zone} », pas encore écrite`, 'Rien à faire ici : ce sera vérifié quand la zone sera là.'); return undefined; }
+  if (zone && !x.strict) {
+    // Une fois par zone et par nom suffit.
+    const cle = `${lieu.zone}|${id}`, vus = annonces.get(x.r) ?? new Set<string>();
+    annonces.set(x.r, vus);
+    if (vus.has(cle)) return undefined;
+    vus.add(cle);
+    x.r.avertir('zone-absente', lieu, `${quoi} « ${id} » viendra avec la zone « ${zone} », pas encore écrite`, 'Rien à faire ici : ce sera vérifié quand la zone sera là.');
+    return undefined;
+  }
   x.r.faute('reference', lieu, `${quoi} « ${id} » n'existe pas`, `Vérifie l'identifiant, ou crée l'entrée.${suggestion(id, table.keys())}`);
   return undefined;
 }

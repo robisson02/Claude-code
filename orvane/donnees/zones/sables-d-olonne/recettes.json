@@ -1,0 +1,221 @@
+[
+  {
+    "id": "recette.cle-a-sardines",
+    "metier": "outilleur",
+    "niveau": 39,
+    "objet": "cle-a-sardines",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "bosse-a-infuser", "n": 2 },
+      { "objet": "datte-du-jour", "n": 2 },
+      { "objet": "buche-sans-soif", "n": 2 }
+    ],
+    "xp": 69
+  },
+  {
+    "id": "recette.cheche-midi",
+    "metier": "couturier",
+    "niveau": 39,
+    "objet": "cheche-midi",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "larme-fatale", "n": 4 },
+      { "objet": "gousse-cafe", "n": 2 },
+      { "objet": "semoule-a-pedaler", "n": 4 },
+      { "objet": "toile-a-torchon", "n": 2 }
+    ],
+    "xp": 69
+  },
+  {
+    "id": "recette.djellabaguette",
+    "metier": "couturier",
+    "niveau": 40,
+    "objet": "djellabaguette",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "carapate", "n": 4 },
+      { "objet": "sucre-d-orgueil", "n": 2 },
+      { "objet": "rose-des-sables", "n": 2 },
+      { "objet": "toile-a-torchon", "n": 2 },
+      { "objet": "pelure-d-or", "n": 1 }
+    ],
+    "xp": 80
+  },
+  {
+    "id": "recette.palmier-d-or",
+    "metier": "orfevre",
+    "niveau": 38,
+    "objet": "palmier-d-or",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "bosse-a-infuser", "n": 4 },
+      { "objet": "larme-fatale", "n": 2 },
+      { "objet": "datte-du-jour", "n": 4 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 67
+  },
+  {
+    "id": "recette.bague-datte",
+    "metier": "orfevre",
+    "niveau": 37,
+    "objet": "bague-datte",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "gousse-cafe", "n": 4 },
+      { "objet": "carapate", "n": 2 },
+      { "objet": "datte-du-jour", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 66
+  },
+  {
+    "id": "recette.taille-de-sablier",
+    "metier": "sabotier",
+    "niveau": 36,
+    "objet": "taille-de-sablier",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "sucre-d-orgueil", "n": 4 },
+      { "objet": "bosse-a-infuser", "n": 2 },
+      { "objet": "semoule-a-pedaler", "n": 2 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 64
+  },
+  {
+    "id": "recette.babouches-a-nourrir",
+    "metier": "sabotier",
+    "niveau": 35,
+    "objet": "babouches-a-nourrir",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "larme-fatale", "n": 4 },
+      { "objet": "gousse-cafe", "n": 2 },
+      { "objet": "datte-du-jour", "n": 3 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 63
+  },
+  {
+    "id": "recette.bande-a-part",
+    "metier": "couturier",
+    "niveau": 40,
+    "objet": "bande-a-part",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "bande-originale", "n": 2 },
+      { "objet": "carapate", "n": 3 },
+      { "objet": "pelure-d-or", "n": 1 },
+      { "objet": "toile-a-torchon", "n": 2 },
+      { "objet": "jeton-de-chariot", "n": 2 }
+    ],
+    "xp": 80
+  },
+  {
+    "id": "recette.bande-dessinee",
+    "metier": "couturier",
+    "niveau": 40,
+    "objet": "bande-dessinee",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "bande-originale", "n": 2 },
+      { "objet": "sucre-d-orgueil", "n": 3 },
+      { "objet": "pelure-d-or", "n": 1 },
+      { "objet": "toile-a-torchon", "n": 2 },
+      { "objet": "boulon-tetu", "n": 2 }
+    ],
+    "xp": 80
+  },
+  {
+    "id": "recette.bande-annonce",
+    "metier": "orfevre",
+    "niveau": 40,
+    "objet": "bande-annonce",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "bande-originale", "n": 2 },
+      { "objet": "bosse-a-infuser", "n": 3 },
+      { "objet": "pelure-d-or", "n": 1 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 },
+      { "objet": "etiquette-decollee", "n": 2 }
+    ],
+    "xp": 80
+  },
+  {
+    "id": "recette.contrebande",
+    "metier": "outilleur",
+    "niveau": 40,
+    "objet": "contrebande",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "bande-originale", "n": 2 },
+      { "objet": "larme-fatale", "n": 3 },
+      { "objet": "pelure-d-or", "n": 1 },
+      { "objet": "feuille-de-fer-blanc", "n": 2 },
+      { "objet": "carton-plat", "n": 2 }
+    ],
+    "xp": 80
+  },
+  {
+    "id": "recette.sand-wich",
+    "metier": "cuisinier",
+    "niveau": 35,
+    "objet": "sand-wich",
+    "quantite": 4,
+    "ingredients": [{ "objet": "orge-perlee", "n": 3 }, { "objet": "datte-du-jour", "n": 2 }, { "objet": "gousse-cafe", "n": 1 }],
+    "xp": 54
+  },
+  {
+    "id": "recette.harira-bien-qui-rira-le-dernier",
+    "metier": "cuisinier",
+    "niveau": 37,
+    "objet": "harira-bien-qui-rira-le-dernier",
+    "quantite": 2,
+    "ingredients": [{ "objet": "datte-du-jour", "n": 3 }, { "objet": "thym-du-talus", "n": 2 }, { "objet": "carapate", "n": 1 }],
+    "xp": 56
+  },
+  {
+    "id": "recette.couscous-toujours",
+    "metier": "cuisinier",
+    "niveau": 39,
+    "objet": "couscous-toujours",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "semoule-a-pedaler", "n": 3 },
+      { "objet": "sucre-d-orgueil", "n": 2 },
+      { "objet": "orge-perlee", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 69
+  },
+  {
+    "id": "recette.canne-a-sucre",
+    "metier": "outilleur",
+    "niveau": 36,
+    "objet": "canne-a-sucre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "bosse-a-infuser", "n": 3 },
+      { "objet": "datte-du-jour", "n": 3 },
+      { "objet": "feuille-de-fer-blanc", "n": 1 },
+      { "objet": "larme-fatale", "n": 1 }
+    ],
+    "xp": 64
+  },
+  {
+    "id": "recette.chapeau-d-eau",
+    "metier": "couturier",
+    "niveau": 38,
+    "objet": "chapeau-d-eau",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "gousse-cafe", "n": 2 },
+      { "objet": "rose-des-sables", "n": 3 },
+      { "objet": "toile-a-torchon", "n": 1 },
+      { "objet": "carapate", "n": 1 }
+    ],
+    "xp": 67
+  }
+]

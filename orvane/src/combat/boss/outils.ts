@@ -2,7 +2,7 @@
 // Chaque fonction prend le contexte reçu du moteur. Dans un contexte muet (aperçus, calculs de l'IA), celles qui agissent ne font rien.
 import type { Case } from '../../types/commun';
 import type { CaracBonus, EtatId, SortDef } from '../../types/contenu';
-import { arrondi, borne, cle, copie, copieCase, DIRS, distance, meme, signe } from '../base';
+import { arrondi, borne, cle, copie, copieCase, DIRS, distance, meme, signe, typo } from '../base';
 import { orienter, trouver } from '../combattants';
 import { entrerDansLaFrise } from '../commis';
 import { donnerBouclier } from '../degats';
@@ -300,7 +300,7 @@ export function deguiser(ctx: ContexteBoss, id: string, modele: Combattant, plus
     objets, relances, controle, comportement, boss, dessin, taille } = modele;
   c.interne.masque = copie({
     nom, genre, niveau, classe, monstre, maitre, victuailles, victuaillesMax, entame, cm, pas, cmBase, pasBase, carac, affinites, conservation, sorts,
-    objets, relances, controle, comportement, boss, dessin, taille, ...plus
+    objets, relances, controle, comportement, boss, dessin, taille, ...plus, ...(plus.nom ? { nom: typo(plus.nom) } : {})
   });
 }
 /** Le masque tombe ; l'événement « apparition » dit à l'écran de le redessiner. */

@@ -7,13 +7,25 @@ import { E, type Etat } from '../../src/combat/interne';
 import type { CarteCombat, OptionsCombat } from '../../src/combat/types';
 import type { ClasseId, Element } from '../../src/types/commun';
 import type { BossDef, Brique, Courbes, SortDef } from '../../src/types/contenu';
+import { chargerDisque } from '../../outils/charge-disque';
+import type { Contenu } from '../../src/donnees/charge';
 import { artisan, chemin, grille, jouer, type ArtisanBrut } from './fiches';
+import * as essai from './fiches-boss';
 
 const lire = <T>(relatif: string): T => JSON.parse(readFileSync(chemin(relatif), 'utf8')) as T;
 const courbes = lire<Courbes>('donnees/communs/courbes.json');
 type Paire = { base: SortDef; declinaison: SortDef };
 const grimoires: Partial<Record<ClasseId, Paire[]>> = {};
 const grimoire = (c: ClasseId): Paire[] => (grimoires[c] ??= lire<Paire[]>('donnees/sorts/' + c + '.json'));
+
+/** Tout donnees/, complété par les fiches d'essai des boss et de leurs renforts qui n'y sont pas encore. */
+export function toutInstaller(): Contenu {
+  const c = chargerDisque();
+  for (const f of Object.values(essai)) {
+    if (f.role === 'boss') { if (!c.boss.has(f.id)) c.boss.set(f.id, f as BossDef); } else if (!c.monstres.has(f.id)) c.monstres.set(f.id, f);
+  }
+  return c;
+}
 
 const ELEMENT: Record<ClasseId, Element> = {
   bouchevalier: 'F', fromagicien: 'T', merlanceur: 'S', patissorcier: 'E', levainqueur: 'T', traitreur: 'C', legumancien: 'E', pateladin: 'E'

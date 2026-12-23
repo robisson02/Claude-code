@@ -1,0 +1,278 @@
+{
+  "zone": "sables-d-olonne",
+  "sousTitre": "Le seul désert où l'on n'est jamais privé de dessert",
+  "arrivee": "Crac, crac, crac : ici, les dunes sont en sablé et le vent sent le beurre chaud. Au loin, une pyramide de conserves brille toute la nuit. Plus personne ne dort, et même les chameaux ont fini de compter les moutons.",
+  "style": "desert",
+
+  "monstres": {
+    "chameau-mille": {
+      "texte": "Il traverse mille dunes sans boire, puis il boit pour mille. Sa bosse infuse en marchant : plus il avance, plus elle est forte, et plus on dort autour de lui.",
+      "repliques": ["Une petite tisane ? Ce n'était pas une question.", "Je blatère, donc je suis."],
+      "sorts": [
+        "3 cm, 1-4 : degats + retire 2 cm",
+        "3 cm, soi, rond 2 sans-centre, attente 2, relance 8 : etourdi 1t | Il compte trois dunes à voix haute : à deux cases ou moins, on s'endort pour un tour.",
+        "3 cm, soi, croix 1, allies, relance 2 : soin"
+      ]
+    },
+    "scorpi-oignon": {
+      "texte": "On l'entend renifler avant de le voir : il pleure de son propre dard. Ça ne le rend pas plus gentil. Juste un peu plus salé.",
+      "repliques": ["Sors ton mouchoir.", "Ça va piquer, et pas que les yeux."],
+      "sorts": [
+        "3 cm : degats 0.4 + degats 0.55",
+        "2 cm, 2-4 ligne, relance 2 : dans-le-dos",
+        "2 cm, soi, rond 1 sans-centre, relance 3 : aveugle 2 1t | Il secoue ses pelures : ses voisins pleurent et perdent 2 de Rayon pendant un tour."
+      ]
+    },
+    "cara-vanille": {
+      "texte": "Une caravane à elle toute seule : douze gousses, un seul avis, et toujours le bon chemin. Elle refuse de demander sa route, surtout aux mirages.",
+      "repliques": ["En file, et on ne double pas !", "Suivez la gousse !"],
+      "sorts": [
+        "Nuage de vanille | 4 cm, 2-5, croix 1 : degats + retire 1 pas",
+        "Coup de gousse | 3 cm, 1-5, cible allie, relance 2 : +15 levure 2t",
+        "Suivez le guide | 3 cm, soi, rond 2, allies, relance 3 : bouclier 2t + +1 pas 2t | Toute la file gagne un petit bouclier, et 1 Pas pendant deux tours."
+      ]
+    },
+    "scarabeignet": {
+      "texte": "Il pousse la même boule depuis toujours. Fourrée à quoi ? Il ne sait plus. Il refuse d'en parler, et il refuse surtout qu'on goûte.",
+      "repliques": ["Pousse-toi, ça roule !", "C'est MA boule."],
+      "sorts": [
+        "Une bonne beigne | 3 cm : degats | Faite maison, servie chaude, sans serviette.",
+        "Boule de pâte | 3 cm, 1-5 ligne, relance 2 : degats + pousse 2",
+        "Voile de sucre glace | 2 cm, relance 3 : bouclier 1.2 2t"
+      ]
+    },
+    "sucricate": {
+      "texte": "Il monte la garde debout, même pour dormir. Quand il pleut, il fond un peu, et tout le monde le trouve adorable. Il ne pleut jamais.",
+      "repliques": ["Gourmand à douze heures !", "Halte ! Un ou deux ?"],
+      "sorts": ["3 cm, 2-5 : degats x2", "2 cm, 1-6 sans-vue, relance 3 : marque 20 2t", "1 cm, 1-3, relance 2 : bond"]
+    },
+    "pharaoignon": {
+      "texte": "Il règne sur mille ans de pelures et se prend pour le centre du monde. Pour vérifier, il faudrait l'éplucher, et personne n'y arrive sans pleurer.",
+      "repliques": ["À genoux. Enfin, à bulbe.", "Pleurez, c'est gratuit !"],
+      "sorts": [
+        "Sceptre d'échalote | 3 cm, 1-2 : degats | Un petit coup sur les doigts, avec mille ans d'autorité.",
+        {
+          "sort": "Occupe-toi de tes oignons ! | 4 cm, 1-2, relance 2 : invoque | Un garde-oignon sort du sable, bien aligné devant lui. Deux au plus.",
+          "commis": { "nom": "Garde-oignon", "victuailles": 0.25, "coup": "Coup d'échalote" }
+        },
+        "La Vallée des larmes | 4 cm, soi, relance 4 : pose nappe rond 3 2t entree : degats 0.12",
+        "Sous la pelure | 2 cm, relance 3 : bouclier 1.2 2t"
+      ]
+    }
+  },
+
+  "boss": {
+    "element": "T", "faible": "F", "famille": "momie",
+    "texte": "Un rouleau de ruban adhésif oublié trois mille ans dans une pyramide. Il s'est attaché à l'endroit, puis à tout le reste : il ne lâche ni les clients, ni les promotions, ni l'affaire.",
+    "repliques": ["Reste un peu, on est si bien collés !", "Je ne lâche RIEN."],
+    "sorts": [
+      "Bande à la main | 3 cm, 1-2 : degats | Un coup de bande, collé bien à plat. Ça ne fait mal qu'en partant.",
+      "Retour à l'envoyeur | 3 cm, 2-6 ligne, relance 2 : degats 0.7 + attire 3 | Il colle sa bande de loin, tire, et te ramène de trois cases.",
+      "Tournée générale | 5 cm, soi, rond 2 sans-centre, relance 2 : degats | Il tourne sur lui-même et ses bandes fouettent tout à deux cases.",
+      "Tempête de sablé | 2 cm, soi, rond 4 sans-centre, relance 2 : aveugle 2 1t | On ne voit plus rien à quatre cases. C'est pur beurre, mais ça pique."
+    ],
+    "phases": [
+      ["Bien emballé", "Il s'attache à toi !", "Chaque coup te colle une bande. À trois bandes, te voilà Adhérent : impossible de t'éloigner du Sparadrap à plus de deux cases."],
+      ["Déballage", "Il part en lambeaux !", "Il se déroule : ses coups couvrent plus de cases, mais il encaisse plus mal. Un tour sur deux, le sablé cache la moitié de la carte."]
+    ],
+    "conseils": [
+      "Un ami au contact arrache ta bande pour 1 CM. Ça pique, mais c'est fait. Non, on ne compte pas jusqu'à trois.",
+      "Un sort de Flambée fait fondre toutes les bandes de sa cible : garde-en un au chaud.",
+      "Reste à trois cases tant que tu n'es pas collé. Une fois collé, profite-en : frappe de près."
+    ],
+    "defis": ["mecanique aucun-adherent", "sans-element F", "manches 10"]
+  },
+  "donjon": {
+    "texte": "Une pyramide entière de boîtes de conserve, sans porte ni fenêtre. À consommer avant : dans très, très longtemps. Elle s'ouvre à la clé à sardines, en roulant bien le couvercle.",
+    "titre": "Décolleur de momies",
+    "salles": ["Il fait froid, il fait noir, et quelqu'un a déjà pris ta place dans la boîte.", "Ici, on met tout en boîte : les petits pois, les visiteurs, les petits pois.", "Avance de profil. Non, de l'autre profil."]
+  },
+
+  "panoplie": {
+    "profil": { "E": 2, "victuailles": 1 },
+    "pieces": {
+      "toque": "foulard rayures | Noué à midi pile. À treize heures, il faut tout recommencer.",
+      "tablier": "tunique broderie | Longue, souple, et croustillante aux coutures.",
+      "medaille": "medaille epi | Décerné au meilleur biscuit du désert. Les autres candidats ont été mangés.",
+      "bague": "anneau | « On se voit quand ? » Tu tends la main : voilà la datte.",
+      "ceinture": "cordon | Elle donne une taille de sablier, à condition de se retourner toutes les trois minutes.",
+      "sabots": "chaussons pois | Une bouche à chaque pied. Elles réclament surtout vers seize heures."
+    }
+  },
+  "panoplieBoss": {
+    "profil": { "T": 2, "rideau": 1 },
+    "coup": "Arraché surprise | D'un coup sec : il paraît que ça fait moins mal.",
+    "pieces": {
+      "toque": "bonnet rayures | Pour ceux qui préfèrent manger seuls, au fond de la cantine.",
+      "tablier": "plastron | Chaque bande raconte une histoire. À la fin, tout le monde reste collé.",
+      "medaille": "broche | Prochainement, sur toutes les poitrines.",
+      "outil": "Un rouleau passé sous le manteau. Le manteau est resté collé."
+    }
+  },
+  "compagnon": { "profil": { "ouverture": 2, "victuailles": 1 }, "texte": "Avec ces oreilles-là, il entend un verre de jus se remplir à trois dunes d'ici. Le tien, de préférence." },
+
+  "objets": {
+    "bosse-a-infuser": "Trois minutes dans l'eau chaude, et tu dors jusqu'à jeudi.",
+    "larme-fatale": "Une seule larme. La sienne ou la tienne, on ne sait plus.",
+    "gousse-cafe": "À servir après le repas, pour faire descendre la caravane.",
+    "carapate": "Dure dehors, moelleuse dedans. Son propriétaire s'est carapaté.",
+    "sucre-d-orgueil": "Il refuse de fondre en public.",
+    "pelure-d-or": "Mille ans de règne, un demi-millimètre d'épaisseur.",
+    "bande-originale": "La musique du film, version qui colle aux doigts.",
+    "datte-du-jour": "À consommer le jour même. Heureusement, il en revient un tous les matins.",
+    "semoule-a-pedaler": "Plus tu pédales dedans, moins tu avances. Mais quel mollet !",
+    "rose-des-sables": "Une fleur en sablé : on l'offre, on la croque, on s'excuse.",
+    "buche-sans-soif": "Elle n'a pas bu depuis trois étés. Elle brûle d'envie de le dire.",
+    "cle-a-sardines": "On accroche, on enroule, et la pyramide s'ouvre. Attention à l'huile."
+  },
+  "nouveaux": [
+    { "genre": "quete", "nom": "Poignée de sablé fin", "icone": "sable", "sur": "chameau-mille 60%", "texte": "Si fin qu'on s'endort en le comptant. Un grain, deux grains, trois gr…" },
+    { "genre": "quete", "nom": "Miette de nez", "icone": "miettes", "sur": "scorpi-oignon 60%", "texte": "Du sablé vieux de mille ans. Encore croustillant." },
+    { "genre": "quete", "nom": "Nez du Sphinx", "icone": "biscuit", "texte": "Croqué une fois, sur le côté. Il renifle encore un peu." },
+    { "genre": "quete", "nom": "Feuille envolée", "icone": "feuille #7FB04A #4E7A2C", "sur": ["cara-vanille 45%", "sucricate 45%"], "texte": "Une page de salade. Il manque le début, la fin, et un filet d'huile." },
+    { "genre": "quete", "nom": "Boule en cavale", "icone": "brioche", "sur": "scarabeignet 40%", "texte": "Ronde, tiède, fourrée. Elle roule dès qu'on la pose." },
+    { "genre": "pain", "nom": "Sand-wich", "texte": "Du sable entre deux tranches. C'est du sablé, détends-toi." },
+    { "genre": "soupe", "nom": "Harira bien qui rira le dernier", "texte": "Très épicée. Ceux qui ont ri les premiers cherchent encore un verre d'eau." },
+    { "genre": "plat", "nom": "Couscous toujours", "donne": "ouverture", "texte": "Cause toujours : j'ai la bouche pleine." },
+    { "genre": "outil canne-a-peche", "nom": "Canne à sucre", "profil": { "E": 2, "victuailles": 1 }, "texte": "On lance, ça mord, et la moitié de la dune vient avec." },
+    { "genre": "toque", "nom": "Chapeau d'eau", "allure": "chapeau", "profil": { "F": 2, "victuailles": 1 }, "texte": "Trois litres de réserve, portés sur la tête. Évite de saluer." }
+  ],
+
+  "pnj": {
+    "marchand-de-sables": {
+      "accueil": "Bonjour… le sablé, c'est ici… enfin, c'était… (Il s'endort debout, très professionnellement.)",
+      "libere": "Il fait nuit ! Une nuit toute noire, toute neuve ! Je n'ai jamais aussi bien dor…",
+      "bavardages": [["C'est quoi, ton métier ?", ["Je passe le soir, je lance du sablé dans les yeux, et les gens dorment.", "> Dans les yeux ?", "Dans la bouche, c'est un autre métier. Et un autre tarif."]]],
+      "adieu": "Dors bien !"
+    },
+    "ali-baba-au-rhum": {
+      "accueil": "Bienvenue chez Ali Baba ! Quarante valeurs sûres : la franchise, la fraîcheur, le beurre, et trente-sept autres.",
+      "libere": "Depuis que la Pyramide est éteinte, je vends de la vraie nuit. Ça part comme des petits pains.",
+      "bavardages": [["Récite-moi tes quarante valeurs.", ["Un : la franchise. Deux : la fraîcheur. Trois : le beurre…", "> (Attendre.)", "… Trente-neuf : la ponctualité. Quarante : euh. Repasse demain, à l'heure."]]]
+    },
+    "sheherasalade": {
+      "accueil": "Il était une feuille… Assieds-toi, c'est long. Et c'est meilleur quand on ne coupe pas.",
+      "libere": "Enfin une vraie nuit, pour de vrais contes ! Le Sparadrap m'en inspire un. C'est collant, mais on s'y attache.",
+      "bavardages": [["Raconte-moi une histoire !", ["La laitue entre dans la grotte. Elle se retourne, et là, elle voit… (Elle bâille.) Oh, il est tard.", "> Ah non !", "C'est mon métier, voyons. Si je finis, qui revient demain ?"]]]
+    },
+    "sarah-masse-miettes": {
+      "accueil": "Vingt ans que je balaie le désert. Et regarde le résultat ! (Elle montre un carré très propre, grand comme une nappe.)",
+      "libere": "Le Sparadrap laissait des bouts de bande partout. Je les ai gardés : on ne trouve pas mieux pour ramasser les miettes.",
+      "bavardages": [["Et quand il y a du vent ?", "Je recommence. Mais lui et moi, on se respecte : il fait les matins, je fais les après-midi."]]
+    },
+    "sardrine-alhuile": {
+      "accueil": "Halte ! Ici, on entre un par un, tête-bêche, et sans faire de vagues. Clé obligatoire.",
+      "libere": "La Pyramide est vide ! J'ai enfin une chambre à moi. J'y ai mis mon lit : il tient tout juste, debout.",
+      "bavardages": [["Il y a quoi, là-dedans ?", ["Le Sparadrap. Au début, il tenait une petite boutique. Maintenant, il la tient vraiment : elle est collée.", "S'il te propose de devenir Adhérent, dis non. Et si c'est trop tard, appelle un ami. Ou une allumette."]]]
+    },
+    "sphinx": {
+      "nom": "Le Sphinx", "titre": "et son interprète à grandes oreilles", "carte": "sphinx-aux-devinaigrettes", "dessin": "fennectar",
+      "accueil": "Le Sphinx parle du nez. Enfin, il n'en a plus, alors je traduis. Il dit : « Atchoum. » C'est sa devinaigrette la plus facile.",
+      "libere": "Le Sphinx dit que la nuit est belle. Il dit aussi « Atchoum », mais ça, c'est personnel.",
+      "bavardages": [["Une petite devinaigrette ?", ["« Je suis au milieu du désert, et pourtant on me trouve à la fin du dessert. »", ">! Le café ? | Le café ? Dans un désert ? Et pourquoi pas une terrasse ?", "> La lettre R ?", "« Presque ! La faim. » Il triche un peu. Il est très vieux."]]]
+    },
+    "compagnon-du-tour": { "carte": "dune-autre-part", "quand": "quete chapitre encours e3", "accueil": "Mmmpf ! Mmmpf mpf !" }
+  },
+
+  "chapitre": {
+    "resume": "Les néons de la Pyramide brillent toute la nuit : le désert ne dort plus, et le Marchand de Sablés n'a plus un grain pour l'aider. Il faut éteindre tout ça, et décoller celui qui a allumé.",
+    "offre": [
+      "(Il dort debout, un sac vide à la main.) … plus de sablé… plus de nuit… zzz…", "> (Le secouer doucement.)",
+      "Hm ? Oh, un artisan ! Les néons de la Pyramide ne s'éteignent jamais. Plus personne ne dort, sauf moi, et au pire mom… zzz.", "> Reste avec moi ! Je vais t'aider.", "> Dors, je repasserai."
+    ],
+    "encours": "Zzz… hm ? Je ne dormais pas. Je vérifiais mes paupières.",
+    "etapes": [
+      {
+        "faire": "parler marchand-de-sables",
+        "dit": [
+          "Vite, avant que je m'endorme : il me faut… il me faut… (Ses yeux se ferment.)", ">! Une berceuse ? | Zzz… (Très mauvaise idée. Il ronfle en rythme.)", "> (Croquer une biscotte tout près de son oreille.)",
+          "Aaah ! Du sablé ! Trois poignées, bien fines. Les Chameaux-mille se couchent dessus, à Dune-Part et au Désert à la Carte."
+        ]
+      },
+      {
+        "faire": "rapporter poignee-de-sable-fin x3 a marchand-de-sables",
+        "attend": "Trois poignées, bien fines. Les Chameaux-mille dorment dessus… comme je les comprends.",
+        "dit": ["Du fin, du beau ! Un grain, deux grains… non, surtout, ne pas compter.", "Avec ça, le camp dormira une heure. Pour le reste, il faut éteindre la Pyramide. Un jeune apprenti est parti voir, vers Dune-Autre-Part. Il n'est pas revenu."]
+      },
+      {
+        "faire": "parler compagnon-du-tour",
+        "dit": [
+          "Mmmpf ! Mmmpf mpf ! (Des bandes collantes l'emballent des pieds à la tête.)", ">! (Tirer d'un coup sec.) | MMMPF ! (Ça, tout le désert l'a compris.)", "> (Décoller un coin, tout doucement.)",
+          "Merci ! Deux jours que je respire par le nez. Le Sparadrap m'a proposé une carte de fidélité. J'ai dit non. Il s'est vexé.",
+          "Sa Pyramide n'a pas de porte. Le Sphinx sait comment on entre, mais il ne parle qu'en devinaigrettes. Moi, je file : on m'attend aux Causses-Croûtes."
+        ]
+      },
+      {
+        "faire": "parler sphinx",
+        "dit": [
+          "Le Sphinx dit : « Je monte sans jambes, et je retombe si tu claques la porte. »", ">! Un escalier ? | Un escalier qui retombe ? Change vite de maison.", "> Un soufflé !",
+          "« Plus tu m'épluches, plus tu pleures. »", ">! Mes factures ? | C'est vrai aussi. Mais non.", "> Un oignon !",
+          "« Comment entre-t-on dans une pyramide de conserves ? »", ">! On frappe ? | Sur une boîte ? Elle ne répondra pas : elle est pleine.", "> Avec une clé à sardines !",
+          "Juste, juste et juste ! Sardrine en vend, à la Vallée des Rayons. Et mon petit frère te suit déjà : il adore les gens qui trouvent.", "> Bienvenue, grandes oreilles ! {donner fennectar}"
+        ]
+      },
+      { "faire": "donjon" }
+    ],
+    "rendue": ["La nuit ! Toute noire, toute neuve ! Tu entends ?", "> Non, rien.", "Voilà. C'est ça, le silence. Enfin, sauf le crac. Tiens, choisis, avant que je m'end… zzz."]
+  },
+  "secondaires": [
+    {
+      "offre": [
+        "> Tu as perdu quelque chose ?", "Moi, non. Le Sphinx, si : son nez ! Quelqu'un l'a croqué, et il a mis des miettes PARTOUT. Sur MON désert.",
+        "Les Scorpi-oignons en ont plein les pinces. Rapporte-m'en trois : je reconnaîtrais une miette entre mille.", "> Une enquête ? J'en suis !", "> Pas aujourd'hui, j'ai déjà du pain sur la planche."
+      ],
+      "encours": "Alors, ces miettes ? Regarde sous les Scorpi-oignons. Pas avec les mains.",
+      "etapes": [
+        {
+          "faire": "rapporter miette-de-nez x3 a sarah-masse-miettes",
+          "dit": ["Sablé, beurre, et une pointe de… bave d'oreiller ? Le coupable croque en dormant !", "Et qui dort debout, ici, à toute heure ? Va voir le Marchand de Sablés. Doucement."]
+        },
+        {
+          "faire": "parler marchand-de-sables",
+          "dit": [
+            "Le nez du Sphinx ? Jamais ! Je dormais ! Je dormais même très bien : je rêvais d'un énorme sablé…", "> En forme de nez ?",
+            "… Oh. (Il fouille son sac.) Tiens. Dis-lui que je regrette. Et que c'était délicieux.", "> Je dirai surtout le début. {donner nez-du-sphinx}"
+          ]
+        },
+        {
+          "faire": "rapporter nez-du-sphinx a sarah-masse-miettes",
+          "dit": ["Une seule bouchée ! Un peu de sucre glace, et il respirera comme neuf. Affaire classée. Et balayée."]
+        }
+      ]
+    },
+    {
+      "offre": [
+        "> Pourquoi cet air perdu ?", "J'ai perdu la fin de mon histoire ! Un coup de vent, quatre feuilles envolées, et tout le camp attend depuis trois nuits.",
+        "Les Cara-vanilles et les Sucricates les ont ramassées. Pour se faire de l'ombre, les ignares !", "> Je te les rapporte.", "> Je préfère les livres d'images."
+      ],
+      "encours": "Quatre feuilles, vertes, un peu croquantes. Si tu trouves aussi la vinaigrette, je prends.",
+      "etapes": [
+        {
+          "faire": "rapporter feuille-envolee x4 a sheherasalade",
+          "dit": [
+            "Mes feuilles ! Voyons… La laitue entre dans la grotte, le calife a une faim de loup… et là, il manque la toute dernière phrase. À toi !",
+            "> « Et ils vécurent heureux, sans croûtons. »", "> « Et le calife reprit du dessert. »", "> « La suite demain. »",
+            "Magnifique. J'en ai les feuilles qui tremblent. Ce soir, tout le camp dormira content, et toi, tu manges à l'œil."
+          ]
+        }
+      ]
+    },
+    {
+      "offre": [
+        "> Il ne t'en manque pas une ?", "Chut ! Trente-neuf valeurs sûres, oui. La quarantième est partie en roulant : un Scarabeignet l'a prise pour sa boule.",
+        "Rattrape-la, et ouvrons-la ensemble. Elle est pleine de confiture, et d'autre chose.", "> Ça roule !", "> Compte sans moi."
+      ],
+      "encours": "Elle est ronde et elle roule. Si tu la vois passer, cours.",
+      "etapes": [
+        {
+          "faire": "rapporter boule-en-cavale a ali-baba-au-rhum",
+          "dit": [
+            "Ma quarantième ! Attention, j'ouvre… (Un jet de confiture, puis un tout petit papier.)", "> Qu'est-ce qu'il dit ?",
+            "« La quarantième valeur, c'est le partage. » … Oh. Bon. Tiens, c'est pour toi. Prends vite, avant que je relise."
+          ]
+        }
+      ]
+    }
+  ],
+  "succes": { "liberee": "Extinction des feux", "bestiaire": "Chacun cherche son chameau", "cartes": "Traversée du dessert", "panoplie": "Le dessert et le dessus", "quetes": "Dune pierre deux coups" }
+}

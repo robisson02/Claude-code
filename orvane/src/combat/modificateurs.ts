@@ -1,5 +1,5 @@
 // Règles spéciales d'un combat (options.modificateurs) : recettes et contraintes du Service sans fin.
-import { arrondi } from './base';
+import { arrondi, typo } from './base';
 import { CONST } from './constantes';
 import type { Acteur } from './interne';
 
@@ -35,6 +35,8 @@ export const MODIFICATEURS: Record<string, Modificateur> = {
   'vaisselle-fragile': { nom: 'Vaisselle fragile', texte: '15 % de Victuailles en moins.', genre: 'contrainte', artisan: c => victuailles(c, 0.85) },
   'cuisson-lente': { nom: 'Cuisson lente', texte: 'Les sorts à relance reviennent un tour plus tard.', genre: 'contrainte', artisan: c => { for (const s of c.sorts) if (s.relance > 0) s.relance++; } }
 };
+
+for (const m of Object.values(MODIFICATEURS)) m.texte = typo(m.texte);
 
 export function modifierActeur(modificateurs: string[] | undefined, c: Acteur): void {
   for (const id of modificateurs ?? []) {

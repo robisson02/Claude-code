@@ -86,19 +86,23 @@ export const COMMUNS = {
   pilier: modele('pilier', { hauteur: 2.2, taille: [1, 1] }),
   torche: modele('torche', { hauteur: 1.3, taille: [1, 1] }),
   coffre: modele('coffre', { hauteur: 0.7, taille: [1, 1] }),
-  poteau: modele('poteau', { hauteur: 0.9, taille: [0.95, 1.05] }),
   porteSalle: modele('porte-salle', { hauteur: 2.2, taille: [1, 1] }),
   maison: modele('maison', { hauteur: 2.4, taille: [0.95, 1.05] }),
   // Petits décors qu'on traverse
   culture: modele('culture', { bloquant: false, hauteur: 0.4, taille: [0.85, 1.1], genre: 'plante' }),
   roseaux: modele('roseaux', { bloquant: false, hauteur: 0.8, taille: [0.8, 1.15], genre: 'plante', pres: 'eau' }),
-  nenuphar: modele('nenuphar', { bloquant: false, hauteur: 0.2, taille: [0.8, 1.2], genre: 'plante', pres: 'eau' })
+  nenuphar: modele('nenuphar', { bloquant: false, hauteur: 0.2, taille: [0.8, 1.2], genre: 'plante', pres: 'eau' }),
+  // Dans l'eau, sans la rendre franchissable : une barque amarrée, les pierres qui bordent un gué
+  barque: modele('barque', { bloquant: false, hauteur: 0.7, taille: [0.95, 1.05], genre: 'bateau' }),
+  pierresGue: modele('rochers', { bloquant: false, hauteur: 0.4, taille: [0.34, 0.46], genre: 'roche' })
 } as const;
 
 /** Matières communes, quand le biome n'a pas la sienne. */
 export const MATIERE_EAU = 'eau';
 export const MATIERE_PLANCHES = 'planches';
 export const MATIERE_TAPIS = 'tapis-roulant';
+/** Au fournil, on passe la rivière sur un tapis roulant ; partout ailleurs, sur des planches. */
+export const matiereDuPont = (style: string): string => (style === 'fournil' ? MATIERE_TAPIS : MATIERE_PLANCHES);
 
 export interface Catalogue {
   /** Tout ce qui cache et bloque dans le pays, du plus haut au plus bas. */

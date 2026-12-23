@@ -3,10 +3,10 @@ import type { Bord } from '../../types/commun';
 import { COMMUNS, tirer } from './catalogue';
 import { type Arene, type Ebauche, type Rect, casesRect, centreRect, occuper, peserLesBords, placeLibre, rectLibre } from './ebauche';
 import { amarrage, aplanirEaux, butte, creuserRond, falaise, ligneBrisee, massif, paroi, planFosse, ponton, rivage, ruisseau } from './formes';
-import { CASES, CU, CV, TOUR, VOISINES, borne, indice, indiceUV, paveDe, xDe, yDe } from './geometrie';
+import { CASES, TOUR, VOISINES, borne, indice, indiceUV, paveDe, xDe, yDe } from './geometrie';
 import { grappe, poserAbris, poserCadre, poserDansEau } from './masses';
 import { choisirArenes, ouvrir, tracerChemins } from './nature';
-import { ACCES, ARENE, CHEMIN, EAU, PLEIN, RESERVE, SOL, STRUCTURE, VIDE } from './toile';
+import { ACCES, ARENE, EAU, PLEIN, RESERVE, SOL, STRUCTURE } from './toile';
 import {
   amenagerPlace, border, borderDeMaisons, cercle, cloturer, creuserTombes, dansRect, deposer, dessinerJardin, dresserMerveille, dresserPorte, eleverRuines, equiperVillage, fermerCour,
   planterChamps, rangDEtals, tirerMur
@@ -17,6 +17,8 @@ interface Pays {
   /** Avant tout : niveaux de départ, traits ajoutés. */
   avant?: (e: Ebauche) => void;
   relief?: (e: Ebauche) => void;
+  /** La mer et ses bras, avant tout ce que l'on bâtit. */
+  eaux?: (e: Ebauche) => void;
   /** Les grandes formes et les structures du pays, avant les masses. */
   apres?: (e: Ebauche) => void;
   /** Une fois les masses posées. */
@@ -88,7 +90,7 @@ function alcove(e: Ebauche): void {
   e.t.peindre(e.sols.second, (u, v) => Math.hypot(u - p.u, v - p.v) - p.r * 0.7, 1, 0.9);
   e.pris.push(p);
 }
-/** Un ponton, ses bittes d'amarrage et ses caisses ; creuse une anse s'il n'y a pas d'eau. */
+/** Un ponton, une barque amarrée et des caisses ; creuse une anse s'il n'y a pas d'eau. */
 function quai(e: Ebauche): void {
   const { t, alea, cat } = e;
   if (![...CASES].some(i => t.t[i] === EAU)) anse(e, 7.5, 1.4);
@@ -97,7 +99,12 @@ function quai(e: Ebauche): void {
   const cases = ponton(e, a.i, a.dir, a.longueur + 1), bout = cases[cases.length - 1];
   for (let k = a.i * 8; k < a.i * 8 + 8; k++) t.marquer(TOUR[k]!, ACCES);
   if (bout !== undefined) e.places.push({ genre: 'quai', i: bout });
-  for (const c of cases) for (let k = c * 4; k < c * 4 + 4; k++) { const q = VOISINES[k]!; if (q >= 0 && t.t[q] === EAU && alea.chance(0.22)) poserDansEau(e, q, COMMUNS.poteau, 0.95); }
+  // Pas de barque pour rire là où l'une d'elles sert à voyager
+  if (!e.ctx.passages.some(p => p.moyen === 'barque')) {
+    const flots = (q: number): boolean => q >= 0 && t.t[q] === EAU && !t.dessus[q], large = (q: number): number => [0, 1, 2, 3].filter(d => flots(VOISINES[q * 4 + d]!)).length;
+    const bords = cases.flatMap(c => [0, 1, 2, 3].map(d => VOISINES[c * 4 + d]!)).filter(q => flots(q) && large(q) >= 2);
+    for (let k = alea.chance(0.35) ? 2 : 1; k > 0 && bords.length; k--) t.poser(COMMUNS.barque, bords.splice(alea.entier(0, bords.length - 1), 1)[0]!, { flou: 3 });
+  }
   for (let k = a.i * 8; k < a.i * 8 + 8; k++) { const q = TOUR[k]!; if (t.libre(q) && !t.franche[q] && t.issues(q) === 4 && alea.chance(0.3)) t.poser(tirer(alea, cat.caisses) ?? COMMUNS.caisse, q, { flou: 3 }); }
 }
 /** Un parterre de places de parking (ou d'entrepôt) : des rangées droites, à demi vides. */
@@ -129,7 +136,7 @@ export function batir(e: Ebauche, r: Rect, haut: number, matiere = e.sols.flancs
 const ctxVillage = (e: Ebauche): boolean => e.ctx.role === 'village';
 const PAYS: Record<string, Pays> = {
   champs: { apres: e => { if (!e.traits.has('champs')) planterChamps(e, 2); } },
-  cote: { apres: e => { if (!mer(e, 5.4, 2.6)) anse(e, 8, 2.6); rochersDeRive(e, 4); } },
+  cote: { eaux: e => { if (!mer(e, 5.4, 2.6)) anse(e, 8, 2.6); }, apres: e => { rochersDeRive(e, 4); } },
   desert: {
     relief: e => buttes(e, 2, [8.6, 5.2], false),
     fin: e => { if (e.traits.has('lac')) for (const p of e.pris.slice(0, 1)) for (let k = 0; k < 4; k++) { const w = e.alea.suivant() * 6.28; grappe(e, p.u + Math.cos(w) * (p.r + 1.6), p.v + Math.sin(w) * (p.r + 1.6), 2, e.cat.arbre, { grand: false }); } }
@@ -173,7 +180,7 @@ const PAYS: Record<string, Pays> = {
     apres: e => { const p = e.alea.chance(0.55) ? placeLibre(e, 4.2, { min: 3.2, bord: 0 }) : null; if (p) { cercle(e, { ...p, r: p.r * 0.85 }, 7, e.cat.obstacles[0]!, { echelle: 0.8 }); e.pris.push(p); } }
   },
   baie: {
-    apres: e => {
+    eaux: e => {
       const { alea, centre } = e;
       mer(e, 4.6, 3);
       for (let k = 0, s = alea.chance(0.5) ? 1 : -1; k < 2; k++, s = -s) {
@@ -181,11 +188,14 @@ const PAYS: Record<string, Pays> = {
         ruisseau(e, (u, v) => distanceTrace(tr, u, v));
         e.t.peindre(e.sols.second, (u, v) => distanceTrace(tr, u, v) - 1.5, 1.2, 1);
       }
+    },
+    apres: e => {
+      const { alea } = e;
       // Les pieux à moules : des lignes droites dans le sable mouillé
       for (let k = 0; k < 2; k++) {
         const r = rectLibre(e, [[8, 5], [5, 8], [6, 5], [5, 6], [5, 3], [3, 5]]);
         if (!r) break;
-        const long = r.l >= r.h, pieu = e.cat.obstacles.find(m => m.genre === 'cloture') ?? COMMUNS.poteau;
+        const long = r.l >= r.h, pieu = e.cat.obstacles.find(m => m.genre === 'cloture') ?? COMMUNS.barriere;
         e.t.peindreCases(e.sols.second, dansRect(r), 1);
         for (let y = 0; y < r.h; y += long ? 2 : 1) for (let x = 0; x < r.l; x += long ? 1 : 2) if ((long ? x : y) % 4 !== 3) e.t.poser(pieu, indice(r.x + x, r.y + y), { flou: 1, miroir: !long, echelle: 0.75 + alea.suivant() * 0.1 });
         occuper(e, r);
@@ -194,10 +204,14 @@ const PAYS: Record<string, Pays> = {
   },
   falaises: {
     avant: e => { for (const i of CASES) e.t.relief[i] = 2; },
-    apres: e => {
+    eaux: e => {
       const { t } = e;
       const large = mer(e, 6, 0), p = placeLibre(e, 8, { min: 4, bord: 0.1, prefere: (_u, v) => (v > 24 ? 1 : 0.15) });
       if (p && (!large || !e.fermes.includes('S'))) creuserRond(e, { ...p, r: p.r * 1.3, irregulier: 0.3 }, 'eau', 0);
+      for (const i of CASES) if (t.t[i] === EAU) t.relief[i] = 0;
+    },
+    apres: e => {
+      const { t } = e;
       for (const i of CASES) if (t.t[i] === EAU) t.relief[i] = 0;
       // Une bordure de roche nue au bord du vide, une barrière par endroits
       t.peindreCases(e.sols.second, i => t.t[i] === SOL && [0, 1, 2, 3].some(d => { const q = VOISINES[i * 4 + d]!; return q >= 0 && t.t[q] === EAU; }), 0.95);
@@ -242,7 +256,7 @@ export function installerVillage(e: Ebauche, maisons: number, etals: number): vo
 
 /** Traits qui posent quelque chose dans les espaces libres. */
 export function appliquerTraits(e: Ebauche): void {
-  const { traits: T, cat, alea, ctx, t } = e, village = ctx.role === 'village';
+  const { traits: T, cat, alea, ctx } = e, village = ctx.role === 'village';
   if (T.has('lac')) {
     const grand = e.style.bordFerme === 'eau' && ctx.biome.style === 'lac', p = placeLibre(e, grand ? 10 : 7.5, { min: 3.4, bord: grand ? 0.12 : 0.3 });
     if (p) creuserRond(e, { ...p, r: p.r * (grand ? 1.3 : 1.12) }, 'eau', 1.7);
@@ -261,7 +275,18 @@ export function appliquerTraits(e: Ebauche): void {
   if (T.has('place') && !village && ctx.role !== 'remarquable') amenagerPlace(e, { ...e.centre, r: e.centre.r * 0.85 });
   if (T.has('rochers')) bosquets(e, 4, 4, 7, cat.roche, 2.8);
   if (T.has('bosquet')) bosquets(e, 3, 6, 9, cat.arbre, 3);
-  void t;
+}
+
+/** De quoi pêcher là où le contenu le demande et où rien ne coule : une mare, ou un bassin droit en ville et sous terre. */
+export function creuserMare(e: Ebauche): void {
+  const { t, ctx, style } = e;
+  if (!ctx.recoltes.some(r => r.metier === 'pecheur') || CASES.some(i => t.t[i] === EAU)) return;
+  if (style.squelette === 'nature' || style.squelette === 'iles') {
+    const p = placeLibre(e, 3.8, { min: 2.1, bord: 0.5, marge: 0.5 });
+    if (p) { creuserRond(e, p, 'eau', 1.1); return; }
+  }
+  const r = rectLibre(e, [[5, 4], [4, 5], [4, 4], [4, 3], [3, 4], [3, 3]]) ?? rectLibre(e, [[4, 3], [3, 4], [3, 3]], { souple: true });
+  if (r) for (const i of casesRect(r)) t.t[i] = EAU;
 }
 
 /** Les rivières et les failles que demandent les traits. */
@@ -281,10 +306,10 @@ export function leverRelief(e: Ebauche): void {
   if (T.has('colline')) { const s = alea.chance(0.5) ? 1 : -1; butte(e, s * 7.5, centre.v - centre.r - 1, [9.5, 6.4, 3.4], true, 1.1); }
 }
 
-/** Ce que devient le pays au-delà d'un bord fermé. */
+/** Ce que devient le pays au-delà d'un bord fermé. Sur les côtes, la mer s'en charge. */
 export function fermerBords(e: Ebauche): void {
   const { style, alea } = e;
-  if (style.bordFerme === 'masse' || (style.bordFerme === 'eau' && ['cote', 'baie', 'falaises'].includes(e.ctx.biome.style))) return;
+  if (style.bordFerme === 'masse' || ['cote', 'baie', 'falaises'].includes(e.ctx.biome.style)) return;
   for (const b of e.fermes) {
     if (style.bordFerme === 'paroi') { if (b !== 'E' && b !== 'O') paroi(e, b, 4); } else rivage(e, b, style.bordFerme as 'eau' | 'vide', (style.bordFerme === 'eau' ? 4 : 2.6) + alea.suivant() * 1.4, { rude: style.bordFerme === 'vide', plage: style.bordFerme === 'eau' ? 1.6 : 0 });
   }
@@ -292,8 +317,7 @@ export function fermerBords(e: Ebauche): void {
 
 /** Un pays de plein air, du squelette aux derniers bosquets. */
 export function composerNature(e: Ebauche): void {
-  const { t, alea, ctx, style, centre: _ } = e, pays = PAYS[ctx.biome.style] ?? {}, role = ctx.role;
-  void _;
+  const { alea, ctx, style } = e, pays = PAYS[ctx.biome.style] ?? {}, role = ctx.role;
   pays.avant?.(e);
   peserLesBords(e);
   choisirArenes(e);
@@ -303,16 +327,17 @@ export function composerNature(e: Ebauche): void {
   pays.relief?.(e);
   leverRelief(e);
   fermerBords(e);
+  pays.eaux?.(e);
   if (role === 'entree-donjon') dresserPorte(e, e.arenes[1]!);
   if (role === 'remarquable') dresserMerveille(e, e.centre, { socle: !e.traits.has('sommet') });
   if (role === 'village') installerVillage(e, 7, e.traits.has('etals') ? 4 : 2);
   appliquerTraits(e);
   pays.apres?.(e);
+  creuserMare(e);
   aplanirEaux(e);
   poserCadre(e);
   pays.fin?.(e);
   if (role === 'village') return;
   for (const a of e.arenes) poserAbris(e, a, a === e.centre ? alea.entier(...style.abris) : role === 'entree-donjon' ? 0 : alea.entier(1, 2));
   bosquets(e, alea.entier(...style.grappes), 3, 6);
-  void t; void VIDE; void PLEIN; void CHEMIN;
 }

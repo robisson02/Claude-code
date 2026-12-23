@@ -1,5 +1,5 @@
 // L'Addition : XP partagée, Blé, butin. Le jet des objets et les lignes de quête ou uniques sont faits par src/systeme.
-import { bas, entier, hasard } from './base';
+import { bas, entier, hasard, typo } from './base';
 import { CONST } from './constantes';
 import type { Acteur, Etat } from './interne';
 import type { Addition, Camp } from './types';
@@ -14,7 +14,7 @@ export function calculerAddition(etat: Etat, vainqueur: Camp, abandon: boolean):
   const add: Addition = {
     victoire, xp: {}, ble: {}, objets: {},
     commande: k && choisie ? {
-      id: choisie, respectee: juge ? k.respectee : null, appliquee, raison: juge ? k.raison : 'Sans objet : pas de bonus sur une défaite', bonus
+      id: choisie, respectee: juge ? k.respectee : null, appliquee, raison: juge ? k.raison : typo('Sans objet : pas de bonus sur une défaite'), bonus
     } : null
   };
   const arrivage = 1 + (etat.options.arrivage || 0) / 100;

@@ -1,0 +1,161 @@
+[
+  {
+    "id": "sparadrap",
+    "nom": "Le Sparadrap",
+    "zone": "sables-d-olonne",
+    "niveaux": [40, 40],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "momie",
+    "multiplicateurs": { "victuailles": 6.5, "degats": 1.25 },
+    "cm": 9,
+    "pas": 3,
+    "ouverture": 1.2,
+    "rideau": 1.5,
+    "fauxFuyant": 0,
+    "conservation": { "T": 25, "F": -15 },
+    "sorts": [
+      {
+        "id": "sparadrap.bande-a-la-main",
+        "nom": "Bande à la main",
+        "niveau": 1,
+        "element": "T",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 2, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.85 }],
+        "texte": "Un coup de bande, collé bien à plat. Ça ne fait mal qu'en partant.",
+        "icone": "jet"
+      },
+      {
+        "id": "sparadrap.retour-a-l-envoyeur",
+        "nom": "Retour à l'envoyeur",
+        "niveau": 1,
+        "element": "T",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 6, "modifiable": true },
+        "lancer": "ligne",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 2,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.7 }, { "type": "attire", "cases": 3 }],
+        "texte": "Il colle sa bande de loin, tire, et te ramène de trois cases.",
+        "priorite": 1.5,
+        "icone": "racines"
+      },
+      {
+        "id": "sparadrap.tournee-generale",
+        "nom": "Tournée générale",
+        "niveau": 1,
+        "element": "T",
+        "cm": 5,
+        "rayon": { "min": 0, "max": 0, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "soi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 2,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "rond", "taille": 2, "tailleMin": 1 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1.4 }],
+        "texte": "Il tourne sur lui-même et ses bandes fouettent tout à deux cases.",
+        "priorite": 1.5,
+        "icone": "queue"
+      },
+      {
+        "id": "sparadrap.tempete-de-sable",
+        "nom": "Tempête de sablé",
+        "niveau": 1,
+        "element": "T",
+        "cm": 2,
+        "rayon": { "min": 0, "max": 0, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "soi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 2,
+        "relanceInitiale": 0,
+        "maitre": 0,
+        "zone": { "forme": "rond", "taille": 4, "tailleMin": 1 },
+        "touche": "ennemis",
+        "effets": [{ "type": "etat", "etat": "aveugle", "tours": 1, "valeur": 2 }],
+        "texte": "On ne voit plus rien à quatre cases. C'est pur beurre, mais ça pique.",
+        "priorite": 2,
+        "icone": "regard"
+      }
+    ],
+    "butin": [
+      { "objet": "bande-originale", "taux": 100, "n": [2, 3] },
+      { "objet": "bande-a-part", "taux": 12 },
+      { "objet": "bande-dessinee", "taux": 12 },
+      { "objet": "bande-annonce", "taux": 12 },
+      { "objet": "contrebande", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "sparadrap",
+    "taille": 1.9,
+    "repliques": ["Reste un peu, on est si bien collés !", "Je ne lâche RIEN."],
+    "texte": "Un rouleau de ruban adhésif oublié trois mille ans dans une pyramide. Il s'est attaché à l'endroit, puis à tout le reste : il ne lâche ni les clients, ni les promotions, ni l'affaire.",
+    "mecanique": "sparadrap",
+    "titre": "Le Pot-de-Colle éternel",
+    "affiche": "sparadrap",
+    "gardes": [{ "monstre": "chameau-mille", "n": [0, 1, 1, 2] }, { "monstre": "scorpi-oignon", "n": [0, 0, 1, 1] }],
+    "phases": [
+      {
+        "nom": "Bien emballé",
+        "annonce": "Il s'attache à toi !",
+        "texte": "Chaque coup te colle une bande. À trois bandes, te voilà Adhérent : impossible de t'éloigner du Sparadrap à plus de deux cases."
+      },
+      {
+        "nom": "Déballage",
+        "annonce": "Il part en lambeaux !",
+        "texte": "Il se déroule : ses coups couvrent plus de cases, mais il encaisse plus mal. Un tour sur deux, le sablé cache la moitié de la carte."
+      }
+    ],
+    "conseils": [
+      "Un ami au contact arrache ta bande pour 1 CM. Ça pique, mais c'est fait. Non, on ne compte pas jusqu'à trois.",
+      "Un sort de Flambée fait fondre toutes les bandes de sa cible : garde-en un au chaud.",
+      "Reste à trois cases tant que tu n'es pas collé. Une fois collé, profite-en : frappe de près."
+    ],
+    "defis": [
+      {
+        "id": "non-merci-je-regarde",
+        "nom": "Non merci, je regarde",
+        "texte": "Gagner sans qu'aucun artisan ne devienne Adhérent.",
+        "condition": { "type": "mecanique", "cle": "aucun-adherent" }
+      },
+      {
+        "id": "a-froid",
+        "nom": "À froid",
+        "texte": "Vaincre le Sparadrap sans lancer un seul sort de Flambée.",
+        "condition": { "type": "sans-element", "element": "F" }
+      },
+      {
+        "id": "vite-fait-bien-emballe",
+        "nom": "Vite fait, bien emballé",
+        "texte": "Finir le combat en dix manches au plus.",
+        "condition": { "type": "manches", "max": 10 }
+      }
+    ]
+  }
+]

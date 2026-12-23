@@ -14,14 +14,11 @@ export const jeu = {
   get artisan(): Artisan { return systeme.artisanActif(jeu.compte); },
   /** Charge la sauvegarde (ou en crée une). Renvoie les réparations faites. */
   charger(): string[] {
-    const json = stockage.lire('compte');
-    if (json) {
-      const r = systeme.chargerCompte(json);
-      compte = r.compte;
-      return r.reparations;
-    }
-    compte = systeme.nouveauCompte();
-    return [];
+    // Dans l'ordre : la sauvegarde, sa copie de secours, ce qu'on peut relire d'un texte abîmé, l'artisan du premier prototype.
+    const json = stockage.lire('compte') ?? stockage.texte('compte');
+    const r = (json ? systeme.chargerCompte(json) : systeme.importerAncien()) ?? { compte: systeme.nouveauCompte(), reparations: [] };
+    compte = r.compte;
+    return r.reparations;
   },
   installer(c: Compte): void { compte = c; bus.emettre('compte:change', { raison: 'installation' }); },
   /** À appeler après toute modification : prévient l'interface et sauve bientôt. */

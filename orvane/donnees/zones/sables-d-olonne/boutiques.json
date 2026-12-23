@@ -1,0 +1,25 @@
+[
+  {
+    "id": "sables-d-olonne.etal",
+    "nom": "L'étal d'Ali Baba-au-Rhum",
+    "articles": [
+      { "objet": "jour-avec-pain" },
+      { "objet": "pain-complet-de-chez-complet" },
+      { "objet": "l-oignon-fait-la-force" },
+      { "objet": "retour-au-four" },
+      { "objet": "sand-wich" },
+      { "objet": "harira-bien-qui-rira-le-dernier" },
+      { "objet": "couscous-toujours" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "sables-d-olonne.guichet",
+    "nom": "Le guichet de Sardrine Alhuile",
+    "articles": [{ "objet": "cle-a-sardines" }],
+    "rachete": ["ressource"]
+  }
+]

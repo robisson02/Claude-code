@@ -401,6 +401,7 @@ export type Demande =
   | { quoi: 'jouer' }                                              // titre ou création terminés : entrer dans le monde avec l'artisan actif
   | { quoi: 'titre' }                                              // revenir à l'écran titre
   | { quoi: 'engager'; groupe: string }                            // fiche de groupe : « Engager »
+  | { quoi: 'combat'; groupe: string[] }                           // combat lancé par un dialogue ou une quête (identifiants de monstres)
   | { quoi: 'voyager'; carte: string; moyen: string; case?: Case } // four choisi, retour au four…
   | { quoi: 'entrer-donjon'; donjon: string; difficulte: number }
   | { quoi: 'quitter-donjon' }
