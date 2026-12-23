@@ -1,0 +1,193 @@
+{
+  "zone": "nationale-sept-epices", "nom": "La Nationale Sept-Épices", "niveaux": [105, 112],
+  "ambiance": "Grand soleil de vacances sur le bitume qui ramollit, odeur de paprika chaud et de cannelle, et au loin mille avertisseurs qui s'impatientent.",
+  "palette": { "dominante": "#B4532A", "appui": "#45434B", "accent": "#F2B134", "ciel": ["#4FA9D6", "#FBE6B8"], "ombre": "#3A2433" },
+  "lumiere": { "jour": "#FFF3DC", "soir": "#FFC98F", "nuit": "#8E93C4" },
+  "meteo": "feuilles",
+  "panorama": "Wide painted landscape: in the foreground a dark sesame-asphalt country road curving past a white milestone with a red cap, in the middle striped fields of turmeric yellow, paprika red and cumin brown crossed by an avenue of giant cinnamon-quill trees, a grey parking lot swallowing a stone village, an endless line of tiny stopped caravans, far blue hills, bright holiday sky, hazy golden summer light.",
+
+  "sols": [
+    { "id": "nationale-sept-epices-terre", "nom": "terre d'épices", "usage": "base",
+      "visuel": "Seamless top-down ground of packed warm earth dusted with paprika and turmeric, velvety rust and ochre swirls, evenly sprinkled with crushed coriander seeds and cumin grains, dry powdery texture, flat even light." },
+    { "id": "nationale-sept-epices-parking", "nom": "parking", "usage": "secondaire",
+      "visuel": "Seamless top-down old parking concrete, dusty pale grey slab with fine hairline cracks, worn streaks of chalky white paint, faint oil stains and tiny gravel, tired rough texture, evenly spread, flat light." },
+    { "id": "nationale-sept-epices-bitume", "nom": "bitume au sésame noir", "usage": "chemin",
+      "visuel": "Seamless top-down asphalt made of black sesame seeds pressed into dark soft tar, flecks of grey poppy seed and pale sesame, slightly sticky satin grain, perfectly even, flat light." }
+  ],
+
+  "monstres": [
+    { "id": "bouchon-bougon", "nom": "Bouchon-bougon", "jeu": "Un bouchon (de liège, et d'embouteillage) toujours ronchon, qui bloque la route.",
+      "nouveau": false, "rare": false, "role": "tank", "comportement": "colle", "famille": "liege", "taille": 1.1, "element": "T",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Embouteillage : se plante en travers, gagne un gros bouclier et retient tous ceux qui le touchent.",
+        "Ras le goulot : plus on le frappe, plus il gonfle ; ses coups montent de 15 %, trois fois au plus.",
+        "Tut-tut : râle si fort qu'il repousse d'une case tous ses voisins."
+      ],
+      "ressource": { "id": "liege-ronchon", "nom": "Liège ronchon", "icone": "liege", "couleurs": ["#C79A63", "#8A5F35"] } },
+    { "id": "piment-peage", "nom": "Piment-Péage", "jeu": "Piment + péage : il barre le passage et réclame du Blé pour laisser passer.",
+      "nouveau": false, "rare": false, "role": "controleur", "comportement": "tire", "famille": "epice", "taille": 1, "element": "F",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Barrière baissée : pose une barrière brûlante de trois cases en travers du chemin, pour un tour.",
+        "Droit de passage : qui passe à côté de lui laisse 1 CM et un peu de Blé ; le Blé est rendu quand on le bat.",
+        "Supplément piquant : crache une graine à quatre cases, Brûlé deux tours."
+      ],
+      "ressource": { "id": "ticket-pimente", "nom": "Ticket pimenté", "icone": "ticket", "couleurs": ["#D23B21", "#F6E7C8"] } },
+    { "id": "clou-de-crevaison", "nom": "Clou-de-Crevaison", "jeu": "Le clou de girofle qui crève les pneus et cloue sur place.",
+      "nouveau": false, "rare": false, "role": "embusque", "comportement": "embusque", "famille": "epice", "taille": 0.8, "element": "S",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Crevaison : pique dans le dos et dégonfle la cible, qui perd 1 Pas pendant deux tours.",
+        "Cloué sur place : enracine un artisan pendant un tour.",
+        "Semer des clous : laisse trois clous de girofle au sol ; marcher dessus pique et coupe la course."
+      ],
+      "ressource": { "id": "girofle-tordu", "nom": "Girofle tordu", "icone": "epices", "couleurs": ["#5B3523"] } },
+    { "id": "radar-el-hanout", "nom": "Radar-el-Hanout", "jeu": "Radar + ras-el-hanout : un bocal d'épices sur trépied qui flashe tout ce qui court.",
+      "nouveau": true, "rare": false, "role": "tireur", "comportement": "immobile", "famille": "epice", "taille": 1.1, "element": "C",
+      "visuel": "Round-bellied spice jar standing on three brass tripod legs, coloured layers of ochre, rust and saffron powder behind thick glass, hammered copper cone lid, one huge white lens eye, stern suspicious frown.",
+      "sorts": [
+        "Flash : frappe de loin l'artisan qui a fait le plus de Pas à son dernier tour ; plus il a couru, plus ça pique.",
+        "Excès de vitesse : marque pour deux tours celui qui dépasse trois Pas, et toute la bande le vise.",
+        "Photo-souvenir : un éclat blanc en cône qui aveugle un tour."
+      ],
+      "ressource": { "id": "lentille-de-radar", "nom": "Lentille de radar", "icone": "graines", "couleurs": ["#8FA04A", "#D8E0A8"] } },
+    { "id": "carda-mome", "nom": "Carda-môme", "jeu": "Cardamome + môme : une petite gousse en vacances qui demande toutes les deux minutes quand on arrive.",
+      "nouveau": true, "rare": false, "role": "soutien", "comportement": "soutien", "famille": "epice", "taille": 0.7, "element": "E",
+      "visuel": "Chubby pale-green cardamom pod shaped like a sulky toddler, papery ribbed husk split at the belly showing sticky black seeds, floppy straw sun hat, striped swim ring around the waist, crossed arms, pouting lip.",
+      "sorts": [
+        "« On arrive quand ? » : répète la question jusqu'à épuisement ; la cible perd 1 CM à son prochain tour.",
+        "« J'ai soif ! » : asperge un artisan avec sa gourde, puis finit le reste avec un copain, qui reprend des Victuailles.",
+        "« C'est lui qui a commencé ! » : échange sa place avec l'allié le plus solide dès qu'on l'approche."
+      ],
+      "ressource": { "id": "gousse-boudeuse", "nom": "Gousse boudeuse", "icone": "gousse", "couleurs": ["#9DB47A"] } },
+    { "id": "motard-de-dijon", "nom": "Motard-de-Dijon", "jeu": "Moutarde de Dijon + motard : un pot qui démarre au quart de tour, surtout quand ça lui monte au nez.",
+      "nouveau": true, "rare": true, "role": "melee", "comportement": "colle", "famille": "epice", "taille": 1.3, "element": "F",
+      "visuel": "Stout stoneware mustard pot hunched over a heavy brass motorcycle, cork lid worn as a helmet with round goggles, thick dripping yellow mustard moustache, cracked leather jacket, wheels crusted with mustard seeds, furious grin.",
+      "sorts": [
+        "Plein gaz : fonce en ligne droite, bouscule tout le monde et s'arrête derrière la dernière cible.",
+        "Dérapage contrôlé : laisse derrière lui une traînée de moutarde glissante.",
+        "Pot d'échappement : lâche dans son dos un nuage piquant qui aveugle un tour."
+      ],
+      "ressource": { "id": "graine-de-motard", "nom": "Graine de motard", "icone": "graines", "couleurs": ["#D9A21B", "#7A5A12"] } }
+  ],
+
+  "boss": { "id": "halle-a-pattes", "nom": "La Halle-à-Pattes", "titre": "Le marché qui ne tient pas en place", "taille": 2.6, "visuel": "déjà peint",
+    "ressource": { "id": "ergot-de-la-halle", "nom": "Ergot de la Halle", "icone": "griffe", "couleurs": ["#D8A23A", "#6E4A1E"] } },
+  "invites": [
+    { "id": "etal-rouvert", "nom": "Étal rouvert", "taille": 1,
+      "visuel": "Small cheerful wooden market stall freshly sprung open, patched green and cream canvas roof, crates of peppers, garlic and cone-shaped spice heaps, chunks of broken grey concrete still stuck around its feet, isometric three-quarter view, no ground." }
+  ],
+  "compagnon": { "genre": "monture", "id": "taco-tacot", "nom": "Taco-tacot",
+    "jeu": "Un tacot est une vieille voiture, un taco une galette pliée : à l'oreille, c'est le même mot, et ça roule.",
+    "visuel": "Little vintage car whose body is a folded golden corn taco, crunchy blistered shell stuffed with lettuce, minced meat and tomato, radish-slice wheels, cherry tomato headlights, worn leather saddle on top, cheerful grille smile.",
+    "obtention": "Jean Gembre le remet en marche contre trois pièces perdues sur la route : un enjoliveur, une courroie et une feuille de salade." },
+
+  "decors": [
+    { "id": "nationale-sept-epices-platanelle", "nom": "Platanelle", "usage": "obstacle", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Tall roadside tree with a trunk of giant curled cinnamon quills, bark peeling in tan and rust patches, round crown of glossy bay leaves dotted with star anise pods, isometric three-quarter view, no ground." },
+    { "id": "nationale-sept-epices-panne-cotta", "nom": "Panne-Cotta", "usage": "obstacle", "bloquant": true, "hauteur": 1.1,
+      "visuel": "Broken-down little holiday car moulded in wobbly ivory panna cotta, open bonnet leaking glossy dark berry sauce, sagging biscuit wheels, tiny suitcase strapped to the roof, sad headlight eyes, isometric three-quarter view, no ground." },
+    { "id": "nationale-sept-epices-reglissiere", "nom": "Réglissière de sécurité", "usage": "obstacle", "bloquant": true, "hauteur": 0.8,
+      "visuel": "Roadside guard rail made of two thick glossy black licorice straps bolted onto short weathered wooden posts, one end curled into a big licorice spiral, dented in the middle, isometric three-quarter view, no ground." },
+    { "id": "nationale-sept-epices-nid-de-poule", "nom": "Nid-de-poule", "usage": "ambiance", "bloquant": false, "hauteur": 0.3,
+      "visuel": "Ring of broken dark asphalt chunks lined with golden straw like a cosy bird nest, three speckled eggs tucked inside, one fluffy white feather, isometric three-quarter view, no ground." },
+    { "id": "nationale-sept-epices-samoussa-de-detresse", "nom": "Samoussa de détresse", "usage": "ambiance", "bloquant": false, "hauteur": 0.5,
+      "visuel": "Crisp golden samosa standing upright like a roadside warning triangle, blistered flaky pastry, thick paprika-red rim, two little wooden skewers propping it from behind, completely blank, isometric three-quarter view, no ground." },
+    { "id": "nationale-sept-epices-station-essences", "nom": "Station-Essences", "usage": "village", "bloquant": true, "hauteur": 2.4,
+      "visuel": "Old roadside station turned into a spice essence shop, cream enamel walls, sun-faded canvas awning, two tall pumps filled with amber and ruby extracts, copper hoses, garlands of dried chillies, blank round sign, isometric view, no ground." },
+    { "id": "nationale-sept-epices-borne-fontaine", "nom": "Borne-fontaine", "usage": "village", "bloquant": true, "hauteur": 1.3,
+      "visuel": "Oversized white stone milestone with a rounded paprika-red cap, brass spout on its face, worn granite basin of clear water below, star anise floating, moss in the joints, completely blank, isometric three-quarter view, no ground." },
+    { "id": "nationale-sept-epices-porte-antre-marche", "nom": "La Porte de l'Antre-Marché", "usage": "donjon", "bloquant": true, "hauteur": 3,
+      "visuel": "Lair entrance of heaped asphalt slabs and golden straw shaped like a giant nest, dusty sliding shop doors in its dark mouth, torn canvas awning above, enormous speckled feathers, doorstep stamped with a three-toed footprint, isometric view, no ground." },
+    { "id": "nationale-sept-epices-grand-bouchon", "nom": "Le Grand Bouchon", "usage": "remarquable", "bloquant": true, "hauteur": 3.5,
+      "visuel": "Colossal bottle cork turned into a cosy roadside inn, porous honey-brown walls, round windows with checkered curtains, crooked copper chimney, small wooden balcony with flower pots, twisted wire cap as a roof, isometric view, no ground." }
+  ],
+
+  "recoltes": [
+    { "id": "sesame-ouvre-toi", "nom": "Sésame-ouvre-toi", "metier": "moissonneur", "niveau": 106,
+      "visuel": "Tall sesame plant with velvety green stems and plump pods shut like tiny wooden doors, two pods ajar showing rows of cream and black seeds, small white bell flowers, isometric three-quarter view, no ground.",
+      "objet": { "id": "sesame-ouvert", "nom": "Sésame ouvert", "icone": "graines", "couleurs": ["#E9D9A8", "#2B2624"] } },
+    { "id": "badianier-du-campeur", "nom": "Badianier du campeur", "metier": "cueilleur", "niveau": 108,
+      "visuel": "Low bushy shrub covered in big glossy brown star-shaped anise pods, each arm cradling a shiny amber seed, slender dark leaves, two pods gleaming like tiny night lamps, isometric three-quarter view, no ground.",
+      "objet": { "id": "anis-a-la-belle-etoile", "nom": "Anis à la belle étoile", "icone": "epices", "couleurs": ["#7A4322", "#E0A94A"] } },
+    { "id": "cannelier-de-grand-chemin", "nom": "Cannelier de grand chemin", "metier": "bucheron", "niveau": 110,
+      "visuel": "Young cinnamon stump with bark peeling away in large curled scrolls, warm reddish-brown layers, neat rolled quills ready to drop, one leafy green shoot sprouting on top, isometric three-quarter view, no ground.",
+      "objet": { "id": "cannelle-de-grand-chemin", "nom": "Cannelle de grand chemin", "icone": "ecorce", "couleurs": ["#A65A2A"] } },
+    { "id": "enjoliveurs-perdus", "nom": "Enjoliveurs perdus", "metier": "saunier", "niveau": 112,
+      "visuel": "Small pile of lost tin hubcaps stacked like fluted pie moulds, shiny dented silver metal with rust freckles, one leaning upright like a little mirror, paprika dust in the grooves, isometric three-quarter view, no ground.",
+      "objet": { "id": "fer-blanc-d-enjoliveur", "nom": "Fer-blanc d'enjoliveur", "icone": "tole", "couleurs": ["#B9C0C4", "#9A5B34"] } }
+  ],
+
+  "cartes": [
+    { "id": "nationale-sept-epices.champs-epices", "nom": "Les Champs-Épicés", "pos": [0, 0], "role": "sauvage", "traits": ["champs", "chemin-EO"],
+      "texte": "La plus belle avenue du monde, dit-on ici : des rangs de curcuma, de paprika et de cumin à perte de narine." },
+    { "id": "nationale-sept-epices.cedez-le-potage", "nom": "Cédez-le-Potage", "pos": [1, 0], "role": "sauvage", "traits": ["chemin-NS", "mur"],
+      "texte": "Le premier péage de la Nationale : la barrière ne se lève que si l'on cède sa soupe au piment de garde." },
+    { "id": "nationale-sept-epices.itineraire-bisque", "nom": "L'Itinéraire Bisque", "pos": [2, 0], "role": "sauvage", "traits": ["colline", "rochers", "chemin-NS"],
+      "texte": "La route de secours, toute en virages : elle n'évite aucun bouchon, mais elle sent bon le crustacé." },
+    { "id": "nationale-sept-epices.aire-de-repas", "nom": "L'Aire de Repas", "pos": [0, 1], "role": "sauvage", "traits": ["clairiere", "bosquet", "chemin-EO"],
+      "texte": "On s'y arrête cinq minutes pour se dégourdir les jambes, et l'on y est encore au fromage." },
+    { "id": "nationale-sept-epices.croisee-des-cumins", "nom": "La Croisée-des-Cumins", "pos": [1, 1], "role": "village", "traits": ["croisement", "place", "etals"],
+      "texte": "Le village où toutes les routes se croisent, et où la place du marché n'est plus qu'une place de parking." },
+    { "id": "nationale-sept-epices.grand-bouchon", "nom": "Le Grand Bouchon", "pos": [2, 1], "role": "remarquable", "traits": ["chemin-EO", "place"],
+      "texte": "L'embouteillage dure depuis si longtemps qu'on a ouvert une auberge dans le bouchon : on y mange très bien, on n'y avance pas." },
+    { "id": "nationale-sept-epices.pause-pili-pili", "nom": "La Pause Pili-Pili", "pos": [0, 2], "role": "sauvage", "traits": ["champs", "bosquet"],
+      "texte": "L'arrêt que tout le monde réclame dix minutes après le départ, au milieu des buissons de piments." },
+    { "id": "nationale-sept-epices.patte-d-oie", "nom": "La Patte-d'Oie", "pos": [1, 2], "role": "entree-donjon", "traits": ["croisement", "chemin-NS", "rochers"],
+      "texte": "La route se sépare en trois, exactement comme les empreintes géantes qui mènent à l'Antre-Marché." },
+    { "id": "nationale-sept-epices.parking-a-perte-de-vue", "nom": "Le Parking à Perte-de-Vue", "pos": [2, 2], "role": "sauvage", "traits": ["place", "ruines"],
+      "texte": "Un marché se tenait là la semaine dernière ; la Halle s'est assise dessus, et il ne reste que des lignes blanches." }
+  ],
+
+  "pnj": [
+    { "id": "bison-fume", "nom": "Bison-Fumé", "titre": "prévisionniste des bouchons", "carte": "nationale-sept-epices.croisee-des-cumins", "role": "quete",
+      "visuel": "Burly upright bison with glossy mahogany hide like smoked ham, neat netting of kitchen string across his shoulders, dark curly fleece, woven straw hat, brass binoculars round his neck, blank folded map under one arm, calm knowing smile.",
+      "caractere": "Il voit les embouteillages trois jours à l'avance et ne se trompe jamais : il annonce toujours un embouteillage." },
+    { "id": "papi-rika", "nom": "Papi Rika", "titre": "marchand de sept-épices, moins une", "carte": "nationale-sept-epices.croisee-des-cumins", "role": "marchand", "classe": "legumancien", "sexe": "h",
+      "caractere": "Moustache rouge et doigts orange : il goûte tout, il éternue, puis il annonce le prix." },
+    { "id": "corie-andre", "nom": "Corie Andre", "titre": "conductrice du chariot de la Nationale", "carte": "nationale-sept-epices.croisee-des-cumins", "role": "voyage", "classe": "levainqueur", "sexe": "f",
+      "caractere": "Elle remet droit tout ce qui penche : les panneaux, les virages et les passagers." },
+    { "id": "harry-sa", "nom": "Harry Sa", "titre": "patron du Grand Bouchon", "carte": "nationale-sept-epices.grand-bouchon", "role": "quete", "classe": "traitreur", "sexe": "h",
+      "caractere": "Sa cuisine est toute douce ; c'est lui qui pique." },
+    { "id": "jean-gembre", "nom": "Jean Gembre", "titre": "garagiste et garde-barrière de l'Antre", "carte": "nationale-sept-epices.patte-d-oie", "role": "donjon", "classe": "bouchevalier", "sexe": "h",
+      "caractere": "Il répare tout au gingembre confit : les moteurs, les essieux et les rhumes." }
+  ],
+
+  "donjon": { "id": "antre-marche", "nom": "L'Antre-Marché",
+    "salles": ["Le Rayon Crevé", "La Caisse Moins-de-Dix-Épices", "La Basse-Cour des Miracles"], "salleBoss": "Le Grand Nid-de-Poule",
+    "cle": { "id": "cle-a-mollets", "nom": "Clé à mollets" }, "carte": "nationale-sept-epices.patte-d-oie",
+    "defis": [
+      "Faire s'agenouiller la Halle-à-Pattes trois fois dans le même combat.",
+      "Vaincre sans jamais finir un tour sur une case de parking.",
+      "Finir le combat avec au moins cinq étals rouverts."
+    ] },
+  "panoplie": { "id": "panoplie-chapeaux-de-roux", "nom": "Panoplie des Chapeaux-de-Roux", "couleurs": ["#B4532A", "#F2B134"],
+    "pieces": { "toque": "Chapeau de roux", "tablier": "Tablier de bord", "medaille": "L'Enjoliveur", "bague": "Joint de mélasse", "ceinture": "Ceinture de satiété", "sabots": "Sabots de frein" } },
+  "panoplieBoss": { "id": "panoplie-halle-bardier", "nom": "Panoplie du Halle-bardier", "couleurs": ["#7A4B2A", "#E3C27A"],
+    "pieces": { "toque": "La Tuile", "tablier": "Le Tablier d'Auvent", "medaille": "L'Ergot surdimensionné", "outil": "Le Pilon voyageur" }, "outilFamille": "pilon" },
+
+  "quetes": {
+    "chapitre": { "titre": "Cumin faisant", "donneur": "bison-fume",
+      "etapes": [
+        "À la Croisée-des-Cumins, demander à Bison-Fumé pourquoi plus rien ne roule : il n'a pas la réponse, mais il a une carte.",
+        "Rouvrir la route à Cédez-le-Potage, en faisant lever la barrière à trois Piments-Péage.",
+        "À l'Aire de Repas, retrouver le Compagnon du Tour, qui fait du stop depuis quatre jours : il a vu passer un marché, à pied.",
+        "Relever les empreintes géantes sur le Parking à Perte-de-Vue et les suivre jusqu'à la Patte-d'Oie.",
+        "Obtenir une Clé à mollets auprès de Jean Gembre, entrer dans l'Antre-Marché et mettre la Halle-à-Pattes à genoux."
+      ] },
+    "secondaires": [
+      { "titre": "Tomber dans le panneau", "donneur": "corie-andre",
+        "resume": "Tous les panneaux de la Nationale montrent maintenant le parking, même celui de la mer. Redresses-en cinq, et méfie-toi du dernier : il a une lentille, et il flashe." },
+      { "titre": "La septième épice", "donneur": "papi-rika",
+        "resume": "Le mélange de Papi Rika n'a plus que six épices, et personne ne retrouve le nom de la septième. Chaque habitant en jure une différente : à toi de goûter, d'éternuer et de trancher." },
+      { "titre": "Chaud devant !", "donneur": "harry-sa",
+        "resume": "Tout au bout de la file, un client attend son plat du jour depuis trois ans. Traverse le bouchon d'un bout à l'autre et sers-le encore chaud, sans renverser la sauce." }
+    ]
+  },
+  "liberee": "À la Croisée-des-Cumins, le parking a disparu sous les étals, et la halle du village a retrouvé ses piliers de pierre, qui ne vont plus nulle part. Les bouchons ne servent qu'à fermer les bouteilles, et chaque matin Bison-Fumé annonce : « Vert partout, sauf le paprika. »",
+  "secrets": [
+    "Sur le Parking à Perte-de-Vue, une seule place reste toujours vide ; s'y arrêter une minute entière fait pousser un petit étal, avec un coffre dessous.",
+    "À l'Aire de Repas, une glacière oubliée sous la dernière table garde le pique-nique d'une famille partie sans elle il y a dix ans : la moutarde est encore bonne."
+  ]
+}

@@ -1,0 +1,302 @@
+[
+  {
+    "id": "champ-d-avoine",
+    "nom": "Champ d'avoine folle",
+    "metier": "moissonneur",
+    "niveau": 1,
+    "objet": "avoine-folle",
+    "dessin": "champ-d-avoine",
+    "repousse": 180,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "champ-d-orge",
+    "nom": "Champ d'orge perlée",
+    "metier": "moissonneur",
+    "niveau": 20,
+    "objet": "orge-perlee",
+    "dessin": "champ-d-orge",
+    "repousse": 240,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "champ-de-seigle",
+    "nom": "Champ de seigle grincheux",
+    "metier": "moissonneur",
+    "niveau": 50,
+    "objet": "seigle-grincheux",
+    "dessin": "champ-de-seigle",
+    "repousse": 300,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "champ-d-epeautre",
+    "nom": "Champ d'épeautre têtu",
+    "metier": "moissonneur",
+    "niveau": 90,
+    "objet": "epeautre-tetu",
+    "dessin": "champ-d-epeautre",
+    "repousse": 360,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "champ-de-mais",
+    "nom": "Champ de maïs à tresses",
+    "metier": "moissonneur",
+    "niveau": 130,
+    "objet": "mais-a-tresses",
+    "dessin": "champ-de-mais",
+    "repousse": 420,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "champ-de-millet",
+    "nom": "Champ de millet des mille nuits",
+    "metier": "moissonneur",
+    "niveau": 170,
+    "objet": "millet-des-mille-nuits",
+    "dessin": "champ-de-millet",
+    "repousse": 480,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "touffe-de-persil",
+    "nom": "Touffe de persil frisé",
+    "metier": "cueilleur",
+    "niveau": 1,
+    "objet": "persil-frise",
+    "dessin": "touffe-de-persil",
+    "repousse": 180,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "touffe-de-thym",
+    "nom": "Touffe de thym du talus",
+    "metier": "cueilleur",
+    "niveau": 20,
+    "objet": "thym-du-talus",
+    "dessin": "touffe-de-thym",
+    "repousse": 240,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "pied-de-laurier",
+    "nom": "Pied de laurier-sauce",
+    "metier": "cueilleur",
+    "niveau": 50,
+    "objet": "laurier-sauce",
+    "dessin": "pied-de-laurier",
+    "repousse": 300,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "rond-de-cepes",
+    "nom": "Rond de cèpes",
+    "metier": "cueilleur",
+    "niveau": 90,
+    "objet": "cepe-chapeaute",
+    "dessin": "rond-de-cepes",
+    "repousse": 360,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "buisson-de-poivre-rose",
+    "nom": "Buisson de poivre rose",
+    "metier": "cueilleur",
+    "niveau": 130,
+    "objet": "poivre-rose",
+    "dessin": "buisson-de-poivre-rose",
+    "repousse": 420,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "crocus-des-cretes",
+    "nom": "Crocus des crêtes",
+    "metier": "cueilleur",
+    "niveau": 170,
+    "objet": "safran-des-cretes",
+    "dessin": "crocus-des-cretes",
+    "repousse": 480,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "banc-de-gardons",
+    "nom": "Banc de gardons",
+    "metier": "pecheur",
+    "niveau": 1,
+    "objet": "gardon-frais",
+    "dessin": "banc-de-gardons",
+    "repousse": 180,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "trou-a-ecrevisses",
+    "nom": "Trou à écrevisses",
+    "metier": "pecheur",
+    "niveau": 20,
+    "objet": "ecrevisse-a-reculons",
+    "dessin": "trou-a-ecrevisses",
+    "repousse": 240,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "banc-de-truites",
+    "nom": "Banc de truites",
+    "metier": "pecheur",
+    "niveau": 50,
+    "objet": "truite-lustree",
+    "dessin": "banc-de-truites",
+    "repousse": 300,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "banc-de-carpes",
+    "nom": "Banc de carpes",
+    "metier": "pecheur",
+    "niveau": 90,
+    "objet": "carpe-bavarde",
+    "dessin": "banc-de-carpes",
+    "repousse": 360,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "casier-a-homards",
+    "nom": "Casier à homards",
+    "metier": "pecheur",
+    "niveau": 130,
+    "objet": "homard-bleu",
+    "dessin": "casier-a-homards",
+    "repousse": 420,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "banc-d-esturgeons",
+    "nom": "Banc d'esturgeons",
+    "metier": "pecheur",
+    "niveau": 170,
+    "objet": "esturgeon-de-minuit",
+    "dessin": "banc-d-esturgeons",
+    "repousse": 480,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "tas-de-sel-gris",
+    "nom": "Tas de sel gris",
+    "metier": "saunier",
+    "niveau": 1,
+    "objet": "sel-gris",
+    "dessin": "tas-de-sel-gris",
+    "repousse": 180,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "filon-de-fer-blanc",
+    "nom": "Filon de fer-blanc",
+    "metier": "saunier",
+    "niveau": 20,
+    "objet": "fer-blanc-brut",
+    "dessin": "filon-de-fer-blanc",
+    "repousse": 240,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "veine-de-craie",
+    "nom": "Veine de craie",
+    "metier": "saunier",
+    "niveau": 50,
+    "objet": "craie-d-ardoise",
+    "dessin": "veine-de-craie",
+    "repousse": 300,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "filon-d-etain",
+    "nom": "Filon d'étain",
+    "metier": "saunier",
+    "niveau": 90,
+    "objet": "etain-chantant",
+    "dessin": "filon-d-etain",
+    "repousse": 360,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "roche-de-sucre",
+    "nom": "Roche de sucre",
+    "metier": "saunier",
+    "niveau": 130,
+    "objet": "sucre-de-roche",
+    "dessin": "roche-de-sucre",
+    "repousse": 420,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "filon-de-cuivre",
+    "nom": "Filon de cuivre",
+    "metier": "saunier",
+    "niveau": 170,
+    "objet": "cuivre-a-casserole",
+    "dessin": "filon-de-cuivre",
+    "repousse": 480,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "arbre-a-fagots",
+    "nom": "Arbre à fagots",
+    "metier": "bucheron",
+    "niveau": 1,
+    "objet": "fagot-de-four",
+    "dessin": "arbre-a-fagots",
+    "repousse": 180,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "chene-a-rouleaux",
+    "nom": "Chêne à rouleaux",
+    "metier": "bucheron",
+    "niveau": 20,
+    "objet": "buche-de-chene",
+    "dessin": "chene-a-rouleaux",
+    "repousse": 240,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "chene-liege",
+    "nom": "Chêne-liège",
+    "metier": "bucheron",
+    "niveau": 50,
+    "objet": "liege-rieur",
+    "dessin": "chene-liege",
+    "repousse": 300,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "cannelier",
+    "nom": "Cannelier",
+    "metier": "bucheron",
+    "niveau": 90,
+    "objet": "ecorce-de-cannelle",
+    "dessin": "cannelier",
+    "repousse": 360,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "reglisse-sauvage",
+    "nom": "Réglisse sauvage",
+    "metier": "bucheron",
+    "niveau": 130,
+    "objet": "bois-de-reglisse",
+    "dessin": "reglisse-sauvage",
+    "repousse": 420,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "vanillier",
+    "nom": "Vanillier",
+    "metier": "bucheron",
+    "niveau": 170,
+    "objet": "vanille-noire",
+    "dessin": "vanillier",
+    "repousse": 480,
+    "quantite": [1, 3]
+  }
+]

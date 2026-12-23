@@ -1,0 +1,2930 @@
+[
+  {
+    "jour": 1,
+    "fete": "Jour des Bonnes Rissolutions",
+    "texte": "On promet de rissoler moins fort et de partager plus. Promesse tenue jusqu'à midi.",
+    "objet": "pain-de-route",
+    "n": 3,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 2,
+    "fete": "Jour des Beaux Restes",
+    "texte": "Tout ce qui reste d'hier se mange aujourd'hui, même les serpentins.",
+    "objet": "soupe-du-jour",
+    "n": 2,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 3,
+    "fete": "Fête de la Première Fournée",
+    "texte": "Le premier pain de l'année sort du four. Qui l'entend craquer aura bonne croûte.",
+    "objet": "avoine-folle",
+    "n": 8,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 4,
+    "fete": "Jour du Four à moitié plein",
+    "texte": "Les râleurs le voient à moitié vide. On leur donne la pelle.",
+    "objet": "fagot-de-four",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 5,
+    "fete": "Veillée de la Pâte feuilletée",
+    "texte": "On compte les couches pour s'endormir. Personne n'est allé plus loin que vingt-sept.",
+    "objet": "orge-perlee",
+    "n": 5,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 6,
+    "fete": "Fête de la Fève introuvable",
+    "texte": "On l'a cherchée partout. Elle est dans la part de celui qui n'en voulait pas.",
+    "objet": "tarte-de-main",
+    "n": 1,
+    "bonus": { "type": "butin", "pct": 20 }
+  },
+  {
+    "jour": 7,
+    "fete": "Jour des Couronnes en carton",
+    "texte": "Tout le monde règne jusqu'au soir. Ensuite, il faut quand même faire la vaisselle.",
+    "objet": "carton-plat",
+    "n": 6,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 8,
+    "fete": "Fête du Bouton de tablier",
+    "texte": "Il a tenu tout décembre. On le félicite, puis on le recoud.",
+    "objet": "ficelle-de-cuisine",
+    "n": 3,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 9,
+    "fete": "Jour de la Soupe qui attend",
+    "texte": "Elle est prête depuis midi. Elle ne dit rien, mais elle fume.",
+    "objet": "soupe-du-jour",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 10,
+    "fete": "Fête de l'Écharpe en poireau",
+    "texte": "Verte en haut, blanche en bas, et très chaude autour du cou.",
+    "objet": "persil-frise",
+    "n": 8,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 11,
+    "fete": "Jour du Rond de serviette",
+    "texte": "On retrouve le sien au fond du tiroir, avec trois boutons et la clé de rien du tout.",
+    "objet": "fer-blanc-brut",
+    "n": 4,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 12,
+    "fete": "Fête du Bol fendu",
+    "texte": "Il a une fêlure, et pourtant tout le monde veut celui-là.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 13,
+    "fete": "Jour du Sel renversé",
+    "texte": "Une pincée par-dessus l'épaule. Merci de regarder d'abord qui est derrière.",
+    "objet": "sel-gris",
+    "n": 8,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 14,
+    "fete": "Grande Veillée du fagot",
+    "texte": "On raconte des histoires de derrière les fagots. Puis on brûle les fagots.",
+    "objet": "fagot-de-four",
+    "n": 10,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 15,
+    "fete": "Fête du Nez rouge",
+    "texte": "Le nez coule, la soupe aussi. Une seule des deux est au menu.",
+    "objet": "persil-frise",
+    "n": 8,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 16,
+    "fete": "Jour des Crêpes d'essai",
+    "texte": "La première est toujours ratée. On fait donc des premières toute la journée.",
+    "objet": "avoine-folle",
+    "n": 10,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 17,
+    "fete": "Fête de la Cuillère en bois",
+    "texte": "Elle ne raye rien, ne dénonce personne et goûte tout avant tout le monde.",
+    "objet": "buche-de-chene",
+    "n": 4,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 18,
+    "fete": "Jour du Pain d'avant-hier",
+    "texte": "Il n'est pas vieux : il a de l'expérience.",
+    "objet": "pain-retrouve",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 19,
+    "fete": "Fête du Bonhomme de purée",
+    "texte": "Il a une carotte pour nez et du jus dans les yeux. Il ne passera pas le midi.",
+    "objet": "sel-gris",
+    "n": 6,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 20,
+    "fete": "Jour du Couvercle perdu",
+    "texte": "Toutes les casseroles sont invitées. Les couvercles aussi, si on les retrouve.",
+    "objet": "feuille-de-fer-blanc",
+    "n": 1,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 21,
+    "fete": "Fête de la Grande Accolade",
+    "texte": "On serre fort tous ceux qu'on aime, puis on met les pieds sous la table.",
+    "objet": "pain-de-route",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 22,
+    "fete": "Jour du Bon Vieux Thym",
+    "texte": "On se souvient du bon vieux thym. Il se souvient très bien de nous.",
+    "objet": "thym-du-talus",
+    "n": 5,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 23,
+    "fete": "Fête de la Très Longue Table",
+    "texte": "On ajoute une planche, puis deux. À la troisième, on est dans la rue.",
+    "objet": "buche-de-chene",
+    "n": 5,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 24,
+    "fete": "Jour de la Bouilloire bavarde",
+    "texte": "Elle siffle tout ce qu'elle sait. On coupe le feu avant les secrets.",
+    "objet": "fer-blanc-brut",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 25,
+    "fete": "Fête du Torchon propre",
+    "texte": "Il ne le restera pas longtemps. Applaudissons-le quand même.",
+    "objet": "toile-a-torchon",
+    "n": 1,
+    "bonus": { "type": "ble", "pct": 20 }
+  },
+  {
+    "jour": 26,
+    "fete": "Jour du Gardon ponctuel",
+    "texte": "Frais comme un gardon, c'est connu. À l'heure comme un gardon, c'est nouveau.",
+    "objet": "gardon-frais",
+    "n": 6,
+    "bonus": { "type": "recolte", "pct": 20 }
+  },
+  {
+    "jour": 27,
+    "fete": "Fête du Poêlon qui chante",
+    "texte": "Il grésille en do majeur. Le beurre fait la deuxième voix.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 28,
+    "fete": "Jour des Miettes suspectes",
+    "texte": "Quelqu'un a fini le gâteau. Suivez les miettes : elles mènent toutes au grand-père.",
+    "objet": "pain-de-campagne-active",
+    "n": 2,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 29,
+    "fete": "Fête de la Marmite d'à côté",
+    "texte": "Celle des voisins sent toujours meilleur. Aujourd'hui, on échange.",
+    "objet": "soupe-du-jour",
+    "n": 2,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 30,
+    "fete": "Jour du Grain de sel",
+    "texte": "Chacun a le droit de mettre le sien, dans la soupe et dans la conversation.",
+    "objet": "sel-gris",
+    "n": 10,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 31,
+    "fete": "Nuit du Levain qui gonfle",
+    "texte": "Il double de volume quand on ne le regarde pas. Toute la ville regarde ailleurs.",
+    "objet": "orge-perlee",
+    "n": 6,
+    "bonus": { "type": "recolte", "pct": 30 }
+  },
+  {
+    "jour": 32,
+    "fete": "Jour de la Poêle décrochée",
+    "texte": "On répète le geste du poignet dans le vide. Les voisins répondent en faisant coucou.",
+    "objet": "fer-blanc-brut",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 33,
+    "fete": "Fête de la Crêpe au plafond",
+    "texte": "Une main sur la pièce, l'autre sur la poêle. Ne pas marcher sous la crêpe de l'an dernier.",
+    "objet": "avoine-folle",
+    "n": 10,
+    "bonus": { "type": "ble", "pct": 20 }
+  },
+  {
+    "jour": 34,
+    "fete": "Jour de la Crêpe retombée",
+    "texte": "Elle est redescendue cette nuit, sur le chat. Le chat ne dit rien : il mange.",
+    "objet": "patee-maison",
+    "n": 2,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 35,
+    "fete": "Fête du Bouillon de onze heures",
+    "texte": "Servi à onze heures dix, pour rassurer tout le monde.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 36,
+    "fete": "Jour du Placard du haut",
+    "texte": "On monte sur l'escabeau. Trois bocaux de l'an passé sont très contents d'avoir de la visite.",
+    "objet": "etiquette-decollee",
+    "n": 5,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 37,
+    "fete": "Fête du Fromage en cavale",
+    "texte": "Il a coulé jusqu'à la porte. On lui court après avec du pain.",
+    "objet": "pain-de-route",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 38,
+    "fete": "Jour de la Goutte au nez du robinet",
+    "texte": "Elle hésite depuis ce matin. Toute la cuisine retient son souffle.",
+    "objet": "gardon-frais",
+    "n": 6,
+    "bonus": { "type": "recolte", "pct": 20 }
+  },
+  {
+    "jour": 39,
+    "fete": "Fête de l'Oignon pardonné",
+    "texte": "Il nous a fait pleurer toute l'année. On lui dit que ce n'est rien.",
+    "objet": "persil-frise",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 40,
+    "fete": "Jour du Manche trop court",
+    "texte": "La louche est au fond de la marmite. On tire à la courte cuillère pour savoir qui y va.",
+    "objet": "buche-de-chene",
+    "n": 4,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 41,
+    "fete": "Fête de la Tartine de rue",
+    "texte": "Chacun beurre devant sa porte. À midi, la rue entière est à croquer.",
+    "objet": "pain-de-campagne-active",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 42,
+    "fete": "Jour du Chou bleu fleur",
+    "texte": "Romantique depuis toujours, il ose enfin le dire.",
+    "objet": "persil-frise",
+    "n": 10,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 43,
+    "fete": "Fête du Caillou dans la chaussure",
+    "texte": "Il a fait le voyage gratuitement. Aujourd'hui, on le remet chez lui.",
+    "objet": "sel-gris",
+    "n": 8,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 44,
+    "fete": "Jour du Cœur d'artichaut",
+    "texte": "Une feuille pour chacun, et il tombe amoureux à chaque feuille.",
+    "objet": "thym-du-talus",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 45,
+    "fete": "Fête des Petits Cœurs fondants",
+    "texte": "On s'offre un gâteau coulant, on se dit des douceurs, on s'en met partout.",
+    "objet": "tarte-de-main",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 25 }
+  },
+  {
+    "jour": 46,
+    "fete": "Jour des Biscuits célibataires",
+    "texte": "Hier, on les a oubliés. Tant mieux : il y en a plus pour les autres.",
+    "objet": "orge-perlee",
+    "n": 5,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 47,
+    "fete": "Grande Grimace au citron",
+    "texte": "Le premier qui plisse les yeux paie sa tournée de sucre.",
+    "objet": "ficelle-de-cuisine",
+    "n": 3,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 48,
+    "fete": "Jour du Repas à l'envers",
+    "texte": "On commence par le dessert. L'estomac fait semblant de ne rien voir.",
+    "objet": "soupe-du-jour",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 49,
+    "fete": "Fête de la Râpe à soucis",
+    "texte": "On râpe très fin. Au bout d'un moment, on n'y pense plus.",
+    "objet": "fer-blanc-brut",
+    "n": 5,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 50,
+    "fete": "Bal des Tabliers masqués",
+    "texte": "On se déguise avec ce qu'on trouve en cuisine. La passoire va à tout le monde.",
+    "objet": "toile-a-torchon",
+    "n": 1,
+    "bonus": { "type": "ble", "pct": 20 }
+  },
+  {
+    "jour": 51,
+    "fete": "Jour de la Passoire",
+    "texte": "Elle laisse tout passer, sauf l'essentiel.",
+    "objet": "feuille-de-fer-blanc",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 52,
+    "fete": "Fête du Dernier Beignet",
+    "texte": "Il n'en reste qu'un. On le coupe en autant de parts que d'amis.",
+    "objet": "pain-retrouve",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 53,
+    "fete": "Jour de la Farine au vent",
+    "texte": "On ouvre le sac, on éternue, et il neige dans tout le quartier.",
+    "objet": "avoine-folle",
+    "n": 10,
+    "bonus": { "type": "recolte", "pct": 30 }
+  },
+  {
+    "jour": 54,
+    "fete": "Fête des Recettes de grand-mère",
+    "texte": "Elle écrivait « une poignée ». On cherche encore sa main.",
+    "objet": "pain-de-campagne-active",
+    "n": 2,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 55,
+    "fete": "Jour du Couteau bien élevé",
+    "texte": "Il attend que tout le monde soit servi pour couper la parole.",
+    "objet": "buche-de-chene",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 56,
+    "fete": "Fête de la Tasse sans oreille",
+    "texte": "Elle a perdu son anse, mais elle écoute encore très bien.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 57,
+    "fete": "Course des Sabots de cuisine",
+    "texte": "Départ à l'évier, arrivée au four. Le carrelage distribue les médailles.",
+    "objet": "fagot-de-four",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 58,
+    "fete": "Jour du Persil optimiste",
+    "texte": "Il a mis le nez dehors et il croit au printemps. On n'ose pas lui dire.",
+    "objet": "persil-frise",
+    "n": 10,
+    "bonus": { "type": "recolte", "pct": 20 }
+  },
+  {
+    "jour": 59,
+    "fete": "Fête du Fond de casserole",
+    "texte": "On racle. C'est là que c'est le meilleur, et tout le monde fait semblant de l'ignorer.",
+    "objet": "soupe-du-jour",
+    "n": 2,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 60,
+    "fete": "Fête de la Cerise sur le calendrier",
+    "texte": "Elle ne vient qu'une année sur quatre. On la mange tout doucement.",
+    "objet": "tarte-de-main",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 40 }
+  },
+  {
+    "jour": 61,
+    "fete": "Jour de la Louche généreuse",
+    "texte": "Aujourd'hui, elle ne mesure pas : elle devine, et elle devine large.",
+    "objet": "soupe-du-jour",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 62,
+    "fete": "Fête des Herbes folles",
+    "texte": "On leur a ouvert la porte du potager. Elles ont tout repeint en vert.",
+    "objet": "persil-frise",
+    "n": 10,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 63,
+    "fete": "Grand Jour du pétrin",
+    "texte": "On est dedans jusqu'aux coudes, et pour une fois, c'est exprès.",
+    "objet": "avoine-folle",
+    "n": 10,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 64,
+    "fete": "Fête du Tablier à l'envers",
+    "texte": "Le nœud devant, les taches derrière. Personne ne sait plus qui arrive.",
+    "objet": "toile-a-torchon",
+    "n": 1,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 65,
+    "fete": "Jour des Courants d'air",
+    "texte": "Une fenêtre s'ouvre, une porte claque, une tarte s'envole. Appel à témoins.",
+    "objet": "ficelle-de-cuisine",
+    "n": 3,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 66,
+    "fete": "Course de la Brouette à navets",
+    "texte": "Les navets sont devant, les pousseurs derrière, et la pente décide.",
+    "objet": "fagot-de-four",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 67,
+    "fete": "Jour de la Mouche polie",
+    "texte": "Elle attend la fin du repas. Pour la remercier, on lui laisse une miette.",
+    "objet": "pain-de-route",
+    "n": 3,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 68,
+    "fete": "Fête des Patronnes",
+    "texte": "Elles tiennent la boutique, la caisse et le quartier. Aujourd'hui, c'est nous qui les servons.",
+    "objet": "tarte-de-main",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 25 }
+  },
+  {
+    "jour": 69,
+    "fete": "Grand Décrassage du four",
+    "texte": "On nettoie derrière. On y retrouve toujours quelque chose, et parfois quelqu'un.",
+    "objet": "sel-gris",
+    "n": 10,
+    "bonus": { "type": "ble", "pct": 20 }
+  },
+  {
+    "jour": 70,
+    "fete": "Fête de la Balance honnête",
+    "texte": "Elle dit la vérité au gramme près. On lui demande de rester discrète.",
+    "objet": "fer-blanc-brut",
+    "n": 5,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 71,
+    "fete": "Jour du Panier percé",
+    "texte": "On y met tout, il n'y reste rien. Idéal pour promener l'air du marché.",
+    "objet": "ficelle-de-cuisine",
+    "n": 3,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 72,
+    "fete": "Fête de la Giboulée au sucre",
+    "texte": "Trois minutes de grêle sucrée, puis grand soleil. On sort les bols à toute vitesse.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 73,
+    "fete": "Jour du Chat du fournil",
+    "texte": "Personne ne l'a embauché. Il dirige.",
+    "objet": "patee-maison",
+    "n": 2,
+    "bonus": { "type": "butin", "pct": 20 }
+  },
+  {
+    "jour": 74,
+    "fete": "Fête de la Part égale",
+    "texte": "On coupe la tarte au compas. Il reste toujours trois miettes et des poussières.",
+    "objet": "tarte-de-main",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 75,
+    "fete": "Jour du Fagot mouillé",
+    "texte": "Il fume, il boude, il pleure. Il finira par s'enflammer pour quelqu'un.",
+    "objet": "fagot-de-four",
+    "n": 8,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 76,
+    "fete": "Fête de la Moustache de lait",
+    "texte": "Tout le monde en porte une. On salue bien bas des messieurs de quatre ans.",
+    "objet": "pain-de-campagne-active",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 77,
+    "fete": "Jour du Trèfle à quatre fromages",
+    "texte": "Une pâte fine, quatre fromages, et de la chance jusqu'au coucher.",
+    "objet": "orge-perlee",
+    "n": 6,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 78,
+    "fete": "Nuit du Pot-au-feu follet",
+    "texte": "Il luit au fond de la marmite et s'éteint quand on tend l'assiette.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 79,
+    "fete": "Jour du Cartable à tartines",
+    "texte": "On apprend mieux le ventre plein. La leçon du jour est au beurre.",
+    "objet": "pain-de-route",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 80,
+    "fete": "Fête de la Première Asperge",
+    "texte": "Elle pointe le nez. On lui annonce le printemps avec ménagement.",
+    "objet": "thym-du-talus",
+    "n": 5,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 81,
+    "fete": "Fête du Radis au garde-à-vous",
+    "texte": "Rouge, frais, planté droit. Un peu de sel, et repos !",
+    "objet": "sel-gris",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 82,
+    "fete": "Jour de l'Eau à la bouche",
+    "texte": "On décrit un plat, personne ne le mange. Le plus dur, c'est l'après-midi.",
+    "objet": "gardon-frais",
+    "n": 6,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 83,
+    "fete": "Fête de la Girouette en pain d'épices",
+    "texte": "Elle montre le nord jusqu'au goûter. Ensuite, on improvise.",
+    "objet": "pain-retrouve",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 84,
+    "fete": "Jour du Tiroir à ficelles",
+    "texte": "On ne jette rien, on ne retrouve rien, mais on est tranquille : on en a.",
+    "objet": "ficelle-de-cuisine",
+    "n": 4,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 85,
+    "fete": "Fête de la Gaufre bien rangée",
+    "texte": "Chaque chose à sa case, et le sucre dans toutes.",
+    "objet": "avoine-folle",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 86,
+    "fete": "Jour de la Fourchette pliée",
+    "texte": "Elle a voulu piquer plus dur qu'elle. On la redresse, on l'encourage.",
+    "objet": "fer-blanc-brut",
+    "n": 5,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 87,
+    "fete": "Fête des Planches",
+    "texte": "Celles du théâtre et celles à découper. Le public applaudit, le couteau aussi.",
+    "objet": "buche-de-chene",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 88,
+    "fete": "Jour de l'Heure du pain",
+    "texte": "Les horloges se disputent d'une heure. Le pain, lui, sort quand il est cuit.",
+    "objet": "pain-de-route",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 89,
+    "fete": "Fête du Potager rêvé",
+    "texte": "On sème, on ferme les yeux, et l'on voit déjà la soupe.",
+    "objet": "persil-frise",
+    "n": 8,
+    "bonus": { "type": "recolte", "pct": 30 }
+  },
+  {
+    "jour": 90,
+    "fete": "Jour des Ciseaux discrets",
+    "texte": "On découpe du papier en sifflotant. Demain, personne n'aura rien vu.",
+    "objet": "ticket-froisse",
+    "n": 6,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 91,
+    "fete": "Fête du Dernier Bocal d'hiver",
+    "texte": "On l'ouvre, on le finit, on lave le pot. Il a rendez-vous avec les cerises.",
+    "objet": "soupe-du-jour",
+    "n": 2,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 92,
+    "fete": "Fête du Gardon dans le dos",
+    "texte": "Vérifie. Non, plus haut. Voilà.",
+    "objet": "gardon-frais",
+    "n": 8,
+    "bonus": { "type": "butin", "pct": 25 }
+  },
+  {
+    "jour": 93,
+    "fete": "Jour des Excuses au poisson",
+    "texte": "Hier, on a bien ri. Aujourd'hui, on lui rend sa rivière et sa dignité.",
+    "objet": "persil-frise",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 94,
+    "fete": "Fête de la Coquille cassée",
+    "texte": "On ne fait pas d'omelette sans elle. On la remercie à voix basse.",
+    "objet": "avoine-folle",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 95,
+    "fete": "Jour du Lapin poseur",
+    "texte": "Il avait promis d'apporter le chocolat. On l'attend toujours.",
+    "objet": "persil-frise",
+    "n": 8,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 96,
+    "fete": "Chasse aux œufs brouillés",
+    "texte": "Ils sont cachés partout, et ils ne savent plus où ils se sont mis.",
+    "objet": "ficelle-de-cuisine",
+    "n": 3,
+    "bonus": { "type": "butin", "pct": 20 }
+  },
+  {
+    "jour": 97,
+    "fete": "Fête de la Cloche à fromage",
+    "texte": "Elle rentre de voyage. On soulève, on respire, on referme vite.",
+    "objet": "pain-de-campagne-active",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 98,
+    "fete": "Jour du Chocolat raisonnable",
+    "texte": "On en garde pour demain. C'est la fête la plus courte de l'année.",
+    "objet": "tarte-de-main",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 99,
+    "fete": "Fête de l'Œuf dur à cuire",
+    "texte": "Dix minutes, et il ne craque toujours pas. Respect.",
+    "objet": "sel-gris",
+    "n": 8,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 100,
+    "fete": "Jour du Bol d'air",
+    "texte": "On déjeune dehors, une main sur le chapeau, une main sur la nappe.",
+    "objet": "pain-de-route",
+    "n": 4,
+    "bonus": { "type": "recolte", "pct": 20 }
+  },
+  {
+    "jour": 101,
+    "fete": "Fête de la Première Terrasse",
+    "texte": "Il fait douze degrés, mais on y croit. Le pull aussi.",
+    "objet": "buche-de-chene",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 102,
+    "fete": "Jour de la Carotte bien peignée",
+    "texte": "Fane en arrière, raie au milieu. Elle a un rendez-vous avec le lapin.",
+    "objet": "persil-frise",
+    "n": 8,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 103,
+    "fete": "Fête du Four solaire",
+    "texte": "On a posé la pâte au soleil. On repassera en août.",
+    "objet": "orge-perlee",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 104,
+    "fete": "Jour du Sac de farine étourdi",
+    "texte": "Il s'est ouvert tout seul. On cherche le chien, qui est peut-être le tas blanc.",
+    "objet": "avoine-folle",
+    "n": 10,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 105,
+    "fete": "Fête de la Sauce qui prend",
+    "texte": "Elle a pris, enfin ! On ne sait pas quoi, mais elle ne veut pas le rendre.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 106,
+    "fete": "Jour du Petit Pois sous le matelas",
+    "texte": "Vingt matelas, un petit pois, et une très mauvaise nuit pour le petit pois.",
+    "objet": "toile-a-torchon",
+    "n": 1,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 107,
+    "fete": "Fête des Botanistes gourmands",
+    "texte": "On apprend le nom des plantes, puis on goûte. Toujours dans cet ordre.",
+    "objet": "thym-du-talus",
+    "n": 6,
+    "bonus": { "type": "recolte", "pct": 30 }
+  },
+  {
+    "jour": 108,
+    "fete": "Jour de la Pelle à tarte",
+    "texte": "La seule pelle qui ne creuse que l'appétit.",
+    "objet": "feuille-de-fer-blanc",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 109,
+    "fete": "Fête de la Nappe à carreaux",
+    "texte": "On joue aux dames avec les olives. Les pions pris sont mangés.",
+    "objet": "toile-a-torchon",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 110,
+    "fete": "Jour du Beurre conciliant",
+    "texte": "On l'a sorti du froid, on lui a parlé doucement. Il s'étale enfin.",
+    "objet": "pain-de-campagne-active",
+    "n": 2,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 111,
+    "fete": "Fête de la Bonne Pâte",
+    "texte": "Celle qui se laisse faire toute l'année. Aujourd'hui, on lui demande son avis.",
+    "objet": "pate-a-cle",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 112,
+    "fete": "Jour de la Fourmi traiteur",
+    "texte": "Elle ne prête pas, dit-on. Aujourd'hui, elle livre.",
+    "objet": "orge-perlee",
+    "n": 5,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 113,
+    "fete": "Fête de la Terre à pommes",
+    "texte": "On la remercie pour tout, et on lui rend les épluchures.",
+    "objet": "fagot-de-four",
+    "n": 8,
+    "bonus": { "type": "recolte", "pct": 30 }
+  },
+  {
+    "jour": 114,
+    "fete": "Jour du Menu illustré",
+    "texte": "On lit les recettes à voix haute, avec les gestes. Les assiettes applaudissent.",
+    "objet": "ticket-froisse",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 115,
+    "fete": "Fête de l'Appétit retrouvé",
+    "texte": "Il était sorti prendre l'air. Il rentre pile pour midi.",
+    "objet": "pain-de-route",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 116,
+    "fete": "Jour de la Bêche et du beurre",
+    "texte": "L'une retourne la terre, l'autre retourne les cœurs.",
+    "objet": "buche-de-chene",
+    "n": 4,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 117,
+    "fete": "Fête du Bec sucré",
+    "texte": "On siffle avec les oiseaux, la bouche pleine. Le résultat est très personnel.",
+    "objet": "soupe-du-jour",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 118,
+    "fete": "Jour du Thé des orties",
+    "texte": "On le cueille avec des gants, et on le sert avec le sourire.",
+    "objet": "thym-du-talus",
+    "n": 5,
+    "bonus": { "type": "recolte", "pct": 20 }
+  },
+  {
+    "jour": 119,
+    "fete": "Fête de la Bouchée double",
+    "texte": "On met les bouchées doubles pour finir plus tôt. Ensuite, on en reprend.",
+    "objet": "pain-retrouve",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 120,
+    "fete": "Bal du Hachoir",
+    "texte": "Un pas à gauche, un pas à droite, et l'oignon finit en petits dés.",
+    "objet": "fer-blanc-brut",
+    "n": 5,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 121,
+    "fete": "Veillée du Brin de quelque chose",
+    "texte": "Demain, on offre un brin porte-bonheur. Ce soir, on choisit le plus frisé.",
+    "objet": "persil-frise",
+    "n": 10,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 122,
+    "fete": "Jour des Mains dans les poches",
+    "texte": "Personne ne travaille. Le pain se fait donc tout seul, avec les copains.",
+    "objet": "avoine-folle",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 25 }
+  },
+  {
+    "jour": 123,
+    "fete": "Fête du Brin de persil",
+    "texte": "On l'offre à ceux qu'on aime, piqué dans un pain. Il porte bonheur, et il dure moins.",
+    "objet": "persil-frise",
+    "n": 10,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 124,
+    "fete": "Jour du Pont de saucisson",
+    "texte": "Hier était férié, demain aussi, et entre les deux, on tranche.",
+    "objet": "pain-de-campagne-active",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 125,
+    "fete": "Fête de la Sauce échappée",
+    "texte": "Elle a débordé, glissé, traversé la cour. On l'a rattrapée avec du pain.",
+    "objet": "pain-de-route",
+    "n": 4,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 126,
+    "fete": "Jour du Radeau de biscottes",
+    "texte": "Il flotte trois minutes. Le café, lui, n'a pas besoin de sauveteur.",
+    "objet": "buche-de-chene",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 127,
+    "fete": "Fête du Pique-assiette",
+    "texte": "Il arrive sans prévenir et repart sans laver. Aujourd'hui, c'est lui qui invite.",
+    "objet": "toile-a-torchon",
+    "n": 1,
+    "bonus": { "type": "ble", "pct": 20 }
+  },
+  {
+    "jour": 128,
+    "fete": "Jour de la Brouette fleurie",
+    "texte": "On y met des fleurs, des radis, et le cousin fatigué.",
+    "objet": "thym-du-talus",
+    "n": 5,
+    "bonus": { "type": "recolte", "pct": 20 }
+  },
+  {
+    "jour": 129,
+    "fete": "Fête de la Tablée réconciliée",
+    "texte": "On enterre la hache, le hachoir et la vieille dispute sur la cuisson des pâtes.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 130,
+    "fete": "Jour du Noyau lointain",
+    "texte": "Trois essais par personne. Le record appartient à une dame très distinguée.",
+    "objet": "sel-gris",
+    "n": 8,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 131,
+    "fete": "Fête de la Rhubarbe en colère",
+    "texte": "Elle est acide, mais c'est une façade. Avec un peu de sucre, elle s'ouvre.",
+    "objet": "tarte-de-main",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 132,
+    "fete": "Jour des Derniers Frissons",
+    "texte": "Le jardinier rentre les plants, puis se rentre lui-même.",
+    "objet": "fagot-de-four",
+    "n": 8,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 133,
+    "fete": "Fête de la Fraise incognito",
+    "texte": "Fausse moustache, petit chapeau. On l'a reconnue à l'odeur.",
+    "objet": "ficelle-de-cuisine",
+    "n": 3,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 134,
+    "fete": "Jour de la Brosse à champignons",
+    "texte": "Doucement derrière les oreilles : ils sont chatouilleux.",
+    "objet": "persil-frise",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 135,
+    "fete": "Fête du Pain perdu et retrouvé",
+    "texte": "Une larme, un peu de lait, beaucoup d'émotion.",
+    "objet": "pain-retrouve",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 136,
+    "fete": "Grand Jour des tablées",
+    "texte": "On ajoute une assiette pour chaque nouveau. La table sait se serrer.",
+    "objet": "soupe-du-jour",
+    "n": 3,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 137,
+    "fete": "Fête de la Mayonnaise courageuse",
+    "texte": "Elle a tourné trois fois. La quatrième, elle est montée jusqu'au bout.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 138,
+    "fete": "Jour du Bouchon sauteur",
+    "texte": "On vise le seau, on touche le lustre. Le lustre en a vu d'autres.",
+    "objet": "buche-de-chene",
+    "n": 4,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 139,
+    "fete": "Fête des Musées gourmands",
+    "texte": "On regarde les natures mortes jusqu'à ce que l'estomac proteste.",
+    "objet": "ticket-froisse",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 140,
+    "fete": "Jour du Couvert mis pour rien",
+    "texte": "Personne ne vient. On mange deux fois, et l'on se tient très bien.",
+    "objet": "feuille-de-fer-blanc",
+    "n": 1,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 141,
+    "fete": "Fête de l'Abeille au petit-déjeuner",
+    "texte": "Elle ne vole pas le miel : elle vérifie les comptes.",
+    "objet": "thym-du-talus",
+    "n": 5,
+    "bonus": { "type": "recolte", "pct": 30 }
+  },
+  {
+    "jour": 142,
+    "fete": "Jour du Thé philosophe",
+    "texte": "Quatre minutes. À cinq, il devient donneur de leçons.",
+    "objet": "gardon-frais",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 143,
+    "fete": "Fête des Mille Graines",
+    "texte": "On en sème mille, il en pousse douze. Douze, c'est très bien.",
+    "objet": "orge-perlee",
+    "n": 6,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 144,
+    "fete": "Jour de la Tortue pressée",
+    "texte": "Elle est partie la veille chercher la salade. Elle arrive pour le fromage.",
+    "objet": "pain-de-campagne-active",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 145,
+    "fete": "Fête de la Tarte au soleil",
+    "texte": "Elle refroidit sur la fenêtre. Trois voisins refroidissent à côté.",
+    "objet": "tarte-de-main",
+    "n": 1,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 146,
+    "fete": "Jour de la Serviette sur la tête",
+    "texte": "Pour l'élégance, pour le soleil, et parce qu'on ne trouve plus le panier.",
+    "objet": "toile-a-torchon",
+    "n": 1,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 147,
+    "fete": "Fête des Mains dans la pâte",
+    "texte": "On ne répond plus à la porte, on ne se gratte plus le nez. On est heureux.",
+    "objet": "avoine-folle",
+    "n": 10,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 148,
+    "fete": "Jour des Mamans à table",
+    "texte": "Elles s'assoient, elles ne se relèvent pas. Interdit de demander où est le sel.",
+    "objet": "soupe-du-jour",
+    "n": 3,
+    "bonus": { "type": "xp", "pct": 25 }
+  },
+  {
+    "jour": 149,
+    "fete": "Fête de la Tranche épaisse",
+    "texte": "On coupe d'abord, on réfléchit ensuite. C'est épais, c'est bien.",
+    "objet": "pain-de-route",
+    "n": 4,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 150,
+    "fete": "Jour du Voisin qui passe",
+    "texte": "Il passait juste pour dire bonjour. Il en est au dessert.",
+    "objet": "pain-de-campagne-active",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 151,
+    "fete": "Fête du Fumet",
+    "texte": "Il traverse les murs, les rues et les bonnes résolutions.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 152,
+    "fete": "Jour sans Cendrier",
+    "texte": "On range la cendre au potager. Les salades respirent, et nous aussi.",
+    "objet": "fagot-de-four",
+    "n": 6,
+    "bonus": { "type": "recolte", "pct": 20 }
+  },
+  {
+    "jour": 153,
+    "fete": "Fête du Lait debout",
+    "texte": "Un grand verre, bu d'un trait, face au soleil levant. Moustache obligatoire.",
+    "objet": "pain-de-campagne-active",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 154,
+    "fete": "Jour de la Cerise à l'oreille",
+    "texte": "Une paire de chaque côté, et tout le monde se trouve très chic.",
+    "objet": "ficelle-de-cuisine",
+    "n": 3,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 155,
+    "fete": "Course du Vélo à farine",
+    "texte": "Le panier devant, le pain derrière, et un nuage blanc jusqu'à l'arrivée.",
+    "objet": "avoine-folle",
+    "n": 10,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 156,
+    "fete": "Fête du Fromage qui voyage",
+    "texte": "Il fait le tour du marché, assis devant. C'est lui qui ouvre les fenêtres.",
+    "objet": "pain-retrouve",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 157,
+    "fete": "Fête de la Grande Verdure",
+    "texte": "On arrose, on désherbe, on remercie. Le basilic a préparé un discours.",
+    "objet": "persil-frise",
+    "n": 10,
+    "bonus": { "type": "recolte", "pct": 35 }
+  },
+  {
+    "jour": 158,
+    "fete": "Jour du Beignet aux courgettes",
+    "texte": "On a encore des courgettes. Les voisins font semblant d'être sortis.",
+    "objet": "soupe-du-jour",
+    "n": 2,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 159,
+    "fete": "Fête de l'Assiette sans danger",
+    "texte": "On goûte, on attend, on se regarde. Tout va bien : on ressert.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 160,
+    "fete": "Jour de la Vague à l'heure",
+    "texte": "La mer apporte le poisson et reprend les parasols.",
+    "objet": "gardon-frais",
+    "n": 8,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 161,
+    "fete": "Fête du Canard sans laisse",
+    "texte": "Il va où il veut, et la file le suit jusqu'à la boulangerie.",
+    "objet": "patee-maison",
+    "n": 2,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 162,
+    "fete": "Jour de la Pierre dans la soupe",
+    "texte": "On apporte un caillou, chacun ajoute un légume. Le caillou a beaucoup de goût.",
+    "objet": "sel-gris",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 163,
+    "fete": "Fête du Maïs qui dégringole",
+    "texte": "On enlève les feuilles une à une. Il en a mis beaucoup, il est frileux.",
+    "objet": "avoine-folle",
+    "n": 8,
+    "bonus": { "type": "recolte", "pct": 20 }
+  },
+  {
+    "jour": 164,
+    "fete": "Jour des Petites Mains",
+    "texte": "Aujourd'hui, elles jouent. La vaisselle attendra que les grandes aient fini.",
+    "objet": "tarte-de-main",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 165,
+    "fete": "Fête de la Limonade en société",
+    "texte": "Trois sous le verre, deux sous le sourire. On prend souvent les deux.",
+    "objet": "etiquette-decollee",
+    "n": 5,
+    "bonus": { "type": "ble", "pct": 20 }
+  },
+  {
+    "jour": 166,
+    "fete": "Jour du Don de soupe",
+    "texte": "On remplit une gamelle de plus. Quelqu'un en aura besoin, et ce sera la meilleure.",
+    "objet": "soupe-du-jour",
+    "n": 3,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 167,
+    "fete": "Fête du Vent dans les épis",
+    "texte": "On écoute le champ. Il raconte la même histoire tous les ans, et on l'adore.",
+    "objet": "avoine-folle",
+    "n": 12,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 168,
+    "fete": "Jour du Pain dans le ruisseau",
+    "texte": "Il a flotté jusqu'au village d'en bas. Les gardons disent merci.",
+    "objet": "gardon-frais",
+    "n": 6,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 169,
+    "fete": "Fête du Dessert avec deux S",
+    "texte": "Une lettre de moins, et il ne reste que du sable. On relit bien la carte.",
+    "objet": "tarte-de-main",
+    "n": 1,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 170,
+    "fete": "Jour du Pique-nique en pente",
+    "texte": "Tout roule : les tomates, les œufs, et finalement la bonne humeur.",
+    "objet": "pain-de-route",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 171,
+    "fete": "Fête de la Sieste au pied de l'arbre",
+    "texte": "On garde un œil sur le panier. C'est le panier qui dort le mieux.",
+    "objet": "buche-de-chene",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 172,
+    "fete": "Jour de la Table d'exil",
+    "texte": "On met un couvert pour celui qui vient de loin. Il apporte toujours une recette.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 173,
+    "fete": "Grand Bal des casseroles",
+    "texte": "Tout le monde joue de quelque chose. Les couvercles tiennent la mesure, à peu près.",
+    "objet": "feuille-de-fer-blanc",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 174,
+    "fete": "Fête du Plus Long Goûter",
+    "texte": "Il commence à quatre heures et finit quand le soleil se couche. C'est aujourd'hui qu'il se couche le plus tard.",
+    "objet": "pain-retrouve",
+    "n": 2,
+    "bonus": { "type": "ble", "pct": 20 }
+  },
+  {
+    "jour": 175,
+    "fete": "Jour de la Louche du dimanche",
+    "texte": "Elle ne sort qu'en grande tenue, et elle éclabousse avec distinction.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 176,
+    "fete": "Nuit des Grands Feux de four",
+    "texte": "On danse autour. Les plus courageux sautent, les plus malins grillent du pain.",
+    "objet": "fagot-de-four",
+    "n": 12,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 177,
+    "fete": "Jour de l'Arête farceuse",
+    "texte": "Une seule, toujours la même, toujours pour le même convive.",
+    "objet": "gardon-frais",
+    "n": 6,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 178,
+    "fete": "Fête de la Groseille à moitié",
+    "texte": "Trop acide pour les uns, parfaite pour les autres. Personne n'en laisse.",
+    "objet": "sel-gris",
+    "n": 6,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 179,
+    "fete": "Jour du Melon qui sonne creux",
+    "texte": "On toque, on écoute, on hoche la tête. Personne ne sait ce qu'on écoute.",
+    "objet": "buche-de-chene",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 180,
+    "fete": "Fête du Panier trop plein",
+    "texte": "On n'avait besoin que de persil. On revient à deux.",
+    "objet": "persil-frise",
+    "n": 10,
+    "bonus": { "type": "ble", "pct": 20 }
+  },
+  {
+    "jour": 181,
+    "fete": "Jour de la Tarte renversée",
+    "texte": "Elle est tombée à l'envers, et c'est devenu une recette.",
+    "objet": "tarte-de-main",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 182,
+    "fete": "Fête de l'Étoile du soir",
+    "texte": "Elle clignote au-dessus du toit du fournil. Certains disent que c'est une étincelle qui a réussi.",
+    "objet": "fagot-de-four",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 183,
+    "fete": "Jour de la Valise à provisions",
+    "texte": "On part trois jours, on emporte pour douze. Au cas où l'on aurait des invités sur la route.",
+    "objet": "pain-de-route",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 184,
+    "fete": "Fête du Volet mi-clos",
+    "texte": "La maison fait la sieste. La cuisine aussi, sauf la glacière.",
+    "objet": "toile-a-torchon",
+    "n": 1,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 185,
+    "fete": "Jour du Moustique au régime",
+    "texte": "Il a promis de ne goûter personne. On lui laisse quand même un bol de sirop.",
+    "objet": "persil-frise",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 186,
+    "fete": "Fête de la Grillade philosophe",
+    "texte": "Elle regarde la braise et se demande ce que veut dire « à point ».",
+    "objet": "fagot-de-four",
+    "n": 10,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 187,
+    "fete": "Jour du Bateau en croûte",
+    "texte": "Il navigue jusqu'à la première mouette.",
+    "objet": "pain-retrouve",
+    "n": 2,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 188,
+    "fete": "Fête de la Salade composée",
+    "texte": "Elle a des goûts très arrêtés : on ne met pas de maïs sans la prévenir.",
+    "objet": "persil-frise",
+    "n": 10,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 189,
+    "fete": "Jour du Chocolat à l'ombre",
+    "texte": "Il refuse de sortir avant septembre. On comprend.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 190,
+    "fete": "Fête de la Tomate ancienne",
+    "texte": "Elle a vu passer trois jardiniers. Elle préfère encore le premier.",
+    "objet": "sel-gris",
+    "n": 8,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 191,
+    "fete": "Jour de la Serviette nouée",
+    "texte": "Autour du cou, comme un grand. On peut enfin tomber dans les pâtes.",
+    "objet": "toile-a-torchon",
+    "n": 1,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 192,
+    "fete": "Fête du Courant frais",
+    "texte": "On ouvre la cave, tout le quartier vient admirer les pommes de terre.",
+    "objet": "gardon-frais",
+    "n": 6,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 193,
+    "fete": "Jour de la Foule au marché",
+    "texte": "On avance de deux pas, on goûte, on recule d'un. Au bout de l'allée, on a déjeuné.",
+    "objet": "etiquette-decollee",
+    "n": 5,
+    "bonus": { "type": "ble", "pct": 20 }
+  },
+  {
+    "jour": 194,
+    "fete": "Fête des Paniers fleuris",
+    "texte": "On décore son panier. Le plus beau gagne une salade, qui devient jalouse.",
+    "objet": "ficelle-de-cuisine",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 195,
+    "fete": "Bal des Lampions en papier",
+    "texte": "On danse sur la place jusqu'à ce que la dernière saucisse se couche.",
+    "objet": "ticket-froisse",
+    "n": 6,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 196,
+    "fete": "Grande Fête des Bouquets de feu",
+    "texte": "Ça monte, ça éclate, ça retombe en paillettes. Le chien est sous la table, avec le pain.",
+    "objet": "fagot-de-four",
+    "n": 12,
+    "bonus": { "type": "xp", "pct": 25 }
+  },
+  {
+    "jour": 197,
+    "fete": "Jour du Lendemain de fête",
+    "texte": "On ramasse les lampions, les verres et un oncle.",
+    "objet": "soupe-du-jour",
+    "n": 2,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 198,
+    "fete": "Fête du Sorbet pressé",
+    "texte": "Il faut le manger avant qu'il ne parte tout seul. Il coule déjà vers la sortie.",
+    "objet": "sel-gris",
+    "n": 6,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 199,
+    "fete": "Jour du Parasol à soupe",
+    "texte": "Il pleut, on mange dehors quand même. Le bol se remplit tout seul.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 200,
+    "fete": "Fête de l'Arrosoir",
+    "texte": "Il fait la tournée du soir. Les courgettes l'appellent par son petit nom.",
+    "objet": "persil-frise",
+    "n": 10,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 201,
+    "fete": "Jour de la Carte postale mangeable",
+    "texte": "Une fine galette, trois lignes de sucre. Elle arrive rarement entière.",
+    "objet": "carton-plat",
+    "n": 6,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 202,
+    "fete": "Fête de la Lune en croûte",
+    "texte": "Quelqu'un en a mangé un quartier. Il en repousse un autre, on ne sait pas comment.",
+    "objet": "pain-retrouve",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 203,
+    "fete": "Jour du Sable dans le sandwich",
+    "texte": "Ça croque. On fait semblant que c'est fait exprès.",
+    "objet": "sel-gris",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 204,
+    "fete": "Fête de la Coquille qui chante",
+    "texte": "On la met à l'oreille : on entend la mer, puis quelqu'un qui demande du beurre.",
+    "objet": "gardon-frais",
+    "n": 7,
+    "bonus": { "type": "recolte", "pct": 20 }
+  },
+  {
+    "jour": 205,
+    "fete": "Jour de la Pastèque portée à deux",
+    "texte": "Elle ne pèse pas si lourd. Enfin si. Pose, pose, pose !",
+    "objet": "buche-de-chene",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 206,
+    "fete": "Fête des Cousins par alliance",
+    "texte": "On ne sait plus qui est à qui. On compte les assiettes, c'est plus simple.",
+    "objet": "soupe-du-jour",
+    "n": 3,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 207,
+    "fete": "Jour du Marcheur nourri",
+    "texte": "Un caillou dans la chaussure, une tranche dans la poche, et l'horizon.",
+    "objet": "pain-de-campagne-active",
+    "n": 2,
+    "bonus": { "type": "recolte", "pct": 20 }
+  },
+  {
+    "jour": 208,
+    "fete": "Fête de la Grand-mère qui en remet",
+    "texte": "Dire non ne sert à rien. Mettre la main sur l'assiette non plus.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 25 }
+  },
+  {
+    "jour": 209,
+    "fete": "Jour du Concombre de nuit",
+    "texte": "Il garde la fraîcheur du potager. On passe le saluer sans allumer.",
+    "objet": "thym-du-talus",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 210,
+    "fete": "Fête de la Glace à la file",
+    "texte": "On hésite entre deux parfums pendant une heure. On prend le troisième.",
+    "objet": "jeton-de-chariot",
+    "n": 3,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 211,
+    "fete": "Jour du Tigre dans la marmite",
+    "texte": "Fausse alerte : c'était le chat, et il avait faim.",
+    "objet": "patee-maison",
+    "n": 2,
+    "bonus": { "type": "butin", "pct": 20 }
+  },
+  {
+    "jour": 212,
+    "fete": "Fête des Copains de table",
+    "texte": "On ne se rappelle plus comment on s'est connus. Sûrement en passant le sel.",
+    "objet": "sel-gris",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 213,
+    "fete": "Jour du Camping sur le balcon",
+    "texte": "La tente touche les géraniums. On entend les loups, ou le voisin.",
+    "objet": "toile-a-torchon",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 214,
+    "fete": "Grand Croisement des glacières",
+    "texte": "Ceux qui partent croisent ceux qui rentrent. On s'échange les œufs durs par la fenêtre.",
+    "objet": "pain-de-route",
+    "n": 4,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 215,
+    "fete": "Fête du Cornichon solitaire",
+    "texte": "Tout au fond du bocal, trop malin pour la fourchette. On le salue.",
+    "objet": "fer-blanc-brut",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 216,
+    "fete": "Jour de la Pastille de soleil",
+    "texte": "Une crêpe toute ronde, posée sur le rebord. Le chat dort dessus.",
+    "objet": "avoine-folle",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 217,
+    "fete": "Fête du Figuier généreux",
+    "texte": "Il donne tout en une semaine. On fait ce qu'on peut.",
+    "objet": "persil-frise",
+    "n": 10,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 218,
+    "fete": "Jour de l'Huître en vacances",
+    "texte": "Porte close, volets fermés. Retour en septembre.",
+    "objet": "gardon-frais",
+    "n": 7,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 219,
+    "fete": "Fête du Tuyau d'arrosage",
+    "texte": "Personne ne s'est mouillé exprès. Tout le monde est trempé.",
+    "objet": "thym-du-talus",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 220,
+    "fete": "Jour du Pain oublié dehors",
+    "texte": "Les oiseaux se sont réunis. La motion est adoptée à l'unanimité.",
+    "objet": "pain-retrouve",
+    "n": 2,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 221,
+    "fete": "Fête du Chat sur la chaise du chef",
+    "texte": "Il a jugé tous les plats. Aucun commentaire, une seule patte.",
+    "objet": "patee-maison",
+    "n": 2,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 222,
+    "fete": "Jour de la Cuisine sans feu",
+    "texte": "Tomate, sel, pain, ombre. Le chef est resté allongé.",
+    "objet": "sel-gris",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 223,
+    "fete": "Nuit des Miettes filantes",
+    "texte": "On regarde le ciel, on fait un vœu, on se retrouve avec du gâteau.",
+    "objet": "avoine-folle",
+    "n": 10,
+    "bonus": { "type": "xp", "pct": 25 }
+  },
+  {
+    "jour": 224,
+    "fete": "Fête du Marchand de glaçons",
+    "texte": "Il arrive avec un gros bloc et repart avec une flaque. Il est très demandé.",
+    "objet": "buche-de-chene",
+    "n": 5,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 225,
+    "fete": "Fête des Jeunes Pousses",
+    "texte": "Elles poussent partout, elles poussent tout, et elles ont raison.",
+    "objet": "orge-perlee",
+    "n": 6,
+    "bonus": { "type": "recolte", "pct": 30 }
+  },
+  {
+    "jour": 226,
+    "fete": "Jour du Gaucher",
+    "texte": "On retourne la casserole, le bec est du bon côté. Pour une fois.",
+    "objet": "feuille-de-fer-blanc",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 227,
+    "fete": "Fête du Lézard sur le mur du four",
+    "texte": "Il ne travaille pas, il tient compagnie.",
+    "objet": "fagot-de-four",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 228,
+    "fete": "Grande Tablée du mois d'août",
+    "texte": "Au milieu de l'été, on arrête tout. Même les mouches font une pause.",
+    "objet": "soupe-du-jour",
+    "n": 3,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 229,
+    "fete": "Jour du Ventre rond",
+    "texte": "On marche doucement, on parle peu, on regarde passer les nuages en forme de rôti.",
+    "objet": "thym-du-talus",
+    "n": 5,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 230,
+    "fete": "Fête du Chat noir comme réglisse",
+    "texte": "Il porte bonheur à ceux qui lui ouvrent la porte du garde-manger.",
+    "objet": "patee-maison",
+    "n": 2,
+    "bonus": { "type": "butin", "pct": 20 }
+  },
+  {
+    "jour": 231,
+    "fete": "Jour du Noyau planté",
+    "texte": "On crache, on tasse, on attend vingt ans. L'arbre dit merci.",
+    "objet": "fagot-de-four",
+    "n": 6,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 232,
+    "fete": "Fête de l'Image au beurre",
+    "texte": "On cadre son assiette, on recule, on marche dans le plat.",
+    "objet": "ticket-froisse",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 233,
+    "fete": "Jour du Moustique repenti",
+    "texte": "Il est revenu s'excuser. Il a quand même goûté.",
+    "objet": "persil-frise",
+    "n": 8,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 234,
+    "fete": "Fête du Quatre-heures à cinq heures",
+    "texte": "En vacances, tout est permis. On recommence à six heures.",
+    "objet": "tarte-de-main",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 235,
+    "fete": "Jour de la Mer dans la casserole",
+    "texte": "On rapporte de l'eau salée en souvenir. On finit par y cuire des pommes de terre.",
+    "objet": "sel-gris",
+    "n": 10,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 236,
+    "fete": "Fête de la Guêpe invitée",
+    "texte": "On lui a mis son assiette au bout de la table. Elle préfère la nôtre.",
+    "objet": "ficelle-de-cuisine",
+    "n": 3,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 237,
+    "fete": "Jour de la Gaufrette en éventail",
+    "texte": "Elle fait de l'air, puis on la croque, puis on a chaud.",
+    "objet": "orge-perlee",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 238,
+    "fete": "Fête du Panier de prunes",
+    "texte": "Le voisin en donne, l'autre voisin aussi. On songe à déménager.",
+    "objet": "pain-de-campagne-active",
+    "n": 2,
+    "bonus": { "type": "recolte", "pct": 20 }
+  },
+  {
+    "jour": 239,
+    "fete": "Jour du Chien gentil",
+    "texte": "Il a tout vu tomber et n'a rien ramassé. Enfin, presque.",
+    "objet": "patee-maison",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 240,
+    "fete": "Fête de la Compote tranquille",
+    "texte": "Elle fait « plop », puis elle fait « plop ». C'est toute sa conversation.",
+    "objet": "fer-blanc-brut",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 241,
+    "fete": "Jour de l'Ombre à deux",
+    "texte": "On partage un arbre, un banc et la moitié d'un melon.",
+    "objet": "buche-de-chene",
+    "n": 4,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 242,
+    "fete": "Fête de l'Épi oublié",
+    "texte": "Il restait tout seul au milieu du champ. On est revenu le chercher en fanfare.",
+    "objet": "avoine-folle",
+    "n": 10,
+    "bonus": { "type": "recolte", "pct": 30 }
+  },
+  {
+    "jour": 243,
+    "fete": "Jour du Dernier Bain de crème",
+    "texte": "Il fait déjà plus frais. On rentre le grand saladier.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 244,
+    "fete": "Veillée des Tabliers repassés",
+    "texte": "Demain, on reprend. On vérifie que rien n'a rétréci, surtout au niveau du nœud.",
+    "objet": "toile-a-torchon",
+    "n": 1,
+    "bonus": { "type": "ble", "pct": 20 }
+  },
+  {
+    "jour": 245,
+    "fete": "Jour de la Rentrée des fournées",
+    "texte": "Elles se rangent par deux devant le four. La petite dernière pleure un peu.",
+    "objet": "avoine-folle",
+    "n": 10,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 246,
+    "fete": "Fête du Cahier taché",
+    "texte": "La plus belle recette est à la page où l'on ne peut plus la lire.",
+    "objet": "ticket-froisse",
+    "n": 6,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 247,
+    "fete": "Jour du Goûter dans la poche",
+    "texte": "Écrasé, tiède, délicieux.",
+    "objet": "pain-de-route",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 248,
+    "fete": "Fête du Champignon chapeauté",
+    "texte": "On lui demande la permission avant de le cueillir. Il se découvre.",
+    "objet": "persil-frise",
+    "n": 10,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 249,
+    "fete": "Jour du Panier de l'équité",
+    "texte": "On donne la plus belle pomme à l'autre. L'autre fait pareil. On n'a toujours pas mangé.",
+    "objet": "ficelle-de-cuisine",
+    "n": 4,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 250,
+    "fete": "Fête de la Vendange aux orteils",
+    "texte": "On écrase en chantant. Pour le reste, on ne pose pas de questions.",
+    "objet": "buche-de-chene",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 251,
+    "fete": "Jour de la Moutarde au nez",
+    "texte": "Elle monte, elle monte, elle passe. On en reprend par orgueil.",
+    "objet": "orge-perlee",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 252,
+    "fete": "Fête de l'Alphabet dans la soupe",
+    "texte": "On cherche son prénom à la cuillère. Les Wladimir y passent l'après-midi.",
+    "objet": "soupe-du-jour",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 253,
+    "fete": "Jour de la Quiche de secours",
+    "texte": "Quand on ne sait pas quoi faire, elle est déjà faite.",
+    "objet": "tarte-de-main",
+    "n": 1,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 254,
+    "fete": "Fête du Moulin qui parle",
+    "texte": "Il raconte du vent, mais il fait de la bonne farine.",
+    "objet": "avoine-folle",
+    "n": 10,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 255,
+    "fete": "Jour du Silence à table",
+    "texte": "Une minute sans un mot. Puis quelqu'un demande le sel, et tout repart.",
+    "objet": "sel-gris",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 256,
+    "fete": "Fête de la Poire et du fromage",
+    "texte": "Ils se fréquentent depuis des siècles. La famille est enfin au courant.",
+    "objet": "pain-de-campagne-active",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 257,
+    "fete": "Jour du Chocolat rentré",
+    "texte": "Il fait moins chaud, il revient. On l'attendait sur le quai.",
+    "objet": "tarte-de-main",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 258,
+    "fete": "Fête du Vieux Fourneau",
+    "texte": "Il chauffe d'un seul côté, le meilleur.",
+    "objet": "fagot-de-four",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 259,
+    "fete": "Fête de l'Assemblée des légumes",
+    "texte": "Chacun a une voix. Le chou parle longtemps, le radis coupe court.",
+    "objet": "thym-du-talus",
+    "n": 5,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 260,
+    "fete": "Jour de la Couche d'oignon",
+    "texte": "Une pour le ciel, une pour la Terre. On les garde toutes, et on pleure un peu.",
+    "objet": "persil-frise",
+    "n": 8,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 261,
+    "fete": "Fête du Pain sur la planche",
+    "texte": "Il y en a, et c'est tant mieux.",
+    "objet": "buche-de-chene",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 262,
+    "fete": "Jour du Bol trop chaud",
+    "texte": "On souffle dessus à plusieurs. La soupe est devenue un orchestre.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 263,
+    "fete": "Fête du Pirate d'eau douce",
+    "texte": "On parle fort, on boite, et on réclame du rab avec le crochet.",
+    "objet": "gardon-frais",
+    "n": 7,
+    "bonus": { "type": "butin", "pct": 25 }
+  },
+  {
+    "jour": 264,
+    "fete": "Jour de la Fourchette d'en face",
+    "texte": "On goûte tous les plats, sauf le sien.",
+    "objet": "feuille-de-fer-blanc",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 265,
+    "fete": "Fête de la Paix des ménages",
+    "texte": "On fait la vaisselle à deux. Celui qui essuie choisit la chanson.",
+    "objet": "toile-a-torchon",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 266,
+    "fete": "Fête de l'Automne en croûte",
+    "texte": "Une feuille de pâte tombe, puis une autre. C'est la saison des tartes.",
+    "objet": "orge-perlee",
+    "n": 6,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 267,
+    "fete": "Jour des Deux Moitiés",
+    "texte": "Le jour et la nuit se partagent le gâteau, et pour une fois, c'est égal.",
+    "objet": "tarte-de-main",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 268,
+    "fete": "Fête de la Noisette et de l'écureuil",
+    "texte": "Il a oublié où il l'a mise. On fait semblant de ne pas savoir.",
+    "objet": "fagot-de-four",
+    "n": 8,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 269,
+    "fete": "Jour du Bruit de la croûte",
+    "texte": "On rompt le pain tout près de l'oreille. C'est de la grande musique.",
+    "objet": "pain-de-route",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 270,
+    "fete": "Fête des Langues bien pendues",
+    "texte": "On apprend à dire « j'en reprendrais » dans toutes les langues d'Orvane.",
+    "objet": "soupe-du-jour",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 271,
+    "fete": "Jour du Voyageur au marché",
+    "texte": "Il demande son chemin. On lui donne un melon, deux conseils et l'adresse d'un cousin.",
+    "objet": "pain-de-campagne-active",
+    "n": 2,
+    "bonus": { "type": "ble", "pct": 20 }
+  },
+  {
+    "jour": 272,
+    "fete": "Fête du Lait sur le feu",
+    "texte": "On le regarde, il ne bouge pas. On cligne des yeux.",
+    "objet": "fer-blanc-brut",
+    "n": 5,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 273,
+    "fete": "Jour du Cœur bien battu",
+    "texte": "Des blancs en neige, une bonne marche, et l'on se sent tout léger.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 274,
+    "fete": "Fête du Traducteur de menus",
+    "texte": "« À la mode du chef » veut dire qu'il n'y avait plus de crème.",
+    "objet": "ticket-froisse",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 275,
+    "fete": "Jour du Café des anciens",
+    "texte": "Ils savent tout, ils ont tout vu, et ils veulent deux sucres.",
+    "objet": "sel-gris",
+    "n": 8,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 276,
+    "fete": "Fête de la Bogue mal lunée",
+    "texte": "Dehors, elle pique. Dedans, elle est douce comme tout. On connaît des gens pareils.",
+    "objet": "fagot-de-four",
+    "n": 8,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 277,
+    "fete": "Jour du Jus de coude",
+    "texte": "On frotte, on frotte, on frotte. La casserole n'avait jamais montré ce côté-là.",
+    "objet": "fer-blanc-brut",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 278,
+    "fete": "Fête des Bêtes de la ferme",
+    "texte": "Pas de travail, double ration, et une chanson à la mangeoire.",
+    "objet": "patee-maison",
+    "n": 3,
+    "bonus": { "type": "butin", "pct": 20 }
+  },
+  {
+    "jour": 279,
+    "fete": "Jour du Maître d'école affamé",
+    "texte": "Il corrige les cahiers avec de la confiture. La note est toujours collante.",
+    "objet": "ticket-froisse",
+    "n": 6,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 280,
+    "fete": "Fête du Potiron-carrosse",
+    "texte": "À minuit, il redevient soupe. Personne ne se plaint.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 281,
+    "fete": "Jour du Pull à croûtons",
+    "texte": "On l'a ressorti de l'armoire. Il y avait encore des croûtons dedans.",
+    "objet": "pain-de-campagne-active",
+    "n": 2,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 282,
+    "fete": "Fête du Poulpe à huit fourchettes",
+    "texte": "Il a fini avant tout le monde, et il débarrasse d'un seul geste.",
+    "objet": "gardon-frais",
+    "n": 7,
+    "bonus": { "type": "recolte", "pct": 20 }
+  },
+  {
+    "jour": 283,
+    "fete": "Jour de la Lettre à la meunière",
+    "texte": "On la plie, on la farine, on la poste. Elle arrive dorée.",
+    "objet": "avoine-folle",
+    "n": 10,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 284,
+    "fete": "Fête de la Bonne Tête",
+    "texte": "Quand rien ne va, on met la tête entre les mains, puis un bol entre les mains. C'est mieux.",
+    "objet": "soupe-du-jour",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 285,
+    "fete": "Jour des Petites Filles au fournil",
+    "texte": "Elles veulent la grande pelle. On leur donne la grande pelle.",
+    "objet": "pain-de-route",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 286,
+    "fete": "Fête de l'Œuf sorti de sa coquille",
+    "texte": "Il était timide. Aujourd'hui, il est sur le plat, et il rayonne.",
+    "objet": "orge-perlee",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 287,
+    "fete": "Jour du Saladier renversé",
+    "texte": "Rien de cassé, sauf l'ambiance, pendant douze secondes.",
+    "objet": "feuille-de-fer-blanc",
+    "n": 1,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 288,
+    "fete": "Fête du Gratin familial",
+    "texte": "Il y a une guerre pour le coin croustillant. Elle a lieu chaque année.",
+    "objet": "tarte-de-main",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 289,
+    "fete": "Jour des Mains bien lavées",
+    "texte": "On chante deux fois la chanson du savon. Certains en sont au concert.",
+    "objet": "toile-a-torchon",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 290,
+    "fete": "Fête du Pain à la une",
+    "texte": "Noir, blanc, complet : tout le monde fait la première page.",
+    "objet": "pain-retrouve",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 25 }
+  },
+  {
+    "jour": 291,
+    "fete": "Jour de l'Assiette pleine pour tous",
+    "texte": "Une assiette vide, c'est une erreur. On la corrige ensemble.",
+    "objet": "soupe-du-jour",
+    "n": 3,
+    "bonus": { "type": "xp", "pct": 25 }
+  },
+  {
+    "jour": 292,
+    "fete": "Fête de la Citrouille à bonnet",
+    "texte": "Elle prend froid par le haut. On lui a tricoté quelque chose.",
+    "objet": "ficelle-de-cuisine",
+    "n": 4,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 293,
+    "fete": "Jour du Feu dans l'âtre",
+    "texte": "On le regarde sans rien dire. C'est lui qui fait la conversation.",
+    "objet": "fagot-de-four",
+    "n": 10,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 294,
+    "fete": "Fête du Chef d'un soir",
+    "texte": "Les enfants cuisinent. On sourit, on mâche, on demande ce que c'est.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 295,
+    "fete": "Jour de la Pomme tombée",
+    "texte": "Sur la tête, comme toujours. Il en sort une idée, ou une compote.",
+    "objet": "thym-du-talus",
+    "n": 5,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 296,
+    "fete": "Fête du Bégaiement de la bouilloire",
+    "texte": "Elle dit « pfff, pfff », puis tout sort d'un coup. On l'écoute jusqu'au bout.",
+    "objet": "fer-blanc-brut",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 297,
+    "fete": "Jour du Cèpe discret",
+    "texte": "Il était là, sous nos yeux. On était dessus.",
+    "objet": "persil-frise",
+    "n": 10,
+    "bonus": { "type": "recolte", "pct": 30 }
+  },
+  {
+    "jour": 298,
+    "fete": "Fête du Chou à toutes les sauces",
+    "texte": "Il ne sait pas dire non.",
+    "objet": "orge-perlee",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 299,
+    "fete": "Jour de la Ficelle à nouilles",
+    "texte": "On vérifie qu'elles sont cuites en les lançant au mur. Le mur est complet.",
+    "objet": "ficelle-de-cuisine",
+    "n": 4,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 300,
+    "fete": "Fête de l'Heure de sommeil en plus",
+    "texte": "Le boulanger n'est pas au courant. Le pain était prêt à l'heure d'avant.",
+    "objet": "pain-de-route",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 301,
+    "fete": "Jour de la Soupe à voix haute",
+    "texte": "Slurp est autorisé jusqu'au coucher du soleil.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 302,
+    "fete": "Fête du Bocal étiqueté",
+    "texte": "« Prunes, je crois. » C'est ce que dit l'étiquette.",
+    "objet": "etiquette-decollee",
+    "n": 6,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 303,
+    "fete": "Jour du Chat dans la citrouille",
+    "texte": "Il est rentré par les yeux. Il ne veut plus sortir.",
+    "objet": "patee-maison",
+    "n": 2,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 304,
+    "fete": "Fête de la Toile dans le garde-manger",
+    "texte": "Elle attrape les mouches et les gourmands. On remercie l'araignée.",
+    "objet": "ficelle-de-cuisine",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 305,
+    "fete": "Nuit des Bonbons ou des bêtises",
+    "texte": "On frappe aux portes, on dit bouh, on repart les poches pleines.",
+    "objet": "jeton-de-chariot",
+    "n": 4,
+    "bonus": { "type": "butin", "pct": 30 }
+  },
+  {
+    "jour": 306,
+    "fete": "Fête des Absents bien-aimés",
+    "texte": "On fait leur plat, exactement comme eux. On leur garde la bonne place.",
+    "objet": "pain-de-campagne-active",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 307,
+    "fete": "Jour du Chrysanthème en crème",
+    "texte": "Une rosace de crème, posée doucement. On parle de ceux qu'on aime.",
+    "objet": "tarte-de-main",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 308,
+    "fete": "Fête du Sandwich à la marche",
+    "texte": "Il se mange debout, sous un arbre, avec les feuilles qui tombent dedans.",
+    "objet": "pain-de-route",
+    "n": 4,
+    "bonus": { "type": "recolte", "pct": 20 }
+  },
+  {
+    "jour": 309,
+    "fete": "Jour du Bon Sens dans l'assiette",
+    "texte": "D'abord la soupe, ensuite les grandes idées.",
+    "objet": "soupe-du-jour",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 310,
+    "fete": "Fête de la Braise bavarde",
+    "texte": "Elle crépite des secrets de bûche. On hoche la tête.",
+    "objet": "buche-de-chene",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 311,
+    "fete": "Jour du Brouillard à la louche",
+    "texte": "On n'y voit rien. On trouve la boulangerie au nez.",
+    "objet": "pain-retrouve",
+    "n": 2,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 312,
+    "fete": "Fête du Rutabaga incompris",
+    "texte": "Personne ne l'a invité, il est venu quand même, et il était très bien.",
+    "objet": "thym-du-talus",
+    "n": 6,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 313,
+    "fete": "Jour du Bouillon de poule mouillée",
+    "texte": "Il soigne les rhumes et les petites frousses.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 314,
+    "fete": "Fête du Mur tombé en miettes",
+    "texte": "C'était un mur de biscuit. Les deux côtés se sont rejoints pour le goûter.",
+    "objet": "avoine-folle",
+    "n": 10,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 315,
+    "fete": "Jour de la Science en cuisine",
+    "texte": "On fait une expérience. Il faut repeindre le plafond.",
+    "objet": "fer-blanc-brut",
+    "n": 6,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 316,
+    "fete": "Fête de la Paix et du pain",
+    "texte": "Une minute de silence, une longue tablée, et du pain pour chacun.",
+    "objet": "pain-de-route",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 25 }
+  },
+  {
+    "jour": 317,
+    "fete": "Jour du Dimanche matin permanent",
+    "texte": "Quel que soit le jour, on traîne en pantoufles jusqu'à la brioche.",
+    "objet": "orge-perlee",
+    "n": 6,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 318,
+    "fete": "Fête de la Gentillesse au comptoir",
+    "texte": "Un mot doux avec la monnaie. Certains reviennent trois fois.",
+    "objet": "pain-de-campagne-active",
+    "n": 2,
+    "bonus": { "type": "ble", "pct": 20 }
+  },
+  {
+    "jour": 319,
+    "fete": "Jour du Sucre surveillé",
+    "texte": "On goûte tout doucement. Une petite cuillère, un grand plaisir.",
+    "objet": "gardon-frais",
+    "n": 6,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 320,
+    "fete": "Fête du Vin de personne",
+    "texte": "Il attend dans la cave. On va le voir pour lui dire que ce n'est pas encore l'heure.",
+    "objet": "buche-de-chene",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 321,
+    "fete": "Jour de la Différence de goût",
+    "texte": "L'un aime le croûton, l'autre la mie. Ils vont très bien ensemble.",
+    "objet": "pain-retrouve",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 322,
+    "fete": "Fête du Premier Jus",
+    "texte": "Il arrive de la vigne tout essoufflé. On lui trouve un petit goût de banane.",
+    "objet": "jeton-de-chariot",
+    "n": 3,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 323,
+    "fete": "Jour de l'Écharpe dans la soupe",
+    "texte": "Elle a trempé, on l'essore. Le bol n'en est que meilleur.",
+    "objet": "soupe-du-jour",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 324,
+    "fete": "Fête des Cuisinières et des cuistots",
+    "texte": "On les fait asseoir, on leur dit merci, on leur cache la louche.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 325,
+    "fete": "Jour des Droits du goûter",
+    "texte": "Tout enfant a droit à une tartine, à une histoire et à un peu de rab.",
+    "objet": "pain-de-campagne-active",
+    "n": 3,
+    "bonus": { "type": "xp", "pct": 25 }
+  },
+  {
+    "jour": 326,
+    "fete": "Fête du Bonjour en croûte",
+    "texte": "On se salue avec un petit pain. Les conversations sont plus moelleuses.",
+    "objet": "pain-de-route",
+    "n": 4,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 327,
+    "fete": "Jour de la Casserole qui jazze",
+    "texte": "Elle balance entre deux feux. Le poêlon improvise.",
+    "objet": "feuille-de-fer-blanc",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 328,
+    "fete": "Fête du Fibreux et du croquant",
+    "texte": "On mange le trognon. Il avait des choses à dire.",
+    "objet": "persil-frise",
+    "n": 8,
+    "bonus": { "type": "recolte", "pct": 20 }
+  },
+  {
+    "jour": 329,
+    "fete": "Jour du Grain à moudre",
+    "texte": "Il y en a toujours. Alors on moud, et on parle.",
+    "objet": "avoine-folle",
+    "n": 12,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 330,
+    "fete": "Fête des Femmes debout",
+    "texte": "On fait silence, puis on fait place. Et c'est l'autre qui débarrasse.",
+    "objet": "toile-a-torchon",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 331,
+    "fete": "Jour de la Fourrure de moisi",
+    "texte": "Sur ce fromage-là, c'est normal. Sur le pain, non. On fait bien la différence.",
+    "objet": "etiquette-decollee",
+    "n": 5,
+    "bonus": { "type": "ble", "pct": 10 }
+  },
+  {
+    "jour": 332,
+    "fete": "Fête du Marchand qui donne",
+    "texte": "Aujourd'hui, le treizième est offert, et le douzième aussi, tellement il est content.",
+    "objet": "jeton-de-chariot",
+    "n": 3,
+    "bonus": { "type": "ble", "pct": 25 }
+  },
+  {
+    "jour": 333,
+    "fete": "Jour du Panier vide et fier",
+    "texte": "On n'a rien acheté dont on n'avait pas besoin. On rentre léger.",
+    "objet": "ficelle-de-cuisine",
+    "n": 4,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 334,
+    "fete": "Fête du Dernier Navet du rang",
+    "texte": "Tout le monde est rentré. Il reste lui, bien droit, sous la gelée.",
+    "objet": "thym-du-talus",
+    "n": 6,
+    "bonus": { "type": "recolte", "pct": 20 }
+  },
+  {
+    "jour": 335,
+    "fete": "Veillée du Calendrier à petites portes",
+    "texte": "On promet de n'en ouvrir qu'une par jour. On a déjà vu ce que cache la vingt-quatrième.",
+    "objet": "carton-plat",
+    "n": 8,
+    "bonus": { "type": "butin", "pct": 20 }
+  },
+  {
+    "jour": 336,
+    "fete": "Jour de la Première Petite Porte",
+    "texte": "Un chocolat minuscule, une joie énorme.",
+    "objet": "jeton-de-chariot",
+    "n": 3,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 337,
+    "fete": "Fête du Pain d'épices bavard",
+    "texte": "Il sent la fête à trois rues. Il a déjà tout dit.",
+    "objet": "orge-perlee",
+    "n": 6,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 338,
+    "fete": "Jour de la Main tendue",
+    "texte": "On l'attrape, on tire un peu, et l'on ajoute une chaise.",
+    "objet": "soupe-du-jour",
+    "n": 3,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 339,
+    "fete": "Fête de la Bougie dans le gâteau salé",
+    "texte": "Elle ne savait pas où se mettre. On fait un vœu quand même.",
+    "objet": "fer-blanc-brut",
+    "n": 6,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 340,
+    "fete": "Jour des Tabliers bénévoles",
+    "texte": "Ils servent, ils rangent, ils sourient. Ce soir, on les sert.",
+    "objet": "toile-a-torchon",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 341,
+    "fete": "Fête du Bonhomme en brioche",
+    "texte": "On commence par les pieds, pour ne pas croiser son regard.",
+    "objet": "avoine-folle",
+    "n": 10,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 342,
+    "fete": "Jour de la Cloche de la buvette",
+    "texte": "Elle sonne quand quelqu'un paie sa tournée. On ne l'a pas entendue depuis hier.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "ble", "pct": 20 }
+  },
+  {
+    "jour": 343,
+    "fete": "Fête des Lumignons dans les bocaux",
+    "texte": "Une petite flamme à chaque fenêtre, et toute la rue ressemble à un four ouvert.",
+    "objet": "fagot-de-four",
+    "n": 10,
+    "bonus": { "type": "xp", "pct": 25 }
+  },
+  {
+    "jour": 344,
+    "fete": "Jour du Toboggan de beurre",
+    "texte": "On a glissé un peu loin. On est chez le voisin, il sert le café.",
+    "objet": "pain-de-campagne-active",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 345,
+    "fete": "Fête des Droits à table",
+    "texte": "Tout le monde s'assoit, tout le monde parle, tout le monde mange. Dans cet ordre ou un autre.",
+    "objet": "pain-de-route",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 346,
+    "fete": "Jour de la Montagne de purée",
+    "texte": "On plante un petit drapeau au sommet, puis on creuse un lac.",
+    "objet": "sel-gris",
+    "n": 8,
+    "bonus": { "type": "recolte", "pct": 20 }
+  },
+  {
+    "jour": 347,
+    "fete": "Fête du Plat qui réchauffe deux fois",
+    "texte": "Le soir dans l'assiette, et le lendemain dans la mémoire.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 348,
+    "fete": "Jour de la Bûche timide",
+    "texte": "Elle s'enroule sur elle-même dès qu'on parle de décoration.",
+    "objet": "buche-de-chene",
+    "n": 6,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 349,
+    "fete": "Fête du Singe en cuisine",
+    "texte": "Il a tout mis dans le désordre, et c'est meilleur. On n'ose pas l'avouer.",
+    "objet": "pain-retrouve",
+    "n": 2,
+    "bonus": { "type": "butin", "pct": 15 }
+  },
+  {
+    "jour": 350,
+    "fete": "Jour du Thé de cinq heures du matin",
+    "texte": "Le boulanger le boit debout. On vient lui tenir compagnie.",
+    "objet": "thym-du-talus",
+    "n": 6,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 351,
+    "fete": "Fête du Chocolat fondu d'amour",
+    "texte": "Il voulait seulement tremper un biscuit. Ça a pris des proportions.",
+    "objet": "tarte-de-main",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 352,
+    "fete": "Jour du Pull moche à table",
+    "texte": "Il attire la sauce. C'est même à ça qu'on le reconnaît.",
+    "objet": "ficelle-de-cuisine",
+    "n": 4,
+    "bonus": { "type": "ble", "pct": 15 }
+  },
+  {
+    "jour": 353,
+    "fete": "Fête de Ceux qui viennent de loin",
+    "texte": "Ils ont des épices plein les poches et des histoires plein la bouche.",
+    "objet": "pain-de-campagne-active",
+    "n": 3,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 354,
+    "fete": "Jour de la Liste oubliée",
+    "texte": "Elle est sur la table de la cuisine. On achète au hasard, et c'est très gai.",
+    "objet": "ticket-froisse",
+    "n": 6,
+    "bonus": { "type": "ble", "pct": 20 }
+  },
+  {
+    "jour": 355,
+    "fete": "Fête de la Solidarité des casseroles",
+    "texte": "Une grande marmite prête son couvercle à une petite. On applaudit.",
+    "objet": "feuille-de-fer-blanc",
+    "n": 2,
+    "bonus": { "type": "xp", "pct": 20 }
+  },
+  {
+    "jour": 356,
+    "fete": "Nuit la plus longue du boulanger",
+    "texte": "C'est la plus longue de l'année. Il sort le pain juste avant l'aube, comme d'habitude.",
+    "objet": "pain-de-route",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 25 }
+  },
+  {
+    "jour": 357,
+    "fete": "Jour de l'Hiver poudré",
+    "texte": "Est-ce de la neige, de la farine ou du sucre ? On tire la langue pour savoir.",
+    "objet": "avoine-folle",
+    "n": 12,
+    "bonus": { "type": "recolte", "pct": 25 }
+  },
+  {
+    "jour": 358,
+    "fete": "Fête de la Racine râpée",
+    "texte": "La plus mal coiffée du potager devient la plus demandée de la table.",
+    "objet": "persil-frise",
+    "n": 10,
+    "bonus": { "type": "recolte", "pct": 20 }
+  },
+  {
+    "jour": 359,
+    "fete": "Veillée du Grand Dîner",
+    "texte": "On a trop cuisiné. C'est prévu, c'est même toute l'idée.",
+    "objet": "tarte-de-main",
+    "n": 2,
+    "bonus": { "type": "butin", "pct": 30 }
+  },
+  {
+    "jour": 360,
+    "fete": "Matin des Rubans et des miettes",
+    "texte": "Le papier d'un côté, le pain de l'autre. On finit par emballer la confiture.",
+    "objet": "ficelle-de-cuisine",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 35 }
+  },
+  {
+    "jour": 361,
+    "fete": "Fête du Frigo qui déborde",
+    "texte": "On ouvre doucement, on glisse la main, on referme avec le genou.",
+    "objet": "soupe-du-jour",
+    "n": 3,
+    "bonus": { "type": "ble", "pct": 20 }
+  },
+  {
+    "jour": 362,
+    "fete": "Jour du Pyjama en croûte",
+    "texte": "On ne sort pas, on ne s'habille pas, on se dore devant le four.",
+    "objet": "fagot-de-four",
+    "n": 10,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 363,
+    "fete": "Fête de la Blague de fin d'année",
+    "texte": "On accroche un pain dans le dos du boulanger. Il le savait. Il l'avait salé.",
+    "objet": "sel-gris",
+    "n": 10,
+    "bonus": { "type": "butin", "pct": 20 }
+  },
+  {
+    "jour": 364,
+    "fete": "Jour du Dernier Jambon",
+    "texte": "Il n'en reste que l'os, et l'os a encore des projets de soupe.",
+    "objet": "soupe-sans-grimace",
+    "n": 1,
+    "bonus": { "type": "xp", "pct": 10 }
+  },
+  {
+    "jour": 365,
+    "fete": "Fête du Balai de cuisine",
+    "texte": "On balaie l'année. On retrouve trois petits pois, un bouton et une bonne excuse.",
+    "objet": "buche-de-chene",
+    "n": 5,
+    "bonus": { "type": "xp", "pct": 15 }
+  },
+  {
+    "jour": 366,
+    "fete": "Nuit des Douze Bouchées",
+    "texte": "Une bouchée à chaque coup de l'horloge. On a la bouche pleine pour souhaiter la bonne année.",
+    "objet": "pain-retrouve",
+    "n": 3,
+    "bonus": { "type": "xp", "pct": 30 }
+  }
+]

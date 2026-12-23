@@ -10,7 +10,7 @@ sont définitifs) et à la fabrication des images (les champs `visuel` sont envo
   contredits**. On ajoute 2 monstres et 1 monstre rare.
 - **Tout est jeu de mots**, sur la nourriture, les métiers de bouche, le marché ou la grande distribution, et lié au pays. Un bon jeu de mots
   se comprend à l'oreille, tout de suite. S'il faut l'expliquer deux fois, on en cherche un autre. Jamais méchant, jamais une personne réelle,
-  jamais une vraie marque écrite, jamais un nom venu d'un jeu existant (voir `ancien/recherche-dofus.md`, « mots à ne pas utiliser »).
+  jamais une vraie marque écrite, jamais un nom venu d'un jeu existant (voir `docs/recherche-dofus.md`, « mots à ne pas utiliser »).
 - Aucun nom déjà pris : ni dans `monde.json`, ni dans les autres fiches de `docs/casting/`.
 - Français simple et chaleureux. Typographie française : espace insécable (U+00A0) avant : ; ! ? et dans « ».
 - Identifiants : minuscules, sans accents ni apostrophes, tirets. Uniques dans tout le jeu.

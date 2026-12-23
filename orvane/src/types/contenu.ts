@@ -343,7 +343,13 @@ export interface BiomeDef {
   sols: { base: string; secondaires: string[]; chemin?: string; eau?: string };
   /** Matière des bords, falaises et flancs. */
   flancs: string;
-  decors: { id: string; densite: number; bloquant: boolean; taille?: Plage; pres?: 'bord' | 'eau' | 'chemin' | 'mur' | 'coin' }[];
+  decors: {
+    id: string; densite: number; bloquant: boolean; taille?: Plage; pres?: 'bord' | 'eau' | 'chemin' | 'mur' | 'coin';
+    /** Rôle du décor sur les cartes (mêmes mots que docs/CASTING.md) ; deviné d'après l'identifiant s'il manque. */
+    usage?: 'obstacle' | 'ambiance' | 'village' | 'donjon' | 'remarquable';
+    /** Hauteur du dessin en cases (docs/CASTING.md) : ce qui dépasse 1,2 cache un artisan. */
+    hauteur?: number;
+  }[];
   lumiere: { jour: string; soir: string; nuit: string };
   meteo?: { type: TypeMeteo; frequence: number };
   /** Style de carte du générateur : 'champs', 'ville', 'cote', 'desert', 'plateau', 'landes', 'foret', 'lac', 'montagne',

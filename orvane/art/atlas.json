@@ -1,0 +1,132 @@
+{
+ "communs": {
+  "max": 2048,
+  "images": [
+   {
+    "nom": "pommier",
+    "source": "decors/pommier",
+    "haut": 471
+   },
+   {
+    "nom": "rochers",
+    "source": "decors/rochers",
+    "haut": 235
+   },
+   {
+    "nom": "mur-pierres",
+    "source": "decors/mur-pierres",
+    "haut": 194
+   },
+   {
+    "nom": "meule-paille",
+    "source": "decors/meule-paille",
+    "haut": 256
+   },
+   {
+    "nom": "maison-normande",
+    "source": "decors/maison-normande",
+    "haut": 594
+   },
+   {
+    "nom": "puits",
+    "source": "decors/puits",
+    "haut": 308
+   },
+   {
+    "nom": "etal",
+    "source": "decors/etal",
+    "haut": 348
+   },
+   {
+    "nom": "lanterne",
+    "source": "decors/lanterne",
+    "haut": 358
+   },
+   {
+    "nom": "four-pain",
+    "source": "decors/four-pain",
+    "haut": 348
+   },
+   {
+    "nom": "pancarte",
+    "source": "decors/pancarte",
+    "haut": 235
+   },
+   {
+    "nom": "caisses",
+    "source": "decors/caisses",
+    "haut": 204
+   },
+   {
+    "nom": "tonneau",
+    "source": "decors/tonneau",
+    "haut": 174
+   },
+   {
+    "nom": "touffe-herbe",
+    "source": "decors/touffe-herbe",
+    "haut": 102
+   },
+   {
+    "nom": "fleurs-champs",
+    "source": "decors/fleurs-champs",
+    "haut": 102
+   },
+   {
+    "nom": "cailloux-fougere",
+    "source": "decors/cailloux-fougere",
+    "haut": 86
+   },
+   {
+    "nom": "cloture",
+    "source": "decors/cloture",
+    "haut": 154
+   }
+  ]
+ },
+ "proto-monstres": {
+  "max": 2048,
+  "images": [
+   {
+    "nom": "bouc-emissaire",
+    "source": "monstres/bouc-emissaire",
+    "haut": 270
+   },
+   {
+    "nom": "sali-corne",
+    "source": "monstres/sali-corne",
+    "haut": 270
+   },
+   {
+    "nom": "grain-de-sel",
+    "source": "monstres/grain-de-sel",
+    "haut": 270
+   },
+   {
+    "nom": "mouton-sale",
+    "source": "monstres/mouton-sale",
+    "haut": 270
+   },
+   {
+    "nom": "mouette-saunier",
+    "source": "monstres/mouette-saunier",
+    "haut": 270
+   },
+   {
+    "nom": "vivaloup",
+    "source": "monstres/vivaloup",
+    "haut": 270
+   },
+   {
+    "nom": "lezard-prix",
+    "source": "boss/lezard-prix",
+    "haut": 440
+   },
+   {
+    "nom": "proxi-mite",
+    "source": "boss/proxi-mite",
+    "haut": 440
+   }
+  ]
+ }
+}

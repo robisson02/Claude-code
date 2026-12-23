@@ -1,0 +1,41 @@
+[
+  { "id": "astrelier", "nom": "L'Astrelier", "niveaux": [1, 12], "bloc": null, "boss": ["proxi-mite"] },
+  { "id": "grand-etal", "nom": "Grand-Étal", "niveaux": null, "bloc": [0, 0], "boss": ["moineau-prix"] },
+  { "id": "pres-sales", "nom": "Les Prés-Salés", "niveaux": [13, 19], "bloc": [-1, 0], "boss": ["vivaloup"] },
+  { "id": "faubourguignons", "nom": "Les Faubourguignons", "niveaux": [20, 26], "bloc": [0, 1], "boss": ["frankenprix"] },
+  { "id": "pointe-de-brie", "nom": "La Pointe-de-Brie", "niveaux": [27, 33], "bloc": [-1, -1], "boss": ["huit-a-huitre"] },
+  { "id": "sables-d-olonne", "nom": "Les Sablés-d'Olonne", "niveaux": [34, 40], "bloc": [-1, 1], "boss": ["sparadrap"] },
+  { "id": "causses-croutes", "nom": "Les Causses-Croûtes", "niveaux": [41, 47], "bloc": [1, 1], "boss": ["lezard-prix"] },
+  { "id": "hauts-de-cuisse", "nom": "Les Hauts-de-Cuisse", "niveaux": [48, 54], "bloc": [0, -1], "boss": ["foire-grenouille"] },
+  { "id": "foret-noire", "nom": "La Forêt-Noire", "niveaux": [55, 61], "bloc": [1, 0], "boss": ["nozferatu"] },
+  { "id": "lac-tose", "nom": "Le Lac-Tose", "niveaux": [62, 68], "bloc": [1, -1], "boss": ["al-djinn"] },
+  { "id": "monts-d-or", "nom": "Les Monts d'Or", "niveaux": [69, 75], "bloc": [2, -1], "boss": ["idole"] },
+  { "id": "gorges-du-lardon", "nom": "Les Gorges du Lardon", "niveaux": [76, 82], "bloc": [2, 0], "boss": ["net-taupe"] },
+  { "id": "grande-savarine", "nom": "La Grande Savarine", "niveaux": [83, 89], "bloc": [-1, 2], "boss": ["hyene-bric-a-brac"] },
+  { "id": "marais-chou", "nom": "Le Marais-Chou", "niveaux": [90, 96], "bloc": [0, -2], "boss": ["grande-frayeur"] },
+  { "id": "purenees", "nom": "Les Purénées", "niveaux": [97, 104], "bloc": [-2, 2], "boss": ["pic-arctique"] },
+  {
+    "id": "nationale-sept-epices",
+    "nom": "La Nationale Sept-Épices",
+    "niveaux": [105, 112],
+    "bloc": [2, 1],
+    "boss": ["halle-a-pattes"]
+  },
+  { "id": "iles-flottantes", "nom": "Les Îles Flottantes", "niveaux": [113, 120], "bloc": [-2, -2], "boss": ["hyper-hulotte"] },
+  { "id": "abyscuits", "nom": "Les Abyscuits", "niveaux": [121, 128], "bloc": [-2, 0], "boss": ["promo-cachalot"] },
+  { "id": "bayou-baisse", "nom": "Le Bayou-Baisse", "niveaux": [129, 136], "bloc": [-2, 1], "boss": ["costaud-croc"] },
+  { "id": "steppe-tartare", "nom": "La Steppe-Tartare", "niveaux": [137, 144], "bloc": [2, -2], "boss": ["geant-casse-rhino"] },
+  { "id": "mont-saint-miche", "nom": "Le Mont-Saint-Miche", "niveaux": [145, 152], "bloc": [-1, -2], "boss": ["haut-chant"] },
+  {
+    "id": "caves-de-roquefort-knox",
+    "nom": "Les Caves de Roquefort-Knox",
+    "niveaux": [153, 160],
+    "bloc": [0, 2],
+    "boss": ["champ-pignon"]
+  },
+  { "id": "patacombes", "nom": "Les Patacombes", "niveaux": [161, 168], "bloc": null, "boss": ["brochet-dore"] },
+  { "id": "cote-de-boeuf", "nom": "La Côte de Bœuf", "niveaux": [169, 176], "bloc": [1, -2], "boss": ["mammoutarde"] },
+  { "id": "friches-cassees", "nom": "Les Friches-Cassées", "niveaux": [177, 184], "bloc": [2, 2], "boss": ["contenant"] },
+  { "id": "massif-centrale", "nom": "Le Massif-Centrale", "niveaux": [185, 192], "bloc": [1, 2], "boss": ["rat-co"] },
+  { "id": "grand-fournil", "nom": "Le Grand Fournil", "niveaux": [193, 200], "bloc": null, "boss": ["metrognome", "ele-clair"] }
+]

@@ -1,0 +1,2047 @@
+[
+  {
+    "id": "avoine-folle",
+    "nom": "Avoine folle",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 1,
+    "prix": 2,
+    "texte": "Elle rit toute seule au milieu du champ. Les ânes l'adorent, les boulangers aussi.",
+    "icone": { "forme": "epis", "couleurs": ["#D9C27A"] }
+  },
+  {
+    "id": "orge-perlee",
+    "nom": "Orge perlée",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 20,
+    "prix": 14,
+    "texte": "Une céréale coquette : elle ne sort jamais sans ses perles.",
+    "icone": { "forme": "graines", "couleurs": ["#E6D5A8"] }
+  },
+  {
+    "id": "seigle-grincheux",
+    "nom": "Seigle grincheux",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 50,
+    "prix": 40,
+    "texte": "Il pousse en râlant, mais il fait un pain sombre et fidèle.",
+    "icone": { "forme": "epis", "couleurs": ["#8C7448"] }
+  },
+  {
+    "id": "epeautre-tetu",
+    "nom": "Épeautre têtu",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 90,
+    "prix": 90,
+    "texte": "On lui a dit cent fois qu'il était démodé. Il pousse quand même.",
+    "icone": { "forme": "epis", "couleurs": ["#C28F4A"] }
+  },
+  {
+    "id": "mais-a-tresses",
+    "nom": "Maïs à tresses",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 130,
+    "prix": 155,
+    "texte": "Il se coiffe au vent. Les épis rebelles, c'est son affaire.",
+    "icone": { "forme": "epis", "couleurs": ["#F0BE3C"] }
+  },
+  {
+    "id": "millet-des-mille-nuits",
+    "nom": "Millet des mille nuits",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 170,
+    "prix": 240,
+    "texte": "Mille grains par épi, une histoire par grain.",
+    "icone": { "forme": "graines", "couleurs": ["#B79A5C", "#3E3A5C"] }
+  },
+  {
+    "id": "persil-frise",
+    "nom": "Persil frisé",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 1,
+    "prix": 2,
+    "texte": "Frisé de naissance. Il finit dans toutes les assiettes et se plaint qu'on ne le mange jamais.",
+    "icone": { "forme": "herbes", "couleurs": ["#4E9A3E"] }
+  },
+  {
+    "id": "thym-du-talus",
+    "nom": "Thym du talus",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 20,
+    "prix": 14,
+    "texte": "Il est toujours thym de bien faire.",
+    "icone": { "forme": "herbes", "couleurs": ["#7F9A62"] }
+  },
+  {
+    "id": "laurier-sauce",
+    "nom": "Laurier-sauce",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 50,
+    "prix": 40,
+    "texte": "Il ne se repose jamais sur ses lauriers : ce sont les siens.",
+    "icone": { "forme": "feuille", "couleurs": ["#3F6B3A"] }
+  },
+  {
+    "id": "cepe-chapeaute",
+    "nom": "Cèpe chapeauté",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 90,
+    "prix": 90,
+    "texte": "Il ôte son chapeau quand on le salue. On garde les deux morceaux.",
+    "icone": { "forme": "champignon", "couleurs": ["#9A6A3C"] }
+  },
+  {
+    "id": "poivre-rose",
+    "nom": "Poivre rose",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 130,
+    "prix": 155,
+    "texte": "Timide, il rougit dès qu'on le regarde. Il pique quand même.",
+    "icone": { "forme": "baies", "couleurs": ["#D98A84"] }
+  },
+  {
+    "id": "safran-des-cretes",
+    "nom": "Safran des crêtes",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 170,
+    "prix": 240,
+    "texte": "Trois fils par fleur, une fleur par caillou. On comprend son prix.",
+    "icone": { "forme": "fleur", "couleurs": ["#8C6BB0", "#E0702E"] }
+  },
+  {
+    "id": "gardon-frais",
+    "nom": "Gardon frais",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 1,
+    "prix": 2,
+    "texte": "Frais comme lui-même. C'est même lui qui a lancé l'expression.",
+    "icone": { "forme": "nageoire", "couleurs": ["#9DB4B8"] }
+  },
+  {
+    "id": "ecrevisse-a-reculons",
+    "nom": "Écrevisse à reculons",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 20,
+    "prix": 14,
+    "texte": "Elle avance à reculons. Pour l'attraper, il suffit de l'attendre derrière.",
+    "icone": { "forme": "pince", "couleurs": ["#A9553F"] }
+  },
+  {
+    "id": "truite-lustree",
+    "nom": "Truite lustrée",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 50,
+    "prix": 40,
+    "texte": "Elle se regarde dans l'eau et se trouve belle. Elle a raison.",
+    "icone": { "forme": "ecaille", "couleurs": ["#A7B7A0", "#C98A7C"] }
+  },
+  {
+    "id": "carpe-bavarde",
+    "nom": "Carpe bavarde",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 90,
+    "prix": 90,
+    "texte": "Muette, la carpe ? Celle-ci n'est pas au courant, et elle le raconte à tout le monde.",
+    "icone": { "forme": "nageoire", "couleurs": ["#B08A3E"] }
+  },
+  {
+    "id": "homard-bleu",
+    "nom": "Homard bleu",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 130,
+    "prix": 155,
+    "texte": "Bleu de froid, bleu de peur ou bleu marine : on n'a jamais su.",
+    "icone": { "forme": "pince", "couleurs": ["#3E5F9A"] }
+  },
+  {
+    "id": "esturgeon-de-minuit",
+    "nom": "Esturgeon de minuit",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 170,
+    "prix": 240,
+    "texte": "Il ne mord qu'à minuit, et seulement si on a mis une cravate.",
+    "icone": { "forme": "ecaille", "couleurs": ["#3A4258"] }
+  },
+  {
+    "id": "sel-gris",
+    "nom": "Sel gris",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 1,
+    "prix": 2,
+    "texte": "Gris, humide et de bonne humeur. La base de tout, avec le pain.",
+    "icone": { "forme": "sel-tas", "couleurs": ["#C9CCC8"] }
+  },
+  {
+    "id": "fer-blanc-brut",
+    "nom": "Fer-blanc brut",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 20,
+    "prix": 14,
+    "texte": "Le métal des moules, des clés et des boîtes à biscuits de grand-mère.",
+    "icone": { "forme": "pierre", "couleurs": ["#AEB4B8"] }
+  },
+  {
+    "id": "craie-d-ardoise",
+    "nom": "Craie d'ardoise",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 50,
+    "prix": 40,
+    "texte": "On écrit le menu avec. Elle grince quand le plat du jour ne lui plaît pas.",
+    "icone": { "forme": "craie", "couleurs": ["#F1EEE4"] }
+  },
+  {
+    "id": "etain-chantant",
+    "nom": "Étain chantant",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 90,
+    "prix": 90,
+    "texte": "On tape dessus, il donne le la. Les chopes d'Orvane sont toutes accordées.",
+    "icone": { "forme": "lingot", "couleurs": ["#B9BEC4"] }
+  },
+  {
+    "id": "sucre-de-roche",
+    "nom": "Sucre de roche",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 130,
+    "prix": 155,
+    "texte": "Une pierre qui fond sur la langue. À ne pas confondre avec les autres pierres.",
+    "icone": { "forme": "sucre-cube", "couleurs": ["#F3E6D6"] }
+  },
+  {
+    "id": "cuivre-a-casserole",
+    "nom": "Cuivre à casserole",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 170,
+    "prix": 240,
+    "texte": "Rouge, lourd et brillant. La moitié d'une casserole, c'est déjà un début.",
+    "icone": { "forme": "lingot", "couleurs": ["#C0703E"] }
+  },
+  {
+    "id": "fagot-de-four",
+    "nom": "Fagot de four",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 1,
+    "prix": 2,
+    "texte": "De derrière les fagots ? Non : de devant. C'est plus facile à ramasser.",
+    "icone": { "forme": "branche", "couleurs": ["#8A6238"] }
+  },
+  {
+    "id": "buche-de-chene",
+    "nom": "Bûche de chêne",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 20,
+    "prix": 14,
+    "texte": "Un bois droit, qui ne plie pas. Il rêve de finir rouleau.",
+    "icone": { "forme": "buche", "couleurs": ["#9A7044"] }
+  },
+  {
+    "id": "liege-rieur",
+    "nom": "Liège rieur",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 50,
+    "prix": 40,
+    "texte": "On en fait des bouchons : il adore sauter le premier.",
+    "icone": { "forme": "liege", "couleurs": ["#C79A68"] }
+  },
+  {
+    "id": "ecorce-de-cannelle",
+    "nom": "Écorce de cannelle",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 90,
+    "prix": 90,
+    "texte": "Elle s'enroule sur elle-même quand on lui parle de compote.",
+    "icone": { "forme": "ecorce", "couleurs": ["#A85F33"] }
+  },
+  {
+    "id": "bois-de-reglisse",
+    "nom": "Bois de réglisse",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 130,
+    "prix": 155,
+    "texte": "Le seul bois qu'on a le droit de mâcher pendant le travail.",
+    "icone": { "forme": "racine", "couleurs": ["#5E4A33"] }
+  },
+  {
+    "id": "vanille-noire",
+    "nom": "Vanille noire",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 170,
+    "prix": 240,
+    "texte": "Longue, sombre et mystérieuse. Elle met du parfum même pour aller au marché.",
+    "icone": { "forme": "gousse", "couleurs": ["#33241C"] }
+  },
+  {
+    "id": "ticket-froisse",
+    "nom": "Ticket froissé",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 10,
+    "prix": 7,
+    "texte": "Long comme un jour sans pain. On ne sait déjà plus ce qu'on avait acheté.",
+    "icone": { "forme": "ticket", "couleurs": ["#F0ECE0"] }
+  },
+  {
+    "id": "etiquette-decollee",
+    "nom": "Étiquette décollée",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 10,
+    "prix": 7,
+    "texte": "Elle colle aux doigts, aux manches et aux souvenirs.",
+    "icone": { "forme": "etiquette", "couleurs": ["#F2C94C"] }
+  },
+  {
+    "id": "carton-plat",
+    "nom": "Carton plat",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 10,
+    "prix": 7,
+    "texte": "Il a contenu quelque chose d'important. Il en est resté plat.",
+    "icone": { "forme": "carton", "couleurs": ["#B98F5E"] }
+  },
+  {
+    "id": "jeton-de-chariot",
+    "nom": "Jeton de chariot",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 15,
+    "prix": 20,
+    "texte": "Il ouvre tous les chariots, et aucune porte.",
+    "icone": { "forme": "jeton", "couleurs": ["#6F9DB8"] }
+  },
+  {
+    "id": "ressort-de-caisse",
+    "nom": "Ressort de caisse",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 25,
+    "prix": 35,
+    "texte": "Dzoing. C'est à peu près tout ce qu'il sait dire.",
+    "icone": { "forme": "ressort", "couleurs": ["#A9AEB3"] }
+  },
+  {
+    "id": "film-etirable",
+    "nom": "Film étirable",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 25,
+    "prix": 18,
+    "texte": "Il s'étire au réveil, il s'étire au coucher, et on n'en trouve jamais le bout.",
+    "icone": { "forme": "film", "couleurs": ["#DDE8EC"] }
+  },
+  {
+    "id": "boulon-tetu",
+    "nom": "Boulon têtu",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 25,
+    "prix": 18,
+    "texte": "Il ne tourne que dans un sens : l'autre.",
+    "icone": { "forme": "boulon", "couleurs": ["#7E858B"] }
+  },
+  {
+    "id": "roue-voilee",
+    "nom": "Roue voilée",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 40,
+    "prix": 60,
+    "texte": "Elle tourne toujours à gauche. On a fini par faire avec.",
+    "icone": { "forme": "roue", "couleurs": ["#4A4F55"] }
+  },
+  {
+    "id": "puce-savante",
+    "nom": "Puce savante",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 60,
+    "prix": 310,
+    "texte": "Elle compte plus vite que son ombre, et elle saute sur les genoux.",
+    "icone": { "forme": "puce", "couleurs": ["#D6AE48"] }
+  },
+  {
+    "id": "capsule-de-promo",
+    "nom": "Capsule de promo",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 60,
+    "prix": 105,
+    "texte": "« Plop ! » Il n'y a rien dedans, mais en plus grand.",
+    "icone": { "forme": "capsule", "couleurs": ["#C8503C"] }
+  },
+  {
+    "id": "cable-emmele",
+    "nom": "Câble emmêlé",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 90,
+    "prix": 180,
+    "texte": "Personne ne l'a emmêlé. Il fait ça tout seul, la nuit.",
+    "icone": { "forme": "cable", "couleurs": ["#3F4247"] }
+  },
+  {
+    "id": "neon-fatigue",
+    "nom": "Néon fatigué",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 120,
+    "prix": 830,
+    "texte": "Il clignote encore un peu quand on lui dit bonsoir.",
+    "icone": { "forme": "neon", "couleurs": ["#DCE9F2"] }
+  },
+  {
+    "id": "ficelle-de-cuisine",
+    "nom": "Ficelle de cuisine",
+    "type": "ressource",
+    "sousType": "fabrication",
+    "niveau": 1,
+    "prix": 5,
+    "texte": "Elle tient les rôtis, les promesses et les tabliers.",
+    "icone": { "forme": "ficelle", "couleurs": ["#EFE3CB"] }
+  },
+  {
+    "id": "pate-a-cle",
+    "nom": "Pâte à clé",
+    "type": "ressource",
+    "sousType": "fabrication",
+    "niveau": 10,
+    "prix": 20,
+    "texte": "Elle croustille dans les serrures. À cuire dans la forme de son choix.",
+    "icone": { "forme": "pate-crue", "couleurs": ["#E8D3A8"] }
+  },
+  {
+    "id": "patee-maison",
+    "nom": "Pâtée maison",
+    "type": "ressource",
+    "sousType": "fabrication",
+    "niveau": 10,
+    "prix": 20,
+    "texte": "Rien que du bon, et un secret de famille. Les bêtes ne l'ont jamais répété.",
+    "icone": { "forme": "soupe-bol", "couleurs": ["#A87B4E"] }
+  },
+  {
+    "id": "feuille-de-fer-blanc",
+    "nom": "Feuille de fer-blanc",
+    "type": "ressource",
+    "sousType": "fabrication",
+    "niveau": 20,
+    "prix": 40,
+    "texte": "Fine, souple et un peu bavarde quand on la secoue.",
+    "icone": { "forme": "tole", "couleurs": ["#C7CDD1"] }
+  },
+  {
+    "id": "ebauche-de-cle",
+    "nom": "Ébauche de clé",
+    "type": "ressource",
+    "sousType": "fabrication",
+    "niveau": 20,
+    "prix": 40,
+    "texte": "Une clé qui n'a pas encore choisi sa porte.",
+    "icone": { "forme": "cle", "couleurs": ["#AEB4B8"] }
+  },
+  {
+    "id": "toile-a-torchon",
+    "nom": "Toile à torchon",
+    "type": "ressource",
+    "sousType": "fabrication",
+    "niveau": 20,
+    "prix": 40,
+    "texte": "On ne mélange pas les torchons et les serviettes. Celle-ci a choisi son camp.",
+    "icone": { "forme": "tissu", "couleurs": ["#F2EBDC", "#B5433A"] }
+  },
+  {
+    "id": "chainette-de-fer-blanc",
+    "nom": "Chaînette de fer-blanc",
+    "type": "ressource",
+    "sousType": "fabrication",
+    "niveau": 20,
+    "prix": 40,
+    "texte": "Un maillon après l'autre. Le premier s'ennuie un peu.",
+    "icone": { "forme": "chaine", "couleurs": ["#C7CDD1"] }
+  },
+  {
+    "id": "semelle-de-liege",
+    "nom": "Semelle de liège",
+    "type": "ressource",
+    "sousType": "fabrication",
+    "niveau": 50,
+    "prix": 125,
+    "texte": "On marche dessus sans bruit, sauf quand elle rit.",
+    "icone": { "forme": "liege", "couleurs": ["#C79A68", "#5E3F26"] }
+  },
+  {
+    "id": "toile-ciree",
+    "nom": "Toile cirée",
+    "type": "ressource",
+    "sousType": "fabrication",
+    "niveau": 60,
+    "prix": 155,
+    "texte": "Elle garde la trace de tous les dimanches.",
+    "icone": { "forme": "tissu", "couleurs": ["#C94F3D", "#F2EBDC"] }
+  },
+  {
+    "id": "feuille-d-etain",
+    "nom": "Feuille d'étain",
+    "type": "ressource",
+    "sousType": "fabrication",
+    "niveau": 90,
+    "prix": 270,
+    "texte": "Elle chante quand on la plie. Un peu faux, mais avec le cœur.",
+    "icone": { "forme": "tole", "couleurs": ["#B9BEC4"] }
+  },
+  {
+    "id": "caramel-a-sertir",
+    "nom": "Caramel à sertir",
+    "type": "ressource",
+    "sousType": "fabrication",
+    "niveau": 130,
+    "prix": 470,
+    "texte": "Il tient une pierre, une perle, ou une dent de lait.",
+    "icone": { "forme": "caramel", "couleurs": ["#B8712E"] }
+  },
+  {
+    "id": "plaque-de-cuivre",
+    "nom": "Plaque de cuivre",
+    "type": "ressource",
+    "sousType": "fabrication",
+    "niveau": 170,
+    "prix": 720,
+    "texte": "On se voit dedans, en plus bronzé.",
+    "icone": { "forme": "tole", "couleurs": ["#C0703E"] }
+  },
+  {
+    "id": "pain-de-route",
+    "nom": "Pain de route",
+    "type": "consommable",
+    "niveau": 1,
+    "prix": 4,
+    "texte": "Il rend des Victuailles et la bonne humeur. À croquer en chemin.",
+    "icone": { "forme": "pain-de-route", "couleurs": ["#C98A3E"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 12 }], "parCombat": 3 }
+  },
+  {
+    "id": "pain-de-campagne-active",
+    "nom": "Pain de campagne active",
+    "type": "consommable",
+    "niveau": 10,
+    "prix": 8,
+    "texte": "Il a fait le tour des villages et serré toutes les mains.",
+    "icone": { "forme": "pain-de-route", "couleurs": ["#B8783A"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 28 }], "parCombat": 3 }
+  },
+  {
+    "id": "pain-retrouve",
+    "nom": "Pain retrouvé",
+    "type": "consommable",
+    "niveau": 20,
+    "prix": 17,
+    "texte": "C'était un pain perdu. On l'a retrouvé au fond du sac, et il a pardonné.",
+    "icone": { "forme": "pain-de-route", "couleurs": ["#D9A24E"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 49 }], "parCombat": 3 }
+  },
+  {
+    "id": "jour-avec-pain",
+    "nom": "Jour avec pain",
+    "type": "consommable",
+    "niveau": 30,
+    "prix": 25,
+    "texte": "On connaît la longueur d'un jour sans pain. Celui-ci passe trop vite.",
+    "icone": { "forme": "pain-de-route", "couleurs": ["#D2A35A"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 66 }], "parCombat": 3 }
+  },
+  {
+    "id": "pain-complet-de-chez-complet",
+    "nom": "Pain complet de chez complet",
+    "type": "consommable",
+    "niveau": 40,
+    "prix": 35,
+    "texte": "Plus une place de libre. Les graines restent debout.",
+    "icone": { "forme": "pain-de-route", "couleurs": ["#8A5F38"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 82 }], "parCombat": 3 }
+  },
+  {
+    "id": "pain-sur-la-planche",
+    "nom": "Pain sur la planche",
+    "type": "consommable",
+    "niveau": 50,
+    "prix": 50,
+    "texte": "Quand on en a, c'est qu'il reste du travail. Et de quoi tenir.",
+    "icone": { "forme": "pain-de-route", "couleurs": ["#A8703F"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 88 }], "parCombat": 3 }
+  },
+  {
+    "id": "pain-de-seize-heures",
+    "nom": "Pain de seize heures",
+    "type": "consommable",
+    "niveau": 60,
+    "prix": 60,
+    "texte": "Pile à l'heure du goûter. Le reste du temps aussi.",
+    "icone": { "forme": "pain-de-route", "couleurs": ["#C07F42"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 110 }], "parCombat": 3 }
+  },
+  {
+    "id": "pain-bis-repetita",
+    "nom": "Pain bis repetita",
+    "type": "consommable",
+    "niveau": 70,
+    "prix": 75,
+    "texte": "On en reprend. Et on en reprend.",
+    "icone": { "forme": "pain-de-route", "couleurs": ["#9A7448"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 120 }], "parCombat": 3 }
+  },
+  {
+    "id": "pain-quotidien",
+    "nom": "Pain quotidien",
+    "type": "consommable",
+    "niveau": 80,
+    "prix": 90,
+    "texte": "Celui d'hier était bon, celui d'aujourd'hui aussi. Pour demain, on a confiance.",
+    "icone": { "forme": "pain-de-route", "couleurs": ["#C98A3E"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 135 }], "parCombat": 3 }
+  },
+  {
+    "id": "pain-aux-noix-de-voyage",
+    "nom": "Pain aux noix de voyage",
+    "type": "consommable",
+    "niveau": 90,
+    "prix": 110,
+    "texte": "Une noix par lieue : on sait toujours où l'on en est.",
+    "icone": { "forme": "pain-de-route", "couleurs": ["#7F5A38"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 151 }], "parCombat": 3 }
+  },
+  {
+    "id": "pain-surprise",
+    "nom": "Pain surprise",
+    "type": "consommable",
+    "niveau": 100,
+    "prix": 125,
+    "texte": "Encore du pain. Surprise !",
+    "icone": { "forme": "pain-de-route", "couleurs": ["#D8B070"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 158 }], "parCombat": 3 }
+  },
+  {
+    "id": "pain-de-sept-lieues",
+    "nom": "Pain de sept lieues",
+    "type": "consommable",
+    "niveau": 120,
+    "prix": 165,
+    "texte": "Une tranche, sept lieues. Deux tranches, une sieste.",
+    "icone": { "forme": "pain-de-route", "couleurs": ["#B06F35"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 194 }], "parCombat": 3 }
+  },
+  {
+    "id": "pain-de-mie-nuit",
+    "nom": "Pain de mie-nuit",
+    "type": "consommable",
+    "niveau": 140,
+    "prix": 210,
+    "texte": "Moelleux comme un oreiller. On l'entend ronfler au fond du sac.",
+    "icone": { "forme": "pain-de-route", "couleurs": ["#E2C89A"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 219 }], "parCombat": 3 }
+  },
+  {
+    "id": "pain-des-grands-chemins",
+    "nom": "Pain des grands chemins",
+    "type": "consommable",
+    "niveau": 160,
+    "prix": 260,
+    "texte": "Il a tout vu, tout connu, et il croustille encore.",
+    "icone": { "forme": "pain-de-route", "couleurs": ["#8C5A30"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 242 }], "parCombat": 3 }
+  },
+  {
+    "id": "pain-forteresse",
+    "nom": "Pain-forteresse",
+    "type": "consommable",
+    "niveau": 180,
+    "prix": 310,
+    "texte": "Une croûte comme un rempart, une mie comme un édredon.",
+    "icone": { "forme": "pain-de-route", "couleurs": ["#6E4526"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 278 }], "parCombat": 3 }
+  },
+  {
+    "id": "pain-du-bout-du-monde",
+    "nom": "Pain du bout du monde",
+    "type": "consommable",
+    "niveau": 200,
+    "prix": 370,
+    "texte": "Il en revient. Il ne s'est même pas émietté.",
+    "icone": { "forme": "pain-de-route", "couleurs": ["#E0B45A"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 314 }], "parCombat": 3 }
+  },
+  {
+    "id": "soupe-du-jour",
+    "nom": "Soupe du jour",
+    "type": "consommable",
+    "niveau": 1,
+    "prix": 6,
+    "texte": "Le jour change, la soupe aussi. La louche, jamais.",
+    "icone": { "forme": "soupe-bol", "couleurs": ["#D9A24E"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 50 }] }
+  },
+  {
+    "id": "soupe-sans-grimace",
+    "nom": "Soupe sans grimace",
+    "type": "consommable",
+    "niveau": 20,
+    "prix": 30,
+    "texte": "On a tout essayé : impossible de faire la tête en la mangeant.",
+    "icone": { "forme": "soupe-bol", "couleurs": ["#C96F3C"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 199 }] }
+  },
+  {
+    "id": "l-oignon-fait-la-force",
+    "nom": "L'oignon fait la force",
+    "type": "consommable",
+    "niveau": 40,
+    "prix": 60,
+    "texte": "Une soupe à l'oignon pour plusieurs. Ensemble, on pleure moins.",
+    "icone": { "forme": "soupe-bol", "couleurs": ["#C9A15A"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 336 }] }
+  },
+  {
+    "id": "potage-en-partage",
+    "nom": "Potage en partage",
+    "type": "consommable",
+    "niveau": 60,
+    "prix": 105,
+    "texte": "Une soupière, quatre cuillères, zéro dispute.",
+    "icone": { "forme": "soupe-bol", "couleurs": ["#8FAE5B"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 449 }] }
+  },
+  {
+    "id": "veloute-de-velours",
+    "nom": "Velouté de velours",
+    "type": "consommable",
+    "niveau": 80,
+    "prix": 155,
+    "texte": "Si doux qu'on le mange avec des gants.",
+    "icone": { "forme": "soupe-bol", "couleurs": ["#E0C79A"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 551 }] }
+  },
+  {
+    "id": "bouillon-de-culture",
+    "nom": "Bouillon de culture",
+    "type": "consommable",
+    "niveau": 100,
+    "prix": 210,
+    "texte": "On en ressort plus savant, et un peu plus propre.",
+    "icone": { "forme": "soupe-bol", "couleurs": ["#B58A4A"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 647 }] }
+  },
+  {
+    "id": "consomme-sans-moderation",
+    "nom": "Consommé sans modération",
+    "type": "consommable",
+    "niveau": 125,
+    "prix": 300,
+    "texte": "C'est écrit dessus, alors on obéit.",
+    "icone": { "forme": "soupe-bol", "couleurs": ["#A8622E"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 825 }] }
+  },
+  {
+    "id": "soupe-au-caillou-precieux",
+    "nom": "Soupe au caillou précieux",
+    "type": "consommable",
+    "niveau": 150,
+    "prix": 390,
+    "texte": "On retire le caillou avant de servir. Et on le garde.",
+    "icone": { "forme": "soupe-bol", "couleurs": ["#9FB8B0"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 963 }] }
+  },
+  {
+    "id": "bisque-bisque-rage",
+    "nom": "Bisque, bisque, rage",
+    "type": "consommable",
+    "niveau": 175,
+    "prix": 500,
+    "texte": "La soupe de ceux qui ont gagné. Elle se mange avec un grand sourire.",
+    "icone": { "forme": "soupe-bol", "couleurs": ["#C8583C"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 1102 }] }
+  },
+  {
+    "id": "creme-de-la-creme",
+    "nom": "Crème de la crème",
+    "type": "consommable",
+    "niveau": 195,
+    "prix": 600,
+    "texte": "Il n'y a rien au-dessus. À part une deuxième assiette.",
+    "icone": { "forme": "soupe-bol", "couleurs": ["#F4EAD6"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 1248 }] }
+  },
+  {
+    "id": "tarte-de-main",
+    "nom": "Tarte de main",
+    "type": "consommable",
+    "niveau": 10,
+    "prix": 30,
+    "texte": "Le vrai tarte de main, celui qui ne s'apprend pas dans les livres.",
+    "icone": { "forme": "tarte", "couleurs": ["#D9964A"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "coupDeMaitre", "valeur": 3, "minutes": 12 }] }
+  },
+  {
+    "id": "quiche-ou-double",
+    "nom": "Quiche ou double",
+    "type": "consommable",
+    "niveau": 25,
+    "prix": 70,
+    "texte": "Pile, on en reprend. Face, on en reprend.",
+    "icone": { "forme": "tarte", "couleurs": ["#E8C76A"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "levure", "valeur": 5, "minutes": 12 }] }
+  },
+  {
+    "id": "flan-de-tireur",
+    "nom": "Flan de tireur",
+    "type": "consommable",
+    "niveau": 45,
+    "prix": 145,
+    "texte": "Idéal pour tirer au flan sans se faire attraper.",
+    "icone": { "forme": "gateau-part", "couleurs": ["#EBC05C"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "fauxFuyant", "valeur": 5, "minutes": 12 }] }
+  },
+  {
+    "id": "pate-de-maisons",
+    "nom": "Pâté de maisons",
+    "type": "consommable",
+    "niveau": 65,
+    "prix": 230,
+    "texte": "On en fait le tour en dix minutes, et personne ne passe au travers.",
+    "icone": { "forme": "gateau-part", "couleurs": ["#A86B4A"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "rideau", "valeur": 7, "minutes": 12 }] }
+  },
+  {
+    "id": "gratin-du-gratin",
+    "nom": "Gratin du gratin",
+    "type": "consommable",
+    "niveau": 85,
+    "prix": 340,
+    "texte": "Toute la haute société d'Orvane, sous une croûte dorée.",
+    "icone": { "forme": "tarte", "couleurs": ["#E0A648"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "levure", "valeur": 10, "minutes": 12 }] }
+  },
+  {
+    "id": "cafe-serre",
+    "nom": "Café serré",
+    "type": "consommable",
+    "niveau": 110,
+    "prix": 490,
+    "texte": "Si serré qu'on y entre de profil. On est toujours le premier debout.",
+    "icone": { "forme": "tasse", "couleurs": ["#4A2F22"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "ouverture", "valeur": 60, "minutes": 12 }] }
+  },
+  {
+    "id": "tourte-qui-tourne-rond",
+    "nom": "Tourte qui tourne rond",
+    "type": "consommable",
+    "niveau": 140,
+    "prix": 700,
+    "texte": "Tout glisse sur sa croûte, les coups comme les compliments.",
+    "icone": { "forme": "tarte", "couleurs": ["#B9783C"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "conservation", "valeur": 4, "minutes": 12 }] }
+  },
+  {
+    "id": "souffle-inespere",
+    "nom": "Soufflé inespéré",
+    "type": "consommable",
+    "niveau": 175,
+    "prix": 1000,
+    "texte": "Il est monté ! Appelle tout le monde, vite, avant qu'il redescende.",
+    "icone": { "forme": "meringue", "couleurs": ["#F0D9A0"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "degatsPct", "valeur": 6, "minutes": 12 }] }
+  },
+  {
+    "id": "retour-au-four",
+    "nom": "Retour au four",
+    "type": "consommable",
+    "niveau": 1,
+    "prix": 12,
+    "texte": "Une mouette, un courant d'air chaud, et te voilà devant le dernier Four allumé. La mouette garde le pain.",
+    "icone": { "forme": "plume", "couleurs": ["#F4F1E8", "#8FA3AD"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "teleport" }] }
+  },
+  {
+    "id": "festin-de-poche",
+    "nom": "Festin de poche",
+    "type": "consommable",
+    "niveau": 30,
+    "prix": 130,
+    "texte": "Entrée, plat, fromage et dessert dans une seule boîte. On déplie la nappe, et tout va mieux.",
+    "icone": { "forme": "panier", "couleurs": ["#B07A3E", "#C94F3D"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "rassasie" }] }
+  },
+  {
+    "id": "pincee-de-piment",
+    "nom": "Pincée de piment",
+    "type": "epice",
+    "niveau": 30,
+    "prix": 175,
+    "texte": "Une pincée, entre deux doigts. Ça chauffe, et ça se voit.",
+    "icone": { "forme": "epices", "couleurs": ["#C8402E"] },
+    "epice": { "carac": "F", "valeur": 2, "niveauEpice": 1 }
+  },
+  {
+    "id": "cuilleree-de-piment",
+    "nom": "Cuillerée de piment",
+    "type": "epice",
+    "niveau": 80,
+    "prix": 620,
+    "texte": "Une cuillère bien rase. Ça chauffe, et ça se voit.",
+    "icone": { "forme": "epices", "couleurs": ["#C8402E"] },
+    "epice": { "carac": "F", "valeur": 6, "niveauEpice": 2 }
+  },
+  {
+    "id": "louchee-de-piment",
+    "nom": "Louchée de piment",
+    "type": "epice",
+    "niveau": 140,
+    "prix": 1410,
+    "texte": "Une pleine louche : pas de demi-mesure. Ça chauffe, et ça se voit.",
+    "icone": { "forme": "epices", "couleurs": ["#C8402E"] },
+    "epice": { "carac": "F", "valeur": 12, "niveauEpice": 3 }
+  },
+  {
+    "id": "pincee-de-fleur-de-sel",
+    "nom": "Pincée de fleur de sel",
+    "type": "epice",
+    "niveau": 30,
+    "prix": 175,
+    "texte": "Une pincée, entre deux doigts. Un goût de vague et d'audace.",
+    "icone": { "forme": "epices", "couleurs": ["#E4ECEE"] },
+    "epice": { "carac": "E", "valeur": 2, "niveauEpice": 1 }
+  },
+  {
+    "id": "cuilleree-de-fleur-de-sel",
+    "nom": "Cuillerée de fleur de sel",
+    "type": "epice",
+    "niveau": 80,
+    "prix": 620,
+    "texte": "Une cuillère bien rase. Un goût de vague et d'audace.",
+    "icone": { "forme": "epices", "couleurs": ["#E4ECEE"] },
+    "epice": { "carac": "E", "valeur": 6, "niveauEpice": 2 }
+  },
+  {
+    "id": "louchee-de-fleur-de-sel",
+    "nom": "Louchée de fleur de sel",
+    "type": "epice",
+    "niveau": 140,
+    "prix": 1410,
+    "texte": "Une pleine louche : pas de demi-mesure. Un goût de vague et d'audace.",
+    "icone": { "forme": "epices", "couleurs": ["#E4ECEE"] },
+    "epice": { "carac": "E", "valeur": 12, "niveauEpice": 3 }
+  },
+  {
+    "id": "pincee-de-muscade",
+    "nom": "Pincée de muscade",
+    "type": "epice",
+    "niveau": 30,
+    "prix": 175,
+    "texte": "Une pincée, entre deux doigts. Râpée sur un coin de table, elle sent la cave et la terre.",
+    "icone": { "forme": "epices", "couleurs": ["#8A5A34"] },
+    "epice": { "carac": "T", "valeur": 2, "niveauEpice": 1 }
+  },
+  {
+    "id": "cuilleree-de-muscade",
+    "nom": "Cuillerée de muscade",
+    "type": "epice",
+    "niveau": 80,
+    "prix": 620,
+    "texte": "Une cuillère bien rase. Râpée sur un coin de table, elle sent la cave et la terre.",
+    "icone": { "forme": "epices", "couleurs": ["#8A5A34"] },
+    "epice": { "carac": "T", "valeur": 6, "niveauEpice": 2 }
+  },
+  {
+    "id": "louchee-de-muscade",
+    "nom": "Louchée de muscade",
+    "type": "epice",
+    "niveau": 140,
+    "prix": 1410,
+    "texte": "Une pleine louche : pas de demi-mesure. Râpée sur un coin de table, elle sent la cave et la terre.",
+    "icone": { "forme": "epices", "couleurs": ["#8A5A34"] },
+    "epice": { "carac": "T", "valeur": 12, "niveauEpice": 3 }
+  },
+  {
+    "id": "pincee-de-menthe",
+    "nom": "Pincée de menthe",
+    "type": "epice",
+    "niveau": 30,
+    "prix": 175,
+    "texte": "Une pincée, entre deux doigts. Un courant d'air dans la bouche.",
+    "icone": { "forme": "epices", "couleurs": ["#6FBF8B"] },
+    "epice": { "carac": "S", "valeur": 2, "niveauEpice": 1 }
+  },
+  {
+    "id": "cuilleree-de-menthe",
+    "nom": "Cuillerée de menthe",
+    "type": "epice",
+    "niveau": 80,
+    "prix": 620,
+    "texte": "Une cuillère bien rase. Un courant d'air dans la bouche.",
+    "icone": { "forme": "epices", "couleurs": ["#6FBF8B"] },
+    "epice": { "carac": "S", "valeur": 6, "niveauEpice": 2 }
+  },
+  {
+    "id": "louchee-de-menthe",
+    "nom": "Louchée de menthe",
+    "type": "epice",
+    "niveau": 140,
+    "prix": 1410,
+    "texte": "Une pleine louche : pas de demi-mesure. Un courant d'air dans la bouche.",
+    "icone": { "forme": "epices", "couleurs": ["#6FBF8B"] },
+    "epice": { "carac": "S", "valeur": 12, "niveauEpice": 3 }
+  },
+  {
+    "id": "pincee-de-gingembre",
+    "nom": "Pincée de gingembre",
+    "type": "epice",
+    "niveau": 30,
+    "prix": 175,
+    "texte": "Une pincée, entre deux doigts. Il réveille les endormis et les casseroles.",
+    "icone": { "forme": "epices", "couleurs": ["#D9B36A"] },
+    "epice": { "carac": "C", "valeur": 2, "niveauEpice": 1 }
+  },
+  {
+    "id": "cuilleree-de-gingembre",
+    "nom": "Cuillerée de gingembre",
+    "type": "epice",
+    "niveau": 80,
+    "prix": 620,
+    "texte": "Une cuillère bien rase. Il réveille les endormis et les casseroles.",
+    "icone": { "forme": "epices", "couleurs": ["#D9B36A"] },
+    "epice": { "carac": "C", "valeur": 6, "niveauEpice": 2 }
+  },
+  {
+    "id": "louchee-de-gingembre",
+    "nom": "Louchée de gingembre",
+    "type": "epice",
+    "niveau": 140,
+    "prix": 1410,
+    "texte": "Une pleine louche : pas de demi-mesure. Il réveille les endormis et les casseroles.",
+    "icone": { "forme": "epices", "couleurs": ["#D9B36A"] },
+    "epice": { "carac": "C", "valeur": 12, "niveauEpice": 3 }
+  },
+  {
+    "id": "pincee-de-paprika",
+    "nom": "Pincée de paprika",
+    "type": "epice",
+    "niveau": 30,
+    "prix": 175,
+    "texte": "Une pincée, entre deux doigts. Il donne bonne mine à tout ce qu'il touche.",
+    "icone": { "forme": "epices", "couleurs": ["#C65A32"] },
+    "epice": { "carac": "victuailles", "valeur": 10, "niveauEpice": 1 }
+  },
+  {
+    "id": "cuilleree-de-paprika",
+    "nom": "Cuillerée de paprika",
+    "type": "epice",
+    "niveau": 80,
+    "prix": 620,
+    "texte": "Une cuillère bien rase. Il donne bonne mine à tout ce qu'il touche.",
+    "icone": { "forme": "epices", "couleurs": ["#C65A32"] },
+    "epice": { "carac": "victuailles", "valeur": 30, "niveauEpice": 2 }
+  },
+  {
+    "id": "louchee-de-paprika",
+    "nom": "Louchée de paprika",
+    "type": "epice",
+    "niveau": 140,
+    "prix": 1410,
+    "texte": "Une pleine louche : pas de demi-mesure. Il donne bonne mine à tout ce qu'il touche.",
+    "icone": { "forme": "epices", "couleurs": ["#C65A32"] },
+    "epice": { "carac": "victuailles", "valeur": 60, "niveauEpice": 3 }
+  },
+  {
+    "id": "pincee-d-anis-etoile",
+    "nom": "Pincée d'anis étoilé",
+    "type": "epice",
+    "niveau": 30,
+    "prix": 175,
+    "texte": "Une pincée, entre deux doigts. Une étoile par grain : ça fait tout monter.",
+    "icone": { "forme": "epices", "couleurs": ["#7A4A2E"] },
+    "epice": { "carac": "levure", "valeur": 1, "niveauEpice": 1 }
+  },
+  {
+    "id": "cuilleree-d-anis-etoile",
+    "nom": "Cuillerée d'anis étoilé",
+    "type": "epice",
+    "niveau": 80,
+    "prix": 620,
+    "texte": "Une cuillère bien rase. Une étoile par grain : ça fait tout monter.",
+    "icone": { "forme": "epices", "couleurs": ["#7A4A2E"] },
+    "epice": { "carac": "levure", "valeur": 3, "niveauEpice": 2 }
+  },
+  {
+    "id": "louchee-d-anis-etoile",
+    "nom": "Louchée d'anis étoilé",
+    "type": "epice",
+    "niveau": 140,
+    "prix": 1410,
+    "texte": "Une pleine louche : pas de demi-mesure. Une étoile par grain : ça fait tout monter.",
+    "icone": { "forme": "epices", "couleurs": ["#7A4A2E"] },
+    "epice": { "carac": "levure", "valeur": 6, "niveauEpice": 3 }
+  },
+  {
+    "id": "pincee-de-safran",
+    "nom": "Pincée de safran",
+    "type": "epice",
+    "niveau": 30,
+    "prix": 260,
+    "texte": "Une pincée, entre deux doigts. Trois brins, un geste sûr, et le plat se souvient de toi.",
+    "icone": { "forme": "epices", "couleurs": ["#E0702E"] },
+    "epice": { "carac": "coupDeMaitre", "valeur": 1, "niveauEpice": 1 }
+  },
+  {
+    "id": "cuilleree-de-safran",
+    "nom": "Cuillerée de safran",
+    "type": "epice",
+    "niveau": 80,
+    "prix": 920,
+    "texte": "Une cuillère bien rase. Trois brins, un geste sûr, et le plat se souvient de toi.",
+    "icone": { "forme": "epices", "couleurs": ["#E0702E"] },
+    "epice": { "carac": "coupDeMaitre", "valeur": 1, "niveauEpice": 2 }
+  },
+  {
+    "id": "louchee-de-safran",
+    "nom": "Louchée de safran",
+    "type": "epice",
+    "niveau": 140,
+    "prix": 2100,
+    "texte": "Une pleine louche : pas de demi-mesure. Trois brins, un geste sûr, et le plat se souvient de toi.",
+    "icone": { "forme": "epices", "couleurs": ["#E0702E"] },
+    "epice": { "carac": "coupDeMaitre", "valeur": 2, "niveauEpice": 3 }
+  },
+  {
+    "id": "pincee-de-moutarde",
+    "nom": "Pincée de moutarde",
+    "type": "epice",
+    "niveau": 30,
+    "prix": 175,
+    "texte": "Une pincée, entre deux doigts. Elle monte au nez : on part avant les autres.",
+    "icone": { "forme": "epices", "couleurs": ["#D8B02E"] },
+    "epice": { "carac": "ouverture", "valeur": 10, "niveauEpice": 1 }
+  },
+  {
+    "id": "cuilleree-de-moutarde",
+    "nom": "Cuillerée de moutarde",
+    "type": "epice",
+    "niveau": 80,
+    "prix": 620,
+    "texte": "Une cuillère bien rase. Elle monte au nez : on part avant les autres.",
+    "icone": { "forme": "epices", "couleurs": ["#D8B02E"] },
+    "epice": { "carac": "ouverture", "valeur": 30, "niveauEpice": 2 }
+  },
+  {
+    "id": "louchee-de-moutarde",
+    "nom": "Louchée de moutarde",
+    "type": "epice",
+    "niveau": 140,
+    "prix": 1410,
+    "texte": "Une pleine louche : pas de demi-mesure. Elle monte au nez : on part avant les autres.",
+    "icone": { "forme": "epices", "couleurs": ["#D8B02E"] },
+    "epice": { "carac": "ouverture", "valeur": 60, "niveauEpice": 3 }
+  },
+  {
+    "id": "pincee-de-romarin",
+    "nom": "Pincée de romarin",
+    "type": "epice",
+    "niveau": 30,
+    "prix": 175,
+    "texte": "Une pincée, entre deux doigts. Il pousse serré, et personne ne passe.",
+    "icone": { "forme": "epices", "couleurs": ["#5E7F6A"] },
+    "epice": { "carac": "rideau", "valeur": 1, "niveauEpice": 1 }
+  },
+  {
+    "id": "cuilleree-de-romarin",
+    "nom": "Cuillerée de romarin",
+    "type": "epice",
+    "niveau": 80,
+    "prix": 620,
+    "texte": "Une cuillère bien rase. Il pousse serré, et personne ne passe.",
+    "icone": { "forme": "epices", "couleurs": ["#5E7F6A"] },
+    "epice": { "carac": "rideau", "valeur": 2, "niveauEpice": 2 }
+  },
+  {
+    "id": "louchee-de-romarin",
+    "nom": "Louchée de romarin",
+    "type": "epice",
+    "niveau": 140,
+    "prix": 1410,
+    "texte": "Une pleine louche : pas de demi-mesure. Il pousse serré, et personne ne passe.",
+    "icone": { "forme": "epices", "couleurs": ["#5E7F6A"] },
+    "epice": { "carac": "rideau", "valeur": 4, "niveauEpice": 3 }
+  },
+  {
+    "id": "pincee-de-citronnelle",
+    "nom": "Pincée de citronnelle",
+    "type": "epice",
+    "niveau": 30,
+    "prix": 175,
+    "texte": "Une pincée, entre deux doigts. Les moustiques et les ennuis passent au large.",
+    "icone": { "forme": "epices", "couleurs": ["#C9D25A"] },
+    "epice": { "carac": "fauxFuyant", "valeur": 1, "niveauEpice": 1 }
+  },
+  {
+    "id": "cuilleree-de-citronnelle",
+    "nom": "Cuillerée de citronnelle",
+    "type": "epice",
+    "niveau": 80,
+    "prix": 620,
+    "texte": "Une cuillère bien rase. Les moustiques et les ennuis passent au large.",
+    "icone": { "forme": "epices", "couleurs": ["#C9D25A"] },
+    "epice": { "carac": "fauxFuyant", "valeur": 2, "niveauEpice": 2 }
+  },
+  {
+    "id": "louchee-de-citronnelle",
+    "nom": "Louchée de citronnelle",
+    "type": "epice",
+    "niveau": 140,
+    "prix": 1410,
+    "texte": "Une pleine louche : pas de demi-mesure. Les moustiques et les ennuis passent au large.",
+    "icone": { "forme": "epices", "couleurs": ["#C9D25A"] },
+    "epice": { "carac": "fauxFuyant", "valeur": 4, "niveauEpice": 3 }
+  },
+  {
+    "id": "pincee-de-cannelle",
+    "nom": "Pincée de cannelle",
+    "type": "epice",
+    "niveau": 30,
+    "prix": 175,
+    "texte": "Une pincée, entre deux doigts. Un petit goût de grand-mère qui remet debout.",
+    "icone": { "forme": "epices", "couleurs": ["#A85F33"] },
+    "epice": { "carac": "remontant", "valeur": 1, "niveauEpice": 1 }
+  },
+  {
+    "id": "cuilleree-de-cannelle",
+    "nom": "Cuillerée de cannelle",
+    "type": "epice",
+    "niveau": 80,
+    "prix": 620,
+    "texte": "Une cuillère bien rase. Un petit goût de grand-mère qui remet debout.",
+    "icone": { "forme": "epices", "couleurs": ["#A85F33"] },
+    "epice": { "carac": "remontant", "valeur": 3, "niveauEpice": 2 }
+  },
+  {
+    "id": "louchee-de-cannelle",
+    "nom": "Louchée de cannelle",
+    "type": "epice",
+    "niveau": 140,
+    "prix": 1410,
+    "texte": "Une pleine louche : pas de demi-mesure. Un petit goût de grand-mère qui remet debout.",
+    "icone": { "forme": "epices", "couleurs": ["#A85F33"] },
+    "epice": { "carac": "remontant", "valeur": 6, "niveauEpice": 3 }
+  },
+  {
+    "id": "pincee-de-sauge",
+    "nom": "Pincée de sauge",
+    "type": "epice",
+    "niveau": 30,
+    "prix": 175,
+    "texte": "Une pincée, entre deux doigts. Elle rend sage, à petites doses.",
+    "icone": { "forme": "epices", "couleurs": ["#8FA58A"] },
+    "epice": { "carac": "savoirFaire", "valeur": 1, "niveauEpice": 1 }
+  },
+  {
+    "id": "cuilleree-de-sauge",
+    "nom": "Cuillerée de sauge",
+    "type": "epice",
+    "niveau": 80,
+    "prix": 620,
+    "texte": "Une cuillère bien rase. Elle rend sage, à petites doses.",
+    "icone": { "forme": "epices", "couleurs": ["#8FA58A"] },
+    "epice": { "carac": "savoirFaire", "valeur": 4, "niveauEpice": 2 }
+  },
+  {
+    "id": "louchee-de-sauge",
+    "nom": "Louchée de sauge",
+    "type": "epice",
+    "niveau": 140,
+    "prix": 1410,
+    "texte": "Une pleine louche : pas de demi-mesure. Elle rend sage, à petites doses.",
+    "icone": { "forme": "epices", "couleurs": ["#8FA58A"] },
+    "epice": { "carac": "savoirFaire", "valeur": 8, "niveauEpice": 3 }
+  },
+  {
+    "id": "pincee-de-quatre-epices",
+    "nom": "Pincée de quatre-épices",
+    "type": "epice",
+    "niveau": 30,
+    "prix": 175,
+    "texte": "Une pincée, entre deux doigts. Quatre pour le prix de trois. On a recompté.",
+    "icone": { "forme": "epices", "couleurs": ["#8C5A3A"] },
+    "epice": { "carac": "ristourne", "valeur": 1, "niveauEpice": 1 }
+  },
+  {
+    "id": "cuilleree-de-quatre-epices",
+    "nom": "Cuillerée de quatre-épices",
+    "type": "epice",
+    "niveau": 80,
+    "prix": 620,
+    "texte": "Une cuillère bien rase. Quatre pour le prix de trois. On a recompté.",
+    "icone": { "forme": "epices", "couleurs": ["#8C5A3A"] },
+    "epice": { "carac": "ristourne", "valeur": 4, "niveauEpice": 2 }
+  },
+  {
+    "id": "louchee-de-quatre-epices",
+    "nom": "Louchée de quatre-épices",
+    "type": "epice",
+    "niveau": 140,
+    "prix": 1410,
+    "texte": "Une pleine louche : pas de demi-mesure. Quatre pour le prix de trois. On a recompté.",
+    "icone": { "forme": "epices", "couleurs": ["#8C5A3A"] },
+    "epice": { "carac": "ristourne", "valeur": 8, "niveauEpice": 3 }
+  },
+  {
+    "id": "pincee-de-coriandre",
+    "nom": "Pincée de coriandre",
+    "type": "epice",
+    "niveau": 30,
+    "prix": 175,
+    "texte": "Une pincée, entre deux doigts. Fraîche comme un seau d'eau : la Flambée s'y refroidit.",
+    "icone": { "forme": "epices", "couleurs": ["#7FB04A"] },
+    "epice": { "carac": "conservationF", "valeur": 1, "niveauEpice": 1 }
+  },
+  {
+    "id": "cuilleree-de-coriandre",
+    "nom": "Cuillerée de coriandre",
+    "type": "epice",
+    "niveau": 80,
+    "prix": 620,
+    "texte": "Une cuillère bien rase. Fraîche comme un seau d'eau : la Flambée s'y refroidit.",
+    "icone": { "forme": "epices", "couleurs": ["#7FB04A"] },
+    "epice": { "carac": "conservationF", "valeur": 2, "niveauEpice": 2 }
+  },
+  {
+    "id": "louchee-de-coriandre",
+    "nom": "Louchée de coriandre",
+    "type": "epice",
+    "niveau": 140,
+    "prix": 1410,
+    "texte": "Une pleine louche : pas de demi-mesure. Fraîche comme un seau d'eau : la Flambée s'y refroidit.",
+    "icone": { "forme": "epices", "couleurs": ["#7FB04A"] },
+    "epice": { "carac": "conservationF", "valeur": 4, "niveauEpice": 3 }
+  },
+  {
+    "id": "pincee-de-poivre-noir",
+    "nom": "Pincée de poivre noir",
+    "type": "epice",
+    "niveau": 30,
+    "prix": 175,
+    "texte": "Une pincée, entre deux doigts. Sec et sévère : l'Eaudace glisse dessus.",
+    "icone": { "forme": "epices", "couleurs": ["#3A3532"] },
+    "epice": { "carac": "conservationE", "valeur": 1, "niveauEpice": 1 }
+  },
+  {
+    "id": "cuilleree-de-poivre-noir",
+    "nom": "Cuillerée de poivre noir",
+    "type": "epice",
+    "niveau": 80,
+    "prix": 620,
+    "texte": "Une cuillère bien rase. Sec et sévère : l'Eaudace glisse dessus.",
+    "icone": { "forme": "epices", "couleurs": ["#3A3532"] },
+    "epice": { "carac": "conservationE", "valeur": 2, "niveauEpice": 2 }
+  },
+  {
+    "id": "louchee-de-poivre-noir",
+    "nom": "Louchée de poivre noir",
+    "type": "epice",
+    "niveau": 140,
+    "prix": 1410,
+    "texte": "Une pleine louche : pas de demi-mesure. Sec et sévère : l'Eaudace glisse dessus.",
+    "icone": { "forme": "epices", "couleurs": ["#3A3532"] },
+    "epice": { "carac": "conservationE", "valeur": 4, "niveauEpice": 3 }
+  },
+  {
+    "id": "pincee-de-genievre",
+    "nom": "Pincée de genièvre",
+    "type": "epice",
+    "niveau": 30,
+    "prix": 175,
+    "texte": "Une pincée, entre deux doigts. Un parfum de montagne : le Terroir n'y prend pas racine.",
+    "icone": { "forme": "epices", "couleurs": ["#46506E"] },
+    "epice": { "carac": "conservationT", "valeur": 1, "niveauEpice": 1 }
+  },
+  {
+    "id": "cuilleree-de-genievre",
+    "nom": "Cuillerée de genièvre",
+    "type": "epice",
+    "niveau": 80,
+    "prix": 620,
+    "texte": "Une cuillère bien rase. Un parfum de montagne : le Terroir n'y prend pas racine.",
+    "icone": { "forme": "epices", "couleurs": ["#46506E"] },
+    "epice": { "carac": "conservationT", "valeur": 2, "niveauEpice": 2 }
+  },
+  {
+    "id": "louchee-de-genievre",
+    "nom": "Louchée de genièvre",
+    "type": "epice",
+    "niveau": 140,
+    "prix": 1410,
+    "texte": "Une pleine louche : pas de demi-mesure. Un parfum de montagne : le Terroir n'y prend pas racine.",
+    "icone": { "forme": "epices", "couleurs": ["#46506E"] },
+    "epice": { "carac": "conservationT", "valeur": 4, "niveauEpice": 3 }
+  },
+  {
+    "id": "pincee-de-fenouil",
+    "nom": "Pincée de fenouil",
+    "type": "epice",
+    "niveau": 30,
+    "prix": 175,
+    "texte": "Une pincée, entre deux doigts. Bien planté : il ne bouge pas quand ça souffle.",
+    "icone": { "forme": "epices", "couleurs": ["#B7CF8A"] },
+    "epice": { "carac": "conservationS", "valeur": 1, "niveauEpice": 1 }
+  },
+  {
+    "id": "cuilleree-de-fenouil",
+    "nom": "Cuillerée de fenouil",
+    "type": "epice",
+    "niveau": 80,
+    "prix": 620,
+    "texte": "Une cuillère bien rase. Bien planté : il ne bouge pas quand ça souffle.",
+    "icone": { "forme": "epices", "couleurs": ["#B7CF8A"] },
+    "epice": { "carac": "conservationS", "valeur": 2, "niveauEpice": 2 }
+  },
+  {
+    "id": "louchee-de-fenouil",
+    "nom": "Louchée de fenouil",
+    "type": "epice",
+    "niveau": 140,
+    "prix": 1410,
+    "texte": "Une pleine louche : pas de demi-mesure. Bien planté : il ne bouge pas quand ça souffle.",
+    "icone": { "forme": "epices", "couleurs": ["#B7CF8A"] },
+    "epice": { "carac": "conservationS", "valeur": 4, "niveauEpice": 3 }
+  },
+  {
+    "id": "pincee-de-girofle",
+    "nom": "Pincée de girofle",
+    "type": "epice",
+    "niveau": 30,
+    "prix": 175,
+    "texte": "Une pincée, entre deux doigts. Un clou bien planté, et la foudre passe par la terre.",
+    "icone": { "forme": "epices", "couleurs": ["#5A3A28"] },
+    "epice": { "carac": "conservationC", "valeur": 1, "niveauEpice": 1 }
+  },
+  {
+    "id": "cuilleree-de-girofle",
+    "nom": "Cuillerée de girofle",
+    "type": "epice",
+    "niveau": 80,
+    "prix": 620,
+    "texte": "Une cuillère bien rase. Un clou bien planté, et la foudre passe par la terre.",
+    "icone": { "forme": "epices", "couleurs": ["#5A3A28"] },
+    "epice": { "carac": "conservationC", "valeur": 2, "niveauEpice": 2 }
+  },
+  {
+    "id": "louchee-de-girofle",
+    "nom": "Louchée de girofle",
+    "type": "epice",
+    "niveau": 140,
+    "prix": 1410,
+    "texte": "Une pleine louche : pas de demi-mesure. Un clou bien planté, et la foudre passe par la terre.",
+    "icone": { "forme": "epices", "couleurs": ["#5A3A28"] },
+    "epice": { "carac": "conservationC", "valeur": 4, "niveauEpice": 3 }
+  },
+  {
+    "id": "toque-d-apprenti",
+    "nom": "Toque d'apprenti",
+    "type": "equipement",
+    "niveau": 1,
+    "prix": 35,
+    "texte": "Un peu grande. On grandit dedans.",
+    "icone": { "forme": "toque", "couleurs": ["#F6F1E4", "#D8CDB4"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "victuailles": [14, 21], "ouverture": [9, 14] },
+      "qualite": "commun",
+      "apparence": { "forme": "toque", "couleurs": ["#F6F1E4", "#D8CDB4"] }
+    }
+  },
+  {
+    "id": "tablier-d-apprenti",
+    "nom": "Tablier d'apprenti",
+    "type": "equipement",
+    "niveau": 1,
+    "prix": 35,
+    "texte": "Blanc. Enfin, il l'était ce matin.",
+    "icone": { "forme": "tablier", "couleurs": ["#F6F1E4", "#C9B48A"] },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "victuailles": [23, 36] },
+      "qualite": "commun",
+      "apparence": { "forme": "tablier", "couleurs": ["#F6F1E4", "#C9B48A"] }
+    }
+  },
+  {
+    "id": "cordon-d-apprenti",
+    "nom": "Cordon d'apprenti",
+    "type": "equipement",
+    "niveau": 1,
+    "prix": 35,
+    "texte": "Un nœud, deux boucles, et on recommence.",
+    "icone": { "forme": "cordon", "couleurs": ["#B07A3E"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "victuailles": [12, 18], "rideau": [1, 1] },
+      "qualite": "commun",
+      "apparence": { "forme": "cordon", "couleurs": ["#B07A3E"] }
+    }
+  },
+  {
+    "id": "sabots-d-apprenti",
+    "nom": "Sabots d'apprenti",
+    "type": "equipement",
+    "niveau": 1,
+    "prix": 35,
+    "texte": "Ils font « clac » sur le carrelage et « oups » dans l'escalier.",
+    "icone": { "forme": "sabots", "couleurs": ["#B98A55"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "victuailles": [12, 18], "fauxFuyant": [1, 1] },
+      "qualite": "commun",
+      "apparence": { "forme": "sabots", "couleurs": ["#B98A55"] }
+    }
+  },
+  {
+    "id": "rouleau-de-chene",
+    "nom": "Rouleau de chêne",
+    "type": "equipement",
+    "niveau": 1,
+    "prix": 35,
+    "texte": "Il étale la pâte, et tout ce qui dépasse.",
+    "icone": { "forme": "rouleau", "couleurs": ["#B98A55", "#7C5A34"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "T": [3, 4], "victuailles": [9, 14] },
+      "qualite": "commun",
+      "apparence": { "forme": "rouleau", "couleurs": ["#B98A55", "#7C5A34"] },
+      "outil": {
+        "famille": "rouleau",
+        "attaque": {
+          "id": "rouleau-de-chene.coup-de-rouleau",
+          "nom": "Coup de rouleau",
+          "emplacement": 0,
+          "niveau": 1,
+          "element": "T",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "travers", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 2.4 }],
+          "texte": "Un grand aller-retour, bien à plat."
+        },
+        "classes": ["levainqueur"]
+      }
+    }
+  },
+  {
+    "id": "fouet-d-argent",
+    "nom": "Fouet d'argent",
+    "type": "equipement",
+    "niveau": 1,
+    "prix": 35,
+    "texte": "Il fait monter les blancs en neige et les ennemis au plafond.",
+    "icone": { "forme": "fouet", "couleurs": ["#D5DADF", "#8A6238"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "S": [3, 4], "victuailles": [9, 14] },
+      "qualite": "commun",
+      "apparence": { "forme": "fouet", "couleurs": ["#D5DADF", "#8A6238"] },
+      "outil": {
+        "famille": "fouet",
+        "attaque": {
+          "id": "fouet-d-argent.coup-de-fouet",
+          "nom": "Coup de fouet",
+          "emplacement": 0,
+          "niveau": 1,
+          "element": "S",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "croix", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "S", "puissance": 2.05 }],
+          "texte": "Un tour de poignet, et ça mousse partout."
+        },
+        "classes": ["patissorcier"]
+      }
+    }
+  },
+  {
+    "id": "couperet-du-debutant",
+    "nom": "Couperet du débutant",
+    "type": "equipement",
+    "niveau": 1,
+    "prix": 35,
+    "texte": "Lourd, large et honnête. Il ne coupe jamais la parole.",
+    "icone": { "forme": "hachoir", "couleurs": ["#C9CED2", "#7C4A2E"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "F": [3, 4], "victuailles": [9, 14] },
+      "qualite": "commun",
+      "apparence": { "forme": "hachoir", "couleurs": ["#C9CED2", "#7C4A2E"] },
+      "outil": {
+        "famille": "feuille-de-boucher",
+        "attaque": {
+          "id": "couperet-du-debutant.coup-de-couperet",
+          "nom": "Coup de couperet",
+          "emplacement": 0,
+          "niveau": 1,
+          "element": "F",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 25,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "F", "puissance": 3.2 }],
+          "texte": "Tchac. Une fois suffit."
+        },
+        "classes": ["bouchevalier"]
+      }
+    }
+  },
+  {
+    "id": "saucisson-sec-ferre",
+    "nom": "Saucisson sec ferré",
+    "type": "equipement",
+    "niveau": 1,
+    "prix": 35,
+    "texte": "Six mois de séchage. On pourrait enfoncer des clous avec, et on l'a fait.",
+    "icone": { "forme": "pilon", "couleurs": ["#8C3B33", "#D9CDB8"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "C": [3, 4], "victuailles": [9, 14] },
+      "qualite": "commun",
+      "apparence": { "forme": "pilon", "couleurs": ["#8C3B33", "#D9CDB8"] },
+      "outil": {
+        "famille": "pilon",
+        "attaque": {
+          "id": "saucisson-sec-ferre.coup-de-saucisson",
+          "nom": "Coup de saucisson",
+          "emplacement": 0,
+          "niveau": 1,
+          "element": "C",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "ligne",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "ligne", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "C", "puissance": 2.55 }],
+          "texte": "Sec, tranchant, et un peu poivré."
+        },
+        "classes": ["pateladin"]
+      }
+    }
+  },
+  {
+    "id": "baton-tranche-meule",
+    "nom": "Bâton-tranche-meule",
+    "type": "equipement",
+    "niveau": 1,
+    "prix": 35,
+    "texte": "Un bâton, un fil, et la meule la plus fière finit en portions.",
+    "icone": { "forme": "spatule", "couleurs": ["#D8B441", "#7C5A34"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "T": [3, 4], "victuailles": [9, 14] },
+      "qualite": "commun",
+      "apparence": { "forme": "spatule", "couleurs": ["#D8B441", "#7C5A34"] },
+      "outil": {
+        "famille": "spatule",
+        "attaque": {
+          "id": "baton-tranche-meule.coup-de-baton",
+          "nom": "Coup de bâton",
+          "emplacement": 0,
+          "niveau": 1,
+          "element": "T",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 2.65 }, { "type": "pousse", "cases": 1 }],
+          "texte": "On tranche, puis on pousse sur le côté de la planche."
+        },
+        "classes": ["fromagicien"]
+      }
+    }
+  },
+  {
+    "id": "harpon-de-quai",
+    "nom": "Harpon de quai",
+    "type": "equipement",
+    "niveau": 1,
+    "prix": 35,
+    "texte": "Pour attraper de loin ce qui ne veut pas venir de près.",
+    "icone": { "forme": "harpon", "couleurs": ["#9FB0B8", "#6B4A2E"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "E": [3, 4], "victuailles": [9, 14] },
+      "qualite": "commun",
+      "apparence": { "forme": "harpon", "couleurs": ["#9FB0B8", "#6B4A2E"] },
+      "outil": {
+        "famille": "harpon",
+        "attaque": {
+          "id": "harpon-de-quai.coup-de-harpon",
+          "nom": "Coup de harpon",
+          "emplacement": 0,
+          "niveau": 1,
+          "element": "E",
+          "cm": 4,
+          "rayon": { "min": 2, "max": 5, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "E", "puissance": 2.65 }],
+          "texte": "Il part, il pique, il revient. Presque toujours."
+        },
+        "classes": ["merlanceur"]
+      }
+    }
+  },
+  {
+    "id": "couteau-a-beurre-affute",
+    "nom": "Couteau à beurre affûté",
+    "type": "equipement",
+    "niveau": 1,
+    "prix": 35,
+    "texte": "Personne ne se méfie d'un couteau à beurre. C'est tout l'intérêt.",
+    "icone": { "forme": "couteau", "couleurs": ["#DDE1E4", "#4A3A2A"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "C": [3, 4], "victuailles": [9, 14] },
+      "qualite": "commun",
+      "apparence": { "forme": "couteau", "couleurs": ["#DDE1E4", "#4A3A2A"] },
+      "outil": {
+        "famille": "couteau",
+        "attaque": {
+          "id": "couteau-a-beurre-affute.coup-de-couteau",
+          "nom": "Coup de couteau",
+          "emplacement": 0,
+          "niveau": 1,
+          "element": "C",
+          "cm": 3,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 2,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 15,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "C", "puissance": 1.9 }],
+          "texte": "Tartiner, c'est appuyer là où il faut."
+        },
+        "classes": ["traitreur"]
+      }
+    }
+  },
+  {
+    "id": "secateur-de-potager",
+    "nom": "Sécateur de potager",
+    "type": "equipement",
+    "niveau": 1,
+    "prix": 35,
+    "texte": "Clic, clac. Les mauvaises herbes en parlent entre elles.",
+    "icone": { "forme": "serpette", "couleurs": ["#8FA3A0", "#B5433A"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "S": [3, 4], "victuailles": [9, 14] },
+      "qualite": "commun",
+      "apparence": { "forme": "serpette", "couleurs": ["#8FA3A0", "#B5433A"] },
+      "outil": {
+        "famille": "serpette",
+        "attaque": {
+          "id": "secateur-de-potager.coup-de-secateur",
+          "nom": "Coup de sécateur",
+          "emplacement": 0,
+          "niveau": 1,
+          "element": "S",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "ligne", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "S", "puissance": 2.55 }],
+          "texte": "Une taille franche, juste au-dessus du bourgeon."
+        },
+        "classes": ["legumancien"]
+      }
+    }
+  },
+  {
+    "id": "poele-du-dimanche",
+    "nom": "Poêle du dimanche",
+    "type": "equipement",
+    "niveau": 8,
+    "prix": 135,
+    "texte": "Les autres jours, elle se repose. Elle est donc très en forme.",
+    "icone": { "forme": "poele", "couleurs": ["#3F4247", "#B5433A"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "F": [5, 8], "victuailles": [18, 27] },
+      "qualite": "commun",
+      "apparence": { "forme": "poele", "couleurs": ["#3F4247", "#B5433A"] },
+      "outil": {
+        "famille": "poele",
+        "attaque": {
+          "id": "poele-du-dimanche.coup-de-poele",
+          "nom": "Coup de poêle",
+          "emplacement": 0,
+          "niveau": 8,
+          "element": "F",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "F", "puissance": 2.4 }],
+          "texte": "Un « dong » bien rond, et une petite trace de crêpe."
+        }
+      }
+    }
+  },
+  {
+    "id": "louche-de-cantine",
+    "nom": "Louche de cantine",
+    "type": "equipement",
+    "niveau": 8,
+    "prix": 135,
+    "texte": "Elle a servi trois cents assiettes par jour. Elle ne tremble jamais.",
+    "icone": { "forme": "louche", "couleurs": ["#C9CED2"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "E": [5, 8], "victuailles": [18, 27] },
+      "qualite": "commun",
+      "apparence": { "forme": "louche", "couleurs": ["#C9CED2"] },
+      "outil": {
+        "famille": "louche",
+        "attaque": {
+          "id": "louche-de-cantine.coup-de-louche",
+          "nom": "Coup de louche",
+          "emplacement": 0,
+          "niveau": 8,
+          "element": "E",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "E", "puissance": 2.3 }],
+          "texte": "Une bonne portion, et du rab."
+        }
+      }
+    }
+  },
+  {
+    "id": "rape-a-rancune",
+    "nom": "Râpe à rancune",
+    "type": "equipement",
+    "niveau": 8,
+    "prix": 135,
+    "texte": "Elle n'oublie rien, et elle râpe tout.",
+    "icone": { "forme": "rape", "couleurs": ["#B9BEC4", "#8A5A34"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "T": [5, 8], "victuailles": [18, 27] },
+      "qualite": "commun",
+      "apparence": { "forme": "rape", "couleurs": ["#B9BEC4", "#8A5A34"] },
+      "outil": {
+        "famille": "rape",
+        "attaque": {
+          "id": "rape-a-rancune.coup-de-rape",
+          "nom": "Coup de râpe",
+          "emplacement": 0,
+          "niveau": 8,
+          "element": "T",
+          "cm": 3,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 15,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 1.8 }],
+          "texte": "Un petit coup sec, et il en reste moins."
+        }
+      }
+    }
+  },
+  {
+    "id": "spatule-d-esprit",
+    "nom": "Spatule d'esprit",
+    "type": "equipement",
+    "niveau": 8,
+    "prix": 135,
+    "texte": "Toujours le mot souple pour retourner la situation.",
+    "icone": { "forme": "spatule", "couleurs": ["#E0C79A", "#7C5A34"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "S": [5, 8], "victuailles": [18, 27] },
+      "qualite": "commun",
+      "apparence": { "forme": "spatule", "couleurs": ["#E0C79A", "#7C5A34"] },
+      "outil": {
+        "famille": "spatule",
+        "attaque": {
+          "id": "spatule-d-esprit.coup-de-spatule",
+          "nom": "Coup de spatule",
+          "emplacement": 0,
+          "niveau": 8,
+          "element": "S",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 3, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "S", "puissance": 2 }, { "type": "pousse", "cases": 1 }],
+          "texte": "Et hop, on retourne."
+        }
+      }
+    }
+  },
+  {
+    "id": "ciseaux-eclairs",
+    "nom": "Ciseaux éclairs",
+    "type": "equipement",
+    "niveau": 8,
+    "prix": 135,
+    "texte": "On n'a pas vu le geste. On a vu le papier.",
+    "icone": { "forme": "ciseau", "couleurs": ["#D5DADF", "#8E7CC3"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "C": [5, 8], "victuailles": [18, 27] },
+      "qualite": "commun",
+      "apparence": { "forme": "ciseau", "couleurs": ["#D5DADF", "#8E7CC3"] },
+      "outil": {
+        "famille": "ciseau",
+        "attaque": {
+          "id": "ciseaux-eclairs.coup-de-ciseaux",
+          "nom": "Coup de ciseaux",
+          "emplacement": 0,
+          "niveau": 8,
+          "element": "C",
+          "cm": 3,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 15,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "C", "puissance": 1.7 }],
+          "texte": "Clic. C'était déjà fini."
+        }
+      }
+    }
+  }
+]

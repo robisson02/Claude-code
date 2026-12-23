@@ -135,10 +135,15 @@ export interface CarteJouable {
   relief: number[][];
   /** Mélange : poids de la matière secondaire par coin de case (rendu en fondu), optionnel. */
   melange?: { matiere: string; poids: number[][] }[];
-  decors: { id: string; case: Case; bloquant: boolean; echelle: number; miroir: boolean; decalage: [number, number]; variante: number }[];
+  decors: {
+    id: string; case: Case; bloquant: boolean; echelle: number; miroir: boolean; decalage: [number, number]; variante: number;
+    /** Cases couvertes en x et en y, vers le fond à partir de `case` (la plus proche du joueur) ; [1, 1] par défaut. */
+    emprise?: [number, number];
+  }[];
   sorties: { bord: Bord; vers: string; cases: Case[] }[];
   departs: { artisans: Case[]; monstres: Case[] }[];
-  recoltes: { uid: string; ressource: string; case: Case }[];
+  /** `eau` : case d'eau voisine où dessiner le point de pêche ; on récolte depuis `case`, toujours accessible. */
+  recoltes: { uid: string; ressource: string; case: Case; eau?: Case }[];
   pnj: { id: string; case: Case; regard: Direction }[];
   passages: { passage: PassageDef; case: Case; acces: Case }[];
   groupes: { uid: string; maison: Case; rayon: number }[];

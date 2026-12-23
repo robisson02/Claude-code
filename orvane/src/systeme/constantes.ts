@@ -1,0 +1,126 @@
+// Tous les réglages des systèmes hors combat (BIBLE §1 à §3, §6, §7, §9, §10). Les règles de combat restent dans src/combat.
+import type { CaracObjet, EmplacementObjet, MetierDef, MetierId, ObjetDef } from '../types/contenu';
+import type { Emplacement } from '../types/etat';
+
+export const NIVEAU_MAX = 200;
+export const ARTISANS_MAX = 5;
+export const BRIGADE_MAX = 4;
+export const NOM_MAX = 20;
+/** Bornes de sûreté : au-delà, un nombre ne vient pas du jeu. */
+export const PILE_MAX = 999_999;
+export const BLE_MAX = 1e12;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Objets
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** Poids d'un point de chaque caractéristique (BIBLE §3.2) ; « toutes » compte les cinq affinités. */
+export const POIDS: Record<CaracObjet, number> = {
+  F: 1, E: 1, T: 1, S: 1, C: 1, toutes: 5,
+  victuailles: 0.2, levure: 2, coupDeMaitre: 8, ouverture: 0.2, rideau: 3, fauxFuyant: 3, remontant: 2,
+  savoirFaire: 1.5, ristourne: 1.5, rayon: 40, pas: 80, cm: 90, commis: 30,
+  conservationF: 3, conservationE: 3, conservationT: 3, conservationS: 3, conservationC: 3
+};
+/** Jamais tirées au hasard, jamais assaisonnées. */
+export const CARACS_FIXES: readonly CaracObjet[] = ['cm', 'pas', 'rayon', 'commis'];
+export const NOMS_CARAC: Record<CaracObjet, string> = {
+  F: 'Flambée', E: 'Eaudace', T: 'Terroir', S: 'Soufflé', C: 'Éclair', toutes: 'toutes les affinités',
+  victuailles: 'Victuailles', levure: 'Levure', coupDeMaitre: 'coup de maître', ouverture: 'Ouverture', rideau: 'Rideau',
+  fauxFuyant: 'Faux-fuyant', remontant: 'Remontant', savoirFaire: 'Savoir-faire', ristourne: 'Ristourne', rayon: 'Rayon', pas: 'Pas',
+  cm: 'CM', commis: 'Commis', conservationF: 'Conservation (Flambée)', conservationE: 'Conservation (Eaudace)',
+  conservationT: 'Conservation (Terroir)', conservationS: 'Conservation (Soufflé)', conservationC: 'Conservation (Éclair)'
+};
+
+/** Jets : de 75 % à 115 % de la valeur nominale, soit 95 % en moyenne (BIBLE §3.2). */
+export const JET = { min: 0.75, max: 1.15 };
+
+export const PLACES: Record<EmplacementObjet, readonly Emplacement[]> = {
+  toque: ['toque'], tablier: ['tablier'], medaille: ['medaille'], bague: ['bague1', 'bague2'], ceinture: ['ceinture'], sabots: ['sabots'],
+  outil: ['outil'], mascotte: ['mascotte'], monture: ['monture'], feve: ['feve1', 'feve2', 'feve3', 'feve4', 'feve5', 'feve6']
+};
+export const EMPLACEMENTS: readonly Emplacement[] = Object.values(PLACES).flat();
+
+/** Assaisonnement (BIBLE §3.4) : chances par niveau d'épice tant que l'objet tient dans son budget, puis de moins en moins. */
+export const ASSAISONNEMENT = {
+  niveau: 30,
+  /** Le poids total d'un objet assaisonné ne dépasse jamais son budget de plus de 15 %. */
+  depassement: 0.15,
+  chances: [0.8, 0.65, 0.5],
+  /** Part des échecs qui font perdre un point : dans le budget, puis à la limite du dépassement. */
+  ratee: [0.25, 0.5]
+} as const;
+
+/** Le prix d'un équipement suit la qualité de son jet : de 85 % à 115 % du prix de référence. */
+export const PRIX_JET = { min: 0.85, ecart: 0.3 };
+
+type TypeObjet = ObjetDef['type'];
+export const NOMS_TYPES: Record<TypeObjet, string> = {
+  equipement: 'équipement', ressource: 'ressource', consommable: 'consommable', quete: 'objet de quête', cle: 'clé', epice: 'épice', divers: 'divers'
+};
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Vie de l'artisan
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** Part des Victuailles rendue par seconde de jeu : partout, et sur la carte d'un four allumé. Jamais dans un donjon. */
+export const REPOS = { partout: 0.005, four: 0.02 };
+export const PAIN_DE_ROUTE = 'pain-de-route';
+/** Objets de combat emportés au plus, par sorte, quand la fiche ne le dit pas. */
+export const PAR_COMBAT = 3;
+export const PAINS_AU_DEPART = 3;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Métiers
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** XP d'une récolte de niveau L : base + L. Il en faut (actions + n / parNiveau) de son niveau pour passer du niveau n au suivant. */
+export const XP_METIER = { base: 10, actions: 4, parNiveau: 8 };
+/** Double récolte : 5 %, puis un demi-point de plus par niveau de métier au-dessus de la ressource, 30 % au plus. */
+export const COUP_DOEIL = { base: 0.05, parNiveau: 0.005, max: 0.3 };
+/** Un objet de plus par récolte tous les 25 niveaux au-dessus de la ressource. */
+export const RECOLTE_EN_PLUS = 25;
+export const LOT_FABRICATION_MAX = 999;
+
+export const METIERS: Record<MetierId, { nom: string; genre: MetierDef['genre'] }> = {
+  moissonneur: { nom: 'Moissonneur', genre: 'recolte' }, cueilleur: { nom: 'Cueilleur', genre: 'recolte' }, pecheur: { nom: 'Pêcheur', genre: 'recolte' },
+  saunier: { nom: 'Saunier', genre: 'recolte' }, bucheron: { nom: 'Bûcheron', genre: 'recolte' }, cuisinier: { nom: 'Cuisinier', genre: 'artisanat' },
+  outilleur: { nom: 'Outilleur', genre: 'artisanat' }, couturier: { nom: 'Couturier', genre: 'artisanat' }, sabotier: { nom: 'Sabotier', genre: 'artisanat' },
+  orfevre: { nom: 'Orfèvre', genre: 'artisanat' }, eleveur: { nom: 'Éleveur', genre: 'artisanat' }
+};
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Commerce
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** Les marchands rachètent à 20 % du prix. */
+export const RACHAT = 0.2;
+
+export const COMPTOIR = {
+  taxe: 0.02,
+  annoncesMax: 20,
+  /** Le cours tourne autour de 90 % du prix de référence, à 12 % près : acheter au marchand pour revendre ici ne rapporte rien. */
+  niveau: 0.9, oscillation: 0.12,
+  /** On achète 10 % au-dessus du cours. */
+  marge: 1.1,
+  /** Vendre ou acheter pousse le cours ; il revient de moitié vers l'équilibre en une journée de jeu. */
+  pression: { min: 0.5, max: 1.6, parOffre: 0.25 },
+  /** Attente moyenne d'un acheteur au cours du jour, en secondes de jeu. */
+  attente: { equipement: 1800, ressource: 480, consommable: 480, cle: 720, epice: 720, divers: 900, quete: 0 } as Record<TypeObjet, number>,
+  /** Au-delà de deux fois et demie le cours, personne n'achète. */
+  tropCher: 2.5,
+  /** Les annonces vendues restent affichées une journée de jeu. */
+  historique: 1440
+};
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Quêtes, donjons, Commande du jour
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** Une quête se propose un peu avant son niveau conseillé (jamais une quête de classe). */
+export const AVANCE_QUETE = 3;
+
+/** Service du soir : gains en plus par niveau de difficulté (les monstres, eux, sont réglés par le moteur). */
+export const SERVICE_DU_SOIR = { max: 3, gains: 0.15, butin: 0.25 };
+
+/** Livrer la Commande du jour : la moitié du prix des objets en plus, et l'XP de deux combats. */
+export const COMMANDE_DU_JOUR = { ble: 1.5, combats: 2, joursGardes: 400 };

@@ -1,0 +1,1238 @@
+[
+  {
+    "id": "recette.ficelle-de-cuisine",
+    "metier": "couturier",
+    "niveau": 1,
+    "objet": "ficelle-de-cuisine",
+    "quantite": 2,
+    "ingredients": [{ "objet": "avoine-folle", "n": 3 }, { "objet": "sel-gris", "n": 1 }],
+    "xp": 11
+  },
+  {
+    "id": "recette.pate-a-cle",
+    "metier": "cuisinier",
+    "niveau": 10,
+    "objet": "pate-a-cle",
+    "quantite": 1,
+    "ingredients": [{ "objet": "avoine-folle", "n": 4 }, { "objet": "sel-gris", "n": 2 }, { "objet": "persil-frise", "n": 1 }],
+    "xp": 24
+  },
+  {
+    "id": "recette.patee-maison",
+    "metier": "eleveur",
+    "niveau": 10,
+    "objet": "patee-maison",
+    "quantite": 2,
+    "ingredients": [{ "objet": "avoine-folle", "n": 3 }, { "objet": "gardon-frais", "n": 2 }],
+    "xp": 20
+  },
+  {
+    "id": "recette.feuille-de-fer-blanc",
+    "metier": "outilleur",
+    "niveau": 20,
+    "objet": "feuille-de-fer-blanc",
+    "quantite": 1,
+    "ingredients": [{ "objet": "fer-blanc-brut", "n": 3 }, { "objet": "fagot-de-four", "n": 2 }],
+    "xp": 30
+  },
+  {
+    "id": "recette.ebauche-de-cle",
+    "metier": "outilleur",
+    "niveau": 20,
+    "objet": "ebauche-de-cle",
+    "quantite": 1,
+    "ingredients": [{ "objet": "feuille-de-fer-blanc", "n": 1 }, { "objet": "ficelle-de-cuisine", "n": 1 }],
+    "xp": 30
+  },
+  {
+    "id": "recette.toile-a-torchon",
+    "metier": "couturier",
+    "niveau": 20,
+    "objet": "toile-a-torchon",
+    "quantite": 1,
+    "ingredients": [{ "objet": "ficelle-de-cuisine", "n": 3 }, { "objet": "thym-du-talus", "n": 1 }],
+    "xp": 30
+  },
+  {
+    "id": "recette.chainette-de-fer-blanc",
+    "metier": "orfevre",
+    "niveau": 20,
+    "objet": "chainette-de-fer-blanc",
+    "quantite": 1,
+    "ingredients": [{ "objet": "fer-blanc-brut", "n": 2 }, { "objet": "sel-gris", "n": 1 }],
+    "xp": 30
+  },
+  {
+    "id": "recette.semelle-de-liege",
+    "metier": "sabotier",
+    "niveau": 50,
+    "objet": "semelle-de-liege",
+    "quantite": 1,
+    "ingredients": [{ "objet": "liege-rieur", "n": 3 }, { "objet": "ficelle-de-cuisine", "n": 1 }],
+    "xp": 60
+  },
+  {
+    "id": "recette.toile-ciree",
+    "metier": "couturier",
+    "niveau": 60,
+    "objet": "toile-ciree",
+    "quantite": 1,
+    "ingredients": [{ "objet": "toile-a-torchon", "n": 2 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 70
+  },
+  {
+    "id": "recette.feuille-d-etain",
+    "metier": "outilleur",
+    "niveau": 90,
+    "objet": "feuille-d-etain",
+    "quantite": 1,
+    "ingredients": [{ "objet": "etain-chantant", "n": 3 }, { "objet": "ecorce-de-cannelle", "n": 1 }],
+    "xp": 100
+  },
+  {
+    "id": "recette.caramel-a-sertir",
+    "metier": "orfevre",
+    "niveau": 130,
+    "objet": "caramel-a-sertir",
+    "quantite": 1,
+    "ingredients": [{ "objet": "sucre-de-roche", "n": 3 }, { "objet": "bois-de-reglisse", "n": 1 }],
+    "xp": 140
+  },
+  {
+    "id": "recette.plaque-de-cuivre",
+    "metier": "outilleur",
+    "niveau": 170,
+    "objet": "plaque-de-cuivre",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuivre-a-casserole", "n": 3 }, { "objet": "vanille-noire", "n": 1 }],
+    "xp": 180
+  },
+  {
+    "id": "recette.pain-de-route",
+    "metier": "cuisinier",
+    "niveau": 1,
+    "objet": "pain-de-route",
+    "quantite": 4,
+    "ingredients": [{ "objet": "avoine-folle", "n": 3 }, { "objet": "sel-gris", "n": 1 }],
+    "xp": 11
+  },
+  {
+    "id": "recette.pain-de-campagne-active",
+    "metier": "cuisinier",
+    "niveau": 10,
+    "objet": "pain-de-campagne-active",
+    "quantite": 4,
+    "ingredients": [{ "objet": "avoine-folle", "n": 3 }, { "objet": "sel-gris", "n": 1 }],
+    "xp": 20
+  },
+  {
+    "id": "recette.pain-retrouve",
+    "metier": "cuisinier",
+    "niveau": 20,
+    "objet": "pain-retrouve",
+    "quantite": 4,
+    "ingredients": [{ "objet": "orge-perlee", "n": 4 }, { "objet": "sel-gris", "n": 1 }, { "objet": "thym-du-talus", "n": 1 }],
+    "xp": 36
+  },
+  {
+    "id": "recette.jour-avec-pain",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "jour-avec-pain",
+    "quantite": 4,
+    "ingredients": [{ "objet": "orge-perlee", "n": 5 }, { "objet": "sel-gris", "n": 1 }, { "objet": "thym-du-talus", "n": 1 }],
+    "xp": 48
+  },
+  {
+    "id": "recette.pain-complet-de-chez-complet",
+    "metier": "cuisinier",
+    "niveau": 40,
+    "objet": "pain-complet-de-chez-complet",
+    "quantite": 4,
+    "ingredients": [{ "objet": "orge-perlee", "n": 3 }, { "objet": "sel-gris", "n": 1 }, { "objet": "thym-du-talus", "n": 1 }],
+    "xp": 60
+  },
+  {
+    "id": "recette.pain-sur-la-planche",
+    "metier": "cuisinier",
+    "niveau": 50,
+    "objet": "pain-sur-la-planche",
+    "quantite": 4,
+    "ingredients": [{ "objet": "seigle-grincheux", "n": 3 }, { "objet": "sel-gris", "n": 1 }, { "objet": "laurier-sauce", "n": 1 }],
+    "xp": 72
+  },
+  {
+    "id": "recette.pain-de-seize-heures",
+    "metier": "cuisinier",
+    "niveau": 60,
+    "objet": "pain-de-seize-heures",
+    "quantite": 4,
+    "ingredients": [{ "objet": "seigle-grincheux", "n": 4 }, { "objet": "sel-gris", "n": 1 }, { "objet": "laurier-sauce", "n": 1 }],
+    "xp": 84
+  },
+  {
+    "id": "recette.pain-bis-repetita",
+    "metier": "cuisinier",
+    "niveau": 70,
+    "objet": "pain-bis-repetita",
+    "quantite": 4,
+    "ingredients": [{ "objet": "seigle-grincheux", "n": 5 }, { "objet": "sel-gris", "n": 1 }, { "objet": "laurier-sauce", "n": 1 }],
+    "xp": 96
+  },
+  {
+    "id": "recette.pain-quotidien",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "pain-quotidien",
+    "quantite": 4,
+    "ingredients": [{ "objet": "seigle-grincheux", "n": 3 }, { "objet": "sel-gris", "n": 1 }, { "objet": "laurier-sauce", "n": 1 }],
+    "xp": 108
+  },
+  {
+    "id": "recette.pain-aux-noix-de-voyage",
+    "metier": "cuisinier",
+    "niveau": 90,
+    "objet": "pain-aux-noix-de-voyage",
+    "quantite": 4,
+    "ingredients": [{ "objet": "epeautre-tetu", "n": 3 }, { "objet": "sel-gris", "n": 1 }, { "objet": "cepe-chapeaute", "n": 1 }],
+    "xp": 120
+  },
+  {
+    "id": "recette.pain-surprise",
+    "metier": "cuisinier",
+    "niveau": 100,
+    "objet": "pain-surprise",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "epeautre-tetu", "n": 4 },
+      { "objet": "sel-gris", "n": 1 },
+      { "objet": "cepe-chapeaute", "n": 1 },
+      { "objet": "ecorce-de-cannelle", "n": 1 }
+    ],
+    "xp": 154
+  },
+  {
+    "id": "recette.pain-de-sept-lieues",
+    "metier": "cuisinier",
+    "niveau": 120,
+    "objet": "pain-de-sept-lieues",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "epeautre-tetu", "n": 3 },
+      { "objet": "sel-gris", "n": 1 },
+      { "objet": "cepe-chapeaute", "n": 1 },
+      { "objet": "ecorce-de-cannelle", "n": 1 }
+    ],
+    "xp": 182
+  },
+  {
+    "id": "recette.pain-de-mie-nuit",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "pain-de-mie-nuit",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "mais-a-tresses", "n": 4 },
+      { "objet": "sel-gris", "n": 1 },
+      { "objet": "poivre-rose", "n": 1 },
+      { "objet": "bois-de-reglisse", "n": 1 }
+    ],
+    "xp": 210
+  },
+  {
+    "id": "recette.pain-des-grands-chemins",
+    "metier": "cuisinier",
+    "niveau": 160,
+    "objet": "pain-des-grands-chemins",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "mais-a-tresses", "n": 3 },
+      { "objet": "sel-gris", "n": 1 },
+      { "objet": "poivre-rose", "n": 1 },
+      { "objet": "bois-de-reglisse", "n": 1 }
+    ],
+    "xp": 238
+  },
+  {
+    "id": "recette.pain-forteresse",
+    "metier": "cuisinier",
+    "niveau": 180,
+    "objet": "pain-forteresse",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "millet-des-mille-nuits", "n": 4 },
+      { "objet": "sel-gris", "n": 1 },
+      { "objet": "safran-des-cretes", "n": 1 },
+      { "objet": "vanille-noire", "n": 1 }
+    ],
+    "xp": 266
+  },
+  {
+    "id": "recette.pain-du-bout-du-monde",
+    "metier": "cuisinier",
+    "niveau": 200,
+    "objet": "pain-du-bout-du-monde",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "millet-des-mille-nuits", "n": 3 },
+      { "objet": "sel-gris", "n": 1 },
+      { "objet": "safran-des-cretes", "n": 1 },
+      { "objet": "vanille-noire", "n": 1 }
+    ],
+    "xp": 294
+  },
+  {
+    "id": "recette.soupe-du-jour",
+    "metier": "cuisinier",
+    "niveau": 1,
+    "objet": "soupe-du-jour",
+    "quantite": 2,
+    "ingredients": [{ "objet": "persil-frise", "n": 2 }, { "objet": "gardon-frais", "n": 1 }, { "objet": "sel-gris", "n": 1 }],
+    "xp": 13
+  },
+  {
+    "id": "recette.soupe-sans-grimace",
+    "metier": "cuisinier",
+    "niveau": 20,
+    "objet": "soupe-sans-grimace",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "thym-du-talus", "n": 2 },
+      { "objet": "ecrevisse-a-reculons", "n": 1 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 36
+  },
+  {
+    "id": "recette.l-oignon-fait-la-force",
+    "metier": "cuisinier",
+    "niveau": 40,
+    "objet": "l-oignon-fait-la-force",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "thym-du-talus", "n": 2 },
+      { "objet": "ecrevisse-a-reculons", "n": 1 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 60
+  },
+  {
+    "id": "recette.potage-en-partage",
+    "metier": "cuisinier",
+    "niveau": 60,
+    "objet": "potage-en-partage",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "laurier-sauce", "n": 2 },
+      { "objet": "truite-lustree", "n": 1 },
+      { "objet": "sel-gris", "n": 1 },
+      { "objet": "seigle-grincheux", "n": 2 }
+    ],
+    "xp": 98
+  },
+  {
+    "id": "recette.veloute-de-velours",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "veloute-de-velours",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "laurier-sauce", "n": 2 },
+      { "objet": "truite-lustree", "n": 1 },
+      { "objet": "sel-gris", "n": 1 },
+      { "objet": "seigle-grincheux", "n": 2 }
+    ],
+    "xp": 126
+  },
+  {
+    "id": "recette.bouillon-de-culture",
+    "metier": "cuisinier",
+    "niveau": 100,
+    "objet": "bouillon-de-culture",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "cepe-chapeaute", "n": 2 },
+      { "objet": "carpe-bavarde", "n": 1 },
+      { "objet": "sel-gris", "n": 1 },
+      { "objet": "epeautre-tetu", "n": 2 }
+    ],
+    "xp": 154
+  },
+  {
+    "id": "recette.consomme-sans-moderation",
+    "metier": "cuisinier",
+    "niveau": 125,
+    "objet": "consomme-sans-moderation",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "cepe-chapeaute", "n": 2 },
+      { "objet": "carpe-bavarde", "n": 1 },
+      { "objet": "sel-gris", "n": 1 },
+      { "objet": "epeautre-tetu", "n": 2 }
+    ],
+    "xp": 189
+  },
+  {
+    "id": "recette.soupe-au-caillou-precieux",
+    "metier": "cuisinier",
+    "niveau": 150,
+    "objet": "soupe-au-caillou-precieux",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "poivre-rose", "n": 2 },
+      { "objet": "homard-bleu", "n": 1 },
+      { "objet": "sel-gris", "n": 1 },
+      { "objet": "mais-a-tresses", "n": 2 }
+    ],
+    "xp": 224
+  },
+  {
+    "id": "recette.bisque-bisque-rage",
+    "metier": "cuisinier",
+    "niveau": 175,
+    "objet": "bisque-bisque-rage",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "safran-des-cretes", "n": 2 },
+      { "objet": "esturgeon-de-minuit", "n": 1 },
+      { "objet": "sel-gris", "n": 1 },
+      { "objet": "millet-des-mille-nuits", "n": 2 }
+    ],
+    "xp": 259
+  },
+  {
+    "id": "recette.creme-de-la-creme",
+    "metier": "cuisinier",
+    "niveau": 195,
+    "objet": "creme-de-la-creme",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "safran-des-cretes", "n": 2 },
+      { "objet": "esturgeon-de-minuit", "n": 1 },
+      { "objet": "sel-gris", "n": 1 },
+      { "objet": "millet-des-mille-nuits", "n": 2 }
+    ],
+    "xp": 287
+  },
+  {
+    "id": "recette.tarte-de-main",
+    "metier": "cuisinier",
+    "niveau": 10,
+    "objet": "tarte-de-main",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "avoine-folle", "n": 3 },
+      { "objet": "persil-frise", "n": 2 },
+      { "objet": "gardon-frais", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 28
+  },
+  {
+    "id": "recette.quiche-ou-double",
+    "metier": "cuisinier",
+    "niveau": 25,
+    "objet": "quiche-ou-double",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "orge-perlee", "n": 3 },
+      { "objet": "thym-du-talus", "n": 2 },
+      { "objet": "ecrevisse-a-reculons", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 49
+  },
+  {
+    "id": "recette.flan-de-tireur",
+    "metier": "cuisinier",
+    "niveau": 45,
+    "objet": "flan-de-tireur",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "orge-perlee", "n": 3 },
+      { "objet": "thym-du-talus", "n": 2 },
+      { "objet": "ecrevisse-a-reculons", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 77
+  },
+  {
+    "id": "recette.pate-de-maisons",
+    "metier": "cuisinier",
+    "niveau": 65,
+    "objet": "pate-de-maisons",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "seigle-grincheux", "n": 3 },
+      { "objet": "laurier-sauce", "n": 2 },
+      { "objet": "truite-lustree", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 105
+  },
+  {
+    "id": "recette.gratin-du-gratin",
+    "metier": "cuisinier",
+    "niveau": 85,
+    "objet": "gratin-du-gratin",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "seigle-grincheux", "n": 3 },
+      { "objet": "laurier-sauce", "n": 2 },
+      { "objet": "truite-lustree", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 133
+  },
+  {
+    "id": "recette.cafe-serre",
+    "metier": "cuisinier",
+    "niveau": 110,
+    "objet": "cafe-serre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "epeautre-tetu", "n": 3 },
+      { "objet": "cepe-chapeaute", "n": 2 },
+      { "objet": "carpe-bavarde", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 168
+  },
+  {
+    "id": "recette.tourte-qui-tourne-rond",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "tourte-qui-tourne-rond",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "mais-a-tresses", "n": 3 },
+      { "objet": "poivre-rose", "n": 2 },
+      { "objet": "homard-bleu", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 210
+  },
+  {
+    "id": "recette.souffle-inespere",
+    "metier": "cuisinier",
+    "niveau": 175,
+    "objet": "souffle-inespere",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "millet-des-mille-nuits", "n": 3 },
+      { "objet": "safran-des-cretes", "n": 2 },
+      { "objet": "esturgeon-de-minuit", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 259
+  },
+  {
+    "id": "recette.retour-au-four",
+    "metier": "cuisinier",
+    "niveau": 1,
+    "objet": "retour-au-four",
+    "quantite": 1,
+    "ingredients": [{ "objet": "avoine-folle", "n": 2 }, { "objet": "gardon-frais", "n": 1 }],
+    "xp": 11
+  },
+  {
+    "id": "recette.festin-de-poche",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "festin-de-poche",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "jour-avec-pain", "n": 1 },
+      { "objet": "soupe-sans-grimace", "n": 1 },
+      { "objet": "quiche-ou-double", "n": 1 },
+      { "objet": "toile-a-torchon", "n": 1 }
+    ],
+    "xp": 56
+  },
+  {
+    "id": "recette.pincee-de-piment",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "pincee-de-piment",
+    "quantite": 1,
+    "ingredients": [{ "objet": "fagot-de-four", "n": 2 }, { "objet": "persil-frise", "n": 2 }],
+    "xp": 40
+  },
+  {
+    "id": "recette.cuilleree-de-piment",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "cuilleree-de-piment",
+    "quantite": 1,
+    "ingredients": [{ "objet": "pincee-de-piment", "n": 4 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.louchee-de-piment",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "louchee-de-piment",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuilleree-de-piment", "n": 4 }, { "objet": "poivre-rose", "n": 2 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.pincee-de-fleur-de-sel",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "pincee-de-fleur-de-sel",
+    "quantite": 1,
+    "ingredients": [{ "objet": "sel-gris", "n": 3 }, { "objet": "gardon-frais", "n": 2 }],
+    "xp": 40
+  },
+  {
+    "id": "recette.cuilleree-de-fleur-de-sel",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "cuilleree-de-fleur-de-sel",
+    "quantite": 1,
+    "ingredients": [{ "objet": "pincee-de-fleur-de-sel", "n": 4 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.louchee-de-fleur-de-sel",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "louchee-de-fleur-de-sel",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuilleree-de-fleur-de-sel", "n": 4 }, { "objet": "poivre-rose", "n": 2 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.pincee-de-muscade",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "pincee-de-muscade",
+    "quantite": 1,
+    "ingredients": [{ "objet": "buche-de-chene", "n": 2 }, { "objet": "sel-gris", "n": 1 }],
+    "xp": 40
+  },
+  {
+    "id": "recette.cuilleree-de-muscade",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "cuilleree-de-muscade",
+    "quantite": 1,
+    "ingredients": [{ "objet": "pincee-de-muscade", "n": 4 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.louchee-de-muscade",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "louchee-de-muscade",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuilleree-de-muscade", "n": 4 }, { "objet": "poivre-rose", "n": 2 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.pincee-de-menthe",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "pincee-de-menthe",
+    "quantite": 1,
+    "ingredients": [{ "objet": "persil-frise", "n": 3 }, { "objet": "thym-du-talus", "n": 1 }],
+    "xp": 40
+  },
+  {
+    "id": "recette.cuilleree-de-menthe",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "cuilleree-de-menthe",
+    "quantite": 1,
+    "ingredients": [{ "objet": "pincee-de-menthe", "n": 4 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.louchee-de-menthe",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "louchee-de-menthe",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuilleree-de-menthe", "n": 4 }, { "objet": "poivre-rose", "n": 2 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.pincee-de-gingembre",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "pincee-de-gingembre",
+    "quantite": 1,
+    "ingredients": [{ "objet": "thym-du-talus", "n": 2 }, { "objet": "fer-blanc-brut", "n": 1 }],
+    "xp": 40
+  },
+  {
+    "id": "recette.cuilleree-de-gingembre",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "cuilleree-de-gingembre",
+    "quantite": 1,
+    "ingredients": [{ "objet": "pincee-de-gingembre", "n": 4 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.louchee-de-gingembre",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "louchee-de-gingembre",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuilleree-de-gingembre", "n": 4 }, { "objet": "poivre-rose", "n": 2 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.pincee-de-paprika",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "pincee-de-paprika",
+    "quantite": 1,
+    "ingredients": [{ "objet": "orge-perlee", "n": 2 }, { "objet": "persil-frise", "n": 1 }],
+    "xp": 40
+  },
+  {
+    "id": "recette.cuilleree-de-paprika",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "cuilleree-de-paprika",
+    "quantite": 1,
+    "ingredients": [{ "objet": "pincee-de-paprika", "n": 4 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.louchee-de-paprika",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "louchee-de-paprika",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuilleree-de-paprika", "n": 4 }, { "objet": "poivre-rose", "n": 2 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.pincee-d-anis-etoile",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "pincee-d-anis-etoile",
+    "quantite": 1,
+    "ingredients": [{ "objet": "avoine-folle", "n": 3 }, { "objet": "orge-perlee", "n": 1 }],
+    "xp": 40
+  },
+  {
+    "id": "recette.cuilleree-d-anis-etoile",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "cuilleree-d-anis-etoile",
+    "quantite": 1,
+    "ingredients": [{ "objet": "pincee-d-anis-etoile", "n": 4 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.louchee-d-anis-etoile",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "louchee-d-anis-etoile",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuilleree-d-anis-etoile", "n": 4 }, { "objet": "poivre-rose", "n": 2 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.pincee-de-safran",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "pincee-de-safran",
+    "quantite": 1,
+    "ingredients": [{ "objet": "thym-du-talus", "n": 3 }, { "objet": "ecrevisse-a-reculons", "n": 2 }],
+    "xp": 40
+  },
+  {
+    "id": "recette.cuilleree-de-safran",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "cuilleree-de-safran",
+    "quantite": 1,
+    "ingredients": [{ "objet": "pincee-de-safran", "n": 4 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.louchee-de-safran",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "louchee-de-safran",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuilleree-de-safran", "n": 4 }, { "objet": "poivre-rose", "n": 2 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.pincee-de-moutarde",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "pincee-de-moutarde",
+    "quantite": 1,
+    "ingredients": [{ "objet": "orge-perlee", "n": 2 }, { "objet": "sel-gris", "n": 1 }],
+    "xp": 40
+  },
+  {
+    "id": "recette.cuilleree-de-moutarde",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "cuilleree-de-moutarde",
+    "quantite": 1,
+    "ingredients": [{ "objet": "pincee-de-moutarde", "n": 4 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.louchee-de-moutarde",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "louchee-de-moutarde",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuilleree-de-moutarde", "n": 4 }, { "objet": "poivre-rose", "n": 2 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.pincee-de-romarin",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "pincee-de-romarin",
+    "quantite": 1,
+    "ingredients": [{ "objet": "thym-du-talus", "n": 2 }, { "objet": "buche-de-chene", "n": 1 }],
+    "xp": 40
+  },
+  {
+    "id": "recette.cuilleree-de-romarin",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "cuilleree-de-romarin",
+    "quantite": 1,
+    "ingredients": [{ "objet": "pincee-de-romarin", "n": 4 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.louchee-de-romarin",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "louchee-de-romarin",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuilleree-de-romarin", "n": 4 }, { "objet": "poivre-rose", "n": 2 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.pincee-de-citronnelle",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "pincee-de-citronnelle",
+    "quantite": 1,
+    "ingredients": [{ "objet": "persil-frise", "n": 2 }, { "objet": "ecrevisse-a-reculons", "n": 1 }],
+    "xp": 40
+  },
+  {
+    "id": "recette.cuilleree-de-citronnelle",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "cuilleree-de-citronnelle",
+    "quantite": 1,
+    "ingredients": [{ "objet": "pincee-de-citronnelle", "n": 4 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.louchee-de-citronnelle",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "louchee-de-citronnelle",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuilleree-de-citronnelle", "n": 4 }, { "objet": "poivre-rose", "n": 2 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.pincee-de-cannelle",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "pincee-de-cannelle",
+    "quantite": 1,
+    "ingredients": [{ "objet": "fagot-de-four", "n": 1 }, { "objet": "orge-perlee", "n": 2 }],
+    "xp": 40
+  },
+  {
+    "id": "recette.cuilleree-de-cannelle",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "cuilleree-de-cannelle",
+    "quantite": 1,
+    "ingredients": [{ "objet": "pincee-de-cannelle", "n": 4 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.louchee-de-cannelle",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "louchee-de-cannelle",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuilleree-de-cannelle", "n": 4 }, { "objet": "poivre-rose", "n": 2 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.pincee-de-sauge",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "pincee-de-sauge",
+    "quantite": 1,
+    "ingredients": [{ "objet": "thym-du-talus", "n": 2 }, { "objet": "ticket-froisse", "n": 1 }],
+    "xp": 40
+  },
+  {
+    "id": "recette.cuilleree-de-sauge",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "cuilleree-de-sauge",
+    "quantite": 1,
+    "ingredients": [{ "objet": "pincee-de-sauge", "n": 4 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.louchee-de-sauge",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "louchee-de-sauge",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuilleree-de-sauge", "n": 4 }, { "objet": "poivre-rose", "n": 2 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.pincee-de-quatre-epices",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "pincee-de-quatre-epices",
+    "quantite": 1,
+    "ingredients": [{ "objet": "etiquette-decollee", "n": 2 }, { "objet": "thym-du-talus", "n": 1 }],
+    "xp": 40
+  },
+  {
+    "id": "recette.cuilleree-de-quatre-epices",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "cuilleree-de-quatre-epices",
+    "quantite": 1,
+    "ingredients": [{ "objet": "pincee-de-quatre-epices", "n": 4 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.louchee-de-quatre-epices",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "louchee-de-quatre-epices",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuilleree-de-quatre-epices", "n": 4 }, { "objet": "poivre-rose", "n": 2 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.pincee-de-coriandre",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "pincee-de-coriandre",
+    "quantite": 1,
+    "ingredients": [{ "objet": "persil-frise", "n": 2 }, { "objet": "gardon-frais", "n": 1 }],
+    "xp": 40
+  },
+  {
+    "id": "recette.cuilleree-de-coriandre",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "cuilleree-de-coriandre",
+    "quantite": 1,
+    "ingredients": [{ "objet": "pincee-de-coriandre", "n": 4 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.louchee-de-coriandre",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "louchee-de-coriandre",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuilleree-de-coriandre", "n": 4 }, { "objet": "poivre-rose", "n": 2 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.pincee-de-poivre-noir",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "pincee-de-poivre-noir",
+    "quantite": 1,
+    "ingredients": [{ "objet": "sel-gris", "n": 2 }, { "objet": "fagot-de-four", "n": 1 }],
+    "xp": 40
+  },
+  {
+    "id": "recette.cuilleree-de-poivre-noir",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "cuilleree-de-poivre-noir",
+    "quantite": 1,
+    "ingredients": [{ "objet": "pincee-de-poivre-noir", "n": 4 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.louchee-de-poivre-noir",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "louchee-de-poivre-noir",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuilleree-de-poivre-noir", "n": 4 }, { "objet": "poivre-rose", "n": 2 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.pincee-de-genievre",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "pincee-de-genievre",
+    "quantite": 1,
+    "ingredients": [{ "objet": "buche-de-chene", "n": 1 }, { "objet": "persil-frise", "n": 2 }],
+    "xp": 40
+  },
+  {
+    "id": "recette.cuilleree-de-genievre",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "cuilleree-de-genievre",
+    "quantite": 1,
+    "ingredients": [{ "objet": "pincee-de-genievre", "n": 4 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.louchee-de-genievre",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "louchee-de-genievre",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuilleree-de-genievre", "n": 4 }, { "objet": "poivre-rose", "n": 2 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.pincee-de-fenouil",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "pincee-de-fenouil",
+    "quantite": 1,
+    "ingredients": [{ "objet": "avoine-folle", "n": 2 }, { "objet": "thym-du-talus", "n": 1 }],
+    "xp": 40
+  },
+  {
+    "id": "recette.cuilleree-de-fenouil",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "cuilleree-de-fenouil",
+    "quantite": 1,
+    "ingredients": [{ "objet": "pincee-de-fenouil", "n": 4 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.louchee-de-fenouil",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "louchee-de-fenouil",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuilleree-de-fenouil", "n": 4 }, { "objet": "poivre-rose", "n": 2 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.pincee-de-girofle",
+    "metier": "cuisinier",
+    "niveau": 30,
+    "objet": "pincee-de-girofle",
+    "quantite": 1,
+    "ingredients": [{ "objet": "fer-blanc-brut", "n": 2 }, { "objet": "thym-du-talus", "n": 1 }],
+    "xp": 40
+  },
+  {
+    "id": "recette.cuilleree-de-girofle",
+    "metier": "cuisinier",
+    "niveau": 80,
+    "objet": "cuilleree-de-girofle",
+    "quantite": 1,
+    "ingredients": [{ "objet": "pincee-de-girofle", "n": 4 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.louchee-de-girofle",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "louchee-de-girofle",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cuilleree-de-girofle", "n": 4 }, { "objet": "poivre-rose", "n": 2 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.toque-d-apprenti",
+    "metier": "couturier",
+    "niveau": 1,
+    "objet": "toque-d-apprenti",
+    "quantite": 1,
+    "ingredients": [{ "objet": "ficelle-de-cuisine", "n": 2 }, { "objet": "avoine-folle", "n": 2 }],
+    "xp": 11
+  },
+  {
+    "id": "recette.tablier-d-apprenti",
+    "metier": "couturier",
+    "niveau": 1,
+    "objet": "tablier-d-apprenti",
+    "quantite": 1,
+    "ingredients": [{ "objet": "ficelle-de-cuisine", "n": 3 }, { "objet": "sel-gris", "n": 1 }],
+    "xp": 11
+  },
+  {
+    "id": "recette.cordon-d-apprenti",
+    "metier": "sabotier",
+    "niveau": 1,
+    "objet": "cordon-d-apprenti",
+    "quantite": 1,
+    "ingredients": [{ "objet": "ficelle-de-cuisine", "n": 2 }, { "objet": "persil-frise", "n": 1 }],
+    "xp": 11
+  },
+  {
+    "id": "recette.sabots-d-apprenti",
+    "metier": "sabotier",
+    "niveau": 1,
+    "objet": "sabots-d-apprenti",
+    "quantite": 1,
+    "ingredients": [{ "objet": "fagot-de-four", "n": 3 }, { "objet": "ficelle-de-cuisine", "n": 1 }],
+    "xp": 11
+  },
+  {
+    "id": "recette.rouleau-de-chene",
+    "metier": "outilleur",
+    "niveau": 1,
+    "objet": "rouleau-de-chene",
+    "quantite": 1,
+    "ingredients": [{ "objet": "fagot-de-four", "n": 3 }, { "objet": "ficelle-de-cuisine", "n": 2 }],
+    "xp": 11
+  },
+  {
+    "id": "recette.fouet-d-argent",
+    "metier": "outilleur",
+    "niveau": 1,
+    "objet": "fouet-d-argent",
+    "quantite": 1,
+    "ingredients": [{ "objet": "ficelle-de-cuisine", "n": 3 }, { "objet": "sel-gris", "n": 2 }],
+    "xp": 11
+  },
+  {
+    "id": "recette.couperet-du-debutant",
+    "metier": "outilleur",
+    "niveau": 1,
+    "objet": "couperet-du-debutant",
+    "quantite": 1,
+    "ingredients": [{ "objet": "sel-gris", "n": 3 }, { "objet": "fagot-de-four", "n": 2 }],
+    "xp": 11
+  },
+  {
+    "id": "recette.saucisson-sec-ferre",
+    "metier": "outilleur",
+    "niveau": 1,
+    "objet": "saucisson-sec-ferre",
+    "quantite": 1,
+    "ingredients": [{ "objet": "ficelle-de-cuisine", "n": 3 }, { "objet": "persil-frise", "n": 2 }],
+    "xp": 11
+  },
+  {
+    "id": "recette.baton-tranche-meule",
+    "metier": "outilleur",
+    "niveau": 1,
+    "objet": "baton-tranche-meule",
+    "quantite": 1,
+    "ingredients": [{ "objet": "fagot-de-four", "n": 3 }, { "objet": "avoine-folle", "n": 2 }],
+    "xp": 11
+  },
+  {
+    "id": "recette.harpon-de-quai",
+    "metier": "outilleur",
+    "niveau": 1,
+    "objet": "harpon-de-quai",
+    "quantite": 1,
+    "ingredients": [{ "objet": "fagot-de-four", "n": 3 }, { "objet": "gardon-frais", "n": 2 }],
+    "xp": 11
+  },
+  {
+    "id": "recette.couteau-a-beurre-affute",
+    "metier": "outilleur",
+    "niveau": 1,
+    "objet": "couteau-a-beurre-affute",
+    "quantite": 1,
+    "ingredients": [{ "objet": "sel-gris", "n": 3 }, { "objet": "avoine-folle", "n": 2 }],
+    "xp": 11
+  },
+  {
+    "id": "recette.secateur-de-potager",
+    "metier": "outilleur",
+    "niveau": 1,
+    "objet": "secateur-de-potager",
+    "quantite": 1,
+    "ingredients": [{ "objet": "persil-frise", "n": 3 }, { "objet": "fagot-de-four", "n": 2 }],
+    "xp": 11
+  },
+  {
+    "id": "recette.poele-du-dimanche",
+    "metier": "outilleur",
+    "niveau": 8,
+    "objet": "poele-du-dimanche",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fagot-de-four", "n": 5 },
+      { "objet": "sel-gris", "n": 3 },
+      { "objet": "ficelle-de-cuisine", "n": 1 }
+    ],
+    "xp": 22
+  },
+  {
+    "id": "recette.louche-de-cantine",
+    "metier": "outilleur",
+    "niveau": 8,
+    "objet": "louche-de-cantine",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "sel-gris", "n": 5 },
+      { "objet": "gardon-frais", "n": 3 },
+      { "objet": "ficelle-de-cuisine", "n": 1 }
+    ],
+    "xp": 22
+  },
+  {
+    "id": "recette.rape-a-rancune",
+    "metier": "outilleur",
+    "niveau": 8,
+    "objet": "rape-a-rancune",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "sel-gris", "n": 5 },
+      { "objet": "fagot-de-four", "n": 3 },
+      { "objet": "ficelle-de-cuisine", "n": 1 }
+    ],
+    "xp": 22
+  },
+  {
+    "id": "recette.spatule-d-esprit",
+    "metier": "outilleur",
+    "niveau": 8,
+    "objet": "spatule-d-esprit",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fagot-de-four", "n": 5 },
+      { "objet": "persil-frise", "n": 3 },
+      { "objet": "ficelle-de-cuisine", "n": 1 }
+    ],
+    "xp": 22
+  },
+  {
+    "id": "recette.ciseaux-eclairs",
+    "metier": "outilleur",
+    "niveau": 8,
+    "objet": "ciseaux-eclairs",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "sel-gris", "n": 5 },
+      { "objet": "avoine-folle", "n": 3 },
+      { "objet": "ficelle-de-cuisine", "n": 1 }
+    ],
+    "xp": 22
+  }
+]

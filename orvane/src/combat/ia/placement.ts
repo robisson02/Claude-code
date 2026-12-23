@@ -1,0 +1,105 @@
+// Où finir son tour, et où commencer le combat.
+import type { Case } from '../../types/commun';
+import { copieCase, distance } from '../base';
+import { bouclierTotal, etatDe, maxVictuailles, sommeBonus } from '../combattants';
+import { planifier } from '../deplacement';
+import { ligneDeVue, occupantReel, terrain } from '../grille';
+import type { Acteur, Etat } from '../interne';
+import { auContact, danger, degatsParTour, distancesMarche, ennemiProche, LOIN, porteeDegats, voit, type Savoir } from './savoir';
+
+/** Distance que chacun aime garder : en deçà il est gêné, au-delà il est inutile. */
+const ECART: Record<string, { min: number; max: number }> = {
+  tire: { min: 3, max: 5 }, soutien: { min: 4, max: 7 }, soigne: { min: 4, max: 7 }, invoque: { min: 4, max: 8 }, embusque: { min: 4, max: 8 }, fuit: { min: 8, max: 99 }
+};
+let versCible = new Int16Array(0);
+
+/** La cible d'un combattant de contact : pas trop loin, déjà affaiblie ou marquée. */
+function choisirCible(v: Savoir): Acteur | null {
+  let best: Acteur | null = null, note = Infinity, moyenne = 1;
+  for (const e of v.ennemis) moyenne = Math.max(moyenne, e.victuailles + bouclierTotal(e));
+  distancesMarche(v, versCible, [v.c.case!]);
+  for (const e of v.ennemis) {
+    if (e.interne.interet <= 0) continue;
+    const d = versCible[e.case![1] * v.largeur + e.case![0]]!, prix = v.interet[v.tous.indexOf(e)]!;
+    const n = Math.min(d, 60) + 6 * (e.victuailles + bouclierTotal(e)) / moyenne - 8 * (prix - 1);
+    if (n < note) { note = n; best = e; }
+  }
+  return best ?? v.ennemis[0] ?? null;
+}
+
+/** La case où finir son tour, ou null s'il vaut mieux rester. */
+export function finDeTour(v: Savoir): Case | null {
+  const { c, etat, largeur: L, k } = v;
+  if (c.pas <= 0 || c.comportement === 'immobile' || etatDe(c, 'enracine') || !v.ennemis.length) return null;
+  if (versCible.length !== v.marche.length) versCible = new Int16Array(v.marche.length);
+  const colle = c.comportement === 'colle', regle = v.regle, deja = c.interne.tour.pasMarches;
+  // Au contact, il y reste, sauf si la case est dangereuse ou si la Commande l'interdit.
+  const ici = c.case![1] * L + c.case![0], gene = v.sol[ici]! > 0 || regle === 'sans-contact' || regle === 'service-en-salle';
+  if (colle) {
+    if (!gene && auContact(v, c.case![0], c.case![1]) && v.ennemis.some(e => e.interne.interet > 0 && distance(e.case!, c.case!) === 1)) return null;
+    const cible = choisirCible(v);
+    if (cible) distancesMarche(v, versCible, [cible.case!]); else return null;
+  }
+  const T = ECART[c.comportement] ?? ECART.tire!, portee = Math.max(T.max, Math.min(7, porteeDegats(c) - 1)), max = c.comportement === 'tire' ? portee : T.max;
+  let tireur: { x: number; y: number } | null = null, plusLoin = -1;
+  for (const m of v.menaces) if (m.rayon > plusLoin) { plusLoin = m.rayon; tireur = m; }
+  const blesse = c.comportement === 'soigne' || c.comportement === 'soutien' ? allieAuPlusMal(v) : null;
+
+  const noter = (x: number, y: number, cout: number): number => {
+    const i = y * L + x, risque = danger(v, x, y) / k, contact = auContact(v, x, y);
+    let s = -v.sol[i]! / k * 2 - cout * 0.15;
+    if (regle === 'sans-contact' && contact) s -= 300;
+    if (regle === 'service-en-salle' && c.interne.tour.caseDebut && x === c.interne.tour.caseDebut[0] && y === c.interne.tour.caseDebut[1]) s -= 200;
+    if (colle) {
+      const d = versCible[i]!;
+      return s - (d === LOIN ? 50 + ennemiProche(v, x, y) : d) * 10 - risque * 0.02;
+    }
+    const d = ennemiProche(v, x, y);
+    if (contact) s -= 100;
+    else if (d < T.min) s -= (T.min - d) * 15;
+    else if (d > max) s -= (Math.min(v.marche[i]!, d + 25) - max) * 8;
+    else s += 20;
+    if (tireur && !voit(v, x, y, tireur.x, tireur.y)) s += 12;
+    if (c.comportement === 'embusque' || c.comportement === 'fuit') for (const m of v.menaces) if (!voit(v, x, y, m.x, m.y)) s += 5;
+    if (blesse) s -= Math.max(0, distance([x, y], blesse.case!) - 4) * 6;
+    return s - risque * 0.4;
+  };
+  let best = noter(c.case![0], c.case![1], 0), choix: Case | null = null;
+  for (const p of planifier(etat, c).values()) {
+    if (regle === 'plan-de-travail' && deja + p.cout > 1) continue;
+    const s = noter(p.x, p.y, p.cout);
+    if (s > best) { best = s; choix = [p.x, p.y]; }
+  }
+  return choix;
+}
+function allieAuPlusMal(v: Savoir): Acteur | null {
+  let best: Acteur | null = null, part = 2;
+  for (const a of v.allies) { const r = a.victuailles / Math.max(1, maxVictuailles(a)); if (a !== v.c && a.genre !== 'commis' && r < part) { part = r; best = a; } }
+  return best;
+}
+
+/**
+ * La case dorée la moins exposée : dégâts des monstres qui la verraient dès le départ ou qui l'atteindraient vite. Un combattant de
+ * contact accepte plus de danger et préfère partir près d'eux.
+ */
+export function meilleurDepart(etat: Etat, c: Acteur, pire = false): Case | null {
+  const monstres = etat.combattants.filter(m => m.camp !== c.camp && m.vivant && m.case && m.genre !== 'ustensile').map(m => ({
+    m, rayon: porteeDegats(m), pas: m.pasBase + sommeBonus(m, 'pas'), degats: degatsParTour(m) * (m.comportement === 'tire' ? 1.5 : 1)
+  }));
+  const groupe = etat.combattants.some(a => a !== c && a.genre === 'artisan'), avance = groupe && c.comportement === 'colle';
+  let best: Case | null = null, note = 0;
+  for (const cs of etat.carte.departs[etat.depart]!.artisans) {
+    const o = occupantReel(etat, cs);
+    if (terrain(etat, cs) !== 'sol' || (o && o !== c)) continue;
+    let s = 0, proche = Infinity;
+    for (const { m, rayon, pas, degats } of monstres) {
+      const d = distance(m.case!, cs);
+      proche = Math.min(proche, d);
+      // Être vu dès le départ coûte cher ; un décor entre les deux protège.
+      s -= degats * (d <= rayon + pas ? 1 : d <= rayon + 2 * pas ? 0.6 : 0.3) * (ligneDeVue(etat, m.case!, cs, c.id) ? 1 : 0.35);
+    }
+    if (avance) s = s * 0.3 - proche * 2;
+    if (!best || (pire ? s < note : s > note)) { note = s; best = copieCase(cs); }
+  }
+  return best;
+}

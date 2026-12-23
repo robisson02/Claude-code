@@ -342,4 +342,6 @@ export interface MecaniqueBoss {
   /** Actions offertes aux artisans pendant ce combat (boutons « Se boucher les oreilles », « Ouvrir les volets »…). */
   actionsJoueur?(ctx: ContexteBoss, artisan: Combattant): { id: string; nom: string; cm: number; disponible: boolean; raison?: string; texte: string }[];
   agir?(ctx: ContexteBoss, artisan: Combattant, action: string): ResultatAction;
+  /** Id de l'action qu'un artisan joué par l'ordinateur devrait prendre maintenant, ou null. */
+  conseilIA?(ctx: ContexteBoss, artisan: Combattant): string | null;
 }

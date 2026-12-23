@@ -1,0 +1,79 @@
+[
+  {
+    "id": "moissonneur",
+    "nom": "Moissonneur",
+    "genre": "recolte",
+    "texte": "Il coupe les céréales, le foin et le houblon. Sa devise : on récolte ce qu'on aime.",
+    "icone": { "forme": "epis", "couleurs": ["#D9B24C", "#8A6A2A"] }
+  },
+  {
+    "id": "cueilleur",
+    "nom": "Cueilleur",
+    "genre": "recolte",
+    "texte": "Fruits, légumes, herbes, champignons et noix : il cueille tout, sauf les compliments.",
+    "icone": { "forme": "panier", "couleurs": ["#B07A3E", "#6FA04A"] }
+  },
+  {
+    "id": "pecheur",
+    "nom": "Pêcheur",
+    "genre": "recolte",
+    "texte": "Poissons, crustacés, algues : la patience au bout du fil, et toujours une histoire de prise manquée.",
+    "icone": { "forme": "canne", "couleurs": ["#8A6238", "#4F8FA6"] }
+  },
+  {
+    "id": "saunier",
+    "nom": "Saunier",
+    "genre": "recolte",
+    "texte": "Sels, pierres, craies, sucre et fer-blanc : il ramasse ce qui craque sous la dent et sous la botte.",
+    "icone": { "forme": "sel-cristal", "couleurs": ["#EDE7DA", "#B9C7CF"] }
+  },
+  {
+    "id": "bucheron",
+    "nom": "Bûcheron",
+    "genre": "recolte",
+    "texte": "Bois de four, cannelle, vanille et liège. Il touche du bois toute la journée, et ça lui réussit.",
+    "icone": { "forme": "buche", "couleurs": ["#8A5A34", "#D8B07A"] }
+  },
+  {
+    "id": "cuisinier",
+    "nom": "Cuisinier",
+    "genre": "artisanat",
+    "texte": "Pains de route, soupes, tartes et clés à croûte. Avec lui, même les portes ont bon goût.",
+    "icone": { "forme": "soupe-bol", "couleurs": ["#C9703E", "#EFE3CB"] }
+  },
+  {
+    "id": "outilleur",
+    "nom": "Outilleur",
+    "genre": "artisanat",
+    "texte": "Il façonne les outils et les clés en fer-blanc. Un bon outil, c'est une main de plus.",
+    "icone": { "forme": "rouleau", "couleurs": ["#B98A55", "#7C5A34"] }
+  },
+  {
+    "id": "couturier",
+    "nom": "Couturier",
+    "genre": "artisanat",
+    "texte": "Toques et tabliers sortent de son fil. Il a toujours une poche de rab pour le goûter.",
+    "icone": { "forme": "toque", "couleurs": ["#F2EBDC", "#C9A24A"] }
+  },
+  {
+    "id": "sabotier",
+    "nom": "Sabotier",
+    "genre": "artisanat",
+    "texte": "Sabots et ceintures : il chausse Orvane sans jamais marcher sur les pieds de personne.",
+    "icone": { "forme": "sabots", "couleurs": ["#A8703F", "#5E3F26"] }
+  },
+  {
+    "id": "orfevre",
+    "nom": "Orfèvre",
+    "genre": "artisanat",
+    "texte": "Médailles et bagues. L'alliance du fer-blanc et du bon goût.",
+    "icone": { "forme": "medaille", "couleurs": ["#D6AE48", "#9E2F2B"] }
+  },
+  {
+    "id": "eleveur",
+    "nom": "Éleveur",
+    "genre": "artisanat",
+    "texte": "Mascottes, montures et leur nourriture. Il parle aux bêtes, et certaines répondent.",
+    "icone": { "forme": "oeuf", "couleurs": ["#EFE0C4", "#B98A55"] }
+  }
+]
