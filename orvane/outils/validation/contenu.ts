@@ -39,7 +39,7 @@ const LISTES: Record<string, { table: NomTable; forme: Forme; ou: 'communs' | 'z
   boutiques: { table: 'boutiques', forme: F.BOUTIQUE, ou: 'partout' }, donjons: { table: 'donjons', forme: F.DONJON, ou: 'zones' }, donjon: { table: 'donjons', forme: F.DONJON, ou: 'zones' },
   succes: { table: 'succes', forme: F.SUCCES, ou: 'partout' }
 };
-const SEULS = ['zone', 'calendrier', 'courbes', 'zones-ordre'];
+const SEULS = ['zone', 'calendrier', 'courbes', 'zones-ordre', 'lexique'];
 
 /** Un champ d'une entrée : « bouc-emissaire › sorts[1].cm ». */
 export const champ = (lieu: Lieu, chemin: string): Lieu => (chemin ? { ...lieu, ou: lieu.ou ? `${lieu.ou} › ${chemin}` : chemin } : lieu);
@@ -94,6 +94,8 @@ export function lireContenu(fichiers: Record<string, unknown>, casting: Casting[
       continue;
     }
     if (nom === 'courbes') { c.courbes = { def: json as Courbes, lieu }; continue; }
+    // Le lexique n'est lu que par son panneau (src/ui/panneaux/lexique.ts), qui a son propre format.
+    if (nom === 'lexique' && dossier === 'communs') continue;
     if (nom === 'zones-ordre') { c.ordre = Array.isArray(json) ? json as ZoneOrdre[] : []; continue; }
     if (nom === 'calendrier') {
       if (!Array.isArray(json)) { r.faute('format', lieu, 'une liste de 366 jours est attendue', 'Écris [ { "jour": 1, … }, … ].'); continue; }

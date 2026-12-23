@@ -1,0 +1,37 @@
+{
+  "boss": {
+    "element": "S", "faible": "F", "famille": "insecte", "victuailles": 5, "degats": 1.5, "cm": 9, "pas": 6, "ouverture": 0.5, "rideau": 0, "fauxFuyant": 2,
+    "conservation": { "S": 10, "F": -10 },
+    "texte": "Elle vit au fond de la penderie, mange un tablier par nuit et se plaint que le coton, ça gonfle. Inutile de la chercher : elle est déjà derrière toi.",
+    "repliques": ["Je ne te colle pas, je suis de proximité.", "Ouvert sept jours sur sept, surtout la bouche.", "Fermez cette porte, je ne suis pas coiffée !"],
+    "sorts": [
+      "Croc de proximité | 3 cm : degats 1 | Elle croque ton tablier par le bas et garde la poche pour le dessert.",
+      "Poudre d'ailes | 3 cm, 1-5, 1 par tour : degats 0.8 | Elle s'ébroue, tu éternues. C'est de la poussière de penderie, elle est plus vieille que toi."
+    ],
+    "gardes": [],
+    "phases": [
+      ["Proximité", "Elle se colle à toi !", "Elle te suit partout. Dans la lumière d'une porte ouverte, elle est éblouie : tes coups comptent double. Dans le noir, elle te grignote 1 CM."],
+      ["Petit creux", "Elle a encore faim !", "Dans le noir, elle grignote maintenant 2 CM d'un coup. La lumière change de place toutes les deux manches : change avec elle."]
+    ],
+    "conseils": [
+      "Ne lui cours pas après. Installe-toi au milieu de la lumière : elle viendra toute seule.",
+      "Quand une porte s'ouvre, l'ancienne se referme à la manche suivante. Change de lumière tout de suite.",
+      "Un Cocon-tinu s'écrase en un sort ou deux. Tu as deux tours, après il a des dents."
+    ],
+    "defis": ["manches 8", "sans-element E", "mecanique aucun-eclos"]
+  },
+  "invites": {
+    "cocon-tinu": {
+      "role": "melee", "comportement": "immobile", "element": "S", "famille": "insecte", "victuailles": 0.25, "degats": 0.1, "cm": 0, "pas": 0, "rideau": 0, "xp": 0.1, "ble": 0,
+      "texte": "Un cocon boutonné jusqu'en haut, ouvert sept jours sur sept. À l'intérieur, quelqu'un cherche la boutonnière.",
+      "repliques": ["Encore cinq minutes.", "On ouvre bientôt !"],
+      "sorts": ["Ronflement de laine | 3 cm : degats 0.1 | Il ronfle. Ça chatouille, et ça sent la lessive."]
+    },
+    "mite-a-jour": {
+      "role": "melee", "comportement": "colle", "element": "S", "famille": "insecte", "victuailles": 0.4, "degats": 0.6, "cm": 6, "pas": 5, "rideau": 0, "fauxFuyant": 1, "xp": 0.2, "ble": 0,
+      "texte": "Elle sort du cocon avec une seule nouveauté : les dents. Elle mange peu, mais souvent, et toujours ton ourlet.",
+      "repliques": ["Mise à jour terminée. Croc.", "Maman, il bouge !"],
+      "sorts": ["Petit trou | 3 cm : degats 1 | Un trou tout rond dans le tablier, de la taille d'une bouchée."]
+    }
+  }
+}

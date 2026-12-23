@@ -314,7 +314,18 @@ export function compilerSort(brut: string | SortCourt, q: QuiLance, champ: strin
   const donner = (l: Brique[]): void => { for (const b of l) { if (b.type === 'bonus' && !b.qui) b.qui = b.valeur! < 0 ? 'cible' : cible === 'soi' && zone.forme === 'case' ? 'soi' : genre === 'ennemis' ? 'soi' : 'cible'; if (b.effets) donner(b.effets); } };
   donner(effets);
   genre = genreDe(effets);
-  const touche = court.touche ?? genre ?? (pose?.touche === 'ennemis' ? 'ennemis' : 'allies');
+  // Une durée se compte à la fin du tour de celui qui la porte : une protection d'un tour, prise pendant son tour, ne protégerait de rien.
+  for (const b of effets) {
+    const surSoi = b.type === 'bonus' ? b.qui === 'soi' : cible === 'soi' && zone.forme === 'case', protege = b.type === 'bouclier' || (b.type === 'etat' && ['derobe', 'plante', 'invulnerable'].includes(b.etat!)) || (b.type === 'bonus' && b.valeur! > 0 && ['conservation', 'rideau'].includes(b.carac!));
+    if (surSoi && protege && b.tours === 1) {
+      b.tours = 2;
+      if (/\b1t\b/.test(String(court.effets))) k.conseil(champ, `« ${nom} » se protège pendant 1 tour : ce serait déjà fini quand l'adversaire joue`, 'Le montage a mis 2 tours. Écris « 2t ».');
+    }
+    if (b.type === 'retire' && b.n! > 2) k.conseil(champ, `« ${nom} » retire ${b.n} ${b.quoi === 'cm' ? 'CM' : 'Pas'}`, 'Un artisan n\'en perd jamais plus de 2 entre deux de ses tours : écris 2.');
+  }
+  // Lancé sur soi ou sur un ami sans rien d'hostile, il est des leurs, même s'il pose une nappe contre les autres : la nappe a son propre camp visé.
+  const chezLesSiens = (cible === 'soi' || cible === 'allie') && zone.forme === 'case';
+  const touche = court.touche ?? genre ?? (pose?.touche === 'ennemis' && !chezLesSiens ? 'ennemis' : 'allies');
   // Puissances laissées au calcul
   const genant = effets.filter(b => ['pousse', 'attire', 'retire', 'vole', 'rebond', 'entame', 'pose', 'bond', 'dans-le-dos'].includes(b.type) || (b.type === 'etat' && !BONS_ETATS.includes(b.etat!)) || (b.type === 'bonus' && b.valeur! < 0)).length;
   const calculer = (l: Brique[], z: ZoneSort, dansPose: boolean): void => {

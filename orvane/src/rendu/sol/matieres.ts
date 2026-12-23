@@ -9,13 +9,16 @@ export interface Matiere {
   periode: number;
   /** Alignée sur les cases (pavés, planches) plutôt que tournée vers l'écran (herbe, terre). */
   droite: boolean;
+  /** Un carreau par case : chaque case reçoit sa propre nuance. */
+  aligne: boolean;
   teinte: [number, number, number];
   /** Irrégularité du bord quand elle en recouvre une autre (0 à 1). */
   bord: number;
   /** Part de ses creux et bosses dans le fondu (0 à 1). */
   grain: number;
 }
-type Fiche = { texture?: string; periode?: number; droite?: boolean; teinte?: string; bord?: number; grain?: number };
+/** `joint` ne sert qu'à l'atelier (outils/art/sols.py). */
+type Fiche = { texture?: string; periode?: number; droite?: boolean; aligne?: boolean; joint?: number[]; teinte?: string; bord?: number; grain?: number };
 const FICHES = liste as Record<string, Fiche>;
 
 // Une matière inconnue se rapproche d'une connue par son nom.
@@ -34,7 +37,7 @@ export function matiere(id: string): Matiere {
   const f: Fiche = FICHES[id] ?? FICHES[proche] ?? {}, base: Fiche = f.texture && FICHES[f.texture] ? FICHES[f.texture]! : {};
   const h = parseInt((f.teinte ?? '#ffffff').slice(1), 16);
   m = {
-    id, texture: base.texture ?? f.texture ?? (FICHES[id] ? id : proche), periode: f.periode ?? base.periode ?? 6, droite: f.droite ?? base.droite ?? false,
+    id, texture: base.texture ?? f.texture ?? (FICHES[id] ? id : proche), periode: f.periode ?? base.periode ?? 6, droite: f.droite ?? base.droite ?? false, aligne: f.aligne ?? base.aligne ?? false,
     teinte: [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255], bord: f.bord ?? base.bord ?? 0.5, grain: f.grain ?? base.grain ?? 0.5
   };
   cache.set(id, m);

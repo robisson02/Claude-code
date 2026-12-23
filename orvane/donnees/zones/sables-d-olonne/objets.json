@@ -76,7 +76,7 @@
     "sousType": "recolte",
     "niveau": 35,
     "prix": 25,
-    "texte": "À consommer le jour même. Heureusement, il en revient un tous les matins.",
+    "texte": "À consommer le jour même. Il en revient un tous les matins.",
     "icone": { "forme": "baies", "couleurs": ["#7A3E1D", "#C98232"] }
   },
   {
@@ -106,7 +106,7 @@
     "sousType": "recolte",
     "niveau": 39,
     "prix": 30,
-    "texte": "Elle n'a pas bu depuis trois étés. Elle brûle d'envie de le dire.",
+    "texte": "Elle n'a pas bu depuis trois étés. Elle brûle de le dire.",
     "icone": { "forme": "buche", "couleurs": ["#C7B08A", "#7D5A38"] }
   },
   {
@@ -186,7 +186,7 @@
     "type": "equipement",
     "niveau": 36,
     "prix": 1090,
-    "texte": "Elle donne une taille de sablier, à condition de se retourner toutes les trois minutes.",
+    "texte": "Une vraie taille de sablier, à condition de se retourner toutes les trois minutes.",
     "icone": { "forme": "cordon", "couleurs": ["#E3B565", "#35C2B8"] },
     "equipement": {
       "emplacement": "ceinture",
@@ -344,7 +344,7 @@
   {
     "id": "feuille-envolee",
     "nom": "Feuille envolée",
-    "texte": "Une page de salade. Il manque le début, la fin, et un filet d'huile.",
+    "texte": "Une page de salade. Il manque la fin, et un filet d'huile.",
     "type": "quete",
     "niveau": 37,
     "prix": 0,

@@ -60,7 +60,7 @@ function action(x: Contexte, a: ActionDialogue, l: Lieu): void {
   if (a.type === 'donner' || a.type === 'prendre') ref(x, c.objets, a.objet, l, 'l\'objet');
   if (a.type === 'boutique') ref(x, c.boutiques, a.boutique, l, 'la boutique');
   if (a.type === 'voyager') ref(x, c.cartes, a.carte, l, 'la carte');
-  if (a.type === 'combat') for (const m of a.groupe) ref(x, c.monstres, m, l, 'le monstre');
+  if (a.type === 'combat') for (const m of a.groupe) if (!c.boss.has(m)) ref(x, c.monstres, m, l, 'le monstre');
 }
 
 function dialogues(x: Contexte): void {

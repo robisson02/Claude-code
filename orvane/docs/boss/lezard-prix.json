@@ -1,0 +1,33 @@
+{
+  "boss": {
+    "element": "F", "faible": "E", "famille": "lezard", "victuailles": 6, "degats": 1.6, "cm": 9, "pas": 4, "ouverture": 1.2, "rideau": 1.5, "fauxFuyant": 1.5,
+    "conservation": { "F": 20, "E": -15 },
+    "texte": "Il bronze toute l'année sur un tas d'étiquettes et change de prix comme on change de peau. Sa queue est toujours en promotion : une achetée, une qui repousse.",
+    "repliques": ["Tout doit disparaître. Surtout vous.", "Ne me faites pas d'ombre !", "Regardez plutôt ma queue, elle est en solde."],
+    "sorts": [
+      "Morsure au rabais | 3 cm, element T : degats 1 | Une petite morsure, mais il t'en compte deux pour le prix d'une.",
+      "Pluie d'étiquettes | 3 cm, 2-6, croix 1, 1 par tour : degats 0.8 | Des étiquettes brûlantes tombent en croix. Aucune n'annonce le vrai prix."
+    ],
+    "gardes": [["brebis-cuit", [0, 1, 2, 2]]],
+    "phases": [
+      ["Prix fort", "Il se dore au soleil.", "De face, tes coups font plus mal ; de dos, ses étiquettes les amortissent. Au soleil, il reprend des forces : pousse-le à l'ombre d'un muret."],
+      ["Prix cassé : −25 %", "Il casse ses prix et abandonne sa queue !", "Sa queue est un leurre : la moitié de ce que tu lui prends le nourrit. Laisse-la sécher."],
+      ["Prix cassé : −50 %", "Moitié prix !", "Deux queues à ne pas frapper. Toutes les quatre manches, le soleil tape : mets-toi à l'ombre dès l'annonce."],
+      ["Prix cassé : −75 %", "Tout doit disparaître !", "Trois queues, un lézard pressé d'en finir. Reste face à lui et ne regarde pas ailleurs."]
+    ],
+    "conseils": [
+      "Frappe-le à la tête juste avant son tour : il oublie de bronzer.",
+      "Repère tout de suite les cases à l'ombre des murets : elles te sauveront au coup de soldes.",
+      "Une queue se dessèche seule en trois manches. Ne gaspille pas un seul sort dessus."
+    ],
+    "defis": ["mecanique sans-queue", "mecanique a-l-ombre", "mecanique sans-pain"]
+  },
+  "invites": {
+    "queue-leurre-leurre": {
+      "role": "melee", "comportement": "immobile", "element": "F", "famille": "lezard", "victuailles": 1.2, "degats": 0.5, "cm": 0, "pas": 0, "xp": 0.1, "ble": 0,
+      "texte": "Une queue de lézard qui a pris son indépendance. Elle se tortille, elle fait de la réclame, et tout le monde la regarde. C'est son métier.",
+      "repliques": ["Frétille, frétille !"],
+      "sorts": ["Coup de fouet | 3 cm : degats 0.1 | Elle gigote dans tous les sens, et parfois elle touche."]
+    }
+  }
+}

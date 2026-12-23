@@ -67,7 +67,8 @@ const VUES: Record<string, () => void | Promise<void>> = {
     void ui.choisir('Où vas-tu ?', [{ id: 'a', texte: 'Le Fournil', detail: 'À 3 cartes, 12 Blé', icone: 'menu-monde' }, { id: 'b', texte: 'La Place aux Miettes', detail: 'À 7 cartes, 28 Blé', icone: 'menu-monde' }, { id: 'c', texte: 'Le Grand Étal', detail: 'Il faut 40 Blé', icone: 'menu-verrou', desactive: true }], { texte: 'Le Four banal est chaud.' }).then(v => { F.reponse = v; });
   },
   bulle() { ui.hudExploration(true); const b = h('div', { style: 'position:absolute;left:60%;top:60%;width:52px;height:52px;border-radius:50%;background:#B4623A' }); document.getElementById('interface')!.append(b); montrerBulle(b, [h('strong', null, 'Fait main'), h('p', null, 'Finir le combat sans manger de Pain de route. Bonus : + 20 % d’XP.')]); },
-  dialogue() { ui.hudExploration(true); void ui.dialogue(PNJ, DIALOGUE).then(() => { F.reponse = 'fini'; }); },
+  /** &pnj=identifiant : un vrai habitant et sa vraie conversation (avec &reel) */
+  dialogue() { ui.hudExploration(true); const vrai = q.has('pnj') ? D.pnj(q.get('pnj')!) : null; void ui.dialogue(vrai ?? PNJ, vrai ? systeme.dialogue(jeu.compte, jeu.artisan, vrai) : DIALOGUE).then(() => { F.reponse = 'fini'; }); },
   chargement() { ui.chargement('On enfourne les Prés-Salés…', q.has('part') ? nb('part', .5) : undefined); },
   exploration() { ui.hudExploration(true); },
   /** &etat= tour | sort | apercu | marche | autre | refus | presse | regarde | ratee ; &boss=lezard-prix ; &sort=3 (rang dans la barre) ; &monstres=4 */
@@ -91,6 +92,9 @@ const VUES: Record<string, () => void | Promise<void>> = {
   },
   /** &ratee, &abandon, &commandeRatee, &fete (zone libérée, succès, bestiaire), &gain=1 (de quoi monter de niveau) */
   addition() { const e = preparer({ monstres: nb('monstres', 4), boss: null, zone: q.get('zone') ?? 'pres-sales', minuteur: false, commande: q.get('commande') ?? 'a-la-chaine' }); if (q.has('gain')) for (const a of jeu.compte.artisans) a.xp += Math.round(systeme.progresNiveau(a).total * .36); conduire(e); servir(e, q); },
+  titre() { void ui.ouvrir('titre'); },
+  /** &pas=metier | allure | nom : les pas suivants s'atteignent par les onglets. */
+  creation() { void ui.ouvrir('titre'); void ui.ouvrir('creation'); document.querySelector<HTMLElement>(`[data-cle="onglet-${q.get('pas') ?? 'metier'}"]`)?.click(); },
   placement() { const e = preparer({ monstres: nb('monstres', 4), boss: q.get('boss'), zone: q.get('zone') ?? 'pres-sales', minuteur: true, commande: q.get('commande') }); F.combat = conduire(e); F.etat = e; }
 };
 

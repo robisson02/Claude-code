@@ -16,13 +16,16 @@ const BOSS: readonly [RegExp, NomEffet | null][] = [
   [/solde|prix|caisse|promo|rire|rica|ticket|monnaie|remise|facture/, 'boss-rire'],
   [/^rate|gache|engourdi|epuis|panne|vide|fond$/, 'malus'],
   [/hurl|rugi|cri\b|grogn|gronde|colere|rage|reveil|demasque|mue|enrage/, 'boss-grondement'],
-  [/etiquette|carte|affiche|contrat|liste|page/, 'page'],
-  [/cloche|sonn|ding|alarme|horloge/, 'tour'],
+  [/mange|avale|croque|devore|morsure|mord|gobe|grignot|rong/, 'croquer'],
+  [/etiquette|carte|affiche|contrat|liste|page|papier/, 'page'],
+  [/cloche|sonn|ding|alarme|horloge/, 'tour'], [/porte|volet|rideau|grille|trappe/, 'porte'],
+  [/eblou|lumi|neon|flash|phare|projecteur/, 'lancer-eclair'],
+  [/carapace|bouclier|armure|coque|blind/, 'bouclier'], [/piege|filet|toile|colle|hamecon/, 'piege-pose'],
   [/feu|flam|brais|brul|four|lave|vapeur/, 'impact-flambee'], [/eau|vague|maree|pluie|lait|creme|sauce|beurre|jus|encre/, 'impact-eaudace'],
   [/eclair|foudre|orage|sucre|glace|cristal|verre/, 'impact-eclair'], [/vent|souffl|farine|fumee|nuage|neige|poudre/, 'impact-souffle'],
   [/terre|sable|roche|eboul|racine|boue|motte/, 'impact-terroir'],
-  [/ruee|charge|coup|ecras|saut|choc|boum|chute|effondr|tombe/, 'choc'],
-  [/mange|avale|croque|devore|morsure|gobe/, 'croquer'], [/appel|renfort|invoqu|ponte|eclos/, 'invocation']
+  [/ruee|charge|coup|ecras|choc|boum|chute|effondr|tombe/, 'choc'], [/pouss|recul|roul|chariot|caddie|gliss/, 'poussee'], [/saut|bond|envol|plonge/, 'bond'],
+  [/appel|renfort|invoqu|ponte|eclos|naiss/, 'invocation'], [/recharge|regener|repas|festin/, 'soin']
 ];
 const effetBoss = (nom: string): NomEffet | null => { const r = BOSS.find(([m]) => m.test(nom)); return r ? r[1] : 'lancer-neutre'; };
 

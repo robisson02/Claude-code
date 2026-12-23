@@ -6,7 +6,7 @@ import { D } from '../../donnees';
 import { iconeObjet, iconeSort, iconeUi } from '../../rendu/icones';
 import { h, type Enfant } from '../dom';
 import { fr } from '../composants';
-import { texteRayon } from './barre';
+import { texteRayon } from './cases';
 import { portraitDe } from './frise';
 import { partie, poserAttribut } from './outils';
 import { texteApercu, type Ligne } from './texte-apercu';

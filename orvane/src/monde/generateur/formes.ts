@@ -52,7 +52,17 @@ export function distanceFosse(f: Fosse, u: number, v: number): number {
   const [s, w] = f.sens === 'NS' ? [v, u] : [u, v], pente = f.axe(s + 0.5) - f.axe(s - 0.5);
   return Math.abs(w - f.axe(s)) / Math.sqrt(1 + pente * pente) - f.demi;
 }
-const coteFosse = (f: Fosse, p: Point): number => ((f.sens === 'NS' ? p[0] - f.axe(p[1]) : p[1] - f.axe(p[0])) >= 0 ? 1 : -1);
+export const coteFosse = (f: Fosse, p: Point): number => ((f.sens === 'NS' ? p[0] - f.axe(p[1]) : p[1] - f.axe(p[0])) >= 0 ? 1 : -1);
+
+/** Écarte un point de la rivière, du côté voulu : un chemin longe la rive, il ne tombe pas à l'eau. */
+export function surLaRive(e: Ebauche, p: Point, cote: number, marge: number): Point {
+  const f = e.fosse;
+  if (!f) return p;
+  const ns = f.sens === 'NS', s = ns ? p[1] : p[0], w = ns ? p[0] : p[1], pente = f.axe(s + 0.5) - f.axe(s - 0.5), besoin = (f.demi + marge) * Math.sqrt(1 + pente * pente);
+  if ((w - f.axe(s)) * cote >= besoin) return p;
+  const q = f.axe(s) + cote * besoin;
+  return ns ? [borne(q, -UM, UM), s] : [s, borne(q, 0, VM)];
+}
 
 /** Points de passage pour aller de a à b par-dessus la rivière : un pont droit (ou un gué), partagé si l'un est déjà tout près. */
 export function franchir(e: Ebauche, a: Point, b: Point): Point[] {
@@ -101,11 +111,19 @@ export function franchir(e: Ebauche, a: Point, b: Point): Point[] {
   return sensDe(passage);
 }
 
-/** Creuse le lit ; les ponts, les chemins et les sorties restent. */
+/** Creuse le lit ; les ponts et les sorties restent. Un chemin qui déborde n'en garde que les bords : là où il barrerait tout le lit, il devient un gué (ou des planches). */
 export function creuserFosse(e: Ebauche): void {
   const f = e.fosse, { t } = e;
   if (!f) return;
-  for (const i of CASES) if (!t.a(i, RESERVE) && distanceFosse(f, CU[i]!, CV[i]!) <= 0) t.t[i] = f.vide ? VIDE : EAU;
+  for (const i of CASES) {
+    const d = distanceFosse(f, CU[i]!, CV[i]!);
+    if (d > 0 || t.t[i] !== SOL) continue;
+    if (!t.a(i, RESERVE)) t.t[i] = f.vide ? VIDE : EAU;
+    else if (d < -0.7 && !t.a(i, PONT | GUE | SORTIE)) {
+      t.marquer(i, f.vide ? PONT : GUE);
+      if (f.vide) e.travaux.push(() => { if (t.t[i] === SOL) t.franche[i] = matiereDuPont(e.ctx.biome.style); });
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

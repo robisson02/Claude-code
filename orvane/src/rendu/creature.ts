@@ -8,8 +8,10 @@ export type Anim = 'repos' | 'marche' | 'attaque' | 'incantation' | 'coup' | 'ch
 /** Une vue peinte : où elle est dans sa texture, et combien elle mesure dans le monde. */
 export interface Vue { cle: string; x: number; y: number; w: number; h: number; tl: number; th: number; piedX: number; base: number }
 export interface Apparence {
-  /** De face (regarde en bas à gauche), et de dos (regarde en haut à droite) si elle existe. */
+  /** De face (regarde en bas à gauche), et de dos si elle existe. */
   avant: Vue; arriere?: Vue;
+  /** Où regarde le dos peint : en haut à droite (NE, par défaut) ou en haut à gauche (NO : les artisans). */
+  dosVers?: 'NE' | 'NO';
   /** Hauteur dans le monde. */
   hauteur: number;
   /** Rythme : 1 = homme, plus petit = plus lourd. */
@@ -68,8 +70,8 @@ export class Corps {
   private choisirVue(): void {
     const a = this.apparence, dos = (this.direction === 'NE' || this.direction === 'NO') && a.arriere;
     this.vue = dos ? a.arriere! : a.avant;
-    // Face peinte vers SO, dos peint vers NE.
-    this.miroir = dos ? this.direction === 'NO' : this.direction === 'SE' || this.direction === 'NE';
+    // Face peinte vers SO ; dos peint vers NE ou NO.
+    this.miroir = dos ? this.direction !== (a.dosVers ?? 'NE') : this.direction === 'SE' || this.direction === 'NE';
     if (this.maille.texture.key !== this.vue.cle) { this.maille.setTexture(this.vue.cle); this.ombre.setTexture(this.vue.cle); }
     this.poserTexture();
   }

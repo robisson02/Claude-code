@@ -1,8 +1,10 @@
 // Petites pièces communes aux panneaux de l'artisan.
 import type { Resultat } from '../../../types/api';
 import { message } from '../../../noyau/bus';
-import { ajouter, h, type Enfant } from '../../dom';
-import { fr, prix } from '../../composants';
+import { nombre } from '../../../noyau/textes';
+import { iconeUi } from '../../../rendu/icones';
+import { ajouter, h, remplacer, type Enfant } from '../../dom';
+import { fr, prix, quantite } from '../../composants';
 import type { Contexte } from '../../panneaux';
 
 /** L'état du panneau, avec ses valeurs de départ : il se garde d'un rendu à l'autre. */
@@ -12,7 +14,7 @@ export function etatDe<T extends object>(c: { etat: Record<string, unknown> }, d
 }
 /** Dit ce qu'une action a donné : la raison d'un refus, ou la réussite. */
 export function dire(r: Resultat, reussite?: string): boolean {
-  if (!r.ok) message(r.raison ?? 'Ce n’est pas possible pour le moment.', 'refus');
+  if (!r.ok) message(fr(r.raison ?? 'Ce n’est pas possible pour le moment.'), 'refus');
   else if (reussite) message(fr(reussite), 'succes');
   return r.ok;
 }
@@ -42,6 +44,32 @@ export const choix = <T extends string>(etiquette: string, liste: readonly (read
 
 /** Le Blé qu'on a sur soi. */
 export const bourse = (n: number, titre = 'Ton Blé'): HTMLElement => h('span.bourse', { title: titre }, h('span.lu', null, `${titre} : `), prix(n));
+
+// Un champ se valide quand on le quitte, souvent en touchant déjà un bouton : on laisse ce toucher aboutir avant de redessiner, sinon il se perd.
+let appuye = false;
+for (const [n, v] of [['pointerdown', true], ['pointerup', false], ['pointercancel', false]] as const) addEventListener(n, () => { appuye = v; }, true);
+const apresToucher = (f: () => void): void => { if (appuye) addEventListener('pointerup', () => setTimeout(f), { once: true, capture: true }); else setTimeout(f); };
+
+/** `poser` retient la valeur, `suivre` met à jour ce qui en dépend pendant la frappe, `redessiner` refait le tout une fois la valeur validée. */
+interface Saisie { cle: string; poser: (n: number) => void; suivre?: () => void; redessiner: () => void }
+/** Le compteur commun, qui suit la frappe. */
+export function compter(valeur: number, max: number, o: Saisie): HTMLElement {
+  const q = quantite(valeur, max, n => { o.poser(n); apresToucher(o.redessiner); }, { cle: o.cle });
+  q.querySelector('input')!.addEventListener('input', e => { o.poser(Math.max(1, Math.min(max, Math.round(Number((e.target as HTMLInputElement).value)) || 1))); o.suivre?.(); });
+  return q;
+}
+/** Une somme de Blé à taper, avec des raccourcis. */
+export function saisieBle(etiquette: string, valeur: number, max: number, raccourcis: readonly (readonly [string, number])[], o: Saisie): HTMLElement {
+  const borner = (n: number) => Math.max(1, Math.min(max, Math.round(n) || 1)), lire = (e: Event) => o.poser(borner(Number((e.target as HTMLInputElement).value.replace(/\D/g, ''))));
+  return h('div.saisie-ble', { role: 'group', 'aria-label': etiquette },
+    h('label.saisie-ble__champ', null, h('span.lu', null, etiquette), h('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off', value: nombre(valeur), data: { cle: o.cle }, onfocus: (e: Event) => (e.target as HTMLInputElement).select(), oninput: (e: Event) => { lire(e); o.suivre?.(); }, onchange: (e: Event) => { lire(e); apresToucher(o.redessiner); } }), iconeUi('ui-ble', 22)),
+    raccourcis.map(([texte, n]) => h('button.saisie-ble__court', { type: 'button', 'aria-pressed': String(borner(n) === valeur), data: { cle: `${o.cle}-${texte}` }, onclick: () => { o.poser(borner(n)); o.redessiner(); } }, texte)));
+}
+/** Change le texte d'un bouton sans le refaire. */
+export const retexter = (b: HTMLElement, texte: Enfant): void => remplacer(b.querySelector('.bouton__texte')!, texte);
+
+/** Le prix écrit sur un bouton. */
+export const aPayer = (n: number): HTMLElement => h('span.a-payer', null, prix(n));
 
 /** Appui simple, ou répété tant qu'on garde le doigt dessus, de plus en plus vite : `agir` reçoit le pas et dit s'il reste à faire. */
 export function repeter(b: HTMLElement, agir: (pas: number) => boolean): void {
@@ -75,4 +103,15 @@ export function deuxColonnes(c: Pick<Contexte<unknown>, 'corps' | 'quitter' | 'r
   oeil.observe(c.corps);
   c.quitter(() => oeil.disconnect());
   return large;
+}
+/** Refait un morceau d'écran ; la pièce qui avait le clavier le garde. */
+export function refaire(hote: HTMLElement, enfants: Enfant): void {
+  const actif = document.activeElement as HTMLElement | null, cle = actif && hote.contains(actif) ? actif.dataset.cle : undefined;
+  remplacer(hote, enfants);
+  if (cle) hote.querySelector<HTMLElement>(`[data-cle="${CSS.escape(cle)}"]`)?.focus({ preventScroll: true });
+}
+/** Refait le pied du panneau sans redessiner le reste (le noyau ne le montre ou ne le cache qu'au rendu complet). */
+export function remplirPied(c: Pick<Contexte<unknown>, 'pied'>, enfants: Enfant): void {
+  refaire(c.pied, enfants);
+  c.pied.hidden = !c.pied.childNodes.length;
 }

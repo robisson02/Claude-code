@@ -15,14 +15,16 @@ export function verifierComptes(x: Contexte): void {
     const l = e.lieu, zone = e.id, k = c.casting.get(zone);
     const deZone = <T>(t: Table<T>): Entree<T>[] => [...t.values()].filter(d => d.zone === zone);
     if (k) {
-      const present = (table: ReadonlyMap<string, Entree<unknown>>, d: { id: string; nom: string } | undefined, quoi: string, fichier: string) => {
+      const present = (table: ReadonlyMap<string, Entree<unknown>>, d: { id: string; nom: string } | undefined, quoi: string, fichier: string, correction = 'Tout le casting sera peint : écris sa fiche.') => {
         if (!d) return;
         const t = table.get(d.id), nom = (t?.def as { nom?: string } | undefined)?.nom;
-        if (!t) r.avertir('comptes', { zone, fichier: `zones/${zone}/${fichier}.json`, ou: d.id }, `${quoi} « ${d.nom} » (${d.id}) du casting manque`, 'Tout le casting sera peint : écris sa fiche.');
+        if (!t) r.avertir('comptes', { zone, fichier: `zones/${zone}/${fichier}.json`, ou: d.id }, `${quoi} « ${d.nom} » (${d.id}) du casting manque`, correction);
         else if (nom !== undefined && nom !== d.nom) r.avertir('comptes', champ(t.lieu, 'nom'), `« ${nom} », mais le casting dit « ${d.nom} »`, 'Reprends le nom du casting : il est définitif.');
       };
       for (const m of adversaires(k)) { present(c.monstres, m, 'le monstre', 'monstres'); present(c.objets, m.ressource, 'la ressource', 'objets'); }
-      for (const m of k.invites ?? []) present(c.monstres, m, 'l\'invité', 'monstres');
+      // Un invité arrive avec la mécanique de son boss, ou prête ses traits à un Commis.
+      const traits = new Set([...c.monstres.values(), ...c.boss.values()].flatMap(m => (m.sain && m.zone === zone ? m.def.sorts.flatMap(s => s.effets.map(b => b.commis?.dessin)) : [])));
+      if (bossDe(k).some(b => x.mecaniques.includes(b.id))) for (const m of k.invites ?? []) if (!traits.has(m.id)) present(c.monstres, m, 'l\'invité', 'monstres', `Décris-le avec son boss, dans docs/boss/${bossDe(k)[0]!.id}.json (« invites »).`);
       for (const b of bossDe(k)) { present(c.boss, b, 'le boss', 'boss'); present(c.objets, b.ressource, 'la ressource du boss', 'objets'); }
       for (const p of k.recoltes ?? []) { present(c.recoltes, p, 'le point de récolte', 'recoltes'); present(c.objets, p.objet, 'la récolte', 'objets'); }
       for (const p of k.cartes ?? []) present(c.cartes, p, 'la carte', 'zone');

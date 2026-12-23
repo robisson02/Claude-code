@@ -42,8 +42,8 @@ function creer(): Hud {
   const profil = h('button.profil', { type: 'button', onclick: () => ouvrir('artisan') }, h('span.medaillon', null, portrait, h('span.medaillon__cadre'), niveau), h('span.profil__texte', null, nom, vie, xp));
   const equipe = h('div.equipe', { role: 'group', 'aria-label': 'Ta brigade' });
   // --- En haut à droite : le lieu, l'heure, la bourse ---
-  const pays = h('strong.lieu__nom'), coord = h('span.lieu__coord'), astre = h('span.lieu__astre', { 'aria-hidden': 'true' }), heure = h('span'), ble = h('span.lieu__ble');
-  const lieu = h('button.lieu', { type: 'button', onclick: () => ouvrir('carte') }, pays, h('span.lieu__ligne', null, coord, h('span.lieu__heure', null, astre, heure)), ble);
+  const pays = h('strong.lieu__nom'), coord = h('span.lieu__coord'), astre = h('span.lieu__astre', { 'aria-hidden': 'true' }), heure = h('span'), ciel = h('span.lieu__heure', null, astre, heure), ble = h('span.lieu__ble');
+  const lieu = h('button.lieu', { type: 'button', onclick: () => ouvrir('carte') }, pays, h('span.lieu__ligne', null, coord, ciel), ble);
   // --- La quête suivie ---
   const suivi = h('button.suivi', { type: 'button', onclick: () => ouvrir('quetes', jeu.artisan.queteSuivie ? { quete: jeu.artisan.queteSuivie } : {}) });
   // --- La barre ---
@@ -82,16 +82,17 @@ function creer(): Hud {
       type: 'button', 'aria-label': `${x.nom}, niveau ${x.niveau}`, data: { cle: `equipier-${x.id}` }, style: { '--vie': Math.min(1, x.victuailles / systeme.caracteristiques(x).victuaillesMax) }, onclick: () => ouvrir('brigade')
     }, h('span.equipier__portrait', null, portraitArtisan(x, 34)))));
 
-    const { carte } = a.position, zone = D.existe('carte', carte) ? monde.zoneDe(carte) : null, xy = compte.options.coordonnees ? monde.coordonnees(carte) : null, t = monde.heure(compte.monde.temps);
-    poserTexte(pays, fr(zone?.nom ?? 'Orvane'));
-    const donjon = compte.monde.donjonEnCours, salles = donjon && D.existe('donjon', donjon.donjon) ? D.donjon(donjon.donjon).salles.length + 1 : 0;
-    poserTexte(coord, xy ? `[${xy.map(n => String(n).replace('-', '−')).join(', ')}]` : donjon && salles ? fr(`Salle ${donjon.salle + 1} sur ${salles}`) : '');
+    const { carte } = a.position, zone = D.existe('carte', carte) ? monde.zoneDe(carte) : null, xy = compte.options.coordonnees ? monde.coordonnees(carte) : null, t = monde.heure(compte.monde.temps), v = systeme.visite(compte), donjon = v?.dedans ? v : null, endroit = fr(donjon?.donjon.nom ?? zone?.nom ?? 'Orvane');
+    poserTexte(pays, endroit);
+    poserTexte(coord, donjon ? donjon.type === 'boss' ? 'Salle du boss' : fr(`Salle ${Math.min(donjon.salle + 1, donjon.total)} sur ${donjon.total}`) : xy ? `[${xy.map(n => String(n).replace('-', '−')).join(', ')}]` : '');
+    // Dans un donjon, pas de ciel : la place va au numéro de la salle.
+    ciel.hidden = !!donjon;
     poserTexte(heure, fr(`${Math.floor(t.heure)} h`));
     poserAttribut(astre, 'data-moment', t.moment);
     // Le soleil fait sa course de 6 h à 21 h ; la lune prend la suite.
     poserStyle(astre, '--course', String(Math.round(((t.heure + 24 - 6) % 24) / 15 * 100) / 100));
     dBle(String(a.ble), () => [nombreCourt(a.ble), iconeUi('ui-ble', 22), h('span.lu', null, ' Blé')]);
-    poserAttribut(lieu, 'aria-label', `${zone?.nom ?? 'Orvane'}${xy ? `, coordonnées ${xy.join(', ')}` : ''}, ${Math.floor(t.heure)} heures, ${MOMENTS[t.moment]}. ${nombre(a.ble)} Blé. Ouvrir la carte`);
+    poserAttribut(lieu, 'aria-label', `${endroit}${donjon ? `, ${coord.textContent}` : xy ? `, coordonnées ${xy.join(', ')}` : ''}, ${Math.floor(t.heure)} heures, ${MOMENTS[t.moment]}. ${nombre(a.ble)} Blé. Ouvrir la carte`);
     majQuete(a);
     for (const o of outils) {
       const n = o.compte(a);

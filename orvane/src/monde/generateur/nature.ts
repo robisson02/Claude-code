@@ -2,7 +2,7 @@
 import type { Bord } from '../../types/commun';
 import { type Arene, type Ebauche, pointSortie } from './ebauche';
 import { borne } from './geometrie';
-import { creuserFosse, franchir } from './formes';
+import { coteFosse, creuserFosse, franchir, surLaRive } from './formes';
 import { ARENE, CHEMIN } from './toile';
 import { type Point, courbe, distanceTrace, ondule } from './traces';
 
@@ -42,7 +42,8 @@ export function tracerChemins(e: Ebauche, o: { ondulation?: number; large?: (bor
     const pont = franchir(e, de, vers), etapes: Point[] = [de, ...pont, vers], points: Point[] = [];
     // Sur un pont on file droit ; ailleurs on ondule.
     for (let k = 0; k < etapes.length - 1; k++) {
-      const seg = pont.length === 2 && k === 1 ? [etapes[k]!, etapes[k + 1]!] : ondule(alea, etapes[k]!, etapes[k + 1]!, droit ? 0.4 : o.ondulation ?? 2.2, 1);
+      const tablier = pont.length === 2 && k === 1, cote = e.fosse ? coteFosse(e.fosse, k ? vers : de) : 0;
+      const seg = tablier ? [etapes[k]!, etapes[k + 1]!] : ondule(alea, etapes[k]!, etapes[k + 1]!, droit ? 0.4 : o.ondulation ?? 2.2, 1).map(p => surLaRive(e, p, cote, w + 0.5));
       points.push(...(k ? seg.slice(1) : seg));
     }
     tirer(points.map(([u, v]) => [borne(u, -12.5, 12.5), borne(v, 2, 52)]), w, peint);
@@ -51,7 +52,7 @@ export function tracerChemins(e: Ebauche, o: { ondulation?: number; large?: (bor
   if (haute) relier([haute.u, haute.v], c, demi, false, !o.routes || donjon);
   if (basse) relier([basse.u, basse.v], c, demi, false, !o.routes);
   for (const s of ctx.sorties) {
-    const ns = s.bord === 'N' || s.bord === 'S', grand = a('croisement') || a(ns ? 'chemin-NS' : 'chemin-EO'), w = demi * (o.large?.(s.bord) ?? (grand ? 1.3 : 1)), bord = pointSortie(s, -1), pas = pointSortie(s, 4);
+    const ns = s.bord === 'N' || s.bord === 'S', grand = a('croisement') || a(ns ? 'chemin-NS' : 'chemin-EO'), w = demi * (o.large?.(s.bord) ?? (grand ? 1.3 : 1)), bord = pointSortie(s, -1), pas = e.fosse ? surLaRive(e, pointSortie(s, 4), coteFosse(e.fosse, bord), w + 0.5) : pointSortie(s, 4);
     const but = grand || o.routes ? centre : s.bord === 'N' && haute && !donjon ? haute : s.bord === 'S' && basse ? basse : centre;
     tirer([bord, pas], w * 1.02);
     relier(pas, [but.u, but.v], w, grand || !!o.routes);

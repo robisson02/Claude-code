@@ -9,6 +9,13 @@ export function enBalade(c: Compte, q: URLSearchParams): void {
   c.monde.cartesVues = zone.cartes.slice(0, 4).map(k => k.id);
   c.artisans.forEach((x, i) => { x.position = { carte: q.get('carte') ?? village.id, case: [6, 6], regard: 'SE' }; x.ble = 12450; x.victuailles = Math.round(systeme.caracteristiques(x).victuaillesMax * (1 - .22 * (i + 1))); });
   if (!a) return;
+  // &donjon=1 (deuxième salle) ou &donjon=boss
+  const donjon = D.tout.donjons.find(d => d.zone === zone.id) ?? D.tout.donjons[0];
+  if (q.has('donjon') && donjon) {
+    const n = q.get('donjon') === 'boss' ? donjon.salles.length : Number(q.get('donjon'));
+    c.monde.donjonEnCours = { donjon: donjon.id, salle: n, difficulte: 0, debut: 0 } as never;
+    for (const x of c.artisans) x.position.carte = (donjon.salles[n]?.carte ?? donjon.sallesBoss).id;
+  }
   a.xp += Math.round(systeme.progresNiveau(a).total * .63);
   for (const [ref, n] of [['pain-de-route', 4], ['mie-tendre', 2]] as const) if (D.existe('objet', ref)) systeme.recevoir(c, a, [{ uid: ref, ref, n, nouveau: true }]);
   const quete = D.tout.quetes.find(k => k.zone === zone.id);

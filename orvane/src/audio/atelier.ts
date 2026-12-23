@@ -234,13 +234,15 @@ export class Atelier {
       const h = alea.suivant(), f = c.f[0] * (c.f[1] / c.f[0]) ** h, tient = c.tient[1] + (c.tient[0] - c.tient[1]) * h * alea.suivant() ** 0.5;
       const v = 0.12 + 0.88 * alea.suivant() ** (c.ecart ?? 2.2), debut = Math.floor(u * c.d * sr), n = Math.min(x.length - debut, Math.floor(tient * 6 * sr)), w = (2 * Math.PI * f) / sr;
       const montee = Math.max(3, (genre === 'paille' ? tient * 0.5 : genre === 'bulle' ? 0.0008 : 0.00012) * sr), phase = genre === 'sec' ? alea.suivant() * 6.28 : 0;
-      let p = phase, q = 0;
-      for (let k = 0; k < n; k++) {
-        const e = Math.exp(-k / (tient * sr)) * Math.min(1, k / montee) * v;
-        if (genre === 'bulle') { p += w * (1 + 0.16 * (k / (tient * sr))); x[debut + k]! += Math.sin(p) * e; }
-        else if (genre === 'verre') { p += w; q += w * 2.32; x[debut + k]! += (Math.sin(p) + 0.4 * Math.sin(q) * Math.exp(-k / (tient * sr))) * e * 0.7; }
-        else if (genre === 'paille') { q += (alea.suivant() * 2 - 1 - q) * 0.75; x[debut + k]! += q * e; }
-        else { p += w; x[debut + k]! += (Math.sin(p) * 0.55 + (alea.suivant() - 0.5) * 0.9) * e; }
+      // Sinus et extinctions par récurrence : dix fois moins de calcul qu'un sinus par échantillon.
+      const meurt = Math.exp(-1 / (tient * sr)), c1 = 2 * Math.cos(w), c2 = 2 * Math.cos(w * 2.32);
+      let e = v, e2 = 1, p = 0, q = 0, s1 = Math.sin(phase), s0 = Math.sin(phase - w), r1 = 0, r0 = Math.sin(-w * 2.32);
+      for (let k = 0; k < n; k++, e *= meurt) {
+        const g = k < montee ? (e * k) / montee : e;
+        if (genre === 'bulle') { p += w * (1 + 0.16 * (k / (tient * sr))); x[debut + k]! += Math.sin(p) * g; continue; }
+        if (genre === 'paille') { q += (alea.suivant() * 2 - 1 - q) * 0.75; x[debut + k]! += q * g; continue; }
+        const s = c1 * s1 - s0; s0 = s1; s1 = s;
+        if (genre === 'verre') { const r = c2 * r1 - r0; r0 = r1; r1 = r; x[debut + k]! += (s + 0.4 * r * e2) * g * 0.7; e2 *= meurt; } else x[debut + k]! += (s * 0.55 + (alea.suivant() - 0.5) * 0.9) * g;
       }
     }
     let max = 0;
@@ -294,18 +296,19 @@ export class Atelier {
   // --- La pièce, le corps -------------------------------------------------------------------------------------------
 
   private reponse(duree: number, clarte: number): AudioBuffer {
-    const { ctx } = this, sr = ctx.sampleRate, n = Math.ceil(duree * sr), b = ctx.createBuffer(this.stereo ? 2 : 1, n, sr);
+    // Coupée aux trois quarts : le reste, 40 dB plus bas, ne s'entend plus et coûte autant à calculer.
+    const { ctx } = this, sr = ctx.sampleRate, tout = duree * sr, n = Math.ceil(tout * 0.75), b = ctx.createBuffer(this.stereo ? 2 : 1, n, sr);
     for (let c = 0; c < b.numberOfChannels; c++) {
       const x = b.getChannelData(c), retard = Math.floor(sr * this.entre(0.004, 0.009));
-      let y = 0;
-      for (let i = retard; i < n; i++) {
-        const u = (i - retard) / n, k = Math.min(1, ((2 * Math.PI * clarte) / sr) * (1 - 0.75 * u));
-        y += ((this.alea.suivant() * 2 - 1) * Math.exp(-6.2 * u) * Math.min(1, (i - retard) / (sr * 0.003)) - y) * k;
+      const meurt = Math.exp(-6.2 / tout), ouvre = (2 * Math.PI * clarte) / sr, montee = sr * 0.003;
+      let y = 0, v = 1;
+      for (let i = retard, j = 0; i < n; i++, j++, v *= meurt) {
+        y += ((this.alea.suivant() * 2 - 1) * (j < montee ? (v * j) / montee : v) - y) * Math.min(1, ouvre * (1 - (0.75 * j) / tout));
         x[i] = y;
       }
       for (let e = 0; e < 5; e++) { const i = Math.floor(sr * this.entre(0.006, Math.min(0.045, duree * 0.4))); if (i < n) x[i]! += this.entre(-0.5, 0.5); }
       let e = 0;
-      for (let i = 0; i < n; i++) { if (i >= n - 64) x[i]! *= (n - 1 - i) / 64; e += x[i]! * x[i]!; }
+      for (let i = 0; i < n; i++) { if (i >= n - 480) x[i]! *= (n - 1 - i) / 480; e += x[i]! * x[i]!; }
       for (let i = 0; i < n; i++) x[i]! /= Math.sqrt(e);
     }
     return b;

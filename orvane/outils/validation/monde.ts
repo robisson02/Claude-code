@@ -113,8 +113,9 @@ function decorConnu(x: Contexte, z: ZoneDef, id: string, l: Lieu): void {
   if (!k?.decors || k.decors.some(d => d.id === id) || x.dessinsCommuns.has(id)) return;
   x.r.avertir('dessin', l, `aucun dessin prévu pour le décor « ${id} »`, `Décors du casting : ${k.decors.map(d => d.id).join(', ')}.`);
 }
+/** Dans le donjon, en garde, dans un dialogue ; ou invité du casting, que son boss appelle. */
 const sertAilleurs = (x: Contexte, id: string): boolean =>
-  [...x.c.donjons.values()].some(d => d.sain && d.def.salles.some(s => s.groupes.some(g => g.includes(id)))) || [...x.c.boss.values()].some(b => b.sain && (b.def.gardes.some(g => g.monstre === id) || b.id === id))
+  [...x.c.casting.values()].some(k => k.invites?.some(i => i.id === id)) || [...x.c.donjons.values()].some(d => d.sain && d.def.salles.some(s => s.groupes.some(g => g.includes(id)))) || [...x.c.boss.values()].some(b => b.sain && (b.def.gardes.some(g => g.monstre === id) || b.id === id))
   || [...x.c.dialogues.values()].some(d => d.sain && d.def.noeuds.some(n => n.reponses.some(q => q.actions?.some(a => a.type === 'combat' && a.groupe.includes(id)))));
 
 function donjons(x: Contexte): void {

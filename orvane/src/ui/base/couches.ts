@@ -24,6 +24,18 @@ export function installerCouches(racine: HTMLElement): void {
   installerPanneaux(racine);
   poser('boites'); poser('annonces'); poser('attente');
   surPanneau(nom => fenetre('panneaux', nom !== null));
+  racine.addEventListener('keydown', choisirAuxFleches);
+}
+
+const PAS: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+/** Dans tout groupe de choix (role="radiogroup"), les flèches passent d'un choix à l'autre. */
+function choisirAuxFleches(e: KeyboardEvent): void {
+  const pas = PAS[e.key], moi = pas ? (e.target as Element).closest<HTMLElement>('[role="radio"]') : null, groupe = moi?.closest('[role="radiogroup"]');
+  if (!pas || !moi || !groupe) return;
+  const tous = [...groupe.querySelectorAll<HTMLElement>('[role="radio"]')].filter(x => x === moi || x.getAttribute('aria-disabled') !== 'true');
+  e.preventDefault(); e.stopPropagation();
+  const suivant = tous[(tous.indexOf(moi) + pas + tous.length) % tous.length]!;
+  suivant.focus(); suivant.click();
 }
 
 /** Ce que le HUD laisse au terrain, en pixels depuis chaque bord : la scène y centre sa caméra. Compte les pièces marquées `data-occupe`. */

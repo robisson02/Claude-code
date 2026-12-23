@@ -43,8 +43,8 @@ export const adaptationBoss = (brigade: number): number => CONST.ADAPTATION_BOSS
  * bien plus lourd que tout le reste). Les échelles de Victuailles et de dégâts de la difficulté passent par les options du
  * combat (voir serviceDuSoir), jamais ici : elles ne peuvent pas compter deux fois.
  */
-export function groupeBoss(boss: BossDef, brigade: number, opts: { difficulte?: number } = {}): MonstreCombat[] {
-  const nb = borne(Math.round(brigade) || 1, 1, 4), f = adaptationBoss(nb), difficulte = opts.difficulte ?? 0, niveau = boss.niveaux[1];
+export function groupeBoss(boss: BossDef, brigade: number, opts: { difficulte?: number; niveau?: number } = {}): MonstreCombat[] {
+  const nb = borne(Math.round(brigade) || 1, 1, 4), f = adaptationBoss(nb), difficulte = opts.difficulte ?? 0, niveau = borne(opts.niveau ?? boss.niveaux[1], boss.niveaux[0], boss.niveaux[1]);
   const groupe = [instancierMonstre(boss, niveau, boss.id, { victuailles: f, degats: f })];
   boss.gardes.forEach((g, rang) => {
     if (!D.existe('monstre', g.monstre)) return;

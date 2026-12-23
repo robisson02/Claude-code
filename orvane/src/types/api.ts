@@ -22,7 +22,7 @@ export interface ModuleCombat {
   /** Monstre prêt au combat : courbes appliquées à sa fiche au niveau donné (facteur : adaptation à la brigade). */
   instancierMonstre(def: MonstreDef | BossDef, niveau: number, uid: string, opts?: { victuailles?: number; degats?: number }): MonstreCombat;
   /** Gardes d'un boss selon la brigade, et facteurs du boss (0,45 / 0,7 / 0,85 / 1). */
-  groupeBoss(boss: BossDef, brigade: number, opts?: { difficulte?: number }): MonstreCombat[];
+  groupeBoss(boss: BossDef, brigade: number, opts?: { difficulte?: number; niveau?: number }): MonstreCombat[];
   /** Convertit une carte jouable en carte de combat (toute la carte ; départs autour du groupe). */
   carteDeCombat(carte: CarteJouable, autour: Case): CarteCombat;
   // Actions : voir API.md §5, mêmes noms et mêmes règles.

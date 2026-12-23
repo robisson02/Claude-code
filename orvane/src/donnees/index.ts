@@ -5,7 +5,7 @@ import { construire, type Contenu, type Fichiers } from './charge';
 let fichiers: Fichiers = {};
 try {
   // Remplacé par Vite à la construction (et par vitest) ; absent dans les outils Node, qui appellent installer().
-  fichiers = import.meta.glob('../../donnees/**/*.json', { eager: true, import: 'default' });
+  fichiers = import.meta.glob(['../../donnees/communs/*.json', '../../donnees/sorts/*.json', '../../donnees/zones/*/*.json'], { eager: true, import: 'default' });
 } catch { /* outils Node : voir outils/charge-disque.ts */ }
 
 let contenu: Contenu = construire(fichiers);

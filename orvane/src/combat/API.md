@@ -96,7 +96,7 @@ combat.finDuTour(etat, 'moi');
 | Fonction | Renvoie | Notes |
 |---|---|---|
 | `creerCombat(options)` | `etat` | |
-| `instancierMonstre(def, niveau, uid, { victuailles, degats })`, `groupeBoss(boss, brigade, { difficulte })` | monstre(s) | |
+| `instancierMonstre(def, niveau, uid, { victuailles, degats })`, `groupeBoss(boss, brigade, { difficulte, niveau })` (`niveau` : pour un boss sans niveau fixe) | monstre(s) | |
 | `carteDeCombat(carte, autour)` | carte | toute la carte ; les cases inaccessibles ne servent jamais de départ |
 | `placer`, `choisirCommande`, `choisirBonusCommande`, `pret`, `commencer` | action | Mise en place. `placer` sur la case d'un allié : ils échangent |
 | `actif(etat)` | id ou `null` | |

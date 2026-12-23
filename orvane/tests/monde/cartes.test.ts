@@ -6,9 +6,10 @@ import { decorsMalPlaces } from '../../src/monde/generateur/finitions';
 import { indice } from '../../src/monde/generateur/geometrie';
 import { STYLES } from '../../src/monde/generateur/styles';
 import { GUE, PONT } from '../../src/monde/generateur/toile';
+import { Vue } from '../../src/monde/generateur/vue';
 import { contexteDe, noeud } from '../../src/monde/graphe';
 import type { Case } from '../../src/types/commun';
-import { atteintes, cle, couvre, installerEssai, terrain, toutesLesCases } from './outils';
+import { atteintes, cle, couvre, installerEssai, partCachee, terrain, toutesLesCases } from './outils';
 import { ZONES_ESSAI } from './zones';
 
 const TRAITS = ['riviere-NS', 'riviere-EO', 'chemin-NS', 'chemin-EO', 'croisement', 'place', 'clairiere', 'bosquet', 'champs', 'ruines', 'rochers', 'falaise-N', 'falaise-S', 'lac', 'pont',
@@ -103,7 +104,7 @@ describe('toutes les cartes', () => {
       if (c.pnj.map(p => p.id).sort().join() !== ctx.pnj.map(p => p.id).sort().join()) return 'PNJ manquants';
       if (c.passages.length !== ctx.passages.length) return 'passages manquants';
       const voulu = ctx.recoltes.reduce((s, r) => s + r.n, 0);
-      return c.recoltes.length < voulu * 0.6 ? `${c.recoltes.length} récoltes sur ${voulu}` : undefined;
+      return c.recoltes.length < voulu ? `${c.recoltes.length} récoltes sur ${voulu}` : undefined;
     })).toEqual([]);
   });
 
@@ -141,6 +142,32 @@ describe('toutes les cartes', () => {
   });
 
   it('se font en moins de 60 ms en moyenne', () => { expect(temps / ids.length).toBeLessThan(60); });
+});
+
+describe('ce que le joueur voit', () => {
+  it('habitants, groupes, passages et récoltes ne sont pas cachés derrière un arbre ou une maison', () => {
+    let genees = 0, toutes = 0;
+    expect(partout((d) => {
+      const c = d.carte, trop = (quoi: string, q: Case, l: number, h: number, max: number): string | undefined => { const p = partCachee(d, q, l, h); return p > max ? `${quoi} en (${q}) caché à ${Math.round(p * 100)} %` : undefined; };
+      for (const r of c.recoltes) { toutes++; if (partCachee(d, r.eau ?? r.case, 40, 40) > 0.55) genees++; }
+      return c.pnj.map(p => trop(p.id, p.case, 40, 84, 0.5)).concat(c.groupes.map(g => trop(g.uid, g.maison, 60, 70, 0.5)), c.passages.map(p => trop(p.passage.id, p.case, 50, 70, 0.55)), c.recoltes.map(r => trop(r.uid, r.eau ?? r.case, 40, 40, 0.8))).find(Boolean);
+    })).toEqual([]);
+    expect(genees / toutes).toBeLessThan(0.01);
+  });
+
+  it('un arbre cache ce qui est derrière son feuillage, pas ce qui est à côté ni devant ; l\'enlever dégage la vue', () => {
+    const { ebauche: e } = genererEnDetail(contexteDe('pres.carte-1')), { t } = e, i = indice(20, 20);
+    t.poses.length = 0; t.dessus.fill(0); t.relief.fill(0);
+    t.poses.push({ id: 'arbre', genre: 'arbre', garde: false, i, bloquant: true, hauteur: 2.2, echelle: 1, miroir: false, dx: 0, dy: 0, variante: 0, ex: 1, ey: 1 });
+    const vue = new Vue(e), part = (x: number, y: number) => vue.cache[indice(x, y)]!;
+    expect(part(18, 18)).toBeGreaterThan(0.9);
+    expect(part(17, 17)).toBeGreaterThan(0.9);
+    for (const [x, y] of [[21, 21], [20, 21], [23, 17], [17, 23], [12, 12]] as const) expect(part(x, y), `(${x}, ${y})`).toBe(0);
+    expect(vue.gene(indice(18, 18), () => true)).toBe(i);
+    expect(vue.gene(indice(18, 18), () => false)).toBe(-1);
+    t.poses[0] = null; vue.relire();
+    expect(vue.cache.every(v => v === 0)).toBe(true);
+  });
 });
 
 describe('les deux règles du rendu', () => {

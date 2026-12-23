@@ -44,7 +44,7 @@ export class Banque {
   private readonly enCours = new Map<string, Promise<AudioBuffer | null>>();
   private readonly file: [NomEffet, number][] = [];
   private actif = false;
-  enPause = false;
+  private enPause = false;
 
   constructor(private readonly sr: number) {}
 
@@ -72,14 +72,16 @@ export class Banque {
     if (vite) this.file.unshift(...ajout); else this.file.push(...ajout);
     this.suite();
   }
-  reprendre(): void { this.enPause = false; this.suite(); }
+  /** Met la fabrication en veille, ou la relance. */
+  pause(oui: boolean): void { this.enPause = oui; this.suite(); }
   private suite(): void {
     if (this.actif || this.enPause || !this.file.length) return;
     this.actif = true;
     tempsMort(() => {
       const [nom, v] = this.file.shift() ?? [];
       const apres = (): void => { this.actif = false; this.suite(); };
-      if (nom === undefined) apres(); else void this.demander(nom, v).then(apres);
+      // Un souffle entre deux sons : le jeu passe d'abord.
+      if (nom === undefined) apres(); else void this.demander(nom, v).then(() => setTimeout(apres, 40));
     });
   }
   /** Mémoire occupée, en octets (pour la page d'essai). */

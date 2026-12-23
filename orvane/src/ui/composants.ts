@@ -1,12 +1,12 @@
 // Les pièces communes de l'interface. Toujours passer par elles : c'est ce qui donne au jeu un seul visage.
 import { h, appuiLong, type Enfant } from './dom';
 import { iconeObjet, iconeUi, iconeElement } from '../rendu/icones';
-import { espaces, nombre, nombreCourt } from '../noyau/textes';
+import { nombre, nombreCourt } from '../noyau/textes';
+import { fr } from './base/francais';
 import type { InstanceObjet } from '../types/etat';
 import type { ObjetDef } from '../types/contenu';
 
-/** Un texte du contenu, prêt à lire : vraies apostrophes, espaces insécables, et un nombre jamais séparé de son mot (« 3 CM »). */
-export const fr = (t: string): string => espaces(t).replace(/'/g, '’').replace(/(\d) (?=[\p{L}×])/gu, '$1\u00A0');
+export { fr };
 
 type Genre = 'principal' | 'cuivre' | 'ardoise' | 'discret' | 'danger';
 export function bouton(texte: Enfant, o: { genre?: Genre; icone?: string; clic?: () => void; desactive?: boolean; raison?: string; petit?: boolean; large?: boolean; cle?: string; etiquette?: string; presse?: boolean } = {}): HTMLButtonElement {

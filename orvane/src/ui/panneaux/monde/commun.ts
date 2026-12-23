@@ -3,7 +3,6 @@ import '../../styles/monde.css';
 import { D } from '../../../donnees';
 import { bus, message } from '../../../noyau/bus';
 import { jeu } from '../../../noyau/jeu';
-import { espaces } from '../../../noyau/textes';
 import { feuille, nomsIcones, portraitMonstre } from '../../../rendu/icones';
 import { image } from '../../../rendu/images';
 import { matiere } from '../../../rendu/sol/matieres';
@@ -11,12 +10,11 @@ import { NOMS_CARAC } from '../../../systeme/constantes';
 import type { Demande, Resultat } from '../../../types/api';
 import type { Element } from '../../../types/commun';
 import type { BiomeDef, BossDef, MonstreDef } from '../../../types/contenu';
-import { caseObjet } from '../../composants';
+import { caseObjet, fr } from '../../composants';
 import { h, type Enfant } from '../../dom';
 import { ouvrirPanneau, panneauExiste } from '../../panneaux';
 
-/** Un texte du contenu prêt à lire : espaces insécables et vraies apostrophes. */
-export const fr = (t: string): string => espaces(t).replace(/'/g, '’');
+export { fr };
 
 export const ELEMENTS: readonly Element[] = ['F', 'E', 'T', 'S', 'C'];
 export const nomElement = (e: string): string => (e === 'N' ? 'Neutre' : NOMS_CARAC[e as Element] ?? e);

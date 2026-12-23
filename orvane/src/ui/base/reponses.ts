@@ -19,9 +19,11 @@ export function annoncable(c: Condition, remplie: (c: Condition) => boolean): bo
 /** `possibles` : le même nœud, préparé par les systèmes (avec au moins une réponse). */
 export function reponsesMontrees(brut: NoeudDialogue, possibles: NoeudDialogue, remplie: (c: Condition) => boolean, expliquer: (c: Condition) => string | null): ReponseMontree[] {
   const nette = (r: Reponse, raison: string | null): ReponseMontree => ({ texte: r.texte, vers: r.vers ?? null, actions: r.actions ?? [], raison });
-  const grisees = brut.reponses.filter(r => r.condition && !remplie(r.condition) && annoncable(r.condition, remplie));
+  // Une même phrase peut avoir plusieurs variantes selon la condition : on n'en montre qu'une, et la bonne d'abord.
+  const ouverte = (r: Reponse) => !r.condition || remplie(r.condition), dites = new Set(brut.reponses.filter(ouverte).map(r => r.texte));
+  const grisees = brut.reponses.filter(r => r.condition && !ouverte(r) && !dites.has(r.texte) && annoncable(r.condition, remplie) && dites.add(r.texte));
   if (!grisees.length) return possibles.reponses.map(r => nette(r, null));
-  const l = brut.reponses.flatMap(r => (!r.condition || remplie(r.condition) ? [nette(r, null)] : grisees.includes(r) ? [nette(r, expliquer(r.condition))] : []));
+  const l = brut.reponses.flatMap(r => (ouverte(r) ? [nette(r, null)] : grisees.includes(r) ? [nette(r, expliquer(r.condition!))] : []));
   return l.some(r => !r.raison) ? l : [...l, ...possibles.reponses.map(r => nette(r, null))];
 }
 

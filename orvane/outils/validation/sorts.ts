@@ -215,7 +215,7 @@ export function verifierSort(sort: SortDef, genre: GenreSort = 'classe'): Proble
   }
   if (!degatsDirects(s.effets) && s.touche === 'ennemis') {
     const g = genreDe(s.effets);
-    if (g === 'allies' || (!g && (s.cible === 'allie' || s.cible === 'soi') && (!z?.forme || z.forme === 'case') && !s.effets.some(b => ['pose', 'invoque', 'bonus', 'gainCM', 'renforce', 'bond', 'dissipe'].includes(b?.type))))
+    if (g === 'allies' || (!g && (s.cible === 'allie' || s.cible === 'soi') && (!z?.forme || z.forme === 'case')))
       faute('touche', 'ce sort de soutien touche les ennemis : il ne ferait rien', 'Mets touche « allies ».');
   }
   if (aSoin && genre === 'classe' && !CLASSES_SOIN.includes(s.classe!)) faute('effets', 'seuls le Pâtissorcier et le Pâtéladin soignent', 'Remplace le soin par un bouclier ou un bonus.');

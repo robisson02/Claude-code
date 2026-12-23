@@ -12,6 +12,8 @@ export interface Communs {
   objets: ObjetDef[]; recoltes: RessourceRecolteDef[]; sbires: MonstreDef[]; ordre: ZoneOrdre[]; mecaniques: readonly string[];
   /** Tous les castings : un PNJ peut être peint par la fiche d'une autre zone. */
   castings: Casting[];
+  /** docs/boss/<id>.json, par identifiant de boss (une erreur si le fichier est illisible). */
+  fichesBoss: Record<string, unknown>;
 }
 
 export interface Atelier {
@@ -131,10 +133,10 @@ export function lireCondition(a: Atelier, brut: string | string[], champ: string
   return { type: 'niveau', min: 1 };
 }
 
-/** « le Marchand » → « du Marchand » ; « Ali Baba » → « d'Ali Baba » ; « les Sablés » → « des Sablés ». */
 /** « Le Marchand » au milieu d'une phrase : « le Marchand », « au Marchand ». */
 export const dansLaPhrase = (nom: string): string => nom.replace(/^(?:Le |La |Les |L')/, m => m.toLowerCase());
 export const versNom = (nom: string): string => (nom.startsWith('Le ') ? `au ${nom.slice(3)}` : nom.startsWith('Les ') ? `aux ${nom.slice(4)}` : `à ${dansLaPhrase(nom)}`);
+/** « le Marchand » → « du Marchand » ; « Ali Baba » → « d'Ali Baba » ; « les Sablés » → « des Sablés ». */
 export function de(nom: string): string {
   if (/^le /i.test(nom)) return `du ${nom.slice(3)}`;
   if (/^les /i.test(nom)) return `des ${nom.slice(4)}`;

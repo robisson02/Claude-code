@@ -42,7 +42,7 @@ export interface FicheQuete {
 }
 export interface Fiche {
   zone: string; sousTitre: string; arrivee: string; liberee?: string; style: string; musique?: string; flancs?: string; meteo?: number; parent?: string;
-  monstres: Record<string, FicheMonstre>; invites?: Record<string, FicheMonstre>; boss: Record<string, unknown>;
+  monstres: Record<string, FicheMonstre>; /** Boss et invités viennent de docs/boss/ ; ce qui est écrit ici s'y ajoute ou le remplace, champ par champ. */ invites?: Record<string, Partial<FicheMonstre>>; boss?: Record<string, unknown>;
   donjon?: Record<string, unknown>; panoplie?: FichePanoplie; panoplieBoss?: FichePanoplie; panoplieBossFinal?: FichePanoplie;
   compagnon?: FicheObjet; objets: Record<string, string | FicheObjet>; nouveaux?: FicheNouveau[];
   pnj: Record<string, FichePnj>; chapitre?: FicheQuete; secondaires?: FicheQuete[];
@@ -70,7 +70,7 @@ const FORCES: Record<string, Forme> = {
   role: parmi(['melee', 'tireur', 'tank', 'soutien', 'soigneur', 'controleur', 'invocateur', 'embusque', 'boss'], 'rôle'), element: parmi(ELEMENTS, 'élément'), famille: texte(), taille: nombre({ min: 0.3, max: 4 }),
   comportement: parmi(['colle', 'tire', 'soutien', 'soigne', 'embusque', 'invoque', 'fuit', 'immobile'], 'comportement'), faible: parmi(ELEMENTS, 'élément')
 };
-const MONSTRE = objet({ texte: texte(), sorts }, { repliques: liste(texte()), butin: liste(texte()), ...FORCES });
+export const MONSTRE = objet({ texte: texte(), sorts }, { repliques: liste(texte()), butin: liste(texte()), ...FORCES });
 export const BOSS = objet({ texte: texte(), sorts, phases: liste(libre, { min: 1, max: 5 }), conseils: liste(texte(), { min: 1 }), defis: liste(libre, { min: 1, max: 5 }) },
   { repliques: liste(texte()), butin: liste(texte()), mecanique: texte(), titre: texte(), gardes: liste(libre), ...FORCES });
 const PIECE = objet({}, { nom: texte(), allure: texte(), texte: texte(), profil, plus: texte(), niveau: entier(1, 200), couleurs: liste(couleur, { min: 1, max: 4 }), prix: entier(0), stats: table(CARACS, plage(undefined, undefined), 'caractéristique') });
@@ -96,7 +96,7 @@ const DECOR = objet({}, { densite: nombre({ min: 0, max: 1 }), pres: parmi(['bor
 export const FICHE: Forme = objet(
   { zone: texte(), sousTitre: texte(), arrivee: texte(), style: parmi(STYLES_CARTE, 'style de carte'), objets: table(/^[a-z0-9-]+$/, ouTexte(objet({}, OBJET_LIBRE)), 'objet'), pnj: table(/^[a-z0-9-]+$/, PNJ, 'PNJ') },
   {
-    monstres: table(/^[a-z0-9-]+$/, MONSTRE, 'monstre'), invites: table(/^[a-z0-9-]+$/, MONSTRE, 'invité'), boss: libre, donjon: libre, panoplie: PANOPLIE, panoplieBoss: PANOPLIE, panoplieBossFinal: PANOPLIE,
+    monstres: table(/^[a-z0-9-]+$/, MONSTRE, 'monstre'), invites: table(/^[a-z0-9-]+$/, libre, 'invité'), boss: libre, donjon: libre, panoplie: PANOPLIE, panoplieBoss: PANOPLIE, panoplieBossFinal: PANOPLIE,
     compagnon: objet({ texte: texte() }, OBJET_LIBRE), nouveaux: liste(ouTexte(NOUVEAU)), chapitre: QUETE, secondaires: liste(QUETE, { max: 6 }),
     liberee: texte(), musique: texte(), flancs: texte(), meteo: nombre({ min: 0, max: 1 }), parent: texte(), sbires: liste(texte()), groupes: liste(texte()), decors: table(/^[a-z0-9-]+$/, DECOR, 'décor'),
     liens: liste(texte()), passages: liste(texte()), recoltes: liste(texte()), envahies: liste(texte()), succes: table(['liberee', 'bestiaire', 'cartes', 'panoplie', 'quetes'], texte(), 'succès')

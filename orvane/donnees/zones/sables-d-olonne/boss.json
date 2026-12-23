@@ -54,7 +54,7 @@
         "zone": { "forme": "case", "taille": 0 },
         "touche": "ennemis",
         "effets": [{ "type": "degats", "puissance": 0.7 }, { "type": "attire", "cases": 3 }],
-        "texte": "Il colle sa bande de loin, tire, et te ramène de trois cases.",
+        "texte": "Sa bande colle, il tire, et te voilà trois cases plus près.",
         "priorite": 1.5,
         "icone": "racines"
       },
@@ -76,7 +76,7 @@
         "zone": { "forme": "rond", "taille": 2, "tailleMin": 1 },
         "touche": "ennemis",
         "effets": [{ "type": "degats", "puissance": 1.4 }],
-        "texte": "Il tourne sur lui-même et ses bandes fouettent tout à deux cases.",
+        "texte": "Il tourne, et ses bandes fouettent tout à deux cases.",
         "priorite": 1.5,
         "icone": "queue"
       },
@@ -98,7 +98,7 @@
         "zone": { "forme": "rond", "taille": 4, "tailleMin": 1 },
         "touche": "ennemis",
         "effets": [{ "type": "etat", "etat": "aveugle", "tours": 1, "valeur": 2 }],
-        "texte": "On ne voit plus rien à quatre cases. C'est pur beurre, mais ça pique.",
+        "texte": "On n'y voit plus rien à quatre cases à la ronde : pendant un tour, impossible de viser à plus de deux cases.",
         "priorite": 2,
         "icone": "regard"
       }
@@ -115,7 +115,7 @@
     "dessin": "sparadrap",
     "taille": 1.9,
     "repliques": ["Reste un peu, on est si bien collés !", "Je ne lâche RIEN."],
-    "texte": "Un rouleau de ruban adhésif oublié trois mille ans dans une pyramide. Il s'est attaché à l'endroit, puis à tout le reste : il ne lâche ni les clients, ni les promotions, ni l'affaire.",
+    "texte": "Un rouleau de ruban adhésif oublié trois mille ans dans une pyramide. Il s'est attaché à l'endroit, puis à tout le reste : les clients, les promotions, l'affaire.",
     "mecanique": "sparadrap",
     "titre": "Le Pot-de-Colle éternel",
     "affiche": "sparadrap",
@@ -124,18 +124,18 @@
       {
         "nom": "Bien emballé",
         "annonce": "Il s'attache à toi !",
-        "texte": "Chaque coup te colle une bande. À trois bandes, te voilà Adhérent : impossible de t'éloigner du Sparadrap à plus de deux cases."
+        "texte": "Chaque coup te colle une bande. À trois bandes, te voilà Adhérent : impossible de t'éloigner de lui à plus de deux cases."
       },
       {
         "nom": "Déballage",
         "annonce": "Il part en lambeaux !",
-        "texte": "Il se déroule : ses coups couvrent plus de cases, mais il encaisse plus mal. Un tour sur deux, le sablé cache la moitié de la carte."
+        "texte": "Ses coups couvrent plus de cases, mais il encaisse plus mal. Un tour sur deux, le sablé cache la moitié de la carte."
       }
     ],
     "conseils": [
-      "Un ami au contact arrache ta bande pour 1 CM. Ça pique, mais c'est fait. Non, on ne compte pas jusqu'à trois.",
+      "Un ami au contact arrache ta bande pour 1 CM. Ça pique, mais c'est fait.",
       "Un sort de Flambée fait fondre toutes les bandes de sa cible : garde-en un au chaud.",
-      "Reste à trois cases tant que tu n'es pas collé. Une fois collé, profite-en : frappe de près."
+      "Reste à trois cases tant que tu n'es pas collé. Une fois collé, profites-en : frappe de près."
     ],
     "defis": [
       {

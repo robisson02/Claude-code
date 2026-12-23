@@ -6,11 +6,11 @@ import type { MetierId, ObjetDef, RecetteDef } from '../../../types/contenu';
 import type { Artisan, InstanceObjet } from '../../../types/etat';
 import { iconeObjet } from '../../../rendu/icones';
 import { h, type Enfant } from '../../dom';
-import { QUALITES, bouton, caseObjet, fr, jauge, pastille, quantite, titreSection } from '../../composants';
+import { QUALITES, bouton, caseObjet, fr, jauge, pastille, titreSection } from '../../composants';
 import { ouvrirPanneau, type Contexte } from '../../panneaux';
 import { NOMS_GENRES, iconeCarac, nomCarac, signe, triees, unite, type Stats } from './mots';
 import { effetConso, genreObjet, meilleures, ouTrouver } from './objets';
-import { dire } from './pieces';
+import { compter, dire, retexter } from './pieces';
 
 export interface Sortie { recette: string; objets: InstanceObjet[]; n: number; xp: number; niveaux: number }
 /** Ce qui se garde d'un rendu à l'autre : combien en faire, et la dernière fournée sortie. */
@@ -23,34 +23,37 @@ export function recetteOuverte(c: Contexte<unknown>, e: Atelier, r: RecetteDef, 
   const a = jeu.artisan, def = systeme.objet(r.objet), etat = systeme.recettes(a, r.metier).find(x => x.recette.id === r.id)!, m = systeme.metier(r.metier), niveau = systeme.niveauMetier(a, r.metier);
   const max = Math.max(1, etat.possible), n = e.n = Math.min(Math.max(1, e.n), max), sortie = e.sortie?.recette === r.id ? e.sortie : null;
   const fabriquer = () => {
-    const f = systeme.fabriquer(jeu.compte, a, r.id, n);
+    const f = systeme.fabriquer(jeu.compte, a, r.id, e.n);
     if (!dire(f)) return;
-    e.sortie = { recette: r.id, objets: f.objets ?? [], n: n * r.quantite, xp: f.xp ?? 0, niveaux: f.niveaux ?? 0 };
+    e.sortie = { recette: r.id, objets: f.objets ?? [], n: e.n * r.quantite, xp: f.xp ?? 0, niveaux: f.niveaux ?? 0 };
     c.rafraichir();
     c.corps.scrollTop = 0;
     c.corps.querySelector('.recette-ouverte')?.scrollTo(0, 0);
   };
-  const xp = systeme.xpRecette(r) * jeu.compte.options.rythmeXp;
+  const xp = systeme.xpRecette(r) * jeu.compte.options.rythmeXp, texte = () => [sortie ? 'Encore' : 'Fabriquer', e.n * r.quantite > 1 ? ` ${nombre(e.n * r.quantite)}` : '', h('small.bouton__xp', null, ` +${nombre(xp * e.n)} XP`)];
+  const faire = bouton(texte(), { genre: 'principal', cle: 'fabriquer', desactive: !etat.possible, raison: 'Il manque des ingrédients.', clic: fabriquer });
   return {
     corps: [
-      sortie ? plateau(a, sortie, def, r.metier) : h('header.objet__tete', null,
-        h(`button.objet__plat.objet__plat--${def.equipement?.qualite ?? 'commun'}`, { type: 'button', 'aria-label': fr(`Voir la fiche : ${def.nom}`), data: { cle: 'voir' }, onclick: () => { void ouvrirPanneau('fiche-objet', { ref: def.id }); } }, iconeObjet(def, 78), r.quantite > 1 ? h('span.case-objet__n', null, `× ${r.quantite}`) : null),
-        h('div.objet__dit', null, def.equipement ? h(`span.pastille.pastille--q.q--${def.equipement.qualite}`, null, QUALITES[def.equipement.qualite]) : null, pastille(`Niveau ${def.niveau}`), pastille(def.equipement ? NOMS_GENRES[def.equipement.emplacement][0] : genreObjet(def)),
-          def.texte ? h('p.objet__texte', null, fr(def.texte)) : null)),
-      sortie ? null : valeurs(a, def),
+      sortie ? plateau(a, sortie, def, r.metier) : enteteObjet(def, r.quantite),
+      sortie ? null : valeursPrevues(a, def),
       titreSection('Ingrédients', n > 1 ? `pour ${nombre(n)} fois` : null),
       h('ul.ingredients', null, r.ingredients.map(i => ingredient(a, i.objet, i.n * n)))
     ],
     pied: lecture ? [h('p.pied__note', null, 'On fabrique à l’établi d’un village.')] : [
       niveau < r.niveau ? h('p.pied__refus', null, fr(`Il faut être ${m.nom} de niveau ${r.niveau}. Tu es au niveau ${niveau}.`)) : null,
-      etat.possible > 1 ? quantite(n, etat.possible, v => { e.n = v; c.rafraichir(); }, { cle: 'fabriquer' }) : null,
-      bouton([sortie ? 'Encore' : 'Fabriquer', n * r.quantite > 1 ? ` ${nombre(n * r.quantite)}` : '', h('small.bouton__xp', null, ` +${nombre(xp * n)} XP`)], { genre: 'principal', cle: 'fabriquer', desactive: !etat.possible, raison: 'Il manque des ingrédients.', clic: fabriquer })
+      etat.possible > 1 ? compter(n, etat.possible, { cle: 'combien', poser: v => { e.n = v; }, suivre: () => retexter(faire, texte()), redessiner: c.rafraichir }) : null, faire
     ]
   };
 }
 
+/** L'objet dans son assiette, avec ce qu'il est ; toucher l'assiette ouvre sa fiche. */
+export const enteteObjet = (def: ObjetDef, n = 1, contexte?: unknown): HTMLElement => h('header.objet__tete', null,
+  h(`button.objet__plat.objet__plat--${def.equipement?.qualite ?? 'commun'}`, { type: 'button', 'aria-label': fr(`Voir la fiche : ${def.nom}`), data: { cle: 'voir' }, onclick: () => { void ouvrirPanneau('fiche-objet', { ref: def.id, contexte }); } }, iconeObjet(def, 78), n > 1 ? h('span.case-objet__n', null, `× ${n}`) : null),
+  h('div.objet__dit', null, def.equipement ? h(`span.pastille.pastille--q.q--${def.equipement.qualite}`, null, QUALITES[def.equipement.qualite]) : null, pastille(`Niveau ${def.niveau}`), pastille(def.equipement ? NOMS_GENRES[def.equipement.emplacement][0] : genreObjet(def)),
+    def.texte ? h('p.objet__texte', null, fr(def.texte)) : null));
+
 /** Ce que vaudra l'objet : les fourchettes d'un équipement, les effets d'un plat. */
-function valeurs(a: Artisan, def: ObjetDef): HTMLElement | null {
+export function valeursPrevues(a: Artisan, def: ObjetDef): HTMLElement | null {
   const s = def.equipement?.stats;
   if (s && Object.keys(s).length) return h('div.total.total--plages', null, triees(Object.fromEntries(Object.keys(s).map(k => [k, 1])) as Stats).map(([k]) => {
     const [bas, haut] = s[k]!, u = unite(k);

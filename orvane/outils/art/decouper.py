@@ -203,7 +203,7 @@ def decouper(chemin, cols, ligs, noms):
             if nom.endswith(signe):
                 l, c = divmod(i, cols)
                 m[l * im.height // ligs:(l + 1) * im.height // ligs, c * im.width // cols:(c + 1) * im.width // cols] = True
-    noms = [n.rstrip("*+") for n in noms]
+    lumineux = {i for i, n in enumerate(noms) if "*" in n}; noms = [n.rstrip("*+") for n in noms]
     rgba = detourer(im, masques["*"], masques["+"]); par, lab = cases(rgba[..., 3], cols, ligs)
     pieces = []
     for i, nom in enumerate(noms):
@@ -211,6 +211,10 @@ def decouper(chemin, cols, ligs, noms):
             continue
         if i not in par:
             print("VIDE", nom); continue
+        if i not in lumineux:                             # petites fumées détachées, presque transparentes : des salissures
+            grand = max(par[i], key=lambda t: t[0])[2]
+            opaque = {k: ndi.mean(rgba[b[0], b[1], 3], lab[b], k) for _, b, k in par[i]}
+            par[i] = [t for t in par[i] if t[2] == grand or opaque[t[2]] > .3]
         ids = [k for _, _, k in par[i]]
         y0 = min(b[0].start for _, b, _ in par[i]); y1 = max(b[0].stop for _, b, _ in par[i])
         x0 = min(b[1].start for _, b, _ in par[i]); x1 = max(b[1].stop for _, b, _ in par[i])

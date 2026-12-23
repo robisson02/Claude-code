@@ -13,7 +13,7 @@ precision highp float;
 precision mediump float;
 #endif
 uniform sampler2D uM0, uM1, uM2, uM3, uM4, uM5, uFlanc, uPoidsA, uPoidsB, uCases, uBruit;
-// par matière : 1/période, tournée vers l'écran (1) ou droite (0), irrégularité du bord, grain
+// par matière : 1/période, tournée vers l'écran (1), droite (0) ou un carreau par case (−1), irrégularité du bord, grain
 uniform vec4 uP0, uP1, uP2, uP3, uP4, uP5, uPF;
 uniform vec3 uT0, uT1, uT2, uT3, uT4, uT5, uTF, uTeinte;
 uniform vec2 uOrigine, uTaille;
@@ -45,12 +45,15 @@ float hauteur(vec2 c, out float dur) {
 }
 float hauteur(vec2 c) { float d; return hauteur(c, d); }
 
+float hasard(vec2 c) { return fract(sin(dot(c, vec2(12.9898, 78.233))) * 43758.5453); }
 vec3 texturer(sampler2D s, vec2 c, vec4 p, float n) {
-  vec2 g = mix(c, vec2(c.x - c.y, c.x + c.y) * .7071, p.y) * p.x;
+  float tourne = max(p.y, 0.);
+  vec2 g = mix(c, vec2(c.x - c.y, c.x + c.y) * .7071, tourne) * p.x;
   vec3 a = texture2D(s, g, BIAIS).rgb;
+  if (p.y < .5) return p.y < -.5 ? a * (.91 + .17 * hasard(floor(c + .5))) : a;
   vec2 g2 = vec2(.8 * g.x - .6 * g.y, .6 * g.x + .8 * g.y) * .81 + .37;
   vec3 b = texture2D(s, g2, BIAIS).rgb;
-  return mix(a, b, p.y * smoothstep(.42, .58, n));
+  return mix(a, b, smoothstep(.42, .58, n));
 }
 void couvrir(inout vec3 col, inout float lum, sampler2D s, vec2 c, vec4 p, vec3 teinte, float w, float n, float n2) {
   vec3 m = texturer(s, c, p, n) * teinte;

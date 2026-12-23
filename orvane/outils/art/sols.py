@@ -2,11 +2,14 @@
 """Rend une texture de sol répétable sans couture, et la réduit.
 
     sols.py entrée.png sortie.webp [--cote 512] [--droit] [--sans-couture] [--platir 0.7]
+    sols.py zones [nom…]      les sols de art/images/sols/ décrits dans src/rendu/sol/matieres.json → public/ressources/sols/
 
 La couture suit le chemin où les deux bords se ressemblent le plus (découpe d'erreur minimale), puis elle est
 adoucie : on ne voit ni ligne droite ni flou. `--droit` : motif régulier déjà juste (carreaux), on ne coud pas.
 """
-import argparse, sys
+import argparse, json, sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
@@ -18,6 +21,26 @@ def aplatir(a, force):
         return a
     g = np.stack([ndi.gaussian_filter(a[..., i], a.shape[0] / 7, mode="reflect") for i in range(3)], -1)
     return np.clip(a - (g - g.mean((0, 1))) * force, 0, 1)
+
+
+def demailler(a, f0=1 / 22):
+    """Efface la trame « tissu » des images générées : l'énergie collée aux axes du spectre (fils droits de quelques points)
+    est ramenée au niveau de celle des autres directions. `a` : H × L × 3, dans n'importe quelle échelle."""
+    p = 32; b = np.pad(a, ((p, p), (p, p), (0, 0)), "reflect"); h, w = b.shape[:2]
+    fy = np.abs(np.fft.fftfreq(h))[:, None]; fx = np.abs(np.fft.rfftfreq(w))[None]
+    r = np.hypot(fx, fy); ang = np.degrees(np.arctan2(fy, fx)); axe = np.minimum(ang, 90 - ang)
+    F = np.fft.rfft2(b, axes=(0, 1)); M = np.abs(F).mean(-1)
+    nb = 96; k = np.minimum((r / .7072 * nb).astype(int), nb - 1); oblique = axe > 18; ref = np.zeros(nb)
+    for i in range(nb):                                                  # niveau normal de chaque anneau, pris en oblique
+        v = np.sort(M[oblique & (k == i)]); ref[i] = np.sqrt(np.mean(v[:max(1, int(len(v) * .9))] ** 2)) if len(v) else ref[i - 1]
+    cible = np.convolve(np.pad(ref, 2, "edge"), np.ones(5) / 5, "valid")[k]
+    haut = np.clip((r - f0 * .7) / (f0 * .6), 0, 1)
+    G = 1 - (1 - np.minimum(1, cible / (M + 1e-9))) * np.clip((14 - axe) / 6, 0, 1) * haut
+    for f in (fx, fy):                                                   # carreaux de 16 points : leurs harmoniques exactes
+        n = np.round(f * 16); proche = np.clip(1 - np.abs(f * 16 - n) * np.where(n >= 1, 1, 9) / .10, 0, 1) * haut
+        G = np.minimum(G, 1 - proche * (1 - np.minimum(1, .7 * cible / (M + 1e-9))))
+    G *= 1 - np.clip((np.maximum(fx, fy) - .44) / .04, 0, 1)
+    return np.fft.irfft2(F * G[..., None], s=(h, w), axes=(0, 1))[p:-p, p:-p].astype(np.float32)
 
 
 def chemin_min(cout):
@@ -77,9 +100,11 @@ def coudre(a, r):
     return out
 
 
-def repetable(im, cote=512, droit=False, couture=True, plat=.7):
+def repetable(im, cote=512, droit=False, couture=True, plat=.7, trame=False):
     a = np.asarray(im.convert("RGB")).astype(np.float32) / 255
     c = min(a.shape[:2]); a = a[:c, :c]
+    if trame:
+        a = np.clip(demailler(a), 0, 1)
     a = aplatir(a, 0 if droit else plat)
     if couture and not droit:
         a = coudre(*accorder(a)); b, r = accorder(a.transpose(1, 0, 2)); a = coudre(b, r).transpose(1, 0, 2)
@@ -91,7 +116,28 @@ def repetable(im, cote=512, droit=False, couture=True, plat=.7):
     d = round(m * k); return g.crop((d, d, d + cote, d + cote))
 
 
+RACINE = Path(__file__).resolve().parents[2]
+
+
+def une_zone(t):
+    nom, fiche = t; im = repetable(Image.open(RACINE / "art/images/sols" / f"{nom}.png"), trame=True)
+    if "joint" in fiche:                                  # le joint du motif vient sur le bord des cases (l'image se répète : on la fait tourner)
+        c = im.width; k = .5 / fiche["periode"]; jx, jy = fiche["joint"]
+        im = Image.fromarray(np.roll(np.asarray(im), (round((1 - k - jy) * c), round((k - jx) * c)), (0, 1)))
+    im.save(RACINE / "public/ressources/sols" / f"{nom}.webp", quality=84, method=5)
+    return nom
+
+
+def zones(noms):
+    fiches = json.loads((RACINE / "src/rendu/sol/matieres.json").read_text())
+    tous = [(n, f) for n, f in fiches.items() if (RACINE / "art/images/sols" / f"{n}.png").exists() and (not noms or n in noms)]
+    with ProcessPoolExecutor(3) as ex:
+        print(len(list(ex.map(une_zone, tous))), "sols")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["zones"]:
+        sys.exit(zones(sys.argv[2:]))
     p = argparse.ArgumentParser(); p.add_argument("entree"); p.add_argument("sortie"); p.add_argument("--cote", type=int, default=512)
     p.add_argument("--droit", action="store_true"); p.add_argument("--sans-couture", action="store_true"); p.add_argument("--platir", type=float, default=.7)
     o = p.parse_args()

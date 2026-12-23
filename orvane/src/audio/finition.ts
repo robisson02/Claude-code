@@ -7,44 +7,37 @@ export const NIVEAUX = { discret: -24, normal: -18.5, fort: -15.5 } as const;
 export const CRETE = 0.88;
 const COUDE = 0.6;
 
-/** Filtre du second ordre appliqué sur place à une copie. */
-function filtrer(x: Float32Array, b0: number, b1: number, b2: number, a1: number, a2: number): Float32Array {
-  const y = new Float32Array(x.length);
-  let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
-  for (let i = 0; i < x.length; i++) {
-    const v = x[i]!, s = b0 * v + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
-    x2 = x1; x1 = v; y2 = y1; y1 = s; y[i] = s;
-  }
-  return y;
-}
-/** Ce qu'entend un joueur au bout d'un petit haut-parleur : les graves s'effacent, la présence ressort. */
-function oreille(x: Float32Array, sr: number): Float32Array {
-  // Passe-haut à 190 Hz…
+/** Énergie, échantillon par échantillon, de ce qu'entend un joueur au bout d'un petit haut-parleur : les graves s'effacent (passe-haut
+ *  à 190 Hz), la présence ressort (+4 dB au-dessus de 1 500 Hz). Moyenne des canaux. */
+function energie(canaux: readonly Float32Array[], sr: number): Float32Array {
   let w = (2 * Math.PI * 190) / sr, c = Math.cos(w), al = Math.sin(w) / Math.SQRT2, a0 = 1 + al;
-  const y = filtrer(x, (1 + c) / 2 / a0, -(1 + c) / a0, (1 + c) / 2 / a0, (-2 * c) / a0, (1 - al) / a0);
-  // … puis +4 dB au-dessus de 1 500 Hz.
-  const A = 10 ** (4 / 40), r = 2 * Math.sqrt(A);
+  const b = (1 + c) / 2 / a0, p1 = (-2 * c) / a0, p2 = (1 - al) / a0, A = 10 ** (4 / 40), r = 2 * Math.sqrt(A);
   w = (2 * Math.PI * 1500) / sr; c = Math.cos(w); al = Math.sin(w) / Math.SQRT2; a0 = A + 1 - (A - 1) * c + r * al;
-  return filtrer(y, (A * (A + 1 + (A - 1) * c + r * al)) / a0, (-2 * A * (A - 1 + (A + 1) * c)) / a0, (A * (A + 1 + (A - 1) * c - r * al)) / a0,
-    (2 * (A - 1 - (A + 1) * c)) / a0, (A + 1 - (A - 1) * c - r * al) / a0);
+  const h0 = (A * (A + 1 + (A - 1) * c + r * al)) / a0, h1 = (-2 * A * (A - 1 + (A + 1) * c)) / a0, h2 = (A * (A + 1 + (A - 1) * c - r * al)) / a0, q1 = (2 * (A - 1 - (A + 1) * c)) / a0, q2 = (A + 1 - (A - 1) * c - r * al) / a0;
+  const e = new Float32Array(canaux[0]?.length ?? 0), part = 1 / canaux.length;
+  for (const x of canaux) {
+    let u1 = 0, u2 = 0, v1 = 0, v2 = 0;
+    for (let i = 0; i < e.length; i++) {
+      const y = b * x[i]! + u1; u1 = -2 * b * x[i]! - p1 * y + u2; u2 = b * x[i]! - p2 * y;
+      const z = h0 * y + v1; v1 = h1 * y - q1 * z + v2; v2 = h2 * y - q2 * z;
+      e[i]! += z * z * part;
+    }
+  }
+  return e;
 }
 /** Force à l'oreille : maximum de l'énergie pondérée, moyennée sur 125 ms comme un sonomètre en position « rapide ». En dB. */
 export function force(canaux: readonly Float32Array[], sr: number): number {
-  const ys = canaux.map(x => oreille(x, sr)), k = 1 / (0.125 * sr), n = ys[0]?.length ?? 0;
+  const x = energie(canaux, sr), k = 1 / (0.125 * sr);
   let e = 0, max = 0;
-  for (let i = 0; i < n; i++) {
-    let s = 0;
-    for (const y of ys) s += y[i]! * y[i]!;
-    e += (s / ys.length - e) * k;
-    if (e > max) max = e;
-  }
+  for (let i = 0; i < x.length; i++) { e += (x[i]! - e) * k; if (e > max) max = e; }
   return max > 0 ? 10 * Math.log10(max) : -120;
 }
 /** Niveau moyen à l'oreille, en dB : pour les fonds, qui durent. */
 export function moyenne(canaux: readonly Float32Array[], sr: number): number {
-  let e = 0, n = 0;
-  for (const x of canaux) { const y = oreille(x, sr); for (let i = 0; i < y.length; i++) e += y[i]! * y[i]!; n += y.length; }
-  return e > 0 ? 10 * Math.log10(e / n) : -120;
+  let e = 0;
+  const x = energie(canaux, sr);
+  for (let i = 0; i < x.length; i++) e += x[i]!;
+  return e > 0 ? 10 * Math.log10(e / x.length) : -120;
 }
 export function crete(canaux: readonly Float32Array[]): number {
   let m = 0;
@@ -75,8 +68,9 @@ export function finir(canaux: readonly Float32Array[], sr: number, cible: number
     for (let i = 0; i < montee; i++) x[i]! *= 0.5 - 0.5 * Math.cos((Math.PI * i) / montee);
     for (let i = 0; i < descente; i++) x[n - 1 - i]! *= 0.5 - 0.5 * Math.cos((Math.PI * i) / descente);
   }
-  // Arrondir une crête enlève un peu de force : deux passages suffisent.
   let gain = 10 ** ((cible - force(sorties, sr)) / 20);
+  if (max * gain <= COUDE) return sorties.map(x => arrondir(x, gain));
+  // Arrondir une crête enlève un peu de force : deux passages suffisent.
   for (let tour = 0; tour < 2; tour++) {
     const essai = sorties.map(x => arrondir(x, gain)), ecart = cible - force(essai, sr);
     if (Math.abs(ecart) < 0.3) return essai;

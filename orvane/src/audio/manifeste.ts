@@ -135,7 +135,7 @@ export interface FicheMusique {
   silence: readonly [number, number];
   /** Durée du fondu d'entrée, en secondes. */
   entree: number;
-  /** Volume propre du morceau (1 par défaut), pour corriger un fichier trop fort ou trop doux. */
+  /** Volume propre du fichier (1 par défaut), pour en corriger un trop fort ou trop doux. */
   volume?: number;
   /** Fond naturel joué avec la nappe de secours quand personne n'en a demandé. */
   fond: NomAmbiance | null;

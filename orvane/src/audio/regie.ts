@@ -5,6 +5,8 @@ import { NOMS_EFFETS, ficheEffet, type NomEffet } from './manifeste';
 
 /** Jamais plus de voix à la fois, musique et fonds compris. */
 export const VOIX_MAX = 12;
+/** Fréquence des bruitages : celle de presque tous les téléphones (ailleurs, le navigateur convertit). */
+export const FREQUENCE = 48000;
 export interface OptionsSon {
   /** 1 par défaut. */
   volume?: number;
@@ -61,6 +63,7 @@ export class Regie {
   private bus: Record<Bus | 'maitre' | 'efface', GainNode> | null = null;
   private branchee = false;
   private armee = false;
+  private bloque = false;
   private reveil = 0;
   private mise: ReturnType<typeof setTimeout> | undefined;
   private readonly recents = new Map<string, number[]>();
@@ -78,12 +81,16 @@ export class Regie {
       document.addEventListener('visibilitychange', () => { this.cacher(document.hidden); });
       addEventListener('pagehide', () => { this.cacher(true, true); });
       addEventListener('pageshow', () => { this.cacher(document.hidden); });
+      // Les bruitages se fabriquent sans attendre le geste : le tout premier toucher s'entend déjà.
+      if (fabrique()) { this.banque = new Banque(FREQUENCE); setTimeout(() => { this.banque?.preparer(NOMS_EFFETS); }, 800); this.accorder(); }
     }
     // Hors d'un geste, le navigateur refuserait : on attend le prochain.
     if (navigator.userActivation && !navigator.userActivation.hasBeenActive) this.armer(); else this.eveiller();
   }
+  /** Un élément audio attend un geste pour partir : chaque geste le retente. */
+  attendre(oui: boolean): void { this.bloque = oui; if (oui) this.armer(); else if (!this.ctx || this.ctx.state === 'running') this.desarmer(); }
   /** Se tenir prêt à repartir au prochain geste. */
-  armer(): void {
+  private armer(): void {
     if (this.armee || typeof document === 'undefined') return;
     this.armee = true;
     for (const g of GESTES) addEventListener(g, this.eveiller, { capture: true, passive: true });
@@ -98,9 +105,9 @@ export class Regie {
     const premier = !this.debloque;
     this.debloque = true;
     if (!this.ctx) this.construire();
-    if (!this.ctx) this.desarmer(); // pas de Web Audio : seule la musique en fichier peut jouer
+    if (!this.ctx && !this.bloque) this.desarmer(); // pas de Web Audio : seule la musique en fichier peut jouer
     this.reprendre();
-    if (premier) this.accorder();
+    if (premier || this.bloque) this.accorder();
   };
   private construire(): void {
     const Contexte = fabrique();
@@ -110,9 +117,7 @@ export class Regie {
       const maitre = g(brancherSortie(ctx)), efface = g(maitre);
       this.bus = { maitre, efface, musique: g(efface, gainDe(this.v.musique)), effets: g(maitre, gainDe(this.v.sons)), fonds: g(maitre, gainDe(this.v.sons)) };
       this.ctx = ctx;
-      this.banque = new Banque(ctx.sampleRate);
-      ctx.addEventListener('statechange', () => { if (ctx.state === 'running') { this.desarmer(); this.banque?.reprendre(); } else if (this.audible) this.armer(); });
-      this.banque.preparer(NOMS_EFFETS);
+      ctx.addEventListener('statechange', () => { if (ctx.state === 'running') { if (!this.bloque) this.desarmer(); } else if (this.audible) this.armer(); });
     } catch (e) { console.warn('Son indisponible', e); this.ctx = null; }
   }
   /** Le jeu est à l'écran et au moins un volume est ouvert. */
@@ -137,15 +142,17 @@ export class Regie {
     clearTimeout(this.mise);
     const dormir = (): void => { ctx.suspend().catch(() => { /* déjà fermé */ }); };
     if (vite) dormir(); else this.mise = setTimeout(dormir, 50);
-    if (this.banque) this.banque.enPause = true;
   }
   private cacher(oui: boolean, vite = false): void {
     if (oui === this.cachee && !vite) return;
     this.cachee = oui;
-    if (oui) this.endormir(vite); else { this.reprendre(); this.banque?.reprendre(); }
+    if (oui) this.endormir(vite); else this.reprendre();
     this.accorder();
   }
-  private accorder(): void { for (const s of this.suiveurs) s.accorder(); }
+  private accorder(): void {
+    this.banque?.pause(this.cachee || this.v.sons <= 0);
+    for (const s of this.suiveurs) s.accorder();
+  }
 
   /** Volumes de 0 à 1. Les deux à zéro : tout s'endort. */
   volumes(musique: number, sons: number): void {
@@ -172,7 +179,7 @@ export class Regie {
     return 0.015;
   }
   /** Compte une voix faite ailleurs (un fichier de musique). */
-  compter(v: Voix): void { this.placer(v.priorite); this.voix.add(v); }
+  compter(v: Voix): void { if (!this.voix.has(v)) { this.placer(v.priorite); this.voix.add(v); } }
   liberer(v: Voix): void { this.voix.delete(v); }
 
   private emettre(b: AudioBuffer, o: Tenue & { priorite: number; vitesse?: number; pan?: number; attente?: number }): Voix | null {
@@ -239,13 +246,13 @@ export class Regie {
     g.cancelScheduledValues(t); g.setTargetAtTime(0.12, t, 0.05); g.setTargetAtTime(1, t + (this.finEfface - performance.now()) / 1000, 0.5);
   }
 
-  /** Relie un fichier de musique au bus : renvoie son réglage de volume, ou null s'il faut régler l'élément lui-même. */
-  brancher(el: HTMLAudioElement): { gain: AudioParam; debrancher(): void } | null {
+  /** Relie un élément audio au bus de la musique, pour de bon : renvoie son volume, ou null s'il faut régler l'élément lui-même. */
+  brancher(el: HTMLAudioElement): AudioParam | null {
     const { ctx, bus } = this;
     // Ouvert depuis un fichier local ou un cadre isolé, l'élément branché resterait muet.
     if (!ctx || !bus || !/^https?:$/.test(location.protocol) || self.origin === 'null') return null;
-    const s = ctx.createMediaElementSource(el), g = ctx.createGain();
-    g.gain.value = 0; s.connect(g); g.connect(bus.musique);
-    return { gain: g.gain, debrancher: () => { s.disconnect(); g.disconnect(); } };
+    const g = ctx.createGain();
+    g.gain.value = 0; ctx.createMediaElementSource(el).connect(g); g.connect(bus.musique);
+    return g.gain;
   }
 }

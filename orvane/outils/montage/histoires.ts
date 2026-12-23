@@ -46,7 +46,7 @@ function lireReponse(a: Atelier, brut: string, champ: string): Reponse {
     else if ((verbe === 'ble' || verbe === 'xp') && Number.isFinite(Number(arg)) && arg) { const n = Number(arg); actions.push({ type: verbe, montant: n }); if (verbe === 'ble' && n < 0) conditions.push({ type: 'ble', min: -n }); }
     else if (verbe === 'voyager' && arg) actions.push({ type: 'voyager', carte: idCarte(a, arg, champ) });
     else if (verbe === 'ouvrir' && arg) { if (!PANNEAUX.includes(arg)) a.carnet.faute(champ, `aucun panneau « ${arg} »`, parmi(arg, PANNEAUX)); actions.push({ type: 'ouvrir', panneau: arg }); }
-    else if (verbe === 'combat' && arg) actions.push({ type: 'combat', groupe: arg.split(',').flatMap(t => { const { reste, n } = lireQuantite(t); return Array.from({ length: n?.[0] ?? 1 }, () => idMonstre(a, reste, champ)); }) });
+    else if (verbe === 'combat' && arg) actions.push({ type: 'combat', groupe: arg.split(',').flatMap(t => { const { reste, n } = lireQuantite(t); const boss = a.boss.find(b => b.id === reste)?.id; return Array.from({ length: n?.[0] ?? 1 }, () => boss ?? idMonstre(a, reste, champ)); }) });
     else if (verbe === 'si' && arg) conditions.push(lireCondition(a, arg, champ));
     else a.carnet.faute(champ, `action inconnue « ${morceau} »`, `Entre accolades, séparées par « ; » : ${ACTIONS}.`);
   }
@@ -169,7 +169,7 @@ export function monterQuetes(a: Atelier): void {
     // La première étape du casting (« aller voir le donneur ») se joue souvent dans l'offre : la fiche en a alors une de moins.
     const phrases = prevues.length === q.etapes.length + 1 ? prevues.slice(1) : prevues.length === q.etapes.length ? prevues : [];
     if (rang < 0 && prevues.length && !phrases.length && q.etapes.some(e => e.texte === undefined)) a.carnet.conseil(`${champ}.etapes`, `le casting raconte ${prevues.length} étapes, la fiche en a ${q.etapes.length}`, 'Le carnet du joueur dira « Rapporte… », « Parle à… ». Pour reprendre une phrase du casting, écris "texte": 2 (son rang) dans l\'étape.');
-    const etapes: QueteDef['etapes'] = [], tic = new Souffleur(`quete/${n.id}`), derniere = q.etapes.length - 1, resume = q.resume ?? (k && 'resume' in k ? (k.resume as string | undefined) : undefined);
+    const etapes: QueteDef['etapes'] = [], tic = new Souffleur(`quete/${n.id}`), derniere = q.etapes.length - 1, resume = q.resume ?? (k && 'resume' in k ? (k.resume as string | undefined) : undefined) ?? (prevues.length === q.etapes.length + 1 ? prevues[0] : undefined);
     if (!resume) a.carnet.faute(`${champ}.resume`, `« ${n.titre} » n'a pas de résumé`, 'Deux phrases : de quoi s\'agit-il, et pourquoi ça vaut le coup.');
     const rendue = (fil: Fil): void => { const l = fil.restes.length ? fil.restes : [{ texte: tic.dire('merci') }]; if (!fil.restes.length) fil.fin.reponses.push(l[0]!); for (const r of l) agir(r, { type: 'terminer-quete', quete: n.id }); };
     q.etapes.forEach((e, i) => {

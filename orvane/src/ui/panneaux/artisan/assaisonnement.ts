@@ -6,7 +6,7 @@ import { nombre } from '../../../noyau/textes';
 import type { CaracObjet } from '../../../types/contenu';
 import type { Artisan, InstanceObjet } from '../../../types/etat';
 import { iconeObjet, iconeUi } from '../../../rendu/icones';
-import { h } from '../../dom';
+import { ajouter, h } from '../../dom';
 import { bouton, caseObjet, filtres, fr, recherche, titreSection, vide } from '../../composants';
 import { ouvrirPanneau, type Contexte } from '../../panneaux';
 import { iconeCarac, nomCarac, signe, texteStat, triees, unite } from './mots';
@@ -20,9 +20,9 @@ const porte = (a: Artisan): InstanceObjet[] => EMPLACEMENTS.flatMap(p => a.equip
 /** L'équipement qui a des caractéristiques, hors Fèves : le reste ne s'assaisonne pas. */
 const convient = (r: Rangee): boolean => !!r.def.equipement && r.def.equipement.emplacement !== 'feve' && Object.keys(r.def.equipement.stats).length > 0;
 
-export function assaisonnement(c: Contexte<unknown>, e: EtatEpices, large: boolean): { gauche: HTMLElement; droite: HTMLElement; pied: HTMLElement[] } | null {
+export function assaisonnement(c: Contexte<unknown>, e: EtatEpices, large: boolean): void {
   const a = jeu.artisan;
-  if (a.niveau < ASSAISONNEMENT.niveau) { c.corps.append(vide(`L’Assaisonnement s’apprend au niveau ${ASSAISONNEMENT.niveau}. Patience : ça mijote.`, 'menu-verrou')); return null; }
+  if (a.niveau < ASSAISONNEMENT.niveau) { c.corps.append(vide(`L’Assaisonnement s’apprend au niveau ${ASSAISONNEMENT.niveau}. Patience : ça mijote.`, 'menu-verrou')); return; }
   const portes = rangees(porte(a)).filter(convient), sac = trier(rangees(a.sac).filter(convient), 'niveau'), epices = rangees(a.sac).filter(r => r.def.epice).sort((x, y) => nomCarac(x.def.epice!.carac).localeCompare(nomCarac(y.def.epice!.carac), 'fr') || x.def.niveau - y.def.niveau);
   const objet = [...portes, ...sac].find(r => r.inst.uid === e.objet), epice = epices.find(r => r.inst.uid === e.epice);
   if (!objet) e.objet = '';
@@ -44,7 +44,7 @@ export function assaisonnement(c: Contexte<unknown>, e: EtatEpices, large: boole
   };
 
   // --- Le plan de travail ---
-  const creux = (quoi: 'objet' | 'epice', r: Rangee | undefined, nom: string, dit: string): HTMLElement => h(`button.creux${e.cherche === quoi && !large ? '.creux--ici' : ''}${r ? '' : '.creux--vide'}`, {
+  const creux = (quoi: 'objet' | 'epice', r: Rangee | undefined, nom: string, dit: string): HTMLElement => h(`button.creux${e.cherche === quoi ? '.creux--ici' : ''}${r ? '' : '.creux--vide'}`, {
     type: 'button', data: { cle: `creux-${quoi}` }, 'aria-label': r ? fr(`${r.def.nom}. ${dit} Changer.`) : nom, onclick: () => { e.cherche = quoi; c.rafraichir(); }
   }, h('span.creux__image', null, r ? iconeObjet(r.def, quoi === 'objet' ? 72 : 56) : h('span', { 'aria-hidden': 'true' }, '?')), h('strong', null, r ? fr(r.def.nom) : nom), h('small', null, dit));
   const stats = objet ? systeme.statsObjet(objet.inst) : {}, x = epice?.def.epice, avant = x ? stats[x.carac] ?? 0 : 0;
@@ -54,7 +54,7 @@ export function assaisonnement(c: Contexte<unknown>, e: EtatEpices, large: boole
         creux('epice', epice, 'Une épice', epice ? `Il t’en reste ${nombre(epice.inst.n)}.` : 'Touche pour choisir')),
       e.essai && e.essai.objet === e.objet ? verdict(e.essai) : null),
     vu?.ok && x ? [
-      h('p.assaison__but', null, iconeCarac(x.carac, 26), h('span', null, h('b', null, nomCarac(x.carac)), ' ', h('i', null, signe(avant, unite(x.carac))), h('span', { 'aria-label': ' devient ' }, ' → '), h('b.gain', null, signe(avant + x.valeur, unite(x.carac))), ' si l’épice prend')),
+      h('p.assaison__but', null, iconeCarac(x.carac, 26), h('b', null, nomCarac(x.carac)), h('span', null, h('i', null, signe(avant, unite(x.carac))), h('span', { 'aria-label': ' devient ' }, ' → '), h('b.gain', null, signe(avant + x.valeur, unite(x.carac))))),
       chances(vu.chance!, vu.ratee!), saveur(vu.poids!, vu.budget!, vu.max!)]
       : vu ? h('p.assaison__non', null, vu.raison) : h('p.ma-barre__aide', null, 'Une épice ajoute un peu de caractère à un équipement. Elle est utilisée à chaque essai, réussi ou non.'),
     objet ? [titreSection('Aujourd’hui, il donne'), h('div.total', null, triees(stats).map(([k, v]) => h(`span.total__un${v < 0 ? '.total__un--perte' : ''}`, null, iconeCarac(k, 20), texteStat(k, v))))] : null);
@@ -74,10 +74,11 @@ export function assaisonnement(c: Contexte<unknown>, e: EtatEpices, large: boole
     return h('li', null, h('button.sachet', { type: 'button', 'aria-pressed': String(r.inst.uid === e.epice), data: { cle: `epice-${r.inst.uid}` }, onclick: () => prendre('epice', r.inst.uid) },
       iconeObjet(r.def, 40), h('span', null, h('strong', null, `${signe(s.valeur, unite(s.carac))} ${nomCarac(s.carac)}`), h('small', null, fr(r.def.nom))), h('b', null, `× ${nombre(r.inst.n)}`)));
   })) : h('div.vide', null, iconeUi('menu-boutique', 56), h('p', null, 'Pas la moindre épice dans ton sac. Les marchands d’épices en vendent, le Comptoir aussi.')));
-  const droite = h('section.assaison-choix', { 'aria-label': 'Choisir' }, large ? [titreSection('L’épice'), sachets(), titreSection('L’équipement'), objets()]
-    : e.cherche === 'objet' ? [titreSection('Choisis un équipement'), objets()] : [titreSection('Choisis une épice'), sachets()]);
-  return { gauche, droite, pied: [bouton(x ? `Assaisonner : ${signe(x.valeur, unite(x.carac))} ${nomCarac(x.carac)}` : 'Assaisonner', { genre: 'principal', cle: 'assaisonner', desactive: !vu?.ok, raison: vu?.raison ?? 'Choisis un équipement et une épice.', clic: essayer }),
-    ...(objet ? [bouton('Sa fiche', { genre: 'ardoise', cle: 'fiche', clic: () => { void ouvrirPanneau('fiche-objet', { uid: e.objet }); } })] : [])] };
+  const droite = h('section.assaison-choix', { 'aria-label': 'Choisir' }, e.cherche === 'objet' ? [titreSection('Choisis un équipement'), objets()] : [titreSection('Choisis une épice'), sachets()]);
+  const pied = [bouton(['Assaisonner', vu?.ok ? h('small.bouton__xp', null, `${Math.round(vu.chance! * 100)} % de chances`) : null], { genre: 'principal', cle: 'assaisonner', desactive: !vu?.ok, raison: vu?.raison ?? 'Choisis un équipement et une épice.', clic: essayer }),
+    objet ? bouton('Sa fiche', { genre: 'ardoise', cle: 'fiche', clic: () => { void ouvrirPanneau('fiche-objet', { uid: e.objet }); } }) : null];
+  if (large) gauche.append(h('div.recette-ouverte__pied', null, pied)); else ajouter(c.pied, pied);
+  c.corps.append(h('div.colonnes', null, gauche, droite));
 }
 
 function verdict(v: NonNullable<EtatEpices['essai']>): HTMLElement {
@@ -99,5 +100,5 @@ function saveur(poids: number, budget: number, max: number): HTMLElement {
   const debut = Math.min(budget, poids) * .6, part = (v: number) => `${Math.max(0, Math.min(100, (100 * (v - debut)) / (max - debut || 1)))}%`, trop = poids > budget;
   return h('div.saveur', { role: 'group', 'aria-label': 'Goût de l’équipement après cet essai' },
     h('div.saveur__barre', null, h(`i${trop ? '.saveur__trop' : ''}`, { style: { width: part(poids) } }), h('span.saveur__trait', { style: { left: part(budget) } })),
-    h('p', null, trop ? 'Il est déjà bien relevé : chaque épice de plus prend moins bien.' : 'Il a encore de la place : tes chances sont entières.'));
+    h('p', null, trop ? 'Déjà bien relevé : chaque épice de plus prend moins bien.' : 'Il a encore de la place : tes chances sont entières.'));
 }

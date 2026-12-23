@@ -1,0 +1,31 @@
+{
+  "boss": {
+    "element": "T", "faible": "F", "famille": "loup", "victuailles": 10, "degats": 2.4, "cm": 9, "pas": 5, "ouverture": 1.4, "rideau": 1.5, "fauxFuyant": 1.5,
+    "conservation": { "T": 10, "F": -10 },
+    "texte": "Il compte les moutons pour ne pas dormir, et il en manque un tous les matins. Sa peau de laine le gratte horriblement, mais elle était en promotion.",
+    "repliques": ["Bêêê… enfin, je veux dire : grr.", "On ne tond pas, on déguste.", "Quel loup ? Où ça, un loup ?"],
+    "sorts": [
+      "Coup de croc | 3 cm : degats 1 | Il mord, puis il s'essuie la bouche avec une serviette en laine.",
+      "Tintement | 3 cm, 2-5, element S, 1 par tour : degats 0.8 + attire 2 | La clochette sonne la gamelle : tu fais deux cases vers lui sans savoir pourquoi."
+    ],
+    "gardes": [["bouc-emissaire", [0, 1, 2, 3]]],
+    "phases": [
+      ["Sous la laine", "Six moutons, dont un loup.", "Trouve le loup sans frapper les vrais moutons : chaque mouton frappé lui garde un repas. Au bout de trois manches, il se montre tout seul."],
+      ["Le loup est là", "La peau de mouton tombe : c'était lui !", "Il appelle deux Sali-cornes. Toutes les trois manches, sa clochette tinte et des cases clignotent : quitte-les avant la manche suivante."]
+    ],
+    "conseils": [
+      "Touche chaque mouton pour lire son étiquette : celle du loup porte un prix.",
+      "« Chercher l'étiquette » coûte 2 CM, au contact, et ne risque rien.",
+      "Garde tes gros sorts pour le moment où il est démasqué : il reste sonné un tour."
+    ],
+    "defis": ["mecanique nez-creux", "manches 9", "mecanique sans-corne"]
+  },
+  "invites": {
+    "mouton-sale": {
+      "role": "melee", "comportement": "fuit", "element": "T", "famille": "mouton", "victuailles": 0.15, "degats": 1, "cm": 0, "pas": 2, "rideau": 0, "xp": 0.1, "ble": 0,
+      "texte": "Salé de naissance, il se lèche lui-même quand il s'ennuie. Il jure qu'il n'a vu aucun loup, et il regarde ses pieds en le disant.",
+      "repliques": ["Bêêê.", "Ce n'est pas moi, c'est l'autre mouton."],
+      "sorts": ["Bêlement salé | 3 cm : degats 0.1 | Il proteste. C'est tout ce qu'il sait faire."]
+    }
+  }
+}

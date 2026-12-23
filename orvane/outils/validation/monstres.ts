@@ -31,6 +31,8 @@ export function verifierMonstres(x: Contexte): void {
   };
   for (const e of [...c.monstres.values(), ...c.boss.values()]) if (e.sain) {
     const m = e.def as MonstreDef, l = e.lieu, boss = c.boss.has(e.id), sbire = m.zone === null;
+    // Un invité appartient à la mécanique de son boss : un leurre sans CM ou un mouton qui ne vaut rien est voulu.
+    const invite = !boss && !!m.zone && !!c.casting.get(m.zone)?.invites?.some(i => i.id === e.id);
     if (e.zone !== 'communs') {
       if (m.zone !== e.zone) r.faute('monstre', champ(l, 'zone'), `il dit vivre dans « ${m.zone} », mais sa fiche est dans « ${e.zone} »`, `Écris "zone": "${e.zone}".`);
       verifierNiveau(x, e.zone, m.niveaux[0], champ(l, 'niveaux'), boss ? 'boss' : 'monstre', boss ? 2 : 0);
@@ -40,22 +42,23 @@ export function verifierMonstres(x: Contexte): void {
       chercherSort(s, e as Entree<MonstreDef>, i);
       for (const p of verifierSort(s, 'monstre')) r.signaler(p.gravite, 'sort', champ(l, `sorts[${i}]${p.ou ? `.${p.ou}` : ''}`), p.message, p.correction);
       if (typeof s.id === 'string' && s.id.split('.')[0] !== m.id) r.faute('sort', champ(l, `sorts[${i}].id`), `« ${s.id} » n'est pas à son nom`, `Écris « ${m.id}.${s.id.split('.').slice(1).join('.')} ».`);
-      if (s.cm > m.cm) r.faute('monstre', champ(l, `sorts[${i}].cm`), `« ${s.nom} » coûte ${s.cm} CM, il n'en a que ${m.cm}`, 'Baisse le coût, ou donne-lui plus de CM.');
+      if (s.cm > m.cm && !(invite && !m.cm)) r.faute('monstre', champ(l, `sorts[${i}].cm`), `« ${s.nom} » coûte ${s.cm} CM, il n'en a que ${m.cm}`, 'Baisse le coût, ou donne-lui plus de CM.');
       parcourir(s.effets, (b, ou) => { if (b?.type === 'invoque' && !(m.commis ?? 1)) r.faute('monstre', champ(l, `sorts[${i}].${ou}`), 'il invoque sans place de Commis', 'Mets "commis": 1 ou plus.'); });
     });
     if (e.def.sorts.some(s => !Array.isArray(s.effets))) continue;
 
     // Ce que valent ses multiplicateurs
     const { victuailles: V, degats: G } = m.multiplicateurs, tour = puissanceParTour(m), attaque = m.sorts.some(s => puissanceDe(s.effets) > 0);
-    const large = boss ? { v: [3, 14], t: [1.2, 6], xp: [4, 14] } : { v: [0.3, 2.5], t: [0.5, 2.6], xp: [0.4, m.rare ? 6 : 3.5] };
-    if (V < large.v[0]! || V > large.v[1]!) r.avertir('monstre', champ(l, 'multiplicateurs.victuailles'), `${V} fois les Victuailles d'un monstre normal`, `D'ordinaire entre ${large.v[0]} et ${large.v[1]}${boss ? ' pour un boss (brigade de quatre)' : ''}.`);
-    if (!attaque) r.avertir('monstre', champ(l, 'sorts'), 'il n\'a aucun coup', 'Même un soutien se défend : donne-lui une petite attaque.');
+    const large = boss ? { v: [3, 14], t: [1.2, 8], xp: [4, 14] } : { v: [0.3, 2.5], t: [0.5, 2.6], xp: [0.4, m.rare ? 6 : 3.5] };
+    const hors = (v: number, [bas, haut]: number[]): boolean => !invite && (v < bas! || v > haut!);
+    if (hors(V, large.v)) r.avertir('monstre', champ(l, 'multiplicateurs.victuailles'), `${V} fois les Victuailles d'un monstre normal`, `D'ordinaire entre ${large.v[0]} et ${large.v[1]}${boss ? ' pour un boss (brigade de quatre)' : ''}.`);
+    if (!attaque && !invite) r.avertir('monstre', champ(l, 'sorts'), 'il n\'a aucun coup', 'Même un soutien se défend : donne-lui une petite attaque.');
     else if (tour > large.t[1]! * 1.6) r.faute('monstre', champ(l, 'sorts'), `un tour peut enlever ${tour.toFixed(1)} coups de référence, soit ${part(tour, m)} des Victuailles`, 'Baisse les puissances ou le multiplicateur de dégâts : un monstre normal fait 2 coups par tour.');
-    else if (tour > large.t[1]!) r.avertir('monstre', champ(l, 'sorts'), `un tour peut enlever ${tour.toFixed(1)} coups de référence, soit ${part(tour, m)} des Victuailles`, 'Un monstre normal fait 2 coups par tour.');
-    else if (tour < large.t[0]!) r.avertir('monstre', champ(l, 'sorts'), `il ne fait que ${tour.toFixed(1)} coup de référence par tour`, 'Vise au moins 0,5 pour un soutien, 2 pour un cogneur.');
-    for (const k of ['xp', 'ble'] as const) if (m[k] < large.xp[0]! || m[k] > large.xp[1]!) r.avertir('monstre', champ(l, k), `${m[k]} fois ${k === 'xp' ? 'l\'XP' : 'le Blé'} d'un monstre normal`, `D'ordinaire entre ${large.xp[0]} et ${large.xp[1]}.`);
+    else if (hors(Math.max(tour, large.t[0]!), large.t)) r.avertir('monstre', champ(l, 'sorts'), `un tour peut enlever ${tour.toFixed(1)} coups de référence, soit ${part(tour, m)} des Victuailles`, 'Un monstre normal fait 2 coups par tour.');
+    else if (hors(tour, large.t)) r.avertir('monstre', champ(l, 'sorts'), `il ne fait que ${tour.toFixed(1)} coup de référence par tour`, 'Vise au moins 0,5 pour un soutien, 2 pour un cogneur.');
+    for (const k of ['xp', 'ble'] as const) if (hors(m[k], large.xp)) r.avertir('monstre', champ(l, k), `${m[k]} fois ${k === 'xp' ? 'l\'XP' : 'le Blé'} d'un monstre normal`, `D'ordinaire entre ${large.xp[0]} et ${large.xp[1]}.`);
     const faibles = Object.values(m.conservation).filter(v => (v ?? 0) < 0).length;
-    if (!faibles && !boss) r.avertir('monstre', champ(l, 'conservation'), 'il ne craint aucun élément', 'Donne-lui un point faible (−15 à −30) : le joueur doit pouvoir choisir ses sorts.');
+    if (!faibles && !boss && !invite) r.avertir('monstre', champ(l, 'conservation'), 'il ne craint aucun élément', 'Donne-lui un point faible (−15 à −30) : le joueur doit pouvoir choisir ses sorts.');
     if (m.comportement === 'immobile' && m.pas) r.avertir('monstre', champ(l, 'pas'), 'immobile, mais il a des Pas', 'Mets 0.');
     if (m.comportement !== 'immobile' && !m.pas) r.avertir('monstre', champ(l, 'pas'), 'sans aucun Pas, on peut le frapper de loin sans risque', 'Donne-lui 2 Pas, ou le comportement « immobile ».');
     if (m.comportement === 'invoque' && !m.sorts.some(s => s.effets.some(b => b.type === 'invoque'))) r.avertir('monstre', champ(l, 'comportement'), '« invoque » sans sort d\'invocation', 'Change de comportement, ou ajoute le sort.');

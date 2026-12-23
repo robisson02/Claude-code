@@ -11,6 +11,7 @@ import { terrainXY } from '../grille';
 import { E, type Acteur, type Masque } from '../interne';
 import { executerSort, raisonLancer } from '../lancer';
 import { preparerSort } from '../monstres';
+import { retirerObjet } from '../poses';
 import type { AnnonceBoss, Camp, Combattant, ContexteBoss } from '../types';
 import { lier } from './contexte';
 
@@ -275,6 +276,12 @@ export function nettoyer(ctx: ContexteBoss, id: string): void {
   if (!c) return;
   dissiper(c, c, 'tout', ev);
   dissiper({ ...c, camp: c.camp === 'artisans' ? 'monstres' : 'artisans' }, c, 'tout', ev);
+}
+/** Retire du sol les nappes et les pièges des deux camps ; Commis, graines, fournées et Ustensiles restent. */
+export function balayer(ctx: ContexteBoss): void {
+  const e = E(ctx.etat);
+  if (!agirSur(ctx, ctx.boss.id)) return;
+  for (const o of e.sol.filter(x => x.quoi === 'nappe' || x.quoi === 'piege')) retirerObjet(e, o.id, lier(e).ev, 'boss');
 }
 /** Il change de camp ; l'ordinateur le joue, avec ses nouveaux alliés. Le combat se gagne sans lui. */
 export function changerDeCamp(ctx: ContexteBoss, id: string, camp: Camp): void {

@@ -43,6 +43,8 @@ interface Ouvert { nom: string; def: Panneau<unknown>; props: unknown; etat: Rec
 const pile: Ouvert[] = [];
 let hote: HTMLElement | null = null;
 const temoins = new Set<(nom: string | null) => void>();
+/** Seul le panneau du dessus reçoit le clavier. */
+const seulLeDessus = (): void => pile.forEach((o, i) => { o.racine.inert = i < pile.length - 1; });
 
 export function installerPanneaux(racine: HTMLElement): void {
   hote = h('div.panneaux', { id: 'panneaux' });
@@ -87,6 +89,7 @@ export function ouvrirPanneau(nom: string, props: unknown = {}): Promise<void> {
   };
   pile.push(o);
   hote.append(racine);
+  seulLeDessus();
   o.redessiner();
   corps.scrollTop = 0;
   requestAnimationFrame(() => { racine.classList.add('voile--ouvert'); if (!racine.contains(document.activeElement)) corps.focus({ preventScroll: true }); });
@@ -101,6 +104,7 @@ export function fermerPanneau(nom?: string): boolean {
   const fermes = pile.splice(i).reverse();
   // Avant de rendre le clavier à ce qui est dessous : tant qu'un panneau est ouvert, il n'y a pas droit (base/couches.ts).
   for (const t of temoins) t(pile[pile.length - 1]?.nom ?? null);
+  seulLeDessus();
   for (const o of fermes) {
     o.quitter.splice(0).forEach(f => f());
     o.racine.classList.remove('voile--ouvert');

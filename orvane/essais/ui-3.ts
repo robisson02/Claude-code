@@ -100,6 +100,9 @@ if (q.has('monde')) void (async () => {
   document.body.append(boite);
 })();
 
+// ?avant=… : quelques lignes de code avant d'ouvrir le panneau (poser l'artisan devant une porte, remplir son sac…)
+if (q.has('avant')) new Function('jeu', 'systeme', 'D', 'compte', 'a', q.get('avant')!)(jeu, systeme, D, compte, compte.artisans[0]);
+
 const panneau = q.get('panneau') ?? 'fiche-groupe';
 const props = q.has('props') ? JSON.parse(q.get('props')!) : panneau === 'fiche-groupe' ? groupeDEssai() : {};
 if (!panneauExiste(panneau)) console.error(`Panneau pas encore écrit : ${panneau}`);

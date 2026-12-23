@@ -16,7 +16,7 @@ import { choisir, confirmer } from '../base/boites';
 import { NOMS_GENRES, NOMS_PLACES, iconeCarac, nomCarac, nomDeClasse, sensCarac, signe, texteStat, triees, unite, type Stats } from './artisan/mots';
 import { changement, effetConso, genreObjet, limiteEnCombat, ouTrouver, placeActuelle, placeVisee, placesDe, sertA } from './artisan/objets';
 import { blocPanoplie } from './artisan/panoplie';
-import { dire, etatDe } from './artisan/pieces';
+import { aPayer, compter, dire, etatDe, retexter } from './artisan/pieces';
 
 /** `uid` : un exemplaire à soi ; `ref` : la fiche générale. `contexte.boutique` : le marchand ouvert, à qui l'on peut vendre. */
 interface Props { uid?: string; ref?: string; contexte?: { boutique?: string } | string }
@@ -157,8 +157,9 @@ function actions(c: Contexte<Props>, e: Etat, a: Artisan, def: ObjetDef, t: Trou
   const rachat = systeme.prixDeRachat(inst), prend = !!etal && t.lieu === 'sac' && rachat > 0 && (etal.rachete === 'tout' || etal.rachete.includes(def.type));
   if (prend) {
     e.vendre = Math.min(e.vendre, inst.n);
-    if (inst.n > 1) c.pied.append(quantite(e.vendre, inst.n, n => { e.vendre = n; c.rafraichir(); }, { cle: 'vendre' }));
-    c.pied.append(bouton([`Vendre ${inst.n > 1 ? nombre(e.vendre) : ''}`.trim(), ' ', prix(rachat * e.vendre)], { genre: 'principal', cle: 'vendre', clic: () => { const r = systeme.vendre(compte, a, inst.uid, e.vendre); dire(r, `Vendu : ${def.nom}. +${nombre(r.ble ?? 0)} Blé.`); } }));
+    const texte = () => [inst.n > 1 ? `Vendre ${nombre(e.vendre)}` : 'Vendre', aPayer(rachat * e.vendre)], b = bouton(texte(), { genre: 'principal', cle: 'vendre', clic: () => { const r = systeme.vendre(compte, a, inst.uid, e.vendre); dire(r, `Vendu : ${def.nom}. +${nombre(r.ble ?? 0)} Blé.`); } });
+    if (inst.n > 1) c.pied.append(compter(e.vendre, inst.n, { cle: 'combien', poser: n => { e.vendre = n; }, suivre: () => retexter(b, texte()), redessiner: c.rafraichir }));
+    c.pied.append(b);
   }
   if (eq) {
     const place = placeVisee(a, def, e.place);

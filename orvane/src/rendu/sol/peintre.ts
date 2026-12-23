@@ -98,4 +98,4 @@ export class SolPeint {
   }
 }
 
-const param = (m: Matiere): number[] => [1 / m.periode, m.droite ? 0 : 1, m.bord, m.grain];
+const param = (m: Matiere): number[] => [1 / m.periode, m.aligne ? -1 : m.droite ? 0 : 1, m.bord, m.grain];

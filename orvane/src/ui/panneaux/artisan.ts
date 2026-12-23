@@ -170,7 +170,7 @@ function ongletTitre(c: Contexte<unknown>, _e: Etat, a: Artisan): void {
   const l = systeme.titres(jeu.compte, a), choisir = (t: string | null) => { dire(systeme.choisirTitre(jeu.compte, a, t), t ? `On t’appellera « ${a.nom}, ${t} ».` : 'Plus de titre : ton prénom suffit.'); };
   c.corps.append(h('div.enseigne', null, h('strong', null, a.nom), h('span', null, a.titre ?? nomDeClasse(a))));
   if (!l.length) { c.corps.append(vide('Pas encore de titre. Les succès, les quêtes et les donjons en donnent.', 'menu-succes')); return; }
-  c.corps.append(titreSection('Mes titres', pluriel(l.length, 'gagné')), h('div.titres', null,
+  c.corps.append(titreSection('Mes titres', pluriel(l.length, 'gagné')), h('div.liste-titres', null,
     ligne({ titre: 'Sans titre', detail: 'Juste ton prénom', choisi: !a.titre, cle: 'titre-', clic: () => choisir(null) }),
     l.map(t => ligne({ icone: iconeUi('menu-succes', 34), titre: fr(t), choisi: a.titre === t, cle: `titre-${t}`, droite: a.titre === t ? iconeUi('menu-valider', 26) : null, clic: () => choisir(t) }))));
 }

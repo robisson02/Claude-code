@@ -1,5 +1,6 @@
 // Les icônes de l'interface HTML : objets (recolorés selon leur fiche), sorts, menus, monstres, artisans.
 // Chaque fonction rend tout de suite un <canvas> à insérer ; le dessin y apparaît dès que son atlas est chargé.
+import { dessinPret, dessinerArtisan, type DessinArtisan } from './artisan';
 import plan from './atlas.json';
 import { couleur, recolorier, POUR_ICONES, type Couleur } from './recolore';
 import type { ObjetDef, SortDef } from '../types/contenu';
@@ -139,8 +140,10 @@ export function portraitMonstre(id: string, taille = 64, o: OptionsIcone & { sil
 
 /** Portrait d'un artisan avec sa tenue (équipement visible compris). 'buste' : tête et épaules ; 'entier' : de la tête aux pieds. */
 export function portraitArtisan(a: Pick<Artisan, 'classe' | 'apparence'> & { equipement?: Artisan['equipement'] }, taille = 96, o: OptionsIcone & { cadrage?: 'buste' | 'entier'; dos?: boolean } = {}): HTMLCanvasElement {
-  const c = toile(taille, o.classe);
-  void peinte(`s:${a.classe}-1`, null, null).then(i => i ? centrer(c, i, 0, 0, i.width, i.height, o.miroir) : manquante(c));
+  const c = toile(taille, o.classe), entier = o.cadrage === 'entier', vue = { dos: o.dos, echelle: c.height > (entier ? 300 : 130) ? 1 : .62 };
+  const poser = (d: DessinArtisan | null) => { if (!d) manquante(c); else if (entier) centrer(c, d.toile, 0, 0, d.toile.width, d.toile.height, o.miroir); else centrer(c, d.toile, d.buste.x, d.buste.y, d.buste.c, d.buste.c, o.miroir); };
+  const pret = dessinPret(a, vue);
+  if (pret) poser(pret); else void dessinerArtisan(a, vue).then(poser);
   return c;
 }
 

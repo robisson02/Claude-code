@@ -6,7 +6,7 @@ import { moyenne } from './finition';
 import { sonnette } from './instruments';
 import { AMBIANCES, ambiancePour, type NomAmbiance } from './manifeste';
 import type { Recette } from './recettes';
-import type { Regie, Suiveur, Voix } from './regie';
+import { FREQUENCE, type Regie, type Suiveur, type Voix } from './regie';
 
 export type Moment = 'aube' | 'jour' | 'soir' | 'nuit';
 interface Lit { /** Durée de la boucle, en secondes. */ d: number; faire(a: Atelier, d: number, nuit: boolean): void }
@@ -228,7 +228,7 @@ export class Ambiances implements Suiveur {
     if (!ctx || !choix) return;
     const { t, i } = choix, v = Math.floor(Math.random() * (t.variantes ?? 1)), cle = `${nom} ${i}#${v}`;
     let p = this.touches.get(cle);
-    if (!p) this.touches.set(cle, (p = fabriquer(cle, t, v, ctx.sampleRate, t.force).catch(() => null)));
+    if (!p) this.touches.set(cle, (p = fabriquer(cle, t, v, FREQUENCE, t.force).catch(() => null)));
     // Jamais au même endroit, jamais à la même distance.
     void p.then(b => { if (b && this.joue?.nom === nom && !this.regie.cachee) this.regie.passer(b, `touche ${nom}`, 0.55 + Math.random() * 0.55, Math.random() * 1.6 - 0.8, 2 ** ((Math.random() - 0.5) / 6)); });
   }
