@@ -1,0 +1,197 @@
+{
+  "zone": "pointe-de-brie", "nom": "La Pointe-de-Brie", "niveaux": [27, 33],
+  "ambiance": "Un cap de craie et de crème où la brume sent le fromage, l'iode et le pain grillé ; la mer se retire en faisant des politesses, et tous les volets se ferment une minute avant votre arrivée.",
+  "palette": { "dominante": "#EFE3C8", "appui": "#2F7F86", "accent": "#F08A3C", "ciel": ["#6FB3BE", "#FCEFD8"], "ombre": "#3B4A63" },
+  "lumiere": { "jour": "#FFF8EA", "soir": "#FFCFA3", "nuit": "#8DA6D0" },
+  "meteo": "brume",
+  "panorama": "Wide painted seascape: a mighty headland shaped like a wedge of soft ripe cheese pushing out into a teal sea, velvety white rind on top like snow, golden creamy paste flowing slowly down the cliffs, in the foreground low-tide oyster racks and shining pools, triangular fishing cottages, a stout cream and orange striped lighthouse with a warm lamp, far away a pearly misty horizon.",
+
+  "sols": [
+    { "id": "pointe-de-brie-duvet", "nom": "duvet de croûte", "usage": "base",
+      "visuel": "Seamless top-down velvety white cheese rind, fine downy bloom with faint ivory and straw-coloured streaks left by ripening mats, soft shallow dimples, powdery matte texture, evenly spread, flat light." },
+    { "id": "pointe-de-brie-pate-coulante", "nom": "pâte bien faite", "usage": "secondaire",
+      "visuel": "Seamless top-down ripe soft cheese paste, pale golden butter-yellow, slow creamy folds and tiny round holes, satin sheen, smooth melting texture, evenly spread, no crust, flat light." },
+    { "id": "pointe-de-brie-paillon", "nom": "paillon d'affinage", "usage": "chemin",
+      "visuel": "Seamless top-down woven rye-straw mat, long golden straws laid side by side and stitched with pale string at regular intervals, dry rustic texture slightly flattened by footsteps, dense regular pattern, flat light." },
+    { "id": "pointe-de-brie-maree", "nom": "eau de marée", "usage": "eau",
+      "visuel": "Seamless top-down deep teal tidal seawater, crisp small ripples, pearly grey-green reflections, fine threads of white foam evenly scattered, cold clear depth, no edges, flat light." }
+  ],
+
+  "monstres": [
+    { "id": "bar-bare", "nom": "Bar-bare", "jeu": "Bar, le poisson, + barbare : il pille, il hurle, et il arrive toujours tout mouillé.",
+      "nouveau": false, "rare": false, "role": "melee", "comportement": "colle", "famille": "poisson", "taille": 1.2, "element": "T",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Coup de bar : abat sa hache d'os sur une case, et fait trembler toutes les voisines.",
+        "« Tournée générale ! » : hurle ; tous les Bar-bares du terrain frappent plus fort et parlent plus fort.",
+        "Sans manières : bouscule d'une case quiconque lui barre la route, et ne dit même pas pardon."
+      ],
+      "ressource": { "id": "ecaille-mal-elevee", "nom": "Écaille mal élevée", "icone": "ecaille", "couleurs": ["#6E8FA3", "#D9C9A3"] } },
+    { "id": "tourteau-pilleur", "nom": "Tourteau-pilleur", "jeu": "Tourteau + pilleur, à un cheveu du torpilleur : le crabe qui vide les casiers des autres et file de travers.",
+      "nouveau": false, "rare": false, "role": "tank", "comportement": "colle", "famille": "crustace", "taille": 1.1, "element": "E",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Pince-sans-rire : attrape une cible et la tient un tour entier, sans même sourire.",
+        "Vider les casiers : vole un bonus à sa cible et le range sous sa carapace, avec les autres.",
+        "Marcher de travers : ne se déplace que de côté, mais de deux cases de plus."
+      ],
+      "ressource": { "id": "pince-monseigneur", "nom": "Pince-monseigneur", "icone": "pince", "couleurs": ["#C4532F", "#3B2E2C"] } },
+    { "id": "bulutin", "nom": "Bulutin", "jeu": "Bulot + lutin : un petit escargot de mer farceur, qui noue les lacets, même ceux des sabots.",
+      "nouveau": false, "rare": false, "role": "embusque", "comportement": "embusque", "famille": "coquillage", "taille": 0.7, "element": "S",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Double nœud : surgit dans le dos d'un artisan et lui attache les deux sabots ensemble (−2 Pas).",
+        "Chapeau tournant : échange sa place avec un autre Bulutin ; on ne sait plus lequel on poursuivait.",
+        "Tirer la langue : rentre dans sa coquille en faisant une grimace ; le prochain coup glisse dessus."
+      ],
+      "ressource": { "id": "coquille-farceuse", "nom": "Coquille farceuse", "icone": "coquillage", "couleurs": ["#D9C7A0", "#6E8F5A"] } },
+    { "id": "etoile-de-merguez", "nom": "Étoile-de-Merguez", "jeu": "Étoile de mer + merguez : cinq bras bien grillés, et chacun pique à sa façon.",
+      "nouveau": true, "rare": false, "role": "tireur", "comportement": "tire", "famille": "charcuterie", "taille": 1, "element": "F",
+      "visuel": "Five-armed starfish made of plump grilled spicy sausages, glossy brick-red casings with dark grill stripes and sizzling tips, small cheeky face in the middle, seaweed headband, one arm waving hello while another flicks a hot spark.",
+      "sorts": [
+        "Goutte de gras : la lance à cinq cases ; ça grésille, et surtout ça tache.",
+        "Faire la roue : traverse le terrain en roulant sur ses cinq bras et laisse des braises derrière elle.",
+        "Un de perdu : lâche un bras, en fait pousser un autre, et reprend des Victuailles."
+      ],
+      "ressource": { "id": "gras-du-bras", "nom": "Gras du bras", "icone": "saucisse", "couleurs": ["#B5432B", "#F0A55A"] } },
+    { "id": "crevette-erinaire", "nom": "Crevette-Érinaire", "jeu": "Crevette + vétérinaire : elle soigne toutes les bêtes du cap, jamais les artisans, et elle écrit très mal.",
+      "nouveau": true, "rare": false, "role": "soigneur", "comportement": "soigne", "famille": "crustace", "taille": 0.9, "element": "E",
+      "visuel": "Upright little shrimp doctor, translucent coral-orange shell, crisp white coat, round mirror on a headband, stethoscope made from a curled seashell, several tiny legs each holding a bandage or a spoon, long worried whiskers, big kind eyes.",
+      "sorts": [
+        "« Faites aaah » : soigne un allié, qui fait aaah très fort et se fait remarquer.",
+        "Piqûre de rappel : pique un artisan du bout de l'antenne ; au tour suivant, ça se rappelle à lui.",
+        "Bandage serré : retire une altération à un copain et l'enveloppe d'un petit bouclier de gaze."
+      ],
+      "ressource": { "id": "ordonnance-illisible", "nom": "Ordonnance illisible", "icone": "parchemin", "couleurs": ["#F4EEDD", "#E5825A"] } },
+    { "id": "perle-rare", "nom": "Perle-Rare", "jeu": "La perle rare, celle que tout le monde cherche : elle s'est installée dans une grosse perle, et elle n'ouvre à personne.",
+      "nouveau": true, "rare": true, "role": "embusque", "comportement": "fuit", "famille": "crustace", "taille": 0.9, "element": "C",
+      "visuel": "Shy little hermit crab living inside one giant luminous pearl, iridescent cream and lilac sheen, tiny round door and curtained window cut into it, elegant slim claws, long eyelashes on stalk eyes, tiptoeing away with a small suitcase.",
+      "sorts": [
+        "Perle de culture : laisse sur place une fausse perle en sucre et s'éclipse trois cases plus loin.",
+        "Éclat de nacre : éblouit tout droit devant elle ; ceux qui la regardaient perdent 2 de Rayon.",
+        "Se faire désirer : recule d'une case chaque fois qu'on s'approche, sans jamais avoir l'air pressée."
+      ],
+      "ressource": { "id": "perle-de-cancre", "nom": "Perle de cancre", "icone": "perle", "couleurs": ["#F2ECE4", "#C3A9D6"] } }
+  ],
+
+  "boss": { "id": "huit-a-huitre", "nom": "Le Huit-à-Huître", "titre": "Ferme toujours juste quand vous arrivez", "taille": 2, "visuel": "déjà peint",
+    "ressource": { "id": "perle-d-appel", "nom": "Perle d'appel", "icone": "perle", "couleurs": ["#FFF6E4", "#F0A24A"] } },
+  "invites": [
+    { "id": "bras-long", "nom": "Bras-Long", "taille": 1.4,
+      "visuel": "Single huge octopus arm rising in a slow curl, plum skin with creamy lilac suckers, starched white shirt cuff buttoned around its base, blank pocket watch dangling from the coiled tip, wet glossy shine, impatient tapping pose." }
+  ],
+  "compagnon": { "genre": "mascotte", "id": "petit-morse-ceau", "nom": "Petit Morse-ceau",
+    "jeu": "Morse + petit morceau : un bébé morse taillé dans une part de brie, et qui fond dès qu'on le regarde gentiment.",
+    "visuel": "Chubby baby walrus made from a soft wedge of brie, velvety white rind on its back, golden creamy belly starting to melt, two short breadstick tusks, whiskers like fine straw, tiny round flippers, hopeful black eyes.",
+    "obtention": "Une fois le Phare-Ci rallumé, la grande marée le dépose sur la Plage de Cuisson ; il faut l'y attendre avec un bout de pain, et ne pas le manger." },
+
+  "decors": [
+    { "id": "pointe-de-brie-brie-a-brac", "nom": "Brie-à-Brac", "usage": "obstacle", "bloquant": true, "hauteur": 1.5,
+      "visuel": "Tumble of fallen cliff chunks like broken wedges of giant soft cheese, velvety white rind outside, golden paste oozing between chalky blocks, an old oar and a coil of rope caught inside, isometric three-quarter view, no ground." },
+    { "id": "pointe-de-brie-casiers-judiciaires", "nom": "Casiers judiciaires", "usage": "obstacle", "bloquant": true, "hauteur": 1.3,
+      "visuel": "Teetering stack of four rounded lobster pots woven from wicker and orange net, seaweed draped over them, each locked with an absurdly big brass padlock, one guilty pincer reaching through the bars, isometric three-quarter view, no ground." },
+    { "id": "pointe-de-brie-coque-en-pate", "nom": "Coque en pâte", "usage": "obstacle", "bloquant": true, "hauteur": 1,
+      "visuel": "Small upturned boat hull baked like a golden pie crust, crimped pastry edge along the keel, crackled egg-wash glaze, round steam vent, little pastry anchor for decoration, flaky crumbs on the rim, isometric three-quarter view, no ground." },
+    { "id": "pointe-de-brie-debrie", "nom": "Débrie", "usage": "ambiance", "bloquant": false, "hauteur": 0.3,
+      "visuel": "Small cluster of chalky rind crumbs and soft golden cheese bits rounded like beach pebbles, two tiny seashells, one nibbled corner with little tooth marks, thread of dried seaweed, isometric three-quarter view, no ground." },
+    { "id": "pointe-de-brie-algue-ebre", "nom": "Algue-èbre", "usage": "ambiance", "bloquant": false, "hauteur": 0.5,
+      "visuel": "Upright tuft of deep green kelp, each ribbon curled into a perfectly neat geometric spiral or zigzag, glossy wet blades, tiny air bladders lined up in rows like beads on an abacus, isometric three-quarter view, no ground." },
+    { "id": "pointe-de-brie-portion-individuelle", "nom": "Portion individuelle", "usage": "village", "bloquant": true, "hauteur": 2.4,
+      "visuel": "Triangular cottage shaped like a wedge of soft cheese standing on its wide end, velvety white plaster walls, golden creamy front with round windows, rye-straw roof, orange shutters, wicker pots by the door, isometric view, no ground." },
+    { "id": "pointe-de-brie-barque-a-fromages", "nom": "La Barque à Fromages", "usage": "village", "bloquant": true, "hauteur": 1.7,
+      "visuel": "Old fishing boat propped on trestles and turned into a cheese counter, cream and orange striped sail as an awning, wheels of soft cheese lined along the side, brass scales, garland of corks, isometric three-quarter view, no ground." },
+    { "id": "pointe-de-brie-porte-du-parc", "nom": "La Porte du Parc à Horaires", "usage": "donjon", "bloquant": true, "hauteur": 2.6,
+      "visuel": "Sea gate of dark wet timber posts and oyster racks, one giant ribbed oyster shell as a half-raised rolling door, three round clock faces completely blank with crooked hands, brass bell, barnacles, dripping seaweed, isometric view, no ground." },
+    { "id": "pointe-de-brie-phare-ci", "nom": "Le Phare-Ci", "usage": "remarquable", "bloquant": true, "hauteur": 4,
+      "visuel": "Tall stout lighthouse striped cream and orange, its top lifted like the lid of a stuffed tomato, golden breadcrumb filling bulging over the gallery, big warm lamp glowing inside, parsley sprig as a flag, salt-worn base, isometric view, no ground." }
+  ],
+
+  "recoltes": [
+    { "id": "lieu-de-rendez-vous", "nom": "Lieu de rendez-vous", "metier": "pecheur", "niveau": 28,
+      "visuel": "Three plain silver-grey pollocks popping out of one small teal wave as if meeting for a chat, identical polite smiles, one wearing a limp seaweed bow tie, pearly bellies, flying drops, isometric three-quarter view, no ground.",
+      "objet": { "id": "lieu-commun", "nom": "Lieu commun", "icone": "nageoire", "couleurs": ["#8FA3A6", "#E9E4D6"] } },
+    { "id": "filon-de-craie-dit", "nom": "Filon de craie-dit", "metier": "saunier", "niveau": 30,
+      "visuel": "Blocky outcrop of bright white chalk with soft rounded corners, powdery smears, a few thick chalk sticks already loosened like fingers, tiny fossil shells set in the surface, pale dust at its foot, isometric three-quarter view, no ground.",
+      "objet": { "id": "craie-dit-a-long-terme", "nom": "Craie-dit à long terme", "icone": "craie", "couleurs": ["#FAF8F0", "#C9C3B2"] } },
+    { "id": "pissen-littoral", "nom": "Pissen-littoral", "metier": "cueilleur", "niveau": 31,
+      "visuel": "Seaside dandelion with thick salty blue-green leaves, two sunny yellow flower heads leaning into the wind, one fluffy white seed ball losing its feathery seeds, grains of sand on the leaves, isometric three-quarter view, no ground.",
+      "objet": { "id": "feuille-de-pissen-littoral", "nom": "Feuille de pissen-littoral", "icone": "feuille", "couleurs": ["#4F8F7A", "#F2C93A"] } },
+    { "id": "mat-tiere-premiere", "nom": "Mât-tière première", "metier": "bucheron", "niveau": 33,
+      "visuel": "Broken old ship's mast standing upright like a tree trunk, weathered honey wood with salt cracks, frayed ropes, a torn scrap of orange sail still attached, fresh axe notch near the base, isometric three-quarter view, no ground.",
+      "objet": { "id": "bout-de-mat-chin", "nom": "Bout de mât-chin", "icone": "buche", "couleurs": ["#C9A06A", "#7E5A3A"] } }
+  ],
+
+  "cartes": [
+    { "id": "pointe-de-brie.pointe-du-couteau", "nom": "La Pointe-du-Couteau", "pos": [0, 0], "role": "sauvage", "traits": ["falaise-N", "rochers"],
+      "texte": "Tout au bout du cap, la part devient si fine qu'on s'y promène un par un ; le vent y coupe, et la vue y coupe le souffle." },
+    { "id": "pointe-de-brie.butte-du-phare-ci", "nom": "La Butte du Phare-Ci", "pos": [1, 0], "role": "remarquable", "traits": ["sommet"],
+      "texte": "Le Phare-Ci y veille, bien garni et bien gratiné ; les jours de brume, les marins le suivent à l'odeur." },
+    { "id": "pointe-de-brie.falaise-faite-a-coeur", "nom": "La Falaise Faite-à-Cœur", "pos": [2, 0], "role": "sauvage", "traits": ["falaise-S", "colline"],
+      "texte": "Une falaise à croûte blanche qui coule un peu plus chaque été : on n'y construit rien, on y trempe du pain." },
+    { "id": "pointe-de-brie.cap-de-bonne-pitance", "nom": "Le Cap de Bonne-Pitance", "pos": [0, 1], "role": "sauvage", "traits": ["colline", "rochers"],
+      "texte": "Les marins le passent le ventre vide à l'aller et le ventre plein au retour ; c'est comme ça qu'on sait dans quel sens ils vont." },
+    { "id": "pointe-de-brie.port-tion", "nom": "Port-Tion", "pos": [1, 1], "role": "village", "traits": ["quai", "place"],
+      "texte": "Un port en triangle, où chacun a sa part, son anneau et son couteau ; on se ressert quand tout le monde a été servi." },
+    { "id": "pointe-de-brie.anse-chois", "nom": "L'Anse-Chois", "pos": [2, 1], "role": "sauvage", "traits": ["plage"],
+      "texte": "Une petite anse bien abritée, où les bateaux dorment tête-bêche, serrés, brillants et un peu salés." },
+    { "id": "pointe-de-brie.parc-metre", "nom": "Le Parc-Mètre", "pos": [0, 2], "role": "entree-donjon", "traits": ["lac", "quai"],
+      "texte": "Un parc à huîtres où chaque piquet affiche son heure et réclame sa pièce ; la marée, elle, n'a jamais payé." },
+    { "id": "pointe-de-brie.baie-chamel", "nom": "La Baie-Chamel", "pos": [1, 2], "role": "sauvage", "traits": ["lac"],
+      "texte": "Une baie blanche et épaisse, qu'il faut traverser sans jamais s'arrêter de remuer, sinon elle fait des grumeaux." },
+    { "id": "pointe-de-brie.plage-de-cuisson", "nom": "La Plage de Cuisson", "pos": [2, 2], "role": "sauvage", "traits": ["plage"],
+      "texte": "Du sable tiède, puis chaud, puis trop chaud : tout est dans le bon moment, et il ne dure jamais plus de dix minutes." }
+  ],
+
+  "pnj": [
+    { "id": "gael-et-saucisse", "nom": "Gaël et Saucisse", "titre": "gardien du phare et son teckel", "carte": "pointe-de-brie.port-tion", "role": "quete",
+      "visuel": "Tall bony lighthouse keeper with a wind-reddened nose and curly ginger beard, striped sailor jersey, buttercup-yellow oilskin, holding under one arm a very long dachshund in a matching tiny oilskin, both wearing the same stubborn look.",
+      "caractere": "Gaël parle peu ; Saucisse, lui, a un avis sur tout, et c'est presque toujours le bon." },
+    { "id": "elvire-debord", "nom": "Elvire Debord", "titre": "marchande à la Barque à Fromages", "carte": "pointe-de-brie.port-tion", "role": "marchand", "classe": "merlanceur", "sexe": "f",
+      "caractere": "Elle change de cap au milieu de ses phrases, et parfois de prix, toujours dans le bon sens." },
+    { "id": "corinne-debrume", "nom": "Corinne Debrume", "titre": "souffleuse de corne, même par temps clair", "carte": "pointe-de-brie.cap-de-bonne-pitance", "role": "quete", "classe": "levainqueur", "sexe": "f",
+      "caractere": "Elle a une voix à arrêter les bateaux, et elle s'en sert surtout pour dire bonjour." },
+    { "id": "jean-demeaux", "nom": "Jean Demeaux", "titre": "affineur de falaise", "carte": "pointe-de-brie.falaise-faite-a-coeur", "role": "quete", "classe": "fromagicien", "sexe": "h",
+      "caractere": "Il prévient toujours avant de faire un jeu de mots, et c'est encore pire." },
+    { "id": "ponce-tuel", "nom": "Ponce Tuel", "titre": "gardien des horaires", "carte": "pointe-de-brie.parc-metre", "role": "donjon", "classe": "pateladin", "sexe": "h",
+      "caractere": "Il arrive à l'heure, il repart à l'heure, et il n'a jamais su ce qui se passait entre les deux." }
+  ],
+
+  "donjon": {
+    "id": "parc-a-horaires", "nom": "Le Parc à Horaires",
+    "salles": ["L'Heure Creuse", "L'Heure de Pointe", "L'Heure H comme Huître"], "salleBoss": "L'Huître-Clos",
+    "cle": { "id": "cle-de-huit", "nom": "Clé de Huit" }, "carte": "pointe-de-brie.parc-metre",
+    "defis": [
+      "Huit bras cassés : couper les huit bras avant de toucher le cœur une seule fois.",
+      "Lire l'écriteau : gagner sans qu'un seul sort soit renvoyé par la coquille fermée.",
+      "Les pieds au sec : gagner sans qu'un seul artisan se laisse surprendre par la marée."
+    ]
+  },
+  "panoplie": { "id": "panoplie-du-brie-coleur", "nom": "Panoplie du Brie-Coleur", "couleurs": ["#EFE3C8", "#2F7F86"],
+    "pieces": { "toque": "Bonnet à Pompon-l'Évêque", "tablier": "Ciré Jaune d'Œuf", "medaille": "Ancre de Seiche", "bague": "Bague de Perle-Impinpin", "ceinture": "Nœud Plat du Jour", "sabots": "Bottes de Sept Lieus" } },
+  "panoplieBoss": { "id": "panoplie-des-trois-huit", "nom": "Panoplie des Trois-Huit", "couleurs": ["#5B4A75", "#F0A24A"],
+    "pieces": { "toque": "Perle-Ruque", "tablier": "Tablier Rideau-de-Mer", "medaille": "Croix d'Huître-Mer", "outil": "Harpon-ctuel" }, "outilFamille": "harpon" },
+
+  "quetes": {
+    "chapitre": { "titre": "Fermé comme une huître", "donneur": "gael-et-saucisse",
+      "etapes": [
+        "À Port-Tion, comprendre pourquoi tout ferme juste au moment où l'on arrive : la boulangerie, le quai, et même la marée, qui a maintenant des horaires.",
+        "Monter à la Butte du Phare-Ci avec Gaël et Saucisse : la lampe ne brille plus que de huit à huit, et les bateaux rentrent à neuf.",
+        "Souffler dans la corne de Corinne Debrume pour guider trois barques perdues dans la Baie-Chamel ; le Compagnon du Tour est dans la dernière, et il rame à l'envers.",
+        "Obtenir la Clé de Huit auprès de Ponce Tuel, qui ne la donne qu'à huit heures pile, et qui n'ouvre son guichet qu'à neuf.",
+        "Entrer à marée basse dans le Parc à Horaires, et tenir jusqu'à ce que la cloche du Huit-à-Huître sonne enfin « Ouvert »."
+      ] },
+    "secondaires": [
+      { "titre": "Jeux de Meaux", "donneur": "jean-demeaux",
+        "resume": "Jean Demeaux a perdu la chute de son meilleur jeu de mots, et il n'a plus le cœur à affiner. La falaise, le phare et le teckel en ont gardé chacun un morceau : recolle-les, et tâche de ne pas rire avant la fin." },
+      { "titre": "À couper au couteau", "donneur": "corinne-debrume",
+        "resume": "La brume était si épaisse ce matin que des petits malins l'ont vendue en tranches, et il n'en reste plus assez pour cacher le cap. Rachète les parts une par une, puis rends à la pointe un peu de son mystère." },
+      { "titre": "Un casier bien rempli", "donneur": "elvire-debord",
+        "resume": "Les Tourteaux-pilleurs ont vidé tous les casiers d'Elvire Debord, puis se sont enfermés dedans par erreur. Fais l'inventaire, rends à chacun ce qui est à lui, et reviens les libérer à l'heure des visites." }
+    ]
+  },
+  "liberee": "Les horloges de Port-Tion n'ont plus d'aiguilles : on ouvre quand on se lève, et l'on ferme quand il n'y a plus personne. Au sommet du Phare-Ci, la grosse perle éclaire toute la nuit, et les bateaux rentrent à l'heure qui leur plaît.",
+  "secrets": [
+    "À marée basse, huit marches apparaissent dans la croûte de la Pointe-du-Couteau ; les soirs de brume, il y en a une neuvième.",
+    "Sur la Plage de Cuisson, poser une ressource sur le sable chaud et revenir dix minutes plus tard, pas une de plus : elle est cuite, et quelquefois, c'est bien mieux."
+  ]
+}

@@ -323,6 +323,9 @@ export interface ContexteBoss {
   casesDe(forme: ZoneSort, centre: Case, orientation?: Case): Case[];
 }
 
+/** Un sort qui vient de partir : `case` visée, `depuis` où, et toutes les cases de sa zone. */
+export interface SortLance { lanceur: Combattant; sort: SortDef; case: Case; depuis: Case; zone: Case[]; maitre: boolean }
+
 export interface MecaniqueBoss {
   id: string;
   preparer?(ctx: ContexteBoss): void;
@@ -331,12 +334,16 @@ export interface MecaniqueBoss {
   finTour?(ctx: ContexteBoss, combattant: Combattant): void;
   /** Nouvelle valeur des dégâts que va recevoir la cible (boss ou artisan). 0 = annulés, avec la raison affichée. */
   modifierDegats?(ctx: ContexteBoss, infos: InfosDegats): number | { valeur: number; raison: string };
-  apresDegats?(ctx: ContexteBoss, infos: InfosDegats & { perdu: number }): void;
+  /** `avant` : la valeur avant `modifierDegats` ; `ou` : la case de la cible au moment du coup (`cible.vivant` dit si elle est tombée). */
+  apresDegats?(ctx: ContexteBoss, infos: InfosDegats & { perdu: number; avant: number; ou: Case | null }): void;
   /** Le combattant va tomber : 'annuler' l'empêche (le module doit alors le remettre sur pied). */
   avantChute?(ctx: ContexteBoss, combattant: Combattant): 'annuler' | void;
-  apresChute?(ctx: ContexteBoss, combattant: Combattant, par: string | null): void;
-  /** Déplacement terminé (pour les cases spéciales suivies par le module). */
-  apresDeplacement?(ctx: ContexteBoss, combattant: Combattant): void;
+  /** `ou` : la case où il est tombé (il n'est plus sur la carte). */
+  apresChute?(ctx: ContexteBoss, combattant: Combattant, par: string | null, ou: Case | null): void;
+  /** Déplacement terminé (pour les cases spéciales suivies par le module). `chemin` : cases foulées, la dernière est la sienne. */
+  apresDeplacement?(ctx: ContexteBoss, combattant: Combattant, chemin: Case[]): void;
+  /** Un sort ou un Coup d'outil vient d'être lancé, par n'importe qui, même sur une case vide. Ses effets sont faits. */
+  apresSort?(ctx: ContexteBoss, sort: SortLance): void;
   /** L'IA du boss : joue son tour entier ; renvoyer false laisse jouer l'IA générique. */
   jouer?(ctx: ContexteBoss): boolean;
   /** Actions offertes aux artisans pendant ce combat (boutons « Se boucher les oreilles », « Ouvrir les volets »…). */

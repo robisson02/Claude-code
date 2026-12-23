@@ -328,6 +328,87 @@ export type EvenementJeu =
   | { type: 'compteur'; compteur: string; n: number };
 
 // =====================================================================================================================
+// Interface (src/ui/index.ts)
+// =====================================================================================================================
+
+/** Ce que le HUD de combat demande à la scène de combat. */
+export interface ActionsHudCombat {
+  /** Choisir un sort (ou un objet de combat) dans la barre ; le retoucher annule. */
+  choisirSort(id: string): void;
+  valider(): void;
+  annuler(): void;
+  finDuTour(): void;
+  objet(ref: string): void;
+  actionBoss(id: string): void;
+  accelerer(actif: boolean): void;
+  choisirCommande(id: string | null): void;
+  bonusCommande(id: string, quoi: 'savoirFaire' | 'ristourne'): void;
+  /** « Envoyez ! » : fin de la mise en place. */
+  envoyer(): void;
+  abandonner(): void;
+  confierAIA(id: string, oui: boolean): void;
+  /** Montrer un combattant (portrait touché dans la frise) ; null : ne plus regarder personne. */
+  regarder(id: string | null): void;
+}
+
+export interface InfosCombat {
+  /** Artisan piloté par le joueur en ce moment ; null pendant le tour de l'ordinateur. */
+  moi: string | null;
+  /** Sort choisi dans la barre. */
+  choisi: string | null;
+  apercu: ApercuSort | ApercuDeplacement | null;
+  /** Phrase d'aide ou raison d'un refus. */
+  message: string;
+  /** Une animation est en cours : les boutons attendent. */
+  occupe: boolean;
+  temps: { reste: number; total: number } | null;
+  regarde: string | null;
+  accelere: boolean;
+}
+
+export interface OptionChoix { id: string; texte: string; detail?: string; icone?: string; desactive?: boolean }
+
+export interface ModuleUI {
+  monter(racine: HTMLElement): void;
+  /** Ouvre un panneau ; la promesse se tient à sa fermeture. */
+  ouvrir(panneau: string, props?: unknown): Promise<void>;
+  fermer(panneau?: string): boolean;
+  ouvert(): string | null;
+  /** Touche « retour » du téléphone : ferme ce qui est posé au-dessus du jeu. Vrai si quelque chose s'est fermé. */
+  retour(): boolean;
+  /** Le HUD d'exploration lit lui-même le compte et l'horloge ; `majHud` le met à jour (une fois par seconde et à chaque changement). */
+  hudExploration(visible: boolean): void;
+  majHud(): void;
+  hudCombat(etat: EtatCombat | null, actions?: ActionsHudCombat): void;
+  majCombat(etat: EtatCombat, infos: InfosCombat): void;
+  message(texte: string, genre?: EvenementsBus['message']['genre']): void;
+  confirmer(texte: string, opts?: { titre?: string; oui?: string; non?: string; danger?: boolean }): Promise<boolean>;
+  choisir(titre: string, options: OptionChoix[], opts?: { texte?: string; annuler?: string }): Promise<string | null>;
+  /** Conversation complète avec un habitant : la promesse se tient quand elle est finie. Les actions passent par systeme.executer. */
+  dialogue(pnj: PnjDef, dialogue: DialogueDef): Promise<void>;
+  /** Bandeau d'arrivée sur une carte (nom, zone, coordonnées). */
+  arrivee(titre: string, sousTitre?: string): void;
+  /** Grande annonce au centre : niveau gagné, zone libérée, boss vaincu, succès. */
+  annonce(titre: string, sousTitre?: string, genre?: 'niveau' | 'succes' | 'zone' | 'boss' | 'quete'): void;
+  /** L'addition : écran de fin de combat. */
+  addition(resultat: ResultatFinDeCombat, etat: EtatCombat): Promise<void>;
+  /** Voile de chargement (null : l'enlever) ; `part` de 0 à 1. */
+  chargement(texte: string | null, part?: number): void;
+}
+
+/** Demandes de l'interface aux scènes (bus : 'demande'). Les coûts et conditions sont déjà réglés par src/systeme. */
+export type Demande =
+  | { quoi: 'jouer' }                                              // titre ou création terminés : entrer dans le monde avec l'artisan actif
+  | { quoi: 'titre' }                                              // revenir à l'écran titre
+  | { quoi: 'engager'; groupe: string }                            // fiche de groupe : « Engager »
+  | { quoi: 'voyager'; carte: string; moyen: string; case?: Case } // four choisi, retour au four…
+  | { quoi: 'entrer-donjon'; donjon: string; difficulte: number }
+  | { quoi: 'quitter-donjon' }
+  | { quoi: 'service' }                                            // étage suivant du Service sans fin
+  | { quoi: 'concours'; adversaire?: string }
+  | { quoi: 'montrer'; carte: string; case?: Case };               // montrer un lieu (quête suivie)
+
+// =====================================================================================================================
 // Divers
 // =====================================================================================================================
 
@@ -344,6 +425,7 @@ export interface EvenementsBus {
   'combat:fin': { resultat: ResultatFinDeCombat };
   'message': { texte: string; genre: 'info' | 'succes' | 'refus' | 'butin' | 'quete' };
   'panneau': { nom: string; props?: unknown };
+  'demande': Demande;
 }
 
 /** Fiche de groupe calculée pour la carte (src/monde). */

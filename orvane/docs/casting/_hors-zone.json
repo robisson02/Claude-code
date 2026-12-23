@@ -1,4 +1,5 @@
 {
+  "zone": "_hors-zone",
   "mer-de-creme": {
     "zone": "mer-de-creme", "nom": "La Mer de Crème anglaise", "niveaux": null, "combat": false, "bloc": [-2, -1],
     "ambiance": "Cinq heures de l'après-midi à toute heure : une mer jaune pâle, tiède et lisse, une brume qui sent la vanille, et quelqu'un, quelque part, qui remue une petite cuillère.",
@@ -9,7 +10,7 @@
     "panorama": "Wide painted seascape: smooth pale yellow custard sea speckled with tiny black vanilla seeds in the foreground, a little gravy-boat vessel with teaspoon oars, shortbread piers and a teapot-shaped inn in the middle, a ring of giant standing scones rising from a small island, tall white sugar cliffs far away, milky vanilla mist, gentle late-afternoon light.",
     "sols": [
       {
-        "id": "mer-de-creme-creme", "nom": "crème anglaise", "usage": "eau",
+        "id": "mer-de-creme-creme", "nom": "crème vanillée", "usage": "eau",
         "visuel": "Seamless top-down surface of a smooth pale yellow custard sea, silky slow ripples, fine black vanilla specks evenly scattered, soft creamy highlights, thick pourable sheen, regular pattern, flat even light."
       },
       {
@@ -62,8 +63,8 @@
     ],
     "cartes": [
       {
-        "id": "mer-de-creme.nuage-de-lait", "nom": "Le Nuage de Lait", "pos": [0, 0], "role": "sauvage", "traits": ["lac"],
-        "texte": "Il descend sur la mer à cinq heures précises et la rend toute douce ; au nord, on aperçoit les Îles Flottantes."
+        "id": "mer-de-creme.soupcon-de-lait", "nom": "Le Soupçon de Lait", "pos": [0, 0], "role": "sauvage", "traits": ["lac"],
+        "texte": "À cinq heures précises, un nuage blanc tombe sur la mer : personne n'a de preuve, mais tout le monde a un soupçon ; au nord, on aperçoit les Îles Flottantes."
       },
       {
         "id": "mer-de-creme.manche-a-air", "nom": "La Manche-à-Air", "pos": [1, 0], "role": "sauvage", "traits": ["lac", "rochers"],

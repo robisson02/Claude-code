@@ -95,8 +95,9 @@ export function reajuster(artisan: Artisan): void {
 function porter(artisan: Artisan, place: Emplacement, uid: string): void {
   const ancien = artisan.equipement[place], nouveau = sortir(artisan.sac, uid, 1);
   if (!nouveau) return;
-  if (ancien) ranger(artisan.sac, ancien, porte(artisan));
+  // La nouvelle pièce d'abord : l'ancienne n'est alors plus portée et garde son numéro en revenant au sac.
   artisan.equipement[place] = nouveau;
+  if (ancien) ranger(artisan.sac, ancien, porte(artisan));
 }
 function apresChangement(artisan: Artisan, victuailles: () => void, inst?: InstanceObjet): void {
   aRemettre.delete(artisan);

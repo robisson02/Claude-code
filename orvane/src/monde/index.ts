@@ -2,33 +2,39 @@
 import type { CarteJouable, ModuleMonde } from '../types/api';
 import { horloge } from '../noyau/horloge';
 import { contenuCourant } from '../donnees';
+import { caseLibre, chemin } from './chemins';
 import { generer } from './generateur';
 import { contexteDe, graphe, noeud } from './graphe';
+import { passagesDe, prixVoyage } from './passages';
+import { arrivageDe, difficulteDe, groupesDe, pointsDe, vaincre } from './vie';
 
-const non = (nom: string): never => { throw new Error(`monde.${nom} : pas encore fait`); };
+export { verifierCarte } from './generateur';
+
 let pour: unknown = null;
 const cartes = new Map<string, CarteJouable>();
 
+/** Carte complète, en cache tant que le contenu ne change pas. */
+function carte(id: string): CarteJouable {
+  if (contenuCourant() !== pour) { cartes.clear(); pour = contenuCourant(); }
+  let c = cartes.get(id);
+  if (!c) cartes.set(id, (c = generer(contexteDe(id))));
+  return c;
+}
+
 export const monde: ModuleMonde = {
-  carte(id) {
-    if (contenuCourant() !== pour) { cartes.clear(); pour = contenuCourant(); }
-    let c = cartes.get(id);
-    if (!c) cartes.set(id, (c = generer(contexteDe(id))));
-    return c;
-  },
+  carte,
   zoneDe: id => noeud(id).zone,
   coordonnees: id => noeud(id).coord,
   carteAux: (x, y) => graphe().parCoord.get(`${x},${y}`) ?? null,
   voisine: (id, bord) => noeud(id).voisines[bord] ?? null,
   toutesLesCartes: () => [...graphe().noeuds].map(([id, n]) => ({ id, nom: n.def.nom, zone: n.zone.id, coord: n.coord, role: n.def.role })),
-  chemin: () => non('chemin'),
-  caseLibre: () => null,
-  groupes: () => [],
-  groupeVaincu: () => {},
-  arrivage: () => 0,
-  difficulte: () => ({ note: 'equilibre', score: 1 }),
-  pointsDeRecolte: () => [],
-  passages: () => [],
-  prixVoyage: () => 0,
+  chemin, caseLibre,
+  groupes: (compte, id) => groupesDe(compte, carte(id)),
+  groupeVaincu: vaincre,
+  arrivage: arrivageDe,
+  difficulte: difficulteDe,
+  pointsDeRecolte: (compte, id) => pointsDe(compte, carte(id)),
+  passages: (compte, id) => passagesDe(carte(id), compte),
+  prixVoyage,
   heure: t => ({ heure: horloge.heure(t), moment: horloge.moment(t) })
 };

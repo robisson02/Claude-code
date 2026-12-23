@@ -1,6 +1,6 @@
 // Lancer un sort : contrôles, cases visables, barre, exécution.
 import type { Case } from '../types/commun';
-import { noterElement } from './boss/crochets';
+import { apresSort, noterElement } from './boss/crochets';
 import type { Brique } from '../types/contenu';
 import type { CaseBarre } from '../types/api';
 import { copieCase, distance, estCase, meme, pluriel, refus, reussite } from './base';
@@ -153,6 +153,7 @@ export function executerSort(etat: Etat, c: Acteur, sort: Sort, cs: Case, ev: Ev
   appliquerEffets(contexte(etat, c, sort, cs, origine, maitre, ev, force, sort), sort.effets, ciblesTouchees(etat, c, sort.zone, sort.touche, origine, cs));
   for (const r of renforts) if (r.fois > 0 && correspond(sort, r.quoi)) r.restant--;
   c.interne.renforts = c.interne.renforts.filter(r => !(r.fois > 0 && r.restant <= 0));
+  apresSort(etat, c, sort, cs, origine, maitre, ev);
 }
 /** Cases touchées par ce sort s'il part de `origine` vers `cs`. */
 export const zoneDe = (etat: Etat, c: Acteur, sort: Sort, cs: Case): Case[] => casesZone(etat, sort.zone, c.case!, cs, c.orientation).map(z => z.case);

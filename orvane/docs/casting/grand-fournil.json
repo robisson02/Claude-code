@@ -26,8 +26,7 @@
   "monstres": [
     {
       "id": "brioche-stressee", "nom": "Brioche-stressée",
-      "jeu": "Brioche tressée + stressée : elle tremble et frappe au hasard.", "nouveau": false, "rare": false, "role": "melee", "comportement": "colle",
-      "famille": "pain", "taille": 1.1, "element": "C",
+      "jeu": "Brioche tressée + stressée.", "nouveau": false, "rare": false, "role": "melee", "comportement": "colle", "famille": "pain", "taille": 1.1, "element": "C",
       "visuel": "déjà peint",
       "sorts": [
         "Crise de mie : tremble de partout et frappe trois fois, chaque fois un voisin au hasard.",
@@ -38,8 +37,8 @@
     },
     {
       "id": "baguette-magique", "nom": "Baguette-magique",
-      "jeu": "La baguette de pain et la baguette magique : elle échange les places.", "nouveau": false, "rare": false, "role": "tireur", "comportement": "tire",
-      "famille": "pain", "taille": 1.1, "element": "S",
+      "jeu": "La baguette de pain qui lance des sorts.", "nouveau": false, "rare": false, "role": "tireur", "comportement": "tire", "famille": "pain", "taille": 1.1,
+      "element": "S",
       "visuel": "déjà peint",
       "sorts": [
         "Abracadabaguette : échange la place d'un artisan avec celle d'un de ses alliés.",
@@ -50,7 +49,7 @@
     },
     {
       "id": "four-mi", "nom": "Four-mi",
-      "jeu": "Four + fourmi : elle porte un four sur le dos et crache des braises.", "nouveau": false, "rare": false, "role": "tank", "comportement": "colle",
+      "jeu": "Four + fourmi : une fourmi en briques chaudes, qui crache des braises.", "nouveau": false, "rare": false, "role": "tank", "comportement": "colle",
       "famille": "four", "taille": 1.4, "element": "F",
       "visuel": "déjà peint",
       "sorts": [
@@ -79,8 +78,8 @@
       "visuel": "Round chrome kitchen timer laughing so hard its lid pops open, completely blank cream dial for a face with one red pointer as a nose, happy tears, two little bells as ears, short spring legs, gleeful grin.",
       "sorts": [
         "Plus que dix secondes : presse un artisan, qui perd 1 CM à son prochain tour.",
-        "Rira bien qui rira le dernier : se remonte ; dans deux tours il sonne, et frappe tout le monde en rond.",
-        "Fou rire : contagieux ; la cible et ses voisins tapent moins fort pendant un tour, le temps de reprendre leur souffle."
+        "Rire à retardement : se remonte ; dans deux tours il sonne, et frappe tout le monde en rond.",
+        "Rire aux éclats : il en vole partout, et c'est contagieux ; la cible et ses voisins tapent moins fort pendant un tour, le temps de reprendre leur souffle."
       ],
       "ressource": { "id": "ressort-comique", "nom": "Ressort comique", "icone": "ressort", "couleurs": ["#C7CDD1", "#C8432B"] }
     },
@@ -94,7 +93,7 @@
         "Tour de bras : balaie en rond et fait tourner d'une case tous ses voisins.",
         "Laisser reposer : dort un tour sous un torchon ; si personne ne le dérange, il se réveille avec un énorme bouclier."
       ],
-      "ressource": { "id": "main-a-la-pate", "nom": "Main à la pâte", "icone": "pate-crue", "couleurs": ["#F0E2C4", "#B5713A"] }
+      "ressource": { "id": "pate-a-retordre", "nom": "Pâte à retordre", "icone": "pate-crue", "couleurs": ["#F0E2C4", "#B5713A"] }
     }
   ],
   "boss": [
@@ -116,7 +115,7 @@
     },
     {
       "id": "etincelle-volee", "nom": "Étincelle volée", "taille": 0.6,
-      "visuel": "Little éclair pastry come alive and crackling with white lightning veins, glossy pale icing, golden choux body, tiny running legs, wide frightened eyes, compact zigzag sparks close to its skin."
+      "visuel": "Little éclair pastry come alive and crackling with white lightning veins, glossy pale icing, golden choux body, tiny running legs, wide frightened eyes, short fuzzy sparks clinging to its skin."
     }
   ],
   "compagnon": {
@@ -187,7 +186,7 @@
     },
     {
       "id": "grand-fournil.mie-temps", "nom": "La Mie-Temps", "pos": null, "role": "village", "traits": ["place", "etals", "cour"],
-      "texte": "Le seul coin du Fournil où l'on a le droit de souffler. Au nord, l'Allée des Petits Fours ; à l'ouest, le Train-Train-Quotidien ; à l'est, la Chambre-de-Pousse-Toi ; au sud, le Beau Pétrin."
+      "texte": "Le seul coin du Fournil où l'on a le droit de souffler. Au nord, l'Allée des Petits Fours ; à l'ouest, le Train-Train-Quotidien ; à l'est, la Chambre-de-Pousse-Toi ; au sud, la Pâtaugeoire."
     },
     {
       "id": "grand-fournil.train-train", "nom": "Le Train-Train-Quotidien", "pos": null, "role": "sauvage", "traits": ["chemin-EO", "chemin-NS"],
@@ -198,8 +197,8 @@
       "texte": "Les pâtes y doublent de volume toutes les heures et ne s'excusent jamais. À l'ouest, la Mie-Temps ; au sud, la Cendrillonnière."
     },
     {
-      "id": "grand-fournil.beau-petrin", "nom": "Le Beau Pétrin", "pos": null, "role": "sauvage", "traits": ["lac", "pont"],
-      "texte": "Un lac de pâte où l'on se met très facilement. Au nord, la Mie-Temps ; au sud, le Pas-Cadencé, à condition d'en sortir."
+      "id": "grand-fournil.pataugeoire", "nom": "La Pâtaugeoire", "pos": null, "role": "sauvage", "traits": ["lac", "pont"],
+      "texte": "On y entre en sabots, on en sort en chaussettes : la pâte garde tout ce qu'on lui prête. Au nord, la Mie-Temps ; au sud, le Pas-Cadencé."
     },
     {
       "id": "grand-fournil.cendrillonniere", "nom": "La Cendrillonnière", "pos": null, "role": "sauvage", "traits": ["ruines", "place"],
@@ -211,7 +210,7 @@
     },
     {
       "id": "grand-fournil.pas-cadence", "nom": "Le Pas-Cadencé", "pos": null, "role": "entree-donjon", "traits": ["cour", "place"],
-      "texte": "Impossible d'y marcher autrement qu'en mesure. Au nord, le Beau Pétrin ; au sud, derrière le balancier, le Four-Tout-Premier."
+      "texte": "Impossible d'y marcher autrement qu'en mesure. Au nord, la Pâtaugeoire ; au sud, derrière le balancier, le Four-Tout-Premier."
     },
     {
       "id": "grand-fournil.four-tout-premier", "nom": "Le Four-Tout-Premier", "pos": null, "role": "remarquable", "traits": ["place", "ruines"],
@@ -220,12 +219,12 @@
   ],
   "pnj": [
     {
-      "id": "vieux-crouton", "nom": "Le Vieux Croûton", "titre": "mémoire du Fournil", "carte": "grand-fournil.mie-temps", "role": "quete",
+      "id": "mathusalevain", "nom": "Mathusalevain", "titre": "mémoire du Fournil", "carte": "grand-fournil.mie-temps", "role": "quete",
       "visuel": "Tiny bent old baker made of a hard bread heel, deeply cracked brown crust wrinkles, bushy white flour beard, linen cap, long worn wooden peel as a walking stick, bright amused eyes.",
       "caractere": "Dur dehors, dur dedans ; mais trempe-le dans une soupe, et il te raconte la première fournée du monde."
     },
     {
-      "id": "madeleine", "nom": "Madeleine", "titre": "marchande au grand cœur", "carte": "grand-fournil.mie-temps", "role": "marchand", "classe": "patissorcier",
+      "id": "madeleine", "nom": "Madeleine", "titre": "marchande à la larme facile", "carte": "grand-fournil.mie-temps", "role": "marchand", "classe": "patissorcier",
       "sexe": "f",
       "caractere": "Elle pleure à chaque vente, de joie ou de chagrin, et glisse un mouchoir dans chaque paquet."
     },
@@ -284,11 +283,11 @@
   },
   "quetes": {
     "chapitre": {
-      "titre": "Pas de fumée sans four", "donneur": "vieux-crouton",
+      "titre": "Pas de fumée sans four", "donneur": "mathusalevain",
       "etapes": [
         "À l'Allée des Petits Fours, poser les Fèves légendaires dans la grande galette de pierre qui ferme le passage : la porte du Grand Fournil attend sa part depuis toujours.",
-        "À la Mie-Temps, écouter le Vieux Croûton raconter la première fournée du monde, puis arrêter au Train-Train-Quotidien trois tapis qui n'emportent plus rien nulle part.",
-        "Au Beau Pétrin, repêcher le Compagnon du Tour, tombé dedans jusqu'au cou : il a fini son tour d'Orvane, et il ne manque plus à son chef-d'œuvre que du feu.",
+        "À la Mie-Temps, écouter Mathusalevain raconter la première fournée du monde, puis arrêter au Train-Train-Quotidien trois tapis qui n'emportent plus rien nulle part.",
+        "Dans la Pâtaugeoire, repêcher le Compagnon du Tour, pris dans la pâte jusqu'au cou : il a fini son tour d'Orvane, et il ne manque plus à son chef-d'œuvre que du feu.",
         "Au Pas-Cadencé, obtenir une Clé à remonter le temps auprès de Minute-Papillon et arrêter le Métrognome dans la Salle des Cadences.",
         "Au Four-Tout-Premier, demander une Clé de contact à Ampère Noël et descendre l'escalier que le balancier bloquait.",
         "Au fond du Nid d'Orage, reprendre l'Éclair à l'Élé-Clair et rallumer le premier four du monde."
@@ -309,7 +308,7 @@
       }
     ]
   },
-  "liberee": "Le premier four du monde s'est rallumé, et toute la Mie-Temps sent le pain chaud ; les tapis roulants, débranchés, servent de bancs à ceux qui attendent la fournée. À la fenêtre du Vieux Croûton, un tout petit néon grésille doucement : il éclaire juste assez pour lire l'heure, et il a l'air content.",
+  "liberee": "Le premier four du monde s'est rallumé, et toute la Mie-Temps sent le pain chaud ; les tapis roulants, débranchés, servent de bancs à ceux qui attendent la fournée. À la fenêtre de Mathusalevain, un tout petit néon grésille doucement : il éclaire juste assez pour lire l'heure, et il a l'air content.",
   "secrets": [
     "À la Cendrillonnière, un sabot de verre attend son pied sous la cendre : il ne va qu'aux artisans qui entrent après minuit, et il ouvre un four muré.",
     "À la Chambre-de-Pousse-Toi, rester une minute sans bouger : la pâte lève sous tes pieds et te monte jusqu'à une corniche, avec un coffre et la plus vieille recette de pain du monde."

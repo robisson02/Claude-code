@@ -39,7 +39,9 @@ export function calculerAddition(etat: Etat, vainqueur: Camp, abandon: boolean):
   if (!victoire || !servis.length) return add;
 
   const part = Math.floor(ble / servis.length), reste = ble - part * servis.length;
-  servis.forEach((a, i) => { add.ble[a.id] = part + (i < reste ? 1 : 0); });
+  // Ce qu'un boss a volé et gardé (etat.boss.memoire.bleVole, par artisan) manque à l'Addition.
+  const vole = (etat.boss?.memoire.bleVole ?? {}) as Record<string, number>;
+  servis.forEach((a, i) => { add.ble[a.id] = Math.max(0, part + (i < reste ? 1 : 0) - Math.max(0, Math.round(vole[a.id] ?? 0))); });
   // Un tirage par ligne et par monstre : les artisans essaient dans l'ordre de leur Ristourne.
   for (const m of monstres) for (const b of m.interne.butin) {
     if (b.quete || b.unique) continue;

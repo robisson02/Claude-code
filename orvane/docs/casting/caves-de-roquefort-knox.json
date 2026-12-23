@@ -30,7 +30,7 @@
         "Gagner sa croûte : à chaque tour où personne ne la touche, elle s'épaissit et gagne un bouclier.",
         "Couler de source : laisse sous elle une flaque de fromage fondu où l'on glisse."
       ],
-      "ressource": { "id": "pointe-de-chute", "nom": "Pointe de chute", "icone": "fromage-part", "couleurs": ["#E4C77A", "#8A7A5C"] }
+      "ressource": { "id": "tomme-a-tomber", "nom": "Tomme à tomber", "icone": "fromage-part", "couleurs": ["#E4C77A", "#8A7A5C"] }
     },
     {
       "id": "chauve-saucisse", "nom": "Chauve-saucisse",
@@ -75,7 +75,7 @@
       "visuel": "Portly brown cep mushroom with a suede cap tilted over one raised eyebrow, thick cream-coloured stem like a big belly, arms firmly crossed, thin doubtful mouth, tiny round spectacles, crumbs of damp earth on his foot.",
       "sorts": [
         "J'en doute fort : retire le dernier bonus d'un artisan, parce qu'il n'y croit pas une seconde.",
-        "Je demande à voir : souffle ses spores au visage d'une cible, Aveugle un tour.",
+        "Je demande à voir : souffle ses spores au visage d'une cible, qui n'y voit plus rien pendant un tour.",
         "Émettre des réserves : sème le doute en rond ; tout le monde perd 1 Rayon pendant deux tours."
       ],
       "ressource": { "id": "benefice-du-doute", "nom": "Bénéfice du doute", "icone": "champignon", "couleurs": ["#8A5A34", "#EADBC0"] }
@@ -86,7 +86,7 @@
       "famille": "coffre", "taille": 1.5, "element": "E",
       "visuel": "Giant snail whose spiral shell is a bank vault of brushed steel and brass, rivets following the whorl, gold coins spilling from the opening, glistening body speckled with butter and parsley, monocle on one eye stalk, smug thrifty smile.",
       "sorts": [
-        "Prendre la fuite, d'une case : s'éloigne à toute allure, c'est-à-dire d'une case, en laissant derrière lui une traînée où l'on glisse.",
+        "S'enfuir à toute allure : s'éloigne d'une case, en laissant derrière lui une traînée où l'on glisse.",
         "Rentrer dans sa coquille : se referme et renvoie une partie des coups jusqu'à son prochain tour.",
         "Jeter l'argent par les fenêtres : crache une volée de pièces en cône ; ça pique, mais le vainqueur garde le Blé."
       ],
@@ -237,7 +237,7 @@
     "cle": { "id": "cle-sous-la-porte", "nom": "Clé sous la porte" }, "carte": "caves-de-roquefort-knox.rue-des-sosie-ssons",
     "defis": [
       "Vaincre sans laisser une seule spore-boutique ouvrir ses portes.",
-      "Vaincre en douze manches au plus : au-delà, on compte les points.",
+      "Vaincre en dix manches au plus : au-delà, on compte les points.",
       "Finir sans qu'aucun artisan ait encaissé un Champi-Gnon complet, les trois coups à la suite."
     ]
   },

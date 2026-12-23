@@ -37,17 +37,17 @@
       "ressource": { "id": "croquette-de-patou", "nom": "Croquette de Patou", "icone": "pomme-de-terre", "couleurs": ["#E2B04E", "#F4E9C6"] }
     },
     {
-      "id": "ours-garbure", "nom": "Ours-garbure", "jeu": "Ours + garbure, la bonne grosse soupe du Béarn : un ours qui mijote.", "nouveau": false, "rare": false,
+      "id": "ours-garbure", "nom": "Ours-Garbure", "jeu": "Ours + garbure, la bonne grosse soupe du Béarn : un ours qui mijote.", "nouveau": false, "rare": false,
       "role": "melee", "comportement": "colle", "famille": "ours", "taille": 1.35, "element": "F", "visuel": "déjà peint",
       "sorts": [
         "Mijoter : chaque tour passé sans frapper le réchauffe ; le coup d'après fait deux fois plus mal.",
-        "Le couvercle qui saute : touché deux fois dans le même tour, il déborde, éclabousse ses voisins et les laisse Brûlés.",
+        "Un poil dans la soupe : touché deux fois dans le même tour, il se hérisse, sa marmite déborde, et tous ses voisins finissent Brûlés.",
         "Coup de louche : il en sert une pleine en cône, et ne demande pas si l'on a encore faim."
       ],
       "ressource": { "id": "fond-de-garbure", "nom": "Fond de garbure", "icone": "soupe-bol", "couleurs": ["#C9863A", "#7F9A4A"] }
     },
     {
-      "id": "aligot-gator", "nom": "Aligot-gator", "jeu": "Aligot (la purée qui file au fromage) + alligator : une mâchoire qui file et qui colle.", "nouveau": false,
+      "id": "aligot-gator", "nom": "Aligot-Gator", "jeu": "Aligot (la purée qui file au fromage) + alligator : une mâchoire qui file et qui colle.", "nouveau": false,
       "rare": false, "role": "controleur", "comportement": "colle", "famille": "reptile", "taille": 1.25, "element": "E", "visuel": "déjà peint",
       "sorts": [
         "Filer le parfait aligot : un fil de fromage le relie à sa cible ; plus elle s'éloigne, plus elle y laisse de Pas.",
@@ -76,7 +76,7 @@
         "Coup d'épaule : il bouscule sa cible, qui glisse tout droit jusqu'au premier obstacle.",
         "Briser la glace : quand on le bat, il éclate et laisse une case bien glissante à la place."
       ],
-      "ressource": { "id": "glacon-mal-eleve", "nom": "Glaçon mal élevé", "icone": "glace", "couleurs": ["#BFE3F2", "#2E3440"] }
+      "ressource": { "id": "glacon-repenti", "nom": "Glaçon repenti", "icone": "glace", "couleurs": ["#BFE3F2", "#2E3440"] }
     },
     {
       "id": "spag-yeti", "nom": "Spag-Yéti", "jeu": "Spaghetti + yéti : personne ne l'a jamais vu en entier, il y a toujours une nouille devant.", "nouveau": true,

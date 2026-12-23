@@ -41,9 +41,9 @@ export const QUEUE: MonstreDef = {
   sorts: [], dessin: 'queue-leurre-leurre', taille: 0.8
 };
 export const LEZARD: BossDef = {
-  ...base, id: 'lezard-prix', nom: 'Le Lézard-Prix', niveaux: [47, 47], role: 'boss', comportement: 'colle', multiplicateurs: { victuailles: 9.5, degats: 1.4 }, cm: 9, pas: 4,
+  ...base, id: 'lezard-prix', nom: 'Le Lézard-Prix', niveaux: [47, 47], role: 'boss', comportement: 'colle', multiplicateurs: { victuailles: 6, degats: 1.6 }, cm: 9, pas: 4,
   ouverture: 1.2, rideau: 1.5, fauxFuyant: 1.5, conservation: { F: 20, E: -15 }, dessin: 'lezard-prix', taille: 2, xp: 8, ble: 8, mecanique: 'lezard-prix', titre: 'Le Bronzeur à prix cassé',
-  affiche: 'lezard-prix', gardes: [{ monstre: 'brebis-cuit', n: [0, 1, 1, 2] }],
+  affiche: 'lezard-prix', gardes: [{ monstre: 'brebis-cuit', n: [0, 1, 2, 2] }],
   sorts: [
     sort({ id: 'lezard-prix.morsure', nom: 'Morsure au rabais', effets: [{ type: 'degats', puissance: 1 }] }),
     sort({ id: 'lezard-prix.etiquettes', nom: 'Pluie d\'étiquettes', element: 'F', rayon: { min: 2, max: 6, modifiable: false }, parTour: 1, zone: { forme: 'croix', taille: 1 }, cible: 'case', effets: [{ type: 'degats', puissance: 0.8 }] })

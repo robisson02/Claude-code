@@ -1,14 +1,16 @@
 // La boîte à outils des mécaniques de boss : ce que presque tous les modules ont à faire. Mode d'emploi : GUIDE.md.
 // Chaque fonction prend le contexte reçu du moteur. Dans un contexte muet (aperçus, calculs de l'IA), celles qui agissent ne font rien.
 import type { Case } from '../../types/commun';
-import type { CaracBonus, EtatId } from '../../types/contenu';
+import type { CaracBonus, EtatId, SortDef } from '../../types/contenu';
 import { arrondi, borne, cle, copie, copieCase, DIRS, distance, meme, signe } from '../base';
 import { orienter, trouver } from '../combattants';
 import { entrerDansLaFrise } from '../commis';
 import { donnerBouclier } from '../degats';
-import { donnerBonus } from '../etats';
+import { dissiper, donnerBonus } from '../etats';
 import { terrainXY } from '../grille';
 import { E, type Acteur, type Masque } from '../interne';
+import { executerSort, raisonLancer } from '../lancer';
+import { preparerSort } from '../monstres';
 import type { AnnonceBoss, Camp, Combattant, ContexteBoss } from '../types';
 import { lier } from './contexte';
 
@@ -78,6 +80,8 @@ export const pourcent = (c: Combattant, pct: number): number => Math.max(1, arro
 
 /** Les 4 cases voisines, dans la carte ou non. */
 export const voisines = (c: Case): Case[] => DIRS.map(d => [c[0] + d[0], c[1] + d[1]] as Case);
+/** 'sol', 'plein' (mur) ou 'vide' (trou, eau, hors de la carte). */
+export const terrainEn = (ctx: ContexteBoss, c: Case): 'sol' | 'plein' | 'vide' => terrainXY(ctx.etat.carte, c[0], c[1]);
 export const contient = (cases: readonly Case[], c: Case | null): boolean => cases.some(k => meme(k, c));
 /** Quel côté de la cible est touché depuis cette case (même règle que « dans le dos »). */
 export function cote(de: Case, cible: Combattant): 'face' | 'dos' | 'flanc' {
@@ -166,6 +170,51 @@ export function fuir(ctx: ContexteBoss, id: string, dangers: readonly Case[], pa
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
+// Le terrain qui change
+// ---------------------------------------------------------------------------------------------------------------------
+
+const TOUR: Case[] = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
+/** Sans cette case, ses voisines restent-elles reliées entre elles ? */
+function seRetire(ctx: ContexteBoss, c: Case): boolean {
+  const sol = TOUR.map(d => terrainEn(ctx, [c[0] + d[0], c[1] + d[1]]) === 'sol'), debut = sol.indexOf(false);
+  if (debut < 0) return true;
+  let groupes = 0, utile = false;
+  for (let i = 1; i <= 8; i++) { const k = (debut + i) % 8; if (sol[k]) utile ||= k % 2 === 0; else { if (utile) groupes++; utile = false; } }
+  return groupes <= 1;
+}
+/**
+ * L'eau couvre ces cases (elles deviennent « vide »). Qui s'y tient regagne la case sèche la plus proche et prend `puissance`. Une case
+ * dont dépend le passage reste au sec : la salle n'est jamais coupée en deux. Renvoie les cases couvertes, à garder pour `assecher`.
+ */
+export function noyer(ctx: ContexteBoss, cases: readonly Case[], o: { puissance?: number; raison?: string } = {}): Case[] {
+  const faites: Case[] = [], secs = new Set<string>();
+  if (!agirSur(ctx, ctx.boss.id)) return faites;
+  let reste = cases.filter(c => terrainEn(ctx, c) === 'sol'), avant = -1;
+  for (const c of reste) secs.add(cle(c));
+  while (reste.length !== avant) {
+    avant = reste.length;
+    reste = reste.filter(c => {
+      if (!seRetire(ctx, c)) return true;
+      const k = ctx.etat.combattants.find(x => x.vivant && meme(x.case, c));
+      if (k) {
+        const abri = autour(ctx, c, 8, v => ctx.libre(v) && !secs.has(cle(v)))[0];
+        if (!abri) return true;
+        ctx.actions.teleporter(k.id, abri);
+        if (o.puissance && k.camp === 'artisans') ctx.actions.degats(k.id, o.puissance, 'E', { puissance: true, ...(o.raison ? { raison: o.raison } : {}) });
+        if (k.vivant && meme(k.case, c)) return true;
+      }
+      ctx.actions.terrain(c, 'vide');
+      faites.push(copieCase(c));
+      return false;
+    });
+  }
+  return faites;
+}
+export function assecher(ctx: ContexteBoss, cases: readonly Case[]): void {
+  for (const c of cases) if (terrainEn(ctx, c) === 'vide') ctx.actions.terrain(c, 'sol');
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
 // Quand
 // ---------------------------------------------------------------------------------------------------------------------
 
@@ -184,6 +233,57 @@ export function retirerAnnonce(ctx: ContexteBoss, id: string): void {
 }
 /** Combien de ces paliers (parts de Victuailles, du plus haut au plus bas : [0.75, 0.5, 0.25]) ont été passés. */
 export const paliersPasses = (c: Combattant, paliers: readonly number[]): number => paliers.reduce((n, p) => n + (part(c) <= p ? 1 : 0), 0);
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Changer un combattant
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** Lui apprend un sort (ou remplace celui du même id). Écrit en `puissance`, il prend l'échelle de celui qui l'apprend, ou du boss. */
+export function donnerSort(ctx: ContexteBoss, id: string, sort: SortDef): void {
+  const c = agirSur(ctx, id), ref = c?.interne.reference ?? trouver(E(ctx.etat), ctx.etat.boss!.boss)?.interne.reference;
+  if (!c || !ref) return;
+  const s = preparerSort(sort, ref);
+  c.sorts = [...c.sorts.filter(x => x.id !== s.id), s];
+}
+export function retirerSort(ctx: ContexteBoss, id: string, sortId: string): void {
+  const c = agirSur(ctx, id);
+  if (c) c.sorts = c.sorts.filter(s => s.id !== sortId);
+}
+/** Il lance un de ses sorts sur cette case, aux règles ordinaires (CM, Rayon, vue, relance). Faux : impossible, rien n'est fait. */
+export function lancerSort(ctx: ContexteBoss, id: string, sortId: string, vers: Case): boolean {
+  const etat = E(ctx.etat), c = agirSur(ctx, id), sort = c?.sorts.find(s => s.id === sortId);
+  if (!c?.case || !sort || raisonLancer(etat, c, sort, vers)) return false;
+  executerSort(etat, c, sort, copieCase(vers), lier(etat).ev);
+  return true;
+}
+/** Prend au hasard un objet dans le sac de combat de cet artisan ; son vrai sac n'est pas touché. Rend l'id de l'objet, ou null. */
+export function volerObjet(ctx: ContexteBoss, id: string): string | null {
+  const c = agirSur(ctx, id), refs = c ? Object.keys(c.objets).filter(r => c.objets[r]! > 0) : [];
+  if (!c || !refs.length) return null;
+  const ref = ctx.alea.choix(refs)!;
+  c.objets[ref]!--;
+  return ref;
+}
+/** Met un objet dans son sac de combat (rendu, ramassé…). */
+export function donnerObjet(ctx: ContexteBoss, id: string, ref: string, n = 1): void {
+  const c = agirSur(ctx, id);
+  if (c) c.objets[ref] = (c.objets[ref] ?? 0) + n;
+}
+/** Remet à zéro bonus, boucliers et états, bons ou mauvais (sauf la Marée du Merlanceur, qui fait partie de lui). */
+export function nettoyer(ctx: ContexteBoss, id: string): void {
+  const c = agirSur(ctx, id), ev = lier(E(ctx.etat)).ev;
+  if (!c) return;
+  dissiper(c, c, 'tout', ev);
+  dissiper({ ...c, camp: c.camp === 'artisans' ? 'monstres' : 'artisans' }, c, 'tout', ev);
+}
+/** Il change de camp ; l'ordinateur le joue, avec ses nouveaux alliés. Le combat se gagne sans lui. */
+export function changerDeCamp(ctx: ContexteBoss, id: string, camp: Camp): void {
+  const c = agirSur(ctx, id);
+  if (!c || c.camp === camp) return;
+  c.camp = camp;
+  c.controle = 'ia';
+  if (c.case) lier(E(ctx.etat)).ev.push({ type: 'apparition', id, case: copieCase(c.case) });
+}
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Montrer, cacher, régler

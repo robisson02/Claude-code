@@ -59,7 +59,7 @@ export function verifierCarte(c: CarteJouable, attendu?: Attendu): string[] {
 
   // Le sol d'un seul tenant, sans marche trop haute
   const total = CASES.reduce((s, i) => s + marche[i]!, 0), origine = CASES.find(i => marche[i] === 1) ?? -1;
-  if (total < (c.role === 'interieur' ? 36 : 60)) d.push(`trop peu de sol (${total} cases)`);
+  if (total < (c.role === 'interieur' || c.role === 'ile' ? 36 : 60)) d.push(`trop peu de sol (${total} cases)`);
   if (inonder(origine, marche, vu) !== total) d.push('du sol inaccessible');
   for (const i of CASES) if (marche[i]) for (const k of [0, 1]) { const q = VOISINES[i * 4 + k]!; if (q >= 0 && marche[q] && Math.abs(relief(i) - relief(q)) > 1) { d.push(`marche trop haute en ${nom(i)}`); break; } }
 

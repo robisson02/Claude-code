@@ -141,6 +141,7 @@ export function deplacer(etat: Etat, id: string, cs: Case): ResultatAction {
 
 function marcher(etat: Etat, c: Acteur, chemin: Case[], ev: Evenement[]): void {
   let segment = [copieCase(c.case!)];
+  const trajet = [copieCase(c.case!)];
   const vider = () => { if (segment.length > 1) ev.push({ type: 'deplacement', id: c.id, chemin: segment }); segment = c.case ? [copieCase(c.case)] : []; };
   for (const v of chemin.slice(1)) {
     const apres = apresRideau(c.pas, c.cm, partGardee(etat, c, c.case![0], c.case![1]));
@@ -161,13 +162,14 @@ function marcher(etat: Etat, c: Acteur, chemin: Case[], ev: Evenement[]): void {
     c.pas--;
     c.case = copieCase(v);
     segment.push(copieCase(v));
+    trajet.push(copieCase(v));
     c.interne.tour.pasMarches++;
     if (entreeCase(etat, c, ev, vider) || !c.vivant) break;
   }
   vider();
   const n = c.interne.tour.pasMarches;
   if (c.genre === 'artisan' && n > 1) violerCommande(etat, 'plan-de-travail', c, ev, c.nom + ' a marché ' + n + ' Pas dans le même tour');
-  apresDeplacement(etat, c, ev);
+  apresDeplacement(etat, c, ev, trajet);
 }
 
 /** Un combattant arrive sur une case (marche, poussée, bond…). Vrai s'il doit s'arrêter (piège). `avant` : à appeler avant tout effet. */

@@ -122,7 +122,7 @@ function creerActions(etat: Etat, l: { ev: Evenement[] }): ActionsBoss {
     deplacer(id, chemin) {
       const c = vivant(id);
       if (!c?.case) return;
-      const fait = [copieCase(c.case)];
+      const fait = [copieCase(c.case)], trajet = [copieCase(c.case)];
       const vider = () => { if (fait.length > 1) l.ev.push({ type: 'deplacement', id, chemin: fait.splice(0, fait.length) }); fait.length = 0; if (c.case) fait.push(copieCase(c.case)); };
       for (const v of chemin) {
         if (!c.vivant || !estCase(v) || meme(v, c.case)) continue;
@@ -130,10 +130,11 @@ function creerActions(etat: Etat, l: { ev: Evenement[] }): ActionsBoss {
         orienter(c, v);
         c.case = copieCase(v);
         fait.push(copieCase(v));
+        trajet.push(copieCase(v));
         if (entreeCase(etat, c, l.ev, vider)) break;
       }
       vider();
-      apresDeplacement(etat, c, l.ev);
+      if (trajet.length > 1) apresDeplacement(etat, c, l.ev, trajet);
     },
     teleporter(id, cs) {
       const c = vivant(id), place = c && estCase(cs) && !meme(cs, c.case) ? caseLibreProche(etat, cs, 3) : null;

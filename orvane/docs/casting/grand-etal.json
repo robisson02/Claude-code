@@ -39,7 +39,7 @@
       "visuel": "déjà peint",
       "sorts": [
         "Vol à l'étalage : passe au ras des tables, et le cornet pèse tout de suite moins lourd.",
-        "Rire en cornet : éclate de rire si fort que toute la terrasse se retourne ; pendant ce temps, sa cousine se sert."
+        "Rire de mouette : éclate de rire si fort que toute la terrasse se retourne ; quand on se remet à table, il manque toujours quelque chose."
       ],
       "ressource": { "id": "frite-de-seconde-main", "nom": "Frite de seconde main", "icone": "pomme-de-terre", "couleurs": ["#F0C04A", "#C98A2E"] } },
     { "id": "pauvre-diable", "nom": "Pauvre-Diable", "habitant": true, "jeu": "Le diable qui porte les caisses du marché : tout le monde le plaint, et tout le monde lui en rajoute une.",
@@ -52,7 +52,7 @@
       "ressource": { "id": "cheville-ouvriere", "nom": "Cheville ouvrière", "icone": "boulon", "couleurs": ["#B5443A", "#8E8A84"] } },
     { "id": "parasol-idaire", "nom": "Parasol-idaire", "habitant": true, "jeu": "Parasol + solidaire : un parasol de marché qui ne supporte pas de voir quelqu'un en plein soleil.",
       "nouveau": true, "rare": false, "role": "soutien", "comportement": "fuit", "famille": "objet", "taille": 1.3, "element": "S",
-      "visuel": "Tall walking market parasol on one sturdy wooden leg, wide scalloped canopy of cream and green stripes worn like a big hat, gentle half-moon eyes under the fringe, two slim spoke arms opened to shelter someone, worried tender smile.",
+      "visuel": "Tall walking market parasol on one sturdy wooden leg, wide scalloped canopy of cream and green stripes worn like a big hat, gentle half-moon eyes under the fringe, two slim spoke arms spread protectively, worried tender smile.",
       "sorts": [
         "Se serrer un peu : se penche dès que le soleil tape, et il y a toujours de la place pour un de plus.",
         "Coup de vent : s'envole au moindre courant d'air, fait le tour du beffroi et revient en s'excusant."
@@ -151,7 +151,7 @@
       "caractere": "Elle rit quand ça tangue, s'ennuie quand c'est plat, et ne descend à terre que pour les frites." },
     { "id": "judas-bricot", "nom": "Judas Bricot", "titre": "maître des Traîtreurs", "carte": "grand-etal.comptoir", "role": "comptoir", "classe": "traitreur", "sexe": "h",
       "caractere": "Il vend la mèche, la recette et parfois la surprise, mais jamais un ami." },
-    { "id": "betty-rave", "nom": "Betty Rave", "titre": "maîtresse des Légumanciens", "carte": "grand-etal.square", "role": "quete", "classe": "legumancien", "sexe": "f",
+    { "id": "rita-touille", "nom": "Rita Touille", "titre": "maîtresse des Légumanciens", "carte": "grand-etal.square", "role": "quete", "classe": "legumancien", "sexe": "f",
       "caractere": "Elle parle à ses légumes ; le plus gênant, c'est le silence poli pendant qu'elle attend la réponse." }
   ],
 

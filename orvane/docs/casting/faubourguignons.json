@@ -1,0 +1,197 @@
+{
+  "zone": "faubourguignons", "nom": "Les Faubourguignons", "niveaux": [20, 26],
+  "ambiance": "Il y est toujours la fin de l'après-midi : des lampes couleur caramel, une vapeur d'oignon et de laurier au ras des toits, et des couvercles qui tremblent un peu chaque fois que l'orage se racle la gorge.",
+  "palette": { "dominante": "#7A2E2E", "appui": "#B9773F", "accent": "#F2B45A", "ciel": ["#3F3553", "#D98A5B"], "ombre": "#2A1B2B" },
+  "lumiere": { "jour": "#FFEBD2", "soir": "#FFC08A", "nuit": "#8C86C6" },
+  "meteo": "pluie",
+  "panorama": "Wide painted townscape at golden dusk under a slow violet storm: in the foreground wet brown cobblestones shining like glazed stew, crooked brick houses with pot-lid roofs and smoking chimneys, caramel-coloured street lamps, a canal of dark red wine sauce between little quays, a gigantic copper cauldron steaming on a square, far away one patched backyard roof lit by thin blue lightning.",
+
+  "sols": [
+    { "id": "faubourguignons-paves-mijotes", "nom": "pavés mijotés", "usage": "base",
+      "visuel": "Seamless top-down cobblestones rounded like tender cubes of slow-cooked beef, deep wine-brown and chestnut tones, glossy reduced-sauce glaze in the joints, soft worn edges, dense even pattern, flat light." },
+    { "id": "faubourguignons-briques-en-epi", "nom": "briques en épi", "usage": "secondaire",
+      "visuel": "Seamless top-down old brick paving in a tight herringbone pattern, burgundy, rust and burnt-orange tones, soot-darkened joints, softly rounded corners, faint damp sheen, dense regular repeat, flat light." },
+    { "id": "faubourguignons-passage-cloute", "nom": "passage clouté", "usage": "chemin",
+      "visuel": "Seamless top-down pale onion-cream stone slabs covered in dense, perfectly regular rows of small dark clove-shaped metal studs, satin surface, thin brown joints, neat repeating pattern, evenly lit, flat light." },
+    { "id": "faubourguignons-sauce-au-vin", "nom": "sauce au vin", "usage": "eau",
+      "visuel": "Seamless top-down surface of thick dark red wine sauce, slow glossy ripples, mahogany and garnet reflections, tiny golden butter droplets evenly scattered, silky reduced texture, no edges, flat light." }
+  ],
+
+  "monstres": [
+    { "id": "pigeon-aux-petits-pois", "nom": "Pigeon-aux-petits-pois", "jeu": "Le bon plat du dimanche, et l'art de « pigeonner » les passants : il vous arnaque en roucoulant.",
+      "nouveau": false, "rare": false, "role": "tireur", "comportement": "tire", "famille": "oiseau", "taille": 0.9, "element": "S",
+      "visuel": "déjà peint",
+      "sorts": [
+        "« Où est le pois ? » : trois gobelets, un seul petit pois ; la cible choisit le mauvais à tous les coups et perd 1 CM.",
+        "Rafale de cosse : crache ses petits pois à quatre cases, tac, tac, tac, toujours trois.",
+        "Affaire du jour : roucoule à l'oreille d'un artisan, qui lui tend son bouclier sans discuter."
+      ],
+      "ressource": { "id": "boniment-en-cosse", "nom": "Boniment en cosse", "icone": "gousse", "couleurs": ["#7FA63F", "#CFDD8C"] } },
+    { "id": "chat-teaubriand", "nom": "Chat-teaubriand", "jeu": "Chateaubriand + chat de gouttière : un matou épais comme un steak, et saignant quand on le réveille.",
+      "nouveau": false, "rare": false, "role": "melee", "comportement": "colle", "famille": "boeuf", "taille": 1.2, "element": "T",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Bien quadrillé : trois coups de griffes, puis trois en travers, comme sur le gril.",
+        "Dans l'épaisseur : la prochaine attaque qu'il reçoit est coupée en deux ; il fait semblant de n'avoir rien senti.",
+        "Retomber sur ses pattes : poussé contre un mur, il ne se fait aucun mal, et prend l'air de l'avoir voulu."
+      ],
+      "ressource": { "id": "medaillon-de-gouttiere", "nom": "Médaillon de gouttière", "icone": "viande-tranche", "couleurs": ["#8E3B33", "#D98A6A"] } },
+    { "id": "poubelle-helene", "nom": "Poubelle-Hélène", "jeu": "Poire Belle-Hélène + poubelle : nappée de chocolat chaud, elle avale tout ce qui traîne, et même ce qui ne traînait pas.",
+      "nouveau": false, "rare": false, "role": "controleur", "comportement": "colle", "famille": "objet", "taille": 1.1, "element": "E",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Nappage : verse son chocolat chaud en croix ; ça colle aux sabots, et l'on n'a pas très envie de partir.",
+        "Tri sélectif : avale le bonus d'un artisan, le mâche longuement, et décide que c'était pour elle.",
+        "Claquer le couvercle : repousse d'une case tous ceux qui se penchaient pour voir."
+      ],
+      "ressource": { "id": "poire-tombee-du-camion", "nom": "Poire tombée du camion", "icone": "pomme", "couleurs": ["#D9C46A", "#4A2A1E"] } },
+    { "id": "escar-goth", "nom": "Escar-Goth", "jeu": "Escargot + goth : tout en noir, une crête de beurre persillé, et une coquille en forme de cathédrale où il s'enferme pour écrire.",
+      "nouveau": true, "rare": false, "role": "tank", "comportement": "colle", "famille": "escargot", "taille": 1.2, "element": "T",
+      "visuel": "Gloomy snail with a tall black shell shaped like a tiny gothic cathedral, pointed arches and candlelit windows, green parsley-butter mohawk, silver ring on one eye stalk, spiked peppercorn collar, smudged dark eyelids, dramatic bored pout.",
+      "sorts": [
+        "« Personne ne me comprend » : claque la porte de sa coquille ; presque rien n'y entre, surtout pas la bonne humeur.",
+        "Œil au beurre noir : laisse une traînée brillante où l'on dérape d'une case de trop.",
+        "Lecture de poèmes : récite trois vers ; tous ceux qui l'entendent perdent 1 CM, ses amis compris."
+      ],
+      "ressource": { "id": "beurre-tres-noir", "nom": "Beurre très noir", "icone": "beurre-motte", "couleurs": ["#2E2A2B", "#5C8A3E"] } },
+    { "id": "pot-au-feu-follet", "nom": "Pot-au-Feu-Follet", "jeu": "Pot-au-feu + feu follet : une marmite de grand-mère qui flotte toute seule, et qui ne supporte pas qu'on ait froid.",
+      "nouveau": true, "rare": false, "role": "soigneur", "comportement": "soigne", "famille": "fantome", "taille": 1, "element": "F",
+      "visuel": "Round dented copper stewpot floating on a swirl of blue-green ghost flames, lid tipped like a polite hat, carrot tops, leek and marrowbone peeking out, two kind glowing eyes in the steam, ladle held up by a wisp of smoke.",
+      "sorts": [
+        "Encore une louche : ressert un allié, même celui qui vient de dire non merci.",
+        "Couvrir et laisser reposer : pose son couvercle sur un copain, bien au chaud, avec un bouclier jusqu'au prochain tour.",
+        "Débordement : si on le bouscule, il renverse un peu de bouillon brûlant tout autour, et il en est désolé."
+      ],
+      "ressource": { "id": "feu-tres-doux", "nom": "Feu très doux", "icone": "braise", "couleurs": ["#5FB7A4", "#E8954A"] } },
+    { "id": "bourge-oignon", "nom": "Bourge-Oignon", "jeu": "Bourguignon + bourgeois + oignon : le gros bonnet du quartier, qui fait pleurer tout le monde et sort son mouchoir le premier.",
+      "nouveau": true, "rare": true, "role": "invocateur", "comportement": "soutien", "famille": "legume", "taille": 1.3, "element": "S",
+      "visuel": "Portly onion gentleman, glossy copper papery skin layered like a waistcoat, silk top hat sprouting a green shoot, curled root moustache, gold watch chain, tiny cane, lace handkerchief dabbing his own teary eyes, haughty raised chin.",
+      "sorts": [
+        "« Mes gens ! » : sonne deux petits oignons grelots, qui accourent en roulant.",
+        "En rang d'oignons : aligne ses alliés derrière lui et partage son bouclier avec toute la rangée.",
+        "S'éplucher en public : retire une pelure d'un geste théâtral ; à deux cases à la ronde, on n'y voit plus que des larmes."
+      ],
+      "ressource": { "id": "pelure-de-soie", "nom": "Pelure de soie", "icone": "oignon", "couleurs": ["#C77A3C", "#F2DDB8"] } }
+  ],
+
+  "boss": { "id": "frankenprix", "nom": "Le Frankenprix", "titre": "Recousu main", "taille": 1.9, "visuel": "déjà peint",
+    "ressource": { "id": "fil-a-retordre", "nom": "Fil à retordre", "icone": "ficelle", "couleurs": ["#F3EFE6", "#9C3B33"] } },
+  "invites": [
+    { "id": "para-tonneau", "nom": "Para-Tonneau", "taille": 1.1,
+      "visuel": "Stout oak barrel on two stubby wooden feet, crooked lightning rod of bent forks and a copper whisk sprouting from its lid, pale blue sparks running along the iron hoops, two worried round eyes peeking through the planks." }
+  ],
+  "compagnon": { "genre": "mascotte", "id": "cocotte-en-fonte", "nom": "Cocotte-en-Fonte",
+    "jeu": "Cocotte, la poule, et cocotte, la casserole : on ne sait pas laquelle des deux couve le dîner.",
+    "visuel": "Small plump hen whose body is a glossy orange-red enamelled cast-iron casserole, round knob on the lid of her back, two little side handles as wings, stubby iron feet, cream enamel breast, curl of steam, motherly round eyes.",
+    "obtention": "Elle éclot sur la Place de la Marmite pour qui laisse mijoter le même plat pendant trois visites de suite, sans jamais soulever le couvercle." },
+
+  "decors": [
+    { "id": "faubourguignons-mur-de-briques-et-de-brocs", "nom": "Mur de briques et de brocs", "usage": "obstacle", "bloquant": true, "hauteur": 1.2,
+      "visuel": "Low crooked wall built from old red bricks and glazed earthenware jugs mortared together, spouts and handles sticking out, one jug dripping, moss in the joints, uneven top, isometric three-quarter view, no ground." },
+    { "id": "faubourguignons-futs-alors", "nom": "Fûts alors !", "usage": "obstacle", "bloquant": true, "hauteur": 1.5,
+      "visuel": "Three big oak wine barrels stacked in a tipsy pyramid, dark iron hoops, open round bung holes like astonished mouths, burgundy stains, little brass tap dripping, cobweb in one corner, isometric three-quarter view, no ground." },
+    { "id": "faubourguignons-thym-tamarre", "nom": "Thym-tamarre", "usage": "obstacle", "bloquant": true, "hauteur": 2.1,
+      "visuel": "Huge twisted thyme bush grown as tall as a tree, gnarled grey trunk, cushions of tiny green leaves, dozens of copper pans, lids and ladles hung on its branches and swinging in the wind, isometric three-quarter view, no ground." },
+    { "id": "faubourguignons-pots-casses", "nom": "Pots cassés", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+      "visuel": "Small heap of broken stoneware pots, glazed brown outside and cream inside, shards neatly stacked by size, one chipped handle, a sprig of laurel growing out of the largest piece, isometric three-quarter view, no ground." },
+    { "id": "faubourguignons-bouche-d-egout", "nom": "Bouche d'égoût", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+      "visuel": "Small round cast-iron drain cover propped half open like a greedy mouth, tongue of warm steam curling out, waffle-patterned metal, spoon stuck between the bars, golden glow from below, isometric three-quarter view, no ground." },
+    { "id": "faubourguignons-faitout-maison", "nom": "Faitout-Maison", "usage": "village", "bloquant": true, "hauteur": 2.6,
+      "visuel": "Tall crooked brick townhouse shaped like a stockpot, enormous enamel lid as a roof lifting with puffs of steam, two giant side handles, warm round windows, narrow shopfront with half-lowered metal shutter, blank sign, isometric view, no ground." },
+    { "id": "faubourguignons-lampa-daube", "nom": "Lampa-Daube", "usage": "village", "bloquant": true, "hauteur": 2,
+      "visuel": "Old wrought-iron street lamp whose lantern is a round earthenware stew pot, amber light glowing through its cracks and tilted lid, curl of steam, hook with a hanging ladle, burgundy-painted post, isometric three-quarter view, no ground." },
+    { "id": "faubourguignons-arriere-boutique", "nom": "L'Arrière-Boutique du Docteur Rabais", "usage": "donjon", "bloquant": true, "hauteur": 2.8,
+      "visuel": "Crooked backyard shed patched from mismatched shop doors, shutters and counters stitched together with thick white thread, metal curtain half raised, coils and forks as lightning rods on the roof, pale blue flashes inside, isometric view, no ground." },
+    { "id": "faubourguignons-marmite-eternelle", "nom": "La Marmite Éternelle", "usage": "remarquable", "bloquant": true, "hauteur": 3.2,
+      "visuel": "Gigantic hammered copper cauldron on three clawed feet, centuries of soot below and bright polished rim above, thick brown stew bubbling with carrots big as logs, wooden ladder and stirring oar leaning on it, low embers, isometric view, no ground." }
+  ],
+
+  "recoltes": [
+    { "id": "persil-tant", "nom": "Persil-tant", "metier": "cueilleur", "niveau": 21,
+      "visuel": "Stubborn tuft of curly parsley growing out of a chipped empty soup bowl, vivid green frilly leaves, freshly trimmed stems already sprouting new curls, one leaf raised like a fist, isometric three-quarter view, no ground.",
+      "objet": { "id": "brin-de-persil-tant", "nom": "Brin de persil-tant", "icone": "herbes", "couleurs": ["#4F9A3C", "#A9CE74"] } },
+    { "id": "cep-pas-moi", "nom": "Cep-pas-moi", "metier": "bucheron", "niveau": 23,
+      "visuel": "Twisted old vine stock leaning dangerously against a small wooden stake, knotted brown bark, corkscrew tendrils, one swaying cluster of dark grapes, two slim shoots crossed like fingers behind its back, isometric three-quarter view, no ground.",
+      "objet": { "id": "sarment-d-ivrogne", "nom": "Sarment d'ivrogne", "icone": "branche", "couleurs": ["#6E4630", "#6B2747"] } },
+    { "id": "pave-a-battre", "nom": "Pavé à battre", "metier": "saunier", "niveau": 25,
+      "visuel": "Small pile of loose cobblestones shaped like thick marbled steaks, deep red-brown stone with cream veins, glittering salt crust on top, one stone split clean in two, little chisel mark, isometric three-quarter view, no ground.",
+      "objet": { "id": "pave-de-boeuf", "nom": "Pavé de bœuf", "icone": "pierre", "couleurs": ["#7D3A30", "#E3CDB4"] } },
+    { "id": "gouttiere-poissonneuse", "nom": "Gouttière poissonneuse", "metier": "pecheur", "niveau": 26,
+      "visuel": "Bent zinc gutter section overflowing with rainwater, two whiskered grey catfish peeking out with pointed cat-like ears, one fin resting on the rim like a paw, flying drops, sly amber eyes, isometric three-quarter view, no ground.",
+      "objet": { "id": "poisson-chat-de-gouttiere", "nom": "Poisson-chat de gouttière", "icone": "nageoire", "couleurs": ["#6F7E8C", "#E0A84F"] } }
+  ],
+
+  "cartes": [
+    { "id": "faubourguignons.rue-barbe", "nom": "La Rue Barbe", "pos": [0, 0], "role": "sauvage", "traits": ["chemin-EO"],
+      "texte": "Une rue toute en longueur, un peu acide au début, et bien meilleure dès que quelqu'un y met du sucre." },
+    { "id": "faubourguignons.quai-des-brunoises", "nom": "Le Quai des Brunoises", "pos": [1, 0], "role": "sauvage", "traits": ["riviere-EO", "pont"],
+      "texte": "Des légumes coupés tout petit, une brume qui sent le vin, et quelqu'un qui vous dit que vous avez de beaux yeux ; c'est l'oignon." },
+    { "id": "faubourguignons.rue-minant", "nom": "La Rue Minant", "pos": [2, 0], "role": "sauvage", "traits": ["chemin-NS"],
+      "texte": "On y marche lentement, on y mâche ses mots deux fois, et l'on repasse toujours par où l'on est déjà passé." },
+    { "id": "faubourguignons.allee-chalote", "nom": "L'Allée Chalote", "pos": [0, 1], "role": "sauvage", "traits": ["jardin"],
+      "texte": "Une allée fine et distinguée ; on en ressort les larmes aux yeux, sans trop savoir si c'est l'émotion." },
+    { "id": "faubourguignons.place-du-petit-feu", "nom": "La Place du Petit-Feu", "pos": [1, 1], "role": "village", "traits": ["place"],
+      "texte": "Le cœur du faubourg, jamais plus chaud que tiède : chacun y laisse une casserole, et tout le monde surveille celle du voisin." },
+    { "id": "faubourguignons.impasse-moi-le-sel", "nom": "L'Impasse-Moi-le-Sel", "pos": [2, 1], "role": "sauvage", "traits": ["mur"],
+      "texte": "Une ruelle sans issue, mais pas sans voisins : tout s'y passe par-dessus le mur, le sel, les nouvelles et parfois le chat." },
+    { "id": "faubourguignons.cour-des-mirepoix", "nom": "La Cour des Mirepoix", "pos": [0, 2], "role": "sauvage", "traits": ["cour"],
+      "texte": "Toute la journée, on y soupire et l'on y tend son bol ; le soir venu, miracle, tout le monde est guéri et passe à table." },
+    { "id": "faubourguignons.place-de-la-marmite", "nom": "La Place de la Marmite", "pos": [1, 2], "role": "remarquable", "traits": ["place"],
+      "texte": "La Marmite Éternelle y mijote depuis la fondation du faubourg : on ajoute, on goûte, et l'on n'éteint jamais." },
+    { "id": "faubourguignons.cour-circuit", "nom": "La Cour-Circuit", "pos": [2, 2], "role": "entree-donjon", "traits": ["cour", "mur"],
+      "texte": "Une arrière-cour où l'orage tourne en rond comme un gros chien autour de son panier ; tout y grésille, même les chats." }
+  ],
+
+  "pnj": [
+    { "id": "mamie-tonne", "nom": "Mamie Tonne", "titre": "doyenne du Petit-Feu", "carte": "faubourguignons.place-du-petit-feu", "role": "quete",
+      "visuel": "Tiny round grandmother, silver bun held by a wooden spoon, burgundy knitted shawl, foggy round glasses, stained mustard apron with bulging pockets, felt slippers, holding a ladle taller than herself, soft wrinkled smile, steam curling around her.",
+      "caractere": "Elle dit « deux minutes » pour tout, et ça dure trois heures ; personne n'est jamais reparti avant." },
+    { "id": "aubin-marie", "nom": "Aubin Marie", "titre": "traiteur tout en douceur", "carte": "faubourguignons.place-du-petit-feu", "role": "marchand", "classe": "traitreur", "sexe": "h",
+      "caractere": "Il parle si bas qu'on se penche pour l'entendre, et c'est comme ça qu'on finit par acheter." },
+    { "id": "blanche-quette", "nom": "Blanche Quette", "titre": "bouchère au grand cœur", "carte": "faubourguignons.rue-minant", "role": "quete", "classe": "bouchevalier", "sexe": "f",
+      "caractere": "Elle a la main lourde, la voix douce, et un petit morceau de côté pour chaque chat du quartier." },
+    { "id": "luc-iole", "nom": "Luc Iole", "titre": "allumeur de lampadaubes", "carte": "faubourguignons.allee-chalote", "role": "ambiance", "classe": "patissorcier", "sexe": "h",
+      "caractere": "Il a un peu peur du noir ; c'est pour ça qu'il est si ponctuel." },
+    { "id": "phil-courtjus", "nom": "Phil Courtjus", "titre": "électricien du quartier, coiffé par le métier", "carte": "faubourguignons.cour-circuit", "role": "donjon", "classe": "levainqueur", "sexe": "h",
+      "caractere": "Ses cheveux tiennent debout tout seuls, et quand il rit, la lumière baisse dans toute la rue." }
+  ],
+
+  "donjon": {
+    "id": "laboratoire-du-docteur-rabais", "nom": "Le Laboratoire du Docteur Rabais",
+    "salles": ["Le Rayon X", "L'Atelier de Haute Suture", "La Salle des Pièces Rapportées"], "salleBoss": "Le Bloc Opération-Promo",
+    "cle": { "id": "passe-courant", "nom": "Passe-Courant" }, "carte": "faubourguignons.cour-circuit",
+    "defis": [
+      "Coup de foudre : prendre trois fois la foudre à sa place, et rester aimable.",
+      "Rejet de greffe : vaincre le Frankenprix sans qu'il récupère un seul morceau.",
+      "Feu éteint : gagner sans lancer un seul sort de Flambée."
+    ]
+  },
+  "panoplie": { "id": "panoplie-du-faubourguignon", "nom": "Panoplie du Faubourguignon", "couleurs": ["#7A2E2E", "#D9A05B"],
+    "pieces": { "toque": "Toque-à-la-Porte", "tablier": "Costume Trois-Pièces-de-Bœuf", "medaille": "Montre à Gousse d'Ail", "bague": "Rond de Serviette", "ceinture": "Ceinture Bœuf-Mode", "sabots": "Croquenots-Monsieur" } },
+  "panoplieBoss": { "id": "panoplie-cousue-de-fil-blanc", "nom": "Panoplie Cousue de Fil Blanc", "couleurs": ["#EFE6D2", "#6F8F7A"],
+    "pieces": { "toque": "Carton à Chapeau", "tablier": "Tablier Morceaux-Choisis", "medaille": "Bouton de Rechange", "outil": "Bras Droit du Docteur" }, "outilFamille": "rouleau" },
+
+  "quetes": {
+    "chapitre": { "titre": "Ça sent le roussi", "donneur": "mamie-tonne",
+      "etapes": [
+        "Sur la Place du Petit-Feu, goûter avec Mamie Tonne la soupe de chaque voisin : elles ont toutes le même goût, et ça, au faubourg, c'est grave.",
+        "Relever les rideaux de fer de la Rue Barbe et regarder derrière : il manque un comptoir ici, une étagère là, et les trous sont bien découpés.",
+        "Au Quai des Brunoises, retrouver le Compagnon du Tour en manches courtes : quelqu'un lui a découpé les siennes pendant qu'il goûtait la sauce, et les a déjà recousues ailleurs.",
+        "Aider Luc Iole à rallumer les lampadaubes une par une, et noter de quel côté la foudre tombe toujours.",
+        "Obtenir le Passe-Courant de Phil Courtjus, une clé qui donne un petit coup de jus à qui la prend sans dire bonjour, puis entrer au Laboratoire et découdre le Frankenprix."
+      ] },
+    "secondaires": [
+      { "titre": "Dans les vieux pots…", "donneur": "mamie-tonne",
+        "resume": "La Marmite Éternelle n'a plus tout à fait le même goût, et personne n'ose le dire à Mamie Tonne. Retrouve chez les voisins les trois vieux pots qui lui servaient de mesure, et rectifie avant qu'elle ne goûte." },
+      { "titre": "Donner sa langue au Chat-teaubriand", "donneur": "blanche-quette",
+        "resume": "Un Chat-teaubriand pose des devinettes devant l'étal de Blanche Quette, et chaque mauvaise réponse lui rapporte un steak. Réponds juste trois fois de suite, ou viens avec des steaks." },
+      { "titre": "Le courant ne passe plus", "donneur": "phil-courtjus",
+        "resume": "Depuis l'orage, deux voisins ne se parlent plus, et leurs lampes non plus. Répare le fil qui relie leurs cuisines, puis trouve une bonne raison de les faire dîner à la même table." }
+    ]
+  },
+  "liberee": "Les rideaux de fer se relèvent dans un beau vacarme, et chaque échoppe a retrouvé son morceau. L'orage est resté, mais il ne sert plus qu'à allumer les fourneaux, une fois par jour, à l'heure du dîner.",
+  "secrets": [
+    "Dans l'Impasse-Moi-le-Sel, toquer trois fois au mur du fond, poliment : une brique recule, une main sort, et elle passe vraiment le sel.",
+    "Sur la Place de la Marmite, jeter dans la soupe une ressource qu'elle n'a jamais goûtée : elle rend toujours quelque chose, et ce n'est presque jamais une carotte."
+  ]
+}

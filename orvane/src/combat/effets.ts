@@ -282,6 +282,7 @@ export function pousser(ctx: Contexte, t: Acteur, n: number, dir: Case): void {
   const { etat, ev } = ctx;
   if (etatDe(t, 'plante')) { ev.push({ type: 'resiste', cible: t.id, etat: 'plante' }); return; }
   let chemin = [copieCase(t.case!)], bloque = 0, heurte: Acteur | null = null, bouge = false;
+  const trajet = [copieCase(t.case!)];
   const vider = () => {
     if (chemin.length > 1) { ev.push({ type: 'pousse', source: ctx.lanceur.id, cible: t.id, chemin }); bouge = true; }
     chemin = t.case ? [copieCase(t.case)] : [];
@@ -293,10 +294,11 @@ export function pousser(ctx: Contexte, t: Acteur, n: number, dir: Case): void {
     if (heurte) { bloque = n - i; break; }
     t.case = v;
     chemin.push(copieCase(v));
+    trajet.push(copieCase(v));
     if (entreeCase(etat, t, ev, vider) || !t.vivant) break;
   }
   vider();
-  if (bouge) apresDeplacement(etat, t, ev);
+  if (bouge) apresDeplacement(etat, t, ev, trajet);
   if (!bloque || !t.vivant) return;
   // Décision 2 : un allié poussé ne prend jamais d'Écrasement, et rien ne passe au heurté.
   if (t.camp === ctx.lanceur.camp) { ev.push({ type: 'bute', id: t.id, case: copieCase(t.case!), ...(heurte ? { contre: heurte.id } : {}), poussee: true }); return; }
@@ -315,6 +317,7 @@ function attirer(ctx: Contexte, t: Acteur, n: number, vers: Case, type: 'attire'
   const { etat, ev } = ctx;
   if (etatDe(t, 'plante')) { ev.push({ type: 'resiste', cible: t.id, etat: 'plante' }); return; }
   let chemin = [copieCase(t.case!)], bouge = false;
+  const trajet = [copieCase(t.case!)];
   const vider = () => {
     if (chemin.length > 1) { ev.push({ type, source: ctx.lanceur.id, cible: t.id, chemin }); bouge = true; }
     chemin = t.case ? [copieCase(t.case)] : [];
@@ -324,8 +327,9 @@ function attirer(ctx: Contexte, t: Acteur, n: number, vers: Case, type: 'attire'
     if (!praticable(etat, v[0], v[1]) || occupantReel(etat, v)) break;
     t.case = v;
     chemin.push(copieCase(v));
+    trajet.push(copieCase(v));
     if (entreeCase(etat, t, ev, vider) || !t.vivant) break;
   }
   vider();
-  if (bouge) apresDeplacement(etat, t, ev);
+  if (bouge) apresDeplacement(etat, t, ev, trajet);
 }

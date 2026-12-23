@@ -49,8 +49,8 @@ export function statsObjet(inst: InstanceObjet): Stats {
   for (const e of inst.epices ?? []) total[e.carac] = (total[e.carac] ?? 0) + e.valeur;
   return total;
 }
-/** Qualité du jet, de 0 (au plus bas partout) à 1 (au plus haut partout), selon le poids de chaque caractéristique. Sans les épices. */
-export function qualiteJet(inst: InstanceObjet): number {
+/** Où se place le jet entre le plus bas (0) et le plus haut (1), selon le poids de chaque caractéristique, sans les épices ; null si rien n'y varie. */
+function placeDuJet(inst: InstanceObjet): number | null {
   const plages = defObjet(inst.ref)?.equipement?.stats;
   let obtenu = 0, possible = 0;
   for (const [c, [a, b]] of entrees(plages)) {
@@ -59,8 +59,10 @@ export function qualiteJet(inst: InstanceObjet): number {
     obtenu += POIDS[c] * (borner(v, a, b) - a);
     possible += POIDS[c] * (b - a);
   }
-  return possible ? obtenu / possible : 1;
+  return possible ? obtenu / possible : null;
 }
+/** Qualité du jet, de 0 (au plus bas partout) à 1 (au plus haut partout, ou rien à tirer). */
+export const qualiteJet = (inst: InstanceObjet): number => placeDuJet(inst) ?? 1;
 /** Budget d'un objet : le poids de ses valeurs nominales (le milieu d'une fourchette vaut 95 % de la valeur nominale). */
 export function budgetObjet(def: ObjetDef): number {
   const nominal: Stats = {};
@@ -71,8 +73,8 @@ export function budgetObjet(def: ObjetDef): number {
 export function prixObjet(inst: InstanceObjet): number {
   const def = objet(inst.ref);
   if (!def.equipement || def.prix <= 0) return Math.max(0, def.prix);
-  const budget = budgetObjet(def), epices = poids(Object.fromEntries((inst.epices ?? []).map(e => [e.carac, e.valeur])));
-  return Math.max(1, Math.round(def.prix * (PRIX_JET.min + PRIX_JET.ecart * qualiteJet(inst) + (budget > 0 ? epices / budget : 0))));
+  const budget = budgetObjet(def), epices = poids(Object.fromEntries((inst.epices ?? []).map(e => [e.carac, e.valeur]))), jet = placeDuJet(inst);
+  return Math.max(1, Math.round(def.prix * ((jet === null ? 1 : PRIX_JET.min + PRIX_JET.ecart * jet) + (budget > 0 ? epices / budget : 0))));
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

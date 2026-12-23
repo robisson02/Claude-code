@@ -22,8 +22,8 @@
   "monstres": [
     {
       "id": "rond-point-virgule", "nom": "Rond-Point-Virgule",
-      "jeu": "Rond-point + point-virgule : il vous fait tourner en rond, puis vous coupe net.", "nouveau": false, "rare": false, "role": "controleur",
-      "comportement": "tire", "famille": "route", "taille": 1.2, "element": "S",
+      "jeu": "Rond-point + point-virgule : il fait tourner les joueurs en rond et coupe leurs sorts en plein milieu.", "nouveau": false, "rare": false,
+      "role": "controleur", "comportement": "tire", "famille": "route", "taille": 1.2, "element": "S",
       "visuel": "déjà peint",
       "sorts": [
         "Sens giratoire : fait tourner d'une case, autour de lui, tous ceux qui le touchent.",
@@ -34,7 +34,7 @@
     },
     {
       "id": "transpalettosaure", "nom": "Transpalettosaure",
-      "jeu": "Transpalette + -saure : le dinosaure des entrepôts, avec ses deux fourches.", "nouveau": false, "rare": false, "role": "tank", "comportement": "colle",
+      "jeu": "Transpalette + dinosaure : un tyrannosaure à fourches qui soulève et projette.", "nouveau": false, "rare": false, "role": "tank", "comportement": "colle",
       "famille": "engin", "taille": 1.6, "element": "T",
       "visuel": "déjà peint",
       "sorts": [
@@ -46,7 +46,7 @@
     },
     {
       "id": "neon-neandertal", "nom": "Néon-Néandertal",
-      "jeu": "Néandertal + néon : l'homme des cavernes éclairé au tube.", "nouveau": false, "rare": false, "role": "melee", "comportement": "colle",
+      "jeu": "Néon + Néandertal : une brute préhistorique d'enseigne lumineuse qui éblouit.", "nouveau": false, "rare": false, "role": "melee", "comportement": "colle",
       "famille": "lumiere", "taille": 1.2, "element": "C",
       "visuel": "déjà peint",
       "sorts": [
@@ -124,7 +124,7 @@
       "visuel": "Pile of thick wooden pallets pushed up and folded like a mountain range, splintered pine planks buckling into sharp ridges, grey concrete dust, two bent nails, isometric three-quarter view, no ground."
     },
     {
-      "id": "massif-centrale-papiers-glaces", "nom": "Papiers glacés", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+      "id": "massif-centrale-prospec-tas", "nom": "Prospec-tas", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
       "visuel": "Small drift of glossy blank leaflets frozen together like a snowbank, crisp white paper edges coated with pale blue frost, one sheet folded into a tiny boat, isometric three-quarter view, no ground."
     },
     {

@@ -1,7 +1,7 @@
 // Dégâts et soins : la formule, puis ce qu'ils font à la cible.
 import type { ElementSort } from '../types/commun';
 import type { Brique } from '../types/contenu';
-import { bas } from './base';
+import { bas, copieCase } from './base';
 import { apresDegats, modifierDegats, noterElement } from './boss/crochets';
 import { bouclierTotal, caracEff, conservationEff, etatDe, maxVictuailles, partEntame, sommeBonus } from './combattants';
 import { violerCommande } from './commandes';
@@ -54,6 +54,7 @@ export function calculerSoin(src: Acteur, b: Brique, jet: number, o: Pick<Calcul
 /** Enlève des Victuailles : boucliers d'abord (le plus ancien), puis l'Entame. Renvoie ce qui a été perdu. */
 export function infliger(etat: Etat, cible: Acteur, valeur: number, coup: Coup, ev: Evenement[]): number {
   if (!cible.vivant) return 0;
+  const avant = valeur, ou = cible.case && copieCase(cible.case);
   let raison = coup.raison;
   if (valeur > 0 && etatDe(cible, 'invulnerable')) { valeur = 0; raison = 'Invulnérable'; }
   const m = modifierDegats(etat, cible, valeur, coup);
@@ -85,7 +86,7 @@ export function infliger(etat: Etat, cible: Acteur, valeur: number, coup: Coup, 
   });
   if (valeur > 0 && !coup.ecrasement) noterElement(etat, coup.source, coup.element);
   if (cible.victuailles <= 0) tomber(etat, cible, coup, ev);
-  apresDegats(etat, cible, valeur, pris, coup, ev);
+  apresDegats(etat, cible, valeur, pris, avant, ou, coup, ev);
   return pris;
 }
 

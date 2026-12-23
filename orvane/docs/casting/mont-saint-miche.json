@@ -66,7 +66,7 @@
       "rare": false, "role": "melee", "comportement": "colle", "famille": "cloche", "taille": 1, "element": "S",
       "visuel": "Small old bronze bell hopping on one sturdy leg in a laced wooden clog, turquoise verdigris streaks over warm polished metal, two offended round eyes under the rim, clapper hanging out like a tongue, frayed rope tuft on top.",
       "sorts": [
-        "À pieds joints, enfin, à pied joint : saute par-dessus un combattant et retombe derrière lui dans un grand dong.",
+        "Retomber sur son pied : saute par-dessus un combattant et se pose derrière lui dans un grand dong.",
         "Se faire sonner les cloches : résonne en rond ; tous ses voisins reculent d'une case.",
         "Tintamarre : chaque coup reçu la fait sonner plus fort ; au troisième, elle assourdit tout le monde autour, silence un tour."
       ],
@@ -80,7 +80,7 @@
       "sorts": [
         "Aspersion : arrose en croix tous ses amis, qui reprennent des Victuailles.",
         "Eau de cuisson : rince un allié et lui enlève tout ce qui le gênait.",
-        "Le meilleur, c'est la pointe : se penche vers l'allié le plus mal en point et lui donne un bouclier."
+        "Offrir la pointe : donne ce qu'elle a de plus tendre à l'allié le plus mal en point, qui gagne un bouclier."
       ],
       "ressource": { "id": "botte-secrete", "nom": "Botte secrète", "icone": "herbes", "couleurs": ["#E9E4C9", "#9B7FA8"] }
     },
@@ -120,7 +120,7 @@
       "visuel": "Slender flying buttress of golden bread crust, half arch leaning on a stout pillar, crackled caramel surface, pale crumb showing where it has been nibbled, flour gathered on every ledge, isometric three-quarter view, no ground."
     },
     {
-      "id": "mont-saint-miche-croute-que-coute", "nom": "Croûte-que-coûte", "usage": "obstacle", "bloquant": true, "hauteur": 1.2,
+      "id": "mont-saint-miche-brise-croute", "nom": "Brise-croûte", "usage": "obstacle", "bloquant": true, "hauteur": 1.2,
       "visuel": "Stubborn boulder made of one enormous bread heel, thick dark cracked crust worn round by a thousand tides, floury high-water lines, small barnacles and a clenched rocky jaw, isometric three-quarter view, no ground."
     },
     {
@@ -141,7 +141,7 @@
     },
     {
       "id": "mont-saint-miche-lutrin-a-tartines", "nom": "Lutrin à tartines", "usage": "village", "bloquant": true, "hauteur": 1.2,
-      "visuel": "Carved oak lectern standing in a village square, holding a huge open book whose pages are two thick slices of bread spread with butter and amber jam, knife as a bookmark, isometric three-quarter view, no ground."
+      "visuel": "Carved oak lectern on a stepped base, holding a huge open book whose pages are two thick slices of country bread spread with butter and amber jam, butter knife as a bookmark, isometric three-quarter view, no ground."
     },
     {
       "id": "mont-saint-miche-porte-voix", "nom": "La Porte-Voix", "usage": "donjon", "bloquant": true, "hauteur": 3,

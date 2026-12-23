@@ -63,13 +63,13 @@
         "« Au pied ! » : ramène un artisan contre lui, puis lui lèche la joue, pour s'excuser."
       ],
       "ressource": { "id": "poil-a-frire", "nom": "Poil à frire", "icone": "fourrure", "couleurs": ["#D9772B", "#3B3029"] } },
-    { "id": "mouton-a-cinq-pattes", "nom": "Mouton-à-cinq-pattes", "jeu": "La perle rare, version laine : tout le monde le cherche, et avec cinq pattes, il court plus vite que tout le monde.",
+    { "id": "mouton-a-cinq-pattes", "nom": "Mouton-à-cinq-pattes", "jeu": "L'oiseau rare des troupeaux : tout le monde le cherche, et avec cinq pattes, il court plus vite que tout le monde.",
       "nouveau": true, "rare": true, "role": "melee", "comportement": "embusque", "famille": "mouton", "taille": 1, "element": "T",
       "visuel": "Round cloud-like sheep with cream wool and five sturdy legs of slightly different lengths, the extra front one wearing a red striped sock, springy curl on the forehead, tiny brass bell, astonished proud face, caught mid-dance.",
       "sorts": [
         "Cinquième patte : quatre petits coups, tout le monde se croit tranquille, et puis le cinquième.",
         "Pas de côté : saute par-dessus un artisan et retombe toujours sur ses pattes, il y en a bien une.",
-        "Faire bande à part : disparaît dans l'herbe rase, ce qui devrait être impossible."
+        "Semer tout le monde : disparaît dans l'herbe rase, ce qui devrait être impossible."
       ],
       "ressource": { "id": "sabot-de-rechange", "nom": "Sabot de rechange", "icone": "sabot-corne", "couleurs": ["#5A463C", "#E6D9C4"] } }
   ],
@@ -109,7 +109,7 @@
   "recoltes": [
     { "id": "trefle-de-plaisanterie", "nom": "Trèfle de plaisanterie", "metier": "moissonneur", "niveau": 13,
       "visuel": "Small dense clump of plump salt-meadow clover, bright green leaves with pale smile-shaped markings, a few round cream flower heads shaking as if giggling, tiny salt crystals on the rims, isometric three-quarter view, no ground.",
-      "objet": { "id": "trefle-a-quatre-heures", "nom": "Trèfle à quatre-heures", "icone": "feuille", "couleurs": ["#6FA25A", "#EDE7D2"] } },
+      "objet": { "id": "brin-de-plaisanterie", "nom": "Brin de plaisanterie", "icone": "feuille", "couleurs": ["#6FA25A", "#EDE7D2"] } },
     { "id": "perce-pierre-feuille-ciseaux", "nom": "Perce-pierre-feuille-ciseaux", "metier": "cueilleur", "niveau": 15,
       "visuel": "Rock samphire bursting through a split grey pebble, juicy jointed green stems, some leaves flat like little open hands, some forked like tiny scissors, some curled into fists, reddish tips, salt dew, isometric three-quarter view, no ground.",
       "objet": { "id": "feuille-qui-bat-la-pierre", "nom": "Feuille qui bat la pierre", "icone": "algue", "couleurs": ["#5E9466", "#B5523B"] } },

@@ -12,7 +12,7 @@ import { recevoir, signalerPour } from './evenements';
 import { nomMetier } from './metiers';
 import { bleRecu, gagnerXp, xpRecue } from './niveaux';
 import { compter, consommer, creerObjets, objet } from './objets';
-import { graineNeuve, refus } from './outils';
+import { entier, graineNeuve, refus } from './outils';
 import { annoncer, changement, grouper, queteChangee } from './signaux';
 
 type Etape = QueteDef['etapes'][number];
@@ -148,7 +148,7 @@ export function avancerQuetes(compte: Compte, artisan: Artisan, evenement: Evene
       const avant = x.e.compteurs[i] ?? 0, total = totalObjectif(o);
       if (avant >= total) return;
       if (o.type === 'rapporter') { bouge ||= evenement.type === 'objet-obtenu' && evenement.objet === o.objet; return; }
-      const apres = Math.min(total, o.type === 'niveau' ? Math.max(avant, artisan.niveau) : avant + apport(x.q, artisan, o, evenement));
+      const apres = Math.min(total, o.type === 'niveau' ? Math.max(avant, artisan.niveau) : avant + entier(apport(x.q, artisan, o, evenement), 0));
       if (apres > avant) { x.e.compteurs[i] = apres; bouge = true; }
     });
     if (!bouge) continue;

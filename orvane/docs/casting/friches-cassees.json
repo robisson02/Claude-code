@@ -22,8 +22,8 @@
   "monstres": [
     {
       "id": "liche-lorraine", "nom": "Liche-Lorraine",
-      "jeu": "Quiche lorraine + liche (sorcier mort-vivant) : elle ranime ses compagnons tombés.", "nouveau": false, "rare": false, "role": "invocateur",
-      "comportement": "invoque", "famille": "fantome", "taille": 1.1, "element": "F",
+      "jeu": "La liche (sorcier mort-vivant) + la quiche lorraine.", "nouveau": false, "rare": false, "role": "invocateur", "comportement": "invoque",
+      "famille": "fantome", "taille": 1.1, "element": "F",
       "visuel": "déjà peint",
       "sorts": [
         "Revenir en parts : relève un compagnon tombé, coupé en huit et beaucoup plus faible.",
@@ -34,8 +34,8 @@
     },
     {
       "id": "arete-toi", "nom": "Arête-toi",
-      "jeu": "Arête de poisson + « arrête-toi ! » : un squelette de poisson qui immobilise.", "nouveau": false, "rare": false, "role": "controleur",
-      "comportement": "colle", "famille": "fantome", "taille": 1.1, "element": "E",
+      "jeu": "Arête + « arrête-toi » : un spectre de poisson qui vous barre le passage.", "nouveau": false, "rare": false, "role": "controleur", "comportement": "colle",
+      "famille": "fantome", "taille": 1.1, "element": "E",
       "visuel": "déjà peint",
       "sorts": [
         "Arrêt obligatoire : tout artisan qui finit son tour à côté de lui reste Enraciné.",
@@ -46,7 +46,7 @@
     },
     {
       "id": "chariognard", "nom": "Chariognard",
-      "jeu": "Chariot + charognard : un caddie fou qui fonce sur les blessés.", "nouveau": false, "rare": false, "role": "embusque", "comportement": "embusque",
+      "jeu": "Chariot + charognard : un chariot fantôme qui fond sur les blessés.", "nouveau": false, "rare": false, "role": "embusque", "comportement": "embusque",
       "famille": "ferraille", "taille": 1.1, "element": "C",
       "visuel": "déjà peint",
       "sorts": [
@@ -62,7 +62,7 @@
       "famille": "ferraille", "taille": 1.4, "element": "T",
       "visuel": "Angry rolled steel shop shutter standing on two bent hinge legs, rusty corrugated slats for a body, half-lifted bottom edge snapping like a jaw, two orange slits for eyes, heavy padlock swinging as a chin, peeling cream paint.",
       "sorts": [
-        "Baisser le rideau : s'abat en travers de trois cases ; on ne voit plus rien au travers pendant un tour.",
+        "Tirer le rideau : s'abat en travers de trois cases ; on ne voit plus rien au travers pendant un tour.",
         "Fermeture exceptionnelle : se referme sur un artisan voisin, Enraciné un tour.",
         "Grincer des dents : pousse un bruit si affreux que tous ses voisins perdent 1 CM."
       ],
@@ -136,8 +136,8 @@
       "visuel": "Homemade cottage of patched cardboard boxes and salvaged shop panels, kraft-brown walls stitched with neat twine crosses, corrugated roof, herbs growing in tin cans on the sill, round paper window glowing, isometric view, no ground."
     },
     {
-      "id": "friches-cassees-chariot-des-quatre-saisons", "nom": "Chariot des quatre saisons", "usage": "village", "bloquant": true, "hauteur": 1.4,
-      "visuel": "Rusty shopping cart rebuilt as a market barrow, big wooden wheels, striped canvas parasol, crates of radishes, squash, apples and leeks, a different seasonal branch tied at each corner, isometric three-quarter view, no ground."
+      "id": "friches-cassees-chariot-bien-ordonne", "nom": "Chariot bien ordonné", "usage": "village", "bloquant": true, "hauteur": 1.4,
+      "visuel": "Rusty shopping cart rebuilt as a market barrow, big wooden wheels, striped canvas parasol, perfectly tidy little crates of radishes, squash, apples and leeks sorted by colour, bunches of thyme tied at the corners, isometric three-quarter view, no ground."
     },
     {
       "id": "friches-cassees-emballage-perdu", "nom": "L'Emballage-Perdu", "usage": "donjon", "bloquant": true, "hauteur": 2.6,
@@ -228,7 +228,7 @@
   "donjon": {
     "id": "boite-dans-la-boite", "nom": "La Boîte dans la Boîte",
     "salles": ["La Boîte de Dehors", "La Boîte de Dedans", "La Boîte d'Encore Dedans"], "salleBoss": "Le Fond de la Boîte",
-    "cle": { "id": "cle-en-main", "nom": "Clé en main" }, "carte": "friches-cassees.retour-a-l-emballeur",
+    "cle": { "id": "cle-en-kit", "nom": "Clé en kit" }, "carte": "friches-cassees.retour-a-l-emballeur",
     "defis": [
       "Attraper le Biscourt pendant le tour même où il sort de l'étiquette.",
       "Faire éclater toutes les bulles de la couche de papier bulle.",
@@ -249,13 +249,13 @@
   },
   "quetes": {
     "chapitre": {
-      "titre": "Carton plein", "donneur": "mere-fermeboutique",
+      "titre": "Emballé, c'est pesé", "donneur": "mere-fermeboutique",
       "etapes": [
         "À Carton-Pâte, écouter Mère Fermeboutique : cette nuit, quelqu'un a emballé ses radis un par un.",
         "Au Parking aux Prunes, déballer cinq arbres mis sous carton et chasser les Chariognards qui attendaient les restes.",
         "À la Grande Surface, délivrer le Compagnon du Tour, coincé dans une boîte, elle-même dans une boîte : il jure qu'il demandait seulement son chemin.",
         "Au Dernier Rayon, relever un Rideau-d'Enfer et suivre la flèche peinte derrière : elle montre le haut, et la suivante montre un autre haut.",
-        "Au Retour-à-l'Emballeur, prendre le numéro un, attendre son tour et obtenir une Clé en main auprès de Guy Chet.",
+        "Au Retour-à-l'Emballeur, prendre le numéro un, attendre son tour, obtenir une Clé en kit auprès de Guy Chet et la monter sans qu'il reste de vis.",
         "Entrer dans la Boîte dans la Boîte et éplucher le Contenant jusqu'à la dernière couche."
       ]
     },

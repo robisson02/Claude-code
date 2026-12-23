@@ -1,9 +1,10 @@
 // Le moteur appelle ici la mécanique du boss, aux moments prévus par MecaniqueBoss (types.ts). Règles communes à tous les crochets :
 // le boss est debout, on n'est pas dans un aperçu, et une erreur du module devient un avertissement (le combat continue).
-import type { ElementSort } from '../../types/commun';
-import { bas, borne, refus, reussite } from '../base';
+import type { Case, ElementSort } from '../../types/commun';
+import { bas, borne, copieCase, refus, reussite } from '../base';
 import { trouver, verifActif } from '../combattants';
-import type { Acteur, Coup, Etat } from '../interne';
+import { casesZone } from '../grille';
+import type { Acteur, Coup, Etat, Sort } from '../interne';
 import { apresAction } from '../tour';
 import type { Combattant, ContexteBoss, Evenement, InfosDegats, MecaniqueBoss, ResultatAction } from '../types';
 import { lier } from './contexte';
@@ -42,8 +43,11 @@ export function bossDebutManche(etat: Etat, ev: Evenement[]): void {
 }
 export const bossDebutTour = (etat: Etat, c: Acteur, ev: Evenement[]): void => { appeler(etat, ev, (m, ctx) => m.debutTour?.(ctx, enPublic(c))); };
 export const bossFinTour = (etat: Etat, c: Acteur, ev: Evenement[]): void => { appeler(etat, ev, (m, ctx) => m.finTour?.(ctx, enPublic(c))); };
-export const apresDeplacement = (etat: Etat, c: Acteur, ev: Evenement[]): void => {
-  if (c.vivant && c.case) appeler(etat, ev, (m, ctx) => m.apresDeplacement?.(ctx, enPublic(c)));
+export const apresDeplacement = (etat: Etat, c: Acteur, ev: Evenement[], chemin?: Case[]): void => {
+  if (etat.boss && c.vivant && c.case) appeler(etat, ev, (m, ctx) => m.apresDeplacement?.(ctx, enPublic(c), chemin ?? [copieCase(c.case!)]));
+};
+export const apresSort = (etat: Etat, c: Acteur, sort: Sort, cs: Case, depuis: Case, maitre: boolean, ev: Evenement[]): void => {
+  if (etat.boss) appeler(etat, ev, (m, ctx) => m.apresSort?.(ctx, { lanceur: enPublic(c), sort, case: cs, depuis, zone: casesZone(etat, sort.zone, depuis, cs, c.orientation).map(z => z.case), maitre }));
 };
 /** Le tour du boss joué par son module. Faux : l'IA générique continue. */
 export const bossJoue = (etat: Etat, ev: Evenement[]): boolean => appeler(etat, ev, (m, ctx) => m.jouer?.(ctx)) === true;
@@ -60,8 +64,8 @@ export function modifierDegats(etat: Etat, cible: Acteur, valeur: number, coup: 
   const v = typeof r === 'number' ? r : r.valeur;
   return { valeur: Number.isFinite(v) ? Math.max(0, bas(v)) : valeur, ...(typeof r === 'number' ? {} : { raison: r.raison }) };
 }
-export function apresDegats(etat: Etat, cible: Acteur, valeur: number, perdu: number, coup: Coup, ev: Evenement[]): void {
-  if (etat.boss) appeler(etat, ev, (m, ctx) => m.apresDegats?.(ctx, { ...infos(etat, cible, valeur, coup), perdu }), { tombe: cible });
+export function apresDegats(etat: Etat, cible: Acteur, valeur: number, perdu: number, avant: number, ou: Case | null, coup: Coup, ev: Evenement[]): void {
+  if (etat.boss) appeler(etat, ev, (m, ctx) => m.apresDegats?.(ctx, { ...infos(etat, cible, valeur, coup), perdu, avant, ou }), { tombe: cible });
 }
 
 // Ce que le moteur note lui-même pour les défis de donjon, dans etat.boss.memoire : `elements` (éléments des sorts et des dégâts des
@@ -87,8 +91,8 @@ export function avantChute(etat: Etat, c: Acteur, ev: Evenement[]): boolean {
   }
   return true;
 }
-export function apresChute(etat: Etat, c: Acteur, par: string | null, ev: Evenement[]): void {
-  if (etat.boss) appeler(etat, ev, (m, ctx) => m.apresChute?.(ctx, enPublic(c), par), { tombe: c });
+export function apresChute(etat: Etat, c: Acteur, par: string | null, ou: Case | null, ev: Evenement[]): void {
+  if (etat.boss) appeler(etat, ev, (m, ctx) => m.apresChute?.(ctx, enPublic(c), par, ou), { tombe: c });
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

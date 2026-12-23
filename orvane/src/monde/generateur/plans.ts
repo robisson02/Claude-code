@@ -55,13 +55,13 @@ export function lirePlan(e: Ebauche, plan: readonly string[], legende: Record<st
   const lettre = (x: number, y: number): string => plan[y]?.[x] ?? '~';
   plan.forEach((ligne, y) => [...ligne].forEach((c, x) => {
     const i = indice(x + dx, y + dy);
-    if (i < 0 || c === '~' || c === ' ') return;
+    if (i < 0 || c === '~' || c === ' ' || large.has(i)) return;
     t.t[i] = SOL;
     const regle = legende[c];
     if (regle !== undefined) {
       const k = regle.indexOf(':'), nom = k < 0 ? regle : regle.slice(0, k), sol = k < 0 ? '' : regle.slice(k + 1);
       if (sol) t.franche[i] = sol;
-      if (!nom || large.has(i)) return;
+      if (!nom) return;
       const m = modeleDe(e, nom.replace(/^\./, ''), nom.startsWith('.'));
       // Un bloc de la même lettre : une seule grande chose (maison, porte, monument)
       const grand = m.bloquant && (['maison', 'porte', 'four'].includes(m.genre) || ['village', 'donjon', 'remarquable'].includes(m.usage));
@@ -89,6 +89,15 @@ export function lirePlan(e: Ebauche, plan: readonly string[], legende: Record<st
   for (const i of CASES) if (t.t[i] === PLEIN && !t.dessus[i]) { const fond = [0, 1].some(d => { const q = VOISINES[i * 4 + d]!; return q >= 0 && t.t[q] === SOL; }); massif(e, i, fond ? 2 : 1); }
   // Un ponton : du sol étroit entre deux eaux
   for (const i of CASES) if (t.t[i] === SOL && !t.franche[i] && !t.dessus[i]) { const v = [0, 1, 2, 3].map(d => { const q = VOISINES[i * 4 + d]!; return q < 0 ? VIDE : t.t[q]!; }); if ((v[0] === EAU && v[2] === EAU) || (v[1] === EAU && v[3] === EAU)) { t.franche[i] = MATIERE_PLANCHES; t.marquer(i, PONT); } }
+  // Du sol que le dessin enferme derrière ses décors : on le voit, on n'y va pas
+  const vus = new Uint8Array(t.t.length), morceaux: number[][] = [];
+  for (const i of CASES) {
+    if (vus[i] || !t.estSol(i)) continue;
+    const m = [i]; vus[i] = 1;
+    for (let k = 0; k < m.length; k++) for (let d = 0; d < 4; d++) { const q = VOISINES[m[k]! * 4 + d]!; if (q >= 0 && !vus[q] && t.estSol(q)) { vus[q] = 1; m.push(q); } }
+    morceaux.push(m);
+  }
+  for (const m of morceaux.sort((a, b) => b.length - a.length).slice(1)) for (const i of m) t.t[i] = PLEIN;
   // L'endroit le plus dégagé sert de clairière
   let centre = CASES.find(i => t.estSol(i)) ?? CASES[0]!, air = -1;
   for (const i of CASES) {

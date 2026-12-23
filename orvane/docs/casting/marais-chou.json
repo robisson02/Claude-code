@@ -42,7 +42,7 @@
       "sorts": [
         "La Navette : il part de sa place, frappe, et rentre chez lui dans le même tour.",
         "Coup de navet : dans le dos, ça compte double.",
-        "Heure de pointe : plus il y a de Navets-tueurs sur le terrain, plus ils sont pressés ; 1 Pas de plus par collègue."
+        "Navet, boulot, dodo : plus il y a de Navets-tueurs sur le terrain, plus ils sont pressés ; 1 Pas de plus par collègue."
       ],
       "ressource": { "id": "ticket-de-navette", "nom": "Ticket de navette", "icone": "ticket", "couleurs": ["#F1E8F5", "#8A4F8F"] }
     },
@@ -73,22 +73,22 @@
       "role": "tank", "comportement": "colle", "famille": "amphibien", "taille": 1.2, "element": "T",
       "visuel": "Huge squat toad shaped like a ribbed pumpkin, bright orange waxy skin with small warty bumps, curly green stem and one leaf worn like a hat, golden eyes, very wide satisfied mouth, webbed feet, puffed pale throat.",
       "sorts": [
-        "Donner sa langue au chou : il la lance à trois cases, attrape une cible et la ramène au contact.",
+        "Sur le bout de la langue : il la lance à trois cases, et ramène au contact tout ce qui se colle au bout.",
         "Plus gros que le bœuf : il gonfle à chaque coup reçu et gagne un bouclier ; au quatrième, il éclate de rire et dégonfle.",
         "Que des pépins : il crache ses graines en cône ; ça pique, et ça retire 1 Pas à qui marche dessus."
       ],
       "ressource": { "id": "pepin-de-crapotiron", "nom": "Pépin de crapotiron", "icone": "graines", "couleurs": ["#F0E3C0", "#D9772A"] }
     },
     {
-      "id": "feve-follet", "nom": "Fève-Follet", "jeu": "Fève + feu follet : il fait courir tous les chercheurs de fèves, et ce n'est jamais celle qu'on croit.",
-      "nouveau": true, "rare": true, "role": "embusque", "comportement": "fuit", "famille": "legende", "taille": 0.95, "element": "C",
-      "visuel": "Mischievous broad-bean sprite, plump pale-green bean body with a cheeky face, fuzzy split pod worn as a hooded cloak, swirl of solid jade-green flame for hair, tiny lantern carved from a dried bean, caught mid-hop, finger on its lips.",
+      "id": "bete-rave", "nom": "Bête-Rave", "jeu": "Betterave + bête + rave : tout le marais en a peur, alors qu'elle ne sort la nuit que pour danser.",
+      "nouveau": true, "rare": true, "role": "melee", "comportement": "colle", "famille": "legende", "taille": 1.5, "element": "C",
+      "visuel": "Burly swamp beast shaped like a giant beetroot, earthy dark burgundy skin with soil-brown rings, wild mane of red-veined green leaves, knobbly root claws, blunt little fangs, garland of shiny green peas, blissful closed eyes, one foot raised mid-dance.",
       "sorts": [
-        "« Par ici ! » : il danse au bord de la brume et attire d'une case tous ceux qui le regardent.",
-        "Trois petites lumières : il se dédouble deux fois ; une seule des trois est la bonne, et elle rigole.",
-        "« Qui a la fève ? » : il se cache dans l'un de ses amis ; qui frappe le bon devient roi du tour et gagne 1 CM."
+        "Bête comme chou : elle ne connaît qu'un seul coup, tout droit devant elle, et trouve que ça suffit bien.",
+        "Chercher la petite bête : elle laisse tout le monde et fonce sur l'artisan à qui il reste le moins de Victuailles.",
+        "Bête de scène : elle fait danser tous ses voisins malgré eux ; ils reculent d'une case et perdent 1 Pas."
       ],
-      "ressource": { "id": "cosse-follette", "nom": "Cosse follette", "icone": "gousse", "couleurs": ["#8FC27A", "#E9F5C8"] }
+      "ressource": { "id": "poil-de-la-bete", "nom": "Poil de la bête", "icone": "fourrure", "couleurs": ["#6B2233", "#7FA652"] }
     }
   ],
   "boss": {

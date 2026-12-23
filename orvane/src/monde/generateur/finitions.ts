@@ -170,8 +170,10 @@ export function peindreSols(e: Ebauche): void {
   t.peindreCases(sols.second, i => t.a(i, MASSE) && !t.franche[i], style.sousMasse);
   if (style.trace > 0) {
     for (const tr of e.traces) t.peindre(sols.chemin, (u, v) => distanceTrace(tr, u, v) + 0.35 + bruit(u, v, 2.2) * 0.75, 0.95, style.trace);
-    t.peindre(sols.chemin, (u, v) => Math.hypot(u - centre.u, (v - centre.v) / 1.1) - centre.r * 0.5 + bruit(u, v, 3) * 2, 2.6, style.trace * 0.7);
+    if (!e.ctx.plan) t.peindre(sols.chemin, (u, v) => Math.hypot(u - centre.u, (v - centre.v) / 1.1) - centre.r * 0.5 + bruit(u, v, 3) * 2, 2.6, style.trace * 0.7);
   }
+  // Un plan demande telle matière à telle case : si elle fait déjà partie des couches du pays, c'est là qu'on la met
+  if (e.ctx.plan) for (const m of new Set([sols.second, sols.tiers, sols.chemin])) if (m !== sols.base && CASES.some(i => t.franche[i] === m)) t.peindreCases(m, i => t.franche[i] === m, 1);
 }
 
 /** Une case d'eau est toujours peinte entière ; cette couche dit seulement comment l'eau mouille ses rives. Pas de fondu au pied d'une berge haute. */

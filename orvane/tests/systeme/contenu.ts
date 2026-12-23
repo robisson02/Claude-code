@@ -11,7 +11,7 @@ import { jeu } from '../../src/noyau/jeu';
 import type { CarteJouable, ContexteCombat, EvenementsBus } from '../../src/types/api';
 import type { Case, ClasseId } from '../../src/types/commun';
 import type {
-  BossDef, BoutiqueDef, CarteDef, ClasseDef, Condition, DialogueDef, DonjonDef, JourCalendrier, MetierDef, MonstreDef, ObjectifDef, ObjetDef, PanoplieDef, PnjDef, QueteDef,
+  BossDef, BoutiqueDef, CarteDef, ClasseDef, DialogueDef, DonjonDef, JourCalendrier, MetierDef, MonstreDef, ObjectifDef, ObjetDef, PanoplieDef, PnjDef, QueteDef,
   RecetteDef, RessourceRecolteDef, SortDef, SuccesDef, ZoneDef
 } from '../../src/types/contenu';
 import type { Artisan, Compte } from '../../src/types/etat';
@@ -174,6 +174,7 @@ const QUETES: QueteDef[] = [
   quete('q-haute', [{ type: 'parler', pnj: 'mineur' }], { niveau: 50, donneur: 'marchande' }),
   quete('q-seule', [{ type: 'tuer', monstre: 'epi', n: 1 }], { type: 'didacticiel', donneur: 'personne', recompenses: { xp: 20 } }),
   quete('q-feve', [{ type: 'niveau', niveau: 1 }], { recompenses: { feve: 'feve-flambee' }, donneur: 'mineur', zone: 'caverne' }),
+  quete('q-jour', [{ type: 'recolter', n: 1 }], { type: 'jour', donneur: 'marchande' }),
   quete('q-chef', [{ type: 'niveau', niveau: 200 }], { type: 'classe', niveau: 200, donneur: 'mineur', prealables: [{ type: 'classe', classe: 'levainqueur' }] })
 ];
 const BOUTIQUES: BoutiqueDef[] = [{
@@ -241,7 +242,12 @@ export function creer(compte: Compte, o: { nom?: string; classe?: ClasseId; nive
 export function donner(a: Artisan, ref: string, n = 1, graine = 'essai'): string[] {
   return systeme.creerObjets(ref, n, graine).map(o => { systeme.ajouterObjet(a, o); return o.uid; });
 }
+export const aller = (a: Artisan, carteId: string, c: Case = [2, 2]): void => { a.position = { carte: carteId, case: [...c], regard: 'SE' }; };
 export const clair = (t: string | undefined): string => (t ?? '').replace(/[\u00a0\u202f]/g, ' ');
+/** Une action qui doit réussir. */
+export function ok<T extends { ok: boolean; raison?: string }>(r: T): T { if (!r.ok) throw new Error(`Refusé : ${clair(r.raison)}`); return r; }
+/** La raison d'un refus, qui doit en être un. */
+export function refus(r: { ok: boolean; raison?: string }): string { if (r.ok || !r.raison) throw new Error('Devait être refusé, avec une raison'); return clair(r.raison); }
 export const messages = (): string[] => (entendu.message ?? []).map(m => clair(m.texte));
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -271,4 +277,3 @@ export function gagner(compte: Compte, o: Essai = {}) {
   const { etat, contexte } = combattre(compte, o);
   return { etat, contexte, r: systeme.finDeCombat(compte, etat, contexte) };
 }
-export type { Condition };

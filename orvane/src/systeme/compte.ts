@@ -146,9 +146,11 @@ export function supprimerArtisan(compte: Compte, id: string): Resultat {
   for (const o of [...pieces(a.equipement).map(([, x]) => x), ...a.sac]) ranger(compte.gardeManger.objets, o);
   compte.gardeManger.ble += a.ble;
   compte.artisans = compte.artisans.filter(x => x !== a);
-  compte.actif = Math.max(0, compte.artisans.indexOf(chef));
   compte.brigade = compte.brigade.filter(x => x !== id);
-  if (!compte.brigade.length || chef === a) compte.brigade = [artisanActif(compte).id];
+  // Si c'était le meneur, l'équipier suivant prend sa place.
+  const meneur = chef !== a ? chef : compte.artisans.find(x => x.id === compte.brigade[0]) ?? compte.artisans[0]!;
+  compte.actif = compte.artisans.indexOf(meneur);
+  if (!compte.brigade.includes(meneur.id)) compte.brigade = [meneur.id];
   changement('artisan-parti');
   return { ok: true };
 }

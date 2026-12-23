@@ -1,0 +1,234 @@
+// Ce qui vit sur les cartes : groupes de monstres (création, Arrivage, réapparition, cartes envahies), points de récolte, difficulté.
+// Tout se garde dans compte.monde ; le hasard part de la carte, de la place et de l'instant, jamais de l'horloge réelle.
+import type { CarteJouable, ModuleMonde } from '../types/api';
+import type { Alea, Plage } from '../types/commun';
+import type { BossDef, CarteDef, Courbes, DonjonDef, MonstreDef, ZoneDef } from '../types/contenu';
+import type { Artisan, Compte, EtatGroupe } from '../types/etat';
+import { coutAffinite, deriverArtisan } from '../combat/artisan';
+import { CONST } from '../combat/constantes';
+import { adaptationBoss, courbe } from '../combat/monstres';
+import { creerAlea } from '../noyau/alea';
+import { D, contenuCourant } from '../donnees';
+import { systeme } from '../systeme';
+import { type Noeud, noeud } from './graphe';
+
+export const VIE = {
+  /** Monstres par groupe, pour une brigade de 1 à 4 : de quoi lui coûter un quart à un tiers de ses Victuailles (mesuré). Seul, on suit la fiche. */
+  tailles: [[1, 3], [3, 5], [4, 6], [5, 6]] as const,
+  monstresMax: 6,
+  /** Groupes par carte, quand le contenu ne le dit pas. */
+  nombre: { village: [0, 0], sauvage: [2, 4], 'entree-donjon': [1, 2], remarquable: [1, 3], salle: [0, 0], boss: [0, 0], interieur: [0, 0], ile: [0, 0] } as Record<CarteDef['role'], Plage>,
+  /** Chance qu'un monstre rare prenne la place d'un groupe. */
+  rare: 0.045, rareRemarquable: 0.1,
+  /** Secondes de jeu avant qu'un groupe vaincu revienne ; un rare laisse sa place à un groupe ordinaire. */
+  retour: [180, 300] as Plage,
+  /** L'Arrivage : +10 % par minute de jeu, +100 % au plus. */
+  arrivageParMinute: 10,
+  /** Les sbires qui restent sur une carte envahie, une fois la zone libérée. */
+  sbiresApres: 1 / 3,
+  /** Le poids d'un groupe qu'un artisan seul peut affronter (le même que dans le validateur du contenu). */
+  poidsSeul: 4.2,
+  /** Part des Victuailles qu'un combat devrait coûter, au-delà de laquelle il devient équilibré, rude, puis mortel. */
+  notes: { equilibre: 0.18, rude: 0.5, mortel: 0.85 }
+};
+
+const borne = (x: number, a: number, b: number): number => Math.max(a, Math.min(b, x));
+
+const tailleBrigade = (compte: Compte): number => borne(systeme.brigade(compte).length, 1, 4);
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Composer un groupe
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** Le niveau visé sur une carte : bas près du village, haut près du donjon. */
+function niveauVise(n: Noeud, [min, max]: Plage): number {
+  const { cartes } = n.zone, village = cartes.find(c => c.role === 'village'), donjon = cartes.find(c => c.role === 'entree-donjon');
+  const loin = (a: CarteDef | undefined): number | null => (a?.pos && n.def.pos ? Math.abs(a.pos[0] - n.def.pos[0]) + Math.abs(a.pos[1] - n.def.pos[1]) : null);
+  const v = loin(village), d = loin(donjon);
+  const t = v !== null && d !== null ? (v + 0.5) / (v + d + 1) : v !== null ? Math.min(1, v / 4) : 0.5;
+  return min + (max - min) * borne(0.1 + 0.85 * t, 0, 1);
+}
+const peutEtre = (m: MonstreDef, niveau: number, marge = 3): boolean => m.niveaux[0] - marge <= niveau && m.niveaux[1] + marge >= niveau;
+const monstresConnus = (ids: readonly string[]): MonstreDef[] => ids.filter(id => D.existe('monstre', id)).map(id => D.monstre(id));
+
+/** Les sbires d'enseigne : communs à toutes les zones, aucun lieu à eux. */
+const sbires = (): MonstreDef[] => D.tout.monstres.filter(m => m.zone === null && !m.rare);
+
+/** Qui frappe de loin blesse dès le premier tour : il pèse plus que ses dégâts. */
+const portee = (m: MonstreDef): number => (m.comportement === 'tire' ? 1.4 : 1);
+/** Ce que pèse un groupe : on abat les monstres un par un, ceux qui restent debout frappent. Deux monstres ordinaires pèsent 3. */
+function poids(l: readonly { v: number; d: number }[]): number {
+  let debout = 0, total = 0;
+  for (const m of [...l].sort((a, b) => b.d / b.v - a.d / a.v)) { debout += m.v; total += debout * m.d; }
+  return total;
+}
+const pese = (l: readonly MonstreDef[]): number => poids(l.map(m => ({ v: m.multiplicateurs.victuailles, d: m.multiplicateurs.degats * portee(m) })));
+
+function composer(alea: Alea, z: ZoneDef, niveau: number, brigade: number, envahi: boolean): MonstreDef[] {
+  const [petit, grand] = VIE.tailles[brigade - 1]!, communs = envahi ? sbires().filter(m => peutEtre(m, niveau)) : [];
+  // Une escouade d'enseigne : deux sortes de sbires, menées par une qui avance
+  const devant = alea.choix(communs.filter(m => m.comportement === 'colle' || m.comportement === 'tire' || m.comportement === 'embusque'));
+  if (devant) {
+    const derriere = alea.choix(communs) ?? devant, l = Array.from({ length: alea.entier(petit, grand) }, (_, k) => (k % 2 ? derriere : devant));
+    while (brigade === 1 && l.length > 1 && pese(l) > VIE.poidsSeul) l.pop();
+    return l;
+  }
+  const choix = z.groupes.filter(g => (g.brigadeMin ?? 1) <= brigade).map(g => ({ membres: monstresConnus(g.composition), g })).filter(x => x.membres.length === x.g.composition.length && x.membres.length > 0);
+  // Les compositions hors de niveau restent possibles, mais rares ; celles faites pour une brigade passent devant quand elle est là
+  const tire = alea.pondere(choix.map(x => ({ valeur: x.membres, poids: x.g.poids * (x.membres.every(m => peutEtre(m, niveau)) ? 1 : 0.1) * ((x.g.brigadeMin ?? 1) > 1 ? 1.5 : 1) })));
+  const base = (tire ?? monstresConnus(z.monstres).slice(0, 1)).slice(0, VIE.monstresMax);
+  if (brigade === 1 || !base.length) return base;
+  // La brigade est plus nombreuse que la composition : des renforts du même pays, sans soigneur de plus
+  const renforts = [...base, ...monstresConnus(z.monstres).filter(m => peutEtre(m, niveau))].filter(m => m.role !== 'soigneur'), voulu = alea.entier(petit, grand);
+  while (base.length < voulu && renforts.length) base.push(alea.choix(renforts)!);
+  return base;
+}
+
+/** L'identifiant d'un groupe : sa place, l'instant de sa venue, la brigade pour laquelle il est composé. */
+const cle = (uid: string): { place: string; instant: number; brigade: number } => { const [place, t, b] = uid.split('.'); return { place: place ?? '', instant: Number(t) || 0, brigade: Number(b) || 1 }; };
+
+/** Le hasard part de la place et de l'instant seulement : quand la brigade change de taille, le même groupe grandit ou rétrécit. */
+function creerGroupe(n: Noeud, carte: CarteJouable, place: CarteJouable['groupes'][number], instant: number, brigade: number, o: { envahi: boolean; rare: boolean; depuis: number }): EtatGroupe | null {
+  const t = Math.floor(instant), alea = creerAlea(`groupe/${carte.id}/${place.uid}.${t}`), z = n.zone, bornes = z.niveaux;
+  if (!bornes) return null;
+  const vise = borne(Math.round(niveauVise(n, bornes) + (alea.suivant() * 2 - 1) * Math.max(1, (bornes[1] - bornes[0]) * 0.18)), bornes[0], bornes[1]);
+  const tombe = alea.chance(n.def.role === 'remarquable' ? VIE.rareRemarquable : VIE.rare), lequel = alea.choix(monstresConnus(z.rares)), rare = o.rare && tombe && !o.envahi && !!lequel;
+  let fiches = composer(alea, z, vise, brigade, o.envahi);
+  // Le rare prend la place d'un monstre du groupe ; devant un artisan seul, il vient seul
+  if (rare) fiches = [lequel, ...(brigade === 1 ? [] : fiches.slice(1))];
+  if (!fiches.length) return null;
+  const membres = fiches.map((m, k) => ({ monstre: m.id, niveau: borne(borne(vise + (rare && k === 0 ? 1 : alea.entier(-1, 1)), m.niveaux[0], m.niveaux[1]), 1, 200) }));
+  // Le chef d'abord : le rare, sinon le plus haut niveau
+  if (!rare) membres.sort((a, b) => b.niveau - a.niveau);
+  return { uid: `${place.uid}.${t}.${brigade}`, membres, case: [place.maison[0], place.maison[1]], depuis: Math.max(0, o.depuis), ...(rare ? { rare: true } : {}) };
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Les groupes d'une carte
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** Un rare par zone à la fois. */
+function rareDansLaZone(compte: Compte, z: ZoneDef): boolean {
+  return z.cartes.some(c => compte.monde.groupes[c.id]?.some(g => g.rare && g.revient === undefined));
+}
+
+export function groupesDe(compte: Compte, carte: CarteJouable): EtatGroupe[] {
+  const n = noeud(carte.id), { def, zone } = n, { monde } = compte, temps = monde.temps;
+  if (def.role === 'salle' || def.role === 'boss') return groupeDeSalle(compte, carte);
+  const [min, max] = def.groupes?.nombre ?? VIE.nombre[def.role], places = carte.groupes;
+  if (max <= 0 || !places.length || !zone.niveaux) return [];
+  const brigade = tailleBrigade(compte), envahie = !!def.groupes?.envahie, liberee = !!monde.zonesLiberees[zone.id];
+  const envahi = (instant: number): boolean => envahie && (!liberee || creerAlea(`envahie/${carte.id}/${Math.floor(instant)}`).chance(VIE.sbiresApres));
+  let gardes = monde.groupes[carte.id];
+  if (!gardes) {
+    const alea = creerAlea(`nombre/${carte.id}`), nb = Math.min(places.length, alea.entier(min, max));
+    gardes = [];
+    for (const place of alea.melange(places).slice(0, nb)) {
+      const g = creerGroupe(n, carte, place, temps, brigade, { envahi: envahi(temps), rare: !rareDansLaZone(compte, zone) && !gardes.some(x => x.rare), depuis: temps - alea.entier(0, 150) });
+      if (g) gardes.push(g);
+    }
+    monde.groupes[carte.id] = gardes;
+  }
+  gardes.forEach((g, k) => {
+    const c = cle(g.uid), revenu = g.revient !== undefined && g.revient <= temps;
+    if (g.revient !== undefined && !revenu) return;
+    // Un groupe fait pour une autre brigade, ou d'un autre contenu, se recompose ; son Arrivage reste.
+    const juste = g.membres.length > 0 && g.membres.every(m => D.existe('monstre', m.monstre)) && carte.terrain[g.case[1]]?.[g.case[0]] === 'sol';
+    if (!revenu && juste && c.brigade === brigade) return;
+    const prises = new Set(gardes!.filter(x => x !== g && x.revient === undefined).map(x => cle(x.uid).place)), instant = revenu ? g.revient! : c.instant;
+    const libres = places.filter(p => !prises.has(p.uid));
+    const ou = (revenu ? creerAlea(`place/${carte.id}/${g.uid}`).choix(libres) : libres.find(p => p.uid === c.place)) ?? libres[0];
+    const neuf = ou && creerGroupe(n, carte, ou, instant, brigade, { envahi: envahi(instant), rare: revenu ? !g.rare && !rareDansLaZone(compte, zone) : !!g.rare, depuis: revenu ? instant : g.depuis });
+    if (neuf) gardes![k] = neuf;
+  });
+  return gardes.filter(g => g.revient === undefined);
+}
+
+export function vaincre(compte: Compte, carteId: string, uid: string): void {
+  const qui = cle(uid), g = compte.monde.groupes[carteId]?.find(x => { const c = cle(x.uid); return c.place === qui.place && c.instant === qui.instant; });
+  if (!g || g.revient !== undefined) return;
+  g.revient = compte.monde.temps + creerAlea(`retour/${carteId}/${g.uid}`).entier(...VIE.retour);
+}
+
+export const arrivageDe = (g: EtatGroupe, temps: number): number => borne(Math.floor((temps - g.depuis) / 60) * VIE.arrivageParMinute, 0, 100);
+
+/** La salle d'un donjon : son rang (celui du boss vient après la dernière). */
+function salleDe(carteId: string): { d: DonjonDef; rang: number } | null {
+  for (const d of contenuCourant().donjons.values()) {
+    if (d.sallesBoss.id === carteId) return { d, rang: d.salles.length };
+    const rang = d.salles.findIndex(s => s.carte.id === carteId);
+    if (rang >= 0) return { d, rang };
+  }
+  return null;
+}
+/** Les monstres qui attendent dans une salle, tant qu'on ne l'a pas passée. Recomposés à chaque appel, jamais gardés. */
+function groupeDeSalle(compte: Compte, carte: CarteJouable): EtatGroupe[] {
+  const s = salleDe(carte.id), en = compte.monde.donjonEnCours, place = carte.groupes[0];
+  if (!s || !place || (en?.donjon === s.d.id && en.salle > s.rang)) return [];
+  const taille = tailleBrigade(compte), membres: EtatGroupe['membres'] = [];
+  const ajouter = (id: string, niveau: number, nb = 1): void => { if (!D.existe('monstre', id)) return; const m = D.monstre(id); for (let k = 0; k < nb; k++) membres.push({ monstre: id, niveau: borne(niveau, m.niveaux[0], m.niveaux[1]) }); };
+  if (s.rang < s.d.salles.length) {
+    const listes = s.d.salles[s.rang]!.groupes.map((l, k) => ({ l, ecart: Math.abs(k + 1 - taille) })).filter(x => x.l.some(id => D.existe('monstre', id))).sort((a, b) => a.ecart - b.ecart);
+    for (const id of listes[0]?.l ?? []) ajouter(id, s.d.niveau);
+  } else if (D.existe('boss', s.d.boss)) {
+    const b = D.boss(s.d.boss);
+    membres.push({ monstre: b.id, niveau: b.niveaux[1] });
+    for (const g of b.gardes) ajouter(g.monstre, b.niveaux[1], g.n[taille - 1] ?? 0);
+  }
+  return membres.length ? [{ uid: `salle.${s.d.id}.${s.rang}`, membres, case: [place.maison[0], place.maison[1]], depuis: compte.monde.temps }] : [];
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Difficulté estimée
+// ---------------------------------------------------------------------------------------------------------------------
+
+const fiche = (id: string): MonstreDef | BossDef | null => (D.existe('monstre', id) ? D.monstre(id) : D.existe('boss', id) ? D.boss(id) : null);
+
+interface Force { frappe: number; victuailles: number; cm: number }
+const meilleure = (affinites: Record<string, number>): number => Math.max(0, ...Object.values(affinites));
+const references = new Map<number, Force>();
+let courbesDe: Courbes | null = null;
+
+/** L'artisan ordinaire de ce niveau : deux tiers des points dans une affinité, le reste en Victuailles, l'équipement de la courbe. */
+function reference(niveau: number): Force {
+  if (courbesDe !== D.courbes) { references.clear(); courbesDe = D.courbes; }
+  let r = references.get(niveau);
+  if (r) return r;
+  const eq = D.courbes.EQUIPEMENT?.[niveau], points = CONST.CAPITAL_PAR_NIVEAU * (niveau - 1);
+  let n = 0;
+  while (coutAffinite(n + 1) <= points * 2 / 3) n++;
+  const s = deriverArtisan({ niveau, affinites: { T: n }, capital: { victuailles: points - coutAffinite(n) }, equipement: { affinites: { T: eq?.affinite ?? 0 }, victuailles: eq?.victuailles ?? 0, levure: eq?.levure ?? 0, cm: eq?.cm ?? 0 } });
+  references.set(niveau, (r = { frappe: 100 + meilleure(s.affinites) + s.carac.levure, victuailles: s.victuailles, cm: s.cm }));
+  return r;
+}
+
+/**
+ * Le score est la part de ses Victuailles que la brigade devrait laisser dans le combat (0,3 = 30 % ; au-delà de 1, elle tombe).
+ * Réglé sur des combats joués par l'ordinateur, de 1 à 4 artisans, du niveau 8 au niveau 150 : 0,12 fois le poids du groupe,
+ * divisé par ce que la brigade frappe et par ce qu'elle encaisse.
+ */
+export function difficulteDe(compte: Compte, groupe: EtatGroupe): ReturnType<ModuleMonde['difficulte']> {
+  const tous = systeme.brigade(compte);
+  let frappe = 0, tient = 0;
+  for (const a of tous) {
+    const n = borne(Math.round(a.niveau) || 1, 1, CONST.RANGS.niveauMax), c = systeme.caracteristiques(a), r = reference(n);
+    frappe += courbe('H', n) * (100 + meilleure(c.affinites) + c.carac.levure) / r.frappe * c.cm / r.cm;
+    tient += courbe('D', n) * c.victuaillesMax / r.victuailles;
+  }
+  if (!frappe || !tient) return { note: 'mortel', score: 9.99 };
+  const groupePese = poids(groupe.membres.map(m => {
+    const f = fiche(m.monstre), fort = f?.role === 'boss' ? adaptationBoss(tous.length) : 1;
+    return { v: fort * (f?.multiplicateurs.victuailles ?? 1) * courbe('H', m.niveau), d: fort * (f?.multiplicateurs.degats ?? 1) * courbe('D', m.niveau) * (f ? portee(f) : 1) };
+  }));
+  const score = Math.min(9.99, Math.round(12 * groupePese / (frappe * tient)) / 100), { equilibre, rude, mortel } = VIE.notes;
+  return { note: score < equilibre ? 'facile' : score < rude ? 'equilibre' : score < mortel ? 'rude' : 'mortel', score };
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Récoltes
+// ---------------------------------------------------------------------------------------------------------------------
+
+export function pointsDe(compte: Compte, carte: CarteJouable): ReturnType<ModuleMonde['pointsDeRecolte']> {
+  const vides = compte.monde.recoltes[carte.id], connues = contenuCourant().recoltes;
+  return carte.recoltes.filter(r => connues.has(r.ressource)).map(r => ({ uid: r.uid, ressource: D.recolte(r.ressource), case: r.case, pleine: !((vides?.[`${r.case[0]},${r.case[1]}`] ?? 0) > compte.monde.temps) }));
+}

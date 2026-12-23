@@ -30,7 +30,7 @@ export function tomber(etat: Etat, c: Acteur, coup: Coup, ev: Evenement[], depar
   if (c.interne.objet) retirerObjet(etat, c.interne.objet, ev, 'casse');
   if (c.genre === 'ustensile') return;
   effacerTraces(etat, c, ev);
-  apresChute(etat, c, coup.source, ev);
+  apresChute(etat, c, coup.source, ou, ev);
 }
 
 /** Tout ce qui vient de lui s'arrête : objets posés, Commis, états, bonus et boucliers sur les autres (sauf la Fève). */
@@ -48,7 +48,7 @@ export function effacerTraces(etat: Etat, c: Acteur, ev: Evenement[]): void {
 export function verifierFin(etat: Etat, ev: Evenement[]): void {
   if (etat.phase !== 'combat') return;
   let a = false, m = false;
-  for (const c of etat.combattants) if (c.vivant) { if (c.genre === 'artisan') a = true; else if (c.genre === 'monstre') m = true; }
+  for (const c of etat.combattants) if (c.vivant) { if (c.genre === 'artisan') a = true; else if (c.genre === 'monstre' && c.camp === 'monstres') m = true; }
   if (!a || !m) terminerCombat(etat, a ? 'artisans' : 'monstres', ev);
 }
 function terminerCombat(etat: Etat, vainqueur: Camp, ev: Evenement[], abandon = false): void {
