@@ -56,7 +56,7 @@ export function relierLeSol(e: Ebauche): void {
   for (const i of CASES) if (t.t[i] === SOL && DIST[i] === -1) boucher(e, i);
 }
 
-/** Ferme une case perdue : eau si elle touche l'eau, sinon un petit obstacle. */
+/** Ferme une case perdue : eau si elle touche l'eau, sinon un petit obstacle, ou un bout d'arrière-cour qu'on voit sans y entrer. */
 function boucher(e: Ebauche, i: number): void {
   const { t, alea, cat } = e;
   if (t.dessus[i]) t.retirer(i);
@@ -64,7 +64,9 @@ function boucher(e: Ebauche, i: number): void {
   for (let k = i * 4; k < i * 4 + 4; k++) { const q = VOISINES[k]!; if (q >= 0 && t.t[q] === EAU) eau++; if (q >= 0 && t.t[q] === VIDE) vide++; }
   if (eau >= 2) { t.t[i] = EAU; t.franche[i] = ''; return; }
   if (vide >= 2) { t.t[i] = VIDE; return; }
-  t.poser(tirer(alea, cat.menus) ?? cat.masse, i, { force: true, flou: 8 });
+  const m = tirer(alea, cat.menus) ?? cat.masse, haut = cat.arbre.hauteur * 0.9 <= t.hautMax(i) && alea.chance(0.3) ? cat.arbre : m;
+  if (alea.chance(e.style.squelette === 'nature' ? 0.7 : 0.4)) t.poser(haut, i, { force: true, flou: 8 });
+  else { const p = tirer(alea, cat.ambiance); if (p && alea.chance(0.6)) t.poser(p, i, { flou: 10 }); t.t[i] = PLEIN; t.marquer(i, MASSE); }
 }
 
 /** Ouvre le passage le moins coûteux entre une case perdue et le reste du sol. */

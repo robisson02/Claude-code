@@ -3,8 +3,8 @@ import type {
   BossDef, BoutiqueDef, CarteDef, ClasseDef, Courbes, DialogueDef, DonjonDef, JourCalendrier, MetierDef, MonstreDef, ObjetDef, PanoplieDef, PnjDef, QueteDef,
   RecetteDef, RessourceRecolteDef, SortDef, SuccesDef, ZoneDef
 } from '../../src/types/contenu';
-import { D as COUP, equipementDeReference } from '../courbes';
-import { slug, type Forme } from './forme';
+import { D as COUP, EQUIPEMENT_REFERENCE } from '../courbes';
+import type { Forme } from './forme';
 import * as F from './formes-contenu';
 import { suggestion, type Code, type Lieu, type Rapport } from './rapport';
 
@@ -209,6 +209,5 @@ export function verifierNiveau(x: Contexte, zone: string, niveau: number, lieu: 
 }
 
 /** Victuailles d'un artisan de référence : 90 + 5 par niveau, plus son équipement ; et son coup à 3 CM. */
-export const victuaillesReference = (niveau: number): number => 90 + 5 * niveau + equipementDeReference(niveau).victuailles;
+export const victuaillesReference = (niveau: number): number => 90 + 5 * niveau + EQUIPEMENT_REFERENCE[Math.max(1, Math.min(200, niveau))]!.victuailles;
 export const coupReference = COUP;
-export { slug };

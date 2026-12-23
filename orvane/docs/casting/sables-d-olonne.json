@@ -1,0 +1,192 @@
+{
+  "zone": "sables-d-olonne", "nom": "Les Sablés-d'Olonne", "niveaux": [34, 40],
+  "ambiance": "Une lumière dorée de sortie de four, une odeur de beurre chaud et de caramel salé, et partout ce petit crac, crac, crac : ici, même le silence croustille.",
+  "palette": { "dominante": "#E3B565", "appui": "#B5652B", "accent": "#35C2B8", "ciel": ["#58B7C4", "#FFE2A6"], "ombre": "#6B3E1E" },
+  "lumiere": { "jour": "#FFF3DC", "soir": "#FFC68C", "nuit": "#8F9BE0" },
+  "meteo": "sable",
+  "panorama": "Wide painted desert of golden shortbread dunes: in the foreground cracked biscuit crust with fork-pricked edges and butter crumbs blowing, in the middle an oasis of glossy caramel ringed by flaky pastry palms and striped canvas tents, small stepped pyramids of white sugar cubes, far away a colossal tin-can pyramid shimmering with turquoise neon mirages, hot amber light under a teal sky.",
+
+  "sols": [
+    { "id": "sables-d-olonne-sable", "nom": "sablé des dunes", "usage": "base",
+      "visuel": "Seamless top-down ground of crumbled golden shortbread sand, soft wind-rippled waves of buttery crumbs, fine sparkling sugar grains, warm honey tones with slightly toasted ridges, dry sandy texture, perfectly even, flat light." },
+    { "id": "sables-d-olonne-galette", "nom": "galette craquelée", "usage": "secondaire",
+      "visuel": "Seamless top-down baked biscuit crust, deep amber and toasted brown, egg-washed satin sheen, fine crackle lines, tiny regular fork holes pricked all over, crisp buttery texture, evenly spread, flat light." },
+    { "id": "sables-d-olonne-biscuits", "nom": "allée de biscuits secs", "usage": "chemin",
+      "visuel": "Seamless top-down paving of rectangular dry butter biscuits laid like staggered tiles, softly scalloped edges, pale golden centres and browned rims, crumbs packed in the joints, matte baked texture, plain unmarked surfaces, flat light." },
+    { "id": "sables-d-olonne-caramel", "nom": "caramel au beurre salé", "usage": "eau",
+      "visuel": "Seamless top-down surface of glossy salted butter caramel, thick amber and copper liquid with slow satin swirls, pale golden highlights, scattered flakes of white sea salt melting in, deep sticky shine, evenly spread." }
+  ],
+
+  "monstres": [
+    { "id": "chameau-mille", "nom": "Chameau-mille", "jeu": "Chameau + camomille : il endort ses adversaires comme une tisane.",
+      "nouveau": false, "rare": false, "role": "controleur", "comportement": "tire", "famille": "chameau", "taille": 1.35, "element": "E",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Tisane du soir : crache une gorgée tiède à quatre cases ; la cible bâille et perd 2 CM à son prochain tour.",
+        "Compter les dunes : il en compte trois à voix haute, et qui l'écoute de trop près s'endort (étourdi un tour, une seule fois par combat).",
+        "Bosse pleine : boit un coup dans sa propre bosse et partage ; lui et un voisin reprennent des Victuailles."
+      ],
+      "ressource": { "id": "bosse-a-infuser", "nom": "Bosse à infuser", "icone": "fleur", "couleurs": ["#F6F0DC", "#E9B93B"] } },
+    { "id": "scorpi-oignon", "nom": "Scorpi-oignon", "jeu": "Scorpion + oignon : son dard fait pleurer.",
+      "nouveau": false, "rare": false, "role": "embusque", "comportement": "embusque", "famille": "insecte", "taille": 0.9, "element": "C",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Dard-dard : pique deux fois de suite, la deuxième plus fort que la première.",
+        "Course à l'échalote : file de trois cases en ligne droite et surgit juste derrière sa cible.",
+        "Qui s'y frotte pleure : chaque coup reçu au contact lui retire une pelure et aveugle l'attaquant un tour."
+      ],
+      "ressource": { "id": "larme-fatale", "nom": "Larme fatale", "icone": "venin", "couleurs": ["#D9E8A6", "#B0702E"] } },
+    { "id": "cara-vanille", "nom": "Cara-vanille", "jeu": "Caravane + vanille : une file de gousses qui avance dans les dunes.",
+      "nouveau": false, "rare": false, "role": "soutien", "comportement": "soutien", "famille": "insecte", "taille": 1.2, "element": "S",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Suivez le guide : tous les amis rangés en file derrière elle avancent d'une case et gagnent un petit bouclier.",
+        "Coup de gousse : glisse une gousse à un ami, dont la Levure monte pour deux tours.",
+        "Nuage de vanille : parfume une croix de cases ; on s'y sent si bien qu'on en oublie d'avancer (−1 Pas)."
+      ],
+      "ressource": { "id": "gousse-cafe", "nom": "Gousse-café", "icone": "gousse", "couleurs": ["#3B2418", "#C99A5B"] } },
+    { "id": "scarabeignet", "nom": "Scarabeignet", "jeu": "Scarabée + beignet : il roule sa boule de pâte à travers tout le désert, et gare à qui traîne devant.",
+      "nouveau": true, "rare": false, "role": "tank", "comportement": "colle", "famille": "insecte", "taille": 1, "element": "T",
+      "visuel": "Stocky scarab beetle with a glossy fried-dough shell, golden blistered crust dusted with powdered sugar, six sturdy caramel legs, proud little horns, pushing an enormous round jam-filled doughnut ball bigger than itself, determined frown.",
+      "sorts": [
+        "Boule de pâte : pousse sa boule en ligne droite ; le premier qu'elle touche recule de deux cases.",
+        "Une bonne beigne : claque au contact, et plus il a roulé avant, plus ça claque.",
+        "Voile de sucre glace : se poudre des antennes aux pattes et gagne un bouclier ; le premier coup n'emporte que le sucre."
+      ],
+      "ressource": { "id": "carapate", "nom": "Carapâte", "icone": "carapace", "couleurs": ["#D9973F", "#FFF6E6"] } },
+    { "id": "sucricate", "nom": "Sucricate", "jeu": "Sucre + suricate : une sentinelle tout en morceaux, debout sur sa dune, qui voit venir les gourmands de loin.",
+      "nouveau": true, "rare": false, "role": "tireur", "comportement": "tire", "famille": "sucre", "taille": 0.85, "element": "C",
+      "visuel": "Slender meerkat sentinel standing bolt upright, body built of stacked white sugar cubes with sparkling crumbly edges, caramel-brown eye patches, tiny brown-sugar paw shading its eyes, long cube-jointed tail, alert worried stare.",
+      "sorts": [
+        "« Un sucre ou deux ? » : lance un morceau à cinq cases ; si le premier touche, le deuxième part tout seul.",
+        "Vigie : se dresse, siffle et marque l'artisan le plus avancé ; toute la bande le vise pendant deux tours.",
+        "Fondu enchaîné : fond dans la dune et ressort trois cases plus loin, sec et content."
+      ],
+      "ressource": { "id": "sucre-d-orgueil", "nom": "Sucre d'orgueil", "icone": "bonbon", "couleurs": ["#E8A23D", "#FFF6E2"] } },
+    { "id": "pharaoignon", "nom": "Pharaoignon", "jeu": "Pharaon + oignon : il règne sur mille ans de pelures, et personne ne l'a jamais quitté sans pleurer.",
+      "nouveau": true, "rare": true, "role": "invocateur", "comportement": "invoque", "famille": "legume", "taille": 1.35, "element": "F",
+      "visuel": "Regal onion pharaoh, round golden bulb body wearing a striped headdress of papery amber and copper peels, spring-onion false beard, green leek collar studded with pearl onions, crossed shallot sceptres, haughty half-closed eyes.",
+      "sorts": [
+        "En rang d'oignons : fait sortir du sable deux petits gardes-oignons, bien alignés devant lui.",
+        "La Vallée des larmes : tout artisan à trois cases ou moins pleure à chaque Pas et y laisse quelques Victuailles.",
+        "Sous la pelure : encaisse un coup sans rien sentir et perd une pelure ; il en a cinq, et il les compte."
+      ],
+      "ressource": { "id": "pelure-d-or", "nom": "Pelure d'or", "icone": "oignon", "couleurs": ["#E0A63A", "#8E4A22"] } }
+  ],
+
+  "boss": { "id": "sparadrap", "nom": "Le Sparadrap", "titre": "Le Pot-de-Colle éternel", "taille": 1.9, "visuel": "déjà peint",
+    "ressource": { "id": "bande-originale", "nom": "Bande originale", "icone": "tissu", "couleurs": ["#E8CFA4", "#B98A5A"] } },
+  "invites": [],
+  "compagnon": { "genre": "mascotte", "id": "fennectar", "nom": "Fennectar",
+    "jeu": "Fennec + nectar : avec ces oreilles-là, il entend un verre de jus se remplir à trois dunes de distance.",
+    "visuel": "Tiny desert fox with peach-fuzz apricot fur, two enormous ears like halved ripe apricots with velvety orange flesh, a glossy amber nectar drop hanging at the tail tip, big dark eyes, happy sniffing smile.",
+    "obtention": "Il dort entre les pattes du Sphinx et suit l'artisan qui répond juste à trois devinaigrettes de suite." },
+
+  "decors": [
+    { "id": "sables-d-olonne-palmier-au-beurre", "nom": "Palmier au beurre", "usage": "obstacle", "bloquant": true, "hauteur": 2.1,
+      "visuel": "Tall palm tree with a trunk of stacked rolled wafers, crown of huge heart-shaped puff-pastry leaves with caramelised sugar edges, flaky golden layers, clusters of glossy dates, isometric three-quarter view, no ground." },
+    { "id": "sables-d-olonne-pyramide-alimentaire", "nom": "Pyramide alimentaire", "usage": "obstacle", "bloquant": true, "hauteur": 1.4,
+      "visuel": "Small stepped pyramid built of white and brown sugar cubes, glittering crumbly edges, one corner half collapsed, caramel mortar dripping between the blocks, a single glossy date on top, isometric three-quarter view, no ground." },
+    { "id": "sables-d-olonne-colonne-seche", "nom": "Colonne sèche", "usage": "obstacle", "bloquant": true, "hauteur": 1.8,
+      "visuel": "Ancient temple column made of stacked round dry biscuits, fluted shortbread edges, toasted brown bands, broken tilted top, faded turquoise icing rings, crumbs clinging to its base, isometric three-quarter view, no ground." },
+    { "id": "sables-d-olonne-figuier-de-barbe-a-papa", "nom": "Figuier de barbe-à-papa", "usage": "ambiance", "bloquant": false, "hauteur": 0.7,
+      "visuel": "Squat prickly-pear cactus whose flat paddles are fluffy spun sugar, pale lilac, cream and lemon wisps, toothpick spines, small ripe figs on the rims, soft cloudy texture, isometric three-quarter view, no ground." },
+    { "id": "sables-d-olonne-boite-de-nuit", "nom": "Boîte de nuit", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+      "visuel": "Dented tin can lying on its side, lid curled open like a tiny awning, turquoise neon tube glowing around the rim, rusty ridges filled with golden biscuit crumbs, plain blank metal, isometric three-quarter view, no ground." },
+    { "id": "sables-d-olonne-auberge-du-dromadort", "nom": "Auberge du Dromadort", "usage": "village", "bloquant": true, "hauteur": 2.5,
+      "visuel": "Desert inn of thick golden shortbread bricks, one huge hump-shaped roof glazed with egg wash, striped cream and turquoise canvas awning, heavy quilted door curtain, round lattice windows glowing with lamplight, isometric view, no ground." },
+    { "id": "sables-d-olonne-puits-c-est-tout", "nom": "Puits-c'est-tout", "usage": "village", "bloquant": true, "hauteur": 1.5,
+      "visuel": "Round desert well of stacked biscuit stones, rim smeared with dripping caramel, little flaky-pastry roof on two cinnamon posts, copper ladle hanging instead of a bucket, thick amber shine inside, isometric three-quarter view, no ground." },
+    { "id": "sables-d-olonne-porte-pyramide", "nom": "La Porte de la Pyramide de Conserves", "usage": "donjon", "bloquant": true, "hauteur": 3,
+      "visuel": "Monumental pyramid gateway built from hundreds of stacked ridged tin cans, giant lid rolled up around a huge key revealing a dark entrance, strips of beige sticky bandage hanging loose, turquoise neon outline, blank tins, isometric view, no ground." },
+    { "id": "sables-d-olonne-sphinx", "nom": "Le Sphinx aux Devinaigrettes", "usage": "remarquable", "bloquant": true, "hauteur": 3.6,
+      "visuel": "Colossal reclining sphinx sculpted in golden shortbread, calm cat-like face with one big bite taken out of its nose, layered biscuit headdress, front paws resting on oil and vinegar glass cruets, crumbling edges, isometric view, no ground." }
+  ],
+
+  "recoltes": [
+    { "id": "dattier-du-jour", "nom": "Dattier du jour", "metier": "cueilleur", "niveau": 35,
+      "visuel": "Short sturdy date palm heavy with glossy amber and dark brown dates in thick hanging clusters, rough biscuit-scaled trunk, small woven basket hooked below one bunch, isometric three-quarter view, no ground.",
+      "objet": { "id": "datte-du-jour", "nom": "Datte du jour", "icone": "baies", "couleurs": ["#7A3E1D", "#C98232"] } },
+    { "id": "couscoussier-sauvage", "nom": "Couscoussier sauvage", "metier": "moissonneur", "niveau": 36,
+      "visuel": "Desert shrub with silvery stems carrying round woven seed pods like little lidded steamer baskets, two pods open and brimming with fluffy golden semolina grains, dry rustling leaves, isometric three-quarter view, no ground.",
+      "objet": { "id": "semoule-a-pedaler", "nom": "Semoule à pédaler", "icone": "graines", "couleurs": ["#EFCB74", "#FFF1CC"] } },
+    { "id": "rosier-des-sables", "nom": "Rosier des sablés", "metier": "saunier", "niveau": 38,
+      "visuel": "Cluster of desert-rose crystals shaped like biscuit petals, crisp golden shortbread blades dusted with sparkling sugar, amber and cream tones, sharp delicate edges catching the light, isometric three-quarter view, no ground.",
+      "objet": { "id": "rose-des-sables", "nom": "Rose des sablés", "icone": "gemme", "couleurs": ["#E9B45C", "#FFF0CF"] } },
+    { "id": "bois-sans-soif", "nom": "Bois-sans-soif", "metier": "bucheron", "niveau": 39,
+      "visuel": "Twisted drought-dry acacia stump, silvery cracked bark like crusty bread, a hollow shaped like a thirsty open mouth, three bare branches and one single green leaf, isometric three-quarter view, no ground.",
+      "objet": { "id": "buche-sans-soif", "nom": "Bûche sans soif", "icone": "buche", "couleurs": ["#C7B08A", "#7D5A38"] } }
+  ],
+
+  "cartes": [
+    { "id": "sables-d-olonne.dune-part", "nom": "Dune-Part", "pos": [0, 0], "role": "sauvage", "traits": ["colline", "rochers"],
+      "texte": "D'une part, il y a cette dune ; d'autre part, il y a l'autre, et les gens d'ici n'en disent jamais plus." },
+    { "id": "sables-d-olonne.desert-a-la-carte", "nom": "Le Désert à la Carte", "pos": [1, 0], "role": "sauvage", "traits": ["chemin-EO", "clairiere"],
+      "texte": "On y choisit son chemin comme un plat : dune nature, dune nappée ou dune du jour." },
+    { "id": "sables-d-olonne.caramel-serail", "nom": "Le Caramel-Sérail", "pos": [2, 0], "role": "village", "traits": ["place", "etals", "lac"],
+      "texte": "Des tentes rayées autour d'une oasis de caramel : toutes les caravanes s'y arrêtent pour tremper un biscuit, et quelquefois les pieds." },
+    { "id": "sables-d-olonne.dune-autre-part", "nom": "Dune-Autre-Part", "pos": [0, 1], "role": "sauvage", "traits": ["rochers", "grotte"],
+      "texte": "Toujours un peu plus loin que prévu, avec une grotte fermée par une dalle de biscuit qui n'écoute personne." },
+    { "id": "sables-d-olonne.sphinx-aux-devinaigrettes", "nom": "Le Sphinx aux Devinaigrettes", "pos": [1, 1], "role": "remarquable", "traits": ["ruines", "place"],
+      "texte": "Il pose une question, la noie dans la vinaigrette, et boude depuis qu'on lui a croqué le nez." },
+    { "id": "sables-d-olonne.dune-seule-bouchee", "nom": "Dune-Seule-Bouchée", "pos": [2, 1], "role": "sauvage", "traits": ["colline", "sommet"],
+      "texte": "La plus petite dune du désert : un gourmand l'a finie deux fois, et elle est revenue avec le vent." },
+    { "id": "sables-d-olonne.sables-mouvants", "nom": "Les Sablés Mouvants", "pos": [0, 2], "role": "sauvage", "traits": ["gouffre", "chemin-NS"],
+      "texte": "Plus on se débat, plus on s'enfonce ; plus on s'enfonce, plus on grignote." },
+    { "id": "sables-d-olonne.vallee-des-rayons", "nom": "La Vallée des Rayons", "pos": [1, 2], "role": "entree-donjon", "traits": ["ruines", "falaise-N"],
+      "texte": "Rayons de soleil ou rayons de magasin ? Au pied de la Pyramide de Conserves, on ne fait plus la différence." },
+    { "id": "sables-d-olonne.mirage-aux-alouettes", "nom": "Le Mirage aux Alouettes", "pos": [2, 2], "role": "sauvage", "traits": ["lac", "bosquet"],
+      "texte": "Une oasis de néon qui recule à mesure qu'on avance ; les alouettes sans tête, elles, foncent toujours dedans." }
+  ],
+
+  "pnj": [
+    { "id": "marchand-de-sables", "nom": "Le Marchand de Sablés", "titre": "endormeur de métier", "carte": "sables-d-olonne.caramel-serail", "role": "quete",
+      "visuel": "Short sleepy merchant creature shaped like a plump glass hourglass, golden biscuit sand trickling inside its round belly, striped nightcap, tiny felt slippers, big burlap sack of sparkling sugar on one shoulder, heavy eyelids, gentle yawn.",
+      "caractere": "Il parle si doucement que personne n'a jamais entendu la fin de ses phrases : on dort avant." },
+    { "id": "ali-baba-au-rhum", "nom": "Ali Baba-au-Rhum", "titre": "marchand aux quarante valeurs", "carte": "sables-d-olonne.caramel-serail", "role": "marchand", "classe": "patissorcier", "sexe": "h",
+      "caractere": "Il jure sur ses quarante valeurs, les récite dans l'ordre, et bute toujours sur la quarantième." },
+    { "id": "sheherasalade", "nom": "Shéhérasalade", "titre": "conteuse aux mille et une feuilles", "carte": "sables-d-olonne.caramel-serail", "role": "quete", "classe": "legumancien", "sexe": "f",
+      "caractere": "Elle raconte des salades toute la nuit et s'arrête au meilleur moment, pour qu'on revienne le lendemain." },
+    { "id": "sarah-masse-miettes", "nom": "Sarah Masse-Miettes", "titre": "balayeuse de dunes", "carte": "sables-d-olonne.dune-seule-bouchee", "role": "quete", "classe": "levainqueur", "sexe": "f",
+      "caractere": "Elle balaie le désert depuis vingt ans ; il en reste un peu, mais elle est confiante." },
+    { "id": "sardrine-alhuile", "nom": "Sardrine Alhuile", "titre": "gardienne de la Pyramide", "carte": "sables-d-olonne.vallee-des-rayons", "role": "donjon", "classe": "merlanceur", "sexe": "f",
+      "caractere": "Elle vit dans une guérite si étroite qu'elle y dort tête-bêche avec elle-même." }
+  ],
+
+  "donjon": { "id": "pyramide-de-conserves", "nom": "La Pyramide de Conserves",
+    "salles": ["L'Antichambre Froide", "La Salle des Mises en Boîte", "Le Couloir Serré-comme-des-Sardines"], "salleBoss": "La Chambre Tout-en-Carton",
+    "cle": { "id": "cle-a-sardines", "nom": "Clé à sardines" }, "carte": "sables-d-olonne.vallee-des-rayons",
+    "defis": [
+      "« Non merci, je regarde » : gagner sans qu'aucun artisan ne devienne Adhérent.",
+      "« À froid » : vaincre le Sparadrap sans lancer un seul sort de Flambée.",
+      "« Vite fait, bien emballé » : finir le combat en dix manches au plus."
+    ] },
+  "panoplie": { "id": "panoplie-gens-du-dessert", "nom": "Panoplie des Gens du Dessert", "couleurs": ["#E3B565", "#35C2B8"],
+    "pieces": { "toque": "Chèche-Midi", "tablier": "Djellabaguette", "medaille": "Palmier d'Or", "bague": "Bague-Datte", "ceinture": "Taille de Sablier", "sabots": "Babouches à Nourrir" } },
+  "panoplieBoss": { "id": "panoplie-toute-la-bande", "nom": "Panoplie de Toute la Bande", "couleurs": ["#E8CFA4", "#B5652B"],
+    "pieces": { "toque": "Bande à Part", "tablier": "Bande Dessinée", "medaille": "Bande-Annonce", "outil": "Contrebande" }, "outilFamille": "rouleau" },
+
+  "quetes": {
+    "chapitre": { "titre": "Privés de désert", "donneur": "marchand-de-sables",
+      "etapes": [
+        "Au Caramel-Sérail, tenir le Marchand de Sablés éveillé le temps d'une phrase : depuis que les néons de la Pyramide brillent toute la nuit, plus personne ne dort, et lui n'a plus un grain de sable en stock.",
+        "Remplir son sac à Dune-Part et au Désert à la Carte : trois poignées de sablé bien fin, prises sous le nez des Chameaux-mille.",
+        "À Dune-Autre-Part, retrouver le Compagnon du Tour, emballé des pieds à la tête par des bandes collantes, et le déballer sans tirer trop fort.",
+        "Demander au Sphinx comment on entre dans une pyramide sans porte : il répond toujours, mais en devinaigrettes.",
+        "Obtenir une Clé à sardines auprès de Sardrine Alhuile, enrouler le couvercle de la Pyramide de Conserves et décoller le Sparadrap de son trône."
+      ] },
+    "secondaires": [
+      { "titre": "Qui a croqué le nez du Sphinx ?", "donneur": "sarah-masse-miettes",
+        "resume": "Le Sphinx parle du nez depuis qu'il n'en a plus. Suis la piste de miettes de dune en dune avec Sarah Masse-Miettes, et ramène le coupable, ou au moins les restes." },
+      { "titre": "Raconte-moi des salades", "donneur": "sheherasalade",
+        "resume": "Shéhérasalade a perdu la fin de son histoire, et tout le camp l'attend depuis trois nuits. Retrouve les quatre feuilles envolées, remets-les dans l'ordre et choisis toi-même la dernière phrase." },
+      { "titre": "Ali Baba et les quarante valeurs", "donneur": "ali-baba-au-rhum",
+        "resume": "Ali Baba-au-Rhum n'a plus que trente-neuf valeurs sûres : la quarantième est partie en roulant. Rattrape la boule du Scarabeignet et ouvre-la doucement, elle est pleine de confiture, et d'autre chose." }
+    ]
+  },
+  "liberee": "Les néons de la Pyramide s'éteignent, la nuit redevient noire, et tout le Caramel-Sérail ronfle enfin à l'unisson. Les bandes du Sparadrap servent de voiles d'ombre au-dessus des étals, et plus personne n'y reste collé, sauf les gourmands.",
+  "secrets": [
+    "Aux Sablés Mouvants, il faut se laisser couler sans bouger : on tombe dans une cave bien fraîche, avec un coffre et le nez du Sphinx, à peine entamé.",
+    "À Dune-Autre-Part, la dalle de la grotte ne cède qu'à une poignée de sésame, qui ne pousse que sur la Nationale Sept-Épices : on y revient donc bien plus tard, et ça vaut le voyage."
+  ]
+}

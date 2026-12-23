@@ -4,7 +4,6 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { combat, courbe, deriverArtisan, rangSort, sortAuRang } from '../../src/combat';
 import type { DefArtisan } from '../../src/combat/artisan';
-import { ELEMENTS_CONSERVATION } from './libelles';
 import { E, type Acteur, type Etat } from '../../src/combat/interne';
 import type { ArtisanCombat, CarteCombat, Evenement, MonstreCombat, OptionsCombat, ResultatAction } from '../../src/combat/types';
 import { installer } from '../../src/donnees';
@@ -66,7 +65,7 @@ export function artisan(o: ArtisanBrut): ArtisanCombat {
   if (s.capital.reste < 0) throw new Error((o.nom ?? o.id) + ' : capital dépassé (' + s.capital.utilise + ' points pour ' + s.capital.disponible + ')');
   return {
     id: o.id ?? classe, nom: o.nom ?? o.id ?? classe, classe, niveau, victuaillesMax: s.victuailles, victuailles: o.victuailles ?? s.victuailles, cm: s.cm, pas: s.pas,
-    affinites: s.affinites, carac: s.carac, conservation: s.conservation, sorts: (o.sorts ?? []).map(x => sortAuRang(x, rangSort(x.niveau || 1, niveau))),
+    affinites: s.affinites, carac: s.carac, conservation: s.conservation, sorts: (o.sorts ?? []).map(x => { const rang = rangSort(x.niveau || 1, niveau); return rang > 1 ? sortAuRang(x, rang) : x; }),
     controle: o.controle ?? 'joueur', ...(o.comportement ? { comportement: o.comportement } : {}), objets: o.objets ?? { 'pain-de-route': o.painDeRoute ?? 3 }, ...(o.case ? { case: o.case } : {})
   };
 }
@@ -103,7 +102,7 @@ export function jusqua(e: Etat, id: string): void {
   for (let i = 0; i < 90 && actif(e) && actif(e)!.id !== id; i++) passer(e);
   assert.equal(actif(e)?.id, id);
 }
-export const L = (e: Etat, id: string, sort: string, cs?: Case): Evenement[] => ok(combat.lancer(e as never, id, sort, cs));
+export const L = (e: Etat, id: string, sort: string, cs?: Case): Evenement[] => ok(combat.lancer(e as never, id, sort, cs as Case));
 export const V = (e: Etat, id: string, cs: Case): Evenement[] => ok(combat.deplacer(e as never, id, cs));
 export const de = <T extends Evenement['type']>(evs: Evenement[], type: T): Extract<Evenement, { type: T }>[] => evs.filter(x => x.type === type) as never;
 /** La raison d'un refus, espaces insécables remplacées. */
@@ -164,9 +163,9 @@ export function jouer(e: Etat, o: { tours?: number; surveiller?: (e: Etat, evs: 
 // ---------------------------------------------------------------------------------------------------------------------
 
 export const PAIN: ObjetDef = {
-  id: 'pain-de-route', nom: 'Pain de route', categorie: 'consommable', niveau: 1, prix: 5, texte: 'Un bon pain.', icone: 'pain',
+  id: 'pain-de-route', nom: 'Pain de route', type: 'consommable', niveau: 1, prix: 5, texte: 'Un bon pain.', icone: { forme: 'pain', couleurs: ['#c80'] },
   consommable: { usage: 'les-deux', effets: [{ type: 'soin', valeur: 0 }], parCombat: 3 }
-} as unknown as ObjetDef;
+};
 
 export interface ContenuEssai { monstres?: MonstreDef[]; boss?: BossDef[]; objets?: ObjetDef[]; courbes?: boolean; sorts?: ClasseId[] }
 /** Installe un contenu réduit. `courbes` : celles de donnees/ si elles existent ; sinon les courbes de secours du moteur. */
@@ -176,4 +175,3 @@ export function contenuEssai(o: ContenuEssai = {}): void {
   for (const c of o.sorts ?? []) f['sorts/' + c + '.json'] = json('donnees/sorts/' + c + '.json');
   installer(construire(f));
 }
-void ELEMENTS_CONSERVATION;

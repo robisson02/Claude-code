@@ -13,7 +13,7 @@ import { signalerPour } from './evenements';
 import { gagnerXp, xpRecue } from './niveaux';
 import { compter, consommer, defObjet, objet } from './objets';
 import { refus } from './outils';
-import { annoncer, changement, grouper } from './signaux';
+import { changement, grouper } from './signaux';
 
 const PREFIXE = 'commande-du-jour:';
 const deux = (n: number): string => String(n).padStart(2, '0');
@@ -39,8 +39,7 @@ export function commandeDuJour(compte: Compte, d: Date = new Date()): { jour: nu
 /** Le bonus gagné en livrant la commande, jusqu'à la fin de cette date. */
 export const bonusDuJour = (compte: Compte, d: Date = new Date()): JourCalendrier['bonus'] | null => (compte.compteurs[cle(d)] ? ficheDuJour(d).bonus : null);
 
-const EFFETS: Record<JourCalendrier['bonus']['type'], string> = { xp: 'd\'XP', ble: 'de Blé', recolte: 'de récolte', butin: 'de Ristourne' };
-export function livrerCommande(compte: Compte, artisan: Artisan, d: Date = new Date()): Resultat & { ble?: number; xp?: number } {
+export function livrerCommande(compte: Compte, artisan: Artisan, d: Date = new Date()): Resultat & { ble?: number; xp?: number; bonus?: JourCalendrier['bonus'] } {
   const c = commandeDuJour(compte, d);
   if (c.faite) return refus('La Commande du jour est déjà livrée. Une autre arrive demain.');
   const manque = c.n - compter(artisan, c.objet.id);
@@ -57,7 +56,6 @@ export function livrerCommande(compte: Compte, artisan: Artisan, d: Date = new D
     changement('commande-du-jour', artisan);
     gagnerXp(compte, artisan, xp);
     signalerPour(compte, [artisan], { type: 'compteur', compteur: 'commandes-du-jour', n: 1 });
-    annoncer(`Commande du jour livrée : + ${c.bonus.pct} % ${EFFETS[c.bonus.type]} jusqu'à ce soir !`, 'succes');
-    return { ok: true, ble: c.ble, xp };
+    return { ok: true, ble: c.ble, xp, bonus: c.bonus };
   });
 }

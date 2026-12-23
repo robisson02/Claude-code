@@ -1,0 +1,243 @@
+// PNJ, dialogues, quêtes, boutiques, succès : tout ce qui se dit mène quelque part, et chaque quête peut se finir.
+import type { ActionDialogue, ObjectifDef, QueteDef } from '../../src/types/contenu';
+import { BLE, XP } from '../courbes';
+import { satisfaire } from './conditions';
+import { champ, fourchetteDeZone, niveauDeZone, ref, verifierNiveau, zoneAVenir, type Contexte, type Entree } from './contenu';
+import { exigerObjet, type Obtention } from './obtention';
+import { suggestion, type Lieu } from './rapport';
+
+/** Toujours possibles, sans passage à trouver. */
+const VOYAGES_LIBRES = ['marche', 'four-banal', 'retour-au-four'];
+
+export function verifierHistoires(x: Contexte, o: Obtention): void {
+  pnj(x); boutiques(x); dialogues(x); quetes(x, o); succes(x);
+}
+
+function pnj(x: Contexte): void {
+  const { c, r } = x;
+  for (const e of c.pnj.values()) if (e.sain) {
+    const p = e.def, l = e.lieu, carte = ref(x, c.cartes, p.carte, champ(l, 'carte'), 'la carte');
+    if (carte && e.zone !== 'communs' && carte.zoneId !== e.zone) r.avertir('carte', champ(l, 'carte'), `il habite « ${carte.zoneId} », mais sa fiche est dans « ${e.zone} »`, 'Range-le avec sa zone.');
+    ref(x, c.dialogues, p.dialogue, champ(l, 'dialogue'), 'le dialogue');
+    if (p.boutique) ref(x, c.boutiques, p.boutique, champ(l, 'boutique'), 'la boutique');
+    else if (p.role === 'marchand') r.faute('champ-manquant', champ(l, 'boutique'), 'un marchand sans boutique', 'Ajoute « boutique ».');
+    if (!p.dessin.id && !p.dessin.classe) r.faute('dessin', champ(l, 'dessin'), 'on ne sait pas comment le dessiner', 'Donne « id » (personnage du casting) ou « classe » et « sexe ».');
+    if (p.dessin.id && p.dessin.classe) r.avertir('dessin', champ(l, 'dessin'), '« id » et « classe » à la fois', 'Garde « id » : la classe ne servirait à rien.');
+    const k = c.casting.get(e.zone);
+    if (p.dessin.id && k?.pnj && !k.pnj.some(d => d.visuel && d.id === p.dessin.id) && !x.dessinsCommuns.has(p.dessin.id)) r.avertir('dessin', champ(l, 'dessin.id'), `aucun dessin prévu pour « ${p.dessin.id} »`, `Personnage du casting : ${k.pnj.filter(d => d.visuel).map(d => d.id).join(', ') || 'aucun'}. Sinon, choisis une classe.`);
+    if (p.condition) satisfaire(x, p.condition, champ(l, 'condition'));
+  }
+}
+
+function boutiques(x: Contexte): void {
+  const { c, r } = x;
+  for (const e of c.boutiques.values()) if (e.sain) {
+    if (!e.def.articles.length) r.avertir('obtention', champ(e.lieu, 'articles'), 'la boutique est vide', 'Mets-y des pains, des clés, des outils simples.');
+    const vus = new Set<string>();
+    e.def.articles.forEach((a, i) => {
+      const l = champ(e.lieu, `articles[${i}]`), q = ref(x, c.objets, a.objet, l, 'l\'article');
+      if (vus.has(a.objet)) r.faute('format', l, `« ${a.objet} » est en vente deux fois`, 'Une ligne par article.');
+      vus.add(a.objet);
+      if (q?.sain && q.def.type === 'quete') r.faute('reference', l, 'un objet de quête en vente', 'Il se donne ou se gagne, il ne s\'achète pas.');
+      if (a.condition) satisfaire(x, a.condition, champ(l, 'condition'));
+    });
+    const ouvert = [...c.pnj.values()].some(p => p.sain && p.def.boutique === e.id) || [...c.dialogues.values()].some(d => d.sain && d.def.noeuds.some(n => n.reponses.some(q => q.actions?.some(a => a.type === 'boutique' && a.boutique === e.id))));
+    if (!ouvert && e.zone !== 'communs') r.avertir('obtention', e.lieu, 'aucun PNJ n\'ouvre cette boutique', 'Cite-la dans le champ « boutique » d\'un marchand.');
+  }
+}
+
+/** Ce qu'une action de dialogue cite. */
+function action(x: Contexte, a: ActionDialogue, l: Lieu): void {
+  const { c, r } = x;
+  if (a.type === 'accepter-quete' || a.type === 'terminer-quete' || a.type === 'etape') {
+    const q = ref(x, c.quetes, a.quete, l, 'la quête');
+    if (a.type === 'etape' && q?.sain && !q.def.etapes.some(e => e.id === a.etape)) r.faute('dialogue', l, `la quête « ${q.id} » n'a pas d'étape « ${a.etape} »`, `Étapes : ${q.def.etapes.map(e => e.id).join(', ')}.${suggestion(a.etape, q.def.etapes.map(e => e.id))}`);
+  }
+  if (a.type === 'donner' || a.type === 'prendre') ref(x, c.objets, a.objet, l, 'l\'objet');
+  if (a.type === 'boutique') ref(x, c.boutiques, a.boutique, l, 'la boutique');
+  if (a.type === 'voyager') ref(x, c.cartes, a.carte, l, 'la carte');
+  if (a.type === 'combat') for (const m of a.groupe) ref(x, c.monstres, m, l, 'le monstre');
+}
+
+function dialogues(x: Contexte): void {
+  const { c, r } = x, cites = new Set<string>();
+  for (const p of c.pnj.values()) if (p.sain) cites.add(p.def.dialogue);
+  for (const q of c.quetes.values()) if (q.sain) for (const e of q.def.etapes) if (e.dialogue) cites.add(e.dialogue);
+  for (const e of c.dialogues.values()) if (e.sain) {
+    const d = e.def, l = e.lieu, noeuds = new Map(d.noeuds.map(n => [n.id, n]));
+    if (noeuds.size !== d.noeuds.length) r.faute('id-double', champ(l, 'noeuds'), 'deux nœuds ont le même identifiant', 'Renomme l\'un des deux.');
+    if (!cites.has(d.id)) r.avertir('dialogue', l, 'personne ne dit ce dialogue', 'Cite-le dans un PNJ ou dans une étape de quête.');
+    d.entrees.forEach((n, i) => {
+      const ou = champ(l, `entrees[${i}]`);
+      if (!noeuds.has(n.noeud)) r.faute('dialogue', ou, `le nœud « ${n.noeud} » n'existe pas`, `Nœuds : ${[...noeuds.keys()].join(', ')}.${suggestion(n.noeud, noeuds.keys())}`);
+      if (n.condition) satisfaire(x, n.condition, champ(ou, 'condition'));
+      else if (i < d.entrees.length - 1) r.faute('dialogue', ou, 'une entrée sans condition cache toutes celles d\'après', 'Mets-la en dernier : on prend la première entrée dont la condition est vraie.');
+    });
+    if (d.entrees.at(-1)?.condition) r.faute('dialogue', champ(l, 'entrees'), 'si aucune condition n\'est vraie, le PNJ reste muet', 'Finis par une entrée sans condition.');
+    // Les nœuds accessibles, puis ceux d'où l'on peut sortir.
+    const vus = new Set<string>(), file = d.entrees.map(n => n.noeud).filter(n => noeuds.has(n));
+    while (file.length) { const id = file.pop()!; if (vus.has(id)) continue; vus.add(id); for (const q of noeuds.get(id)!.reponses) if (q.vers && noeuds.has(q.vers)) file.push(q.vers); }
+    const sortie = new Set(d.noeuds.filter(n => !n.reponses.length || n.reponses.some(q => !q.vers || q.actions?.some(a => ['fin', 'combat', 'voyager', 'boutique', 'ouvrir'].includes(a.type)))).map(n => n.id));
+    for (let change = true; change;) { change = false; for (const n of d.noeuds) if (!sortie.has(n.id) && n.reponses.some(q => q.vers && sortie.has(q.vers))) { sortie.add(n.id); change = true; } }
+    for (const n of d.noeuds) {
+      const ou = champ(l, `noeuds › ${n.id}`);
+      if (!vus.has(n.id)) r.avertir('dialogue', ou, 'aucune réponse ne mène à ce nœud', 'Relie-le par « vers », ou retire-le.');
+      else if (!sortie.has(n.id)) r.faute('dialogue', ou, 'on tourne en rond sans pouvoir s\'en aller', 'Ajoute une réponse sans « vers » : elle ferme le dialogue.');
+      if (n.reponses.length > 4) r.avertir('dialogue', ou, `${n.reponses.length} réponses : trop pour un téléphone`, 'Quatre au plus : regroupe-les.');
+      if (n.reponses.length && n.reponses.every(q => q.condition)) r.avertir('dialogue', ou, 'toutes ses réponses ont une condition : on pourrait rester bloqué', 'Garde une réponse sans condition.');
+      n.reponses.forEach((q, i) => {
+        const la = champ(ou, `reponses[${i}]`);
+        if (q.vers && !noeuds.has(q.vers)) r.faute('dialogue', la, `elle mène au nœud « ${q.vers} », qui n'existe pas`, `Nœuds : ${[...noeuds.keys()].join(', ')}.${suggestion(q.vers, noeuds.keys())}`);
+        if (q.condition) satisfaire(x, q.condition, champ(la, 'condition'));
+        q.actions?.forEach((a, k) => action(x, a, champ(la, `actions[${k}]`)));
+        const prend = q.actions?.filter(a => a.type === 'prendre' || (a.type === 'ble' && a.montant < 0)) ?? [];
+        if (prend.length && !q.condition) r.avertir('dialogue', la, 'elle prend quelque chose sans vérifier qu\'on l\'a', 'Ajoute une condition « objet » ou « ble » sur la réponse.');
+      });
+    }
+  }
+}
+
+function quetes(x: Contexte, o: Obtention): void {
+  const { c, r } = x;
+  // Une quête qui s'attend elle-même, directement ou par un détour, ne commence jamais.
+  const exige = (q: QueteDef): string[] => {
+    const l: string[] = [], voir = (k: QueteDef['prealables'][number]) => { if (k.type === 'quete' && k.etat !== 'jamais') l.push(k.quete); else if (k.type === 'et') k.conditions.forEach(voir); };
+    q.prealables.forEach(voir);
+    return l;
+  };
+  const boucle = (depart: string): boolean => {
+    const vus = new Set<string>(), file = [depart];
+    while (file.length) { const q = c.quetes.get(file.pop()!); if (!q?.sain) continue; for (const id of exige(q.def)) { if (id === depart) return true; if (!vus.has(id)) { vus.add(id); file.push(id); } } }
+    return false;
+  };
+  const chapitres = new Map<number, string>();
+  for (const e of c.quetes.values()) if (e.sain) {
+    const q = e.def, l = e.lieu;
+    if (e.zone !== 'communs' && q.zone !== e.zone) r.faute('quete', champ(l, 'zone'), `zone « ${q.zone} », mais le fichier est dans « ${e.zone} »`, `Écris « ${e.zone} ».`);
+    if (e.zone !== 'communs') verifierNiveau(x, e.zone, q.niveau, champ(l, 'niveau'), 'quête');
+    ref(x, c.pnj, q.donneur, champ(l, 'donneur'), 'le donneur');
+    q.prealables.forEach((k, i) => {
+      const n = satisfaire(x, k, champ(l, `prealables[${i}]`));
+      if (n !== Infinity && n > q.niveau) r.avertir('quete', champ(l, `prealables[${i}]`), `ce préalable n'est possible qu'au niveau ${n}, la quête est de niveau ${q.niveau}`, 'Monte le niveau de la quête, ou change de préalable.');
+    });
+    if (boucle(q.id)) r.faute('quete', champ(l, 'prealables'), 'cette quête attend qu\'elle-même soit faite', 'Casse la boucle des préalables.');
+    if (q.type === 'principale') {
+      if (!q.chapitre) r.faute('champ-manquant', champ(l, 'chapitre'), 'un chapitre de l\'histoire sans numéro', 'Ajoute « chapitre » : le rang de la zone dans zones-ordre.json (1 à 27).');
+      else {
+        const rang = c.ordre.findIndex(z => z.id === e.zone) + 1;
+        if (rang && q.chapitre !== rang) r.faute('quete', champ(l, 'chapitre'), `chapitre ${q.chapitre}, mais « ${e.zone} » est la zone ${rang}`, `Mets ${rang}.`);
+        if (chapitres.has(q.chapitre)) r.faute('quete', champ(l, 'chapitre'), `le chapitre ${q.chapitre} existe déjà (« ${chapitres.get(q.chapitre)} »)`, 'Un chapitre par zone : fais de celle-ci une quête secondaire.');
+        chapitres.set(q.chapitre, q.id);
+      }
+      if (e.zone !== 'communs' && fourchetteDeZone(c, e.zone) && !q.etapes.at(-1)!.objectifs.concat(q.etapes.at(-2)?.objectifs ?? []).some(b => b.type === 'vaincre-boss' || b.type === 'donjon')) r.avertir('quete', champ(l, 'etapes'), 'le chapitre ne finit pas au donjon', 'Le boss vaincu libère la zone (BIBLE §8) : finis par « donjon » ou « vaincre-boss ».');
+      if (q.etapes.length < 3 || q.etapes.length > 6) r.avertir('quete', champ(l, 'etapes'), `${q.etapes.length} étape(s) pour un chapitre`, 'De trois à six (BIBLE §8).');
+    }
+    const ids = new Set<string>(), f = fourchetteDeZone(c, e.zone);
+    q.etapes.forEach((p, i) => {
+      const ou = champ(l, `etapes › ${p.id}`);
+      if (ids.has(p.id)) r.faute('id-double', ou, `l'étape « ${p.id} » est citée deux fois`, 'Un identifiant par étape.');
+      ids.add(p.id);
+      if (p.dialogue) {
+        ref(x, c.dialogues, p.dialogue, champ(ou, 'dialogue'), 'le dialogue');
+        if (!p.objectifs.some(b => b.type === 'parler' || b.type === 'rapporter')) r.avertir('dialogue', champ(ou, 'dialogue'), 'ce dialogue ne sera jamais dit : l\'étape n\'envoie parler à personne', 'Ajoute un objectif « parler », ou retire le dialogue.');
+      }
+      // Un chapitre s'étale sur toute la zone : ses dernières étapes se jouent aux derniers niveaux.
+      const n = q.type === 'principale' && f ? Math.round(q.niveau + (f[1] - q.niveau) * (q.etapes.length > 1 ? i / (q.etapes.length - 1) : 1)) : q.niveau;
+      p.objectifs.forEach((b, k) => objectif(x, o, e, b, n, champ(ou, `objectifs[${k}]`)));
+    });
+    recompenses(x, e);
+  }
+}
+
+function objectif(x: Contexte, o: Obtention, e: Entree<QueteDef>, b: ObjectifDef, niveau: number, l: Lieu): void {
+  const { c, r } = x;
+  const impossible = (message: string, correction: string) => { r.faute('quete', l, `cet objectif est impossible : ${message}`, correction); };
+  switch (b.type) {
+    case 'tuer': {
+      if (!b.monstre && !b.famille) { r.faute('quete', l, 'vaincre qui ?', 'Ajoute « monstre » ou « famille ».'); return; }
+      if (b.monstre) {
+        const m = ref(x, c.monstres, b.monstre, l, 'le monstre') ?? ref(x, c.boss, b.monstre, l, 'le monstre'), n = o.monstre(b.monstre);
+        if (m?.sain && n === Infinity && !(m.def.zone === null && !x.strict)) impossible(`« ${b.monstre} » n'est nulle part`, 'Mets-le dans un groupe de la zone ou une salle de donjon.');
+        else if (n !== Infinity && n > niveau + 3) r.avertir('niveau', l, `« ${b.monstre} » se rencontre au niveau ${n}, on le demande au niveau ${niveau}`, 'Choisis un monstre plus jeune, ou monte le niveau de la quête.');
+        const rare = m?.sain && m.def.rare;
+        if (rare && b.n > 1) r.avertir('quete', l, `${b.n} monstres rares à trouver`, 'Un seul suffit : il faut déjà le croiser.');
+      } else if (![...c.monstres.values()].some(m => m.sain && m.def.famille === b.famille && o.monstre(m.id) !== Infinity)) impossible(`aucun monstre de la famille « ${b.famille} »`, `Familles : ${[...new Set([...c.monstres.values()].filter(m => m.sain).map(m => m.def.famille))].join(', ')}.`);
+      if (b.n > 20) r.avertir('quete', l, `${b.n} monstres à vaincre`, 'Au-delà de 12, on s\'ennuie : varie plutôt les objectifs.');
+      return;
+    }
+    case 'vaincre-boss': { const m = ref(x, c.boss, b.boss, l, 'le boss'); if (m?.sain && o.monstre(b.boss) === Infinity) impossible('aucun donjon ne mène à ce boss', 'Cite-le dans donjons.json.'); return; }
+    case 'donjon': { ref(x, c.donjons, b.donjon, l, 'le donjon'); return; }
+    case 'rapporter': {
+      const k = ref(x, c.objets, b.objet, l, 'l\'objet');
+      ref(x, c.pnj, b.a ?? e.def.donneur, champ(l, 'a'), 'le PNJ');
+      if (!k?.sain) return;
+      exigerObjet(x, o, b.objet, niveau, l, 'la quête');
+      // Un butin de quête ne tombe que pour sa quête.
+      const butins = [...c.monstres.values(), ...c.boss.values()].filter(m => m.sain).flatMap(m => m.def.butin.filter(d => d.objet === b.objet && d.quete));
+      if (butins.length && butins.every(d => d.quete !== e.id) && o.sources.get(b.objet)?.length === butins.length) impossible(`« ${k.def.nom} » ne tombe que pour la quête « ${butins[0]!.quete} »`, `Mets "quete": "${e.id}" dans le butin.`);
+      return;
+    }
+    case 'parler': { ref(x, c.pnj, b.pnj, l, 'le PNJ'); return; }
+    case 'visiter': { ref(x, c.cartes, b.carte, l, 'la carte'); return; }
+    case 'recolter': {
+      if (!b.ressource && !b.metier) { r.faute('quete', l, 'récolter quoi ?', 'Ajoute « ressource » ou « metier ».'); return; }
+      if (!b.ressource) return;
+      // On peut citer le point de récolte ou l'objet qu'il donne.
+      const point = c.recoltes.get(b.ressource) ?? [...c.recoltes.values()].find(k => k.sain && k.def.objet === b.ressource) ?? ref(x, c.recoltes, b.ressource, l, 'la récolte');
+      if (!point?.sain) return;
+      const n = o.recolte(point.id);
+      if (n === Infinity) impossible(`« ${point.def.nom} » ne pousse nulle part`, 'Ajoute-la aux récoltes de zone.json.');
+      else if (n > niveau) r.faute('quete', l, `« ${point.def.nom} » se récolte au niveau ${n} de métier, on la demande au niveau ${niveau}`, 'Demande une récolte plus facile, ou monte le niveau de la quête.');
+      return;
+    }
+    case 'fabriquer': {
+      if (!b.objet && !b.metier) { r.faute('quete', l, 'fabriquer quoi ?', 'Ajoute « objet » ou « metier ».'); return; }
+      if (b.objet && ref(x, c.objets, b.objet, l, 'l\'objet')) {
+        const q = [...c.recettes.values()].find(k => k.sain && k.def.objet === b.objet);
+        if (!q) impossible(`« ${b.objet} » n'a pas de recette`, 'Écris-la dans recettes.json.'); else exigerObjet(x, o, b.objet, niveau, l, 'la quête');
+      }
+      return;
+    }
+    case 'voyager': if (!VOYAGES_LIBRES.includes(b.moyen) && ![...c.zones.values()].some(z => z.sain && z.def.passages.some(p => p.moyen === b.moyen)) && !(c.ordre.some(z => !c.zones.has(z.id)) && !x.strict)) impossible(`aucun passage « ${b.moyen} »`, 'Ajoute-en un, ou change de moyen.'); return;
+    case 'equiper': {
+      if (!b.objet && !b.panoplie) { r.faute('quete', l, 'porter quoi ?', 'Ajoute « objet » ou « panoplie ».'); return; }
+      if (b.objet && ref(x, c.objets, b.objet, l, 'l\'objet')) exigerObjet(x, o, b.objet, niveau, l, 'la quête');
+      if (b.panoplie) { const p = ref(x, c.panoplies, b.panoplie, l, 'la panoplie'); if (p?.sain) for (const id of p.def.pieces) exigerObjet(x, o, id, niveau, l, 'la quête'); }
+      return;
+    }
+    default:
+  }
+}
+
+/** Une quête rapporte de 2 à 25 combats selon sa longueur ; au-delà, on ne combattrait plus. */
+function recompenses(x: Contexte, e: Entree<QueteDef>): void {
+  const { c, r } = x, q = e.def, l = champ(e.lieu, 'recompenses'), { xp = 0, ble = 0, objets = [], choix = [] } = q.recompenses;
+  const combats = xp / XP(q.niveau), bles = ble / BLE(q.niveau), haut = q.type === 'principale' ? 30 : 15;
+  if (!xp && q.type !== 'didacticiel') r.avertir('quete', champ(l, 'xp'), 'aucune XP', `Environ ${Math.round(XP(q.niveau) * 5)} (5 monstres de niveau ${q.niveau}) pour une petite quête.`);
+  else if (combats > haut * 2) r.faute('quete', champ(l, 'xp'), `${xp} XP : autant que ${Math.round(combats)} monstres`, `${Math.round(XP(q.niveau) * haut)} au plus.`);
+  else if (combats > haut || (combats < 1.5 && q.type !== 'didacticiel')) r.avertir('quete', champ(l, 'xp'), `${xp} XP : autant que ${combats.toFixed(1)} monstre(s) de niveau ${q.niveau}`, `Entre ${Math.round(XP(q.niveau) * 3)} et ${Math.round(XP(q.niveau) * haut)}.`);
+  if (bles > haut * 3) r.avertir('quete', champ(l, 'ble'), `${ble} Blé : autant que ${Math.round(bles)} monstres`, `${Math.round(BLE(q.niveau) * haut)} au plus.`);
+  for (const [k, lots] of [['objets', objets], ['choix', choix]] as const) lots.forEach((p, i) => {
+    const d = ref(x, c.objets, p.objet, champ(l, `${k}[${i}]`), 'la récompense');
+    if (d?.sain && e.zone !== 'communs' && d.def.niveau > q.niveau + 10) r.avertir('niveau', champ(l, `${k}[${i}]`), `« ${d.def.nom} » est de niveau ${d.def.niveau}, la quête de niveau ${q.niveau}`, 'Donne quelque chose qui serve tout de suite.');
+  });
+  if (q.recompenses.feve) ref(x, c.objets, q.recompenses.feve, champ(l, 'feve'), 'la Fève');
+}
+
+function succes(x: Contexte): void {
+  const { c, r } = x;
+  for (const e of c.succes.values()) if (e.sain) {
+    const k = e.def.condition, l = champ(e.lieu, 'condition');
+    if (k.type === 'zone-liberee' && !c.zones.has(k.zone) && !zoneAVenir(c, k.zone)) ref(x, c.zones, k.zone, l, 'la zone');
+    if (k.type === 'defi') {
+      const d = ref(x, c.donjons, k.donjon, l, 'le donjon'), b = d?.sain ? c.boss.get(d.def.boss) : undefined;
+      if (b?.sain && !b.def.defis.some(f => f.id === k.defi)) r.faute('reference', l, `le défi « ${k.defi} » n'existe pas`, `Défis : ${b.def.defis.map(f => f.id).join(', ')}.`);
+    }
+    if (k.type === 'monstres') for (const m of k.monstres) if (!c.boss.has(m)) ref(x, c.monstres, m, l, 'le monstre');
+    if (k.type === 'quete') ref(x, c.quetes, k.quete, l, 'la quête');
+    if (k.type === 'panoplie') ref(x, c.panoplies, k.panoplie, l, 'la panoplie');
+    if (k.type === 'collection') for (const id of k.objets) ref(x, c.objets, id, l, 'l\'objet');
+    if (k.type === 'cartes') for (const id of k.cartes) ref(x, c.cartes, id, l, 'la carte');
+  }
+}
+export { niveauDeZone };

@@ -136,12 +136,13 @@ export function creerCatalogue(biome: BiomeDef, preference: readonly Genre[]): C
   const obstacles = du('obstacle').filter(m => m.bloquant).sort((a, b) => b.hauteur - a.hauteur);
   const villages = du('village');
   const genre = (g: Genre, liste = tous) => liste.find(m => m.genre === g && m.bloquant);
-  const prefere = preference.map(g => genre(g, obstacles)).find(Boolean);
-  const masse = prefere ?? obstacles[0] ?? COMMUNS.haie;
+  // Un mur, une haie, un étal, un lampadaire ne se sèment pas dans un bosquet.
+  const A_PART: readonly Genre[] = ['mur', 'cloture', 'haie', 'lampe', 'colonne', 'etal', 'maison', 'puits', 'porte', 'four', 'bateau', 'tombe'], semables = obstacles.filter(m => !A_PART.includes(m.genre));
+  const prefere = preference.map(g => genre(g, semables)).find(Boolean);
+  const masse = prefere ?? semables[0] ?? COMMUNS.caisse;
   const arbre = genre('arbre', obstacles) ?? (masse.genre === 'roche' ? obstacles.find(m => m.genre !== 'roche') : undefined) ?? masse;
   const roche = genre('roche', obstacles) ?? genre('meule', obstacles) ?? obstacles.find(m => m !== arbre) ?? masse;
-  // Un mur, une haie, un lampadaire ne se sèment pas dans un bosquet.
-  const A_PART: readonly Genre[] = ['mur', 'cloture', 'haie', 'lampe', 'colonne'], menus = obstacles.filter(m => m !== masse && !A_PART.includes(m.genre));
+  const menus = semables.filter(m => m !== masse);
   const RANGES: readonly Genre[] = ['caisse', 'tonneau', 'meule', 'divers'], empilables = obstacles.filter(m => RANGES.includes(m.genre));
   // Une « maison » peut porter n'importe quel nom : c'est le plus haut des deux décors de village.
   const maison = genre('maison', villages) ?? villages.filter(m => m.bloquant).sort((a, b) => b.hauteur - a.hauteur)[0] ?? COMMUNS.maison;

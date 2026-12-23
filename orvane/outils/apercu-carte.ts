@@ -100,6 +100,7 @@ export function couleurMatiere(m: string, zone: ZoneDef, table: Record<string, s
   if (table[m]) return hex(table[m]!);
   const { palette, sols } = zone.biome, dom = hex(palette.dominante), app = hex(palette.appui);
   if (m === 'planches') return [150, 112, 72];
+  if (m === 'tapis-roulant') return [96, 88, 92];
   if (m === 'eau' || m === sols.eau) return /lait|creme/.test(m) ? [236, 228, 204] : [92, 142, 156];
   const parNom: [RegExp, string][] = [[/herbe|pelouse|alpage|mousse|prairie/, '#a3b06a'], [/sable|dune/, '#e4c88e'], [/neige|farine|meringue/, '#efe9da'], [/pave|dalle|beton|bitume|goudron/, '#a59d92'], [/terre|boue|tourbe|humus|vase/, '#8a6e50'], [/brique/, '#9c5f48'], [/planche|bois|parquet/, '#a67c50']];
   const nom = parNom.find(([r]) => r.test(m));
@@ -153,6 +154,7 @@ export function dessiner(carte: CarteJouable, zone: ZoneDef, o: OptionsApercu = 
         let k = 1.0 + g;
         if (eau) k = 0.97 + 0.05 * Math.sin((cy + j) * 0.7 + Math.sin((cx + i) * 0.06) * 2.2) + g * 0.3;
         if (m === 'planches') k += (Math.floor(fx * 4) % 2 ? 0.05 : -0.05) + (fx * 4 % 1 < 0.12 ? -0.2 : 0);
+        if (m === 'tapis-roulant') k = (Math.abs(fx - 0.5) > 0.4 && Math.abs(fy - 0.5) > 0.4 ? 0.8 : 0.95) + (Math.floor((fx + fy) * 5) % 2 ? 0.08 : -0.12);
         if (t === 'plein' && plein) k *= 1.06;
         im.point(cx + i, yy + j, lumiere(c, k));
       }

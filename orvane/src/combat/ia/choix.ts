@@ -168,7 +168,7 @@ export function meilleurCoup(v: Savoir, exclus: ReadonlySet<string>): Coup | nul
     for (let i = 0; i < ns; i++) {
       const val = mieux[base + i]!, s = sorts[i]!;
       if (val <= 0) continue;
-      if (sur[base + i] && (chute < 0 || val > mieux[base + chute]!)) chute = i;
+      if (sur[base + i] && IA.bonusChuteSure > 0 && (chute < 0 || val > mieux[base + chute]!)) chute = i;
       // Le même sort plusieurs fois : chaque lancer compte un peu moins (la cible peut tomber avant).
       let part = 1;
       for (let n = 0; n < nombres[i]!; n++, part *= 0.8) for (let r = cm; r >= s.cm; r--) {

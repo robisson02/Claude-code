@@ -7,6 +7,7 @@ import type { Contexte } from './contexte';
 import { type Ebauche, casesSortie, reserverSorties } from './ebauche';
 import { caseDe, creerBruit } from './geometrie';
 import { adoucirRelief, exporter, peindreSols, relierLeSol, semer } from './finitions';
+import { composerCanaux, composerCaverne, composerHalle, composerIles, composerInterieur, composerSalle, composerVille } from './bati';
 import { composerNature } from './pays';
 import { styleDe } from './styles';
 import { Toile } from './toile';
@@ -24,9 +25,25 @@ function ebaucher(ctx: Contexte, graine: string): Ebauche {
   return e;
 }
 
+/** Chaque carte a son squelette : d'abord selon son rôle, puis selon le pays. */
+function composer(e: Ebauche): void {
+  const { role } = e.ctx;
+  if (role === 'salle' || role === 'boss') return composerSalle(e);
+  if (role === 'interieur') return composerInterieur(e);
+  if (role === 'ile') return composerIles(e);
+  switch (e.style.squelette) {
+    case 'ville': return composerVille(e);
+    case 'canaux': return composerCanaux(e);
+    case 'iles': return composerIles(e);
+    case 'caverne': return composerCaverne(e);
+    case 'hall': return composerHalle(e);
+    default: return composerNature(e);
+  }
+}
+
 export function generer(ctx: Contexte): CarteJouable {
   const e = ebaucher(ctx, `${ctx.graine}`);
-  composerNature(e);
+  composer(e);
   relierLeSol(e);
   adoucirRelief(e);
   peindreSols(e);

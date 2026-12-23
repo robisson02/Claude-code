@@ -21,7 +21,7 @@ import type { ArtisanCombat, Combattant, EtatCombat } from './types';
 import { verifierSort } from './verifier';
 import { evenementsPour, vuePour } from './vues';
 
-export const combat = {
+export const combat: ModuleCombat = {
   creerCombat, instancierMonstre, groupeBoss, carteDeCombat,
   // Mise en place
   placer: (etat, id, cs) => placer(E(etat), id, cs),
@@ -53,7 +53,7 @@ export const combat = {
   trouver: (etat, id) => trouver(E(etat), id) as unknown as Combattant | null,
   tempsDuTour: etat => (etat.minuteur.actif ? etat.minuteur.duree : 0),
   distance, cloner: copie, verifierSort
-} satisfies ModuleCombat;
+};
 
 /** Ce que le contrat ne prévoit pas, utile à l'écran. */
 export const combatPlus = {

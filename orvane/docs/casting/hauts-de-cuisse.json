@@ -1,0 +1,197 @@
+{
+  "zone": "hauts-de-cuisse", "nom": "Les Hauts-de-Cuisse", "niveaux": [48, 54],
+  "ambiance": "Un vent mouillé qui sent la bruyère et le bouillon, un ciel bas couleur de marmite, et des caquètements qui arrivent de partout à la fois.",
+  "palette": { "dominante": "#66783F", "appui": "#7B5C86", "accent": "#E48A32", "ciel": ["#74869A", "#D8D0BE"], "ombre": "#2F2B35" },
+  "lumiere": { "jour": "#F3F3EA", "soir": "#F4C79A", "nuit": "#8493CF" },
+  "meteo": "pluie",
+  "panorama": "Wide painted windswept moorland under heavy pewter clouds: in the foreground rust-green moss, purple heather and dark amber pools with cream-coloured foam, in the middle drumstick-shaped boulders, crooked abandoned henhouses on stilts and a path of broken white eggshells, a colossal wooden hen on wheels on a far hill, one shaft of egg-yolk orange light breaking through slanting rain.",
+
+  "sols": [
+    { "id": "hauts-de-cuisse-bruyere", "nom": "mousse et bruyère", "usage": "base",
+      "visuel": "Seamless top-down wet moorland carpet, deep olive and rust-coloured moss, low purple heather sprigs woven evenly through it, tiny dew beads, spongy and soft like a thick woollen blanket, flat light." },
+    { "id": "hauts-de-cuisse-tourbe", "nom": "tourbe fondante", "usage": "secondaire",
+      "visuel": "Seamless top-down moist peat ground like crumbled dark chocolate cake, rich espresso-brown crumbs, fine fibres and hair-thin roots, soft damp sheen, evenly spread, velvety crumbly texture, flat light." },
+    { "id": "hauts-de-cuisse-coquilles", "nom": "sentier de coquilles", "usage": "chemin",
+      "visuel": "Seamless top-down path of crushed eggshells pressed flat, cream, white and speckled tan fragments fitted together like mosaic, hairline cracks, thin brown soil in the gaps, matte brittle texture, evenly spread, flat light." },
+    { "id": "hauts-de-cuisse-bouillon", "nom": "bouillon de mare", "usage": "eau",
+      "visuel": "Seamless top-down surface of clear dark golden-brown broth, deep amber water with soft ripples, scattered tiny shining golden fat droplets, thin lace of cream-coloured foam, warm glossy liquid, evenly spread, no plants." }
+  ],
+
+  "monstres": [
+    { "id": "caille-ou", "nom": "Caille-ou", "jeu": "Caille + caillou : une caille de pierre.",
+      "nouveau": false, "rare": false, "role": "tank", "comportement": "colle", "famille": "volaille", "taille": 0.85, "element": "T",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Caille-asse : jette une poignée de gravier à trois cases ; il en reste dans les sabots (−1 Pas).",
+        "Dure comme pierre : ferme les yeux et gagne un gros bouclier ; tant qu'elle ne bouge pas, on la prend pour un rocher.",
+        "Pierre qui roule : dévale trois cases en ligne et pousse ce qu'elle rencontre, mousse comprise."
+      ],
+      "ressource": { "id": "oeuf-vraiment-dur", "nom": "Œuf vraiment dur", "icone": "oeuf", "couleurs": ["#A9A79B", "#6E7A52"] } },
+    { "id": "poule-ardente", "nom": "Poule-ardente", "jeu": "Poularde + ardente : une poule en flammes.",
+      "nouveau": false, "rare": false, "role": "melee", "comportement": "colle", "famille": "volaille", "taille": 1.05, "element": "F",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Prise de bec : picore deux fois de suite, et la deuxième brûle.",
+        "Voler dans les plumes : saute sur un artisan à trois cases et le laisse Brûlé deux tours.",
+        "Cuite à point : sous la moitié de ses Victuailles, elle s'embrase et brûle tout ce qui la touche."
+      ],
+      "ressource": { "id": "plume-flambee", "nom": "Plume flambée", "icone": "plume", "couleurs": ["#F06A22", "#7A1F12"] } },
+    { "id": "poule-mouillee", "nom": "Poule-mouillée", "jeu": "Une poule trempée et peureuse : elle fuit, puis soigne ses voisines.",
+      "nouveau": false, "rare": false, "role": "soigneur", "comportement": "fuit", "famille": "volaille", "taille": 0.95, "element": "E",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Sauve qui pleut : recule de trois cases dès qu'on l'approche, en laissant une flaque qui retire 1 Pas.",
+        "Bouillon de poule : sert une tasse bien chaude à un ami et lui rend des Victuailles.",
+        "Trempée jusqu'aux os : s'ébroue ; les amis brûlés s'éteignent, et les artisans voisins perdent 1 Pas."
+      ],
+      "ressource": { "id": "chair-de-poule", "nom": "Chair de poule", "icone": "viande-tranche", "couleurs": ["#EBD2B4", "#C99D7C"] } },
+    { "id": "coq-a-l-ane", "nom": "Coq-à-l'Âne", "jeu": "Passer du coq à l'âne : une bête qui change de sujet, et de tête, au milieu de chaque phrase.",
+      "nouveau": true, "rare": false, "role": "controleur", "comportement": "soutien", "famille": "volaille", "taille": 1.2, "element": "S",
+      "visuel": "Small sturdy grey donkey with a rooster's scarlet comb and wattles, velvety muzzle ending in a stubby yellow beak, glossy green and copper tail plumes, soft woolly ears, two hooves and two claws, dreamy confused look.",
+      "sorts": [
+        "Changer de sujet : échange la place de deux combattants, sans finir sa phrase.",
+        "« À propos… » : commence une histoire qui ne finit pas ; la cible perd 1 CM à l'écouter.",
+        "Cocori-han : crie des deux côtés à la fois et repousse d'une case tous ses voisins."
+      ],
+      "ressource": { "id": "fil-de-la-conversation", "nom": "Fil de la conversation", "icone": "ficelle", "couleurs": ["#C9A36B", "#B33A2B"] } },
+    { "id": "dindon-de-la-farce", "nom": "Dindon-de-la-Farce", "jeu": "Le dindon de la farce, qui a décidé que, cette fois, ce serait lui le farceur.",
+      "nouveau": true, "rare": false, "role": "tireur", "comportement": "tire", "famille": "volaille", "taille": 1.15, "element": "C",
+      "visuel": "Round strutting turkey prankster, bronze and cream feathers fanned like a party fan, belly seams bursting with herb and chestnut stuffing, crooked paper party hat, round hand buzzer under one wing, mischievous sideways grin.",
+      "sorts": [
+        "Farce et attrape : lance une boule de farce à cinq cases ; une fois sur quatre elle est vide, et c'est justement la farce.",
+        "Poignée de patte : serre la patte d'un artisan ; la secousse électrique rebondit sur deux voisins.",
+        "Coussin surprise : cache un coussin sous une case ; le premier qui marche dessus recule de deux cases, dans un bruit qu'on ne décrira pas."
+      ],
+      "ressource": { "id": "farce-fine", "nom": "Farce fine", "icone": "epices", "couleurs": ["#8A6B3C", "#6F8A3F"] } },
+    { "id": "oie-du-plus-fort", "nom": "L'Oie-du-Plus-Fort", "jeu": "La loi du plus fort, côté basse-cour : l'oie fait le règlement, la police et la bagarre.",
+      "nouveau": true, "rare": true, "role": "melee", "comportement": "colle", "famille": "volaille", "taille": 1.5, "element": "S",
+      "visuel": "Muscular white goose standing like a wrestling champion, bulging feathered biceps, thick neck, gleaming brass belt with a blank round plate, orange beak clenched, one webbed foot stamped forward, fierce proud glare.",
+      "sorts": [
+        "Jeu de l'oie : lance les dés ; la cible recule d'autant de cases, trois au plus.",
+        "Nul n'est censé ignorer l'oie : attire d'une case tous ceux qui gardent leurs distances.",
+        "Hors-l'oie : désigne un artisan ; tant qu'il reste à portée de bec, chacun de ses coups lui vaut une riposte."
+      ],
+      "ressource": { "id": "article-de-l-oie", "nom": "Article de l'oie", "icone": "plume", "couleurs": ["#FFF8E8", "#E0A93A"] } }
+  ],
+
+  "boss": { "id": "foire-grenouille", "nom": "La Foire-Grenouille", "titre": "La Reine du Fourbi", "taille": 2, "visuel": "déjà peint",
+    "ressource": { "id": "langue-bien-pendue", "nom": "Langue bien pendue", "icone": "tentacule", "couleurs": ["#C4606A", "#8E2F42"] } },
+  "invites": [
+    { "id": "tot-ou-tetard", "nom": "Tôt-ou-Têtard", "taille": 0.6,
+      "visuel": "Fat glossy tadpole balancing upright on its tail and two brand-new froggy legs, slippery olive-green skin, pale belly, tiny wicker lampshade worn as a helmet, huge impatient round eyes, silly proud smile." },
+    { "id": "tas-de-bonnes-affaires", "nom": "Tas-de-Bonnes-Affaires", "taille": 0.8,
+      "visuel": "Wobbly living heap of flea-market clutter, empty picture frames, scented candles, wicker baskets, dented copper pans, tangled paper garlands, an old fringed lampshade on top, two shy eyes peeking out from inside." }
+  ],
+  "compagnon": { "genre": "mascotte", "id": "oeuf-a-la-coq", "nom": "Œuf-à-la-Coq",
+    "jeu": "Œuf à la coque + coq : il a gardé la coquille, le coquetier et le mauvais caractère du matin.",
+    "visuel": "Little soft-boiled egg mascot trotting in its own brass egg cup on tiny chicken feet, cracked cream shell cap tilted like a hat, bright runny yolk, small red comb, stubby wings, sleepy smile.",
+    "obtention": "Couver une nuit entière l'œuf oublié sur Le Mont Blanc-de-Poulet, sans bouger, même quand il pleut." },
+
+  "decors": [
+    { "id": "hauts-de-cuisse-rocher-pilon", "nom": "Rocher-pilon", "usage": "obstacle", "bloquant": true, "hauteur": 1.8,
+      "visuel": "Tall moorland boulder shaped exactly like a giant chicken drumstick planted meat-side down, pale granite bone sticking up, rounded base crusted with golden-brown lichen like roasted skin, wet moss in the cracks, isometric three-quarter view, no ground." },
+    { "id": "hauts-de-cuisse-poule-ailleurs", "nom": "Poule-ailleurs", "usage": "obstacle", "bloquant": true, "hauteur": 1.6,
+      "visuel": "Crooked abandoned henhouse on bent stilts, silver weathered planks, mossy shingle roof with a hole, little ladder missing rungs, door hanging open on an empty straw nest, stray feathers, isometric three-quarter view, no ground." },
+    { "id": "hauts-de-cuisse-epoulevantail", "nom": "Époulevantail", "usage": "obstacle", "bloquant": true, "hauteur": 1.5,
+      "visuel": "Scarecrow meant to frighten hens, straw fox head with button eyes, patched burlap coat on crossed poles, floppy felt hat, two plump hens calmly perched asleep on its arms, isometric three-quarter view, no ground." },
+    { "id": "hauts-de-cuisse-bruyere-rapee", "nom": "Bruyère râpée", "usage": "ambiance", "bloquant": false, "hauteur": 0.4,
+      "visuel": "Low tuft of purple heather dusted with fluffy shavings of pale yellow grated cheese caught in the twigs, tiny bell flowers, wiry brown stems, soft and crumbly, isometric three-quarter view, no ground." },
+    { "id": "hauts-de-cuisse-linaigrette", "nom": "Linaigrette maison", "usage": "ambiance", "bloquant": false, "hauteur": 0.45,
+      "visuel": "Clump of slender bog cotton stems with soft white tufts like wisps of down feathers, reddish grass blades, little golden oil-like dew drops, everything bending in the wind, isometric three-quarter view, no ground." },
+    { "id": "hauts-de-cuisse-nid-douillet", "nom": "Le Nid-Douillet", "usage": "village", "bloquant": true, "hauteur": 2.5,
+      "visuel": "Round cosy cottage woven like a giant bird nest from willow twigs and heather, roof of overlapping fluffy feathers, egg-shaped door, warm orange windows, crooked chimney, patchwork quilt drying on the rail, isometric view, no ground." },
+    { "id": "hauts-de-cuisse-oeufs-de-signalisation", "nom": "Œufs de signalisation", "usage": "village", "bloquant": true, "hauteur": 2,
+      "visuel": "Traffic light made of a mossy wooden post holding three glowing eggs in brass cups, one brick-red, one amber like a yolk, one pale green, little tin roof, straw wrapped around the pole, isometric three-quarter view, no ground." },
+    { "id": "hauts-de-cuisse-porte-mare-au-bazar", "nom": "La Porte de la Mare au Bazar", "usage": "donjon", "bloquant": true, "hauteur": 2.6,
+      "visuel": "Swampy gateway shaped like a giant frog's open mouth built from piled furniture, dusty mirrors, lampshades and baskets, long red carpet rolled out like a tongue, two lantern eyes glowing, mossy wet edges, isometric view, no ground." },
+    { "id": "hauts-de-cuisse-poule-de-troie", "nom": "La Poule de Troie", "usage": "remarquable", "bloquant": true, "hauteur": 3.9,
+      "visuel": "Colossal wooden hen on four thick plank wheels, weathered oak boards and rusty nails, carved overlapping feather planks, rope wound round its neck, small hatch under the belly with a ladder, solemn round eye, isometric view, no ground." }
+  ],
+
+  "recoltes": [
+    { "id": "gardons-notre-calme", "nom": "Gardons-notre-calme", "metier": "pecheur", "niveau": 49,
+      "visuel": "Small fishing hole of dark amber water ringed by mossy stones, three silvery roach fish with orange fins drifting half asleep, one with a closed eye, a feather bobbing as a float, isometric three-quarter view, no ground.",
+      "objet": { "id": "gardon-frais", "nom": "Gardon frais comme un gardon", "icone": "nageoire", "couleurs": ["#B9C4C8", "#E07B32"] } },
+    { "id": "cane-berge", "nom": "Cane-berge", "metier": "cueilleur", "niveau": 50,
+      "visuel": "Low creeping cranberry bush grown in the shape of a sitting duck, tiny glossy dark green leaves, shiny deep-red berries, one curved twig like a beak, soft moss at its base, isometric three-quarter view, no ground.",
+      "objet": { "id": "baie-de-cane-berge", "nom": "Baie de cane-berge", "icone": "baies", "couleurs": ["#A3122B"] } },
+    { "id": "ne-m-houbliez-pas", "nom": "Ne-m'houbliez-pas", "metier": "moissonneur", "niveau": 52,
+      "visuel": "Climbing hop vine on a crooked stick, papery pale-green cones hanging in bunches, tiny sky-blue flowers mixed in, curling tendrils reaching out as if calling someone back, isometric three-quarter view, no ground.",
+      "objet": { "id": "cone-inhoubliable", "nom": "Cône inhoubliable", "icone": "houblon", "couleurs": ["#A9BF5A", "#6FA0C8"] } },
+    { "id": "petit-bouleau", "nom": "Petit bouleau", "metier": "bucheron", "niveau": 53,
+      "visuel": "Slim young birch tree hunched over as if tired after work, peeling white and black paper bark, small golden leaves, little bundle of cut branches tied at its foot, isometric three-quarter view, no ground.",
+      "objet": { "id": "buche-a-mi-temps", "nom": "Bûche à mi-temps", "icone": "buche", "couleurs": ["#EDE6D6", "#4A423B"] } }
+  ],
+
+  "cartes": [
+    { "id": "hauts-de-cuisse.mont-blanc-de-poulet", "nom": "Le Mont Blanc-de-Poulet", "pos": [0, 0], "role": "sauvage", "traits": ["sommet", "rochers"],
+      "texte": "Le plus haut sommet des Hauts-de-Cuisse : tout blanc, très maigre, et un peu sec si l'on y reste trop longtemps." },
+    { "id": "hauts-de-cuisse.vide-grenouille", "nom": "Le Vide-Grenouille", "pos": [1, 0], "role": "entree-donjon", "traits": ["lac", "etals"],
+      "texte": "Un vide-grenier au bord de l'eau, où l'on trouve de tout, sauf ce qu'on était venu chercher." },
+    { "id": "hauts-de-cuisse.tourbiere-pression", "nom": "La Tourbière Pression", "pos": [2, 0], "role": "sauvage", "traits": ["lac", "pont"],
+      "texte": "L'eau y est brune, bien fraîche, et elle mousse dès qu'on pose le sabot dessus." },
+    { "id": "hauts-de-cuisse.poule-position", "nom": "La Poule-Position", "pos": [0, 1], "role": "sauvage", "traits": ["chemin-EO", "champs"],
+      "texte": "La ligne de départ de la grande course des poules : toutes veulent la première place, aucune ne sait où est l'arrivée." },
+    { "id": "hauts-de-cuisse.aile-ou-la-cuisse", "nom": "L'Aile ou la Cuisse", "pos": [1, 1], "role": "sauvage", "traits": ["croisement", "rochers"],
+      "texte": "À gauche l'aile, à droite la cuisse : un croisement où les familles se disputent depuis toujours." },
+    { "id": "hauts-de-cuisse.lande-de-hurle-ventre", "nom": "La Lande de Hurle-Ventre", "pos": [2, 1], "role": "sauvage", "traits": ["colline", "rochers"],
+      "texte": "Le vent y gémit toute la nuit ; enfin, on a longtemps cru que c'était le vent." },
+    { "id": "hauts-de-cuisse.oeufs-brouillards", "nom": "Les Œufs Brouillards", "pos": [0, 2], "role": "sauvage", "traits": ["bosquet", "lac"],
+      "texte": "Un brouillard si épais qu'il faut le tourner à la cuillère, tout doucement, pour qu'il n'attache pas." },
+    { "id": "hauts-de-cuisse.haute-basse-cour", "nom": "La Haute-Basse-Cour", "pos": [1, 2], "role": "village", "traits": ["cour", "place"],
+      "texte": "Une basse-cour perchée tout en haut de la lande : on y rend la justice à coups de bec, le mardi et le jeudi." },
+    { "id": "hauts-de-cuisse.poule-de-troie", "nom": "La Poule de Troie", "pos": [2, 2], "role": "remarquable", "traits": ["colline", "clairiere"],
+      "texte": "Une poule de bois géante, livrée un matin sans expéditeur : personne n'ose l'ouvrir, et la nuit, elle caquette." }
+  ],
+
+  "pnj": [
+    { "id": "mere-poule", "nom": "La Mère Poule", "titre": "maman de tout le monde", "carte": "hauts-de-cuisse.haute-basse-cour", "role": "quete",
+      "visuel": "Enormous round motherly hen with fluffy russet feathers, thick knitted orange shawl, six chicks in matching scarves peeking out from under her wings, closed umbrella hooked on one wing, worried loving eyes.",
+      "caractere": "Elle te demande si tu as mangé, si tu as pris ton foulard, puis si tu as mangé avec ton foulard." },
+    { "id": "paul-ailler", "nom": "Paul Ailler", "titre": "marchand d'œufs et de perchoirs", "carte": "hauts-de-cuisse.haute-basse-cour", "role": "marchand", "classe": "pateladin", "sexe": "h",
+      "caractere": "Il compte ses œufs à voix haute et repart de zéro chaque fois qu'on lui dit bonjour." },
+    { "id": "coco-rico", "nom": "Coco Rico", "titre": "crieuse du matin", "carte": "hauts-de-cuisse.poule-position", "role": "quete", "classe": "levainqueur", "sexe": "f",
+      "caractere": "Elle réveille tout le pays à cinq heures, puis se recouche jusqu'à midi avec le sentiment du devoir accompli." },
+    { "id": "jean-peche", "nom": "Jean Pêche", "titre": "pêcheur de la Tourbière", "carte": "hauts-de-cuisse.tourbiere-pression", "role": "quete", "classe": "merlanceur", "sexe": "h",
+      "caractere": "« J'en pêche » : c'est tout ce qu'il répond, et l'on ne sait jamais de quoi il parle." },
+    { "id": "abel-occase", "nom": "Abel Occase", "titre": "brocanteur et gardien de la mare", "carte": "hauts-de-cuisse.vide-grenouille", "role": "donjon", "classe": "traitreur", "sexe": "h",
+      "caractere": "Il t'a gardé quelque chose d'exceptionnel ; il le dit à tout le monde, et c'est toujours la même chaise." }
+  ],
+
+  "donjon": { "id": "mare-au-bazar", "nom": "La Mare au Bazar",
+    "salles": ["L'Allée des Nénu-Foires", "Le Bon Débarras", "L'Étang-Donné"], "salleBoss": "Y'en-a-Mare",
+    "cle": { "id": "cle-de-cuisse", "nom": "Clé de cuisse" }, "carte": "hauts-de-cuisse.vide-grenouille",
+    "defis": [
+      "« Range ta chambre » : vider tous les tas avant de porter le dernier coup.",
+      "« Plus tôt que têtard » : ne laisser aucun Tôt-ou-Têtard devenir grenouille.",
+      "« Rien dans les poches » : gagner sans que la Foire-Grenouille se serve d'un seul objet volé."
+    ] },
+  "panoplie": { "id": "panoplie-haute-volaille", "nom": "Panoplie de Haute Volaille", "couleurs": ["#7B5C86", "#E48A32"],
+    "pieces": { "toque": "Crête-à-Porter", "tablier": "Poule-Over", "medaille": "Coq-Arde", "bague": "Chevalière de Basse-Cour", "ceinture": "Cordon Bleu de Volaille", "sabots": "Cuissardes de Poulet" } },
+  "panoplieBoss": { "id": "panoplie-grand-deballage", "nom": "Panoplie du Grand Déballage", "couleurs": ["#5E7A34", "#D9A441"],
+    "pieces": { "toque": "Abat-Jour de Fête", "tablier": "Rideau de Douche Froide", "medaille": "Cadre Supérieur", "outil": "Langue-de-Belle-Mère" }, "outilFamille": "fouet" },
+
+  "quetes": {
+    "chapitre": { "titre": "Quand les poules auront des dents", "donneur": "mere-poule",
+      "etapes": [
+        "À La Haute-Basse-Cour, constater avec la Mère Poule que toutes les poules ont des dents : des dentiers à ressort, trouvés un matin devant chaque porte.",
+        "Aider le village à tenir tout ce qu'il avait promis pour « quand les poules auront des dents » : la liste est longue, et les gens ont bonne mémoire.",
+        "Rattraper à L'Aile ou la Cuisse le Compagnon du Tour, qui avait juré que, ce jour-là, il apprendrait à nager.",
+        "Repêcher avec Jean Pêche, dans La Tourbière Pression, une caisse de dentiers toute neuve : elle vient de la mare, et la mare fait la foire.",
+        "Négocier une Clé de cuisse avec Abel Occase, plonger dans la Mare au Bazar et faire rendre à la Foire-Grenouille tout ce qu'elle a volé."
+      ] },
+    "secondaires": [
+      { "titre": "L'œuf ou la poule ?", "donneur": "paul-ailler",
+        "resume": "Paul Ailler et la Mère Poule se disputent pour savoir qui était là en premier. Interroge les anciens, épluche les registres, et prépare-toi à fâcher la moitié de la basse-cour." },
+      { "titre": "Marcher sur des œufs", "donneur": "coco-rico",
+        "resume": "Coco Rico a oublié une couvée entière sur la ligne de départ de la Poule-Position, une heure avant la course. Traverse la carte sans faire un seul crac, puis va retenir les coureuses." },
+      { "titre": "Poule, y es-tu ?", "donneur": "jean-peche",
+        "resume": "La nuit, la Poule de Troie caquette, et ça sent la bougie parfumée. Entre par la trappe et compte les passagers : officiellement, il n'y en a aucun." }
+    ]
+  },
+  "liberee": "Les poules rendent leurs dentiers, la mare rend tout ce qu'elle a volé, et La Haute-Basse-Cour tient enfin un vrai vide-grenier où chacun retrouve sa propre bouilloire. La Mère Poule a tricoté une écharpe à la Poule de Troie, qui ne tousse plus la nuit.",
+  "secrets": [
+    "Sous l'aile gauche de la Poule de Troie, une trappe mène à douze couchettes de grenouilles, toutes bien bordées, et à un coffre marqué « Rien du tout ».",
+    "Aux Œufs Brouillards, trois coups de cloche écartent le brouillard : un îlot apparaît, avec un nid garni et un Coq-à-l'Âne qui parle aussitôt d'autre chose."
+  ]
+}

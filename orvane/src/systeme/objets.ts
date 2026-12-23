@@ -127,11 +127,11 @@ export function retirerObjet(artisan: Artisan, uid: string, n: number): boolean 
 }
 export const compter = (artisan: Artisan, ref: string): number => artisan.sac.reduce((s, o) => s + (o.ref === ref ? o.n : 0), 0);
 
-/** Retire n exemplaires d'un objet, les moins bons jets d'abord. Faux, sans rien toucher, s'il en manque. */
+/** Retire n exemplaires d'un objet : ceux sans épice d'abord, puis les moins bons jets. Faux, sans rien toucher, s'il en manque. */
 export function consommer(artisan: Artisan, ref: string, n: number): boolean {
   if (!quantite(n) || compter(artisan, ref) < n) return false;
   let reste = n;
-  for (const o of artisan.sac.filter(x => x.ref === ref).sort((a, b) => qualiteJet(a) - qualiteJet(b))) {
+  for (const o of artisan.sac.filter(x => x.ref === ref).sort((a, b) => (a.epices?.length ?? 0) - (b.epices?.length ?? 0) || qualiteJet(a) - qualiteJet(b))) {
     const pris = Math.min(reste, o.n);
     sortir(artisan.sac, o.uid, pris);
     reste -= pris;

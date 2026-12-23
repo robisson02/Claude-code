@@ -1,0 +1,192 @@
+{
+  "zone": "iles-flottantes", "nom": "Les Îles Flottantes", "niveaux": [113, 120],
+  "ambiance": "Une lumière laiteuse de petit matin, une odeur de caramel tiède et de vanille, et le clapotis épais de la crème contre les meringues.",
+  "palette": { "dominante": "#FBF1DF", "appui": "#F2D27A", "accent": "#C46A1B", "ciel": ["#9DB7EA", "#FFE2CB"], "ombre": "#84759F" },
+  "lumiere": { "jour": "#FFF9EF", "soir": "#FFDCC6", "nuit": "#A8B3E6" },
+  "meteo": "neige",
+  "panorama": "Wide painted archipelago: in the foreground a toasted meringue shore dripping with amber caramel, in the middle dozens of fluffy ivory meringue islands drifting on a smooth pale-yellow custard sea, joined by thin arching bridges of spun caramel, far away one very high peak crowned with a twisted caramel perch, powdered-sugar clouds, lavender-to-peach morning sky, soft milky light.",
+
+  "sols": [
+    { "id": "iles-flottantes-meringue", "nom": "meringue", "usage": "base",
+      "visuel": "Seamless top-down surface of baked meringue, ivory white with soft toasted-beige swirls, low ripples left by a spatula, hairline cracks and a light powder of icing sugar, matte and crisp, evenly spread, flat light." },
+    { "id": "iles-flottantes-blancs-en-neige", "nom": "blancs en neige", "usage": "secondaire",
+      "visuel": "Seamless top-down whipped egg whites, bright white satin foam with tiny bubbles and shallow soft peaks, faint lilac-blue shading in the hollows, airy and moist, evenly spread, flat light." },
+    { "id": "iles-flottantes-caramel", "nom": "caramel craquant", "usage": "chemin",
+      "visuel": "Seamless top-down sheet of hard amber caramel, glassy translucent golden-brown slab with tiny trapped air bubbles, thin crackle lines and fine spun-sugar threads, glossy, evenly spread, flat light." },
+    { "id": "iles-flottantes-creme-anglaise", "nom": "crème anglaise", "usage": "eau",
+      "visuel": "Seamless top-down custard sea, silky pale-yellow cream with slow soft ripples, countless tiny black vanilla specks and faint trails of foam, thick and glossy, evenly spread, flat light." }
+  ],
+
+  "monstres": [
+    { "id": "oeuf-en-neige", "nom": "Œuf-en-neige", "jeu": "Les blancs en neige qui vous tombent dessus.",
+      "nouveau": false, "rare": false, "role": "melee", "comportement": "colle", "famille": "oeuf", "taille": 0.9, "element": "S",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Tomber comme neige : saute en l'air et retombe à trois cases au plus ; tous les voisins sont poussés d'une case.",
+        "Battu, pas abattu : chaque coup reçu le fait monter un peu plus en neige ; il gagne un petit bouclier, trois fois au plus.",
+        "Coulée de blancs : une ligne de mousse qui rend les cases glissantes pendant deux tours."
+      ],
+      "ressource": { "id": "neige-eternelle-a-la-vanille", "nom": "Neige éternelle à la vanille", "icone": "creme-bol", "couleurs": ["#FFFFFF", "#DCE4F5"] } },
+    { "id": "meringue-volante", "nom": "Meringue volante", "jeu": "Meringue + soucoupe volante.",
+      "nouveau": false, "rare": false, "role": "tireur", "comportement": "tire", "famille": "sucrerie", "taille": 1, "element": "C",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Rayon sucrant : un rayon d'éclair en ligne droite ; la cible a les pieds collés et perd 1 Pas.",
+        "À emporter : aspire un artisan dans sa lumière et le repose jusqu'à trois cases plus loin.",
+        "Soucoupe sans tasse : file d'un trait vers la case libre la plus éloignée de tout le monde."
+      ],
+      "ressource": { "id": "coque-de-soucoupe", "nom": "Coque de soucoupe", "icone": "meringue", "couleurs": ["#F7E7CF", "#C9D6F2"] } },
+    { "id": "caramel-eon", "nom": "Caramel-éon", "jeu": "Caramel + caméléon.",
+      "nouveau": false, "rare": false, "role": "embusque", "comportement": "embusque", "famille": "sucrerie", "taille": 1, "element": "F",
+      "visuel": "déjà peint",
+      "sorts": [
+        "Ni vu ni cuit : prend la couleur du sol et devient Dérobé pendant un tour.",
+        "Langue au caramel : attrape une cible à quatre cases et la ramène contre lui, toute collante.",
+        "Caramel dur : frappe dans le dos, plus fort encore s'il était Dérobé."
+      ],
+      "ressource": { "id": "caramel-changeant", "nom": "Caramel changeant", "icone": "caramel", "couleurs": ["#C4701C", "#7FA65A"] } },
+    { "id": "flan-mant", "nom": "Flan-mant", "jeu": "Flamant + flan : un grand échassier qui tremble de partout, monté sur une seule gousse de vanille.",
+      "nouveau": true, "rare": false, "role": "soigneur", "comportement": "soigne", "famille": "sucrerie", "taille": 1.2, "element": "E",
+      "visuel": "Tall elegant flamingo moulded in wobbly baked custard, fluted pudding-shaped body, long curved neck dripping with dark glossy caramel, balancing on one thin black vanilla-pod leg, eyes closed, snobbish little smile.",
+      "sorts": [
+        "Deux ronds de flan : rend des Victuailles à deux alliés d'un seul coup.",
+        "C'est du flan ! : le premier coup qu'il reçoit à chaque tour passe au travers.",
+        "Tremblote : vibre si fort que tous ses voisins perdent 1 Pas."
+      ],
+      "ressource": { "id": "rond-de-flan", "nom": "Rond de flan", "icone": "galette", "couleurs": ["#F2CF6B", "#8A4B17"] } },
+    { "id": "tor-tuile", "nom": "Tor-tuile", "jeu": "Tortue + tuile : une tortue de mer couverte de tuiles aux amandes, et quand elle arrive, c'est une tuile.",
+      "nouveau": true, "rare": false, "role": "tank", "comportement": "colle", "famille": "biscuit", "taille": 1.1, "element": "T",
+      "visuel": "Sturdy sea turtle whose domed shell is a little roof of overlapping curved almond biscuits, lacy golden edges, toasted almond flakes, wrinkled cream skin like soft cookie dough, wide flippers, heavy-lidded patient eyes.",
+      "sorts": [
+        "Attention, une tuile ! : fait tomber une tuile aux amandes à trois cases au plus ; dégâts sur la case et ses voisines.",
+        "Refaire la toiture : elle et un allié voisin gagnent un bouclier de biscuit.",
+        "Rentrer chez soi : jusqu'à son prochain tour, les coups venus de devant ne lui font presque rien ; ceux de derrière, si."
+      ],
+      "ressource": { "id": "grosse-tuile", "nom": "Grosse tuile", "icone": "carapace", "couleurs": ["#D99A4A", "#F3DDB0"] } },
+    { "id": "barbe-a-papa", "nom": "Barbe-à-Papa", "jeu": "La barbe d'un vieux pirate, en barbe à papa : le capitaine le plus sucré de la mer de crème.",
+      "nouveau": true, "rare": true, "role": "melee", "comportement": "colle", "famille": "sucrerie", "taille": 1.4, "element": "F",
+      "visuel": "Portly walrus pirate captain whose enormous beard is a fluffy swirl of pale blue and cream cotton candy, burnt-caramel tricorn hat, twisted barley-sugar hook, worn navy coat with biscuit buttons, roguish wink.",
+      "sorts": [
+        "À l'abordage ! : franchit trois cases, même au-dessus de la crème, et tombe sur l'artisan le plus éloigné.",
+        "La barbe ! : gonfle son sucre filé en croix de deux cases ; ceux qui s'y prennent sont enracinés un tour.",
+        "Rasoir s'abstenir : qui le frappe au contact reste collé dans la barbe et ressort Ramolli."
+      ],
+      "ressource": { "id": "barbichette-sucree", "nom": "Barbichette sucrée", "icone": "laine", "couleurs": ["#BFD9F2", "#FFF4E0"] } }
+  ],
+
+  "boss": { "id": "hyper-hulotte", "nom": "L'Hyper-Hulotte", "titre": "La chouette qui compte les points", "taille": 2.2, "visuel": "déjà peint",
+    "ressource": { "id": "plume-a-decouper", "nom": "Plume à découper", "icone": "plume", "couleurs": ["#F4E7C9", "#D9822B"] } },
+  "invites": [],
+  "compagnon": { "genre": "mascotte", "id": "blanc-bec", "nom": "Blanc-Bec",
+    "jeu": "Un blanc-bec est un débutant trop sûr de lui : celui-ci est un poussin en blanc d'œuf, et il a déjà un avis sur tout.",
+    "visuel": "Tiny cocky chick made of glossy whipped egg white, stiff swirled peak as a crest, small golden caramel beak, half an eggshell worn as trousers, chest puffed out, one eyebrow raised.",
+    "obtention": "Porter un œuf tiède de l'Îlot Central au Phare Breton sans livrer un seul combat : il éclot à l'arrivée et critique le trajet." },
+
+  "decors": [
+    { "id": "iles-flottantes-cocottier", "nom": "Cocottier", "usage": "obstacle", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Leaning palm tree with a ringed trunk of toasted wafer and long pistachio-green fronds, bunches of small round cast-iron cooking pots with lids hanging instead of coconuts, isometric three-quarter view, no ground." },
+    { "id": "iles-flottantes-rocher-coco", "nom": "Rocher coco", "usage": "obstacle", "bloquant": true, "hauteur": 1.2,
+      "visuel": "Craggy pyramid-shaped rock made of shredded coconut, moist white flakes with golden toasted tips, chewy rough texture, crumbly sides, one tiny flag of wafer on top, isometric three-quarter view, no ground." },
+    { "id": "iles-flottantes-cage-doree", "nom": "Cage dorée", "usage": "obstacle", "bloquant": true, "hauteur": 1.4,
+      "visuel": "Tall birdcage-shaped dome of crossed golden spun-caramel threads, glassy amber strands thick enough to hide behind, hardened drips at the base, little open door, light caught inside, isometric three-quarter view, no ground." },
+    { "id": "iles-flottantes-beignet-de-sauvetage", "nom": "Beignet de sauvetage", "usage": "ambiance", "bloquant": false, "hauteur": 0.5,
+      "visuel": "Plump golden ring doughnut rigged as a lifebuoy, crackled sugar crust, four bands of white icing, thin rope looped around it, one small bite missing, lying tilted, isometric three-quarter view, no ground." },
+    { "id": "iles-flottantes-baisers-envoles", "nom": "Baisers envolés", "usage": "ambiance", "bloquant": false, "hauteur": 0.3,
+      "visuel": "Small cluster of tiny teardrop meringue kisses, ivory and pale lemon, crisp swirled tips, two of them leaning cheek to cheek, light dust of icing sugar, isometric three-quarter view, no ground." },
+    { "id": "iles-flottantes-case-noisette", "nom": "Case-Noisette", "usage": "village", "bloquant": true, "hauteur": 2.2,
+      "visuel": "Round island hut built from one giant polished hazelnut shell, glossy striped brown wall, pointed thatch of golden spun sugar, tiny round door with a nutcracker for a handle, wafer shutters, isometric view, no ground." },
+    { "id": "iles-flottantes-puits-d-amour", "nom": "Puits d'amour", "usage": "village", "bloquant": true, "hauteur": 1.6,
+      "visuel": "Round village well made of golden puff pastry, flaky layered rim, filled with pale vanilla cream under a cracked caramelised crust, twisted caramel arch holding a small copper bucket, isometric view, no ground." },
+    { "id": "iles-flottantes-porte-perchoir-a-points", "nom": "La Porte du Perchoir à Points", "usage": "donjon", "bloquant": true, "hauteur": 3,
+      "visuel": "Towering perch of twisted amber caramel with steps winding around it, huge round nest woven from blank paper coupons on top, dark arched doorway at the foot framed by two feathery owl-ear tufts, isometric view, no ground." },
+    { "id": "iles-flottantes-phare-breton", "nom": "Le Phare Breton", "usage": "remarquable", "bloquant": true, "hauteur": 4,
+      "visuel": "Tall lighthouse carved from dense golden custard cake, dark glossy prunes set in the wall like portholes, browned crusty gallery at the top, lantern room glowing butter-yellow, crumbs around the foot, isometric view, no ground." }
+  ],
+
+  "recoltes": [
+    { "id": "poisson-lune-de-miel", "nom": "Poisson-lune de miel", "metier": "pecheur", "niveau": 114,
+      "visuel": "Round flat moonfish made of glossy golden honey, translucent amber scales, dreamy half-closed eyes, short fins, leaping from a small swirl of pale custard with sticky drops behind it, isometric three-quarter view, no ground.",
+      "objet": { "id": "miel-de-lune", "nom": "Miel de lune", "icone": "miel-pot", "couleurs": ["#E7A92B"] } },
+    { "id": "pic-de-glycemie", "nom": "Pic de glycémie", "metier": "saunier", "niveau": 116,
+      "visuel": "Miniature mountain peak of compact white sugar, sharp chipped facets with pale blue shadows, sparkling crystals along the ridges, a few sugar cubes tumbled at the foot, isometric three-quarter view, no ground.",
+      "objet": { "id": "sucre-des-sommets", "nom": "Sucre des sommets", "icone": "sucre-cube", "couleurs": ["#FFFFFF", "#DDE6F6"] } },
+    { "id": "noix-de-cocotte", "nom": "Noix de cocotte", "metier": "cueilleur", "niveau": 118,
+      "visuel": "Low palm shoot bearing three round coconuts shaped like little lidded casseroles, fuzzy brown shells with two tiny handles each, steam curling from one lifted lid, isometric three-quarter view, no ground.",
+      "objet": { "id": "lait-de-cocotte", "nom": "Lait de cocotte", "icone": "noix", "couleurs": ["#7B4E2C", "#FFF8EA"] } },
+    { "id": "vanillier-sous-le-vent", "nom": "Vanillier sous-le-vent", "metier": "bucheron", "niveau": 120,
+      "visuel": "Slender vanilla vine climbing a crooked wooden stake, long dark glossy pods all bending the same way as if blown by steady wind, one creamy orchid flower holding on, isometric three-quarter view, no ground.",
+      "objet": { "id": "vanille-decoiffee", "nom": "Vanille décoiffée", "icone": "gousse", "couleurs": ["#2E1C14", "#8A5A34"] } }
+  ],
+
+  "cartes": [
+    { "id": "iles-flottantes.ile-legale", "nom": "L'Île-Légale", "pos": [0, 0], "role": "sauvage", "traits": ["grotte", "plage"],
+      "texte": "On y échange des points sous la cape, à voix basse, entre gens qui assurent ne s'être jamais vus." },
+    { "id": "iles-flottantes.ile-limitee", "nom": "L'Île-Limitée", "pos": [1, 0], "role": "entree-donjon", "traits": ["sommet", "falaise-N"],
+      "texte": "La plus haute de l'archipel : on n'en voit pas le bout, seulement le perchoir." },
+    { "id": "iles-flottantes.ile-lusion", "nom": "L'Île-Lusion", "pos": [2, 0], "role": "sauvage", "traits": ["bosquet", "rochers"],
+      "texte": "Elle n'est jamais tout à fait là où on l'a laissée, et certains de ses rochers clignent des yeux." },
+    { "id": "iles-flottantes.ile-desserte", "nom": "L'Île Desserte", "pos": [0, 1], "role": "sauvage", "traits": ["plage", "clairiere"],
+      "texte": "Parfaitement inhabitée, sauf par un naufragé qui a déjà mis la table pour deux." },
+    { "id": "iles-flottantes.ilot-central", "nom": "L'Îlot Central", "pos": [1, 1], "role": "village", "traits": ["place", "etals", "pont"],
+      "texte": "Tout le village tient sur un îlot de cuisine : on y vit coude à coude, et l'on se passe le sel par la fenêtre." },
+    { "id": "iles-flottantes.presqu-ile-flottante", "nom": "La Presqu'Île Flottante", "pos": [2, 1], "role": "sauvage", "traits": ["pont", "colline"],
+      "texte": "Presque une île, presque un dessert : il ne lui manque que les amandes." },
+    { "id": "iles-flottantes.ile-luminee", "nom": "L'Île-Luminée", "pos": [0, 2], "role": "remarquable", "traits": ["plage", "rochers"],
+      "texte": "Au bout du bout, le Phare Breton éclaire la crème la nuit et cale les estomacs le jour." },
+    { "id": "iles-flottantes.atoll-a-patisserie", "nom": "L'Atoll à Pâtisserie", "pos": [1, 2], "role": "sauvage", "traits": ["lac", "plage"],
+      "texte": "Un anneau de meringue parfaitement plat, toujours un peu plus doré du côté du couchant." },
+    { "id": "iles-flottantes.archi-pelle-a-tarte", "nom": "L'Archi-Pelle à Tarte", "pos": [2, 2], "role": "sauvage", "traits": ["pont", "chemin-EO"],
+      "texte": "Huit îlots coupés en parts bien égales, sauf une, que tout le monde vise en premier." }
+  ],
+
+  "pnj": [
+    { "id": "peli-cannele", "nom": "Péli-Cannelé", "titre": "passeur de la mer de crème", "carte": "iles-flottantes.ilot-central", "role": "quete",
+      "visuel": "Dignified pelican ferryman whose big throat pouch is a glossy dark-caramelised fluted cake, cream feathers, worn captain's cap, navy striped jersey, holding a long wooden spoon as an oar, sleepy kind eyes.",
+      "caractere": "Il transporte les voyageurs dans son bec et ne fait la conversation qu'à l'arrivée : avant, il a la bouche pleine." },
+    { "id": "flo-tante", "nom": "Flo Tante", "titre": "la tante de tout le monde, épicerie sur pilotis", "carte": "iles-flottantes.ilot-central", "role": "marchand", "classe": "traitreur", "sexe": "f",
+      "caractere": "Elle dit « mon petit » à tout le monde, rend la monnaie en meringues, et ses affaires ne coulent jamais." },
+    { "id": "robinson-crumble", "nom": "Robinson Crumble", "titre": "naufragé, et content de l'être", "carte": "iles-flottantes.ile-desserte", "role": "quete", "classe": "levainqueur", "sexe": "h",
+      "caractere": "Il tient son calendrier en miettes depuis vingt-huit ans et tremble à l'idée qu'on vienne le sauver." },
+    { "id": "cara-mel", "nom": "Cara Mel", "titre": "pontonnière de l'archipel", "carte": "iles-flottantes.archi-pelle-a-tarte", "role": "quete", "classe": "patissorcier", "sexe": "f",
+      "caractere": "Elle file ses ponts comme d'autres la laine et compte les passants à voix haute : un, deux, et surtout pas trois." },
+    { "id": "marin-gue", "nom": "Marin Gue", "titre": "gardien de l'Île-Limitée", "carte": "iles-flottantes.ile-limitee", "role": "donjon", "classe": "merlanceur", "sexe": "h",
+      "caractere": "Dur dehors, tendre dedans, et il s'effrite un peu les jours de pluie." }
+  ],
+
+  "donjon": { "id": "perchoir-a-points", "nom": "Le Perchoir à Points",
+    "salles": ["Le Point Mousse", "Le Point de Chute", "Le Point de Non-Retour"], "salleBoss": "Le Point Culminant",
+    "cle": { "id": "cleramel", "nom": "Cléramel" }, "carte": "iles-flottantes.ile-limitee",
+    "defis": [
+      "Vaincre sans que l'Hyper-Hulotte arrive jamais à dix points.",
+      "Vaincre sans qu'aucun artisan lance deux fois de suite le même sort.",
+      "Finir le combat avec au moins deux ponts de caramel encore debout."
+    ] },
+  "panoplie": { "id": "panoplie-moussaillon", "nom": "Panoplie du Moussaillon", "couleurs": ["#F6EBD8", "#3E5C8A"],
+    "pieces": { "toque": "Tricorne de glace", "tablier": "Marinière à la crème", "medaille": "Rose des Ventres", "bague": "Bague à l'âme", "ceinture": "La Ligne de Flottaison", "sabots": "Mille Sabots" } },
+  "panoplieBoss": { "id": "panoplie-de-hululu", "nom": "Panoplie de Hululu", "couleurs": ["#8A5A2B", "#F3E3BE"],
+    "pieces": { "toque": "Toque de Nuit Blanche", "tablier": "Tablier à Bons Points", "medaille": "La Carte Maîtresse", "outil": "Le Fouet-Tard" }, "outilFamille": "fouet" },
+
+  "quetes": {
+    "chapitre": { "titre": "Île était une fois", "donneur": "peli-cannele",
+      "etapes": [
+        "À l'Îlot Central, écouter Péli-Cannelé : depuis qu'on y gagne des points, tout l'archipel refait chaque jour exactement la même chose.",
+        "Réparer trois ponts avec Cara Mel à l'Archi-Pelle à Tarte, sans passer trois fois sur le même.",
+        "Rallumer le Phare Breton, que plus personne n'entretient puisqu'il ne rapporte aucun point.",
+        "Retrouver le Compagnon du Tour à l'Île-Légale et récupérer avec lui la boîte où dorment toutes les cartes du village.",
+        "Se faire couler une Cléramel par Marin Gue, grimper au Perchoir à Points et apprendre à l'Hyper-Hulotte à varier les plaisirs."
+      ] },
+    "secondaires": [
+      { "titre": "Filer à l'anglaise", "donneur": "robinson-crumble",
+        "resume": "Un bateau de secours approche de l'Île Desserte, et Robinson Crumble est catastrophé : son crumble n'est pas cuit. Efface ses traces, éteins son feu et persuade l'équipage qu'il n'y a personne, pendant qu'il te fait signe de baisser la voix." },
+      { "titre": "La barbe !", "donneur": "flo-tante",
+        "resume": "Chaque soir, le vieux capitaine Barbe-à-Papa vient tremper sa barbe dans le lait de Flo Tante. Trouve-le, raccourcis-le un peu, et rapporte de quoi tricoter une cagoule à toute la famille." },
+      { "titre": "Une tuile n'arrive jamais seule", "donneur": "cara-mel",
+        "resume": "Une tuile est tombée du toit de Cara Mel, puis elle s'est sauvée à quatre pattes. Suis les Tor-tuiles jusqu'à l'Atoll à Pâtisserie et rapportes-en assez pour refaire la toiture." }
+    ]
+  },
+  "liberee": "À l'Îlot Central, on a glissé les cartes de fidélité sous les pieds des tables, qui ne boitent plus. Les gens reviennent quand même tous les jours : au fond, ce n'était pas pour les points.",
+  "secrets": [
+    "À l'Île-Lusion, un seul des rochers coco n'a pas d'ombre : c'est un Caramel-éon endormi, et il dort sur un coffre.",
+    "Une bouteille à la crème s'échoue chaque nuit à l'Île-Luminée : le message est une recette de far, à laquelle il manque toujours la dernière ligne."
+  ]
+}
