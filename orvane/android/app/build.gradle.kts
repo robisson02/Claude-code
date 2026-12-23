@@ -2,8 +2,9 @@ plugins {
     id("com.android.application")
 }
 
-// Numéro de version : celui de la construction sur GitHub (GITHUB_RUN_NUMBER), 1 en local.
+// Numéro de construction : celui de GitHub (GITHUB_RUN_NUMBER), 1 en local. Version affichée : le fichier orvane/VERSION.
 val construction = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+val versionJeu = rootDir.resolve("../VERSION").let { if (it.exists()) it.readText().trim() else "0.0.0" }
 
 android {
     namespace = "fr.orvane.prototype"
@@ -14,7 +15,7 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = construction
-        versionName = "0.1.$construction"
+        versionName = versionJeu
     }
 
     // Signature : sur GitHub, une clé stable (gardée dans le cache des Actions, jamais dans le dépôt) pour que chaque
@@ -51,10 +52,10 @@ dependencies {
     implementation("androidx.activity:activity:1.9.3")
 }
 
-// Avant chaque construction, le jeu (page, moteur, grimoire, prototype, Phaser et polices) est copié dans les assets.
+// Avant chaque construction, le jeu est construit (npm run build) et dist/ est copié dans les assets.
 val preparerJeu by tasks.registering(Exec::class) {
     group = "orvane"
-    description = "Copie le jeu, Phaser et les polices dans app/src/main/assets/www"
+    description = "Construit le jeu et copie dist/ dans app/src/main/assets/www"
     workingDir = rootDir
     commandLine("bash", "web/preparer-www.sh")
 }

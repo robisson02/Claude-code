@@ -1,0 +1,3 @@
+:root { color-scheme: dark; }
+html, body { margin: 0; height: 100%; background: #0D2D2A; }
+#app, #terrain { position: fixed; inset: 0; }

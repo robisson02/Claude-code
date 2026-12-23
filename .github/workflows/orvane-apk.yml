@@ -1,12 +1,12 @@
 # Construit l'APK du jeu Orvane sur les serveurs de GitHub (qui ont le SDK Android) et le publie dans la version
 # « orvane » des Releases du dépôt, à télécharger depuis le téléphone.
+# Se lance seulement quand orvane/VERSION change : c'est le geste qui publie une nouvelle version.
 name: APK d'Orvane
 
 on:
   push:
     paths:
-      - "orvane/**"
-      - ".github/workflows/orvane-apk.yml"
+      - "orvane/VERSION"
   workflow_dispatch:
 
 permissions:
@@ -26,13 +26,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: orvane/package-lock.json
 
-      - name: Tests du moteur de règles et du grimoire
+      - name: Tests et construction du jeu
         working-directory: orvane
         run: |
-          node moteur/tests.js
-          node moteur/tests-adverses.js
-          node outils/grimoire.js verifier
+          npm ci
+          npm run types
+          npm run valider
+          npm test
+          npm run build
 
       - uses: actions/setup-java@v4
         with:
@@ -68,6 +72,7 @@ jobs:
         run: |
           export ORVANE_CLE=$HOME/.cle-orvane/signature.jks
           export ORVANE_MOT_DE_PASSE=$(cat ~/.cle-orvane/mot-de-passe)
+          export ORVANE_DIST_PRET=1
           orvane/android/construire-apk.sh
 
       - uses: actions/upload-artifact@v4
@@ -82,5 +87,5 @@ jobs:
           gh release delete orvane --cleanup-tag --yes || true
           gh release create orvane orvane/android/build/Orvane.apk \
             --target "${{ github.sha }}" --prerelease \
-            --title "Orvane (prototype jouable)" \
-            --notes "Construit à partir du commit ${{ github.sha }} (version 0.1.${{ github.run_number }}). Sur le téléphone : télécharger Orvane.apk, l'ouvrir et autoriser l'installation depuis cette source. Le jeu marche sans internet ; la sauvegarde reste dans le téléphone et une nouvelle version s'installe par-dessus. La touche Retour ferme la fenêtre ouverte, puis met le jeu en arrière-plan. Voir orvane/README.md."
+            --title "Orvane $(cat orvane/VERSION)" \
+            --notes "Construit à partir du commit ${{ github.sha }} (version $(cat orvane/VERSION), construction ${{ github.run_number }}). Sur le téléphone : télécharger Orvane.apk, l'ouvrir et autoriser l'installation depuis cette source. Le jeu marche sans internet ; la sauvegarde reste dans le téléphone et une nouvelle version s'installe par-dessus. La touche Retour ferme la fenêtre ouverte, puis met le jeu en arrière-plan. Voir orvane/README.md."

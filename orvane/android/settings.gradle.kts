@@ -1,4 +1,4 @@
-// Orvane : l'application Android du prototype (une fenêtre WebView qui contient tout le jeu, hors ligne).
+// Orvane : l'application Android du jeu (une fenêtre WebView qui contient tout le jeu, hors ligne).
 pluginManagement {
     repositories {
         google()

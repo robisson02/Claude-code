@@ -1,0 +1,91 @@
+// Construit le contenu du jeu à partir des fichiers JSON de donnees/ (chemins relatifs à donnees/).
+import type { ClasseId } from '../types/commun';
+import type {
+  BossDef, BoutiqueDef, CarteDef, ClasseDef, Courbes, DialogueDef, DonjonDef, JourCalendrier, MetierDef, MonstreDef, ObjetDef,
+  PanoplieDef, PnjDef, QueteDef, RecetteDef, RessourceRecolteDef, SortDef, SuccesDef, ZoneDef
+} from '../types/contenu';
+
+export type Fichiers = Record<string, unknown>;
+
+export interface Contenu {
+  zones: Map<string, ZoneDef>;
+  /** Cartes de toutes les zones, salles de donjon comprises. */
+  cartes: Map<string, { carte: CarteDef; zone: string }>;
+  monstres: Map<string, MonstreDef>;
+  boss: Map<string, BossDef>;
+  objets: Map<string, ObjetDef>;
+  panoplies: Map<string, PanoplieDef>;
+  recettes: Map<string, RecetteDef>;
+  recoltes: Map<string, RessourceRecolteDef>;
+  metiers: Map<string, MetierDef>;
+  pnj: Map<string, PnjDef>;
+  dialogues: Map<string, DialogueDef>;
+  quetes: Map<string, QueteDef>;
+  donjons: Map<string, DonjonDef>;
+  boutiques: Map<string, BoutiqueDef>;
+  succes: Map<string, SuccesDef>;
+  calendrier: JourCalendrier[];
+  classes: Map<ClasseId, ClasseDef>;
+  /** Tous les sorts de classe par id. */
+  sorts: Map<string, SortDef>;
+  grimoire: Record<ClasseId, { base: SortDef; declinaison: SortDef }[]>;
+  courbes: Courbes;
+  /** Problèmes trouvés en chargeant (ids en double…). */
+  problemes: string[];
+}
+
+const COURBES_VIDES: Courbes = { H: [], D: [], R: [], O: [], XP: [], BLE: [], NIVEAU: [], BUDGET: [], EQUIPEMENT: [] };
+
+export function construire(fichiers: Fichiers): Contenu {
+  const c: Contenu = {
+    zones: new Map(), cartes: new Map(), monstres: new Map(), boss: new Map(), objets: new Map(), panoplies: new Map(), recettes: new Map(),
+    recoltes: new Map(), metiers: new Map(), pnj: new Map(), dialogues: new Map(), quetes: new Map(), donjons: new Map(), boutiques: new Map(),
+    succes: new Map(), calendrier: [], classes: new Map(), sorts: new Map(), grimoire: {} as Contenu['grimoire'], courbes: COURBES_VIDES, problemes: []
+  };
+  const ranger = <T extends { id: string }>(ou: Map<string, T>, liste: unknown, chemin: string) => {
+    if (!Array.isArray(liste)) { c.problemes.push(`${chemin} : une liste est attendue`); return; }
+    for (const e of liste as T[]) {
+      if (!e || typeof e.id !== 'string') { c.problemes.push(`${chemin} : entrée sans id`); continue; }
+      if (ou.has(e.id)) c.problemes.push(`${chemin} : « ${e.id} » existe déjà`);
+      ou.set(e.id, e);
+    }
+  };
+  const normaliser = (chemin: string) => chemin.replace(/^.*donnees\//, '').replace(/\\/g, '/');
+
+  for (const [brut, json] of Object.entries(fichiers).sort(([a], [b]) => a.localeCompare(b))) {
+    const chemin = normaliser(brut);
+    const nom = chemin.split('/').pop()!.replace(/\.json$/, '');
+    if (chemin.startsWith('sorts/')) {
+      const liste = json as { base: SortDef; declinaison: SortDef }[];
+      const classe = nom as ClasseId;
+      c.grimoire[classe] = liste;
+      for (const p of liste) for (const s of [p.base, p.declinaison]) if (s) { if (c.sorts.has(s.id)) c.problemes.push(`${chemin} : sort « ${s.id} » en double`); c.sorts.set(s.id, s); }
+      continue;
+    }
+    if (nom === 'courbes') { c.courbes = json as Courbes; continue; }
+    if (nom === 'zone') { const z = json as ZoneDef; if (c.zones.has(z.id)) c.problemes.push(`${chemin} : zone « ${z.id} » en double`); c.zones.set(z.id, z); continue; }
+    if (nom === 'donjon') { const d = json as DonjonDef; if (d && d.id) c.donjons.set(d.id, d); continue; }
+    if (nom === 'calendrier') { c.calendrier = json as JourCalendrier[]; continue; }
+    if (nom === 'classes') { for (const k of json as ClasseDef[]) c.classes.set(k.id, k); continue; }
+    const tables: Record<string, Map<string, { id: string }>> = {
+      monstres: c.monstres as never, sbires: c.monstres as never, boss: c.boss as never, objets: c.objets as never, panoplies: c.panoplies as never,
+      recettes: c.recettes as never, recoltes: c.recoltes as never, metiers: c.metiers as never, pnj: c.pnj as never, dialogues: c.dialogues as never,
+      quetes: c.quetes as never, boutiques: c.boutiques as never, succes: c.succes as never
+    };
+    const table = tables[nom];
+    if (!table) { if (nom !== 'zones-ordre') c.problemes.push(`${chemin} : fichier inconnu, ignoré`); continue; }
+    ranger(table as Map<string, { id: string }>, json, chemin);
+  }
+
+  // Les boss sont aussi des monstres (bestiaire, quêtes), les cartes de donjon rejoignent les autres.
+  for (const b of c.boss.values()) c.monstres.set(b.id, b);
+  for (const z of c.zones.values()) for (const k of z.cartes) {
+    if (c.cartes.has(k.id)) c.problemes.push(`zones/${z.id} : carte « ${k.id} » en double`);
+    c.cartes.set(k.id, { carte: k, zone: z.id });
+  }
+  for (const d of c.donjons.values()) {
+    for (const s of d.salles) c.cartes.set(s.carte.id, { carte: s.carte, zone: d.zone });
+    c.cartes.set(d.sallesBoss.id, { carte: d.sallesBoss, zone: d.zone });
+  }
+  return c;
+}

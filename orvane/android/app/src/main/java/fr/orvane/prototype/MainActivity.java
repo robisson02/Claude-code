@@ -27,7 +27,7 @@ import androidx.webkit.WebViewAssetLoader;
  * une vraie origine https, pour que la sauvegarde (localStorage) et le dessin des textures marchent comme en ligne.
  */
 public class MainActivity extends ComponentActivity {
-    private static final String ACCUEIL = "https://appassets.androidplatform.net/assets/www/jeu.html";
+    private static final String ACCUEIL = "https://appassets.androidplatform.net/assets/www/index.html";
     private static final int FOND = Color.rgb(0x0D, 0x2D, 0x2A); // vert nuit du jeu
 
     private WebView vue;
@@ -76,7 +76,7 @@ public class MainActivity extends ComponentActivity {
             }
         });
 
-        // Retour : ferme d'abord la fenêtre ouverte ou annule l'aperçu (pont dans www/android.js) ; sinon, le jeu passe
+        // Retour : ferme d'abord la fenêtre ouverte ou annule l'aperçu (window.__orvaneRetour, dans src/main.ts) ; sinon, le jeu passe
         // en arrière-plan sans s'arrêter (la partie reste là quand on revient).
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override

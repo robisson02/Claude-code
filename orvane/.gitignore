@@ -1,8 +1,16 @@
-# sorties des essais et des simulations
-essais/captures/
-essais/debut/
-essais/tmp-*
-essais/*.log
-essais/*-journal.txt
-proto/captures/
+# dépendances et constructions
+node_modules/
+dist/
+*.tsbuildinfo
+
+# sorties d'essais et de simulations
+tests/navigateur/captures/
+*.log
 *.tsv
+
+# l'ancien prototype
+ancien/essais/captures/
+ancien/essais/debut/
+ancien/essais/tmp-*
+ancien/essais/*-journal.txt
+ancien/proto/captures/

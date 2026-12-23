@@ -1,0 +1,27 @@
+{
+  "name": "orvane",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Orvane : un RPG tactique au tour par tour dans l'univers de La Place des Artisans",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "types": "tsc --noEmit",
+    "test": "vitest run",
+    "valider": "tsx outils/valider-contenu.ts",
+    "simuler": "tsx outils/simuler.ts",
+    "courbes": "tsx outils/courbes.ts"
+  },
+  "dependencies": {
+    "phaser": "4.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsx": "^4.23.0",
+    "typescript": "^7.1.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.0"
+  }
+}

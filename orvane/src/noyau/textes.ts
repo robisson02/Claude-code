@@ -1,0 +1,41 @@
+// Petits outils de texte français.
+const NBSP = '\u00A0';
+const NNBSP = '\u202F';
+
+/** Espaces insécables avant ; : ! ? % » et après « (et espace fine avant ; ! ?). */
+export function espaces(t: string): string {
+  return t
+    .replace(/ ([;!?])/g, NNBSP + '$1')
+    .replace(/ ([:%»€])/g, NBSP + '$1')
+    .replace(/« /g, '«' + NBSP)
+    .replace(/(\d) (\d{3})/g, '$1' + NNBSP + '$2');
+}
+
+/** 12345 → « 12 345 » (espace fine insécable). */
+export function nombre(n: number): string {
+  const s = Math.round(n).toString();
+  return s.replace(/\B(?=(\d{3})+(?!\d))/g, NNBSP);
+}
+
+/** Grands nombres courts : 12 400 → « 12,4 k », 3 200 000 → « 3,2 M ». */
+export function nombreCourt(n: number): string {
+  if (Math.abs(n) < 10000) return nombre(n);
+  const u: [number, string][] = [[1e9, 'Md'], [1e6, 'M'], [1e3, 'k']];
+  for (const [v, s] of u) if (Math.abs(n) >= v) return (n / v).toFixed(n / v < 100 ? 1 : 0).replace('.', ',').replace(',0', '') + NBSP + s;
+  return nombre(n);
+}
+
+export const pluriel = (n: number, singulier: string, plur = singulier + 's') => `${nombre(n)} ${Math.abs(n) > 1 ? plur : singulier}`;
+
+export const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+
+/** « Ébauche » → « ebauche » (recherche, identifiants). */
+export const sansAccents = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+export function duree(secondes: number): string {
+  const s = Math.max(0, Math.round(secondes));
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+  if (h) return `${h}${NBSP}h${NBSP}${String(m).padStart(2, '0')}`;
+  if (m) return r && m < 10 ? `${m}${NBSP}min${NBSP}${r}${NBSP}s` : `${m}${NBSP}min`;
+  return `${r}${NBSP}s`;
+}

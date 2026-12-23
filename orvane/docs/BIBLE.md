@@ -1,0 +1,290 @@
+# La bible d'Orvane — le jeu complet
+
+Ce document décrit le jeu entier. Il fait foi pour le contenu et les systèmes. Pour les règles de combat déjà décidées,
+`moteur/CONTRAT.md` (dans `ancien/moteur/` puis `src/combat/CONTRAT.md`) fait foi. Pour les formats de données et l'organisation
+du code, voir `ARCHITECTURE.md`.
+
+## 0. Principes
+
+1. **Un Dofus-like complet, jouable seul, hors ligne** : créer son artisan, explorer un grand monde découpé en cartes,
+   engager des groupes de monstres visibles, combattre au tour par tour sur la carte, gagner XP, Blé et butin, s'équiper de
+   panoplies, récolter et fabriquer, faire des quêtes, vider les donjons, vaincre un boss par zone, voyager par des points
+   de voyage, monter jusqu'au niveau 200, puis l'aventure de fin de jeu. On reprend la façon de jouer du genre, jamais le
+   contenu d'un jeu existant : aucun nom, personnage, monstre, carte, dessin, texte ni musique de Dofus. Mots interdits :
+   voir `docs/recherche-dofus.md`, annexe « Les mots de Dofus à ne pas utiliser », et la section « interdit » de l'ancien plan.
+2. **L'univers de La Place des Artisans** : huit métiers de bouche, l'amour du travail bien fait, le marché, les étals, l'ardoise,
+   la craie, le papier kraft, la ficelle, la toque et le tablier. Le jeu raconte la défense des artisans face aux
+   **Grandes Enseignes**, des monstres nés le jour où quelqu'un a cassé les prix.
+3. **Les boss sont des jeux de mots sur la grande distribution.** Jamais le vrai nom écrit, jamais de logo, de lettre ni de
+   couleur de l'enseigne. Le jeu de mots suffit.
+4. **Tout est jeu de mots** : lieux, monstres, sorts, objets, panoplies, quêtes, succès. Drôle, jamais méchant, jamais une
+   personne réelle.
+5. **Français simple, phrases courtes.** Typographie française (espaces insécables avant : ; ! ? et dans « »).
+6. **Riche à l'œil.** Le reproche fait au prototype : « un sacré manque de texture, il donne une impression d'être fade ».
+   Chaque surface a une matière, chaque scène une lumière, chaque créature une animation (partie 13).
+7. **Pensé pour le téléphone** (portrait d'abord, paysage aussi), jouable à la souris et au clavier.
+
+## 1. Le joueur, ses artisans, la brigade
+
+- **Le compte** (local) possède jusqu'à **5 artisans**, un **garde-manger** (la banque) partagé, les succès, le bestiaire, les cartes
+  découvertes, les fours allumés et les zones libérées.
+- **Un artisan** a : classe, homme ou femme, peau, cheveux, yeux, couleurs de tenue, nom, niveau 1 à 200, XP, points de
+  caractéristique, sorts équipés (sort ou déclinaison par emplacement) et ordre de la barre, équipement, sac, Blé, métiers,
+  quêtes, position, Victuailles actuelles, titre.
+- **La brigade** : jusqu'à **4 artisans du compte** combattent ensemble. On déplace le meneur ; les autres suivent sur la carte.
+  En combat, chaque membre joue à son tour, dirigé par le joueur, ou par l'ordinateur si on le confie à l'**aide automatique**
+  (réglage par artisan). Les groupes de monstres s'adaptent à la taille de la brigade (partie 9).
+- **Rythme d'expérience**, choisi à la création du compte et modifiable : Classique (×1), Rapide (×3), Découverte (×8).
+
+## 2. Progression
+
+- **Niveaux 1 à 200.** Objectif de durée au rythme classique : environ 2 000 combats-équivalents pour le niveau 200, les quêtes
+  principales donnant à peu près 40 % de l'XP. Combats-équivalents pour passer du niveau n au suivant : T(n) = 1 + 0,006 × n^1,6.
+  XP à gagner au niveau n = T(n) × XP d'un combat de référence de ce niveau (partie 9). La table est générée par
+  `outils/courbes.ts` et figée dans `donnees/courbes.json`.
+- **5 points de caractéristique par niveau**, placés librement (affinités F, E, T, S, C, Victuailles) ; paliers de coût et effets
+  secondaires du contrat ; « Répartir pour moi » ; on peut tout reprendre gratuitement chez Mère Fournil (hors combat).
+- **Sorts** : 16 emplacements par classe, un sort de base et sa déclinaison, niveaux du contrat §9. Le chef-d'œuvre au niveau 200.
+- **+1 CM au niveau 100** ; les autres CM, Pas et Rayon viennent de l'équipement (plafonds du moteur : 12 CM, 6 Pas, +6 Rayon,
+  6 Commis…).
+
+## 3. Équipement
+
+### 3.1 Emplacements
+| Emplacement | Ce qu'on porte | Se voit sur l'artisan |
+|---|---|---|
+| Toque | toques, coiffes, calots, chapeaux | oui, tête |
+| Tablier | tabliers, blouses, capes de ficelle | oui, corps / dos |
+| Médaille | médailles de concours, colliers de grains | cou |
+| Bague (2) | alliances de fer-blanc, anneaux à gâteau | non |
+| Ceinture | cordons, ceintures à couteaux | taille |
+| Sabots | sabots, bottes de marché, chaussons de fournil | pieds |
+| Outil | rouleaux, couteaux, hachoirs, louches, cannes à pêche, fouets, spatules… | oui, main |
+| Mascotte | petits animaux du marché (chaton-gâteau, poussin-sablé…) | suit l'artisan |
+| Monture | dès le niveau 60 (âne-anis, chèvre-chariot, escargot de Bourgogne…) | chevauchée hors combat, vitesse ×1,5 |
+| Fève (6) | les fèves légendaires (partie 10) | éclat dans la médaille |
+
+### 3.2 Poids des caractéristiques (le « budget » d'un objet)
+| Caractéristique | Poids d'un point |
+|---|---|
+| 1 affinité (F, E, T, S, C) | 1 |
+| 1 Victuaille | 0,2 |
+| 1 % de Levure (tous les dégâts) | 2 |
+| 1 % de coup de maître | 8 |
+| 1 Ouverture | 0,2 |
+| 1 Rideau ou Faux-fuyant | 3 |
+| 1 % de Conservation dans un élément | 3 |
+| 1 de Remontant (soins) | 2 |
+| 1 % de Savoir-faire (XP) ou de Ristourne (butin) | 1,5 |
+| +1 Rayon | 40 |
+| +1 Pas | 80 |
+| +1 CM | 90 |
+| +1 Commis | 30 |
+
+- **Budget moyen d'un objet de niveau L** : B(L) = 6 + 0,9 × L. Multiplicateur : commun ×0,9, soigné ×1, d'artisan ×1,1, de boss ×1,2,
+  fève ×2. Les médailles et bagues n'ont pas d'emplacement visible mais le même budget. Mascotte ×0,7, monture ×0,5 (plus la vitesse).
+- **+1 CM, +1 Pas, +1 Rayon, +1 Commis** seulement dès le niveau 40 (CM : outils, tabliers, médailles ; Pas : sabots, ceintures ;
+  Rayon : toques, outils). Au plus un de chaque par objet.
+- **Jets** : chaque objet a une fourchette par caractéristique ; le jet exact est tiré quand on l'obtient (min ≈ 75 % de la valeur
+  nominale, max ≈ 115 %). L'interface montre la qualité du jet (en %).
+- **Conditions** : niveau de l'objet ; quelquefois une condition d'affinité ou de classe (outil réservé à une classe).
+- **Panoplies** : 2 pièces donnent un premier bonus, puis chaque pièce un de plus ; la panoplie complète vaut environ 25 % du budget
+  de ses pièces. Une panoplie par zone (6 pièces), une panoplie de boss par donjon (3 pièces et un outil), une panoplie par
+  classe (niveaux 50 et 150), des panoplies de métier. Noms en jeux de mots (panoplie du Grumeau, du Pré-Salé, du Faubourguignon…).
+
+### 3.3 Les outils et le Coup d'outil
+Un outil a une attaque (le « Coup d'outil », première case de la barre) : CM (3 à 5), Rayon, forme, lignes de dégâts par élément,
+taux de coup de maître, 1 fois par tour. Familles d'outils : rouleau, couteau, hachoir, louche, fouet, spatule, harpon, canne à pêche,
+feuille de boucher, râpe, poêle, pelle à enfourner, serpette. Un outil peut être réservé à une classe. Sans outil : « Mains nues »
+(3 CM, contact, Terroir faible).
+
+### 3.4 Fabriquer et améliorer
+- Les **recettes** (partie 6) fabriquent presque tout l'équipement ; le butin donne surtout des ressources et les pièces de boss.
+- **L'Assaisonnement** (dès le niveau 30, à l'atelier) : une épice ajoute quelques points d'une caractéristique à un objet, avec une
+  chance de réussite qui baisse quand l'objet dépasse son budget ; un échec grave fait perdre un point. (Équivalent du genre,
+  règles propres : 3 niveaux d'épice, budget maximal +15 %.)
+
+## 4. Le monde
+
+### 4.1 Deux mondes
+- **L'Astrelier** (niveaux 1 à 12) : l'atelier céleste, six îles et leurs moyens de voyage (déjà construites : `ancien/proto/iles.js`).
+  Reprises et enrichies dans le nouveau format. On y crée son artisan (l'Établi, la Pesée) ; on y suit « Premier service » ;
+  on en sort par la Grande Pelle au niveau 12.
+- **Orvane**, le grand monde : 27 zones autour de Grand-Étal, plus les profondeurs.
+
+### 4.2 Les coordonnées
+Le monde est une grille de cartes, comme un plan de ville. Grand-Étal est au centre, en (0, 0). Chaque zone est un **bloc de 3 × 3
+cartes** ; les coordonnées vont de -7 à 7 en x (est positif) et en y (sud positif). La carte (x, y) appartient au bloc
+(arrondi(x / 3), arrondi(y / 3)). Les coordonnées s'affichent à l'écran : « Prés-Salés (−3, 0) ».
+
+### 4.3 La carte des zones (blocs)
+| Bloc (bx, by) | Zone | Niveaux | Boss |
+|---|---|---|---|
+| (0, 0) | Grand-Étal (ville neutre, le Moineau-Prix en événement) | — | Le Moineau-Prix |
+| (−1, 0) | Les Prés-Salés | 13–19 | Le Vivaloup |
+| (0, 1) | Les Faubourguignons | 20–26 | Le Frankenprix |
+| (−1, −1) | La Pointe-de-Brie | 27–33 | Le Huit-à-Huître |
+| (−1, 1) | Les Sablés-d'Olonne | 34–40 | Le Sparadrap |
+| (1, 1) | Les Causses-Croûtes | 41–47 | Le Lézard-Prix |
+| (0, −1) | Les Hauts-de-Cuisse | 48–54 | La Foire-Grenouille |
+| (1, 0) | La Forêt-Noire | 55–61 | Le Nozfératu |
+| (1, −1) | Le Lac-Tose | 62–68 | L'Al-Djinn |
+| (2, −1) | Les Monts d'Or | 69–75 | L'Idole |
+| (2, 0) | Les Gorges du Lardon | 76–82 | La Net-Taupe |
+| (−1, 2) | La Grande Savarine | 83–89 | La Hyène-Bric-à-Brac |
+| (0, −2) | Le Marais-Chou | 90–96 | La Grande Frayeur |
+| (−2, 2) | Les Purénées | 97–104 | Le Pic-Arctique |
+| (2, 1) | La Nationale Sept-Épices | 105–112 | La Halle-à-Pattes |
+| (−2, −2) | Les Îles Flottantes | 113–120 | L'Hyper-Hulotte |
+| (−2, 0) | Les Abyscuits (sous la mer) | 121–128 | Le Promo-Cachalot |
+| (−2, 1) | Le Bayou-Baisse | 129–136 | Le Costaud-Croc |
+| (2, −2) | La Steppe-Tartare | 137–144 | Le Géant Casse-Rhino |
+| (−1, −2) | Le Mont-Saint-Miche | 145–152 | Le Haut-Chant |
+| (0, 2) | Les Caves de Roquefort-Knox | 153–160 | Le Champ-Pignon |
+| sous (0, 0) | Les Patacombes | 161–168 | Le Brochet-Doré |
+| (1, −2) | La Côte de Bœuf | 169–176 | Le Mammoutarde |
+| (2, 2) | Les Friches-Cassées | 177–184 | Le Contenant |
+| (1, 2) | Le Massif-Centrale | 185–192 | Le Rat-Co |
+| sous (1, 2) | Le Grand Fournil | 193–200 | Le Métrognome, puis L'Élé-Clair au Nid d'Orage |
+| (−2, −1) | La Mer de Crème anglaise | — (traversée en barque, pêche) | — |
+
+Le détail de chaque zone (paysage, jeux de mots, monstres, boss, donjon, mécanique) est dans `ancien/monde.json` : c'est la base,
+à enrichir, jamais à contredire.
+
+### 4.4 Les cartes d'une zone
+Neuf cartes par zone, chacune avec un nom en jeu de mots et un rôle :
+- **1 village** : le Four banal de la zone, 2 à 5 PNJ, un marchand, un établi (tous les artisanats), pas de monstres. C'est là
+  que la zone change quand son boss est vaincu (partie 8) ;
+- **1 entrée de donjon** : la porte, son gardien (qui vend ou échange la clé), un ou deux groupes de monstres ;
+- **6 cartes sauvages** : 2 à 4 groupes de monstres, des ressources à récolter, parfois un PNJ, un secret (coffre, recoin) ;
+- **1 carte remarquable** : un paysage unique de la zone (la Pyramide de Conserves, le Visage de l'Idole, le Pont de saucisson…),
+  souvent un défi, une quête ou un monstre rare.
+
+Les bords des cartes mènent aux cartes voisines (la marche, le premier moyen de voyage). Entre deux zones, un bord peut être fermé
+par la nature (mer, falaise, montagne) : il faut alors un passage.
+
+### 4.5 Les moyens de voyage
+Toujours tirés du décor (déjà conçus pour l'Astrelier : marche, pont, passe-plat, monte-plats, toboggan, Four banal, Grande Pelle, sieste).
+Dans le grand monde :
+- **Marche** au bord des cartes ; **ponts** (pont de saucisson des Gorges, ponts de caramel des Îles Flottantes) ;
+- **Fours banals** : un par zone et deux à Grand-Étal ; on allume celui qu'on touche, puis on voyage entre les fours allumés pour un peu
+  de Blé (prix selon la distance) ;
+- **Barque de crème** sur la Mer de Crème anglaise ; **cloche à plongée** vers les Abyscuits ; **escalier des Patacombes** à Grand-Étal ;
+  **tapis roulants** du Massif-Centrale ; **monte-plats** des Purénées ; **toboggan** des Monts d'Or ; **passe-plats** jumeaux ;
+  **chariot de la Nationale** ; **sac-à-dos volant** (la mouette) pour revenir au dernier Four depuis n'importe où (objet « Retour au four »).
+
+### 4.6 Le temps et le ciel
+Une journée de jeu dure 24 minutes. L'heure change la lumière (aube, jour, soir, nuit) et l'ambiance sonore, jamais les règles.
+Certaines zones ont une météo (embruns, neige de purée, brume de safran, tempête de sable, pluie de prospectus au Massif).
+
+## 5. Monstres, groupes et combats
+- Par zone : 3 monstres de `monde.json`, plus 1 à 3 autres pour varier (rôles différents), le boss, et des **sbires d'enseigne**
+  (les 21 de `monde.json`, communs à toutes les zones : Tête-de-Gondole, Produit-d'Appeau, Marge-Arrière, Rupture-de-Stock,
+  Datte-Limite, Lot-de-Trois, Code-Barreaux, Carte-à-Puces, Blistérique, Fil-d'Attente, Prospectoplasme, Tique-de-Caisse,
+  Automate-de-Caisse, Chariot-d'Assaut, Coupon-Jarret, Premier-Prix, Sans-Contact, Promo-Flash, Prix-Barrage, Panier-Moyen-Âge,
+  Bonsaï-de-Réduction). Les sbires n'apparaissent que dans les donjons et sur les cartes « envahies ».
+- **Un monstre rare par zone** (nom et dessin propres, plus fort, meilleur butin, une étoile dorée au-dessus de la tête), qui
+  apparaît parfois à la place d'un groupe ; et une **mascotte** ou une **monture** à obtenir quelque part.
+- **Groupes** visibles sur les cartes, 1 à 6 monstres, niveau affiché ; ils se promènent, on les touche pour voir leur fiche
+  (membres, niveaux, XP et butin possible, difficulté estimée), puis « Engager ». Le combat a lieu sur la carte même. L'**Arrivage**
+  (bonus) grandit avec le temps, jusqu'à +100 %. Un groupe vaincu revient après quelques minutes.
+- **Difficulté visée** au niveau de la zone, avec un équipement normal, seul : 4 à 6 manches, 25 à 40 % de Victuailles perdues,
+  au plus 5 % de défaites contre un groupe normal ; un groupe marqué « brigade » est fait pour 2 à 4 artisans.
+
+## 6. Métiers
+
+### 6.1 Récolte (niveaux 1 à 200, on récolte sur les cartes)
+| Métier | Récolte |
+|---|---|
+| Moissonneur | céréales, farines sauvages, foin, houblon |
+| Cueilleur | fruits, légumes, herbes, champignons, noix |
+| Pêcheur | poissons, crustacés, algues (rives, mer, lacs de lait) |
+| Saunier | sels, pierres, craies, cristaux de sucre, minerais de fer-blanc |
+| Bûcheron | bois de four, cannelle, vanille en gousse, liège |
+
+Un point de récolte se vide puis repousse. Une récolte prend 1 à 3 secondes ; on peut avoir le « coup d'œil » (double récolte).
+
+### 6.2 Artisanat (aux établis des villages et aux ateliers de Grand-Étal)
+| Métier | Fabrique |
+|---|---|
+| Cuisinier | pains de route, soupes, tartes (soins et bonus de combat), clés de donjon « à croûte » |
+| Outilleur | outils, clés de donjon en fer-blanc |
+| Couturier | toques et tabliers |
+| Sabotier | sabots et ceintures |
+| Orfèvre | médailles et bagues |
+| Éleveur | mascottes, montures et leur nourriture |
+
+Recettes : 2 à 8 ingrédients selon le niveau (ressources de monstres, récoltes, fabrications). XP de métier à la récolte et à la
+fabrication. Une fabrication prend un instant ; on peut fabriquer par lots.
+
+## 7. Économie
+- Le **Blé** (monnaie) : butin, quêtes, ventes aux marchands, ventes au Comptoir.
+- Les **marchands** vendent les objets de base (pains de route, clés simples, outils de débutant) et rachètent tout à bas prix.
+- **Le Comptoir** (Grand-Étal) : la place de marché. Hors ligne, d'autres artisans simulés achètent et vendent : prix de référence par
+  objet, variation selon l'offre et la demande, taxe de 2 %. On y met en vente ses objets, ils partent en quelques minutes à quelques heures.
+- Le **garde-manger** (banque) : partagé entre les artisans du compte.
+
+## 8. Quêtes et histoire
+- **La Reconquête des étals**, l'histoire principale : un chapitre par zone (27), 3 à 6 étapes chacun. Le chapitre montre ce que l'Enseigne
+  a fait au pays, ses habitants, puis conduit au donjon. **Boss vaincu = zone libérée** : le village change (volets levés, étals
+  garnis, habitants dehors, musique plus gaie), pour toujours et pour tout le compte.
+- **Fil rouge** : le jour où quelqu'un a cassé les prix d'Orvane, les morceaux sont devenus les Grandes Enseignes. L'artisan, sorti
+  de l'Astrelier, est aidé par **la Corporation des Huit** (un maître par métier, à Grand-Étal), Mère Fournil, et un personnage qui
+  revient partout : **le Compagnon du Tour**, un apprenti qui fait son tour d'Orvane un chapitre devant ou derrière toi. Les Fèves
+  légendaires, cachées dans les chapitres clés, sont la clé du Grand Fournil. Fin : au Nid d'Orage, rendre l'Éclair, rallumer le
+  premier four.
+- **Quêtes secondaires** : 2 à 4 par zone (habitants, métiers, secrets, défis).
+- **Quêtes de classe** : 5 par classe (niveaux 1, 50, 100, 150, 200) ; la dernière apprend le chef-d'œuvre.
+- **La Commande du jour** : une commande d'artisan différente chaque jour (calendrier de 366 fêtes gourmandes inventées), un objet à
+  livrer, un bonus d'XP pour la journée.
+- **Succès** : au moins 200 (zones, boss sous condition, collections, métiers, exploration, panoplies, humour), avec des points et
+  des titres.
+
+## 9. Donjons
+- **26 donjons** (un par zone sauf Grand-Étal, dont le Moineau-Prix est un événement ; le Grand Fournil en a deux : la Salle des Cadences,
+  puis le Nid d'Orage). Chacun : une **clé** (fabriquée ou achetée au gardien), **3 salles** de groupes préparés (monstres de la zone et
+  sbires), puis **la salle du boss** (le boss et ses gardes). Les Victuailles ne se rendent pas entre les salles (sauf pains de route) ;
+  la progression est sauvée si on s'arrête.
+- **Adaptation à la brigade** : la taille des groupes suit le nombre d'artisans ; les Victuailles et dégâts du boss sont multipliés
+  par 0,45 / 0,7 / 0,85 / 1 pour 1 / 2 / 3 / 4 artisans.
+- **Récompenses** : pièces de la panoplie de boss, ressource unique du boss, premier passage récompensé (titre, XP, parfois une Fève).
+- **Défis** (les Commandes de donjon) : trois conditions par donjon pour les succès.
+- **Le Service du soir** : une fois un donjon fini, on peut le refaire avec des règles plus dures (3 niveaux) pour un meilleur butin.
+
+## 10. Fin de jeu
+- **Les Fèves légendaires** : six fèves de porcelaine de galette des rois, chacune très puissante, gagnées dans de grandes quêtes :
+  Fève de la Flambée, de l'Eaudace, du Terroir, du Soufflé, de l'Éclair, et la Fève de la Couronne (toutes les caractéristiques).
+  Elles viennent des chapitres 7, 11, 15, 19, 23 et de la victoire sur l'Élé-Clair.
+- **Le Service sans fin** : un donjon aux étages sans fin ; entre deux étages, on choisit une « recette » (bonus) et une « contrainte »
+  (malus) ; classement local.
+- **Le Concours des Halles** : affronter des brigades d'artisans dirigées par l'ordinateur, avec un classement.
+- **Le boss secret, Colissos** : après la fin, un colis géant livré par erreur à Grand-Étal.
+
+## 11. Ce que l'écran montre
+- **Exploration** : la carte plein écran ; en haut, zone, coordonnées, heure, médaillon de l'artisan (niveau, Victuailles, XP) ;
+  en bas, menus ronds (Sac, Artisan, Sorts, Quêtes, Carte, Brigade, Plus). Suivi de quête discret. Le doigt marche, touche, glisse, pince.
+- **Combat** : l'écran déjà éprouvé (frise, barre de sorts, aperçu en deux touchers, repères des sorts grisés, Minuteur, Accélérer),
+  étendu à la brigade.
+- **Panneaux** : Sac (équipement, ressources, consommables, quêtes), Artisan (caractéristiques, points, panoplies, apparence), Sorts,
+  Métiers et établi, Quêtes, Carte du monde (zones, niveaux, fours, position), Bestiaire, Succès, Comptoir, Garde-manger, Boutique,
+  Dialogue, Brigade, Concours, Service sans fin, Lexique, Réglages.
+
+## 12. Son
+Musiques en boucle : l'Astrelier, Grand-Étal, pays paisible, pays sauvage, pays sombre, donjon, combat, boss, et l'Élé-Clair ; des
+silences entre deux boucles. Bruitages pour chaque action. Volumes séparés, coupures possibles, tout fonctionne sans son.
+
+## 13. Direction artistique : la matière
+- **Palette générale** : crème, encre, vert nuit et or (La Place des Artisans), à laquelle chaque zone ajoute sa palette
+  propre : un ton dominant, un ton d'appui, une lumière. Le Lac-Tose est blanc bleuté et beurre, la Forêt-Noire est cerise et
+  chocolat, les Monts d'Or sont orange et miel, les Friches sont gris rouille et néon éteint…
+- **La matière partout** : chaque surface dit de quoi elle est faite : croûte dorée, mie alvéolée, bois veiné, terre cuite,
+  farine en voile, sucre qui scintille, pâte grasse, tissu tissé, fonte, étain, papier kraft, ardoise, craie, cuir. On doit
+  avoir envie d'y passer le doigt.
+- **La lumière** : une direction (en haut à gauche), une couleur selon l'heure et la zone, l'occlusion au pied des choses, le liseré
+  de lumière sur les silhouettes, les reflets sur le lait et le métal, les halos des fours et des lanternes.
+- **Le vivant** : chaque créature respire, marche, frappe, encaisse et tombe avec une vraie animation de squelette ; l'herbe
+  ondule, la fumée monte, le lait frémit, avec retenue (30 images par seconde, repos au repos).
+- **La lisibilité d'abord** : cases, Rayon, aperçus, chiffres et silhouettes de classe restent nets sur toute matière.
+- **Chaque classe se reconnaît à son corps** (règle du plan) ; l'équipement s'ajoute par-dessus et se voit.
+- Références : une place de marché au petit matin, un fournil, une vitrine de pâtissier, une ardoise de menu, un étal de
+  primeur, les carreaux de ciment d'une boucherie, le marbre d'une fromagerie, les halles en fonte.
