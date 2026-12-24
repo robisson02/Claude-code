@@ -1,0 +1,25 @@
+[
+  {
+    "id": "faubourguignons.etal",
+    "nom": "L'étal d'Aubin Marie",
+    "articles": [
+      { "objet": "pain-de-campagne-active" },
+      { "objet": "pain-retrouve" },
+      { "objet": "soupe-sans-grimace" },
+      { "objet": "retour-au-four" },
+      { "objet": "pain-pon" },
+      { "objet": "soupe-a-l-opinion" },
+      { "objet": "pot-au-feu-rouge" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "faubourguignons.guichet",
+    "nom": "Le guichet de Phil Courtjus",
+    "articles": [{ "objet": "passe-courant" }],
+    "rachete": ["ressource"]
+  }
+]

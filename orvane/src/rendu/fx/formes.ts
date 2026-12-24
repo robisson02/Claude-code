@@ -290,6 +290,8 @@ const PEINTRES: Record<string, [number, number, Peintre]> = {
   // Un voile de brume : des nappes couchées, sans bord
   brume: [256, 80, points((x, y) => { const n = nuage(x * 3.1 + 11, y * 1.5 + 3) * 0.62 + nuage(x * 7 + 2, y * 2.6 + 9) * 0.38; clarte = 0.8 + 0.2 * n; return doux(0.30, 0.66, n + 0.18 * (1 - y * y)) * doux(1, 0.35, Math.abs(x)) * doux(1, 0.15, Math.abs(y)); })],
   lettre: [64, 64, trace((g, w, h) => { g.font = '800 62px "Bricolage", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText('P', w / 2, h / 2 + 4); })],
+  // Le sens d'un courant : deux chevrons, vers la droite
+  chevrons: [64, 64, trace(g => { g.lineJoin = g.lineCap = 'round'; for (const [c, l] of [['rgba(10,50,80,.55)', 13], ['#fff', 7]] as const) { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); g.moveTo(14, 14); g.lineTo(31, 32); g.lineTo(14, 50); g.moveTo(34, 14); g.lineTo(51, 32); g.lineTo(34, 50); g.stroke(); } })],
   // Les tours qui restent
   pastille: [64, 64, trace(g => { const f = g.createRadialGradient(26, 22, 4, 32, 32, 30); f.addColorStop(0, '#4b3a30'); f.addColorStop(1, '#1d1410'); g.arc(32, 32, 28, 0, 7); g.fillStyle = f; g.fill(); g.lineWidth = 3; g.strokeStyle = 'rgba(12,8,6,.95)'; g.stroke(); })],
   cercle: [64, 64, points((x, y) => { const r = Math.hypot(x, y); return doux(0.9, 0.84, r) * doux(0.66, 0.72, r); })],

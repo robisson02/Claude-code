@@ -1,0 +1,201 @@
+[
+  {
+    "id": "mamie-tonne",
+    "nom": "Mamie Tonne",
+    "titre": "doyenne du Petit-Feu",
+    "carte": "faubourguignons.place-du-petit-feu",
+    "dessin": { "id": "mamie-tonne" },
+    "role": "quete",
+    "dialogue": "mamie-tonne.dialogue"
+  },
+  {
+    "id": "aubin-marie",
+    "nom": "Aubin Marie",
+    "titre": "traiteur tout en douceur",
+    "carte": "faubourguignons.place-du-petit-feu",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "h",
+      "peau": "#9A6840",
+      "cheveux": "#6B4A2E",
+      "tenue": [{ "forme": "toque", "couleurs": ["#B9773F", "#F4F1EA"] }, { "forme": "gilet", "couleurs": ["#F4F1EA", "#7A2E2E"] }]
+    },
+    "role": "marchand",
+    "boutique": "faubourguignons.etal",
+    "dialogue": "aubin-marie.dialogue"
+  },
+  {
+    "id": "blanche-quette",
+    "nom": "Blanche Quette",
+    "titre": "bouchère au grand cœur",
+    "carte": "faubourguignons.rue-minant",
+    "dessin": {
+      "classe": "bouchevalier",
+      "sexe": "f",
+      "peau": "#9A6840",
+      "cheveux": "#6B4A2E",
+      "tenue": [{ "forme": "toque", "couleurs": ["#F4F1EA", "#F2B45A"] }, { "forme": "gilet", "couleurs": ["#F2B45A", "#7A2E2E"] }]
+    },
+    "role": "quete",
+    "dialogue": "blanche-quette.dialogue"
+  },
+  {
+    "id": "luc-iole",
+    "nom": "Luc Iole",
+    "titre": "allumeur de lampadaubes",
+    "carte": "faubourguignons.allee-chalote",
+    "dessin": {
+      "classe": "patissorcier",
+      "sexe": "h",
+      "peau": "#9A6840",
+      "cheveux": "#D9B36A",
+      "tenue": [{ "forme": "toque", "couleurs": ["#B9773F", "#F4F1EA"] }, { "forme": "gilet", "couleurs": ["#F4F1EA", "#7A2E2E"] }]
+    },
+    "role": "ambiance",
+    "dialogue": "luc-iole.dialogue"
+  },
+  {
+    "id": "phil-courtjus",
+    "nom": "Phil Courtjus",
+    "titre": "électricien du quartier, coiffé par le métier",
+    "carte": "faubourguignons.cour-circuit",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#2B2019",
+      "tenue": [{ "forme": "toque", "couleurs": ["#F2B45A", "#7A2E2E"] }, { "forme": "gilet", "couleurs": ["#7A2E2E", "#B9773F"] }]
+    },
+    "role": "donjon",
+    "boutique": "faubourguignons.guichet",
+    "dialogue": "phil-courtjus.dialogue"
+  },
+  {
+    "id": "marc-miton",
+    "nom": "Marc Miton",
+    "titre": "remue la Marmite",
+    "carte": "faubourguignons.place-de-la-marmite",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#D9B36A",
+      "tenue": [{ "forme": "toque", "couleurs": ["#F4F1EA", "#B9773F"] }, { "forme": "gilet", "couleurs": ["#B9773F", "#7A2E2E"] }]
+    },
+    "role": "ambiance",
+    "dialogue": "marc-miton.dialogue"
+  },
+  {
+    "id": "sam-lance",
+    "nom": "Sam Lance",
+    "titre": "malade jusqu'à dix-huit heures",
+    "carte": "faubourguignons.cour-des-mirepoix",
+    "dessin": {
+      "classe": "pateladin",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#6B4A2E",
+      "tenue": [{ "forme": "toque", "couleurs": ["#F4F1EA", "#7A2E2E"] }, { "forme": "gilet", "couleurs": ["#7A2E2E", "#F2B45A"] }]
+    },
+    "role": "ambiance",
+    "dialogue": "sam-lance.dialogue"
+  },
+  {
+    "id": "elsa-liere",
+    "nom": "Elsa Lière",
+    "titre": "côté sel",
+    "carte": "faubourguignons.impasse-moi-le-sel",
+    "dessin": {
+      "classe": "legumancien",
+      "sexe": "f",
+      "peau": "#6E4527",
+      "cheveux": "#6B4A2E",
+      "tenue": [{ "forme": "toque", "couleurs": ["#F2B45A", "#F4F1EA"] }, { "forme": "gilet", "couleurs": ["#F4F1EA", "#7A2E2E"] }]
+    },
+    "role": "ambiance",
+    "dialogue": "elsa-liere.dialogue",
+    "condition": { "type": "non", "condition": { "type": "quete", "quete": "le-courant-ne-passe-plus", "etat": "faite" } }
+  },
+  {
+    "id": "otto-cuiseur",
+    "nom": "Otto Cuiseur",
+    "titre": "côté soupe",
+    "carte": "faubourguignons.impasse-moi-le-sel",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "h",
+      "peau": "#9A6840",
+      "cheveux": "#D9B36A",
+      "tenue": [{ "forme": "toque", "couleurs": ["#F2B45A", "#B9773F"] }, { "forme": "gilet", "couleurs": ["#B9773F", "#F4F1EA"] }]
+    },
+    "role": "ambiance",
+    "dialogue": "otto-cuiseur.dialogue",
+    "condition": { "type": "non", "condition": { "type": "quete", "quete": "le-courant-ne-passe-plus", "etat": "faite" } }
+  },
+  {
+    "id": "elsa-et-otto",
+    "nom": "Elsa et Otto",
+    "titre": "à la même table",
+    "carte": "faubourguignons.impasse-moi-le-sel",
+    "dessin": {
+      "classe": "legumancien",
+      "sexe": "f",
+      "peau": "#F3D3B3",
+      "cheveux": "#8C8780",
+      "tenue": [{ "forme": "toque", "couleurs": ["#F2B45A", "#B9773F"] }, { "forme": "gilet", "couleurs": ["#B9773F", "#7A2E2E"] }]
+    },
+    "role": "ambiance",
+    "dialogue": "elsa-et-otto.dialogue",
+    "condition": { "type": "quete", "quete": "le-courant-ne-passe-plus", "etat": "faite" }
+  },
+  {
+    "id": "chat-aux-devinettes",
+    "nom": "Un très gros chat",
+    "titre": "bloque la rue",
+    "carte": "faubourguignons.rue-minant",
+    "dessin": { "id": "chat-teaubriand" },
+    "role": "ambiance",
+    "dialogue": "chat-aux-devinettes.dialogue",
+    "condition": { "type": "quete", "quete": "donner-sa-langue-au-chat-teaubriand", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "chat-du-comptoir",
+    "nom": "Le chat de Blanche",
+    "titre": "n'est pas à vendre",
+    "carte": "faubourguignons.rue-minant",
+    "dessin": { "id": "chat-teaubriand" },
+    "role": "ambiance",
+    "dialogue": "chat-du-comptoir.dialogue",
+    "condition": { "type": "quete", "quete": "donner-sa-langue-au-chat-teaubriand", "etat": "faite" }
+  },
+  {
+    "id": "petite-cocotte",
+    "nom": "Une petite cocotte",
+    "titre": "couvercle fermé",
+    "carte": "faubourguignons.place-de-la-marmite",
+    "dessin": { "id": "cocotte-en-fonte" },
+    "role": "ambiance",
+    "dialogue": "petite-cocotte.dialogue",
+    "condition": { "type": "quete", "quete": "cocotte-minute", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "compagnon-du-tour-faubourguignons",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "faubourguignons.quai-des-brunoises",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-faubourguignons.dialogue",
+    "condition": { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "grand-recousu",
+    "nom": "Le grand recousu",
+    "titre": "épluche chez Mamie Tonne",
+    "carte": "faubourguignons.place-du-petit-feu",
+    "dessin": { "id": "frankenprix" },
+    "role": "ambiance",
+    "dialogue": "grand-recousu.dialogue",
+    "condition": { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" }
+  }
+]

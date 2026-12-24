@@ -1,0 +1,101 @@
+[
+  {
+    "id": "laboratoire-du-docteur-rabais",
+    "zone": "faubourguignons",
+    "nom": "Le Laboratoire du Docteur Rabais",
+    "niveau": 26,
+    "cle": "passe-courant",
+    "porte": { "carte": "faubourguignons.cour-circuit" },
+    "salles": [
+      {
+        "carte": {
+          "id": "faubourguignons.laboratoire-du-docteur-rabais-1",
+          "nom": "Le Rayon X",
+          "pos": null,
+          "role": "salle",
+          "traits": ["ruines", "cour"],
+          "texte": "Ici, on voit à travers les gens. Dans ton ventre, il y a neuf soupes, toutes pareilles."
+        },
+        "groupes": [
+          ["prospectoplasme", "escar-goth"],
+          ["prospectoplasme", "escar-goth", "pigeon-aux-petits-pois", "pot-au-feu-follet"],
+          ["prospectoplasme", "escar-goth", "pigeon-aux-petits-pois", "pot-au-feu-follet", "prospectoplasme", "tique-de-caisse"],
+          [
+            "prospectoplasme",
+            "escar-goth",
+            "pigeon-aux-petits-pois",
+            "pot-au-feu-follet",
+            "prospectoplasme",
+            "tique-de-caisse",
+            "pigeon-aux-petits-pois"
+          ]
+        ]
+      },
+      {
+        "carte": {
+          "id": "faubourguignons.laboratoire-du-docteur-rabais-2",
+          "nom": "L'Atelier de Haute Suture",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "chemin-EO"],
+          "texte": "Une machine à coudre attend, le pied levé. Au mur, tes mesures sont déjà notées."
+        },
+        "groupes": [
+          ["tique-de-caisse", "pigeon-aux-petits-pois", "pot-au-feu-follet"],
+          ["tique-de-caisse", "pigeon-aux-petits-pois", "pot-au-feu-follet", "tique-de-caisse"],
+          [
+            "tique-de-caisse",
+            "pigeon-aux-petits-pois",
+            "pot-au-feu-follet",
+            "tique-de-caisse",
+            "prospectoplasme",
+            "pigeon-aux-petits-pois"
+          ],
+          [
+            "tique-de-caisse",
+            "pigeon-aux-petits-pois",
+            "pot-au-feu-follet",
+            "tique-de-caisse",
+            "prospectoplasme",
+            "pigeon-aux-petits-pois",
+            "poubelle-helene"
+          ]
+        ]
+      },
+      {
+        "carte": {
+          "id": "faubourguignons.laboratoire-du-docteur-rabais-3",
+          "nom": "La Salle des Pièces Rapportées",
+          "pos": null,
+          "role": "salle",
+          "traits": ["rochers", "croisement"],
+          "texte": "Un comptoir, une étagère, une poignée de porte, deux manches. Sur chaque étiquette : « Comme neuf ». Et tu sais à qui est chaque chose."
+        },
+        "groupes": [
+          ["premier-prix", "pigeon-aux-petits-pois", "pot-au-feu-follet"],
+          ["premier-prix", "pigeon-aux-petits-pois", "pot-au-feu-follet", "escar-goth"],
+          ["premier-prix", "pigeon-aux-petits-pois", "pot-au-feu-follet", "escar-goth", "chat-teaubriand", "pot-au-feu-follet"],
+          [
+            "premier-prix",
+            "pigeon-aux-petits-pois",
+            "pot-au-feu-follet",
+            "escar-goth",
+            "chat-teaubriand",
+            "pot-au-feu-follet",
+            "pigeon-aux-petits-pois"
+          ]
+        ]
+      }
+    ],
+    "boss": "frankenprix",
+    "sallesBoss": {
+      "id": "faubourguignons.laboratoire-du-docteur-rabais-boss",
+      "nom": "Le Bloc Opération-Promo",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 448, "objets": [{ "objet": "fil-a-retordre", "n": 2 }], "titre": "Point final" },
+    "texte": "Dix portes de boutique, cousues ensemble au gros fil. Aucune n'ouvre dans le même sens. La blouse du docteur pend au crochet. Le docteur n'est pas dedans."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "vive-voix",
+    "nom": "Vive-voix",
+    "metier": "pecheur",
+    "niveau": 130,
+    "objet": "filet-de-voix",
+    "dessin": "vive-voix",
+    "repousse": 410,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "crocus-pocus",
+    "nom": "Crocus-pocus",
+    "metier": "cueilleur",
+    "niveau": 132,
+    "objet": "safran-du-bayou",
+    "dessin": "crocus-pocus",
+    "repousse": 420,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "riz-jaune",
+    "nom": "Riz jaune",
+    "metier": "moissonneur",
+    "niveau": 134,
+    "objet": "poignee-de-riz-jaune",
+    "dessin": "riz-jaune",
+    "repousse": 420,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "rouille-sauvage",
+    "nom": "Rouille sauvage",
+    "metier": "saunier",
+    "niveau": 136,
+    "objet": "rouille-en-poudre",
+    "dessin": "rouille-sauvage",
+    "repousse": 420,
+    "quantite": [1, 3]
+  }
+]

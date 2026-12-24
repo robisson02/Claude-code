@@ -75,7 +75,7 @@
   "boss": { "id": "halle-a-pattes", "nom": "La Halle-à-Pattes", "titre": "Le marché qui ne tient pas en place", "taille": 2.6, "visuel": "déjà peint",
     "ressource": { "id": "ergot-de-la-halle", "nom": "Ergot de la Halle", "icone": "griffe", "couleurs": ["#D8A23A", "#6E4A1E"] } },
   "invites": [
-    { "id": "etal-rouvert", "nom": "Étal rouvert", "taille": 1,
+    { "id": "etal-rouvert", "auSol": true, "nom": "Étal rouvert", "taille": 1,
       "visuel": "Small cheerful wooden market stall freshly sprung open, patched green and cream canvas roof, crates of peppers, garlic and cone-shaped spice heaps, chunks of broken grey concrete still stuck around its feet, isometric three-quarter view, no ground." }
   ],
   "compagnon": { "genre": "monture", "id": "taco-tacot", "nom": "Taco-tacot",

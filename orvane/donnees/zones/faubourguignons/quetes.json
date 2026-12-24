@@ -1,0 +1,181 @@
+[
+  {
+    "id": "ca-sent-le-roussi",
+    "nom": "Ça sent le roussi",
+    "type": "principale",
+    "zone": "faubourguignons",
+    "niveau": 20,
+    "donneur": "mamie-tonne",
+    "prealables": [{ "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" }],
+    "resume": "Au faubourg, neuf voisins, neuf soupes, et un seul goût. Les nuits d'orage, quelqu'un découpe un morceau de chaque boutique, et le recoud ailleurs. Mamie Tonne voudrait bien retrouver la soupe des autres, même les mauvaises.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Rue Barbe, relever les rideaux de fer et regarder derrière. Deux Pigeons-aux-petits-pois surveillent l'endroit. Ils n'ont rien vu, et ils peuvent te vendre ce qu'ils n'ont pas vu.",
+        "objectifs": [
+          { "type": "visiter", "carte": "faubourguignons.rue-barbe" },
+          { "type": "tuer", "monstre": "pigeon-aux-petits-pois", "n": 2 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Il manque un comptoir ici, une étagère là, et les trous sont bien découpés. Au Quai des Brunoises, quelqu'un goûte la sauce. À lui, il manque les manches.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-faubourguignons" }],
+        "dialogue": "ca-sent-le-roussi.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Allée Chalote, les lampadaubes sont éteintes, et Luc Iole n'ose plus avancer. Lui rapporter deux Feux très doux de Pot-au-Feu-Follet, et regarder où tombe la foudre.",
+        "objectifs": [{ "type": "rapporter", "objet": "feu-tres-doux", "n": 2, "a": "luc-iole" }],
+        "dialogue": "ca-sent-le-roussi.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Dans la Cour-Circuit, demander le Passe-Courant à Phil Courtjus. C'est une clé qui a son caractère : elle donne un petit coup de jus à qui la prend sans dire bonjour.",
+        "objectifs": [{ "type": "parler", "pnj": "phil-courtjus" }],
+        "dialogue": "ca-sent-le-roussi.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Entrer au Laboratoire, se mettre sous la foudre avant lui, et découdre le Frankenprix. Doucement, sans abîmer les morceaux : ils sont tous à quelqu'un.",
+        "objectifs": [{ "type": "donjon", "donjon": "laboratoire-du-docteur-rabais" }]
+      },
+      {
+        "id": "e6",
+        "texte": "Retourne voir Mamie Tonne.",
+        "objectifs": [{ "type": "parler", "pnj": "mamie-tonne" }],
+        "dialogue": "ca-sent-le-roussi.e6"
+      }
+    ],
+    "recompenses": {
+      "xp": 1950,
+      "ble": 100,
+      "choix": [
+        { "objet": "toque-a-la-porte", "n": 1 },
+        { "objet": "montre-a-gousse-d-ail", "n": 1 },
+        { "objet": "croquenots-monsieur", "n": 1 }
+      ]
+    },
+    "chapitre": 4
+  },
+  {
+    "id": "dans-les-vieux-pots",
+    "nom": "Dans les vieux pots…",
+    "type": "secondaire",
+    "zone": "faubourguignons",
+    "niveau": 21,
+    "donneur": "mamie-tonne",
+    "prealables": [],
+    "resume": "La Marmite Éternelle n'a plus tout à fait le même goût, et personne n'ose le dire à Mamie Tonne. Retrouve chez les voisins les trois vieux pots qui lui servaient de mesure, et rectifie avant qu'elle ne goûte.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Reprendre les trois vieux pots chez les voisins. Rue Minant, un chat dort dans le grand. Cour des Mirepoix, on se coiffe du moyen. Impasse-Moi-le-Sel, un géranium tient beaucoup au petit.",
+        "objectifs": [
+          { "type": "visiter", "carte": "faubourguignons.rue-minant" },
+          { "type": "visiter", "carte": "faubourguignons.cour-des-mirepoix" },
+          { "type": "visiter", "carte": "faubourguignons.impasse-moi-le-sel" }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Place de la Marmite, tout doser avec Marc Miton avant que Mamie Tonne ne vienne goûter. Elle arrive dans deux minutes. Il reste donc une bonne heure.",
+        "objectifs": [{ "type": "parler", "pnj": "marc-miton" }],
+        "dialogue": "dans-les-vieux-pots.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Regarder Mamie Tonne goûter la Marmite, au milieu de tout le faubourg. Ne rien dire. Elle ne dira rien non plus.",
+        "objectifs": [{ "type": "parler", "pnj": "mamie-tonne" }],
+        "dialogue": "dans-les-vieux-pots.e3"
+      }
+    ],
+    "recompenses": { "xp": 535, "ble": 27, "objets": [{ "objet": "pain-pon", "n": 3 }] }
+  },
+  {
+    "id": "donner-sa-langue-au-chat-teaubriand",
+    "nom": "Donner sa langue au Chat-teaubriand",
+    "type": "secondaire",
+    "zone": "faubourguignons",
+    "niveau": 22,
+    "donneur": "blanche-quette",
+    "prealables": [],
+    "resume": "Un Chat-teaubriand pose des devinettes devant l'étal de Blanche Quette, et chaque mauvaise réponse lui rapporte un steak. Réponds juste trois fois. Et demande-toi ce qu'il peut bien faire de tous ces steaks.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Rue Minant, répondre aux trois devinettes du gros chat couché en travers des pavés. Chaque erreur coûte un steak. Il y en a déjà un joli tas.",
+        "objectifs": [{ "type": "parler", "pnj": "chat-aux-devinettes" }],
+        "dialogue": "donner-sa-langue-au-chat-teaubriand.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Faire dix pas avec un chat de quarante kilos, et le présenter à Blanche Quette. Ils se connaissent déjà. Mais pas comme ça.",
+        "objectifs": [{ "type": "parler", "pnj": "blanche-quette" }],
+        "dialogue": "donner-sa-langue-au-chat-teaubriand.e2"
+      }
+    ],
+    "recompenses": { "xp": 535, "ble": 27, "objets": [{ "objet": "soupe-a-l-opinion", "n": 2 }] }
+  },
+  {
+    "id": "le-courant-ne-passe-plus",
+    "nom": "Le courant ne passe plus",
+    "type": "secondaire",
+    "zone": "faubourguignons",
+    "niveau": 24,
+    "donneur": "phil-courtjus",
+    "prealables": [],
+    "resume": "Depuis l'orage, deux voisins ne se parlent plus, et leurs lampes non plus. Répare le fil qui relie leurs cuisines, puis trouve une bonne raison de les faire dîner à la même table.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Dans l'Impasse-Moi-le-Sel, le fil pend des deux côtés du mur, mâché, avec du chocolat au bout. Deux Poubelles-Hélène ont encore le morceau du milieu sous le couvercle.",
+        "objectifs": [
+          { "type": "visiter", "carte": "faubourguignons.impasse-moi-le-sel" },
+          { "type": "tuer", "monstre": "poubelle-helene", "n": 2 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Le fil est renoué, et chacun attend que l'autre parle le premier. Trouver une bonne raison pour qu'Elsa Lière passe de l'autre côté du mur.",
+        "objectifs": [{ "type": "parler", "pnj": "elsa-liere" }],
+        "dialogue": "le-courant-ne-passe-plus.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Les asseoir à la même table, chez Otto Cuiseur. Prévoir une troisième chaise, entre les deux : au début, il va falloir traduire.",
+        "objectifs": [{ "type": "parler", "pnj": "otto-cuiseur" }],
+        "dialogue": "le-courant-ne-passe-plus.e3"
+      }
+    ],
+    "recompenses": { "xp": 535, "ble": 26, "objets": [{ "objet": "pot-au-feu-rouge", "n": 2 }] }
+  },
+  {
+    "id": "cocotte-minute",
+    "nom": "Cocotte, minute !",
+    "type": "secondaire",
+    "zone": "faubourguignons",
+    "niveau": 23,
+    "donneur": "marc-miton",
+    "prealables": [],
+    "resume": "Près de la Marmite, une petite cocotte mijote toute seule, et elle glousse. Une seule consigne : ne pas soulever le couvercle. C'est beaucoup plus dur que ça n'en a l'air.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Ne pas soulever. Pour s'aider, aller voir ailleurs : l'Allée Chalote, le Quai des Brunoises, la Cour-Circuit. Regarder les lampes. Penser à tout, sauf à un couvercle.",
+        "objectifs": [
+          { "type": "visiter", "carte": "faubourguignons.allee-chalote" },
+          { "type": "visiter", "carte": "faubourguignons.quai-des-brunoises" },
+          { "type": "visiter", "carte": "faubourguignons.cour-circuit" }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Revenir Place de la Marmite, s'asseoir à côté de la petite cocotte, et ne rien faire. Rien du tout. Mais s'appliquer.",
+        "objectifs": [{ "type": "parler", "pnj": "petite-cocotte" }],
+        "dialogue": "cocotte-minute.e2"
+      }
+    ],
+    "recompenses": { "xp": 535, "ble": 26, "objets": [{ "objet": "pain-pon", "n": 3 }] }
+  }
+]

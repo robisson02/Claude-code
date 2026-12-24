@@ -1,0 +1,185 @@
+[
+  {
+    "id": "vingt-mille-feuilles-sous-les-mers",
+    "nom": "Vingt mille-feuilles sous les mers",
+    "type": "principale",
+    "zone": "abyscuits",
+    "niveau": 121,
+    "donneur": "firmin-laplonge",
+    "prealables": [{ "type": "quete", "quete": "point-trop-n-en-faut", "etat": "faite" }],
+    "resume": "Au fond de la mer, on choisissait ses biscuits un par un. Le Promo-Cachalot les vend maintenant par palettes de douze, et ce qui dépasse n'intéresse plus personne.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Remonter la piste des palettes, du Récif des Boudoirs jusqu'à l'Épave du Cargâteau. Au départ, deux Oursins-guimauves serrent très fort tous ceux qui passent.",
+        "objectifs": [
+          { "type": "visiter", "carte": "abyscuits.recif-des-boudoirs" },
+          { "type": "tuer", "monstre": "oursin-guimauve", "n": 2 },
+          { "type": "visiter", "carte": "abyscuits.epave-du-cargateau" }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Retrouver le Compagnon du Tour, qui retient son souffle au bord du Café Allongé depuis un temps qu'il refuse d'avouer.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-abyscuits" }],
+        "dialogue": "vingt-mille-feuilles-sous-les-mers.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Aux Grands Fonds de Tarte, deux Raies-glisses emballent tout un banc de poissons, trois par trois. Leur retirer le rouleau, et délivrer le banc.",
+        "objectifs": [{ "type": "tuer", "monstre": "raie-glisse", "n": 2 }, { "type": "parler", "pnj": "treizieme" }],
+        "dialogue": "vingt-mille-feuilles-sous-les-mers.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "À la Gueule du Lot, emprunter une Clé de douze à Jonas Avalé, qui est déjà entré trois fois. Il en garde de bons souvenirs, et pas une seule photo.",
+        "objectifs": [{ "type": "parler", "pnj": "jonas-avale" }],
+        "dialogue": "vingt-mille-feuilles-sous-les-mers.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Se jeter dans la Gueule du Lot (tout le monde le déconseille), et faire recracher au Promo-Cachalot ce qu'il a pris en gros.",
+        "objectifs": [{ "type": "donjon", "donjon": "ventre-entrepot" }]
+      },
+      {
+        "id": "e6",
+        "texte": "Retourne voir Firmin Laplonge.",
+        "objectifs": [{ "type": "parler", "pnj": "firmin-laplonge" }],
+        "dialogue": "vingt-mille-feuilles-sous-les-mers.e6"
+      }
+    ],
+    "recompenses": {
+      "xp": 282750,
+      "ble": 7600,
+      "choix": [
+        { "objet": "casserole-de-plongee", "n": 1 },
+        { "objet": "perle-de-culture-generale", "n": 1 },
+        { "objet": "palmiers-de-plongee", "n": 1 }
+      ]
+    },
+    "chapitre": 18
+  },
+  {
+    "id": "cherche-deux-pieces-avec-vue",
+    "nom": "Cherche deux-pièces avec vue",
+    "type": "secondaire",
+    "zone": "abyscuits",
+    "niveau": 122,
+    "donneur": "alain-terieur",
+    "prealables": [],
+    "resume": "Alain Térieur veut déménager, mais il refuse de sortir. Tu visites donc trois coquilles à sa place, avec sa voix dans un bigorneau. Garde ton calme jusqu'à la remise des clés.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Récif des Boudoirs, visiter deux coquilles, le bigorneau à l'oreille. Alain Térieur a promis de ne pas être difficile.",
+        "objectifs": [{ "type": "parler", "pnj": "coquilles-a-louer" }],
+        "dialogue": "cherche-deux-pieces-avec-vue.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Au Banc Public, visiter la troisième coquille. Il y a déjà quelqu'un. Pas dedans : dessus.",
+        "objectifs": [{ "type": "parler", "pnj": "alex-terieur" }],
+        "dialogue": "cherche-deux-pieces-avec-vue.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Retourner à l'Épave du Cargâteau pour la remise des clés. Il y a deux étages de plus que tout à l'heure.",
+        "objectifs": [{ "type": "parler", "pnj": "alain-terieur" }],
+        "dialogue": "cherche-deux-pieces-avec-vue.e3"
+      }
+    ],
+    "recompenses": { "xp": 77100, "ble": 2050, "objets": [{ "objet": "pain-d-abysses", "n": 3 }] }
+  },
+  {
+    "id": "boire-la-tasse",
+    "nom": "Boire la tasse",
+    "type": "secondaire",
+    "zone": "abyscuits",
+    "niveau": 124,
+    "donneur": "anna-vette",
+    "prealables": [],
+    "resume": "Quelqu'un a bu un bon mètre du Café Allongé pendant la nuit, et la cloche d'Anna Vette racle le fond. Interroge les Médusablés du bord : ils n'ont pas dormi depuis, et ils ont très envie de parler.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au bord du Café Allongé, interroger un Médusablé. Il n'a pas dormi depuis, et il a très envie de parler.",
+        "objectifs": [{ "type": "parler", "pnj": "medusable-sans-sommeil" }],
+        "dialogue": "boire-la-tasse.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "À la Fosse des Madeleines, demander au vieux Cala-marbré ce qu'il fait d'un mètre de café.",
+        "objectifs": [{ "type": "parler", "pnj": "vieux-cala-marbre" }],
+        "dialogue": "boire-la-tasse.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Remonter à Trempette-les-Bains, et dire à Anna Vette qui a bu la tasse.",
+        "objectifs": [{ "type": "parler", "pnj": "anna-vette" }],
+        "dialogue": "boire-la-tasse.e3"
+      }
+    ],
+    "recompenses": { "xp": 77100, "ble": 2050, "objets": [{ "objet": "soupe-de-grand-fond", "n": 2 }] }
+  },
+  {
+    "id": "la-verite-sort-du-bocal",
+    "nom": "La vérité sort du bocal",
+    "type": "secondaire",
+    "zone": "abyscuits",
+    "niveau": 126,
+    "donneur": "barbara-cuda",
+    "prealables": [],
+    "resume": "Barbara Cuda gardait un secret en bocal, il a trop mariné et il s'est échappé. Rattrape-le dans les Bas-Fondants avant qu'il n'arrive aux oreilles des harengs, qui répètent tout.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aux Bas-Fondants, trois Harengs-Saurciers tendent déjà l'oreille. Leur changer les idées avant qu'ils n'entendent la fin.",
+        "objectifs": [
+          { "type": "visiter", "carte": "abyscuits.bas-fondants" },
+          { "type": "tuer", "monstre": "hareng-saurcier", "n": 3 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Quelque chose chuchote dans une madeleine entrouverte. L'attraper, sans écouter. Ce sera le plus dur.",
+        "objectifs": [{ "type": "parler", "pnj": "secret-de-barbara" }],
+        "dialogue": "la-verite-sort-du-bocal.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter le bocal à Barbara Cuda. Et regarder le prix du pain, tant qu'on y est.",
+        "objectifs": [{ "type": "rapporter", "objet": "secret-en-bocal", "n": 1, "a": "barbara-cuda" }],
+        "dialogue": "la-verite-sort-du-bocal.e3"
+      }
+    ],
+    "recompenses": { "xp": 77100, "ble": 2050, "objets": [{ "objet": "plat-de-raie-sistance", "n": 2 }] }
+  },
+  {
+    "id": "un-grand-bol-d-air",
+    "nom": "Un grand bol d'air",
+    "type": "secondaire",
+    "zone": "abyscuits",
+    "niveau": 125,
+    "donneur": "hippo-reveur",
+    "prealables": [],
+    "resume": "L'Hippo-campagne parle des prés comme personne : il n'en a jamais vu. Il voudrait juste en sentir un. Un bouquet, cueilli dans trois pays, là-haut, où l'herbe pousse sans qu'on la tienne.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Remonter à la surface, et cueillir une poignée d'herbe dans trois pays : au Pré-Cipice des Prés-Salés, sur la lande des Hauts-de-Cuisse, et au Causse Perdu. Prendre celle qui sent le plus fort.",
+        "objectifs": [
+          { "type": "visiter", "carte": "pres-sales.pre-cipice" },
+          { "type": "visiter", "carte": "hauts-de-cuisse.lande-de-hurle-ventre" },
+          { "type": "visiter", "carte": "causses-croutes.causse-perdu" }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Rapporter le bouquet aux Grands Fonds de Tarte. Ne rien dire. Le lui tendre.",
+        "objectifs": [{ "type": "parler", "pnj": "hippo-reveur" }],
+        "dialogue": "un-grand-bol-d-air.e2"
+      }
+    ],
+    "recompenses": { "xp": 77100, "ble": 2050, "objets": [{ "objet": "pain-d-abysses", "n": 3 }] }
+  }
+]

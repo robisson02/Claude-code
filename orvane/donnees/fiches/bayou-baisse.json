@@ -1,0 +1,469 @@
+{
+  "zone": "bayou-baisse",
+  "sousTitre": "La soupe monte, les maisons aussi, et le bouton est coincé sur « à fond »",
+  "arrivee": "Ça sent le safran, l'ail et le fenouil. De grosses bulles éclatent en mesure, comme une fanfare sous l'eau. Sur un toit, quelqu'un cloue un étage de plus. « Elle a encore monté ? », demande une voix. « Non, non. Ça, c'est pour demain. »",
+  "style": "mangrove",
+  "sbires": ["promo-flash", "tete-de-gondole", "marge-arriere"],
+
+  "groupes": [
+    "rascasse-tete + moulestique + safran-tome 3",
+    "grondin-grognon + croutale + moulestique 3",
+    "rascasse-tete + croutale + safran-tome 3",
+    "croutale + safran-tome x2 3",
+    "rascasse-tete + moulestique x2 3",
+    "grondin-grognon + safran-tome x2 3",
+    "rascasse-tete x2 + grondin-grognon + moulestique 3 brigade 2",
+    "croutale x2 + moulestique + safran-tome 3 brigade 2",
+    "grondin-grognon x2 + safran-tome x2 + croutale 3 brigade 2",
+    "rascasse-tete x2 + safran-tome x2 + moulestique x2 3 brigade 3",
+    "grondin-grognon x2 + croutale x2 + moulestique x2 3 brigade 3",
+    "rascasse-tete x2 + grondin-grognon x2 + croutale + safran-tome 3 brigade 4",
+    "croutale x2 + moulestique x2 + safran-tome x2 3 brigade 4"
+  ],
+
+  "monstres": {
+    "rascasse-tete": {
+      "degats": 1.15,
+      "texte": "On la prend par la tête : aïe. On la prend par la queue : aïe. On la prend par surprise : aïe, et elle était au courant.",
+      "repliques": ["Alors ? Par où tu commences ?"],
+      "sorts": [
+        "Arête nette | 3 cm : degats | Un seul coup, bien droit. La conversation s'arrête là.",
+        "Par où le prendre ? | 2 cm, soi, relance 3 : pose nappe rond 1 2t entree : degats 0.5 | Des épines partout autour d'elle, pour deux tours : entrer sur ces cases fait mal. Frappe de loin, ou attends qu'elle en sorte.",
+        "Prise de tête | 3 cm, contact, relance 2 : degats 0.6 + retire 1 cm | Un coup, et 1 CM de moins, passé à essayer de comprendre ce qu'elle te veut.",
+        "Tout est à refaire | 2 cm, 1-4, cible allie, relance 2 : echange | Elle change de place avec un ami. Celui que tu allais finir est loin, et devant toi, il y a des épines. Garde tes gros coups pour après."
+      ]
+    },
+    "safran-tome": {
+      "degats": 1.35,
+      "texte": "Un fantôme très cher. On le compte brin par brin, et le compte n'est jamais bon.",
+      "repliques": ["(Quelqu'un, derrière toi, sent très bon.)"],
+      "sorts": [
+        "Pincée d'or | 3 cm : degats + si dos : degats 0.5 | De face, une pincée. Dans le dos, toute la boîte : le coup est bien plus fort.",
+        "Passe-marmite | 2 cm, 1-5 sans-vue, cible ennemi, relance 2 : dans-le-dos | Il traverse les arbres, les murs et les artisans, jusqu'à cinq cases, et ressort dans ton dos. Adosse-toi à quelque chose : il lui faut la place.",
+        "Trois pistils suffisent | 2 cm, 1-3, cible ennemi, relance 3, priorite 2 : marque 20 2t | Un sur le nez, deux sur les épaules : pendant deux tours, tous les monstres te visent, et tu prends 20 % de dégâts en plus.",
+        "Vapeur dorée | 3 cm, 2-5, rond 1, relance 3 : pose nappe rond 1 2t debut : aveugle 1 1t | Un rond de brume, pour deux tours. Qui y commence son tour ne vise plus que ses voisins. Ça sent bon, mais sors-en."
+      ]
+    },
+    "grondin-grognon": {
+      "degats": 1.35,
+      "texte": "Il grogne quand il pleut. Il grogne quand il fait beau. Il grogne quand on lui demande si ça va. Ça va. C'est comme ça qu'il dit bonjour.",
+      "repliques": ["Gnnn. … C'est une opinion."],
+      "sorts": [
+        "Coup de gueule | 3 cm : degats | Ça part tout seul. Il ne s'excuse jamais, mais il y pense.",
+        "Gonflé à bloc | 2 cm, soi, relance 3 : renforce coup-de-gueule 80% 2t | Jusqu'à la fin de son prochain tour, son Coup de gueule fera 80 % de plus. Mais il a les nageoires courtes : recule, il mordra le vide.",
+        "Grognement | 3 cm, contact, cone 2, relance 2 : degats 0.4 + pousse 2 | Un râle en cône, devant lui. Tous ceux qui l'entendent reculent de 2 cases, même ceux qui étaient d'accord.",
+        "Grogne générale | 2 cm, soi, rond 3, allies, relance 4 : +20% degats 2t | Il râle, et tout le monde s'y met : lui et ses amis à trois cases frappent 20 % plus fort, jusqu'à la fin de leur prochain tour."
+      ]
+    },
+    "moulestique": {
+      "degats": 1.2,
+      "texte": "Une moule, une paille, et une soif que rien n'arrête. La nuit, on entend un petit bruit de fond de verre.",
+      "repliques": ["Slurp ? … C'est juste une question."],
+      "sorts": [
+        "Petite soif | 3 cm, 1-4 : degats + vole 50% victuailles | Jusqu'à quatre cases, il garde pour lui la moitié de ce qu'il te retire. Cache-toi derrière un arbre : sa paille ne fait pas le tour.",
+        "Ça gratte ! | 2 cm, 1-4, cible ennemi, relance 3 : entame 25% 2t | Pendant deux tours, un quart des dégâts que tu prends ne se soignera plus. C'est ce qui arrive quand on gratte. Ne gratte pas.",
+        "Fermé comme une moule | 2 cm, soi, allies, relance 4 : +50 conservation 2t soi + -4 pas 2t soi | Jusqu'à la fin de son prochain tour, 50 de Conservation en plus et 4 Pas en moins. Va voir les autres, et reviens quand il bâille."
+      ]
+    },
+    "croutale": {
+      "degats": 1.25,
+      "texte": "Un serpent en croûtons, avec une gousse d'ail au bout. On l'entend, on la sent, et on y va quand même : ça sent trop bon.",
+      "repliques": ["(Ding, ding.) À taaable…"],
+      "sorts": [
+        "Croc-en-croûte | 3 cm : degats | Ça croustille. C'est elle, ou c'est toi.",
+        "Étreinte croustillante | 2 cm, contact, relance 3 : enracine 1t + pose fournee rond 1 1t : degats 0.9 | Elle s'enroule : un tour sans marcher. Et au début de son prochain tour, l'ail éclate sur toi et sur tes voisins. Bondis, ou fais-toi pousser dehors.",
+        "Morsure à l'ail | 3 cm, contact, relance 2 : degats 0.6 + brule 0.25 2t | Une morsure, et tu Brûles pendant deux tours. L'haleine, elle, reste une semaine.",
+        "À table ! | 2 cm, soi, rond 2 sans-centre, relance 3 : ramolli 1t | Elle agite sa sonnette. À deux cases ou moins, tu te retournes, et tu perds 1 Pas pendant un tour. Reste à trois cases : on n'entend plus rien."
+      ]
+    },
+    "homardi-gras": {
+      "degats": 1.65,
+      "texte": "Il défile toute l'année, à reculons, pour dire au revoir à tout le monde. Personne n'a jamais vu le devant du cortège.",
+      "repliques": ["Et un, et deux, et en arrière, MARCHE !"],
+      "sorts": [
+        "Coup de cymbale | 3 cm, 1-2 : degats | Il en tient une dans chaque pince. Ta tête est au milieu.",
+        "En avant la fanfare ! | 3 cm, soi, rond 3, allies, relance 3, priorite 2 : +20% degats 2t + +1 pas 2t | Sa bande, à trois cases, frappe 20 % plus fort et gagne 1 Pas, jusqu'à la fin de son prochain tour. Fais taire l'orchestre en premier.",
+        "Pince-moi, je rêve | 3 cm, 1-3, cible ennemi, relance 2 : degats 0.4 + echange | Il te pince, et vous échangez vos places. Te voilà au milieu du défilé.",
+        "Pluie de colliers | 3 cm, 2-5, rond 1, relance 3 : pose fournee rond 1 1t : degats 1.1 | Il lance ses perles en l'air. Au début de son prochain tour, elles retombent toutes sur ce rond. Ne reste pas là, les bras tendus."
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "Un rideau de fer, levé sur deux rangées de dents. Derrière, des bidons d'huile empilés plus haut que la brume. À l'entrée, on te demande ta carte. Personne n'a de carte.",
+    "titre": "Membre supérieur",
+    "salles": [
+      "Les portes se referment devant toi. Puis derrière. Puis elles se lèchent les babines.",
+      "« Chiche ? », dit l'affiche. Dessous, un pois chiche de deux cents kilos. Personne n'a encore dit chiche.",
+      "Des fauteuils, à perte de vue. Rien que des bras de fauteuil, d'ailleurs, et très musclés. L'un d'eux te serre la main."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "S2 remontant1",
+    "pieces": {
+      "toque": "calot rayures | Il couvre le chef. Le reste du corps se débrouille.",
+      "tablier": "salopette pois | Elle se boutonne par en dessous. On n'en parle pas à table.",
+      "medaille": "medaille | On la touche du doigt, on ferme les yeux, et on goûte. Des fois que ce soit trop chaud.",
+      "bague": "anneau | Pour le meilleur et pour l'haleine.",
+      "ceinture": "ceinture | Elle a gagné tous ses combats en disparaissant dans un nuage noir.",
+      "sabots": "bottes ecailles | On les range tête-bêche, bien serrées, dans une boîte. Il y a toujours une troisième botte."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "F2 victuailles1",
+    "coup": "Soulevé de pâte | On plie les genoux, on souffle, et c'est le voisin qui décolle.",
+    "pieces": {
+      "toque": "casque ecailles | On y passe la tête, et on se met à donner son avis.",
+      "tablier": "tunique uni | Taille unique, pour six. Les autres ont déjà enfilé leur bras.",
+      "medaille": "collier | Très rare. Il ne lui en reste que soixante-dix-neuf.",
+      "outil": "On pouvait aussi en discuter."
+    }
+  },
+  "compagnon": { "profil": "remontant2 fauxFuyant1", "texte": "Il rince tout : tes croûtons, tes clés, ton courrier. C'est très propre, et ça n'existe plus." },
+
+  "objets": {
+    "epine-du-pied": "On vient de te la retirer. Depuis, tu te sens redevable.",
+    "pistil-de-fantome": "On le pose sur la table, on se retourne, il est déjà dans le riz.",
+    "nageoire-grognonne": "Elle râle dans la poêle. Elle râlait déjà avant la poêle.",
+    "aile-de-moule": "Elle vrombit encore un peu. Avec des frites, elle se calme.",
+    "crouton-a-sonnette": "On l'entend arriver dans la soupe. Ça laisse le temps de nouer sa serviette.",
+    "perle-de-carnaval": "On en lance une. On en retrouve deux cents, jusqu'à Pâques, sous le buffet.",
+    "ecaille-format-familial": "Un plat pour une grande famille. Un toit pour une petite.",
+    "filet-de-voix": "Il en faut très peu. La soupe se penche pour écouter.",
+    "safran-du-bayou": "Un brin, deux brins, trois brins. Au quatrième, c'est de la vantardise.",
+    "poignee-de-riz-jaune": "Il rit jaune depuis qu'on lui a parlé de la marmite.",
+    "rouille-en-poudre": "Elle réveille les soupes et elle bloque les serrures. Ne pas confondre les deux pots.",
+    "cle-de-bras": "Elle ouvre la porte du premier coup. L'épaule, il faudra trois jours."
+  },
+  "nouveaux": [
+    "quete | La goutte qui manque | soupe-bol #E8A01E #FFF3C4 | Toute ronde, toute dorée, et très fière d'être la dernière.",
+    "pain | Pan-bagnard | Un thon, une tomate et une olive, enfermés ensemble dans la même miche. Ils s'entendent bien.",
+    "soupe | Soupe à la grimace | On goûte, on grimace, on en reprend.",
+    "plat | Jambala-y-a-plus | donne levure | Il y en avait. Et puis quelqu'un a dit : « Goûte. »",
+    "sabots | Échasses gardées | E2 fauxFuyant1, allure bottes | On voit monter la soupe de plus loin. On la voit monter, surtout.",
+    "outil spatule | Pagaie noire | T2 levure1 | On rame d'un côté, on remue de l'autre, et personne ne sait plus où on allait."
+  ],
+
+  "pnj": {
+    "mamie-jote": {
+      "accueil": "(Elle dit quelque chose. Tu te penches pour entendre. La vapeur te frise les sourcils.) … Je disais : ne te penche pas, mon petit.",
+      "libere": "J'ai retrouvé mon rez-de-chaussée. (Une table, deux bols, deux cuillères.) J'avais mis le couvert, et puis la soupe est montée. (Elle souffle la poussière du premier bol.) Bon. On passe à table.",
+      "bavardages": [
+        ["Depuis quand gardes-tu ce feu ?", "Depuis ma mère, qui le tenait de la sienne. Personne ne l'a jamais allumé, tu sais. On l'a toutes trouvé trop fort. (Elle remue.) On a toutes baissé un peu."],
+        ["Tu parles toujours aussi bas ?", ["Hm ?", "> TU PARLES TOUJOURS AUSSI BAS ?", "(Elle pose un doigt sur sa louche. La louche se tait. Tu ne savais pas qu'elle faisait du bruit.) … Le temps de cuire un œuf, une fois, j'ai crié. L'œuf a tourné."]]
+      ],
+      "adieu": "(Tout bas.) Au revoir, Mamie Jote."
+    },
+    "louise-iane": {
+      "accueil": "(Un panier descend du deuxième étage, au bout d'une corde. Dedans, un mot.) « Mets la monnaie d'abord. La nouvelle fraîche ensuite. Et dis-moi : Gus est toujours fâché avec l'écho ? »",
+      "libere": "J'ai une porte ! Une clochette ! Des clients qui ENTRENT ! (Un temps. Du balcon, le panier descend quand même, tout seul.) … Je l'ai gardé pour les nouvelles. Par la porte, elles arrivent moins bien.",
+      "bavardages": [
+        ["Quoi de neuf ?", ["(La corde ne bouge pas.) Et toi, tu donnes quoi ?", "> Au fond de la mer, un cachalot a mangé un biscuit.", "Et alors ?", "> Un seul.", "Un SEUL ? (Le panier remonte à toute vitesse. Des volets s'ouvrent, une rue plus loin. Puis deux. Puis toute la ville.) … Ça, c'est de la nouvelle. Je te dois une gousse."]]
+      ],
+      "adieu": "(Tirer deux fois sur la corde.)"
+    },
+    "capitaine-larouille": {
+      "accueil": "Larguez tout ! (Personne ne bouge. Une poule traverse le pont.) … Parfait. Exactement comme ça.",
+      "libere": "La soupe a baissé d'un étage. Nous voilà posés sur la vase, bien à plat. (Il respire à pleins poumons.) En trente ans, je n'ai jamais vu une mer aussi calme.",
+      "bavardages": [
+        ["Vous partez quand ?", "À l'aube ! (Un vieux matelot te fait non de la tête, tout doucement.) Cap au sud ! (Le vieux matelot te montre l'ancre.) Des questions ?"]
+      ],
+      "adieu": "Bon vent, capitaine."
+    },
+    "gus-dail": {
+      "accueil": "(Il est à un doigt de ton nez.) APPROCHE ! JE T'ENTENDS MAL !",
+      "libere": "(À un doigt de ton nez.) Sans toute cette vapeur, on sent enfin mon ail ! (Derrière lui, la soupe s'est retirée. Les arbres essaient.)",
+      "bavardages": [
+        ["Vous êtes nombreux, à travailler ici ?", "Douze ! Une équipe soudée ! (Très loin, au bord du champ, onze personnes te font signe. Elles sont très cordiales. Elles sont très, très loin.)"]
+      ],
+      "adieu": "(Reculer en souriant.)"
+    },
+    "abdon-minal": {
+      "accueil": "Bonjour, bonjour, bonjour, bonjour, bonjour… (Il va jusqu'à dix. Il souffle. Il s'éponge.) Deuxième série ?",
+      "libere": "Dix tractions, dix pompes, dix minutes assis sans rien faire. (Il transpire énormément.) Les deux premières, ça va. La troisième, je n'en suis qu'à quatre.",
+      "bavardages": [
+        ["Et ta fameuse tablette ?", "Dix carrés, bien dessinés. (Il soulève sa chemise. Il sort une tablette de chocolat. Il croque.) Neuf. … C'est un entretien de tous les jours."],
+        ["Un conseil, contre le Costaud-Croc ?", ["Série un : la carte de membre. Il n'y en a qu'une, et sans elle en poche, tu ne lui fais rien. Il la perd dix fois par jour.", "> Et série deux ?", "Travaille en largeur. Un coup sur une seule case, ses écailles en gardent la moitié. Un sort de zone, tout passe. (Il compte.) … Ça ne fait que deux. Je t'en dois huit."]]
+      ],
+      "adieu": "Au revoir. (Et neuf autres.)"
+    },
+    "bouton": {
+      "nom": "Le Bouton de Fièvre", "titre": "coincé sur « à fond »", "carte": "nouvelle-aioleans", "dessin": "bayou-baisse-bouton-de-fievre", "quand": "quete chapitre encours e1",
+      "accueil": "(Il est brûlant. Il tremble un peu. Tout le village a apporté des gants.)"
+    },
+    "compagnon-du-tour": { "carte": "mississi-pissaladiere", "quand": "quete chapitre encours e3", "accueil": "Fff… Fff… (Le Compagnon du Tour souffle sur un fleuve.)" },
+    "mere-fournil": {
+      "carte": "nouvelle-aioleans", "quand": "quete chapitre faite",
+      "accueil": "(Elle tient une tartine au-dessus de la petite flamme. Elle la retourne. Elle attend.) Assieds-toi. Mange. … Non. Pas encore.",
+      "bavardages": [
+        ["Tu comptes toujours les fèves ?", ["(Elle replie quatre doigts. Il reste le pouce.) Quatre. Il en manque une.", "> Et après, la porte s'ouvre ?", "Après, il y a un four. Froid depuis longtemps. (Elle souffle sur la flamme, à peine. La flamme se redresse.) Tu as vu comment on fait. Ne l'oublie pas.", "> Je n'oublierai pas.", "(Elle regarde la tartine. Elle est dorée jusqu'au bord.) Voilà. Maintenant, mange."]]
+      ],
+      "adieu": "(Repartir. Sans se presser.)"
+    },
+    "tient-le-feu": {
+      "nom": "Le Costaud-Croc", "titre": "tient le feu doux", "carte": "cour-des-grands-formats", "dessin": "costaud-croc", "quand": "quete chapitre faite",
+      "accueil": "(Entre deux griffes, il tient l'autre bout du bouton. Il ne le tourne pas. Il transpire.) À fond, c'est facile. Mais tenir tout petit… (Une goutte tombe.) … c'est du très haut niveau.",
+      "bavardages": [
+        ["Pourquoi le mettais-tu à fond ?", "Plus ça bout, plus ça monte. Plus ça monte, plus c'est grand. (Il réfléchit. On entend l'effort.) Je n'avais jamais demandé : plus grand que quoi ?"],
+        ["Et ta carte de membre ?", "Elle sort le soir. (Au bout du quai, un petit rectangle doré trottine, les pattes dans l'eau.) Elle rentre toute seule. Avant, je lui courais après. … Elle croyait que c'était un jeu."]
+      ],
+      "adieu": "Ne lâche rien. Et ne serre pas."
+    },
+    "oeil-du-bouillon": {
+      "nom": "Un œil du bouillon", "titre": "le plus grand", "carte": "yeux-du-bouillon", "dessin": "bayou-baisse-nenu-phare", "quand": "quete la-goutte-qui-fait-deborder-la-vase encours e1",
+      "accueil": "(Il te regarde.)"
+    },
+    "autre-gus": {
+      "nom": "Gus Dail, au bout", "titre": "c'est écrit sur son chapeau", "carte": "ail-leurs", "dessin": "legumancien h", "quand": "quete va-voir-ail-leurs-si-j-y-suis encours e2",
+      "accueil": "Bonjour ! C'est moi."
+    },
+    "ami-de-gus": {
+      "nom": "L'autre bout du champ", "titre": "n'a pas de nez", "carte": "ail-leurs", "dessin": "safran-tome", "quand": "quete va-voir-ail-leurs-si-j-y-suis faite",
+      "accueil": "(Il est à un doigt de Gus Dail. Ils parlent tous les deux en même temps.) Je n'ai pas compris un mot depuis ce matin. C'est merveilleux.",
+      "adieu": "(Les laisser entre eux.)"
+    },
+    "chef-ra-thon": {
+      "nom": "Le chef des Ra-thons", "titre": "S'ENTEND DE LOIN", "carte": "gue-a-pain", "dessin": "ra-thon-laveur", "quand": "quete baisse-d-un-thon encours e2",
+      "accueil": "QUOI ?"
+    },
+    "petit-ra-thon": {
+      "nom": "Un petit Ra-thon laveur", "titre": "les pattes très propres", "carte": "cheveu-sur-la-soupe", "dessin": "ra-thon-laveur", "quand": "non quete lave-c-est-pese faite",
+      "accueil": "(Il frotte quelque chose dans la soupe, avec beaucoup de soin. Il n'y a rien entre ses pattes.)",
+      "adieu": "Garde-les au sec."
+    }
+  },
+
+  "chapitre": {
+    "resume": "Au bayou, on baisse tous les prix, mais plus personne ne baisse le feu. La soupe monte, les maisons montent, et quelqu'un tient le bouton de l'autre côté.",
+    "offre": [
+      "> Ça déborde, ton bayou.",
+      "(Elle parle très bas. Tout le monde se penche.) Ils ont tout baissé. Le prix de l'huile. Le prix du riz. (Elle remue.) La seule chose qu'ils ne baissent pas, c'est le feu.",
+      "> Alors la soupe monte ?",
+      "Et nous avec. Avant, j'habitais au rez-de-chaussée. J'ai déménagé deux fois. (Elle montre l'escalier.) Dans la même maison.",
+      "> Au moins, elle est cuite.",
+      "Cuite, oui. À gros bouillons, tout est cuit, et rien n'a de goût. (Elle pose sa louche.) Une soupe, ça ne se crie pas. … Il y a un bouton, sur la place. On tire dessus à midi. Viens tirer avec nous.",
+      "> Je retrousse mes manches.", "> J'aime bien les étages."
+    ],
+    "tot": "Tu n'es pas encore à point, mon petit. Reviens dans deux pot-au-feu.",
+    "encours": "Ça bout toujours. (Elle remue, sans se presser.) J'ai connu pire. … Non. Mais j'ai connu long.",
+    "etapes": [
+      { "faire": "parler bouton", "texte": "Sur la place de La Nouvelle-Aïoléans, tirer sur le Bouton de Fièvre avec tout le village. Il est coincé au maximum depuis deux étages.",
+        "dit": [
+          "(Un bouton de cuivre, haut comme une armoire, planté dans un mur. Autour du bouton, une corde. Au bout de la corde, tout le village.) « Oh ! », dit Louise Iane, du balcon. « Hisse ! », dit la place.",
+          ">! (Tirer vers la droite.) | (Ça tourne ! Un beau geste, bien franc. Dans ton dos, la soupe monte d'une marche. C'était l'autre sens.) | (Présenter tes excuses à la marche.)",
+          "> (Tirer vers la gauche.)",
+          "(Ça grince. Le bouton recule d'un cran. Un seul. La soupe se tait. Plus personne n'ose respirer. Et, de l'autre côté du mur, une très grosse voix fait : « Hein ? »)",
+          "> … Il y a quelqu'un ?",
+          "(Clac. Le bouton repart à fond, et la corde avec, et le village avec la corde. On repêche trois chapeaux, le boulanger, et une trace de patte, en huile d'olive, large comme un plat à gratin.)",
+          "> Quelqu'un tient l'autre bout.",
+          "(La trace flotte. Une autre la suit, puis une autre, vers le nord. De l'huile première pression. Ça se suit très bien.)",
+          "> (Suivre l'huile.)"
+        ] },
+      { "faire": ["visiter mangegrove", "tuer grondin-grognon x2"], "texte": "Les traces d'huile traversent La Mangegrove. Deux Grondins-grognons ont glissé dessus. Ça les a mis de mauvaise humeur. Enfin, on suppose que c'est ça." },
+      { "faire": "parler compagnon-du-tour", "texte": "L'huile redescend le Mississi-Pissaladière. Au milieu du fleuve, un vieux croûton avance à reculons. Dessus, il y a le Compagnon du Tour, qui souffle.",
+        "dit": [
+          "(Debout sur son croûton, il gonfle les joues, et il souffle sur le bayou. Chaque fois, le croûton recule d'un mètre.) Je suis venu… fff… pour souffler… fff… un peu !",
+          "> Sur tout le bayou ?",
+          "Elle est brûlante ! (Il trempe sa cuillère. Il goûte. Toute sa figure se plie en quatre.) … Et elle n'a goût de rien. Encore un petit coup. J'ai presque fini ce bord-là.",
+          "> Et ta phrase ? « On peut très bien dîner sans… »",
+          "Je l'ai TROUVÉE ! La fin ! Ce matin, tout entière ! J'ai eu si peur de la perdre que je l'ai confiée à un messager. Il galope déjà vers la Steppe.",
+          "> Alors, c'était quoi ?",
+          "C'était… (Il cherche. Il regarde dans sa cuillère.) … Elle est en lieu sûr.",
+          "> … Tu n'as pas vu quelqu'un de très gros ?",
+          "Un monsieur vert, avec des bidons ? Il a ouvert une bouche ! Mais une BOUCHE ! Moi, j'avais fait tomber ma cuillère, juste sous son menton. Je l'ai ramassée. Et quand je me suis relevé… (Il se gratte la tête.) … il n'y avait plus d'arbres.",
+          "> Plus d'arbres. Sauf sous le menton.",
+          "C'est là qu'on était le mieux ! Il est rentré chez lui : la grande porte, là-bas, avec des dents. Moi, je rattrape mon messager. Droit devant ! (Il souffle. Il part en arrière.)",
+          "> (Lui faire signe. Longtemps. Il recule très lentement.)"
+        ] },
+      { "faire": "parler abdon-minal", "texte": "À la Cour des Grands Formats, gagner une Clé de bras contre Abdon Minal. Au bras de fer, forcément. En autant d'essais qu'il faudra.",
+        "dit": [
+          "Une Clé de bras ? Ça se gagne avec le bras. (Il pose le coude sur un bidon d'huile. Le bidon s'aplatit.) Prêt ? Une série. Et un…",
+          ">! (Pousser de toutes tes forces.) | (Sa main ne bouge pas. Toi, si. Tu fais le tour du bidon, et tu te retrouves assis de l'autre côté.) Joli ! Encore ? | (Revenir. Par le même chemin.)",
+          "> (Tenir bon. Et compter avec lui.)",
+          ">! (Pousser à deux mains, avec un pied.) | (Il regarde ton pied avec beaucoup d'intérêt.) Tiens. Moi, je néglige toujours les pieds. | (Récupérer ton pied.)",
+          "… six. Sept. (Une veine fait le tour de son front.) Huit. Neuf. Et… DIX ! On souffle ! (Il souffle. Sa main se pose sur le bidon, toute molle, sous la tienne.)",
+          "> … Gagné ?",
+          "Mais… c'était la PAUSE ! Personne ne gagne pendant la pause ! (Il regarde sa main. Il la regarde encore.) … Personne n'avait jamais tenu jusqu'à la pause.",
+          "> Tu pousses fort. Tu t'arrêtes bien, aussi.",
+          "(Il devient rouge, par séries.) Douze ans que j'apprends aux gens à forcer. (Il te tend la clé.) Et ça, s'arrêter… ça se travaille ?",
+          "> Dix minutes par jour. Assis. {donner cle-de-bras}"
+        ] },
+      { "faire": "donjon", "texte": "Traverser l'Entrepôt-Marécage, et faire lâcher le bouton au Costaud-Croc. Il a la main lourde, le bras court et la dent facile." }
+    ],
+    "rendue": [
+      "(Plus personne ne tient l'autre bout. Mamie Jote pose un doigt sur le bouton. Un seul. Il tourne. La soupe descend, marche après marche. On revoit des portes.)",
+      "> Feu doux ?",
+      "(La flamme rapetisse. Elle devient bleue. Elle devient toute petite. Pfuit.) … Oh. (Le bayou ne fait plus un bruit. Personne, ici, ne l'avait jamais entendu se taire.)",
+      "> (Te pencher. Il reste une braise.)",
+      "(Derrière toi, Abdon Minal gonfle la poitrine. Une série de dix. Elle lui met sa louche devant la bouche.) Pas comme ça, mon grand. Comme sur la cuillère d'un petit.",
+      "> (Souffler. Tout doucement.)",
+      "(La braise rougit. Elle hésite. Puis une flamme se lève, si petite que tout le village baisse la voix. Et du fond de la marmite monte une bulle. Une seule. Elle prend son temps. Elle éclate : ting.)",
+      "> (Tendre la louche.)",
+      "(Dedans, un soufflé de porcelaine, gros comme un ongle. Il ne pèse rien.) La Fève du Soufflé… Elle attendait quelqu'un qui souffle sans éteindre.",
+      "> Et la soupe, elle sera prête quand ?",
+      "(Elle écoute. Ça frémit. Elle tire une chaise, puis une autre.) Ce soir. Ou demain. (Elle s'installe.) … C'est fait exprès.",
+      "> (Approcher ta chaise du feu.)"
+    ]
+  },
+
+  "secondaires": [
+    {
+      "niveau": 130,
+      "offre": [
+        "> (Reculer d'un pas.)",
+        "(Il avance d'un pas.) J'AI UN SOUCI ! Ce matin, je suis parti voir l'autre bout du champ. Et je ne suis pas revenu !",
+        "> Mais… tu es là.",
+        "C'est bien ce qui m'inquiète ! (Il baisse la voix, sans reculer d'un pouce.) Si je suis ici, qui remue mon aïoli, là-bas ? Un aïoli tout seul, ça tourne en une heure.",
+        "> Je vais voir là-bas si tu y es.", "> Vous devriez vous écrire."
+      ],
+      "tot": "REVIENS PLUS TARD ! Et de plus près !",
+      "encours": "ALORS ? J'y étais ? J'avais bonne mine ?",
+      "etapes": [
+        { "faire": "tuer safran-tome x2", "texte": "Dans la brume d'Ail-Leurs, deux Safran-tômes s'entraînent à ressembler à Gus Dail. L'un a réussi les bottes. L'autre a mis la barbe dans le dos. Les renvoyer se changer." },
+        { "faire": "parler autre-gus", "texte": "À l'autre bout du champ, Gus Dail remue un aïoli. C'est bien lui : son chapeau, sa barbe, sa cuillère. Ou alors, c'est très bien fait.",
+          "dit": [
+            "Bonjour ! C'est moi, Gus Dail. (C'est son chapeau. C'est sa barbe. Il remue l'aïoli, toujours dans le même sens.)",
+            ">! (Lui demander des nouvelles de son père.) | Mon père ? Une grosse tête, un peu piquant, très entouré. Producteurs de père en gousse ! (C'est exactement ce que Gus aurait dit.) | (Chercher autre chose.)",
+            ">! (Lui demander qui il est vraiment.) | Alors là. (Il arrête presque de remuer.) Je suis parti voir ce matin, et depuis, je ne sais plus. (C'est aussi ce que Gus aurait dit.) | (Chercher autre chose.)",
+            "> (T'approcher, nez contre nez.)",
+            "(Il recule. Gus Dail n'a jamais reculé de sa vie.) … C'est l'haleine, hein ? Le chapeau, ça va. La barbe, ça va. Je n'arrive pas à faire l'haleine.",
+            "> Pourquoi lui ?",
+            "(La barbe s'efface. Les bottes aussi. Il reste un petit Safran-tôme, qui tient la cuillère à deux mains.) Lui, quand il se perd, on envoie quelqu'un. Moi, personne ne va jamais voir là-bas si j'y suis.",
+            "> Tu y es. J'ai vu. Viens, et n'arrête pas de remuer."
+          ] },
+        { "faire": "parler gus-dail", "texte": "Ramener l'autre bout du champ à Gus Dail : un fantôme, un bol, et une cuillère qui tourne. Marcher sans à-coups. L'aïoli n'aime pas les surprises.",
+          "dit": [
+            "C'EST DONC MOI ! (Il est à un doigt du fantôme.) Je me voyais plus grand.",
+            "> Regarde. Il ne recule plus.",
+            "(Gus avance. Il avance encore. Il finit par passer au travers.) Il ne recule PAS ! Mais… tu ne sens rien ?",
+            "> C'est un fantôme. Il n'a pas de nez.",
+            "(Gus ouvre la bouche. Pour la première fois, il n'en sort rien.) … Alors, on pourrait… parler ? De près ? Longtemps ? (Le fantôme a déjà tiré une chaise.)",
+            "> Et l'aïoli ?",
+            "(Il trempe un doigt. Il ferme les yeux.) Il n'a pas tourné. (Il regarde l'autre, tout au bout de son nez.) Et demain, tu iras voir là-bas si j'y suis ? « J'y serai », dit le fantôme.",
+            "> (Les laisser. Reculer en souriant.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 131,
+      "offre": [
+        "> On part bientôt, capitaine ?",
+        "Dans un instant ! Tout est prêt : les roues, les cuisines, la poule. (Le bateau penche un peu, comme quelqu'un qui dort debout.) Il ne manque qu'une goutte.",
+        "> Une goutte de quoi ?",
+        "De soupe ! Une goutte, et la vase déborde, et nous flottons. J'ai refait le calcul tous les ans. (Derrière lui, l'équipage regarde très fort une chaîne, qui descend dans la vase.) Il me la faut fraîche, dans une cuillère, et pleine à ras bord.",
+        "> À vos ordres, capitaine.", "> On pourrait descendre et pousser."
+      ],
+      "tot": "On n'embarque pas les mousses avant l'heure. Repos !",
+      "encours": "Elle arrive, cette goutte ? L'équipage trépigne ! (L'équipage fait la sieste, à l'ombre de la poule.)",
+      "etapes": [
+        { "faire": "parler oeil-du-bouillon", "texte": "Aux Yeux-du-Bouillon, demander une goutte au plus grand des yeux. Il ne donne rien à ceux qui regardent ailleurs.",
+          "dit": [
+            "(Un grand rond doré, large comme une table. Une lumière flotte au milieu. Il te regarde. Il attend quelque chose.)",
+            ">! (Lui raconter une histoire triste.) | (Il écoute poliment, jusqu'au bout. Il en a vu d'autres : ici, toutes les histoires finissent dans la soupe.) | (Essayer autrement.)",
+            "> (Le regarder, sans cligner.)",
+            "(Une bulle passe, au loin. Il ne cligne pas. Toi non plus. La lumière baisse un peu sur le bayou.)",
+            "> (Ne pas cligner.)",
+            "(On voit des choses, là-dedans. Des cuisines. Des dimanches. Quelqu'un qui te ressemble, sur un tabouret trop haut, et qui attend que ça refroidisse.)",
+            "> (Ne pas cligner. Surtout pas maintenant.)",
+            "(Ça pique. On ne sait pas lequel des deux a commencé. Ploc. Dans ta cuillère, il y a une goutte, toute ronde, toute dorée.)",
+            "> C'est la vapeur. {donner la-goutte-qui-manque}"
+          ] },
+        { "faire": "tuer moulestique x3", "texte": "Porter la goutte jusqu'au bateau, à petits pas, la langue un peu sortie. Trois Moulestiques l'ont vue passer. Ils ont déjà déplié leurs pailles." },
+        { "faire": "rapporter la-goutte-qui-manque a capitaine-larouille", "texte": "Monter à bord du Bateau à Aubergines sans renverser la goutte. Tout l'équipage retient son souffle. La poule aussi.",
+          "dit": [
+            "(Il ôte sa casquette. Il prend la cuillère.) Messieurs. Madame la poule. Trente ans que nous attendons ce moment. (Il penche la cuillère.) … Ploc.",
+            "> (Attendre.)",
+            "(Rien. Puis quelque chose craque. Le pont frissonne. Le bateau avance d'un doigt. D'un seul. Sous la vase, la chaîne de l'ancre fait « gling ».) NOUS VOGUONS !",
+            ">! Capitaine… et l'ancre ? | (Tout l'équipage te fait « chut », de trente façons différentes.) Vous disiez, matelot ? | (Regarder l'équipage. Regarder le capitaine.)",
+            "> Quelle vitesse, capitaine !",
+            "(On court partout. On agite des mouchoirs. La rive ne bouge pas, mais elle y met du sien. Il se penche à ton oreille.) … Je sais, pour l'ancre.",
+            "> Depuis quand ?",
+            "Depuis trente ans. (Il regarde les mouchoirs, les matelots, la poule.) Où veux-tu que j'aille ? Ils sont tous là. (Il se redresse.) EN AVANT, TOUTE !",
+            "> (Agiter un mouchoir.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 132,
+      "offre": [
+        "> Il est tout mou, ce croûton.",
+        "Tout est mou ! Les croûtons, les biscottes, le grille-pain ! Une bande de Ra-thons laveurs vient la nuit. Ils prennent la marchandise, ils la rincent dans la soupe… et ils la REMETTENT EN RAYON.",
+        "> Ils rapportent ce qu'ils volent ?",
+        "Bien rangé ! Je ne peux même pas me plaindre. J'ai voulu parler à leur chef, mais il parle si fort que j'y ai laissé un volet. Va donc lui dire de baisser d'un ton. Je te mets une nouvelle de côté.",
+        "> Je vais négocier.", "> Une biscotte molle, c'est une éponge."
+      ],
+      "tot": "Trop tôt ! Ta nouvelle n'est pas encore arrivée.",
+      "encours": "(Le panier descend. Dedans, une biscotte fait une flaque.) Toujours pas d'accord avec eux ? Je les entends d'ici. TOUT LE MONDE les entend d'ici.",
+      "etapes": [
+        { "faire": ["tuer rascasse-tete x2", "parler mamie-jote"], "texte": "À force d'entendre le chef, deux Rascasses-têtes ont mal à la tête, et elles sont tout en tête. Les calmer. Puis demander à Mamie Jote comment elle fait, elle, pour qu'on l'écoute.",
+          "attend": "(Elle dit quelque chose. Au loin, deux Rascasses-têtes gémissent plus fort qu'elle.)",
+          "dit": [
+            "(Ses lèvres bougent. Tu n'entends rien.)",
+            "> Comment ?",
+            "(Elle recommence. Un peu plus bas.)",
+            "> Pardon ?",
+            "(Encore plus bas. Tu es à genoux sur la table, l'oreille dans sa louche.) … Je disais : tu vois ?",
+            "> … Oh.",
+            "Quand quelqu'un crie, on recule. Quand il parle bas, on s'approche. (Elle te rend ta chaise.) Ça marche avec les gens, avec les oignons, et avec le feu.",
+            "> (Dire merci. Très bas.)"
+          ] },
+        { "faire": "parler chef-ra-thon", "texte": "Au Gué-à-Pain, négocier avec le chef des Ra-thons laveurs, jusqu'à ce qu'il baisse d'un thon.",
+          "dit": [
+            "BONJOUR ! C'EST POUR UN RINÇAGE ? (Ton chapeau s'envole. Derrière lui, douze Ra-thons s'accrochent les uns aux autres.)",
+            ">! VOUS LAVEZ TROP ! | AH NON ! ON NE LAVE JAMAIS TROP ! (Il a crié plus fort. Il crie toujours plus fort. C'est pour ça qu'il est chef.) | (Ramasser ton chapeau. Respirer.)",
+            "> Vous lavez trop.",
+            "QU'EST-CE QUE TU DIS ? (Il fait un pas vers toi.)",
+            "> (Plus bas.) Les croûtons. Ils sont tout mous.",
+            "Mous ? Quels croûtons ? (Il a baissé d'un thon. Derrière, les douze se lâchent, un par un.)",
+            "> (Encore plus bas.) Ceux de Louise Iane.",
+            "(Il est tout près, maintenant. Il chuchote.) Mais on les LAVE. On rend service. On remet même les étiquettes dans le bon sens. (Il tortille sa queue.) Et personne ne dit jamais merci. Pourtant, je demande fort.",
+            "> (Dans son oreille.) Merci.",
+            "(Un grand silence. On entend une goutte tomber d'une moustache.) … C'est joli, dit comme ça.",
+            "> (Lui serrer la patte. Elle est très propre.)"
+          ] },
+        { "faire": "parler louise-iane", "texte": "Retourner sous le balcon de Louise Iane. Le chef est déjà passé. Personne ne l'a entendu.", "dit": [
+        "Il est passé ! Le chef ! Il a dit pardon. Enfin, je crois : je n'ai rien entendu. J'ai lu sur ses moustaches.",
+        "> Et les croûtons mous ?",
+        "Vendus ! Sur l'étiquette, j'ai mis « déjà trempés ». Deux fois le prix. On fait la queue jusqu'au quai. (Le panier descend, avec un gros savon.) Tiens, porte-leur ça. C'est leur part.",
+        "> Ils vont le laver, ton savon.",
+        "J'y compte bien. Ça les occupera jusqu'à dimanche. (Le panier remonte, s'arrête, redescend.) Et ta nouvelle ! J'allais oublier. (Elle chuchote.) … La poule du capitaine a pondu.",
+        "> Un SEUL ?"
+        ] }
+      ]
+    },
+    {
+      "titre": "Lavé, c'est pesé", "donneur": "petit-ra-thon", "niveau": 134,
+      "resume": "Un petit Ra-thon laveur n'a jamais mangé un croûton de sa vie. Il le lave d'abord, parce que c'est plus propre. Et après, il n'y a plus de croûton. Il ne comprend pas. Il recommence.",
+      "offre": [
+        "> Tu as perdu quelque chose ?",
+        "(Il regarde ses pattes. Elles sont très propres, et très vides.) J'avais un croûton. Je l'ai lavé. Il est parti.",
+        "> Il a fondu.",
+        "Non, non. Il était LÀ. (Il retourne une patte, puis l'autre. Il regarde dessous.) C'est toujours pareil. Je crois que je n'ai pas de chance avec les croûtons. Tu n'en aurais pas un ? … Ou sept ?",
+        "> Je t'en trouve sept.", "> Essaie avec un caillou."
+      ],
+      "tot": "Reviens quand tu auras les mains propres.",
+      "encours": "En attendant, je me suis lavé les pattes. Elles, elles restent. C'est bizarre.",
+      "etapes": [
+        { "faire": "tuer croutale x3", "texte": "Une Croûtale contrariée sème de beaux croûtons bien secs. En contrarier trois, et en ramasser sept. Ne pas en manger un en route : ça se verrait." },
+        { "faire": "parler petit-ra-thon", "texte": "Porter les sept croûtons au Cheveu-sur-la-Soupe, bien au sec, au-dessus de la tête. Les lui tendre un par un. Garder espoir.",
+          "dit": [
+            "(Tu lui tends le premier. Il le prend à deux pattes. Il le lave. Il regarde ses pattes.) … Oh.",
+            "> (Tendre le deuxième.)",
+            "(Celui-là, il le frotte bien derrière.) … Oh.",
+            "> (Tendre le troisième, le quatrième et le cinquième.)",
+            "… Oh. … Oh. (Le cinquième, il le lave très vite, pour le surprendre.) … Oh.",
+            "> (Tendre le sixième.)",
+            "(Il ne le lave pas. Il le regarde longtemps. Il ouvre la bouche. Il s'arrête : dessus, il y a une poussière. Plouf.) … Oh.",
+            "> Il en reste un. C'est le dernier.",
+            "(Il le prend. Il réfléchit très fort. Et il te le rend.) À toi. Montre-moi comment tu fais.",
+            ">! (Le porter à ta bouche.) | (Il pousse un petit cri.) Tu ne l'as pas LAVÉ ! | (Le ressortir. S'excuser.)",
+            "> (Le tremper dans la soupe.)",
+            "(Il fond. Tu regardes tes mains. Il regarde tes mains. Un sourire lui pousse, d'une oreille à l'autre.) TOI AUSSI ! Ça te le fait AUSSI !",
+            "> … Oh. {donner ra-thon-laveur}"
+          ] }
+      ]
+    }
+  ],
+  "succes": { "liberee": "Souffler un peu", "bestiaire": "Bouillon de culture", "cartes": "Le tour du bol", "panoplie": "Soupe-irant officiel", "quetes": "La soupe est pleine" }
+}

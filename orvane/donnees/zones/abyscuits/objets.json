@@ -1,0 +1,410 @@
+[
+  {
+    "id": "lacet-de-reglisse",
+    "nom": "Lacet de réglisse",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 125,
+    "prix": 300,
+    "texte": "On le noue, on le lèche, il se dénoue. On recommence. Ça occupe.",
+    "icone": { "forme": "ficelle", "couleurs": ["#1D1A20", "#4A4552"] }
+  },
+  {
+    "id": "mue-briochee",
+    "nom": "Mue briochée",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 125,
+    "prix": 300,
+    "texte": "Il y avait quelque chose dessous. Il n'y a plus rien dessous. C'est pire.",
+    "icone": { "forme": "mue", "couleurs": ["#D9A441", "#3A3F5C"] }
+  },
+  {
+    "id": "arete-ensaurcelee",
+    "nom": "Arête ensaurcelée",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 125,
+    "prix": 300,
+    "texte": "On la plante, on récite, et le voisin sent le poisson jusqu'à dimanche.",
+    "icone": { "forme": "arete", "couleurs": ["#B57A3C", "#F1DDB5"] }
+  },
+  {
+    "id": "gelee-royale-des-fonds",
+    "nom": "Gelée royale des fonds",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 125,
+    "prix": 300,
+    "texte": "Elle a une couronne, un trône, et elle tremble dès qu'on frappe à la porte.",
+    "icone": { "forme": "confiture-pot", "couleurs": ["#63E6D2", "#B3243A"] }
+  },
+  {
+    "id": "piquant-tout-mou",
+    "nom": "Piquant tout mou",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 125,
+    "prix": 300,
+    "texte": "On s'attendait à se piquer. On s'est attendri.",
+    "icone": { "forme": "bonbon", "couleurs": ["#7B4A2B", "#FFF6EC"] }
+  },
+  {
+    "id": "encre-marbree",
+    "nom": "Encre marbrée",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 128,
+    "prix": 920,
+    "texte": "On écrit au chocolat, on signe à la vanille. Les notaires en redemandent.",
+    "icone": { "forme": "encre", "couleurs": ["#3A2217", "#F0DDB8"] }
+  },
+  {
+    "id": "dent-de-gros",
+    "nom": "Dent de gros",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 128,
+    "prix": 1840,
+    "texte": "Elle n'est pas vendue seule. Il en manque onze.",
+    "icone": { "forme": "croc", "couleurs": ["#F3EBDD", "#A8B7BE"] }
+  },
+  {
+    "id": "langue-de-poisson-chat",
+    "nom": "Langue de poisson-chat",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 122,
+    "prix": 145,
+    "texte": "Elle râpe un peu. Trempée dans le thé, elle ronronne.",
+    "icone": { "forme": "biscuit", "couleurs": ["#EBCB8B", "#B8793A"] }
+  },
+  {
+    "id": "grain-de-malt-de-mer",
+    "nom": "Grain de malt de mer",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 124,
+    "prix": 145,
+    "texte": "Il donne le tournis. Le pain qu'on en fait lève d'un seul côté.",
+    "icone": { "forme": "epis", "couleurs": ["#D9B25A", "#63E6D2"] }
+  },
+  {
+    "id": "eclat-de-sucre-coule",
+    "nom": "Éclat de sucre coulé",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 126,
+    "prix": 150,
+    "texte": "Il a touché le fond. Il a trouvé ça joli, et il est resté.",
+    "icone": { "forme": "gemme", "couleurs": ["#8FE3DC"] }
+  },
+  {
+    "id": "groseille-a-maquereau",
+    "nom": "Groseille à maquereau",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 128,
+    "prix": 155,
+    "texte": "Verte, ronde, acide. Le maquereau dit qu'il n'a rien à voir là-dedans. Il insiste.",
+    "icone": { "forme": "baies", "couleurs": ["#A9C76B"] }
+  },
+  {
+    "id": "cle-de-douze",
+    "nom": "Clé de douze",
+    "type": "cle",
+    "niveau": 127,
+    "prix": 1510,
+    "texte": "Elle ouvre tout ce qui va par douze. À la treizième porte, il faut frapper.",
+    "icone": { "forme": "cle", "couleurs": ["#63E6D2", "#07192B"] }
+  },
+  {
+    "id": "casserole-de-plongee",
+    "nom": "Casserole de plongée",
+    "type": "equipement",
+    "niveau": 127,
+    "prix": 6100,
+    "texte": "Le manche devant, ou le manche derrière ? Il y a deux écoles. Elles ne se parlent plus.",
+    "icone": { "forme": "casque", "couleurs": ["#1B5A73", "#D8A25C"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "T": [50, 76], "rideau": [8, 13], "levure": [12, 19] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-grand-bleu-de-travail",
+      "apparence": { "forme": "casque", "couleurs": ["#1B5A73", "#D8A25C"] }
+    }
+  },
+  {
+    "id": "l-impermea-beurre",
+    "nom": "L'Imperméa-beurre",
+    "type": "equipement",
+    "niveau": 128,
+    "prix": 6100,
+    "texte": "La pluie glisse dessus. Les poignées de porte aussi.",
+    "icone": { "forme": "cape", "couleurs": ["#1B5A73", "#D8A25C"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "T": [50, 77], "rideau": [8, 13], "victuailles": [125, 192] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-grand-bleu-de-travail",
+      "apparence": { "forme": "cape", "couleurs": ["#1B5A73", "#D8A25C"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "perle-de-culture-generale",
+    "nom": "Perle de culture générale",
+    "type": "equipement",
+    "niveau": 126,
+    "prix": 6000,
+    "texte": "Elle connaît la capitale de tous les fromages. Elle attend qu'on le lui demande.",
+    "icone": { "forme": "medaille", "couleurs": ["#1B5A73", "#D8A25C"] },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "T": [49, 76], "rideau": [8, 13], "coupDeMaitre": [3, 5] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-grand-bleu-de-travail"
+    }
+  },
+  {
+    "id": "anneau-mone",
+    "nom": "Anneau-mone",
+    "type": "equipement",
+    "niveau": 124,
+    "prix": 5800,
+    "texte": "Elle chatouille un peu. Un petit poisson habite déjà dedans : on frappe avant d'entrer le doigt.",
+    "icone": { "forme": "anneau", "couleurs": ["#1B5A73", "#D8A25C"] },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "T": [73, 112], "rideau": [8, 12] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-grand-bleu-de-travail"
+    }
+  },
+  {
+    "id": "ceinture-de-plomb-cake",
+    "nom": "Ceinture de plomb-cake",
+    "type": "equipement",
+    "niveau": 123,
+    "prix": 5800,
+    "texte": "Pour descendre, on l'attache. Pour remonter, on la mange.",
+    "icone": { "forme": "ceinture", "couleurs": ["#1B5A73", "#D8A25C"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "T": [48, 74], "rideau": [16, 25] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-grand-bleu-de-travail",
+      "apparence": { "forme": "ceinture", "couleurs": ["#1B5A73", "#D8A25C"] }
+    }
+  },
+  {
+    "id": "palmiers-de-plongee",
+    "nom": "Palmiers de plongée",
+    "type": "equipement",
+    "niveau": 122,
+    "prix": 5700,
+    "texte": "Croustillants au départ. Au bout de dix brasses, on nage dans la compote.",
+    "icone": { "forme": "espadrilles", "couleurs": ["#1B5A73", "#D8A25C"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "T": [18, 27], "rideau": [3, 5], "ouverture": [44, 68], "pas": [1, 1] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-grand-bleu-de-travail",
+      "apparence": { "forme": "espadrilles", "couleurs": ["#1B5A73", "#D8A25C"] }
+    }
+  },
+  {
+    "id": "bonnet-de-bain-marie",
+    "nom": "Bonnet de bain-marie",
+    "type": "equipement",
+    "niveau": 128,
+    "prix": 9200,
+    "texte": "Il garde la tête au chaud, sans jamais la faire bouillir.",
+    "icone": { "forme": "bonnet", "couleurs": ["#35566B", "#C9D3D6"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "E": [55, 84], "levure": [27, 42] },
+      "qualite": "boss",
+      "panoplie": "panoplie-cachalot-de-consolation",
+      "apparence": { "forme": "bonnet", "couleurs": ["#35566B", "#C9D3D6"] }
+    }
+  },
+  {
+    "id": "cape-au-large",
+    "nom": "Cape au large",
+    "type": "equipement",
+    "niveau": 128,
+    "prix": 9200,
+    "texte": "Elle claque au vent, même sous l'eau. Personne n'ose le lui faire remarquer.",
+    "icone": { "forme": "cape", "couleurs": ["#35566B", "#C9D3D6"] },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "E": [55, 84], "levure": [14, 21], "victuailles": [136, 209] },
+      "qualite": "boss",
+      "panoplie": "panoplie-cachalot-de-consolation",
+      "apparence": { "forme": "cape", "couleurs": ["#35566B", "#C9D3D6"] }
+    }
+  },
+  {
+    "id": "l-ambre-gri-gri",
+    "nom": "L'Ambre gri-gri",
+    "type": "equipement",
+    "niveau": 128,
+    "prix": 9200,
+    "texte": "Ça vient d'un cachalot. N'en demande pas plus. Ça porte bonheur.",
+    "icone": { "forme": "collier", "couleurs": ["#35566B", "#C9D3D6"] },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "E": [21, 32], "levure": [5, 8], "coupDeMaitre": [1, 2], "cm": [1, 1] },
+      "qualite": "boss",
+      "panoplie": "panoplie-cachalot-de-consolation"
+    }
+  },
+  {
+    "id": "le-harpon-neuf",
+    "nom": "Le Harpon-Neuf",
+    "type": "equipement",
+    "niveau": 128,
+    "prix": 9200,
+    "texte": "Flambant neuf depuis quatre cents ans.",
+    "icone": { "forme": "harpon", "couleurs": ["#35566B", "#C9D3D6"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "E": [82, 125], "levure": [14, 21] },
+      "qualite": "boss",
+      "panoplie": "panoplie-cachalot-de-consolation",
+      "apparence": { "forme": "harpon", "couleurs": ["#35566B", "#C9D3D6"] },
+      "outil": {
+        "famille": "harpon",
+        "attaque": {
+          "id": "le-harpon-neuf.vendu-a-l-unite",
+          "nom": "Vendu à l'unité",
+          "emplacement": 0,
+          "niveau": 128,
+          "element": "E",
+          "cm": 4,
+          "rayon": { "min": 2, "max": 5, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "E", "puissance": 2.05 }],
+          "texte": "Un seul coup. On a pris le temps de le choisir."
+        }
+      }
+    }
+  },
+  {
+    "id": "hippo-campagne",
+    "nom": "Hippo-campagne",
+    "type": "equipement",
+    "niveau": 124,
+    "prix": 4400,
+    "texte": "Il va au pas, au trot, et au courant. S'il voit une vache, prévois cinq minutes.",
+    "icone": { "forme": "monture", "couleurs": ["#63E6D2", "#0F4254"] },
+    "equipement": {
+      "emplacement": "monture",
+      "stats": { "victuailles": [147, 225], "ouverture": [74, 113] },
+      "qualite": "soigne",
+      "monture": { "dessin": "hippo-campagne", "vitesse": 1.6 }
+    }
+  },
+  {
+    "id": "secret-en-bocal",
+    "nom": "Secret en bocal",
+    "texte": "Il gratte au couvercle. Il a presque fini de se retenir.",
+    "type": "quete",
+    "niveau": 126,
+    "prix": 0,
+    "icone": { "forme": "conserve", "couleurs": ["#9FBF6A", "#F4E9C6"] }
+  },
+  {
+    "id": "pain-d-abysses",
+    "nom": "Pain d'abysses",
+    "texte": "Un pain d'épices descendu un peu trop bas. Il en est remonté moelleux, et il parle peu.",
+    "type": "consommable",
+    "niveau": 122,
+    "prix": 170,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#D8A25C", "#F3E0BE"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 198 }], "parCombat": 3 }
+  },
+  {
+    "id": "soupe-de-grand-fond",
+    "nom": "Soupe de grand fond",
+    "texte": "On descend la louche avec une corde. Certains soirs, elle remonte pleine.",
+    "type": "consommable",
+    "niveau": 124,
+    "prix": 290,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#D8A25C", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 823 }] }
+  },
+  {
+    "id": "plat-de-raie-sistance",
+    "nom": "Plat de raie-sistance",
+    "texte": "On lui a tout fait : le four, le beurre, les câpres. Il tient bon.",
+    "type": "consommable",
+    "niveau": 126,
+    "prix": 600,
+    "icone": { "forme": "tarte", "couleurs": ["#D8A25C", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "conservation", "valeur": 4, "minutes": 12 }] }
+  },
+  {
+    "id": "rouleau-de-haute-mer",
+    "nom": "Rouleau de haute mer",
+    "type": "equipement",
+    "niveau": 123,
+    "prix": 4300,
+    "texte": "Il arrive de loin, il gonfle, et il étale tout le monde.",
+    "icone": { "forme": "rouleau", "couleurs": ["#63E6D2", "#D8A25C"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "T": [66, 101], "levure": [11, 17] },
+      "qualite": "soigne",
+      "apparence": { "forme": "rouleau", "couleurs": ["#63E6D2", "#D8A25C"] },
+      "outil": {
+        "famille": "rouleau",
+        "attaque": {
+          "id": "rouleau-de-haute-mer.coup-de-rouleau",
+          "nom": "Coup de rouleau",
+          "emplacement": 0,
+          "niveau": 123,
+          "element": "T",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "travers", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 2 }],
+          "texte": "Un aller-retour bien à plat."
+        }
+      }
+    }
+  },
+  {
+    "id": "mariniere-a-la-mariniere",
+    "nom": "Marinière à la marinière",
+    "type": "equipement",
+    "niveau": 125,
+    "prix": 4400,
+    "texte": "Des rayures, du persil, et un fond de vin blanc. Se porte avec des frites.",
+    "icone": { "forme": "tunique", "couleurs": ["#63E6D2", "#D8A25C"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "C": [44, 68], "victuailles": [222, 341] },
+      "qualite": "soigne",
+      "apparence": { "forme": "tunique", "couleurs": ["#63E6D2", "#D8A25C"], "motif": "rayures" }
+    }
+  }
+]

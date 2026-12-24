@@ -24,7 +24,7 @@ export function verifierComptes(x: Contexte): void {
       for (const m of adversaires(k)) { present(c.monstres, m, 'le monstre', 'monstres'); present(c.objets, m.ressource, 'la ressource', 'objets'); }
       // Un invité arrive avec la mécanique de son boss, ou prête ses traits à un Commis.
       const traits = new Set([...c.monstres.values(), ...c.boss.values()].flatMap(m => (m.sain && m.zone === zone ? m.def.sorts.flatMap(s => s.effets.map(b => b.commis?.dessin)) : [])));
-      if (bossDe(k).some(b => x.mecaniques.includes(b.id))) for (const m of k.invites ?? []) if (!traits.has(m.id)) present(c.monstres, m, 'l\'invité', 'monstres', `Décris-le avec son boss, dans docs/boss/${bossDe(k)[0]!.id}.json (« invites »).`);
+      if (bossDe(k).some(b => x.mecaniques.includes(b.id))) for (const m of k.invites ?? []) if (!m.auSol && !traits.has(m.id)) present(c.monstres, m, 'l\'invité', 'monstres', `Décris-le avec son boss, dans docs/boss/${bossDe(k)[0]!.id}.json (« invites »).`);
       for (const b of bossDe(k)) { present(c.boss, b, 'le boss', 'boss'); present(c.objets, b.ressource, 'la ressource du boss', 'objets'); }
       for (const p of k.recoltes ?? []) { present(c.recoltes, p, 'le point de récolte', 'recoltes'); present(c.objets, p.objet, 'la récolte', 'objets'); }
       for (const p of k.cartes ?? []) present(c.cartes, p, 'la carte', 'zone');

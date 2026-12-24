@@ -1,0 +1,203 @@
+[
+  {
+    "id": "petit-a-petit-l-oiseau-fait-son-prix",
+    "nom": "Petit à petit, l'oiseau fait son prix",
+    "type": "principale",
+    "zone": "grand-etal",
+    "niveau": 12,
+    "donneur": "mere-fournil",
+    "prealables": [{ "type": "quete", "quete": "rendre-son-tablier", "etat": "faite" }],
+    "resume": "Chaque matin, à Grand-Étal, un rideau de plus refuse de se lever. Mère Fournil a écrit aux huit maîtres de la Corporation. À toi de porter la lettre, et de trouver qui bouche les serrures.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Tendre la lettre aux maîtres de la Corporation, en commençant ici, par Sacha Rine. Chacun la lit, la corrige et y ajoute une faute. Garder Henri Yettes pour la fin : c'est plus prudent.",
+        "objectifs": [
+          { "type": "visiter", "carte": "grand-etal.ateliers" },
+          { "type": "visiter", "carte": "grand-etal.comptoir" },
+          { "type": "visiter", "carte": "grand-etal.quai" },
+          { "type": "visiter", "carte": "grand-etal.garde-manger" },
+          { "type": "visiter", "carte": "grand-etal.square" },
+          { "type": "visiter", "carte": "grand-etal.arene" }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Aux Halles-Truistes, faire lire la lettre à Henri Yettes. Derrière lui, un rideau refuse de se lever. Il ne l'a pas remarqué : il racontait.",
+        "objectifs": [{ "type": "rapporter", "objet": "lettre-a-la-corporation", "n": 1, "a": "henri-yettes" }],
+        "dialogue": "petit-a-petit-l-oiseau-fait-son-prix.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Sur la place, interroger le Compagnon du Tour. Il est sur le manège. Il faudra le prendre par petits morceaux.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour" }],
+        "dialogue": "petit-a-petit-l-oiseau-fait-son-prix.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Retrouver le Coq-au-Vent, qui cherche le vent à pied. On l'a vu à la Bonne Descente, devant l'escalier. Il y a un courant d'air.",
+        "objectifs": [{ "type": "parler", "pnj": "coq-au-vent" }],
+        "dialogue": "petit-a-petit-l-oiseau-fait-son-prix.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Faire vivre le marché : acheter une chose, en vendre deux, et cuire trois Petits pains pressés chez Eva Lever. L'avoine folle pousse jusque dans la ville. Le sel gris est à l'étal de Sacha Rine.",
+        "objectifs": [
+          { "type": "ville", "geste": "acheter", "n": 1 },
+          { "type": "ville", "geste": "vendre", "n": 2 },
+          { "type": "fabriquer", "objet": "petit-pain-presse", "n": 3 }
+        ]
+      },
+      {
+        "id": "e6",
+        "texte": "Porter les trois Petits pains pressés à Judas Bricot, au Comptoir des Bons Comptes. Il se charge du bruit.",
+        "objectifs": [{ "type": "rapporter", "objet": "petit-pain-presse", "n": 3, "a": "judas-bricot" }],
+        "dialogue": "petit-a-petit-l-oiseau-fait-son-prix.e6"
+      },
+      {
+        "id": "e7",
+        "texte": "Monter tout en haut du beffroi des Halles, et convaincre le Moineau-Prix de nicher plus petit. Garder une miette dans chaque main.",
+        "objectifs": [{ "type": "vaincre-boss", "boss": "moineau-prix" }]
+      },
+      {
+        "id": "e8",
+        "texte": "Retourne voir Mère Fournil.",
+        "objectifs": [{ "type": "parler", "pnj": "mere-fournil" }],
+        "dialogue": "petit-a-petit-l-oiseau-fait-son-prix.e8"
+      }
+    ],
+    "recompenses": {
+      "xp": 1100,
+      "ble": 67,
+      "choix": [
+        { "objet": "heaume-lette", "n": 1 },
+        { "objet": "medaille-de-la-tarte-ronde", "n": 1 },
+        { "objet": "sabots-de-lance-lots", "n": 1 }
+      ],
+      "titre": "Lève la tête"
+    },
+    "chapitre": 2
+  },
+  {
+    "id": "le-diable-est-dans-le-detail",
+    "nom": "Le diable est dans le détail",
+    "type": "secondaire",
+    "zone": "grand-etal",
+    "niveau": 12,
+    "donneur": "judas-bricot",
+    "prealables": [],
+    "resume": "Le Pauvre-Diable a livré huit caisses, et une seule à la bonne porte. Une ficelle, une feuille, une odeur : trouve les petites différences et rends chaque caisse à son maître avant midi.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Rue de la Main-à-la-Pâte, regarder les caisses du Pauvre-Diable, une par une. Une ficelle, une feuille, une odeur.",
+        "objectifs": [{ "type": "parler", "pnj": "pauvre-diable" }],
+        "dialogue": "le-diable-est-dans-le-detail.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Toutes les caisses ont trouvé leur porte. Reste celle de Judas Bricot, au Comptoir. Il paraît que ce n'était pas une erreur.",
+        "objectifs": [{ "type": "parler", "pnj": "judas-bricot" }],
+        "dialogue": "le-diable-est-dans-le-detail.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Une dernière livraison, rue de la Main-à-la-Pâte. Celle-là, personne ne peut se tromper de porte.",
+        "objectifs": [{ "type": "rapporter", "objet": "huile-de-coude", "n": 1, "a": "pauvre-diable" }],
+        "dialogue": "le-diable-est-dans-le-detail.e3"
+      }
+    ],
+    "recompenses": { "xp": 550, "ble": 33, "objets": [{ "objet": "petit-pain-presse", "n": 3 }] }
+  },
+  {
+    "id": "qui-vole-une-frite",
+    "nom": "Qui vole une frite…",
+    "type": "secondaire",
+    "zone": "grand-etal",
+    "niveau": 13,
+    "donneur": "lou-demer",
+    "prealables": [],
+    "resume": "La Mouette-Frite nie tout, la bouche pleine. Remonte la piste des cornets vides, du Quai jusqu'au Square, et tu verras pour quels petits becs elle volait.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Sur le Quai-Dira-t-on, interroger la Mouette-Frite. Elle nie tout, la bouche pleine.",
+        "objectifs": [{ "type": "parler", "pnj": "mouette-frite" }],
+        "dialogue": "qui-vole-une-frite.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Un cornet vide au Comptoir. Un autre au coin de la rue. Le dernier au Square des Racines Carrées, derrière les radis. Finir sur la pointe des sabots.",
+        "objectifs": [{ "type": "visiter", "carte": "grand-etal.comptoir" }, { "type": "parler", "pnj": "mouette-du-square" }],
+        "dialogue": "qui-vole-une-frite.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Retourner au quai, et raconter à Lou Demer où vont ses frites. Ou autre chose. Elle s'en apercevra.",
+        "objectifs": [{ "type": "parler", "pnj": "lou-demer" }],
+        "dialogue": "qui-vole-une-frite.e3"
+      }
+    ],
+    "recompenses": { "xp": 605, "ble": 36, "objets": [{ "objet": "soupe-a-l-oseille", "n": 2 }] }
+  },
+  {
+    "id": "que-le-meilleur-gagne-pain",
+    "nom": "Que le meilleur gagne-pain",
+    "type": "secondaire",
+    "zone": "grand-etal",
+    "niveau": 13,
+    "donneur": "gontran-chelard",
+    "prealables": [],
+    "resume": "Le Concours des Halles est ouvert, et personne n'ose entrer le premier. Gontran Chelard s'en excuse. Joue un match à l'Arène-Claude, et reste dîner.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "À l'Arène-Claude, quatre toques dépassent d'un muret. C'est la brigade des Fonds de Tiroir. Lui proposer d'entrer.",
+        "objectifs": [{ "type": "parler", "pnj": "sam-fepeur" }],
+        "dialogue": "que-le-meilleur-gagne-pain.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Jouer un match au Concours des Halles. Sept personnes regardent, dont deux entre leurs doigts. Pour s'inscrire de nouveau, voir Gontran Chelard.",
+        "objectifs": [{ "type": "ville", "geste": "concours", "n": 1 }]
+      },
+      {
+        "id": "e3",
+        "texte": "Retourner voir Gontran Chelard, à l'Arène-Claude. Gagné ou perdu, il a quelque chose à te donner.",
+        "objectifs": [{ "type": "parler", "pnj": "gontran-chelard" }],
+        "dialogue": "que-le-meilleur-gagne-pain.e3"
+      }
+    ],
+    "recompenses": { "xp": 605, "ble": 36, "objets": [{ "objet": "soupe-a-l-oseille", "n": 2 }], "titre": "Met le couvert" }
+  },
+  {
+    "id": "goute-que-goute",
+    "nom": "Goûte que goûte",
+    "type": "secondaire",
+    "zone": "grand-etal",
+    "niveau": 14,
+    "donneur": "sacha-rine",
+    "prealables": [],
+    "resume": "Un petit chat cherche son artisan. Ou alors, c'est un petit gâteau. Il ne suit que les gens qui goûtent à tout, le même jour, sans jamais dire « j'ai plus faim ».",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Un pâté aux Halles, un fromage à la Cour, une frite au Quai, un beignet au Comptoir, un radis au Square. À chaque fois, dire « encore ». Penser le contraire est permis.",
+        "objectifs": [
+          { "type": "visiter", "carte": "grand-etal.halles" },
+          { "type": "visiter", "carte": "grand-etal.garde-manger" },
+          { "type": "visiter", "carte": "grand-etal.quai" },
+          { "type": "visiter", "carte": "grand-etal.comptoir" },
+          { "type": "visiter", "carte": "grand-etal.square" }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Revenir sur la place, tout doucement, une main sur le ventre. Sous l'arbre à pain, quelqu'un a oublié une petite part de gâteau.",
+        "objectifs": [{ "type": "parler", "pnj": "petite-part" }],
+        "dialogue": "goute-que-goute.e2"
+      }
+    ],
+    "recompenses": { "xp": 665, "ble": 39, "objets": [{ "objet": "tourte-aux-potins", "n": 2 }], "titre": "Bec sucré" }
+  }
+]

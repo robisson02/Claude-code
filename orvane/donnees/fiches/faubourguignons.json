@@ -1,0 +1,430 @@
+{
+  "zone": "faubourguignons",
+  "sousTitre": "Des pavés qui mijotent, un orage qui traîne, et neuf soupes qui n'en font plus qu'une",
+  "arrivee": "Il est cinq heures du soir, et ça sent comme chez quelqu'un. Sur les toits, les couvercles tremblent un peu. L'orage se racle la gorge. Toutes les boutiques ont baissé leur rideau de fer. Un pigeon te propose quand même une affaire.",
+  "style": "ville",
+
+  "monstres": {
+    "pigeon-aux-petits-pois": {
+      "texte": "Trois gobelets, un petit pois, et une voix douce. Il a déjà vendu le même banc à trente passants.",
+      "repliques": ["Rrrou… Une petite partie ? C'est gratuit. Au début."],
+      "sorts": [
+        "Rafale de cosse | 3 cm, 1-4 : degats x3 | Tac, tac, tac : trois petits pois, jusqu'à quatre cases. Il en annonce toujours quatre.",
+        "« Où est le pois ? » | 2 cm, 1-4, cible ennemi, relance 2 : retire 1 cm | Trois gobelets. Tu choisis celui de gauche. C'était celui de droite. Tu perds 1 CM : va lui parler de près."
+      ]
+    },
+    "chat-teaubriand": {
+      "texte": "Un matou de gouttière, épais de quatre doigts. Il dort sur les plaques chaudes, une minute de chaque côté.",
+      "repliques": ["(Il ouvre un œil. Il est encore saignant.)"],
+      "sorts": [
+        "Bien quadrillé | 3 cm : degats x2 | Un coup de griffes dans un sens, un coup dans l'autre. La présentation, c'est important.",
+        "Dans l'épaisseur | 2 cm, soi, relance 3 : +30 conservation 2t | Il fait le gros dos : 30 % de dégâts en moins, jusqu'à la fin de son prochain tour. Garde ton plus beau coup pour après.",
+        "Retomber sur ses pattes | 2 cm, 2-3, cible caseLibre, relance 2 : bond | Il saute jusqu'à trois cases, se reçoit très bien, et vérifie que tu as vu."
+      ]
+    },
+    "poubelle-helene": {
+      "texte": "Nappée de chocolat chaud, elle avale tout ce qui traîne. Si tu ne bouges pas, tu traînes.",
+      "repliques": ["Tu finis pas ? Donne."],
+      "sorts": [
+        "Coup de couvercle | 3 cm : degats | Un grand clac sur les doigts. Il fallait trier avant.",
+        "Nappage | 3 cm, 1-4, relance 2 : pose nappe croix 1 2t entree : retire 1 pas | Une croix de chocolat chaud, pour deux tours. Y entrer coûte 1 Pas : contourne, ou apporte une poire.",
+        "Claquer le couvercle | 2 cm, soi, rond 1 sans-centre, relance 2 : degats 0.4 + pousse 1 | Elle repousse d'une case tous ceux qui se penchaient pour voir. Regarde s'il y a du chocolat derrière toi."
+      ]
+    },
+    "escar-goth": {
+      "texte": "Il porte du noir, une crête de beurre persillé, et une cathédrale. Il a mis trois jours à claquer la porte.",
+      "repliques": ["Tu ne peux pas comprendre. Personne ne rime avec « escargot »."],
+      "sorts": [
+        "Œil au beurre noir | 3 cm : degats | Le tien. Le sien, c'est du maquillage.",
+        "Lecture de poèmes | 2 cm, soi, rond 2 sans-centre, ennemis, relance 2 : retire 1 cm | Trois vers sur la pluie. Tous ceux qui l'entendent, à deux cases ou moins, perdent 1 CM. Écoute-le de loin.",
+        "« Personne ne me comprend » | 2 cm, soi, relance 4 : bouclier 2t | Il s'enferme dans sa coquille : un bouclier, pour deux tours. Il laisse la porte entrouverte, au cas où."
+      ]
+    },
+    "pot-au-feu-follet": {
+      "texte": "Une marmite de grand-mère qui flotte toute seule. Elle te trouve mauvaise mine, et elle a sûrement raison.",
+      "repliques": ["Tu n'as rien mangé ! Oh, et puis tu n'as pas d'écharpe !"],
+      "sorts": [
+        "Bouillon brûlant | 3 cm, 1-3 : degats | Jusqu'à trois cases. Souffle dessus. Trop tard.",
+        "Encore une louche | 3 cm, 0-4, cible allie, relance 2 : soin 0.8 | Elle ressert un ami, qui avait pourtant dit non merci. Occupe-toi d'elle d'abord.",
+        "Couvrir et laisser reposer | 2 cm, 1-3, cible allie, relance 4 : bouclier 0.7 2t | Elle pose son couvercle sur un ami : un bouclier, bien au chaud, pour deux tours."
+      ]
+    },
+    "bourge-oignon": {
+      "texte": "Le gros bonnet du quartier. Il fait pleurer tout le monde, et il sort son mouchoir le premier.",
+      "repliques": ["Mes gens vont s'occuper de vous. J'ai des gens."],
+      "sorts": [
+        "Coup de canne | 3 cm, 1-2 : degats | Du bout de la canne, et du bout des lèvres.",
+        { "sort": "« Mes gens ! » | 3 cm, 1-2, relance 3 : invoque | Il sonne : un petit oignon grelot accourt en roulant. Deux au plus. Les petits, ou le gros ? À toi de choisir.",
+          "commis": { "nom": "Oignon grelot", "victuailles": 0.2, "cm": 3, "coup": "Petit coup de grelot" } },
+        "S'éplucher en public | 3 cm, soi, rond 2 sans-centre, ennemis, relance 3 : aveugle 2 1t | Il retire une pelure, avec un grand geste. À deux cases à la ronde, on pleure : on ne vise plus à plus de 2 cases, pendant un tour."
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "Dix portes de boutique, cousues ensemble au gros fil. Aucune n'ouvre dans le même sens. La blouse du docteur pend au crochet. Le docteur n'est pas dedans.",
+    "titre": "Point final",
+    "salles": [
+      "Ici, on voit à travers les gens. Dans ton ventre, il y a neuf soupes, toutes pareilles.",
+      "Une machine à coudre attend, le pied levé. Au mur, tes mesures sont déjà notées.",
+      "Un comptoir, une étagère, une poignée de porte, deux manches. Sur chaque étiquette : « Comme neuf ». Et tu sais à qui est chaque chose."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "F2 victuailles1",
+    "pieces": {
+      "toque": "toque bouton | Elle frappe avant d'entrer. Ta tête, elle, entre toujours la première.",
+      "tablier": "gilet uni | La veste, le gilet, le pantalon. Se porte saignant, se repasse à point.",
+      "medaille": "medaille medaillon | Elle donne l'heure à deux pas. À un pas, on n'a plus envie de savoir.",
+      "bague": "anneau uni | Au faubourg, le jour où l'on te donne ton rond, c'est que tu reviens demain.",
+      "ceinture": "ceinture bouton | Sept heures de cuisson. Après le dîner, elle a la délicatesse de céder la première.",
+      "sabots": "souliers carreaux | Grillés dessus, moelleux dedans. Dans l'escalier, ils font « croc »."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "C2 coupDeMaitre1",
+    "coup": "À bras raccourci | Un grand coup de rouleau, avec un bras qui n'est pas le tien.",
+    "pieces": {
+      "toque": "chapeau ruban | Le chapeau n'était pas dedans. On met le carton.",
+      "tablier": "tablier carreaux | Choisis un peu partout, et surtout un peu vite.",
+      "medaille": "broche bouton | Il a passé sa vie cousu à une étiquette, à attendre que l'autre lâche.",
+      "outil": "C'est un bras gauche. Personne n'a osé le lui dire."
+    }
+  },
+  "compagnon": { "profil": "remontant2 conservationF1", "texte": "Elle te couve du regard. À feu doux." },
+
+  "objets": {
+    "boniment-en-cosse": "On l'ouvre : trois pois. On la referme, on la rouvre : deux. Il est très fort.",
+    "medaillon-de-gouttiere": "Tendre à cœur, avec un petit goût de toit.",
+    "poire-tombee-du-camion": "Quel camion ? Quelle poire ?",
+    "beurre-tres-noir": "Il n'a pas brûlé. C'est son style.",
+    "feu-tres-doux": "On peut le tenir dans la main. C'est même lui qui demande.",
+    "pelure-de-soie": "Il en porte onze, l'une sur l'autre. Dessous, personne n'est allé voir.",
+    "fil-a-retordre": "On t'en a donné sans que tu en demandes. Comme d'habitude.",
+    "brin-de-persil-tant": "Coupe-le, il repousse. Mange-le, il reste entre les dents.",
+    "sarment-d-ivrogne": "Demain, c'est promis, il se tient droit.",
+    "pave-de-boeuf": "Bleu, saignant ou à point ? Pour les dents, ça ne change rien.",
+    "poisson-chat-de-gouttiere": "Il a peur de l'eau. C'est toute une organisation.",
+    "passe-courant": "Dis-lui bonjour avant de la prendre. Sinon, c'est elle qui commence."
+  },
+  "nouveaux": [
+    "pain | Pain-pon | Il est arrivé en trois minutes. C'était déjà grillé.",
+    "soupe | Soupe à l'opinion | Chacun la sienne. On en change à chaque cuillère.",
+    "plat | Pot-au-feu rouge | donne rideau | Défense d'y toucher tant qu'il n'est pas passé au vert. C'est le poireau qui décide.",
+    "toque | Calot-rifère | C2 victuailles1, allure calot | Il tient la tête au chaud. La nuit, il fait un bruit de tuyau.",
+    "outil poele | Poêle de carotte | T2 victuailles1 | Rousse et cabossée. Petite, on se moquait d'elle. On a arrêté d'un coup."
+  ],
+
+  "pnj": {
+    "mamie-tonne": {
+      "accueil": "Assieds-toi, ça chauffe. (Elle soulève un couvercle. Elle le repose.) Deux minutes.",
+      "libere": "Blanche a encore trop salé. Luc a encore tout brûlé. (Elle tend son bol.) Ressers-moi un peu des deux.",
+      "bavardages": [
+        ["Deux minutes, c'est combien ?", "Ça dépend de la compagnie. Mon mari était entré pour deux minutes. (Elle sourit à la soupe.) Il est resté quarante ans."]
+      ],
+      "adieu": "Je repasse dans deux minutes."
+    },
+    "aubin-marie": {
+      "accueil": "(Ses lèvres bougent. Tu te penches. Tu te penches encore.) … trois Blé, et c'est tiède.",
+      "libere": "J'AI RETROUVÉ MON COMPTOIR ! (Toute la place se retourne. Il devient rouge, tout doucement.) … Pardon. Le comptoir.",
+      "bavardages": [
+        ["Pourquoi parles-tu si bas ?", ["La sauce dort. (Tu te penches.) Elle a eu une nuit difficile.", "> Et tu arrives à vendre, comme ça ?", "(Il baisse encore d'un ton.) Regarde où est ton nez. (Il est dans l'étal.) Et ta bourse. (Elle est dans ta main.)"]]
+      ],
+      "adieu": "(Tout bas.) Au revoir."
+    },
+    "blanche-quette": {
+      "accueil": "Un petit morceau ? (Elle le pose avec douceur. La table se fend en deux.) Il y en a un peu plus. Je te le mets ?",
+      "libere": "Mon étagère est revenue ! Je l'ai reclouée au mur moi-même. (Un temps.) Il y a un peu moins de mur.",
+      "bavardages": [
+        ["Tu nourris tous les chats ?", "Non, voyons ! Seulement ceux qui ont faim. (Vingt-trois queues dépassent de sous l'étal.) Et ceux qui ont eu faim."]
+      ],
+      "adieu": "(Partir sans lui serrer la main. Tu tiens à la tienne.)"
+    },
+    "luc-iole": {
+      "accueil": "Dix-sept heures cinquante-neuf. (Il a déjà l'allumette à la main.) On n'est jamais trop en avance sur la nuit.",
+      "libere": "Elles brûlent toutes ! Hier, j'en ai laissé une éteinte. Exprès. Pour voir. (Il se rapproche.) J'ai vu. Je l'ai rallumée.",
+      "bavardages": [
+        ["Tu as peur du noir ?", "Moi ? Un allumeur ? (Il rit, très court.) C'est le noir qui a peur de moi. (Un volet claque. Il est derrière toi.) … Il est parti ?"]
+      ],
+      "adieu": "Bonne nuit. Enfin… bonne lumière."
+    },
+    "phil-courtjus": {
+      "accueil": "N'aie pas peur, tout est isolé ! (Bzzt.) Presque tout.",
+      "libere": "Il m'a rendu mon interrupteur ! En main propre. La gauche. (Il rit. Le faubourg s'éteint. Neuf voisins râlent, chacun à sa façon.) Ah, que ça fait du bien de les entendre !",
+      "bavardages": [
+        ["Et si la foudre me tombe dessus ?", ["Tu la verras venir : la plaque brille longtemps avant. Ça secoue, et puis, pendant un tour, tu tapes plus fort. (Il montre ses cheveux.) Et tu ne te peignes plus jamais.", "> Et si je laisse la plaque libre ?", "Alors c'est lui qui s'y met. Et lui, la foudre, ça le requinque."]]
+      ],
+      "adieu": "(Ne pas le faire rire avant le coin de la rue.)"
+    },
+    "marc-miton": {
+      "nom": "Marc Miton", "titre": "remue la Marmite", "carte": "place-de-la-marmite", "dessin": "fromagicien h",
+      "accueil": "(Il tourne autour de la Marmite, une rame dans les mains. Il passe.) Bonj… (Il fait le tour.) …our !",
+      "libere": "(Il tourne dans l'autre sens.) Trente ans que je fais le même tour ! Aujourd'hui… (Il fait le tour.) …je vois du pays !",
+      "bavardages": [
+        ["Tu ne t'arrêtes jamais ?", "(Il passe.) Jamais ! Si on s'arrête de remuer… (Il fait le tour.) …ça attache. (Il fait le tour.) Et moi, je m'attache très vite."]
+      ],
+      "adieu": "(Attendre qu'il repasse.) Au revoir !"
+    },
+    "sam-lance": {
+      "nom": "Sam Lance", "titre": "malade jusqu'à dix-huit heures", "carte": "cour-des-mirepoix", "dessin": "pateladin h",
+      "accueil": "Aïe ! Ça me lance ! Là, la jambe gauche. (Il réfléchit.) On est mardi ? Alors, la droite.",
+      "libere": "Le grand cousu m'a fait un vrai pansement. Avec un nœud. (Il le regarde.) J'ai honte. J'ai failli avoir mal.",
+      "bavardages": [
+        ["Que se passe-t-il à dix-huit heures ?", "Un miracle. (Il baisse la voix.) Et après, on danse. Apporte ton bol."],
+        ["Tu connais le Frankenprix ?", "Il ramasse tout ce qui tombe à trois pas de lui, et il se recoud avec. Ses gardes, par exemple : fais-les tomber plus loin. (Il se tient très droit.) Moi, depuis, je ne tombe plus."]
+      ],
+      "adieu": "Soigne-toi bien. Ou pas."
+    },
+    "elsa-liere": {
+      "nom": "Elsa Lière", "titre": "côté sel", "carte": "impasse-moi-le-sel", "dessin": "legumancien f", "quand": "non quete le-courant-ne-passe-plus faite",
+      "accueil": "Tu diras au mur que je ne lui parle plus. (Elle attend.) Il n'a rien répondu ? Voilà. C'est tout lui.",
+      "adieu": "(Saluer aussi le mur.)"
+    },
+    "otto-cuiseur": {
+      "nom": "Otto Cuiseur", "titre": "côté soupe", "carte": "impasse-moi-le-sel", "dessin": "merlanceur h", "quand": "non quete le-courant-ne-passe-plus faite",
+      "accueil": "Je ne suis PAS en colère ! (Il siffle.) Je suis sous pression ! Ça n'a rien à voir !",
+      "adieu": "(Reculer lentement.)"
+    },
+    "elsa-et-otto": {
+      "nom": "Elsa et Otto", "titre": "à la même table", "carte": "impasse-moi-le-sel", "dessin": "legumancien f", "quand": "quete le-courant-ne-passe-plus faite",
+      "accueil": "« Passe-moi le sel. » « Tiens. » « Merci. » « De rien. » (Le sel était déjà devant lui.)",
+      "adieu": "(Les laisser dîner.)"
+    },
+    "chat-aux-devinettes": {
+      "nom": "Un très gros chat", "titre": "bloque la rue", "carte": "rue-minant", "dessin": "chat-teaubriand", "quand": "quete donner-sa-langue-au-chat-teaubriand encours e1",
+      "accueil": "(Il attend une réponse. Tu ne connais pas encore la question.)"
+    },
+    "chat-du-comptoir": {
+      "nom": "Le chat de Blanche", "titre": "n'est pas à vendre", "carte": "rue-minant", "dessin": "chat-teaubriand", "quand": "quete donner-sa-langue-au-chat-teaubriand faite",
+      "accueil": "Qu'est-ce qui a quatre pattes, une gamelle à son nom, et tout son temps ? (Il ne te laisse pas répondre.) C'est moi.",
+      "adieu": "(Gratter derrière l'oreille.)"
+    },
+    "petite-cocotte": {
+      "nom": "Une petite cocotte", "titre": "couvercle fermé", "carte": "place-de-la-marmite", "dessin": "cocotte-en-fonte", "quand": "quete cocotte-minute encours e2",
+      "accueil": "(Ça mijote. Ça glousse un peu.)"
+    },
+    "compagnon-du-tour": { "carte": "quai-des-brunoises", "quand": "quete chapitre encours e2", "accueil": "Tu ne trouves pas qu'il y a un courant d'air ?" },
+    "grand-recousu": {
+      "nom": "Le grand recousu", "titre": "épluche chez Mamie Tonne", "carte": "place-du-petit-feu", "dessin": "frankenprix", "quand": "quete chapitre faite",
+      "accueil": "J'épluche. (Il a deux mains gauches. La pomme de terre est devenue toute petite.) Mamie dit que j'ai presque fini. Il en reste deux sacs.",
+      "bavardages": [
+        ["Tu n'as mal nulle part ?", "Au genou, quand il pleut. (Il a l'air très fier.) Avant, je disais « ce genou ». Maintenant, je dis « mon genou »."],
+        ["Et le Docteur Rabais ?", "Jamais vu. Il laissait des mots : « Un bras de plus ? » Pas de nom, juste un trait en zigzag, encore tiède. (Il épluche.) Mamie aussi me laisse des mots. C'est écrit : « Mange. »"]
+      ],
+      "adieu": "(Lui serrer la main. La gauche. L'autre gauche.)"
+    }
+  },
+
+  "chapitre": {
+    "resume": "Au faubourg, neuf voisins, neuf soupes, et un seul goût. Les nuits d'orage, quelqu'un découpe un morceau de chaque boutique, et le recoud ailleurs. Mamie Tonne voudrait bien retrouver la soupe des autres, même les mauvaises.",
+    "offre": [
+      "> Ça sent bon, chez toi.",
+      "Ce n'est pas chez moi, c'est chez tout le monde. (Elle aligne neuf bols, un par voisin.) Goûte. … Alors ?",
+      "> C'est bon.",
+      "Et celui-ci ? … Et celui-là ?",
+      "> C'est… la même soupe.",
+      "Neuf voisins. Trente ans qu'on se dispute pour un poireau. Et un seul goût. (Elle pose sa louche.) Ça, mon chou, c'est grave.",
+      "> Que s'est-il passé ?",
+      "Un soir d'orage, les rideaux de fer sont tombés. Plus de boutiques. Alors, tout le monde achète le même cube. Dessus, c'est écrit : « Goût soupe ». (Elle frissonne.) Va voir derrière les rideaux. Tu en as pour deux minutes.",
+      "> J'y vais. Deux minutes.", "> Je finis d'abord mes neuf bols."
+    ],
+    "tot": "Tu n'es pas encore assez mijoté pour ça. Reviens dans deux minutes.",
+    "encours": "Je garde les bols au chaud. Prends ton temps : tu en as pour deux minutes.",
+    "etapes": [
+      { "faire": ["visiter rue-barbe", "tuer pigeon-aux-petits-pois x2"], "texte": "Rue Barbe, relever les rideaux de fer et regarder derrière. Deux Pigeons-aux-petits-pois surveillent l'endroit. Ils n'ont rien vu, et ils peuvent te vendre ce qu'ils n'ont pas vu." },
+      { "faire": "parler compagnon-du-tour", "texte": "Il manque un comptoir ici, une étagère là, et les trous sont bien découpés. Au Quai des Brunoises, quelqu'un goûte la sauce. À lui, il manque les manches.",
+        "dit": [
+          "(Il goûte la sauce, penché sur le quai. Il a les bras nus, et les cheveux tout droits.) Bonjour ! Il fait frais, non ?",
+          "> Où sont tes manches ?",
+          "Eh bien, mais… (Il regarde à gauche. Il regarde à droite.) Avant la sauce, je les avais !",
+          "> On te les a découpées.",
+          "C'était donc ça, les ciseaux ! J'ai cru à des cigales. (Il réfléchit.) Mais alors, le grand monsieur cousu de partout, c'était dans MES manches !",
+          "> Quel grand monsieur ?",
+          "Celui de l'orage ! J'avais froid aux bras. J'ai vu une plaque qui brillait, bien tiède : je me suis mis dessus. Il est arrivé en courant. Trop tard, j'avais pris sa place ! Et là, BOUM !",
+          "> La foudre ? Sur TOI ?",
+          "En plein ! Je n'ai jamais été aussi en forme. Lui, il avait l'air tellement déçu… (Il remonte des manches qu'il n'a plus.) Bon ! Mère Fournil m'a dit : « Suis la côte. » J'en ai suivi une hier, jusque dans une assiette. Ça devait être l'autre.",
+          "> (Lui nouer un torchon autour de chaque bras.)"
+        ] },
+      { "faire": "rapporter feu-tres-doux x2 a luc-iole", "texte": "Allée Chalote, les lampadaubes sont éteintes, et Luc Iole n'ose plus avancer. Lui rapporter deux Feux très doux de Pot-au-Feu-Follet, et regarder où tombe la foudre.",
+        "attend": "Il m'en faut deux. (Il serre une allumette éteinte.) Fais vite. Mais ne va pas trop loin.",
+        "dit": [
+          "(La première lampadaube s'allume, couleur caramel. Il respire.) Une. … Tu peux rester à côté ? C'est pour la lampe.",
+          "> Bien sûr. Pour la lampe.",
+          "Deux. Trois. (Un éclair, au-dessus des toits. Il s'accroche à ton bras.) Tu as vu où il est tombé ?",
+          ">! Juste derrière toi. | (Il est déjà en haut de la lampe.) Ce n'est PAS drôle ! | Pardon. (L'aider à descendre.)",
+          "> Sur la Cour-Circuit.",
+          "Encore. Quarante-deux soirs, quarante-deux fois. J'ai tout noté. (Au ciel, l'éclair a laissé un trait en zigzag. Il met longtemps à refroidir.) Un éclair qui revient, c'est que quelqu'un l'appelle.",
+          "> Qui a la clé de la cour ?",
+          "Phil Courtjus. (Il regarde l'allée, éclairée jusqu'au bout.) Vas-y. D'ici, je te verrai tout le long.",
+          "> (Marcher bien au milieu de la lumière.)"
+        ] },
+      { "faire": "parler phil-courtjus", "texte": "Dans la Cour-Circuit, demander le Passe-Courant à Phil Courtjus. C'est une clé qui a son caractère : elle donne un petit coup de jus à qui la prend sans dire bonjour.",
+        "dit": [
+          "Le Laboratoire ? C'est moi qui ai branché la sonnette ! (Il rit. Toute la rue s'éteint.) Pardon. (Toute la rue se rallume.)",
+          "> Et les éclairs ?",
+          "Ah. (Il ne rit plus. Il fait très clair.) Le Docteur Rabais m'a commandé trois Para-Tonneaux. Par lettre, je ne l'ai jamais vu. D'habitude, on en pose pour que la foudre aille ailleurs. Lui, il voulait qu'elle vienne.",
+          "> Pour quoi faire ?",
+          "J'aurais dû demander. À chaque éclair, son grand bonhomme se lève, et au matin, il manque un morceau à quelqu'un. (Il décoiffe encore un peu ses cheveux.) J'ai très bien travaillé. C'est ça, le pire.",
+          "> Je vais le découdre.",
+          "La clé est là, au clou. Fais attention : elle est à cheval sur la politesse.",
+          ">! (La prendre.) | (Bzzt. Tes cheveux se dressent. La clé n'a pas quitté son clou.) Je te l'avais dit. | (Aplatir tes cheveux.)",
+          "> Bonjour, madame la clé. {donner passe-courant}",
+          ">! (La prendre très, très vite.) | (Bzzt. Un peu plus fort.) Elle n'aime pas non plus qu'on la bouscule. | (S'excuser.)"
+        ] },
+      { "faire": "donjon", "texte": "Entrer au Laboratoire, se mettre sous la foudre avant lui, et découdre le Frankenprix. Doucement, sans abîmer les morceaux : ils sont tous à quelqu'un." }
+    ],
+    "rendue": [
+      "(Dix bols sur la table. Hier, il y en avait neuf. Elle goûte le premier.) Trop salée. (Le deuxième.) Brûlée.",
+      "> C'est raté ?",
+      "La salée, c'est Blanche. La brûlée, c'est Luc : il regardait ses lampes. (Ses lunettes sont toutes mouillées.) C'est la vapeur. … Elles m'ont manqué.",
+      "> Et le dixième bol ?",
+      "Il y a un bouton dedans. (Elle montre la porte. Un grand bonhomme n'ose pas entrer. Chacun a repris son morceau. Il lui reste un genou, un cœur, et deux mains gauches.) Ça, ce n'était à personne. Alors, je l'ai recousu. Avec du bon fil.",
+      "> (Lui avancer une chaise, et son bol.)",
+      "(Il goûte. Il attend. Il regarde les voisins, un par un, pour savoir qui va le lui reprendre.) … Il est à qui, ce goût ?",
+      "> À toi.",
+      "(Dehors, l'orage allume les fourneaux, l'un après l'autre. Mamie Tonne te tire une chaise.) Assieds-toi. Deux minutes.",
+      "> (Il est minuit. Personne n'est encore parti.)"
+    ]
+  },
+
+  "secondaires": [
+    {
+      "niveau": 21,
+      "offre": [
+        "> Elle est bonne, la Marmite ?",
+        "Non. (Elle regarde à gauche. Elle regarde à droite.) Elle n'a plus son goût. Tout le faubourg le sait, et personne n'ose me le dire. Ils en sont malades, les pauvres.",
+        "> Mais toi, tu le sais ?",
+        "Depuis le premier jour. Je n'ose pas leur dire. (Elle tricote un peu.) Il manque mes trois vieux pots : le petit pour le sel, le moyen pour le vin, le grand pour la patience. On me les a empruntés.",
+        "> Je les retrouve. Et je n'ai rien dit.", "> Moi non plus, je n'ose pas."
+      ],
+      "tot": "Plus tard. Ça se raconte tout bas, et tu fais encore trop de bruit en mangeant.",
+      "encours": "Quelle Marmite ? Quel goût ? (Elle te fait un clin d'œil. Avec cette buée, ce n'est pas facile à voir.)",
+      "etapes": [
+        { "faire": ["visiter rue-minant", "visiter cour-des-mirepoix", "visiter impasse-moi-le-sel"], "texte": "Reprendre les trois vieux pots chez les voisins. Rue Minant, un chat dort dans le grand. Cour des Mirepoix, on se coiffe du moyen. Impasse-Moi-le-Sel, un géranium tient beaucoup au petit." },
+        { "faire": "parler marc-miton", "texte": "Place de la Marmite, tout doser avec Marc Miton avant que Mamie Tonne ne vienne goûter. Elle arrive dans deux minutes. Il reste donc une bonne heure.",
+          "dit": [
+            "(Il passe.) Les pots ! Elle ne se doute… (Il fait le tour.) …de rien ?",
+            "> De rien du tout.",
+            "Ouf ! Elle est si fragile. (Il fait le tour.) Le petit pot, c'était pour quoi, déjà ?",
+            "> Pour le sel.", ">! Pour la patience. | (Une toute petite dose de patience. La Marmite déborde aussitôt.) Il en faut… (Il fait le tour.) …beaucoup plus que ça ! | (Éponger. Réfléchir.)",
+            "Le sel, bon. Le moyen, le vin. (Glou.) Et le grand ? (Il le retourne.) Il n'y a rien dedans !",
+            "> C'est la patience. On attend.",
+            "(Vous attendez. Il tourne. Ça sent le laurier, puis le vin chaud, puis le dimanche.) … Oh. (Pour la première fois, il ralentit.) C'est elle.",
+            "> (Reposer le grand pot, sans bruit.)"
+          ] },
+        { "faire": "parler mamie-tonne", "texte": "Regarder Mamie Tonne goûter la Marmite, au milieu de tout le faubourg. Ne rien dire. Elle ne dira rien non plus.",
+          "dit": [
+            "(Tout le faubourg retient son souffle. Elle trempe sa louche. Elle goûte. C'est long.)",
+            "> (Regarder tes sabots.)",
+            "Comme d'habitude. (Neuf voisins soufflent en même temps. Trois lampes s'éteignent.)",
+            "> Comme d'habitude, alors ?",
+            "(Elle se penche à ton oreille.) Une pincée de patience en trop. C'est encore meilleur. … Chut.",
+            "> Je n'ai rien dit."
+          ] }
+      ]
+    },
+    {
+      "niveau": 22,
+      "resume": "Un Chat-teaubriand pose des devinettes devant l'étal de Blanche Quette, et chaque mauvaise réponse lui rapporte un steak. Réponds juste trois fois. Et demande-toi ce qu'il peut bien faire de tous ces steaks.",
+      "offre": [
+        "> Pourquoi la rue est-elle bouchée ?",
+        "C'est le gros chat. Il pose des devinettes devant mon étal. Quand on se trompe, on lui doit un steak. (Elle regarde l'étal vide.) On se trompe beaucoup.",
+        "> Toi aussi ?",
+        "Trois fois ce matin. « Qu'est-ce qui est rouge, et qui fond ? » J'ai dit : mon cœur. (Elle pose la main sur le comptoir. Le comptoir descend.) C'était une glace à la fraise.",
+        "> Je vais lui répondre, moi.", "> Je préfère lui devoir un steak."
+      ],
+      "tot": "Pas encore. (Elle te soupèse, d'un doigt.) Il manque un petit peu plus.",
+      "encours": "Il m'a encore eue, avec une histoire de passoire. Il y a un peu plus de steaks dans son tas. Et un peu moins dans le mien.",
+      "etapes": [
+        { "faire": "parler chat-aux-devinettes", "texte": "Rue Minant, répondre aux trois devinettes du gros chat couché en travers des pavés. Chaque erreur coûte un steak. Il y en a déjà un joli tas.",
+          "dit": [
+            "(Il est couché en travers de la rue. Derrière lui, une montagne de steaks.) Plus il est chaud, plus il est frais. Qui est-ce ?",
+            ">! Le poisson. | (Il frissonne.) Un steak. Et rappelle-moi de ne jamais dîner chez toi. | Je recommence.",
+            "> Le pain.",
+            "Mmh. (Il s'étire. Il y en a pour un moment.) Elle est pleine de trous, et pourtant, elle garde le dîner.",
+            "> La passoire.",
+            ">! La chaussette de Phil Courtjus. | Elle garde quelque chose, oui. Ce n'est pas le dîner. Un steak. | Je retire la chaussette.",
+            "La dernière. (Il regarde la montagne.) Quatre-vingts steaks, et je n'en ai pas mangé un seul. Pourquoi ?",
+            ">! Tu fais attention à ta ligne. | (Il regarde sa ligne. C'est un cercle.) Un steak. | Autre chose, alors.",
+            "> Tu voulais juste qu'on reste un peu.",
+            "(Il ne dit rien. Le bout de sa queue bouge.) … Bonne réponse. Je n'ai plus de devinettes. Tu t'en vas, maintenant ?",
+            "> Oui. Mais tu viens avec moi."
+          ] },
+        { "faire": "parler blanche-quette", "texte": "Faire dix pas avec un chat de quarante kilos, et le présenter à Blanche Quette. Ils se connaissent déjà. Mais pas comme ça.",
+          "dit": [
+            "(Le chat repose les steaks sur l'étal, un par un. Quatre-vingts. Puis il s'assied au bout.) … Il y en a un peu plus, non ?",
+            "> C'est lui, le peu plus.",
+            "Oh. (Elle le caresse. Il s'enfonce de trois centimètres. Il ronronne.) À moi, alors. Qu'est-ce qui prend toute la place, et qu'on garde quand même ?",
+            "> (Laisser le chat répondre.)",
+            "(Il réfléchit. C'est la première fois qu'on lui en pose une.) … Moi ?",
+            "> Bonne réponse."
+          ] }
+      ]
+    },
+    {
+      "niveau": 24,
+      "offre": [
+        "> Une de tes lampes clignote.",
+        "C'est l'Impasse ! Deux cuisines, un mur, un fil entre les deux. Depuis l'orage, le courant ne passe plus. (Bzzt.) Et entre les lampes non plus.",
+        "> Les voisins sont fâchés ?",
+        "Elsa dit qu'Otto ne répond plus. Otto dit la même chose d'Elsa. Vingt ans qu'ils se parlaient par ce fil ! (Il ne rit pas. On y voit comme en plein jour.) Un fil, je sais réparer. Le reste, je n'ai pas l'outil.",
+        "> Je m'occupe du reste.", "> Ils finiront bien par crier."
+      ],
+      "tot": "Trop tôt : tu manques encore de tension. (Bzzt.) Tiens, ça vient.",
+      "encours": "Alors, ça passe ? (Il regarde la lampe de l'Impasse, qui s'allume, qui s'éteint.) Elle hésite.",
+      "etapes": [
+        { "faire": ["visiter impasse-moi-le-sel", "tuer poubelle-helene x2"], "texte": "Dans l'Impasse-Moi-le-Sel, le fil pend des deux côtés du mur, mâché, avec du chocolat au bout. Deux Poubelles-Hélène ont encore le morceau du milieu sous le couvercle." },
+        { "faire": "parler elsa-liere", "texte": "Le fil est renoué, et chacun attend que l'autre parle le premier. Trouver une bonne raison pour qu'Elsa Lière passe de l'autre côté du mur.",
+          "dit": [
+            "Le fil remarche ? Eh bien, qu'il parle ! (Elle secoue sa nappe. Il neige du sel.) Moi, je ne ferai pas le premier pas.",
+            ">! Otto te demande pardon. | Otto ? Pardon ? (Elle te regarde de plus près.) Toi, tu ne l'as jamais vu. | Bon. J'ai inventé.",
+            "> Otto a fait trop de soupe.",
+            ">! Otto dit que ta soupe est fade. | (Elle attrape un rouleau à pâtisserie.) J'y vais. | Non ! Pas comme ça ! Repose ça !",
+            "Trop ? Il vit tout seul, et il en fait toujours pour deux ! Vingt ans qu'il en fait pour… (Elle s'arrête. La nappe aussi.) … pour deux.",
+            "> (Lui tenir la porte.)"
+          ] },
+        { "faire": "parler otto-cuiseur", "texte": "Les asseoir à la même table, chez Otto Cuiseur. Prévoir une troisième chaise, entre les deux : au début, il va falloir traduire.",
+          "dit": [
+            "(Il est tout rouge. Elsa est assise en face, à un mètre.) Dis-lui que la soupe est chaude.",
+            "> La soupe est chaude.",
+            "(« Dis-lui qu'elle est bonne, répond Elsa. Mais qu'il manque quelque chose. »)",
+            "> Elle est bonne. Il manque quelque chose.",
+            "Dis-lui que je le SAIS ! (Il siffle. Le toit se soulève un peu.) Dis-lui que depuis l'orage, tout est fade !",
+            "> Dis-le-lui, toi.",
+            "(Le sifflement baisse. S'arrête. On entend la pluie.) … Elsa ? Tu me passes le sel ? (Au mur, une lampe s'allume. Puis celle d'en face.)",
+            "> (Reprendre la troisième chaise. Sortir.)"
+          ] }
+      ]
+    },
+    {
+      "titre": "Cocotte, minute !", "donneur": "marc-miton", "niveau": 23,
+      "resume": "Près de la Marmite, une petite cocotte mijote toute seule, et elle glousse. Une seule consigne : ne pas soulever le couvercle. C'est beaucoup plus dur que ça n'en a l'air.",
+      "offre": [
+        "> Qu'est-ce qui glousse ?",
+        "(Il passe.) La petite cocotte, là, sur les braises ! Elle mijote depuis… (Il fait le tour.) …lundi.",
+        "> Qu'y a-t-il dedans ?",
+        "(Il passe.) On ne sait pas ! Si on soulève, c'est raté ! Il faut s'en aller… (Il fait le tour.) …et revenir. (Il fait le tour.) Moi, je ne sais faire que revenir.",
+        "> M'en aller ? Je sais faire.", "> Je soulèverais. Je me connais."
+      ],
+      "tot": "(Il passe.) C'est trop… (Il fait le tour.) …tôt !",
+      "encours": "(Il passe.) Tu n'as pas… (Il fait le tour.) …soulevé ?",
+      "etapes": [
+        { "faire": ["visiter allee-chalote", "visiter quai-des-brunoises", "visiter cour-circuit"], "texte": "Ne pas soulever. Pour s'aider, aller voir ailleurs : l'Allée Chalote, le Quai des Brunoises, la Cour-Circuit. Regarder les lampes. Penser à tout, sauf à un couvercle." },
+        { "faire": "parler petite-cocotte", "texte": "Revenir Place de la Marmite, s'asseoir à côté de la petite cocotte, et ne rien faire. Rien du tout. Mais s'appliquer.",
+          "dit": [
+            "(Elle est toujours là. Elle fume un peu. Ça sent le laurier. Il fait bon.)",
+            "> (S'asseoir.)",
+            "(Quelque chose remue. Le couvercle se soulève d'un cheveu, puis retombe. On dirait qu'il le fait exprès.)",
+            ">! (Regarder. Juste un peu.) | (Un œil. Rond. Très déçu. Clac.) | (S'asseoir sur tes mains.)",
+            "> (Regarder les braises.)",
+            "(Le soir descend. Marc passe. Marc repasse. Personne ne dit rien, et c'est très bien.)",
+            "> (Ne rien dire non plus.)",
+            "(Le couvercle se lève tout seul. C'est une poule. Elle te regarde longtemps. Du bec, elle remonte ton col. Puis elle s'installe sur ton pied, et ferme les yeux.)",
+            "> (Ne plus bouger du tout.) {donner cocotte-en-fonte}"
+          ] }
+      ]
+    }
+  ],
+  "succes": { "liberee": "Reprise des morceaux", "bestiaire": "Du plat de côte au gros bonnet", "cartes": "Battre le pavé, puis le griller", "panoplie": "Tiré à quatre épluchures", "quetes": "Qui mijote gagne" }
+}

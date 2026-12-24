@@ -1,0 +1,184 @@
+[
+  {
+    "id": "mamie-jote",
+    "nom": "Mamie Jote",
+    "titre": "gardienne du feu doux",
+    "carte": "bayou-baisse.nouvelle-aioleans",
+    "dessin": { "id": "mamie-jote" },
+    "role": "quete",
+    "dialogue": "mamie-jote.dialogue"
+  },
+  {
+    "id": "louise-iane",
+    "nom": "Louise Iane",
+    "titre": "épicière du deuxième étage",
+    "carte": "bayou-baisse.nouvelle-aioleans",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "f",
+      "peau": "#C98F62",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "calot", "couleurs": ["#B9371B", "#F4F1EA"] },
+        { "forme": "salopette", "couleurs": ["#F4F1EA", "#4C6A36"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "bayou-baisse.etal",
+    "dialogue": "louise-iane.dialogue"
+  },
+  {
+    "id": "capitaine-larouille",
+    "nom": "Capitaine Larouille",
+    "titre": "commandant du Bateau à Aubergines",
+    "carte": "bayou-baisse.mississi-pissaladiere",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "calot", "couleurs": ["#F4F1EA", "#E0821B"] },
+        { "forme": "salopette", "couleurs": ["#E0821B", "#B9371B"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "capitaine-larouille.dialogue"
+  },
+  {
+    "id": "gus-dail",
+    "nom": "Gus Dail",
+    "titre": "producteur d'ail, de père en gousse",
+    "carte": "bayou-baisse.ail-leurs",
+    "dessin": {
+      "classe": "legumancien",
+      "sexe": "h",
+      "peau": "#9A6840",
+      "cheveux": "#A8743F",
+      "tenue": [
+        { "forme": "calot", "couleurs": ["#E0821B", "#B9371B"] },
+        { "forme": "salopette", "couleurs": ["#B9371B", "#4C6A36"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "gus-dail.dialogue"
+  },
+  {
+    "id": "abdon-minal",
+    "nom": "Abdon Minal",
+    "titre": "entraîneur, spécialiste de la tablette de chocolat",
+    "carte": "bayou-baisse.cour-des-grands-formats",
+    "dessin": {
+      "classe": "bouchevalier",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "calot", "couleurs": ["#F4F1EA", "#E0821B"] },
+        { "forme": "salopette", "couleurs": ["#E0821B", "#B9371B"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "bayou-baisse.guichet",
+    "dialogue": "abdon-minal.dialogue"
+  },
+  {
+    "id": "bouton",
+    "nom": "Le Bouton de Fièvre",
+    "titre": "coincé sur « à fond »",
+    "carte": "bayou-baisse.nouvelle-aioleans",
+    "dessin": { "id": "bayou-baisse-bouton-de-fievre" },
+    "role": "ambiance",
+    "dialogue": "bouton.dialogue",
+    "condition": { "type": "quete", "quete": "quand-ca-bout-tu-baisses", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "compagnon-du-tour-bayou-baisse",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "bayou-baisse.mississi-pissaladiere",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-bayou-baisse.dialogue",
+    "condition": { "type": "quete", "quete": "quand-ca-bout-tu-baisses", "etat": "encours", "etape": "e3" }
+  },
+  {
+    "id": "mere-fournil-bayou-baisse",
+    "nom": "Mère Fournil",
+    "titre": "boulangère de la toute première fournée",
+    "carte": "bayou-baisse.nouvelle-aioleans",
+    "dessin": { "id": "mere-fournil" },
+    "role": "quete",
+    "dialogue": "mere-fournil-bayou-baisse.dialogue",
+    "condition": { "type": "quete", "quete": "quand-ca-bout-tu-baisses", "etat": "faite" }
+  },
+  {
+    "id": "tient-le-feu",
+    "nom": "Le Costaud-Croc",
+    "titre": "tient le feu doux",
+    "carte": "bayou-baisse.cour-des-grands-formats",
+    "dessin": { "id": "costaud-croc" },
+    "role": "ambiance",
+    "dialogue": "tient-le-feu.dialogue",
+    "condition": { "type": "quete", "quete": "quand-ca-bout-tu-baisses", "etat": "faite" }
+  },
+  {
+    "id": "oeil-du-bouillon",
+    "nom": "Un œil du bouillon",
+    "titre": "le plus grand",
+    "carte": "bayou-baisse.yeux-du-bouillon",
+    "dessin": { "id": "bayou-baisse-nenu-phare" },
+    "role": "ambiance",
+    "dialogue": "oeil-du-bouillon.dialogue",
+    "condition": { "type": "quete", "quete": "la-goutte-qui-fait-deborder-la-vase", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "autre-gus",
+    "nom": "Gus Dail, au bout",
+    "titre": "c'est écrit sur son chapeau",
+    "carte": "bayou-baisse.ail-leurs",
+    "dessin": {
+      "classe": "legumancien",
+      "sexe": "h",
+      "peau": "#F3D3B3",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "calot", "couleurs": ["#B9371B", "#4C6A36"] },
+        { "forme": "salopette", "couleurs": ["#4C6A36", "#E0821B"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "autre-gus.dialogue",
+    "condition": { "type": "quete", "quete": "va-voir-ail-leurs-si-j-y-suis", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "ami-de-gus",
+    "nom": "L'autre bout du champ",
+    "titre": "n'a pas de nez",
+    "carte": "bayou-baisse.ail-leurs",
+    "dessin": { "id": "safran-tome" },
+    "role": "ambiance",
+    "dialogue": "ami-de-gus.dialogue",
+    "condition": { "type": "quete", "quete": "va-voir-ail-leurs-si-j-y-suis", "etat": "faite" }
+  },
+  {
+    "id": "chef-ra-thon",
+    "nom": "Le chef des Ra-thons",
+    "titre": "S'ENTEND DE LOIN",
+    "carte": "bayou-baisse.gue-a-pain",
+    "dessin": { "id": "ra-thon-laveur" },
+    "role": "ambiance",
+    "dialogue": "chef-ra-thon.dialogue",
+    "condition": { "type": "quete", "quete": "baisse-d-un-thon", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "petit-ra-thon",
+    "nom": "Un petit Ra-thon laveur",
+    "titre": "les pattes très propres",
+    "carte": "bayou-baisse.cheveu-sur-la-soupe",
+    "dessin": { "id": "ra-thon-laveur" },
+    "role": "ambiance",
+    "dialogue": "petit-ra-thon.dialogue",
+    "condition": { "type": "non", "condition": { "type": "quete", "quete": "lave-c-est-pese", "etat": "faite" } }
+  }
+]

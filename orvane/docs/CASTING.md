@@ -52,7 +52,7 @@ sont définitifs) et à la fabrication des images (les champs `visuel` sont envo
   ],
   "boss": { "id": "vivaloup", "nom": "Le Vivaloup", "titre": "surnom drôle", "taille": 1.8, "visuel": "…",
             "ressource": { "id": "…", "nom": "…", "icone": "…", "couleurs": ["#hex"] } },
-  "invites": [ { "id": "mouton-sale", "nom": "Mouton salé", "visuel": "…", "taille": 1 } ],  // 0 à 2 créatures que la mécanique du boss exige
+  "invites": [ { "id": "mouton-sale", "nom": "Mouton salé", "visuel": "…", "taille": 1 } ],  // 0 à 2 créatures que la mécanique du boss exige ("auSol": true : une chose posée sur une case, sans fiche)
   "compagnon": { "genre": "mascotte", "id": "…", "nom": "…", "jeu": "…", "visuel": "…", "obtention": "une phrase" },  // ou "monture"
 
   "decors": [                                                                  // 9 : voir plus bas

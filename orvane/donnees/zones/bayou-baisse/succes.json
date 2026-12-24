@@ -1,0 +1,82 @@
+[
+  {
+    "id": "bayou-baisse.liberee",
+    "nom": "Souffler un peu",
+    "categorie": "monde",
+    "texte": "Libère la zone « Le Bayou-Baisse ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "bayou-baisse" }
+  },
+  {
+    "id": "bayou-baisse.bestiaire",
+    "nom": "Bouillon de culture",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « Le Bayou-Baisse », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": ["rascasse-tete", "safran-tome", "grondin-grognon", "moulestique", "croutale", "homardi-gras", "costaud-croc"]
+    }
+  },
+  {
+    "id": "bayou-baisse.defi-1",
+    "nom": "Toujours sur soi",
+    "categorie": "donjon",
+    "texte": "La carte de membre n'est jamais par terre à la fin d'une manche.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "entrepot-marecage", "defi": "toujours-sur-soi" }
+  },
+  {
+    "id": "bayou-baisse.defi-2",
+    "nom": "Tous au menton",
+    "categorie": "donjon",
+    "texte": "Finis un tour avec toute la brigade sous son menton.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "entrepot-marecage", "defi": "tous-au-menton" }
+  },
+  {
+    "id": "bayou-baisse.defi-3",
+    "nom": "Pas de lot pour moi",
+    "categorie": "donjon",
+    "texte": "Aucun artisan ne prend les trois morsures d'affilée.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "entrepot-marecage", "defi": "pas-de-lot-pour-moi" }
+  },
+  {
+    "id": "bayou-baisse.cartes",
+    "nom": "Le tour du bol",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Le Bayou-Baisse ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "bayou-baisse.yeux-du-bouillon",
+        "bayou-baisse.mangegrove",
+        "bayou-baisse.gue-a-pain",
+        "bayou-baisse.mississi-pissaladiere",
+        "bayou-baisse.nouvelle-aioleans",
+        "bayou-baisse.ail-leurs",
+        "bayou-baisse.cour-des-grands-formats",
+        "bayou-baisse.cheveu-sur-la-soupe",
+        "bayou-baisse.baisses-eaux"
+      ]
+    }
+  },
+  {
+    "id": "bayou-baisse.panoplie",
+    "nom": "Soupe-irant officiel",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Soupe-irant.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-du-soupe-irant" }
+  },
+  {
+    "id": "bayou-baisse.chapitre",
+    "nom": "La soupe est pleine",
+    "categorie": "quete",
+    "texte": "Termine « Quand ça bout, tu baisses ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "quand-ca-bout-tu-baisses" }
+  }
+]

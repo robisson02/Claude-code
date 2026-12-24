@@ -1,0 +1,211 @@
+[
+  {
+    "id": "firmin-laplonge",
+    "nom": "Firmin Laplonge",
+    "titre": "plongeur, dans les deux sens du terme",
+    "carte": "abyscuits.trempette-les-bains",
+    "dessin": { "id": "firmin-laplonge" },
+    "role": "quete",
+    "dialogue": "firmin-laplonge.dialogue"
+  },
+  {
+    "id": "barbara-cuda",
+    "nom": "Barbara Cuda",
+    "titre": "épicière, prix mordants",
+    "carte": "abyscuits.trempette-les-bains",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "f",
+      "peau": "#F3D3B3",
+      "cheveux": "#A8743F",
+      "tenue": [{ "forme": "casque", "couleurs": ["#D8A25C", "#63E6D2"] }, { "forme": "cape", "couleurs": ["#63E6D2", "#0F4254"] }]
+    },
+    "role": "marchand",
+    "boutique": "abyscuits.etal",
+    "dialogue": "barbara-cuda.dialogue"
+  },
+  {
+    "id": "anna-vette",
+    "nom": "Anna Vette",
+    "titre": "pilote de la cloche à plongée",
+    "carte": "abyscuits.trempette-les-bains",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "f",
+      "peau": "#E3BC94",
+      "cheveux": "#6B4A2E",
+      "tenue": [{ "forme": "casque", "couleurs": ["#D8A25C", "#0F4254"] }, { "forme": "cape", "couleurs": ["#0F4254", "#63E6D2"] }]
+    },
+    "role": "voyage",
+    "dialogue": "anna-vette.dialogue"
+  },
+  {
+    "id": "alain-terieur",
+    "nom": "Alain Térieur",
+    "titre": "locataire de l'épave, sixième coquille",
+    "carte": "abyscuits.epave-du-cargateau",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#B5452C",
+      "tenue": [{ "forme": "casque", "couleurs": ["#F4F1EA", "#63E6D2"] }, { "forme": "cape", "couleurs": ["#63E6D2", "#D8A25C"] }]
+    },
+    "role": "quete",
+    "dialogue": "alain-terieur.dialogue"
+  },
+  {
+    "id": "jonas-avale",
+    "nom": "Jonas Avalé",
+    "titre": "avalé trois fois, recraché trois fois",
+    "carte": "abyscuits.gueule-du-lot",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#6B4A2E",
+      "tenue": [{ "forme": "casque", "couleurs": ["#F4F1EA", "#63E6D2"] }, { "forme": "cape", "couleurs": ["#63E6D2", "#D8A25C"] }]
+    },
+    "role": "donjon",
+    "boutique": "abyscuits.guichet",
+    "dialogue": "jonas-avale.dialogue"
+  },
+  {
+    "id": "compagnon-du-tour-abyscuits",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "abyscuits.cafe-allonge",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-abyscuits.dialogue",
+    "condition": { "type": "quete", "quete": "vingt-mille-feuilles-sous-les-mers", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "treizieme",
+    "nom": "Un tout petit hareng",
+    "titre": "presque emballé",
+    "carte": "abyscuits.grands-fonds-de-tarte",
+    "dessin": { "id": "hareng-saurcier" },
+    "role": "ambiance",
+    "dialogue": "treizieme.dialogue",
+    "condition": { "type": "quete", "quete": "vingt-mille-feuilles-sous-les-mers", "etat": "encours", "etape": "e3" }
+  },
+  {
+    "id": "banc-au-complet",
+    "nom": "Le treizième",
+    "titre": "au milieu du banc",
+    "carte": "abyscuits.banc-public",
+    "dessin": { "id": "hareng-saurcier" },
+    "role": "ambiance",
+    "dialogue": "banc-au-complet.dialogue",
+    "condition": { "type": "quete", "quete": "vingt-mille-feuilles-sous-les-mers", "etat": "faite" }
+  },
+  {
+    "id": "client-difficile",
+    "nom": "Le Promo-Cachalot",
+    "titre": "client, maintenant",
+    "carte": "abyscuits.grands-fonds-de-tarte",
+    "dessin": { "id": "promo-cachalot" },
+    "role": "ambiance",
+    "dialogue": "client-difficile.dialogue",
+    "condition": { "type": "quete", "quete": "vingt-mille-feuilles-sous-les-mers", "etat": "faite" }
+  },
+  {
+    "id": "medusable-sans-sommeil",
+    "nom": "Un Médusablé",
+    "titre": "en a bu une goutte, une seule",
+    "carte": "abyscuits.cafe-allonge",
+    "dessin": { "id": "medusable" },
+    "role": "ambiance",
+    "dialogue": "medusable-sans-sommeil.dialogue",
+    "condition": { "type": "quete", "quete": "boire-la-tasse", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "vieux-cala-marbre",
+    "nom": "Un vieux Cala-marbré",
+    "titre": "huit bras, huit tasses",
+    "carte": "abyscuits.fosse-des-madeleines",
+    "dessin": { "id": "cala-marbre" },
+    "role": "ambiance",
+    "dialogue": "vieux-cala-marbre.dialogue",
+    "condition": { "type": "quete", "quete": "boire-la-tasse", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "cala-marbre-au-repos",
+    "nom": "Le veilleur",
+    "titre": "chut",
+    "carte": "abyscuits.fosse-des-madeleines",
+    "dessin": { "id": "cala-marbre" },
+    "role": "ambiance",
+    "dialogue": "cala-marbre-au-repos.dialogue",
+    "condition": {
+      "type": "et",
+      "conditions": [
+        { "type": "quete", "quete": "boire-la-tasse", "etat": "faite" },
+        { "type": "zone-liberee", "zone": "abyscuits" }
+      ]
+    }
+  },
+  {
+    "id": "secret-de-barbara",
+    "nom": "Une madeleine entrouverte",
+    "titre": "« psst »",
+    "carte": "abyscuits.bas-fondants",
+    "dessin": { "id": "abyscuits-coquilles-de-madeleine" },
+    "role": "ambiance",
+    "dialogue": "secret-de-barbara.dialogue",
+    "condition": { "type": "quete", "quete": "la-verite-sort-du-bocal", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "coquilles-a-louer",
+    "nom": "Deux coquilles",
+    "titre": "à louer",
+    "carte": "abyscuits.recif-des-boudoirs",
+    "dessin": { "id": "abyscuits-moule-a-gaufres" },
+    "role": "ambiance",
+    "dialogue": "coquilles-a-louer.dialogue",
+    "condition": { "type": "quete", "quete": "cherche-deux-pieces-avec-vue", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "alex-terieur",
+    "nom": "Alex Térieur",
+    "titre": "vit sur le toit",
+    "carte": "abyscuits.banc-public",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "f",
+      "peau": "#E3BC94",
+      "cheveux": "#D9B36A",
+      "tenue": [{ "forme": "casque", "couleurs": ["#63E6D2", "#F4F1EA"] }, { "forme": "cape", "couleurs": ["#F4F1EA", "#D8A25C"] }]
+    },
+    "role": "ambiance",
+    "dialogue": "alex-terieur.dialogue",
+    "condition": { "type": "quete", "quete": "cherche-deux-pieces-avec-vue", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "alex-et-alain",
+    "nom": "Alex, sur son toit",
+    "titre": "au-dessus d'Alain",
+    "carte": "abyscuits.epave-du-cargateau",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "f",
+      "peau": "#E3BC94",
+      "cheveux": "#A8743F",
+      "tenue": [{ "forme": "casque", "couleurs": ["#63E6D2", "#D8A25C"] }, { "forme": "cape", "couleurs": ["#D8A25C", "#F4F1EA"] }]
+    },
+    "role": "ambiance",
+    "dialogue": "alex-et-alain.dialogue",
+    "condition": { "type": "quete", "quete": "cherche-deux-pieces-avec-vue", "etat": "faite" }
+  },
+  {
+    "id": "hippo-reveur",
+    "nom": "Un Hippo-campagne",
+    "titre": "spécialiste des prés",
+    "carte": "abyscuits.grands-fonds-de-tarte",
+    "dessin": { "id": "hippo-campagne" },
+    "role": "ambiance",
+    "dialogue": "hippo-reveur.dialogue",
+    "condition": { "type": "non", "condition": { "type": "quete", "quete": "un-grand-bol-d-air", "etat": "faite" } }
+  }
+]

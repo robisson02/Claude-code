@@ -1,0 +1,1333 @@
+[
+  {
+    "id": "vingt-mille-feuilles-sous-les-mers.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il est assis bien droit, les joues gonflées, violet jusqu'aux oreilles. Il te fait de grands signes. Il montre ses joues. Il lève le pouce.)",
+        "reponses": [{ "texte": "Tu retiens ton souffle ? Depuis quand ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il regarde ailleurs. Il compte sur ses doigts. Puis, discrètement, il enlève ses sabots.)",
+        "reponses": [{ "texte": "On peut respirer, ici.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Rien ne bouge. Puis une bulle, une seule, énorme, qui monte jusqu'en haut.) … On PEUT ?",
+        "reponses": [{ "texte": "On peut.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Attends. « On peut »… C'est le DÉBUT ! Le début de ma phrase ! « On peut très bien dîner sans… » (Il cherche. Il en oublie de respirer. On le lui rappelle.) Sans QUOI ?",
+        "reponses": [{ "texte": "Ça viendra. Tu n'as pas vu passer un cachalot ?", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "Si, tout près ! Il a pris une grande inspiration. Moi, j'ai reculé d'un pas, par politesse : un crabe voulait passer. (Il baisse la voix.) Eh bien, il est passé. Dedans.",
+        "reponses": [{ "texte": "Il a avalé le plus proche ?", "vers": "dit-6" }]
+      },
+      {
+        "id": "dit-6",
+        "texte": "Non, non. Il a avalé le crabe. (Il renfile ses sabots, à l'envers.) Bon ! Je file au Bayou, pour souffler un peu !",
+        "reponses": [{ "texte": "(Lui montrer le Bayou. C'est de l'autre côté.)" }]
+      }
+    ]
+  },
+  {
+    "id": "vingt-mille-feuilles-sous-les-mers.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Quatre paquets de trois poissons, bien serrés sous leur film. À côté, un tout petit s'est enroulé dans un bout qui traînait. Il le tient avec ses nageoires.)",
+        "reponses": [{ "texte": "Toi, tu n'es pas vraiment emballé.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Si. (Le film glisse. Il le rattrape.) … Presque. On était treize. Ils ont fait trois, trois, trois et trois. Et ils ont dit : « Celui-là, il reste. »",
+        "reponses": [{ "texte": "Et tu es resté.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Je suis un lot de un. (Il serre son film.) Ça existe, tu crois ?",
+        "reponses": [
+          { "texte": "(Déchirer les paquets avec les dents.)", "vers": "dit-3-non-1" },
+          { "texte": "Ça existe. Et ça a les nageoires libres.", "vers": "dit-4" }
+        ]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Il regarde ses nageoires. Il lâche son film. Il se glisse sous le premier paquet, et il pousse. Pop. Pop. Pop. Pop.) … C'est moi qui ai fait ça ?",
+        "reponses": [{ "texte": "C'est toi. Tout seul.", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "(Douze poissons se retournent, se serrent, s'arrangent. Il reste un trou, juste au milieu, à sa taille.) « On te cherchait », dit le plus gros. « On ne pouvait pas tourner la tête. »",
+        "reponses": [{ "texte": "(S'écarter. Laisser passer le banc.)" }]
+      },
+      {
+        "id": "dit-3-non-1",
+        "texte": "(Le film t'attrape la moustache, puis le bras, puis l'autre bras. « Lot de quatre », dit l'étiquette, ravie.)",
+        "reponses": [{ "texte": "(Se démêler. Recracher l'étiquette.)", "vers": "dit-3" }]
+      }
+    ]
+  },
+  {
+    "id": "vingt-mille-feuilles-sous-les-mers.e4",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Une clé de douze ? (Il ouvre sa veste. Douze clés, bien rangées.) J'en voulais une. J'ai demandé : « À l'unité ? » C'est comme ça que je me suis fait avaler, la première fois.",
+        "reponses": [{ "texte": "Et la deuxième ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "J'avais oublié mes chaussettes à l'intérieur.",
+        "reponses": [{ "texte": "Et la troisième ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Ce n'étaient pas les miennes.",
+        "reponses": [{ "texte": "… Un conseil, pour entrer ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Quand il prend une grande inspiration, regarde qui est le plus près : c'est lui qui part. Envoie quelqu'un qui tape fort, et recule. (Il te tend une clé.) Il m'en restera onze. S'il l'apprend, ça va le rendre malade.",
+        "reponses": [
+          { "texte": "(En prendre une. Une seule.)", "actions": [{ "type": "donner", "objet": "cle-de-douze", "n": 1 }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vingt-mille-feuilles-sous-les-mers.e6",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Devant chez Firmin, une table. Sur la table, une assiette. Dans l'assiette, un biscuit. Et devant, le Promo-Cachalot, qui n'ose pas s'asseoir.) Il rapportait la vaisselle. Je lui ai dit : reste goûter.",
+        "reponses": [{ "texte": "Un seul biscuit ? Pour lui ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Il en a avalé des millions, toujours par douze. (Il baisse la voix.) Il n'en a jamais goûté un.",
+        "reponses": [{ "texte": "(Faire semblant de regarder ailleurs.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Le cachalot le prend. Il ferme les yeux. Dans son ventre, le phare fait un tour, tout doucement. Personne ne bouge.) « … C'est au beurre », dit-il.",
+        "reponses": [{ "texte": "(Aller chercher d'autres assiettes.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Toi. Lui. Anna. Barbara. Jonas. Et… (Il s'arrête, la dernière à la main.) … et moi. Six. J'en ai lavé des milliers, tu sais. Je n'avais jamais compté la mienne.",
+        "reponses": [{ "texte": "Assieds-toi, Firmin.", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "(Il s'assied. Le phare repasse. Une seconde, il fait clair dans son casque : il sourit. Il a l'air de sourire depuis longtemps.)",
+        "reponses": [
+          {
+            "texte": "(Choisir un biscuit. Prendre son temps.)",
+            "actions": [{ "type": "terminer-quete", "quete": "vingt-mille-feuilles-sous-les-mers" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cherche-deux-pieces-avec-vue.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Deux coquilles vides, l'une toute ronde, l'autre en pointe. Dans ton oreille :) « Décris. Lentement. »",
+        "reponses": [{ "texte": "La première est bien ronde.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "« Ronde ? Et l'armoire, on l'appuie contre QUOI ? … Suivante. »",
+        "reponses": [{ "texte": "La deuxième est grande. On y entend la mer.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "« La nuit aussi ? » (Tu écoutes. Oui, la nuit aussi.) « Ah non. J'en ai déjà tout autour, je n'en veux pas à l'intérieur. »",
+        "reponses": [
+          { "texte": "(Soupirer très fort.)", "vers": "dit-3-non-1" },
+          { "texte": "(Respirer. Sourire. Ça s'entend.)", "vers": "dit-4" }
+        ]
+      },
+      {
+        "id": "dit-4",
+        "texte": "« Tu es quelqu'un de patient. Le précédent a jeté le bigorneau. » (Un bruit de papier.) « Dernière adresse : au Banc Public. »",
+        "reponses": [{ "texte": "(Compter jusqu'à dix. Y aller.)" }]
+      },
+      {
+        "id": "dit-3-non-1",
+        "texte": "« J'ai entendu », dit le bigorneau. « Dans l'annonce, il y avait : garder son calme. »",
+        "reponses": [{ "texte": "(Compter les bulles. Reprendre.)", "vers": "dit-3" }]
+      }
+    ]
+  },
+  {
+    "id": "cherche-deux-pieces-avec-vue.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Une belle coquille à deux étages. Sur le toit, une dame en manteau.) Visite, visite, c'est ouvert ! Moi, je n'y entre jamais. Dedans, on ne voit rien.",
+        "reponses": [{ "texte": "Et tu t'appelles… ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Alex. Alex Térieur. (Dans ton oreille, plus un bruit. Puis, tout bas :) « … Demande-lui pour les placards. »",
+        "reponses": [{ "texte": "Il y a des placards ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Neuf ! Je n'ai qu'un manteau. Et la cloche s'arrête juste devant. Ding. On voit les gens descendre, c'est merveilleux. (Le bigorneau :) « Trop près de l'arrêt. » (Un temps.) « … Quels gens ? »",
+        "reponses": [{ "texte": "(Lui passer le bigorneau.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Là ? Une raie. Pressée. Elle a oublié quelque chose, elle revient… Ah ! C'était son petit. (Le bigorneau ne dit rien. Il ne dit rien pendant onze raies.) … Allô ? Vous êtes toujours là ?",
+        "reponses": [{ "texte": "(S'asseoir un peu plus loin. Les laisser parler.)" }]
+      }
+    ]
+  },
+  {
+    "id": "cherche-deux-pieces-avec-vue.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Devant l'épave, la coquille à deux étages. Une patte en sort, avec un trousseau.) J'ai signé. Neuf placards ! Et la question de la vue est réglée.",
+        "reponses": [{ "texte": "Tu as fait percer une fenêtre ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Quelle horreur. Non. (Du toit, une voix :) « Une anguille. Elle a un chapeau. » (De l'intérieur, aussitôt :) … Quel genre de chapeau ?",
+        "reponses": [{ "texte": "(Attendre la suite, comme lui.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "« Rouge. Ça ne lui va pas du tout. » (La coquille tremble. Tu mets un moment à comprendre : il rit.) Deux-pièces, clair, avec vue. Tu vois, je n'étais pas difficile.",
+        "reponses": [
+          {
+            "texte": "(Lui rendre le bigorneau. Il n'en a plus besoin.)",
+            "actions": [{ "type": "terminer-quete", "quete": "cherche-deux-pieces-avec-vue" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boire-la-tasse.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Bonsoirbonjour, c'est déjà demain ? J'ai flotté trop près, j'en ai pris une goutte, une SEULE goutte, et depuis j'ai rangé le lac, compté les vagues et appris l'accordéon !",
+        "reponses": [{ "texte": "As-tu vu quelqu'un boire ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Vu, non, c'est du café, il fait NOIR ! Mais entendu, oui : un glou, long, très poli, puis un soupir, puis « ploc, ploc, ploc », et il a laissé des ronds partout, regarde, là, là et là !",
+        "reponses": [{ "texte": "(Se pencher sur les ronds.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Des ronds de TASSE ! Des centaines ! Des petits, des gros, tous en rang ! (Il s'arrête net. C'est la première fois depuis hier.) … Qui a autant de tasses ?",
+        "reponses": [
+          { "texte": "Quelqu'un qui recevait du monde.", "vers": "dit-3-non-1" },
+          { "texte": "Et si ce n'étaient pas des tasses ?", "vers": "dit-4" }
+        ]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Pas des tasses, mais rondes, et qui font « ploc »… Des VENTOUSES ! Huit rangées ! C'est le vieux Cala-marbré, à la Fosse des Madeleines, juste à gauche ! … Tu restes ? J'ai aussi appris la trompette.",
+        "reponses": [{ "texte": "(S'éloigner sans geste brusque.)" }]
+      },
+      {
+        "id": "dit-3-non-1",
+        "texte": "Sans nous inviter ? On l'aurait su ! On sait TOUT, on ne DORT pas !",
+        "reponses": [{ "texte": "(Regarder les ronds de plus près.)", "vers": "dit-3" }]
+      }
+    ]
+  },
+  {
+    "id": "boire-la-tasse.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Huit bras, huit tasses. Il regarde le noir. Il ne se retourne pas.) C'est moi.",
+        "reponses": [{ "texte": "Un mètre entier ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "La nuit est longue. (Une gorgée.) Il faut bien que quelqu'un le surveille.",
+        "reponses": [{ "texte": "Le cachalot ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "S'il voulait vendre Trempette, il y en aurait pour un lot et demi. Les gens n'y pensent pas. Ils dorment. (Une gorgée.) C'est bien. Je bois pour ça.",
+        "reponses": [{ "texte": "Tu n'as pas peur, tout seul ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Avant, on se battait toutes les nuits, lui et moi. Un cachalot, un calamar : c'est l'usage. Et puis il a ouvert boutique. (Il fait tourner le fond d'une tasse.) Il ne se bat plus. Il fait des prix.",
+        "reponses": [{ "texte": "Je dois dire quelque chose à Anna.", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "Dis-lui que le café est bon. (Une miette lui tombe sur l'épaule, puis une autre. Il ne les secoue pas. Il regarde le noir.)",
+        "reponses": [{ "texte": "Je lui dirai que le café est bon." }, { "texte": "Je lui dirai tout. Pardon." }]
+      }
+    ]
+  },
+  {
+    "id": "boire-la-tasse.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Alors ? C'était en haut, ou c'était en bas ?",
+        "reponses": [
+          { "texte": "Il dit que le café est bon.", "vers": "dit-non-1" },
+          { "texte": "C'est quelqu'un qui veille sur vous, toutes les nuits.", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(La manivelle s'arrête, à mi-hauteur. Anna aussi.) … Toutes les nuits ? Et il boit ça FROID ?",
+        "reponses": [{ "texte": "Il ne s'est pas plaint.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Elle sort une cafetière. Elle remplit une tasse. Elle regarde la tasse, et elle en prend une plus grande.) Je lui en porterai une chaque soir. Bien chaude. C'est par où ? En haut, ou en bas ?",
+        "reponses": [{ "texte": "… À gauche.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Un très long silence. Elle pose les deux mains sur la cloche. Elle pousse. La cloche grince : elle ne savait pas non plus.) … À gauche.",
+        "reponses": [{ "texte": "(La regarder tourner.)", "actions": [{ "type": "terminer-quete", "quete": "boire-la-tasse" }] }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "C'est aimable. (Scrrrr.) Ça ne me rend pas mon mètre.",
+        "reponses": [{ "texte": "D'accord. Il y a autre chose.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "la-verite-sort-du-bocal.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Psst. (Ça vient de la madeleine.) Tu veux savoir quelque chose, sur Barbara Cuda ?",
+        "reponses": [{ "texte": "Oh oui !", "vers": "dit-non-1" }, { "texte": "Non, merci.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Non ? (Elle s'ouvre un peu plus.) C'est dommage. C'est une très bonne histoire. Il y a des dents.",
+        "reponses": [{ "texte": "Vraiment. Ça ne me regarde pas.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il sort. Il est tout petit, il sent le cornichon, et il est très vexé.) Dix-neuf ans que j'attends, et ça ne te REGARDE PAS ?",
+        "reponses": [{ "texte": "(Ouvrir le bocal. Siffler, les yeux au plafond.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "ELLE ADORE QU'ON MARCHANDE ! (Pour le crier dans ton oreille, il a sauté sur le bord du bocal. Il a glissé.) Et avec ces dents-là, personne n'a jamais osé. … Ah. Ça fait du bien.",
+        "reponses": [
+          {
+            "texte": "(Visser le couvercle. Pas trop fort.)",
+            "actions": [{ "type": "donner", "objet": "secret-en-bocal", "n": 1 }]
+          }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(La madeleine se referme.) Alors, non. Ce ne serait plus un secret. … Psst.",
+        "reponses": [{ "texte": "(Attendre un peu, l'air de rien.)", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "la-verite-sort-du-bocal.e3",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "secret-en-bocal" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Elle lève le bocal à la lumière. Elle compte : un secret.) Tu n'as rien entendu, j'espère.",
+        "reponses": [
+          { "texte": "Si. Tout.", "vers": "dit-non-1" },
+          { "texte": "Rien du tout. Il est à combien, ce pain ?", "vers": "dit-2" }
+        ]
+      },
+      { "id": "dit-2", "texte": "Douze. C'est marqué.", "reponses": [{ "texte": "Je t'en donne quatre.", "vers": "dit-3" }] },
+      {
+        "id": "dit-3",
+        "texte": "(Un poisson lâche son panier. On n'entend plus une bulle.) … QUATRE ? Mais on veut ma ruine ! J'ai trois cents dents à nourrir ! ONZE !",
+        "reponses": [{ "texte": "Cinq. Il est mouillé, ton pain.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "MOUILLÉ ? C'est la recette de ma GRAND-MÈRE ! Elle est morte de rire en l'inventant ! NEUF, et tu lui dois des excuses !",
+        "reponses": [{ "texte": "Six. Et je reviens demain.", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "Sept, et tu reviens TOUS LES JOURS ! (Elle te tape dans la main. Elle ne sourit plus du tout : elle rit.) … Dix-neuf ans que je garde le coup de la grand-mère.",
+        "reponses": [
+          {
+            "texte": "(Prendre le pain. Derrière, il y a déjà la queue.)",
+            "actions": [{ "type": "terminer-quete", "quete": "la-verite-sort-du-bocal" }]
+          }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Toutes les dents disparaissent d'un coup. C'est beaucoup plus effrayant.) … Tout QUOI ?",
+        "reponses": [{ "texte": "(Tousser. Regarder les bulles.)", "vers": "dit" }]
+      },
+      {
+        "id": "attend",
+        "texte": "Tu l'as ? Tu ne l'as pas ÉCOUTÉ, au moins ? (Elle redresse un bocal qui était droit.) Il raconte n'importe quoi. C'est ce qu'on m'a dit.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "abyscuits.etal" }] },
+          { "texte": "Je m'en occupe." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "un-grand-bol-d-air.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Trois poignées d'herbe, une ficelle. Il reste un peu de vent dedans.)",
+        "reponses": [{ "texte": "(Lui tendre le bouquet.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il ferme les yeux. Il respire. Sur les Grands Fonds, les miettes tombent. Ça dure longtemps.)",
+        "reponses": [{ "texte": "C'est comme tu l'imaginais ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Non. (Il a les yeux mouillés. Au fond de la mer, ça ne prouve rien.) Je crois que j'en parlais très mal.",
+        "reponses": [{ "texte": "(Rester là. Il n'y a rien à ajouter.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Il y a une fourmi, dans le bouquet. (Elle lui monte sur le nez, tourne la tête, et regarde vers le haut.) Elle a l'air de connaître la route. … Dis. C'est loin ?",
+        "reponses": [
+          {
+            "texte": "(Se mettre en selle. La fourmi aussi.)",
+            "actions": [
+              { "type": "terminer-quete", "quete": "un-grand-bol-d-air" },
+              { "type": "donner", "objet": "hippo-campagne", "n": 1 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "firmin-laplonge.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "vingt-mille-feuilles-sous-les-mers", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "abyscuits" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Dix, onze, douze. (Il pose la pile. Il en prend une autre.) Dix, onze, douze. Tiens, compte celle-là.",
+        "reponses": [{ "texte": "Une, deux, trois… douze.", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Et les petites cuillères ? Douze. Les louches ? Douze. J'ai deux mains ! C'est ce gros cachalot. À l'unité, il ne vend plus rien.",
+        "reponses": [{ "texte": "C'est moins cher, non ?", "vers": "offre-3" }]
+      },
+      {
+        "id": "offre-3",
+        "texte": "Oui. (Il frotte.) L'autre jour, une petite dame voulait un biscuit. Un, pour son café. Elle est repartie avec une palette. Tu sais, un biscuit qu'on a choisi, on s'en souvient. Douze, on les range.",
+        "reponses": [
+          {
+            "texte": "Je vais remonter les palettes.",
+            "actions": [{ "type": "accepter-quete", "quete": "vingt-mille-feuilles-sous-les-mers" }]
+          },
+          { "texte": "Douze, c'est commode, pour les œufs." }
+        ]
+      },
+      {
+        "id": "plus-tard",
+        "texte": "Laisse-toi tremper encore un peu. Ça viendra tout seul. (Après « Point trop n'en faut », Les Îles Flottantes.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Laisse-toi tremper encore un peu. Ça viendra tout seul. (Au niveau 118.)",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "De l'eau tiède. Un peu de mousse. (Il frotte le hublot avec son pouce.) Et moi, sans doute. Je n'ai jamais bien regardé.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Je laisse tremper." }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Une assiette sale, c'est quelqu'un qui a bien mangé. (Il en lève une à la lumière.) Celui-là, il a saucé. Ça me fait ma journée.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Je laisse tremper." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "Tu fais la vaisselle, au fond de la mer ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "vingt-mille-feuilles-sous-les-mers", "etat": "jamais" },
+                { "type": "niveau", "min": 118 },
+                { "type": "quete", "quete": "point-trop-n-en-faut", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tu fais la vaisselle, au fond de la mer ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "vingt-mille-feuilles-sous-les-mers", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "point-trop-n-en-faut", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Tu fais la vaisselle, au fond de la mer ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "vingt-mille-feuilles-sous-les-mers", "etat": "jamais" },
+                { "type": "quete", "quete": "point-trop-n-en-faut", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 118 } }
+              ]
+            }
+          },
+          { "texte": "Qu'est-ce qu'il y a, dans ton casque ?", "vers": "bavardage-1" },
+          { "texte": "Ça ne te pèse pas, toute cette vaisselle ?", "vers": "bavardage-2" },
+          { "texte": "Je laisse tremper." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "J'ai fini une pile. On m'en a livré douze. (Il regonfle ses gants.) Va, va. Moi, je laisse tremper. C'est ce que je fais avec les casseroles, et avec les soucis.",
+        "reponses": [
+          { "texte": "Qu'est-ce qu'il y a, dans ton casque ?", "vers": "bavardage-1" },
+          { "texte": "Ça ne te pèse pas, toute cette vaisselle ?", "vers": "bavardage-2" },
+          { "texte": "Je laisse tremper." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Six assiettes. (Il les lave. Il les relave.) Ça me manque un peu, les piles. Hier, le gros est revenu exprès, de très loin, pour me rendre une petite cuillère. Une.",
+        "reponses": [
+          {
+            "texte": "Tu fais la vaisselle, au fond de la mer ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "vingt-mille-feuilles-sous-les-mers", "etat": "jamais" },
+                { "type": "niveau", "min": 118 },
+                { "type": "quete", "quete": "point-trop-n-en-faut", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tu fais la vaisselle, au fond de la mer ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "vingt-mille-feuilles-sous-les-mers", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "point-trop-n-en-faut", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Tu fais la vaisselle, au fond de la mer ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "vingt-mille-feuilles-sous-les-mers", "etat": "jamais" },
+                { "type": "quete", "quete": "point-trop-n-en-faut", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 118 } }
+              ]
+            }
+          },
+          { "texte": "Qu'est-ce qu'il y a, dans ton casque ?", "vers": "bavardage-1" },
+          { "texte": "Ça ne te pèse pas, toute cette vaisselle ?", "vers": "bavardage-2" },
+          { "texte": "Je laisse tremper." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Il a une casserole en guise de casque. Derrière le hublot, il fait tout noir.) Pose ton assiette là. L'avantage, au fond de la mer, c'est que ça trempe tout seul.",
+        "reponses": [
+          {
+            "texte": "Tu fais la vaisselle, au fond de la mer ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "vingt-mille-feuilles-sous-les-mers", "etat": "jamais" },
+                { "type": "niveau", "min": 118 },
+                { "type": "quete", "quete": "point-trop-n-en-faut", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tu fais la vaisselle, au fond de la mer ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "vingt-mille-feuilles-sous-les-mers", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "point-trop-n-en-faut", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Tu fais la vaisselle, au fond de la mer ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "vingt-mille-feuilles-sous-les-mers", "etat": "jamais" },
+                { "type": "quete", "quete": "point-trop-n-en-faut", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 118 } }
+              ]
+            }
+          },
+          { "texte": "Qu'est-ce qu'il y a, dans ton casque ?", "vers": "bavardage-1" },
+          { "texte": "Ça ne te pèse pas, toute cette vaisselle ?", "vers": "bavardage-2" },
+          { "texte": "Je laisse tremper." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "barbara-cuda.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "la-verite-sort-du-bocal", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "abyscuits" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "(Elle sourit, mais il manque une rangée.) J'y gardais un secret. Au vinaigre, depuis dix-neuf ans. Il a trop mariné. Ce matin, il a poussé le couvercle.",
+        "reponses": [{ "texte": "Quel genre de secret ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Le genre qu'on met dans un bocal. (Clac, font les dents.) Il a filé vers les Bas-Fondants. C'est plein de harengs, là-bas, et un hareng, ça répète tout. Il me le faut avant ce soir.",
+        "reponses": [
+          {
+            "texte": "Je te le rapporte. Sans écouter.",
+            "actions": [{ "type": "accepter-quete", "quete": "la-verite-sort-du-bocal" }]
+          },
+          { "texte": "Un secret ? Je ne le dirai qu'à une personne à la fois." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "(Elle regarde tes oreilles.) Trop grandes ouvertes. Reviens quand elles auront vécu. (Au niveau 123.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "J'en ai fait une. (Elle sourit.) Il court encore.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Reculer lentement. Sans courir.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Ses « cases en soldes » ? De l'amateurisme. Dessus, tout est à moitié prix : ses coups, et les tiens aussi.",
+        "reponses": [{ "texte": "Alors, à quoi ça sert ?", "vers": "bavardage-2-2" }]
+      },
+      {
+        "id": "bavardage-2-2",
+        "texte": "À souffler. Tu te mets dessus quand tu as mal, tu en sors quand tu veux mordre. (Elle sourit.) Moi, j'en sortirais tout le temps.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Reculer lentement. Sans courir.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "Il est vide, ce bocal ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-verite-sort-du-bocal", "etat": "jamais" },
+                { "type": "niveau", "min": 123 }
+              ]
+            }
+          },
+          {
+            "texte": "Il est vide, ce bocal ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-verite-sort-du-bocal", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 123 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "abyscuits.etal" }] },
+          { "texte": "Tu fais des réductions ?", "vers": "bavardage-1" },
+          { "texte": "Et le cachalot, il en fait ?", "vers": "bavardage-2" },
+          { "texte": "(Reculer lentement. Sans courir.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Tu l'as ? Tu ne l'as pas ÉCOUTÉ, au moins ? (Elle redresse un bocal qui était droit.) Il raconte n'importe quoi. C'est ce qu'on m'a dit.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "abyscuits.etal" }] },
+          { "texte": "Tu fais des réductions ?", "vers": "bavardage-1" },
+          { "texte": "Et le cachalot, il en fait ?", "vers": "bavardage-2" },
+          { "texte": "(Reculer lentement. Sans courir.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Une petite dame est venue choisir un biscuit. Un seul. Elle a mis vingt minutes. (Elle sourit, mais juste avec les lèvres.) J'ai failli le lui offrir. Je me suis mordue à temps.",
+        "reponses": [
+          {
+            "texte": "Il est vide, ce bocal ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-verite-sort-du-bocal", "etat": "jamais" },
+                { "type": "niveau", "min": 123 }
+              ]
+            }
+          },
+          {
+            "texte": "Il est vide, ce bocal ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-verite-sort-du-bocal", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 123 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "abyscuits.etal" }] },
+          { "texte": "Tu fais des réductions ?", "vers": "bavardage-1" },
+          { "texte": "Et le cachalot, il en fait ?", "vers": "bavardage-2" },
+          { "texte": "(Reculer lentement. Sans courir.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Elle sourit. Ça prend du temps : il y a beaucoup de dents.) Les prix sont affichés. … Oui, là, au fond, derrière les molaires. Penche-toi.",
+        "reponses": [
+          {
+            "texte": "Il est vide, ce bocal ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-verite-sort-du-bocal", "etat": "jamais" },
+                { "type": "niveau", "min": 123 }
+              ]
+            }
+          },
+          {
+            "texte": "Il est vide, ce bocal ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-verite-sort-du-bocal", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 123 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "abyscuits.etal" }] },
+          { "texte": "Tu fais des réductions ?", "vers": "bavardage-1" },
+          { "texte": "Et le cachalot, il en fait ?", "vers": "bavardage-2" },
+          { "texte": "(Reculer lentement. Sans courir.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anna-vette.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "boire-la-tasse", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "abyscuits" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Elle racle. (Scrrrr, comme une cuillère au fond d'un bol.) Je monte, je descends, je monte : ça, c'est normal. Mais hier soir, dans le Café Allongé, il y avait un mètre de plus.",
+        "reponses": [{ "texte": "Un mètre de café ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Quelqu'un l'a bu, dans la nuit. Et pas de trace ! J'ai cherché en haut. J'ai cherché en bas.",
+        "reponses": [{ "texte": "Et sur les côtés ?", "vers": "offre-3" }]
+      },
+      {
+        "id": "offre-3",
+        "texte": "… Quels côtés ?",
+        "reponses": [
+          { "texte": "Je vais mener l'enquête.", "actions": [{ "type": "accepter-quete", "quete": "boire-la-tasse" }] },
+          { "texte": "C'est le café qui rétrécit au lavage." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Attends que je remonte. … Attends que je redescende. … Tu vois, je n'ai pas une minute. (Au niveau 121.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "voyages",
+        "texte": "Où va-t-on ?",
+        "reponses": [
+          {
+            "texte": "Au Café Allongé. Sans sucre.",
+            "actions": [{ "type": "ble", "montant": -20 }, { "type": "voyager", "carte": "abyscuits.cafe-allonge" }],
+            "condition": { "type": "ble", "min": 20 }
+          },
+          {
+            "texte": "Tout en bas, à la Fosse des Madeleines.",
+            "actions": [{ "type": "ble", "montant": -20 }, { "type": "voyager", "carte": "abyscuits.fosse-des-madeleines" }],
+            "condition": { "type": "ble", "min": 20 }
+          },
+          {
+            "texte": "À la Gueule du Lot. Pas trop près.",
+            "actions": [{ "type": "ble", "montant": -20 }, { "type": "voyager", "carte": "abyscuits.gueule-du-lot" }],
+            "condition": { "type": "ble", "min": 20 }
+          },
+          { "texte": "Finalement, je reste." }
+        ]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "À gauche ? (Elle regarde à gauche comme on regarde un placard qu'on n'a jamais ouvert.) … Il y a le bord de la cloche. Je n'ai pas voulu insister.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Je vais rester à l'étage." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "Qu'est-ce qu'elle a, ta cloche ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "boire-la-tasse", "etat": "jamais" }, { "type": "niveau", "min": 121 }]
+            }
+          },
+          {
+            "texte": "Qu'est-ce qu'elle a, ta cloche ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "boire-la-tasse", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 121 } }
+              ]
+            }
+          },
+          { "texte": "On part en voyage ?", "vers": "voyages" },
+          { "texte": "Et à gauche, qu'est-ce qu'il y a ?", "vers": "bavardage-1" },
+          { "texte": "Je vais rester à l'étage." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "(Scrrrr.) Tu entends ? On dirait quelqu'un qui cherche le sucre.",
+        "reponses": [
+          { "texte": "On part en voyage ?", "vers": "voyages" },
+          { "texte": "Et à gauche, qu'est-ce qu'il y a ?", "vers": "bavardage-1" },
+          { "texte": "Je vais rester à l'étage." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Avant, je remontais douze caisses à chaque voyage. Ce matin, j'ai remonté une dame, avec un biscuit sur les genoux. On n'a pas parlé. C'était un bon voyage.",
+        "reponses": [
+          {
+            "texte": "Qu'est-ce qu'elle a, ta cloche ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "boire-la-tasse", "etat": "jamais" }, { "type": "niveau", "min": 121 }]
+            }
+          },
+          {
+            "texte": "Qu'est-ce qu'elle a, ta cloche ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "boire-la-tasse", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 121 } }
+              ]
+            }
+          },
+          { "texte": "On part en voyage ?", "vers": "voyages" },
+          { "texte": "Et à gauche, qu'est-ce qu'il y a ?", "vers": "bavardage-1" },
+          { "texte": "Je vais rester à l'étage." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(La main sur la manivelle.) On monte, ou on descend ? Prends ton temps. Il n'y a que deux réponses.",
+        "reponses": [
+          {
+            "texte": "Qu'est-ce qu'elle a, ta cloche ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "boire-la-tasse", "etat": "jamais" }, { "type": "niveau", "min": 121 }]
+            }
+          },
+          {
+            "texte": "Qu'est-ce qu'elle a, ta cloche ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "boire-la-tasse", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 121 } }
+              ]
+            }
+          },
+          { "texte": "On part en voyage ?", "vers": "voyages" },
+          { "texte": "Et à gauche, qu'est-ce qu'il y a ?", "vers": "bavardage-1" },
+          { "texte": "Je vais rester à l'étage." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alain-terieur.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "cherche-deux-pieces-avec-vue", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "abyscuits" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Occupé ! … Pour quelque temps encore. (Il prend une voix de petite annonce.) « Cherche deux-pièces, clair, avec vue. Pas sérieux s'abstenir. »",
+        "reponses": [{ "texte": "Tu es mal, ici ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "C'est ma sixième coquille. La première serrait. La quatrième sentait l'huître. Dans celle-ci, quand je bâille, je touche les deux murs. J'en ai trois à visiter. Mais il faudrait… (Un frisson.) … sortir.",
+        "reponses": [{ "texte": "Je peux y aller pour toi.", "vers": "offre-3" }]
+      },
+      {
+        "id": "offre-3",
+        "texte": "(Une patte te tend un bigorneau.) Colle ça à ton oreille. On entend la mer, et moi derrière. Commence toujours par les placards.",
+        "reponses": [
+          {
+            "texte": "(Mettre le bigorneau à l'oreille.)",
+            "actions": [{ "type": "accepter-quete", "quete": "cherche-deux-pieces-avec-vue" }]
+          },
+          { "texte": "Moi, je dors à la belle étoile." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Dossier incomplet. Repasse avec deux garants, et un peu plus de bouteille. (Au niveau 119.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Trois mille palettes de biscuits, une seule bouée. Le capitaine a fait un choix. (Un bruit de tiroir.) Depuis, le quartier a beaucoup de charme, et des miettes.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(S'essuyer les pieds en sortant.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "(Frapper à la coquille.)",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "cherche-deux-pieces-avec-vue", "etat": "jamais" },
+                { "type": "niveau", "min": 119 }
+              ]
+            }
+          },
+          {
+            "texte": "(Frapper à la coquille.)",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "cherche-deux-pieces-avec-vue", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 119 } }
+              ]
+            }
+          },
+          { "texte": "Que s'est-il passé, avec ce cargo ?", "vers": "bavardage-1" },
+          { "texte": "(S'essuyer les pieds en sortant.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Allô ? … Ah, tu es devant. (La voix sort de la coquille, et du bigorneau, un peu après.) C'est moins pratique.",
+        "reponses": [
+          { "texte": "Que s'est-il passé, avec ce cargo ?", "vers": "bavardage-1" },
+          { "texte": "(S'essuyer les pieds en sortant.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "On a retiré les palettes de l'entrée. Maintenant, les gens frappent. Je crie « Occupé ! », et ils répondent « Bonjour ! ». (Un temps.) Ce n'est pas désagréable. Ne le mets pas dans l'annonce.",
+        "reponses": [
+          {
+            "texte": "(Frapper à la coquille.)",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "cherche-deux-pieces-avec-vue", "etat": "jamais" },
+                { "type": "niveau", "min": 119 }
+              ]
+            }
+          },
+          {
+            "texte": "(Frapper à la coquille.)",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "cherche-deux-pieces-avec-vue", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 119 } }
+              ]
+            }
+          },
+          { "texte": "Que s'est-il passé, avec ce cargo ?", "vers": "bavardage-1" },
+          { "texte": "(S'essuyer les pieds en sortant.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Une voix, au fond d'une coquille.) Occupé ! … Ah, c'est pour visiter ? Très calme, tout confort, plein sud. Enfin, je suppose. Je ne suis jamais sorti vérifier.",
+        "reponses": [
+          {
+            "texte": "(Frapper à la coquille.)",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "cherche-deux-pieces-avec-vue", "etat": "jamais" },
+                { "type": "niveau", "min": 119 }
+              ]
+            }
+          },
+          {
+            "texte": "(Frapper à la coquille.)",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "cherche-deux-pieces-avec-vue", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 119 } }
+              ]
+            }
+          },
+          { "texte": "Que s'est-il passé, avec ce cargo ?", "vers": "bavardage-1" },
+          { "texte": "(S'essuyer les pieds en sortant.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jonas-avale.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "abyscuits" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "La première fois, on crie. La deuxième, on visite. Tu es coincé entre trois palettes, et tu as deux tours avant qu'il digère.",
+        "reponses": [{ "texte": "Et si je les casse ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Les trois ? Il est malade comme un chien, il passe son tour, et tout lui fait plus mal. Vise large : un grand coup autour de toi, et elles tombent ensemble.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Compter ses propres chaussettes.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Il a mangé un phare. (Il baisse la voix.) Il ne veut pas l'éteindre. Il dit que c'est pour la digestion. Moi, je crois qu'il n'aime pas dormir dans le noir.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Compter ses propres chaussettes.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "abyscuits.guichet" }] },
+          { "texte": "C'est comment, à l'intérieur ?", "vers": "bavardage-1" },
+          { "texte": "Pourquoi y a-t-il de la lumière dedans ?", "vers": "bavardage-2" },
+          { "texte": "(Compter ses propres chaussettes.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Je suis passé trois fois devant lui, ce matin. Lentement. Il m'a dit bonjour, trois fois, et il a refermé la bouche. (Il hausse les épaules.) C'est bien. C'est très bien. … On s'attache, c'est tout.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "abyscuits.guichet" }] },
+          { "texte": "C'est comment, à l'intérieur ?", "vers": "bavardage-1" },
+          { "texte": "Pourquoi y a-t-il de la lumière dedans ?", "vers": "bavardage-2" },
+          { "texte": "(Compter ses propres chaussettes.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Avalé trois fois, recraché trois fois. (Il se recoiffe. Tout revient devant.) L'accueil est chaleureux, et on y dort bien. Il manque une fenêtre.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "abyscuits.guichet" }] },
+          { "texte": "C'est comment, à l'intérieur ?", "vers": "bavardage-1" },
+          { "texte": "Pourquoi y a-t-il de la lumière dedans ?", "vers": "bavardage-2" },
+          { "texte": "(Compter ses propres chaussettes.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compagnon-du-tour-abyscuits.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Deux joues énormes, au bord d'un lac noir. Derrière les joues, le Compagnon du Tour.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      }
+    ]
+  },
+  {
+    "id": "treizieme.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Attention, fragile. (Il réfléchit.) Je crois que c'est ce qu'on dit.",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      }
+    ]
+  },
+  {
+    "id": "banc-au-complet.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "On est treize, sur un banc de huit. Si tout le monde se poussait un peu, on serait à l'aise. (Personne ne se pousse.) … On est bien.",
+        "reponses": [{ "texte": "Restez assis." }]
+      }
+    ]
+  },
+  {
+    "id": "client-difficile.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Devant lui, sur une feuille de papier, un biscuit. Un.) Je l'ai choisi ce matin. Je le mange ce soir. (Il le regarde.) … Personne ne m'avait dit que le meilleur, c'était entre les deux.",
+        "reponses": [{ "texte": "Bon appétit, pour ce soir." }]
+      }
+    ]
+  },
+  {
+    "id": "medusable-sans-sommeil.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "Bonsoirbonjour !", "reponses": [{ "texte": "Bonne journée !" }] }]
+  },
+  {
+    "id": "vieux-cala-marbre.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Il regarde le noir. Le noir ne bouge pas. Il continue.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      }
+    ]
+  },
+  {
+    "id": "cala-marbre-au-repos.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Il dort. Les huit bras en rond, comme un chat. Quelqu'un a posé une couverture sur lui, et une tasse vide à côté. Quelqu'un qui est venu par la droite.)",
+        "reponses": [{ "texte": "(Repartir sur la pointe des pieds.)" }]
+      }
+    ]
+  },
+  {
+    "id": "secret-de-barbara.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "Psst.", "reponses": [{ "texte": "Je file." }] }]
+  },
+  {
+    "id": "coquilles-a-louer.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Dans ton oreille, le bigorneau :) « Allô ? On y est ? C'est comment ? »",
+        "reponses": [{ "texte": "Je file." }]
+      }
+    ]
+  },
+  {
+    "id": "alex-terieur.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      { "id": "accueil", "texte": "Entre, entre, c'est ouvert ! Moi, je reste dehors.", "reponses": [{ "texte": "Je file." }] }
+    ]
+  },
+  {
+    "id": "alex-et-alain.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Un hareng. Il tousse. Il a une écharpe. (Sous ses pieds, une voix :) « Rayée ? » (Elle se penche pour mieux voir.) Rayée. (La voix, très satisfaite :) « Je l'aurais parié. »",
+        "reponses": [{ "texte": "(Faire signe au toit. Frapper deux coups en dessous.)" }]
+      }
+    ]
+  },
+  {
+    "id": "hippo-reveur.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "un-grand-bol-d-air", "etat": "encours" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Je m'entraîne. (Il mâche, très lentement.) Je suis un animal de la campagne. C'est dans mon nom.",
+        "reponses": [{ "texte": "Tu y es déjà allé ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Jamais. Mais je connais bien. Il y a de l'herbe, et du vent : c'est du courant, mais sec. Le soir, les vaches rentrent dans la terre. (Il baisse le museau.) Je voudrais juste sentir. Une fois.",
+        "reponses": [
+          { "texte": "Je te rapporte un bouquet.", "actions": [{ "type": "accepter-quete", "quete": "un-grand-bol-d-air" }] },
+          { "texte": "L'herbe, ça gratte, tu sais." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Ce n'est pas la saison. (Il lève le museau, l'air connaisseur.) Je ne sais pas laquelle c'est, mais ce n'est pas celle-là. (Au niveau 122.)",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "C'est une sorte de table, avec des yeux. Le matin, on la trait. Le soir, on la traite avec respect. (Il hésite.) Je l'ai lu sur un emballage.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Bonne récolte." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "Tu broutes des miettes ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-grand-bol-d-air", "etat": "jamais" },
+                { "type": "niveau", "min": 122 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu broutes des miettes ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-grand-bol-d-air", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 122 } }
+              ]
+            }
+          },
+          { "texte": "C'est quoi, une vache ?", "vers": "bavardage-1" },
+          { "texte": "Bonne récolte." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Le foin, c'est de l'herbe qui s'est fait sécher les cheveux. (Il guette ton visage.) … Non ? Je corrige.",
+        "reponses": [{ "texte": "C'est quoi, une vache ?", "vers": "bavardage-1" }, { "texte": "Bonne récolte." }]
+      },
+      {
+        "id": "accueil",
+        "texte": "Belle journée pour les foins. (Il neige des miettes. Il fait nuit. On est au fond de la mer.) Le blé monte bien, cette année. Il monte jusqu'où, d'habitude ?",
+        "reponses": [
+          {
+            "texte": "Tu broutes des miettes ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-grand-bol-d-air", "etat": "jamais" },
+                { "type": "niveau", "min": 122 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu broutes des miettes ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-grand-bol-d-air", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 122 } }
+              ]
+            }
+          },
+          { "texte": "C'est quoi, une vache ?", "vers": "bavardage-1" },
+          { "texte": "Bonne récolte." }
+        ]
+      }
+    ]
+  }
+]

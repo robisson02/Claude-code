@@ -1,0 +1,39 @@
+[
+  {
+    "id": "grand-etal.cartes",
+    "nom": "Faire ses commissions",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Grand-Étal ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "grand-etal.quai",
+        "grand-etal.halles",
+        "grand-etal.garde-manger",
+        "grand-etal.comptoir",
+        "grand-etal.place",
+        "grand-etal.ateliers",
+        "grand-etal.square",
+        "grand-etal.descente",
+        "grand-etal.arene"
+      ]
+    }
+  },
+  {
+    "id": "grand-etal.panoplie",
+    "nom": "Autour de la Tarte Ronde",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie de Camelot.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-de-camelot" }
+  },
+  {
+    "id": "grand-etal.chapitre",
+    "nom": "Qui picore dort",
+    "categorie": "quete",
+    "texte": "Termine « Petit à petit, l'oiseau fait son prix ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix" }
+  }
+]

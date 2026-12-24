@@ -1,0 +1,142 @@
+[
+  {
+    "id": "haut-chant",
+    "nom": "Le Haut-Chant",
+    "zone": "mont-saint-miche",
+    "niveaux": [152, 152],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "cloche",
+    "multiplicateurs": { "victuailles": 7, "degats": 2.6 },
+    "cm": 9,
+    "pas": 3,
+    "ouverture": 1,
+    "rideau": 1,
+    "fauxFuyant": 0.5,
+    "conservation": { "S": 15, "F": -10 },
+    "sorts": [
+      {
+        "id": "haut-chant.coup-de-battant",
+        "nom": "Coup de battant",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1.1 }],
+        "texte": "Il se penche, il prend son élan, et il te sonne midi sur la tête.",
+        "icone": "griffes"
+      },
+      {
+        "id": "haut-chant.jingle-collant",
+        "nom": "Jingle collant",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 6, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.8 }],
+        "texte": "Trois notes, toujours les mêmes. Tu les chanteras encore sous la douche.",
+        "icone": "cri"
+      },
+      {
+        "id": "haut-chant.page-de-publicite",
+        "nom": "Page de publicité",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 5, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 3,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.7 }, { "type": "retire", "quoi": "cm", "n": 1 }],
+        "texte": "Il te coupe au meilleur moment. Tu reprends après la page, avec 1 CM de moins.",
+        "priorite": 1.5,
+        "icone": "cri"
+      }
+    ],
+    "butin": [
+      { "objet": "corde-vocale", "taux": 100, "n": [2, 3] },
+      { "objet": "casque-anti-bruits-de-couloir", "taux": 12 },
+      { "objet": "tablier-tambour-battant", "taux": 12 },
+      { "objet": "le-decibel-au-bois-dormant", "taux": 12 },
+      { "objet": "la-pelle-du-large", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "haut-chant",
+    "taille": 2.7,
+    "repliques": [
+      "Et maintenant, une page de publicité !",
+      "Tout le monde avec moi ! Je n'ai pas demandé votre avis.",
+      "Il est midi. Il est toujours midi, pendant les soldes."
+    ],
+    "texte": "Il sonnait les heures, il chante les promotions. Toute la baie connaît les paroles, et personne ne se rappelle les avoir apprises.",
+    "mecanique": "haut-chant",
+    "titre": "Le clocher qui chante à tue-tête",
+    "affiche": "haut-chant",
+    "gardes": [{ "monstre": "cloche-pied", "n": [0, 1, 2, 2] }, { "monstre": "croissant-de-lune", "n": [0, 0, 1, 2] }],
+    "phases": [
+      {
+        "nom": "Le tube de l'été",
+        "annonce": "Un, deux. Un, deux. Il branche ses trois haut-parleurs !",
+        "texte": "Une manche sur deux, son tube te tire de 2 pas vers le haut-parleur le plus proche : à côté, ça fait très mal. Retourne-les vers lui, ou casse-les : il sera aphone."
+      },
+      {
+        "nom": "À tue-tête",
+        "annonce": "Il monte le son, et il revisse ce qui manque !",
+        "texte": "Son tube te fait maintenant faire 3 pas. Et toutes les quatre manches, la marée de levain noie toujours les cases basses, autour des haut-parleurs."
+      }
+    ],
+    "conseils": [
+      "À côté d'un haut-parleur, retourne-le vers le clocher pour 2 CM : au prochain tube, c'est lui qui encaisse. Un sort Soufflé le retourne de loin.",
+      "Trop près quand il va chanter ? Bouche-toi les oreilles pour 1 CM : tu ne marches pas, et tu n'as pas mal.",
+      "Le tube t'amène sur les cases basses, et la marée suit. Va-t'en dès l'annonce, et garde tes gros sorts pour quand il est aphone."
+    ],
+    "defis": [
+      {
+        "id": "coupez-le-son",
+        "nom": "Coupez le son !",
+        "texte": "Fais taire les trois haut-parleurs pendant la même manche, cassés ou grillés.",
+        "condition": { "type": "mecanique", "cle": "trois-cornets" }
+      },
+      {
+        "id": "toutes-oreilles-ouvertes",
+        "nom": "Toutes oreilles ouvertes",
+        "texte": "Gagne sans qu'aucun artisan se bouche les oreilles.",
+        "condition": { "type": "mecanique", "cle": "sans-boucher" }
+      },
+      {
+        "id": "pas-un-pied-dans-la-pate",
+        "nom": "Pas un pied dans la pâte",
+        "texte": "Aucun artisan n'est noyé par la marée de levain.",
+        "condition": { "type": "mecanique", "cle": "au-sec" }
+      }
+    ]
+  }
+]

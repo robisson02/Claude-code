@@ -1,0 +1,36 @@
+{
+  "boss": {
+    "element": "S", "faible": "F", "famille": "cloche", "comportement": "colle", "victuailles": 7, "degats": 2.6, "cm": 9, "pas": 3, "ouverture": 1, "rideau": 1, "fauxFuyant": 0.5,
+    "conservation": { "S": 15, "F": -10 },
+    "texte": "Il sonnait les heures, il chante les promotions. Toute la baie connaît les paroles, et personne ne se rappelle les avoir apprises.",
+    "repliques": ["Et maintenant, une page de publicité !", "Tout le monde avec moi ! Je n'ai pas demandé votre avis.", "Il est midi. Il est toujours midi, pendant les soldes."],
+    "sorts": [
+      "Coup de battant | 3 cm : degats 1.1 | Il se penche, il prend son élan, et il te sonne midi sur la tête.",
+      "Jingle collant | 3 cm, 2-6, 2 par tour : degats 0.8 | Trois notes, toujours les mêmes. Tu les chanteras encore sous la douche.",
+      "Page de publicité | 3 cm, 1-5, relance 3 : degats 0.7 + retire 1 cm | Il te coupe au meilleur moment. Tu reprends après la page, avec 1 CM de moins."
+    ],
+    "gardes": [["cloche-pied", [0, 1, 2, 2]], ["croissant-de-lune", [0, 0, 1, 2]]],
+    "phases": [
+      ["Le tube de l'été", "Un, deux. Un, deux. Il branche ses trois haut-parleurs !", "Une manche sur deux, son tube te tire de 2 pas vers le haut-parleur le plus proche : à côté, ça fait très mal. Retourne-les vers lui, ou casse-les : il sera aphone."],
+      ["À tue-tête", "Il monte le son, et il revisse ce qui manque !", "Son tube te fait maintenant faire 3 pas. Et toutes les quatre manches, la marée de levain noie toujours les cases basses, autour des haut-parleurs."]
+    ],
+    "conseils": [
+      "À côté d'un haut-parleur, retourne-le vers le clocher pour 2 CM : au prochain tube, c'est lui qui encaisse. Un sort Soufflé le retourne de loin.",
+      "Trop près quand il va chanter ? Bouche-toi les oreilles pour 1 CM : tu ne marches pas, et tu n'as pas mal.",
+      "Le tube t'amène sur les cases basses, et la marée suit. Va-t'en dès l'annonce, et garde tes gros sorts pour quand il est aphone."
+    ],
+    "defis": [
+      "Coupez le son ! | Fais taire les trois haut-parleurs pendant la même manche, cassés ou grillés. | mecanique trois-cornets",
+      "Toutes oreilles ouvertes | Gagne sans qu'aucun artisan se bouche les oreilles. | mecanique sans-boucher",
+      "Pas un pied dans la pâte | Aucun artisan n'est noyé par la marée de levain. | mecanique au-sec"
+    ]
+  },
+  "invites": {
+    "cornet-a-reclame": {
+      "role": "melee", "comportement": "immobile", "element": "S", "famille": "objet", "victuailles": 0.4, "degats": 0.1, "cm": 0, "pas": 0, "rideau": 0, "xp": 0.1, "ble": 0,
+      "texte": "Un haut-parleur roulé comme un cornet, mais sans la glace. Il répète tout ce qu'on lui dit, plus fort, et il se croit l'auteur.",
+      "repliques": ["ALLÔ ? ALLÔ ? ON M'ENTEND, LÀ-BAS ?", "Je ne crie pas, j'informe."],
+      "sorts": ["Crachotis | 3 cm : degats 0.1 | Un petit bruit de friture, juste dans le creux de l'oreille."]
+    }
+  }
+}

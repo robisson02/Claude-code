@@ -1,0 +1,420 @@
+[
+  {
+    "id": "raclure-de-raclette",
+    "nom": "Raclure de raclette",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 72,
+    "prix": 135,
+    "texte": "Le meilleur, c'est le fond. Demande à n'importe quel enfant.",
+    "icone": { "forme": "fromage-part", "couleurs": ["#E9A13B", "#F8DE9A"] }
+  },
+  {
+    "id": "miel-de-chevre",
+    "nom": "Miel de chèvre",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 72,
+    "prix": 135,
+    "texte": "Les abeilles n'ont rien à voir là-dedans. Elles tiennent à le préciser.",
+    "icone": { "forme": "miel-pot", "couleurs": ["#F1D9A2", "#D9952F"] }
+  },
+  {
+    "id": "croute-affutee",
+    "nom": "Croûte affûtée",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 72,
+    "prix": 135,
+    "texte": "Elle coupe tout. Surtout l'appétit, si on croque dedans.",
+    "icone": { "forme": "ecaille", "couleurs": ["#9C8462", "#F3E2B4"] }
+  },
+  {
+    "id": "boite-a-meuh",
+    "nom": "Boîte à meuh",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 72,
+    "prix": 135,
+    "texte": "On la retourne, elle fait « meuh ». On la retourne encore, elle le retire.",
+    "icone": { "forme": "conserve", "couleurs": ["#E9C46A", "#6B3F22"] }
+  },
+  {
+    "id": "motte-de-marmotte",
+    "nom": "Motte de marmotte",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 72,
+    "prix": 135,
+    "texte": "Le soir, au fond du beurrier, on l'entend ronfler.",
+    "icone": { "forme": "beurre-motte", "couleurs": ["#F6D978"] }
+  },
+  {
+    "id": "sabot-court-de-dahu",
+    "nom": "Sabot court de dahu",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 75,
+    "prix": 420,
+    "texte": "On a mesuré l'autre : il est plus long. Donc, il existe.",
+    "icone": { "forme": "sabot-corne", "couleurs": ["#D9973A", "#7A4A22"] }
+  },
+  {
+    "id": "bout-du-nez-de-l-idole",
+    "nom": "Bout du nez de l'Idole",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 75,
+    "prix": 840,
+    "texte": "Elle ne voyait pas plus loin. Maintenant, si.",
+    "icone": { "forme": "pierre", "couleurs": ["#D08A4A", "#8A5630"] }
+  },
+  {
+    "id": "bon-vieux-thym",
+    "nom": "Bon vieux thym",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 69,
+    "prix": 65,
+    "texte": "Le soir, il raconte. Tout était plus grand, et la soupe avait du goût.",
+    "icone": { "forme": "herbes", "couleurs": ["#8A9B62", "#B9A3C9"] }
+  },
+  {
+    "id": "sangle-d-epicea",
+    "nom": "Sangle d'épicéa",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 71,
+    "prix": 65,
+    "texte": "Souple, solide, un peu timide. Elle serre quand on a besoin d'elle.",
+    "icone": { "forme": "ecorce", "couleurs": ["#9A5B34"] }
+  },
+  {
+    "id": "regain-d-energie",
+    "nom": "Regain d'énergie",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 73,
+    "prix": 70,
+    "texte": "Un brin le matin, et on tondrait la montagne.",
+    "icone": { "forme": "epis", "couleurs": ["#C9B24A", "#7F9A4A"] }
+  },
+  {
+    "id": "cristal-qui-croque",
+    "nom": "Cristal qui croque",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 75,
+    "prix": 70,
+    "texte": "Ça croque sous la dent. C'est normal : c'est un fromage qui a vécu.",
+    "icone": { "forme": "sel-cristal", "couleurs": ["#FFF3D0", "#E7B65A"] }
+  },
+  {
+    "id": "cle-de-saint-frusquin",
+    "nom": "Clé de Saint-Frusquin",
+    "type": "cle",
+    "niveau": 74,
+    "prix": 690,
+    "texte": "Elle ouvre le Temple, un placard et une boîte de sardines. On ignore son premier métier.",
+    "icone": { "forme": "cle", "couleurs": ["#3D5DA8", "#5B3420"] }
+  },
+  {
+    "id": "passe-montagne-d-or",
+    "nom": "Passe-Montagne d'Or",
+    "type": "equipement",
+    "niveau": 74,
+    "prix": 2800,
+    "texte": "Il ne laisse passer que les yeux et la fourchette.",
+    "icone": { "forme": "capuche", "couleurs": ["#E08A2E", "#3D5DA8"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "C": [30, 46], "victuailles": [75, 115], "levure": [7, 11] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-fondu-de-montagne",
+      "apparence": { "forme": "capuche", "couleurs": ["#E08A2E", "#3D5DA8"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "anoraclette",
+    "nom": "Anoraclette",
+    "type": "equipement",
+    "niveau": 75,
+    "prix": 2800,
+    "texte": "Coupe-vent, coupe-faim. Les manches filent un peu, mais en longueur.",
+    "icone": { "forme": "veste", "couleurs": ["#E08A2E", "#3D5DA8"], "motif": "carreaux" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "C": [30, 46], "victuailles": [152, 232] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-fondu-de-montagne",
+      "apparence": { "forme": "veste", "couleurs": ["#E08A2E", "#3D5DA8"], "motif": "carreaux" }
+    }
+  },
+  {
+    "id": "croix-de-savoie-faire",
+    "nom": "Croix de Savoie-Faire",
+    "type": "equipement",
+    "niveau": 73,
+    "prix": 2700,
+    "texte": "On la reçoit quand on sait faire. On la garde quand on sait refaire.",
+    "icone": { "forme": "medaille", "couleurs": ["#E08A2E", "#3D5DA8"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "C": [30, 45], "victuailles": [74, 113], "coupDeMaitre": [2, 3] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-fondu-de-montagne"
+    }
+  },
+  {
+    "id": "bague-au-doigt-et-a-l-oeil",
+    "nom": "Bague au Doigt et à l'Œil",
+    "type": "equipement",
+    "niveau": 72,
+    "prix": 2700,
+    "texte": "Elle obéit tout de suite. Et elle n'a rien coûté.",
+    "icone": { "forme": "anneau", "couleurs": ["#E08A2E", "#3D5DA8"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "C": [44, 67], "victuailles": [73, 112] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-fondu-de-montagne"
+    }
+  },
+  {
+    "id": "sangle-de-sanglier",
+    "nom": "Sangle de Sanglier",
+    "type": "equipement",
+    "niveau": 71,
+    "prix": 2600,
+    "texte": "Elle tenait un fromage. Après la fondue, elle tient quelqu'un.",
+    "icone": { "forme": "ceinture", "couleurs": ["#E08A2E", "#3D5DA8"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "C": [29, 44], "victuailles": [72, 111], "conservationC": [5, 7] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-fondu-de-montagne",
+      "apparence": { "forme": "ceinture", "couleurs": ["#E08A2E", "#3D5DA8"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "raclettes-a-neige",
+    "nom": "Raclettes à Neige",
+    "type": "equipement",
+    "niveau": 70,
+    "prix": 2600,
+    "texte": "On marche sur la neige, et la neige en redemande.",
+    "icone": { "forme": "bottes", "couleurs": ["#E08A2E", "#3D5DA8"], "motif": "ecailles" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "C": [28, 44], "victuailles": [71, 109], "fauxFuyant": [5, 7] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-fondu-de-montagne",
+      "apparence": { "forme": "bottes", "couleurs": ["#E08A2E", "#3D5DA8"], "motif": "ecailles" }
+    }
+  },
+  {
+    "id": "masque-et-tuba-d-altitude",
+    "nom": "Masque et Tuba d'Altitude",
+    "type": "equipement",
+    "niveau": 75,
+    "prix": 4200,
+    "texte": "À deux mille mètres, on respire mal. Sous l'eau aussi. Autant s'entraîner.",
+    "icone": { "forme": "casque", "couleurs": ["#D08A4A", "#4FA3B8"], "ornement": "epingle" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "F": [33, 51], "coupDeMaitre": [2, 3], "levure": [8, 13] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-l-idolatre",
+      "apparence": { "forme": "casque", "couleurs": ["#D08A4A", "#4FA3B8"], "ornement": "epingle" }
+    }
+  },
+  {
+    "id": "gilet-de-kayak-d-alpage",
+    "nom": "Gilet de Kayak d'Alpage",
+    "type": "equipement",
+    "niveau": 75,
+    "prix": 4200,
+    "texte": "Dans l'herbe, il flotte très bien.",
+    "icone": { "forme": "gilet", "couleurs": ["#D08A4A", "#4FA3B8"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "F": [33, 51], "coupDeMaitre": [2, 3], "victuailles": [83, 127] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-l-idolatre",
+      "apparence": { "forme": "gilet", "couleurs": ["#D08A4A", "#4FA3B8"], "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "collier-de-fidelite",
+    "nom": "Collier de Fidélité",
+    "type": "equipement",
+    "niveau": 75,
+    "prix": 4200,
+    "texte": "Une perle par passage. À la dixième, on te souhaite une bonne journée.",
+    "icone": { "forme": "collier", "couleurs": ["#D08A4A", "#4FA3B8"], "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "F": [33, 51], "coupDeMaitre": [4, 6] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-l-idolatre"
+    }
+  },
+  {
+    "id": "sacre-poelon",
+    "nom": "Sacré Poêlon",
+    "type": "equipement",
+    "niveau": 75,
+    "prix": 4200,
+    "texte": "Il n'a jamais fait de miracle. Des œufs au plat, oui.",
+    "icone": { "forme": "poele", "couleurs": ["#D08A4A", "#4FA3B8"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "F": [50, 76], "coupDeMaitre": [2, 3] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-l-idolatre",
+      "apparence": { "forme": "poele", "couleurs": ["#D08A4A", "#4FA3B8"] },
+      "outil": {
+        "famille": "poele",
+        "attaque": {
+          "id": "sacre-poelon.miracle-ca-n-attache-pas",
+          "nom": "Miracle, ça n'attache pas",
+          "emplacement": 0,
+          "niveau": 75,
+          "element": "F",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "F", "puissance": 2.4 }],
+          "texte": "Un grand coup de poêlon, et rien ne reste au fond."
+        }
+      }
+    }
+  },
+  {
+    "id": "bouquetin-garni",
+    "nom": "Bouquetin garni",
+    "type": "equipement",
+    "niveau": 72,
+    "prix": 2000,
+    "texte": "Il grimpe partout, et il sent bon quand il pleut. Ne le laisse jamais seul avec une marmite.",
+    "icone": { "forme": "monture", "couleurs": ["#3D5DA8", "#E08A2E"] },
+    "equipement": {
+      "emplacement": "monture",
+      "stats": { "rideau": [6, 9], "victuailles": [44, 68] },
+      "qualite": "soigne",
+      "monture": { "dessin": "bouquetin-garni", "vitesse": 1.6 }
+    }
+  },
+  {
+    "id": "sangle-machonnee",
+    "nom": "Sangle mâchonnée",
+    "texte": "Un peu mâchée, pas avalée. Elle sent la chèvre et le devoir accompli.",
+    "type": "quete",
+    "niveau": 70,
+    "prix": 0,
+    "icone": { "forme": "cuir", "couleurs": ["#9A5B34", "#5B3523"] }
+  },
+  {
+    "id": "croute-que-croute",
+    "nom": "Croûte que croûte",
+    "texte": "On l'a promis, on la finira.",
+    "type": "consommable",
+    "niveau": 70,
+    "prix": 75,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#F7DFA0", "#F3E0BE"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 120 }], "parCombat": 3 }
+  },
+  {
+    "id": "veloute-tout-terrain",
+    "nom": "Velouté tout-terrain",
+    "texte": "Il passe partout. Même quand on n'a plus faim.",
+    "type": "consommable",
+    "niveau": 72,
+    "prix": 135,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#F7DFA0", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 496 }] }
+  },
+  {
+    "id": "tartifluette",
+    "nom": "Tartifluette",
+    "texte": "Toute légère. À peine deux kilos.",
+    "type": "consommable",
+    "niveau": 74,
+    "prix": 280,
+    "icone": { "forme": "tarte", "couleurs": ["#F7DFA0", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "conservation", "valeur": 3, "minutes": 12 }] }
+  },
+  {
+    "id": "chapeau-cloche-a-fromage",
+    "nom": "Chapeau cloche à fromage",
+    "type": "equipement",
+    "niveau": 71,
+    "prix": 1960,
+    "texte": "Dessous, les idées s'affinent.",
+    "icone": { "forme": "chapeau", "couleurs": ["#3D5DA8", "#F7DFA0"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "T": [26, 40], "rideau": [4, 7], "levure": [7, 10] },
+      "qualite": "soigne",
+      "apparence": { "forme": "chapeau", "couleurs": ["#3D5DA8", "#F7DFA0"], "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "spatule-de-ski",
+    "nom": "Spatule de ski",
+    "type": "equipement",
+    "niveau": 73,
+    "prix": 2000,
+    "texte": "On descend avec l'une, on tartine avec l'autre. Ne pas confondre à l'arrivée.",
+    "icone": { "forme": "spatule", "couleurs": ["#3D5DA8", "#F7DFA0"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "E": [40, 62], "ouverture": [67, 103] },
+      "qualite": "soigne",
+      "apparence": { "forme": "spatule", "couleurs": ["#3D5DA8", "#F7DFA0"] },
+      "outil": {
+        "famille": "spatule",
+        "attaque": {
+          "id": "spatule-de-ski.coup-de-spatule",
+          "nom": "Coup de spatule",
+          "emplacement": 0,
+          "niveau": 73,
+          "element": "E",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 3, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "E", "puissance": 1.95 }, { "type": "pousse", "cases": 1 }],
+          "texte": "On glisse dessous, et on retourne."
+        }
+      }
+    }
+  },
+  {
+    "id": "feve-de-l-eaudace",
+    "nom": "Fève de l'Eaudace",
+    "type": "equipement",
+    "niveau": 75,
+    "prix": 0,
+    "texte": "Une goutte en porcelaine. Posée au bord d'une table, elle saute toujours la première.",
+    "icone": { "forme": "feve", "couleurs": ["#3FA7D6", "#E4F4FB"] },
+    "equipement": { "emplacement": "feve", "stats": { "E": [60, 92], "fauxFuyant": [7, 10], "rayon": [1, 1] }, "qualite": "feve" }
+  }
+]

@@ -1,0 +1,420 @@
+[
+  {
+    "id": "epine-du-pied",
+    "nom": "Épine du pied",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 133,
+    "prix": 330,
+    "texte": "On vient de te la retirer. Depuis, tu te sens redevable.",
+    "icone": { "forme": "arete", "couleurs": ["#C2401C", "#F0C27A"] }
+  },
+  {
+    "id": "pistil-de-fantome",
+    "nom": "Pistil de fantôme",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 133,
+    "prix": 330,
+    "texte": "On le pose sur la table, on se retourne, il est déjà dans le riz.",
+    "icone": { "forme": "epices", "couleurs": ["#E8A01E", "#FFF3C4"] }
+  },
+  {
+    "id": "nageoire-grognonne",
+    "nom": "Nageoire grognonne",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 133,
+    "prix": 330,
+    "texte": "Elle râle dans la poêle. Elle râlait déjà avant la poêle.",
+    "icone": { "forme": "nageoire", "couleurs": ["#C9542B", "#F2D2A0"] }
+  },
+  {
+    "id": "aile-de-moule",
+    "nom": "Aile de moule",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 133,
+    "prix": 330,
+    "texte": "Elle vrombit encore un peu. Avec des frites, elle se calme.",
+    "icone": { "forme": "coquillage", "couleurs": ["#2C3A63", "#D9DEE8"] }
+  },
+  {
+    "id": "crouton-a-sonnette",
+    "nom": "Croûton à sonnette",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 133,
+    "prix": 330,
+    "texte": "On l'entend arriver dans la soupe. Ça laisse le temps de nouer sa serviette.",
+    "icone": { "forme": "clochette", "couleurs": ["#D69A45", "#FFF1D0"] }
+  },
+  {
+    "id": "perle-de-carnaval",
+    "nom": "Perle de carnaval",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 136,
+    "prix": 1010,
+    "texte": "On en lance une. On en retrouve deux cents, jusqu'à Pâques, sous le buffet.",
+    "icone": { "forme": "perle", "couleurs": ["#6B3FA0", "#E0A72E"] }
+  },
+  {
+    "id": "ecaille-format-familial",
+    "nom": "Écaille format familial",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 136,
+    "prix": 2000,
+    "texte": "Un plat pour une grande famille. Un toit pour une petite.",
+    "icone": { "forme": "ecaille", "couleurs": ["#4F7A3A", "#C9D27A"] }
+  },
+  {
+    "id": "filet-de-voix",
+    "nom": "Filet de voix",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 130,
+    "prix": 155,
+    "texte": "Il en faut très peu. La soupe se penche pour écouter.",
+    "icone": { "forme": "nageoire", "couleurs": ["#C9A66B", "#F6E9C8"] }
+  },
+  {
+    "id": "safran-du-bayou",
+    "nom": "Safran du bayou",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 132,
+    "prix": 160,
+    "texte": "Un brin, deux brins, trois brins. Au quatrième, c'est de la vantardise.",
+    "icone": { "forme": "epices", "couleurs": ["#E8791E"] }
+  },
+  {
+    "id": "poignee-de-riz-jaune",
+    "nom": "Poignée de riz jaune",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 134,
+    "prix": 165,
+    "texte": "Il rit jaune depuis qu'on lui a parlé de la marmite.",
+    "icone": { "forme": "graines", "couleurs": ["#F0B92D"] }
+  },
+  {
+    "id": "rouille-en-poudre",
+    "nom": "Rouille en poudre",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 136,
+    "prix": 170,
+    "texte": "Elle réveille les soupes et elle bloque les serrures. Ne pas confondre les deux pots.",
+    "icone": { "forme": "argile", "couleurs": ["#C2401C"] }
+  },
+  {
+    "id": "cle-de-bras",
+    "nom": "Clé de bras",
+    "type": "cle",
+    "niveau": 135,
+    "prix": 1660,
+    "texte": "Elle ouvre la porte du premier coup. L'épaule, il faudra trois jours.",
+    "icone": { "forme": "cle", "couleurs": ["#B9371B", "#33291C"] }
+  },
+  {
+    "id": "couvre-chef-de-cuisine",
+    "nom": "Couvre-chef de cuisine",
+    "type": "equipement",
+    "niveau": 135,
+    "prix": 6700,
+    "texte": "Il couvre le chef. Le reste du corps se débrouille.",
+    "icone": { "forme": "calot", "couleurs": ["#E0821B", "#4C6A36"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "S": [53, 81], "remontant": [13, 20], "levure": [13, 20] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-soupe-irant",
+      "apparence": { "forme": "calot", "couleurs": ["#E0821B", "#4C6A36"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "la-bar-boteuse",
+    "nom": "La Bar-boteuse",
+    "type": "equipement",
+    "niveau": 136,
+    "prix": 6700,
+    "texte": "Elle se boutonne par en dessous. On n'en parle pas à table.",
+    "icone": { "forme": "salopette", "couleurs": ["#E0821B", "#4C6A36"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "S": [53, 81], "remontant": [13, 20], "victuailles": [132, 203] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-soupe-irant",
+      "apparence": { "forme": "salopette", "couleurs": ["#E0821B", "#4C6A36"], "motif": "pois" }
+    }
+  },
+  {
+    "id": "medaille-de-saint-pierre",
+    "nom": "Médaille de saint-pierre",
+    "type": "equipement",
+    "niveau": 134,
+    "prix": 6600,
+    "texte": "On la touche du doigt, on ferme les yeux, et on goûte. Des fois que ce soit trop chaud.",
+    "icone": { "forme": "medaille", "couleurs": ["#E0821B", "#4C6A36"] },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "S": [52, 80], "remontant": [13, 20], "coupDeMaitre": [3, 5] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-soupe-irant"
+    }
+  },
+  {
+    "id": "l-aiolliance",
+    "nom": "L'Aïolliance",
+    "type": "equipement",
+    "niveau": 132,
+    "prix": 6400,
+    "texte": "Pour le meilleur et pour l'haleine.",
+    "icone": { "forme": "anneau", "couleurs": ["#E0821B", "#4C6A36"] },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "S": [77, 118], "remontant": [13, 20] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-soupe-irant"
+    }
+  },
+  {
+    "id": "ceinture-noire-de-seiche",
+    "nom": "Ceinture noire de seiche",
+    "type": "equipement",
+    "niveau": 131,
+    "prix": 6400,
+    "texte": "Elle a gagné tous ses combats en disparaissant dans un nuage noir.",
+    "icone": { "forme": "ceinture", "couleurs": ["#E0821B", "#4C6A36"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "S": [51, 78], "remontant": [13, 20], "conservationS": [9, 13] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-soupe-irant",
+      "apparence": { "forme": "ceinture", "couleurs": ["#E0821B", "#4C6A36"] }
+    }
+  },
+  {
+    "id": "cuissardines",
+    "nom": "Cuissardines",
+    "type": "equipement",
+    "niveau": 130,
+    "prix": 6300,
+    "texte": "On les range tête-bêche, bien serrées, dans une boîte. Il y a toujours une troisième botte.",
+    "icone": { "forme": "bottes", "couleurs": ["#E0821B", "#4C6A36"], "motif": "ecailles" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "S": [21, 32], "remontant": [5, 8], "fauxFuyant": [3, 5], "pas": [1, 1] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-soupe-irant",
+      "apparence": { "forme": "bottes", "couleurs": ["#E0821B", "#4C6A36"], "motif": "ecailles" }
+    }
+  },
+  {
+    "id": "la-grande-gueule",
+    "nom": "La Grande Gueule",
+    "type": "equipement",
+    "niveau": 136,
+    "prix": 10100,
+    "texte": "On y passe la tête, et on se met à donner son avis.",
+    "icone": { "forme": "casque", "couleurs": ["#4F7A3A", "#D8D3C4"], "motif": "ecailles" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "F": [58, 89], "victuailles": [144, 221], "levure": [14, 22] },
+      "qualite": "boss",
+      "panoplie": "panoplie-gros-biscottos",
+      "apparence": { "forme": "casque", "couleurs": ["#4F7A3A", "#D8D3C4"], "motif": "ecailles" }
+    }
+  },
+  {
+    "id": "debardeur-format-familial",
+    "nom": "Débardeur format familial",
+    "type": "equipement",
+    "niveau": 136,
+    "prix": 10100,
+    "texte": "Taille unique, pour six. Les autres ont déjà enfilé leur bras.",
+    "icone": { "forme": "tunique", "couleurs": ["#4F7A3A", "#D8D3C4"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "F": [58, 89], "victuailles": [289, 443] },
+      "qualite": "boss",
+      "panoplie": "panoplie-gros-biscottos",
+      "apparence": { "forme": "tunique", "couleurs": ["#4F7A3A", "#D8D3C4"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "la-dent-ree-rare",
+    "nom": "La Dent-rée rare",
+    "type": "equipement",
+    "niveau": 136,
+    "prix": 10100,
+    "texte": "Très rare. Il ne lui en reste que soixante-dix-neuf.",
+    "icone": { "forme": "collier", "couleurs": ["#4F7A3A", "#D8D3C4"] },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "F": [24, 37], "victuailles": [60, 92], "coupDeMaitre": [2, 2], "cm": [1, 1] },
+      "qualite": "boss",
+      "panoplie": "panoplie-gros-biscottos"
+    }
+  },
+  {
+    "id": "l-haltere-native",
+    "nom": "L'Haltère-native",
+    "type": "equipement",
+    "niveau": 136,
+    "prix": 10100,
+    "texte": "On pouvait aussi en discuter.",
+    "icone": { "forme": "rouleau", "couleurs": ["#4F7A3A", "#D8D3C4"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "F": [87, 133], "victuailles": [144, 221] },
+      "qualite": "boss",
+      "panoplie": "panoplie-gros-biscottos",
+      "apparence": { "forme": "rouleau", "couleurs": ["#4F7A3A", "#D8D3C4"] },
+      "outil": {
+        "famille": "rouleau",
+        "attaque": {
+          "id": "l-haltere-native.souleve-de-pate",
+          "nom": "Soulevé de pâte",
+          "emplacement": 0,
+          "niveau": 136,
+          "element": "F",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "travers", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "F", "puissance": 2 }],
+          "texte": "On plie les genoux, on souffle, et c'est le voisin qui décolle."
+        }
+      }
+    }
+  },
+  {
+    "id": "ra-thon-laveur",
+    "nom": "Ra-thon laveur",
+    "type": "equipement",
+    "niveau": 132,
+    "prix": 4800,
+    "texte": "Il rince tout : tes croûtons, tes clés, ton courrier. C'est très propre, et ça n'existe plus.",
+    "icone": { "forme": "mascotte", "couleurs": ["#B9371B", "#E0821B"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "remontant": [22, 33], "fauxFuyant": [7, 11] },
+      "qualite": "soigne",
+      "mascotte": { "dessin": "ra-thon-laveur" }
+    }
+  },
+  {
+    "id": "la-goutte-qui-manque",
+    "nom": "La goutte qui manque",
+    "texte": "Toute ronde, toute dorée, et très fière d'être la dernière.",
+    "type": "quete",
+    "niveau": 131,
+    "prix": 0,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#E8A01E", "#FFF3C4"] }
+  },
+  {
+    "id": "pan-bagnard",
+    "nom": "Pan-bagnard",
+    "texte": "Un thon, une tomate et une olive, enfermés ensemble dans la même miche. Ils s'entendent bien.",
+    "type": "consommable",
+    "niveau": 130,
+    "prix": 190,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#B9371B", "#F3E0BE"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 204 }], "parCombat": 3 }
+  },
+  {
+    "id": "soupe-a-la-grimace",
+    "nom": "Soupe à la grimace",
+    "texte": "On goûte, on grimace, on en reprend.",
+    "type": "consommable",
+    "niveau": 132,
+    "prix": 320,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#B9371B", "#4C6A36"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 841 }] }
+  },
+  {
+    "id": "jambala-y-a-plus",
+    "nom": "Jambala-y-a-plus",
+    "texte": "Il y en avait. Et puis quelqu'un a dit : « Goûte. »",
+    "type": "consommable",
+    "niveau": 134,
+    "prix": 660,
+    "icone": { "forme": "tarte", "couleurs": ["#B9371B", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "levure", "valeur": 15, "minutes": 12 }] }
+  },
+  {
+    "id": "echasses-gardees",
+    "nom": "Échasses gardées",
+    "type": "equipement",
+    "niveau": 131,
+    "prix": 4800,
+    "texte": "On voit monter la soupe de plus loin. On la voit monter, surtout.",
+    "icone": { "forme": "bottes", "couleurs": ["#B9371B", "#4C6A36"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "E": [46, 71], "fauxFuyant": [15, 24] },
+      "qualite": "soigne",
+      "apparence": { "forme": "bottes", "couleurs": ["#B9371B", "#4C6A36"] }
+    }
+  },
+  {
+    "id": "pagaie-noire",
+    "nom": "Pagaie noire",
+    "type": "equipement",
+    "niveau": 133,
+    "prix": 4900,
+    "texte": "On rame d'un côté, on remue de l'autre, et personne ne sait plus où on allait.",
+    "icone": { "forme": "spatule", "couleurs": ["#B9371B", "#4C6A36"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "T": [71, 108], "levure": [12, 18] },
+      "qualite": "soigne",
+      "apparence": { "forme": "spatule", "couleurs": ["#B9371B", "#4C6A36"] },
+      "outil": {
+        "famille": "spatule",
+        "attaque": {
+          "id": "pagaie-noire.coup-de-spatule",
+          "nom": "Coup de spatule",
+          "emplacement": 0,
+          "niveau": 133,
+          "element": "T",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 3, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 1.95 }, { "type": "pousse", "cases": 1 }],
+          "texte": "On glisse dessous, et on retourne."
+        }
+      }
+    }
+  },
+  {
+    "id": "feve-du-souffle",
+    "nom": "Fève du Soufflé",
+    "type": "equipement",
+    "niveau": 136,
+    "prix": 0,
+    "texte": "Un nuage de porcelaine. Ne claque pas la porte : il retombe.",
+    "icone": { "forme": "feve", "couleurs": ["#BFD9E6", "#F7FBFF"] },
+    "equipement": { "emplacement": "feve", "stats": { "S": [99, 152], "ouverture": [166, 254], "pas": [1, 1] }, "qualite": "feve" }
+  }
+]

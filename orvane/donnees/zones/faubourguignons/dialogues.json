@@ -1,0 +1,1323 @@
+[
+  {
+    "id": "ca-sent-le-roussi.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il goûte la sauce, penché sur le quai. Il a les bras nus, et les cheveux tout droits.) Bonjour ! Il fait frais, non ?",
+        "reponses": [{ "texte": "Où sont tes manches ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Eh bien, mais… (Il regarde à gauche. Il regarde à droite.) Avant la sauce, je les avais !",
+        "reponses": [{ "texte": "On te les a découpées.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "C'était donc ça, les ciseaux ! J'ai cru à des cigales. (Il réfléchit.) Mais alors, le grand monsieur cousu de partout, c'était dans MES manches !",
+        "reponses": [{ "texte": "Quel grand monsieur ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Celui de l'orage ! J'avais froid aux bras. J'ai vu une plaque qui brillait, bien tiède : je me suis mis dessus. Il est arrivé en courant. Trop tard, j'avais pris sa place ! Et là, BOUM !",
+        "reponses": [{ "texte": "La foudre ? Sur TOI ?", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "En plein ! Je n'ai jamais été aussi en forme. Lui, il avait l'air tellement déçu… (Il remonte des manches qu'il n'a plus.) Bon ! Mère Fournil m'a dit : « Suis la côte. » J'en ai suivi une hier, jusque dans une assiette. Ça devait être l'autre.",
+        "reponses": [{ "texte": "(Lui nouer un torchon autour de chaque bras.)" }]
+      }
+    ]
+  },
+  {
+    "id": "ca-sent-le-roussi.e3",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "feu-tres-doux", "n": 2 } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(La première lampadaube s'allume, couleur caramel. Il respire.) Une. … Tu peux rester à côté ? C'est pour la lampe.",
+        "reponses": [{ "texte": "Bien sûr. Pour la lampe.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Deux. Trois. (Un éclair, au-dessus des toits. Il s'accroche à ton bras.) Tu as vu où il est tombé ?",
+        "reponses": [
+          { "texte": "Juste derrière toi.", "vers": "dit-2-non-1" },
+          { "texte": "Sur la Cour-Circuit.", "vers": "dit-3" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Encore. Quarante-deux soirs, quarante-deux fois. J'ai tout noté. (Au ciel, l'éclair a laissé un trait en zigzag. Il met longtemps à refroidir.) Un éclair qui revient, c'est que quelqu'un l'appelle.",
+        "reponses": [{ "texte": "Qui a la clé de la cour ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Phil Courtjus. (Il regarde l'allée, éclairée jusqu'au bout.) Vas-y. D'ici, je te verrai tout le long.",
+        "reponses": [{ "texte": "(Marcher bien au milieu de la lumière.)" }]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "(Il est déjà en haut de la lampe.) Ce n'est PAS drôle !",
+        "reponses": [{ "texte": "Pardon. (L'aider à descendre.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "attend",
+        "texte": "Il m'en faut deux. (Il serre une allumette éteinte.) Fais vite. Mais ne va pas trop loin.",
+        "reponses": [{ "texte": "Encore un peu de patience." }]
+      }
+    ]
+  },
+  {
+    "id": "ca-sent-le-roussi.e4",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Le Laboratoire ? C'est moi qui ai branché la sonnette ! (Il rit. Toute la rue s'éteint.) Pardon. (Toute la rue se rallume.)",
+        "reponses": [{ "texte": "Et les éclairs ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Ah. (Il ne rit plus. Il fait très clair.) Le Docteur Rabais m'a commandé trois Para-Tonneaux. Par lettre, je ne l'ai jamais vu. D'habitude, on en pose pour que la foudre aille ailleurs. Lui, il voulait qu'elle vienne.",
+        "reponses": [{ "texte": "Pour quoi faire ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "J'aurais dû demander. À chaque éclair, son grand bonhomme se lève, et au matin, il manque un morceau à quelqu'un. (Il décoiffe encore un peu ses cheveux.) J'ai très bien travaillé. C'est ça, le pire.",
+        "reponses": [{ "texte": "Je vais le découdre.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "La clé est là, au clou. Fais attention : elle est à cheval sur la politesse.",
+        "reponses": [
+          { "texte": "(La prendre.)", "vers": "dit-4-non-1" },
+          { "texte": "Bonjour, madame la clé.", "actions": [{ "type": "donner", "objet": "passe-courant", "n": 1 }] },
+          { "texte": "(La prendre très, très vite.)", "vers": "dit-4-non-2" }
+        ]
+      },
+      {
+        "id": "dit-4-non-1",
+        "texte": "(Bzzt. Tes cheveux se dressent. La clé n'a pas quitté son clou.) Je te l'avais dit.",
+        "reponses": [{ "texte": "(Aplatir tes cheveux.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4-non-2",
+        "texte": "(Bzzt. Un peu plus fort.) Elle n'aime pas non plus qu'on la bouscule.",
+        "reponses": [{ "texte": "(S'excuser.)", "vers": "dit-4" }]
+      }
+    ]
+  },
+  {
+    "id": "ca-sent-le-roussi.e6",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Dix bols sur la table. Hier, il y en avait neuf. Elle goûte le premier.) Trop salée. (Le deuxième.) Brûlée.",
+        "reponses": [{ "texte": "C'est raté ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "La salée, c'est Blanche. La brûlée, c'est Luc : il regardait ses lampes. (Ses lunettes sont toutes mouillées.) C'est la vapeur. … Elles m'ont manqué.",
+        "reponses": [{ "texte": "Et le dixième bol ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Il y a un bouton dedans. (Elle montre la porte. Un grand bonhomme n'ose pas entrer. Chacun a repris son morceau. Il lui reste un genou, un cœur, et deux mains gauches.) Ça, ce n'était à personne. Alors, je l'ai recousu. Avec du bon fil.",
+        "reponses": [{ "texte": "(Lui avancer une chaise, et son bol.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Il goûte. Il attend. Il regarde les voisins, un par un, pour savoir qui va le lui reprendre.) … Il est à qui, ce goût ?",
+        "reponses": [{ "texte": "À toi.", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "(Dehors, l'orage allume les fourneaux, l'un après l'autre. Mamie Tonne te tire une chaise.) Assieds-toi. Deux minutes.",
+        "reponses": [
+          {
+            "texte": "(Il est minuit. Personne n'est encore parti.)",
+            "actions": [{ "type": "terminer-quete", "quete": "ca-sent-le-roussi" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dans-les-vieux-pots.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il passe.) Les pots ! Elle ne se doute… (Il fait le tour.) …de rien ?",
+        "reponses": [{ "texte": "De rien du tout.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Ouf ! Elle est si fragile. (Il fait le tour.) Le petit pot, c'était pour quoi, déjà ?",
+        "reponses": [{ "texte": "Pour le sel.", "vers": "dit-3" }, { "texte": "Pour la patience.", "vers": "dit-2-non-1" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Le sel, bon. Le moyen, le vin. (Glou.) Et le grand ? (Il le retourne.) Il n'y a rien dedans !",
+        "reponses": [{ "texte": "C'est la patience. On attend.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Vous attendez. Il tourne. Ça sent le laurier, puis le vin chaud, puis le dimanche.) … Oh. (Pour la première fois, il ralentit.) C'est elle.",
+        "reponses": [{ "texte": "(Reposer le grand pot, sans bruit.)" }]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "(Une toute petite dose de patience. La Marmite déborde aussitôt.) Il en faut… (Il fait le tour.) …beaucoup plus que ça !",
+        "reponses": [{ "texte": "(Éponger. Réfléchir.)", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "dans-les-vieux-pots.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Tout le faubourg retient son souffle. Elle trempe sa louche. Elle goûte. C'est long.)",
+        "reponses": [{ "texte": "(Regarder tes sabots.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Comme d'habitude. (Neuf voisins soufflent en même temps. Trois lampes s'éteignent.)",
+        "reponses": [{ "texte": "Comme d'habitude, alors ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Elle se penche à ton oreille.) Une pincée de patience en trop. C'est encore meilleur. … Chut.",
+        "reponses": [{ "texte": "Je n'ai rien dit.", "actions": [{ "type": "terminer-quete", "quete": "dans-les-vieux-pots" }] }]
+      }
+    ]
+  },
+  {
+    "id": "donner-sa-langue-au-chat-teaubriand.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il est couché en travers de la rue. Derrière lui, une montagne de steaks.) Plus il est chaud, plus il est frais. Qui est-ce ?",
+        "reponses": [{ "texte": "Le poisson.", "vers": "dit-non-1" }, { "texte": "Le pain.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Mmh. (Il s'étire. Il y en a pour un moment.) Elle est pleine de trous, et pourtant, elle garde le dîner.",
+        "reponses": [
+          { "texte": "La passoire.", "vers": "dit-3" },
+          { "texte": "La chaussette de Phil Courtjus.", "vers": "dit-2-non-2" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "La dernière. (Il regarde la montagne.) Quatre-vingts steaks, et je n'en ai pas mangé un seul. Pourquoi ?",
+        "reponses": [
+          { "texte": "Tu fais attention à ta ligne.", "vers": "dit-3-non-3" },
+          { "texte": "Tu voulais juste qu'on reste un peu.", "vers": "dit-4" }
+        ]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Il ne dit rien. Le bout de sa queue bouge.) … Bonne réponse. Je n'ai plus de devinettes. Tu t'en vas, maintenant ?",
+        "reponses": [{ "texte": "Oui. Mais tu viens avec moi." }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Il frissonne.) Un steak. Et rappelle-moi de ne jamais dîner chez toi.",
+        "reponses": [{ "texte": "Je recommence.", "vers": "dit" }]
+      },
+      {
+        "id": "dit-2-non-2",
+        "texte": "Elle garde quelque chose, oui. Ce n'est pas le dîner. Un steak.",
+        "reponses": [{ "texte": "Je retire la chaussette.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-3-non-3",
+        "texte": "(Il regarde sa ligne. C'est un cercle.) Un steak.",
+        "reponses": [{ "texte": "Autre chose, alors.", "vers": "dit-3" }]
+      }
+    ]
+  },
+  {
+    "id": "donner-sa-langue-au-chat-teaubriand.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Le chat repose les steaks sur l'étal, un par un. Quatre-vingts. Puis il s'assied au bout.) … Il y en a un peu plus, non ?",
+        "reponses": [{ "texte": "C'est lui, le peu plus.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Oh. (Elle le caresse. Il s'enfonce de trois centimètres. Il ronronne.) À moi, alors. Qu'est-ce qui prend toute la place, et qu'on garde quand même ?",
+        "reponses": [{ "texte": "(Laisser le chat répondre.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il réfléchit. C'est la première fois qu'on lui en pose une.) … Moi ?",
+        "reponses": [
+          { "texte": "Bonne réponse.", "actions": [{ "type": "terminer-quete", "quete": "donner-sa-langue-au-chat-teaubriand" }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "le-courant-ne-passe-plus.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Le fil remarche ? Eh bien, qu'il parle ! (Elle secoue sa nappe. Il neige du sel.) Moi, je ne ferai pas le premier pas.",
+        "reponses": [
+          { "texte": "Otto te demande pardon.", "vers": "dit-non-1" },
+          { "texte": "Otto a fait trop de soupe.", "vers": "dit-2" },
+          { "texte": "Otto dit que ta soupe est fade.", "vers": "dit-non-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Trop ? Il vit tout seul, et il en fait toujours pour deux ! Vingt ans qu'il en fait pour… (Elle s'arrête. La nappe aussi.) … pour deux.",
+        "reponses": [{ "texte": "(Lui tenir la porte.)" }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "Otto ? Pardon ? (Elle te regarde de plus près.) Toi, tu ne l'as jamais vu.",
+        "reponses": [{ "texte": "Bon. J'ai inventé.", "vers": "dit" }]
+      },
+      {
+        "id": "dit-non-2",
+        "texte": "(Elle attrape un rouleau à pâtisserie.) J'y vais.",
+        "reponses": [{ "texte": "Non ! Pas comme ça ! Repose ça !", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "le-courant-ne-passe-plus.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il est tout rouge. Elsa est assise en face, à un mètre.) Dis-lui que la soupe est chaude.",
+        "reponses": [{ "texte": "La soupe est chaude.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(« Dis-lui qu'elle est bonne, répond Elsa. Mais qu'il manque quelque chose. »)",
+        "reponses": [{ "texte": "Elle est bonne. Il manque quelque chose.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Dis-lui que je le SAIS ! (Il siffle. Le toit se soulève un peu.) Dis-lui que depuis l'orage, tout est fade !",
+        "reponses": [{ "texte": "Dis-le-lui, toi.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Le sifflement baisse. S'arrête. On entend la pluie.) … Elsa ? Tu me passes le sel ? (Au mur, une lampe s'allume. Puis celle d'en face.)",
+        "reponses": [
+          {
+            "texte": "(Reprendre la troisième chaise. Sortir.)",
+            "actions": [{ "type": "terminer-quete", "quete": "le-courant-ne-passe-plus" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cocotte-minute.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Elle est toujours là. Elle fume un peu. Ça sent le laurier. Il fait bon.)",
+        "reponses": [{ "texte": "(S'asseoir.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Quelque chose remue. Le couvercle se soulève d'un cheveu, puis retombe. On dirait qu'il le fait exprès.)",
+        "reponses": [
+          { "texte": "(Regarder. Juste un peu.)", "vers": "dit-2-non-1" },
+          { "texte": "(Regarder les braises.)", "vers": "dit-3" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Le soir descend. Marc passe. Marc repasse. Personne ne dit rien, et c'est très bien.)",
+        "reponses": [{ "texte": "(Ne rien dire non plus.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Le couvercle se lève tout seul. C'est une poule. Elle te regarde longtemps. Du bec, elle remonte ton col. Puis elle s'installe sur ton pied, et ferme les yeux.)",
+        "reponses": [
+          {
+            "texte": "(Ne plus bouger du tout.)",
+            "actions": [
+              { "type": "terminer-quete", "quete": "cocotte-minute" },
+              { "type": "donner", "objet": "cocotte-en-fonte", "n": 1 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "(Un œil. Rond. Très déçu. Clac.)",
+        "reponses": [{ "texte": "(S'asseoir sur tes mains.)", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "mamie-tonne.dialogue",
+    "entrees": [
+      { "noeud": "q1-encours", "condition": { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "encours" } },
+      { "noeud": "q2-encours", "condition": { "type": "quete", "quete": "dans-les-vieux-pots", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "faubourguignons" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "q1-offre",
+        "texte": "Ce n'est pas chez moi, c'est chez tout le monde. (Elle aligne neuf bols, un par voisin.) Goûte. … Alors ?",
+        "reponses": [{ "texte": "C'est bon.", "vers": "q1-offre-2" }]
+      },
+      {
+        "id": "q1-offre-2",
+        "texte": "Et celui-ci ? … Et celui-là ?",
+        "reponses": [{ "texte": "C'est… la même soupe.", "vers": "q1-offre-3" }]
+      },
+      {
+        "id": "q1-offre-3",
+        "texte": "Neuf voisins. Trente ans qu'on se dispute pour un poireau. Et un seul goût. (Elle pose sa louche.) Ça, mon chou, c'est grave.",
+        "reponses": [{ "texte": "Que s'est-il passé ?", "vers": "q1-offre-4" }]
+      },
+      {
+        "id": "q1-offre-4",
+        "texte": "Un soir d'orage, les rideaux de fer sont tombés. Plus de boutiques. Alors, tout le monde achète le même cube. Dessus, c'est écrit : « Goût soupe ». (Elle frissonne.) Va voir derrière les rideaux. Tu en as pour deux minutes.",
+        "reponses": [
+          { "texte": "J'y vais. Deux minutes.", "actions": [{ "type": "accepter-quete", "quete": "ca-sent-le-roussi" }] },
+          { "texte": "Je finis d'abord mes neuf bols." }
+        ]
+      },
+      {
+        "id": "q1-plus-tard",
+        "texte": "Tu n'es pas encore assez mijoté pour ça. Reviens dans deux minutes. (Après « Revenons à nos moutons », Les Prés-Salés.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "q1-trop-tot",
+        "texte": "Tu n'es pas encore assez mijoté pour ça. Reviens dans deux minutes. (Au niveau 17.)",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "q2-offre",
+        "texte": "Non. (Elle regarde à gauche. Elle regarde à droite.) Elle n'a plus son goût. Tout le faubourg le sait, et personne n'ose me le dire. Ils en sont malades, les pauvres.",
+        "reponses": [{ "texte": "Mais toi, tu le sais ?", "vers": "q2-offre-2" }]
+      },
+      {
+        "id": "q2-offre-2",
+        "texte": "Depuis le premier jour. Je n'ose pas leur dire. (Elle tricote un peu.) Il manque mes trois vieux pots : le petit pour le sel, le moyen pour le vin, le grand pour la patience. On me les a empruntés.",
+        "reponses": [
+          {
+            "texte": "Je les retrouve. Et je n'ai rien dit.",
+            "actions": [{ "type": "accepter-quete", "quete": "dans-les-vieux-pots" }]
+          },
+          { "texte": "Moi non plus, je n'ose pas." }
+        ]
+      },
+      {
+        "id": "q2-trop-tot",
+        "texte": "Plus tard. Ça se raconte tout bas, et tu fais encore trop de bruit en mangeant. (Au niveau 18.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Ça dépend de la compagnie. Mon mari était entré pour deux minutes. (Elle sourit à la soupe.) Il est resté quarante ans.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Je repasse dans deux minutes." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "Ça sent bon, chez toi.",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "jamais" },
+                { "type": "niveau", "min": 17 },
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Ça sent bon, chez toi.",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Ça sent bon, chez toi.",
+            "vers": "q1-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "jamais" },
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 17 } }
+              ]
+            }
+          },
+          {
+            "texte": "Elle est bonne, la Marmite ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "dans-les-vieux-pots", "etat": "jamais" },
+                { "type": "niveau", "min": 18 }
+              ]
+            }
+          },
+          {
+            "texte": "Elle est bonne, la Marmite ?",
+            "vers": "q2-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "dans-les-vieux-pots", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 18 } }
+              ]
+            }
+          },
+          { "texte": "Deux minutes, c'est combien ?", "vers": "bavardage-1" },
+          { "texte": "Je repasse dans deux minutes." }
+        ]
+      },
+      {
+        "id": "q1-encours",
+        "texte": "Je garde les bols au chaud. Prends ton temps : tu en as pour deux minutes.",
+        "reponses": [
+          {
+            "texte": "Elle est bonne, la Marmite ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "dans-les-vieux-pots", "etat": "jamais" },
+                { "type": "niveau", "min": 18 }
+              ]
+            }
+          },
+          {
+            "texte": "Elle est bonne, la Marmite ?",
+            "vers": "q2-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "dans-les-vieux-pots", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 18 } }
+              ]
+            }
+          },
+          { "texte": "Deux minutes, c'est combien ?", "vers": "bavardage-1" },
+          { "texte": "Je repasse dans deux minutes." }
+        ]
+      },
+      {
+        "id": "q2-encours",
+        "texte": "Quelle Marmite ? Quel goût ? (Elle te fait un clin d'œil. Avec cette buée, ce n'est pas facile à voir.)",
+        "reponses": [
+          {
+            "texte": "Ça sent bon, chez toi.",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "jamais" },
+                { "type": "niveau", "min": 17 },
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Ça sent bon, chez toi.",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Ça sent bon, chez toi.",
+            "vers": "q1-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "jamais" },
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 17 } }
+              ]
+            }
+          },
+          { "texte": "Deux minutes, c'est combien ?", "vers": "bavardage-1" },
+          { "texte": "Je repasse dans deux minutes." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Blanche a encore trop salé. Luc a encore tout brûlé. (Elle tend son bol.) Ressers-moi un peu des deux.",
+        "reponses": [
+          {
+            "texte": "Ça sent bon, chez toi.",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "jamais" },
+                { "type": "niveau", "min": 17 },
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Ça sent bon, chez toi.",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Ça sent bon, chez toi.",
+            "vers": "q1-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "jamais" },
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 17 } }
+              ]
+            }
+          },
+          {
+            "texte": "Elle est bonne, la Marmite ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "dans-les-vieux-pots", "etat": "jamais" },
+                { "type": "niveau", "min": 18 }
+              ]
+            }
+          },
+          {
+            "texte": "Elle est bonne, la Marmite ?",
+            "vers": "q2-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "dans-les-vieux-pots", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 18 } }
+              ]
+            }
+          },
+          { "texte": "Deux minutes, c'est combien ?", "vers": "bavardage-1" },
+          { "texte": "Je repasse dans deux minutes." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Assieds-toi, ça chauffe. (Elle soulève un couvercle. Elle le repose.) Deux minutes.",
+        "reponses": [
+          {
+            "texte": "Ça sent bon, chez toi.",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "jamais" },
+                { "type": "niveau", "min": 17 },
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Ça sent bon, chez toi.",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Ça sent bon, chez toi.",
+            "vers": "q1-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "jamais" },
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 17 } }
+              ]
+            }
+          },
+          {
+            "texte": "Elle est bonne, la Marmite ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "dans-les-vieux-pots", "etat": "jamais" },
+                { "type": "niveau", "min": 18 }
+              ]
+            }
+          },
+          {
+            "texte": "Elle est bonne, la Marmite ?",
+            "vers": "q2-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "dans-les-vieux-pots", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 18 } }
+              ]
+            }
+          },
+          { "texte": "Deux minutes, c'est combien ?", "vers": "bavardage-1" },
+          { "texte": "Je repasse dans deux minutes." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aubin-marie.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "faubourguignons" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "La sauce dort. (Tu te penches.) Elle a eu une nuit difficile.",
+        "reponses": [{ "texte": "Et tu arrives à vendre, comme ça ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "(Il baisse encore d'un ton.) Regarde où est ton nez. (Il est dans l'étal.) Et ta bourse. (Elle est dans ta main.)",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Tout bas.) Au revoir." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "faubourguignons.etal" }] },
+          { "texte": "Pourquoi parles-tu si bas ?", "vers": "bavardage-1" },
+          { "texte": "(Tout bas.) Au revoir." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "J'AI RETROUVÉ MON COMPTOIR ! (Toute la place se retourne. Il devient rouge, tout doucement.) … Pardon. Le comptoir.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "faubourguignons.etal" }] },
+          { "texte": "Pourquoi parles-tu si bas ?", "vers": "bavardage-1" },
+          { "texte": "(Tout bas.) Au revoir." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Ses lèvres bougent. Tu te penches. Tu te penches encore.) … trois Blé, et c'est tiède.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "faubourguignons.etal" }] },
+          { "texte": "Pourquoi parles-tu si bas ?", "vers": "bavardage-1" },
+          { "texte": "(Tout bas.) Au revoir." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "blanche-quette.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "donner-sa-langue-au-chat-teaubriand", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "faubourguignons" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "C'est le gros chat. Il pose des devinettes devant mon étal. Quand on se trompe, on lui doit un steak. (Elle regarde l'étal vide.) On se trompe beaucoup.",
+        "reponses": [{ "texte": "Toi aussi ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Trois fois ce matin. « Qu'est-ce qui est rouge, et qui fond ? » J'ai dit : mon cœur. (Elle pose la main sur le comptoir. Le comptoir descend.) C'était une glace à la fraise.",
+        "reponses": [
+          {
+            "texte": "Je vais lui répondre, moi.",
+            "actions": [{ "type": "accepter-quete", "quete": "donner-sa-langue-au-chat-teaubriand" }]
+          },
+          { "texte": "Je préfère lui devoir un steak." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Pas encore. (Elle te soupèse, d'un doigt.) Il manque un petit peu plus. (Au niveau 19.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Non, voyons ! Seulement ceux qui ont faim. (Vingt-trois queues dépassent de sous l'étal.) Et ceux qui ont eu faim.",
+        "reponses": [
+          { "texte": "Autre chose…", "vers": "suite" },
+          { "texte": "(Partir sans lui serrer la main. Tu tiens à la tienne.)" }
+        ]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "Pourquoi la rue est-elle bouchée ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "donner-sa-langue-au-chat-teaubriand", "etat": "jamais" },
+                { "type": "niveau", "min": 19 }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi la rue est-elle bouchée ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "donner-sa-langue-au-chat-teaubriand", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 19 } }
+              ]
+            }
+          },
+          { "texte": "Tu nourris tous les chats ?", "vers": "bavardage-1" },
+          { "texte": "(Partir sans lui serrer la main. Tu tiens à la tienne.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Il m'a encore eue, avec une histoire de passoire. Il y a un peu plus de steaks dans son tas. Et un peu moins dans le mien.",
+        "reponses": [
+          { "texte": "Tu nourris tous les chats ?", "vers": "bavardage-1" },
+          { "texte": "(Partir sans lui serrer la main. Tu tiens à la tienne.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Mon étagère est revenue ! Je l'ai reclouée au mur moi-même. (Un temps.) Il y a un peu moins de mur.",
+        "reponses": [
+          {
+            "texte": "Pourquoi la rue est-elle bouchée ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "donner-sa-langue-au-chat-teaubriand", "etat": "jamais" },
+                { "type": "niveau", "min": 19 }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi la rue est-elle bouchée ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "donner-sa-langue-au-chat-teaubriand", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 19 } }
+              ]
+            }
+          },
+          { "texte": "Tu nourris tous les chats ?", "vers": "bavardage-1" },
+          { "texte": "(Partir sans lui serrer la main. Tu tiens à la tienne.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Un petit morceau ? (Elle le pose avec douceur. La table se fend en deux.) Il y en a un peu plus. Je te le mets ?",
+        "reponses": [
+          {
+            "texte": "Pourquoi la rue est-elle bouchée ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "donner-sa-langue-au-chat-teaubriand", "etat": "jamais" },
+                { "type": "niveau", "min": 19 }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi la rue est-elle bouchée ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "donner-sa-langue-au-chat-teaubriand", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 19 } }
+              ]
+            }
+          },
+          { "texte": "Tu nourris tous les chats ?", "vers": "bavardage-1" },
+          { "texte": "(Partir sans lui serrer la main. Tu tiens à la tienne.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "luc-iole.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "faubourguignons" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Moi ? Un allumeur ? (Il rit, très court.) C'est le noir qui a peur de moi. (Un volet claque. Il est derrière toi.) … Il est parti ?",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Bonne nuit. Enfin… bonne lumière." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [{ "texte": "Tu as peur du noir ?", "vers": "bavardage-1" }, { "texte": "Bonne nuit. Enfin… bonne lumière." }]
+      },
+      {
+        "id": "libere",
+        "texte": "Elles brûlent toutes ! Hier, j'en ai laissé une éteinte. Exprès. Pour voir. (Il se rapproche.) J'ai vu. Je l'ai rallumée.",
+        "reponses": [{ "texte": "Tu as peur du noir ?", "vers": "bavardage-1" }, { "texte": "Bonne nuit. Enfin… bonne lumière." }]
+      },
+      {
+        "id": "accueil",
+        "texte": "Dix-sept heures cinquante-neuf. (Il a déjà l'allumette à la main.) On n'est jamais trop en avance sur la nuit.",
+        "reponses": [{ "texte": "Tu as peur du noir ?", "vers": "bavardage-1" }, { "texte": "Bonne nuit. Enfin… bonne lumière." }]
+      }
+    ]
+  },
+  {
+    "id": "phil-courtjus.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "le-courant-ne-passe-plus", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "faubourguignons" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "C'est l'Impasse ! Deux cuisines, un mur, un fil entre les deux. Depuis l'orage, le courant ne passe plus. (Bzzt.) Et entre les lampes non plus.",
+        "reponses": [{ "texte": "Les voisins sont fâchés ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Elsa dit qu'Otto ne répond plus. Otto dit la même chose d'Elsa. Vingt ans qu'ils se parlaient par ce fil ! (Il ne rit pas. On y voit comme en plein jour.) Un fil, je sais réparer. Le reste, je n'ai pas l'outil.",
+        "reponses": [
+          { "texte": "Je m'occupe du reste.", "actions": [{ "type": "accepter-quete", "quete": "le-courant-ne-passe-plus" }] },
+          { "texte": "Ils finiront bien par crier." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Trop tôt : tu manques encore de tension. (Bzzt.) Tiens, ça vient. (Au niveau 21.)",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Tu la verras venir : la plaque brille longtemps avant. Ça secoue, et puis, pendant un tour, tu tapes plus fort. (Il montre ses cheveux.) Et tu ne te peignes plus jamais.",
+        "reponses": [{ "texte": "Et si je laisse la plaque libre ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Alors c'est lui qui s'y met. Et lui, la foudre, ça le requinque.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Ne pas le faire rire avant le coin de la rue.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Une de tes lampes clignote.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-courant-ne-passe-plus", "etat": "jamais" },
+                { "type": "niveau", "min": 21 }
+              ]
+            }
+          },
+          {
+            "texte": "Une de tes lampes clignote.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-courant-ne-passe-plus", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 21 } }
+              ]
+            }
+          },
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "faubourguignons.guichet" }] },
+          { "texte": "Et si la foudre me tombe dessus ?", "vers": "bavardage-1" },
+          { "texte": "(Ne pas le faire rire avant le coin de la rue.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Alors, ça passe ? (Il regarde la lampe de l'Impasse, qui s'allume, qui s'éteint.) Elle hésite.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "faubourguignons.guichet" }] },
+          { "texte": "Et si la foudre me tombe dessus ?", "vers": "bavardage-1" },
+          { "texte": "(Ne pas le faire rire avant le coin de la rue.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Il m'a rendu mon interrupteur ! En main propre. La gauche. (Il rit. Le faubourg s'éteint. Neuf voisins râlent, chacun à sa façon.) Ah, que ça fait du bien de les entendre !",
+        "reponses": [
+          {
+            "texte": "Une de tes lampes clignote.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-courant-ne-passe-plus", "etat": "jamais" },
+                { "type": "niveau", "min": 21 }
+              ]
+            }
+          },
+          {
+            "texte": "Une de tes lampes clignote.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-courant-ne-passe-plus", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 21 } }
+              ]
+            }
+          },
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "faubourguignons.guichet" }] },
+          { "texte": "Et si la foudre me tombe dessus ?", "vers": "bavardage-1" },
+          { "texte": "(Ne pas le faire rire avant le coin de la rue.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "N'aie pas peur, tout est isolé ! (Bzzt.) Presque tout.",
+        "reponses": [
+          {
+            "texte": "Une de tes lampes clignote.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-courant-ne-passe-plus", "etat": "jamais" },
+                { "type": "niveau", "min": 21 }
+              ]
+            }
+          },
+          {
+            "texte": "Une de tes lampes clignote.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-courant-ne-passe-plus", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 21 } }
+              ]
+            }
+          },
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "faubourguignons.guichet" }] },
+          { "texte": "Et si la foudre me tombe dessus ?", "vers": "bavardage-1" },
+          { "texte": "(Ne pas le faire rire avant le coin de la rue.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-miton.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "cocotte-minute", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "faubourguignons" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "(Il passe.) La petite cocotte, là, sur les braises ! Elle mijote depuis… (Il fait le tour.) …lundi.",
+        "reponses": [{ "texte": "Qu'y a-t-il dedans ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "(Il passe.) On ne sait pas ! Si on soulève, c'est raté ! Il faut s'en aller… (Il fait le tour.) …et revenir. (Il fait le tour.) Moi, je ne sais faire que revenir.",
+        "reponses": [
+          { "texte": "M'en aller ? Je sais faire.", "actions": [{ "type": "accepter-quete", "quete": "cocotte-minute" }] },
+          { "texte": "Je soulèverais. Je me connais." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "(Il passe.) C'est trop… (Il fait le tour.) …tôt ! (Au niveau 20.)",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "(Il passe.) Jamais ! Si on s'arrête de remuer… (Il fait le tour.) …ça attache. (Il fait le tour.) Et moi, je m'attache très vite.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Attendre qu'il repasse.) Au revoir !" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Qu'est-ce qui glousse ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "cocotte-minute", "etat": "jamais" }, { "type": "niveau", "min": 20 }]
+            }
+          },
+          {
+            "texte": "Qu'est-ce qui glousse ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "cocotte-minute", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 20 } }
+              ]
+            }
+          },
+          { "texte": "Tu ne t'arrêtes jamais ?", "vers": "bavardage-1" },
+          { "texte": "(Attendre qu'il repasse.) Au revoir !" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "(Il passe.) Tu n'as pas… (Il fait le tour.) …soulevé ?",
+        "reponses": [
+          { "texte": "Tu ne t'arrêtes jamais ?", "vers": "bavardage-1" },
+          { "texte": "(Attendre qu'il repasse.) Au revoir !" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "(Il tourne dans l'autre sens.) Trente ans que je fais le même tour ! Aujourd'hui… (Il fait le tour.) …je vois du pays !",
+        "reponses": [
+          {
+            "texte": "Qu'est-ce qui glousse ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "cocotte-minute", "etat": "jamais" }, { "type": "niveau", "min": 20 }]
+            }
+          },
+          {
+            "texte": "Qu'est-ce qui glousse ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "cocotte-minute", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 20 } }
+              ]
+            }
+          },
+          { "texte": "Tu ne t'arrêtes jamais ?", "vers": "bavardage-1" },
+          { "texte": "(Attendre qu'il repasse.) Au revoir !" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Il tourne autour de la Marmite, une rame dans les mains. Il passe.) Bonj… (Il fait le tour.) …our !",
+        "reponses": [
+          {
+            "texte": "Qu'est-ce qui glousse ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "cocotte-minute", "etat": "jamais" }, { "type": "niveau", "min": 20 }]
+            }
+          },
+          {
+            "texte": "Qu'est-ce qui glousse ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "cocotte-minute", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 20 } }
+              ]
+            }
+          },
+          { "texte": "Tu ne t'arrêtes jamais ?", "vers": "bavardage-1" },
+          { "texte": "(Attendre qu'il repasse.) Au revoir !" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sam-lance.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "faubourguignons" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Un miracle. (Il baisse la voix.) Et après, on danse. Apporte ton bol.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Soigne-toi bien. Ou pas." }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Il ramasse tout ce qui tombe à trois pas de lui, et il se recoud avec. Ses gardes, par exemple : fais-les tomber plus loin. (Il se tient très droit.) Moi, depuis, je ne tombe plus.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Soigne-toi bien. Ou pas." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          { "texte": "Que se passe-t-il à dix-huit heures ?", "vers": "bavardage-1" },
+          { "texte": "Tu connais le Frankenprix ?", "vers": "bavardage-2" },
+          { "texte": "Soigne-toi bien. Ou pas." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Le grand cousu m'a fait un vrai pansement. Avec un nœud. (Il le regarde.) J'ai honte. J'ai failli avoir mal.",
+        "reponses": [
+          { "texte": "Que se passe-t-il à dix-huit heures ?", "vers": "bavardage-1" },
+          { "texte": "Tu connais le Frankenprix ?", "vers": "bavardage-2" },
+          { "texte": "Soigne-toi bien. Ou pas." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Aïe ! Ça me lance ! Là, la jambe gauche. (Il réfléchit.) On est mardi ? Alors, la droite.",
+        "reponses": [
+          { "texte": "Que se passe-t-il à dix-huit heures ?", "vers": "bavardage-1" },
+          { "texte": "Tu connais le Frankenprix ?", "vers": "bavardage-2" },
+          { "texte": "Soigne-toi bien. Ou pas." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elsa-liere.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Tu diras au mur que je ne lui parle plus. (Elle attend.) Il n'a rien répondu ? Voilà. C'est tout lui.",
+        "reponses": [{ "texte": "(Saluer aussi le mur.)" }]
+      }
+    ]
+  },
+  {
+    "id": "otto-cuiseur.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Je ne suis PAS en colère ! (Il siffle.) Je suis sous pression ! Ça n'a rien à voir !",
+        "reponses": [{ "texte": "(Reculer lentement.)" }]
+      }
+    ]
+  },
+  {
+    "id": "elsa-et-otto.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "« Passe-moi le sel. » « Tiens. » « Merci. » « De rien. » (Le sel était déjà devant lui.)",
+        "reponses": [{ "texte": "(Les laisser dîner.)" }]
+      }
+    ]
+  },
+  {
+    "id": "chat-aux-devinettes.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Il attend une réponse. Tu ne connais pas encore la question.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      }
+    ]
+  },
+  {
+    "id": "chat-du-comptoir.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Qu'est-ce qui a quatre pattes, une gamelle à son nom, et tout son temps ? (Il ne te laisse pas répondre.) C'est moi.",
+        "reponses": [{ "texte": "(Gratter derrière l'oreille.)" }]
+      }
+    ]
+  },
+  {
+    "id": "petite-cocotte.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "(Ça mijote. Ça glousse un peu.)", "reponses": [{ "texte": "À bientôt !" }] }]
+  },
+  {
+    "id": "compagnon-du-tour-faubourguignons.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      { "id": "accueil", "texte": "Tu ne trouves pas qu'il y a un courant d'air ?", "reponses": [{ "texte": "Je file." }] }
+    ]
+  },
+  {
+    "id": "grand-recousu.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Au genou, quand il pleut. (Il a l'air très fier.) Avant, je disais « ce genou ». Maintenant, je dis « mon genou ».",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Lui serrer la main. La gauche. L'autre gauche.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Jamais vu. Il laissait des mots : « Un bras de plus ? » Pas de nom, juste un trait en zigzag, encore tiède. (Il épluche.) Mamie aussi me laisse des mots. C'est écrit : « Mange. »",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Lui serrer la main. La gauche. L'autre gauche.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          { "texte": "Tu n'as mal nulle part ?", "vers": "bavardage-1" },
+          { "texte": "Et le Docteur Rabais ?", "vers": "bavardage-2" },
+          { "texte": "(Lui serrer la main. La gauche. L'autre gauche.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "J'épluche. (Il a deux mains gauches. La pomme de terre est devenue toute petite.) Mamie dit que j'ai presque fini. Il en reste deux sacs.",
+        "reponses": [
+          { "texte": "Tu n'as mal nulle part ?", "vers": "bavardage-1" },
+          { "texte": "Et le Docteur Rabais ?", "vers": "bavardage-2" },
+          { "texte": "(Lui serrer la main. La gauche. L'autre gauche.)" }
+        ]
+      }
+    ]
+  }
+]

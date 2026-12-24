@@ -1,0 +1,227 @@
+[
+  {
+    "id": "frere-toque",
+    "nom": "Frère Toque",
+    "titre": "boulanger de l'abbaye, un peu toqué",
+    "carte": "mont-saint-miche.grande-rue",
+    "dessin": { "id": "frere-toque" },
+    "role": "quete",
+    "dialogue": "frere-toque.dialogue"
+  },
+  {
+    "id": "soeur-angelique",
+    "nom": "Sœur Angélique",
+    "titre": "confiturière en chef",
+    "carte": "mont-saint-miche.grande-rue",
+    "dessin": {
+      "classe": "patissorcier",
+      "sexe": "f",
+      "peau": "#E3BC94",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "toque", "couleurs": ["#E9DCC0", "#5E8C87"] },
+        { "forme": "blouse", "couleurs": ["#5E8C87", "#F4F1EA"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "mont-saint-miche.etal",
+    "dialogue": "soeur-angelique.dialogue"
+  },
+  {
+    "id": "pere-igord",
+    "nom": "Père Igord",
+    "titre": "abbé du Mont, grand amateur de truffes",
+    "carte": "mont-saint-miche.grande-rue",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "toque", "couleurs": ["#E9DCC0", "#C58A3F"] },
+        { "forme": "blouse", "couleurs": ["#C58A3F", "#5E8C87"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "pere-igord.dialogue"
+  },
+  {
+    "id": "frere-jatte",
+    "nom": "Frère Jatte",
+    "titre": "sonneur de matines, quand il se réveille",
+    "carte": "mont-saint-miche.cloitre",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "toque", "couleurs": ["#F4F1EA", "#E9DCC0"] },
+        { "forme": "blouse", "couleurs": ["#E9DCC0", "#5E8C87"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "frere-jatte.dialogue"
+  },
+  {
+    "id": "soeur-tympan",
+    "nom": "Sœur Tympan",
+    "titre": "portière du Clocher",
+    "carte": "mont-saint-miche.parvis",
+    "dessin": {
+      "classe": "bouchevalier",
+      "sexe": "f",
+      "peau": "#6E4527",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "toque", "couleurs": ["#C58A3F", "#5E8C87"] },
+        { "forme": "blouse", "couleurs": ["#5E8C87", "#E9DCC0"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "mont-saint-miche.guichet",
+    "dialogue": "soeur-tympan.dialogue"
+  },
+  {
+    "id": "compagnon-du-tour-mont-saint-miche",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "mont-saint-miche.coup-de-bourdon",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-mont-saint-miche.dialogue",
+    "condition": { "type": "quete", "quete": "sonnez-les-matines", "etat": "encours", "etape": "e4" }
+  },
+  {
+    "id": "petite-cloche",
+    "nom": "La petite dernière",
+    "titre": "ne dit que l'heure",
+    "carte": "mont-saint-miche.digue-dong",
+    "dessin": { "id": "cloche-pied" },
+    "role": "ambiance",
+    "dialogue": "petite-cloche.dialogue",
+    "condition": { "type": "quete", "quete": "sonnez-les-matines", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "guy-de-la-baie",
+    "nom": "Guy Delabaie",
+    "titre": "guide de la baie",
+    "carte": "mont-saint-miche.roule-dans-la-farine",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "toque", "couleurs": ["#E9DCC0", "#F4F1EA"] },
+        { "forme": "blouse", "couleurs": ["#F4F1EA", "#5E8C87"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "guy-de-la-baie.dialogue"
+  },
+  {
+    "id": "abel-appeti",
+    "nom": "Abel Appéti",
+    "titre": "attend midi, le vrai",
+    "carte": "mont-saint-miche.greve-de-la-faim",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "h",
+      "peau": "#9A6840",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "toque", "couleurs": ["#E9DCC0", "#C58A3F"] },
+        { "forme": "blouse", "couleurs": ["#C58A3F", "#5E8C87"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "abel-appeti.dialogue"
+  },
+  {
+    "id": "cassie-croute",
+    "nom": "Cassie Croûte",
+    "titre": "sera en haut ce soir",
+    "carte": "mont-saint-miche.grande-rue",
+    "dessin": {
+      "classe": "legumancien",
+      "sexe": "f",
+      "peau": "#C98F62",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "toque", "couleurs": ["#F4F1EA", "#C58A3F"] },
+        { "forme": "blouse", "couleurs": ["#C58A3F", "#E9DCC0"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "cassie-croute.dialogue"
+  },
+  {
+    "id": "garde-manger",
+    "nom": "Gaston Rempart",
+    "titre": "garde, et mange",
+    "carte": "mont-saint-miche.chemin-de-croute",
+    "dessin": {
+      "classe": "pateladin",
+      "sexe": "h",
+      "peau": "#F3D3B3",
+      "cheveux": "#A8743F",
+      "tenue": [
+        { "forme": "toque", "couleurs": ["#E9DCC0", "#5E8C87"] },
+        { "forme": "blouse", "couleurs": ["#5E8C87", "#F4F1EA"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "garde-manger.dialogue"
+  },
+  {
+    "id": "grande-maree",
+    "nom": "La Grande Marée",
+    "titre": "préside deux fois par jour",
+    "carte": "mont-saint-miche.roule-dans-la-farine",
+    "dessin": { "id": "maree-chaussee" },
+    "role": "ambiance",
+    "dialogue": "grande-maree.dialogue",
+    "condition": { "type": "quete", "quete": "amende-honorable", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "pupitre",
+    "nom": "Le pupitre aux confitures",
+    "titre": "cinquante pots, tous témoins",
+    "carte": "mont-saint-miche.cloitre",
+    "dessin": { "id": "mont-saint-miche-lutrin-a-tartines" },
+    "role": "ambiance",
+    "dialogue": "pupitre.dialogue",
+    "condition": { "type": "quete", "quete": "le-pot-aux-roses", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "voleur",
+    "nom": "Une très grande ombre",
+    "titre": "s'essuie les pieds",
+    "carte": "mont-saint-miche.cloitre",
+    "dessin": { "id": "quasi-moelleux" },
+    "role": "ambiance",
+    "dialogue": "voleur.dialogue",
+    "condition": { "type": "quete", "quete": "le-pot-aux-roses", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "ancien-sonneur",
+    "nom": "L'ancien sonneur",
+    "titre": "a un pot à son nom",
+    "carte": "mont-saint-miche.cloitre",
+    "dessin": { "id": "quasi-moelleux" },
+    "role": "ambiance",
+    "dialogue": "ancien-sonneur.dialogue",
+    "condition": { "type": "quete", "quete": "le-pot-aux-roses", "etat": "faite" }
+  },
+  {
+    "id": "petit-phoque",
+    "nom": "Un petit phoque",
+    "titre": "croûte au soleil",
+    "carte": "mont-saint-miche.greve-de-la-faim",
+    "dessin": { "id": "phoque-accia" },
+    "role": "ambiance",
+    "dialogue": "petit-phoque.dialogue",
+    "condition": { "type": "quete", "quete": "mer-d-huile", "etat": "encours" }
+  }
+]

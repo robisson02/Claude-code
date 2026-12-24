@@ -1,0 +1,401 @@
+[
+  {
+    "id": "boniment-en-cosse",
+    "nom": "Boniment en cosse",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 23,
+    "prix": 35,
+    "texte": "On l'ouvre : trois pois. On la referme, on la rouvre : deux. Il est très fort.",
+    "icone": { "forme": "gousse", "couleurs": ["#7FA63F", "#CFDD8C"] }
+  },
+  {
+    "id": "medaillon-de-gouttiere",
+    "nom": "Médaillon de gouttière",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 23,
+    "prix": 35,
+    "texte": "Tendre à cœur, avec un petit goût de toit.",
+    "icone": { "forme": "viande-tranche", "couleurs": ["#8E3B33", "#D98A6A"] }
+  },
+  {
+    "id": "poire-tombee-du-camion",
+    "nom": "Poire tombée du camion",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 23,
+    "prix": 35,
+    "texte": "Quel camion ? Quelle poire ?",
+    "icone": { "forme": "pomme", "couleurs": ["#D9C46A", "#4A2A1E"] }
+  },
+  {
+    "id": "beurre-tres-noir",
+    "nom": "Beurre très noir",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 23,
+    "prix": 35,
+    "texte": "Il n'a pas brûlé. C'est son style.",
+    "icone": { "forme": "beurre-motte", "couleurs": ["#2E2A2B", "#5C8A3E"] }
+  },
+  {
+    "id": "feu-tres-doux",
+    "nom": "Feu très doux",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 23,
+    "prix": 35,
+    "texte": "On peut le tenir dans la main. C'est même lui qui demande.",
+    "icone": { "forme": "braise", "couleurs": ["#5FB7A4", "#E8954A"] }
+  },
+  {
+    "id": "pelure-de-soie",
+    "nom": "Pelure de soie",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 26,
+    "prix": 110,
+    "texte": "Il en porte onze, l'une sur l'autre. Dessous, personne n'est allé voir.",
+    "icone": { "forme": "oignon", "couleurs": ["#C77A3C", "#F2DDB8"] }
+  },
+  {
+    "id": "fil-a-retordre",
+    "nom": "Fil à retordre",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 26,
+    "prix": 220,
+    "texte": "On t'en a donné sans que tu en demandes. Comme d'habitude.",
+    "icone": { "forme": "ficelle", "couleurs": ["#F3EFE6", "#9C3B33"] }
+  },
+  {
+    "id": "brin-de-persil-tant",
+    "nom": "Brin de persil-tant",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 21,
+    "prix": 15,
+    "texte": "Coupe-le, il repousse. Mange-le, il reste entre les dents.",
+    "icone": { "forme": "herbes", "couleurs": ["#4F9A3C", "#A9CE74"] }
+  },
+  {
+    "id": "sarment-d-ivrogne",
+    "nom": "Sarment d'ivrogne",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 23,
+    "prix": 16,
+    "texte": "Demain, c'est promis, il se tient droit.",
+    "icone": { "forme": "branche", "couleurs": ["#6E4630", "#6B2747"] }
+  },
+  {
+    "id": "pave-de-boeuf",
+    "nom": "Pavé de bœuf",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 25,
+    "prix": 18,
+    "texte": "Bleu, saignant ou à point ? Pour les dents, ça ne change rien.",
+    "icone": { "forme": "pierre", "couleurs": ["#7D3A30", "#E3CDB4"] }
+  },
+  {
+    "id": "poisson-chat-de-gouttiere",
+    "nom": "Poisson-chat de gouttière",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 26,
+    "prix": 19,
+    "texte": "Il a peur de l'eau. C'est toute une organisation.",
+    "icone": { "forme": "nageoire", "couleurs": ["#6F7E8C", "#E0A84F"] }
+  },
+  {
+    "id": "passe-courant",
+    "nom": "Passe-Courant",
+    "type": "cle",
+    "niveau": 25,
+    "prix": 180,
+    "texte": "Dis-lui bonjour avant de la prendre. Sinon, c'est elle qui commence.",
+    "icone": { "forme": "cle", "couleurs": ["#F2B45A", "#2A1B2B"] }
+  },
+  {
+    "id": "toque-a-la-porte",
+    "nom": "Toque-à-la-Porte",
+    "type": "equipement",
+    "niveau": 25,
+    "prix": 720,
+    "texte": "Elle frappe avant d'entrer. Ta tête, elle, entre toujours la première.",
+    "icone": { "forme": "toque", "couleurs": ["#7A2E2E", "#D9A05B"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "F": [12, 18], "victuailles": [29, 45], "levure": [3, 5] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-faubourguignon",
+      "apparence": { "forme": "toque", "couleurs": ["#7A2E2E", "#D9A05B"], "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "costume-trois-pieces-de-boeuf",
+    "nom": "Costume Trois-Pièces-de-Bœuf",
+    "type": "equipement",
+    "niveau": 26,
+    "prix": 750,
+    "texte": "La veste, le gilet, le pantalon. Se porte saignant, se repasse à point.",
+    "icone": { "forme": "gilet", "couleurs": ["#7A2E2E", "#D9A05B"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "F": [12, 19], "victuailles": [61, 93] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-faubourguignon",
+      "apparence": { "forme": "gilet", "couleurs": ["#7A2E2E", "#D9A05B"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "montre-a-gousse-d-ail",
+    "nom": "Montre à Gousse d'Ail",
+    "type": "equipement",
+    "niveau": 24,
+    "prix": 680,
+    "texte": "Elle donne l'heure à deux pas. À un pas, on n'a plus envie de savoir.",
+    "icone": { "forme": "medaille", "couleurs": ["#7A2E2E", "#D9A05B"], "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "F": [11, 17], "victuailles": [28, 44], "coupDeMaitre": [1, 1] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-faubourguignon"
+    }
+  },
+  {
+    "id": "rond-de-serviette",
+    "nom": "Rond de Serviette",
+    "type": "equipement",
+    "niveau": 23,
+    "prix": 650,
+    "texte": "Au faubourg, le jour où l'on te donne ton rond, c'est que tu reviens demain.",
+    "icone": { "forme": "anneau", "couleurs": ["#7A2E2E", "#D9A05B"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "F": [17, 25], "victuailles": [28, 42] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-faubourguignon"
+    }
+  },
+  {
+    "id": "ceinture-boeuf-mode",
+    "nom": "Ceinture Bœuf-Mode",
+    "type": "equipement",
+    "niveau": 22,
+    "prix": 620,
+    "texte": "Sept heures de cuisson. Après le dîner, elle a la délicatesse de céder la première.",
+    "icone": { "forme": "ceinture", "couleurs": ["#7A2E2E", "#D9A05B"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "F": [11, 16], "victuailles": [27, 41], "conservationF": [2, 3] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-faubourguignon",
+      "apparence": { "forme": "ceinture", "couleurs": ["#7A2E2E", "#D9A05B"], "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "croquenots-monsieur",
+    "nom": "Croquenots-Monsieur",
+    "type": "equipement",
+    "niveau": 21,
+    "prix": 590,
+    "texte": "Grillés dessus, moelleux dedans. Dans l'escalier, ils font « croc ».",
+    "icone": { "forme": "souliers", "couleurs": ["#7A2E2E", "#D9A05B"], "motif": "carreaux" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "F": [10, 16], "victuailles": [26, 39], "fauxFuyant": [2, 3] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-faubourguignon",
+      "apparence": { "forme": "souliers", "couleurs": ["#7A2E2E", "#D9A05B"], "motif": "carreaux" }
+    }
+  },
+  {
+    "id": "carton-a-chapeau",
+    "nom": "Carton à Chapeau",
+    "type": "equipement",
+    "niveau": 26,
+    "prix": 1120,
+    "texte": "Le chapeau n'était pas dedans. On met le carton.",
+    "icone": { "forme": "chapeau", "couleurs": ["#EFE6D2", "#6F8F7A"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "C": [13, 20], "coupDeMaitre": [1, 1], "levure": [3, 5] },
+      "qualite": "boss",
+      "panoplie": "panoplie-cousue-de-fil-blanc",
+      "apparence": { "forme": "chapeau", "couleurs": ["#EFE6D2", "#6F8F7A"], "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "tablier-morceaux-choisis",
+    "nom": "Tablier Morceaux-Choisis",
+    "type": "equipement",
+    "niveau": 26,
+    "prix": 1120,
+    "texte": "Choisis un peu partout, et surtout un peu vite.",
+    "icone": { "forme": "tablier", "couleurs": ["#EFE6D2", "#6F8F7A"], "motif": "carreaux" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "C": [13, 20], "coupDeMaitre": [1, 1], "victuailles": [33, 51] },
+      "qualite": "boss",
+      "panoplie": "panoplie-cousue-de-fil-blanc",
+      "apparence": { "forme": "tablier", "couleurs": ["#EFE6D2", "#6F8F7A"], "motif": "carreaux" }
+    }
+  },
+  {
+    "id": "bouton-de-rechange",
+    "nom": "Bouton de Rechange",
+    "type": "equipement",
+    "niveau": 26,
+    "prix": 1120,
+    "texte": "Il a passé sa vie cousu à une étiquette, à attendre que l'autre lâche.",
+    "icone": { "forme": "broche", "couleurs": ["#EFE6D2", "#6F8F7A"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "C": [13, 20], "coupDeMaitre": [2, 3] },
+      "qualite": "boss",
+      "panoplie": "panoplie-cousue-de-fil-blanc"
+    }
+  },
+  {
+    "id": "bras-droit-du-docteur",
+    "nom": "Bras Droit du Docteur",
+    "type": "equipement",
+    "niveau": 26,
+    "prix": 1120,
+    "texte": "C'est un bras gauche. Personne n'a osé le lui dire.",
+    "icone": { "forme": "rouleau", "couleurs": ["#EFE6D2", "#6F8F7A"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "C": [20, 30], "coupDeMaitre": [1, 1] },
+      "qualite": "boss",
+      "panoplie": "panoplie-cousue-de-fil-blanc",
+      "apparence": { "forme": "rouleau", "couleurs": ["#EFE6D2", "#6F8F7A"] },
+      "outil": {
+        "famille": "rouleau",
+        "attaque": {
+          "id": "bras-droit-du-docteur.a-bras-raccourci",
+          "nom": "À bras raccourci",
+          "emplacement": 0,
+          "niveau": 26,
+          "element": "C",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "travers", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "C", "puissance": 2 }],
+          "texte": "Un grand coup de rouleau, avec un bras qui n'est pas le tien."
+        }
+      }
+    }
+  },
+  {
+    "id": "cocotte-en-fonte",
+    "nom": "Cocotte-en-Fonte",
+    "type": "equipement",
+    "niveau": 23,
+    "prix": 490,
+    "texte": "Elle te couve du regard. À feu doux.",
+    "icone": { "forme": "mascotte", "couleurs": ["#F2B45A", "#7A2E2E"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "remontant": [5, 7], "conservationF": [2, 2] },
+      "qualite": "soigne",
+      "mascotte": { "dessin": "cocotte-en-fonte" }
+    }
+  },
+  {
+    "id": "pain-pon",
+    "nom": "Pain-pon",
+    "texte": "Il est arrivé en trois minutes. C'était déjà grillé.",
+    "type": "consommable",
+    "niveau": 21,
+    "prix": 18,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#F2B45A", "#B9773F"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 50 }], "parCombat": 3 }
+  },
+  {
+    "id": "soupe-a-l-opinion",
+    "nom": "Soupe à l'opinion",
+    "texte": "Chacun la sienne. On en change à chaque cuillère.",
+    "type": "consommable",
+    "niveau": 23,
+    "prix": 35,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#F2B45A", "#B9773F"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 221 }] }
+  },
+  {
+    "id": "pot-au-feu-rouge",
+    "nom": "Pot-au-feu rouge",
+    "texte": "Défense d'y toucher tant qu'il n'est pas passé au vert. C'est le poireau qui décide.",
+    "type": "consommable",
+    "niveau": 25,
+    "prix": 70,
+    "icone": { "forme": "tarte", "couleurs": ["#F2B45A", "#B9773F"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "rideau", "valeur": 5, "minutes": 12 }] }
+  },
+  {
+    "id": "calot-rifere",
+    "nom": "Calot-rifère",
+    "type": "equipement",
+    "niveau": 22,
+    "prix": 470,
+    "texte": "Il tient la tête au chaud. La nuit, il fait un bruit de tuyau.",
+    "icone": { "forme": "calot", "couleurs": ["#F2B45A", "#B9773F"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "C": [10, 15], "victuailles": [24, 37], "levure": [2, 4] },
+      "qualite": "soigne",
+      "apparence": { "forme": "calot", "couleurs": ["#F2B45A", "#B9773F"] }
+    }
+  },
+  {
+    "id": "poele-de-carotte",
+    "nom": "Poêle de carotte",
+    "type": "equipement",
+    "niveau": 24,
+    "prix": 510,
+    "texte": "Rousse et cabossée. Petite, on se moquait d'elle. On a arrêté d'un coup.",
+    "icone": { "forme": "poele", "couleurs": ["#F2B45A", "#B9773F"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "T": [16, 24], "victuailles": [26, 40] },
+      "qualite": "soigne",
+      "apparence": { "forme": "poele", "couleurs": ["#F2B45A", "#B9773F"] },
+      "outil": {
+        "famille": "poele",
+        "attaque": {
+          "id": "poele-de-carotte.coup-de-poele",
+          "nom": "Coup de poele",
+          "emplacement": 0,
+          "niveau": 24,
+          "element": "T",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 2.4 }],
+          "texte": "Un « dong » bien rond."
+        }
+      }
+    }
+  }
+]

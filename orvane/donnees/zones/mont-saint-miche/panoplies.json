@@ -1,0 +1,29 @@
+[
+  {
+    "id": "panoplie-mitron-mitre",
+    "nom": "Panoplie du Mitron mitré",
+    "niveau": 152,
+    "pieces": [
+      "mitre-de-mitron",
+      "la-bure-lesque",
+      "chapelet-de-croutons",
+      "aureole-de-beurre",
+      "la-corde-sensible",
+      "sandal-wichs"
+    ],
+    "bonus": {
+      "2": { "C": 20, "victuailles": 50 },
+      "3": { "C": 41, "victuailles": 101 },
+      "4": { "C": 60, "victuailles": 151 },
+      "5": { "C": 80, "victuailles": 201 },
+      "6": { "C": 101, "victuailles": 252, "pas": 1 }
+    }
+  },
+  {
+    "id": "panoplie-tapage-nocturne",
+    "nom": "Panoplie du Tapage nocturne",
+    "niveau": 152,
+    "pieces": ["casque-anti-bruits-de-couloir", "tablier-tambour-battant", "le-decibel-au-bois-dormant", "la-pelle-du-large"],
+    "bonus": { "2": { "S": 18, "levure": 5 }, "3": { "S": 36, "levure": 9 }, "4": { "S": 54, "levure": 14, "cm": 1 } }
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "panoplie-du-faubourguignon",
+    "nom": "Panoplie du Faubourguignon",
+    "niveau": 26,
+    "pieces": [
+      "toque-a-la-porte",
+      "costume-trois-pieces-de-boeuf",
+      "montre-a-gousse-d-ail",
+      "rond-de-serviette",
+      "ceinture-boeuf-mode",
+      "croquenots-monsieur"
+    ],
+    "bonus": {
+      "2": { "F": 6, "victuailles": 15 },
+      "3": { "F": 12, "victuailles": 30 },
+      "4": { "F": 18, "victuailles": 45 },
+      "5": { "F": 24, "victuailles": 60 },
+      "6": { "F": 30, "victuailles": 75 }
+    }
+  },
+  {
+    "id": "panoplie-cousue-de-fil-blanc",
+    "nom": "Panoplie Cousue de Fil Blanc",
+    "niveau": 26,
+    "pieces": ["carton-a-chapeau", "tablier-morceaux-choisis", "bouton-de-rechange", "bras-droit-du-docteur"],
+    "bonus": { "2": { "C": 8 }, "3": { "C": 16, "coupDeMaitre": 1 }, "4": { "C": 24, "coupDeMaitre": 1 } }
+  }
+]

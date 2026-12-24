@@ -1,0 +1,142 @@
+[
+  {
+    "id": "frankenprix",
+    "nom": "Le Frankenprix",
+    "zone": "faubourguignons",
+    "niveaux": [26, 26],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "objet",
+    "multiplicateurs": { "victuailles": 5.2, "degats": 2.6 },
+    "cm": 9,
+    "pas": 5,
+    "ouverture": 0.4,
+    "rideau": 1,
+    "fauxFuyant": 1,
+    "conservation": { "C": 20, "F": -15 },
+    "sorts": [
+      {
+        "id": "frankenprix.coup-de-main-d-occasion",
+        "nom": "Coup de main d'occasion",
+        "niveau": 1,
+        "element": "C",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 2, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1 }],
+        "texte": "Il te donne un coup de main. C'est la main de quelqu'un d'autre.",
+        "icone": "etincelle"
+      },
+      {
+        "id": "frankenprix.bras-a-rallonge",
+        "nom": "Bras à rallonge",
+        "niveau": 1,
+        "element": "C",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 6, "modifiable": true },
+        "lancer": "ligne",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.8 }, { "type": "attire", "cases": 2 }],
+        "texte": "Trois bras cousus bout à bout. C'est très pratique pour le rayon du haut.",
+        "icone": "racines"
+      },
+      {
+        "id": "frankenprix.point-de-croix",
+        "nom": "Point de croix",
+        "niveau": 1,
+        "element": "C",
+        "cm": 4,
+        "rayon": { "min": 1, "max": 3, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 2,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "croix", "taille": 1 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1.1 }],
+        "texte": "Un point à l'endroit, un poing à l'envers.",
+        "priorite": 1.5,
+        "icone": "etincelle"
+      }
+    ],
+    "butin": [
+      { "objet": "fil-a-retordre", "taux": 100, "n": [2, 3] },
+      { "objet": "carton-a-chapeau", "taux": 12 },
+      { "objet": "tablier-morceaux-choisis", "taux": 12 },
+      { "objet": "bouton-de-rechange", "taux": 12 },
+      { "objet": "bras-droit-du-docteur", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "frankenprix",
+    "taille": 1.9,
+    "repliques": [
+      "Ce bras n'est pas à moi, mais la gifle, si.",
+      "Je me suis fait tout seul. En plusieurs fois.",
+      "Deux mains pour le prix d'une !"
+    ],
+    "texte": "Le Docteur Rabais l'a cousu avec des fins de série : deux mains gauches, un genou d'occasion, un cœur en promotion. Il tient à un fil, et le fil n'est pas garanti.",
+    "mecanique": "frankenprix",
+    "titre": "Recousu main",
+    "affiche": "frankenprix",
+    "gardes": [{ "monstre": "chat-teaubriand", "n": [1, 1, 1, 2] }, { "monstre": "pigeon-aux-petits-pois", "n": [0, 1, 2, 2] }],
+    "phases": [
+      {
+        "nom": "Recousu main",
+        "annonce": "L'orage gronde, il lève le nez.",
+        "texte": "Toutes les trois manches, la foudre tombe sur la plaque qui brille. S'il s'y tient, il se soigne. Si c'est toi, tu encaisses, puis tu frappes plus fort."
+      },
+      {
+        "nom": "Pièces détachées",
+        "annonce": "Le Docteur Rabais livre des morceaux tout neufs !",
+        "texte": "De nouveaux monstres arrivent. S'ils tombent à trois cases de lui ou moins, il se recoud avec : attire-les plus loin."
+      }
+    ],
+    "conseils": [
+      "La foudre prévient trois manches avant. Approche-toi de la plaque, et finis ton tour dessus juste avant qu'elle tombe.",
+      "Il est déjà sur la plaque ? Colle-toi à lui et prends sa place : 2 CM. Ou abats le Para-Tonneau, et la foudre reste chez elle.",
+      "Fais tomber ses gardes à plus de trois cases de lui, sinon il te frappera avec leurs pattes."
+    ],
+    "defis": [
+      {
+        "id": "coup-de-foudre",
+        "nom": "Coup de foudre",
+        "texte": "Prendre trois fois la foudre à sa place, et rester aimable.",
+        "condition": { "type": "mecanique", "cle": "trois-foudres" }
+      },
+      {
+        "id": "rejet-de-greffe",
+        "nom": "Rejet de greffe",
+        "texte": "Vaincre le Frankenprix sans qu'il récupère un seul morceau.",
+        "condition": { "type": "mecanique", "cle": "sans-greffe" }
+      },
+      {
+        "id": "feu-eteint",
+        "nom": "Feu éteint",
+        "texte": "Gagner sans lancer un seul sort de Flambée.",
+        "condition": { "type": "sans-element", "element": "F" }
+      }
+    ]
+  }
+]

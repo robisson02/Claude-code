@@ -1,0 +1,36 @@
+{
+  "boss": {
+    "element": "T", "faible": "F", "famille": "emballage", "comportement": "colle", "victuailles": 6.2, "degats": 2, "cm": 9, "pas": 4, "ouverture": 0.3, "rideau": 0.5, "fauxFuyant": 0,
+    "conservation": { "T": 15, "F": -10 },
+    "texte": "Une boîte dans une boîte dans une boîte, avec des flèches qui ne sont pas d'accord entre elles. Il promet un grand contenu, et il demande surtout de garder l'emballage.",
+    "repliques": ["Ce côté vers le haut. Non, celui-ci.", "Ouverture facile ! Enfin, c'est écrit.", "Fragile ? Qui ça, fragile ?"],
+    "sorts": [
+      "Coup de coin | 3 cm : degats 1.1 | Personne ne se méfie d'un coin de carton. Ton petit orteil, si.",
+      "Chips de calage | 3 cm, 2-6, 2 par tour : degats 0.8 | Une poignée de polystyrène. Tu en retrouveras encore dans dix ans.",
+      "Ce côté vers le haut | 3 cm, 1-3, relance 3 : degats 0.7 + pousse 2 | Il suit la flèche. La flèche te montre du doigt."
+    ],
+    "gardes": [["chariognard", [0, 1, 2, 3]], ["rideau-d-enfer", [0, 1, 1, 2]]],
+    "phases": [
+      ["Sept couches", "Carton, film, blister… Il y a forcément quelque chose dedans !", "Chaque couche s'ouvre à sa façon : lis la consigne. Toutes les trois manches, un colis vise un artisan et tombe à la manche suivante : quitte les cases marquées."],
+      ["Tout ça pour ça", "Un biscuit. Un seul. Et il court !", "Attrape le Biscourt : 2 CM, juste à côté de lui. Il fuit deux tours, revient au pied de sa boîte au troisième, et se remballe au quatrième."]
+    ],
+    "conseils": [
+      "Le film renvoie les sorts lancés de loin : colle-toi à lui. Le polystyrène avale les coups de près : recule de deux cases. L'ordre ne change jamais.",
+      "Sur le papier bulle, marche avant de frapper : chaque bulle éclatée te donne 1 CM, et la couche te résiste moins.",
+      "Avant de déchirer l'étiquette, garde 2 CM et quelques Pas : le Biscourt tombe de ton côté. S'il file, attends-le au pied de sa boîte."
+    ],
+    "defis": [
+      "Encore tiède | Attrape le Biscourt avant qu'il ait fait un seul pas. | mecanique biscuit-chaud",
+      "Pop, pop, pop | Fais éclater toutes les bulles de la couche de papier bulle. | mecanique toutes-les-bulles",
+      "Rien à renvoyer | Gagne sans que le film ait renvoyé un seul sort. | mecanique film-muet"
+    ]
+  },
+  "invites": {
+    "petit-biscuit": {
+      "role": "soutien", "comportement": "fuit", "element": "S", "famille": "biscuit", "victuailles": 0.6, "degats": 0.1, "cm": 0, "pas": 5, "rideau": 0, "xp": 0.1, "ble": 0,
+      "texte": "Il vivait seul sous sept couches, et il trouvait ça un peu juste. Il court très vite, surtout pour quelqu'un qui n'a jamais vu dehors.",
+      "repliques": ["Je suis à consommer de préférence PLUS TARD !", "Remettez-moi mon étiquette, j'ai froid !"],
+      "sorts": ["Jet de miettes | 3 cm : degats 0.1 | Il te jette tout ce qu'il a sur lui, c'est-à-dire lui."]
+    }
+  }
+}

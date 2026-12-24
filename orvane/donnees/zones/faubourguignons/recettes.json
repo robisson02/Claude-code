@@ -1,0 +1,229 @@
+[
+  {
+    "id": "recette.passe-courant",
+    "metier": "outilleur",
+    "niveau": 25,
+    "objet": "passe-courant",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "boniment-en-cosse", "n": 2 },
+      { "objet": "brin-de-persil-tant", "n": 2 }
+    ],
+    "xp": 42
+  },
+  {
+    "id": "recette.toque-a-la-porte",
+    "metier": "couturier",
+    "niveau": 25,
+    "objet": "toque-a-la-porte",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "medaillon-de-gouttiere", "n": 3 },
+      { "objet": "poire-tombee-du-camion", "n": 2 },
+      { "objet": "sarment-d-ivrogne", "n": 4 },
+      { "objet": "toile-a-torchon", "n": 2 }
+    ],
+    "xp": 49
+  },
+  {
+    "id": "recette.costume-trois-pieces-de-boeuf",
+    "metier": "couturier",
+    "niveau": 26,
+    "objet": "costume-trois-pieces-de-boeuf",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "beurre-tres-noir", "n": 3 },
+      { "objet": "feu-tres-doux", "n": 2 },
+      { "objet": "pave-de-boeuf", "n": 2 },
+      { "objet": "toile-a-torchon", "n": 2 },
+      { "objet": "pelure-de-soie", "n": 1 },
+      { "objet": "poisson-chat-de-gouttiere", "n": 2 }
+    ],
+    "xp": 65
+  },
+  {
+    "id": "recette.montre-a-gousse-d-ail",
+    "metier": "orfevre",
+    "niveau": 24,
+    "objet": "montre-a-gousse-d-ail",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "boniment-en-cosse", "n": 3 },
+      { "objet": "medaillon-de-gouttiere", "n": 2 },
+      { "objet": "sarment-d-ivrogne", "n": 4 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 48
+  },
+  {
+    "id": "recette.rond-de-serviette",
+    "metier": "orfevre",
+    "niveau": 23,
+    "objet": "rond-de-serviette",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "poire-tombee-du-camion", "n": 4 },
+      { "objet": "beurre-tres-noir", "n": 2 },
+      { "objet": "brin-de-persil-tant", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 46
+  },
+  {
+    "id": "recette.ceinture-boeuf-mode",
+    "metier": "sabotier",
+    "niveau": 22,
+    "objet": "ceinture-boeuf-mode",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "feu-tres-doux", "n": 4 },
+      { "objet": "boniment-en-cosse", "n": 2 },
+      { "objet": "brin-de-persil-tant", "n": 4 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 45
+  },
+  {
+    "id": "recette.croquenots-monsieur",
+    "metier": "sabotier",
+    "niveau": 21,
+    "objet": "croquenots-monsieur",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "medaillon-de-gouttiere", "n": 4 },
+      { "objet": "poire-tombee-du-camion", "n": 2 },
+      { "objet": "brin-de-persil-tant", "n": 4 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 43
+  },
+  {
+    "id": "recette.carton-a-chapeau",
+    "metier": "couturier",
+    "niveau": 26,
+    "objet": "carton-a-chapeau",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fil-a-retordre", "n": 2 },
+      { "objet": "beurre-tres-noir", "n": 4 },
+      { "objet": "pelure-de-soie", "n": 1 },
+      { "objet": "toile-a-torchon", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 58
+  },
+  {
+    "id": "recette.tablier-morceaux-choisis",
+    "metier": "couturier",
+    "niveau": 26,
+    "objet": "tablier-morceaux-choisis",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fil-a-retordre", "n": 2 },
+      { "objet": "feu-tres-doux", "n": 4 },
+      { "objet": "pelure-de-soie", "n": 1 },
+      { "objet": "toile-a-torchon", "n": 2 },
+      { "objet": "carton-plat", "n": 2 }
+    ],
+    "xp": 58
+  },
+  {
+    "id": "recette.bouton-de-rechange",
+    "metier": "orfevre",
+    "niveau": 26,
+    "objet": "bouton-de-rechange",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fil-a-retordre", "n": 2 },
+      { "objet": "boniment-en-cosse", "n": 4 },
+      { "objet": "pelure-de-soie", "n": 1 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 58
+  },
+  {
+    "id": "recette.bras-droit-du-docteur",
+    "metier": "outilleur",
+    "niveau": 26,
+    "objet": "bras-droit-du-docteur",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fil-a-retordre", "n": 2 },
+      { "objet": "medaillon-de-gouttiere", "n": 4 },
+      { "objet": "pelure-de-soie", "n": 1 },
+      { "objet": "feuille-de-fer-blanc", "n": 2 },
+      { "objet": "carton-plat", "n": 2 }
+    ],
+    "xp": 58
+  },
+  {
+    "id": "recette.pain-pon",
+    "metier": "cuisinier",
+    "niveau": 21,
+    "objet": "pain-pon",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "orge-perlee", "n": 3 },
+      { "objet": "brin-de-persil-tant", "n": 2 },
+      { "objet": "poire-tombee-du-camion", "n": 1 }
+    ],
+    "xp": 37
+  },
+  {
+    "id": "recette.soupe-a-l-opinion",
+    "metier": "cuisinier",
+    "niveau": 23,
+    "objet": "soupe-a-l-opinion",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "brin-de-persil-tant", "n": 3 },
+      { "objet": "thym-du-talus", "n": 2 },
+      { "objet": "beurre-tres-noir", "n": 1 }
+    ],
+    "xp": 40
+  },
+  {
+    "id": "recette.pot-au-feu-rouge",
+    "metier": "cuisinier",
+    "niveau": 25,
+    "objet": "pot-au-feu-rouge",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "brin-de-persil-tant", "n": 3 },
+      { "objet": "feu-tres-doux", "n": 2 },
+      { "objet": "orge-perlee", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 49
+  },
+  {
+    "id": "recette.calot-rifere",
+    "metier": "couturier",
+    "niveau": 22,
+    "objet": "calot-rifere",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "boniment-en-cosse", "n": 3 },
+      { "objet": "brin-de-persil-tant", "n": 3 },
+      { "objet": "toile-a-torchon", "n": 1 },
+      { "objet": "medaillon-de-gouttiere", "n": 1 }
+    ],
+    "xp": 45
+  },
+  {
+    "id": "recette.poele-de-carotte",
+    "metier": "outilleur",
+    "niveau": 24,
+    "objet": "poele-de-carotte",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "poire-tombee-du-camion", "n": 3 },
+      { "objet": "sarment-d-ivrogne", "n": 3 },
+      { "objet": "feuille-de-fer-blanc", "n": 1 },
+      { "objet": "beurre-tres-noir", "n": 1 }
+    ],
+    "xp": 48
+  }
+]

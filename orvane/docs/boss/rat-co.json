@@ -1,0 +1,36 @@
+{
+  "boss": {
+    "element": "C", "faible": "T", "famille": "rat", "comportement": "colle", "victuailles": 8, "degats": 3.5, "cm": 9, "pas": 4, "ouverture": 1, "rideau": 0.5, "fauxFuyant": 0.5,
+    "conservation": { "C": 15, "T": -10 },
+    "texte": "Il porte une couronne de capsules et parle toujours la bouche pleine, parce qu'il y range la caisse. Son trône a quatre roulettes, et aucune ne va dans le même sens.",
+    "repliques": ["Mmmf ! Mmmf mmmf ! Pardon : tout doit partir !", "Ce ne sont pas des voleurs, ce sont des remises.", "Pas les joues ! Pas les joues !"],
+    "sorts": [
+      "Coup de queue | 3 cm, 1-2 : degats 1.1 | Il balaie devant son trône. Ce matin, la poussière, c'est toi.",
+      "Pluie de capsules | 3 cm, 2-7, croix 1, 2 par tour : degats 0.85 | Il secoue sa couronne au-dessus de ta tête. Aucune capsule n'est gagnante.",
+      "Chariot fou | 3 cm, 2-5 ligne, relance 3 : degats 0.7 + pousse 2 | Il lâche un chariot dans l'allée. Une roue sur quatre tourne rond, et elle te vise."
+    ],
+    "gardes": [["neon-neandertal", [0, 0, 1, 2]], ["cone-glace", [0, 0, 1, 1]]],
+    "phases": [
+      ["Sur le trône", "Sa Majesté casse ses prix, et les Rats-bais accourent !", "Ils te volent des sacs de Blé et les rapportent au roi, qui les grignote. Frappe-le de côté, sur la joue : il recrache tout. À cinq Rats-bais debout, c'est la Rat-fle à la manche suivante."],
+      ["En bas du trône", "Une roulette lâche : le Rat-Co descend de son trône !", "Il marche, il a repris trois sacs dans les joues, et il appelle deux Rats-bais à chaque tour. Vise la joue, et garde moins de cinq rats debout."]
+    ],
+    "conseils": [
+      "Plus ses joues sont pleines, plus la claque est forte : 10 % de dégâts en plus par sac. Mets-toi à sa gauche ou à sa droite, jamais devant ni derrière.",
+      "Cinq Rats-bais debout ou plus ? Tu as une manche pour redescendre à quatre, et la Rat-fle est annulée. Souvent, un seul rat de moins suffit.",
+      "Un Rat-bais qui porte un sac court droit vers son roi. Fais-le tomber en route : ton Blé te revient, et tu gagnes 2 CM."
+    ],
+    "defis": [
+      "Deux, ça va | Ne laisse jamais trois Rats-bais debout en même temps. | mecanique jamais-trois",
+      "Rien à rafler | Gagne sans subir une seule Rat-fle. | mecanique sans-rafle",
+      "Jusqu'au dernier grain | Gagne sans laisser un seul sac de Blé dans ses joues. | mecanique joues-vides"
+    ]
+  },
+  "invites": {
+    "rat-bais": {
+      "role": "melee", "comportement": "colle", "element": "C", "famille": "rat", "victuailles": 0.3, "degats": 0.6, "cm": 3, "pas": 5, "ouverture": 1, "rideau": 0, "fauxFuyant": 0, "xp": 0.1, "ble": 0,
+      "texte": "Un petit rat avec une étiquette en guise de cape. Il court très vite, surtout avec les affaires des autres.",
+      "repliques": ["Moins trente pour cent sur ton porte-monnaie !", "C'est pour le roi !"],
+      "sorts": ["Chaparder | 3 cm, 1 par tour : degats 0.6 | Il te prend un sac de Blé, recule de trois cases, et te fait coucou avec."]
+    }
+  }
+}

@@ -1,0 +1,225 @@
+[
+  {
+    "id": "recette.cle-de-bras",
+    "metier": "outilleur",
+    "niveau": 135,
+    "objet": "cle-de-bras",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "epine-du-pied", "n": 2 },
+      { "objet": "filet-de-voix", "n": 2 }
+    ],
+    "xp": 174
+  },
+  {
+    "id": "recette.couvre-chef-de-cuisine",
+    "metier": "couturier",
+    "niveau": 135,
+    "objet": "couvre-chef-de-cuisine",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "pistil-de-fantome", "n": 4 },
+      { "objet": "nageoire-grognonne", "n": 2 },
+      { "objet": "safran-du-bayou", "n": 2 },
+      { "objet": "toile-ciree", "n": 2 }
+    ],
+    "xp": 203
+  },
+  {
+    "id": "recette.la-bar-boteuse",
+    "metier": "couturier",
+    "niveau": 136,
+    "objet": "la-bar-boteuse",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "aile-de-moule", "n": 3 },
+      { "objet": "crouton-a-sonnette", "n": 2 },
+      { "objet": "poignee-de-riz-jaune", "n": 3 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "perle-de-carnaval", "n": 1 },
+      { "objet": "rouille-en-poudre", "n": 2 }
+    ],
+    "xp": 263
+  },
+  {
+    "id": "recette.medaille-de-saint-pierre",
+    "metier": "orfevre",
+    "niveau": 134,
+    "objet": "medaille-de-saint-pierre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "epine-du-pied", "n": 3 },
+      { "objet": "pistil-de-fantome", "n": 2 },
+      { "objet": "filet-de-voix", "n": 2 },
+      { "objet": "caramel-a-sertir", "n": 2 }
+    ],
+    "xp": 202
+  },
+  {
+    "id": "recette.l-aiolliance",
+    "metier": "orfevre",
+    "niveau": 132,
+    "objet": "l-aiolliance",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "nageoire-grognonne", "n": 4 },
+      { "objet": "aile-de-moule", "n": 2 },
+      { "objet": "filet-de-voix", "n": 4 },
+      { "objet": "caramel-a-sertir", "n": 2 }
+    ],
+    "xp": 199
+  },
+  {
+    "id": "recette.ceinture-noire-de-seiche",
+    "metier": "sabotier",
+    "niveau": 131,
+    "objet": "ceinture-noire-de-seiche",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "crouton-a-sonnette", "n": 4 },
+      { "objet": "epine-du-pied", "n": 2 },
+      { "objet": "filet-de-voix", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 197
+  },
+  {
+    "id": "recette.cuissardines",
+    "metier": "sabotier",
+    "niveau": 130,
+    "objet": "cuissardines",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "pistil-de-fantome", "n": 4 },
+      { "objet": "nageoire-grognonne", "n": 2 },
+      { "objet": "filet-de-voix", "n": 4 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 196
+  },
+  {
+    "id": "recette.la-grande-gueule",
+    "metier": "couturier",
+    "niveau": 136,
+    "objet": "la-grande-gueule",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ecaille-format-familial", "n": 2 },
+      { "objet": "aile-de-moule", "n": 4 },
+      { "objet": "perle-de-carnaval", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "carton-plat", "n": 2 }
+    ],
+    "xp": 234
+  },
+  {
+    "id": "recette.debardeur-format-familial",
+    "metier": "couturier",
+    "niveau": 136,
+    "objet": "debardeur-format-familial",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ecaille-format-familial", "n": 2 },
+      { "objet": "crouton-a-sonnette", "n": 4 },
+      { "objet": "perle-de-carnaval", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "jeton-de-chariot", "n": 2 }
+    ],
+    "xp": 234
+  },
+  {
+    "id": "recette.la-dent-ree-rare",
+    "metier": "orfevre",
+    "niveau": 136,
+    "objet": "la-dent-ree-rare",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ecaille-format-familial", "n": 2 },
+      { "objet": "epine-du-pied", "n": 4 },
+      { "objet": "perle-de-carnaval", "n": 1 },
+      { "objet": "caramel-a-sertir", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 234
+  },
+  {
+    "id": "recette.l-haltere-native",
+    "metier": "outilleur",
+    "niveau": 136,
+    "objet": "l-haltere-native",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ecaille-format-familial", "n": 2 },
+      { "objet": "pistil-de-fantome", "n": 4 },
+      { "objet": "perle-de-carnaval", "n": 1 },
+      { "objet": "feuille-d-etain", "n": 2 },
+      { "objet": "ressort-de-caisse", "n": 2 }
+    ],
+    "xp": 234
+  },
+  {
+    "id": "recette.pan-bagnard",
+    "metier": "cuisinier",
+    "niveau": 130,
+    "objet": "pan-bagnard",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "mais-a-tresses", "n": 3 },
+      { "objet": "filet-de-voix", "n": 2 },
+      { "objet": "nageoire-grognonne", "n": 1 }
+    ],
+    "xp": 168
+  },
+  {
+    "id": "recette.soupe-a-la-grimace",
+    "metier": "cuisinier",
+    "niveau": 132,
+    "objet": "soupe-a-la-grimace",
+    "quantite": 2,
+    "ingredients": [{ "objet": "filet-de-voix", "n": 3 }, { "objet": "poivre-rose", "n": 2 }, { "objet": "aile-de-moule", "n": 1 }],
+    "xp": 170
+  },
+  {
+    "id": "recette.jambala-y-a-plus",
+    "metier": "cuisinier",
+    "niveau": 134,
+    "objet": "jambala-y-a-plus",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "filet-de-voix", "n": 3 },
+      { "objet": "crouton-a-sonnette", "n": 2 },
+      { "objet": "mais-a-tresses", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 202
+  },
+  {
+    "id": "recette.echasses-gardees",
+    "metier": "sabotier",
+    "niveau": 131,
+    "objet": "echasses-gardees",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "epine-du-pied", "n": 2 },
+      { "objet": "filet-de-voix", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "pistil-de-fantome", "n": 1 }
+    ],
+    "xp": 197
+  },
+  {
+    "id": "recette.pagaie-noire",
+    "metier": "outilleur",
+    "niveau": 133,
+    "objet": "pagaie-noire",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "nageoire-grognonne", "n": 2 },
+      { "objet": "safran-du-bayou", "n": 3 },
+      { "objet": "feuille-d-etain", "n": 1 },
+      { "objet": "aile-de-moule", "n": 1 }
+    ],
+    "xp": 200
+  }
+]

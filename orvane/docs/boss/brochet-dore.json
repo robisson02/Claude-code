@@ -1,0 +1,28 @@
+{
+  "boss": {
+    "element": "E", "faible": "C", "famille": "poisson", "comportement": "immobile", "victuailles": 12, "degats": 3.7, "cm": 9, "pas": 0, "ouverture": 0.9, "rideau": 0, "fauxFuyant": 0,
+    "conservation": { "E": 15, "C": -10 },
+    "texte": "Il fait le même tour, dans le même sens, à la même heure. Un matin, il a failli tourner de l'autre côté : il en tremble encore.",
+    "repliques": ["Ici, c'est exactement comme là-bas.", "Un, la queue. Deux, la vague. Trois, le reflet.", "Du nouveau ? Quelle horreur !"],
+    "sorts": [
+      "Nageoire réglementaire | 3 cm, 1-2 : degats 1.1 | Une claque de trente centimètres, ni plus ni moins. La même qu'hier, au même endroit.",
+      "Écaille toute pareille | 3 cm, 2-7, 2 par tour : degats 0.9 | Il en lance une, puis la même. Le temps de les comparer, tu as pris les deux.",
+      "Rond dans l'eau | 2 cm, soi, rond 1 sans-centre, relance 3 : pousse 2 | Il fait un rond parfait, et tout ce qui dépasse recule de deux cases."
+    ],
+    "gardes": [["patate-chaude", [0, 1, 2, 2]], ["squelette-frites", [0, 0, 1, 2]]],
+    "phases": [
+      ["Partout pareil", "Il entame son tour. Le même qu'hier, et que demain.", "De face, rien ne le blesse ; de dos, tes coups comptent double. La queue, la vague, le reflet : toujours dans cet ordre, annoncés une manche avant."],
+      ["Double ration", "Il est en retard sur son programme : il en fait deux à la fois !", "L'ordre ne change pas, mais deux attaques tombent à chaque manche. Coince-le dans un barrage, ou fais un court-circuit : un sort Éclair sur l'eau lui coûte aussi un tour."]
+    ],
+    "conseils": [
+      "Ne l'attaque jamais de face : ses écailles d'or arrêtent tout. Passe derrière lui, et chaque coup compte double.",
+      "Roule un barrage de pommes de terre dans l'eau, à quatre cases au plus devant lui : il s'y coince, perd son tour, et tous tes coups comptent double.",
+      "Apprends son programme par cœur : la queue derrière, la vague sur une berge, le reflet devant. Il n'en changera jamais."
+    ],
+    "defis": [
+      "Les pieds au sec | Gagne sans qu'aucun artisan ait été poussé par le courant. | mecanique sans-courant",
+      "Coupure de courant | Gagne sans lancer un seul sort d'Éclair. | sans-element C",
+      "Gros sur la patate | Bloque le brochet trois fois avec un barrage de pommes de terre. | mecanique trois-barrages"
+    ]
+  }
+}

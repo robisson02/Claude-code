@@ -1,0 +1,25 @@
+[
+  {
+    "id": "bayou-baisse.etal",
+    "nom": "L'étal de Louise Iane",
+    "articles": [
+      { "objet": "pain-surprise" },
+      { "objet": "pain-de-sept-lieues" },
+      { "objet": "consomme-sans-moderation" },
+      { "objet": "retour-au-four" },
+      { "objet": "pan-bagnard" },
+      { "objet": "soupe-a-la-grimace" },
+      { "objet": "jambala-y-a-plus" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "bayou-baisse.guichet",
+    "nom": "Le guichet d'Abdon Minal",
+    "articles": [{ "objet": "cle-de-bras" }],
+    "rachete": ["ressource"]
+  }
+]

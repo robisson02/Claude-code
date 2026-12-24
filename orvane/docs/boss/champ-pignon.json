@@ -1,0 +1,42 @@
+{
+  "boss": {
+    "element": "C", "faible": "T", "famille": "champignon", "comportement": "colle", "victuailles": 5, "degats": 2.5, "cm": 9, "pas": 4, "ouverture": 1, "rideau": 1, "fauxFuyant": 0.5,
+    "conservation": { "C": 15, "T": -10 },
+    "texte": "Il veut une boutique à chaque coin de cave, et il est sûr que la prochaine marchera. Sur le ring, il n'a jamais perdu : c'est lui qui paie l'arbitre.",
+    "repliques": ["J'ai pignon sur rue, pignon sur cave, et bientôt gnon sur toi.", "Au tapis ? Parfait, j'ouvre une boutique de tapis.", "On remet les gants, et on remet ça !"],
+    "sorts": [
+      "Direct éclair | 3 cm : degats 1 | Un direct du droit, livré en un éclair. Les frais de port sont pour toi.",
+      "Volée de spores | 3 cm, 2-6, croix 1, 1 par tour : degats 0.8 | Il éternue des prospectus. Ça pique les yeux, et l'offre est déjà finie.",
+      "Dans les cordes | 3 cm, relance 3 : degats 0.7 + pousse 2 | Il t'envoie deux cases plus loin. Les cordes sont en option."
+    ],
+    "gardes": [["cepe-tique", [0, 1, 1, 2]], ["mimolette-mitraillette", [0, 1, 1, 2]]],
+    "phases": [
+      ["Premier round", "Il enfile ses gants, et il cherche déjà des locaux !", "Une spore-boutique ouvre à la manche suivante : casse-la, ou coupe son fil blanc. Ouverte, une boutique le soigne, et elle le relève une fois quand il tombe."],
+      ["Deuxième round", "Il crache son protège-dents : cette fois, il ouvre une chaîne !", "En brigade, il plante une boutique de plus à chaque fois. Ferme-les toutes avant de le mettre au tapis : chaque boutique ouverte le remet debout."]
+    ],
+    "conseils": [
+      "À côté du fil blanc d'une boutique, coupe-le pour 2 CM : elle disparaît, et plus rien ne pousse dans ce coin. Un sort Terroir le coupe de loin.",
+      "Avant le coup final, compte les boutiques ouvertes. Chacune le relève une fois, avec 10 % de ses Victuailles : ferme-les d'abord.",
+      "Il arme le poing ? Va à trois cases de lui, ou lève ta garde pour 2 CM. Et si une boutique est dans la zone rouge, il la démolit lui-même."
+    ],
+    "defis": [
+      "Fermé avant d'ouvrir | Pas une spore-boutique n'a le temps d'ouvrir. Celles du début ne comptent pas. | mecanique aucune-ouverture",
+      "Avant la cloche | Gagne en dix manches au plus : au-delà, on compte les points. | manches 10",
+      "Sauvé par le gong | Aucun artisan n'encaisse les trois coups d'un même Champi-Gnon. | mecanique sans-gnon"
+    ]
+  },
+  "invites": {
+    "spore-boutique": {
+      "role": "melee", "comportement": "immobile", "element": "C", "famille": "champignon", "victuailles": 0.3, "degats": 0.1, "cm": 0, "pas": 0, "rideau": 0, "xp": 0.1, "ble": 0,
+      "texte": "Une boutique qui pousse toute seule, avec la vitrine, la caisse et la petite musique. Il n'y a rien à vendre dedans, mais c'est très bien rangé.",
+      "repliques": ["Ouverture prochaine !", "La même qu'en face, mais en face."],
+      "sorts": ["Odeur de neuf | 3 cm : degats 0.1 | Ça sent la peinture fraîche et le vieux champignon."]
+    },
+    "franchignon": {
+      "role": "melee", "comportement": "colle", "element": "C", "famille": "champignon", "victuailles": 0.4, "degats": 0.5, "cm": 6, "pas": 4, "rideau": 0, "fauxFuyant": 0.5, "xp": 0.2, "ble": 0,
+      "texte": "Il a signé le contrat sans le lire. Il doit au patron les gants, le casque, le loyer, et un sourire à chaque client.",
+      "repliques": ["Bienvenue ! C'est pareil que partout.", "Un petit gnon avec ceci ?"],
+      "sorts": ["Petit gnon | 3 cm, 2 par tour : degats 1 | Un coup de poing tout petit, avec des gants trop grands."]
+    }
+  }
+}

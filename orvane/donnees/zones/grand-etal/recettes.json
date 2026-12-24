@@ -1,0 +1,194 @@
+[
+  {
+    "id": "recette.heaume-lette",
+    "metier": "couturier",
+    "niveau": 15,
+    "objet": "heaume-lette",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "persil-frise", "n": 7 },
+      { "objet": "radis-cal", "n": 7 },
+      { "objet": "ficelle-de-cuisine", "n": 4 }
+    ],
+    "xp": 30
+  },
+  {
+    "id": "recette.cotte-de-filet-a-provisions",
+    "metier": "couturier",
+    "niveau": 15,
+    "objet": "cotte-de-filet-a-provisions",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "persil-frise", "n": 9 },
+      { "objet": "poisson-d-avril", "n": 5 },
+      { "objet": "ficelle-de-cuisine", "n": 5 }
+    ],
+    "xp": 30
+  },
+  {
+    "id": "recette.medaille-de-la-tarte-ronde",
+    "metier": "orfevre",
+    "niveau": 14,
+    "objet": "medaille-de-la-tarte-ronde",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "persil-frise", "n": 6 },
+      { "objet": "latte-au-lait", "n": 5 },
+      { "objet": "ficelle-de-cuisine", "n": 3 }
+    ],
+    "xp": 29
+  },
+  {
+    "id": "recette.bague-de-merlan-l-enchanteur",
+    "metier": "orfevre",
+    "niveau": 14,
+    "objet": "bague-de-merlan-l-enchanteur",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "persil-frise", "n": 8 },
+      { "objet": "radis-cal", "n": 6 },
+      { "objet": "ficelle-de-cuisine", "n": 4 }
+    ],
+    "xp": 29
+  },
+  {
+    "id": "recette.fourreau-d-excali-beurre",
+    "metier": "sabotier",
+    "niveau": 13,
+    "objet": "fourreau-d-excali-beurre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "persil-frise", "n": 5 },
+      { "objet": "radis-cal", "n": 6 },
+      { "objet": "ficelle-de-cuisine", "n": 3 }
+    ],
+    "xp": 28
+  },
+  {
+    "id": "recette.sabots-de-lance-lots",
+    "metier": "sabotier",
+    "niveau": 13,
+    "objet": "sabots-de-lance-lots",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "persil-frise", "n": 5 },
+      { "objet": "poisson-d-avril", "n": 6 },
+      { "objet": "ficelle-de-cuisine", "n": 3 }
+    ],
+    "xp": 28
+  },
+  {
+    "id": "recette.toque-huit-reflets",
+    "metier": "couturier",
+    "niveau": 15,
+    "objet": "toque-huit-reflets",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "brindille-d-embrouille", "n": 2 },
+      { "objet": "persil-frise", "n": 4 },
+      { "objet": "radis-cal", "n": 1 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 35
+  },
+  {
+    "id": "recette.tablier-tire-a-huit-epingles",
+    "metier": "couturier",
+    "niveau": 15,
+    "objet": "tablier-tire-a-huit-epingles",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "brindille-d-embrouille", "n": 2 },
+      { "objet": "persil-frise", "n": 3 },
+      { "objet": "poisson-d-avril", "n": 1 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 35
+  },
+  {
+    "id": "recette.la-huitieme-merveille",
+    "metier": "orfevre",
+    "niveau": 15,
+    "objet": "la-huitieme-merveille",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "brindille-d-embrouille", "n": 2 },
+      { "objet": "persil-frise", "n": 4 },
+      { "objet": "latte-au-lait", "n": 1 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 35
+  },
+  {
+    "id": "recette.rouleau-d-honneur",
+    "metier": "outilleur",
+    "niveau": 15,
+    "objet": "rouleau-d-honneur",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "brindille-d-embrouille", "n": 2 },
+      { "objet": "persil-frise", "n": 4 },
+      { "objet": "radis-cal", "n": 1 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 35
+  },
+  {
+    "id": "recette.petit-pain-presse",
+    "metier": "cuisinier",
+    "niveau": 1,
+    "objet": "petit-pain-presse",
+    "quantite": 2,
+    "ingredients": [{ "objet": "avoine-folle", "n": 2 }, { "objet": "sel-gris", "n": 1 }],
+    "xp": 11
+  },
+  {
+    "id": "recette.soupe-a-l-oseille",
+    "metier": "cuisinier",
+    "niveau": 13,
+    "objet": "soupe-a-l-oseille",
+    "quantite": 2,
+    "ingredients": [{ "objet": "radis-cal", "n": 3 }, { "objet": "persil-frise", "n": 2 }],
+    "xp": 23
+  },
+  {
+    "id": "recette.tourte-aux-potins",
+    "metier": "cuisinier",
+    "niveau": 15,
+    "objet": "tourte-aux-potins",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "latte-au-lait", "n": 3 },
+      { "objet": "persil-frise", "n": 2 },
+      { "objet": "avoine-folle", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 35
+  },
+  {
+    "id": "recette.blouse-du-lundi",
+    "metier": "couturier",
+    "niveau": 14,
+    "objet": "blouse-du-lundi",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "persil-frise", "n": 4 },
+      { "objet": "radis-cal", "n": 6 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 29
+  },
+  {
+    "id": "recette.rouleau-de-printemps",
+    "metier": "outilleur",
+    "niveau": 15,
+    "objet": "rouleau-de-printemps",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "persil-frise", "n": 4 },
+      { "objet": "poisson-d-avril", "n": 6 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 30
+  }
+]

@@ -2,15 +2,19 @@
 // Trois dessins en tout, quel que soit le nombre d'objets : la matière et son contour, ce qui vit dessus, et les comptes à rebours.
 import type { ObjetAuSol } from '../combat/types';
 import type { Case, ElementSort } from '../types/commun';
-import type { VueCarte } from './carte';
+import type { Objet, VueCarte } from './carte';
 import { PLAN } from './constantes';
 import { type Bibelot, Bibelots, type Compte, Comptes, type Dessin, type Etalage } from './fx/bibelots';
 import { type Habit, type Pinceau, Region, Tapis } from './fx/cases';
 import { type Foyer, type Lueurs, lueursDe } from './fx/lueurs';
 import { mouvementReduit } from './fx/regie';
+import { objetPeint } from './icones';
+import { type Image, atlasDe, chargerAtlas, image } from './images';
 
 type Semis = readonly { dessin: Dessin; /** Par case. */ part: number; taille: readonly [number, number]; teinte?: number }[];
-interface Aspect { habit: Habit; semis?: Semis; /** Posé au milieu de la première case. */ objet?: { dessin: Dessin; taille: number; teinte?: number }; foyer?: { teinte: number; force: number } }
+interface Aspect { habit: Habit; semis?: Semis; /** Posé au milieu de la première case. */ objet?: { dessin: Dessin; taille: number; teinte?: number; /** Une case sur combien le porte (sinon, la première seulement). */ sur?: number }; foyer?: { teinte: number; force: number } }
+/** Des images peintes, posées sur la case de derrière en devant : [image, hauteur en unités du monde, décalage]. « i: » : l'icône d'un objet, dans les couleurs de `COULEURS`. */
+type Peinture = readonly (readonly [nom: string, hauteur: number, dx?: number, dy?: number])[];
 
 // --- Les six matières ------------------------------------------------------------------------------------------------------
 const MATIERES: Record<ElementSort, Aspect> = {
@@ -28,8 +32,25 @@ const portee = (teinte: number, alpha = 1): Habit => ({ genre: 'zone', vif: tein
 // --- Les cases des boss : leur aspect est un mot libre, on en cherche le sens --------------------------------------------------
 const h = (genre: Habit['genre'], vif: number, sombre: number, trait: number, alphaTrait = 0.95, alpha = 1): Habit => ({ genre, vif, sombre, trait, alphaTrait, alpha });
 const INFO = h('points', 0x9fd4ff, 0x20405a, 0xbfe0ff, 0.9);
+/** Ce qu'un boss pose et qui a sa peinture : on montre l'image, avec la matière de la case dessous. La teinte assombrit ce qui a déjà servi. */
+const COULEURS: Record<string, readonly [string, string?]> = { 'i:pomme-de-terre': ['#C89A55', '#8A6236'], 'i:branche': ['#7A4E2C', '#8FA34A'] };
+const tas = (nom: string, h: number): Peinture => [[nom, h, -7, -15], [nom, h, 9, -14], [nom, h, -16, -5], [nom, h, 16, -4], [nom, h, 1, -6], [nom, h * 0.95, 1, -20]];
+const PEINTS: readonly (readonly [RegExp, Peinture, number?])[] = [
+  [/^taupini.*ouvert/, [['taupiniere-marchande', 44]], 0x9a8f86], [/^taupini/, [['taupiniere-marchande', 44]]], [/^coup-de-coeur/, [['coup-de-coeur', 42]]], [/^arrivage/, [['arrivage-tombe-du-ciel', 42]]], [/^etal-rouvert/, [['etal-rouvert', 66]]],
+  [/^brasero/, [['torche', 74]]], [/^butte-rocher/, [['rochers', 58]]], [/^gros-lot/, [['caisses', 60]]], [/pommes-de-terre/, tas('i:pomme-de-terre', 25)], [/^nid-/, [['i:branche', 34, -8, -8], ['i:branche', 34, 9, -5], ['i:branche', 32, 0, 2]]]
+];
 const SENS: readonly (readonly [RegExp, Aspect])[] = [
-  [/parking/, { habit: h('asphalte', 0x8f949c, 0x33373f, 0xf4f1e6), objet: { dessin: 'lettre', taille: 40 } }],
+  ...(['est', 'sud', 'ouest', 'nord'] as const).map(n => [new RegExp(`^eau-du-circuit-${n}`), { habit: { ...MATIERES.E.habit, alpha: 0.72 }, semis: MATIERES.E.semis, objet: { dessin: `courant-${n}`, taille: 40, sur: 1 } }] as const),
+  [/caramel.*fendu/, { habit: { ...h('plaque', 0xb8621e, 0x4a1e06, 0xffd08a), variante: 'dents' } }], [/caramel/, { habit: h('plaque', 0xf2a23a, 0x8a3f0c, 0xffe6b0), semis: [{ dessin: 'etincelle', part: 1, taille: [8, 13], teinte: 0xfff0c0 }] }],
+  [/moutarde/, { habit: { ...h('liquide', 0xf2c21e, 0x8a5a04, ROUGE, 1), variante: 'dents' }, semis: [{ dessin: 'bulle', part: 0.7, taille: [7, 12], teinte: 0xfff0a0 }] }],
+  [/bulle/, { habit: h('points', 0xbfe8ff, 0x20405a, 0xe6f8ff, 0.9), semis: [{ dessin: 'bulle', part: 5, taille: [13, 22], teinte: 0xe6f8ff }] }],
+  [/^brasero/, { habit: portee(0xffb060, 0.6), semis: [], foyer: { teinte: 0xff9a4a, force: 1 } }],
+  [/^butte-rocher|^gros-lot|pommes-de-terre|^nid-/, { habit: portee(0xe8c79a, 0.55) }],
+  [/rocher-de-la-salle/, { habit: portee(0xe8c79a, 0.8) }],
+  [/fil-mycelium/, { habit: h('points', 0xf6efe2, 0x4a3a2c, 0xfff8ea, 0.9), semis: [{ dessin: 'poussiere', part: 0.8, taille: [3, 6], teinte: 0xfff6e0 }] }],
+  [/terre-nette/, { habit: h('terre', 0xb98a5a, 0x4a2a12, VERT, 0.8) }],
+  [/gueule-noire/, { habit: h('ombre', 0x3a302c, 0x0c0806, 0xc9a37a, 0.85) }],
+  [/parking/, { habit: h('asphalte', 0x8f949c, 0x33373f, 0xf4f1e6), objet: { dessin: 'lettre', taille: 40, sur: 3 } }],
   [/cordon|levier|corde/, { habit: h('points', 0xffe08a, 0x4a3410, 0xffe9b0, 0.95), objet: { dessin: 'cordon', taille: 27 } }],
   [/volet|ferme/, { habit: portee(0xffe6a8, 0.75) }],
   [/lanterne.*eteint/, { habit: portee(0xc9d4ea, 0.8), objet: { dessin: 'lanterne-eteinte', taille: 30 } }],
@@ -72,7 +93,7 @@ function aspectDe(o: ObjetAuSol, pourAllies: boolean, pourEnnemis: boolean): Asp
 }
 
 // --- Une chose à l'écran ----------------------------------------------------------------------------------------------------------
-interface Chose extends Etalage, Compte { cle: string; /** Ce qui décide du dessin : s'il change, on redessine sur place. */ empreinte: string; region: Region; habit: Habit; foyer: Foyer | null; bibelots: Bibelot[]; chiffre: number; pop: number; presence: number; /** Où en est l'étalement, puis le retrait. */ etale: number; front: number; part: boolean; plein: number; vise: number; force: number }
+interface Chose extends Etalage, Compte { cle: string; /** Ce qui décide du dessin : s'il change, on redessine sur place. */ empreinte: string; region: Region; habit: Habit; foyer: Foyer | null; bibelots: Bibelot[]; chiffre: number; pop: number; presence: number; /** Où en est l'étalement, puis le retrait. */ etale: number; front: number; part: boolean; plein: number; vise: number; force: number; /** Ses images peintes, une fois chargées, et leur grandeur. */ peints: { o: Objet; s: number }[] }
 class Cases extends Tapis {
   constructor(vue: VueCarte, private readonly choses: readonly Chose[]) { super(vue.scene, PLAN.calques + 0.6); }
   protected habiller(p: Pinceau): void { for (let i = 0; i < this.choses.length; i++) { const c = this.choses[i]!; p.region(c.region, c.habit, c.etale, c.plein); } }
@@ -111,7 +132,7 @@ export class ObjetsAuSol {
         // Nouveau, ou mieux connu qu'à sa pose : on reprend le dessin là où il en est
         const avant = c; c = this.creer(cle, empreinte, o, aspectDe(o, allies, ennemis), compte);
         if (!avant) this.choses.push(c);
-        else { if (avant.foyer) this.lueurs.foyers.delete(avant.foyer); c.presence = avant.presence; c.plein = avant.plein; c.pop = avant.pop; if (avant.region.n === c.region.n) { c.etale = avant.etale; c.front = avant.front; } this.choses[i] = c; }
+        else { if (avant.foyer) this.lueurs.foyers.delete(avant.foyer); for (const q of avant.peints) q.o.detruire(); c.presence = avant.presence; c.plein = avant.plein; c.pop = avant.pop; if (avant.region.n === c.region.n) { c.etale = avant.etale; c.front = avant.front; } this.choses[i] = c; }
       }
       if (c.chiffre !== compte) { c.chiffre = compte; c.pop = 1; }
       // À son dernier tour, une nappe se rétracte : elle s'épuise
@@ -122,6 +143,7 @@ export class ObjetsAuSol {
   }
 
   private creer(cle: string, empreinte: string, o: ObjetAuSol, a: Aspect, chiffre: number): Chose {
+    const peinture = o.quoi === 'case-speciale' ? PEINTS.find(([r, l]) => r.test(o.aspect ?? '') && l.every(([n]) => image(n))) : undefined;
     const v = this.vue, cases = o.quoi === 'nappe' || o.quoi === 'case-speciale' ? (o.cases.length ? o.cases : [o.case]) : this.atteintes(o), p = v.point(o.case), region = new Region(cases, o.case, c => v.point(c));
     const bibelots: Bibelot[] = [], plus = SEMIS_MAX[this.reduit ? 'basse' : v.options.qualite], total = (a.semis ?? []).reduce((s, q) => s + q.part, 0) * cases.length, k = total > plus ? plus / total : 1;
     let g = o.case[0] * 7 + o.case[1] * 13;
@@ -131,13 +153,43 @@ export class ObjetsAuSol {
       bibelots.push({ dessin: q.dessin, x: m.x + (x - y) * 32, y: m.y + (x + y - 1) * 16, taille: q.taille[0] + (q.taille[1] - q.taille[0]) * alea(g, 5), phase: alea(g, 17) * 6.28, teinte: q.teinte ?? 0xffffff, loin: Math.hypot(c[0] - o.case[0], c[1] - o.case[1]) });
     }
     bibelots.sort((b, c) => b.y - c.y);
-    if (a.objet) {
-      const ou = a.objet.dessin === 'lettre' ? cases.filter((_, i) => i % 3 === 0) : [o.case];
+    if (a.objet && !peinture) {
+      const { sur } = a.objet, ou = sur ? cases.filter((_, i) => i % sur === 0) : [o.case];
       for (const c of ou) { const m = v.point(c); bibelots.push({ dessin: a.objet.dessin, x: m.x, y: m.y, taille: a.objet.taille, phase: alea(c[0], c[1]) * 6.28, teinte: a.objet.teinte ?? 0xffffff, loin: 0 }); }
     }
     const foyer: Foyer | null = a.foyer ? { x: p.x, y: p.y, rayon: 74 + 34 * (o.quoi === 'fournee' ? 0 : region.portee), teinte: a.foyer.teinte, force: 0 } : null;
     if (foyer) this.lueurs.foyers.add(foyer);
-    return { cle, empreinte, region, habit: a.habit, foyer, bibelots, x: p.x + 17, y: p.y + 7, chiffre, teinte: a.habit.trait, pop: 0, presence: 0, etale: 0, front: 0, part: false, plein: 1, vise: 1, force: a.foyer?.force ?? 0 };
+    const c: Chose = { cle, empreinte, region, habit: a.habit, foyer, bibelots, x: p.x + 17, y: p.y + 7, chiffre, teinte: a.habit.trait, pop: 0, presence: 0, etale: 0, front: 0, part: false, plein: 1, vise: 1, force: a.foyer?.force ?? 0, peints: [] };
+    if (peinture) void this.peindre(c, o.case, peinture[1], peinture[2]);
+    return c;
+  }
+  /** Pose les images d'une chose, dès que leur planche est là. */
+  private async peindre(c: Chose, ou: Case, l: Peinture, teinte = 0xffffff): Promise<void> {
+    const v = this.vue;
+    const images = await Promise.all(l.map(([n]) => this.imagePrete(n)));
+    if (this.finie || v.detruite || !this.choses.includes(c)) return;
+    // Celles de derrière d'abord ; l'ombre d'un tas est celle de sa première image
+    c.peints = l.flatMap(([, hauteur, dx = 0, dy = 0], i) => {
+      const im = images[i];
+      if (!im) return [];
+      const o = v.poser(im, ou, { hauteur, k: 1 + i * 0.01, decalage: [dx, dy], ombre: true });
+      o.image.setTint(teinte);
+      return [{ o, s: o.image.scaleX }];
+    });
+    this.habillerPeints(c);
+  }
+  private async imagePrete(nom: string): Promise<Image | null> {
+    const { scene } = this.vue, propre = COULEURS[nom];
+    if (!propre) { await chargerAtlas(scene, [atlasDe(nom)!]); return scene.textures.exists(image(nom)!.cle) ? image(nom)! : null; }
+    const cle = `peint:${nom}`, toile = await objetPeint(nom.slice(2), propre);
+    if (!toile || this.finie) return null;
+    if (!scene.textures.exists(cle)) scene.textures.addCanvas(cle, toile);
+    return { nom: '__BASE', cle, x: 0, y: 0, w: toile.width, h: toile.height, tl: toile.width, th: toile.height, piedX: toile.width / 2, base: toile.width * 0.6 };
+  }
+  /** Un petit bond à l'arrivée, un fondu au départ. */
+  private habillerPeints(c: Chose): void {
+    const v = c.presence, k = c.part ? 1 : v < 1 ? v * (1 + 0.9 * Math.sin(v * 3.14) * (1 - v)) : 1;
+    for (const { o, s } of c.peints) { o.image.setAlpha(c.part ? v : Math.min(1, v * 2)).setScale(Math.max(0.01, s * k)); o.ombre?.setAlpha(0.55 * v); }
   }
   /** Les cases que touchera une chose à retardement. Sa propre case compte toujours : on la voit d'un seul tenant. */
   private atteintes(o: ObjetAuSol): Case[] {
@@ -151,7 +203,7 @@ export class ObjetsAuSol {
   }
 
   private enlever(c: Chose): void { c.part = true; c.chiffre = 0; c.vise = 0; }
-  private oublier(c: Chose): void { if (c.foyer) this.lueurs.foyers.delete(c.foyer); this.choses.splice(this.choses.indexOf(c), 1); }
+  private oublier(c: Chose): void { if (c.foyer) this.lueurs.foyers.delete(c.foyer); for (const { o } of c.peints) o.detruire(); c.peints = []; this.choses.splice(this.choses.indexOf(c), 1); }
   private montrer(): void { const n = this.choses.length > 0; this.tapis.montrer(n); this.bibelots.montrer(n); this.comptes.montrer(this.choses.some(c => c.chiffre > 0)); }
 
   /** Avance le temps, en millisecondes (les pages d'essai l'appellent à la main après `figer`). */
@@ -166,6 +218,7 @@ export class ObjetsAuSol {
       c.presence = c.part ? Math.max(0, c.presence - vite / 240) : Math.min(1, c.presence + vite / 320);
       c.plein += (c.vise - c.plein) * (1 - Math.exp(-vite / (c.part ? 90 : 260))); c.pop = Math.max(0, c.pop - vite / 420);
       if (c.foyer) c.foyer.force = c.force * c.presence;
+      if (c.peints.length) this.habillerPeints(c);
       if (c.part && c.plein < 0.05) { this.oublier(c); parti = true; }
     }
     if (parti) this.montrer();
@@ -177,7 +230,7 @@ export class ObjetsAuSol {
   detruire(): void {
     if (this.finie) return;
     this.finie = true; this.vue.suite.delete(this.tic);
-    for (const c of this.choses) if (c.foyer) this.lueurs.foyers.delete(c.foyer);
-    this.choses.length = 0; this.tapis.detruire(); this.bibelots.detruire(); this.comptes.detruire();
+    while (this.choses.length) this.oublier(this.choses[0]!);
+    this.tapis.detruire(); this.bibelots.detruire(); this.comptes.detruire();
   }
 }

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "idole",
+    "nom": "L'Idole",
+    "zone": "monts-d-or",
+    "niveaux": [75, 75],
+    "role": "boss",
+    "comportement": "immobile",
+    "famille": "statue",
+    "multiplicateurs": { "victuailles": 6, "degats": 2.5 },
+    "cm": 9,
+    "pas": 0,
+    "ouverture": 0.8,
+    "rideau": 0,
+    "fauxFuyant": 0,
+    "conservation": { "S": 20, "T": 10, "F": -10 },
+    "sorts": [
+      {
+        "id": "idole.article-du-jour",
+        "nom": "Article du jour",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 7, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.9 }],
+        "texte": "Elle ouvre la bouche, et un article en sort. Il est lourd, il est utile, il est sur ton pied.",
+        "icone": "cri"
+      },
+      {
+        "id": "idole.regard-de-granit",
+        "nom": "Regard de granit",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 6, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.7 }, { "type": "retire", "quoi": "pas", "n": 1 }],
+        "texte": "Elle te fixe. Tu te rappelles soudain que tu es venu pour autre chose.",
+        "icone": "regard"
+      },
+      {
+        "id": "idole.coup-de-socle",
+        "nom": "Coup de socle",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 0, "max": 0, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "soi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 2,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "rond", "taille": 1, "tailleMin": 1 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1 }, { "type": "pousse", "cases": 2 }],
+        "texte": "Le socle tressaute, et te voilà renvoyé au bout de la file.",
+        "priorite": 1.5,
+        "icone": "charge"
+      }
+    ],
+    "butin": [
+      { "objet": "bout-du-nez-de-l-idole", "taux": 100, "n": [2, 3] },
+      { "objet": "masque-et-tuba-d-altitude", "taux": 12 },
+      { "objet": "gilet-de-kayak-d-alpage", "taux": 12 },
+      { "objet": "collier-de-fidelite", "taux": 12 },
+      { "objet": "sacre-poelon", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "idole",
+    "taille": 2.2,
+    "repliques": [
+      "Quantités limitées. Ferveur illimitée.",
+      "Prends ce qui tombe, et dis merci.",
+      "Je ne bouge pas. Les prix non plus."
+    ],
+    "texte": "On vient la prier de très loin, le lundi et le jeudi, à l'ouverture. Elle n'a jamais exaucé personne, mais un jour elle a lâché un kayak.",
+    "mecanique": "idole",
+    "titre": "La Statue-Quo",
+    "affiche": "idole",
+    "gardes": [{ "monstre": "raclette", "n": [0, 0, 1, 1] }, { "monstre": "tomme-hawk", "n": [0, 0, 0, 1] }],
+    "phases": [
+      {
+        "nom": "Jour d'arrivage",
+        "annonce": "Des ombres grossissent dans l'allée !",
+        "texte": "Un article tombe dans chaque ombre à la manche suivante. Marche dessus avant les Fidèles : ce qu'ils attrapent rend des Victuailles à l'Idole."
+      },
+      {
+        "nom": "Têtes de gondole",
+        "annonce": "Deux têtes de pierre lui poussent sur les épaules !",
+        "texte": "Chaque tête lance une pierre par manche. Quand une tête tombe, cautérise le cou tout de suite, sinon il en repousse deux."
+      }
+    ],
+    "conseils": [
+      "Les ombres te disent où l'article va tomber : poste-toi à côté, et joue avant les Fidèles.",
+      "Reste dessous si tu veux être sûr de l'avoir : c'est une bosse, mais personne ne te le prendra.",
+      "Garde 2 CM pour cautériser. Un sort Flambée sur l'Idole le fait aussi, dès que la tête est tombée."
+    ],
+    "defis": [
+      {
+        "id": "rien-a-declarer",
+        "nom": "Rien à déclarer",
+        "texte": "Vaincre l'Idole sans ramasser un seul arrivage.",
+        "condition": { "type": "mecanique", "cle": "rien-a-declarer" }
+      },
+      {
+        "id": "premier-arrive-premier-servi",
+        "nom": "Premier arrivé, premier servi",
+        "texte": "Se servir de cinq arrivages avant que les Fidèles ne les attrapent.",
+        "condition": { "type": "mecanique", "cle": "premier-servi" }
+      },
+      {
+        "id": "perdre-la-tete-une-seule-fois",
+        "nom": "Perdre la tête une seule fois",
+        "texte": "Cautériser à la Flambée chaque tête de gondole abattue, pour qu'aucune ne repousse.",
+        "condition": { "type": "mecanique", "cle": "une-seule-fois" }
+      }
+    ]
+  }
+]

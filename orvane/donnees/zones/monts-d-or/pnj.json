@@ -1,0 +1,192 @@
+[
+  {
+    "id": "reine-blochon",
+    "nom": "Reine Blochon",
+    "titre": "affineuse et mairesse",
+    "carte": "monts-d-or.camembertville",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "f",
+      "peau": "#E3BC94",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "capuche", "couleurs": ["#F4F1EA", "#E08A2E"] },
+        { "forme": "veste", "couleurs": ["#E08A2E", "#F7DFA0"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "reine-blochon.dialogue"
+  },
+  {
+    "id": "marty-flette",
+    "nom": "Marty Flette",
+    "titre": "cantinier d'altitude",
+    "carte": "monts-d-or.camembertville",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "capuche", "couleurs": ["#F4F1EA", "#3D5DA8"] },
+        { "forme": "veste", "couleurs": ["#3D5DA8", "#F7DFA0"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "monts-d-or.etal",
+    "dialogue": "marty-flette.dialogue"
+  },
+  {
+    "id": "saint-bernard-l-ermite",
+    "nom": "Saint-Bernard-l'Ermite",
+    "titre": "gardien du dernier refuge",
+    "carte": "monts-d-or.chalet-perche",
+    "dessin": { "id": "saint-bernard-l-ermite" },
+    "role": "quete",
+    "dialogue": "saint-bernard-l-ermite.dialogue"
+  },
+  {
+    "id": "vincent-glier",
+    "nom": "Vincent Glier",
+    "titre": "sanglier de métier : il lève les sangles d'épicéa",
+    "carte": "monts-d-or.plateau-de-fromages",
+    "dessin": {
+      "classe": "bouchevalier",
+      "sexe": "h",
+      "peau": "#9A6840",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "capuche", "couleurs": ["#F4F1EA", "#E08A2E"] },
+        { "forme": "veste", "couleurs": ["#E08A2E", "#F7DFA0"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "vincent-glier.dialogue"
+  },
+  {
+    "id": "adele-weiss",
+    "nom": "Adèle Weiss",
+    "titre": "gardienne du parvis",
+    "carte": "monts-d-or.mont-de-piete",
+    "dessin": {
+      "classe": "patissorcier",
+      "sexe": "f",
+      "peau": "#9A6840",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "capuche", "couleurs": ["#3D5DA8", "#F7DFA0"] },
+        { "forme": "veste", "couleurs": ["#F7DFA0", "#E08A2E"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "monts-d-or.guichet",
+    "dialogue": "adele-weiss.dialogue"
+  },
+  {
+    "id": "dede-raille",
+    "nom": "Dédé Raille",
+    "titre": "chef du petit train",
+    "carte": "monts-d-or.creme-aillere",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#2B2019",
+      "tenue": [
+        { "forme": "capuche", "couleurs": ["#E08A2E", "#F7DFA0"] },
+        { "forme": "veste", "couleurs": ["#F7DFA0", "#F4F1EA"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "dede-raille.dialogue"
+  },
+  {
+    "id": "compagnon-du-tour-monts-d-or",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "monts-d-or.chalet-perche",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-monts-d-or.dialogue",
+    "condition": { "type": "quete", "quete": "qui-d-or-dine", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "premier-de-la-file",
+    "nom": "Le premier de la file",
+    "titre": "là depuis onze ans",
+    "carte": "monts-d-or.nez-ve",
+    "dessin": { "id": "fidele-au-poste" },
+    "role": "ambiance",
+    "dialogue": "premier-de-la-file.dialogue",
+    "condition": { "type": "quete", "quete": "qui-d-or-dine", "etat": "encours", "etape": "e3" }
+  },
+  {
+    "id": "premier-tout-seul",
+    "nom": "Le premier, tout seul",
+    "titre": "il n'y a plus de file",
+    "carte": "monts-d-or.nez-ve",
+    "dessin": { "id": "fidele-au-poste" },
+    "role": "ambiance",
+    "dialogue": "premier-tout-seul.dialogue",
+    "condition": { "type": "quete", "quete": "palme-sans-huile", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "nageur",
+    "nom": "Un nageur",
+    "titre": "deux pieds, deux palmes",
+    "carte": "monts-d-or.creme-aillere",
+    "dessin": { "id": "fidele-au-poste" },
+    "role": "ambiance",
+    "dialogue": "nageur.dialogue",
+    "condition": { "type": "quete", "quete": "palme-sans-huile", "etat": "faite" }
+  },
+  {
+    "id": "idole-a-table",
+    "nom": "L'Idole",
+    "titre": "douze couverts",
+    "carte": "monts-d-or.nez-ve",
+    "dessin": { "id": "idole" },
+    "role": "ambiance",
+    "dialogue": "idole-a-table.dialogue",
+    "condition": { "type": "zone-liberee", "zone": "monts-d-or" }
+  },
+  {
+    "id": "jean-tendrien",
+    "nom": "Jean Tendrien",
+    "titre": "chasseur à l'affût",
+    "carte": "monts-d-or.alpage-blanche",
+    "dessin": {
+      "classe": "legumancien",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "capuche", "couleurs": ["#F4F1EA", "#F7DFA0"] },
+        { "forme": "veste", "couleurs": ["#F7DFA0", "#E08A2E"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "jean-tendrien.dialogue",
+    "condition": { "type": "quete", "quete": "vingt-sangliers", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "un-dos",
+    "nom": "Un dos",
+    "titre": "sans doute le bon",
+    "carte": "monts-d-or.tomme-boggan",
+    "dessin": { "id": "bouquetin-garni" },
+    "role": "ambiance",
+    "dialogue": "un-dos.dialogue",
+    "condition": { "type": "quete", "quete": "la-chasse-au-dahu", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "mere-fournil-monts-d-or",
+    "nom": "Mère Fournil",
+    "titre": "boulangère de la toute première fournée",
+    "carte": "monts-d-or.camembertville",
+    "dessin": { "id": "mere-fournil" },
+    "role": "quete",
+    "dialogue": "mere-fournil-monts-d-or.dialogue",
+    "condition": { "type": "quete", "quete": "qui-d-or-dine", "etat": "faite" }
+  }
+]

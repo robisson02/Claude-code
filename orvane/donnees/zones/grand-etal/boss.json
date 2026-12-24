@@ -1,0 +1,142 @@
+[
+  {
+    "id": "moineau-prix",
+    "nom": "Le Moineau-Prix",
+    "zone": "grand-etal",
+    "niveaux": [15, 15],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "oiseau",
+    "multiplicateurs": { "victuailles": 8.5, "degats": 4.2 },
+    "cm": 9,
+    "pas": 3,
+    "ouverture": 0.5,
+    "rideau": 0.5,
+    "fauxFuyant": 1,
+    "conservation": { "S": 15, "F": -15 },
+    "sorts": [
+      {
+        "id": "moineau-prix.prise-de-bec",
+        "nom": "Prise de bec",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1 }],
+        "texte": "Il a toujours le dernier mot. C'est « cui ».",
+        "icone": "griffes"
+      },
+      {
+        "id": "moineau-prix.prix-casse",
+        "nom": "Prix cassé",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 6, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.9 }],
+        "texte": "Il casse les prix, et tu reçois les morceaux.",
+        "icone": "cri"
+      },
+      {
+        "id": "moineau-prix.vol-dans-les-plumes",
+        "nom": "Vol dans les plumes",
+        "niveau": 1,
+        "element": "S",
+        "cm": 4,
+        "rayon": { "min": 0, "max": 0, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "soi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 2,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "rond", "taille": 1, "tailleMin": 1 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1.1 }, { "type": "pousse", "cases": 2 }],
+        "texte": "Il te vole dans les plumes. Ce sont les siennes, mais ça compte.",
+        "priorite": 1.5,
+        "icone": "charge"
+      }
+    ],
+    "butin": [
+      { "objet": "brindille-d-embrouille", "taux": 100, "n": [2, 3] },
+      { "objet": "toque-huit-reflets", "taux": 12 },
+      { "objet": "tablier-tire-a-huit-epingles", "taux": 12 },
+      { "objet": "la-huitieme-merveille", "taux": 12 },
+      { "objet": "rouleau-d-honneur", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "moineau-prix",
+    "taille": 1.6,
+    "repliques": [
+      "Cui ! C'est à moi, ça. Ça aussi.",
+      "Je ne picore pas, je fais l'inventaire.",
+      "Encore une brindille, et j'ouvre."
+    ],
+    "texte": "Un moineau dodu, au plumage impeccable, qui rêve de nicher sur la place du marché. Il a le bec tout petit et les idées très grandes, surtout le nid.",
+    "mecanique": "moineau-prix",
+    "titre": "Petit bec, grande surface",
+    "affiche": "moineau-prix",
+    "gardes": [{ "monstre": "produit-d-appeau", "n": [0, 1, 1, 2] }],
+    "phases": [
+      {
+        "nom": "Petit à petit",
+        "annonce": "Petit à petit, l'oiseau fait son prix !",
+        "texte": "À chaque tour, il pose une brindille dans son nid : ses coups font 8 % de plus. Sème des miettes pour le distraire, ou défais le nid."
+      },
+      {
+        "nom": "Achat en gros",
+        "annonce": "Puisque c'est ça, j'achète en gros !",
+        "texte": "Il pose deux brindilles par tour. Ne le laisse plus tranquille : miettes, nid, miettes, nid."
+      }
+    ],
+    "conseils": [
+      "Sème tes miettes, puis écarte-toi de deux cases : il s'y pose en battant des ailes, et il ne fait rien d'autre de son tour.",
+      "Le bec plein, il encaisse 40 % de plus jusqu'à son tour suivant. Garde tes gros sorts pour ce moment-là.",
+      "Une poignée dans chaque main : à la deuxième, il fait la sieste. C'est le bon moment pour défaire son nid."
+    ],
+    "defis": [
+      {
+        "id": "une-miette-dans-chaque-main",
+        "nom": "Une miette dans chaque main",
+        "texte": "L'endormir deux fois à coups de miettes.",
+        "condition": { "type": "mecanique", "cle": "deux-siestes" }
+      },
+      {
+        "id": "nid-vide-coeur-leger",
+        "nom": "Nid vide, cœur léger",
+        "texte": "Gagner quand il n'y a plus une brindille dans le nid.",
+        "condition": { "type": "mecanique", "cle": "nid-vide" }
+      },
+      {
+        "id": "le-temps-d-un-cui-cui",
+        "nom": "Le temps d'un cui-cui",
+        "texte": "Gagner en huit manches au plus.",
+        "condition": { "type": "manches", "max": 8 }
+      }
+    ]
+  }
+]

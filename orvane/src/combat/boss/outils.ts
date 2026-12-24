@@ -386,3 +386,10 @@ export function frapperCases(ctx: ContexteBoss, cases: readonly Case[], puissanc
   for (const c of vises) ctx.actions.degats(c.id, puissance, element, { puissance: true, ...(o.raison ? { raison: o.raison } : {}) });
   return vises;
 }
+/** Change sa taille à l'écran (il rapetisse, il gonfle) ; ses cases et ses chiffres ne bougent pas. */
+export function redimensionner(ctx: ContexteBoss, id: string, taille: number): void {
+  const c = agirSur(ctx, id);
+  if (!c || c.taille === taille) return;
+  c.taille = taille;
+  if (c.case) lier(E(ctx.etat)).ev.push({ type: 'apparition', id, case: copieCase(c.case) });
+}

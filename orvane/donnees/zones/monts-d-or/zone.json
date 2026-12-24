@@ -1,0 +1,167 @@
+{
+  "id": "monts-d-or",
+  "nom": "Les Monts d'Or",
+  "sousTitre": "Des pentes de fromage, des cloches au loin, et des kayaks qui tombent du ciel",
+  "niveaux": [69, 75],
+  "bloc": [2, -1],
+  "biome": {
+    "palette": {
+      "dominante": "#E08A2E",
+      "appui": "#F7DFA0",
+      "accent": "#3D5DA8",
+      "ciel": ["#6FB4D6", "#FCE7B8"],
+      "ombre": "#5B3420"
+    },
+    "sols": {
+      "base": "monts-d-or-croute",
+      "secondaires": ["monts-d-or-alpage"],
+      "chemin": "monts-d-or-planches",
+      "eau": "monts-d-or-creme"
+    },
+    "flancs": "monts-d-or-croute",
+    "decors": [
+      { "id": "monts-d-or-rocher-a-coeur-coulant", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 1.1 },
+      { "id": "monts-d-or-meleze-a-l-aise", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
+      { "id": "monts-d-or-cairnembert", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.4 },
+      { "id": "monts-d-or-boutons-d-or", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
+      { "id": "monts-d-or-cloche-a-fromage", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
+      { "id": "monts-d-or-chalet-reux", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.6 },
+      { "id": "monts-d-or-fondaine", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.4 },
+      { "id": "monts-d-or-porte-du-temple", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.8 },
+      { "id": "monts-d-or-visage-de-l-idole", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 4 }
+    ],
+    "lumiere": { "jour": "#FFF3DC", "soir": "#FFC98A", "nuit": "#8F9FD0" },
+    "style": "montagne"
+  },
+  "cartes": [
+    {
+      "id": "monts-d-or.alpage-blanche",
+      "nom": "L'Alpage-Blanche",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["champs", "riviere-NS"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un grand alpage nappé de crème, sans une trace de pas : devant lui, tout le monde cherche ses mots."
+    },
+    {
+      "id": "monts-d-or.nez-ve",
+      "nom": "Le Nez-Vé de l'Idole",
+      "pos": [1, 0],
+      "role": "remarquable",
+      "traits": ["sommet", "falaise-N"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Un visage de pierre grand comme une falaise, un névé de fromage au bout du nez : on campe dessous, mais jamais longtemps."
+    },
+    {
+      "id": "monts-d-or.mont-de-piete",
+      "nom": "Le Mont-de-Piété",
+      "pos": [2, 0],
+      "role": "entree-donjon",
+      "traits": ["cour", "ruines", "falaise-N"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "On y dépose une meule, on repart avec une perceuse ; tout au bout s'ouvre le Temple des Arrivages."
+    },
+    {
+      "id": "monts-d-or.camembertville",
+      "nom": "Camembertville",
+      "pos": [0, 1],
+      "role": "village",
+      "traits": ["place", "etals", "riviere-NS", "pont"],
+      "texte": "Le bourg des affineurs, tout en balcons : les caves sont vides, et les kayaks s'empilent devant les portes."
+    },
+    {
+      "id": "monts-d-or.plateau-de-fromages",
+      "nom": "Le Plateau de Fromages",
+      "pos": [1, 1],
+      "role": "sauvage",
+      "traits": ["croisement", "rochers"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un vrai plateau, bien plat, où chaque rocher est un fromage : on commence par le plus doux, on finit par le plus fort."
+    },
+    {
+      "id": "monts-d-or.chalet-perche",
+      "nom": "Le Chalet-Perché",
+      "pos": [2, 1],
+      "role": "sauvage",
+      "traits": ["colline", "rochers"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "Un refuge posé tout en haut d'un piton : personne n'a jamais réussi à le toucher, alors il gagne toujours."
+    },
+    {
+      "id": "monts-d-or.creme-aillere",
+      "nom": "La Crème-aillère",
+      "pos": [0, 2],
+      "role": "sauvage",
+      "traits": ["riviere-NS", "falaise-N"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un vieux petit train grimpe le long d'une cascade de crème chaude ; il patine, il siffle, et il sent bon."
+    },
+    {
+      "id": "monts-d-or.col-lant",
+      "nom": "Le Col-Lant",
+      "pos": [1, 2],
+      "role": "sauvage",
+      "traits": ["chemin-NS", "rochers"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un col nappé de fromage fondu : monter, ça va ; c'est lever le pied qui prend la matinée."
+    },
+    {
+      "id": "monts-d-or.tomme-boggan",
+      "nom": "Le Tomme-Boggan",
+      "pos": [2, 2],
+      "role": "sauvage",
+      "traits": ["colline", "gouffre"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Une glissade de fromage fondu, creusée par des siècles de tommes pressées, qui file d'une traite vers les Gorges du Lardon."
+    }
+  ],
+  "passages": [],
+  "monstres": ["raclette", "chevre-chaud", "tomme-hawk", "meuh-le", "marmotte-de-beurre"],
+  "rares": ["gratin-dahuphinois"],
+  "groupes": [
+    { "composition": ["chevre-chaud", "marmotte-de-beurre", "marmotte-de-beurre"], "poids": 3 },
+    { "composition": ["raclette", "meuh-le"], "poids": 3 },
+    { "composition": ["tomme-hawk", "tomme-hawk", "marmotte-de-beurre"], "poids": 3 },
+    { "composition": ["raclette", "chevre-chaud"], "poids": 3 },
+    { "composition": ["chevre-chaud", "meuh-le"], "poids": 3 },
+    { "composition": ["raclette", "raclette"], "poids": 3 },
+    { "composition": ["tomme-hawk", "meuh-le", "meuh-le", "meuh-le", "marmotte-de-beurre"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["raclette", "chevre-chaud", "chevre-chaud", "tomme-hawk", "tomme-hawk"], "poids": 3, "brigadeMin": 2 },
+    {
+      "composition": ["raclette", "chevre-chaud", "marmotte-de-beurre", "marmotte-de-beurre", "marmotte-de-beurre"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["raclette", "chevre-chaud", "tomme-hawk", "tomme-hawk", "tomme-hawk", "meuh-le"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["raclette", "chevre-chaud", "meuh-le", "meuh-le", "meuh-le", "marmotte-de-beurre"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    { "composition": ["raclette", "raclette", "raclette", "raclette", "chevre-chaud", "tomme-hawk"], "poids": 3, "brigadeMin": 4 },
+    {
+      "composition": ["chevre-chaud", "meuh-le", "meuh-le", "meuh-le", "meuh-le", "marmotte-de-beurre"],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "touffe-de-bon-vieux-thym", "densite": 3 },
+    { "ressource": "epicea-a-sangles", "densite": 3 },
+    { "ressource": "regain-d-alpage", "densite": 3 },
+    { "ressource": "filon-de-vieille-meule", "densite": 3 },
+    { "ressource": "champ-de-seigle", "densite": 0.5 },
+    { "ressource": "pied-de-laurier", "densite": 0.5 },
+    { "ressource": "banc-de-truites", "densite": 1.5 },
+    { "ressource": "veine-de-craie", "densite": 0.5 },
+    { "ressource": "chene-liege", "densite": 0.5 }
+  ],
+  "donjons": ["temple-des-arrivages"],
+  "musique": "pays-sauvage",
+  "texteArrivee": "Ça monte, ça sent la croûte lavée, et quelque part, un fromage fait « ploc ». Tout là-haut, la montagne a un visage. Elle garde la bouche ouverte, comme quelqu'un qui attend la suite. Un parapluie en tombe. Puis un autre.",
+  "texteLiberee": "Les meules sont revenues sur leurs planches, et Camembertville rouvre ses volets bleus un par un. Dans la bouche de l'Idole, les affineurs ont installé une table de douze couverts : elle a enfin quelque chose de bon à raconter."
+}

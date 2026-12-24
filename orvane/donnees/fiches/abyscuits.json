@@ -1,0 +1,481 @@
+{
+  "zone": "abyscuits",
+  "sousTitre": "Tout au fond de la tasse, il fait nuit, il neige, et c'est livré par douze",
+  "arrivee": "Il neige des miettes. Elles tombent sans bruit, sur des biscuits qui luisent tout seuls. Ça sent le beurre et le café froid. Quelque part, dessous, quelque chose de très gros fait « glou ». Douze fois.",
+  "style": "abysses",
+  "sbires": ["tete-de-gondole", "marge-arriere", "promo-flash"],
+  "passages": ["trempette-les-bains cloche iles-flottantes.atoll-a-patisserie : Une corde, une cloche en verre, un trou dans l'atoll. On y va ?"],
+
+  "monstres": {
+    "raie-glisse": {
+      "degats": 1.35,
+      "texte": "Elle passe toujours au milieu. Des gens, des conversations, des photos de mariage.",
+      "repliques": ["Pardon. Pardon. Je me faufile."],
+      "sorts": [
+        "Queue de réglisse | 3 cm : degats | Souple, noire, et ça claque. On en garde le goût jusqu'au lendemain.",
+        "La raie au milieu | 3 cm, soi, rond 1 sans-centre, relance 2 : degats 0.7 | Elle se glisse entre deux artisans et fouette tous ses voisins. Ça décoiffe.",
+        "Piste de réglisse | 3 cm, contact, ligne 3, relance 2 : degats 0.5 + pousse 2 | Quatre cases bien lisses, tout droit devant elle. Qui s'y trouve prend un coup et dérape de 2 cases : ne vous mettez pas à la queue.",
+        "Nœud de lacet | 2 cm, 1-3, relance 3 : ramolli 2 1t | Elle te fait une jolie boucle autour des chevilles : 2 Pas en moins pendant un tour."
+      ]
+    },
+    "anguille-sous-brioche": {
+      "degats": 1.25,
+      "texte": "Tu vois une brioche, seule, au fond de la mer. Elle est encore tiède. Pose-toi des questions.",
+      "repliques": ["(La brioche a bougé.)"],
+      "sorts": [
+        "Coup fourré | 3 cm : degats | Il y a toujours quelque chose dans une brioche. Rarement ça.",
+        "Courant alternatif | 3 cm, 1-3, relance 2 : degats 0.7 + rebond x1 2 100% | Une décharge à trois cases. Elle saute ensuite sur un voisin, à 2 cases au plus, sans rien perdre en route. Écartez-vous.",
+        "Se mettre à couvert | 2 cm, soi, relance 3 : derobe 2t + renforce coup-fourre 70% 2t | Elle rentre dans sa brioche : invisible jusqu'à la fin de son prochain tour, et son Coup fourré fera 70 % de plus. Garde de quoi l'encaisser."
+      ]
+    },
+    "hareng-saurcier": {
+      "degats": 1.2,
+      "texte": "Il fume depuis l'enfance. Il dit que c'est pour se conserver.",
+      "repliques": ["Abracada… (Il tousse.) … bra."],
+      "sorts": [
+        "Boule de fumée | 3 cm, 2-5 : degats | Elle sort par une ouïe, elle fait le tour, elle arrive dans l'œil.",
+        "Mauvais saur | 2 cm, 2-5, relance 3, priorite 2 : attendri 2t + ramolli 1t | Un maléfice, à cinq cases : ta Conservation baisse de 10 % pendant deux tours, et tu perds 1 Pas pendant un tour. Pour l'odeur, compte la soirée.",
+        "Écran de fumoir | 3 cm, 2-5, relance 3 : pose nappe rond 1 2t debut : aveugle 1 1t | Un rond de fumée, pour deux tours. Qui y commence son tour ne vise plus que ses voisins. Sors-en avant de finir le tien.",
+        "Serrez les harengs ! | 3 cm, 2-5, rond 1, relance 3 : degats 0.4 + attire 2 | Toi et tes voisins, un coup chacun, et 2 cases vers lui, bien rangés. Il ne manque que la boîte."
+      ]
+    },
+    "medusable": {
+      "degats": 1.15,
+      "texte": "Il flotte, il luit, il ne pense à rien. On le regarde cinq minutes, et on a raté le dîner.",
+      "repliques": ["(C'est très joli. … Pardon, on en était où ?)"],
+      "sorts": [
+        "Filament | 3 cm, 1-3 : degats | Ça pique, ça colle, et ça a un goût de framboise.",
+        "Cœur de gelée | 3 cm, 0-4, allies, relance 3 : soin 0.6 + bouclier 0.4 2t | Un ami reprend des Victuailles, et reçoit un petit bouclier sucré pour deux tours. Il sait très bien se servir le premier.",
+        "Médusé | 2 cm, 1-3, relance 3 : retire 1 cm | Il t'effleure. Tu restes bouche bée, et tu perds 1 CM.",
+        "Rincer l'assiette | 3 cm, 1-4, cible ennemi, relance 3 : degats 0.5 + dissipe boucliers + dissipe bonus | Un coup, et un coup d'éponge : tes boucliers et tes bonus partent à l'eau. Ne les empile pas tant qu'il flotte."
+      ]
+    },
+    "oursin-guimauve": {
+      "degats": 1.35,
+      "texte": "Tout le monde a peur de s'y piquer. Alors, quand quelqu'un s'approche, il ne le lâche plus.",
+      "repliques": ["Un câlin ? … C'était une question polie."],
+      "sorts": [
+        "Gros câlin | 3 cm : degats | Il ne connaît pas sa force. Il ne connaît pas la tienne non plus.",
+        "Serrons-nous les coudes | 2 cm, contact, relance 3 : enracine 1t + pesant 1t | Il te tient dans ses bras : un tour sans marcher ni bondir. Il te reste les coudes. Sers-t'en.",
+        "Qui s'y frotte s'y colle | 2 cm, soi, relance 3 : bouclier 0.8 2t + pose nappe rond 1 2t fin : degats 0.4 | Un bouclier, et de la guimauve partout autour de lui, pour deux tours. Qui finit son tour dedans y laisse des Victuailles. Tape, puis recule.",
+        "Chocolat chaud | 3 cm, soi, rond 1 sans-centre, relance 3 : degats 0.4 + brule 0.2 2t | Il fond d'émotion, et il éclabousse tous ses voisins : un petit coup, puis Brûlés pendant deux tours."
+      ]
+    },
+    "cala-marbre": {
+      "texte": "Un vieux de la vieille, avec une cicatrice au sourcil. Il a fait match nul contre un cachalot. Trois mille fois.",
+      "repliques": ["Approche. J'ai le bras long. J'en ai huit."],
+      "sorts": [
+        "Ventouse | 3 cm : degats | Ça fait « ploc » en arrivant. C'est en repartant que ça fait mal.",
+        "À bras ouverts | 3 cm, soi, rond 3 sans-centre, relance 3, priorite 2 : attire 3 | Il ramène contre lui tous les artisans à trois cases à la ronde. Reste plus loin, ou prépare-toi à être très proche.",
+        "Encre au chocolat | 3 cm, contact, cone 2, relance 2 : degats 0.7 + aveugle 1 1t | Un cône d'encre, devant lui. Un coup, et pendant un tour tu ne vises plus que tes voisins. Ça tombe bien : il en est un.",
+        { "sort": "Deux pâtes dans un seul moule | 3 cm, 1-2, relance 4 : invoque | Il se coupe une tranche de lui-même, et la tranche se bat. Il lui en reste. Deux tranches au plus.",
+          "commis": { "nom": "Tranche de marbré", "victuailles": 0.2, "coup": "Coup de miette" } }
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "Une bouche de cachalot, grande ouverte, avec un quai de livraison sur la langue. « Merci de refermer la porte », dit un panneau. Il n'y a pas de porte. Il y a une luette.",
+    "titre": "Dur à avaler",
+    "salles": [
+      "On décharge à la main. On recharge à la langue. Ne reste pas entre les deux.",
+      "Elle pend du plafond, toute rose. Quelqu'un y a noué une ficelle. Quand on tire, ça allume un phare.",
+      "Des cartons jusqu'en haut, jamais ouverts. Sur chacun, la même étiquette : « À digérer plus tard. »"
+    ]
+  },
+
+  "panoplie": {
+    "profil": "T2 rideau1",
+    "pieces": {
+      "toque": "casque | Le manche devant, ou le manche derrière ? Il y a deux écoles. Elles ne se parlent plus.",
+      "tablier": "cape uni | La pluie glisse dessus. Les poignées de porte aussi.",
+      "medaille": "medaille | Elle connaît la capitale de tous les fromages. Elle attend qu'on le lui demande.",
+      "bague": "anneau | Elle chatouille un peu. Un petit poisson habite déjà dedans : on frappe avant d'entrer le doigt.",
+      "ceinture": "ceinture | Pour descendre, on l'attache. Pour remonter, on la mange.",
+      "sabots": "espadrilles | Croustillants au départ. Au bout de dix brasses, on nage dans la compote."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "E2 levure1",
+    "coup": "Vendu à l'unité | Un seul coup. On a pris le temps de le choisir.",
+    "pieces": {
+      "toque": "bonnet | Il garde la tête au chaud, sans jamais la faire bouillir.",
+      "tablier": "cape | Elle claque au vent, même sous l'eau. Personne n'ose le lui faire remarquer.",
+      "medaille": "collier | Ça vient d'un cachalot. N'en demande pas plus. Ça porte bonheur.",
+      "outil": "Flambant neuf depuis quatre cents ans."
+    }
+  },
+  "compagnon": { "profil": "victuailles2 ouverture1", "texte": "Il va au pas, au trot, et au courant. S'il voit une vache, prévois cinq minutes." },
+
+  "objets": {
+    "lacet-de-reglisse": "On le noue, on le lèche, il se dénoue. On recommence. Ça occupe.",
+    "mue-briochee": "Il y avait quelque chose dessous. Il n'y a plus rien dessous. C'est pire.",
+    "arete-ensaurcelee": "On la plante, on récite, et le voisin sent le poisson jusqu'à dimanche.",
+    "gelee-royale-des-fonds": "Elle a une couronne, un trône, et elle tremble dès qu'on frappe à la porte.",
+    "piquant-tout-mou": "On s'attendait à se piquer. On s'est attendri.",
+    "encre-marbree": "On écrit au chocolat, on signe à la vanille. Les notaires en redemandent.",
+    "dent-de-gros": "Elle n'est pas vendue seule. Il en manque onze.",
+    "cle-de-douze": "Elle ouvre tout ce qui va par douze. À la treizième porte, il faut frapper.",
+    "langue-de-poisson-chat": "Elle râpe un peu. Trempée dans le thé, elle ronronne.",
+    "grain-de-malt-de-mer": "Il donne le tournis. Le pain qu'on en fait lève d'un seul côté.",
+    "eclat-de-sucre-coule": "Il a touché le fond. Il a trouvé ça joli, et il est resté.",
+    "groseille-a-maquereau": "Verte, ronde, acide. Le maquereau dit qu'il n'a rien à voir là-dedans. Il insiste."
+  },
+  "nouveaux": [
+    "quete | Secret en bocal | conserve #9FBF6A #F4E9C6 | Il gratte au couvercle. Il a presque fini de se retenir.",
+    "pain | Pain d'abysses | Un pain d'épices descendu un peu trop bas. Il en est remonté moelleux, et il parle peu.",
+    "soupe | Soupe de grand fond | On descend la louche avec une corde. Certains soirs, elle remonte pleine.",
+    "plat | Plat de raie-sistance | donne conservation | On lui a tout fait : le four, le beurre, les câpres. Il tient bon.",
+    "outil rouleau | Rouleau de haute mer | T2 levure1 | Il arrive de loin, il gonfle, et il étale tout le monde.",
+    "tablier | Marinière à la marinière | C2 victuailles1, allure tunique rayures | Des rayures, du persil, et un fond de vin blanc. Se porte avec des frites."
+  ],
+
+  "pnj": {
+    "firmin-laplonge": {
+      "accueil": "(Il a une casserole en guise de casque. Derrière le hublot, il fait tout noir.) Pose ton assiette là. L'avantage, au fond de la mer, c'est que ça trempe tout seul.",
+      "libere": "Six assiettes. (Il les lave. Il les relave.) Ça me manque un peu, les piles. Hier, le gros est revenu exprès, de très loin, pour me rendre une petite cuillère. Une.",
+      "bavardages": [
+        ["Qu'est-ce qu'il y a, dans ton casque ?", "De l'eau tiède. Un peu de mousse. (Il frotte le hublot avec son pouce.) Et moi, sans doute. Je n'ai jamais bien regardé."],
+        ["Ça ne te pèse pas, toute cette vaisselle ?", "Une assiette sale, c'est quelqu'un qui a bien mangé. (Il en lève une à la lumière.) Celui-là, il a saucé. Ça me fait ma journée."]
+      ],
+      "adieu": "Je laisse tremper."
+    },
+    "barbara-cuda": {
+      "accueil": "(Elle sourit. Ça prend du temps : il y a beaucoup de dents.) Les prix sont affichés. … Oui, là, au fond, derrière les molaires. Penche-toi.",
+      "libere": "Une petite dame est venue choisir un biscuit. Un seul. Elle a mis vingt minutes. (Elle sourit, mais juste avec les lèvres.) J'ai failli le lui offrir. Je me suis mordue à temps.",
+      "bavardages": [
+        ["Tu fais des réductions ?", "J'en ai fait une. (Elle sourit.) Il court encore."],
+        ["Et le cachalot, il en fait ?", ["Ses « cases en soldes » ? De l'amateurisme. Dessus, tout est à moitié prix : ses coups, et les tiens aussi.", "> Alors, à quoi ça sert ?", "À souffler. Tu te mets dessus quand tu as mal, tu en sors quand tu veux mordre. (Elle sourit.) Moi, j'en sortirais tout le temps."]]
+      ],
+      "adieu": "(Reculer lentement. Sans courir.)"
+    },
+    "anna-vette": {
+      "accueil": "(La main sur la manivelle.) On monte, ou on descend ? Prends ton temps. Il n'y a que deux réponses.",
+      "libere": "Avant, je remontais douze caisses à chaque voyage. Ce matin, j'ai remonté une dame, avec un biscuit sur les genoux. On n'a pas parlé. C'était un bon voyage.",
+      "bavardages": [
+        ["Et à gauche, qu'est-ce qu'il y a ?", "À gauche ? (Elle regarde à gauche comme on regarde un placard qu'on n'a jamais ouvert.) … Il y a le bord de la cloche. Je n'ai pas voulu insister."]
+      ],
+      "voyages": ["cafe-allonge : Au Café Allongé. Sans sucre. {ble -20}", "fosse-des-madeleines : Tout en bas, à la Fosse des Madeleines. {ble -20}", "gueule-du-lot : À la Gueule du Lot. Pas trop près. {ble -20}"],
+      "adieu": "Je vais rester à l'étage."
+    },
+    "alain-terieur": {
+      "accueil": "(Une voix, au fond d'une coquille.) Occupé ! … Ah, c'est pour visiter ? Très calme, tout confort, plein sud. Enfin, je suppose. Je ne suis jamais sorti vérifier.",
+      "libere": "On a retiré les palettes de l'entrée. Maintenant, les gens frappent. Je crie « Occupé ! », et ils répondent « Bonjour ! ». (Un temps.) Ce n'est pas désagréable. Ne le mets pas dans l'annonce.",
+      "bavardages": [
+        ["Que s'est-il passé, avec ce cargo ?", "Trois mille palettes de biscuits, une seule bouée. Le capitaine a fait un choix. (Un bruit de tiroir.) Depuis, le quartier a beaucoup de charme, et des miettes."]
+      ],
+      "adieu": "(S'essuyer les pieds en sortant.)"
+    },
+    "jonas-avale": {
+      "accueil": "Avalé trois fois, recraché trois fois. (Il se recoiffe. Tout revient devant.) L'accueil est chaleureux, et on y dort bien. Il manque une fenêtre.",
+      "libere": "Je suis passé trois fois devant lui, ce matin. Lentement. Il m'a dit bonjour, trois fois, et il a refermé la bouche. (Il hausse les épaules.) C'est bien. C'est très bien. … On s'attache, c'est tout.",
+      "bavardages": [
+        ["C'est comment, à l'intérieur ?", ["La première fois, on crie. La deuxième, on visite. Tu es coincé entre trois palettes, et tu as deux tours avant qu'il digère.", "> Et si je les casse ?", "Les trois ? Il est malade comme un chien, il passe son tour, et tout lui fait plus mal. Vise large : un grand coup autour de toi, et elles tombent ensemble."]],
+        ["Pourquoi y a-t-il de la lumière dedans ?", "Il a mangé un phare. (Il baisse la voix.) Il ne veut pas l'éteindre. Il dit que c'est pour la digestion. Moi, je crois qu'il n'aime pas dormir dans le noir."]
+      ],
+      "adieu": "(Compter ses propres chaussettes.)"
+    },
+    "compagnon-du-tour": {
+      "carte": "cafe-allonge", "quand": "quete chapitre encours e2",
+      "accueil": "(Deux joues énormes, au bord d'un lac noir. Derrière les joues, le Compagnon du Tour.)"
+    },
+    "treizieme": {
+      "nom": "Un tout petit hareng", "titre": "presque emballé", "carte": "grands-fonds-de-tarte", "dessin": "hareng-saurcier", "quand": "quete chapitre encours e3",
+      "accueil": "Attention, fragile. (Il réfléchit.) Je crois que c'est ce qu'on dit."
+    },
+    "banc-au-complet": {
+      "nom": "Le treizième", "titre": "au milieu du banc", "carte": "banc-public", "dessin": "hareng-saurcier", "quand": "quete chapitre faite",
+      "accueil": "On est treize, sur un banc de huit. Si tout le monde se poussait un peu, on serait à l'aise. (Personne ne se pousse.) … On est bien.",
+      "adieu": "Restez assis."
+    },
+    "client-difficile": {
+      "nom": "Le Promo-Cachalot", "titre": "client, maintenant", "carte": "grands-fonds-de-tarte", "dessin": "promo-cachalot", "quand": "quete chapitre faite",
+      "accueil": "(Devant lui, sur une feuille de papier, un biscuit. Un.) Je l'ai choisi ce matin. Je le mange ce soir. (Il le regarde.) … Personne ne m'avait dit que le meilleur, c'était entre les deux.",
+      "adieu": "Bon appétit, pour ce soir."
+    },
+    "medusable-sans-sommeil": {
+      "nom": "Un Médusablé", "titre": "en a bu une goutte, une seule", "carte": "cafe-allonge", "dessin": "medusable", "quand": "quete boire-la-tasse encours e1",
+      "accueil": "Bonsoirbonjour !"
+    },
+    "vieux-cala-marbre": {
+      "nom": "Un vieux Cala-marbré", "titre": "huit bras, huit tasses", "carte": "fosse-des-madeleines", "dessin": "cala-marbre", "quand": "quete boire-la-tasse encours e2",
+      "accueil": "(Il regarde le noir. Le noir ne bouge pas. Il continue.)"
+    },
+    "cala-marbre-au-repos": {
+      "nom": "Le veilleur", "titre": "chut", "carte": "fosse-des-madeleines", "dessin": "cala-marbre", "quand": ["quete boire-la-tasse faite", "liberee"],
+      "accueil": "(Il dort. Les huit bras en rond, comme un chat. Quelqu'un a posé une couverture sur lui, et une tasse vide à côté. Quelqu'un qui est venu par la droite.)",
+      "adieu": "(Repartir sur la pointe des pieds.)"
+    },
+    "secret-de-barbara": {
+      "nom": "Une madeleine entrouverte", "titre": "« psst »", "carte": "bas-fondants", "dessin": "abyscuits-coquilles-de-madeleine", "quand": "quete la-verite-sort-du-bocal encours e2",
+      "accueil": "Psst."
+    },
+    "coquilles-a-louer": {
+      "nom": "Deux coquilles", "titre": "à louer", "carte": "recif-des-boudoirs", "dessin": "abyscuits-moule-a-gaufres", "quand": "quete cherche-deux-pieces-avec-vue encours e1",
+      "accueil": "(Dans ton oreille, le bigorneau :) « Allô ? On y est ? C'est comment ? »"
+    },
+    "alex-terieur": {
+      "nom": "Alex Térieur", "titre": "vit sur le toit", "carte": "banc-public", "dessin": "fromagicien f", "quand": "quete cherche-deux-pieces-avec-vue encours e2",
+      "accueil": "Entre, entre, c'est ouvert ! Moi, je reste dehors."
+    },
+    "alex-et-alain": {
+      "nom": "Alex, sur son toit", "titre": "au-dessus d'Alain", "carte": "epave-du-cargateau", "dessin": "fromagicien f", "quand": "quete cherche-deux-pieces-avec-vue faite",
+      "accueil": "Un hareng. Il tousse. Il a une écharpe. (Sous ses pieds, une voix :) « Rayée ? » (Elle se penche pour mieux voir.) Rayée. (La voix, très satisfaite :) « Je l'aurais parié. »",
+      "adieu": "(Faire signe au toit. Frapper deux coups en dessous.)"
+    },
+    "hippo-reveur": {
+      "nom": "Un Hippo-campagne", "titre": "spécialiste des prés", "carte": "grands-fonds-de-tarte", "dessin": "hippo-campagne", "quand": "non quete un-grand-bol-d-air faite",
+      "accueil": "Belle journée pour les foins. (Il neige des miettes. Il fait nuit. On est au fond de la mer.) Le blé monte bien, cette année. Il monte jusqu'où, d'habitude ?",
+      "bavardages": [
+        ["C'est quoi, une vache ?", "C'est une sorte de table, avec des yeux. Le matin, on la trait. Le soir, on la traite avec respect. (Il hésite.) Je l'ai lu sur un emballage."]
+      ],
+      "adieu": "Bonne récolte."
+    }
+  },
+
+  "chapitre": {
+    "resume": "Au fond de la mer, on choisissait ses biscuits un par un. Le Promo-Cachalot les vend maintenant par palettes de douze, et ce qui dépasse n'intéresse plus personne.",
+    "offre": [
+      "> Tu fais la vaisselle, au fond de la mer ?",
+      "Dix, onze, douze. (Il pose la pile. Il en prend une autre.) Dix, onze, douze. Tiens, compte celle-là.",
+      "> Une, deux, trois… douze.",
+      "Et les petites cuillères ? Douze. Les louches ? Douze. J'ai deux mains ! C'est ce gros cachalot. À l'unité, il ne vend plus rien.",
+      "> C'est moins cher, non ?",
+      "Oui. (Il frotte.) L'autre jour, une petite dame voulait un biscuit. Un, pour son café. Elle est repartie avec une palette. Tu sais, un biscuit qu'on a choisi, on s'en souvient. Douze, on les range.",
+      "> Je vais remonter les palettes.", "> Douze, c'est commode, pour les œufs."
+    ],
+    "tot": "Laisse-toi tremper encore un peu. Ça viendra tout seul.",
+    "encours": "J'ai fini une pile. On m'en a livré douze. (Il regonfle ses gants.) Va, va. Moi, je laisse tremper. C'est ce que je fais avec les casseroles, et avec les soucis.",
+    "etapes": [
+      { "faire": ["visiter recif-des-boudoirs", "tuer oursin-guimauve x2", "visiter epave-du-cargateau"], "texte": "Remonter la piste des palettes, du Récif des Boudoirs jusqu'à l'Épave du Cargâteau. Au départ, deux Oursins-guimauves serrent très fort tous ceux qui passent." },
+      { "faire": "parler compagnon-du-tour", "texte": 3,
+        "dit": [
+          "(Il est assis bien droit, les joues gonflées, violet jusqu'aux oreilles. Il te fait de grands signes. Il montre ses joues. Il lève le pouce.)",
+          "> Tu retiens ton souffle ? Depuis quand ?",
+          "(Il regarde ailleurs. Il compte sur ses doigts. Puis, discrètement, il enlève ses sabots.)",
+          "> On peut respirer, ici.",
+          "(Rien ne bouge. Puis une bulle, une seule, énorme, qui monte jusqu'en haut.) … On PEUT ?",
+          "> On peut.",
+          "Attends. « On peut »… C'est le DÉBUT ! Le début de ma phrase ! « On peut très bien dîner sans… » (Il cherche. Il en oublie de respirer. On le lui rappelle.) Sans QUOI ?",
+          "> Ça viendra. Tu n'as pas vu passer un cachalot ?",
+          "Si, tout près ! Il a pris une grande inspiration. Moi, j'ai reculé d'un pas, par politesse : un crabe voulait passer. (Il baisse la voix.) Eh bien, il est passé. Dedans.",
+          "> Il a avalé le plus proche ?",
+          "Non, non. Il a avalé le crabe. (Il renfile ses sabots, à l'envers.) Bon ! Je file au Bayou, pour souffler un peu !",
+          "> (Lui montrer le Bayou. C'est de l'autre côté.)"
+        ] },
+      { "faire": ["tuer raie-glisse x2", "parler treizieme"], "texte": "Aux Grands Fonds de Tarte, deux Raies-glisses emballent tout un banc de poissons, trois par trois. Leur retirer le rouleau, et délivrer le banc.",
+        "attend": "(Il chuchote.) Les raies sont encore là. Elles ont un rouleau.",
+        "dit": [
+          "(Quatre paquets de trois poissons, bien serrés sous leur film. À côté, un tout petit s'est enroulé dans un bout qui traînait. Il le tient avec ses nageoires.)",
+          "> Toi, tu n'es pas vraiment emballé.",
+          "Si. (Le film glisse. Il le rattrape.) … Presque. On était treize. Ils ont fait trois, trois, trois et trois. Et ils ont dit : « Celui-là, il reste. »",
+          "> Et tu es resté.",
+          "Je suis un lot de un. (Il serre son film.) Ça existe, tu crois ?",
+          ">! (Déchirer les paquets avec les dents.) | (Le film t'attrape la moustache, puis le bras, puis l'autre bras. « Lot de quatre », dit l'étiquette, ravie.) | (Se démêler. Recracher l'étiquette.)",
+          "> Ça existe. Et ça a les nageoires libres.",
+          "(Il regarde ses nageoires. Il lâche son film. Il se glisse sous le premier paquet, et il pousse. Pop. Pop. Pop. Pop.) … C'est moi qui ai fait ça ?",
+          "> C'est toi. Tout seul.",
+          "(Douze poissons se retournent, se serrent, s'arrangent. Il reste un trou, juste au milieu, à sa taille.) « On te cherchait », dit le plus gros. « On ne pouvait pas tourner la tête. »",
+          "> (S'écarter. Laisser passer le banc.)"
+        ] },
+      { "faire": "parler jonas-avale", "texte": "À la Gueule du Lot, emprunter une Clé de douze à Jonas Avalé, qui est déjà entré trois fois. Il en garde de bons souvenirs, et pas une seule photo.",
+        "dit": [
+          "Une clé de douze ? (Il ouvre sa veste. Douze clés, bien rangées.) J'en voulais une. J'ai demandé : « À l'unité ? » C'est comme ça que je me suis fait avaler, la première fois.",
+          "> Et la deuxième ?",
+          "J'avais oublié mes chaussettes à l'intérieur.",
+          "> Et la troisième ?",
+          "Ce n'étaient pas les miennes.",
+          "> … Un conseil, pour entrer ?",
+          "Quand il prend une grande inspiration, regarde qui est le plus près : c'est lui qui part. Envoie quelqu'un qui tape fort, et recule. (Il te tend une clé.) Il m'en restera onze. S'il l'apprend, ça va le rendre malade.",
+          "> (En prendre une. Une seule.) {donner cle-de-douze}"
+        ] },
+      { "faire": "donjon", "texte": "Se jeter dans la Gueule du Lot (tout le monde le déconseille), et faire recracher au Promo-Cachalot ce qu'il a pris en gros." }
+    ],
+    "rendue": [
+      "(Devant chez Firmin, une table. Sur la table, une assiette. Dans l'assiette, un biscuit. Et devant, le Promo-Cachalot, qui n'ose pas s'asseoir.) Il rapportait la vaisselle. Je lui ai dit : reste goûter.",
+      "> Un seul biscuit ? Pour lui ?",
+      "Il en a avalé des millions, toujours par douze. (Il baisse la voix.) Il n'en a jamais goûté un.",
+      "> (Faire semblant de regarder ailleurs.)",
+      "(Le cachalot le prend. Il ferme les yeux. Dans son ventre, le phare fait un tour, tout doucement. Personne ne bouge.) « … C'est au beurre », dit-il.",
+      "> (Aller chercher d'autres assiettes.)",
+      "Toi. Lui. Anna. Barbara. Jonas. Et… (Il s'arrête, la dernière à la main.) … et moi. Six. J'en ai lavé des milliers, tu sais. Je n'avais jamais compté la mienne.",
+      "> Assieds-toi, Firmin.",
+      "(Il s'assied. Le phare repasse. Une seconde, il fait clair dans son casque : il sourit. Il a l'air de sourire depuis longtemps.)",
+      "> (Choisir un biscuit. Prendre son temps.)"
+    ]
+  },
+
+  "secondaires": [
+    {
+      "niveau": 122,
+      "resume": "Alain Térieur veut déménager, mais il refuse de sortir. Tu visites donc trois coquilles à sa place, avec sa voix dans un bigorneau. Garde ton calme jusqu'à la remise des clés.",
+      "offre": [
+        "> (Frapper à la coquille.)",
+        "Occupé ! … Pour quelque temps encore. (Il prend une voix de petite annonce.) « Cherche deux-pièces, clair, avec vue. Pas sérieux s'abstenir. »",
+        "> Tu es mal, ici ?",
+        "C'est ma sixième coquille. La première serrait. La quatrième sentait l'huître. Dans celle-ci, quand je bâille, je touche les deux murs. J'en ai trois à visiter. Mais il faudrait… (Un frisson.) … sortir.",
+        "> Je peux y aller pour toi.",
+        "(Une patte te tend un bigorneau.) Colle ça à ton oreille. On entend la mer, et moi derrière. Commence toujours par les placards.",
+        "> (Mettre le bigorneau à l'oreille.)", "> Moi, je dors à la belle étoile."
+      ],
+      "tot": "Dossier incomplet. Repasse avec deux garants, et un peu plus de bouteille.",
+      "encours": "Allô ? … Ah, tu es devant. (La voix sort de la coquille, et du bigorneau, un peu après.) C'est moins pratique.",
+      "etapes": [
+        { "faire": "parler coquilles-a-louer", "texte": "Au Récif des Boudoirs, visiter deux coquilles, le bigorneau à l'oreille. Alain Térieur a promis de ne pas être difficile.",
+          "dit": [
+            "(Deux coquilles vides, l'une toute ronde, l'autre en pointe. Dans ton oreille :) « Décris. Lentement. »",
+            "> La première est bien ronde.",
+            "« Ronde ? Et l'armoire, on l'appuie contre QUOI ? … Suivante. »",
+            "> La deuxième est grande. On y entend la mer.",
+            "« La nuit aussi ? » (Tu écoutes. Oui, la nuit aussi.) « Ah non. J'en ai déjà tout autour, je n'en veux pas à l'intérieur. »",
+            ">! (Soupirer très fort.) | « J'ai entendu », dit le bigorneau. « Dans l'annonce, il y avait : garder son calme. » | (Compter les bulles. Reprendre.)",
+            "> (Respirer. Sourire. Ça s'entend.)",
+            "« Tu es quelqu'un de patient. Le précédent a jeté le bigorneau. » (Un bruit de papier.) « Dernière adresse : au Banc Public. »",
+            "> (Compter jusqu'à dix. Y aller.)"
+          ] },
+        { "faire": "parler alex-terieur", "texte": "Au Banc Public, visiter la troisième coquille. Il y a déjà quelqu'un. Pas dedans : dessus.",
+          "dit": [
+            "(Une belle coquille à deux étages. Sur le toit, une dame en manteau.) Visite, visite, c'est ouvert ! Moi, je n'y entre jamais. Dedans, on ne voit rien.",
+            "> Et tu t'appelles… ?",
+            "Alex. Alex Térieur. (Dans ton oreille, plus un bruit. Puis, tout bas :) « … Demande-lui pour les placards. »",
+            "> Il y a des placards ?",
+            "Neuf ! Je n'ai qu'un manteau. Et la cloche s'arrête juste devant. Ding. On voit les gens descendre, c'est merveilleux. (Le bigorneau :) « Trop près de l'arrêt. » (Un temps.) « … Quels gens ? »",
+            "> (Lui passer le bigorneau.)",
+            "Là ? Une raie. Pressée. Elle a oublié quelque chose, elle revient… Ah ! C'était son petit. (Le bigorneau ne dit rien. Il ne dit rien pendant onze raies.) … Allô ? Vous êtes toujours là ?",
+            "> (S'asseoir un peu plus loin. Les laisser parler.)"
+          ] },
+        { "faire": "parler alain-terieur", "texte": "Retourner à l'Épave du Cargâteau pour la remise des clés. Il y a deux étages de plus que tout à l'heure.",
+          "dit": [
+            "(Devant l'épave, la coquille à deux étages. Une patte en sort, avec un trousseau.) J'ai signé. Neuf placards ! Et la question de la vue est réglée.",
+            "> Tu as fait percer une fenêtre ?",
+            "Quelle horreur. Non. (Du toit, une voix :) « Une anguille. Elle a un chapeau. » (De l'intérieur, aussitôt :) … Quel genre de chapeau ?",
+            "> (Attendre la suite, comme lui.)",
+            "« Rouge. Ça ne lui va pas du tout. » (La coquille tremble. Tu mets un moment à comprendre : il rit.) Deux-pièces, clair, avec vue. Tu vois, je n'étais pas difficile.",
+            "> (Lui rendre le bigorneau. Il n'en a plus besoin.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 124,
+      "offre": [
+        "> Qu'est-ce qu'elle a, ta cloche ?",
+        "Elle racle. (Scrrrr, comme une cuillère au fond d'un bol.) Je monte, je descends, je monte : ça, c'est normal. Mais hier soir, dans le Café Allongé, il y avait un mètre de plus.",
+        "> Un mètre de café ?",
+        "Quelqu'un l'a bu, dans la nuit. Et pas de trace ! J'ai cherché en haut. J'ai cherché en bas.",
+        "> Et sur les côtés ?",
+        "… Quels côtés ?",
+        "> Je vais mener l'enquête.", "> C'est le café qui rétrécit au lavage."
+      ],
+      "tot": "Attends que je remonte. … Attends que je redescende. … Tu vois, je n'ai pas une minute.",
+      "encours": "(Scrrrr.) Tu entends ? On dirait quelqu'un qui cherche le sucre.",
+      "etapes": [
+        { "faire": "parler medusable-sans-sommeil", "texte": "Au bord du Café Allongé, interroger un Médusablé. Il n'a pas dormi depuis, et il a très envie de parler.",
+          "dit": [
+            "Bonsoirbonjour, c'est déjà demain ? J'ai flotté trop près, j'en ai pris une goutte, une SEULE goutte, et depuis j'ai rangé le lac, compté les vagues et appris l'accordéon !",
+            "> As-tu vu quelqu'un boire ?",
+            "Vu, non, c'est du café, il fait NOIR ! Mais entendu, oui : un glou, long, très poli, puis un soupir, puis « ploc, ploc, ploc », et il a laissé des ronds partout, regarde, là, là et là !",
+            "> (Se pencher sur les ronds.)",
+            "Des ronds de TASSE ! Des centaines ! Des petits, des gros, tous en rang ! (Il s'arrête net. C'est la première fois depuis hier.) … Qui a autant de tasses ?",
+            ">! Quelqu'un qui recevait du monde. | Sans nous inviter ? On l'aurait su ! On sait TOUT, on ne DORT pas ! | (Regarder les ronds de plus près.)",
+            "> Et si ce n'étaient pas des tasses ?",
+            "Pas des tasses, mais rondes, et qui font « ploc »… Des VENTOUSES ! Huit rangées ! C'est le vieux Cala-marbré, à la Fosse des Madeleines, juste à gauche ! … Tu restes ? J'ai aussi appris la trompette.",
+            "> (S'éloigner sans geste brusque.)"
+          ] },
+        { "faire": "parler vieux-cala-marbre", "texte": "À la Fosse des Madeleines, demander au vieux Cala-marbré ce qu'il fait d'un mètre de café.",
+          "dit": [
+            "(Huit bras, huit tasses. Il regarde le noir. Il ne se retourne pas.) C'est moi.",
+            "> Un mètre entier ?",
+            "La nuit est longue. (Une gorgée.) Il faut bien que quelqu'un le surveille.",
+            "> Le cachalot ?",
+            "S'il voulait vendre Trempette, il y en aurait pour un lot et demi. Les gens n'y pensent pas. Ils dorment. (Une gorgée.) C'est bien. Je bois pour ça.",
+            "> Tu n'as pas peur, tout seul ?",
+            "Avant, on se battait toutes les nuits, lui et moi. Un cachalot, un calamar : c'est l'usage. Et puis il a ouvert boutique. (Il fait tourner le fond d'une tasse.) Il ne se bat plus. Il fait des prix.",
+            "> Je dois dire quelque chose à Anna.",
+            "Dis-lui que le café est bon. (Une miette lui tombe sur l'épaule, puis une autre. Il ne les secoue pas. Il regarde le noir.)",
+            "> Je lui dirai que le café est bon.", "> Je lui dirai tout. Pardon."
+          ] },
+        { "faire": "parler anna-vette", "texte": "Remonter à Trempette-les-Bains, et dire à Anna Vette qui a bu la tasse.",
+          "dit": [
+            "Alors ? C'était en haut, ou c'était en bas ?",
+            ">! Il dit que le café est bon. | C'est aimable. (Scrrrr.) Ça ne me rend pas mon mètre. | D'accord. Il y a autre chose.",
+            "> C'est quelqu'un qui veille sur vous, toutes les nuits.",
+            "(La manivelle s'arrête, à mi-hauteur. Anna aussi.) … Toutes les nuits ? Et il boit ça FROID ?",
+            "> Il ne s'est pas plaint.",
+            "(Elle sort une cafetière. Elle remplit une tasse. Elle regarde la tasse, et elle en prend une plus grande.) Je lui en porterai une chaque soir. Bien chaude. C'est par où ? En haut, ou en bas ?",
+            "> … À gauche.",
+            "(Un très long silence. Elle pose les deux mains sur la cloche. Elle pousse. La cloche grince : elle ne savait pas non plus.) … À gauche.",
+            "> (La regarder tourner.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 126,
+      "offre": [
+        "> Il est vide, ce bocal ?",
+        "(Elle sourit, mais il manque une rangée.) J'y gardais un secret. Au vinaigre, depuis dix-neuf ans. Il a trop mariné. Ce matin, il a poussé le couvercle.",
+        "> Quel genre de secret ?",
+        "Le genre qu'on met dans un bocal. (Clac, font les dents.) Il a filé vers les Bas-Fondants. C'est plein de harengs, là-bas, et un hareng, ça répète tout. Il me le faut avant ce soir.",
+        "> Je te le rapporte. Sans écouter.", "> Un secret ? Je ne le dirai qu'à une personne à la fois."
+      ],
+      "tot": "(Elle regarde tes oreilles.) Trop grandes ouvertes. Reviens quand elles auront vécu.",
+      "encours": "Tu l'as ? Tu ne l'as pas ÉCOUTÉ, au moins ? (Elle redresse un bocal qui était droit.) Il raconte n'importe quoi. C'est ce qu'on m'a dit.",
+      "etapes": [
+        { "faire": ["visiter bas-fondants", "tuer hareng-saurcier x3"], "texte": "Aux Bas-Fondants, trois Harengs-Saurciers tendent déjà l'oreille. Leur changer les idées avant qu'ils n'entendent la fin." },
+        { "faire": "parler secret-de-barbara", "texte": "Quelque chose chuchote dans une madeleine entrouverte. L'attraper, sans écouter. Ce sera le plus dur.",
+          "dit": [
+            "Psst. (Ça vient de la madeleine.) Tu veux savoir quelque chose, sur Barbara Cuda ?",
+            ">! Oh oui ! | (La madeleine se referme.) Alors, non. Ce ne serait plus un secret. … Psst. | (Attendre un peu, l'air de rien.)",
+            "> Non, merci.",
+            "Non ? (Elle s'ouvre un peu plus.) C'est dommage. C'est une très bonne histoire. Il y a des dents.",
+            "> Vraiment. Ça ne me regarde pas.",
+            "(Il sort. Il est tout petit, il sent le cornichon, et il est très vexé.) Dix-neuf ans que j'attends, et ça ne te REGARDE PAS ?",
+            "> (Ouvrir le bocal. Siffler, les yeux au plafond.)",
+            "ELLE ADORE QU'ON MARCHANDE ! (Pour le crier dans ton oreille, il a sauté sur le bord du bocal. Il a glissé.) Et avec ces dents-là, personne n'a jamais osé. … Ah. Ça fait du bien.",
+            "> (Visser le couvercle. Pas trop fort.) {donner secret-en-bocal}"
+          ] },
+        { "faire": "rapporter secret-en-bocal a barbara-cuda", "texte": "Rapporter le bocal à Barbara Cuda. Et regarder le prix du pain, tant qu'on y est.",
+          "dit": [
+            "(Elle lève le bocal à la lumière. Elle compte : un secret.) Tu n'as rien entendu, j'espère.",
+            ">! Si. Tout. | (Toutes les dents disparaissent d'un coup. C'est beaucoup plus effrayant.) … Tout QUOI ? | (Tousser. Regarder les bulles.)",
+            "> Rien du tout. Il est à combien, ce pain ?",
+            "Douze. C'est marqué.",
+            "> Je t'en donne quatre.",
+            "(Un poisson lâche son panier. On n'entend plus une bulle.) … QUATRE ? Mais on veut ma ruine ! J'ai trois cents dents à nourrir ! ONZE !",
+            "> Cinq. Il est mouillé, ton pain.",
+            "MOUILLÉ ? C'est la recette de ma GRAND-MÈRE ! Elle est morte de rire en l'inventant ! NEUF, et tu lui dois des excuses !",
+            "> Six. Et je reviens demain.",
+            "Sept, et tu reviens TOUS LES JOURS ! (Elle te tape dans la main. Elle ne sourit plus du tout : elle rit.) … Dix-neuf ans que je garde le coup de la grand-mère.",
+            "> (Prendre le pain. Derrière, il y a déjà la queue.)"
+          ] }
+      ]
+    },
+    {
+      "titre": "Un grand bol d'air", "donneur": "hippo-reveur", "niveau": 125,
+      "resume": "L'Hippo-campagne parle des prés comme personne : il n'en a jamais vu. Il voudrait juste en sentir un. Un bouquet, cueilli dans trois pays, là-haut, où l'herbe pousse sans qu'on la tienne.",
+      "offre": [
+        "> Tu broutes des miettes ?",
+        "Je m'entraîne. (Il mâche, très lentement.) Je suis un animal de la campagne. C'est dans mon nom.",
+        "> Tu y es déjà allé ?",
+        "Jamais. Mais je connais bien. Il y a de l'herbe, et du vent : c'est du courant, mais sec. Le soir, les vaches rentrent dans la terre. (Il baisse le museau.) Je voudrais juste sentir. Une fois.",
+        "> Je te rapporte un bouquet.", "> L'herbe, ça gratte, tu sais."
+      ],
+      "tot": "Ce n'est pas la saison. (Il lève le museau, l'air connaisseur.) Je ne sais pas laquelle c'est, mais ce n'est pas celle-là.",
+      "encours": "Le foin, c'est de l'herbe qui s'est fait sécher les cheveux. (Il guette ton visage.) … Non ? Je corrige.",
+      "etapes": [
+        { "faire": ["visiter pres-sales.pre-cipice", "visiter hauts-de-cuisse.lande-de-hurle-ventre", "visiter causses-croutes.causse-perdu"], "texte": "Remonter à la surface, et cueillir une poignée d'herbe dans trois pays : au Pré-Cipice des Prés-Salés, sur la lande des Hauts-de-Cuisse, et au Causse Perdu. Prendre celle qui sent le plus fort." },
+        { "faire": "parler hippo-reveur", "texte": "Rapporter le bouquet aux Grands Fonds de Tarte. Ne rien dire. Le lui tendre.",
+          "dit": [
+            "(Trois poignées d'herbe, une ficelle. Il reste un peu de vent dedans.)",
+            "> (Lui tendre le bouquet.)",
+            "(Il ferme les yeux. Il respire. Sur les Grands Fonds, les miettes tombent. Ça dure longtemps.)",
+            "> C'est comme tu l'imaginais ?",
+            "Non. (Il a les yeux mouillés. Au fond de la mer, ça ne prouve rien.) Je crois que j'en parlais très mal.",
+            "> (Rester là. Il n'y a rien à ajouter.)",
+            "Il y a une fourmi, dans le bouquet. (Elle lui monte sur le nez, tourne la tête, et regarde vers le haut.) Elle a l'air de connaître la route. … Dis. C'est loin ?",
+            "> (Se mettre en selle. La fourmi aussi.) {donner hippo-campagne}"
+          ] }
+      ]
+    }
+  ],
+  "succes": { "liberee": "Un seul, mais le bon", "bestiaire": "L'assortiment complet", "cartes": "Le fond de la tasse", "panoplie": "Plongeur diplômé", "quetes": "Treize à la douzaine" }
+}

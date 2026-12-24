@@ -1,0 +1,33 @@
+[
+  {
+    "id": "panoplie-du-soupe-irant",
+    "nom": "Panoplie du Soupe-irant",
+    "niveau": 136,
+    "pieces": [
+      "couvre-chef-de-cuisine",
+      "la-bar-boteuse",
+      "medaille-de-saint-pierre",
+      "l-aiolliance",
+      "ceinture-noire-de-seiche",
+      "cuissardines"
+    ],
+    "bonus": {
+      "2": { "S": 17, "remontant": 4 },
+      "3": { "S": 34, "remontant": 9 },
+      "4": { "S": 51, "remontant": 13 },
+      "5": { "S": 68, "remontant": 17 },
+      "6": { "S": 85, "remontant": 21, "pas": 1 }
+    }
+  },
+  {
+    "id": "panoplie-gros-biscottos",
+    "nom": "Panoplie des Gros Biscottos",
+    "niveau": 136,
+    "pieces": ["la-grande-gueule", "debardeur-format-familial", "la-dent-ree-rare", "l-haltere-native"],
+    "bonus": {
+      "2": { "F": 14, "victuailles": 36 },
+      "3": { "F": 28, "victuailles": 71 },
+      "4": { "F": 43, "victuailles": 107, "cm": 1 }
+    }
+  }
+]

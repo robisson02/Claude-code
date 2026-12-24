@@ -68,6 +68,12 @@ async function peinte(nom: string, c1: Couleur | null, c2: Couleur | null): Prom
   return c;
 }
 
+/** L'image d'un objet, dans ses couleurs, prête à être posée dans le monde (une par forme et par paire de couleurs). */
+export const objetPeint = (forme: string, couleurs: readonly [string, string?]): Promise<HTMLCanvasElement | null> => {
+  const c1 = couleur(couleurs[0]);
+  return peinte(`i:${forme}`, c1, couleurs[1] ? couleur(couleurs[1]) : seconde(c1));
+};
+
 function manquante(c: HTMLCanvasElement): void {
   const g = c.getContext('2d')!;
   g.fillStyle = '#7A6A52'; g.font = `700 ${c.height * .6}px serif`; g.textAlign = 'center'; g.textBaseline = 'middle';

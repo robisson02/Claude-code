@@ -1,0 +1,42 @@
+[
+  {
+    "id": "persil-tant",
+    "nom": "Persil-tant",
+    "metier": "cueilleur",
+    "niveau": 21,
+    "objet": "brin-de-persil-tant",
+    "dessin": "persil-tant",
+    "repousse": 220,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "cep-pas-moi",
+    "nom": "Cep-pas-moi",
+    "metier": "bucheron",
+    "niveau": 23,
+    "objet": "sarment-d-ivrogne",
+    "dessin": "cep-pas-moi",
+    "repousse": 220,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "pave-a-battre",
+    "nom": "Pavé à battre",
+    "metier": "saunier",
+    "niveau": 25,
+    "objet": "pave-de-boeuf",
+    "dessin": "pave-a-battre",
+    "repousse": 230,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "gouttiere-poissonneuse",
+    "nom": "Gouttière poissonneuse",
+    "metier": "pecheur",
+    "niveau": 26,
+    "objet": "poisson-chat-de-gouttiere",
+    "dessin": "gouttiere-poissonneuse",
+    "repousse": 230,
+    "quantite": [1, 3]
+  }
+]

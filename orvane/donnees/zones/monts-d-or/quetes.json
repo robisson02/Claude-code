@@ -1,0 +1,188 @@
+[
+  {
+    "id": "qui-d-or-dine",
+    "nom": "Qui d'or dîne",
+    "type": "principale",
+    "zone": "monts-d-or",
+    "niveau": 69,
+    "donneur": "reine-blochon",
+    "prealables": [{ "type": "quete", "quete": "adieu-voeux-vache-cochon", "etat": "faite" }],
+    "resume": "À Camembertville, les caves se sont vidées : les meules montent toutes seules chez l'Idole, et il en redescend des kayaks. Toute la ville voudrait y aller voir. Mais après toi.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Col-Lant, des Meuh-les grimpent vers le sommet, le regard doux, comme si on les appelait pour le dîner. En décoller trois. Leur expliquer que le dîner, c'est elles.",
+        "objectifs": [{ "type": "visiter", "carte": "monts-d-or.col-lant" }, { "type": "tuer", "monstre": "meuh-le", "n": 3 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Au Chalet-Perché, quelqu'un fait « vrrrr » avec la bouche. C'est le Compagnon du Tour, et il a eu une perceuse pour rien.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-monts-d-or" }],
+        "dialogue": "qui-d-or-dine.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Monter au Nez-Vé, et surveiller la bouche de l'Idole une nuit entière. Il y a déjà quelqu'un. Il a un pliant, un thermos, et une seule palme.",
+        "objectifs": [{ "type": "parler", "pnj": "premier-de-la-file" }],
+        "dialogue": "qui-d-or-dine.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Au Mont-de-Piété, demander la Clé de Saint-Frusquin à Adèle Weiss. Elle l'a rangée avec tout le reste. Le reste monte jusqu'au plafond.",
+        "objectifs": [{ "type": "parler", "pnj": "adele-weiss" }],
+        "dialogue": "qui-d-or-dine.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Traverser le Temple des Arrivages, faire taire l'Idole, et lui retirer d'entre les dents la plus vieille meule du pays. Même elle, elle n'avait pas osé l'entamer.",
+        "objectifs": [{ "type": "donjon", "donjon": "temple-des-arrivages" }]
+      },
+      {
+        "id": "e6",
+        "texte": "Retourne voir Reine Blochon.",
+        "objectifs": [{ "type": "parler", "pnj": "reine-blochon" }],
+        "dialogue": "qui-d-or-dine.e6"
+      }
+    ],
+    "recompenses": {
+      "xp": 42300,
+      "ble": 1400,
+      "choix": [
+        { "objet": "passe-montagne-d-or", "n": 1 },
+        { "objet": "croix-de-savoie-faire", "n": 1 },
+        { "objet": "raclettes-a-neige", "n": 1 }
+      ],
+      "feve": "feve-de-l-eaudace"
+    },
+    "chapitre": 11
+  },
+  {
+    "id": "la-chasse-au-dahu",
+    "nom": "La chasse au dahu",
+    "type": "secondaire",
+    "zone": "monts-d-or",
+    "niveau": 71,
+    "donneur": "saint-bernard-l-ermite",
+    "prealables": [],
+    "resume": "Tout le pays l'a vu, personne ne l'a touché : suis ses traces sur trois cartes, et crie bien fort dans son dos. Au bout du chemin, ce n'est pas un dahu qui t'attend, c'est un Bouquetin garni, déjà sellé.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Suivre les traces du dahu à L'Alpage-Blanche, au Col-Lant et au Tomme-Boggan. Deux longues, deux courtes. À force, on penche un peu.",
+        "objectifs": [
+          { "type": "visiter", "carte": "monts-d-or.alpage-blanche" },
+          { "type": "visiter", "carte": "monts-d-or.col-lant" },
+          { "type": "visiter", "carte": "monts-d-or.tomme-boggan" }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Au Tomme-Boggan, juste devant, un dos et deux grandes cornes. Approcher à pas de loup, et crier très fort.",
+        "objectifs": [{ "type": "parler", "pnj": "un-dos" }],
+        "dialogue": "la-chasse-au-dahu.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Revenir au Chalet-Perché à dos de bouquetin, et raconter tout ça à Saint-Bernard-l'Ermite.",
+        "objectifs": [{ "type": "parler", "pnj": "saint-bernard-l-ermite" }],
+        "dialogue": "la-chasse-au-dahu.e3"
+      }
+    ],
+    "recompenses": { "xp": 11550, "ble": 375, "objets": [{ "objet": "croute-que-croute", "n": 3 }] }
+  },
+  {
+    "id": "vingt-sangliers",
+    "nom": "Vingt sangliers",
+    "type": "secondaire",
+    "zone": "monts-d-or",
+    "niveau": 70,
+    "donneur": "vincent-glier",
+    "prealables": [],
+    "resume": "On t'annonce vingt sangliers au Plateau de Fromages, et il n'y en a qu'un : Vincent Glier, qui passe des sangles d'écorce autour des fromages. Reprends-lui ses sangles, puis va expliquer la différence au chasseur.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Reprendre quatre sangles aux Chèvres-chauds, et les rapporter à Vincent Glier. Elles les mâchent toute la journée. Elles disent que ça les calme. Ça se discute.",
+        "objectifs": [{ "type": "rapporter", "objet": "sangle-machonnee", "n": 4, "a": "vincent-glier" }],
+        "dialogue": "vingt-sangliers.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "À L'Alpage-Blanche, un buisson porte un chapeau. C'est Jean Tendrien, le chasseur. Lui expliquer que Vincent Glier n'est pas vingt sangliers. À l'oral, ce n'est pas gagné.",
+        "objectifs": [{ "type": "parler", "pnj": "jean-tendrien" }],
+        "dialogue": "vingt-sangliers.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Retourner au Plateau de Fromages. Devant l'arbre de Vincent, quelqu'un a posé un panier, et un mot.",
+        "objectifs": [{ "type": "parler", "pnj": "vincent-glier" }],
+        "dialogue": "vingt-sangliers.e3"
+      }
+    ],
+    "recompenses": { "xp": 11550, "ble": 375, "objets": [{ "objet": "veloute-tout-terrain", "n": 2 }] }
+  },
+  {
+    "id": "kayak-a-l-endroit-comme-a-l-envers",
+    "nom": "Kayak, à l'endroit comme à l'envers",
+    "type": "secondaire",
+    "zone": "monts-d-or",
+    "niveau": 72,
+    "donneur": "marty-flette",
+    "prealables": [],
+    "resume": "Marty a reçu un kayak de l'Idole, et il n'y a pas une goutte d'eau à deux mille mètres. Traîne-le jusqu'à la cascade de la Crème-aillère, ferme les yeux, et descends.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Traîner le kayak jusqu'à La Crème-aillère. Il racle, il grince, il boude. Trois Marmottes-de-Beurre vont le graisser un peu, sans le faire exprès.",
+        "objectifs": [
+          { "type": "visiter", "carte": "monts-d-or.creme-aillere" },
+          { "type": "tuer", "monstre": "marmotte-de-beurre", "n": 3 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "En haut de la cascade, Dédé Raille a mis sa casquette du dimanche. Monter dans le kayak. Fermer les yeux.",
+        "objectifs": [{ "type": "parler", "pnj": "dede-raille" }],
+        "dialogue": "kayak-a-l-endroit-comme-a-l-envers.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter le kayak à Marty Flette. Il pèse trois fois plus lourd qu'à l'aller : il est plein de crème chaude, jusqu'au bord.",
+        "objectifs": [{ "type": "parler", "pnj": "marty-flette" }],
+        "dialogue": "kayak-a-l-endroit-comme-a-l-envers.e3"
+      }
+    ],
+    "recompenses": { "xp": 11550, "ble": 370, "objets": [{ "objet": "tartifluette", "n": 2 }] }
+  },
+  {
+    "id": "palme-sans-huile",
+    "nom": "Palme sans huile",
+    "type": "secondaire",
+    "zone": "monts-d-or",
+    "niveau": 73,
+    "donneur": "adele-weiss",
+    "prealables": [{ "type": "quete", "quete": "qui-d-or-dine", "etat": "faite" }],
+    "resume": "Adèle Weiss rend tout ce qui est tombé du ciel. Il lui reste une palme jaune, pied gauche, toute seule. Quelqu'un, quelque part, doit attendre après.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "On ne monte pas là-haut à cloche-pied. Interroger Dédé Raille, à La Crème-aillère : il se souvient de tous ses voyageurs. Il y en a eu neuf.",
+        "objectifs": [{ "type": "parler", "pnj": "dede-raille" }],
+        "dialogue": "palme-sans-huile.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Au Nez-Vé de l'Idole, il n'y a plus de file. Il reste un pliant, et quelqu'un dessus.",
+        "objectifs": [{ "type": "parler", "pnj": "premier-tout-seul" }],
+        "dialogue": "palme-sans-huile.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Raconter la fin à Adèle Weiss, au Mont-de-Piété. Elle a préparé une liste.",
+        "objectifs": [{ "type": "parler", "pnj": "adele-weiss" }],
+        "dialogue": "palme-sans-huile.e3"
+      }
+    ],
+    "recompenses": { "xp": 11550, "ble": 370, "objets": [{ "objet": "croute-que-croute", "n": 3 }] }
+  }
+]

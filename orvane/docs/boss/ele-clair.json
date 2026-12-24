@@ -1,0 +1,43 @@
+{
+  "boss": {
+    "element": "C", "famille": "dragon", "comportement": "colle", "victuailles": 9, "degats": 2.4, "cm": 9, "pas": 4, "ouverture": 0.8, "rideau": 1, "fauxFuyant": 0.5,
+    "conservation": { "C": 0, "T": -10 },
+    "texte": "Un dragon de néons, long comme une rue, ouvert jour et nuit. Il a volé l'Éclair aux artisans pour ne plus jamais dormir dans le noir : au fond, il a un peu peur.",
+    "repliques": ["Bzzzt.", "Bzzt ? Bzzt. (Il a l'air sûr de lui.)", "Krrr… clic. Krrr… clic."],
+    "sorts": [
+      "Coup de jus | 3 cm, 1-2 : degats 1 | Il te serre la main avec un fil dénudé. Tes cheveux applaudissent.",
+      "Vente éclair | 3 cm, 2-6, 1 par tour : degats 0.8 | Tout doit disparaître, à commencer par toi.",
+      "Plein les yeux | 2 cm, soi, rond 2 sans-centre, relance 3 : degats 0.5 + pousse 1 | Il allume toutes ses ailes d'un coup. Tu recules d'une case, une main sur les yeux."
+    ],
+    "gardes": [["four-mi", [0, 1, 1, 2]], ["minute-rit", [0, 0, 1, 1]]],
+    "phases": [
+      ["Haute tension", "L'Éclair volé brille dans sa poitrine, et trois néons-relais bourdonnent.", "Tant qu'un relais tient, le dragon ne prend que la moitié des dégâts, et l'Éclair le soigne. Un sort Éclair grille un relais d'un coup ; il faut trois coups avec le reste. Quitte les câbles quand ils clignotent. À la moitié de ses Victuailles, il lâche l'Éclair."],
+      ["Reprendre l'Éclair", "L'Éclair tombe en trois étincelles, et elles courent partout !", "Passe à côté d'une étincelle : elle te saute dans les bras. Porte-la au foyer, avec 1 Pas de moins par étincelle portée. Le dragon file vers la plus proche : chaque sort qui le touche lui coupe 1 Pas. S'il en avale une, un relais se rallume, et il la recrache deux manches plus tard."],
+      ["Court-circuit", "Le premier four du monde se rallume, et l'Éclair change de camp !", "L'Éclair lui fait maintenant double dégâts. « Se brancher », c'est gratuit : ton prochain sort compte comme de l'Éclair, une fois par tour. Toutes les trois manches, il fonce vers le foyer : si un artisan s'y tient, il s'arrête net et perd son tour. Sinon, il reprend des Victuailles et rallume un relais."]
+    ],
+    "conseils": [
+      "Garde tes sorts Éclair pour les relais, et frappe le dragon avec tout le reste. Pas d'Éclair dans ton grimoire ? Trois coups de n'importe quoi grillent aussi un relais.",
+      "Un sort qui pousse ou qui attire marche aussi sur les étincelles : arrivée sur le foyer, elle y saute toute seule. Seul, prends-en deux d'un coup, quitte à marcher moins vite.",
+      "Quand le foyer s'entoure de lumière, finis ton tour dessus : rien ne t'en pousse. Et branche-toi à chaque tour, juste avant ton plus gros sort."
+    ],
+    "defis": [
+      "Faire sauter les plombs | Grille les trois premiers néons-relais avec des sorts Éclair, et rien d'autre. | mecanique trois-plombs",
+      "Le dragon au régime | Rapporte les trois étincelles sans que le dragon en avale une seule. | mecanique aucune-avalee",
+      "On ne passe pas | Arrête le dragon deux fois en te postant sur le foyer. | mecanique deux-barrages"
+    ]
+  },
+  "invites": {
+    "neon-relais": {
+      "role": "soutien", "comportement": "immobile", "element": "C", "famille": "neon", "victuailles": 0.5, "degats": 0.1, "cm": 0, "pas": 0, "rideau": 0, "fauxFuyant": 0, "xp": 0.1, "ble": 0,
+      "texte": "Il fait passer le courant, et il s'en vante. Il cligne de l'œil à tout le monde, mais c'est un faux contact.",
+      "repliques": ["Bzz.", "Bzz bzz."],
+      "sorts": ["Faux contact | 3 cm : degats 0.1 | Il cligne de l'œil un peu trop fort."]
+    },
+    "etincelle-volee": {
+      "role": "soutien", "comportement": "fuit", "element": "C", "famille": "patisserie", "victuailles": 0.2, "degats": 0.1, "cm": 0, "pas": 0, "rideau": 0, "fauxFuyant": 0, "xp": 0.1, "ble": 0,
+      "texte": "Un petit éclair au café, arraché à son four un soir d'orage. Il n'a jamais voulu devenir une enseigne : il voulait juste être bien cuit.",
+      "repliques": ["Au four ! Vite, au four !", "Il m'a branchée sans me demander !"],
+      "sorts": ["Petite châtaigne | 3 cm : degats 0.1 | Elle pique un peu, elle s'excuse beaucoup."]
+    }
+  }
+}

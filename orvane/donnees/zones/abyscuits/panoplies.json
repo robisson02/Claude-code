@@ -1,0 +1,29 @@
+[
+  {
+    "id": "panoplie-grand-bleu-de-travail",
+    "nom": "Panoplie du Grand Bleu de Travail",
+    "niveau": 128,
+    "pieces": [
+      "casserole-de-plongee",
+      "l-impermea-beurre",
+      "perle-de-culture-generale",
+      "anneau-mone",
+      "ceinture-de-plomb-cake",
+      "palmiers-de-plongee"
+    ],
+    "bonus": {
+      "2": { "T": 15, "rideau": 2 },
+      "3": { "T": 31, "rideau": 5 },
+      "4": { "T": 46, "rideau": 8 },
+      "5": { "T": 61, "rideau": 10 },
+      "6": { "T": 77, "rideau": 13, "pas": 1 }
+    }
+  },
+  {
+    "id": "panoplie-cachalot-de-consolation",
+    "nom": "Panoplie du Cachalot de Consolation",
+    "niveau": 128,
+    "pieces": ["bonnet-de-bain-marie", "cape-au-large", "l-ambre-gri-gri", "le-harpon-neuf"],
+    "bonus": { "2": { "E": 12, "levure": 3 }, "3": { "E": 25, "levure": 6 }, "4": { "E": 37, "levure": 9, "cm": 1 } }
+  }
+]

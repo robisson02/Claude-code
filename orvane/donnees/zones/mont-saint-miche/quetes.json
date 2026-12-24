@@ -1,0 +1,181 @@
+[
+  {
+    "id": "sonnez-les-matines",
+    "nom": "Sonnez les matines",
+    "type": "principale",
+    "zone": "mont-saint-miche",
+    "niveau": 145,
+    "donneur": "frere-toque",
+    "prealables": [{ "type": "quete", "quete": "qui-l-eut-cru", "etat": "faite" }],
+    "resume": "Au Mont, on se taisait pour entendre le pain chanter à la sortie du four. Depuis quatre mois, le clocher hurle la réclame, il est midi toute la journée, et plus personne ne sait si le pain est bon.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Sur la Digue-Dong, quatre Cloches-pied sautent sur tous les sabots qui passent. On les a mises à la porte, et elles ont besoin d'en parler. Les rattraper d'abord.",
+        "objectifs": [
+          { "type": "visiter", "carte": "mont-saint-miche.digue-dong" },
+          { "type": "tuer", "monstre": "cloche-pied", "n": 4 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Sur la Digue-Dong, consoler les cloches, et leur promettre un toit. Commencer par la plus petite : elle est tout près. Très près.",
+        "objectifs": [{ "type": "parler", "pnj": "petite-cloche" }],
+        "dialogue": "sonnez-les-matines.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Au Cloître des Matines-Tartines, réveiller Frère Jatte, qui dort depuis qu'on n'entend plus sonner l'heure.",
+        "objectifs": [{ "type": "parler", "pnj": "frere-jatte" }],
+        "dialogue": "sonnez-les-matines.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Suivre la corde de Frère Jatte : elle sort par la fenêtre, descend le rempart, traverse la grève. Au Coup-de-Bourdon, quelqu'un tient l'autre bout, et il n'a pas l'air de vouloir lâcher.",
+        "objectifs": [{ "type": "rapporter", "objet": "corde-de-matines", "n": 1, "a": "compagnon-du-tour-mont-saint-miche" }],
+        "dialogue": "sonnez-les-matines.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Sur le Parvis Sonnant et Trébuchant, obtenir une Clé de sole auprès de Sœur Tympan, en faisant de grands signes.",
+        "objectifs": [{ "type": "parler", "pnj": "soeur-tympan" }],
+        "dialogue": "sonnez-les-matines.e5"
+      },
+      {
+        "id": "e6",
+        "texte": "Monter au Clocher des Réclames, couper le son du Haut-Chant, et rendre leur place aux cloches. Avec de l'écho : c'est promis.",
+        "objectifs": [{ "type": "donjon", "donjon": "clocher-des-reclames" }]
+      },
+      {
+        "id": "e7",
+        "texte": "Retourne voir Frère Toque.",
+        "objectifs": [{ "type": "parler", "pnj": "frere-toque" }],
+        "dialogue": "sonnez-les-matines.e7"
+      }
+    ],
+    "recompenses": {
+      "xp": 510500,
+      "ble": 12950,
+      "choix": [
+        { "objet": "mitre-de-mitron", "n": 1 },
+        { "objet": "chapelet-de-croutons", "n": 1 },
+        { "objet": "sandal-wichs", "n": 1 }
+      ]
+    },
+    "chapitre": 21
+  },
+  {
+    "id": "dormez-vous",
+    "nom": "Dormez-vous ?",
+    "type": "secondaire",
+    "zone": "mont-saint-miche",
+    "niveau": 151,
+    "donneur": "frere-jatte",
+    "prealables": [{ "type": "quete", "quete": "sonnez-les-matines", "etat": "faite" }],
+    "resume": "Depuis qu'on l'a réveillé, Frère Jatte n'arrive plus à se rendormir, et il en devient presque ponctuel. Trouve-lui un oreiller de mie bien aérée sur la Grève de la Faim et chante-lui la bonne chanson, sans réclame au milieu.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Sur la Grève de la Faim, Abel Appéti a le meilleur oreiller de la baie. Il en manque un coin. Trois Flocons de mie, pris aux Croissants-de-lune, devraient boucher le trou.",
+        "objectifs": [{ "type": "rapporter", "objet": "flocon-de-mie", "n": 3, "a": "abel-appeti" }],
+        "dialogue": "dormez-vous.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Au Cloître des Matines-Tartines, border Frère Jatte et lui chanter la bonne chanson. Sans réclame au milieu. Et attention à la fin.",
+        "objectifs": [{ "type": "rapporter", "objet": "oreiller-de-mie", "n": 1, "a": "frere-jatte" }],
+        "dialogue": "dormez-vous.e2"
+      }
+    ],
+    "recompenses": { "xp": 139250, "ble": 3500, "objets": [{ "objet": "miche-temps", "n": 3 }] }
+  },
+  {
+    "id": "amende-honorable",
+    "nom": "Amende honorable",
+    "type": "secondaire",
+    "zone": "mont-saint-miche",
+    "niveau": 147,
+    "donneur": "pere-igord",
+    "prealables": [],
+    "resume": "La Marée-Chaussée a verbalisé toute l'abbaye pour tapage nocturne : douze amendes, toutes très salées. Va plaider la cause du Père Igord au Roulé-dans-la-Farine, en commençant par battre les témoins.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Roulé-dans-la-Farine, trois Marées-Chaussées témoignent contre l'abbaye. Les entendre l'une après l'autre, et les prier de se retirer.",
+        "objectifs": [
+          { "type": "visiter", "carte": "mont-saint-miche.roule-dans-la-farine" },
+          { "type": "tuer", "monstre": "maree-chaussee", "n": 3 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Plaider devant la Grande Marée, au Roulé-dans-la-Farine. Elle est juste, elle est sévère, et elle a rendez-vous de l'autre côté de la baie.",
+        "objectifs": [{ "type": "parler", "pnj": "grande-maree" }],
+        "dialogue": "amende-honorable.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Dans la Grande Rue, annoncer au Père Igord qu'il devait douze amendes, et qu'il doit douze amandes. Compter avec lui.",
+        "objectifs": [{ "type": "rapporter", "objet": "amande-honorable", "n": 1, "a": "pere-igord" }],
+        "dialogue": "amende-honorable.e3"
+      }
+    ],
+    "recompenses": { "xp": 139250, "ble": 3500, "objets": [{ "objet": "soupe-ir-de-bronze", "n": 2 }] }
+  },
+  {
+    "id": "le-pot-aux-roses",
+    "nom": "Le pot aux roses",
+    "type": "secondaire",
+    "zone": "mont-saint-miche",
+    "niveau": 149,
+    "donneur": "soeur-angelique",
+    "prealables": [],
+    "resume": "Chaque nuit, quelqu'un vide les pots de confiture de Sœur Angélique et les rend lavés, ce qui l'inquiète encore plus. Monte la garde au cloître et découvre le pot aux roses : il est caché derrière celui aux fraises.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Cloître des Matines-Tartines, examiner le pupitre où Sœur Angélique met ses pots au frais. Relever les indices. Ne pas les lécher.",
+        "objectifs": [{ "type": "parler", "pnj": "pupitre" }],
+        "dialogue": "le-pot-aux-roses.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Monter la garde au cloître, derrière un pilier, sans éternuer. À minuit, quelqu'un pousse la petite porte, et s'essuie longuement les pieds.",
+        "objectifs": [{ "type": "parler", "pnj": "voleur" }],
+        "dialogue": "le-pot-aux-roses.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Dans la Grande Rue, demander à Sœur Angélique ce qu'il y a, au juste, derrière le pot de fraises.",
+        "objectifs": [{ "type": "parler", "pnj": "soeur-angelique" }],
+        "dialogue": "le-pot-aux-roses.e3"
+      }
+    ],
+    "recompenses": { "xp": 139250, "ble": 3500, "objets": [{ "objet": "croque-moine", "n": 2 }] }
+  },
+  {
+    "id": "mer-d-huile",
+    "nom": "Mer d'huile",
+    "type": "secondaire",
+    "zone": "mont-saint-miche",
+    "niveau": 146,
+    "donneur": "abel-appeti",
+    "prealables": [],
+    "resume": "Un petit phoque de focaccia s'est échoué sur la Grève de la Faim, et il croûte au soleil. Il faut lui garder le dos huilé jusqu'à la marée suivante. Abel Appéti préfère que ce ne soit pas lui.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Demander de l'huile au Père Igord, dans la Grande Rue. Il a la meilleure du Mont. Y aller tant qu'il en a encore.",
+        "objectifs": [{ "type": "parler", "pnj": "pere-igord" }],
+        "dialogue": "mer-d-huile.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Sur la Grève de la Faim, huiler le dos du petit phoque jusqu'à la marée. Il n'y a rien d'autre à faire. C'est même le plus agréable.",
+        "objectifs": [{ "type": "rapporter", "objet": "huile-de-patience", "n": 1, "a": "petit-phoque" }],
+        "dialogue": "mer-d-huile.e2"
+      }
+    ],
+    "recompenses": { "xp": 139250, "ble": 3500, "objets": [{ "objet": "miche-temps", "n": 3 }] }
+  }
+]

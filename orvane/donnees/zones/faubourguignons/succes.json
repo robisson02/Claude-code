@@ -1,0 +1,90 @@
+[
+  {
+    "id": "faubourguignons.liberee",
+    "nom": "Reprise des morceaux",
+    "categorie": "monde",
+    "texte": "Libère la zone « Les Faubourguignons ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "faubourguignons" }
+  },
+  {
+    "id": "faubourguignons.bestiaire",
+    "nom": "Du plat de côte au gros bonnet",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « Les Faubourguignons », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "pigeon-aux-petits-pois",
+        "chat-teaubriand",
+        "poubelle-helene",
+        "escar-goth",
+        "pot-au-feu-follet",
+        "bourge-oignon",
+        "frankenprix"
+      ]
+    }
+  },
+  {
+    "id": "faubourguignons.defi-1",
+    "nom": "Coup de foudre",
+    "categorie": "donjon",
+    "texte": "Prendre trois fois la foudre à sa place, et rester aimable.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "laboratoire-du-docteur-rabais", "defi": "coup-de-foudre" }
+  },
+  {
+    "id": "faubourguignons.defi-2",
+    "nom": "Rejet de greffe",
+    "categorie": "donjon",
+    "texte": "Vaincre le Frankenprix sans qu'il récupère un seul morceau.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "laboratoire-du-docteur-rabais", "defi": "rejet-de-greffe" }
+  },
+  {
+    "id": "faubourguignons.defi-3",
+    "nom": "Feu éteint",
+    "categorie": "donjon",
+    "texte": "Gagner sans lancer un seul sort de Flambée.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "laboratoire-du-docteur-rabais", "defi": "feu-eteint" }
+  },
+  {
+    "id": "faubourguignons.cartes",
+    "nom": "Battre le pavé, puis le griller",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Les Faubourguignons ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "faubourguignons.rue-barbe",
+        "faubourguignons.quai-des-brunoises",
+        "faubourguignons.rue-minant",
+        "faubourguignons.allee-chalote",
+        "faubourguignons.place-du-petit-feu",
+        "faubourguignons.impasse-moi-le-sel",
+        "faubourguignons.cour-des-mirepoix",
+        "faubourguignons.place-de-la-marmite",
+        "faubourguignons.cour-circuit"
+      ]
+    }
+  },
+  {
+    "id": "faubourguignons.panoplie",
+    "nom": "Tiré à quatre épluchures",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Faubourguignon.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-du-faubourguignon" }
+  },
+  {
+    "id": "faubourguignons.chapitre",
+    "nom": "Qui mijote gagne",
+    "categorie": "quete",
+    "texte": "Termine « Ça sent le roussi ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "ca-sent-le-roussi" }
+  }
+]

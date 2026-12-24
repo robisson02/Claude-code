@@ -1,0 +1,70 @@
+[
+  {
+    "id": "entrepot-marecage",
+    "zone": "bayou-baisse",
+    "nom": "L'Entrepôt-Marécage",
+    "niveau": 136,
+    "cle": "cle-de-bras",
+    "porte": { "carte": "bayou-baisse.cour-des-grands-formats" },
+    "salles": [
+      {
+        "carte": {
+          "id": "bayou-baisse.entrepot-marecage-1",
+          "nom": "Le Sas en Croco",
+          "pos": null,
+          "role": "salle",
+          "traits": ["rochers", "croisement"],
+          "texte": "Les portes se referment devant toi. Puis derrière. Puis elles se lèchent les babines."
+        },
+        "groupes": [
+          ["promo-flash", "moulestique", "safran-tome"],
+          ["promo-flash", "moulestique", "safran-tome", "tete-de-gondole"],
+          ["promo-flash", "moulestique", "safran-tome", "tete-de-gondole", "grondin-grognon", "safran-tome"],
+          ["promo-flash", "moulestique", "safran-tome", "tete-de-gondole", "grondin-grognon", "safran-tome", "tete-de-gondole"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "bayou-baisse.entrepot-marecage-2",
+          "nom": "La Salle des Poids-Chiches",
+          "pos": null,
+          "role": "salle",
+          "traits": ["ruines", "cour"],
+          "texte": "« Chiche ? », dit l'affiche. Dessous, un pois chiche de deux cents kilos. Personne n'a encore dit chiche."
+        },
+        "groupes": [
+          ["tete-de-gondole"],
+          ["tete-de-gondole", "promo-flash", "safran-tome", "safran-tome"],
+          ["tete-de-gondole", "promo-flash", "safran-tome", "safran-tome", "croutale", "croutale"],
+          ["tete-de-gondole", "promo-flash", "safran-tome", "safran-tome", "croutale", "croutale", "rascasse-tete"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "bayou-baisse.entrepot-marecage-3",
+          "nom": "Le Salon des Membres Supérieurs",
+          "pos": null,
+          "role": "salle",
+          "traits": ["grotte", "gouffre"],
+          "texte": "Des fauteuils, à perte de vue. Rien que des bras de fauteuil, d'ailleurs, et très musclés. L'un d'eux te serre la main."
+        },
+        "groupes": [
+          ["marge-arriere", "safran-tome", "moulestique"],
+          ["marge-arriere", "safran-tome", "moulestique", "croutale"],
+          ["marge-arriere", "safran-tome", "moulestique", "croutale", "grondin-grognon", "tete-de-gondole"],
+          ["marge-arriere", "safran-tome", "moulestique", "croutale", "grondin-grognon", "tete-de-gondole", "tete-de-gondole"]
+        ]
+      }
+    ],
+    "boss": "costaud-croc",
+    "sallesBoss": {
+      "id": "bayou-baisse.entrepot-marecage-boss",
+      "nom": "La Cuve à Gros Bouillons",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 4039, "objets": [{ "objet": "ecaille-format-familial", "n": 2 }], "titre": "Membre supérieur" },
+    "texte": "Un rideau de fer, levé sur deux rangées de dents. Derrière, des bidons d'huile empilés plus haut que la brume. À l'entrée, on te demande ta carte. Personne n'a de carte."
+  }
+]

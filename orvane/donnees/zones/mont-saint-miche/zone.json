@@ -1,0 +1,194 @@
+{
+  "id": "mont-saint-miche",
+  "nom": "Le Mont-Saint-Miche",
+  "sousTitre": "Une miche, une marée, et un clocher qui a toujours midi à vendre",
+  "niveaux": [145, 152],
+  "bloc": [-1, -2],
+  "biome": {
+    "palette": {
+      "dominante": "#E9DCC0",
+      "appui": "#C58A3F",
+      "accent": "#5E8C87",
+      "ciel": ["#B9C9D6", "#F6E3BF"],
+      "ombre": "#6B5138"
+    },
+    "sols": {
+      "base": "mont-saint-miche-farine",
+      "secondaires": ["mont-saint-miche-croute"],
+      "chemin": "mont-saint-miche-digue",
+      "eau": "mont-saint-miche-levain"
+    },
+    "flancs": "mont-saint-miche-croute",
+    "decors": [
+      { "id": "mont-saint-miche-arc-goutant", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2 },
+      { "id": "mont-saint-miche-brise-croute", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.2 },
+      { "id": "mont-saint-miche-bouchot-a-oreille", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.4 },
+      { "id": "mont-saint-miche-coques-a-la-coque", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
+      { "id": "mont-saint-miche-bulles-papales", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
+      { "id": "mont-saint-miche-maison-a-pains-de-bois", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.4 },
+      { "id": "mont-saint-miche-lutrin-a-tartines", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.2 },
+      { "id": "mont-saint-miche-porte-voix", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 3 },
+      { "id": "mont-saint-miche-gros-bourdon", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.2 }
+    ],
+    "lumiere": { "jour": "#FFF6E6", "soir": "#F3C9A0", "nuit": "#8FA3C8" },
+    "style": "baie",
+    "meteo": { "type": "brume", "frequence": 0.25 }
+  },
+  "cartes": [
+    {
+      "id": "mont-saint-miche.chemin-de-croute",
+      "nom": "Le Chemin de Croûte",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["mur", "falaise-N", "chemin-EO"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "Le rempart fait tout le tour de la miche : les gardes d'autrefois en ont grignoté la moitié pendant les rondes."
+    },
+    {
+      "id": "mont-saint-miche.parvis",
+      "nom": "Le Parvis Sonnant et Trébuchant",
+      "pos": [1, 0],
+      "role": "entree-donjon",
+      "traits": ["cour", "place", "mur"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "On y sonnait les cloches et on y trébuche toujours : la troisième marche n'a jamais été à la bonne hauteur."
+    },
+    {
+      "id": "mont-saint-miche.cloitre",
+      "nom": "Le Cloître des Matines-Tartines",
+      "pos": [2, 0],
+      "role": "sauvage",
+      "traits": ["cour", "jardin", "mur"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "On s'y lève à quatre heures pour prier un peu et déjeuner beaucoup."
+    },
+    {
+      "id": "mont-saint-miche.coup-de-bourdon",
+      "nom": "Le Coup-de-Bourdon",
+      "pos": [0, 1],
+      "role": "remarquable",
+      "traits": ["plage", "rochers"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "La plus grosse cloche de l'abbaye est tombée là le jour où la réclame a commencé ; depuis, tous ceux qui passent soupirent."
+    },
+    {
+      "id": "mont-saint-miche.grande-rue",
+      "nom": "La Grande Rue des Petits-Pains",
+      "pos": [1, 1],
+      "role": "village",
+      "traits": ["place", "etals", "chemin-NS"],
+      "texte": "Une seule rue, qui monte tout le temps : on y vend beaucoup de pains, surtout à ceux qui n'arrivent pas en haut."
+    },
+    {
+      "id": "mont-saint-miche.gue-ridon",
+      "nom": "Le Gué-Ridon",
+      "pos": [2, 1],
+      "role": "sauvage",
+      "traits": ["riviere-NS", "plage"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "On traverse en sautant d'une petite table ronde à l'autre, et l'usage veut qu'on dise bonjour à chacune."
+    },
+    {
+      "id": "mont-saint-miche.roule-dans-la-farine",
+      "nom": "Le Roulé-dans-la-Farine",
+      "pos": [0, 2],
+      "role": "sauvage",
+      "traits": ["plage", "lac"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "On croit marcher dessus, on finit dedans : tout le monde, ici, s'est fait rouler au moins une fois."
+    },
+    {
+      "id": "mont-saint-miche.digue-dong",
+      "nom": "La Digue-Dong",
+      "pos": [1, 2],
+      "role": "sauvage",
+      "traits": ["chemin-NS", "pont"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "La chaussée de pain rassis mène droit au Mont ; elle fait « dong » quand on tape du pied, et personne n'y résiste."
+    },
+    {
+      "id": "mont-saint-miche.greve-de-la-faim",
+      "nom": "La Grève de la Faim",
+      "pos": [2, 2],
+      "role": "sauvage",
+      "traits": ["plage", "rochers"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Une plage immense, magnifique, et pas un sandwich à la ronde."
+    }
+  ],
+  "passages": [],
+  "monstres": ["gargouille-fenouille", "croissant-de-lune", "maree-chaussee", "cloche-pied", "asperge-benite"],
+  "rares": ["quasi-moelleux"],
+  "groupes": [
+    { "composition": ["maree-chaussee", "cloche-pied"], "poids": 3 },
+    { "composition": ["gargouille-fenouille", "asperge-benite", "asperge-benite"], "poids": 3 },
+    { "composition": ["croissant-de-lune", "croissant-de-lune"], "poids": 3 },
+    { "composition": ["gargouille-fenouille", "cloche-pied"], "poids": 3 },
+    { "composition": ["maree-chaussee", "maree-chaussee"], "poids": 3 },
+    { "composition": ["maree-chaussee", "asperge-benite", "asperge-benite"], "poids": 3 },
+    {
+      "composition": ["gargouille-fenouille", "croissant-de-lune", "croissant-de-lune", "croissant-de-lune", "cloche-pied"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["gargouille-fenouille", "gargouille-fenouille", "maree-chaussee", "cloche-pied", "cloche-pied"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["gargouille-fenouille", "maree-chaussee", "asperge-benite", "asperge-benite", "asperge-benite"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["gargouille-fenouille", "croissant-de-lune", "maree-chaussee", "cloche-pied", "cloche-pied", "cloche-pied"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": [
+        "gargouille-fenouille",
+        "croissant-de-lune",
+        "croissant-de-lune",
+        "croissant-de-lune",
+        "croissant-de-lune",
+        "maree-chaussee"
+      ],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["maree-chaussee", "cloche-pied", "cloche-pied", "cloche-pied", "asperge-benite", "asperge-benite"],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    {
+      "composition": [
+        "gargouille-fenouille",
+        "maree-chaussee",
+        "maree-chaussee",
+        "maree-chaussee",
+        "maree-chaussee",
+        "maree-chaussee"
+      ],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "ble-nedictin", "densite": 3 },
+    { "ressource": "couteaux-a-pain", "densite": 3 },
+    { "ressource": "sel-lule", "densite": 3 },
+    { "ressource": "simple-comme-bonjour", "densite": 3 },
+    { "ressource": "champ-de-mais", "densite": 0.5 },
+    { "ressource": "buisson-de-poivre-rose", "densite": 0.5 },
+    { "ressource": "casier-a-homards", "densite": 0.5 },
+    { "ressource": "roche-de-sucre", "densite": 0.5 },
+    { "ressource": "reglisse-sauvage", "densite": 1.5 }
+  ],
+  "donjons": ["clocher-des-reclames"],
+  "musique": "pays-sombre",
+  "texteArrivee": "Une baie de farine, une mer qui arrive en bullant, et au bout de la digue, un pain grand comme une montagne, avec une abbaye dessus. Ça sent le petit matin. « IL EST MIDI ! », hurle le clocher. Il est six heures et quart.",
+  "texteLiberee": "Le clocher se tait enfin, les vraies cloches reviennent à cloche-pied reprendre leur place, et la Grande Rue se remplit au premier coup de midi. Frère Toque a rompu son vœu de silence pour crier « À table ! », et depuis, il ne dit plus que ça."
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "carre-de-radis-cal",
+    "nom": "Carré de radis-cal",
+    "metier": "cueilleur",
+    "niveau": 10,
+    "objet": "radis-cal",
+    "dessin": "carre-de-radis-cal",
+    "repousse": 200,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "ribambelle-de-poissons-d-avril",
+    "nom": "Ribambelle de poissons d'avril",
+    "metier": "pecheur",
+    "niveau": 12,
+    "objet": "poisson-d-avril",
+    "dessin": "ribambelle-de-poissons-d-avril",
+    "repousse": 200,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "caisse-claire",
+    "nom": "Caisse claire",
+    "metier": "bucheron",
+    "niveau": 14,
+    "objet": "latte-au-lait",
+    "dessin": "caisse-claire",
+    "repousse": 210,
+    "quantite": [1, 3]
+  }
+]

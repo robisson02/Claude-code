@@ -1,0 +1,90 @@
+[
+  {
+    "id": "mont-saint-miche.liberee",
+    "nom": "Midi à sa porte",
+    "categorie": "monde",
+    "texte": "Libère la zone « Le Mont-Saint-Miche ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "mont-saint-miche" }
+  },
+  {
+    "id": "mont-saint-miche.bestiaire",
+    "nom": "Toute la fournée",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « Le Mont-Saint-Miche », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "gargouille-fenouille",
+        "croissant-de-lune",
+        "maree-chaussee",
+        "cloche-pied",
+        "asperge-benite",
+        "quasi-moelleux",
+        "haut-chant"
+      ]
+    }
+  },
+  {
+    "id": "mont-saint-miche.defi-1",
+    "nom": "Coupez le son !",
+    "categorie": "donjon",
+    "texte": "Fais taire les trois haut-parleurs pendant la même manche, cassés ou grillés.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "clocher-des-reclames", "defi": "coupez-le-son" }
+  },
+  {
+    "id": "mont-saint-miche.defi-2",
+    "nom": "Toutes oreilles ouvertes",
+    "categorie": "donjon",
+    "texte": "Gagne sans qu'aucun artisan se bouche les oreilles.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "clocher-des-reclames", "defi": "toutes-oreilles-ouvertes" }
+  },
+  {
+    "id": "mont-saint-miche.defi-3",
+    "nom": "Pas un pied dans la pâte",
+    "categorie": "donjon",
+    "texte": "Aucun artisan n'est noyé par la marée de levain.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "clocher-des-reclames", "defi": "pas-un-pied-dans-la-pate" }
+  },
+  {
+    "id": "mont-saint-miche.cartes",
+    "nom": "Tour de miche",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Le Mont-Saint-Miche ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "mont-saint-miche.chemin-de-croute",
+        "mont-saint-miche.parvis",
+        "mont-saint-miche.cloitre",
+        "mont-saint-miche.coup-de-bourdon",
+        "mont-saint-miche.grande-rue",
+        "mont-saint-miche.gue-ridon",
+        "mont-saint-miche.roule-dans-la-farine",
+        "mont-saint-miche.digue-dong",
+        "mont-saint-miche.greve-de-la-faim"
+      ]
+    }
+  },
+  {
+    "id": "mont-saint-miche.panoplie",
+    "nom": "L'habit fait le mitron",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Mitron mitré.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-mitron-mitre" }
+  },
+  {
+    "id": "mont-saint-miche.chapitre",
+    "nom": "Bon comme du bon pain",
+    "categorie": "quete",
+    "texte": "Termine « Sonnez les matines ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "sonnez-les-matines" }
+  }
+]

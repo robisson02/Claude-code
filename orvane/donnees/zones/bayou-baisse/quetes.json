@@ -1,0 +1,177 @@
+[
+  {
+    "id": "quand-ca-bout-tu-baisses",
+    "nom": "Quand ça bout, tu baisses",
+    "type": "principale",
+    "zone": "bayou-baisse",
+    "niveau": 129,
+    "donneur": "mamie-jote",
+    "prealables": [{ "type": "quete", "quete": "vingt-mille-feuilles-sous-les-mers", "etat": "faite" }],
+    "resume": "Au bayou, on baisse tous les prix, mais plus personne ne baisse le feu. La soupe monte, les maisons montent, et quelqu'un tient le bouton de l'autre côté.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Sur la place de La Nouvelle-Aïoléans, tirer sur le Bouton de Fièvre avec tout le village. Il est coincé au maximum depuis deux étages.",
+        "objectifs": [{ "type": "parler", "pnj": "bouton" }],
+        "dialogue": "quand-ca-bout-tu-baisses.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Les traces d'huile traversent La Mangegrove. Deux Grondins-grognons ont glissé dessus. Ça les a mis de mauvaise humeur. Enfin, on suppose que c'est ça.",
+        "objectifs": [
+          { "type": "visiter", "carte": "bayou-baisse.mangegrove" },
+          { "type": "tuer", "monstre": "grondin-grognon", "n": 2 }
+        ]
+      },
+      {
+        "id": "e3",
+        "texte": "L'huile redescend le Mississi-Pissaladière. Au milieu du fleuve, un vieux croûton avance à reculons. Dessus, il y a le Compagnon du Tour, qui souffle.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-bayou-baisse" }],
+        "dialogue": "quand-ca-bout-tu-baisses.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "À la Cour des Grands Formats, gagner une Clé de bras contre Abdon Minal. Au bras de fer, forcément. En autant d'essais qu'il faudra.",
+        "objectifs": [{ "type": "parler", "pnj": "abdon-minal" }],
+        "dialogue": "quand-ca-bout-tu-baisses.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Traverser l'Entrepôt-Marécage, et faire lâcher le bouton au Costaud-Croc. Il a la main lourde, le bras court et la dent facile.",
+        "objectifs": [{ "type": "donjon", "donjon": "entrepot-marecage" }]
+      },
+      {
+        "id": "e6",
+        "texte": "Retourne voir Mamie Jote.",
+        "objectifs": [{ "type": "parler", "pnj": "mamie-jote" }],
+        "dialogue": "quand-ca-bout-tu-baisses.e6"
+      }
+    ],
+    "recompenses": {
+      "xp": 348050,
+      "ble": 9150,
+      "choix": [
+        { "objet": "couvre-chef-de-cuisine", "n": 1 },
+        { "objet": "medaille-de-saint-pierre", "n": 1 },
+        { "objet": "cuissardines", "n": 1 }
+      ],
+      "feve": "feve-du-souffle"
+    },
+    "chapitre": 19
+  },
+  {
+    "id": "va-voir-ail-leurs-si-j-y-suis",
+    "nom": "Va voir ail-leurs si j'y suis",
+    "type": "secondaire",
+    "zone": "bayou-baisse",
+    "niveau": 130,
+    "donneur": "gus-dail",
+    "prealables": [],
+    "resume": "Gus Dail croit s'être perdu dans son propre champ et te demande d'aller voir à l'autre bout s'il y est. Il y est : à toi de trouver lequel des deux est un Safran-tôme avant que l'aïoli ne tourne.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Dans la brume d'Ail-Leurs, deux Safran-tômes s'entraînent à ressembler à Gus Dail. L'un a réussi les bottes. L'autre a mis la barbe dans le dos. Les renvoyer se changer.",
+        "objectifs": [{ "type": "tuer", "monstre": "safran-tome", "n": 2 }]
+      },
+      {
+        "id": "e2",
+        "texte": "À l'autre bout du champ, Gus Dail remue un aïoli. C'est bien lui : son chapeau, sa barbe, sa cuillère. Ou alors, c'est très bien fait.",
+        "objectifs": [{ "type": "parler", "pnj": "autre-gus" }],
+        "dialogue": "va-voir-ail-leurs-si-j-y-suis.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Ramener l'autre bout du champ à Gus Dail : un fantôme, un bol, et une cuillère qui tourne. Marcher sans à-coups. L'aïoli n'aime pas les surprises.",
+        "objectifs": [{ "type": "parler", "pnj": "gus-dail" }],
+        "dialogue": "va-voir-ail-leurs-si-j-y-suis.e3"
+      }
+    ],
+    "recompenses": { "xp": 94900, "ble": 2500, "objets": [{ "objet": "pan-bagnard", "n": 3 }] }
+  },
+  {
+    "id": "la-goutte-qui-fait-deborder-la-vase",
+    "nom": "La goutte qui fait déborder la vase",
+    "type": "secondaire",
+    "zone": "bayou-baisse",
+    "niveau": 131,
+    "donneur": "capitaine-larouille",
+    "prealables": [],
+    "resume": "Le Bateau à Aubergines flotterait déjà, jure le capitaine, s'il ne manquait pas une goutte. Va la chercher aux Yeux-du-Bouillon, dans une cuillère, et rapporte-la sans la renverser.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aux Yeux-du-Bouillon, demander une goutte au plus grand des yeux. Il ne donne rien à ceux qui regardent ailleurs.",
+        "objectifs": [{ "type": "parler", "pnj": "oeil-du-bouillon" }],
+        "dialogue": "la-goutte-qui-fait-deborder-la-vase.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Porter la goutte jusqu'au bateau, à petits pas, la langue un peu sortie. Trois Moulestiques l'ont vue passer. Ils ont déjà déplié leurs pailles.",
+        "objectifs": [{ "type": "tuer", "monstre": "moulestique", "n": 3 }]
+      },
+      {
+        "id": "e3",
+        "texte": "Monter à bord du Bateau à Aubergines sans renverser la goutte. Tout l'équipage retient son souffle. La poule aussi.",
+        "objectifs": [{ "type": "rapporter", "objet": "la-goutte-qui-manque", "n": 1, "a": "capitaine-larouille" }],
+        "dialogue": "la-goutte-qui-fait-deborder-la-vase.e3"
+      }
+    ],
+    "recompenses": { "xp": 94900, "ble": 2500, "objets": [{ "objet": "soupe-a-la-grimace", "n": 2 }] }
+  },
+  {
+    "id": "baisse-d-un-thon",
+    "nom": "Baisse d'un thon !",
+    "type": "secondaire",
+    "zone": "bayou-baisse",
+    "niveau": 132,
+    "donneur": "louise-iane",
+    "prealables": [],
+    "resume": "Une bande de Ra-thons laveurs rince la marchandise de Louise Iane dans la soupe et la remet en rayon toute molle. Négocie avec leur chef, qui parle très fort, jusqu'à ce qu'il baisse d'un thon.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "À force d'entendre le chef, deux Rascasses-têtes ont mal à la tête, et elles sont tout en tête. Les calmer. Puis demander à Mamie Jote comment elle fait, elle, pour qu'on l'écoute.",
+        "objectifs": [{ "type": "tuer", "monstre": "rascasse-tete", "n": 2 }, { "type": "parler", "pnj": "mamie-jote" }],
+        "dialogue": "baisse-d-un-thon.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Au Gué-à-Pain, négocier avec le chef des Ra-thons laveurs, jusqu'à ce qu'il baisse d'un thon.",
+        "objectifs": [{ "type": "parler", "pnj": "chef-ra-thon" }],
+        "dialogue": "baisse-d-un-thon.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Retourner sous le balcon de Louise Iane. Le chef est déjà passé. Personne ne l'a entendu.",
+        "objectifs": [{ "type": "parler", "pnj": "louise-iane" }],
+        "dialogue": "baisse-d-un-thon.e3"
+      }
+    ],
+    "recompenses": { "xp": 94900, "ble": 2500, "objets": [{ "objet": "jambala-y-a-plus", "n": 2 }] }
+  },
+  {
+    "id": "lave-c-est-pese",
+    "nom": "Lavé, c'est pesé",
+    "type": "secondaire",
+    "zone": "bayou-baisse",
+    "niveau": 134,
+    "donneur": "petit-ra-thon",
+    "prealables": [],
+    "resume": "Un petit Ra-thon laveur n'a jamais mangé un croûton de sa vie. Il le lave d'abord, parce que c'est plus propre. Et après, il n'y a plus de croûton. Il ne comprend pas. Il recommence.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Une Croûtale contrariée sème de beaux croûtons bien secs. En contrarier trois, et en ramasser sept. Ne pas en manger un en route : ça se verrait.",
+        "objectifs": [{ "type": "tuer", "monstre": "croutale", "n": 3 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Porter les sept croûtons au Cheveu-sur-la-Soupe, bien au sec, au-dessus de la tête. Les lui tendre un par un. Garder espoir.",
+        "objectifs": [{ "type": "parler", "pnj": "petit-ra-thon" }],
+        "dialogue": "lave-c-est-pese.e2"
+      }
+    ],
+    "recompenses": { "xp": 94900, "ble": 2450, "objets": [{ "objet": "pan-bagnard", "n": 3 }] }
+  }
+]

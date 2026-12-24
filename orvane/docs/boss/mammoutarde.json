@@ -1,0 +1,28 @@
+{
+  "boss": {
+    "element": "F", "faible": "E", "famille": "mammouth", "comportement": "colle", "victuailles": 5.8, "degats": 2.4, "cm": 6, "pas": 2, "ouverture": 0.9, "rideau": 1, "fauxFuyant": 0,
+    "conservation": { "F": 15, "E": -10 },
+    "texte": "Il s'est endormi dans un pot, il se réveille dans un bloc de sel, et personne ne lui a gardé de cornichons. Il n'est pas méchant : c'est juste qu'elle lui monte au nez.",
+    "repliques": ["Je suis très calme. Je suis très… ah… aaah…", "De mon temps, on disait « à vos souhaits ».", "Qui a dit « douce » ? QUI a dit « moutarde douce » ?"],
+    "sorts": [
+      "Coup de cuillère | 3 cm, element T, 4 par tour : degats 1 | Une défense en bois de hêtre, bien à plat. Il goûte après, pour voir s'il manque du sel.",
+      "Moutarde à tartiner | 3 cm, 2-6, croix 1, 1 par tour : degats 0.8 | Une bonne cuillerée, lancée de loin. Il ne demande jamais si tu en voulais.",
+      "Pique à cornichon | 2 cm, 2-5 ligne, relance 2 : degats 0.4 + attire 3 | Il pique dans le bocal et ramène ce qu'il trouve, trois cases plus près. Aujourd'hui, c'est toi."
+    ],
+    "gardes": [["boeuf-carotte", [0, 0, 1, 2]], ["bavette-bavarde", [0, 0, 1, 1]]],
+    "phases": [
+      ["Ça commence à piquer", "Le bloc de sel se fend, et deux narines s'ouvrent !", "Chaque sort qui le blesse lui fait monter la moutarde au nez. Jauge pleine, il retient son souffle ; à la manche suivante, il éternue devant lui, part en arrière et reprend 5 % de ses Victuailles."],
+      ["Extra-forte", "Il cherche son mouchoir. Il n'a jamais eu de mouchoir !", "Maintenant, il éternue toujours deux fois, à une manche d'écart. Mouche-le entre les deux, et le second ne sort pas."]
+    ],
+    "conseils": [
+      "Il retient son souffle ? Va sur son côté. Devant, la moutarde aveugle, et elle reste au sol ; derrière, il recule sans regarder, de 2 cases par croûte de sel perdue.",
+      "« Le moucher » coûte 2 CM, juste à côté de lui : 4 crans de moins, et l'éternuement est annulé. Ton mouchoir sèche ensuite 3 manches, alors choisis ton moment.",
+      "À la fin de son tour, une vague lui prend une croûte de sel : il devient tendre, mais rapide. S'il l'est trop, « Le saler » (1 CM) ou un sort Terroir en remet une ; un sort Eaudace en enlève une."
+    ],
+    "defis": [
+      "Jamais deux sans trois | Gagne avant son troisième éternuement. | mecanique avant-trois",
+      "Ouvre l'œil | Finis le combat sans qu'aucun artisan soit aveuglé par la moutarde. | mecanique sans-aveugle",
+      "On le garde au sel | Gagne sans lancer un seul sort d'Eaudace. | sans-element E"
+    ]
+  }
+}

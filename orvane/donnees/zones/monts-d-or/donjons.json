@@ -1,0 +1,70 @@
+[
+  {
+    "id": "temple-des-arrivages",
+    "zone": "monts-d-or",
+    "nom": "Le Temple des Arrivages",
+    "niveau": 75,
+    "cle": "cle-de-saint-frusquin",
+    "porte": { "carte": "monts-d-or.mont-de-piete" },
+    "salles": [
+      {
+        "carte": {
+          "id": "monts-d-or.temple-des-arrivages-1",
+          "nom": "Le Parvis-à-Vis",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "place"],
+          "texte": "Deux files se font face. Chacune attend que l'autre avance. Ça dure depuis l'inauguration."
+        },
+        "groupes": [
+          ["tete-de-gondole", "marmotte-de-beurre"],
+          ["tete-de-gondole", "marmotte-de-beurre", "meuh-le", "marmotte-de-beurre"],
+          ["tete-de-gondole", "marmotte-de-beurre", "meuh-le", "marmotte-de-beurre", "raclette", "promo-flash"],
+          ["tete-de-gondole", "marmotte-de-beurre", "meuh-le", "marmotte-de-beurre", "raclette", "promo-flash", "raclette"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "monts-d-or.temple-des-arrivages-2",
+          "nom": "L'Allée-Luia",
+          "pos": null,
+          "role": "salle",
+          "traits": ["rochers", "croisement"],
+          "texte": "On y chante les prix, à trois voix. Chaque lundi, on baisse d'un ton."
+        },
+        "groupes": [
+          ["promo-flash", "raclette", "tomme-hawk"],
+          ["promo-flash", "raclette", "tomme-hawk", "marmotte-de-beurre"],
+          ["promo-flash", "raclette", "tomme-hawk", "marmotte-de-beurre", "promo-flash", "marmotte-de-beurre"],
+          ["promo-flash", "raclette", "tomme-hawk", "marmotte-de-beurre", "promo-flash", "marmotte-de-beurre", "raclette"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "monts-d-or.temple-des-arrivages-3",
+          "nom": "La Sacri-Stock",
+          "pos": null,
+          "role": "salle",
+          "traits": ["ruines", "cour"],
+          "texte": "Quatre mille parapluies, neuf canoës, une tente montée par quelqu'un de très seul. Et tout au fond, bien rangées, les meules."
+        },
+        "groupes": [
+          ["fil-d-attente", "chevre-chaud"],
+          ["fil-d-attente", "chevre-chaud", "meuh-le", "chevre-chaud"],
+          ["fil-d-attente", "chevre-chaud", "meuh-le", "chevre-chaud", "meuh-le", "tomme-hawk"],
+          ["fil-d-attente", "chevre-chaud", "meuh-le", "chevre-chaud", "meuh-le", "tomme-hawk", "marmotte-de-beurre"]
+        ]
+      }
+    ],
+    "boss": "idole",
+    "sallesBoss": {
+      "id": "monts-d-or.temple-des-arrivages-boss",
+      "nom": "L'Autel des Ventes",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 1689, "objets": [{ "objet": "bout-du-nez-de-l-idole", "n": 2 }], "titre": "Coupe-file" },
+    "texte": "On y entre les bras chargés de fromages. On en ressort les bras chargés aussi. De quoi, on ne sait pas. C'était en promotion."
+  }
+]

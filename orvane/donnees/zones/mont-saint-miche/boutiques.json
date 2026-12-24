@@ -1,0 +1,25 @@
+[
+  {
+    "id": "mont-saint-miche.etal",
+    "nom": "L'étal de Sœur Angélique",
+    "articles": [
+      { "objet": "pain-de-sept-lieues" },
+      { "objet": "pain-de-mie-nuit" },
+      { "objet": "soupe-au-caillou-precieux" },
+      { "objet": "retour-au-four" },
+      { "objet": "miche-temps" },
+      { "objet": "soupe-ir-de-bronze" },
+      { "objet": "croque-moine" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "mont-saint-miche.guichet",
+    "nom": "Le guichet de Sœur Tympan",
+    "articles": [{ "objet": "cle-de-sole" }],
+    "rachete": ["ressource"]
+  }
+]

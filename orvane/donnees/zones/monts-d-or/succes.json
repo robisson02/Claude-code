@@ -1,0 +1,82 @@
+[
+  {
+    "id": "monts-d-or.liberee",
+    "nom": "L'Idole des jambons",
+    "categorie": "monde",
+    "texte": "Libère la zone « Les Monts d'Or ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "monts-d-or" }
+  },
+  {
+    "id": "monts-d-or.bestiaire",
+    "nom": "Le plateau complet",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « Les Monts d'Or », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": ["raclette", "chevre-chaud", "tomme-hawk", "meuh-le", "marmotte-de-beurre", "gratin-dahuphinois", "idole"]
+    }
+  },
+  {
+    "id": "monts-d-or.defi-1",
+    "nom": "Rien à déclarer",
+    "categorie": "donjon",
+    "texte": "Vaincre l'Idole sans ramasser un seul arrivage.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "temple-des-arrivages", "defi": "rien-a-declarer" }
+  },
+  {
+    "id": "monts-d-or.defi-2",
+    "nom": "Premier arrivé, premier servi",
+    "categorie": "donjon",
+    "texte": "Se servir de cinq arrivages avant que les Fidèles ne les attrapent.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "temple-des-arrivages", "defi": "premier-arrive-premier-servi" }
+  },
+  {
+    "id": "monts-d-or.defi-3",
+    "nom": "Perdre la tête une seule fois",
+    "categorie": "donjon",
+    "texte": "Cautériser à la Flambée chaque tête de gondole abattue, pour qu'aucune ne repousse.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "temple-des-arrivages", "defi": "perdre-la-tete-une-seule-fois" }
+  },
+  {
+    "id": "monts-d-or.cartes",
+    "nom": "Par monts et par veaux",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Les Monts d'Or ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "monts-d-or.alpage-blanche",
+        "monts-d-or.nez-ve",
+        "monts-d-or.mont-de-piete",
+        "monts-d-or.camembertville",
+        "monts-d-or.plateau-de-fromages",
+        "monts-d-or.chalet-perche",
+        "monts-d-or.creme-aillere",
+        "monts-d-or.col-lant",
+        "monts-d-or.tomme-boggan"
+      ]
+    }
+  },
+  {
+    "id": "monts-d-or.panoplie",
+    "nom": "Fondu de la tête aux pieds",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Fondu de Montagne.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-fondu-de-montagne" }
+  },
+  {
+    "id": "monts-d-or.chapitre",
+    "nom": "Fromage et dessert",
+    "categorie": "quete",
+    "texte": "Termine « Qui d'or dîne ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "qui-d-or-dine" }
+  }
+]

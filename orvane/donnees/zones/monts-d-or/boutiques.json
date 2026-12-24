@@ -1,0 +1,25 @@
+[
+  {
+    "id": "monts-d-or.etal",
+    "nom": "L'étal de Marty Flette",
+    "articles": [
+      { "objet": "pain-de-seize-heures" },
+      { "objet": "pain-bis-repetita" },
+      { "objet": "potage-en-partage" },
+      { "objet": "retour-au-four" },
+      { "objet": "croute-que-croute" },
+      { "objet": "veloute-tout-terrain" },
+      { "objet": "tartifluette" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "monts-d-or.guichet",
+    "nom": "Le guichet d'Adèle Weiss",
+    "articles": [{ "objet": "cle-de-saint-frusquin" }],
+    "rachete": ["ressource"]
+  }
+]

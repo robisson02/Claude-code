@@ -11,7 +11,11 @@ export interface MonstreCasting extends NomCasting {
   habitant?: boolean;
 }
 export interface BossCasting extends NomCasting { titre?: string; taille?: number; visuel?: string; ressource?: ObjetCasting }
-export interface InviteCasting extends NomCasting { visuel?: string; taille?: number }
+export interface InviteCasting extends NomCasting {
+  visuel?: string; taille?: number;
+  /** Posé sur une case par la mécanique du boss (src/rendu/objets-sol.ts en montre l'image) : il ne se combat pas et n'a pas de fiche. */
+  auSol?: boolean;
+}
 export interface DonjonCasting extends NomCasting { salles?: string[]; salleBoss?: string; cle?: NomCasting; carte?: string; defis?: string[] }
 export interface PanoplieCasting extends NomCasting { couleurs?: string[]; pieces?: Record<string, string>; outilFamille?: string }
 export interface CarteCasting extends NomCasting { pos?: [number, number] | null; role?: string; traits?: string[]; texte?: string }

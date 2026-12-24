@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ble-nedictin",
+    "nom": "Blé-nédictin",
+    "metier": "moissonneur",
+    "niveau": 145,
+    "objet": "grain-de-chapelet",
+    "dessin": "ble-nedictin",
+    "repousse": 440,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "couteaux-a-pain",
+    "nom": "Couteaux-à-pain",
+    "metier": "pecheur",
+    "niveau": 147,
+    "objet": "couteau-de-maree-basse",
+    "dessin": "couteaux-a-pain",
+    "repousse": 440,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "sel-lule",
+    "nom": "Sel-lule",
+    "metier": "saunier",
+    "niveau": 149,
+    "objet": "sel-de-retraite",
+    "dessin": "sel-lule",
+    "repousse": 450,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "simple-comme-bonjour",
+    "nom": "Simple comme bonjour",
+    "metier": "cueilleur",
+    "niveau": 151,
+    "objet": "bouquet-de-bonjours",
+    "dessin": "simple-comme-bonjour",
+    "repousse": 450,
+    "quantite": [1, 3]
+  }
+]

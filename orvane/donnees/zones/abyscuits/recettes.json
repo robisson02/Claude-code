@@ -1,0 +1,229 @@
+[
+  {
+    "id": "recette.cle-de-douze",
+    "metier": "outilleur",
+    "niveau": 127,
+    "objet": "cle-de-douze",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "lacet-de-reglisse", "n": 2 },
+      { "objet": "langue-de-poisson-chat", "n": 2 }
+    ],
+    "xp": 164
+  },
+  {
+    "id": "recette.casserole-de-plongee",
+    "metier": "couturier",
+    "niveau": 127,
+    "objet": "casserole-de-plongee",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "mue-briochee", "n": 3 },
+      { "objet": "arete-ensaurcelee", "n": 2 },
+      { "objet": "grain-de-malt-de-mer", "n": 2 },
+      { "objet": "toile-ciree", "n": 2 }
+    ],
+    "xp": 192
+  },
+  {
+    "id": "recette.l-impermea-beurre",
+    "metier": "couturier",
+    "niveau": 128,
+    "objet": "l-impermea-beurre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "gelee-royale-des-fonds", "n": 3 },
+      { "objet": "piquant-tout-mou", "n": 2 },
+      { "objet": "eclat-de-sucre-coule", "n": 2 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "encre-marbree", "n": 1 },
+      { "objet": "groseille-a-maquereau", "n": 2 }
+    ],
+    "xp": 248
+  },
+  {
+    "id": "recette.perle-de-culture-generale",
+    "metier": "orfevre",
+    "niveau": 126,
+    "objet": "perle-de-culture-generale",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "lacet-de-reglisse", "n": 4 },
+      { "objet": "mue-briochee", "n": 2 },
+      { "objet": "langue-de-poisson-chat", "n": 4 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 190
+  },
+  {
+    "id": "recette.anneau-mone",
+    "metier": "orfevre",
+    "niveau": 124,
+    "objet": "anneau-mone",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "arete-ensaurcelee", "n": 4 },
+      { "objet": "gelee-royale-des-fonds", "n": 2 },
+      { "objet": "langue-de-poisson-chat", "n": 2 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 188
+  },
+  {
+    "id": "recette.ceinture-de-plomb-cake",
+    "metier": "sabotier",
+    "niveau": 123,
+    "objet": "ceinture-de-plomb-cake",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "piquant-tout-mou", "n": 3 },
+      { "objet": "lacet-de-reglisse", "n": 2 },
+      { "objet": "langue-de-poisson-chat", "n": 4 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 186
+  },
+  {
+    "id": "recette.palmiers-de-plongee",
+    "metier": "sabotier",
+    "niveau": 122,
+    "objet": "palmiers-de-plongee",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "mue-briochee", "n": 4 },
+      { "objet": "arete-ensaurcelee", "n": 2 },
+      { "objet": "langue-de-poisson-chat", "n": 2 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 185
+  },
+  {
+    "id": "recette.bonnet-de-bain-marie",
+    "metier": "couturier",
+    "niveau": 128,
+    "objet": "bonnet-de-bain-marie",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "dent-de-gros", "n": 2 },
+      { "objet": "gelee-royale-des-fonds", "n": 4 },
+      { "objet": "encre-marbree", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 221
+  },
+  {
+    "id": "recette.cape-au-large",
+    "metier": "couturier",
+    "niveau": 128,
+    "objet": "cape-au-large",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "dent-de-gros", "n": 2 },
+      { "objet": "piquant-tout-mou", "n": 3 },
+      { "objet": "encre-marbree", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "ressort-de-caisse", "n": 2 }
+    ],
+    "xp": 221
+  },
+  {
+    "id": "recette.l-ambre-gri-gri",
+    "metier": "orfevre",
+    "niveau": 128,
+    "objet": "l-ambre-gri-gri",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "dent-de-gros", "n": 2 },
+      { "objet": "lacet-de-reglisse", "n": 4 },
+      { "objet": "encre-marbree", "n": 1 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 },
+      { "objet": "capsule-de-promo", "n": 2 }
+    ],
+    "xp": 221
+  },
+  {
+    "id": "recette.le-harpon-neuf",
+    "metier": "outilleur",
+    "niveau": 128,
+    "objet": "le-harpon-neuf",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "dent-de-gros", "n": 2 },
+      { "objet": "mue-briochee", "n": 3 },
+      { "objet": "encre-marbree", "n": 1 },
+      { "objet": "feuille-d-etain", "n": 2 },
+      { "objet": "neon-fatigue", "n": 2 }
+    ],
+    "xp": 221
+  },
+  {
+    "id": "recette.pain-d-abysses",
+    "metier": "cuisinier",
+    "niveau": 122,
+    "objet": "pain-d-abysses",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "epeautre-tetu", "n": 3 },
+      { "objet": "langue-de-poisson-chat", "n": 2 },
+      { "objet": "arete-ensaurcelee", "n": 1 }
+    ],
+    "xp": 158
+  },
+  {
+    "id": "recette.soupe-de-grand-fond",
+    "metier": "cuisinier",
+    "niveau": 124,
+    "objet": "soupe-de-grand-fond",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "langue-de-poisson-chat", "n": 3 },
+      { "objet": "cepe-chapeaute", "n": 2 },
+      { "objet": "gelee-royale-des-fonds", "n": 1 }
+    ],
+    "xp": 161
+  },
+  {
+    "id": "recette.plat-de-raie-sistance",
+    "metier": "cuisinier",
+    "niveau": 126,
+    "objet": "plat-de-raie-sistance",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "langue-de-poisson-chat", "n": 3 },
+      { "objet": "piquant-tout-mou", "n": 2 },
+      { "objet": "epeautre-tetu", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 190
+  },
+  {
+    "id": "recette.rouleau-de-haute-mer",
+    "metier": "outilleur",
+    "niveau": 123,
+    "objet": "rouleau-de-haute-mer",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "lacet-de-reglisse", "n": 3 },
+      { "objet": "langue-de-poisson-chat", "n": 3 },
+      { "objet": "feuille-d-etain", "n": 1 },
+      { "objet": "mue-briochee", "n": 1 }
+    ],
+    "xp": 186
+  },
+  {
+    "id": "recette.mariniere-a-la-mariniere",
+    "metier": "couturier",
+    "niveau": 125,
+    "objet": "mariniere-a-la-mariniere",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "arete-ensaurcelee", "n": 3 },
+      { "objet": "grain-de-malt-de-mer", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "gelee-royale-des-fonds", "n": 1 }
+    ],
+    "xp": 189
+  }
+]

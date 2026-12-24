@@ -1,0 +1,25 @@
+[
+  {
+    "id": "abyscuits.etal",
+    "nom": "L'étal de Barbara Cuda",
+    "articles": [
+      { "objet": "pain-surprise" },
+      { "objet": "pain-de-sept-lieues" },
+      { "objet": "consomme-sans-moderation" },
+      { "objet": "retour-au-four" },
+      { "objet": "pain-d-abysses" },
+      { "objet": "soupe-de-grand-fond" },
+      { "objet": "plat-de-raie-sistance" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "abyscuits.guichet",
+    "nom": "Le guichet de Jonas Avalé",
+    "articles": [{ "objet": "cle-de-douze" }],
+    "rachete": ["ressource"]
+  }
+]

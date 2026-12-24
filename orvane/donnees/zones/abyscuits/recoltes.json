@@ -1,0 +1,42 @@
+[
+  {
+    "id": "poisson-langue-de-chat",
+    "nom": "Poisson-langue-de-chat",
+    "metier": "pecheur",
+    "niveau": 122,
+    "objet": "langue-de-poisson-chat",
+    "dessin": "poisson-langue-de-chat",
+    "repousse": 400,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "malt-de-mer",
+    "nom": "Malt de mer",
+    "metier": "moissonneur",
+    "niveau": 124,
+    "objet": "grain-de-malt-de-mer",
+    "dessin": "malt-de-mer",
+    "repousse": 400,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "sucre-coule",
+    "nom": "Sucre coulé",
+    "metier": "saunier",
+    "niveau": 126,
+    "objet": "eclat-de-sucre-coule",
+    "dessin": "sucre-coule",
+    "repousse": 410,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "groseillier-a-maquereau",
+    "nom": "Groseillier à maquereau",
+    "metier": "cueilleur",
+    "niveau": 128,
+    "objet": "groseille-a-maquereau",
+    "dessin": "groseillier-a-maquereau",
+    "repousse": 410,
+    "quantite": [1, 3]
+  }
+]

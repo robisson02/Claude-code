@@ -242,7 +242,11 @@ export class SceneCombat implements Tenant {
     this.annonces = a.map(x => { const n = `annonce-${x.id}`; calques.poser(n, x.cases, x.type); return n; });
     // Un boss a pu bâtir un mur ou ouvrir un trou
     const murs: Case[] = [], trous: Case[] = [];
-    this.vu.carte.lignes.forEach((l, y) => { if (l !== this.lignes0[y]) for (let x = 0; x < l.length; x++) if (l[x] !== this.lignes0[y]![x] && l[x] !== '.') (l[x] === '~' ? trous : murs).push([x, y]); });
+    const { lignes } = this.vu.carte;
+    let ouvert = false;
+    lignes.forEach((l, y) => { if (l !== this.lignes0[y]) for (let x = 0; x < l.length; x++) if (l[x] !== this.lignes0[y]![x]) { if (l[x] === '.') ouvert = true; else (l[x] === '~' ? trous : murs).push([x, y]); } });
+    // Un décor brisé disparaît ; ce qui en reste debout se voit encore
+    if (ouvert) for (const c of this.vue.casser(([x, y]) => lignes[y]?.[x] === '.' && this.lignes0[y]![x] !== '.')) if (lignes[c[1]]?.[c[0]] === '#') murs.push(c);
     calques.poser('boss-murs', murs, MUR); calques.poser('boss-trous', trous, TROU);
   }
   private grille(): void {

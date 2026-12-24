@@ -1,0 +1,90 @@
+[
+  {
+    "id": "abyscuits.liberee",
+    "nom": "Un seul, mais le bon",
+    "categorie": "monde",
+    "texte": "Libère la zone « Les Abyscuits ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "abyscuits" }
+  },
+  {
+    "id": "abyscuits.bestiaire",
+    "nom": "L'assortiment complet",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « Les Abyscuits », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "raie-glisse",
+        "anguille-sous-brioche",
+        "hareng-saurcier",
+        "medusable",
+        "oursin-guimauve",
+        "cala-marbre",
+        "promo-cachalot"
+      ]
+    }
+  },
+  {
+    "id": "abyscuits.defi-1",
+    "nom": "Livré, déballé",
+    "categorie": "donjon",
+    "texte": "Brise les trois palettes en deux tours, depuis le ventre du cachalot.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "ventre-entrepot", "defi": "livre-deballe" }
+  },
+  {
+    "id": "abyscuits.defi-2",
+    "nom": "À la douzaine",
+    "categorie": "donjon",
+    "texte": "Gagne en douze manches au plus, puisqu'il ne compte que par douze.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "ventre-entrepot", "defi": "a-la-douzaine" }
+  },
+  {
+    "id": "abyscuits.defi-3",
+    "nom": "Je regarde seulement",
+    "categorie": "donjon",
+    "texte": "Aucun artisan ne finit un tour sur une case de soldes.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "ventre-entrepot", "defi": "je-regarde-seulement" }
+  },
+  {
+    "id": "abyscuits.cartes",
+    "nom": "Le fond de la tasse",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Les Abyscuits ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "abyscuits.fosse-des-madeleines",
+        "abyscuits.cafe-allonge",
+        "abyscuits.recif-des-boudoirs",
+        "abyscuits.gueule-du-lot",
+        "abyscuits.epave-du-cargateau",
+        "abyscuits.trempette-les-bains",
+        "abyscuits.bas-fondants",
+        "abyscuits.grands-fonds-de-tarte",
+        "abyscuits.banc-public"
+      ]
+    }
+  },
+  {
+    "id": "abyscuits.panoplie",
+    "nom": "Plongeur diplômé",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Grand Bleu de Travail.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-grand-bleu-de-travail" }
+  },
+  {
+    "id": "abyscuits.chapitre",
+    "nom": "Treize à la douzaine",
+    "categorie": "quete",
+    "texte": "Termine « Vingt mille-feuilles sous les mers ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "vingt-mille-feuilles-sous-les-mers" }
+  }
+]

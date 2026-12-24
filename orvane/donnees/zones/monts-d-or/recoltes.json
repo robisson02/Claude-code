@@ -1,0 +1,42 @@
+[
+  {
+    "id": "touffe-de-bon-vieux-thym",
+    "nom": "Touffe de bon vieux thym",
+    "metier": "cueilleur",
+    "niveau": 69,
+    "objet": "bon-vieux-thym",
+    "dessin": "touffe-de-bon-vieux-thym",
+    "repousse": 300,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "epicea-a-sangles",
+    "nom": "Épicéa à sangles",
+    "metier": "bucheron",
+    "niveau": 71,
+    "objet": "sangle-d-epicea",
+    "dessin": "epicea-a-sangles",
+    "repousse": 310,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "regain-d-alpage",
+    "nom": "Regain d'alpage",
+    "metier": "moissonneur",
+    "niveau": 73,
+    "objet": "regain-d-energie",
+    "dessin": "regain-d-alpage",
+    "repousse": 310,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "filon-de-vieille-meule",
+    "nom": "Filon de vieille meule",
+    "metier": "saunier",
+    "niveau": 75,
+    "objet": "cristal-qui-croque",
+    "dessin": "filon-de-vieille-meule",
+    "repousse": 320,
+    "quantite": [1, 3]
+  }
+]

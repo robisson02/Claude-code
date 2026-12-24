@@ -16,7 +16,7 @@ import { SolPeint } from './sol/peintre';
 export type Qualite = 'haute' | 'normale' | 'basse';
 export interface OptionsVue { qualite: Qualite; /** Pixels d'écran par pixel de page. */ densite: number }
 
-interface DecorVu { pose: DecorPose; image: Phaser.GameObjects.Image; haut: boolean; alpha: number; vise: number; souple: number; gene: boolean }
+interface DecorVu { pose: DecorPose; image: Phaser.GameObjects.Image; haut: boolean; alpha: number; vise: number; souple: number; gene: boolean; /** Un boss l'a brisé : il n'est plus là jusqu'à la fin du combat. */ casse?: boolean }
 interface Flottant { o: Phaser.GameObjects.BitmapText; x: number; y: number; debut: number; duree: number; taille: number; cible: string; pion: Pion | null }
 export interface OptionsFlottant { teinte?: number; corps?: number; duree?: number; retard?: number }
 /** Une chose posée sur la carte (récolte, passage, coffre…), avec son ombre. */
@@ -141,13 +141,24 @@ export class VueCarte implements Terrain {
       d.gene = pts.some(p => p.prof < q.prof && p.x > x0 && p.x < x1 && p.y > y0 && p.y < q.y - 8);
     }
   }
+  /** Un décor dont une case s'est ouverte n'est plus là : il s'efface. Rend les cases qu'il occupait. */
+  casser(ouverte: (c: Case) => boolean): Case[] {
+    const o: Case[] = [];
+    for (const d of this.decors) {
+      if (!d.pose.bloquant) continue;
+      const [cx, cy] = d.pose.case, [ex, ey] = d.pose.emprise, l: Case[] = [];
+      for (let y = 0; y < ey; y++) for (let x = 0; x < ex; x++) l.push([cx - x, cy - y]);
+      if (d.casse ||= l.some(ouverte)) { d.vise = 0; o.push(...l); }
+    }
+    return o;
+  }
   /** Les grands décors s'effacent devant les personnages et la case pointée. */
   private majDecors(t: number, dt: number): void {
     if (++this.compteur % 4 === 0) {
       const pions = [...this.pions.values()].map(p => ({ b: p.corps.boite, prof: profondeur(p.cx, p.cy, 5) }));
       if (this.pointee) { const p = this.point(this.pointee); pions.push({ b: { x: p.x - 16, y: p.y - 22, w: 32, h: 26 }, prof: profondeur(this.pointee[0], this.pointee[1], 5) }); }
       for (const d of this.decors) {
-        if (!d.haut) continue;
+        if (!d.haut || d.casse) continue;
         const q = d.pose, x0 = q.x - q.piedX + q.w * 0.14, x1 = x0 + q.w * 0.72, y0 = q.y - q.h * 0.94, y1 = q.y - 14;
         // Plus il cache, plus il s'efface : un bout de chaussure ne suffit pas à rendre une maison fantôme
         let cache = d.gene ? 1 : 0;
@@ -174,6 +185,7 @@ export class VueCarte implements Terrain {
     for (const p of this.pions.values()) p.detruire(); this.pions.clear();
     for (const o of [...this.objets]) o.detruire();
     for (const f of this.flottants) f.o.destroy(); this.flottants.length = 0;
+    for (const d of this.decors) if (d.casse) { d.casse = false; d.vise = 1; }
     this.calques.toutEffacer(); this.degager([]); this.pointee = null; this.vitesse = 1; this.camera.suivre(null);
   }
   detruire(): void {

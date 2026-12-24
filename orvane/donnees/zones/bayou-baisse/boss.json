@@ -1,0 +1,149 @@
+[
+  {
+    "id": "costaud-croc",
+    "nom": "Le Costaud-Croc",
+    "zone": "bayou-baisse",
+    "niveaux": [136, 136],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "reptile",
+    "multiplicateurs": { "victuailles": 6.8, "degats": 3.35 },
+    "cm": 9,
+    "pas": 4,
+    "ouverture": 1.1,
+    "rideau": 1.3,
+    "fauxFuyant": 1,
+    "conservation": { "T": 15, "F": -10 },
+    "sorts": [
+      {
+        "id": "costaud-croc.coup-de-bidon",
+        "nom": "Coup de bidon",
+        "niveau": 1,
+        "element": "T",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1.1 }],
+        "texte": "Cinq litres d'huile d'olive, première pression. À froid, mais à bras raccourcis.",
+        "icone": "griffes"
+      },
+      {
+        "id": "costaud-croc.lancer-de-bidon",
+        "nom": "Lancer de bidon",
+        "niveau": 1,
+        "element": "T",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 6, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.85 }],
+        "texte": "La livraison est gratuite. C'est la réception qui coûte.",
+        "icone": "jet"
+      },
+      {
+        "id": "costaud-croc.gonflette",
+        "nom": "Gonflette",
+        "niveau": 1,
+        "element": "T",
+        "cm": 2,
+        "rayon": { "min": 0, "max": 0, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "soi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 3,
+        "relanceInitiale": 0,
+        "maitre": 0,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "allies",
+        "effets": [
+          { "type": "bonus", "carac": "degatsPct", "valeur": 25, "tours": 2, "qui": "soi" },
+          { "type": "bouclier", "puissance": 1, "tours": 2 }
+        ],
+        "texte": "Il gonfle le torse, bande les biceps, et attend qu'on le regarde.",
+        "priorite": 2,
+        "icone": "carapace"
+      }
+    ],
+    "butin": [
+      { "objet": "ecaille-format-familial", "taux": 100, "n": [2, 3] },
+      { "objet": "la-grande-gueule", "taux": 12 },
+      { "objet": "debardeur-format-familial", "taux": 12 },
+      { "objet": "la-dent-ree-rare", "taux": 12 },
+      { "objet": "l-haltere-native", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "costaud-croc",
+    "taille": 2.4,
+    "repliques": [
+      "Vous avez la carte ? Moi non plus. Je l'avais, pourtant.",
+      "Un seul ? On ne fait pas à l'unité.",
+      "Tâte le biscoteau. Format familial."
+    ],
+    "texte": "Il soulève des bidons d'huile matin et soir, et il ne mange que par lots de trois. Il a une carte de membre de son propre entrepôt, et il la perd tout le temps.",
+    "mecanique": "costaud-croc",
+    "titre": "Le gros bras du gros format",
+    "affiche": "costaud-croc",
+    "gardes": [
+      { "monstre": "grondin-grognon", "n": [0, 0, 1, 2] },
+      { "monstre": "moulestique", "n": [0, 0, 0, 1] },
+      { "monstre": "croutale", "n": [0, 0, 0, 1] }
+    ],
+    "phases": [
+      {
+        "nom": "Réservé aux membres",
+        "annonce": "Une seule carte pour tout le monde, et elle a des pattes !",
+        "texte": "Seul celui qui a la carte peut le blesser. Toutes les trois manches, il ouvre la gueule : à la manche suivante, il mord trois fois autour de lui, sauf sous son menton."
+      },
+      {
+        "nom": "Et le bidon est offert",
+        "annonce": "À moitié vidé, il fait un geste commercial !",
+        "texte": "Juste après les trois morsures, il lâche un bidon sous son menton. Abrite-toi dessous pour les morsures, puis sors avant le bidon."
+      }
+    ],
+    "conseils": [
+      "Passe à côté de la carte pour la ramasser. Sinon, siffle-la pour 2 CM, ou prends-la dans la poche d'un ami pour 1 CM.",
+      "Gueule ouverte ? Finis ton tour sur l'une des quatre cases sous son menton. Trop loin ? Recule : plus tu es loin, moins il mord.",
+      "Sur ses écailles, un coup simple perd la moitié de sa force. Frappe avec un sort de zone, ou depuis son menton : là, tout passe."
+    ],
+    "defis": [
+      {
+        "id": "toujours-sur-soi",
+        "nom": "Toujours sur soi",
+        "texte": "La carte de membre n'est jamais par terre à la fin d'une manche.",
+        "condition": { "type": "mecanique", "cle": "carte-en-main" }
+      },
+      {
+        "id": "tous-au-menton",
+        "nom": "Tous au menton",
+        "texte": "Finis un tour avec toute la brigade sous son menton.",
+        "condition": { "type": "mecanique", "cle": "sous-le-menton" }
+      },
+      {
+        "id": "pas-de-lot-pour-moi",
+        "nom": "Pas de lot pour moi",
+        "texte": "Aucun artisan ne prend les trois morsures d'affilée.",
+        "condition": { "type": "mecanique", "cle": "sans-lot" }
+      }
+    ]
+  }
+]

@@ -1,0 +1,446 @@
+[
+  {
+    "id": "gargouillis-anise",
+    "nom": "Gargouillis anisé",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 149,
+    "prix": 390,
+    "texte": "À secouer avant l'usage. Il proteste.",
+    "icone": { "forme": "fiole", "couleurs": ["#BFD9A0", "#EEF5E0"] }
+  },
+  {
+    "id": "quartier-de-lune",
+    "nom": "Quartier de lune",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 149,
+    "prix": 390,
+    "texte": "Il en faut quatre pour faire une lune. Ou un seul, avec un café.",
+    "icone": { "forme": "croissant", "couleurs": ["#E0A045", "#FFF1CF"] }
+  },
+  {
+    "id": "amende-salee",
+    "nom": "Amende salée",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 149,
+    "prix": 390,
+    "texte": "À régler sous huit jours, ou à l'apéritif.",
+    "icone": { "forme": "noix", "couleurs": ["#C9A06A", "#F2EADB"] }
+  },
+  {
+    "id": "battant-neuf",
+    "nom": "Battant neuf",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 149,
+    "prix": 390,
+    "texte": "Il n'a encore jamais servi. Au moindre courant d'air, il dit bonjour.",
+    "icone": { "forme": "clochette", "couleurs": ["#C08A3E", "#6F9A8D"] }
+  },
+  {
+    "id": "botte-secrete",
+    "nom": "Botte secrète",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 149,
+    "prix": 390,
+    "texte": "Elle tient avec un élastique. C'est tout ce qu'on a le droit de te dire.",
+    "icone": { "forme": "herbes", "couleurs": ["#E9E4C9", "#9B7FA8"] }
+  },
+  {
+    "id": "mie-sericorde",
+    "nom": "Mie-séricorde",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 152,
+    "prix": 1200,
+    "texte": "On l'a mordue, on l'a fait tomber, on l'a oubliée au fond du sac. Elle ne t'en veut pas.",
+    "icone": { "forme": "miettes", "couleurs": ["#E8D2A6", "#B98A4A"] }
+  },
+  {
+    "id": "corde-vocale",
+    "nom": "Corde vocale",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 152,
+    "prix": 2400,
+    "texte": "Elle vibre encore un peu. Ne la range pas près d'une brioche : elle te la vendrait.",
+    "icone": { "forme": "ficelle", "couleurs": ["#C9A56B", "#8C6A3A"] }
+  },
+  {
+    "id": "grain-de-chapelet",
+    "nom": "Grain de chapelet",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 145,
+    "prix": 185,
+    "texte": "On les égrène du pouce, un par un. À la fin, on a de la farine.",
+    "icone": { "forme": "epis", "couleurs": ["#DDB35A", "#8A6238"] }
+  },
+  {
+    "id": "couteau-de-maree-basse",
+    "nom": "Couteau de marée basse",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 147,
+    "prix": 190,
+    "texte": "Il coupe très bien le pain. Encore faut-il le tirer du sable avant qu'il ne te voie.",
+    "icone": { "forme": "coquillage", "couleurs": ["#B9863F", "#F2E3C2"] }
+  },
+  {
+    "id": "sel-de-retraite",
+    "nom": "Sel de retraite",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 149,
+    "prix": 195,
+    "texte": "Il s'est retiré du monde. Du monde, et surtout de l'eau.",
+    "icone": { "forme": "sel-cristal", "couleurs": ["#EFE6D2", "#D8BE8A"] }
+  },
+  {
+    "id": "bouquet-de-bonjours",
+    "nom": "Bouquet de bonjours",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 151,
+    "prix": 200,
+    "texte": "Un par voisin. Compte large : sur une seule rue, on croise tout le monde deux fois.",
+    "icone": { "forme": "herbes", "couleurs": ["#8FA97C", "#E5C65A"] }
+  },
+  {
+    "id": "cle-de-sole",
+    "nom": "Clé de sole",
+    "type": "cle",
+    "niveau": 151,
+    "prix": 1980,
+    "texte": "Elle ouvre en musique. Elle sent un peu la marée.",
+    "icone": { "forme": "cle", "couleurs": ["#5E8C87", "#6B5138"] }
+  },
+  {
+    "id": "mitre-de-mitron",
+    "nom": "Mitre de mitron",
+    "type": "equipement",
+    "niveau": 151,
+    "prix": 7900,
+    "texte": "Très haute, pour qu'on te retrouve quand tu tombes dans la farine.",
+    "icone": { "forme": "toque", "couleurs": ["#E9DCC0", "#C58A3F"], "motif": "epis", "ornement": "epi" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "C": [59, 90], "victuailles": [146, 224], "levure": [15, 22] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-mitron-mitre",
+      "apparence": { "forme": "toque", "couleurs": ["#E9DCC0", "#C58A3F"], "motif": "epis", "ornement": "epi" }
+    }
+  },
+  {
+    "id": "la-bure-lesque",
+    "nom": "La Bure-lesque",
+    "type": "equipement",
+    "niveau": 152,
+    "prix": 8000,
+    "texte": "Elle gratte partout. C'est exprès : on pétrit mieux quand on est énervé.",
+    "icone": { "forme": "blouse", "couleurs": ["#E9DCC0", "#C58A3F"], "motif": "uni", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "C": [59, 90], "victuailles": [295, 452] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-mitron-mitre",
+      "apparence": { "forme": "blouse", "couleurs": ["#E9DCC0", "#C58A3F"], "motif": "uni", "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "chapelet-de-croutons",
+    "nom": "Chapelet de croûtons",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 7800,
+    "texte": "Il en manque trois. C'était un jour de soupe.",
+    "icone": { "forme": "collier", "couleurs": ["#E9DCC0", "#C58A3F"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "C": [58, 89], "victuailles": [145, 223], "coupDeMaitre": [4, 6] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-mitron-mitre"
+    }
+  },
+  {
+    "id": "aureole-de-beurre",
+    "nom": "Auréole de beurre",
+    "type": "equipement",
+    "niveau": 148,
+    "prix": 7700,
+    "texte": "Au doigt, elle brille. Sur la manche, elle ne part plus.",
+    "icone": { "forme": "anneau", "couleurs": ["#E9DCC0", "#C58A3F"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "C": [86, 132], "victuailles": [144, 220] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-mitron-mitre"
+    }
+  },
+  {
+    "id": "la-corde-sensible",
+    "nom": "La Corde sensible",
+    "type": "equipement",
+    "niveau": 147,
+    "prix": 7600,
+    "texte": "Quand on tire dessus, tout le monde a les larmes aux yeux. Toi surtout : elle serre.",
+    "icone": { "forme": "cordon", "couleurs": ["#E9DCC0", "#C58A3F"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "C": [57, 87], "victuailles": [143, 219], "conservationC": [10, 15] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-mitron-mitre",
+      "apparence": { "forme": "cordon", "couleurs": ["#E9DCC0", "#C58A3F"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "sandal-wichs",
+    "nom": "Sandal-wichs",
+    "type": "equipement",
+    "niveau": 146,
+    "prix": 7500,
+    "texte": "Une semelle, une garniture, une semelle. On évite les mouettes.",
+    "icone": { "forme": "espadrilles", "couleurs": ["#E9DCC0", "#C58A3F"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "C": [27, 41], "victuailles": [67, 102], "fauxFuyant": [4, 7], "pas": [1, 1] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-mitron-mitre",
+      "apparence": { "forme": "espadrilles", "couleurs": ["#E9DCC0", "#C58A3F"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "casque-anti-bruits-de-couloir",
+    "nom": "Casque anti-bruits-de-couloir",
+    "type": "equipement",
+    "niveau": 152,
+    "prix": 12000,
+    "texte": "On n'entend plus ce qui se dit dans le dos des autres. Alors on imagine, et c'est pire.",
+    "icone": { "forme": "casque", "couleurs": ["#B98A3C", "#4E5A63"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "S": [64, 99], "levure": [32, 49] },
+      "qualite": "boss",
+      "panoplie": "panoplie-tapage-nocturne",
+      "apparence": { "forme": "casque", "couleurs": ["#B98A3C", "#4E5A63"], "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "tablier-tambour-battant",
+    "nom": "Tablier tambour-battant",
+    "type": "equipement",
+    "niveau": 152,
+    "prix": 12000,
+    "texte": "Tape dessus : il part le premier.",
+    "icone": { "forme": "plastron", "couleurs": ["#B98A3C", "#4E5A63"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "S": [64, 99], "levure": [16, 25], "victuailles": [161, 246] },
+      "qualite": "boss",
+      "panoplie": "panoplie-tapage-nocturne",
+      "apparence": { "forme": "plastron", "couleurs": ["#B98A3C", "#4E5A63"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "le-decibel-au-bois-dormant",
+    "nom": "Le Décibel au bois dormant",
+    "type": "equipement",
+    "niveau": 152,
+    "prix": 12000,
+    "texte": "Il dort depuis cent ans. Au premier baiser, il se réveille, et toute la rue avec.",
+    "icone": { "forme": "medaille", "couleurs": ["#B98A3C", "#4E5A63"], "ornement": "grelot" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "S": [31, 47], "levure": [8, 12], "coupDeMaitre": [2, 3], "cm": [1, 1] },
+      "qualite": "boss",
+      "panoplie": "panoplie-tapage-nocturne"
+    }
+  },
+  {
+    "id": "la-pelle-du-large",
+    "nom": "La Pelle du large",
+    "type": "equipement",
+    "niveau": 152,
+    "prix": 12000,
+    "texte": "Le manche est si long qu'elle enfourne depuis la plage. Elle revient avec des embruns.",
+    "icone": { "forme": "pelle", "couleurs": ["#B98A3C", "#4E5A63"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "S": [96, 148], "levure": [16, 25] },
+      "qualite": "boss",
+      "panoplie": "panoplie-tapage-nocturne",
+      "apparence": { "forme": "pelle", "couleurs": ["#B98A3C", "#4E5A63"] },
+      "outil": {
+        "famille": "pelle-a-enfourner",
+        "attaque": {
+          "id": "la-pelle-du-large.a-la-pelle",
+          "nom": "À la pelle",
+          "emplacement": 0,
+          "niveau": 152,
+          "element": "S",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "S", "puissance": 2.05 }, { "type": "pousse", "cases": 1 }],
+          "texte": "Tu fais l'appel. Personne ne répond « présent » deux fois."
+        }
+      }
+    }
+  },
+  {
+    "id": "phoque-accia",
+    "nom": "Phoque-accia",
+    "type": "equipement",
+    "niveau": 148,
+    "prix": 5800,
+    "texte": "Croustillant dessus, moelleux dessous. Il laisse une tache d'huile partout où il t'aime.",
+    "icone": { "forme": "mascotte", "couleurs": ["#5E8C87", "#E9DCC0"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "victuailles": [244, 374], "remontant": [12, 19] },
+      "qualite": "soigne",
+      "mascotte": { "dessin": "phoque-accia" }
+    }
+  },
+  {
+    "id": "corde-de-matines",
+    "nom": "Corde de matines",
+    "texte": "Un bout était noué à une cheville. L'autre est loin, et il tire.",
+    "type": "quete",
+    "niveau": 145,
+    "prix": 0,
+    "icone": { "forme": "ficelle", "couleurs": ["#C9A56B", "#8C6A3A"] }
+  },
+  {
+    "id": "flocon-de-mie",
+    "nom": "Flocon de mie",
+    "texte": "Léger comme tout. Si tu éternues, il faut recommencer.",
+    "type": "quete",
+    "niveau": 151,
+    "prix": 0,
+    "icone": { "forme": "miettes", "couleurs": ["#FFF6E6", "#E8D2A6"] }
+  },
+  {
+    "id": "oreiller-de-mie",
+    "nom": "Oreiller de mie",
+    "texte": "Pur levain, très aéré. Il porte la marque de la joue, et celle des dents.",
+    "type": "quete",
+    "niveau": 151,
+    "prix": 0,
+    "icone": { "forme": "pain-rond", "couleurs": ["#F6E9CC", "#C58A3F"] }
+  },
+  {
+    "id": "amande-honorable",
+    "nom": "Amande honorable",
+    "texte": "Douze, avec un A. C'est signé d'une vague.",
+    "type": "quete",
+    "niveau": 147,
+    "prix": 0,
+    "icone": { "forme": "noix", "couleurs": ["#C9955A", "#F2E3C2"] }
+  },
+  {
+    "id": "huile-de-patience",
+    "nom": "Huile de patience",
+    "texte": "Première pression, sans appuyer.",
+    "type": "quete",
+    "niveau": 146,
+    "prix": 0,
+    "icone": { "forme": "fiole", "couleurs": ["#E3B94A", "#F7EBC0"] }
+  },
+  {
+    "id": "miche-temps",
+    "nom": "Miche-temps",
+    "texte": "On en mange la moitié, on change de côté, et on reprend.",
+    "type": "consommable",
+    "niveau": 146,
+    "prix": 230,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#C58A3F", "#F3E0BE"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 230 }], "parCombat": 3 }
+  },
+  {
+    "id": "soupe-ir-de-bronze",
+    "nom": "Soupe-ir de bronze",
+    "texte": "On la boit, on souffle dessus, et ça va mieux. Dans cet ordre, ça brûle.",
+    "type": "consommable",
+    "niveau": 148,
+    "prix": 380,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#C58A3F", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 954 }] }
+  },
+  {
+    "id": "croque-moine",
+    "nom": "Croque-moine",
+    "texte": "Du pain, du fromage, et une minute de silence. Puis l'autre moitié.",
+    "type": "consommable",
+    "niveau": 150,
+    "prix": 780,
+    "icone": { "forme": "tarte", "couleurs": ["#C58A3F", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "rideau", "valeur": 12, "minutes": 12 }] }
+  },
+  {
+    "id": "chapeau-cloche",
+    "nom": "Chapeau cloche",
+    "type": "equipement",
+    "niveau": 147,
+    "prix": 5700,
+    "texte": "Il sonne à chaque pas. Les gens rentrent déjeuner, et tu as toute la rue pour toi.",
+    "icone": { "forme": "chapeau", "couleurs": ["#5E8C87", "#C58A3F"], "ornement": "grelot" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "S": [52, 80], "ouverture": [130, 199], "levure": [13, 20] },
+      "qualite": "soigne",
+      "apparence": { "forme": "chapeau", "couleurs": ["#5E8C87", "#C58A3F"], "ornement": "grelot" }
+    }
+  },
+  {
+    "id": "rouleau-des-mers",
+    "nom": "Rouleau des mers",
+    "type": "equipement",
+    "niveau": 149,
+    "prix": 5800,
+    "texte": "La pâte monte, la pâte descend. Deux fois par jour, il faut enlever les algues.",
+    "icone": { "forme": "rouleau", "couleurs": ["#5E8C87", "#C58A3F"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "C": [79, 121], "rideau": [9, 13] },
+      "qualite": "soigne",
+      "apparence": { "forme": "rouleau", "couleurs": ["#5E8C87", "#C58A3F"] },
+      "outil": {
+        "famille": "rouleau",
+        "attaque": {
+          "id": "rouleau-des-mers.coup-de-rouleau",
+          "nom": "Coup de rouleau",
+          "emplacement": 0,
+          "niveau": 149,
+          "element": "C",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "travers", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "C", "puissance": 2 }],
+          "texte": "Un aller-retour bien à plat."
+        }
+      }
+    }
+  }
+]

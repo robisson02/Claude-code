@@ -1,0 +1,230 @@
+[
+  {
+    "id": "recette.cle-de-saint-frusquin",
+    "metier": "outilleur",
+    "niveau": 74,
+    "objet": "cle-de-saint-frusquin",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "raclure-de-raclette", "n": 2 },
+      { "objet": "bon-vieux-thym", "n": 2 }
+    ],
+    "xp": 101
+  },
+  {
+    "id": "recette.passe-montagne-d-or",
+    "metier": "couturier",
+    "niveau": 74,
+    "objet": "passe-montagne-d-or",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "miel-de-chevre", "n": 4 },
+      { "objet": "croute-affutee", "n": 2 },
+      { "objet": "sangle-d-epicea", "n": 2 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "craie-d-ardoise", "n": 1 }
+    ],
+    "xp": 134
+  },
+  {
+    "id": "recette.anoraclette",
+    "metier": "couturier",
+    "niveau": 75,
+    "objet": "anoraclette",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "boite-a-meuh", "n": 3 },
+      { "objet": "motte-de-marmotte", "n": 2 },
+      { "objet": "regain-d-energie", "n": 4 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "sabot-court-de-dahu", "n": 1 },
+      { "objet": "cristal-qui-croque", "n": 2 }
+    ],
+    "xp": 153
+  },
+  {
+    "id": "recette.croix-de-savoie-faire",
+    "metier": "orfevre",
+    "niveau": 73,
+    "objet": "croix-de-savoie-faire",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "raclure-de-raclette", "n": 4 },
+      { "objet": "miel-de-chevre", "n": 2 },
+      { "objet": "bon-vieux-thym", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 116
+  },
+  {
+    "id": "recette.bague-au-doigt-et-a-l-oeil",
+    "metier": "orfevre",
+    "niveau": 72,
+    "objet": "bague-au-doigt-et-a-l-oeil",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "croute-affutee", "n": 3 },
+      { "objet": "boite-a-meuh", "n": 2 },
+      { "objet": "bon-vieux-thym", "n": 2 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 115
+  },
+  {
+    "id": "recette.sangle-de-sanglier",
+    "metier": "sabotier",
+    "niveau": 71,
+    "objet": "sangle-de-sanglier",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "motte-de-marmotte", "n": 4 },
+      { "objet": "raclure-de-raclette", "n": 2 },
+      { "objet": "sangle-d-epicea", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 113
+  },
+  {
+    "id": "recette.raclettes-a-neige",
+    "metier": "sabotier",
+    "niveau": 70,
+    "objet": "raclettes-a-neige",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "miel-de-chevre", "n": 4 },
+      { "objet": "croute-affutee", "n": 2 },
+      { "objet": "bon-vieux-thym", "n": 2 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 112
+  },
+  {
+    "id": "recette.masque-et-tuba-d-altitude",
+    "metier": "couturier",
+    "niveau": 75,
+    "objet": "masque-et-tuba-d-altitude",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "bout-du-nez-de-l-idole", "n": 2 },
+      { "objet": "boite-a-meuh", "n": 3 },
+      { "objet": "sabot-court-de-dahu", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "capsule-de-promo", "n": 2 }
+    ],
+    "xp": 136
+  },
+  {
+    "id": "recette.gilet-de-kayak-d-alpage",
+    "metier": "couturier",
+    "niveau": 75,
+    "objet": "gilet-de-kayak-d-alpage",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "bout-du-nez-de-l-idole", "n": 2 },
+      { "objet": "motte-de-marmotte", "n": 3 },
+      { "objet": "sabot-court-de-dahu", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 136
+  },
+  {
+    "id": "recette.collier-de-fidelite",
+    "metier": "orfevre",
+    "niveau": 75,
+    "objet": "collier-de-fidelite",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "bout-du-nez-de-l-idole", "n": 2 },
+      { "objet": "raclure-de-raclette", "n": 3 },
+      { "objet": "sabot-court-de-dahu", "n": 1 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 },
+      { "objet": "carton-plat", "n": 2 }
+    ],
+    "xp": 136
+  },
+  {
+    "id": "recette.sacre-poelon",
+    "metier": "outilleur",
+    "niveau": 75,
+    "objet": "sacre-poelon",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "bout-du-nez-de-l-idole", "n": 2 },
+      { "objet": "miel-de-chevre", "n": 4 },
+      { "objet": "sabot-court-de-dahu", "n": 1 },
+      { "objet": "feuille-de-fer-blanc", "n": 2 },
+      { "objet": "jeton-de-chariot", "n": 2 }
+    ],
+    "xp": 136
+  },
+  {
+    "id": "recette.croute-que-croute",
+    "metier": "cuisinier",
+    "niveau": 70,
+    "objet": "croute-que-croute",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "seigle-grincheux", "n": 3 },
+      { "objet": "bon-vieux-thym", "n": 2 },
+      { "objet": "croute-affutee", "n": 1 }
+    ],
+    "xp": 96
+  },
+  {
+    "id": "recette.veloute-tout-terrain",
+    "metier": "cuisinier",
+    "niveau": 72,
+    "objet": "veloute-tout-terrain",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "bon-vieux-thym", "n": 3 },
+      { "objet": "laurier-sauce", "n": 2 },
+      { "objet": "boite-a-meuh", "n": 1 }
+    ],
+    "xp": 98
+  },
+  {
+    "id": "recette.tartifluette",
+    "metier": "cuisinier",
+    "niveau": 74,
+    "objet": "tartifluette",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "bon-vieux-thym", "n": 3 },
+      { "objet": "motte-de-marmotte", "n": 2 },
+      { "objet": "seigle-grincheux", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 118
+  },
+  {
+    "id": "recette.chapeau-cloche-a-fromage",
+    "metier": "couturier",
+    "niveau": 71,
+    "objet": "chapeau-cloche-a-fromage",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "raclure-de-raclette", "n": 2 },
+      { "objet": "bon-vieux-thym", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "miel-de-chevre", "n": 1 }
+    ],
+    "xp": 113
+  },
+  {
+    "id": "recette.spatule-de-ski",
+    "metier": "outilleur",
+    "niveau": 73,
+    "objet": "spatule-de-ski",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "croute-affutee", "n": 3 },
+      { "objet": "regain-d-energie", "n": 3 },
+      { "objet": "feuille-de-fer-blanc", "n": 1 },
+      { "objet": "boite-a-meuh", "n": 1 }
+    ],
+    "xp": 116
+  }
+]

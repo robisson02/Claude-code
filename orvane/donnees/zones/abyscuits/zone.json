@@ -1,0 +1,187 @@
+{
+  "id": "abyscuits",
+  "nom": "Les Abyscuits",
+  "sousTitre": "Tout au fond de la tasse, il fait nuit, il neige, et c'est livré par douze",
+  "niveaux": [121, 128],
+  "bloc": [-2, 0],
+  "biome": {
+    "palette": {
+      "dominante": "#0F4254",
+      "appui": "#D8A25C",
+      "accent": "#63E6D2",
+      "ciel": ["#0A2438", "#1F7C8A"],
+      "ombre": "#07192B"
+    },
+    "sols": {
+      "base": "abyscuits-speculoos",
+      "secondaires": ["abyscuits-boudoirs"],
+      "chemin": "abyscuits-dalles-au-beurre",
+      "eau": "abyscuits-cafe-noir"
+    },
+    "flancs": "ardoise",
+    "decors": [
+      { "id": "abyscuits-moule-a-gaufres", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 1.3 },
+      { "id": "abyscuits-coulant-au-chocolat", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.8 },
+      { "id": "abyscuits-eventail-de-mer", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.6 },
+      { "id": "abyscuits-etoile-de-beurre", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
+      { "id": "abyscuits-coquilles-de-madeleine", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
+      { "id": "abyscuits-abri-scuit", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.2 },
+      { "id": "abyscuits-cloche-a-plongee", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.8 },
+      { "id": "abyscuits-porte-ventre-entrepot", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 3 },
+      { "id": "abyscuits-epave-du-cargateau", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 4 }
+    ],
+    "lumiere": { "jour": "#DDF3F2", "soir": "#B9D2EA", "nuit": "#8B9ED2" },
+    "style": "abysses",
+    "meteo": { "type": "neige", "frequence": 0.25 }
+  },
+  "cartes": [
+    {
+      "id": "abyscuits.fosse-des-madeleines",
+      "nom": "La Fosse des Madeleines",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["gouffre", "rochers"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "Le point le plus profond du monde connu : on y laisse tomber une madeleine, et l'on se souvient de tout."
+    },
+    {
+      "id": "abyscuits.cafe-allonge",
+      "nom": "Le Café Allongé",
+      "pos": [1, 0],
+      "role": "sauvage",
+      "traits": ["lac", "plage"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un lac noir et tiède, allongé là depuis la nuit des temps, et qui n'a jamais fermé l'œil."
+    },
+    {
+      "id": "abyscuits.recif-des-boudoirs",
+      "nom": "Le Récif des Boudoirs",
+      "pos": [2, 0],
+      "role": "sauvage",
+      "traits": ["rochers", "grotte"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "On vient y bouder en paix, chacun dans son trou, jusqu'à l'heure du goûter."
+    },
+    {
+      "id": "abyscuits.gueule-du-lot",
+      "nom": "La Gueule du Lot",
+      "pos": [0, 1],
+      "role": "entree-donjon",
+      "traits": ["gouffre", "quai"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "Tout le monde conseille de ne pas s'y jeter ; c'est pourtant la seule entrée."
+    },
+    {
+      "id": "abyscuits.epave-du-cargateau",
+      "nom": "L'Épave du Cargâteau",
+      "pos": [1, 1],
+      "role": "remarquable",
+      "traits": ["ruines", "place"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Il transportait trois mille palettes de biscuits et une seule bouée : tout a coulé, sauf la bouée."
+    },
+    {
+      "id": "abyscuits.trempette-les-bains",
+      "nom": "Trempette-les-Bains",
+      "pos": [2, 1],
+      "role": "village",
+      "traits": ["place", "etals"],
+      "texte": "La station thermale des biscuits, sous sa grande cloche de verre : on s'y trempe trois secondes, jamais quatre."
+    },
+    {
+      "id": "abyscuits.bas-fondants",
+      "nom": "Les Bas-Fondants",
+      "pos": [0, 2],
+      "role": "sauvage",
+      "traits": ["rochers", "grotte"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un quartier mal famé et très moelleux, où les cheminées fument du chocolat toute la nuit."
+    },
+    {
+      "id": "abyscuits.grands-fonds-de-tarte",
+      "nom": "Les Grands Fonds de Tarte",
+      "pos": [1, 2],
+      "role": "sauvage",
+      "traits": ["champs", "colline"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Des plaines dorées à perte de vue, piquées à la fourchette pour ne pas gonfler."
+    },
+    {
+      "id": "abyscuits.banc-public",
+      "nom": "Le Banc Public",
+      "pos": [2, 2],
+      "role": "sauvage",
+      "traits": ["clairiere", "bosquet"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Tous les poissons du quartier s'y retrouvent à la même heure, et pas un ne se pousse."
+    }
+  ],
+  "passages": [
+    {
+      "id": "abyscuits.trempette-les-bains-cloche-atoll-a-patisserie",
+      "moyen": "cloche",
+      "carte": "abyscuits.trempette-les-bains",
+      "vers": "iles-flottantes.atoll-a-patisserie",
+      "texte": "Une corde, une cloche en verre, un trou dans l'atoll. On y va ?"
+    }
+  ],
+  "monstres": ["raie-glisse", "anguille-sous-brioche", "hareng-saurcier", "medusable", "oursin-guimauve"],
+  "rares": ["cala-marbre"],
+  "groupes": [
+    { "composition": ["anguille-sous-brioche", "hareng-saurcier", "medusable"], "poids": 3 },
+    { "composition": ["raie-glisse", "oursin-guimauve"], "poids": 3 },
+    { "composition": ["anguille-sous-brioche", "anguille-sous-brioche", "hareng-saurcier"], "poids": 3 },
+    { "composition": ["medusable", "oursin-guimauve"], "poids": 3 },
+    { "composition": ["raie-glisse", "raie-glisse"], "poids": 3 },
+    { "composition": ["hareng-saurcier", "hareng-saurcier", "medusable"], "poids": 3 },
+    { "composition": ["raie-glisse", "anguille-sous-brioche", "oursin-guimauve", "oursin-guimauve"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["raie-glisse", "hareng-saurcier", "medusable", "medusable", "oursin-guimauve"], "poids": 3, "brigadeMin": 2 },
+    {
+      "composition": ["raie-glisse", "anguille-sous-brioche", "anguille-sous-brioche", "anguille-sous-brioche", "oursin-guimauve"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["raie-glisse", "hareng-saurcier", "hareng-saurcier", "hareng-saurcier", "medusable", "oursin-guimauve"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["anguille-sous-brioche", "medusable", "medusable", "medusable", "medusable", "oursin-guimauve"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["raie-glisse", "raie-glisse", "raie-glisse", "raie-glisse", "anguille-sous-brioche", "hareng-saurcier"],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    {
+      "composition": [
+        "anguille-sous-brioche",
+        "oursin-guimauve",
+        "oursin-guimauve",
+        "oursin-guimauve",
+        "oursin-guimauve",
+        "oursin-guimauve"
+      ],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "poisson-langue-de-chat", "densite": 3 },
+    { "ressource": "malt-de-mer", "densite": 3 },
+    { "ressource": "sucre-coule", "densite": 3 },
+    { "ressource": "groseillier-a-maquereau", "densite": 3 },
+    { "ressource": "champ-d-epeautre", "densite": 0.5 },
+    { "ressource": "rond-de-cepes", "densite": 0.5 },
+    { "ressource": "banc-de-carpes", "densite": 0.5 },
+    { "ressource": "filon-d-etain", "densite": 0.5 },
+    { "ressource": "cannelier", "densite": 1.5 }
+  ],
+  "donjons": ["ventre-entrepot"],
+  "musique": "pays-sauvage",
+  "texteArrivee": "Il neige des miettes. Elles tombent sans bruit, sur des biscuits qui luisent tout seuls. Ça sent le beurre et le café froid. Quelque part, dessous, quelque chose de très gros fait « glou ». Douze fois.",
+  "texteLiberee": "À Trempette-les-Bains, les palettes sont devenues des bancs, des tables et une piste de danse, et les biscuits se choisissent de nouveau un par un. Firmin Laplonge n'a plus que six assiettes à laver : il dit que ça lui manque, mais son casque sourit."
+}

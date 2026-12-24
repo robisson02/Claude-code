@@ -1,0 +1,172 @@
+{
+  "id": "bayou-baisse",
+  "nom": "Le Bayou-Baisse",
+  "sousTitre": "La soupe monte, les maisons aussi, et le bouton est coincé sur « à fond »",
+  "niveaux": [129, 136],
+  "bloc": [-2, 1],
+  "biome": {
+    "palette": {
+      "dominante": "#E0821B",
+      "appui": "#4C6A36",
+      "accent": "#B9371B",
+      "ciel": ["#EFAE45", "#FCE6AC"],
+      "ombre": "#33291C"
+    },
+    "sols": {
+      "base": "bayou-baisse-vase-de-rouille",
+      "secondaires": ["bayou-baisse-mousse-de-fenouil"],
+      "chemin": "bayou-baisse-croutons",
+      "eau": "bayou-baisse-bouillon"
+    },
+    "flancs": "boue",
+    "decors": [
+      { "id": "bayou-baisse-cypres-de-chez-vous", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
+      { "id": "bayou-baisse-paletuvier-a-l-etuvee", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.9 },
+      { "id": "bayou-baisse-vieux-crouton", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1 },
+      { "id": "bayou-baisse-nenu-phare", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
+      { "id": "bayou-baisse-moules-qui-baillent", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
+      { "id": "bayou-baisse-maison-a-balconfits", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.7 },
+      { "id": "bayou-baisse-bouton-de-fievre", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.4 },
+      { "id": "bayou-baisse-porte-entrepot-marecage", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 3 },
+      { "id": "bayou-baisse-bateau-a-aubergines", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 4 }
+    ],
+    "lumiere": { "jour": "#FFEFC8", "soir": "#FFBF7A", "nuit": "#98A88C" },
+    "style": "mangrove",
+    "meteo": { "type": "brume", "frequence": 0.25 }
+  },
+  "cartes": [
+    {
+      "id": "bayou-baisse.yeux-du-bouillon",
+      "nom": "Les Yeux-du-Bouillon",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["lac"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "De grands ronds dorés qui vous suivent du regard, et qui clignent chaque fois qu'une bulle remonte."
+    },
+    {
+      "id": "bayou-baisse.mangegrove",
+      "nom": "La Mangegrove",
+      "pos": [1, 0],
+      "role": "sauvage",
+      "traits": ["bosquet", "riviere-EO"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Une forêt sur échasses où tout se mange, y compris, les jours sans, le promeneur."
+    },
+    {
+      "id": "bayou-baisse.gue-a-pain",
+      "nom": "Le Gué-à-Pain",
+      "pos": [2, 0],
+      "role": "sauvage",
+      "traits": ["riviere-EO", "pont", "chemin-NS"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "On traverse sur des croûtons, et l'embuscade commence toujours au beau milieu."
+    },
+    {
+      "id": "bayou-baisse.mississi-pissaladiere",
+      "nom": "Le Mississi-Pissaladière",
+      "pos": [0, 1],
+      "role": "remarquable",
+      "traits": ["riviere-NS", "quai"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Le grand fleuve d'oignons confits, où le Bateau à Aubergines attend la crue depuis trente ans."
+    },
+    {
+      "id": "bayou-baisse.nouvelle-aioleans",
+      "nom": "La Nouvelle-Aïoléans",
+      "pos": [1, 1],
+      "role": "village",
+      "traits": ["place", "etals", "quai"],
+      "texte": "La ville remonte ses pilotis chaque fois que la soupe monte : tout le monde habite déjà au deuxième."
+    },
+    {
+      "id": "bayou-baisse.ail-leurs",
+      "nom": "Ail-Leurs",
+      "pos": [2, 1],
+      "role": "sauvage",
+      "traits": ["champs", "chemin-NS"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un champ d'ail si vaste que ceux qui y travaillent ont toujours l'esprit un peu ailleurs."
+    },
+    {
+      "id": "bayou-baisse.cour-des-grands-formats",
+      "nom": "La Cour des Grands Formats",
+      "pos": [0, 2],
+      "role": "entree-donjon",
+      "traits": ["cour", "quai"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "Tout y est six fois trop grand, même la file d'attente : ici, on joue dans la cour des grands."
+    },
+    {
+      "id": "bayou-baisse.cheveu-sur-la-soupe",
+      "nom": "Le Cheveu-sur-la-Soupe",
+      "pos": [1, 2],
+      "role": "sauvage",
+      "traits": ["lac", "pont"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "Un seul roseau, très long, planté au milieu du bouillon : on y arrive toujours au mauvais moment."
+    },
+    {
+      "id": "bayou-baisse.baisses-eaux",
+      "nom": "Les Baisses-Eaux",
+      "pos": [2, 2],
+      "role": "sauvage",
+      "traits": ["plage", "ruines"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Ici les prix baissent, l'eau aussi, et il ne reste au fond que des étiquettes."
+    }
+  ],
+  "passages": [],
+  "monstres": ["rascasse-tete", "safran-tome", "grondin-grognon", "moulestique", "croutale"],
+  "rares": ["homardi-gras"],
+  "groupes": [
+    { "composition": ["rascasse-tete", "moulestique", "safran-tome"], "poids": 3 },
+    { "composition": ["grondin-grognon", "croutale", "moulestique"], "poids": 3 },
+    { "composition": ["rascasse-tete", "croutale", "safran-tome"], "poids": 3 },
+    { "composition": ["croutale", "safran-tome", "safran-tome"], "poids": 3 },
+    { "composition": ["rascasse-tete", "moulestique", "moulestique"], "poids": 3 },
+    { "composition": ["grondin-grognon", "safran-tome", "safran-tome"], "poids": 3 },
+    { "composition": ["rascasse-tete", "rascasse-tete", "grondin-grognon", "moulestique"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["croutale", "croutale", "moulestique", "safran-tome"], "poids": 3, "brigadeMin": 2 },
+    {
+      "composition": ["grondin-grognon", "grondin-grognon", "safran-tome", "safran-tome", "croutale"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["rascasse-tete", "rascasse-tete", "safran-tome", "safran-tome", "moulestique", "moulestique"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["grondin-grognon", "grondin-grognon", "croutale", "croutale", "moulestique", "moulestique"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["rascasse-tete", "rascasse-tete", "grondin-grognon", "grondin-grognon", "croutale", "safran-tome"],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    {
+      "composition": ["croutale", "croutale", "moulestique", "moulestique", "safran-tome", "safran-tome"],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "vive-voix", "densite": 3 },
+    { "ressource": "crocus-pocus", "densite": 3 },
+    { "ressource": "riz-jaune", "densite": 3 },
+    { "ressource": "rouille-sauvage", "densite": 3 },
+    { "ressource": "champ-de-mais", "densite": 0.5 },
+    { "ressource": "buisson-de-poivre-rose", "densite": 0.5 },
+    { "ressource": "casier-a-homards", "densite": 0.5 },
+    { "ressource": "roche-de-sucre", "densite": 0.5 },
+    { "ressource": "reglisse-sauvage", "densite": 1.5 }
+  ],
+  "donjons": ["entrepot-marecage"],
+  "musique": "pays-sauvage",
+  "texteArrivee": "Ça sent le safran, l'ail et le fenouil. De grosses bulles éclatent en mesure, comme une fanfare sous l'eau. Sur un toit, quelqu'un cloue un étage de plus. « Elle a encore monté ? », demande une voix. « Non, non. Ça, c'est pour demain. »",
+  "texteLiberee": "À La Nouvelle-Aïoléans, la fièvre est tombée : le gros bouton est sur feu doux, la soupe frémit, et l'on redécouvre des rez-de-chaussée où le couvert était encore mis. Le soir, la fanfare joue aux balcons, et tout le monde descend dans la rue avec son bol."
+}

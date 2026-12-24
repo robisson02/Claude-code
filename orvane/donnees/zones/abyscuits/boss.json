@@ -1,0 +1,155 @@
+[
+  {
+    "id": "promo-cachalot",
+    "nom": "Le Promo-Cachalot",
+    "zone": "abyscuits",
+    "niveaux": [128, 128],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "baleine",
+    "multiplicateurs": { "victuailles": 8, "degats": 3 },
+    "cm": 9,
+    "pas": 4,
+    "ouverture": 0.9,
+    "rideau": 0.5,
+    "fauxFuyant": 0,
+    "conservation": { "E": 15, "C": -10 },
+    "sorts": [
+      {
+        "id": "promo-cachalot.lot-de-trois-morsures",
+        "nom": "Lot de trois morsures",
+        "niveau": 1,
+        "element": "E",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [
+          { "type": "degats", "puissance": 0.4 },
+          { "type": "degats", "puissance": 0.4 },
+          { "type": "degats", "puissance": 0.4 }
+        ],
+        "texte": "Croc, croc, croc. Il ne détaille pas.",
+        "icone": "morsure"
+      },
+      {
+        "id": "promo-cachalot.triple-giclee",
+        "nom": "Triple giclée",
+        "niveau": 1,
+        "element": "E",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 6, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [
+          { "type": "degats", "puissance": 0.3 },
+          { "type": "degats", "puissance": 0.3 },
+          { "type": "degats", "puissance": 0.3 }
+        ],
+        "texte": "Trois jets d'eau très froide, sous film plastique.",
+        "icone": "crachat"
+      },
+      {
+        "id": "promo-cachalot.coup-de-nageoire",
+        "nom": "Coup de nageoire",
+        "niveau": 1,
+        "element": "E",
+        "cm": 3,
+        "rayon": { "min": 0, "max": 0, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "soi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 3,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "rond", "taille": 1, "tailleMin": 1 },
+        "touche": "ennemis",
+        "effets": [
+          { "type": "degats", "puissance": 0.25 },
+          { "type": "degats", "puissance": 0.25 },
+          { "type": "degats", "puissance": 0.25 },
+          { "type": "pousse", "cases": 3 }
+        ],
+        "texte": "Trois claques, trois cases, et trois excuses pour toute la file.",
+        "priorite": 1.5,
+        "icone": "charge"
+      }
+    ],
+    "butin": [
+      { "objet": "dent-de-gros", "taux": 100, "n": [2, 3] },
+      { "objet": "bonnet-de-bain-marie", "taux": 12 },
+      { "objet": "cape-au-large", "taux": 12 },
+      { "objet": "l-ambre-gri-gri", "taux": 12 },
+      { "objet": "le-harpon-neuf", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "promo-cachalot",
+    "taille": 2.8,
+    "repliques": [
+      "Trois pour le prix de trois ! Une affaire !",
+      "À l'unité ? Vous plaisantez.",
+      "Ouvrez grand. Non, attendez : moi, j'ouvre grand."
+    ],
+    "texte": "Il ne mange jamais un poisson : il en mange douze, c'est moins cher. Une fois, il a avalé un phare, et depuis il digère la lumière allumée.",
+    "mecanique": "promo-cachalot",
+    "titre": "Le gros lot des profondeurs",
+    "affiche": "promo-cachalot",
+    "gardes": [{ "monstre": "raie-glisse", "n": [0, 0, 1, 1] }, { "monstre": "hareng-saurcier", "n": [0, 0, 0, 1] }],
+    "phases": [
+      {
+        "nom": "Vente par lots",
+        "annonce": "Il souffle : douze coupons montent au plafond !",
+        "texte": "Toutes les quatre manches, il avale l'artisan le plus proche. Trois palettes cassées depuis son ventre, et il est malade."
+      },
+      {
+        "nom": "Liquidation du stock",
+        "annonce": "Son évent ne s'arrête plus : des soldes, partout !",
+        "texte": "Douze cases en soldes une manche sur deux. Dessus, tout est à moitié prix : tes coups, et les siens."
+      }
+    ],
+    "conseils": [
+      "Il avale toujours l'artisan le plus proche. Envoie quelqu'un qui frappe fort, et que les autres reculent d'un pas.",
+      "Dans son ventre, oublie le cachalot : trois palettes, deux tours. Un sort de zone autour de toi les touche toutes.",
+      "Une case de soldes divise tout par deux. Mets-toi dessus pour souffler, jamais pour frapper."
+    ],
+    "defis": [
+      {
+        "id": "livre-deballe",
+        "nom": "Livré, déballé",
+        "texte": "Brise les trois palettes en deux tours, depuis le ventre du cachalot.",
+        "condition": { "type": "mecanique", "cle": "trois-palettes" }
+      },
+      {
+        "id": "a-la-douzaine",
+        "nom": "À la douzaine",
+        "texte": "Gagne en douze manches au plus, puisqu'il ne compte que par douze.",
+        "condition": { "type": "manches", "max": 12 }
+      },
+      {
+        "id": "je-regarde-seulement",
+        "nom": "Je regarde seulement",
+        "texte": "Aucun artisan ne finit un tour sur une case de soldes.",
+        "condition": { "type": "mecanique", "cle": "hors-soldes" }
+      }
+    ]
+  }
+]

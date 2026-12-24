@@ -4,14 +4,16 @@ import type * as Phaser from 'phaser';
 import { CADRES, cadre } from './formes';
 import { ARDENT, type Crayon, Feuille, LUEUR, MATIERE, PEINT } from './lot';
 
-export type Dessin = 'flamme' | 'motte' | 'brin' | 'bulle' | 'ride' | 'etincelle' | 'plume' | 'fumerolle' | 'givre' | 'poussiere' | 'plat' | 'miche' | 'pousse' | 'butte' | 'butte-ouverte' | 'cordon' | 'prix' | 'brique' | 'lettre' | 'lanterne' | 'lanterne-eteinte' | 'colis' | 'coeur';
+export type Dessin = 'flamme' | 'motte' | 'brin' | 'bulle' | 'ride' | 'etincelle' | 'plume' | 'fumerolle' | 'givre' | 'poussiere' | 'plat' | 'miche' | 'pousse' | 'butte' | 'butte-ouverte' | 'cordon' | 'prix' | 'brique' | 'lettre' | 'lanterne' | 'lanterne-eteinte' | 'colis' | 'coeur' | `courant-${'est' | 'sud' | 'ouest' | 'nord'}`;
 export interface Bibelot { dessin: Dessin; x: number; y: number; taille: number; phase: number; teinte: number; /** Distance au milieu, en cases : il arrive avec la matière. */ loin: number }
 /** Un lot de bibelots. `presence` : de 0 à 1 ; `front` : jusqu'où la matière s'est étalée, en cases. */
 export interface Etalage { readonly bibelots: readonly Bibelot[]; readonly presence: number; readonly front: number }
 
 const N = (n: string): number => cadre(n);
 const FORME = { halo: N('halo'), point: N('point'), flamme: N('fx-flamme'), bulle: N('bulle'), anneau: N('anneau'), eclat: N('eclat'), plume: N('plume'), feuille: N('feuille'), a: N('volute-a'), b: N('volute-b'), c: N('volute-c'), m1: N('miette-a'), m2: N('miette-b'), m3: N('miette-c') };
-const VOLUTES = [FORME.a, FORME.b, FORME.c], MIETTES = [FORME.m1, FORME.m2, FORME.m3], OBJETS = new Map<Dessin, number>([...(['plat', 'miche', 'pousse', 'butte', 'butte-ouverte', 'cordon', 'prix', 'brique', 'lettre', 'lanterne', 'colis'] as const).map(n => [n, N(n)] as const), ['lanterne-eteinte', N('lanterne')], ['coeur', N('coeur')]]);
+const VOLUTES = [FORME.a, FORME.b, FORME.c], MIETTES = [FORME.m1, FORME.m2, FORME.m3], OBJETS = new Map<Dessin, number>([...(['plat', 'miche', 'pousse', 'butte', 'butte-ouverte', 'cordon', 'prix', 'brique', 'lettre', 'lanterne', 'colis'] as const).map(n => [n, N(n)] as const), ['lanterne-eteinte', N('lanterne')], ['coeur', N('coeur')], ...(['est', 'sud', 'ouest', 'nord'] as const).map(n => [`courant-${n}` as const, N('chevrons')] as const)]);
+/** Quels coins de la case (haut, gauche, droite, bas) reçoivent l'image, pour qu'elle pointe vers x+, y+, x− ou y−. */
+const SENS_COURANT = { 'courant-est': [0, 1, 2, 3], 'courant-sud': [0, 2, 1, 3], 'courant-ouest': [3, 2, 1, 0], 'courant-nord': [3, 1, 2, 0] } as const;
 /** Part d'opacité gardée par une lueur, au format du nuanceur. */
 const garde = (k: number): number => Math.round(k * 255) << 16;
 const G35 = garde(0.35), G60 = garde(0.6), sin = Math.sin, cos = Math.cos, part = (v: number): number => v - Math.floor(v);
@@ -53,6 +55,11 @@ export class Bibelots extends Feuille {
   private objet(c: Crayon, b: Bibelot, v: number, t: number): void {
     const { x, y, phase: p, taille: s, dessin: d } = b, n = OBJETS.get(d)!, q = CADRES[n]!, saut = v < 1 ? 1 + 0.9 * sin(v * 3.14) * (1 - v) : 1, l = s / 2 * v * saut, h = l * q.h / q.w;
     if (d === 'lettre') { const e = s / 2; c.quad(n, PEINT, x, y - e * 0.5, x - e, y, x + e, y, x, y + e * 0.5, 0, 1, b.teinte, 0.92 * v, b.teinte, 0.92 * v, 0); return; }
+    if (d.startsWith('courant-')) {
+      // Couché sur la case, il file dans le sens du courant : une clarté le parcourt
+      const e = s / 2, X = [x, x - e, x + e, x], Y = [y - e * 0.5, y, y, y + e * 0.5], [i, j, k, m] = SENS_COURANT[d as keyof typeof SENS_COURANT], q = t * 3.4, a = (0.68 + 0.3 * sin(q)) * v, z = (0.68 + 0.3 * sin(q - 1.5)) * v;
+      c.quad(n, PEINT, X[i]!, Y[i]!, X[j]!, Y[j]!, X[k]!, Y[k]!, X[m]!, Y[m]!, 0, 1, b.teinte, a, b.teinte, z, 0); return;
+    }
     c.image(FORME.point, PEINT, x + 2, y, l * 1.16, l * 0.5, 1, 0, 1, 0x0c0806, 0.42 * v, 0);
     if (d === 'pousse') { const a = 0.07 * sin(t * 1.9 + p); c.image(FORME.halo, LUEUR, x, y - h, s * 0.9, s * 0.7, 1, 0, 1, b.teinte, 0.3 + 0.14 * sin(t * 2.6), 0); c.image(n, PEINT, x, y + 4, l, h * (1 + 0.03 * sin(t * 3.1 + p)), cos(a), sin(a), 1, 0xffffff, 1, 0, 0, -1); return; }
     if (d === 'miche') {

@@ -1,0 +1,340 @@
+[
+  {
+    "id": "brindille-d-embrouille",
+    "nom": "Brindille d'embrouille",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 15,
+    "prix": 125,
+    "texte": "On en tire une toute petite, et la dispute entière vient avec.",
+    "icone": { "forme": "branche", "couleurs": ["#8A6237", "#D94A3D"] }
+  },
+  {
+    "id": "radis-cal",
+    "nom": "Radis-cal",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 10,
+    "prix": 7,
+    "texte": "Un cube parfait. Il a des idées très arrêtées, surtout aux coins.",
+    "icone": { "forme": "racine", "couleurs": ["#C8324B", "#F6EFE2"] }
+  },
+  {
+    "id": "poisson-d-avril",
+    "nom": "Poisson d'avril",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 12,
+    "prix": 8,
+    "texte": "On le pêche de face. On le retrouve toujours dans son dos.",
+    "icone": { "forme": "nageoire", "couleurs": ["#9CC7DA", "#F7EBCB"] }
+  },
+  {
+    "id": "latte-au-lait",
+    "nom": "Latte au lait",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 14,
+    "prix": 10,
+    "texte": "Une planche bien droite, avec un peu de mousse sur le dessus.",
+    "icone": { "forme": "branche", "couleurs": ["#EAD7B2", "#C9A877"] }
+  },
+  {
+    "id": "heaume-lette",
+    "nom": "Heaume-lette",
+    "type": "equipement",
+    "niveau": 15,
+    "prix": 420,
+    "texte": "On le casse avant de le mettre. Baveux, il tient mieux.",
+    "icone": { "forme": "casque", "couleurs": ["#2F6B57", "#D8B45A"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "F": [8, 12], "rideau": [1, 2], "levure": [2, 3] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-de-camelot",
+      "apparence": { "forme": "casque", "couleurs": ["#2F6B57", "#D8B45A"] }
+    }
+  },
+  {
+    "id": "cotte-de-filet-a-provisions",
+    "nom": "Cotte de Filet à Provisions",
+    "type": "equipement",
+    "niveau": 15,
+    "prix": 420,
+    "texte": "Elle arrête les flèches, les oranges, et presque tous les œufs.",
+    "icone": { "forme": "plastron", "couleurs": ["#2F6B57", "#D8B45A"], "motif": "losanges" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "F": [8, 12], "rideau": [1, 2], "victuailles": [20, 31] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-de-camelot",
+      "apparence": { "forme": "plastron", "couleurs": ["#2F6B57", "#D8B45A"], "motif": "losanges" }
+    }
+  },
+  {
+    "id": "medaille-de-la-tarte-ronde",
+    "nom": "Médaille de la Tarte Ronde",
+    "type": "equipement",
+    "niveau": 14,
+    "prix": 390,
+    "texte": "Autour d'une tarte ronde, personne n'est en bout de table. On se dispute quand même la plus grosse part.",
+    "icone": { "forme": "medaille", "couleurs": ["#2F6B57", "#D8B45A"], "ornement": "epingle" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "F": [10, 16], "rideau": [2, 3] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-de-camelot"
+    }
+  },
+  {
+    "id": "bague-de-merlan-l-enchanteur",
+    "nom": "Bague de Merlan l'Enchanteur",
+    "type": "equipement",
+    "niveau": 14,
+    "prix": 390,
+    "texte": "Il fait apparaître du citron. À table, c'est le plus utile des sortilèges.",
+    "icone": { "forme": "bague", "couleurs": ["#2F6B57", "#D8B45A"] },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "F": [12, 18], "rideau": [1, 2] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-de-camelot"
+    }
+  },
+  {
+    "id": "fourreau-d-excali-beurre",
+    "nom": "Fourreau d'Excali-Beurre",
+    "type": "equipement",
+    "niveau": 13,
+    "prix": 360,
+    "texte": "À garder au frais. Sinon, on dégaine à la cuillère.",
+    "icone": { "forme": "ceinture", "couleurs": ["#2F6B57", "#D8B45A"], "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "F": [7, 11], "rideau": [2, 4] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-de-camelot",
+      "apparence": { "forme": "ceinture", "couleurs": ["#2F6B57", "#D8B45A"], "ornement": "medaillon" }
+    }
+  },
+  {
+    "id": "sabots-de-lance-lots",
+    "nom": "Sabots de Lance-Lots",
+    "type": "equipement",
+    "niveau": 13,
+    "prix": 360,
+    "texte": "À tous les coups l'on gagne ! Surtout des porte-clés.",
+    "icone": { "forme": "bottes", "couleurs": ["#2F6B57", "#D8B45A"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "F": [7, 11], "rideau": [1, 2], "ouverture": [18, 28] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-de-camelot",
+      "apparence": { "forme": "bottes", "couleurs": ["#2F6B57", "#D8B45A"] }
+    }
+  },
+  {
+    "id": "toque-huit-reflets",
+    "nom": "Toque Huit-Reflets",
+    "type": "equipement",
+    "niveau": 15,
+    "prix": 620,
+    "texte": "Un reflet par maître. Ils ne sont pas d'accord sur l'ordre.",
+    "icone": { "forme": "chapeau", "couleurs": ["#22304F", "#E3BE62"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "C": [12, 18], "levure": [3, 4] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-la-corporation",
+      "apparence": { "forme": "chapeau", "couleurs": ["#22304F", "#E3BE62"], "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "tablier-tire-a-huit-epingles",
+    "nom": "Tablier Tiré-à-Huit-Épingles",
+    "type": "equipement",
+    "niveau": 15,
+    "prix": 620,
+    "texte": "Très élégant. Compte bien les épingles avant de t'asseoir.",
+    "icone": { "forme": "tablier", "couleurs": ["#22304F", "#E3BE62"], "ornement": "epingle" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "C": [12, 18], "victuailles": [29, 45] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-la-corporation",
+      "apparence": { "forme": "tablier", "couleurs": ["#22304F", "#E3BE62"], "ornement": "epingle" }
+    }
+  },
+  {
+    "id": "la-huitieme-merveille",
+    "nom": "La Huitième Merveille",
+    "type": "equipement",
+    "niveau": 15,
+    "prix": 620,
+    "texte": "Les sept autres étaient très bien aussi. On les a mangées.",
+    "icone": { "forme": "medaille", "couleurs": ["#22304F", "#E3BE62"], "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "C": [9, 13], "coupDeMaitre": [1, 2] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-la-corporation"
+    }
+  },
+  {
+    "id": "rouleau-d-honneur",
+    "nom": "Rouleau d'Honneur",
+    "type": "equipement",
+    "niveau": 15,
+    "prix": 620,
+    "texte": "On le salue. Ensuite, on étale.",
+    "icone": { "forme": "rouleau", "couleurs": ["#22304F", "#E3BE62"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "C": [18, 27] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-la-corporation",
+      "apparence": { "forme": "rouleau", "couleurs": ["#22304F", "#E3BE62"] },
+      "outil": {
+        "famille": "rouleau",
+        "attaque": {
+          "id": "rouleau-d-honneur.garde-a-pate",
+          "nom": "Garde-à-pâte",
+          "emplacement": 0,
+          "niveau": 15,
+          "element": "C",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "travers", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "C", "puissance": 2 }],
+          "texte": "Tout le monde droit. Puis tout le monde plat."
+        }
+      }
+    }
+  },
+  {
+    "id": "chaton-gateau",
+    "nom": "Chaton-Gâteau",
+    "type": "equipement",
+    "niveau": 15,
+    "prix": 310,
+    "texte": "Il ronronne quand on le regarde avec amour. Il se cache quand on le regarde avec une cuillère.",
+    "icone": { "forme": "mascotte", "couleurs": ["#D9483B", "#2F6B57"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "fauxFuyant": [2, 3], "victuailles": [17, 26] },
+      "qualite": "soigne",
+      "mascotte": { "dessin": "chaton-gateau" }
+    }
+  },
+  {
+    "id": "lettre-a-la-corporation",
+    "nom": "Lettre à la Corporation",
+    "texte": "Quatre phrases, très claires. Huit personnes vont les améliorer.",
+    "type": "quete",
+    "niveau": 12,
+    "prix": 0,
+    "icone": { "forme": "lettre", "couleurs": ["#F4EAD2", "#2F6B57"] }
+  },
+  {
+    "id": "huile-de-coude",
+    "nom": "Huile de coude",
+    "texte": "Première pression. Il suffit de frotter, et de croire en soi.",
+    "type": "quete",
+    "niveau": 12,
+    "prix": 0,
+    "icone": { "forme": "fiole", "couleurs": ["#E3BE62", "#B5443A"] }
+  },
+  {
+    "id": "petit-pain-presse",
+    "nom": "Petit pain pressé",
+    "texte": "Tout part comme des petits pains. Lui, il part comme lui-même.",
+    "type": "consommable",
+    "niveau": 1,
+    "prix": 2,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#D9483B", "#E8D3A8"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 12 }], "parCombat": 3 }
+  },
+  {
+    "id": "soupe-a-l-oseille",
+    "nom": "Soupe à l'oseille",
+    "texte": "On n'en a jamais assez. Ceux qui en ont plein leur bol disent que ça ne fait pas le bonheur.",
+    "type": "consommable",
+    "niveau": 13,
+    "prix": 18,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#D9483B", "#E8D3A8"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 142 }] }
+  },
+  {
+    "id": "tourte-aux-potins",
+    "nom": "Tourte aux potins",
+    "texte": "Chacun y remet une couche. À la fin, on ne sait plus ce qu'il y avait dedans.",
+    "type": "consommable",
+    "niveau": 15,
+    "prix": 40,
+    "icone": { "forme": "tarte", "couleurs": ["#D9483B", "#E8D3A8"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "coupDeMaitre", "valeur": 3, "minutes": 12 }] }
+  },
+  {
+    "id": "blouse-du-lundi",
+    "nom": "Blouse du lundi",
+    "type": "equipement",
+    "niveau": 14,
+    "prix": 290,
+    "texte": "Elle soupire quand on l'enfile. Le vendredi, elle chante.",
+    "icone": { "forme": "blouse", "couleurs": ["#D9483B", "#E8D3A8"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "E": [3, 5], "T": [3, 5], "victuailles": [35, 53] },
+      "qualite": "soigne",
+      "apparence": { "forme": "blouse", "couleurs": ["#D9483B", "#E8D3A8"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "rouleau-de-printemps",
+    "nom": "Rouleau de printemps",
+    "type": "equipement",
+    "niveau": 15,
+    "prix": 310,
+    "texte": "Frais, léger, croquant. L'hiver, il ne répond plus.",
+    "icone": { "forme": "rouleau", "couleurs": ["#D9483B", "#E8D3A8"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "S": [11, 17], "levure": [2, 3] },
+      "qualite": "soigne",
+      "apparence": { "forme": "rouleau", "couleurs": ["#D9483B", "#E8D3A8"] },
+      "outil": {
+        "famille": "rouleau",
+        "attaque": {
+          "id": "rouleau-de-printemps.coup-de-rouleau",
+          "nom": "Coup de rouleau",
+          "emplacement": 0,
+          "niveau": 15,
+          "element": "S",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "travers", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "S", "puissance": 2 }],
+          "texte": "Un aller-retour bien à plat."
+        }
+      }
+    }
+  }
+]

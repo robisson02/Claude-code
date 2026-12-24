@@ -1,0 +1,28 @@
+{
+  "boss": {
+    "element": "S", "faible": "F", "famille": "horloge", "comportement": "colle", "victuailles": 12, "degats": 2.6, "cm": 9, "pas": 3, "ouverture": 1.2, "rideau": 1.2, "fauxFuyant": 1,
+    "conservation": { "S": 15, "F": -10 },
+    "texte": "Un gnome haut comme trois pommes, sur un métronome haut comme trois étages. Il n'a jamais été en retard de sa vie, et on ne l'a jamais invité nulle part.",
+    "repliques": ["Et un, et deux, et tu traînes !", "Le silence aussi, ça se joue en mesure.", "En retard ? Moi ? Retire ça. Vite."],
+    "sorts": [
+      "Coup de baguette | 3 cm, 1-2 : degats 1 | Une baguette de chef d'orchestre. Celle du boulanger, au moins, il en serait resté un bout.",
+      "Plus vite que ça ! | 3 cm, 2-6, 1 par tour : degats 0.8 + retire 1 cm | Il te presse de loin : tu perds 1 CM à ton prochain tour. Il appelle ça « encourager ».",
+      "Fausse note | 2 cm, 1-5, relance 2 : degats 0.4 + pousse 1 | Un couac si franc que tu recules d'une case, même si tu retenais le balancier."
+    ],
+    "gardes": [["minute-rit", [0, 1, 1, 2]], ["brioche-stressee", [0, 0, 1, 2]]],
+    "phases": [
+      ["Et un, et deux", "Le balancier se met à battre, et tes pieds suivent tout seuls.", "Ton premier sort tombe sur le tic : ses dégâts comptent double. Le deuxième tombe sur le tac : moitié moins. Et ainsi de suite. « Taper du pied » (1 CM) laisse passer le tac."],
+      ["À contretemps", "Il remonte son ressort à l'envers, et il rit en mesure !", "Maintenant, ton tour commence sur le tac. Ouvre avec un sort d'aide, ou tape du pied, et garde ton gros coup pour le tic. Le balancier passe aussi plus souvent."]
+    ],
+    "conseils": [
+      "Le tic est fait pour frapper, le tac pour aider : un soin, un bouclier ou un bond y valent autant qu'ailleurs. Rien à jouer ? Tape du pied, 1 CM.",
+      "Le balancier balaie les cases rouges une manche après. Écarte-toi, ou retiens-le (2 CM) sur la rangée du milieu : seul, un artisan suffit ; à deux ou trois, il en faut deux ; à quatre, trois. Coincé, il ne fait plus que tic pendant deux manches.",
+      "Rallume un four pour 2 CM, juste à côté, ou de loin avec un sort Flambée. Finis ton tour dans sa chaleur : tu reprends des Victuailles."
+    ],
+    "defis": [
+      "Le sens du rythme | Vaincre sans blesser un seul monstre sur le tac. | mecanique sens-du-rythme",
+      "Arrêt du balancier | Bloquer le balancier deux fois dans le même combat. | mecanique deux-blocages",
+      "Tous au four | Rallumer tous les fours de la salle avant de le vaincre. | mecanique tous-les-fours"
+    ]
+  }
+}
