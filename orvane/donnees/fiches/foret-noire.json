@@ -12,7 +12,7 @@
       "texte": "Ronde comme une cerise, et le noyau toujours prêt. Elle te vise entre les deux yeux, puis elle les trouve très jolis.",
       "repliques": ["Hou ! … Il te va bien, ce tablier."],
       "sorts": [
-        "Coup de noyau | 3 cm, 1-6 ligne : degats | Tout droit, jusqu'à six cases. Un pas de côté, et elle ne sait plus viser.",
+        "Coup de noyau | 3 cm, 1-6 ligne : degats | Tout droit, jusqu'à six cases. En biais, elle n'a jamais su viser.",
         "Cerise flambée | 3 cm, 2-5, croix 1, relance 2 : degats 0.6 + pose nappe croix 1 2t debut : degats 0.5 | Elle met le feu à une croix de cases. Pendant deux tours, qui y commence son tour se brûle encore.",
         "« C'est chouette ! » | 2 cm, 1-5, cible allie, relance 2 : +25 levure 2t | Elle fait un compliment à un ami : il frappe 25 % plus fort pendant deux tours. Personne ne lui avait jamais dit ça."
       ]
@@ -22,7 +22,7 @@
       "repliques": ["GROIN ! (Un peu de crème s'envole.)"],
       "sorts": [
         "Crème de brute | 3 cm : degats | Trente kilos, tout en douceur, dans l'estomac.",
-        "Cerise sur le groin | 3 cm, contact ligne, ligne 3, relance 2 : degats + pousse 2 | Il charge tout droit : sur quatre cases, tout le monde prend le coup et recule de deux. Ne vous rangez pas en file.",
+        "Cerise sur le groin | 3 cm, contact ligne, ligne 3, relance 2 : degats + pousse 2 | Il charge tout droit : sur quatre cases, tout le monde prend le coup et recule de deux. Pour une fois, ne fais pas la queue.",
         "Monter en chantilly | 2 cm, soi, allies, relance 3, priorite 2 : bouclier 2.5 2t + -1 pas 2t | Il double de volume : un énorme bouclier, et 1 Pas de moins. Ne tape pas dedans, va voir ailleurs : dans un tour, c'est retombé."
       ]
     },
@@ -32,7 +32,7 @@
       "sorts": [
         "Coup de courge | 3 cm, 3 par tour : degats + attendri 2t | Elle griffe, et elle attendrit : 10 de Conservation de moins pendant deux tours. Elle appelle ça préparer la viande.",
         "Lune rousse | 1 cm, soi, attente 2, relance 3, priorite 2 : gain-cm 4 + +1 pas 1t | Tous les trois tours, c'est la pleine lune : elle gagne 1 Pas, et de quoi frapper une fois de plus. Compte les nuits.",
-        "Cri-trouille | 2 cm, soi, rond 2 sans-centre, relance 3 : degats 0.4 + -20% degats 2t | Elle hurle. À deux cases, ça secoue, et les mains tremblent : 20 % de dégâts en moins pendant deux tours. Écoute-la de plus loin."
+        "Cri-trouille | 2 cm, soi, rond 2 sans-centre, relance 3 : degats 0.4 + -20% degats 2t | Elle hurle. Qui est à deux cases ou moins prend le coup, et perd 20 % de dégâts pendant deux tours. Écoute-la de plus loin."
       ]
     },
     "coucoulis": {
@@ -159,7 +159,7 @@
       "adieu": "Voilà mes papiers. (Lui donner une feuille.)"
     },
     "igor-gonzola": {
-      "accueil": "(Un grincement terrible.) Pardon. C'était moi. La porte, elle, est huilée tous les lundis.",
+      "accueil": "(Un grincement terrible.) Pardon. C'était un sourire. La porte, elle, est huilée tous les lundis.",
       "libere": "(Il grince.) Un ticket, une luge. (Il grince encore.) Non, là, ce n'est pas le genou. C'est que je suis content.",
       "bavardages": [
         ["Comment s'ouvrent les volets ?", "Chacun a son cordon. Attends que le Comte passe juste devant, et tire : il en perd son tour. Moi, je n'aurai rien vu. Ni rien entendu, avec mon genou."],
@@ -183,14 +183,14 @@
       "adieu": "Il a un roi dans sa manche."
     },
     "fausse-mere-grand": {
-      "nom": "La Mère-Grand", "titre": "un peu enrouée", "carte": "bois-gourmand", "dessin": "tete-de-gondole", "quand": "quete chapitre encours e2",
+      "nom": "Une Mère-Grand", "titre": "un peu enrouée", "carte": "bois-gourmand", "dessin": "tete-de-gondole", "quand": "quete chapitre encours e2",
       "accueil": [
         "(Un lit qui grince. Un bonnet de nuit. Une couverture tirée très haut.) Tire la chevillette, la remise cherra !",
         "> Mère-Grand, comme tu as de grands rayons !",
         "C'est pour mieux te vendre, mon enfant !",
         "> Comme tu as une longue rame !",
-        "C'est pour mieux te mener en bateau, mon enfant ! (Elle tousse. Trois petites boîtes tombent du lit, et se relèvent.) … Ce n'est rien. C'est l'âge.",
-        "> Tu n'es pas une Mère-Grand. Tu es une Grande Surface ! {combat tete-de-gondole, lot-de-trois x3}"
+        "C'est pour mieux te mener en bateau, mon enfant ! (Elle tousse. Deux Lots-de-Trois tombent du lit, et y remontent très vite.) … Ce n'est rien. C'est l'âge.",
+        "> Tu n'es pas une Mère-Grand. Tu es une Grande Surface ! {combat tete-de-gondole, lot-de-trois x2}"
       ],
       "adieu": "(Refermer la porte, tout doucement.)"
     },
@@ -204,8 +204,8 @@
       "accueil": [
         "(Trois heures du matin. Il t'a gardé une place sur la branche.) Quelqu'un est VENU ! … Chut. Écoute.",
         "> (Écouter.)",
-        "(Bip. Bip. Bip. Trois Marges-Arrière sortent du bois, à reculons, un carton sur le dos.) Tu les vois ? Tu les vois, toi aussi ?",
-        "> Je les vois. Et on ne livre plus ! {combat marge-arriere x3}"
+        "(Bip. Bip. Bip. Deux Marges-Arrière sortent du bois, à reculons, un carton sur le dos. Un Produit-d'Appeau les guide au sifflet.) Tu les vois ? Tu les vois, toi aussi ?",
+        "> Je les vois. Et on ne livre plus ! {combat marge-arriere x2, produit-d-appeau}"
       ],
       "adieu": "Je reviens avec une lanterne."
     },
@@ -227,7 +227,7 @@
       "> Avec quoi ?",
       "(Il soulève un torchon. Mille deux cent six queues de cerises, bien comptées. Et rien au bout.) Tu vois ? Je n'ai rien dit.",
       "> Tout l'été, pour des queues de cerises…",
-      "Mère-Grand saurait quoi faire. Elle a de l'instruction, et un grand couteau. Voilà sa galette, et son petit pot de beurre. Moi, je ne peux pas y aller, c'est plein d'inconnus. Toi, tu en fais déjà partie.",
+      "Mère-Grand saurait quoi faire. Voilà sa galette, et son petit pot de beurre. Moi, je ne peux pas y aller : la forêt est pleine d'inconnus. Toi, tu en fais déjà partie.",
       "> J'y vais. Et je ne parle à personne.", "> Moi non plus, je ne parle pas aux inconnus."
     ],
     "encours": "Je ne te demande pas où tu en es. (Il se met sur la pointe des pattes, pour mieux ne pas te le demander.)",
@@ -257,6 +257,7 @@
           "> (Prendre le petit pot de beurre.) {donner petit-pot-de-beurre}"
         ] },
       { "faire": "rapporter petit-pot-de-beurre a igor-gonzola", "texte": "À Ça-Sent-le-Sapin, donner le petit pot de beurre à Igor Gonzola, de la part de Mère-Grand. Il comprendra. Ensuite, lui emprunter son pied-de-biche.",
+          "attend": "(Il renifle.) J'ai cru sentir du beurre. … Non ? Pardon. C'était un espoir.",
         "dit": [
           "(La grille s'ouvre, dans un grincement à réveiller un mort.) Chut ! Pardon. C'était le genou gauche.",
           "> De la part de Mère-Grand. (Tendre le petit pot.)",
@@ -282,7 +283,7 @@
     {
       "niveau": 56,
       "offre": [
-        "> Pourquoi sonnent-elles toutes en même temps ?",
+        "> Pourquoi tes pendules sonnent-elles la nuit ?",
         "Mes coucous sont en grève ! Toutes les nuits, à trois heures, tous ensemble ! Plus personne ne dort. (Crac.) Moi, je mange. Ça m'angoisse.",
         "> Que réclament-ils ?",
         "Je n'ai pas osé demander. J'ai mangé le toit du meneur, la semaine dernière. Juste un copeau. (Un silence.) Mais c'était un copeau porteur.",
@@ -301,7 +302,7 @@
             "(Il regarde ses pattes.) Personne. (Tout bas.) … Coucou.",
             "> Cette nuit, je viens."
           ] },
-        { "faire": "tuer marge-arriere x3", "texte": "Se lever à trois heures du matin. Attendre les cartons à La Coulée Douce avec le meneur, et arrêter les trois Marges-Arrière qui les livrent à reculons." },
+        { "faire": "tuer marge-arriere x2", "texte": "Se lever à trois heures du matin. Attendre les cartons à La Coulée Douce avec le meneur, et arrêter les deux Marges-Arrière qui les livrent à reculons." },
         { "faire": "parler justin-copeau", "texte": "Rapporter un des cartons à Justin Copeau. Il est tiède, il ne pèse rien, et un rai de lumière passe sous le rabat.",
           "dit": [
             "(L'atelier est noir. Sur le carton : « Lumière du jour, premier choix. À livrer sous la montagne, au pied de l'éclair. Ne pas ouvrir la nuit. »)",

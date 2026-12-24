@@ -9,6 +9,7 @@ import { artisanActif } from './compte';
 import { expliquer } from './conditions';
 import { RACHAT } from './constantes';
 import { recevoir, signalerPour } from './evenements';
+import { voletsBaisses } from './implantation';
 import { creerObjets, defObjet, mettreAuSac, prixObjet, ranger, sortir } from './objets';
 import { QUANTITE_INVALIDE, compteCourant, entier, quantite, refus } from './outils';
 import { changement, grouper } from './signaux';
@@ -36,11 +37,12 @@ const cleStock = (boutique: string, ref: string): string => `stock:${boutique}:$
 const PAS_ASSEZ = (cout: number, ble: number): string => `Il faut ${nombre(cout)} Blé, tu en as ${nombre(ble)}.`;
 
 function etal(b: BoutiqueDef, compte: Compte | null, artisan: Artisan | null): Article[] {
+  const volets = compte && artisan ? voletsBaisses(compte, artisan, b.id) : null;
   return b.articles.flatMap(a => {
     const def = defObjet(a.objet), prix = entier(a.prix ?? def?.prix, 0);
     if (!def || !prix) return [];
     const stock = a.stock ? Math.max(0, a.stock - (compte ? duJour(compte, cleStock(b.id, a.objet)) : 0)) : null;
-    const raison = (compte && artisan ? expliquer(a.condition, compte, artisan) : null) ?? (stock === 0 ? 'Tout est vendu. Le marchand en aura d\'autres demain.' : null)
+    const raison = volets ?? (compte && artisan ? expliquer(a.condition, compte, artisan) : null) ?? (stock === 0 ? 'Tout est vendu. Le marchand en aura d\'autres demain.' : null)
       ?? (artisan && artisan.ble < prix ? PAS_ASSEZ(prix, artisan.ble) : null);
     return [{ objet: def, prix, stock, possible: !raison, ...(raison ? { raison: refus(raison).raison } : {}) }];
   });
@@ -58,7 +60,7 @@ export function acheter(compte: Compte, artisan: Artisan, id: string, ref: strin
   if (!combien) return refus(QUANTITE_INVALIDE);
   const a = etal(b, compte, artisan).find(x => x.objet.id === ref), condition = b.articles.find(x => x.objet === ref)?.condition;
   if (!a) return refus('Ce marchand ne vend pas cet objet.');
-  const non = expliquer(condition, compte, artisan);
+  const non = voletsBaisses(compte, artisan, id) ?? expliquer(condition, compte, artisan);
   if (non) return refus(non);
   if (a.stock !== null && a.stock < combien) return refus(a.stock ? `Il n'en reste que ${a.stock} aujourd'hui.` : a.raison!);
   const cout = a.prix * combien;
@@ -68,6 +70,7 @@ export function acheter(compte: Compte, artisan: Artisan, id: string, ref: strin
     if (a.stock !== null) ajouterDuJour(compte, cleStock(id, ref), combien);
     recevoir(compte, artisan, creerObjets(ref, combien));
     changement('achat', artisan);
+    signalerPour(compte, [artisan], { type: 'compteur', compteur: 'achats', n: 1 });
     return { ok: true };
   });
 }

@@ -3,6 +3,7 @@ import { systeme } from '../../systeme';
 import { CONST } from '../../combat/constantes';
 import { D } from '../../donnees';
 import { jeu } from '../../noyau/jeu';
+import { deQui } from '../../noyau/textes';
 import { iconeUi } from '../../rendu/icones';
 import { SERVICE_DU_SOIR } from '../../systeme/constantes';
 import { bleRecu } from '../../systeme/niveaux';
@@ -51,7 +52,7 @@ definirPanneau<{ donjon: string }>({
     // La clé
     const cle = D.existe('objet', d.cle) ? D.objet(d.cle) : null, porteur = cle ? tous.find(a => systeme.compter(a, d.cle) > 0) : undefined, pistes = cle && !porteur ? ouTrouver(compte, moi, d.cle).slice(0, 3) : [];
     const serrure = !cle || ici ? null : h('section', null, titreSection('La clé'), h('div.cle', { class: porteur ? 'cle--la' : '' }, caseObjet(cle, { taille: 58, grise: !porteur, clic: () => voirObjet(d.cle) }),
-      h('p', null, h('strong', null, fr(cle.nom)), porteur ? pastille(tous.length > 1 && porteur !== moi ? `Dans le sac de ${porteur.nom}` : 'Dans ton sac', 'ok') : pastille('Il te la faut pour entrer', 'non'), h('small', null, 'Elle se casse dans la serrure : une clé, une visite.'))),
+      h('p', null, h('strong', null, fr(cle.nom)), porteur ? pastille(tous.length > 1 && porteur !== moi ? `Dans le sac ${deQui(porteur.nom)}` : 'Dans ton sac', 'ok') : pastille('Il te la faut pour entrer', 'non'), h('small', null, 'Elle se casse dans la serrure : une clé, une visite.'))),
       pistes.length ? h('div.pistes', null, pistes.map(p => ligne({ icone: p.icone, titre: p.titre, detail: p.detail.replace(/(niveau) (\d+) à (\d)/, '$1\u00a0$2\u00a0à\u00a0$3'), ...(p.panneau ? { clic: () => void ouvrirPanneau(p.panneau!, p.props) } : {}) }))) : null);
 
     // Le Service du soir
@@ -70,7 +71,7 @@ definirPanneau<{ donjon: string }>({
       return h('li', { class: fait ? 'fait' : '' }, h('span.epreuves__etoile', null, iconeUi('ui-xp', 34)), h('div', null, h('strong', null, fr(x.nom), h('span.lu', null, fait ? ', réussi' : '')), h('p', null, fr(x.texte))));
     }))) : null;
     // La première victoire se récompense une fois par artisan
-    const p = d.premierPassage, recu = !!compte.compteurs[`passage:${d.id}:${moi.id}`], premiere = !recu ? h('section', null, titreSection(tous.length > 1 ? `Première victoire de ${moi.nom}` : 'Pour ta première victoire'),
+    const p = d.premierPassage, recu = !!compte.compteurs[`passage:${d.id}:${moi.id}`], premiere = !recu ? h('section', null, titreSection(tous.length > 1 ? `Première victoire ${deQui(moi.nom)}` : 'Pour ta première victoire'),
       cadeaux({ ...p, ...(p.ble ? { ble: bleRecu(compte, p.ble) } : {}) }), h('p.note', null, 'Et une pièce de la panoplie du boss, c’est promis.')) : null;
 
     c.corps.append(h('div.deux', null, h('div', null, entree, h('p.bete-texte', null, fr(d.texte))), h('div', null, reprise, h('section', null, titreSection('Le parcours'), salles), serrure, soir, defis, premiere)));

@@ -125,6 +125,9 @@ export const SERVICE_DU_SOIR = { max: 3, gains: 0.15, butin: 0.25 };
 /** Livrer la Commande du jour : la moitié du prix des objets en plus, et l'XP de deux combats. */
 export const COMMANDE_DU_JOUR = { ble: 1.5, combats: 2, joursGardes: 400 };
 
+/** L'Implantation : brindilles d'un nid fini, ce qu'il gagne par jour de jeu, et ce que lui retire chaque geste du marché, une fois par jour. */
+export const IMPLANTATION = { plein: 100, parJour: 10, gestes: { fabriquer: 2, vendre: 2, acheter: 2, livrer: 4 } };
+
 // ---------------------------------------------------------------------------------------------------------------------
 // Service sans fin, Concours des Halles
 // ---------------------------------------------------------------------------------------------------------------------

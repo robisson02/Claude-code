@@ -17,10 +17,18 @@
           "texte": "On avance de nénuphar en nénuphar. Chacun porte un prix, et s'enfonce un peu quand on le lit."
         },
         "groupes": [
-          ["lot-de-trois", "poule-ardente"],
-          ["lot-de-trois", "poule-ardente", "coq-a-l-ane", "lot-de-trois"],
-          ["lot-de-trois", "poule-ardente", "coq-a-l-ane", "lot-de-trois", "dindon-de-la-farce", "poule-mouillee"],
-          ["lot-de-trois", "poule-ardente", "coq-a-l-ane", "lot-de-trois", "dindon-de-la-farce", "poule-mouillee", "promo-flash"]
+          ["lot-de-trois", "dindon-de-la-farce", "poule-mouillee"],
+          ["lot-de-trois", "dindon-de-la-farce", "poule-mouillee", "coq-a-l-ane"],
+          ["lot-de-trois", "dindon-de-la-farce", "poule-mouillee", "coq-a-l-ane", "lot-de-trois", "dindon-de-la-farce"],
+          [
+            "lot-de-trois",
+            "dindon-de-la-farce",
+            "poule-mouillee",
+            "coq-a-l-ane",
+            "lot-de-trois",
+            "dindon-de-la-farce",
+            "poule-mouillee"
+          ]
         ]
       },
       {
@@ -33,10 +41,10 @@
           "texte": "Tout ce que tu as perdu un jour est ici : le parapluie, la petite cuillère, la chaussette gauche. Ils font semblant de ne pas te reconnaître."
         },
         "groupes": [
-          ["promo-flash", "poule-mouillee", "coq-a-l-ane"],
-          ["promo-flash", "poule-mouillee", "coq-a-l-ane", "poule-mouillee"],
-          ["promo-flash", "poule-mouillee", "coq-a-l-ane", "poule-mouillee", "lot-de-trois", "dindon-de-la-farce"],
-          ["promo-flash", "poule-mouillee", "coq-a-l-ane", "poule-mouillee", "lot-de-trois", "dindon-de-la-farce", "promo-flash"]
+          ["promo-flash", "coq-a-l-ane", "dindon-de-la-farce"],
+          ["promo-flash", "coq-a-l-ane", "dindon-de-la-farce", "poule-mouillee"],
+          ["promo-flash", "coq-a-l-ane", "dindon-de-la-farce", "poule-mouillee", "lot-de-trois", "coq-a-l-ane"],
+          ["promo-flash", "coq-a-l-ane", "dindon-de-la-farce", "poule-mouillee", "lot-de-trois", "coq-a-l-ane", "promo-flash"]
         ]
       },
       {
@@ -49,18 +57,10 @@
           "texte": "L'étang est donné, c'est écrit dessus. C'est la sortie qui est payante."
         },
         "groupes": [
-          ["marge-arriere", "poule-mouillee", "dindon-de-la-farce"],
-          ["marge-arriere", "poule-mouillee", "dindon-de-la-farce", "caille-ou"],
-          ["marge-arriere", "poule-mouillee", "dindon-de-la-farce", "caille-ou", "poule-ardente", "poule-ardente"],
-          [
-            "marge-arriere",
-            "poule-mouillee",
-            "dindon-de-la-farce",
-            "caille-ou",
-            "poule-ardente",
-            "poule-ardente",
-            "dindon-de-la-farce"
-          ]
+          ["marge-arriere", "poule-ardente"],
+          ["marge-arriere", "poule-ardente", "caille-ou", "poule-ardente"],
+          ["marge-arriere", "poule-ardente", "caille-ou", "poule-ardente", "poule-mouillee", "dindon-de-la-farce"],
+          ["marge-arriere", "poule-ardente", "caille-ou", "poule-ardente", "poule-mouillee", "dindon-de-la-farce", "lot-de-trois"]
         ]
       }
     ],

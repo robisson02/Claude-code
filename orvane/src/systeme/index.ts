@@ -20,6 +20,7 @@ import { conditionsPortees, desequiper, equiper, equiperMeilleur, meilleurEquipe
 import { repasDe } from './etendu';
 import { ajouterObjet, recevoir, rencontrer, signaler } from './evenements';
 import { finDeCombat } from './fin-de-combat';
+import { combatImplantation, implantation } from './implantation';
 import { coupDoeil, fabriquer, metier, niveauMetier, peutRecolter, progresMetier, recettes, recolter, xpRecette } from './metiers';
 import { gagnerXp, progresNiveau } from './niveaux';
 import { compter, creerObjets, marquerVus, objet, prixObjet, qualiteJet, retirerObjet, statsObjet, tirerObjet } from './objets';
@@ -63,7 +64,7 @@ const enPlus = {
   arriver, allumerFour, voyagerParFour, retourAuFour, lieuDeRepos, avancerTemps,
   visite, difficulteOuverte, sortirDonjon, combatDonjon,
   livrerCommande, bonusDuJour, ficheDuJour,
-  serviceSansFin, commencerService, choisirService, combatService, arreterService, concours, combatConcours
+  serviceSansFin, commencerService, choisirService, combatService, arreterService, concours, combatConcours, implantation, combatImplantation
 };
 
 export const systeme = { ...contrat, ...enPlus };

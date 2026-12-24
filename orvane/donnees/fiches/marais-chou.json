@@ -226,6 +226,7 @@
       "« Bouh. » C'est idiot, mais ça marche : plus personne ne sort. Trouve Gaston, à l'Embarcad'Herbes. Il l'a peut-être vu passer, et il a une barque.",
       "> J'y vais. (Au radis :) Merci quand même.", "> Le radis n'a qu'à y aller."
     ],
+    "tot": "À une botte de radis. (Il écoute.) Elle dit que tu n'es pas de saison. Reviens, elle change souvent d'avis.",
     "encours": "(Il lève un doigt, sans se retourner.) Chut. La laitue réfléchit.",
     "etapes": [
       { "faire": ["parler gaston-ragoudin", "visiter legubrumes"], "texte": "À l'Embarcad'Herbes, demander une place dans la barque de Gaston Ragoûdin, jusqu'aux Légubrumes. Et ne pas parler au batelier pendant qu'il rame.",
@@ -235,7 +236,7 @@
           "Un grand, plein de paille, qui crie ? (Crac. Il croque sa perche.) Droit dans les Légubrumes. Il perd ses brins partout, et les Brocolins les ramassent à tâtons.",
           "> Tu m'emmènes ?",
           "(Il se lève. Quand il est debout, il ne parle plus. Il te montre la barque, du menton.)",
-          ">! On arrive quand ? | (Il s'arrête. Il s'assied.) Quand on ne me demande pas quand on arrive. (Crac. Il se relève.)", "> (Embarquer. Se taire.) {voyager legubrumes}"
+          ">! On arrive quand ? | (Il s'arrête. Il s'assied.) Quand on ne me demande pas quand on arrive. (Crac. Il se relève.) | (Se taire, au rythme de l'eau.)", "> (Embarquer. Se taire.) {voyager legubrumes}"
         ] },
       { "faire": "rapporter brin-de-paille x3 a compagnon-du-tour", "texte": "Reprendre aux Brocolins-Maillards trois brins de paille, et suivre la piste au sud des Légubrumes, jusqu'aux Plates-Bandes. Quelqu'un la suit déjà. Depuis hier.",
         "attend": "Bonjour ! … (Il fait le tour du chou.) Bonjour ! … Il y a du monde, sur cette route.",
@@ -254,7 +255,7 @@
       { "faire": "parler navet-tout-seul",
         "dit": [
           "RAAAH ! (Un Navet-tueur, au milieu du champ. Il tremble si fort que ses serpettes font « ding ».) … Raah ?",
-          ">! (Crier plus fort.) | (Tu cries. Il crie. Au loin, un chou crie aussi, par politesse. On n'avance pas.)", "> Bonjour. Tu as bien dormi ?",
+          ">! (Crier plus fort.) | (Tu cries. Il crie. Au loin, un chou crie aussi, par politesse. On n'avance pas.) | (Remercier le chou.)", "> Bonjour. Tu as bien dormi ?",
           "(Il ouvre la bouche. Il la referme. Il réfléchit. Dans un navet, ça résonne un peu.)",
           "> (Attendre poliment la réponse.)",
           "… Non. (Une toute petite voix.) La nuit, le grand monsieur crie. Alors, on crie aussi. Pour avoir l'air nombreux.",
@@ -296,6 +297,7 @@
         "Le loup. Il a le mal de mer. (Crac.) Et en face, deux Crapotirons se sont assis sur le ponton, la bouche ouverte. Ils attendent la chèvre.",
         "> Je m'occupe du ponton. Et du loup.", "> Et si on mangeait le chou ?"
       ],
+      "tot": "(Il s'assied.) Un gros. Trop gros pour toi. (Il se relève. La conversation est finie.)",
       "encours": "(Il compte sur ses doigts.) La chèvre, je reviens, le loup, je ramène la chèvre… (Crac.) Tu m'as fait perdre le fil.",
       "etapes": [
         { "faire": "tuer crapotiron x2", "texte": "Dégager le ponton : deux Crapotirons y attendent la chèvre, la bouche ouverte." },
@@ -304,7 +306,7 @@
             "(Assis au bout du quai, il serre un seau contre lui.) D'habitude, je suis rouge.",
             "> Regarde l'horizon. Ça aide.",
             "(Il regarde l'horizon. L'horizon penche. Il regarde le chou. Le chou a meilleure mine que lui.) Je ferai le tour à pied. Un loup, ça marche.",
-            ">! La chèvre dit que tu as peur. | (Il se lève, très digne. Il se rassied.) … Elle est observatrice.", "> Tu n'as pas une petite faim ?",
+            ">! La chèvre dit que tu as peur. | (Il se lève, très digne. Il se rassied.) … Elle est observatrice. | Je retire. Elle aussi.", "> Tu n'as pas une petite faim ?",
             "FAIM ? (Il plaque les deux pattes sur sa gueule.) Ne me parle plus de manger. Plus jamais. Même pas d'herbe.",
             "> Alors, la chèvre peut monter avec toi.",
             "(Un silence. On entend quelque chose tourner dans sa tête. Dans celle de la chèvre aussi.) … Elle me tiendrait le seau ?",
@@ -329,6 +331,7 @@
         "Ah, ça. (Elle referme le livre.) Si je te le dis, tu vas regarder l'heure.",
         "> Bon. Je vais faire le poireau.", "> J'attends de savoir qui c'est."
       ],
+      "tot": "Ton nom, dans mon livre. (Elle tourne une page. Puis une autre.) Tu y es. Mais c'est plus loin.",
       "encours": "Attendre, ça se fait sans bouger. Là, par exemple, tu bouges.",
       "etapes": [
         { "faire": "parler pancarte-du-canal", "texte": "Aux Plates-Bandes, attendre quelqu'un au bord du canal. On ne sait pas qui. On ne sait pas quand. Ne pas bouger.",
@@ -336,7 +339,7 @@
             "(Le canal. Des lentilles d'eau. Personne.)",
             "> (Attendre.)",
             "(Une barque passe, avec trois salades endormies. Elle repasse, dans l'autre sens. Elles n'ont pas bougé. Toi non plus.)",
-            ">! (Regarder l'heure.) | (C'est la même que tout à l'heure. Elle a l'air contente de te revoir.)", "> (Attendre mieux.)",
+            ">! (Regarder l'heure.) | (C'est la même que tout à l'heure. Elle a l'air contente de te revoir.) | (Lui faire un petit signe.)", "> (Attendre mieux.)",
             "(Une libellule se pose sur ton chapeau. Elle s'endort. Tu n'oses plus éternuer. Ça dure longtemps, et ce n'est pas désagréable.)",
             "> (Attendre encore, mais pour le plaisir.)",
             "(Quelqu'un s'installe à côté de toi. C'est un poireau. Il regarde l'eau, lui aussi.) … Pardon pour le retard. J'ai des racines.",
@@ -363,6 +366,7 @@
         "Un navet dit bonjour aux gens. (Il baisse la voix.) On ne me croit plus beaucoup, en ce moment. Tu irais voir, pour moi ?",
         "> J'y vais. Dans cet ordre-là.", "> Et moi, j'ai vu un colporteur se taire."
       ],
+      "tot": "D'abord, la verte : tu reviendras. Ensuite, la pas mûre : … (Il te tâte le coude.) C'est toi. Repasse.",
       "encours": "Alors ? C'était vert ? (Il n'attend pas la réponse.) C'était vert. Je le savais.",
       "etapes": [
         { "faire": "parler poireau-danseur", "texte": "Sur la Chou-Route, vérifier la première histoire : un poireau qui danse.",
@@ -377,7 +381,7 @@
         { "faire": "parler chou-chanteur", "texte": "Au Chou-lossal, vérifier la deuxième histoire : un chou qui chante.",
           "dit": [
             "« À la claire fontaiiine… » (Ça vient bien du chou. Une belle voix grave. Un peu baveuse.)",
-            ">! Bravo ! | (Le chou tousse, très flatté. Il reprend deux tons plus haut. On n'a plus le droit de l'interrompre.)", "> (Faire le tour du chou.)",
+            ">! Bravo ! | (Le chou tousse, très flatté. Il reprend deux tons plus haut. On n'a plus le droit de l'interrompre.) | (Applaudir sans faire de bruit.)", "> (Faire le tour du chou.)",
             "(Derrière, assis dans une flaque, un Crapotiron. Il tient sa partition à l'envers. Il rougit. Sur un potiron, il faut avoir l'œil.)",
             "> C'était toi ?",
             "(Il pose un doigt palmé sur sa bouche. Devant les copains, il ne fait que « croâ ».)",
@@ -406,6 +410,7 @@
         "De la septième feuille du Chou-lossal. Quelque chose, derrière, fait « toc ». J'y suis allé, hier. J'ai compté jusqu'à deux, et je suis rentré.",
         "> Je compterai jusqu'à sept.", "> Toc, toc. (Il s'évanouit.)"
       ],
+      "tot": "AAAH ! (Il tombe du poteau.) … Pas encore ! Pas tout de suite ! Préviens, la prochaine fois !",
       "encours": "Ça a fait « toc ». Et puis plus rien. C'est le « plus rien » qui m'inquiète.",
       "etapes": [
         { "faire": "parler septieme-feuille", "texte": "Au Chou-lossal, compter les feuilles jusqu'à la septième, et regarder derrière. Sans faire de bruit.",
@@ -413,7 +418,7 @@
             "(Première feuille. Deuxième. Troisième. À la quatrième, une brindille : crac. Le Chou-lossal tout entier retient son souffle.)",
             "> (Ôter ses sabots.)",
             "(Cinquième. Sixième, sur la pointe des pieds. Derrière la septième, un œuf violet, tout rond, tout froid.) … Toc.",
-            "> (Le mettre dans sa poche, au chaud.)", ">! Qui est là ? | (Plus un bruit. L'œuf fait semblant d'être un chou.)",
+            "> (Le mettre dans sa poche, au chaud.)", ">! Qui est là ? | (Plus un bruit. L'œuf fait semblant d'être un chou.) | (Faire semblant de partir.)",
             "(Tu redescends les marches de céleri, une par une. Dans ta poche, ça ne fait plus « toc ». Ça fait « crac ». Et puis « cui ».)",
             "> (Ne plus respirer.)",
             "(Une petite tête violette. Elle regarde le chou, le ciel, le monde. Tout lui plaît. Surtout ton bouton de veste, qu'elle arrache, et qu'elle garde.)",

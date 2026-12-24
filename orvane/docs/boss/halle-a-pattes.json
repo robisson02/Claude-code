@@ -1,0 +1,28 @@
+{
+  "boss": {
+    "element": "T", "faible": "S", "famille": "marche", "comportement": "immobile", "victuailles": 6.4, "degats": 3.6, "cm": 9, "pas": 0, "ouverture": 1, "rideau": 1, "fauxFuyant": 0,
+    "conservation": { "T": 15, "S": -10 },
+    "texte": "Un marché couvert monté sur deux pattes de poule. Le matin, ses clients la cherchent ; elle, elle cherche une place où se garer.",
+    "repliques": ["Poussez-vous, je me gare !", "Ouverte tous les jours. Jamais au même endroit.", "Attention à la marche. À la mienne."],
+    "sorts": [
+      "Coup d'ergot | 3 cm : degats 1.1 | Elle gratte le bitume, trouve un vieux ticket de parking, et te le rend avec les ongles.",
+      "Volée de cageots | 3 cm, 2-7, croix 1, 2 par tour : degats 0.9 | Paprika, cumin, cannelle, et le bois des cageots. C'est le bois qui pique le plus.",
+      "Rideau de fer | 2 cm, soi, rond 1 sans-centre, relance 3 : pousse 2 | Elle ferme d'un coup sec, et tout le monde est prié de reculer."
+    ],
+    "gardes": [["bouchon-bougon", [0, 0, 1, 1]], ["piment-peage", [0, 0, 0, 1]]],
+    "phases": [
+      ["Le marché s'en va", "Des empreintes de poule géante se dessinent sur le bitume !", "Elle suit ses empreintes à la manche suivante, et laisse du parking. Frappe plusieurs fois la même patte, et elle s'agenouille."],
+      ["Heure de pointe", "Elle trépigne : elle a une livraison à l'autre bout de la salle !", "Au bout de ses trois cases, elle tourne et repart pour trois autres. Rouvre des étals, ou il ne restera que du parking."]
+    ],
+    "conseils": [
+      "Elle regarde toujours là où elle va marcher. Frappe-la de côté : de face ou de dos, tes coups passent entre les pattes.",
+      "En brigade, mettez-vous tous du même côté : à genoux, elle perd son tour, et tous vos coups portent à plein.",
+      "Garé sur du parking ? Avance d'une case, ou rouvre un étal pour 2 CM. Un sort Terroir en rouvre plusieurs d'un coup."
+    ],
+    "defis": [
+      "À genoux, la halle ! | Fais s'agenouiller la Halle-à-Pattes trois fois dans le même combat. | mecanique trois-genoux",
+      "Jamais garé | Aucun artisan ne finit un tour sur une case de parking. | mecanique jamais-gare",
+      "Jour de marché | Finis le combat avec au moins cinq étals rouverts. | mecanique cinq-etals"
+    ]
+  }
+}

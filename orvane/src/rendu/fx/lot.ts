@@ -86,15 +86,25 @@ class Crayon {
 const crayon = new Crayon();
 export type { Crayon };
 
+/** Étend sur toute la vue une texture qui représente le cadre (x, y, w, h) du monde ; au-delà du cadre, son bord se prolonge. */
+export function etendre(r: Rendu, ctx: Contexte, tex: TextureGL, x: number, y: number, w: number, h: number): void {
+  const cam = ctx.camera!, m = (cam.getViewMatrix(!ctx.useCanvas) as Phaser.GameObjects.Components.TransformMatrix).matrix, v = cam.worldView, x0 = v.x - 40, y0 = v.y - 40, x1 = v.x + v.width + 40, y1 = v.y + v.height + 40;
+  const X = (X: number, Y: number) => m[0]! * X + m[2]! * Y + m[4]!, Y = (X: number, Y: number) => m[1]! * X + m[3]! * Y + m[5]!, u0 = (x0 - x) / w, u1 = (x1 - x) / w, v0 = 1 - (y0 - y) / h, v1 = 1 - (y1 - y) / h, t = 0xffffffff;
+  lotDe(r).batchWithUV(ctx, tex, X(x0, y0), Y(x0, y0), X(x0, y1), Y(x0, y1), X(x1, y0), Y(x1, y0), X(x1, y1), Y(x1, y1), u0, v0, u0, v1, u1, v0, u1, v1, PEINT, t, t, t, t, OPTIONS, 0, 0, 0, 0);
+}
+
 /** Un seul objet dans la liste d'affichage, qui se dessine lui-même. Caché quand il n'a rien à montrer : il ne coûte alors rien. */
 export abstract class Porteur {
   protected readonly porteur: Phaser.GameObjects.Image;
-  constructor(readonly scene: Phaser.Scene, profondeur: number) {
+  /** `horsListe` : il ne se montre pas à l'écran, on le dessine à la main dans une texture. */
+  constructor(readonly scene: Phaser.Scene, profondeur: number, horsListe = false) {
     creerFormes(scene);
-    this.porteur = scene.add.image(0, 0, FORMES, 'halo').setDepth(profondeur).setVisible(false);
+    this.porteur = horsListe ? new Phaser.GameObjects.Image(scene, 0, 0, FORMES, 'halo') : scene.add.image(0, 0, FORMES, 'halo').setDepth(profondeur).setVisible(false);
     this.porteur.addRenderStep((r, _o, ctx) => { const c = ctx as Contexte; if (c.camera) this.dessiner(r as Rendu, c); }, 0);
   }
   protected abstract dessiner(r: Rendu, ctx: Contexte): void;
+  /** L'objet de Phaser, pour le dessiner à la main dans une texture. */
+  get affiche(): Phaser.GameObjects.Image { return this.porteur; }
   montrer(oui: boolean): void { if (this.porteur.visible !== oui) this.porteur.setVisible(oui); }
   detruire(): void { this.porteur.destroy(); }
 }
@@ -102,8 +112,8 @@ export abstract class Porteur {
 /** Une feuille, qui se remplit au crayon : formes calculées et images peintes d'un atlas. */
 export abstract class Feuille extends Porteur {
   private readonly formes: Phaser.Textures.Texture; private readonly peintes: Phaser.Textures.Texture;
-  constructor(scene: Phaser.Scene, profondeur: number, atlas = 'atlas:effets') {
-    super(scene, profondeur);
+  constructor(scene: Phaser.Scene, profondeur: number, horsListe = false, atlas = 'atlas:effets') {
+    super(scene, profondeur, horsListe);
     this.formes = scene.textures.get(FORMES); this.peintes = scene.textures.get(scene.textures.exists(atlas) ? atlas : FORMES);
   }
   protected abstract tracer(c: Crayon): void;

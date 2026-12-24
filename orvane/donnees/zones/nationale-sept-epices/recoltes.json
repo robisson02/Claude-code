@@ -1,0 +1,42 @@
+[
+  {
+    "id": "sesame-ouvre-toi",
+    "nom": "Sésame-ouvre-toi",
+    "metier": "moissonneur",
+    "niveau": 106,
+    "objet": "sesame-ouvert",
+    "dessin": "sesame-ouvre-toi",
+    "repousse": 370,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "badianier-du-campeur",
+    "nom": "Badianier du campeur",
+    "metier": "cueilleur",
+    "niveau": 108,
+    "objet": "anis-a-la-belle-etoile",
+    "dessin": "badianier-du-campeur",
+    "repousse": 370,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "cannelier-de-grand-chemin",
+    "nom": "Cannelier de grand chemin",
+    "metier": "bucheron",
+    "niveau": 110,
+    "objet": "cannelle-de-grand-chemin",
+    "dessin": "cannelier-de-grand-chemin",
+    "repousse": 380,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "enjoliveurs-perdus",
+    "nom": "Enjoliveurs perdus",
+    "metier": "saunier",
+    "niveau": 112,
+    "objet": "fer-blanc-d-enjoliveur",
+    "dessin": "enjoliveurs-perdus",
+    "repousse": 380,
+    "quantite": [1, 3]
+  }
+]

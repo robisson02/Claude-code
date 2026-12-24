@@ -13,13 +13,15 @@ import { moineauPrix } from './moineau-prix';
 import { netTaupe } from './net-taupe';
 import { nozferatu } from './nozferatu';
 import { picArctique } from './pic-arctique';
+import { halleAPattes } from './halle-a-pattes';
+import { hyperHulotte } from './hyper-hulotte';
 import { sparadrap } from './sparadrap';
 import { vivaloup } from './vivaloup';
 
 /** Lus au premier appel seulement : les modules et le moteur s'importent les uns les autres. */
 const modules = (): MecaniqueBoss[] => [
   vivaloup, lezardPrix, proxiMite, frankenprix, huitAHuitre, sparadrap, foireGrenouille, moineauPrix,
-  netTaupe, nozferatu, alDjinn, idole, hyeneBricABrac, grandeFrayeur, picArctique
+  netTaupe, nozferatu, alDjinn, idole, hyeneBricABrac, grandeFrayeur, picArctique, halleAPattes, hyperHulotte
 ];
 
 let registre: Map<string, MecaniqueBoss> | null = null;

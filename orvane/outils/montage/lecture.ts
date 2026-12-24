@@ -35,7 +35,7 @@ function sort(s: SortDef, coup: number): string {
 function creature(m: MonstreDef | BossDef): string[] {
   const L = m.niveaux[0], coup = D(L) * m.multiplicateurs.degats;
   return [
-    `\n${m.nom} (${m.id}) : ${m.role}, ${m.comportement}${'rare' in m && m.rare ? ', rare' : ''}. Au niveau ${L} : ${Math.round(H(L) * m.multiplicateurs.victuailles)} Victuailles, ${m.cm} CM, ${m.pas} Pas. Conservation ${Object.entries(m.conservation).map(([e, v]) => `${e} ${v}`).join(', ')}.`,
+    `\n${m.nom} (${m.id}) : ${m.role}, ${m.comportement}${'rare' in m && m.rare ? ', rare' : ''}. Au niveau ${L} : ${Math.round(H(L) * m.multiplicateurs.victuailles)} Victuailles (victuailles ${m.multiplicateurs.victuailles}, degats ${m.multiplicateurs.degats}), ${m.cm} CM, ${m.pas} Pas. Conservation ${Object.entries(m.conservation).map(([e, v]) => `${e} ${v}`).join(', ')}.`,
     `  ${m.texte}`, ...(m.repliques ?? []).map(t => `  — ${t}`), ...m.sorts.map(s => sort(s, coup)), `  Butin : ${m.butin.map(b => `${b.objet} ${b.taux} %${b.quete ? ` (quête ${b.quete})` : ''}`).join(', ')}.`
   ];
 }

@@ -7,7 +7,7 @@ import { creerBruitSol } from '../sol/donnees-sol';
 import { type Contexte, Porteur, type Rendu, type TextureGL } from './lot';
 
 /** Les matières que sait peindre le nuanceur. */
-export const GENRE = { liquide: 0, feu: 1, terre: 2, vent: 3, sucre: 4, fumee: 5, glace: 6, danger: 7, ombre: 8, lumiere: 9, plaque: 10, zone: 11, asphalte: 12, points: 13 } as const;
+export const GENRE = { liquide: 0, feu: 1, terre: 2, vent: 3, sucre: 4, fumee: 5, glace: 6, danger: 7, ombre: 8, lumiere: 9, plaque: 10, zone: 11, asphalte: 12, points: 13, ciel: 14, eau: 15, voile: 16 } as const;
 export type Genre = keyof typeof GENRE;
 /** L'habit d'une région : matière, deux couleurs, opacité, et le contour. */
 export interface Habit {
@@ -180,10 +180,55 @@ vec4 points(vec2 l, vec2 c) {
   return vec4(vif * a, a);
 }
 
+// La lumière du moment, posée sur toute la carte : vif au soleil, sombre à l'ombre des nuages. vTrait : contraste, rais du soir, nuages dans le ciel.
+vec4 ciel(vec2 c) {
+  vec2 d = c / 41. + t * vec2(.0052, -.0021);
+  float h = N(d).r * .60 + N(d * 2.3 + .37).g * .27 + N(d * 5.3 + .11).r * .13, o = smoothstep(.36, .64, h + (vTrait.b - .5) * .7);
+  vec3 col = mix(vif, sombre, o * vTrait.r);
+  float u = c.x * .34 - c.y * .94, r = smoothstep(.50, .74, N(vec2(u / 15. + t * .0006, .21)).r * .72 + N(vec2(u / 5.1, .67)).g * .28);
+  col += vec3(.13, .075, .02) * r * vTrait.g * (1. - .6 * o);
+  return vec4(col + (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 255., 1.);
+}
+float coins(vec4 w, vec2 l) { return mix(mix(w.x, w.y, l.x), mix(w.z, w.w, l.x), l.y); }
+// L'eau qui bouge, par-dessus l'eau peinte. vCoins, vTrait : part d'eau aux quatre coins de la case, ici et un peu plus bas (la berge de devant cache l'eau).
+vec4 eau(vec2 l, vec2 c) {
+  float w, w2;
+  if (vSombre.a > .5) { w = .5 + bord(l, .3); w2 = .5 + bord(l + .24, .3); }
+  else { w = coins(vCoins, l) + (N(c / 5.3).r - .5) * .35; w2 = coins(vTrait, l) + (N((c + .24) / 5.3).r - .5) * .35; }
+  float s = min(w, w2), dedans = smoothstep(.50, .60, s), large = smoothstep(.55, 1.05, w);
+  if (dedans < .004) return vec4(0.);
+  // Deux houles qui glissent l'une sur l'autre, couchées sur l'écran : là où elles se croisent, l'eau brille
+  vec2 e = vec2(c.x - c.y, c.x + c.y), v = (N(c / 6.1 + t * vec2(.011, .008)).rg - .5) * .42;
+  float a = N(vec2(e.x * .062 + t * .011, e.y * .205 - t * .017) + v * .16).r, b = N(vec2(e.x * .071 - t * .009, e.y * .187 + t * .013) - v * .14).g, n = N(c / 9.7 - t * vec2(.006, .009)).r;
+  float ligne = smoothstep(.075, .0, abs(a - b)), creuxv = smoothstep(.10, .34, b - a), force = .35 + .65 * smoothstep(.32, .62, n);
+  float eclat = smoothstep(.62, .80, N(vec2(e.x * .19, e.y * .55) + v * .3).b * .55 + .45 * sin(t * 2.3 + a * 31.) * n) * ligne;
+  vec4 m = vec4(sombre, 1.) * creuxv * .16 * force;
+  float q = ligne * force * (.30 + .30 * large); m = m * (1. - q) + vec4(vif * q, q);
+  q = min(1., eclat * 1.25); m = m * (1. - q) + vec4(BLANC * q, q);
+  // L'écume : un ourlet qui avance et recule, rongé de trous
+  float va = .615 + .045 * sin(t * .85 + n * 11.), trous = smoothstep(.30, .52, N(c / 1.3 + t * vec2(.010, -.007)).r), ourlet = smoothstep(.042, .008, abs(s - va)) * trous, sillage = smoothstep(.20, .0, s - va) * step(va, s) * smoothstep(.52, .72, N(c / .9 - t * .012).g);
+  q = max(ourlet * .80, sillage * .34); m = m * (1. - q) + vec4(mix(vif, BLANC, .75) * q, q);
+  return m * dedans;
+}
+
+// Un voile dans l'air : brume, sable, poudre. Deux nappes glissent l'une sur l'autre. vTrait : densité, bancs (0) ou traînées (1), rafales, vitesse.
+vec4 voile(vec2 c) {
+  vec2 e = vec2(c.x - c.y, (c.x + c.y) * .5) * .5, k = mix(vec2(.050, .118), vec2(.030, .46), vTrait.g);
+  float v = vTrait.r * 4.6;
+  vec2 f = vec2(N(e * k * .55 + vec2(-t * v * k.x * .7, .31)).g, N(e * k * .5 + vec2(-t * v * k.x * .5, .77)).r) - .5;
+  float a = N(e * k + f * .13 + vec2(-t * v * k.x, t * .004)).r, b = N(e * k * 2.1 - f * .10 + vec2(-t * v * k.x * 2.7, -t * .006)).g, h = a * .66 + b * .34;
+  float rafale = mix(1., smoothstep(.34, .62, N(vec2(e.x * .016 - t * v * .014, e.y * .02 + t * .002)).r), vTrait.b);
+  float m = smoothstep(.30, .74, h) * vVif.a * rafale;
+  return vec4(mix(sombre, vif, smoothstep(.36, .70, h)) * m, m);
+}
+
 void main() {
   vec2 l = vCoin.xy, c = vCase;
   float g = floor(vCoin.z * 255. + .5), plein = vCoin.w;
   vif = vVif.bgr; sombre = vSombre.bgr; clair = mix(vif, BLANC, .68); t = uTemps; creux = (1. - plein) * .62;
+  if (g > 15.5) { gl_FragColor = voile(c); return; }
+  if (g > 14.5) { gl_FragColor = eau(l, c) * vVif.a * plein; return; }
+  if (g > 13.5) { gl_FragColor = ciel(c); return; }
   vec4 m;
   if (g < .5) m = liquide(l, c); else if (g < 1.5) m = feu(l, c); else if (g < 2.5) m = terre(l, c); else if (g < 3.5) m = vent(l, c);
   else if (g < 4.5) m = sucre(l, c); else if (g < 5.5) m = fumee(l, c); else if (g < 6.5) m = glace(l, c); else if (g < 7.5) m = danger(l, c);
@@ -218,15 +263,15 @@ class LotCases extends Phaser.Renderer.WebGL.RenderNodes.BatchHandlerQuad {
     } as unknown as Phaser.Types.Renderer.WebGL.RenderNodes.BatchHandlerConfig);
   }
   override setupUniforms(ctx: Contexte): void { super.setupUniforms(ctx); this.programManager.setUniform('uTemps', this.temps); this.programManager.setUniform('uPixel', this.pixel); }
-  /** Une case : ses quatre coins à l'écran (gauche, haut, bas, droite), et ce qu'elle porte. */
-  poser(ctx: Contexte, tex: TextureGL, x: number, y: number, ux: number, uy: number, vx: number, vy: number, cx: number, cy: number, genrePlein: number, cotes: number, coins: number, trait: number, vif: number, sombre: number): void {
+  /** Une case (ou un losange de `n` cases de côté) : son coin du haut, ses deux côtés à l'écran, et ce qu'elle porte. */
+  poser(ctx: Contexte, tex: TextureGL, x: number, y: number, ux: number, uy: number, vx: number, vy: number, cx: number, cy: number, genrePlein: number, cotes: number, coins: number, trait: number, vif: number, sombre: number, n = 1): void {
     if (this.instanceCount === 0) this.manager.setCurrentBatchNode(this, ctx);
     this.batchTextures(tex, this.renderOptions);
     const { viewF32: f, viewU32: u } = this.vertexBufferLayout.buffer;
     let o = this.instanceCount * this.floatsPerInstance;
     for (let k = 0; k < 4; k++) {
       const a = k >> 1, b = k === 0 || k === 2 ? 1 : 0;
-      f![o] = x + ux * a + vx * b; f![o + 1] = y + uy * a + vy * b; f![o + 2] = cx + a; f![o + 3] = cy + b;
+      f![o] = x + (ux * a + vx * b) * n; f![o + 1] = y + (uy * a + vy * b) * n; f![o + 2] = cx + a * n; f![o + 3] = cy + b * n;
       u![o + 4] = ((a ? 255 : 0) | (b ? 65280 : 0) | genrePlein) >>> 0; u![o + 5] = cotes; u![o + 6] = coins; u![o + 7] = trait; u![o + 8] = vif; u![o + 9] = sombre;
       o += 10;
     }
@@ -269,6 +314,20 @@ export class Region {
   }
 }
 
+/** Les cases où il y a de l'eau, et la part d'eau à chacun de leurs coins (ici, et un quart de case plus bas). */
+export class Rive {
+  readonly n: number;
+  /** Par case : centre à l'écran, coordonnées, part d'opacité. */
+  readonly place: Float32Array; readonly ici: Uint32Array; readonly bas: Uint32Array; readonly cotes: Uint32Array;
+  constructor(l: readonly { X: number; Y: number; cx: number; cy: number; plein: number; ici: number; bas: number; cotes: number }[], readonly nette: boolean) {
+    const n = (this.n = l.length); this.place = new Float32Array(n * 5); this.ici = new Uint32Array(n); this.bas = new Uint32Array(n); this.cotes = new Uint32Array(n);
+    l.forEach((c, i) => { this.place.set([c.X, c.Y, c.cx, c.cy, c.plein], i * 5); this.ici[i] = c.ici; this.bas[i] = c.bas; this.cotes[i] = c.cotes; });
+  }
+}
+
+/** Quatre nombres de 0 à 1 dans un entier, comme les lit le nuanceur. */
+const octets = (r: number, g: number, b: number, a: number): number => (Math.round(r * 255) | Math.round(g * 255) << 8 | Math.round(b * 255) << 16 | Math.round(a * 255) << 24) >>> 0;
+
 /** Le pinceau : il habille des régions. Un seul pour tout le jeu, valable pendant qu'un tapis se dessine. */
 class Pinceau {
   private lot!: LotCases; private ctx!: Contexte; private tex!: TextureGL;
@@ -280,6 +339,29 @@ class Pinceau {
     this.lot.pixel = 1 / (28.6 * Math.max(0.05, Math.hypot(this.a, this.b)));
     this.x0 = v.x - DEMI_L; this.y0 = v.y - DEMI_H; this.x1 = v.x + v.width + DEMI_L; this.y1 = v.y + v.height + DEMI_H;
     return this;
+  }
+  /** Fait bouger l'eau d'une rive. `vif` : la couleur des reflets ; `sombre` : celle des creux. */
+  eau(r: Rive, vif: number, sombre: number, alpha: number): void {
+    const { a, b, c, d, e, f } = this, q = r.place, ux = a * DEMI_L + c * DEMI_H, uy = b * DEMI_L + d * DEMI_H, vx = -a * DEMI_L + c * DEMI_H, vy = -b * DEMI_L + d * DEMI_H, v = (Math.round(alpha * 255) << 24 | vif) >>> 0, s = ((r.nette ? 255 : 0) << 24 | sombre) >>> 0;
+    for (let i = 0; i < r.n; i++) {
+      const o = i * 5, X = q[o]!, Y = q[o + 1]!;
+      if (X < this.x0 || X > this.x1 || Y < this.y0 || Y > this.y1) continue;
+      const Y0 = Y - DEMI_H;
+      this.lot.poser(this.ctx, this.tex, a * X + c * Y0 + e, b * X + d * Y0 + f, ux, uy, vx, vy, q[o + 2]! - 0.5, q[o + 3]! - 0.5, GENRE.eau << 16 | Math.round(q[o + 4]! * 255) << 24, r.cotes[i]!, r.ici[i]!, r.bas[i]!, v, s);
+    }
+  }
+  /** Le losange qui contient tout un cadre du monde. */
+  private couvrir(genre: number, x: number, y: number, w: number, h: number, trait: number, vif: number, sombre: number): void {
+    const { a, b, c, d, e, f } = this, n = w / (DEMI_L * 2) + h / (DEMI_H * 2) + 1, X = x + w / 2, Y = y + h / 2 - n * DEMI_H, cx = Y / (DEMI_H * 2) + X / (DEMI_L * 2), cy = Y / (DEMI_H * 2) - X / (DEMI_L * 2);
+    this.lot.poser(this.ctx, this.tex, a * X + c * Y + e, b * X + d * Y + f, a * DEMI_L + c * DEMI_H, b * DEMI_L + d * DEMI_H, -a * DEMI_L + c * DEMI_H, -b * DEMI_L + d * DEMI_H, cx, cy, (genre << 16 | 255 << 24) >>> 0, 0, 0, trait, vif, sombre, n);
+  }
+  /** Couvre un cadre de la lumière du moment (couleurs déjà divisées par deux : voir lumiere.ts). `contraste`, `rais`, `nuages` : de 0 à 1. */
+  ciel(x: number, y: number, w: number, h: number, vif: number, sombre: number, contraste: number, rais: number, nuages: number): void {
+    this.couvrir(GENRE.ciel, x, y, w, h, octets(contraste, rais, nuages, 1), (255 << 24 | vif) >>> 0, (255 << 24 | sombre) >>> 0);
+  }
+  /** Étend un voile sur toute la vue. `file` : des bancs (0) aux traînées (1) ; `rafales`, `vitesse`, `alpha` : de 0 à 1. */
+  voile(vif: number, sombre: number, alpha: number, file: number, rafales: number, vitesse: number): void {
+    if (alpha > 0.004) this.couvrir(GENRE.voile, this.x0, this.y0, this.x1 - this.x0, this.y1 - this.y0, octets(vitesse, file, rafales, 1), (Math.round(alpha * 255) << 24 | vif) >>> 0, (255 << 24 | sombre) >>> 0);
   }
   /** Habille une région. `etale` : où en est la matière, qui part du centre (0 : rien ; 1 : partout) ; `plein` : ce qu'il en reste quand elle s'épuise. */
   region(r: Region, h: Habit, etale: number, plein = 1): void {
@@ -301,7 +383,7 @@ export abstract class Tapis extends Porteur {
   /** L'heure du tapis, en secondes. */
   temps = 0;
   private readonly bruit: Phaser.Textures.Texture;
-  constructor(scene: Phaser.Scene, profondeur: number) { super(scene, profondeur); creerBruit(scene); this.bruit = scene.textures.get(BRUIT); }
+  constructor(scene: Phaser.Scene, profondeur: number, horsListe = false) { super(scene, profondeur, horsListe); creerBruit(scene); this.bruit = scene.textures.get(BRUIT); }
   protected abstract habiller(p: Pinceau): void;
   protected dessiner(r: Rendu, ctx: Contexte): void { this.habiller(pinceau.ouvrir(r, ctx, this.bruit.source[0]!.glTexture!, this.temps)); }
 }

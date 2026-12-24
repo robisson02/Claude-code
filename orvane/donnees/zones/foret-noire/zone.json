@@ -120,47 +120,55 @@
   "monstres": ["kirschouette", "sanglier-chantilly", "citrouille-garou", "coucoulis", "ecoeureuil"],
   "rares": ["fantome-de-l-opera"],
   "groupes": [
+    { "composition": ["kirschouette", "coucoulis", "ecoeureuil"], "poids": 3 },
+    { "composition": ["citrouille-garou", "citrouille-garou"], "poids": 3 },
     { "composition": ["coucoulis", "coucoulis", "ecoeureuil"], "poids": 3 },
-    { "composition": ["kirschouette", "citrouille-garou"], "poids": 3 },
-    { "composition": ["sanglier-chantilly", "citrouille-garou"], "poids": 3 },
-    { "composition": ["kirschouette", "sanglier-chantilly"], "poids": 3 },
+    { "composition": ["kirschouette", "kirschouette", "coucoulis"], "poids": 3 },
     { "composition": ["citrouille-garou", "ecoeureuil"], "poids": 3 },
-    { "composition": ["kirschouette", "ecoeureuil"], "poids": 3 },
+    { "composition": ["kirschouette", "coucoulis", "coucoulis"], "poids": 3 },
+    { "composition": ["sanglier-chantilly"], "poids": 2 },
     {
-      "composition": ["kirschouette", "sanglier-chantilly", "citrouille-garou", "coucoulis", "coucoulis"],
+      "composition": ["sanglier-chantilly", "sanglier-chantilly", "sanglier-chantilly", "sanglier-chantilly", "ecoeureuil"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    { "composition": ["citrouille-garou", "citrouille-garou", "citrouille-garou", "ecoeureuil"], "poids": 3, "brigadeMin": 2 },
+    {
+      "composition": ["kirschouette", "kirschouette", "kirschouette", "kirschouette", "sanglier-chantilly"],
       "poids": 3,
       "brigadeMin": 2
     },
     {
-      "composition": ["kirschouette", "sanglier-chantilly", "sanglier-chantilly", "citrouille-garou", "ecoeureuil"],
-      "poids": 3,
-      "brigadeMin": 2
-    },
-    { "composition": ["citrouille-garou", "coucoulis", "coucoulis", "coucoulis", "ecoeureuil"], "poids": 3, "brigadeMin": 2 },
-    {
-      "composition": ["kirschouette", "kirschouette", "sanglier-chantilly", "sanglier-chantilly", "citrouille-garou", "ecoeureuil"],
-      "poids": 3,
-      "brigadeMin": 3
-    },
-    {
-      "composition": ["kirschouette", "sanglier-chantilly", "coucoulis", "ecoeureuil", "ecoeureuil", "ecoeureuil"],
+      "composition": ["citrouille-garou", "coucoulis", "ecoeureuil", "ecoeureuil", "ecoeureuil", "ecoeureuil"],
       "poids": 3,
       "brigadeMin": 3
     },
     {
       "composition": [
+        "kirschouette",
         "sanglier-chantilly",
-        "citrouille-garou",
-        "citrouille-garou",
-        "citrouille-garou",
+        "sanglier-chantilly",
+        "sanglier-chantilly",
         "citrouille-garou",
         "coucoulis"
       ],
       "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["kirschouette", "citrouille-garou", "citrouille-garou", "citrouille-garou", "citrouille-garou", "coucoulis"],
+      "poids": 3,
       "brigadeMin": 4
     },
     {
-      "composition": ["kirschouette", "kirschouette", "kirschouette", "sanglier-chantilly", "sanglier-chantilly", "coucoulis"],
+      "composition": [
+        "sanglier-chantilly",
+        "sanglier-chantilly",
+        "sanglier-chantilly",
+        "sanglier-chantilly",
+        "coucoulis",
+        "ecoeureuil"
+      ],
       "poids": 3,
       "brigadeMin": 4
     }

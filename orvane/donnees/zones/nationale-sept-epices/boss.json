@@ -1,0 +1,142 @@
+[
+  {
+    "id": "halle-a-pattes",
+    "nom": "La Halle-à-Pattes",
+    "zone": "nationale-sept-epices",
+    "niveaux": [112, 112],
+    "role": "boss",
+    "comportement": "immobile",
+    "famille": "marche",
+    "multiplicateurs": { "victuailles": 6.4, "degats": 3.6 },
+    "cm": 9,
+    "pas": 0,
+    "ouverture": 1,
+    "rideau": 1,
+    "fauxFuyant": 0,
+    "conservation": { "T": 15, "S": -10 },
+    "sorts": [
+      {
+        "id": "halle-a-pattes.coup-d-ergot",
+        "nom": "Coup d'ergot",
+        "niveau": 1,
+        "element": "T",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1.1 }],
+        "texte": "Elle gratte le bitume, trouve un vieux ticket de parking, et te le rend avec les ongles.",
+        "icone": "griffes"
+      },
+      {
+        "id": "halle-a-pattes.volee-de-cageots",
+        "nom": "Volée de cageots",
+        "niveau": 1,
+        "element": "T",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 7, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "croix", "taille": 1 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.9 }],
+        "texte": "Paprika, cumin, cannelle, et le bois des cageots. C'est le bois qui pique le plus.",
+        "icone": "jet"
+      },
+      {
+        "id": "halle-a-pattes.rideau-de-fer",
+        "nom": "Rideau de fer",
+        "niveau": 1,
+        "element": "T",
+        "cm": 2,
+        "rayon": { "min": 0, "max": 0, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "soi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 3,
+        "relanceInitiale": 0,
+        "maitre": 0,
+        "zone": { "forme": "rond", "taille": 1, "tailleMin": 1 },
+        "touche": "ennemis",
+        "effets": [{ "type": "pousse", "cases": 2 }],
+        "texte": "Elle ferme d'un coup sec, et tout le monde est prié de reculer.",
+        "priorite": 2,
+        "icone": "charge"
+      }
+    ],
+    "butin": [
+      { "objet": "ergot-de-la-halle", "taux": 100, "n": [2, 3] },
+      { "objet": "la-tuile", "taux": 12 },
+      { "objet": "le-tablier-d-auvent", "taux": 12 },
+      { "objet": "l-ergot-surdimensionne", "taux": 12 },
+      { "objet": "le-pilon-voyageur", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "halle-a-pattes",
+    "taille": 2.6,
+    "repliques": [
+      "Poussez-vous, je me gare !",
+      "Ouverte tous les jours. Jamais au même endroit.",
+      "Attention à la marche. À la mienne."
+    ],
+    "texte": "Un marché couvert monté sur deux pattes de poule. Le matin, ses clients la cherchent ; elle, elle cherche une place où se garer.",
+    "mecanique": "halle-a-pattes",
+    "titre": "Le marché qui ne tient pas en place",
+    "affiche": "halle-a-pattes",
+    "gardes": [{ "monstre": "bouchon-bougon", "n": [0, 0, 1, 1] }, { "monstre": "piment-peage", "n": [0, 0, 0, 1] }],
+    "phases": [
+      {
+        "nom": "Le marché s'en va",
+        "annonce": "Des empreintes de poule géante se dessinent sur le bitume !",
+        "texte": "Elle suit ses empreintes à la manche suivante, et laisse du parking. Frappe plusieurs fois la même patte, et elle s'agenouille."
+      },
+      {
+        "nom": "Heure de pointe",
+        "annonce": "Elle trépigne : elle a une livraison à l'autre bout de la salle !",
+        "texte": "Au bout de ses trois cases, elle tourne et repart pour trois autres. Rouvre des étals, ou il ne restera que du parking."
+      }
+    ],
+    "conseils": [
+      "Elle regarde toujours là où elle va marcher. Frappe-la de côté : de face ou de dos, tes coups passent entre les pattes.",
+      "En brigade, mettez-vous tous du même côté : à genoux, elle perd son tour, et tous vos coups portent à plein.",
+      "Garé sur du parking ? Avance d'une case, ou rouvre un étal pour 2 CM. Un sort Terroir en rouvre plusieurs d'un coup."
+    ],
+    "defis": [
+      {
+        "id": "a-genoux-la-halle",
+        "nom": "À genoux, la halle !",
+        "texte": "Fais s'agenouiller la Halle-à-Pattes trois fois dans le même combat.",
+        "condition": { "type": "mecanique", "cle": "trois-genoux" }
+      },
+      {
+        "id": "jamais-gare",
+        "nom": "Jamais garé",
+        "texte": "Aucun artisan ne finit un tour sur une case de parking.",
+        "condition": { "type": "mecanique", "cle": "jamais-gare" }
+      },
+      {
+        "id": "jour-de-marche",
+        "nom": "Jour de marché",
+        "texte": "Finis le combat avec au moins cinq étals rouverts.",
+        "condition": { "type": "mecanique", "cle": "cinq-etals" }
+      }
+    ]
+  }
+]

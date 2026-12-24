@@ -1,0 +1,82 @@
+[
+  {
+    "id": "purenees.liberee",
+    "nom": "À table !",
+    "categorie": "monde",
+    "texte": "Libère la zone « Les Purénées ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "purenees" }
+  },
+  {
+    "id": "purenees.bestiaire",
+    "nom": "Purée, quelle équipe",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « Les Purénées », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": ["patou-patate", "ours-garbure", "aligot-gator", "iceberger", "mauvais-glacon", "spag-yeti", "pic-arctique"]
+    }
+  },
+  {
+    "id": "purenees.defi-1",
+    "nom": "Le maillon fort",
+    "categorie": "donjon",
+    "texte": "Ne jamais laisser la chaîne de glace éclater.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "chaine-du-froid", "defi": "le-maillon-fort" }
+  },
+  {
+    "id": "purenees.defi-2",
+    "nom": "À découvert",
+    "categorie": "donjon",
+    "texte": "Faire fondre toutes les pièces de son armure de givre avant sa première vague de décongelés.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "chaine-du-froid", "defi": "a-decouvert" }
+  },
+  {
+    "id": "purenees.defi-3",
+    "nom": "Service minute",
+    "categorie": "donjon",
+    "texte": "Personne ne gèle : aucun artisan ne perd un tour, pris dans la glace.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "chaine-du-froid", "defi": "service-minute" }
+  },
+  {
+    "id": "purenees.cartes",
+    "nom": "Par monts et par plats",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Les Purénées ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "purenees.cirque-de-gavarniture",
+        "purenees.col-du-tourmollet",
+        "purenees.glacier-artisanal",
+        "purenees.pic-du-midi-et-demi",
+        "purenees.il-etait-une-foie",
+        "purenees.col-de-passez-muscade",
+        "purenees.maillon-faible",
+        "purenees.puy-de-jus",
+        "purenees.gave-de-peau"
+      ]
+    }
+  },
+  {
+    "id": "purenees.panoplie",
+    "nom": "Bien dans sa pelure",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Purénéen.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-du-pureneen" }
+  },
+  {
+    "id": "purenees.chapitre",
+    "nom": "Servir chaud",
+    "categorie": "quete",
+    "texte": "Termine « Un plat qui se mange chaud ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "un-plat-qui-se-mange-chaud" }
+  }
+]

@@ -84,8 +84,8 @@
       },
       {
         "id": "e2",
-        "texte": "Se lever à trois heures du matin. Attendre les cartons à La Coulée Douce avec le meneur, et arrêter les trois Marges-Arrière qui les livrent à reculons.",
-        "objectifs": [{ "type": "tuer", "monstre": "marge-arriere", "n": 3 }]
+        "texte": "Se lever à trois heures du matin. Attendre les cartons à La Coulée Douce avec le meneur, et arrêter les deux Marges-Arrière qui les livrent à reculons.",
+        "objectifs": [{ "type": "tuer", "monstre": "marge-arriere", "n": 2 }]
       },
       {
         "id": "e3",

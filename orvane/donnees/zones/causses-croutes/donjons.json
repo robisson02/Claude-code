@@ -65,17 +65,17 @@
           "texte": "Des queues partout. Les unes attendent leur tour, les autres attendent leur lézard."
         },
         "groupes": [
-          ["prix-barrage", "fougasse-fugace"],
-          ["prix-barrage", "fougasse-fugace", "herisson-saucisson", "grillon-pain"],
-          ["prix-barrage", "fougasse-fugace", "herisson-saucisson", "grillon-pain", "panier-moyen-age", "panier-moyen-age"],
+          ["prix-barrage"],
+          ["prix-barrage", "herisson-saucisson", "grillon-pain", "panier-moyen-age"],
+          ["prix-barrage", "herisson-saucisson", "grillon-pain", "panier-moyen-age", "panier-moyen-age", "grillon-pain"],
           [
             "prix-barrage",
-            "fougasse-fugace",
             "herisson-saucisson",
             "grillon-pain",
             "panier-moyen-age",
             "panier-moyen-age",
-            "grillon-pain"
+            "grillon-pain",
+            "brebis-cuit"
           ]
         ]
       }

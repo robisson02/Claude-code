@@ -1,0 +1,142 @@
+[
+  {
+    "id": "pic-arctique",
+    "nom": "Le Pic-Arctique",
+    "zone": "purenees",
+    "niveaux": [104, 104],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "oiseau",
+    "multiplicateurs": { "victuailles": 5.2, "degats": 2.1 },
+    "cm": 9,
+    "pas": 4,
+    "ouverture": 1.2,
+    "rideau": 1.5,
+    "fauxFuyant": 1,
+    "conservation": { "C": 15, "F": -10 },
+    "sorts": [
+      {
+        "id": "pic-arctique.coup-de-bec",
+        "nom": "Coup de bec",
+        "niveau": 1,
+        "element": "C",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1.1 }],
+        "texte": "Toc. Toc. Toc. Il vérifie que tu es bien pris.",
+        "icone": "griffes"
+      },
+      {
+        "id": "pic-arctique.plumes-en-cristaux",
+        "nom": "Plumes en cristaux",
+        "niveau": 1,
+        "element": "C",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 5, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.8 }, { "type": "retire", "quoi": "pas", "n": 1 }],
+        "texte": "De loin, c'est ravissant. De près, ça se plante dans le mollet.",
+        "icone": "etincelle"
+      },
+      {
+        "id": "pic-arctique.courant-d-air",
+        "nom": "Courant d'air",
+        "niveau": 1,
+        "element": "C",
+        "cm": 2,
+        "rayon": { "min": 0, "max": 0, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "soi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 3,
+        "relanceInitiale": 0,
+        "maitre": 0,
+        "zone": { "forme": "rond", "taille": 2, "tailleMin": 1 },
+        "touche": "ennemis",
+        "effets": [{ "type": "pousse", "cases": 2 }],
+        "texte": "Il laisse la porte ouverte, une seule fois, et tout le monde recule.",
+        "priorite": 2,
+        "icone": "charge"
+      }
+    ],
+    "butin": [
+      { "objet": "plume-de-givre", "taux": 100, "n": [2, 3] },
+      { "objet": "bonnet-de-givre", "taux": 12 },
+      { "objet": "glaglabardine", "taux": 12 },
+      { "objet": "flocon-d-avoine", "taux": 12 },
+      { "objet": "pic-assiette", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "pic-arctique",
+    "taille": 1.9,
+    "repliques": [
+      "Fermez la porte, on perd le froid !",
+      "Toc, toc, toc. C'est bien pris.",
+      "Ne jamais recongeler. Jamais. Ja-mais."
+    ],
+    "texte": "Il tape du bec sur tout ce qui est gelé, pour vérifier. Il niche dans un congélateur ouvert, et il râle quand on laisse la porte entrebâillée.",
+    "mecanique": "pic-arctique",
+    "titre": "Le Bec-à-Glace",
+    "affiche": "pic-arctique",
+    "gardes": [{ "monstre": "patou-patate", "n": [0, 0, 1, 1] }, { "monstre": "ours-garbure", "n": [0, 0, 0, 1] }],
+    "phases": [
+      {
+        "nom": "Température idéale",
+        "annonce": "Moins dix-huit degrés, au plus. Il est très à cheval là-dessus.",
+        "texte": "Son armure de givre a trois pièces. Un sort Flambée en fait fondre une ; un brasero aussi, s'il finit son tour à deux cases de lui."
+      },
+      {
+        "nom": "Grand froid",
+        "annonce": "Il bat des ailes, et le thermomètre se cache !",
+        "texte": "Un brasero s'éteint, et un pain de glace de plus arrive à chaque vague. Ils comptent dans la chaîne du froid : à trois maillons gelés, elle éclate."
+      }
+    ],
+    "conseils": [
+      "Il te suit partout, et il est têtu : attends-le à côté d'un brasero, son armure fondra toute seule.",
+      "Avant le givre, dispersez-vous : à trois cases ou moins, il saute de l'un à l'autre, pains de glace compris.",
+      "Givré ? Finis ton tour près d'un brasero, ou frotte-toi les mains. Un sort Flambée d'un ami dégivre toute la chaîne."
+    ],
+    "defis": [
+      {
+        "id": "le-maillon-fort",
+        "nom": "Le maillon fort",
+        "texte": "Ne jamais laisser la chaîne de glace éclater.",
+        "condition": { "type": "mecanique", "cle": "maillon-fort" }
+      },
+      {
+        "id": "a-decouvert",
+        "nom": "À découvert",
+        "texte": "Faire fondre toutes les pièces de son armure de givre avant sa première vague de décongelés.",
+        "condition": { "type": "mecanique", "cle": "a-decouvert" }
+      },
+      {
+        "id": "service-minute",
+        "nom": "Service minute",
+        "texte": "Personne ne gèle : aucun artisan ne perd un tour, pris dans la glace.",
+        "condition": { "type": "mecanique", "cle": "service-minute" }
+      }
+    ]
+  }
+]

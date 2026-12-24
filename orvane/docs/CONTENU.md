@@ -10,6 +10,7 @@ les treize fichiers de `donnees/zones/<zone>/`. On ne touche **jamais** à ces f
 npm run monter -- pres-sales                     # monte la zone ; sinon dit quoi corriger, avec le champ exact
 npm run monter -- pres-sales --lire              # affiche la zone montée : sorts chiffrés, quêtes, dialogues (--lire=dialogues,quetes)
 npm run valider -- --zone pres-sales             # contrôle : il faut « 0 faute »
+npm run simuler -- --zone pres-sales             # joue de vrais combats dans ta zone : trop long, trop dur, trop facile ? (§ 9)
 ```
 
 **À toi : `donnees/fiches/<zone>.json`, et rien d'autre.** D'autres auteurs écrivent les zones voisines en même temps : ne monte que la tienne, ne touche ni au
@@ -26,6 +27,7 @@ casting, ni aux tables communes, ni aux programmes. S'il manque quelque chose, d
    Sont normaux pour l'instant : le boss provisoire (sa fiche « n'est pas encore là »), sa mécanique « pas encore écrite », et ce qui « viendra avec la zone… ».
 4. **Relis avec `--lire`**, à voix haute. C'est là qu'on entend la blague qui tombe à plat, le sort qui ne fait pas ce qu'il dit, la réponse
    du joueur qui ne répond à rien.
+5. **Fais jouer ta zone** avec `npm run simuler`. Si la ligne « en tout » dit autre chose que « bien », le § 9 explique quoi changer.
 
 ### Ce que le programme fait tout seul : ne l'écris pas
 
@@ -198,7 +200,8 @@ Un invité qui ne sert que d'image à un Commis n'a pas besoin de fiche : cite-l
   de la zone d'avant, pour changer d'élément.
 - L'allure : une forme de l'emplacement, un motif, un ornement, dans l'ordre que tu veux (§ 11). Les couleurs viennent du casting.
 - `panoplieBoss` a souvent un `outil` : sa famille est dans le casting. `"coup": "Nom | Texte"` donne le nom de son attaque.
-- À partir du niveau 40, `"plus": "pas"` (ou `cm`, `rayon`, `commis`, `aucun`) force ou retire le +1 du bonus complet.
+- Dès le niveau 40, la panoplie du boss complète donne **+1 CM** ; celle de la zone donne +1 Pas quand elle peut le payer (vers le niveau 50). `"plus": "pas"`
+  (ou `cm`, `rayon`, `commis`, `aucun`) force ou retire ce +1.
 
 **Compagnon.** `{ "profil": "ouverture2 victuailles1", "texte": "…" }`. Il est donné par une réponse (`{donner fennectar}`), par une quête (`gagne`), ou
 tombe d'un monstre (`"sur": "monstre 1%"`). Lis `obtention` dans le casting. Si tu n'en dis rien, une quête secondaire le donne.
@@ -344,6 +347,23 @@ Plusieurs objectifs dans une étape : `"faire": ["tuer sucricate x2", "visiter d
 | la zone | `liberee`, `musique`, `flancs` (matière des bords), `meteo` (fréquence de 0 à 1), `sbires` (trois), `envahies` (cartes tenues par les Enseignes), `groupes ["a + b x2 3 brigade 2"]` (poids 3, dès 2 artisans), `niveauxCartes {"voie-lactee": "1-3"}` (niveau des groupes d'une carte ; d'ordinaire, il monte du village au donjon), `recoltes ["champ-de-seigle 2"]` (densité), `decors {"id": {"densite": 0.4}}` |
 
 `victuailles`, `degats`, `ouverture`, `rideau`, `fauxFuyant`, `xp` et `ble` sont des **multiples** d'un monstre normal du niveau : 1 = normal.
+
+### Régler les combats
+
+`npm run simuler -- --zone <zone>` joue 64 combats : un artisan seul, des huit classes à tour de rôle, contre tes groupes, sur tes cartes ; puis ton donjon, salle par
+salle et d'une traite. On vise **4 à 6 manches**, un quart des Victuailles perdues, presque jamais de défaite. Avant le niveau 20, c'est un peu plus court et plus doux ;
+en brigade, bien plus facile, et c'est voulu.
+
+| Il dit | Regarde | Essaie |
+|---|---|---|
+| « trop long » | dans la liste par groupe, le monstre qui revient en haut : s'il soigne ou protège, c'est lui | une relance plus longue sur son soin ou son bouclier ; sinon `"victuailles"` un cran plus bas |
+| « trop dur » | le même monstre : ses coups, ou un contrôle qui revient trop souvent (`etourdi`, `retire cm`) | une relance plus longue sur le contrôle ; sinon `"degats"` un cran plus bas |
+| « trop facile », « trop court » | ceux qui passent leur tour à se préparer | un coup ordinaire à 3 CM au lieu de 4, un soutien qui frappe aussi ; sinon `"degats"` un cran plus haut |
+
+`npm run monter -- <zone> --lire=monstres` montre les multiples calculés (`victuailles 0.65, degats 1.1`) : un cran, c'est 0,1. Ne change qu'un monstre à la fois, et rejoue.
+Autres réglages : `--brigade 1-4`, `--classe merlanceur`, `--carte <carte>`, `--donjon`, `--boss`, `--groupe "scarabeignet x2 + sucricate"`, `--equipement vrai` (avec les objets
+déjà écrits : plus dur tant qu'il manque des zones avant la tienne), `--combats 200` (plus sûr, plus lent). Une classe qui peine partout n'est pas ta faute ; un boss non plus :
+il a son équipe.
 
 ## 10. Le ton, les longueurs, les pièges
 

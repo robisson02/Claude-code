@@ -14,6 +14,7 @@ import { zoneDeCarte } from './conditions';
 import { REPOS } from './constantes';
 import { digerer } from './etendu';
 import { signalerPour } from './evenements';
+import { batirLeNid } from './implantation';
 import { borner, refus } from './outils';
 import { annoncer, changement, emettre, grouper } from './signaux';
 
@@ -120,7 +121,7 @@ const fractions = new WeakMap<Artisan, number>();
 const MINUTE = 60;
 
 /**
- * Fait avancer le temps de jeu (hors combat) : repos, plats qui s'achèvent, Comptoir. À appeler avec le temps écoulé à chaque image ou
+ * Fait avancer le temps de jeu (hors combat) : repos, plats qui s'achèvent, nid du Moineau-Prix, Comptoir. À appeler avec le temps écoulé à chaque image ou
  * chaque seconde ; la sauvegarde n'est demandée qu'une fois par minute de jeu.
  */
 export function avancerTemps(compte: Compte, secondes: number): { ventes: { uid: string; prix: number }[] } {
@@ -139,6 +140,7 @@ export function avancerTemps(compte: Compte, secondes: number): { ventes: { uid:
       if (tous.includes(a)) annoncer(`${a.nom} a fini de digérer : le bonus du plat s'arrête.`);
     }
     changement('temps');
+    batirLeNid(compte);
     return { ventes: tournerComptoir(compte) };
   });
 }

@@ -1,0 +1,187 @@
+[
+  {
+    "id": "bison-fume",
+    "nom": "Bison-Fumé",
+    "titre": "prévisionniste des bouchons",
+    "carte": "nationale-sept-epices.croisee-des-cumins",
+    "dessin": { "id": "bison-fume" },
+    "role": "quete",
+    "dialogue": "bison-fume.dialogue"
+  },
+  {
+    "id": "papi-rika",
+    "nom": "Papi Rika",
+    "titre": "marchand de sept-épices, moins une",
+    "carte": "nationale-sept-epices.croisee-des-cumins",
+    "dessin": {
+      "classe": "legumancien",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F4F1EA", "#45434B"] },
+        { "forme": "tablier", "couleurs": ["#45434B", "#F2B134"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "nationale-sept-epices.etal",
+    "dialogue": "papi-rika.dialogue"
+  },
+  {
+    "id": "corie-andre",
+    "nom": "Corie Andre",
+    "titre": "conductrice du chariot de la Nationale",
+    "carte": "nationale-sept-epices.croisee-des-cumins",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "f",
+      "peau": "#C98F62",
+      "cheveux": "#A8743F",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F2B134", "#B4532A"] },
+        { "forme": "tablier", "couleurs": ["#B4532A", "#F4F1EA"] }
+      ]
+    },
+    "role": "voyage",
+    "dialogue": "corie-andre.dialogue"
+  },
+  {
+    "id": "harry-sa",
+    "nom": "Harry Sa",
+    "titre": "patron du Grand Bouchon",
+    "carte": "nationale-sept-epices.grand-bouchon",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F4F1EA", "#45434B"] },
+        { "forme": "tablier", "couleurs": ["#45434B", "#F2B134"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "harry-sa.dialogue"
+  },
+  {
+    "id": "jean-gembre",
+    "nom": "Jean Gembre",
+    "titre": "garagiste et garde-barrière de l'Antre",
+    "carte": "nationale-sept-epices.patte-d-oie",
+    "dessin": {
+      "classe": "bouchevalier",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F4F1EA", "#F2B134"] },
+        { "forme": "tablier", "couleurs": ["#F2B134", "#B4532A"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "nationale-sept-epices.guichet",
+    "dialogue": "jean-gembre.dialogue"
+  },
+  {
+    "id": "compagnon-du-tour-nationale-sept-epices",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "nationale-sept-epices.aire-de-repas",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-nationale-sept-epices.dialogue",
+    "condition": { "type": "quete", "quete": "cumin-faisant", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "petit-carda-mome",
+    "nom": "Un petit Carda-môme",
+    "titre": "assis sur une valise",
+    "carte": "nationale-sept-epices.parking-a-perte-de-vue",
+    "dessin": { "id": "carda-mome" },
+    "role": "ambiance",
+    "dialogue": "petit-carda-mome.dialogue",
+    "condition": { "type": "non", "condition": { "type": "quete", "quete": "cumin-faisant", "etat": "faite" } }
+  },
+  {
+    "id": "petit-carda-mome-arrive",
+    "nom": "Le petit Carda-môme",
+    "titre": "conduit une valise",
+    "carte": "nationale-sept-epices.croisee-des-cumins",
+    "dessin": { "id": "carda-mome" },
+    "role": "ambiance",
+    "dialogue": "petit-carda-mome-arrive.dialogue",
+    "condition": {
+      "type": "et",
+      "conditions": [
+        { "type": "quete", "quete": "cumin-faisant", "etat": "faite" },
+        { "type": "non", "condition": { "type": "quete", "quete": "du-tac-au-tacot", "etat": "faite" } },
+        { "type": "non", "condition": { "type": "quete", "quete": "du-tac-au-tacot", "etat": "encours", "etape": "e2" } },
+        { "type": "non", "condition": { "type": "quete", "quete": "du-tac-au-tacot", "etat": "encours", "etape": "e3" } }
+      ]
+    }
+  },
+  {
+    "id": "cinquieme-panneau",
+    "nom": "Le cinquième panneau",
+    "titre": "très droit, un peu tendu",
+    "carte": "nationale-sept-epices.cedez-le-potage",
+    "dessin": { "id": "radar-el-hanout" },
+    "role": "ambiance",
+    "dialogue": "cinquieme-panneau.dialogue",
+    "condition": { "type": "quete", "quete": "tomber-dans-le-panneau", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "client-du-bout",
+    "nom": "Le monsieur du bout",
+    "titre": "a gardé sa serviette",
+    "carte": "nationale-sept-epices.itineraire-bisque",
+    "dessin": {
+      "classe": "pateladin",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#B4532A", "#F4F1EA"] },
+        { "forme": "tablier", "couleurs": ["#F4F1EA", "#F2B134"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "client-du-bout.dialogue",
+    "condition": { "type": "quete", "quete": "tout-vient-a-point", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "client-au-dessert",
+    "nom": "Le monsieur du dessert",
+    "titre": "attend la suite",
+    "carte": "nationale-sept-epices.itineraire-bisque",
+    "dessin": {
+      "classe": "pateladin",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#2B2019",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#B4532A", "#F2B134"] },
+        { "forme": "tablier", "couleurs": ["#F2B134", "#F4F1EA"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "client-au-dessert.dialogue",
+    "condition": { "type": "quete", "quete": "tout-vient-a-point", "etat": "faite" }
+  },
+  {
+    "id": "tacot-sous-la-bache",
+    "nom": "Un petit tacot",
+    "titre": "sous une bâche",
+    "carte": "nationale-sept-epices.patte-d-oie",
+    "dessin": { "id": "taco-tacot" },
+    "role": "ambiance",
+    "dialogue": "tacot-sous-la-bache.dialogue",
+    "condition": {
+      "type": "et",
+      "conditions": [
+        { "type": "quete", "quete": "cumin-faisant", "etat": "faite" },
+        { "type": "non", "condition": { "type": "quete", "quete": "du-tac-au-tacot", "etat": "faite" } }
+      ]
+    }
+  }
+]

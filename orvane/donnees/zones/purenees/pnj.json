@@ -1,0 +1,146 @@
+[
+  {
+    "id": "rob-dechambre",
+    "nom": "Rob Dechambre",
+    "titre": "gardien de refuge",
+    "carte": "purenees.il-etait-une-foie",
+    "dessin": { "id": "rob-dechambre" },
+    "role": "quete",
+    "dialogue": "rob-dechambre.dialogue"
+  },
+  {
+    "id": "marie-foy-deveau",
+    "nom": "Marie-Foy Deveau",
+    "titre": "marchande à la criée douce",
+    "carte": "purenees.il-etait-une-foie",
+    "dessin": {
+      "classe": "bouchevalier",
+      "sexe": "f",
+      "peau": "#6E4527",
+      "cheveux": "#6B4A2E",
+      "tenue": [{ "forme": "beret", "couleurs": ["#F4F1EA", "#A8D4E8"] }, { "forme": "cape", "couleurs": ["#A8D4E8", "#F4E9C6"] }]
+    },
+    "role": "marchand",
+    "boutique": "purenees.etal",
+    "dialogue": "marie-foy-deveau.dialogue"
+  },
+  {
+    "id": "angele-hure",
+    "nom": "Angèle Hure",
+    "titre": "gardienne de la Chaîne du Froid",
+    "carte": "purenees.maillon-faible",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "f",
+      "peau": "#C98F62",
+      "cheveux": "#D9B36A",
+      "tenue": [{ "forme": "beret", "couleurs": ["#F4F1EA", "#B6322C"] }, { "forme": "cape", "couleurs": ["#B6322C", "#F4E9C6"] }]
+    },
+    "role": "donjon",
+    "boutique": "purenees.guichet",
+    "dialogue": "angele-hure.dialogue"
+  },
+  {
+    "id": "guy-don",
+    "nom": "Guy Don",
+    "titre": "grimpeur au maillot jaune d'œuf",
+    "carte": "purenees.col-du-tourmollet",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "h",
+      "peau": "#9A6840",
+      "cheveux": "#A8743F",
+      "tenue": [{ "forme": "beret", "couleurs": ["#A8D4E8", "#F4E9C6"] }, { "forme": "cape", "couleurs": ["#F4E9C6", "#B6322C"] }]
+    },
+    "role": "quete",
+    "dialogue": "guy-don.dialogue"
+  },
+  {
+    "id": "ray-chaud",
+    "nom": "Ray Chaud",
+    "titre": "liftier du monte-plats",
+    "carte": "purenees.pic-du-midi-et-demi",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#B5452C",
+      "tenue": [{ "forme": "beret", "couleurs": ["#B6322C", "#A8D4E8"] }, { "forme": "cape", "couleurs": ["#A8D4E8", "#F4F1EA"] }]
+    },
+    "role": "voyage",
+    "dialogue": "ray-chaud.dialogue"
+  },
+  {
+    "id": "compagnon-du-tour-purenees",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "purenees.glacier-artisanal",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-purenees.dialogue",
+    "condition": { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "bord-du-cratere",
+    "nom": "Le bord du cratère",
+    "titre": "fait « glop »",
+    "carte": "purenees.puy-de-jus",
+    "dessin": { "id": "purenees-puy-de-jus" },
+    "role": "ambiance",
+    "dialogue": "bord-du-cratere.dialogue",
+    "condition": { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "encours", "etape": "e3" }
+  },
+  {
+    "id": "patou-qui-compte",
+    "nom": "Un Patou-Patate",
+    "titre": "compte ses moutons, sans dormir",
+    "carte": "purenees.il-etait-une-foie",
+    "dessin": { "id": "patou-patate" },
+    "role": "ambiance",
+    "dialogue": "patou-qui-compte.dialogue",
+    "condition": {
+      "type": "et",
+      "conditions": [
+        { "type": "non", "condition": { "type": "quete", "quete": "onze-a-la-douzaine", "etat": "faite" } },
+        { "type": "non", "condition": { "type": "quete", "quete": "onze-a-la-douzaine", "etat": "encours", "etape": "e3" } }
+      ]
+    }
+  },
+  {
+    "id": "patou-qui-dort",
+    "nom": "Un Patou-Patate endormi",
+    "titre": "douze, enfin",
+    "carte": "purenees.il-etait-une-foie",
+    "dessin": { "id": "patou-patate" },
+    "role": "ambiance",
+    "dialogue": "patou-qui-dort.dialogue",
+    "condition": {
+      "type": "et",
+      "conditions": [
+        { "type": "non", "condition": { "type": "quete", "quete": "onze-a-la-douzaine", "etat": "jamais" } },
+        { "type": "non", "condition": { "type": "quete", "quete": "onze-a-la-douzaine", "etat": "encours", "etape": "e1" } },
+        { "type": "non", "condition": { "type": "quete", "quete": "onze-a-la-douzaine", "etat": "encours", "etape": "e2" } }
+      ]
+    }
+  },
+  {
+    "id": "grand-pic",
+    "nom": "Un grand pic",
+    "titre": "tient le comptoir à sorbets",
+    "carte": "purenees.il-etait-une-foie",
+    "dessin": { "id": "pic-arctique" },
+    "role": "ambiance",
+    "dialogue": "grand-pic.dialogue",
+    "condition": { "type": "zone-liberee", "zone": "purenees" }
+  },
+  {
+    "id": "mere-fournil-purenees",
+    "nom": "Mère Fournil",
+    "titre": "boulangère de la toute première fournée",
+    "carte": "purenees.il-etait-une-foie",
+    "dessin": { "id": "mere-fournil" },
+    "role": "quete",
+    "dialogue": "mere-fournil-purenees.dialogue",
+    "condition": { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "faite" }
+  }
+]

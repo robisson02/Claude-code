@@ -120,34 +120,41 @@
   "monstres": ["bar-bare", "tourteau-pilleur", "bulutin", "etoile-de-merguez", "crevette-erinaire"],
   "rares": ["perle-rare"],
   "groupes": [
-    { "composition": ["tourteau-pilleur", "bulutin", "crevette-erinaire"], "poids": 3 },
-    { "composition": ["bar-bare", "etoile-de-merguez"], "poids": 3 },
     { "composition": ["bulutin", "etoile-de-merguez", "crevette-erinaire"], "poids": 3 },
     { "composition": ["bar-bare", "tourteau-pilleur"], "poids": 3 },
-    { "composition": ["tourteau-pilleur", "etoile-de-merguez"], "poids": 3 },
     { "composition": ["bar-bare", "bulutin", "crevette-erinaire"], "poids": 3 },
+    { "composition": ["etoile-de-merguez", "etoile-de-merguez", "crevette-erinaire"], "poids": 3 },
+    { "composition": ["bar-bare", "bulutin", "bulutin"], "poids": 3 },
+    { "composition": ["bar-bare", "bar-bare"], "poids": 3 },
     {
-      "composition": ["bar-bare", "tourteau-pilleur", "etoile-de-merguez", "crevette-erinaire", "crevette-erinaire"],
+      "composition": ["tourteau-pilleur", "tourteau-pilleur", "tourteau-pilleur", "etoile-de-merguez"],
       "poids": 3,
       "brigadeMin": 2
     },
-    { "composition": ["tourteau-pilleur", "bulutin", "bulutin", "bulutin", "bulutin"], "poids": 3, "brigadeMin": 2 },
-    { "composition": ["bar-bare", "tourteau-pilleur", "etoile-de-merguez", "crevette-erinaire"], "poids": 3, "brigadeMin": 2 },
     {
-      "composition": ["bar-bare", "bar-bare", "tourteau-pilleur", "etoile-de-merguez", "etoile-de-merguez", "crevette-erinaire"],
+      "composition": ["bar-bare", "etoile-de-merguez", "crevette-erinaire", "crevette-erinaire", "crevette-erinaire"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    { "composition": ["tourteau-pilleur", "tourteau-pilleur", "bulutin", "bulutin", "bulutin"], "poids": 3, "brigadeMin": 2 },
+    {
+      "composition": [
+        "etoile-de-merguez",
+        "etoile-de-merguez",
+        "etoile-de-merguez",
+        "etoile-de-merguez",
+        "etoile-de-merguez",
+        "crevette-erinaire"
+      ],
       "poids": 3,
       "brigadeMin": 3
     },
     {
-      "composition": ["bar-bare", "tourteau-pilleur", "bulutin", "bulutin", "bulutin", "crevette-erinaire"],
+      "composition": ["bar-bare", "tourteau-pilleur", "tourteau-pilleur", "tourteau-pilleur", "bulutin", "crevette-erinaire"],
       "poids": 3,
       "brigadeMin": 3
     },
-    {
-      "composition": ["bar-bare", "bar-bare", "etoile-de-merguez", "etoile-de-merguez", "etoile-de-merguez", "crevette-erinaire"],
-      "poids": 3,
-      "brigadeMin": 4
-    },
+    { "composition": ["bar-bare", "bar-bare", "bar-bare", "bar-bare", "bar-bare", "bulutin"], "poids": 3, "brigadeMin": 4 },
     {
       "composition": [
         "tourteau-pilleur",
@@ -155,7 +162,7 @@
         "tourteau-pilleur",
         "tourteau-pilleur",
         "tourteau-pilleur",
-        "crevette-erinaire"
+        "bulutin"
       ],
       "poids": 3,
       "brigadeMin": 4

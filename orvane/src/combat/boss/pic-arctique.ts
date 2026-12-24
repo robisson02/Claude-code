@@ -77,11 +77,10 @@ function geler(ctx: ContexteBoss): void {
   frapperCases(ctx, cases, CHAINE.puissance, 'C', { raison: 'La chaîne éclate' });
 }
 function givrer(ctx: ContexteBoss): void {
-  // Qui vient de perdre un tour n'en perd pas un deuxième.
-  const m = memoire(ctx), proies = artisans(ctx).filter(a => !m.geles.includes(a.id)), a = ctx.alea.choix(proies);
+  const A = artisans(ctx), a = ctx.alea.choix(A);
   if (!a) return;
-  const touches = lies(ctx, a, proies).filter(c => c.genre === 'artisan');
-  m.givres = touches.map(c => c.id);
+  const touches = lies(ctx, a, A).filter(c => c.genre === 'artisan');
+  memoire(ctx).givres = touches.map(c => c.id);
   ctx.actions.effet('neige-givre', { de: ctx.boss.case!, vers: touches.map(c => c.case!), texte: touches.length > 1 ? 'Ça givre, et ça saute de l\'un à l\'autre !' : 'Brrrr ! Ça givre !' });
 }
 /** Dégivre cet artisan, ou toute la chaîne où il est pris. */
@@ -107,7 +106,7 @@ function fondre(ctx: ContexteBoss): void {
 function pondre(ctx: ContexteBoss): void {
   const m = memoire(ctx), A = artisans(ctx), pas = marche(ctx, ctx.boss.case!), n = parBrigade(ctx, VAGUE.nombre) + (ctx.etat.boss!.phase >= 2 ? 1 : 0);
   // Assez près des artisans pour qu'ils aient le temps de les casser, jamais collés à eux.
-  const places = autour(ctx, milieu(ctx), 8, c => ctx.libre(c) && pas(c) < Infinity && A.every(a => distance(a.case!, c) > 1) && A.some(a => distance(a.case!, c) <= 4));
+  const places = A.flatMap(a => autour(ctx, a.case!, 4, c => ctx.libre(c) && pas(c) < Infinity && A.every(b => distance(b.case!, c) > 1)));
   for (const c of espacer(ctx.alea.melange(places), n, 3)) {
     const id = ctx.actions.invoquer(PAIN, c);
     if (!id) continue;

@@ -1,0 +1,427 @@
+[
+  {
+    "id": "liege-ronchon",
+    "nom": "Liège ronchon",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 109,
+    "prix": 240,
+    "texte": "Il flotte, mais en râlant.",
+    "icone": { "forme": "liege", "couleurs": ["#C79A63", "#8A5F35"] }
+  },
+  {
+    "id": "ticket-pimente",
+    "nom": "Ticket pimenté",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 109,
+    "prix": 240,
+    "texte": "À garder jusqu'à la sortie. Pas dans la bouche.",
+    "icone": { "forme": "ticket", "couleurs": ["#D23B21", "#F6E7C8"] }
+  },
+  {
+    "id": "girofle-tordu",
+    "nom": "Girofle tordu",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 109,
+    "prix": 240,
+    "texte": "Bon pour les dents, mauvais pour les pneus.",
+    "icone": { "forme": "epices", "couleurs": ["#5B3523"] }
+  },
+  {
+    "id": "lentille-de-radar",
+    "nom": "Lentille de radar",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 109,
+    "prix": 240,
+    "texte": "Elle a tout vu. On la mange les yeux fermés, par respect.",
+    "icone": { "forme": "graines", "couleurs": ["#8FA04A", "#D8E0A8"] }
+  },
+  {
+    "id": "gousse-boudeuse",
+    "nom": "Gousse boudeuse",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 109,
+    "prix": 240,
+    "texte": "Elle ne s'ouvrira pas tant qu'on n'aura pas dit pardon.",
+    "icone": { "forme": "gousse", "couleurs": ["#9DB47A"] }
+  },
+  {
+    "id": "graine-de-motard",
+    "nom": "Graine de motard",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 112,
+    "prix": 750,
+    "texte": "Une seule, et le nez démarre.",
+    "icone": { "forme": "graines", "couleurs": ["#D9A21B", "#7A5A12"] }
+  },
+  {
+    "id": "ergot-de-la-halle",
+    "nom": "Ergot de la Halle",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 112,
+    "prix": 1500,
+    "texte": "Trois cents ans sans faire un pas. Il se rattrape.",
+    "icone": { "forme": "griffe", "couleurs": ["#D8A23A", "#6E4A1E"] }
+  },
+  {
+    "id": "sesame-ouvert",
+    "nom": "Sésame ouvert",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 106,
+    "prix": 115,
+    "texte": "Quelqu'un lui a dit le mot. Il a obéi.",
+    "icone": { "forme": "graines", "couleurs": ["#E9D9A8", "#2B2624"] }
+  },
+  {
+    "id": "anis-a-la-belle-etoile",
+    "nom": "Anis à la belle étoile",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 108,
+    "prix": 120,
+    "texte": "Il dort dehors, pour voir les collègues.",
+    "icone": { "forme": "epices", "couleurs": ["#7A4322", "#E0A94A"] }
+  },
+  {
+    "id": "cannelle-de-grand-chemin",
+    "nom": "Cannelle de grand chemin",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 110,
+    "prix": 120,
+    "texte": "Elle s'enroule dès qu'on la regarde. Elle a des choses à se reprocher.",
+    "icone": { "forme": "ecorce", "couleurs": ["#A65A2A"] }
+  },
+  {
+    "id": "fer-blanc-d-enjoliveur",
+    "nom": "Fer-blanc d'enjoliveur",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 112,
+    "prix": 125,
+    "texte": "On en perd un par virage. Depuis, les fossés sont ravissants.",
+    "icone": { "forme": "tole", "couleurs": ["#B9C0C4", "#9A5B34"] }
+  },
+  {
+    "id": "cle-a-mollets",
+    "nom": "Clé à mollets",
+    "type": "cle",
+    "niveau": 111,
+    "prix": 1240,
+    "texte": "Elle desserre les mollets, les bocaux et les gens pressés.",
+    "icone": { "forme": "cle", "couleurs": ["#F2B134", "#3A2433"] }
+  },
+  {
+    "id": "chapeau-de-roux",
+    "nom": "Chapeau de roux",
+    "type": "equipement",
+    "niveau": 111,
+    "prix": 4900,
+    "texte": "Il commence blond, il finit brun. Tout dépend du temps qu'on reste dessous.",
+    "icone": { "forme": "chapeau", "couleurs": ["#B4532A", "#F2B134"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "F": [44, 67], "ouverture": [109, 167], "levure": [11, 17] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-chapeaux-de-roux",
+      "apparence": { "forme": "chapeau", "couleurs": ["#B4532A", "#F2B134"] }
+    }
+  },
+  {
+    "id": "tablier-de-bord",
+    "nom": "Tablier de bord",
+    "type": "equipement",
+    "niveau": 112,
+    "prix": 5000,
+    "texte": "Il indique la vitesse, la température, et ce qu'on mange ce soir.",
+    "icone": { "forme": "tablier", "couleurs": ["#B4532A", "#F2B134"], "motif": "carreaux" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "F": [44, 68], "ouverture": [110, 169], "victuailles": [110, 169] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-chapeaux-de-roux",
+      "apparence": { "forme": "tablier", "couleurs": ["#B4532A", "#F2B134"], "motif": "carreaux" }
+    }
+  },
+  {
+    "id": "l-enjoliveur",
+    "nom": "L'Enjoliveur",
+    "type": "equipement",
+    "niveau": 110,
+    "prix": 4900,
+    "texte": "Il a roulé tout seul pendant trois jours. Il ne veut pas dire où.",
+    "icone": { "forme": "medaille", "couleurs": ["#B4532A", "#F2B134"] },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "F": [43, 66], "ouverture": [108, 166], "coupDeMaitre": [3, 4] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-chapeaux-de-roux"
+    }
+  },
+  {
+    "id": "joint-de-melasse",
+    "nom": "Joint de mélasse",
+    "type": "equipement",
+    "niveau": 108,
+    "prix": 4700,
+    "texte": "Étanche, brillant, et collant pour la vie.",
+    "icone": { "forme": "bague", "couleurs": ["#B4532A", "#F2B134"] },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "F": [64, 98], "ouverture": [106, 163] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-chapeaux-de-roux"
+    }
+  },
+  {
+    "id": "ceinture-de-satiete",
+    "nom": "Ceinture de satiété",
+    "type": "equipement",
+    "niveau": 107,
+    "prix": 4700,
+    "texte": "Elle s'attache au départ, et elle se desserre au dessert.",
+    "icone": { "forme": "ceinture", "couleurs": ["#B4532A", "#F2B134"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "F": [42, 65], "ouverture": [105, 162], "conservationF": [7, 11] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-chapeaux-de-roux",
+      "apparence": { "forme": "ceinture", "couleurs": ["#B4532A", "#F2B134"] }
+    }
+  },
+  {
+    "id": "sabots-de-frein",
+    "nom": "Sabots de frein",
+    "type": "equipement",
+    "niveau": 106,
+    "prix": 4600,
+    "texte": "On s'arrête net. Le haut du corps arrive un peu plus tard.",
+    "icone": { "forme": "sabots", "couleurs": ["#B4532A", "#F2B134"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "F": [12, 18], "ouverture": [30, 45], "fauxFuyant": [2, 3], "pas": [1, 1] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-chapeaux-de-roux",
+      "apparence": { "forme": "sabots", "couleurs": ["#B4532A", "#F2B134"] }
+    }
+  },
+  {
+    "id": "la-tuile",
+    "nom": "La Tuile",
+    "type": "equipement",
+    "niveau": 112,
+    "prix": 7500,
+    "texte": "Elle est tombée du toit, et pile sur toi. C'était écrit.",
+    "icone": { "forme": "chapeau", "couleurs": ["#7A4B2A", "#E3C27A"], "motif": "ecailles" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "T": [48, 74], "coupDeMaitre": [3, 5], "levure": [12, 18] },
+      "qualite": "boss",
+      "panoplie": "panoplie-halle-bardier",
+      "apparence": { "forme": "chapeau", "couleurs": ["#7A4B2A", "#E3C27A"], "motif": "ecailles" }
+    }
+  },
+  {
+    "id": "le-tablier-d-auvent",
+    "nom": "Le Tablier d'auvent",
+    "type": "equipement",
+    "niveau": 112,
+    "prix": 7500,
+    "texte": "Par temps de pluie, on y loge six personnes et un melon.",
+    "icone": { "forme": "tablier", "couleurs": ["#7A4B2A", "#E3C27A"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "T": [48, 74], "coupDeMaitre": [3, 5], "victuailles": [120, 184] },
+      "qualite": "boss",
+      "panoplie": "panoplie-halle-bardier",
+      "apparence": { "forme": "tablier", "couleurs": ["#7A4B2A", "#E3C27A"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "l-ergot-surdimensionne",
+    "nom": "L'Ergot surdimensionné",
+    "type": "equipement",
+    "niveau": 112,
+    "prix": 7500,
+    "texte": "Il prend toute la place. Il trouve qu'il en mérite davantage.",
+    "icone": { "forme": "medaille", "couleurs": ["#7A4B2A", "#E3C27A"] },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "T": [14, 22], "coupDeMaitre": [2, 3], "cm": [1, 1] },
+      "qualite": "boss",
+      "panoplie": "panoplie-halle-bardier"
+    }
+  },
+  {
+    "id": "le-pilon-voyageur",
+    "nom": "Le Pilon voyageur",
+    "type": "equipement",
+    "niveau": 112,
+    "prix": 7500,
+    "texte": "Un pilon de poulet qui a vu du pays. Il raconte, pendant qu'on pile.",
+    "icone": { "forme": "pilon", "couleurs": ["#7A4B2A", "#E3C27A"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "T": [72, 111], "coupDeMaitre": [3, 5] },
+      "qualite": "boss",
+      "panoplie": "panoplie-halle-bardier",
+      "apparence": { "forme": "pilon", "couleurs": ["#7A4B2A", "#E3C27A"] },
+      "outil": {
+        "famille": "pilon",
+        "attaque": {
+          "id": "le-pilon-voyageur.droit-de-place",
+          "nom": "Droit de place",
+          "emplacement": 0,
+          "niveau": 112,
+          "element": "T",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "ligne",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "ligne", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 2.05 }],
+          "texte": "Tu poses le pilon là où ça te plaît. C'est ton étal, maintenant."
+        }
+      }
+    }
+  },
+  {
+    "id": "taco-tacot",
+    "nom": "Taco-tacot",
+    "type": "equipement",
+    "niveau": 108,
+    "prix": 3600,
+    "texte": "Il démarre au quart de tour, dès qu'on lui parle de la mer. Si tu as faim, ne le regarde pas comme ça.",
+    "icone": { "forme": "monture", "couleurs": ["#F2B134", "#B4532A"] },
+    "equipement": {
+      "emplacement": "monture",
+      "stats": { "ouverture": [129, 198], "fauxFuyant": [4, 7] },
+      "qualite": "soigne",
+      "monture": { "dessin": "taco-tacot", "vitesse": 1.6 }
+    }
+  },
+  {
+    "id": "assiette-bien-saucee",
+    "nom": "Assiette bien saucée",
+    "texte": "Elle est si propre qu'on s'y voit. On y voit quelqu'un de content.",
+    "type": "quete",
+    "niveau": 109,
+    "prix": 0,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#F4F1EA", "#E3C27A"] }
+  },
+  {
+    "id": "enjoliveur-du-tacot",
+    "nom": "Enjoliveur du tacot",
+    "texte": "Il a servi de volant. Depuis, il connaît la route.",
+    "type": "quete",
+    "niveau": 111,
+    "prix": 0,
+    "icone": { "forme": "roue", "couleurs": ["#B9C0C4", "#9A5B34"] }
+  },
+  {
+    "id": "courroie-du-tacot",
+    "nom": "Courroie du tacot",
+    "texte": "Elle a tenu un pantalon. Elle n'en parle pas.",
+    "type": "quete",
+    "niveau": 111,
+    "prix": 0,
+    "icone": { "forme": "cuir", "couleurs": ["#5B3523"] }
+  },
+  {
+    "id": "pain-d-epices-de-secours",
+    "nom": "Pain d'épices de secours",
+    "texte": "Rond, dur, toujours au fond du coffre. On l'oublie jusqu'au jour où il sauve tout le monde.",
+    "type": "consommable",
+    "niveau": 106,
+    "prix": 140,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#F2B134", "#F3E0BE"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 169 }], "parCombat": 3 }
+  },
+  {
+    "id": "potage-prioritaire",
+    "nom": "Potage prioritaire",
+    "texte": "Qui arrive par la droite est servi d'abord. Il y a eu des accrochages de cuillères.",
+    "type": "consommable",
+    "niveau": 108,
+    "prix": 240,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#F2B134", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 706 }] }
+  },
+  {
+    "id": "chili-con-caravane",
+    "nom": "Chili con caravane",
+    "texte": "Il mijote à l'arrière. À chaque cahot, un haricot saute dans la bonne direction.",
+    "type": "consommable",
+    "niveau": 110,
+    "prix": 490,
+    "icone": { "forme": "tarte", "couleurs": ["#F2B134", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "degatsPct", "valeur": 5, "minutes": 12 }] }
+  },
+  {
+    "id": "couteau-a-cran-d-arret-d-urgence",
+    "nom": "Couteau à cran d'arrêt d'urgence",
+    "type": "equipement",
+    "niveau": 107,
+    "prix": 3500,
+    "texte": "On tire dessus, et tout s'arrête. Ensuite, on coupe.",
+    "icone": { "forme": "couteau", "couleurs": ["#F2B134", "#45434B"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "S": [58, 88], "ouverture": [96, 147] },
+      "qualite": "soigne",
+      "apparence": { "forme": "couteau", "couleurs": ["#F2B134", "#45434B"] },
+      "outil": {
+        "famille": "couteau",
+        "attaque": {
+          "id": "couteau-a-cran-d-arret-d-urgence.coup-de-couteau",
+          "nom": "Coup de couteau",
+          "emplacement": 0,
+          "niveau": 107,
+          "element": "S",
+          "cm": 3,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 15,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "S", "puissance": 1.85 }],
+          "texte": "Un petit geste, là où il faut."
+        }
+      }
+    }
+  },
+  {
+    "id": "collier-de-serrage",
+    "nom": "Collier de serrage",
+    "type": "equipement",
+    "niveau": 109,
+    "prix": 3600,
+    "texte": "Il tient le tuyau, la conversation, et la tête sur les épaules.",
+    "icone": { "forme": "collier", "couleurs": ["#F2B134", "#45434B"] },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "E": [39, 60], "fauxFuyant": [7, 10], "coupDeMaitre": [2, 4] },
+      "qualite": "soigne"
+    }
+  }
+]

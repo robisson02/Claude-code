@@ -6,6 +6,7 @@ import { rangSort, rayonMax } from '../../combat/sorts';
 import type { Sort } from '../../combat/interne';
 import { contenuCourant } from '../../donnees';
 import { jeu } from '../../noyau/jeu';
+import { deQui } from '../../noyau/textes';
 import { iconeSort } from '../../rendu/icones';
 import type { SortDef } from '../../types/contenu';
 import type { Artisan } from '../../types/etat';
@@ -73,7 +74,7 @@ const aChiffres = (s: Sort): boolean => s.effets.some(b => b.type === 'degats' |
 function noteChiffres(b: Banc, a: Artisan | null, s: Sort): string {
   const el = s.element, bonus = (el === 'N' ? 0 : b.moi.affinites[el]) + b.moi.carac.levure;
   if (!a) return `Pour un débutant de niveau ${b.niveau}, sans équipement ni points placés.`;
-  return aChiffres(s) && el !== 'N' ? `Chiffres de ${a.nom} : +${bonus} % avec son affinité ${deElement(el)} et sa Levure, face à un ennemi sans Conservation.` : `Chiffres de ${a.nom} hors combat.`;
+  return aChiffres(s) && el !== 'N' ? `Chiffres ${deQui(a.nom)} : +${bonus} % avec son affinité ${deElement(el)} et sa Levure, face à un ennemi sans Conservation.` : `Chiffres ${deQui(a.nom)} hors combat.`;
 }
 
 /** Un sort s'améliore deux fois quand l'artisan le dépasse. */

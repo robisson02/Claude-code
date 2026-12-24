@@ -1,0 +1,25 @@
+[
+  {
+    "id": "nationale-sept-epices.etal",
+    "nom": "L'étal de Papi Rika",
+    "articles": [
+      { "objet": "pain-aux-noix-de-voyage" },
+      { "objet": "pain-surprise" },
+      { "objet": "bouillon-de-culture" },
+      { "objet": "retour-au-four" },
+      { "objet": "pain-d-epices-de-secours" },
+      { "objet": "potage-prioritaire" },
+      { "objet": "chili-con-caravane" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "nationale-sept-epices.guichet",
+    "nom": "Le guichet de Jean Gembre",
+    "articles": [{ "objet": "cle-a-mollets" }],
+    "rachete": ["ressource"]
+  }
+]

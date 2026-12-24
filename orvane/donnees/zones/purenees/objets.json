@@ -1,0 +1,460 @@
+[
+  {
+    "id": "croquette-de-patou",
+    "nom": "Croquette de Patou",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 101,
+    "prix": 220,
+    "texte": "Il fait le beau pour en avoir une. C'est lui qui les fabrique.",
+    "icone": { "forme": "pomme-de-terre", "couleurs": ["#E2B04E", "#F4E9C6"] }
+  },
+  {
+    "id": "fond-de-garbure",
+    "nom": "Fond de garbure",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 101,
+    "prix": 220,
+    "texte": "Le meilleur est toujours au fond. L'ours n'y est jamais arrivé.",
+    "icone": { "forme": "soupe-bol", "couleurs": ["#C9863A", "#7F9A4A"] }
+  },
+  {
+    "id": "fil-d-aligot",
+    "nom": "Fil d'aligot",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 101,
+    "prix": 220,
+    "texte": "Un seul fil. L'autre bout est encore dans la vallée.",
+    "icone": { "forme": "ficelle", "couleurs": ["#F6E3A0"] }
+  },
+  {
+    "id": "laine-de-glace",
+    "nom": "Laine de glace",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 101,
+    "prix": 220,
+    "texte": "Un bon pull de cette laine, et on a froid tout l'hiver.",
+    "icone": { "forme": "laine", "couleurs": ["#D6ECF5", "#8FC0DA"] }
+  },
+  {
+    "id": "glacon-repenti",
+    "nom": "Glaçon repenti",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 101,
+    "prix": 220,
+    "texte": "Il a promis de ne plus recommencer. Il a une larme à l'œil. Ou alors, il fond.",
+    "icone": { "forme": "glace", "couleurs": ["#BFE3F2", "#2E3440"] }
+  },
+  {
+    "id": "fourrure-al-dente",
+    "nom": "Fourrure al dente",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 104,
+    "prix": 670,
+    "texte": "Huit minutes dans l'eau bouillante, et c'est un très joli manteau.",
+    "icone": { "forme": "fourrure", "couleurs": ["#F2DFA0", "#A8D4E8"] }
+  },
+  {
+    "id": "plume-de-givre",
+    "nom": "Plume de givre",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 104,
+    "prix": 1350,
+    "texte": "Elle ne fond jamais. Enfin, jamais devant toi.",
+    "icone": { "forme": "plume", "couleurs": ["#DDF0F8", "#8FC0DA"] }
+  },
+  {
+    "id": "aie-des-ours",
+    "nom": "Aïe-des-ours",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 97,
+    "prix": 100,
+    "texte": "Il ne pique pas du tout. C'est l'ours qui crie.",
+    "icone": { "forme": "ail", "couleurs": ["#F4F1E2", "#6F9A4A"] }
+  },
+  {
+    "id": "truite-au-bleu",
+    "nom": "Truite au bleu",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 99,
+    "prix": 105,
+    "texte": "Elle n'est pas malade. Elle a froid.",
+    "icone": { "forme": "nageoire", "couleurs": ["#6FA8D0", "#D9C79A"] }
+  },
+  {
+    "id": "fleur-de-gel",
+    "nom": "Fleur de gel",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 101,
+    "prix": 110,
+    "texte": "Une pincée, et l'hiver s'installe. Deux pincées, il demande où sont ses pantoufles.",
+    "icone": { "forme": "glace", "couleurs": ["#EAF6FB", "#8FC0DA"] }
+  },
+  {
+    "id": "buche-glacee",
+    "nom": "Bûche glacée",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 103,
+    "prix": 110,
+    "texte": "On ne sait jamais s'il faut la mettre au feu ou au dessert.",
+    "icone": { "forme": "buche", "couleurs": ["#5A3420", "#F4E9C6"] }
+  },
+  {
+    "id": "cle-mentine-givree",
+    "nom": "Clé-Mentine givrée",
+    "type": "cle",
+    "niveau": 103,
+    "prix": 1110,
+    "texte": "Elle s'épluche, puis elle ouvre. Garder les pépins : ils ouvrent les petites portes.",
+    "icone": { "forme": "cle", "couleurs": ["#B6322C", "#6B4A35"] }
+  },
+  {
+    "id": "beret-naise",
+    "nom": "Béret-Naise",
+    "type": "equipement",
+    "niveau": 103,
+    "prix": 4400,
+    "texte": "Il se porte penché, avec une goutte d'estragon derrière l'oreille.",
+    "icone": { "forme": "beret", "couleurs": ["#F4E9C6", "#B6322C"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "S": [41, 62], "rideau": [7, 10], "levure": [10, 16] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-pureneen",
+      "apparence": { "forme": "beret", "couleurs": ["#F4E9C6", "#B6322C"] }
+    }
+  },
+  {
+    "id": "pele-rine-de-patate",
+    "nom": "Pèle-Rine de Patate",
+    "type": "equipement",
+    "niveau": 104,
+    "prix": 4500,
+    "texte": "Une seule épluchure, d'un seul tenant. Le record de la vallée, c'est neuf mètres.",
+    "icone": { "forme": "cape", "couleurs": ["#F4E9C6", "#B6322C"] },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "S": [41, 63], "rideau": [7, 10], "victuailles": [103, 157] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-pureneen",
+      "apparence": { "forme": "cape", "couleurs": ["#F4E9C6", "#B6322C"] }
+    }
+  },
+  {
+    "id": "noisette-de-beurre",
+    "nom": "Noisette de Beurre",
+    "type": "equipement",
+    "niveau": 102,
+    "prix": 4400,
+    "texte": "Elle fond un peu, chaque fois qu'on te dit quelque chose de gentil.",
+    "icone": { "forme": "medaille", "couleurs": ["#F4E9C6", "#B6322C"] },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "S": [40, 62], "rideau": [7, 10], "coupDeMaitre": [3, 4] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-pureneen"
+    }
+  },
+  {
+    "id": "alliance-jambon-puree",
+    "nom": "Alliance Jambon-Purée",
+    "type": "equipement",
+    "niveau": 100,
+    "prix": 4200,
+    "texte": "Pour le meilleur, et pour le gratin.",
+    "icone": { "forme": "anneau", "couleurs": ["#F4E9C6", "#B6322C"] },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "S": [59, 91], "rideau": [7, 10] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-pureneen"
+    }
+  },
+  {
+    "id": "ceinture-de-flan-elle",
+    "nom": "Ceinture de Flan-elle",
+    "type": "equipement",
+    "niveau": 99,
+    "prix": 4200,
+    "texte": "Elle tient chaud au ventre. Dehors comme dedans.",
+    "icone": { "forme": "ceinture", "couleurs": ["#F4E9C6", "#B6322C"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "S": [39, 60], "rideau": [13, 20] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-pureneen",
+      "apparence": { "forme": "ceinture", "couleurs": ["#F4E9C6", "#B6322C"] }
+    }
+  },
+  {
+    "id": "espadrillettes",
+    "nom": "Espadrillettes",
+    "type": "equipement",
+    "niveau": 98,
+    "prix": 4100,
+    "texte": "Elles s'étalent un peu à chaque pas. Sur du pain de campagne, c'est très bon.",
+    "icone": { "forme": "espadrilles", "couleurs": ["#F4E9C6", "#B6322C"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "S": [39, 60], "rideau": [6, 10], "ouverture": [97, 149] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-pureneen",
+      "apparence": { "forme": "espadrilles", "couleurs": ["#F4E9C6", "#B6322C"] }
+    }
+  },
+  {
+    "id": "bonnet-de-givre",
+    "nom": "Bonnet de Givré",
+    "type": "equipement",
+    "niveau": 104,
+    "prix": 6700,
+    "texte": "Il est complètement givré. Toi aussi, un peu, maintenant.",
+    "icone": { "forme": "bonnet", "couleurs": ["#A8D4E8", "#4A6A8A"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "E": [45, 69], "coupDeMaitre": [3, 4], "levure": [11, 17] },
+      "qualite": "boss",
+      "panoplie": "panoplie-du-pic-de-froid",
+      "apparence": { "forme": "bonnet", "couleurs": ["#A8D4E8", "#4A6A8A"] }
+    }
+  },
+  {
+    "id": "glaglabardine",
+    "nom": "Glaglabardine",
+    "type": "equipement",
+    "niveau": 104,
+    "prix": 6700,
+    "texte": "Elle fait « glagla » à chaque pas. Dedans, on est très bien.",
+    "icone": { "forme": "cape", "couleurs": ["#A8D4E8", "#4A6A8A"] },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "E": [45, 69], "coupDeMaitre": [3, 4], "victuailles": [112, 172] },
+      "qualite": "boss",
+      "panoplie": "panoplie-du-pic-de-froid",
+      "apparence": { "forme": "cape", "couleurs": ["#A8D4E8", "#4A6A8A"] }
+    }
+  },
+  {
+    "id": "flocon-d-avoine",
+    "nom": "Flocon d'Avoine",
+    "type": "equipement",
+    "niveau": 104,
+    "prix": 6700,
+    "texte": "Il n'y en a pas deux pareils. Ils sont tous bons avec du lait.",
+    "icone": { "forme": "medaille", "couleurs": ["#A8D4E8", "#4A6A8A"], "motif": "etoiles" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "E": [45, 69], "coupDeMaitre": [6, 9] },
+      "qualite": "boss",
+      "panoplie": "panoplie-du-pic-de-froid"
+    }
+  },
+  {
+    "id": "pic-assiette",
+    "nom": "Pic-Assiette",
+    "type": "equipement",
+    "niveau": 104,
+    "prix": 6700,
+    "texte": "Toujours planté dans l'assiette de quelqu'un d'autre.",
+    "icone": { "forme": "harpon", "couleurs": ["#A8D4E8", "#4A6A8A"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "E": [67, 103], "coupDeMaitre": [3, 4] },
+      "qualite": "boss",
+      "panoplie": "panoplie-du-pic-de-froid",
+      "apparence": { "forme": "harpon", "couleurs": ["#A8D4E8", "#4A6A8A"] },
+      "outil": {
+        "famille": "harpon",
+        "attaque": {
+          "id": "pic-assiette.c-est-juste-pour-gouter",
+          "nom": "C'est juste pour goûter",
+          "emplacement": 0,
+          "niveau": 104,
+          "element": "E",
+          "cm": 4,
+          "rayon": { "min": 2, "max": 5, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "E", "puissance": 2.05 }],
+          "texte": "Un petit coup de pic, vite fait, chez le voisin."
+        }
+      }
+    }
+  },
+  {
+    "id": "patou-petit",
+    "nom": "Patou-Petit",
+    "type": "equipement",
+    "niveau": 100,
+    "prix": 3200,
+    "texte": "Il n'est pas tout petit : il attend que ça gonfle. Il te suit partout. Ne lui dis pas que tu l'as remarqué.",
+    "icone": { "forme": "mascotte", "couleurs": ["#B6322C", "#F4E9C6"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "victuailles": [168, 258], "remontant": [8, 13] },
+      "qualite": "soigne",
+      "mascotte": { "dessin": "patou-petit" }
+    }
+  },
+  {
+    "id": "louche-de-garbure",
+    "nom": "Louche de garbure",
+    "texte": "Elle est brûlante. L'ours n'avait pas fini de servir.",
+    "type": "quete",
+    "niveau": 97,
+    "prix": 0,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#C9863A", "#7F9A4A"] }
+  },
+  {
+    "id": "plat-fumant",
+    "nom": "Plat fumant",
+    "texte": "Ne pas pencher. Ne pas souffler dessus. Courir.",
+    "type": "quete",
+    "niveau": 97,
+    "prix": 0,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#7A4426", "#F4E9C6"] }
+  },
+  {
+    "id": "part-mise-de-cote",
+    "nom": "Part mise de côté",
+    "texte": "Pour qui viendra. Elle est encore chaude.",
+    "type": "quete",
+    "niveau": 97,
+    "prix": 0,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#E2B04E", "#F4E9C6"] }
+  },
+  {
+    "id": "plat-sous-la-neige",
+    "nom": "Plat sous la neige",
+    "texte": "Il y avait un nom dessus. Il a gelé aussi.",
+    "type": "quete",
+    "niveau": 101,
+    "prix": 0,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#BFE3F2", "#8FC0DA"] }
+  },
+  {
+    "id": "assiette-de-rob",
+    "nom": "Assiette de Rob",
+    "texte": "Il lui manque un éclat, en forme de lune. Elle n'est pour personne. C'est tout l'intérêt.",
+    "type": "quete",
+    "niveau": 101,
+    "prix": 0,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#B6322C", "#F4F1EA"] }
+  },
+  {
+    "id": "pain-d-altitude",
+    "nom": "Pain d'altitude",
+    "texte": "Il a gonflé tout seul, vers deux mille mètres. On l'a rattrapé avec une ficelle.",
+    "type": "consommable",
+    "niveau": 98,
+    "prix": 125,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#B6322C", "#F3E0BE"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 156 }], "parCombat": 3 }
+  },
+  {
+    "id": "garbure-a-cuillere-debout",
+    "nom": "Garbure à cuillère debout",
+    "texte": "La cuillère tient debout toute seule. Au bout d'un bol, toi aussi.",
+    "type": "consommable",
+    "niveau": 100,
+    "prix": 210,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#B6322C", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 647 }] }
+  },
+  {
+    "id": "gratin-du-premier-de-cordee",
+    "nom": "Gratin du premier de cordée",
+    "texte": "On s'encorde avant de plonger la cuillère. Au fond, il y a des lardons, et un guide.",
+    "type": "consommable",
+    "niveau": 102,
+    "prix": 440,
+    "icone": { "forme": "tarte", "couleurs": ["#B6322C", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "levure", "valeur": 12, "minutes": 12 }] }
+  },
+  {
+    "id": "poele-a-bois",
+    "nom": "Poêle à bois",
+    "type": "equipement",
+    "niveau": 99,
+    "prix": 3100,
+    "texte": "Elle chauffe le refuge, elle cuit les œufs, et elle fait « bong ».",
+    "icone": { "forme": "poele", "couleurs": ["#B6322C", "#A8D4E8"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "F": [53, 82], "victuailles": [89, 137] },
+      "qualite": "soigne",
+      "apparence": { "forme": "poele", "couleurs": ["#B6322C", "#A8D4E8"] },
+      "outil": {
+        "famille": "poele",
+        "attaque": {
+          "id": "poele-a-bois.coup-de-poele",
+          "nom": "Coup de poele",
+          "emplacement": 0,
+          "niveau": 99,
+          "element": "F",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "F", "puissance": 2.4 }],
+          "texte": "Un « dong » bien rond."
+        }
+      }
+    }
+  },
+  {
+    "id": "raquettes-a-fromage",
+    "nom": "Raquettes à fromage",
+    "type": "equipement",
+    "niveau": 101,
+    "prix": 3200,
+    "texte": "On flotte sur la purée. Et si on s'enfonce, on est bien aussi.",
+    "icone": { "forme": "bottes", "couleurs": ["#B6322C", "#A8D4E8"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "T": [36, 56], "fauxFuyant": [12, 19] },
+      "qualite": "soigne",
+      "apparence": { "forme": "bottes", "couleurs": ["#B6322C", "#A8D4E8"] }
+    }
+  },
+  {
+    "id": "feve-du-terroir",
+    "nom": "Fève du Terroir",
+    "type": "equipement",
+    "niveau": 104,
+    "prix": 0,
+    "texte": "Une motte de terre vernie. Enterrée par mégarde, elle a donné un jardin ; depuis, on la range en hauteur.",
+    "icone": { "forme": "feve", "couleurs": ["#7A9A3A", "#EADFB8"] },
+    "equipement": {
+      "emplacement": "feve",
+      "stats": { "T": [75, 115], "victuailles": [249, 382], "rideau": [8, 13] },
+      "qualite": "feve"
+    }
+  }
+]

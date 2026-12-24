@@ -205,6 +205,7 @@
       "Quelqu'un de très soigneux. Il me manque trois tranches : le seizième siècle, l'an mil, et un mardi. Les Boudins-Constrictors dorment enroulés dessus, au Grand Baconyon.",
       "> Je vais te les chercher !", "> Un mardi, ça se remplace."
     ],
+    "tot": "Je la date. (Il te regarde de profil.) Toi, c'est encore tout frais. Reviens avec quelques couches de plus.",
     "encours": "(Il compare deux cailloux, à la loupe, puis à la dent.) Rien de neuf. C'est le métier qui veut ça.",
     "etapes": [
       { "faire": "rapporter tranche-de-falaise x3 a professeur-couenne",
@@ -223,7 +224,7 @@
           "(Il est couché au-dessus du vide, à la place d'une tranche. Les mains d'un côté, les pieds de l'autre. Un voyageur lui marche dessus, et soulève son chapeau.)",
           "> Qu'est-ce que tu fais ?",
           "Le pont. Il en manquait un bout, et une dame arrivait avec des œufs. J'ai dit : cinq minutes. C'était ce matin.",
-          ">! (Lui chatouiller les pieds.) | (Le pont éclate de rire. Tout le monde s'accroche. Tu recules.)", "> (Lui gratter le nez.)",
+          ">! (Lui chatouiller les pieds.) | (Le pont éclate de rire. Tout le monde s'accroche. Tu recules.) | Pardon. C'était tentant.", "> (Lui gratter le nez.)",
           "Aaah. Merci. … Elle est passée, tu sais. La terre a tremblé juste sous la dame. Mais elle, avec ses œufs, elle n'a pas bougé d'un pouce. Alors : bonk.",
           "> Bonk ?",
           "La Taupe s'est cognée ! Elle a demandé pardon, et elle est repartie en zigzag.",
@@ -236,14 +237,14 @@
           "(Douze taupinières, au carré, à un pas l'une de l'autre. Chacune a son écriteau : « Sortie ». La dernière : « Sortie des sorties ».)",
           "> (Sauter dessus à pieds joints.)",
           "(Bonk. Sous tes semelles, une voix très polie : « L'allée doit rester dégagée, s'il vous plaît. »)",
-          ">! Oh, pardon. (Descendre.) | (« Merci bien. » La terre remonte aussitôt, avec son écriteau. Tout est à refaire.)", "> (Sauter plus fort.)",
+          ">! Oh, pardon. (Descendre.) | (« Merci bien. » La terre remonte aussitôt, avec son écriteau. Tout est à refaire.) | (Remonter dessus.)", "> (Sauter plus fort.)",
           "(Bonk. Bonk. Un soupir. « Très bien. Je sortirai donc par le Coupe-Gorge. C'est propre, il n'y a personne, et… » Un silence. « Vous n'avez rien entendu. »)",
           "> Moi ? Rien du tout."
         ] },
       { "faire": "parler andy-ouillette",
         "dit": [
           "Trois fois, je l'ai mise en cellule. Barreaux neufs, porte neuve, tapis propre. Trois fois, au matin : plus personne. (Il mâche.) Pas une trace.",
-          ">! Elle a scié les barreaux ? | Même pas. Elle les a astiqués.", ">! Quelqu'un l'a aidée ? | Qui ? J'étais assis devant. Elle m'avait même apporté une chaise.", "> Pourquoi un tapis ?",
+          ">! Elle a scié les barreaux ? | Même pas. Elle les a astiqués. | Astiqués ?", ">! Quelqu'un l'a aidée ? | Qui ? J'étais assis devant. Elle m'avait même apporté une chaise. | Une chaise. Bien sûr.", "> Pourquoi un tapis ?",
           "C'est elle qui l'a demandé. Pour faire… (Il ne mâche plus.) … propre.",
           "> (Soulever le tapis.)",
           "(Un trou. Parfaitement rond, avec une petite rampe. Andy le regarde longtemps.) Trois fois.",
@@ -275,6 +276,7 @@
         "C'est ce que je me suis dit. Et la gorge est profonde. Il faudrait que quelqu'un descende voir. (Elle réfléchit.) Demain, j'aurai trouvé qui.",
         "> Moi. Et aujourd'hui !", "> Repose-moi la question demain."
       ],
+      "tot": "(L'écho ne répond pas. Elle non plus. Un long moment passe.) … Laisse reposer. On en reparlera.",
       "encours": "J'ai bien réfléchi à ta question d'hier. La réponse est oui. … C'était quoi, déjà, la question ?",
       "etapes": [
         { "faire": "parler chat-dans-la-gorge", "texte": "Suivre le « miaou » jusqu'en bas, dans le Brouil-Lard. Quand on ne voit plus ses pieds, c'est qu'on y est.",
@@ -284,7 +286,7 @@
             "(Tout là-haut, l'écho répond « Miaou ». Les oreilles du chat se dressent. Il répond. L'écho aussi. Ils parlent comme ça depuis trois jours.)",
             "> Tu crois que c'est un autre chat…",
             "(Il te regarde. Puis il regarde en haut. C'est la première fois que quelqu'un lui répond.)",
-            ">! C'est l'écho, tu sais. | (Il réfléchit. « Miaou », dit-il. « Miaou », dit l'écho. Il te regarde : tu vois bien.)", "> (S'asseoir à côté.) Miaou ?",
+            ">! C'est l'écho, tu sais. | (Il réfléchit. « Miaou », dit-il. « Miaou », dit l'écho. Il te regarde : tu vois bien.) | Oui, oui. Je vois.", "> (S'asseoir à côté.) Miaou ?",
             "(Il monte sur tes genoux. Et là-haut, pour la première fois depuis trois jours, l'écho reprend son souffle.)",
             "> Viens. Je connais quelqu'un qui répond toujours."
           ] },
@@ -309,6 +311,7 @@
         "« Ne m'attendez pas pour dîner. » (Il se mouche.) Rattrape-le ! Il répond au nom de… de Jean.",
         "> Je te ramène Jean !", "> Je vais plutôt l'attendre pour dîner."
       ],
+      "tot": "Quel crochet ? (Il se met devant.) Il n'y a pas de crochet. Reviens quand je pourrai en parler.",
       "encours": "(Il a remis un couvert pour le jambon. Il l'enlève. Il le remet.) Au cas où.",
       "etapes": [
         { "faire": ["visiter farce-west", "tuer jambon-dissant x3"], "texte": "Le suivre de falaise en falaise jusqu'au Farce-West, et demander son chemin à trois Jambons-dissants. Ils répondent en sautant : il faut insister." },
@@ -319,7 +322,7 @@
             "Chez nous, quand on crie « Jean ! », tout le monde vient. Mais quand on vient pour moi, on vient avec un couteau.",
             "> … Ça se défend.",
             "Et pendu à un crochet, on voit toujours la même fenêtre. Moi, j'ai de la détente ! Qu'est-ce qu'on fait, dans la vie, quand on ne sait que sauter ?",
-            ">! Des sandwichs ? | (Il recule d'un pas. Le bouillon aussi.) Cherche encore.", "> Il y a quatre cents marches, ici. Facteur !",
+            ">! Des sandwichs ? | (Il recule d'un pas. Le bouillon aussi.) Cherche encore. | (S'excuser auprès du bouillon.)", "> Il y a quatre cents marches, ici. Facteur !",
             "Facteur ? Avec une casquette ? Et des gens contents quand j'arrive ? (Il ne touche plus terre. Il ne s'en rend même pas compte.)",
             "> Avec une casquette."
           ] },
@@ -344,6 +347,7 @@
         "La nuit, je dors comme une souche. Et le matin, j'ai mal au ventre. C'est le souci, sûrement.",
         "> Je vais veiller à ta place.", "> Fais un nœud à ton pont."
       ],
+      "tot": "Cinquante et un, cinquante-deux, cinquante… (Il te regarde. Il ferme les yeux.) … Un. Deux. Reviens plus tard. BEAUCOUP plus tard.",
       "encours": "Cent sept, cent huit, cent… Tu respires fort. … Un, deux…",
       "etapes": [
         { "faire": "parler jean-bonneau", "texte": "Demander à Jean Bonneau de quoi veiller toute une nuit : du pain, des cornichons, et son avis sur la question.",
@@ -358,7 +362,7 @@
         { "faire": "parler dormeur-du-pont", "texte": "Sur le Pont de Saucisson, à la nuit tombée, attendre quelqu'un qui a faim. Et ouvrir les cornichons sans bruit.",
           "dit": [
             "(Minuit. Une chemise de nuit, un bonnet, des pieds nus. Les yeux fermés, Jean Passe s'agenouille devant la première tranche, et ouvre grand la bouche.) Cent vingt…",
-            ">! JEAN ! | (Il sursaute. Le pont entier sursaute. Il se rendort au vol.) … Cent vingt…", "> (Glisser un cornichon sous son nez.)",
+            ">! JEAN ! | (Il sursaute. Le pont entier sursaute. Il se rendort au vol.) … Cent vingt… | (Chuchoter :) Pardon.", "> (Glisser un cornichon sous son nez.)",
             "(Il renifle. Il lâche le pont, prend le cornichon, puis le pain, et s'assoit au bord du vide, avec un sourire de petit garçon.) … Un. … Deux.",
             "> (Lui passer le pot.)",
             "(Il compte jusqu'au dernier. Puis il te tapote la tête, fait demi-tour, et rentre se coucher sans rater une marche.)",
@@ -367,7 +371,7 @@
         { "faire": "parler jean-passe", "texte": "Au matin, laisser Jean Passe recompter. Puis choisir ce qu'on lui dit.",
           "dit": [
             "Cent vingt ! Pas une de moins ! Tu l'as attrapé ? C'était qui ?",
-            ">! C'était toi. | (Il rit. Il rit beaucoup.) Moi ! Et avec quel ventre ? Non, sérieusement : c'était qui ?", "> Quelqu'un qui avait très faim.",
+            ">! C'était toi. | (Il rit. Il rit beaucoup.) Moi ! Et avec quel ventre ? Non, sérieusement : c'était qui ? | … Attends. Je reprends.", "> Quelqu'un qui avait très faim.",
             "Oh. (Il réfléchit.) On ne met pas les gens en prison pour ça. … Et s'il revient ?",
             "> Laisse-lui du pain et des cornichons.",
             "Tous les soirs, au bout du pont ? Avec une serviette, alors. On n'est pas des sauvages. (Un temps.) C'est drôle : ce matin, je n'ai mal nulle part.",
@@ -385,6 +389,7 @@
         "Le friand. C'était le dernier du saloir. Le premier qui tend la main paie l'addition. Alors, personne ne tend la main.",
         "> Je vais arranger ça.", "> Je ne bouge pas non plus."
       ],
+      "tot": "Là-bas, c'est trop dangereux pour toi. (Il réfléchit.) Pour moi aussi, d'ailleurs. Reviens, on aura peur à deux.",
       "encours": "(Il compte entre ses dents.) Vingt-huit… vingt-neuf… La pause, c'est trente. Dépêche-toi.",
       "etapes": [
         { "faire": "parler la-brute", "texte": "Au Farce-West, s'approcher de la table du friand. Sans aucun geste brusque.",
@@ -394,7 +399,7 @@
             "Grr. (Son ventre gargouille. L'écho répète, en plus fort. Toute la rue fait semblant de n'avoir rien entendu.)",
             "> Tu as faim.",
             "… Je suis la Brute. Je n'ai pas le droit de dire ça.",
-            ">! (Manger le friand.) | (Un cornichon se lève. Tu reposes le friand. Le cornichon redescend.)", "> (Couper le friand en trois.)",
+            ">! (Manger le friand.) | (Un cornichon se lève. Tu reposes le friand. Le cornichon redescend.) | (Sourire au cornichon.)", "> (Couper le friand en trois.)",
             "(Personne ne tire. Personne ne paie. Au Farce-West, ça ne s'était jamais vu. La Brute regarde sa part.) … Elle est plus grosse que la tienne.",
             "> Je sais. {donner tiers-de-friand}"
           ] },

@@ -9,11 +9,14 @@
 //
 //   --classe merlanceur    une seule classe (sinon les huit, à tour de rôle)
 //   --niveau 36            le niveau des artisans (sinon celui du groupe)
-//   --equipement reference | vrai | aucun     la courbe EQUIPEMENT, le meilleur des objets écrits, ou la tenue de départ
+//   --equipement reference | vrai | aucun     huit pièces faites pour lui (la courbe EQUIPEMENT), le meilleur des objets déjà écrits, ou la tenue de départ
 //   --combats 48           par mesure ; --graine essai : une autre série ; --json
 //
-// Cibles : BIBLE §5 (seul, à niveau égal : 4 à 6 manches, 25 à 40 % de Victuailles perdues, 5 % de défaites au plus) et src/combat/boss/GUIDE.md.
-// C'est l'ordinateur qui joue l'artisan : un joueur attentif fait mieux, un débutant moins bien.
+// Ce qu'on vise, seul et à niveau égal (BIBLE §5) : 4 à 6 manches et 25 à 40 % de Victuailles perdues avec l'équipement « vrai », 15 à 35 % avec celui de
+// référence, 5 % de défaites au plus ; un peu moins jusqu'au niveau 20. Pour un boss : src/combat/boss/GUIDE.md. « vrai » est pessimiste tant que les zones
+// d'avant ne sont pas écrites : il manque leurs objets. « d'une traite » : le donjon entier sans se reposer, en mangeant comme le ferait un joueur.
+// C'est l'ordinateur qui joue l'artisan : un joueur attentif fait mieux, un débutant moins bien. Un combat « bloqué » (deux tireurs qui ne se voient pas et
+// n'avancent plus) ne compte pas : cela n'arrive qu'entre ordinateurs.
 import { parseArgs } from 'node:util';
 import { systeme } from '../src/systeme';
 import { combat } from '../src/combat';
@@ -26,7 +29,7 @@ import type { DonjonDef, MonstreDef, ZoneDef } from '../src/types/contenu';
 import { chargerDisque } from './charge-disque';
 import { lanceDirectement } from './lib/json';
 import { brigadeDEssai, CLASSES, EQUIPEMENTS, type Equipement } from './simulation/artisans';
-import { bilan, CIBLE_BOSS, CIBLE_DEBUT, CIBLE_GROUPE, FIN_DU_DEBUT, jouer, juger, moyenne, type Bilan, type Cible, type Issue } from './simulation/combats';
+import { bilan, CIBLE_BOSS, cibleDe, jouer, juger, moyenne, type Bilan, type Cible, type Issue } from './simulation/combats';
 import { poidsDuGroupe } from './validation/monde';
 import { suggestion } from './validation/rapport';
 
@@ -38,11 +41,12 @@ const classesDe = (r: Reglages, k: number): ClasseId[] => Array.from({ length: r
 const lireGroupe = (ids: readonly string[]): string => [...new Set(ids)].sort().map(id => { const n = ids.filter(x => x === id).length; return n > 1 ? `${id} x${n}` : id; }).join(' + ');
 const instancier = (l: readonly { monstre: string; niveau: number }[]): MonstreCombat[] => l.map((m, i) => combat.instancierMonstre(D.monstre(m.monstre), m.niveau, `${m.monstre}-${i + 1}`));
 
-const cartesDe = (z: ZoneDef) => z.cartes.filter(c => (c.groupes?.nombre[1] ?? 0) > 0 && c.role !== 'salle' && c.role !== 'boss');
+/** Les cartes où l'on se bat ; « dunes » ou « pres-sales.dunes » n'en garde qu'une. */
+const cartesDe = (z: ZoneDef, une?: string) => z.cartes.filter(c => (c.groupes?.nombre[1] ?? 0) > 0 && c.role !== 'salle' && c.role !== 'boss' && (!une || c.id === une || c.id === `${z.id}.${une}`));
 
 /** Des groupes comme on en croise : les cartes de la zone à tour de rôle, et le hasard du jeu. */
 export function mesurerZone(z: ZoneDef, r: Reglages): Mesure[] {
-  const cartes = cartesDe(z).filter(c => !r.carte || c.id === r.carte || c.id === `${z.id}.${r.carte}`), l: Mesure[] = [];
+  const cartes = cartesDe(z, r.carte), l: Mesure[] = [];
   if (!cartes.length || !z.niveaux) return l;
   const alea = creerAlea(`simuler/${r.graine}/${z.id}`);
   for (let k = 0; l.length < r.combats && k < r.combats * 4; k++) {
@@ -108,14 +112,15 @@ export function traverserDonjon(d: DonjonDef, r: Reglages): { reussite: number; 
 
 const nombre = (x: number): string => x.toFixed(1).replace('.', ',').padStart(4), pct = (x: number): string => `${Math.round(x * 100)} %`.padStart(5);
 const ligne = (nom: string, b: Bilan, c?: Cible, large = 30): string => `  ${nom.padEnd(large)} ${nombre(b.manches)} manches  ${pct(b.perdu)} perdues  ${pct(b.defaites)} de défaites${b.bloques ? `   (${b.bloques} bloqué${b.bloques > 1 ? 's' : ''})` : ''}${c ? `   ${juger(b, c).join(', ') || 'bien'}` : ''}`;
-const cibleDe = (niveau: number): Cible => (niveau <= FIN_DU_DEBUT ? CIBLE_DEBUT : CIBLE_GROUPE);
+/** Rien à comparer pour une brigade, un artisan d'un autre niveau ou sans équipement. */
+const cible = (r: Reglages, niveau: number): Cible | undefined => (r.brigade > 1 || r.niveau !== undefined || r.equipement === 'aucun' ? undefined : cibleDe(niveau, r.equipement === 'reference'));
 const parCle = (l: readonly Mesure[], cle: 'classe' | 'groupe'): [string, Bilan][] => [...new Set(l.map(m => m[cle]))].map((x): [string, Bilan] => [x, bilan(l.filter(m => m[cle] === x))]);
 
 function direZone(z: ZoneDef, l: Mesure[], r: Reglages, detail: boolean): void {
-  const b = bilan(l), cible = r.brigade > 1 || r.niveau !== undefined ? undefined : cibleDe(z.niveaux![1]);
-  if (!detail) { console.log(ligne(`${z.nom} (${z.niveaux!.join(' à ')})`, b, cible, 38)); return; }
+  const b = bilan(l), c = cible(r, z.niveaux![1]);
+  if (!detail) { console.log(ligne(`${z.nom} (${z.niveaux!.join(' à ')})`, b, c, 38)); return; }
   console.log(`\n== ${z.nom}, niveaux ${z.niveaux!.join(' à ')} : ${r.brigade > 1 ? `${r.brigade} artisans` : 'un artisan seul'}${r.niveau ? ` de niveau ${r.niveau}` : ', à niveau égal'}, ${b.n} combats ==`);
-  console.log(ligne('en tout', b, cible));
+  console.log(ligne('en tout', b, c));
   if (r.brigade === 1 && !r.classe) { console.log('  Par classe'); for (const [nom, x] of parCle(l, 'classe').sort(([, p], [, q]) => q.perdu - p.perdu)) console.log(ligne(`  ${nom}`, x)); }
   const poids = (g: string) => poidsDuGroupe(g.split(' + ').flatMap(t => { const [id = '', n] = t.split(' x'); return Array.from({ length: Number(n ?? 1) }, () => D.monstre(id)); }));
   console.log('  Par groupe, du plus dur au plus facile (entre parenthèses, son poids pour le validateur)');
@@ -141,12 +146,17 @@ if (lanceDirectement(import.meta)) {
   let o;
   try {
     o = parseArgs({ options: { zone: { type: 'string' }, carte: { type: 'string' }, groupe: { type: 'string' }, classe: { type: 'string' }, niveau: { type: 'string' }, brigade: { type: 'string' }, equipement: { type: 'string' }, combats: { type: 'string' }, graine: { type: 'string' }, donjon: { type: 'boolean' }, boss: { type: 'boolean' }, json: { type: 'boolean' } } }).values;
-  } catch (e) { sortir(`${(e as Error).message}\nLe mode d'emploi est en tête de outils/simuler.ts.`); }
+  } catch (e) {
+    const m = (e as Error).message, nom = /'([^' ]*)/.exec(m)?.[1] ?? '';
+    sortir(`${/unknown/i.test(m) ? `Option inconnue « ${nom} ».` : /missing/i.test(m) ? `Il manque une valeur après ${nom}.` : /unexpected/i.test(m) ? `« ${nom} » : un réglage s'écrit « --zone ${nom} », « --niveau 12 »…` : m}\nLe mode d'emploi est en tête de outils/simuler.ts.`);
+  }
   chargerDisque();
   const entier = (nom: string, t: string | undefined, min: number, max: number): number | undefined => { if (t === undefined) return undefined; const n = Number(t); return Number.isInteger(n) && n >= min && n <= max ? n : sortir(`--${nom} : un nombre de ${min} à ${max} est attendu.`); };
   if (o.classe && !CLASSES.includes(o.classe as ClasseId)) sortir(`Aucune classe « ${o.classe} ». Il y a : ${CLASSES.join(', ')}.`);
   if (o.equipement && !EQUIPEMENTS.includes(o.equipement as Equipement)) sortir(`--equipement : ${EQUIPEMENTS.join(', ')}.`);
   if (o.zone && !D.existe('zone', o.zone)) sortir(`La zone « ${o.zone} » n'est pas montée.${suggestion(o.zone, D.tout.zones.map(z => z.id))}`);
+  if (o.carte && !o.zone) sortir('--carte va avec --zone.');
+  if (o.carte && !cartesDe(D.zone(o.zone!), o.carte).length) sortir(`Pas de combat sur une carte « ${o.carte} ». Il y en a sur : ${cartesDe(D.zone(o.zone!)).map(c => c.id.replace(`${o.zone}.`, '')).join(', ')}.`);
   const m = /^([1-4])(?:-([1-4]))?$/.exec(o.brigade ?? '1') ?? sortir('--brigade : de 1 à 4, ou « 1-4 ».'), tailles = Array.from({ length: Number(m[2] ?? m[1]) - Number(m[1]) + 1 }, (_, i) => Number(m[1]) + i);
   const niveau = entier('niveau', o.niveau, 1, 200), detail = !!o.zone, combats = entier('combats', o.combats, 1, 2000) ?? (o.boss || o.donjon ? 16 : detail || o.groupe ? 64 : 24), sortie: unknown[] = [], debut = performance.now();
   const vrai = console.log;
@@ -156,7 +166,7 @@ if (lanceDirectement(import.meta)) {
     if (o.groupe) {
       const ids = o.groupe.split('+').flatMap(t => { const x = /^\s*(\S+?)(?:\s*[x×]\s*(\d+))?\s*$/.exec(t), id = x?.[1] ?? t.trim(); if (!D.existe('monstre', id)) sortir(`Aucun monstre « ${id} ».${suggestion(id, D.tout.monstres.map((y: MonstreDef) => y.id))}`); return Array.from({ length: Number(x?.[2] ?? 1) }, () => id); });
       const l = mesurerGroupe(ids, r);
-      console.log(ligne(`${lireGroupe(ids)}, ${brigade > 1 ? `${brigade} artisans` : 'seul'} de niveau ${l[0]!.niveau}`, bilan(l), brigade === 1 ? cibleDe(l[0]!.niveau) : undefined, 50));
+      console.log(ligne(`${lireGroupe(ids)}, ${brigade > 1 ? `${brigade} artisans` : 'seul'} de niveau ${l[0]!.niveau}`, bilan(l), brigade === 1 && r.equipement !== 'aucun' ? cibleDe(l[0]!.niveau, r.equipement === 'reference') : undefined, 50));
       sortie.push({ groupe: lireGroupe(ids), brigade, ...bilan(l) });
       continue;
     }

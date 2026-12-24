@@ -57,17 +57,17 @@
           "texte": "Un chapeau, une veste, deux manches de paille, tout au fond. Ouf : ce n'est qu'un épouvantail. … Ah. Oui. Justement."
         },
         "groupes": [
-          ["prix-barrage", "navet-tueur"],
-          ["prix-barrage", "navet-tueur", "bonsai-de-reduction", "panier-moyen-age"],
-          ["prix-barrage", "navet-tueur", "bonsai-de-reduction", "panier-moyen-age", "artichaut-chaud", "artichaut-chaud"],
+          ["prix-barrage"],
+          ["prix-barrage", "bonsai-de-reduction", "panier-moyen-age", "artichaut-chaud"],
+          ["prix-barrage", "bonsai-de-reduction", "panier-moyen-age", "artichaut-chaud", "artichaut-chaud", "panier-moyen-age"],
           [
             "prix-barrage",
-            "navet-tueur",
             "bonsai-de-reduction",
             "panier-moyen-age",
             "artichaut-chaud",
             "artichaut-chaud",
-            "panier-moyen-age"
+            "panier-moyen-age",
+            "chou-fleur"
           ]
         ]
       }

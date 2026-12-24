@@ -1,0 +1,442 @@
+{
+  "zone": "nationale-sept-epices",
+  "sousTitre": "Mille avertisseurs, pas un mètre : la route des vacances a pris racine",
+  "arrivee": "Le bitume est tiède, le ciel est bleu, ça sent la cannelle et les départs. Devant toi, une file de véhicules, jusqu'à l'horizon. Derrière toi, une autre. Quelque part, un enfant demande quand on arrive. Personne n'ose lui répondre.",
+  "style": "route",
+  "flancs": "nationale-sept-epices-terre",
+
+  "monstres": {
+    "bouchon-bougon": {
+      "texte": "Il bloque tout le monde, et il se plaint que ça n'avance pas. On lui a expliqué. Maintenant, il se plaint qu'on lui explique.",
+      "repliques": ["Et ça se dit en vacances !"],
+      "sorts": [
+        "Coup de coude | 3 cm : degats | « Mais AVANCEZ ! » Il n'y a personne devant lui. C'est bien ça qui l'énerve.",
+        "Embouteillage | 3 cm, soi, rond 1 sans-centre, relance 3 : enracine 1t | Il se met en travers : tous ses voisins sont Enracinés pour un tour. Râler ne sert à rien. Il l'a prouvé.",
+        "Ras le goulot | 3 cm, soi, relance 2 : bouclier 1 2t + +15% degats 3t | Il gonfle : un bouclier pour deux tours, et 15 % de dégâts en plus pour trois. Et il recommence dès qu'il peut.",
+        "Tut-tut | 3 cm, soi, rond 1 sans-centre, relance 2 : degats 0.5 + pousse 2 | Il râle si fort que tous ses voisins reculent de deux cases."
+      ]
+    },
+    "piment-peage": {
+      "texte": "Il ne bloque pas la route : il la protège des gens qui n'ont pas la monnaie.",
+      "repliques": ["Et le supplément bagages ?"],
+      "sorts": [
+        "Faire l'appoint | 3 cm, 2-5 : degats | Il te rend la monnaie, graine par graine, et de loin.",
+        "Barrière baissée | 3 cm, 2-5, relance 3 : pose nappe travers 1 2t entree : degats 0.4 + brule 0.3 2t | Une barrière de braise, trois cases en travers du chemin, pour deux tours. Contourner, c'est gratuit.",
+        "Droit de passage | 2 cm, 1-2, relance 2 : vole 1 cm | Tu passes à côté de lui ? Ça fait 1 CM. Il le garde. Il ne fait pas de reçu.",
+        "Supplément piquant | 3 cm, 1-4, relance 2 : degats 0.5 + brule 0.4 2t | Une petite graine à quatre cases, et tu Brûles pendant deux tours. C'est affiché en tout petit, derrière la guérite."
+      ]
+    },
+    "clou-de-crevaison": {
+      "texte": "Il attend au milieu de la route, la pointe en l'air. Il dit qu'il bronze.",
+      "repliques": ["Pffffffff… Oh, pardon. C'était toi ?"],
+      "sorts": [
+        "Coup de pointe | 3 cm : degats | Un tout petit trou. Un très grand « pffff ».",
+        "Crevaison | 4 cm, 1-4, relance 2 : dans-le-dos + degats 0.7 + ramolli 2t | Il surgit dans ton dos, il pique, et tu te dégonfles : 1 Pas en moins pendant deux tours.",
+        "Cloué sur place | 3 cm, 1-3, relance 3 : enracine 1t | Il te cloue par la semelle : Enraciné pour un tour. Tu peux encore bondir. En chaussettes.",
+        "Semer des clous | 2 cm, 1-4, cible caseLibre, relance 2, plafond 3 : pose piege 3t : degats 0.5 + retire 1 pas | Un clou de girofle, caché sur une case, pour trois tours. Trois au plus. Il pique, et il te coûte 1 Pas."
+      ]
+    },
+    "radar-el-hanout": {
+      "texte": "Il ne bouge jamais, et il ne supporte pas qu'on bouge. Il a la photo de tout le monde. Personne n'est bien dessus.",
+      "repliques": ["Souriez. … Trop tard."],
+      "sorts": [
+        "Flash | 3 cm, 2-7 : degats | Un éclair blanc, un petit bruit de papier, et voilà ton portrait. Tu avais les yeux fermés.",
+        "Excès de vitesse | 2 cm, 1-7, relance 2 : marque 20 2t | Il relève ton numéro : pendant deux tours, tu prends 20 % de dégâts en plus, et toute la bande te vise.",
+        "Photo-souvenir | 4 cm, 1-1 ligne, cone 2, relance 3 : degats 0.5 + aveugle 2 1t | Un grand éclat blanc, sur trois cases de long. Pendant un tour, tu ne vises plus à plus de 2 cases.",
+        "Coup de trépied | 2 cm, contact, relance 2 : pousse 3 | Trois pieds, trois cases. Il respecte les distances de sécurité."
+      ]
+    },
+    "carda-mome": {
+      "texte": "Il boude depuis le départ. Il voulait la place près de la fenêtre. Il l'avait.",
+      "repliques": ["On arrive quand ?"],
+      "sorts": [
+        "Coup de bouée | 3 cm, 1-3 : degats | Ça fait « pouic ». Ça fait mal quand même.",
+        "« On arrive quand ? » | 3 cm, 1-5, relance 2 : retire 1 cm | Il repose la question jusqu'à ce que tu craques : 1 CM en moins à ton prochain tour.",
+        "« J'ai soif ! » | 3 cm, 1-4, cible allie, relance 2 : soin 0.9 | Il fait passer sa gourde à un copain, qui reprend des Victuailles. Il en a renversé la moitié.",
+        "« C'est lui qui a commencé ! » | 2 cm, 1-6, cible allie, relance 2 : echange + bouclier 0.6 2t | Il échange sa place avec un copain, plutôt un gros, qui y gagne un bouclier. Et des ennuis."
+      ]
+    },
+    "motard-de-dijon": {
+      "texte": "Il ne va nulle part, mais il y va très vite. Il démarre au quart de tour, surtout quand ça lui monte au nez.",
+      "repliques": ["Ça te monte au nez, hein ? HEIN ?"],
+      "sorts": [
+        "Coup de guidon | 3 cm : degats | Avec les graines. À l'ancienne.",
+        "Plein gaz | 4 cm, 2-6 ligne, relance 2 : dans-le-dos + degats 0.9 | Il fonce en ligne droite, jusqu'à six cases, te frappe, et s'arrête dans ton dos. Il a laissé tourner le moteur.",
+        "Dérapage contrôlé | 3 cm, 1-3, relance 3 : pose nappe ligne 3 2t entree : retire 2 pas | Trois cases de moutarde fraîche, pour deux tours. Qui y met le pied perd 2 Pas, et un peu de dignité.",
+        "Pot d'échappement | 3 cm, soi, rond 1 sans-centre, relance 3 : degats 0.4 + aveugle 2 1t | Un nuage qui pique les yeux : pendant un tour, ses voisins ne visent plus à plus de 2 cases."
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "C'est là que la Halle se couche, le soir, tout au bout de la route. Devant la porte, un paillasson : quarante places, toutes vides. On entend ronfler. On entend aussi, tout doucement, une balance qui sonne.",
+    "titre": "À pied d'œuvre",
+    "salles": [
+      "Des roues, des jantes, une flaque de mélasse. Quelqu'un a collé une rustine sur le mur. Le mur tient mieux qu'avant.",
+      "Une caisse, et un seul règlement : moins de dix épices. Tu en as neuf sur toi. La dixième vient d'éternuer.",
+      "De la paille, partout. Dedans, des étals roulés en boule, bien au chaud. Elle ne les a pas volés. Elle les COUVE."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "F2 ouverture1",
+    "pieces": {
+      "toque": "chapeau | Il commence blond, il finit brun. Tout dépend du temps qu'on reste dessous.",
+      "tablier": "tablier carreaux | Il indique la vitesse, la température, et ce qu'on mange ce soir.",
+      "medaille": "medaille | Il a roulé tout seul pendant trois jours. Il ne veut pas dire où.",
+      "bague": "bague | Étanche, brillant, et collant pour la vie.",
+      "ceinture": "ceinture | Elle s'attache au départ, et elle se desserre au dessert.",
+      "sabots": "sabots | On s'arrête net. Le haut du corps arrive un peu plus tard."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "T2 coupDeMaitre1",
+    "coup": "Droit de place | Tu poses le pilon là où ça te plaît. C'est ton étal, maintenant.",
+    "pieces": {
+      "toque": "chapeau ecailles | Elle est tombée du toit, et pile sur toi. C'était écrit.",
+      "tablier": "tablier rayures | Par temps de pluie, on y loge six personnes et un melon.",
+      "medaille": "medaille | Il prend toute la place. Il trouve qu'il en mérite davantage.",
+      "outil": "Un pilon de poulet qui a vu du pays. Il raconte, pendant qu'on pile."
+    }
+  },
+  "compagnon": { "profil": "ouverture2 fauxFuyant1", "texte": "Il démarre au quart de tour, dès qu'on lui parle de la mer. Si tu as faim, ne le regarde pas comme ça." },
+
+  "objets": {
+    "liege-ronchon": "Il flotte, mais en râlant.",
+    "ticket-pimente": "À garder jusqu'à la sortie. Pas dans la bouche.",
+    "girofle-tordu": "Bon pour les dents, mauvais pour les pneus.",
+    "lentille-de-radar": "Elle a tout vu. On la mange les yeux fermés, par respect.",
+    "gousse-boudeuse": "Elle ne s'ouvrira pas tant qu'on n'aura pas dit pardon.",
+    "graine-de-motard": "Une seule, et le nez démarre.",
+    "ergot-de-la-halle": "Trois cents ans sans faire un pas. Il se rattrape.",
+    "sesame-ouvert": "Quelqu'un lui a dit le mot. Il a obéi.",
+    "anis-a-la-belle-etoile": "Il dort dehors, pour voir les collègues.",
+    "cannelle-de-grand-chemin": "Elle s'enroule dès qu'on la regarde. Elle a des choses à se reprocher.",
+    "fer-blanc-d-enjoliveur": "On en perd un par virage. Depuis, les fossés sont ravissants.",
+    "cle-a-mollets": "Elle desserre les mollets, les bocaux et les gens pressés."
+  },
+  "nouveaux": [
+    "quete | Assiette bien saucée | soupe-bol #F4F1EA #E3C27A | Elle est si propre qu'on s'y voit. On y voit quelqu'un de content.",
+    "quete | Enjoliveur du tacot | roue #B9C0C4 #9A5B34 | Il a servi de volant. Depuis, il connaît la route.",
+    "quete | Courroie du tacot | cuir #5B3523 | Elle a tenu un pantalon. Elle n'en parle pas.",
+    "pain | Pain d'épices de secours | Rond, dur, toujours au fond du coffre. On l'oublie jusqu'au jour où il sauve tout le monde.",
+    "soupe | Potage prioritaire | Qui arrive par la droite est servi d'abord. Il y a eu des accrochages de cuillères.",
+    "plat | Chili con caravane | donne degats | Il mijote à l'arrière. À chaque cahot, un haricot saute dans la bonne direction.",
+    "outil couteau | Couteau à cran d'arrêt d'urgence | S2 ouverture1 | On tire dessus, et tout s'arrête. Ensuite, on coupe.",
+    "medaille | Collier de serrage | E2 fauxFuyant1, allure collier | Il tient le tuyau, la conversation, et la tête sur les épaules."
+  ],
+
+  "pnj": {
+    "bison-fume": {
+      "accueil": "Bonjour. Je t'attendais à dix heures dix. (Il regarde le soleil.) Dix heures douze. … Ça bouchonne un peu, dans les jambes ?",
+      "libere": "Vert partout, sauf le paprika ! (Il taille son crayon vert. Il est tout neuf. Il n'avait jamais servi. Il le taille très, très doucement.)",
+      "bavardages": [
+        ["Tu ne te trompes jamais ?", ["Jamais. J'annonce un bouchon, et tout le monde part plus tôt pour l'éviter. Tous. À la même minute. (Il soupire.) Les gens sont si prévisibles.", "> Et si c'était toi, le bouchon ?", "(Il pose ses jumelles. Il les reprend. Il regarde très loin, très longtemps.) … Je n'avais pas prévu cette question."]],
+        ["Il y avait un marché, ici ?", ["Sous une halle, depuis trois cents ans. Tous les samedis, on lui demandait : « Alors, ça marche, le marché ? »", "> Et ?", "Un soir, un éclat est tombé sur le toit. Une voix criait dedans : « Bon marché ! Bon marché ! » (Il replie sa carte.) Elle a dû comprendre : « Bon. Marche ! »"]]
+      ],
+      "adieu": "À tout à l'heure. Je sais, tu le savais."
+    },
+    "papi-rika": {
+      "accueil": "Du cumin de la plaine, du curcuma de la… de la… (Il ferme les yeux. Toute la place ferme les yeux.) … Non. C'est passé. De la colline.",
+      "libere": "Des clients ! À pied ! Avec des PANIERS ! (Il éternue de joie. Le premier rang change de couleur.) … Pardon. C'est du paprika. Ça part au troisième lavage.",
+      "bavardages": [
+        ["Tu goûtes vraiment tout ?", "Tout. Même la poussière de la route. Rien qu'à la langue, je sais d'où viennent les gens. (Il touche ta manche, il goûte son doigt.) … Tu as marché dans de la purée, toi."],
+        ["Tu as un rhume ?", "Jamais de la vie ! J'éternue quand j'ouvre la boutique. Quand je la ferme, plus rien. (Il baisse la voix.) Et si je devenais allergique à mon métier ?"]
+      ],
+      "adieu": "À tes souhaits, d'avance."
+    },
+    "corie-andre": {
+      "accueil": "Tu penches. (Elle te redresse d'une main, sans lâcher les rênes.) Quatre degrés, à gauche. C'est le côté du cœur. Ça arrive aux gens bien.",
+      "libere": "Tout est droit ! Les étals, la file, les gens dans la file ! (Elle recule pour admirer. Elle revient. Elle décale un melon.) Voilà.",
+      "bavardages": [["Tu redresses vraiment tout ?", "Les panneaux, les virages, les moustaches. Un jour, j'ai voulu redresser un clocher. On m'a demandé de circuler. (Elle hausse une épaule. Puis l'autre, pour l'équilibre.)"]],
+      "voyages": ["grand-bouchon : Au Grand Bouchon, par le bas-côté. {ble -20}", "aire-de-repas : À l'Aire de Repas. Cinq minutes, pas plus. {ble -20}", "patte-d-oie : À la Patte-d'Oie. Tout droit. {ble -20}"],
+      "adieu": "(Repartir bien droit.)"
+    },
+    "harry-sa": {
+      "accueil": "Encore quelqu'un. Assieds-toi là. Pas là. LÀ. (Il pose devant toi un bol tout rond, tout doux, avec une petite fleur dessus.) Et ne dis pas merci, ça m'énerve.",
+      "libere": "Ça roule, ça roule, et qui va venir, maintenant ? (La salle est pleine. On fait la queue dehors.) … INSUPPORTABLE. Et cette odeur de pain chaud, d'où elle sort ? Pas de chez moi. Chez moi, ce serait meilleur.",
+      "bavardages": [["C'est très doux, ce que tu cuisines.", ["C'est une INSULTE ?", "> Non, un compliment.", "Tant mieux. (Il rajoute du miel, en claquant la cuillère.) Le piquant, je le garde pour la conversation."]]],
+      "adieu": "C'était affreux. J'en reprendrais bien."
+    },
+    "jean-gembre": {
+      "accueil": "Avance un peu. Stop. Recule. (Il pose l'oreille contre ton épaule.) Tu fais un petit bruit, à l'avant. C'est l'estomac. Rien de grave : c'est juste le plein à faire.",
+      "libere": "Toute la route est repartie d'un coup ! (Il s'essuie les mains. Elles sont plus noires après.) Reste à décoincer les gens. Des mois sans sortir de voiture, ça grippe. J'en graisse quarante par jour.",
+      "bavardages": [
+        ["Comment arrête-t-on la Halle ?", "Elle avance tout droit, trois pas à la fois, et on voit d'avance où elle va poser la patte. Pousse-toi de là. Et tape trois fois sur la MÊME : le mollet lâche, et elle s'agenouille."],
+        ["Du gingembre, dans un moteur ?", "Confit. Ça colle, ça chauffe, et quand ça casse, ça sent bon. Hier, avec le même morceau, j'ai réparé un essieu, un rhume et un mariage."]
+      ],
+      "adieu": "(Repartir en marche avant.)"
+    },
+    "compagnon-du-tour": { "carte": "aire-de-repas", "quand": "quete chapitre encours e2", "accueil": "(Il lève le pouce. La route ne bouge pas. Il lève l'autre pouce.)" },
+    "petit-carda-mome": {
+      "nom": "Un petit Carda-môme", "titre": "assis sur une valise", "carte": "parking-a-perte-de-vue", "dessin": "carda-mome", "quand": "non quete chapitre faite",
+      "accueil": "On arrive quand ?",
+      "bavardages": [["Tu as vu l'éclair, la nuit ?", "Toujours au même endroit. Papa dit que c'est un phare. Moi, je dis que c'est quelqu'un qui cherche l'interrupteur."]],
+      "adieu": "Bientôt."
+    },
+    "petit-carda-mome-arrive": {
+      "nom": "Le petit Carda-môme", "titre": "conduit une valise", "carte": "croisee-des-cumins", "dessin": "carda-mome",
+      "quand": ["quete chapitre faite", "non quete du-tac-au-tacot faite", "non quete du-tac-au-tacot encours e2", "non quete du-tac-au-tacot encours e3"],
+      "accueil": "Vroum. … Vroum, vroum. (Il est assis sur sa valise. Il a trouvé un volant.)",
+      "adieu": "(Regarder à droite, à gauche, et traverser.)"
+    },
+    "cinquieme-panneau": {
+      "nom": "Le cinquième panneau", "titre": "très droit, un peu tendu", "carte": "cedez-le-potage", "dessin": "radar-el-hanout", "quand": "quete tomber-dans-le-panneau encours e2",
+      "accueil": "(Il ne bouge pas. Il ne bouge VRAIMENT pas.)"
+    },
+    "client-du-bout": {
+      "nom": "Le monsieur du bout", "titre": "a gardé sa serviette", "carte": "itineraire-bisque", "dessin": "pateladin h", "quand": "quete tout-vient-a-point encours e2",
+      "accueil": "Oh, je ne suis pas pressé."
+    },
+    "client-au-dessert": {
+      "nom": "Le monsieur du dessert", "titre": "attend la suite", "carte": "itineraire-bisque", "dessin": "pateladin h", "quand": "quete tout-vient-a-point faite",
+      "accueil": "La semoule est pour demain. (Il lisse sa serviette. Il regarde passer les nuages.) C'est très bien, demain. Ça laisse le temps d'avoir faim.",
+      "adieu": "Bonne attente !"
+    },
+    "tacot-sous-la-bache": {
+      "nom": "Un petit tacot", "titre": "sous une bâche", "carte": "patte-d-oie", "dessin": "taco-tacot", "quand": ["quete chapitre faite", "non quete du-tac-au-tacot faite"],
+      "accueil": "(Un phare s'ouvre quand tu approches. Il se referme quand tu le regardes.)",
+      "adieu": "(Remonter un peu la bâche. Il fait frais.)"
+    }
+  },
+
+  "chapitre": {
+    "resume": "Plus rien ne roule sur la Nationale, et les marchés disparaissent l'un après l'autre. Bison-Fumé avait prévu les bouchons. Il n'avait pas prévu les empreintes.",
+    "offre": [
+      "> Pourquoi plus rien ne roule ?",
+      "(Il coche une case.) « Pourquoi plus rien ne roule. » Dix heures douze. Tu as deux minutes de retard sur mes prévisions.",
+      "> Et la réponse ?",
+      "Je ne l'ai pas. J'ai une carte. (Il la déplie. Il la déplie encore. Elle est rouge partout.) Tout commence là : le péage de Cédez-le-Potage. Trois Piments ont baissé la barrière. Ils ne savent plus comment ça se lève.",
+      "> Et derrière ?",
+      "Derrière, c'est blanc. Plus personne n'est passé pour le dessiner. (Il replie la carte, dans le mauvais sens, comme tout le monde.) … Dans trois secondes, tu vas proposer d'y aller.",
+      "> J'y vais.", "> Eh bien non. Rien que pour te surprendre."
+    ],
+    "tot": "« Pourquoi plus rien ne roule. » (Il feuillette son carnet.) Tu es en avance. De plusieurs pages. Reviens, c'est déjà noté.",
+    "encours": "Tu vas me dire que ce n'est pas fini. (Il attend.) … Voilà. Je coche.",
+    "etapes": [
+      { "faire": "tuer piment-peage x3", "texte": 2 },
+      { "faire": "parler compagnon-du-tour", "texte": "À l'Aire de Repas, retrouver le Compagnon du Tour. Il fait du stop depuis quatre jours, et il en a vu passer, du monde.",
+        "dit": [
+          "(Il est au bord de la route, le pouce en l'air, sous un soleil de plomb. Il a pris un coup de soleil. Sur le pouce.)",
+          "> Tu fais du stop ? Dans un bouchon ?",
+          "Depuis quatre jours ! Et ça marche très bien ! Lundi, un monsieur m'a pris tout de suite. On a parlé trois heures. Charmant. Je suis descendu… (Il montre le sol.) … ici.",
+          "> Vous n'aviez pas bougé.",
+          "Mardi, une famille. Mercredi, une caravane, avec le café ! J'ai vu tout le pays, sans quitter ce platane. … Et hier, un marché nous a doublés. À PIED.",
+          "> Un marché. À pied.",
+          "Deux pattes, un grand toit, des guirlandes ! Il nous a enjambés, très poliment. Trois pas, une pause. Trois pas, une pause. J'ai reçu deux poireaux. Il est parti du côté du Parking à Perte-de-Vue.",
+          "> Et ta phrase importante ?",
+          "J'ai retrouvé un bout ! Avant « dîner », il y avait « très bien ». (Il compte sur ses doigts.) « Très bien dîner. » Ça ne suffit pas, mais on sent que ça vient.",
+          "> Dis… pourquoi tu n'y vas pas à pied, toi aussi ?",
+          "(Il regarde la route. Il regarde ses pieds. Il regarde la route. C'est long.) … OH. (Il les remue.) Mais alors, je peux aller jusqu'aux Îles-Flottantes ! (Il est déjà loin.)",
+          "> Ce sont des ÎLES !"
+        ] },
+      { "faire": "parler petit-carda-mome", "texte": "Sur le Parking à Perte-de-Vue, relever les empreintes géantes. Quelqu'un les a regardées se faire : un tout petit, assis sur une valise.",
+        "dit": [
+          "On arrive quand ?",
+          "> Où ça ?",
+          "… Je sais plus. (Il balance ses pieds.) On est partis quand j'étais petit.",
+          "> C'est quoi, toutes ces flèches, par terre ?",
+          "(Des flèches géantes, creusées dans le bitume. Elles montrent toutes le village.) Les grands, ils les ont suivies. Ils sont revenus. Ils les ont re-suivies. Ils sont re-revenus.",
+          ">! (Suivre les flèches.) | (Elles te ramènent sur la place du village, entre quatre trous carrés : des trous de piliers. C'est de LÀ que la halle est partie.) | (Revenir voir le petit.)", "> Et si ce n'étaient pas des flèches ?",
+          "C'est des PIEDS. De poule. (Il écarte trois doigts, et il les fait marcher sur la valise.) Une poule, ça marche les doigts devant. Je l'ai dit aux grands. Ils m'ont dit : finis ta glace.",
+          "> Alors, elle est partie dans l'autre sens.",
+          "Vers la Patte-d'Oie. (Il lèche sa glace.) Moi, je crois qu'elle cherche quelqu'un. Partout où y avait un marché, elle s'assoit. Elle attend. Et puis elle se relève, et elle a l'air triste du toit.",
+          "> (Suivre les doigts de pied.)"
+        ] },
+      { "faire": "parler jean-gembre", "texte": "À la Patte-d'Oie, demander à Jean Gembre de quoi ouvrir l'Antre-Marché. Et de quoi soigner des mollets.",
+        "dit": [
+          "Ouvre la bouche. Dis « vroum ».",
+          "> Vroum ?",
+          "Plus grave. (Il te tapote la coque. Enfin, l'épaule.) Bon moteur. Et tu veux entrer LÀ-DEDANS ? Elle est d'une humeur, en ce moment…",
+          "> Elle est méchante ?",
+          "Elle a des COURBATURES. Trois cents ans sans bouger, et d'un coup, dix lieues par jour ! Tu serais comment, toi ? (Il fouille dans sa caisse. Il en sort une clé énorme, qui sent le gingembre.) Clé à mollets. Trois tours sur la même patte, et tout se détend.",
+          "> Et après ?",
+          "Après, elle s'assied. (Il te tend la clé.) C'est tout ce qu'elle demande, la pauvre. S'asseoir quelque part où on a besoin d'elle.",
+          "> (Prendre la clé à deux mains.) {donner cle-a-mollets}"
+        ] },
+      { "faire": "donjon", "texte": "Entrer dans l'Antre-Marché, et mettre la Halle-à-Pattes à genoux. Le plus doucement possible." }
+    ],
+    "rendue": [
+      "(La place n'est plus une place de parking. C'est une place. Au milieu, la halle s'est assise. Elle remue encore un peu, pour retrouver son creux, comme une poule.)",
+      "> Et ses pattes ?",
+      "Elles redeviennent des piliers. Il ne faut pas regarder, ça la gêne. (Il tourne ses jumelles de l'autre côté, par délicatesse.) Les gens sortent des voitures. Ils achètent des melons. Je n'ai rien vu venir.",
+      "> Et ta prévision, pour demain ?",
+      "Demain, je prévois… (Il lève ses jumelles. Il les baisse. Il les essuie. Il les relève.) … Je ne sais pas. (Il s'assied dans l'herbe.) Je ne SAIS pas ! Ça peut être n'importe quoi ! … Qu'est-ce que c'est bon.",
+      "> (Quelqu'un tire sur ta manche.)",
+      "(Le petit Carda-môme. Il a sa valise. Il a sa glace. Il lève les yeux.) « On arrive quand ? »",
+      "> On est arrivés.",
+      "(Il ouvre la bouche. Il regarde la halle, les melons, les gens. Il la referme. Il n'avait pas prévu la suite. Bison-Fumé non plus.) … « On peut avoir une AUTRE glace ? »",
+      "> (Acheter trois glaces.)"
+    ]
+  },
+  "secondaires": [
+    {
+      "resume": "Depuis que la Halle est passée, tous les panneaux de la Nationale montrent le parking. Même celui de la mer. Il y en a cinq à redresser, et Corie Andre les entend pencher la nuit.",
+      "offre": [
+        "> La mer, c'est par où ?",
+        "Justement ! (Elle montre le panneau « La mer ». Il montre le parking.) La Halle les a tous bousculés. Hier, j'ai conduit une famille à la plage. Ils ont étalé leurs serviettes place 42.",
+        "> Et ils n'ont rien dit ?",
+        "Ils ont trouvé que la marée était basse. … (Elle serre les dents.) Cinq panneaux penchent sur cette route. CINQ. Je les entends pencher, la nuit.",
+        "> Je vais les remettre droits.", "> Je trouve que ça a du charme."
+      ],
+      "tot": "Par là. Mais tu penches encore trop pour y aller. Reviens d'aplomb.",
+      "encours": "Je ne dis rien. (Elle redresse une fourmi.) Je ne dis RIEN. … Il en reste combien ?",
+      "etapes": [
+        { "faire": ["visiter champs-epices", "visiter aire-de-repas", "visiter pause-pili-pili", "visiter itineraire-bisque"], "texte": "Redresser quatre panneaux : aux Champs-Épicés, à l'Aire de Repas, à la Pause Pili-Pili et sur l'Itinéraire Bisque." },
+        { "faire": "parler cinquieme-panneau", "texte": "Redresser le cinquième panneau, à Cédez-le-Potage. De loin, il a l'air droit. Trop droit.",
+          "dit": [
+            "(Il est parfaitement droit. C'est louche. Il a trois pieds, un couvercle en cuivre, et il retient sa respiration.)",
+            ">! (Le redresser quand même.) | (Il est chatouilleux. Il se mord le couvercle pour ne pas rire.) | Toi, tu n'es pas un panneau.", "> Attention… Souris !",
+            "(Par réflexe, il sourit. Puis il comprend.) … FLASH ! (Tu ne vois plus que des ronds verts. Quand ils s'en vont, il court déjà, sur ses trois pieds, très au-dessus de la vitesse autorisée.)",
+            "> Tu vas trop VITE !",
+            "(Il s'arrête net. Il se prend en photo. Il repart.)",
+            "> (Lui courir après. Mais pas trop vite.)"
+          ] },
+        { "faire": "tuer radar-el-hanout x2", "texte": "Le faux panneau s'est caché parmi ses collègues. Battre deux Radars-el-Hanout, pour en avoir le cœur net." },
+        { "faire": "parler corie-andre", "texte": "Dire à Corie Andre que tout est droit. Ou presque.",
+          "dit": [
+            "Tous les cinq ? (Elle sort un fil à plomb. Elle ferme un œil. Elle ouvre la bouche. Elle ne trouve rien à redire. Ça la gêne beaucoup.)",
+            "> Il reste celui de la mer. Il penche encore un peu.",
+            "(Elle lève la main pour le redresser. Du bout de la route arrive un petit vent, qui sent le sel. La main s'arrête.) … Non. Laisse-le.",
+            "> Il penche de quatre degrés.",
+            "Je sais. Du côté de la mer. (Elle penche la tête, exactement pareil.) … Ça arrive aux gens bien.",
+            "> (Pencher la tête aussi.)"
+          ] }
+      ],
+      "gagne": { "titre": "Droit au but" }
+    },
+    {
+      "offre": [
+        "> Sept-épices ? J'en compte six.",
+        "Chut ! Personne n'a remarqué ! La septième a disparu, et son NOM avec. Je l'ai sur le bout de la langue. Et dès que je vais le dire… le… le… ATCHOUM ! … Voilà. Reparti.",
+        "> Quelqu'un doit bien s'en souvenir.",
+        "Demande autour de toi, ils en mangent tous les jours ! (Il serre contre lui un bocal vide, bien fermé.) C'était le sien. Je n'ose plus l'ouvrir. Ça me fait… ça me fait… (Il s'accroche au comptoir.) … de la peine.",
+        "> Je mène l'enquête.", "> J'aime bien six."
+      ],
+      "tot": "Chut ! (Il te met un doigt sur la bouche. Il est au curcuma.) Pas si fort ! Reviens quand tu sauras mieux compter. Ou moins bien.",
+      "encours": "Alors ? C'était quoi ? Dis-le vite, avant que… avant que… (Il ferme les yeux.) … Non. C'est passé.",
+      "etapes": [
+        { "faire": "parler corie-andre", "texte": "Demander à Corie Andre le nom de la septième épice. Elle a l'esprit droit.",
+          "dit": [
+            "La septième ? (Elle rajuste son col.) La coriandre. Évidemment. Droite, fraîche, et jamais un mot plus haut que l'autre.",
+            "> Elle y est déjà. C'est la quatrième.",
+            "Alors, il en faut deux. Une de chaque côté. (Elle montre, avec les mains.) Sinon, le mélange penche.",
+            "> … Merci. C'est très symétrique."
+          ] },
+        { "faire": "parler harry-sa", "texte": "Demander à Harry Sa, au Grand Bouchon. Avec des pincettes.",
+          "dit": [
+            "La septième ? La HARISSA !",
+            "> Ce n'est pas une épice. C'est une purée.",
+            "C'est à MOI que tu dis « purée » ? (Il pose un bol devant toi, si fort que la soupe fait des vagues.) Goûte ça, et répète !",
+            "> (Goûter.)",
+            "(C'est doux comme un nuage. Il guette ta tête, l'air terrible. Tu souris. Il rougit jusqu'aux oreilles.) … Bon. Je n'en sais rien, moi. Demande au garagiste, il met son nez partout.",
+            "> C'était affreux. Merci."
+          ] },
+        { "faire": "parler jean-gembre", "texte": "Demander à Jean Gembre, à la Patte-d'Oie. On dit qu'il met son nez partout.",
+          "dit": [
+            "La septième ? Le gingembre. (Il t'en glisse un morceau dans la poche.) Confit. J'en mets dans les moteurs, et ça ne tousse plus.",
+            "> Et ça éternue, un moteur ?",
+            "Jamais ! … Si, une fois. Quelqu'un avait renversé du poivre dans le réservoir. Il a éternué trois jours. On n'a jamais retrouvé le capot.",
+            "> … Tu peux répéter ?",
+            "On n'a jamais retrouvé le capot.",
+            "> Non. Juste avant."
+          ] },
+        { "faire": "parler papi-rika", "texte": "Retourner voir Papi Rika, à la Croisée-des-Cumins. Et se tenir un peu loin du bocal.",
+          "dit": [
+            "Alors ? C'était quoi ? (Il a posé le bocal vide devant lui. Il le regarde tendrement. Son nez frémit.)",
+            ">! C'est la coriandre. | (Il attend. Son nez aussi.) … Non. Elle, elle ne me fait rien. | Regarde ton nez. Regarde le bocal.", "> C'est le poivre.", ">! C'est le gingembre. | (Il renifle.) Ça, c'est bon pour la gorge. Moi, c'est le nez. | Le nez. Justement.",
+            "Le p… Le p… (Toute la place se couche par terre.) … ATCHOUM ! (Le couvercle saute. Le bocal n'était pas vide. Il était plein de poivre, fin comme de l'air.)",
+            "> Voilà pourquoi tu ne finissais jamais le mot.",
+            "Le POIVRE ! … Mais alors… (Il s'assied sur un sac.) … je ne suis pas allergique à mon métier ?",
+            "> Non. Juste à un septième.",
+            "(Il rit. Il éternue. Il rit. Il se mouche dans son tablier, longtemps. Et cette fois, ce n'est pas le poivre.)",
+            "> À tes souhaits, Papi."
+          ] }
+      ],
+      "gagne": { "titre": "À vue de nez" }
+    },
+    {
+      "offre": [
+        "> Il est pour qui, ce plat, au bout du comptoir ?",
+        "Pour un client. (Il essuie un verre, très fort.) Il a commandé le plat du jour. C'était il y a trois ans. Il est tout au bout de la file. On n'a jamais pu passer.",
+        "> Et tu le refais tous les jours ?",
+        "TOUS les jours. Chaud. À midi. Et le soir, je le mange tout seul, en râlant. … Quoi ? C'est le plat du JOUR ! Je ne vais pas lui servir celui d'hier !",
+        "> Donne. Je vais traverser.", "> Il a peut-être grignoté, depuis."
+      ],
+      "tot": "Pas pour TOI. (Il le recouvre d'une cloche.) Reviens avec des bras plus solides, et moins de questions.",
+      "encours": "Il est midi. (Il soulève la cloche. Il la repose. Il la soulève.) Il est midi, et le plat est ENCORE LÀ ?",
+      "etapes": [
+        { "faire": "tuer bouchon-bougon x4", "texte": "Faire sauter quatre Bouchons-bougons : ils bloquent la file depuis l'apéritif." },
+        { "faire": "parler client-du-bout", "texte": "Traverser tout le bouchon avec le plat du jour, et le servir au client du bout de la file, sur l'Itinéraire Bisque. Sans renverser la sauce.",
+          "dit": [
+            "(La file ne bouge pas. Alors, c'est le plat qui avance : de portière en portière, de main en main, par les toits ouvrants. Deux cents personnes. Personne ne goûte. Une dame ferme les yeux, c'est tout.)",
+            "> Faites passer ! Attention à la sauce !",
+            "(Tout au bout, un monsieur, une petite table, une serviette autour du cou. Elle a un peu passé au soleil. Le plat se pose devant lui.) … C'est pour moi ? DÉJÀ ?",
+            "> Le plat du jour. Avec un peu d'attente.",
+            "(Il goûte. Deux cents têtes sortent par les portières. Il mâche. Il prend son pain.) … C'est encore chaud. (Toute la file souffle en même temps. Les platanes se penchent.)",
+            "> (Attendre qu'il ait fini.)",
+            "(Il sauce, lentement, jusqu'aux bords. Il plie sa serviette. Il cherche ses mots. Il les trouve.) … Et comme dessert, qu'est-ce qu'il y a ?",
+            "> … Je vais demander. {donner assiette-bien-saucee}"
+          ] },
+        { "faire": "rapporter assiette-bien-saucee a harry-sa", "texte": "Rapporter l'assiette à Harry Sa, au Grand Bouchon. Et poser la question du dessert, en se tenant près de la porte.",
+          "attend": "Elle est où, mon assiette ? (Il regarde sous la table. Il regarde sous toi.)",
+          "dit": [
+            "(Il t'arrache l'assiette des mains. Il la tourne vers la lumière.) Il a laissé quelque chose ?",
+            "> Rien. Il a saucé.",
+            "Il a SAUCÉ ? (Devant, derrière, de profil.) Trois ans qu'il attend, et ça ne se plaint pas, et ça SAUCE ! Ah, bravo ! Ah, je m'en souviendrai !",
+            "> Il demande ce qu'il y a comme dessert.",
+            "(Il ne dit rien. Il plante un clou dans le mur, au-dessus du fourneau. Il y accroche l'assiette. Sans la laver.) … De la semoule au lait. DEMAIN. Et qu'il ne compte pas sur la petite fleur.",
+            "> Il y aura une petite fleur ?",
+            "BIEN SÛR qu'il y aura une petite fleur ! SORS D'ICI ! (Il te remplit les poches de semoule.)",
+            "> (Sortir en criant que c'est affreux.)"
+          ] }
+      ],
+      "gagne": { "titre": "Passe les plats" }
+    },
+    {
+      "titre": "Du tac au tacot", "donneur": "jean-gembre", "niveau": 111, "apres": "quete chapitre faite",
+      "resume": "Au fond du garage dort un petit tacot en galette de maïs. Il lui manque trois pièces, perdues sur la route : un enjoliveur, une courroie, et une feuille de salade.",
+      "offre": [
+        "> Et celui-là, sous la bâche ?",
+        "(Il soulève la bâche. Un petit tacot en galette de maïs, les phares fermés.) Lui ? Il en a fait, des vacances. Et puis, un été, on n'est pas revenu le chercher.",
+        "> Qu'est-ce qui lui manque ?",
+        "Un enjoliveur, une courroie, une feuille de salade. (Il souffle sur le pare-brise. Il fait un rond avec sa manche.) Et une raison. Mais ça, je ne l'ai pas en stock.",
+        "> Je vais lui trouver tout ça.", "> Il a surtout l'air délicieux."
+      ],
+      "tot": "Lui ? (Il remonte la bâche, comme une couverture.) Il dort. Reviens avec quelques lieues de plus dans les jambes.",
+      "encours": "(Il parle tout bas, la main sur le capot.) Il écoute, tu sais. Dis-lui que ça avance.",
+      "etapes": [
+        { "faire": "parler petit-carda-mome-arrive", "texte": "Trouver un enjoliveur. À la Croisée-des-Cumins, le petit Carda-môme en a un, et il s'en sert.",
+          "dit": [
+            "(Il conduit. Il a une valise pour s'asseoir, et un enjoliveur pour volant.) Vroum. Attention, on double !",
+            ">! Tu me donnes ton enjoliveur ? | C'est pas un enjoliveur. C'est mon VOLANT. (Il met le clignotant, et il te dépasse.) | Pardon, conducteur.", "> (S'asseoir à l'arrière.)",
+            "Ceinture ! (Tu attaches une ceinture qui n'existe pas. Il vérifie. Il démarre. Vous roulez longtemps, sans bouger d'un melon.)",
+            "> … On arrive quand ?",
+            "(Il freine. Il se retourne. Il a un sourire qui lui fait tout le tour de la gousse.) On est ARRIVÉS. (Il descend, il claque une portière, et il te tend le volant.) Tiens. J'en ai plus besoin.",
+            "> Très belle conduite. {donner enjoliveur-du-tacot}"
+          ] },
+        { "faire": "parler harry-sa", "texte": "Trouver une courroie. Harry Sa, au Grand Bouchon, en a une très belle. Elle tient son pantalon.",
+          "dit": [
+            "(Tu regardes sa ceinture. Il regarde que tu regardes sa ceinture.) … NON.",
+            "> C'est pour un petit tacot en panne.",
+            "Et mon pantalon, il tient avec quoi ? Avec des COMPLIMENTS ? (Il grogne. Il défait la courroie d'une main. Il retient son pantalon de l'autre.) … Il est petit comment ?",
+            "> Petit comme ça.",
+            "(Il ajoute un bocal d'olives. Puis deux. Puis une couverture. Toujours d'une seule main.) C'est pour la route. Et si tu dis à quelqu'un que je suis gentil, je nierai !",
+            "> Personne ne me croirait. {donner courroie-du-tacot}"
+          ] },
+        { "faire": ["rapporter enjoliveur-du-tacot a jean-gembre", "rapporter courroie-du-tacot a jean-gembre"], "texte": "Rapporter les pièces à Jean Gembre, à la Patte-d'Oie. Pour la feuille de salade, on trouvera bien.",
+          "attend": "Il me faut l'enjoliveur ET la courroie. Sans ça, il tourne en rond.",
+          "dit": [
+            "(L'enjoliveur : clic. La courroie : clac. Il cherche des yeux. Il s'arrête sur ton sandwich.) … Il ne manque plus que la salade.",
+            "> (Donner sa feuille de salade.)", ">! C'est MON sandwich. | (Un phare du tacot se ferme. Juste un. Le gauche.) | … Bon. Bon, bon, bon.",
+            "(Il la glisse sous le capot. Il tourne la manivelle. Rien. Encore. Rien.) Il a tout, et il ne veut pas. (Il colle l'oreille à la galette.) … Il demande où on va.",
+            "> (Se pencher, et lui parler de la mer.)",
+            "(Un phare s'ouvre. Puis l'autre. Tout le tacot se met à trembler, de la salade au pare-chocs.) … VROUM !",
+            "> (Monter. Ne pas demander quand on arrive.) {donner taco-tacot}"
+          ] }
+      ],
+      "gagne": { "titre": "Au quart de tour" }
+    }
+  ],
+  "succes": { "liberee": "Ça roule !", "bestiaire": "En voiture, tout le monde", "cartes": "Toutes les sorties", "panoplie": "Carrosserie complète", "quetes": "Vert partout" }
+}

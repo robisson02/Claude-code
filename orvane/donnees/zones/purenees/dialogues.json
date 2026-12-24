@@ -1,0 +1,1371 @@
+[
+  {
+    "id": "un-plat-qui-se-mange-chaud.e1",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "louche-de-garbure", "n": 3 } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Un gros glaçon. Dedans, le Compagnon du Tour, un doigt en l'air, la bouche ouverte, au beau milieu d'une phrase.)",
+        "reponses": [{ "texte": "(Verser la première louche.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Un gros orteil dégèle. Il te fait coucou. Le reste attend son tour.)",
+        "reponses": [{ "texte": "(Verser la deuxième, un peu plus haut.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "… PINS ! (Seule la bouche est libre. Elle en profite.) Dans les SAPINS ! Il creuse des trous dans les troncs, et il range les plats dedans ! Trois jours que j'avais ce mot sur la langue !",
+        "reponses": [{ "texte": "C'était ça, ta chose très importante ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Ah non. Ça, c'en est une autre. La première, je l'ai perdue en gelant. (Il réfléchit. Ça craque.) Il y avait « dîner » dedans. C'était très beau.",
+        "reponses": [{ "texte": "(Verser la dernière. Sur les pieds.)", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "Merci ! Attention au bec : un coup, et on gèle. À plusieurs, la glace vous attache ensemble. Reste loin des autres ! Moi, je descends à la Nationale. Là-bas, au moins, ça ROULE !",
+        "reponses": [{ "texte": "Attends ! Il te reste un glaçon sur la tête." }]
+      },
+      {
+        "id": "attend",
+        "texte": "(Un gros glaçon. Dedans, le Compagnon du Tour, un doigt en l'air, la bouche ouverte. Il allait dire quelque chose d'important.)",
+        "reponses": [{ "texte": "Ne bouge pas. Je reviens." }]
+      }
+    ]
+  },
+  {
+    "id": "un-plat-qui-se-mange-chaud.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "La cloche ? Elle est prise dans la glace. (Il souffle dessus. La glace fond, la corde sèche, et le chapeau d'un touriste prend feu.) Voilà. À toi.",
+        "reponses": [{ "texte": "(Sonner de toutes ses forces.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "DONNNG. (Rien. Et puis, du fond d'un sapin, une toute petite voix étouffée.) « … À table ? »",
+        "reponses": [{ "texte": "Qui est là ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Un ragoût. Dans l'arbre d'à côté, un gratin. Trois soupes. Une omelette, qui pleure. De tronc en tronc, toute la vallée répond à l'appel de midi. Avec une demi-heure de retard.)",
+        "reponses": [{ "texte": "Tenez bon ! On arrive !", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Très loin, tout en haut : toc. Toc. Toc, toc, toc. Ray ne souffle plus.) … C'est lui. Il range. Il nous faut du chaud, du VRAI. Il n'en reste qu'au Puy-de-Jus. Et il faudra courir.",
+        "reponses": [{ "texte": "(Descendre sans faire de bruit.)" }]
+      }
+    ]
+  },
+  {
+    "id": "un-plat-qui-se-mange-chaud.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Glop, fait le Puy-de-Jus. Tu remplis le plat à ras bord. C'est brun, c'est bouillant, ça sent le dimanche.)",
+        "reponses": [{ "texte": "(Courir.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Premier virage : un troupeau traverse. Onze moutons, qui prennent leur temps.)",
+        "reponses": [
+          { "texte": "Pardon, excusez-moi, pardon…", "vers": "dit-2-non-1" },
+          { "texte": "CHAUD DEVANT !", "vers": "dit-3" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Les moutons s'écartent. Un skieur s'écarte. Un sapin s'écarte, et ça, personne ne l'avait prévu.)",
+        "reponses": [{ "texte": "CHAUD DEVANT !", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(L'écho répond « … vant ! … vant ! », et une petite avalanche se range sur le côté, très bien élevée. On voit le toit du refuge.)",
+        "reponses": [
+          {
+            "texte": "(Ne pas renverser. Ne SURTOUT pas renverser.)",
+            "actions": [{ "type": "donner", "objet": "plat-fumant", "n": 1 }]
+          }
+        ]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "(Onze têtes se tournent vers le plat, très intéressées. Il perd un degré.)",
+        "reponses": [{ "texte": "(Serrer le plat contre soi.)", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "un-plat-qui-se-mange-chaud.e4",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "plat-fumant" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(La porte s'ouvre d'un coup de pied : le tien. Toute la salle se tait. Ça fume.) … Oh, purée.",
+        "reponses": [{ "texte": "Servez-vous, c'est encore chaud !", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Une cuillère chacun. Personne ne parle. Ils avaient oublié que la soupe faisait du bruit. Dans le bonnet de Rob, quelque chose dégèle et fait « ploc ».)",
+        "reponses": [{ "texte": "Et toi ? Tu ne manges pas ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "J'en mets une part de côté. Pour qui viendra. (Il s'arrête, la louche en l'air.) Oh. Et si, pour une fois, on la lui portait ? Au Maillon-Faible, Angèle garde la clé. Elle a si froid aux mains.",
+        "reponses": [
+          { "texte": "J'y cours. Chaud devant !", "actions": [{ "type": "donner", "objet": "part-mise-de-cote", "n": 1 }] }
+        ]
+      },
+      {
+        "id": "attend",
+        "texte": "(Il dresse la table. Il n'y a rien à mettre dedans.) Oh, purée. On dirait un musée.",
+        "reponses": [{ "texte": "Je m'en occupe." }]
+      }
+    ]
+  },
+  {
+    "id": "un-plat-qui-se-mange-chaud.e5",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "part-mise-de-cote" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "N'approche pas ! J'ai les doigts si froids que la poignée de la porte s'est enrhumée. (Elle te tend la clé au bout d'une pincette. La pincette grelotte.)",
+        "reponses": [
+          { "texte": "(Lui serrer la main.)", "vers": "dit-non-1" },
+          { "texte": "(Lui mettre le bol entre les mains.)", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Elle ne bouge plus. Ses doigts passent du bleu au violet, et du violet au rose. Elle les regarde comme si on venait de les lui rendre.) … Ça pique. C'est bon signe ?",
+        "reponses": [{ "texte": "Très bon signe.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Mains froides, cœur chaud, on me le dit toujours. Personne n'est jamais venu vérifier. (Elle range la pincette. Elle te tend la clé. À la MAIN.)",
+        "reponses": [
+          { "texte": "(Lui serrer la main.)", "actions": [{ "type": "donner", "objet": "cle-mentine-givree", "n": 1 }] }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Tu ne sens plus ton bras. Elle s'excuse. Elle s'excuse tous les jours, depuis l'automne.)",
+        "reponses": [{ "texte": "(Récupérer sa main. Souffler dessus.)", "vers": "dit" }]
+      },
+      {
+        "id": "attend",
+        "texte": "Rob m'envoie un bol ? À MOI ? (Elle regarde tes mains. Elles sont vides. Elle hoche la tête, très vite.) Non, non. Ce n'est pas grave.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "purenees.guichet" }] },
+          { "texte": "J'y retourne." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "un-plat-qui-se-mange-chaud.e7",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Tout le village est à table. Chacun a soulevé un couvercle, fermé les yeux, et reconnu le sien à l'odeur. Il reste un plat, tout petit, au milieu. Personne ne le réclame.)",
+        "reponses": [{ "texte": "Il était au fond du nid. Sous tous les autres.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Rob gratte le givre avec sa manche. Dessous, des lettres, très vieilles.) « Pour… qui… viendra. » … Oh. (Il ne dit pas « purée ».) C'est ma phrase.",
+        "reponses": [{ "texte": "Quelqu'un avait mis une assiette de plus.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Il y a mille ans. Et personne n'est venu. (Il tire une chaise. Il essuie une cuillère, longtemps.) Alors, assieds-toi. Voilà. Quelqu'un est venu.",
+        "reponses": [{ "texte": "(S'asseoir. Soulever le couvercle.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Au creux d'un peu de purée, une petite motte de porcelaine brune, encore tiède.) La Fève du Terroir ! Elle attendait quelqu'un qui garde une place à table.",
+        "reponses": [{ "texte": "(La prendre dans ses deux mains.)", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "Oh, purée. Oh, purée, purée, purée. (Il se mouche. Puis il va chercher une assiette vide, et il la pose à côté de la tienne.) … On ne sait jamais.",
+        "reponses": [
+          { "texte": "On ne sait jamais.", "actions": [{ "type": "terminer-quete", "quete": "un-plat-qui-se-mange-chaud" }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "onze-a-la-douzaine.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Neuf. Dix. Onze. Il lève vers toi deux yeux en beurre fondu.) … Ouaf ?",
+        "reponses": [
+          { "texte": "C'était un nuage.", "vers": "dit-non-1" },
+          { "texte": "Il était comment, ton douzième ?", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Ouaf. (Il explique avec les pattes. Blanc. Rond. Jamais un mot plus haut que l'autre. Et toujours un peu au-dessus du troupeau.)",
+        "reponses": [{ "texte": "… Au-dessus ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il réfléchit. C'est long. Il lève la truffe. Là-haut, un petit nuage tout rond s'est arrêté pile au-dessus des autres. Il attend.)",
+        "reponses": [{ "texte": "Il va bien. Il est juste en hauteur.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Il compte : onze. Il lève la tête : douze. Et il s'écroule, d'un coup, sur tes pieds. Il ronfle déjà.)",
+        "reponses": [{ "texte": "(Récupérer ses pieds, l'un après l'autre.)" }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Ses oreilles tombent. Sa queue tombe. La neige d'un toit tombe aussi, par solidarité. C'était trop vite.)",
+        "reponses": [{ "texte": "Non, rien. J'ai mal vu.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "onze-a-la-douzaine.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Oh, purée, il DORT ! Tu as retrouvé le douzième ?",
+        "reponses": [{ "texte": "Il était là depuis le début. Plus haut.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il regarde le ciel. Il met un petit moment.) … Ah ! … Et ça, derrière toi, qu'est-ce que c'est ?",
+        "reponses": [{ "texte": "(Se retourner.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Un chiot en purée, assis dans la neige. Il regarde une montagne, avec beaucoup d'intérêt.)",
+        "reponses": [{ "texte": "(Faire trois pas. Se retourner.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Flop. Flop. Flop. Il s'assied. Il étudie un sapin. On n'a jamais vu un sapin aussi passionnant.)",
+        "reponses": [
+          {
+            "texte": "(Faire semblant de rien, aussi.)",
+            "actions": [
+              { "type": "terminer-quete", "quete": "onze-a-la-douzaine" },
+              { "type": "donner", "objet": "patou-petit", "n": 1 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "le-maillot-jaune-d-oeuf.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Une ligne de départ, tracée dans la purée, du bout du pied.) … Prends la corde. … Le vent est mauvais. … À trois.",
+        "reponses": [{ "texte": "Trois !", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Virage 3 : il mène. Virage 7 : il te parle de ses mollets. Virage 12 : ses mollets ne lui parlent plus.)",
+        "reponses": [{ "texte": "(Accélérer.)", "vers": "dit-2-non-1" }, { "texte": "(Rester à côté de lui.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Virage 20. On voit la ligne. Vous êtes épaule contre épaule. Il ne te regarde pas. Il regarde le sommet, comme d'autres regardent la mer.)",
+        "reponses": [{ "texte": "(S'arrêter pour refaire son lacet.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Il passe. Il lève les bras. Il pleure un peu. Puis il redescend jusqu'à toi, et il regarde tes pieds.) … Tu n'as pas de lacets. … Tu as des sabots.",
+        "reponses": [{ "texte": "Je sais.", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "(Il enlève le maillot jaune d'œuf, et il te le passe. Ça tache tout de suite.) … Une semaine chacun. … Demain, on recommence ?",
+        "reponses": [
+          { "texte": "Demain, je mets des lacets.", "actions": [{ "type": "terminer-quete", "quete": "le-maillot-jaune-d-oeuf" }] }
+        ]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "(Tu prends dix mètres. Tu te retournes. Il est tout rouge, et il te fait bravo. Tu ralentis.)",
+        "reponses": [{ "texte": "(Faire semblant d'avoir chaud.)", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "une-foie-deux-foies-trois-foies-adjuge.e1",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "plat-sous-la-neige", "n": 3 } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Premier plat. Un berger goûte. Il ferme les yeux.) « Trop de sel, trop de poivre… C'est ma belle-sœur ! » … Une foie, deux foies, trois foies, adjugé !",
+        "reponses": [{ "texte": "Au suivant !", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Un gratin. Une petite fille mâche, s'arrête, et sort quelque chose de sa bouche.) « C'est le mien ! J'y avais laissé une dent ! » (Elle l'essaie. C'est bien la sienne.) Adjugé !",
+        "reponses": [{ "texte": "Et le dernier ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Une assiette de soupe, toute simple. Elle fait le tour de la salle. Personne ne dit rien. Au fond, Rob Dechambre regarde ses pantoufles.)",
+        "reponses": [
+          { "texte": "C'est celle de Rob !", "vers": "dit-3-non-1" },
+          { "texte": "Je la prends. Contre une histoire.", "vers": "dit-4" }
+        ]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Une foie… deux foies… (Elle te regarde. Elle regarde les pantoufles. Elle a compris.) … trois foies. Adjugé, à la personne qui sait se taire.",
+        "reponses": [{ "texte": "(Se taire.)", "actions": [{ "type": "donner", "objet": "assiette-de-rob", "n": 1 }] }]
+      },
+      {
+        "id": "dit-3-non-1",
+        "texte": "(Tout le monde se retourne. Rob part vérifier si la neige est toujours dehors. On reprend, plus doucement.)",
+        "reponses": [{ "texte": "Non, non. J'ai confondu.", "vers": "dit-3" }]
+      },
+      {
+        "id": "attend",
+        "texte": "Il m'en faut trois. Une vente à deux plats, c'est un pique-nique.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "purenees.etal" }] },
+          { "texte": "Je m'en occupe." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "une-foie-deux-foies-trois-foies-adjuge.e2",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "assiette-de-rob" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Oh, purée. (Il passe le doigt sur l'éclat, en forme de lune.) Je n'osais rien dire. C'est celle que je mets en plus. Une assiette pour personne, on la réclame au nom de qui ?",
+        "reponses": [{ "texte": "Elle m'a coûté une histoire.", "vers": "dit-2" }]
+      },
+      { "id": "dit-2", "texte": "Oh. Laquelle ?", "reponses": [{ "texte": "Celle-ci.", "vers": "dit-3" }] },
+      {
+        "id": "dit-3",
+        "texte": "… (Il remonte le col de sa robe de chambre. Il a de la buée sur les yeux.) C'est la soupe. C'est la vapeur de la soupe.",
+        "reponses": [
+          {
+            "texte": "Elle est froide, Rob.",
+            "actions": [{ "type": "terminer-quete", "quete": "une-foie-deux-foies-trois-foies-adjuge" }]
+          }
+        ]
+      },
+      { "id": "attend", "texte": "Moi ? Oh, purée, je n'attends rien. (Il attend.)", "reponses": [{ "texte": "J'y retourne." }] }
+    ]
+  },
+  {
+    "id": "souffler-le-chaud-et-le-froid.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Un sorbet ? Avec quelqu'un ? (Elle regarde ses doigts. Depuis la soupe, ils tiennent jusqu'à midi. Ensuite, ils redeviennent bleus.) Je vais lui geler la conversation.",
+        "reponses": [{ "texte": "Lui, il fait fondre les sorbets.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Comment ça, « fondre » ? En les regardant ? (Elle sort sa pincette. Elle la range. Elle la ressort.) Il a chaud… à quel point ?",
+        "reponses": [{ "texte": "La neige s'écarte quand il passe.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Elle met son bonnet. Elle l'enlève. Elle le remet, un peu de travers. C'est mieux de travers.) Je tiens le cornet, et c'est tout. C'est technique.",
+        "reponses": [{ "texte": "Purement technique." }]
+      }
+    ]
+  },
+  {
+    "id": "souffler-le-chaud-et-le-froid.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Elle tient le cornet. Il goûte. Le sorbet ne fond pas. Personne ne parle, de peur que ça change quelque chose.) … C'est BON, le citron.",
+        "reponses": [{ "texte": "(S'éloigner un peu.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Elle a oublié le cornet. Il a oublié le sorbet. Ils se tiennent la main. Ses doigts à elle sont tout roses. Ses manches à lui sont redescendues jusqu'aux poignets.)",
+        "reponses": [
+          {
+            "texte": "(S'éloigner beaucoup.)",
+            "actions": [{ "type": "terminer-quete", "quete": "souffler-le-chaud-et-le-froid" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rob-dechambre.dialogue",
+    "entrees": [
+      { "noeud": "q1-encours", "condition": { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "encours" } },
+      { "noeud": "q2-encours", "condition": { "type": "quete", "quete": "onze-a-la-douzaine", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "purenees" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "q1-offre",
+        "texte": "Oh, purée, je sais. (Il soulève un couvercle. Dedans, un glaçon en forme de soupe.) Chaque nuit, un plat disparaît, et ce qui reste est gelé. Hier, c'était le dîner. Tout le dîner.",
+        "reponses": [{ "texte": "Et personne n'a rien vu ?", "vers": "q1-offre-2" }]
+      },
+      {
+        "id": "q1-offre-2",
+        "texte": "On a entendu. « Toc, toc, toc. » On a crié « Entrez ». Personne n'est entré. … Un voyageur est monté voir, au Glacier-Artisanal. Il a dit : « J'ai compris, c'est dans les… »",
+        "reponses": [{ "texte": "Dans les quoi ?", "vers": "q1-offre-3" }]
+      },
+      {
+        "id": "q1-offre-3",
+        "texte": "Oh, purée, si je savais ! Il a gelé au milieu ! Il est encore là-haut, le doigt en l'air. Il faudrait lui verser quelque chose de TRÈS chaud.",
+        "reponses": [
+          {
+            "texte": "J'y vais. Garde-moi une assiette.",
+            "actions": [{ "type": "accepter-quete", "quete": "un-plat-qui-se-mange-chaud" }]
+          },
+          { "texte": "C'est dans les tiroirs, sûrement." }
+        ]
+      },
+      {
+        "id": "q1-plus-tard",
+        "texte": "Oh, purée, je sais. Mais ça monte, et tu as encore les genoux d'en bas. Reviens, je garde ton assiette. (Après « Plus de peur que de mâche », Le Marais-Chou.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "q1-trop-tot",
+        "texte": "Oh, purée, je sais. Mais ça monte, et tu as encore les genoux d'en bas. Reviens, je garde ton assiette. (Au niveau 94.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "q2-offre",
+        "texte": "Oh, purée, ne m'en parle pas. Un Patou-Patate. Il gardait douze moutons, il n'en trouve plus que onze. Il recompte depuis lundi.",
+        "reponses": [{ "texte": "Il est comment, le douzième ?", "vers": "q2-offre-2" }]
+      },
+      {
+        "id": "q2-offre-2",
+        "texte": "Blanc, rond, et très calme. (Il montre la fenêtre : de la purée blanche, ronde, et très calme, jusqu'à l'horizon.) Tu vois le problème.",
+        "reponses": [
+          { "texte": "Je vais chercher partout.", "actions": [{ "type": "accepter-quete", "quete": "onze-a-la-douzaine" }] },
+          { "texte": "Il n'a qu'à compter les pattes." }
+        ]
+      },
+      {
+        "id": "q2-trop-tot",
+        "texte": "Oh, purée. Un gros chagrin. Reviens avec de plus grandes poches : il y aura des mouchoirs à porter. (Au niveau 95.)",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Pour qui viendra. Ma grand-mère le faisait. Sa grand-mère aussi.",
+        "reponses": [{ "texte": "Et il vient toujours quelqu'un ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "(Il te regarde. Il regarde l'assiette. Il te tend une cuillère.) À ton avis ?",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Garde-moi l'assiette de plus." }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Un soir, au loin, quelque chose a cassé. Un éclat s'est planté tout là-haut, dans la glace. Au matin, un oiseau était dessus. Il a dit : « Avec moi, rien ne se perd. »",
+        "reponses": [{ "texte": "Et alors ?", "vers": "bavardage-2-2" }]
+      },
+      {
+        "id": "bavardage-2-2",
+        "texte": "Oh, purée. On a tout perdu.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Garde-moi l'assiette de plus." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Ça ne sent rien, chez toi.",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "jamais" },
+                { "type": "niveau", "min": 94 },
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Ça ne sent rien, chez toi.",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Ça ne sent rien, chez toi.",
+            "vers": "q1-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "jamais" },
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 94 } }
+              ]
+            }
+          },
+          {
+            "texte": "Qui pleure, devant ta porte ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "onze-a-la-douzaine", "etat": "jamais" }, { "type": "niveau", "min": 95 }]
+            }
+          },
+          {
+            "texte": "Qui pleure, devant ta porte ?",
+            "vers": "q2-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "onze-a-la-douzaine", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 95 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi mets-tu une assiette de plus ?", "vers": "bavardage-1" },
+          { "texte": "D'où vient-il, ce Pic ?", "vers": "bavardage-2" },
+          { "texte": "Garde-moi l'assiette de plus." }
+        ]
+      },
+      {
+        "id": "q1-encours",
+        "texte": "(Il dresse la table. Il n'y a rien à mettre dedans.) Oh, purée. On dirait un musée.",
+        "reponses": [
+          {
+            "texte": "Qui pleure, devant ta porte ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "onze-a-la-douzaine", "etat": "jamais" }, { "type": "niveau", "min": 95 }]
+            }
+          },
+          {
+            "texte": "Qui pleure, devant ta porte ?",
+            "vers": "q2-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "onze-a-la-douzaine", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 95 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi mets-tu une assiette de plus ?", "vers": "bavardage-1" },
+          { "texte": "D'où vient-il, ce Pic ?", "vers": "bavardage-2" },
+          { "texte": "Garde-moi l'assiette de plus." }
+        ]
+      },
+      {
+        "id": "q2-encours",
+        "texte": "Il en est à la quatre-centième fois. Onze. Toujours onze. Oh, purée, ce qu'il compte bien.",
+        "reponses": [
+          {
+            "texte": "Ça ne sent rien, chez toi.",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "jamais" },
+                { "type": "niveau", "min": 94 },
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Ça ne sent rien, chez toi.",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Ça ne sent rien, chez toi.",
+            "vers": "q1-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "jamais" },
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 94 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi mets-tu une assiette de plus ?", "vers": "bavardage-1" },
+          { "texte": "D'où vient-il, ce Pic ?", "vers": "bavardage-2" },
+          { "texte": "Garde-moi l'assiette de plus." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Oh, purée. Ça FUME. Tout fume ! On ne voit même plus le plafond ! (Il essuie la vitre. Puis la soupière. Puis ses yeux.)",
+        "reponses": [
+          {
+            "texte": "Ça ne sent rien, chez toi.",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "jamais" },
+                { "type": "niveau", "min": 94 },
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Ça ne sent rien, chez toi.",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Ça ne sent rien, chez toi.",
+            "vers": "q1-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "jamais" },
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 94 } }
+              ]
+            }
+          },
+          {
+            "texte": "Qui pleure, devant ta porte ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "onze-a-la-douzaine", "etat": "jamais" }, { "type": "niveau", "min": 95 }]
+            }
+          },
+          {
+            "texte": "Qui pleure, devant ta porte ?",
+            "vers": "q2-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "onze-a-la-douzaine", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 95 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi mets-tu une assiette de plus ?", "vers": "bavardage-1" },
+          { "texte": "D'où vient-il, ce Pic ?", "vers": "bavardage-2" },
+          { "texte": "Garde-moi l'assiette de plus." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Oh, purée, quelqu'un ! Entre, entre, garde ton bonnet. Je t'aurais bien servi la soupe, mais elle a mis ses patins.",
+        "reponses": [
+          {
+            "texte": "Ça ne sent rien, chez toi.",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "jamais" },
+                { "type": "niveau", "min": 94 },
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Ça ne sent rien, chez toi.",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Ça ne sent rien, chez toi.",
+            "vers": "q1-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "jamais" },
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 94 } }
+              ]
+            }
+          },
+          {
+            "texte": "Qui pleure, devant ta porte ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "onze-a-la-douzaine", "etat": "jamais" }, { "type": "niveau", "min": 95 }]
+            }
+          },
+          {
+            "texte": "Qui pleure, devant ta porte ?",
+            "vers": "q2-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "onze-a-la-douzaine", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 95 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi mets-tu une assiette de plus ?", "vers": "bavardage-1" },
+          { "texte": "D'où vient-il, ce Pic ?", "vers": "bavardage-2" },
+          { "texte": "Garde-moi l'assiette de plus." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marie-foy-deveau.dialogue",
+    "entrees": [
+      {
+        "noeud": "encours",
+        "condition": { "type": "quete", "quete": "une-foie-deux-foies-trois-foies-adjuge", "etat": "encours" }
+      },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "purenees" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "(Tout bas.) Une vente aux enchères ! On les a retrouvés dans la neige. Personne ne sait plus à qui ils sont. Une foie, deux foies…",
+        "reponses": [{ "texte": "Et ça se paie comment ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "En histoires, à la louche. Mais il en manque trois : des Aligot-Gators les tiennent entre les dents, et ils n'arrivent plus à les lâcher. Ça file trop.",
+        "reponses": [
+          {
+            "texte": "Je vais les aider à lâcher.",
+            "actions": [{ "type": "accepter-quete", "quete": "une-foie-deux-foies-trois-foies-adjuge" }]
+          },
+          { "texte": "Je reviendrai à la troisième foie." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "(Tout bas.) Une foie, deux foies… (Elle te pèse du regard.) … Il te manque encore un petit quelque chose. Repasse. (Au niveau 98.)",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "À la louche. Les grandes, il faut les finir à plusieurs. Les petites, ça cale jusqu'à midi.",
+        "reponses": [{ "texte": "Une petite, alors.", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Il était une foie. (Elle attend un peu.) … Voilà. C'est une petite.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Chuchoter :) AU REVOIR !" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "C'est quoi, tous ces plats ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "une-foie-deux-foies-trois-foies-adjuge", "etat": "jamais" },
+                { "type": "niveau", "min": 98 }
+              ]
+            }
+          },
+          {
+            "texte": "C'est quoi, tous ces plats ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "une-foie-deux-foies-trois-foies-adjuge", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 98 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "purenees.etal" }] },
+          { "texte": "Tu vends aussi des histoires ?", "vers": "bavardage-1" },
+          { "texte": "(Chuchoter :) AU REVOIR !" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "(Elle fait « chut ». Elle pèse un silence. Quarante-deux grammes.)",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "purenees.etal" }] },
+          { "texte": "Tu vends aussi des histoires ?", "vers": "bavardage-1" },
+          { "texte": "(Chuchoter :) AU REVOIR !" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "IL EST CHAUD ! (Toute la place se retourne. Elle devient écarlate.) … Pardon. Ça m'a échappé. Il est chaud.",
+        "reponses": [
+          {
+            "texte": "C'est quoi, tous ces plats ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "une-foie-deux-foies-trois-foies-adjuge", "etat": "jamais" },
+                { "type": "niveau", "min": 98 }
+              ]
+            }
+          },
+          {
+            "texte": "C'est quoi, tous ces plats ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "une-foie-deux-foies-trois-foies-adjuge", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 98 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "purenees.etal" }] },
+          { "texte": "Tu vends aussi des histoires ?", "vers": "bavardage-1" },
+          { "texte": "(Chuchoter :) AU REVOIR !" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Elle crie tout bas, les mains en porte-voix.) Il est frais, mon foie ! Il est très frais ! … Il est gelé, mais ça, je ne le crie pas.",
+        "reponses": [
+          {
+            "texte": "C'est quoi, tous ces plats ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "une-foie-deux-foies-trois-foies-adjuge", "etat": "jamais" },
+                { "type": "niveau", "min": 98 }
+              ]
+            }
+          },
+          {
+            "texte": "C'est quoi, tous ces plats ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "une-foie-deux-foies-trois-foies-adjuge", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 98 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "purenees.etal" }] },
+          { "texte": "Tu vends aussi des histoires ?", "vers": "bavardage-1" },
+          { "texte": "(Chuchoter :) AU REVOIR !" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "angele-hure.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "purenees" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Son bec gèle. Deux gelés, une chaîne de glace les attache. Trois, elle éclate, et tout le monde en a un morceau. Restez loin les uns des autres, et près du feu : une Flambée, et la chaîne fond. Son armure aussi, d'ailleurs.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Lui faire un grand signe. De loin.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Il y a un maillon faible. On ne sait pas lequel. Alors, pour ne vexer personne, je les félicite tous.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Lui faire un grand signe. De loin.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "purenees.guichet" }] },
+          { "texte": "Comment se bat-on contre ce Pic ?", "vers": "bavardage-1" },
+          { "texte": "Elle est solide, cette chaîne ?", "vers": "bavardage-2" },
+          { "texte": "(Lui faire un grand signe. De loin.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Ce matin, j'ai serré quatre mains ! Quatre ! Elles vont toutes très bien. J'ai pris de leurs nouvelles.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "purenees.guichet" }] },
+          { "texte": "Comment se bat-on contre ce Pic ?", "vers": "bavardage-1" },
+          { "texte": "Elle est solide, cette chaîne ?", "vers": "bavardage-2" },
+          { "texte": "(Lui faire un grand signe. De loin.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Ne me serre pas la main. Le dernier qui l'a fait me sert de portemanteau. Il dit que ça va.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "purenees.guichet" }] },
+          { "texte": "Comment se bat-on contre ce Pic ?", "vers": "bavardage-1" },
+          { "texte": "Elle est solide, cette chaîne ?", "vers": "bavardage-2" },
+          { "texte": "(Lui faire un grand signe. De loin.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guy-don.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "le-maillot-jaune-d-oeuf", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "purenees" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Sur un. … Je cours tout seul. … (Il respire.) Je n'ai jamais passé le virage 12. … Des Mauvais-Glaçons y font des croche-pieds.",
+        "reponses": [{ "texte": "Et si on courait à deux ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "… Contre quelqu'un ? … (Il se redresse.) Alors là, il y aurait un premier. … Et peut-être que ce serait moi.",
+        "reponses": [
+          {
+            "texte": "Je dégage le virage 12, et on part.",
+            "actions": [{ "type": "accepter-quete", "quete": "le-maillot-jaune-d-oeuf" }]
+          },
+          { "texte": "Je préfère les descentes." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Sur… (Il lève un doigt. Il cherche son souffle. Il ne le trouve pas.) … Reviens. … Lui aussi, j'espère. (Au niveau 97.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Vingt et un virages. … Les dix premiers, on pense à la victoire. … Les dix suivants, on pense à la soupe.",
+        "reponses": [{ "texte": "Et au dernier ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "On pense à redescendre. … C'est très mal fait, un col.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Lui tenir l'épaule jusqu'à ce qu'il respire.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Par temps clair, on voit un éclair. … Par temps couvert aussi. … Toujours au même endroit. (Il admire.) Il ne s'essouffle jamais, lui.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Lui tenir l'épaule jusqu'à ce qu'il respire.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "Deuxième sur combien ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-maillot-jaune-d-oeuf", "etat": "jamais" },
+                { "type": "niveau", "min": 97 }
+              ]
+            }
+          },
+          {
+            "texte": "Deuxième sur combien ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-maillot-jaune-d-oeuf", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 97 } }
+              ]
+            }
+          },
+          { "texte": "Il est dur, ce col ?", "vers": "bavardage-1" },
+          { "texte": "On voit loin, de là-haut ?", "vers": "bavardage-2" },
+          { "texte": "(Lui tenir l'épaule jusqu'à ce qu'il respire.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "(Il s'étire. Quelque chose craque. Ce n'est pas la glace.) … Je m'échauffe, je m'échauffe !",
+        "reponses": [
+          { "texte": "Il est dur, ce col ?", "vers": "bavardage-1" },
+          { "texte": "On voit loin, de là-haut ?", "vers": "bavardage-2" },
+          { "texte": "(Lui tenir l'épaule jusqu'à ce qu'il respire.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Premier ! … À égalité avec le col. On en a parlé, tous les deux. Il est beau joueur.",
+        "reponses": [
+          {
+            "texte": "Deuxième sur combien ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-maillot-jaune-d-oeuf", "etat": "jamais" },
+                { "type": "niveau", "min": 97 }
+              ]
+            }
+          },
+          {
+            "texte": "Deuxième sur combien ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-maillot-jaune-d-oeuf", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 97 } }
+              ]
+            }
+          },
+          { "texte": "Il est dur, ce col ?", "vers": "bavardage-1" },
+          { "texte": "On voit loin, de là-haut ?", "vers": "bavardage-2" },
+          { "texte": "(Lui tenir l'épaule jusqu'à ce qu'il respire.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Il arrive au pas de course. Il s'arrête. Il s'appuie sur toi.) … Deuxième. … Encore.",
+        "reponses": [
+          {
+            "texte": "Deuxième sur combien ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-maillot-jaune-d-oeuf", "etat": "jamais" },
+                { "type": "niveau", "min": 97 }
+              ]
+            }
+          },
+          {
+            "texte": "Deuxième sur combien ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-maillot-jaune-d-oeuf", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 97 } }
+              ]
+            }
+          },
+          { "texte": "Il est dur, ce col ?", "vers": "bavardage-1" },
+          { "texte": "On voit loin, de là-haut ?", "vers": "bavardage-2" },
+          { "texte": "(Lui tenir l'épaule jusqu'à ce qu'il respire.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ray-chaud.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "souffler-le-chaud-et-le-froid", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "purenees" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Il y a un comptoir à sorbets, au village. (Il regarde ses mains. Elles fument un peu.) J'en ai pris un, hier. Il a fondu avant que j'aie fini de dire « citron ».",
+        "reponses": [{ "texte": "Et si quelqu'un te le tenait ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Il faudrait des mains froides. TRÈS froides. (Il hausse les épaules. Un glaçon tombe d'un toit.) Des mains comme ça, ça n'existe pas.",
+        "reponses": [
+          {
+            "texte": "Ne bouge pas. Je connais quelqu'un.",
+            "actions": [{ "type": "accepter-quete", "quete": "souffler-le-chaud-et-le-froid" }]
+          },
+          { "texte": "Prends plutôt une soupe." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Moi ? Penses-tu. (Autour de lui, la neige a cessé de fondre.) … Repasse, un de ces jours. On en parlera au frais. (Au niveau 100.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "voyages",
+        "texte": "Où va-t-on ?",
+        "reponses": [
+          {
+            "texte": "Au village. Et sans sauce, merci.",
+            "actions": [{ "type": "ble", "montant": -20 }, { "type": "voyager", "carte": "purenees.il-etait-une-foie" }],
+            "condition": { "type": "ble", "min": 20 }
+          },
+          {
+            "texte": "Au Glacier-Artisanal. Deux boules.",
+            "actions": [{ "type": "ble", "montant": -20 }, { "type": "voyager", "carte": "purenees.glacier-artisanal" }],
+            "condition": { "type": "ble", "min": 20 }
+          },
+          {
+            "texte": "Au Puy-de-Jus, tant que c'est chaud.",
+            "actions": [{ "type": "ble", "montant": -20 }, { "type": "voyager", "carte": "purenees.puy-de-jus" }],
+            "condition": { "type": "ble", "min": 20 }
+          },
+          { "texte": "Finalement, je reste." }
+        ]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Une fois, vers cinq ans. On m'en avait dit beaucoup de bien. J'ai trouvé ça très surfait.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(S'éventer avec son chapeau.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Pour quelqu'un qui a chaud, tu as l'air triste.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "souffler-le-chaud-et-le-froid", "etat": "jamais" },
+                { "type": "niveau", "min": 100 },
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Pour quelqu'un qui a chaud, tu as l'air triste.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "souffler-le-chaud-et-le-froid", "etat": "jamais" },
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 100 } }
+              ]
+            }
+          },
+          { "texte": "On part en voyage ?", "vers": "voyages" },
+          { "texte": "Tu n'as jamais froid ?", "vers": "bavardage-1" },
+          { "texte": "(S'éventer avec son chapeau.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "(Il s'entraîne à dire « citron » très vite.) Citron. Citron. Citr… Non. C'est la fin qui est longue.",
+        "reponses": [
+          { "texte": "On part en voyage ?", "vers": "voyages" },
+          { "texte": "Tu n'as jamais froid ?", "vers": "bavardage-1" },
+          { "texte": "(S'éventer avec son chapeau.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Ça monte plein, et ça redescend VIDE ! Avec les miettes ! (Il caresse le monte-plats.) Ça, c'est un bruit de vaisselle heureuse.",
+        "reponses": [
+          {
+            "texte": "Pour quelqu'un qui a chaud, tu as l'air triste.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "souffler-le-chaud-et-le-froid", "etat": "jamais" },
+                { "type": "niveau", "min": 100 },
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Pour quelqu'un qui a chaud, tu as l'air triste.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "souffler-le-chaud-et-le-froid", "etat": "jamais" },
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 100 } }
+              ]
+            }
+          },
+          { "texte": "On part en voyage ?", "vers": "voyages" },
+          { "texte": "Tu n'as jamais froid ?", "vers": "bavardage-1" },
+          { "texte": "(S'éventer avec son chapeau.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Il fait bon, non ? (Il est en manches courtes. La neige recule d'un pas.) Monte, si tu veux. Attention, la cabine est servie chaude.",
+        "reponses": [
+          {
+            "texte": "Pour quelqu'un qui a chaud, tu as l'air triste.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "souffler-le-chaud-et-le-froid", "etat": "jamais" },
+                { "type": "niveau", "min": 100 },
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Pour quelqu'un qui a chaud, tu as l'air triste.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "souffler-le-chaud-et-le-froid", "etat": "jamais" },
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 100 } }
+              ]
+            }
+          },
+          { "texte": "On part en voyage ?", "vers": "voyages" },
+          { "texte": "Tu n'as jamais froid ?", "vers": "bavardage-1" },
+          { "texte": "(S'éventer avec son chapeau.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compagnon-du-tour-purenees.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      { "id": "accueil", "texte": "(Un gros glaçon. Dedans, un doigt en l'air.)", "reponses": [{ "texte": "Bonne journée !" }] }
+    ]
+  },
+  {
+    "id": "bord-du-cratere.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "(Glop.)", "reponses": [{ "texte": "À bientôt !" }] }]
+  },
+  {
+    "id": "patou-qui-compte.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Il compte avec la truffe. Neuf. Dix. Onze. Il recommence. Il a des yeux en beurre fondu.)",
+        "reponses": [{ "texte": "(Lui gratter la tête. Ça laisse des traces de fourchette.)" }]
+      }
+    ]
+  },
+  {
+    "id": "patou-qui-dort.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Il dort. Juste au-dessus de lui, un petit nuage tout rond attend sagement qu'il se réveille.)",
+        "reponses": [{ "texte": "(Passer sur la pointe des pieds.)" }]
+      }
+    ]
+  },
+  {
+    "id": "grand-pic.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Un plat mangé, c'est fini. (Toc.) Un plat gelé, ça dure.",
+        "reponses": [{ "texte": "Demain, Rob en refait un.", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "… DEMAIN ? (Il lâche le cornet.) Il en refait un DEMAIN ?",
+        "reponses": [{ "texte": "Et après-demain aussi.", "vers": "bavardage-1-3" }]
+      },
+      {
+        "id": "bavardage-1-3",
+        "texte": "(Il regarde la marmite, qui fume. Il la regarde longtemps.) … On ne m'avait pas dit ça.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Deux boules, s'il te plaît. Et une cuillère." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          { "texte": "Pourquoi rangeais-tu tous les plats ?", "vers": "bavardage-1" },
+          { "texte": "Deux boules, s'il te plaît. Et une cuillère." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Toc : une boule. Toc : deux boules. Il pose le cornet devant toi, bien droit. Il a mis un nœud papillon.)",
+        "reponses": [
+          { "texte": "Pourquoi rangeais-tu tous les plats ?", "vers": "bavardage-1" },
+          { "texte": "Deux boules, s'il te plaît. Et une cuillère." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mere-fournil-purenees.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Pour la purée. (Elle compte sur ses doigts, avec sa cuillère.) Une. Deux. Trois. Il en manque deux, pour la porte.",
+        "reponses": [{ "texte": "Et derrière la porte ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Le premier four du monde. Il est froid. Tant qu'il est froid, tout ce qui est cassé reste cassé. … Ressers-toi.",
+        "reponses": [{ "texte": "Tu crois qu'on y arrivera ?", "vers": "bavardage-1-3" }]
+      },
+      {
+        "id": "bavardage-1-3",
+        "texte": "(Elle te ressert.) On ne sauve rien le ventre vide.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "C'était très bon. (Racler l'assiette.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          { "texte": "Tu es là pour la fève ?", "vers": "bavardage-1" },
+          { "texte": "C'était très bon. (Racler l'assiette.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Elle est assise devant l'assiette de plus. Elle a déjà noué sa serviette.) Assieds-toi. Mange. Ça refroidit.",
+        "reponses": [
+          { "texte": "Tu es là pour la fève ?", "vers": "bavardage-1" },
+          { "texte": "C'était très bon. (Racler l'assiette.)" }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,421 @@
+{
+  "zone": "purenees",
+  "sousTitre": "De la purée à perte de vue, et plus un seul plat chaud",
+  "arrivee": "Il neige de la purée. Ça ne craque pas, ça fait « flop ». Des montagnes blondes, des cloches au loin, une odeur de beurre et de muscade. Tu as faim tout de suite. Au village, toutes les fenêtres sont allumées, et aucune cheminée ne fume.",
+  "style": "neige",
+  "flancs": "purenees-glace",
+
+  "monstres": {
+    "patou-patate": {
+      "texte": "Il garde tout ce qu'on lui confie : un troupeau, un ours, un secret. Surtout l'ours.",
+      "repliques": ["Ouaf ! (Il a l'air content. Il a toujours l'air content.)"],
+      "sorts": [
+        "Coup de truffe | 3 cm : degats | Froide, humide, et lancée à pleine vitesse.",
+        "Faire la fête | 3 cm, contact, relance 2 : degats 0.8 + pousse 2 | Les deux pattes sur les épaules : tu recules de deux cases. C'est sans méchanceté. C'est bien le pire.",
+        "Le meilleur ami de l'ours | 3 cm, 1-4, cible allie, relance 2 : bouclier 1.2 2t | Il se couche sur un ami : un gros bouclier pour deux tours. L'ami respire mal, mais il est très ému.",
+        "« Tout le monde est là ? » | 2 cm, soi, rond 3, allies, relance 3 : +15 conservation 2t | Il compte ses amis, jusqu'à trois cases : pendant deux tours, tout le troupeau prend 15 % de dégâts en moins."
+      ]
+    },
+    "ours-garbure": {
+      "texte": "Il mijote depuis l'automne. Il n'est pas en colère : il réduit.",
+      "repliques": ["Encore une louche ? Allez, encore une louche."],
+      "sorts": [
+        "Coup de patte | 3 cm : degats | De la bonne cuisine de pays, servie sans assiette.",
+        "Mijoter | 2 cm, soi, allies, relance 3 : renforce coup-de-louche 80% 2t | Il se tait, il fume, il attend. Son prochain Coup de louche fera 80 % de dégâts en plus. Ne reste pas devant.",
+        "Coup de louche | 4 cm, 1-1 ligne, cone 2, relance 2 : degats 1.1 | Une pleine louche, droit devant, sur trois cases de long. Il ne demande pas si tu as encore faim.",
+        "Un poil dans la soupe | 3 cm, soi, rond 1 sans-centre, relance 3 : brule 0.5 2t | Il se hérisse, la marmite déborde : ses voisins Brûlent pendant deux tours. Personne ne retrouve le poil."
+      ]
+    },
+    "aligot-gator": {
+      "texte": "Quand il ouvre la gueule, ça file. Quand il la referme aussi. Il n'a jamais réussi à dire « au revoir ».",
+      "repliques": ["Reste encore un peu… un tout petit peu… encore…"],
+      "sorts": [
+        "Coup de mâchoire | 3 cm : degats | Ça file, ça colle, et ça mord quand même.",
+        "Mâchoire élastique | 3 cm, 2-3, relance 2 : degats 0.5 + attire 2 | Il mord à trois cases, puis l'élastique revient. Avec toi au bout.",
+        "Filer le parfait aligot | 3 cm, 1-3, relance 2 : retire 2 pas + pesant 1t | Un long fil de fromage vous relie. À ton prochain tour : 2 Pas en moins, et pas moyen de bondir.",
+        "Queue filante | 3 cm, soi, rond 1 sans-centre, relance 2 : degats 0.5 + ramolli 1t | Il balaie tous ses voisins, et les laisse Ramollis pendant un tour."
+      ]
+    },
+    "iceberger": {
+      "texte": "On ne voit que le dixième de son mauvais caractère. Le reste est sous la neige, et il attend.",
+      "repliques": ["Au pied ! … Non, pas toi. … Et pourquoi pas toi ?"],
+      "sorts": [
+        "Boule de neige | 3 cm, 2-4 : degats | Avec un caillou dedans. Il ne s'en cache même pas.",
+        { "sort": "Siffler le chien | 4 cm, 1-2, relance 3 : invoque | Deux doigts dans la barbe, un coup de sifflet, et un Patou de garde arrive au petit trot.",
+          "commis": { "nom": "Patou de garde", "victuailles": 0.3, "comportement": "colle", "dessin": "patou-petit", "coup": "Mordille" } },
+        "Le marchand de glace | 3 cm, 1-5, relance 3 : retire 2 cm | Il te souffle un peu de neige dans les yeux. Ça pique, ça berce : 2 CM en moins à ton prochain tour.",
+        "La partie immergée | 4 cm, soi, attente 2, relance 20 : bouclier 2.6 3t | Au troisième tour, il sort tout le reste : un énorme bouclier de glace. Une fois par combat, et ça suffit."
+      ]
+    },
+    "mauvais-glacon": {
+      "texte": "Le col relevé, les mains dans les poches, et une petite flaque sous les pieds. Il dit que c'est la neige. C'est l'émotion.",
+      "repliques": ["J'ai rien vu, j'ai rien dit, j'ai rien fondu."],
+      "sorts": [
+        "Coup de coin | 3 cm : degats | Un glaçon a huit coins. Il les connaît tous.",
+        "Pas froid aux yeux | 3 cm, 2-5, cible caseLibre, rond 1 sans-centre, relance 3 : bond + retire 1 cm | Il surgit au milieu des gens, et il les fixe. Tous ses voisins perdent 1 CM.",
+        "Coup d'épaule | 3 cm, contact, relance 2 : degats 0.5 + pousse 4 | Il te bouscule, et tu glisses de quatre cases. Ou moins, s'il y a un mur. Évite les murs.",
+        "Plaque de verglas | 2 cm, 1-4, cible caseLibre, relance 2 : pose piege 3t : degats 0.5 + retire 2 pas | Bien cachée sous la neige, pendant trois tours. Qui marche dessus prend un coup et perd 2 Pas."
+      ]
+    },
+    "spag-yeti": {
+      "texte": "Personne ne l'a jamais vu en entier : il y a toujours une nouille devant. Il est al dente : tout rebondit dessus, sauf la Flambée.",
+      "conservation": { "E": 20, "T": 20, "S": 20, "C": 20, "F": -30 },
+      "repliques": ["Pardon. (Il est très grand, et très gêné.)"],
+      "sorts": [
+        "Coup de fourchette | 3 cm : degats | Elle est plantée dans son épaule depuis des années. Il a fini par s'en servir.",
+        "Aspirer la nouille | 4 cm, 1-1 ligne, ligne 4, relance 2 : degats 0.5 + attire 4 | Il aspire tout ce qui se trouve en ligne, jusqu'à cinq cases. Ça arrive d'un coup, et avec le bruit.",
+        "S'emmêler les nouilles | 3 cm, 1-3, croix 1, relance 3 : enracine 1t | Un paquet de nouilles sur la tête : toi et tes voisins, vous voilà Enracinés ensemble, pendant un tour.",
+        "Bol d'air | 3 cm, soi, relance 4 : soin 1.2 | Il soulève une nouille, il respire un grand coup, il reprend des Victuailles. Il a des yeux !"
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "Un mur de glace, et une porte. Dessus, un écriteau : « Prière de refermer derrière soi. » Dessous, quelqu'un a gravé, d'une autre écriture, et très petit : « Trop tard. »",
+    "titre": "Chaud devant",
+    "salles": [
+      "Moins dix. Ton haleine tombe par terre et fait « ting ». Tu la ramasses, par politesse.",
+      "Des plats rangés par ordre alphabétique, à perte de vue. À la lettre G, un gratin te suit des yeux.",
+      "Un igloo, qui goutte. Glou. Glou. Glou. Et puis plus de glou du tout. Et puis : toc."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "S2 rideau1",
+    "pieces": {
+      "toque": "beret | Il se porte penché, avec une goutte d'estragon derrière l'oreille.",
+      "tablier": "cape | Une seule épluchure, d'un seul tenant. Le record de la vallée, c'est neuf mètres.",
+      "medaille": "medaille | Elle fond un peu, chaque fois qu'on te dit quelque chose de gentil.",
+      "bague": "anneau | Pour le meilleur, et pour le gratin.",
+      "ceinture": "ceinture | Elle tient chaud au ventre. Dehors comme dedans.",
+      "sabots": "espadrilles | Elles s'étalent un peu à chaque pas. Sur du pain de campagne, c'est très bon."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "E2 coupDeMaitre1",
+    "coup": "C'est juste pour goûter | Un petit coup de pic, vite fait, chez le voisin.",
+    "pieces": {
+      "toque": "bonnet | Il est complètement givré. Toi aussi, un peu, maintenant.",
+      "tablier": "cape | Elle fait « glagla » à chaque pas. Dedans, on est très bien.",
+      "medaille": "medaille etoiles | Il n'y en a pas deux pareils. Ils sont tous bons avec du lait.",
+      "outil": "Toujours planté dans l'assiette de quelqu'un d'autre."
+    }
+  },
+  "compagnon": { "profil": "victuailles2 remontant1", "texte": "Il n'est pas tout petit : il attend que ça gonfle. Il te suit partout. Ne lui dis pas que tu l'as remarqué." },
+
+  "objets": {
+    "croquette-de-patou": "Il fait le beau pour en avoir une. C'est lui qui les fabrique.",
+    "fond-de-garbure": "Le meilleur est toujours au fond. L'ours n'y est jamais arrivé.",
+    "fil-d-aligot": "Un seul fil. L'autre bout est encore dans la vallée.",
+    "laine-de-glace": "Un bon pull de cette laine, et on a froid tout l'hiver.",
+    "glacon-repenti": "Il a promis de ne plus recommencer. Il a une larme à l'œil. Ou alors, il fond.",
+    "fourrure-al-dente": "Huit minutes dans l'eau bouillante, et c'est un très joli manteau.",
+    "plume-de-givre": "Elle ne fond jamais. Enfin, jamais devant toi.",
+    "aie-des-ours": "Il ne pique pas du tout. C'est l'ours qui crie.",
+    "truite-au-bleu": "Elle n'est pas malade. Elle a froid.",
+    "fleur-de-gel": "Une pincée, et l'hiver s'installe. Deux pincées, il demande où sont ses pantoufles.",
+    "buche-glacee": "On ne sait jamais s'il faut la mettre au feu ou au dessert.",
+    "cle-mentine-givree": "Elle s'épluche, puis elle ouvre. Garder les pépins : ils ouvrent les petites portes."
+  },
+  "nouveaux": [
+    "quete | Louche de garbure | soupe-bol #C9863A #7F9A4A, ours-garbure 60% | Elle est brûlante. L'ours n'avait pas fini de servir.",
+    "quete | Plat fumant | soupe-bol #7A4426 #F4E9C6 | Ne pas pencher. Ne pas souffler dessus. Courir.",
+    "quete | Part mise de côté | soupe-bol #E2B04E #F4E9C6 | Pour qui viendra. Elle est encore chaude.",
+    "quete | Plat sous la neige | soupe-bol #BFE3F2 #8FC0DA, aligot-gator 60% | Il y avait un nom dessus. Il a gelé aussi.",
+    "quete | Assiette de Rob | soupe-bol #B6322C #F4F1EA | Il lui manque un éclat, en forme de lune. Elle n'est pour personne. C'est tout l'intérêt.",
+    "pain | Pain d'altitude | Il a gonflé tout seul, vers deux mille mètres. On l'a rattrapé avec une ficelle.",
+    "soupe | Garbure à cuillère debout | La cuillère tient debout toute seule. Au bout d'un bol, toi aussi.",
+    "plat | Gratin du premier de cordée | donne levure | On s'encorde avant de plonger la cuillère. Au fond, il y a des lardons, et un guide.",
+    "outil poele | Poêle à bois | F2 victuailles1 | Elle chauffe le refuge, elle cuit les œufs, et elle fait « bong ».",
+    "sabots | Raquettes à fromage | T2 fauxFuyant1, allure bottes | On flotte sur la purée. Et si on s'enfonce, on est bien aussi."
+  ],
+
+  "pnj": {
+    "rob-dechambre": {
+      "accueil": "Oh, purée, quelqu'un ! Entre, entre, garde ton bonnet. Je t'aurais bien servi la soupe, mais elle a mis ses patins.",
+      "libere": "Oh, purée. Ça FUME. Tout fume ! On ne voit même plus le plafond ! (Il essuie la vitre. Puis la soupière. Puis ses yeux.)",
+      "bavardages": [
+        ["Pourquoi mets-tu une assiette de plus ?", ["Pour qui viendra. Ma grand-mère le faisait. Sa grand-mère aussi.", "> Et il vient toujours quelqu'un ?", "(Il te regarde. Il regarde l'assiette. Il te tend une cuillère.) À ton avis ?"]],
+        ["D'où vient-il, ce Pic ?", ["Un soir, au loin, quelque chose a cassé. Un éclat s'est planté tout là-haut, dans la glace. Au matin, un oiseau était dessus. Il a dit : « Avec moi, rien ne se perd. »", "> Et alors ?", "Oh, purée. On a tout perdu."]]
+      ],
+      "adieu": "Garde-moi l'assiette de plus."
+    },
+    "marie-foy-deveau": {
+      "accueil": "(Elle crie tout bas, les mains en porte-voix.) Il est frais, mon foie ! Il est très frais ! … Il est gelé, mais ça, je ne le crie pas.",
+      "libere": "IL EST CHAUD ! (Toute la place se retourne. Elle devient écarlate.) … Pardon. Ça m'a échappé. Il est chaud.",
+      "bavardages": [["Tu vends aussi des histoires ?", ["À la louche. Les grandes, il faut les finir à plusieurs. Les petites, ça cale jusqu'à midi.", "> Une petite, alors.", "Il était une foie. (Elle attend un peu.) … Voilà. C'est une petite."]]],
+      "adieu": "(Chuchoter :) AU REVOIR !"
+    },
+    "angele-hure": {
+      "accueil": "Ne me serre pas la main. Le dernier qui l'a fait me sert de portemanteau. Il dit que ça va.",
+      "libere": "Ce matin, j'ai serré quatre mains ! Quatre ! Elles vont toutes très bien. J'ai pris de leurs nouvelles.",
+      "bavardages": [
+        ["Comment se bat-on contre ce Pic ?", "Son bec gèle. Deux gelés, une chaîne de glace les attache. Trois, elle éclate, et tout le monde en a un morceau. Restez loin les uns des autres, et près du feu : une Flambée, et la chaîne fond. Son armure aussi, d'ailleurs."],
+        ["Elle est solide, cette chaîne ?", "Il y a un maillon faible. On ne sait pas lequel. Alors, pour ne vexer personne, je les félicite tous."]
+      ],
+      "adieu": "(Lui faire un grand signe. De loin.)"
+    },
+    "guy-don": {
+      "accueil": "(Il arrive au pas de course. Il s'arrête. Il s'appuie sur toi.) … Deuxième. … Encore.",
+      "libere": "Premier ! … À égalité avec le col. On en a parlé, tous les deux. Il est beau joueur.",
+      "bavardages": [
+        ["Il est dur, ce col ?", ["Vingt et un virages. … Les dix premiers, on pense à la victoire. … Les dix suivants, on pense à la soupe.", "> Et au dernier ?", "On pense à redescendre. … C'est très mal fait, un col."]],
+        ["On voit loin, de là-haut ?", "Par temps clair, on voit un éclair. … Par temps couvert aussi. … Toujours au même endroit. (Il admire.) Il ne s'essouffle jamais, lui."]
+      ],
+      "adieu": "(Lui tenir l'épaule jusqu'à ce qu'il respire.)"
+    },
+    "ray-chaud": {
+      "accueil": "Il fait bon, non ? (Il est en manches courtes. La neige recule d'un pas.) Monte, si tu veux. Attention, la cabine est servie chaude.",
+      "libere": "Ça monte plein, et ça redescend VIDE ! Avec les miettes ! (Il caresse le monte-plats.) Ça, c'est un bruit de vaisselle heureuse.",
+      "bavardages": [["Tu n'as jamais froid ?", "Une fois, vers cinq ans. On m'en avait dit beaucoup de bien. J'ai trouvé ça très surfait."]],
+      "voyages": ["il-etait-une-foie : Au village. Et sans sauce, merci. {ble -20}", "glacier-artisanal : Au Glacier-Artisanal. Deux boules. {ble -20}", "puy-de-jus : Au Puy-de-Jus, tant que c'est chaud. {ble -20}"],
+      "adieu": "(S'éventer avec son chapeau.)"
+    },
+    "compagnon-du-tour": { "carte": "glacier-artisanal", "quand": "quete chapitre encours e1", "accueil": "(Un gros glaçon. Dedans, un doigt en l'air.)" },
+    "bord-du-cratere": {
+      "nom": "Le bord du cratère", "titre": "fait « glop »", "carte": "puy-de-jus", "dessin": "purenees-puy-de-jus", "quand": "quete chapitre encours e3",
+      "accueil": "(Glop.)"
+    },
+    "patou-qui-compte": {
+      "nom": "Un Patou-Patate", "titre": "compte ses moutons, sans dormir", "carte": "il-etait-une-foie", "dessin": "patou-patate", "quand": ["non quete onze-a-la-douzaine faite", "non quete onze-a-la-douzaine encours e3"],
+      "accueil": "(Il compte avec la truffe. Neuf. Dix. Onze. Il recommence. Il a des yeux en beurre fondu.)",
+      "adieu": "(Lui gratter la tête. Ça laisse des traces de fourchette.)"
+    },
+    "patou-qui-dort": {
+      "nom": "Un Patou-Patate endormi", "titre": "douze, enfin", "carte": "il-etait-une-foie", "dessin": "patou-patate", "quand": ["non quete onze-a-la-douzaine jamais", "non quete onze-a-la-douzaine encours e1", "non quete onze-a-la-douzaine encours e2"],
+      "accueil": "(Il dort. Juste au-dessus de lui, un petit nuage tout rond attend sagement qu'il se réveille.)",
+      "adieu": "(Passer sur la pointe des pieds.)"
+    },
+    "grand-pic": {
+      "nom": "Un grand pic", "titre": "tient le comptoir à sorbets", "carte": "il-etait-une-foie", "dessin": "pic-arctique", "quand": "liberee",
+      "accueil": "(Toc : une boule. Toc : deux boules. Il pose le cornet devant toi, bien droit. Il a mis un nœud papillon.)",
+      "bavardages": [["Pourquoi rangeais-tu tous les plats ?", ["Un plat mangé, c'est fini. (Toc.) Un plat gelé, ça dure.", "> Demain, Rob en refait un.", "… DEMAIN ? (Il lâche le cornet.) Il en refait un DEMAIN ?", "> Et après-demain aussi.", "(Il regarde la marmite, qui fume. Il la regarde longtemps.) … On ne m'avait pas dit ça."]]],
+      "adieu": "Deux boules, s'il te plaît. Et une cuillère."
+    },
+    "mere-fournil": {
+      "carte": "il-etait-une-foie", "quand": "quete chapitre faite",
+      "accueil": "(Elle est assise devant l'assiette de plus. Elle a déjà noué sa serviette.) Assieds-toi. Mange. Ça refroidit.",
+      "bavardages": [["Tu es là pour la fève ?", ["Pour la purée. (Elle compte sur ses doigts, avec sa cuillère.) Une. Deux. Trois. Il en manque deux, pour la porte.", "> Et derrière la porte ?", "Le premier four du monde. Il est froid. Tant qu'il est froid, tout ce qui est cassé reste cassé. … Ressers-toi.", "> Tu crois qu'on y arrivera ?", "(Elle te ressert.) On ne sauve rien le ventre vide."]]],
+      "adieu": "C'était très bon. (Racler l'assiette.)"
+    }
+  },
+
+  "chapitre": {
+    "resume": "À Il-Était-Une-Foie, même la soupe a des glaçons, et le dîner du village a disparu. Rob Dechambre met quand même la table. On ne sait jamais.",
+    "offre": [
+      "> Ça ne sent rien, chez toi.",
+      "Oh, purée, je sais. (Il soulève un couvercle. Dedans, un glaçon en forme de soupe.) Chaque nuit, un plat disparaît, et ce qui reste est gelé. Hier, c'était le dîner. Tout le dîner.",
+      "> Et personne n'a rien vu ?",
+      "On a entendu. « Toc, toc, toc. » On a crié « Entrez ». Personne n'est entré. … Un voyageur est monté voir, au Glacier-Artisanal. Il a dit : « J'ai compris, c'est dans les… »",
+      "> Dans les quoi ?",
+      "Oh, purée, si je savais ! Il a gelé au milieu ! Il est encore là-haut, le doigt en l'air. Il faudrait lui verser quelque chose de TRÈS chaud.",
+      "> J'y vais. Garde-moi une assiette.", "> C'est dans les tiroirs, sûrement."
+    ],
+    "tot": "Oh, purée, je sais. Mais ça monte, et tu as encore les genoux d'en bas. Reviens, je garde ton assiette.",
+    "encours": "(Il dresse la table. Il n'y a rien à mettre dedans.) Oh, purée. On dirait un musée.",
+    "etapes": [
+      { "faire": "rapporter louche-de-garbure x3 a compagnon-du-tour", "texte": "Au Glacier-Artisanal, dégeler le Compagnon du Tour, pris au milieu d'une phrase. Il faudra trois louches de garbure brûlante : les Ours-Garbure en ont, mais ils ne prêtent rien.",
+        "attend": ["(Un gros glaçon. Dedans, le Compagnon du Tour, un doigt en l'air, la bouche ouverte. Il allait dire quelque chose d'important.)", "> Ne bouge pas. Je reviens."],
+        "dit": [
+          "(Un gros glaçon. Dedans, le Compagnon du Tour, un doigt en l'air, la bouche ouverte, au beau milieu d'une phrase.)",
+          "> (Verser la première louche.)",
+          "(Un gros orteil dégèle. Il te fait coucou. Le reste attend son tour.)",
+          "> (Verser la deuxième, un peu plus haut.)",
+          "… PINS ! (Seule la bouche est libre. Elle en profite.) Dans les SAPINS ! Il creuse des trous dans les troncs, et il range les plats dedans ! Trois jours que j'avais ce mot sur la langue !",
+          "> C'était ça, ta chose très importante ?",
+          "Ah non. Ça, c'en est une autre. La première, je l'ai perdue en gelant. (Il réfléchit. Ça craque.) Il y avait « dîner » dedans. C'était très beau.",
+          "> (Verser la dernière. Sur les pieds.)",
+          "Merci ! Attention au bec : un coup, et on gèle. À plusieurs, la glace vous attache ensemble. Reste loin des autres ! Moi, je descends à la Nationale. Là-bas, au moins, ça ROULE !",
+          "> Attends ! Il te reste un glaçon sur la tête."
+        ] },
+      { "faire": "parler ray-chaud", "texte": 3,
+        "dit": [
+          "La cloche ? Elle est prise dans la glace. (Il souffle dessus. La glace fond, la corde sèche, et le chapeau d'un touriste prend feu.) Voilà. À toi.",
+          "> (Sonner de toutes ses forces.)",
+          "DONNNG. (Rien. Et puis, du fond d'un sapin, une toute petite voix étouffée.) « … À table ? »",
+          "> Qui est là ?",
+          "(Un ragoût. Dans l'arbre d'à côté, un gratin. Trois soupes. Une omelette, qui pleure. De tronc en tronc, toute la vallée répond à l'appel de midi. Avec une demi-heure de retard.)",
+          "> Tenez bon ! On arrive !",
+          "(Très loin, tout en haut : toc. Toc. Toc, toc, toc. Ray ne souffle plus.) … C'est lui. Il range. Il nous faut du chaud, du VRAI. Il n'en reste qu'au Puy-de-Jus. Et il faudra courir.",
+          "> (Descendre sans faire de bruit.)"
+        ] },
+      { "faire": "parler bord-du-cratere", "texte": "Au Puy-de-Jus, remplir un plat à ras bord, et le porter jusqu'au village sans le laisser refroidir. En criant « Chaud devant ! ».",
+        "dit": [
+          "(Glop, fait le Puy-de-Jus. Tu remplis le plat à ras bord. C'est brun, c'est bouillant, ça sent le dimanche.)",
+          "> (Courir.)",
+          "(Premier virage : un troupeau traverse. Onze moutons, qui prennent leur temps.)",
+          ">! Pardon, excusez-moi, pardon… | (Onze têtes se tournent vers le plat, très intéressées. Il perd un degré.) | (Serrer le plat contre soi.)", "> CHAUD DEVANT !",
+          "(Les moutons s'écartent. Un skieur s'écarte. Un sapin s'écarte, et ça, personne ne l'avait prévu.)",
+          "> CHAUD DEVANT !",
+          "(L'écho répond « … vant ! … vant ! », et une petite avalanche se range sur le côté, très bien élevée. On voit le toit du refuge.)",
+          "> (Ne pas renverser. Ne SURTOUT pas renverser.) {donner plat-fumant}"
+        ] },
+      { "faire": "rapporter plat-fumant a rob-dechambre", "texte": "Poser le plat fumant sur la table de Rob Dechambre, à Il-Était-Une-Foie. Il ne doit pas y avoir une minute à perdre.",
+        "dit": [
+          "(La porte s'ouvre d'un coup de pied : le tien. Toute la salle se tait. Ça fume.) … Oh, purée.",
+          "> Servez-vous, c'est encore chaud !",
+          "(Une cuillère chacun. Personne ne parle. Ils avaient oublié que la soupe faisait du bruit. Dans le bonnet de Rob, quelque chose dégèle et fait « ploc ».)",
+          "> Et toi ? Tu ne manges pas ?",
+          "J'en mets une part de côté. Pour qui viendra. (Il s'arrête, la louche en l'air.) Oh. Et si, pour une fois, on la lui portait ? Au Maillon-Faible, Angèle garde la clé. Elle a si froid aux mains.",
+          "> J'y cours. Chaud devant ! {donner part-mise-de-cote}"
+        ] },
+      { "faire": "rapporter part-mise-de-cote a angele-hure", "texte": 5,
+        "attend": "Rob m'envoie un bol ? À MOI ? (Elle regarde tes mains. Elles sont vides. Elle hoche la tête, très vite.) Non, non. Ce n'est pas grave.",
+        "dit": [
+          "N'approche pas ! J'ai les doigts si froids que la poignée de la porte s'est enrhumée. (Elle te tend la clé au bout d'une pincette. La pincette grelotte.)",
+          ">! (Lui serrer la main.) | (Tu ne sens plus ton bras. Elle s'excuse. Elle s'excuse tous les jours, depuis l'automne.) | (Récupérer sa main. Souffler dessus.)", "> (Lui mettre le bol entre les mains.)",
+          "(Elle ne bouge plus. Ses doigts passent du bleu au violet, et du violet au rose. Elle les regarde comme si on venait de les lui rendre.) … Ça pique. C'est bon signe ?",
+          "> Très bon signe.",
+          "Mains froides, cœur chaud, on me le dit toujours. Personne n'est jamais venu vérifier. (Elle range la pincette. Elle te tend la clé. À la MAIN.)",
+          "> (Lui serrer la main.) {donner cle-mentine-givree}"
+        ] },
+      { "faire": "donjon", "texte": 6 }
+    ],
+    "rendue": [
+      "(Tout le village est à table. Chacun a soulevé un couvercle, fermé les yeux, et reconnu le sien à l'odeur. Il reste un plat, tout petit, au milieu. Personne ne le réclame.)",
+      "> Il était au fond du nid. Sous tous les autres.",
+      "(Rob gratte le givre avec sa manche. Dessous, des lettres, très vieilles.) « Pour… qui… viendra. » … Oh. (Il ne dit pas « purée ».) C'est ma phrase.",
+      "> Quelqu'un avait mis une assiette de plus.",
+      "Il y a mille ans. Et personne n'est venu. (Il tire une chaise. Il essuie une cuillère, longtemps.) Alors, assieds-toi. Voilà. Quelqu'un est venu.",
+      "> (S'asseoir. Soulever le couvercle.)",
+      "(Au creux d'un peu de purée, une petite motte de porcelaine brune, encore tiède.) La Fève du Terroir ! Elle attendait quelqu'un qui garde une place à table.",
+      "> (La prendre dans ses deux mains.)",
+      "Oh, purée. Oh, purée, purée, purée. (Il se mouche. Puis il va chercher une assiette vide, et il la pose à côté de la tienne.) … On ne sait jamais.",
+      "> On ne sait jamais."
+    ]
+  },
+  "secondaires": [
+    {
+      "offre": [
+        "> Qui pleure, devant ta porte ?",
+        "Oh, purée, ne m'en parle pas. Un Patou-Patate. Il gardait douze moutons, il n'en trouve plus que onze. Il recompte depuis lundi.",
+        "> Il est comment, le douzième ?",
+        "Blanc, rond, et très calme. (Il montre la fenêtre : de la purée blanche, ronde, et très calme, jusqu'à l'horizon.) Tu vois le problème.",
+        "> Je vais chercher partout.", "> Il n'a qu'à compter les pattes."
+      ],
+      "tot": "Oh, purée. Un gros chagrin. Reviens avec de plus grandes poches : il y aura des mouchoirs à porter.",
+      "encours": "Il en est à la quatre-centième fois. Onze. Toujours onze. Oh, purée, ce qu'il compte bien.",
+      "etapes": [
+        { "faire": ["visiter cirque-de-gavarniture", "visiter col-de-passez-muscade", "visiter gave-de-peau"], "texte": "Chercher un mouton blanc, rond et très calme, au Cirque de Gavarniture, au Col de Passez-Muscade et au Gave-de-Peau." },
+        { "faire": "parler patou-qui-compte", "texte": "Pas de mouton. Seulement un nuage, qui suivait. Retourner devant le refuge, et parler au Patou-Patate. Doucement.",
+          "dit": [
+            "(Neuf. Dix. Onze. Il lève vers toi deux yeux en beurre fondu.) … Ouaf ?",
+            ">! C'était un nuage. | (Ses oreilles tombent. Sa queue tombe. La neige d'un toit tombe aussi, par solidarité. C'était trop vite.) | Non, rien. J'ai mal vu.", "> Il était comment, ton douzième ?",
+            "Ouaf. (Il explique avec les pattes. Blanc. Rond. Jamais un mot plus haut que l'autre. Et toujours un peu au-dessus du troupeau.)",
+            "> … Au-dessus ?",
+            "(Il réfléchit. C'est long. Il lève la truffe. Là-haut, un petit nuage tout rond s'est arrêté pile au-dessus des autres. Il attend.)",
+            "> Il va bien. Il est juste en hauteur.",
+            "(Il compte : onze. Il lève la tête : douze. Et il s'écroule, d'un coup, sur tes pieds. Il ronfle déjà.)",
+            "> (Récupérer ses pieds, l'un après l'autre.)"
+          ] },
+        { "faire": "parler rob-dechambre", "texte": "Rassurer Rob Dechambre. Et ne pas se retourner : quelque chose fait « flop, flop » derrière.",
+          "dit": [
+            "Oh, purée, il DORT ! Tu as retrouvé le douzième ?",
+            "> Il était là depuis le début. Plus haut.",
+            "(Il regarde le ciel. Il met un petit moment.) … Ah ! … Et ça, derrière toi, qu'est-ce que c'est ?",
+            "> (Se retourner.)",
+            "(Un chiot en purée, assis dans la neige. Il regarde une montagne, avec beaucoup d'intérêt.)",
+            "> (Faire trois pas. Se retourner.)",
+            "(Flop. Flop. Flop. Il s'assied. Il étudie un sapin. On n'a jamais vu un sapin aussi passionnant.)",
+            "> (Faire semblant de rien, aussi.) {donner patou-petit}"
+          ] }
+      ]
+    },
+    {
+      "offre": [
+        "> Deuxième sur combien ?",
+        "Sur un. … Je cours tout seul. … (Il respire.) Je n'ai jamais passé le virage 12. … Des Mauvais-Glaçons y font des croche-pieds.",
+        "> Et si on courait à deux ?",
+        "… Contre quelqu'un ? … (Il se redresse.) Alors là, il y aurait un premier. … Et peut-être que ce serait moi.",
+        "> Je dégage le virage 12, et on part.", "> Je préfère les descentes."
+      ],
+      "tot": "Sur… (Il lève un doigt. Il cherche son souffle. Il ne le trouve pas.) … Reviens. … Lui aussi, j'espère.",
+      "encours": "(Il s'étire. Quelque chose craque. Ce n'est pas la glace.) … Je m'échauffe, je m'échauffe !",
+      "etapes": [
+        { "faire": "tuer mauvais-glacon x3", "texte": "Dégager le virage 12 du Tourmollet : trois Mauvais-Glaçons y font des croche-pieds aux gens qui s'appliquent." },
+        { "faire": "parler guy-don", "texte": "Monter le Col du Tourmollet avec Guy Don, virage après virage. Le premier en haut porte le maillot, et le maillot tache.",
+          "dit": [
+            "(Une ligne de départ, tracée dans la purée, du bout du pied.) … Prends la corde. … Le vent est mauvais. … À trois.",
+            "> Trois !",
+            "(Virage 3 : il mène. Virage 7 : il te parle de ses mollets. Virage 12 : ses mollets ne lui parlent plus.)",
+            ">! (Accélérer.) | (Tu prends dix mètres. Tu te retournes. Il est tout rouge, et il te fait bravo. Tu ralentis.) | (Faire semblant d'avoir chaud.)", "> (Rester à côté de lui.)",
+            "(Virage 20. On voit la ligne. Vous êtes épaule contre épaule. Il ne te regarde pas. Il regarde le sommet, comme d'autres regardent la mer.)",
+            "> (S'arrêter pour refaire son lacet.)",
+            "(Il passe. Il lève les bras. Il pleure un peu. Puis il redescend jusqu'à toi, et il regarde tes pieds.) … Tu n'as pas de lacets. … Tu as des sabots.",
+            "> Je sais.",
+            "(Il enlève le maillot jaune d'œuf, et il te le passe. Ça tache tout de suite.) … Une semaine chacun. … Demain, on recommence ?",
+            "> Demain, je mets des lacets."
+          ] }
+      ],
+      "gagne": { "titre": "Maillot jaune d'œuf" }
+    },
+    {
+      "offre": [
+        "> C'est quoi, tous ces plats ?",
+        "(Tout bas.) Une vente aux enchères ! On les a retrouvés dans la neige. Personne ne sait plus à qui ils sont. Une foie, deux foies…",
+        "> Et ça se paie comment ?",
+        "En histoires, à la louche. Mais il en manque trois : des Aligot-Gators les tiennent entre les dents, et ils n'arrivent plus à les lâcher. Ça file trop.",
+        "> Je vais les aider à lâcher.", "> Je reviendrai à la troisième foie."
+      ],
+      "tot": "(Tout bas.) Une foie, deux foies… (Elle te pèse du regard.) … Il te manque encore un petit quelque chose. Repasse.",
+      "encours": "(Elle fait « chut ». Elle pèse un silence. Quarante-deux grammes.)",
+      "etapes": [
+        { "faire": "rapporter plat-sous-la-neige x3 a marie-foy-deveau", "texte": "Reprendre aux Aligot-Gators trois plats du village, et les apporter à la vente de Marie-Foy Deveau.",
+          "attend": "Il m'en faut trois. Une vente à deux plats, c'est un pique-nique.",
+          "dit": [
+            "(Premier plat. Un berger goûte. Il ferme les yeux.) « Trop de sel, trop de poivre… C'est ma belle-sœur ! » … Une foie, deux foies, trois foies, adjugé !",
+            "> Au suivant !",
+            "(Un gratin. Une petite fille mâche, s'arrête, et sort quelque chose de sa bouche.) « C'est le mien ! J'y avais laissé une dent ! » (Elle l'essaie. C'est bien la sienne.) Adjugé !",
+            "> Et le dernier ?",
+            "(Une assiette de soupe, toute simple. Elle fait le tour de la salle. Personne ne dit rien. Au fond, Rob Dechambre regarde ses pantoufles.)",
+            ">! C'est celle de Rob ! | (Tout le monde se retourne. Rob part vérifier si la neige est toujours dehors. On reprend, plus doucement.) | Non, non. J'ai confondu.", "> Je la prends. Contre une histoire.",
+            "Une foie… deux foies… (Elle te regarde. Elle regarde les pantoufles. Elle a compris.) … trois foies. Adjugé, à la personne qui sait se taire.",
+            "> (Se taire.) {donner assiette-de-rob}"
+          ] },
+        { "faire": "rapporter assiette-de-rob a rob-dechambre", "texte": "Rendre son assiette à Rob Dechambre. En douce, et sans faire d'histoires.",
+          "attend": "Moi ? Oh, purée, je n'attends rien. (Il attend.)",
+          "dit": [
+            "Oh, purée. (Il passe le doigt sur l'éclat, en forme de lune.) Je n'osais rien dire. C'est celle que je mets en plus. Une assiette pour personne, on la réclame au nom de qui ?",
+            "> Elle m'a coûté une histoire.",
+            "Oh. Laquelle ?",
+            "> Celle-ci.",
+            "… (Il remonte le col de sa robe de chambre. Il a de la buée sur les yeux.) C'est la soupe. C'est la vapeur de la soupe.",
+            "> Elle est froide, Rob."
+          ] }
+      ]
+    },
+    {
+      "titre": "Souffler le chaud et le froid", "donneur": "ray-chaud", "niveau": 103, "apres": "quete chapitre faite",
+      "resume": "Au village, on fait la queue pour un sorbet. Ray Chaud en rêve, mais tout fond dès qu'il le regarde. Il lui faudrait quelqu'un aux mains très, très froides.",
+      "offre": [
+        "> Pour quelqu'un qui a chaud, tu as l'air triste.",
+        "Il y a un comptoir à sorbets, au village. (Il regarde ses mains. Elles fument un peu.) J'en ai pris un, hier. Il a fondu avant que j'aie fini de dire « citron ».",
+        "> Et si quelqu'un te le tenait ?",
+        "Il faudrait des mains froides. TRÈS froides. (Il hausse les épaules. Un glaçon tombe d'un toit.) Des mains comme ça, ça n'existe pas.",
+        "> Ne bouge pas. Je connais quelqu'un.", "> Prends plutôt une soupe."
+      ],
+      "tot": "Moi ? Penses-tu. (Autour de lui, la neige a cessé de fondre.) … Repasse, un de ces jours. On en parlera au frais.",
+      "encours": "(Il s'entraîne à dire « citron » très vite.) Citron. Citron. Citr… Non. C'est la fin qui est longue.",
+      "etapes": [
+        { "faire": "parler angele-hure", "texte": "Au Maillon-Faible, demander à Angèle Hure de tenir un sorbet. C'est tout. C'est purement technique.",
+          "dit": [
+            "Un sorbet ? Avec quelqu'un ? (Elle regarde ses doigts. Depuis la soupe, ils tiennent jusqu'à midi. Ensuite, ils redeviennent bleus.) Je vais lui geler la conversation.",
+            "> Lui, il fait fondre les sorbets.",
+            "Comment ça, « fondre » ? En les regardant ? (Elle sort sa pincette. Elle la range. Elle la ressort.) Il a chaud… à quel point ?",
+            "> La neige s'écarte quand il passe.",
+            "(Elle met son bonnet. Elle l'enlève. Elle le remet, un peu de travers. C'est mieux de travers.) Je tiens le cornet, et c'est tout. C'est technique.",
+            "> Purement technique."
+          ] },
+        { "faire": "parler ray-chaud", "texte": "Remonter au Pic du Midi-et-Demi, pour voir si le citron tient.",
+          "dit": [
+            "(Elle tient le cornet. Il goûte. Le sorbet ne fond pas. Personne ne parle, de peur que ça change quelque chose.) … C'est BON, le citron.",
+            "> (S'éloigner un peu.)",
+            "(Elle a oublié le cornet. Il a oublié le sorbet. Ils se tiennent la main. Ses doigts à elle sont tout roses. Ses manches à lui sont redescendues jusqu'aux poignets.)",
+            "> (S'éloigner beaucoup.)"
+          ] }
+      ],
+      "gagne": { "titre": "Tient la chandelle" }
+    }
+  ],
+  "succes": { "liberee": "À table !", "bestiaire": "Purée, quelle équipe", "cartes": "Par monts et par plats", "panoplie": "Bien dans sa pelure", "quetes": "Servir chaud" }
+}

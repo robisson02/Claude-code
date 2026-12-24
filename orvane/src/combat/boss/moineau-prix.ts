@@ -2,10 +2,10 @@
 //
 // Le nid. À chaque tour, il vole jusqu'à son nid, y pose une brindille (deux dans la seconde phase), puis il pique. Chaque brindille, huit au
 // plus, rend ses coups plus forts. Au contact du nid, un artisan en retire une pour 1 CM.
-// Les miettes. Un artisan en sème une poignée à ses pieds (2 CM, une manche sur deux pour toute la brigade). À son tour, le moineau s'y pose
+// Les miettes. Un artisan en sème une poignée à ses pieds (2 CM, une manche sur trois pour toute la brigade). À son tour, le moineau s'y pose
 // en battant des ailes : la case et ses voisines, annoncées, sont touchées. Il picore, il oublie son nid, et il ne fait rien d'autre. Le bec
 // plein, il encaisse plus jusqu'à son tour suivant.
-// La sieste. Trois poignées dans le jabot : il dort tout son tour suivant.
+// La sieste. Deux poignées, une dans chaque main : il dort tout son tour suivant.
 //
 // Fiche attendue : le boss « moineau-prix » (2 phases, quelques Pas, des coups de près et de loin). Pas d'invité.
 // Défis (memoire.defis) : « nid-vide » (plus une brindille au dernier coup), « deux-siestes » (endormi deux fois).
@@ -15,7 +15,7 @@ import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
 import { artisans, autour, debout, defi, frapperCases, memoireDe, milieu, part, retirerAnnonce, terrainEn, voisines } from './outils';
 
 const NID = { max: 8, parTour: 1, enGros: 2, degats: 8 };
-const MIETTES = { cm: 2, attente: 2, ailes: 0.8, encaisse: 1.4, jabot: 3 };
+const MIETTES = { cm: 2, attente: 3, ailes: 0.8, encaisse: 1.4, jabot: 2 };
 const DEFAIRE = 1;
 const PAILLE = '#C9A05A', JABOT = '#D94A3D';
 
@@ -41,7 +41,7 @@ function montrer(ctx: ContexteBoss): void {
   const m = memoire(ctx), { actions, etat } = ctx;
   defi(ctx, 'nid-vide', !m.brindilles);
   actions.jauge({ id: 'nid', nom: 'Nid', valeur: m.brindilles, max: NID.max, couleur: PAILLE, texte: `Chaque brindille : ses coups font ${NID.degats} % de plus` });
-  actions.jauge({ id: 'jabot', nom: 'Jabot', valeur: m.jabot, max: MIETTES.jabot, couleur: JABOT, texte: 'Trois poignées de miettes, et il fait la sieste' });
+  actions.jauge({ id: 'jabot', nom: 'Jabot', valeur: m.jabot, max: MIETTES.jabot, couleur: JABOT, texte: 'Deux poignées de miettes, et il fait la sieste' });
   actions.consigne(
     m.sieste === etat.manche ? 'Il fait la sieste, un tour entier : frappe, ou défais son nid !'
       : m.miettes ? 'Il a vu les miettes : il va s\'y poser. Écarte-toi de ses ailes !'
@@ -59,7 +59,7 @@ function voler(ctx: ContexteBoss, vers: Case, effet: string): void {
   ctx.actions.effet(effet, { de: ctx.boss.case!, vers: [vers] });
   ctx.actions.teleporter(ctx.boss.id, vers);
 }
-/** Il se pose sur les miettes, les ailes grandes ouvertes, et il mange. À la troisième poignée, il s'endort. */
+/** Il se pose sur les miettes, les ailes grandes ouvertes, et il mange. À la deuxième poignée, il s'endort. */
 function picorer(ctx: ContexteBoss): void {
   const m = memoire(ctx), { actions, boss, etat } = ctx, { ou, objet } = m.miettes!;
   m.miettes = null;
@@ -131,7 +131,7 @@ export const moineauPrix: MecaniqueBoss = {
     const m = memoire(ctx), pret = peutSemer(ctx), pres = auNid(ctx, artisan.case);
     return [
       {
-        id: 'semer', nom: 'Semer des miettes', cm: MIETTES.cm, disponible: pret, raison: m.miettes ? 'Il y a déjà des miettes au sol.' : 'Plus de miettes : attends la prochaine manche.',
+        id: 'semer', nom: 'Semer des miettes', cm: MIETTES.cm, disponible: pret, raison: m.miettes ? 'Il y a déjà des miettes au sol.' : `Plus de miettes avant la manche ${m.prochaine}.`,
         texte: 'Une poignée tombe à tes pieds. À son tour, il s\'y pose en battant des ailes, il picore, et il oublie son nid. Écarte-toi !'
       },
       {

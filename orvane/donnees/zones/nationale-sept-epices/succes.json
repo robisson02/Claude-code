@@ -1,0 +1,90 @@
+[
+  {
+    "id": "nationale-sept-epices.liberee",
+    "nom": "Ça roule !",
+    "categorie": "monde",
+    "texte": "Libère la zone « La Nationale Sept-Épices ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "nationale-sept-epices" }
+  },
+  {
+    "id": "nationale-sept-epices.bestiaire",
+    "nom": "En voiture, tout le monde",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « La Nationale Sept-Épices », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "bouchon-bougon",
+        "piment-peage",
+        "clou-de-crevaison",
+        "radar-el-hanout",
+        "carda-mome",
+        "motard-de-dijon",
+        "halle-a-pattes"
+      ]
+    }
+  },
+  {
+    "id": "nationale-sept-epices.defi-1",
+    "nom": "À genoux, la halle !",
+    "categorie": "donjon",
+    "texte": "Fais s'agenouiller la Halle-à-Pattes trois fois dans le même combat.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "antre-marche", "defi": "a-genoux-la-halle" }
+  },
+  {
+    "id": "nationale-sept-epices.defi-2",
+    "nom": "Jamais garé",
+    "categorie": "donjon",
+    "texte": "Aucun artisan ne finit un tour sur une case de parking.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "antre-marche", "defi": "jamais-gare" }
+  },
+  {
+    "id": "nationale-sept-epices.defi-3",
+    "nom": "Jour de marché",
+    "categorie": "donjon",
+    "texte": "Finis le combat avec au moins cinq étals rouverts.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "antre-marche", "defi": "jour-de-marche" }
+  },
+  {
+    "id": "nationale-sept-epices.cartes",
+    "nom": "Toutes les sorties",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « La Nationale Sept-Épices ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "nationale-sept-epices.champs-epices",
+        "nationale-sept-epices.cedez-le-potage",
+        "nationale-sept-epices.itineraire-bisque",
+        "nationale-sept-epices.aire-de-repas",
+        "nationale-sept-epices.croisee-des-cumins",
+        "nationale-sept-epices.grand-bouchon",
+        "nationale-sept-epices.pause-pili-pili",
+        "nationale-sept-epices.patte-d-oie",
+        "nationale-sept-epices.parking-a-perte-de-vue"
+      ]
+    }
+  },
+  {
+    "id": "nationale-sept-epices.panoplie",
+    "nom": "Carrosserie complète",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie des Chapeaux-de-Roux.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-chapeaux-de-roux" }
+  },
+  {
+    "id": "nationale-sept-epices.chapitre",
+    "nom": "Vert partout",
+    "categorie": "quete",
+    "texte": "Termine « Cumin faisant ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "cumin-faisant" }
+  }
+]

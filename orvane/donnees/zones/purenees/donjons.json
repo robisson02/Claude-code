@@ -1,0 +1,70 @@
+[
+  {
+    "id": "chaine-du-froid",
+    "zone": "purenees",
+    "nom": "La Chaîne du Froid",
+    "niveau": 104,
+    "cle": "cle-mentine-givree",
+    "porte": { "carte": "purenees.maillon-faible" },
+    "salles": [
+      {
+        "carte": {
+          "id": "purenees.chaine-du-froid-1",
+          "nom": "Le Sas-Caille",
+          "pos": null,
+          "role": "salle",
+          "traits": ["ruines", "cour"],
+          "texte": "Moins dix. Ton haleine tombe par terre et fait « ting ». Tu la ramasses, par politesse."
+        },
+        "groupes": [
+          ["lot-de-trois", "ours-garbure"],
+          ["lot-de-trois", "ours-garbure", "patou-patate", "ours-garbure"],
+          ["lot-de-trois", "ours-garbure", "patou-patate", "ours-garbure", "promo-flash", "mauvais-glacon"],
+          ["lot-de-trois", "ours-garbure", "patou-patate", "ours-garbure", "promo-flash", "mauvais-glacon", "iceberger"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "purenees.chaine-du-froid-2",
+          "nom": "Le Rayon-Givré",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "place"],
+          "texte": "Des plats rangés par ordre alphabétique, à perte de vue. À la lettre G, un gratin te suit des yeux."
+        },
+        "groupes": [
+          ["promo-flash", "aligot-gator", "mauvais-glacon"],
+          ["promo-flash", "aligot-gator", "mauvais-glacon", "patou-patate"],
+          ["promo-flash", "aligot-gator", "mauvais-glacon", "patou-patate", "aligot-gator", "mauvais-glacon"],
+          ["promo-flash", "aligot-gator", "mauvais-glacon", "patou-patate", "aligot-gator", "mauvais-glacon", "lot-de-trois"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "purenees.chaine-du-froid-3",
+          "nom": "L'Igloo-Glou",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "chemin-EO"],
+          "texte": "Un igloo, qui goutte. Glou. Glou. Glou. Et puis plus de glou du tout. Et puis : toc."
+        },
+        "groupes": [
+          ["marge-arriere", "mauvais-glacon", "mauvais-glacon"],
+          ["marge-arriere", "mauvais-glacon", "mauvais-glacon", "patou-patate"],
+          ["marge-arriere", "mauvais-glacon", "mauvais-glacon", "patou-patate", "patou-patate", "aligot-gator"],
+          ["marge-arriere", "mauvais-glacon", "mauvais-glacon", "patou-patate", "patou-patate", "aligot-gator", "promo-flash"]
+        ]
+      }
+    ],
+    "boss": "pic-arctique",
+    "sallesBoss": {
+      "id": "purenees.chaine-du-froid-boss",
+      "nom": "Le Plat qui se Mange Froid",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 2695, "objets": [{ "objet": "plume-de-givre", "n": 2 }], "titre": "Chaud devant" },
+    "texte": "Un mur de glace, et une porte. Dessus, un écriteau : « Prière de refermer derrière soi. » Dessous, quelqu'un a gravé, d'une autre écriture, et très petit : « Trop tard. »"
+  }
+]

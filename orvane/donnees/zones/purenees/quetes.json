@@ -1,0 +1,179 @@
+[
+  {
+    "id": "un-plat-qui-se-mange-chaud",
+    "nom": "Un plat qui se mange chaud",
+    "type": "principale",
+    "zone": "purenees",
+    "niveau": 97,
+    "donneur": "rob-dechambre",
+    "prealables": [{ "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "faite" }],
+    "resume": "À Il-Était-Une-Foie, même la soupe a des glaçons, et le dîner du village a disparu. Rob Dechambre met quand même la table. On ne sait jamais.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Glacier-Artisanal, dégeler le Compagnon du Tour, pris au milieu d'une phrase. Il faudra trois louches de garbure brûlante : les Ours-Garbure en ont, mais ils ne prêtent rien.",
+        "objectifs": [{ "type": "rapporter", "objet": "louche-de-garbure", "n": 3, "a": "compagnon-du-tour-purenees" }],
+        "dialogue": "un-plat-qui-se-mange-chaud.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Au Pic du Midi-et-Demi, sonner la cloche du déjeuner : du fond des troncs, les plats surgelés répondent.",
+        "objectifs": [{ "type": "parler", "pnj": "ray-chaud" }],
+        "dialogue": "un-plat-qui-se-mange-chaud.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Au Puy-de-Jus, remplir un plat à ras bord, et le porter jusqu'au village sans le laisser refroidir. En criant « Chaud devant ! ».",
+        "objectifs": [{ "type": "parler", "pnj": "bord-du-cratere" }],
+        "dialogue": "un-plat-qui-se-mange-chaud.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Poser le plat fumant sur la table de Rob Dechambre, à Il-Était-Une-Foie. Il ne doit pas y avoir une minute à perdre.",
+        "objectifs": [{ "type": "rapporter", "objet": "plat-fumant", "n": 1, "a": "rob-dechambre" }],
+        "dialogue": "un-plat-qui-se-mange-chaud.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Au Maillon-Faible, obtenir la Clé-Mentine givrée auprès d'Angèle Hure ; il faut d'abord lui réchauffer les mains.",
+        "objectifs": [{ "type": "rapporter", "objet": "part-mise-de-cote", "n": 1, "a": "angele-hure" }],
+        "dialogue": "un-plat-qui-se-mange-chaud.e5"
+      },
+      {
+        "id": "e6",
+        "texte": "Remonter la Chaîne du Froid et décrocher le Pic-Arctique de son perchoir : au fond du nid, entre deux plats, brille une petite fève de porcelaine brune.",
+        "objectifs": [{ "type": "donjon", "donjon": "chaine-du-froid" }]
+      },
+      {
+        "id": "e7",
+        "texte": "Retourne voir Rob Dechambre.",
+        "objectifs": [{ "type": "parler", "pnj": "rob-dechambre" }],
+        "dialogue": "un-plat-qui-se-mange-chaud.e7"
+      }
+    ],
+    "recompenses": {
+      "xp": 139750,
+      "ble": 4050,
+      "choix": [
+        { "objet": "beret-naise", "n": 1 },
+        { "objet": "noisette-de-beurre", "n": 1 },
+        { "objet": "espadrillettes", "n": 1 }
+      ],
+      "feve": "feve-du-terroir"
+    },
+    "chapitre": 15
+  },
+  {
+    "id": "onze-a-la-douzaine",
+    "nom": "Onze à la douzaine",
+    "type": "secondaire",
+    "zone": "purenees",
+    "niveau": 98,
+    "donneur": "rob-dechambre",
+    "prealables": [],
+    "resume": "Un Patou-Patate pleure devant le refuge : il gardait douze moutons, et il n'en compte plus que onze. Cherche le douzième sur trois cartes ; c'était un nuage, mais ne le lui dis pas trop vite.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Chercher un mouton blanc, rond et très calme, au Cirque de Gavarniture, au Col de Passez-Muscade et au Gave-de-Peau.",
+        "objectifs": [
+          { "type": "visiter", "carte": "purenees.cirque-de-gavarniture" },
+          { "type": "visiter", "carte": "purenees.col-de-passez-muscade" },
+          { "type": "visiter", "carte": "purenees.gave-de-peau" }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Pas de mouton. Seulement un nuage, qui suivait. Retourner devant le refuge, et parler au Patou-Patate. Doucement.",
+        "objectifs": [{ "type": "parler", "pnj": "patou-qui-compte" }],
+        "dialogue": "onze-a-la-douzaine.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rassurer Rob Dechambre. Et ne pas se retourner : quelque chose fait « flop, flop » derrière.",
+        "objectifs": [{ "type": "parler", "pnj": "rob-dechambre" }],
+        "dialogue": "onze-a-la-douzaine.e3"
+      }
+    ],
+    "recompenses": { "xp": 38100, "ble": 1100, "objets": [{ "objet": "pain-d-altitude", "n": 3 }] }
+  },
+  {
+    "id": "le-maillot-jaune-d-oeuf",
+    "nom": "Le maillot jaune d'œuf",
+    "type": "secondaire",
+    "zone": "purenees",
+    "niveau": 100,
+    "donneur": "guy-don",
+    "prealables": [],
+    "resume": "Guy Don perd la course tous les jours, alors qu'il court tout seul. Monte le Tourmollet avec lui, virage après virage : le premier en haut porte le maillot, et le maillot tache.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Dégager le virage 12 du Tourmollet : trois Mauvais-Glaçons y font des croche-pieds aux gens qui s'appliquent.",
+        "objectifs": [{ "type": "tuer", "monstre": "mauvais-glacon", "n": 3 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Monter le Col du Tourmollet avec Guy Don, virage après virage. Le premier en haut porte le maillot, et le maillot tache.",
+        "objectifs": [{ "type": "parler", "pnj": "guy-don" }],
+        "dialogue": "le-maillot-jaune-d-oeuf.e2"
+      }
+    ],
+    "recompenses": {
+      "xp": 38100,
+      "ble": 1100,
+      "objets": [{ "objet": "garbure-a-cuillere-debout", "n": 2 }],
+      "titre": "Maillot jaune d'œuf"
+    }
+  },
+  {
+    "id": "une-foie-deux-foies-trois-foies-adjuge",
+    "nom": "Une foie, deux foies, trois foies, adjugé !",
+    "type": "secondaire",
+    "zone": "purenees",
+    "niveau": 101,
+    "donneur": "marie-foy-deveau",
+    "prealables": [],
+    "resume": "Marie-Foy met aux enchères les plats retrouvés dans la neige, et personne ne sait plus à qui ils sont. Fais goûter chacun pour qu'il reconnaisse le sien, et rachète en douce celui de Rob Dechambre.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Reprendre aux Aligot-Gators trois plats du village, et les apporter à la vente de Marie-Foy Deveau.",
+        "objectifs": [{ "type": "rapporter", "objet": "plat-sous-la-neige", "n": 3, "a": "marie-foy-deveau" }],
+        "dialogue": "une-foie-deux-foies-trois-foies-adjuge.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Rendre son assiette à Rob Dechambre. En douce, et sans faire d'histoires.",
+        "objectifs": [{ "type": "rapporter", "objet": "assiette-de-rob", "n": 1, "a": "rob-dechambre" }],
+        "dialogue": "une-foie-deux-foies-trois-foies-adjuge.e2"
+      }
+    ],
+    "recompenses": { "xp": 38100, "ble": 1100, "objets": [{ "objet": "gratin-du-premier-de-cordee", "n": 2 }] }
+  },
+  {
+    "id": "souffler-le-chaud-et-le-froid",
+    "nom": "Souffler le chaud et le froid",
+    "type": "secondaire",
+    "zone": "purenees",
+    "niveau": 103,
+    "donneur": "ray-chaud",
+    "prealables": [{ "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "faite" }],
+    "resume": "Au village, on fait la queue pour un sorbet. Ray Chaud en rêve, mais tout fond dès qu'il le regarde. Il lui faudrait quelqu'un aux mains très, très froides.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Maillon-Faible, demander à Angèle Hure de tenir un sorbet. C'est tout. C'est purement technique.",
+        "objectifs": [{ "type": "parler", "pnj": "angele-hure" }],
+        "dialogue": "souffler-le-chaud-et-le-froid.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Remonter au Pic du Midi-et-Demi, pour voir si le citron tient.",
+        "objectifs": [{ "type": "parler", "pnj": "ray-chaud" }],
+        "dialogue": "souffler-le-chaud-et-le-froid.e2"
+      }
+    ],
+    "recompenses": { "xp": 38100, "ble": 1100, "objets": [{ "objet": "pain-d-altitude", "n": 3 }], "titre": "Tient la chandelle" }
+  }
+]

@@ -3,6 +3,7 @@ import { D } from '../donnees';
 import type { EvenementJeu } from '../types/api';
 import type { Artisan, Compte, InstanceObjet } from '../types/etat';
 import { brigade } from './compte';
+import { suivreLeNid } from './implantation';
 import { mettreAuSac } from './objets';
 import { compteDe, entier } from './outils';
 import { avancerQuetes } from './quetes';
@@ -58,6 +59,7 @@ function compter(compte: Compte, e: EvenementJeu): void {
 export function signalerPour(compte: Compte, artisans: readonly Artisan[], evenement: EvenementJeu): string[] {
   return grouper('evenement', () => {
     compter(compte, evenement);
+    suivreLeNid(compte, evenement);
     changement('evenement');
     const quetes = new Set<string>();
     for (const a of artisans) for (const id of avancerQuetes(compte, a, evenement)) quetes.add(id);

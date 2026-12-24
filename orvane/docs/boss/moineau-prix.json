@@ -1,6 +1,6 @@
 {
   "boss": {
-    "element": "S", "faible": "F", "famille": "oiseau", "comportement": "colle", "victuailles": 6, "degats": 3, "cm": 9, "pas": 3, "ouverture": 0.5, "rideau": 0.5, "fauxFuyant": 1,
+    "element": "S", "faible": "F", "famille": "oiseau", "comportement": "colle", "victuailles": 8.5, "degats": 4.2, "cm": 9, "pas": 3, "ouverture": 0.5, "rideau": 0.5, "fauxFuyant": 1,
     "conservation": { "S": 15, "F": -15 },
     "texte": "Un moineau dodu, au plumage impeccable, qui rêve de nicher sur la place du marché. Il a le bec tout petit et les idées très grandes, surtout le nid.",
     "repliques": ["Cui ! C'est à moi, ça. Ça aussi.", "Je ne picore pas, je fais l'inventaire.", "Encore une brindille, et j'ouvre."],
@@ -17,7 +17,7 @@
     "conseils": [
       "Sème tes miettes, puis écarte-toi de deux cases : il s'y pose en battant des ailes, et il ne fait rien d'autre de son tour.",
       "Le bec plein, il encaisse 40 % de plus jusqu'à son tour suivant. Garde tes gros sorts pour ce moment-là.",
-      "Trois poignées de miettes, et il fait la sieste. C'est le bon moment pour défaire son nid."
+      "Une poignée dans chaque main : à la deuxième, il fait la sieste. C'est le bon moment pour défaire son nid."
     ],
     "defis": [
       "Une miette dans chaque main | L'endormir deux fois à coups de miettes. | mecanique deux-siestes",

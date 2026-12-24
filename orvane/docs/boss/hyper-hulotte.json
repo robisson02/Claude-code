@@ -1,0 +1,28 @@
+{
+  "boss": {
+    "element": "S", "faible": "F", "famille": "oiseau", "comportement": "tire", "victuailles": 5.5, "degats": 2.6, "cm": 9, "pas": 4, "ouverture": 1, "rideau": 1, "fauxFuyant": 1.5,
+    "conservation": { "S": 15, "F": -10 },
+    "texte": "Elle connaît tes sorts préférés mieux que toi, et elle les note dans un carnet. Elle vole en L, en S, en zigzag, mais jamais en U : c'est un principe.",
+    "repliques": ["Vous avez la carte ? Non ? Clac. Maintenant, oui.", "Encore le même ? Un point pour moi !", "Hou-hou ! Vos points expirent dans trois, deux…"],
+    "sorts": [
+      "Plume à découper | 3 cm, 2-7 : degats 0.9 | Le long des pointillés, s'il te plaît. Elle tient beaucoup aux pointillés.",
+      "Coup de tampon | 3 cm : degats 1.1 | Clac ! Tu as un petit hibou violet au milieu du front, et il sourit.",
+      "Hululement du samedi | 3 cm, 1-5, relance 3 : degats 0.6 + retire 1 cm | Un hululement si enjoué qu'on en oublie ce qu'on était venu faire."
+    ],
+    "gardes": [["oeuf-en-neige", [0, 0, 1, 1]], ["meringue-volante", [0, 0, 0, 1]]],
+    "phases": [
+      ["Carte de fidélité", "La crème monte, et la chouette sort son tampon !", "L'artisan tamponné ne doit pas lancer deux fois de suite le même sort : à dix points, elle soigne toute sa troupe."],
+      ["Points doublés", "Ce soir seulement, tous les points comptent double !", "Chaque sort répété vaut deux points, et elle change d'île une manche sur deux. Les ponts cassent au deuxième passage."]
+    ],
+    "conseils": [
+      "Un sort, puis un autre, puis le premier : tant que tu changes à chaque fois, elle ne marque rien.",
+      "Tamponné, tu es Marqué, et toute la troupe te vise. Finis ton tour à côté d'un ami solide : le tampon est pour lui.",
+      "Son ombre te dit où elle va se poser : prends le pont une manche avant elle. Au deuxième passage, il casse."
+    ],
+    "defis": [
+      "Client infidèle | L'Hyper-Hulotte n'arrive jamais à dix points. | mecanique jamais-dix",
+      "Jamais deux fois le même | Aucun artisan ne lance deux fois de suite le même sort. | mecanique toujours-varier",
+      "Ça tient, le caramel | Finis le combat avec au moins deux ponts de caramel encore debout. | mecanique deux-ponts"
+    ]
+  }
+}

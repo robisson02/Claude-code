@@ -19,7 +19,7 @@ export function poidsDuGroupe(monstres: Pick<MonstreDef, 'multiplicateurs'>[]): 
 /** Au-delà, un groupe est fait pour une brigade. Réglé avec outils/simuler.ts. */
 export const POIDS_SEUL = 4.2;
 /** Somme des Victuailles (en monstres normaux) qu'un artisan seul abat en six manches environ. Au début, les monstres tombent plus vite. */
-export const soliditeSeul = (niveau: number): number => 1.9 + 0.6 * Math.min(1, Math.max(0, (20 - niveau) / 15));
+export const soliditeSeul = (niveau: number): number => 1.9 + 0.6 * Math.min(1, Math.max(0, (20 - niveau) / 15)) - 0.4 * Math.min(1, Math.max(0, (niveau - 19) / 10));
 
 export function verifierMonde(x: Contexte): void {
   const { c, r } = x;

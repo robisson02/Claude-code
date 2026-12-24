@@ -17,10 +17,10 @@
           "texte": "Servie sur son lit de salade, avec un cornichon. Personne n'y a touché. On t'a mis un couvert."
         },
         "groupes": [
-          ["tete-de-gondole", "coucoulis"],
-          ["tete-de-gondole", "coucoulis", "citrouille-garou", "tete-de-gondole"],
-          ["tete-de-gondole", "coucoulis", "citrouille-garou", "tete-de-gondole", "kirschouette", "kirschouette"],
-          ["tete-de-gondole", "coucoulis", "citrouille-garou", "tete-de-gondole", "kirschouette", "kirschouette", "coucoulis"]
+          ["tete-de-gondole"],
+          ["tete-de-gondole", "citrouille-garou", "tete-de-gondole", "kirschouette"],
+          ["tete-de-gondole", "citrouille-garou", "tete-de-gondole", "kirschouette", "kirschouette", "coucoulis"],
+          ["tete-de-gondole", "citrouille-garou", "tete-de-gondole", "kirschouette", "kirschouette", "coucoulis", "marge-arriere"]
         ]
       },
       {
@@ -49,18 +49,10 @@
           "texte": "Pour une réclamation, descendre. Pour un remboursement, descendre encore."
         },
         "groupes": [
-          ["datte-limite", "sanglier-chantilly"],
-          ["datte-limite", "sanglier-chantilly", "kirschouette", "tete-de-gondole"],
-          ["datte-limite", "sanglier-chantilly", "kirschouette", "tete-de-gondole", "marge-arriere", "marge-arriere"],
-          [
-            "datte-limite",
-            "sanglier-chantilly",
-            "kirschouette",
-            "tete-de-gondole",
-            "marge-arriere",
-            "marge-arriere",
-            "kirschouette"
-          ]
+          ["datte-limite", "coucoulis", "kirschouette"],
+          ["datte-limite", "coucoulis", "kirschouette", "kirschouette"],
+          ["datte-limite", "coucoulis", "kirschouette", "kirschouette", "marge-arriere", "marge-arriere"],
+          ["datte-limite", "coucoulis", "kirschouette", "kirschouette", "marge-arriere", "marge-arriere", "tete-de-gondole"]
         ]
       }
     ],

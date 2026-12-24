@@ -65,17 +65,17 @@
           "texte": "Derrière un rideau, bien gardé, le grand secret de la maison : une étiquette collée de travers."
         },
         "groupes": [
-          ["automate-de-caisse", "andouille-fripouille", "andouille-fripouille"],
-          ["automate-de-caisse", "andouille-fripouille", "andouille-fripouille", "coyotelette"],
-          ["automate-de-caisse", "andouille-fripouille", "andouille-fripouille", "coyotelette", "fil-d-attente", "sans-contact"],
+          ["automate-de-caisse", "rosette-roquette"],
+          ["automate-de-caisse", "rosette-roquette", "jambon-dissant", "fil-d-attente"],
+          ["automate-de-caisse", "rosette-roquette", "jambon-dissant", "fil-d-attente", "boudin-constrictor", "fil-d-attente"],
           [
             "automate-de-caisse",
-            "andouille-fripouille",
-            "andouille-fripouille",
-            "coyotelette",
+            "rosette-roquette",
+            "jambon-dissant",
             "fil-d-attente",
-            "sans-contact",
-            "fil-d-attente"
+            "boudin-constrictor",
+            "fil-d-attente",
+            "sans-contact"
           ]
         ]
       }

@@ -111,13 +111,14 @@ export function rangDEtals(e: Ebauche, n: number, pres: Arene): number {
 
 /** Un établi et un Four banal au bord de la place, du côté du fond. */
 export function equiperVillage(e: Ebauche, a: Arene): void {
-  const { t, alea } = e;
+  const { t, alea } = e, monument = (e.cat.objetPlace?.hauteur ?? 0) >= 1.6;
   const bord = (n: number, haut: boolean): number => {
     let mieux = -1, note = -Infinity;
     for (const i of CASES) {
       const d = Math.hypot(CU[i]! - a.u, CV[i]! - a.v), sud = VOISINES[i * 4 + 1]!, est = VOISINES[i * 4]!;
       if (!t.libre(i) || t.a(i, STRUCTURE) || d > a.r + 1.5 || d < a.r * 0.5 || !t.estSol(sud) || !t.estSol(est) || t.issues(i) < 3) continue;
-      const s = (haut ? -CV[i]! : 0) * 0.35 - Math.abs(d - a.r * 0.9) + alea.suivant() * 2.5 - (e.pris.some(p => p.r === n && Math.hypot(p.u - CU[i]!, p.v - CV[i]!) < 5) ? 6 : 0);
+      const s = (haut ? -CV[i]! : 0) * 0.35 - Math.abs(d - a.r * 0.9) + alea.suivant() * 2.5 - (e.pris.some(p => p.r === n && Math.hypot(p.u - CU[i]!, p.v - CV[i]!) < 5) ? 6 : 0)
+        - (haut && monument && Math.abs(CU[i]! - 1 - a.u) < 3.2 ? 5 : 0);   // le four n'est jamais caché derrière le monument de la place
       if (s > note) { note = s; mieux = i; }
     }
     return mieux;

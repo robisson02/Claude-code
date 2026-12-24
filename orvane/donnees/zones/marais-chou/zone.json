@@ -120,44 +120,40 @@
   "monstres": ["chou-fleur", "navet-tueur", "artichaut-chaud", "brocolin-maillard", "crapotiron"],
   "rares": ["bete-rave"],
   "groupes": [
-    { "composition": ["chou-fleur", "navet-tueur", "brocolin-maillard"], "poids": 3 },
-    { "composition": ["artichaut-chaud", "crapotiron"], "poids": 3 },
-    { "composition": ["chou-fleur", "artichaut-chaud", "brocolin-maillard"], "poids": 3 },
-    { "composition": ["navet-tueur", "crapotiron"], "poids": 3 },
     { "composition": ["chou-fleur", "navet-tueur", "artichaut-chaud"], "poids": 3 },
     { "composition": ["brocolin-maillard", "crapotiron"], "poids": 3 },
+    { "composition": ["chou-fleur", "navet-tueur", "brocolin-maillard"], "poids": 3 },
+    { "composition": ["navet-tueur", "artichaut-chaud", "artichaut-chaud"], "poids": 3 },
+    { "composition": ["chou-fleur", "chou-fleur", "brocolin-maillard"], "poids": 3 },
+    { "composition": ["navet-tueur", "navet-tueur", "brocolin-maillard"], "poids": 3 },
+    { "composition": ["navet-tueur", "crapotiron", "crapotiron", "crapotiron", "crapotiron"], "poids": 3, "brigadeMin": 2 },
     {
-      "composition": ["chou-fleur", "navet-tueur", "artichaut-chaud", "brocolin-maillard", "crapotiron"],
+      "composition": ["chou-fleur", "artichaut-chaud", "artichaut-chaud", "artichaut-chaud", "artichaut-chaud"],
       "poids": 3,
       "brigadeMin": 2
     },
     {
-      "composition": ["chou-fleur", "chou-fleur", "artichaut-chaud", "brocolin-maillard", "crapotiron"],
+      "composition": ["chou-fleur", "brocolin-maillard", "brocolin-maillard", "brocolin-maillard", "brocolin-maillard"],
       "poids": 3,
       "brigadeMin": 2
     },
     {
-      "composition": ["navet-tueur", "navet-tueur", "artichaut-chaud", "brocolin-maillard", "crapotiron"],
-      "poids": 3,
-      "brigadeMin": 2
-    },
-    {
-      "composition": ["chou-fleur", "chou-fleur", "navet-tueur", "artichaut-chaud", "brocolin-maillard", "crapotiron"],
+      "composition": ["navet-tueur", "crapotiron", "crapotiron", "crapotiron", "crapotiron", "crapotiron"],
       "poids": 3,
       "brigadeMin": 3
     },
     {
-      "composition": ["navet-tueur", "navet-tueur", "navet-tueur", "artichaut-chaud", "brocolin-maillard", "crapotiron"],
+      "composition": ["chou-fleur", "navet-tueur", "artichaut-chaud", "artichaut-chaud", "artichaut-chaud", "brocolin-maillard"],
       "poids": 3,
       "brigadeMin": 3
     },
     {
-      "composition": ["chou-fleur", "artichaut-chaud", "artichaut-chaud", "brocolin-maillard", "crapotiron", "crapotiron"],
+      "composition": ["chou-fleur", "brocolin-maillard", "crapotiron", "crapotiron", "crapotiron", "crapotiron"],
       "poids": 3,
       "brigadeMin": 4
     },
     {
-      "composition": ["chou-fleur", "navet-tueur", "brocolin-maillard", "brocolin-maillard", "brocolin-maillard", "crapotiron"],
+      "composition": ["brocolin-maillard", "brocolin-maillard", "brocolin-maillard", "crapotiron", "crapotiron", "crapotiron"],
       "poids": 3,
       "brigadeMin": 4
     }

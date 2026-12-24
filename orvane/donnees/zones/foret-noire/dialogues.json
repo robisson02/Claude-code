@@ -82,7 +82,7 @@
       },
       {
         "id": "attend",
-        "texte": "Tu as tout ? Il me faut : Petit pot de beurre.",
+        "texte": "(Il renifle.) J'ai cru sentir du beurre. … Non ? Pardon. C'était un espoir.",
         "reponses": [
           { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "foret-noire.guichet" }] },
           { "texte": "J'y retourne." }
@@ -316,7 +316,7 @@
       },
       {
         "id": "offre-3",
-        "texte": "Mère-Grand saurait quoi faire. Elle a de l'instruction, et un grand couteau. Voilà sa galette, et son petit pot de beurre. Moi, je ne peux pas y aller, c'est plein d'inconnus. Toi, tu en fais déjà partie.",
+        "texte": "Mère-Grand saurait quoi faire. Voilà sa galette, et son petit pot de beurre. Moi, je ne peux pas y aller : la forêt est pleine d'inconnus. Toi, tu en fais déjà partie.",
         "reponses": [
           {
             "texte": "J'y vais. Et je ne parle à personne.",
@@ -660,7 +660,7 @@
         "texte": "Je t'écoute.",
         "reponses": [
           {
-            "texte": "Pourquoi sonnent-elles toutes en même temps ?",
+            "texte": "Pourquoi tes pendules sonnent-elles la nuit ?",
             "vers": "offre",
             "condition": {
               "type": "et",
@@ -671,7 +671,7 @@
             }
           },
           {
-            "texte": "Pourquoi sonnent-elles toutes en même temps ?",
+            "texte": "Pourquoi tes pendules sonnent-elles la nuit ?",
             "vers": "trop-tot",
             "condition": {
               "type": "et",
@@ -702,7 +702,7 @@
         "texte": "J'ai mis un coucou de garde devant le toit. Il crie chaque fois que j'avance la main. (COUCOU !) Elle sonne tous les quarts d'heure. C'est ma meilleure pendule.",
         "reponses": [
           {
-            "texte": "Pourquoi sonnent-elles toutes en même temps ?",
+            "texte": "Pourquoi tes pendules sonnent-elles la nuit ?",
             "vers": "offre",
             "condition": {
               "type": "et",
@@ -713,7 +713,7 @@
             }
           },
           {
-            "texte": "Pourquoi sonnent-elles toutes en même temps ?",
+            "texte": "Pourquoi tes pendules sonnent-elles la nuit ?",
             "vers": "trop-tot",
             "condition": {
               "type": "et",
@@ -734,7 +734,7 @@
         "texte": "Il est trois heures. (Crac. Il mâche.) … Il était trois heures. Juste un copeau, hein. Pour le goût.",
         "reponses": [
           {
-            "texte": "Pourquoi sonnent-elles toutes en même temps ?",
+            "texte": "Pourquoi tes pendules sonnent-elles la nuit ?",
             "vers": "offre",
             "condition": {
               "type": "et",
@@ -745,7 +745,7 @@
             }
           },
           {
-            "texte": "Pourquoi sonnent-elles toutes en même temps ?",
+            "texte": "Pourquoi tes pendules sonnent-elles la nuit ?",
             "vers": "trop-tot",
             "condition": {
               "type": "et",
@@ -940,7 +940,7 @@
       },
       {
         "id": "accueil",
-        "texte": "(Un grincement terrible.) Pardon. C'était moi. La porte, elle, est huilée tous les lundis.",
+        "texte": "(Un grincement terrible.) Pardon. C'était un sourire. La porte, elle, est huilée tous les lundis.",
         "reponses": [
           { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "foret-noire.guichet" }] },
           { "texte": "Comment s'ouvrent les volets ?", "vers": "bavardage-1" },
@@ -999,11 +999,11 @@
       },
       {
         "id": "accueil-3",
-        "texte": "C'est pour mieux te mener en bateau, mon enfant ! (Elle tousse. Trois petites boîtes tombent du lit, et se relèvent.) … Ce n'est rien. C'est l'âge.",
+        "texte": "C'est pour mieux te mener en bateau, mon enfant ! (Elle tousse. Deux Lots-de-Trois tombent du lit, et y remontent très vite.) … Ce n'est rien. C'est l'âge.",
         "reponses": [
           {
             "texte": "Tu n'es pas une Mère-Grand. Tu es une Grande Surface !",
-            "actions": [{ "type": "combat", "groupe": ["tete-de-gondole", "lot-de-trois", "lot-de-trois", "lot-de-trois"] }]
+            "actions": [{ "type": "combat", "groupe": ["tete-de-gondole", "lot-de-trois", "lot-de-trois"] }]
           },
           { "texte": "(Refermer la porte, tout doucement.)" }
         ]
@@ -1037,11 +1037,11 @@
       },
       {
         "id": "accueil-2",
-        "texte": "(Bip. Bip. Bip. Trois Marges-Arrière sortent du bois, à reculons, un carton sur le dos.) Tu les vois ? Tu les vois, toi aussi ?",
+        "texte": "(Bip. Bip. Bip. Deux Marges-Arrière sortent du bois, à reculons, un carton sur le dos. Un Produit-d'Appeau les guide au sifflet.) Tu les vois ? Tu les vois, toi aussi ?",
         "reponses": [
           {
             "texte": "Je les vois. Et on ne livre plus !",
-            "actions": [{ "type": "combat", "groupe": ["marge-arriere", "marge-arriere", "marge-arriere"] }]
+            "actions": [{ "type": "combat", "groupe": ["marge-arriere", "marge-arriere", "produit-d-appeau"] }]
           },
           { "texte": "Je reviens avec une lanterne." }
         ]

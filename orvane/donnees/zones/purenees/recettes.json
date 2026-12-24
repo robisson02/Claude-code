@@ -1,0 +1,225 @@
+[
+  {
+    "id": "recette.cle-mentine-givree",
+    "metier": "outilleur",
+    "niveau": 103,
+    "objet": "cle-mentine-givree",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "croquette-de-patou", "n": 2 },
+      { "objet": "aie-des-ours", "n": 2 },
+      { "objet": "buche-glacee", "n": 2 }
+    ],
+    "xp": 158
+  },
+  {
+    "id": "recette.beret-naise",
+    "metier": "couturier",
+    "niveau": 103,
+    "objet": "beret-naise",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fond-de-garbure", "n": 4 },
+      { "objet": "fil-d-aligot", "n": 2 },
+      { "objet": "truite-au-bleu", "n": 3 },
+      { "objet": "toile-ciree", "n": 2 }
+    ],
+    "xp": 158
+  },
+  {
+    "id": "recette.pele-rine-de-patate",
+    "metier": "couturier",
+    "niveau": 104,
+    "objet": "pele-rine-de-patate",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "laine-de-glace", "n": 4 },
+      { "objet": "glacon-repenti", "n": 2 },
+      { "objet": "fleur-de-gel", "n": 2 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "fourrure-al-dente", "n": 1 }
+    ],
+    "xp": 182
+  },
+  {
+    "id": "recette.noisette-de-beurre",
+    "metier": "orfevre",
+    "niveau": 102,
+    "objet": "noisette-de-beurre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "croquette-de-patou", "n": 4 },
+      { "objet": "fond-de-garbure", "n": 2 },
+      { "objet": "aie-des-ours", "n": 2 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 157
+  },
+  {
+    "id": "recette.alliance-jambon-puree",
+    "metier": "orfevre",
+    "niveau": 100,
+    "objet": "alliance-jambon-puree",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fil-d-aligot", "n": 4 },
+      { "objet": "laine-de-glace", "n": 2 },
+      { "objet": "aie-des-ours", "n": 2 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 154
+  },
+  {
+    "id": "recette.ceinture-de-flan-elle",
+    "metier": "sabotier",
+    "niveau": 99,
+    "objet": "ceinture-de-flan-elle",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "glacon-repenti", "n": 4 },
+      { "objet": "croquette-de-patou", "n": 2 },
+      { "objet": "truite-au-bleu", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 153
+  },
+  {
+    "id": "recette.espadrillettes",
+    "metier": "sabotier",
+    "niveau": 98,
+    "objet": "espadrillettes",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fond-de-garbure", "n": 4 },
+      { "objet": "fil-d-aligot", "n": 2 },
+      { "objet": "aie-des-ours", "n": 4 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 151
+  },
+  {
+    "id": "recette.bonnet-de-givre",
+    "metier": "couturier",
+    "niveau": 104,
+    "objet": "bonnet-de-givre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "plume-de-givre", "n": 2 },
+      { "objet": "laine-de-glace", "n": 3 },
+      { "objet": "fourrure-al-dente", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "ressort-de-caisse", "n": 2 }
+    ],
+    "xp": 182
+  },
+  {
+    "id": "recette.glaglabardine",
+    "metier": "couturier",
+    "niveau": 104,
+    "objet": "glaglabardine",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "plume-de-givre", "n": 2 },
+      { "objet": "glacon-repenti", "n": 3 },
+      { "objet": "fourrure-al-dente", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "film-etirable", "n": 2 }
+    ],
+    "xp": 182
+  },
+  {
+    "id": "recette.flocon-d-avoine",
+    "metier": "orfevre",
+    "niveau": 104,
+    "objet": "flocon-d-avoine",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "plume-de-givre", "n": 2 },
+      { "objet": "croquette-de-patou", "n": 3 },
+      { "objet": "fourrure-al-dente", "n": 1 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 },
+      { "objet": "carton-plat", "n": 2 }
+    ],
+    "xp": 182
+  },
+  {
+    "id": "recette.pic-assiette",
+    "metier": "outilleur",
+    "niveau": 104,
+    "objet": "pic-assiette",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "plume-de-givre", "n": 2 },
+      { "objet": "fond-de-garbure", "n": 4 },
+      { "objet": "fourrure-al-dente", "n": 1 },
+      { "objet": "feuille-d-etain", "n": 2 },
+      { "objet": "capsule-de-promo", "n": 2 }
+    ],
+    "xp": 182
+  },
+  {
+    "id": "recette.pain-d-altitude",
+    "metier": "cuisinier",
+    "niveau": 98,
+    "objet": "pain-d-altitude",
+    "quantite": 4,
+    "ingredients": [{ "objet": "epeautre-tetu", "n": 3 }, { "objet": "aie-des-ours", "n": 2 }, { "objet": "fil-d-aligot", "n": 1 }],
+    "xp": 130
+  },
+  {
+    "id": "recette.garbure-a-cuillere-debout",
+    "metier": "cuisinier",
+    "niveau": 100,
+    "objet": "garbure-a-cuillere-debout",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "aie-des-ours", "n": 3 },
+      { "objet": "cepe-chapeaute", "n": 2 },
+      { "objet": "laine-de-glace", "n": 1 }
+    ],
+    "xp": 132
+  },
+  {
+    "id": "recette.gratin-du-premier-de-cordee",
+    "metier": "cuisinier",
+    "niveau": 102,
+    "objet": "gratin-du-premier-de-cordee",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "aie-des-ours", "n": 3 },
+      { "objet": "glacon-repenti", "n": 2 },
+      { "objet": "epeautre-tetu", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 157
+  },
+  {
+    "id": "recette.poele-a-bois",
+    "metier": "outilleur",
+    "niveau": 99,
+    "objet": "poele-a-bois",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "croquette-de-patou", "n": 2 },
+      { "objet": "aie-des-ours", "n": 3 },
+      { "objet": "feuille-d-etain", "n": 1 },
+      { "objet": "fond-de-garbure", "n": 1 }
+    ],
+    "xp": 153
+  },
+  {
+    "id": "recette.raquettes-a-fromage",
+    "metier": "sabotier",
+    "niveau": 101,
+    "objet": "raquettes-a-fromage",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fil-d-aligot", "n": 3 },
+      { "objet": "fleur-de-gel", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "laine-de-glace", "n": 1 }
+    ],
+    "xp": 155
+  }
+]

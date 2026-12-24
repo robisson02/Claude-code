@@ -33,10 +33,10 @@
           "texte": "Ici, on met tout en boîte : les petits pois, les visiteurs, les petits pois."
         },
         "groupes": [
-          ["tete-de-gondole", "cara-vanille"],
-          ["tete-de-gondole", "cara-vanille", "cara-vanille", "sucricate"],
-          ["tete-de-gondole", "cara-vanille", "cara-vanille", "sucricate", "code-barreaux", "code-barreaux"],
-          ["tete-de-gondole", "cara-vanille", "cara-vanille", "sucricate", "code-barreaux", "code-barreaux", "scorpi-oignon"]
+          ["tete-de-gondole"],
+          ["tete-de-gondole", "cara-vanille", "sucricate", "sucricate"],
+          ["tete-de-gondole", "cara-vanille", "sucricate", "sucricate", "code-barreaux", "cara-vanille"],
+          ["tete-de-gondole", "cara-vanille", "sucricate", "sucricate", "code-barreaux", "cara-vanille", "tete-de-gondole"]
         ]
       },
       {

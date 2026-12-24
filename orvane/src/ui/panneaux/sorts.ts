@@ -6,7 +6,7 @@ import { objetDeCombat } from '../../combat/objets';
 import type { Sort } from '../../combat/interne';
 import { rayonMax } from '../../combat/sorts';
 import { jeu } from '../../noyau/jeu';
-import { nombreCourt, pluriel } from '../../noyau/textes';
+import { deQui, nombreCourt, pluriel } from '../../noyau/textes';
 import { iconeObjet, iconeSort, iconeUi } from '../../rendu/icones';
 import type { SortDef } from '../../types/contenu';
 import type { Artisan } from '../../types/etat';
@@ -48,7 +48,7 @@ function grimoire(c: Contexte<Props>, a: Artisan, b: Banc, connus: readonly Conn
   const doubles = sus.filter(x => x.declinaisonDebloquee).length;
   return h('section.grimoire', { 'aria-label': 'Grimoire' },
     h('div.grimoire__tete', null, iconeUi('menu-sorts', 46), h('div', null,
-      h('strong', null, `Grimoire de ${nomDeClasse(a)}`),
+      h('strong', null, `Grimoire ${deQui(nomDeClasse(a))}`),
       h('small', null, fr(`${sus.length} sorts sur ${connus.length}, ${pluriel(doubles, 'déclinaison')}. ${prochains[0] ? `Le prochain : « ${prochains[0].nom} », niveau\u00a0${prochains[0].niveau}.` : 'Tu connais tout ton métier.'}`)))),
     h('p.grimoire__aide', null, 'Chaque emplacement a deux versions : tu en gardes une dans ta barre, et tu peux changer d’avis quand tu veux.'),
     h('ul.paires', null, sus.map(x => paire(c, a, b, x))),

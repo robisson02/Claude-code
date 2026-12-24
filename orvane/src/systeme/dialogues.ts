@@ -7,6 +7,7 @@ import { caracteristiques } from './caracteristiques';
 import { brigade } from './compte';
 import { evaluer } from './conditions';
 import { recevoir, signalerPour } from './evenements';
+import { attendDeLAide, nouvellesDuNid } from './implantation';
 import { bleRecu, gagnerXp, xpRecue } from './niveaux';
 import { compter, consommer, creerObjets, objet } from './objets';
 import { entier, enumerer, quantite } from './outils';
@@ -145,8 +146,13 @@ export function dialogue(compte: Compte, artisan: Artisan, pnj: PnjDef): Dialogu
       });
       ajouts.push({ texte: q.nom, vers: `proposer:${q.id}`, condition: { type: 'non', condition: { type: 'quete', quete: q.id, etat: 'encours' } } });
     }
-    const depart = noeuds.find(n => n.id === entree);
-    if (depart && ajouts.length) depart.reponses = [...ajouts, ...(depart.reponses.length ? depart.reponses : [{ texte: 'À bientôt !', actions: [FIN] }])];
+    const depart = noeuds.find(n => n.id === entree), nid = nouvellesDuNid(compte, pnj.id, entree);
+    if (depart && (ajouts.length || nid)) {
+      const siennes = depart.reponses.length ? depart.reponses : [{ texte: 'À bientôt !', actions: [FIN] }], nouvelles: Reponse[] = nid ? [{ texte: 'Des nouvelles du Moineau-Prix ?', vers: nid.id }] : [];
+      // Le marchand qui attend de l'aide en parle d'abord ; les autres, juste avant l'au revoir.
+      depart.reponses = attendDeLAide(compte, pnj.id) ? [...ajouts, ...nouvelles, ...siennes] : [...ajouts, ...siennes.slice(0, -1), ...nouvelles, ...siennes.slice(-1)];
+    }
+    if (nid) noeuds.push(nid);
     return { id: base.id, entrees: [{ noeud: entree }], noeuds: demanderLeChoix(noeuds) };
   });
 }

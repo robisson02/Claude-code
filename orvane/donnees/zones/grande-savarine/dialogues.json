@@ -58,7 +58,7 @@
       {
         "id": "dit-3-non-1",
         "texte": "(Il te le tend. Dans les herbes, quelqu'un pouffe. Tu le lui rends, très vite.)",
-        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit-3" }]
+        "reponses": [{ "texte": "Garde-le. Garde-le bien.", "vers": "dit-3" }]
       }
     ]
   },
@@ -102,12 +102,12 @@
       {
         "id": "dit-non-1",
         "texte": "(Dans les herbes, quelqu'un pouffe. Tu reposes l'arrosoir.)",
-        "reponses": [{ "texte": "Voyons…", "vers": "dit" }]
+        "reponses": [{ "texte": "(Lui remettre son nœud.)", "vers": "dit" }]
       },
       {
         "id": "dit-5-non-2",
         "texte": "(Un buisson tremble de bonheur. « Je vais voir ! » Tu te bouches les oreilles.)",
-        "reponses": [{ "texte": "Je réessaie.", "vers": "dit-5" }]
+        "reponses": [{ "texte": "(Attendre que le buisson se calme.)", "vers": "dit-5" }]
       }
     ]
   },
@@ -136,7 +136,7 @@
       {
         "id": "dit-non-1",
         "texte": "(Sous la caisse, un petit rire. Guy remet la clé au bord.) Pardon. Elle tient beaucoup à ce qu'on la laisse là.",
-        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit" }]
+        "reponses": [{ "texte": "(Croiser les mains dans le dos.)", "vers": "dit" }]
       }
     ]
   },
@@ -238,12 +238,12 @@
       {
         "id": "dit-non-1",
         "texte": "(Elle ferme les yeux plus fort. Une goutte de caramel tombe.)",
-        "reponses": [{ "texte": "Voyons…", "vers": "dit" }]
+        "reponses": [{ "texte": "(Regarder ailleurs, poliment.)", "vers": "dit" }]
       },
       {
         "id": "dit-3-non-2",
         "texte": "(Elle se relève d'un bond, avec toi dessus. De là-haut, on voit jusqu'à la mer. Tu redescends, et tu t'excuses.)",
-        "reponses": [{ "texte": "Je réessaie.", "vers": "dit-3" }]
+        "reponses": [{ "texte": "(Reprendre le peigne. Doucement.)", "vers": "dit-3" }]
       }
     ]
   },
@@ -272,7 +272,7 @@
       {
         "id": "dit-2-non-1",
         "texte": "(La montagne a un petit hoquet. Une cerise roule jusqu'à tes pieds. Tu remets la paille, sans faire de bruit.)",
-        "reponses": [{ "texte": "Je réessaie.", "vers": "dit-2" }]
+        "reponses": [{ "texte": "(Lui tapoter la pente.)", "vers": "dit-2" }]
       }
     ]
   },
@@ -340,14 +340,14 @@
       {
         "id": "dit-non-1",
         "texte": "Mais non, regarde : ça commence par « Bon appétit ».",
-        "reponses": [{ "texte": "Voyons…", "vers": "dit" }]
+        "reponses": [{ "texte": "C'est vrai que c'est poli.", "vers": "dit" }]
       },
       {
         "id": "attend",
         "texte": "Il me manque la recette. Remarque, on peut commencer par goûter.",
         "reponses": [
           { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "grande-savarine.etal" }] },
-          { "texte": "J'y retourne." }
+          { "texte": "Encore un peu de patience." }
         ]
       }
     ]
@@ -374,7 +374,7 @@
       {
         "id": "attend",
         "texte": "(Il renifle tes mains vides. Il en a vu d'autres.)",
-        "reponses": [{ "texte": "Encore un peu de patience." }]
+        "reponses": [{ "texte": "Je m'en occupe." }]
       }
     ]
   },
@@ -442,7 +442,7 @@
       {
         "id": "dit-2-non-1",
         "texte": "OUI ! … Oh. (Il le range avec les autres.) Ça, c'était méchant.",
-        "reponses": [{ "texte": "Voyons…", "vers": "dit-2" }]
+        "reponses": [{ "texte": "Pardon. On recommence.", "vers": "dit-2" }]
       }
     ]
   },
@@ -474,12 +474,12 @@
       },
       {
         "id": "plus-tard",
-        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Taupe là ! » (Les Gorges du Lardon).",
+        "texte": "Si, si. Mais pas aujourd'hui. Reviens plus tard. (Au loin : « Tartine ! ») … C'est malin. (Après « Taupe là ! », Les Gorges du Lardon.)",
         "reponses": [{ "texte": "Bonne journée !" }]
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 80, on en reparlera.",
+        "texte": "Si, si. Mais pas aujourd'hui. Reviens plus tard. (Au loin : « Tartine ! ») … C'est malin. (Au niveau 80.)",
         "reponses": [{ "texte": "À bientôt !" }]
       },
       {
@@ -668,7 +668,7 @@
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 81, on en reparlera.",
+        "texte": "Au revoir ! … Non, pas déjà. Enfin, si. Repars d'abord, et on se dira bonjour après. (Au niveau 81.)",
         "reponses": [{ "texte": "Je file." }]
       },
       {
@@ -807,7 +807,7 @@
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 84, on en reparlera.",
+        "texte": "(Il ne se retourne pas.) Pas maintenant. J'ai horreur des arrivées. Repasse, qu'on se dise au revoir. (Au niveau 84.)",
         "reponses": [{ "texte": "À bientôt !" }]
       },
       {
@@ -947,7 +947,7 @@
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 82, on en reparlera.",
+        "texte": "Chut ! Gérard dort. (Gérard est un glaçon.) Repasse quand il aura fini. Enfin, pas TOUT à fait fini. (Au niveau 82.)",
         "reponses": [{ "texte": "À bientôt !" }]
       },
       {
@@ -1095,7 +1095,7 @@
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 85, on en reparlera.",
+        "texte": "Oui. (Il hésite.) J'aurais bien un service à te demander, mais c'est trop tôt. Tu dis oui ? (Au niveau 85.)",
         "reponses": [{ "texte": "À bientôt !" }]
       },
       {

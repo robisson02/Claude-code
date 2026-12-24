@@ -11,6 +11,8 @@ export interface MisDeCote { objets: InstanceObjet[]; quetes: { artisan: string;
 
 /** Un Service sans fin terminé : étages faits, instant (temps de jeu), brigade du jour. */
 export interface PassageService { etage: number; temps: number; artisans: { nom: string; classe: ClasseId; niveau: number }[] }
+/** Le nid du Moineau-Prix : ses brindilles, la semaine et le dernier jour de jeu comptés (voir implantation.ts). */
+export type Nid = NonNullable<EtatMonde['moineau']> & { jour: number };
 export type ServiceEtendu = EtatMonde['serviceSansFin'] & { palmares?: PassageService[] };
 
 export type ArtisanEtendu = Artisan & { repas?: Repas[] };

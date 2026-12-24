@@ -1,6 +1,7 @@
 // Les quêtes : ce qu'on propose, ce qui avance avec les événements, ce qu'on rend.
 import { D } from '../donnees';
 import { horloge } from '../noyau/horloge';
+import { aQui, dansLaPhrase } from '../noyau/textes';
 import type { EvenementJeu, Resultat } from '../types/api';
 import type { MoyenVoyage, ObjectifDef, QueteDef, SortDef } from '../types/contenu';
 import type { Artisan, Compte, EtatQuete, InstanceObjet } from '../types/etat';
@@ -9,6 +10,7 @@ import { COMMANDES } from '../combat/constantes';
 import { evaluer, expliquer, nomZone } from './conditions';
 import { AVANCE_QUETE } from './constantes';
 import { recevoir, signalerPour } from './evenements';
+import { attendDeLAide } from './implantation';
 import { nomMetier } from './metiers';
 import { bleRecu, gagnerXp, xpRecue } from './niveaux';
 import { compter, consommer, creerObjets, objet } from './objets';
@@ -239,10 +241,10 @@ export function texteObjectif(o: ObjectifDef, q: QueteDef): string {
   switch (o.type) {
     case 'tuer': return o.monstre ? `Vaincre : ${nomDe('monstre', o.monstre)}` : o.famille ? `Vaincre des monstres de la famille « ${o.famille.replace(/-/g, ' ')} »` : 'Vaincre des monstres';
     case 'vaincre-groupe': return `Vaincre des groupes de monstres${q.zone ? ` (${nomZone(q.zone)})` : ''}`;
-    case 'vaincre-boss': return `Vaincre ${nomDe('boss', o.boss)}`;
+    case 'vaincre-boss': return `Vaincre ${dansLaPhrase(nomDe('boss', o.boss))}`;
     case 'donjon': return `Finir le donjon « ${nomDe('donjon', o.donjon)} »`;
-    case 'rapporter': return `Rapporter à ${nomPnj(destinataire(q, o))} : ${objet(o.objet).nom}`;
-    case 'parler': return `Parler à ${nomPnj(o.pnj)}`;
+    case 'rapporter': return `Rapporter ${aQui(nomPnj(destinataire(q, o)))} : ${objet(o.objet).nom}`;
+    case 'parler': return `Parler ${aQui(nomPnj(o.pnj))}`;
     case 'visiter': return `Se rendre ici : ${nomDe('carte', o.carte)}`;
     case 'recolter': return `Récolter : ${o.ressource ? D.tout.recoltes.find(r => r.id === o.ressource)?.nom ?? '…' : o.metier ? `ressources de ${nomMetier(o.metier)}` : 'des ressources'}`;
     case 'fabriquer': return `Fabriquer : ${o.objet ? objet(o.objet).nom : o.metier ? `objets de ${nomMetier(o.metier)}` : 'des objets'}`;
@@ -280,12 +282,12 @@ export function aRendre(artisan: Artisan, id: string): boolean {
 }
 export const quetesARendre = (artisan: Artisan, pnj?: string): QueteDef[] =>
   quetesEnCours(artisan).filter(q => aRendre(artisan, q.id) && (!pnj || pnjDeFin(q).includes(pnj)));
-/** Ce qui flotte au-dessus d'un PNJ : une quête à rendre, une étape qui passe par lui, une quête à prendre. */
+/** Ce qui flotte au-dessus d'un PNJ : une quête à rendre, une étape qui passe par lui (ou l'étal que gêne le Moineau-Prix), une quête à prendre. */
 export function marqueurPnj(compte: Compte, artisan: Artisan, pnj: string): 'a-rendre' | 'etape' | 'a-prendre' | null {
   if (quetesARendre(artisan, pnj).length) return 'a-rendre';
   const attendu = quetesEnCours(artisan).some(q => progression(artisan, q.id)!.objectifs.some(({ def, fait, total }) =>
     (def.type === 'parler' && def.pnj === pnj && fait < total) || (def.type === 'rapporter' && destinataire(q, def) === pnj && fait >= total && compter(artisan, def.objet) >= def.n)));
-  return attendu ? 'etape' : quetesProposees(compte, artisan, pnj).length ? 'a-prendre' : null;
+  return attendu || attendDeLAide(compte, pnj) ? 'etape' : quetesProposees(compte, artisan, pnj).length ? 'a-prendre' : null;
 }
 
 export interface Gains { xp: number; ble: number; objets: InstanceObjet[]; niveaux: number; sorts: SortDef[]; titre?: string; feve?: string }

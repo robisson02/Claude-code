@@ -137,5 +137,5 @@ if (lanceDirectement(import.meta)) {
   }
   const total = c.NIVEAU.slice(1, NIVEAU_MAX).reduce((s, x) => s + x, 0);
   const combats = Array.from({ length: NIVEAU_MAX - 1 }, (_, i) => T(i + 1)).reduce((s, x) => s + x, 0);
-  console.log(`\nDu niveau 1 au niveau 200 : ${total.toLocaleString('fr-FR')} XP, soit ${Math.round(combats)} monstres normaux de son niveau.`);
+  console.log(`\nDu niveau 1 au niveau 200 : ${total.toLocaleString('fr-FR')} XP, soit ${Math.round(combats)} combats ordinaires de son niveau (deux monstres normaux chacun), quêtes comprises.`);
 }

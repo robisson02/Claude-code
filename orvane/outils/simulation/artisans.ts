@@ -39,7 +39,8 @@ export interface Essai { compte: Compte; prets: ArtisanCombat[] }
 /** Une brigade prête au combat. */
 export function brigadeDEssai(classes: readonly ClasseId[], niveau: number, equipement: Equipement, temps = 1000): Essai {
   const compte = systeme.nouveauCompte(), elements = new Map<string, Element | undefined>();
-  compte.monde.temps = temps;
+  // Les jets de la tenue de départ dépendent de la date de création : la même pour tous les essais, sinon deux séries ne se comparent pas.
+  compte.creeLe = '2026-01-01T00:00:00.000Z'; compte.monde.temps = temps;
   for (const [i, classe] of classes.entries()) {
     const a = systeme.creerArtisan(compte, { nom: `Essai ${'ABCD'[i]}`, classe, niveau, apparence: { sexe: i % 2 ? 'h' : 'f', peau: '#E3BC94', cheveux: '#2B2019', yeux: '#2B2019', tenue: ['#FFFFFF', '#FFFFFF', '#FFFFFF'] } as Artisan['apparence'] });
     elements.set(a.id, regler(a));

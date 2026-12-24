@@ -37,6 +37,10 @@ FAMILLES = [
 DEFAUT = {"obstacle": ["rochers"], "ambiance": ["touffe-herbe"], "village": ["etal"], "donjon": ["porte-salle"], "remarquable": ["four-banal"]}
 
 
+# Part de la couleur de la zone dans le mélange
+MELANGE = .4
+
+
 def rvb(h): return np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], np.float32)
 
 
@@ -52,13 +56,15 @@ def choisir(d):
 def fabriquer(a):
     ident, cousin, palette, graine = a
     im = Image.open(os.path.join(IMAGES, "decors", cousin + ".png")).convert("RGBA"); p = np.asarray(im).astype(np.float32); c = p[..., :3]
-    L = (c @ np.array([.30, .59, .11], np.float32))[..., None] / 255
+    POIDS = np.array([.30, .59, .11], np.float32); L = (c @ POIDS)[..., None] / 255
     ombre, dom, appui, accent = (rvb(palette[k]) for k in ("ombre", "dominante", "appui", "accent"))
-    # rampe : ombre de la zone → couleur d'appui → dominante → lumière chaude
-    clair = dom + (255 - dom) * .55; t = L ** .92 * 3; r = np.where(t < 1, ombre + (appui - ombre) * np.clip(t, 0, 1), np.where(t < 2, appui + (dom - appui) * np.clip(t - 1, 0, 1), dom + (clair - dom) * np.clip(t - 2, 0, 1)))
-    # les couleurs vives de l'original tirent un peu vers l'accent
-    sat = (c.max(-1) - c.min(-1))[..., None] / 255; k = .62
-    o = c * (1 - k) + r * k; o = o + (accent - o) * np.clip(sat - .45, 0, .4) * .5
+    # rampe du plus sombre au plus clair, toujours dans cet ordre : sinon les demi-teintes s'inversent et le décor paraît délavé
+    bas, haut = sorted((dom, appui), key=lambda t: float(t @ POIDS)); clair = haut + (255 - haut) * .6; t = L ** .92 * 3
+    r = np.where(t < 1, ombre + (bas - ombre) * np.clip(t, 0, 1), np.where(t < 2, bas + (haut - bas) * np.clip(t - 1, 0, 1), haut + (clair - haut) * np.clip(t - 2, 0, 1)))
+    # la zone donne la teinte, l'original garde sa lumière, ses contrastes et l'éclat de ses couleurs vives
+    sat = (c.max(-1) - c.min(-1))[..., None] / 255; k = MELANGE * (1 - .55 * np.clip((sat - .35) / .4, 0, 1)); o = c * (1 - k) + r * k
+    gris = (o @ POIDS)[..., None]; o = gris + (o - gris) * 1.22; o = o + (L * 255 - gris) * .85
+    o = o + (accent - o) * np.clip(sat - .5, 0, .4) * .25
     if graine & 1: p = p[:, ::-1]; o = o[:, ::-1]
     p = np.concatenate([np.clip(o, 0, 255), p[..., 3:]], -1).astype(np.uint8)
     Image.fromarray(p, "RGBA").save(os.path.join(IMAGES, "cousins", ident + ".png")); return f"{ident} ← {cousin}"

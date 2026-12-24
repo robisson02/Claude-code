@@ -16,19 +16,19 @@ const memoire = (e: Etat) => e.boss!.memoire as unknown as Memoire;
 const PIC = 'pic-arctique', loin = { min: 0, max: 40, modifiable: false }, COINS: Case[] = [[1, 16], [16, 16], [1, 9], [16, 9]];
 const pains = (e: Etat) => e.combattants.filter(c => c.vivant && c.monstre === 'pain-de-glace');
 const etourdi = (e: Etat, id: string) => C(e, id).etats.some(x => x.etat === 'etourdi');
-/** Un Pic paisible (sans sort ni Pas) et `n` artisans solides, un par coin ; les braseros sont repoussés tout au nord. */
-const face = (n = 1): Etat => {
+/** Un Pic paisible (sans sort ni Pas) et `n` artisans solides, un par coin ; les braseros sont repoussés tout au nord. `ouverture` : à partir de 0, ils jouent après lui. */
+const face = (n = 1, ouverture = 900): Etat => {
   const g = combat.groupeBoss({ ...FICHE, sorts: [], pas: 0, gardes: [] } as BossDef, 1);
   g[0]!.case = [8, 5];
   const e = mk({
     lignes: grille(18, 18), departsA: COINS, graine: 6, boss: PIC, prets: g,
     artisans: Array.from({ length: n }, (_, i) => ({
-      id: 'abcd'[i]!, niveau: 104, case: COINS[i]!, equipement: { victuailles: 9000, ouverture: 900 - 100 * i }, sorts: [
+      id: 'abcd'[i]!, niveau: 104, case: COINS[i]!, equipement: { victuailles: 9000, ouverture: ouverture ? ouverture - 100 * i : 0 }, sorts: [
         Sp({ id: 'coup', cm: 1, rayon: loin, element: 'T', effets: [D(100, 'T')] }), Sp({ id: 'flamme', cm: 1, rayon: loin, element: 'F', effets: [D(100, 'F')] })
       ]
     }))
   });
-  memoire(e).braseros.forEach((b, i) => { b.case = [i * 8, 0]; });
+  memoire(e).braseros.forEach((b, i) => { b.case = [i * 8, 0]; const o = e.sol.find(x => x.id === b.objet)!; o.case = b.case; o.cases = [b.case]; });
   return e;
 };
 const manche = (e: Etat, n: number) => { const evs = []; while (e.manche < n && e.phase === 'combat') evs.push(...passer(e)); return evs; };
@@ -89,12 +89,13 @@ describe('le givre', () => {
     }
   });
   test('qui ne fait rien gèle et perd un tour, jamais deux de suite', () => {
-    const e = face();
+    const e = face(1, 0);
     manche(e, 3);
     assert.ok(etourdi(e, 'a'));
     assert.equal(memoire(e).defis['service-minute'], false);
     manche(e, 4);
-    assert.deepEqual([memoire(e).givres.length, etourdi(e, 'a')], [0, false]);
+    jusqua(e, 'a');
+    assert.ok(C(e, 'a').cm > 0, 'le givre revient, mais il a tout ce tour pour s\'en défaire');
   });
   test('se réchauffer, ou finir son tour près d\'un brasero : rien ne gèle', () => {
     for (const comment of ['mains', 'brasero']) {
@@ -111,17 +112,16 @@ describe('le givre', () => {
   test('un ami dégèle d\'un sort Flambée toute la chaîne, ou de ses mains un seul voisin', () => {
     for (const comment of ['flamme', 'mains']) {
       const e = face(3);
-      placer(e, { a: [2, 16], b: [5, 16], c: [6, 10] });
+      placer(e, { a: [6, 10], b: [2, 16], c: [5, 16] });
       manche(e, 2);
-      memoire(e).givres = ['a', 'b'];
+      memoire(e).givres = ['b', 'c'];
       manche(e, 3);
-      assert.ok(etourdi(e, 'a') && etourdi(e, 'b'));
-      e.indexActif = e.frise.indexOf('c');
-      C(e, 'c').cm = 9;
-      if (comment === 'flamme') L(e, 'c', 'flamme', [2, 16]);
-      else { C(e, 'c').case = [5, 15]; ok(combat.actionBoss(e as never, 'c', 'rechauffer')); }
-      assert.equal(etourdi(e, 'a'), comment === 'mains');
-      assert.equal(etourdi(e, 'b'), false);
+      jusqua(e, 'a');
+      assert.ok(etourdi(e, 'b') && etourdi(e, 'c'));
+      if (comment === 'flamme') L(e, 'a', 'flamme', [2, 16]);
+      else { C(e, 'a').case = [5, 15]; ok(combat.actionBoss(e as never, 'a', 'rechauffer')); }
+      assert.equal(etourdi(e, 'b'), comment === 'mains');
+      assert.equal(etourdi(e, 'c'), false);
     }
   });
   test('personne à réchauffer : le bouton le dit', () => {
@@ -144,7 +144,7 @@ describe('la chaîne du froid', () => {
       const d = de(manche(e, 3), 'degats').filter(x => x.cible === 'a' && clair(x.raison ?? '') === 'La chaîne éclate');
       assert.equal(d.length, n === 2 ? 1 : 0);
       assert.equal(memoire(e).defis['maillon-fort'], n !== 2);
-      if (n === 2) assert.equal(e.combattants.filter(c => c.vivant && c.id.startsWith('pain-')).length, 0);
+      if (n === 2) assert.equal(['pain-0', 'pain-1'].filter(id => C(e, id).vivant).length, 0);
     }
   });
   test('la menace est annoncée une manche avant, et disparaît quand un pain casse', () => {
@@ -153,7 +153,7 @@ describe('la chaîne du froid', () => {
     manche(e, 2);
     pain(e, 'pain-0', [11, 12]); pain(e, 'pain-1', [14, 12]);
     jusqua(e, 'a');
-    ok(combat.deplacer(e as never, 'a', [8, 13]));
+    ok(combat.deplacer(e as never, 'a', [9, 12]));
     assert.ok(e.boss!.annonces.some(x => x.id === 'chaine' && x.type === 'danger' && x.tour === 3));
     L(e, 'a', 'coup', [11, 12]);
     assert.ok(!e.boss!.annonces.some(x => x.id === 'chaine'));
@@ -163,11 +163,11 @@ describe('la chaîne du froid', () => {
 describe('les pains de glace', () => {
   test('ils arrivent à la manche 3 et s\'ouvrent à la 5 ; cassés avant, rien ne sort', () => {
     for (const casse of [false, true]) {
-      const e = face();
+      const e = face(1, 0);
       manche(e, 3);
       const p = pains(e)[0]!, ou = p.case!;
       assert.equal(pains(e).length, 1);
-      if (casse) { e.indexActif = e.frise.indexOf('a'); C(e, 'a').cm = 9; L(e, 'a', 'flamme', ou); if (p.vivant) L(e, 'a', 'flamme', ou); assert.ok(!p.vivant); }
+      if (casse) { memoire(e).geles = []; C(e, 'a').etats = []; jusqua(e, 'a'); p.victuailles = 1; L(e, 'a', 'flamme', ou); assert.ok(!p.vivant); }
       manche(e, 4);
       assert.equal(e.boss!.annonces.some(x => x.id === 'pains'), !casse);
       manche(e, 5);

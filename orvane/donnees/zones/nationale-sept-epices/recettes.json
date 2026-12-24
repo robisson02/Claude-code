@@ -1,0 +1,229 @@
+[
+  {
+    "id": "recette.cle-a-mollets",
+    "metier": "outilleur",
+    "niveau": 111,
+    "objet": "cle-a-mollets",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "liege-ronchon", "n": 2 },
+      { "objet": "sesame-ouvert", "n": 2 }
+    ],
+    "xp": 145
+  },
+  {
+    "id": "recette.chapeau-de-roux",
+    "metier": "couturier",
+    "niveau": 111,
+    "objet": "chapeau-de-roux",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ticket-pimente", "n": 4 },
+      { "objet": "girofle-tordu", "n": 2 },
+      { "objet": "anis-a-la-belle-etoile", "n": 4 },
+      { "objet": "toile-ciree", "n": 2 }
+    ],
+    "xp": 169
+  },
+  {
+    "id": "recette.tablier-de-bord",
+    "metier": "couturier",
+    "niveau": 112,
+    "objet": "tablier-de-bord",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "lentille-de-radar", "n": 3 },
+      { "objet": "gousse-boudeuse", "n": 2 },
+      { "objet": "cannelle-de-grand-chemin", "n": 2 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "graine-de-motard", "n": 1 },
+      { "objet": "fer-blanc-d-enjoliveur", "n": 2 }
+    ],
+    "xp": 220
+  },
+  {
+    "id": "recette.l-enjoliveur",
+    "metier": "orfevre",
+    "niveau": 110,
+    "objet": "l-enjoliveur",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "liege-ronchon", "n": 4 },
+      { "objet": "ticket-pimente", "n": 2 },
+      { "objet": "sesame-ouvert", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 168
+  },
+  {
+    "id": "recette.joint-de-melasse",
+    "metier": "orfevre",
+    "niveau": 108,
+    "objet": "joint-de-melasse",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "girofle-tordu", "n": 4 },
+      { "objet": "lentille-de-radar", "n": 2 },
+      { "objet": "sesame-ouvert", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 165
+  },
+  {
+    "id": "recette.ceinture-de-satiete",
+    "metier": "sabotier",
+    "niveau": 107,
+    "objet": "ceinture-de-satiete",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "gousse-boudeuse", "n": 4 },
+      { "objet": "liege-ronchon", "n": 2 },
+      { "objet": "sesame-ouvert", "n": 2 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 164
+  },
+  {
+    "id": "recette.sabots-de-frein",
+    "metier": "sabotier",
+    "niveau": 106,
+    "objet": "sabots-de-frein",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ticket-pimente", "n": 3 },
+      { "objet": "girofle-tordu", "n": 2 },
+      { "objet": "sesame-ouvert", "n": 2 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 162
+  },
+  {
+    "id": "recette.la-tuile",
+    "metier": "couturier",
+    "niveau": 112,
+    "objet": "la-tuile",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ergot-de-la-halle", "n": 2 },
+      { "objet": "lentille-de-radar", "n": 3 },
+      { "objet": "graine-de-motard", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "capsule-de-promo", "n": 2 }
+    ],
+    "xp": 195
+  },
+  {
+    "id": "recette.le-tablier-d-auvent",
+    "metier": "couturier",
+    "niveau": 112,
+    "objet": "le-tablier-d-auvent",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ergot-de-la-halle", "n": 2 },
+      { "objet": "gousse-boudeuse", "n": 4 },
+      { "objet": "graine-de-motard", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 195
+  },
+  {
+    "id": "recette.l-ergot-surdimensionne",
+    "metier": "orfevre",
+    "niveau": 112,
+    "objet": "l-ergot-surdimensionne",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ergot-de-la-halle", "n": 2 },
+      { "objet": "liege-ronchon", "n": 3 },
+      { "objet": "graine-de-motard", "n": 1 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 },
+      { "objet": "etiquette-decollee", "n": 2 }
+    ],
+    "xp": 195
+  },
+  {
+    "id": "recette.le-pilon-voyageur",
+    "metier": "outilleur",
+    "niveau": 112,
+    "objet": "le-pilon-voyageur",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ergot-de-la-halle", "n": 2 },
+      { "objet": "ticket-pimente", "n": 3 },
+      { "objet": "graine-de-motard", "n": 1 },
+      { "objet": "feuille-d-etain", "n": 2 },
+      { "objet": "film-etirable", "n": 2 }
+    ],
+    "xp": 195
+  },
+  {
+    "id": "recette.pain-d-epices-de-secours",
+    "metier": "cuisinier",
+    "niveau": 106,
+    "objet": "pain-d-epices-de-secours",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "epeautre-tetu", "n": 3 },
+      { "objet": "sesame-ouvert", "n": 2 },
+      { "objet": "girofle-tordu", "n": 1 }
+    ],
+    "xp": 139
+  },
+  {
+    "id": "recette.potage-prioritaire",
+    "metier": "cuisinier",
+    "niveau": 108,
+    "objet": "potage-prioritaire",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "sesame-ouvert", "n": 3 },
+      { "objet": "cepe-chapeaute", "n": 2 },
+      { "objet": "lentille-de-radar", "n": 1 }
+    ],
+    "xp": 142
+  },
+  {
+    "id": "recette.chili-con-caravane",
+    "metier": "cuisinier",
+    "niveau": 110,
+    "objet": "chili-con-caravane",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "sesame-ouvert", "n": 3 },
+      { "objet": "gousse-boudeuse", "n": 2 },
+      { "objet": "epeautre-tetu", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 168
+  },
+  {
+    "id": "recette.couteau-a-cran-d-arret-d-urgence",
+    "metier": "outilleur",
+    "niveau": 107,
+    "objet": "couteau-a-cran-d-arret-d-urgence",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "liege-ronchon", "n": 3 },
+      { "objet": "sesame-ouvert", "n": 3 },
+      { "objet": "feuille-d-etain", "n": 1 },
+      { "objet": "ticket-pimente", "n": 1 }
+    ],
+    "xp": 164
+  },
+  {
+    "id": "recette.collier-de-serrage",
+    "metier": "orfevre",
+    "niveau": 109,
+    "objet": "collier-de-serrage",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "girofle-tordu", "n": 2 },
+      { "objet": "anis-a-la-belle-etoile", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "lentille-de-radar", "n": 1 }
+    ],
+    "xp": 167
+  }
+]

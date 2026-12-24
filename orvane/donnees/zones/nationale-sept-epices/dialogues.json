@@ -1,0 +1,1298 @@
+[
+  {
+    "id": "cumin-faisant.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il est au bord de la route, le pouce en l'air, sous un soleil de plomb. Il a pris un coup de soleil. Sur le pouce.)",
+        "reponses": [{ "texte": "Tu fais du stop ? Dans un bouchon ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Depuis quatre jours ! Et ça marche très bien ! Lundi, un monsieur m'a pris tout de suite. On a parlé trois heures. Charmant. Je suis descendu… (Il montre le sol.) … ici.",
+        "reponses": [{ "texte": "Vous n'aviez pas bougé.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Mardi, une famille. Mercredi, une caravane, avec le café ! J'ai vu tout le pays, sans quitter ce platane. … Et hier, un marché nous a doublés. À PIED.",
+        "reponses": [{ "texte": "Un marché. À pied.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Deux pattes, un grand toit, des guirlandes ! Il nous a enjambés, très poliment. Trois pas, une pause. Trois pas, une pause. J'ai reçu deux poireaux. Il est parti du côté du Parking à Perte-de-Vue.",
+        "reponses": [{ "texte": "Et ta phrase importante ?", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "J'ai retrouvé un bout ! Avant « dîner », il y avait « très bien ». (Il compte sur ses doigts.) « Très bien dîner. » Ça ne suffit pas, mais on sent que ça vient.",
+        "reponses": [{ "texte": "Dis… pourquoi tu n'y vas pas à pied, toi aussi ?", "vers": "dit-6" }]
+      },
+      {
+        "id": "dit-6",
+        "texte": "(Il regarde la route. Il regarde ses pieds. Il regarde la route. C'est long.) … OH. (Il les remue.) Mais alors, je peux aller jusqu'aux Îles-Flottantes ! (Il est déjà loin.)",
+        "reponses": [{ "texte": "Ce sont des ÎLES !" }]
+      }
+    ]
+  },
+  {
+    "id": "cumin-faisant.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      { "id": "dit", "texte": "On arrive quand ?", "reponses": [{ "texte": "Où ça ?", "vers": "dit-2" }] },
+      {
+        "id": "dit-2",
+        "texte": "… Je sais plus. (Il balance ses pieds.) On est partis quand j'étais petit.",
+        "reponses": [{ "texte": "C'est quoi, toutes ces flèches, par terre ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Des flèches géantes, creusées dans le bitume. Elles montrent toutes le village.) Les grands, ils les ont suivies. Ils sont revenus. Ils les ont re-suivies. Ils sont re-revenus.",
+        "reponses": [
+          { "texte": "(Suivre les flèches.)", "vers": "dit-3-non-1" },
+          { "texte": "Et si ce n'étaient pas des flèches ?", "vers": "dit-4" }
+        ]
+      },
+      {
+        "id": "dit-4",
+        "texte": "C'est des PIEDS. De poule. (Il écarte trois doigts, et il les fait marcher sur la valise.) Une poule, ça marche les doigts devant. Je l'ai dit aux grands. Ils m'ont dit : finis ta glace.",
+        "reponses": [{ "texte": "Alors, elle est partie dans l'autre sens.", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "Vers la Patte-d'Oie. (Il lèche sa glace.) Moi, je crois qu'elle cherche quelqu'un. Partout où y avait un marché, elle s'assoit. Elle attend. Et puis elle se relève, et elle a l'air triste du toit.",
+        "reponses": [{ "texte": "(Suivre les doigts de pied.)" }]
+      },
+      {
+        "id": "dit-3-non-1",
+        "texte": "(Elles te ramènent sur la place du village, entre quatre trous carrés : des trous de piliers. C'est de LÀ que la halle est partie.)",
+        "reponses": [{ "texte": "(Revenir voir le petit.)", "vers": "dit-3" }]
+      }
+    ]
+  },
+  {
+    "id": "cumin-faisant.e4",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      { "id": "dit", "texte": "Ouvre la bouche. Dis « vroum ».", "reponses": [{ "texte": "Vroum ?", "vers": "dit-2" }] },
+      {
+        "id": "dit-2",
+        "texte": "Plus grave. (Il te tapote la coque. Enfin, l'épaule.) Bon moteur. Et tu veux entrer LÀ-DEDANS ? Elle est d'une humeur, en ce moment…",
+        "reponses": [{ "texte": "Elle est méchante ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Elle a des COURBATURES. Trois cents ans sans bouger, et d'un coup, dix lieues par jour ! Tu serais comment, toi ? (Il fouille dans sa caisse. Il en sort une clé énorme, qui sent le gingembre.) Clé à mollets. Trois tours sur la même patte, et tout se détend.",
+        "reponses": [{ "texte": "Et après ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Après, elle s'assied. (Il te tend la clé.) C'est tout ce qu'elle demande, la pauvre. S'asseoir quelque part où on a besoin d'elle.",
+        "reponses": [
+          { "texte": "(Prendre la clé à deux mains.)", "actions": [{ "type": "donner", "objet": "cle-a-mollets", "n": 1 }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cumin-faisant.e6",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(La place n'est plus une place de parking. C'est une place. Au milieu, la halle s'est assise. Elle remue encore un peu, pour retrouver son creux, comme une poule.)",
+        "reponses": [{ "texte": "Et ses pattes ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Elles redeviennent des piliers. Il ne faut pas regarder, ça la gêne. (Il tourne ses jumelles de l'autre côté, par délicatesse.) Les gens sortent des voitures. Ils achètent des melons. Je n'ai rien vu venir.",
+        "reponses": [{ "texte": "Et ta prévision, pour demain ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Demain, je prévois… (Il lève ses jumelles. Il les baisse. Il les essuie. Il les relève.) … Je ne sais pas. (Il s'assied dans l'herbe.) Je ne SAIS pas ! Ça peut être n'importe quoi ! … Qu'est-ce que c'est bon.",
+        "reponses": [{ "texte": "(Quelqu'un tire sur ta manche.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Le petit Carda-môme. Il a sa valise. Il a sa glace. Il lève les yeux.) « On arrive quand ? »",
+        "reponses": [{ "texte": "On est arrivés.", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "(Il ouvre la bouche. Il regarde la halle, les melons, les gens. Il la referme. Il n'avait pas prévu la suite. Bison-Fumé non plus.) … « On peut avoir une AUTRE glace ? »",
+        "reponses": [{ "texte": "(Acheter trois glaces.)", "actions": [{ "type": "terminer-quete", "quete": "cumin-faisant" }] }]
+      }
+    ]
+  },
+  {
+    "id": "tomber-dans-le-panneau.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il est parfaitement droit. C'est louche. Il a trois pieds, un couvercle en cuivre, et il retient sa respiration.)",
+        "reponses": [
+          { "texte": "(Le redresser quand même.)", "vers": "dit-non-1" },
+          { "texte": "Attention… Souris !", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Par réflexe, il sourit. Puis il comprend.) … FLASH ! (Tu ne vois plus que des ronds verts. Quand ils s'en vont, il court déjà, sur ses trois pieds, très au-dessus de la vitesse autorisée.)",
+        "reponses": [{ "texte": "Tu vas trop VITE !", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il s'arrête net. Il se prend en photo. Il repart.)",
+        "reponses": [{ "texte": "(Lui courir après. Mais pas trop vite.)" }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Il est chatouilleux. Il se mord le couvercle pour ne pas rire.)",
+        "reponses": [{ "texte": "Toi, tu n'es pas un panneau.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "tomber-dans-le-panneau.e4",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Tous les cinq ? (Elle sort un fil à plomb. Elle ferme un œil. Elle ouvre la bouche. Elle ne trouve rien à redire. Ça la gêne beaucoup.)",
+        "reponses": [{ "texte": "Il reste celui de la mer. Il penche encore un peu.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Elle lève la main pour le redresser. Du bout de la route arrive un petit vent, qui sent le sel. La main s'arrête.) … Non. Laisse-le.",
+        "reponses": [{ "texte": "Il penche de quatre degrés.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Je sais. Du côté de la mer. (Elle penche la tête, exactement pareil.) … Ça arrive aux gens bien.",
+        "reponses": [
+          { "texte": "(Pencher la tête aussi.)", "actions": [{ "type": "terminer-quete", "quete": "tomber-dans-le-panneau" }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "la-septieme-epice.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "La septième ? (Elle rajuste son col.) La coriandre. Évidemment. Droite, fraîche, et jamais un mot plus haut que l'autre.",
+        "reponses": [{ "texte": "Elle y est déjà. C'est la quatrième.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Alors, il en faut deux. Une de chaque côté. (Elle montre, avec les mains.) Sinon, le mélange penche.",
+        "reponses": [{ "texte": "… Merci. C'est très symétrique." }]
+      }
+    ]
+  },
+  {
+    "id": "la-septieme-epice.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "La septième ? La HARISSA !",
+        "reponses": [{ "texte": "Ce n'est pas une épice. C'est une purée.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "C'est à MOI que tu dis « purée » ? (Il pose un bol devant toi, si fort que la soupe fait des vagues.) Goûte ça, et répète !",
+        "reponses": [{ "texte": "(Goûter.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(C'est doux comme un nuage. Il guette ta tête, l'air terrible. Tu souris. Il rougit jusqu'aux oreilles.) … Bon. Je n'en sais rien, moi. Demande au garagiste, il met son nez partout.",
+        "reponses": [{ "texte": "C'était affreux. Merci." }]
+      }
+    ]
+  },
+  {
+    "id": "la-septieme-epice.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "La septième ? Le gingembre. (Il t'en glisse un morceau dans la poche.) Confit. J'en mets dans les moteurs, et ça ne tousse plus.",
+        "reponses": [{ "texte": "Et ça éternue, un moteur ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Jamais ! … Si, une fois. Quelqu'un avait renversé du poivre dans le réservoir. Il a éternué trois jours. On n'a jamais retrouvé le capot.",
+        "reponses": [{ "texte": "… Tu peux répéter ?", "vers": "dit-3" }]
+      },
+      { "id": "dit-3", "texte": "On n'a jamais retrouvé le capot.", "reponses": [{ "texte": "Non. Juste avant." }] }
+    ]
+  },
+  {
+    "id": "la-septieme-epice.e4",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Alors ? C'était quoi ? (Il a posé le bocal vide devant lui. Il le regarde tendrement. Son nez frémit.)",
+        "reponses": [
+          { "texte": "C'est la coriandre.", "vers": "dit-non-1" },
+          { "texte": "C'est le poivre.", "vers": "dit-2" },
+          { "texte": "C'est le gingembre.", "vers": "dit-non-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Le p… Le p… (Toute la place se couche par terre.) … ATCHOUM ! (Le couvercle saute. Le bocal n'était pas vide. Il était plein de poivre, fin comme de l'air.)",
+        "reponses": [{ "texte": "Voilà pourquoi tu ne finissais jamais le mot.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Le POIVRE ! … Mais alors… (Il s'assied sur un sac.) … je ne suis pas allergique à mon métier ?",
+        "reponses": [{ "texte": "Non. Juste à un septième.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Il rit. Il éternue. Il rit. Il se mouche dans son tablier, longtemps. Et cette fois, ce n'est pas le poivre.)",
+        "reponses": [{ "texte": "À tes souhaits, Papi.", "actions": [{ "type": "terminer-quete", "quete": "la-septieme-epice" }] }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Il attend. Son nez aussi.) … Non. Elle, elle ne me fait rien.",
+        "reponses": [{ "texte": "Regarde ton nez. Regarde le bocal.", "vers": "dit" }]
+      },
+      {
+        "id": "dit-non-2",
+        "texte": "(Il renifle.) Ça, c'est bon pour la gorge. Moi, c'est le nez.",
+        "reponses": [{ "texte": "Le nez. Justement.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "tout-vient-a-point.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(La file ne bouge pas. Alors, c'est le plat qui avance : de portière en portière, de main en main, par les toits ouvrants. Deux cents personnes. Personne ne goûte. Une dame ferme les yeux, c'est tout.)",
+        "reponses": [{ "texte": "Faites passer ! Attention à la sauce !", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Tout au bout, un monsieur, une petite table, une serviette autour du cou. Elle a un peu passé au soleil. Le plat se pose devant lui.) … C'est pour moi ? DÉJÀ ?",
+        "reponses": [{ "texte": "Le plat du jour. Avec un peu d'attente.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il goûte. Deux cents têtes sortent par les portières. Il mâche. Il prend son pain.) … C'est encore chaud. (Toute la file souffle en même temps. Les platanes se penchent.)",
+        "reponses": [{ "texte": "(Attendre qu'il ait fini.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Il sauce, lentement, jusqu'aux bords. Il plie sa serviette. Il cherche ses mots. Il les trouve.) … Et comme dessert, qu'est-ce qu'il y a ?",
+        "reponses": [
+          { "texte": "… Je vais demander.", "actions": [{ "type": "donner", "objet": "assiette-bien-saucee", "n": 1 }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tout-vient-a-point.e3",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "assiette-bien-saucee" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il t'arrache l'assiette des mains. Il la tourne vers la lumière.) Il a laissé quelque chose ?",
+        "reponses": [{ "texte": "Rien. Il a saucé.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Il a SAUCÉ ? (Devant, derrière, de profil.) Trois ans qu'il attend, et ça ne se plaint pas, et ça SAUCE ! Ah, bravo ! Ah, je m'en souviendrai !",
+        "reponses": [{ "texte": "Il demande ce qu'il y a comme dessert.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il ne dit rien. Il plante un clou dans le mur, au-dessus du fourneau. Il y accroche l'assiette. Sans la laver.) … De la semoule au lait. DEMAIN. Et qu'il ne compte pas sur la petite fleur.",
+        "reponses": [{ "texte": "Il y aura une petite fleur ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "BIEN SÛR qu'il y aura une petite fleur ! SORS D'ICI ! (Il te remplit les poches de semoule.)",
+        "reponses": [
+          {
+            "texte": "(Sortir en criant que c'est affreux.)",
+            "actions": [{ "type": "terminer-quete", "quete": "tout-vient-a-point" }]
+          }
+        ]
+      },
+      {
+        "id": "attend",
+        "texte": "Elle est où, mon assiette ? (Il regarde sous la table. Il regarde sous toi.)",
+        "reponses": [{ "texte": "Encore un peu de patience." }]
+      }
+    ]
+  },
+  {
+    "id": "du-tac-au-tacot.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il conduit. Il a une valise pour s'asseoir, et un enjoliveur pour volant.) Vroum. Attention, on double !",
+        "reponses": [
+          { "texte": "Tu me donnes ton enjoliveur ?", "vers": "dit-non-1" },
+          { "texte": "(S'asseoir à l'arrière.)", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Ceinture ! (Tu attaches une ceinture qui n'existe pas. Il vérifie. Il démarre. Vous roulez longtemps, sans bouger d'un melon.)",
+        "reponses": [{ "texte": "… On arrive quand ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il freine. Il se retourne. Il a un sourire qui lui fait tout le tour de la gousse.) On est ARRIVÉS. (Il descend, il claque une portière, et il te tend le volant.) Tiens. J'en ai plus besoin.",
+        "reponses": [
+          { "texte": "Très belle conduite.", "actions": [{ "type": "donner", "objet": "enjoliveur-du-tacot", "n": 1 }] }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "C'est pas un enjoliveur. C'est mon VOLANT. (Il met le clignotant, et il te dépasse.)",
+        "reponses": [{ "texte": "Pardon, conducteur.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "du-tac-au-tacot.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Tu regardes sa ceinture. Il regarde que tu regardes sa ceinture.) … NON.",
+        "reponses": [{ "texte": "C'est pour un petit tacot en panne.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Et mon pantalon, il tient avec quoi ? Avec des COMPLIMENTS ? (Il grogne. Il défait la courroie d'une main. Il retient son pantalon de l'autre.) … Il est petit comment ?",
+        "reponses": [{ "texte": "Petit comme ça.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il ajoute un bocal d'olives. Puis deux. Puis une couverture. Toujours d'une seule main.) C'est pour la route. Et si tu dis à quelqu'un que je suis gentil, je nierai !",
+        "reponses": [
+          { "texte": "Personne ne me croirait.", "actions": [{ "type": "donner", "objet": "courroie-du-tacot", "n": 1 }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "du-tac-au-tacot.e3",
+    "entrees": [
+      {
+        "noeud": "dit",
+        "condition": {
+          "type": "et",
+          "conditions": [{ "type": "objet", "objet": "enjoliveur-du-tacot" }, { "type": "objet", "objet": "courroie-du-tacot" }]
+        }
+      },
+      { "noeud": "attend" }
+    ],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(L'enjoliveur : clic. La courroie : clac. Il cherche des yeux. Il s'arrête sur ton sandwich.) … Il ne manque plus que la salade.",
+        "reponses": [
+          { "texte": "(Donner sa feuille de salade.)", "vers": "dit-2" },
+          { "texte": "C'est MON sandwich.", "vers": "dit-non-1" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il la glisse sous le capot. Il tourne la manivelle. Rien. Encore. Rien.) Il a tout, et il ne veut pas. (Il colle l'oreille à la galette.) … Il demande où on va.",
+        "reponses": [{ "texte": "(Se pencher, et lui parler de la mer.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Un phare s'ouvre. Puis l'autre. Tout le tacot se met à trembler, de la salade au pare-chocs.) … VROUM !",
+        "reponses": [
+          {
+            "texte": "(Monter. Ne pas demander quand on arrive.)",
+            "actions": [
+              { "type": "terminer-quete", "quete": "du-tac-au-tacot" },
+              { "type": "donner", "objet": "taco-tacot", "n": 1 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Un phare du tacot se ferme. Juste un. Le gauche.)",
+        "reponses": [{ "texte": "… Bon. Bon, bon, bon.", "vers": "dit" }]
+      },
+      {
+        "id": "attend",
+        "texte": "Il me faut l'enjoliveur ET la courroie. Sans ça, il tourne en rond.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "nationale-sept-epices.guichet" }] },
+          { "texte": "J'y retourne." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bison-fume.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "cumin-faisant", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "nationale-sept-epices" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "(Il coche une case.) « Pourquoi plus rien ne roule. » Dix heures douze. Tu as deux minutes de retard sur mes prévisions.",
+        "reponses": [{ "texte": "Et la réponse ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Je ne l'ai pas. J'ai une carte. (Il la déplie. Il la déplie encore. Elle est rouge partout.) Tout commence là : le péage de Cédez-le-Potage. Trois Piments ont baissé la barrière. Ils ne savent plus comment ça se lève.",
+        "reponses": [{ "texte": "Et derrière ?", "vers": "offre-3" }]
+      },
+      {
+        "id": "offre-3",
+        "texte": "Derrière, c'est blanc. Plus personne n'est passé pour le dessiner. (Il replie la carte, dans le mauvais sens, comme tout le monde.) … Dans trois secondes, tu vas proposer d'y aller.",
+        "reponses": [
+          { "texte": "J'y vais.", "actions": [{ "type": "accepter-quete", "quete": "cumin-faisant" }] },
+          { "texte": "Eh bien non. Rien que pour te surprendre." }
+        ]
+      },
+      {
+        "id": "plus-tard",
+        "texte": "« Pourquoi plus rien ne roule. » (Il feuillette son carnet.) Tu es en avance. De plusieurs pages. Reviens, c'est déjà noté. (Après « Un plat qui se mange chaud », Les Purénées.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "« Pourquoi plus rien ne roule. » (Il feuillette son carnet.) Tu es en avance. De plusieurs pages. Reviens, c'est déjà noté. (Au niveau 102.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Jamais. J'annonce un bouchon, et tout le monde part plus tôt pour l'éviter. Tous. À la même minute. (Il soupire.) Les gens sont si prévisibles.",
+        "reponses": [{ "texte": "Et si c'était toi, le bouchon ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "(Il pose ses jumelles. Il les reprend. Il regarde très loin, très longtemps.) … Je n'avais pas prévu cette question.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "À tout à l'heure. Je sais, tu le savais." }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Sous une halle, depuis trois cents ans. Tous les samedis, on lui demandait : « Alors, ça marche, le marché ? »",
+        "reponses": [{ "texte": "Et ?", "vers": "bavardage-2-2" }]
+      },
+      {
+        "id": "bavardage-2-2",
+        "texte": "Un soir, un éclat est tombé sur le toit. Une voix criait dedans : « Bon marché ! Bon marché ! » (Il replie sa carte.) Elle a dû comprendre : « Bon. Marche ! »",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "À tout à l'heure. Je sais, tu le savais." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Pourquoi plus rien ne roule ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "cumin-faisant", "etat": "jamais" },
+                { "type": "niveau", "min": 102 },
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi plus rien ne roule ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "cumin-faisant", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi plus rien ne roule ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "cumin-faisant", "etat": "jamais" },
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 102 } }
+              ]
+            }
+          },
+          { "texte": "Tu ne te trompes jamais ?", "vers": "bavardage-1" },
+          { "texte": "Il y avait un marché, ici ?", "vers": "bavardage-2" },
+          { "texte": "À tout à l'heure. Je sais, tu le savais." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Tu vas me dire que ce n'est pas fini. (Il attend.) … Voilà. Je coche.",
+        "reponses": [
+          { "texte": "Tu ne te trompes jamais ?", "vers": "bavardage-1" },
+          { "texte": "Il y avait un marché, ici ?", "vers": "bavardage-2" },
+          { "texte": "À tout à l'heure. Je sais, tu le savais." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Vert partout, sauf le paprika ! (Il taille son crayon vert. Il est tout neuf. Il n'avait jamais servi. Il le taille très, très doucement.)",
+        "reponses": [
+          {
+            "texte": "Pourquoi plus rien ne roule ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "cumin-faisant", "etat": "jamais" },
+                { "type": "niveau", "min": 102 },
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi plus rien ne roule ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "cumin-faisant", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi plus rien ne roule ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "cumin-faisant", "etat": "jamais" },
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 102 } }
+              ]
+            }
+          },
+          { "texte": "Tu ne te trompes jamais ?", "vers": "bavardage-1" },
+          { "texte": "Il y avait un marché, ici ?", "vers": "bavardage-2" },
+          { "texte": "À tout à l'heure. Je sais, tu le savais." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Bonjour. Je t'attendais à dix heures dix. (Il regarde le soleil.) Dix heures douze. … Ça bouchonne un peu, dans les jambes ?",
+        "reponses": [
+          {
+            "texte": "Pourquoi plus rien ne roule ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "cumin-faisant", "etat": "jamais" },
+                { "type": "niveau", "min": 102 },
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi plus rien ne roule ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "cumin-faisant", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi plus rien ne roule ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "cumin-faisant", "etat": "jamais" },
+                { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 102 } }
+              ]
+            }
+          },
+          { "texte": "Tu ne te trompes jamais ?", "vers": "bavardage-1" },
+          { "texte": "Il y avait un marché, ici ?", "vers": "bavardage-2" },
+          { "texte": "À tout à l'heure. Je sais, tu le savais." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "papi-rika.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "la-septieme-epice", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "nationale-sept-epices" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Chut ! Personne n'a remarqué ! La septième a disparu, et son NOM avec. Je l'ai sur le bout de la langue. Et dès que je vais le dire… le… le… ATCHOUM ! … Voilà. Reparti.",
+        "reponses": [{ "texte": "Quelqu'un doit bien s'en souvenir.", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Demande autour de toi, ils en mangent tous les jours ! (Il serre contre lui un bocal vide, bien fermé.) C'était le sien. Je n'ose plus l'ouvrir. Ça me fait… ça me fait… (Il s'accroche au comptoir.) … de la peine.",
+        "reponses": [
+          { "texte": "Je mène l'enquête.", "actions": [{ "type": "accepter-quete", "quete": "la-septieme-epice" }] },
+          { "texte": "J'aime bien six." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Chut ! (Il te met un doigt sur la bouche. Il est au curcuma.) Pas si fort ! Reviens quand tu sauras mieux compter. Ou moins bien. (Au niveau 105.)",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Tout. Même la poussière de la route. Rien qu'à la langue, je sais d'où viennent les gens. (Il touche ta manche, il goûte son doigt.) … Tu as marché dans de la purée, toi.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "À tes souhaits, d'avance." }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Jamais de la vie ! J'éternue quand j'ouvre la boutique. Quand je la ferme, plus rien. (Il baisse la voix.) Et si je devenais allergique à mon métier ?",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "À tes souhaits, d'avance." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "Sept-épices ? J'en compte six.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "la-septieme-epice", "etat": "jamais" }, { "type": "niveau", "min": 105 }]
+            }
+          },
+          {
+            "texte": "Sept-épices ? J'en compte six.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-septieme-epice", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 105 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "nationale-sept-epices.etal" }] },
+          { "texte": "Tu goûtes vraiment tout ?", "vers": "bavardage-1" },
+          { "texte": "Tu as un rhume ?", "vers": "bavardage-2" },
+          { "texte": "À tes souhaits, d'avance." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Alors ? C'était quoi ? Dis-le vite, avant que… avant que… (Il ferme les yeux.) … Non. C'est passé.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "nationale-sept-epices.etal" }] },
+          { "texte": "Tu goûtes vraiment tout ?", "vers": "bavardage-1" },
+          { "texte": "Tu as un rhume ?", "vers": "bavardage-2" },
+          { "texte": "À tes souhaits, d'avance." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Des clients ! À pied ! Avec des PANIERS ! (Il éternue de joie. Le premier rang change de couleur.) … Pardon. C'est du paprika. Ça part au troisième lavage.",
+        "reponses": [
+          {
+            "texte": "Sept-épices ? J'en compte six.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "la-septieme-epice", "etat": "jamais" }, { "type": "niveau", "min": 105 }]
+            }
+          },
+          {
+            "texte": "Sept-épices ? J'en compte six.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-septieme-epice", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 105 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "nationale-sept-epices.etal" }] },
+          { "texte": "Tu goûtes vraiment tout ?", "vers": "bavardage-1" },
+          { "texte": "Tu as un rhume ?", "vers": "bavardage-2" },
+          { "texte": "À tes souhaits, d'avance." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Du cumin de la plaine, du curcuma de la… de la… (Il ferme les yeux. Toute la place ferme les yeux.) … Non. C'est passé. De la colline.",
+        "reponses": [
+          {
+            "texte": "Sept-épices ? J'en compte six.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "la-septieme-epice", "etat": "jamais" }, { "type": "niveau", "min": 105 }]
+            }
+          },
+          {
+            "texte": "Sept-épices ? J'en compte six.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-septieme-epice", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 105 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "nationale-sept-epices.etal" }] },
+          { "texte": "Tu goûtes vraiment tout ?", "vers": "bavardage-1" },
+          { "texte": "Tu as un rhume ?", "vers": "bavardage-2" },
+          { "texte": "À tes souhaits, d'avance." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "corie-andre.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "tomber-dans-le-panneau", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "nationale-sept-epices" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Justement ! (Elle montre le panneau « La mer ». Il montre le parking.) La Halle les a tous bousculés. Hier, j'ai conduit une famille à la plage. Ils ont étalé leurs serviettes place 42.",
+        "reponses": [{ "texte": "Et ils n'ont rien dit ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Ils ont trouvé que la marée était basse. … (Elle serre les dents.) Cinq panneaux penchent sur cette route. CINQ. Je les entends pencher, la nuit.",
+        "reponses": [
+          { "texte": "Je vais les remettre droits.", "actions": [{ "type": "accepter-quete", "quete": "tomber-dans-le-panneau" }] },
+          { "texte": "Je trouve que ça a du charme." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Par là. Mais tu penches encore trop pour y aller. Reviens d'aplomb. (Au niveau 103.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "voyages",
+        "texte": "Où va-t-on ?",
+        "reponses": [
+          {
+            "texte": "Au Grand Bouchon, par le bas-côté.",
+            "actions": [{ "type": "ble", "montant": -20 }, { "type": "voyager", "carte": "nationale-sept-epices.grand-bouchon" }],
+            "condition": { "type": "ble", "min": 20 }
+          },
+          {
+            "texte": "À l'Aire de Repas. Cinq minutes, pas plus.",
+            "actions": [{ "type": "ble", "montant": -20 }, { "type": "voyager", "carte": "nationale-sept-epices.aire-de-repas" }],
+            "condition": { "type": "ble", "min": 20 }
+          },
+          {
+            "texte": "À la Patte-d'Oie. Tout droit.",
+            "actions": [{ "type": "ble", "montant": -20 }, { "type": "voyager", "carte": "nationale-sept-epices.patte-d-oie" }],
+            "condition": { "type": "ble", "min": 20 }
+          },
+          { "texte": "Finalement, je reste." }
+        ]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Les panneaux, les virages, les moustaches. Un jour, j'ai voulu redresser un clocher. On m'a demandé de circuler. (Elle hausse une épaule. Puis l'autre, pour l'équilibre.)",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Repartir bien droit.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "La mer, c'est par où ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "tomber-dans-le-panneau", "etat": "jamais" },
+                { "type": "niveau", "min": 103 }
+              ]
+            }
+          },
+          {
+            "texte": "La mer, c'est par où ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "tomber-dans-le-panneau", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 103 } }
+              ]
+            }
+          },
+          { "texte": "On part en voyage ?", "vers": "voyages" },
+          { "texte": "Tu redresses vraiment tout ?", "vers": "bavardage-1" },
+          { "texte": "(Repartir bien droit.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Je ne dis rien. (Elle redresse une fourmi.) Je ne dis RIEN. … Il en reste combien ?",
+        "reponses": [
+          { "texte": "On part en voyage ?", "vers": "voyages" },
+          { "texte": "Tu redresses vraiment tout ?", "vers": "bavardage-1" },
+          { "texte": "(Repartir bien droit.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Tout est droit ! Les étals, la file, les gens dans la file ! (Elle recule pour admirer. Elle revient. Elle décale un melon.) Voilà.",
+        "reponses": [
+          {
+            "texte": "La mer, c'est par où ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "tomber-dans-le-panneau", "etat": "jamais" },
+                { "type": "niveau", "min": 103 }
+              ]
+            }
+          },
+          {
+            "texte": "La mer, c'est par où ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "tomber-dans-le-panneau", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 103 } }
+              ]
+            }
+          },
+          { "texte": "On part en voyage ?", "vers": "voyages" },
+          { "texte": "Tu redresses vraiment tout ?", "vers": "bavardage-1" },
+          { "texte": "(Repartir bien droit.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Tu penches. (Elle te redresse d'une main, sans lâcher les rênes.) Quatre degrés, à gauche. C'est le côté du cœur. Ça arrive aux gens bien.",
+        "reponses": [
+          {
+            "texte": "La mer, c'est par où ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "tomber-dans-le-panneau", "etat": "jamais" },
+                { "type": "niveau", "min": 103 }
+              ]
+            }
+          },
+          {
+            "texte": "La mer, c'est par où ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "tomber-dans-le-panneau", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 103 } }
+              ]
+            }
+          },
+          { "texte": "On part en voyage ?", "vers": "voyages" },
+          { "texte": "Tu redresses vraiment tout ?", "vers": "bavardage-1" },
+          { "texte": "(Repartir bien droit.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "harry-sa.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "tout-vient-a-point", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "nationale-sept-epices" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Pour un client. (Il essuie un verre, très fort.) Il a commandé le plat du jour. C'était il y a trois ans. Il est tout au bout de la file. On n'a jamais pu passer.",
+        "reponses": [{ "texte": "Et tu le refais tous les jours ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "TOUS les jours. Chaud. À midi. Et le soir, je le mange tout seul, en râlant. … Quoi ? C'est le plat du JOUR ! Je ne vais pas lui servir celui d'hier !",
+        "reponses": [
+          { "texte": "Donne. Je vais traverser.", "actions": [{ "type": "accepter-quete", "quete": "tout-vient-a-point" }] },
+          { "texte": "Il a peut-être grignoté, depuis." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Pas pour TOI. (Il le recouvre d'une cloche.) Reviens avec des bras plus solides, et moins de questions. (Au niveau 106.)",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "C'est une INSULTE ?",
+        "reponses": [{ "texte": "Non, un compliment.", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Tant mieux. (Il rajoute du miel, en claquant la cuillère.) Le piquant, je le garde pour la conversation.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "C'était affreux. J'en reprendrais bien." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Il est pour qui, ce plat, au bout du comptoir ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "tout-vient-a-point", "etat": "jamais" },
+                { "type": "niveau", "min": 106 }
+              ]
+            }
+          },
+          {
+            "texte": "Il est pour qui, ce plat, au bout du comptoir ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "tout-vient-a-point", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 106 } }
+              ]
+            }
+          },
+          { "texte": "C'est très doux, ce que tu cuisines.", "vers": "bavardage-1" },
+          { "texte": "C'était affreux. J'en reprendrais bien." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Il est midi. (Il soulève la cloche. Il la repose. Il la soulève.) Il est midi, et le plat est ENCORE LÀ ?",
+        "reponses": [
+          { "texte": "C'est très doux, ce que tu cuisines.", "vers": "bavardage-1" },
+          { "texte": "C'était affreux. J'en reprendrais bien." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Ça roule, ça roule, et qui va venir, maintenant ? (La salle est pleine. On fait la queue dehors.) … INSUPPORTABLE. Et cette odeur de pain chaud, d'où elle sort ? Pas de chez moi. Chez moi, ce serait meilleur.",
+        "reponses": [
+          {
+            "texte": "Il est pour qui, ce plat, au bout du comptoir ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "tout-vient-a-point", "etat": "jamais" },
+                { "type": "niveau", "min": 106 }
+              ]
+            }
+          },
+          {
+            "texte": "Il est pour qui, ce plat, au bout du comptoir ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "tout-vient-a-point", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 106 } }
+              ]
+            }
+          },
+          { "texte": "C'est très doux, ce que tu cuisines.", "vers": "bavardage-1" },
+          { "texte": "C'était affreux. J'en reprendrais bien." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Encore quelqu'un. Assieds-toi là. Pas là. LÀ. (Il pose devant toi un bol tout rond, tout doux, avec une petite fleur dessus.) Et ne dis pas merci, ça m'énerve.",
+        "reponses": [
+          {
+            "texte": "Il est pour qui, ce plat, au bout du comptoir ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "tout-vient-a-point", "etat": "jamais" },
+                { "type": "niveau", "min": 106 }
+              ]
+            }
+          },
+          {
+            "texte": "Il est pour qui, ce plat, au bout du comptoir ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "tout-vient-a-point", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 106 } }
+              ]
+            }
+          },
+          { "texte": "C'est très doux, ce que tu cuisines.", "vers": "bavardage-1" },
+          { "texte": "C'était affreux. J'en reprendrais bien." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jean-gembre.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "du-tac-au-tacot", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "nationale-sept-epices" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "(Il soulève la bâche. Un petit tacot en galette de maïs, les phares fermés.) Lui ? Il en a fait, des vacances. Et puis, un été, on n'est pas revenu le chercher.",
+        "reponses": [{ "texte": "Qu'est-ce qui lui manque ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Un enjoliveur, une courroie, une feuille de salade. (Il souffle sur le pare-brise. Il fait un rond avec sa manche.) Et une raison. Mais ça, je ne l'ai pas en stock.",
+        "reponses": [
+          { "texte": "Je vais lui trouver tout ça.", "actions": [{ "type": "accepter-quete", "quete": "du-tac-au-tacot" }] },
+          { "texte": "Il a surtout l'air délicieux." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Lui ? (Il remonte la bâche, comme une couverture.) Il dort. Reviens avec quelques lieues de plus dans les jambes. (Au niveau 108.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Elle avance tout droit, trois pas à la fois, et on voit d'avance où elle va poser la patte. Pousse-toi de là. Et tape trois fois sur la MÊME : le mollet lâche, et elle s'agenouille.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Repartir en marche avant.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Confit. Ça colle, ça chauffe, et quand ça casse, ça sent bon. Hier, avec le même morceau, j'ai réparé un essieu, un rhume et un mariage.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Repartir en marche avant.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "Et celui-là, sous la bâche ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "du-tac-au-tacot", "etat": "jamais" },
+                { "type": "niveau", "min": 108 },
+                { "type": "quete", "quete": "cumin-faisant", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Et celui-là, sous la bâche ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "du-tac-au-tacot", "etat": "jamais" },
+                { "type": "quete", "quete": "cumin-faisant", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 108 } }
+              ]
+            }
+          },
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "nationale-sept-epices.guichet" }] },
+          { "texte": "Comment arrête-t-on la Halle ?", "vers": "bavardage-1" },
+          { "texte": "Du gingembre, dans un moteur ?", "vers": "bavardage-2" },
+          { "texte": "(Repartir en marche avant.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "(Il parle tout bas, la main sur le capot.) Il écoute, tu sais. Dis-lui que ça avance.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "nationale-sept-epices.guichet" }] },
+          { "texte": "Comment arrête-t-on la Halle ?", "vers": "bavardage-1" },
+          { "texte": "Du gingembre, dans un moteur ?", "vers": "bavardage-2" },
+          { "texte": "(Repartir en marche avant.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Toute la route est repartie d'un coup ! (Il s'essuie les mains. Elles sont plus noires après.) Reste à décoincer les gens. Des mois sans sortir de voiture, ça grippe. J'en graisse quarante par jour.",
+        "reponses": [
+          {
+            "texte": "Et celui-là, sous la bâche ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "du-tac-au-tacot", "etat": "jamais" },
+                { "type": "niveau", "min": 108 },
+                { "type": "quete", "quete": "cumin-faisant", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Et celui-là, sous la bâche ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "du-tac-au-tacot", "etat": "jamais" },
+                { "type": "quete", "quete": "cumin-faisant", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 108 } }
+              ]
+            }
+          },
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "nationale-sept-epices.guichet" }] },
+          { "texte": "Comment arrête-t-on la Halle ?", "vers": "bavardage-1" },
+          { "texte": "Du gingembre, dans un moteur ?", "vers": "bavardage-2" },
+          { "texte": "(Repartir en marche avant.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Avance un peu. Stop. Recule. (Il pose l'oreille contre ton épaule.) Tu fais un petit bruit, à l'avant. C'est l'estomac. Rien de grave : c'est juste le plein à faire.",
+        "reponses": [
+          {
+            "texte": "Et celui-là, sous la bâche ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "du-tac-au-tacot", "etat": "jamais" },
+                { "type": "niveau", "min": 108 },
+                { "type": "quete", "quete": "cumin-faisant", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Et celui-là, sous la bâche ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "du-tac-au-tacot", "etat": "jamais" },
+                { "type": "quete", "quete": "cumin-faisant", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 108 } }
+              ]
+            }
+          },
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "nationale-sept-epices.guichet" }] },
+          { "texte": "Comment arrête-t-on la Halle ?", "vers": "bavardage-1" },
+          { "texte": "Du gingembre, dans un moteur ?", "vers": "bavardage-2" },
+          { "texte": "(Repartir en marche avant.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compagnon-du-tour-nationale-sept-epices.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Il lève le pouce. La route ne bouge pas. Il lève l'autre pouce.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      }
+    ]
+  },
+  {
+    "id": "petit-carda-mome.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Toujours au même endroit. Papa dit que c'est un phare. Moi, je dis que c'est quelqu'un qui cherche l'interrupteur.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Bientôt." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [{ "texte": "Tu as vu l'éclair, la nuit ?", "vers": "bavardage-1" }, { "texte": "Bientôt." }]
+      },
+      {
+        "id": "accueil",
+        "texte": "On arrive quand ?",
+        "reponses": [{ "texte": "Tu as vu l'éclair, la nuit ?", "vers": "bavardage-1" }, { "texte": "Bientôt." }]
+      }
+    ]
+  },
+  {
+    "id": "petit-carda-mome-arrive.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Vroum. … Vroum, vroum. (Il est assis sur sa valise. Il a trouvé un volant.)",
+        "reponses": [{ "texte": "(Regarder à droite, à gauche, et traverser.)" }]
+      }
+    ]
+  },
+  {
+    "id": "cinquieme-panneau.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "(Il ne bouge pas. Il ne bouge VRAIMENT pas.)", "reponses": [{ "texte": "Je file." }] }]
+  },
+  {
+    "id": "client-du-bout.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "Oh, je ne suis pas pressé.", "reponses": [{ "texte": "À bientôt !" }] }]
+  },
+  {
+    "id": "client-au-dessert.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "La semoule est pour demain. (Il lisse sa serviette. Il regarde passer les nuages.) C'est très bien, demain. Ça laisse le temps d'avoir faim.",
+        "reponses": [{ "texte": "Bonne attente !" }]
+      }
+    ]
+  },
+  {
+    "id": "tacot-sous-la-bache.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Un phare s'ouvre quand tu approches. Il se referme quand tu le regardes.)",
+        "reponses": [{ "texte": "(Remonter un peu la bâche. Il fait frais.)" }]
+      }
+    ]
+  }
+]

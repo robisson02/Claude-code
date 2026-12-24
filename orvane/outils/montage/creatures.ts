@@ -43,9 +43,11 @@ function multiplicateurs(role: Exclude<RoleMonstre, 'sbire'>, comportement: Comp
   if (role !== 'boss') m.v *= 1 + 0.3 * borner((20 - niveau) / 15, 0, 1);
   // Le rare sort seul : il vaut un groupe à lui tout seul.
   if (rare) { m.v = Math.min(1.9, m.v * 1.8); m.d *= 1.4; }
-  m.v = arrondi(m.v); m.d = arrondi(m.d);
   // L'XP paie l'effort : un monstre deux fois plus solide et plus fort rapporte à peu près le double.
   const effort = 0.3 + 0.7 * m.v * m.d;
+  // Passé le niveau 20, on porte rarement huit pièces faites pour soi : les bêtes en tiennent compte (`npm run simuler -- --equipement vrai`).
+  if (role !== 'boss') { const doux = 1 - 0.1 * borner((niveau - 19) / 10, 0, 1); m.v *= doux; m.d *= doux; }
+  m.v = arrondi(m.v); m.d = arrondi(m.d);
   return { ...m, xp: role === 'boss' ? 6 : arrondi(effort * (rare ? 1.8 : 1), 0.1), ble: role === 'boss' ? 8 : arrondi(effort * (rare ? 2.5 : 1), 0.1) };
 }
 
@@ -168,7 +170,7 @@ export function composerGroupes(monstres: MonstreDef[], zone: string, niveau: nu
       pris.push({ composition: mieux, poids: brigadeMin ? 3 : mieux.length === 1 ? 1 : 3, ...(brigadeMin ? { brigadeMin } : {}) });
     }
   };
-  choisir([1, 2, 3], POIDS_SEUL * 0.5, POIDS_SEUL * 0.98, 6);
+  choisir([1, 2, 3], POIDS_SEUL * 0.5, POIDS_SEUL * (niveau > 20 ? 0.88 : 0.98), 6);
   // Une bête trop lourde à deux sort seule.
   for (const id of ids) if (!usage.get(id)) { pris.push({ composition: [id], poids: 2 }); usage.set(id, 1); }
   choisir([4, 5], POIDS_SEUL * 1.7, POIDS_SEUL * 3, 3, 2);

@@ -172,6 +172,7 @@ export function acheterAuComptoir(compte: Compte, artisan: Artisan, ref: string,
     pousser(compte, def, combien, compte.monde.temps);
     recevoir(compte, artisan, creerObjets(ref, combien, graineNeuve(compte, `comptoir/${ref}`)));
     changement('comptoir', artisan);
+    signalerPour(compte, [artisan], { type: 'compteur', compteur: 'achats', n: 1 });
     return { ok: true };
   });
 }

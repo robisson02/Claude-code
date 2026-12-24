@@ -207,6 +207,7 @@
       "À la Réserve-Naturelle, mais les Phaco-pas-Cher les bradent. Rapporte-m'en quatre parts. (Au loin : « Par là ! ») … Pour une fois, ça aide.",
       "> J'y cours !", "> Cours toujours !"
     ],
+    "tot": "Si, si. Mais pas aujourd'hui. Reviens plus tard. (Au loin : « Tartine ! ») … C'est malin.",
     "encours": "(Il ouvre le bec. Il le referme. Il cherche une phrase sans danger.) … Hum.",
     "etapes": [
       { "faire": "rapporter part-de-gateau-sauvage x4 a marabout-de-ficelle",
@@ -225,14 +226,14 @@
           "À partir de midi ! J'avais juré à partir de midi ! (Dring.) Il était moins cinq. (Dring.) Enfin… sur celui-là.",
           "> Et il te reste combien ?",
           "Plus un Blé. Mais je ne suis plus jamais en retard. (Il baisse la voix.) Le plus drôle, c'est qu'à chaque réveil, il y avait un petit de plus pour rire avec elle.",
-          ">! Tu m'en donnes un ? | (Il te le tend. Dans les herbes, quelqu'un pouffe. Tu le lui rends, très vite.)", "> (Mettre les mains dans ses poches.)",
+          ">! Tu m'en donnes un ? | (Il te le tend. Dans les herbes, quelqu'un pouffe. Tu le lui rends, très vite.) | Garde-le. Garde-le bien.", "> (Mettre les mains dans ses poches.)",
           "Voilà, comme ça. J'en laisse dix à Léo, pour ses touristes. Je garde le petit : il retarde, on se comprend. Et je file au Marais-Chou. Tout y pousse, rien ne s'y vend !",
           "> Suis bien le chemin."
         ] },
       { "faire": "parler occasion-en-or",
         "dit": [
           "(Au bord du chemin, un arrosoir, avec un gros nœud rouge. Il est vraiment très joli.)",
-          ">! (Le prendre.) | (Dans les herbes, quelqu'un pouffe. Tu reposes l'arrosoir.)", "> (Passer.)",
+          ">! (Le prendre.) | (Dans les herbes, quelqu'un pouffe. Tu reposes l'arrosoir.) | (Lui remettre son nœud.)", "> (Passer.)",
           "(Un ballon. Rond. Tu n'as rien contre les ballons. Celui-là est même un très bon ballon.)",
           "> (Passer, mais moins vite.)",
           "(Il se met à pleuvoir. Juste au-dessus de toi. À trois pas, un parapluie.)",
@@ -240,14 +241,14 @@
           "(Une pelote de laine. Quelqu'un a écrit ton nom dessus, au crayon. Il y a une faute.)",
           "> (Passer, sans corriger.)",
           "(Plus rien. Juste un petit cœur en carton, planté dans l'herbe : « C'était le dernier. »)",
-          ">! (Demander s'il en reste derrière.) | (Un buisson tremble de bonheur. « Je vais voir ! » Tu te bouches les oreilles.)", "> (Passer quand même.)",
+          ">! (Demander s'il en reste derrière.) | (Un buisson tremble de bonheur. « Je vais voir ! » Tu te bouches les oreilles.) | (Attendre que le buisson se calme.)", "> (Passer quand même.)",
           "(Un silence vexé. Puis, très loin, du côté du Tohu-Baba, le rire repart. Un peu moins fort.)",
           "> (Souffler. Longtemps.)"
         ] },
       { "faire": "parler guy-mauve",
         "dit": [
           "(La clé est tout au bord de la caisse. Elle brille. On l'a posée un peu de travers, pour qu'on ait envie de la redresser.) Oui ?",
-          ">! (Prendre la clé.) | (Sous la caisse, un petit rire. Guy remet la clé au bord.) Pardon. Elle tient beaucoup à ce qu'on la laisse là.", "> Demande-moi si j'en ai besoin.",
+          ">! (Prendre la clé.) | (Sous la caisse, un petit rire. Guy remet la clé au bord.) Pardon. Elle tient beaucoup à ce qu'on la laisse là. | (Croiser les mains dans le dos.)", "> Demande-moi si j'en ai besoin.",
           "Si tu en as… (Il goûte le mot. Il ne l'avait jamais eu en bouche.) … Besoin ? Est-ce que tu en as besoin ?",
           "> Oui. Pour que ça s'arrête.",
           "Alors, ce n'est pas un coup de cœur. (Il prend la clé, et il la met dans ta main.) C'est la première fois que je donne quelque chose à quelqu'un qui va s'en servir.",
@@ -275,6 +276,7 @@
         "Dessous, dedans, puis partout. Elle a des nœuds du front jusqu'à la queue, et elle en a honte. Prends mon peigne à glaçage. Il faudrait la peigner.",
         "> TOUTE la girafe ? Bon.", "> J'ai sûrement mieux à faire."
       ],
+      "tot": "Au revoir ! … Non, pas déjà. Enfin, si. Repars d'abord, et on se dira bonjour après.",
       "encours": "Elle m'a pardonné ? Non : tu l'as peignée ? Non… Bonjour ! Voilà. C'est par là qu'on commence.",
       "etapes": [
         { "faire": "parler leo-part", "texte": "Demander à Léo Part où peut bien se cacher une girafe. Et lui emprunter ses trois escabeaux.",
@@ -289,11 +291,11 @@
         { "faire": "parler girafe-caramelisee", "texte": "Peigner la girafe sur la Piste de Vanille-Part, du front jusqu'à la queue. C'est long. C'est même tout l'intérêt.",
           "dit": [
             "(Une touffe d'herbe d'un mètre. Derrière, une girafe de six mètres, accroupie, les yeux fermés. Si elle ne te voit pas, tu ne la vois pas.)",
-            ">! Je te vois, tu sais. | (Elle ferme les yeux plus fort. Une goutte de caramel tombe.)", "> (Fermer les yeux aussi.)",
+            ">! Je te vois, tu sais. | (Elle ferme les yeux plus fort. Une goutte de caramel tombe.) | (Regarder ailleurs, poliment.)", "> (Fermer les yeux aussi.)",
             "(Un long moment. Puis un souffle de girofle, tout près. Elle a posé la tête sur ton épaule, avec tous ses nœuds.)",
             "> (Sortir le peigne.)",
             "(Premier escabeau : les pattes. Deuxième : le dos. Le soleil se couche, et se couche encore. On n'entend plus que le peigne.)",
-            ">! (Tirer un grand coup.) | (Elle se relève d'un bond, avec toi dessus. De là-haut, on voit jusqu'à la mer. Tu redescends, et tu t'excuses.)", "> (Un nœud après l'autre.)",
+            ">! (Tirer un grand coup.) | (Elle se relève d'un bond, avec toi dessus. De là-haut, on voit jusqu'à la mer. Tu redescends, et tu t'excuses.) | (Reprendre le peigne. Doucement.)", "> (Un nœud après l'autre.)",
             "(Troisième escabeau : la crinière. Le dernier nœud saute. Elle secoue la tête, elle brille, et se regarde longtemps dans une flaque de sirop.)",
             "> Magnifique. Même de face.",
             "(Elle rougit jusqu'aux cornes. Sur une girafe, ça prend un certain temps. Puis elle s'agenouille, une patte après l'autre, et elle attend.)",
@@ -309,6 +311,7 @@
         "Il y a une paille, là, au bord. Une très, très longue paille, qui s'en va dans les herbes. J'irais bien voir, mais qui surveillerait Hortense ?",
         "> Je vais suivre la paille.", "> J'en prendrais bien une gorgée."
       ],
+      "tot": "Chut ! Gérard dort. (Gérard est un glaçon.) Repasse quand il aura fini. Enfin, pas TOUT à fait fini.",
       "encours": "Trente et un, trente-deux… Tu as trouvé le bout ? Dépêche-toi, Gérard attrape chaud.",
       "etapes": [
         { "faire": ["visiter piste-de-vanille-part", "parler bout-de-la-paille"], "texte": "Suivre la paille par la Piste de Vanille-Part, à travers toute la savane, jusqu'au Kili-Mange-Gâteau. Et voir ce qui boit au bout.",
@@ -316,7 +319,7 @@
             "(La paille traverse la piste, passe sous un Gnou-gat qui dort, grimpe la pente, et s'enfonce dans la montagne. « Slurp », fait la montagne.)",
             "> … C'est le Kili qui boit ?",
             "(Tu poses la main sur la pente. Sèche comme un vieux biscuit. Un savarin, ça s'arrose tous les soirs. Ça fait longtemps que personne n'est monté.)",
-            ">! (Arracher la paille.) | (La montagne a un petit hoquet. Une cerise roule jusqu'à tes pieds. Tu remets la paille, sans faire de bruit.)", "> Tu avais juste soif.",
+            ">! (Arracher la paille.) | (La montagne a un petit hoquet. Une cerise roule jusqu'à tes pieds. Tu remets la paille, sans faire de bruit.) | (Lui tapoter la pente.)", "> Tu avais juste soif.",
             "(« Slurp », répond la montagne, tout doucement. Il lui faudrait du sirop. Beaucoup. Et des arrosoirs. Une bonne quatorzaine.)",
             "> Quatorze ? Je connais quelqu'un."
           ] },
@@ -350,13 +353,14 @@
         "Il s'est dit qu'un éléphondant, ça oublie. … Il faudrait refaire ce biscuit. Mais la recette, un Hippopotarte s'est assis dessus.",
         "> Je m'occupe du biscuit.", "> Le petit garçon pourrait y aller."
       ],
+      "tot": "(Il ne se retourne pas.) Pas maintenant. J'ai horreur des arrivées. Repasse, qu'on se dise au revoir.",
       "encours": "Il est toujours là ? (Il regarde ses chaussures.) … Oui. Bien sûr qu'il est toujours là.",
       "etapes": [
         { "faire": "rapporter recette-aplatie a tata-tin", "texte": "Soulever des Hippopotartes jusqu'à retrouver la recette du biscuit, puis la porter à Tata Tin.",
           "attend": "Il me manque la recette. Remarque, on peut commencer par goûter.",
           "dit": [
             "(Elle la prend à l'envers.) « Laisser refroidir. Sortir du four. Pétrir. » Enfin quelqu'un de sensé !",
-            ">! Ça se lit dans l'autre sens. | Mais non, regarde : ça commence par « Bon appétit ».", "> Tu peux m'en faire la moitié ?",
+            ">! Ça se lit dans l'autre sens. | Mais non, regarde : ça commence par « Bon appétit ». | C'est vrai que c'est poli.", "> Tu peux m'en faire la moitié ?",
             "La moitié ? Non. Je fais le biscuit entier, et après… (Elle le laisse tomber. Crac. Juste au milieu.) Voilà. C'est tout le métier.",
             "> Quel coup de main ! {donner demi-biscuit}"
           ] },
@@ -393,6 +397,7 @@
         "C'est un parasol. (Un temps.) Tu irais leur dire non, à ma place ? Bien fort. Je regarderai d'ici comment on fait.",
         "> Oui. … Tu vois, ça sert aussi.", "> Non. (Il applaudit. Il prend des notes.)"
       ],
+      "tot": "Oui. (Il hésite.) J'aurais bien un service à te demander, mais c'est trop tôt. Tu dis oui ?",
       "encours": "Vas-y, je regarde ! (Il a des jumelles toutes neuves. Cinq paires.)",
       "etapes": [
         { "faire": "tuer phaco-pas-cher x3", "texte": "Aller dire non à trois Phaco-pas-Cher, de la part de Guy Mauve. Bien fort. Il regarde." },
@@ -401,7 +406,7 @@
             "Magnifique ! Tu disais « non », et ils l'entendaient ! À moi. Demande-moi quelque chose. N'importe quoi.",
             "> Tu me donnes ton déjeuner ?",
             "Nnn… (Il devient tout rose.) Nnnoix ! Il y a des noix dedans. Bon appétit. (Il te le tend.) Encore !",
-            ">! Tu veux un arrosoir ? | OUI ! … Oh. (Il le range avec les autres.) Ça, c'était méchant.", "> Tu me portes jusqu'au Kili ?",
+            ">! Tu veux un arrosoir ? | OUI ! … Oh. (Il le range avec les autres.) Ça, c'était méchant. | Pardon. On recommence.", "> Tu me portes jusqu'au Kili ?",
             "NON ! (Un grand silence. Un oiseau s'envole. Guy se tâte les bras, les jambes.) … J'ai dit non. Et tu es encore là.",
             "> Bien sûr que je suis encore là.",
             "Alors, une dernière. Une difficile.",

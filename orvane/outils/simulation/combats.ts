@@ -11,11 +11,14 @@ export interface Issue { manches: number; gagne: boolean; bloque: boolean; perdu
 export interface Bilan { n: number; manches: number; defaites: number; perdu: number; tombes: number; bloques: number }
 export interface Cible { manches: [number, number]; perdu: [number, number]; defaites: number }
 
-/** BIBLE §5 : ce que doit coûter un groupe ordinaire, à niveau égal, à un artisan seul. */
+/** BIBLE §5 : ce que doit coûter un groupe ordinaire, à niveau égal, à un artisan seul, avec ce qu'on trouve vraiment en jeu. */
 export const CIBLE_GROUPE: Cible = { manches: [4, 6], perdu: [0.25, 0.4], defaites: 0.05 };
+/** Le même groupe pour l'artisan de référence, qui porte huit pièces faites pour lui : il s'en sort mieux, et c'est normal. */
+export const CIBLE_REFERENCE: Cible = { manches: [4, 6], perdu: [0.15, 0.35], defaites: 0.05 };
 /** Les vingt premiers niveaux, où l'on apprend : plus court et plus doux. */
 export const CIBLE_DEBUT: Cible = { manches: [2.5, 5.5], perdu: [0.12, 0.35], defaites: 0.05 };
-export const FIN_DU_DEBUT = 20;
+const FIN_DU_DEBUT = 20;
+export const cibleDe = (niveau: number, bienHabille: boolean): Cible => (niveau <= FIN_DU_DEBUT ? CIBLE_DEBUT : bienHabille ? CIBLE_REFERENCE : CIBLE_GROUPE);
 /** Un boss, seul, toutes classes confondues (src/combat/boss/GUIDE.md demande 90 % de victoires et 8 à 15 manches, avec le bouchevalier). */
 export const CIBLE_BOSS: Cible = { manches: [7, 15], perdu: [0.4, 0.95], defaites: 0.15 };
 const MANCHES_MAX = 60;

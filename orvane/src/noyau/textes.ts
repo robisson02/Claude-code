@@ -27,6 +27,14 @@ export function nombreCourt(n: number): string {
 
 export const pluriel = (n: number, singulier: string, plur = singulier + 's') => `${nombre(n)} ${Math.abs(n) > 1 ? plur : singulier}`;
 
+/** Un nom propre au milieu d'une phrase : « Le Vivaloup » → « le Vivaloup ». */
+export const dansLaPhrase = (nom: string): string => nom.replace(/^(Le|La|Les|Un|Une|Des)(?= )|^L(?=['’])/, a => a.toLowerCase());
+/** « à » devant un nom : « Le Petit Chapon » → « au Petit Chapon », « Les Coucous » → « aux Coucous », « La Mouette » → « à la Mouette ». */
+export const aQui = (nom: string): string => (/^Le /i.test(nom) ? 'au ' + nom.slice(3) : /^Les /i.test(nom) ? 'aux ' + nom.slice(4) : 'à ' + dansLaPhrase(nom));
+/** « de » devant un nom : « du Petit Chapon », « des Coucous », « de la Mouette », « d'Alba ». */
+export const deQui = (nom: string): string => (/^Le /i.test(nom) ? 'du ' + nom.slice(3) : /^Les /i.test(nom) ? 'des ' + nom.slice(4)
+  : /^(La |L['’])/.test(nom) || !/^[aeiouyhâàäéèêëîïôöùûüœæ]/i.test(nom) ? 'de ' + dansLaPhrase(nom) : "d'" + nom);
+
 export const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 
 /** « Ébauche » → « ebauche » (recherche, identifiants). */

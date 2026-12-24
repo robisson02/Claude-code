@@ -169,6 +169,8 @@ function creerActions(etat: Etat, l: { ev: Evenement[] }): ActionsBoss {
     retirerCase(objet) { if (etat.sol.some(o => o.id === objet && o.quoi === 'case-speciale')) retirerObjet(etat, objet, l.ev, 'boss'); },
     annoncer(a) {
       const annonce = { id: a.id, texte: typo(a.texte), cases: a.cases.map(copieCase), type: a.type, tour: etat.manche + Math.max(0, Math.round(a.dansTours) || 0) };
+      // Déjà affichée telle quelle : rien à redire (l'écran s'arrête sur chaque annonce).
+      if (etat.boss!.annonces.some(x => x.id === a.id && JSON.stringify(x) === JSON.stringify(annonce))) return;
       etat.boss!.annonces = [...etat.boss!.annonces.filter(x => x.id !== a.id), annonce];
       l.ev.push({ type: 'boss-annonce', annonce: copie(annonce) });
     },

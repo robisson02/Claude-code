@@ -149,7 +149,10 @@ export class VueCarte implements Terrain {
       for (const d of this.decors) {
         if (!d.haut) continue;
         const q = d.pose, x0 = q.x - q.piedX + q.w * 0.14, x1 = x0 + q.w * 0.72, y0 = q.y - q.h * 0.94, y1 = q.y - 14;
-        d.vise = d.gene ? 0.3 : pions.some(p => p.prof < q.prof && p.b.x + p.b.w * 0.7 > x0 && p.b.x + p.b.w * 0.3 < x1 && p.b.y + p.b.h * 0.85 > y0 && p.b.y + p.b.h * 0.3 < y1) ? 0.36 : 1;
+        // Plus il cache, plus il s'efface : un bout de chaussure ne suffit pas à rendre une maison fantôme
+        let cache = d.gene ? 1 : 0;
+        for (const p of pions) if (p.prof < q.prof && p.b.x + p.b.w * 0.7 > x0 && p.b.x + p.b.w * 0.3 < x1 && p.b.y + p.b.h * 0.3 < y1) cache = Math.max(cache, (p.b.y + p.b.h - y0) / p.b.h);
+        d.vise = cache <= 0.12 ? 1 : 1 - 0.64 * Math.min(1, (cache - 0.12) / 0.36);
       }
     }
     for (const d of this.decors) {

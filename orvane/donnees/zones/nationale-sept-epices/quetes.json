@@ -1,0 +1,209 @@
+[
+  {
+    "id": "cumin-faisant",
+    "nom": "Cumin faisant",
+    "type": "principale",
+    "zone": "nationale-sept-epices",
+    "niveau": 105,
+    "donneur": "bison-fume",
+    "prealables": [{ "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "faite" }],
+    "resume": "Plus rien ne roule sur la Nationale, et les marchés disparaissent l'un après l'autre. Bison-Fumé avait prévu les bouchons. Il n'avait pas prévu les empreintes.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Rouvrir la route à Cédez-le-Potage, en faisant lever la barrière à trois Piments-Péage.",
+        "objectifs": [{ "type": "tuer", "monstre": "piment-peage", "n": 3 }]
+      },
+      {
+        "id": "e2",
+        "texte": "À l'Aire de Repas, retrouver le Compagnon du Tour. Il fait du stop depuis quatre jours, et il en a vu passer, du monde.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-nationale-sept-epices" }],
+        "dialogue": "cumin-faisant.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Sur le Parking à Perte-de-Vue, relever les empreintes géantes. Quelqu'un les a regardées se faire : un tout petit, assis sur une valise.",
+        "objectifs": [{ "type": "parler", "pnj": "petit-carda-mome" }],
+        "dialogue": "cumin-faisant.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "À la Patte-d'Oie, demander à Jean Gembre de quoi ouvrir l'Antre-Marché. Et de quoi soigner des mollets.",
+        "objectifs": [{ "type": "parler", "pnj": "jean-gembre" }],
+        "dialogue": "cumin-faisant.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Entrer dans l'Antre-Marché, et mettre la Halle-à-Pattes à genoux. Le plus doucement possible.",
+        "objectifs": [{ "type": "donjon", "donjon": "antre-marche" }]
+      },
+      {
+        "id": "e6",
+        "texte": "Retourne voir Bison-Fumé.",
+        "objectifs": [{ "type": "parler", "pnj": "bison-fume" }],
+        "dialogue": "cumin-faisant.e6"
+      }
+    ],
+    "recompenses": {
+      "xp": 179500,
+      "ble": 5050,
+      "choix": [
+        { "objet": "chapeau-de-roux", "n": 1 },
+        { "objet": "l-enjoliveur", "n": 1 },
+        { "objet": "sabots-de-frein", "n": 1 }
+      ]
+    },
+    "chapitre": 16
+  },
+  {
+    "id": "tomber-dans-le-panneau",
+    "nom": "Tomber dans le panneau",
+    "type": "secondaire",
+    "zone": "nationale-sept-epices",
+    "niveau": 106,
+    "donneur": "corie-andre",
+    "prealables": [],
+    "resume": "Depuis que la Halle est passée, tous les panneaux de la Nationale montrent le parking. Même celui de la mer. Il y en a cinq à redresser, et Corie Andre les entend pencher la nuit.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Redresser quatre panneaux : aux Champs-Épicés, à l'Aire de Repas, à la Pause Pili-Pili et sur l'Itinéraire Bisque.",
+        "objectifs": [
+          { "type": "visiter", "carte": "nationale-sept-epices.champs-epices" },
+          { "type": "visiter", "carte": "nationale-sept-epices.aire-de-repas" },
+          { "type": "visiter", "carte": "nationale-sept-epices.pause-pili-pili" },
+          { "type": "visiter", "carte": "nationale-sept-epices.itineraire-bisque" }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Redresser le cinquième panneau, à Cédez-le-Potage. De loin, il a l'air droit. Trop droit.",
+        "objectifs": [{ "type": "parler", "pnj": "cinquieme-panneau" }],
+        "dialogue": "tomber-dans-le-panneau.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Le faux panneau s'est caché parmi ses collègues. Battre deux Radars-el-Hanout, pour en avoir le cœur net.",
+        "objectifs": [{ "type": "tuer", "monstre": "radar-el-hanout", "n": 2 }]
+      },
+      {
+        "id": "e4",
+        "texte": "Dire à Corie Andre que tout est droit. Ou presque.",
+        "objectifs": [{ "type": "parler", "pnj": "corie-andre" }],
+        "dialogue": "tomber-dans-le-panneau.e4"
+      }
+    ],
+    "recompenses": {
+      "xp": 48950,
+      "ble": 1350,
+      "objets": [{ "objet": "pain-d-epices-de-secours", "n": 3 }],
+      "titre": "Droit au but"
+    }
+  },
+  {
+    "id": "la-septieme-epice",
+    "nom": "La septième épice",
+    "type": "secondaire",
+    "zone": "nationale-sept-epices",
+    "niveau": 108,
+    "donneur": "papi-rika",
+    "prealables": [],
+    "resume": "Le mélange de Papi Rika n'a plus que six épices, et personne ne retrouve le nom de la septième. Chaque habitant en jure une différente : à toi de goûter, d'éternuer et de trancher.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Demander à Corie Andre le nom de la septième épice. Elle a l'esprit droit.",
+        "objectifs": [{ "type": "parler", "pnj": "corie-andre" }],
+        "dialogue": "la-septieme-epice.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Demander à Harry Sa, au Grand Bouchon. Avec des pincettes.",
+        "objectifs": [{ "type": "parler", "pnj": "harry-sa" }],
+        "dialogue": "la-septieme-epice.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Demander à Jean Gembre, à la Patte-d'Oie. On dit qu'il met son nez partout.",
+        "objectifs": [{ "type": "parler", "pnj": "jean-gembre" }],
+        "dialogue": "la-septieme-epice.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Retourner voir Papi Rika, à la Croisée-des-Cumins. Et se tenir un peu loin du bocal.",
+        "objectifs": [{ "type": "parler", "pnj": "papi-rika" }],
+        "dialogue": "la-septieme-epice.e4"
+      }
+    ],
+    "recompenses": { "xp": 48950, "ble": 1350, "objets": [{ "objet": "potage-prioritaire", "n": 2 }], "titre": "À vue de nez" }
+  },
+  {
+    "id": "tout-vient-a-point",
+    "nom": "Tout vient à point",
+    "type": "secondaire",
+    "zone": "nationale-sept-epices",
+    "niveau": 109,
+    "donneur": "harry-sa",
+    "prealables": [],
+    "resume": "Tout au bout de la file, un client attend son plat du jour depuis trois ans. Traverse le bouchon d'un bout à l'autre et sers-le encore chaud, sans renverser la sauce.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Faire sauter quatre Bouchons-bougons : ils bloquent la file depuis l'apéritif.",
+        "objectifs": [{ "type": "tuer", "monstre": "bouchon-bougon", "n": 4 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Traverser tout le bouchon avec le plat du jour, et le servir au client du bout de la file, sur l'Itinéraire Bisque. Sans renverser la sauce.",
+        "objectifs": [{ "type": "parler", "pnj": "client-du-bout" }],
+        "dialogue": "tout-vient-a-point.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter l'assiette à Harry Sa, au Grand Bouchon. Et poser la question du dessert, en se tenant près de la porte.",
+        "objectifs": [{ "type": "rapporter", "objet": "assiette-bien-saucee", "n": 1, "a": "harry-sa" }],
+        "dialogue": "tout-vient-a-point.e3"
+      }
+    ],
+    "recompenses": { "xp": 48950, "ble": 1350, "objets": [{ "objet": "chili-con-caravane", "n": 2 }], "titre": "Passe les plats" }
+  },
+  {
+    "id": "du-tac-au-tacot",
+    "nom": "Du tac au tacot",
+    "type": "secondaire",
+    "zone": "nationale-sept-epices",
+    "niveau": 111,
+    "donneur": "jean-gembre",
+    "prealables": [{ "type": "quete", "quete": "cumin-faisant", "etat": "faite" }],
+    "resume": "Au fond du garage dort un petit tacot en galette de maïs. Il lui manque trois pièces, perdues sur la route : un enjoliveur, une courroie, et une feuille de salade.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Trouver un enjoliveur. À la Croisée-des-Cumins, le petit Carda-môme en a un, et il s'en sert.",
+        "objectifs": [{ "type": "parler", "pnj": "petit-carda-mome-arrive" }],
+        "dialogue": "du-tac-au-tacot.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Trouver une courroie. Harry Sa, au Grand Bouchon, en a une très belle. Elle tient son pantalon.",
+        "objectifs": [{ "type": "parler", "pnj": "harry-sa" }],
+        "dialogue": "du-tac-au-tacot.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter les pièces à Jean Gembre, à la Patte-d'Oie. Pour la feuille de salade, on trouvera bien.",
+        "objectifs": [
+          { "type": "rapporter", "objet": "enjoliveur-du-tacot", "n": 1, "a": "jean-gembre" },
+          { "type": "rapporter", "objet": "courroie-du-tacot", "n": 1, "a": "jean-gembre" }
+        ],
+        "dialogue": "du-tac-au-tacot.e3"
+      }
+    ],
+    "recompenses": {
+      "xp": 48950,
+      "ble": 1350,
+      "objets": [{ "objet": "pain-d-epices-de-secours", "n": 3 }],
+      "titre": "Au quart de tour"
+    }
+  }
+]

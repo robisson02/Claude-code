@@ -17,18 +17,10 @@
           "texte": "Un couloir d'arrosoirs. Tu n'as pas de jardin. Au bout du couloir, tu te dis que tu pourrais en avoir un."
         },
         "groupes": [
-          ["code-barreaux", "baba-bouin"],
-          ["code-barreaux", "baba-bouin", "code-barreaux", "phaco-pas-cher"],
-          ["code-barreaux", "baba-bouin", "code-barreaux", "phaco-pas-cher", "phaco-pas-cher", "tete-de-gondole"],
-          [
-            "code-barreaux",
-            "baba-bouin",
-            "code-barreaux",
-            "phaco-pas-cher",
-            "phaco-pas-cher",
-            "tete-de-gondole",
-            "tete-de-gondole"
-          ]
+          ["code-barreaux", "gnou-gat"],
+          ["code-barreaux", "gnou-gat", "code-barreaux", "phaco-pas-cher"],
+          ["code-barreaux", "gnou-gat", "code-barreaux", "phaco-pas-cher", "phaco-pas-cher", "tete-de-gondole"],
+          ["code-barreaux", "gnou-gat", "code-barreaux", "phaco-pas-cher", "phaco-pas-cher", "tete-de-gondole", "tete-de-gondole"]
         ]
       },
       {
@@ -41,10 +33,10 @@
           "texte": "Un panier. Dans le panier, un panier. Dans le tout dernier, un petit mot : « Tu y es presque. »"
         },
         "groupes": [
-          ["tete-de-gondole", "phaco-pas-cher"],
-          ["tete-de-gondole", "phaco-pas-cher", "buffle-a-volonte", "code-barreaux"],
-          ["tete-de-gondole", "phaco-pas-cher", "buffle-a-volonte", "code-barreaux", "hippopotarte", "hippopotarte"],
-          ["tete-de-gondole", "phaco-pas-cher", "buffle-a-volonte", "code-barreaux", "hippopotarte", "hippopotarte", "gnou-gat"]
+          ["tete-de-gondole"],
+          ["tete-de-gondole", "buffle-a-volonte", "code-barreaux", "hippopotarte"],
+          ["tete-de-gondole", "buffle-a-volonte", "code-barreaux", "hippopotarte", "hippopotarte", "gnou-gat"],
+          ["tete-de-gondole", "buffle-a-volonte", "code-barreaux", "hippopotarte", "hippopotarte", "gnou-gat", "tete-de-gondole"]
         ]
       },
       {
@@ -57,17 +49,17 @@
           "texte": "Un broc. Un seul, sur une table, sous une lumière très douce. Tu n'as pas besoin d'un broc. Continue de te le dire."
         },
         "groupes": [
-          ["rupture-de-stock", "buffle-a-volonte", "buffle-a-volonte"],
-          ["rupture-de-stock", "buffle-a-volonte", "buffle-a-volonte", "code-barreaux"],
-          ["rupture-de-stock", "buffle-a-volonte", "buffle-a-volonte", "code-barreaux", "phaco-pas-cher", "code-barreaux"],
+          ["rupture-de-stock", "phaco-pas-cher"],
+          ["rupture-de-stock", "phaco-pas-cher", "code-barreaux", "phaco-pas-cher"],
+          ["rupture-de-stock", "phaco-pas-cher", "code-barreaux", "phaco-pas-cher", "code-barreaux", "tete-de-gondole"],
           [
             "rupture-de-stock",
-            "buffle-a-volonte",
-            "buffle-a-volonte",
+            "phaco-pas-cher",
             "code-barreaux",
             "phaco-pas-cher",
             "code-barreaux",
-            "tete-de-gondole"
+            "tete-de-gondole",
+            "baba-bouin"
           ]
         ]
       }

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "touffe-d-aie-des-ours",
+    "nom": "Touffe d'aïe-des-ours",
+    "metier": "cueilleur",
+    "niveau": 97,
+    "objet": "aie-des-ours",
+    "dessin": "touffe-d-aie-des-ours",
+    "repousse": 350,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "trou-a-truites-au-bleu",
+    "nom": "Trou à truites au bleu",
+    "metier": "pecheur",
+    "niveau": 99,
+    "objet": "truite-au-bleu",
+    "dessin": "trou-a-truites-au-bleu",
+    "repousse": 360,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "rocher-a-fleur-de-gel",
+    "nom": "Rocher à fleur de gel",
+    "metier": "saunier",
+    "niveau": 101,
+    "objet": "fleur-de-gel",
+    "dessin": "rocher-a-fleur-de-gel",
+    "repousse": 360,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "tronc-de-buche-glacee",
+    "nom": "Tronc de bûche glacée",
+    "metier": "bucheron",
+    "niveau": 103,
+    "objet": "buche-glacee",
+    "dessin": "tronc-de-buche-glacee",
+    "repousse": 370,
+    "quantite": [1, 3]
+  }
+]

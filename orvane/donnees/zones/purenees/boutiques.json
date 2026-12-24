@@ -1,0 +1,25 @@
+[
+  {
+    "id": "purenees.etal",
+    "nom": "L'étal de Marie-Foy Deveau",
+    "articles": [
+      { "objet": "pain-aux-noix-de-voyage" },
+      { "objet": "pain-surprise" },
+      { "objet": "bouillon-de-culture" },
+      { "objet": "retour-au-four" },
+      { "objet": "pain-d-altitude" },
+      { "objet": "garbure-a-cuillere-debout" },
+      { "objet": "gratin-du-premier-de-cordee" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "purenees.guichet",
+    "nom": "Le guichet d'Angèle Hure",
+    "articles": [{ "objet": "cle-mentine-givree" }],
+    "rachete": ["ressource"]
+  }
+]

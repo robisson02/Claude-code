@@ -65,7 +65,7 @@
       {
         "id": "dit-2-non-1",
         "texte": "(Le pont éclate de rire. Tout le monde s'accroche. Tu recules.)",
-        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit-2" }]
+        "reponses": [{ "texte": "Pardon. C'était tentant.", "vers": "dit-2" }]
       }
     ]
   },
@@ -94,7 +94,7 @@
       {
         "id": "dit-2-non-1",
         "texte": "(« Merci bien. » La terre remonte aussitôt, avec son écriteau. Tout est à refaire.)",
-        "reponses": [{ "texte": "Voyons…", "vers": "dit-2" }]
+        "reponses": [{ "texte": "(Remonter dessus.)", "vers": "dit-2" }]
       }
     ]
   },
@@ -126,11 +126,11 @@
         "texte": "Non. (Il te tend la clé.) Tiens. Ça va à quelqu'un qui sait creuser une question. Moi, je ne me creuse que l'appétit.",
         "reponses": [{ "texte": "Merci, chairif !", "actions": [{ "type": "donner", "objet": "cle-de-sous-sol", "n": 1 }] }]
       },
-      { "id": "dit-non-1", "texte": "Même pas. Elle les a astiqués.", "reponses": [{ "texte": "Je réessaie.", "vers": "dit" }] },
+      { "id": "dit-non-1", "texte": "Même pas. Elle les a astiqués.", "reponses": [{ "texte": "Astiqués ?", "vers": "dit" }] },
       {
         "id": "dit-non-2",
         "texte": "Qui ? J'étais assis devant. Elle m'avait même apporté une chaise.",
-        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit" }]
+        "reponses": [{ "texte": "Une chaise. Bien sûr.", "vers": "dit" }]
       }
     ]
   },
@@ -191,7 +191,7 @@
       {
         "id": "dit-3-non-1",
         "texte": "(Il réfléchit. « Miaou », dit-il. « Miaou », dit l'écho. Il te regarde : tu vois bien.)",
-        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit-3" }]
+        "reponses": [{ "texte": "Oui, oui. Je vois.", "vers": "dit-3" }]
       }
     ]
   },
@@ -257,7 +257,7 @@
       {
         "id": "dit-3-non-1",
         "texte": "(Il recule d'un pas. Le bouillon aussi.) Cherche encore.",
-        "reponses": [{ "texte": "Voyons…", "vers": "dit-3" }]
+        "reponses": [{ "texte": "(S'excuser auprès du bouillon.)", "vers": "dit-3" }]
       }
     ]
   },
@@ -335,7 +335,7 @@
       {
         "id": "dit-non-1",
         "texte": "(Il sursaute. Le pont entier sursaute. Il se rendort au vol.) … Cent vingt…",
-        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit" }]
+        "reponses": [{ "texte": "(Chuchoter :) Pardon.", "vers": "dit" }]
       }
     ]
   },
@@ -369,7 +369,7 @@
       {
         "id": "dit-non-1",
         "texte": "(Il rit. Il rit beaucoup.) Moi ! Et avec quel ventre ? Non, sérieusement : c'était qui ?",
-        "reponses": [{ "texte": "Voyons…", "vers": "dit" }]
+        "reponses": [{ "texte": "… Attends. Je reprends.", "vers": "dit" }]
       }
     ]
   },
@@ -403,7 +403,7 @@
       {
         "id": "dit-3-non-1",
         "texte": "(Un cornichon se lève. Tu reposes le friand. Le cornichon redescend.)",
-        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit-3" }]
+        "reponses": [{ "texte": "(Sourire au cornichon.)", "vers": "dit-3" }]
       }
     ]
   },
@@ -464,12 +464,12 @@
       },
       {
         "id": "plus-tard",
-        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Qui d'or dîne » (Les Monts d'Or).",
+        "texte": "Je la date. (Il te regarde de profil.) Toi, c'est encore tout frais. Reviens avec quelques couches de plus. (Après « Qui d'or dîne », Les Monts d'Or.)",
         "reponses": [{ "texte": "À bientôt !" }]
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 73, on en reparlera.",
+        "texte": "Je la date. (Il te regarde de profil.) Toi, c'est encore tout frais. Reviens avec quelques couches de plus. (Au niveau 73.)",
         "reponses": [{ "texte": "Je file." }]
       },
       {
@@ -667,7 +667,7 @@
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 75, on en reparlera.",
+        "texte": "Quel crochet ? (Il se met devant.) Il n'y a pas de crochet. Reviens quand je pourrai en parler. (Au niveau 75.)",
         "reponses": [{ "texte": "À bientôt !" }]
       },
       {
@@ -807,7 +807,7 @@
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 74, on en reparlera.",
+        "texte": "(L'écho ne répond pas. Elle non plus. Un long moment passe.) … Laisse reposer. On en reparlera. (Au niveau 74.)",
         "reponses": [{ "texte": "Je file." }]
       },
       {
@@ -952,7 +952,7 @@
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 77, on en reparlera.",
+        "texte": "Cinquante et un, cinquante-deux, cinquante… (Il te regarde. Il ferme les yeux.) … Un. Deux. Reviens plus tard. BEAUCOUP plus tard. (Au niveau 77.)",
         "reponses": [{ "texte": "À bientôt !" }]
       },
       {
@@ -1108,7 +1108,7 @@
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 79, on en reparlera.",
+        "texte": "Là-bas, c'est trop dangereux pour toi. (Il réfléchit.) Pour moi aussi, d'ailleurs. Reviens, on aura peur à deux. (Au niveau 79.)",
         "reponses": [{ "texte": "Je file." }]
       },
       {

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "antre-marche",
+    "zone": "nationale-sept-epices",
+    "nom": "L'Antre-Marché",
+    "niveau": 112,
+    "cle": "cle-a-mollets",
+    "porte": { "carte": "nationale-sept-epices.patte-d-oie" },
+    "salles": [
+      {
+        "carte": {
+          "id": "nationale-sept-epices.antre-marche-1",
+          "nom": "Le Rayon Crevé",
+          "pos": null,
+          "role": "salle",
+          "traits": ["grotte", "gouffre"],
+          "texte": "Des roues, des jantes, une flaque de mélasse. Quelqu'un a collé une rustine sur le mur. Le mur tient mieux qu'avant."
+        },
+        "groupes": [
+          ["coupon-jarret", "bouchon-bougon"],
+          ["coupon-jarret", "bouchon-bougon", "carda-mome", "clou-de-crevaison"],
+          ["coupon-jarret", "bouchon-bougon", "carda-mome", "clou-de-crevaison", "carda-mome", "radar-el-hanout"],
+          ["coupon-jarret", "bouchon-bougon", "carda-mome", "clou-de-crevaison", "carda-mome", "radar-el-hanout", "piment-peage"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "nationale-sept-epices.antre-marche-2",
+          "nom": "La Caisse Moins-de-Dix-Épices",
+          "pos": null,
+          "role": "salle",
+          "traits": ["rochers", "croisement"],
+          "texte": "Une caisse, et un seul règlement : moins de dix épices. Tu en as neuf sur toi. La dixième vient d'éternuer."
+        },
+        "groupes": [
+          ["blisterique", "carda-mome", "clou-de-crevaison"],
+          ["blisterique", "carda-mome", "clou-de-crevaison", "bouchon-bougon"],
+          ["blisterique", "carda-mome", "clou-de-crevaison", "bouchon-bougon", "carda-mome", "clou-de-crevaison"],
+          ["blisterique", "carda-mome", "clou-de-crevaison", "bouchon-bougon", "carda-mome", "clou-de-crevaison", "coupon-jarret"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "nationale-sept-epices.antre-marche-3",
+          "nom": "Le Marché Couvé",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "place"],
+          "texte": "De la paille, partout. Dedans, des étals roulés en boule, bien au chaud. Elle ne les a pas volés. Elle les COUVE."
+        },
+        "groupes": [
+          ["datte-limite", "carda-mome", "clou-de-crevaison"],
+          ["datte-limite", "carda-mome", "clou-de-crevaison", "bouchon-bougon"],
+          ["datte-limite", "carda-mome", "clou-de-crevaison", "bouchon-bougon", "blisterique", "blisterique"],
+          ["datte-limite", "carda-mome", "clou-de-crevaison", "bouchon-bougon", "blisterique", "blisterique", "clou-de-crevaison"]
+        ]
+      }
+    ],
+    "boss": "halle-a-pattes",
+    "sallesBoss": {
+      "id": "nationale-sept-epices.antre-marche-boss",
+      "nom": "Le Grand Nid-de-Poule",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 3008, "objets": [{ "objet": "ergot-de-la-halle", "n": 2 }], "titre": "À pied d'œuvre" },
+    "texte": "C'est là que la Halle se couche, le soir, tout au bout de la route. Devant la porte, un paillasson : quarante places, toutes vides. On entend ronfler. On entend aussi, tout doucement, une balance qui sonne."
+  }
+]
