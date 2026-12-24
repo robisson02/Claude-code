@@ -6,6 +6,7 @@
 
 Une recette est une fonction sans argument qui rend une Scene (ou une image) ; RECETTES = { nom: fonction }, où nom est :
   « <id du casting> »          un décor ou une récolte du pays ;  « <id>~2 », « <id>~3 »  d'autres dessins du même décor, tirés au sort sur les cartes ;
+  « <id du casting>--sec »    dans un pays marin, la version posée à terre d'un décor peint les pieds dans l'eau (src/rendu/pose.ts) ;
   « <zone>--<commun> »         la version du pays d'un décor commun (mur-pierres, haie, cloture, culture, colonne, torche, rochers…), avec ses « ~2 » aussi ;
   « secret-<zone>-<nom> »      le signe d'un secret.
 Un décor vraiment peint (art/images/decors/) l'emporte toujours ; un composé l'emporte sur le cousin teinté (plan_atlas.py).
@@ -325,7 +326,7 @@ def hauteurs(zone):
                 if c.get("haut"): hauts.setdefault(c["nom"], c["haut"])
     r = {x["id"]: hauts.get(x["id"]) or round(x.get("hauteur", 1) * CASE) for x in d.get("decors", [])}; r.update({x["id"]: min(hauts.get(x["id"]) or 154, 176) for x in d.get("recoltes", [])})
     import plan_atlas
-    return d, r, lambda n: r.get(n.split("~")[0]) or (260 if n.startswith(f"secret-{zone}-") else plan_atlas.haut_commun(n.split("~")[0].split("--")[1]) if n.startswith(zone + "--") else None)
+    return d, r, lambda n: r.get(n.split("~")[0].removesuffix("--sec")) or (260 if n.startswith(f"secret-{zone}-") else plan_atlas.haut_commun(n.split("~")[0].split("--")[1]) if n.startswith(zone + "--") else None)
 
 
 def _police(t): return ImageFont.truetype(glob.glob("/usr/share/fonts/**/DejaVuSans.ttf", recursive=True)[0], t)

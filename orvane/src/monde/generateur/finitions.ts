@@ -3,8 +3,9 @@ import type { CarteJouable } from '../../types/api';
 import { COMMUNS, MATIERE_PLANCHES, MATIERE_TAPIS, matiereDuPont, tirer } from './catalogue';
 import type { Ebauche } from './ebauche';
 import { aplanirEaux } from './formes';
-import { CASES, COINS, COTE, COTE_COINS, CU, CV, KU, KV, N, N_COINS, TOUR, UM, VM, VOISINES, caseDe, distance, indice, lisse, xDe, yDe } from './geometrie';
-import { ARENE, BORDURE, CHEMIN, EAU, GUE, MASSE, PLEIN, PONT, RANGS_MAX, RESERVE, SOL, SORTIE, STRUCTURE, VIDE } from './toile';
+import { mouiller } from './mer';
+import { CASES, COINS, COTE, COTE_COINS, CU, CV, KU, KV, N, N_COINS, TOUR, UM, VM, VOISINES, caseDe, distance, indice, indiceProche, lisse, xDe, yDe } from './geometrie';
+import { ARENE, BORDURE, CHEMIN, EAU, GUE, MASSE, MER, PLEIN, PONT, RANGS_MAX, RESERVE, SOL, SORTIE, STRUCTURE, VIDE } from './toile';
 import { distanceTrace } from './traces';
 
 const DIST = new Int16Array(N);
@@ -21,7 +22,7 @@ export function adoucirRelief(e: Ebauche): void {
       for (let k = i * 4; k < i * 4 + 4; k++) {
         const q = VOISINES[k]!;
         if (q < 0 || t.t[q] !== SOL || t.relief[i]! - t.relief[q]! < 2) continue;
-        if (t.a(i, RESERVE) && !t.a(q, RESERVE)) t.relief[q] = t.relief[i]! - 1; else t.relief[i] = t.relief[q]! + 1;
+        if (t.a(i, RESERVE) && !t.a(q, RESERVE | MER)) t.relief[q] = t.relief[i]! - 1; else t.relief[i] = t.relief[q]! + 1;
         change = true;
       }
     }
@@ -63,6 +64,7 @@ export function relierLeSol(e: Ebauche): void {
 function boucher(e: Ebauche, i: number): void {
   const { t, alea, cat } = e;
   if (t.dessus[i]) t.retirer(i);
+  if (t.a(i, MER)) { mouiller(e, i); return; }
   let eau = 0, vide = 0;
   for (let k = i * 4; k < i * 4 + 4; k++) { const q = VOISINES[k]!; if (q >= 0 && t.t[q] === EAU) eau++; if (q >= 0 && t.t[q] === VIDE) vide++; }
   if (eau >= 2) { t.t[i] = EAU; t.franche[i] = ''; return; }
@@ -349,7 +351,7 @@ export function exporter(e: Ebauche): CarteSansVie {
   return {
     id: ctx.id, nom: ctx.nom, zone: ctx.zone, role: ctx.role, largeur: COTE, hauteur: COTE,
     terrain: grille<(typeof TERRAIN)[number]>(i => TERRAIN[t.t[i]!]!, 'vide'),
-    matieres: grille(matiereDe, ''),
+    matieres: grille(matiereDe, ''), ...(CASES.some(i => t.t[i] === SOL && t.a(i, MER)) ? { flot: sols.eau } : {}), ...(e.traits.has('large') && e.traits.has('tourbillon') ? { remous: { case: caseDe(indiceProche(e.centre.u, e.centre.v)), rayon: 5.5 } } : {}),
     relief: grille(i => t.relief[i]!, 0),
     ...(melange.length ? { melange } : {}),
     decors: poses.map(p => ({

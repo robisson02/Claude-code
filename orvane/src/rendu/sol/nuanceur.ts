@@ -18,7 +18,7 @@ uniform vec4 uP0, uP1, uP2, uP3, uP4, uP5, uPF;
 uniform vec3 uT0, uT1, uT2, uT3, uT4, uT5, uTF, uTeinte;
 uniform vec2 uOrigine, uTaille;
 uniform vec4 uBornes;     // u min, u max, v min, v max du terrain, en cases
-uniform float uHaut, uBas, uPalier, uEauDouce, uRugueux, uDedans, uFranc, uPilotis;
+uniform float uHaut, uBas, uPalier, uEauDouce, uRugueux, uDedans, uFranc, uPilotis, uMer;
 varying vec2 outTexCoord;
 const float N = ${COTE_DONNEES}.0;
 const float DEC = ${DECALAGE_DONNEES}.0;
@@ -149,6 +149,7 @@ void main(void) {
   float w = uEauDouce > .5 ? onde.g + (bruit(c, 5.3).z - .5) * .35 : 0.;
   float mouille = partEau(c) * (1. - dur);
   float large = uEauDouce > .5 ? smoothstep(.5, 1.05, w) : .7;
+  large *= 1. - .45 * uMer;   // au large il n'y a plus de rive : le fond ne se voit pas
   vec3 eau = mix(sol * 1.30 + .05, sol * .84, large);
   float ecume = smoothstep(.045, .0, abs(w - .555 - .03 * b.r)) * uEauDouce * (1. - onde.b);
   eau = mix(eau, vec3(.96, .98, .97), ecume * .75);
@@ -168,7 +169,7 @@ void main(void) {
   col = dessus ? sol : flanc;
   // Grandes nappes de lumière tiède et froide : jamais deux coins de la même couleur
   float g1 = bruit(c + 3., 31.).r, g2 = bruit(c - 5., 17.).g;
-  col *= mix(vec3(.92, .97, 1.04), vec3(1.08, 1.03, .92), smoothstep(.3, .7, g1)) * (.89 + .22 * smoothstep(.25, .75, g2));
+  col *= mix(vec3(1.), mix(vec3(.92, .97, 1.04), vec3(1.08, 1.03, .92), smoothstep(.3, .7, g1)) * (.89 + .22 * smoothstep(.25, .75, g2)), 1. - .65 * uMer * mouille);
   col *= uTeinte;
   // Le vide avale ce qui s'enfonce
   float brume = 1. - touche;

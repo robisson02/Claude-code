@@ -23,6 +23,8 @@ export interface Apparence {
   selle?: Selle;
   /** Elle a des roues : elle tressaute au lieu de marcher. */
   roule?: boolean;
+  /** Une barque : la part de l'image sous le milieu de la coque, au ras de l'eau. Elle ne respire pas, elle roule et tangue. */
+  vogue?: number;
   /** Hauteur des hanches (part de l'image, depuis le bas), pour s'asseoir. */
   hanche?: number;
 }
@@ -134,6 +136,9 @@ export class Corps {
   get enCours(): Anim { return this.anim; }
 
   transparence(a: number): void { this.alphaVoulu = a; }
+  /** Sans son ombre : ce qui est posé dans une barque n'en jette pas sur l'eau. */
+  ombrer(oui: boolean): void { this.ombre.setVisible(oui); this.contact.setVisible(oui); }
+  montrer(oui: boolean): void { for (const o of [this.maille, this.devant, this.ombre, this.contact]) o?.setVisible(oui); }
   teinter(c: number): void { this.teinte = c; }
   /** Visé : le corps s'éclaire doucement, en cadence. */
   vise = false;
@@ -185,10 +190,16 @@ export class Corps {
       case 'apparition': { const m = p < 1 ? 1 - Math.pow(2, -9 * p) * Math.cos(p * 9) : 1; P.ex = m * (1 + 0.3 * (1 - p)); P.ey = m; P.alpha = part(p, 0, 0.25); P.eclat = 0.8 * (1 - p); break; }
       default:
     }
+    if (a.vogue) {
+      // La coque est raide : l'eau la berce, et elle lève un peu la proue quand on rame
+      const rame = this.anim === 'marche', c = (t - this.debut) / 1000 * this.cadence;
+      P.ex = P.ey = 1; P.gonfle = P.cis = P.jambe = 0; P.dy = H * (0.016 * Math.sin(w * 2.1) - (rame ? 0.03 * Math.abs(Math.sin(c * 5.2)) : 0));
+      P.rot = 0.02 * Math.sin(w * 1.4) + (rame ? 0.022 * Math.sin(c * 5.2) + 0.028 * (this.miroir ? -1 : 1) : 0);
+    }
     // Assis, le corps est posé par les hanches, les jambes pliées
     const s0 = this.assise, hanche = s0 ? a.hanche ?? 0.3 : 0;
     if (s0) P.rot += s0.penche;
-    const flotte = a.flotte && !s0 ? a.flotte + Math.sin(w * 1.9) * a.flotte * 0.25 : 0, haut = this.z + flotte - P.dy;
+    const flotte = a.flotte && !s0 ? a.flotte + Math.sin(w * 1.9) * a.flotte * 0.25 : a.vogue ? -a.vogue * H : 0, haut = this.z - P.dy + (a.vogue ? 0 : flotte);
     const X = (s0 ? s0.x : this.x) + P.dx, Y = (s0 ? s0.y : this.y - this.z - flotte) + P.dy, m = this.miroir ? -1 : 1, cos = Math.cos(P.rot), sin = Math.sin(P.rot), v = maille.vertices, { a: ga, b: gb } = this.grille;
     // Un point de l'image, déformé par la pose
     const poser = (u0: number, v0: number): void => {
@@ -218,7 +229,7 @@ export class Corps {
   get boite(): { x: number; y: number; w: number; h: number } {
     const q = this.vue, s = this.apparence.hauteur / q.h * this.echelle, m = this.miroir ? q.w - q.piedX : q.piedX;
     if (this.assise) return { x: this.assise.x - m * s, y: this.assise.y - q.h * s * (1 - (this.apparence.hanche ?? 0.3)), w: q.w * s, h: q.h * s };
-    return { x: this.x - m * s, y: this.y - this.z - (this.apparence.flotte ?? 0) - q.h * s, w: q.w * s, h: q.h * s };
+    return { x: this.x - m * s, y: this.y - this.z - (this.apparence.flotte ?? 0) - q.h * s * (1 - (this.apparence.vogue ?? 0)), w: q.w * s, h: q.h * s };
   }
   detruire(): void { this.fini?.(); this.fini = null; this.maille.destroy(); this.devant?.destroy(); this.ombre.destroy(); this.contact.destroy(); }
 }

@@ -18,9 +18,10 @@ export function pays(): Pays[] {
   return ordre.map(z => ({ id: z.id, nom: D.existe('zone', z.id) ? D.zone(z.id).nom : z.nom, niveaux: z.niveaux as [number, number] | null, bloc: z.bloc as [number, number] | null, lieux: cartes.get(z.id) ?? [] }));
 }
 
-/** Des îles dans le ciel et un fond de mer : ils n'ont pas de côte commune avec le continent. */
-export const FLOTTANT = 'iles-flottantes', ENGLOUTI = 'abyscuits';
-const TERRES = new Set(ordre.filter(z => z.bloc && z.id !== FLOTTANT && z.id !== ENGLOUTI).map(z => z.bloc!.join()));
+/** Des îles dans le ciel, un fond de mer et la pleine mer : ils n'ont pas de côte commune avec le continent. */
+export const FLOTTANT = 'iles-flottantes', ENGLOUTI = 'abyscuits', LARGE = 'mer-de-creme';
+export const aTerre = (id: string): boolean => id !== FLOTTANT && id !== ENGLOUTI && id !== LARGE;
+const TERRES = new Set(ordre.filter(z => z.bloc && aTerre(z.id)).map(z => z.bloc!.join()));
 const terre = (bx: number, by: number): boolean => TERRES.has(`${bx},${by}`);
 
 // --- Un tremblé qui ne dépend que de l'endroit : deux pays voisins ont exactement la même frontière -------------------------

@@ -5,13 +5,14 @@ import type { Case } from '../types/commun';
 import type { BiomeDef } from '../types/contenu';
 import { CameraCarte, DEBORD } from './camera';
 import { Calques } from './calques';
-import { PALIER, PLAN, caseEn, pointX, pointY, profondeur } from './constantes';
+import { CREUX, PALIER, PLAN, caseEn, hauteurDe, pointX, pointY, profondeur } from './constantes';
 import type { Apparence } from './creature';
 import { type DecorPose, creerOmbreRonde, imageDecor, ombresDecors, poserDecors } from './decors';
 import { creerPolice, ecrire } from './glyphes';
 import { type Image, atlasDe, chargerAtlas } from './images';
 import { type OptionsPion, Pion, type Terrain, texturePion } from './pion';
 import { SolPeint } from './sol/peintre';
+import { aFlot } from '../monde/chemins';
 
 export type Qualite = 'haute' | 'normale' | 'basse';
 export interface OptionsVue { qualite: Qualite; /** Pixels d'écran par pixel de page. */ densite: number }
@@ -59,7 +60,7 @@ export class VueCarte implements Terrain {
     v.sol = await SolPeint.peindre(scene, carte, { finesse: Math.min(finesse, Math.max(1.15, options.densite)), flancs: biome.flancs, dessus: () => ombresDecors(scene, v.poses) });
     if (v.detruite) { v.sol.detruire(); return v; }
     v.poserDecorsVus();
-    scene.cameras.main.setBackgroundColor(assombrir(biome.palette.ombre, 0.42));
+    scene.cameras.main.setBackgroundColor(biome.style === 'mer' ? assombrir(biome.palette.dominante, 0.94) : assombrir(biome.palette.ombre, 0.42));   // au large, l'horizon se perd dans la clarté
     return v;
   }
 
@@ -75,11 +76,15 @@ export class VueCarte implements Terrain {
 
   // --- Géométrie ---------------------------------------------------------------------------------------------------------
   relief(c: Case): number { return this.carte.relief[c[1]]?.[c[0]] ?? 0; }
-  hauteurCase(c: Case): number { return this.relief(c) * PALIER; }
+  hauteurCase(c: Case): number { return hauteurDe(this.carte, c[0], c[1]); }
+  /** Une case d'eau que l'on traverse en barque. */
+  flots(c: Case): boolean { return aFlot(this.carte, c[0], c[1]); }
   /** Centre d'une case à l'écran du monde, relief compris. */
   point(c: Case): { x: number; y: number } { return { x: pointX(c[0], c[1]), y: pointY(c[0], c[1]) - this.hauteurCase(c) }; }
   /** Case sous un point du monde (la plus haute d'abord), ou null hors du terrain. */
   caseEn(X: number, Y: number): Case | null {
+    const { flot, matieres } = this.carte, basse = flot ? caseEn(X, Y - CREUX) : null;
+    if (basse && matieres[basse[1]]?.[basse[0]] === flot) return basse;
     for (let r = 3; r >= 0; r--) { const c = caseEn(X, Y + r * PALIER); if (this.relief(c) === r && (this.carte.terrain[c[1]]?.[c[0]] ?? 'vide') !== 'vide') return c; }
     return null;
   }

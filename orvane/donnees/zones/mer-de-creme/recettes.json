@@ -1,0 +1,69 @@
+[
+  {
+    "id": "recette.pain-de-mie-lord",
+    "metier": "cuisinier",
+    "niveau": 32,
+    "objet": "pain-de-mie-lord",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "orge-perlee", "n": 3 },
+      { "objet": "thetard-infuse", "n": 2 },
+      { "objet": "thym-du-talus", "n": 1 }
+    ],
+    "xp": 50
+  },
+  {
+    "id": "recette.velou-the",
+    "metier": "cuisinier",
+    "niveau": 34,
+    "objet": "velou-the",
+    "quantite": 2,
+    "ingredients": [{ "objet": "thetard-infuse", "n": 2 }, { "objet": "thym-du-talus", "n": 2 }],
+    "xp": 44
+  },
+  {
+    "id": "recette.cocktail-de-cremevettes",
+    "metier": "cuisinier",
+    "niveau": 72,
+    "objet": "cocktail-de-cremevettes",
+    "quantite": 2,
+    "ingredients": [{ "objet": "cremevette-grise", "n": 3 }, { "objet": "laurier-sauce", "n": 2 }],
+    "xp": 82
+  },
+  {
+    "id": "recette.filet-a-l-anglaise",
+    "metier": "cuisinier",
+    "niveau": 116,
+    "objet": "filet-a-l-anglaise",
+    "quantite": 2,
+    "ingredients": [{ "objet": "filet-tres-chic", "n": 3 }, { "objet": "epeautre-tetu", "n": 2 }],
+    "xp": 126
+  },
+  {
+    "id": "recette.chapeau-melon",
+    "metier": "couturier",
+    "niveau": 74,
+    "objet": "chapeau-melon",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cremevette-grise", "n": 4 }, { "objet": "toile-ciree", "n": 2 }],
+    "xp": 84
+  },
+  {
+    "id": "recette.bottes-de-cuire",
+    "metier": "sabotier",
+    "niveau": 74,
+    "objet": "bottes-de-cuire",
+    "quantite": 1,
+    "ingredients": [{ "objet": "cremevette-grise", "n": 4 }, { "objet": "semelle-de-liege", "n": 2 }],
+    "xp": 84
+  },
+  {
+    "id": "recette.ordre-de-la-theiere",
+    "metier": "orfevre",
+    "niveau": 118,
+    "objet": "ordre-de-la-theiere",
+    "quantite": 1,
+    "ingredients": [{ "objet": "filet-tres-chic", "n": 4 }, { "objet": "feuille-d-etain", "n": 2 }],
+    "xp": 128
+  }
+]

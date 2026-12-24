@@ -119,11 +119,23 @@ def repetable(im, cote=512, droit=False, couture=True, plat=.7, trame=False):
 RACINE = Path(__file__).resolve().parents[2]
 
 
+def degrader(im, couleurs, grains=0):
+    """Repeint selon la clarté : des creux (première couleur) aux reflets (dernière) ; puis `grains` points de vanille, qui débordent d'un bord sur l'autre."""
+    a = np.asarray(im.convert("RGB")).astype(np.float32); l = a @ np.array([.3, .59, .11], np.float32); b, h = np.percentile(l, (3, 98)); t = np.clip((l - b) / (h - b), 0, 1)
+    c = np.array([[int(q[i:i + 2], 16) for i in (1, 3, 5)] for q in couleurs], np.float32); x = np.linspace(0, 1, len(c)); o = np.stack([np.interp(t, x, c[:, k]) for k in range(3)], -1)
+    n = im.width; y, x = np.mgrid[:n, :n]; r = np.random.default_rng(7)
+    for _ in range(grains):
+        d = np.hypot((x - r.uniform(0, n) + n / 2) % n - n / 2, (y - r.uniform(0, n) + n / 2) % n - n / 2); o *= 1 - (.72 * np.clip(r.uniform(1.1, 2.1) + .5 - d, 0, 1))[..., None]
+    return Image.fromarray((np.clip(o, 0, 255) + .5).astype(np.uint8))
+
+
 def une_zone(t):
     nom, fiche = t; im = repetable(Image.open(RACINE / "art/images/sols" / f"{nom}.png"), trame=True)
     if "joint" in fiche:                                  # le joint du motif vient sur le bord des cases (l'image se répète : on la fait tourner)
         c = im.width; k = .5 / fiche["periode"]; jx, jy = fiche["joint"]
         im = Image.fromarray(np.roll(np.asarray(im), (round((1 - k - jy) * c), round((k - jx) * c)), (0, 1)))
+    if "degrade" in fiche:
+        im = degrader(im, fiche["degrade"], fiche.get("grains", 0))
     im.save(RACINE / "public/ressources/sols" / f"{nom}.webp", quality=84, method=5)
     return nom
 

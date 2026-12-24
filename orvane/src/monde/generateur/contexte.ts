@@ -9,6 +9,8 @@ export interface SortiePlan {
   centre: number;
   /** Où une rivière franchit cette frontière (même repère), si les deux cartes en ont une. */
   riviere: number;
+  /** De l'autre côté, c'est le large : on y va en barque, pas à pied. */
+  mer?: true;
 }
 export interface PnjPlan { id: string; role: PnjDef['role']; case?: Case; regard?: Direction }
 export interface PassagePlan { passage: PassageDef; case?: Case; moyen: MoyenVoyage }

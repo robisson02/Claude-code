@@ -9,15 +9,17 @@ import type { Compagnon } from './compagnon';
 import { deFace } from './montures';
 
 /** Ce qu'un pion attend de la carte. */
-export interface Terrain { readonly scene: Phaser.Scene; hauteurCase(c: Case): number; /** Accélération des animations (1 = normale). */ readonly vitesse: number }
+export interface Terrain { readonly scene: Phaser.Scene; hauteurCase(c: Case): number; /** Accélération des animations (1 = normale). */ readonly vitesse: number; /** Une case d'eau que l'on traverse en barque. */ flots?(c: Case): boolean }
 export type CampPion = 'ami' | 'ennemi' | 'neutre';
-export interface OptionsPion { case: Case; camp?: CampPion; regard?: Direction; echelle?: number; nom?: string; /** Ce qu'il chevauche. */ monture?: Apparence | null }
+export interface OptionsPion { case: Case; camp?: CampPion; regard?: Direction; echelle?: number; nom?: string; /** Ce qu'il chevauche. */ monture?: Apparence | null; /** Sa barque, là où l'on navigue. */ nef?: Apparence | null }
 export interface Marqueur { fx: string; teinte?: number }
 /** Où l'emporte autre chose que ses jambes : décalage en unités monde, hauteur au-dessus du sol, taille, opacité ; `prof` : profondeur imposée. */
 export interface Envol { x?: number; y?: number; z?: number; taille?: number; alpha?: number; prof?: number }
 
 const UI = 'pion-ui', TEINTES: Record<CampPion, number> = { ami: 0x6cc4ff, ennemi: 0xff6a58, neutre: 0xffe6b0 };
 const BARRE = { l: 46, h: 7.5 };
+/** En barque, on va d'un bon train ; pour y monter ou en descendre, un petit saut ; et elle surgit en un clin d'œil. */
+const ALLURE_NEF = 1.5, SAUT = 15, SURGIR = 240;
 
 /** Côte à côte à l'écran, on se regarde de face plutôt que de dos. */
 export const directionVers = (de: Case, vers: Case): Direction => {
@@ -58,8 +60,14 @@ interface Trajet { de: Case; vers: Case; debut: number; duree: number; genre: 'm
 
 export class Pion {
   readonly corps: Corps;
-  /** La bête (ou l'engin) qui le porte. */
-  readonly monture: Corps | null = null;
+  /** La bête (ou l'engin) qui le porte à terre, et sa barque, sur l'eau. */
+  private readonly bete: Corps | null = null;
+  private readonly nef: Corps | null = null;
+  /** En barque. */
+  aFlot = false;
+  private embarque = -SURGIR;
+  /** Ce qui le porte en ce moment. */
+  get monture(): Corps | null { return this.aFlot ? this.nef : this.bete; }
   /** La mascotte à ses pieds : elle vit et disparaît avec lui. */
   compagnon: Compagnon | null = null;
   /** Allure des trajets à pied : 1,6 va 1,6 fois plus vite. */
@@ -91,7 +99,8 @@ export class Pion {
 
   constructor(readonly terrain: Terrain, readonly id: string, apparence: Apparence, o: OptionsPion) {
     const cle = texturePion(terrain.scene);
-    if (o.monture) this.monture = new Corps(terrain.scene, o.monture);
+    if (o.monture) this.bete = new Corps(terrain.scene, o.monture);
+    if (o.nef) { this.nef = new Corps(terrain.scene, o.nef); this.nef.montrer(false); }
     this.corps = new Corps(terrain.scene, apparence);
     this.corps.echelle = o.echelle ?? 1;
     this.case = o.case; [this.cx, this.cy] = o.case; this.camp = o.camp ?? 'neutre';
@@ -105,10 +114,25 @@ export class Pion {
   // --- Place et trajets -------------------------------------------------------------------------------------------------
   /** Qui marche : la monture, sinon lui. */
   private get porteur(): Corps { return this.monture ?? this.corps; }
-  private tourner(d: Direction): void { this.regard = d; this.monture?.regarder(deFace(d)); this.corps.regarder(this.monture ? deFace(d) : d); }
-  /** Assis sur la selle, il en suit les mouvements. */
-  private seller(): void { const m = this.monture; if (m) this.corps.assise = { ...m.siege, penche: m.enCours === 'marche' ? 0.05 * (deFace(this.regard) === 'SE' ? 1 : -1) : 0 }; }
+  private tourner(d: Direction): void { this.regard = d; this.bete?.regarder(deFace(d)); this.nef?.regarder(d); this.corps.regarder(this.monture && !this.aFlot ? deFace(d) : d); }
+  /** Assis sur la selle, il en suit les mouvements ; en barque, il rame. */
+  private seller(t = 0): void {
+    const m = this.monture; if (!m) return;
+    const sens = this.regard === 'SE' || this.regard === 'NE' ? 1 : -1;
+    this.corps.assise = { ...m.siege, penche: m.enCours !== 'marche' ? 0 : this.aFlot ? 0.02 + 0.085 * Math.sin(t / 170) : 0.05 * sens };
+  }
+  /** Au bord de l'eau, on change de monture : la barque surgit sous lui, la sienne l'attend à quai. */
+  private embarquer(oui: boolean): void {
+    if (!this.nef || oui === this.aFlot) return;
+    const marche = this.porteur.enCours === 'marche';
+    if (marche) void this.porteur.jouer('repos');
+    this.monture?.montrer(false); this.aFlot = oui; this.embarque = this.terrain.scene.time.now;
+    if (this.monture) this.monture.montrer(true); else this.corps.assise = null;
+    this.tourner(this.regard);
+    if (marche) void this.porteur.jouer('marche', { duree: 0 });
+  }
   private caler(): void {
+    if (this.nef) this.embarquer(!!this.terrain.flots?.([Math.round(this.cx), Math.round(this.cy)]));
     const { cx, cy, corps, monture } = this, x0 = Math.floor(cx), y0 = Math.floor(cy), h = this.terrain.hauteurCase([Math.round(cx), Math.round(cy)]);
     corps.x = pointX(cx, cy);
     corps.y = pointY(cx, cy) + 5 - (cx === x0 && cy === y0 ? h : this.hauteurEntre());
@@ -162,11 +186,17 @@ export class Pion {
     if (p >= 1 && v.fin) { const f = v.fin; v.fin = null; f(); }
   }
 
+  private allureVers(v: Case): number { return this.nef && this.terrain.flots?.(v) ? ALLURE_NEF : this.allure; }
+  /** D'une case à la suivante ; de la rive à la barque, on saute. */
+  private pas(de: Case, vers: Case, debut: number, duree: number, n = 1): Trajet {
+    const bord = !!this.nef && !!this.terrain.flots?.([Math.round(de[0]), Math.round(de[1])]) !== !!this.terrain.flots?.(vers);
+    return { de, vers, debut, duree: duree * n / this.terrain.vitesse, genre: 'marche', haut: bord ? SAUT : 0 };
+  }
   /** Marche le long d'un chemin (qui commence ou non par la case actuelle). `parCase` : millisecondes par case. */
   marcher(chemin: readonly Case[], parCase?: number): Promise<void> {
-    const pts = chemin.filter((c, i) => i > 0 || c[0] !== this.case[0] || c[1] !== this.case[1]), T = this.terrain.scene.time.now, d = (parCase ?? (pts.length > 3 ? 175 : 235) / this.allure) / this.terrain.vitesse;
+    const pts = chemin.filter((c, i) => i > 0 || c[0] !== this.case[0] || c[1] !== this.case[1]), T = this.terrain.scene.time.now;
     let de: Case = [this.cx, this.cy], quand = T;
-    const o: Trajet[] = pts.map(v => { const n = Math.hypot(v[0] - de[0], v[1] - de[1]) || 1, t: Trajet = { de, vers: v, debut: quand, duree: d * n, genre: 'marche', haut: 0 }; quand += d * n; de = v; return t; });
+    const o: Trajet[] = pts.map(v => { const n = Math.hypot(v[0] - de[0], v[1] - de[1]) || 1, t = this.pas(de, v, quand, parCase ?? (pts.length > 3 ? 175 : 235) / this.allureVers(v), n); quand += t.duree; de = v; return t; });
     if (o.length && this.porteur.enCours !== 'marche') void this.porteur.jouer('marche', { duree: 0 });
     return this.lancer(o);
   }
@@ -175,9 +205,8 @@ export class Pion {
   bifurquer(chemin: readonly Case[], parCase?: number): Promise<void> {
     const t = this.trajets[0];
     if (!t || t.genre !== 'marche') return this.marcher(chemin, parCase);
-    const d = (parCase ?? 175 / this.allure) / this.terrain.vitesse;
     let de = t.vers, quand = t.debut + t.duree;
-    const suite = chemin.filter((c, i) => i > 0 || c[0] !== de[0] || c[1] !== de[1]).map(v => { const s: Trajet = { de, vers: v, debut: quand, duree: d, genre: 'marche', haut: 0 }; quand += d; de = v; return s; });
+    const suite = chemin.filter((c, i) => i > 0 || c[0] !== de[0] || c[1] !== de[1]).map(v => { const s = this.pas(de, v, quand, parCase ?? 175 / this.allureVers(v)); quand += s.duree; de = v; return s; });
     return this.lancer([t, ...suite]);
   }
   /** Finit la case en cours et s'arrête. */
@@ -244,7 +273,7 @@ export class Pion {
 
   /** Une cible du sort qu'on s'apprête à lancer. */
   viser(oui: boolean): void { this.corps.vise = oui; }
-  transparence(a: number): void { this.alpha = a; this.corps.transparence(a); this.monture?.transparence(a); this.compagnon?.transparence(a); }
+  transparence(a: number): void { this.alpha = a; for (const c of [this.corps, this.bete, this.nef, this.compagnon]) c?.transparence(a); }
   /** Tout le corps, en unités monde. */
   get boite(): { x: number; y: number; w: number; h: number } {
     const b = this.corps.boite, m = this.monture?.boite; if (!m) return b;
@@ -267,7 +296,7 @@ export class Pion {
       if (q.genre === 'marche' && (this.cx !== q.vers[0] || this.cy !== q.vers[1])) this.tourner(directionVers([this.cx, this.cy], q.vers));
       const p = Math.min(1, k);
       this.cx = q.de[0] + (q.vers[0] - q.de[0]) * p; this.cy = q.de[1] + (q.vers[1] - q.de[1]) * p;
-      this.corps.z = q.genre === 'bond' ? Math.sin(Math.PI * p) * q.haut : 0;
+      this.corps.z = q.haut ? Math.sin(Math.PI * p) * q.haut : 0;
       if (k < 1) break;
       this.cx = q.vers[0]; this.cy = q.vers[1]; this.corps.z = 0;
       const dernier = this.trajets.length === 1, marchait = q.genre === 'marche';
@@ -276,7 +305,8 @@ export class Pion {
       if (dernier) { if (marchait && this.porteur.enCours === 'marche') void this.porteur.jouer('repos'); this.finir(); }
     }
     if (this.envol) this.voler(t); else if (bouge || this.trajets.length) this.caler();
-    if (this.monture) { this.monture.cadence = Math.sqrt(this.allure); this.monture.maj(t); this.seller(); } else this.corps.cadence = this.allure > 1 ? 1 + (this.allure - 1) * 0.55 : 1;
+    if (this.nef && this.aFlot && !this.envol) { const p = Math.min(1, (t - this.embarque) / SURGIR); this.nef.echelle = 0.55 + 0.45 * p * (2 - p); }
+    if (this.monture) { this.monture.cadence = this.aFlot ? 1 : Math.sqrt(this.allure); this.monture.maj(t); this.seller(t); } else this.corps.cadence = this.allure > 1 ? 1 + (this.allure - 1) * 0.55 : 1;
     this.corps.maj(t);
     this.compagnon?.maj(t, dt);
 
@@ -305,6 +335,6 @@ export class Pion {
   detruire(): void {
     if (this.detruit) return;
     this.detruit = true; this.trajets = []; this.finir(); this.envol?.fin?.(); this.envol = null; this.barreDeVie(null); this.marqueurs([]); this.etiquette(null); this.signal(null);
-    this.anneauSol.destroy(); this.fleche.destroy(); this.corps.detruire(); this.monture?.detruire(); this.compagnon?.detruire(); this.compagnon = null;
+    this.anneauSol.destroy(); this.fleche.destroy(); this.corps.detruire(); this.bete?.detruire(); this.nef?.detruire(); this.compagnon?.detruire(); this.compagnon = null;
   }
 }

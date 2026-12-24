@@ -456,8 +456,8 @@ export interface ZoneDef {
   ambiance?: string;
   /** Texte montré à la première arrivée. */
   texteArrivee: string;
-  /** Texte montré quand la zone est libérée. */
-  texteLiberee: string;
+  /** Texte montré quand la zone est libérée. Absent d'un pays sans boss : personne n'a rien à y rouvrir. */
+  texteLiberee?: string;
 }
 
 export interface DonjonDef {

@@ -44,7 +44,7 @@ export function lireZone(fichiers: ReadonlyMap<string, unknown>, voulues: readon
   const liste = <T>(n: string): T[] => (fichiers.get(`${n}.json`) as T[] | undefined) ?? [], z = fichiers.get('zone.json') as ZoneDef, l: string[] = [];
   const rubrique = (r: Rubrique, titre: string, lignes: () => string[]) => { if (voulues.includes(r)) l.push(`\n===== ${titre} =====`, ...lignes()); };
   rubrique('zone', z.nom.toUpperCase(), () => [
-    z.sousTitre, `Arrivée : ${z.texteArrivee}`, `Libérée : ${z.texteLiberee}`, ...z.cartes.map(c => `  ${c.id} ${c.pos ?? ''} ${c.role} : ${c.nom}. ${c.texte ?? ''}`), ...z.passages.map(p => `  Passage ${p.moyen} : ${p.carte} → ${p.vers} « ${p.texte} »`),
+    z.sousTitre, `Arrivée : ${z.texteArrivee}`, ...(z.texteLiberee ? [`Libérée : ${z.texteLiberee}`] : []), ...z.cartes.map(c => `  ${c.id} ${c.pos ?? ''} ${c.role} : ${c.nom}. ${c.texte ?? ''}`), ...z.passages.map(p => `  Passage ${p.moyen} : ${p.carte} → ${p.vers} « ${p.texte} »`),
     ...z.groupes.map(g => `  Groupe (poids ${g.poids}${g.brigadeMin ? `, dès ${g.brigadeMin} artisans` : ''}) : ${g.composition.join(' + ')}`)
   ]);
   rubrique('monstres', 'MONSTRES', () => liste<MonstreDef>('monstres').flatMap(creature));

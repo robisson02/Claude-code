@@ -27,8 +27,8 @@ function atteintes(k: CarteCombat, d: Case): Set<string> {
 function verifier(c: CarteJouable, k: CarteCombat, quand: string): void {
   assert.equal(k.lignes.length, c.hauteur);
   for (let y = 0; y < c.hauteur; y++) for (let x = 0; x < c.largeur; x++) {
-    const t = c.terrain[y]![x]!, ch = k.lignes[y]![x];
-    assert.equal(ch, t === 'sol' ? '.' : t === 'plein' ? '#' : '~', quand);
+    const t = c.terrain[y]![x]!, ch = k.lignes[y]![x], barque = !!c.flot && c.matieres[y]![x] === c.flot;   // personne ne se bat en barque
+    assert.equal(ch, t === 'sol' && !barque ? '.' : t === 'plein' ? '#' : '~', quand);
   }
   assert.ok(k.departs.length >= 1 && k.departs.length <= 4, quand);
   const zone = atteintes(k, k.departs[0]!.monstres[0]!);
@@ -115,7 +115,10 @@ describe('cartes produites par le monde', () => {
   test('une carte sur trois, tous rôles confondus : au moins 6 cases par camp, toutes accessibles', { timeout: 60000 }, () => {
     const vus = new Set<string>();
     let pire = 0;
+    // La pleine mer : ni terre, ni monstres, ni combat
+    const large = (c: CarteJouable): boolean => !!c.flot && !c.groupes.length && c.terrain.every((l, y) => l.every((t, x) => t !== 'sol' || c.matieres[y]![x] === c.flot));
     for (let i = 0; i < ids.length; i += 3) {
+      if (large(monde.carte(ids[i]!))) continue;
       const c = monde.carte(ids[i]!), debut = performance.now(), k = combat.carteDeCombat(c, c.groupes[0]?.maison ?? c.depart);
       pire = Math.max(pire, performance.now() - debut);
       vus.add(c.role);

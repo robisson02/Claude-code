@@ -111,11 +111,11 @@ export function monterZone(a: Atelier, monstres: MonstreDef[], recoltes: ZoneDef
   const ordinaires = monstres.filter(m => !m.rare && a.adversaires.some(x => x.id === m.id)), parent = a.f.parent ?? PARENTS[a.zone], musique = a.f.musique ?? (a.zone === 'astrelier' || a.zone === 'grand-etal' ? a.zone : a.n0 < 60 ? 'pays-paisible' : a.n0 < 145 ? 'pays-sauvage' : 'pays-sombre');
   if (!SONS.includes(musique)) a.carnet.conseil('musique', `aucune musique « ${musique} » pour l'instant`, parmi(musique, SONS));
   const liberee = a.f.liberee ?? a.k.liberee;
-  if (!liberee) a.carnet.faute('liberee', 'que se passe-t-il quand la zone est libérée ?', 'Ajoute « liberee » : le casting n\'en dit rien.');
+  if (!liberee && a.boss.length) a.carnet.faute('liberee', 'que se passe-t-il quand la zone est libérée ?', 'Ajoute « liberee » : le casting n\'en dit rien.');
   return {
     id: a.zone, nom: insecables(a.nom), sousTitre: insecables(a.f.sousTitre), niveaux: a.niveaux, bloc: a.bloc, ...(parent ? { parent } : {}), biome: biome(a), cartes: cartes(a), passages: passages(a),
     monstres: ordinaires.map(m => m.id), rares: monstres.filter(m => m.rare).map(m => m.id), groupes: composerGroupes(ordinaires, a.zone, Math.round((a.n0 + a.n1) / 2), a.f.groupes, a.carnet), recoltes, donjons: a.donjons.map(d => d.id), musique,
-    texteArrivee: insecables(a.f.arrivee), texteLiberee: insecables(liberee ?? '')
+    texteArrivee: insecables(a.f.arrivee), ...(liberee ? { texteLiberee: insecables(liberee) } : {})
   };
 }
 

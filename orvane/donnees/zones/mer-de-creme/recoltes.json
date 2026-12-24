@@ -1,0 +1,32 @@
+[
+  {
+    "id": "thetards",
+    "nom": "Thétards",
+    "metier": "pecheur",
+    "niveau": 30,
+    "objet": "thetard-infuse",
+    "dessin": "thetards",
+    "repousse": 230,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "cremevettes",
+    "nom": "Crèmevettes",
+    "metier": "pecheur",
+    "niveau": 70,
+    "objet": "cremevette-grise",
+    "dessin": "cremevettes",
+    "repousse": 310,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "fish-and-chic",
+    "nom": "Fish-and-chic",
+    "metier": "pecheur",
+    "niveau": 115,
+    "objet": "filet-tres-chic",
+    "dessin": "fish-and-chic",
+    "repousse": 390,
+    "quantite": [1, 3]
+  }
+]

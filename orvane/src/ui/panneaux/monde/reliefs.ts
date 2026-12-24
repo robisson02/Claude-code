@@ -220,6 +220,52 @@ export function barque(g: Toile, x: number, y: number, s: number): void {
   chemin(g, [[x - s * .04, y - s * .15], [x - s * .04, y - s * .9], [x - s * .42, y - s * .25]]); g.fillStyle = '#D9483B'; g.fill(); tracer(g, s * .8);
   g.beginPath(); g.moveTo(x - s * .7, y - s * .2); g.quadraticCurveTo(x, y + s * .02, x + s * .74, y - s * .22); g.quadraticCurveTo(x + s * .5, y + s * .28, x, y + s * .28); g.quadraticCurveTo(x - s * .5, y + s * .28, x - s * .7, y - s * .2); volume(g, '#A9622C', x, s * 1.4, .4, .4); tracer(g, s * .8);
 }
+/** Des rides claires au pied d'un écueil. */
+function rides(g: Toile, x: number, y: number, l: number): void {
+  for (const [k, c] of [[.62, 'rgb(255 250 230 / .85)'], [.8, 'rgb(150 92 30 / .3)']] as const) { g.strokeStyle = c; g.lineWidth = Math.max(1.5, l * .05); g.beginPath(); g.ellipse(x, y - l * .04, l * k, l * k * .4, 0, 0, 7); g.stroke(); }
+}
+/** Un écueil à dessert : un pudding sous sa crème, une feuille de houx dessus. */
+export function pudding(g: Toile, x: number, y: number, s: number, al: Alea): void {
+  const l = s * .52, h = y - s * .46;
+  rides(g, x, y, s);
+  g.beginPath(); g.ellipse(x, h, l, s * .48, 0, 0, 7); volume(g, '#5A3018', x, l * 2, .34, .4); tracer(g, s * .8);
+  g.fillStyle = 'rgb(24 10 14 / .8)'; for (let k = 0; k < 9; k++) { const a = al.suivant() * 6.28, d = Math.sqrt(al.suivant()) * .82; g.beginPath(); g.arc(x + Math.cos(a) * l * d, h + Math.abs(Math.sin(a)) * s * .42 * d, s * .035, 0, 7); g.fill(); }
+  g.beginPath(); g.moveTo(x - l * .92, h - s * .1); g.quadraticCurveTo(x - l * .8, y - s * .98, x, y - s * .97); g.quadraticCurveTo(x + l * .8, y - s * .98, x + l * .92, h - s * .1);
+  for (const [a, b] of [[.62, .1], [.38, -.12], [.08, .14], [-.2, -.1], [-.5, .12], [-.74, -.08]] as const) g.lineTo(x + l * a, h + s * b);
+  g.closePath(); volume(g, '#FBE9B4', x, l * 2, .5, .26); tracer(g, s * .7);
+  for (const d of [-1, 1]) { g.beginPath(); g.ellipse(x + d * s * .1, y - s * .99, s * .1, s * .05, d * .5, 0, 7); g.fillStyle = '#2F7A45'; g.fill(); tracer(g, s * .5); }
+  g.beginPath(); g.arc(x, y - s * .99, s * .05, 0, 7); g.fillStyle = '#D8302C'; g.fill();
+}
+/** Un récif-club : un sandwich en triangle, planté comme un aileron. */
+export function sandwich(g: Toile, x: number, y: number, s: number): void {
+  const l = s * .62;
+  rides(g, x, y, s * .9);
+  const bord: Points = [[x - l, y - s * .06], [x + l * .1, y - s * .86], [x + l * .3, y - s * .92], [x + l, y - s * .16], [x + l * .72, y]], face: Points = [[x - l, y - s * .06], [x + l * .1, y - s * .86], [x + l * .62, y]];
+  chemin(g, bord); volume(g, '#F7ECD2', x, l * 2, .4, .34);
+  for (const [k, c] of [[.3, '#7FB04A'], [.5, '#E8A39A'], [.68, '#7FB04A']] as const) { g.strokeStyle = c; g.lineWidth = s * .07; g.beginPath(); g.moveTo(x + l * (.1 + .2 * k), y - s * (.86 + .04 * k)); g.lineTo(x + l * (.62 + .28 * k), y - s * .11 * k); g.stroke(); }
+  chemin(g, face); volume(g, '#FFF8E6', x, l * 2, .4, .2); tracer(g, s * .7); chemin(g, bord); tracer(g, s * .8);
+  g.strokeStyle = '#A9713A'; g.lineWidth = s * .035; g.beginPath(); g.moveTo(x + l * .2, y - s * .86); g.lineTo(x + l * .24, y - s * 1.12); g.stroke(); g.beginPath(); g.ellipse(x + l * .24, y - s * 1.1, s * .06, s * .075, 0, 0, 7); g.fillStyle = '#7E9A34'; g.fill(); tracer(g, s * .5);
+}
+/** L'Auberge du Thé-Hier, sur son quai de sablé. */
+export function theiere(g: Toile, x: number, y: number, s: number): void {
+  const h = y - s * .42, l = s * .46, bleu = '#3F67A8';
+  chemin(g, [[x - s * .95, y - s * .04], [x, y - s * .4], [x + s * .95, y - s * .04], [x, y + s * .32]]); volume(g, '#E3B566', x, s * 1.8, .3, .3); tracer(g, s * .7);
+  g.strokeStyle = '#EDE4CF'; g.lineWidth = s * .13; g.beginPath(); g.moveTo(x - l * .8, h + s * .06); g.quadraticCurveTo(x - s * .8, h, x - s * .84, h - s * .34); g.stroke();
+  g.strokeStyle = TRAIT; g.lineWidth = s * .15; g.beginPath(); g.arc(x + l * 1.06, h - s * .04, s * .22, -1.4, 1.6); g.stroke(); g.strokeStyle = '#FFF9EA'; g.lineWidth = s * .09; g.stroke();
+  g.beginPath(); g.ellipse(x, h, l, s * .39, 0, 0, 7); volume(g, '#FFF9EA', x, l * 2, .4, .32); tracer(g, s * .8);
+  g.strokeStyle = bleu; g.lineWidth = s * .03; for (const k of [-.2, .16]) { g.beginPath(); g.ellipse(x, h + s * k, l * .92, s * .1, 0, .25, 2.9); g.stroke(); }
+  g.beginPath(); g.ellipse(x, h - s * .34, l * .52, s * .1, 0, 0, 7); volume(g, '#FFF9EA', x, l, .4, .3); tracer(g, s * .7); g.beginPath(); g.arc(x, h - s * .48, s * .06, 0, 7); g.fillStyle = bleu; g.fill(); tracer(g, s * .6);
+  g.beginPath(); g.arc(x, y - s * .06, s * .11, Math.PI, 0); g.closePath(); g.fillStyle = '#4A2C1A'; g.fill(); tracer(g, s * .6); g.fillStyle = '#FFD877'; for (const d of [-1, 1]) { g.beginPath(); g.arc(x + d * s * .24, h + s * .06, s * .05, 0, 7); g.fill(); tracer(g, s * .5); }
+}
+/** Le cercle de scones, debout sur son îlot. */
+export function scones(g: Toile, x: number, y: number, s: number): void {
+  const palet = (a: number, b: number, l: number, h: number) => { g.beginPath(); g.ellipse(a, b, l, h, 0, 0, 7); volume(g, '#D9A050', a, l * 2, .42, .36); tracer(g, s * .55); };
+  chemin(g, [[x - s * 1.05, y - s * .1], [x, y - s * .5], [x + s * 1.05, y - s * .1], [x, y + s * .3]]); volume(g, '#E3B566', x, s * 2, .3, .3); tracer(g, s * .7);
+  for (const [a, b, haut] of [[-.5, -.26, 1], [0, -.36, 1], [.5, -.26, 1], [-.66, .0, 0], [.66, .0, 0], [-.24, .14, 0], [.24, .14, 0]] as const) {
+    for (let k = 0; k < 3; k++) { palet(x + a * s, y + b * s - k * s * .15, s * .15, s * .09); if (k < 2) { g.strokeStyle = '#C23B48'; g.lineWidth = s * .035; g.beginPath(); g.ellipse(x + a * s, y + b * s - (k + .5) * s * .15, s * .13, s * .05, 0, .2, 2.9); g.stroke(); } }
+    if (haut && a < .4) palet(x + (a + .25) * s, y + (b - .05) * s - s * .42, s * .24, s * .08);
+  }
+}
 export function rose(g: Toile, x: number, y: number, r: number): void {
   g.save(); g.translate(x, y);
   g.strokeStyle = 'rgb(122 74 34 / .7)'; g.lineWidth = r * .03; for (const k of [.98, .72]) { g.beginPath(); g.arc(0, 0, r * k * .78, 0, 7); g.stroke(); }

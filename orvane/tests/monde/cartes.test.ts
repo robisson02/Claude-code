@@ -15,10 +15,12 @@ import { type DonneesSol, preparerSol } from '../../src/rendu/sol/donnees-sol';
 import { COTE_DONNEES, DECALAGE_DONNEES } from '../../src/rendu/sol/nuanceur';
 
 const TRAITS = ['riviere-NS', 'riviere-EO', 'chemin-NS', 'chemin-EO', 'croisement', 'place', 'clairiere', 'bosquet', 'champs', 'ruines', 'rochers', 'falaise-N', 'falaise-S', 'lac', 'pont',
-  'colline', 'gouffre', 'mur', 'etals', 'cour', 'grotte', 'sommet', 'plage', 'quai', 'jardin', 'cimetiere'];
+  'colline', 'gouffre', 'mur', 'etals', 'cour', 'grotte', 'sommet', 'plage', 'quai', 'jardin', 'cimetiere', 'large', 'recifs', 'detroit', 'tourbillon', 'calme'];
 
 let ids: string[] = [], temps = 0;
 const cartes = new Map<string, Detail>();
+/** Un pays où l'on navigue et où personne ne se bat. */
+const enMer = (id: string): boolean => !!STYLES[noeud(id).zone.biome.style]?.navigable && !contexteDe(id).groupes;
 /** Applique une vérification à toutes les cartes et montre d'un coup celles qui échouent. */
 const partout = (f: (d: Detail, id: string) => string | false | undefined): string[] => ids.flatMap(id => { const r = f(cartes.get(id)!, id); return r ? [`${id} : ${r}`] : []; });
 
@@ -112,8 +114,9 @@ describe('toutes les cartes', () => {
   });
 
   it('ont 2 à 4 jeux de départs, les camps à 5 à 9 cases l\'un de l\'autre', () => {
-    expect(partout(({ carte: c }) => {
+    expect(partout(({ carte: c }, id) => {
       if (c.role === 'interieur') return undefined;
+      if (enMer(id)) return c.departs.length ? 'des camps en pleine mer' : undefined;
       if (c.departs.length < 2 || c.departs.length > 4) return `${c.departs.length} jeux de départs`;
       for (const d of c.departs) {
         const tous = [...d.artisans, ...d.monstres];
@@ -127,8 +130,8 @@ describe('toutes les cartes', () => {
   });
 
   it('ont au moins 3 abris qui coupent la vue près de l\'endroit où l\'on se bat', () => {
-    expect(partout(({ carte: c }) => {
-      if (c.role === 'interieur') return undefined;
+    expect(partout(({ carte: c }, id) => {
+      if (c.role === 'interieur' || enMer(id)) return undefined;
       const n = Math.max(...c.departs.map(d => { const t = [...d.artisans, ...d.monstres], x = t.reduce((s, q) => s + q[0], 0) / t.length, y = t.reduce((s, q) => s + q[1], 0) / t.length; return compterAbris(c, x - y, x + y - 14); }));
       return n < 3 ? `${n} abris` : undefined;
     })).toEqual([]);
@@ -249,7 +252,10 @@ describe('les sols que le rendu sait peindre', () => {
       // Tout ou rien : quand la couche existe, elle couvre toute l'eau de la carte
       for (const [x, y] of toutesLesCases(c, 'eau')) if (mouillee(d, true, x, y) < 0.5) return `l'eau manque en (${x}, ${y})`;
       // Au sec, sauf aux gués et sous les planches d'un pont
-      for (const [x, y] of toutesLesCases(c, 'sol')) if (!t.a(indice(x, y), GUE | PONT)) { seches++; const p = mouillee(d, false, x, y); if (p > 0.5) trempees++; if (p > 0.8) return `l'eau noie (${x}, ${y})`; }
+      // Où l'on navigue, on marche sur l'eau : elle doit se voir
+      const flot = (x: number, y: number): boolean => !!c.flot && c.matieres[y]![x] === c.flot;
+      for (const [x, y] of toutesLesCases(c, 'sol')) if (flot(x, y) && mouillee(d, true, x, y) < 0.5) return `l'eau où l'on navigue manque en (${x}, ${y})`;
+      for (const [x, y] of toutesLesCases(c, 'sol')) if (!flot(x, y) && !t.a(indice(x, y), GUE | PONT)) { seches++; const p = mouillee(d, false, x, y); if (p > 0.5) trempees++; if (p > 0.8) return `l'eau noie (${x}, ${y})`; }
       return undefined;
     })).toEqual([]);
     expect(avec).toBeGreaterThan(50);

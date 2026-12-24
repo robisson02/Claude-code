@@ -118,6 +118,8 @@ export interface Catalogue {
   haie: Modele;
   cloture: Modele;
   ambiance: Modele[];
+  /** Dans un pays où l'on navigue : ce qui dérive sur l'eau (ses décors d'ambiance « pres: eau »), et ne se sème pas à terre. */
+  flottants: Modele[];
   maison: Modele;
   objetPlace: Modele;
   porte: Modele;
@@ -143,7 +145,7 @@ export function lireGenres(biome: BiomeDef, zone: string): (id: string, bloquant
   };
 }
 
-export function creerCatalogue(biome: BiomeDef, preference: readonly Genre[], zone = ''): Catalogue {
+export function creerCatalogue(biome: BiomeDef, preference: readonly Genre[], zone = '', navigable = false): Catalogue {
   const genreDe = lireGenres(biome, zone);
   const tous = biome.decors.map(d => modele(d.id, {
     genre: genreDe(d.id, d.bloquant),
@@ -170,7 +172,8 @@ export function creerCatalogue(biome: BiomeDef, preference: readonly Genre[], zo
   const cloture = genre('cloture', obstacles) ?? COMMUNS.barriere;
   return {
     obstacles: obstacles.length ? obstacles : [COMMUNS.haie, COMMUNS.caisse], masse, menus: menus.length ? menus : [masse], arbre, roche, mur, haie, cloture,
-    ambiance: tous.filter(m => m.usage === 'ambiance' && !m.bloquant),
+    ambiance: tous.filter(m => m.usage === 'ambiance' && !m.bloquant && !(navigable && m.pres === 'eau')),
+    flottants: navigable ? tous.filter(m => m.usage === 'ambiance' && !m.bloquant && m.pres === 'eau') : [],
     maison, objetPlace,
     porte: du('donjon')[0] ?? COMMUNS.porteSalle,
     remarquable: du('remarquable')[0] ?? { ...masse, taille: [1.9, 2.1] },

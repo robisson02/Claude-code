@@ -8,6 +8,7 @@ import { chemineesDe, lampesDe } from './fx/lampes';
 import { lueursDe } from './fx/lueurs';
 import { Lumiere } from './fx/lumiere';
 import { type Air, Meteo, type Recette, recetteDe } from './fx/meteo';
+import { Remous } from './fx/remous';
 
 export interface OptionsCiel { qualite: Qualite; /** Animations réduites. */ reduit: boolean }
 
@@ -25,7 +26,7 @@ export class Ciel {
   /** Secondes écoulées dans ce ciel. */
   temps = 0;
   private readonly m: Moment = momentVide(); private readonly jour; private readonly sombre: boolean;
-  private readonly lueurs; private readonly lumiere: Lumiere; private readonly eau: Eau | null; private readonly meteo: Meteo;
+  private readonly lueurs; private readonly lumiere: Lumiere; private readonly eau: Eau | null; private readonly remous: Remous | null; private readonly meteo: Meteo;
   private readonly air: Air & { recette: Recette | null }; private readonly frequence: number;
   private attente = 0; private change = true; private fige = false; private detruit = false; private forcee: number | null = null; private readonly vacille: boolean;
 
@@ -40,7 +41,7 @@ export class Ciel {
     if (!arrivees.has(carte.zone)) arrivees.set(carte.zone, jours * 24 + heureMonde);
     this.peser(); this.regler();
     this.lumiere = new Lumiere(vue, qualite, this.m, lampes, this.lueurs);
-    this.eau = Eau.de(vue); this.meteo = new Meteo(this.air, qualite === 'basse');
+    this.eau = Eau.de(vue); this.remous = Remous.de(vue); this.meteo = new Meteo(this.air, qualite === 'basse');
     this.teindre();
     vue.suite.add(this.maj);
   }
@@ -69,7 +70,8 @@ export class Ciel {
   /** L'eau renvoie la couleur du ciel. */
   private teindre(): void {
     if (!this.eau) return;
-    const p = this.vue.biome.palette, haut = rvb(p.ciel[1] ?? '#ffffff');
+    const p = this.vue.biome.palette, haut = rvb(p.ciel[1] ?? '#ffffff'), l = this.vue.sol.donnees.matieres[4]?.liquide;
+    if (l) { this.eau.vif = entier(rvb(l.reflet)); this.eau.sombre = entier(rvb(l.creux)); this.eau.alpha = l.force; return; }
     this.eau.vif = entier(meler(haut, [1, 1, 1], 0.55)); this.eau.sombre = entier(meler(rvb(p.ombre), [0.05, 0.12, 0.18], 0.6));
   }
 
@@ -82,6 +84,7 @@ export class Ciel {
     let eclair = false;
     for (let i = 0; i < v.length; i++) if (v[i]!.age < v[i]!.duree) { v[i]!.age += ms; eclair = true; this.change ||= v[i]!.age >= v[i]!.duree; }
     if (this.eau) this.eau.temps = this.air.temps;
+    this.remous?.tourner(this.air.temps);
     this.meteo.maj();
     // La lumière se repeint à son rythme : souvent si quelque chose y bouge, sinon quand l'heure change
     this.attente += s;
@@ -94,7 +97,7 @@ export class Ciel {
   detruire(): void {
     if (this.detruit) return;
     this.detruit = true; this.vue.suite.delete(this.maj);
-    this.lumiere.detruire(); this.eau?.detruire(); this.meteo.detruire();
+    this.lumiere.detruire(); this.eau?.detruire(); this.remous?.detruire(); this.meteo.detruire();
     this.lueurs.ambiance[0] = this.lueurs.ambiance[1] = this.lueurs.ambiance[2] = 1;
   }
 }

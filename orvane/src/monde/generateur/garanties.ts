@@ -89,7 +89,7 @@ export function verifierCarte(c: CarteJouable, attendu?: Attendu): string[] {
   if (inonder(accueil, marche, vu) !== reste) d.push('un PNJ ou une récolte bouche un passage');
   const atteint = (i: number): boolean => i >= 0 && vu[i] === 1, pres = (i: number): boolean => i >= 0 && [0, 1, 2, 3].some(k => atteint(VOISINES[i * 4 + k]!));
   for (const [n, i] of poses) if (!pres(i)) d.push(`${n} hors d'atteinte`);
-  for (const r of c.recoltes) if (r.eau) { const w = en(r.eau); if (w < 0 || T[w] !== EAU || distance(w, en(r.case)) !== 1) d.push(`pêche ${r.uid} sans eau`); }
+  for (const r of c.recoltes) if (r.eau) { const w = en(r.eau); if (w < 0 || (T[w] !== EAU && !(c.flot && c.matieres[r.eau[1]]![r.eau[0]] === c.flot)) || distance(w, en(r.case)) !== 1) d.push(`pêche ${r.uid} sans eau`); }
   for (const p of c.passages) {
     const i = en(p.case), a = en(p.acces);
     if (!atteint(a)) d.push(`passage ${p.passage.id} hors d'atteinte`);

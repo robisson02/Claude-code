@@ -1,0 +1,179 @@
+[
+  {
+    "id": "miss-terre-et-boules-de-gomme",
+    "nom": "Miss Terre et boules de gomme",
+    "type": "secondaire",
+    "zone": "mer-de-creme",
+    "niveau": 30,
+    "donneur": "miss-terre",
+    "prealables": [],
+    "resume": "Miss Terre a crié « Terre ! » si souvent qu'elle n'a plus de voix, et trois biscuits qui dépassent n'ont pas encore été annoncés. Va les saluer pour elle, un par un, et rapporte-lui de quoi crier.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Annoncer les trois terres oubliées : le Pas-de-Cakelais, le Triangle-des-Sandwichs et les Falaises-de-Douceur.",
+        "objectifs": [
+          { "type": "visiter", "carte": "mer-de-creme.pas-de-cakelais" },
+          { "type": "visiter", "carte": "mer-de-creme.triangle-des-sandwichs" },
+          { "type": "visiter", "carte": "mer-de-creme.falaises-de-douceur" }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Demander à Lady Gestion de quoi soigner une gorge : elle confisque tout ce qui se mâche.",
+        "objectifs": [{ "type": "parler", "pnj": "lady-gestion" }],
+        "dialogue": "miss-terre-et-boules-de-gomme.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter les trois boules de gomme à Miss Terre, puis se boucher les oreilles.",
+        "objectifs": [{ "type": "rapporter", "objet": "boule-de-gomme", "n": 3, "a": "miss-terre" }],
+        "dialogue": "miss-terre-et-boules-de-gomme.e3"
+      }
+    ],
+    "recompenses": { "xp": 1950, "ble": 88, "objets": [{ "objet": "velou-the", "n": 3 }] }
+  },
+  {
+    "id": "une-tempete-dans-une-tasse-de-the",
+    "nom": "Une tempête dans une tasse de thé",
+    "type": "secondaire",
+    "zone": "mer-de-creme",
+    "niveau": 45,
+    "donneur": "capitaine-custard",
+    "prealables": [],
+    "resume": "Le Capitaine Custard a perdu la petite cuillère qui remue la mer. Une peau se forme déjà sur la crème, et bientôt on traversera à pied. Retrouve la cuillère avant que ça prenne.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Compter les cuillères de Lady Gestion : elle en a quatre cents, et aucune ne quitte la table.",
+        "objectifs": [{ "type": "parler", "pnj": "lady-gestion" }],
+        "dialogue": "une-tempete-dans-une-tasse-de-the.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Voir jusqu'où va la peau, au Pot-au-Noir, puis demander une cuillère à Lord Dinaire.",
+        "objectifs": [{ "type": "visiter", "carte": "mer-de-creme.pot-au-noir" }, { "type": "parler", "pnj": "lord-dinaire" }],
+        "dialogue": "une-tempete-dans-une-tasse-de-the.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Apporter la cuillère ordinaire au Capitaine Custard, et lui parler de son oreille.",
+        "objectifs": [{ "type": "rapporter", "objet": "cuillere-ordinaire", "n": 1, "a": "capitaine-custard" }],
+        "dialogue": "une-tempete-dans-une-tasse-de-the.e3"
+      }
+    ],
+    "recompenses": { "xp": 3750, "ble": 145, "objets": [{ "objet": "pain-de-mie-lord", "n": 5 }] }
+  },
+  {
+    "id": "la-quete-du-saint-bol",
+    "nom": "La quête du Saint-Bol",
+    "type": "secondaire",
+    "zone": "mer-de-creme",
+    "niveau": 72,
+    "donneur": "lancelot-du-lait",
+    "prealables": [],
+    "resume": "Lancelot du Lait cherche depuis vingt ans le Saint-Bol, celui à deux anses, où l'on aurait bu le tout premier petit déjeuner. Tout le monde l'a vu. Personne ne l'a lavé.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Demander à Lord Dinaire s'il a déjà vu un bol à deux anses.",
+        "objectifs": [{ "type": "parler", "pnj": "lord-dinaire" }],
+        "dialogue": "la-quete-du-saint-bol.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Demander à Miss Terre où elle a vu passer le Saint-Bol.",
+        "objectifs": [{ "type": "parler", "pnj": "miss-terre" }],
+        "dialogue": "la-quete-du-saint-bol.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Regarder au fond de l'évier de l'Auberge du Thé-Hier.",
+        "objectifs": [{ "type": "parler", "pnj": "lady-gestion" }],
+        "dialogue": "la-quete-du-saint-bol.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Rincer le Saint-Bol dans le Soupçon de Lait, puis le rendre à Lancelot du Lait.",
+        "objectifs": [{ "type": "rapporter", "objet": "saint-bol", "n": 1, "a": "lancelot-du-lait" }],
+        "dialogue": "la-quete-du-saint-bol.e4"
+      }
+    ],
+    "recompenses": { "xp": 8300, "ble": 265, "objets": [{ "objet": "cocktail-de-cremevettes", "n": 2 }], "titre": "Lave son bol" }
+  },
+  {
+    "id": "sortir-de-l-ordinaire",
+    "nom": "Sortir de l'ordinaire",
+    "type": "secondaire",
+    "zone": "mer-de-creme",
+    "niveau": 90,
+    "donneur": "lord-dinaire",
+    "prealables": [],
+    "resume": "Pour une fois, Lord Dinaire voudrait vendre une chose extraordinaire. Le plus dur sera de la trouver. Le plus dur, ensuite, sera de l'empêcher d'en parler.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Demander à Lady Gestion la seule chose extraordinaire qu'elle ait jamais vue à table.",
+        "objectifs": [{ "type": "parler", "pnj": "lady-gestion" }],
+        "dialogue": "sortir-de-l-ordinaire.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Tremper le biscuit pendant que Lord Loge compte, et le retirer à la bonne seconde.",
+        "objectifs": [{ "type": "rapporter", "objet": "biscuit-a-tremper", "n": 1, "a": "lord-loge" }],
+        "dialogue": "sortir-de-l-ordinaire.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Apporter le biscuit trempé, et entier, à Lord Dinaire.",
+        "objectifs": [{ "type": "rapporter", "objet": "biscuit-trempe-entier", "n": 1, "a": "lord-dinaire" }],
+        "dialogue": "sortir-de-l-ordinaire.e3"
+      }
+    ],
+    "recompenses": { "xp": 12300, "ble": 365, "objets": [{ "objet": "cocktail-de-cremevettes", "n": 3 }] }
+  },
+  {
+    "id": "chercher-midi-a-dix-sept-heures",
+    "nom": "Chercher midi à dix-sept heures",
+    "type": "secondaire",
+    "zone": "mer-de-creme",
+    "niveau": 115,
+    "donneur": "lord-loge",
+    "prealables": [],
+    "resume": "Il est cinq heures depuis si longtemps que plus personne n'a déjeuné. Lord Loge a perdu midi. Il sait l'heure à laquelle il l'a perdu, mais pas l'endroit.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Demander au Capitaine Custard où il voit midi.",
+        "objectifs": [{ "type": "parler", "pnj": "capitaine-custard" }],
+        "dialogue": "chercher-midi-a-dix-sept-heures.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Chercher midi à la porte ronde de l'Auberge du Thé-Hier.",
+        "objectifs": [{ "type": "parler", "pnj": "lady-gestion" }],
+        "dialogue": "chercher-midi-a-dix-sept-heures.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Chercher midi dans le Midi : tout au sud, à la Mer-d'Huile, puis aux Falaises-de-Douceur.",
+        "objectifs": [
+          { "type": "visiter", "carte": "mer-de-creme.mer-d-huile" },
+          { "type": "visiter", "carte": "mer-de-creme.falaises-de-douceur" }
+        ]
+      },
+      {
+        "id": "e4",
+        "texte": "Rapporter à Lord Loge tout ce qu'on a retrouvé de midi : une assiette.",
+        "objectifs": [{ "type": "rapporter", "objet": "assiette-de-midi", "n": 1, "a": "lord-loge" }],
+        "dialogue": "chercher-midi-a-dix-sept-heures.e4"
+      }
+    ],
+    "recompenses": {
+      "xp": 19150,
+      "ble": 520,
+      "objets": [{ "objet": "filet-a-l-anglaise", "n": 3 }],
+      "titre": "Voit midi à sa porte"
+    }
+  }
+]

@@ -34,6 +34,8 @@ export interface ReglageStyle {
   sombre?: boolean;
   /** La rivière coule entre deux berges franches (canal, canyon) et se passe sur un pont. */
   bergesFranches?: boolean;
+  /** Toute l'eau du pays se traverse en barque. */
+  navigable?: boolean;
   /** Traits que le style ajoute de lui-même, avec leur probabilité. */
   habitudes: readonly [string, number][];
 }
@@ -60,6 +62,7 @@ export const STYLES: Record<string, ReglageStyle> = {
   neige: avec({ cadre: [0, 7.5], masses: ['arbre', 'roche'], bordFerme: 'vide', ambiance: 0.8, taches: 0.35, tailleTaches: 10, habitudes: [['lac', 0.3]] }),
   route: avec({ cadre: [-1.5, 5], masses: ['arbre', 'haie', 'roche'], grappes: [1, 1], ambiance: 0.9 }),
   archipel: avec({ squelette: 'iles', clairiere: [8, 9.2], cadre: [0, 3], grappes: [0, 1], bordFerme: 'eau', ambiance: 0.9 }),
+  mer: avec({ squelette: 'iles', clairiere: [8.4, 9.6], cadre: [0, 2.2], masses: ['roche'], grappes: [0, 1], abris: [3, 5], bordFerme: 'eau', ambiance: 0.6, taches: 0, navigable: true }),
   abysses: avec({ cadre: [1, 8], masses: ['arbre', 'roche'], bordFerme: 'vide', trace: 0.4, ambiance: 1.3, taches: 0.45, tailleTaches: 6, sombre: true }),
   mangrove: avec({ squelette: 'iles', clairiere: [7.4, 8.6], chemin: 2.4, cadre: [0, 3], masses: ['arbre'], bordFerme: 'eau', ambiance: 1.1 }),
   steppe: avec({ clairiere: [8.5, 10], cadre: [-3, 3], masses: ['roche', 'haie', 'meule'], grappes: [1, 2], abris: [3, 5], trace: 0.6, ambiance: 1.6, taches: 0.5, tailleTaches: 9 }),

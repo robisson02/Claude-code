@@ -37,9 +37,9 @@ export const lireFiches = (): Record<string, unknown> => lireDossier(join(DONNEE
 export function lireCastings(): { fiches: Casting[]; illisibles: { fichier: string; erreur: string }[] } {
   const fiches: Casting[] = [], secrets: BossSecretCasting[] = [], illisibles: { fichier: string; erreur: string }[] = [];
   for (const [nom, v] of Object.entries(lireDossier(CASTING))) {
-    const l = v instanceof Error ? [] : fichesDuFichier(nom, v);
-    if (!(v instanceof Error)) secrets.push(...bossSecretsDuFichier(nom, v));
-    if (l.length) fiches.push(...l); else illisibles.push({ fichier: `docs/casting/${nom}`, erreur: v instanceof Error ? v.message : 'il manque le champ « zone »' });
+    const l = v instanceof Error ? [] : fichesDuFichier(nom, v), s = v instanceof Error ? [] : bossSecretsDuFichier(nom, v);
+    secrets.push(...s);
+    if (l.length || s.length) fiches.push(...l); else illisibles.push({ fichier: `docs/casting/${nom}`, erreur: v instanceof Error ? v.message : 'il manque le champ « zone »' });
   }
   return { fiches: fiches.map(k => accueillir(k, secrets.find(b => b.pays === k.zone))), illisibles };
 }

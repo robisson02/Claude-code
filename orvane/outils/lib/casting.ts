@@ -24,7 +24,9 @@ export interface CarteCasting extends NomCasting { pos?: [number, number] | null
 export interface PnjCasting extends NomCasting { titre?: string; carte?: string; role?: string; visuel?: string; dessin?: string; classe?: ClasseId; sexe?: Sexe; caractere?: string }
 
 export interface Casting {
-  zone: string; nom?: string; niveaux?: Plage | null; bloc?: [number, number] | null; combat?: boolean; traversee?: string; ambiance?: string;
+  zone: string; nom?: string; niveaux?: Plage | null; bloc?: [number, number] | null; traversee?: string; ambiance?: string;
+  /** Un pays où l'on ne se bat pas : ni bêtes, ni boss, ni donjon, ni chapitre de l'histoire (la Mer de Crème). */
+  paisible?: boolean;
   palette?: { dominante: string; appui: string; accent: string; ciel: [string, string]; ombre: string };
   lumiere?: { jour: string; soir: string; nuit: string }; meteo?: string | null; panorama?: string;
   sols?: { id: string; nom?: string; usage?: string; visuel?: string }[];

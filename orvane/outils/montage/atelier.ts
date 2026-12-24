@@ -25,7 +25,7 @@ export interface Communs {
 export interface Atelier {
   zone: string; nom: string; k: Casting; f: Fiche; carnet: Carnet; communs: Communs;
   niveaux: Plage | null; bloc: [number, number] | null; chapitre: number;
-  /** Premier et dernier niveau : ceux de la zone, ou ceux qu'on lui prête quand elle n'en a pas. */
+  /** Premier et dernier niveau : ceux de la zone, ou ceux qu'on lui prête quand elle n'en a pas (un pays paisible : sept niveaux, dès sa première récolte). */
   n0: number; n1: number;
   adversaires: MonstreCasting[]; boss: BossCasting[]; donjons: DonjonCasting[];
   /** Objets communs et objets déjà montés de la zone. */
@@ -51,7 +51,7 @@ export interface Atelier {
 
 export function ouvrirAtelier(k: Casting, f: Fiche, carnet: Carnet, communs: Communs): Atelier {
   const rang = communs.ordre.findIndex(z => z.id === k.zone), o = communs.ordre[rang], niveaux = o ? o.niveaux : k.niveaux ?? null;
-  const recoltes = (k.recoltes ?? []).map(r => r.niveau ?? 1), n0 = niveaux?.[0] ?? (k.zone === 'grand-etal' ? 12 : Math.min(...recoltes, 200)), n1 = niveaux?.[1] ?? (k.zone === 'grand-etal' ? 15 : Math.max(...recoltes, n0));
+  const recoltes = (k.recoltes ?? []).map(r => r.niveau ?? 1), n0 = niveaux?.[0] ?? (k.zone === 'grand-etal' ? 12 : Math.min(...recoltes, 200)), n1 = niveaux?.[1] ?? (k.zone === 'grand-etal' ? 15 : k.paisible ? n0 + 6 : Math.max(...recoltes, n0));
   return {
     zone: k.zone, nom: o?.nom ?? k.nom ?? k.zone, k, f, carnet, communs, niveaux, bloc: o ? o.bloc : k.bloc ?? null, chapitre: rang + 1, n0, n1,
     adversaires: adversaires(k), boss: bossDe(k), donjons: donjonsDe(k), objets: new Map(communs.objets.map(q => [q.id, q])), propres: [], panoplies: [], recettes: [], recoltes: [], boutiques: [], pnj: [],

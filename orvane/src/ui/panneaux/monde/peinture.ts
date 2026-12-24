@@ -6,7 +6,7 @@ import { feuille } from '../../../rendu/icones';
 import { image } from '../../../rendu/images';
 import { matiere } from '../../../rendu/sol/matieres';
 import type { Alea } from '../../../types/commun';
-import { bruit, contour, ENGLOUTI, FLOTTANT, tache, type Pays, type Point } from './geographie';
+import { aTerre, bruit, contour, ENGLOUTI, FLOTTANT, LARGE, tache, type Pays, type Point } from './geographie';
 import * as relief from './reliefs';
 
 /** Pixels par carte dans la toile, et cartes de mer autour du monde. */
@@ -52,6 +52,7 @@ const RECETTES: Record<string, Recette> = {
   'cote-de-boeuf': { sol: 'herbe', n: 4, tas: [[bute(.52, 'terre', ['#C24A3C', '#F7E4D2', '#A23328', '#F7E4D2', '#C24A3C']), 5], [s('touffe-herbe', .2), 3], [s('mur-pierres', .32), 1]] },
   'friches-cassees': { sol: 'beton', n: 4, tas: [[r(.26, (o, x, y, t, al) => relief.conteneur(o.g, x, y, t, al.choix(['#B4483C', '#3F7D99', '#D79A2B', '#5E7F4A'])!)), 6], [s('caisses', .28), 2], [s('touffe-herbe', .2), 2]] },
   'massif-centrale': { sol: 'beton', n: 4, tas: [[r(.66, (o, x, y, t, al) => relief.entrepot(o.g, x, y, t, al, o.motif('beton'), al.choix(['#C2372B', '#F2A61B', '#2F6FA8'])!)), 6], [mont(.6, 'ardoise', '#D9DADC'), 2]] },
+  'mer-de-creme': { sol: 'creme', n: 1, tas: [[r(.42, (o, x, y, t, al) => relief.pudding(o.g, x, y, t, al)), 4], [r(.4, (o, x, y, t) => relief.sandwich(o.g, x, y, t)), 3], [r(.34, (o, x, y, t) => relief.barque(o.g, x, y, t)), 2]] },
   astrelier: { sol: 'plancher', n: 0, tas: [] }, patacombes: { sol: 'dalles', n: 0, tas: [] }, 'grand-fournil': { sol: 'tomettes', n: 0, tas: [] }
 };
 const recette = (id: string): Recette => RECETTES[id] ?? { sol: 'herbe', n: 4, tas: [[s('pommier', .4), 1]] };
@@ -104,7 +105,7 @@ const pause = (): Promise<void> => new Promise(f => setTimeout(f));
 /** Peint le monde. `liberees` : les pays rendus à eux-mêmes sont fleuris, les autres restent ternes. */
 export async function peindreMonde(liste: readonly Pays[], liberees: ReadonlySet<string>): Promise<HTMLCanvasElement> {
   const c = toile(COTE), g = c.getContext('2d')!, o = await preparer(g, liste);
-  const terres = liste.filter(p => p.bloc && p.id !== FLOTTANT && p.id !== ENGLOUTI), formes = new Map(terres.map(p => [p.id, tracer(contour(p.id, p.bloc!))])), tout = new Path2D();
+  const terres = liste.filter(p => p.bloc && aTerre(p.id)), formes = new Map(terres.map(p => [p.id, tracer(contour(p.id, p.bloc!))])), tout = new Path2D();
   for (const f of formes.values()) tout.addPath(f);
   g.lineJoin = g.lineCap = 'round';
 
@@ -132,6 +133,7 @@ export async function peindreMonde(liste: readonly Pays[], liberees: ReadonlySet
   const debout: { y: number; dessiner(): void }[] = [];
   const dedans = (p: Pays) => (x: number, y: number): boolean => {
     const f = formes.get(p.id);
+    if (p.id === LARGE) return true;
     if (!f) return Math.hypot(x - 3 * p.bloc![0] - .05, (y - 3 * p.bloc![1]) * 1.08) < 1.12;
     return [[-.17, -.06], [.17, -.06], [0, .1]].every(([a, b]) => g.isPointInPath(f, vers(x + a!), vers(y + b!)));
   };
@@ -211,7 +213,6 @@ function mer(g: relief.Toile): void {
   const al = creerAlea('mer');
   for (let k = 0; k < 46; k++) { const x = -8.6 + al.suivant() * 4.4, y = -8.6 + al.suivant() * 10.4; if (Math.hypot(x + 6, y) > 1.7) relief.vaguelette(g, vers(x), vers(y), U * (.2 + al.suivant() * .14), 'rgb(150 92 30 / .34)'); }
   for (let k = 0; k < 40; k++) { const a = al.suivant() * 6.28, x = Math.cos(a) * 9.4, y = Math.sin(a) * 9.4; if (Math.abs(x) < 8.7 && Math.abs(y) < 8.7) relief.vaguelette(g, vers(x), vers(y), U * .26, 'rgb(150 92 30 / .3)'); }
-  relief.barque(g, vers(-6.35), vers(-3.5), U * .46);
   relief.rose(g, vers(7.75), vers(-7.75), U * .82);
 }
 function iles(o: Pinceau, x: number, y: number): void {
@@ -236,10 +237,12 @@ function garnir(o: Pinceau, p: Pays, debout: { y: number; dessiner(): void }[], 
   if (p.id === 'pointe-de-brie') curiosite(-4.98, -2.95, .4, .86, relief.phare);
   if (p.id === 'sables-d-olonne') curiosite(3 * bx - .1, 3 * by + .3, .66, .86, relief.conserves);
   if (p.id === 'mont-saint-miche') curiosite(3 * bx - .15, 3 * by + .42, .95, 1.42, relief.abbaye);
+  if (p.id === LARGE) for (const [role, rayon, h, f] of [['village', .7, .62, relief.theiere], ['remarquable', .7, .5, relief.scones]] as const) { const v = p.lieux.find(q => q.role === role); if (v) curiosite(v.x, v.y + .2, rayon, h, f); }
   if (p.id === 'lac-tose') libre.push([3 * bx + .1, 3 * by + .1, .98]);
   if (p.id === 'gorges-du-lardon') libre.push([3 * bx, 3 * by - 1, .2], [3 * bx, 3 * by, .2], [3 * bx, 3 * by + 1, .2]);
   for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
     const x = 3 * bx + i, y = 3 * by + j, village = p.lieux.find(l => l.x === x && l.y === y)?.role === 'village';
+    if (village && p.id === LARGE) continue;
     if (village) { for (const [dx, dy] of [[-.24, -.02], [.24, .02], [0, .3]] as const) poser(x + dx, y + dy, p.id === ENGLOUTI ? tas[0]![0] : s('maison-normande', .4, p.id === 'faubourguignons' ? '#A8503A' : undefined)); continue; }
     for (let k = 0; k < n; k++) {
       const px = x + (((k % 3) - 1) * .32 + (al.suivant() - .5) * .24), py = y + ((Math.floor(k / 3) + .5) / Math.ceil(n / 3) - .5) * .78 + .12 + (al.suivant() - .5) * .2;

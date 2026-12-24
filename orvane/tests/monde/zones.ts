@@ -101,6 +101,11 @@ const FICHES: Fiche[] = [
     accent: '#f08a5a', feuille: '#4f9a8a', ombre: '#16242e', ciel: ['#1d3a4c', '#4d7f8c'],
     decors: [['aby-corail-gaufrette', 'obstacle', 1.7], ['aby-roche-boudoir', 'obstacle', 1.3], ['aby-palette', 'obstacle', 0.7], ['aby-algue', 'ambiance', 0.7], ['aby-coquille', 'ambiance', 0.2], ['aby-cloche', 'village', 2.2], ['aby-coffre', 'village', 0.8], ['aby-porte', 'donjon', 2.6], ['aby-epave', 'remarquable', 3.2]],
     cartes: ['sauvage gouffre', 'sauvage rochers', 'sauvage ruines', 'village place', 'remarquable ruines', 'sauvage clairiere', 'sauvage chemin-NS', 'entree-donjon gouffre', 'sauvage bosquet'] },
+  { id: 'pleine-mer', nom: 'La Mer de Crème anglaise', bloc: [-2, -1], style: 'mer', niveaux: null,
+    sols: { base: ['pmr-ponton', '#e3b45c'], second: ['pmr-ponton', '#e3b45c'], chemin: ['pmr-ponton', '#e3b45c'], eau: ['pmr-creme', '#f2dda0'], flancs: ['pmr-biscuit', '#b98a4a'] },
+    accent: '#7a4a2b', feuille: '#8f9a5b', ombre: '#8a6a3a', ciel: ['#bfd3da', '#fbe7c0'], meteo: 'brume', peche: true,
+    decors: [['pmr-ecueil', 'obstacle', 1.4], ['pmr-falaise', 'obstacle', 1.8], ['pmr-recif', 'obstacle', 1.2], ['pmr-galet', 'ambiance', 0.3], ['pmr-vanille', 'ambiance', 0.4], ['pmr-auberge', 'village', 2.6], ['pmr-barque', 'village', 1.2], ['pmr-cercle', 'remarquable', 3]],
+    cartes: ['sauvage large', 'sauvage large rochers', 'sauvage large detroit', 'sauvage large recifs', 'sauvage large tourbillon', 'village quai place etals', 'sauvage plage falaise-N', 'sauvage large calme', 'remarquable plage rochers place'] },
   { id: 'bayou', nom: 'Le Bayou-Baisse', bloc: [-2, 1], style: 'mangrove', niveaux: [129, 136],
     sols: { base: ['bay-tourbe', '#8a7a4a'], second: ['bay-vase', '#5f5636'], chemin: ['bay-terre-battue', '#b59a62'], eau: ['bay-soupe', '#d3722b'], flancs: ['bay-racines', '#5a4128'] },
     accent: '#f2b13c', feuille: '#7f9a45', ombre: '#2e2a1c', ciel: ['#d98a4a', '#f7d69a'], meteo: 'brume', peche: true,
@@ -169,7 +174,7 @@ const FERMES: Record<string, Partial<Record<number, CarteDef['sorties']>>> = {
 };
 const slug = (z: string, k: number) => `${z}.carte-${k + 1}`;
 
-function zoneEssai(f: Fiche): { zone: ZoneDef; donjon: DonjonDef; monstres: MonstreDef[]; pnj: PnjDef[]; recoltes: RessourceRecolteDef[] } {
+function zoneEssai(f: Fiche): { zone: ZoneDef; donjon: DonjonDef | null; monstres: MonstreDef[]; pnj: PnjDef[]; recoltes: RessourceRecolteDef[] } {
   const [a, b] = f.niveaux ?? [1, 10], n = (t: number) => Math.round(a + (b - a) * t);
   const monstre = (nom: string, role: MonstreDef['role'], niveaux: [number, number], o: Partial<MonstreDef> = {}): MonstreDef => ({
     id: `${f.id}-${nom}`, nom: `${nom} (${f.nom})`, zone: f.id, niveaux, role, comportement: 'colle', famille: nom, multiplicateurs: { victuailles: 1, degats: 1 }, cm: 6, pas: 3,
@@ -185,7 +190,7 @@ function zoneEssai(f: Fiche): { zone: ZoneDef; donjon: DonjonDef; monstres: Mons
   const roles: PnjDef['role'][] = ['marchand', 'etabli', 'quete', 'ambiance'];
   const pnj = roles.map((role): PnjDef => ({ id: `${f.id}-pnj-${role}`, nom: `${role} de ${f.nom}`, carte: slug(f.id, village), dessin: { genre: 'artisan' } as unknown as PnjDef['dessin'], role, dialogue: 'essai' }));
   pnj.push({ id: `${f.id}-pnj-artisan`, nom: `Artisan de ${f.nom}`, carte: `${f.id}.interieur`, dessin: { genre: 'artisan' } as unknown as PnjDef['dessin'], role: 'atelier', dialogue: 'essai' });
-  pnj.push({ id: `${f.id}-pnj-gardien`, nom: `Gardien de ${f.nom}`, carte: slug(f.id, porte), dessin: { genre: 'artisan' } as unknown as PnjDef['dessin'], role: 'donjon', dialogue: 'essai' });
+  if (porte >= 0) pnj.push({ id: `${f.id}-pnj-gardien`, nom: `Gardien de ${f.nom}`, carte: slug(f.id, porte), dessin: { genre: 'artisan' } as unknown as PnjDef['dessin'], role: 'donjon', dialogue: 'essai' });
   const { sols } = f;
   const zone: ZoneDef = {
     id: f.id, nom: f.nom, sousTitre: 'zone d’essai', niveaux: f.niveaux, bloc: f.bloc, ...(f.parent ? { parent: f.parent } : {}),
@@ -212,7 +217,7 @@ function zoneEssai(f: Fiche): { zone: ZoneDef; donjon: DonjonDef; monstres: Mons
       { composition: [`${f.id}-brute`], poids: 3 }, { composition: [`${f.id}-brute`, `${f.id}-piqueur`], poids: 3 }, { composition: [`${f.id}-piqueur`, `${f.id}-cracheur`], poids: 2 },
       { composition: [`${f.id}-brute`, `${f.id}-cracheur`, `${f.id}-soigneur`], poids: 2 }, { composition: [`${f.id}-brute`, `${f.id}-brute`, `${f.id}-piqueur`, `${f.id}-cracheur`], poids: 1, brigadeMin: 2 }
     ] : [],
-    recoltes: recoltes.map((r, k) => ({ ressource: r.id, densite: [3, 2, 1, 2][k]! })), donjons: [`donjon-${f.id}`], musique: 'essai', texteArrivee: '', texteLiberee: ''
+    recoltes: recoltes.map((r, k) => ({ ressource: r.id, densite: [3, 2, 1, 2][k]! })), donjons: porte < 0 ? [] : [`donjon-${f.id}`], musique: 'essai', texteArrivee: '', texteLiberee: ''
   };
   const salle = (k: number, traits: string[]): CarteDef => ({ id: `${f.id}.salle-${k}`, nom: `Salle ${k}`, pos: null, role: 'salle', traits });
   const donjon: DonjonDef = {
@@ -220,7 +225,7 @@ function zoneEssai(f: Fiche): { zone: ZoneDef; donjon: DonjonDef; monstres: Mons
     salles: [{ carte: salle(1, []), groupes: [[`${f.id}-brute`]] }, { carte: salle(2, ['ruines']), groupes: [[`${f.id}-brute`]] }, { carte: salle(3, f.bloc ? ['gouffre'] : ['mur']), groupes: [[`${f.id}-brute`]] }],
     boss: `${f.id}-boss`, sallesBoss: { id: `${f.id}.boss`, nom: 'La salle du boss', pos: null, role: 'boss', traits: [] }, premierPassage: {}, texte: ''
   };
-  return { zone, donjon, monstres, pnj, recoltes };
+  return { zone, donjon: porte < 0 ? null : donjon, monstres, pnj, recoltes };
 }
 
 /** Couleur de chaque matière d'essai, pour l'aperçu. */
@@ -237,7 +242,7 @@ export function contenuEssai(seulement?: readonly string[]): Contenu {
     if (seulement && !seulement.includes(f.id)) continue;
     const e = zoneEssai(seulement && f.parent && !seulement.includes(f.parent) ? { ...f, parent: undefined } as unknown as Fiche : f);
     const d = `donnees/zones/${f.id}/`;
-    fichiers[`${d}zone.json`] = e.zone; fichiers[`${d}donjon.json`] = e.donjon; fichiers[`${d}monstres.json`] = e.monstres;
+    fichiers[`${d}zone.json`] = e.zone; if (e.donjon) fichiers[`${d}donjon.json`] = e.donjon; fichiers[`${d}monstres.json`] = e.monstres;
     fichiers[`${d}pnj.json`] = e.pnj; fichiers[`${d}recoltes.json`] = e.recoltes;
   }
   fichiers['donnees/communs/sbires.json'] = sbires.map(s => ({ id: s, nom: s, zone: null, niveaux: [1, 200], role: 'sbire', comportement: 'colle', famille: 'enseigne', multiplicateurs: { victuailles: 0.8, degats: 0.9 }, cm: 6, pas: 3, ouverture: 1, rideau: 1, fauxFuyant: 1, conservation: {}, sorts: [], butin: [], xp: 1, ble: 1, dessin: s }));

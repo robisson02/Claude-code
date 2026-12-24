@@ -5,6 +5,7 @@ import { type Arene, type Ebauche, type Rect, centreRect, peserLesBords, placeLi
 import { aplanirEaux, creuserFosse, distanceFosse, franchir, massif, planFosse } from './formes';
 import { CASES, CU, CV, TOUR, VOISINES, indice, indiceProche, indiceUV, paveDe, xDe, yDe } from './geometrie';
 import { poserAbris, poserCadre, poserDansEau, remplirMasse } from './masses';
+import { mettreAFlot } from './mer';
 import { choisirArenes } from './nature';
 import { appliquerTraits, creuserMare, installerVillage, leverRelief, prevoirRiviere } from './pays';
 import {
@@ -297,11 +298,12 @@ export function composerIles(e: Ebauche): void {
   const c = e.centre, terres: (Arene & { aplat: number })[] = seule ? [{ u: 0, v: 26.5, r: 12.6, aplat: 1.55 }] : [{ ...c, r: c.r + 1.6, aplat: 1.15 }];
   for (const a of e.arenes) if (a !== c) terres.push({ ...a, r: a.r + 1.6, aplat: 1.1 });
   if (large) terres.push({ ...large, r: Math.max(7.2, large.r + 2), aplat: 1.12 });
-  if (!seule) for (const s of ctx.sorties) { const [u, v] = pointSortie(s, 2.5); terres.push({ u, v, r: 4.4, aplat: 1 }); }
+  if (!seule) for (const s of ctx.sorties.filter(x => !x.mer)) { const [u, v] = pointSortie(s, 2.5); terres.push({ u, v, r: 4.4, aplat: 1 }); }
   for (const a of e.arenes) t.ouvrir((u, v) => Math.hypot(u - a.u, (v - a.v) / 1.1) - a.r * (1 + 0.12 * bruit(u, v, 6)), ARENE);
   // Les ponts filent droit d'une île à l'autre
-  const but: Point = [c.u, c.v], chemins: Trace[] = [];
-  for (const s of ctx.sorties) { if (racines) { const p = pointSortie(s, 1), tr = courbe([p, [(p[0] + but[0]) / 2 + alea.entier(-3, 3), (p[1] + but[1]) / 2], but], style.chemin); e.traces.push(tr); t.ouvrir((u, v) => distanceTrace(tr, u, v), CHEMIN); chemins.push(tr); } else chemins.push(rue(e, pointSortie(s, 2), but, 1.5)); }
+  const but: Point = [c.u, c.v], chemins: Trace[] = [], chenaux = ctx.sorties.filter(s => s.mer).map(s => ligne([pointSortie(s, -1), but], 1.9));
+  for (const k of chenaux) t.ouvrir((u, v) => distanceTrace(k, u, v), CHEMIN);
+  for (const s of ctx.sorties.filter(x => !x.mer)) { if (racines) { const p = pointSortie(s, 1), tr = courbe([p, [(p[0] + but[0]) / 2 + alea.entier(-3, 3), (p[1] + but[1]) / 2], but], style.chemin); e.traces.push(tr); t.ouvrir((u, v) => distanceTrace(tr, u, v), CHEMIN); chemins.push(tr); } else chemins.push(rue(e, pointSortie(s, 2), but, 1.5)); }
   for (const a of e.arenes) if (a !== c) chemins.push(rue(e, [a.u, a.v], but, 1.5));
   if (large) { const d = Math.hypot(c.u - large.u, c.v - large.v) || 1, k = 6.4 / d; rue(e, [large.u + (c.u - large.u) * k, large.v + (c.v - large.v) * k], but, 1.5); }
   if (coupe) { const w = e.fosse!.axe(coupe === 'EO' ? 0 : 27) - sens * (e.fosse!.demi + 3.6); rueAvecPont(e, coupe === 'EO' ? [0, w] : [w, 27], but, 1.5); }
@@ -311,7 +313,11 @@ export function composerIles(e: Ebauche): void {
     const [u, v] = racines ? [CU[i]!, CV[i]!] : paveDe(i), d = terre(u, v);
     t.relief[i] = haut;
     if (d <= 0) continue;
-    if (t.a(i, RESERVE)) { if (!racines || d > 1.2) { t.franche[i] = MATIERE_PLANCHES; t.marquer(i, PONT); } continue; }
+    if (t.a(i, RESERVE)) {
+      // Une rue enjambe l'eau sur des planches ; un chenal, on le prend en barque
+      if (chemins.some(k => distanceTrace(k, CU[i]!, CV[i]!) <= 0.1) || !chenaux.length) { if (!racines || d > 1.2) { t.franche[i] = MATIERE_PLANCHES; t.marquer(i, PONT); } } else mettreAFlot(e, i);
+      continue;
+    }
     if (t.a(i, ARENE)) continue;
     t.t[i] = fond; if (fond === EAU) t.relief[i] = 0;
   }

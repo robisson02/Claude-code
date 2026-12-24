@@ -9,7 +9,7 @@ export interface DonneesSol {
   matieres: Matiere[];
   /** Bornes du terrain en (x − y) et (x + y). */
   bornes: [number, number, number, number];
-  haut: number; bas: number; eauDouce: boolean; aEau: boolean;
+  haut: number; bas: number; eauDouce: boolean; aEau: boolean; /** On y navigue : la pleine mer. */ mer: boolean;
   /** La matière à part a des bords droits (planches, pavés) ; et si c'est un plancher, il tient sur des pilotis. */ franc: boolean; pilotis: boolean;
 }
 const CODES = { vide: 0, sol: 1, plein: 2, eau: 3 } as const;
@@ -17,7 +17,7 @@ const CODES = { vide: 0, sol: 1, plein: 2, eau: 3 } as const;
 export function preparerSol(c: CarteJouable): DonneesSol {
   const { boite: b } = c;
   const u0 = Math.round(b.x / 32) + 1, u1 = Math.round((b.x + b.w) / 32) - 1, s0 = Math.round(b.y / 16) + 1, s1 = Math.round((b.y + b.h) / 16) - 1;
-  const couches = c.melange ?? [], flot = eauDe(c), eau = couches.find(m => m.matiere === flot);   // la matière des cases d'eau, quel que soit son nom
+  const couches = c.melange ?? [], flot = c.flot ?? eauDe(c), eau = couches.find(m => m.matiere === flot);   // la matière des cases d'eau, quel que soit son nom
   const fondues = couches.filter(m => m !== eau).slice(0, 3);
   const connues = new Set(couches.map(m => m.matiere));
   // La matière de base : la plus répandue de celles qui ne sont pas fondues ; l'autre (planches…) a un bord net.
@@ -25,8 +25,8 @@ export function preparerSol(c: CarteJouable): DonneesSol {
   c.matieres.forEach((l, y) => l.forEach((m, x) => { if (m && m !== flot && !connues.has(m) && c.terrain[y]![x] !== 'eau') compte.set(m, (compte.get(m) ?? 0) + 1); }));
   const tri = [...compte].sort((p, q) => q[1] - p[1]), base = tri[0]?.[0] ?? couches[0]?.matiere ?? 'terre', net = tri[1]?.[0];
 
-  // Un rocher les pieds dans l'eau : sa case est pleine, mais on peint de l'eau dessous
-  const terrain = (x: number, y: number) => { const t = c.terrain[y]?.[x] ?? 'vide'; return t === 'plein' && flot && c.matieres[y]![x] === flot ? 'eau' : t; };
+  // Un rocher les pieds dans l'eau, ou l'eau que l'on traverse en barque : la case est pleine ou libre, mais on y peint de l'eau
+  const terrain = (x: number, y: number) => { const t = c.terrain[y]?.[x] ?? 'vide'; return (t === 'plein' || (t === 'sol' && c.flot)) && flot && c.matieres[y]![x] === flot ? 'eau' : t; };
   /** Hors du terrain, on prolonge la case la plus proche. */
   const proche = (x: number, y: number): [number, number] => {
     const u = Math.max(u0, Math.min(u1, x - y)); let s = Math.max(s0, Math.min(s1, x + y));
@@ -63,7 +63,7 @@ export function preparerSol(c: CarteJouable): DonneesSol {
     poidsA[k + 3] = poidsB[k + 3] = 255;
   }
   const noms = [base, ...[0, 1, 2].map(q => fondues[q]?.matiere ?? base), eau?.matiere ?? flot ?? 'eau', net ?? base];
-  return { cases, poidsA, poidsB, matieres: noms.map(matiere), bornes: [u0, u1, s0, s1], haut, bas: vide ? -7 : -0.8, eauDouce: !!eau, aEau, franc: !!net && (matiere(net).droite || matiere(net).bord < 0.45), pilotis: net === 'planches' };
+  return { cases, poidsA, poidsB, matieres: noms.map(matiere), bornes: [u0, u1, s0, s1], haut, bas: vide ? -7 : -0.8, eauDouce: !!eau, aEau, mer: !!c.flot, franc: !!net && (matiere(net).droite || matiere(net).bord < 0.45), pilotis: net === 'planches' };
 }
 
 function eauDe(c: CarteJouable): string | undefined {

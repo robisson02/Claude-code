@@ -13,8 +13,10 @@ const ESSAIS = [{ min: 6, max: 9, ecart: 5 }, { min: 5, max: 10, ecart: 4 }, { m
 
 export function carteDeCombat(carte: CarteJouable, autour: Case): CarteCombat {
   const { largeur: L, hauteur: H } = carte;
-  const lignes = carte.terrain.map(ligne => ligne.map(t => (t === 'sol' ? '.' : t === 'plein' ? '#' : '~')).join(''));
-  const sol = (x: number, y: number) => x >= 0 && y >= 0 && x < L && y < H && carte.terrain[y]![x] === 'sol';
+  // On navigue peut-être sur cette eau-là, mais personne ne se bat en barque
+  const flots = (x: number, y: number) => !!carte.flot && carte.matieres[y]![x] === carte.flot;
+  const lignes = carte.terrain.map((ligne, y) => ligne.map((t, x) => (t === 'sol' && !flots(x, y) ? '.' : t === 'plein' ? '#' : '~')).join(''));
+  const sol = (x: number, y: number) => x >= 0 && y >= 0 && x < L && y < H && carte.terrain[y]![x] === 'sol' && !flots(x, y);
 
   /** Cases accessibles à pied depuis `d`, de la plus proche à la plus lointaine, et leur distance. */
   const inonder = (d: Case, permis: (c: Case) => boolean = () => true): { cases: Case[]; pas: Int32Array } => {

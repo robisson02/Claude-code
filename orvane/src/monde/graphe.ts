@@ -44,6 +44,9 @@ export function noeud(id: string): Noeud {
 /** On ne quitte pas la mer à pied : ses bords ne mènent aux autres zones que si une sortie le dit. */
 const enMer = (z: ZoneDef): boolean => z.biome.style === 'abysses' || /(^|-)mer(-|$)/.test(z.id);
 
+/** Une carte de pleine eau, que l'on traverse en barque. */
+export const auLarge = (def: CarteDef): boolean => def.traits.includes('large');
+
 function construire(): Graphe {
   const noeuds = new Map<string, Noeud>(), parCoord = new Map<string, string>(), alertes: string[] = [];
   const { cartes, zones } = contenuCourant();
@@ -142,7 +145,7 @@ const POINTS: Record<CarteDef['role'], [number, number]> = { village: [0, 2], sa
 /** Une carte où il y a toujours de l'eau : par ses traits, ou parce que c'est un pays d'eau. */
 function mouillee(def: CarteDef, z: ZoneDef, ferme: boolean): boolean {
   const { style } = z.biome;
-  return def.traits.some(t => t === 'lac' || t === 'quai' || t === 'plage' || t.startsWith('riviere')) || ['lac', 'archipel', 'mangrove', 'marais'].includes(style) || (ferme && (style === 'cote' || style === 'baie'));
+  return def.traits.some(t => t === 'lac' || t === 'quai' || t === 'plage' || t === 'large' || t.startsWith('riviere')) || ['lac', 'archipel', 'mangrove', 'marais', 'mer'].includes(style) || (ferme && (style === 'cote' || style === 'baie'));
 }
 
 /** Tout ce que le générateur doit savoir pour composer la carte. */
@@ -151,7 +154,7 @@ export function contexteDe(id: string): Contexte {
   const sorties: SortiePlan[] = [];
   for (const b of BORDS) {
     const vers = n.voisines[b];
-    if (vers) sorties.push({ bord: b, vers, ...frontiere(id, vers, b, zone.biome.style === 'route' && noeud(vers).zone.biome.style === 'route') });
+    if (vers) sorties.push({ bord: b, vers, ...frontiere(id, vers, b, zone.biome.style === 'route' && noeud(vers).zone.biome.style === 'route'), ...(auLarge(noeud(vers).def) ? { mer: true as const } : {}) });
   }
   const al = creerAlea(`${def.graine ?? def.id}/contexte`);
   let recoltes = (def.recoltes ?? []).map(r => ({ ressource: r.ressource, n: r.n }));
@@ -159,7 +162,7 @@ export function contexteDe(id: string): Contexte {
     const [min, max] = POINTS[def.role], total = al.entier(min, max), compte = new Map<string, number>();
     // On pêche là où il y a de l'eau
     const eau = mouillee(def, zone, sorties.length < 4), ailleurs = zone.cartes.some(c => mouillee(c, zone, false));
-    const choix = (zone.recoltes ?? []).map(r => ({ valeur: r.ressource, poids: r.densite * (contenuCourant().recoltes.get(r.ressource)?.metier !== 'pecheur' ? 1 : eau ? 1.6 : ailleurs ? 0 : 0.3) }));
+    const choix = (zone.recoltes ?? []).map(r => ({ valeur: r.ressource, poids: r.densite * (contenuCourant().recoltes.get(r.ressource)?.metier !== 'pecheur' ? (auLarge(def) ? 0 : 1) : eau ? 1.6 : ailleurs ? 0 : 0.3) }));
     for (let k = 0; k < total; k++) { const r = al.pondere(choix); if (r) compte.set(r, (compte.get(r) ?? 0) + 1); }
     recoltes = [...compte].map(([ressource, nb]) => ({ ressource, n: nb }));
   }
@@ -169,7 +172,7 @@ export function contexteDe(id: string): Contexte {
     pnj: n.pnj.map(p => { const q = D.pnj(p); return { id: p, role: q.role, ...(q.case ? { case: q.case } : {}), ...(q.regard ? { regard: q.regard } : {}) }; }),
     passages: n.passages.map(p => ({ passage: p, moyen: p.moyen, ...(p.case ? { case: p.case } : {}) })),
     recoltes: recoltes.map(r => ({ ...r, metier: metiers.get(r.ressource)?.metier ?? null })),
-    groupes: def.groupes ? def.groupes.nombre[1] : MAISONS[def.role],
+    groupes: def.groupes ? def.groupes.nombre[1] : zone.biome.style === 'mer' ? 0 : MAISONS[def.role],
     decorsFixes: def.decorsFixes ?? [], decalage: [0, 0], ...(def.plan ? { plan: def.plan } : {}), ...(def.legende ? { legende: def.legende } : {})
   };
 }

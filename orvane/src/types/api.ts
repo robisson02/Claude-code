@@ -131,6 +131,10 @@ export interface CarteJouable {
   terrain: ('sol' | 'plein' | 'vide' | 'eau')[][];
   /** Matière de chaque case (identifiant de matière du biome), '' = vide. */
   matieres: string[][];
+  /** L'eau où l'on navigue : ses cases sont du « sol » de cette matière. On les traverse comme le reste, mais en barque ; on ne s'y bat pas. Absent : l'eau arrête la marche. */
+  flot?: string;
+  /** Un grand tourbillon, au milieu de la mer : sa case et son rayon, en cases. On passe dessus. */
+  remous?: { case: Case; rayon: number };
   /** Relief visuel : 0 à 3 paliers. */
   relief: number[][];
   /** Mélange : poids de la matière secondaire par coin de case (rendu en fondu), optionnel. */
@@ -422,6 +426,8 @@ export interface ModuleUI {
   dialogue(pnj: PnjDef, dialogue: DialogueDef): Promise<void>;
   /** Un texte à lire à son rythme, dans une petite boîte à un seul bouton. */
   lire(titre: string, texte: string, bouton?: string): Promise<void>;
+  /** Le récit d'un pays : celui de la première fois, ou celui du pays rendu aux siens. */
+  pays(zone: string, libre: boolean): Promise<void>;
   /** Un secret percé : ce qu'on a trouvé, à lire tranquillement. */
   secret(def: SecretDef, gains: { xp: number; ble: number; objets: InstanceObjet[]; niveaux: number; titre?: string }): Promise<void>;
   /** Bandeau d'arrivée sur une carte (nom, zone, coordonnées). */
@@ -460,7 +466,8 @@ export interface EvenementsBus {
   'quete:change': { quetes: string[] };
   'succes:obtenu': { succes: SuccesDef };
   'zone:liberee': { zone: string };
-  'carte:entree': { carte: string; premiere: boolean };
+  /** `pays` : c'est aussi le premier pas dans ce pays. */
+  'carte:entree': { carte: string; premiere: boolean; pays: boolean };
   'combat:debut': { etat: EtatCombat };
   'combat:fin': { resultat: ResultatFinDeCombat };
   'message': { texte: string; genre: 'info' | 'succes' | 'refus' | 'butin' | 'quete' };

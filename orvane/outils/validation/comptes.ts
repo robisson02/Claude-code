@@ -35,7 +35,7 @@ export function verifierComptes(x: Contexte): void {
         r.avertir('comptes', { zone, fichier: `zones/${zone}/objets.json`, ou: k.compagnon.id }, `personne ne donne « ${k.compagnon.nom} »`, 'Écris-le comme un équipement : mascotte ou monture.');
       }
     }
-    if (A_PART.includes(zone) || !e.sain) continue;
+    if (A_PART.includes(zone) || k?.paisible || !e.sain) continue;
     const objets = deZone(c.objets).filter(o => o.sain).map(o => o.def), equipements = objets.filter(o => o.equipement).length, monstres = deZone(c.monstres).filter(m => m.sain).map(m => m.def);
     const compter = (n: number, [bas, haut]: [number, number], quoi: string, fichier: string, conseil: string) => {
       if (n < bas || n > haut) r.avertir('comptes', { zone, fichier: `zones/${zone}/${fichier}.json`, ou: '' }, `${n} ${quoi}`, `${conseil} (de ${bas} à ${haut}).`);

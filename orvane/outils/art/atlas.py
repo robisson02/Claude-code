@@ -47,7 +47,7 @@ def appui(im):
 
 
 def charger(e):
-    im = Image.open(os.path.join(IMAGES, e["source"] + ".png")); pied = im.info.get("pied"); im = rogner(im.convert("RGBA")); h = e.get("haut")
+    im = Image.open(os.path.join(IMAGES, e["source"] + ".png")); pied = im.info.get("pied"); im = im.convert("RGBA") if e.get("entier") else rogner(im.convert("RGBA")); h = e.get("haut")
     if e["source"].split("/")[0] in ("monstres", "boss"): im = defranger(im)
     if e.get("cote"):                                      # icône : tient dans un carré
         k = min(e["cote"] / im.width, e["cote"] / im.height); taille = (max(1, round(im.width * k)), max(1, round(im.height * k)))

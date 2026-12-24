@@ -9543,11 +9543,6 @@
     "haut": 226
    },
    {
-    "nom": "capitaine-custard",
-    "source": "monstres/capitaine-custard",
-    "haut": 226
-   },
-   {
     "nom": "carte-a-puces",
     "source": "monstres/carte-a-puces",
     "haut": 226
@@ -9793,6 +9788,186 @@
     "nom": "k:yackourt",
     "source": "monstres/yackourt",
     "haut": 330
+   },
+   {
+    "nom": "k:sauciere",
+    "source": "composes/sauciere",
+    "haut": 330,
+    "entier": true
+   },
+   {
+    "nom": "k:sauciere-dos",
+    "source": "composes/sauciere-dos",
+    "haut": 330,
+    "entier": true
+   }
+  ]
+ },
+ "c-mer-de-creme": {
+  "max": 2048,
+  "qualite": 86,
+  "images": [
+   {
+    "nom": "capitaine-custard",
+    "source": "monstres/capitaine-custard",
+    "haut": 236
+   }
+  ]
+ },
+ "d-mer-de-creme": {
+  "max": 2048,
+  "qualite": 84,
+  "images": [
+   {
+    "nom": "mer-de-creme-ecueil-a-dessert",
+    "source": "composes/mer-de-creme-ecueil-a-dessert",
+    "haut": 287
+   },
+   {
+    "nom": "mer-de-creme-falaise-de-cake",
+    "source": "composes/mer-de-creme-falaise-de-cake",
+    "haut": 369
+   },
+   {
+    "nom": "mer-de-creme-recif-club",
+    "source": "composes/mer-de-creme-recif-club",
+    "haut": 246
+   },
+   {
+    "nom": "mer-de-creme-vanille-flottee",
+    "source": "composes/mer-de-creme-vanille-flottee",
+    "haut": 82
+   },
+   {
+    "nom": "mer-de-creme-iceberg-amote",
+    "source": "composes/mer-de-creme-iceberg-amote",
+    "haut": 123
+   },
+   {
+    "nom": "mer-de-creme-bouee-tasse",
+    "source": "composes/mer-de-creme-bouee-tasse",
+    "haut": 164
+   },
+   {
+    "nom": "mer-de-creme-galet-te",
+    "source": "composes/mer-de-creme-galet-te",
+    "haut": 61
+   },
+   {
+    "nom": "mer-de-creme-anis-de-mer",
+    "source": "composes/mer-de-creme-anis-de-mer",
+    "haut": 61
+   },
+   {
+    "nom": "mer-de-creme-auberge-du-the-hier",
+    "source": "composes/mer-de-creme-auberge-du-the-hier",
+    "haut": 532
+   },
+   {
+    "nom": "mer-de-creme-barque-sauciere",
+    "source": "composes/mer-de-creme-barque-sauciere",
+    "haut": 246
+   },
+   {
+    "nom": "mer-de-creme-scone-henge",
+    "source": "composes/mer-de-creme-scone-henge",
+    "haut": 614
+   },
+   {
+    "nom": "thetards",
+    "source": "composes/thetards",
+    "haut": 176
+   },
+   {
+    "nom": "cremevettes",
+    "source": "composes/cremevettes",
+    "haut": 176
+   },
+   {
+    "nom": "fish-and-chic",
+    "source": "composes/fish-and-chic",
+    "haut": 176
+   },
+   {
+    "nom": "mer-de-creme--barque",
+    "source": "composes/mer-de-creme--barque",
+    "haut": 225
+   },
+   {
+    "nom": "mer-de-creme-anis-de-mer~2",
+    "source": "composes/mer-de-creme-anis-de-mer~2",
+    "haut": 61
+   },
+   {
+    "nom": "mer-de-creme-bouee-tasse~2",
+    "source": "composes/mer-de-creme-bouee-tasse~2",
+    "haut": 164
+   },
+   {
+    "nom": "mer-de-creme-ecueil-a-dessert--sec",
+    "source": "composes/mer-de-creme-ecueil-a-dessert--sec",
+    "haut": 287
+   },
+   {
+    "nom": "mer-de-creme-ecueil-a-dessert~2",
+    "source": "composes/mer-de-creme-ecueil-a-dessert~2",
+    "haut": 287
+   },
+   {
+    "nom": "mer-de-creme-falaise-de-cake--sec",
+    "source": "composes/mer-de-creme-falaise-de-cake--sec",
+    "haut": 369
+   },
+   {
+    "nom": "mer-de-creme-falaise-de-cake--sec~2",
+    "source": "composes/mer-de-creme-falaise-de-cake--sec~2",
+    "haut": 369
+   },
+   {
+    "nom": "mer-de-creme-falaise-de-cake~2",
+    "source": "composes/mer-de-creme-falaise-de-cake~2",
+    "haut": 369
+   },
+   {
+    "nom": "mer-de-creme-galet-te~2",
+    "source": "composes/mer-de-creme-galet-te~2",
+    "haut": 61
+   },
+   {
+    "nom": "mer-de-creme-iceberg-amote~2",
+    "source": "composes/mer-de-creme-iceberg-amote~2",
+    "haut": 123
+   },
+   {
+    "nom": "mer-de-creme-recif-club--sec",
+    "source": "composes/mer-de-creme-recif-club--sec",
+    "haut": 246
+   },
+   {
+    "nom": "mer-de-creme-recif-club~2",
+    "source": "composes/mer-de-creme-recif-club~2",
+    "haut": 246
+   },
+   {
+    "nom": "mer-de-creme-vanille-flottee~2",
+    "source": "composes/mer-de-creme-vanille-flottee~2",
+    "haut": 82
+   },
+   {
+    "nom": "secret-mer-de-creme-petite-cuillere",
+    "source": "composes/secret-mer-de-creme-petite-cuillere",
+    "haut": 260
+   },
+   {
+    "nom": "secret-mer-de-creme-scone-creux",
+    "source": "composes/secret-mer-de-creme-scone-creux",
+    "haut": 260
+   },
+   {
+    "nom": "fx-mer-de-creme-tourbillon",
+    "source": "composes/fx-mer-de-creme-tourbillon",
+    "haut": 480,
+    "entier": true
    }
   ]
  }

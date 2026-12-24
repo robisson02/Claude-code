@@ -151,8 +151,8 @@ const PASSAGE = objet({ id: idPoints, moyen: parmi(MOYENS, 'moyen de voyage'), c
 export const ZONE = objet({
   id, nom: texte(), sousTitre: texte(), niveaux: ouNul(niveaux), bloc: ouNul(liste(entier(-3, 3), { min: 2, max: 2 })), biome: BIOME, cartes: liste(CARTE, { min: 1 }), passages: liste(PASSAGE),
   monstres: liste(id), rares: liste(id), groupes: liste(objet({ composition: liste(id, { min: 1, max: 6 }), poids: nombre({ min: 0.01 }) }, { brigadeMin: entier(1, 4) })),
-  recoltes: liste(objet({ ressource: id, densite: nombre({ min: 0, max: 5 }) })), donjons: liste(id), musique: id, texteArrivee: texte(), texteLiberee: texte()
-}, { parent: id, ambiance: id });
+  recoltes: liste(objet({ ressource: id, densite: nombre({ min: 0, max: 5 }) })), donjons: liste(id), musique: id, texteArrivee: texte()
+}, { parent: id, ambiance: id, texteLiberee: texte() });
 export const DONJON = objet({
   id, zone: id, nom: texte(), niveau, cle: id, porte: objet({ carte: idPoints }, { case: case_ }), salles: liste(objet({ carte: CARTE, groupes: liste(liste(id, { min: 1, max: 8 }), { min: 4, max: 4 }) }), { min: 1, max: 6 }),
   boss: id, sallesBoss: CARTE, premierPassage: objet({}, { objets: liste(lot), ble: entier(0), titre: texte(), feve: id }), texte: texte()

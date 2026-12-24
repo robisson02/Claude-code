@@ -124,7 +124,7 @@ fort de l'artisan, quel qu'il soit. Sans outil : « Mains nues »
 - **L'Astrelier** (niveaux 1 à 12) : l'atelier céleste, six îles et leurs moyens de voyage (déjà construites : `ancien/proto/iles.js`).
   Reprises et enrichies dans le nouveau format. On y crée son artisan (l'Établi, la Pesée) ; on y suit « Premier service » ;
   on en sort par la Grande Pelle au niveau 12.
-- **Orvane**, le grand monde : 27 zones autour de Grand-Étal, plus les profondeurs.
+- **Orvane**, le grand monde : Grand-Étal au centre, les pays autour, une mer que l'on traverse, et les profondeurs (28 zones en tout, avec l'Astrelier).
 
 ### 4.2 Les coordonnées
 Le monde est une grille de cartes, comme un plan de ville. Grand-Étal est au centre, en (0, 0). Chaque zone est un **bloc de 3 × 3
@@ -160,7 +160,7 @@ cartes** ; les coordonnées vont de -7 à 7 en x (est positif) et en y (sud posi
 | (2, 2) | Les Friches-Cassées | 177–184 | Le Contenant |
 | (1, 2) | Le Massif-Centrale | 185–192 | Le Rat-Co |
 | sous (1, 2) | Le Grand Fournil | 193–200 | Le Métrognome, puis L'Élé-Clair au Nid d'Orage |
-| (−2, −1) | La Mer de Crème anglaise | — (traversée en barque, pêche) | — |
+| (−2, −1) | La Mer de Crème anglaise | — (en paix : on la traverse en saucière, on y pêche, §4.7) | — |
 
 Le détail de chaque zone (paysage, jeux de mots, monstres, boss, donjon, mécanique) est dans `ancien/monde.json` : c'est la base,
 à enrichir, jamais à contredire.
@@ -194,6 +194,19 @@ Dans le grand monde :
 ### 4.6 Le temps et le ciel
 Une journée de jeu dure 24 minutes. L'heure change la lumière (aube, jour, soir, nuit) et l'ambiance sonore, jamais les règles.
 Certaines zones ont une météo (embruns, neige de purée, brume de safran, tempête de sable, pluie de prospectus au Massif).
+
+### 4.7 La Mer de Crème anglaise
+Un pays sans Enseigne, sans monstres et sans donjon, entre la Pointe-de-Brie, les Îles Flottantes et les Abyscuits. Tout s'y passe sur l'eau :
+- **la saucière** : dès qu'on quitte la terre, chaque artisan de la brigade saute dans la sienne, sa mascotte à la proue ; elle va une fois et demie
+  plus vite qu'un marcheur, et l'on en descend en touchant un quai. Elle ne se possède pas : elle attend au bord. Monter ou descendre
+  vaut quelques pas : on ne prend pas la mer pour couper un virage. Les montures restent à l'écurie le temps de la traversée ;
+- **cinq cartes de pleine mer** (récifs-sandwichs, falaises de cake, un détroit, un grand tourbillon, une mer d'huile), un port, une plage, le cercle de scones ;
+- **trois portes** : la barque du Cap de Bonne-Pitance, la cloche du Café-Allongé, et le bord sud de l'Île Luminée ;
+- de la pêche pour tous les niveaux, cinq quêtes secondaires, deux secrets, le Capitaine Custard qui dépose où l'on veut pour 10 Blé.
+
+### 4.8 Le récit d'un pays
+La première fois qu'on entre dans un pays, un court texte le raconte (`texteArrivee`) ; quand on l'a libéré, un autre dit ce qui a changé
+(`texteLiberee`). On les relit dans la fiche du pays, sur la carte du monde.
 
 ## 5. Monstres, groupes et combats
 - Par zone : 3 monstres de `monde.json`, plus 1 à 3 autres pour varier (rôles différents), le boss, et des **sbires d'enseigne**

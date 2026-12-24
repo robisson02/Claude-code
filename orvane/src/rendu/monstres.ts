@@ -4,7 +4,7 @@ import { D } from '../donnees';
 import type { MonstreDef } from '../types/contenu';
 import type { Apparence } from './creature';
 import { type Image, atlasDe, chargerAtlas, image } from './images';
-import { MASCOTTES, MONTURES, MONTURE_ORDINAIRE, TAILLE_MASCOTTE } from './montures';
+import { MASCOTTES, MONTURES, MONTURE_ORDINAIRE, NEF, TAILLE_MASCOTTE } from './montures';
 
 /** Hauteur d'une créature de taille 1, en unités monde. */
 export const TAILLE_CREATURE = 76;
@@ -43,6 +43,11 @@ const compagnon = (dessin: string): Image | undefined => image(`k:${dessin}`) ??
 export function apparenceMonture(dessin: string): Apparence | null {
   const im = compagnon(dessin), m = MONTURES[dessin] ?? MONTURE_ORDINAIRE;
   return im ? { avant: im, hauteur: m.hauteur, selle: m.selle, vif: m.vif ?? 1, flotte: m.flotte, roule: m.roule } : null;
+}
+/** La barque que chacun prend là où l'on navigue : la proue vers nous, ou vers le large. */
+export function apparenceNef(): Apparence | null {
+  const avant = compagnon(NEF.dessin), arriere = compagnon(`${NEF.dessin}-dos`);
+  return avant ? { avant, ...(arriere ? { arriere, dosVers: 'NE' as const } : {}), hauteur: NEF.hauteur, selle: NEF.selle, vogue: NEF.vogue } : null;
 }
 export function apparenceMascotte(dessin: string): Apparence | null {
   const im = compagnon(dessin);

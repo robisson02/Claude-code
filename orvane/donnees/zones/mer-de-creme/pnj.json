@@ -1,0 +1,87 @@
+[
+  {
+    "id": "capitaine-custard",
+    "nom": "Capitaine Custard",
+    "titre": "passeur de la Mer de Crème",
+    "carte": "mer-de-creme.port-ridge",
+    "dessin": { "id": "capitaine-custard" },
+    "role": "voyage",
+    "dialogue": "capitaine-custard.dialogue"
+  },
+  {
+    "id": "lady-gestion",
+    "nom": "Lady Gestion",
+    "titre": "patronne de l'Auberge du Thé-Hier",
+    "carte": "mer-de-creme.port-ridge",
+    "dessin": {
+      "classe": "patissorcier",
+      "sexe": "f",
+      "peau": "#9A6840",
+      "cheveux": "#6B4A2E",
+      "tenue": [{ "forme": "chapeau", "couleurs": ["#F2DDA0", "#7A4A2B"] }]
+    },
+    "role": "quete",
+    "dialogue": "lady-gestion.dialogue"
+  },
+  {
+    "id": "lord-dinaire",
+    "nom": "Lord Dinaire",
+    "titre": "marchand de choses courantes",
+    "carte": "mer-de-creme.port-ridge",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "h",
+      "peau": "#9A6840",
+      "cheveux": "#8C8780",
+      "tenue": [{ "forme": "chapeau", "couleurs": ["#F4F1EA", "#F2DDA0"] }]
+    },
+    "role": "marchand",
+    "boutique": "mer-de-creme.etal",
+    "dialogue": "lord-dinaire.dialogue"
+  },
+  {
+    "id": "miss-terre",
+    "nom": "Miss Terre",
+    "titre": "vigie et chercheuse d'énigmes",
+    "carte": "mer-de-creme.scone-henge",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "f",
+      "peau": "#6E4527",
+      "cheveux": "#B5452C",
+      "tenue": [{ "forme": "chapeau", "couleurs": ["#F4F1EA", "#7A4A2B"] }]
+    },
+    "role": "quete",
+    "dialogue": "miss-terre.dialogue"
+  },
+  {
+    "id": "lord-loge",
+    "nom": "Lord Loge",
+    "titre": "gardien de l'heure du thé",
+    "carte": "mer-de-creme.scone-henge",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#D9B36A",
+      "tenue": [{ "forme": "chapeau", "couleurs": ["#F2DDA0", "#F4F1EA"] }]
+    },
+    "role": "quete",
+    "dialogue": "lord-loge.dialogue"
+  },
+  {
+    "id": "lancelot-du-lait",
+    "nom": "Lancelot du Lait",
+    "titre": "chevalier de la Table ronde (la petite, en rotin)",
+    "carte": "mer-de-creme.soupcon-de-lait",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#B5452C",
+      "tenue": [{ "forme": "chapeau", "couleurs": ["#F4F1EA", "#F2DDA0"] }]
+    },
+    "role": "quete",
+    "dialogue": "lancelot-du-lait.dialogue"
+  }
+]

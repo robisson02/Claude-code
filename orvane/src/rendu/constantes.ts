@@ -1,10 +1,16 @@
 // Mesures du rendu, en unités monde (avant zoom). Une case est un losange de 64 × 32.
+import type { CarteJouable } from '../types/api';
+
 export const DEMI_L = 32;
 export const DEMI_H = 16;
 /** Hauteur d'une case debout : l'unité des hauteurs de décors (docs/CASTING.md). */
 export const CASE = 64;
 /** Hauteur d'un palier de relief. */
 export const PALIER = 14;
+/** L'eau est peinte un peu plus bas que le sol. */
+export const CREUX = PALIER * 0.55;
+/** Hauteur d'une case : son relief ; et l'eau où l'on navigue est un peu sous la rive. */
+export const hauteurDe = (c: Pick<CarteJouable, 'relief' | 'matieres' | 'flot'>, x: number, y: number): number => (c.relief[y]?.[x] ?? 0) * PALIER - (c.flot && c.matieres[y]?.[x] === c.flot ? CREUX : 0);
 /** Hauteur moyenne d'un artisan. */
 export const TAILLE_ARTISAN = 84;
 

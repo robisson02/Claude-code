@@ -10,6 +10,7 @@ import { CASES, CU, CV, caseDe, creerBruit, indice, xDe, yDe } from './geometrie
 import { adoucirRelief, decorsMalPlaces, eclaircir, elargirGoulots, exporter, peindreSols, relierLeSol, retirerOrphelins, semer } from './finitions';
 import { type Attendu, verifierCarte } from './garanties';
 import { composerCanaux, composerCaverne, composerHalle, composerIles, composerInterieur, composerSalle, composerVille } from './bati';
+import { composerLarge, deriver, ouvrirLaMer } from './mer';
 import { composerNature } from './pays';
 import { poserAbris, poserCadre } from './masses';
 import { placer } from './placements';
@@ -36,7 +37,7 @@ const ESSAIS = 10;
 function ebaucher(ctx: Contexte, graine: string, simple = false): Ebauche {
   const alea = creerAlea(graine), style = styleDe(ctx.biome.style), s = ctx.biome.sols, second = s.secondaires[0] ?? s.base;
   const e: Ebauche = {
-    ctx, t: new Toile(alea), alea, bruit: creerBruit(graineDe(`${graine}/bruit`)), cat: creerCatalogue(ctx.biome, style.masses, ctx.zone), style,
+    ctx, t: new Toile(alea), alea, bruit: creerBruit(graineDe(`${graine}/bruit`)), cat: creerCatalogue(ctx.biome, style.masses, ctx.zone, style.navigable), style,
     sols: { base: s.base, second, tiers: s.secondaires[1] ?? second, chemin: s.chemin ?? second, eau: s.eau ?? 'eau', flancs: ctx.biome.flancs },
     traits: new Set(ctx.traits), fermes: (['N', 'E', 'S', 'O'] as Bord[]).filter(b => !ctx.sorties.some(x => x.bord === b)),
     centre: { u: 0, v: 27, r: 8 }, arenes: [], traces: [], fosse: null, travaux: [], poids: new Array<number>(8).fill(0.5), pris: [], places: [], scenes: {}
@@ -52,6 +53,7 @@ function composer(e: Ebauche): void {
   if (role === 'salle' || role === 'boss') return composerSalle(e);
   if (role === 'interieur') return composerInterieur(e);
   if (role === 'ile') return composerIles(e);
+  if (e.traits.has('large')) return composerLarge(e);
   switch (e.style.squelette) {
     case 'ville': return composerVille(e);
     case 'canaux': return composerCanaux(e);
@@ -108,13 +110,15 @@ function essayer(ctx0: Contexte, graine: string, simple: boolean): { carte: Cart
   else if (simple) composerSecours(e);
   else composer(e);
   poserFixes(e);
+  ouvrirLaMer(e);
   if (!lu) { relierLeSol(e); adoucirRelief(e); eclaircir(e); retirerOrphelins(e); if (ctx.role === 'salle' || ctx.role === 'boss') elargirGoulots(e); adoucirRelief(e); }
   const vie = placer(e, lu ? { a: lu.departs.a, m: lu.departs.m } : undefined);
   peindreSols(e);
   semer(e, vie.pris);
+  if (!e.traits.has('large')) deriver(e, e.cat.flottants, 5, vie.pris);
   const sorties = ctx.sorties.map(x => ({ bord: x.bord, vers: x.vers, cases: (lu ? lu.sorties[x.bord] ?? [] : casesSortie(x)).map(caseDe) }));
   const { pris: _, ...reste } = vie, carte: CarteJouable = { ...exporter(e), sorties, ...reste };
-  const interieur = ctx.role === 'interieur', attendu: Attendu = { sorties: ctx.sorties.length, pnj: ctx.pnj.length, passages: ctx.passages.length, groupes: ctx.groupes, departs: interieur ? 0 : 2 };
+  const paisible = ctx.role === 'interieur' || (!!e.style.navigable && !ctx.groupes), attendu: Attendu = { sorties: ctx.sorties.length, pnj: ctx.pnj.length, passages: ctx.passages.length, groupes: ctx.groupes, departs: paisible ? 0 : 2 };
   const defauts = verifierCarte(carte, attendu);
   if (!lu && !simple && ctx.role === 'entree-donjon' && !e.scenes.porte) defauts.push('pas de porte de donjon');
   if (!lu) for (const i of decorsMalPlaces(e)) { defauts.push(`décor mal placé en (${caseDe(i).join(', ')}) : u ${CU[i]}, v ${CV[i]}`); break; }

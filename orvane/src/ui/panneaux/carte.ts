@@ -130,10 +130,11 @@ definirPanneau<{ carte?: string; zone?: string }>({
     const place = (x: number, y: number) => ({ style: { '--x': String(x), '--y': String(y) } });
     const choix = h('span.monde__choix', { hidden: true, 'aria-hidden': 'true' }), grille = h('span.monde__grille', { hidden: true, 'aria-hidden': 'true' });
     plan.append(grille, choix);
-    const etat = (p: Pays): 'libre' | 'tenu' | 'inconnu' => (compte?.monde.zonesLiberees[p.id] ? 'libre' : ici?.pays === p ? 'tenu' : (p.lieux.length ? p.lieux.some(q => vues.has(q.id)) : [...vues].some(v => D.existe('carte', v) && D.carte(v).zone === p.id)) ? 'tenu' : 'inconnu');
+    const visite = (p: Pays): boolean => ici?.pays === p || (p.lieux.length ? p.lieux.some(q => vues.has(q.id)) : [...vues].some(v => D.existe('carte', v) && D.carte(v).zone === p.id));
+    const etat = (p: Pays): 'libre' | 'tenu' | 'inconnu' => (compte?.monde.zonesLiberees[p.id] ? 'libre' : !visite(p) ? 'inconnu' : enPaix(p.id) ? 'libre' : 'tenu');
     const DIT = { libre: 'libéré', tenu: 'encore tenu par une Enseigne', inconnu: 'jamais visité' };
     for (const p of liste) {
-      const e = etat(p), la = ici?.pays === p, texte = `${fr(p.nom)}, ${niveauxDe(p.niveaux)}, ${DIT[e]}${la ? ', tu es ici' : ''}`;
+      const e = etat(p), la = ici?.pays === p, texte = `${fr(p.nom)}, ${niveauxDe(p.niveaux)}, ${e === 'libre' && enPaix(p.id) ? 'en paix' : DIT[e]}${la ? ', tu es ici' : ''}`;
       if (!p.bloc) {
         const m = HORS[p.id];
         if (m) cadre.append(h(`button.monde__medaillon.monde__medaillon--${m.ou}`, { type: 'button', 'aria-label': texte, class: e === 'inconnu' ? 'monde__medaillon--inconnu' : '', data: { cle: p.id }, onclick: () => choisir(p, null) },
@@ -195,19 +196,22 @@ function couper(entier: string): (string | HTMLElement)[] {
 function ficheDuPays(p: Pays, q: Lieu | null, s: { etat: 'libre' | 'tenu' | 'inconnu'; vues: Set<string>; fours: Set<string>; ici: boolean; quete: string | null }, fermer: () => void): HTMLElement[] {
   const z = D.existe('zone', p.id) ? D.zone(p.id) : null, compte = jeu.charge ? jeu.compte : null, cartes = z?.cartes ?? [], vues = cartes.filter(k => s.vues.has(k.id)).length, connue = q && s.vues.has(q.id);
   const tete = h('header.pays__tete', null, h('div', null, h('h3', null, fr(p.nom)), h('p', null, `${niveauxDe(p.niveaux).replace(/^./, m => m.toUpperCase())}${z?.sousTitre ? fr(`. ${z.sousTitre}`) : ''}`)), boutonRond('menu-fermer', 'Fermer la fiche', fermer, { taille: 44 }));
-  const etats = h('p.pays__etats', null, s.etat === 'libre' ? pastille('Libéré', 'ok') : s.etat === 'tenu' ? pastille('Tenu par une Enseigne', 'non') : pastille('Jamais visité', 'nuit'), s.ici ? pastille('Tu es ici', 'or') : null, s.quete ? pastille(fr(`Quête : ${s.quete}`), 'or') : null);
+  const etats = h('p.pays__etats', null, s.etat === 'libre' ? pastille(enPaix(p.id) ? 'En paix' : 'Libéré', 'ok') : s.etat === 'tenu' ? pastille('Tenu par une Enseigne', 'non') : pastille('Jamais visité', 'nuit'), s.ici ? pastille('Tu es ici', 'or') : null, s.quete ? pastille(fr(`Quête : ${s.quete}`), 'or') : null);
   const lieu = q ? h('p.pays__lieu', null, h('strong', null, connue ? nomCarte(q.id) : 'Une carte jamais vue'), ` ${texteCoord([q.x, q.y])}`, h('span', null, connue ? `${ROLES[q.role]}${aUnFour(q.id) ? (s.fours.has(q.id) ? ', four allumé' : ', four éteint') : ''}` : 'va y faire un tour pour savoir')) : null;
   if (!z || !compte) return [tete, etats, ...(lieu ? [lieu] : [])];
   const four = [q?.id, ...cartes.map(k => k.id)].find(k => k && s.fours.has(k)), monstres = [...z.monstres, ...z.rares];
   const corps: (HTMLElement | null)[] = [
     tete, etats, lieu,
+    s.etat === 'inconnu' ? null : h('p.pays__recit', null, fr(s.etat === 'libre' && z.texteLiberee ? z.texteLiberee : z.texteArrivee)),
     cartes.length ? jauge(vues, cartes.length, { genre: 'quete', texte: `${vues} carte${vues > 1 ? 's' : ''} vue${vues > 1 ? 's' : ''} sur ${cartes.length}` }) : null,
     monstres.length ? h('div.pays__rang', { 'aria-label': 'Monstres' }, monstres.map(m => { const vu = compte.bestiaire[m]?.vu; return h('button', { type: 'button', 'aria-label': vu && D.existe('monstre', m) ? fr(D.monstre(m).nom) : 'Monstre inconnu', onclick: () => voirMonstre(m) }, portrait(m, 44, { silhouette: !vu })); })) : null,
     z.recoltes.length && s.etat !== 'inconnu' ? h('div.pays__rang.pays__rang--recoltes', { 'aria-label': 'Récoltes' }, z.recoltes.map(k => { const o = D.tout.recoltes.find(x => x.id === k.ressource), def = o && D.existe('objet', o.objet) ? D.objet(o.objet) : null; return def ? h('button', { type: 'button', 'aria-label': fr(o!.nom), title: fr(o!.nom), onclick: () => voirObjet(def.id) }, iconeObjet(def, 34)) : null; })) : null,
     ...z.donjons.filter(d => D.existe('donjon', d)).map(id => { const d = D.donjon(id), fait = compte.monde.donjonsFinis[id]?.fois ?? 0; return h('button.pays__donjon', { type: 'button', onclick: () => void ouvrirPanneau('donjon', { donjon: id }) }, portrait(d.boss, 44, { silhouette: !fait }), h('span', null, h('strong', null, fr(d.nom)), h('small', null, fait ? `fini ${fait} fois` : 'donjon pas encore fini')), iconeUi('ui-pas', 24)); }),
-    h('div.pays__actions', null, four && !moiLa(four) ? bouton('Voyager ici', { genre: 'principal', petit: true, icone: 'el-feu', clic: () => void ouvrirPanneau('voyage', { vers: four }) }) : null, bouton('Bestiaire', { petit: true, icone: 'menu-bestiaire', clic: () => void ouvrirPanneau('bestiaire', { zone: p.id }) }))
+    h('div.pays__actions', null, four && !moiLa(four) ? bouton('Voyager ici', { genre: 'principal', petit: true, icone: 'el-feu', clic: () => void ouvrirPanneau('voyage', { vers: four }) }) : null, monstres.length ? bouton('Bestiaire', { petit: true, icone: 'menu-bestiaire', clic: () => void ouvrirPanneau('bestiaire', { zone: p.id }) }) : null)
   ];
   return corps.filter((x): x is HTMLElement => x !== null);
 }
+/** Aucune Enseigne n'a jamais tenu ce pays : rien à y libérer. */
+const enPaix = (id: string): boolean => D.existe('zone', id) && !D.zone(id).texteLiberee;
 const aUnFour = (carte: string): boolean => { try { return noeud(carte).passages.some(p => p.moyen === 'four-banal'); } catch { return false; } };
 const moiLa = (carte: string): boolean => jeu.charge && systeme.artisanActif(jeu.compte)?.position.carte === carte;

@@ -49,7 +49,7 @@ export interface Ebauche {
   /** Bons endroits pour les PNJ, notés par les structures. */
   places: { genre: GenrePlace; i: number }[];
   /** Passages mis en scène par une structure : la case dessinée et celle où l'on se tient. */
-  scenes: Partial<Record<'porte' | 'four', { i: number; acces: number }>>;
+  scenes: Partial<Record<'porte' | 'four' | 'radeau', { i: number; acces: number }>>;
 }
 
 export const DELTA: Record<Bord, Point> = { N: [0, 1], S: [0, -1], E: [-1, 0], O: [1, 0] };

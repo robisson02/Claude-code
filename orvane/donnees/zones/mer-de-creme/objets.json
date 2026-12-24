@@ -1,0 +1,170 @@
+[
+  {
+    "id": "thetard-infuse",
+    "nom": "Thétard infusé",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 30,
+    "prix": 20,
+    "texte": "À laisser cinq minutes, puis à relâcher.",
+    "icone": { "forme": "tasse", "couleurs": ["#B5763A", "#F2DDA0"] }
+  },
+  {
+    "id": "cremevette-grise",
+    "nom": "Crèmevette grise",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 70,
+    "prix": 65,
+    "texte": "Grise de naissance, fouettée par la vie.",
+    "icone": { "forme": "pince", "couleurs": ["#F2DDA0", "#C98A3F"] }
+  },
+  {
+    "id": "filet-tres-chic",
+    "nom": "Filet très chic",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 115,
+    "prix": 130,
+    "texte": "Il se mange avec les couverts de l'extérieur vers l'intérieur.",
+    "icone": { "forme": "nageoire", "couleurs": ["#E2B25B", "#2F4A6B"] }
+  },
+  {
+    "id": "boule-de-gomme",
+    "nom": "Boule de gomme",
+    "texte": "Contre les maux de gorge et les questions indiscrètes.",
+    "type": "quete",
+    "niveau": 30,
+    "prix": 0,
+    "icone": { "forme": "bonbon", "couleurs": ["#7A3E2A", "#F2DDA0"] }
+  },
+  {
+    "id": "cuillere-ordinaire",
+    "nom": "Cuillère ordinaire",
+    "texte": "Dans son écrin, une cuillère. Ordinaire. L'écrin, en revanche, est très bien.",
+    "type": "quete",
+    "niveau": 45,
+    "prix": 0,
+    "icone": { "forme": "coffret", "couleurs": ["#7A4A2B", "#DDE4EE"] }
+  },
+  {
+    "id": "saint-bol",
+    "nom": "Saint-Bol",
+    "texte": "Deux anses, et vingt ans de chocolat séché. Il y a quelque chose d'écrit dessous.",
+    "type": "quete",
+    "niveau": 72,
+    "prix": 0,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#F7F1E0", "#3C64B0"] }
+  },
+  {
+    "id": "biscuit-a-tremper",
+    "nom": "Biscuit à tremper",
+    "texte": "Il sait ce qui l'attend. Il reste très digne.",
+    "type": "quete",
+    "niveau": 90,
+    "prix": 0,
+    "icone": { "forme": "biscuit", "couleurs": ["#E3B45C", "#A8703E"] }
+  },
+  {
+    "id": "biscuit-trempe-entier",
+    "nom": "Biscuit trempé entier",
+    "texte": "Trempé, ressorti, entier. On n'en connaît qu'un.",
+    "type": "quete",
+    "niveau": 90,
+    "prix": 0,
+    "icone": { "forme": "biscuit", "couleurs": ["#B9803E", "#F2DDA0"] }
+  },
+  {
+    "id": "assiette-de-midi",
+    "nom": "Assiette de midi",
+    "texte": "Servie chaude, il y a très longtemps. Personne n'a osé lui dire qu'il était cinq heures.",
+    "type": "quete",
+    "niveau": 115,
+    "prix": 0,
+    "icone": { "forme": "sandwich", "couleurs": ["#F7E7BE", "#8CCB4A"] }
+  },
+  {
+    "id": "pain-de-mie-lord",
+    "nom": "Pain de mie-lord",
+    "texte": "Il n'a pas de croûte : il a des gens pour ça.",
+    "type": "consommable",
+    "niveau": 32,
+    "prix": 30,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#7A4A2B", "#E3B45C"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 69 }], "parCombat": 3 }
+  },
+  {
+    "id": "velou-the",
+    "nom": "Velou-thé",
+    "texte": "À boire le petit doigt en l'air. L'autre main tient la barque.",
+    "type": "consommable",
+    "niveau": 34,
+    "prix": 50,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#7A4A2B", "#E3B45C"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 298 }] }
+  },
+  {
+    "id": "cocktail-de-cremevettes",
+    "nom": "Cocktail de crèmevettes",
+    "texte": "Elles arrivent toujours les premières, bien coiffées, et elles ne parlent qu'aux gens importants.",
+    "type": "consommable",
+    "niveau": 72,
+    "prix": 270,
+    "icone": { "forme": "tarte", "couleurs": ["#7A4A2B", "#E3B45C"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "ouverture", "valeur": 45, "minutes": 12 }] }
+  },
+  {
+    "id": "filet-a-l-anglaise",
+    "nom": "Filet à l'anglaise",
+    "texte": "On le sert, on se retourne : il n'est plus là.",
+    "type": "consommable",
+    "niveau": 116,
+    "prix": 530,
+    "icone": { "forme": "tarte", "couleurs": ["#7A4A2B", "#E3B45C"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "fauxFuyant", "valeur": 9, "minutes": 12 }] }
+  },
+  {
+    "id": "chapeau-melon",
+    "nom": "Chapeau melon",
+    "type": "equipement",
+    "niveau": 74,
+    "prix": 2100,
+    "texte": "Se choisit bien mûr : on tapote dessus, et on écoute.",
+    "icone": { "forme": "chapeau", "couleurs": ["#7A4A2B", "#E3B45C"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "S": [21, 32], "fauxFuyant": [3, 5], "levure": [3, 4], "victuailles": [91, 139] },
+      "qualite": "soigne",
+      "apparence": { "forme": "chapeau", "couleurs": ["#7A4A2B", "#E3B45C"], "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "bottes-de-cuire",
+    "nom": "Bottes de cuire",
+    "type": "equipement",
+    "niveau": 74,
+    "prix": 2100,
+    "texte": "Elles vont avec le chapeau melon. Vingt minutes, à feu doux, un pied après l'autre.",
+    "icone": { "forme": "bottes", "couleurs": ["#7A4A2B", "#E3B45C"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "S": [29, 44], "victuailles": [91, 139], "fauxFuyant": [3, 4] },
+      "qualite": "soigne",
+      "apparence": { "forme": "bottes", "couleurs": ["#7A4A2B", "#E3B45C"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "ordre-de-la-theiere",
+    "nom": "Ordre de la Théière",
+    "type": "equipement",
+    "niveau": 118,
+    "prix": 4100,
+    "texte": "Honni soit qui mal infuse.",
+    "icone": { "forme": "medaille", "couleurs": ["#7A4A2B", "#E3B45C"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "E": [44, 68], "victuailles": [140, 215], "coupDeMaitre": [1, 2] },
+      "qualite": "soigne"
+    }
+  }
+]

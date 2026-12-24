@@ -33,6 +33,10 @@ function tirer(): number {
 }
 
 export const marchable = (c: CarteJouable, x: number, y: number): boolean => c.terrain[y]?.[x] === 'sol';
+/** Cette case se traverse en barque. */
+export const aFlot = (c: CarteJouable, x: number, y: number): boolean => !!c.flot && c.matieres[y]?.[x] === c.flot && c.terrain[y]![x] === 'sol';
+/** Monter en barque ou en descendre vaut quelques pas : on ne prend pas la mer pour couper un virage. */
+const EMBARQUER = 6;
 
 /**
  * Le plus court chemin, case de départ comprise (comme dans les événements du combat), ou null si l'on ne peut pas y aller.
@@ -56,10 +60,12 @@ export function chemin(c: CarteJouable, de: Case, vers: Case, occupees?: Occupee
       return out.reverse();
     }
     vu[i] = ferme;
-    const x = i % L, y = (i / L) | 0, g = cout[i]! + 1;
+    const x = i % L, y = (i / L) | 0, flotte = aFlot(c, x, y);
     for (const [px, py] of PAS) {
       const qx = x + px, qy = y + py, q = qy * L + qx;
-      if (!marchable(c, qx, qy) || vu[q] === ferme || (vu[q] === tour && cout[q]! <= g)) continue;
+      if (!marchable(c, qx, qy) || vu[q] === ferme) continue;
+      const g = cout[i]! + (c.flot && aFlot(c, qx, qy) !== flotte ? EMBARQUER : 1);
+      if (vu[q] === tour && cout[q]! <= g) continue;
       if (occupees && q !== but && occupees([qx, qy])) continue;
       vu[q] = tour; cout[q] = g; prec[q] = i;
       // L'écart à la ligne droite ne fait que départager les chemins de même longueur

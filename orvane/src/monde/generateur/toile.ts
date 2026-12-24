@@ -19,6 +19,8 @@ export const MASSE = 64;
 export const GUE = 128;
 /** Cases qui touchent un chemin ou une sortie : on y marche, mais aucun décor bloquant ne s'y colle. */
 export const BORDURE = 256;
+/** De l'eau que l'on traverse en barque : du sol pour qui chemine, de l'eau pour qui regarde, et rien ne s'y pose sans flotter. */
+export const MER = 512;
 /** Cases où rien ne doit jamais bloquer. */
 export const RESERVE = CHEMIN | SORTIE | ACCES | PONT | GUE;
 const INTERDIT = RESERVE | BORDURE;

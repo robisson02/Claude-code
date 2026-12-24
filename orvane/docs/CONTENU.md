@@ -431,6 +431,9 @@ drôle et tendre. Entre deux quêtes, il se passe des mois : il a changé un peu
   lui donne une boutique commune.
 - **`grand-fournil`** : deux boss et deux donjons. `donjon` devient `{ "salle-des-cadences": { … }, "nid-d-orage": { … } }` ; la panoplie du
   dernier boss est `panoplieBossFinal`. Le chapitre passe par `donjon <premier>` puis `donjon <second>`.
+- **`mer-de-creme`**, un pays en paix : son casting porte `"paisible": true` ; il n'a ni `niveaux`, ni monstres, ni donjon, ni chapitre, ni panoplie, et sa fiche n'a pas de `liberee`. Son style
+  `mer` rend toute l'eau navigable. Ce qui dérive se règle dans la fiche : `"decors": { "vanille-flottee": { "pres": "eau" } }` ; un rocher peint les pieds dans l'eau a son dessin pour
+  la terre ferme, `<id>--sec`. Un pays voisin où l'on arrive par la mer déclare sa sortie forcée (`liens`), et ses eaux deviennent navigables sur cette carte-là.
 - **Un boss secret** se décrit dans `docs/casting/_hors-zone.json` avec `"pays": "<zone>"` et son `niveau`, et sa fiche dans `docs/boss/<id>.json`. Le montage le range
   en dernier dans le `boss.json` du pays, avec ses invités, sans panoplie ni donjon ; ses succès sont cachés, et le pays se libère sans lui. On l'appelle depuis
   une réponse, `{combat <id>}`, et une quête l'attend avec `boss <id>`.
@@ -503,7 +506,9 @@ il a son équipe.
 ## 11. Les listes
 
 - **Styles de carte** : champs, ville, cote, desert, plateau, landes, foret, lac, montagne, canyon, savane, marais, neige, route, archipel, abysses, mangrove, steppe, baie, caves,
-  catacombes, falaises, friches, beton, fournil, ile.
+  catacombes, falaises, friches, beton, fournil, ile, mer.
+- **Traits de carte** (casting, `cartes[].traits`) : riviere-NS, riviere-EO, chemin-NS, chemin-EO, croisement, place, clairiere, bosquet, champs, ruines, rochers, falaise-N, falaise-S,
+  lac, pont, colline, gouffre, mur, etals, cour, grotte, sommet, plage, quai, jardin, cimetiere ; et, en mer : large (tout est eau), recifs, detroit, tourbillon, calme.
 - **Formes** — toque : toque, calot, beret, casquette, bonnet, chapeau, couronne, foulard, casque, serre-tete, capuche. Tablier : tablier, blouse, tunique, gilet, veste, cape,
   salopette, plastron. Ceinture : cordon, ceinture, sacoche, chaine. Sabots : sabots, bottes, chaussons, souliers, espadrilles. Médaille : medaille, collier, broche. Bague : bague, anneau.
 - **Motifs** : uni, rayures, carreaux, pois, losanges, vichy, etoiles, epis, ecailles, broderie. **Ornements** : plume, epingle, ruban, bouton, epi, fleur, medaillon, grelot.

@@ -63,6 +63,7 @@ const PAYS: Record<string, Partial<Recette>> = {
   'lac-tose': { bas: { vif: 0xffffff, sombre: 0xdce4ea, alpha: 0.70, file: 0, rafales: 0.2, vitesse: 0.08 } },
   'mont-saint-miche': { bas: { vif: 0xfff8ea, sombre: 0xd9cdb4, alpha: 0.62, file: 0, rafales: 0.3, vitesse: 0.12 } },
   'bayou-baisse': { bas: { vif: 0xffdc92, sombre: 0xd99a3e, alpha: 0.58, file: 0, rafales: 0.2, vitesse: 0.08 }, haut: { vif: 0xffe6ae, sombre: 0xe0a850, alpha: 0.30, file: 0.1, rafales: 0.6, vitesse: 0.14 }, lumiere: [1.03, 0.98, 0.9] },
+  'mer-de-creme': { bas: { vif: 0xfffbf0, sombre: 0xf3e3bd, alpha: 0.38, file: 0, rafales: 0.25, vitesse: 0.10 }, haut: { vif: 0xffffff, sombre: 0xf6ead0, alpha: 0.28, file: 0.12, rafales: 0.6, vitesse: 0.16 }, lumiere: [1.02, 1, 0.96] },
   'grand-fournil': { braises: 26 }
 };
 export const recetteDe = (type: TypeMeteo, zone: string): Recette => ({ ...TEMPS[type], ...PAYS[zone] });

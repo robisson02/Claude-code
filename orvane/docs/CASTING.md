@@ -100,6 +100,8 @@ Rôles : 1 `village`, 1 `entree-donjon`, 1 `remarquable`, 6 `sauvage`. Les trait
 (`src/types/contenu.ts`). La carte du village n'est pas forcément au centre. Pour les zones sans bloc 3 × 3 (Astrelier, Patacombes, Grand
 Fournil), garder 9 cartes et mettre `pos` à `null`, en disant dans `texte` à quoi chacune est reliée.
 
+Un pays en paix (`"paisible": true`, la Mer de Crème anglaise) n'a ni `monstres`, ni `donjon`, ni `panoplie`, ni `quetes.chapitre`, ni `liberee`, et ses comptes sont libres.
+
 ### Le catalogue des icônes
 
 `icone` prend l'une de ces formes ; `couleurs[0]` la teinte. On ne crée une forme que si rien ne convient (la signaler dans le rapport).

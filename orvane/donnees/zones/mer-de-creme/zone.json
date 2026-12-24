@@ -1,0 +1,163 @@
+{
+  "id": "mer-de-creme",
+  "nom": "La Mer de Crème anglaise",
+  "sousTitre": "On traverse, et l'on arrive toujours quand le thé est prêt",
+  "niveaux": null,
+  "bloc": [-2, -1],
+  "biome": {
+    "palette": {
+      "dominante": "#F2DDA0",
+      "appui": "#E3B45C",
+      "accent": "#7A4A2B",
+      "ciel": ["#BFD3DA", "#FBE7C0"],
+      "ombre": "#8A6A3A"
+    },
+    "sols": { "base": "mer-de-creme-ponton", "secondaires": [], "eau": "mer-de-creme-creme" },
+    "flancs": "craquele",
+    "decors": [
+      { "id": "mer-de-creme-ecueil-a-dessert", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 1.4 },
+      { "id": "mer-de-creme-falaise-de-cake", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.8 },
+      { "id": "mer-de-creme-recif-club", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.2 },
+      {
+        "id": "mer-de-creme-vanille-flottee",
+        "densite": 0.8,
+        "bloquant": false,
+        "pres": "eau",
+        "usage": "ambiance",
+        "hauteur": 0.4
+      },
+      { "id": "mer-de-creme-iceberg-amote", "densite": 0.5, "bloquant": false, "pres": "eau", "usage": "ambiance", "hauteur": 0.6 },
+      { "id": "mer-de-creme-bouee-tasse", "densite": 0.5, "bloquant": false, "pres": "eau", "usage": "ambiance", "hauteur": 0.8 },
+      { "id": "mer-de-creme-galet-te", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
+      { "id": "mer-de-creme-anis-de-mer", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
+      { "id": "mer-de-creme-auberge-du-the-hier", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.6 },
+      { "id": "mer-de-creme-barque-sauciere", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.2 },
+      { "id": "mer-de-creme-scone-henge", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3 }
+    ],
+    "lumiere": { "jour": "#FFF5DC", "soir": "#FFD3A0", "nuit": "#A3B0D0" },
+    "style": "mer",
+    "meteo": { "type": "brume", "frequence": 0.3 }
+  },
+  "cartes": [
+    {
+      "id": "mer-de-creme.soupcon-de-lait",
+      "nom": "Le Soupçon de Lait",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["large"],
+      "texte": "À cinq heures précises, un nuage blanc tombe sur la mer. Personne n'a de preuve, mais tout le monde a un soupçon. Au nord, on aperçoit les Îles Flottantes.",
+      "sorties": { "N": "iles-flottantes.ile-luminee" }
+    },
+    {
+      "id": "mer-de-creme.manche-a-air",
+      "nom": "La Manche-à-Air",
+      "pos": [1, 0],
+      "role": "sauvage",
+      "traits": ["large", "rochers"],
+      "texte": "Un bras de mer où le vent se retrousse avant de travailler."
+    },
+    {
+      "id": "mer-de-creme.pas-de-cakelais",
+      "nom": "Le Pas-de-Cakelais",
+      "pos": [2, 0],
+      "role": "sauvage",
+      "traits": ["large", "detroit"],
+      "texte": "Le passage le plus étroit, entre deux tranches de cake : par temps clair, on compte les raisins d'en face."
+    },
+    {
+      "id": "mer-de-creme.triangle-des-sandwichs",
+      "nom": "Le Triangle-des-Sandwichs",
+      "pos": [0, 1],
+      "role": "sauvage",
+      "traits": ["large", "recifs"],
+      "texte": "Trois récifs de pain de mie sans croûte : tout ce qui passe au milieu disparaît, surtout au concombre."
+    },
+    {
+      "id": "mer-de-creme.pot-au-noir",
+      "nom": "Le Pot-au-Noir",
+      "pos": [1, 1],
+      "role": "sauvage",
+      "traits": ["large", "tourbillon"],
+      "texte": "Au milieu de la mer, un coin noir et brûlant qu'on a laissé infuser trop longtemps."
+    },
+    {
+      "id": "mer-de-creme.port-ridge",
+      "nom": "Port-Ridge",
+      "pos": [2, 1],
+      "role": "village",
+      "traits": ["quai", "place", "etals"],
+      "texte": "Le port des départs, tiède et un peu épais, à deux pas de la Pointe-de-Brie. On y sert la même chose tous les matins, et personne ne s'en plaint."
+    },
+    {
+      "id": "mer-de-creme.falaises-de-douceur",
+      "nom": "Les Falaises-de-Douceur",
+      "pos": [0, 2],
+      "role": "sauvage",
+      "traits": ["plage", "falaise-N"],
+      "texte": "De hautes falaises de sucre blanc, que les marins lèchent en secret quand ils se croient seuls."
+    },
+    {
+      "id": "mer-de-creme.mer-d-huile",
+      "nom": "La Mer-d'Huile",
+      "pos": [1, 2],
+      "role": "sauvage",
+      "traits": ["large", "calme"],
+      "texte": "Pas une ride, pas un souffle : c'est ici que la cloche à plongée descend vers les Abyscuits."
+    },
+    {
+      "id": "mer-de-creme.scone-henge",
+      "nom": "Scone-Henge",
+      "pos": [2, 2],
+      "role": "remarquable",
+      "traits": ["plage", "rochers", "place"],
+      "texte": "Un cercle de scones dressés là il y a cinq mille ans. On ne sait pas par qui, mais on sait à quelle heure."
+    }
+  ],
+  "passages": [
+    {
+      "id": "mer-de-creme.port-ridge-barque-cap-de-bonne-pitance",
+      "moyen": "barque",
+      "carte": "mer-de-creme.port-ridge",
+      "vers": "pointe-de-brie.cap-de-bonne-pitance",
+      "texte": "Ramer jusqu'au Cap de Bonne-Pitance, à la Pointe-de-Brie."
+    },
+    {
+      "id": "mer-de-creme.cap-de-bonne-pitance-barque-port-ridge",
+      "moyen": "barque",
+      "carte": "pointe-de-brie.cap-de-bonne-pitance",
+      "vers": "mer-de-creme.port-ridge",
+      "texte": "Monter en saucière et traverser la Mer de Crème."
+    },
+    {
+      "id": "mer-de-creme.mer-d-huile-cloche-cafe-allonge",
+      "moyen": "cloche",
+      "carte": "mer-de-creme.mer-d-huile",
+      "vers": "abyscuits.cafe-allonge",
+      "texte": "Descendre à la cloche, jusqu'aux Abyscuits."
+    },
+    {
+      "id": "mer-de-creme.cafe-allonge-cloche-mer-d-huile",
+      "moyen": "cloche",
+      "carte": "abyscuits.cafe-allonge",
+      "vers": "mer-de-creme.mer-d-huile",
+      "texte": "Remonter à la cloche, jusqu'à la Mer-d'Huile."
+    }
+  ],
+  "monstres": [],
+  "rares": [],
+  "groupes": [],
+  "recoltes": [
+    { "ressource": "thetards", "densite": 3 },
+    { "ressource": "cremevettes", "densite": 3 },
+    { "ressource": "fish-and-chic", "densite": 3 },
+    { "ressource": "champ-d-orge", "densite": 1.5 },
+    { "ressource": "touffe-de-thym", "densite": 1.5 },
+    { "ressource": "trou-a-ecrevisses", "densite": 0.5 },
+    { "ressource": "filon-de-fer-blanc", "densite": 1.5 },
+    { "ressource": "chene-a-rouleaux", "densite": 1.5 },
+    { "ressource": "banc-de-gardons", "densite": 1.5 }
+  ],
+  "donjons": [],
+  "musique": "pays-paisible",
+  "texteArrivee": "Une mer jaune pâle, tiède et lisse. Une brume qui sent la vanille. Et quelqu'un, quelque part, qui remue une petite cuillère."
+}

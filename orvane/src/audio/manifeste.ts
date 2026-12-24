@@ -177,7 +177,7 @@ export const nomMusique = (id: string): string => id.replace(/^pays-/, '');
 // ---------------------------------------------------------------------------------------------------------------------
 
 /** Les sols qui ne font pas un bruit d'herbe, du plus précis au plus vague. On cherche des mots entiers : les « copeaux » ne sont pas de
- *  l'eau. Aucun de ces mots ne doit figurer dans un nom de zone (« lac », « marais ») : il précède celui du sol. */
+ *  l'eau. Aucun de ces mots ne doit figurer dans un nom de zone (« lac », « marais ») : il précède celui du sol. Une seule exception, ENTETE. */
 const SOLS = ([
   ['pas-eau', 'sables-d-olonne-caramel'], ['pas-neige', 'croute-de-sel'],
   ['pas-bois', 'planche planches plancher bois ponton parquet plan-de-travail caille-botis carton tapis-roulant'],
@@ -186,8 +186,13 @@ const SOLS = ([
   ['pas-neige', 'neige farine givre chantilly meringue blancs puree beurre fromage duvet genoise savarin'],
   ['pas-sable', 'sable sucre dune plage sel cassonade poivre speculoos boudoirs biscuit biscuits galette craquele croutons miettes draille coquilles sciure gravier']
 ] as const).map(([pas, mots]) => [new RegExp(`(^|-)(${mots.replaceAll(' ', '|')})(-|$)`), pas] as const);
+/** Le nom de la Mer de Crème anglaise dirait « eau » jusque sur ses quais. */
+const ENTETE = /^mer-de-creme(-|$)/;
 /** Le pas qui va avec une matière de sol (BiomeDef.sols, matières du générateur) ; herbe, terre, mousse, paille et inconnus : l'herbe. */
-export const pasPour = (matiere: string): NomEffet => SOLS.find(([r]) => r.test(matiere))?.[1] ?? 'pas-herbe';
+export const pasPour = (matiere: string): NomEffet => {
+  const mot = matiere.replace(ENTETE, '');
+  return SOLS.find(([r]) => r.test(mot))?.[1] ?? 'pas-herbe';
+};
 
 /** Le geste de chaque métier : récolte sur la carte, fabrication à l'établi. */
 export const GESTES: Readonly<Record<MetierId, NomEffet>> = {
@@ -198,7 +203,7 @@ export const GESTES: Readonly<Record<MetierId, NomEffet>> = {
 const STYLES: Readonly<Record<string, NomAmbiance>> = {
   champs: 'foret', ville: 'marche', cote: 'mer', desert: 'neige', plateau: 'foret', landes: 'neige', foret: 'foret', lac: 'mer', montagne: 'neige', canyon: 'grotte',
   savane: 'foret', marais: 'foret', neige: 'neige', route: 'usine', archipel: 'mer', abysses: 'grotte', mangrove: 'foret', steppe: 'neige', baie: 'mer', caves: 'grotte',
-  catacombes: 'grotte', falaises: 'mer', friches: 'neige', beton: 'usine', fournil: 'four', ile: 'four'
+  catacombes: 'grotte', falaises: 'mer', friches: 'neige', beton: 'usine', fournil: 'four', ile: 'four', mer: 'mer'
 };
 /** Fond naturel d'un style de carte (BiomeDef.style), quand la zone n'en donne pas. */
 export const ambiancePour = (style: string): NomAmbiance | null => STYLES[style] ?? null;

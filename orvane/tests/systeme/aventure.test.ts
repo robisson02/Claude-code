@@ -389,6 +389,10 @@ describe('voyages et temps', () => {
     ok(systeme.arriver(compte, { carte: 'prairie.champ' }));
     expect(b.position.carte).toBe('prairie.champ');
     expect(entendu['carte:entree']!.filter(e => e.carte === 'prairie.champ').map(e => e.premiere)).toEqual([true, false]);
+    expect(entendu['carte:entree']!.map(e => e.pays), 'un pays ne se découvre qu\'une fois').toEqual([true, false, false]);
+    ok(systeme.arriver(compte, { carte: 'caverne.camp' }));
+    expect(entendu['carte:entree']!.at(-1)).toEqual({ carte: 'caverne.camp', premiere: true, pays: true });
+    ok(systeme.arriver(compte, { carte: 'prairie.village' }));
     expect(refus(systeme.arriver(compte, { carte: 'perdue' }))).toMatch(/nulle part/);
     a.ble = 5;
     expect(refus(systeme.arriver(compte, { carte: 'prairie.village', prix: 8 }))).toMatch(/8 Blé/);

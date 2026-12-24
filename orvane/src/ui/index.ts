@@ -15,7 +15,7 @@ export { retenirAnnonces } from './base/annonces';
 export { entete, zoneLibre } from './base/couches';
 export { montrerRepere, suivreRepere } from './hud/boussole';
 import { message } from './base/messages';
-import { annonce, arrivee } from './base/annonces';
+import { annonce, annoncesDites, arrivee } from './base/annonces';
 import { annoncerBoite, boiteOuverte, choisir, confirmer, fermerBoite } from './base/boites';
 import { fermerBulle } from './base/bulles';
 import { chargement } from './base/chargement';
@@ -54,6 +54,12 @@ export const ui: ModuleUI = {
   hudCombat, majCombat,
   message, confirmer, choisir, dialogue, arrivee, annonce,
   lire: (titre, texte, bouton) => annoncerBoite(titre, h('p.boite__texte', null, fr(texte)), bouton),
+  pays(zone, libre) {
+    const z = D.zone(zone), texte = libre ? z.texteLiberee : z.texteArrivee;
+    if (!texte) return Promise.resolve();
+    if (libre) annoncesDites(['zone']);   // la boîte le dit déjà
+    return annoncerBoite(z.nom, [h(`p.boite__sous${libre ? '.boite__sous--libre' : ''}`, null, libre ? 'Zone libérée !' : fr(z.sousTitre)), h('p.boite__texte', null, fr(texte))], libre ? 'Ça fait plaisir !' : 'En route !');
+  },
   secret: (def, g) => annoncerBoite(def.nom, [
     h('p.boite__texte', null, fr(def.trouve)),
     cadeaux({ xp: g.xp, ble: g.ble, objets: g.objets.map(o => ({ objet: o.ref, n: o.n })), ...(g.titre ? { titre: g.titre } : {}) })

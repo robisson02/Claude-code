@@ -51,9 +51,9 @@ export const FAMILLES_OUTILS: Record<string, string> = {
 export const ROLES_CARTE: readonly string[] = ['village', 'sauvage', 'entree-donjon', 'remarquable', 'salle', 'boss', 'interieur', 'ile'];
 export const TRAITS_CARTE: readonly string[] = ['riviere-NS', 'riviere-EO', 'chemin-NS', 'chemin-EO', 'croisement', 'place', 'clairiere', 'bosquet', 'champs',
   'ruines', 'rochers', 'falaise-N', 'falaise-S', 'lac', 'pont', 'colline', 'gouffre', 'mur', 'etals', 'cour', 'grotte', 'sommet', 'plage', 'quai', 'jardin',
-  'cimetiere'];
+  'cimetiere', 'large', 'recifs', 'detroit', 'tourbillon', 'calme'];
 export const STYLES_CARTE: readonly string[] = ['champs', 'ville', 'cote', 'desert', 'plateau', 'landes', 'foret', 'lac', 'montagne', 'canyon', 'savane', 'marais',
-  'neige', 'route', 'archipel', 'abysses', 'mangrove', 'steppe', 'baie', 'caves', 'catacombes', 'falaises', 'friches', 'beton', 'fournil', 'ile'];
+  'neige', 'route', 'archipel', 'abysses', 'mangrove', 'steppe', 'baie', 'caves', 'catacombes', 'falaises', 'friches', 'beton', 'fournil', 'ile', 'mer'];
 export const METEOS: readonly string[] = ['pluie', 'neige', 'brume', 'sable', 'feuilles', 'prospectus', 'embruns', 'petales', 'cendres'];
 export const MOYENS: readonly string[] = ['marche', 'pont', 'passe-plat', 'monte-plats', 'toboggan', 'four-banal', 'grande-pelle', 'sieste', 'barque', 'cloche',
   'escalier', 'tapis-roulant', 'chariot', 'retour-au-four', 'porte'];

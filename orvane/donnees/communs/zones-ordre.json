@@ -37,5 +37,6 @@
   { "id": "cote-de-boeuf", "nom": "La Côte de Bœuf", "niveaux": [169, 176], "bloc": [1, -2], "boss": ["mammoutarde"] },
   { "id": "friches-cassees", "nom": "Les Friches-Cassées", "niveaux": [177, 184], "bloc": [2, 2], "boss": ["contenant"] },
   { "id": "massif-centrale", "nom": "Le Massif-Centrale", "niveaux": [185, 192], "bloc": [1, 2], "boss": ["rat-co"] },
-  { "id": "grand-fournil", "nom": "Le Grand Fournil", "niveaux": [193, 200], "bloc": null, "boss": ["metrognome", "ele-clair"] }
+  { "id": "grand-fournil", "nom": "Le Grand Fournil", "niveaux": [193, 200], "bloc": null, "boss": ["metrognome", "ele-clair"] },
+  { "id": "mer-de-creme", "nom": "La Mer de Crème anglaise", "niveaux": null, "bloc": [-2, -1], "boss": [] }
 ]

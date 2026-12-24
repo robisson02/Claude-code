@@ -29,6 +29,12 @@ export const MONTURES: Readonly<Record<string, Monture>> = {
 /** Une monture qu'on ne connaît pas encore : une bête ordinaire, sellée au milieu du dos. */
 export const MONTURE_ORDINAIRE: Monture = { hauteur: 96, selle: { x: 0.64, y: 0.42, ligne: [[0, 0.2], [0.4, 0.3], [0.45, 1], [1, 1]] } };
 
+/** La barque-saucière : sur l'eau, chacun a la sienne, et les montures restent à quai. Le bord le plus proche de nous passe devant les jambes. */
+export const NEF = {
+  dessin: 'sauciere', hauteur: 80, vogue: 0.384,
+  selle: { x: 0.5, y: 0.47, ligne: [[0, 0.5], [0.19, 0.52], [0.34, 0.58], [0.46, 0.605], [0.56, 0.59], [0.64, 0.55], [0.7, 0.485], [0.745, 0.4], [0.77, 0.28], [1, 0.08]] }
+} as const satisfies { dessin: string; vogue: number } & Monture;
+
 /** Hauteur de la ligne d'une selle à cette abscisse. */
 export function hauteurLigne(l: readonly Point[], x: number): number {
   let i = 1; while (i < l.length - 1 && l[i]![0] < x) i++;

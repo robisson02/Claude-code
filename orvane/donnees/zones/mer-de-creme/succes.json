@@ -1,0 +1,23 @@
+[
+  {
+    "id": "mer-de-creme.cartes",
+    "nom": "Faire le tour de la tasse",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « La Mer de Crème anglaise ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "mer-de-creme.soupcon-de-lait",
+        "mer-de-creme.manche-a-air",
+        "mer-de-creme.pas-de-cakelais",
+        "mer-de-creme.triangle-des-sandwichs",
+        "mer-de-creme.pot-au-noir",
+        "mer-de-creme.port-ridge",
+        "mer-de-creme.falaises-de-douceur",
+        "mer-de-creme.mer-d-huile",
+        "mer-de-creme.scone-henge"
+      ]
+    }
+  }
+]

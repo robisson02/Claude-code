@@ -75,13 +75,13 @@ function qui(id: string): string { const p = D.pnj(id); return fr(`${p.nom}${p.t
 // --- L'histoire : les étals à reconquérir, l'un après l'autre -------------------------------------------------------------
 
 function histoire(c: C, compte: Compte, moi: Artisan): void {
-  const toutes = D.tout.quetes.filter(q => q.type === 'principale' || q.type === 'didacticiel'), liberees = ordre.filter(z => compte.monde.zonesLiberees[z.id]).length, total = ordre.length;
+  const toutes = D.tout.quetes.filter(q => q.type === 'principale' || q.type === 'didacticiel'), recits = ordre.filter(z => z.boss.length), liberees = recits.filter(z => compte.monde.zonesLiberees[z.id]).length, total = recits.length;   // un pays sans Enseigne n'a pas de chapitre
   const etat = (id: string): { quetes: QueteDef[]; fini: boolean; encours: QueteDef | null } => {
     // Les premiers pas d'abord, le chapitre ensuite : c'est lui qui donne son nom à l'étape
     const quetes = toutes.filter(q => q.zone === id).sort((a, b) => (a.chapitre ?? 0) - (b.chapitre ?? 0) || a.niveau - b.niveau), chapitres = quetes.filter(q => q.type === 'principale');
     return { quetes, fini: chapitres.length > 0 && chapitres.every(q => moi.quetes[q.id]?.etat === 'faite'), encours: quetes.find(q => moi.quetes[q.id]?.etat === 'encours') ?? null };
   };
-  const chapitres = ordre.map((z, i) => ({ z, n: i + 1, ...etat(z.id) })), ici = chapitres.find(x => x.encours) ?? chapitres.find(x => !x.fini);
+  const chapitres = recits.map((z, i) => ({ z, n: i + 1, ...etat(z.id) })), ici = chapitres.find(x => x.encours) ?? chapitres.find(x => !x.fini);
   c.corps.append(h('div.epopee', null,
     h('h3', null, 'La Reconquête des étals'), h('p', null, fr('Les Grandes Enseignes ont cassé les prix, puis tout le reste. À toi de rouvrir les étals, un pays après l’autre.')),
     jauge(liberees, total, { genre: 'quete', texte: `${liberees} pays libéré${liberees > 1 ? 's' : ''} sur ${total}` })));

@@ -6,7 +6,8 @@ import type { MoyenVoyage } from '../../types/contenu';
 import type { PnjPlan } from './contexte';
 import { type Arene, type Ebauche, type GenrePlace } from './ebauche';
 import { CASES, CU, CV, N, TOUR, VOISINES, caseDe, distance, indice, xDe, yDe } from './geometrie';
-import { ACCES, ARENE, BORDURE, CHEMIN, EAU, GUE, PLEIN, PONT, type Pose, SOL, SORTIE, STRUCTURE } from './toile';
+import { ACCES, ARENE, BORDURE, CHEMIN, EAU, GUE, MER, PLEIN, PONT, type Pose, SOL, SORTIE, STRUCTURE } from './toile';
+import { mouiller } from './mer';
 import { tete, Vue } from './vue';
 
 export type Vie = Pick<CarteJouable, 'departs' | 'recoltes' | 'pnj' | 'passages' | 'groupes' | 'depart'>;
@@ -56,7 +57,9 @@ export function placer(e: Ebauche, voulus?: { a: number[]; m: number[] }): VieEt
   const accessible = (q: number): boolean => t.estSol(q) && PAS[q]! >= 0;
   /** Ici, on peut poser quelqu'un ou quelque chose sans gêner, ni effacer ce qu'un plan a dessiné. */
   const passe = (q: number): boolean => accessible(q) && !pris[q];
-  const posable = (i: number, interdit = CHEMIN | SORTIE | ACCES | PONT | GUE): boolean => passe(i) && !(ctx.plan && t.dessus[i]) && !t.a(i, interdit | SORTIE | ACCES) && t.issues(i) >= 2 && caseSimple(i, passe);
+  /** Au large, on vit sur l'eau ; ailleurs, rien ne se pose là où l'on ne va qu'en barque. */
+  const aSec = e.traits.has('large') ? () => true : (q: number): boolean => !t.a(q, MER);
+  const posable = (i: number, interdit = CHEMIN | SORTIE | ACCES | PONT | GUE): boolean => passe(i) && aSec(i) && !(ctx.plan && t.dessus[i]) && !t.a(i, interdit | SORTIE | ACCES) && t.issues(i) >= 2 && caseSimple(i, passe);
   const seuils = CASES.filter(q => t.a(q, SORTIE)), loinDesSorties = (i: number, d: number): boolean => seuils.every(q => distance(q, i) >= d);
   const meilleure = (note: (i: number) => number | null): number => {
     let m = -1, max = -Infinity;
@@ -65,7 +68,9 @@ export function placer(e: Ebauche, voulus?: { a: number[]; m: number[] }): VieEt
   };
   const vue = new Vue(e), { cache } = vue;
   /** La case d'eau libre la mieux en vue à côté d'une case. */
-  const eauPres = (i: number): number => { let m = -1; for (let k = i * 4; k < i * 4 + 4; k++) { const q = VOISINES[k]!; if (q >= 0 && t.t[q] === EAU && !t.dessus[q] && (m < 0 || cache[q]! < cache[m]!)) m = q; } return m; };
+  const eauPres = (i: number): number => { let m = -1; for (let k = i * 4; k < i * 4 + 4; k++) { const q = VOISINES[k]!; if (q >= 0 && (t.t[q] === EAU || (t.a(q, MER) && passe(q) && !t.a(q, SORTIE | ACCES) && caseSimple(q, passe))) && !t.dessus[q] && (m < 0 || cache[q]! < cache[m]!)) m = q; } return m; };
+  /** Là où l'on naviguerait, une barque ou un banc de poissons gardent leur case pour eux. */
+  const amarrer = (q: number): number => { if (q >= 0 && t.a(q, MER)) { mouiller(e, q); mesurer(); } return q; };
   const voisin = (i: number, f: (q: number) => boolean): number => { for (let k = i * 4; k < i * 4 + 4; k++) { const q = VOISINES[k]!; if (q >= 0 && f(q)) return q; } return -1; };
 
   // ---------- Passages ----------
@@ -73,8 +78,11 @@ export function placer(e: Ebauche, voulus?: { a: number[]; m: number[] }): VieEt
   const inscrire = (k: number, i: number, acces: number): void => { passages.push({ passage: ctx.passages[k]!.passage, case: caseDe(i), acces: caseDe(acces) }); t.marquer(acces, ACCES); poses.push(i); devants.push(acces); if (!t.dessus[i]) vue.dresser(i, 60, 80); };
   const SEUILS: readonly MoyenVoyage[] = ['porte', 'escalier', 'monte-plats', 'cloche', 'passe-plat'];
   ctx.passages.forEach((p, k) => {
-    const scene = p.moyen === 'four-banal' ? e.scenes.four : p.moyen === 'porte' || (SEUILS.includes(p.moyen) && ctx.role === 'entree-donjon') ? e.scenes.porte : undefined;
-    if (scene && !poses.includes(scene.i) && accessible(scene.acces)) return inscrire(k, scene.i, scene.acces);
+    const scene = p.moyen === 'four-banal' ? e.scenes.four : p.moyen === 'porte' || (SEUILS.includes(p.moyen) && ctx.role === 'entree-donjon') ? e.scenes.porte : e.scenes.radeau;
+    if (scene && !poses.includes(scene.i) && accessible(scene.acces)) {
+      if (scene === e.scenes.radeau && t.t[scene.i] === SOL) { t.t[scene.i] = PLEIN; pris[scene.i] = 1; mesurer(); }
+      return inscrire(k, scene.i, scene.acces);
+    }
     if (p.moyen === 'porte' && !p.case && !clos) {
       // La porte d'une maison : on se tient devant
       const mur = (q: number): number => voisin(q, w => { const m = t.pose(w); return !!m && m.ex > 1 && (m.genre === 'maison' || m.id === e.cat.maison.id); }), loin = (q: number): number => Math.hypot(CU[q]! - e.centre.u, CV[q]! - e.centre.v), devant = e.places.filter(x => x.genre === 'maison' && passe(x.i) && !devants.includes(x.i) && mur(x.i) >= 0).sort((a, b) => loin(a.i) + 12 * cache[a.i]! - loin(b.i) - 12 * cache[b.i]!)[alea.entier(0, 1)];
@@ -85,7 +93,7 @@ export function placer(e: Ebauche, voulus?: { a: number[]; m: number[] }): VieEt
     if (i >= 0 && !posable(i, SORTIE)) i = -1;
     if (i < 0 && p.moyen === 'barque') {
       const a = meilleure(q => (pris[q] || eauPres(q) < 0 || t.a(q, SORTIE | GUE) || !loinDesSorties(q, 4) ? null : (t.a(q, PONT) && !t.a(q, CHEMIN) ? 4 : 0) - Math.hypot(CU[q]! - e.centre.u, CV[q]! - e.centre.v) * 0.12 - 4 * cache[eauPres(q)]!));
-      if (a >= 0) return inscrire(k, eauPres(a), a);
+      if (a >= 0) return inscrire(k, amarrer(eauPres(a)), a);
     }
     if (i < 0) {
       // Adossé à quelque chose, à l'écart des chemins, tourné vers le joueur
@@ -107,7 +115,7 @@ export function placer(e: Ebauche, voulus?: { a: number[]; m: number[] }): VieEt
   });
 
   // ---------- Départs de combat : on les choisit avant d'installer le reste ----------
-  const departs = choisirDeparts(e, passe, cache);
+  const departs = choisirDeparts(e, q => passe(q) && aSec(q), cache);
   if (voulus?.a.length && voulus.m.length) {
     const a = completerCamp(voulus.a, voulus.m, passe), m = completerCamp(voulus.m, a, passe);
     if (a.length >= CAMP_MIN && m.length >= CAMP_MIN) departs.unshift({ artisans: a.map(caseDe), monstres: m.map(caseDe) });
@@ -170,7 +178,7 @@ export function placer(e: Ebauche, voulus?: { a: number[]; m: number[] }): VieEt
   for (let k = maisons.length; k < ctx.groupes && !clos; k++) {
     /** `ecart` : à combien de cases des habitants et des portes, pour qu'on les distingue et qu'on y passe sans se battre. `large` : cases libres autour. */
     const maison = (vu: number, ecart: number, large: number): number => meilleure(q => {
-      if (!passe(q) || cache[q]! > vu || t.a(q, SORTIE | PONT | GUE | STRUCTURE) || !loinDesSorties(q, 7) || maisons.some(m => distance(m, q) < 9) || habites.some(h => h !== undefined && distance(h, q) < ecart)) return null;
+      if (!passe(q) || !aSec(q) || cache[q]! > vu || t.a(q, SORTIE | PONT | GUE | STRUCTURE) || !loinDesSorties(q, 7) || maisons.some(m => distance(m, q) < 9) || habites.some(h => h !== undefined && distance(h, q) < ecart)) return null;
       let air = 0;
       for (let j = q * 8; j < q * 8 + 8; j++) if (accessible(TOUR[j]!)) air++;
       if (air < 6 || autour(q) < large) return null;
@@ -205,12 +213,17 @@ export function placer(e: Ebauche, voulus?: { a: number[]; m: number[] }): VieEt
   for (const r of ctx.recoltes) {
     if (r.metier === 'pecheur') {
       const rive = (ecart: number, seuil: number): number => meilleure(q => (posable(q, SORTIE | PONT | GUE) && points.every(o => distance(o, q) >= ecart) && maisons.every(o => distance(o, q) >= 2) && loinDesSorties(q, seuil) && eauPres(q) >= 0 ? alea.suivant() * 6 - 8 * cache[eauPres(q)]! : null));
+      // Au large, les bancs se répartissent : parmi quelques places tirées au hasard, celle qui est la plus loin de tout
+      const banc = (): number => {
+        const pris = [...points, ...cachees, ...poses], ecart = (q: number): number => pris.reduce((m, o) => Math.min(m, distance(o, q)), 99);
+        return alea.melange([...CASES].filter(q => posable(q, STRUCTURE) && loinDesSorties(q, 6) && CV[q]! > 4 && CV[q]! < 50 && cache[q]! < 0.3 && eauPres(q) >= 0)).slice(0, 14).reduce((m, q) => (m < 0 || ecart(q) > ecart(m) ? q : m), -1);
+      };
       for (let k = 0; k < r.n; k++) {
-        let i = rive(4, 4);
+        let i = e.traits.has('large') ? banc() : rive(4, 4);
         if (i < 0) i = ouvrirRive();
         if (i < 0) i = rive(2, 3);
         if (i < 0) break;
-        ajouter(r.ressource, i, eauPres(i));
+        ajouter(r.ressource, i, amarrer(eauPres(i)));
       }
       continue;
     }
@@ -256,10 +269,11 @@ export function placer(e: Ebauche, voulus?: { a: number[]; m: number[] }): VieEt
   let depart = four?.acces ?? null;
   if (!depart && clos && departs[0]) depart = caseDe(milieu(departs[0].artisans, cache));
   if (!depart) {
-    const i = meilleure(q => (pris[q] || t.a(q, SORTIE) ? null : (t.a(q, CHEMIN) ? 1.5 : 0) - Math.hypot(CU[q]! - e.centre.u, CV[q]! - e.centre.v) * 0.3 - (maisons.some(m => distance(m, q) < 5) ? 6 : 0)));
+    const i = meilleure(q => (pris[q] || !aSec(q) || t.a(q, SORTIE) ? null : (t.a(q, CHEMIN) ? 1.5 : 0) - Math.hypot(CU[q]! - e.centre.u, CV[q]! - e.centre.v) * 0.3 - (maisons.some(m => distance(m, q) < 5) ? 6 : 0)));
     depart = caseDe(i >= 0 ? i : origine);
   }
-  return { departs, recoltes, pnj, passages, groupes, depart, pris };
+  // En pleine mer, personne ne se bat : pas de camps à promettre
+  return { departs: e.style.navigable && !ctx.groupes ? [] : departs, recoltes, pnj, passages, groupes, depart, pris };
 }
 
 /** La case du camp la plus proche de son milieu, bien en vue si possible. */

@@ -1,0 +1,1089 @@
+[
+  {
+    "id": "miss-terre-et-boules-de-gomme.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Des boules de gomme ? J'en ai un plein bocal. Confisquées. À ma table, on ne mâche que ce que je sers.",
+        "reponses": [
+          { "texte": "C'est pour moi.", "vers": "dit-non-1" },
+          { "texte": "C'est pour Miss Terre. Elle n'a plus de voix.", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Plus de voix ? (Elle tend l'oreille. Pas un « Terre ! » depuis ce matin.) Je me disais aussi que je digérais bien.",
+        "reponses": [{ "texte": "Elle peut les avoir quand même ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Prends-en trois. Et dis-lui surtout… de ne pas se presser.",
+        "reponses": [
+          { "texte": "(Sortir de table sans courir.)", "actions": [{ "type": "donner", "objet": "boule-de-gomme", "n": 3 }] }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "Alors, tu les auras au dessert. Vers minuit.",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "miss-terre-et-boules-de-gomme.e3",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "boule-de-gomme", "n": 3 } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Elle en prend une. Puis deux. Elle inspire. Un scone se penche un peu en arrière.)",
+        "reponses": [{ "texte": "(Se boucher les oreilles.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "TERRE ! TERRE ! ET ENCORE TERRE ! (Trois mouettes tombent. Au loin, trois biscuits rosissent de plaisir.) Ah, ça va mieux.",
+        "reponses": [{ "texte": "Et ces grands scones, alors ? Qui les a dressés ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Ça, je l'ai découvert hier. C'est incroyable. C'est… (Elle met la dernière boule dans sa bouche. Elle mâche. Longtemps.)",
+        "reponses": [{ "texte": "… Mystère ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Elle hoche la tête, ravie, et te montre sa joue bien ronde.)",
+        "reponses": [
+          {
+            "texte": "… et boule de gomme. D'accord.",
+            "actions": [{ "type": "terminer-quete", "quete": "miss-terre-et-boules-de-gomme" }]
+          }
+        ]
+      },
+      {
+        "id": "attend",
+        "texte": "(Elle montre la mer. Elle montre sa gorge. Elle te montre, toi. C'est assez clair.)",
+        "reponses": [{ "texte": "Encore un peu de patience." }]
+      }
+    ]
+  },
+  {
+    "id": "une-tempete-dans-une-tasse-de-the.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Quatre cents. Je les compte tous les soirs, ça m'endort. Il n'en manque pas une.",
+        "reponses": [{ "texte": "Et une d'argent, avec une ancre gravée ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Celle du Capitaine ? Elle est derrière son oreille. Tout le port le sait.",
+        "reponses": [{ "texte": "Pourquoi personne ne le lui dit ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "On a essayé. Il a répondu : « Après le thé. » Va donc voir Lord Dinaire : il paraît qu'il en vend une qui fait l'affaire.",
+        "reponses": [{ "texte": "(Finir son assiette d'abord.)" }]
+      }
+    ]
+  },
+  {
+    "id": "une-tempete-dans-une-tasse-de-the.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Une cuillère ? J'en ai une. Elle est… (Un silence. Derrière toi, un client pleure.) … ordinaire.",
+        "reponses": [{ "texte": "Elle peut remuer la mer ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Elle remue ce qu'on lui donne à remuer. Je n'en dirai pas plus. C'est déjà beaucoup.",
+        "reponses": [{ "texte": "Je la prends.", "actions": [{ "type": "donner", "objet": "cuillere-ordinaire", "n": 1 }] }]
+      }
+    ]
+  },
+  {
+    "id": "une-tempete-dans-une-tasse-de-the.e3",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "cuillere-ordinaire" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Trop petite. Trop neuve. Trop… (Il la regarde mieux.) C'est drôle, on a tout de suite envie d'en acheter une autre.",
+        "reponses": [
+          { "texte": "Bon, je vais chercher ailleurs.", "vers": "dit-non-1" },
+          { "texte": "Capitaine. Ton oreille.", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Quoi, mon oreille ? (Il y porte la patte. Il s'arrête. La mer s'arrête aussi.) … Depuis quand ?",
+        "reponses": [{ "texte": "Depuis le début.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Et personne ne m'a rien dit. (Il plonge la cuillère, il remue. Une vague énorme se lève… dans sa tasse, et lui rince la moustache.)",
+        "reponses": [{ "texte": "C'était une tempête ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Un petit grain. J'en ai bu d'autres. (Il range la cuillère. Derrière son oreille.) Là, au moins, je ne la perdrai pas.",
+        "reponses": [
+          {
+            "texte": "(Ne rien dire. Vraiment rien.)",
+            "actions": [{ "type": "terminer-quete", "quete": "une-tempete-dans-une-tasse-de-the" }]
+          }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Il soupire. Derrière son oreille, quelque chose soupire aussi : « ding ».)",
+        "reponses": [{ "texte": "Je réessaie.", "vers": "dit" }]
+      },
+      {
+        "id": "attend",
+        "texte": "Tu l'as ? Non ? (Il se gratte l'oreille. Ça fait « ding ».) Curieux. J'entends des choses.",
+        "reponses": [{ "texte": "Encore un peu de patience." }]
+      }
+    ]
+  },
+  {
+    "id": "la-quete-du-saint-bol.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Deux anses ? (Il en perd son accent.) Ah. Celui-là. Oui, je l'ai vu, comme tout le monde. Je ne l'ai pas lavé.",
+        "reponses": [{ "texte": "Qui a parlé de le laver ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Personne. Il y a un nom écrit dessous, donc ce n'est pas le mien, donc ce n'est pas à moi de… (L'accent revient.) C'est un bol. Ordinaire.",
+        "reponses": [{ "texte": "Quel nom ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "On ne lit pas la vaisselle des autres. Demande à Miss Terre. Elle lit tout.",
+        "reponses": [{ "texte": "(S'en aller sans parler de vaisselle.)" }]
+      }
+    ]
+  },
+  {
+    "id": "la-quete-du-saint-bol.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Un bol à deux anses ? Terre ! … Pardon, c'est nerveux. Oui, il a flotté devant moi, un matin. Il était si sale que je l'ai pris pour une île.",
+        "reponses": [{ "texte": "Et tu l'as repêché ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Et lavé aussi, peut-être ? Il y avait un nom dessous. Quand il y a un nom, on repose, et on recule.",
+        "reponses": [{ "texte": "Tu l'as reposé où ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Là où l'on pose tout ce qu'on ne veut pas laver. Chez Lady Gestion. Au fond de l'évier. Chut ! C'est une énigme : fais semblant de chercher.",
+        "reponses": [{ "texte": "(Faire semblant de chercher.)" }]
+      }
+    ]
+  },
+  {
+    "id": "la-quete-du-saint-bol.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "L'évier ? (Un très long silence. En cuisine, quelqu'un lâche un torchon.) La règle n'a pas changé depuis vingt ans : qui le trouve le lave.",
+        "reponses": [{ "texte": "Et personne ne le trouve jamais.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "C'est curieux, n'est-ce pas ? Il est sous les assiettes de mercredi. Pas de ce mercredi.",
+        "reponses": [
+          { "texte": "Finalement, je n'ai rien vu.", "vers": "dit-2-non-1" },
+          { "texte": "(Retrousser ses manches.)", "actions": [{ "type": "donner", "objet": "saint-bol", "n": 1 }] }
+        ]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "Tu as déjà de la mousse jusqu'aux coudes. Trop tard.",
+        "reponses": [{ "texte": "Voyons…", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "la-quete-du-saint-bol.e4",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "saint-bol" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il enlève ses gants. Il ne les avait jamais enlevés.) C'est lui. Les deux anses. La petite ébréchure. Et… il est propre ?",
+        "reponses": [{ "texte": "Il y a un nom, dessous.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Un nom sacré ! Lis-le-moi. J'ai les yeux qui s'embuent, et la visière aussi.",
+        "reponses": [{ "texte": "« Lancelot. »", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Plus un grincement.) … C'est mon bol. Celui de mes quatre heures, chez maman. Et si personne ne l'a lavé en vingt ans, c'est parce qu'il y avait…",
+        "reponses": [{ "texte": "… ton nom dessous.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Vingt ans ! (Il rit, et toute l'armure sonne comme une cuisine.) Assieds-toi donc. Il reste du lait. Et maintenant, j'ai de quoi le servir.",
+        "reponses": [
+          { "texte": "(Prendre l'anse de gauche.)", "actions": [{ "type": "terminer-quete", "quete": "la-quete-du-saint-bol" }] }
+        ]
+      },
+      {
+        "id": "attend",
+        "texte": "Toujours rien ? (Grincement.) Un bol pareil, pourtant, ça se remarque. Surtout avec le chocolat.",
+        "reponses": [{ "texte": "J'y retourne." }]
+      }
+    ]
+  },
+  {
+    "id": "sortir-de-l-ordinaire.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Extraordinaire ? (Elle pose sa fourchette. Toute la salle pose la sienne.) Un biscuit trempé dans le thé, et ressorti entier.",
+        "reponses": [{ "texte": "Ça n'existe pas.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "C'est ce que disait mon mari. Il a repêché des morceaux toute sa vie. (Elle ouvre une boîte en fer.) Tiens. Le plus courageux de la boîte.",
+        "reponses": [{ "texte": "Comment fait-on ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "On trempe, on compte, on retire. Tout est dans le compte. Et pour compter, je ne connais que Lord Loge.",
+        "reponses": [{ "texte": "Viens, petit biscuit.", "actions": [{ "type": "donner", "objet": "biscuit-a-tremper", "n": 1 }] }]
+      }
+    ]
+  },
+  {
+    "id": "sortir-de-l-ordinaire.e2",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "biscuit-a-tremper" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Le tremper, et le retirer ? (Il pâlit.) Je compte, tu tires. Une seconde trop tôt, il est sec. Une seconde trop tard, on prend une passoire.",
+        "reponses": [{ "texte": "J'attends ton signal.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Un… (Le biscuit brunit.) … deux… (Il penche.) … deux et demi…",
+        "reponses": [{ "texte": "(Attendre trois.)", "vers": "dit-2-non-1" }, { "texte": "(Tirer !)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Le biscuit ressort. Il tremble. Il tient.) … Entier. (Lord Loge s'assoit.) Tu te rends compte ? J'aurais pu regarder ailleurs.",
+        "reponses": [
+          { "texte": "(Le porter à deux mains.)", "actions": [{ "type": "donner", "objet": "biscuit-trempe-entier", "n": 1 }] }
+        ]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "Plouf. (Un grand silence.) Heureusement, il y en avait un deuxième collé dessous. On recommence. Un… deux… deux et demi…",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit-2" }]
+      },
+      { "id": "attend", "texte": "Tu as tout ? Il me faut : Biscuit à tremper.", "reponses": [{ "texte": "J'y retourne." }] }
+    ]
+  },
+  {
+    "id": "sortir-de-l-ordinaire.e3",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "biscuit-trempe-entier" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il le pose sur le velours. Le port se tait.) Ceci est un biscuit. Il est… ex… tra… (Il prend son souffle.) … EXTRAORDINAIRE !",
+        "reponses": [{ "texte": "Bravo, milord.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Extraordinaire ! Je l'ai dit aux mouettes ! Demain, je le dis à la Pointe-de-Brie ! Extraordinaire ! Extra…",
+        "reponses": [{ "texte": "Milord, plus personne n'écoute.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(C'est vrai. Un enfant bâille.) … À force de le dire, il devient ordinaire, n'est-ce pas ? Et je ne sais pas m'arrêter. Aide-moi.",
+        "reponses": [
+          { "texte": "Vends-le très cher.", "vers": "dit-3-non-1" },
+          { "texte": "(Lui mettre le biscuit dans la bouche.)", "vers": "dit-4" }
+        ]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Il mâche. Il ne dit rien. C'est long, et c'est très beau.) … C'était bon.",
+        "reponses": [{ "texte": "Ordinaire ?", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "Non. Bon. (Il plie le velours.) C'est beaucoup plus rare.",
+        "reponses": [
+          {
+            "texte": "(Acheter le coussin. Et un autre.)",
+            "actions": [{ "type": "terminer-quete", "quete": "sortir-de-l-ordinaire" }]
+          }
+        ]
+      },
+      {
+        "id": "dit-3-non-1",
+        "texte": "Il faudrait en parler au client. Trois heures, au moins. Autre chose !",
+        "reponses": [{ "texte": "Voyons…", "vers": "dit-3" }]
+      },
+      {
+        "id": "attend",
+        "texte": "J'ai préparé un coussin de velours. Vide. (Un silence.) J'en ai déjà vendu deux comme ça.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "mer-de-creme.etal" }] },
+          { "texte": "Encore un peu de patience." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chercher-midi-a-dix-sept-heures.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Midi ? À ma porte. Quand le soleil tapait sur le heurtoir, on mangeait. Maintenant, j'ouvre, et c'est le thé.",
+        "reponses": [{ "texte": "Et tu t'y es fait ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Moi, oui. Mon ventre, non : il a gardé l'ancienne heure. (Ça gargouille. Il tousse pour couvrir.)",
+        "reponses": [{ "texte": "Qui d'autre aurait vu midi ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Chacun le voit à sa porte. Essaie celle de l'Auberge : elle est ronde, il y passe peut-être mieux.",
+        "reponses": [{ "texte": "(Aller frapper à côté.)" }]
+      }
+    ]
+  },
+  {
+    "id": "chercher-midi-a-dix-sept-heures.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Midi est venu, un jour. Je lui ai servi son assiette. Il s'est levé avant moi, et on ne l'a plus revu. (Elle hausse une épaule.) J'ai gardé l'assiette.",
+        "reponses": [{ "texte": "Elle est encore bonne ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Elle n'a pas pris une minute. Rien n'en prend, ici. Emporte-la. Et cherche-le dans le Midi, voyons : c'est là que j'irais, à sa place.",
+        "reponses": [{ "texte": "Dans le Midi ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Au sud. Tout en bas de la mer. Et tiens-la bien à plat !",
+        "reponses": [
+          { "texte": "(Partir au sud, bien à plat.)", "actions": [{ "type": "donner", "objet": "assiette-de-midi", "n": 1 }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chercher-midi-a-dix-sept-heures.e4",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "assiette-de-midi" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Une assiette ? Je t'avais demandé midi, pas… (Il soulève la cloche. Ça sent le gratin.) … Oh.",
+        "reponses": [{ "texte": "(Attendre un peu.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Un bruit monte. Il vient de loin. Il vient de Lord Loge.) GRRRONG. (Les scones tremblent. Douze fois.)",
+        "reponses": [{ "texte": "Douze coups. C'était ton ventre.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "C'est lui qui l'avait ! Midi, c'est quand on a faim ! (Sa montre fait « tic ». Puis « tac ». D'un bout à l'autre de la mer, on passe à table.)",
+        "reponses": [{ "texte": "Et maintenant, quelle heure est-il ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Midi deux. Midi trois. Mais c'est affreux, ça ne s'arrête plus ! (Du bout du doigt, il pousse l'aiguille jusqu'à cinq heures.) Là. On ne va pas déjeuner tous les jours.",
+        "reponses": [
+          {
+            "texte": "(Finir l'assiette avant le thé.)",
+            "actions": [{ "type": "terminer-quete", "quete": "chercher-midi-a-dix-sept-heures" }]
+          }
+        ]
+      },
+      {
+        "id": "attend",
+        "texte": "Tu as midi ? (Il regarde derrière toi.) Il n'est pas avec toi. Il est peut-être en retard.",
+        "reponses": [{ "texte": "J'y retourne." }]
+      }
+    ]
+  },
+  {
+    "id": "capitaine-custard.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "une-tempete-dans-une-tasse-de-the", "etat": "encours" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Elle prend. (Il pose un doigt dessus. Le doigt tient debout.) J'ai perdu la petite cuillère qui la remue. Il se forme une peau. Demain, on traverse à pied.",
+        "reponses": [{ "texte": "Capitaine, derrière ton oreille, il y a une…", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Pas maintenant, c'est grave. Une cuillère d'argent, longue comme ça, avec une ancre gravée. (Elle brille, juste sous sa casquette.) Elle peut être n'importe où.",
+        "reponses": [
+          {
+            "texte": "Je vais… la chercher, alors.",
+            "actions": [{ "type": "accepter-quete", "quete": "une-tempete-dans-une-tasse-de-the" }]
+          },
+          { "texte": "Je crois que je préfère marcher." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 42, on en reparlera.",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "voyages",
+        "texte": "Où va-t-on ?",
+        "reponses": [
+          {
+            "texte": "Au Soupçon de Lait. Je parlerai du temps.",
+            "actions": [{ "type": "ble", "montant": -10 }, { "type": "voyager", "carte": "mer-de-creme.soupcon-de-lait" }],
+            "condition": { "type": "ble", "min": 10 }
+          },
+          {
+            "texte": "Aux Falaises-de-Douceur. Je ne lèche rien.",
+            "actions": [{ "type": "ble", "montant": -10 }, { "type": "voyager", "carte": "mer-de-creme.falaises-de-douceur" }],
+            "condition": { "type": "ble", "min": 10 }
+          },
+          {
+            "texte": "À la Mer-d'Huile, sans faire de vagues.",
+            "actions": [{ "type": "ble", "montant": -10 }, { "type": "voyager", "carte": "mer-de-creme.mer-d-huile" }],
+            "condition": { "type": "ble", "min": 10 }
+          },
+          { "texte": "Finalement, je reste." }
+        ]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Par tous. Le vent, la grêle, les grumeaux. Une seule exception : l'heure du thé.",
+        "reponses": [{ "texte": "Et c'est à quelle heure ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Cinq heures. (Il consulte l'horizon.) Tiens. Il est cinq heures.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Bonne tasse, Capitaine." }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Deux cuillères, et de la conversation. On rame à gauche, on dit un mot du temps qu'il fait, on rame à droite.",
+        "reponses": [{ "texte": "Et s'il fait beau ?", "vers": "bavardage-2-2" }]
+      },
+      {
+        "id": "bavardage-2-2",
+        "texte": "Alors, on n'a rien à dire, et on tourne en rond.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Bonne tasse, Capitaine." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "La mer est un peu épaisse, non ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "une-tempete-dans-une-tasse-de-the", "etat": "jamais" },
+                { "type": "niveau", "min": 42 }
+              ]
+            }
+          },
+          {
+            "texte": "La mer est un peu épaisse, non ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "une-tempete-dans-une-tasse-de-the", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 42 } }
+              ]
+            }
+          },
+          { "texte": "On part en voyage ?", "vers": "voyages" },
+          { "texte": "Tu traverses par tous les temps ?", "vers": "bavardage-1" },
+          { "texte": "Comment fait-on avancer une saucière ?", "vers": "bavardage-2" },
+          { "texte": "Bonne tasse, Capitaine." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Tu l'as ? Non ? (Il se gratte l'oreille. Ça fait « ding ».) Curieux. J'entends des choses.",
+        "reponses": [
+          { "texte": "On part en voyage ?", "vers": "voyages" },
+          { "texte": "Tu traverses par tous les temps ?", "vers": "bavardage-1" },
+          { "texte": "Comment fait-on avancer une saucière ?", "vers": "bavardage-2" },
+          { "texte": "Bonne tasse, Capitaine." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "On part dès que j'ai fini ma tasse. (La tasse est pleine. Elle est toujours pleine.)",
+        "reponses": [
+          {
+            "texte": "La mer est un peu épaisse, non ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "une-tempete-dans-une-tasse-de-the", "etat": "jamais" },
+                { "type": "niveau", "min": 42 }
+              ]
+            }
+          },
+          {
+            "texte": "La mer est un peu épaisse, non ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "une-tempete-dans-une-tasse-de-the", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 42 } }
+              ]
+            }
+          },
+          { "texte": "On part en voyage ?", "vers": "voyages" },
+          { "texte": "Tu traverses par tous les temps ?", "vers": "bavardage-1" },
+          { "texte": "Comment fait-on avancer une saucière ?", "vers": "bavardage-2" },
+          { "texte": "Bonne tasse, Capitaine." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lady-gestion.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Parce qu'il est d'hier. (Elle te sert.) Un bon thé se digère avant de se boire.",
+        "reponses": [{ "texte": "Il est froid.", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Il est reposé. Prends exemple.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Je peux sortir de table ?" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "On ne sait pas. (Au fond de la salle, un vieux monsieur mâche depuis mardi.)",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Je peux sortir de table ?" }]
+      },
+      {
+        "id": "bavardage-3",
+        "texte": "Très bien. Entre la tarte et le fromage, en général.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Je peux sortir de table ?" }]
+      },
+      {
+        "id": "suite",
+        "texte": "J'écoute.",
+        "reponses": [
+          { "texte": "Pourquoi l'Auberge du Thé-Hier ?", "vers": "bavardage-1" },
+          { "texte": "Que se passe-t-il si je me lève de table ?", "vers": "bavardage-2" },
+          { "texte": "On dort bien, ici ?", "vers": "bavardage-3" },
+          { "texte": "Je peux sortir de table ?" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Assieds-toi. On ne quitte pas la table avant moi, et je n'ai pas encore fini hier.",
+        "reponses": [
+          { "texte": "Pourquoi l'Auberge du Thé-Hier ?", "vers": "bavardage-1" },
+          { "texte": "Que se passe-t-il si je me lève de table ?", "vers": "bavardage-2" },
+          { "texte": "On dort bien, ici ?", "vers": "bavardage-3" },
+          { "texte": "Je peux sortir de table ?" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lord-dinaire.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "sortir-de-l-ordinaire", "etat": "encours" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Jamais. (Il pose une serviette pliée. Une dame s'évanouit.) Et pourtant, une fois, une seule, j'aimerais dire le mot. Mais il me faut la chose qui va avec.",
+        "reponses": [{ "texte": "Une couronne ? Un trésor ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Ordinaires, ordinaires. Il me faut une chose que personne ici n'a jamais vue. Demande à Lady Gestion : en quarante ans, tout est passé à sa table.",
+        "reponses": [
+          { "texte": "Je vais te trouver ça.", "actions": [{ "type": "accepter-quete", "quete": "sortir-de-l-ordinaire" }] },
+          { "texte": "L'ordinaire te va si bien." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 87, on en reparlera.",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Rien. Absolument rien. (Il ferme les yeux.) Rien du tout.",
+        "reponses": [{ "texte": "J'en prends trois.", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Tout le monde en prend trois.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Bonne journée. Ordinaire, j'espère." }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "De famille. Mon père vendait du sel. Ordinaire. On venait de très loin l'entendre dire « fin ».",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Bonne journée. Ordinaire, j'espère." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "Tu ne vends jamais rien d'extraordinaire ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "sortir-de-l-ordinaire", "etat": "jamais" },
+                { "type": "niveau", "min": 87 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu ne vends jamais rien d'extraordinaire ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "sortir-de-l-ordinaire", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 87 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "mer-de-creme.etal" }] },
+          { "texte": "Qu'est-ce qu'il a de spécial, ce torchon ?", "vers": "bavardage-1" },
+          { "texte": "D'où te vient cet accent ?", "vers": "bavardage-2" },
+          { "texte": "Bonne journée. Ordinaire, j'espère." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "J'ai préparé un coussin de velours. Vide. (Un silence.) J'en ai déjà vendu deux comme ça.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "mer-de-creme.etal" }] },
+          { "texte": "Qu'est-ce qu'il a de spécial, ce torchon ?", "vers": "bavardage-1" },
+          { "texte": "D'où te vient cet accent ?", "vers": "bavardage-2" },
+          { "texte": "Bonne journée. Ordinaire, j'espère." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Ceci est un bol. Il contient… ce qu'on y met. (Il laisse un silence.) Je t'en mets deux ?",
+        "reponses": [
+          {
+            "texte": "Tu ne vends jamais rien d'extraordinaire ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "sortir-de-l-ordinaire", "etat": "jamais" },
+                { "type": "niveau", "min": 87 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu ne vends jamais rien d'extraordinaire ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "sortir-de-l-ordinaire", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 87 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "mer-de-creme.etal" }] },
+          { "texte": "Qu'est-ce qu'il a de spécial, ce torchon ?", "vers": "bavardage-1" },
+          { "texte": "D'où te vient cet accent ?", "vers": "bavardage-2" },
+          { "texte": "Bonne journée. Ordinaire, j'espère." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miss-terre.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "miss-terre-et-boules-de-gomme", "etat": "encours" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "(Elle ouvre la bouche. Il en sort un tout petit filet d'air. Elle montre la mer, trois fois, puis sa gorge, et elle écrit sur une serviette.)",
+        "reponses": [{ "texte": "Ah bon ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "« Plus de voix. Trois biscuits dépassent, et personne ne les a annoncés. S'ils se vexent, ils vont se mettre en travers de la route. »",
+        "reponses": [{ "texte": "Où sont-ils, ces biscuits ?", "vers": "offre-3" }]
+      },
+      {
+        "id": "offre-3",
+        "texte": "« Le Pas-de-Cakelais. Le Triangle-des-Sandwichs. Les Falaises-de-Douceur. Et quelque chose pour la gorge, s'il te plaît. »",
+        "reponses": [
+          {
+            "texte": "Je vais leur dire bonjour.",
+            "actions": [{ "type": "accepter-quete", "quete": "miss-terre-et-boules-de-gomme" }]
+          },
+          { "texte": "Je ne parle pas aux biscuits." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 27, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Des géants. Ou des lutins, avec une grande échelle. Ou une pâtissière très en colère.",
+        "reponses": [{ "texte": "Laquelle des trois ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "J'ai une préférence pour l'échelle.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Bonne vigie, Miss Terre." }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Une fois, j'ai crié « Terre ! », et c'était de la terre. Je ne savais plus où me mettre.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Bonne vigie, Miss Terre." }]
+      },
+      {
+        "id": "suite",
+        "texte": "J'écoute.",
+        "reponses": [
+          {
+            "texte": "Ça ne va pas, Miss Terre ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "miss-terre-et-boules-de-gomme", "etat": "jamais" },
+                { "type": "niveau", "min": 27 }
+              ]
+            }
+          },
+          {
+            "texte": "Ça ne va pas, Miss Terre ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "miss-terre-et-boules-de-gomme", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 27 } }
+              ]
+            }
+          },
+          { "texte": "Qui a dressé ces scones ?", "vers": "bavardage-1" },
+          { "texte": "Tu ne te trompes jamais ?", "vers": "bavardage-2" },
+          { "texte": "Bonne vigie, Miss Terre." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "(Elle montre la mer. Elle montre sa gorge. Elle te montre, toi. C'est assez clair.)",
+        "reponses": [
+          { "texte": "Qui a dressé ces scones ?", "vers": "bavardage-1" },
+          { "texte": "Tu ne te trompes jamais ?", "vers": "bavardage-2" },
+          { "texte": "Bonne vigie, Miss Terre." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Terre ! … Non. Miette. (Elle baisse sa longue-vue.) Elle m'a bien eue, celle-là.",
+        "reponses": [
+          {
+            "texte": "Ça ne va pas, Miss Terre ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "miss-terre-et-boules-de-gomme", "etat": "jamais" },
+                { "type": "niveau", "min": 27 }
+              ]
+            }
+          },
+          {
+            "texte": "Ça ne va pas, Miss Terre ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "miss-terre-et-boules-de-gomme", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 27 } }
+              ]
+            }
+          },
+          { "texte": "Qui a dressé ces scones ?", "vers": "bavardage-1" },
+          { "texte": "Tu ne te trompes jamais ?", "vers": "bavardage-2" },
+          { "texte": "Bonne vigie, Miss Terre." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lord-loge.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "chercher-midi-a-dix-sept-heures", "etat": "encours" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Cinq heures. Il est cinq heures depuis que j'ai perdu midi. Je sais exactement quand je l'ai perdu : à midi. Mais où ? Voilà la question.",
+        "reponses": [{ "texte": "Et personne n'a déjeuné depuis ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "On goûte, on regoûte, et on va se coucher. (Au loin, un ventre gronde comme un orage.) Ça ne peut plus durer. Enfin, si, justement.",
+        "reponses": [
+          {
+            "texte": "Je vais chercher midi.",
+            "actions": [{ "type": "accepter-quete", "quete": "chercher-midi-a-dix-sept-heures" }]
+          },
+          { "texte": "Je repasserai vers quatorze heures." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 112, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Elle est ponctuelle. Deux fois par jour, c'est le monde entier qui passe par chez elle.",
+        "reponses": [{ "texte": "Et entre les deux ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Entre les deux, le monde est en retard. Je ne lui en veux pas.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "À tout à l'heure. Cinq heures, donc." }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "À l'ombre. À cinq heures, celle du plus grand montre quelque chose du doigt. Je n'ai jamais regardé quoi : à cinq heures, moi, je prends le thé.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "À tout à l'heure. Cinq heures, donc." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Quelle heure est-il, pour de vrai ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "chercher-midi-a-dix-sept-heures", "etat": "jamais" },
+                { "type": "niveau", "min": 112 }
+              ]
+            }
+          },
+          {
+            "texte": "Quelle heure est-il, pour de vrai ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "chercher-midi-a-dix-sept-heures", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 112 } }
+              ]
+            }
+          },
+          { "texte": "Ta montre est arrêtée, non ?", "vers": "bavardage-1" },
+          { "texte": "À quoi servent ces grands scones ?", "vers": "bavardage-2" },
+          { "texte": "À tout à l'heure. Cinq heures, donc." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Tu as midi ? (Il regarde derrière toi.) Il n'est pas avec toi. Il est peut-être en retard.",
+        "reponses": [
+          { "texte": "Ta montre est arrêtée, non ?", "vers": "bavardage-1" },
+          { "texte": "À quoi servent ces grands scones ?", "vers": "bavardage-2" },
+          { "texte": "À tout à l'heure. Cinq heures, donc." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Cinq heures. (Il vérifie sa montre. Elle ne bouge pas. Il est content.) Toujours cinq heures.",
+        "reponses": [
+          {
+            "texte": "Quelle heure est-il, pour de vrai ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "chercher-midi-a-dix-sept-heures", "etat": "jamais" },
+                { "type": "niveau", "min": 112 }
+              ]
+            }
+          },
+          {
+            "texte": "Quelle heure est-il, pour de vrai ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "chercher-midi-a-dix-sept-heures", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 112 } }
+              ]
+            }
+          },
+          { "texte": "Ta montre est arrêtée, non ?", "vers": "bavardage-1" },
+          { "texte": "À quoi servent ces grands scones ?", "vers": "bavardage-2" },
+          { "texte": "À tout à l'heure. Cinq heures, donc." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lancelot-du-lait.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "la-quete-du-saint-bol", "etat": "encours" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Le Saint-Bol. (Grincement.) Deux anses, une douce chaleur. On y a bu le tout premier petit déjeuner. Je le cherche depuis vingt ans.",
+        "reponses": [{ "texte": "Et personne ne l'a vu ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Tout le monde l'a vu ! C'est ce qui m'inquiète. On me dit « ah, oui », on tousse, et on parle d'autre chose.",
+        "reponses": [
+          { "texte": "Je vais demander à mon tour.", "actions": [{ "type": "accepter-quete", "quete": "la-quete-du-saint-bol" }] },
+          { "texte": "Moi, je bois dans un verre." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 69, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Un chevalier ne se change pas pour un poisson. (Grincement.) Et puis, depuis la pluie de mardi, elle ne s'ouvre plus.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Bonne pêche, chevalier." }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Une table. Ronde. En rotin. On y tenait à douze, à condition de ne pas servir la salade.",
+        "reponses": [{ "texte": "Et maintenant ?", "vers": "bavardage-2-2" }]
+      },
+      {
+        "id": "bavardage-2-2",
+        "texte": "Ils sont allés chercher le sel. (Grincement.) Il y a vingt ans.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Bonne pêche, chevalier." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Que cherches-tu, chevalier ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-quete-du-saint-bol", "etat": "jamais" },
+                { "type": "niveau", "min": 69 }
+              ]
+            }
+          },
+          {
+            "texte": "Que cherches-tu, chevalier ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-quete-du-saint-bol", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 69 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi pêcher en armure ?", "vers": "bavardage-1" },
+          { "texte": "C'est quoi, la Table ronde ?", "vers": "bavardage-2" },
+          { "texte": "Bonne pêche, chevalier." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Toujours rien ? (Grincement.) Un bol pareil, pourtant, ça se remarque. Surtout avec le chocolat.",
+        "reponses": [
+          { "texte": "Pourquoi pêcher en armure ?", "vers": "bavardage-1" },
+          { "texte": "C'est quoi, la Table ronde ?", "vers": "bavardage-2" },
+          { "texte": "Bonne pêche, chevalier." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Halte ! (Grincement.) Aurais-tu vu un bol ? À deux anses. Légendaire. (Grincement.)",
+        "reponses": [
+          {
+            "texte": "Que cherches-tu, chevalier ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-quete-du-saint-bol", "etat": "jamais" },
+                { "type": "niveau", "min": 69 }
+              ]
+            }
+          },
+          {
+            "texte": "Que cherches-tu, chevalier ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-quete-du-saint-bol", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 69 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi pêcher en armure ?", "vers": "bavardage-1" },
+          { "texte": "C'est quoi, la Table ronde ?", "vers": "bavardage-2" },
+          { "texte": "Bonne pêche, chevalier." }
+        ]
+      }
+    ]
+  }
+]

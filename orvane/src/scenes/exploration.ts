@@ -15,7 +15,9 @@ import { Compagnon } from '../rendu/compagnon';
 import type { Apparence } from '../rendu/creature';
 import type { SuiteGestes } from '../rendu/gestes';
 import { type Image, image } from '../rendu/images';
-import { apparenceCreature, apparenceMascotte, apparenceMonture, chargerCompagnons, chargerCreatures } from '../rendu/monstres';
+import { imageDecor } from '../rendu/pose';
+import { apparenceCreature, apparenceMascotte, apparenceMonture, apparenceNef, chargerCompagnons, chargerCreatures } from '../rendu/monstres';
+import { NEF } from '../rendu/montures';
 import type { Pion } from '../rendu/pion';
 import { systeme } from '../systeme';
 import { montrerRepere, retenirAnnonces, suivreRepere, ui } from '../ui';
@@ -73,9 +75,14 @@ export class Exploration implements Tenant {
   private readonly quitter: (() => void)[] = [];
 
   constructor(private readonly p: Plateau) {
-    this.quitter.push(bus.sur('compte:change', () => { this.aRafraichir = true; }), bus.sur('artisan:change', () => { this.aRafraichir = true; }));
+    this.quitter.push(
+      bus.sur('compte:change', () => { this.aRafraichir = true; }), bus.sur('artisan:change', () => { this.aRafraichir = true; }),
+      bus.sur('zone:liberee', z => { this.recits.push({ zone: z.zone, libre: true }); }), bus.sur('carte:entree', c => { if (c.pays) this.recits.push({ zone: D.carte(c.carte).zone, libre: false }); })
+    );
   }
   private aRafraichir = false;
+  /** Les pays découverts ou libérés depuis la dernière carte : on les raconte dès qu'elle s'éclaire. */
+  private recits: { zone: string; libre: boolean }[] = [];
   /** L'artisan a changé de case depuis la dernière seconde. */
   private bouge = false;
 
@@ -84,6 +91,7 @@ export class Exploration implements Tenant {
   async entrer(o: { arrivee?: boolean; par?: MoyenVoyage } = {}): Promise<void> {
     const n = ++this.entree, a = jeu.artisan, p = this.p;
     this.occupe = true; this.intention = null;
+    if (!jeu.compte.monde.cartesVues.includes(a.position.carte)) systeme.arriver(jeu.compte, { ...a.position });   // le tout premier pas du jeu
     await p.voiler();
     if (n !== this.entree) return;
     let carte: CarteJouable;
@@ -97,7 +105,7 @@ export class Exploration implements Tenant {
     const secrets = secretsDe(carte), dessins = [...secrets.flatMap(s => (s.def.couleurs ? [] : s.def.signe)), ...groupes.flatMap(g => g.membres.map(m => (D.existe('monstre', m.monstre) ? D.monstre(m.monstre).dessin : m.monstre))), ...habitants.flatMap(q => q.def.dessin.id ?? [])];
     const [vue, moi, vus, signes] = await Promise.all([
       p.ouvrir(carte), Promise.all(brigade.map(b => apparenceArtisan(p.scene, b))),
-      Promise.all(habitants.map(q => (q.def.dessin.classe ? apparenceArtisan(p.scene, artisanDePnj(q.def.dessin)) : null))), preparerSignes(p.scene, secrets), chargerCreatures(p.scene, dessins), chargerCompagnons(p.scene, cortege(brigade).dessins)
+      Promise.all(habitants.map(q => (q.def.dessin.classe ? apparenceArtisan(p.scene, artisanDePnj(q.def.dessin)) : null))), preparerSignes(p.scene, secrets), chargerCreatures(p.scene, dessins), chargerCompagnons(p.scene, [...cortege(brigade).dessins, ...(carte.flot ? [NEF.dessin] : [])])
     ]);
     if (!vue || n !== this.entree) return;
     this.vue = vue; this.carte = carte;
@@ -127,10 +135,19 @@ export class Exploration implements Tenant {
     }
     // On peut déjà jouer pendant que l'image s'éclaire
     void p.devoiler().then(() => {
-      if (n !== this.entree || o.arrivee === false) return;
+      if (n !== this.entree) return;
+      if (this.recits.length) { void this.raconter(); return; }
+      if (o.arrivee === false) return;
       const z = D.zone(carte.zone), c = monde.coordonnees(carte.id);
       ui.arrivee(carte.nom, `${z.nom}${c && jeu.compte.options.coordonnees !== false ? ` (${c[0]}, ${c[1]})` : ''}`);
     });
+  }
+
+  /** Le récit d'un pays se lit à son rythme ; la boussole redit ensuite où aller. */
+  private async raconter(): Promise<void> {
+    for (const r of this.recits.splice(0)) await ui.pays(r.zone, r.libre);
+    montrerRepere(null);
+    if (this.carte) this.viserLaQuete();
   }
 
   /** Rend le plateau : on part au combat ou au titre. */
@@ -152,11 +169,12 @@ export class Exploration implements Tenant {
   private poserBrigade(vue: VueCarte, carte: CarteJouable, brigade: readonly Artisan[], vus: readonly (Apparence | null)[]): void {
     // Ni sur un habitant, ni juste devant ou derrière lui : l'un cacherait l'autre
     const cache = (x: Case) => [...this.habitants.values()].some(h => h.case[0] - x[0] === h.case[1] - x[1] && Math.abs(h.case[0] - x[0]) < 2);
-    const { suite, allure, ecart } = cortege(brigade), prises: Case[] = [], prise = (x: Case) => this.obstacle(x) || prises.some(q => loin(q, x) < ecart);
+    // Une barque prend autant de place qu'une monture
+    const { suite, allure, ecart: serre } = cortege(brigade), ecart = carte.flot ? 2 : serre, nef = carte.flot ? apparenceNef() : null, prises: Case[] = [], prise = (x: Case) => this.obstacle(x) || prises.some(q => loin(q, x) < ecart);
     const libre = (c: Case) => monde.caseLibre(carte, c, x => prise(x) || cache(x)) ?? monde.caseLibre(carte, c, prise) ?? carte.depart, depart = libre(brigade[0]!.position.case);
     brigade.forEach((a, i) => {
       const v = vus[i]; if (!v) return;
-      const { monture, mascotte } = suite[i]!, c = i ? libre(depart) : depart, pion = vue.ajouter(a.id, v, { case: c, camp: 'ami', regard: a.position.regard, monture: monture ? apparenceMonture(monture) : null });
+      const { monture, mascotte } = suite[i]!, c = i ? libre(depart) : depart, pion = vue.ajouter(a.id, v, { case: c, camp: 'ami', regard: a.position.regard, monture: monture ? apparenceMonture(monture) : null, nef });
       pion.allure = allure;
       const m = mascotte ? apparenceMascotte(mascotte) : null;
       if (m) pion.compagnon = new Compagnon(vue, pion, m, x => vue.terrain(x) === 'sol' && !this.obstacle(x), (x, y) => vue.cache(x, y, m.hauteur * 0.8, m.hauteur));
@@ -169,7 +187,7 @@ export class Exploration implements Tenant {
   private ajouterHabitant(vue: VueCarte, q: { def: PnjDef; case: Case; regard: Direction }, vu: Apparence | null): void {
     const { def } = q, a = def.dessin.id ? apparenceCreature(null, def.dessin.id, def.dessin.taille ?? 1.05) : vu;
     if (!a) return;
-    const pion = vue.ajouter(`pnj:${def.id}`, a, { case: q.case, camp: 'neutre', regard: q.regard, echelle: def.dessin.id ? 1 : def.dessin.taille ?? 1 });
+    const pion = vue.ajouter(`pnj:${def.id}`, a, { case: q.case, camp: 'neutre', regard: q.regard, echelle: def.dessin.id ? 1 : def.dessin.taille ?? 1, nef: vue.flots(q.case) ? apparenceNef() : null });
     pion.etiquette(def.nom, 0xffe9bd, 12.5);
     this.habitants.set(def.id, { def, pion, case: q.case, regard: q.regard });
   }
@@ -188,7 +206,7 @@ export class Exploration implements Tenant {
     // Six bêtes sur la même place : quatre suffisent à dire « ils sont nombreux », le chef devant
     g.membres.slice(0, 4).forEach((m, i) => {
       const a = apparenceCreature(m.monstre); if (!a) return;
-      const c = monde.caseLibre(carte, i ? [g.case[0] - (i & 1), g.case[1] - (i >> 1 & 1)] : g.case, x => this.obstacle(x) || prises.some(q => memes(q, x)) || (this.moi ? memes(this.moi.case, x) : false)); if (!c) return;
+      const c = monde.caseLibre(carte, i ? [g.case[0] - (i & 1), g.case[1] - (i >> 1 & 1)] : g.case, x => this.obstacle(x) || vue.flots(x) || prises.some(q => memes(q, x)) || (this.moi ? memes(this.moi.case, x) : false)); if (!c) return;
       prises.push(c);
       const pion = vue.ajouter(`g:${g.uid}:${i}`, a, { case: c, camp: 'ennemi', regard: (['SO', 'SE', 'SO', 'NE'] as const)[(i + g.membres.length) % 4], echelle: i ? 0.86 : 1 });
       pions.push(pion);
@@ -208,7 +226,7 @@ export class Exploration implements Tenant {
   private poserPassages(vue: VueCarte, carte: CarteJouable): PassageVu[] {
     const porte = D.zone(carte.zone).biome.decors.find(d => d.usage === 'donjon')?.id;
     return monde.passages(jeu.compte, carte.id).map(q => {
-      const nom = q.passage.moyen === 'porte' && this.versDonjon(q.passage) && porte && image(porte) ? porte : DESSINS[q.passage.moyen], im = nom ? image(nom) : undefined;
+      const nom = q.passage.moyen === 'porte' && this.versDonjon(q.passage) && porte && image(porte) ? porte : DESSINS[q.passage.moyen], im = nom ? imageDecor(nom, carte.zone) : undefined;
       const vu = { def: q.passage, case: q.case, acces: q.acces, possible: q.possible, raison: q.raison };
       const decor = nom ? vue.decors.find(({ pose: { id, case: [x, y], emprise: [l, h] } }) => id === nom && q.case[0] <= x && q.case[0] > x - l && q.case[1] <= y && q.case[1] > y - h) : undefined;
       if (decor) return { ...vu, objet: null, decor: decor.image };
@@ -252,7 +270,9 @@ export class Exploration implements Tenant {
       const cotes = contre === 'face' ? ([[1, -1], [-1, 1]] as const).map(([x, y]): Case => [vers[0] + x, vers[1] + y]) : [];
       if (!moi.enMarche && (cotes.length ? cotes : pres).some(c => memes(c, moi.case))) { puis?.(); return true; }
       for (const l of [cotes, pres]) {
-        for (const c of l) if (vue.terrain(c) === 'sol' && !this.obstacle(c)) { const k = memes(c, de) ? [de] : monde.chemin(carte, de, c, x => this.obstacle(x)); if (k && (!chemin || k.length < chemin.length)) chemin = k; }
+        // Pour parler à quelqu'un du quai, on ne monte pas en barque
+        const bons = l.filter(c => vue.flots(c) === vue.flots(vers));
+        for (const c of bons.length ? bons : l) if (vue.terrain(c) === 'sol' && !this.obstacle(c)) { const k = memes(c, de) ? [de] : monde.chemin(carte, de, c, x => this.obstacle(x)); if (k && (!chemin || k.length < chemin.length)) chemin = k; }
         if (chemin) break;
       }
     } else chemin = monde.chemin(carte, de, vers, x => this.obstacle(x));
@@ -508,6 +528,7 @@ export class Exploration implements Tenant {
   /** Le bruit d'un pas : le sien, ou celui de sa monture (une case sur deux : elle va vite). */
   private pas(moi: Pion, sol: string): void {
     const b = moi.monture?.apparence;
+    if (moi.aFlot) { this.foulee = !this.foulee; if (this.foulee) son.jouer('pas-eau'); return; }
     if (!b) { son.jouer(pasPour(sol)); return; }
     this.foulee = !this.foulee;
     if (this.foulee) son.jouer(b.roule ? 'roues' : b.flotte ? 'pas-eau' : 'trot');
@@ -558,7 +579,7 @@ export class Exploration implements Tenant {
   }
   /** La tenue, le chef ou la brigade ont changé : on redessine sans changer de carte. */
   private async rhabiller(): Promise<void> {
-    const vue = this.vue, brigade = systeme.brigade(jeu.compte), [vus] = await Promise.all([Promise.all(brigade.map(b => apparenceArtisan(this.p.scene, b as ArtisanVu))), chargerCompagnons(this.p.scene, cortege(brigade).dessins)]);
+    const vue = this.vue, brigade = systeme.brigade(jeu.compte), [vus] = await Promise.all([Promise.all(brigade.map(b => apparenceArtisan(this.p.scene, b as ArtisanVu))), chargerCompagnons(this.p.scene, [...cortege(brigade).dessins, ...(this.carte?.flot ? [NEF.dessin] : [])])]);
     if (!vue || this.vue !== vue || !this.carte) return;
     for (const q of [this.moi, ...this.suiveurs]) if (q) vue.retirer(q.id);
     this.moi = null; this.suiveurs = [];
@@ -569,10 +590,10 @@ export class Exploration implements Tenant {
     if (!carte || !vue) return;
     g.prochain = t + 4000 + Math.random() * 6500;
     const chef = g.pions[0]!, r = Math.max(1, Math.min(4, g.rayon)), but: Case = [g.maison[0] + Math.round((Math.random() * 2 - 1) * r), g.maison[1] + Math.round((Math.random() * 2 - 1) * r)], prises: Case[] = [...this.groupes.values()].filter(x => x !== g).flatMap(x => x.pions.map(q => q.case));
-    const occupee = (x: Case) => this.obstacle(x) || prises.some(q => memes(q, x)) || carte.sorties.some(s => s.cases.some(q => memes(q, x)));
+    const occupee = (x: Case) => this.obstacle(x) || vue.flots(x) || prises.some(q => memes(q, x)) || carte.sorties.some(s => s.cases.some(q => memes(q, x)));
     g.pions.forEach((q, i) => {
       const vers = monde.caseLibre(carte, i ? [but[0] - (i & 1), but[1] - (i >> 1 & 1)] : but, occupee); if (!vers) return;
-      const k = monde.chemin(carte, q.case, vers, x => this.obstacle(x));
+      const k = monde.chemin(carte, q.case, vers, x => this.obstacle(x) || vue.flots(x));
       if (!k || k.length < 2 || k.length > 8) { prises.push(q.case); return; }
       prises.push(vers);
       setTimeout(() => { if (!q.detruit) void q.marcher(k, 430); }, i * 260);

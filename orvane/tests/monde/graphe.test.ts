@@ -37,7 +37,7 @@ describe('la place des cartes', () => {
 
   it('connaît toutes les cartes, chacune une fois, avec son nom, sa zone et son rôle', () => {
     const l = toutes();
-    expect(l).toHaveLength(27 * 14);
+    expect(l).toHaveLength(27 * 14 + 10);   // la mer n'a pas de donjon
     expect(new Set(l.map(c => c.id)).size).toBe(l.length);
     for (const c of l) { expect(c.nom).toBeTruthy(); expect(monde.zoneDe(c.id).id).toBe(c.zone); }
     expect(l.find(c => c.id === 'pres.boss')).toMatchObject({ zone: 'pres', role: 'boss', coord: null });
@@ -73,7 +73,7 @@ describe('les voisines', () => {
       if (!k.coord || monde.voisine(k.id, b)) continue;
       const v = monde.carteAux(k.coord[0] + PAS[b][0], k.coord[1] + PAS[b][1]);
       if (!v) continue;
-      const ferme = carteDe(c, k.id).sorties?.[b] === null || carteDe(c, v).sorties?.[OPPOSE[b]] === null, mer = k.zone !== monde.zoneDe(v).id && [k.zone, monde.zoneDe(v).id].includes('abyscuits');
+      const ferme = carteDe(c, k.id).sorties?.[b] === null || carteDe(c, v).sorties?.[OPPOSE[b]] === null, mer = k.zone !== monde.zoneDe(v).id && [k.zone, monde.zoneDe(v).id].some(z => z === 'abyscuits' || z === 'pleine-mer');
       expect(ferme || mer, `${k.id} et ${v} devraient se toucher`).toBe(true);
     }
   });

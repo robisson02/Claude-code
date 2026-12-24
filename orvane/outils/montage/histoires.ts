@@ -168,7 +168,7 @@ const toutes = (a: Atelier): Ecrite[] => [
 /** Avant tout le reste : les quêtes ont un nom, un donneur et un niveau, pour que les butins et les conditions puissent les citer. */
 export function annoncerQuetes(a: Atelier): void {
   const secondaires = a.k.quetes?.secondaires ?? [], combien = Math.max(1, a.f.secondaires?.length ?? 0);
-  if (!a.f.chapitre) a.carnet.faute('chapitre', 'pas de chapitre de l\'histoire', 'Ajoute "chapitre": { "resume": …, "offre": […], "etapes": […] } : le casting donne son titre et ses étapes.');
+  if (!a.f.chapitre && !a.k.paisible) a.carnet.faute('chapitre', 'pas de chapitre de l\'histoire', 'Ajoute "chapitre": { "resume": …, "offre": […], "etapes": […] } : le casting donne son titre et ses étapes.');
   for (const { q, champ, rang, classe, maitre } of toutes(a)) {
     if (classe) {
       const id = slug(q.titre!), deja = a.annonces.find(x => x.id === id);

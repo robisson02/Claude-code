@@ -1,11 +1,8 @@
 // L'eau qui bouge : un tapis sur les cases d'eau seulement, calé sur la rive peinte. Reflets qui se croisent, éclats, écume qui va et vient.
 import type { VueCarte } from '../carte';
-import { DEMI_H, PALIER, PLAN, pointX, pointY } from '../constantes';
+import { CREUX, DEMI_H, PALIER, PLAN, pointX, pointY } from '../constantes';
 import { COTE_DONNEES, DECALAGE_DONNEES } from '../sol/nuanceur';
 import { type Pinceau, Rive, Tapis } from './cases';
-
-/** L'eau est peinte un peu plus bas que le sol. */
-const CREUX = PALIER * 0.55;
 
 /** Relève les cases d'eau de la carte. Null s'il n'y en a pas. */
 function relever(vue: VueCarte): Rive | null {
