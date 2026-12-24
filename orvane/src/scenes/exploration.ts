@@ -80,8 +80,7 @@ export class Exploration implements Tenant {
   private bouge = false;
 
   // --- Entrer sur une carte -----------------------------------------------------------------------------------------------
-  /** Montre la carte où se trouve l'artisan qui mène. */
-  /** `par` : le moyen de voyage qui nous amène (on en ressort sous les yeux du joueur). */
+  /** Montre la carte où se trouve l'artisan qui mène. `par` : le moyen de voyage qui nous amène (on en ressort sous les yeux du joueur). */
   async entrer(o: { arrivee?: boolean; par?: MoyenVoyage } = {}): Promise<void> {
     const n = ++this.entree, a = jeu.artisan, p = this.p;
     this.occupe = true; this.intention = null;
@@ -122,7 +121,7 @@ export class Exploration implements Tenant {
     p.ciel?.heure(monde.heure(jeu.compte.monde.temps).heure);
     this.ambiance(carte);
     this.occupe = false; this.derniereCase = this.moi!.case; this.signature = signatureBrigade();
-    if (o.par && !jeu.compte.options.animationsReduites) {
+    if (o.par && !p.reduit) {
       const d = this.passages.find(q => q.def.moyen === o.par && memes(q.acces, this.moi!.case));
       void arriver(o.par, { vue, pions: [this.moi!, ...this.suiveurs], passage: d?.case ?? null, engin: d?.objet?.image ?? null });
     }
@@ -382,7 +381,7 @@ export class Exploration implements Tenant {
   /** Le petit geste du départ : on saute dedans, et il nous emporte. */
   private async embarquer(moyen: MoyenVoyage, q: PassageVu | null): Promise<void> {
     const { vue, moi } = this;
-    if (!vue || !moi || jeu.compte.options.animationsReduites) { son.jouer(moyen === 'four-banal' || moyen === 'retour-au-four' ? 'four' : 'porte'); return; }
+    if (!vue || !moi || this.p.reduit) { son.jouer(moyen === 'four-banal' || moyen === 'retour-au-four' ? 'four' : 'porte'); return; }
     this.occupe = true; this.intention = null; montrerRepere(null);
     await partir(moyen, { vue, pions: [moi, ...this.suiveurs], passage: q?.case ?? null, engin: q?.objet?.image ?? null });
   }

@@ -8,7 +8,7 @@ import type { VueCarte } from '../rendu/carte';
 import { profondeur } from '../rendu/constantes';
 import type { Envol, Pion } from '../rendu/pion';
 
-interface Geste {
+export interface Geste {
   /** Ce qu'on entend, et quand (millisecondes après être monté dedans). */
   sons: readonly [NomEffet, number][];
   /** Hauteur du bond pour y monter ; 0 : on y entre à pied. */
@@ -41,7 +41,8 @@ const entrer = (y: number) => (p: number): Envol => ({ y: y * p, taille: 1 - 0.1
 const roule = (p: number): { x: number; y: number } => ({ x: -62 * p * p, y: 31 * p * p });
 const rame = (p: number): { x: number; y: number } => ({ x: -58 * doux(p) + 3 * Math.sin(p * 18), y: 29 * doux(p) + 1.5 * Math.sin(p * 11) });
 
-const GESTES: Partial<Record<MoyenVoyage, Geste>> = {
+/** Le geste de chaque moyen ; ceux qui se font à pied n'en ont pas. */
+export const GESTES: Partial<Record<MoyenVoyage, Geste>> = {
   'passe-plat': { sons: [['tour', 0]], bond: 46, va: engouffrer(32), duree: 340 },
   'four-banal': { sons: [['four', 0]], bond: 40, va: engouffrer(16), duree: 340 },
   'monte-plats': { sons: [['roues', 0], ['roues', 240], ['roues', 480]], bond: 40, va: p => ({ z: 24 + 130 * p * p, alpha: 1 - part(p, 0.55, 1) }), duree: 720, dedans: true },
