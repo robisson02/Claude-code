@@ -169,6 +169,8 @@ export interface Cible {
   monstres?: string[];
   ressource?: string;
   passage?: string;
+  /** L'établi du village. */
+  etabli?: true;
 }
 /** Vers où marcher pour la quête : `route` est le premier pas quand la cible n'est pas sur cette carte. */
 export interface Cap { quete: string; etat: 'prendre' | 'suivre' | 'rendre'; cible: Cible; route: EtapeRoute | null }
@@ -199,6 +201,8 @@ export interface ModuleMonde {
   chemin(carte: CarteJouable, de: Case, vers: Case, occupees?: (c: Case) => boolean): Case[] | null;
   /** Case libre la plus proche. */
   caseLibre(carte: CarteJouable, pres: Case, occupees?: (c: Case) => boolean): Case | null;
+  /** La case de l'établi, sur les cartes qui en ont un (tous les villages). */
+  etabli(carte: string): Case | null;
   /** Groupes de monstres présents (créés, réapparus, Arrivage), mis à jour dans compte.monde.groupes. */
   groupes(compte: Compte, carteId: string): EtatGroupe[];
   /** Un groupe vient d'être vaincu (ou engagé) : il reviendra. */

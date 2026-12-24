@@ -1,11 +1,16 @@
 // Petites pièces communes aux panneaux de l'artisan.
 import type { Resultat } from '../../../types/api';
+import { monde } from '../../../monde';
 import { message } from '../../../noyau/bus';
+import { jeu } from '../../../noyau/jeu';
 import { nombre } from '../../../noyau/textes';
 import { iconeUi } from '../../../rendu/icones';
 import { ajouter, h, remplacer, type Enfant } from '../../dom';
 import { fr, prix, quantite } from '../../composants';
 import type { Contexte } from '../../panneaux';
+
+/** Y a-t-il un établi sur cette carte ? Ailleurs, le carnet se lit, mais on n'y fabrique rien. */
+export const aLEtabli = (): boolean => !!monde.etabli(jeu.artisan.position.carte);
 
 /** L'état du panneau, avec ses valeurs de départ : il se garde d'un rendu à l'autre. */
 export function etatDe<T extends object>(c: { etat: Record<string, unknown> }, depart: T): T {

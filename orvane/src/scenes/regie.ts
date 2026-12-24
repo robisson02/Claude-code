@@ -16,6 +16,8 @@ import { type DemandeCombat, SceneCombat } from './combat';
 import { Exploration } from './exploration';
 import type { Plateau } from './plateau';
 
+/** Là où se jouent les matchs que l'on ne peut pas jouer sur place. */
+const ARENE = 'grand-etal.arene';
 const borner = (v: number, a: number, b: number): number => Math.max(a, Math.min(b, v)), dormir = (ms: number): Promise<void> => new Promise(f => setTimeout(f, ms));
 
 export class Regie {
@@ -163,8 +165,9 @@ export class Regie {
   private async concours(adversaire?: string): Promise<void> {
     const c = adversaire ? systeme.combatConcours(jeu.compte, adversaire) : null;
     if (!c) { void ui.ouvrir('concours'); return; }
-    const a = jeu.artisan, carte = monde.carte(a.position.carte);
-    await this.livrer({ carte, autour: a.position.case, artisans: c.artisans, monstres: c.monstres, options: c.options, contexte: c.contexte, dessins: c.dessins });
+    const { position } = jeu.artisan, ici = monde.carte(position.carte), carte = ici.flot ? monde.carte(ARENE) : ici;
+    if (ici.flot) ui.message('Personne ne se bat en barque : le match se joue à l’arène de Grand-Étal.', 'info');
+    await this.livrer({ carte, autour: ici.flot ? carte.depart : position.case, artisans: c.artisans, monstres: c.monstres, options: c.options, contexte: c.contexte, dessins: c.dessins });
     await this.explorer(false);
     void ui.ouvrir('concours');
   }

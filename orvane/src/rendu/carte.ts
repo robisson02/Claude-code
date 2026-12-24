@@ -40,6 +40,7 @@ export class VueCarte implements Terrain {
   detruite = false;
   private readonly flottants: Flottant[] = [];
   private readonly objets = new Set<Objet>();
+  private readonly noms: Phaser.GameObjects.BitmapText[] = [];
   private compteur = 0;
 
   private constructor(readonly scene: Phaser.Scene, readonly carte: CarteJouable, readonly biome: BiomeDef, readonly options: OptionsVue) {
@@ -114,6 +115,12 @@ export class VueCarte implements Terrain {
     const objet: Objet = { image, ombre, case: c, source, detruire: () => { image.destroy(); ombre?.destroy(); this.objets.delete(objet); } };
     this.objets.add(objet);
     return objet;
+  }
+
+  /** Un petit nom au-dessus d'un décor dont on peut se servir. */
+  nommer(texte: string, decor: Phaser.GameObjects.Image): void {
+    const b = decor.getBounds();
+    this.noms.push(ecrire(this.scene, texte, 12.5, 0xffe9bd).setPosition(b.centerX, b.top - 6).setDepth(PLAN.textes));
   }
 
   // --- Textes qui montent -------------------------------------------------------------------------------------------------
@@ -209,6 +216,7 @@ export class VueCarte implements Terrain {
     for (const p of this.pions.values()) p.detruire(); this.pions.clear();
     for (const o of [...this.objets]) o.detruire();
     for (const f of this.flottants) f.o.destroy(); this.flottants.length = 0;
+    for (const n of this.noms) n.destroy(); this.noms.length = 0;
     for (const d of this.decors) if (d.casse) { d.casse = false; d.vise = 1; }
     this.calques.toutEffacer(); this.degager([]); this.pointee = null; this.vitesse = 1; this.camera.suivre(null); this.camera.debord = DEBORD;
   }

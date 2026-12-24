@@ -11,6 +11,7 @@ import type { Artisan, Compte, Emplacement, InstanceObjet } from '../../../types
 import { h } from '../../dom';
 import { caseObjet, fr } from '../../composants';
 import { nomCarac, signe, unite, valeursDe, type Stats } from './mots';
+import { aLEtabli } from './pieces';
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Rayons, tri
@@ -132,7 +133,7 @@ export function ouTrouver(compte: Compte, a: Artisan, ref: string): Piste[] {
   const l: Piste[] = [], def = systeme.objet(ref);
   for (const r of D.tout.recettes) if (r.objet === ref) {
     const m = systeme.metier(r.metier), n = systeme.niveauMetier(a, r.metier);
-    l.push({ icone: iconeObjet(m, 40), titre: `À fabriquer : ${m.nom}`, detail: `Recette de niveau ${r.niveau} (tu es au niveau ${n})`, panneau: 'etabli', props: { metier: r.metier, recette: r.id, lecture: true } });
+    l.push({ icone: iconeObjet(m, 40), titre: `À fabriquer : ${m.nom}`, detail: `Recette de niveau ${r.niveau} (tu es au niveau ${n})`, panneau: 'etabli', props: { metier: r.metier, recette: r.id, lecture: !aLEtabli() } });
   }
   for (const r of D.tout.recoltes) if (r.objet === ref) {
     const m = systeme.metier(r.metier);

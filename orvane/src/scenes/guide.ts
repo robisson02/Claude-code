@@ -12,6 +12,7 @@ export function motDuCap({ cible, route }: Cap): string {
   if (cible.pnj) return D.pnj(cible.pnj).nom;
   if (cible.porte) return D.donjon(cible.porte).nom;
   if (cible.monstres) return cible.monstres[0] ? D.monstre(cible.monstres[0]).nom : 'Un groupe de monstres';
+  if (cible.etabli) return 'L’établi';
   if (cible.ressource) return D.tout.recoltes.find(r => r.id === cible.ressource)?.nom ?? 'À cueillir';
   return 'Par ici';
 }
@@ -21,5 +22,5 @@ export function imageDuCap({ cible: c }: Cap): HTMLElement {
   if (c.monstres?.[0]) return portraitMonstre(c.monstres[0], ROND);
   const objet = c.ressource ? D.tout.recoltes.find(r => r.id === c.ressource)?.objet : null;
   if (objet && D.existe('objet', objet)) return iconeObjet(D.objet(objet), 38);
-  return iconeUi(c.porte ? 'menu-verrou' : c.monstres ? 'ui-epee' : 'menu-carte', 36);
+  return iconeUi(c.etabli ? 'menu-metiers' : c.porte ? 'menu-verrou' : c.monstres ? 'ui-epee' : 'menu-carte', 36);
 }

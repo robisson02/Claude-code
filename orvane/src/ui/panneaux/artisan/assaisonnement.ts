@@ -20,7 +20,8 @@ const porte = (a: Artisan): InstanceObjet[] => EMPLACEMENTS.flatMap(p => a.equip
 /** L'équipement qui a des caractéristiques, hors Fèves : le reste ne s'assaisonne pas. */
 const convient = (r: Rangee): boolean => !!r.def.equipement && r.def.equipement.emplacement !== 'feve' && Object.keys(r.def.equipement.stats).length > 0;
 
-export function assaisonnement(c: Contexte<unknown>, e: EtatEpices, large: boolean): void {
+/** `lecture` : on choisit et l'on regarde ses chances, loin de tout établi. */
+export function assaisonnement(c: Contexte<unknown>, e: EtatEpices, large: boolean, lecture = false): void {
   const a = jeu.artisan;
   if (a.niveau < ASSAISONNEMENT.niveau) { c.corps.append(vide(`L’Assaisonnement s’apprend au niveau ${ASSAISONNEMENT.niveau}. Patience : ça mijote.`, 'menu-verrou')); return; }
   const portes = rangees(porte(a)).filter(convient), sac = trier(rangees(a.sac).filter(convient), 'niveau'), epices = rangees(a.sac).filter(r => r.def.epice).sort((x, y) => nomCarac(x.def.epice!.carac).localeCompare(nomCarac(y.def.epice!.carac), 'fr') || x.def.niveau - y.def.niveau);
@@ -75,7 +76,7 @@ export function assaisonnement(c: Contexte<unknown>, e: EtatEpices, large: boole
       iconeObjet(r.def, 40), h('span', null, h('strong', null, `${signe(s.valeur, unite(s.carac))} ${nomCarac(s.carac)}`), h('small', null, fr(r.def.nom))), h('b', null, `× ${nombre(r.inst.n)}`)));
   })) : h('div.vide', null, iconeUi('menu-boutique', 56), h('p', null, 'Pas la moindre épice dans ton sac. Les marchands d’épices en vendent, le Comptoir aussi.')));
   const droite = h('section.assaison-choix', { 'aria-label': 'Choisir' }, e.cherche === 'objet' ? [titreSection('Choisis un équipement'), objets()] : [titreSection('Choisis une épice'), sachets()]);
-  const pied = [bouton(['Assaisonner', vu?.ok ? h('small.bouton__xp', null, `${Math.round(vu.chance! * 100)} % de chances`) : null], { genre: 'principal', cle: 'assaisonner', desactive: !vu?.ok, raison: vu?.raison ?? 'Choisis un équipement et une épice.', clic: essayer }),
+  const pied = [lecture ? h('p.pied__note', null, 'On assaisonne à l’établi d’un village.') : bouton(['Assaisonner', vu?.ok ? h('small.bouton__xp', null, `${Math.round(vu.chance! * 100)} % de chances`) : null], { genre: 'principal', cle: 'assaisonner', desactive: !vu?.ok, raison: vu?.raison ?? 'Choisis un équipement et une épice.', clic: essayer }),
     objet ? bouton('Sa fiche', { genre: 'ardoise', cle: 'fiche', clic: () => { void ouvrirPanneau('fiche-objet', { uid: e.objet }); } }) : null];
   if (large) gauche.append(h('div.recette-ouverte__pied', null, pied)); else ajouter(c.pied, pied);
   c.corps.append(h('div.colonnes', null, gauche, droite));

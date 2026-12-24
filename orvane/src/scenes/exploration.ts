@@ -41,10 +41,14 @@ const memes = (a: Case, b: Case): boolean => a[0] === b[0] && a[1] === b[1];
 const loin = (a: Case, b: Case): number => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
 
 interface GroupeVu { etat: EtatGroupe; pions: Pion[]; maison: Case; rayon: number; prochain: number }
-interface HabitantVu { def: PnjDef; pion: Pion; case: Case; regard: Direction }
+interface Attendu { def: PnjDef; case: Case; regard: Direction }
+interface HabitantVu extends Attendu { pion: Pion }
 interface RecolteVue { uid: string; objet: Objet; pleine: boolean; case: Case; dessin: Case }
 /** `decor` : la porte est déjà dessinée dans le décor de la carte ; c'est lui que le doigt vise. */
 interface PassageVu { def: PassageDef; case: Case; acces: Case; possible: boolean; raison?: string; objet: Objet | null; decor?: Phaser.GameObjects.Image }
+
+/** L'établi du village : on y fabrique, on y assaisonne. */
+interface EtabliVu { case: Case; image: Phaser.GameObjects.Image }
 
 /** Ce que montre la boussole : un point du monde (null : il n'est plus là), et comment y aller. `signe` : la cible porte déjà un signe au-dessus d'elle. */
 interface Vise { point(): { x: number; y: number } | null; aller(): void; signe?: boolean }
@@ -60,13 +64,19 @@ export class Exploration implements Tenant {
   private ecart = 1;
   private foulee = false;
   private readonly habitants = new Map<string, HabitantVu>();
+  /** Ceux dont on prépare le dessin : ils arrivent. */
+  private readonly enChemin = new Set<string>();
   private readonly groupes = new Map<string, GroupeVu>();
   private readonly recoltes = new Map<string, RecolteVue>();
   private passages: PassageVu[] = [];
+  private etabli: EtabliVu | null = null;
   private vise: Vise | null = null;
   private readonly secrets = new Secrets();
   /** Ce qu'on fera une fois arrivé. */
   private intention: (() => void) | null = null;
+  /** Où l'on marche ; et le numéro de la marche en cours. */
+  private but: Case | null = null;
+  private trajet = 0;
   private occupe = false;
   private entree = 0;
   private seconde = 0;
@@ -101,15 +111,16 @@ export class Exploration implements Tenant {
     }
     this.vider();
     p.tenir(null);
-    const brigade = systeme.brigade(jeu.compte), groupes = monde.groupes(jeu.compte, carte.id), habitants = carte.pnj.flatMap(q => (D.existe('pnj', q.id) ? [{ ...q, def: D.pnj(q.id) }] : [])).filter(q => !q.def.condition || systeme.evaluer(q.def.condition, jeu.compte, a));
+    const brigade = systeme.brigade(jeu.compte), groupes = monde.groupes(jeu.compte, carte.id), habitants = attendus(carte);
     const secrets = secretsDe(carte), dessins = [...secrets.flatMap(s => (s.def.couleurs ? [] : s.def.signe)), ...groupes.flatMap(g => g.membres.map(m => (D.existe('monstre', m.monstre) ? D.monstre(m.monstre).dessin : m.monstre))), ...habitants.flatMap(q => q.def.dessin.id ?? [])];
     const [vue, moi, vus, signes] = await Promise.all([
       p.ouvrir(carte), Promise.all(brigade.map(b => apparenceArtisan(p.scene, b))),
-      Promise.all(habitants.map(q => (q.def.dessin.classe ? apparenceArtisan(p.scene, artisanDePnj(q.def.dessin)) : null))), preparerSignes(p.scene, secrets), chargerCreatures(p.scene, dessins), chargerCompagnons(p.scene, [...cortege(brigade).dessins, ...(carte.flot ? [NEF.dessin] : [])])
+      Promise.all(habitants.map(q => this.habiller(q.def))), preparerSignes(p.scene, secrets), chargerCreatures(p.scene, dessins), chargerCompagnons(p.scene, [...cortege(brigade).dessins, ...(carte.flot ? [NEF.dessin] : [])])
     ]);
     if (!vue || n !== this.entree) return;
     this.vue = vue; this.carte = carte;
     this.passages = this.poserPassages(vue, carte);
+    this.etabli = this.poserEtabli(vue, carte);
     this.poserRecoltes(vue, carte);
     this.secrets.poser(vue, carte, secrets, signes);
     habitants.forEach((q, i) => this.ajouterHabitant(vue, q, vus[i] ?? null));
@@ -154,7 +165,7 @@ export class Exploration implements Tenant {
   partir(): void { this.entree++; this.vider(); if (this.p.estTenuPar(this)) this.p.tenir(null); }
   detruire(): void { this.partir(); this.quitter.forEach(f => f()); }
   private vider(): void {
-    this.moi = null; this.suiveurs = []; this.trace = []; this.habitants.clear(); this.groupes.clear(); this.recoltes.clear(); this.passages = []; this.intention = null; this.vise = null; montrerRepere(null); this.secrets.vider();
+    this.moi = null; this.suiveurs = []; this.trace = []; this.habitants.clear(); this.groupes.clear(); this.recoltes.clear(); this.passages = []; this.etabli = null; this.intention = null; this.but = null; this.trajet++; this.vise = null; montrerRepere(null); this.secrets.vider();
     this.vue = null; this.carte = null;
   }
 
@@ -184,12 +195,39 @@ export class Exploration implements Tenant {
     this.trace = [...prises].reverse(); this.ecart = ecart;
     this.noterPosition();
   }
-  private ajouterHabitant(vue: VueCarte, q: { def: PnjDef; case: Case; regard: Direction }, vu: Apparence | null): void {
+  private habiller(def: PnjDef): Promise<Apparence | null> { return def.dessin.classe ? apparenceArtisan(this.p.scene, artisanDePnj(def.dessin)) : Promise.resolve(null); }
+  private ajouterHabitant(vue: VueCarte, q: Attendu, vu: Apparence | null): Pion | null {
     const { def } = q, a = def.dessin.id ? apparenceCreature(null, def.dessin.id, def.dessin.taille ?? 1.05) : vu;
-    if (!a) return;
+    if (!a) return null;
     const pion = vue.ajouter(`pnj:${def.id}`, a, { case: q.case, camp: 'neutre', regard: q.regard, echelle: def.dessin.id ? 1 : def.dessin.taille ?? 1, nef: vue.flots(q.case) ? apparenceNef() : null });
     pion.etiquette(def.nom, 0xffe9bd, 12.5);
     this.habitants.set(def.id, { def, pion, case: q.case, regard: q.regard });
+    return pion;
+  }
+  /** Une quête rendue, une heure qui sonne : des gens arrivent et d'autres s'en vont, sans qu'on ait à ressortir de la carte. */
+  private accorderHabitants(vue: VueCarte, carte: CarteJouable): void {
+    const la = attendus(carte), ids = new Set(la.map(q => q.def.id)), partis = [...this.habitants.values()].filter(h => !ids.has(h.def.id));
+    for (const { def, pion } of partis) {
+      this.habitants.delete(def.id);
+      const adieu = () => { if (vue.pions.get(pion.id) === pion) vue.retirer(pion.id); };
+      if (this.p.reduit) adieu(); else void pion.emporter(p => ({ alpha: 1 - p }), 420).then(adieu);
+    }
+    if (partis.length) { this.ecarterNoms(); this.viserLaQuete(); }
+    for (const q of la) if (!this.habitants.has(q.def.id) && !this.enChemin.has(q.def.id)) void this.accueillir(vue, carte, q);
+  }
+  private async accueillir(vue: VueCarte, carte: CarteJouable, q: Attendu): Promise<void> {
+    const { id, dessin } = q.def;
+    this.enChemin.add(id);
+    try {
+      const [vu] = await Promise.all([this.habiller(q.def), chargerCreatures(this.p.scene, dessin.id ? [dessin.id] : [])]);
+      if (this.vue !== vue || this.habitants.has(id) || !attendus(carte).some(x => x.def.id === id)) return;
+      // Quelqu'un est déjà sur sa case : il se met juste à côté
+      const pris = [this.moi, ...this.suiveurs, ...[...this.groupes.values()].flatMap(g => g.pions)].flatMap(p => (p ? [p.case, p.prochaineCase()] : []));
+      const gene = (c: Case) => this.obstacle(c) || pris.some(p => memes(p, c)), place = gene(q.case) ? monde.caseLibre(carte, q.case, c => gene(c) || vue.flots(c) !== vue.flots(q.case)) ?? q.case : q.case;
+      const pion = this.ajouterHabitant(vue, { ...q, case: place }, vu);
+      if (pion && !this.p.reduit) void pion.emporter(p => ({ alpha: p }), 420).then(() => { if (!pion.detruit) pion.atterrir(); });
+      this.ecarterNoms(); this.majSignaux(); this.viserLaQuete();
+    } finally { this.enChemin.delete(id); }
   }
   /** Deux noms qui se couvrent : celui du fond monte d'une ligne. */
   private ecarterNoms(): void {
@@ -232,6 +270,12 @@ export class Exploration implements Tenant {
       if (decor) return { ...vu, objet: null, decor: decor.image };
       return { ...vu, objet: im ? vue.poser(im, q.case, { k: 0, hauteur: Math.min(im.h / 3.2, 170) }) : null };
     });
+  }
+  private poserEtabli(vue: VueCarte, carte: CarteJouable): EtabliVu | null {
+    const c = monde.etabli(carte.id), decor = c && vue.decors.find(d => d.pose.id === 'etabli' && memes(d.pose.case, c));
+    if (!decor) return null;
+    vue.nommer('Établi', decor.image);
+    return { case: c, image: decor.image };
   }
   private versDonjon(d: PassageDef): string | null { return D.tout.donjons.find(x => x.salles.some(s => s.carte.id === d.vers) || x.sallesBoss.id === d.vers)?.id ?? null; }
 
@@ -277,14 +321,16 @@ export class Exploration implements Tenant {
       }
     } else chemin = monde.chemin(carte, de, vers, x => this.obstacle(x));
     if (!chemin) return false;
-    const but = chemin[chemin.length - 1]!, n = this.entree;
-    this.intention = puis;
+    const but = chemin[chemin.length - 1]!, n = this.entree, k = ++this.trajet;
+    this.intention = puis; this.but = but;
     vue.calques.poser('destination', [but], 'destination');
     vue.camera.suivre(() => (this.moi ? { x: this.moi.pieds.x, y: this.moi.pieds.y - 30 } : null));
     const suite = moi.bifurquer(chemin);
     this.suivreTrace(chemin);
     void suite.then(() => {
-      if (n !== this.entree || !this.moi || !memes(this.moi.case, but)) return;
+      // Un autre toucher a changé la route, ou l'on est déjà emporté ailleurs : ce trajet-là ne compte plus
+      if (n !== this.entree || k !== this.trajet || this.occupe || !this.moi || !memes(this.moi.case, but)) return;
+      this.but = null;
       this.vue?.calques.poser('destination', [], 'destination');
       const f = this.intention; this.intention = null;
       this.noterPosition();
@@ -312,7 +358,16 @@ export class Exploration implements Tenant {
   /** Une case de bord : on passe chez le voisin, à la même hauteur. */
   private sortie(c: Case): void {
     const s = this.carte?.sorties.find(x => x.cases.some(q => memes(q, c)));
-    if (s) void this.changer(s.vers, s.bord, c);
+    if (s) void this.rattraper(this.changer(s.vers, s.bord, c));
+  }
+  /** Une carte qui refuse de s'ouvrir ne laisse pas l'écran noir : on reprend près du four. */
+  private async rattraper(voyage: Promise<void>): Promise<void> {
+    try { await voyage; } catch (e) {
+      console.error('[exploration] voyage interrompu', e);
+      ui.message('Quelque chose a brûlé en cuisine. La partie est sauvée : on reprend.', 'refus');
+      systeme.arriver(jeu.compte, { carte: systeme.lieuDeRepos(jeu.compte, jeu.artisan) });
+      await this.entrer().catch(x => { console.error('[exploration] le four non plus', x); this.occupe = false; });
+    }
   }
   private async changer(vers: string, bord: Bord, c: Case): Promise<void> {
     if (this.occupe || !this.carte) return;
@@ -411,11 +466,14 @@ export class Exploration implements Tenant {
     if (moi && (q || moyen === 'retour-au-four')) await this.embarquer(moyen, q ?? null); else son.jouer(moyen === 'four-banal' ? 'four' : 'porte');
   }
 
+  private travailler(t: EtabliVu): void {
+    if (!this.aller(t.case, () => { this.moi?.regarderVers(t.case); son.jouer('ouvrir'); void ui.ouvrir('etabli'); }, true)) this.refuser();
+  }
   /** Va parler à cette personne, si elle est sur la carte. */
   saluer(pnj: string): void { const h = this.habitants.get(pnj); if (h) this.aborder(h); }
   private aborder(h: HabitantVu): void { if (!this.aller(h.case, () => void this.parler(h), 'face')) this.refuser(); }
   private cueillir(r: RecolteVue): void { if (!this.aller(r.case, () => void this.recolter(r.uid), r.dessin === r.case && r.pleine)) this.refuser(); }
-  private passer(q: PassageVu, four?: string): void { if (!this.aller(q.acces, () => void this.emprunter(q, four))) this.refuser(); }
+  private passer(q: PassageVu, four?: string): void { if (!this.aller(q.acces, () => void this.rattraper(this.emprunter(q, four)))) this.refuser(); }
 
   // --- La boussole de quête -----------------------------------------------------------------------------------------------
   /** Où se voit, sur cette carte, ce qu'attend la quête ; null si rien ne s'y montre. */
@@ -425,6 +483,7 @@ export class Exploration implements Tenant {
     const pres = (a: { case: Case }, b: { case: Case }) => loin(a.case, moi.case) - loin(b.case, moi.case);
     if (c.pnj) { const h = this.habitants.get(c.pnj); return h ? { point: () => ({ x: h.pion.pieds.x, y: h.pion.boite.y }), aller: () => this.aborder(h), signe: true } : null; }
     if (c.porte || c.passage) { const q = this.passages.find(p => (c.porte ? this.versDonjon(p.def) === c.porte : p.def.id === c.passage)); return q ? this.viserPassage(q) : null; }
+    if (c.etabli) { const t = this.etabli, b = t?.image.getBounds(); return t && b ? { point: () => ({ x: b.centerX, y: b.top - 18 }), aller: () => this.travailler(t) } : null; }
     if (c.monstres) {
       const g = [...this.groupes.values()].filter(x => !c.monstres!.length || x.etat.membres.some(m => c.monstres!.includes(m.monstre))).sort((a, b) => pres(a.pions[0]!, b.pions[0]!))[0], chef = g?.pions[0];
       return chef ? { point: () => (chef.detruit ? null : { x: chef.pieds.x, y: chef.cartouche?.y ?? chef.boite.y }), aller: () => void ui.ouvrir('fiche-groupe', { carte: carte.id, groupe: g!.etat.uid }) } : null;
@@ -468,7 +527,7 @@ export class Exploration implements Tenant {
   montrer(c: Case): void { const v = this.vue; if (!v) return; v.camera.suivre(null); const q = v.point(c); v.camera.aller(q.x, q.y); v.calques.poser('montre', [c], 'cible'); setTimeout(() => v.calques.poser('montre', [], 'cible'), 3500); }
 
   // --- Doigts -------------------------------------------------------------------------------------------------------------
-  private viser(px: number, py: number): { habitant?: HabitantVu; groupe?: GroupeVu; recolte?: RecolteVue; passage?: PassageVu; secret?: SecretVu; mascotte?: Pion; case: Case | null } {
+  private viser(px: number, py: number): { habitant?: HabitantVu; groupe?: GroupeVu; recolte?: RecolteVue; passage?: PassageVu; etabli?: EtabliVu; secret?: SecretVu; mascotte?: Pion; case: Case | null } {
     const v = this.vue!, m = v.camera.versMonde(px, py), marge = 9 / v.camera.zoom, c = v.caseEn(m.x, m.y);
     const h = v.pionEn(m.x, m.y, marge, q => q !== this.moi && !this.suiveurs.includes(q));
     if (h?.id.startsWith('pnj:')) return { habitant: this.habitants.get(h.id.slice(4)), case: c };
@@ -479,6 +538,7 @@ export class Exploration implements Tenant {
     const image = (q: PassageVu) => q.objet?.image ?? q.decor;
     const passage = this.passages.filter(q => (c && (memes(q.case, c) || memes(q.acces, c))) || dans(q.objet ?? (q.decor && { image: q.decor }))).sort((a, b) => (image(b)?.depth ?? 0) - (image(a)?.depth ?? 0))[0];
     if (passage) return { passage, case: c };
+    if (this.etabli && ((c && memes(c, this.etabli.case)) || dans(this.etabli))) return { etabli: this.etabli, case: c };
     const secret = this.secrets.viser(m, marge, c);
     if (secret) return { secret, case: c };
     const mascotte = [this.moi, ...this.suiveurs].find(q => q?.compagnon?.contient(m.x, m.y, 2));
@@ -493,6 +553,7 @@ export class Exploration implements Tenant {
       if (q.groupe) { son.jouer('toucher'); void ui.ouvrir('fiche-groupe', { carte: this.carte.id, groupe: q.groupe.etat.uid }); return; }
       if (q.recolte) { this.cueillir(q.recolte); return; }
       if (q.passage) { this.passer(q.passage); return; }
+      if (q.etabli) { this.travailler(q.etabli); return; }
       if (q.secret && this.approcher(q.secret)) return;
       if (q.mascotte && !this.moi.enMarche) { son.jouer('calin'); q.mascotte.compagnon!.sauter(); return; }
       let c = q.case;
@@ -512,6 +573,7 @@ export class Exploration implements Tenant {
       if (q.groupe) void ui.ouvrir('fiche-groupe', { carte: this.carte.id, groupe: q.groupe.etat.uid });
       else if (q.recolte) { const d = monde.pointsDeRecolte(jeu.compte, this.carte.id).find(r => r.uid === q.recolte!.uid)?.ressource; if (d) ui.message(`${d.nom} : ${D.metier(d.metier).nom}, niveau ${d.niveau}.`, 'info'); }
       else if (q.passage) ui.message(q.passage.def.texte, 'info');
+      else if (q.etabli) ui.message('L’établi du village : on y fabrique, on y assaisonne.', 'info');
       else if (q.habitant) ui.message(q.habitant.def.titre ? `${q.habitant.def.nom}, ${q.habitant.def.titre}.` : q.habitant.def.nom, 'info');
       else if (q.mascotte) { const b = systeme.brigade(jeu.compte), i = b.findIndex(a => a.id === q.mascotte!.id); if (i >= 0) ui.message(`${cortege(b).suite[i]!.nom}, la mascotte ${deQui(b[i]!.nom)}.`, 'info'); }
     },
@@ -520,7 +582,7 @@ export class Exploration implements Tenant {
     pincer: (f, x, y) => this.vue?.camera.pincer(f, x, y),
     survol: p => {
       const v = this.vue; if (!v || !p) { this.p.scene.game.canvas.style.cursor = ''; v?.calques.poser('survol', [], 'viseur'); return; }
-      const q = this.viser(p.x, p.y), sur = !!(q.habitant || q.groupe || q.recolte || q.passage || q.secret || (q.mascotte && !this.moi?.enMarche));
+      const q = this.viser(p.x, p.y), sur = !!(q.habitant || q.groupe || q.recolte || q.passage || q.etabli || q.secret || (q.mascotte && !this.moi?.enMarche));
       this.p.scene.game.canvas.style.cursor = sur ? 'pointer' : '';
       v.pointee = q.case; v.calques.poser('survol', !sur && q.case && v.terrain(q.case) === 'sol' ? [q.case] : [], 'viseur');
     }
@@ -566,6 +628,7 @@ export class Exploration implements Tenant {
     const la = monde.groupes(jeu.compte, carte.id), ids = new Set(la.map(g => g.uid));
     for (const [uid, g] of this.groupes) if (!ids.has(uid)) { g.pions.forEach(q => vue.retirer(q.id)); this.groupes.delete(uid); }
     for (const g of la) if (!this.groupes.has(g.uid)) this.ajouterGroupeCharge(vue, carte, g);
+    this.accorderHabitants(vue, carte);
     if (!this.aRafraichir) return;
     this.aRafraichir = false;
     this.majSignaux();
@@ -581,9 +644,14 @@ export class Exploration implements Tenant {
   private async rhabiller(): Promise<void> {
     const vue = this.vue, brigade = systeme.brigade(jeu.compte), [vus] = await Promise.all([Promise.all(brigade.map(b => apparenceArtisan(this.p.scene, b as ArtisanVu))), chargerCompagnons(this.p.scene, [...cortege(brigade).dessins, ...(this.carte?.flot ? [NEF.dessin] : [])])]);
     if (!vue || this.vue !== vue || !this.carte) return;
+    const { but, intention, moi } = this, ici = moi?.prochaineCase(), regard = moi?.regard;
+    this.trajet++;
     for (const q of [this.moi, ...this.suiveurs]) if (q) vue.retirer(q.id);
-    this.moi = null; this.suiveurs = [];
+    this.moi = null; this.suiveurs = []; this.but = null;
+    // On marchait peut-être : on repart d'où l'on est, vers le même but
+    if (ici && regard) for (const a of brigade) a.position = { ...a.position, case: [...ici], regard };
     this.poserBrigade(vue, this.carte, brigade, vus);
+    if (but && !this.occupe) this.aller(but, intention);
   }
   private promener(g: GroupeVu, t: number): void {
     const { carte, vue } = this;
@@ -609,4 +677,7 @@ function poserRecolte(vue: VueCarte, im: Image, c: Case, pleine: boolean): Objet
   if (!pleine) { o.image.setCrop(0, im.h * 0.7, im.w, im.h * 0.3); o.image.setTint(0xb8a88c); }
   return o;
 }
+/** Les habitants dont c'est le moment d'être là : leur condition (quête, heure, pays libéré…) est remplie. */
+const attendus = (carte: CarteJouable): Attendu[] =>
+  carte.pnj.flatMap(q => (D.existe('pnj', q.id) ? [{ ...q, def: D.pnj(q.id) }] : [])).filter(q => !q.def.condition || systeme.evaluer(q.def.condition, jeu.compte, jeu.artisan));
 const signatureBrigade = (): string => JSON.stringify(systeme.brigade(jeu.compte).map(a => [a.id, a.apparence, Object.values(a.equipement ?? {}).map(o => o?.ref ?? '')]));

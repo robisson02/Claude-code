@@ -17,7 +17,7 @@ import { choisir, confirmer } from '../base/boites';
 import { NOMS_GENRES, NOMS_PLACES, iconeCarac, nomCarac, nomDeClasse, sensCarac, signe, texteAiguisage, texteStat, triees, unite, type Stats } from './artisan/mots';
 import { changement, effetConso, genreObjet, limiteEnCombat, ouTrouver, placeActuelle, placeVisee, placesDe, sertA } from './artisan/objets';
 import { blocPanoplie } from './artisan/panoplie';
-import { aPayer, compter, dire, etatDe, retexter } from './artisan/pieces';
+import { aLEtabli, aPayer, compter, dire, etatDe, retexter } from './artisan/pieces';
 
 /** `uid` : un exemplaire à soi ; `ref` : la fiche générale. `contexte.boutique` : le marchand ouvert, à qui l'on peut vendre. */
 interface Props { uid?: string; ref?: string; contexte?: { boutique?: string } | string }
@@ -183,11 +183,11 @@ function actions(c: Contexte<Props>, e: Etat, a: Artisan, def: ObjetDef, t: Trou
         genre: prend ? 'cuivre' : 'principal', icone: 'menu-valider', cle: 'equiper', desactive: !ok.ok, raison: ok.raison, clic: () => { if (dire(systeme.equiper(a, inst.uid, place), `${def.nom} : équipé.`)) c.fermer(); }
       }));
     }
-    fines.push(bouton('Assaisonner', { genre: 'discret', petit: true, cle: 'assaisonner', clic: () => { void ouvrirPanneau('etabli', { onglet: 'assaisonnement', objet: inst.uid }); } }));
+    fines.push(bouton('Assaisonner', { genre: 'discret', petit: true, cle: 'assaisonner', clic: () => { void ouvrirPanneau('etabli', { onglet: 'assaisonnement', objet: inst.uid, lecture: !aLEtabli() }); } }));
   }
   if (def.consommable && def.consommable.usage !== 'combat') c.pied.append(bouton('Utiliser', { genre: prend ? 'cuivre' : 'principal', cle: 'utiliser', clic: () => { if (dire(systeme.utiliserObjet(compte, a, inst.uid))) message(fr(`${def.nom} : c’est avalé.`), 'succes'); } }));
   if (objetDeCombat(def.id)) fines.push(bouton('Placer dans la barre', { genre: 'discret', petit: true, cle: 'barre', clic: () => { void ouvrirPanneau('sorts', { onglet: 'barre', choisi: def.id }); } }));
-  if (def.epice) c.pied.append(bouton('Assaisonner un équipement', { genre: 'principal', cle: 'epicer', clic: () => { void ouvrirPanneau('etabli', { onglet: 'assaisonnement', epice: inst.uid }); } }));
+  if (def.epice) c.pied.append(bouton('Assaisonner un équipement', { genre: 'principal', cle: 'epicer', clic: () => { void ouvrirPanneau('etabli', { onglet: 'assaisonnement', epice: inst.uid, lecture: !aLEtabli() }); } }));
   // Ce qui n'a pas de prix (Fève, pièce de métier) ne se retrouverait nulle part : on ne le jette pas.
   if (t.lieu === 'sac' && def.type !== 'quete' && def.type !== 'cle' && !(eq && !def.prix)) fines.push(bouton('Jeter', { genre: 'discret', petit: true, cle: 'jeter', clic: () => { void jeter(a, def, inst); } }));
   if (fines.length) c.corps.append(h('div.actions-fines', null, fines));

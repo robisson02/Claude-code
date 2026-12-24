@@ -8,6 +8,7 @@ import { type Qualite, VueCarte } from '../rendu/carte';
 import { Ciel } from '../rendu/ciel';
 import { type Ecran, creerEcran } from '../rendu/ecran';
 import { Gestes, type SuiteGestes } from '../rendu/gestes';
+import { changerDePays, oublierImages } from '../rendu/images';
 import { entete, zoneLibre } from '../ui';
 
 /** Celui qui tient le plateau : il reçoit les gestes et le temps. */
@@ -32,6 +33,7 @@ export class Plateau {
   scene!: Phaser.Scene;
   ecran!: Ecran;
   vue: VueCarte | null = null;
+  private pays = '';
   ciel: Ciel | null = null;
   gestes!: Gestes;
   private tenant: Tenant | null = null;
@@ -72,9 +74,11 @@ export class Plateau {
     // La même carte, déjà peinte : on la vide et on la garde (d'un combat à l'exploration, et retour)
     if (this.vue && !this.vue.detruite && this.vue.carte === carte && this.vue.options.qualite === this.qualite) { this.vue.vider(); this.marges(); return this.vue; }
     this.fermer();
+    if (carte.zone !== this.pays) { this.pays = carte.zone; changerDePays(); }
     this.ecran.regler(this.qualite);
     const v = await VueCarte.ouvrir(this.scene, carte, D.zone(carte.zone).biome, { qualite: this.qualite, densite: this.ecran.densite });
     if (n !== this.ouverture) { v.detruire(); return null; }
+    oublierImages(this.scene);
     this.vue = v; v.entete = entete;
     this.ciel = new Ciel(v, { qualite: this.qualite, reduit: this.reduit });
     this.marges();

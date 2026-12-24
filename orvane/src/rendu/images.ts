@@ -33,6 +33,19 @@ export const imagesDe = (atlas: string): string[] => Object.keys(ATLAS[atlas]?.i
 const RACINE = './ressources/';
 const enCours = new Map<string, Promise<boolean>>();
 
+// Les grandes images d'un pays (décors, créatures, matières du sol) pèsent une vingtaine de mégaoctets : on ne garde que celles des deux derniers pays.
+const servi = new Map<string, number>();
+let pays = 0;
+const noter = (cle: string): void => { servi.set(cle, pays); };
+/** On entre dans un autre pays : ce qu'il demande est noté à son tour. */
+export const changerDePays = (): void => { pays++; };
+/** Le pays d'avant reste prêt, car on revient souvent sur ses pas ; les plus anciens rendent leur mémoire au téléphone. À appeler une fois la nouvelle carte chargée. Rend les images oubliées. */
+export function oublierImages(scene: Scene): string[] {
+  const vieux = [...servi].filter(([cle, quand]) => pays - quand >= 2 && !enCours.has(cle)).map(([cle]) => cle);
+  for (const cle of vieux) { servi.delete(cle); if (scene.textures.exists(cle)) scene.textures.remove(cle); }
+  return vieux;
+}
+
 /** Charge une image isolée ; faux si elle manque (le jeu continue sans elle). */
 export function chargerImage(scene: Scene, cle: string, chemin: string): Promise<boolean> {
   if (scene.textures.exists(cle)) return Promise.resolve(true);
@@ -57,6 +70,7 @@ const Image_ = globalThis.Image as unknown as new () => HTMLImageElement;
 export async function chargerAtlas(scene: Scene, noms: readonly string[]): Promise<void> {
   await Promise.all(noms.filter(atlasExiste).map(async nom => {
     const cle = `atlas:${nom}`, neuf = !scene.textures.exists(cle);
+    if (/^[cd]-/.test(nom)) noter(cle);
     if (!await chargerImage(scene, cle, `atlas/${nom}.webp`) || !neuf) return;
     const t = scene.textures.get(cle);
     for (const [n, p] of Object.entries(ATLAS[nom]!.i)) if (!t.has(n)) t.add(n, 0, p[0], p[1], p[2], p[3]);
@@ -64,9 +78,4 @@ export async function chargerAtlas(scene: Scene, noms: readonly string[]): Promi
 }
 
 export const chargerSols = (scene: Scene, ids: readonly string[]): Promise<boolean[]> =>
-  Promise.all([...new Set(ids)].map(id => chargerImage(scene, `sol:${id}`, `sols/${id}.webp`)));
-
-/** Oublie des atlas pour libérer la mémoire graphique. */
-export function oublierAtlas(scene: Scene, noms: readonly string[]): void {
-  for (const n of noms) if (scene.textures.exists(`atlas:${n}`)) scene.textures.remove(`atlas:${n}`);
-}
+  Promise.all([...new Set(ids)].map(id => { noter(`sol:${id}`); return chargerImage(scene, `sol:${id}`, `sols/${id}.webp`); }));

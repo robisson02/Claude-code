@@ -39,7 +39,8 @@ function sources(objet: string, ici: string | null): Cible[] {
   const tout = [...chasser, ...cueillir, ...etals];
   return tout.length ? tout : D.tout.recettes.some(r => r.objet === objet) ? atelier() : [];
 }
-const atelier = (): Cible[] => D.tout.pnj.filter(p => p.role === 'etabli' || p.role === 'atelier').flatMap(p => chez(p.id));
+/** Chaque village a son établi. */
+const atelier = (): Cible[] => [{ cartes: D.tout.zones.flatMap(z => z.cartes.filter(c => c.role === 'village').map(c => c.id)), etabli: true }];
 
 function ciblesDe(o: ObjectifDef, q: QueteDef, artisan: Artisan): Cible[] {
   switch (o.type) {

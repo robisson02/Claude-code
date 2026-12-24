@@ -36,7 +36,7 @@ definirPanneau<Props>({
     const large = deuxColonnes(c), lecture = !!p.lecture;
     c.titre(lecture ? 'Carnet de recettes' : 'Établi');
     c.bande.append(onglets<Onglet>([{ id: 'recettes', texte: 'Recettes' }, { id: 'assaisonnement', texte: 'Assaisonnement' }], e.onglet, o => { e.onglet = o; e.essai = null; c.rafraichir(); c.corps.scrollTop = 0; }));
-    if (e.onglet === 'assaisonnement') { assaisonnement(c, e, large); return; }
+    if (e.onglet === 'assaisonnement') { assaisonnement(c, e, large, lecture); return; }
     const liste = systeme.recettes(a, e.metier), ouvrir = (id: string) => {
       if (large) { e.recette = id; e.n = 1; e.sortie = null; c.rafraichir(); } else void ouvrirPanneau('fiche-recette', { recette: id, lecture });
     };

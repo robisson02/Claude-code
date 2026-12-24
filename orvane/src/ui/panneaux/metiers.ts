@@ -11,7 +11,7 @@ import { iconeObjet, iconeUi } from '../../rendu/icones';
 import { h, type Enfant } from '../dom';
 import { bouton, caseObjet, fr, jauge, ligne, titreSection, vide } from '../composants';
 import { definirPanneau, ouvrirPanneau, type Contexte } from '../panneaux';
-import { deuxColonnes, etatDe, parLots } from './artisan/pieces';
+import { aLEtabli, deuxColonnes, etatDe, parLots } from './artisan/pieces';
 import { blocTenue } from './artisan/tenue';
 
 interface Etat { metier: MetierId; montres: number }
@@ -57,7 +57,7 @@ function fabrications(c: Contexte<unknown>, e: Etat, a: Artisan): Detail {
   const l = systeme.recettes(a, e.metier), sues = l.filter(x => x.niveauOk).reverse(), apres = l.filter(x => !x.niveauOk), n = apres[0]?.recette.niveau, prochaines = apres.filter(x => x.recette.niveau === n), nom = (x: typeof l[number]) => systeme.objet(x.recette.objet).nom;
   if (!l.length) return { palier: null, liste: vide('Ce carnet est encore vide.', 'menu-metiers') };
   const casier = (x: typeof l[number]): HTMLElement => {
-    const def = systeme.objet(x.recette.objet), b = caseObjet(def, { grise: !x.niveauOk, cle: `recette-${x.recette.id}`, coin: h('span.case-objet__niv', { 'aria-hidden': 'true' }, x.recette.niveau), clic: () => { void ouvrirPanneau('fiche-recette', { recette: x.recette.id, lecture: true }); } });
+    const def = systeme.objet(x.recette.objet), b = caseObjet(def, { grise: !x.niveauOk, cle: `recette-${x.recette.id}`, coin: h('span.case-objet__niv', { 'aria-hidden': 'true' }, x.recette.niveau), clic: () => { void ouvrirPanneau('fiche-recette', { recette: x.recette.id, lecture: !aLEtabli() }); } });
     b.title = fr(def.nom);
     b.setAttribute('aria-label', fr(`${def.nom}, niveau ${x.recette.niveau}${x.niveauOk ? '' : ', pas encore appris'}`));
     return b;
@@ -66,7 +66,7 @@ function fabrications(c: Contexte<unknown>, e: Etat, a: Artisan): Detail {
   parLots(c, grille, sues, casier);
   return {
     palier: n === undefined ? null : palier(n, prochaines.map(nom), iconeObjet(systeme.objet(prochaines[0]!.recette.objet), 40)),
-    liste: [h('div.offres__tete', null, titreSection('Recettes', `${sues.length} sur ${l.length}`), bouton('Le carnet', { genre: 'cuivre', petit: true, icone: 'menu-metiers', cle: 'carnet', etiquette: 'Feuilleter le carnet de recettes', clic: () => { void ouvrirPanneau('etabli', { metier: e.metier, lecture: true }); } })),
+    liste: [h('div.offres__tete', null, titreSection('Recettes', `${sues.length} sur ${l.length}`), bouton('Le carnet', { genre: 'cuivre', petit: true, icone: 'menu-metiers', cle: 'carnet', etiquette: 'Feuilleter le carnet de recettes', clic: () => { void ouvrirPanneau('etabli', { metier: e.metier, lecture: !aLEtabli() }); } })),
       apres.length ? [h('p.sous-titre', null, 'Bientôt'), h('div.grille-objets.grille-recettes', null, apres.slice(0, 12).map(casier))] : null, sues.length ? [apres.length ? h('p.sous-titre', null, 'Déjà appris') : null, grille] : null]
   };
 }

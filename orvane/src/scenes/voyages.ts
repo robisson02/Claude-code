@@ -108,5 +108,7 @@ export function arriver(moyen: MoyenVoyage, { vue, pions, passage, engin }: Traj
     if (i) { p.transparence(0); await attendre(110 * i); if (p.detruit) return; }
     await p.emporter(geste(p, !i), total);
     if (!p.detruit) p.atterrir();
+    // Même si l'on est reparti sans attendre la fin
+    if (!i && engin?.active) engin.setPosition(x0, y0);
   })).then(() => undefined);
 }

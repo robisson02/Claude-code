@@ -30,6 +30,7 @@ export const monde: ModuleMonde = {
   voisine: (id, bord) => noeud(id).voisines[bord] ?? null,
   toutesLesCartes: () => [...graphe().noeuds].map(([id, n]) => ({ id, nom: n.def.nom, zone: n.zone.id, coord: n.coord, role: n.def.role })),
   chemin, caseLibre,
+  etabli: id => carte(id).decors.find(d => d.id === 'etabli')?.case ?? null,
   groupes: (compte, id) => groupesDe(compte, carte(id)),
   groupeVaincu: vaincre,
   arrivage: arrivageDe,
