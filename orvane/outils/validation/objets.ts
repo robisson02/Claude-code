@@ -129,7 +129,7 @@ function piecesDeMetier(x: Contexte, e: Entree<ObjetDef>, l: Lieu): void {
   }
 }
 /** Ce changement a-t-il un effet sur ce sort ? */
-function sertA(k: keyof BonusSort, s: SortDef): boolean {
+export function sertA(k: keyof BonusSort, s: SortDef): boolean {
   if (k === 'cm') return s.cm > 1;
   if (k === 'rayon') return s.cible !== 'soi' && s.rayon.max > 0;
   if (k === 'relance') return s.relance > 1;

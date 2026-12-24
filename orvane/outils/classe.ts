@@ -3,6 +3,7 @@
 //   npm run classe -- levainqueur            monte la fiche en mémoire chez son maître, contrôle le tout, puis joue ses cinq quêtes du niveau 12 au 200
 //   npm run classe -- levainqueur --lire     affiche en plus ses pièces, ses quêtes et ses dialogues, à relire à voix haute
 //   npm run classe -- levainqueur --detail   raconte ce que fait le joueur virtuel
+//   npm run classe -- levainqueur --sorts    la table des sorts de la classe, et ce que pèse chaque changement qu'une pièce peut leur apporter (sans fiche)
 //
 // Sort en erreur (code 1) s'il reste une faute ou si une quête ne se finit pas. Quand tout va bien : « npm run monter -- grand-etal » écrit le résultat.
 import { join } from 'node:path';
@@ -10,17 +11,20 @@ import { mecaniquesConnues } from '../src/combat/boss/index';
 import { construire } from '../src/donnees/charge';
 import { installer } from '../src/donnees/index';
 import { CLASSES, type ClasseId } from '../src/types/commun';
-import type { DialogueDef, ObjetDef, PanoplieDef, PnjDef, QueteDef } from '../src/types/contenu';
+import type { BonusSort, DialogueDef, ObjetDef, PanoplieDef, PnjDef, QueteDef, SortDef } from '../src/types/contenu';
+import { budgetVise, poidsDuChangement } from './lib/budget';
 import { dessinsCommuns, imagesPeintes, lireDonnees } from './lib/fichiers';
 import { DONNEES, lanceDirectement, lireJson } from './lib/json';
 import { dire } from './montage/carnet';
-import { PAYS_DES_MAITRES } from './montage/classes';
+import { NIVEAUX_METIER, PAYS_DES_MAITRES } from './montage/classes';
 import { lireZone } from './montage/lecture';
 import { monter, type Montage } from './montage/monter';
+import { PART_SORTS } from './montage/objets';
 import type { Communs } from './montage/atelier';
 import { lireCommuns } from './monter-zones';
 import { Joueur } from './parcours';
 import { rediger } from './valider-contenu';
+import { sertA } from './validation/objets';
 import { suggestion, type Probleme } from './validation/rapport';
 import { valider } from './validation/valider';
 
@@ -36,6 +40,24 @@ export function monterMaitres(communs: Communs, fichesClasses: Record<string, un
 }
 const controler = (fichiers: Record<string, unknown>, communs: Communs): Probleme[] => valider(fichiers, { casting: communs.castings, strict: false, mecaniques: mecaniquesConnues(), dessinsCommuns: dessinsCommuns(), dessins: imagesPeintes() }).rapport.problemes;
 
+const CHANGEMENTS: readonly [string, Omit<BonusSort, 'sort'>][] = [['cm-1', { cm: -1 }], ['rayon+1', { rayon: 1 }], ['relance-1', { relance: -1 }], ['tour+1', { parTour: 1 }], ['force+10', { force: 10 }], ['sans-vue', { sansVue: true }]];
+/** Les sorts de base d'une classe et ce que pèse un changement sur une pièce de chaque niveau ; « - » : il ne sert à rien. */
+export function tableDesSorts(classe: ClasseId): string {
+  const paires = (lireDonnees()[`sorts/${classe}.json`] as { base: SortDef; declinaison: SortDef }[]).filter(p => p.base.niveau <= 150), niveaux = NIVEAUX_METIER.slice(0, 4);
+  const poids = (p: { base: SortDef; declinaison: SortDef }, b: Omit<BonusSort, 'sort'>): string => {
+    const k = Object.keys(b)[0] as keyof BonusSort, sert = [p.base, p.declinaison].map(s => sertA(k, s));
+    return sert.some(Boolean) ? niveaux.map(n => (p.base.niveau > n ? '.' : Math.round(poidsDuChangement({ sort: p.base.id, ...b }, p.base, n)))).join('/') + (sert.every(Boolean) ? '' : ' *') : '-';
+  };
+  const lignes = [['sort', 'appris', 'aujourd\'hui', ...CHANGEMENTS.map(([t]) => t)], ...paires.map(p => {
+    const s = p.base;
+    return [s.id.slice(classe.length + 1), `${s.niveau}`, `${s.cm} CM, ${s.cible === 'soi' ? 'sur soi' : `Rayon ${s.rayon.min}-${s.rayon.max}`}${s.relance > 1 ? `, relance ${s.relance}` : `, ${s.parTour || 'autant qu\'on veut'}${s.parTour ? ' par tour' : ''}`}`, ...CHANGEMENTS.map(([, b]) => poids(p, b))];
+  })];
+  const larges = lignes[0]!.map((_, i) => Math.max(...lignes.map(l => l[i]!.length)));
+  return [`Poids d'un changement sur une pièce de niveau ${niveaux.join(' / ')}. « - » : ne sert à rien ; « . » : sort pas encore appris ; « * » : ne sert qu'à une des deux versions du sort.`,
+    `Une pièce peut porter au plus ${niveaux.map(n => `${Math.floor(budgetVise(n, 'metier', 'toque') * PART_SORTS)} (niveau ${n})`).join(', ')}. Deux changements sur la même pièce s'ajoutent.`, '',
+    ...lignes.map(l => l.map((t, i) => t.padEnd(larges[i]!)).join('  ').trimEnd())].join('\n');
+}
+
 /** Ce que la fiche ajoute au pays : ses pièces, ses quêtes, leurs dialogues et celui du maître. */
 function apport(avec: Montage, sans: Montage, maitre: string): Map<string, unknown> {
   const liste = <T>(m: Montage, n: string): T[] => (m.fichiers.get(`${n}.json`) as T[] | undefined) ?? [];
@@ -45,11 +67,12 @@ function apport(avec: Montage, sans: Montage, maitre: string): Map<string, unkno
 }
 
 if (lanceDirectement(import.meta)) {
-  const args = process.argv.slice(2), classe = args.find(a => !a.startsWith('-')) as ClasseId | undefined, options = ['--lire', '--detail'], inconnu = args.find(a => a.startsWith('-') && !options.includes(a));
+  const args = process.argv.slice(2), classe = args.find(a => !a.startsWith('-')) as ClasseId | undefined, options = ['--lire', '--detail', '--sorts'], inconnu = args.find(a => a.startsWith('-') && !options.includes(a));
   if (inconnu || !classe || !CLASSES.includes(classe)) {
-    console.error(inconnu ? `Option inconnue : ${inconnu}. Il y a ${options.join(' et ')}.` : `Quelle classe ?${classe ? suggestion(classe, CLASSES) : ''} Il y a : ${CLASSES.join(', ')}.`);
+    console.error(inconnu ? `Option inconnue : ${inconnu}. Il y a ${options.join(', ')}.` : `Quelle classe ?${classe ? suggestion(classe, CLASSES) : ''} Il y a : ${CLASSES.join(', ')}.`);
     process.exit(2);
   }
+  if (args.includes('--sorts')) { console.log(tableDesSorts(classe)); process.exit(0); }
   const communs = lireCommuns(), fiches = communs.fichesClasses ?? {}, fichier = `docs/classes/${classe}.json`;
   if (fiches[classe] === undefined) { console.error(`${fichier} n'existe pas encore. Modèle : docs/classes/levainqueur.json ; guide : docs/CONTENU.md, « Les métiers ».`); process.exit(2); }
   // D'abord avec les autres métiers, pour voir les noms pris deux fois ; puis seule, pour ne montrer que ses problèmes à elle.

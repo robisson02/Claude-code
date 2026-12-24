@@ -159,7 +159,7 @@ export function lirePlus(a: Atelier, brut: string | undefined, champ: string, ni
 
 const CHANGEMENTS = 'cm-1 ; rayon+1 ; relance-1 ; tour+1 ; force+15 ; sans-vue';
 /** Au-delà de cette part de son budget, il ne reste plus rien d'une pièce que son petit tour de main. */
-const PART_SORTS = 0.75;
+export const PART_SORTS = 0.75;
 /** « fournee rayon+1 force+10 » : un sort de base de la classe, et ce que la pièce y change. */
 function lireChangement(a: Atelier, brut: string, classe: ClasseId, champ: string): BonusSort | null {
   const [quel = '', ...mots] = brut.trim().split(/\s+/), bases = (a.communs.grimoires?.[classe] ?? []).map(p => p.base.id), court = (id: string) => id.slice(classe.length + 1), sort = bases.find(id => id === quel || court(id) === quel);
