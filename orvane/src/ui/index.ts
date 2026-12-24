@@ -11,6 +11,7 @@ import { fr } from './composants';
 import { h } from './dom';
 import { installerCouches } from './base/couches';
 import { suivreMouvement } from './base/mouvement';
+export { retenirAnnonces } from './base/annonces';
 export { entete, zoneLibre } from './base/couches';
 export { montrerRepere, suivreRepere } from './hud/boussole';
 import { message } from './base/messages';

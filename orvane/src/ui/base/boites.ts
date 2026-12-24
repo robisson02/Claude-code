@@ -3,6 +3,7 @@ import type { OptionChoix } from '../../types/api';
 import { h, type Enfant } from '../dom';
 import { bouton, fr, ligne } from '../composants';
 import { iconeUi } from '../../rendu/icones';
+import { retenirAnnonces } from './annonces';
 import { couche, fenetre } from './couches';
 
 interface Boite { racine: HTMLElement; repondre(v: string | null): void }
@@ -34,6 +35,7 @@ function ouvrir(titre: string | undefined, role: 'alertdialog' | 'dialog', monte
         b.racine.inert = true;
         setTimeout(() => b.racine.remove(), 180);
         fenetre('boites', pile.length > 0);
+        if (!pile.length) retenirAnnonces('boite', false);
         if (avant instanceof HTMLElement && avant.isConnected) avant.focus({ preventScroll: true });
         tenir(v);
       }
@@ -44,6 +46,7 @@ function ouvrir(titre: string | undefined, role: 'alertdialog' | 'dialog', monte
     pile.push(b);
     couche('boites').append(b.racine);
     fenetre('boites', true);
+    retenirAnnonces('boite', true, true);
     (b.racine.querySelector<HTMLElement>('[data-cle="defaut"]') ?? b.racine.querySelector<HTMLElement>('.boite')!).focus({ preventScroll: true });
   });
 }

@@ -27,7 +27,7 @@ export default defineConfig({
     // les polices sont incluses dans la feuille de style : la page publiée n'accepte pas de fichier de police
     assetsInlineLimit: chemin => chemin.endsWith('.woff2'),
     sourcemap: false,
-    chunkSizeWarningLimit: 6000,
+    chunkSizeWarningLimit: 8000,
     modulePreload: false,
     rollupOptions: {
       output: {

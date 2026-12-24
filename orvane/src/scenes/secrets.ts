@@ -13,7 +13,7 @@ import { type Image, image } from '../rendu/images';
 import type { Pion } from '../rendu/pion';
 import { systeme } from '../systeme';
 import type { SuiteSecret } from '../systeme/secrets';
-import { ui } from '../ui';
+import { retenirAnnonces, ui } from '../ui';
 
 export interface SecretVu { pose: PoseSecret; essai: ReturnType<typeof systeme.essaiSecret>; objet: Objet | null; image: Phaser.GameObjects.Image | null; angle: number | null; lueur: number }
 
@@ -151,6 +151,12 @@ export class Secrets {
     if (suite.quoi === 'indice') { son.jouer('page'); await ui.lire('Tiens, tiens…', suite.texte); return; }
     if (suite.quoi === 'avance') { if (v.image) tremble(v.image, 3); if (suite.texte === def.indice) await ui.lire('Tiens, tiens…', suite.texte); else if (suite.texte) ui.message(suite.texte, 'info'); return; }
     if (suite.quoi !== 'trouve') return;
+    // Le succès qui va avec attend que le coffre soit ouvert et la page lue
+    retenirAnnonces('secret', true, true);
+    try { await this.ouvrir(v, suite, moi); } finally { retenirAnnonces('secret', false); }
+  }
+  private async ouvrir(v: SecretVu, suite: SuiteSecret & { quoi: 'trouve' }, moi: Pion): Promise<void> {
+    const { vue } = this, { def } = v.pose;
     if (vue) {
       // Le coffre sort de terre à côté du signe, puis s'ouvre
       const ou = v.pose.acces.find(c => c[0] !== moi.case[0] || c[1] !== moi.case[1]) ?? v.pose.case, im = image('coffre'), p = vue.point(ou);
@@ -167,5 +173,5 @@ export class Secrets {
     await ui.secret(def, suite.gains);
   }
   /** Un secret trouvé en arrivant sur la carte (« revenir »). */
-  async arriver(def: SecretDef, suite: SuiteSecret, moi: Pion): Promise<void> { const v = this.vus.find(x => x.pose.def.id === def.id); if (v) await this.suivre(v, suite, moi); }
+  async arriver(def: SecretDef, suite: SuiteSecret, moi: Pion): Promise<void> { const v = this.vus.find(x => x.pose.def.id === def.id); if (v) await this.suivre(v, suite, moi); else retenirAnnonces('secret', false); }
 }

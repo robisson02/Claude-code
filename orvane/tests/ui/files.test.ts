@@ -40,6 +40,20 @@ describe('les annonces', () => {
     file.retenir(false);
     expect(vues).toEqual(['boss', 'niveau']);
   });
+  it('s\'effacent devant une boîte à lire, et repassent en entier quand elle se ferme', () => {
+    file.ajouter('succès'); file.ajouter('niveau');
+    file.retenir(true, true);
+    expect(cachees).toBe(1);
+    expect(file.longueur).toBe(2);
+    tour(); // le délai de la première, reprise entre-temps
+    expect(vues).toEqual(['succès']);
+    file.retenir(false);
+    expect(vues).toEqual(['succès', 'succès']);
+    tour();
+    expect(vues).toEqual(['succès', 'succès', 'niveau']);
+    tour();
+    expect(file.longueur).toBe(0);
+  });
   it('oublient ce que l\'addition a déjà dit', () => {
     file.retenir(true); file.ajouter('niveau'); file.ajouter('zone');
     file.oublier(x => x === 'niveau');

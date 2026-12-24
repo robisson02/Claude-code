@@ -37,10 +37,13 @@ const file = new FileDAttente<Annonce>({
 
 export const annonce = (titre: string, sousTitre = '', genre: GenreAnnonce = 'succes'): void => { file.ajouter({ titre: fr(titre), sous: fr(sousTitre), genre }); };
 const retenues = new Set<string>();
-/** Pendant un combat, l'addition, le titre… les annonces attendent, sauf l'entrée d'un boss. `qui` : l'écran qui les retient, puis les relâche. */
-export function retenirAnnonces(qui: string, oui: boolean): void {
+/**
+ * Pendant un combat, l'addition, le titre… les annonces attendent, sauf l'entrée d'un boss. `qui` : l'écran qui les retient, puis les relâche.
+ * `reprendre` : celle qui est à l'écran s'efface aussi, et repassera après (une boîte à lire vient de s'ouvrir dessous).
+ */
+export function retenirAnnonces(qui: string, oui: boolean, reprendre = false): void {
   if (oui) retenues.add(qui); else retenues.delete(qui);
-  file.retenir(retenues.size > 0);
+  file.retenir(retenues.size > 0, oui && reprendre);
 }
 /** Un autre écran vient de dire ces choses : elles ne s'annoncent plus. */
 export const annoncesDites = (genres: GenreAnnonce[]): void => file.oublier(a => genres.includes(a.genre));

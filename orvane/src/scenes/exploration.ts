@@ -17,7 +17,7 @@ import { type Image, image } from '../rendu/images';
 import { apparenceCreature, chargerCreatures } from '../rendu/monstres';
 import type { Pion } from '../rendu/pion';
 import { systeme } from '../systeme';
-import { montrerRepere, suivreRepere, ui } from '../ui';
+import { montrerRepere, retenirAnnonces, suivreRepere, ui } from '../ui';
 import { imageDuCap, motDuCap } from './guide';
 import type { Plateau, Tenant } from './plateau';
 import { secretsDe } from '../monde/secrets';
@@ -295,8 +295,9 @@ export class Exploration implements Tenant {
     this.occupe = false;
     if (!r.ok) { ui.message(r.raison!, 'refus'); return; }
     const secret = systeme.revenirSecret(jeu.compte, jeu.artisan, vers, de);
+    if (secret?.suite.quoi === 'trouve') retenirAnnonces('secret', true, true);
     await this.entrer();
-    if (secret && this.moi) void this.secrets.arriver(secret.def, secret.suite, this.moi);
+    if (secret && this.moi) void this.secrets.arriver(secret.def, secret.suite, this.moi); else retenirAnnonces('secret', false);
   }
 
   // --- Agir ---------------------------------------------------------------------------------------------------------------

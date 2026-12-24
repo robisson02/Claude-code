@@ -19,6 +19,8 @@ export class FileDAttente<T> {
   private attente: T[] = [];
   private montree: T | null = null;
   private retenue = false;
+  /** Change à chaque chose montrée ou reprise : le délai d'une annonce reprise ne vaut plus rien. */
+  private tour = 0;
   constructor(private o: Defilement<T>) {}
 
   ajouter(x: T): boolean {
@@ -27,9 +29,10 @@ export class FileDAttente<T> {
     if (!this.montree) this.suivante();
     return true;
   }
-  /** Retient ce qui attend (pendant un combat, l'addition…) ; ce qui est à l'écran va au bout. */
-  retenir(oui: boolean): void {
+  /** Retient ce qui attend (pendant un combat, l'addition…) ; ce qui est à l'écran va au bout, ou repasse en tête de la file si `reprendre` (un texte à lire s'ouvre). */
+  retenir(oui: boolean, reprendre = false): void {
     this.retenue = oui;
+    if (oui && reprendre && this.montree) { this.attente.unshift(this.montree); this.montree = null; this.tour++; this.o.cacher(); }
     if (!oui && !this.montree) this.suivante();
   }
   /** Ce qui attend et n'a plus besoin d'être dit. */
@@ -39,10 +42,10 @@ export class FileDAttente<T> {
   private suivante(): void {
     const i = this.retenue ? this.attente.findIndex(a => this.o.urgente(a)) : 0, x = i < 0 ? undefined : this.attente.splice(i, 1)[0];
     if (x === undefined) { if (this.montree) { this.montree = null; this.o.cacher(); } return; }
-    const d = this.o.duree(x, this.attente.length);
+    const d = this.o.duree(x, this.attente.length), tour = ++this.tour;
     this.montree = x;
     this.o.montrer(x, d);
-    this.o.plusTard(() => this.suivante(), d);
+    this.o.plusTard(() => { if (tour === this.tour) this.suivante(); }, d);
   }
 }
 
