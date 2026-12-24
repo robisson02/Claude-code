@@ -157,6 +157,9 @@ export function ouTrouver(compte: Compte, a: Artisan, ref: string): Piste[] {
   for (const d of D.tout.donjons) if (d.premierPassage.objets?.some(o => o.objet === ref) || d.premierPassage.feve === ref) {
     l.push({ icone: iconeUi('menu-succes', 40), titre: d.nom, detail: `Première victoire du donjon, niveau ${d.niveau}` });
   }
+  for (const s of D.tout.secrets) if (s.recompenses.objets?.some(o => o.objet === ref) && !systeme.secretTrouve(compte, s.id)) {
+    l.push({ icone: iconeUi('menu-coffre', 40), titre: 'Un secret bien gardé', detail: `Quelque part : ${zoneDe(s.zone)}` });
+  }
   return l.map(p => ({ ...p, titre: fr(p.titre), detail: fr(p.detail) }));
 }
 

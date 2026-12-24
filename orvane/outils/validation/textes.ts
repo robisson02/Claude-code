@@ -7,7 +7,7 @@ import type { Lieu } from './rapport';
 /** Longueurs conseillées, en signes ; le double est une faute. docs/CONTENU.md les reprend. */
 export const LONGUEURS = {
   nom: 36, nomSort: 32, titre: 54, texteObjet: 160, texteMonstre: 240, texteSort: 150, replique: 70, sousTitre: 90, arrivee: 260, liberee: 320, carte: 200, passage: 70,
-  donjon: 260, noeud: 280, reponse: 60, resume: 280, etape: 210, phase: 170, conseil: 170, nomDefi: 44, defi: 150, succes: 130, fete: 40, long: 400
+  donjon: 260, noeud: 280, reponse: 60, resume: 280, etape: 210, phase: 170, conseil: 170, nomDefi: 44, defi: 150, succes: 130, fete: 40, indice: 230, encore: 120, trouve: 300, question: 160, long: 400
 } as const;
 type Longueur = keyof typeof LONGUEURS;
 
@@ -58,6 +58,10 @@ export function verifierTextes(x: Contexte): void {
   });
   tous(c.boutiques, (b, l) => { lire(l, 'nom', b.nom, 'nom'); });
   tous(c.succes, (s, l) => { lire(l, 'nom', s.nom, 'titre'); lire(l, 'texte', s.texte, 'succes'); lire(l, 'titre', s.titre, 'titre'); });
+  tous(c.secrets, (s, l) => {
+    lire(l, 'nom', s.nom, 'titre'); lire(l, 'indice', s.indice, 'indice'); lire(l, 'encore', s.encore, 'encore'); lire(l, 'trouve', s.trouve, 'trouve'); lire(l, 'recompenses.titre', s.recompenses.titre, 'titre');
+    if (s.geste.type === 'repondre') s.geste.questions.forEach((q, i) => { lire(l, `geste.questions[${i}]`, q.texte, 'question'); [q.bonne, ...q.autres].forEach(t => { lire(l, `geste.questions[${i}]`, t, 'reponse'); }); });
+  });
   for (const j of c.calendrier?.jours ?? []) { const l = champ(c.calendrier!.lieu, `jour ${j.jour}`); lire(l, 'fete', j.fete, 'fete'); lire(l, 'texte', j.texte, 'texteObjet'); }
 
   // Le grimoire garde ses textes d'origine (l'écran met les espaces) : on n'y cherche que les mots interdits.

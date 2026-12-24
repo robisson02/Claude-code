@@ -43,6 +43,12 @@ export function lireCastings(): { fiches: Casting[]; illisibles: { fichier: stri
   return { fiches, illisibles };
 }
 
+/** Toutes les images peintes, avec leur atlas. */
+export function imagesPeintes(): [string, string][] {
+  const p = join(RACINE, 'src', 'rendu', 'atlas.json');
+  return existsSync(p) ? Object.entries(lire(p) as Record<string, { i: Record<string, unknown> }>).flatMap(([atlas, a]) => Object.keys(a.i).map((i): [string, string] => [i, atlas])) : [];
+}
+
 /** Décors et sols communs déjà dessinés : art/listes et public/ressources. */
 export function dessinsCommuns(): string[] {
   const l: string[] = [], liste = join(RACINE, 'art', 'listes', 'decors-communs.json');

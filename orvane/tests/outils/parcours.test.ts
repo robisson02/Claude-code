@@ -18,4 +18,5 @@ describe('toute l\'histoire', () => {
     expect(bilan.cartesPerdues).toEqual([]);
     expect(bilan.habitantsPerdus).toEqual([]);
   });
+  it('chaque secret se perce encore, une fois l\'histoire finie', () => expect(bilan.secretsPerdus).toEqual([]));
 });

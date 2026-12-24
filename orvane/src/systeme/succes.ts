@@ -58,6 +58,7 @@ export function titres(compte: Compte, artisan: Artisan): string[] {
   return [...new Set([
     ...D.tout.succes.filter(s => compte.succes[s.id]).map(s => s.titre),
     ...D.tout.donjons.filter(d => (compte.monde.donjonsFinis[d.id]?.fois ?? 0) > 0).map(d => d.premierPassage.titre),
-    ...D.tout.quetes.filter(q => artisan.quetes[q.id]?.etat === 'faite').map(q => q.recompenses.titre)
+    ...D.tout.quetes.filter(q => artisan.quetes[q.id]?.etat === 'faite').map(q => q.recompenses.titre),
+    ...D.tout.secrets.filter(s => compte.monde.coffresOuverts[s.id] !== undefined).map(s => s.recompenses.titre)
   ].filter((t): t is string => !!t))].sort((a, b) => a.localeCompare(b, 'fr'));
 }

@@ -59,6 +59,11 @@ export async function confirmer(texte: string, o: { titre?: string; oui?: string
   return v === 'oui';
 }
 
+/** Une nouvelle à lire, avec un seul bouton pour la refermer. */
+export async function annoncerBoite(titre: string, corps: Enfant, ok = 'D’accord'): Promise<void> {
+  await ouvrir(titre, 'dialog', repondre => ({ corps, pied: bouton(ok, { genre: 'principal', clic: () => repondre('ok'), cle: 'defaut' }) }));
+}
+
 export function choisir(titre: string, options: OptionChoix[], o: { texte?: string; annuler?: string } = {}): Promise<string | null> {
   return ouvrir(titre, 'dialog', repondre => ({
     corps: [

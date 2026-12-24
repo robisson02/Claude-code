@@ -36,6 +36,7 @@ export const D = {
   donjon: (id: string) => chercher(contenu.donjons, id, 'donjon'),
   boutique: (id: string) => chercher(contenu.boutiques, id, 'boutique'),
   succes: (id: string) => chercher(contenu.succes, id, 'succès'),
+  secret: (id: string) => chercher(contenu.secrets, id, 'secret'),
   sort: (id: string) => chercher(contenu.sorts, id, 'sort'),
   classe: (id: ClasseId) => { const k = contenu.classes.get(id); if (!k) throw new Error(`Contenu : classe « ${id} » introuvable`); return k; },
   grimoire: (id: ClasseId) => contenu.grimoire[id] ?? [],
@@ -58,6 +59,7 @@ export const D = {
     get donjons() { return [...contenu.donjons.values()]; },
     get boutiques() { return [...contenu.boutiques.values()]; },
     get succes() { return [...contenu.succes.values()]; },
+    get secrets() { return [...contenu.secrets.values()]; },
     get classes() { return [...contenu.classes.values()]; },
     get problemes() { return contenu.problemes; }
   }

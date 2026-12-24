@@ -8,6 +8,7 @@ import { verifierObjets } from './objets';
 import { calculerObtention, verifierObtention } from './obtention';
 import { verifierHistoires } from './quetes';
 import { Rapport } from './rapport';
+import { verifierSecrets } from './secrets';
 import { verifierTextes } from './textes';
 
 export interface OptionsValidation {
@@ -19,13 +20,15 @@ export interface OptionsValidation {
   mecaniques?: readonly string[];
   /** Noms des décors et sols communs déjà dessinés. */
   dessinsCommuns?: Iterable<string>;
+  /** Image peinte → son atlas (src/rendu/atlas.json). */
+  dessins?: Iterable<[string, string]>;
 }
 
 /** `fichiers` : chemin (relatif à donnees/) → contenu JSON, ou une Error si le fichier ne se lit pas. */
 export function valider(fichiers: Record<string, unknown>, o: OptionsValidation = {}): { rapport: Rapport; contexte: Contexte } {
   const r = new Rapport(), casting = o.casting ?? [];
   const contexte: Contexte = {
-    c: lireContenu(fichiers, casting, r), r, strict: !!o.strict, mecaniques: o.mecaniques ?? [], dessinsCommuns: new Set(o.dessinsCommuns ?? []), casting: casting.length > 0
+    c: lireContenu(fichiers, casting, r), r, strict: !!o.strict, mecaniques: o.mecaniques ?? [], dessinsCommuns: new Set(o.dessinsCommuns ?? []), dessins: new Map(o.dessins ?? []), casting: casting.length > 0
   };
   const obtention = calculerObtention(contexte);
   verifierMonde(contexte);
@@ -33,6 +36,7 @@ export function valider(fichiers: Record<string, unknown>, o: OptionsValidation 
   verifierObjets(contexte);
   verifierHistoires(contexte, obtention);
   verifierObtention(contexte, obtention);
+  verifierSecrets(contexte, obtention);
   verifierCommuns(contexte, obtention);
   verifierComptes(contexte);
   verifierTextes(contexte);

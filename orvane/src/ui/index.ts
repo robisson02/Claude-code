@@ -7,18 +7,21 @@ import { jeu } from '../noyau/jeu';
 import { pluriel } from '../noyau/textes';
 import { D } from '../donnees';
 import { fermerPanneau, garderPanneaux, ouvrirPanneau, panneauOuvert, retourPanneau } from './panneaux';
+import { fr } from './composants';
+import { h } from './dom';
 import { installerCouches } from './base/couches';
 import { suivreMouvement } from './base/mouvement';
 export { zoneLibre } from './base/couches';
 import { message } from './base/messages';
 import { annonce, arrivee } from './base/annonces';
-import { boiteOuverte, choisir, confirmer, fermerBoite } from './base/boites';
+import { annoncerBoite, boiteOuverte, choisir, confirmer, fermerBoite } from './base/boites';
 import { fermerBulle } from './base/bulles';
 import { chargement } from './base/chargement';
 import { dialogue, dialogueOuvert, quitterDialogue } from './base/dialogue';
 import { addition, additionOuverte, fermerAddition } from './hud/addition';
 import { hudCombat, majCombat } from './hud/combat';
 import { hudExploration, majHud } from './hud/exploration';
+import { cadeaux } from './panneaux/monde/quete';
 
 // Chaque panneau est un fichier qui s'inscrit lui-même (definirPanneau).
 import.meta.glob('./panneaux/*.ts', { eager: true });
@@ -48,5 +51,10 @@ export const ui: ModuleUI = {
   hudExploration, majHud,
   hudCombat, majCombat,
   message, confirmer, choisir, dialogue, arrivee, annonce,
+  lire: (titre, texte, bouton) => annoncerBoite(titre, h('p.boite__texte', null, fr(texte)), bouton),
+  secret: (def, g) => annoncerBoite(def.nom, [
+    h('p.boite__texte', null, fr(def.trouve)),
+    cadeaux({ xp: g.xp, ble: g.ble, objets: g.objets.map(o => ({ objet: o.ref, n: o.n })), ...(g.titre ? { titre: g.titre } : {}) })
+  ], 'Je prends !'),
   addition, chargement
 };

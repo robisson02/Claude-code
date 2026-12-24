@@ -5,6 +5,20 @@
 @keyframes monde-toque { 50% { transform: translateY(-7px); } }
 @keyframes voyage-lueur { from { transform: scale(.88); opacity: .75; } to { transform: scale(1.18); opacity: 1; } }
 
+/* Les objets en cases et les gains : dans mes panneaux, et dans la boîte d'un secret trouvé. */
+:is(.panneau:is([data-panneau='fiche-groupe'], [data-panneau='quetes'], [data-panneau='carte'], [data-panneau='voyage'], [data-panneau='bestiaire'], [data-panneau='fiche-monstre'], [data-panneau='donjon'], [data-panneau='succes'], [data-panneau='commande'], [data-panneau='lexique'], [data-panneau='reglages'], [data-panneau='concours'], [data-panneau='service']), .boite) {
+.cases { display: flex; flex-wrap: wrap; gap: 8px 7px; }
+.cases__une { display: grid; justify-items: center; gap: 3px; min-width: 54px; }
+.cases__une small { font-size: .88rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--encre-2); }
+.recompenses { display: grid; gap: 10px; }
+.recompenses__nombres { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.recompenses__nombres > span:not(.pastille) { display: inline-flex; align-items: center; gap: 5px; }
+.recompenses__nombres b { font: 800 1.1rem/1 var(--titre); font-variant-numeric: tabular-nums; }
+.recompenses .note { margin: 0 0 6px; }
+}
+.boite .recompenses { margin-top: 14px; padding-top: 14px; border-top: 2px dotted rgb(120 78 30 / .4); }
+.boite :is(.recompenses__nombres, .cases) { justify-content: center; }
+
 .panneau:is([data-panneau='fiche-groupe'], [data-panneau='quetes'], [data-panneau='carte'], [data-panneau='voyage'], [data-panneau='bestiaire'], [data-panneau='fiche-monstre'], [data-panneau='donjon'], [data-panneau='succes'], [data-panneau='commande'], [data-panneau='lexique'], [data-panneau='reglages'], [data-panneau='concours'], [data-panneau='service']) {
 /* --- Scène peinte, rubans, cases ------------------------------------------------------------------------------------ */
 .scene { position: relative; isolation: isolate; overflow: hidden; border-radius: 14px; background: linear-gradient(var(--ciel-haut), var(--ciel-bas) 58%); box-shadow: 0 0 0 3px #5E3A1E, 0 0 0 4.5px #D9AE6A, 0 4px 10px rgb(50 25 5 / .4); margin: 5px; }
@@ -14,9 +28,6 @@
 .scene__sol::after { content: ''; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--ciel-bas) 85%, transparent), transparent 34%, color-mix(in srgb, var(--ombre-zone) 45%, transparent)); }
 .ruban { display: inline-grid; place-items: center; height: 46px; min-width: 150px; padding: 0 38px 9px; background: url('/ressources/ui/ruban.webp') 50% 50% / 100% 100% no-repeat; font: 700 .98rem/1 var(--titre); color: #FFF1D6; text-shadow: 0 1px 2px rgb(70 5 5 / .9); white-space: nowrap; filter: drop-shadow(0 3px 3px rgb(30 10 0 / .45)); }
 .ruban--or { background-image: url('/ressources/ui/ruban-or.webp'); color: #4A2A05; text-shadow: 0 1px 0 rgb(255 240 190 / .7); }
-.cases { display: flex; flex-wrap: wrap; gap: 8px 7px; }
-.cases__une { display: grid; justify-items: center; gap: 3px; min-width: 54px; }
-.cases__une small { font-size: .88rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--encre-2); }
 .coin-quete { position: absolute; top: -6px; right: -6px; }
 .note { margin-top: 8px; font-size: .88rem; color: var(--encre-2); }
 
@@ -106,11 +117,6 @@
 .objectifs .fait b { color: #3C6A1E; }
 .objectifs .fait .objectifs__barre span { background: linear-gradient(#93BE55, #4F7F2A); }
 
-.recompenses { display: grid; gap: 10px; }
-.recompenses__nombres { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
-.recompenses__nombres > span:not(.pastille) { display: inline-flex; align-items: center; gap: 5px; }
-.recompenses__nombres b { font: 800 1.1rem/1 var(--titre); font-variant-numeric: tabular-nums; }
-.recompenses .note { margin: 0 0 6px; }
 
 .epopee { padding: 14px 16px 16px; border-radius: 12px; color: #FBEFD6; text-align: center; background: linear-gradient(rgb(20 40 28 / .2), rgb(20 40 28 / .5)), url('/ressources/ui/velours.webp') #23402F; background-size: auto, 280px; box-shadow: 0 0 0 3px #7A4A22, 0 0 0 4.5px #E2BC78, 0 5px 12px rgb(30 15 0 / .4); margin: 5px 5px 18px; }
 .epopee h3 { font: 800 1.28rem/1.2 var(--titre); color: #FFE2A0; text-shadow: 0 2px 3px rgb(0 0 0 / .5); }
@@ -469,6 +475,17 @@
 .plaque strong { font: 800 1.5rem/1.1 var(--titre); }
 .plaque span { font: 600 1.08rem/1.25 var(--titre); text-wrap: balance; }
 .plaque + .note { margin-bottom: 11px; text-align: center; }
+.secrets { display: grid; gap: 14px; margin-top: 12px; }
+.secrets__pays h3 { display: flex; justify-content: space-between; align-items: baseline; margin: 0 6px 6px; font: 700 1.12rem/1.2 var(--titre); }
+.secrets__pays h3 small { font: 700 .95rem/1 var(--texte, inherit); color: var(--encre-2); }
+.secrets__pays ul { display: grid; gap: 7px; }
+.secret { display: flex; align-items: flex-start; gap: 11px; padding: 10px 13px 11px 11px; border-radius: 13px; line-height: 1.36; background: rgb(255 250 236 / .62); box-shadow: inset 0 0 0 1.5px rgb(120 78 30 / .26); }
+.secret > .icone { flex: none; margin-top: 2px; }
+.secret > div { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.secret strong { font: 700 1.04rem/1.2 var(--titre); }
+.secret small { font-size: .9rem; color: var(--encre-2); }
+.secret p { margin-top: 3px; }
+.secret--trouve { background: radial-gradient(circle at 28px 26px, #FFEFB4, transparent 58%), #F8E2AC; box-shadow: inset 0 0 0 2px #C98F2C, 0 2px 4px rgb(70 35 0 / .2); }
 .titres { display: grid; gap: 6px; }
 .titre-porte { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 54px; padding: 8px 13px; border-radius: 12px; text-align: left; line-height: 1.28; background: rgb(255 250 236 / .7); box-shadow: inset 0 0 0 1.5px rgb(122 84 38 / .36); }
 .titre-porte > span:last-child { flex: 1; min-width: 0; display: grid; gap: 2px; }

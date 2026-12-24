@@ -336,5 +336,44 @@
         }
       }
     }
+  },
+  {
+    "id": "excali-beurre",
+    "nom": "Excali-Beurre",
+    "type": "equipement",
+    "niveau": 15,
+    "prix": 900,
+    "texte": "Forgé dans le beurre par une dame du lac de lait. Ne coupe que ce qu'il veut bien. Il veut bien le pain.",
+    "icone": { "forme": "couteau", "couleurs": ["#D9483B", "#E8D3A8"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "T": [5, 7], "C": [3, 5], "levure": [1, 1], "victuailles": [24, 37] },
+      "qualite": "soigne",
+      "apparence": { "forme": "couteau", "couleurs": ["#D9483B", "#E8D3A8"] },
+      "outil": {
+        "famille": "couteau",
+        "attaque": {
+          "id": "excali-beurre.coup-de-couteau",
+          "nom": "Coup de couteau",
+          "emplacement": 0,
+          "niveau": 15,
+          "element": "T",
+          "cm": 3,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 15,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 1.85 }],
+          "texte": "Un petit geste, là où il faut."
+        }
+      }
+    }
   }
 ]

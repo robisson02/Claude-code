@@ -178,5 +178,14 @@ export const SUCCES = objet({
     collection: objet({ type: T('collection'), objets: liste(id, { min: 1 }) }), cartes: objet({ type: T('cartes'), cartes: liste(idPoints, { min: 1 }) })
   })
 }, { titre: texte(), cache: booleen });
+export const SECRET = objet({
+  id: idPoints, nom: texte(), zone: id, carte: idPoints, signe: texte(), indice: texte(), trouve: texte(),
+  geste: selonType({
+    toucher: objet({ type: T('toucher'), n: entier(1, 12) }), attendre: objet({ type: T('attendre'), secondes: entier(5, 90) }), tourner: objet({ type: T('tourner'), n: entier(1, 7) }),
+    apporter: objet({ type: T('apporter'), n: entier(1, 20) }, { objet: id }), revenir: objet({ type: T('revenir'), n: entier(2, 6) }),
+    repondre: objet({ type: T('repondre'), questions: liste(objet({ texte: texte(), bonne: texte(), autres: liste(texte(), { min: 1, max: 3 }) }), { min: 1, max: 8 }) })
+  }),
+  recompenses: objet({}, { xp: entier(0), ble: entier(0), objets: liste(lot), titre: texte() })
+}, { pres: id, couleurs: liste(couleur, { min: 1, max: 2 }), visible: condition, quand: condition, encore: texte() });
 export const JOUR = objet({ jour: entier(1, 366), fete: texte(), texte: texte(), objet: id, n: entier(1, 20), bonus: objet({ type: parmi(['xp', 'ble', 'recolte', 'butin'], 'bonus'), pct: entier(1, 100) }) });
 export const CLASSE = objet({ id: classe, nom: texte(), feminin: texte(), metier: texte(), role: texte(), jeu: texte(), mecanique: objet({ nom: texte(), texte: texte() }), morphologie: texte(), couleur });

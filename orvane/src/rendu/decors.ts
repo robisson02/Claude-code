@@ -1,49 +1,8 @@
-// Les décors d'une carte : image, taille, place exacte, et ombres couchées au sol.
+// Les ombres des décors d'une carte, couchées au sol. Leur place et leur image : pose.ts.
 import * as Phaser from 'phaser';
-import type { CarteJouable } from '../types/api';
-import { DEMI_H, PALIER, pointX, pointY, profondeur } from './constantes';
-import { type Image, image } from './images';
+import type { DecorPose } from './pose';
 
-/** Pixels d'atlas par unité monde pour les décors (outils/art/atlas.py). */
-export const FINESSE_DECOR = 3.2;
-
-/** Décors communs du générateur → images de l'atlas « communs ». */
-const ALIAS: Record<string, string> = {
-  caisse: 'caisses', sacs: 'caisses', muret: 'mur-pierres', barriere: 'cloture', maison: 'maison-normande', haie: 'touffe-herbe', coffre: 'caisses', poteau: 'pancarte', torche: 'lanterne',
-  etabli: 'etal', banc: 'cloture', tombe: 'rochers', colonne: 'rochers', pilier: 'rochers', 'porte-salle': 'four-pain', culture: 'touffe-herbe', roseaux: 'touffe-herbe', nenuphar: 'fleurs-champs'
-};
-export function imageDecor(id: string): Image | undefined {
-  const i = image(id) ?? (ALIAS[id] ? image(ALIAS[id]!) : undefined);
-  if (i) return i;
-  // Un décor de zone pas encore peint : on emprunte un cousin d'après son nom
-  const m = /maison|echoppe|cabane|chalet|hutte/.test(id) ? 'maison-normande' : /roch|pierre|bloc|caillou/.test(id) ? 'rochers' : /mur/.test(id) ? 'mur-pierres' : /herbe|touffe|fleur/.test(id) ? 'touffe-herbe'
-    : /porte|four/.test(id) ? 'four-pain' : /arbre|pin|chene/.test(id) ? 'pommier' : 'caisses';
-  return image(m);
-}
-
-export interface DecorPose {
-  id: string; image: Image; case: [number, number]; emprise: [number, number]; bloquant: boolean; miroir: boolean;
-  /** Pied (unités monde), taille à l'écran, profondeur. */
-  x: number; y: number; w: number; h: number; piedX: number; base: number; prof: number;
-}
-
-export function poserDecors(carte: CarteJouable): DecorPose[] {
-  const o: DecorPose[] = [];
-  for (const d of carte.decors) {
-    const im = imageDecor(d.id);
-    if (!im) continue;
-    const [ex, ey] = d.emprise ?? [1, 1], [cx, cy] = d.case, k = d.echelle / FINESSE_DECOR, w = im.w * k, h = im.h * k, base = im.base * k, grand = ex > 1 || ey > 1;
-    const piedX = (grand ? (im.piedX + im.w) / 3 + im.w / 6 * 0.5 : im.piedX) * k;
-    // Milieu de l'emprise ; le dessin touche le sol un peu devant ce milieu, selon la largeur de son appui.
-    const mx = cx - (ex - 1) / 2, my = cy - (ey - 1) / 2, avant = Math.min(DEMI_H * ((ex + ey) / 2) * 0.9, base * 0.22 + 2);
-    o.push({
-      id: d.id, image: im, case: d.case, emprise: [ex, ey], bloquant: d.bloquant, miroir: d.miroir,
-      x: pointX(mx, my) + d.decalage[0], y: pointY(mx, my) + avant + d.decalage[1] * 0.5 - (carte.relief[cy]?.[cx] ?? 0) * PALIER, w, h, piedX: d.miroir ? w - piedX : piedX, base,
-      prof: profondeur(cx, cy, d.bloquant ? 0 : -4) + d.decalage[1] * 0.05
-    });
-  }
-  return o.sort((a, b) => a.prof - b.prof);
-}
+export { FINESSE_DECOR, imageDecor, poserDecors, type DecorPose } from './pose';
 
 /** Direction des ombres : le soleil est haut, en arrière à gauche. */
 export const OMBRE = { x: 0.46, y: 0.21 };

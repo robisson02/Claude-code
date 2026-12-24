@@ -41,12 +41,18 @@ export interface FicheQuete {
   /** Ce que dit le donneur, dans sa voix, tant qu'il est trop tôt ; ce qui manque s'ajoute entre parenthèses. */ tot?: string;
   gagne?: { xp?: number; ble?: number; objets?: string[]; choix?: string[]; titre?: string };
 }
+export interface FicheSecret {
+  /** Par défaut, tiré du nom. */ id?: string; nom: string; carte: string; /** Un décor du pays ou commun, ou une créature. */ signe: string; /** Le décor près duquel le poser. */ pres?: string;
+  /** Le geste ne marche qu'alors. */ quand?: string | string[]; /** Le signe ne se montre qu'alors. */ visible?: string | string[];
+  indice: string; geste: string; encore?: string; trouve: string; /** [question, bonne réponse, mauvaises…] */ questions?: string[][];
+  gagne?: { xp?: number; ble?: number; objets?: string[]; titre?: string };
+}
 export interface Fiche {
   zone: string; sousTitre: string; arrivee: string; liberee?: string; style: string; musique?: string; flancs?: string; meteo?: number; parent?: string;
   monstres: Record<string, FicheMonstre>; /** Boss et invités viennent de docs/boss/ ; ce qui est écrit ici s'y ajoute ou le remplace, champ par champ. */ invites?: Record<string, Partial<FicheMonstre>>; boss?: Record<string, unknown>;
   donjon?: Record<string, unknown>; panoplie?: FichePanoplie; panoplieBoss?: FichePanoplie; panoplieBossFinal?: FichePanoplie;
   compagnon?: FicheObjet; objets: Record<string, string | FicheObjet>; nouveaux?: FicheNouveau[];
-  pnj: Record<string, FichePnj>; chapitre?: FicheQuete; secondaires?: FicheQuete[];
+  pnj: Record<string, FichePnj>; chapitre?: FicheQuete; secondaires?: FicheQuete[]; secrets?: FicheSecret[];
   sbires?: string[]; groupes?: string[]; decors?: Record<string, { densite?: number; pres?: string; taille?: [number, number] }>;
   liens?: string[]; passages?: string[]; recoltes?: string[]; envahies?: string[]; /** « 1-3 » par nom court de carte : le niveau des groupes, quand la distance au village ne suffit pas. */ niveauxCartes?: Record<string, string>; succes?: Record<string, string>;
 }
@@ -92,13 +98,17 @@ const ETAPE = objet({ faire: unOuListe(texte()) }, { texte: (v, c, pb) => (typeo
 const GAINS = objet({}, { xp: nombre({ min: 0 }), ble: nombre({ min: 0 }), objets: liste(texte()), choix: liste(texte()), titre: texte() });
 const QUETE = objet({ offre: replique, etapes: liste(ETAPE, { min: 1, max: 8 }) },
   { titre: texte(), donneur: texte(), niveau: entier(1, 200), resume: texte(), encours: replique, rendue: replique, apres: unOuListe(texte()), tot: texte(), gagne: GAINS });
+const SECRET = objet({ nom: texte(), carte: texte(), signe: texte(), indice: texte(), geste: texte(), trouve: texte() }, {
+  id: texte(), pres: texte(), quand: unOuListe(texte()), visible: unOuListe(texte()), encore: texte(), questions: liste(liste(texte(), { min: 1 }), { min: 1, max: 8 }),
+  gagne: objet({}, { xp: nombre({ min: 0 }), ble: nombre({ min: 0 }), objets: liste(texte()), titre: texte() })
+});
 const DECOR = objet({}, { densite: nombre({ min: 0, max: 1 }), pres: parmi(['bord', 'eau', 'chemin', 'mur', 'coin']), taille: plage(0, 5, false) });
 
 export const FICHE: Forme = objet(
   { zone: texte(), sousTitre: texte(), arrivee: texte(), style: parmi(STYLES_CARTE, 'style de carte'), objets: table(/^[a-z0-9-]+$/, ouTexte(objet({}, OBJET_LIBRE)), 'objet'), pnj: table(/^[a-z0-9-]+$/, PNJ, 'PNJ') },
   {
     monstres: table(/^[a-z0-9-]+$/, MONSTRE, 'monstre'), invites: table(/^[a-z0-9-]+$/, libre, 'invité'), boss: libre, donjon: libre, panoplie: PANOPLIE, panoplieBoss: PANOPLIE, panoplieBossFinal: PANOPLIE,
-    compagnon: objet({ texte: texte() }, OBJET_LIBRE), nouveaux: liste(ouTexte(NOUVEAU)), chapitre: QUETE, secondaires: liste(QUETE, { max: 6 }),
+    compagnon: objet({ texte: texte() }, OBJET_LIBRE), nouveaux: liste(ouTexte(NOUVEAU)), chapitre: QUETE, secondaires: liste(QUETE, { max: 6 }), secrets: liste(SECRET, { max: 4 }),
     liberee: texte(), musique: texte(), flancs: texte(), meteo: nombre({ min: 0, max: 1 }), parent: texte(), sbires: liste(texte()), groupes: liste(texte()), decors: table(/^[a-z0-9-]+$/, DECOR, 'décor'),
     liens: liste(texte()), passages: liste(texte()), recoltes: liste(texte()), envahies: liste(texte()), niveauxCartes: table(/^[a-z0-9.-]+$/, texte(), 'carte'), succes: table(['liberee', 'bestiaire', 'cartes', 'panoplie', 'quetes'], texte(), 'succès')
   });

@@ -97,6 +97,8 @@ export function calculerObtention(x: Contexte): Obtention {
     if (d.def.premierPassage.feve) ajouter(d.def.premierPassage.feve, d.def.niveau, `le premier passage de « ${d.def.nom} »`);
   }
 
+  for (const s of c.secrets.values()) if (s.sain) for (const o of s.def.recompenses.objets ?? []) ajouter(o.objet, Math.max(niveauDeZone(c, s.def.zone), niveauDeCondition(x, s.def.quand), niveauDeCondition(x, s.def.visible)), `le secret « ${s.def.nom} »`);
+
   const niveaux = new Map<string, number>(), meilleure = new Map<string, Source>();
   for (let change = true, tour = 0; change && tour < 60; tour++) {
     change = false;
@@ -134,6 +136,7 @@ export function verifierObtention(x: Contexte, o: Obtention): void {
   for (const q of c.quetes.values()) if (q.sain) for (const e of q.def.etapes) for (const b of e.objectifs) if ((b.type === 'rapporter' || b.type === 'fabriquer') && b.objet) servis.add(b.objet);
   for (const d of c.dialogues.values()) if (d.sain) for (const n of d.def.noeuds) for (const q of n.reponses) for (const a of q.actions ?? []) if (a.type === 'prendre') servis.add(a.objet);
   for (const j of c.calendrier?.jours ?? []) servis.add(j.objet);
+  for (const s of c.secrets.values()) if (s.sain && s.def.geste.type === 'apporter' && s.def.geste.objet) servis.add(s.def.geste.objet);
   for (const e of c.objets.values()) if (e.sain) {
     const incomplet = e.zone === 'communs' && !x.strict && c.ordre.some(z => !c.zones.has(z.id));
     if (o.niveau(e.id) === Infinity && !incomplet) r.avertir('obtention', e.lieu, 'personne ne peut l\'obtenir', 'Ajoute-le à un butin, une recette, une boutique ou une récompense ; sinon, retire-le.');

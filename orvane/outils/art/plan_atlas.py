@@ -72,6 +72,8 @@ def zones():
         for x in d.get("recoltes", []):
             if x["id"] in dec_vus: continue
             dd.append({"nom": x["id"], "source": ("decors/" if x["id"] in D else "cousins/") + x["id"], "haut": min(HAUTS.get(x["id"]) or 154, 176)})
+        # Les signes de secrets composés pour cette zone (secrets.py)
+        dd += [{"nom": n, "source": f"decors/{n}", "haut": 260} for n in sorted(D) if n.startswith(f"secret-{z}-")]
         dec_vus |= {x["nom"] for x in dd}; plan[f"d-{z}"] = {"max": 2048, "qualite": 84, "images": dd}
     # Ce qui reste : le chien boss final et ses deux aides, les sbires et les voyageurs
     for i in ("colissos", "metrognome-presse", "neon-relais"):

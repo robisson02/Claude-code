@@ -31,6 +31,7 @@ import {
   abandonnerQuete, accepterQuete, empechementQuete, marqueurPnj, progression, quetesARendre, quetesEnCours, quetesProposees, suivreQuete, terminerQuete
 } from './quetes';
 import { chargerCompte, importerAncien } from './sauvegarde';
+import { attendreSecret, donnerAuSecret, essaiSecret, repondreAuSecret, revenirSecret, secrets, secretTrouve, secretVisible, toucherSecret, tournerSecret } from './secrets';
 import { arreterService, choisirService, combatService, commencerService, serviceSansFin } from './service';
 import { barre, choisirSort, coupDOutilDe, objetsDeCombat, rangerBarre, raisonVerrou, sortsConnus, sortsEquipes } from './sorts';
 import { pointsDeSucces, succes, titres } from './succes';
@@ -65,6 +66,7 @@ const enPlus = {
   arriver, allumerFour, voyagerParFour, retourAuFour, lieuDeRepos, avancerTemps,
   visite, difficulteOuverte, sortirDonjon, combatDonjon,
   livrerCommande, bonusDuJour, ficheDuJour,
+  secrets, secretTrouve, secretVisible, essaiSecret, toucherSecret, donnerAuSecret, repondreAuSecret, attendreSecret, tournerSecret, revenirSecret,
   serviceSansFin, commencerService, choisirService, combatService, arreterService, concours, combatConcours, implantation, combatImplantation
 };
 

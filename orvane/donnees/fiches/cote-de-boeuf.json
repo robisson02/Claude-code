@@ -471,5 +471,12 @@
       ]
     }
   ],
-  "succes": { "liberee": "Bien mouché", "bestiaire": "Tous les bons morceaux", "cartes": "Côte que côte", "panoplie": "Vache de tenue", "quetes": "Tailler le bout de gras" }
+  "succes": { "liberee": "Bien mouché", "bestiaire": "Tous les bons morceaux", "cartes": "Côte que côte", "panoplie": "Vache de tenue", "quetes": "Tailler le bout de gras" },
+  "secrets": [
+    { "nom": "L'escalier de la vache à part", "carte": "plancher-des-vaches", "signe": "escalier", "geste": "toucher x3",
+      "indice": "Une seule vache regarde par ici, et elle avait raison. Un escalier descend dans la falaise, une marche sur deux en gros sel. Tout en bas, quelque chose brille.",
+      "encore": "Une marche. Encore une. Ça sent l'algue, le sel et le vieux cuir.",
+      "trouve": "Au dernier palier, un coffre, et une fenêtre taillée dans la falaise. On y voit la mer, et tout là-haut, une tête de vache qui hoche doucement. Elle attendait quelqu'un avec des mains.",
+      "gagne": { "objets": ["corne-de-brume x3", "sel-bien-leche x4"] } }
+  ]
 }

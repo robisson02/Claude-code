@@ -511,5 +511,12 @@
       ]
     }
   ],
-  "succes": { "liberee": "Rien ne va plus, tout va bien", "bestiaire": "Cru et approuvé", "cartes": "Steppe par steppe", "panoplie": "Tenue de horde", "quetes": "Qui perd dîne" }
+  "succes": { "liberee": "Rien ne va plus, tout va bien", "bestiaire": "Cru et approuvé", "cartes": "Steppe par steppe", "panoplie": "Tenue de horde", "quetes": "Qui perd dîne" },
+  "secrets": [
+    { "nom": "La treizième mouillette", "carte": "mouillettes-levees", "signe": "tombe", "pres": "mouillette-levee", "visible": "heure 18-21", "geste": "toucher x3",
+      "indice": "Douze pierres, comme toujours. Mais le jaune se couche, les ombres s'allongent, et il y en a une treizième, bien droite, que personne n'a comptée. À son pied, la terre est toute molle.",
+      "encore": "Tu creuses. Ça sent le jaune d'œuf et la bonne affaire.",
+      "trouve": "Sous la treizième, un coffre dormait au chaud. Un mot est collé sur le couvercle : « Bravo. Tu sais compter jusqu'à treize. Le jaune, on l'a gardé pour toi. »",
+      "gagne": { "objets": ["jaune-au-galop x3", "capre-du-jour x5"] } }
+  ]
 }

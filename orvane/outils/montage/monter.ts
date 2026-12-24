@@ -11,6 +11,7 @@ import { deplier, DONJON, FICHE, type Fiche, type FicheBoss, type FicheDonjon, t
 import { annoncerQuetes, monterPnj, monterQuetes } from './histoires';
 import { choisirSbires, monterDonjons, monterSucces, monterZone, niveauDeDonjon } from './monde';
 import { butinBoss, butinDe, butinEcrit, monterObjets } from './objets';
+import { monterSecrets } from './secrets';
 
 export interface Montage {
   zone: string; carnet: Carnet;
@@ -96,11 +97,11 @@ export function monter(k: Casting, brut: unknown, communs: Communs, fichier = `d
 
   monterQuetes(a);
   monterPnj(a);
-  const donjons = monterDonjons(a, monstres, fichesDonjon, libres), zone = monterZone(a, monstres, recoltes), succes = monterSucces(a, zone, boss);
+  const secrets = monterSecrets(a), donjons = monterDonjons(a, monstres, fichesDonjon, libres), zone = monterZone(a, monstres, recoltes), succes = monterSucces(a, zone, boss);
   if (carnet.fautes.length) return rate;
   const listes: [string, unknown[]][] = [
     ['monstres', monstres], ['boss', boss], ['objets', a.propres], ['panoplies', a.panoplies], ['recettes', a.recettes], ['recoltes', a.recoltes], ['pnj', a.pnj], ['dialogues', a.dialogues], ['quetes', a.quetes],
-    ['donjons', donjons], ['boutiques', a.boutiques], ['succes', succes]
+    ['donjons', donjons], ['boutiques', a.boutiques], ['succes', succes], ['secrets', secrets]
   ];
   return { zone: k.zone, carnet, fautesBoss, fichiers: new Map<string, unknown>([['zone.json', zone], ...listes.filter(([, l]) => l.length).map(([n, l]) => [`${n}.json`, l] as [string, unknown])]) };
 }

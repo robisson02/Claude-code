@@ -7,7 +7,7 @@
 //
 // Sort en erreur (code 1) s'il reste une faute : le jeu casserait ou tromperait le joueur.
 import { mecaniquesConnues } from '../src/combat/boss/index';
-import { dessinsCommuns, lireCastings, lireDonnees } from './lib/fichiers';
+import { dessinsCommuns, imagesPeintes, lireCastings, lireDonnees } from './lib/fichiers';
 import { lanceDirectement } from './lib/json';
 import { suggestion, type Probleme } from './validation/rapport';
 import { valider } from './validation/valider';
@@ -45,7 +45,7 @@ if (lanceDirectement(import.meta)) {
     process.exit(2);
   }
   const strict = option('--strict'), casting = lireCastings();
-  const { rapport, contexte } = valider(lireDonnees(), { casting: casting.fiches, strict, mecaniques: mecaniquesConnues(), dessinsCommuns: dessinsCommuns() });
+  const { rapport, contexte } = valider(lireDonnees(), { casting: casting.fiches, strict, mecaniques: mecaniquesConnues(), dessinsCommuns: dessinsCommuns(), dessins: imagesPeintes() });
   for (const k of casting.illisibles) rapport.avertir('chargement', { zone: 'casting', fichier: `../${k.fichier}`, ou: '' }, `fiche illisible : ${k.erreur}`, 'Corrige-la (docs/CASTING.md) : sans elle, on ne peut pas comparer les noms.');
   const problemes = rapport.problemes.filter(p => !zone || p.zone === zone);
   const fautes = problemes.filter(p => p.gravite === 'faute').length, avis = problemes.length - fautes, { c } = contexte;

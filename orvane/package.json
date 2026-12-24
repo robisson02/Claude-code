@@ -13,7 +13,8 @@
     "monter": "tsx outils/monter-zones.ts",
     "valider": "tsx outils/valider-contenu.ts",
     "simuler": "tsx outils/simuler.ts",
-    "courbes": "tsx outils/courbes.ts"
+    "courbes": "tsx outils/courbes.ts",
+    "parcours": "tsx outils/parcours.ts"
   },
   "dependencies": {
     "phaser": "4.3.0"

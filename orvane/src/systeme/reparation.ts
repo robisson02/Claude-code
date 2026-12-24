@@ -63,7 +63,7 @@ export class Bilan {
     const n = (v: number, un: string, plusieurs: string) => { if (v) at.note(`${ou} : ${v > 1 ? `${v} ${plusieurs}` : un}.`); };
     n(this.oublies, 'un objet n\'existe plus, il est mis de côté', 'objets n\'existent plus, ils sont mis de côté');
     n(this.illisibles, 'un objet illisible a été retiré', 'objets illisibles ont été retirés');
-    n(this.jets, 'les valeurs d\'un équipement ont été remises en état', 'équipements ont été remis en état');
+    n(this.jets, 'les valeurs d\'un équipement ont été mises à jour', 'équipements ont vu leurs valeurs mises à jour');
     n(this.quantites, 'une quantité impossible a été corrigée', 'quantités impossibles ont été corrigées');
     n(this.doubles, 'un objet en double a été démêlé', 'objets en double ont été démêlés');
   }

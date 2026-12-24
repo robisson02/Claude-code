@@ -2,7 +2,7 @@
 import type { ClasseId } from '../types/commun';
 import type {
   BossDef, BoutiqueDef, CarteDef, ClasseDef, Courbes, DialogueDef, DonjonDef, JourCalendrier, MetierDef, MonstreDef, ObjetDef,
-  PanoplieDef, PnjDef, QueteDef, RecetteDef, RessourceRecolteDef, SortDef, SuccesDef, ZoneDef
+  PanoplieDef, PnjDef, QueteDef, RecetteDef, RessourceRecolteDef, SecretDef, SortDef, SuccesDef, ZoneDef
 } from '../types/contenu';
 
 export type Fichiers = Record<string, unknown>;
@@ -24,6 +24,7 @@ export interface Contenu {
   donjons: Map<string, DonjonDef>;
   boutiques: Map<string, BoutiqueDef>;
   succes: Map<string, SuccesDef>;
+  secrets: Map<string, SecretDef>;
   calendrier: JourCalendrier[];
   classes: Map<ClasseId, ClasseDef>;
   /** Tous les sorts de classe par id. */
@@ -40,7 +41,7 @@ export function construire(fichiers: Fichiers): Contenu {
   const c: Contenu = {
     zones: new Map(), cartes: new Map(), monstres: new Map(), boss: new Map(), objets: new Map(), panoplies: new Map(), recettes: new Map(),
     recoltes: new Map(), metiers: new Map(), pnj: new Map(), dialogues: new Map(), quetes: new Map(), donjons: new Map(), boutiques: new Map(),
-    succes: new Map(), calendrier: [], classes: new Map(), sorts: new Map(), grimoire: {} as Contenu['grimoire'], courbes: COURBES_VIDES, problemes: []
+    succes: new Map(), secrets: new Map(), calendrier: [], classes: new Map(), sorts: new Map(), grimoire: {} as Contenu['grimoire'], courbes: COURBES_VIDES, problemes: []
   };
   const ranger = <T extends { id: string }>(ou: Map<string, T>, liste: unknown, chemin: string) => {
     if (!Array.isArray(liste)) { c.problemes.push(`${chemin} : une liste est attendue`); return; }
@@ -70,7 +71,7 @@ export function construire(fichiers: Fichiers): Contenu {
     const tables: Record<string, Map<string, { id: string }>> = {
       monstres: c.monstres as never, sbires: c.monstres as never, boss: c.boss as never, objets: c.objets as never, panoplies: c.panoplies as never,
       recettes: c.recettes as never, recoltes: c.recoltes as never, metiers: c.metiers as never, pnj: c.pnj as never, dialogues: c.dialogues as never,
-      quetes: c.quetes as never, boutiques: c.boutiques as never, succes: c.succes as never
+      quetes: c.quetes as never, boutiques: c.boutiques as never, succes: c.succes as never, secrets: c.secrets as never
     };
     const table = tables[nom];
     if (!table) { if (nom !== 'zones-ordre' && nom !== 'lexique') c.problemes.push(`${chemin} : fichier inconnu, ignoré`); continue; }

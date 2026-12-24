@@ -41,7 +41,8 @@
     "soupe | Soupe à l'oseille | On n'en a jamais assez. Ceux qui en ont plein leur bol disent que ça ne fait pas le bonheur.",
     "plat | Tourte aux potins | donne maitre | Chacun y remet une couche. À la fin, on ne sait plus ce qu'il y avait dedans.",
     "tablier | Blouse du lundi | E1 T1 victuailles1, allure blouse rayures | Elle soupire quand on l'enfile. Le vendredi, elle chante.",
-    "outil rouleau | Rouleau de printemps | S2 levure1 | Frais, léger, croquant. L'hiver, il ne répond plus."
+    "outil rouleau | Rouleau de printemps | S2 levure1 | Frais, léger, croquant. L'hiver, il ne répond plus.",
+    "outil couteau | Excali-Beurre | T2 C2 levure1, sans-recette, pas-vendu, prix 900 | Forgé dans le beurre par une dame du lac de lait. Ne coupe que ce qu'il veut bien. Il veut bien le pain."
   ],
 
   "pnj": {
@@ -460,5 +461,12 @@
       "gagne": { "titre": "Bec sucré", "objets": ["tourte-aux-potins x2"] }
     }
   ],
-  "succes": { "liberee": "Nid d'une, nid deux", "bestiaire": "La main qui nourrit", "cartes": "Faire ses commissions", "panoplie": "Autour de la Tarte Ronde", "quetes": "Qui picore dort" }
+  "succes": { "liberee": "Nid d'une, nid deux", "bestiaire": "La main qui nourrit", "cartes": "Faire ses commissions", "panoplie": "Autour de la Tarte Ronde", "quetes": "Qui picore dort" },
+  "secrets": [
+    { "nom": "Excali-Beurre", "carte": "halles", "signe": "secret-grand-etal-excali-beurre", "pres": "etal", "geste": "toucher x3",
+      "indice": "Une motte de beurre, plus haute que les autres. Un manche doré en dépasse. Autour, des années de marques de doigts : tout le monde a essayé, et tout le monde s'est essuyé quelque part.",
+      "encore": "Ça glisse, mais ça vient. Doucement. Sans rien étaler…",
+      "trouve": "D'un coup, sans un bruit, sans une tache. Dans les Halles, on arrête de crier les prix. Un vieux fromager retire sa toque. Quelqu'un murmure : « Le roi de la tartine… » Puis quelqu'un d'autre : « Et le pain, c'est toi qui l'apportes ? »",
+      "gagne": { "objets": ["excali-beurre"], "titre": "Roi de la tartine" } }
+  ]
 }

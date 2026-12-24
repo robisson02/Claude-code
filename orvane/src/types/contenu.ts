@@ -596,6 +596,46 @@ export interface SuccesDef {
   cache?: boolean;
 }
 
+/** Ce qu'il faut faire près d'un signe pour percer son secret. */
+export type GesteSecret =
+  /** Le toucher n fois : toquer, creuser, tirer. */
+  | { type: 'toucher'; n: number }
+  /** Rester tout près, sans bouger, tant de secondes. */
+  | { type: 'attendre'; secondes: number }
+  /** En faire n fois le tour à pied. */
+  | { type: 'tourner'; n: number }
+  /** Lui donner n exemplaires d'un objet, ou de n'importe quelle ressource sans `objet`. */
+  | { type: 'apporter'; n: number; objet?: string }
+  /** Entrer n fois de suite sur la carte par le même côté. */
+  | { type: 'revenir'; n: number }
+  /** Répondre juste à chaque question, dans l'ordre ; une erreur ramène à la première. */
+  | { type: 'repondre'; questions: { texte: string; bonne: string; autres: string[] }[] };
+
+/** Une trouvaille cachée sur une carte : un signe attire l'œil, un geste le perce, un trésor attend. */
+export interface SecretDef {
+  id: string;
+  /** Lu au carnet une fois trouvé. */
+  nom: string;
+  zone: string;
+  carte: string;
+  /** Un décor de la carte, s'il y en a un de ce nom ; sinon une image posée à part. « i:lettre » : l'icône d'un objet, dans ses `couleurs`. */
+  signe: string;
+  couleurs?: string[];
+  /** Le décor près duquel poser le signe. */
+  pres?: string;
+  /** Le signe ne se montre qu'à cette condition. */
+  visible?: Condition;
+  /** Le geste ne marche qu'à cette condition. */
+  quand?: Condition;
+  /** Lu en touchant le signe, puis gardé au carnet : de quoi deviner le geste. */
+  indice: string;
+  geste: GesteSecret;
+  /** Lu quand le geste avance (« Toc. », « Ça bouge… »), ou quand la réponse est fausse. */
+  encore?: string;
+  trouve: string;
+  recompenses: { xp?: number; ble?: number; objets?: { objet: string; n: number }[]; titre?: string };
+}
+
 export interface JourCalendrier {
   /** 1 à 366. */
   jour: number;

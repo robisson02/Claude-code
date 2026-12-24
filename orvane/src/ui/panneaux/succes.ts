@@ -13,7 +13,7 @@ import { fr, reussi } from './monde/commun';
 
 type Categorie = SuccesDef['categorie'];
 type Vue = ReturnType<typeof systeme.succes>[number];
-interface Etat { onglet: 'succes' | 'titres'; categorie: Categorie | ''; voir: 'afaire' | 'obtenus' | 'tous' }
+interface Etat { onglet: 'succes' | 'secrets' | 'titres'; categorie: Categorie | ''; voir: 'afaire' | 'obtenus' | 'tous' }
 
 const CATEGORIES: Record<Categorie, [nom: string, icone: string]> = {
   monde: ['Voyages', 'menu-monde'], combat: ['Combats', 'ui-epee'], donjon: ['Donjons', 'menu-verrou'], quete: ['Quêtes', 'menu-quetes'],
@@ -49,8 +49,26 @@ function lesSucces(c: Contexte<unknown>, e: Etat): void {
   parLots(c, hote, liste, unSucces, 40);
 }
 
+/** Le carnet des secrets, pays par pays : le nom de ce qu'on a trouvé, l'indice de ce qu'on a approché, et rien de plus. */
+function lesSecrets(c: Contexte<unknown>): void {
+  const pays = systeme.secrets(jeu.compte), tous = pays.flatMap(p => p.liste), faits = tous.filter(s => s.trouve).length, hote = h('div.secrets');
+  // Un pays où l'on n'a rien approché ne montre rien
+  const connus = pays.filter(p => p.liste.some(s => s.indice));
+  const unSecret = ({ def, trouve, indice }: (typeof tous)[number]) => h('li.secret', { class: trouve ? 'secret--trouve' : '' },
+    iconeUi(trouve ? 'menu-coffre' : indice ? 'menu-oeil' : 'menu-verrou', 30),
+    h('div', null, h('strong', null, trouve ? fr(def.nom) : '???'), h('small', null, indice ? D.carte(def.carte).carte.nom : 'Sur une carte où tu n’es pas encore allé'),
+      indice ? h('p', null, fr(trouve ? def.trouve : def.indice)) : null));
+  c.corps.append(
+    h('div.vitrine', null, h('div.vitrine__tete', null, iconeUi('menu-coffre', 62), h('div', null,
+      h('p', null, h('b', null, nombre(faits)), ` secret${faits > 1 ? 's' : ''} sur ${nombre(tous.length)}`), jauge(faits, tous.length, { texte: null }),
+      h('small', null, fr('Une lueur trahit un signe quand on passe tout près. Touche-le, lis bien, et trouve le geste.'))))),
+    connus.length ? hote : vide('Aucun secret approché pour l’instant. Ouvre l’œil en te promenant !', 'menu-oeil'));
+  parLots(c, hote, connus, ({ zone, liste }) => h('section.secrets__pays', null,
+    h('h3', null, fr(D.zone(zone).nom), h('small', null, `${liste.filter(s => s.trouve).length}/${liste.length}`)), h('ul', null, liste.map(unSecret))), 12);
+}
+
 function lesTitres(c: Contexte<unknown>, gagnes: string[]): void {
-  const a = jeu.artisan, d_ailleurs = [...D.tout.succes.filter(s => !s.cache).map(s => ({ titre: s.titre, comment: s.texte })), ...D.tout.donjons.map(d => ({ titre: d.premierPassage.titre, comment: `Finir le donjon : ${d.nom}.` })), ...D.tout.quetes.map(q => ({ titre: q.recompenses.titre, comment: `Finir la quête : ${q.nom}.` }))];
+  const a = jeu.artisan, d_ailleurs = [...D.tout.succes.filter(s => !s.cache).map(s => ({ titre: s.titre, comment: s.texte })), ...D.tout.donjons.map(d => ({ titre: d.premierPassage.titre, comment: `Finir le donjon : ${d.nom}.` })), ...D.tout.quetes.map(q => ({ titre: q.recompenses.titre, comment: `Finir la quête : ${q.nom}.` })), ...D.tout.secrets.map(s => ({ titre: s.recompenses.titre, comment: `Percer un secret : ${D.zone(s.zone).nom}.` }))];
   const comment = new Map(d_ailleurs.filter((x): x is { titre: string; comment: string } => !!x.titre).map(x => [x.titre, x.comment])), aVenir = [...comment.keys()].filter(t => !gagnes.includes(t)), hote = h('ul.titres', { role: 'radiogroup', 'aria-label': 'Ton titre' });
   const rang = (titre: string | null) => {
     const choisi = (a.titre ?? null) === titre, ferme = titre !== null && !gagnes.includes(titre);
@@ -67,7 +85,7 @@ definirPanneau({
   rendre(c) {
     if (!jeu.charge || !jeu.compte.artisans.length) { c.corps.append(vide('L’étagère est vide, et déjà cirée. À toi de jouer.', 'menu-succes')); return; }
     const e = etatDe<Etat>(c, { onglet: 'succes', categorie: '', voir: 'afaire' }), gagnes = systeme.titres(jeu.compte, jeu.artisan);
-    c.bande.append(onglets<Etat['onglet']>([{ id: 'succes', texte: 'Succès', icone: 'menu-succes' }, { id: 'titres', texte: 'Titres', icone: 'menu-artisan', badge: gagnes.length || null }], e.onglet, o => { e.onglet = o; delete c.etat.montres; c.corps.scrollTop = 0; c.rafraichir(); }));
-    if (e.onglet === 'succes') lesSucces(c, e); else lesTitres(c, gagnes);
+    c.bande.append(onglets<Etat['onglet']>([{ id: 'succes', texte: 'Succès', icone: 'menu-succes' }, { id: 'secrets', texte: 'Secrets', icone: 'menu-coffre' }, { id: 'titres', texte: 'Titres', icone: 'menu-artisan', badge: gagnes.length || null }], e.onglet, o => { e.onglet = o; delete c.etat.montres; c.corps.scrollTop = 0; c.rafraichir(); }));
+    if (e.onglet === 'succes') lesSucces(c, e); else if (e.onglet === 'secrets') lesSecrets(c); else lesTitres(c, gagnes);
   }
 });

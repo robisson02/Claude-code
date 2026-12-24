@@ -16,7 +16,7 @@ import { jeu } from '../src/noyau/jeu';
 import type { MonstreCombat } from '../src/combat/types';
 import type { ContexteCombat, ResultatFinDeCombat } from '../src/types/api';
 import type { Bord } from '../src/types/commun';
-import type { ActionDialogue, BoutiqueDef, MetierId, MoyenVoyage, ObjectifDef, QueteDef } from '../src/types/contenu';
+import type { ActionDialogue, BoutiqueDef, MetierId, MoyenVoyage, ObjectifDef, QueteDef, SecretDef } from '../src/types/contenu';
 import type { Artisan, Compte } from '../src/types/etat';
 
 export interface Ennui { quete: string; etape: string; quoi: string }
@@ -31,6 +31,8 @@ export interface Bilan {
   /** Cartes où l'on ne va jamais, habitants qu'on ne voit jamais. */
   cartesPerdues: string[];
   habitantsPerdus: string[];
+  /** Secrets qu'on ne peut plus percer une fois l'histoire finie, avec la raison. */
+  secretsPerdus: { secret: string; raison: string }[];
   /** Niveau de l'artisan quand il a pu entrer dans chaque zone pour la première fois. */
   acces: Record<string, number>;
   /** Expérience gagnée hors des quêtes, par niveau : ce qu'il reste à prendre dans les combats libres. */
@@ -50,7 +52,7 @@ export class Joueur {
   get compte(): Compte { return this.partie; }
   /** Des gestes comme « s'équiper » préviennent la partie en cours : c'est toujours celle-ci. */
   set compte(c: Compte) { this.partie = c; jeu.installer(c); }
-  readonly bilan: Bilan = { blocages: [], corvees: [], jamais: [], finies: [], cartesPerdues: [], habitantsPerdus: [], acces: {}, appoint: {}, combats: 0 };
+  readonly bilan: Bilan = { blocages: [], corvees: [], jamais: [], finies: [], cartesPerdues: [], habitantsPerdus: [], secretsPerdus: [], acces: {}, appoint: {}, combats: 0 };
   private graine = 0;
   private q: QueteDef | null = null;
   private readonly vues = new Set<string>();
@@ -414,6 +416,28 @@ export class Joueur {
     }
     return 'on tourne en rond';
   }
+  /** Un secret, avec les vraies règles : on y va, on attend la bonne heure, on fait le geste. */
+  private percer(s: SecretDef): string | null {
+    const e = systeme.essaiSecret(), g = s.geste, fait = (): boolean => systeme.secretTrouve(this.compte, s.id), jour = Math.ceil(this.compte.monde.temps / 1440) * 1440;
+    const y = this.aller(s.carte);
+    if (y) return y;
+    if (g.type === 'apporter') { const o = this.obtenir(g.objet ?? 'farine-de-mie', g.n) ?? null; if (o && g.objet) return `« ${g.objet} » : ${o}`; if (this.aller(s.carte)) return 'le chemin du retour manque'; }
+    for (let h = 0; h < 24 && !fait(); h++) {
+      this.compte.monde.temps = Math.max(this.compte.monde.temps, jour) + 60;
+      if (!systeme.secretVisible(this.compte, this.a, s)) continue;
+      if (g.type === 'toucher') for (let i = 0; i < g.n; i++) systeme.toucherSecret(this.compte, this.a, s, e);
+      else if (g.type === 'attendre') for (let i = 0; i <= g.secondes; i++) systeme.attendreSecret(this.compte, this.a, s, e, 1, false);
+      else if (g.type === 'tourner') for (let i = 0; i <= g.n * 8; i++) systeme.tournerSecret(this.compte, this.a, s, e, Math.PI / 4);
+      else if (g.type === 'repondre') { if (systeme.toucherSecret(this.compte, this.a, s, e).quoi === 'question') for (const q of g.questions) systeme.repondreAuSecret(this.compte, this.a, s, e, q.bonne); }
+      else if (g.type === 'apporter') { const d = systeme.toucherSecret(this.compte, this.a, s, e); if (d.quoi === 'donner') systeme.donnerAuSecret(this.compte, this.a, s, d.objets[0]!.ref); }
+      else {
+        const voisine = BORDS.map(b => monde.voisine(s.carte, b)).find(Boolean);
+        if (!voisine) return 'aucune carte voisine d\'où revenir';
+        for (let i = 0; i < g.n; i++) { systeme.revenirSecret(this.compte, this.a, voisine, s.carte); systeme.revenirSecret(this.compte, this.a, s.carte, voisine); }
+      }
+    }
+    return fait() ? null : `${g.type} : le geste ne donne rien, à aucune heure${s.quand ? ` (${systeme.expliquer(s.quand, this.compte, this.a)})` : s.visible ? ` (${systeme.expliquer(s.visible, this.compte, this.a)})` : ''}`;
+  }
   jouer(): Bilan {
     const laissees = new Set<string>();
     for (;;) {
@@ -438,6 +462,7 @@ export class Joueur {
     b.jamais = D.tout.quetes.filter(q => q.type !== 'jour' && !this.a.quetes[q.id]).map(q => ({ quete: q.id, raison: systeme.empechementQuete(this.compte, this.a, q) ?? 'proposée, jamais prise' }));
     b.cartesPerdues = monde.toutesLesCartes().map(c => c.id).filter(c => !this.vues.has(c) && !estSalle(c));
     b.habitantsPerdus = D.tout.pnj.filter(p => !this.vus.has(p.id)).map(p => p.id);
+    b.secretsPerdus = D.tout.secrets.flatMap(x => { const raison = this.percer(x); return raison ? [{ secret: x.id, raison }] : []; });
     return b;
   }
 }
@@ -451,6 +476,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   titre('Quêtes jamais proposées', b.jamais.map(x => `${x.quete} : ${x.raison}`));
   titre('Cartes où rien ne mène', b.cartesPerdues);
   titre('Habitants qu\'on ne voit jamais', b.habitantsPerdus);
+  titre('Secrets qu\'on ne peut pas percer', b.secretsPerdus.map(x => `${x.secret} : ${x.raison}`));
   titre('Entrée dans les pays', D.tout.zones.map(z => `${z.id} : ${b.acces[z.id] ? `niveau ${b.acces[z.id]}` : 'jamais'}${z.niveaux ? ` (pays de niveau ${z.niveaux.join(' à ')})` : ''}`));
   titre('Combats libres qu\'il faut entre les quêtes, seul', D.tout.zones.filter(z => z.niveaux).sort((x, y) => x.niveaux![0] - y.niveaux![0]).map(z => {
     let xp = 0, combats = 0;

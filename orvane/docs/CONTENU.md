@@ -63,7 +63,8 @@ Toute valeur calculée peut être **forcée** (§ 9). N'en abuse pas : le calcul
   "pnj": { "<id>": { … } },             // § 6 : tous ceux du casting, et ceux que tu ajoutes
   "chapitre": { … },                    // § 7 : l'histoire
   "secondaires": [ { … }, { … }, { … } ],                                // § 7 : les trois quêtes du casting, dans leur ordre
-  "succes": { "liberee": "…", "bestiaire": "…", "cartes": "…", "panoplie": "…", "quetes": "…" }   // leurs noms ; sans toi, ils sont plats
+  "succes": { "liberee": "…", "bestiaire": "…", "cartes": "…", "panoplie": "…", "quetes": "…" },  // leurs noms ; sans toi, ils sont plats
+  "secrets": [ { … }, { … } ]           // § 7 bis : deux par pays
 }
 ```
 
@@ -326,6 +327,39 @@ un bavardage : on pourrait la redemander.
 
 Plusieurs objectifs dans une étape : `"faire": ["tuer sucricate x2", "visiter dune-part"]`. **Une seule rencontre par étape.** Ne commence pas une quête par
 `parler` à celui qui vient de la donner : le joueur vient de lui parler.
+
+Le joueur virtuel mène toute l'histoire du niveau 1 à la fin, avec les vraies règles, et dit ce qui coince : `npm run parcours` (dix secondes, `-- --detail` pour tout lire).
+
+## 7 bis. Les secrets
+
+Deux par pays (`secrets` du casting : l'idée est là). Un **signe** se voit sur une carte, sans flèche ni nom ; une lueur le trahit quand on passe tout près. On le touche, on lit
+l'**indice**, on trouve le **geste**. Un secret trouvé l'est pour toujours ; le carnet (Succès › Secrets) garde les indices des cartes visitées.
+
+```jsonc
+{ "nom": "La treizième mouillette",      // montré une fois trouvé
+  "carte": "mouillettes-levees",         // nom court ; jamais une salle de donjon
+  "signe": "tombe",                      // un décor du pays (nom court) ou commun (§ 11), une créature du pays, ou « icone lettre #F4EAD2 #A8332A »
+  "pres": "mouillette-levee",            // facultatif : posé près de ce décor
+  "visible": "heure 18-21",              // facultatif : hors de là, le signe n'existe pas
+  "quand": "heure 0-4",                  // facultatif : il se voit toujours, mais le geste ne marche que là
+  "geste": "toucher x3",
+  "indice": "…",                         // 230 signes : ce qu'on voit, et de quoi deviner le geste sans le dire
+  "encore": "…",                         // 120 signes : dit quand on est sur la bonne voie (ou, pour « répondre », quand on se trompe)
+  "trouve": "…",                         // 300 signes : le moment où ça cède
+  "gagne": { "objets": ["jaune-au-galop x3"], "titre": "Roi de la tartine" } }   // titre : rare ; "ble" et "xp" sont calculés, sauf si tu les donnes
+```
+
+| Geste | Ce que fait le joueur |
+|---|---|
+| `toucher x3` | toucher le signe trois fois (creuser, tirer, frapper, descendre marche à marche) ; au plus 12 |
+| `attendre 60` | rester à côté sans bouger, en secondes ; au plus 90 |
+| `tourner x3` | marcher autour, trois tours dans le même sens ; au plus 7 |
+| `apporter ressource`, `apporter sesame x2` | donner une ressource de son choix, ou celle-là |
+| `revenir x4` | entrer sur la carte quatre fois de suite par le même côté |
+| `repondre` | avec `"questions": [["Question ?", "la bonne", "une autre", "une autre"]]`, une à trois |
+
+L'indice doit suffire à un joueur attentif. Le signe garde sa place : elle est choisie toute seule, bien en vue, loin des habitants et des sorties. Un secret doit pouvoir se
+trouver encore une fois l'histoire finie. Une condition s'écrit comme partout ailleurs (§ 6).
 
 ## 8. Les zones à part
 

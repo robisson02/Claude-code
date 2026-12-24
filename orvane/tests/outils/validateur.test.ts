@@ -19,6 +19,7 @@ it('la zone modèle et les données communes passent sans faute', () => {
 type Cas = [Code, Gravite, string, (f: Fichiers) => void, string, RegExp];
 const de = (f: Fichiers, nom: string): Libre => f[`${Z}/${nom}.json`], premier = (f: Fichiers, nom: string, id?: string): Libre => (id ? de(f, nom).find((x: Libre) => x.id === id) : de(f, nom)[0]);
 const piece = (f: Fichiers): Libre => de(f, 'objets').find((o: Libre) => o.equipement?.panoplie);
+const secret = (o: Libre = {}): Libre => ({ id: `${MODELE}.essai`, nom: 'Essai', zone: MODELE, carte: `${MODELE}.dune-part`, signe: 'coffre', indice: 'Un coffre.', trouve: 'Ouvert.', geste: { type: 'toucher', n: 5 }, recompenses: { ble: 5 }, ...o });
 const cas: Cas[] = [
   ['chargement', 'faute', 'un fichier illisible', f => { f[`${Z}/pnj.json`] = new Error('virgule en trop'); }, 'pnj.json', /virgule en trop/],
   ['chargement', 'faute', 'un fichier que le jeu ne lit pas', f => { f[`${Z}/montres.json`] = []; }, 'montres.json', /fichier inconnu/],
@@ -43,6 +44,9 @@ const cas: Cas[] = [
   ['quete', 'faute', 'une quête qui s\'attend elle-même', f => { const q = de(f, 'quetes').find((x: Libre) => x.type === 'secondaire'); q.prealables = [{ type: 'quete', quete: q.id, etat: 'faite' }]; }, 'quetes.json', /attend qu'elle-même/],
   ['dialogue', 'faute', 'une réponse qui ne mène nulle part', f => { const n = de(f, 'dialogues').flatMap((d: Libre) => d.noeuds).find((x: Libre) => x.reponses[0]?.vers); n.reponses[0].vers = 'nulle-part'; }, 'dialogues.json', /nulle-part/],
   ['carte', 'faute', 'des monstres dans le village', f => { de(f, 'zone').cartes.find((c: Libre) => c.role === 'village').groupes = { nombre: [2, 3] }; }, 'zone.json', /village/],
+  ['secret', 'avertissement', 'un geste répété sans un mot d\'encouragement', f => { f[`${Z}/secrets.json`] = [secret()]; }, 'secrets.json', /bonne voie/],
+  ['carte', 'faute', 'un secret dans une salle de donjon', f => { f[`${Z}/secrets.json`] = [secret({ carte: de(f, 'donjons')[0].salles[0].carte.id })]; }, 'secrets.json', /salle de donjon/],
+  ['condition', 'faute', 'un signe du soir dont le geste ne marche qu\'à midi', f => { f[`${Z}/secrets.json`] = [secret({ visible: { type: 'heure', de: 19, a: 21 }, quand: { type: 'heure', de: 12, a: 13 } })]; }, 'secrets.json', /ne marche jamais/],
   ['zone-isolee', 'faute', 'un pays sans route', f => { f['zones/patacombes/zone.json'] = { ...copie(de(f, 'zone')), id: 'patacombes', niveaux: [161, 168], bloc: null, monstres: [], rares: [], groupes: [], recoltes: [], donjons: [], passages: [], cartes: de(f, 'zone').cartes.map((c: Libre) => ({ id: c.id.replace(MODELE, 'patacombes'), nom: c.nom, pos: null, role: 'village', traits: c.traits })) }; }, 'patacombes/zone.json', /aucun chemin/],
   ['zone-absente', 'avertissement', 'une quête d\'une zone pas encore écrite', () => {}, 'dialogues.json', /pointe-de-brie/],
   ['recette', 'faute', 'un objet qui sert à se fabriquer', f => { const r = premier(f, 'recettes'); r.ingredients[0].objet = r.objet; }, 'recettes.json', /lui-même/],

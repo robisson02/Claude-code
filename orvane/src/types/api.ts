@@ -4,7 +4,7 @@
 import type { Bord, Case, ClasseId, Direction, Element } from './commun';
 import type {
   ActionDialogue, BossDef, Brique, CaracObjet, Condition, DialogueDef, DonjonDef, GroupeDef, MetierDef, MetierId,
-  MonstreDef, ObjetDef, ObjectifDef, PassageDef, PnjDef, QueteDef, RecetteDef, RessourceRecolteDef, SortDef, SuccesDef, ZoneDef
+  MonstreDef, ObjetDef, ObjectifDef, PassageDef, PnjDef, QueteDef, RecetteDef, RessourceRecolteDef, SecretDef, SortDef, SuccesDef, ZoneDef
 } from './contenu';
 import type {
   Artisan, Compte, Emplacement, EtatGroupe, InstanceObjet
@@ -387,6 +387,10 @@ export interface ModuleUI {
   choisir(titre: string, options: OptionChoix[], opts?: { texte?: string; annuler?: string }): Promise<string | null>;
   /** Conversation complète avec un habitant : la promesse se tient quand elle est finie. Les actions passent par systeme.executer. */
   dialogue(pnj: PnjDef, dialogue: DialogueDef): Promise<void>;
+  /** Un texte à lire à son rythme, dans une petite boîte à un seul bouton. */
+  lire(titre: string, texte: string, bouton?: string): Promise<void>;
+  /** Un secret percé : ce qu'on a trouvé, à lire tranquillement. */
+  secret(def: SecretDef, gains: { xp: number; ble: number; objets: InstanceObjet[]; niveaux: number; titre?: string }): Promise<void>;
   /** Bandeau d'arrivée sur une carte (nom, zone, coordonnées). */
   arrivee(titre: string, sousTitre?: string): void;
   /** Grande annonce au centre : niveau gagné, zone libérée, boss vaincu, succès. */

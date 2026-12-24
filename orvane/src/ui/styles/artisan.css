@@ -178,7 +178,7 @@
 .points__paliers { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3px; margin-top: 5px; }
 .points__paliers i { height: 8px; border-radius: 2px; background: linear-gradient(90deg, color-mix(in srgb, var(--e) 86%, #FFF3CF) var(--p), rgb(72 44 14 / .26) 0); box-shadow: inset 0 1px 2px rgb(40 20 0 / .45); }
 .points__paliers i:first-child { border-radius: 5px 2px 2px 5px; } .points__paliers i:last-child { border-radius: 2px 5px 5px 2px; }
-.points__aides { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .points__aides .bouton { flex: 1 1 140px; }
+.points__aides { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; } .points__aides .bouton { flex: 1 1 140px; }
 .points__conseil { margin-top: 12px; font-size: .94rem; line-height: 1.4; color: var(--encre-2); }
 .stats--mes .stat { grid-template-columns: 28px minmax(0, 1fr) auto; width: 100%; min-height: 48px; text-align: left; }
 .stat__source { display: block; margin-top: 2px; font-size: .86rem; line-height: 1.25; color: var(--encre-3); font-variant-numeric: tabular-nums; } .stat__source i { margin: 0 4px; font-style: normal; }
