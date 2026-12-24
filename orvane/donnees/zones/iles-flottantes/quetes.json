@@ -1,0 +1,180 @@
+[
+  {
+    "id": "point-trop-n-en-faut",
+    "nom": "Point trop n'en faut",
+    "type": "principale",
+    "zone": "iles-flottantes",
+    "niveau": 113,
+    "donneur": "peli-cannele",
+    "prealables": [{ "type": "quete", "quete": "cumin-faisant", "etat": "faite" }],
+    "resume": "Dans l'archipel, on gagne un point chaque fois qu'on refait la même chose. Alors, tout le monde refait la même chose. Les ponts sont tombés, le Phare est éteint, et personne n'a rien remarqué.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "À l'Archi-Pelle à Tarte, tous les ponts sont tombés. Rapporter à Cara Mel trois fils de caramel, pris aux Caramel-éons.",
+        "objectifs": [{ "type": "rapporter", "objet": "fil-de-caramel", "n": 3, "a": "cara-mel" }],
+        "dialogue": "point-trop-n-en-faut.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "À l'Île-Luminée, rallumer le Phare Breton. Plus personne ne s'en occupe : ça ne rapporte aucun point.",
+        "objectifs": [{ "type": "parler", "pnj": "porte-du-phare" }],
+        "dialogue": "point-trop-n-en-faut.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Retrouver le Compagnon du Tour à l'Île-Légale et récupérer avec lui la boîte où dorment toutes les cartes du village.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-iles-flottantes" }],
+        "dialogue": "point-trop-n-en-faut.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "À l'Île-Limitée, demander une Cléramel à Marin Gue. Et lui montrer le dos de sa carte.",
+        "objectifs": [{ "type": "parler", "pnj": "marin-gue" }],
+        "dialogue": "point-trop-n-en-faut.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Grimper au Perchoir à Points, et apprendre à l'Hyper-Hulotte à varier les plaisirs.",
+        "objectifs": [{ "type": "donjon", "donjon": "perchoir-a-points" }]
+      },
+      {
+        "id": "e6",
+        "texte": "Retourne voir Péli-Cannelé.",
+        "objectifs": [{ "type": "parler", "pnj": "peli-cannele" }],
+        "dialogue": "point-trop-n-en-faut.e6"
+      }
+    ],
+    "recompenses": {
+      "xp": 226900,
+      "ble": 6200,
+      "choix": [
+        { "objet": "tricorne-de-glace", "n": 1 },
+        { "objet": "rose-des-ventres", "n": 1 },
+        { "objet": "mille-sabots", "n": 1 }
+      ]
+    },
+    "chapitre": 17
+  },
+  {
+    "id": "crumble-de-malheur",
+    "nom": "Crumble de malheur",
+    "type": "secondaire",
+    "zone": "iles-flottantes",
+    "niveau": 114,
+    "donneur": "robinson-crumble",
+    "prealables": [],
+    "resume": "Un bateau de secours approche de l'Île Desserte, et Robinson Crumble est catastrophé : son crumble n'est même pas cuit. Efface ses traces, et persuade l'équipage qu'il n'y a personne. Le cocottier te soufflera les réponses.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Effacer les traces de pas de Robinson Crumble. Trois Œufs-en-neige s'assoient dessus, et les gardent bien fraîches.",
+        "objectifs": [{ "type": "tuer", "monstre": "oeuf-en-neige", "n": 3 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Le bateau accoste à l'Île Desserte. Persuader le capitaine qu'il n'y a personne.",
+        "objectifs": [{ "type": "parler", "pnj": "capitaine-des-secours" }],
+        "dialogue": "crumble-de-malheur.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Prévenir Robinson Crumble que l'île est de nouveau déserte.",
+        "objectifs": [{ "type": "parler", "pnj": "robinson-crumble" }],
+        "dialogue": "crumble-de-malheur.e3"
+      }
+    ],
+    "recompenses": { "xp": 61900, "ble": 1700, "objets": [{ "objet": "pain-sulaire", "n": 3 }], "titre": "N'a vu personne" }
+  },
+  {
+    "id": "au-lait-et-a-la-barbe",
+    "nom": "Au lait et à la barbe",
+    "type": "secondaire",
+    "zone": "iles-flottantes",
+    "niveau": 116,
+    "donneur": "flo-tante",
+    "prealables": [],
+    "resume": "Chaque soir, le vieux capitaine Barbe-à-Papa vient tremper sa barbe dans le lait de Flo Tante. Trouve-le, raccourcis-le un peu, et rapporte de quoi tricoter une cagoule à toute la famille.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Chasser quatre Meringues volantes : elles font le guet pour le capitaine, et elles préviennent à la lumière.",
+        "objectifs": [{ "type": "tuer", "monstre": "meringue-volante", "n": 4 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Trouver le capitaine sur la Presqu'Île Flottante, et lui parler de sa barbe. Ne pas montrer les ciseaux tout de suite.",
+        "objectifs": [{ "type": "parler", "pnj": "capitaine-barbe-a-papa" }],
+        "dialogue": "au-lait-et-a-la-barbe.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Porter la barbe à Flo Tante, à l'Îlot Central. Les aiguilles sont déjà sorties.",
+        "objectifs": [{ "type": "rapporter", "objet": "barbe-de-famille", "n": 1, "a": "flo-tante" }],
+        "dialogue": "au-lait-et-a-la-barbe.e3"
+      }
+    ],
+    "recompenses": { "xp": 61900, "ble": 1700, "objets": [{ "objet": "potage-au-long-cours", "n": 2 }], "titre": "Au poil près" }
+  },
+  {
+    "id": "une-tuile-n-arrive-jamais-seule",
+    "nom": "Une tuile n'arrive jamais seule",
+    "type": "secondaire",
+    "zone": "iles-flottantes",
+    "niveau": 117,
+    "donneur": "cara-mel",
+    "prealables": [],
+    "resume": "Le toit de Cara Mel s'est sauvé dans la nuit, à quatre pattes. Suis les Tor-tuiles jusqu'à l'Atoll à Pâtisserie, et demande-leur ce qui n'allait pas, là-haut.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Suivre les traces jusqu'à l'Atoll à Pâtisserie, et demander aux Tor-tuiles pourquoi elles ont quitté le toit.",
+        "objectifs": [{ "type": "parler", "pnj": "doyenne-des-tuiles" }],
+        "dialogue": "une-tuile-n-arrive-jamais-seule.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Des Flan-mants ont pris la place, et dorment debout sur la charpente. En faire descendre trois, avant que toute la maison tremble.",
+        "objectifs": [{ "type": "tuer", "monstre": "flan-mant", "n": 3 }]
+      },
+      {
+        "id": "e3",
+        "texte": "Retourner à l'Archi-Pelle à Tarte, tenir l'échelle, et expliquer à Cara Mel ce que son toit fera le dimanche.",
+        "objectifs": [{ "type": "parler", "pnj": "cara-mel" }],
+        "dialogue": "une-tuile-n-arrive-jamais-seule.e3"
+      }
+    ],
+    "recompenses": { "xp": 61900, "ble": 1700, "objets": [{ "objet": "brandade-de-pirates", "n": 2 }], "titre": "Toit et moi" }
+  },
+  {
+    "id": "tout-oeuf-tout-beau",
+    "nom": "Tout œuf, tout beau",
+    "type": "secondaire",
+    "zone": "iles-flottantes",
+    "niveau": 119,
+    "donneur": "peli-cannele",
+    "prealables": [{ "type": "quete", "quete": "point-trop-n-en-faut", "etat": "faite" }],
+    "resume": "Un œuf tiède a voyagé dans le bec de Péli-Cannelé, et n'a pas dit où il descendait. Il lui faut un bonnet, un peu de chaleur, et la plus belle vue de l'archipel. Sans secousses, si possible.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Un œuf ne voyage pas tête nue. Demander à Flo Tante, à l'Îlot Central, s'il lui reste un peu de laine.",
+        "objectifs": [{ "type": "parler", "pnj": "flo-tante" }],
+        "dialogue": "tout-oeuf-tout-beau.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "L'œuf refroidit. À l'Île Desserte, il y a un four toujours allumé, et personne pour s'en servir. Personne du tout.",
+        "objectifs": [{ "type": "parler", "pnj": "robinson-crumble" }],
+        "dialogue": "tout-oeuf-tout-beau.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Monter l'œuf en haut du Phare Breton, à l'Île-Luminée. Deux cent douze marches, sur la pointe des pieds.",
+        "objectifs": [{ "type": "rapporter", "objet": "oeuf-au-bonnet", "n": 1, "a": "porte-du-phare" }],
+        "dialogue": "tout-oeuf-tout-beau.e3"
+      }
+    ],
+    "recompenses": { "xp": 61900, "ble": 1650, "objets": [{ "objet": "pain-sulaire", "n": 3 }], "titre": "Sept sur dix" }
+  }
+]

@@ -1,0 +1,176 @@
+[
+  {
+    "id": "adieu-voeux-vache-cochon",
+    "nom": "Adieu vœux, vache, cochon",
+    "type": "principale",
+    "zone": "lac-tose",
+    "niveau": 62,
+    "donneur": "perrette",
+    "prealables": [{ "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "faite" }],
+    "resume": "Perrette a fait trois vœux, et elle les a eus : un veau, une vache, un cochon. Puis le contrat s'est retourné, comme une crêpe. Maintenant, c'est la vache qui a une Perrette.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "À Compte-pour-du-Beurre, trois chaises longues, au bord du lac. Deux bûches blanches s'en approchent, sans se presser. Ce ne sont pas des bûches.",
+        "objectifs": [
+          { "type": "visiter", "carte": "lac-tose.compte-pour-du-beurre" },
+          { "type": "tuer", "monstre": "caille-man", "n": 2 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Annoncer gentiment au veau, à la vache et au cochon que la partie agréable est terminée. Respirer un grand coup avant.",
+        "objectifs": [{ "type": "parler", "pnj": "veau" }],
+        "dialogue": "adieu-voeux-vache-cochon.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Au milieu de La Peau du Lait, un rocher appelle au secours. C'est le Compagnon : il avait souhaité marcher sur le lac, sans demander jusqu'à quand.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-lac-tose" }],
+        "dialogue": "adieu-voeux-vache-cochon.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Devant la Brique Magique, relire le contrat de Perrette avec Jean Vœux. Tout y est écrit très clairement, et en très gros. C'est bien ça, le plus vexant.",
+        "objectifs": [{ "type": "parler", "pnj": "jean-voeux" }],
+        "dialogue": "adieu-voeux-vache-cochon.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Entrer dans la Brique Magique, répondre « non merci » à tout ce qu'on t'offre, et renfermer l'Al-Djinn chez lui en faisant sauter ses trois bouchons.",
+        "objectifs": [{ "type": "donjon", "donjon": "brique-magique" }]
+      },
+      {
+        "id": "e6",
+        "texte": "Retourne voir Perrette.",
+        "objectifs": [{ "type": "parler", "pnj": "perrette" }],
+        "dialogue": "adieu-voeux-vache-cochon.e6"
+      }
+    ],
+    "recompenses": {
+      "xp": 30900,
+      "ble": 1050,
+      "choix": [
+        { "objet": "bonnet-blanc-et-blanc-bonnet", "n": 1 },
+        { "objet": "lait-gion-d-honneur", "n": 1 },
+        { "objet": "pantoufles-de-verre-de-lait", "n": 1 }
+      ]
+    },
+    "chapitre": 10
+  },
+  {
+    "id": "le-sourire-de-la-cremiere",
+    "nom": "Le sourire de la crémière",
+    "type": "secondaire",
+    "zone": "lac-tose",
+    "niveau": 64,
+    "donneur": "maud-zarella",
+    "prealables": [],
+    "resume": "Maud Zarella ne sourit plus, et son beurre s'en ressent. Essaie une blague, un bouquet et un fromage en forme de cœur : un seul des trois marche, et ce n'est pas la blague.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Une blague, un bouquet, et un fromage en forme de cœur. Pour le fromage : trois Crèmes-cœurs de Burrataureau, et le moule d'Aude Vaisselle, à La Faisselle à Faire.",
+        "objectifs": [{ "type": "rapporter", "objet": "creme-coeur", "n": 3, "a": "aude-vaisselle" }],
+        "dialogue": "le-sourire-de-la-cremiere.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "À La Grande Motte de Beurre, essayer la blague, le bouquet et le cœur. Un seul des trois marchera. Ce n'est pas la blague.",
+        "objectifs": [{ "type": "rapporter", "objet": "coeur-a-la-creme", "n": 1, "a": "maud-zarella" }],
+        "dialogue": "le-sourire-de-la-cremiere.e2"
+      }
+    ],
+    "recompenses": { "xp": 8450, "ble": 285, "objets": [{ "objet": "pain-au-lait-che-vitrine", "n": 3 }] }
+  },
+  {
+    "id": "c-est-toujours-les-memes",
+    "nom": "C'est toujours les mêmes",
+    "type": "secondaire",
+    "zone": "lac-tose",
+    "niveau": 63,
+    "donneur": "aude-vaisselle",
+    "prealables": [],
+    "resume": "Aude Vaisselle lave les faisselles depuis sept ans et attend toujours son frère pour les essuyer. Retrouve-le sur Le Nuage de Lait, où il s'est absenté deux minutes, et rapporte au moins le torchon.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Le frère est parti vers Le Nuage de Lait. Trois Lait-mures y regardent passer les gens, sans jamais cligner des yeux. Les prier de regarder ailleurs.",
+        "objectifs": [{ "type": "visiter", "carte": "lac-tose.nuage-de-lait" }, { "type": "tuer", "monstre": "lait-mure", "n": 3 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Au milieu du nuage, quelqu'un tend une tasse, très poliment. Ça doit être lui.",
+        "objectifs": [{ "type": "parler", "pnj": "thor-chon" }],
+        "dialogue": "c-est-toujours-les-memes.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Ramener le frère et le torchon à La Faisselle à Faire. Marcher un peu derrière.",
+        "objectifs": [{ "type": "parler", "pnj": "aude-vaisselle" }],
+        "dialogue": "c-est-toujours-les-memes.e3"
+      }
+    ],
+    "recompenses": { "xp": 8450, "ble": 285, "objets": [{ "objet": "soupe-au-lait", "n": 2 }] }
+  },
+  {
+    "id": "perdre-le-fil",
+    "nom": "Perdre le fil",
+    "type": "secondaire",
+    "zone": "lac-tose",
+    "niveau": 66,
+    "donneur": "phil-acouper-lebeurre",
+    "prealables": [],
+    "resume": "Phil Acouper-Lebeurre a perdu le fil, le seul, le vrai, et tout le port tartine des mottes entières. Tire sur tout ce qui dépasse de l'eau, mais doucement : l'un de ces fils est la moustache d'un Lait-viathan.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "À Lait-Légance, un bout de ficelle dépasse d'un gros lotus bien fermé. Tirer dessus. Doucement : ici, on ne sait jamais à qui c'est.",
+        "objectifs": [{ "type": "parler", "pnj": "lotus" }],
+        "dialogue": "perdre-le-fil.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Au Lait sur le Feu, retrouver le petit Lait-viathan à la joue énorme. Tirer encore plus doucement.",
+        "objectifs": [{ "type": "parler", "pnj": "petit-lait-viathan" }],
+        "dialogue": "perdre-le-fil.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter le fil à Phil Acouper-Lebeurre, et lui raconter à quoi il a servi.",
+        "objectifs": [{ "type": "rapporter", "objet": "fil-a-couper-le-beurre", "n": 1, "a": "phil-acouper-lebeurre" }],
+        "dialogue": "perdre-le-fil.e3"
+      }
+    ],
+    "recompenses": { "xp": 8450, "ble": 280, "objets": [{ "objet": "riz-bien-qui-rira-le-dernier", "n": 2 }] }
+  },
+  {
+    "id": "veau-mieux-tard-que-jamais",
+    "nom": "Veau mieux tard que jamais",
+    "type": "secondaire",
+    "zone": "lac-tose",
+    "niveau": 67,
+    "donneur": "ancien-voeu",
+    "prealables": [],
+    "resume": "Le veau n'est plus un vœu : il est à lui tout seul, et ses ailes feuilletées sont parties au vent. Il aimerait bien les ravoir. Ce n'est pas un souhait. C'est une envie.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Le vent a semé neuf plumes feuilletées, une par carte. Le cochon en a retrouvé cinq sans se lever de sa chaise. Ramasser les quatre autres : trois au nord du lac, une dans le nuage.",
+        "objectifs": [
+          { "type": "visiter", "carte": "lac-tose.faisselle-a-faire" },
+          { "type": "visiter", "carte": "lac-tose.lait-legance" },
+          { "type": "visiter", "carte": "lac-tose.lait-sur-le-feu" },
+          { "type": "visiter", "carte": "lac-tose.nuage-de-lait" }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Rapporter les plumes à Adieu Veau, Vache, Cochon. Prévoir du beurre, pour coller.",
+        "objectifs": [{ "type": "parler", "pnj": "ancien-voeu" }],
+        "dialogue": "veau-mieux-tard-que-jamais.e2"
+      }
+    ],
+    "recompenses": { "xp": 8450, "ble": 280, "objets": [{ "objet": "pain-au-lait-che-vitrine", "n": 3 }] }
+  }
+]

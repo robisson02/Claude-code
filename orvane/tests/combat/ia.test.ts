@@ -125,6 +125,17 @@ describe('les artisans de l\'ordinateur jouent bien', () => {
       assert.equal(dedans, type === 'sur', type + ' : fini en ' + ici);
     }
   });
+  test('ils entrent dans une zone annoncée pour bien frapper, s\'ils gardent de quoi en sortir', () => {
+    const cases: Case[] = [[5, 3], [5, 5], [4, 4], [6, 4]], miette = Sp({ id: 'miette', cm: 2, cible: 'ennemi', rayon: { min: 2, max: 6, modifiable: false }, effets: [D(3)] });
+    // Deux Pas pour entrer, un pour ressortir. À trois Pas, il resterait dedans : il jette des miettes, de loin.
+    for (const [y, frappe] of [[7, true], [5, true], [8, false]] as const) {
+      const e = mk({ artisans: [{ id: 'a', case: [5, y], comportement: 'colle', sorts: [COUP(1), miette], controle: 'ia', equipement: { ouverture: 500, victuailles: 500 } }], monstres: [cible('m', [5, 4])] });
+      e.boss = { mecanique: '', boss: 'm', phase: 1, jauges: [], annonces: [{ id: 'x', texte: '', cases, type: 'danger', tour: 2 }], consigne: '', memoire: {} } as never;
+      const evs = joue(e), ici = C(e, 'a').case!;
+      assert.equal(de(evs, 'lancer').some(l => l.sortId === 'coup'), frappe, 'parti de ' + y);
+      assert.ok(!cases.some(c => eq(c, ici)), 'fini en ' + ici);
+    }
+  });
   test('un tireur garde ses distances, un combattant de mêlée va au contact', () => {
     const fin = (comportement: 'tire' | 'colle', max: number) => {
       const e = mk({ artisans: [{ id: 'a', case: [5, 5], comportement, sorts: [COUP(max)], controle: 'ia', equipement: { ouverture: 500, pas: 1 } }], monstres: [cible('m', [5, 3])] });

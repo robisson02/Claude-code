@@ -39,6 +39,10 @@ export interface Savoir {
   interet: Float64Array;
   /** Ce que coûte le fait de finir son tour sur chaque case : nappes adverses, attaques annoncées. */
   sol: Float64Array;
+  /** La part de `sol` qui vient des attaques annoncées. Elles tombent après son tour : il peut frapper de là, puis s'en aller. */
+  annonce: Float64Array;
+  /** Pas à faire pour sortir des cases annoncées ; 0 ailleurs. */
+  sortie: Int16Array;
   /** Pas à faire pour toucher l'ennemi le plus proche. */
   marche: Int16Array;
   fragile: Acteur | null;
@@ -148,13 +152,13 @@ export function decalages(zone: ZoneSort, direction: number): Int8Array {
 // Le savoir du moment
 // ---------------------------------------------------------------------------------------------------------------------
 
-let qui = new Int16Array(0), vue = new Uint8Array(0), murs = new Uint8Array(0), sol = new Float64Array(0), marche = new Int16Array(0), file = new Int32Array(0);
+let qui = new Int16Array(0), vue = new Uint8Array(0), murs = new Uint8Array(0), sol = new Float64Array(0), annonce = new Float64Array(0), sortie = new Int16Array(0), marche = new Int16Array(0), file = new Int32Array(0);
 let interet = new Float64Array(64);
 
 export function savoirDe(etat: Etat, c: Acteur): Savoir {
   const { largeur, hauteur } = etat.carte, n = largeur * hauteur;
   if (qui.length !== n) {
-    qui = new Int16Array(n); vue = new Uint8Array(n); murs = new Uint8Array(n); sol = new Float64Array(n); marche = new Int16Array(n); file = new Int32Array(n);
+    qui = new Int16Array(n); vue = new Uint8Array(n); murs = new Uint8Array(n); sol = new Float64Array(n); annonce = new Float64Array(n); sortie = new Int16Array(n); marche = new Int16Array(n); file = new Int32Array(n);
   }
   qui.fill(0);
   for (let y = 0, i = 0; y < hauteur; y++) for (let x = 0; x < largeur; x++, i++) murs[i] = terrainXY(etat.carte, x, y) === 'sol' ? 0 : 1;
@@ -171,7 +175,7 @@ export function savoirDe(etat: Etat, c: Acteur): Savoir {
   allies.push(c);
   if (interet.length < tous.length) interet = new Float64Array(tous.length * 2);
   const v: Savoir = {
-    etat, c, largeur, hauteur, k: Math.max(0.5, courbe('D', c.niveau) / COUP_DE_BASE), tous, qui, vue, murs, ennemis, allies, interet, sol, marche, fragile: null, regle: null,
+    etat, c, largeur, hauteur, k: Math.max(0.5, courbe('D', c.niveau) / COUP_DE_BASE), tous, qui, vue, murs, ennemis, allies, interet, sol, annonce, sortie, marche, fragile: null, regle: null,
     prudence: Math.max(0, Math.min(1, (PATIENCE.courage - etat.manche) / (PATIENCE.courage - PATIENCE.prudence))),
     menaces: ennemis.map(e => {
       const rayon = porteeDegats(e), sonne = etatDe(e, 'etourdi') !== null;
@@ -212,6 +216,7 @@ function noterInteret(v: Savoir): void {
 function noterSol(v: Savoir): void {
   const { etat, c } = v;
   v.sol.fill(0);
+  v.annonce.fill(0);
   for (const o of etat.sol) {
     if ((o.quoi !== 'nappe' && o.quoi !== 'case-speciale') || (!o.effets.length && !o.aspect?.startsWith('danger'))) continue;
     const poseur = etat.combattants.find(k => k.id === o.poseur);
@@ -225,19 +230,24 @@ function noterSol(v: Savoir): void {
     if (o.aspect?.startsWith('danger')) prix = Math.max(prix, 10 * v.k);
     for (const k of o.cases) v.sol[k[1] * v.largeur + k[0]]! += prix;
   }
-  if (!etat.boss || c.camp !== 'artisans') return;
+  if (!etat.boss?.annonces.length || c.camp !== 'artisans') return;
   // Une attaque annoncée vaut mieux qu'on perde son tour à l'éviter.
   const grave = Math.max(25 * v.k, maxVictuailles(c) * 0.6);
-  const ajouter = (cases: readonly Case[], prix: number) => { for (const k of cases) if (k[0] >= 0 && k[1] >= 0 && k[0] < v.largeur && k[1] < v.hauteur) v.sol[k[1] * v.largeur + k[0]]! += prix; };
-  const dedans = (k: Case) => k[0] >= 0 && k[1] >= 0 && k[0] < v.largeur && k[1] < v.hauteur, sures: Case[] = [];
+  const dedans = (k: Case) => k[0] >= 0 && k[1] >= 0 && k[0] < v.largeur && k[1] < v.hauteur, sures: Case[] = [], tranquilles: Case[] = [];
   for (const a of etat.boss.annonces) {
-    if (a.type === 'danger') ajouter(a.cases, grave);
+    if (a.type === 'danger') for (const k of a.cases.filter(dedans)) v.annonce[k[1] * v.largeur + k[0]]! += grave;
     if (a.type === 'sur') sures.push(...a.cases.filter(dedans));
   }
-  if (!sures.length) return;
-  // Partout ailleurs, c'est grave ; un peu moins près d'un abri : trop loin pour ce tour, on marche quand même vers lui.
-  distancesMarche(v, v.marche, sures);
-  for (let i = 0; i < v.sol.length; i++) { const d = v.marche[i]!; if (d) v.sol[i]! += grave * (0.7 + 0.03 * Math.min(10, d)); }
+  if (sures.length) {
+    // Partout ailleurs, c'est grave ; un peu moins près d'un abri : trop loin pour ce tour, on marche quand même vers lui.
+    distancesMarche(v, v.marche, sures);
+    for (let i = 0; i < v.sol.length; i++) { const d = v.marche[i]!; if (d) v.annonce[i]! += grave * (0.7 + 0.03 * Math.min(10, d)); }
+  }
+  for (let i = 0; i < v.sol.length; i++) {
+    v.sol[i]! += v.annonce[i]!;
+    if (!v.annonce[i] && !v.murs[i] && !v.qui[i]) tranquilles.push([i % v.largeur, Math.floor(i / v.largeur)]);
+  }
+  distancesMarche(v, v.sortie, tranquilles);
 }
 /** Remplit `dist` avec les Pas à faire pour atteindre les cases de départ (on traverse les combattants). */
 export function distancesMarche(v: Savoir, dist: Int16Array, departs: readonly Case[]): void {

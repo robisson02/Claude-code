@@ -1,0 +1,42 @@
+[
+  {
+    "id": "poisson-lune-de-miel",
+    "nom": "Poisson-lune de miel",
+    "metier": "pecheur",
+    "niveau": 114,
+    "objet": "miel-de-lune",
+    "dessin": "poisson-lune-de-miel",
+    "repousse": 390,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "pic-de-glycemie",
+    "nom": "Pic de glycémie",
+    "metier": "saunier",
+    "niveau": 116,
+    "objet": "sucre-des-sommets",
+    "dessin": "pic-de-glycemie",
+    "repousse": 390,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "noix-de-cocotte",
+    "nom": "Noix de cocotte",
+    "metier": "cueilleur",
+    "niveau": 118,
+    "objet": "lait-de-cocotte",
+    "dessin": "noix-de-cocotte",
+    "repousse": 390,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "vanillier-sous-le-vent",
+    "nom": "Vanillier sous-le-vent",
+    "metier": "bucheron",
+    "niveau": 120,
+    "objet": "vanille-decoiffee",
+    "dessin": "vanillier-sous-le-vent",
+    "repousse": 400,
+    "quantite": [1, 3]
+  }
+]

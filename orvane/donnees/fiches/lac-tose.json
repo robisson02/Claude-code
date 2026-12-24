@@ -1,0 +1,400 @@
+{
+  "zone": "lac-tose",
+  "sousTitre": "Un matin blanc, un lac tiède, et quelqu'un qui te demande ce qui te ferait plaisir",
+  "arrivee": "On dirait un matin qui a oublié de finir. Le lait clapote sous les planches, ça sent le beurre frais, et les voix arrivent comme à travers une serviette. « Bonjour ! », dit quelqu'un dans la brume. Tu réponds. C'était un canard.",
+  "style": "lac",
+  "flancs": "lac-tose-fromage-frais",
+  "sbires": ["blisterique", "promo-flash", "fil-d-attente"],
+
+  "monstres": {
+    "caille-man": {
+      "texte": "Une bûche blanche flotte sur le lait. Elle a deux yeux. Tout à l'heure, elle était plus loin.",
+      "repliques": ["(Il ne bouge pas. Il est plus près, c'est tout.)"],
+      "sorts": [
+        "Moulé à la louche | 3 cm : degats + si blessee : degats 0.6 | Il referme la mâchoire avec délicatesse. Sous la moitié de tes Victuailles, il serre beaucoup plus fort.",
+        "Entre deux laits | 2 cm, soi, relance 3 : derobe 2t + +2 pas 2t | Il plonge : invisible jusqu'à son prochain tour, avec 2 Pas de plus pour ressortir à côté de toi. Profites-en pour te refaire une santé.",
+        "Sang-froid | 3 cm, contact, travers 1, relance 2 : degats 0.5 + retire 1 pas | Un froid de laiterie, sur trois cases de large : 1 Pas de moins. Un repas, ça se conserve au frais."
+      ]
+    },
+    "lait-mure": {
+      "texte": "Il passe ses nuits à regarder les gens, avec des yeux comme des soucoupes. Il voudrait dire bonjour. Il ne sait pas comment on fait.",
+      "repliques": ["(Il te regarde. Il te regarde encore. C'est long.)"],
+      "sorts": [
+        "Regard blanc | 3 cm, 1-5 : degats | Il te fixe jusqu'à ce que ça fasse mal. Ça va assez vite.",
+        "Grands yeux | 2 cm, 1-6, cible ennemi, relance 2 : retire 1 cm | Qu'est-ce qu'il te veut ? Le temps de te le demander, tu as perdu 1 CM.",
+        "Drap de brume | 3 cm, 2-5, croix 1, relance 3 : pose nappe croix 1 2t debut : aveugle 2 1t | Une croix de brume, pour deux tours. Qui y commence son tour ne vise plus à plus de 2 cases : garde de quoi te battre de près.",
+        "Lait-gère comme l'air | 1 cm, 2-5 sans-vue, cible caseLibre, relance 2 : bond | Il passe à travers les rochers, les murs et les conversations."
+      ]
+    },
+    "lait-viathan": {
+      "texte": "Le serpent du lac. Il monte, il monte, et si personne ne le surveille, il déborde.",
+      "repliques": ["Ne me quitte pas des yeux. … Trop tard."],
+      "sorts": [
+        "Coup de queue | 3 cm : degats | Il a beaucoup de queue. Il s'en sert.",
+        "Raz-de-lait | 3 cm, 2-4 ligne, travers 1, relance 2 : degats 0.6 + pousse 2 | Une vague de trois cases de large, qui balaie tout à 2 cases de là. Contre un rocher, on s'écrase.",
+        "Moustache de lait | 2 cm, contact, relance 2 : degats 0.4 + enracine 1t | Il t'enroule : un tour sans marcher, et une belle moustache blanche.",
+        "Vite débordé | 2 cm, soi, relance 2 : pose fournee croix 1 1t : degats 1.2 | Le lait monte. Au début de son prochain tour, ça déborde ici, une case tout autour. Ne le quitte pas des yeux : quitte-le tout court."
+      ]
+    },
+    "burrataureau": {
+      "texte": "Tout rond, tout blanc, très susceptible. Il a le cœur tendre. C'est pour ça qu'il fonce.",
+      "repliques": ["Qui a dit « mou » ?"],
+      "sorts": [
+        "Corne d'abondance | 3 cm : degats | Dedans, il y a de la crème. Mais d'abord, il y a la corne.",
+        "Voir blanc | 2 cm, 1-6, cible ennemi, relance 3, priorite 2 : marque 25 2t | Il gratte le beurre du sabot, et il te montre aux autres : pendant deux tours, ils te visent tous, et tu prends 25 % de dégâts en plus.",
+        "Prendre par les cornes | 3 cm, contact, relance 2 : degats 0.7 + pousse 3 | Il t'envoie à 3 cases. S'il y a un arbre avant, c'est l'arbre qui te reçoit, et ça fait plus mal. Regarde derrière toi."
+      ]
+    },
+    "baba-yaourt": {
+      "texte": "Elle habite un pot sur deux pattes de poule. Elle a une cuillère pour chacun, et tu n'es pas sur la liste.",
+      "repliques": ["Une cuillère pour… Non. Pas toi."],
+      "sorts": [
+        "Sur les doigts | 3 cm, 1-2 : degats | Un coup de cuillère en bois, très sec. Elle a élevé onze enfants : elle ne regarde même plus.",
+        "« Une cuillère pour… » | 3 cm, soi, rond 3, allies, relance 2 : soin 0.6 | Elle appelle ses amis par leur nom. Tous ceux qui sont à trois cases ou moins reprennent des Victuailles.",
+        "Ferments actifs | 3 cm, 1-4, relance 3 : pose nappe croix 1 2t debut : soin 0.5 | Une flaque de yaourt, pour deux tours. Ses amis qui y commencent leur tour se soignent : pousse-les dehors.",
+        "Opercule | 2 cm, 1-2, relance 3 : silence 1t | Elle te colle son couvercle sur la bouche : pendant un tour, plus rien que ton Coup d'outil. Elle avait léché le dessous d'abord."
+      ]
+    },
+    "cygne-exterieur-de-richesse": {
+      "texte": "Il a le beurre, l'argent du beurre, et une opinion sur tes sabots.",
+      "repliques": ["On touche avec les yeux."],
+      "sorts": [
+        "Perle fine | 3 cm, 1-5 : degats | Il en a de plus grosses. Celle-là, c'est pour tous les jours.",
+        "Collier de perles | 4 cm, 1-6, relance 2 : degats + rebond x2 2 60% | Le fil casse : la perle te touche, puis rebondit sur deux autres cibles, à 2 cases au plus. Garde tes distances, même avec tes amis.",
+        "Étaler son beurre | 2 cm, 1-4 ligne, relance 2 : pose nappe ligne 3 2t entree : retire 1 pas | Il tartine quatre cases, tout droit, pour deux tours. Y entrer coûte 1 Pas, et beaucoup de dignité.",
+        "Se hausser du col | 2 cm, soi, relance 3, priorite 2 : +2 rayon 2t + +20% degats 2t | Il se dresse : 2 cases de portée et 20 % de dégâts en plus, jusqu'à la fin de son prochain tour. De là-haut, il ne te voit presque plus."
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "Une brique de lait haute comme une tour. Dedans, les vœux attendent au frais, par ordre d'arrivée : un poney, trois poneys, « que dimanche dure », et encore un poney.",
+    "titre": "Lait-gende vivante",
+    "salles": [
+      "« Ouverture facile », c'est écrit. Autour, il y a des traces d'ongles, de dents, et d'un tournevis.",
+      "Quelqu'un a suivi la consigne. Tout ce qui était posé est au plafond, et ça retombe.",
+      "On y tient la même conversation depuis six mois. Elle est encore très fraîche."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "E2 rideau1",
+    "pieces": {
+      "toque": "bonnet uni | On le met dans un sens, puis dans l'autre. C'est pareil. On vérifie quand même.",
+      "tablier": "gilet ruban | Gonfler d'abord, paniquer ensuite. En cas de petite faim, c'est de la crème.",
+      "medaille": "medaille ruban | Pour services rendus à la crème. Elle se porte à gauche, et au frais.",
+      "bague": "anneau bouton | Un petit rien, pour le doigt. Il ne plie plus, mais qu'est-ce qu'il est beau.",
+      "ceinture": "ceinture rayures | Trente pour cent de ceinture en moins. Le pantalon, lui, n'a pas lu l'étiquette.",
+      "sabots": "souliers fleur | À minuit, elles tournent."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "S2 coupDeMaitre1",
+    "coup": "À la louche | On vise à peu près, et on sert beaucoup.",
+    "pieces": {
+      "toque": "foulard bouton | Trois tours à gauche pour le mettre. Trois tours à droite pour l'ôter, et ça fait « pop ».",
+      "tablier": "salopette uni | Il n'exauce qu'un seul vœu : s'asseoir n'importe où.",
+      "medaille": "medaille epingle | Valables jusqu'au 31 janvier. Après, ça devient gênant.",
+      "outil": "On ne pose pas de questions. On tend son bol."
+    }
+  },
+  "compagnon": { "profil": "levure2 remontant1", "texte": "Par temps sec, il plane. Par temps humide, c'est un veau en croûte." },
+
+  "objets": {
+    "ecaille-de-caille": "Elle protège de tout, jusqu'à la date indiquée sur le couvercle.",
+    "nuit-blanche": "Un flacon le soir, et tu as toute la nuit pour le regretter.",
+    "dent-de-lait": "À glisser sous l'oreiller. La souris viendra à plusieurs.",
+    "creme-coeur": "Il ne fallait pas le percer. Bon. Du pain, vite.",
+    "creme-antirides": "Elle a trois cents ans. Elle en paraît deux cent quatre-vingt-dix.",
+    "chant-du-cygne": "C'était le tout dernier. Il en donne un autre samedi.",
+    "trait-de-genie": "Juste un trait, dans le café. Après, on a des idées, et il faut les ranger.",
+    "breme-fraiche": "Une bonne cuillère dans la soupe. Elle nage un peu, et puis elle s'y fait.",
+    "riz-au-lait-sur-pied": "Il a encore les pieds dans le lait. Il ne lui manque qu'une grand-mère.",
+    "baton-de-craie-miere": "Elle écrit blanc, elle écrit gras. Les fautes s'étalent.",
+    "buche-de-bois-du-lait": "On la met au feu, et on ne la quitte plus des yeux.",
+    "paille-partout": "Elle entre dans toutes les briques. Il faut juste aspirer un peu."
+  },
+  "nouveaux": [
+    "quete | Cœur à la crème | meringue #FFF9EE #E6C9A8 | Fait main, dans un moule qui a pris un coup. C'est l'intention qui compte.",
+    "quete | Fil à couper le beurre | ficelle #E8EDF2 #8FA9BF | Les autres fils coupent les cheveux en quatre. Lui, il a choisi le beurre.",
+    "pain | Pain au lait-che-vitrine | On passe devant. On repasse. On finit par entrer.",
+    "soupe | Soupe au lait | Très douce. Ne la contrarie pas.",
+    "plat | Riz bien qui rira le dernier | donne levure | Il mijote dans son coin, sans rien dire. Il sait ce qu'il sait.",
+    "tablier | Nappe de brouillard | S2 rideau1, allure cape uni | Dedans, on ne voit rien. Surtout pas qui a renversé le verre.",
+    "outil canne-a-peche | Canne à pêche Melba | E2 levure1 | Ça mord. Et derrière, il y a de la glace."
+  ],
+
+  "pnj": {
+    "perrette": {
+      "accueil": "Attention à mon pot ! Dedans, il y a une ferme, deux étangs et un petit voyage. (Elle penche la tête pour regarder.) … Pour l'instant, c'est du lait.",
+      "libere": "(Elle regarde ses pattes. Elle regarde la marche. Elle regarde ses pattes.) Bonjour ! … À qui ai-je dit bonjour ?",
+      "bavardages": [
+        ["Tu prévois toujours tout ?", "Toujours ! Lundi, je vends le lait. Mardi, j'achète des œufs. Mercredi, j'ai des poules, jeudi, une barque, vendredi, je me lasse de la barque… (Elle s'arrête.) Quel jour sommes-nous ?"]
+      ],
+      "adieu": "Regarde où tu mets les pattes."
+    },
+    "maud-zarella": {
+      "accueil": "(Un soupir.) Bonjour. Ne me souris pas, s'il te plaît. Je n'ai pas de quoi rendre.",
+      "libere": "Le génie m'a renvoyé mon ancien sourire. (Elle l'essaie.) Il a un peu rétréci. Je le garde pour les visites.",
+      "bavardages": [
+        ["Doux ou salé, ton beurre ?", "Doux, quand je commence à le battre. (Un soupir.) Salé, quand je finis."]
+      ],
+      "adieu": "(Partir sans sourire. C'est dur.)"
+    },
+    "phil-acouper-lebeurre": {
+      "accueil": "La roue ? Pas moi. L'eau chaude ? Pas moi non plus. Le fil à couper le beurre ? (Il devient tout rouge.) … Moi.",
+      "libere": "La brume s'est levée ! (Tout le port l'applaudit.) Non, non. Ça, ce n'est pas moi.",
+      "bavardages": [
+        ["Sur quoi travailles-tu ?", ["Sur un tire-bouchon, pour la Brique. Elle a trois bouchons, et ils comptent les coups, pas leur force.", "> Et une fois ouverts ?", "Le génie rentre se cacher dedans, tout penaud, et là, il ne mousse plus. (Il rougit.) Le mot « penaud » : pas moi."]]
+      ],
+      "adieu": "Au revoir ! … Ce n'est pas de moi."
+    },
+    "aude-vaisselle": {
+      "accueil": "(Elle lave, elle rince, elle pose.) Attention, c'est mouillé. Essuyer, ce n'est pas moi : c'est mon frère.",
+      "libere": "Avec ce soleil, ça sèche tout seul. (Les poings sur les hanches, elle le regarde se lever.) En voilà un qui est à l'heure.",
+      "bavardages": [
+        ["À qui sont toutes ces faisselles ?", "À tout le monde. Et c'est le tour de personne. (Elle lave, elle rince, elle pose.) Alors, c'est le mien."]
+      ],
+      "adieu": "Ce soir, je mange avec les doigts."
+    },
+    "jean-voeux": {
+      "accueil": "(Il te voit. Il voit ton sac.) J'en veux ! … Qu'est-ce que c'est ?",
+      "libere": "« Un petit vœu, pour la route ? », m'a dit le génie, à travers le bouchon. J'ai répondu : « Non, merci. » (Il monte sur son tabouret.) J'ai dit NON, MERCI !",
+      "bavardages": [
+        ["Comment devient-on gardien ?", "On m'a demandé : « Un tabouret ? » J'ai dit : « J'en veux ! » (Il s'assied.) Le reste était livré avec."],
+        ["Que valent les vœux du génie ?", ["Quatre tours de bonheur, deux tours à l'envers. Dis plutôt « non, merci » : il a si peu l'habitude qu'il te donne un bouclier.", "> Quelqu'un lui a déjà dit non ?", "Une petite dame, avec un panier. Il lui a offert trois vœux. Elle lui a offert une tartine. (Il ferme les yeux.) … J'en voulais."]]
+      ],
+      "adieu": "(Refermer ton sac.)"
+    },
+    "veau": {
+      "nom": "Le veau", "titre": "premier vœu sur trois", "carte": "compte-pour-du-beurre", "dessin": "veau-l-au-vent", "quand": "quete chapitre encours e2",
+      "accueil": "(Il a une glace. Il t'en propose un coin.)"
+    },
+    "compagnon-du-tour": { "carte": "peau-du-lait", "quand": "quete chapitre encours e3", "accueil": "Au secours ! S'il vous plaît !" },
+    "thor-chon": {
+      "nom": "Le frère d'Aude", "titre": "absent depuis deux minutes", "carte": "nuage-de-lait", "dessin": "merlanceur h", "quand": "quete c-est-toujours-les-memes encours e2",
+      "accueil": "Chut. On me sert."
+    },
+    "frere-et-soeur": {
+      "nom": "Thor Chon", "titre": "essuie", "carte": "faisselle-a-faire", "dessin": "merlanceur h", "quand": "quete c-est-toujours-les-memes faite",
+      "accueil": "(Elle lave. Il essuie. Elle lave. Il essuie. Ils ne se disent rien. Ça a l'air très agréable.)",
+      "adieu": "(Reposer une faisselle, sans bruit.)"
+    },
+    "lotus": {
+      "nom": "Un gros lotus", "titre": "bouche cousue", "carte": "lait-legance", "dessin": "lac-tose-lotus-et-bouche-cousue", "quand": "quete perdre-le-fil encours e1",
+      "accueil": "Mmmh. Mmmh mmh."
+    },
+    "petit-lait-viathan": {
+      "nom": "Un petit Lait-viathan", "titre": "la joue énorme", "carte": "lait-sur-le-feu", "dessin": "lait-viathan", "quand": "quete perdre-le-fil encours e2",
+      "accueil": "(Il garde la bouche bien fermée.)"
+    },
+    "ancien-voeu": {
+      "nom": "Un veau", "titre": "n'est plus un vœu", "carte": "adieu-veau-vache-cochon", "dessin": "veau-l-au-vent", "quand": "quete chapitre faite",
+      "accueil": "On habite chez Perrette ! Elle a une seule chaise, alors on a rapporté les nôtres.",
+      "adieu": "Passe le bonjour aux autres."
+    }
+  },
+
+  "chapitre": {
+    "resume": "Perrette a fait trois vœux, et elle les a eus : un veau, une vache, un cochon. Puis le contrat s'est retourné, comme une crêpe. Maintenant, c'est la vache qui a une Perrette.",
+    "offre": [
+      "> Où cours-tu comme ça ?",
+      "Porter son lait à la vache ! (Elle s'arrête. Elle réfléchit.) … Oui. Je l'ai dit dans le bon sens.",
+      "> D'habitude, c'est plutôt l'inverse.",
+      "C'était l'inverse ! Un génie m'offrait trois vœux, j'ai dit oui aux trois : un veau, une vache, un cochon. Pendant quatre jours, je les ai eus. (Elle remet son pot d'aplomb.) Depuis hier, c'est eux qui m'ont.",
+      "> Ils sont méchants ?",
+      "Adorables ! Ils disent merci. Ils croient que c'est ça, la vie. Moi, je n'ai pas le cœur de leur expliquer. … Toi, tu leur dirais ? Gentiment ?",
+      "> Je leur dirai. Gentiment.", "> Dire quoi ? À un cochon ?"
+    ],
+    "tot": "J'ai prévu de te demander quelque chose ! Mais c'est prévu pour plus tard.",
+    "encours": "J'ai prévu ce que je ferai quand ce sera fini. J'ai même prévu la semaine d'après. (Le lait clapote.) Il ne manque plus que la fin.",
+    "etapes": [
+      { "faire": ["visiter compte-pour-du-beurre", "tuer caille-man x2"], "texte": "À Compte-pour-du-Beurre, trois chaises longues, au bord du lac. Deux bûches blanches s'en approchent, sans se presser. Ce ne sont pas des bûches." },
+      { "faire": "parler veau", "texte": "Annoncer gentiment au veau, à la vache et au cochon que la partie agréable est terminée. Respirer un grand coup avant.",
+        "dit": [
+          "(Trois chaises longues. Un cochon lit le journal. Une vache prend le soleil. Un petit veau trottine vers toi, une glace dans la bouche.) C'est toi, la Perrette du soir ?",
+          "> Non. Il faut que je vous dise. Vous êtes des vœux.",
+          "(Le journal s'abaisse. La vache ôte ses lunettes.) Des vœux ? … Comme sur les cartes ?",
+          "> Comme sur les contrats. La partie agréable est finie.",
+          "Ah. (Sa glace fond.) C'était laquelle ?",
+          "> Les chaises longues. Les glaces. Perrette qui court.",
+          "Oh, ça ! (Il est très soulagé.) Nous, on croyait que c'était d'être tous les trois.",
+          "> (Ne rien trouver à répondre.)",
+          "(La vache a compris. Elle plie les chaises. Elle essuie le museau du petit.) Si on rentre dans la Brique, Perrette est libre ? … Alors, on y va.",
+          "> Vous n'êtes pas obligés.",
+          "(Il prend la queue de la vache entre ses dents. Le cochon prend la sienne. Ils s'en vont à la file.) Dis-lui que c'était bien. Toute la partie.",
+          "> (Les regarder partir. Retrousser tes manches.)"
+        ] },
+      { "faire": "parler compagnon-du-tour", "texte": "Au milieu de La Peau du Lait, un rocher appelle au secours. C'est le Compagnon : il avait souhaité marcher sur le lac, sans demander jusqu'à quand.",
+        "dit": [
+          "(Un rocher. Dessus, le Compagnon, trempé, les bras en l'air. Au bout des bras, ses chaussettes. Sèches.) J'ai MARCHÉ sur le LAC ! Quatre heures ! C'était magnifique !",
+          "> Et maintenant ?",
+          "Ça s'est inversé. C'est le lac qui m'a marché dessus.",
+          "> C'est la peau du lait. Elle porte. Tout le monde y marche.",
+          "(Il regarde tes sabots. Il regarde le lac, dessous, qui ne dit rien.) … Depuis quand ?",
+          "> Depuis toujours.",
+          "J'ai signé un contrat pour ÇA ? (Il descend. Il tâte. Ça porte.) Fini, les vœux ! Je file aux Monts d'Or : là-haut, tout est gratuit. Gratuit, au moins, il n'y a rien à signer.",
+          "> (Le regarder s'éloigner. À pied. Sur l'eau.)"
+        ] },
+      { "faire": "parler jean-voeux", "texte": "Devant la Brique Magique, relire le contrat de Perrette avec Jean Vœux. Tout y est écrit très clairement, et en très gros. C'est bien ça, le plus vexant.",
+        "dit": [
+          "Le contrat de Perrette ? J'en ai ! (Il le déroule. Il faut tout le ponton. Les lettres sont plus hautes que toi.) « QUATRE JOURS DE BONHEUR. ENSUITE, L'INVERSE. »",
+          "> D'habitude, c'est écrit en tout petit.",
+          "C'est ce qu'ils disent tous. Ils cherchent les petites lignes, à genoux, avec une loupe. (Il tapote du sabot un E géant.) À genoux sur les grandes.",
+          "> Et ce vieux rouleau, là ?",
+          "Le tout premier client. Un seul vœu : « NE JAMAIS M'ÉTEINDRE. » En échange : « AVOIR TOUJOURS FROID. » (Il hausse les épaules.) Il n'avait pas lu non plus. Regarde, il a signé en zigzag.",
+          "> (Regarder au sud. Un zigzag n'y bouge pas.)",
+          "(Il décroche de son cou une très longue paille.) Avec ça, on entre dans la Brique. Tout le monde en a envie, personne n'ose demander. … Tu en veux ?",
+          "> J'en veux ! {donner paille-partout}"
+        ] },
+      { "faire": "donjon", "texte": "Entrer dans la Brique Magique, répondre « non merci » à tout ce qu'on t'offre, et renfermer l'Al-Djinn chez lui en faisant sauter ses trois bouchons." }
+    ],
+    "rendue": [
+      "Plus de contrat ! Plus de génie ! J'avais prévu une fête. (Elle regarde trois bols, trois verres, un journal.) … C'est grand, une maison, quand on a fini de courir.",
+      "> Tu leur as dit adieu ?",
+      "Adieu veau, adieu vache, adieu cochon. Dans l'ordre. J'avais prévu de pleurer jeudi. (Elle renifle.) Je suis en avance. (On frappe à la porte : trois coups, à trois hauteurs différentes.)",
+      "> Tu attendais quelqu'un ?",
+      "Non. (Elle ouvre. Un veau, une vache, un cochon. Cette fois, personne ne les a souhaités : ils sont venus.) … Ça, je ne l'avais pas prévu.",
+      "> (Rentrer les chaises longues.)"
+    ]
+  },
+  "secondaires": [
+    {
+      "niveau": 64,
+      "offre": [
+        "> Pourquoi soupires-tu ?",
+        "J'avais souhaité des clients aimables. Je les ai. (Un soupir.) Ils me sourient toute la journée. En échange, j'ai donné mon sourire à moi. Alors, je n'ai jamais de quoi rendre.",
+        "> Et si on t'en trouvait un autre ?",
+        "On a essayé. Les grimaces, les chatouilles, un clown. (Un soupir.) Le clown est reparti en larmes. C'est mon meilleur client, maintenant.",
+        "> J'ai trois idées.", "> Un soupir, ça a son charme."
+      ],
+      "tot": "(Un soupir.) Il te manque encore quelques blagues.",
+      "encours": "Ne te donne pas de mal pour moi. (Un soupir.) Enfin. Si tu t'en es déjà donné, ne le gâche pas.",
+      "etapes": [
+        { "faire": "rapporter creme-coeur x3 a aude-vaisselle", "texte": "Une blague, un bouquet, et un fromage en forme de cœur. Pour le fromage : trois Crèmes-cœurs de Burrataureau, et le moule d'Aude Vaisselle, à La Faisselle à Faire.",
+          "attend": "Un moule en cœur, j'en ai un. (Elle lave, elle rince, elle pose.) Il me faut trois Crèmes-cœurs pour mettre dedans.",
+          "dit": [
+            "Un moule en cœur ? J'en ai un. (Elle cherche, derrière quatorze piles.) Voilà. Il a pris un coup, un jour où je pensais à mon frère.",
+            "> Ça ressemble encore à un cœur.",
+            "Ça dépend par où on le tient. (Elle verse, elle tasse, elle démoule.) C'est l'intention qui compte.",
+            "> (L'emporter à deux mains.) {donner coeur-a-la-creme}"
+          ] },
+        { "faire": "rapporter coeur-a-la-creme a maud-zarella", "texte": "À La Grande Motte de Beurre, essayer la blague, le bouquet et le cœur. Un seul des trois marchera. Ce n'est pas la blague.",
+          "dit": [
+            "(Un soupir.) Vas-y. Je te préviens : je connais toutes les blagues, et j'ai déjà douze vases.",
+            ">! (Raconter celle des deux yaourts.) | (Elle écoute jusqu'au bout. Elle écoute encore un peu après.) … C'est fini ? | (Hélas, oui.)",
+            "> (Offrir le cœur.)",
+            ">! (Offrir le bouquet de crèmes fleurettes.) | Elles sont très jolies. (Un soupir. Elle sort le treizième vase.) | (Compter les vases. Changer d'idée.)",
+            "C'est un cœur ? (Elle penche la tête. Elle le retourne.) Et dans ce sens-là, c'est… (Quelque chose bouge, au coin de sa bouche.) … c'est un DERRIÈRE !",
+            "> C'était un cœur, en partant.",
+            "(Elle rit. Tout le port se retourne. Une motte tombe de l'étagère, et ça la reprend.) Ce n'est pas celui que j'ai donné. C'en est un NEUF !",
+            "> (Lui sourire. Elle a de quoi rendre.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 63,
+      "offre": [
+        "> Tout ça est propre, non ?",
+        "Propre, oui. Sec, non. (Elle lave, elle rince, elle pose.) Je lave, mon frère essuie. Il est parti chercher un torchon. « Deux minutes », il a dit.",
+        "> Il y a longtemps ?",
+        "Sept ans. (Elle lave, elle rince, elle pose.) Je ne m'assieds pas. Si je m'assieds, c'est que j'attends.",
+        "> Je vais le chercher.", "> Ça sèche aussi tout seul."
+      ],
+      "tot": "(Elle lave, elle rince, elle pose.) Plus tard. Là, j'ai les mains dans l'eau.",
+      "encours": "Deux minutes, ça dépend de qui les compte. (Elle lave, elle rince, elle pose.) Et de qui fait la vaisselle.",
+      "etapes": [
+        { "faire": ["visiter nuage-de-lait", "tuer lait-mure x3"], "texte": "Le frère est parti vers Le Nuage de Lait. Trois Lait-mures y regardent passer les gens, sans jamais cligner des yeux. Les prier de regarder ailleurs." },
+        { "faire": "parler thor-chon", "texte": "Au milieu du nuage, quelqu'un tend une tasse, très poliment. Ça doit être lui.",
+          "dit": [
+            "(Il tend sa tasse. Au-dessus, un nuage verse. La tasse déborde dans la soucoupe, la soucoupe déborde dans le lac.) Chut. On me sert.",
+            "> Depuis quand ?",
+            "Deux minutes. Il m'a proposé du lait, pour mon thé. J'ai dit : « Juste un nuage. » (Il lève les yeux.) C'en est un gros.",
+            "> Tu pourrais lui dire stop.", ">! Il est bon, au moins ? | Le thé ? Je n'en sais rien. J'attends qu'il ait fini de servir. | On peut aussi dire stop.",
+            "À quelqu'un d'aussi gentil ?",
+            "> Ta sœur t'attend depuis sept ans.",
+            "Sept… (Il devient tout blanc. Ici, ça ne se voit pas beaucoup.) … Stop. S'il vous plaît. (Une dernière goutte. Ploc.) C'était si simple ?",
+            "> (Prendre le torchon. Il goutte.)"
+          ] },
+        { "faire": "parler aude-vaisselle", "texte": "Ramener le frère et le torchon à La Faisselle à Faire. Marcher un peu derrière.",
+          "dit": [
+            "(Elle le voit. Elle lave. Elle rince. Elle ne pose pas.) … Tu as le torchon ?",
+            "> (Le tendre.)",
+            "(Sept ans sous un nuage. Elle le tord. Ça coule longtemps.) On n'essuiera rien avec ça. Il faut d'abord qu'il sèche.",
+            "> Ça prendra combien de temps ?",
+            "(Elle le suspend. Elle regarde la pile. Elle regarde son frère. Et pour la première fois depuis sept ans, elle s'assied.) … Deux minutes.",
+            "> (S'asseoir aussi.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 66,
+      "offre": [
+        "> Qu'est-ce que tu cherches ?",
+        "J'ai perdu le fil. (Il lève la main.) Ne ris pas : tout le monde rit. Le fil à couper le beurre ! Ma seule idée en cinquante ans !",
+        "> Tu ne peux pas en refaire un ?",
+        "J'ai essayé avec du fil de l'eau. Avec du fil du temps. Avec du fil à retordre. (Il montre un beurre en tire-bouchon.) Rien n'y fait. Quelque chose a mordu, et tout est parti dans le lac.",
+        "> Je vais voir ce qui dépasse.", "> Une petite cuillère, ça marche aussi."
+      ],
+      "tot": "« Trop tôt » : ce n'est pas de moi. Mais c'est vrai.",
+      "encours": "Ce matin, tout le port tartine à la pelle. (Il ferme les yeux.) La pelle : pas moi.",
+      "etapes": [
+        { "faire": "parler lotus", "texte": "À Lait-Légance, un bout de ficelle dépasse d'un gros lotus bien fermé. Tirer dessus. Doucement : ici, on ne sait jamais à qui c'est.",
+          "dit": [
+            "Mmmh. Mmmh mmh. (Il est cousu, à la ficelle rouge et blanche. Un bout dépasse.)",
+            "> (Tirer tout doucement.)",
+            "(Il se découd. Il ouvre la bouche. Il respire à fond.) ALORS ! Maud a échangé son sourire ! Jean Vœux parle à son tabouret ! Le frère d'Aude boit du thé ! Et le petit du Lait-viathan a une dent qui bouge, et devine qui a pris le FIL !",
+            "> Où est-il ?",
+            "Au Lait sur le Feu, la joue au chaud ! Et je n'ai pas fini ! Sous la peau du lac, il y a la toute première goutte, sous cloche, avec une étiquette : « Ne pas finir » ! Et Perrette, figure-toi que Perrette…",
+            "> (Recoudre. Vite.)"
+          ] },
+        { "faire": "parler petit-lait-viathan", "texte": "Au Lait sur le Feu, retrouver le petit Lait-viathan à la joue énorme. Tirer encore plus doucement.",
+          "dit": [
+            "(Deux fils lui sortent de la bouche. L'un brille. L'autre frise.)",
+            ">! (Tirer celui qui frise.) | (C'est sa moustache. Il éternue. Tu te retrouves douze pas plus loin, avec du lait plein les oreilles.) | (Revenir. Attraper l'autre.)", "> (Suivre celui qui brille.)",
+            "(Il est noué autour d'une dent qui bouge. À l'autre bout, il y a un caillou. Il devait jeter le caillou. Il ne l'a pas jeté.)",
+            "> Tu veux que je le fasse ?",
+            "(Il réfléchit. Il ouvre la bouche. Puis il tape trois fois de la queue : on compte jusqu'à trois.)",
+            "> D'accord. Un… deux… (Tirer.)",
+            "(Plop. Il rouvre un œil. Il attendait « trois ». Il passe la langue dans le trou. Il la repasse. Il te regarde comme si tu avais inventé quelque chose.)",
+            "> (Lui laisser la dent.) {donner fil-a-couper-le-beurre}"
+          ] },
+        { "faire": "rapporter fil-a-couper-le-beurre a phil-acouper-lebeurre", "texte": "Rapporter le fil à Phil Acouper-Lebeurre, et lui raconter à quoi il a servi.",
+          "dit": [
+            "Tout droit ! Tout fin ! (Il le prend à deux mains. Il doit s'asseoir.) Il n'a rien. Mais que faisait-il ?",
+            "> Il arrachait une dent de lait.",
+            "Une DENT ? Avec du FIL ? (Il sort un carnet. Il écrit.) « Fil à arracher les dents. Inventeur… » (Il lève la tête.) Comment s'appelle-t-il ?",
+            "> Il est parti montrer son trou à tout le monde.",
+            "« Inventeur : un petit, très courageux. » (Il souffle sur l'encre.) Voilà. C'est à son nom. … Bon. Qui veut du beurre ?",
+            "> (S'écarter. Tout le port arrive.)"
+          ] }
+      ]
+    },
+    {
+      "titre": "Veau mieux tard que jamais", "donneur": "ancien-voeu", "niveau": 67,
+      "resume": "Le veau n'est plus un vœu : il est à lui tout seul, et ses ailes feuilletées sont parties au vent. Il aimerait bien les ravoir. Ce n'est pas un souhait. C'est une envie.",
+      "offre": [
+        "> Qu'est-ce que tu regardes ?",
+        "Le vent. (Sur son dos, un grand feuilleté tout déplumé.) Quand j'étais un vœu, j'avais des ailes. Maintenant, je suis un veau, et elles sont parties, feuille par feuille.",
+        "> Tu voudrais les ravoir ?",
+        "Ce n'est pas un VŒU ! (Il regarde derrière lui, très vite.) C'est juste une envie.",
+        "> Une envie, c'est gratuit. J'y vais.", "> On est bien aussi, par terre."
+      ],
+      "tot": "Attends que je grandisse un peu. Ou toi.",
+      "encours": "La vache dit que le vent rend toujours ce qu'il prend. Elle dit aussi qu'elle n'est pas ma mère. Mais elle me recoiffe en le disant.",
+      "etapes": [
+        { "faire": ["visiter faisselle-a-faire", "visiter lait-legance", "visiter lait-sur-le-feu", "visiter nuage-de-lait"], "texte": "Le vent a semé neuf plumes feuilletées, une par carte. Le cochon en a retrouvé cinq sans se lever de sa chaise. Ramasser les quatre autres : trois au nord du lac, une dans le nuage." },
+        { "faire": "parler ancien-voeu", "texte": "Rapporter les plumes à Adieu Veau, Vache, Cochon. Prévoir du beurre, pour coller.",
+          "dit": [
+            "(Neuf plumes, un peu de beurre. Le cochon tient l'échelle. La vache vérifie tout trois fois. Le veau recule, recule, recule encore.)",
+            "> (Retenir ton souffle.)",
+            "(Il court. Il saute. Quarante centimètres. Il retombe, et se retourne avec des yeux énormes.) Tu as VU ?",
+            "> J'ai vu.",
+            "(La vache applaudit. C'est difficile, avec des sabots.) … Tu montes ? À deux, on ira plus loin. Ça aussi, c'est une envie.",
+            "> (Monter. S'accrocher.) {donner veau-l-au-vent}"
+          ] }
+      ]
+    }
+  ],
+  "succes": { "liberee": "À vos souhaits", "bestiaire": "Lait entier", "cartes": "Au fil du lait", "panoplie": "Habit de lait-mière", "quetes": "Tout est bien qui finit lait" }
+}

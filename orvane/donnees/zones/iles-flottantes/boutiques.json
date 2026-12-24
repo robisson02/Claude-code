@@ -1,0 +1,25 @@
+[
+  {
+    "id": "iles-flottantes.etal",
+    "nom": "L'étal de Flo Tante",
+    "articles": [
+      { "objet": "pain-surprise" },
+      { "objet": "pain-de-sept-lieues" },
+      { "objet": "bouillon-de-culture" },
+      { "objet": "retour-au-four" },
+      { "objet": "pain-sulaire" },
+      { "objet": "potage-au-long-cours" },
+      { "objet": "brandade-de-pirates" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "iles-flottantes.guichet",
+    "nom": "Le guichet de Marin Gue",
+    "articles": [{ "objet": "cleramel" }],
+    "rachete": ["ressource"]
+  }
+]

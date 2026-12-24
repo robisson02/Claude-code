@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { beforeAll, describe, test } from 'vitest';
 import { combat, coupDOutil, courbe } from '../../src/combat';
+import { multiplicateurDeReference } from '../../src/combat/artisan';
 import { contenuCourant } from '../../src/donnees';
 import type { MonstreCombat } from '../../src/combat/types';
 import type { ClasseId } from '../../src/types/commun';
@@ -39,8 +40,8 @@ suite('les monstres écrits', () => {
         assert.equal(e.phase, 'fin', d.id);
         assert.deepEqual(e.avertissements, [], d.id + ' niveau ' + n);
       }
-      // Sans aucun CM, c'est un figurant de boss (cocon, tas, tonneau…) : il ne joue jamais.
-      if (!lances.size && d.sorts.length && d.cm) muets.push(d.id);
+      // Sans aucun CM, c'est un figurant de boss (cocon, tas, tonneau…) : il ne joue jamais. Planté là et sans allonge, il attend qu'on vienne : l'essai de son boss s'en charge.
+      if (!lances.size && d.cm && d.sorts.some(x => d.pas > 0 || x.rayon.max > 1)) muets.push(d.id);
     }
     assert.deepEqual(muets, [], 'ces monstres ne lancent jamais rien');
   });
@@ -65,13 +66,13 @@ suite('les boss écrits', () => {
 });
 
 suite('les outils et les pains écrits', () => {
-  test('chaque outil frappe autant de fois par tour que sa fiche le dit, à la hauteur de son niveau', () => {
+  test('chaque outil frappe autant de fois par tour que sa fiche le dit, à la hauteur de son niveau, dans les mains d\'un artisan ordinaire', () => {
     const outils = [...contenuCourant().objets.values()].filter(o => o.equipement?.outil?.attaque);
     assert.ok(outils.length > 0);
     for (const o of outils) {
       const attaque = coupDOutil(o), classe = (o.equipement!.outil as { classes?: ClasseId[] }).classes?.[0] ?? 'levainqueur', n = Math.max(o.niveau, attaque.niveau), r = Math.max(1, attaque.rayon.min);
       const sac = combat.instancierMonstre({ ...contenuCourant().monstres.values().next().value!, multiplicateurs: { victuailles: 50, degats: 1 }, conservation: {}, sorts: [] } as never, n, 'sac');
-      const e = mk({ lignes: grille(12, 12), artisans: [{ id: 'a', classe, niveau: n, case: [5, 6], sorts: [attaque], equipement: { ouverture: 900, cm: 6 } }], prets: [{ ...sac, case: [5, 6 - r] }] });
+      const e = mk({ lignes: grille(12, 12), artisans: [{ id: 'a', classe, niveau: n, case: [5, 6], sorts: [attaque], equipement: { ouverture: 900, cm: 6, affinites: { [attaque.element]: Math.round(100 * multiplicateurDeReference(n) - 100) } } }], prets: [{ ...sac, case: [5, 6 - r] }] });
       jusqua(e, 'a');
       const evs = ok(combat.lancer(e as never, 'a', attaque.id, [5, 6 - r])), v = de(evs, 'degats')[0]!.valeur, D = courbe('D', n);
       assert.ok(v > 0.3 * attaque.cm * D / 4 && v < 1.6 * attaque.cm * D, o.id + ' : ' + v + ' pour D = ' + D);

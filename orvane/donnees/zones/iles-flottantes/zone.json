@@ -1,0 +1,172 @@
+{
+  "id": "iles-flottantes",
+  "nom": "Les Îles Flottantes",
+  "sousTitre": "De la crème, des meringues, et la même journée tous les jours",
+  "niveaux": [113, 120],
+  "bloc": [-2, -2],
+  "biome": {
+    "palette": {
+      "dominante": "#FBF1DF",
+      "appui": "#F2D27A",
+      "accent": "#C46A1B",
+      "ciel": ["#9DB7EA", "#FFE2CB"],
+      "ombre": "#84759F"
+    },
+    "sols": {
+      "base": "iles-flottantes-meringue",
+      "secondaires": ["iles-flottantes-mousse-de-blancs"],
+      "chemin": "iles-flottantes-caramel",
+      "eau": "iles-flottantes-creme-anglaise"
+    },
+    "flancs": "iles-flottantes-mousse-de-blancs",
+    "decors": [
+      { "id": "iles-flottantes-cocottier", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
+      { "id": "iles-flottantes-rocher-coco", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.2 },
+      { "id": "iles-flottantes-cage-doree", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.4 },
+      { "id": "iles-flottantes-beignet-de-sauvetage", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.5 },
+      { "id": "iles-flottantes-baisers-envoles", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
+      { "id": "iles-flottantes-case-noisette", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.2 },
+      { "id": "iles-flottantes-croquembouche-d-incendie", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.4 },
+      { "id": "iles-flottantes-porte-perchoir-a-points", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 3 },
+      { "id": "iles-flottantes-phare-breton", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 4 }
+    ],
+    "lumiere": { "jour": "#FFF9EF", "soir": "#FFDCC6", "nuit": "#A8B3E6" },
+    "style": "archipel",
+    "meteo": { "type": "neige", "frequence": 0.25 }
+  },
+  "cartes": [
+    {
+      "id": "iles-flottantes.ile-legale",
+      "nom": "L'Île-Légale",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["grotte", "plage"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "On y échange des points sous la cape, à voix basse, entre gens qui assurent ne s'être jamais vus."
+    },
+    {
+      "id": "iles-flottantes.ile-limitee",
+      "nom": "L'Île-Limitée",
+      "pos": [1, 0],
+      "role": "entree-donjon",
+      "traits": ["sommet", "falaise-N"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "La plus haute de l'archipel : on n'en voit pas le bout, seulement le perchoir."
+    },
+    {
+      "id": "iles-flottantes.ile-lusion",
+      "nom": "L'Île-Lusion",
+      "pos": [2, 0],
+      "role": "sauvage",
+      "traits": ["bosquet", "rochers"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Elle n'est jamais tout à fait là où on l'a laissée, et certains de ses rochers clignent des yeux."
+    },
+    {
+      "id": "iles-flottantes.ile-desserte",
+      "nom": "L'Île Desserte",
+      "pos": [0, 1],
+      "role": "sauvage",
+      "traits": ["plage", "clairiere"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Parfaitement inhabitée, sauf par un naufragé qui a déjà mis la table pour deux."
+    },
+    {
+      "id": "iles-flottantes.ilot-central",
+      "nom": "L'Îlot Central",
+      "pos": [1, 1],
+      "role": "village",
+      "traits": ["place", "etals", "pont"],
+      "texte": "Tout le village tient sur un îlot de cuisine : on y vit coude à coude, et l'on se passe le sel par la fenêtre."
+    },
+    {
+      "id": "iles-flottantes.presqu-ile-flottante",
+      "nom": "La Presqu'Île Flottante",
+      "pos": [2, 1],
+      "role": "sauvage",
+      "traits": ["pont", "colline"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Presque une île, presque un dessert : il ne lui manque que les amandes."
+    },
+    {
+      "id": "iles-flottantes.ile-luminee",
+      "nom": "L'Île-Luminée",
+      "pos": [0, 2],
+      "role": "remarquable",
+      "traits": ["plage", "rochers"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Au bout du bout, le Phare Breton éclaire la crème la nuit et cale les estomacs le jour."
+    },
+    {
+      "id": "iles-flottantes.atoll-a-patisserie",
+      "nom": "L'Atoll à Pâtisserie",
+      "pos": [1, 2],
+      "role": "sauvage",
+      "traits": ["lac", "plage"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un anneau de meringue parfaitement plat, toujours un peu plus doré du côté du couchant."
+    },
+    {
+      "id": "iles-flottantes.archi-pelle-a-tarte",
+      "nom": "L'Archi-Pelle à Tarte",
+      "pos": [2, 2],
+      "role": "sauvage",
+      "traits": ["pont", "chemin-EO"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Huit îlots coupés en parts bien égales, sauf une, que tout le monde vise en premier."
+    }
+  ],
+  "passages": [],
+  "monstres": ["oeuf-en-neige", "meringue-volante", "caramel-eon", "flan-mant", "tor-tuile"],
+  "rares": ["barbe-a-papa"],
+  "groupes": [
+    { "composition": ["caramel-eon", "flan-mant", "flan-mant"], "poids": 3 },
+    { "composition": ["oeuf-en-neige", "tor-tuile"], "poids": 3 },
+    { "composition": ["meringue-volante", "meringue-volante", "caramel-eon"], "poids": 3 },
+    { "composition": ["oeuf-en-neige", "oeuf-en-neige"], "poids": 3 },
+    { "composition": ["meringue-volante", "meringue-volante", "flan-mant"], "poids": 3 },
+    { "composition": ["oeuf-en-neige", "caramel-eon", "caramel-eon"], "poids": 3 },
+    { "composition": ["flan-mant", "tor-tuile", "tor-tuile", "tor-tuile", "tor-tuile"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["oeuf-en-neige", "meringue-volante", "caramel-eon", "flan-mant", "flan-mant"], "poids": 3, "brigadeMin": 2 },
+    {
+      "composition": ["oeuf-en-neige", "meringue-volante", "meringue-volante", "caramel-eon", "tor-tuile"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["oeuf-en-neige", "meringue-volante", "caramel-eon", "caramel-eon", "flan-mant", "tor-tuile"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["oeuf-en-neige", "oeuf-en-neige", "meringue-volante", "flan-mant", "tor-tuile", "tor-tuile"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["oeuf-en-neige", "flan-mant", "tor-tuile", "tor-tuile", "tor-tuile", "tor-tuile"],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    {
+      "composition": ["oeuf-en-neige", "oeuf-en-neige", "oeuf-en-neige", "oeuf-en-neige", "oeuf-en-neige", "caramel-eon"],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "poisson-lune-de-miel", "densite": 3 },
+    { "ressource": "pic-de-glycemie", "densite": 3 },
+    { "ressource": "noix-de-cocotte", "densite": 3 },
+    { "ressource": "vanillier-sous-le-vent", "densite": 3 },
+    { "ressource": "champ-d-epeautre", "densite": 1.5 },
+    { "ressource": "rond-de-cepes", "densite": 0.5 },
+    { "ressource": "banc-de-carpes", "densite": 0.5 },
+    { "ressource": "filon-d-etain", "densite": 0.5 },
+    { "ressource": "cannelier", "densite": 0.5 }
+  ],
+  "donjons": ["perchoir-a-points"],
+  "musique": "pays-sauvage",
+  "texteArrivee": "La mer est jaune pâle. Elle sent la vanille, et elle clapote au ralenti. Dessus, des îles blanches, un peu gonflées. À sa fenêtre, une dame te dit bonjour. « Clac », fait quelque chose. Une heure après, elle te redit bonjour. Exactement pareil.",
+  "texteLiberee": "À l'Îlot Central, on a glissé les cartes de fidélité sous les pieds des tables, qui ne boitent plus. Les gens reviennent quand même tous les jours : au fond, ce n'était pas pour les points."
+}

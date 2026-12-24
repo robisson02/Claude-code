@@ -1,0 +1,419 @@
+[
+  {
+    "id": "ecaille-de-caille",
+    "nom": "Écaille de caillé",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 65,
+    "prix": 115,
+    "texte": "Elle protège de tout, jusqu'à la date indiquée sur le couvercle.",
+    "icone": { "forme": "ecaille", "couleurs": ["#F7F1DE", "#E8CF7A"] }
+  },
+  {
+    "id": "nuit-blanche",
+    "nom": "Nuit blanche",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 65,
+    "prix": 115,
+    "texte": "Un flacon le soir, et tu as toute la nuit pour le regretter.",
+    "icone": { "forme": "fiole", "couleurs": ["#EEF3F7", "#8FA9BF"] }
+  },
+  {
+    "id": "dent-de-lait",
+    "nom": "Dent de lait",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 65,
+    "prix": 115,
+    "texte": "À glisser sous l'oreiller. La souris viendra à plusieurs.",
+    "icone": { "forme": "croc", "couleurs": ["#FFFBEF", "#D9CDA8"] }
+  },
+  {
+    "id": "creme-coeur",
+    "nom": "Crème-cœur",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 65,
+    "prix": 115,
+    "texte": "Il ne fallait pas le percer. Bon. Du pain, vite.",
+    "icone": { "forme": "creme-bol", "couleurs": ["#FFF9EA", "#CFE0B5"] }
+  },
+  {
+    "id": "creme-antirides",
+    "nom": "Crème antirides",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 65,
+    "prix": 115,
+    "texte": "Elle a trois cents ans. Elle en paraît deux cent quatre-vingt-dix.",
+    "icone": { "forme": "confiture-pot", "couleurs": ["#FBF4E6", "#9CC3D4"] }
+  },
+  {
+    "id": "chant-du-cygne",
+    "nom": "Chant du cygne",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 68,
+    "prix": 370,
+    "texte": "C'était le tout dernier. Il en donne un autre samedi.",
+    "icone": { "forme": "plume", "couleurs": ["#F6D777", "#FFFFFF"] }
+  },
+  {
+    "id": "trait-de-genie",
+    "nom": "Trait de génie",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 68,
+    "prix": 740,
+    "texte": "Juste un trait, dans le café. Après, on a des idées, et il faut les ranger.",
+    "icone": { "forme": "fiole", "couleurs": ["#F4F7FA", "#7FB2CC"] }
+  },
+  {
+    "id": "breme-fraiche",
+    "nom": "Brème fraîche",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 63,
+    "prix": 55,
+    "texte": "Une bonne cuillère dans la soupe. Elle nage un peu, et puis elle s'y fait.",
+    "icone": { "forme": "nageoire", "couleurs": ["#DDE7EC", "#F1D98A"] }
+  },
+  {
+    "id": "riz-au-lait-sur-pied",
+    "nom": "Riz au lait sur pied",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 65,
+    "prix": 60,
+    "texte": "Il a encore les pieds dans le lait. Il ne lui manque qu'une grand-mère.",
+    "icone": { "forme": "epis", "couleurs": ["#F4E9C8", "#B7C77A"] }
+  },
+  {
+    "id": "baton-de-craie-miere",
+    "nom": "Bâton de craie-mière",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 66,
+    "prix": 60,
+    "texte": "Elle écrit blanc, elle écrit gras. Les fautes s'étalent.",
+    "icone": { "forme": "craie", "couleurs": ["#F6F4EA", "#BFD3DE"] }
+  },
+  {
+    "id": "buche-de-bois-du-lait",
+    "nom": "Bûche de bois-du-lait",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 67,
+    "prix": 60,
+    "texte": "On la met au feu, et on ne la quitte plus des yeux.",
+    "icone": { "forme": "buche", "couleurs": ["#EFE6D2", "#C9AE84"] }
+  },
+  {
+    "id": "paille-partout",
+    "nom": "Paille-partout",
+    "type": "cle",
+    "niveau": 67,
+    "prix": 600,
+    "texte": "Elle entre dans toutes les briques. Il faut juste aspirer un peu.",
+    "icone": { "forme": "cle", "couleurs": ["#3F8DB8", "#6C8BA3"] }
+  },
+  {
+    "id": "bonnet-blanc-et-blanc-bonnet",
+    "nom": "Bonnet Blanc et Blanc Bonnet",
+    "type": "equipement",
+    "niveau": 67,
+    "prix": 2400,
+    "texte": "On le met dans un sens, puis dans l'autre. C'est pareil. On vérifie quand même.",
+    "icone": { "forme": "bonnet", "couleurs": ["#EAF2F6", "#3F8DB8"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "E": [27, 42], "rideau": [5, 7], "levure": [7, 10] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-cremier-choix",
+      "apparence": { "forme": "bonnet", "couleurs": ["#EAF2F6", "#3F8DB8"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "gilet-de-sauve-laitage",
+    "nom": "Gilet de Sauve-Laitage",
+    "type": "equipement",
+    "niveau": 68,
+    "prix": 2500,
+    "texte": "Gonfler d'abord, paniquer ensuite. En cas de petite faim, c'est de la crème.",
+    "icone": { "forme": "gilet", "couleurs": ["#EAF2F6", "#3F8DB8"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "E": [28, 43], "rideau": [5, 7], "victuailles": [69, 106] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-cremier-choix",
+      "apparence": { "forme": "gilet", "couleurs": ["#EAF2F6", "#3F8DB8"], "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "lait-gion-d-honneur",
+    "nom": "Lait-gion d'Honneur",
+    "type": "equipement",
+    "niveau": 66,
+    "prix": 2400,
+    "texte": "Pour services rendus à la crème. Elle se porte à gauche, et au frais.",
+    "icone": { "forme": "medaille", "couleurs": ["#EAF2F6", "#3F8DB8"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "E": [27, 41], "rideau": [4, 7], "coupDeMaitre": [2, 3] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-cremier-choix"
+    }
+  },
+  {
+    "id": "bague-atelle",
+    "nom": "Bague-Atelle",
+    "type": "equipement",
+    "niveau": 65,
+    "prix": 2300,
+    "texte": "Un petit rien, pour le doigt. Il ne plie plus, mais qu'est-ce qu'il est beau.",
+    "icone": { "forme": "anneau", "couleurs": ["#EAF2F6", "#3F8DB8"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "E": [40, 61], "rideau": [4, 7] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-cremier-choix"
+    }
+  },
+  {
+    "id": "ceinture-allegee",
+    "nom": "Ceinture Allégée",
+    "type": "equipement",
+    "niveau": 64,
+    "prix": 2300,
+    "texte": "Trente pour cent de ceinture en moins. Le pantalon, lui, n'a pas lu l'étiquette.",
+    "icone": { "forme": "ceinture", "couleurs": ["#EAF2F6", "#3F8DB8"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "E": [26, 40], "rideau": [9, 13] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-cremier-choix",
+      "apparence": { "forme": "ceinture", "couleurs": ["#EAF2F6", "#3F8DB8"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "pantoufles-de-verre-de-lait",
+    "nom": "Pantoufles de Verre de Lait",
+    "type": "equipement",
+    "niveau": 63,
+    "prix": 2200,
+    "texte": "À minuit, elles tournent.",
+    "icone": { "forme": "souliers", "couleurs": ["#EAF2F6", "#3F8DB8"], "ornement": "fleur" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "E": [26, 40], "rideau": [4, 7], "ouverture": [65, 99] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-cremier-choix",
+      "apparence": { "forme": "souliers", "couleurs": ["#EAF2F6", "#3F8DB8"], "ornement": "fleur" }
+    }
+  },
+  {
+    "id": "tur-bouchon",
+    "nom": "Tur-bouchon",
+    "type": "equipement",
+    "niveau": 68,
+    "prix": 3700,
+    "texte": "Trois tours à gauche pour le mettre. Trois tours à droite pour l'ôter, et ça fait « pop ».",
+    "icone": { "forme": "foulard", "couleurs": ["#F4F7FA", "#2F5E8C"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "S": [30, 46], "coupDeMaitre": [2, 3], "levure": [8, 12] },
+      "qualite": "boss",
+      "panoplie": "panoplie-lait-mille-et-une-nuits",
+      "apparence": { "forme": "foulard", "couleurs": ["#F4F7FA", "#2F5E8C"], "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "blue-djinn",
+    "nom": "Blue-Djinn",
+    "type": "equipement",
+    "niveau": 68,
+    "prix": 3700,
+    "texte": "Il n'exauce qu'un seul vœu : s'asseoir n'importe où.",
+    "icone": { "forme": "salopette", "couleurs": ["#F4F7FA", "#2F5E8C"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "S": [30, 46], "coupDeMaitre": [2, 3], "victuailles": [76, 116] },
+      "qualite": "boss",
+      "panoplie": "panoplie-lait-mille-et-une-nuits",
+      "apparence": { "forme": "salopette", "couleurs": ["#F4F7FA", "#2F5E8C"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "meilleurs-voeux",
+    "nom": "Meilleurs Vœux",
+    "type": "equipement",
+    "niveau": 68,
+    "prix": 3700,
+    "texte": "Valables jusqu'au 31 janvier. Après, ça devient gênant.",
+    "icone": { "forme": "medaille", "couleurs": ["#F4F7FA", "#2F5E8C"], "ornement": "epingle" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "S": [30, 46], "coupDeMaitre": [4, 6] },
+      "qualite": "boss",
+      "panoplie": "panoplie-lait-mille-et-une-nuits"
+    }
+  },
+  {
+    "id": "l-affaire-louche",
+    "nom": "L'Affaire Louche",
+    "type": "equipement",
+    "niveau": 68,
+    "prix": 3700,
+    "texte": "On ne pose pas de questions. On tend son bol.",
+    "icone": { "forme": "louche", "couleurs": ["#F4F7FA", "#2F5E8C"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "S": [45, 70], "coupDeMaitre": [2, 3] },
+      "qualite": "boss",
+      "panoplie": "panoplie-lait-mille-et-une-nuits",
+      "apparence": { "forme": "louche", "couleurs": ["#F4F7FA", "#2F5E8C"] },
+      "outil": {
+        "famille": "louche",
+        "attaque": {
+          "id": "l-affaire-louche.a-la-louche",
+          "nom": "À la louche",
+          "emplacement": 0,
+          "niveau": 68,
+          "element": "S",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "S", "puissance": 2.25 }],
+          "texte": "On vise à peu près, et on sert beaucoup."
+        }
+      }
+    }
+  },
+  {
+    "id": "veau-l-au-vent",
+    "nom": "Veau-l'au-vent",
+    "type": "equipement",
+    "niveau": 65,
+    "prix": 1740,
+    "texte": "Par temps sec, il plane. Par temps humide, c'est un veau en croûte.",
+    "icone": { "forme": "monture", "couleurs": ["#3F8DB8", "#EAF2F6"] },
+    "equipement": {
+      "emplacement": "monture",
+      "stats": { "levure": [8, 12], "remontant": [4, 6] },
+      "qualite": "soigne",
+      "monture": { "dessin": "veau-l-au-vent", "vitesse": 1.6 }
+    }
+  },
+  {
+    "id": "coeur-a-la-creme",
+    "nom": "Cœur à la crème",
+    "texte": "Fait main, dans un moule qui a pris un coup. C'est l'intention qui compte.",
+    "type": "quete",
+    "niveau": 64,
+    "prix": 0,
+    "icone": { "forme": "meringue", "couleurs": ["#FFF9EE", "#E6C9A8"] }
+  },
+  {
+    "id": "fil-a-couper-le-beurre",
+    "nom": "Fil à couper le beurre",
+    "texte": "Les autres fils coupent les cheveux en quatre. Lui, il a choisi le beurre.",
+    "type": "quete",
+    "niveau": 66,
+    "prix": 0,
+    "icone": { "forme": "ficelle", "couleurs": ["#E8EDF2", "#8FA9BF"] }
+  },
+  {
+    "id": "pain-au-lait-che-vitrine",
+    "nom": "Pain au lait-che-vitrine",
+    "texte": "On passe devant. On repasse. On finit par entrer.",
+    "type": "consommable",
+    "niveau": 63,
+    "prix": 65,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#F3D67C", "#F3E0BE"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 115 }], "parCombat": 3 }
+  },
+  {
+    "id": "soupe-au-lait",
+    "nom": "Soupe au lait",
+    "texte": "Très douce. Ne la contrarie pas.",
+    "type": "consommable",
+    "niveau": 65,
+    "prix": 115,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#F3D67C", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 481 }] }
+  },
+  {
+    "id": "riz-bien-qui-rira-le-dernier",
+    "nom": "Riz bien qui rira le dernier",
+    "texte": "Il mijote dans son coin, sans rien dire. Il sait ce qu'il sait.",
+    "type": "consommable",
+    "niveau": 67,
+    "prix": 240,
+    "icone": { "forme": "tarte", "couleurs": ["#F3D67C", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "levure", "valeur": 9, "minutes": 12 }] }
+  },
+  {
+    "id": "nappe-de-brouillard",
+    "nom": "Nappe de brouillard",
+    "type": "equipement",
+    "niveau": 64,
+    "prix": 1700,
+    "texte": "Dedans, on ne voit rien. Surtout pas qui a renversé le verre.",
+    "icone": { "forme": "cape", "couleurs": ["#3F8DB8", "#F3D67C"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "S": [24, 37], "rideau": [4, 6], "victuailles": [60, 91] },
+      "qualite": "soigne",
+      "apparence": { "forme": "cape", "couleurs": ["#3F8DB8", "#F3D67C"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "canne-a-peche-melba",
+    "nom": "Canne à pêche Melba",
+    "type": "equipement",
+    "niveau": 66,
+    "prix": 1770,
+    "texte": "Ça mord. Et derrière, il y a de la glace.",
+    "icone": { "forme": "canne", "couleurs": ["#3F8DB8", "#F3D67C"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "E": [37, 56], "levure": [6, 9] },
+      "qualite": "soigne",
+      "apparence": { "forme": "canne", "couleurs": ["#3F8DB8", "#F3D67C"] },
+      "outil": {
+        "famille": "canne-a-peche",
+        "attaque": {
+          "id": "canne-a-peche-melba.coup-de-canne",
+          "nom": "Coup de canne",
+          "emplacement": 0,
+          "niveau": 66,
+          "element": "E",
+          "cm": 4,
+          "rayon": { "min": 2, "max": 5, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "E", "puissance": 1.85 }, { "type": "attire", "cases": 1 }],
+          "texte": "Ça mord ! On ramène doucement."
+        }
+      }
+    }
+  }
+]

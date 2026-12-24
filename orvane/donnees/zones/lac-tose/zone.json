@@ -1,0 +1,168 @@
+{
+  "id": "lac-tose",
+  "nom": "Le Lac-Tose",
+  "sousTitre": "Un matin blanc, un lac tiède, et quelqu'un qui te demande ce qui te ferait plaisir",
+  "niveaux": [62, 68],
+  "bloc": [1, -1],
+  "biome": {
+    "palette": {
+      "dominante": "#EAF2F6",
+      "appui": "#F3D67C",
+      "accent": "#3F8DB8",
+      "ciel": ["#B9D6E8", "#FFF7E2"],
+      "ombre": "#6C8BA3"
+    },
+    "sols": {
+      "base": "lac-tose-beurre",
+      "secondaires": ["lac-tose-fromage-frais"],
+      "chemin": "lac-tose-caille-botis",
+      "eau": "lac-tose-lait"
+    },
+    "flancs": "lac-tose-fromage-frais",
+    "decors": [
+      { "id": "lac-tose-pin-beurre", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
+      { "id": "lac-tose-motte-de-passe", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.2 },
+      { "id": "lac-tose-pedalait", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.4 },
+      { "id": "lac-tose-creme-fleurette", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
+      { "id": "lac-tose-lotus-et-bouche-cousue", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.45 },
+      { "id": "lac-tose-chalaitier", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.5 },
+      { "id": "lac-tose-reverbeurre", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 2.2 },
+      { "id": "lac-tose-porte-brique-magique", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 3 },
+      { "id": "lac-tose-pot-au-lait-de-perrette", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 4 }
+    ],
+    "lumiere": { "jour": "#FFFDF4", "soir": "#FFE0B8", "nuit": "#A3B5EA" },
+    "style": "lac",
+    "meteo": { "type": "brume", "frequence": 0.25 }
+  },
+  "cartes": [
+    {
+      "id": "lac-tose.faisselle-a-faire",
+      "nom": "La Faisselle à Faire",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["lac", "quai"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Des milliers de faisselles empilées au bord du lac, et personne ne se souvient de qui c'est le tour."
+    },
+    {
+      "id": "lac-tose.lait-legance",
+      "nom": "Lait-Légance",
+      "pos": [1, 0],
+      "role": "sauvage",
+      "traits": ["lac", "jardin"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "L'îlot le plus chic du lac : on y marche sur la pointe des sabots, et les canards se vouvoient."
+    },
+    {
+      "id": "lac-tose.lait-sur-le-feu",
+      "nom": "Le Lait sur le Feu",
+      "pos": [2, 0],
+      "role": "sauvage",
+      "traits": ["lac", "rochers"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "Une source chaude à surveiller sans cligner des yeux : dès qu'on regarde ailleurs, elle déborde."
+    },
+    {
+      "id": "lac-tose.compte-pour-du-beurre",
+      "nom": "Compte-pour-du-Beurre",
+      "pos": [0, 1],
+      "role": "sauvage",
+      "traits": ["plage", "champs"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Une rive si jaune et si douce que les combats n'y comptent pas ; enfin, c'est ce que disent les perdants."
+    },
+    {
+      "id": "lac-tose.peau-du-lait",
+      "nom": "La Peau du Lait",
+      "pos": [1, 1],
+      "role": "sauvage",
+      "traits": ["lac", "pont"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Au milieu du lac, la peau est assez épaisse pour qu'on marche dessus : certains adorent, d'autres la poussent au bord."
+    },
+    {
+      "id": "lac-tose.beurre-et-l-argent-du-beurre",
+      "nom": "Le Beurre et l'Argent du Beurre",
+      "pos": [2, 1],
+      "role": "entree-donjon",
+      "traits": ["quai", "falaise-N"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "On voudrait les deux, et cela tombe bien : la Brique, juste en face, promet justement les deux."
+    },
+    {
+      "id": "lac-tose.grande-motte-de-beurre",
+      "nom": "La Grande Motte de Beurre",
+      "pos": [0, 2],
+      "role": "village",
+      "traits": ["quai", "place", "etals"],
+      "texte": "Un port bâti sur une motte : l'été, les maisons glissent un peu, et l'on change de voisins sans déménager."
+    },
+    {
+      "id": "lac-tose.adieu-veau-vache-cochon",
+      "nom": "Adieu Veau, Vache, Cochon",
+      "pos": [1, 2],
+      "role": "remarquable",
+      "traits": ["plage", "ruines"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Un pot géant couché sur la rive, et le lac qui en coule encore : c'est ici que tout a été renversé."
+    },
+    {
+      "id": "lac-tose.nuage-de-lait",
+      "nom": "Le Nuage de Lait",
+      "pos": [2, 2],
+      "role": "sauvage",
+      "traits": ["lac", "bosquet"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un seul nuage, posé sur l'eau, qui demande à chaque passant s'il en veut un peu dans son thé."
+    }
+  ],
+  "passages": [],
+  "monstres": ["caille-man", "lait-mure", "lait-viathan", "burrataureau", "baba-yaourt"],
+  "rares": ["cygne-exterieur-de-richesse"],
+  "groupes": [
+    { "composition": ["lait-mure", "baba-yaourt", "baba-yaourt"], "poids": 3 },
+    { "composition": ["caille-man", "lait-viathan"], "poids": 3 },
+    { "composition": ["lait-mure", "burrataureau"], "poids": 3 },
+    { "composition": ["lait-viathan", "lait-viathan"], "poids": 3 },
+    { "composition": ["caille-man", "caille-man", "baba-yaourt"], "poids": 3 },
+    { "composition": ["lait-mure", "lait-viathan"], "poids": 3 },
+    { "composition": ["caille-man", "burrataureau", "burrataureau", "burrataureau", "burrataureau"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["lait-mure", "lait-mure", "lait-mure", "baba-yaourt", "baba-yaourt"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["caille-man", "caille-man", "lait-viathan", "lait-viathan", "baba-yaourt"], "poids": 3, "brigadeMin": 2 },
+    {
+      "composition": ["caille-man", "lait-mure", "lait-viathan", "burrataureau", "burrataureau", "burrataureau"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["caille-man", "lait-viathan", "burrataureau", "baba-yaourt", "baba-yaourt", "baba-yaourt"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["caille-man", "lait-mure", "lait-mure", "lait-mure", "lait-viathan", "lait-viathan"],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    {
+      "composition": ["caille-man", "burrataureau", "burrataureau", "burrataureau", "burrataureau", "baba-yaourt"],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "banc-de-bremes-fraiches", "densite": 3 },
+    { "ressource": "riziere-au-lait", "densite": 3 },
+    { "ressource": "craie-miere", "densite": 3 },
+    { "ressource": "bois-du-lait", "densite": 3 },
+    { "ressource": "champ-de-seigle", "densite": 0.5 },
+    { "ressource": "pied-de-laurier", "densite": 1.5 },
+    { "ressource": "banc-de-truites", "densite": 0.5 },
+    { "ressource": "veine-de-craie", "densite": 0.5 },
+    { "ressource": "chene-liege", "densite": 0.5 }
+  ],
+  "donjons": ["brique-magique"],
+  "musique": "pays-sauvage",
+  "texteArrivee": "On dirait un matin qui a oublié de finir. Le lait clapote sous les planches, ça sent le beurre frais, et les voix arrivent comme à travers une serviette. « Bonjour ! », dit quelqu'un dans la brume. Tu réponds. C'était un canard.",
+  "texteLiberee": "La Grande Motte de Beurre a retrouvé le beurre, l'argent du beurre et, surtout, le sourire de la crémière. La brume se lève enfin le matin, juste assez pour voir passer Perrette, un pot tout neuf sur la tête, qui regarde maintenant où elle met les pattes."
+}

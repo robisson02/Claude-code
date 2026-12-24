@@ -1,0 +1,42 @@
+[
+  {
+    "id": "banc-de-bremes-fraiches",
+    "nom": "Banc de brèmes fraîches",
+    "metier": "pecheur",
+    "niveau": 63,
+    "objet": "breme-fraiche",
+    "dessin": "banc-de-bremes-fraiches",
+    "repousse": 290,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "riziere-au-lait",
+    "nom": "Rizière au lait",
+    "metier": "moissonneur",
+    "niveau": 65,
+    "objet": "riz-au-lait-sur-pied",
+    "dessin": "riziere-au-lait",
+    "repousse": 300,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "craie-miere",
+    "nom": "Craie-mière",
+    "metier": "saunier",
+    "niveau": 66,
+    "objet": "baton-de-craie-miere",
+    "dessin": "craie-miere",
+    "repousse": 300,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "bois-du-lait",
+    "nom": "Bois-du-lait",
+    "metier": "bucheron",
+    "niveau": 67,
+    "objet": "buche-de-bois-du-lait",
+    "dessin": "bois-du-lait",
+    "repousse": 300,
+    "quantite": [1, 3]
+  }
+]

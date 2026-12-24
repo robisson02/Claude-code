@@ -7,7 +7,7 @@ import type { Lieu } from './rapport';
 /** Longueurs conseillées, en signes ; le double est une faute. docs/CONTENU.md les reprend. */
 export const LONGUEURS = {
   nom: 36, nomSort: 32, titre: 54, texteObjet: 160, texteMonstre: 240, texteSort: 150, replique: 70, sousTitre: 90, arrivee: 260, liberee: 320, carte: 200, passage: 70,
-  donjon: 260, noeud: 280, reponse: 60, resume: 280, etape: 210, phase: 170, conseil: 170, defi: 150, succes: 130, fete: 40, long: 400
+  donjon: 260, noeud: 280, reponse: 60, resume: 280, etape: 210, phase: 170, conseil: 170, nomDefi: 44, defi: 150, succes: 130, fete: 40, long: 400
 } as const;
 type Longueur = keyof typeof LONGUEURS;
 
@@ -32,7 +32,7 @@ export function verifierTextes(x: Contexte): void {
     monstre(b, l); lire(l, 'titre', b.titre, 'titre');
     b.phases.forEach((p, i) => { lire(l, `phases[${i}].nom`, p.nom, 'nom'); lire(l, `phases[${i}].annonce`, p.annonce, 'phase'); lire(l, `phases[${i}].texte`, p.texte, 'phase'); });
     b.conseils.forEach((t, i) => { lire(l, `conseils[${i}]`, t, 'conseil'); });
-    b.defis.forEach((d, i) => { lire(l, `defis[${i}].nom`, d.nom, 'nom'); lire(l, `defis[${i}].texte`, d.texte, 'defi'); });
+    b.defis.forEach((d, i) => { lire(l, `defis[${i}].nom`, d.nom, 'nomDefi'); lire(l, `defis[${i}].texte`, d.texte, 'defi'); });
   });
   tous(c.objets, (o, l) => {
     lire(l, 'nom', o.nom, 'nom', true); lire(l, 'texte', o.texte, 'texteObjet');

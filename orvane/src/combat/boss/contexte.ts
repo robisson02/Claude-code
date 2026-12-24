@@ -196,7 +196,9 @@ function creerActions(etat: Etat, l: { ev: Evenement[] }): ActionsBoss {
       if (ligne === undefined || cs[0] < 0 || cs[0] >= etat.carte.largeur || terrain(etat, cs) === type || (type !== 'sol' && occupantReel(etat, cs))) return;
       etat.carte.lignes[cs[1]] = ligne.slice(0, cs[0]) + (type === 'sol' ? '.' : type === 'plein' ? '#' : '~') + ligne.slice(cs[0] + 1);
       if (type === 'plein') etat.carte.decors[cs[0] + ',' + cs[1]] = 'bloc'; else delete etat.carte.decors[cs[0] + ',' + cs[1]];
-      l.ev.push({ type: 'boss-effet', effet: 'terrain:' + type, vers: [copieCase(cs)] });
+      // Une marée ne se joue pas case par case : les changements qui se suivent ne font qu'un effet à l'écran.
+      const dernier = l.ev[l.ev.length - 1], effet = 'terrain:' + type;
+      if (dernier?.type === 'boss-effet' && dernier.effet === effet) dernier.vers!.push(copieCase(cs)); else l.ev.push({ type: 'boss-effet', effet, vers: [copieCase(cs)] });
     }
   };
 }

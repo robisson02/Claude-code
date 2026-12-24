@@ -1,0 +1,70 @@
+[
+  {
+    "id": "brique-magique",
+    "zone": "lac-tose",
+    "nom": "La Brique Magique",
+    "niveau": 68,
+    "cle": "paille-partout",
+    "porte": { "carte": "lac-tose.beurre-et-l-argent-du-beurre" },
+    "salles": [
+      {
+        "carte": {
+          "id": "lac-tose.brique-magique-1",
+          "nom": "L'Ouverture Facile",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "chemin-EO"],
+          "texte": "« Ouverture facile », c'est écrit. Autour, il y a des traces d'ongles, de dents, et d'un tournevis."
+        },
+        "groupes": [
+          ["blisterique", "burrataureau"],
+          ["blisterique", "burrataureau", "lait-viathan", "lait-mure"],
+          ["blisterique", "burrataureau", "lait-viathan", "lait-mure", "baba-yaourt", "burrataureau"],
+          ["blisterique", "burrataureau", "lait-viathan", "lait-mure", "baba-yaourt", "burrataureau", "caille-man"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "lac-tose.brique-magique-2",
+          "nom": "Bien-Agiter-Avant-d'Ouvrir",
+          "pos": null,
+          "role": "salle",
+          "traits": ["grotte", "gouffre"],
+          "texte": "Quelqu'un a suivi la consigne. Tout ce qui était posé est au plafond, et ça retombe."
+        },
+        "groupes": [
+          ["promo-flash", "caille-man", "lait-mure"],
+          ["promo-flash", "caille-man", "lait-mure", "promo-flash"],
+          ["promo-flash", "caille-man", "lait-mure", "promo-flash", "burrataureau", "blisterique"],
+          ["promo-flash", "caille-man", "lait-mure", "promo-flash", "burrataureau", "blisterique", "blisterique"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "lac-tose.brique-magique-3",
+          "nom": "Le Salon de Longue Conservation",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "place"],
+          "texte": "On y tient la même conversation depuis six mois. Elle est encore très fraîche."
+        },
+        "groupes": [
+          ["fil-d-attente", "lait-viathan"],
+          ["fil-d-attente", "lait-viathan", "lait-mure", "blisterique"],
+          ["fil-d-attente", "lait-viathan", "lait-mure", "blisterique", "caille-man", "lait-mure"],
+          ["fil-d-attente", "lait-viathan", "lait-mure", "blisterique", "caille-man", "lait-mure", "burrataureau"]
+        ]
+      }
+    ],
+    "boss": "al-djinn",
+    "sallesBoss": {
+      "id": "lac-tose.brique-magique-boss",
+      "nom": "En-Vœux-Tu-en-Voilà",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 1476, "objets": [{ "objet": "trait-de-genie", "n": 2 }], "titre": "Lait-gende vivante" },
+    "texte": "Une brique de lait haute comme une tour. Dedans, les vœux attendent au frais, par ordre d'arrivée : un poney, trois poneys, « que dimanche dure », et encore un poney."
+  }
+]

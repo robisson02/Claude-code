@@ -11,7 +11,7 @@ export interface Lampe {
   /** Le point qui brille, et le pied du décor, en unités du monde. */
   x: number; y: number; pied: number;
   teinte: number;
-  /** Portée de la lumière au sol ; taille de la lueur autour de la flamme. */
+  /** Portée de la lumière au sol ; taille de la lueur autour de la flamme (0 : on ne la voit pas). */
   rayon: number; lueur: number;
   /** Ce qu'il en reste en plein jour, de 0 à 1. */
   jour: number;
@@ -31,7 +31,7 @@ const LAMPES: readonly Famille[] = [
   { motif: /passe-plat|cloche-voyage/, sorte: 'lampe', teinte: 0xffc65e, rayon: 104, jour: 0.45, zone: [0.25, 0.8] },
   { motif: /mare-au-bazar/, sorte: 'lampe', teinte: 0xffc552, rayon: 104, jour: 0.25, zone: [0, 0.3], nombre: 2 },
   { motif: /escalier-des-patacombes/, sorte: 'lampe', teinte: 0xffcf9a, rayon: 96, jour: 0.25, zone: [0.2, 0.7], nombre: 2 },
-  { motif: /neon|boite-de-nuit|porte-pyramide|enseigne/, sorte: 'neon', teinte: 0x62f4ee, rayon: 104, jour: 0.35, zone: [0, 1], froid: true },
+  { motif: /neon|boite-de-nuit|porte-pyramide|enseigne/, sorte: 'neon', teinte: 0x62f4ee, rayon: 92, jour: 0.1, zone: [0, 1], froid: true },
   { motif: /etoile-filee|cristal|lueur/, sorte: 'lampe', teinte: 0xffd77c, rayon: 74, jour: 0.3, zone: [0, 1] }
 ];
 
@@ -84,15 +84,25 @@ function fenetres(scene: Phaser.Scene, im: Image): readonly (readonly [number, n
 }
 
 const place = (q: DecorPose, x: number, y: number): { x: number; y: number } => ({ x: q.x - q.piedX + (q.miroir ? 1 - x : x) * q.w, y: q.y - q.h + y * q.h });
-/** Toutes les lumières d'une carte. */
+/** Un autre décor cache-t-il ce point ? On regarde s'il y est vraiment peint. */
+function cache(vue: VueCarte, q: DecorPose, x: number, y: number): boolean {
+  return vue.poses.some(d => {
+    if (d === q || d.prof <= q.prof) return false;
+    const u = (x - d.x + d.piedX) / d.w, v = (y - d.y + d.h) / d.h;
+    if (u <= 0 || u >= 1 || v <= 0 || v >= 1) return false;
+    const r = reduire(vue.scene, d.image);
+    return !!r && r.d[(Math.floor(v * r.h) * L + Math.floor((d.miroir ? 1 - u : u) * L)) * 4 + 3]! > 120;
+  });
+}
+/** Toutes les lumières d'une carte. Une lampe cachée derrière un arbre n'éclaire plus que le sol, la nuit. */
 export function lampesDe(vue: VueCarte): Lampe[] {
   const o: Lampe[] = [];
   vue.poses.forEach((q, i) => {
     const f = LAMPES.find(k => k.motif.test(q.id)), phase = i * 2.399;
-    if (f) { const l = briller(vue.scene, q.image, f); l.forEach(([x, y], n) => { const p = place(q, x, y); o.push({ sorte: f.sorte, x: p.x, y: p.y, pied: q.y - 4, teinte: f.teinte, rayon: f.rayon * Math.min(1.3, Math.max(0.6, q.h / 90)) / Math.sqrt(l.length), lueur: Math.min(30, Math.max(9, q.w * (f.sorte === 'phare' ? 0.3 : 0.26))), jour: f.jour, phase: phase + n }); }); return; }
+    if (f) { const l = briller(vue.scene, q.image, f); l.forEach(([x, y], n) => { const p = place(q, x, y), c = cache(vue, q, p.x, p.y); o.push({ sorte: f.sorte, x: p.x, y: p.y, pied: q.y - 4, teinte: f.teinte, rayon: f.rayon * Math.min(1.3, Math.max(0.6, q.h / 90)) / Math.sqrt(l.length) * (c ? 0.7 : 1), lueur: c ? 0 : Math.min(30, Math.max(7, q.w * (f.sorte === 'phare' ? 0.3 : 0.26))), jour: c ? 0 : f.jour, phase: phase + n }); }); return; }
     if (/lanterne-|torche-/.test(q.id)) return;
     const l = fenetres(vue.scene, q.image);
-    l.forEach(([x, y], n) => { const p = place(q, x, y); o.push({ sorte: 'fenetre', x: p.x, y: p.y, pied: q.y - q.h * 0.06, teinte: 0xffb95c, rayon: n < 2 ? 92 : 0, lueur: q.w * 0.052, jour: 0, phase: phase + n * 1.7 }); });
+    l.forEach(([x, y], n) => { const p = place(q, x, y); if (!cache(vue, q, p.x, p.y)) o.push({ sorte: 'fenetre', x: p.x, y: p.y, pied: q.y - q.h * 0.06, teinte: 0xffb95c, rayon: n < 2 ? 92 : 0, lueur: q.w * 0.052, jour: 0, phase: phase + n * 1.7 }); });
   });
   return o;
 }

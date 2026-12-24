@@ -1,0 +1,191 @@
+[
+  {
+    "id": "peli-cannele",
+    "nom": "Péli-Cannelé",
+    "titre": "passeur de la mer de crème",
+    "carte": "iles-flottantes.ilot-central",
+    "dessin": { "id": "peli-cannele" },
+    "role": "quete",
+    "dialogue": "peli-cannele.dialogue"
+  },
+  {
+    "id": "flo-tante",
+    "nom": "Flo Tante",
+    "titre": "tante de tout le monde, épicerie flottante",
+    "carte": "iles-flottantes.ilot-central",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "f",
+      "peau": "#F3D3B3",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F4F1EA", "#F2D27A"] },
+        { "forme": "tunique", "couleurs": ["#F2D27A", "#C46A1B"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "iles-flottantes.etal",
+    "dialogue": "flo-tante.dialogue"
+  },
+  {
+    "id": "robinson-crumble",
+    "nom": "Robinson Crumble",
+    "titre": "naufragé, et content de l'être",
+    "carte": "iles-flottantes.ile-desserte",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#FBF1DF", "#C46A1B"] },
+        { "forme": "tunique", "couleurs": ["#C46A1B", "#F4F1EA"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "robinson-crumble.dialogue"
+  },
+  {
+    "id": "cara-mel",
+    "nom": "Cara Mel",
+    "titre": "pontonnière de l'archipel",
+    "carte": "iles-flottantes.archi-pelle-a-tarte",
+    "dessin": {
+      "classe": "patissorcier",
+      "sexe": "f",
+      "peau": "#F3D3B3",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#C46A1B", "#F2D27A"] },
+        { "forme": "tunique", "couleurs": ["#F2D27A", "#F4F1EA"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "cara-mel.dialogue"
+  },
+  {
+    "id": "marin-gue",
+    "nom": "Marin Gue",
+    "titre": "gardien de l'Île-Limitée",
+    "carte": "iles-flottantes.ile-limitee",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F4F1EA", "#F2D27A"] },
+        { "forme": "tunique", "couleurs": ["#F2D27A", "#C46A1B"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "iles-flottantes.guichet",
+    "dialogue": "marin-gue.dialogue"
+  },
+  {
+    "id": "compagnon-du-tour-iles-flottantes",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "iles-flottantes.ile-legale",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-iles-flottantes.dialogue",
+    "condition": { "type": "quete", "quete": "point-trop-n-en-faut", "etat": "encours", "etape": "e3" }
+  },
+  {
+    "id": "porte-du-phare",
+    "nom": "La porte du Phare",
+    "titre": "deux cent douze marches",
+    "carte": "iles-flottantes.ile-luminee",
+    "dessin": { "id": "porte-salle" },
+    "role": "ambiance",
+    "dialogue": "porte-du-phare.dialogue"
+  },
+  {
+    "id": "capitaine-des-secours",
+    "nom": "Le capitaine des secours",
+    "titre": "vingt-huit ans de retard",
+    "carte": "iles-flottantes.ile-desserte",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#C46A1B", "#FBF1DF"] },
+        { "forme": "tunique", "couleurs": ["#FBF1DF", "#F4F1EA"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "capitaine-des-secours.dialogue",
+    "condition": { "type": "quete", "quete": "crumble-de-malheur", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "capitaine-barbe-a-papa",
+    "nom": "Le capitaine Barbe-à-Papa",
+    "titre": "pris dans sa barbe",
+    "carte": "iles-flottantes.presqu-ile-flottante",
+    "dessin": { "id": "barbe-a-papa" },
+    "role": "ambiance",
+    "dialogue": "capitaine-barbe-a-papa.dialogue",
+    "condition": { "type": "quete", "quete": "au-lait-et-a-la-barbe", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "capitaine-au-bol",
+    "nom": "Un capitaine bien coiffé",
+    "titre": "est entré par la porte",
+    "carte": "iles-flottantes.ilot-central",
+    "dessin": { "id": "barbe-a-papa" },
+    "role": "ambiance",
+    "dialogue": "capitaine-au-bol.dialogue",
+    "condition": { "type": "quete", "quete": "au-lait-et-a-la-barbe", "etat": "faite" }
+  },
+  {
+    "id": "doyenne-des-tuiles",
+    "nom": "La doyenne des Tor-tuiles",
+    "titre": "sept ans de toit",
+    "carte": "iles-flottantes.atoll-a-patisserie",
+    "dessin": { "id": "tor-tuile" },
+    "role": "ambiance",
+    "dialogue": "doyenne-des-tuiles.dialogue",
+    "condition": { "type": "quete", "quete": "une-tuile-n-arrive-jamais-seule", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "grande-chouette",
+    "nom": "Une grande chouette",
+    "titre": "compte autre chose",
+    "carte": "iles-flottantes.ile-limitee",
+    "dessin": { "id": "hyper-hulotte" },
+    "role": "ambiance",
+    "dialogue": "grande-chouette.dialogue",
+    "condition": { "type": "zone-liberee", "zone": "iles-flottantes" }
+  },
+  {
+    "id": "rocher-de-trop",
+    "nom": "Un rocher",
+    "titre": "n'a pas d'ombre",
+    "carte": "iles-flottantes.ile-lusion",
+    "dessin": { "id": "iles-flottantes-rocher-coco" },
+    "role": "ambiance",
+    "dialogue": "rocher-de-trop.dialogue"
+  },
+  {
+    "id": "equipage-cache",
+    "nom": "Personne non plus",
+    "titre": "vient tous les jeudis",
+    "carte": "iles-flottantes.ile-desserte",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "h",
+      "peau": "#F3D3B3",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#FBF1DF", "#C46A1B"] },
+        { "forme": "tunique", "couleurs": ["#C46A1B", "#F2D27A"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "equipage-cache.dialogue",
+    "condition": { "type": "quete", "quete": "crumble-de-malheur", "etat": "faite" }
+  }
+]

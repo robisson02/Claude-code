@@ -87,8 +87,8 @@ function jouerEtape(d: DonjonDef, e: Etape, r: Reglages, k: number, parts?: numb
   return jouer({ carte: combat.carteDeCombat(carte, carte.groupes[0]?.maison ?? carte.depart), artisans: prets, monstres: c.monstres, graine: `${r.graine}/${d.id}/${e.salle}/${k}`, options: c.options, ...(mecanique ? { boss: mecanique } : {}) });
 }
 /** Chaque salle à part, Victuailles pleines : laquelle est trop dure ? */
-export const mesurerDonjon = (d: DonjonDef, r: Reglages, bossSeul = false): { nom: string; boss: boolean; issues: Issue[] }[] =>
-  etapesDe(d).filter(e => !bossSeul || e.boss).map(e => ({ nom: e.nom, boss: e.boss, issues: Array.from({ length: r.combats }, (_, k) => jouerEtape(d, e, r, k)) }));
+export const mesurerDonjon = (d: DonjonDef, r: Reglages, bossSeul = false): { nom: string; boss: boolean; issues: (Issue & { classe: string })[] }[] =>
+  etapesDe(d).filter(e => !bossSeul || e.boss).map(e => ({ nom: e.nom, boss: e.boss, issues: Array.from({ length: r.combats }, (_, k) => ({ ...jouerEtape(d, e, r, k), classe: classesDe(r, k).join(' + ') })) }));
 
 /** Le donjon d'une traite, comme un joueur : on mange sous les deux tiers, et toujours avant le boss. `mange` : en nombre de fois ses Victuailles. */
 export function traverserDonjon(d: DonjonDef, r: Reglages): { reussite: number; mange: number; echecs: Record<string, number> } {
@@ -114,14 +114,16 @@ const nombre = (x: number): string => x.toFixed(1).replace('.', ',').padStart(4)
 const ligne = (nom: string, b: Bilan, c?: Cible, large = 30): string => `  ${nom.padEnd(large)} ${nombre(b.manches)} manches  ${pct(b.perdu)} perdues  ${pct(b.defaites)} de défaites${b.bloques ? `   (${b.bloques} bloqué${b.bloques > 1 ? 's' : ''})` : ''}${c ? `   ${juger(b, c).join(', ') || 'bien'}` : ''}`;
 /** Rien à comparer pour une brigade, un artisan d'un autre niveau ou sans équipement. */
 const cible = (r: Reglages, niveau: number): Cible | undefined => (r.brigade > 1 || r.niveau !== undefined || r.equipement === 'aucun' ? undefined : cibleDe(niveau, r.equipement === 'reference'));
-const parCle = (l: readonly Mesure[], cle: 'classe' | 'groupe'): [string, Bilan][] => [...new Set(l.map(m => m[cle]))].map((x): [string, Bilan] => [x, bilan(l.filter(m => m[cle] === x))]);
+const parCle = <C extends 'classe' | 'groupe'>(l: readonly (Issue & Record<C, string>)[], cle: C): [string, Bilan][] => [...new Set(l.map(m => m[cle]))].map((x): [string, Bilan] => [x, bilan(l.filter(m => m[cle] === x))]);
+/** Une ligne par classe, celle qui souffre le plus en premier. */
+const direClasses = (l: readonly (Issue & { classe: string })[], marge: string): void => { for (const [nom, x] of parCle(l, 'classe').sort(([, p], [, q]) => q.perdu - p.perdu)) console.log(ligne(`${marge}${nom}`, x)); };
 
 function direZone(z: ZoneDef, l: Mesure[], r: Reglages, detail: boolean): void {
   const b = bilan(l), c = cible(r, z.niveaux![1]);
   if (!detail) { console.log(ligne(`${z.nom} (${z.niveaux!.join(' à ')})`, b, c, 38)); return; }
   console.log(`\n== ${z.nom}, niveaux ${z.niveaux!.join(' à ')} : ${r.brigade > 1 ? `${r.brigade} artisans` : 'un artisan seul'}${r.niveau ? ` de niveau ${r.niveau}` : ', à niveau égal'}, ${b.n} combats ==`);
   console.log(ligne('en tout', b, c));
-  if (r.brigade === 1 && !r.classe) { console.log('  Par classe'); for (const [nom, x] of parCle(l, 'classe').sort(([, p], [, q]) => q.perdu - p.perdu)) console.log(ligne(`  ${nom}`, x)); }
+  if (r.brigade === 1 && !r.classe) { console.log('  Par classe'); direClasses(l, '  '); }
   const poids = (g: string) => poidsDuGroupe(g.split(' + ').flatMap(t => { const [id = '', n] = t.split(' x'); return Array.from({ length: Number(n ?? 1) }, () => D.monstre(id)); }));
   console.log('  Par groupe, du plus dur au plus facile (entre parenthèses, son poids pour le validateur)');
   for (const [nom, x] of parCle(l, 'groupe').sort(([, p], [, q]) => q.perdu - p.perdu)) console.log(ligne(`  ${nom} (${poids(nom).toFixed(1)})  ${x.n} fois`, x, undefined, 78));
@@ -132,6 +134,7 @@ function direDonjon(d: DonjonDef, r: Reglages, bossSeul: boolean): { etapes: { e
   console.log(`\n  ${d.nom}, niveau ${r.niveau ?? d.niveau}, ${seul ? 'un artisan seul' : `${r.brigade} artisans`}, ${r.combats} combats par salle`);
   for (const [i, e] of l.entries()) {
     console.log(ligne(`  ${e.nom}`, etapes[i]!.bilan, e.boss && seul ? CIBLE_BOSS : undefined));
+    if (bossSeul && seul && !r.classe) direClasses(e.issues, '    ');
     for (const a of new Set(e.issues.flatMap(x => x.avertissements))) console.log(`      ${a}`);
   }
   if (bossSeul) return { etapes };

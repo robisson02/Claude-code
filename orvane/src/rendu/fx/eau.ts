@@ -15,10 +15,15 @@ function relever(vue: VueCarte): Rive | null {
   /** Poids au point (x, y), en cases (les coins sont aux demis). */
   const lire = (x: number, y: number) => { const u = x + 0.5, v = y + 0.5, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j; return (poids(i, j) * (1 - a) + poids(i + 1, j) * a) * (1 - b) + (poids(i, j + 1) * (1 - a) + poids(i + 1, j + 1) * a) * b; };
   const quatre = (x: number, y: number) => { let o = 0; [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]].forEach(([a, b], k) => { o |= Math.round(255 * lire(x + a!, y + b!)) << (k * 8); }); return o >>> 0; };
+  /** Planches et autres sols à bord net : l'eau ne passe jamais dessus. */
+  const dur = (x: number, y: number) => d.cases[((Math.max(0, Math.min(N - 1, y + DEC))) * N + Math.max(0, Math.min(N - 1, x + DEC))) * 4 + 2]! > 127;
   const eau = (x: number, y: number) => carte.terrain[y]?.[x] === 'eau', cases: ConstructorParameters<typeof Rive>[0][number][] = [], M = 4;
   for (let y = -M; y < carte.hauteur + M; y++) for (let x = -M; x < carte.largeur + M; x++) {
     let cotes = 0;
-    if (d.eauDouce) { if (Math.max(lire(x - 0.5, y - 0.5), lire(x + 0.5, y - 0.5), lire(x - 0.5, y + 0.5), lire(x + 0.5, y + 0.5)) < 0.3) continue; }
+    if (d.eauDouce) {
+      if (dur(x, y) || Math.max(lire(x - 0.5, y - 0.5), lire(x + 0.5, y - 0.5), lire(x - 0.5, y + 0.5), lire(x + 0.5, y + 0.5)) < 0.3) continue;
+      cotes = (dur(x + 1, y) ? 255 : 0) | (dur(x, y + 1) ? 65280 : 0) | (dur(x + 1, y + 1) ? 255 << 16 : 0);
+    }
     else { if (!eau(x, y)) continue; [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([a, b], k) => { if (!eau(x + a!, y + b!)) cotes |= 255 << (k * 8); }); }
     // Hors du terrain, la carte se fond dans l'ombre : l'eau aussi
     const dehors = Math.max(0, carte.boite.x + DEMI_H - pointX(x, y), pointX(x, y) - carte.boite.x - carte.boite.w + DEMI_H, carte.boite.y - pointY(x, y), pointY(x, y) - carte.boite.y - carte.boite.h) / 90;

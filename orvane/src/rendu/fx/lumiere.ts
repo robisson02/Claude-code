@@ -45,8 +45,7 @@ class Halos extends Feuille {
     for (let i = 0; i < this.lampes.length; i++) {
       const l = this.lampes[i]!, k = (l.jour + (1 - l.jour) * nuit) * flamber(l, t);
       if (k < 0.02 || !l.rayon) continue;
-      this.poser(l.x, l.pied + (l.y - l.pied) * 0.4, l.rayon, l.teinte, 0.42 * k);
-      this.poser(l.x, l.y, l.rayon * 0.46, l.teinte, 0.26 * k, 1);
+      if (l.lueur) { this.poser(l.x, l.pied + (l.y - l.pied) * 0.4, l.rayon, l.teinte, 0.42 * k); this.poser(l.x, l.y, l.rayon * 0.46, l.teinte, 0.26 * k, 1); } else this.poser(l.x, l.pied, l.rayon, l.teinte, 0.2 * k);
     }
     if (nuit > 0.05) this.vue.pions.forEach(this.autour);
     for (const f of this.lueurs.foyers) this.poser(f.x, f.y, f.rayon, f.teinte, f.force * (0.1 + 0.32 * nuit) * (0.93 + 0.07 * sin(t * 7 + f.x)));

@@ -64,6 +64,31 @@ describe('le découpage', () => {
       vi.restoreAllMocks();
     }
   });
+  it('se glisse dans les creux du navigateur, et ne prend qu’un dixième du temps quand il n’y en a pas', async () => {
+    // Un creux de `reste` ms ou, s'il est nul, le délai de secours tombé après `attente` ms ; chaque pas coûte une demi-milliseconde.
+    const traite = async (reste: number, attente: number): Promise<number> => {
+      let horloge = 0, pas = 0;
+      const traites: number[] = [];
+      vi.spyOn(performance, 'now').mockImplementation(() => horloge);
+      vi.stubGlobal('requestIdleCallback', (f: IdleRequestCallback, o?: IdleRequestOptions) => { expect(o?.timeout).toBeLessThanOrEqual(100); traites.push(pas); pas = 0; queueMicrotask(() => { horloge += attente; f({ didTimeout: reste === 0, timeRemaining: () => reste }); }); return 0; });
+      try { await derouler((function* () { for (let i = 0; i < 300; i++) { horloge += 0.5; pas++; yield; } })()); } finally { vi.unstubAllGlobals(); vi.restoreAllMocks(); }
+      return Math.max(...traites) / 2;
+    };
+    expect(await traite(50, 5)).toBeLessThanOrEqual(8);
+    expect(await traite(9, 5)).toBeLessThanOrEqual(6);
+    expect(await traite(2, 5)).toBeLessThanOrEqual(1);
+    expect(await traite(0, 60)).toBeCloseTo(6);
+    expect(await traite(0, 100)).toBeCloseTo(10);
+    expect(await traite(0, 900)).toBeCloseTo(16);
+  });
+  it('ramasse un rendu déjà fini sans redemander un creux', async () => {
+    let creux = 0;
+    vi.stubGlobal('requestIdleCallback', (f: IdleRequestCallback) => { creux++; queueMicrotask(() => { f({ didTimeout: false, timeRemaining: () => 50 }); }); return 0; });
+    vi.spyOn(performance, 'now').mockImplementation(() => 0);
+    const somme = await derouler((function* (): Generator<unknown, number, unknown> { let s = 0; for (let i = 0; i < 30; i++) s += yield* attendreDans(Promise.resolve(i)); return s; })());
+    vi.unstubAllGlobals(); vi.restoreAllMocks();
+    expect([somme, creux]).toEqual([435, 1]);
+  });
   it('attend une promesse en route et transmet les erreurs', async () => {
     const bon = function* (): Generator<unknown, number, unknown> { return (yield* attendreDans(Promise.resolve(20))) + 1; }, rate = function* (): Generator<void, void> { yield; throw new Error('raté'); };
     expect(await derouler(bon())).toBe(21);

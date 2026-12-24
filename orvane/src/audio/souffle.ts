@@ -8,10 +8,10 @@ export const PAQUET = 4096;
 
 /** Attend le prochain creux ; renvoie l'instant où il faudra rendre la main. */
 const creux = (presse: boolean): Promise<number> => new Promise(ok => {
-  const pour = (ms: number) => { ok(performance.now() + ms); };
+  const t = performance.now(), pour = (ms: number) => { ok(performance.now() + ms); };
   if (presse) setTimeout(pour, 0, 2 * TRANCHE);
-  // Le jeu occupe tout : on prend quand même une tranche de temps en temps, sinon rien ne serait jamais prêt.
-  else if (typeof requestIdleCallback === 'function') requestIdleCallback(d => { pour(d.didTimeout ? TRANCHE : Math.max(1, Math.min(2 * TRANCHE, d.timeRemaining() - 3))); }, { timeout: 60 });
+  // Le jeu occupe tout : on prend quand même un dixième du temps passé à attendre, sinon rien ne serait jamais prêt.
+  else if (typeof requestIdleCallback === 'function') requestIdleCallback(d => { pour(d.didTimeout ? Math.max(TRANCHE, Math.min(4 * TRANCHE, (performance.now() - t) / 10)) : Math.max(1, Math.min(2 * TRANCHE, d.timeRemaining() - 3))); }, { timeout: 60 });
   else setTimeout(pour, 12, TRANCHE);
 });
 
@@ -21,8 +21,9 @@ export async function derouler<T>(travail: Generator<unknown, T, unknown>, press
   for (;;) {
     const r = travail.next(valeur);
     if (r.done) return r.value;
-    valeur = undefined;
-    if (r.value instanceof Promise) { valeur = await r.value; fin = await creux(presse()); } else if (performance.now() >= fin) fin = await creux(presse());
+    // Un rendu déjà fini se ramasse sans attendre un autre creux.
+    valeur = r.value instanceof Promise ? await r.value : undefined;
+    if (performance.now() >= fin) fin = await creux(presse());
   }
 }
 /** Dans un travail : attend une promesse et rend sa valeur. */

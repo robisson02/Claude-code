@@ -1,0 +1,82 @@
+[
+  {
+    "id": "iles-flottantes.liberee",
+    "nom": "Pour le plaisir",
+    "categorie": "monde",
+    "texte": "Libère la zone « Les Îles Flottantes ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "iles-flottantes" }
+  },
+  {
+    "id": "iles-flottantes.bestiaire",
+    "nom": "Tous dans le même bol",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « Les Îles Flottantes », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": ["oeuf-en-neige", "meringue-volante", "caramel-eon", "flan-mant", "tor-tuile", "barbe-a-papa", "hyper-hulotte"]
+    }
+  },
+  {
+    "id": "iles-flottantes.defi-1",
+    "nom": "Client infidèle",
+    "categorie": "donjon",
+    "texte": "L'Hyper-Hulotte n'arrive jamais à dix points.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "perchoir-a-points", "defi": "client-infidele" }
+  },
+  {
+    "id": "iles-flottantes.defi-2",
+    "nom": "Jamais deux fois le même",
+    "categorie": "donjon",
+    "texte": "Aucun artisan ne lance deux fois de suite le même sort.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "perchoir-a-points", "defi": "jamais-deux-fois-le-meme" }
+  },
+  {
+    "id": "iles-flottantes.defi-3",
+    "nom": "Ça tient, le caramel",
+    "categorie": "donjon",
+    "texte": "Finis le combat avec au moins deux ponts de caramel encore debout.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "perchoir-a-points", "defi": "ca-tient-le-caramel" }
+  },
+  {
+    "id": "iles-flottantes.cartes",
+    "nom": "D'île en île",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Les Îles Flottantes ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "iles-flottantes.ile-legale",
+        "iles-flottantes.ile-limitee",
+        "iles-flottantes.ile-lusion",
+        "iles-flottantes.ile-desserte",
+        "iles-flottantes.ilot-central",
+        "iles-flottantes.presqu-ile-flottante",
+        "iles-flottantes.ile-luminee",
+        "iles-flottantes.atoll-a-patisserie",
+        "iles-flottantes.archi-pelle-a-tarte"
+      ]
+    }
+  },
+  {
+    "id": "iles-flottantes.panoplie",
+    "nom": "Moussaillon de pied en cap",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Moussaillon.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-moussaillon" }
+  },
+  {
+    "id": "iles-flottantes.chapitre",
+    "nom": "Varier les plaisirs",
+    "categorie": "quete",
+    "texte": "Termine « Point trop n'en faut ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "point-trop-n-en-faut" }
+  }
+]

@@ -15,7 +15,7 @@ import type { Case } from '../../types/commun';
 import { copieCase, distance, meme } from '../base';
 import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
 import {
-  aEtat, annonceDue, artisans, autour, contient, debout, defi, dirVers, frapperCases, interet, memoireDe, milieu, noyer, part, pourcent, terrainEn, voisines
+  aEtat, annonceDue, artisans, autour, contient, debout, defi, dirVers, frapperCases, interet, marche, memoireDe, milieu, part, pourcent, terrainEn, voisines
 } from './outils';
 
 /** Points pour un bon d'achat, et ce qu'il rend, en % des Victuailles : à elle, à chacun des siens. */
@@ -52,21 +52,34 @@ function dresser(ctx: ContexteBoss, p: Pont): void {
   ctx.actions.terrain(p.case, 'sol');
   p.objet = ctx.actions.poserCase(p.case, { aspect: 'pont-de-caramel', texte: 'Un pont de caramel. Il se fend au premier passage, et casse au deuxième.', tours: 0 });
 }
-/** La crème monte : une croix au milieu de la salle, et un pont par bras. */
+/** La crème monte : une croix au milieu de la salle, un pont par bras, et un de plus vers chaque terre qui serait coupée du reste. */
 function inonder(ctx: ContexteBoss): void {
-  const m = memoire(ctx), { largeur, hauteur } = ctx.etat.carte, centre = milieu(ctx), creme: Case[] = [centre];
+  const m = memoire(ctx), { actions, boss } = ctx, centre = milieu(ctx), avant = marche(ctx, boss.case!), tous = (): Combattant[] => [...ctx.vivants('artisans'), ...ctx.vivants('monstres')];
+  const sol = ctx.casesDe({ forme: 'terrain', taille: 0 }, centre).filter(c => avant(c) < Infinity), croix = sol.filter(c => c[0] === centre[0] || c[1] === centre[1]);
+  const batir = (c: Case) => m.ponts.push({ case: copieCase(c), objet: '', passages: 0, reprend: 0 }), pont = (c: Case) => m.ponts.some(p => meme(p.case, c));
   m.centre = centre;
   for (const d of DIRS) {
-    const bras: Case[] = [];
-    for (let c: Case = [centre[0] + d[0], centre[1] + d[1]]; c[0] >= 0 && c[1] >= 0 && c[0] < largeur && c[1] < hauteur; c = [c[0] + d[0], c[1] + d[1]]) if (terrainEn(ctx, c) === 'sol') bras.push(c);
-    // Le pont : au milieu du bras, là où l'on peut vraiment passer d'une rive à l'autre.
-    const rives = (c: Case) => [[c[0] + d[1], c[1] + d[0]], [c[0] - d[1], c[1] - d[0]]] as Case[];
-    const pont = bras.filter((c, i) => i > 0 && rives(c).every(r => terrainEn(ctx, r) === 'sol')).sort((a, b) => Math.abs(distance(a, centre) - bras.length / 2) - Math.abs(distance(b, centre) - bras.length / 2))[0];
-    if (pont) m.ponts.push({ case: pont, objet: '', passages: 0, reprend: 0 });
-    creme.push(...bras.filter(c => c !== pont));
+    // Au milieu du bras, là où il y a vraiment deux rives.
+    const bras = croix.filter(c => !meme(c, centre) && meme(dirVers(centre, c), d)), loin = 1 + bras.length / 2, rives = (c: Case): Case[] => [[c[0] + d[1], c[1] + d[0]], [c[0] - d[1], c[1] - d[0]]];
+    const place = bras.filter(c => distance(c, centre) > 1 && rives(c).every(r => contient(sol, r))).sort((a, b) => Math.abs(distance(a, centre) - loin) - Math.abs(distance(b, centre) - loin))[0];
+    if (place) batir(place);
   }
-  ctx.actions.effet('creme-monte', { vers: creme, texte: 'La crème monte ! Il ne reste que des îles.' });
-  noyer(ctx, creme);
+  const creme = croix.filter(c => !pont(c));
+  let terres = sol.filter(c => !contient(creme, c));
+  actions.effet('creme-monte', { vers: creme, texte: 'La crème monte ! Il ne reste que des îles.' });
+  for (const k of tous()) if (contient(creme, k.case)) actions.teleporter(k.id, autour(ctx, k.case!, 8, c => ctx.libre(c) && contient(terres, c) && !pont(c))[0] ?? k.case!);
+  for (const c of creme) actions.terrain(c, 'vide');
+  for (;;) {
+    const pas = marche(ctx, boss.case!), perdue = terres.find(c => pas(c) === Infinity);
+    if (!perdue) break;
+    const la = marche(ctx, perdue), terre = terres.filter(c => la(c) < Infinity);
+    // Un recoin de rien du tout passe sous la crème ; une vraie île a droit à son pont.
+    if (terre.length < 5 && !tous().some(k => contient(terre, k.case))) { for (const c of terre) actions.terrain(c, 'vide'); terres = terres.filter(c => !contient(terre, c)); continue; }
+    const bord = creme.filter(c => terrainEn(ctx, c) === 'vide' && voisines(c).some(v => contient(terre, v))), passage = bord.find(c => voisines(c).some(v => pas(v) < Infinity));
+    if (!bord.length) break;
+    actions.terrain(passage ?? bord[0]!, 'sol');
+    if (passage) batir(passage); else terres.push(bord[0]!);
+  }
   for (const p of m.ponts) dresser(ctx, p);
 }
 function casser(ctx: ContexteBoss, p: Pont): void {

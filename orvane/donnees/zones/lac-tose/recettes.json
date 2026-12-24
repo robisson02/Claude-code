@@ -1,0 +1,226 @@
+[
+  {
+    "id": "recette.paille-partout",
+    "metier": "outilleur",
+    "niveau": 67,
+    "objet": "paille-partout",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "ecaille-de-caille", "n": 2 },
+      { "objet": "breme-fraiche", "n": 2 },
+      { "objet": "buche-de-bois-du-lait", "n": 2 }
+    ],
+    "xp": 108
+  },
+  {
+    "id": "recette.bonnet-blanc-et-blanc-bonnet",
+    "metier": "couturier",
+    "niveau": 67,
+    "objet": "bonnet-blanc-et-blanc-bonnet",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "nuit-blanche", "n": 3 },
+      { "objet": "dent-de-lait", "n": 2 },
+      { "objet": "riz-au-lait-sur-pied", "n": 3 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "craie-d-ardoise", "n": 1 }
+    ],
+    "xp": 123
+  },
+  {
+    "id": "recette.gilet-de-sauve-laitage",
+    "metier": "couturier",
+    "niveau": 68,
+    "objet": "gilet-de-sauve-laitage",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "creme-coeur", "n": 4 },
+      { "objet": "creme-antirides", "n": 2 },
+      { "objet": "baton-de-craie-miere", "n": 3 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "chant-du-cygne", "n": 1 }
+    ],
+    "xp": 125
+  },
+  {
+    "id": "recette.lait-gion-d-honneur",
+    "metier": "orfevre",
+    "niveau": 66,
+    "objet": "lait-gion-d-honneur",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ecaille-de-caille", "n": 3 },
+      { "objet": "nuit-blanche", "n": 2 },
+      { "objet": "breme-fraiche", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 106
+  },
+  {
+    "id": "recette.bague-atelle",
+    "metier": "orfevre",
+    "niveau": 65,
+    "objet": "bague-atelle",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "dent-de-lait", "n": 4 },
+      { "objet": "creme-coeur", "n": 2 },
+      { "objet": "breme-fraiche", "n": 2 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 105
+  },
+  {
+    "id": "recette.ceinture-allegee",
+    "metier": "sabotier",
+    "niveau": 64,
+    "objet": "ceinture-allegee",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "creme-antirides", "n": 3 },
+      { "objet": "ecaille-de-caille", "n": 2 },
+      { "objet": "breme-fraiche", "n": 4 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 104
+  },
+  {
+    "id": "recette.pantoufles-de-verre-de-lait",
+    "metier": "sabotier",
+    "niveau": 63,
+    "objet": "pantoufles-de-verre-de-lait",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "nuit-blanche", "n": 4 },
+      { "objet": "dent-de-lait", "n": 2 },
+      { "objet": "breme-fraiche", "n": 2 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 102
+  },
+  {
+    "id": "recette.tur-bouchon",
+    "metier": "couturier",
+    "niveau": 68,
+    "objet": "tur-bouchon",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "trait-de-genie", "n": 2 },
+      { "objet": "creme-coeur", "n": 3 },
+      { "objet": "chant-du-cygne", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "capsule-de-promo", "n": 2 }
+    ],
+    "xp": 125
+  },
+  {
+    "id": "recette.blue-djinn",
+    "metier": "couturier",
+    "niveau": 68,
+    "objet": "blue-djinn",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "trait-de-genie", "n": 2 },
+      { "objet": "creme-antirides", "n": 3 },
+      { "objet": "chant-du-cygne", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 125
+  },
+  {
+    "id": "recette.meilleurs-voeux",
+    "metier": "orfevre",
+    "niveau": 68,
+    "objet": "meilleurs-voeux",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "trait-de-genie", "n": 2 },
+      { "objet": "ecaille-de-caille", "n": 3 },
+      { "objet": "chant-du-cygne", "n": 1 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 },
+      { "objet": "film-etirable", "n": 2 }
+    ],
+    "xp": 125
+  },
+  {
+    "id": "recette.l-affaire-louche",
+    "metier": "outilleur",
+    "niveau": 68,
+    "objet": "l-affaire-louche",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "trait-de-genie", "n": 2 },
+      { "objet": "nuit-blanche", "n": 4 },
+      { "objet": "chant-du-cygne", "n": 1 },
+      { "objet": "feuille-de-fer-blanc", "n": 2 },
+      { "objet": "ressort-de-caisse", "n": 2 }
+    ],
+    "xp": 125
+  },
+  {
+    "id": "recette.pain-au-lait-che-vitrine",
+    "metier": "cuisinier",
+    "niveau": 63,
+    "objet": "pain-au-lait-che-vitrine",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "seigle-grincheux", "n": 3 },
+      { "objet": "breme-fraiche", "n": 2 },
+      { "objet": "dent-de-lait", "n": 1 }
+    ],
+    "xp": 88
+  },
+  {
+    "id": "recette.soupe-au-lait",
+    "metier": "cuisinier",
+    "niveau": 65,
+    "objet": "soupe-au-lait",
+    "quantite": 2,
+    "ingredients": [{ "objet": "breme-fraiche", "n": 3 }, { "objet": "laurier-sauce", "n": 2 }, { "objet": "creme-coeur", "n": 1 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.riz-bien-qui-rira-le-dernier",
+    "metier": "cuisinier",
+    "niveau": 67,
+    "objet": "riz-bien-qui-rira-le-dernier",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "riz-au-lait-sur-pied", "n": 3 },
+      { "objet": "creme-antirides", "n": 2 },
+      { "objet": "seigle-grincheux", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 108
+  },
+  {
+    "id": "recette.nappe-de-brouillard",
+    "metier": "couturier",
+    "niveau": 64,
+    "objet": "nappe-de-brouillard",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ecaille-de-caille", "n": 3 },
+      { "objet": "breme-fraiche", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "nuit-blanche", "n": 1 }
+    ],
+    "xp": 104
+  },
+  {
+    "id": "recette.canne-a-peche-melba",
+    "metier": "outilleur",
+    "niveau": 66,
+    "objet": "canne-a-peche-melba",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "dent-de-lait", "n": 3 },
+      { "objet": "baton-de-craie-miere", "n": 3 },
+      { "objet": "feuille-de-fer-blanc", "n": 1 },
+      { "objet": "creme-coeur", "n": 1 }
+    ],
+    "xp": 106
+  }
+]

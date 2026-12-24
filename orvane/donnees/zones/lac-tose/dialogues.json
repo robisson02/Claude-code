@@ -1,0 +1,1086 @@
+[
+  {
+    "id": "adieu-voeux-vache-cochon.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Trois chaises longues. Un cochon lit le journal. Une vache prend le soleil. Un petit veau trottine vers toi, une glace dans la bouche.) C'est toi, la Perrette du soir ?",
+        "reponses": [{ "texte": "Non. Il faut que je vous dise. Vous êtes des vœux.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Le journal s'abaisse. La vache ôte ses lunettes.) Des vœux ? … Comme sur les cartes ?",
+        "reponses": [{ "texte": "Comme sur les contrats. La partie agréable est finie.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Ah. (Sa glace fond.) C'était laquelle ?",
+        "reponses": [{ "texte": "Les chaises longues. Les glaces. Perrette qui court.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Oh, ça ! (Il est très soulagé.) Nous, on croyait que c'était d'être tous les trois.",
+        "reponses": [{ "texte": "(Ne rien trouver à répondre.)", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "(La vache a compris. Elle plie les chaises. Elle essuie le museau du petit.) Si on rentre dans la Brique, Perrette est libre ? … Alors, on y va.",
+        "reponses": [{ "texte": "Vous n'êtes pas obligés.", "vers": "dit-6" }]
+      },
+      {
+        "id": "dit-6",
+        "texte": "(Il prend la queue de la vache entre ses dents. Le cochon prend la sienne. Ils s'en vont à la file.) Dis-lui que c'était bien. Toute la partie.",
+        "reponses": [{ "texte": "(Les regarder partir. Retrousser tes manches.)" }]
+      }
+    ]
+  },
+  {
+    "id": "adieu-voeux-vache-cochon.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Un rocher. Dessus, le Compagnon, trempé, les bras en l'air. Au bout des bras, ses chaussettes. Sèches.) J'ai MARCHÉ sur le LAC ! Quatre heures ! C'était magnifique !",
+        "reponses": [{ "texte": "Et maintenant ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Ça s'est inversé. C'est le lac qui m'a marché dessus.",
+        "reponses": [{ "texte": "C'est la peau du lait. Elle porte. Tout le monde y marche.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il regarde tes sabots. Il regarde le lac, dessous, qui ne dit rien.) … Depuis quand ?",
+        "reponses": [{ "texte": "Depuis toujours.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "J'ai signé un contrat pour ÇA ? (Il descend. Il tâte. Ça porte.) Fini, les vœux ! Je file aux Monts d'Or : là-haut, tout est gratuit. Gratuit, au moins, il n'y a rien à signer.",
+        "reponses": [{ "texte": "(Le regarder s'éloigner. À pied. Sur l'eau.)" }]
+      }
+    ]
+  },
+  {
+    "id": "adieu-voeux-vache-cochon.e4",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Le contrat de Perrette ? J'en ai ! (Il le déroule. Il faut tout le ponton. Les lettres sont plus hautes que toi.) « QUATRE JOURS DE BONHEUR. ENSUITE, L'INVERSE. »",
+        "reponses": [{ "texte": "D'habitude, c'est écrit en tout petit.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "C'est ce qu'ils disent tous. Ils cherchent les petites lignes, à genoux, avec une loupe. (Il tapote du sabot un E géant.) À genoux sur les grandes.",
+        "reponses": [{ "texte": "Et ce vieux rouleau, là ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Le tout premier client. Un seul vœu : « NE JAMAIS M'ÉTEINDRE. » En échange : « AVOIR TOUJOURS FROID. » (Il hausse les épaules.) Il n'avait pas lu non plus. Regarde, il a signé en zigzag.",
+        "reponses": [{ "texte": "(Regarder au sud. Un zigzag n'y bouge pas.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Il décroche de son cou une très longue paille.) Avec ça, on entre dans la Brique. Tout le monde en a envie, personne n'ose demander. … Tu en veux ?",
+        "reponses": [{ "texte": "J'en veux !", "actions": [{ "type": "donner", "objet": "paille-partout", "n": 1 }] }]
+      }
+    ]
+  },
+  {
+    "id": "adieu-voeux-vache-cochon.e6",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Plus de contrat ! Plus de génie ! J'avais prévu une fête. (Elle regarde trois bols, trois verres, un journal.) … C'est grand, une maison, quand on a fini de courir.",
+        "reponses": [{ "texte": "Tu leur as dit adieu ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Adieu veau, adieu vache, adieu cochon. Dans l'ordre. J'avais prévu de pleurer jeudi. (Elle renifle.) Je suis en avance. (On frappe à la porte : trois coups, à trois hauteurs différentes.)",
+        "reponses": [{ "texte": "Tu attendais quelqu'un ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Non. (Elle ouvre. Un veau, une vache, un cochon. Cette fois, personne ne les a souhaités : ils sont venus.) … Ça, je ne l'avais pas prévu.",
+        "reponses": [
+          {
+            "texte": "(Rentrer les chaises longues.)",
+            "actions": [{ "type": "terminer-quete", "quete": "adieu-voeux-vache-cochon" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "le-sourire-de-la-cremiere.e1",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "creme-coeur", "n": 3 } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Un moule en cœur ? J'en ai un. (Elle cherche, derrière quatorze piles.) Voilà. Il a pris un coup, un jour où je pensais à mon frère.",
+        "reponses": [{ "texte": "Ça ressemble encore à un cœur.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Ça dépend par où on le tient. (Elle verse, elle tasse, elle démoule.) C'est l'intention qui compte.",
+        "reponses": [
+          { "texte": "(L'emporter à deux mains.)", "actions": [{ "type": "donner", "objet": "coeur-a-la-creme", "n": 1 }] }
+        ]
+      },
+      {
+        "id": "attend",
+        "texte": "Un moule en cœur, j'en ai un. (Elle lave, elle rince, elle pose.) Il me faut trois Crèmes-cœurs pour mettre dedans.",
+        "reponses": [{ "texte": "J'y retourne." }]
+      }
+    ]
+  },
+  {
+    "id": "le-sourire-de-la-cremiere.e2",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "coeur-a-la-creme" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Un soupir.) Vas-y. Je te préviens : je connais toutes les blagues, et j'ai déjà douze vases.",
+        "reponses": [
+          { "texte": "(Raconter celle des deux yaourts.)", "vers": "dit-non-1" },
+          { "texte": "(Offrir le cœur.)", "vers": "dit-2" },
+          { "texte": "(Offrir le bouquet de crèmes fleurettes.)", "vers": "dit-non-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "C'est un cœur ? (Elle penche la tête. Elle le retourne.) Et dans ce sens-là, c'est… (Quelque chose bouge, au coin de sa bouche.) … c'est un DERRIÈRE !",
+        "reponses": [{ "texte": "C'était un cœur, en partant.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Elle rit. Tout le port se retourne. Une motte tombe de l'étagère, et ça la reprend.) Ce n'est pas celui que j'ai donné. C'en est un NEUF !",
+        "reponses": [
+          {
+            "texte": "(Lui sourire. Elle a de quoi rendre.)",
+            "actions": [{ "type": "terminer-quete", "quete": "le-sourire-de-la-cremiere" }]
+          }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Elle écoute jusqu'au bout. Elle écoute encore un peu après.) … C'est fini ?",
+        "reponses": [{ "texte": "(Hélas, oui.)", "vers": "dit" }]
+      },
+      {
+        "id": "dit-non-2",
+        "texte": "Elles sont très jolies. (Un soupir. Elle sort le treizième vase.)",
+        "reponses": [{ "texte": "(Compter les vases. Changer d'idée.)", "vers": "dit" }]
+      },
+      {
+        "id": "attend",
+        "texte": "Ne te donne pas de mal pour moi. (Un soupir.) Enfin. Si tu t'en es déjà donné, ne le gâche pas.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "lac-tose.etal" }] },
+          { "texte": "Encore un peu de patience." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c-est-toujours-les-memes.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il tend sa tasse. Au-dessus, un nuage verse. La tasse déborde dans la soucoupe, la soucoupe déborde dans le lac.) Chut. On me sert.",
+        "reponses": [{ "texte": "Depuis quand ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Deux minutes. Il m'a proposé du lait, pour mon thé. J'ai dit : « Juste un nuage. » (Il lève les yeux.) C'en est un gros.",
+        "reponses": [
+          { "texte": "Tu pourrais lui dire stop.", "vers": "dit-3" },
+          { "texte": "Il est bon, au moins ?", "vers": "dit-2-non-1" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "À quelqu'un d'aussi gentil ?",
+        "reponses": [{ "texte": "Ta sœur t'attend depuis sept ans.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Sept… (Il devient tout blanc. Ici, ça ne se voit pas beaucoup.) … Stop. S'il vous plaît. (Une dernière goutte. Ploc.) C'était si simple ?",
+        "reponses": [{ "texte": "(Prendre le torchon. Il goutte.)" }]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "Le thé ? Je n'en sais rien. J'attends qu'il ait fini de servir.",
+        "reponses": [{ "texte": "On peut aussi dire stop.", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "c-est-toujours-les-memes.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Elle le voit. Elle lave. Elle rince. Elle ne pose pas.) … Tu as le torchon ?",
+        "reponses": [{ "texte": "(Le tendre.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Sept ans sous un nuage. Elle le tord. Ça coule longtemps.) On n'essuiera rien avec ça. Il faut d'abord qu'il sèche.",
+        "reponses": [{ "texte": "Ça prendra combien de temps ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Elle le suspend. Elle regarde la pile. Elle regarde son frère. Et pour la première fois depuis sept ans, elle s'assied.) … Deux minutes.",
+        "reponses": [
+          { "texte": "(S'asseoir aussi.)", "actions": [{ "type": "terminer-quete", "quete": "c-est-toujours-les-memes" }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perdre-le-fil.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Mmmh. Mmmh mmh. (Il est cousu, à la ficelle rouge et blanche. Un bout dépasse.)",
+        "reponses": [{ "texte": "(Tirer tout doucement.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il se découd. Il ouvre la bouche. Il respire à fond.) ALORS ! Maud a échangé son sourire ! Jean Vœux parle à son tabouret ! Le frère d'Aude boit du thé ! Et le petit du Lait-viathan a une dent qui bouge, et devine qui a pris le FIL !",
+        "reponses": [{ "texte": "Où est-il ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Au Lait sur le Feu, la joue au chaud ! Et je n'ai pas fini ! Sous la peau du lac, il y a la toute première goutte, sous cloche, avec une étiquette : « Ne pas finir » ! Et Perrette, figure-toi que Perrette…",
+        "reponses": [{ "texte": "(Recoudre. Vite.)" }]
+      }
+    ]
+  },
+  {
+    "id": "perdre-le-fil.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Deux fils lui sortent de la bouche. L'un brille. L'autre frise.)",
+        "reponses": [
+          { "texte": "(Tirer celui qui frise.)", "vers": "dit-non-1" },
+          { "texte": "(Suivre celui qui brille.)", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il est noué autour d'une dent qui bouge. À l'autre bout, il y a un caillou. Il devait jeter le caillou. Il ne l'a pas jeté.)",
+        "reponses": [{ "texte": "Tu veux que je le fasse ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il réfléchit. Il ouvre la bouche. Puis il tape trois fois de la queue : on compte jusqu'à trois.)",
+        "reponses": [{ "texte": "D'accord. Un… deux… (Tirer.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Plop. Il rouvre un œil. Il attendait « trois ». Il passe la langue dans le trou. Il la repasse. Il te regarde comme si tu avais inventé quelque chose.)",
+        "reponses": [
+          { "texte": "(Lui laisser la dent.)", "actions": [{ "type": "donner", "objet": "fil-a-couper-le-beurre", "n": 1 }] }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(C'est sa moustache. Il éternue. Tu te retrouves douze pas plus loin, avec du lait plein les oreilles.)",
+        "reponses": [{ "texte": "(Revenir. Attraper l'autre.)", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "perdre-le-fil.e3",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "fil-a-couper-le-beurre" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Tout droit ! Tout fin ! (Il le prend à deux mains. Il doit s'asseoir.) Il n'a rien. Mais que faisait-il ?",
+        "reponses": [{ "texte": "Il arrachait une dent de lait.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Une DENT ? Avec du FIL ? (Il sort un carnet. Il écrit.) « Fil à arracher les dents. Inventeur… » (Il lève la tête.) Comment s'appelle-t-il ?",
+        "reponses": [{ "texte": "Il est parti montrer son trou à tout le monde.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "« Inventeur : un petit, très courageux. » (Il souffle sur l'encre.) Voilà. C'est à son nom. … Bon. Qui veut du beurre ?",
+        "reponses": [
+          { "texte": "(S'écarter. Tout le port arrive.)", "actions": [{ "type": "terminer-quete", "quete": "perdre-le-fil" }] }
+        ]
+      },
+      {
+        "id": "attend",
+        "texte": "Ce matin, tout le port tartine à la pelle. (Il ferme les yeux.) La pelle : pas moi.",
+        "reponses": [{ "texte": "J'y retourne." }]
+      }
+    ]
+  },
+  {
+    "id": "veau-mieux-tard-que-jamais.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Neuf plumes, un peu de beurre. Le cochon tient l'échelle. La vache vérifie tout trois fois. Le veau recule, recule, recule encore.)",
+        "reponses": [{ "texte": "(Retenir ton souffle.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il court. Il saute. Quarante centimètres. Il retombe, et se retourne avec des yeux énormes.) Tu as VU ?",
+        "reponses": [{ "texte": "J'ai vu.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(La vache applaudit. C'est difficile, avec des sabots.) … Tu montes ? À deux, on ira plus loin. Ça aussi, c'est une envie.",
+        "reponses": [
+          {
+            "texte": "(Monter. S'accrocher.)",
+            "actions": [
+              { "type": "terminer-quete", "quete": "veau-mieux-tard-que-jamais" },
+              { "type": "donner", "objet": "veau-l-au-vent", "n": 1 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perrette.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "adieu-voeux-vache-cochon", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "lac-tose" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Porter son lait à la vache ! (Elle s'arrête. Elle réfléchit.) … Oui. Je l'ai dit dans le bon sens.",
+        "reponses": [{ "texte": "D'habitude, c'est plutôt l'inverse.", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "C'était l'inverse ! Un génie m'offrait trois vœux, j'ai dit oui aux trois : un veau, une vache, un cochon. Pendant quatre jours, je les ai eus. (Elle remet son pot d'aplomb.) Depuis hier, c'est eux qui m'ont.",
+        "reponses": [{ "texte": "Ils sont méchants ?", "vers": "offre-3" }]
+      },
+      {
+        "id": "offre-3",
+        "texte": "Adorables ! Ils disent merci. Ils croient que c'est ça, la vie. Moi, je n'ai pas le cœur de leur expliquer. … Toi, tu leur dirais ? Gentiment ?",
+        "reponses": [
+          { "texte": "Je leur dirai. Gentiment.", "actions": [{ "type": "accepter-quete", "quete": "adieu-voeux-vache-cochon" }] },
+          { "texte": "Dire quoi ? À un cochon ?" }
+        ]
+      },
+      {
+        "id": "plus-tard",
+        "texte": "J'ai prévu de te demander quelque chose ! Mais c'est prévu pour plus tard. (Après « Pour des queues de cerises », La Forêt-Noire.)",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "J'ai prévu de te demander quelque chose ! Mais c'est prévu pour plus tard. (Au niveau 59.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Toujours ! Lundi, je vends le lait. Mardi, j'achète des œufs. Mercredi, j'ai des poules, jeudi, une barque, vendredi, je me lasse de la barque… (Elle s'arrête.) Quel jour sommes-nous ?",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Regarde où tu mets les pattes." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Où cours-tu comme ça ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "adieu-voeux-vache-cochon", "etat": "jamais" },
+                { "type": "niveau", "min": 59 },
+                { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Où cours-tu comme ça ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "adieu-voeux-vache-cochon", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Où cours-tu comme ça ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "adieu-voeux-vache-cochon", "etat": "jamais" },
+                { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 59 } }
+              ]
+            }
+          },
+          { "texte": "Tu prévois toujours tout ?", "vers": "bavardage-1" },
+          { "texte": "Regarde où tu mets les pattes." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "J'ai prévu ce que je ferai quand ce sera fini. J'ai même prévu la semaine d'après. (Le lait clapote.) Il ne manque plus que la fin.",
+        "reponses": [
+          { "texte": "Tu prévois toujours tout ?", "vers": "bavardage-1" },
+          { "texte": "Regarde où tu mets les pattes." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "(Elle regarde ses pattes. Elle regarde la marche. Elle regarde ses pattes.) Bonjour ! … À qui ai-je dit bonjour ?",
+        "reponses": [
+          {
+            "texte": "Où cours-tu comme ça ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "adieu-voeux-vache-cochon", "etat": "jamais" },
+                { "type": "niveau", "min": 59 },
+                { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Où cours-tu comme ça ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "adieu-voeux-vache-cochon", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Où cours-tu comme ça ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "adieu-voeux-vache-cochon", "etat": "jamais" },
+                { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 59 } }
+              ]
+            }
+          },
+          { "texte": "Tu prévois toujours tout ?", "vers": "bavardage-1" },
+          { "texte": "Regarde où tu mets les pattes." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Attention à mon pot ! Dedans, il y a une ferme, deux étangs et un petit voyage. (Elle penche la tête pour regarder.) … Pour l'instant, c'est du lait.",
+        "reponses": [
+          {
+            "texte": "Où cours-tu comme ça ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "adieu-voeux-vache-cochon", "etat": "jamais" },
+                { "type": "niveau", "min": 59 },
+                { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Où cours-tu comme ça ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "adieu-voeux-vache-cochon", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Où cours-tu comme ça ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "adieu-voeux-vache-cochon", "etat": "jamais" },
+                { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 59 } }
+              ]
+            }
+          },
+          { "texte": "Tu prévois toujours tout ?", "vers": "bavardage-1" },
+          { "texte": "Regarde où tu mets les pattes." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "maud-zarella.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "le-sourire-de-la-cremiere", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "lac-tose" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "J'avais souhaité des clients aimables. Je les ai. (Un soupir.) Ils me sourient toute la journée. En échange, j'ai donné mon sourire à moi. Alors, je n'ai jamais de quoi rendre.",
+        "reponses": [{ "texte": "Et si on t'en trouvait un autre ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "On a essayé. Les grimaces, les chatouilles, un clown. (Un soupir.) Le clown est reparti en larmes. C'est mon meilleur client, maintenant.",
+        "reponses": [
+          { "texte": "J'ai trois idées.", "actions": [{ "type": "accepter-quete", "quete": "le-sourire-de-la-cremiere" }] },
+          { "texte": "Un soupir, ça a son charme." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "(Un soupir.) Il te manque encore quelques blagues. (Au niveau 61.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Doux, quand je commence à le battre. (Un soupir.) Salé, quand je finis.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Partir sans sourire. C'est dur.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Pourquoi soupires-tu ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-sourire-de-la-cremiere", "etat": "jamais" },
+                { "type": "niveau", "min": 61 }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi soupires-tu ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-sourire-de-la-cremiere", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 61 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "lac-tose.etal" }] },
+          { "texte": "Doux ou salé, ton beurre ?", "vers": "bavardage-1" },
+          { "texte": "(Partir sans sourire. C'est dur.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Ne te donne pas de mal pour moi. (Un soupir.) Enfin. Si tu t'en es déjà donné, ne le gâche pas.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "lac-tose.etal" }] },
+          { "texte": "Doux ou salé, ton beurre ?", "vers": "bavardage-1" },
+          { "texte": "(Partir sans sourire. C'est dur.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Le génie m'a renvoyé mon ancien sourire. (Elle l'essaie.) Il a un peu rétréci. Je le garde pour les visites.",
+        "reponses": [
+          {
+            "texte": "Pourquoi soupires-tu ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-sourire-de-la-cremiere", "etat": "jamais" },
+                { "type": "niveau", "min": 61 }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi soupires-tu ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-sourire-de-la-cremiere", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 61 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "lac-tose.etal" }] },
+          { "texte": "Doux ou salé, ton beurre ?", "vers": "bavardage-1" },
+          { "texte": "(Partir sans sourire. C'est dur.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Un soupir.) Bonjour. Ne me souris pas, s'il te plaît. Je n'ai pas de quoi rendre.",
+        "reponses": [
+          {
+            "texte": "Pourquoi soupires-tu ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-sourire-de-la-cremiere", "etat": "jamais" },
+                { "type": "niveau", "min": 61 }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi soupires-tu ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-sourire-de-la-cremiere", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 61 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "lac-tose.etal" }] },
+          { "texte": "Doux ou salé, ton beurre ?", "vers": "bavardage-1" },
+          { "texte": "(Partir sans sourire. C'est dur.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phil-acouper-lebeurre.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "perdre-le-fil", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "lac-tose" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "J'ai perdu le fil. (Il lève la main.) Ne ris pas : tout le monde rit. Le fil à couper le beurre ! Ma seule idée en cinquante ans !",
+        "reponses": [{ "texte": "Tu ne peux pas en refaire un ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "J'ai essayé avec du fil de l'eau. Avec du fil du temps. Avec du fil à retordre. (Il montre un beurre en tire-bouchon.) Rien n'y fait. Quelque chose a mordu, et tout est parti dans le lac.",
+        "reponses": [
+          { "texte": "Je vais voir ce qui dépasse.", "actions": [{ "type": "accepter-quete", "quete": "perdre-le-fil" }] },
+          { "texte": "Une petite cuillère, ça marche aussi." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "« Trop tôt » : ce n'est pas de moi. Mais c'est vrai. (Au niveau 63.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Sur un tire-bouchon, pour la Brique. Elle a trois bouchons, et ils comptent les coups, pas leur force.",
+        "reponses": [{ "texte": "Et une fois ouverts ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Le génie rentre se cacher dedans, tout penaud, et là, il ne mousse plus. (Il rougit.) Le mot « penaud » : pas moi.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Au revoir ! … Ce n'est pas de moi." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "Qu'est-ce que tu cherches ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "perdre-le-fil", "etat": "jamais" }, { "type": "niveau", "min": 63 }]
+            }
+          },
+          {
+            "texte": "Qu'est-ce que tu cherches ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "perdre-le-fil", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 63 } }
+              ]
+            }
+          },
+          { "texte": "Je peux utiliser l'établi ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          { "texte": "Sur quoi travailles-tu ?", "vers": "bavardage-1" },
+          { "texte": "Au revoir ! … Ce n'est pas de moi." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Ce matin, tout le port tartine à la pelle. (Il ferme les yeux.) La pelle : pas moi.",
+        "reponses": [
+          { "texte": "Je peux utiliser l'établi ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          { "texte": "Sur quoi travailles-tu ?", "vers": "bavardage-1" },
+          { "texte": "Au revoir ! … Ce n'est pas de moi." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "La brume s'est levée ! (Tout le port l'applaudit.) Non, non. Ça, ce n'est pas moi.",
+        "reponses": [
+          {
+            "texte": "Qu'est-ce que tu cherches ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "perdre-le-fil", "etat": "jamais" }, { "type": "niveau", "min": 63 }]
+            }
+          },
+          {
+            "texte": "Qu'est-ce que tu cherches ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "perdre-le-fil", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 63 } }
+              ]
+            }
+          },
+          { "texte": "Je peux utiliser l'établi ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          { "texte": "Sur quoi travailles-tu ?", "vers": "bavardage-1" },
+          { "texte": "Au revoir ! … Ce n'est pas de moi." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "La roue ? Pas moi. L'eau chaude ? Pas moi non plus. Le fil à couper le beurre ? (Il devient tout rouge.) … Moi.",
+        "reponses": [
+          {
+            "texte": "Qu'est-ce que tu cherches ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "perdre-le-fil", "etat": "jamais" }, { "type": "niveau", "min": 63 }]
+            }
+          },
+          {
+            "texte": "Qu'est-ce que tu cherches ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "perdre-le-fil", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 63 } }
+              ]
+            }
+          },
+          { "texte": "Je peux utiliser l'établi ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          { "texte": "Sur quoi travailles-tu ?", "vers": "bavardage-1" },
+          { "texte": "Au revoir ! … Ce n'est pas de moi." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aude-vaisselle.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "c-est-toujours-les-memes", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "lac-tose" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Propre, oui. Sec, non. (Elle lave, elle rince, elle pose.) Je lave, mon frère essuie. Il est parti chercher un torchon. « Deux minutes », il a dit.",
+        "reponses": [{ "texte": "Il y a longtemps ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Sept ans. (Elle lave, elle rince, elle pose.) Je ne m'assieds pas. Si je m'assieds, c'est que j'attends.",
+        "reponses": [
+          { "texte": "Je vais le chercher.", "actions": [{ "type": "accepter-quete", "quete": "c-est-toujours-les-memes" }] },
+          { "texte": "Ça sèche aussi tout seul." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "(Elle lave, elle rince, elle pose.) Plus tard. Là, j'ai les mains dans l'eau. (Au niveau 60.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "À tout le monde. Et c'est le tour de personne. (Elle lave, elle rince, elle pose.) Alors, c'est le mien.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Ce soir, je mange avec les doigts." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Tout ça est propre, non ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "c-est-toujours-les-memes", "etat": "jamais" },
+                { "type": "niveau", "min": 60 }
+              ]
+            }
+          },
+          {
+            "texte": "Tout ça est propre, non ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "c-est-toujours-les-memes", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 60 } }
+              ]
+            }
+          },
+          { "texte": "À qui sont toutes ces faisselles ?", "vers": "bavardage-1" },
+          { "texte": "Ce soir, je mange avec les doigts." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Deux minutes, ça dépend de qui les compte. (Elle lave, elle rince, elle pose.) Et de qui fait la vaisselle.",
+        "reponses": [
+          { "texte": "À qui sont toutes ces faisselles ?", "vers": "bavardage-1" },
+          { "texte": "Ce soir, je mange avec les doigts." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Avec ce soleil, ça sèche tout seul. (Les poings sur les hanches, elle le regarde se lever.) En voilà un qui est à l'heure.",
+        "reponses": [
+          {
+            "texte": "Tout ça est propre, non ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "c-est-toujours-les-memes", "etat": "jamais" },
+                { "type": "niveau", "min": 60 }
+              ]
+            }
+          },
+          {
+            "texte": "Tout ça est propre, non ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "c-est-toujours-les-memes", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 60 } }
+              ]
+            }
+          },
+          { "texte": "À qui sont toutes ces faisselles ?", "vers": "bavardage-1" },
+          { "texte": "Ce soir, je mange avec les doigts." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Elle lave, elle rince, elle pose.) Attention, c'est mouillé. Essuyer, ce n'est pas moi : c'est mon frère.",
+        "reponses": [
+          {
+            "texte": "Tout ça est propre, non ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "c-est-toujours-les-memes", "etat": "jamais" },
+                { "type": "niveau", "min": 60 }
+              ]
+            }
+          },
+          {
+            "texte": "Tout ça est propre, non ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "c-est-toujours-les-memes", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 60 } }
+              ]
+            }
+          },
+          { "texte": "À qui sont toutes ces faisselles ?", "vers": "bavardage-1" },
+          { "texte": "Ce soir, je mange avec les doigts." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jean-voeux.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "lac-tose" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "On m'a demandé : « Un tabouret ? » J'ai dit : « J'en veux ! » (Il s'assied.) Le reste était livré avec.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Refermer ton sac.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Quatre tours de bonheur, deux tours à l'envers. Dis plutôt « non, merci » : il a si peu l'habitude qu'il te donne un bouclier.",
+        "reponses": [{ "texte": "Quelqu'un lui a déjà dit non ?", "vers": "bavardage-2-2" }]
+      },
+      {
+        "id": "bavardage-2-2",
+        "texte": "Une petite dame, avec un panier. Il lui a offert trois vœux. Elle lui a offert une tartine. (Il ferme les yeux.) … J'en voulais.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Refermer ton sac.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "lac-tose.guichet" }] },
+          { "texte": "Comment devient-on gardien ?", "vers": "bavardage-1" },
+          { "texte": "Que valent les vœux du génie ?", "vers": "bavardage-2" },
+          { "texte": "(Refermer ton sac.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "« Un petit vœu, pour la route ? », m'a dit le génie, à travers le bouchon. J'ai répondu : « Non, merci. » (Il monte sur son tabouret.) J'ai dit NON, MERCI !",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "lac-tose.guichet" }] },
+          { "texte": "Comment devient-on gardien ?", "vers": "bavardage-1" },
+          { "texte": "Que valent les vœux du génie ?", "vers": "bavardage-2" },
+          { "texte": "(Refermer ton sac.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Il te voit. Il voit ton sac.) J'en veux ! … Qu'est-ce que c'est ?",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "lac-tose.guichet" }] },
+          { "texte": "Comment devient-on gardien ?", "vers": "bavardage-1" },
+          { "texte": "Que valent les vœux du génie ?", "vers": "bavardage-2" },
+          { "texte": "(Refermer ton sac.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "veau.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "(Il a une glace. Il t'en propose un coin.)", "reponses": [{ "texte": "Je file." }] }]
+  },
+  {
+    "id": "compagnon-du-tour-lac-tose.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "Au secours ! S'il vous plaît !", "reponses": [{ "texte": "Je file." }] }]
+  },
+  {
+    "id": "thor-chon.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "Chut. On me sert.", "reponses": [{ "texte": "Je file." }] }]
+  },
+  {
+    "id": "frere-et-soeur.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Elle lave. Il essuie. Elle lave. Il essuie. Ils ne se disent rien. Ça a l'air très agréable.)",
+        "reponses": [{ "texte": "(Reposer une faisselle, sans bruit.)" }]
+      }
+    ]
+  },
+  {
+    "id": "lotus.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "Mmmh. Mmmh mmh.", "reponses": [{ "texte": "À bientôt !" }] }]
+  },
+  {
+    "id": "petit-lait-viathan.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "(Il garde la bouche bien fermée.)", "reponses": [{ "texte": "Bonne journée !" }] }]
+  },
+  {
+    "id": "ancien-voeu.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "veau-mieux-tard-que-jamais", "etat": "encours" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Le vent. (Sur son dos, un grand feuilleté tout déplumé.) Quand j'étais un vœu, j'avais des ailes. Maintenant, je suis un veau, et elles sont parties, feuille par feuille.",
+        "reponses": [{ "texte": "Tu voudrais les ravoir ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Ce n'est pas un VŒU ! (Il regarde derrière lui, très vite.) C'est juste une envie.",
+        "reponses": [
+          {
+            "texte": "Une envie, c'est gratuit. J'y vais.",
+            "actions": [{ "type": "accepter-quete", "quete": "veau-mieux-tard-que-jamais" }]
+          },
+          { "texte": "On est bien aussi, par terre." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Attends que je grandisse un peu. Ou toi. (Au niveau 64.)",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "encours",
+        "texte": "La vache dit que le vent rend toujours ce qu'il prend. Elle dit aussi qu'elle n'est pas ma mère. Mais elle me recoiffe en le disant.",
+        "reponses": [{ "texte": "Passe le bonjour aux autres." }]
+      },
+      {
+        "id": "accueil",
+        "texte": "On habite chez Perrette ! Elle a une seule chaise, alors on a rapporté les nôtres.",
+        "reponses": [
+          {
+            "texte": "Qu'est-ce que tu regardes ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "veau-mieux-tard-que-jamais", "etat": "jamais" },
+                { "type": "niveau", "min": 64 }
+              ]
+            }
+          },
+          {
+            "texte": "Qu'est-ce que tu regardes ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "veau-mieux-tard-que-jamais", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 64 } }
+              ]
+            }
+          },
+          { "texte": "Passe le bonjour aux autres." }
+        ]
+      }
+    ]
+  }
+]

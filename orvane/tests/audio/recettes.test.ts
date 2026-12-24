@@ -1,5 +1,5 @@
 // Toutes les recettes, les fonds et les nappes, montés sur un contexte de papier aussi pointilleux qu'un vrai navigateur.
-import { afterEach, beforeEach, describe, expect, it, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, test, vi } from 'vitest';
 import { TOUCHES, rendreLit } from '../../src/audio/ambiances';
 import { Atelier } from '../../src/audio/atelier';
 import { Banque, rendre } from '../../src/audio/banque';
@@ -91,15 +91,18 @@ describe('les fonds et les nappes', () => {
     await attendre(20_000);
     expect((await Promise.all([a, b, c])).every(Boolean)).toBe(true);
     const d = n.demander('donjon');
-    expect(d).toBe(c);
-    expect(n.demander('paisible')).toBe(b);
-    expect(n.demander('titre')).not.toBe(a);
+    expect([d === c, n.demander('paisible') === b, n.demander('titre') === a]).toEqual([true, true, false]);
   });
   it('cesse de fabriquer une nappe dont on ne veut plus', async () => {
+    // Chaque regard à la montre coûte une milliseconde : la fabrication prend du temps, on peut l'arrêter en route.
+    const vraie = performance.now.bind(performance);
+    let cout = 0;
+    vi.spyOn(performance, 'now').mockImplementation(() => vraie() + cout++);
     const n = new Nappes(), p = n.demander('grand-etal'), q = n.demander('titre');
     await attendre(60);
     n.laisser('grand-etal'); n.laisser('inconnue');
-    expect(await Promise.all([p, attendre(8000).then(() => q)])).toEqual([null, expect.anything()]);
+    // On compare des oui et des non : montrer des millions d'échantillons dans un message d'erreur prendrait des minutes.
+    expect((await Promise.all([p, attendre(60_000).then(() => q)])).map(Boolean)).toEqual([false, true]);
     const faits = FauxHorsLigne.tous.length;
     n.laisser('titre');
     expect(n.demander('titre')).toBe(q);

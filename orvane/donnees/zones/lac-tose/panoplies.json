@@ -1,0 +1,33 @@
+[
+  {
+    "id": "panoplie-cremier-choix",
+    "nom": "Panoplie de Crémier-Choix",
+    "niveau": 68,
+    "pieces": [
+      "bonnet-blanc-et-blanc-bonnet",
+      "gilet-de-sauve-laitage",
+      "lait-gion-d-honneur",
+      "bague-atelle",
+      "ceinture-allegee",
+      "pantoufles-de-verre-de-lait"
+    ],
+    "bonus": {
+      "2": { "E": 4, "rideau": 1 },
+      "3": { "E": 7, "rideau": 1 },
+      "4": { "E": 11, "rideau": 2 },
+      "5": { "E": 14, "rideau": 3 },
+      "6": { "E": 18, "rideau": 3, "pas": 1 }
+    }
+  },
+  {
+    "id": "panoplie-lait-mille-et-une-nuits",
+    "nom": "Panoplie des Lait-Mille-et-Une-Nuits",
+    "niveau": 68,
+    "pieces": ["tur-bouchon", "blue-djinn", "meilleurs-voeux", "l-affaire-louche"],
+    "bonus": {
+      "2": { "S": 3, "coupDeMaitre": 1 },
+      "3": { "S": 6, "coupDeMaitre": 1 },
+      "4": { "S": 10, "coupDeMaitre": 1, "cm": 1 }
+    }
+  }
+]

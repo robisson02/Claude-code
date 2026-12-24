@@ -1,0 +1,70 @@
+[
+  {
+    "id": "perchoir-a-points",
+    "zone": "iles-flottantes",
+    "nom": "Le Perchoir à Points",
+    "niveau": 120,
+    "cle": "cleramel",
+    "porte": { "carte": "iles-flottantes.ile-limitee" },
+    "salles": [
+      {
+        "carte": {
+          "id": "iles-flottantes.perchoir-a-points-1",
+          "nom": "Le Point Mousse",
+          "pos": null,
+          "role": "salle",
+          "traits": ["ruines", "cour"],
+          "texte": "De la laine, des aiguilles, et un tricot commencé il y a longtemps. Il mesure douze mètres. C'est toujours le même rang."
+        },
+        "groupes": [
+          ["produit-d-appeau", "oeuf-en-neige"],
+          ["produit-d-appeau", "oeuf-en-neige", "caramel-eon", "meringue-volante"],
+          ["produit-d-appeau", "oeuf-en-neige", "caramel-eon", "meringue-volante", "tor-tuile", "carte-a-puces"],
+          ["produit-d-appeau", "oeuf-en-neige", "caramel-eon", "meringue-volante", "tor-tuile", "carte-a-puces", "flan-mant"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "iles-flottantes.perchoir-a-points-2",
+          "nom": "Le Point de Chute",
+          "pos": null,
+          "role": "salle",
+          "traits": ["rochers", "croisement"],
+          "texte": "Un grand trou, un filet, un petit mot : « Quatre chutes. Encore six, et la prochaine est offerte. »"
+        },
+        "groupes": [
+          ["carte-a-puces", "flan-mant", "caramel-eon"],
+          ["carte-a-puces", "flan-mant", "caramel-eon", "oeuf-en-neige"],
+          ["carte-a-puces", "flan-mant", "caramel-eon", "oeuf-en-neige", "tor-tuile", "produit-d-appeau"],
+          ["carte-a-puces", "flan-mant", "caramel-eon", "oeuf-en-neige", "tor-tuile", "produit-d-appeau", "flan-mant"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "iles-flottantes.perchoir-a-points-3",
+          "nom": "Le Point de Non-Retour",
+          "pos": null,
+          "role": "salle",
+          "traits": ["grotte", "gouffre"],
+          "texte": "Une porte qui ne s'ouvre que dans un sens. Dessus, un hibou violet, très content : « À très vite ! »"
+        },
+        "groupes": [
+          ["chariot-d-assaut", "meringue-volante"],
+          ["chariot-d-assaut", "meringue-volante", "oeuf-en-neige", "tor-tuile"],
+          ["chariot-d-assaut", "meringue-volante", "oeuf-en-neige", "tor-tuile", "caramel-eon", "flan-mant"],
+          ["chariot-d-assaut", "meringue-volante", "oeuf-en-neige", "tor-tuile", "caramel-eon", "flan-mant", "caramel-eon"]
+        ]
+      }
+    ],
+    "boss": "hyper-hulotte",
+    "sallesBoss": {
+      "id": "iles-flottantes.perchoir-a-points-boss",
+      "nom": "Le Point Culminant",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 3336, "objets": [{ "objet": "plume-a-decouper", "n": 2 }], "titre": "À point nommé" },
+    "texte": "Tout en haut de l'île la plus haute, un nid, grand comme une église. À l'entrée, un tampon pend au bout d'une ficelle : « La dixième visite est offerte. » Pour la première, il n'y a rien d'écrit."
+  }
+]

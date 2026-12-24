@@ -1,0 +1,142 @@
+[
+  {
+    "id": "al-djinn",
+    "nom": "L'Al-Djinn",
+    "zone": "lac-tose",
+    "niveaux": [68, 68],
+    "role": "boss",
+    "comportement": "tire",
+    "famille": "genie",
+    "multiplicateurs": { "victuailles": 6, "degats": 2.4 },
+    "cm": 9,
+    "pas": 4,
+    "ouverture": 1.2,
+    "rideau": 1,
+    "fauxFuyant": 1.5,
+    "conservation": { "E": 20, "C": -10 },
+    "sorts": [
+      {
+        "id": "al-djinn.jet-demi-ecreme",
+        "nom": "Jet demi-écrémé",
+        "niveau": 1,
+        "element": "E",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 6, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1 }],
+        "texte": "Il vise avec le bec verseur : toujours de travers, et toujours sur toi.",
+        "icone": "crachat"
+      },
+      {
+        "id": "al-djinn.nuage-de-lait",
+        "nom": "Nuage de lait",
+        "niveau": 1,
+        "element": "E",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 6, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "rond", "taille": 1 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.7 }],
+        "texte": "Juste un nuage, promet-il. Il pleut depuis un quart d'heure.",
+        "icone": "crachat"
+      },
+      {
+        "id": "al-djinn.sourire-caille",
+        "nom": "Sourire caillé",
+        "niveau": 1,
+        "element": "E",
+        "cm": 2,
+        "rayon": { "min": 1, "max": 5, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 3,
+        "relanceInitiale": 0,
+        "maitre": 0,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "retire", "quoi": "cm", "n": 1 }, { "type": "retire", "quoi": "pas", "n": 1 }],
+        "texte": "Son sourire tourne d'un coup, et tes jambes avec.",
+        "priorite": 2,
+        "icone": "crachat"
+      }
+    ],
+    "butin": [
+      { "objet": "trait-de-genie", "taux": 100, "n": [2, 3] },
+      { "objet": "tur-bouchon", "taux": 12 },
+      { "objet": "blue-djinn", "taux": 12 },
+      { "objet": "meilleurs-voeux", "taux": 12 },
+      { "objet": "l-affaire-louche", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "al-djinn",
+    "taille": 2,
+    "repliques": [
+      "Trois vœux, tout compris, rien de caché.",
+      "Bien agiter le génie avant de le fâcher.",
+      "À consommer rapidement après ouverture."
+    ],
+    "texte": "Il exauce trois vœux à prix cassé, et il lit le contrat à voix haute, par honnêteté. Il se conserve six mois, et trois jours après ouverture.",
+    "mecanique": "al-djinn",
+    "titre": "Le Génie longue conservation",
+    "affiche": "al-djinn",
+    "gardes": [{ "monstre": "lait-viathan", "n": [0, 0, 1, 2] }, { "monstre": "burrataureau", "n": [0, 0, 1, 2] }],
+    "phases": [
+      {
+        "nom": "Ouverture facile",
+        "annonce": "Un génie de lait sort de la brique !",
+        "texte": "Tant qu'un bouchon ferme la brique, il n'est que fumée et tes coups portent peu. Chaque coup dévisse un bouchon d'un cran, même le plus petit."
+      },
+      {
+        "nom": "Bien agité",
+        "annonce": "À moitié vidé, il mousse de colère !",
+        "texte": "Les bouchons giclent maintenant à deux cases. Au troisième bouchon sauté, il est toujours aspiré dans sa brique : c'est là qu'il faut cogner."
+      }
+    ],
+    "conseils": [
+      "Un bouchon compte les coups, pas leur force : garde tes petits sorts pour lui, et les gros pour la brique.",
+      "Avant de signer un vœu, compte tes tours : 4 de bonus, puis 2 où tout s'inverse. Refuser rapporte un bouclier.",
+      "Entame les trois bouchons, puis fais-les sauter ensemble : il reste coincé cette manche et la suivante."
+    ],
+    "defis": [
+      {
+        "id": "sans-facon",
+        "nom": "Sans façon",
+        "texte": "Gagner sans qu'aucun artisan n'ait accepté de vœu.",
+        "condition": { "type": "mecanique", "cle": "sans-facon" }
+      },
+      {
+        "id": "ca-se-fete",
+        "nom": "Ça se fête",
+        "texte": "Faire sauter les trois bouchons dans la même manche.",
+        "condition": { "type": "mecanique", "cle": "ca-se-fete" }
+      },
+      {
+        "id": "promesse-tenue",
+        "nom": "Promesse tenue",
+        "texte": "Accepter un vœu et ne laisser tomber aucun artisan pendant ses deux tours de malus.",
+        "condition": { "type": "mecanique", "cle": "promesse-tenue" }
+      }
+    ]
+  }
+]

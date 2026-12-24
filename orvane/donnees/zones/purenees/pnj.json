@@ -82,10 +82,10 @@
   },
   {
     "id": "bord-du-cratere",
-    "nom": "Le bord du cratère",
+    "nom": "Le puits de jus",
     "titre": "fait « glop »",
     "carte": "purenees.puy-de-jus",
-    "dessin": { "id": "purenees-puy-de-jus" },
+    "dessin": { "id": "puits" },
     "role": "ambiance",
     "dialogue": "bord-du-cratere.dialogue",
     "condition": { "type": "quete", "quete": "un-plat-qui-se-mange-chaud", "etat": "encours", "etape": "e3" }

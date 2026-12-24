@@ -1,0 +1,29 @@
+[
+  {
+    "id": "panoplie-moussaillon",
+    "nom": "Panoplie du Moussaillon",
+    "niveau": 120,
+    "pieces": [
+      "tricorne-de-glace",
+      "mariniere-a-la-creme",
+      "rose-des-ventres",
+      "bague-a-l-ame",
+      "la-ligne-de-flottaison",
+      "mille-sabots"
+    ],
+    "bonus": {
+      "2": { "S": 14, "ouverture": 34 },
+      "3": { "S": 28, "ouverture": 69 },
+      "4": { "S": 41, "ouverture": 104 },
+      "5": { "S": 55, "ouverture": 138 },
+      "6": { "S": 69, "ouverture": 173, "pas": 1 }
+    }
+  },
+  {
+    "id": "panoplie-de-hululu",
+    "nom": "Panoplie de Hululu",
+    "niveau": 120,
+    "pieces": ["toque-toque-hou-est-la", "tablier-a-bons-points", "la-carte-maitresse", "le-fouet-tard"],
+    "bonus": { "2": { "C": 10, "levure": 3 }, "3": { "C": 21, "levure": 5 }, "4": { "C": 31, "levure": 8, "cm": 1 } }
+  }
+]

@@ -1,0 +1,25 @@
+[
+  {
+    "id": "lac-tose.etal",
+    "nom": "L'étal de Maud Zarella",
+    "articles": [
+      { "objet": "pain-sur-la-planche" },
+      { "objet": "pain-de-seize-heures" },
+      { "objet": "potage-en-partage" },
+      { "objet": "retour-au-four" },
+      { "objet": "pain-au-lait-che-vitrine" },
+      { "objet": "soupe-au-lait" },
+      { "objet": "riz-bien-qui-rira-le-dernier" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "lac-tose.guichet",
+    "nom": "Le guichet de Jean Vœux",
+    "articles": [{ "objet": "paille-partout" }],
+    "rachete": ["ressource"]
+  }
+]

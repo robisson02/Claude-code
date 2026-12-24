@@ -1,0 +1,90 @@
+[
+  {
+    "id": "lac-tose.liberee",
+    "nom": "À vos souhaits",
+    "categorie": "monde",
+    "texte": "Libère la zone « Le Lac-Tose ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "lac-tose" }
+  },
+  {
+    "id": "lac-tose.bestiaire",
+    "nom": "Lait entier",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « Le Lac-Tose », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "caille-man",
+        "lait-mure",
+        "lait-viathan",
+        "burrataureau",
+        "baba-yaourt",
+        "cygne-exterieur-de-richesse",
+        "al-djinn"
+      ]
+    }
+  },
+  {
+    "id": "lac-tose.defi-1",
+    "nom": "Sans façon",
+    "categorie": "donjon",
+    "texte": "Gagner sans qu'aucun artisan n'ait accepté de vœu.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "brique-magique", "defi": "sans-facon" }
+  },
+  {
+    "id": "lac-tose.defi-2",
+    "nom": "Ça se fête",
+    "categorie": "donjon",
+    "texte": "Faire sauter les trois bouchons dans la même manche.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "brique-magique", "defi": "ca-se-fete" }
+  },
+  {
+    "id": "lac-tose.defi-3",
+    "nom": "Promesse tenue",
+    "categorie": "donjon",
+    "texte": "Accepter un vœu et ne laisser tomber aucun artisan pendant ses deux tours de malus.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "brique-magique", "defi": "promesse-tenue" }
+  },
+  {
+    "id": "lac-tose.cartes",
+    "nom": "Au fil du lait",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Le Lac-Tose ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "lac-tose.faisselle-a-faire",
+        "lac-tose.lait-legance",
+        "lac-tose.lait-sur-le-feu",
+        "lac-tose.compte-pour-du-beurre",
+        "lac-tose.peau-du-lait",
+        "lac-tose.beurre-et-l-argent-du-beurre",
+        "lac-tose.grande-motte-de-beurre",
+        "lac-tose.adieu-veau-vache-cochon",
+        "lac-tose.nuage-de-lait"
+      ]
+    }
+  },
+  {
+    "id": "lac-tose.panoplie",
+    "nom": "Habit de lait-mière",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie de Crémier-Choix.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-cremier-choix" }
+  },
+  {
+    "id": "lac-tose.chapitre",
+    "nom": "Tout est bien qui finit lait",
+    "categorie": "quete",
+    "texte": "Termine « Adieu vœux, vache, cochon ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "adieu-voeux-vache-cochon" }
+  }
+]

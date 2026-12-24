@@ -111,6 +111,8 @@ class Dessus extends Feuille {
     // Ce que la caméra a parcouru, en points de page : les grains proches défilent plus vite que les lointains
     if (this.cx === this.cx) { this.dx += (X - this.cx) / u; this.dy += (Y - this.cy) / u; }
     this.cx = X; this.cy = Y;
+    // La couleur de l'air : un halo bien plus grand que la vue
+    const g = max(a.m.air[0], a.m.air[1], a.m.air[2]); if (g > 0.004 && a.part > 0.35) c.image(F.halo, LUEUR, X, Y - (c.y1 - c.y0) * 0.2, (c.x1 - c.x0) * 2.6, (c.y1 - c.y0) * 2.6, 1, 0, 1, entier(a.m.air, 1 / g), g, 0);
     this.lampes(); if (a.part > 0.5) this.fumees();
     if (!a.dedans) this.vie(1 - 0.8 * a.force); else this.flottants();
     if (!a.recette || a.force < 0.01) return;
@@ -130,7 +132,7 @@ class Dessus extends Feuille {
     const { c, a } = this, t = a.temps, n = a.m.nuit;
     for (let i = 0; i < a.lampes.length; i++) {
       const l = a.lampes[i]!, k = (l.jour + (1 - l.jour) * n) * flamber(l, t), r = l.lueur;
-      if (k < 0.03) continue;
+      if (k < 0.03 || !r) continue;
       if (l.sorte === 'fenetre') { c.image(F.halo, LUEUR, l.x, l.y, r * 1.25, r * 1.5, 1, 0, 1, 0xffb545, 0.85 * k, garde(0.55)); c.image(F.halo, LUEUR, l.x, l.y, r * 3.4, r * 3, 1, 0, 1, l.teinte, 0.20 * k, 0); continue; }
       if (l.sorte === 'phare') this.faisceau(l, t, n);
       c.image(F.halo, LUEUR, l.x, l.y, r * 3.1, r * 3.1, 1, 0, 1, l.teinte, 0.40 * k, 0);

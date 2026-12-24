@@ -1,0 +1,229 @@
+[
+  {
+    "id": "recette.cleramel",
+    "metier": "outilleur",
+    "niveau": 119,
+    "objet": "cleramel",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "neige-eternelle-a-la-vanille", "n": 2 },
+      { "objet": "miel-de-lune", "n": 2 }
+    ],
+    "xp": 155
+  },
+  {
+    "id": "recette.tricorne-de-glace",
+    "metier": "couturier",
+    "niveau": 119,
+    "objet": "tricorne-de-glace",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "coque-de-soucoupe", "n": 4 },
+      { "objet": "caramel-changeant", "n": 2 },
+      { "objet": "sucre-des-sommets", "n": 2 },
+      { "objet": "toile-ciree", "n": 2 }
+    ],
+    "xp": 181
+  },
+  {
+    "id": "recette.mariniere-a-la-creme",
+    "metier": "couturier",
+    "niveau": 120,
+    "objet": "mariniere-a-la-creme",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "rond-de-flan", "n": 3 },
+      { "objet": "grosse-tuile", "n": 2 },
+      { "objet": "lait-de-cocotte", "n": 4 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "pelote-de-barbe", "n": 1 },
+      { "objet": "vanille-decoiffee", "n": 2 }
+    ],
+    "xp": 234
+  },
+  {
+    "id": "recette.rose-des-ventres",
+    "metier": "orfevre",
+    "niveau": 118,
+    "objet": "rose-des-ventres",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "neige-eternelle-a-la-vanille", "n": 4 },
+      { "objet": "coque-de-soucoupe", "n": 2 },
+      { "objet": "miel-de-lune", "n": 4 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 179
+  },
+  {
+    "id": "recette.bague-a-l-ame",
+    "metier": "orfevre",
+    "niveau": 116,
+    "objet": "bague-a-l-ame",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "caramel-changeant", "n": 4 },
+      { "objet": "rond-de-flan", "n": 2 },
+      { "objet": "miel-de-lune", "n": 2 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 176
+  },
+  {
+    "id": "recette.la-ligne-de-flottaison",
+    "metier": "sabotier",
+    "niveau": 115,
+    "objet": "la-ligne-de-flottaison",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "grosse-tuile", "n": 3 },
+      { "objet": "neige-eternelle-a-la-vanille", "n": 2 },
+      { "objet": "miel-de-lune", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 175
+  },
+  {
+    "id": "recette.mille-sabots",
+    "metier": "sabotier",
+    "niveau": 114,
+    "objet": "mille-sabots",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "coque-de-soucoupe", "n": 3 },
+      { "objet": "caramel-changeant", "n": 2 },
+      { "objet": "miel-de-lune", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 174
+  },
+  {
+    "id": "recette.toque-toque-hou-est-la",
+    "metier": "couturier",
+    "niveau": 120,
+    "objet": "toque-toque-hou-est-la",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "plume-a-decouper", "n": 2 },
+      { "objet": "rond-de-flan", "n": 3 },
+      { "objet": "pelote-de-barbe", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 208
+  },
+  {
+    "id": "recette.tablier-a-bons-points",
+    "metier": "couturier",
+    "niveau": 120,
+    "objet": "tablier-a-bons-points",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "plume-a-decouper", "n": 2 },
+      { "objet": "grosse-tuile", "n": 3 },
+      { "objet": "pelote-de-barbe", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "roue-voilee", "n": 2 }
+    ],
+    "xp": 208
+  },
+  {
+    "id": "recette.la-carte-maitresse",
+    "metier": "orfevre",
+    "niveau": 120,
+    "objet": "la-carte-maitresse",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "plume-a-decouper", "n": 2 },
+      { "objet": "neige-eternelle-a-la-vanille", "n": 4 },
+      { "objet": "pelote-de-barbe", "n": 1 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 },
+      { "objet": "jeton-de-chariot", "n": 2 }
+    ],
+    "xp": 208
+  },
+  {
+    "id": "recette.le-fouet-tard",
+    "metier": "outilleur",
+    "niveau": 120,
+    "objet": "le-fouet-tard",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "plume-a-decouper", "n": 2 },
+      { "objet": "coque-de-soucoupe", "n": 4 },
+      { "objet": "pelote-de-barbe", "n": 1 },
+      { "objet": "feuille-d-etain", "n": 2 },
+      { "objet": "boulon-tetu", "n": 2 }
+    ],
+    "xp": 208
+  },
+  {
+    "id": "recette.pain-sulaire",
+    "metier": "cuisinier",
+    "niveau": 114,
+    "objet": "pain-sulaire",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "epeautre-tetu", "n": 3 },
+      { "objet": "miel-de-lune", "n": 2 },
+      { "objet": "caramel-changeant", "n": 1 }
+    ],
+    "xp": 149
+  },
+  {
+    "id": "recette.potage-au-long-cours",
+    "metier": "cuisinier",
+    "niveau": 116,
+    "objet": "potage-au-long-cours",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "miel-de-lune", "n": 3 },
+      { "objet": "cepe-chapeaute", "n": 2 },
+      { "objet": "rond-de-flan", "n": 1 }
+    ],
+    "xp": 151
+  },
+  {
+    "id": "recette.brandade-de-pirates",
+    "metier": "cuisinier",
+    "niveau": 118,
+    "objet": "brandade-de-pirates",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "miel-de-lune", "n": 3 },
+      { "objet": "grosse-tuile", "n": 2 },
+      { "objet": "epeautre-tetu", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 179
+  },
+  {
+    "id": "recette.harpon-levis",
+    "metier": "outilleur",
+    "niveau": 115,
+    "objet": "harpon-levis",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "neige-eternelle-a-la-vanille", "n": 2 },
+      { "objet": "miel-de-lune", "n": 3 },
+      { "objet": "feuille-d-etain", "n": 1 },
+      { "objet": "coque-de-soucoupe", "n": 1 }
+    ],
+    "xp": 175
+  },
+  {
+    "id": "recette.anneau-d-amarrage",
+    "metier": "orfevre",
+    "niveau": 117,
+    "objet": "anneau-d-amarrage",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "caramel-changeant", "n": 3 },
+      { "objet": "sucre-des-sommets", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "rond-de-flan", "n": 1 }
+    ],
+    "xp": 178
+  }
+]

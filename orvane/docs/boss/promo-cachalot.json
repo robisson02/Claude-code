@@ -1,0 +1,36 @@
+{
+  "boss": {
+    "element": "E", "faible": "C", "famille": "baleine", "comportement": "colle", "victuailles": 8, "degats": 3, "cm": 9, "pas": 4, "ouverture": 0.9, "rideau": 0.5, "fauxFuyant": 0,
+    "conservation": { "E": 15, "C": -10 },
+    "texte": "Il ne mange jamais un poisson : il en mange douze, c'est moins cher. Une fois, il a avalé un phare, et depuis il digère la lumière allumée.",
+    "repliques": ["Trois pour le prix de trois ! Une affaire !", "À l'unité ? Vous plaisantez.", "Ouvrez grand. Non, attendez : moi, j'ouvre grand."],
+    "sorts": [
+      "Lot de trois morsures | 3 cm : degats 0.4 x3 | Croc, croc, croc. Il ne détaille pas.",
+      "Triple giclée | 3 cm, 2-6, 2 par tour : degats 0.3 x3 | Trois jets d'eau très froide, sous film plastique.",
+      "Coup de nageoire | 3 cm, soi, rond 1 sans-centre, relance 3 : degats 0.25 x3 + pousse 3 | Trois claques, trois cases, et trois excuses pour toute la file."
+    ],
+    "gardes": [["raie-glisse", [0, 0, 1, 1]], ["hareng-saurcier", [0, 0, 0, 1]]],
+    "phases": [
+      ["Vente par lots", "Il souffle : douze coupons montent au plafond !", "Toutes les quatre manches, il avale l'artisan le plus proche. Trois palettes cassées depuis son ventre, et il est malade."],
+      ["Liquidation du stock", "Son évent ne s'arrête plus : des soldes, partout !", "Douze cases en soldes une manche sur deux. Dessus, tout est à moitié prix : tes coups, et les siens."]
+    ],
+    "conseils": [
+      "Il avale toujours l'artisan le plus proche. Envoie quelqu'un qui frappe fort, et que les autres reculent d'un pas.",
+      "Dans son ventre, oublie le cachalot : trois palettes, deux tours. Un sort de zone autour de toi les touche toutes.",
+      "Une case de soldes divise tout par deux. Mets-toi dessus pour souffler, jamais pour frapper."
+    ],
+    "defis": [
+      "Livré, déballé | Brise les trois palettes en deux tours, depuis le ventre du cachalot. | mecanique trois-palettes",
+      "À la douzaine | Gagne en douze manches au plus, puisqu'il ne compte que par douze. | manches 12",
+      "Je regarde seulement | Aucun artisan ne finit un tour sur une case de soldes. | mecanique hors-soldes"
+    ]
+  },
+  "invites": {
+    "palette-a-la-diable": {
+      "role": "melee", "comportement": "immobile", "element": "F", "famille": "bois", "victuailles": 0.3, "degats": 0.3, "cm": 3, "pas": 0, "rideau": 0, "xp": 0.1, "ble": 0,
+      "texte": "Une palette debout sur son diable, avec deux piments en guise de cornes. Elle attend d'être livrée depuis trois ans, et ça se voit à son sourire.",
+      "repliques": ["Signez ici. Avec le front.", "Manipuler sans précaution."],
+      "sorts": ["Coup de latte | 3 cm : degats 1 | Une latte se détache, vise, et revient se clouer toute seule."]
+    }
+  }
+}

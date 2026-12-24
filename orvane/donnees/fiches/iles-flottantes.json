@@ -1,0 +1,468 @@
+{
+  "zone": "iles-flottantes",
+  "sousTitre": "De la crème, des meringues, et la même journée tous les jours",
+  "arrivee": "La mer est jaune pâle. Elle sent la vanille, et elle clapote au ralenti. Dessus, des îles blanches, un peu gonflées. À sa fenêtre, une dame te dit bonjour. « Clac », fait quelque chose. Une heure après, elle te redit bonjour. Exactement pareil.",
+  "style": "archipel",
+  "flancs": "iles-flottantes-mousse-de-blancs",
+
+  "monstres": {
+    "oeuf-en-neige": {
+      "texte": "Plus on le bat, plus il monte. Il ne faut pas le prendre mal. Lui le prend très bien.",
+      "repliques": ["Encore ! Encore ! Je vais avoir des POINTES !"],
+      "sorts": [
+        "Coup de fouet | 3 cm : degats | Il en a reçu toute sa vie. Aujourd'hui, il rend.",
+        "Tomber comme neige | 4 cm, 2-4, cible caseLibre, rond 1 sans-centre, relance 2 : bond + degats 0.6 + pousse 1 | Il saute, il plane, il retombe à quatre cases au plus. Ses nouveaux voisins prennent un coup et reculent d'une case.",
+        "Battu, pas abattu | 2 cm, soi : bouclier 0.6 2t | Il monte en neige : un petit bouclier pour deux tours. Et il en remet une couche à chaque tour.",
+        "Coulée de blancs | 3 cm, 1-3, relance 3 : pose nappe ligne 3 2t entree : retire 2 pas | Trois cases de mousse, tout droit, pour deux tours. Qui y pose le pied perd 2 Pas, et sa contenance."
+      ]
+    },
+    "meringue-volante": {
+      "texte": "Elle a traversé tout le ciel pour goûter nos desserts. Elle en est un. Personne n'ose le lui dire.",
+      "repliques": ["Conduisez-moi à votre pâtissier."],
+      "sorts": [
+        "Rayon sucrant | 3 cm, 2-6 : degats | Un rayon bien droit, qui sent la vanille. On en ressort un peu collant.",
+        "Pieds collés | 3 cm, 2-6 ligne, relance 2 : degats 0.6 + ramolli 2 1t | En ligne droite, jusqu'à six cases : un coup, et 2 Pas en moins pendant un tour. Tes semelles font « scratch ».",
+        "À emporter | 3 cm, 1-4, relance 3 : pousse 4 | Elle t'aspire, elle t'étudie, elle te repose quatre cases plus loin. Avec un petit carton.",
+        "Soucoupe sans tasse | 2 cm, 2-6, cible caseLibre, relance 3 : bond | Elle file d'un trait vers une case libre, à six cases au plus. C'est une grande timide."
+      ]
+    },
+    "caramel-eon": {
+      "texte": "Il prend la couleur du sol, du mur ou de la nappe. On l'a déjà servi trois fois au dessert. Il n'a rien dit.",
+      "repliques": ["Tu ne m'as pas vu. … Tu m'as vu ?"],
+      "sorts": [
+        "Coup de dent | 3 cm : degats | Ça colle aux siennes, puis aux tiennes.",
+        "Ni vu ni cuit | 2 cm, soi, relance 3 : derobe 2t | Il prend la couleur du sol : invisible jusqu'à la fin de son prochain tour, ou jusqu'à ce qu'il attaque.",
+        "Langue au caramel | 3 cm, 2-4, relance 2 : degats 0.5 + attire 3 + pesant 1t | À quatre cases, elle t'attrape et te ramène contre lui. Tu colles si bien que tu ne peux plus bondir pendant un tour.",
+        "Caramel dur | 3 cm, contact, relance 2 : degats 0.8 + si dos : degats 0.8 | Un coup sec. Dans le dos, il fait deux fois plus mal. Ne lui tourne jamais le tien."
+      ]
+    },
+    "flan-mant": {
+      "texte": "Il dort debout sur une gousse de vanille, et il ne tombe jamais. Il tremble, c'est tout. Il appelle ça « l'élégance ».",
+      "repliques": ["Doucement. Je suis démoulé de ce matin."],
+      "sorts": [
+        "Coup de bec mou | 3 cm, 1-4 : degats | On ne sait pas si ça fait mal ou si c'est bon. Ça fait mal.",
+        "Deux ronds de flan | 4 cm, 1-4, rond 1, allies, relance 2 : soin 0.8 | Il en sert à un ami, et à tous ceux qui le touchent : ils reprennent des Victuailles.",
+        "C'est du flan ! | 2 cm, soi, relance 3 : bouclier 1.1 2t | Le coup part, le coup arrive, et… ça tremble. Un bouclier pour deux tours.",
+        "Tremblote | 3 cm, soi, rond 1 sans-centre, relance 2 : pousse 1 + ramolli 1t | Il vibre si fort que tous ses voisins reculent d'une case et perdent 1 Pas pendant un tour."
+      ]
+    },
+    "tor-tuile": {
+      "texte": "Elle a mis une semaine à venir te voir. Elle ne sait plus pourquoi, mais elle ne repartira pas comme ça.",
+      "repliques": ["Attention… à… la… (Boum.) … tuile."],
+      "sorts": [
+        "Coup de tête | 3 cm : degats | Elle l'a commencé avant-hier. Il arrive.",
+        "Attention, une tuile ! | 4 cm, 1-4, croix 1, relance 2 : degats 0.9 | Une tuile aux amandes, sur une case et ses quatre voisines. Elle prévient toujours. Après.",
+        "Refaire la toiture | 3 cm, soi, rond 1, allies, relance 3 : bouclier 1 2t | Elle et tous ses amis voisins se retrouvent sous un bon toit de biscuit : un bouclier chacun, pour deux tours.",
+        "Rentrer chez soi | 2 cm, soi, allies, relance 4 : +40 conservation 2t soi + -2 pas 2t soi | Elle rentre tout. Pendant deux tours, elle prend 40 % de dégâts en moins et perd 2 Pas. Tu as le temps de t'occuper des autres."
+      ]
+    },
+    "barbe-a-papa": {
+      "texte": "Le capitaine le plus sucré de la mer de crème. Dix mètres de barbe, et un seul ennemi : la pluie.",
+      "repliques": ["À l'ABORDAGE ! … Doucement, la barbe !"],
+      "sorts": [
+        "Coup de crochet | 3 cm : degats | En sucre d'orge. Plus il le lèche, plus c'est pointu.",
+        "À l'abordage ! | 4 cm, 2-6, relance 2 : dans-le-dos + degats 0.9 | Il franchit six cases, même au-dessus de la crème, et te tombe dans le dos. La barbe arrive juste après.",
+        "La barbe ! | 3 cm, soi, croix 2 sans-centre, relance 3 : enracine 1t | Son sucre filé gonfle en croix, sur deux cases. Qui s'y prend est Enraciné pour un tour.",
+        "Rasoir s'abstenir | 3 cm, soi, rond 1 sans-centre, relance 3 : degats 0.5 + ramolli 2 1t | Ses voisins s'emmêlent dans la barbe : un coup, et 2 Pas en moins pendant un tour. On retrouve parfois un perroquet."
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "Tout en haut de l'île la plus haute, un nid, grand comme une église. À l'entrée, un tampon pend au bout d'une ficelle : « La dixième visite est offerte. » Pour la première, il n'y a rien d'écrit.",
+    "titre": "À point nommé",
+    "salles": [
+      "De la laine, des aiguilles, et un tricot commencé il y a longtemps. Il mesure douze mètres. C'est toujours le même rang.",
+      "Un grand trou, un filet, un petit mot : « Quatre chutes. Encore six, et la prochaine est offerte. »",
+      "Une porte qui ne s'ouvre que dans un sens. Dessus, un hibou violet, très content : « À très vite ! »"
+    ]
+  },
+
+  "panoplie": {
+    "profil": "S2 ouverture1",
+    "pieces": {
+      "toque": "chapeau | Trois cornes, trois boules. Il se lèche dans le sens du vent.",
+      "tablier": "tunique rayures | Vingt et une rayures, toutes à la crème. Elle se lave à la langue.",
+      "medaille": "medaille | Elle indique le nord, le sud, et le goûter.",
+      "bague": "bague | Elle a un petit coup de mou, sans raison. Ça passe avec du sucre.",
+      "ceinture": "ceinture | Au-dessus, tout va bien. En dessous, on ne regarde pas.",
+      "sabots": "sabots | Un trois-mâts à chaque pied. Pour les virages, prévoir large."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "C2 levure1",
+    "coup": "Dernier service | Il est tard, il fait nuit, et le fouet vient de se réveiller.",
+    "pieces": {
+      "toque": "toque | Hou-est-là qui ? Personne n'a jamais trouvé la suite.",
+      "tablier": "tablier pois | Un bon point pour chaque tache. Il est presque plein.",
+      "medaille": "medaille | Dix cases, neuf hiboux. Le dixième s'est endormi en route.",
+      "outil": "Il ne monte les blancs qu'après minuit."
+    }
+  },
+  "compagnon": { "profil": "levure2 rideau1", "texte": "Il a un avis sur tout. Il note sur dix, puis il se souvient qu'on ne note plus, et il rougit du bec." },
+
+  "objets": {
+    "neige-eternelle-a-la-vanille": "Elle ne fond jamais. On la mange avant.",
+    "coque-de-soucoupe": "Elle vole encore un peu, quand on a le dos tourné.",
+    "caramel-changeant": "Il était sur la table il y a une minute. Il y est peut-être encore.",
+    "rond-de-flan": "Il en faut deux pour en rester bouche bée.",
+    "grosse-tuile": "Elle n'arrive jamais seule. Vérifie ta poche.",
+    "pelote-de-barbe": "Elle gratte un peu, elle fond beaucoup.",
+    "plume-a-decouper": "Suivre les pointillés. Garder le talon.",
+    "miel-de-lune": "Il est meilleur le premier mois. Après, c'est du miel.",
+    "sucre-des-sommets": "On monte très haut, très vite. Prévoir une sieste pour la descente.",
+    "lait-de-cocotte": "La noix le couve vingt et un jours. Elle n'aime pas qu'on soulève.",
+    "vanille-decoiffee": "Elle s'est levée comme ça. Elle trouve que ça lui va bien.",
+    "cleramel": "Elle ouvre tout, et elle colle à tout. Choisis bien ta première porte."
+  },
+  "nouveaux": [
+    "quete | Fil de caramel | caramel #D98A2B #F2C15A, caramel-eon 60% | Il s'étire jusqu'à l'horizon. Surtout, ne pas lâcher d'un coup.",
+    "quete | Barbe de famille | laine #BFD9F2 #FFF4E0 | Elle est passée de père en fils, puis de fils en aiguille.",
+    "quete | Œuf au bonnet | oeuf #FFF8EA #BFD9F2 | Il est tiède. Il n'aime pas les descentes.",
+    "pain | Pain-sulaire | Un pain entouré de beurre de tous les côtés.",
+    "soupe | Potage au long cours | Commencé au port, fini à l'escale suivante. Entre les deux, on ne parle pas.",
+    "plat | Brandade de pirates | donne faux-fuyant | Ils ne sont d'accord sur rien, sauf sur l'ail.",
+    "outil harpon | Harpon-levis | E2 coupDeMaitre1 | On le lance, il s'accroche en face, et on passe.",
+    "bague | Anneau d'amarrage | T2 victuailles1, allure anneau | On y attache un bateau, ou quelqu'un qu'on ne veut pas voir partir."
+  ],
+
+  "pnj": {
+    "peli-cannele": {
+      "accueil": "Mmf ! (Il ouvre le bec. Une dame en sort, avec son chat, et dit merci.) Voilà. Pardon. Je ne parle jamais la bouche pleine.",
+      "libere": "(Il flotte, les ailes croisées dans le dos. Il regarde un nuage.) Je ne fais rien. … C'est très bon, tu sais. Viens, il y a de la place.",
+      "bavardages": [
+        ["D'où viennent ces cartes ?", ["Un soir, un éclat est tombé dans la crème. Ploc. Il répétait : « Et un point ! Et un point ! » Une chouette l'a repêché. Le lendemain, elle avait un tampon.", "> Et personne n'a trouvé ça bizarre ?", "Si, si. Mais on gagnait un point."]],
+        ["On est bien, dans ton bec ?", ["Au sec, au chaud, et ça sent la vanille. Je demande seulement qu'on ne chatouille pas.", "> C'est déjà arrivé ?", "Une fois, avec un notaire. J'ai éternué. Il est arrivé avant moi."]]
+      ],
+      "voyages": ["ile-luminee : À l'Île-Luminée. Et on ne mâche pas. {ble -20}", "atoll-a-patisserie : À l'Atoll à Pâtisserie. Je garde mon chapeau. {ble -20}", "ile-limitee : À l'Île-Limitée. Bouche fermée, s'il te plaît. {ble -20}"],
+      "adieu": "Mmf. (C'est de la politesse.)"
+    },
+    "flo-tante": {
+      "accueil": "Bonjour mon petit. Beau temps, pour de la crème. (Clac. Un hibou violet apparaît sur sa carte. Elle te fait signe d'approcher.) … Je ne peux rien dire d'autre. Je perdrais mon point.",
+      "libere": "Bonjour mon petit. Beau temps, pour de la crème. (Pas de « clac ». Elle te glisse une meringue dans la poche.) Celui-là, il est pour toi.",
+      "bavardages": [["Tu es la tante de qui ?", ["Au début, de deux neveux. Et puis ils ont ramené des copains, mon petit. Et les copains ont ramené des copains.", "> Et la chouette ? Elle a une tante ?", "(Elle s'arrête de tricoter.) … Personne ne lui a jamais demandé si elle avait mangé, à celle-là. (Elle rajoute une assiette sur la pile.)"]]],
+      "adieu": "Au revoir, ma tante."
+    },
+    "robinson-crumble": {
+      "accueil": "Il n'y a personne ! (Le cocottier a dix orteils.) … Personne du tout. Repasse demain, ce sera pareil.",
+      "libere": "Tu sens ? Du pain chaud ! D'où ça vient ? (Il regarde à droite. Il regarde à gauche.) C'est un piège. C'est pour me faire rentrer. (Il en reprend une grande bouffée.) … Il est très bien fait, ce piège.",
+      "bavardages": [
+        ["Comment comptes-tu les jours ?", "Une miette par jour, bien alignées, jusqu'à l'eau. Ça fait vingt-huit ans. (Il soupire.) Hier, une mouette a mangé tout le mois de mars. On était bien, en mars."],
+        ["Tu ne t'ennuies jamais ?", ["Jamais ! Le lundi, je me cache. Le mardi, je me cherche.", "> Et tu te trouves ?", "Pas encore. (Il rayonne.) Je suis très fort."]]
+      ],
+      "adieu": "Au revoir, personne."
+    },
+    "cara-mel": {
+      "accueil": "Un. (Tu as posé un pied.) … Deux. (Tu as posé l'autre.) … (Elle regarde tes pieds, très attentivement.) N'y pense même pas.",
+      "libere": "Il y a du monde sur mes ponts ! Ils vont voir ailleurs, ils essaient les autres îles, ils se perdent ! (Elle jette son compteur à la crème. Ploc.) Je ne compte plus. Enfin… j'arrondis.",
+      "bavardages": [
+        ["Que se passe-t-il, au troisième passage ?", "Au QUOI ? (Le pont a frissonné. Elle le caresse, le temps qu'il se calme.) On ne dit pas ce mot-là ici. On dit : « deux, et encore un »."],
+        ["Comment fait-on un pont en caramel ?", "On souffle, on tire, on ne réfléchit pas : ça durcit. (Elle étire un fil jusqu'à l'horizon.) Le plus dur, c'est l'autre bout. Il faut qu'il y ait quelqu'un à aller voir."]
+      ],
+      "adieu": "(Lever les pieds bien haut, et sortir.)"
+    },
+    "marin-gue": {
+      "accueil": "Halte. On ne passe pas. (Clac. Un hibou violet. Un petit bout de son épaule tombe dans le sable.) … Je ne suis pas méchant, tu sais. Mais ça m'en fait neuf cents et quelques.",
+      "libere": "On ne passe pas ! (Il est à quatre pattes dans le sable. Il termine une tour. Elle est magnifique.) … Enfin, si. Mais fais le tour. Là, c'est les douves.",
+      "bavardages": [
+        ["Comment se bat-on contre la chouette ?", "Elle marque un point chaque fois qu'on refait la même chose. Alors, change : un coup, un autre, puis le premier. Et si tu as son tampon sur le front, finis à côté d'un copain solide. Elle préférera le sien."],
+        ["Tu t'effrites un peu, non ?", "C'est l'humidité. (Un bout de son nez tombe. Il le rattrape. Il le goûte.) Je suis cuit à l'ancienne : dur dehors, tendre dedans. Ne le répète pas."]
+      ],
+      "adieu": "(Lui épousseter l'épaule. Doucement.)"
+    },
+    "compagnon-du-tour": { "carte": "ile-legale", "quand": "quete chapitre encours e3", "accueil": "(Douze capes noires. L'une d'elles dit bonjour à tout le monde.)" },
+    "porte-du-phare": {
+      "nom": "La porte du Phare", "titre": "deux cent douze marches", "carte": "ile-luminee", "dessin": "porte-salle",
+      "accueil": "(Deux cent douze marches, en pruneaux. En haut, une lampe. On ne l'allume plus : ça ne rapporte aucun point.)",
+      "libere": "(Il y a la queue dans l'escalier. Les gens montent, ils regardent la lumière, et ils redescendent sans rien dire. Demain, ils reviendront.)",
+      "adieu": "(Refermer sans claquer.)"
+    },
+    "capitaine-des-secours": {
+      "nom": "Le capitaine des secours", "titre": "vingt-huit ans de retard", "carte": "ile-desserte", "dessin": "merlanceur h", "quand": "quete crumble-de-malheur encours e2",
+      "accueil": "Ohé, de l'île !"
+    },
+    "capitaine-barbe-a-papa": {
+      "nom": "Le capitaine Barbe-à-Papa", "titre": "pris dans sa barbe", "carte": "presqu-ile-flottante", "dessin": "barbe-a-papa", "quand": "quete au-lait-et-a-la-barbe encours e2",
+      "accueil": "À l'abordage ! … Un instant."
+    },
+    "capitaine-au-bol": {
+      "nom": "Un capitaine bien coiffé", "titre": "est entré par la porte", "carte": "ilot-central", "dessin": "barbe-a-papa", "quand": "quete au-lait-et-a-la-barbe faite",
+      "accueil": "(Il est assis bien droit, un bol entre les mains. Il a de la mousse sur la lèvre. Il prend sa plus grosse voix.) … À l'abordage. (Il reprend du lait.)",
+      "adieu": "(Lui tendre une serviette.)"
+    },
+    "doyenne-des-tuiles": {
+      "nom": "La doyenne des Tor-tuiles", "titre": "sept ans de toit", "carte": "atoll-a-patisserie", "dessin": "tor-tuile", "quand": "quete une-tuile-n-arrive-jamais-seule encours e1",
+      "accueil": "… (Elle va parler. Il faut lui laisser le temps.)"
+    },
+    "grande-chouette": {
+      "nom": "Une grande chouette", "titre": "compte autre chose", "carte": "ile-limitee", "dessin": "hyper-hulotte", "quand": "liberee",
+      "accueil": "Un nuage. Deux nuages. … Encore le même. (Elle prend son tampon. Elle hésite. Elle le repose.) … Il est joli quand même.",
+      "bavardages": [
+        ["Pourquoi des points ?", ["Les gens passent une fois. Ils disent : « C'est joli, chez vous. » Et puis on ne les revoit pas. (Elle lisse une plume.) Je me suis dit qu'avec une carte, ils reviendraient.", "> Moi, je suis là.", "(Elle regarde ton front. Elle regarde tes mains.) … Sans carte. (Elle cligne d'un œil, puis de l'autre.) … Hou."]],
+        ["Tu as mangé ?", ["(Elle soulève une aile. Dessous, une assiette vide, essuyée au pain.) La tante est montée. J'ai demandé combien de points ça coûtait.", "> Et alors ?", "Elle a dit : « Ressers-toi, mon petit. »"]]
+      ],
+      "adieu": "(Regarder passer le nuage.)"
+    },
+    "rocher-de-trop": {
+      "nom": "Un rocher", "titre": "n'a pas d'ombre", "carte": "ile-lusion", "dessin": "iles-flottantes-rocher-coco",
+      "accueil": "(C'est un rocher coco. Il n'a pas d'ombre. Il te suit des yeux.)",
+      "bavardages": [["(Compter les rochers.)", ["(Cinq. Six. Sept. L'un d'eux se racle la gorge.) « Six. Il n'y en a que six. »", "> Et toi ?", "« Moi, je ne compte p… » (Un long silence de rocher.) « … Zut. »"]]],
+      "adieu": "(Repartir. Comme si de rien n'était.)"
+    },
+    "equipage-cache": {
+      "nom": "Personne non plus", "titre": "vient tous les jeudis", "carte": "ile-desserte", "dessin": "merlanceur h", "quand": "quete crumble-de-malheur faite",
+      "accueil": "Il n'y a personne ici NON PLUS ! (Douze marins derrière un seul cocottier. On voit surtout les cuillères.)",
+      "adieu": "(Leur passer la crème.)"
+    }
+  },
+
+  "chapitre": {
+    "resume": "Dans l'archipel, on gagne un point chaque fois qu'on refait la même chose. Alors, tout le monde refait la même chose. Les ponts sont tombés, le Phare est éteint, et personne n'a rien remarqué.",
+    "offre": [
+      "> Tout le monde dit la même chose qu'hier, ici.",
+      "Et qu'avant-hier. Depuis qu'une chouette passe avec un tampon. Tu refais exactement la même chose, clac, un point. Flo dit toujours la même phrase. Le boulanger refait toujours le même pain. Mardi, il était brûlé. Il l'a refait brûlé.",
+      "> Et toi ?",
+      "Moi, je traverse. Aller, retour, aller, retour. (Il regarde le large.) Avant, je m'arrêtais au milieu. Pour rien. Pour regarder. … Ça ne donne pas de point, de regarder.",
+      "> Et si on allait voir cette chouette ?",
+      "Il faut passer les ponts, et ils sont cassés. Rallumer le Phare, et il est éteint. Retrouver nos cartes, et elle les garde dans une boîte. (Il baisse le bec.) On avait remarqué, tu sais. Mais personne ne voulait perdre son tour.",
+      "> Je commence par les ponts.", "> Et moi, j'ai droit à une carte ?"
+    ],
+    "tot": "(Son bec est complet. De l'intérieur, une dame te fait signe.) « Il dit de repasser ! Il dit aussi pardon ! »",
+    "encours": "(Il a la bouche pleine. De l'intérieur, une voix très polie :) « Il demande si ça avance ! »",
+    "etapes": [
+      { "faire": "rapporter fil-de-caramel x3 a cara-mel", "texte": "À l'Archi-Pelle à Tarte, tous les ponts sont tombés. Rapporter à Cara Mel trois fils de caramel, pris aux Caramel-éons.",
+        "attend": "Il m'en faut trois. (Le caramel frissonne. Elle se mord la langue.) … Enfin, deux. Et encore un.",
+        "dit": [
+          "Un fil. Deux fils. Et… (Elle ne dit pas la suite.) … et l'autre. Merci. Quelqu'un est passé avant toi. À PIED. Il a cassé tous mes ponts, en criant : « Ah OUI ! Ce sont des îles ! »",
+          "> … Je crois que je le connais.",
+          "(Elle souffle, elle étire. Un pont pousse au bout de ses doigts.) Mes ponts portent deux fois. Un, tu passes. Deux, tu reviens. Après… (Elle fait « crac » avec les lèvres, sans le son.)",
+          "> Alors, on ne repasse jamais chez toi ?",
+          "Jamais ! Je suis la seule de l'archipel sans carte de fidélité. (Elle en est assez fière.) Allez, passe. … UN !",
+          ">! (Passer, revenir, et repasser.) | (Crac. Elle repêche ton chapeau. Elle refait le pont. Elle ne dit rien, mais elle le pense très fort.) | Pardon. J'avais oublié quelque chose.", "> (Passer. Ne pas se retourner.)"
+        ] },
+      { "faire": "parler porte-du-phare", "texte": "À l'Île-Luminée, rallumer le Phare Breton. Plus personne ne s'en occupe : ça ne rapporte aucun point.",
+        "dit": [
+          "(Deux cent douze marches, en pruneaux. En haut, une lampe froide. Quelqu'un a laissé un mot : « Je reviens dans cinq minutes. » Le papier est tout jaune.)",
+          "> (Frotter la vitre avec sa manche.)",
+          "(Un petit Œuf-en-neige est monté derrière toi. Il a une carte autour du cou.) « Ça rapporte combien, ça ? »",
+          "> Rien du tout.",
+          "« Rien ? » (C'est un mot qu'il ne connaît pas. Il le retourne dans tous les sens.) « Alors, pourquoi tu le fais ? »",
+          "> (Allumer la lampe.)",
+          "(D'un coup, toute la mer de crème devient dorée. Jusqu'au bout. Le petit s'assied. Il regarde. Il regarde longtemps. Rien ne fait « clac ».)",
+          "> Pour ça.",
+          "(Très loin, sous les montagnes, un éclair s'allume. Toujours au même endroit. Il s'éteint. Il se rallume, deux fois. … On dirait qu'il répond.)",
+          "> (Lui faire signe, avec la lampe.)"
+        ] },
+      { "faire": "parler compagnon-du-tour", "texte": 4,
+        "dit": [
+          "(Une grotte. Douze capes noires y échangent des points, entre gens qui assurent ne s'être jamais vus. L'une de ces capes est le Compagnon du Tour. Mais laquelle ?)",
+          ">! (Taper sur l'épaule de la plus discrète.) | « On ne se connaît pas. Et on ne se reconnaîtra pas demain, à la même heure. » | D'accord. Moi non plus.", "> (Chercher celle qui dit bonjour à tout le monde.)",
+          "Bonjour ! Bonjour ! Chut ! Je suis en mission secrète ! (Il ouvre sa cape. Il a de la crème jusqu'aux genoux.) Tu avais raison : ce sont des ÎLES !",
+          "> Qu'est-ce que tu as dans les bras ?",
+          "La boîte ! Toutes les cartes du village ! Et j'ai lu le dos. C'est écrit en tout petit. Regarde : « Pour mille points : une journée à faire ce qu'on veut. »",
+          "> … Avant, ils en avaient une tous les jours.",
+          "C'est ce que j'ai dit ! Très fort ! (Onze capes se taisent, d'un coup. L'une d'elles baisse sa capuche. C'est le boulanger.)",
+          "> Et demain, tu fais quoi, comme pain ?",
+          "« … Un rond. » (Il a l'air d'avoir dit un gros mot.) « Ou un long. Je ne sais pas ENCORE. » (Il part en courant, la cape de travers.)",
+          "> Et toi ? Toujours ta phrase ?",
+          "J'ai retrouvé un mot ! « Sans » ! « Très bien dîner sans… » (Il fronce tout le visage.) Sans quoi ? Sans fourchette ?",
+          "> Ça viendra. Et maintenant, où vas-tu ?",
+          "Dessous ! Si les îles flottent, c'est qu'il y a quelque chose SOUS les îles ! Je m'entraîne. (Il gonfle les joues. Il devient rose. Il devient bleu.)",
+          "> Ici, tu peux respirer."
+        ] },
+      { "faire": "parler marin-gue", "texte": "À l'Île-Limitée, demander une Cléramel à Marin Gue. Et lui montrer le dos de sa carte.",
+        "dit": [
+          "Halte. On ne passe pas. (Clac.) Neuf cent quatre-vingt-dix-neuf ! Encore une fois, et j'ai mes mille points.",
+          "> Tu sais ce qu'on gagne, à mille ?",
+          "Non. C'est une surprise. (Il attend, très droit. Un sourcil tombe.) … C'est quoi ?",
+          "> (Lui montrer le dos de sa carte.)",
+          "« Une journée à faire ce qu'on veut. » (Il lit deux fois. Un grand morceau de lui tombe dans la mer.) … Avant, je faisais des châteaux de sable. Tous les jours. Je n'en ai pas fait un seul depuis l'automne.",
+          "> Il te reste une phrase à dire.",
+          "On ne pa… On ne pa… (Il ferme les yeux. Il prend sa respiration.) … PASSE ! Allez, passe ! (Il coule le caramel, il souffle dessus, il te tend la clé.) Et vite, j'ai une tour à finir !",
+          "> (La prendre. Elle colle un peu.) {donner cleramel}"
+        ] },
+      { "faire": "donjon", "texte": "Grimper au Perchoir à Points, et apprendre à l'Hyper-Hulotte à varier les plaisirs." }
+    ],
+    "rendue": [
+      "(Il ouvre le bec. Neuf personnes en sortent, avec des paniers. Il referme. Il rouvre. Une dixième.) Voilà. Pardon. J'avais du monde.",
+      "> Et la chouette ?",
+      "Elle a rangé son tampon. On a gardé les cartes : les tables boitaient. Et ce matin, personne n'avait rien à refaire. Ils ont tous regardé leurs mains. C'était… un peu grand, comme silence.",
+      "> Et puis ?",
+      "Et puis, à huit heures, Flo a ouvert sa fenêtre. Écoute. (Au loin :) « Bonjour mon petit. Beau temps, pour de la crème. » (Il tend l'oreille. Pas de « clac ».) … Elle l'a dit pour RIEN.",
+      "> C'est plus joli comme ça.",
+      "Bien plus joli. (Il s'essuie un œil du bout de l'aile.) Bon. Moi, je vais traverser la mer de crème. Comme hier. Mais aujourd'hui, j'ai envie. (Il ouvre grand le bec.) Tu montes ? On s'arrêtera au milieu.",
+      "> Pour rien ?",
+      "(La bouche déjà pleine :) Mmf mmf !",
+      "> (Regarder. Longtemps.)"
+    ]
+  },
+  "secondaires": [
+    {
+      "resume": "Un bateau de secours approche de l'Île Desserte, et Robinson Crumble est catastrophé : son crumble n'est même pas cuit. Efface ses traces, et persuade l'équipage qu'il n'y a personne. Le cocottier te soufflera les réponses.",
+      "offre": [
+        "> Il y a quelqu'un ?",
+        "Non. (Le cocottier a dix orteils. Ils se cachent les uns derrière les autres.) … Tu es avec le bateau ?",
+        "> Quel bateau ?",
+        "Celui des SECOURS ! Il arrive ! Vingt-huit ans que je suis tranquille, et il arrive AUJOURD'HUI ! Mon crumble n'est même pas cuit !",
+        "> Tu ne veux pas qu'on te sauve ?",
+        "De QUOI ? J'ai la mer, le sable, et un four ! (Il joint les mains. Le cocottier aussi.) Aide-moi à ne pas être là.",
+        "> Compte sur moi. Tu n'existes pas.", "> Ils ont peut-être de la glace à la vanille."
+      ],
+      "tot": "Non. Et il n'y aura toujours personne demain. (Le cocottier te tourne le dos.) Ne reviens pas ! … Enfin, pas tout de suite.",
+      "encours": "Chut ! Je m'entraîne à ne pas être là. (Il retient son souffle. On entend mijoter.)",
+      "etapes": [
+        { "faire": "tuer oeuf-en-neige x3", "texte": "Effacer les traces de pas de Robinson Crumble. Trois Œufs-en-neige s'assoient dessus, et les gardent bien fraîches." },
+        { "faire": "parler capitaine-des-secours", "texte": "Le bateau accoste à l'Île Desserte. Persuader le capitaine qu'il n'y a personne.",
+          "dit": [
+            "Secours en mer ! On cherche un naufragé. On a vingt-huit ans de retard. On a eu le vent de face.",
+            ">! Il est derrière le cocottier. | (Une noix te tombe sur la tête. Avec beaucoup de précision.) | Je voulais dire : un cocottier.", "> Il n'y a personne.",
+            "Et cette table, mise pour deux ?",
+            "> C'est la marée.",
+            "Et ce tablier, qui sèche ? Et cette odeur, là… Ces pommes… Ce beurre… (Il ferme les yeux. Tout l'équipage ferme les yeux.)",
+            "> C'est une île dessert. Avec deux S.",
+            "(Il regarde le four. Il regarde les dix orteils. Il enlève sa casquette.) … Dans mon rapport, j'écrirai : « Personne. » (Tout bas.) Et ça cuit encore combien de temps, personne ?",
+            "> (Une voix, dans le cocottier : « Vingt minutes ! »)"
+          ] },
+        { "faire": "parler robinson-crumble", "texte": "Prévenir Robinson Crumble que l'île est de nouveau déserte.",
+          "dit": [
+            "Ils sont partis ? (Une tête sort. Puis deux mains. Puis un plat vide.) Ils en ont repris trois fois. Le capitaine a pleuré dans la cannelle.",
+            "> Alors ? Tranquille ?",
+            "Enfin ! La PAIX ! (Il s'assied. Il écoute les vagues. Il essuie une assiette. Il en essuie une autre. C'est long, une île.) … Ils ont dit quand ils repassaient ?",
+            "> Jeudi.",
+            "Jeudi. (Il regarde son sac de pommes.) … Il va falloir que je me cache beaucoup mieux que ça. Derrière douze parts, par exemple.",
+            "> Je ne t'ai pas vu."
+          ] }
+      ],
+      "gagne": { "titre": "N'a vu personne" }
+    },
+    {
+      "offre": [
+        "> Il manque du lait, dans ce seau.",
+        "Tous les soirs, mon petit ! À la nuit, le vieux capitaine Barbe-à-Papa passe par la fenêtre, et il trempe sa barbe. Après, le lait est tout bleu.",
+        "> Et ça te fâche ?",
+        "Ça me donne des idées. J'ai quarante et un neveux, et pas une cagoule. (Elle te regarde par-dessus ses lunettes.) Or cette barbe, mon petit… c'est de la PREMIÈRE qualité.",
+        "> Je vais lui en demander un bout.", "> On ne touche pas à la barbe des gens."
+      ],
+      "tot": "Ne t'occupe pas du seau, mon petit. Mange d'abord. (Elle te tend une meringue. Puis une autre.) On en reparlera quand tu auras grandi.",
+      "encours": "(Elle compte des mailles.) Quarante et une petites têtes, mon petit. Et il y en a qui ont de GRANDES oreilles.",
+      "etapes": [
+        { "faire": "tuer meringue-volante x4", "texte": "Chasser quatre Meringues volantes : elles font le guet pour le capitaine, et elles préviennent à la lumière." },
+        { "faire": "parler capitaine-barbe-a-papa", "texte": "Trouver le capitaine sur la Presqu'Île Flottante, et lui parler de sa barbe. Ne pas montrer les ciseaux tout de suite.",
+          "dit": [
+            "À l'ABORDAGE ! (Rien ne se passe. Son crochet s'est pris dans sa barbe.) … À l'abordage, mais dans cinq minutes.",
+            "> C'est pour la barbe, justement.",
+            "JAMAIS ! C'est la barbe à PAPA ! (Il la serre contre lui.) Il me l'a laissée. Et son papa la lui avait laissée. Chez nous, on se la passe.",
+            "> Elle a l'air lourde.",
+            "Elle boit mon lait, elle prend le vent, et elle a mangé mon perroquet. (Tout au fond, un « coco » étouffé.) Papa disait : « Une barbe, moussaillon, ça se partage, ou ça te noie. » Je n'ai jamais su avec qui.",
+            "> Quarante et un enfants ont froid aux oreilles.",
+            "(Il ne dit plus rien. Il te tend ses propres ciseaux. Il ferme les yeux, très fort.) … Pas trop court. C'est de famille.",
+            "> (Couper. Délivrer le perroquet.) {donner barbe-de-famille}"
+          ] },
+        { "faire": "rapporter barbe-de-famille a flo-tante", "texte": "Porter la barbe à Flo Tante, à l'Îlot Central. Les aiguilles sont déjà sorties.",
+          "attend": "Et la laine, mon petit ? Enfin… la barbe ?",
+          "dit": [
+            "Oh, mon petit ! (Elle la pèse, elle la renifle, elle y goûte.) De la PREMIÈRE qualité. (Les aiguilles partent toutes seules. Il neige des cagoules bleues.)",
+            "> Il y en a bien quarante et une ?",
+            "Quarante-deux. (Elle lève la dernière. Elle est immense, avec un grand trou devant.) Celle-là, c'est pour un grand petit. Le trou, c'est pour ce qui va repousser.",
+            "> Et pour le lait ?",
+            "Tous les soirs, à sept heures. Dans un BOL. Et tu lui diras d'entrer par la porte, mon petit. On n'est pas des pirates.",
+            "> Lui, si. Un peu."
+          ] }
+      ],
+      "gagne": { "titre": "Au poil près" }
+    },
+    {
+      "resume": "Le toit de Cara Mel s'est sauvé dans la nuit, à quatre pattes. Suis les Tor-tuiles jusqu'à l'Atoll à Pâtisserie, et demande-leur ce qui n'allait pas, là-haut.",
+      "offre": [
+        "> Il pleut, chez toi.",
+        "Un. (Une goutte tombe.) Deux. (Une autre.) … Il me manque des tuiles. Elles sont parties cette nuit. À PIED. L'une d'elles s'est retournée. Elle avait des YEUX.",
+        "> C'étaient des Tor-tuiles.",
+        "J'ai dormi sept ans sous des TORTUES ? (Elle lève la tête. Au plafond, les deux dernières tuiles regardent ailleurs.)",
+        "> Je vais leur parler.", "> Il te reste un parapluie ?"
+      ],
+      "tot": "Un seau. Deux seaux. (Ploc.) … Repasse plus tard. Mais pas TROP de fois.",
+      "encours": "(Elle dort debout, sous une ombrelle en sucre.) Un seau, deux seaux… (Elle ouvre un œil.) Non. Je n'irai pas plus loin.",
+      "etapes": [
+        { "faire": "parler doyenne-des-tuiles", "texte": "Suivre les traces jusqu'à l'Atoll à Pâtisserie, et demander aux Tor-tuiles pourquoi elles ont quitté le toit.",
+          "dit": [
+            "(Elles sont trente, en rond sur la plage. Elles regardent la mer. La plus vieille tourne la tête. Ça prend un moment.) … Tu viens pour le toit.",
+            "> Il pleut, chez Cara Mel.",
+            "Sept ans, sur ce toit. Toujours le même bout de ciel. La 12 voyait la cheminée. La 29 voyait la 30. (Elle soupire. Ça sent l'amande.) On voulait juste voir la mer. Une fois.",
+            ">! Rentrez tout de suite ! | (Elles rentrent. La tête. Les pattes. Il n'y a plus que trente tuiles, très polies.) | Pardon. Ça m'a échappé.", "> Et si le toit sortait, le dimanche ?",
+            "(Trente têtes se lèvent, l'une après l'autre. Pendant ce temps, la marée change.) … Le dimanche… ENTIER ?",
+            "> Entier.",
+            "… Alors, d'accord. (Elle se met en route. Enfin, elle commence.) On sera là pour le goûter. Je ne dis pas lequel.",
+            "> (Partir devant. Sans courir.)"
+          ] },
+        { "faire": "tuer flan-mant x3", "texte": "Des Flan-mants ont pris la place, et dorment debout sur la charpente. En faire descendre trois, avant que toute la maison tremble." },
+        { "faire": "parler cara-mel", "texte": "Retourner à l'Archi-Pelle à Tarte, tenir l'échelle, et expliquer à Cara Mel ce que son toit fera le dimanche.",
+          "dit": [
+            "(L'échelle craque. Trente tuiles remontent, une patte après l'autre. Ça dure jusqu'au soir. Cara Mel tient le bas de l'échelle, et elle ne compte même pas.)",
+            "> Elles ont une condition.",
+            "Une ? Une, ça va.",
+            "> Le dimanche, le toit va à la plage.",
+            "(Elle regarde la doyenne. La doyenne lui fait un clin d'œil. Il arrivera demain.) … Et moi, le dimanche, j'ai quoi, sur la tête ?",
+            "> Un chapeau de paille.",
+            "À la PLAGE ? (Elle passe du sucre blond au caramel brun.) Ça fait combien de temps que je n'ai pas mis les pieds dans l'eau ? Un an, deux ans, et…",
+            "> Ne compte pas."
+          ] }
+      ],
+      "gagne": { "titre": "Toit et moi" }
+    },
+    {
+      "titre": "Tout œuf, tout beau",
+      "donneur": "peli-cannele",
+      "niveau": 119,
+      "apres": "quete chapitre faite",
+      "resume": "Un œuf tiède a voyagé dans le bec de Péli-Cannelé, et n'a pas dit où il descendait. Il lui faut un bonnet, un peu de chaleur, et la plus belle vue de l'archipel. Sans secousses, si possible.",
+      "offre": [
+        "> Tu en as encore dans le bec ?",
+        "(Il l'ouvre. Un œuf roule jusqu'à tes pieds.) … Tiens. Il a dû monter au milieu. Il ne m'a pas dit où il descendait.",
+        "> Il est à qui ?",
+        "Il est tiède. C'est tout ce qu'on sait. (Il le pousse vers toi, du bout de l'aile.) Moi, j'ai le bec humide. Lui, il lui faudrait de la lumière. Et en haut du Phare, il fait si bon, maintenant.",
+        "> Je l'emmène. Tout doucement.", "> À la coque, trois minutes ?"
+      ],
+      "tot": "J'ai bien un passager, tout au fond. Mais il dort. Reviens quand tu marcheras plus doucement.",
+      "encours": "(Il n'a rien dans le bec. Il parle tout bas quand même.) Il est bien arrivé ?",
+      "etapes": [
+        { "faire": "parler flo-tante", "texte": "Un œuf ne voyage pas tête nue. Demander à Flo Tante, à l'Îlot Central, s'il lui reste un peu de laine.",
+          "dit": [
+            "(Elle regarde l'œuf. Elle te regarde. Elle regarde l'œuf.) Tout NU ? Avec le vent qu'il fait ?",
+            "> C'est un œuf.",
+            "C'est un PETIT. (Les aiguilles partent. Un rang. Deux rangs. Un pompon.) Voilà. Et maintenant, tu ne cours pas, tu ne sautes pas, et tu lui parles. Ils entendent tout, là-dedans.",
+            "> Et je lui dis quoi ?",
+            "Où vous allez. Moi, mes neveux, je leur dis toujours où on va. (Elle remet le bonnet bien droit.) Ils râlent quand même, mon petit. Mais ils râlent rassurés.",
+            "> (À l'œuf :) On va voir la mer d'en haut. {donner oeuf-au-bonnet}"
+          ] },
+        { "faire": "parler robinson-crumble", "texte": "L'œuf refroidit. À l'Île Desserte, il y a un four toujours allumé, et personne pour s'en servir. Personne du tout.",
+          "dit": [
+            "Il n'y a pers… (Il voit le bonnet. Il baisse la voix.) … C'est un œuf.",
+            "> Il a froid.",
+            "(Il regarde à gauche. Il regarde à droite. Il pousse son crumble, et il installe l'œuf devant le four, dans un torchon plié en quatre.) … Il voyage tout seul ?",
+            "> Avec moi. Depuis ce matin.",
+            "C'est bien, tout seul. (Il borde le torchon. Quelque chose toque, dans la coque. Il toque aussi.) … Enfin. Pas au début.",
+            "> Il faut qu'on y aille.",
+            "Je n'ai vu personne ! (Il emballe une part de crumble. Il la glisse sous le bonnet.) C'est pour plus tard. Quand il sera quelqu'un.",
+            "> (Dire merci. Tout bas.)"
+          ] },
+        { "faire": "rapporter oeuf-au-bonnet a porte-du-phare", "texte": "Monter l'œuf en haut du Phare Breton, à l'Île-Luminée. Deux cent douze marches, sur la pointe des pieds.",
+          "attend": "(Deux cent douze marches. Il manque quelqu'un, avec un bonnet.)",
+          "dit": [
+            "(Dans l'escalier, tout le monde s'écarte : on a vu le bonnet. À la centième marche, l'œuf a soupiré.)",
+            "> (Le poser devant la lampe.)",
+            "(La lumière traverse la coque. Dedans, une petite ombre s'assied. Elle croise les ailes. … Crac.)",
+            "> (Ne plus respirer.)",
+            "« Trop de virages. » (C'est un poussin en blanc d'œuf. Il porte la moitié de sa coquille en culotte.) « Trop de marches, aussi. Le monsieur qui n'était pas là sentait bon. Sept sur dix. »",
+            "> On ne donne plus de points, ici.",
+            "« Ah. » (Il se tourne vers la mer. Elle est dorée jusqu'au bout. Il cherche ce qu'il pourrait bien lui reprocher. Il cherche longtemps.) « … C'est un peu grand. »",
+            "> (S'asseoir à côté de lui.)",
+            "(Il s'appuie contre ta jambe. Il ne dit rien pendant presque une minute. Pour lui, c'est énorme.) « … On reviendra ? »",
+            "> Autant de fois que tu veux. {donner blanc-bec}"
+          ] }
+      ],
+      "gagne": { "titre": "Sept sur dix" }
+    }
+  ],
+
+  "succes": { "liberee": "Pour le plaisir", "bestiaire": "Tous dans le même bol", "cartes": "D'île en île", "panoplie": "Moussaillon de pied en cap", "quetes": "Varier les plaisirs" }
+}

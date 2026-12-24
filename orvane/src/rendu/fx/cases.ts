@@ -190,27 +190,38 @@ vec4 ciel(vec2 c) {
   return vec4(col + (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 255., 1.);
 }
 float coins(vec4 w, vec2 l) { return mix(mix(w.x, w.y, l.x), mix(w.z, w.w, l.x), l.y); }
+// Un trait de lumière par carreau, couché sur l'écran : il s'allume, glisse, s'éteint.
+float reflets(vec2 e, vec2 k, float vite) {
+  vec2 g = e * k; float rang = floor(g.y), sens = mod(rang, 2.) * 2. - 1.;
+  g.x += rang * .37 + t * vite * sens;
+  vec2 i = vec2(floor(g.x), rang), h = N(i * vec2(.1371, .2113) + .5).rg * 1.6 - .3, f = fract(g) - .5 - vec2((h.x - .5) * .36, (h.y - .5) * .5);
+  float vie = max(0., sin(t * (.55 + .5 * h.y) + (i.x * 2.4 + i.y * 1.7 + h.x * 6.))); vie *= vie;
+  return smoothstep(1., .35, length(vec2(f.x / (.10 + .24 * vie), f.y / .15))) * vie;
+}
 // L'eau qui bouge, par-dessus l'eau peinte. vCoins, vTrait : part d'eau aux quatre coins de la case, ici et un peu plus bas (la berge de devant cache l'eau).
 vec4 eau(vec2 l, vec2 c) {
   float w, w2;
   if (vSombre.a > .5) { w = .5 + bord(l, .3); w2 = .5 + bord(l + .24, .3); }
   else { w = coins(vCoins, l) + (N(c / 5.3).r - .5) * .35; w2 = coins(vTrait, l) + (N((c + .24) / 5.3).r - .5) * .35; }
-  float s = min(w, w2), dedans = smoothstep(.50, .60, s), large = smoothstep(.55, 1.05, w);
+  float s = min(w, w2), dedans = smoothstep(.50, .60, s), large = smoothstep(.55, 1., w);
   if (dedans < .004) return vec4(0.);
-  // Deux houles qui glissent l'une sur l'autre, couchées sur l'écran : là où elles se croisent, l'eau brille
-  vec2 e = vec2(c.x - c.y, c.x + c.y), v = (N(c / 6.1 + t * vec2(.011, .008)).rg - .5) * .42;
-  float a = N(vec2(e.x * .062 + t * .011, e.y * .205 - t * .017) + v * .16).r, b = N(vec2(e.x * .071 - t * .009, e.y * .187 + t * .013) - v * .14).g, n = N(c / 9.7 - t * vec2(.006, .009)).r;
-  float ligne = smoothstep(.075, .0, abs(a - b)), creuxv = smoothstep(.10, .34, b - a), force = .35 + .65 * smoothstep(.32, .62, n);
-  float eclat = smoothstep(.62, .80, N(vec2(e.x * .19, e.y * .55) + v * .3).b * .55 + .45 * sin(t * 2.3 + a * 31.) * n) * ligne;
-  vec4 m = vec4(sombre, 1.) * creuxv * .16 * force;
-  float q = ligne * force * (.30 + .30 * large); m = m * (1. - q) + vec4(vif * q, q);
-  q = min(1., eclat * 1.25); m = m * (1. - q) + vec4(BLANC * q, q);
-  // L'écume : un ourlet qui avance et recule, rongé de trous
-  float va = .615 + .045 * sin(t * .85 + n * 11.), trous = smoothstep(.30, .52, N(c / 1.3 + t * vec2(.010, -.007)).r), ourlet = smoothstep(.042, .008, abs(s - va)) * trous, sillage = smoothstep(.20, .0, s - va) * step(va, s) * smoothstep(.52, .72, N(c / .9 - t * .012).g);
-  q = max(ourlet * .80, sillage * .34); m = m * (1. - q) + vec4(mix(vif, BLANC, .75) * q, q);
+  // Un ponton posé devant cache l'eau, lui aussi
+  vec2 p2 = step(1., l + .24);
+  if (vSombre.a < .5) dedans *= 1. - max(max(p2.x * (1. - p2.y) * vCotes.x, (1. - p2.x) * p2.y * vCotes.y), p2.x * p2.y * vCotes.z);
+  vec3 n = N(c / 9.7 - t * vec2(.006, .009));
+  vec2 v = N(c / 6.3 + t * vec2(.013, .009)).rg - .5, e = vec2(c.x - c.y, c.x + c.y) + v * vec2(.6, 1.1);
+  // La surface respire : un filet de lumière, large et doux, qui n'est jamais partout à la fois
+  float filet = smoothstep(.36, .04, .5 * (N(c / 7.4 + v * .22 + t * vec2(.009, -.005)).b + N(c / 6.1 - v * .22 - t * vec2(.007, .010)).b)) * smoothstep(.40, .66, n.r);
+  float q = filet * (.10 + .12 * large); vec4 m = vec4(vif * q, q);
+  // Des ombres longues qui passent dessous, puis les reflets
+  q = smoothstep(.50, .74, N(vec2(e.x * .05 + t * .008, e.y * .17 - t * .010)).g) * .24 * large; m = m * (1. - q) + vec4(sombre * q, q);
+  q = min(1., reflets(e, vec2(.44, .80), .035) * .60 + reflets(e + 3.7, vec2(.86, 1.45), .06) * .42) * (.30 + .70 * large) * (.35 + .65 * smoothstep(.34, .60, n.g)); m = m * (1. - q) + vec4(mix(vif, BLANC, .5) * q, q);
+  // Le bord : une vaguelette vient du large, s'amincit, et laisse un peu d'écume
+  float p = fract(t * .13 + n.g * 1.3), va = mix(.96, .60, p), trous = smoothstep(.28, .55, N(c / 1.9 + v * .1).r), vague = smoothstep(.060, .01, abs(s - va)) * sin(p * 3.14) * (.35 + .65 * trous);
+  float ourlet = smoothstep(.70, .57, s + .035 * sin(t * .9 + n.r * 9.)) * smoothstep(.34, .62, N(c / 1.25 + vec2(t * .006, 0.)).g);
+  q = max(vague * .42, ourlet * .60); m = m * (1. - q) + vec4(mix(vif, BLANC, .7) * q, q);
   return m * dedans;
 }
-
 // Un voile dans l'air : brume, sable, poudre. Deux nappes glissent l'une sur l'autre. vTrait : densité, bancs (0) ou traînées (1), rafales, vitesse.
 vec4 voile(vec2 c) {
   vec2 e = vec2(c.x - c.y, (c.x + c.y) * .5) * .5, k = mix(vec2(.050, .118), vec2(.030, .46), vTrait.g);

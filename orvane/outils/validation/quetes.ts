@@ -24,9 +24,9 @@ function pnj(x: Contexte): void {
     else if (p.role === 'marchand') r.faute('champ-manquant', champ(l, 'boutique'), 'un marchand sans boutique', 'Ajoute « boutique ».');
     if (!p.dessin.id && !p.dessin.classe) r.faute('dessin', champ(l, 'dessin'), 'on ne sait pas comment le dessiner', 'Donne « id » (personnage du casting) ou « classe » et « sexe ».');
     if (p.dessin.id && p.dessin.classe) r.avertir('dessin', champ(l, 'dessin'), '« id » et « classe » à la fois', 'Garde « id » : la classe ne servirait à rien.');
-    // Un personnage peut être peint par la fiche d'une autre zone (Mère Fournil, le Compagnon du Tour), ou prendre les traits d'une bête du pays.
-    const k = c.casting.get(e.zone);
-    if (p.dessin.id && k && ![...c.casting.values()].some(z => dessinsDePersonnages(z).includes(p.dessin.id!)) && !x.dessinsCommuns.has(p.dessin.id)) {
+    // Un personnage peut être peint par la fiche d'une autre zone (Mère Fournil, le Compagnon du Tour), prendre les traits d'une bête du pays, ou ceux d'un sbire déguisé.
+    const k = c.casting.get(e.zone), sbire = !!p.dessin.id && c.monstres.get(p.dessin.id)?.def?.zone === null;
+    if (p.dessin.id && k && !sbire && ![...c.casting.values()].some(z => dessinsDePersonnages(z).includes(p.dessin.id!)) && !x.dessinsCommuns.has(p.dessin.id)) {
       r.avertir('dessin', champ(l, 'dessin.id'), `aucun dessin prévu pour « ${p.dessin.id} »`, `Dessins du casting : ${dessinsDePersonnages(k).slice(0, 20).join(', ')}. Sinon, choisis une classe.${suggestion(p.dessin.id, dessinsDePersonnages(k))}`);
     }
     if (p.condition) satisfaire(x, p.condition, champ(l, 'condition'));

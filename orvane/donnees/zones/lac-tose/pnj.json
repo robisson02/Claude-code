@@ -1,0 +1,173 @@
+[
+  {
+    "id": "perrette",
+    "nom": "Perrette",
+    "titre": "loutre à lait",
+    "carte": "lac-tose.grande-motte-de-beurre",
+    "dessin": { "id": "perrette" },
+    "role": "quete",
+    "dialogue": "perrette.dialogue"
+  },
+  {
+    "id": "maud-zarella",
+    "nom": "Maud Zarella",
+    "titre": "crémière sans sourire",
+    "carte": "lac-tose.grande-motte-de-beurre",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "f",
+      "peau": "#C98F62",
+      "cheveux": "#A8743F",
+      "tenue": [
+        { "forme": "bonnet", "couleurs": ["#F4F1EA", "#EAF2F6"] },
+        { "forme": "gilet", "couleurs": ["#EAF2F6", "#3F8DB8"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "lac-tose.etal",
+    "dialogue": "maud-zarella.dialogue"
+  },
+  {
+    "id": "phil-acouper-lebeurre",
+    "nom": "Phil Acouper-Lebeurre",
+    "titre": "inventeur du fil à couper le beurre",
+    "carte": "lac-tose.grande-motte-de-beurre",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "h",
+      "peau": "#F3D3B3",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "bonnet", "couleurs": ["#EAF2F6", "#3F8DB8"] },
+        { "forme": "gilet", "couleurs": ["#3F8DB8", "#F4F1EA"] }
+      ]
+    },
+    "role": "etabli",
+    "dialogue": "phil-acouper-lebeurre.dialogue"
+  },
+  {
+    "id": "aude-vaisselle",
+    "nom": "Aude Vaisselle",
+    "titre": "laveuse de faisselles",
+    "carte": "lac-tose.faisselle-a-faire",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "f",
+      "peau": "#C98F62",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "bonnet", "couleurs": ["#3F8DB8", "#F4F1EA"] },
+        { "forme": "gilet", "couleurs": ["#F4F1EA", "#F3D67C"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "aude-vaisselle.dialogue"
+  },
+  {
+    "id": "jean-voeux",
+    "nom": "Jean Vœux",
+    "titre": "gardien de la Brique",
+    "carte": "lac-tose.beurre-et-l-argent-du-beurre",
+    "dessin": {
+      "classe": "pateladin",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "bonnet", "couleurs": ["#EAF2F6", "#3F8DB8"] },
+        { "forme": "gilet", "couleurs": ["#3F8DB8", "#F4F1EA"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "lac-tose.guichet",
+    "dialogue": "jean-voeux.dialogue"
+  },
+  {
+    "id": "veau",
+    "nom": "Le veau",
+    "titre": "premier vœu sur trois",
+    "carte": "lac-tose.compte-pour-du-beurre",
+    "dessin": { "id": "veau-l-au-vent" },
+    "role": "ambiance",
+    "dialogue": "veau.dialogue",
+    "condition": { "type": "quete", "quete": "adieu-voeux-vache-cochon", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "compagnon-du-tour-lac-tose",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "lac-tose.peau-du-lait",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-lac-tose.dialogue",
+    "condition": { "type": "quete", "quete": "adieu-voeux-vache-cochon", "etat": "encours", "etape": "e3" }
+  },
+  {
+    "id": "thor-chon",
+    "nom": "Le frère d'Aude",
+    "titre": "absent depuis deux minutes",
+    "carte": "lac-tose.nuage-de-lait",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "h",
+      "peau": "#F3D3B3",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "bonnet", "couleurs": ["#3F8DB8", "#F3D67C"] },
+        { "forme": "gilet", "couleurs": ["#F3D67C", "#F4F1EA"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "thor-chon.dialogue",
+    "condition": { "type": "quete", "quete": "c-est-toujours-les-memes", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "frere-et-soeur",
+    "nom": "Thor Chon",
+    "titre": "essuie",
+    "carte": "lac-tose.faisselle-a-faire",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "h",
+      "peau": "#9A6840",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "bonnet", "couleurs": ["#EAF2F6", "#F3D67C"] },
+        { "forme": "gilet", "couleurs": ["#F3D67C", "#3F8DB8"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "frere-et-soeur.dialogue",
+    "condition": { "type": "quete", "quete": "c-est-toujours-les-memes", "etat": "faite" }
+  },
+  {
+    "id": "lotus",
+    "nom": "Un gros lotus",
+    "titre": "bouche cousue",
+    "carte": "lac-tose.lait-legance",
+    "dessin": { "id": "lac-tose-lotus-et-bouche-cousue" },
+    "role": "ambiance",
+    "dialogue": "lotus.dialogue",
+    "condition": { "type": "quete", "quete": "perdre-le-fil", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "petit-lait-viathan",
+    "nom": "Un petit Lait-viathan",
+    "titre": "la joue énorme",
+    "carte": "lac-tose.lait-sur-le-feu",
+    "dessin": { "id": "lait-viathan" },
+    "role": "ambiance",
+    "dialogue": "petit-lait-viathan.dialogue",
+    "condition": { "type": "quete", "quete": "perdre-le-fil", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "ancien-voeu",
+    "nom": "Un veau",
+    "titre": "n'est plus un vœu",
+    "carte": "lac-tose.adieu-veau-vache-cochon",
+    "dessin": { "id": "veau-l-au-vent" },
+    "role": "ambiance",
+    "dialogue": "ancien-voeu.dialogue",
+    "condition": { "type": "quete", "quete": "adieu-voeux-vache-cochon", "etat": "faite" }
+  }
+]

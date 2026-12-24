@@ -1,0 +1,423 @@
+[
+  {
+    "id": "neige-eternelle-a-la-vanille",
+    "nom": "Neige éternelle à la vanille",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 117,
+    "prix": 270,
+    "texte": "Elle ne fond jamais. On la mange avant.",
+    "icone": { "forme": "creme-bol", "couleurs": ["#FFFFFF", "#DCE4F5"] }
+  },
+  {
+    "id": "coque-de-soucoupe",
+    "nom": "Coque de soucoupe",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 117,
+    "prix": 270,
+    "texte": "Elle vole encore un peu, quand on a le dos tourné.",
+    "icone": { "forme": "meringue", "couleurs": ["#F7E7CF", "#C9D6F2"] }
+  },
+  {
+    "id": "caramel-changeant",
+    "nom": "Caramel changeant",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 117,
+    "prix": 270,
+    "texte": "Il était sur la table il y a une minute. Il y est peut-être encore.",
+    "icone": { "forme": "caramel", "couleurs": ["#C4701C", "#7FA65A"] }
+  },
+  {
+    "id": "rond-de-flan",
+    "nom": "Rond de flan",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 117,
+    "prix": 270,
+    "texte": "Il en faut deux pour en rester bouche bée.",
+    "icone": { "forme": "galette", "couleurs": ["#F2CF6B", "#8A4B17"] }
+  },
+  {
+    "id": "grosse-tuile",
+    "nom": "Grosse tuile",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 117,
+    "prix": 270,
+    "texte": "Elle n'arrive jamais seule. Vérifie ta poche.",
+    "icone": { "forme": "carapace", "couleurs": ["#D99A4A", "#F3DDB0"] }
+  },
+  {
+    "id": "pelote-de-barbe",
+    "nom": "Pelote de barbe",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 120,
+    "prix": 830,
+    "texte": "Elle gratte un peu, elle fond beaucoup.",
+    "icone": { "forme": "laine", "couleurs": ["#BFD9F2", "#FFF4E0"] }
+  },
+  {
+    "id": "plume-a-decouper",
+    "nom": "Plume à découper",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 120,
+    "prix": 1670,
+    "texte": "Suivre les pointillés. Garder le talon.",
+    "icone": { "forme": "plume", "couleurs": ["#F4E7C9", "#D9822B"] }
+  },
+  {
+    "id": "miel-de-lune",
+    "nom": "Miel de lune",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 114,
+    "prix": 130,
+    "texte": "Il est meilleur le premier mois. Après, c'est du miel.",
+    "icone": { "forme": "miel-pot", "couleurs": ["#E7A92B"] }
+  },
+  {
+    "id": "sucre-des-sommets",
+    "nom": "Sucre des sommets",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 116,
+    "prix": 130,
+    "texte": "On monte très haut, très vite. Prévoir une sieste pour la descente.",
+    "icone": { "forme": "sucre-cube", "couleurs": ["#FFFFFF", "#DDE6F6"] }
+  },
+  {
+    "id": "lait-de-cocotte",
+    "nom": "Lait de cocotte",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 118,
+    "prix": 135,
+    "texte": "La noix le couve vingt et un jours. Elle n'aime pas qu'on soulève.",
+    "icone": { "forme": "noix", "couleurs": ["#7B4E2C", "#FFF8EA"] }
+  },
+  {
+    "id": "vanille-decoiffee",
+    "nom": "Vanille décoiffée",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 120,
+    "prix": 140,
+    "texte": "Elle s'est levée comme ça. Elle trouve que ça lui va bien.",
+    "icone": { "forme": "gousse", "couleurs": ["#2E1C14", "#8A5A34"] }
+  },
+  {
+    "id": "cleramel",
+    "nom": "Cléramel",
+    "type": "cle",
+    "niveau": 119,
+    "prix": 1370,
+    "texte": "Elle ouvre tout, et elle colle à tout. Choisis bien ta première porte.",
+    "icone": { "forme": "cle", "couleurs": ["#C46A1B", "#84759F"] }
+  },
+  {
+    "id": "tricorne-de-glace",
+    "nom": "Tricorne de glace",
+    "type": "equipement",
+    "niveau": 119,
+    "prix": 5500,
+    "texte": "Trois cornes, trois boules. Il se lèche dans le sens du vent.",
+    "icone": { "forme": "chapeau", "couleurs": ["#F6EBD8", "#3E5C8A"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "S": [47, 72], "ouverture": [117, 179], "levure": [12, 18] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-moussaillon",
+      "apparence": { "forme": "chapeau", "couleurs": ["#F6EBD8", "#3E5C8A"] }
+    }
+  },
+  {
+    "id": "mariniere-a-la-creme",
+    "nom": "Marinière à la crème",
+    "type": "equipement",
+    "niveau": 120,
+    "prix": 5600,
+    "texte": "Vingt et une rayures, toutes à la crème. Elle se lave à la langue.",
+    "icone": { "forme": "tunique", "couleurs": ["#F6EBD8", "#3E5C8A"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "S": [47, 72], "ouverture": [118, 180], "victuailles": [118, 180] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-moussaillon",
+      "apparence": { "forme": "tunique", "couleurs": ["#F6EBD8", "#3E5C8A"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "rose-des-ventres",
+    "nom": "Rose des ventres",
+    "type": "equipement",
+    "niveau": 118,
+    "prix": 5400,
+    "texte": "Elle indique le nord, le sud, et le goûter.",
+    "icone": { "forme": "medaille", "couleurs": ["#F6EBD8", "#3E5C8A"] },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "S": [46, 71], "ouverture": [116, 177], "coupDeMaitre": [3, 4] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-moussaillon"
+    }
+  },
+  {
+    "id": "bague-a-l-ame",
+    "nom": "Bague à l'âme",
+    "type": "equipement",
+    "niveau": 116,
+    "prix": 5300,
+    "texte": "Elle a un petit coup de mou, sans raison. Ça passe avec du sucre.",
+    "icone": { "forme": "bague", "couleurs": ["#F6EBD8", "#3E5C8A"] },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "S": [68, 105], "ouverture": [114, 175] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-moussaillon"
+    }
+  },
+  {
+    "id": "la-ligne-de-flottaison",
+    "nom": "La Ligne de flottaison",
+    "type": "equipement",
+    "niveau": 115,
+    "prix": 5200,
+    "texte": "Au-dessus, tout va bien. En dessous, on ne regarde pas.",
+    "icone": { "forme": "ceinture", "couleurs": ["#F6EBD8", "#3E5C8A"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "S": [45, 69], "ouverture": [113, 173], "conservationS": [8, 12] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-moussaillon",
+      "apparence": { "forme": "ceinture", "couleurs": ["#F6EBD8", "#3E5C8A"] }
+    }
+  },
+  {
+    "id": "mille-sabots",
+    "nom": "Mille sabots",
+    "type": "equipement",
+    "niveau": 114,
+    "prix": 5100,
+    "texte": "Un trois-mâts à chaque pied. Pour les virages, prévoir large.",
+    "icone": { "forme": "sabots", "couleurs": ["#F6EBD8", "#3E5C8A"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "S": [15, 23], "ouverture": [37, 57], "fauxFuyant": [2, 4], "pas": [1, 1] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-moussaillon",
+      "apparence": { "forme": "sabots", "couleurs": ["#F6EBD8", "#3E5C8A"] }
+    }
+  },
+  {
+    "id": "toque-toque-hou-est-la",
+    "nom": "Toque-toque-hou-est-là",
+    "type": "equipement",
+    "niveau": 120,
+    "prix": 8300,
+    "texte": "Hou-est-là qui ? Personne n'a jamais trouvé la suite.",
+    "icone": { "forme": "toque", "couleurs": ["#8A5A2B", "#F3E3BE"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "C": [51, 79], "levure": [26, 39] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-hululu",
+      "apparence": { "forme": "toque", "couleurs": ["#8A5A2B", "#F3E3BE"] }
+    }
+  },
+  {
+    "id": "tablier-a-bons-points",
+    "nom": "Tablier à bons points",
+    "type": "equipement",
+    "niveau": 120,
+    "prix": 8300,
+    "texte": "Un bon point pour chaque tache. Il est presque plein.",
+    "icone": { "forme": "tablier", "couleurs": ["#8A5A2B", "#F3E3BE"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "C": [51, 79], "levure": [13, 20], "victuailles": [128, 197] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-hululu",
+      "apparence": { "forme": "tablier", "couleurs": ["#8A5A2B", "#F3E3BE"], "motif": "pois" }
+    }
+  },
+  {
+    "id": "la-carte-maitresse",
+    "nom": "La Carte maîtresse",
+    "type": "equipement",
+    "niveau": 120,
+    "prix": 8300,
+    "texte": "Dix cases, neuf hiboux. Le dixième s'est endormi en route.",
+    "icone": { "forme": "medaille", "couleurs": ["#8A5A2B", "#F3E3BE"] },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "C": [18, 27], "levure": [4, 7], "coupDeMaitre": [1, 2], "cm": [1, 1] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-hululu"
+    }
+  },
+  {
+    "id": "le-fouet-tard",
+    "nom": "Le Fouet-tard",
+    "type": "equipement",
+    "niveau": 120,
+    "prix": 8300,
+    "texte": "Il ne monte les blancs qu'après minuit.",
+    "icone": { "forme": "fouet", "couleurs": ["#8A5A2B", "#F3E3BE"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "C": [77, 118], "levure": [13, 20] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-hululu",
+      "apparence": { "forme": "fouet", "couleurs": ["#8A5A2B", "#F3E3BE"] },
+      "outil": {
+        "famille": "fouet",
+        "attaque": {
+          "id": "le-fouet-tard.dernier-service",
+          "nom": "Dernier service",
+          "emplacement": 0,
+          "niveau": 120,
+          "element": "C",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "croix", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "C", "puissance": 1.8 }],
+          "texte": "Il est tard, il fait nuit, et le fouet vient de se réveiller."
+        }
+      }
+    }
+  },
+  {
+    "id": "blanc-bec",
+    "nom": "Blanc-Bec",
+    "type": "equipement",
+    "niveau": 116,
+    "prix": 4000,
+    "texte": "Il a un avis sur tout. Il note sur dix, puis il se souvient qu'on ne note plus, et il rougit du bec.",
+    "icone": { "forme": "mascotte", "couleurs": ["#C46A1B", "#FBF1DF"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "levure": [19, 30], "rideau": [6, 10] },
+      "qualite": "soigne",
+      "mascotte": { "dessin": "blanc-bec" }
+    }
+  },
+  {
+    "id": "fil-de-caramel",
+    "nom": "Fil de caramel",
+    "texte": "Il s'étire jusqu'à l'horizon. Surtout, ne pas lâcher d'un coup.",
+    "type": "quete",
+    "niveau": 113,
+    "prix": 0,
+    "icone": { "forme": "caramel", "couleurs": ["#D98A2B", "#F2C15A"] }
+  },
+  {
+    "id": "barbe-de-famille",
+    "nom": "Barbe de famille",
+    "texte": "Elle est passée de père en fils, puis de fils en aiguille.",
+    "type": "quete",
+    "niveau": 116,
+    "prix": 0,
+    "icone": { "forme": "laine", "couleurs": ["#BFD9F2", "#FFF4E0"] }
+  },
+  {
+    "id": "oeuf-au-bonnet",
+    "nom": "Œuf au bonnet",
+    "texte": "Il est tiède. Il n'aime pas les descentes.",
+    "type": "quete",
+    "niveau": 119,
+    "prix": 0,
+    "icone": { "forme": "oeuf", "couleurs": ["#FFF8EA", "#BFD9F2"] }
+  },
+  {
+    "id": "pain-sulaire",
+    "nom": "Pain-sulaire",
+    "texte": "Un pain entouré de beurre de tous les côtés.",
+    "type": "consommable",
+    "niveau": 114,
+    "prix": 155,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#C46A1B", "#F2D27A"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 183 }], "parCombat": 3 }
+  },
+  {
+    "id": "potage-au-long-cours",
+    "nom": "Potage au long cours",
+    "texte": "Commencé au port, fini à l'escale suivante. Entre les deux, on ne parle pas.",
+    "type": "consommable",
+    "niveau": 116,
+    "prix": 260,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#C46A1B", "#F2D27A"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 764 }] }
+  },
+  {
+    "id": "brandade-de-pirates",
+    "nom": "Brandade de pirates",
+    "texte": "Ils ne sont d'accord sur rien, sauf sur l'ail.",
+    "type": "consommable",
+    "niveau": 118,
+    "prix": 540,
+    "icone": { "forme": "tarte", "couleurs": ["#C46A1B", "#F2D27A"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "fauxFuyant", "valeur": 9, "minutes": 12 }] }
+  },
+  {
+    "id": "harpon-levis",
+    "nom": "Harpon-levis",
+    "type": "equipement",
+    "niveau": 115,
+    "prix": 3900,
+    "texte": "On le lance, il s'accroche en face, et on passe.",
+    "icone": { "forme": "harpon", "couleurs": ["#C46A1B", "#F2D27A"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "E": [62, 94], "coupDeMaitre": [3, 4] },
+      "qualite": "soigne",
+      "apparence": { "forme": "harpon", "couleurs": ["#C46A1B", "#F2D27A"] },
+      "outil": {
+        "famille": "harpon",
+        "attaque": {
+          "id": "harpon-levis.coup-de-harpon",
+          "nom": "Coup de harpon",
+          "emplacement": 0,
+          "niveau": 115,
+          "element": "E",
+          "cm": 4,
+          "rayon": { "min": 2, "max": 5, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "E", "puissance": 2.05 }],
+          "texte": "Il part, il pique, il revient."
+        }
+      }
+    }
+  },
+  {
+    "id": "anneau-d-amarrage",
+    "nom": "Anneau d'amarrage",
+    "type": "equipement",
+    "niveau": 117,
+    "prix": 4000,
+    "texte": "On y attache un bateau, ou quelqu'un qu'on ne veut pas voir partir.",
+    "icone": { "forme": "anneau", "couleurs": ["#C46A1B", "#F2D27A"] },
+    "equipement": { "emplacement": "bague", "stats": { "T": [63, 96], "victuailles": [104, 160] }, "qualite": "soigne" }
+  }
+]

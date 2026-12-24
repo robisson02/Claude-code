@@ -1,7 +1,7 @@
 // Le meilleur coup : pour chaque case atteignable, le meilleur usage des CM qui restent ; puis la case qui vaut le plus, danger déduit.
 import type { Case } from '../../types/commun';
 import { etatDe } from '../combattants';
-import { planifier } from '../deplacement';
+import { apresRideau, partGardee, planifier } from '../deplacement';
 import type { Sort } from '../interne';
 import { raisonCible, raisonForme, raisonSort } from '../lancer';
 import { rayonMax } from '../sorts';
@@ -29,8 +29,10 @@ function noterPositions(v: Savoir): void {
   np = 0;
   const ajouter = (x: number, y: number, cm: number, pas: number, cout: number) => {
     if (np >= PLACES) return;
-    const reste = pas > 0 ? 0.5 : 1;
-    let p = danger(v, x, y) * peur * reste + v.sol[y * v.largeur + x]! * (pas > 0 && cout ? 0.8 : reste) + cout * 0.3 * k + (c.cm - cm) * 2 * k;
+    const reste = pas > 0 ? 0.5 : 1, i = y * v.largeur + x, annonce = v.annonce[i]!, part = pas > 0 && cout ? 0.8 : reste;
+    // Il frappe depuis une case annoncée s'il garde, Rideau compris, de quoi en sortir.
+    const sort = annonce > 0 && apresRideau(pas, cm, partGardee(v.etat, c, x, y)).pas >= v.sortie[i]!;
+    let p = danger(v, x, y) * peur * reste + (v.sol[i]! - annonce) * part + annonce * (sort ? 0.03 : part) + cout * 0.3 * k + (c.cm - cm) * 2 * k;
     if (v.regle === 'sans-contact' && auContact(v, x, y)) p += (pas > 0 ? 15 : 60) * k;
     px[np] = x; py[np] = y; pcm[np] = cm; ppas[np] = pas; prix[np++] = p;
   };
