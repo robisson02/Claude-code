@@ -1,7 +1,8 @@
 // PNJ, dialogues, quêtes, boutiques, succès : tout ce qui se dit mène quelque part, et chaque quête peut se finir.
-import type { ActionDialogue, ObjectifDef, QueteDef } from '../../src/types/contenu';
+import type { ActionDialogue, Condition, ObjectifDef, QueteDef } from '../../src/types/contenu';
 import { COMMANDES } from '../../src/combat/constantes';
-import { BLE, NIVEAU, XP } from '../courbes';
+import { CLASSES } from '../../src/types/commun';
+import { BLE, NIVEAU, NIVEAU_MAX, XP } from '../courbes';
 import { dessinsDePersonnages } from '../lib/casting';
 import { satisfaire } from './conditions';
 import { champ, fourchetteDeZone, ref, verifierNiveau, zoneAVenir, type Contexte, type Entree } from './contenu';
@@ -51,6 +52,13 @@ function boutiques(x: Contexte): void {
   }
 }
 
+/** Un duel oppose deux artisans : la personne qu'on défie a une classe, et son dessin la montre. */
+function maitre(x: Contexte, id: string, l: Lieu): void {
+  const p = ref(x, x.c.pnj, id, l, 'le maître du duel');
+  if (p?.sain && !p.def.dessin.classe) x.r.faute('quete', l, `« ${p.def.nom} » n'a pas de classe : aucun duel possible`, 'Son « dessin » doit donner « classe » et « sexe » ; ou défie quelqu\'un d\'autre.');
+}
+const DUEL = (id: string) => (a: ActionDialogue): boolean => a.type === 'duel' && a.pnj === id;
+
 /** Ce qu'une action de dialogue cite. */
 function action(x: Contexte, a: ActionDialogue, l: Lieu): void {
   const { c, r } = x;
@@ -62,6 +70,7 @@ function action(x: Contexte, a: ActionDialogue, l: Lieu): void {
   if (a.type === 'boutique') ref(x, c.boutiques, a.boutique, l, 'la boutique');
   if (a.type === 'voyager') ref(x, c.cartes, a.carte, l, 'la carte');
   if (a.type === 'combat') for (const m of a.groupe) if (!c.boss.has(m)) ref(x, c.monstres, m, l, 'le monstre');
+  if (a.type === 'duel') maitre(x, a.pnj, l);
 }
 
 function dialogues(x: Contexte): void {
@@ -82,7 +91,7 @@ function dialogues(x: Contexte): void {
     // Les nœuds accessibles, puis ceux d'où l'on peut sortir.
     const vus = new Set<string>(), file = d.entrees.map(n => n.noeud).filter(n => noeuds.has(n));
     while (file.length) { const id = file.pop()!; if (vus.has(id)) continue; vus.add(id); for (const q of noeuds.get(id)!.reponses) if (q.vers && noeuds.has(q.vers)) file.push(q.vers); }
-    const sortie = new Set(d.noeuds.filter(n => !n.reponses.length || n.reponses.some(q => !q.vers || q.actions?.some(a => ['fin', 'combat', 'voyager', 'boutique', 'ouvrir'].includes(a.type)))).map(n => n.id));
+    const sortie = new Set(d.noeuds.filter(n => !n.reponses.length || n.reponses.some(q => !q.vers || q.actions?.some(a => ['fin', 'combat', 'duel', 'voyager', 'boutique', 'ouvrir'].includes(a.type)))).map(n => n.id));
     for (let change = true; change;) { change = false; for (const n of d.noeuds) if (!sortie.has(n.id) && n.reponses.some(q => q.vers && sortie.has(q.vers))) { sortie.add(n.id); change = true; } }
     for (const n of d.noeuds) {
       const ou = champ(l, `noeuds › ${n.id}`);
@@ -104,6 +113,9 @@ function dialogues(x: Contexte): void {
     }
   }
 }
+
+/** Réservée à une classe, directement ou dans un « et ». */
+const reservee = (l: readonly Condition[]): boolean => l.some(k => k.type === 'classe' || (k.type === 'et' && reservee(k.conditions)));
 
 function quetes(x: Contexte, o: Obtention): void {
   const { c, r } = x;
@@ -142,6 +154,7 @@ function quetes(x: Contexte, o: Obtention): void {
       const etapes = q.etapes.length - Number(q.etapes.at(-1)!.objectifs.every(b => b.type === 'parler' && b.pnj === q.donneur));
       if (etapes < 3 || etapes > 6) r.avertir('quete', champ(l, 'etapes'), `${etapes} étape(s) pour un chapitre`, 'De trois à six (BIBLE §8).');
     }
+    if (q.type === 'classe' && !reservee(q.prealables)) r.faute('quete', champ(l, 'prealables'), 'une quête de classe ouverte à tout le monde', 'Ajoute le préalable { "type": "classe", "classe": "levainqueur" }.');
     const ids = new Set<string>(), f = fourchetteDeZone(c, e.zone);
     q.etapes.forEach((p, i) => {
       const ou = champ(l, `etapes › ${p.id}`);
@@ -149,7 +162,11 @@ function quetes(x: Contexte, o: Obtention): void {
       ids.add(p.id);
       if (p.dialogue) {
         ref(x, c.dialogues, p.dialogue, champ(ou, 'dialogue'), 'le dialogue');
-        if (!p.objectifs.some(b => b.type === 'parler' || b.type === 'rapporter')) r.avertir('dialogue', champ(ou, 'dialogue'), 'ce dialogue ne sera jamais dit : l\'étape n\'envoie parler à personne', 'Ajoute un objectif « parler », ou retire le dialogue.');
+        if (!p.objectifs.some(b => b.type === 'parler' || b.type === 'rapporter' || b.type === 'duel')) r.avertir('dialogue', champ(ou, 'dialogue'), 'ce dialogue ne sera jamais dit : l\'étape n\'envoie parler à personne', 'Ajoute un objectif « parler », ou retire le dialogue.');
+      }
+      for (const b of p.objectifs) if (b.type === 'duel') {
+        const d = p.dialogue ? c.dialogues.get(p.dialogue) : undefined;
+        if (!p.dialogue || (d?.sain && !d.def.noeuds.some(n => n.reponses.some(k => k.actions?.some(DUEL(b.pnj)))))) r.faute('quete', ou, 'aucune réponse ne lance ce duel', `Donne à l'étape un dialogue avec une réponse { "actions": [{ "type": "duel", "pnj": "${b.pnj}" }] }.`);
       }
       // Un chapitre s'étale sur toute la zone : ses dernières étapes se jouent aux derniers niveaux.
       const n = q.type === 'principale' && f ? Math.round(q.niveau + (f[1] - q.niveau) * (q.etapes.length > 1 ? i / (q.etapes.length - 1) : 1)) : q.niveau;
@@ -215,6 +232,12 @@ function objectif(x: Contexte, o: Obtention, e: Entree<QueteDef>, b: ObjectifDef
       if (b.panoplie) { const p = ref(x, c.panoplies, b.panoplie, l, 'la panoplie'); if (p?.sain) for (const id of p.def.pieces) exigerObjet(x, o, id, niveau, l, 'la quête'); }
       return;
     }
+    case 'duel': { maitre(x, b.pnj, l); return; }
+    case 'geste': {
+      if (!reservee(e.def.prealables)) impossible('le geste d\'un métier, dans une quête ouverte à toutes les classes', 'Réserve la quête à une classe, ou change d\'objectif.');
+      if (b.n > GESTES_MAX) r.avertir('quete', l, `${b.n} gestes à faire`, `Au-delà de ${GESTES_MAX}, c'est une corvée.`);
+      return;
+    }
     default:
   }
 }
@@ -222,13 +245,17 @@ function objectif(x: Contexte, o: Obtention, e: Entree<QueteDef>, b: ObjectifDef
 /** Toute l'XP qu'il faut pour monter les niveaux d'une zone. Les quêtes en donnent environ 40 % (BIBLE §2) : 22 % le chapitre, 6 % chaque quête secondaire. */
 export const xpDeZone = ([bas, haut]: readonly [number, number]): number => { let s = 0; for (let n = bas; n <= haut; n++) s += NIVEAU(n); return s; };
 export const PART_QUETE = { principale: 0.22, secondaire: 0.06 };
+/** Une quête de classe vaut un niveau entier, compté en monstres de son niveau. */
+export const xpDeClasse = (niveau: number): number => NIVEAU(Math.min(niveau, NIVEAU_MAX - 1)) / XP(niveau);
+/** Un geste par combat, à peu près : au-delà, on ne se bat plus que pour ça. */
+const GESTES_MAX = 12;
 
-/** Une quête de zone rapporte une part de la zone ; les autres, de 2 à 15 monstres de son niveau. */
+/** Une quête de zone rapporte une part de la zone, une quête de classe un niveau ; les autres, de 2 à 15 monstres de leur niveau. */
 function recompenses(x: Contexte, e: Entree<QueteDef>): void {
   const { c, r } = x, q = e.def, l = champ(e.lieu, 'recompenses'), { xp = 0, ble = 0, objets = [], choix = [] } = q.recompenses;
-  const f = fourchetteDeZone(c, e.zone), visee = f ? xpDeZone(f) * (q.type === 'principale' ? PART_QUETE.principale : PART_QUETE.secondaire) / XP(q.niveau) : 5;
+  const f = fourchetteDeZone(c, e.zone), visee = q.type === 'classe' ? xpDeClasse(q.niveau) : f ? xpDeZone(f) * (q.type === 'principale' ? PART_QUETE.principale : PART_QUETE.secondaire) / XP(q.niveau) : 5;
   const combats = xp / XP(q.niveau), bles = ble / BLE(q.niveau), haut = Math.max(q.type === 'principale' ? visee * 1.9 : visee * 2.5, 4), bas = Math.min(visee * 0.4, 1.5);
-  if (!xp && q.type !== 'didacticiel') r.avertir('quete', champ(l, 'xp'), 'aucune XP', `Environ ${Math.round(XP(q.niveau) * visee)} (${visee.toFixed(1)} monstres de niveau ${q.niveau}).`);
+  if (!xp) { if (q.type !== 'didacticiel' && q.niveau < NIVEAU_MAX) r.avertir('quete', champ(l, 'xp'), 'aucune XP', `Environ ${Math.round(XP(q.niveau) * visee)} (${visee.toFixed(1)} monstres de niveau ${q.niveau}).`); }
   else if (combats > haut * 2) r.faute('quete', champ(l, 'xp'), `${xp} XP : autant que ${Math.round(combats)} monstres`, `Environ ${Math.round(XP(q.niveau) * visee)}, ${Math.round(XP(q.niveau) * haut)} au plus.`);
   else if (combats > haut || (combats < bas && q.type !== 'didacticiel')) r.avertir('quete', champ(l, 'xp'), `${xp} XP : autant que ${combats.toFixed(1)} monstre(s) de niveau ${q.niveau}`, `Environ ${Math.round(XP(q.niveau) * visee)}.`);
   if (bles > haut * 2) r.avertir('quete', champ(l, 'ble'), `${ble} Blé : autant que ${Math.round(bles)} monstres`, `${Math.round(BLE(q.niveau) * haut)} au plus.`);
@@ -242,7 +269,7 @@ function recompenses(x: Contexte, e: Entree<QueteDef>): void {
 /** Les compteurs que tient src/systeme : un nom qui n'y est pas ne monterait jamais. */
 export const COMPTEURS = ['combats', 'victoires', 'defaites', 'monstres-vaincus', 'monstres-rares', 'groupes-vaincus', 'boss-vaincus', 'donjons-finis', 'donjons-du-soir', 'defis', 'recoltes', 'fabrications',
   'assaisonnements', 'assaisonnements-reussis', 'cartes-visitees', 'pnj-rencontres', 'fours-allumes', 'voyages', 'commandes-reussies', 'commandes-du-jour', 'quetes-faites', 'ventes', 'achats', 'ble-gagne',
-  'secrets', 'service-etages', 'service-etage', 'concours-matchs', 'concours-victoires', 'concours-cote', 'artisans-crees'] as const;
+  'secrets', 'service-etages', 'service-etage', 'concours-matchs', 'concours-victoires', 'concours-cote', 'artisans-crees', 'duels-gagnes'] as const;
 
 /** Un compteur connu, et un nombre qu'on peut atteindre. */
 function compteur(x: Contexte): (nom: string, n: number, l: Lieu) => void {
@@ -255,7 +282,8 @@ function compteur(x: Contexte): (nom: string, n: number, l: Lieu) => void {
   // « famille:pain », « boss:rat-co », « defi:rat-co:rien-a-rafler » : ce qui peut suivre
   const suites: Record<string, readonly string[]> = {
     famille: [...sains(c.monstres), ...boss].map(m => m.famille), boss: [...c.boss.keys()], donjon: [...c.donjons.keys()], pnj: [...c.pnj.keys()], recoltes: de('recolte'), fabrications: de('artisanat'),
-    voyages: [...VOYAGES_LIBRES, ...moyens], 'commandes-reussies': Object.keys(COMMANDES), 'quetes-faites': sains(c.quetes).map(q => q.type), defi: boss.flatMap(b => b.defis.map(d => `${b.id}:${d.id}`))
+    voyages: [...VOYAGES_LIBRES, ...moyens], 'commandes-reussies': Object.keys(COMMANDES), 'quetes-faites': sains(c.quetes).map(q => q.type), defi: boss.flatMap(b => b.defis.map(d => `${b.id}:${d.id}`)),
+    duel: sains(c.pnj).filter(p => p.dessin.classe).map(p => p.id), gestes: CLASSES
   };
   return (nom, n, l) => {
     const i = nom.indexOf(':'), liste = i < 0 ? COMPTEURS : suites[nom.slice(0, i)], suite = nom.slice(i + 1);

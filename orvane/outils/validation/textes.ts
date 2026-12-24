@@ -41,7 +41,7 @@ export function verifierTextes(x: Contexte): void {
   tous(c.panoplies, (p, l) => { lire(l, 'nom', p.nom, 'nom', true); lire(l, 'texte', p.texte, 'texteObjet'); });
   tous(c.recoltes, (p, l) => { lire(l, 'nom', p.nom, 'nom', true); });
   tous(c.metiers, (m, l) => { lire(l, 'nom', m.nom, 'nom'); lire(l, 'texte', m.texte, 'long'); });
-  tous(c.classes, (k, l) => { for (const n of ['nom', 'feminin', 'metier', 'role', 'jeu', 'morphologie'] as const) lire(l, n, k[n], 'long'); lire(l, 'mecanique.nom', k.mecanique.nom, 'nom'); lire(l, 'mecanique.texte', k.mecanique.texte, 'long'); });
+  tous(c.classes, (k, l) => { for (const n of ['nom', 'feminin', 'metier', 'role', 'jeu', 'morphologie'] as const) lire(l, n, k[n], 'long'); lire(l, 'mecanique.nom', k.mecanique.nom, 'nom'); lire(l, 'mecanique.texte', k.mecanique.texte, 'long'); lire(l, 'mecanique.geste', k.mecanique.geste, 'titre'); });
   tous(c.zones, (z, l) => {
     lire(l, 'nom', z.nom, 'nom', true); lire(l, 'sousTitre', z.sousTitre, 'sousTitre'); lire(l, 'texteArrivee', z.texteArrivee, 'arrivee'); lire(l, 'texteLiberee', z.texteLiberee, 'liberee');
     for (const p of z.passages) lire(l, `passages › ${p.id} › texte`, p.texte, 'passage');

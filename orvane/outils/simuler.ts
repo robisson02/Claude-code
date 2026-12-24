@@ -6,6 +6,7 @@
 //   npm run simuler -- --zone pres-sales --carte dunes          une seule carte
 //   npm run simuler -- --zone pres-sales --donjon     le donjon et son boss seulement ; --boss : le boss seulement
 //   npm run simuler -- --groupe "scarabeignet x2 + sucricate" --niveau 36        un groupe précis
+//   npm run simuler -- --duel --equipement vrai       chaque métier contre son maître, aux niveaux 100 et 200 (src/systeme/constantes.ts, DUEL)
 //
 //   --classe merlanceur    une seule classe (sinon les huit, à tour de rôle)
 //   --niveau 36            le niveau des artisans (sinon celui du groupe)
@@ -24,6 +25,8 @@ import type { MonstreCombat } from '../src/combat/types';
 import { D } from '../src/donnees';
 import { monde } from '../src/monde';
 import { creerAlea } from '../src/noyau/alea';
+import { DUEL } from '../src/systeme/constantes';
+import { classeDeQuete } from '../src/systeme/sorts';
 import type { ClasseId } from '../src/types/commun';
 import type { DonjonDef, MonstreDef, ZoneDef } from '../src/types/contenu';
 import { chargerDisque } from './charge-disque';
@@ -106,6 +109,21 @@ export function traverserDonjon(d: DonjonDef, r: Reglages): { reussite: number; 
   return { reussite: repas.length / r.combats, mange: moyenne(repas), echecs };
 }
 
+/** Le maître que défie une quête de classe. */
+export const maitreDe = (classe: ClasseId): string | undefined => D.tout.quetes.filter(q => classeDeQuete(q) === classe).flatMap(q => q.etapes.flatMap(e => e.objectifs.flatMap(o => (o.type === 'duel' ? [o.pnj] : []))))[0];
+/** Le duel d'un métier contre son maître, tel que src/systeme le prépare, là où le maître se tient. */
+export function mesurerDuel(classe: ClasseId, niveau: number, r: Reglages): Issue[] {
+  const pnj = maitreDe(classe);
+  if (!pnj) return [];
+  const carte = monde.carte(D.pnj(pnj).carte), ici = carte.pnj.find(p => p.id === pnj)?.case ?? carte.depart;
+  return Array.from({ length: r.combats }, (_, k) => {
+    const { compte, prets } = brigadeDEssai([classe], niveau, r.equipement), c = systeme.combatDuel(compte, pnj)!;
+    return jouer({ carte: combat.carteDeCombat(carte, ici), artisans: prets, monstres: c.monstres, graine: `${r.graine}/duel/${k}`, options: c.options });
+  });
+}
+/** On perd sans rien y laisser : un duel peut être serré, pas injouable. */
+const CIBLE_DUEL: Cible = { manches: [4, 18], perdu: [0.3, 0.9], defaites: 0.25 };
+
 // ---------------------------------------------------------------------------------------------------------------------
 // L'affichage
 // ---------------------------------------------------------------------------------------------------------------------
@@ -148,7 +166,7 @@ function sortir(message: string): never { console.error(message); process.exit(2
 if (lanceDirectement(import.meta)) {
   let o;
   try {
-    o = parseArgs({ options: { zone: { type: 'string' }, carte: { type: 'string' }, groupe: { type: 'string' }, classe: { type: 'string' }, niveau: { type: 'string' }, brigade: { type: 'string' }, equipement: { type: 'string' }, combats: { type: 'string' }, graine: { type: 'string' }, donjon: { type: 'boolean' }, boss: { type: 'boolean' }, json: { type: 'boolean' } } }).values;
+    o = parseArgs({ options: { zone: { type: 'string' }, carte: { type: 'string' }, groupe: { type: 'string' }, classe: { type: 'string' }, niveau: { type: 'string' }, brigade: { type: 'string' }, equipement: { type: 'string' }, combats: { type: 'string' }, graine: { type: 'string' }, donjon: { type: 'boolean' }, duel: { type: 'boolean' }, boss: { type: 'boolean' }, json: { type: 'boolean' } } }).values;
   } catch (e) {
     const m = (e as Error).message, nom = /'([^' ]*)/.exec(m)?.[1] ?? '';
     sortir(`${/unknown/i.test(m) ? `Option inconnue « ${nom} ».` : /missing/i.test(m) ? `Il manque une valeur après ${nom}.` : /unexpected/i.test(m) ? `« ${nom} » : un réglage s'écrit « --zone ${nom} », « --niveau 12 »…` : m}\nLe mode d'emploi est en tête de outils/simuler.ts.`);
@@ -164,7 +182,13 @@ if (lanceDirectement(import.meta)) {
   const niveau = entier('niveau', o.niveau, 1, 200), detail = !!o.zone, combats = entier('combats', o.combats, 1, 2000) ?? (o.boss || o.donjon ? 16 : detail || o.groupe ? 64 : 24), sortie: unknown[] = [], debut = performance.now();
   const vrai = console.log;
   if (o.json) console.log = () => {};
-  for (const brigade of tailles) {
+  if (o.duel) for (const n of niveau ? [niveau] : DUEL.niveaux) {
+    console.log(`\nLe duel, niveau ${n}`);
+    for (const classe of o.classe ? [o.classe as ClasseId] : CLASSES) {
+      const l = mesurerDuel(classe, n, { combats: entier('combats', o.combats, 1, 2000) ?? 24, brigade: 1, equipement: (o.equipement ?? 'reference') as Equipement, graine: o.graine ?? 'essai' });
+      if (l.length) { console.log(ligne(classe, bilan(l), CIBLE_DUEL)); sortie.push({ duel: classe, niveau: n, ...bilan(l) }); } else console.log(`  ${classe} : aucune quête ne mène à un duel`);
+    }
+  } else for (const brigade of tailles) {
     const r: Reglages = { combats, brigade, equipement: (o.equipement ?? 'reference') as Equipement, graine: o.graine ?? 'essai', ...(niveau ? { niveau } : {}), ...(o.classe ? { classe: o.classe as ClasseId } : {}), ...(o.carte ? { carte: o.carte } : {}) };
     if (o.groupe) {
       const ids = o.groupe.split('+').flatMap(t => { const x = /^\s*(\S+?)(?:\s*[x×]\s*(\d+))?\s*$/.exec(t), id = x?.[1] ?? t.trim(); if (!D.existe('monstre', id)) sortir(`Aucun monstre « ${id} ».${suggestion(id, D.tout.monstres.map((y: MonstreDef) => y.id))}`); return Array.from({ length: Number(x?.[2] ?? 1) }, () => id); });

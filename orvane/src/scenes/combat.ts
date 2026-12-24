@@ -3,14 +3,13 @@
 import type { ActionsHudCombat, ApercuDeplacement, ApercuSort, CarteJouable, ContexteCombat, InfosCombat, ResultatFinDeCombat } from '../types/api';
 import type { Case, ElementSort } from '../types/commun';
 import type { SortDef } from '../types/contenu';
-import type { ArtisanSimule } from '../systeme/concours';
 import type { ArtisanCombat, Combattant, EtatCombat, Evenement, MonstreCombat, ObjetAuSol, OptionsCombat, ResultatAction } from '../combat/types';
 import { pasPour, son } from '../audio';
 import { combat, combatPlus, nomEtat } from '../combat';
 import { D } from '../donnees';
 import { jeu } from '../noyau/jeu';
 import { nombre } from '../noyau/textes';
-import { apparenceArtisan } from '../rendu/artisan';
+import { type ArtisanVu, apparenceArtisan } from '../rendu/artisan';
 import type { StyleCalque } from '../rendu/calques';
 import { DEBORD_COMBAT } from '../rendu/camera';
 import type { VueCarte } from '../rendu/carte';
@@ -36,8 +35,8 @@ export interface DemandeCombat {
   contexte: ContexteCombat;
   /** Mécanique de boss demandée. */
   boss?: string;
-  /** Concours : l'allure des artisans d'en face. */
-  dessins?: Record<string, ArtisanSimule>;
+  /** Concours, duel : l'allure des artisans d'en face. */
+  dessins?: Record<string, ArtisanVu>;
 }
 
 const memes = (a: Case, b: Case): boolean => a[0] === b[0] && a[1] === b[1];

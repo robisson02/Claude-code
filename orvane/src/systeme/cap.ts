@@ -41,7 +41,7 @@ const atelier = (): Cible[] => D.tout.pnj.filter(p => p.role === 'etabli' || p.r
 
 function ciblesDe(o: ObjectifDef, q: QueteDef, artisan: Artisan): Cible[] {
   switch (o.type) {
-    case 'parler': return chez(o.pnj);
+    case 'parler': case 'duel': return chez(o.pnj);
     case 'visiter': return [{ cartes: [o.carte] }];
     case 'rapporter': return compter(artisan, o.objet) >= o.n ? chez(o.a ?? q.donneur) : sources(o.objet, q.zone);
     case 'tuer': return chasse(o.monstre ? [o.monstre] : D.tout.monstres.filter(m => !m.rare && m.famille === o.famille && (m.zone === q.zone || !m.zone)).map(m => m.id), q.zone);

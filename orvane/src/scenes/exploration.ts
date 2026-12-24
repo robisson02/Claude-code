@@ -366,6 +366,8 @@ export class Exploration implements Tenant {
     await this.entrer();
   }
 
+  /** Va parler à cette personne, si elle est sur la carte. */
+  saluer(pnj: string): void { const h = this.habitants.get(pnj); if (h) this.aborder(h); }
   private aborder(h: HabitantVu): void { if (!this.aller(h.case, () => void this.parler(h), 'face')) this.refuser(); }
   private cueillir(r: RecolteVue): void { if (!this.aller(r.case, () => void this.recolter(r.uid), r.dessin === r.case && r.pleine)) this.refuser(); }
   private passer(q: PassageVu, four?: string): void { if (!this.aller(q.acces, () => void this.emprunter(q, four))) this.refuser(); }

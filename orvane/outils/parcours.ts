@@ -2,11 +2,13 @@
 // passages ouverts, parle en essayant toutes les réponses, récolte, achète, fabrique et entre dans les donjons avec leur clé. Seuls les combats sont gagnés
 // d'office. Il dit ce qui coince : une quête sans fin, un lieu où rien ne mène, un objet que personne ne donne, une corvée trop longue.
 //
-//   npx tsx outils/parcours.ts [--detail]
+//   npx tsx outils/parcours.ts [--detail]                    toute l'histoire, avec un Levainqueur
+//   npx tsx outils/parcours.ts --classes [--detail]          les quêtes de classe, avec un artisan de chaque métier
 import { pathToFileURL } from 'node:url';
 import { chargerDisque } from './charge-disque';
 import { systeme } from '../src/systeme';
 import { gagnerXpMetier } from '../src/systeme/metiers';
+import { classeDeQuete } from '../src/systeme/sorts';
 import { monde } from '../src/monde';
 import { combat, courbe } from '../src/combat';
 import { verifierFin } from '../src/combat/chute';
@@ -14,9 +16,9 @@ import { E } from '../src/combat/interne';
 import { groupeBoss } from '../src/combat/monstres';
 import { D, contenuCourant } from '../src/donnees';
 import { jeu } from '../src/noyau/jeu';
-import type { MonstreCombat } from '../src/combat/types';
+import type { ArtisanCombat, MonstreCombat } from '../src/combat/types';
 import type { ContexteCombat, ResultatFinDeCombat } from '../src/types/api';
-import type { Bord } from '../src/types/commun';
+import { CLASSES, type Bord, type ClasseId } from '../src/types/commun';
 import type { ActionDialogue, BoutiqueDef, MetierId, MoyenVoyage, ObjectifDef, QueteDef, SecretDef } from '../src/types/contenu';
 import type { Artisan, Compte } from '../src/types/etat';
 
@@ -44,6 +46,8 @@ export interface Bilan {
 const BORDS: Bord[] = ['N', 'E', 'S', 'O'], HEURE = 60, NIVEAU_MAX = 200, PATIENCE = 60;
 /** Au-delà, demander tant de combats pour un seul objet ennuie. */
 const COMBATS_SUPPORTABLES = 12;
+/** Le geste de son métier, à peu près une fois par combat ordinaire. */
+const GESTES_PAR_COMBAT = 1;
 const PRE = { nom: 'Pré', lignes: Array<string>(18).fill('.'.repeat(18)), departs: [{ artisans: [4, 6, 8, 10].map((x): [number, number] => [x, 15]), monstres: Array.from({ length: 16 }, (_, i): [number, number] => [1 + 2 * (i % 8), 2 + 2 * Math.floor(i / 8)]) }] };
 const rayon = (id: string | undefined): BoutiqueDef['articles'] => D.tout.boutiques.find(b => b.id === id)?.articles ?? [];
 const estSalle = (carte: string): boolean => { const r = D.existe('carte', carte) ? D.carte(carte).carte.role : ''; return r === 'salle' || r === 'boss'; };
@@ -58,10 +62,11 @@ export class Joueur {
   private q: QueteDef | null = null;
   private readonly vues = new Set<string>();
   private readonly vus = new Set<string>();
-  constructor(private readonly dire: (texte: string) => void = () => undefined) {
+  /** `genres` : ne mener que ces quêtes-là. */
+  constructor(private readonly dire: (texte: string) => void = () => undefined, classe: ClasseId = 'levainqueur', private readonly genres?: readonly QueteDef['type'][]) {
     jeu.sansSauvegarde();
     this.compte = this.partie;
-    systeme.creerArtisan(this.compte, { nom: 'Essai', classe: 'levainqueur', apparence: { sexe: 'f' } as Artisan['apparence'], niveau: 1 });
+    systeme.creerArtisan(this.compte, { nom: 'Essai', classe, apparence: { sexe: 'f' } as Artisan['apparence'], niveau: 1 });
   }
   get a(): Artisan { return systeme.brigade(this.compte)[0]!; }
 
@@ -122,15 +127,16 @@ export class Joueur {
   // --- Se battre ------------------------------------------------------------------------------------------------------------------------------------------
 
   /** Un vrai combat, gagné sans être joué : le butin, l'expérience et les quêtes se comptent comme d'habitude. */
-  private gagner(monstres: MonstreCombat[], contexte: ContexteCombat, options: Record<string, unknown> = {}, commande?: string): ResultatFinDeCombat | null {
+  private gagner(monstres: MonstreCombat[], contexte: ContexteCombat, options: Record<string, unknown> = {}, commande?: string, artisans?: ArtisanCombat[]): ResultatFinDeCombat | null {
     for (let essai = 0; essai < 80; essai++) {
       const etat = combat.creerCombat({
-        carte: PRE, graine: `parcours-${++this.graine}`, artisans: systeme.brigade(this.compte).map(a => systeme.preparerCombat(a, 'ia')), monstres: structuredClone(monstres), ...(contexte.boss ? { boss: contexte.boss } : {}),
+        carte: PRE, graine: `parcours-${++this.graine}`, artisans: artisans ?? systeme.brigade(this.compte).map(a => systeme.preparerCombat(a, 'ia')), monstres: structuredClone(monstres), ...(contexte.boss ? { boss: contexte.boss } : {}),
         options: { ...(commande ? {} : { commande: 'aucune' }), ...options }
       } as never), e = E(etat);
       if (commande && !combat.choisirCommande(etat, commande).ok) continue;
       combat.commencer(etat);
       for (const c of e.combattants) if (c.camp === 'monstres') { c.vivant = false; c.victuailles = 0; }
+      e.interne.gestes = { [this.a.id]: GESTES_PAR_COMBAT };
       verifierFin(e, []);
       this.bilan.combats++;
       const r = systeme.finDeCombat(this.compte, etat, contexte);
@@ -192,6 +198,13 @@ export class Joueur {
       return null;
     }
     return raisons.join(' ; ') || 'personne ne mène à lui';
+  }
+  /** Le duel se lance de vive voix, chez le maître ; seul le meneur y va. */
+  private duel(pnj: string, fait: () => boolean): string | null {
+    const r = this.converser(pnj, (_, effets) => effets.some(x => x.type === 'duel' && x.pnj === pnj)), c = r ? null : systeme.combatDuel(this.compte, pnj);
+    if (!c) return r ?? 'le maître ne relève pas le défi';
+    this.gagner(c.monstres, c.contexte, c.options as Record<string, unknown>, undefined, c.artisans);
+    return fait() ? null : 'le duel gagné ne compte pas';
   }
 
   // --- Trouver un objet ------------------------------------------------------------------------------------------------------------------------------------
@@ -332,6 +345,8 @@ export class Joueur {
       }
       case 'commande': { const r = this.chasser(m => D.existe('monstre', m) && (!q.zone || D.zone(q.zone).monstres.includes(m)), fait, 40, o.commande ?? 'fait-minute'); return typeof r === 'number' ? null : r; }
       case 'ville': return this.ville(o.geste, fait);
+      case 'duel': return this.duel(o.pnj, fait);
+      case 'geste': { const r = this.chasser(() => true, fait, 80); if (typeof r === 'string') return r; if (r > COMBATS_SUPPORTABLES) this.corvee(`${r} combats pour faire ${o.n} fois le geste du métier`); return null; }
     }
   }
   private voyager(moyen: MoyenVoyage, fait: () => boolean): string | null {
@@ -439,11 +454,13 @@ export class Joueur {
     }
     return fait() ? null : `${g.type} : le geste ne donne rien, à aucune heure${s.quand ? ` (${systeme.expliquer(s.quand, this.compte, this.a)})` : s.visible ? ` (${systeme.expliquer(s.visible, this.compte, this.a)})` : ''}`;
   }
+  /** Celles qu'il compte mener : pas les commandes du jour, ni les quêtes des autres métiers. */
+  private voulue(q: QueteDef): boolean { return q.type !== 'jour' && (!this.genres || this.genres.includes(q.type)) && (classeDeQuete(q) ?? this.a.classe) === this.a.classe; }
   jouer(): Bilan {
     const laissees = new Set<string>();
     for (;;) {
       this.regarder();
-      const q = systeme.quetesProposees(this.compte, this.a).filter(x => x.type !== 'jour' && !laissees.has(x.id)).sort((x, y) => x.niveau - y.niveau || Number(y.type === 'principale') - Number(x.type === 'principale'))[0];
+      const q = systeme.quetesProposees(this.compte, this.a).filter(x => this.voulue(x) && !laissees.has(x.id)).sort((x, y) => x.niveau - y.niveau || Number(y.type === 'principale') - Number(x.type === 'principale'))[0];
       if (!q) { if (this.a.niveau >= NIVEAU_MAX) break; this.monter(this.a.niveau + 1); continue; }
       const avant = this.bilan.combats, r = this.mener(q);
       this.dire(`${r ? '✗' : '✓'} ${String(q.niveau).padStart(3)}  ${q.id}  (${this.bilan.combats - avant} combats)${r ? '\n        ' + r : ''}`);
@@ -460,7 +477,8 @@ export class Joueur {
     }
     this.atteintes();
     const b = this.bilan;
-    b.jamais = D.tout.quetes.filter(q => q.type !== 'jour' && !this.a.quetes[q.id]).map(q => ({ quete: q.id, raison: systeme.empechementQuete(this.compte, this.a, q) ?? 'proposée, jamais prise' }));
+    b.jamais = D.tout.quetes.filter(q => this.voulue(q) && !this.a.quetes[q.id]).map(q => ({ quete: q.id, raison: systeme.empechementQuete(this.compte, this.a, q) ?? 'proposée, jamais prise' }));
+    if (this.genres) return b;
     b.cartesPerdues = monde.toutesLesCartes().map(c => c.id).filter(c => !this.vues.has(c) && !estSalle(c));
     b.habitantsPerdus = D.tout.pnj.filter(p => !this.vus.has(p.id)).map(p => p.id);
     b.secretsPerdus = D.tout.secrets.flatMap(x => { const raison = this.percer(x); return raison ? [{ secret: x.id, raison }] : []; });
@@ -471,7 +489,18 @@ export class Joueur {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const t0 = Date.now(), detail = process.argv.includes('--detail');
   chargerDisque();
-  const j = new Joueur(detail ? x => console.log(x) : undefined), b = j.jouer(), titre = (t: string, l: readonly string[]) => { console.log(`\n${t} : ${l.length}`); for (const x of l) console.log('  ' + x); };
+  const dire = detail ? (x: string) => console.log(x) : undefined, titre = (t: string, l: readonly string[]) => { console.log(`\n${t} : ${l.length}`); for (const x of l) console.log('  ' + x); };
+  if (process.argv.includes('--classes')) {
+    let mal = 0;
+    for (const classe of CLASSES) {
+      if (detail) console.log(`\n== ${classe}`);
+      const b = new Joueur(dire, classe, ['classe']).jouer(), pb = [...b.blocages.map(x => `bloquée : ${x.quete} [${x.etape}] ${x.quoi}`), ...b.corvees.map(x => `corvée : ${x.quete} [${x.etape}] ${x.quoi}`), ...b.jamais.map(x => `jamais proposée : ${x.quete} : ${x.raison}`)];
+      mal += pb.length;
+      console.log(`${classe} : ${b.finies.length} quêtes menées à bien, ${b.combats} combats${pb.map(x => `\n  ${x}`).join('')}`);
+    }
+    process.exit(mal ? 1 : 0);
+  }
+  const j = new Joueur(dire), b = j.jouer();
   titre('Quêtes bloquées', b.blocages.map(x => `${x.quete} [${x.etape}] ${x.quoi}`));
   titre('Corvées', b.corvees.map(x => `${x.quete} [${x.etape}] ${x.quoi}`));
   titre('Quêtes jamais proposées', b.jamais.map(x => `${x.quete} : ${x.raison}`));

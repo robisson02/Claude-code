@@ -9,6 +9,7 @@ import { monde } from '../monde';
 import { bus } from '../noyau/bus';
 import { jeu } from '../noyau/jeu';
 import { son } from '../audio';
+import { artisanDePnj } from '../rendu/artisan';
 import { systeme } from '../systeme';
 import { ui } from '../ui';
 import { type DemandeCombat, SceneCombat } from './combat';
@@ -54,6 +55,7 @@ export class Regie {
         case 'entrer-donjon': await this.donjon(); break;
         case 'service': await this.service(); break;
         case 'concours': await this.concours(d.adversaire); break;
+        case 'duel': await this.duel(d.pnj); break;
       }
     } catch (e) { console.error('[régie]', d, e); ui.message('Quelque chose a brûlé en cuisine. La partie est sauvée : on reprend.', 'refus'); await this.explorer().catch(x => console.error(x)); } finally { this.enCours = false; }
   }
@@ -164,5 +166,16 @@ export class Regie {
     await this.livrer({ carte, autour: a.position.case, artisans: c.artisans, monstres: c.monstres, options: c.options, contexte: c.contexte, dessins: c.dessins });
     await this.explorer(false);
     void ui.ouvrir('concours');
+  }
+  /** Seul à seul contre un maître du métier. Après, on se retrouve face à face : gagné, la conversation reprend d'elle-même. */
+  private async duel(pnj: string): Promise<void> {
+    const c = systeme.combatDuel(jeu.compte, pnj), a = jeu.artisan;
+    if (!c) { ui.message('Personne ne relève le défi.', 'info'); return; }
+    const r = await this.livrer({
+      carte: monde.carte(a.position.carte), autour: a.position.case, artisans: c.artisans, monstres: c.monstres, options: c.options, contexte: c.contexte,
+      dessins: { [c.monstres[0]!.uid]: artisanDePnj(D.pnj(pnj).dessin) }
+    });
+    await this.explorer(false);
+    if (r.victoire) this.exploration.saluer(pnj); else ui.message('Perdu pour cette fois, et rien de cassé. Le duel reste ouvert : reviens quand tu veux.', 'info');
   }
 }

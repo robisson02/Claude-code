@@ -53,6 +53,7 @@ const ACTION = selonType({
   ouvrir: objet({ type: T('ouvrir'), panneau: parmi(PANNEAUX, 'panneau') }),
   voyager: objet({ type: T('voyager'), carte: idPoints }),
   combat: objet({ type: T('combat'), groupe: liste(id, { min: 1, max: 8 }) }),
+  duel: objet({ type: T('duel'), pnj: id }),
   fin: objet({ type: T('fin') })
 });
 
@@ -70,7 +71,9 @@ const OBJECTIF = selonType({
   equiper: objet({ type: T('equiper') }, { panoplie: id, objet: id }),
   niveau: objet({ type: T('niveau'), niveau }),
   commande: objet({ type: T('commande'), n: entier(1) }, { commande: parmi(COMMANDES, 'Commande') }),
-  ville: objet({ type: T('ville'), geste: parmi(['vendre', 'acheter', 'livrer', 'concours'], 'geste de la ville'), n: entier(1) })
+  ville: objet({ type: T('ville'), geste: parmi(['vendre', 'acheter', 'livrer', 'concours'], 'geste de la ville'), n: entier(1) }),
+  duel: objet({ type: T('duel'), pnj: id }),
+  geste: objet({ type: T('geste'), n: entier(1) })
 });
 
 const apparence = objet({ forme: id, couleurs: liste(couleur, { min: 1, max: 4 }) }, { motif: parmi(MOTIFS, 'motif', 'apparence'), ornement: parmi(ORNEMENTS, 'ornement', 'apparence') });
@@ -188,4 +191,4 @@ export const SECRET = objet({
   recompenses: objet({}, { xp: entier(0), ble: entier(0), objets: liste(lot), titre: texte() })
 }, { pres: id, couleurs: liste(couleur, { min: 1, max: 2 }), visible: condition, quand: condition, encore: texte() });
 export const JOUR = objet({ jour: entier(1, 366), fete: texte(), texte: texte(), objet: id, n: entier(1, 20), bonus: objet({ type: parmi(['xp', 'ble', 'recolte', 'butin'], 'bonus'), pct: entier(1, 100) }) });
-export const CLASSE = objet({ id: classe, nom: texte(), feminin: texte(), metier: texte(), role: texte(), jeu: texte(), mecanique: objet({ nom: texte(), texte: texte() }), morphologie: texte(), couleur });
+export const CLASSE = objet({ id: classe, nom: texte(), feminin: texte(), metier: texte(), role: texte(), jeu: texte(), mecanique: objet({ nom: texte(), texte: texte(), geste: texte() }), morphologie: texte(), couleur });

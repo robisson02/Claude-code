@@ -1,24 +1,19 @@
 // Le Concours des Halles : des brigades tenues par l'ordinateur, de la taille et du niveau de la tienne, et une cote qui monte ou descend.
-// Un artisan simulé se bat comme un monstre pour le moteur : ses points, son équipement de référence et ses vrais sorts sont fondus dans une fiche.
-import { affiniteAchetee, croissance, deriverArtisan, type StatsArtisan } from '../combat/artisan';
 import { CONST } from '../combat/constantes';
-import { courbe } from '../combat/monstres';
-import { rangSort, sortAuRang } from '../combat/sorts';
 import type { ArtisanCombat, MonstreCombat, OptionsCombat } from '../combat/types';
 import { D } from '../donnees';
 import { creerAlea } from '../noyau/alea';
 import { JOURNEE } from '../noyau/horloge';
 import { nombre, sansAccents } from '../noyau/textes';
 import type { ContexteCombat, EvenementJeu } from '../types/api';
-import { CLASSES, ELEMENTS, type ClasseId, type Element, type ElementSort } from '../types/commun';
-import type { Brique, MonstreDef, SortDef } from '../types/contenu';
+import { CLASSES } from '../types/commun';
 import type { ApparenceArtisan, Artisan, Compte } from '../types/etat';
 import { artisanActif, brigade, niveauMoyen } from './compte';
 import { CONCOURS, NIVEAU_MAX } from './constantes';
 import { borner, entier } from './outils';
 import { preparerCombat } from './preparation';
 import { annoncer, changement, grouper } from './signaux';
-import { CHEF_DOEUVRE } from './sorts';
+import { type ArtisanSimule, enMonstre } from './simules';
 
 /** De la plus faible à la plus forte. */
 const NOMS = [
@@ -34,7 +29,6 @@ const PRENOMS = {
 const PEAUX = ['#F3D3B3', '#E3BC94', '#C98F62', '#9A6840', '#6E4527'], CHEVEUX = ['#2B2019', '#6B4A2E', '#A8743F', '#D9B36A', '#B5452C', '#8C8780'], YEUX = ['#4A3222', '#3E5C3A', '#3B5B7A', '#6B5A3E'];
 const TENUES = ['#C8553D', '#588B8B', '#8A9A5B', '#D9A441', '#7D5A7A', '#3D5A80', '#A44A3F', '#5F7161'];
 
-export interface ArtisanSimule { nom: string; classe: ClasseId; niveau: number; apparence: ApparenceArtisan }
 export interface BrigadeAdverse {
   id: string; nom: string; cote: number;
   /** Chances de gagner d'après les cotes, de 0 à 1, et ce que la cote gagne ou perd. */
@@ -68,7 +62,7 @@ function affiche(compte: Compte): number[] {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// Les artisans simulés
+// Les brigades d'en face
 // ---------------------------------------------------------------------------------------------------------------------
 
 /** Les mêmes gens à chaque rencontre ; seul leur niveau suit celui de la brigade d'en face. */
@@ -82,51 +76,6 @@ function equipe(compte: Compte, i: number, taille: number, niveau: number): Arti
       apparence: { sexe, peau: alea.choix(PEAUX)!, cheveux: alea.choix(CHEVEUX)!, yeux: alea.choix(YEUX)!, tenue }
     };
   }).slice(0, taille);
-}
-
-const faitDesDegats = (effets: readonly Brique[] | undefined): boolean => (effets ?? []).some(b => b.type === 'degats' || ((b.type === 'si' || b.type === 'pose') && faitDesDegats(b.effets)));
-/** Un sort par emplacement appris, au bon rang : des copies, qu'on peut modifier. */
-function sortsDe({ classe, niveau }: ArtisanSimule, graine: string): SortDef[] {
-  const alea = creerAlea(graine);
-  return D.grimoire(classe).filter(p => p?.base && p.base.niveau <= niveau && (p.base.emplacement !== CHEF_DOEUVRE || niveau >= NIVEAU_MAX)).map(({ base, declinaison }) => {
-    const s = declinaison && declinaison.niveau <= niveau && alea.chance(0.5) ? declinaison : base;
-    return sortAuRang(s, rangSort(s.niveau, niveau), croissance(niveau));
-  });
-}
-/** L'élément où il met ses points : celui de la plupart de ses attaques. */
-function elementPrincipal(sorts: readonly SortDef[]): Element {
-  const fois = (e: Element) => sorts.filter(s => s.element === e && faitDesDegats(s.effets)).length;
-  return [...ELEMENTS].sort((a, b) => fois(b) - fois(a))[0]!;
-}
-/** Points, équipement ordinaire de son niveau : les vraies règles des artisans. */
-function statsDe(niveau: number, element: Element): StatsArtisan {
-  const points = CONST.CAPITAL_PAR_NIVEAU * (niveau - 1), places = Math.round(points * CONCOURS.affinite), eq = D.courbes.EQUIPEMENT?.[niveau];
-  return deriverArtisan({
-    niveau, affinites: { [element]: affiniteAchetee(places) }, capital: { victuailles: points - places },
-    equipement: eq ? { affinites: { [element]: eq.affinite }, victuailles: eq.victuailles, levure: eq.levure, cm: eq.cm, pas: eq.pas, rideau: eq.rideau } : {}
-  });
-}
-/** Le moteur n'ajoute ni affinité ni Levure aux coups d'un monstre : on les compte ici. Les Commis, eux, suivent leur propre règle. */
-function renforcer(effets: Brique[] | undefined, element: ElementSort, facteur: (e: ElementSort) => number): void {
-  for (const b of effets ?? []) {
-    if (b.type === 'degats' || b.type === 'soin') {
-      const f = facteur(b.element ?? (b.type === 'degats' ? element : 'N')), fois = (v: number | undefined) => Math.max(1, Math.round((v ?? 0) * f));
-      b.min = fois(b.min); b.max = fois(b.max);
-      if (Array.isArray(b.maitre)) b.maitre = [fois(b.maitre[0]), fois(b.maitre[1])];
-    }
-    if (b.type === 'si' || b.type === 'pose') renforcer(b.effets, element, facteur);
-  }
-}
-function enMonstre(a: ArtisanSimule, uid: string, force: number): MonstreCombat {
-  const n = a.niveau, sorts = sortsDe(a, uid), s = statsDe(n, elementPrincipal(sorts)), victuaillesMax = Math.max(1, Math.round(s.victuailles * force));
-  const part = (v: number, c: 'O' | 'R') => v / Math.max(1, courbe(c, n)), facteur = (e: ElementSort) => force * (100 + s.carac.levure + (e === 'N' ? 0 : s.affinites[e])) / 100;
-  for (const x of sorts) renforcer(x.effets, x.element, facteur);
-  const def: MonstreDef = {
-    id: uid, nom: a.nom, zone: null, niveaux: [n, n], role: 'melee', comportement: sorts.some(x => x.rayon.max >= 4 && faitDesDegats(x.effets)) ? 'tire' : 'colle', famille: 'artisan',
-    multiplicateurs: { victuailles: victuaillesMax / Math.max(1, courbe('H', n)), degats: 1 }, cm: s.cm, pas: s.pas, rayon: s.carac.rayon, ouverture: part(s.carac.ouverture, 'O'),
-    rideau: part(s.carac.rideau, 'R'), fauxFuyant: part(s.carac.fauxFuyant, 'R'), conservation: s.conservation, commis: s.carac.commis, sorts, butin: [], xp: 1, ble: 1, dessin: `artisan.${a.classe}`, texte: ''
-  };
-  return { uid, def, niveau: n, victuaillesMax, multDegats: 1, nom: a.nom };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

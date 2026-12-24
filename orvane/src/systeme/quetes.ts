@@ -16,6 +16,7 @@ import { bleRecu, gagnerXp, xpRecue } from './niveaux';
 import { compter, consommer, creerObjets, objet } from './objets';
 import { entier, graineNeuve, refus } from './outils';
 import { annoncer, changement, grouper, queteChangee } from './signaux';
+import { classeDeQuete } from './sorts';
 
 type Etape = QueteDef['etapes'][number];
 type Rapporter = Extract<ObjectifDef, { type: 'rapporter' }>;
@@ -126,6 +127,8 @@ function apport(q: QueteDef, artisan: Artisan, o: ObjectifDef, e: EvenementJeu):
     case 'equiper': return Number(e.type === 'equipement' && porteCequiFaut(artisan, o));
     case 'commande': return Number(e.type === 'commande-reussie' && (!o.commande || e.commande === o.commande));
     case 'ville': return o.geste === 'vendre' ? Number(e.type === 'vente') : e.type === 'compteur' && e.compteur === COMPTEURS_VILLE[o.geste] ? e.n : 0;
+    case 'duel': return Number(e.type === 'duel-gagne' && e.pnj === o.pnj);
+    case 'geste': return e.type === 'geste' && e.classe === artisan.classe ? e.n : 0;
     // Se remet en main propre (remettre), ou se lit sur l'artisan (dejaFait).
     case 'rapporter': case 'niveau': return 0;
   }
@@ -256,6 +259,8 @@ export function texteObjectif(o: ObjectifDef, q: QueteDef): string {
     case 'niveau': return `Atteindre le niveau ${o.niveau}`;
     case 'commande': return o.commande ? `Réussir la Commande « ${COMMANDES[o.commande]?.nom ?? '…'} »` : 'Réussir des Commandes';
     case 'ville': return { vendre: 'Vendre à un marchand', acheter: 'Acheter à un marchand ou au Comptoir', livrer: 'Livrer la Commande du jour', concours: 'Jouer un match du Concours des Halles' }[o.geste];
+    case 'duel': return `Battre ${dansLaPhrase(nomPnj(o.pnj))} en duel`;
+    case 'geste': { const classe = classeDeQuete(q); return classe ? D.classe(classe).mecanique.geste : 'Faire le geste du métier en combat'; }
   }
 }
 /** Où en est une quête en cours. `complete` : tout est fait, il reste à le dire ; `derniere` : c'était la dernière étape. */
@@ -290,7 +295,7 @@ export const quetesARendre = (artisan: Artisan, pnj?: string): QueteDef[] =>
 export function marqueurPnj(compte: Compte, artisan: Artisan, pnj: string): 'a-rendre' | 'etape' | 'a-prendre' | null {
   if (quetesARendre(artisan, pnj).length) return 'a-rendre';
   const attendu = quetesEnCours(artisan).some(q => progression(artisan, q.id)!.objectifs.some(({ def, fait, total }) =>
-    (def.type === 'parler' && def.pnj === pnj && fait < total) || (def.type === 'rapporter' && destinataire(q, def) === pnj && fait >= total && compter(artisan, def.objet) >= def.n)));
+    ((def.type === 'parler' || def.type === 'duel') && def.pnj === pnj && fait < total) || (def.type === 'rapporter' && destinataire(q, def) === pnj && fait >= total && compter(artisan, def.objet) >= def.n)));
   return attendu || attendDeLAide(compte, pnj) ? 'etape' : quetesProposees(compte, artisan, pnj).length ? 'a-prendre' : null;
 }
 

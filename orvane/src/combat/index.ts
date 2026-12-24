@@ -8,6 +8,7 @@ import { choisirBonusCommande, choisirCommande } from './commandes';
 import { carteDeCombat } from './cartes';
 import { abandonner } from './chute';
 import { apercuDeplacement, apercuRideau, deplacementsPossibles, deplacer } from './deplacement';
+import { compterGestes } from './gestes';
 import { actionBoss, actionsDuBoss } from './boss/crochets';
 import { casesZone, ligneDeVue, terrain } from './grille';
 import { iaJoue, iaPlace } from './ia/index';
@@ -17,9 +18,12 @@ import { groupeBoss, instancierMonstre } from './monstres';
 import { apercuObjet, utiliserObjet } from './objets';
 import { commencer, creerCombat, placer, pret, rejoindre } from './mise-en-place';
 import { finDuTour } from './tour';
-import type { ArtisanCombat, Combattant, EtatCombat } from './types';
+import type { ArtisanCombat, Combattant, EtatCombat, ResultatAction } from './types';
 import { verifierSort } from './verifier';
 import { evenementsPour, vuePour } from './vues';
+
+/** Ce qui vient d'arriver compte pour le métier de chacun. */
+const noter = (etat: EtatCombat, r: ResultatAction): ResultatAction => { compterGestes(E(etat), r.evenements); return r; };
 
 export const combat: ModuleCombat = {
   creerCombat, instancierMonstre, groupeBoss, carteDeCombat,
@@ -28,14 +32,14 @@ export const combat: ModuleCombat = {
   choisirCommande: (etat, id) => choisirCommande(E(etat), id),
   choisirBonusCommande: (etat, id, quoi) => choisirBonusCommande(E(etat), id, quoi),
   pret: (etat, id) => pret(E(etat), id),
-  commencer: etat => commencer(E(etat)),
+  commencer: etat => noter(etat, commencer(E(etat))),
   // Tour de jeu
-  deplacer: (etat, id, cs) => deplacer(E(etat), id, cs),
-  lancer: (etat, id, sortId, cs) => lancer(E(etat), id, sortId, cs),
-  utiliserObjet: (etat, id, ref, cs) => utiliserObjet(E(etat), id, ref, cs),
-  actionBoss: (etat, id, action) => actionBoss(E(etat), id, action),
-  finDuTour: (etat, id, opts) => finDuTour(E(etat), id, opts),
-  iaJoue: (etat, id) => iaJoue(E(etat), id),
+  deplacer: (etat, id, cs) => noter(etat, deplacer(E(etat), id, cs)),
+  lancer: (etat, id, sortId, cs) => noter(etat, lancer(E(etat), id, sortId, cs)),
+  utiliserObjet: (etat, id, ref, cs) => noter(etat, utiliserObjet(E(etat), id, ref, cs)),
+  actionBoss: (etat, id, action) => noter(etat, actionBoss(E(etat), id, action)),
+  finDuTour: (etat, id, opts) => noter(etat, finDuTour(E(etat), id, opts)),
+  iaJoue: (etat, id) => noter(etat, iaJoue(E(etat), id)),
   iaPlace: (etat, id) => iaPlace(E(etat), id),
   abandonner: (etat, id) => abandonner(E(etat), id),
   // Lectures

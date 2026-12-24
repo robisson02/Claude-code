@@ -329,8 +329,8 @@ export interface ContexteCombat {
   groupe?: string;
   donjon?: { id: string; salle: number; difficulte: number };
   boss?: string;
-  /** Règle spéciale : le combat d'entraînement du didacticiel, le Concours, le Service sans fin. */
-  special?: 'didacticiel' | 'concours' | 'service-sans-fin';
+  /** Règle spéciale : le combat d'entraînement du didacticiel, le Concours, le Service sans fin, le duel contre un maître (`groupe` : qui). */
+  special?: 'didacticiel' | 'concours' | 'service-sans-fin' | 'duel';
   arrivage: number;
   bonusCommande: Record<string, 'savoirFaire' | 'ristourne'>;
 }
@@ -354,6 +354,9 @@ export type EvenementJeu =
   | { type: 'commande-reussie'; commande: string }
   | { type: 'defi'; donjon: string; defi: string }
   | { type: 'vente'; ble: number }
+  | { type: 'duel-gagne'; pnj: string }
+  /** Le geste de sa classe, fait tant de fois dans un combat. */
+  | { type: 'geste'; classe: ClasseId; n: number }
   | { type: 'compteur'; compteur: string; n: number };
 
 // =====================================================================================================================
@@ -440,6 +443,7 @@ export type Demande =
   | { quoi: 'quitter-donjon' }
   | { quoi: 'service' }                                            // étage suivant du Service sans fin
   | { quoi: 'concours'; adversaire?: string }
+  | { quoi: 'duel'; pnj: string }                                  // défier un maître du métier, seul à seul
   | { quoi: 'montrer'; carte: string; case?: Case };               // montrer un lieu (quête suivie)
 
 // =====================================================================================================================

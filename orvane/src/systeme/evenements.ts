@@ -49,6 +49,8 @@ function compter(compte: Compte, e: EvenementJeu): void {
     case 'commande-reussie': plus('commandes-reussies'); plus(`commandes-reussies:${e.commande}`); return;
     case 'defi': plus('defis'); return;
     case 'vente': plus('ventes'); plus('ble-gagne', e.ble); return;
+    case 'duel-gagne': plus('duels-gagnes'); plus(`duel:${e.pnj}`); return;
+    case 'geste': plus(`gestes:${e.classe}`, e.n); return;
     case 'compteur': plus(e.compteur, e.n); return;
     // Équipement, niveaux et métiers se lisent directement sur l'artisan.
     default: return;

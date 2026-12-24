@@ -1,4 +1,5 @@
 // Tous les réglages des systèmes hors combat (BIBLE §1 à §3, §6, §7, §9, §10). Les règles de combat restent dans src/combat.
+import type { ClasseId } from '../types/commun';
 import type { CaracObjet, EmplacementObjet, MetierDef, MetierId, ObjetDef } from '../types/contenu';
 import type { Emplacement } from '../types/etat';
 
@@ -147,7 +148,17 @@ export const SERVICE_SANS_FIN = {
 export const CONCOURS = {
   k: 32, affiche: 3, proches: 7,
   /** Cotes de la plus faible à la plus forte des brigades, à quelques points près selon les jours, et leur force : 1 = un artisan bien équipé. */
-  cotes: [760, 2200], derive: 40, force: [0.7, 1.35],
-  /** Part des points de caractéristique mise dans l'élément principal ; le reste va aux Victuailles. */
-  affinite: 0.7
+  cotes: [760, 2200], derive: 40, force: [0.7, 1.35]
+};
+/** Un artisan simulé (Concours, duel) : part de ses points de caractéristique mise dans son élément principal ; le reste va aux Victuailles. */
+export const SIMULE = { affinite: 0.7 };
+/**
+ * Un maître du métier défié en duel : sa force aux niveaux 100 et 200, 1 pour un artisan bien équipé de ce niveau. Chaque métier se bat à sa façon contre lui-même :
+ * ces forces sont mesurées pour que l'ordinateur, bien habillé, gagne huit ou neuf duels sur dix (npm run simuler -- --duel).
+ */
+export const DUEL: { niveaux: [number, number]; force: Record<ClasseId, [number, number]> } = {
+  niveaux: [100, 200],
+  force: {
+    levainqueur: [0.74, 0.48], patissorcier: [0.96, 0.76], bouchevalier: [0.9, 0.76], pateladin: [0.94, 1.18], fromagicien: [1.2, 1.06], merlanceur: [1.03, 0.93], traitreur: [1.12, 0.78], legumancien: [1.02, 0.9]
+  }
 };

@@ -16,6 +16,7 @@ import { utiliserObjet } from './consommables';
 import { xpNiveau } from './courbes';
 import { choisirSorts, elementJoue } from './conseil';
 import { dialogue, executer, noeudDialogue, texteRecompenses } from './dialogues';
+import { combatDuel } from './duel';
 import { combatDonjon, difficulteOuverte, donjon, entrerDonjon, quitterDonjon, salleSuivante, sortirDonjon, visite } from './donjons';
 import { conditionsPortees, desequiper, equiper, equiperMeilleur, meilleurEquipement, panoplies, prioritesConseillees } from './equipement';
 import { repasDe } from './etendu';
@@ -69,7 +70,7 @@ const enPlus = {
   visite, difficulteOuverte, sortirDonjon, combatDonjon,
   livrerCommande, bonusDuJour, ficheDuJour,
   secrets, secretTrouve, secretVisible, essaiSecret, toucherSecret, donnerAuSecret, repondreAuSecret, attendreSecret, tournerSecret, revenirSecret,
-  serviceSansFin, commencerService, choisirService, combatService, arreterService, concours, combatConcours, implantation, combatImplantation
+  serviceSansFin, commencerService, choisirService, combatService, arreterService, concours, combatConcours, combatDuel, implantation, combatImplantation
 };
 
 export const systeme = { ...contrat, ...enPlus };

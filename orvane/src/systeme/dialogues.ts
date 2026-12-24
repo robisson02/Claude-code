@@ -57,7 +57,7 @@ const entreeDe = (d: DialogueDef, compte: Compte, artisan: Artisan): string =>
 /** Dialogue écrit pour l'étape en cours, si elle passe par ce PNJ. */
 function dialogueDEtape(artisan: Artisan, id: string, pnj: string): DialogueDef | null {
   const x = enCours(artisan, id);
-  if (!x?.etape.dialogue || !x.etape.objectifs.some(o => (o.type === 'parler' && o.pnj === pnj) || (o.type === 'rapporter' && (o.a ?? x.q.donneur) === pnj))) return null;
+  if (!x?.etape.dialogue || !x.etape.objectifs.some(o => ((o.type === 'parler' || o.type === 'duel') && o.pnj === pnj) || (o.type === 'rapporter' && (o.a ?? x.q.donneur) === pnj))) return null;
   return contenuCourant().dialogues.get(x.etape.dialogue) ?? null;
 }
 /** Copie d'un dialogue dont les nœuds portent un préfixe, pour vivre à côté d'un autre. */

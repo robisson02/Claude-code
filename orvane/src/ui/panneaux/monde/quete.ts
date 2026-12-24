@@ -30,7 +30,7 @@ function iconeObjectif(o: ObjectifDef, taille: number): HTMLElement {
     case 'fabriquer': return objet(o.objet) ?? iconeUi('menu-metiers', taille);
     case 'equiper': return objet(o.objet) ?? iconeUi('menu-artisan', taille);
     case 'ville': return iconeUi(o.geste === 'concours' ? 'ui-epee' : 'ui-ble', taille);
-    default: return iconeUi(({ parler: 'menu-messages', visiter: 'menu-carte', donjon: 'menu-verrou', voyager: 'ui-pas', niveau: 'ui-xp', commande: 'menu-valider', 'vaincre-groupe': 'ui-epee' } as Record<string, string>)[o.type] ?? 'menu-quetes', taille);
+    default: return iconeUi(({ parler: 'menu-messages', visiter: 'menu-carte', donjon: 'menu-verrou', voyager: 'ui-pas', niveau: 'ui-xp', commande: 'menu-valider', 'vaincre-groupe': 'ui-epee', duel: 'ui-epee', geste: 'menu-sorts' } as Record<string, string>)[o.type] ?? 'menu-quetes', taille);
   }
 }
 /** Les objectifs de l'étape en cours, avec leurs compteurs. */

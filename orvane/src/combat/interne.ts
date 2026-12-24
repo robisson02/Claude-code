@@ -90,6 +90,8 @@ export type InterneEtat = {
   compteur: number;
   /** Aperçu en cours : hasard forcé, mécanique de boss muette. */
   apercu: Force | null;
+  /** Gestes du métier faits par chaque artisan (gestes.ts). */
+  gestes?: Record<string, number>;
 };
 
 export type Etat = Omit<EtatCombat, 'interne' | 'combattants' | 'sol'> & { interne: InterneEtat; combattants: Acteur[]; sol: ObjetSol[] };

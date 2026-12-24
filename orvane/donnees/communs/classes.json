@@ -8,7 +8,8 @@
     "jeu": "Le levain et le vainqueur.",
     "mecanique": {
       "nom": "La Fournée",
-      "texte": "Certains sorts s'enfournent : posés au sol, ils cuisent un ou deux tours puis éclatent."
+      "texte": "Certains sorts s'enfournent : posés au sol, ils cuisent un ou deux tours puis éclatent.",
+      "geste": "Faire éclater des Fournées en combat"
     },
     "morphologie": "Bâti pour pétrir : torse bombé aux épaules rondes, taille fine, jambes courtes et plantées, et deux gros poings ronds, les pognes, qui pendent à hauteur des hanches, marqués sur le dessus d'une grigne, l'entaille du boulanger. Sa tête est carrée en bas, avec un sommet bombé qui déborde un peu de chaque côté.",
     "couleur": "#C98A3E"
@@ -20,7 +21,7 @@
     "metier": "Pâtisserie",
     "role": "Mage de soutien",
     "jeu": "Le pâtissier et le sorcier.",
-    "mecanique": { "nom": "Le Glaçage", "texte": "Pose des boucliers en couches sur ses alliés, jusqu'à trois couches." },
+    "mecanique": { "nom": "Le Glaçage", "texte": "Pose des boucliers en couches sur ses alliés, jusqu'à trois couches.", "geste": "Poser des boucliers de Glaçage en combat" },
     "morphologie": "Un petit corps léger comme un soufflé, qui flotte au-dessus de son ombre sur de tout petits pieds. Sur sa tête toute ronde, une meringue pochée monte en pointe torsadée et se recourbe vers l'arrière, comme un chapeau de sorcier en sucre.",
     "couleur": "#D9869A"
   },
@@ -33,7 +34,8 @@
     "jeu": "Le boucher et le chevalier.",
     "mecanique": {
       "nom": "Le Tranchant",
-      "texte": "Ses coups au contact entament la Conservation de la cible ; il encaisse à la place de ses alliés."
+      "texte": "Ses coups au contact entament la Conservation de la cible ; il encaisse à la place de ses alliés.",
+      "geste": "Entamer la Conservation d'un ennemi en combat"
     },
     "morphologie": "Un bloc presque carré, sans cou : deux épaules massives au dessus plat, à l'arête taillée en biseau comme un tranchant, montent plus haut que le menton et encadrent une petite tête ronde, comme un donjon entre deux tours. Les bras sont épais, les jambes courtes et écartées : impossible de le faire reculer.",
     "couleur": "#A9443B"
@@ -45,7 +47,7 @@
     "metier": "Charcuterie",
     "role": "Combattant soigneur",
     "jeu": "Le pâté et le paladin.",
-    "mecanique": { "nom": "Le Fumage", "texte": "Laisse des zones de fumée : les alliés y sont soignés, les ennemis affaiblis." },
+    "mecanique": { "nom": "Le Fumage", "texte": "Laisse des zones de fumée : les alliés y sont soignés, les ennemis affaiblis.", "geste": "Enfumer des ennemis en combat" },
     "morphologie": "Un corps fin et droit au port de paladin, surmonté d'une tête en écusson. Autour de son torse flotte un anneau de fumée gris perle, son auréole tombée à force de veiller sur le fumoir, séparé du corps par un vide bien visible.",
     "couleur": "#8A7F93"
   },
@@ -56,7 +58,7 @@
     "metier": "Fromagerie",
     "role": "Mage de contrôle",
     "jeu": "Le fromager et le magicien.",
-    "mecanique": { "nom": "L'Affinage", "texte": "Ses effets se renforcent à chaque tour où ils restent sur la cible." },
+    "mecanique": { "nom": "L'Affinage", "texte": "Ses effets se renforcent à chaque tour où ils restent sur la cible.", "geste": "Mettre des ennemis à l'affinage en combat" },
     "morphologie": "Un corps compact et vif, sur des jambes courtes, avec une tête large au dessus plat et aux flancs droits. Derrière sa tête s'ouvre une grande collerette de croûte percée de trois trous, comme un rideau de scène qu'il déploie avant chaque tour.",
     "couleur": "#D8B441"
   },
@@ -67,7 +69,7 @@
     "metier": "Poissonnerie",
     "role": "Tireur à distance",
     "jeu": "Le merlan et le lanceur.",
-    "mecanique": { "nom": "La Marée", "texte": "Alterne chaque tour : marée haute (+2 Rayon) puis marée basse (+20 % de dégâts)." },
+    "mecanique": { "nom": "La Marée", "texte": "Alterne chaque tour : marée haute (+2 Rayon) puis marée basse (+20 % de dégâts).", "geste": "Lancer des sorts à marée basse" },
     "morphologie": "Le plus élancé de tous : long cou, longues jambes, et des bras de lanceur qui descendent jusqu'à mi-cuisse. Une nageoire dorsale à rayons, la Voile, se dresse le long de son dos : haute près de la nuque, elle descend en pente jusqu'au milieu du dos, comme celle d'un poisson-voilier, et monte ou se couche avec la marée.",
     "couleur": "#3F7F9E"
   },
@@ -80,7 +82,8 @@
     "jeu": "Le traiteur et le traître.",
     "mecanique": {
       "nom": "Le Buffet",
-      "texte": "Pose des amuse-bouches piégés au sol ; un buffet complet de trois pièges lui rend un coup de main."
+      "texte": "Pose des amuse-bouches piégés au sol ; un buffet complet de trois pièges lui rend un coup de main.",
+      "geste": "Prendre des ennemis à tes pièges"
     },
     "morphologie": "Petit, fin et souple, il marche sur la pointe des pieds. De la pointe de sa tête en goutte part une mèche raidie, coudée net vers l'avant, qui devient une pique à cocktail et plonge devant son visage. Une olive y est enfilée, la pointe ressort dessous : l'amuse-bouche qui attire les imprudents.",
     "couleur": "#75803A"
@@ -94,7 +97,8 @@
     "jeu": "Le légume et le nécromancien : il réveille le potager.",
     "mecanique": {
       "nom": "Le Potager",
-      "texte": "Plante des graines qui sortent de terre au tour suivant en légumes combattants."
+      "texte": "Plante des graines qui sortent de terre au tour suivant en légumes combattants.",
+      "geste": "Faire sortir de terre des légumes combattants"
     },
     "morphologie": "Un grand échalas : deux jambes longues et droites comme des tuteurs de potager, plus hautes que tout le reste du corps, sous un buste court et une grosse tête ronde aux joues pleines. À l'arrêt, ses pieds pointus se plantent dans la terre.",
     "couleur": "#5B9250"

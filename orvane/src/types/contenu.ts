@@ -516,6 +516,8 @@ export type ActionDialogue =
   | { type: 'ouvrir'; panneau: string }
   | { type: 'voyager'; carte: string }
   | { type: 'combat'; groupe: string[] }
+  /** Un combat seul à seul contre cette personne, un maître du métier. */
+  | { type: 'duel'; pnj: string }
   | { type: 'fin' };
 
 export interface NoeudDialogue {
@@ -548,7 +550,11 @@ export type ObjectifDef =
   | { type: 'niveau'; niveau: number }
   | { type: 'commande'; commande?: string; n: number }
   /** Un geste de la ville. `concours` : un match joué, gagné ou perdu. */
-  | { type: 'ville'; geste: 'vendre' | 'acheter' | 'livrer' | 'concours'; n: number };
+  | { type: 'ville'; geste: 'vendre' | 'acheter' | 'livrer' | 'concours'; n: number }
+  /** Battre cette personne en duel. */
+  | { type: 'duel'; pnj: string }
+  /** Faire le geste de sa classe en combat (éclater une Fournée, poser un bouclier…), gagné ou perdu. */
+  | { type: 'geste'; n: number };
 
 export interface QueteDef {
   id: string;
@@ -655,7 +661,8 @@ export interface ClasseDef {
   metier: string;
   role: string;
   jeu: string;
-  mecanique: { nom: string; texte: string };
+  /** `geste` : ce que la classe fait en combat, compté par les quêtes de classe (« Faire éclater des Fournées »). */
+  mecanique: { nom: string; texte: string; geste: string };
   morphologie: string;
   /** Victuailles et caractéristiques de départ si elles diffèrent de la base. */
   couleur: string;

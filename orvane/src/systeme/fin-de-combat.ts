@@ -63,6 +63,11 @@ function regler(compte: Compte, etat: Etat, contexte: ContexteCombat, r: Resulta
     if (!contexte.special || contexte.special === 'didacticiel') dire({ type: 'groupe-vaincu', zone: zoneDeCarte(contexte.carteId) ?? '' });
     if (r.commande) dire({ type: 'commande-reussie', commande: r.commande });
   }
+  // Le geste du métier est à chacun : il ne fait avancer que ses propres quêtes de classe, combat gagné ou perdu.
+  for (const { a, c } of servis) {
+    const n = c.interne.abandon ? 0 : etat.interne.gestes?.[c.id] ?? 0;
+    if (n) for (const q of signalerPour(compte, [a], { type: 'geste', classe: a.classe, n })) quetes.add(q);
+  }
 
   // Un donjon : la salle est faite ; avec le boss, c'est tout le donjon.
   const d = contexte.donjon && !contexte.special ? defDonjon(contexte.donjon.id) : null, dur = d ? borner(entier(contexte.donjon!.difficulte, 0), 0, SERVICE_DU_SOIR.max) : 0;
@@ -80,8 +85,9 @@ function regler(compte: Compte, etat: Etat, contexte: ContexteCombat, r: Resulta
 
   if (contexte.special === 'service-sans-fin') etageFini(compte, r.victoire, artisans, dire);
   if (contexte.special === 'concours') matchFini(compte, contexte.groupe, r.victoire, dire);
+  if (contexte.special === 'duel' && r.victoire && contexte.groupe) dire({ type: 'duel-gagne', pnj: contexte.groupe });
   // Perdu : la brigade se réveille au four, sans rien avoir laissé derrière elle.
-  if (!r.victoire && servis.length && contexte.special !== 'didacticiel' && contexte.special !== 'concours') {
+  if (!r.victoire && servis.length && contexte.special !== 'didacticiel' && !amical(contexte)) {
     const groupe = [...new Set([...brigade(compte), ...artisans])];
     poser(compte, groupe, lieuDeRepos(compte, groupe[0]!));
   }
@@ -89,13 +95,15 @@ function regler(compte: Compte, etat: Etat, contexte: ContexteCombat, r: Resulta
   r.quetes = [...quetes];
   r.succes = D.tout.succes.filter(s => compte.succes[s.id] && !dejaObtenus.has(s.id));
   emettre('combat:fin', { resultat: r });
-  if (r.victoire && contexte.groupe && contexte.special !== 'concours') monde.groupeVaincu(compte, contexte.carteId, contexte.groupe);
+  if (r.victoire && contexte.groupe && !amical(contexte)) monde.groupeVaincu(compte, contexte.carteId, contexte.groupe);
 }
 
-/** Objets du sac utilisés, Victuailles restantes. Le didacticiel ne coûte rien, le Concours pas une Victuaille. */
+/** Un combat entre gens du métier (Concours, duel) : on s'y présente le ventre plein, et perdre ne ramène pas au four. */
+const amical = (contexte: ContexteCombat): boolean => contexte.special === 'concours' || contexte.special === 'duel';
+/** Objets du sac utilisés, Victuailles restantes. Le didacticiel ne coûte rien, un combat amical pas une Victuaille. */
 function depenser({ a, c }: Servi, contexte: ContexteCombat, victoire: boolean): void {
   if (contexte.special !== 'didacticiel') for (const [ref, n] of Object.entries(c.interne.objetsUtilises)) consommer(a, ref, Math.min(n, compter(a, ref)));
-  if (contexte.special === 'concours') return;
+  if (amical(contexte)) return;
   const max = caracteristiques(a).victuaillesMax;
   a.victuailles = contexte.special === 'didacticiel' ? max : victoire && c.vivant ? borner(Math.round(c.victuailles) || 1, 1, max) : 1;
 }
