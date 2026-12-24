@@ -147,13 +147,16 @@ export function nouvellesDuNid(compte: Compte, pnj: string, retour: string): Noe
   };
 }
 
+/** Le chapitre de Grand-Étal d'un autre artisan du compte passe aussi par lui : pour cette étape-là, il est toujours là. */
+const attenduParLHistoire = (a: Artisan): boolean => Object.entries(a.quetes).some(([id, e]) => e.etat === 'encours' && D.existe('quete', id)
+  && !!D.quete(id).etapes.find(x => x.id === e.etape)?.objectifs.some((o, i) => o.type === 'vaincre-boss' && o.boss === MOINEAU && !e.compteurs[i]));
 /**
  * De quoi lancer le combat contre le Moineau-Prix, à la taille de la brigade et au niveau de l'artisan qui mène : celui du chapitre, puis un à
- * chaque nid fini (null entre les deux). Il ne manque que la carte, les artisans et la graine.
+ * chaque nid fini (null entre les deux, sauf si un artisan de la brigade en est à cette étape du chapitre). Il ne manque que la carte, les artisans et la graine.
  */
 export function combatImplantation(compte: Compte): { monstres: MonstreCombat[]; options: OptionsCombat['options']; contexte: ContexteCombat } | null {
   const tous = brigade(compte), chef = tous[0], nid = lire(compte);
-  if (!chef || !D.existe('boss', MOINEAU) || (nid && !estFini(nid))) return null;
+  if (!chef || !D.existe('boss', MOINEAU) || (nid && !estFini(nid) && !tous.some(attenduParLHistoire))) return null;
   return {
     monstres: groupeBoss(D.boss(MOINEAU), tous.length, { niveau: chef.niveau }),
     options: { minuteur: compte.options.minuteur },

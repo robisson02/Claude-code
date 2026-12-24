@@ -8,6 +8,7 @@ import { VERSION_SAUVEGARDE, type Artisan, type Compte, type EtatMonde, type Opt
 import { nouveauCompte, optionsParDefaut } from './compte';
 import { BLE_MAX, BRIGADE_MAX, COMPTOIR, NIVEAU_MAX, SERVICE_DU_SOIR } from './constantes';
 import type { CompteEtendu } from './etendu';
+import { rendreLesBetes, rendreLesDons, texteRendu } from './dons';
 import { defObjet, objet, ranger } from './objets';
 import { estObjet } from './outils';
 import { importerPrototype } from './prototype';
@@ -101,6 +102,9 @@ function reparerCompte(brut: Brut, note: (t: string) => void): Compte {
   collections(brut, compte.monde.temps);
   rendreMisDeCote(at);
   for (const a of compte.artisans) relancerQuetes(compte, a);
+  // Avant la version 3, seul le meneur recevait ce qu'une conversation remettait : ses équipiers restaient en plan
+  for (const a of compte.artisans) for (const r of rendreLesDons(compte, a)) note(`${a.nom} : ${texteRendu(r)}. C'est rendu.`);
+  if (ecrite < 3) for (const r of rendreLesBetes(compte)) note(`${r.artisan.nom} : « ${objet(r.objet).nom} » t'attend dans ton sac, pour une quête déjà finie.`);
   const merites = rattraperSucces(compte);
   if (merites) note(merites > 1 ? `${merites} succès déjà mérités t'attendent dans ton carnet.` : 'Un succès déjà mérité t\'attend dans ton carnet.');
   return compte;

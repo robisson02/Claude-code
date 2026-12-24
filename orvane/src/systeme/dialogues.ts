@@ -2,10 +2,11 @@
 import { contenuCourant } from '../donnees';
 import { nombre } from '../noyau/textes';
 import type { ActionDialogue, Condition, DialogueDef, NoeudDialogue, PnjDef, QueteDef } from '../types/contenu';
-import type { Artisan, Compte } from '../types/etat';
+import type { Artisan, Compte, InstanceObjet } from '../types/etat';
 import { caracteristiques } from './caracteristiques';
 import { brigade } from './compte';
 import { evaluer } from './conditions';
+import { pourLaQueteSeule, remetQuelqueChose, type Don } from './dons';
 import { recevoir, signalerPour } from './evenements';
 import { attendDeLAide, nouvellesDuNid } from './implantation';
 import { bleRecu, gagnerXp, xpRecue } from './niveaux';
@@ -18,8 +19,8 @@ import {
 import { changement, grouper } from './signaux';
 
 type Reponse = NoeudDialogue['reponses'][number];
-/** « terminer-quete » porte en plus la récompense choisie, quand il y a le choix. */
-type Terminer = Extract<ActionDialogue, { type: 'terminer-quete' }> & { choix?: string };
+/** « terminer-quete » porte en plus la récompense choisie, quand il y a le choix, et l'équipier pour qui on la choisit. */
+type Terminer = Extract<ActionDialogue, { type: 'terminer-quete' }> & { choix?: string; pour?: string };
 const FIN: ActionDialogue = { type: 'fin' };
 /**
  * Action que les systèmes ajoutent d'eux-mêmes aux réponses qui concluent la conversation d'une étape (ou qui donnent quelque chose) :
@@ -60,7 +61,6 @@ function dialogueDEtape(artisan: Artisan, id: string, pnj: string): DialogueDef 
   if (!x?.etape.dialogue || !x.etape.objectifs.some(o => ((o.type === 'parler' || o.type === 'duel') && o.pnj === pnj) || (o.type === 'rapporter' && (o.a ?? x.q.donneur) === pnj))) return null;
   return contenuCourant().dialogues.get(x.etape.dialogue) ?? null;
 }
-/** Copie d'un dialogue dont les nœuds portent un préfixe, pour vivre à côté d'un autre. */
 /** Depuis ce nœud, avec ce que l'artisan a en ce moment, peut-on recevoir quelque chose ? */
 function promet(d: DialogueDef, entree: string, vrai: (c: Condition | undefined) => boolean): boolean {
   const vus = new Set([entree]);
@@ -71,6 +71,7 @@ function promet(d: DialogueDef, entree: string, vrai: (c: Condition | undefined)
   }
   return false;
 }
+/** Copie d'un dialogue dont les nœuds portent un préfixe, pour vivre à côté d'un autre. */
 const prefixer = (d: DialogueDef, p: string, valider?: Valider, cadeau = false): NoeudDialogue[] =>
   d.noeuds.map(n => ({
     ...n, id: p + n.id, reponses: (n.reponses.length || !valider ? n.reponses : [{ texte: 'À bientôt !', actions: [FIN] }]).map((r): Reponse => ({
@@ -82,17 +83,21 @@ const contient = (noeuds: readonly NoeudDialogue[], type: 'accepter-quete' | 'te
   noeuds.some(n => n.reponses.some(r => r.actions?.some(a => a.type === type && a.quete === quete)));
 const auChoix = (id: string) => { const l = defQuete(id)?.recompenses.choix ?? []; return l.length > 1 ? l : null; };
 
-/** Une réponse qui rend une quête à récompense au choix passe d'abord par la question. */
-function demanderLeChoix(noeuds: NoeudDialogue[]): NoeudDialogue[] {
+/** Une réponse qui rend une quête à récompense au choix passe d'abord par la question ; puis elle se repose pour chaque équipier qui rend la même quête. */
+function demanderLeChoix(noeuds: NoeudDialogue[], avec: (quete: string) => readonly Artisan[]): NoeudDialogue[] {
   const questions: NoeudDialogue[] = [];
   const revus = noeuds.map(n => ({
     ...n, reponses: n.reponses.map((r): Reponse => {
       const rend = r.actions?.find((a): a is Terminer => a.type === 'terminer-quete'), options = rend ? auChoix(rend.quete) : null;
       if (!rend || !options) return r;
-      const id = `choix:${questions.length}`, autres = r.actions!.filter(a => a !== rend);
-      questions.push({
-        id, texte: 'Que choisis-tu ?',
-        reponses: options.map(o => ({ texte: lot(o), ...(r.vers ? { vers: r.vers } : {}), actions: [{ ...rend, choix: o.objet } as Terminer, ...autres] }))
+      const id = `choix:${questions.length}`, autres = r.actions!.filter(a => a !== rend), mates = avec(rend.quete), fins = autres.filter(a => a.type === 'fin'), reste = autres.filter(a => a.type !== 'fin');
+      // Ce qui ferme la conversation attend la dernière question
+      [null, ...mates].forEach((x, i) => {
+        const suite = mates[i], vers = suite ? `${id}:${suite.id}` : r.vers;
+        questions.push({
+          id: x ? `${id}:${x.id}` : id, texte: x ? `Et pour ${x.nom} ?` : 'Que choisis-tu ?',
+          reponses: options.map(o => ({ texte: lot(o), ...(vers ? { vers } : {}), actions: [{ ...rend, choix: o.objet, ...(x ? { pour: x.id } : {}) } as Terminer, ...(x ? [] : reste), ...(suite ? [] : fins)] }))
+        });
       });
       return { texte: r.texte, ...(r.condition ? { condition: r.condition } : {}), vers: id };
     })
@@ -116,6 +121,11 @@ export function dialogue(compte: Compte, artisan: Artisan, pnj: PnjDef): Dialogu
     const tous = [artisan, ...equipiers(compte, artisan)];
     const bouts = new Map(etapes.map((x): [string, Valider] => [x.q.id, { type: 'valider-etape', quete: x.q.id, etape: artisan.quetes[x.q.id]!.etape, pnj: pnj.id }]));
     const differees = [...bouts.values()].map(v => repereEtape(v.quete, v.etape));
+    // Un équipier en retard, là où l'on remet un objet : l'étape l'attend, il la vivra en menant. Sinon elle passerait sans rien lui donner.
+    for (const x of equipiers(compte, artisan)) for (const [id, e] of Object.entries(x.quetes)) {
+      const d = dialogueDEtape(x, id, pnj.id), r = repereEtape(id, e.etape);
+      if (d && remetQuelqueChose(d) && !differees.includes(r)) differees.push(r);
+    }
     signalerPour(compte, tous, { type: 'pnj-parle', pnj: pnj.id, ...(differees.length ? { differees } : {}) });
     for (const a of tous) remettre(compte, a, pnj.id, differees);
 
@@ -153,7 +163,7 @@ export function dialogue(compte: Compte, artisan: Artisan, pnj: PnjDef): Dialogu
       depart.reponses = attendDeLAide(compte, pnj.id) ? [...ajouts, ...nouvelles, ...siennes] : [...ajouts, ...siennes.slice(0, -1), ...nouvelles, ...siennes.slice(-1)];
     }
     if (nid) noeuds.push(nid);
-    return { id: base.id, entrees: [{ noeud: entree }], noeuds: demanderLeChoix(noeuds) };
+    return { id: base.id, entrees: [{ noeud: entree }], noeuds: demanderLeChoix(noeuds, q => equipiers(compte, artisan).filter(x => aRendre(x, q) || bientotFinie(x, q, pnj.id))) };
   });
 }
 /** Un nœud prêt à montrer : l'entrée par défaut, avec les seules réponses possibles en ce moment. */
@@ -176,6 +186,8 @@ function empechement(compte: Compte, artisan: Artisan, actions: readonly ActionD
     if (a.type === 'prendre') objets.set(a.objet, (objets.get(a.objet) ?? 0) + a.n);
     if (a.type === 'ble' && a.montant < 0) ble -= a.montant;
     if (a.type === 'terminer-quete') {
+      const pour = (a as Terminer).pour, x = pour ? compte.artisans.find(k => k.id === pour) : null;
+      if (pour) { if (!x || !aRendre(x, a.quete)) return 'Cette récompense est déjà donnée.'; continue; }
       rend = true;
       const bout = (actions as readonly (ActionDialogue | Valider)[]).find((x): x is Valider => estValider(x) && x.quete === a.quete);
       if (!aRendre(artisan, a.quete) && !(bout && bientotFinie(artisan, a.quete, bout.pnj))) return terminerQuete(compte, artisan, a.quete).raison!;
@@ -190,6 +202,16 @@ function empechement(compte: Compte, artisan: Artisan, actions: readonly ActionD
   if (artisan.ble < ble) l.push(`${nombre(ble - artisan.ble)} Blé`);
   return l.length ? `Il te manque : ${enumerer(l)}.` : null;
 }
+/**
+ * Remet un objet. Un vrai cadeau (monture, épices…) ne vient qu'une fois par artisan et par étape : abandonner la quête et la reprendre n'en donne pas un deuxième
+ * (null). Un objet qui ne sert qu'à la quête se redonne toujours.
+ */
+function remettreDon(compte: Compte, artisan: Artisan, a: Don, repere: string): InstanceObjet[] | null {
+  const cle = repere && !pourLaQueteSeule(a.objet) ? `cadeau:${repere}:${a.objet}:${artisan.id}` : '';
+  if (cle && compte.compteurs[cle]) return null;
+  if (cle) compte.compteurs[cle] = 1;
+  return recevoir(compte, artisan, creerObjets(a.objet, a.n));
+}
 const texteGains = (g: Gains): string => enumerer([...(g.xp ? [`${nombre(g.xp)} XP`] : []), ...(g.ble ? [`${nombre(g.ble)} Blé`] : []), ...g.objets.map(o => lot({ objet: o.ref, n: o.n })), ...(g.titre ? [`le titre « ${g.titre} »`] : [])]);
 
 /**
@@ -201,39 +223,55 @@ export function executer(compte: Compte, artisan: Artisan, actions: readonly Act
   if (non) return { effets: [], textes: [non], refuse: true };
   return grouper('dialogue', () => {
     const effets: ActionDialogue[] = [], textes: string[] = [];
+    // Les équipiers pour qui cette même réponse a compté, et la quête dont elle parle : ce qu'elle remet, ils le reçoivent aussi
+    const concernes = new Set<Artisan>();
+    let repere = '';
     // D'abord ce que la conversation vient de conclure : les objets rapportés changent de main, l'étape avance
     for (const v of (actions as readonly (ActionDialogue | Valider)[]).filter(estValider)) {
       const donnes = validerEtape(compte, artisan, v.quete, v.etape, v.pnj);
       for (const o of donnes ?? []) textes.push(`Tu donnes ${lot(o)}.`);
-      for (const x of equipiers(compte, artisan)) validerEtape(compte, x, v.quete, v.etape, v.pnj);
+      for (const x of equipiers(compte, artisan)) if (validerEtape(compte, x, v.quete, v.etape, v.pnj)) concernes.add(x);
+      repere ||= repereEtape(v.quete, v.etape);
     }
-    for (const a of actions.filter(x => !estValider(x))) {
+    // Les objets en dernier : il faut savoir à qui la réponse a servi
+    const autres = (actions as readonly (ActionDialogue | Valider)[]).filter((x): x is ActionDialogue => !estValider(x)), estDon = (a: ActionDialogue): a is Don => a.type === 'donner';
+    for (const a of [...autres.filter(x => !estDon(x)), ...autres.filter(estDon)]) {
       switch (a.type) {
         case 'accepter-quete': {
           const r = accepterQuete(compte, artisan, a.quete);
           textes.push(r.ok ? `Nouvelle quête : « ${defQuete(a.quete)!.nom} »` : r.raison!);
           // La brigade avance ensemble : les équipiers qui le peuvent prennent la quête aussi.
-          for (const x of equipiers(compte, artisan)) accepterQuete(compte, x, a.quete);
+          for (const x of equipiers(compte, artisan)) if (accepterQuete(compte, x, a.quete).ok) concernes.add(x);
+          repere ||= repereEtape(a.quete, '');
           break;
         }
         case 'terminer-quete': {
+          const pour = (a as Terminer).pour, lui = pour ? compte.artisans.find(x => x.id === pour) : undefined;
+          if (lui) {
+            const g = terminerQuete(compte, lui, a.quete, (a as Terminer).choix).gains;
+            if (g) textes.push(`${lui.nom} reçoit ${texteGains(g)}.`);
+            break;
+          }
           const r = terminerQuete(compte, artisan, a.quete, (a as Terminer).choix);
           if (!r.ok) { effets.push(a); break; }
           textes.push(`Quête terminée : « ${defQuete(a.quete)!.nom} »`);
           const g = texteGains(r.gains!);
           if (g) textes.push(`Tu reçois ${g}.`);
-          // Chacun choisit sa récompense : s'il y a le choix, l'équipier la prendra en menant à son tour.
-          if (!auChoix(a.quete)) for (const x of equipiers(compte, artisan)) terminerQuete(compte, x, a.quete);
+          // S'il y a le choix, la conversation le demande ensuite pour chaque équipier (demanderLeChoix).
+          if (!auChoix(a.quete)) for (const x of equipiers(compte, artisan)) if (terminerQuete(compte, x, a.quete).ok) concernes.add(x);
+          repere ||= repereEtape(a.quete, '');
           break;
         }
         case 'etape': allerAEtape(compte, artisan, a.quete, a.etape); break;
         case 'donner': {
-          const recus = recevoir(compte, artisan, creerObjets(a.objet, a.n));
-          if (recus.length) textes.push(`Tu reçois ${lot(a)}.`);
+          const recus = remettreDon(compte, artisan, a, repere);
+          if (recus?.length) textes.push(`Tu reçois ${lot(a)}.`); else if (!recus) textes.push(`Tu as déjà reçu ${lot(a)}.`);
+          for (const x of concernes) remettreDon(compte, x, a, repere);
           break;
         }
         case 'prendre':
           if (quantite(a.n) && consommer(artisan, a.objet, a.n)) { textes.push(`Tu donnes ${lot(a)}.`); changement('dialogue', artisan); }
+          if (pourLaQueteSeule(a.objet)) for (const x of concernes) if (consommer(x, a.objet, Math.min(a.n, compter(x, a.objet)))) changement('dialogue', x);
           break;
         case 'ble': {
           const n = a.montant < 0 ? -entier(-a.montant, 0) : entier(a.montant, 0);
