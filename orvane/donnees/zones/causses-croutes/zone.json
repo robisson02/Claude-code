@@ -114,28 +114,39 @@
   "monstres": ["brebis-cuit", "herisson-saucisson", "fougasse-fugace", "grillon-pain", "dur-a-cuire"],
   "rares": ["bete-a-manger-du-foin"],
   "groupes": [
-    { "composition": ["herisson-saucisson", "fougasse-fugace", "grillon-pain"], "poids": 3 },
-    { "composition": ["brebis-cuit", "dur-a-cuire"], "poids": 3 },
+    { "composition": ["fougasse-fugace", "dur-a-cuire"], "poids": 3 },
     { "composition": ["herisson-saucisson", "grillon-pain"], "poids": 3 },
-    { "composition": ["brebis-cuit", "fougasse-fugace"], "poids": 3 },
+    { "composition": ["brebis-cuit", "brebis-cuit"], "poids": 3 },
+    { "composition": ["herisson-saucisson", "fougasse-fugace", "grillon-pain"], "poids": 3 },
     { "composition": ["herisson-saucisson", "dur-a-cuire"], "poids": 3 },
-    { "composition": ["fougasse-fugace", "grillon-pain", "grillon-pain"], "poids": 3 },
-    { "composition": ["brebis-cuit", "herisson-saucisson", "fougasse-fugace", "dur-a-cuire"], "poids": 3, "brigadeMin": 2 },
-    { "composition": ["brebis-cuit", "dur-a-cuire", "dur-a-cuire"], "poids": 3, "brigadeMin": 2 },
-    { "composition": ["brebis-cuit", "herisson-saucisson", "fougasse-fugace", "grillon-pain"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["grillon-pain", "dur-a-cuire"], "poids": 3 },
+    { "composition": ["brebis-cuit", "brebis-cuit", "herisson-saucisson", "fougasse-fugace"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["herisson-saucisson", "fougasse-fugace", "grillon-pain", "dur-a-cuire"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["brebis-cuit", "brebis-cuit", "grillon-pain", "dur-a-cuire"], "poids": 3, "brigadeMin": 2 },
     {
-      "composition": ["brebis-cuit", "herisson-saucisson", "fougasse-fugace", "grillon-pain", "dur-a-cuire"],
+      "composition": ["herisson-saucisson", "fougasse-fugace", "fougasse-fugace", "grillon-pain", "dur-a-cuire"],
       "poids": 3,
       "brigadeMin": 3
     },
     {
-      "composition": ["herisson-saucisson", "herisson-saucisson", "fougasse-fugace", "grillon-pain", "dur-a-cuire"],
+      "composition": ["brebis-cuit", "herisson-saucisson", "fougasse-fugace", "dur-a-cuire", "dur-a-cuire"],
       "poids": 3,
       "brigadeMin": 3
     },
-    { "composition": ["brebis-cuit", "brebis-cuit", "brebis-cuit", "grillon-pain", "dur-a-cuire"], "poids": 3, "brigadeMin": 4 },
     {
-      "composition": ["herisson-saucisson", "fougasse-fugace", "fougasse-fugace", "fougasse-fugace", "grillon-pain", "dur-a-cuire"],
+      "composition": ["brebis-cuit", "fougasse-fugace", "grillon-pain", "grillon-pain", "grillon-pain", "grillon-pain"],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    {
+      "composition": [
+        "brebis-cuit",
+        "herisson-saucisson",
+        "herisson-saucisson",
+        "herisson-saucisson",
+        "herisson-saucisson",
+        "herisson-saucisson"
+      ],
       "poids": 3,
       "brigadeMin": 4
     }

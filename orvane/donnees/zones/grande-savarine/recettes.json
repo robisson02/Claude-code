@@ -1,0 +1,230 @@
+[
+  {
+    "id": "recette.cle-d-impulsion",
+    "metier": "outilleur",
+    "niveau": 88,
+    "objet": "cle-d-impulsion",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "corne-de-nougat", "n": 2 },
+      { "objet": "vanille-nu-pieds", "n": 2 }
+    ],
+    "xp": 118
+  },
+  {
+    "id": "recette.bandeau-de-baba",
+    "metier": "couturier",
+    "niveau": 88,
+    "objet": "bandeau-de-baba",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fond-de-culotte-brisee", "n": 3 },
+      { "objet": "defense-bradee", "n": 2 },
+      { "objet": "pain-de-singe", "n": 4 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "craie-d-ardoise", "n": 1 }
+    ],
+    "xp": 157
+  },
+  {
+    "id": "recette.gilet-a-frangipanes",
+    "metier": "couturier",
+    "niveau": 89,
+    "objet": "gilet-a-frangipanes",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "nappe-de-buffle", "n": 4 },
+      { "objet": "queue-de-baba", "n": 2 },
+      { "objet": "mil-excuses", "n": 3 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "coeur-d-elephondant", "n": 1 },
+      { "objet": "sucre-candide", "n": 2 }
+    ],
+    "xp": 178
+  },
+  {
+    "id": "recette.medaille-peace-tache",
+    "metier": "orfevre",
+    "niveau": 87,
+    "objet": "medaille-peace-tache",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "corne-de-nougat", "n": 4 },
+      { "objet": "fond-de-culotte-brisee", "n": 2 },
+      { "objet": "vanille-nu-pieds", "n": 2 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 136
+  },
+  {
+    "id": "recette.anneau-nanas",
+    "metier": "orfevre",
+    "niveau": 86,
+    "objet": "anneau-nanas",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "defense-bradee", "n": 4 },
+      { "objet": "nappe-de-buffle", "n": 2 },
+      { "objet": "vanille-nu-pieds", "n": 4 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 134
+  },
+  {
+    "id": "recette.ceinture-cool-is",
+    "metier": "sabotier",
+    "niveau": 85,
+    "objet": "ceinture-cool-is",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "queue-de-baba", "n": 3 },
+      { "objet": "corne-de-nougat", "n": 2 },
+      { "objet": "pain-de-singe", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 133
+  },
+  {
+    "id": "recette.sandaloukoums",
+    "metier": "sabotier",
+    "niveau": 84,
+    "objet": "sandaloukoums",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fond-de-culotte-brisee", "n": 4 },
+      { "objet": "defense-bradee", "n": 2 },
+      { "objet": "vanille-nu-pieds", "n": 2 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 132
+  },
+  {
+    "id": "recette.arrosoir-d-ete",
+    "metier": "couturier",
+    "niveau": 89,
+    "objet": "arrosoir-d-ete",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "eclat-de-rire", "n": 2 },
+      { "objet": "nappe-de-buffle", "n": 4 },
+      { "objet": "coeur-d-elephondant", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "jeton-de-chariot", "n": 2 }
+    ],
+    "xp": 158
+  },
+  {
+    "id": "recette.veste-coince-la-bulle",
+    "metier": "couturier",
+    "niveau": 89,
+    "objet": "veste-coince-la-bulle",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "eclat-de-rire", "n": 2 },
+      { "objet": "queue-de-baba", "n": 4 },
+      { "objet": "coeur-d-elephondant", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "boulon-tetu", "n": 2 }
+    ],
+    "xp": 158
+  },
+  {
+    "id": "recette.reveil-en-sautoir",
+    "metier": "orfevre",
+    "niveau": 89,
+    "objet": "reveil-en-sautoir",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "eclat-de-rire", "n": 2 },
+      { "objet": "corne-de-nougat", "n": 3 },
+      { "objet": "coeur-d-elephondant", "n": 1 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 },
+      { "objet": "etiquette-decollee", "n": 2 }
+    ],
+    "xp": 158
+  },
+  {
+    "id": "recette.pelle-mele",
+    "metier": "outilleur",
+    "niveau": 89,
+    "objet": "pelle-mele",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "eclat-de-rire", "n": 2 },
+      { "objet": "fond-de-culotte-brisee", "n": 4 },
+      { "objet": "coeur-d-elephondant", "n": 1 },
+      { "objet": "feuille-de-fer-blanc", "n": 2 },
+      { "objet": "carton-plat", "n": 2 }
+    ],
+    "xp": 158
+  },
+  {
+    "id": "recette.pain-tade",
+    "metier": "cuisinier",
+    "niveau": 84,
+    "objet": "pain-tade",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "seigle-grincheux", "n": 3 },
+      { "objet": "vanille-nu-pieds", "n": 2 },
+      { "objet": "defense-bradee", "n": 1 }
+    ],
+    "xp": 113
+  },
+  {
+    "id": "recette.soupe-de-fruits-defendus",
+    "metier": "cuisinier",
+    "niveau": 86,
+    "objet": "soupe-de-fruits-defendus",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "vanille-nu-pieds", "n": 3 },
+      { "objet": "laurier-sauce", "n": 2 },
+      { "objet": "nappe-de-buffle", "n": 1 }
+    ],
+    "xp": 115
+  },
+  {
+    "id": "recette.poulet-yassa-va",
+    "metier": "cuisinier",
+    "niveau": 88,
+    "objet": "poulet-yassa-va",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "vanille-nu-pieds", "n": 3 },
+      { "objet": "queue-de-baba", "n": 2 },
+      { "objet": "seigle-grincheux", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 137
+  },
+  {
+    "id": "recette.paille-a-rallonge",
+    "metier": "outilleur",
+    "niveau": 85,
+    "objet": "paille-a-rallonge",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "corne-de-nougat", "n": 2 },
+      { "objet": "vanille-nu-pieds", "n": 3 },
+      { "objet": "feuille-de-fer-blanc", "n": 1 },
+      { "objet": "fond-de-culotte-brisee", "n": 1 }
+    ],
+    "xp": 133
+  },
+  {
+    "id": "recette.banane-de-safari",
+    "metier": "sabotier",
+    "niveau": 87,
+    "objet": "banane-de-safari",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "defense-bradee", "n": 2 },
+      { "objet": "mil-excuses", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "nappe-de-buffle", "n": 1 }
+    ],
+    "xp": 136
+  }
+]

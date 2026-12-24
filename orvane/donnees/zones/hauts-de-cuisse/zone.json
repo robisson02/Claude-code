@@ -122,30 +122,30 @@
   "groupes": [
     { "composition": ["poule-mouillee", "coq-a-l-ane", "dindon-de-la-farce"], "poids": 3 },
     { "composition": ["caille-ou", "poule-ardente"], "poids": 3 },
-    { "composition": ["caille-ou", "poule-mouillee", "dindon-de-la-farce"], "poids": 3 },
-    { "composition": ["poule-ardente", "coq-a-l-ane"], "poids": 3 },
+    { "composition": ["caille-ou", "poule-mouillee"], "poids": 3 },
     { "composition": ["poule-ardente", "dindon-de-la-farce"], "poids": 3 },
-    { "composition": ["poule-mouillee", "coq-a-l-ane", "coq-a-l-ane"], "poids": 3 },
-    { "composition": ["caille-ou", "caille-ou", "poule-mouillee", "dindon-de-la-farce"], "poids": 3, "brigadeMin": 2 },
-    { "composition": ["caille-ou", "poule-ardente", "coq-a-l-ane", "dindon-de-la-farce"], "poids": 3, "brigadeMin": 2 },
-    { "composition": ["poule-ardente", "poule-ardente", "poule-mouillee", "poule-mouillee"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["poule-ardente", "coq-a-l-ane"], "poids": 3 },
+    { "composition": ["poule-mouillee", "coq-a-l-ane"], "poids": 3 },
+    { "composition": ["caille-ou", "caille-ou", "poule-ardente", "dindon-de-la-farce"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["poule-mouillee", "coq-a-l-ane", "dindon-de-la-farce", "dindon-de-la-farce"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["caille-ou", "poule-ardente", "coq-a-l-ane", "coq-a-l-ane"], "poids": 3, "brigadeMin": 2 },
     {
-      "composition": ["caille-ou", "poule-ardente", "coq-a-l-ane", "coq-a-l-ane", "dindon-de-la-farce"],
+      "composition": ["caille-ou", "poule-mouillee", "poule-mouillee", "poule-mouillee", "dindon-de-la-farce"],
       "poids": 3,
       "brigadeMin": 3
     },
     {
-      "composition": ["caille-ou", "poule-ardente", "poule-mouillee", "poule-mouillee", "dindon-de-la-farce"],
+      "composition": ["caille-ou", "poule-ardente", "poule-ardente", "poule-ardente", "dindon-de-la-farce"],
       "poids": 3,
       "brigadeMin": 3
     },
     {
-      "composition": ["caille-ou", "caille-ou", "poule-ardente", "poule-mouillee", "coq-a-l-ane", "dindon-de-la-farce"],
+      "composition": ["caille-ou", "poule-mouillee", "coq-a-l-ane", "coq-a-l-ane", "coq-a-l-ane", "dindon-de-la-farce"],
       "poids": 3,
       "brigadeMin": 4
     },
     {
-      "composition": ["caille-ou", "poule-ardente", "coq-a-l-ane", "coq-a-l-ane", "coq-a-l-ane", "dindon-de-la-farce"],
+      "composition": ["caille-ou", "poule-ardente", "poule-mouillee", "poule-mouillee", "dindon-de-la-farce", "dindon-de-la-farce"],
       "poids": 3,
       "brigadeMin": 4
     }

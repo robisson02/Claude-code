@@ -1,0 +1,78 @@
+[
+  {
+    "id": "terrier-du-coup-de-coeur",
+    "zone": "grande-savarine",
+    "nom": "Le Terrier du Coup de Cœur",
+    "niveau": 89,
+    "cle": "cle-d-impulsion",
+    "porte": { "carte": "grande-savarine.tohu-baba" },
+    "salles": [
+      {
+        "carte": {
+          "id": "grande-savarine.terrier-du-coup-de-coeur-1",
+          "nom": "Le Bric",
+          "pos": null,
+          "role": "salle",
+          "traits": ["rochers", "croisement"],
+          "texte": "Un couloir d'arrosoirs. Tu n'as pas de jardin. Au bout du couloir, tu te dis que tu pourrais en avoir un."
+        },
+        "groupes": [
+          ["code-barreaux", "gnou-gat"],
+          ["code-barreaux", "gnou-gat", "code-barreaux", "phaco-pas-cher"],
+          ["code-barreaux", "gnou-gat", "code-barreaux", "phaco-pas-cher"],
+          ["code-barreaux", "gnou-gat", "code-barreaux", "phaco-pas-cher", "phaco-pas-cher"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "grande-savarine.terrier-du-coup-de-coeur-2",
+          "nom": "Le Brac",
+          "pos": null,
+          "role": "salle",
+          "traits": ["grotte", "gouffre"],
+          "texte": "Un panier. Dans le panier, un panier. Dans le tout dernier, un petit mot : « Tu y es presque. »"
+        },
+        "groupes": [
+          ["tete-de-gondole", "hippopotarte"],
+          ["tete-de-gondole", "hippopotarte", "gnou-gat", "baba-bouin"],
+          ["tete-de-gondole", "hippopotarte", "gnou-gat", "baba-bouin", "buffle-a-volonte"],
+          ["tete-de-gondole", "hippopotarte", "gnou-gat", "baba-bouin", "buffle-a-volonte", "code-barreaux"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "grande-savarine.terrier-du-coup-de-coeur-3",
+          "nom": "Le Broc",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "place"],
+          "texte": "Un broc. Un seul, sur une table, sous une lumière très douce. Tu n'as pas besoin d'un broc. Continue de te le dire."
+        },
+        "groupes": [
+          ["rupture-de-stock", "phaco-pas-cher", "buffle-a-volonte"],
+          ["rupture-de-stock", "phaco-pas-cher", "buffle-a-volonte", "code-barreaux", "baba-bouin"],
+          ["rupture-de-stock", "phaco-pas-cher", "buffle-a-volonte", "code-barreaux", "baba-bouin", "hippopotarte"],
+          [
+            "rupture-de-stock",
+            "phaco-pas-cher",
+            "buffle-a-volonte",
+            "code-barreaux",
+            "baba-bouin",
+            "hippopotarte",
+            "buffle-a-volonte"
+          ]
+        ]
+      }
+    ],
+    "boss": "hyene-bric-a-brac",
+    "sallesBoss": {
+      "id": "grande-savarine.terrier-du-coup-de-coeur-boss",
+      "nom": "La Caisse de Résonance",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 2149, "objets": [{ "objet": "eclat-de-rire", "n": 2 }], "titre": "Les mains dans les poches" },
+    "texte": "Une gueule grande ouverte, avec des râteaux pour dents. Partout, des petits cœurs en carton. Il n'y a rien d'écrit dessus : c'est à toi de trouver une raison."
+  }
+]

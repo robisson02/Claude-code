@@ -119,7 +119,7 @@ function consigne(ctx: ContexteBoss): void {
 
 function greffer(ctx: ContexteBoss, c: Combattant, ou: Case): void {
   const { boss, actions } = ctx, sort = c.sorts.find(s => s.effets.some(b => b.type === 'degats')) ?? c.sorts[0];
-  actions.effet('greffe', { de: ou, vers: [boss.case!], texte: 'Greffe : un morceau de ' + c.nom });
+  actions.effet('greffe-eclair', { de: ou, vers: [boss.case!], texte: 'Greffe : un morceau de ' + c.nom });
   actions.soin(boss.id, pourcent(boss, GREFFE.soin), 'Recousu');
   if (sort) donnerSort(ctx, boss.id, sort);
   defi(ctx, 'sans-greffe', false);
@@ -129,7 +129,7 @@ function livrer(ctx: ContexteBoss): void {
   if (m.livre) return;
   m.livre = true;
   actions.phase(2);
-  actions.effet('livraison', { de: boss.case!, texte: 'Docteur ! Des pièces !' });
+  actions.effet('renfort-livraison', { de: boss.case!, texte: 'Docteur ! Des pièces !' });
   // Livrés loin de lui : à la brigade de les y garder.
   const places = autour(ctx, boss.case!, 9, c => ctx.libre(c) && distance(c, boss.case!) > GREFFE.portee + 1);
   for (let i = 0; i < parBrigade(ctx, LIVRAISON); i++) { const id = actions.invoquer(PIECE, places[i * 2] ?? boss.case!); if (id) m.renforts.push(id); }
@@ -201,7 +201,7 @@ export const frankenprix: MecaniqueBoss = {
   },
   agir(ctx, artisan, action) {
     if (action !== 'place' || !aPrendre(ctx, artisan)) return { ok: false, raison: 'Va à côté du Frankenprix' };
-    ctx.actions.effet('place-prise', { de: copieCase(artisan.case!), vers: [ctx.boss.case!], texte: 'Pousse-toi, c\'est mon tour !' });
+    ctx.actions.effet('bond-place', { de: copieCase(artisan.case!), vers: [ctx.boss.case!], texte: 'Pousse-toi, c\'est mon tour !' });
     echanger(ctx, artisan.id, ctx.boss.id);
     guider(ctx, artisan);
     consigne(ctx);

@@ -6,22 +6,25 @@ import { insecables } from '../lib/textes';
 import { COMMANDES } from '../lib/catalogue';
 import type { BossCasting, InviteCasting, MonstreCasting } from '../lib/casting';
 import { slug } from '../validation/forme';
-import { poidsDuGroupe, POIDS_SEUL } from '../validation/monde';
+import { poidsDuGroupe, POIDS_SEUL, soliditeSeul } from '../validation/monde';
 import { parmi, type Carnet } from './carnet';
 import type { FicheBoss, FicheMonstre } from './fiche';
 import { compilerSort, lireIdee, lireSort } from './sorts';
 
 interface Reglage { v: number; d: number; cm: number; pas: number; ouverture: number; rideau: number; fauxFuyant: number; comportement: ComportementIA }
-/** Ce que chaque rôle change à un monstre normal (V = 1, D = 1). Mêmes ordres de grandeur que les 21 sbires communs. */
+/**
+ * Ce que chaque rôle change à un monstre normal (V = 1, D = 1). Les bêtes sortent à deux ou trois : chacune est moins solide qu'un monstre normal et
+ * frappe plus fort, pour des combats courts où l'on fait attention (réglé avec `npm run simuler` : 4 à 6 manches, 25 à 40 % de Victuailles perdues).
+ */
 export const ROLES: Record<Exclude<RoleMonstre, 'sbire'>, Reglage> = {
-  melee: { v: 1, d: 1, cm: 6, pas: 4, ouverture: 1, rideau: 1, fauxFuyant: 0.5, comportement: 'colle' },
-  tank: { v: 1.4, d: 0.8, cm: 6, pas: 3, ouverture: 0.8, rideau: 1.8, fauxFuyant: 0, comportement: 'colle' },
-  tireur: { v: 0.75, d: 0.85, cm: 6, pas: 3, ouverture: 1.2, rideau: 0, fauxFuyant: 1.5, comportement: 'tire' },
-  embusque: { v: 0.75, d: 1, cm: 6, pas: 4, ouverture: 1.3, rideau: 0.5, fauxFuyant: 2, comportement: 'embusque' },
-  controleur: { v: 0.9, d: 0.85, cm: 6, pas: 3, ouverture: 1, rideau: 0.5, fauxFuyant: 1, comportement: 'tire' },
-  soutien: { v: 0.75, d: 0.75, cm: 6, pas: 4, ouverture: 1.3, rideau: 0, fauxFuyant: 2, comportement: 'soutien' },
-  soigneur: { v: 0.75, d: 0.7, cm: 6, pas: 3, ouverture: 1.1, rideau: 0, fauxFuyant: 1.5, comportement: 'soigne' },
-  invocateur: { v: 0.9, d: 0.8, cm: 6, pas: 3, ouverture: 1, rideau: 0.5, fauxFuyant: 1, comportement: 'invoque' },
+  melee: { v: 0.75, d: 1.3, cm: 6, pas: 4, ouverture: 1, rideau: 1, fauxFuyant: 0.5, comportement: 'colle' },
+  tank: { v: 1, d: 1, cm: 6, pas: 3, ouverture: 0.8, rideau: 1.8, fauxFuyant: 0, comportement: 'colle' },
+  tireur: { v: 0.6, d: 1.1, cm: 6, pas: 3, ouverture: 1.2, rideau: 0, fauxFuyant: 1.5, comportement: 'tire' },
+  embusque: { v: 0.55, d: 1.3, cm: 6, pas: 4, ouverture: 1.3, rideau: 0.5, fauxFuyant: 2, comportement: 'embusque' },
+  controleur: { v: 0.7, d: 1.1, cm: 6, pas: 3, ouverture: 1, rideau: 0.5, fauxFuyant: 1, comportement: 'tire' },
+  soutien: { v: 0.6, d: 1, cm: 6, pas: 4, ouverture: 1.3, rideau: 0, fauxFuyant: 2, comportement: 'soutien' },
+  soigneur: { v: 0.55, d: 0.95, cm: 6, pas: 3, ouverture: 1.1, rideau: 0, fauxFuyant: 1.5, comportement: 'soigne' },
+  invocateur: { v: 0.7, d: 1.05, cm: 6, pas: 3, ouverture: 1, rideau: 0.5, fauxFuyant: 1, comportement: 'invoque' },
   boss: { v: 6.5, d: 1.25, cm: 9, pas: 3, ouverture: 1.2, rideau: 1.5, fauxFuyant: 0, comportement: 'colle' }
 };
 /** Qui craint qui : la Flambée craint l'Eaudace, qui craint l'Éclair, qui craint le Terroir, qui craint le Soufflé, qui craint la Flambée. */
@@ -31,12 +34,15 @@ const borner = (x: number, bas: number, haut: number): number => Math.min(haut, 
 
 export interface Creature { id: string; nom: string; rare?: boolean; role?: RoleMonstre; comportement?: ComportementIA; famille?: string; taille?: number; element?: ElementSort; sorts?: string[] }
 
-function multiplicateurs(role: Exclude<RoleMonstre, 'sbire'>, comportement: ComportementIA, taille: number, rare: boolean): Omit<Reglage, 'comportement'> & { xp: number; ble: number } {
+function multiplicateurs(role: Exclude<RoleMonstre, 'sbire'>, comportement: ComportementIA, taille: number, rare: boolean, niveau: number): Omit<Reglage, 'comportement'> & { xp: number; ble: number } {
   const r = ROLES[role], gros = role === 'boss' ? 0 : taille - 1, m = { v: r.v * borner(1 + 0.3 * gros, 0.85, 1.3), d: r.d, cm: r.cm, pas: r.pas, ouverture: arrondi(r.ouverture * borner(1 - 0.4 * gros, 0.7, 1.3), 0.1), rideau: r.rideau, fauxFuyant: r.fauxFuyant };
   if (taille >= 1.6 && role !== 'boss') m.pas = Math.max(2, m.pas - 1);
   if (comportement === 'immobile') { m.pas = 0; m.v *= 1.15; m.fauxFuyant = 0; }
   if (comportement === 'fuit') { m.fauxFuyant += 1; m.v *= 0.9; m.pas += 1; }
-  if (rare) { m.v = Math.min(2.4, m.v * 1.35); m.d *= 1.1; }
+  // Au début du jeu, un coup d'artisan pèse plus lourd : les bêtes sont un peu plus solides, sinon elles tombent avant d'avoir joué.
+  if (role !== 'boss') m.v *= 1 + 0.3 * borner((20 - niveau) / 15, 0, 1);
+  // Le rare sort seul : il vaut un groupe à lui tout seul.
+  if (rare) { m.v = Math.min(1.9, m.v * 1.8); m.d *= 1.4; }
   m.v = arrondi(m.v); m.d = arrondi(m.d);
   // L'XP paie l'effort : un monstre deux fois plus solide et plus fort rapporte à peu près le double.
   const effort = 0.3 + 0.7 * m.v * m.d;
@@ -50,7 +56,7 @@ export function monterMonstre(m: Creature, f: FicheMonstre, champ: string, o: Op
   const role = (f.role ?? (boss ? 'boss' : m.role) ?? 'melee') as Exclude<RoleMonstre, 'sbire'>, element = (f.element ?? m.element) as Element | undefined;
   if (!ROLES[role]) { k.faute(`${champ}.role`, `rôle inconnu « ${role} »`, parmi(role, Object.keys(ROLES))); return null; }
   if (!element || !CRAINT[element]) { k.faute(`${champ}.element`, `« ${m.nom} » n'a pas d'élément`, boss ? 'Un boss choisit le sien : "element": "F", "E", "T", "S" ou "C".' : 'Le casting ne le dit pas pour un invité : ajoute "element", "role" et "famille".'); return null; }
-  const comportement = f.comportement ?? m.comportement ?? ROLES[role].comportement, taille = f.taille ?? m.taille ?? 1, x = multiplicateurs(role, comportement, taille, !!m.rare);
+  const comportement = f.comportement ?? m.comportement ?? ROLES[role].comportement, taille = f.taille ?? m.taille ?? 1, x = multiplicateurs(role, comportement, taille, !!m.rare, (o.niveaux[0] + o.niveaux[1]) / 2);
   const faible = (f.faible ?? CRAINT[element]) as Element;
   const sorts = (f.sorts ?? []).map((brut, i) => {
     // Le nom et le texte viennent du casting : au même rang, ou sous le même nom.
@@ -140,15 +146,16 @@ function lireGroupe(brut: string, i: number, ids: readonly string[], k: Carnet):
  * Des groupes variés à partir des monstres ordinaires : au moins cinq pour un artisan seul (un à trois monstres, pas trop lourds), puis pour deux,
  * trois et quatre artisans. Chaque monstre y passe, et deux groupes ne se ressemblent pas trop.
  */
-export function composerGroupes(monstres: MonstreDef[], zone: string, forces: string[] | undefined, k: Carnet): GroupeDef[] {
+export function composerGroupes(monstres: MonstreDef[], zone: string, niveau: number, forces: string[] | undefined, k: Carnet): GroupeDef[] {
   const ids = monstres.map(m => m.id);
   if (forces) return forces.map((g, i) => lireGroupe(g, i, ids, k)).filter(g => !!g);
   if (!monstres.length) return [];
   const alea = creerAlea(`groupes/${zone}`), parId = new Map(monstres.map(m => [m.id, m])), poids = (c: string[]) => poidsDuGroupe(c.map(id => parId.get(id)!));
   const usage = new Map(ids.map(id => [id, 0])), pris: GroupeDef[] = [];
   const multi = (n: number, depuis = 0): string[][] => (n === 0 ? [[]] : ids.slice(depuis).flatMap((id, i) => multi(n - 1, depuis + i).map(r => [id, ...r])));
+  const solide = (c: string[]) => c.reduce((s, id) => s + parId.get(id)!.multiplicateurs.victuailles, 0);
   const choisir = (tailles: number[], bas: number, haut: number, combien: number, brigadeMin?: number) => {
-    let l = tailles.flatMap(n => multi(n)).filter(c => { const p = poids(c); return p >= bas && p <= haut && (brigadeMin ? new Set(c).size >= 2 : c.length < 3 || new Set(c).size >= 2); });
+    let l = tailles.flatMap(n => multi(n)).filter(c => { const p = poids(c); return p >= bas && p <= haut && (brigadeMin ? new Set(c).size >= 2 : solide(c) <= soliditeSeul(niveau) && (c.length < 3 || new Set(c).size >= 2)); });
     // Les bêtes d'un même pays sortent en familles différentes : on préfère mélanger, et on fait passer les moins vues.
     for (let n = 0; n < combien && l.length; n++) {
       const note = (c: string[]) => c.reduce((s, id) => s + usage.get(id)!, 0) / c.length + (c.length === 1 ? 0.6 : 0) - new Set(c).size * 0.25 + pris.filter(g => g.composition.every(id => c.includes(id)) && g.composition.length === c.length).length * 5 + alea.suivant() * 0.5;
@@ -158,7 +165,7 @@ export function composerGroupes(monstres: MonstreDef[], zone: string, forces: st
       pris.push({ composition: mieux, poids: brigadeMin ? 3 : mieux.length === 1 ? 1 : 3, ...(brigadeMin ? { brigadeMin } : {}) });
     }
   };
-  choisir([1, 2, 3], POIDS_SEUL * 0.4, POIDS_SEUL * 0.98, 6);
+  choisir([1, 2, 3], POIDS_SEUL * 0.35, POIDS_SEUL * 0.95, 6);
   // Une bête trop lourde à deux sort seule.
   for (const id of ids) if (!usage.get(id)) { pris.push({ composition: [id], poids: 2 }); usage.set(id, 1); }
   choisir([3, 4], POIDS_SEUL * 1.05, POIDS_SEUL * 2.2, 3, 2);

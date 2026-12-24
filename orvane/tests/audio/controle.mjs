@@ -12,10 +12,12 @@ try {
   await page.addInitScript(() => { window.WebSocket = class extends EventTarget { send() { /* sourd */ } close() { /* sourd */ } }; });
   await page.goto(url); erreurs.length = 0;
   await page.waitForFunction(() => window.pret, null, { timeout: 20000 });
-  const m = await page.evaluate(() => window.toutMesurer());
-  for (const s of m) for (const f of s.fautes) fautes.push(`${s.nom} : ${f}`);
-  console.log(`${m.length} bruitages`);
-  for (const [k, quoi] of [['duree', 'durée (s)'], ['crete', 'crête'], ['debut', 'premier échantillon'], ['fin', 'dernier échantillon'], ['force', 'force (dB)'], ['centre', 'centre de gravité (Hz)']]) console.log(`  ${quoi.padEnd(24)} ${etendue(m, k)}`);
+  // Chaque touche est aussi rendue vingt fois : le ramasse-miettes du navigateur a déjà coupé des échos, une fois sur trente.
+  for (const [quoi, m] of [['bruitages', await page.evaluate(() => window.toutMesurer())], ['touches des fonds', await page.evaluate(() => window.mesurerTouches(20))]]) {
+    for (const s of m) for (const f of s.fautes) fautes.push(`${s.nom} : ${f}`);
+    console.log(`${m.length} ${quoi}`);
+    for (const [k, titre] of [['duree', 'durée (s)'], ['crete', 'crête'], ['debut', 'premier échantillon'], ['fin', 'dernier échantillon'], ['force', 'force (dB)'], ['centre', 'centre de gravité (Hz)']]) console.log(`  ${titre.padEnd(24)} ${etendue(m, k)}`);
+  }
   if (option('image')) writeFileSync(option('image'), Buffer.from(await page.evaluate(() => window.planche.toDataURL('image/png').split(',')[1]), 'base64'));
   if (process.argv.includes('--longs')) {
     for (const [genre, rendre, noms] of await page.evaluate(() => [['nappe', 'rendreNappe', window.musiques], ['fond', 'rendreLit', window.fonds]])) for (const nom of noms) {

@@ -49,10 +49,10 @@
           "texte": "Derrière le rideau, une grosse voix compte jusqu'à huit, puis recommence. On ne lui a jamais appris neuf."
         },
         "groupes": [
-          ["automate-de-caisse", "etoile-de-merguez", "bulutin"],
-          ["automate-de-caisse", "etoile-de-merguez", "bulutin", "etoile-de-merguez", "tourteau-pilleur"],
-          ["automate-de-caisse", "etoile-de-merguez", "bulutin", "etoile-de-merguez", "tourteau-pilleur", "bulutin"],
-          ["automate-de-caisse", "etoile-de-merguez", "bulutin", "etoile-de-merguez", "tourteau-pilleur", "bulutin", "bar-bare"]
+          ["automate-de-caisse", "etoile-de-merguez", "etoile-de-merguez"],
+          ["automate-de-caisse", "etoile-de-merguez", "etoile-de-merguez", "bulutin", "tourteau-pilleur"],
+          ["automate-de-caisse", "etoile-de-merguez", "etoile-de-merguez", "bulutin", "tourteau-pilleur", "bulutin"],
+          ["automate-de-caisse", "etoile-de-merguez", "etoile-de-merguez", "bulutin", "tourteau-pilleur", "bulutin", "bar-bare"]
         ]
       }
     ],

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "vanillier-nu-pieds",
+    "nom": "Vanillier nu-pieds",
+    "metier": "bucheron",
+    "niveau": 83,
+    "objet": "vanille-nu-pieds",
+    "dessin": "vanillier-nu-pieds",
+    "repousse": 330,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "branche-a-pain-de-singe",
+    "nom": "Branche à pain de singe",
+    "metier": "cueilleur",
+    "niveau": 85,
+    "objet": "pain-de-singe",
+    "dessin": "branche-a-pain-de-singe",
+    "repousse": 330,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "touffe-de-mil-excuses",
+    "nom": "Touffe de mil-excuses",
+    "metier": "moissonneur",
+    "niveau": 87,
+    "objet": "mil-excuses",
+    "dessin": "touffe-de-mil-excuses",
+    "repousse": 340,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "rocher-de-sucre-candide",
+    "nom": "Rocher de sucre candide",
+    "metier": "saunier",
+    "niveau": 89,
+    "objet": "sucre-candide",
+    "dessin": "rocher-de-sucre-candide",
+    "repousse": 340,
+    "quantite": [1, 3]
+  }
+]

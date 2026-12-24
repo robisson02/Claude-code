@@ -35,7 +35,8 @@ const loin = (a: Case, b: Case): number => Math.abs(a[0] - b[0]) + Math.abs(a[1]
 interface GroupeVu { etat: EtatGroupe; pions: Pion[]; maison: Case; rayon: number; prochain: number }
 interface HabitantVu { def: PnjDef; pion: Pion; case: Case; regard: Direction }
 interface RecolteVue { uid: string; objet: Objet; pleine: boolean; case: Case; dessin: Case }
-interface PassageVu { def: PassageDef; case: Case; acces: Case; possible: boolean; raison?: string; objet: Objet | null }
+/** `decor` : la porte est déjà dessinée dans le décor de la carte ; c'est lui que le doigt vise. */
+interface PassageVu { def: PassageDef; case: Case; acces: Case; possible: boolean; raison?: string; objet: Objet | null; decor?: Phaser.GameObjects.Image }
 
 export class Exploration implements Tenant {
   carte: CarteJouable | null = null;
@@ -183,7 +184,10 @@ export class Exploration implements Tenant {
     const porte = D.zone(carte.zone).biome.decors.find(d => d.usage === 'donjon')?.id;
     return monde.passages(jeu.compte, carte.id).map(q => {
       const nom = q.passage.moyen === 'porte' && this.versDonjon(q.passage) && porte && image(porte) ? porte : DESSINS[q.passage.moyen], im = nom ? image(nom) : undefined;
-      return { def: q.passage, case: q.case, acces: q.acces, possible: q.possible, raison: q.raison, objet: im ? vue.poser(im, q.case, { k: 0, hauteur: Math.min(im.h / 3.2, 170) }) : null };
+      const vu = { def: q.passage, case: q.case, acces: q.acces, possible: q.possible, raison: q.raison };
+      const decor = nom ? vue.decors.find(({ pose: { id, case: [x, y], emprise: [l, h] } }) => id === nom && q.case[0] <= x && q.case[0] > x - l && q.case[1] <= y && q.case[1] > y - h) : undefined;
+      if (decor) return { ...vu, objet: null, decor: decor.image };
+      return { ...vu, objet: im ? vue.poser(im, q.case, { k: 0, hauteur: Math.min(im.h / 3.2, 170) }) : null };
     });
   }
   private versDonjon(d: PassageDef): string | null { return D.tout.donjons.find(x => x.salles.some(s => s.carte.id === d.vers) || x.sallesBoss.id === d.vers)?.id ?? null; }
@@ -270,8 +274,10 @@ export class Exploration implements Tenant {
     this.occupe = true;
     let la: Case | undefined;
     try {
-      const v = monde.carte(vers), porte = v.sorties.find(s => s.vers === this.carte!.id) ?? v.sorties.find(s => s.bord === OPPOSE[bord]), axe = bord === 'N' || bord === 'S' ? 0 : 1;
-      la = porte?.cases.slice().sort((a, b) => Math.abs(a[axe] - c[axe]) - Math.abs(b[axe] - c[axe]))[0];
+      const v = monde.carte(vers), porte = v.sorties.find(s => s.vers === this.carte!.id && s.bord === OPPOSE[bord]) ?? v.sorties.find(s => s.vers === this.carte!.id) ?? v.sorties.find(s => s.bord === OPPOSE[bord]);
+      // Les cases des deux bords se correspondent rang par rang : on ressort en face de l'endroit d'où l'on vient
+      const rang = this.carte.sorties.find(s => s.bord === bord)?.cases.findIndex(q => memes(q, c)) ?? 0;
+      la = porte?.cases[Math.max(0, Math.min(rang, porte.cases.length - 1))];
     } catch (e) { console.error('[exploration] voisine illisible', vers, e); }
     const r = systeme.arriver(jeu.compte, { carte: vers, ...(la ? { case: la } : {}), regard: ENTREE[OPPOSE[bord]], moyen: 'marche' });
     this.occupe = false;
@@ -354,10 +360,11 @@ export class Exploration implements Tenant {
     const h = v.pionEn(m.x, m.y, marge, q => q !== this.moi && !this.suiveurs.includes(q));
     if (h?.id.startsWith('pnj:')) return { habitant: this.habitants.get(h.id.slice(4)), case: c };
     if (h?.id.startsWith('g:')) { const g = [...this.groupes.values()].find(x => x.pions.includes(h)); if (g) return { groupe: g, case: c }; }
-    const dans = (o: Objet | null | undefined): boolean => { if (!o) return false; const b = o.image.getBounds(); return m.x > b.x - marge && m.x < b.right + marge && m.y > b.y - marge && m.y < b.bottom + marge; };
+    const dans = (o: Pick<Objet, 'image'> | null | undefined): boolean => { if (!o) return false; const b = o.image.getBounds(); return m.x > b.x - marge && m.x < b.right + marge && m.y > b.y - marge && m.y < b.bottom + marge; };
     const recolte = [...this.recoltes.values()].filter(r => (c && memes(r.dessin, c)) || dans(r.objet)).sort((a, b) => b.objet.image.depth - a.objet.image.depth)[0];
     if (recolte && (recolte.pleine || (c && memes(recolte.dessin, c)))) return { recolte, case: c };
-    const passage = this.passages.filter(q => (c && (memes(q.case, c) || memes(q.acces, c))) || dans(q.objet)).sort((a, b) => (b.objet?.image.depth ?? 0) - (a.objet?.image.depth ?? 0))[0];
+    const image = (q: PassageVu) => q.objet?.image ?? q.decor;
+    const passage = this.passages.filter(q => (c && (memes(q.case, c) || memes(q.acces, c))) || dans(q.objet ?? (q.decor && { image: q.decor }))).sort((a, b) => (image(b)?.depth ?? 0) - (image(a)?.depth ?? 0))[0];
     return passage ? { passage, case: c } : { case: c };
   }
 

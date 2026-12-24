@@ -121,57 +121,43 @@
   "rares": ["condor-bleu"],
   "groupes": [
     { "composition": ["jambon-dissant", "coyotelette"], "poids": 3 },
-    { "composition": ["andouille-fripouille", "boudin-constrictor"], "poids": 3 },
-    { "composition": ["rosette-roquette", "rosette-roquette"], "poids": 3 },
     { "composition": ["rosette-roquette", "andouille-fripouille", "boudin-constrictor"], "poids": 3 },
-    { "composition": ["jambon-dissant", "jambon-dissant"], "poids": 3 },
-    { "composition": ["coyotelette", "coyotelette"], "poids": 3 },
+    { "composition": ["andouille-fripouille", "coyotelette"], "poids": 3 },
+    { "composition": ["rosette-roquette", "jambon-dissant"], "poids": 3 },
+    { "composition": ["boudin-constrictor", "boudin-constrictor"], "poids": 3 },
+    { "composition": ["rosette-roquette", "andouille-fripouille", "andouille-fripouille"], "poids": 3 },
+    { "composition": ["jambon-dissant", "jambon-dissant", "coyotelette"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["rosette-roquette", "coyotelette", "boudin-constrictor"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["rosette-roquette", "andouille-fripouille", "jambon-dissant", "coyotelette"], "poids": 3, "brigadeMin": 2 },
     {
-      "composition": ["andouille-fripouille", "jambon-dissant", "boudin-constrictor", "boudin-constrictor"],
+      "composition": ["rosette-roquette", "andouille-fripouille", "jambon-dissant", "coyotelette", "boudin-constrictor"],
       "poids": 3,
-      "brigadeMin": 2
-    },
-    { "composition": ["rosette-roquette", "rosette-roquette", "andouille-fripouille", "coyotelette"], "poids": 3, "brigadeMin": 2 },
-    {
-      "composition": ["andouille-fripouille", "coyotelette", "boudin-constrictor", "boudin-constrictor"],
-      "poids": 3,
-      "brigadeMin": 2
+      "brigadeMin": 3
     },
     {
-      "composition": ["rosette-roquette", "jambon-dissant", "jambon-dissant", "jambon-dissant", "coyotelette"],
+      "composition": ["andouille-fripouille", "coyotelette", "boudin-constrictor", "boudin-constrictor", "boudin-constrictor"],
       "poids": 3,
       "brigadeMin": 3
     },
     {
       "composition": [
+        "rosette-roquette",
+        "rosette-roquette",
+        "rosette-roquette",
         "andouille-fripouille",
-        "andouille-fripouille",
-        "andouille-fripouille",
-        "andouille-fripouille",
+        "jambon-dissant",
         "coyotelette"
-      ],
-      "poids": 3,
-      "brigadeMin": 3
-    },
-    {
-      "composition": [
-        "rosette-roquette",
-        "rosette-roquette",
-        "rosette-roquette",
-        "coyotelette",
-        "boudin-constrictor",
-        "boudin-constrictor"
       ],
       "poids": 3,
       "brigadeMin": 4
     },
     {
       "composition": [
+        "andouille-fripouille",
         "jambon-dissant",
         "jambon-dissant",
         "jambon-dissant",
         "coyotelette",
-        "boudin-constrictor",
         "boudin-constrictor"
       ],
       "poids": 3,

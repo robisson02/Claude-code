@@ -3,9 +3,9 @@
 import * as Phaser from 'phaser';
 import { CADRES, FORMES, creerFormes } from './formes';
 
-type Contexte = Phaser.Renderer.WebGL.DrawingContext;
-type Rendu = Phaser.Renderer.WebGL.WebGLRenderer;
-type TextureGL = Phaser.Renderer.WebGL.Wrappers.WebGLTextureWrapper;
+export type Contexte = Phaser.Renderer.WebGL.DrawingContext;
+export type Rendu = Phaser.Renderer.WebGL.WebGLRenderer;
+export type TextureGL = Phaser.Renderer.WebGL.Wrappers.WebGLTextureWrapper;
 
 /**
  * PEINT : l'image, teintée. LUEUR : de la lumière en plus (`sombre` = part d'opacité gardée, 0 à 255). MATIERE : du gris vers une couleur, de `sombre` à `teinte`.
@@ -86,16 +86,26 @@ class Crayon {
 const crayon = new Crayon();
 export type { Crayon };
 
-/** Une feuille : un seul objet dans la liste d'affichage, qui se dessine au crayon. Invisible quand elle est vide : elle ne coûte alors rien. */
-export abstract class Feuille {
+/** Un seul objet dans la liste d'affichage, qui se dessine lui-même. Caché quand il n'a rien à montrer : il ne coûte alors rien. */
+export abstract class Porteur {
   protected readonly porteur: Phaser.GameObjects.Image;
-  constructor(readonly scene: Phaser.Scene, profondeur: number, atlas = 'atlas:effets') {
+  constructor(readonly scene: Phaser.Scene, profondeur: number) {
     creerFormes(scene);
-    const formes = scene.textures.get(FORMES), peintes = scene.textures.get(scene.textures.exists(atlas) ? atlas : FORMES);
     this.porteur = scene.add.image(0, 0, FORMES, 'halo').setDepth(profondeur).setVisible(false);
-    this.porteur.addRenderStep((r, _o, ctx) => { const c = ctx as Contexte; if (c.camera) this.tracer(crayon.ouvrir(r as Rendu, c, formes.source[0]!.glTexture!, peintes.source[0]!.glTexture!)); }, 0);
+    this.porteur.addRenderStep((r, _o, ctx) => { const c = ctx as Contexte; if (c.camera) this.dessiner(r as Rendu, c); }, 0);
   }
-  protected abstract tracer(c: Crayon): void;
+  protected abstract dessiner(r: Rendu, ctx: Contexte): void;
   montrer(oui: boolean): void { if (this.porteur.visible !== oui) this.porteur.setVisible(oui); }
   detruire(): void { this.porteur.destroy(); }
+}
+
+/** Une feuille, qui se remplit au crayon : formes calculées et images peintes d'un atlas. */
+export abstract class Feuille extends Porteur {
+  private readonly formes: Phaser.Textures.Texture; private readonly peintes: Phaser.Textures.Texture;
+  constructor(scene: Phaser.Scene, profondeur: number, atlas = 'atlas:effets') {
+    super(scene, profondeur);
+    this.formes = scene.textures.get(FORMES); this.peintes = scene.textures.get(scene.textures.exists(atlas) ? atlas : FORMES);
+  }
+  protected abstract tracer(c: Crayon): void;
+  protected dessiner(r: Rendu, ctx: Contexte): void { this.tracer(crayon.ouvrir(r, ctx, this.formes.source[0]!.glTexture!, this.peintes.source[0]!.glTexture!)); }
 }

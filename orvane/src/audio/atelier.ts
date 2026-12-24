@@ -90,6 +90,8 @@ const ondes = new WeakMap<BaseAudioContext, Map<string, PeriodicWave>>();
 
 export class Atelier {
   readonly alea: Alea;
+  /** Tirage à part, pour le bruit des coups. */
+  private readonly contacts: Alea;
   /** Tout ce qui n'a pas de destination arrive ici. */
   readonly sortie: GainNode;
   private readonly bout: BiquadFilterNode;
@@ -98,7 +100,7 @@ export class Atelier {
   private readonly sources: AudioNode[] = [];
 
   constructor(readonly ctx: BaseAudioContext, graine: string, readonly stereo = false) {
-    this.alea = creerAlea(graine);
+    this.alea = creerAlea(graine); this.contacts = creerAlea(`${graine} contact`);
     this.sortie = ctx.createGain();
     this.bout = ctx.createBiquadFilter();
     this.bout.type = 'highpass'; this.bout.frequency.value = 38; this.bout.Q.value = -3;
@@ -237,22 +239,32 @@ export class Atelier {
   /** Frapper un corps : chaque mode est une sinusoïde amortie, plus le bruit bref du contact.
    *  `duree` : tient plus ou moins longtemps ; `eclat` : aigus plus ou moins forts ; `contact` : dureté de la mailloche. */
   frappe(matiere: Matiere, c: { t?: number; f?: number; g?: number; duree?: number; eclat?: number; contact?: number; pan?: number; vers?: AudioNode } = {}): void { this.plus(() => this.frapper(matiere, c)); }
-  /** Les modes sont calculés ici, pas confiés à des oscillateurs : trois fois moins de nœuds à créer, et surtout à détruire (le
-   *  ramasse-miettes du navigateur les détruit par milliers, d'un seul coup). */
+  /** Tout le coup est calculé en un seul signal, sans oscillateur ni filtre : cinq fois moins de nœuds à créer, et surtout à détruire
+   *  (le ramasse-miettes du navigateur les détruit par milliers, d'un seul coup, et l'image saute). */
   private *frapper(matiere: Matiere, c: Parameters<Atelier['frappe']>[1] & object): Generator<void, void> {
-    const { ctx } = this, sr = ctx.sampleRate, m = MATIERES[matiere], g = c.g ?? 1, f = c.f ?? m.f, eclat = c.eclat ?? 1, dest = c.vers ?? this.sortie, debut = Math.round((c.t ?? 0) * sr), reste = 'length' in ctx ? (ctx as OfflineAudioContext).length - debut : Infinity;
-    let sortie: AudioNode = dest;
-    if (c.pan && this.stereo) { const p = ctx.createStereoPanner(); p.pan.value = c.pan; p.connect(dest); sortie = p; }
+    const { ctx } = this, sr = ctx.sampleRate, m = MATIERES[matiere], g = c.g ?? 1, f = c.f ?? m.f, eclat = c.eclat ?? 1, dest = c.vers ?? this.sortie, debut = Math.round((c.t ?? 0) * sr);
     const modes = m.modes.map(([rapport, force, tient], i) => ({ w: (2 * Math.PI * f * this.environ(rapport, m.ecart)) / sr, v: g * this.environ(force, 0.12) * eclat ** (i / 2), n: tient * (c.duree ?? 1) * sr })).filter(o => o.w < 0.9 * Math.PI && o.v >= 0.002);
-    const [fc, rc, gc] = m.contact, k = c.contact ?? 1, x = new Float32Array(Math.max(1, Math.min(reste, Math.ceil(Math.max(0, ...modes.map(o => o.n)) * 7))));
+    const [fc, rc, gc] = m.contact, contact = g * gc * (c.contact ?? 1), montee = 0.0006 * sr, nc = contact > 0 ? Math.ceil(montee + rc * 7 * sr) : 0;
+    const x = new Float32Array(Math.max(1, Math.min('length' in ctx ? (ctx as OfflineAudioContext).length - debut : Infinity, Math.ceil(Math.max(nc, ...modes.map(o => o.n * 7))))));
     for (const { w, v, n } of modes) {
       const q = Math.exp(-1 / n), a = 2 * q * Math.cos(w), b = q * q;
       let y = 0, z = v * q * Math.sin(w);
       for (const [de, fin] of paquets(0, Math.min(x.length, Math.ceil(n * 7)))) { for (let i = de; i < fin; i++) { x[i]! += y; const u = a * z - b * y; y = z; z = u; } yield; }
     }
+    if (nc) {
+      // Le contact : un souffle de quelques millisecondes dans un filtre étroit, aux formules du navigateur.
+      const bande = Math.min(fc * eclat ** 0.5, 8000), w = (2 * Math.PI * bande) / sr, al = Math.sin(w) / 1.6, b = al / (1 + al), a1 = (-2 * Math.cos(w)) / (1 + al), a2 = (1 - al) / (1 + al), q = Math.exp(-1 / (rc * sr));
+      const v = contact * (0.35 * Math.sqrt(3)) * Math.min(30, 1.4 / reste('blanc', [['bandpass', bande, 0.8]], sr));
+      for (let i = 0, e = v, u1 = 0, u2 = 0, y1 = 0, y2 = 0; i < Math.min(nc, x.length); i++) {
+        if (i > montee) e *= q;
+        const u = (this.contacts.suivant() * 2 - 1) * (i < montee ? (v * i) / montee : e), y = b * (u - u2) - a1 * y1 - a2 * y2;
+        u2 = u1; u1 = u; y2 = y1; y1 = y; x[i]! += y;
+      }
+      yield;
+    }
     const s = this.tenir(ctx.createBufferSource()), tampon = ctx.createBuffer(1, x.length, sr);
-    tampon.copyToChannel(x, 0); s.buffer = tampon; s.connect(sortie); s.start(debut / sr);
-    if (gc * k > 0) this.bruit({ t: c.t, g: g * gc * k, a: 0.0006, r: rc, filtres: [['bandpass', Math.min(fc * eclat ** 0.5, 8000), 0.8]], vers: sortie });
+    tampon.copyToChannel(x, 0); s.buffer = tampon; s.start(debut / sr);
+    if (c.pan && this.stereo) { const p = ctx.createStereoPanner(); p.pan.value = c.pan; s.connect(p); p.connect(dest); } else s.connect(dest);
   }
 
   /** Égrener : `n` petits grains au hasard sur la durée `d`. Genres : sec (craquement), bulle (goutte, plus aiguë en mourant),

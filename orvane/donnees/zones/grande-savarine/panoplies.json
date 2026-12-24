@@ -1,0 +1,33 @@
+[
+  {
+    "id": "panoplie-du-baba-cool",
+    "nom": "Panoplie du Baba-Cool",
+    "niveau": 89,
+    "pieces": [
+      "bandeau-de-baba",
+      "gilet-a-frangipanes",
+      "medaille-peace-tache",
+      "anneau-nanas",
+      "ceinture-cool-is",
+      "sandaloukoums"
+    ],
+    "bonus": {
+      "2": { "E": 8, "remontant": 2 },
+      "3": { "E": 16, "remontant": 4 },
+      "4": { "E": 23, "remontant": 6 },
+      "5": { "E": 31, "remontant": 8 },
+      "6": { "E": 39, "remontant": 10, "pas": 1 }
+    }
+  },
+  {
+    "id": "panoplie-du-fou-rire",
+    "nom": "Panoplie du Fou-Rire",
+    "niveau": 89,
+    "pieces": ["arrosoir-d-ete", "veste-coince-la-bulle", "reveil-en-sautoir", "pelle-mele"],
+    "bonus": {
+      "2": { "C": 4, "coupDeMaitre": 1 },
+      "3": { "C": 8, "coupDeMaitre": 1 },
+      "4": { "C": 12, "coupDeMaitre": 1, "cm": 1 }
+    }
+  }
+]

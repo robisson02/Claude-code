@@ -17,10 +17,10 @@
           "texte": "Essuie tes sabots. Le paillasson a déjà été mangé, mais c'est le geste qui compte."
         },
         "groupes": [
-          ["lot-de-trois", "mie-tron", "mie-graine"],
-          ["lot-de-trois", "mie-tron", "mie-graine", "croque-monsieur"],
-          ["lot-de-trois", "mie-tron", "mie-graine", "croque-monsieur", "pain-perdu"],
-          ["lot-de-trois", "mie-tron", "mie-graine", "croque-monsieur", "pain-perdu", "croque-monsieur"]
+          ["lot-de-trois", "croque-monsieur"],
+          ["lot-de-trois", "croque-monsieur", "croque-monsieur", "pain-perdu"],
+          ["lot-de-trois", "croque-monsieur", "croque-monsieur", "pain-perdu"],
+          ["lot-de-trois", "croque-monsieur", "croque-monsieur", "pain-perdu", "pain-perdu"]
         ]
       },
       {
@@ -33,10 +33,10 @@
           "texte": "Un étage de manches, un étage de poches, un étage de trous. On monte, on monte, et on ne trouve pas sa taille."
         },
         "groupes": [
-          ["promo-flash", "grumeau", "pain-perdu"],
-          ["promo-flash", "grumeau", "pain-perdu", "mie-tron"],
-          ["promo-flash", "grumeau", "pain-perdu", "mie-tron", "mie-graine"],
-          ["promo-flash", "grumeau", "pain-perdu", "mie-tron", "mie-graine", "lot-de-trois"]
+          ["promo-flash", "mie-tron", "mie-graine"],
+          ["promo-flash", "mie-tron", "mie-graine", "mie-tron"],
+          ["promo-flash", "mie-tron", "mie-graine", "mie-tron", "mie-graine"],
+          ["promo-flash", "mie-tron", "mie-graine", "mie-tron", "mie-graine", "promo-flash"]
         ]
       },
       {
@@ -49,10 +49,10 @@
           "texte": "« Servez-vous », dit l'étiquette. Quelqu'un l'a prise au mot."
         },
         "groupes": [
-          ["marge-arriere", "pain-perdu", "mie-graine"],
-          ["marge-arriere", "pain-perdu", "mie-graine", "pain-perdu", "lot-de-trois"],
-          ["marge-arriere", "pain-perdu", "mie-graine", "pain-perdu", "lot-de-trois", "promo-flash"],
-          ["marge-arriere", "pain-perdu", "mie-graine", "pain-perdu", "lot-de-trois", "promo-flash", "croque-monsieur"]
+          ["marge-arriere", "mie-tron", "pain-perdu"],
+          ["marge-arriere", "mie-tron", "pain-perdu", "pain-perdu", "lot-de-trois"],
+          ["marge-arriere", "mie-tron", "pain-perdu", "pain-perdu", "lot-de-trois", "promo-flash"],
+          ["marge-arriere", "mie-tron", "pain-perdu", "pain-perdu", "lot-de-trois", "promo-flash", "croque-monsieur"]
         ]
       }
     ],

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "grande-savarine.liberee",
+    "nom": "Un goûter sans ticket",
+    "categorie": "monde",
+    "texte": "Libère la zone « La Grande Savarine ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "grande-savarine" }
+  },
+  {
+    "id": "grande-savarine.bestiaire",
+    "nom": "Tous vus de face",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « La Grande Savarine », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "gnou-gat",
+        "hippopotarte",
+        "phaco-pas-cher",
+        "buffle-a-volonte",
+        "baba-bouin",
+        "elephondant",
+        "hyene-bric-a-brac"
+      ]
+    }
+  },
+  {
+    "id": "grande-savarine.defi-1",
+    "nom": "Juste pour les yeux",
+    "categorie": "donjon",
+    "texte": "Vaincre la Hyène-Bric-à-Brac sans ramasser un seul coup de cœur.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "terrier-du-coup-de-coeur", "defi": "juste-pour-les-yeux" }
+  },
+  {
+    "id": "grande-savarine.defi-2",
+    "nom": "Allez, un dernier",
+    "categorie": "donjon",
+    "texte": "Craquer six fois dans le même combat, et gagner quand même.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "terrier-du-coup-de-coeur", "defi": "allez-un-dernier" }
+  },
+  {
+    "id": "grande-savarine.defi-3",
+    "nom": "Rire jaune",
+    "categorie": "donjon",
+    "texte": "Quand son premier fou rire éclate, aucun de ses petits n'est à trois cases d'elle ou moins.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "terrier-du-coup-de-coeur", "defi": "rire-jaune" }
+  },
+  {
+    "id": "grande-savarine.cartes",
+    "nom": "Regarder sans toucher",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « La Grande Savarine ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "grande-savarine.piste-de-vanille-part",
+        "grande-savarine.case-depart",
+        "grande-savarine.reserve-naturelle",
+        "grande-savarine.safari-golo",
+        "grande-savarine.ouaga-doux-gout",
+        "grande-savarine.plaine-du-sirop-co",
+        "grande-savarine.kili-mange-gateau",
+        "grande-savarine.mare-menthe-a-l-eau",
+        "grande-savarine.tohu-baba"
+      ]
+    }
+  },
+  {
+    "id": "grande-savarine.panoplie",
+    "nom": "En rester baba",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Baba-Cool.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-du-baba-cool" }
+  },
+  {
+    "id": "grande-savarine.chapitre",
+    "nom": "Marabout du compte",
+    "categorie": "quete",
+    "texte": "Termine « Rira bien qui rira le dessert ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert" }
+  }
+]

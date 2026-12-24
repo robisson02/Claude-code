@@ -1,0 +1,138 @@
+[
+  {
+    "id": "hyene-bric-a-brac",
+    "nom": "La Hyène-Bric-à-Brac",
+    "zone": "grande-savarine",
+    "niveaux": [89, 89],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "hyene",
+    "multiplicateurs": { "victuailles": 6, "degats": 2.2 },
+    "cm": 9,
+    "pas": 5,
+    "ouverture": 1.2,
+    "rideau": 1,
+    "fauxFuyant": 2,
+    "conservation": { "S": 15, "F": -10 },
+    "sorts": [
+      {
+        "id": "hyene-bric-a-brac.coup-de-tiroir",
+        "nom": "Coup de tiroir",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1 }, { "type": "pousse", "cases": 1 }],
+        "texte": "Le tiroir s'ouvre d'un coup, pile à hauteur de genou.",
+        "icone": "charge"
+      },
+      {
+        "id": "hyene-bric-a-brac.vide-grenier",
+        "nom": "Vide-grenier",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 5, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.8 }],
+        "texte": "Elle lance ce qui lui tombe sous la patte. Aujourd'hui : une théière, une raquette, un nain.",
+        "icone": "cri"
+      },
+      {
+        "id": "hyene-bric-a-brac.rire-en-coin",
+        "nom": "Rire en coin",
+        "niveau": 1,
+        "element": "S",
+        "cm": 2,
+        "rayon": { "min": 1, "max": 4, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 3,
+        "relanceInitiale": 0,
+        "maitre": 0,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "retire", "quoi": "pas", "n": 1 }, { "type": "etat", "etat": "ramolli", "tours": 2 }],
+        "texte": "Un petit rire de gorge. Tes genoux se demandent ce qu'ils ont fait de drôle.",
+        "priorite": 2,
+        "icone": "crachat"
+      }
+    ],
+    "butin": [
+      { "objet": "eclat-de-rire", "taux": 100, "n": [2, 3] },
+      { "objet": "arrosoir-d-ete", "taux": 12 },
+      { "objet": "veste-coince-la-bulle", "taux": 12 },
+      { "objet": "reveil-en-sautoir", "taux": 12 },
+      { "objet": "pelle-mele", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "hyene-bric-a-brac",
+    "taille": 1.7,
+    "repliques": ["Regarde. Touche. Craque.", "Tu n'en avais pas besoin ? Et alors ?", "Hi hi hi… ding !"],
+    "texte": "Elle dort sur un tas de réveils, de paniers et de chaises pliantes, et elle sait où est chaque chose. Quand elle rit, on entend la monnaie.",
+    "mecanique": "hyene-bric-a-brac",
+    "titre": "La Ricaneuse-Enregistreuse",
+    "affiche": "hyene-bric-a-brac",
+    "gardes": [{ "monstre": "baba-bouin", "n": [0, 0, 1, 1] }, { "monstre": "gnou-gat", "n": [0, 0, 0, 1] }],
+    "phases": [
+      {
+        "nom": "Vide-terrier",
+        "annonce": "Des rubans rouges brillent partout dans le fouillis.",
+        "texte": "Un coup de cœur apparaît près de toi : finis ton tour à côté, et tu craques. Au fou rire, toute la meute charge celui qui a le plus craqué."
+      },
+      {
+        "nom": "Dernier passage en caisse",
+        "annonce": "Elle rit si fort que tout le tas s'écroule !",
+        "texte": "Un fou rire toutes les 2 manches, un coup de cœur de plus, et un petit de plus à chaque achat. Quand la meute charge, sa mère est seule : frappe-la."
+      }
+    ],
+    "conseils": [
+      "Quand la meute charge, elle laisse sa mère toute seule : emmène les petits loin d'elle, puis frappe.",
+      "Si personne n'a craqué depuis le dernier fou rire, elle s'étrangle toute seule et perd son tour.",
+      "Tes attaques de zone touchent la mère et les petits d'un coup. Et ce qu'ils prennent pour elle les use aussi."
+    ],
+    "defis": [
+      {
+        "id": "juste-pour-les-yeux",
+        "nom": "Juste pour les yeux",
+        "texte": "Vaincre la Hyène-Bric-à-Brac sans ramasser un seul coup de cœur.",
+        "condition": { "type": "mecanique", "cle": "juste-pour-les-yeux" }
+      },
+      {
+        "id": "allez-un-dernier",
+        "nom": "Allez, un dernier",
+        "texte": "Craquer six fois dans le même combat, et gagner quand même.",
+        "condition": { "type": "mecanique", "cle": "allez-un-dernier" }
+      },
+      {
+        "id": "rire-jaune",
+        "nom": "Rire jaune",
+        "texte": "Quand son premier fou rire éclate, aucun de ses petits n'est à trois cases d'elle ou moins.",
+        "condition": { "type": "mecanique", "cle": "rire-jaune" }
+      }
+    ]
+  }
+]

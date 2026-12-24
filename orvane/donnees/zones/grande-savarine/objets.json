@@ -1,0 +1,428 @@
+[
+  {
+    "id": "corne-de-nougat",
+    "nom": "Corne de nougat",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 86,
+    "prix": 170,
+    "texte": "Elle colle aux dents. Surtout quand elle arrive vite.",
+    "icone": { "forme": "corne", "couleurs": ["#F5E9D2", "#B9D08B"] }
+  },
+  {
+    "id": "fond-de-culotte-brisee",
+    "nom": "Fond de culotte brisée",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 86,
+    "prix": 170,
+    "texte": "Pâte brisée, bien tassée. Il faut dire qu'il y passait ses journées.",
+    "icone": { "forme": "tarte", "couleurs": ["#D9A45B", "#B5473A"] }
+  },
+  {
+    "id": "defense-bradee",
+    "nom": "Défense bradée",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 86,
+    "prix": 170,
+    "texte": "Moins chère que la vraie. C'est la vraie.",
+    "icone": { "forme": "croc", "couleurs": ["#F4EBD8", "#C49A5A"] }
+  },
+  {
+    "id": "nappe-de-buffle",
+    "nom": "Nappe de buffle",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 86,
+    "prix": 170,
+    "texte": "Tachée à chaque repas. En la lisant de gauche à droite, on a tous les menus de l'année.",
+    "icone": { "forme": "tissu", "couleurs": ["#FBF6EA", "#B5302B"] }
+  },
+  {
+    "id": "queue-de-baba",
+    "nom": "Queue de baba",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 86,
+    "prix": 170,
+    "texte": "Elle goutte. Elle a toujours goutté. On ne pose plus la question.",
+    "icone": { "forme": "queue", "couleurs": ["#D48A32", "#FFF4DE"] }
+  },
+  {
+    "id": "coeur-d-elephondant",
+    "nom": "Cœur d'éléphondant",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 89,
+    "prix": 540,
+    "texte": "Encore tiède. Il se souvient de tout, et il te pardonne presque.",
+    "icone": { "forme": "chocolat", "couleurs": ["#4A2416", "#8C4B22"] }
+  },
+  {
+    "id": "eclat-de-rire",
+    "nom": "Éclat de rire",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 89,
+    "prix": 1070,
+    "texte": "Il fait « tching » quand on le secoue. Personne ne se rappelle ce qui était si drôle.",
+    "icone": { "forme": "gemme", "couleurs": ["#F2C14E", "#8FD3D1"] }
+  },
+  {
+    "id": "vanille-nu-pieds",
+    "nom": "Vanille-nu-pieds",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 83,
+    "prix": 80,
+    "texte": "Elle n'a jamais voulu de chaussures. Pour le reste, elle a très bon goût.",
+    "icone": { "forme": "gousse", "couleurs": ["#2E1D16", "#C9A36A"] }
+  },
+  {
+    "id": "pain-de-singe",
+    "nom": "Pain de singe",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 85,
+    "prix": 85,
+    "texte": "Ni pain, ni singe. Un fruit qui aimerait dire deux mots à celui qui l'a baptisé.",
+    "icone": { "forme": "noix", "couleurs": ["#8A6B45", "#F7EEDC"] }
+  },
+  {
+    "id": "mil-excuses",
+    "nom": "Mil-excuses",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 87,
+    "prix": 85,
+    "texte": "Tu t'inclines, il s'incline. Tu te redresses, il s'incline encore. Prévoir une heure.",
+    "icone": { "forme": "epis", "couleurs": ["#D9B65A", "#7F9A6A"] }
+  },
+  {
+    "id": "sucre-candide",
+    "nom": "Sucre candide",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 89,
+    "prix": 90,
+    "texte": "Il croit tout ce qu'on lui raconte. Ne lui parle pas du café.",
+    "icone": { "forme": "sel-cristal", "couleurs": ["#E0A040", "#FFF1D2"] }
+  },
+  {
+    "id": "cle-d-impulsion",
+    "nom": "Clé d'Impulsion",
+    "type": "cle",
+    "niveau": 88,
+    "prix": 880,
+    "texte": "Tu ne sais pas pourquoi tu l'as prise. C'est exactement comme ça qu'elle marche.",
+    "icone": { "forme": "cle", "couleurs": ["#1FA67A", "#4A2418"] }
+  },
+  {
+    "id": "bandeau-de-baba",
+    "nom": "Bandeau de Baba",
+    "type": "equipement",
+    "niveau": 88,
+    "prix": 3500,
+    "texte": "Il retient les cheveux et les mauvaises pensées. Surtout les cheveux.",
+    "icone": { "forme": "serre-tete", "couleurs": ["#E6C479", "#1FA67A"], "ornement": "fleur" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "E": [35, 54], "remontant": [9, 13], "levure": [9, 13] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-baba-cool",
+      "apparence": { "forme": "serre-tete", "couleurs": ["#E6C479", "#1FA67A"], "ornement": "fleur" }
+    }
+  },
+  {
+    "id": "gilet-a-frangipanes",
+    "nom": "Gilet à Frangipanes",
+    "type": "equipement",
+    "niveau": 89,
+    "prix": 3600,
+    "texte": "Des franges partout. Chacune a trempé dans la soupe de quelqu'un.",
+    "icone": { "forme": "gilet", "couleurs": ["#E6C479", "#1FA67A"], "motif": "broderie" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "E": [36, 54], "remontant": [9, 14], "victuailles": [89, 136] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-baba-cool",
+      "apparence": { "forme": "gilet", "couleurs": ["#E6C479", "#1FA67A"], "motif": "broderie" }
+    }
+  },
+  {
+    "id": "medaille-peace-tache",
+    "nom": "Médaille Peace-Tache",
+    "type": "equipement",
+    "niveau": 87,
+    "prix": 3500,
+    "texte": "Elle est verte, elle fait une tache, et elle te souhaite une très bonne journée.",
+    "icone": { "forme": "medaille", "couleurs": ["#E6C479", "#1FA67A"], "ornement": "fleur" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "E": [35, 53], "remontant": [9, 13], "coupDeMaitre": [2, 3] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-baba-cool"
+    }
+  },
+  {
+    "id": "anneau-nanas",
+    "nom": "Anneau-Nanas",
+    "type": "equipement",
+    "niveau": 86,
+    "prix": 3400,
+    "texte": "Il a gardé ses épines. La paix, oui. Les câlins, sur rendez-vous.",
+    "icone": { "forme": "anneau", "couleurs": ["#E6C479", "#1FA67A"] },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "E": [52, 79], "remontant": [9, 13] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-baba-cool"
+    }
+  },
+  {
+    "id": "ceinture-cool-is",
+    "nom": "Ceinture Cool-is",
+    "type": "equipement",
+    "niveau": 85,
+    "prix": 3400,
+    "texte": "Elle ne serre pas, elle ne tient rien. C'est tout à fait l'idée.",
+    "icone": { "forme": "cordon", "couleurs": ["#E6C479", "#1FA67A"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "E": [34, 52], "remontant": [9, 13], "conservationE": [6, 9] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-baba-cool",
+      "apparence": { "forme": "cordon", "couleurs": ["#E6C479", "#1FA67A"] }
+    }
+  },
+  {
+    "id": "sandaloukoums",
+    "nom": "Sandaloukoums",
+    "type": "equipement",
+    "niveau": 84,
+    "prix": 3300,
+    "texte": "Elles sèment du sucre. On retrouve toujours son chemin, et quelques fourmis.",
+    "icone": { "forme": "espadrilles", "couleurs": ["#E6C479", "#1FA67A"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "E": [34, 52], "remontant": [8, 13], "fauxFuyant": [6, 9] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-baba-cool",
+      "apparence": { "forme": "espadrilles", "couleurs": ["#E6C479", "#1FA67A"] }
+    }
+  },
+  {
+    "id": "arrosoir-d-ete",
+    "nom": "Arrosoir d'Été",
+    "type": "equipement",
+    "niveau": 89,
+    "prix": 5400,
+    "texte": "On l'avait pris pour les fleurs. On n'avait pas de fleurs. Alors, on l'a mis là.",
+    "icone": { "forme": "chapeau", "couleurs": ["#C9A36A", "#8FC7C9"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "C": [39, 59], "coupDeMaitre": [2, 4], "levure": [10, 15] },
+      "qualite": "boss",
+      "panoplie": "panoplie-du-fou-rire",
+      "apparence": { "forme": "chapeau", "couleurs": ["#C9A36A", "#8FC7C9"] }
+    }
+  },
+  {
+    "id": "veste-coince-la-bulle",
+    "nom": "Veste Coince-la-Bulle",
+    "type": "equipement",
+    "niveau": 89,
+    "prix": 5400,
+    "texte": "En papier bulle. Impossible de rester sérieux plus de cinq minutes : ploc.",
+    "icone": { "forme": "veste", "couleurs": ["#C9A36A", "#8FC7C9"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "C": [39, 59], "coupDeMaitre": [2, 4], "victuailles": [97, 149] },
+      "qualite": "boss",
+      "panoplie": "panoplie-du-fou-rire",
+      "apparence": { "forme": "veste", "couleurs": ["#C9A36A", "#8FC7C9"], "motif": "pois" }
+    }
+  },
+  {
+    "id": "reveil-en-sautoir",
+    "nom": "Réveil en Sautoir",
+    "type": "equipement",
+    "niveau": 89,
+    "prix": 5400,
+    "texte": "Il sonne toujours à l'heure. Autour de toi, tout le monde se réveille.",
+    "icone": { "forme": "collier", "couleurs": ["#C9A36A", "#8FC7C9"] },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "C": [39, 59], "coupDeMaitre": [5, 7] },
+      "qualite": "boss",
+      "panoplie": "panoplie-du-fou-rire"
+    }
+  },
+  {
+    "id": "pelle-mele",
+    "nom": "Pelle-Mêle",
+    "type": "equipement",
+    "niveau": 89,
+    "prix": 5400,
+    "texte": "Elle ramasse tout, dans le désordre, et elle rend tout, dans un autre.",
+    "icone": { "forme": "pelle", "couleurs": ["#C9A36A", "#8FC7C9"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "C": [58, 89], "coupDeMaitre": [2, 4] },
+      "qualite": "boss",
+      "panoplie": "panoplie-du-fou-rire",
+      "apparence": { "forme": "pelle", "couleurs": ["#C9A36A", "#8FC7C9"] },
+      "outil": {
+        "famille": "pelle-a-enfourner",
+        "attaque": {
+          "id": "pelle-mele.tout-a-la-pelle",
+          "nom": "Tout à la pelle",
+          "emplacement": 0,
+          "niveau": 89,
+          "element": "C",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "C", "puissance": 2.05 }, { "type": "pousse", "cases": 1 }],
+          "texte": "On y va franchement. On triera plus tard."
+        }
+      }
+    }
+  },
+  {
+    "id": "clou-de-girafe",
+    "nom": "Clou-de-Girafe",
+    "type": "equipement",
+    "niveau": 86,
+    "prix": 2600,
+    "texte": "Elle voit loin, elle marche doux. Pour lui parler à l'oreille, prévoir l'après-midi.",
+    "icone": { "forme": "monture", "couleurs": ["#1FA67A", "#E6C479"] },
+    "equipement": {
+      "emplacement": "monture",
+      "stats": { "fauxFuyant": [7, 11], "victuailles": [52, 80] },
+      "qualite": "soigne",
+      "monture": { "dessin": "clou-de-girafe", "vitesse": 1.6 }
+    }
+  },
+  {
+    "id": "part-de-gateau-sauvage",
+    "nom": "Part de gâteau sauvage",
+    "texte": "Élevée en plein air, nourrie au sirop. Elle n'avait jamais vu une assiette.",
+    "type": "quete",
+    "niveau": 83,
+    "prix": 0,
+    "icone": { "forme": "gateau-part", "couleurs": ["#D48A32", "#FFF4DE"] }
+  },
+  {
+    "id": "recette-aplatie",
+    "nom": "Recette aplatie",
+    "texte": "Vingt ans sous un Hippopotarte. On lit encore « beurre ». Et « aïe ».",
+    "type": "quete",
+    "niveau": 87,
+    "prix": 0,
+    "icone": { "forme": "parchemin", "couleurs": ["#1FA67A", "#8C4B22"] }
+  },
+  {
+    "id": "demi-biscuit",
+    "nom": "Demi-biscuit",
+    "texte": "La moitié promise il y a vingt ans. Elle sort du four.",
+    "type": "quete",
+    "niveau": 87,
+    "prix": 0,
+    "icone": { "forme": "biscuit", "couleurs": ["#1FA67A", "#8C4B22"] }
+  },
+  {
+    "id": "pain-tade",
+    "nom": "Pain-tade",
+    "texte": "Tacheté au sésame. Il s'est échappé deux fois du fournil, en courant.",
+    "type": "consommable",
+    "niveau": 84,
+    "prix": 100,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#1FA67A", "#8C4B22"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 142 }], "parCombat": 3 }
+  },
+  {
+    "id": "soupe-de-fruits-defendus",
+    "nom": "Soupe de fruits défendus",
+    "texte": "On ne devrait pas. … Trop tard, le bol est vide.",
+    "type": "consommable",
+    "niveau": 86,
+    "prix": 170,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#1FA67A", "#8C4B22"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 594 }] }
+  },
+  {
+    "id": "poulet-yassa-va",
+    "nom": "Poulet yassa va",
+    "texte": "On te demande si ça va. Tu réponds la bouche pleine, et tout le monde comprend.",
+    "type": "consommable",
+    "niveau": 88,
+    "prix": 350,
+    "icone": { "forme": "tarte", "couleurs": ["#1FA67A", "#8C4B22"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "conservation", "valeur": 3, "minutes": 12 }] }
+  },
+  {
+    "id": "paille-a-rallonge",
+    "nom": "Paille à rallonge",
+    "type": "equipement",
+    "niveau": 85,
+    "prix": 2500,
+    "texte": "On boit la mare sans quitter sa chaise. Par vent fort, prévoir une deuxième gorgée.",
+    "icone": { "forme": "canne", "couleurs": ["#1FA67A", "#8C4B22"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "S": [46, 71], "victuailles": [77, 119] },
+      "qualite": "soigne",
+      "apparence": { "forme": "canne", "couleurs": ["#1FA67A", "#8C4B22"] },
+      "outil": {
+        "famille": "canne-a-peche",
+        "attaque": {
+          "id": "paille-a-rallonge.coup-de-canne",
+          "nom": "Coup de canne",
+          "emplacement": 0,
+          "niveau": 85,
+          "element": "S",
+          "cm": 4,
+          "rayon": { "min": 2, "max": 5, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "S", "puissance": 1.85 }, { "type": "attire", "cases": 1 }],
+          "texte": "Ça mord ! On ramène doucement."
+        }
+      }
+    }
+  },
+  {
+    "id": "banane-de-safari",
+    "nom": "Banane de safari",
+    "type": "equipement",
+    "niveau": 87,
+    "prix": 2600,
+    "texte": "Une vraie banane. On y range les petites choses, et on la finit au goûter.",
+    "icone": { "forme": "sacoche", "couleurs": ["#1FA67A", "#8C4B22"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "F": [32, 48], "coupDeMaitre": [2, 3], "conservationF": [5, 8] },
+      "qualite": "soigne",
+      "apparence": { "forme": "sacoche", "couleurs": ["#1FA67A", "#8C4B22"] }
+    }
+  }
+]

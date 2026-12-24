@@ -7,32 +7,32 @@
     "role": "boss",
     "comportement": "colle",
     "famille": "momie",
-    "multiplicateurs": { "victuailles": 6.5, "degats": 1.25 },
+    "multiplicateurs": { "victuailles": 7.5, "degats": 2.6 },
     "cm": 9,
-    "pas": 3,
-    "ouverture": 1.2,
-    "rideau": 1.5,
+    "pas": 5,
+    "ouverture": 1.1,
+    "rideau": 1,
     "fauxFuyant": 0,
-    "conservation": { "T": 25, "F": -15 },
+    "conservation": { "T": 20, "F": -15 },
     "sorts": [
       {
         "id": "sparadrap.bande-a-la-main",
         "nom": "Bande à la main",
         "niveau": 1,
         "element": "T",
-        "cm": 3,
+        "cm": 4,
         "rayon": { "min": 1, "max": 2, "modifiable": true },
         "lancer": "libre",
         "vue": true,
         "cible": "ennemi",
-        "parTour": 2,
+        "parTour": 1,
         "parCible": 0,
         "relance": 0,
         "relanceInitiale": 0,
         "maitre": 5,
         "zone": { "forme": "case", "taille": 0 },
         "touche": "ennemis",
-        "effets": [{ "type": "degats", "puissance": 0.85 }],
+        "effets": [{ "type": "degats", "puissance": 1.1 }],
         "texte": "Un coup de bande, collé bien à plat. Ça ne fait mal qu'en partant.",
         "icone": "jet"
       },
@@ -79,28 +79,6 @@
         "texte": "Il tourne, et ses bandes fouettent tout à deux cases.",
         "priorite": 1.5,
         "icone": "queue"
-      },
-      {
-        "id": "sparadrap.tempete-de-sable",
-        "nom": "Tempête de sablé",
-        "niveau": 1,
-        "element": "T",
-        "cm": 2,
-        "rayon": { "min": 0, "max": 0, "modifiable": false },
-        "lancer": "libre",
-        "vue": true,
-        "cible": "soi",
-        "parTour": 1,
-        "parCible": 0,
-        "relance": 2,
-        "relanceInitiale": 0,
-        "maitre": 0,
-        "zone": { "forme": "rond", "taille": 4, "tailleMin": 1 },
-        "touche": "ennemis",
-        "effets": [{ "type": "etat", "etat": "aveugle", "tours": 1, "valeur": 2 }],
-        "texte": "On n'y voit plus rien à quatre cases à la ronde : pendant un tour, impossible de viser à plus de deux cases.",
-        "priorite": 2,
-        "icone": "regard"
       }
     ],
     "butin": [
@@ -114,28 +92,28 @@
     "ble": 8,
     "dessin": "sparadrap",
     "taille": 1.9,
-    "repliques": ["Reste un peu, on est si bien collés !", "Je ne lâche RIEN."],
+    "repliques": ["Reste un peu, on est si bien collés !", "Je ne lâche RIEN.", "On ne se quitte plus, hein ? HEIN ?"],
     "texte": "Un rouleau de ruban adhésif oublié trois mille ans dans une pyramide. Il s'est attaché à l'endroit, puis à tout le reste : les clients, les promotions, l'affaire.",
     "mecanique": "sparadrap",
     "titre": "Le Pot-de-Colle éternel",
     "affiche": "sparadrap",
-    "gardes": [{ "monstre": "chameau-mille", "n": [0, 1, 1, 2] }, { "monstre": "scorpi-oignon", "n": [0, 0, 1, 1] }],
+    "gardes": [{ "monstre": "scarabeignet", "n": [0, 1, 1, 2] }, { "monstre": "sucricate", "n": [0, 0, 2, 2] }],
     "phases": [
       {
         "nom": "Bien emballé",
         "annonce": "Il s'attache à toi !",
-        "texte": "Chaque coup te colle une bande. À trois bandes, te voilà Adhérent : impossible de t'éloigner de lui à plus de deux cases."
+        "texte": "Chaque coup te colle une bande. À trois, te voilà Adhérent : impossible de t'éloigner à plus de deux cases, et il arrache tout d'un coup sec à la manche d'après."
       },
       {
         "nom": "Déballage",
         "annonce": "Il part en lambeaux !",
-        "texte": "Ses coups couvrent plus de cases, mais il encaisse plus mal. Un tour sur deux, le sablé cache la moitié de la carte."
+        "texte": "Il frappe une case plus loin, mais il encaisse plus mal. Une manche sur deux, le sablé couvre tout un côté de lui : passe de l'autre côté."
       }
     ],
     "conseils": [
-      "Un ami au contact arrache ta bande pour 1 CM. Ça pique, mais c'est fait.",
-      "Un sort de Flambée fait fondre toutes les bandes de sa cible : garde-en un au chaud.",
-      "Reste à trois cases tant que tu n'es pas collé. Une fois collé, profites-en : frappe de près."
+      "Arrache tes bandes avant la troisième : 1 CM chacune. Un ami au contact te les enlève toutes d'un coup, pour le même prix.",
+      "Un sort de Flambée fait fondre les bandes de tous les artisans qu'il couvre, sans les brûler. Même les tiennes.",
+      "Reste à trois cases de lui, et jamais en ligne : c'est comme ça qu'il t'attrape. Une fois collé, profites-en : frappe de près."
     ],
     "defis": [
       {

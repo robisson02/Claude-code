@@ -24,7 +24,7 @@ const FICHES = liste as Record<string, Fiche>;
 // Une matière inconnue se rapproche d'une connue par son nom.
 const MOTS: readonly [RegExp, string][] = [
   [/eau|mer|lac|riviere|vague|lait|bassin/, 'eau'], [/neige|farine|sucre/, 'neige'], [/glace|givre/, 'glace'], [/planche|bois|ponton/, 'planches'],
-  [/pave/, 'paves'], [/dalle|carrelage/, 'dalles'], [/tomette/, 'tomettes'], [/brique/, 'briques'], [/ardoise/, 'ardoise'], [/beton|bitume|asphalte|goudron/, 'beton'],
+  [/tapis/, 'massif-centrale-tapis-roulant'], [/pave/, 'paves'], [/dalle|carrelage/, 'dalles'], [/tomette/, 'tomettes'], [/brique/, 'briques'], [/ardoise/, 'ardoise'], [/beton|bitume|asphalte|goudron/, 'beton'],
   [/acier|metal|tole/, 'acier'], [/sable|dune|plage/, 'sable'], [/vase|boue|tourbe|marais/, 'boue'], [/mousse/, 'mousse'], [/feuille|sous-bois/, 'feuilles'],
   [/paille|foin|chaume/, 'paille'], [/creme|mousse-lait|meringue/, 'creme'], [/roche|pierre|craie|calcaire|craquel/, 'craquele'], [/terre|chemin|labour/, 'terre'], [/herbe|pre|lande|steppe|prairie/, 'herbe']
 ];

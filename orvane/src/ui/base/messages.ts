@@ -4,10 +4,13 @@ import { fr } from '../composants';
 import { iconeUi } from '../../rendu/icones';
 import { couche } from './couches';
 import { Bandes, type Bande, type GenreMessage } from './files';
+import { retenirAnnonces } from './annonces';
 
 const ICONES: Record<GenreMessage, string> = { info: 'menu-aide', succes: 'menu-valider', refus: 'menu-fermer', butin: 'menu-sac', quete: 'menu-quetes' };
 const bandes = new Bandes(), dessins = new Map<number, HTMLElement>();
-let pile: HTMLElement | null = null, minuterie = 0;
+/** Les grands rubans laissent lire les bandes, mais pas plus longtemps que cela. */
+const PATIENCE = 2600;
+let pile: HTMLElement | null = null, minuterie = 0, depuis = 0;
 
 const dessiner = (b: Bande): HTMLElement => h(`div.bande.bande--${b.genre}`, null, iconeUi(ICONES[b.genre], 28), h('span.bande__texte', null, b.texte), h('span.bande__n', { hidden: true }));
 
@@ -24,7 +27,10 @@ function mettreAJour(): void {
   }
   clearTimeout(minuterie);
   const d = bandes.prochaine(t);
-  if (d !== null) minuterie = window.setTimeout(mettreAJour, d);
+  if (d === null) depuis = 0; else depuis ||= t;
+  const reste = d === null ? 0 : PATIENCE - (t - depuis);
+  retenirAnnonces('bandes', reste > 0);
+  if (d !== null) minuterie = window.setTimeout(mettreAJour, reste > 0 ? Math.min(d, reste) : d);
 }
 
 export function message(texte: string, genre: GenreMessage = 'info'): void {

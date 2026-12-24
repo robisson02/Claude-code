@@ -1,8 +1,8 @@
 // Page d'essai du son (développement seulement) : tous les bruitages en boutons, les musiques, les fonds, et de quoi contrôler
 // sans oreille (mesures et spectrogrammes). tests/audio/controle.mjs s'en sert aussi.
 import { son } from '../src/audio';
-import { Ambiances, rendreLit, type Moment } from '../src/audio/ambiances';
-import { canauxDe, fabriquerEffet } from '../src/audio/banque';
+import { Ambiances, TOUCHES, rendreLit, type Moment } from '../src/audio/ambiances';
+import { canauxDe, fabriquer, fabriquerEffet, rendre } from '../src/audio/banque';
 import { NIVEAUX, crete, force } from '../src/audio/finition';
 import { AMBIANCES, EFFETS, MUSIQUES, NOMS_EFFETS, ficheEffet, versionsDe, type NomAmbiance, type NomEffet, type NomMusique } from '../src/audio/manifeste';
 import { Musique } from '../src/audio/musique';
@@ -82,6 +82,23 @@ async function toutMesurer(toile: HTMLCanvasElement): Promise<Mesure[]> {
   return mesures;
 }
 
+/** Les petites touches des fonds : mesurées, puis rendues `tours` fois, quatre ensemble : un rendu ne doit rien au hasard. */
+async function mesurerTouches(tours: number): Promise<Mesure[]> {
+  const liste = Object.entries(TOUCHES).flatMap(([fond, x]) => x.liste.flatMap((t, i) => Array.from({ length: t.variantes ?? 1 }, (_, v) => ({ t, v, graine: `${fond} ${i}#${v}`, m: null as Mesure | null, somme: NaN }))));
+  for (const x of liste) {
+    const b = await fabriquer(x.graine, x.t, x.v, 48000, x.t.force, () => true);
+    if (!b) continue;
+    x.m = mesurer(x.graine, b, x.t.force);
+    // Lointaines par nature : un peu plus longues et bien plus douces qu'un bruitage.
+    x.m.fautes = x.m.fautes.filter(f => !(f === 'muet' && x.m!.crete > 0.02) && !(f === 'durée' && x.m!.duree < 3.5));
+  }
+  for (let tour = 0; tour < tours; tour++) for (let i = 0; i < liste.length; i += 4) await Promise.all(liste.slice(i, i + 4).map(async x => {
+    const b = await rendre(x.graine, x.t, x.v, 48000, () => true), somme = b ? canauxDe(b)[0]!.reduce((s, v) => s + Math.abs(v), 0) : 0;
+    if (Number.isNaN(x.somme)) x.somme = somme; else if (Math.abs(somme - x.somme) > 1e-4 * x.somme && !x.m?.fautes.includes('change d’un rendu à l’autre')) x.m?.fautes.push('change d’un rendu à l’autre');
+  }));
+  return liste.map(x => x.m ?? { nom: x.graine, duree: 0, crete: 0, debut: 0, fin: 0, force: -120, centre: 0, fautes: ['muet'] });
+}
+
 // --- La page --------------------------------------------------------------------------------------------------------------
 
 const page = document.getElementById('essai')!;
@@ -135,7 +152,7 @@ Object.assign(window, {
   son, Regie, Musique, Ambiances, brancherSortie, planche, VOIX_MAX,
   effets: NOMS_EFFETS.map(nom => ({ nom, variantes: versionsDe(ficheEffet(nom)), niveau: ficheEffet(nom)?.niveau ?? 'normal', famille: ficheEffet(nom)?.famille })),
   musiques: Object.keys(MUSIQUES), fonds: [...Object.keys(AMBIANCES), 'foret#nuit', 'marche#nuit'],
-  toutMesurer: async () => { const m = await toutMesurer(planche); montrer(m); return m; },
+  toutMesurer: async () => { const m = await toutMesurer(planche); montrer(m); return m; }, mesurerTouches,
   rendreEffet: (nom: NomEffet, v = 0, sr = 48000) => chronometrer(() => effet(nom, v, sr)),
   rendreNappe: (nom: NomMusique) => chronometrer(() => rendrePiece(nom)),
   rendreLit: (cle: string) => chronometrer(() => rendreLit(cle.split('#')[0] as NomAmbiance, cle.includes('#'))),

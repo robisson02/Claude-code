@@ -29,6 +29,14 @@ const points = (f: (x: number, y: number) => number): Peintre => (g, X, Y, w, h)
   }
   g.putImageData(im, X, Y);
 };
+/** Pareil, en couleurs : `f` reçoit la place en points et rend rouge, vert, bleu (0 à 1) et l'opacité. */
+type Teinte = readonly [number, number, number];
+const peint = (f: (x: number, y: number) => readonly [number, number, number, number]): Peintre => (g, X, Y, w, h) => {
+  const im = g.createImageData(w, h), d = im.data;
+  for (let j = 0, o = 0; j < h; j++) for (let i = 0; i < w; i++, o += 4) { const c = f(i + 0.5, j + 0.5); for (let k = 0; k < 4; k++) d[o + k] = Math.max(0, Math.min(1, c[k]!)) * 255; }
+  g.putImageData(im, X, Y);
+};
+const fondre = (a: Teinte, b: Teinte, k: number): Teinte => { const q = Math.max(0, Math.min(1, k)); return [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q, a[2] + (b[2] - a[2]) * q]; };
 const trace = (f: (g: G, w: number, h: number) => void): Peintre => (g, x, y, w, h) => { g.save(); g.translate(x, y); g.beginPath(); g.rect(0, 0, w, h); g.clip(); g.beginPath(); f(g, w, h); g.restore(); };
 
 // --- Volumes ----------------------------------------------------------------------------------------------------------------
@@ -73,6 +81,60 @@ const signe = (f: (g: G) => void, l = 6): Peintre => trace(g => {
   g.translate(32, 32); g.lineCap = g.lineJoin = 'round';
   g.strokeStyle = g.fillStyle = 'rgba(16,10,8,.92)'; g.lineWidth = l + 9; f(g); g.stroke();
   g.strokeStyle = g.fillStyle = '#fff'; g.lineWidth = l; f(g); g.stroke();
+});
+
+// --- Petits objets posés au sol ----------------------------------------------------------------------------------------------
+const PLOMB: Teinte = [0.1, 0.08, 0.07];
+/** Un plat sous cloche, l'air de rien : le piège du Traîtreur. */
+const plat = peint((x, y) => {
+  // La cloche d'argent : ciel clair en haut, bande sombre à l'horizon, table chaude en bas
+  const nx = (x - 48) / 32, ny = (y - 56) / 36, r = Math.hypot(nx, ny), b = Math.hypot(x - 48, (y - 15)) / 6.4, base = Math.hypot((x - 48) / 34.5, (y - 56) / 11);
+  if (b < 1.06) { const c = fondre([0.97, 0.98, 1], [0.42, 0.44, 0.5], Math.hypot(x - 45.5, y - 12) / 8); return [...fondre(c, PLOMB, doux(0.8, 1, b)), doux(1.06, 0.94, b)]; }
+  if ((ny < 0 && r < 1.02) || (y >= 56 && base < 1)) {
+    const f = Math.min(1, r), z = Math.sqrt(Math.max(0, 1 - f * f)), h = ny + 0.16 * nx * nx;
+    let c = fondre([0.86, 0.9, 0.96], [0.62, 0.67, 0.75], doux(-1, -0.45, h)); c = fondre(c, [0.24, 0.26, 0.33], doux(-0.5, -0.34, h) * doux(-0.12, -0.26, h)); c = fondre(c, [0.86, 0.78, 0.66], doux(-0.24, -0.02, h));
+    c = fondre(c, [1, 1, 1], 0.95 * doux(0.15, 0.02, Math.abs(nx + 0.46 + 0.22 * ny * ny)) * doux(-0.95, -0.7, ny) * doux(-0.16, -0.36, ny)); c = fondre(c, [1, 1, 1], 0.5 * doux(0.05, 0.01, Math.abs(nx - 0.6)) * doux(-0.7, -0.5, ny) * doux(-0.2, -0.36, ny));
+    c = fondre(c, [0.2, 0.2, 0.27], doux(0.5, 0.06, z) * 0.75);
+    if (y >= 53) c = fondre([0.92, 0.74, 0.4], [0.5, 0.33, 0.12], doux(-0.7, 0.9, nx)); // l'anneau doré du bas
+    return [...fondre(c, PLOMB, y >= 56 ? doux(0.84, 1, base) : doux(0.955, 1, r)), doux(1.02, 0.985, y >= 56 ? base : r)];
+  }
+  // L'assiette
+  const e = Math.hypot((x - 48) / 46, (y - 58) / 16.5), t = (x - 48) / 46 * 0.5 + (y - 58) / 16.5 * 0.5;
+  if (e > 1.03) return [0, 0, 0, 0];
+  let c = fondre([1, 0.99, 0.95], [0.74, 0.72, 0.72], doux(-0.3, 0.8, t)); c = fondre(c, [0.24, 0.42, 0.68], doux(0.05, 0.02, Math.abs(e - 0.87)) * 0.9); c = fondre(c, [0.35, 0.33, 0.36], doux(0.86, 0.6, e) * 0.75);
+  return [...fondre(c, PLOMB, doux(0.95, 1, e)), doux(1.03, 0.98, e)];
+});
+/** Une miche qui dore sur sa plaque. */
+const miche = peint((x, y) => {
+  const nx = (x - 52) / 33, ny = (y - 44) / 27, r = Math.hypot(nx, ny * (ny > 0 ? 1.55 : 1)), n = nuage(x * 0.11, y * 0.11) - 0.5, n2 = nuage(x * 0.4 + 9, y * 0.4) - 0.5;
+  if (r < 1 + n * 0.08) {
+    const z = Math.sqrt(Math.max(0, 1 - r * r)), l = 0.36 + 0.62 * Math.max(0, -nx * 0.42 - ny * 0.62 + z * 0.62) + n * 0.22 + n2 * 0.16;
+    let c = fondre([0.34, 0.15, 0.05], [0.87, 0.5, 0.17], l * 1.25); c = fondre(c, [0.99, 0.79, 0.42], doux(0.62, 1, l));
+    // Les coups de lame, ouverts et pâles, puis la farine
+    for (const [a, q] of [[-0.42, 0.1], [0, 0], [0.42, 0.1]] as const) { const u = nx - a + ny * 0.34 + 0.12, v = ny + q + 0.3, w = Math.abs(u) / 0.085, o = doux(1, 0.5, w) * doux(0.42, 0.3, Math.abs(v)); c = fondre(c, [1, 0.87, 0.6], o); c = fondre(c, [0.42, 0.18, 0.05], doux(0.35, 0.1, Math.abs(w - 1.15)) * doux(0.42, 0.3, Math.abs(v)) * (u > 0 ? 0.8 : 0.35)); }
+    c = fondre(c, [1, 0.95, 0.85], doux(0.08, 0.24, n2 + n * 0.5) * doux(-0.1, -0.7, ny) * 0.6);
+    return [...fondre(c, PLOMB, doux(0.93, 1.02, r) * 0.9), doux(1.02, 0.97, r - n * 0.08)];
+  }
+  // La plaque de tôle, en losange, avec son rebord et son épaisseur
+  const X = (x - 52) / 50, Y = (y - 52) / 23, k = Math.abs(X) + Math.abs(Y), bas = Math.abs(X) + Math.abs((y - 56) / 23);
+  if (k > 1) return bas < 1.02 && y > 52 ? [...fondre([0.2, 0.19, 0.2], PLOMB, doux(0.9, 1, bas)), doux(1.02, 0.98, bas)] : [0, 0, 0, 0];
+  let c = fondre([0.36, 0.35, 0.37], [0.2, 0.19, 0.21], doux(-0.4, 0.8, X * 0.4 + Y)); c = fondre(c, [0.62, 0.6, 0.6], doux(0.86, 0.9, k) * (X + Y < 0 ? 0.9 : 0.35)); c = fondre(c, [0.06, 0.05, 0.05], doux(1.45, 1, r) * 0.75);
+  return [...fondre(c, PLOMB, doux(0.96, 1, k)), doux(1.0, 0.975, k)];
+});
+/** Une taupinière ; ouverte, on y voit le trou. */
+const butte = (ouverte: boolean): Peintre => peint((x, y) => {
+  const nx = (x - 50) / 45, bas = (y - 50) / 13, n = nuage(x * 0.12 + 3, y * 0.14) - 0.5, n2 = nuage(x * 0.34, y * 0.36 + 5) - 0.5, haut = 43 * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(nx), 1.9)), 0.8) * (0.86 + 0.16 * bruit(x * 0.17, 3) + 0.05 * bruit(x * 0.5, 8)), dessus = 51 - haut;
+  if (Math.abs(nx) > 1 || (y > 50 ? Math.hypot(nx, bas) > 1 + n * 0.1 : y < dessus)) return [0, 0, 0, 0];
+  const h = (y - dessus) / Math.max(6, haut), pente = -nx * 0.55 + (0.5 - h) * 0.45, l = 0.44 + pente * 0.6 + n * 0.75 + n2 * 0.75;
+  let c = fondre([0.17, 0.09, 0.04], [0.56, 0.36, 0.2], l); c = fondre(c, [0.78, 0.58, 0.36], doux(0.78, 1.15, l));
+  const T = Math.hypot((x - 50) / 17, (y - 19) / 8.5);
+  if (ouverte && T < 1.3) { const lev = doux(1.3, 1.08, T) * doux(0.9, 1.02, T); c = T < 1 ? fondre([0.02, 0.01, 0.01], [0.24, 0.13, 0.06], doux(0.55, 1, T) * (y > 19 ? 0.75 : 0.2)) : fondre(c, [0.8, 0.6, 0.38], lev * (y > 19 ? 0.9 : 0.35)); }
+  const bord = y > 50 ? 1 - Math.hypot(nx, bas) : Math.min(1, (y - dessus) / 14);
+  return [...fondre(c, PLOMB, doux(0.17, 0.05, bord) * 0.9), doux(0, 0.08, bord)];
+});
+const chiffre = (c: string): Peintre => trace((g, w, h) => {
+  g.font = `800 ${h - 10}px "Bricolage", "Atkinson", system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+  g.strokeStyle = 'rgba(14,10,8,.95)'; g.lineWidth = 8; g.strokeText(c, w / 2, h - 10); g.fillStyle = '#fff'; g.fillText(c, w / 2, h - 10);
 });
 
 const PEINTRES: Record<string, [number, number, Peintre]> = {
@@ -163,6 +225,49 @@ const PEINTRES: Record<string, [number, number, Peintre]> = {
       for (let i = 0; i < 12; i++) { const [x, y] = P((i + 0.5) / 12, 1); g.beginPath(); g.arc(x, y, l === 6 ? 6 : 4, 0, 7); g.fill(); }
     }
   })],
+  // Ce qui se pose sur une case
+  plat: [96, 76, plat], miche: [104, 78, miche], butte: [100, 66, butte(false)], 'butte-ouverte': [100, 66, butte(true)],
+  pousse: [64, 72, trace((g, w, h) => {
+    // Un petit tas de terre, une tige, deux feuilles grasses et la troisième qui pointe
+    const c = w / 2, terre = g.createLinearGradient(8, h - 18, w - 8, h); terre.addColorStop(0, '#a9733f'); terre.addColorStop(0.5, '#7a4c25'); terre.addColorStop(1, '#3c2110');
+    g.lineCap = g.lineJoin = 'round'; g.moveTo(6, h - 6); g.quadraticCurveTo(14, h - 21, c, h - 20); g.quadraticCurveTo(w - 12, h - 20, w - 6, h - 6); g.quadraticCurveTo(c, h + 2, 6, h - 6); g.fillStyle = terre; g.strokeStyle = 'rgba(30,16,8,.9)'; g.lineWidth = 2.4; g.fill(); g.stroke();
+    g.fillStyle = 'rgba(222,168,106,.75)'; for (const [x, y, r] of [[18, h - 13, 2.4], [27, h - 16, 1.8], [40, h - 11, 2.2], [48, h - 9, 1.6], [24, h - 8, 1.6]] as const) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+    const tige = (l: number, t: string) => { g.strokeStyle = t; g.lineWidth = l; g.beginPath(); g.moveTo(c, h - 17); g.bezierCurveTo(c - 4, h - 30, c + 3, h - 38, c, 26); g.stroke(); };
+    tige(8, '#1d3a14'); tige(4.6, '#86c645'); tige(1.6, '#d2f08c');
+    const feuille = (pts: readonly number[], a: string, b: string, nx: number, ny: number) => { const f = g.createLinearGradient(pts[0]!, pts[1]!, nx, ny); f.addColorStop(0, a); f.addColorStop(1, b); g.beginPath(); g.moveTo(pts[0]!, pts[1]!); g.bezierCurveTo(pts[2]!, pts[3]!, pts[4]!, pts[5]!, pts[6]!, pts[7]!); g.bezierCurveTo(pts[8]!, pts[9]!, pts[10]!, pts[11]!, pts[0]!, pts[1]!); g.fillStyle = f; g.fill(); g.strokeStyle = '#1d3a14'; g.lineWidth = 2.4; g.stroke(); g.strokeStyle = 'rgba(232,255,176,.75)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(pts[0]!, pts[1]!); g.quadraticCurveTo((pts[2]! + pts[8]!) / 2, (pts[3]! + pts[9]!) / 2, nx * 0.75 + pts[0]! * 0.25, ny * 0.75 + pts[1]! * 0.25); g.stroke(); };
+    feuille([c, 40, c - 12, 18, c - 25, 16, 4, 20, 6, 36, 18, 44], '#4f9a2c', '#c6ee72', 5, 20); feuille([c, 36, c + 10, 14, c + 24, 12, w - 4, 15, w - 6, 32, c + 14, 40], '#3c8424', '#9bd94e', w - 5, 15); feuille([c, 28, c - 9, 18, c - 6, 6, c + 1, 3, c + 9, 10, c + 8, 20], '#77bd3a', '#e8ffa2', c + 1, 4);
+  })],
+  prix: [76, 62, trace(g => {
+    // Une étiquette couchée au sol, avec sa ficelle
+    const p = [14, 34, 30, 13, 70, 22, 60, 52, 20, 47]; g.lineJoin = g.lineCap = 'round';
+    g.strokeStyle = '#5b3a1c'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(27, 29); g.bezierCurveTo(10, 24, 2, 14, 12, 6); g.bezierCurveTo(18, 2, 22, 8, 17, 12); g.stroke(); g.strokeStyle = '#e6c48c'; g.lineWidth = 1.6; g.stroke();
+    polygone(g, p.map((v, i) => v + (i & 1 ? 4 : 1))); g.fillStyle = 'rgba(30,16,8,.55)'; g.fill();
+    const f = g.createLinearGradient(20, 14, 58, 52); f.addColorStop(0, '#fff2a6'); f.addColorStop(0.55, '#ffd34a'); f.addColorStop(1, '#eb9d1c'); polygone(g, p); g.fillStyle = f; g.fill(); g.strokeStyle = 'rgba(74,38,8,.95)'; g.lineWidth = 2.6; g.stroke();
+    g.fillStyle = '#3a2411'; g.beginPath(); g.ellipse(27, 29, 3.6, 3, 0, 0, 7); g.fill(); g.strokeStyle = '#fff6cf'; g.lineWidth = 1.2; g.stroke();
+    g.save(); g.transform(1, 0.2, -0.3, 1, 48, 35); g.fillStyle = '#c62a1c'; g.font = '800 25px "Bricolage", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('%', 0, 1); g.restore();
+  })],
+  cordon: [60, 76, trace((g, w) => {
+    // Un anneau de laiton au bout de sa corde tressée
+    const c = w / 2; g.lineCap = 'round';
+    for (const [l, t] of [[9, '#3a2411'], [6, '#c99a55']] as const) { g.strokeStyle = t; g.lineWidth = l; g.beginPath(); g.moveTo(c + 4, 2); g.bezierCurveTo(c - 6, 14, c + 8, 22, c, 36); g.stroke(); }
+    g.strokeStyle = 'rgba(110,68,26,.9)'; g.lineWidth = 1.8; for (let i = 0; i < 7; i++) { const y = 5 + i * 4.6, x = c + 3 * Math.cos(i * 0.9); g.beginPath(); g.moveTo(x - 3, y + 1.8); g.lineTo(x + 3, y - 1.8); g.stroke(); }
+    for (const [l, t] of [[13, '#4a2a08'], [9, '#d79a2e'], [4, '#ffe39a']] as const) { g.strokeStyle = t; g.lineWidth = l; g.beginPath(); g.ellipse(c, 55, 17, 15, 0, l === 4 ? 2.6 : 0, l === 4 ? 5.2 : 7); g.stroke(); }
+    g.fillStyle = '#b8791f'; g.strokeStyle = '#4a2a08'; g.lineWidth = 2; g.beginPath(); g.roundRect(c - 7, 33, 14, 10, 4); g.fill(); g.stroke();
+  })],
+  brique: [58, 80, trace(g => {
+    // Une brique de lait, sans son bouchon : face claire à gauche, face à l'ombre à droite, toit plié
+    g.lineJoin = 'round'; const face = (p: readonly number[], t: string | CanvasGradient) => { polygone(g, p); g.fillStyle = t; g.fill(); g.strokeStyle = '#26303f'; g.lineWidth = 2.6; g.stroke(); };
+    const a = g.createLinearGradient(6, 30, 30, 76); a.addColorStop(0, '#ffffff'); a.addColorStop(1, '#dfe7f2'); const b = g.createLinearGradient(30, 30, 54, 76); b.addColorStop(0, '#b9c6d9'); b.addColorStop(1, '#8b9bb4');
+    face([6, 27, 30, 38, 30, 76, 6, 64], a); face([30, 38, 53, 27, 53, 64, 30, 76], b); face([6, 27, 17, 10, 41, 21, 30, 38], '#eef3fa'); face([41, 21, 53, 27, 30, 38], '#a5b4ca'); face([17, 10, 41, 21, 41, 14, 17, 3], '#ffffff');
+    g.save(); polygone(g, [6, 27, 30, 38, 30, 76, 6, 64]); g.clip(); g.fillStyle = '#3f8fd6'; g.beginPath(); g.moveTo(4, 50); g.bezierCurveTo(12, 44, 18, 62, 32, 56); g.lineTo(32, 80); g.lineTo(4, 80); g.fill(); g.restore();
+    g.save(); polygone(g, [30, 38, 53, 27, 53, 64, 30, 76]); g.clip(); g.fillStyle = '#2d6ba8'; g.beginPath(); g.moveTo(28, 57); g.bezierCurveTo(38, 60, 44, 44, 56, 50); g.lineTo(56, 80); g.lineTo(28, 80); g.fill(); g.restore();
+    g.fillStyle = '#26303f'; g.beginPath(); g.ellipse(22, 24, 5, 4, 0.4, 0, 7); g.fill(); g.fillStyle = '#5c6b80'; g.beginPath(); g.ellipse(22, 23, 3, 2, 0.4, 0, 7); g.fill();
+  })],
+  lettre: [64, 64, trace((g, w, h) => { g.font = '800 62px "Bricolage", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText('P', w / 2, h / 2 + 4); })],
+  // Les tours qui restent
+  pastille: [64, 64, trace(g => { const f = g.createRadialGradient(26, 22, 4, 32, 32, 30); f.addColorStop(0, '#4b3a30'); f.addColorStop(1, '#1d1410'); g.arc(32, 32, 28, 0, 7); g.fillStyle = f; g.fill(); g.lineWidth = 3; g.strokeStyle = 'rgba(12,8,6,.95)'; g.stroke(); })],
+  cercle: [64, 64, points((x, y) => { const r = Math.hypot(x, y); return doux(0.9, 0.84, r) * doux(0.66, 0.72, r); })],
+  ...Object.fromEntries([...'0123456789'].map(c => [`c${c}`, [34, 46, chiffre(c)] as [number, number, Peintre]])),
   etoile: [64, 64, trace(g => { g.lineJoin = 'round'; etoile(g, 32, 34, 25, 11.5); g.strokeStyle = 'rgba(92,48,8,.9)'; g.lineWidth = 9; g.stroke(); const f = g.createLinearGradient(16, 8, 46, 58); f.addColorStop(0, '#fffbd6'); f.addColorStop(0.45, '#ffd74a'); f.addColorStop(1, '#ee951c'); g.fillStyle = f; g.fill(); g.strokeStyle = '#ffe88f'; g.lineWidth = 2.4; g.stroke(); })],
   // Signes des états
   'signe-haut': [64, 64, signe(g => { g.beginPath(); g.moveTo(-15, 3); g.lineTo(0, -14); g.lineTo(15, 3); g.moveTo(0, -12); g.lineTo(0, 17); }, 8)],

@@ -1,0 +1,173 @@
+[
+  {
+    "id": "rira-bien-qui-rira-le-dessert",
+    "nom": "Rira bien qui rira le dessert",
+    "type": "principale",
+    "zone": "grande-savarine",
+    "niveau": 83,
+    "donneur": "marabout-de-ficelle",
+    "prealables": [{ "type": "quete", "quete": "taupe-la", "etat": "faite" }],
+    "resume": "À Ouaga-Doux-Goût, le Marabout-de-Ficelle n'a plus un seul gâteau à emballer : tout le village a dépensé son Blé en arrosoirs.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "À la Réserve-Naturelle, reprendre aux Phaco-pas-Cher les parts de gâteau sauvage qu'ils bradent à la sauvette.",
+        "objectifs": [{ "type": "rapporter", "objet": "part-de-gateau-sauvage", "n": 4, "a": "marabout-de-ficelle" }],
+        "dialogue": "rira-bien-qui-rira-le-dessert.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Au Safari-Golo, suivre les rires avec Léo Part jusqu'au Compagnon du Tour, qui a craqué pour onze réveils : il n'a plus un Blé, mais il n'est plus jamais en retard.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-grande-savarine" }],
+        "dialogue": "rira-bien-qui-rira-le-dessert.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Dans la Plaine du Sirop-Co, passer devant cinq occasions en or sans en ramasser une seule : c'est bien plus dur que de se battre.",
+        "objectifs": [{ "type": "parler", "pnj": "occasion-en-or" }],
+        "dialogue": "rira-bien-qui-rira-le-dessert.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Au Tohu-Baba, obtenir la Clé d'Impulsion, que Guy Mauve laisse juste au bord de sa caisse, à portée de main.",
+        "objectifs": [{ "type": "parler", "pnj": "guy-mauve" }],
+        "dialogue": "rira-bien-qui-rira-le-dessert.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Entrer dans le Terrier du Coup de Cœur, garder les mains dans ses poches, et rire le dernier.",
+        "objectifs": [{ "type": "donjon", "donjon": "terrier-du-coup-de-coeur" }]
+      },
+      {
+        "id": "e6",
+        "texte": "Retourne voir Marabout-de-Ficelle.",
+        "objectifs": [{ "type": "parler", "pnj": "marabout-de-ficelle" }],
+        "dialogue": "rira-bien-qui-rira-le-dessert.e6"
+      }
+    ],
+    "recompenses": {
+      "xp": 37000,
+      "ble": 2250,
+      "choix": [
+        { "objet": "bandeau-de-baba", "n": 1 },
+        { "objet": "medaille-peace-tache", "n": 1 },
+        { "objet": "sandaloukoums", "n": 1 }
+      ]
+    },
+    "chapitre": 13
+  },
+  {
+    "id": "peigner-la-girafe",
+    "nom": "Peigner la girafe",
+    "type": "secondaire",
+    "zone": "grande-savarine",
+    "niveau": 84,
+    "donneur": "tata-tin",
+    "prealables": [],
+    "resume": "Un Clou-de-Girafe s'est roulé dans le caramel : il a des nœuds du front jusqu'à la queue, et il en a honte. Il te faut un peigne à glaçage, trois escabeaux et toute la patience du monde.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Demander à Léo Part où peut bien se cacher une girafe. Et lui emprunter ses trois escabeaux.",
+        "objectifs": [{ "type": "parler", "pnj": "leo-part" }],
+        "dialogue": "peigner-la-girafe.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Peigner la girafe sur la Piste de Vanille-Part, du front jusqu'à la queue. C'est long. C'est même tout l'intérêt.",
+        "objectifs": [{ "type": "parler", "pnj": "girafe-caramelisee" }],
+        "dialogue": "peigner-la-girafe.e2"
+      }
+    ],
+    "recompenses": { "xp": 10100, "ble": 615, "objets": [{ "objet": "pain-tade", "n": 3 }] }
+  },
+  {
+    "id": "c-est-pas-la-mare-a-boire",
+    "nom": "C'est pas la mare à boire",
+    "type": "secondaire",
+    "zone": "grande-savarine",
+    "niveau": 85,
+    "donneur": "lily-monade",
+    "prealables": [],
+    "resume": "La mare baisse d'un verre par heure, et Lily Monade compte les glaçons en soupirant. Suis la très longue paille qui part du bord, traverse toute la savane derrière elle, et fais connaissance avec ce qui boit au bout.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Suivre la paille par la Piste de Vanille-Part, à travers toute la savane, jusqu'au Kili-Mange-Gâteau. Et voir ce qui boit au bout.",
+        "objectifs": [
+          { "type": "visiter", "carte": "grande-savarine.piste-de-vanille-part" },
+          { "type": "parler", "pnj": "bout-de-la-paille" }
+        ],
+        "dialogue": "c-est-pas-la-mare-a-boire.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Demander ses quatorze arrosoirs à Guy Mauve. Il ne sait pas dire non : pour une fois, ça tombe bien.",
+        "objectifs": [{ "type": "parler", "pnj": "guy-mauve" }],
+        "dialogue": "c-est-pas-la-mare-a-boire.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Annoncer la nouvelle à Lily Monade, et monter arroser la montagne avant la nuit. On a le temps : le soleil n'est pas pressé.",
+        "objectifs": [{ "type": "parler", "pnj": "lily-monade" }],
+        "dialogue": "c-est-pas-la-mare-a-boire.e3"
+      }
+    ],
+    "recompenses": { "xp": 10100, "ble": 610, "objets": [{ "objet": "soupe-de-fruits-defendus", "n": 2 }] }
+  },
+  {
+    "id": "un-elephondant-ca-trempe-enormement",
+    "nom": "Un éléphondant, ça trempe énormément",
+    "type": "secondaire",
+    "zone": "grande-savarine",
+    "niveau": 87,
+    "donneur": "leo-part",
+    "prealables": [],
+    "resume": "Un Éléphondant attend depuis vingt ans la moitié de biscuit qu'on lui a promise, et bien sûr, il n'a rien oublié. Retrouve la recette, recuis le biscuit, et viens le tremper avec lui.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Soulever des Hippopotartes jusqu'à retrouver la recette du biscuit, puis la porter à Tata Tin.",
+        "objectifs": [{ "type": "rapporter", "objet": "recette-aplatie", "n": 1, "a": "tata-tin" }],
+        "dialogue": "un-elephondant-ca-trempe-enormement.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Porter la moitié promise au vieil Éléphondant, à la Case-Départ.",
+        "objectifs": [{ "type": "rapporter", "objet": "demi-biscuit", "n": 1, "a": "vieil-elephondant" }],
+        "dialogue": "un-elephondant-ca-trempe-enormement.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Aller chercher le petit garçon. Il a vingt ans de plus, un chapeau de safari, et très peur.",
+        "objectifs": [{ "type": "parler", "pnj": "leo-part" }],
+        "dialogue": "un-elephondant-ca-trempe-enormement.e3"
+      }
+    ],
+    "recompenses": { "xp": 10100, "ble": 605, "objets": [{ "objet": "poulet-yassa-va", "n": 2 }] }
+  },
+  {
+    "id": "pour-un-oui-ou-pour-un-non",
+    "nom": "Pour un oui ou pour un non",
+    "type": "secondaire",
+    "zone": "grande-savarine",
+    "niveau": 88,
+    "donneur": "guy-mauve",
+    "prealables": [{ "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "faite" }],
+    "resume": "Guy Mauve voudrait apprendre à dire non. Pour l'instant, il a dit oui à tous les professeurs, et il a un parasol de plus.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aller dire non à trois Phaco-pas-Cher, de la part de Guy Mauve. Bien fort. Il regarde.",
+        "objectifs": [{ "type": "tuer", "monstre": "phaco-pas-cher", "n": 3 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Faire répéter Guy Mauve : lui demander n'importe quoi, jusqu'à ce que ça sorte.",
+        "objectifs": [{ "type": "parler", "pnj": "guy-mauve" }],
+        "dialogue": "pour-un-oui-ou-pour-un-non.e2"
+      }
+    ],
+    "recompenses": { "xp": 10100, "ble": 605, "objets": [{ "objet": "pain-tade", "n": 3 }], "titre": "Professeur de non" }
+  }
+]

@@ -1,0 +1,25 @@
+[
+  {
+    "id": "grande-savarine.etal",
+    "nom": "L'étal de Tata Tin",
+    "articles": [
+      { "objet": "pain-bis-repetita" },
+      { "objet": "pain-quotidien" },
+      { "objet": "veloute-de-velours" },
+      { "objet": "retour-au-four" },
+      { "objet": "pain-tade" },
+      { "objet": "soupe-de-fruits-defendus" },
+      { "objet": "poulet-yassa-va" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "grande-savarine.guichet",
+    "nom": "Le guichet de Guy Mauve",
+    "articles": [{ "objet": "cle-d-impulsion" }],
+    "rachete": ["ressource"]
+  }
+]

@@ -1,0 +1,417 @@
+{
+  "zone": "grande-savarine",
+  "sousTitre": "Une savane sucrée, un soleil qui n'en finit pas, et quelqu'un qui ricane",
+  "arrivee": "L'herbe sent la vanille, le sol fait « squitch », et le soleil se couche depuis ce matin. Au loin, une montagne en forme de gâteau. Plus près, un arrosoir. Puis deux. Puis douze. Rien ne pousse. Et dans les hautes herbes, quelqu'un rit.",
+  "style": "savane",
+  "flancs": "grande-savarine-savarin",
+
+  "monstres": {
+    "gnou-gat": {
+      "texte": "Il n'a jamais voulu charger. C'est celui d'avant qui a commencé. Et celui d'avant dit la même chose.",
+      "repliques": ["C'est pas moi, c'est derrière qui pousse !"],
+      "sorts": [
+        "Coup de corne | 3 cm : degats | Une corne en nougat. On sent bien les amandes.",
+        "Charge du troupeau | 3 cm, 2-5 ligne, cible caseLibre, croix 1 sans-centre, relance 2 : bond + degats 0.7 + pousse 1 | Il fonce tout droit, jusqu'à cinq cases. À l'arrivée, ses quatre voisins prennent un coup et reculent d'une case.",
+        "« Ça colle ? » | 2 cm, soi, relance 3 : +35 rideau 2t | Il a pris le soleil, il colle : 35 de Rideau en plus pendant deux tours. Pour s'en décoller, il faut y laisser des Pas."
+      ]
+    },
+    "hippopotarte": {
+      "texte": "Il s'assied sans regarder. Pour lui, le monde est plein de coussins, et la plupart crient.",
+      "repliques": ["La place est libre ? Elle va l'être."],
+      "sorts": [
+        "Coup de hanche | 3 cm : degats | Il ne le fait pas exprès. Il fait lourd, voilà tout.",
+        "Assis ! | 4 cm, contact, travers 1, relance 2 : degats 0.9 + pesant 2t | Il s'assied sur trois cases de large. Dessous, on ne bondit plus et on ne change plus de place, pendant deux tours.",
+        "Bâillement | 3 cm, 1-1 ligne, cone 2, relance 2 : attire 2 | Il ouvre la gueule : tout ce qui se trouve devant, jusqu'à trois cases, avance de deux. Ne bâille pas, c'est pire.",
+        "Fond de tarte | 2 cm, soi, relance 3 : bouclier 1.6 2t | Il se cale dans son moule : un gros bouclier de pâte brisée pour deux tours. Elle porte bien son nom : insiste."
+      ]
+    },
+    "phaco-pas-cher": {
+      "texte": "Il casse tout : les prix, les œufs, les chaises. Avec les morceaux, il te fait un lot.",
+      "repliques": ["Trois coups pour le prix d'un, rien que pour toi !"],
+      "sorts": [
+        "Trois pour le prix d'un | 3 cm : degats x3 | Trois petits coups de défense, à la suite. Le troisième est offert.",
+        "À prix d'ami | 2 cm, relance 2 : attendri 2t | Une grande tape dans le dos : 10 % de Conservation en moins, pendant deux tours. C'est à ça qu'on reconnaît les amis.",
+        "Dernière démarque | 3 cm, soi, allies, relance 3 : +2 cm 2t soi + -25 conservation 2t soi | Il brade sa peau : 2 CM de plus, ce tour et le suivant, mais 25 % de Conservation en moins. C'est le moment d'en profiter."
+      ]
+    },
+    "buffle-a-volonte": {
+      "texte": "Il porte le repas sur son dos et attend que tout le monde soit servi. Lui, il n'a jamais goûté. Personne n'y a pensé.",
+      "repliques": ["Servez-vous ! … Pas toi."],
+      "sorts": [
+        "Corne d'abondance | 3 cm, 1-3 : degats | Des olives, un canapé, une soucoupe. Tout part. Tout arrive.",
+        "À table ! | 3 cm, 1-5 sans-vue, cible allie, relance 2 : ramene 3 + soin 1.1 | Il appelle un ami blessé, le ramène de trois cases vers lui et lui remplit une assiette.",
+        "« Servez-vous ! » | 4 cm, soi, rond 1 sans-centre, allies, relance 2 : soin 0.7 | Tous ses amis au contact reprennent des Victuailles. Tout le monde se sert. Personne ne débarrasse.",
+        "Coup de nappe | 3 cm, soi, rond 1 sans-centre, relance 2 : pousse 2 | Il secoue sa nappe : tous ceux qui s'y accoudent reculent de deux cases, avec les miettes."
+      ]
+    },
+    "baba-bouin": {
+      "texte": "Trempé jusqu'aux oreilles, et ravi d'en faire profiter les autres. Il rit avant de tomber : ça gagne du temps.",
+      "repliques": ["Tu veux goûter ? Trop tard, c'est sur toi."],
+      "sorts": [
+        "Quartier d'orange | 3 cm, 2-5 : degats | Il en a déjà mangé un bout. Il vise avec le reste.",
+        "Giclée de sirop | 3 cm, 2-5, relance 2 : degats 0.4 + pose nappe croix 1 2t entree : retire 1 pas + pesant 1t | Un jet de sirop, et une flaque en croix pour deux tours. Qui y entre perd 1 Pas et ne bondit plus pendant un tour.",
+        "Faire la grimace | 3 cm, 1-4, relance 3 : silence 1t | Il te tire une langue si longue que tu en perds la tienne : rien que ton Coup d'outil, pendant un tour.",
+        "Courage, grimpons | 2 cm, 1-5, cible allie, relance 2 : echange | Quand on approche, il échange sa place avec un ami, et le laisse expliquer la situation."
+      ]
+    },
+    "elephondant": {
+      "texte": "Il n'a rien oublié. Ni le bien, ni le mal, ni l'endroit où tu as caché le dernier carré.",
+      "repliques": ["Je me souviens de toi. Déjà."],
+      "sorts": [
+        "Coup de trompe | 3 cm, 1-2 : degats | Une trompe en ganache. C'est doux, et puis c'est lourd.",
+        "Une mémoire d'éléphondant | 2 cm, 1-6, relance 3 : marque 20 2t | Il te regarde, et il retient : te voilà Marqué. Pendant deux tours, tu reçois 20 % de dégâts en plus, et tout le troupeau te cherche.",
+        "Trompe-l'œil | 3 cm, 1-2, relance 2 : degats 0.4 + pousse 2 + aveugle 2 1t | Un revers de trompe : tu recules de deux cases, et tu ne vises plus à plus de deux cases pendant un tour.",
+        "Cœur coulant | 3 cm, soi, relance 3 : pose nappe croix 1 2t entree : degats 0.3 + brule 0.3 1t | Son cœur s'ouvre, et du chocolat brûlant nappe les cases voisines pour deux tours. Qui y entre prend un coup et Brûle."
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "Une gueule grande ouverte, avec des râteaux pour dents. Partout, des petits cœurs en carton. Il n'y a rien d'écrit dessus : c'est à toi de trouver une raison.",
+    "titre": "Les mains dans les poches",
+    "salles": [
+      "Un couloir d'arrosoirs. Tu n'as pas de jardin. Au bout du couloir, tu te dis que tu pourrais en avoir un.",
+      "Un panier. Dans le panier, un panier. Dans le tout dernier, un petit mot : « Tu y es presque. »",
+      "Un broc. Un seul, sur une table, sous une lumière très douce. Tu n'as pas besoin d'un broc. Continue de te le dire."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "E2 remontant1",
+    "pieces": {
+      "toque": "serre-tete fleur | Il retient les cheveux et les mauvaises pensées. Surtout les cheveux.",
+      "tablier": "gilet broderie | Des franges partout. Chacune a trempé dans la soupe de quelqu'un.",
+      "medaille": "medaille fleur | Elle est verte, elle fait une tache, et elle te souhaite une très bonne journée.",
+      "bague": "anneau | Il a gardé ses épines. La paix, oui. Les câlins, sur rendez-vous.",
+      "ceinture": "cordon | Elle ne serre pas, elle ne tient rien. C'est tout à fait l'idée.",
+      "sabots": "espadrilles | Elles sèment du sucre. On retrouve toujours son chemin, et quelques fourmis."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "C2 coupDeMaitre1",
+    "coup": "Tout à la pelle | On y va franchement. On triera plus tard.",
+    "pieces": {
+      "toque": "chapeau | On l'avait pris pour les fleurs. On n'avait pas de fleurs. Alors, on l'a mis là.",
+      "tablier": "veste pois | En papier bulle. Impossible de rester sérieux plus de cinq minutes : ploc.",
+      "medaille": "collier | Il sonne toujours à l'heure. Autour de toi, tout le monde se réveille.",
+      "outil": "Elle ramasse tout, dans le désordre, et elle rend tout, dans un autre."
+    }
+  },
+  "compagnon": { "profil": "fauxFuyant2 victuailles1", "texte": "Elle voit loin, elle marche doux. Pour lui parler à l'oreille, prévoir l'après-midi." },
+
+  "objets": {
+    "corne-de-nougat": "Elle colle aux dents. Surtout quand elle arrive vite.",
+    "fond-de-culotte-brisee": "Pâte brisée, bien tassée. Il faut dire qu'il y passait ses journées.",
+    "defense-bradee": "Moins chère que la vraie. C'est la vraie.",
+    "nappe-de-buffle": "Tachée à chaque repas. En la lisant de gauche à droite, on a tous les menus de l'année.",
+    "queue-de-baba": "Elle goutte. Elle a toujours goutté. On ne pose plus la question.",
+    "coeur-d-elephondant": "Encore tiède. Il se souvient de tout, et il te pardonne presque.",
+    "eclat-de-rire": "Il fait « tching » quand on le secoue. Personne ne se rappelle ce qui était si drôle.",
+    "vanille-nu-pieds": "Elle n'a jamais voulu de chaussures. Pour le reste, elle a très bon goût.",
+    "pain-de-singe": "Ni pain, ni singe. Un fruit qui aimerait dire deux mots à celui qui l'a baptisé.",
+    "mil-excuses": "Tu t'inclines, il s'incline. Tu te redresses, il s'incline encore. Prévoir une heure.",
+    "sucre-candide": "Il croit tout ce qu'on lui raconte. Ne lui parle pas du café.",
+    "cle-d-impulsion": "Tu ne sais pas pourquoi tu l'as prise. C'est exactement comme ça qu'elle marche."
+  },
+  "nouveaux": [
+    "quete | Part de gâteau sauvage | gateau-part #D48A32 #FFF4DE, phaco-pas-cher 60% | Élevée en plein air, nourrie au sirop. Elle n'avait jamais vu une assiette.",
+    "quete | Recette aplatie | parchemin, hippopotarte 45% | Vingt ans sous un Hippopotarte. On lit encore « beurre ». Et « aïe ».",
+    "quete | Demi-biscuit | biscuit | La moitié promise il y a vingt ans. Elle sort du four.",
+    "pain | Pain-tade | Tacheté au sésame. Il s'est échappé deux fois du fournil, en courant.",
+    "soupe | Soupe de fruits défendus | On ne devrait pas. … Trop tard, le bol est vide.",
+    "plat | Poulet yassa va | donne conservation | On te demande si ça va. Tu réponds la bouche pleine, et tout le monde comprend.",
+    "outil canne-a-peche | Paille à rallonge | S2 victuailles1 | On boit la mare sans quitter sa chaise. Par vent fort, prévoir une deuxième gorgée.",
+    "ceinture | Banane de safari | F2 coupDeMaitre1, allure sacoche | Une vraie banane. On y range les petites choses, et on la finit au goûter."
+  ],
+
+  "pnj": {
+    "marabout-de-ficelle": {
+      "accueil": "Bonjour. (Au loin, quelqu'un crie : « Jour de fête ! » Quelqu'un d'autre : « Fête foraine ! ») … Je n'aurais pas dû finir ma phrase.",
+      "libere": "Cent gâteaux à emballer, et je manque de ficelle ! (Au loin : « Selle de chameau ! » Il hésite. Il prend son souffle.) … MOTS CROISÉS ! (Tout le village applaudit.)",
+      "bavardages": [
+        ["Tu ne finis jamais tes phrases ?", ["J'évite. Un lundi, j'ai dit « chapeau ». Ça s'est arrêté le jeudi, sur « potiron ».", "> Rond-point !", "Non. Non, non, non. (Au loin : « Point-virgule ! ») … Merci. Vraiment, merci."]],
+        ["Elle vient d'où, cette Hyène ?", ["Un jour, quelqu'un a cassé les prix. Un éclat est tombé par ici, dans l'herbe, et il s'est mis à rire tout seul.", "> Ça devait être drôle.", "Au début, oui. (Il tend l'oreille. Pour une fois, au loin, personne n'enchaîne.)"]]
+      ],
+      "adieu": "À demain ! (Au loin : « Main dans la main ! »)"
+    },
+    "tata-tin": {
+      "accueil": "Au revoir, et merci ! … Attends, j'ai commencé par la fin. Qu'est-ce qu'il te fallait ?",
+      "libere": "J'ai sauté de joie, et après, j'ai demandé pourquoi. (Elle retourne la table pour la mettre.) Allez, on prend le café, et ensuite, on mange !",
+      "bavardages": [["Tu fais tout à l'envers ?", ["Un jour, j'ai laissé tomber une tarte. Elle était meilleure. Alors, j'ai laissé tomber tout le reste.", "> Même la caisse ?", "J'ai essayé. (Un temps.) Non. La caisse, ça ne marche pas."]]],
+      "adieu": "Bonjour, Tata !"
+    },
+    "leo-part": {
+      "accueil": "Chut… Là, devant toi, un Gnou-gat adulte, magnifique. (Un nuage de poussière.) C'était un Gnou-gat adulte, magnifique.",
+      "libere": "Ils ne courent plus ! Hier, j'en ai vu un de profil. De PROFIL ! (Il chuchote, mais ses mains tremblent.) Demain, je tente les trois quarts.",
+      "bavardages": [
+        ["Tu les as déjà vus de face ?", "Une fois, un Éléphondant. Ce jour-là, c'est moi qui courais."],
+        ["Tu les reconnais vraiment de dos ?", "Au bruit. « Floc », c'est un Baba-bouin. « Boum », un Hippopotarte qui s'assied. « Tching »… ça, ce n'est pas dans le guide. Va-t'en doucement."]
+      ],
+      "adieu": "(Reculer, pour lui montrer son profil.)"
+    },
+    "lily-monade": {
+      "accueil": "Bonjour bonjour ! Approche, ils sont tous réveillés ! Voici Gérard, Paulette, Hortense… (Hortense fond un peu.) Elle est émotive.",
+      "libere": "La mare est pleine à ras bord ! On fait la queue, on trinque, on se raconte tout ! Et Paulette nage toute seule !",
+      "bavardages": [
+        ["Tu donnes un prénom à tes glaçons ?", ["Évidemment ! Et le soir, je les compte. Il en manque toujours un ou deux.", "> Ils s'en vont ?", "Oh non. Ils sont là, dans l'eau. Alors, je dis bonsoir à toute la mare, et je remue un peu."]],
+        ["Et cet éclair, la nuit, tout au loin ?", "Toujours au même endroit ! Je l'ai appelé Édouard. Il clignote, je lui fais signe. (Plus bas.) On dirait qu'il attend qu'on vienne le chercher."]
+      ],
+      "adieu": "Bonne journée, Gérard."
+    },
+    "guy-mauve": {
+      "accueil": "Oui ? Oui, bien sûr. (Tu n'as encore rien demandé.) Pardon. C'est devenu un réflexe.",
+      "libere": "Ce matin, on m'a proposé un parasol. J'ai répondu… (Il inspire.) … « Je vais réfléchir. » (Il doit s'asseoir.)",
+      "bavardages": [
+        ["C'est à toi, ces quatorze arrosoirs ?", ["Elle m'en a tendu un, j'ai dit oui, elle a ri. Alors, elle m'en a tendu un autre.", "> Et tu as un jardin ?", "Un balcon. Enfin, j'avais un balcon. Il est dessous."]],
+        ["Comment résiste-t-on à cette Hyène ?", "Elle sème de jolies choses. Chaque fois qu'on en ramasse une, la meute compte un petit de plus. Éloigne-la d'eux, et garde les mains dans tes poches."]
+      ],
+      "adieu": "Non merci, rien d'autre. … Tu vois ? À toi."
+    },
+    "compagnon-du-tour": { "carte": "safari-golo", "quand": "quete chapitre encours e2", "accueil": "Ne dis rien. (Dring.) S'il te plaît, ne dis rien. (Dring.)" },
+    "occasion-en-or": {
+      "nom": "Une occasion en or", "titre": "au bord du chemin, comme par hasard", "carte": "plaine-du-sirop-co", "dessin": "coup-de-coeur", "quand": "quete chapitre encours e3",
+      "accueil": "(Elle brille. Elle le fait exprès.)"
+    },
+    "girafe-caramelisee": {
+      "nom": "Une girafe pleine de nœuds", "titre": "ne souhaite pas en parler", "carte": "piste-de-vanille-part", "dessin": "clou-de-girafe", "quand": "quete peigner-la-girafe encours e2",
+      "accueil": "(Elle regarde ailleurs. De là-haut, ailleurs, c'est très loin.)"
+    },
+    "bout-de-la-paille": {
+      "nom": "Le bout de la paille", "titre": "planté dans la montagne", "carte": "kili-mange-gateau", "dessin": "grande-savarine-kili-mange-gateau", "quand": "quete c-est-pas-la-mare-a-boire encours e1",
+      "accueil": "(Slurp.)"
+    },
+    "vieil-elephondant": {
+      "nom": "Un très vieil Éléphondant", "titre": "attend", "carte": "case-depart", "dessin": "elephondant", "quand": "quete un-elephondant-ca-trempe-enormement encours",
+      "accueil": "(Il te regarde approcher. Il a tout son temps. Il l'a déjà prouvé.)"
+    },
+    "eleph-qui-n-attend-plus": {
+      "nom": "Le même vieil Éléphondant", "titre": "n'attend plus", "carte": "case-depart", "dessin": "elephondant", "quand": "quete un-elephondant-ca-trempe-enormement faite",
+      "accueil": "(Il est assis à la même place, mais il n'attend plus. Devant lui, trois bols. Il pousse le troisième vers toi, du bout de la trompe.)",
+      "adieu": "(Tremper. Sans se presser.)"
+    },
+    "petit-de-la-hyene": {
+      "nom": "Un petit de la hyène", "titre": "tient la nappe", "carte": "ouaga-doux-gout", "dessin": "rit-quiqui", "quand": "liberee",
+      "accueil": "(Il tient un coin de la nappe entre ses dents. Il fait très attention à ne pas rire. Ses oreilles, elles, ont déjà commencé.)",
+      "bavardages": [["(Renifler.) Ça sent le pain chaud, non ?", "(Il renifle aussi. Il regarde les tartes, la nappe, le ciel. Personne n'a fait de pain. Il remue la queue quand même.)"]],
+      "adieu": "(Lui gratter une oreille.)"
+    }
+  },
+
+  "chapitre": {
+    "offre": [
+      "> Rien à emballer, aujourd'hui ?",
+      "Huit jours sans un gâteau ! (Au loin : « Tôt ou tard ! ») Le village a dépensé tout son Blé en arrosoirs. (Au loin : « Soir de bal ! ») Et il ne pousse… rien. (Silence.) Tiens. « Rien », ça marche.",
+      "> Qui leur a vendu tout ça ?",
+      "Une Hyène. Elle rit, tu ris, et tu rentres chez toi avec un ballon. (Au loin : « Longue vie ! ») Il leur faudrait un vrai goûter, pour qu'ils se rappellent.",
+      "> Il reste des gâteaux sauvages, non ?",
+      "À la Réserve-Naturelle, mais les Phaco-pas-Cher les bradent. Rapporte-m'en quatre parts. (Au loin : « Par là ! ») … Pour une fois, ça aide.",
+      "> J'y cours !", "> Cours toujours !"
+    ],
+    "encours": "(Il ouvre le bec. Il le referme. Il cherche une phrase sans danger.) … Hum.",
+    "etapes": [
+      { "faire": "rapporter part-de-gateau-sauvage x4 a marabout-de-ficelle",
+        "dit": [
+          "Quatre parts, quatre boîtes, quatre nœuds ! (Il pose le tout au milieu de la place. Les gens s'approchent, un arrosoir dans chaque main.)",
+          "> Servez-vous !",
+          "(Ils regardent le gâteau. Ils regardent leurs mains. Pour prendre l'un, il faut poser l'autre. C'est long. Et puis, un par un : clong. Clong. Clong.)",
+          "> C'est bien parti.",
+          "Il faut trouver d'où vient ce rire. Léo Part l'entend tous les soirs, au Safari-Golo. (Au loin : « Loterie ! ») … Ils baissent, je trouve.",
+          "> (Suivre le rire.)"
+        ] },
+      { "faire": "parler compagnon-du-tour",
+        "dit": [
+          "(Léo Part écarte les herbes. « Chut. C'est là que ça rit. » Derrière le buisson, onze réveils, et le Compagnon du Tour, qui essaie de les cacher sous sa veste.)",
+          "> Tu avais juré de ne rien acheter !",
+          "À partir de midi ! J'avais juré à partir de midi ! (Dring.) Il était moins cinq. (Dring.) Enfin… sur celui-là.",
+          "> Et il te reste combien ?",
+          "Plus un Blé. Mais je ne suis plus jamais en retard. (Il baisse la voix.) Le plus drôle, c'est qu'à chaque réveil, il y avait un petit de plus pour rire avec elle.",
+          ">! Tu m'en donnes un ? | (Il te le tend. Dans les herbes, quelqu'un pouffe. Tu le lui rends, très vite.)", "> (Mettre les mains dans ses poches.)",
+          "Voilà, comme ça. J'en laisse dix à Léo, pour ses touristes. Je garde le petit : il retarde, on se comprend. Et je file au Marais-Chou. Tout y pousse, rien ne s'y vend !",
+          "> Suis bien le chemin."
+        ] },
+      { "faire": "parler occasion-en-or",
+        "dit": [
+          "(Au bord du chemin, un arrosoir, avec un gros nœud rouge. Il est vraiment très joli.)",
+          ">! (Le prendre.) | (Dans les herbes, quelqu'un pouffe. Tu reposes l'arrosoir.)", "> (Passer.)",
+          "(Un ballon. Rond. Tu n'as rien contre les ballons. Celui-là est même un très bon ballon.)",
+          "> (Passer, mais moins vite.)",
+          "(Il se met à pleuvoir. Juste au-dessus de toi. À trois pas, un parapluie.)",
+          "> (Se mouiller.)",
+          "(Une pelote de laine. Quelqu'un a écrit ton nom dessus, au crayon. Il y a une faute.)",
+          "> (Passer, sans corriger.)",
+          "(Plus rien. Juste un petit cœur en carton, planté dans l'herbe : « C'était le dernier. »)",
+          ">! (Demander s'il en reste derrière.) | (Un buisson tremble de bonheur. « Je vais voir ! » Tu te bouches les oreilles.)", "> (Passer quand même.)",
+          "(Un silence vexé. Puis, très loin, du côté du Tohu-Baba, le rire repart. Un peu moins fort.)",
+          "> (Souffler. Longtemps.)"
+        ] },
+      { "faire": "parler guy-mauve",
+        "dit": [
+          "(La clé est tout au bord de la caisse. Elle brille. On l'a posée un peu de travers, pour qu'on ait envie de la redresser.) Oui ?",
+          ">! (Prendre la clé.) | (Sous la caisse, un petit rire. Guy remet la clé au bord.) Pardon. Elle tient beaucoup à ce qu'on la laisse là.", "> Demande-moi si j'en ai besoin.",
+          "Si tu en as… (Il goûte le mot. Il ne l'avait jamais eu en bouche.) … Besoin ? Est-ce que tu en as besoin ?",
+          "> Oui. Pour que ça s'arrête.",
+          "Alors, ce n'est pas un coup de cœur. (Il prend la clé, et il la met dans ta main.) C'est la première fois que je donne quelque chose à quelqu'un qui va s'en servir.",
+          "> J'en prendrai soin. {donner cle-d-impulsion}"
+        ] },
+      { "faire": "donjon" }
+    ],
+    "rendue": [
+      "(Au milieu de la place, un savarin grand comme une roue de charrette. Le Marabout noue la dernière ficelle. Tout le monde attend, les mains vides.)",
+      "> Et la Hyène ?",
+      "Là. (Elle est assise en bout de table, une serviette autour du cou. Devant elle, une part. Pas deux pour le prix d'une. Une.)",
+      "> Elle va la manger ?",
+      "(Elle la renifle. Elle goûte. Et elle rit, tout bas. Ça ne fait pas « tching ». C'est le rire de quelqu'un à qui on a gardé une part.)",
+      "> Rira bien qui rira le dessert !",
+      "… Serre-moi la main ! (Il te tend l'aile, et il rougit jusqu'au bec.) Celui-là, il est de moi.",
+      "> (La serrer.) Main de maître !"
+    ]
+  },
+  "secondaires": [
+    {
+      "offre": [
+        "> Il est à l'envers, ton chaudron.",
+        "Merci, et pardon ! … Je reprends dans l'ordre. J'ai renversé le caramel. Il faut dire qu'une girafe passait dessous.",
+        "> Sous le chaudron ?",
+        "Dessous, dedans, puis partout. Elle a des nœuds du front jusqu'à la queue, et elle en a honte. Prends mon peigne à glaçage. Il faudrait la peigner.",
+        "> TOUTE la girafe ? Bon.", "> J'ai sûrement mieux à faire."
+      ],
+      "encours": "Elle m'a pardonné ? Non : tu l'as peignée ? Non… Bonjour ! Voilà. C'est par là qu'on commence.",
+      "etapes": [
+        { "faire": "parler leo-part", "texte": "Demander à Léo Part où peut bien se cacher une girafe. Et lui emprunter ses trois escabeaux.",
+          "dit": [
+            "Une girafe ? Je connais par cœur. De dos, ça fait : une patte, une patte, une patte, une patte, et très loin, une tête qui boude.",
+            "> Tu sais où elle est ?",
+            "Piste de Vanille-Part, derrière une touffe d'herbe. Tout le monde la voit. On ne lui dit rien, pour ne pas la vexer.",
+            "> Il me faudrait trois escabeaux.",
+            "Prends. (Il hésite.) Quand tu seras là-haut… tu me diras comment c'est, de face ?",
+            "> Promis."
+          ] },
+        { "faire": "parler girafe-caramelisee", "texte": "Peigner la girafe sur la Piste de Vanille-Part, du front jusqu'à la queue. C'est long. C'est même tout l'intérêt.",
+          "dit": [
+            "(Une touffe d'herbe d'un mètre. Derrière, une girafe de six mètres, accroupie, les yeux fermés. Si elle ne te voit pas, tu ne la vois pas.)",
+            ">! Je te vois, tu sais. | (Elle ferme les yeux plus fort. Une goutte de caramel tombe.)", "> (Fermer les yeux aussi.)",
+            "(Un long moment. Puis un souffle de girofle, tout près. Elle a posé la tête sur ton épaule, avec tous ses nœuds.)",
+            "> (Sortir le peigne.)",
+            "(Premier escabeau : les pattes. Deuxième : le dos. Le soleil se couche, et se couche encore. On n'entend plus que le peigne.)",
+            ">! (Tirer un grand coup.) | (Elle se relève d'un bond, avec toi dessus. De là-haut, on voit jusqu'à la mer. Tu redescends, et tu t'excuses.)", "> (Un nœud après l'autre.)",
+            "(Troisième escabeau : la crinière. Le dernier nœud saute. Elle secoue la tête, elle brille, et se regarde longtemps dans une flaque de sirop.)",
+            "> Magnifique. Même de face.",
+            "(Elle rougit jusqu'aux cornes. Sur une girafe, ça prend un certain temps. Puis elle s'agenouille, une patte après l'autre, et elle attend.)",
+            "> (Monter, et regarder loin.) {donner clou-de-girafe}"
+          ] }
+      ]
+    },
+    {
+      "offre": [
+        "> Elle n'était pas plus haute, cette mare ?",
+        "Elle baisse d'un verre par heure ! Regarde, Gérard a pied ! (Gérard est un glaçon.)",
+        "> Quelqu'un boit en cachette ?",
+        "Il y a une paille, là, au bord. Une très, très longue paille, qui s'en va dans les herbes. J'irais bien voir, mais qui surveillerait Hortense ?",
+        "> Je vais suivre la paille.", "> J'en prendrais bien une gorgée."
+      ],
+      "encours": "Trente et un, trente-deux… Tu as trouvé le bout ? Dépêche-toi, Gérard attrape chaud.",
+      "etapes": [
+        { "faire": ["visiter piste-de-vanille-part", "parler bout-de-la-paille"], "texte": "Suivre la paille par la Piste de Vanille-Part, à travers toute la savane, jusqu'au Kili-Mange-Gâteau. Et voir ce qui boit au bout.",
+          "dit": [
+            "(La paille traverse la piste, passe sous un Gnou-gat qui dort, grimpe la pente, et s'enfonce dans la montagne. « Slurp », fait la montagne.)",
+            "> … C'est le Kili qui boit ?",
+            "(Tu poses la main sur la pente. Sèche comme un vieux biscuit. Un savarin, ça s'arrose tous les soirs. Ça fait longtemps que personne n'est monté.)",
+            ">! (Arracher la paille.) | (La montagne a un petit hoquet. Une cerise roule jusqu'à tes pieds. Tu remets la paille, sans faire de bruit.)", "> Tu avais juste soif.",
+            "(« Slurp », répond la montagne, tout doucement. Il lui faudrait du sirop. Beaucoup. Et des arrosoirs. Une bonne quatorzaine.)",
+            "> Quatorze ? Je connais quelqu'un."
+          ] },
+        { "faire": "parler guy-mauve", "texte": "Demander ses quatorze arrosoirs à Guy Mauve. Il ne sait pas dire non : pour une fois, ça tombe bien.",
+          "dit": [
+            "Oui. (Un temps.) Oui à quoi ?",
+            "> Tes arrosoirs. Il y a une montagne à arroser.",
+            "Les quatorze ? Tu veux dire… qu'ils vont servir ? (Il en prend un. C'est la première fois qu'il le tient par l'anse.)",
+            "> Tu viens avec nous ?",
+            "Non ! (Il plaque la main sur sa bouche.) J'ai dit non ? Je ne l'ai pas fait exprès ! Je recommence. Oui. Oui, oui, je viens !",
+            "> Prends celui qui a le nœud."
+          ] },
+        { "faire": "parler lily-monade", "texte": "Annoncer la nouvelle à Lily Monade, et monter arroser la montagne avant la nuit. On a le temps : le soleil n'est pas pressé.",
+          "dit": [
+            "Une montagne qui avait SOIF ! Et personne ne lui avait rien proposé ! (Elle est déjà partie, un arrosoir dans chaque main, quarante glaçons dans son tablier.)",
+            "> Tout le monde monte !",
+            "(Au sommet, on verse. Le village est venu, avec tous ses arrosoirs, et pour la première fois, ils arrosent. La montagne boit. Elle se met à briller.)",
+            "> (Verser le dernier.)",
+            "(Elle lâche la paille. En bas, la mare remonte d'un verre, puis d'un autre. Lily se penche, et elle compte.) … Ils y sont tous ! Même Hortense !",
+            "> Santé, Gérard."
+          ] }
+      ]
+    },
+    {
+      "offre": [
+        "> Qui est-ce, assis tout là-bas ?",
+        "(Il ne se retourne pas.) Un Éléphondant. Il est à la Case-Départ. Hier aussi. L'année dernière aussi. Il attend.",
+        "> Il attend quoi ?",
+        "Un petit garçon lui a donné la moitié d'un biscuit. Il a dit : l'autre moitié, c'est pour demain. (Il tord son chapeau.) C'était il y a vingt ans.",
+        "> Et le petit garçon ?",
+        "Il s'est dit qu'un éléphondant, ça oublie. … Il faudrait refaire ce biscuit. Mais la recette, un Hippopotarte s'est assis dessus.",
+        "> Je m'occupe du biscuit.", "> Le petit garçon pourrait y aller."
+      ],
+      "encours": "Il est toujours là ? (Il regarde ses chaussures.) … Oui. Bien sûr qu'il est toujours là.",
+      "etapes": [
+        { "faire": "rapporter recette-aplatie a tata-tin", "texte": "Soulever des Hippopotartes jusqu'à retrouver la recette du biscuit, puis la porter à Tata Tin.",
+          "attend": "Il me manque la recette. Remarque, on peut commencer par goûter.",
+          "dit": [
+            "(Elle la prend à l'envers.) « Laisser refroidir. Sortir du four. Pétrir. » Enfin quelqu'un de sensé !",
+            ">! Ça se lit dans l'autre sens. | Mais non, regarde : ça commence par « Bon appétit ».", "> Tu peux m'en faire la moitié ?",
+            "La moitié ? Non. Je fais le biscuit entier, et après… (Elle le laisse tomber. Crac. Juste au milieu.) Voilà. C'est tout le métier.",
+            "> Quel coup de main ! {donner demi-biscuit}"
+          ] },
+        { "faire": "rapporter demi-biscuit a vieil-elephondant", "texte": "Porter la moitié promise au vieil Éléphondant, à la Case-Départ.",
+          "attend": "(Il renifle tes mains vides. Il en a vu d'autres.)",
+          "dit": [
+            "(Il regarde le biscuit. Il regarde tes mains. Puis il regarde le chemin, derrière toi, jusqu'au bout. Il ne mange pas.)",
+            "> C'est bien celui-là, pourtant.",
+            "(Il hoche la tête. C'est bien celui-là. Il le pose à côté d'un bol de lait, très vieux, très propre. Il y a deux bols.)",
+            "> … Ce n'est pas le biscuit que tu attends.",
+            "(Il ne dit rien. Une grosse larme de chocolat tombe dans le deuxième bol.)",
+            "> Ne bouge pas. Je reviens."
+          ] },
+        { "faire": "parler leo-part", "texte": "Aller chercher le petit garçon. Il a vingt ans de plus, un chapeau de safari, et très peur.",
+          "dit": [
+            "Alors ? Il a mangé ?",
+            "> Il y a deux bols.",
+            "(Il enlève son chapeau. Il le remet. Il l'enlève.) Et s'il me reconnaît ? … Oui. Évidemment qu'il va me reconnaître.",
+            "> Vas-y de face.",
+            "(À dix pas, l'Éléphondant se lève. Léo ne court pas. L'Éléphondant non plus. Il casse la moitié de biscuit en deux, et en pousse un morceau du bout de la trompe.)",
+            "> (Les laisser tremper.)",
+            "(Bien plus tard, Léo revient.) Il a les yeux marron. … Je ne savais pas. De dos, ça ne se voit pas.",
+            "> (Lui prêter un mouchoir.)"
+          ] }
+      ]
+    },
+    {
+      "titre": "Pour un oui ou pour un non", "donneur": "guy-mauve", "niveau": 88, "apres": "quete chapitre faite",
+      "resume": "Guy Mauve voudrait apprendre à dire non. Pour l'instant, il a dit oui à tous les professeurs, et il a un parasol de plus.",
+      "offre": [
+        "> Toujours portier ?",
+        "On m'a demandé si je restais, alors… (Il soupire.) Je voudrais apprendre à dire non. Trois Phaco-pas-Cher m'ont déjà vendu la méthode.",
+        "> Elle est bien ?",
+        "C'est un parasol. (Un temps.) Tu irais leur dire non, à ma place ? Bien fort. Je regarderai d'ici comment on fait.",
+        "> Oui. … Tu vois, ça sert aussi.", "> Non. (Il applaudit. Il prend des notes.)"
+      ],
+      "encours": "Vas-y, je regarde ! (Il a des jumelles toutes neuves. Cinq paires.)",
+      "etapes": [
+        { "faire": "tuer phaco-pas-cher x3", "texte": "Aller dire non à trois Phaco-pas-Cher, de la part de Guy Mauve. Bien fort. Il regarde." },
+        { "faire": "parler guy-mauve", "texte": "Faire répéter Guy Mauve : lui demander n'importe quoi, jusqu'à ce que ça sorte.",
+          "dit": [
+            "Magnifique ! Tu disais « non », et ils l'entendaient ! À moi. Demande-moi quelque chose. N'importe quoi.",
+            "> Tu me donnes ton déjeuner ?",
+            "Nnn… (Il devient tout rose.) Nnnoix ! Il y a des noix dedans. Bon appétit. (Il te le tend.) Encore !",
+            ">! Tu veux un arrosoir ? | OUI ! … Oh. (Il le range avec les autres.) Ça, c'était méchant.", "> Tu me portes jusqu'au Kili ?",
+            "NON ! (Un grand silence. Un oiseau s'envole. Guy se tâte les bras, les jambes.) … J'ai dit non. Et tu es encore là.",
+            "> Bien sûr que je suis encore là.",
+            "Alors, une dernière. Une difficile.",
+            "> On reste amis ?",
+            "(Pour la première fois, il prend son temps. Il regarde la savane, le soleil, tes chaussures.) … Oui. (Il sourit.) Celui-là, je l'ai choisi.",
+            "> (Refermer le parasol.)"
+          ] }
+      ],
+      "gagne": { "titre": "Professeur de non" }
+    }
+  ],
+  "succes": { "liberee": "Un goûter sans ticket", "bestiaire": "Tous vus de face", "cartes": "Regarder sans toucher", "panoplie": "En rester baba", "quetes": "Marabout du compte" }
+}

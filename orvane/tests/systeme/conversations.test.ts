@@ -30,10 +30,16 @@ function ajouter(f: Fichiers): void {
       { id: 'debut', texte: 'Tu as mes oreilles ?', reponses: [{ texte: 'Les voilà.', vers: 'merci' }, { texte: 'Montre ton étal.', vers: 'debut', actions: [{ type: 'boutique', boutique: 'epicerie' }] }] },
       { id: 'merci', texte: 'Voici la clé.', reponses: [{ texte: 'Merci !', actions: [{ type: 'donner', objet: 'pain-de-route', n: 1 }, { type: 'fin' }] }] }
     ] },
+    { id: 'dlg-lot', entrees: [{ noeud: 'tout', condition: { type: 'et', conditions: [{ type: 'objet', objet: 'oreille', n: 2 }, { type: 'objet', objet: 'farine' }] } }, { noeud: 'attend' }], noeuds: [
+      { id: 'attend', texte: 'Il m\'en faut plus.', reponses: [{ texte: 'J\'y retourne.' }] },
+      { id: 'tout', texte: 'Tout y est !', reponses: [{ texte: 'Prendre la clé.', vers: 'apres', actions: [{ type: 'donner', objet: 'pain-de-route', n: 1 }] }, { texte: 'Je garde tout.' }] },
+      { id: 'apres', texte: 'Bonne route.', reponses: [{ texte: 'Merci !' }] }
+    ] },
     { id: 'dlg-mot', entrees: [{ noeud: 'debut' }], noeuds: [{ id: 'debut', texte: 'Un mot pour toi.', reponses: [{ texte: 'J\'écoute.', vers: 'fin' }] }, { id: 'fin', texte: 'C\'est tout.', reponses: [] }] }
   );
   (f['zones/prairie/quetes.json'] as QueteDef[]).push(
     quete('q-cle', [{ id: 'porter', texte: '', objectifs: [{ type: 'rapporter', objet: 'oreille', n: 2, a: 'marchande' }], dialogue: 'dlg-cle' }, { id: 'chasser', texte: '', objectifs: [{ type: 'tuer', monstre: 'mulot', n: 1 }] }]),
+    quete('q-lot', [{ id: 'porter', texte: '', objectifs: [{ type: 'rapporter', objet: 'oreille', n: 2, a: 'marchande' }, { type: 'rapporter', objet: 'farine', n: 1, a: 'marchande' }], dialogue: 'dlg-lot' }, { id: 'chasser', texte: '', objectifs: [{ type: 'tuer', monstre: 'mulot', n: 1 }] }]),
     quete('q-mot', [{ id: 'ecouter', texte: '', objectifs: [{ type: 'parler', pnj: 'marchande' }], dialogue: 'dlg-mot' }, { id: 'suite', texte: '', objectifs: [{ type: 'tuer', monstre: 'mulot', n: 1 }] }]),
     quete('q-dernier-mot', [{ id: 'ecouter', texte: '', objectifs: [{ type: 'parler', pnj: 'marchande' }], dialogue: 'dlg-mot' }]),
     quete('q-service', [{ id: 'chasser', texte: '', objectifs: [{ type: 'tuer', monstre: 'mulot', n: 1 }] }], { donneur: 'marchande' })
@@ -64,6 +70,21 @@ describe('conversation d\'une étape', () => {
     donner(a, 'oreille', 1);
     repondre(parler('marchande'), 'merci', /Merci/);
     expect([systeme.compter(a, 'oreille'), a.quetes['q-cle']!.etape]).toEqual([1, 'porter']);
+  });
+  it('deux objets demandés à la même personne se donnent ensemble, jamais à moitié', () => {
+    ok(systeme.accepterQuete(compte, a, 'q-lot'));
+    donner(a, 'oreille', 2);
+    repondre(parler('marchande'), undefined, /J'y retourne/);
+    expect([systeme.compter(a, 'oreille'), a.quetes['q-lot']!.etape, a.quetes['q-lot']!.compteurs]).toEqual([2, 'porter', [0, 0]]);
+    donner(a, 'farine', 1);
+    const d = parler('marchande');
+    expect(noeud(d).texte).toBe('Tout y est !');
+    expect(repondre(d, undefined, /Je garde/).refuse).toBe(false);
+    expect([a.quetes['q-lot']!.etape, systeme.compter(a, 'farine')], 'partir sans le cadeau laisse l\'étape ouverte').toEqual(['porter', 1]);
+    const suite = repondre(d, undefined, /Prendre la clé/);
+    expect([systeme.compter(a, 'oreille'), systeme.compter(a, 'farine'), systeme.compter(a, 'pain-de-route'), a.quetes['q-lot']!.etape]).toEqual([0, 0, 4, 'chasser']);
+    repondre(d, suite.vers, /./);
+    expect(systeme.compter(a, 'pain-de-route')).toBe(4);
   });
   it('prendre une autre quête au milieu ramène à la conversation', () => {
     ok(systeme.accepterQuete(compte, a, 'q-mot'));

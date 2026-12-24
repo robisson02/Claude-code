@@ -1,6 +1,7 @@
 // Page d'essai des effets et de ce qui se pose au sol.
 //   /essais/effets.html                                   : tout essayer au doigt
 //   /essais/effets.html?joue=sort:distance:F:0.6&t=180    : un effet figé à 180 ms
+//   /essais/effets.html?joue=sol:nappe:F:ennemi&t=900     : ce qui reste posé au sol (nappe, piege, fournee, graine, ustensile, case:<aspect>), à l'heure voulue
 //   /essais/effets.html?planche=impacts                   : une planche de vignettes (liste dans PLANCHES), ou une liste « effet@instant,effet@instant »
 // Autres réglages : qualite=basse, reduit=1, carte=champs (sol vert) ou un identifiant de carte, dore=1 (Coup de maître), zoom=1.
 import * as Phaser from 'phaser';
@@ -26,6 +27,9 @@ const PLANCHES: Record<string, string[]> = {
   corps: a(E.map(e => `sort:corps:${e}:0.5`), [60, 90, 125, 200]), distance: a(E.map(e => `sort:distance:${e}:0.5`), [100, 180, 260, 340]), zone: a(E.map(e => `sort:zone:${e}:0.5`), [140, 300, 420, 560]),
   soutien: a(E.map(e => `sort:soutien:${e}`), [80, 180, 320, 480]), pose: a(E.map(e => `sort:pose:${e}`), [90, 180, 280, 420]),
   vie: ['soin@120', 'soin@300', 'soin@550', 'soin@850', 'bouclier@100', 'bouclier@230', 'bouclier@420', 'bouclier@750', 'chute@60', 'chute@180', 'chute@400', 'chute@750', 'chute:grand@60', 'chute:grand@300', 'chute:grand@650', 'chute:grand@950', 'apparition@80', 'apparition@200', 'apparition@320', 'apparition@520', 'ecrasement@60', 'ecrasement@200', 'rebond:C@60', 'rebond:F@110'],
+  sol: E.map(e => `sol:nappe:${e}@1500`).concat(E.map(e => `sol:nappe:${e}:ennemi@1500`), ['sol:nappe:N:soin@1500', 'sol:nappe:F:dernier@2500', 'sol:piege:T@1500', 'sol:piege:E:carre@1500', 'sol:fournee:F:2@1500', 'sol:fournee:S:1@1500', 'sol:graine:T:1@1500', 'sol:graine:C:1@1500', 'sol:ustensile:E@1500']),
+  cases: ['danger', 'sur', 'brulure', 'glace', 'danger:parking', 'parking', 'plaque', 'ombre', 'lumiere', 'lumiere-basse', 'rayon-de-soleil', 'volet-ferme', 'cordon-de-volet', 'etiquette-invendu', 'taupiniere-marchande', 'taupiniere-marchande-ouverte', 'brique-de-lait', 'case-basse', 'mot-inconnu', 'courant-d-air'].map(x => `sol:case:${x}@1500`),
+  etale: a(['sol:nappe:E', 'sol:nappe:F', 'sol:fournee:F:3'], [60, 140, 240, 420]),
   etats: ETATS.flatMap(e => [`etat:${e}@220`, `etat:${e}@600`]), nappes: a(E.map(e => `poser:nappe:${e}`), [60, 160, 320]).concat(a(['poser:piege:T', 'poser:fournee:F', 'poser:graine:T', 'poser:ustensile:N'], [160, 340])),
   boss: ['hurlement', 'coup-de-soldes', 'etiquette', 'rate', 'grignote', 'terre-sortie', 'terre-plonge', 'terre-creuse', 'ruee', 'eblouie', 'choc-bosse', 'terrain:plein', 'terrain:vide', 'cloche', 'porte', 'filet', 'saut', 'appel', 'vague', 'inconnu'].flatMap(b => [`boss:${b}@160`, `boss:${b}@360`])
 };
@@ -65,13 +69,24 @@ const ecran = creerEcran('t', {
         case 'poser': fx.poser(x === 'nappe' ? zone : [C], y as ElementSort, x as ObjetAuSol['quoi']); break;
         case 'ecrasement': fx.ecrasement(lui.coeur); break; case 'chute': fx.chute(lui.pieds, x === 'grand'); break; case 'apparition': fx.apparition(lui.pieds); break;
         case 'rebond': await fx.rebond(moi.coeur, lui.coeur, el); break; case 'boss': await fx.boss(s.slice(5), moi.pieds, /terre|terrain|vague|appel|filet|ruee|choc|saut|inconnu/.test(s) ? zone : []); break;
+        case 'sol': sol.maj(s.slice(4).split('+').map((d, i) => objet(d, i))); break;
         case 'rien': break;
       }
     };
+    /** Un objet au sol écrit en court : nappe:F:ennemi, fournee:F:2, case:danger… ; « ~4,-2 » le décale de quelques cases. */
+    const objet = (d: string, i: number): ObjetAuSol => {
+      const [mots = '', decale = '0,0'] = d.split('~'), [ex = 0, ey = 0] = decale.split(',').map(Number), [quoi = 'nappe', x = 'F', ...reste] = mots.split(':'), special = quoi === 'case', plus = reste.join(':'), n = Number(plus) || 0, ici: Case = quoi === 'nappe' || quoi === 'ustensile' ? B : C, ou: Case = [ici[0] + ex, ici[1] + ey], large = num('rayon', 1);
+      return {
+        id: `${d}-${i}`, quoi: (special ? 'case-speciale' : quoi) as ObjetAuSol['quoi'], poseur: 'moi', camp: special || plus.includes('ennemi') ? 'monstres' : 'artisans', sortId: 'essai', nom: d, element: (special ? 'N' : x) as ElementSort, case: ou,
+        cases: quoi === 'nappe' ? (plus.includes('terrain') ? croix(ou, 9) : croix(ou, large)) : special && !/taup|cordon|etiq|brique/.test(x + plus) ? croix(ou, large) : [ou], tours: plus.includes('dernier') ? 2 : n || 2, reste: plus.includes('dernier') ? 1 : n || 2, declenche: null,
+        zone: quoi === 'piege' ? { forme: plus.includes('carre') ? 'carre' : plus.includes('croix') ? 'croix' : 'case', taille: 1 } : quoi === 'fournee' ? { forme: 'croix', taille: 2 } : quoi === 'ustensile' ? { forme: 'rond', taille: 1, tailleMin: 1 } : null,
+        touche: plus.includes('soin') ? 'allies' : 'ennemis', effets: special ? [{ type: 'degats' } as never] : [], cache: quoi === 'piege', entite: null, ...(special ? { aspect: [x, ...reste].join(':') } : {})
+      };
+    };
     /** Remet tout à zéro, joue l'effet et l'arrête à l'instant voulu. */
     const figer = async (s: string, t: number): Promise<void> => {
-      serie++; fx.vider(); fx.figer(true); semer(num('graine', 7)); void jouer(s);
-      for (let k = 0; k < t; k += 16) { fx.avancer(Math.min(16, t - k)); await null; }
+      serie++; fx.vider(); fx.figer(true); sol.vider(); sol.figer(true); semer(num('graine', 7)); void jouer(s);
+      for (let k = 0; k < t; k += 16) { fx.avancer(Math.min(16, t - k)); sol.avancer(Math.min(16, t - k)); await null; }
     };
     const dessins = compterDessins(this.game);
     let n = 0, somme = 0, lent = 0, plus = 0;
@@ -97,6 +112,8 @@ const ecran = creerEcran('t', {
       let el: ElementSort = 'F'; const choix = document.createElement('select'); for (const x of E) choix.append(new Option(x, x)); choix.onchange = () => { el = choix.value as ElementSort; }; menu.append(choix);
       for (const x of ['corps', 'distance', 'zone', 'soutien', 'pose']) bouton(x, () => void jouer(`sort:${x}:${el}:0.5`));
       bouton('maître', () => void jouer(`maitre:${el}:0.8`)); for (const x of ['soin', 'bouclier', 'chute', 'apparition', 'ecrasement']) bouton(x, () => void jouer(x)); bouton('nappe', () => void jouer(`poser:nappe:${el}`)); bouton('rebond', () => void jouer(`rebond:${el}`));
+      const AU_SOL = ['nappe', 'nappe:ennemi', 'piege:croix', 'fournee:2', 'fournee:1', 'graine:1', 'ustensile'], CASES = PLANCHES['cases']!.map(x => x.split('@')[0]!); let p1 = 0, p2 = 0;
+      bouton('au sol', () => { const [quoi, ...r] = AU_SOL[p1++ % AU_SOL.length]!.split(':'); void jouer(`sol:${[quoi, el, ...r].join(':')}`); }); bouton('case de boss', () => void jouer(CASES[p2++ % CASES.length]!)); bouton('sol net', () => sol.maj([]));
       let k = 0; bouton('état suivant', () => void jouer(`etat:${ETATS[k++ % ETATS.length]}`)); let b = 0; const tousBoss = PLANCHES['boss']!.filter((_, i) => !(i & 1)); bouton('boss suivant', () => void jouer(tousBoss[b++ % tousBoss.length]!.split('@')[0]!));
     }
     setTimeout(() => Object.assign(window, { pret: true }), 200);

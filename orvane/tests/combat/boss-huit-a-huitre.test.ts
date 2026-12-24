@@ -94,7 +94,7 @@ describe('la porte et la marée', () => {
       C(e, 'a').case = pres(e, 5);
       if (plante) C(e, 'a').etats.push({ etat: 'plante', tours: 9, couches: 1, source: 'a' } as never);
       const evs = manche(e, 4);
-      assert.equal(effets(evs).includes('aspire'), !plante);
+      assert.equal(effets(evs).includes('vent-aspire'), !plante);
       const d = distance(C(e, 'a').case!, elle(e).case!);
       assert.ok(plante ? d === 5 : d <= 2, 'à ' + d + ' cases');
     }
@@ -160,7 +160,7 @@ describe('les huit bras', () => {
     for (let n = e.manche + 1; n <= 14; n++) {
       C(e, 'a').case = pres(e, 3);
       const tour = effets(manche(e, n));
-      assert.ok(tour.includes('aspire') && !tour.includes('coquille-fermee'), 'manche ' + n);
+      assert.ok(tour.includes('vent-aspire') && !tour.includes('porte-fermee'), 'manche ' + n);
       assert.equal(annonce(e, 'clac')!.tour, n + 1);
       assert.equal(memoire(e).bras.length, 0);
     }

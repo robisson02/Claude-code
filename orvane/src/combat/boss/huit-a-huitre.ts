@@ -6,7 +6,7 @@
 // Les bras. À chaque fermeture, des Bras-Longs sortent du sable à côté des artisans et tapent tout seuls, de loin : huit en tout. Chaque bras
 // coupé lui fait mal, même fermée. Au huitième, plus personne ne tient la porte : elle reste ouverte, et aspire puis claque à chaque manche.
 //
-// Fiches attendues : le boss « huit-a-huitre » (2 phases, immobile, sans Rideau) et « bras-long » (immobile, une portée de 2 à 3 cases).
+// Fiches attendues : le boss « huit-a-huitre » (2 phases, immobile, sans Rideau) et « bras-long » (immobile, qui frappe de 1 à 5 cases).
 // Défis (memoire.defis) : « huit-bras » (tous coupés avant le premier coup au cœur), « sans-renvoi » (aucun coup d'artisan renvoyé),
 // « pieds-au-sec » (personne sur une case basse quand la marée monte).
 import type { Case } from '../../types/commun';
@@ -78,7 +78,7 @@ function aspirer(ctx: ContexteBoss): void {
   const proches = artisans(ctx).filter(a => !aEtat(a, 'plante', 'enracine')).sort((a, b) => distance(a.case!, ici) - distance(b.case!, ici)).slice(0, parBrigade(ctx, ASPIRE.combien));
   for (const a of proches) {
     if (distance(a.case!, ici) <= 1) continue;
-    actions.effet('aspire', { de: a.case!, vers: [ici], texte: 'Sluuurp !' });
+    actions.effet('vent-aspire', { de: a.case!, vers: [ici], texte: 'Sluuurp !' });
     actions.deplacer(a.id, meilleurChemin(ctx, a.id, ASPIRE.cases, c => -pas(c)));
   }
 }
@@ -101,7 +101,7 @@ function fermer(ctx: ContexteBoss): void {
   const m = memoire(ctx), { boss, actions } = ctx;
   m.ouverte = false;
   interet(ctx, boss.id, -0.5);
-  actions.effet('coquille-fermee', { vers: [boss.case!], texte: 'On ferme !' });
+  actions.effet('porte-fermee', { vers: [boss.case!], texte: 'On ferme !' });
   if (m.noyees.length) { actions.effet('maree-descend', { vers: m.noyees }); assecher(ctx, m.noyees); m.noyees = []; }
   // Des bras sortent près des artisans, au sec, jamais collés à eux.
   const cibles = ctx.alea.melange(artisans(ctx));
@@ -148,7 +148,7 @@ export const huitAHuitre: MecaniqueBoss = {
   debutManche(ctx) {
     const m = memoire(ctx), { actions, etat } = ctx, clac = annonceDue(ctx, 'clac'), n = attente(ctx);
     if (clac) {
-      actions.effet('clac', { de: ctx.boss.case!, vers: clac.cases, texte: 'CLAC !' });
+      actions.effet('porte-claque', { de: ctx.boss.case!, vers: clac.cases, texte: 'CLAC !' });
       frapperCases(ctx, clac.cases, CLAC, 'E', { raison: 'Pincé dans la porte' });
     }
     if (n === 0 && !m.ouverte) ouvrir(ctx);
@@ -171,7 +171,7 @@ export const huitAHuitre: MecaniqueBoss = {
     if (cible.id !== ctx.boss.id || !source || source.camp !== 'artisans') return;
     if (valeur > 0) { m.coeur = true; return; }
     if (m.ouverte || !sort || avant <= 0) return;
-    ctx.actions.effet('renvoi', { de: cible.case ?? ctx.boss.case!, vers: source.case ? [source.case] : [], texte: 'C\'est fermé !' });
+    ctx.actions.effet('bouclier-renvoi', { de: cible.case ?? ctx.boss.case!, vers: source.case ? [source.case] : [], texte: 'C\'est fermé !' });
     if (source.genre === 'artisan') defi(ctx, 'sans-renvoi', false);
     ctx.actions.degats(source.id, Math.round(avant * RENVOI), 'E', { raison: 'Renvoyé par la coquille' });
   },

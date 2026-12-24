@@ -1,0 +1,155 @@
+[
+  {
+    "id": "marabout-de-ficelle",
+    "nom": "Marabout-de-Ficelle",
+    "titre": "maître-emballeur",
+    "carte": "grande-savarine.ouaga-doux-gout",
+    "dessin": { "id": "marabout-de-ficelle" },
+    "role": "quete",
+    "dialogue": "marabout-de-ficelle.dialogue"
+  },
+  {
+    "id": "tata-tin",
+    "nom": "Tata Tin",
+    "titre": "pâtissière à l'envers",
+    "carte": "grande-savarine.ouaga-doux-gout",
+    "dessin": {
+      "classe": "patissorcier",
+      "sexe": "f",
+      "peau": "#C98F62",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "serre-tete", "couleurs": ["#1FA67A", "#F4F1EA"] },
+        { "forme": "gilet", "couleurs": ["#F4F1EA", "#E6C479"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "grande-savarine.etal",
+    "dialogue": "tata-tin.dialogue"
+  },
+  {
+    "id": "leo-part",
+    "nom": "Léo Part",
+    "titre": "guide de safari",
+    "carte": "grande-savarine.safari-golo",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "h",
+      "peau": "#F3D3B3",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "serre-tete", "couleurs": ["#F4F1EA", "#8C4B22"] },
+        { "forme": "gilet", "couleurs": ["#8C4B22", "#1FA67A"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "leo-part.dialogue"
+  },
+  {
+    "id": "lily-monade",
+    "nom": "Lily Monade",
+    "titre": "gardienne de la mare",
+    "carte": "grande-savarine.mare-menthe-a-l-eau",
+    "dessin": {
+      "classe": "legumancien",
+      "sexe": "f",
+      "peau": "#F3D3B3",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "serre-tete", "couleurs": ["#E6C479", "#1FA67A"] },
+        { "forme": "gilet", "couleurs": ["#1FA67A", "#8C4B22"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "lily-monade.dialogue"
+  },
+  {
+    "id": "guy-mauve",
+    "nom": "Guy Mauve",
+    "titre": "portier du Terrier, trop tendre pour ce métier",
+    "carte": "grande-savarine.tohu-baba",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "h",
+      "peau": "#F3D3B3",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "serre-tete", "couleurs": ["#1FA67A", "#F4F1EA"] },
+        { "forme": "gilet", "couleurs": ["#F4F1EA", "#E6C479"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "grande-savarine.guichet",
+    "dialogue": "guy-mauve.dialogue"
+  },
+  {
+    "id": "compagnon-du-tour-grande-savarine",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "grande-savarine.safari-golo",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-grande-savarine.dialogue",
+    "condition": { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "occasion-en-or",
+    "nom": "Une occasion en or",
+    "titre": "au bord du chemin, comme par hasard",
+    "carte": "grande-savarine.plaine-du-sirop-co",
+    "dessin": { "id": "coup-de-coeur" },
+    "role": "ambiance",
+    "dialogue": "occasion-en-or.dialogue",
+    "condition": { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "encours", "etape": "e3" }
+  },
+  {
+    "id": "girafe-caramelisee",
+    "nom": "Une girafe pleine de nœuds",
+    "titre": "ne souhaite pas en parler",
+    "carte": "grande-savarine.piste-de-vanille-part",
+    "dessin": { "id": "clou-de-girafe" },
+    "role": "ambiance",
+    "dialogue": "girafe-caramelisee.dialogue",
+    "condition": { "type": "quete", "quete": "peigner-la-girafe", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "bout-de-la-paille",
+    "nom": "Le bout de la paille",
+    "titre": "planté dans la montagne",
+    "carte": "grande-savarine.kili-mange-gateau",
+    "dessin": { "id": "grande-savarine-kili-mange-gateau" },
+    "role": "ambiance",
+    "dialogue": "bout-de-la-paille.dialogue",
+    "condition": { "type": "quete", "quete": "c-est-pas-la-mare-a-boire", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "vieil-elephondant",
+    "nom": "Un très vieil Éléphondant",
+    "titre": "attend",
+    "carte": "grande-savarine.case-depart",
+    "dessin": { "id": "elephondant" },
+    "role": "ambiance",
+    "dialogue": "vieil-elephondant.dialogue",
+    "condition": { "type": "quete", "quete": "un-elephondant-ca-trempe-enormement", "etat": "encours" }
+  },
+  {
+    "id": "eleph-qui-n-attend-plus",
+    "nom": "Le même vieil Éléphondant",
+    "titre": "n'attend plus",
+    "carte": "grande-savarine.case-depart",
+    "dessin": { "id": "elephondant" },
+    "role": "ambiance",
+    "dialogue": "eleph-qui-n-attend-plus.dialogue",
+    "condition": { "type": "quete", "quete": "un-elephondant-ca-trempe-enormement", "etat": "faite" }
+  },
+  {
+    "id": "petit-de-la-hyene",
+    "nom": "Un petit de la hyène",
+    "titre": "tient la nappe",
+    "carte": "grande-savarine.ouaga-doux-gout",
+    "dessin": { "id": "rit-quiqui" },
+    "role": "ambiance",
+    "dialogue": "petit-de-la-hyene.dialogue",
+    "condition": { "type": "zone-liberee", "zone": "grande-savarine" }
+  }
+]

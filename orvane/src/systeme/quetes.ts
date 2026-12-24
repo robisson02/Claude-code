@@ -183,10 +183,14 @@ export function remettre(compte: Compte, artisan: Artisan, pnj: string, differee
   }
   return pris;
 }
-/** La conversation d'une étape est allée au bout : on a parlé, on donne ce qu'on rapportait. Renvoie ce qui a été donné, ou null si rien n'a bougé. */
+/**
+ * La conversation d'une étape est allée au bout : on a parlé, on donne ce qu'on rapportait. Renvoie ce qui a été donné, ou null si rien n'a bougé.
+ * Tout ou rien : ce qui se rapporte à la même personne se donne en une fois, sinon elle aurait la moitié du lot et la conversation ne saurait plus où elle en est.
+ */
 export function validerEtape(compte: Compte, artisan: Artisan, id: string, etape: string, pnj: string): { objet: string; n: number }[] | null {
   const x = enCours(artisan, id), pris: { objet: string; n: number }[] = [];
   if (!x || x.etape.id !== etape) return null;
+  if (!lotComplet(artisan, x, pnj)) return null;
   let bouge = false;
   x.etape.objectifs.forEach((o, i) => {
     const fait = x.e.compteurs[i] ?? 0;
@@ -199,10 +203,17 @@ export function validerEtape(compte: Compte, artisan: Artisan, id: string, etape
   poursuivre(compte, artisan, x.q, x.e);
   return pris;
 }
+/** A-t-on tout ce que cette personne attend encore pour l'étape en cours ? */
+function lotComplet(artisan: Artisan, x: NonNullable<ReturnType<typeof enCours>>, pnj: string): boolean {
+  const besoins = new Map<string, number>();
+  x.etape.objectifs.forEach((o, i) => { if (o.type === 'rapporter' && destinataire(x.q, o) === pnj && (x.e.compteurs[i] ?? 0) < o.n) besoins.set(o.objet, (besoins.get(o.objet) ?? 0) + o.n); });
+  return [...besoins].every(([ref, n]) => compter(artisan, ref) >= n);
+}
 /** Au bout de cette conversation, la quête sera-t-elle prête à être rendue ? */
 export function bientotFinie(artisan: Artisan, id: string, pnj: string): boolean {
-  const p = progression(artisan, id);
-  return !!p && p.derniere && p.objectifs.every(o => o.fait >= o.total || (o.def.type === 'parler' && o.def.pnj === pnj));
+  const p = progression(artisan, id), x = enCours(artisan, id);
+  return !!p && !!x && p.derniere && lotComplet(artisan, x, pnj)
+    && p.objectifs.every(o => o.fait >= o.total || (o.def.type === 'parler' && o.def.pnj === pnj) || (o.def.type === 'rapporter' && destinataire(x.q, o.def) === pnj));
 }
 /** Combien il manque encore d'un objet de quête à cet artisan. */
 export function manquePourQuete(artisan: Artisan, quete: string, ref: string): number {

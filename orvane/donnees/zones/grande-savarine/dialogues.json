@@ -1,0 +1,1311 @@
+[
+  {
+    "id": "rira-bien-qui-rira-le-dessert.e1",
+    "entrees": [
+      { "noeud": "dit", "condition": { "type": "objet", "objet": "part-de-gateau-sauvage", "n": 4 } },
+      { "noeud": "attend" }
+    ],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Quatre parts, quatre boîtes, quatre nœuds ! (Il pose le tout au milieu de la place. Les gens s'approchent, un arrosoir dans chaque main.)",
+        "reponses": [{ "texte": "Servez-vous !", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Ils regardent le gâteau. Ils regardent leurs mains. Pour prendre l'un, il faut poser l'autre. C'est long. Et puis, un par un : clong. Clong. Clong.)",
+        "reponses": [{ "texte": "C'est bien parti.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Il faut trouver d'où vient ce rire. Léo Part l'entend tous les soirs, au Safari-Golo. (Au loin : « Loterie ! ») … Ils baissent, je trouve.",
+        "reponses": [{ "texte": "(Suivre le rire.)" }]
+      },
+      {
+        "id": "attend",
+        "texte": "(Il ouvre le bec. Il le referme. Il cherche une phrase sans danger.) … Hum.",
+        "reponses": [{ "texte": "Encore un peu de patience." }]
+      }
+    ]
+  },
+  {
+    "id": "rira-bien-qui-rira-le-dessert.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Léo Part écarte les herbes. « Chut. C'est là que ça rit. » Derrière le buisson, onze réveils, et le Compagnon du Tour, qui essaie de les cacher sous sa veste.)",
+        "reponses": [{ "texte": "Tu avais juré de ne rien acheter !", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "À partir de midi ! J'avais juré à partir de midi ! (Dring.) Il était moins cinq. (Dring.) Enfin… sur celui-là.",
+        "reponses": [{ "texte": "Et il te reste combien ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Plus un Blé. Mais je ne suis plus jamais en retard. (Il baisse la voix.) Le plus drôle, c'est qu'à chaque réveil, il y avait un petit de plus pour rire avec elle.",
+        "reponses": [
+          { "texte": "Tu m'en donnes un ?", "vers": "dit-3-non-1" },
+          { "texte": "(Mettre les mains dans ses poches.)", "vers": "dit-4" }
+        ]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Voilà, comme ça. J'en laisse dix à Léo, pour ses touristes. Je garde le petit : il retarde, on se comprend. Et je file au Marais-Chou. Tout y pousse, rien ne s'y vend !",
+        "reponses": [{ "texte": "Suis bien le chemin." }]
+      },
+      {
+        "id": "dit-3-non-1",
+        "texte": "(Il te le tend. Dans les herbes, quelqu'un pouffe. Tu le lui rends, très vite.)",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit-3" }]
+      }
+    ]
+  },
+  {
+    "id": "rira-bien-qui-rira-le-dessert.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Au bord du chemin, un arrosoir, avec un gros nœud rouge. Il est vraiment très joli.)",
+        "reponses": [{ "texte": "(Le prendre.)", "vers": "dit-non-1" }, { "texte": "(Passer.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Un ballon. Rond. Tu n'as rien contre les ballons. Celui-là est même un très bon ballon.)",
+        "reponses": [{ "texte": "(Passer, mais moins vite.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il se met à pleuvoir. Juste au-dessus de toi. À trois pas, un parapluie.)",
+        "reponses": [{ "texte": "(Se mouiller.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Une pelote de laine. Quelqu'un a écrit ton nom dessus, au crayon. Il y a une faute.)",
+        "reponses": [{ "texte": "(Passer, sans corriger.)", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "(Plus rien. Juste un petit cœur en carton, planté dans l'herbe : « C'était le dernier. »)",
+        "reponses": [
+          { "texte": "(Demander s'il en reste derrière.)", "vers": "dit-5-non-2" },
+          { "texte": "(Passer quand même.)", "vers": "dit-6" }
+        ]
+      },
+      {
+        "id": "dit-6",
+        "texte": "(Un silence vexé. Puis, très loin, du côté du Tohu-Baba, le rire repart. Un peu moins fort.)",
+        "reponses": [{ "texte": "(Souffler. Longtemps.)" }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Dans les herbes, quelqu'un pouffe. Tu reposes l'arrosoir.)",
+        "reponses": [{ "texte": "Voyons…", "vers": "dit" }]
+      },
+      {
+        "id": "dit-5-non-2",
+        "texte": "(Un buisson tremble de bonheur. « Je vais voir ! » Tu te bouches les oreilles.)",
+        "reponses": [{ "texte": "Je réessaie.", "vers": "dit-5" }]
+      }
+    ]
+  },
+  {
+    "id": "rira-bien-qui-rira-le-dessert.e4",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(La clé est tout au bord de la caisse. Elle brille. On l'a posée un peu de travers, pour qu'on ait envie de la redresser.) Oui ?",
+        "reponses": [
+          { "texte": "(Prendre la clé.)", "vers": "dit-non-1" },
+          { "texte": "Demande-moi si j'en ai besoin.", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Si tu en as… (Il goûte le mot. Il ne l'avait jamais eu en bouche.) … Besoin ? Est-ce que tu en as besoin ?",
+        "reponses": [{ "texte": "Oui. Pour que ça s'arrête.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Alors, ce n'est pas un coup de cœur. (Il prend la clé, et il la met dans ta main.) C'est la première fois que je donne quelque chose à quelqu'un qui va s'en servir.",
+        "reponses": [{ "texte": "J'en prendrai soin.", "actions": [{ "type": "donner", "objet": "cle-d-impulsion", "n": 1 }] }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Sous la caisse, un petit rire. Guy remet la clé au bord.) Pardon. Elle tient beaucoup à ce qu'on la laisse là.",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "rira-bien-qui-rira-le-dessert.e6",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Au milieu de la place, un savarin grand comme une roue de charrette. Le Marabout noue la dernière ficelle. Tout le monde attend, les mains vides.)",
+        "reponses": [{ "texte": "Et la Hyène ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Là. (Elle est assise en bout de table, une serviette autour du cou. Devant elle, une part. Pas deux pour le prix d'une. Une.)",
+        "reponses": [{ "texte": "Elle va la manger ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Elle la renifle. Elle goûte. Et elle rit, tout bas. Ça ne fait pas « tching ». C'est le rire de quelqu'un à qui on a gardé une part.)",
+        "reponses": [{ "texte": "Rira bien qui rira le dessert !", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "… Serre-moi la main ! (Il te tend l'aile, et il rougit jusqu'au bec.) Celui-là, il est de moi.",
+        "reponses": [
+          {
+            "texte": "(La serrer.) Main de maître !",
+            "actions": [{ "type": "terminer-quete", "quete": "rira-bien-qui-rira-le-dessert" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "peigner-la-girafe.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Une girafe ? Je connais par cœur. De dos, ça fait : une patte, une patte, une patte, une patte, et très loin, une tête qui boude.",
+        "reponses": [{ "texte": "Tu sais où elle est ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Piste de Vanille-Part, derrière une touffe d'herbe. Tout le monde la voit. On ne lui dit rien, pour ne pas la vexer.",
+        "reponses": [{ "texte": "Il me faudrait trois escabeaux.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Prends. (Il hésite.) Quand tu seras là-haut… tu me diras comment c'est, de face ?",
+        "reponses": [{ "texte": "Promis." }]
+      }
+    ]
+  },
+  {
+    "id": "peigner-la-girafe.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Une touffe d'herbe d'un mètre. Derrière, une girafe de six mètres, accroupie, les yeux fermés. Si elle ne te voit pas, tu ne la vois pas.)",
+        "reponses": [
+          { "texte": "Je te vois, tu sais.", "vers": "dit-non-1" },
+          { "texte": "(Fermer les yeux aussi.)", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Un long moment. Puis un souffle de girofle, tout près. Elle a posé la tête sur ton épaule, avec tous ses nœuds.)",
+        "reponses": [{ "texte": "(Sortir le peigne.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Premier escabeau : les pattes. Deuxième : le dos. Le soleil se couche, et se couche encore. On n'entend plus que le peigne.)",
+        "reponses": [
+          { "texte": "(Tirer un grand coup.)", "vers": "dit-3-non-2" },
+          { "texte": "(Un nœud après l'autre.)", "vers": "dit-4" }
+        ]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Troisième escabeau : la crinière. Le dernier nœud saute. Elle secoue la tête, elle brille, et se regarde longtemps dans une flaque de sirop.)",
+        "reponses": [{ "texte": "Magnifique. Même de face.", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "(Elle rougit jusqu'aux cornes. Sur une girafe, ça prend un certain temps. Puis elle s'agenouille, une patte après l'autre, et elle attend.)",
+        "reponses": [
+          {
+            "texte": "(Monter, et regarder loin.)",
+            "actions": [
+              { "type": "terminer-quete", "quete": "peigner-la-girafe" },
+              { "type": "donner", "objet": "clou-de-girafe", "n": 1 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Elle ferme les yeux plus fort. Une goutte de caramel tombe.)",
+        "reponses": [{ "texte": "Voyons…", "vers": "dit" }]
+      },
+      {
+        "id": "dit-3-non-2",
+        "texte": "(Elle se relève d'un bond, avec toi dessus. De là-haut, on voit jusqu'à la mer. Tu redescends, et tu t'excuses.)",
+        "reponses": [{ "texte": "Je réessaie.", "vers": "dit-3" }]
+      }
+    ]
+  },
+  {
+    "id": "c-est-pas-la-mare-a-boire.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(La paille traverse la piste, passe sous un Gnou-gat qui dort, grimpe la pente, et s'enfonce dans la montagne. « Slurp », fait la montagne.)",
+        "reponses": [{ "texte": "… C'est le Kili qui boit ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Tu poses la main sur la pente. Sèche comme un vieux biscuit. Un savarin, ça s'arrose tous les soirs. Ça fait longtemps que personne n'est monté.)",
+        "reponses": [
+          { "texte": "(Arracher la paille.)", "vers": "dit-2-non-1" },
+          { "texte": "Tu avais juste soif.", "vers": "dit-3" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(« Slurp », répond la montagne, tout doucement. Il lui faudrait du sirop. Beaucoup. Et des arrosoirs. Une bonne quatorzaine.)",
+        "reponses": [{ "texte": "Quatorze ? Je connais quelqu'un." }]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "(La montagne a un petit hoquet. Une cerise roule jusqu'à tes pieds. Tu remets la paille, sans faire de bruit.)",
+        "reponses": [{ "texte": "Je réessaie.", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "c-est-pas-la-mare-a-boire.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Oui. (Un temps.) Oui à quoi ?",
+        "reponses": [{ "texte": "Tes arrosoirs. Il y a une montagne à arroser.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Les quatorze ? Tu veux dire… qu'ils vont servir ? (Il en prend un. C'est la première fois qu'il le tient par l'anse.)",
+        "reponses": [{ "texte": "Tu viens avec nous ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Non ! (Il plaque la main sur sa bouche.) J'ai dit non ? Je ne l'ai pas fait exprès ! Je recommence. Oui. Oui, oui, je viens !",
+        "reponses": [{ "texte": "Prends celui qui a le nœud." }]
+      }
+    ]
+  },
+  {
+    "id": "c-est-pas-la-mare-a-boire.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Une montagne qui avait SOIF ! Et personne ne lui avait rien proposé ! (Elle est déjà partie, un arrosoir dans chaque main, quarante glaçons dans son tablier.)",
+        "reponses": [{ "texte": "Tout le monde monte !", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Au sommet, on verse. Le village est venu, avec tous ses arrosoirs, et pour la première fois, ils arrosent. La montagne boit. Elle se met à briller.)",
+        "reponses": [{ "texte": "(Verser le dernier.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Elle lâche la paille. En bas, la mare remonte d'un verre, puis d'un autre. Lily se penche, et elle compte.) … Ils y sont tous ! Même Hortense !",
+        "reponses": [
+          { "texte": "Santé, Gérard.", "actions": [{ "type": "terminer-quete", "quete": "c-est-pas-la-mare-a-boire" }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "un-elephondant-ca-trempe-enormement.e1",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "recette-aplatie" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Elle la prend à l'envers.) « Laisser refroidir. Sortir du four. Pétrir. » Enfin quelqu'un de sensé !",
+        "reponses": [
+          { "texte": "Ça se lit dans l'autre sens.", "vers": "dit-non-1" },
+          { "texte": "Tu peux m'en faire la moitié ?", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "La moitié ? Non. Je fais le biscuit entier, et après… (Elle le laisse tomber. Crac. Juste au milieu.) Voilà. C'est tout le métier.",
+        "reponses": [{ "texte": "Quel coup de main !", "actions": [{ "type": "donner", "objet": "demi-biscuit", "n": 1 }] }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "Mais non, regarde : ça commence par « Bon appétit ».",
+        "reponses": [{ "texte": "Voyons…", "vers": "dit" }]
+      },
+      {
+        "id": "attend",
+        "texte": "Il me manque la recette. Remarque, on peut commencer par goûter.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "grande-savarine.etal" }] },
+          { "texte": "J'y retourne." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "un-elephondant-ca-trempe-enormement.e2",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "demi-biscuit" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il regarde le biscuit. Il regarde tes mains. Puis il regarde le chemin, derrière toi, jusqu'au bout. Il ne mange pas.)",
+        "reponses": [{ "texte": "C'est bien celui-là, pourtant.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il hoche la tête. C'est bien celui-là. Il le pose à côté d'un bol de lait, très vieux, très propre. Il y a deux bols.)",
+        "reponses": [{ "texte": "… Ce n'est pas le biscuit que tu attends.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il ne dit rien. Une grosse larme de chocolat tombe dans le deuxième bol.)",
+        "reponses": [{ "texte": "Ne bouge pas. Je reviens." }]
+      },
+      {
+        "id": "attend",
+        "texte": "(Il renifle tes mains vides. Il en a vu d'autres.)",
+        "reponses": [{ "texte": "Encore un peu de patience." }]
+      }
+    ]
+  },
+  {
+    "id": "un-elephondant-ca-trempe-enormement.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      { "id": "dit", "texte": "Alors ? Il a mangé ?", "reponses": [{ "texte": "Il y a deux bols.", "vers": "dit-2" }] },
+      {
+        "id": "dit-2",
+        "texte": "(Il enlève son chapeau. Il le remet. Il l'enlève.) Et s'il me reconnaît ? … Oui. Évidemment qu'il va me reconnaître.",
+        "reponses": [{ "texte": "Vas-y de face.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(À dix pas, l'Éléphondant se lève. Léo ne court pas. L'Éléphondant non plus. Il casse la moitié de biscuit en deux, et en pousse un morceau du bout de la trompe.)",
+        "reponses": [{ "texte": "(Les laisser tremper.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Bien plus tard, Léo revient.) Il a les yeux marron. … Je ne savais pas. De dos, ça ne se voit pas.",
+        "reponses": [
+          {
+            "texte": "(Lui prêter un mouchoir.)",
+            "actions": [{ "type": "terminer-quete", "quete": "un-elephondant-ca-trempe-enormement" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pour-un-oui-ou-pour-un-non.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Magnifique ! Tu disais « non », et ils l'entendaient ! À moi. Demande-moi quelque chose. N'importe quoi.",
+        "reponses": [{ "texte": "Tu me donnes ton déjeuner ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Nnn… (Il devient tout rose.) Nnnoix ! Il y a des noix dedans. Bon appétit. (Il te le tend.) Encore !",
+        "reponses": [
+          { "texte": "Tu veux un arrosoir ?", "vers": "dit-2-non-1" },
+          { "texte": "Tu me portes jusqu'au Kili ?", "vers": "dit-3" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "NON ! (Un grand silence. Un oiseau s'envole. Guy se tâte les bras, les jambes.) … J'ai dit non. Et tu es encore là.",
+        "reponses": [{ "texte": "Bien sûr que je suis encore là.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Alors, une dernière. Une difficile.",
+        "reponses": [{ "texte": "On reste amis ?", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "(Pour la première fois, il prend son temps. Il regarde la savane, le soleil, tes chaussures.) … Oui. (Il sourit.) Celui-là, je l'ai choisi.",
+        "reponses": [
+          { "texte": "(Refermer le parasol.)", "actions": [{ "type": "terminer-quete", "quete": "pour-un-oui-ou-pour-un-non" }] }
+        ]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "OUI ! … Oh. (Il le range avec les autres.) Ça, c'était méchant.",
+        "reponses": [{ "texte": "Voyons…", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "marabout-de-ficelle.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "grande-savarine" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Huit jours sans un gâteau ! (Au loin : « Tôt ou tard ! ») Le village a dépensé tout son Blé en arrosoirs. (Au loin : « Soir de bal ! ») Et il ne pousse… rien. (Silence.) Tiens. « Rien », ça marche.",
+        "reponses": [{ "texte": "Qui leur a vendu tout ça ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Une Hyène. Elle rit, tu ris, et tu rentres chez toi avec un ballon. (Au loin : « Longue vie ! ») Il leur faudrait un vrai goûter, pour qu'ils se rappellent.",
+        "reponses": [{ "texte": "Il reste des gâteaux sauvages, non ?", "vers": "offre-3" }]
+      },
+      {
+        "id": "offre-3",
+        "texte": "À la Réserve-Naturelle, mais les Phaco-pas-Cher les bradent. Rapporte-m'en quatre parts. (Au loin : « Par là ! ») … Pour une fois, ça aide.",
+        "reponses": [
+          { "texte": "J'y cours !", "actions": [{ "type": "accepter-quete", "quete": "rira-bien-qui-rira-le-dessert" }] },
+          { "texte": "Cours toujours !" }
+        ]
+      },
+      {
+        "id": "plus-tard",
+        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Taupe là ! » (Les Gorges du Lardon).",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 80, on en reparlera.",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "J'évite. Un lundi, j'ai dit « chapeau ». Ça s'est arrêté le jeudi, sur « potiron ».",
+        "reponses": [{ "texte": "Rond-point !", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Non. Non, non, non. (Au loin : « Point-virgule ! ») … Merci. Vraiment, merci.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "À demain ! (Au loin : « Main dans la main ! »)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Un jour, quelqu'un a cassé les prix. Un éclat est tombé par ici, dans l'herbe, et il s'est mis à rire tout seul.",
+        "reponses": [{ "texte": "Ça devait être drôle.", "vers": "bavardage-2-2" }]
+      },
+      {
+        "id": "bavardage-2-2",
+        "texte": "Au début, oui. (Il tend l'oreille. Pour une fois, au loin, personne n'enchaîne.)",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "À demain ! (Au loin : « Main dans la main ! »)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Rien à emballer, aujourd'hui ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "jamais" },
+                { "type": "niveau", "min": 80 },
+                { "type": "quete", "quete": "taupe-la", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Rien à emballer, aujourd'hui ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "taupe-la", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Rien à emballer, aujourd'hui ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "jamais" },
+                { "type": "quete", "quete": "taupe-la", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 80 } }
+              ]
+            }
+          },
+          { "texte": "Tu ne finis jamais tes phrases ?", "vers": "bavardage-1" },
+          { "texte": "Elle vient d'où, cette Hyène ?", "vers": "bavardage-2" },
+          { "texte": "À demain ! (Au loin : « Main dans la main ! »)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "(Il ouvre le bec. Il le referme. Il cherche une phrase sans danger.) … Hum.",
+        "reponses": [
+          { "texte": "Tu ne finis jamais tes phrases ?", "vers": "bavardage-1" },
+          { "texte": "Elle vient d'où, cette Hyène ?", "vers": "bavardage-2" },
+          { "texte": "À demain ! (Au loin : « Main dans la main ! »)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Cent gâteaux à emballer, et je manque de ficelle ! (Au loin : « Selle de chameau ! » Il hésite. Il prend son souffle.) … MOTS CROISÉS ! (Tout le village applaudit.)",
+        "reponses": [
+          {
+            "texte": "Rien à emballer, aujourd'hui ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "jamais" },
+                { "type": "niveau", "min": 80 },
+                { "type": "quete", "quete": "taupe-la", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Rien à emballer, aujourd'hui ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "taupe-la", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Rien à emballer, aujourd'hui ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "jamais" },
+                { "type": "quete", "quete": "taupe-la", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 80 } }
+              ]
+            }
+          },
+          { "texte": "Tu ne finis jamais tes phrases ?", "vers": "bavardage-1" },
+          { "texte": "Elle vient d'où, cette Hyène ?", "vers": "bavardage-2" },
+          { "texte": "À demain ! (Au loin : « Main dans la main ! »)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Bonjour. (Au loin, quelqu'un crie : « Jour de fête ! » Quelqu'un d'autre : « Fête foraine ! ») … Je n'aurais pas dû finir ma phrase.",
+        "reponses": [
+          {
+            "texte": "Rien à emballer, aujourd'hui ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "jamais" },
+                { "type": "niveau", "min": 80 },
+                { "type": "quete", "quete": "taupe-la", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Rien à emballer, aujourd'hui ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "taupe-la", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Rien à emballer, aujourd'hui ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "jamais" },
+                { "type": "quete", "quete": "taupe-la", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 80 } }
+              ]
+            }
+          },
+          { "texte": "Tu ne finis jamais tes phrases ?", "vers": "bavardage-1" },
+          { "texte": "Elle vient d'où, cette Hyène ?", "vers": "bavardage-2" },
+          { "texte": "À demain ! (Au loin : « Main dans la main ! »)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tata-tin.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "peigner-la-girafe", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "grande-savarine" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Merci, et pardon ! … Je reprends dans l'ordre. J'ai renversé le caramel. Il faut dire qu'une girafe passait dessous.",
+        "reponses": [{ "texte": "Sous le chaudron ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Dessous, dedans, puis partout. Elle a des nœuds du front jusqu'à la queue, et elle en a honte. Prends mon peigne à glaçage. Il faudrait la peigner.",
+        "reponses": [
+          { "texte": "TOUTE la girafe ? Bon.", "actions": [{ "type": "accepter-quete", "quete": "peigner-la-girafe" }] },
+          { "texte": "J'ai sûrement mieux à faire." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 81, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Un jour, j'ai laissé tomber une tarte. Elle était meilleure. Alors, j'ai laissé tomber tout le reste.",
+        "reponses": [{ "texte": "Même la caisse ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "J'ai essayé. (Un temps.) Non. La caisse, ça ne marche pas.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Bonjour, Tata !" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Il est à l'envers, ton chaudron.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "peigner-la-girafe", "etat": "jamais" }, { "type": "niveau", "min": 81 }]
+            }
+          },
+          {
+            "texte": "Il est à l'envers, ton chaudron.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "peigner-la-girafe", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 81 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "grande-savarine.etal" }] },
+          { "texte": "Tu fais tout à l'envers ?", "vers": "bavardage-1" },
+          { "texte": "Bonjour, Tata !" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Elle m'a pardonné ? Non : tu l'as peignée ? Non… Bonjour ! Voilà. C'est par là qu'on commence.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "grande-savarine.etal" }] },
+          { "texte": "Tu fais tout à l'envers ?", "vers": "bavardage-1" },
+          { "texte": "Bonjour, Tata !" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "J'ai sauté de joie, et après, j'ai demandé pourquoi. (Elle retourne la table pour la mettre.) Allez, on prend le café, et ensuite, on mange !",
+        "reponses": [
+          {
+            "texte": "Il est à l'envers, ton chaudron.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "peigner-la-girafe", "etat": "jamais" }, { "type": "niveau", "min": 81 }]
+            }
+          },
+          {
+            "texte": "Il est à l'envers, ton chaudron.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "peigner-la-girafe", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 81 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "grande-savarine.etal" }] },
+          { "texte": "Tu fais tout à l'envers ?", "vers": "bavardage-1" },
+          { "texte": "Bonjour, Tata !" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Au revoir, et merci ! … Attends, j'ai commencé par la fin. Qu'est-ce qu'il te fallait ?",
+        "reponses": [
+          {
+            "texte": "Il est à l'envers, ton chaudron.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "peigner-la-girafe", "etat": "jamais" }, { "type": "niveau", "min": 81 }]
+            }
+          },
+          {
+            "texte": "Il est à l'envers, ton chaudron.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "peigner-la-girafe", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 81 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "grande-savarine.etal" }] },
+          { "texte": "Tu fais tout à l'envers ?", "vers": "bavardage-1" },
+          { "texte": "Bonjour, Tata !" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "leo-part.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "un-elephondant-ca-trempe-enormement", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "grande-savarine" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "(Il ne se retourne pas.) Un Éléphondant. Il est à la Case-Départ. Hier aussi. L'année dernière aussi. Il attend.",
+        "reponses": [{ "texte": "Il attend quoi ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Un petit garçon lui a donné la moitié d'un biscuit. Il a dit : l'autre moitié, c'est pour demain. (Il tord son chapeau.) C'était il y a vingt ans.",
+        "reponses": [{ "texte": "Et le petit garçon ?", "vers": "offre-3" }]
+      },
+      {
+        "id": "offre-3",
+        "texte": "Il s'est dit qu'un éléphondant, ça oublie. … Il faudrait refaire ce biscuit. Mais la recette, un Hippopotarte s'est assis dessus.",
+        "reponses": [
+          {
+            "texte": "Je m'occupe du biscuit.",
+            "actions": [{ "type": "accepter-quete", "quete": "un-elephondant-ca-trempe-enormement" }]
+          },
+          { "texte": "Le petit garçon pourrait y aller." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 84, on en reparlera.",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Une fois, un Éléphondant. Ce jour-là, c'est moi qui courais.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Reculer, pour lui montrer son profil.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Au bruit. « Floc », c'est un Baba-bouin. « Boum », un Hippopotarte qui s'assied. « Tching »… ça, ce n'est pas dans le guide. Va-t'en doucement.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Reculer, pour lui montrer son profil.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Qui est-ce, assis tout là-bas ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-elephondant-ca-trempe-enormement", "etat": "jamais" },
+                { "type": "niveau", "min": 84 }
+              ]
+            }
+          },
+          {
+            "texte": "Qui est-ce, assis tout là-bas ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-elephondant-ca-trempe-enormement", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 84 } }
+              ]
+            }
+          },
+          { "texte": "Tu les as déjà vus de face ?", "vers": "bavardage-1" },
+          { "texte": "Tu les reconnais vraiment de dos ?", "vers": "bavardage-2" },
+          { "texte": "(Reculer, pour lui montrer son profil.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Il est toujours là ? (Il regarde ses chaussures.) … Oui. Bien sûr qu'il est toujours là.",
+        "reponses": [
+          { "texte": "Tu les as déjà vus de face ?", "vers": "bavardage-1" },
+          { "texte": "Tu les reconnais vraiment de dos ?", "vers": "bavardage-2" },
+          { "texte": "(Reculer, pour lui montrer son profil.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Ils ne courent plus ! Hier, j'en ai vu un de profil. De PROFIL ! (Il chuchote, mais ses mains tremblent.) Demain, je tente les trois quarts.",
+        "reponses": [
+          {
+            "texte": "Qui est-ce, assis tout là-bas ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-elephondant-ca-trempe-enormement", "etat": "jamais" },
+                { "type": "niveau", "min": 84 }
+              ]
+            }
+          },
+          {
+            "texte": "Qui est-ce, assis tout là-bas ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-elephondant-ca-trempe-enormement", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 84 } }
+              ]
+            }
+          },
+          { "texte": "Tu les as déjà vus de face ?", "vers": "bavardage-1" },
+          { "texte": "Tu les reconnais vraiment de dos ?", "vers": "bavardage-2" },
+          { "texte": "(Reculer, pour lui montrer son profil.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Chut… Là, devant toi, un Gnou-gat adulte, magnifique. (Un nuage de poussière.) C'était un Gnou-gat adulte, magnifique.",
+        "reponses": [
+          {
+            "texte": "Qui est-ce, assis tout là-bas ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-elephondant-ca-trempe-enormement", "etat": "jamais" },
+                { "type": "niveau", "min": 84 }
+              ]
+            }
+          },
+          {
+            "texte": "Qui est-ce, assis tout là-bas ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-elephondant-ca-trempe-enormement", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 84 } }
+              ]
+            }
+          },
+          { "texte": "Tu les as déjà vus de face ?", "vers": "bavardage-1" },
+          { "texte": "Tu les reconnais vraiment de dos ?", "vers": "bavardage-2" },
+          { "texte": "(Reculer, pour lui montrer son profil.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lily-monade.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "c-est-pas-la-mare-a-boire", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "grande-savarine" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Elle baisse d'un verre par heure ! Regarde, Gérard a pied ! (Gérard est un glaçon.)",
+        "reponses": [{ "texte": "Quelqu'un boit en cachette ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Il y a une paille, là, au bord. Une très, très longue paille, qui s'en va dans les herbes. J'irais bien voir, mais qui surveillerait Hortense ?",
+        "reponses": [
+          { "texte": "Je vais suivre la paille.", "actions": [{ "type": "accepter-quete", "quete": "c-est-pas-la-mare-a-boire" }] },
+          { "texte": "J'en prendrais bien une gorgée." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 82, on en reparlera.",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Évidemment ! Et le soir, je les compte. Il en manque toujours un ou deux.",
+        "reponses": [{ "texte": "Ils s'en vont ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Oh non. Ils sont là, dans l'eau. Alors, je dis bonsoir à toute la mare, et je remue un peu.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Bonne journée, Gérard." }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Toujours au même endroit ! Je l'ai appelé Édouard. Il clignote, je lui fais signe. (Plus bas.) On dirait qu'il attend qu'on vienne le chercher.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Bonne journée, Gérard." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Elle n'était pas plus haute, cette mare ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "c-est-pas-la-mare-a-boire", "etat": "jamais" },
+                { "type": "niveau", "min": 82 }
+              ]
+            }
+          },
+          {
+            "texte": "Elle n'était pas plus haute, cette mare ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "c-est-pas-la-mare-a-boire", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 82 } }
+              ]
+            }
+          },
+          { "texte": "Tu donnes un prénom à tes glaçons ?", "vers": "bavardage-1" },
+          { "texte": "Et cet éclair, la nuit, tout au loin ?", "vers": "bavardage-2" },
+          { "texte": "Bonne journée, Gérard." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Trente et un, trente-deux… Tu as trouvé le bout ? Dépêche-toi, Gérard attrape chaud.",
+        "reponses": [
+          { "texte": "Tu donnes un prénom à tes glaçons ?", "vers": "bavardage-1" },
+          { "texte": "Et cet éclair, la nuit, tout au loin ?", "vers": "bavardage-2" },
+          { "texte": "Bonne journée, Gérard." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "La mare est pleine à ras bord ! On fait la queue, on trinque, on se raconte tout ! Et Paulette nage toute seule !",
+        "reponses": [
+          {
+            "texte": "Elle n'était pas plus haute, cette mare ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "c-est-pas-la-mare-a-boire", "etat": "jamais" },
+                { "type": "niveau", "min": 82 }
+              ]
+            }
+          },
+          {
+            "texte": "Elle n'était pas plus haute, cette mare ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "c-est-pas-la-mare-a-boire", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 82 } }
+              ]
+            }
+          },
+          { "texte": "Tu donnes un prénom à tes glaçons ?", "vers": "bavardage-1" },
+          { "texte": "Et cet éclair, la nuit, tout au loin ?", "vers": "bavardage-2" },
+          { "texte": "Bonne journée, Gérard." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Bonjour bonjour ! Approche, ils sont tous réveillés ! Voici Gérard, Paulette, Hortense… (Hortense fond un peu.) Elle est émotive.",
+        "reponses": [
+          {
+            "texte": "Elle n'était pas plus haute, cette mare ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "c-est-pas-la-mare-a-boire", "etat": "jamais" },
+                { "type": "niveau", "min": 82 }
+              ]
+            }
+          },
+          {
+            "texte": "Elle n'était pas plus haute, cette mare ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "c-est-pas-la-mare-a-boire", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 82 } }
+              ]
+            }
+          },
+          { "texte": "Tu donnes un prénom à tes glaçons ?", "vers": "bavardage-1" },
+          { "texte": "Et cet éclair, la nuit, tout au loin ?", "vers": "bavardage-2" },
+          { "texte": "Bonne journée, Gérard." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guy-mauve.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "pour-un-oui-ou-pour-un-non", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "grande-savarine" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "On m'a demandé si je restais, alors… (Il soupire.) Je voudrais apprendre à dire non. Trois Phaco-pas-Cher m'ont déjà vendu la méthode.",
+        "reponses": [{ "texte": "Elle est bien ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "C'est un parasol. (Un temps.) Tu irais leur dire non, à ma place ? Bien fort. Je regarderai d'ici comment on fait.",
+        "reponses": [
+          {
+            "texte": "Oui. … Tu vois, ça sert aussi.",
+            "actions": [{ "type": "accepter-quete", "quete": "pour-un-oui-ou-pour-un-non" }]
+          },
+          { "texte": "Non. (Il applaudit. Il prend des notes.)" }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 85, on en reparlera.",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Elle m'en a tendu un, j'ai dit oui, elle a ri. Alors, elle m'en a tendu un autre.",
+        "reponses": [{ "texte": "Et tu as un jardin ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Un balcon. Enfin, j'avais un balcon. Il est dessous.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Non merci, rien d'autre. … Tu vois ? À toi." }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Elle sème de jolies choses. Chaque fois qu'on en ramasse une, la meute compte un petit de plus. Éloigne-la d'eux, et garde les mains dans tes poches.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Non merci, rien d'autre. … Tu vois ? À toi." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "Toujours portier ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "pour-un-oui-ou-pour-un-non", "etat": "jamais" },
+                { "type": "niveau", "min": 85 },
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Toujours portier ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "pour-un-oui-ou-pour-un-non", "etat": "jamais" },
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 85 } }
+              ]
+            }
+          },
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "grande-savarine.guichet" }] },
+          { "texte": "C'est à toi, ces quatorze arrosoirs ?", "vers": "bavardage-1" },
+          { "texte": "Comment résiste-t-on à cette Hyène ?", "vers": "bavardage-2" },
+          { "texte": "Non merci, rien d'autre. … Tu vois ? À toi." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Vas-y, je regarde ! (Il a des jumelles toutes neuves. Cinq paires.)",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "grande-savarine.guichet" }] },
+          { "texte": "C'est à toi, ces quatorze arrosoirs ?", "vers": "bavardage-1" },
+          { "texte": "Comment résiste-t-on à cette Hyène ?", "vers": "bavardage-2" },
+          { "texte": "Non merci, rien d'autre. … Tu vois ? À toi." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Ce matin, on m'a proposé un parasol. J'ai répondu… (Il inspire.) … « Je vais réfléchir. » (Il doit s'asseoir.)",
+        "reponses": [
+          {
+            "texte": "Toujours portier ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "pour-un-oui-ou-pour-un-non", "etat": "jamais" },
+                { "type": "niveau", "min": 85 },
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Toujours portier ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "pour-un-oui-ou-pour-un-non", "etat": "jamais" },
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 85 } }
+              ]
+            }
+          },
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "grande-savarine.guichet" }] },
+          { "texte": "C'est à toi, ces quatorze arrosoirs ?", "vers": "bavardage-1" },
+          { "texte": "Comment résiste-t-on à cette Hyène ?", "vers": "bavardage-2" },
+          { "texte": "Non merci, rien d'autre. … Tu vois ? À toi." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Oui ? Oui, bien sûr. (Tu n'as encore rien demandé.) Pardon. C'est devenu un réflexe.",
+        "reponses": [
+          {
+            "texte": "Toujours portier ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "pour-un-oui-ou-pour-un-non", "etat": "jamais" },
+                { "type": "niveau", "min": 85 },
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Toujours portier ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "pour-un-oui-ou-pour-un-non", "etat": "jamais" },
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 85 } }
+              ]
+            }
+          },
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "grande-savarine.guichet" }] },
+          { "texte": "C'est à toi, ces quatorze arrosoirs ?", "vers": "bavardage-1" },
+          { "texte": "Comment résiste-t-on à cette Hyène ?", "vers": "bavardage-2" },
+          { "texte": "Non merci, rien d'autre. … Tu vois ? À toi." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compagnon-du-tour-grande-savarine.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Ne dis rien. (Dring.) S'il te plaît, ne dis rien. (Dring.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      }
+    ]
+  },
+  {
+    "id": "occasion-en-or.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "(Elle brille. Elle le fait exprès.)", "reponses": [{ "texte": "Je file." }] }]
+  },
+  {
+    "id": "girafe-caramelisee.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Elle regarde ailleurs. De là-haut, ailleurs, c'est très loin.)",
+        "reponses": [{ "texte": "Je file." }]
+      }
+    ]
+  },
+  {
+    "id": "bout-de-la-paille.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "(Slurp.)", "reponses": [{ "texte": "Je file." }] }]
+  },
+  {
+    "id": "vieil-elephondant.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Il te regarde approcher. Il a tout son temps. Il l'a déjà prouvé.)",
+        "reponses": [{ "texte": "Je file." }]
+      }
+    ]
+  },
+  {
+    "id": "eleph-qui-n-attend-plus.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Il est assis à la même place, mais il n'attend plus. Devant lui, trois bols. Il pousse le troisième vers toi, du bout de la trompe.)",
+        "reponses": [{ "texte": "(Tremper. Sans se presser.)" }]
+      }
+    ]
+  },
+  {
+    "id": "petit-de-la-hyene.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "(Il renifle aussi. Il regarde les tartes, la nappe, le ciel. Personne n'a fait de pain. Il remue la queue quand même.)",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Lui gratter une oreille.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          { "texte": "(Renifler.) Ça sent le pain chaud, non ?", "vers": "bavardage-1" },
+          { "texte": "(Lui gratter une oreille.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Il tient un coin de la nappe entre ses dents. Il fait très attention à ne pas rire. Ses oreilles, elles, ont déjà commencé.)",
+        "reponses": [
+          { "texte": "(Renifler.) Ça sent le pain chaud, non ?", "vers": "bavardage-1" },
+          { "texte": "(Lui gratter une oreille.)" }
+        ]
+      }
+    ]
+  }
+]

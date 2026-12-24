@@ -1,0 +1,159 @@
+{
+  "id": "grande-savarine",
+  "nom": "La Grande Savarine",
+  "sousTitre": "Une savane sucrée, un soleil qui n'en finit pas, et quelqu'un qui ricane",
+  "niveaux": [83, 89],
+  "bloc": [-1, 2],
+  "biome": {
+    "palette": {
+      "dominante": "#E6C479",
+      "appui": "#8C4B22",
+      "accent": "#1FA67A",
+      "ciel": ["#5E3A78", "#FFB067"],
+      "ombre": "#4A2418"
+    },
+    "sols": {
+      "base": "grande-savarine-herbe",
+      "secondaires": ["grande-savarine-savarin"],
+      "chemin": "grande-savarine-cassonade",
+      "eau": "grande-savarine-menthe"
+    },
+    "flancs": "grande-savarine-savarin",
+    "decors": [
+      { "id": "grande-savarine-baobaba", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
+      { "id": "grande-savarine-acacia-ramel", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 2 },
+      { "id": "grande-savarine-croquembrousse", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.6 },
+      { "id": "grande-savarine-folle-vanille", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.6 },
+      { "id": "grande-savarine-fruits-qu-on-fuit", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
+      { "id": "grande-savarine-case-croute", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.4 },
+      { "id": "grande-savarine-the-atre", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.6 },
+      { "id": "grande-savarine-gueule-du-terrier", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.6 },
+      { "id": "grande-savarine-kili-mange-gateau", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 4 }
+    ],
+    "lumiere": { "jour": "#FFF1D2", "soir": "#FF9F6E", "nuit": "#8A7CC0" },
+    "style": "savane"
+  },
+  "cartes": [
+    {
+      "id": "grande-savarine.piste-de-vanille-part",
+      "nom": "La Piste de Vanille-Part",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["champs", "chemin-EO"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Une piste bordée de hautes herbes à vanille, qui va toujours tout droit, et toujours nulle part."
+    },
+    {
+      "id": "grande-savarine.case-depart",
+      "nom": "La Case-Départ",
+      "pos": [1, 0],
+      "role": "sauvage",
+      "traits": ["chemin-NS", "clairiere"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Tous les voyages commencent ici, et la plupart y reviennent sans avoir rien touché en passant."
+    },
+    {
+      "id": "grande-savarine.reserve-naturelle",
+      "nom": "La Réserve-Naturelle",
+      "pos": [2, 0],
+      "role": "sauvage",
+      "traits": ["bosquet", "clairiere"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "On y protège les dernières parts de gâteau sauvages : on regarde, on respire fort, et on ne touche pas."
+    },
+    {
+      "id": "grande-savarine.safari-golo",
+      "nom": "Le Safari-Golo",
+      "pos": [0, 1],
+      "role": "sauvage",
+      "traits": ["champs", "rochers"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "On vient y observer les bêtes en silence ; hélas, à la première blague, tout le troupeau s'étrangle."
+    },
+    {
+      "id": "grande-savarine.ouaga-doux-gout",
+      "nom": "Ouaga-Doux-Goût",
+      "pos": [1, 1],
+      "role": "village",
+      "traits": ["place", "etals", "croisement"],
+      "texte": "La capitale du goûter : on y sert le thé à la menthe à toute heure, et la politesse avec."
+    },
+    {
+      "id": "grande-savarine.plaine-du-sirop-co",
+      "nom": "La Plaine du Sirop-Co",
+      "pos": [2, 1],
+      "role": "sauvage",
+      "traits": ["champs", "colline"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "Un vent chaud et collant y souffle toute l'année : on en ressort toujours un peu plus sucré qu'en arrivant."
+    },
+    {
+      "id": "grande-savarine.kili-mange-gateau",
+      "nom": "Le Kili-Mange-Gâteau",
+      "pos": [0, 2],
+      "role": "remarquable",
+      "traits": ["sommet"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Le toit de la Savarine : un savarin haut comme une montagne, avec ses neiges éternelles de chantilly."
+    },
+    {
+      "id": "grande-savarine.mare-menthe-a-l-eau",
+      "nom": "La Mare-Menthe-à-l'Eau",
+      "pos": [1, 2],
+      "role": "sauvage",
+      "traits": ["lac", "bosquet"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Le seul point d'eau du monde où les bêtes sauvages font la queue, chacune avec sa paille."
+    },
+    {
+      "id": "grande-savarine.tohu-baba",
+      "nom": "Le Tohu-Baba",
+      "pos": [2, 2],
+      "role": "entree-donjon",
+      "traits": ["rochers", "grotte"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "Un fouillis de choses trouvées, achetées, oubliées : au milieu, le Terrier du Coup de Cœur ouvre grand la gueule."
+    }
+  ],
+  "passages": [],
+  "monstres": ["gnou-gat", "hippopotarte", "phaco-pas-cher", "buffle-a-volonte", "baba-bouin"],
+  "rares": ["elephondant"],
+  "groupes": [
+    { "composition": ["buffle-a-volonte", "buffle-a-volonte", "baba-bouin"], "poids": 3 },
+    { "composition": ["gnou-gat", "phaco-pas-cher"], "poids": 3 },
+    { "composition": ["hippopotarte", "baba-bouin"], "poids": 3 },
+    { "composition": ["hippopotarte", "phaco-pas-cher"], "poids": 3 },
+    { "composition": ["gnou-gat", "gnou-gat"], "poids": 3 },
+    { "composition": ["buffle-a-volonte", "baba-bouin"], "poids": 3 },
+    { "composition": ["hippopotarte", "phaco-pas-cher", "phaco-pas-cher"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["gnou-gat", "hippopotarte", "buffle-a-volonte", "baba-bouin"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["gnou-gat", "hippopotarte", "phaco-pas-cher", "buffle-a-volonte"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["gnou-gat", "hippopotarte", "phaco-pas-cher", "baba-bouin", "baba-bouin"], "poids": 3, "brigadeMin": 3 },
+    {
+      "composition": ["phaco-pas-cher", "buffle-a-volonte", "buffle-a-volonte", "buffle-a-volonte", "baba-bouin"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    { "composition": ["gnou-gat", "gnou-gat", "gnou-gat", "gnou-gat", "hippopotarte"], "poids": 3, "brigadeMin": 4 },
+    {
+      "composition": ["hippopotarte", "phaco-pas-cher", "phaco-pas-cher", "buffle-a-volonte", "baba-bouin", "baba-bouin"],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "vanillier-nu-pieds", "densite": 3 },
+    { "ressource": "branche-a-pain-de-singe", "densite": 3 },
+    { "ressource": "touffe-de-mil-excuses", "densite": 3 },
+    { "ressource": "rocher-de-sucre-candide", "densite": 3 },
+    { "ressource": "champ-de-seigle", "densite": 0.5 },
+    { "ressource": "pied-de-laurier", "densite": 0.5 },
+    { "ressource": "banc-de-truites", "densite": 1.5 },
+    { "ressource": "veine-de-craie", "densite": 0.5 },
+    { "ressource": "chene-liege", "densite": 0.5 }
+  ],
+  "donjons": ["terrier-du-coup-de-coeur"],
+  "musique": "pays-sauvage",
+  "texteArrivee": "L'herbe sent la vanille, le sol fait « squitch », et le soleil se couche depuis ce matin. Au loin, une montagne en forme de gâteau. Plus près, un arrosoir. Puis deux. Puis douze. Rien ne pousse. Et dans les hautes herbes, quelqu'un rit.",
+  "texteLiberee": "Les arrosoirs arrosent, les réveils réveillent, et chaque chose a trouvé quelqu'un qui en avait vraiment besoin. Au grand goûter d'Ouaga-Doux-Goût, on coupe le savarin en autant de parts qu'il y a de gens, et les petits de la hyène tiennent la nappe entre leurs dents."
+}

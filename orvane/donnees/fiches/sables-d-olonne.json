@@ -59,27 +59,6 @@
     }
   },
 
-  "boss": {
-    "element": "T", "faible": "F", "famille": "momie",
-    "texte": "Un rouleau de ruban adhésif oublié trois mille ans dans une pyramide. Il s'est attaché à l'endroit, puis à tout le reste : les clients, les promotions, l'affaire.",
-    "repliques": ["Reste un peu, on est si bien collés !", "Je ne lâche RIEN."],
-    "sorts": [
-      "Bande à la main | 3 cm, 1-2 : degats | Un coup de bande, collé bien à plat. Ça ne fait mal qu'en partant.",
-      "Retour à l'envoyeur | 3 cm, 2-6 ligne, relance 2 : degats 0.7 + attire 3 | Sa bande colle, il tire, et te voilà trois cases plus près.",
-      "Tournée générale | 5 cm, soi, rond 2 sans-centre, relance 2 : degats | Il tourne, et ses bandes fouettent tout à deux cases.",
-      "Tempête de sablé | 2 cm, soi, rond 4 sans-centre, relance 2 : aveugle 2 1t | On n'y voit plus rien à quatre cases à la ronde : pendant un tour, impossible de viser à plus de deux cases."
-    ],
-    "phases": [
-      ["Bien emballé", "Il s'attache à toi !", "Chaque coup te colle une bande. À trois bandes, te voilà Adhérent : impossible de t'éloigner de lui à plus de deux cases."],
-      ["Déballage", "Il part en lambeaux !", "Ses coups couvrent plus de cases, mais il encaisse plus mal. Un tour sur deux, le sablé cache la moitié de la carte."]
-    ],
-    "conseils": [
-      "Un ami au contact arrache ta bande pour 1 CM. Ça pique, mais c'est fait.",
-      "Un sort de Flambée fait fondre toutes les bandes de sa cible : garde-en un au chaud.",
-      "Reste à trois cases tant que tu n'es pas collé. Une fois collé, profites-en : frappe de près."
-    ],
-    "defis": ["mecanique aucun-adherent", "sans-element F", "manches 10"]
-  },
   "donjon": {
     "texte": "Des boîtes de conserve empilées jusqu'au ciel, sans porte ni fenêtre. À consommer avant : dans très, très longtemps.",
     "titre": "Décolleur de momies",

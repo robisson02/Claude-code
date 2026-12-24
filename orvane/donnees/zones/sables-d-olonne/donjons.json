@@ -17,10 +17,10 @@
           "texte": "Il fait froid, il fait noir, et quelqu'un a déjà pris ta place dans la boîte."
         },
         "groupes": [
-          ["code-barreaux", "chameau-mille"],
-          ["code-barreaux", "chameau-mille", "sucricate", "cara-vanille"],
-          ["code-barreaux", "chameau-mille", "sucricate", "cara-vanille", "scorpi-oignon"],
-          ["code-barreaux", "chameau-mille", "sucricate", "cara-vanille", "scorpi-oignon", "scorpi-oignon"]
+          ["code-barreaux", "scarabeignet"],
+          ["code-barreaux", "scarabeignet", "sucricate", "cara-vanille"],
+          ["code-barreaux", "scarabeignet", "sucricate", "cara-vanille", "scorpi-oignon"],
+          ["code-barreaux", "scarabeignet", "sucricate", "cara-vanille", "scorpi-oignon", "scorpi-oignon"]
         ]
       },
       {
@@ -33,10 +33,10 @@
           "texte": "Ici, on met tout en boîte : les petits pois, les visiteurs, les petits pois."
         },
         "groupes": [
-          ["tete-de-gondole", "scarabeignet"],
-          ["tete-de-gondole", "scarabeignet", "cara-vanille", "sucricate"],
-          ["tete-de-gondole", "scarabeignet", "cara-vanille", "sucricate", "sucricate"],
-          ["tete-de-gondole", "scarabeignet", "cara-vanille", "sucricate", "sucricate", "code-barreaux"]
+          ["tete-de-gondole", "sucricate", "cara-vanille"],
+          ["tete-de-gondole", "sucricate", "cara-vanille", "cara-vanille"],
+          ["tete-de-gondole", "sucricate", "cara-vanille", "cara-vanille", "sucricate"],
+          ["tete-de-gondole", "sucricate", "cara-vanille", "cara-vanille", "sucricate", "code-barreaux"]
         ]
       },
       {
@@ -49,10 +49,10 @@
           "texte": "Avance de profil. Non, de l'autre profil."
         },
         "groupes": [
-          ["rupture-de-stock", "scorpi-oignon", "sucricate"],
-          ["rupture-de-stock", "scorpi-oignon", "sucricate", "scarabeignet", "code-barreaux"],
-          ["rupture-de-stock", "scorpi-oignon", "sucricate", "scarabeignet", "code-barreaux", "code-barreaux"],
-          ["rupture-de-stock", "scorpi-oignon", "sucricate", "scarabeignet", "code-barreaux", "code-barreaux", "sucricate"]
+          ["rupture-de-stock", "chameau-mille", "scorpi-oignon"],
+          ["rupture-de-stock", "chameau-mille", "scorpi-oignon", "scarabeignet", "code-barreaux"],
+          ["rupture-de-stock", "chameau-mille", "scorpi-oignon", "scarabeignet", "code-barreaux", "code-barreaux"],
+          ["rupture-de-stock", "chameau-mille", "scorpi-oignon", "scarabeignet", "code-barreaux", "code-barreaux", "sucricate"]
         ]
       }
     ],

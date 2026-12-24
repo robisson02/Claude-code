@@ -1,0 +1,32 @@
+{
+  "boss": {
+    "element": "S", "faible": "F", "famille": "hyene", "victuailles": 6, "degats": 2.2, "cm": 9, "pas": 5, "ouverture": 1.2, "rideau": 1, "fauxFuyant": 2,
+    "conservation": { "S": 15, "F": -10 },
+    "texte": "Elle dort sur un tas de réveils, de paniers et de chaises pliantes, et elle sait où est chaque chose. Quand elle rit, on entend la monnaie.",
+    "repliques": ["Regarde. Touche. Craque.", "Tu n'en avais pas besoin ? Et alors ?", "Hi hi hi… ding !"],
+    "sorts": [
+      "Coup de tiroir | 3 cm : degats 1 + pousse 1 | Le tiroir s'ouvre d'un coup, pile à hauteur de genou.",
+      "Vide-grenier | 3 cm, 2-5, 1 par tour : degats 0.8 | Elle lance ce qui lui tombe sous la patte. Aujourd'hui : une théière, une raquette, un nain.",
+      "Rire en coin | 2 cm, 1-4, relance 3 : retire 1 pas + ramolli 2t | Un petit rire de gorge. Tes genoux se demandent ce qu'ils ont fait de drôle."
+    ],
+    "gardes": [["baba-bouin", [0, 0, 1, 1]]],
+    "phases": [
+      ["Vide-terrier", "Des rubans rouges brillent partout dans le fouillis.", "Un coup de cœur apparaît près de toi : finis ton tour à côté, et tu craques. Au fou rire, toute la meute charge celui qui a le plus craqué."],
+      ["Dernier passage en caisse", "Elle rit si fort que tout le tas s'écroule !", "Un fou rire toutes les 2 manches, un coup de cœur de plus, et un petit de plus à chaque achat. Quand la meute charge, sa mère est seule : frappe-la."]
+    ],
+    "conseils": [
+      "Quand la meute charge, elle laisse sa mère toute seule : emmène les petits loin d'elle, puis frappe.",
+      "Si personne n'a craqué depuis le dernier fou rire, elle s'étrangle toute seule et perd son tour.",
+      "Tes attaques de zone touchent la mère et les petits d'un coup. Et ce qu'ils prennent pour elle les use aussi."
+    ],
+    "defis": ["mecanique juste-pour-les-yeux", "mecanique allez-un-dernier", "Rire jaune | Quand son premier fou rire éclate, aucun de ses petits n'est à trois cases d'elle ou moins. | mecanique rire-jaune"]
+  },
+  "invites": {
+    "rit-quiqui": {
+      "role": "melee", "comportement": "colle", "element": "S", "famille": "hyene", "victuailles": 0.5, "degats": 0.55, "cm": 6, "pas": 5, "ouverture": 0.9, "rideau": 0.5, "xp": 0.2, "ble": 0,
+      "texte": "Il rit avant la blague, pendant, et longtemps après. Il a un réveil entre les dents, et il ne sait pas s'en servir.",
+      "repliques": ["Hi hi ! Hi hi hi !", "Encore ! Encore un !"],
+      "sorts": ["Mordille-cheville | 3 cm : degats 1 | Ça pince à peine. C'est surtout le réveil qui fait mal aux oreilles."]
+    }
+  }
+}

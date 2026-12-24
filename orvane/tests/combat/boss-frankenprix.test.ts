@@ -159,7 +159,7 @@ describe('les greffes', () => {
     jauger(e, 0.6);
     chat.case = [8, 8];
     const v = lui(e).victuailles, evs = L(e, 'a', 'coup', [8, 8]);
-    assert.ok(de(evs, 'boss-effet').some(x => x.effet === 'greffe'));
+    assert.ok(de(evs, 'boss-effet').some(x => x.effet === 'greffe-eclair'));
     assert.ok(lui(e).victuailles > v);
     assert.deepEqual(lui(e).sorts.map(s => s.id), [chat.sorts[0]!.id]);
     assert.equal(memoire(e).defis['sans-greffe'], false);

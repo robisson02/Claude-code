@@ -3,6 +3,7 @@
 //   npm run simuler                                   chaque zone écrite, un artisan seul de son niveau
 //   npm run simuler -- --zone pres-sales              une zone : par classe, par groupe, puis son donjon
 //   npm run simuler -- --zone pres-sales --brigade 2  à deux (de 1 à 4 ; « --brigade 1-4 » : toutes les tailles)
+//   npm run simuler -- --zone pres-sales --carte dunes          une seule carte
 //   npm run simuler -- --zone pres-sales --donjon     le donjon et son boss seulement ; --boss : le boss seulement
 //   npm run simuler -- --groupe "scarabeignet x2 + sucricate" --niveau 36        un groupe précis
 //
@@ -29,7 +30,7 @@ import { bilan, CIBLE_BOSS, CIBLE_GROUPE, jouer, juger, type Bilan, type Cible, 
 import { poidsDuGroupe } from './validation/monde';
 import { suggestion } from './validation/rapport';
 
-export interface Reglages { combats: number; brigade: number; classe?: ClasseId; niveau?: number; equipement: Equipement; graine: string }
+export interface Reglages { combats: number; brigade: number; classe?: ClasseId; niveau?: number; equipement: Equipement; graine: string; /** Une seule carte de la zone. */ carte?: string }
 interface Mesure extends Issue { classe: string; groupe: string; niveau: number }
 
 /** Les classes à tour de rôle ; une brigade en prend qui se suivent. */
@@ -37,9 +38,11 @@ const classesDe = (r: Reglages, k: number): ClasseId[] => Array.from({ length: r
 const lireGroupe = (ids: readonly string[]): string => [...new Set(ids)].map(id => { const n = ids.filter(x => x === id).length; return n > 1 ? `${id} x${n}` : id; }).join(' + ');
 const instancier = (l: readonly { monstre: string; niveau: number }[]): MonstreCombat[] => l.map((m, i) => combat.instancierMonstre(D.monstre(m.monstre), m.niveau, `${m.monstre}-${i + 1}`));
 
+const cartesDe = (z: ZoneDef) => z.cartes.filter(c => (c.groupes?.nombre[1] ?? 0) > 0 && c.role !== 'salle' && c.role !== 'boss');
+
 /** Des groupes comme on en croise : les cartes de la zone à tour de rôle, et le hasard du jeu. */
 export function mesurerZone(z: ZoneDef, r: Reglages): Mesure[] {
-  const cartes = z.cartes.filter(c => (c.groupes?.nombre[1] ?? 0) > 0 && c.role !== 'salle' && c.role !== 'boss'), l: Mesure[] = [];
+  const cartes = cartesDe(z).filter(c => !r.carte || c.id === r.carte || c.id === `${z.id}.${r.carte}`), l: Mesure[] = [];
   if (!cartes.length || !z.niveaux) return l;
   const alea = creerAlea(`simuler/${r.graine}/${z.id}`);
   for (let k = 0; l.length < r.combats && k < r.combats * 4; k++) {
@@ -116,7 +119,7 @@ function sortir(message: string): never { console.error(message); process.exit(2
 if (lanceDirectement(import.meta)) {
   let o;
   try {
-    o = parseArgs({ options: { zone: { type: 'string' }, groupe: { type: 'string' }, classe: { type: 'string' }, niveau: { type: 'string' }, brigade: { type: 'string' }, equipement: { type: 'string' }, combats: { type: 'string' }, graine: { type: 'string' }, donjon: { type: 'boolean' }, boss: { type: 'boolean' }, json: { type: 'boolean' } } }).values;
+    o = parseArgs({ options: { zone: { type: 'string' }, carte: { type: 'string' }, groupe: { type: 'string' }, classe: { type: 'string' }, niveau: { type: 'string' }, brigade: { type: 'string' }, equipement: { type: 'string' }, combats: { type: 'string' }, graine: { type: 'string' }, donjon: { type: 'boolean' }, boss: { type: 'boolean' }, json: { type: 'boolean' } } }).values;
   } catch (e) { sortir(`${(e as Error).message}\nLe mode d'emploi est en tête de outils/simuler.ts.`); }
   chargerDisque();
   const entier = (nom: string, t: string | undefined, min: number, max: number): number | undefined => { if (t === undefined) return undefined; const n = Number(t); return Number.isInteger(n) && n >= min && n <= max ? n : sortir(`--${nom} : un nombre de ${min} à ${max} est attendu.`); };
@@ -128,7 +131,7 @@ if (lanceDirectement(import.meta)) {
   const vrai = console.log;
   if (o.json) console.log = () => {};
   for (const brigade of tailles) {
-    const r: Reglages = { combats, brigade, equipement: (o.equipement ?? 'reference') as Equipement, graine: o.graine ?? 'essai', ...(niveau ? { niveau } : {}), ...(o.classe ? { classe: o.classe as ClasseId } : {}) };
+    const r: Reglages = { combats, brigade, equipement: (o.equipement ?? 'reference') as Equipement, graine: o.graine ?? 'essai', ...(niveau ? { niveau } : {}), ...(o.classe ? { classe: o.classe as ClasseId } : {}), ...(o.carte ? { carte: o.carte } : {}) };
     if (o.groupe) {
       const ids = o.groupe.split('+').flatMap(t => { const x = /^\s*(\S+?)(?:\s*[x×]\s*(\d+))?\s*$/.exec(t), id = x?.[1] ?? t.trim(); if (!D.existe('monstre', id)) sortir(`Aucun monstre « ${id} ».${suggestion(id, D.tout.monstres.map((y: MonstreDef) => y.id))}`); return Array.from({ length: Number(x?.[2] ?? 1) }, () => id); });
       const l = mesurerGroupe(ids, r);

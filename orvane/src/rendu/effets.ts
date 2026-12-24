@@ -7,7 +7,7 @@ import type { VueCarte } from './carte';
 import { jouerBoss } from './fx/boss';
 import { apparaitre, cloche, coup, deposer, ecraser, marquerEtat, soigner, tomber } from './fx/coups';
 import { auContact, auLoin, enPose, enSoutien, enZone, sauter } from './fx/gestes';
-import { Regie } from './fx/regie';
+import { Regie, mouvementReduit } from './fx/regie';
 
 export interface Point { x: number; y: number }
 /** Un sort qui part. */
@@ -19,9 +19,6 @@ export interface Geste {
 }
 
 export const TEINTE_ELEMENT: Record<ElementSort, number> = { F: 0xff8a3c, E: 0x5cc6ff, T: 0xc98f4e, S: 0xb7f0c6, C: 0xffe25a, N: 0xf4ead6 };
-
-/** Le réglage de l'interface, ou celui de l'appareil. */
-const mouvementReduit = (): boolean => document.documentElement.classList.contains('calme') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Partout, un point peut être les pieds du personnage, son cœur ou le centre de sa case : l'effet retrouve celui qui s'y tient et se met à sa taille. */
 export class Effets {

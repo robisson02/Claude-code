@@ -1,7 +1,7 @@
 // Les dialogues : celui du PNJ ou de l'étape en cours, plus les quêtes à rendre et à prendre. Et ce que font les réponses.
 import { contenuCourant } from '../donnees';
 import { nombre } from '../noyau/textes';
-import type { ActionDialogue, DialogueDef, NoeudDialogue, PnjDef, QueteDef } from '../types/contenu';
+import type { ActionDialogue, Condition, DialogueDef, NoeudDialogue, PnjDef, QueteDef } from '../types/contenu';
 import type { Artisan, Compte } from '../types/etat';
 import { caracteristiques } from './caracteristiques';
 import { brigade } from './compte';
@@ -26,7 +26,9 @@ const FIN: ActionDialogue = { type: 'fin' };
  */
 type Valider = { type: 'valider-etape'; quete: string; etape: string; pnj: string };
 const estValider = (a: ActionDialogue | Valider): a is Valider => a.type === 'valider-etape';
-const EFFETS = new Set<ActionDialogue['type']>(['accepter-quete', 'terminer-quete', 'etape', 'donner', 'prendre', 'ble', 'xp', 'soigner', 'voyager', 'combat', 'fin']);
+/** Ce qui ne se reçoit qu'une fois : si la conversation y mène, seule cette réponse-là conclut l'étape. Dire au revoir avant, c'est revenir plus tard. */
+const CADEAUX = new Set<ActionDialogue['type']>(['accepter-quete', 'terminer-quete', 'etape', 'donner', 'ble', 'xp']);
+const offre = (r: Reponse): boolean => !!r.actions?.some(a => CADEAUX.has(a.type));
 
 const equipiers = (compte: Compte, artisan: Artisan): Artisan[] => brigade(compte).filter(a => a !== artisan);
 const lot = (l: { objet: string; n: number }): string => (l.n > 1 ? `${nombre(l.n)} × ` : '') + objet(l.objet).nom;
@@ -58,11 +60,21 @@ function dialogueDEtape(artisan: Artisan, id: string, pnj: string): DialogueDef 
   return contenuCourant().dialogues.get(x.etape.dialogue) ?? null;
 }
 /** Copie d'un dialogue dont les nœuds portent un préfixe, pour vivre à côté d'un autre. */
-const prefixer = (d: DialogueDef, p: string, valider?: Valider): NoeudDialogue[] =>
+/** Depuis ce nœud, avec ce que l'artisan a en ce moment, peut-on recevoir quelque chose ? */
+function promet(d: DialogueDef, entree: string, vrai: (c: Condition | undefined) => boolean): boolean {
+  const vus = new Set([entree]);
+  for (const id of vus) for (const r of d.noeuds.find(n => n.id === id)?.reponses ?? []) {
+    if (!vrai(r.condition)) continue;
+    if (offre(r)) return true;
+    if (r.vers) vus.add(r.vers);
+  }
+  return false;
+}
+const prefixer = (d: DialogueDef, p: string, valider?: Valider, cadeau = false): NoeudDialogue[] =>
   d.noeuds.map(n => ({
     ...n, id: p + n.id, reponses: (n.reponses.length || !valider ? n.reponses : [{ texte: 'À bientôt !', actions: [FIN] }]).map((r): Reponse => ({
       ...r, ...(r.vers ? { vers: p + r.vers } : {}),
-      ...(valider && (!r.vers || r.actions?.some(a => EFFETS.has(a.type))) ? { actions: [valider as unknown as ActionDialogue, ...(r.actions ?? [])] } : {})
+      ...(valider && (offre(r) || (!cadeau && !r.vers)) ? { actions: [valider as unknown as ActionDialogue, ...(r.actions ?? [])] } : {})
     }))
   }));
 const contient = (noeuds: readonly NoeudDialogue[], type: 'accepter-quete' | 'terminer-quete', quete: string): boolean =>
@@ -106,7 +118,11 @@ export function dialogue(compte: Compte, artisan: Artisan, pnj: PnjDef): Dialogu
     signalerPour(compte, tous, { type: 'pnj-parle', pnj: pnj.id, ...(differees.length ? { differees } : {}) });
     for (const a of tous) remettre(compte, a, pnj.id, differees);
 
-    const noeuds = [...prefixer(base, '', etapes[0] && bouts.get(etapes[0].q.id)), ...autres.flatMap(x => prefixer(x.d, x.prefixe, bouts.get(x.q.id)))];
+    const vrai = (c: Condition | undefined) => !c || evaluer(c, compte, artisan);
+    const noeuds = [
+      ...prefixer(base, '', etapes[0] && bouts.get(etapes[0].q.id), !!etapes[0] && promet(base, entree, vrai)),
+      ...autres.flatMap(x => prefixer(x.d, x.prefixe, bouts.get(x.q.id), promet(x.d, x.entree, vrai)))
+    ];
     // Une étape racontée ailleurs dans la conversation se cache une fois qu'elle a compté
     const ajouts: Reponse[] = autres.map(x => ({ texte: x.q.nom, vers: x.prefixe + x.entree, condition: { type: 'quete', quete: x.q.id, etat: 'encours', etape: bouts.get(x.q.id)!.etape } }));
     const aFinir = [...quetesARendre(artisan, pnj.id), ...etapes.map(x => x.q).filter(q => bientotFinie(artisan, q.id, pnj.id) && pnjDeFin(q).includes(pnj.id))];
