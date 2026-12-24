@@ -16,13 +16,15 @@ orvane/
     combat/                 moteur (index.ts, types.ts, boss/, ia…), CONTRAT.md, API.md
     monde/                  génération des cartes, graphe du monde, groupes, récoltes, voyages
     systeme/                comptes, artisans, objets, butin, métiers, commerce, quêtes, donjons, succès
-    rendu/                  tout ce qui se dessine : pinceau, créatures, décors, sols, cartes, pions, effets, lumière
-    scenes/                 scènes Phaser (Titre, Exploration, Combat) : elles relient tout
-    ui/                     interface HTML : HUD, panneaux, dialogues, styles.css
-    audio/                  musiques et bruitages
+    rendu/                  tout ce qui se voit sur le terrain : sol, décors, pions, montures, effets, lumière, météo
+    scenes/                 régie, plateau, exploration, combat, voyages, secrets, passants : elles relient tout
+    ui/                     interface HTML : base/, hud/, panneaux/, styles/
+    audio/                  musiques et bruitages, tous fabriqués par le code
   donnees/                  le contenu (JSON) : communs/, sorts/, zones/<zone>/
-  public/ressources/        textures, affiches, musiques, sons, icônes
-  outils/                   valider-contenu, simuler, courbes, captures…
+  donnees/fiches/, docs/{casting,boss,classes}/   les fiches des auteurs, d'où `npm run monter` tire donnees/zones/
+  art/                      les planches peintes et leur liste (docs/ART.md)
+  public/ressources/        atlas, héros, sols, matières de l'interface
+  outils/                   monter, valider, simuler, parcours, courbes, art/ (images)
   tests/                    vitest (*.test.ts) et playwright (tests/navigateur/*.mjs)
   android/                  l'APK (WebView qui sert dist/)
   ancien/                   le prototype d'avant : référence de dessins, de règles et de textes ; ne pas modifier
@@ -80,37 +82,26 @@ dans le rapport. Personne ne fait de commit git ; le chef de projet s'en charge.
 
 ## 5. Rendu (src/rendu)
 
-- **Pinceau** (`rendu/pinceau`) : dessine des formes avec une **matière** (« Pierre », « Pate », « Croute », « Bois », « Tissu », « Metal »,
-  « Fourrure », « Plume », « Ecaille », « Verre », « Creme », « Farine », « Neon »…) : fond, grain (motif mis en cache), dégradé
-  selon la lumière (haut-gauche), ombre propre, liseré de lumière, contour d'encre d'épaisseur variable. Tout le jeu dessine avec
-  lui : créatures, décors, icônes, objets, sols. Coût payé une seule fois, au moment de créer la texture.
-- **Créatures** (`rendu/creatures`) : chaque dessin est un **squelette** (pièces attachées à des os) avec des poses par
-  animation : `repos` (respiration), `marche`, `attaque`, `incantation`, `coup`, `chute`, `victoire` (et `saut`, `invoque` si utile).
-  Vues de face (vers SE et SO, l'une en miroir) et de dos (vers NE et NO, l'une en miroir). Les images des poses sont rendues à la
-  demande dans des feuilles de sprites et mises en cache (LRU, budget mémoire) ; l'animation ne coûte rien à chaque image. API :
-  `creature(id: string, opts?: { couleurs?; tenue?: ApparenceObjet[]; taille?: number }): DessinCreature` et
-  `dessinArtisan(artisan: { classe, apparence, equipement? }): DessinCreature`. Un identifiant de monstre inconnu donne un dessin de
-  remplacement visible (« ? ») et un avertissement, jamais une erreur.
-- **Apparence des vêtements et outils** : `ApparenceObjet { forme, couleurs, motif, ornement }`. Formes de toque : 'toque', 'calot', 'beret',
-  'casquette', 'bonnet', 'chapeau', 'couronne', 'foulard', 'casque', 'serre-tete', 'capuche'. Tabliers : 'tablier', 'blouse', 'tunique',
-  'gilet', 'veste', 'cape', 'salopette', 'plastron'. Ceintures : 'cordon', 'ceinture', 'sacoche', 'chaine'. Sabots : 'sabots', 'bottes',
-  'chaussons', 'souliers', 'espadrilles'. Outils : 'rouleau', 'couteau', 'hachoir', 'louche', 'fouet', 'spatule', 'harpon', 'canne',
-  'rape', 'poele', 'pelle', 'serpette', 'pilon', 'ciseau'. Motifs : 'uni', 'rayures', 'carreaux', 'pois', 'losanges', 'vichy', 'etoiles',
-  'epis', 'ecailles', 'broderie'. Ornements : 'plume', 'epingle', 'ruban', 'bouton', 'epi', 'fleur', 'medaillon', 'grelot'.
-  Les mêmes formes servent aux icônes d'inventaire (`rendu/icones.ts` : `icone(def, taille)` → dataURL en cache).
-- **Décors** (`rendu/decors`) : `decor(id, variante)` → texture et ancrage (pied au centre bas de la case), avec éventuelles animations
-  légères (fumée, eau, feuillage). Familles par biome, plus des communs.
-- **Vue de carte** (`rendu/carte.ts`) : classe `VueCarte(scene, carte, { combat, moment, qualite })` : sol (matières fondues entre
-  elles, une texture par carte peinte une fois), décors triés en profondeur, pions, calques de cases (`calque(nom)` : marche, rayon,
-  zone, chemin, depart, annonces, curseur), étiquettes et chiffres flottants, lumière du moment et des lampes, météo, caméra (suivre,
-  cadrer, pincer, glisser, zoom borné), décors qui cachent un pion devenus transparents. `casePoint(c)`, `pointCase(x, y)`.
-- **Pion** : `placer(case)`, `marcher(chemin): Promise`, `animer(nom): Promise`, `orienter(direction)`, `barreDeVie(v, max, entame)`,
-  `anneau(couleur | null)`, `marqueurs(etats)`, `transparence(x)`, `detruire()`.
-- **Effets** (`rendu/effets.ts`) : un effet par élément et par type d'action (projectile, impact, zone, soin, bouclier, bond, pose,
-  éclatement, invocation, chute…), courts (≤ 0,8 s), coupés si animations réduites.
-- **Performance** : 30 images par seconde visées sur un téléphone moyen ; la boucle ne redessine pas quand rien ne bouge ; budget de
-  textures 160 Mo ; génération d'une carte ≤ 250 ms sur un téléphone lent (le reste étalé dans le temps mort) ; aucune allocation par
-  image dans les boucles. La qualité 'auto' baisse d'elle-même si les images traînent.
+Tout est **peint d'avance** et rangé dans des atlas ; `docs/ART.md` dit d'où viennent les images et comment les refaire.
+
+- **Images** (`images.ts`, `atlas.json`) : `image(nom)`, `atlasDe(nom)`, `chargerAtlas`. Un pays pèse une vingtaine de mégaoctets : on garde les deux
+  derniers, les plus anciens rendent leur mémoire (`changerDePays`, `oublierImages`). Une image absente avertit et laisse un « ? », jamais d'erreur.
+- **Vue de carte** (`carte.ts`, `VueCarte`) : le sol peint, les décors, les pions (`pions`), les choses posées, les cases colorées (`calques.ts`),
+  les étiquettes et chiffres flottants, la caméra (`camera.ts` : suivre, cadrer, pincer). L'exploration et le combat partagent la même, tenue par
+  `src/scenes/plateau.ts`, qui ne repeint une carte que si elle change (carte, qualité, village tenu ou libéré).
+- **Sol** (`sol/`) : un programme graphique mélange les matières de `matieres.json` et peint la carte une fois, à l'ouverture ; l'eau bouge à part (`fx/eau.ts`).
+- **Décors** (`pose.ts`) : `poserDecors(carte)` choisit l'image (celle du pays d'abord, puis la commune), sa place et sa profondeur. Ce qui cache un
+  pion ou une case à toucher devient transparent.
+- **Pions** (`pion.ts`, `creature.ts`) : un corps est une image peinte posée sur un maillage souple ; le code le fait respirer, marcher, frapper,
+  tomber. Pas de feuille d'animation, donc rien à charger de plus. `artisan.ts` recolore et habille les artisans (peau, cheveux, tenue, toque,
+  outil) ; `monstres.ts` donne taille et allure ; `montures.ts` et `compagnon.ts` s'occupent des montures et des mascottes.
+- **Effets** (`effets.ts`, `fx/`) : un par élément et par geste, courts, coupés si les animations sont réduites ; `fx/boss.ts` pour ceux des boss.
+- **Lumière et météo** (`ciel.ts`, `fx/{heure,lumiere,lampes,meteo}.ts`) : l'heure, les lampes, les ombres de nuages, la météo du pays.
+- **Icônes** (`icones.ts`) : objets recolorés, sorts, interface, portraits ; mises en réserve sous forme d'images pour le HTML.
+- **Plans de profondeur** : `PLAN` dans `constantes.ts` ; entre les personnages et les décors, `profondeur(x, y, k)`.
+- **Performance** : 30 images par seconde sur un téléphone moyen, une dizaine d'appels de dessin par image ; aucune création d'objet dans les boucles.
+  La qualité « Auto » baisse d'elle-même quand les images traînent, sans repeindre la carte.
+- Si l'appareil perd son contexte graphique, les textures peintes par le code se refont (`RESTORE_WEBGL`).
 
 ## 6. Interface (src/ui)
 
@@ -126,8 +117,10 @@ dans le rapport. Personne ne fait de commit git ; le chef de projet s'en charge.
 
 ## 7. Audio (src/audio)
 
-`son.musique(id | null)` (fondu entre pistes), `son.jouer(effet, opts)`, `son.volumes(musique, sons)`, déblocage au premier geste. Manifeste :
-`src/audio/manifeste.ts` ; un fichier absent est ignoré sans erreur. Fichiers MP3 dans `public/ressources/musiques|sons/`.
+`son.musique(id | null)` (fondu entre pistes), `son.ambiance(nom | null)`, `son.jouer(effet, opts)`, `son.volumes(musique, sons)` ; le son se débloque au
+premier geste. Tout est fabriqué par le code : les noms sont dans `manifeste.ts`, les recettes dans `recettes/<famille>.ts`. Un fichier MP3 posé dans
+`public/ressources/musiques|sons/` et inscrit au manifeste remplacerait la recette. Un même son demandé plusieurs fois de suite s'étale et s'adoucit.
+Un bouton qui ne fait aucun autre bruit joue `toucher` (`src/ui/bruits.ts`) : ne sonorise pas deux fois le même geste.
 
 ## 8. Construire, tester, publier
 

@@ -1,0 +1,67 @@
+# Les images du jeu : d'où elles viennent, comment les refaire
+
+Rien n'est chargé d'ailleurs : tout tient dans `public/ressources/`, et le jeu tourne hors ligne. Les originaux peints sont dans
+`art/planches/` (dans le dépôt) ; `art/images/` contient leurs découpes (hors du dépôt : elles se refont).
+
+## 1. Le trajet d'une image
+
+```
+art/listes/*.json        ce qu'il y a sur chaque planche (noms, visuels, demandes au peintre)
+art/planches/*.webp      les planches peintes
+   │ planches.py couper · heros.py · sols.py zones · interface.py
+art/images/<genre>/      une image détourée par chose : monstres boss decors icones sorts ui effets habits heros sols betes composes cousins
+   │ composer.py · cousins.py · betes.py        (images nouvelles, faites de celles qu'on a déjà : aucun service, aucun crédit)
+   │ plan_atlas.py  →  art/atlas.json            (quelle image va dans quel atlas, à quelle hauteur)
+   │ atlas.py [nom…]
+public/ressources/atlas/<nom>.webp + src/rendu/atlas.json      ce que le jeu charge
+```
+
+Tous les outils sont dans `outils/art/` ; chacun dit son mode d'emploi en tête de fichier. Python 3 avec Pillow et numpy.
+
+- Tout refaire après une planche nouvelle : `planches.py couper`, `plan_atlas.py`, puis `atlas.py` avec le nom des atlas touchés. Jamais deux
+  `atlas.py` à la fois : ils écrivent le même plan. Un atlas plein à plus de 87 % risque de ne plus tenir ; `plan_atlas.py` règle les hauteurs.
+- Le rouge pur et le bleu pur d'une icône d'équipement sont ses deux couleurs : le jeu les remplace (`src/rendu/recolore.ts`).
+- Les artisans sont peints en couleurs codées (peau verte, cheveux bleus, tablier rouge) : `heros.py` en tire une base grise et des masques,
+  `src/rendu/artisan.ts` les recolore, puis pose la toque et l'outil portés.
+
+## 2. Composer un décor
+
+`python3 outils/art/composer.py <zone> [id…] [--vue planche.png]` exécute `outils/art/composes/<zone>.py`. Une recette est une fonction qui rend une
+`Scene` : on y pose des images déjà peintes, agrandies, reteintes, empilées. Le nom de la recette dit à quoi elle sert :
+
+| Nom | Sens |
+|---|---|
+| `<id>`, `<id>~2`, `<id>~3` | un décor du casting et ses variantes, tirées au sort sur les cartes |
+| `<id>--sec` | la version posée à terre d'un décor peint les pieds dans l'eau |
+| `<zone>--<commun>` | la version du pays d'un décor commun (muret, haie, torche, étal, établi…) |
+| `secret-<zone>-<nom>` | le signe d'un secret |
+| `fx-<zone>-<nom>` | un effet propre à un boss ou à un lieu |
+
+Une image vraiment peinte l'emporte sur un composé, un composé l'emporte sur un cousin (`cousins.py` : un décor commun, teinté).
+Dans tous les pays, `_partout.py` monte d'office l'étal à la couleur du pays et `_village.py` les étals fermés et les panneaux du boss.
+Les fichiers de recettes se prêtent des fonctions : n'en renomme pas un sans chercher qui l'importe.
+
+`sculpter.py` fait ce que la composition ne sait pas faire (une saucière, une théière) : des volumes décrits par leur distance, éclairés
+comme le reste. `betes.py` tire les bêtes de l'Éleveur de bêtes déjà peintes, à d'autres couleurs.
+
+**Pour que tout aille ensemble** : lumière d'en haut à gauche, trait d'encre brun, matière visible (croûte, bois, toile), pied de l'objet au
+bas de l'image, pas de texte ni de logo, rien qui ressemble à une vraie mascotte.
+
+## 3. Le sol
+
+`src/rendu/sol/matieres.json` décrit chaque matière : `texture`, `periode` (côté en cases), `droite` (alignée sur les cases : pavés, planches),
+`aligne` (un carreau par case), `teinte`, `bord` et `grain` (comment elle recouvre sa voisine), `liquide` (couleurs d'un liquide qui n'est pas de
+l'eau). `joint`, `degrade` et `grains` ne servent qu'à `sols.py`, qui rend la texture répétable. Un sol est peint une seule fois, à l'ouverture de
+la carte, par un programme graphique (`nuanceur.ts`). À midi la lumière éclaircit d'environ 10 % : peins une nuance plus sombre que voulu.
+
+## 4. Tailles et places
+
+- Décors : 3,2 pixels d'atlas par unité monde (`FINESSE_DECOR`, `src/rendu/pose.ts`). Une case fait 64 × 32 unités.
+- L'atlas garde pour chaque image le milieu et la largeur de son appui : c'est là qu'elle touche le sol, et ce qui règle son ombre.
+- Montures et mascottes : `src/rendu/montures.ts` (hauteur, ligne de selle, allure). Les jambes du cavalier passent devant ou derrière selon la ligne.
+- Une créature inconnue ou une image absente donne un « ? » et un avertissement, jamais une erreur.
+
+## 5. Voir avant de garder
+
+`composer.py --vue` écrit une planche à juger. Les pages de `essais/` montrent un atlas, un pion, un ciel ou un effet dans le vrai moteur
+(`npm run dev`, puis `/essais/<page>.html`). Regarde toujours le résultat sur une carte : un beau dessin trop grand cache ce qu'il faut toucher.
