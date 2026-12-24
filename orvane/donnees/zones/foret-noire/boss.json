@@ -1,0 +1,142 @@
+[
+  {
+    "id": "nozferatu",
+    "nom": "Le Nozfératu",
+    "zone": "foret-noire",
+    "niveaux": [61, 61],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "vampire",
+    "multiplicateurs": { "victuailles": 5.2, "degats": 2 },
+    "cm": 9,
+    "pas": 5,
+    "ouverture": 1.2,
+    "rideau": 1.5,
+    "fauxFuyant": 1.5,
+    "conservation": { "S": 15, "C": -10 },
+    "sorts": [
+      {
+        "id": "nozferatu.croc-destocke",
+        "nom": "Croc déstocké",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.9 }, { "type": "vole", "quoi": "victuailles", "part": 30 }],
+        "texte": "Il croque un petit coup, recolle l'étiquette et garde le reste pour plus tard.",
+        "icone": "morsure"
+      },
+      {
+        "id": "nozferatu.regard-du-fond-du-rayon",
+        "nom": "Regard du fond du rayon",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 6, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.75 }],
+        "texte": "Il te regarde comme un article abîmé. C'est froid, et c'est très vexant.",
+        "icone": "regard"
+      },
+      {
+        "id": "nozferatu.cape-en-bache",
+        "nom": "Cape en bâche",
+        "niveau": 1,
+        "element": "S",
+        "cm": 2,
+        "rayon": { "min": 0, "max": 0, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "soi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 3,
+        "relanceInitiale": 0,
+        "maitre": 0,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "allies",
+        "effets": [{ "type": "bouclier", "puissance": 1.2, "tours": 2 }],
+        "texte": "Il s'enroule dans sa bâche. C'est imperméable, et ça fait un bruit de pique-nique.",
+        "priorite": 2,
+        "icone": "carapace"
+      }
+    ],
+    "butin": [
+      { "objet": "carton-plein", "taux": 100, "n": [2, 3] },
+      { "objet": "couvre-feu", "taux": 12 },
+      { "objet": "cape-ou-pas-cape", "taux": 12 },
+      { "objet": "med-ail", "taux": 12 },
+      { "objet": "couteau-aux-dents-longues", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "nozferatu",
+    "taille": 1.8,
+    "repliques": ["Tout doit disparaître. Même vous.", "Qui a touché aux volets ?", "Je ne dors pas, je fais l'inventaire."],
+    "texte": "Il dort debout dans un carton de palette, bien à plat, sans froisser sa cape. Il ne mord que ce qui est à moins soixante-dix pour cent.",
+    "mecanique": "nozferatu",
+    "titre": "Le Comte à Dormir Debout",
+    "affiche": "nozferatu",
+    "gardes": [
+      { "monstre": "citrouille-garou", "n": [1, 1, 1, 2] },
+      { "monstre": "kirschouette", "n": [0, 0, 1, 2] },
+      { "monstre": "sanglier-chantilly", "n": [0, 0, 1, 1] }
+    ],
+    "phases": [
+      {
+        "nom": "Nuit de déstockage",
+        "annonce": "Le caveau est plongé dans le noir.",
+        "texte": "Il ne franchit jamais un rayon de soleil. À côté d'un cordon, tire-le pour 2 CM : tu peux l'enfermer, ou l'éblouir si le volet s'ouvre pile sur lui."
+      },
+      {
+        "nom": "Soldes de minuit",
+        "annonce": "À moitié vidé, il claque tous les volets !",
+        "texte": "Tout est à rouvrir. Un monstre vaincu à l'ombre se relève toujours en invendu, avec moitié moins de Victuailles. Au soleil, jamais."
+      }
+    ],
+    "conseils": [
+      "Attends qu'il passe sur la ligne d'un volet fermé, puis tire le cordon : ébloui, il perd son tour et tes coups portent moitié plus.",
+      "Un monstre vaincu au soleil ne se relève pas. Ouvre un volet dessus, même après coup : tu as jusqu'à la fin de la manche.",
+      "Frappe le carton avant lui : ce qu'il y a dedans est pour celui qui l'ouvre, même un Zombiscuit."
+    ],
+    "defis": [
+      {
+        "id": "au-grand-jour",
+        "nom": "Au grand jour",
+        "texte": "Ouvrir tous les volets du château avant la fin du combat.",
+        "condition": { "type": "mecanique", "cle": "au-grand-jour" }
+      },
+      {
+        "id": "pas-un-eclair-de-genie",
+        "nom": "Pas un éclair de génie",
+        "texte": "Vaincre le Nozfératu sans lancer un seul sort Éclair.",
+        "condition": { "type": "sans-element", "element": "C" }
+      },
+      {
+        "id": "liquidation-totale",
+        "nom": "Liquidation totale",
+        "texte": "Porter le dernier coup quand plus aucun invendu ne tient debout.",
+        "condition": { "type": "mecanique", "cle": "liquidation-totale" }
+      }
+    ]
+  }
+]

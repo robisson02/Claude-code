@@ -1,0 +1,32 @@
+{
+  "boss": {
+    "element": "C", "faible": "F", "famille": "oiseau", "victuailles": 5.3, "degats": 2.3, "cm": 9, "pas": 4, "ouverture": 1.2, "rideau": 1.5, "fauxFuyant": 1,
+    "conservation": { "C": 15, "F": -10 },
+    "texte": "Il tape du bec sur tout ce qui est gelé, pour vérifier. Il niche dans un congélateur ouvert, et il râle quand on laisse la porte entrebâillée.",
+    "repliques": ["Fermez la porte, on perd le froid !", "Toc, toc, toc. C'est bien pris.", "Ne jamais recongeler. Jamais. Ja-mais."],
+    "sorts": [
+      "Coup de bec | 3 cm : degats 1.1 | Toc. Toc. Toc. Il vérifie que tu es bien pris.",
+      "Plumes en cristaux | 3 cm, 2-5, 1 par tour : degats 0.8 + retire 1 pas | De loin, c'est ravissant. De près, ça se plante dans le mollet.",
+      "Courant d'air | 2 cm, soi, rond 2 sans-centre, relance 3 : pousse 2 | Il laisse la porte ouverte, une seule fois, et tout le monde recule."
+    ],
+    "gardes": [["patou-patate", [0, 0, 1, 1]], ["ours-garbure", [0, 0, 0, 1]]],
+    "phases": [
+      ["Température idéale", "Moins dix-huit degrés, au plus. Il est très à cheval là-dessus.", "Son armure de givre a trois pièces. Un sort Flambée en fait fondre une ; un brasero aussi, s'il finit son tour à deux cases de lui."],
+      ["Grand froid", "Il bat des ailes, et le thermomètre se cache !", "Un brasero s'éteint, et un pain de glace de plus arrive à chaque vague. Ils comptent dans la chaîne du froid : à trois maillons gelés, elle éclate."]
+    ],
+    "conseils": [
+      "Il te suit partout, et il est têtu : attends-le à côté d'un brasero, son armure fondra toute seule.",
+      "Avant le givre, dispersez-vous : à trois cases ou moins, il saute de l'un à l'autre, pains de glace compris.",
+      "Givré ? Finis ton tour près d'un brasero, ou frotte-toi les mains. Un sort Flambée d'un ami dégivre toute la chaîne."
+    ],
+    "defis": ["mecanique maillon-fort", "mecanique a-decouvert", "Service minute | Personne ne gèle : aucun artisan ne perd un tour, pris dans la glace. | mecanique service-minute"]
+  },
+  "invites": {
+    "pain-de-glace": {
+      "role": "melee", "comportement": "immobile", "element": "C", "faible": "F", "famille": "glace", "victuailles": 0.45, "degats": 0.1, "cm": 0, "pas": 0, "rideau": 0, "xp": 0.1, "ble": 0,
+      "texte": "Une belle miche de glace, bien grignée sur le dessus. À l'intérieur, une silhouette poilue attend son tour, les bras croisés.",
+      "repliques": ["Mmmf ! Mmmf mmmf !", "Toc toc ? C'est moi, dedans."],
+      "sorts": ["Goutte au nez | 3 cm : degats 0.1 | Une goutte tombe. Elle est très froide, et très lente."]
+    }
+  }
+}

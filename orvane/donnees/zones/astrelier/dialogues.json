@@ -25,12 +25,12 @@
       {
         "id": "dit-2-non-1",
         "texte": "Il aurait laissé un mot d'excuse, et une serviette pliée.",
-        "reponses": [{ "texte": "Je réessaie.", "vers": "dit-2" }]
+        "reponses": [{ "texte": "C'est vrai qu'il est bien élevé.", "vers": "dit-2" }]
       },
       {
         "id": "dit-2-non-2",
         "texte": "Un Grumeau, ça bouche les trous. C'est même son seul talent.",
-        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit-2" }]
+        "reponses": [{ "texte": "Je regarde mieux.", "vers": "dit-2" }]
       }
     ]
   },
@@ -107,7 +107,7 @@
         "texte": "JE PRÉPARE LA CLÉ ! Il me faut trois Graines de tournis ET une Moustache au gruyère ! … Non, pas la tienne !",
         "reponses": [
           { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "astrelier.guichet" }] },
-          { "texte": "J'y retourne." }
+          { "texte": "Je m'en occupe." }
         ]
       }
     ]
@@ -175,7 +175,7 @@
       {
         "id": "dit-non-1",
         "texte": "(Elle le sait. Elle s'éloigne de deux cases.)",
-        "reponses": [{ "texte": "Je réessaie.", "vers": "dit" }]
+        "reponses": [{ "texte": "(Se taire, et revenir plus doucement.)", "vers": "dit" }]
       }
     ]
   },
@@ -211,7 +211,7 @@
       {
         "id": "dit-non-1",
         "texte": "Tout seul ?! (Elle doit s'asseoir. Elle n'a pas de chaise. Elle est ravie quand même.) Et pour de vrai ?",
-        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit" }]
+        "reponses": [{ "texte": "Pour de vrai, alors.", "vers": "dit" }]
       }
     ]
   },
@@ -241,7 +241,7 @@
       {
         "id": "dit-non-1",
         "texte": "Ce n'était pas dans les réponses. Je le note quand même. Et parmi les deux sorts ?",
-        "reponses": [{ "texte": "Voyons…", "vers": "dit" }]
+        "reponses": [{ "texte": "Ah, parmi les sorts !", "vers": "dit" }]
       }
     ]
   },
@@ -271,12 +271,12 @@
       {
         "id": "dit-non-1",
         "texte": "(Il remet son chapeau, très lentement.) Je n'ai rien entendu. Reprenons.",
-        "reponses": [{ "texte": "Voyons…", "vers": "dit" }]
+        "reponses": [{ "texte": "(Ranger la louche.)", "vers": "dit" }]
       },
       {
         "id": "dit-non-2",
         "texte": "Pour un moule, c'est une bonne nouvelle. Il sourirait, et il se rendormirait.",
-        "reponses": [{ "texte": "Je réessaie.", "vers": "dit" }]
+        "reponses": [{ "texte": "Moins fort, alors.", "vers": "dit" }]
       }
     ]
   },
@@ -444,7 +444,7 @@
       },
       {
         "id": "q1-trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 4, on en reparlera.",
+        "texte": "Bientôt ! Pour l'instant, le plafond est trop haut pour toi ! Et toi, tu es trop bas pour lui ! (Au niveau 4.)",
         "reponses": [{ "texte": "Je file." }]
       },
       {
@@ -714,7 +714,7 @@
       },
       {
         "id": "q1-trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 2, on en reparlera.",
+        "texte": "Tu sors à peine du four. Laisse-toi refroidir un peu. (Au niveau 2.)",
         "reponses": [{ "texte": "Bonne journée !" }]
       },
       {
@@ -732,7 +732,7 @@
       },
       {
         "id": "q2-trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 8, on en reparlera.",
+        "texte": "Pas encore : tu lèves. On n'enfourne pas une pâte qu'on a pressée. (Au niveau 8.)",
         "reponses": [{ "texte": "À bientôt !" }]
       },
       {
@@ -1017,7 +1017,7 @@
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 3, on en reparlera.",
+        "texte": "(Elle te pose sur la balance, et regarde l'aiguille.) Il te manque encore quelques grammes de métier. (Au niveau 3.)",
         "reponses": [{ "texte": "À bientôt !" }]
       },
       {

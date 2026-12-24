@@ -1,0 +1,1061 @@
+[
+  {
+    "id": "pour-des-queues-de-cerises.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Un grand carton, au pied de la cerise géante. Par un trou, un œil te regarde.) Complet ! C'est une toute petite fête. Montre-moi ton carton d'invitation.",
+        "reponses": [{ "texte": "Tu es DEDANS.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "… Ah. C'est pour ça que le plafond était si bas. (Il sort, en chaussettes.) Quelle soirée ! On a joué aux cartes, avec une dame charmante. J'ai presque gagné.",
+        "reponses": [{ "texte": "Et tes sabots ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Elle les garde. (Il soulève un pied, puis l'autre.) Justement, je file au Lac-Tose : on y exauce les vœux, et j'en ai un tout prêt. C'est pour mes chaussettes.",
+        "reponses": [{ "texte": "Pour tes chaussettes ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Il descend la colline sur le derrière, dans la chantilly, les deux pieds bien en l'air.) Elles sont encore toutes propres !",
+        "reponses": [{ "texte": "(Lui faire signe. Puis regarder au fond du carton.)" }]
+      }
+    ]
+  },
+  {
+    "id": "pour-des-queues-de-cerises.e4",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Elle se déplie, un peu froissée, une paire de sabots sous le bras.) Perdue, moi ? RANGÉE ! C'est beaucoup plus vexant. … C'est ma galette ?",
+        "reponses": [{ "texte": "Entière. Et le petit pot de beurre aussi.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Elle la coupe en deux, et te donne la plus grosse part. D'ici, on voit toute la forêt, un sapin, un château, et cent volets fermés. Il est midi.) Voilà où passe le jour.",
+        "reponses": [{ "texte": "Le Comte le garde pour lui ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Lui ? Il en a horreur. Il le met en cartons, et il le vend là-bas. (Tout au sud, une lumière ne bouge pas.) Quand j'étais petite, il n'y était pas, cet éclair.",
+        "reponses": [{ "texte": "Et comment lui rendre son midi, à la forêt ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "En ouvrant les volets, tiens ! Tous ! Porte ce beurre à Igor, le concierge. Trente ans que je l'entends grincer d'ici. (Elle bat ses cartes.) Et ne me dérange plus, je gagne.",
+        "reponses": [
+          {
+            "texte": "(Prendre le petit pot de beurre.)",
+            "actions": [{ "type": "donner", "objet": "petit-pot-de-beurre", "n": 1 }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pour-des-queues-de-cerises.e5",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "petit-pot-de-beurre" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(La grille s'ouvre, dans un grincement à réveiller un mort.) Chut ! Pardon. C'était le genou gauche.",
+        "reponses": [{ "texte": "De la part de Mère-Grand. (Tendre le petit pot.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Une noix sur un genou. Une noix sur l'autre. Une noix derrière l'oreille, par gourmandise. Il fait un pas. Rien. Il en fait un autre.) … On n'entend rien.",
+        "reponses": [{ "texte": "C'est bien, non ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Trente ans que j'habite ici. (Il écoute.) Il y a une horloge. Il y a un grillon, sous la marche. Je ne savais pas qu'il y avait un grillon.",
+        "reponses": [{ "texte": "(Écouter le grillon avec lui.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Il te tend son pied-de-biche, sans un bruit. Puis il refait trois pas, pour rien, pour le plaisir.)",
+        "reponses": [{ "texte": "(Remercier tout bas.)", "actions": [{ "type": "donner", "objet": "pied-de-biche", "n": 1 }] }]
+      },
+      {
+        "id": "attend",
+        "texte": "Tu as tout ? Il me faut : Petit pot de beurre.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "foret-noire.guichet" }] },
+          { "texte": "J'y retourne." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pour-des-queues-de-cerises.e7",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il fait jour. Un vrai jour, avec des ombres et tout. Les cueilleurs comptent leur Blé en plissant les yeux.) Maintenant, je te connais ! J'ai le droit de te parler !",
+        "reponses": [{ "texte": "Je t'écoute.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il ouvre le bec. Il le referme. Il réfléchit très fort.) … C'est bête. Avant, je savais quoi dire.",
+        "reponses": [{ "texte": "Tu peux recommencer à ne pas me parler.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "C'est vrai ? Alors… je ne te dis pas merci. Je ne te dis pas que Mère-Grand a repris de la galette. Et je ne te dis surtout pas que tu vas me manquer.",
+        "reponses": [
+          {
+            "texte": "Moi non plus, je ne te le dis pas.",
+            "actions": [{ "type": "terminer-quete", "quete": "pour-des-queues-de-cerises" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "la-greve-des-coucous.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "COUCOU ! (Sa porte claque. Il la rouvre.) Tu viens de la part du patron ? Dis-lui qu'il pleut dans ma chambre !",
+        "reponses": [{ "texte": "Pourquoi cette grève ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Une GRÈVE ? On travaille à trois heures du matin ! Ça ne s'appelle pas une grève, ça s'appelle des heures supplémentaires !",
+        "reponses": [
+          { "texte": "Mais pourquoi à trois heures ?", "vers": "dit-3" },
+          { "texte": "Et si vous sonniez plutôt à midi ?", "vers": "dit-2-non-1" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Parce que c'est l'heure où passent les cartons. En file, vers le sud, sans lumière. Alors, on crie : « Venez voir ! » Toutes les nuits. Et toutes les nuits, on reçoit une pantoufle.",
+        "reponses": [{ "texte": "Personne n'est jamais venu ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Il regarde ses pattes.) Personne. (Tout bas.) … Coucou.",
+        "reponses": [{ "texte": "Cette nuit, je viens." }]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "À midi, tout le monde est debout. On ne réveille personne. (Clac.) Pose-moi la bonne question.",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "la-greve-des-coucous.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(L'atelier est noir. Sur le carton : « Lumière du jour, premier choix. À livrer sous la montagne, au pied de l'éclair. Ne pas ouvrir la nuit. »)",
+        "reponses": [{ "texte": "(L'ouvrir.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il fait jour. Dans l'atelier, dans la rue, sous les armoires, il fait grand jour. Et toutes les pendules, d'un coup, se mettent à sonner midi.)",
+        "reponses": [{ "texte": "Ils ne faisaient pas grève. Ils t'appelaient.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il repose le balcon qu'il allait croquer.) Et moi, je leur jetais mes pantoufles. … Je vais le refaire, ce toit. Tout de suite.",
+        "reponses": [{ "texte": "Sans goûter ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Juste un c… (COUCOU ! Le meneur lui jaillit sous le nez.) … Sans goûter.",
+        "reponses": [
+          {
+            "texte": "(Refermer le carton. Le jour, ça se garde.)",
+            "actions": [{ "type": "terminer-quete", "quete": "la-greve-des-coucous" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "il-en-manque-une.e1",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "guigne-noire", "n": 5 } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Un étang, et la lune dedans. Un cerf la boit, à petites gorgées. Ses bois sont en fleurs. Entre deux fleurs, une feuille morte.)",
+        "reponses": [{ "texte": "(Poser le panier. Ne plus bouger.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Un pétale descend, tout doucement. Il se pose sur ton nez.)",
+        "reponses": [
+          { "texte": "(Ne pas éternuer. Vraiment pas.)", "vers": "dit-3" },
+          { "texte": "(Éternuer.)", "vers": "dit-2-non-1" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Une guigne. Deux. Cinq. Il souffle par le nez, très chaud. Puis il pose son menton sur ton épaule, de tout son poids, comme on pose ses courses en rentrant.)",
+        "reponses": [{ "texte": "(Repartir ensemble, au pas.)", "actions": [{ "type": "donner", "objet": "cerf-ise", "n": 1 }] }]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "(Il est déjà à l'autre bout de la nuit. Puis il pense aux guignes, et il revient. Le pétale aussi.)",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit-2" }]
+      },
+      {
+        "id": "attend",
+        "texte": "(Il te regarde. Il regarde tes mains vides. Il se remet à boire la lune.)",
+        "reponses": [{ "texte": "Encore un peu de patience." }]
+      }
+    ]
+  },
+  {
+    "id": "il-en-manque-une.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il voit le cerf. Ses rayures se dressent. Son pied gratte la terre.) Ne pas foncer. Ne pas foncer. Ne pas foncer.",
+        "reponses": [{ "texte": "Au pas, Marc.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Un pas. Il s'arrête. Un autre. On n'a jamais rien vu d'aussi lent. Le cerf baisse la tête. Marc Assin cueille la feuille du bout des doigts, en tirant la langue.) … Mille.",
+        "reponses": [{ "texte": "Le panneau dit vrai.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Et je n'ai pas foncé. (Il renifle.) J'en ai eu très envie. … Et lui, il a ses papiers ? (Le cerf laisse tomber un pétale.)",
+        "reponses": [{ "texte": "En règle !", "actions": [{ "type": "terminer-quete", "quete": "il-en-manque-une" }] }]
+      }
+    ]
+  },
+  {
+    "id": "suivre-les-miettes.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Chut ! Baisse-toi ! (Il te montre une maison, entre deux arbres.) Tu as vu ? Des murs en pain ! Des volets en sucre ! Ça sent… ça sent comme chez moi, en mieux !",
+        "reponses": [{ "texte": "Depuis quand es-tu là ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Trois jours. J'ai suivi mes bretzels pour rentrer. Ça tourne beaucoup, un bretzel.",
+        "reponses": [{ "texte": "Et tu n'as pas frappé à la porte ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Je n'ose pas. Il y a une dame, à la fenêtre. Elle est très, très fâchée : en trois jours, elle n'a pas décroisé les bras.",
+        "reponses": [
+          { "texte": "Elle n'est pas fâchée. Elle est inquiète.", "vers": "dit-4" },
+          { "texte": "Elle a peut-être froid.", "vers": "dit-3-non-1" }
+        ]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Comment peux-tu le… (Il regarde la maison. Il penche la tête. Il la regarde à l'envers.) … Oh. C'est chez moi. C'est chez moi, vu de dos. (Il court déjà.)",
+        "reponses": [{ "texte": "(Compter jusqu'à dix, et le suivre.)" }]
+      },
+      {
+        "id": "dit-3-non-1",
+        "texte": "Avec le four qui fume juste derrière ? Non, non. Elle en veut à quelqu'un, je connais ça : j'ai une sœur.",
+        "reponses": [{ "texte": "Je réessaie.", "vers": "dit-3" }]
+      }
+    ]
+  },
+  {
+    "id": "suivre-les-miettes.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Ils se regardent. Elle a les bras croisés.) Trois jours.",
+        "reponses": [{ "texte": "Il était derrière la maison.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Hansel ne dit rien. Il passe la tête dans la boucle de gauche, et un bras dans la boucle de droite. Elle serre.)",
+        "reponses": [{ "texte": "Vous tenez bien, comme ça.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "C'est fait pour. (Par-dessus l'épaule de son frère, elle a les yeux qui brillent. Cette fois, ça se voit.) … Sers-toi, il y a des bretzels tout chauds. Moi, j'ai les bras pris.",
+        "reponses": [
+          {
+            "texte": "(Se servir, sans faire de bruit.)",
+            "actions": [{ "type": "terminer-quete", "quete": "suivre-les-miettes" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "petit-chapon-rouge.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "foret-noire" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Je ne peux pas te le dire, je ne te connais pas. Je ne te dis donc pas que des cartons nous achètent nos cerises, la nuit. Ni avec quoi ils nous paient.",
+        "reponses": [{ "texte": "Avec quoi ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "(Il soulève un torchon. Mille deux cent six queues de cerises, bien comptées. Et rien au bout.) Tu vois ? Je n'ai rien dit.",
+        "reponses": [{ "texte": "Tout l'été, pour des queues de cerises…", "vers": "offre-3" }]
+      },
+      {
+        "id": "offre-3",
+        "texte": "Mère-Grand saurait quoi faire. Elle a de l'instruction, et un grand couteau. Voilà sa galette, et son petit pot de beurre. Moi, je ne peux pas y aller, c'est plein d'inconnus. Toi, tu en fais déjà partie.",
+        "reponses": [
+          {
+            "texte": "J'y vais. Et je ne parle à personne.",
+            "actions": [{ "type": "accepter-quete", "quete": "pour-des-queues-de-cerises" }]
+          },
+          { "texte": "Moi non plus, je ne parle pas aux inconnus." }
+        ]
+      },
+      {
+        "id": "plus-tard",
+        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Quand les poules auront des dents » (Les Hauts-de-Cuisse).",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 52, on en reparlera.",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Je ne joue pas aux cartes avec le loup. On ne joue pas à La Part du Loup, à la nuit tombée, et il ne me doit pas douze galettes.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "On ne s'est rien dit." }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Je ne te dis pas que c'est la faute du Comte, là-haut. Et je ne te dis pas qu'avant, à midi, on avait midi.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "On ne s'est rien dit." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "Pourquoi ces paniers sont-ils vides ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "jamais" },
+                { "type": "niveau", "min": 52 },
+                { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi ces paniers sont-ils vides ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi ces paniers sont-ils vides ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "jamais" },
+                { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 52 } }
+              ]
+            }
+          },
+          { "texte": "Que fais-tu de tes soirées ?", "vers": "bavardage-1" },
+          { "texte": "Il fait toujours aussi noir ?", "vers": "bavardage-2" },
+          { "texte": "On ne s'est rien dit." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Je ne te demande pas où tu en es. (Il se met sur la pointe des pattes, pour mieux ne pas te le demander.)",
+        "reponses": [
+          { "texte": "Que fais-tu de tes soirées ?", "vers": "bavardage-1" },
+          { "texte": "Il fait toujours aussi noir ?", "vers": "bavardage-2" },
+          { "texte": "On ne s'est rien dit." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Je ne raconte à personne que tu as ouvert les volets. (Toute la rue te salue. Elle connaît l'histoire par cœur.)",
+        "reponses": [
+          {
+            "texte": "Pourquoi ces paniers sont-ils vides ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "jamais" },
+                { "type": "niveau", "min": 52 },
+                { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi ces paniers sont-ils vides ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi ces paniers sont-ils vides ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "jamais" },
+                { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 52 } }
+              ]
+            }
+          },
+          { "texte": "Que fais-tu de tes soirées ?", "vers": "bavardage-1" },
+          { "texte": "Il fait toujours aussi noir ?", "vers": "bavardage-2" },
+          { "texte": "On ne s'est rien dit." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Je ne parle pas aux inconnus. Je ne te dis donc pas bonjour, ni que je m'appelle Chapon, ni que la clé de chez nous est sous le troisième pot.",
+        "reponses": [
+          {
+            "texte": "Pourquoi ces paniers sont-ils vides ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "jamais" },
+                { "type": "niveau", "min": 52 },
+                { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi ces paniers sont-ils vides ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi ces paniers sont-ils vides ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "jamais" },
+                { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 52 } }
+              ]
+            }
+          },
+          { "texte": "Que fais-tu de tes soirées ?", "vers": "bavardage-1" },
+          { "texte": "Il fait toujours aussi noir ?", "vers": "bavardage-2" },
+          { "texte": "On ne s'est rien dit." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bretzel.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "suivre-les-miettes", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "foret-noire" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Mon frère, Hansel. Il est parti aux chantillerelles, il y a trois jours. Il a semé des bretzels pour retrouver son chemin. Les Écœureuils ont suivi derrière.",
+        "reponses": [{ "texte": "Tu as l'air très fâchée.", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Je ne suis pas fâchée. Je suis inquiète. (Les bras croisés.) De l'extérieur, c'est pareil.",
+        "reponses": [
+          { "texte": "Je vais suivre les miettes.", "actions": [{ "type": "accepter-quete", "quete": "suivre-les-miettes" }] },
+          { "texte": "Il rentrera quand il aura faim." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 55, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Jamais. On naît comme ça, dans la famille. Pour applaudir, je tape du pied.",
+        "reponses": [{ "texte": "Et pour dormir ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Très bien. C'est l'oreiller qui se croit puni.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Croiser les bras aussi.) À bientôt." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Tu attends quelqu'un ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "suivre-les-miettes", "etat": "jamais" }, { "type": "niveau", "min": 55 }]
+            }
+          },
+          {
+            "texte": "Tu attends quelqu'un ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "suivre-les-miettes", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 55 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "foret-noire.etal" }] },
+          { "texte": "Tu ne décroises jamais les bras ?", "vers": "bavardage-1" },
+          { "texte": "(Croiser les bras aussi.) À bientôt." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Rien. Toujours rien. (Les bras un peu plus croisés que d'habitude.)",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "foret-noire.etal" }] },
+          { "texte": "Tu ne décroises jamais les bras ?", "vers": "bavardage-1" },
+          { "texte": "(Croiser les bras aussi.) À bientôt." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "(Les bras croisés, au soleil, les yeux fermés.) Il fait jour. Je pleure de bonheur. Ça ne se voit pas, alors je te le dis.",
+        "reponses": [
+          {
+            "texte": "Tu attends quelqu'un ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "suivre-les-miettes", "etat": "jamais" }, { "type": "niveau", "min": 55 }]
+            }
+          },
+          {
+            "texte": "Tu attends quelqu'un ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "suivre-les-miettes", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 55 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "foret-noire.etal" }] },
+          { "texte": "Tu ne décroises jamais les bras ?", "vers": "bavardage-1" },
+          { "texte": "(Croiser les bras aussi.) À bientôt." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Les bras croisés.) Je suis ravie de te voir. (Les bras toujours croisés.) Si, si. Là, par exemple, je saute de joie.",
+        "reponses": [
+          {
+            "texte": "Tu attends quelqu'un ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "suivre-les-miettes", "etat": "jamais" }, { "type": "niveau", "min": 55 }]
+            }
+          },
+          {
+            "texte": "Tu attends quelqu'un ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "suivre-les-miettes", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 55 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "foret-noire.etal" }] },
+          { "texte": "Tu ne décroises jamais les bras ?", "vers": "bavardage-1" },
+          { "texte": "(Croiser les bras aussi.) À bientôt." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "justin-copeau.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "la-greve-des-coucous", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "foret-noire" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Mes coucous sont en grève ! Toutes les nuits, à trois heures, tous ensemble ! Plus personne ne dort. (Crac.) Moi, je mange. Ça m'angoisse.",
+        "reponses": [{ "texte": "Que réclament-ils ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Je n'ai pas osé demander. J'ai mangé le toit du meneur, la semaine dernière. Juste un copeau. (Un silence.) Mais c'était un copeau porteur.",
+        "reponses": [
+          { "texte": "Je vais négocier.", "actions": [{ "type": "accepter-quete", "quete": "la-greve-des-coucous" }] },
+          { "texte": "Je négocie rarement avant midi." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 53, on en reparlera.",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "En BOIS ? (Il est obligé de s'asseoir.) Mais… ça ne se mange pas, le bois. Qu'est-ce qu'on en fait, après ?",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "À la bonne heure !" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Un dimanche. (Crac. Un balcon.) J'ai eu midi sur l'estomac jusqu'au soir.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "À la bonne heure !" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Pourquoi sonnent-elles toutes en même temps ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-greve-des-coucous", "etat": "jamais" },
+                { "type": "niveau", "min": 53 }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi sonnent-elles toutes en même temps ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-greve-des-coucous", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 53 } }
+              ]
+            }
+          },
+          { "texte": "Je peux utiliser l'établi ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          { "texte": "Et si tu les faisais en bois ?", "vers": "bavardage-1" },
+          { "texte": "Tu en as déjà fini une ?", "vers": "bavardage-2" },
+          { "texte": "À la bonne heure !" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Ils t'ont parlé de moi ? Du toit ? (Crac.) Je viens de manger une porte. Une petite. On ne l'ouvrait jamais.",
+        "reponses": [
+          { "texte": "Je peux utiliser l'établi ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          { "texte": "Et si tu les faisais en bois ?", "vers": "bavardage-1" },
+          { "texte": "Tu en as déjà fini une ?", "vers": "bavardage-2" },
+          { "texte": "À la bonne heure !" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "J'ai mis un coucou de garde devant le toit. Il crie chaque fois que j'avance la main. (COUCOU !) Elle sonne tous les quarts d'heure. C'est ma meilleure pendule.",
+        "reponses": [
+          {
+            "texte": "Pourquoi sonnent-elles toutes en même temps ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-greve-des-coucous", "etat": "jamais" },
+                { "type": "niveau", "min": 53 }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi sonnent-elles toutes en même temps ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-greve-des-coucous", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 53 } }
+              ]
+            }
+          },
+          { "texte": "Je peux utiliser l'établi ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          { "texte": "Et si tu les faisais en bois ?", "vers": "bavardage-1" },
+          { "texte": "Tu en as déjà fini une ?", "vers": "bavardage-2" },
+          { "texte": "À la bonne heure !" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Il est trois heures. (Crac. Il mâche.) … Il était trois heures. Juste un copeau, hein. Pour le goût.",
+        "reponses": [
+          {
+            "texte": "Pourquoi sonnent-elles toutes en même temps ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-greve-des-coucous", "etat": "jamais" },
+                { "type": "niveau", "min": 53 }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi sonnent-elles toutes en même temps ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-greve-des-coucous", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 53 } }
+              ]
+            }
+          },
+          { "texte": "Je peux utiliser l'établi ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          { "texte": "Et si tu les faisais en bois ?", "vers": "bavardage-1" },
+          { "texte": "Tu en as déjà fini une ?", "vers": "bavardage-2" },
+          { "texte": "À la bonne heure !" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-assin.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "il-en-manque-une", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "foret-noire" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "TOUTES ! Neuf cent quatre-vingt-dix-neuf ! Et le panneau dit « Mille ». (Il baisse la tête.) C'est moi qui l'ai planté, le panneau.",
+        "reponses": [{ "texte": "Une de plus, une de moins…", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Partout, maintenant, les pancartes racontent des blagues : gratuit, dernier jour, tout doit disparaître. J'en voulais une qui dise vrai. Une seule. Ici.",
+        "reponses": [{ "texte": "Et la millième, où est-elle ?", "vers": "offre-3" }]
+      },
+      {
+        "id": "offre-3",
+        "texte": "Dans les bois d'un cerf, à La Clairière-de-Lune. J'y suis allé tout doucement. (Son pied gratte la terre.) … Au galop. Dix-sept fois. Il ne m'attend jamais.",
+        "reponses": [
+          { "texte": "J'irai au pas.", "actions": [{ "type": "accepter-quete", "quete": "il-en-manque-une" }] },
+          { "texte": "Tu peux aussi corriger le panneau." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 57, on en reparlera.",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Je ne fonce pas ! J'arrive !",
+        "reponses": [{ "texte": "Très vite.", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "(Boum.) Voilà. Je suis arrivé.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Voilà mes papiers. (Lui donner une feuille.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Par le mur. J'ai plaqué douze fois le même biscuit : dans le noir, il se relève. Ouvre un volet au-dessus de lui. Au soleil, il reste couché.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Voilà mes papiers. (Lui donner une feuille.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Tu comptes les feuilles ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "il-en-manque-une", "etat": "jamais" }, { "type": "niveau", "min": 57 }]
+            }
+          },
+          {
+            "texte": "Tu comptes les feuilles ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "il-en-manque-une", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 57 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi fonces-tu toujours ?", "vers": "bavardage-1" },
+          { "texte": "Tu es déjà entré au château ?", "vers": "bavardage-2" },
+          { "texte": "Voilà mes papiers. (Lui donner une feuille.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Ne me dis rien ! Si tu me dis où il est, j'y vais ! (Il se retient à un arbre. L'arbre penche.)",
+        "reponses": [
+          { "texte": "Pourquoi fonces-tu toujours ?", "vers": "bavardage-1" },
+          { "texte": "Tu es déjà entré au château ?", "vers": "bavardage-2" },
+          { "texte": "Voilà mes papiers. (Lui donner une feuille.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Halte ! (Un carton dévale la pente, avec trois enfants dedans.) C'est un carton. C'est interdit. (Il réfléchit, très vite.) … C'est une luge. Circulez !",
+        "reponses": [
+          {
+            "texte": "Tu comptes les feuilles ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "il-en-manque-une", "etat": "jamais" }, { "type": "niveau", "min": 57 }]
+            }
+          },
+          {
+            "texte": "Tu comptes les feuilles ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "il-en-manque-une", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 57 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi fonces-tu toujours ?", "vers": "bavardage-1" },
+          { "texte": "Tu es déjà entré au château ?", "vers": "bavardage-2" },
+          { "texte": "Voilà mes papiers. (Lui donner une feuille.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "HALTE ! PAPIERS ! (Il fonce. Boum. C'est un hêtre. Une feuille tombe.) … Merci, monsieur. En règle. Au suivant.",
+        "reponses": [
+          {
+            "texte": "Tu comptes les feuilles ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "il-en-manque-une", "etat": "jamais" }, { "type": "niveau", "min": 57 }]
+            }
+          },
+          {
+            "texte": "Tu comptes les feuilles ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "il-en-manque-une", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 57 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi fonces-tu toujours ?", "vers": "bavardage-1" },
+          { "texte": "Tu es déjà entré au château ?", "vers": "bavardage-2" },
+          { "texte": "Voilà mes papiers. (Lui donner une feuille.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "igor-gonzola.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "foret-noire" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Chacun a son cordon. Attends que le Comte passe juste devant, et tire : il en perd son tour. Moi, je n'aurai rien vu. Ni rien entendu, avec mon genou.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Refermer la porte. Elle ne fait aucun bruit.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Il ne sait plus. (Grincement.) Ouvre-les avant lui : ce qu'il y a dedans est à celui qui frappe. Même le biscuit.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Refermer la porte. Elle ne fait aucun bruit.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "foret-noire.guichet" }] },
+          { "texte": "Comment s'ouvrent les volets ?", "vers": "bavardage-1" },
+          { "texte": "Que garde-t-il dans ses cartons ?", "vers": "bavardage-2" },
+          { "texte": "(Refermer la porte. Elle ne fait aucun bruit.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "(Il grince.) Un ticket, une luge. (Il grince encore.) Non, là, ce n'est pas le genou. C'est que je suis content.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "foret-noire.guichet" }] },
+          { "texte": "Comment s'ouvrent les volets ?", "vers": "bavardage-1" },
+          { "texte": "Que garde-t-il dans ses cartons ?", "vers": "bavardage-2" },
+          { "texte": "(Refermer la porte. Elle ne fait aucun bruit.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Un grincement terrible.) Pardon. C'était moi. La porte, elle, est huilée tous les lundis.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "foret-noire.guichet" }] },
+          { "texte": "Comment s'ouvrent les volets ?", "vers": "bavardage-1" },
+          { "texte": "Que garde-t-il dans ses cartons ?", "vers": "bavardage-2" },
+          { "texte": "(Refermer la porte. Elle ne fait aucun bruit.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "inconnu.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Bonjour ! Belle nuit, n'est-ce pas ? … Non ? (Il soulève son chapeau. Il le remet.) Personne ne me répond jamais, dans cette forêt.",
+        "reponses": [{ "texte": "(Ne rien dire. Avoir un peu honte.)" }]
+      }
+    ]
+  },
+  {
+    "id": "ancien-inconnu.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Le petit m'a expliqué pendant dix minutes pourquoi il ne pouvait pas me parler. Depuis, forcément, on se connaît.",
+        "reponses": [{ "texte": "Bonjour ! (Avec un peu de retard.)" }]
+      }
+    ]
+  },
+  {
+    "id": "loup.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Au fond de la grotte, une lampe, une table, deux tasses.) Je suis tout seul. (Sous la table, une crête rouge éternue.) … Je suis tout seul, et enrhumé.",
+        "reponses": [{ "texte": "Il a un roi dans sa manche." }]
+      }
+    ]
+  },
+  {
+    "id": "fausse-mere-grand.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Un lit qui grince. Un bonnet de nuit. Une couverture tirée très haut.) Tire la chevillette, la remise cherra !",
+        "reponses": [{ "texte": "Mère-Grand, comme tu as de grands rayons !", "vers": "accueil-2" }]
+      },
+      {
+        "id": "accueil-2",
+        "texte": "C'est pour mieux te vendre, mon enfant !",
+        "reponses": [{ "texte": "Comme tu as une longue rame !", "vers": "accueil-3" }]
+      },
+      {
+        "id": "accueil-3",
+        "texte": "C'est pour mieux te mener en bateau, mon enfant ! (Elle tousse. Trois petites boîtes tombent du lit, et se relèvent.) … Ce n'est rien. C'est l'âge.",
+        "reponses": [
+          {
+            "texte": "Tu n'es pas une Mère-Grand. Tu es une Grande Surface !",
+            "actions": [{ "type": "combat", "groupe": ["tete-de-gondole", "lot-de-trois", "lot-de-trois", "lot-de-trois"] }]
+          },
+          { "texte": "(Refermer la porte, tout doucement.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compagnon-du-tour-foret-noire.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "Chut. On a commencé une partie.", "reponses": [{ "texte": "Bonne journée !" }] }]
+  },
+  {
+    "id": "mere-grand.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Ne reste pas là, tu me fais de l'ombre. Enfin, tu m'en ferais.",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      }
+    ]
+  },
+  {
+    "id": "meneur-des-coucous.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Trois heures du matin. Il t'a gardé une place sur la branche.) Quelqu'un est VENU ! … Chut. Écoute.",
+        "reponses": [{ "texte": "(Écouter.)", "vers": "accueil-2" }]
+      },
+      {
+        "id": "accueil-2",
+        "texte": "(Bip. Bip. Bip. Trois Marges-Arrière sortent du bois, à reculons, un carton sur le dos.) Tu les vois ? Tu les vois, toi aussi ?",
+        "reponses": [
+          {
+            "texte": "Je les vois. Et on ne livre plus !",
+            "actions": [{ "type": "combat", "groupe": ["marge-arriere", "marge-arriere", "marge-arriere"] }]
+          },
+          { "texte": "Je reviens avec une lanterne." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hansel.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "Chut ! Tu vas me faire repérer.", "reponses": [{ "texte": "Bonne journée !" }] }]
+  },
+  {
+    "id": "cerf-de-lune.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "(Il boit la lune, à petites gorgées.)", "reponses": [{ "texte": "Je file." }] }]
+  }
+]

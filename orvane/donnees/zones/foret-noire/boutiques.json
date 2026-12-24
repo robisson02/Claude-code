@@ -1,0 +1,25 @@
+[
+  {
+    "id": "foret-noire.etal",
+    "nom": "L'étal de Bretzel",
+    "articles": [
+      { "objet": "pain-sur-la-planche" },
+      { "objet": "pain-de-seize-heures" },
+      { "objet": "potage-en-partage" },
+      { "objet": "retour-au-four" },
+      { "objet": "pain-aux-abois" },
+      { "objet": "creme-de-nuit" },
+      { "objet": "civet-c-etait-a-refaire" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "foret-noire.guichet",
+    "nom": "Le guichet d'Igor Gonzola",
+    "articles": [{ "objet": "pied-de-biche" }],
+    "rachete": ["ressource"]
+  }
+]

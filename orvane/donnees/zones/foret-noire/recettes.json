@@ -1,0 +1,230 @@
+[
+  {
+    "id": "recette.pied-de-biche",
+    "metier": "outilleur",
+    "niveau": 60,
+    "objet": "pied-de-biche",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "chouette-plume", "n": 2 },
+      { "objet": "guigne-noire", "n": 2 },
+      { "objet": "pepite-de-chocolat", "n": 2 }
+    ],
+    "xp": 98
+  },
+  {
+    "id": "recette.bigarreau-de-forme",
+    "metier": "couturier",
+    "niveau": 60,
+    "objet": "bigarreau-de-forme",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "defense-de-fumer", "n": 3 },
+      { "objet": "poil-de-citrouille", "n": 2 },
+      { "objet": "truite-au-kirsch", "n": 2 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "craie-d-ardoise", "n": 1 }
+    ],
+    "xp": 112
+  },
+  {
+    "id": "recette.manteau-de-mousse-au-chocolat",
+    "metier": "couturier",
+    "niveau": 61,
+    "objet": "manteau-de-mousse-au-chocolat",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "coulis-du-temps", "n": 3 },
+      { "objet": "noisette-de-trop", "n": 2 },
+      { "objet": "buche-de-peut-hetre", "n": 2 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "feuille-d-or-de-l-opera", "n": 1 }
+    ],
+    "xp": 114
+  },
+  {
+    "id": "recette.medaille-en-chocolat",
+    "metier": "orfevre",
+    "niveau": 59,
+    "objet": "medaille-en-chocolat",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "chouette-plume", "n": 3 },
+      { "objet": "defense-de-fumer", "n": 2 },
+      { "objet": "guigne-noire", "n": 2 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 97
+  },
+  {
+    "id": "recette.noyau-dur",
+    "metier": "orfevre",
+    "niveau": 58,
+    "objet": "noyau-dur",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "poil-de-citrouille", "n": 3 },
+      { "objet": "coulis-du-temps", "n": 2 },
+      { "objet": "truite-au-kirsch", "n": 4 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 95
+  },
+  {
+    "id": "recette.ceinture-de-buche-rond",
+    "metier": "sabotier",
+    "niveau": 57,
+    "objet": "ceinture-de-buche-rond",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "noisette-de-trop", "n": 3 },
+      { "objet": "chouette-plume", "n": 2 },
+      { "objet": "truite-au-kirsch", "n": 2 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 94
+  },
+  {
+    "id": "recette.chaussons-aux-cerises",
+    "metier": "sabotier",
+    "niveau": 56,
+    "objet": "chaussons-aux-cerises",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "defense-de-fumer", "n": 3 },
+      { "objet": "poil-de-citrouille", "n": 2 },
+      { "objet": "guigne-noire", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 92
+  },
+  {
+    "id": "recette.couvre-feu",
+    "metier": "couturier",
+    "niveau": 61,
+    "objet": "couvre-feu",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "carton-plein", "n": 2 },
+      { "objet": "coulis-du-temps", "n": 4 },
+      { "objet": "feuille-d-or-de-l-opera", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 114
+  },
+  {
+    "id": "recette.cape-ou-pas-cape",
+    "metier": "couturier",
+    "niveau": 61,
+    "objet": "cape-ou-pas-cape",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "carton-plein", "n": 2 },
+      { "objet": "noisette-de-trop", "n": 3 },
+      { "objet": "feuille-d-or-de-l-opera", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "ressort-de-caisse", "n": 2 }
+    ],
+    "xp": 114
+  },
+  {
+    "id": "recette.med-ail",
+    "metier": "orfevre",
+    "niveau": 61,
+    "objet": "med-ail",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "carton-plein", "n": 2 },
+      { "objet": "chouette-plume", "n": 3 },
+      { "objet": "feuille-d-or-de-l-opera", "n": 1 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 },
+      { "objet": "etiquette-decollee", "n": 2 }
+    ],
+    "xp": 114
+  },
+  {
+    "id": "recette.couteau-aux-dents-longues",
+    "metier": "outilleur",
+    "niveau": 61,
+    "objet": "couteau-aux-dents-longues",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "carton-plein", "n": 2 },
+      { "objet": "defense-de-fumer", "n": 3 },
+      { "objet": "feuille-d-or-de-l-opera", "n": 1 },
+      { "objet": "feuille-de-fer-blanc", "n": 2 },
+      { "objet": "capsule-de-promo", "n": 2 }
+    ],
+    "xp": 114
+  },
+  {
+    "id": "recette.pain-aux-abois",
+    "metier": "cuisinier",
+    "niveau": 56,
+    "objet": "pain-aux-abois",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "seigle-grincheux", "n": 3 },
+      { "objet": "guigne-noire", "n": 2 },
+      { "objet": "poil-de-citrouille", "n": 1 }
+    ],
+    "xp": 79
+  },
+  {
+    "id": "recette.creme-de-nuit",
+    "metier": "cuisinier",
+    "niveau": 58,
+    "objet": "creme-de-nuit",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "buche-de-peut-hetre", "n": 3 },
+      { "objet": "laurier-sauce", "n": 2 },
+      { "objet": "coulis-du-temps", "n": 1 }
+    ],
+    "xp": 82
+  },
+  {
+    "id": "recette.civet-c-etait-a-refaire",
+    "metier": "cuisinier",
+    "niveau": 60,
+    "objet": "civet-c-etait-a-refaire",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "truite-au-kirsch", "n": 3 },
+      { "objet": "noisette-de-trop", "n": 2 },
+      { "objet": "seigle-grincheux", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 98
+  },
+  {
+    "id": "recette.montre-a-gousse-d-ail",
+    "metier": "sabotier",
+    "niveau": 57,
+    "objet": "montre-a-gousse-d-ail",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "chouette-plume", "n": 2 },
+      { "objet": "guigne-noire", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "defense-de-fumer", "n": 1 }
+    ],
+    "xp": 94
+  },
+  {
+    "id": "recette.ciseau-de-mauvais-augure",
+    "metier": "outilleur",
+    "niveau": 59,
+    "objet": "ciseau-de-mauvais-augure",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "poil-de-citrouille", "n": 3 },
+      { "objet": "buche-de-peut-hetre", "n": 3 },
+      { "objet": "feuille-de-fer-blanc", "n": 1 },
+      { "objet": "coulis-du-temps", "n": 1 }
+    ],
+    "xp": 97
+  }
+]

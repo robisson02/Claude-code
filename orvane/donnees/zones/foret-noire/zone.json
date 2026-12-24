@@ -1,0 +1,183 @@
+{
+  "id": "foret-noire",
+  "nom": "La Forêt-Noire",
+  "sousTitre": "Noire comme une boîte de chocolats que personne n'a encore ouverte",
+  "niveaux": [55, 61],
+  "bloc": [1, 0],
+  "biome": {
+    "palette": {
+      "dominante": "#3A231B",
+      "appui": "#F4EADF",
+      "accent": "#A8152C",
+      "ciel": ["#1E1A30", "#6C3450"],
+      "ombre": "#140C13"
+    },
+    "sols": {
+      "base": "foret-noire-copeaux",
+      "secondaires": ["foret-noire-chantilly"],
+      "chemin": "foret-noire-genoise",
+      "eau": "foret-noire-kirsch"
+    },
+    "flancs": "foret-noire-genoise",
+    "decors": [
+      { "id": "foret-noire-cerisier-noir", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
+      { "id": "foret-noire-tre-buche", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 0.9 },
+      { "id": "foret-noire-rocher-praline", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.1 },
+      { "id": "foret-noire-chantillerelles", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
+      { "id": "foret-noire-copeaux-d-abord", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
+      { "id": "foret-noire-hansel-et-bretzel", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.8 },
+      { "id": "foret-noire-griotte-loupiote", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 2.2 },
+      { "id": "foret-noire-porte-chateau", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 3 },
+      { "id": "foret-noire-cerise-sur-le-gateau", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 4 }
+    ],
+    "lumiere": { "jour": "#EFE2EA", "soir": "#E9B59C", "nuit": "#7F86CC" },
+    "style": "foret",
+    "meteo": { "type": "feuilles", "frequence": 0.25 }
+  },
+  "cartes": [
+    {
+      "id": "foret-noire.sous-bois-de-chantilly",
+      "nom": "Le Sous-Bois de Chantilly",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["bosquet", "clairiere"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "On s'y enfonce jusqu'aux genoux, et personne ne se presse d'en sortir."
+    },
+    {
+      "id": "foret-noire.coulee-douce",
+      "nom": "La Coulée Douce",
+      "pos": [1, 0],
+      "role": "sauvage",
+      "traits": ["riviere-NS", "pont"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "Un ruisseau de kirsch qui prend son temps ; après trois gorgées, les truites aussi."
+    },
+    {
+      "id": "foret-noire.ca-sent-le-sapin",
+      "nom": "Ça-Sent-le-Sapin",
+      "pos": [2, 0],
+      "role": "entree-donjon",
+      "traits": ["colline", "mur"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "La plus haute colline de la forêt : un seul sapin, un château aux volets clos, et une drôle d'odeur de carton."
+    },
+    {
+      "id": "foret-noire.bedaine-bedaine",
+      "nom": "Bedaine-Bedaine",
+      "pos": [0, 1],
+      "role": "village",
+      "traits": ["place", "etals"],
+      "texte": "La ville de cure de la Forêt-Noire : trois semaines de repos, deux gâteaux par jour, et un cran de ceinture offert."
+    },
+    {
+      "id": "foret-noire.cerise-sur-le-gateau",
+      "nom": "La Cerise sur le Gâteau",
+      "pos": [1, 1],
+      "role": "remarquable",
+      "traits": ["colline", "sommet"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Une colline en forme de gâteau, ou l'inverse ; tout en haut, une cerise géante que personne n'a encore osé prendre."
+    },
+    {
+      "id": "foret-noire.clairiere-de-lune",
+      "nom": "La Clairière-de-Lune",
+      "pos": [2, 1],
+      "role": "sauvage",
+      "traits": ["clairiere", "lac"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "La lune y descend chaque nuit se regarder dans un étang de kirsch, et repart un peu de travers."
+    },
+    {
+      "id": "foret-noire.mille-feuilles-mortes",
+      "nom": "Les Mille-Feuilles Mortes",
+      "pos": [0, 2],
+      "role": "sauvage",
+      "traits": ["bosquet", "chemin-NS"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Le garde forestier les compte une par une : il en est à neuf cent quatre-vingt-dix-neuf."
+    },
+    {
+      "id": "foret-noire.bois-gourmand",
+      "nom": "Le Bois Gourmand",
+      "pos": [1, 2],
+      "role": "sauvage",
+      "traits": ["bosquet", "chemin-EO"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un bois qui grignote les sentiers : on y entre par un chemin, on en sort par une bouchée."
+    },
+    {
+      "id": "foret-noire.part-du-loup",
+      "nom": "La Part du Loup",
+      "pos": [2, 2],
+      "role": "sauvage",
+      "traits": ["falaise-N", "grotte"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Une part de gâteau taillée dans la falaise : le loup l'a marquée de ses dents, pour qu'il n'y ait pas de malentendu."
+    }
+  ],
+  "passages": [],
+  "monstres": ["kirschouette", "sanglier-chantilly", "citrouille-garou", "coucoulis", "ecoeureuil"],
+  "rares": ["fantome-de-l-opera"],
+  "groupes": [
+    { "composition": ["coucoulis", "coucoulis", "ecoeureuil"], "poids": 3 },
+    { "composition": ["kirschouette", "citrouille-garou"], "poids": 3 },
+    { "composition": ["sanglier-chantilly", "citrouille-garou"], "poids": 3 },
+    { "composition": ["kirschouette", "sanglier-chantilly"], "poids": 3 },
+    { "composition": ["citrouille-garou", "ecoeureuil"], "poids": 3 },
+    { "composition": ["kirschouette", "ecoeureuil"], "poids": 3 },
+    {
+      "composition": ["kirschouette", "sanglier-chantilly", "citrouille-garou", "coucoulis", "coucoulis"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["kirschouette", "sanglier-chantilly", "sanglier-chantilly", "citrouille-garou", "ecoeureuil"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    { "composition": ["citrouille-garou", "coucoulis", "coucoulis", "coucoulis", "ecoeureuil"], "poids": 3, "brigadeMin": 2 },
+    {
+      "composition": ["kirschouette", "kirschouette", "sanglier-chantilly", "sanglier-chantilly", "citrouille-garou", "ecoeureuil"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["kirschouette", "sanglier-chantilly", "coucoulis", "ecoeureuil", "ecoeureuil", "ecoeureuil"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": [
+        "sanglier-chantilly",
+        "citrouille-garou",
+        "citrouille-garou",
+        "citrouille-garou",
+        "citrouille-garou",
+        "coucoulis"
+      ],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    {
+      "composition": ["kirschouette", "kirschouette", "kirschouette", "sanglier-chantilly", "sanglier-chantilly", "coucoulis"],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "cerisier-porte-guigne", "densite": 3 },
+    { "ressource": "truites-bien-cuites", "densite": 3 },
+    { "ressource": "peut-hetre", "densite": 3 },
+    { "ressource": "filon-de-pepites", "densite": 3 },
+    { "ressource": "champ-de-seigle", "densite": 1.5 },
+    { "ressource": "pied-de-laurier", "densite": 0.5 },
+    { "ressource": "banc-de-truites", "densite": 0.5 },
+    { "ressource": "veine-de-craie", "densite": 0.5 },
+    { "ressource": "chene-liege", "densite": 0.5 }
+  ],
+  "donjons": ["chateau-des-fins-de-serie"],
+  "musique": "pays-paisible",
+  "texteArrivee": "Il est midi, et il fait nuit. Ça sent la cerise, le cacao, et un peu le carton. Quelque part, un coucou sonne trois heures ; un autre lui répond sept. La forêt craque sous tes sabots. Tu goûtes un copeau. Tu aurais dû t'arrêter à un.",
+  "texteLiberee": "Les volets du château restent grands ouverts, et la lumière descend jusqu'à Bedaine-Bedaine, où les cueilleurs sont enfin payés en Blé sonnant et croustillant. Les cartons vides servent de luges sur les pentes du gâteau, et Igor Gonzola vend les tickets en grinçant de plaisir."
+}

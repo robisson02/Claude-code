@@ -1,0 +1,389 @@
+{
+  "zone": "foret-noire",
+  "sousTitre": "Noire comme une boîte de chocolats que personne n'a encore ouverte",
+  "arrivee": "Il est midi, et il fait nuit. Ça sent la cerise, le cacao, et un peu le carton. Quelque part, un coucou sonne trois heures ; un autre lui répond sept. La forêt craque sous tes sabots. Tu goûtes un copeau. Tu aurais dû t'arrêter à un.",
+  "style": "foret",
+  "flancs": "foret-noire-genoise",
+  "sbires": ["tete-de-gondole", "marge-arriere", "datte-limite"],
+  "envahies": ["coulee-douce"],
+
+  "monstres": {
+    "kirschouette": {
+      "texte": "Ronde comme une cerise, et le noyau toujours prêt. Elle te vise entre les deux yeux, puis elle les trouve très jolis.",
+      "repliques": ["Hou ! … Il te va bien, ce tablier."],
+      "sorts": [
+        "Coup de noyau | 3 cm, 1-6 ligne : degats | Tout droit, jusqu'à six cases. Un pas de côté, et elle ne sait plus viser.",
+        "Cerise flambée | 3 cm, 2-5, croix 1, relance 2 : degats 0.6 + pose nappe croix 1 2t debut : degats 0.5 | Elle met le feu à une croix de cases. Pendant deux tours, qui y commence son tour se brûle encore.",
+        "« C'est chouette ! » | 2 cm, 1-5, cible allie, relance 2 : +25 levure 2t | Elle fait un compliment à un ami : il frappe 25 % plus fort pendant deux tours. Personne ne lui avait jamais dit ça."
+      ]
+    },
+    "sanglier-chantilly": {
+      "texte": "Énorme, furieux, et très léger. Quand il charge, la forêt tremble de peur, et lui, il s'envole un peu.",
+      "repliques": ["GROIN ! (Un peu de crème s'envole.)"],
+      "sorts": [
+        "Crème de brute | 3 cm : degats | Trente kilos, tout en douceur, dans l'estomac.",
+        "Cerise sur le groin | 3 cm, contact ligne, ligne 3, relance 2 : degats + pousse 2 | Il charge tout droit : sur quatre cases, tout le monde prend le coup et recule de deux. Ne vous rangez pas en file.",
+        "Monter en chantilly | 2 cm, soi, allies, relance 3, priorite 2 : bouclier 2.5 2t + -1 pas 2t | Il double de volume : un énorme bouclier, et 1 Pas de moins. Ne tape pas dedans, va voir ailleurs : dans un tour, c'est retombé."
+      ]
+    },
+    "citrouille-garou": {
+      "texte": "Au premier quartier, au dernier quartier, elle est très douce. C'est quand elle est pleine qu'il faut courir.",
+      "repliques": ["Aouuuh ! … C'est quel quartier, ce soir ?"],
+      "sorts": [
+        "Coup de courge | 3 cm, 3 par tour : degats + attendri 2t | Elle griffe, et elle attendrit : 10 de Conservation de moins pendant deux tours. Elle appelle ça préparer la viande.",
+        "Lune rousse | 1 cm, soi, attente 2, relance 3, priorite 2 : gain-cm 4 + +1 pas 1t | Tous les trois tours, c'est la pleine lune : elle gagne 1 Pas, et de quoi frapper une fois de plus. Compte les nuits.",
+        "Cri-trouille | 2 cm, soi, rond 2 sans-centre, relance 3 : degats 0.4 + -20% degats 2t | Elle hurle. À deux cases, ça secoue, et les mains tremblent : 20 % de dégâts en moins pendant deux tours. Écoute-la de plus loin."
+      ]
+    },
+    "coucoulis": {
+      "texte": "Il sort, il crie, il rentre en claquant la porte. Entre les deux, tu as du coulis plein le dos.",
+      "repliques": ["COUCOU ! … Tu ne m'attendais pas. C'est l'idée."],
+      "sorts": [
+        "« Coucou, c'est moi ! » | 3 cm, 1-5, cible ennemi : dans-le-dos + degats | Il jaillit dans ton dos, jusqu'à cinq cases, et il t'éclabousse. Oui, c'est de la framboise. Non, ça ne part pas.",
+        "Changement d'heure | 2 cm, 1-4, relance 2 : vole 1 cm | Il te prend 1 CM et le garde pour lui. On avance, ou on recule ? Personne ne sait jamais.",
+        "Remonté à bloc | 4 cm, soi, relance 3 : derobe 2t + renforce coucou-c-est-moi 100% 2t x1 | Il rentre dans sa pendule, invisible, et tend ses ressorts : son prochain « Coucou » fera deux fois plus mal. Surveille ton dos."
+      ]
+    },
+    "ecoeureuil": {
+      "texte": "Il a une noisette pour toi. Il en a une autre. Tu dis « non merci », et il croit que tu n'oses pas.",
+      "repliques": ["Encore une ? Allez. Une petite."],
+      "sorts": [
+        "« C'est de bon cœur ! » | 3 cm, 1-4 : degats 0.8 + entame 50% 2t | Une noisette à la crème, enfoncée avec affection. Pendant deux tours, la moitié des dégâts que tu prends ne se soigne plus.",
+        "Trop, c'est trop | 2 cm, 1-4, cible ennemi, relance 2 : pesant 2t + retire 1 pas | Le ventre plein : 1 Pas de moins et, pendant deux tours, ni bond, ni échange de place.",
+        "Réserve d'hiver | 2 cm, 1-4, relance 2, plafond 3 : pose piege 4t : degats 0.9 | Il enterre une noisette sous une case. Il oublie toujours laquelle. Toi, tu la retrouveras avec le pied."
+      ]
+    },
+    "fantome-de-l-opera": {
+      "texte": "Six couches de café et de chocolat, et il chante faux dès la première. Il ne hante personne : il répète.",
+      "repliques": ["Mi, mi, MIIII… Non. Je reprends."],
+      "sorts": [
+        "Couac | 3 cm, 1-4 : degats | Une note, une seule, lancée de loin. Elle te reste dans l'oreille.",
+        "Fausse note | 3 cm, contact, cone 2, relance 3 : degats 0.6 + silence 1t | Un cri en cône, trois cases devant lui. Qui l'entend reste sans voix : un tour sans aucun sort, sauf son Coup d'outil.",
+        { "sort": "Petits choux de l'Opéra | 3 cm, 1-3, relance 2, priorite 2 : invoque | Un petit chou en tutu entre en scène, et te danse dans les jambes : 1 Pas de moins. Deux danseurs au plus.",
+          "commis": { "nom": "Petit chou en tutu", "victuailles": 0.2, "sorts": ["Entrechou | 3 cm, 1 par tour : degats 0.4 + retire 1 pas | Un saut, deux battements, et il retombe sur ton sabot : 1 Pas de moins."] } },
+        "Baisser de rideau | 2 cm, 1-4 sans-vue, cible caseLibre, relance 3 : bond + derobe 2t | Il s'enroule dans son voile, passe à travers les murs, et reste invisible jusqu'à son prochain tour."
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "Un château, cent volets, et pas une fenêtre ouverte. Tout y finit un jour : les chaussettes seules, les tasses sans soucoupe, les calendriers de l'an dernier.",
+    "titre": "Croque-comte",
+    "salles": [
+      "Servie sur son lit de salade, avec un cornichon. Personne n'y a touché. On t'a mis un couvert.",
+      "Vanille, fraise, pistache : tu t'y vois en entier. La pistache te va très bien au teint.",
+      "Pour une réclamation, descendre. Pour un remboursement, descendre encore."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "T2 victuailles1",
+    "pieces": {
+      "toque": "chapeau fleur | On le soulève pour saluer. Dessous, il reste toujours un noyau.",
+      "tablier": "cape uni | Il tient chaud tant qu'on ne se lèche pas les manches. Il tient chaud dix minutes.",
+      "medaille": "medaille ruban | Elle récompense le quatrième. C'est aussi la seule qui se mange.",
+      "bague": "anneau epingle | Pour ceux qui restent quand il faut faire la vaisselle.",
+      "ceinture": "ceinture rayures | Un cran par dessert. Il y a beaucoup de crans.",
+      "sabots": "chaussons pois | Tièdes, moelleux, et parfois un noyau. On apprend à marcher poliment."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "F2 levure1",
+    "coup": "À belles dents | Il mord d'abord, il tranche ensuite. Question de politesse.",
+    "pieces": {
+      "toque": "bonnet uni | À huit heures, il te descend tout seul sur les yeux.",
+      "tablier": "cape bouton | Cape de mordre un comte. Pas cape de dormir sans veilleuse.",
+      "medaille": "medaille medaillon | Elle éloigne les vampires, puis le reste du monde.",
+      "outil": "Il a débuté au pain de mie. Il vise déjà la pièce montée."
+    }
+  },
+  "compagnon": { "profil": "fauxFuyant2 ouverture1", "texte": "Ses bois fleurissent en avril et donnent trois kilos en juin. En juillet, il n'a que des amis." },
+
+  "objets": {
+    "chouette-plume": "Elle écrit toute seule. Des compliments, surtout.",
+    "defense-de-fumer": "Depuis qu'il la porte, son jambon reste cru. C'est le règlement.",
+    "poil-de-citrouille": "Roux, un peu filandreux. Il en repousse trois à chaque pleine lune.",
+    "coulis-du-temps": "Il coule toujours trop vite, sauf quand on attend quelqu'un.",
+    "noisette-de-trop": "Tout allait bien. Et puis il y a eu celle-là.",
+    "feuille-d-or-de-l-opera": "Quand on la froisse, elle chante. Faux.",
+    "carton-plein": "Personne ne sait de quoi. Mais alors, plein.",
+    "guigne-noire": "Elle tache, elle roule, et elle tombe toujours du côté du tablier blanc. Quelle guigne.",
+    "truite-au-kirsch": "Elle nage en rond, elle chante, et elle jure que tout va bien.",
+    "buche-de-peut-hetre": "C'est peut-être du hêtre. C'est peut-être autre chose. Elle hésite.",
+    "pepite-de-chocolat": "On en a trouvé une. Le lendemain, ils étaient trois mille, avec des cuillères.",
+    "pied-de-biche": "Il ouvre tout, sauf l'appétit : ça, c'est déjà fait."
+  },
+  "nouveaux": [
+    "quete | Petit pot de beurre | beurre-motte #F7DE8B #C9922E | « Ne pas entamer », de la main de Mère-Grand. Souligné trois fois.",
+    "pain | Pain aux abois | Cuit au feu de bois, par quelqu'un de très pressé.",
+    "soupe | Crème de nuit | On l'applique le soir, à la cuillère. Le matin, on a très bonne mine.",
+    "plat | Civet c'était à refaire | donne maitre | Je le referais. Avec un peu plus de carottes.",
+    "ceinture | Montre à gousse d'ail | S2 ouverture1, allure chaine medaillon | Elle donne l'heure, et elle éloigne ceux qui la demandent.",
+    "outil ciseau | Ciseau de mauvais augure | C2 coupDeMaitre1 | Il grince trois fois avant de couper. Ça laisse le temps de changer d'avis."
+  ],
+
+  "pnj": {
+    "petit-chapon-rouge": {
+      "accueil": "Je ne parle pas aux inconnus. Je ne te dis donc pas bonjour, ni que je m'appelle Chapon, ni que la clé de chez nous est sous le troisième pot.",
+      "libere": "Je ne raconte à personne que tu as ouvert les volets. (Toute la rue te salue. Elle connaît l'histoire par cœur.)",
+      "bavardages": [
+        ["Que fais-tu de tes soirées ?", "Je ne joue pas aux cartes avec le loup. On ne joue pas à La Part du Loup, à la nuit tombée, et il ne me doit pas douze galettes."],
+        ["Il fait toujours aussi noir ?", "Je ne te dis pas que c'est la faute du Comte, là-haut. Et je ne te dis pas qu'avant, à midi, on avait midi."]
+      ],
+      "adieu": "On ne s'est rien dit."
+    },
+    "bretzel": {
+      "accueil": "(Les bras croisés.) Je suis ravie de te voir. (Les bras toujours croisés.) Si, si. Là, par exemple, je saute de joie.",
+      "libere": "(Les bras croisés, au soleil, les yeux fermés.) Il fait jour. Je pleure de bonheur. Ça ne se voit pas, alors je te le dis.",
+      "bavardages": [
+        ["Tu ne décroises jamais les bras ?", ["Jamais. On naît comme ça, dans la famille. Pour applaudir, je tape du pied.", "> Et pour dormir ?", "Très bien. C'est l'oreiller qui se croit puni."]]
+      ],
+      "adieu": "(Croiser les bras aussi.) À bientôt."
+    },
+    "justin-copeau": {
+      "accueil": "Il est trois heures. (Crac. Il mâche.) … Il était trois heures. Juste un copeau, hein. Pour le goût.",
+      "libere": "J'ai mis un coucou de garde devant le toit. Il crie chaque fois que j'avance la main. (COUCOU !) Elle sonne tous les quarts d'heure. C'est ma meilleure pendule.",
+      "bavardages": [
+        ["Et si tu les faisais en bois ?", "En BOIS ? (Il est obligé de s'asseoir.) Mais… ça ne se mange pas, le bois. Qu'est-ce qu'on en fait, après ?"],
+        ["Tu en as déjà fini une ?", "Un dimanche. (Crac. Un balcon.) J'ai eu midi sur l'estomac jusqu'au soir."]
+      ],
+      "adieu": "À la bonne heure !"
+    },
+    "marc-assin": {
+      "accueil": "HALTE ! PAPIERS ! (Il fonce. Boum. C'est un hêtre. Une feuille tombe.) … Merci, monsieur. En règle. Au suivant.",
+      "libere": "Halte ! (Un carton dévale la pente, avec trois enfants dedans.) C'est un carton. C'est interdit. (Il réfléchit, très vite.) … C'est une luge. Circulez !",
+      "bavardages": [
+        ["Pourquoi fonces-tu toujours ?", ["Je ne fonce pas ! J'arrive !", "> Très vite.", "(Boum.) Voilà. Je suis arrivé."]],
+        ["Tu es déjà entré au château ?", "Par le mur. J'ai plaqué douze fois le même biscuit : dans le noir, il se relève. Ouvre un volet au-dessus de lui. Au soleil, il reste couché."]
+      ],
+      "adieu": "Voilà mes papiers. (Lui donner une feuille.)"
+    },
+    "igor-gonzola": {
+      "accueil": "(Un grincement terrible.) Pardon. C'était moi. La porte, elle, est huilée tous les lundis.",
+      "libere": "(Il grince.) Un ticket, une luge. (Il grince encore.) Non, là, ce n'est pas le genou. C'est que je suis content.",
+      "bavardages": [
+        ["Comment s'ouvrent les volets ?", "Chacun a son cordon. Attends que le Comte passe juste devant, et tire : il en perd son tour. Moi, je n'aurai rien vu. Ni rien entendu, avec mon genou."],
+        ["Que garde-t-il dans ses cartons ?", "Il ne sait plus. (Grincement.) Ouvre-les avant lui : ce qu'il y a dedans est à celui qui frappe. Même le biscuit."]
+      ],
+      "adieu": "(Refermer la porte. Elle ne fait aucun bruit.)"
+    },
+    "inconnu": {
+      "nom": "Un inconnu", "titre": "très poli", "carte": "mille-feuilles-mortes", "dessin": "pateladin h", "quand": "quete chapitre encours e1",
+      "accueil": "Bonjour ! Belle nuit, n'est-ce pas ? … Non ? (Il soulève son chapeau. Il le remet.) Personne ne me répond jamais, dans cette forêt.",
+      "adieu": "(Ne rien dire. Avoir un peu honte.)"
+    },
+    "ancien-inconnu": {
+      "nom": "Un ancien inconnu", "titre": "du village, maintenant", "carte": "bedaine-bedaine", "dessin": "pateladin h", "quand": "liberee",
+      "accueil": "Le petit m'a expliqué pendant dix minutes pourquoi il ne pouvait pas me parler. Depuis, forcément, on se connaît.",
+      "adieu": "Bonjour ! (Avec un peu de retard.)"
+    },
+    "loup": {
+      "nom": "Un loup", "titre": "ne joue pas aux cartes", "carte": "part-du-loup", "dessin": "citrouille-garou", "quand": "heure 21-6",
+      "accueil": "(Au fond de la grotte, une lampe, une table, deux tasses.) Je suis tout seul. (Sous la table, une crête rouge éternue.) … Je suis tout seul, et enrhumé.",
+      "adieu": "Il a un roi dans sa manche."
+    },
+    "fausse-mere-grand": {
+      "nom": "La Mère-Grand", "titre": "un peu enrouée", "carte": "bois-gourmand", "dessin": "tete-de-gondole", "quand": "quete chapitre encours e2",
+      "accueil": [
+        "(Un lit qui grince. Un bonnet de nuit. Une couverture tirée très haut.) Tire la chevillette, la remise cherra !",
+        "> Mère-Grand, comme tu as de grands rayons !",
+        "C'est pour mieux te vendre, mon enfant !",
+        "> Comme tu as une longue rame !",
+        "C'est pour mieux te mener en bateau, mon enfant ! (Elle tousse. Trois petites boîtes tombent du lit, et se relèvent.) … Ce n'est rien. C'est l'âge.",
+        "> Tu n'es pas une Mère-Grand. Tu es une Grande Surface ! {combat tete-de-gondole, lot-de-trois x3}"
+      ],
+      "adieu": "(Refermer la porte, tout doucement.)"
+    },
+    "compagnon-du-tour": { "carte": "cerise-sur-le-gateau", "quand": "quete chapitre encours e3", "accueil": "Chut. On a commencé une partie." },
+    "mere-grand": {
+      "nom": "La Mère-Grand", "titre": "rangée, mais pas pliée", "carte": "cerise-sur-le-gateau", "dessin": "fromagicien f", "tenue": ["bonnet ruban", "blouse pois"], "quand": "quete chapitre encours e4",
+      "accueil": "Ne reste pas là, tu me fais de l'ombre. Enfin, tu m'en ferais."
+    },
+    "meneur-des-coucous": {
+      "nom": "Le meneur des coucous", "titre": "très remonté", "carte": "coulee-douce", "dessin": "coucoulis", "quand": ["quete la-greve-des-coucous encours", "non quete la-greve-des-coucous encours e3"],
+      "accueil": [
+        "(Trois heures du matin. Il t'a gardé une place sur la branche.) Quelqu'un est VENU ! … Chut. Écoute.",
+        "> (Écouter.)",
+        "(Bip. Bip. Bip. Trois Marges-Arrière sortent du bois, à reculons, un carton sur le dos.) Tu les vois ? Tu les vois, toi aussi ?",
+        "> Je les vois. Et on ne livre plus ! {combat marge-arriere x3}"
+      ],
+      "adieu": "Je reviens avec une lanterne."
+    },
+    "hansel": {
+      "nom": "Hansel", "titre": "en pleine contemplation", "carte": "sous-bois-de-chantilly", "dessin": "levainqueur h", "quand": "quete suivre-les-miettes encours e2",
+      "accueil": "Chut ! Tu vas me faire repérer."
+    },
+    "cerf-de-lune": {
+      "nom": "Un cerf en fleurs", "titre": "boit la lune", "carte": "clairiere-de-lune", "dessin": "cerf-ise", "quand": "quete il-en-manque-une encours e1",
+      "accueil": "(Il boit la lune, à petites gorgées.)"
+    }
+  },
+
+  "chapitre": {
+    "resume": "Les cueilleurs de Bedaine-Bedaine ont cueilli tout l'été, et on les a payés en queues de cerises. Mère-Grand saurait quoi faire. Va la voir, avec sa galette. Et surtout, ne parle à personne.",
+    "offre": [
+      "> Pourquoi ces paniers sont-ils vides ?",
+      "Je ne peux pas te le dire, je ne te connais pas. Je ne te dis donc pas que des cartons nous achètent nos cerises, la nuit. Ni avec quoi ils nous paient.",
+      "> Avec quoi ?",
+      "(Il soulève un torchon. Mille deux cent six queues de cerises, bien comptées. Et rien au bout.) Tu vois ? Je n'ai rien dit.",
+      "> Tout l'été, pour des queues de cerises…",
+      "Mère-Grand saurait quoi faire. Elle a de l'instruction, et un grand couteau. Voilà sa galette, et son petit pot de beurre. Moi, je ne peux pas y aller, c'est plein d'inconnus. Toi, tu en fais déjà partie.",
+      "> J'y vais. Et je ne parle à personne.", "> Moi non plus, je ne parle pas aux inconnus."
+    ],
+    "encours": "Je ne te demande pas où tu en es. (Il se met sur la pointe des pattes, pour mieux ne pas te le demander.)",
+    "etapes": [
+      { "faire": ["visiter mille-feuilles-mortes", "tuer citrouille-garou x2"], "texte": "Porter la galette à travers Les Mille-Feuilles Mortes, sans parler aux inconnus ni entamer le petit pot de beurre. Deux Citrouilles-garous réclament la part du loup : ne pas la leur donner." },
+      { "faire": ["visiter bois-gourmand", "tuer tete-de-gondole"], "texte": "Frapper chez la Mère-Grand, au Bois Gourmand. Elle a une drôle de voix, un drôle de bonnet, et de très, très grands rayons." },
+      { "faire": "parler compagnon-du-tour", "texte": "Sous l'oreiller, un bon de livraison : « 1 Mère-Grand, 1 apprenti, même carton. À mettre bien en vue. » Monter à La Cerise sur le Gâteau, et chercher à côté de la cerise.",
+        "dit": [
+          "(Un grand carton, au pied de la cerise géante. Par un trou, un œil te regarde.) Complet ! C'est une toute petite fête. Montre-moi ton carton d'invitation.",
+          "> Tu es DEDANS.",
+          "… Ah. C'est pour ça que le plafond était si bas. (Il sort, en chaussettes.) Quelle soirée ! On a joué aux cartes, avec une dame charmante. J'ai presque gagné.",
+          "> Et tes sabots ?",
+          "Elle les garde. (Il soulève un pied, puis l'autre.) Justement, je file au Lac-Tose : on y exauce les vœux, et j'en ai un tout prêt. C'est pour mes chaussettes.",
+          "> Pour tes chaussettes ?",
+          "(Il descend la colline sur le derrière, dans la chantilly, les deux pieds bien en l'air.) Elles sont encore toutes propres !",
+          "> (Lui faire signe. Puis regarder au fond du carton.)"
+        ] },
+      { "faire": "parler mere-grand", "texte": "Il reste quelqu'un au fond du carton. Quelqu'un de vexé. Lui donner sa galette, et regarder la forêt avec elle.",
+        "dit": [
+          "(Elle se déplie, un peu froissée, une paire de sabots sous le bras.) Perdue, moi ? RANGÉE ! C'est beaucoup plus vexant. … C'est ma galette ?",
+          "> Entière. Et le petit pot de beurre aussi.",
+          "(Elle la coupe en deux, et te donne la plus grosse part. D'ici, on voit toute la forêt, un sapin, un château, et cent volets fermés. Il est midi.) Voilà où passe le jour.",
+          "> Le Comte le garde pour lui ?",
+          "Lui ? Il en a horreur. Il le met en cartons, et il le vend là-bas. (Tout au sud, une lumière ne bouge pas.) Quand j'étais petite, il n'y était pas, cet éclair.",
+          "> Et comment lui rendre son midi, à la forêt ?",
+          "En ouvrant les volets, tiens ! Tous ! Porte ce beurre à Igor, le concierge. Trente ans que je l'entends grincer d'ici. (Elle bat ses cartes.) Et ne me dérange plus, je gagne.",
+          "> (Prendre le petit pot de beurre.) {donner petit-pot-de-beurre}"
+        ] },
+      { "faire": "rapporter petit-pot-de-beurre a igor-gonzola", "texte": "À Ça-Sent-le-Sapin, donner le petit pot de beurre à Igor Gonzola, de la part de Mère-Grand. Il comprendra. Ensuite, lui emprunter son pied-de-biche.",
+        "dit": [
+          "(La grille s'ouvre, dans un grincement à réveiller un mort.) Chut ! Pardon. C'était le genou gauche.",
+          "> De la part de Mère-Grand. (Tendre le petit pot.)",
+          "(Une noix sur un genou. Une noix sur l'autre. Une noix derrière l'oreille, par gourmandise. Il fait un pas. Rien. Il en fait un autre.) … On n'entend rien.",
+          "> C'est bien, non ?",
+          "Trente ans que j'habite ici. (Il écoute.) Il y a une horloge. Il y a un grillon, sous la marche. Je ne savais pas qu'il y avait un grillon.",
+          "> (Écouter le grillon avec lui.)",
+          "(Il te tend son pied-de-biche, sans un bruit. Puis il refait trois pas, pour rien, pour le plaisir.)",
+          "> (Remercier tout bas.) {donner pied-de-biche}"
+        ] },
+      { "faire": "donjon", "texte": "Entrer au Château des Fins de Série, et ouvrir les volets au nez du Nozfératu." }
+    ],
+    "rendue": [
+      "(Il fait jour. Un vrai jour, avec des ombres et tout. Les cueilleurs comptent leur Blé en plissant les yeux.) Maintenant, je te connais ! J'ai le droit de te parler !",
+      "> Je t'écoute.",
+      "(Il ouvre le bec. Il le referme. Il réfléchit très fort.) … C'est bête. Avant, je savais quoi dire.",
+      "> Tu peux recommencer à ne pas me parler.",
+      "C'est vrai ? Alors… je ne te dis pas merci. Je ne te dis pas que Mère-Grand a repris de la galette. Et je ne te dis surtout pas que tu vas me manquer.",
+      "> Moi non plus, je ne te le dis pas."
+    ]
+  },
+  "secondaires": [
+    {
+      "niveau": 56,
+      "offre": [
+        "> Pourquoi sonnent-elles toutes en même temps ?",
+        "Mes coucous sont en grève ! Toutes les nuits, à trois heures, tous ensemble ! Plus personne ne dort. (Crac.) Moi, je mange. Ça m'angoisse.",
+        "> Que réclament-ils ?",
+        "Je n'ai pas osé demander. J'ai mangé le toit du meneur, la semaine dernière. Juste un copeau. (Un silence.) Mais c'était un copeau porteur.",
+        "> Je vais négocier.", "> Je négocie rarement avant midi."
+      ],
+      "encours": "Ils t'ont parlé de moi ? Du toit ? (Crac.) Je viens de manger une porte. Une petite. On ne l'ouvrait jamais.",
+      "etapes": [
+        { "faire": "parler meneur-des-coucous", "texte": "Trouver le meneur à La Coulée Douce, et lui demander ce qu'il veut. Poliment : il est très remonté.",
+          "dit": [
+            "COUCOU ! (Sa porte claque. Il la rouvre.) Tu viens de la part du patron ? Dis-lui qu'il pleut dans ma chambre !",
+            "> Pourquoi cette grève ?",
+            "Une GRÈVE ? On travaille à trois heures du matin ! Ça ne s'appelle pas une grève, ça s'appelle des heures supplémentaires !",
+            "> Mais pourquoi à trois heures ?", ">! Et si vous sonniez plutôt à midi ? | À midi, tout le monde est debout. On ne réveille personne. (Clac.) Pose-moi la bonne question.",
+            "Parce que c'est l'heure où passent les cartons. En file, vers le sud, sans lumière. Alors, on crie : « Venez voir ! » Toutes les nuits. Et toutes les nuits, on reçoit une pantoufle.",
+            "> Personne n'est jamais venu ?",
+            "(Il regarde ses pattes.) Personne. (Tout bas.) … Coucou.",
+            "> Cette nuit, je viens."
+          ] },
+        { "faire": "tuer marge-arriere x3", "texte": "Se lever à trois heures du matin. Attendre les cartons à La Coulée Douce avec le meneur, et arrêter les trois Marges-Arrière qui les livrent à reculons." },
+        { "faire": "parler justin-copeau", "texte": "Rapporter un des cartons à Justin Copeau. Il est tiède, il ne pèse rien, et un rai de lumière passe sous le rabat.",
+          "dit": [
+            "(L'atelier est noir. Sur le carton : « Lumière du jour, premier choix. À livrer sous la montagne, au pied de l'éclair. Ne pas ouvrir la nuit. »)",
+            "> (L'ouvrir.)",
+            "(Il fait jour. Dans l'atelier, dans la rue, sous les armoires, il fait grand jour. Et toutes les pendules, d'un coup, se mettent à sonner midi.)",
+            "> Ils ne faisaient pas grève. Ils t'appelaient.",
+            "(Il repose le balcon qu'il allait croquer.) Et moi, je leur jetais mes pantoufles. … Je vais le refaire, ce toit. Tout de suite.",
+            "> Sans goûter ?",
+            "Juste un c… (COUCOU ! Le meneur lui jaillit sous le nez.) … Sans goûter.",
+            "> (Refermer le carton. Le jour, ça se garde.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 60,
+      "resume": "Marc Assin compte les feuilles des Mille-Feuilles Mortes, et il en manque toujours une pour arriver à mille. Il sait très bien où elle est. Ce qu'il ne sait pas faire, c'est y aller doucement.",
+      "offre": [
+        "> Tu comptes les feuilles ?",
+        "TOUTES ! Neuf cent quatre-vingt-dix-neuf ! Et le panneau dit « Mille ». (Il baisse la tête.) C'est moi qui l'ai planté, le panneau.",
+        "> Une de plus, une de moins…",
+        "Partout, maintenant, les pancartes racontent des blagues : gratuit, dernier jour, tout doit disparaître. J'en voulais une qui dise vrai. Une seule. Ici.",
+        "> Et la millième, où est-elle ?",
+        "Dans les bois d'un cerf, à La Clairière-de-Lune. J'y suis allé tout doucement. (Son pied gratte la terre.) … Au galop. Dix-sept fois. Il ne m'attend jamais.",
+        "> J'irai au pas.", "> Tu peux aussi corriger le panneau."
+      ],
+      "encours": "Ne me dis rien ! Si tu me dis où il est, j'y vais ! (Il se retient à un arbre. L'arbre penche.)",
+      "etapes": [
+        { "faire": "rapporter guigne-noire x5 a cerf-de-lune", "texte": "À La Clairière-de-Lune, tendre un panier de cinq Guignes noires au cerf en fleurs. Sans bouger, sans parler, et surtout sans éternuer.",
+          "attend": "(Il te regarde. Il regarde tes mains vides. Il se remet à boire la lune.)",
+          "dit": [
+            "(Un étang, et la lune dedans. Un cerf la boit, à petites gorgées. Ses bois sont en fleurs. Entre deux fleurs, une feuille morte.)",
+            "> (Poser le panier. Ne plus bouger.)",
+            "(Un pétale descend, tout doucement. Il se pose sur ton nez.)",
+            "> (Ne pas éternuer. Vraiment pas.)", ">! (Éternuer.) | (Il est déjà à l'autre bout de la nuit. Puis il pense aux guignes, et il revient. Le pétale aussi.)",
+            "(Une guigne. Deux. Cinq. Il souffle par le nez, très chaud. Puis il pose son menton sur ton épaule, de tout son poids, comme on pose ses courses en rentrant.)",
+            "> (Repartir ensemble, au pas.) {donner cerf-ise}"
+          ] },
+        { "faire": "parler marc-assin", "texte": "Ramener le cerf et sa feuille aux Mille-Feuilles Mortes. Prévenir Marc Assin de loin. De très loin.",
+          "dit": [
+            "(Il voit le cerf. Ses rayures se dressent. Son pied gratte la terre.) Ne pas foncer. Ne pas foncer. Ne pas foncer.",
+            "> Au pas, Marc.",
+            "(Un pas. Il s'arrête. Un autre. On n'a jamais rien vu d'aussi lent. Le cerf baisse la tête. Marc Assin cueille la feuille du bout des doigts, en tirant la langue.) … Mille.",
+            "> Le panneau dit vrai.",
+            "Et je n'ai pas foncé. (Il renifle.) J'en ai eu très envie. … Et lui, il a ses papiers ? (Le cerf laisse tomber un pétale.)",
+            "> En règle !"
+          ] }
+      ]
+    },
+    {
+      "niveau": 58,
+      "offre": [
+        "> Tu attends quelqu'un ?",
+        "Mon frère, Hansel. Il est parti aux chantillerelles, il y a trois jours. Il a semé des bretzels pour retrouver son chemin. Les Écœureuils ont suivi derrière.",
+        "> Tu as l'air très fâchée.",
+        "Je ne suis pas fâchée. Je suis inquiète. (Les bras croisés.) De l'extérieur, c'est pareil.",
+        "> Je vais suivre les miettes.", "> Il rentrera quand il aura faim."
+      ],
+      "encours": "Rien. Toujours rien. (Les bras un peu plus croisés que d'habitude.)",
+      "etapes": [
+        { "faire": "tuer ecoeureuil x3", "texte": "Suivre le chemin de bretzels, et reprendre à trois Écœureuils les morceaux qu'ils ont ramassés. Ils veulent bien les rendre, mais avec de la crème." },
+        { "faire": "parler hansel", "texte": "Le chemin fait une boucle, une deuxième boucle, un nœud, et ressort au Sous-Bois de Chantilly. Quelqu'un est assis au bout.",
+          "dit": [
+            "Chut ! Baisse-toi ! (Il te montre une maison, entre deux arbres.) Tu as vu ? Des murs en pain ! Des volets en sucre ! Ça sent… ça sent comme chez moi, en mieux !",
+            "> Depuis quand es-tu là ?",
+            "Trois jours. J'ai suivi mes bretzels pour rentrer. Ça tourne beaucoup, un bretzel.",
+            "> Et tu n'as pas frappé à la porte ?",
+            "Je n'ose pas. Il y a une dame, à la fenêtre. Elle est très, très fâchée : en trois jours, elle n'a pas décroisé les bras.",
+            "> Elle n'est pas fâchée. Elle est inquiète.", ">! Elle a peut-être froid. | Avec le four qui fume juste derrière ? Non, non. Elle en veut à quelqu'un, je connais ça : j'ai une sœur.",
+            "Comment peux-tu le… (Il regarde la maison. Il penche la tête. Il la regarde à l'envers.) … Oh. C'est chez moi. C'est chez moi, vu de dos. (Il court déjà.)",
+            "> (Compter jusqu'à dix, et le suivre.)"
+          ] },
+        { "faire": "parler bretzel", "texte": "Retourner chez Bretzel. Pas trop vite : ils ont trois jours à rattraper.",
+          "dit": [
+            "(Ils se regardent. Elle a les bras croisés.) Trois jours.",
+            "> Il était derrière la maison.",
+            "(Hansel ne dit rien. Il passe la tête dans la boucle de gauche, et un bras dans la boucle de droite. Elle serre.)",
+            "> Vous tenez bien, comme ça.",
+            "C'est fait pour. (Par-dessus l'épaule de son frère, elle a les yeux qui brillent. Cette fois, ça se voit.) … Sers-toi, il y a des bretzels tout chauds. Moi, j'ai les bras pris.",
+            "> (Se servir, sans faire de bruit.)"
+          ] }
+      ]
+    }
+  ],
+  "succes": { "liberee": "Le Comte est bon", "bestiaire": "Faune et flan", "cartes": "Noir de monde", "panoplie": "À part entière", "quetes": "Pas pour des prunes" }
+}

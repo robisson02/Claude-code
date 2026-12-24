@@ -1,0 +1,90 @@
+[
+  {
+    "id": "foret-noire.liberee",
+    "nom": "Le Comte est bon",
+    "categorie": "monde",
+    "texte": "Libère la zone « La Forêt-Noire ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "foret-noire" }
+  },
+  {
+    "id": "foret-noire.bestiaire",
+    "nom": "Faune et flan",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « La Forêt-Noire », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "kirschouette",
+        "sanglier-chantilly",
+        "citrouille-garou",
+        "coucoulis",
+        "ecoeureuil",
+        "fantome-de-l-opera",
+        "nozferatu"
+      ]
+    }
+  },
+  {
+    "id": "foret-noire.defi-1",
+    "nom": "Au grand jour",
+    "categorie": "donjon",
+    "texte": "Ouvrir tous les volets du château avant la fin du combat.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "chateau-des-fins-de-serie", "defi": "au-grand-jour" }
+  },
+  {
+    "id": "foret-noire.defi-2",
+    "nom": "Pas un éclair de génie",
+    "categorie": "donjon",
+    "texte": "Vaincre le Nozfératu sans lancer un seul sort Éclair.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "chateau-des-fins-de-serie", "defi": "pas-un-eclair-de-genie" }
+  },
+  {
+    "id": "foret-noire.defi-3",
+    "nom": "Liquidation totale",
+    "categorie": "donjon",
+    "texte": "Porter le dernier coup quand plus aucun invendu ne tient debout.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "chateau-des-fins-de-serie", "defi": "liquidation-totale" }
+  },
+  {
+    "id": "foret-noire.cartes",
+    "nom": "Noir de monde",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « La Forêt-Noire ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "foret-noire.sous-bois-de-chantilly",
+        "foret-noire.coulee-douce",
+        "foret-noire.ca-sent-le-sapin",
+        "foret-noire.bedaine-bedaine",
+        "foret-noire.cerise-sur-le-gateau",
+        "foret-noire.clairiere-de-lune",
+        "foret-noire.mille-feuilles-mortes",
+        "foret-noire.bois-gourmand",
+        "foret-noire.part-du-loup"
+      ]
+    }
+  },
+  {
+    "id": "foret-noire.panoplie",
+    "nom": "À part entière",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Gâteau Forestier.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-gateau-forestier" }
+  },
+  {
+    "id": "foret-noire.chapitre",
+    "nom": "Pas pour des prunes",
+    "categorie": "quete",
+    "texte": "Termine « Pour des queues de cerises ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "pour-des-queues-de-cerises" }
+  }
+]

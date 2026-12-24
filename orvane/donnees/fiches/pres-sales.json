@@ -126,8 +126,7 @@
       "libere": "Cent vingt moutons, zéro loup. J'ai souri ce matin, de six heures à six heures une. C'est consigné.",
       "bavardages": [
         ["Vous ne plaisantez jamais ?", ["Si. Le mardi.", "> Et aujourd'hui, on est…", "Mercredi. Vous avez manqué quelque chose."]],
-        ["Vous connaissez Mère Fournil ?", "Je fournis son sel depuis trente ans. Elle m'écrit que je n'en manque pas. C'est exact : j'en ai douze tonnes."],
-        ["Que comptez-vous ? {si non quete petit-a-petit-l-oiseau-fait-son-prix faite}", "Des moutons, et il y en a un de trop. Mais on vous attend à Grand-Étal, pour une affaire d'oiseau. Or on ne commence pas deux comptes à la fois. Finissez le vôtre."]
+        ["Vous connaissez Mère Fournil ?", "Je fournis son sel depuis trente ans. Elle m'écrit que je n'en manque pas. C'est exact : j'en ai douze tonnes."]
       ],
       "adieu": "(Saluer, le dos bien droit.)"
     },
@@ -169,7 +168,8 @@
     "compagnon-du-tour": {
       "carte": "pre-ambule",
       "quand": "quete chapitre encours e2",
-      "accueil": "(Il avance à quatre pattes, le nez dans l'herbe, avec beaucoup de méthode, et à reculons.)"
+      "accueil": "(Il avance à quatre pattes, le nez dans l'herbe, avec beaucoup de méthode, et à reculons.)",
+      "adieu": "(Le laisser reculer.)"
     },
     "quarante-deuxieme": {
       "nom": "Le quarante-deuxième", "titre": "personne n'a jamais compté plus loin",
@@ -180,29 +180,33 @@
     "dernier-de-la-file": {
       "nom": "Le dernier de la file", "titre": "laisse passer tout le monde",
       "carte": "sel-dorado", "dessin": "agneau-pascal", "quand": "quete le-compte-est-mouton encours e2",
-      "accueil": "(Il s'écarte pour te laisser passer.)"
+      "accueil": "(Il s'écarte pour te laisser passer.)",
+      "adieu": "(Ne pas oser passer.)"
     },
     "aigrette-frileuse": {
       "nom": "Une Aigrette frileuse", "titre": "a pris froid au cou, et il y en a long",
       "carte": "saline-d-attente", "dessin": "aigrette-douce", "quand": "quete laine-perdue-dix-de-retrouvees encours e3",
-      "accueil": "(Elle renifle avec beaucoup d'élégance.)"
+      "accueil": "(Elle renifle avec beaucoup d'élégance.)",
+      "adieu": "(Renifler aussi, mais moins bien.)"
     },
     "un-mouton": {
       "nom": "Un mouton", "titre": "c'est lui qui le dit",
       "carte": "vases-communicantes", "dessin": "bouc-emissaire", "quand": "quete un-mouton-peut-en-cacher-un-autre encours",
-      "accueil": "Bêêê. (Un temps.) C'était bien, ou je recommence ?"
+      "accueil": "Bêêê. (Un temps.) C'était bien, ou je recommence ?",
+      "adieu": "Bêêê."
     },
     "un-mouton-comme-les-autres": {
       "nom": "Un vrai mouton", "titre": "demande à qui tu veux",
       "carte": "pre-ambule", "dessin": "bouc-emissaire", "quand": "quete un-mouton-peut-en-cacher-un-autre faite",
-      "accueil": "(Une averse passe. Tout le troupeau lève la tête vers le ciel. Personne ne se tourne vers lui.) … Bêêê. (C'est un très grand « bêêê ».)"
+      "accueil": "(Une averse passe. Tout le troupeau lève la tête vers le ciel. Personne ne se tourne vers lui.) … Bêêê. (C'est un très grand « bêêê ».)",
+      "adieu": "(Regarder la pluie, comme tout le monde.)"
     }
   },
 
   "chapitre": {
     "resume": "Il y a un mouton de trop dans les Prés-Salés. Tant que le compte est faux, personne ne s'endort : on recommence au début. Trouve le cent vingt et unième, et regarde-le bien en face.",
     "offre": [
-      "> Que comptez-vous ? {si quete petit-a-petit-l-oiseau-fait-son-prix faite}",
+      "> Que comptez-vous ?",
       "Les moutons. Cent vingt et un. Hier aussi, cent vingt et un. Or nous en avons cent vingt.",
       "> Un de plus, c'est plutôt une bonne nouvelle.",
       "Un de moins, c'est triste. Un de plus, c'est louche. Et tant que le compte est faux, personne ne s'endort : on recommence au début.",
@@ -211,6 +215,7 @@
       "> Je vais suivre la laine.",
       "> Je vais dormir un peu. Enfin, essayer."
     ],
+    "tot": "Des moutons, et il y en a un de trop. Mais vous-même, vous n'avez pas encore votre compte. Commençons par le vôtre.",
     "encours": "J'ai recompté, en vous enlevant. Cent vingt et un.",
     "etapes": [
       {
@@ -241,9 +246,9 @@
           "Merci. Attends, je m'approche. (Cent vingt et un moutons s'approchent.) … Pas tous. (Ils reculent. Toi aussi.)",
           "> Tu reconnais leurs voix ?",
           "Toutes. Fais-les sonner, et dis-moi laquelle n'est pas d'ici.",
-          ">! Celle qui fait « cling ». | C'est Colette. Même toute petite, elle faisait déjà « cling ».",
+          ">! Celle qui fait « cling ». | C'est Colette. Même toute petite, elle faisait déjà « cling ». | Je réécoute.",
           "> Celle qui fait « et avec ceci ? ».",
-          ">! Celle qui fait « clong ». | Ça, c'est Lucien. Il s'est assis dessus. On évite d'en parler devant lui.",
+          ">! Celle qui fait « clong ». | Ça, c'est Lucien. Il s'est assis dessus. On évite d'en parler devant lui. | Je réécoute. Discrètement.",
           "(Grand silence. Cent vingt moutons se tournent vers le cent vingt et unième. Il regarde ailleurs, en sifflotant.)",
           "> C'est…",
           "Surtout, ne cours pas. Si tu cours, ils courent, et ils ne s'arrêtent qu'une fois dans la mer. Va voir Sam Endort, au Pré-Dateur : c'est là que celui-ci rentre, la nuit.",
@@ -257,7 +262,7 @@
           "Tu tombes b… (Il bâille. Toi aussi. Un mouton aussi. Au loin, un phare aussi.) …ien. J'ai cinq moutons, et j'en compte six. Depuis un mois.",
           "> Je vais compter avec toi.",
           "(La nuit tombe. Ça sent le sel et la laine tiède. Un mouton passe la barrière. Un. Un autre. Deux. C'est doux, c'est lent, c'est…)",
-          ">! (Fermer les yeux, juste une seconde.) | (Il fait grand jour. Un mouton finit de mâcher ton lacet.) … On recommence ?",
+          ">! (Fermer les yeux, juste une seconde.) | (Il fait grand jour. Un mouton finit de mâcher ton lacet.) … On recommence ? | (Se rasseoir dans l'herbe, un seul lacet au pied.)",
           "> (Se pincer le nez.) Trois…",
           "Quatre. Cinq. Et s… (Il bâille.) …ix. (Le sixième passe la barrière debout, sur deux pattes. Il s'en aperçoit. Il se remet à quatre.)",
           "> Tu as vu ses dents ?",
@@ -294,6 +299,7 @@
         "> Je garde les yeux ouverts, promis.",
         "> Rien que d'en parler, j'ai sommeil."
       ],
+      "tot": "C'est encore trop t… (Il bâille.) …ôt. Même pour aller se coucher.",
       "encours": "J'en suis à quarante et un. Je t'attends pour la suite.",
       "etapes": [
         {
@@ -315,7 +321,7 @@
           "texte": "Suivre la file jusqu'au Sel-Dorado, et trouver le dernier. Ce sera facile : il laisse passer tout le monde.",
           "dit": [
             "(Tout au bout, il y a un agneau minuscule, saupoudré de sucre. Il s'écarte pour te laisser passer.)",
-            ">! (Passer devant lui.) | (Il s'écarte encore un peu. Il a l'habitude.)",
+            ">! (Passer devant lui.) | (Il s'écarte encore un peu. Il a l'habitude.) | (Revenir sur ses pas, un peu honteusement.)",
             "> Après toi.",
             "(Il regarde derrière lui. Il n'y a personne. Il te regarde.) … Moi ?",
             "> Toi. Prends ton temps.",
@@ -330,7 +336,7 @@
           "texte": "Raconter la fin à Sam Endort. Il ne l'a jamais entendue.",
           "dit": [
             "(Il tient ses paupières avec ses doigts.) Alors ? Après le quarante-deuxième, il y a qui ?",
-            ">! Gigot. | (Toute la file s'arrête de mâcher.) … Je n'ai rien entendu. Eux non plus. Reprenons.",
+            ">! Gigot. | (Toute la file s'arrête de mâcher.) … Je n'ai rien entendu. Eux non plus. Reprenons. | (Laisser passer un mouton d'ange.)",
             "> Bêatrice. Puis Robêrt. Puis Élisabêth.",
             "Bêatrice… C'est joli. Et tout au bout, il y a un bout ?",
             "> (S'écarter, pour que Pascal passe devant.)"
@@ -357,6 +363,7 @@
         "> Je vais faire la pelote.",
         "> Dormir avec vue sur le ciel, ça doit être joli."
       ],
+      "tot": "(Il te mesure du regard, une épaule après l'autre.) Pas encore. Il te manque quelques rangs.",
       "encours": "En attendant, je dors à la belle étoile. Elle est très belle. Elle est très froide.",
       "etapes": [
         {
@@ -374,7 +381,7 @@
             "(Un cou. Encore du cou. Toujours du cou. Et tout autour, du bas jusqu'en haut, une écharpe au point de toit, avec un petit bout de cheminée.)",
             "> Euh… bonjour.",
             "Tu as vu cette longueur ? Quand un courant d'air entre en bas, il met deux jours à sortir. Un bout de laine dépassait. J'ai tiré. C'est venu tout seul.",
-            ">! C'est un toit. Rends-le. | (Elle commence à dérouler, sans discuter. Elle grelotte en silence, pour ne pas déranger.)",
+            ">! C'est un toit. Rends-le. | (Elle commence à dérouler, sans discuter. Elle grelotte en silence, pour ne pas déranger.) | Attends, attends. Tu disais ?",
             "> Garde-la. Elle te va très bien.",
             "(Elle rougit. Avec un cou pareil, ça prend un certain temps.)",
             "> (Lui faire un nœud, pour que ça tienne.)",
@@ -411,6 +418,7 @@
         "> Je vois. J'irai sans faire de bruit.",
         "> Je préfère les traces rondes."
       ],
+      "tot": "Pas encore. Si je te le dis maintenant, tu vas te retourner. Et si tu te retournes, ils se retournent tous.",
       "encours": "Doucement, surtout. Quelqu'un qui marche sur la pointe, ça s'effraie vite.",
       "etapes": [
         {
@@ -436,7 +444,7 @@
           "texte": "Retourner voir Panurge, et lui dire la vérité. Ou presque.",
           "dit": [
             "(Derrière lui, au dernier rang, quelqu'un broute, un coton de laine sous le menton. Il demande pardon à l'herbe.) Alors ? C'était quoi, ces traces ?",
-            ">! Un bouc. | (Au dernier rang, quelqu'un arrête de mâcher.) … Un quoi ? Il y a du vent, je n'ai pas bien entendu.",
+            ">! Un bouc. | (Au dernier rang, quelqu'un arrête de mâcher.) … Un quoi ? Il y a du vent, je n'ai pas bien entendu. | Il y a beaucoup de vent.",
             "> Un mouton.",
             "Et il suit bien ?",
             "> Très bien."
@@ -462,6 +470,7 @@
         "> Trois grains, pas un de plus.",
         "> J'ai une réputation à tenir."
       ],
+      "tot": "(Elle te soupèse, un œil fermé.) Pas encore, il te manque une pincée. … Et un grain.",
       "encours": "Une tarte, trois grains, une Mouette. On y est presque. … Et un sourire en plus, pour t'encourager.",
       "etapes": [
         {
@@ -480,7 +489,7 @@
           "attend": "Vous avez de la crème sur la manche, et rien dans les mains. Je ne pose pas de question.",
           "dit": [
             "Une tarte à la crème. (Elle la regarde. Elle te regarde. Elle mesure la distance.) Je vous écoute.",
-            ">! (La lui lancer au visage.) | (Elle l'attrape au vol, d'une patte, sans te quitter des yeux. Pas une goutte ne tombe. Elle te la rend.) Reprenons.",
+            ">! (La lui lancer au visage.) | (Elle l'attrape au vol, d'une patte, sans te quitter des yeux. Pas une goutte ne tombe. Elle te la rend.) Reprenons. | (Reprendre la tarte, et contenance.)",
             "> (La lui offrir, avec une petite cuillère.)",
             "(Elle goûte. Rien ne bouge. Elle goûte encore. Rien ne bouge, mais avec plus d'effort.) C'est drôle. Surtout vers la fin.",
             "> Et il y a neuf ans, c'était quoi ?",

@@ -23,7 +23,7 @@ const grimoire = (c: ClasseId): Paire[] => (grimoires[c] ??= lire<Paire[]>('donn
 /** Tout donnees/, avec les boss de docs/boss/, puis les fiches d'essai de fiches-boss.ts. */
 export function toutInstaller(): Contenu {
   const c = chargerDisque();
-  for (const [id, s] of tousLesBossSeuls([...c.monstres.values()].filter(m => m.role === 'sbire'), mecaniquesConnues())) {
+  for (const [id, s] of tousLesBossSeuls([...c.monstres.values()].filter(m => m.zone === null), mecaniquesConnues())) {
     if (s.carnet.fautes.length || !s.boss) { console.warn(s.carnet.fautes.map(r => 'docs/boss/' + id + '.json › ' + r.champ + ' : ' + r.message + '. ' + r.correction).join('\n')); continue; }
     // docs/boss/ est la source : la zone montée dans donnees/ peut dater, ou n'avoir encore qu'un boss provisoire. Les doublures, elles, s'effacent.
     c.boss.set(id, s.boss);

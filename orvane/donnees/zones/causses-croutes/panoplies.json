@@ -24,6 +24,6 @@
     "nom": "Panoplie des Lézards de la Table",
     "niveau": 47,
     "pieces": ["lezard-decoratif", "lezard-menager", "lezards-et-metiers", "lezard-martial"],
-    "bonus": { "2": { "C": 13, "fauxFuyant": 2 }, "3": { "C": 26, "fauxFuyant": 4 }, "4": { "C": 39, "fauxFuyant": 6 } }
+    "bonus": { "2": { "C": 2, "fauxFuyant": 1 }, "3": { "C": 5, "fauxFuyant": 1 }, "4": { "C": 7, "fauxFuyant": 1, "cm": 1 } }
   }
 ]

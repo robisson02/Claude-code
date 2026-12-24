@@ -1,0 +1,410 @@
+[
+  {
+    "id": "chouette-plume",
+    "nom": "Chouette plume",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 58,
+    "prix": 100,
+    "texte": "Elle écrit toute seule. Des compliments, surtout.",
+    "icone": { "forme": "plume", "couleurs": ["#5A2A1C", "#C8324A"] }
+  },
+  {
+    "id": "defense-de-fumer",
+    "nom": "Défense de fumer",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 58,
+    "prix": 100,
+    "texte": "Depuis qu'il la porte, son jambon reste cru. C'est le règlement.",
+    "icone": { "forme": "corne", "couleurs": ["#F3E3C8", "#8A5A34"] }
+  },
+  {
+    "id": "poil-de-citrouille",
+    "nom": "Poil de citrouille",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 58,
+    "prix": 100,
+    "texte": "Roux, un peu filandreux. Il en repousse trois à chaque pleine lune.",
+    "icone": { "forme": "fourrure", "couleurs": ["#7A4A2A", "#E0782A"] }
+  },
+  {
+    "id": "coulis-du-temps",
+    "nom": "Coulis du temps",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 58,
+    "prix": 100,
+    "texte": "Il coule toujours trop vite, sauf quand on attend quelqu'un.",
+    "icone": { "forme": "confiture-pot", "couleurs": ["#A8152C", "#5B2E1C"] }
+  },
+  {
+    "id": "noisette-de-trop",
+    "nom": "Noisette de trop",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 58,
+    "prix": 100,
+    "texte": "Tout allait bien. Et puis il y a eu celle-là.",
+    "icone": { "forme": "noix", "couleurs": ["#9A5E2E", "#F1E2C4"] }
+  },
+  {
+    "id": "feuille-d-or-de-l-opera",
+    "nom": "Feuille d'or de l'Opéra",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 61,
+    "prix": 320,
+    "texte": "Quand on la froisse, elle chante. Faux.",
+    "icone": { "forme": "feuille", "couleurs": ["#E3B23C", "#3B2016"] }
+  },
+  {
+    "id": "carton-plein",
+    "nom": "Carton plein",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 61,
+    "prix": 640,
+    "texte": "Personne ne sait de quoi. Mais alors, plein.",
+    "icone": { "forme": "carton", "couleurs": ["#B88A5A", "#6B4A30"] }
+  },
+  {
+    "id": "guigne-noire",
+    "nom": "Guigne noire",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 56,
+    "prix": 45,
+    "texte": "Elle tache, elle roule, et elle tombe toujours du côté du tablier blanc. Quelle guigne.",
+    "icone": { "forme": "baies", "couleurs": ["#4A0F1E", "#8C1B33"] }
+  },
+  {
+    "id": "truite-au-kirsch",
+    "nom": "Truite au kirsch",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 57,
+    "prix": 50,
+    "texte": "Elle nage en rond, elle chante, et elle jure que tout va bien.",
+    "icone": { "forme": "nageoire", "couleurs": ["#B5656A", "#C9B79C"] }
+  },
+  {
+    "id": "buche-de-peut-hetre",
+    "nom": "Bûche de peut-hêtre",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 58,
+    "prix": 50,
+    "texte": "C'est peut-être du hêtre. C'est peut-être autre chose. Elle hésite.",
+    "icone": { "forme": "buche", "couleurs": ["#C9A27A", "#8B8F8C"] }
+  },
+  {
+    "id": "pepite-de-chocolat",
+    "nom": "Pépite de chocolat",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 60,
+    "prix": 50,
+    "texte": "On en a trouvé une. Le lendemain, ils étaient trois mille, avec des cuillères.",
+    "icone": { "forme": "chocolat", "couleurs": ["#3B2016", "#8A5A3A"] }
+  },
+  {
+    "id": "pied-de-biche",
+    "nom": "Pied-de-biche en nougatine",
+    "type": "cle",
+    "niveau": 60,
+    "prix": 520,
+    "texte": "Il ouvre tout, sauf l'appétit : ça, c'est déjà fait.",
+    "icone": { "forme": "cle", "couleurs": ["#A8152C", "#140C13"] }
+  },
+  {
+    "id": "bigarreau-de-forme",
+    "nom": "Bigarreau-de-Forme",
+    "type": "equipement",
+    "niveau": 60,
+    "prix": 2100,
+    "texte": "On le soulève pour saluer. Dessous, il reste toujours un noyau.",
+    "icone": { "forme": "chapeau", "couleurs": ["#A8152C", "#3A231B"], "ornement": "fleur" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "T": [25, 38], "victuailles": [62, 95], "levure": [6, 9] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-gateau-forestier",
+      "apparence": { "forme": "chapeau", "couleurs": ["#A8152C", "#3A231B"], "ornement": "fleur" }
+    }
+  },
+  {
+    "id": "manteau-de-mousse-au-chocolat",
+    "nom": "Manteau de Mousse au Chocolat",
+    "type": "equipement",
+    "niveau": 61,
+    "prix": 2100,
+    "texte": "Il tient chaud tant qu'on ne se lèche pas les manches. Il tient chaud dix minutes.",
+    "icone": { "forme": "cape", "couleurs": ["#A8152C", "#3A231B"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "T": [25, 39], "victuailles": [126, 193] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-gateau-forestier",
+      "apparence": { "forme": "cape", "couleurs": ["#A8152C", "#3A231B"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "medaille-en-chocolat",
+    "nom": "Médaille en Chocolat",
+    "type": "equipement",
+    "niveau": 59,
+    "prix": 2000,
+    "texte": "Elle récompense le quatrième. C'est aussi la seule qui se mange.",
+    "icone": { "forme": "medaille", "couleurs": ["#A8152C", "#3A231B"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "T": [24, 37], "victuailles": [61, 93], "coupDeMaitre": [2, 2] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-gateau-forestier"
+    }
+  },
+  {
+    "id": "noyau-dur",
+    "nom": "Noyau Dur",
+    "type": "equipement",
+    "niveau": 58,
+    "prix": 1990,
+    "texte": "Pour ceux qui restent quand il faut faire la vaisselle.",
+    "icone": { "forme": "anneau", "couleurs": ["#A8152C", "#3A231B"], "ornement": "epingle" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "T": [36, 55], "victuailles": [60, 92] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-gateau-forestier"
+    }
+  },
+  {
+    "id": "ceinture-de-buche-rond",
+    "nom": "Ceinture de Bûche-Rond",
+    "type": "equipement",
+    "niveau": 57,
+    "prix": 1940,
+    "texte": "Un cran par dessert. Il y a beaucoup de crans.",
+    "icone": { "forme": "ceinture", "couleurs": ["#A8152C", "#3A231B"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "T": [24, 36], "victuailles": [59, 91], "conservationT": [4, 6] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-gateau-forestier",
+      "apparence": { "forme": "ceinture", "couleurs": ["#A8152C", "#3A231B"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "chaussons-aux-cerises",
+    "nom": "Chaussons aux Cerises",
+    "type": "equipement",
+    "niveau": 56,
+    "prix": 1900,
+    "texte": "Tièdes, moelleux, et parfois un noyau. On apprend à marcher poliment.",
+    "icone": { "forme": "chaussons", "couleurs": ["#A8152C", "#3A231B"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "T": [23, 36], "victuailles": [58, 89], "fauxFuyant": [4, 6] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-gateau-forestier",
+      "apparence": { "forme": "chaussons", "couleurs": ["#A8152C", "#3A231B"], "motif": "pois" }
+    }
+  },
+  {
+    "id": "couvre-feu",
+    "nom": "Couvre-Feu",
+    "type": "equipement",
+    "niveau": 61,
+    "prix": 3200,
+    "texte": "À huit heures, il te descend tout seul sur les yeux.",
+    "icone": { "forme": "bonnet", "couleurs": ["#2A2230", "#B88A5A"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "F": [27, 42], "levure": [14, 21] },
+      "qualite": "boss",
+      "panoplie": "panoplie-comte-a-bon-compte",
+      "apparence": { "forme": "bonnet", "couleurs": ["#2A2230", "#B88A5A"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "cape-ou-pas-cape",
+    "nom": "Cape ou Pas Cape",
+    "type": "equipement",
+    "niveau": 61,
+    "prix": 3200,
+    "texte": "Cape de mordre un comte. Pas cape de dormir sans veilleuse.",
+    "icone": { "forme": "cape", "couleurs": ["#2A2230", "#B88A5A"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "F": [27, 42], "levure": [7, 11], "victuailles": [69, 105] },
+      "qualite": "boss",
+      "panoplie": "panoplie-comte-a-bon-compte",
+      "apparence": { "forme": "cape", "couleurs": ["#2A2230", "#B88A5A"], "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "med-ail",
+    "nom": "Méd-Ail",
+    "type": "equipement",
+    "niveau": 61,
+    "prix": 3200,
+    "texte": "Elle éloigne les vampires, puis le reste du monde.",
+    "icone": { "forme": "medaille", "couleurs": ["#2A2230", "#B88A5A"], "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "F": [27, 42], "levure": [7, 11], "coupDeMaitre": [2, 3] },
+      "qualite": "boss",
+      "panoplie": "panoplie-comte-a-bon-compte"
+    }
+  },
+  {
+    "id": "couteau-aux-dents-longues",
+    "nom": "Couteau aux Dents Longues",
+    "type": "equipement",
+    "niveau": 61,
+    "prix": 3200,
+    "texte": "Il a débuté au pain de mie. Il vise déjà la pièce montée.",
+    "icone": { "forme": "couteau", "couleurs": ["#2A2230", "#B88A5A"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "F": [41, 63], "levure": [7, 11] },
+      "qualite": "boss",
+      "panoplie": "panoplie-comte-a-bon-compte",
+      "apparence": { "forme": "couteau", "couleurs": ["#2A2230", "#B88A5A"] },
+      "outil": {
+        "famille": "couteau",
+        "attaque": {
+          "id": "couteau-aux-dents-longues.a-belles-dents",
+          "nom": "À belles dents",
+          "emplacement": 0,
+          "niveau": 61,
+          "element": "F",
+          "cm": 3,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 15,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "F", "puissance": 1.85 }],
+          "texte": "Il mord d'abord, il tranche ensuite. Question de politesse."
+        }
+      }
+    }
+  },
+  {
+    "id": "cerf-ise",
+    "nom": "Cerf-ise",
+    "type": "equipement",
+    "niveau": 60,
+    "prix": 1560,
+    "texte": "Ses bois fleurissent en avril et donnent trois kilos en juin. En juillet, il n'a que des amis.",
+    "icone": { "forme": "monture", "couleurs": ["#A8152C", "#3A231B"] },
+    "equipement": {
+      "emplacement": "monture",
+      "stats": { "fauxFuyant": [5, 8], "ouverture": [38, 57] },
+      "qualite": "soigne",
+      "monture": { "dessin": "cerf-ise", "vitesse": 1.6 }
+    }
+  },
+  {
+    "id": "petit-pot-de-beurre",
+    "nom": "Petit pot de beurre",
+    "texte": "« Ne pas entamer », de la main de Mère-Grand. Souligné trois fois.",
+    "type": "quete",
+    "niveau": 55,
+    "prix": 0,
+    "icone": { "forme": "beurre-motte", "couleurs": ["#F7DE8B", "#C9922E"] }
+  },
+  {
+    "id": "pain-aux-abois",
+    "nom": "Pain aux abois",
+    "texte": "Cuit au feu de bois, par quelqu'un de très pressé.",
+    "type": "consommable",
+    "niveau": 56,
+    "prix": 55,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#A8152C", "#F4EADF"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 99 }], "parCombat": 3 }
+  },
+  {
+    "id": "creme-de-nuit",
+    "nom": "Crème de nuit",
+    "texte": "On l'applique le soir, à la cuillère. Le matin, on a très bonne mine.",
+    "type": "consommable",
+    "niveau": 58,
+    "prix": 100,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#A8152C", "#F4EADF"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 417 }] }
+  },
+  {
+    "id": "civet-c-etait-a-refaire",
+    "nom": "Civet c'était à refaire",
+    "texte": "Je le referais. Avec un peu plus de carottes.",
+    "type": "consommable",
+    "niveau": 60,
+    "prix": 210,
+    "icone": { "forme": "tarte", "couleurs": ["#A8152C", "#F4EADF"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "coupDeMaitre", "valeur": 4, "minutes": 12 }] }
+  },
+  {
+    "id": "montre-a-gousse-d-ail",
+    "nom": "Montre à gousse d'ail",
+    "type": "equipement",
+    "niveau": 57,
+    "prix": 1460,
+    "texte": "Elle donne l'heure, et elle éloigne ceux qui la demandent.",
+    "icone": { "forme": "chaine", "couleurs": ["#A8152C", "#F4EADF"], "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "S": [21, 33], "ouverture": [54, 82], "conservationS": [4, 5] },
+      "qualite": "soigne",
+      "apparence": { "forme": "chaine", "couleurs": ["#A8152C", "#F4EADF"], "ornement": "medaillon" }
+    }
+  },
+  {
+    "id": "ciseau-de-mauvais-augure",
+    "nom": "Ciseau de mauvais augure",
+    "type": "equipement",
+    "niveau": 59,
+    "prix": 1530,
+    "texte": "Il grince trois fois avant de couper. Ça laisse le temps de changer d'avis.",
+    "icone": { "forme": "ciseau", "couleurs": ["#A8152C", "#F4EADF"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "C": [33, 51], "coupDeMaitre": [1, 2] },
+      "qualite": "soigne",
+      "apparence": { "forme": "ciseau", "couleurs": ["#A8152C", "#F4EADF"] },
+      "outil": {
+        "famille": "ciseau",
+        "attaque": {
+          "id": "ciseau-de-mauvais-augure.coup-de-ciseaux",
+          "nom": "Coup de ciseaux",
+          "emplacement": 0,
+          "niveau": 59,
+          "element": "C",
+          "cm": 3,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 15,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "C", "puissance": 1.7 }],
+          "texte": "Clic. C'était déjà fini."
+        }
+      }
+    }
+  }
+]

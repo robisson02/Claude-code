@@ -1,0 +1,29 @@
+[
+  {
+    "id": "panoplie-gateau-forestier",
+    "nom": "Panoplie du Gâteau Forestier",
+    "niveau": 61,
+    "pieces": [
+      "bigarreau-de-forme",
+      "manteau-de-mousse-au-chocolat",
+      "medaille-en-chocolat",
+      "noyau-dur",
+      "ceinture-de-buche-rond",
+      "chaussons-aux-cerises"
+    ],
+    "bonus": {
+      "2": { "T": 2, "victuailles": 6 },
+      "3": { "T": 5, "victuailles": 12 },
+      "4": { "T": 7, "victuailles": 17 },
+      "5": { "T": 9, "victuailles": 23 },
+      "6": { "T": 12, "victuailles": 29, "pas": 1 }
+    }
+  },
+  {
+    "id": "panoplie-comte-a-bon-compte",
+    "nom": "Panoplie du Comte à Bon Compte",
+    "niveau": 61,
+    "pieces": ["couvre-feu", "cape-ou-pas-cape", "med-ail", "couteau-aux-dents-longues"],
+    "bonus": { "2": { "F": 3, "levure": 1 }, "3": { "F": 6, "levure": 1 }, "4": { "F": 9, "levure": 2, "cm": 1 } }
+  }
+]

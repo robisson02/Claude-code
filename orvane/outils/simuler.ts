@@ -108,10 +108,11 @@ export function traverserDonjon(d: DonjonDef, r: Reglages): { reussite: number; 
 
 const nombre = (x: number): string => x.toFixed(1).replace('.', ',').padStart(4), pct = (x: number): string => `${Math.round(x * 100)} %`.padStart(5);
 const ligne = (nom: string, b: Bilan, c?: Cible, large = 30): string => `  ${nom.padEnd(large)} ${nombre(b.manches)} manches  ${pct(b.perdu)} perdues  ${pct(b.defaites)} de défaites${b.bloques ? `   (${b.bloques} bloqué${b.bloques > 1 ? 's' : ''})` : ''}${c ? `   ${juger(b, c).join(', ') || 'bien'}` : ''}`;
+const cibleDe = (niveau: number): Cible => (niveau <= FIN_DU_DEBUT ? CIBLE_DEBUT : CIBLE_GROUPE);
 const parCle = (l: readonly Mesure[], cle: 'classe' | 'groupe'): [string, Bilan][] => [...new Set(l.map(m => m[cle]))].map((x): [string, Bilan] => [x, bilan(l.filter(m => m[cle] === x))]);
 
 function direZone(z: ZoneDef, l: Mesure[], r: Reglages, detail: boolean): void {
-  const b = bilan(l), cible = r.brigade > 1 || r.niveau !== undefined ? undefined : z.niveaux![1] <= FIN_DU_DEBUT ? CIBLE_DEBUT : CIBLE_GROUPE;
+  const b = bilan(l), cible = r.brigade > 1 || r.niveau !== undefined ? undefined : cibleDe(z.niveaux![1]);
   if (!detail) { console.log(ligne(`${z.nom} (${z.niveaux!.join(' à ')})`, b, cible, 38)); return; }
   console.log(`\n== ${z.nom}, niveaux ${z.niveaux!.join(' à ')} : ${r.brigade > 1 ? `${r.brigade} artisans` : 'un artisan seul'}${r.niveau ? ` de niveau ${r.niveau}` : ', à niveau égal'}, ${b.n} combats ==`);
   console.log(ligne('en tout', b, cible));
@@ -155,7 +156,7 @@ if (lanceDirectement(import.meta)) {
     if (o.groupe) {
       const ids = o.groupe.split('+').flatMap(t => { const x = /^\s*(\S+?)(?:\s*[x×]\s*(\d+))?\s*$/.exec(t), id = x?.[1] ?? t.trim(); if (!D.existe('monstre', id)) sortir(`Aucun monstre « ${id} ».${suggestion(id, D.tout.monstres.map((y: MonstreDef) => y.id))}`); return Array.from({ length: Number(x?.[2] ?? 1) }, () => id); });
       const l = mesurerGroupe(ids, r);
-      console.log(ligne(`${lireGroupe(ids)}, ${brigade > 1 ? `${brigade} artisans` : 'seul'} de niveau ${l[0]!.niveau}`, bilan(l), brigade === 1 ? CIBLE_GROUPE : undefined, 50));
+      console.log(ligne(`${lireGroupe(ids)}, ${brigade > 1 ? `${brigade} artisans` : 'seul'} de niveau ${l[0]!.niveau}`, bilan(l), brigade === 1 ? cibleDe(l[0]!.niveau) : undefined, 50));
       sortie.push({ groupe: lireGroupe(ids), brigade, ...bilan(l) });
       continue;
     }

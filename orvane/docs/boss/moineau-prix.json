@@ -1,0 +1,28 @@
+{
+  "boss": {
+    "element": "S", "faible": "F", "famille": "oiseau", "comportement": "colle", "victuailles": 6, "degats": 3, "cm": 9, "pas": 3, "ouverture": 0.5, "rideau": 0.5, "fauxFuyant": 1,
+    "conservation": { "S": 15, "F": -15 },
+    "texte": "Un moineau dodu, au plumage impeccable, qui rêve de nicher sur la place du marché. Il a le bec tout petit et les idées très grandes, surtout le nid.",
+    "repliques": ["Cui ! C'est à moi, ça. Ça aussi.", "Je ne picore pas, je fais l'inventaire.", "Encore une brindille, et j'ouvre."],
+    "sorts": [
+      "Prise de bec | 3 cm : degats 1 | Il a toujours le dernier mot. C'est « cui ».",
+      "Prix cassé | 3 cm, 2-6 : degats 0.9 | Il casse les prix, et tu reçois les morceaux.",
+      "Vol dans les plumes | 4 cm, soi, rond 1 sans-centre, relance 2 : degats 1.1 + pousse 2 | Il te vole dans les plumes. Ce sont les siennes, mais ça compte."
+    ],
+    "gardes": [["produit-d-appeau", [0, 1, 1, 2]]],
+    "phases": [
+      ["Petit à petit", "Petit à petit, l'oiseau fait son prix !", "À chaque tour, il pose une brindille dans son nid : ses coups font 8 % de plus. Sème des miettes pour le distraire, ou défais le nid."],
+      ["Achat en gros", "Puisque c'est ça, j'achète en gros !", "Il pose deux brindilles par tour. Ne le laisse plus tranquille : miettes, nid, miettes, nid."]
+    ],
+    "conseils": [
+      "Sème tes miettes, puis écarte-toi de deux cases : il s'y pose en battant des ailes, et il ne fait rien d'autre de son tour.",
+      "Le bec plein, il encaisse 40 % de plus jusqu'à son tour suivant. Garde tes gros sorts pour ce moment-là.",
+      "Trois poignées de miettes, et il fait la sieste. C'est le bon moment pour défaire son nid."
+    ],
+    "defis": [
+      "Une miette dans chaque main | L'endormir deux fois à coups de miettes. | mecanique deux-siestes",
+      "Nid vide, cœur léger | Gagner quand il n'y a plus une brindille dans le nid. | mecanique nid-vide",
+      "Le temps d'un cui-cui | Gagner en huit manches au plus. | manches 8"
+    ]
+  }
+}

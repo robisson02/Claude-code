@@ -244,6 +244,7 @@
       "> Compte sur moi !",
       "> J'ai une fournée sur le feu."
     ],
+    "tot": "Tu sors à peine du four. Laisse-toi refroidir un peu.",
     "encours": "Sans tablier, pas de métier. Sans métier, pas de pain. Sans pain… non, je préfère ne pas finir cette phrase.",
     "etapes": [
       {
@@ -253,9 +254,9 @@
           "Vingt-six, vingt-sept… Tiens, une manche. Ça compte pour une moitié ? Bonjour ! Je pars faire le Tour d'Orvane. Dans cinq minutes !",
           "> Ton tablier est à l'envers.",
           "C'est pour aller plus vite : j'ai déjà le dos tourné. Regarde : des trous bien ronds, et une poudre grise qui brille. Qui a fait ça ?",
-          ">! Un Croque-Monsieur. | Il aurait laissé un mot d'excuse, et une serviette pliée.",
+          ">! Un Croque-Monsieur. | Il aurait laissé un mot d'excuse, et une serviette pliée. | C'est vrai qu'il est bien élevé.",
           "> Quelque chose qui a des ailes.",
-          ">! Un Grumeau. | Un Grumeau, ça bouche les trous. C'est même son seul talent.",
+          ">! Un Grumeau. | Un Grumeau, ça bouche les trous. C'est même son seul talent. | Je regarde mieux.",
           "Des ailes ! Et la poudre va vers la Chambre à Lever ! J'y cours ! (Il part du mauvais côté. Il revient. Il repart, encore plus vite, du mauvais côté.)",
           "> C'est par là ! … Bon. J'y vais."
         ]
@@ -325,6 +326,7 @@
         "> Je serai tes pieds.",
         "> Demande au laitier, il chante mieux que moi."
       ],
+      "tot": "Bientôt ! Pour l'instant, le plafond est trop haut pour toi ! Et toi, tu es trop bas pour lui !",
       "encours": "Alors ? C'était haut ? C'était long ? Ça faisait « hiiii » ?",
       "etapes": [
         { "faire": "voyager monte-plats", "texte": "Au Fourneau, prendre le monte-plats. Se souvenir de tout : c'est pour quelqu'un." },
@@ -334,7 +336,7 @@
           "texte": "Chercher la septième étoile du côté de la Grande Casserole, là où le ciel a un trou.",
           "dit": [
             "(Au bord de la Casserole, une petite étoile en sucre te tourne le dos. Elle brille un tout petit peu, exprès.)",
-            ">! Il manque quelqu'un, là-haut. | (Elle le sait. Elle s'éloigne de deux cases.)",
+            ">! Il manque quelqu'un, là-haut. | (Elle le sait. Elle s'éloigne de deux cases.) | (Se taire, et revenir plus doucement.)",
             "> (S'asseoir à côté, sans rien dire.)",
             "(Le lait frémit. Les îles passent, très lentement. Il ne se passe rien, et c'est long, et c'est bien.)",
             "> (Rester encore un peu.)",
@@ -349,7 +351,7 @@
           "texte": "Tout raconter à Ébauche-Bée. Avec les gestes.",
           "dit": [
             "Raconte ! Le monte-plats, ça monte comment ?",
-            ">! Tout seul ! | Tout seul ?! (Elle doit s'asseoir. Elle n'a pas de chaise. Elle est ravie quand même.) Et pour de vrai ?",
+            ">! Tout seul ! | Tout seul ?! (Elle doit s'asseoir. Elle n'a pas de chaise. Elle est ravie quand même.) Et pour de vrai ? | Pour de vrai, alors.",
             "> Avec une corde, une caisse et une clochette.",
             "Une clochette ! Et le toboggan ?",
             "> Ça glisse, ça sent le beurre, et ça fait « hiiii ».",
@@ -375,6 +377,7 @@
         "> Voyons ces sorts ! {ouvrir sorts}",
         "> Une recette à la fois."
       ],
+      "tot": "(Elle te pose sur la balance, et regarde l'aiguille.) Il te manque encore quelques grammes de métier.",
       "encours": "Pour comparer, il faut goûter deux fois. J'ai établi cette règle un jour de tarte.",
       "etapes": [
         {
@@ -384,7 +387,7 @@
       ],
       "rendue": [
         "Alors ? Laquelle avait le plus de goût ?",
-        ">! Le Grumeau. | Ce n'était pas dans les réponses. Je le note quand même. Et parmi les deux sorts ?",
+        ">! Le Grumeau. | Ce n'était pas dans les réponses. Je le note quand même. Et parmi les deux sorts ? | Ah, parmi les sorts !",
         "> La première. On n'oublie pas sa première.",
         "> La petite sœur. Elle a du caractère.",
         "(Elle pose ta réponse sur la balance. Pile au milieu.) C'est juste. Le goût, c'est toujours juste. Et retiens ceci : « pâte », dans un autre ordre, ça fait « tape ».",
@@ -403,6 +406,7 @@
         "> Je serai la politesse même.",
         "> Je le laisse dormir encore un peu."
       ],
+      "tot": "Pas encore : tu lèves. On n'enfourne pas une pâte qu'on a pressée.",
       "encours": "Avec des manières, j'ai dit. Et essuie tes pieds : c'est du cuivre.",
       "etapes": [
         {
@@ -410,9 +414,9 @@
           "texte": "Descendre au Moule, par le Grand Chariot ou par le toboggan, et demander poliment à réveiller le Grand Moule.",
           "dit": [
             "(Il soulève son chapeau.) Monsieur dort. Puis-je savoir comment vous comptez le réveiller ?",
-            ">! En tapant dessus avec une louche. | (Il remet son chapeau, très lentement.) Je n'ai rien entendu. Reprenons.",
+            ">! En tapant dessus avec une louche. | (Il remet son chapeau, très lentement.) Je n'ai rien entendu. Reprenons. | (Ranger la louche.)",
             "> Avec trois petits coups, et un « s'il te plaît ».",
-            ">! En criant « au feu ! » | Pour un moule, c'est une bonne nouvelle. Il sourirait, et il se rendormirait.",
+            ">! En criant « au feu ! » | Pour un moule, c'est une bonne nouvelle. Il sourirait, et il se rendormirait. | Moins fort, alors.",
             "(Toc, toc, toc. Un gros œil de cuivre s'ouvre. Une odeur de beurre aussi.) Monsieur vous trouve très bien. Monsieur préchauffe. Comptez trois combats.",
             "> Trois combats ? Ce n'est pas une durée.",
             "C'est plus exact que « environ une heure ».",

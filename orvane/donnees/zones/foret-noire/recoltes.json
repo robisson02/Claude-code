@@ -1,0 +1,42 @@
+[
+  {
+    "id": "cerisier-porte-guigne",
+    "nom": "Cerisier porte-guigne",
+    "metier": "cueilleur",
+    "niveau": 56,
+    "objet": "guigne-noire",
+    "dessin": "cerisier-porte-guigne",
+    "repousse": 280,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "truites-bien-cuites",
+    "nom": "Truites bien cuites",
+    "metier": "pecheur",
+    "niveau": 57,
+    "objet": "truite-au-kirsch",
+    "dessin": "truites-bien-cuites",
+    "repousse": 280,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "peut-hetre",
+    "nom": "Peut-hêtre",
+    "metier": "bucheron",
+    "niveau": 58,
+    "objet": "buche-de-peut-hetre",
+    "dessin": "peut-hetre",
+    "repousse": 280,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "filon-de-pepites",
+    "nom": "Filon de pépites",
+    "metier": "saunier",
+    "niveau": 60,
+    "objet": "pepite-de-chocolat",
+    "dessin": "filon-de-pepites",
+    "repousse": 290,
+    "quantite": [1, 3]
+  }
+]

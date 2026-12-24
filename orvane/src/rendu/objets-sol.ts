@@ -61,7 +61,7 @@ function aspectDe(o: ObjetAuSol, pourAllies: boolean, pourEnnemis: boolean): Asp
     if (a) return mots.startsWith('danger') && a.habit.genre !== 'danger' ? { ...a, habit: { ...a.habit, trait: ROUGE, alphaTrait: 1, variante: 'dents' } } : a;
     return hostile && o.effets.length ? DANGER : { habit: INFO };
   }
-  const teinte = hostile ? ROUGE : pourAllies && !pourEnnemis ? VERT : TEINTES[o.element], dents = hostile ? { variante: 'dents' as const } : {};
+  const teinte = hostile ? ROUGE : chezNous && pourAllies && !pourEnnemis ? VERT : TEINTES[o.element], dents = hostile ? { variante: 'dents' as const } : {};
   switch (o.quoi) {
     case 'nappe': { const m = MATIERES[o.element]; return { ...m, habit: { ...m.habit, ...dents, ...(hostile || teinte === VERT ? { trait: teinte } : {}), alpha: o.cases.length > 45 ? 0.6 : 1, alphaTrait: o.cases.length > 45 ? 0.75 : 1 } }; }
     case 'piege': return { habit: portee(teinte, 0.72), objet: { dessin: 'plat', taille: 37 } };
@@ -72,7 +72,7 @@ function aspectDe(o: ObjetAuSol, pourAllies: boolean, pourEnnemis: boolean): Asp
 }
 
 // --- Une chose à l'écran ----------------------------------------------------------------------------------------------------------
-interface Chose extends Etalage, Compte { cle: string; region: Region; habit: Habit; foyer: Foyer | null; bibelots: Bibelot[]; chiffre: number; pop: number; presence: number; /** Où en est l'étalement, puis le retrait. */ etale: number; front: number; part: boolean; plein: number; vise: number; force: number }
+interface Chose extends Etalage, Compte { cle: string; /** Ce qui décide du dessin : s'il change, on redessine sur place. */ empreinte: string; region: Region; habit: Habit; foyer: Foyer | null; bibelots: Bibelot[]; chiffre: number; pop: number; presence: number; /** Où en est l'étalement, puis le retrait. */ etale: number; front: number; part: boolean; plein: number; vise: number; force: number }
 class Cases extends Tapis {
   constructor(vue: VueCarte, private readonly choses: readonly Chose[]) { super(vue.scene, PLAN.calques + 0.6); }
   protected habiller(p: Pinceau): void { for (let i = 0; i < this.choses.length; i++) { const c = this.choses[i]!; p.region(c.region, c.habit, c.etale, c.plein); } }
@@ -98,14 +98,21 @@ export class ObjetsAuSol {
     // Une nappe qui soigne les uns et gêne les autres vient en deux objets jumeaux : un seul dessin
     const vus = new Map<string, { o: ObjetAuSol; allies: boolean; ennemis: boolean }>();
     for (const o of objets) {
+      if (o.quoi === 'ustensile' && !o.zone?.taille) continue; // il est déjà là, en pion
       const cle = o.quoi === 'nappe' ? `${o.poseur}|${o.sortId}|${o.case}|${o.cases.length}` : o.id, d = vus.get(cle);
       if (d) { d.allies ||= o.touche === 'allies'; d.ennemis ||= o.touche !== 'allies'; if (o.reste > d.o.reste) d.o = o; } else vus.set(cle, { o, allies: o.touche === 'allies', ennemis: o.touche !== 'allies' });
     }
     for (const c of this.choses) if (!c.part && !vus.has(c.cle)) this.enlever(c);
     for (const [cle, { o, allies, ennemis }] of vus) {
-      let c = this.choses.find(q => q.cle === cle && !q.part);
-      const compte = o.quoi === 'fournee' || o.quoi === 'graine' ? Math.max(1, o.reste) : 0;
-      if (!c) this.choses.push((c = this.creer(cle, o, aspectDe(o, allies, ennemis), compte)));
+      const i = this.choses.findIndex(q => q.cle === cle && !q.part), compte = o.quoi === 'fournee' || o.quoi === 'graine' ? Math.max(1, o.reste) : 0;
+      const empreinte = `${o.case}|${o.cases.length}|${o.element}|${o.aspect}|${o.zone?.forme}${o.zone?.taille}|${allies}${ennemis}|${o.entite}`;
+      let c = this.choses[i];
+      if (c?.empreinte !== empreinte) {
+        // Nouveau, ou mieux connu qu'à sa pose : on reprend le dessin là où il en est
+        const avant = c; c = this.creer(cle, empreinte, o, aspectDe(o, allies, ennemis), compte);
+        if (!avant) this.choses.push(c);
+        else { if (avant.foyer) this.lueurs.foyers.delete(avant.foyer); c.presence = avant.presence; c.plein = avant.plein; c.pop = avant.pop; if (avant.region.n === c.region.n) { c.etale = avant.etale; c.front = avant.front; } this.choses[i] = c; }
+      }
       if (c.chiffre !== compte) { c.chiffre = compte; c.pop = 1; }
       // À son dernier tour, une nappe se rétracte : elle s'épuise
       c.vise = o.quoi === 'nappe' && o.tours > 1 && o.reste <= 1 ? 0.76 : 1;
@@ -114,7 +121,7 @@ export class ObjetsAuSol {
     this.montrer();
   }
 
-  private creer(cle: string, o: ObjetAuSol, a: Aspect, chiffre: number): Chose {
+  private creer(cle: string, empreinte: string, o: ObjetAuSol, a: Aspect, chiffre: number): Chose {
     const v = this.vue, cases = o.quoi === 'nappe' || o.quoi === 'case-speciale' ? (o.cases.length ? o.cases : [o.case]) : this.atteintes(o), p = v.point(o.case), region = new Region(cases, o.case, c => v.point(c));
     const bibelots: Bibelot[] = [], plus = SEMIS_MAX[this.reduit ? 'basse' : v.options.qualite], total = (a.semis ?? []).reduce((s, q) => s + q.part, 0) * cases.length, k = total > plus ? plus / total : 1;
     let g = o.case[0] * 7 + o.case[1] * 13;
@@ -130,7 +137,7 @@ export class ObjetsAuSol {
     }
     const foyer: Foyer | null = a.foyer ? { x: p.x, y: p.y, rayon: 74 + 34 * (o.quoi === 'fournee' ? 0 : region.portee), teinte: a.foyer.teinte, force: 0 } : null;
     if (foyer) this.lueurs.foyers.add(foyer);
-    return { cle, region, habit: a.habit, foyer, bibelots, x: p.x + 17, y: p.y + 7, chiffre, teinte: a.habit.trait, pop: 0, presence: 0, etale: 0, front: 0, part: false, plein: 1, vise: 1, force: a.foyer?.force ?? 0 };
+    return { cle, empreinte, region, habit: a.habit, foyer, bibelots, x: p.x + 17, y: p.y + 7, chiffre, teinte: a.habit.trait, pop: 0, presence: 0, etale: 0, front: 0, part: false, plein: 1, vise: 1, force: a.foyer?.force ?? 0 };
   }
   /** Les cases que touchera une chose à retardement. Sa propre case compte toujours : on la voit d'un seul tenant. */
   private atteintes(o: ObjetAuSol): Case[] {

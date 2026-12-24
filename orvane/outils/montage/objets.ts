@@ -2,7 +2,7 @@
 import type { Element, Plage } from '../../src/types/commun';
 import type { ApparenceObjet, ButinDef, CaracBonus, CaracObjet, EffetConso, EmplacementObjet, ObjetDef, SortDef } from '../../src/types/contenu';
 import {
-  budgetPieces, budgetVise, composer, composerPanoplie, NIVEAU_RARES, PART_PANOPLIE, poidsDe, POIDS, prix, PRIX, type Qualite
+  bonusVise, budgetPieces, budgetVise, composer, composerPanoplie, NIVEAU_RARES, PART_PANOPLIE, poidsDe, POIDS, prix, PRIX, type Qualite
 } from '../lib/budget';
 import { FAMILLES_OUTILS, FORMES_EQUIPEMENT, ICONES, MOTIFS, ORNEMENTS } from '../lib/catalogue';
 import type { PanoplieCasting } from '../lib/casting';
@@ -231,15 +231,16 @@ function monterPanoplie(a: Atelier, k: PanoplieCasting, f: FichePanoplie | undef
     }));
   }
   if (pieces.length < 2) return;
-  // Le bonus complet vaut le quart des pièces ; dès qu'il peut payer un Pas (zone) ou un CM (boss), il le donne.
+  // Le bonus complet vaut le quart des pièces. Une panoplie de zone donne un Pas dès qu'elle peut le payer ; celle d'un boss donne
+  // un CM dès le niveau 40, quitte à dépasser : c'est sa vraie récompense, et les monstres de ces niveaux comptent dessus.
   const niveau = Math.max(...pieces.map(o => o.niveau)), vise = budgetPieces(pieces) * PART_PANOPLIE, prefere: CaracObjet = boss ? 'cm' : 'pas';
-  const plus = f.plus !== undefined ? lirePlus(a, f.plus, `${champ}.plus`, niveau) : niveau >= NIVEAU_RARES && POIDS[prefere] <= vise * 1.05 ? prefere : null;
+  const plus = f.plus !== undefined ? lirePlus(a, f.plus, `${champ}.plus`, niveau) : niveau >= NIVEAU_RARES && (boss || POIDS[prefere] <= vise * 1.05) ? prefere : null;
   const parts: Profil = {};
   for (const [c, v] of Object.entries(f.profil)) if (!RARES.includes(c as CaracObjet)) parts[c] = v;
   let bonus = composerPanoplie(pieces, parts);
   if (plus) {
     // Le +1 arrive avec la dernière pièce ; les autres lignes montent doucement avant lui.
-    const douce = Math.max(vise * 0.18, vise - POIDS[plus]) / vise;
+    const douce = (bonusVise(pieces, plus) - POIDS[plus]) / vise;
     bonus = Object.fromEntries(Object.entries(bonus).map(([n, l]) => [n, Object.fromEntries(Object.entries(l).map(([c, v]) => [c, Math.max(1, Math.round(v * douce * 1.0))]))])) as typeof bonus;
     bonus[pieces.length] = { ...bonus[pieces.length], [plus]: 1 };
   }

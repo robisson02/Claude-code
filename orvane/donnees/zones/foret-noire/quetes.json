@@ -1,0 +1,154 @@
+[
+  {
+    "id": "pour-des-queues-de-cerises",
+    "nom": "Pour des queues de cerises",
+    "type": "principale",
+    "zone": "foret-noire",
+    "niveau": 55,
+    "donneur": "petit-chapon-rouge",
+    "prealables": [{ "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "faite" }],
+    "resume": "Les cueilleurs de Bedaine-Bedaine ont cueilli tout l'été, et on les a payés en queues de cerises. Mère-Grand saurait quoi faire. Va la voir, avec sa galette. Et surtout, ne parle à personne.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Porter la galette à travers Les Mille-Feuilles Mortes, sans parler aux inconnus ni entamer le petit pot de beurre. Deux Citrouilles-garous réclament la part du loup : ne pas la leur donner.",
+        "objectifs": [
+          { "type": "visiter", "carte": "foret-noire.mille-feuilles-mortes" },
+          { "type": "tuer", "monstre": "citrouille-garou", "n": 2 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Frapper chez la Mère-Grand, au Bois Gourmand. Elle a une drôle de voix, un drôle de bonnet, et de très, très grands rayons.",
+        "objectifs": [
+          { "type": "visiter", "carte": "foret-noire.bois-gourmand" },
+          { "type": "tuer", "monstre": "tete-de-gondole", "n": 1 }
+        ]
+      },
+      {
+        "id": "e3",
+        "texte": "Sous l'oreiller, un bon de livraison : « 1 Mère-Grand, 1 apprenti, même carton. À mettre bien en vue. » Monter à La Cerise sur le Gâteau, et chercher à côté de la cerise.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-foret-noire" }],
+        "dialogue": "pour-des-queues-de-cerises.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Il reste quelqu'un au fond du carton. Quelqu'un de vexé. Lui donner sa galette, et regarder la forêt avec elle.",
+        "objectifs": [{ "type": "parler", "pnj": "mere-grand" }],
+        "dialogue": "pour-des-queues-de-cerises.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "À Ça-Sent-le-Sapin, donner le petit pot de beurre à Igor Gonzola, de la part de Mère-Grand. Il comprendra. Ensuite, lui emprunter son pied-de-biche.",
+        "objectifs": [{ "type": "rapporter", "objet": "petit-pot-de-beurre", "n": 1, "a": "igor-gonzola" }],
+        "dialogue": "pour-des-queues-de-cerises.e5"
+      },
+      {
+        "id": "e6",
+        "texte": "Entrer au Château des Fins de Série, et ouvrir les volets au nez du Nozfératu.",
+        "objectifs": [{ "type": "donjon", "donjon": "chateau-des-fins-de-serie" }]
+      },
+      {
+        "id": "e7",
+        "texte": "Retourne voir le Petit Chapon Rouge.",
+        "objectifs": [{ "type": "parler", "pnj": "petit-chapon-rouge" }],
+        "dialogue": "pour-des-queues-de-cerises.e7"
+      }
+    ],
+    "recompenses": {
+      "xp": 21950,
+      "ble": 780,
+      "choix": [
+        { "objet": "bigarreau-de-forme", "n": 1 },
+        { "objet": "medaille-en-chocolat", "n": 1 },
+        { "objet": "chaussons-aux-cerises", "n": 1 }
+      ]
+    },
+    "chapitre": 9
+  },
+  {
+    "id": "la-greve-des-coucous",
+    "nom": "La grève des coucous",
+    "type": "secondaire",
+    "zone": "foret-noire",
+    "niveau": 56,
+    "donneur": "justin-copeau",
+    "prealables": [],
+    "resume": "Les coucous de Justin Copeau sonnent quand ça leur chante, et ça leur chante à trois heures du matin. Va négocier avec leur meneur, un Coucoulis très remonté.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Trouver le meneur à La Coulée Douce, et lui demander ce qu'il veut. Poliment : il est très remonté.",
+        "objectifs": [{ "type": "parler", "pnj": "meneur-des-coucous" }],
+        "dialogue": "la-greve-des-coucous.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Se lever à trois heures du matin. Attendre les cartons à La Coulée Douce avec le meneur, et arrêter les trois Marges-Arrière qui les livrent à reculons.",
+        "objectifs": [{ "type": "tuer", "monstre": "marge-arriere", "n": 3 }]
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter un des cartons à Justin Copeau. Il est tiède, il ne pèse rien, et un rai de lumière passe sous le rabat.",
+        "objectifs": [{ "type": "parler", "pnj": "justin-copeau" }],
+        "dialogue": "la-greve-des-coucous.e3"
+      }
+    ],
+    "recompenses": { "xp": 6000, "ble": 210, "objets": [{ "objet": "pain-aux-abois", "n": 3 }] }
+  },
+  {
+    "id": "il-en-manque-une",
+    "nom": "Il en manque une",
+    "type": "secondaire",
+    "zone": "foret-noire",
+    "niveau": 60,
+    "donneur": "marc-assin",
+    "prealables": [],
+    "resume": "Marc Assin compte les feuilles des Mille-Feuilles Mortes, et il en manque toujours une pour arriver à mille. Il sait très bien où elle est. Ce qu'il ne sait pas faire, c'est y aller doucement.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "À La Clairière-de-Lune, tendre un panier de cinq Guignes noires au cerf en fleurs. Sans bouger, sans parler, et surtout sans éternuer.",
+        "objectifs": [{ "type": "rapporter", "objet": "guigne-noire", "n": 5, "a": "cerf-de-lune" }],
+        "dialogue": "il-en-manque-une.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Ramener le cerf et sa feuille aux Mille-Feuilles Mortes. Prévenir Marc Assin de loin. De très loin.",
+        "objectifs": [{ "type": "parler", "pnj": "marc-assin" }],
+        "dialogue": "il-en-manque-une.e2"
+      }
+    ],
+    "recompenses": { "xp": 6000, "ble": 205, "objets": [{ "objet": "creme-de-nuit", "n": 2 }] }
+  },
+  {
+    "id": "suivre-les-miettes",
+    "nom": "Suivre les miettes",
+    "type": "secondaire",
+    "zone": "foret-noire",
+    "niveau": 58,
+    "donneur": "bretzel",
+    "prealables": [],
+    "resume": "Son frère Hansel est parti dans le bois en semant des bretzels pour retrouver son chemin, et les Écœureuils ont suivi derrière. Ramène-le avant qu'il ne tombe sur une maison encore plus appétissante que la sienne.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Suivre le chemin de bretzels, et reprendre à trois Écœureuils les morceaux qu'ils ont ramassés. Ils veulent bien les rendre, mais avec de la crème.",
+        "objectifs": [{ "type": "tuer", "monstre": "ecoeureuil", "n": 3 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Le chemin fait une boucle, une deuxième boucle, un nœud, et ressort au Sous-Bois de Chantilly. Quelqu'un est assis au bout.",
+        "objectifs": [{ "type": "parler", "pnj": "hansel" }],
+        "dialogue": "suivre-les-miettes.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Retourner chez Bretzel. Pas trop vite : ils ont trois jours à rattraper.",
+        "objectifs": [{ "type": "parler", "pnj": "bretzel" }],
+        "dialogue": "suivre-les-miettes.e3"
+      }
+    ],
+    "recompenses": { "xp": 6000, "ble": 210, "objets": [{ "objet": "civet-c-etait-a-refaire", "n": 2 }] }
+  }
+]

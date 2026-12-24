@@ -61,17 +61,17 @@
       {
         "id": "dit-2-non-1",
         "texte": "C'est Colette. Même toute petite, elle faisait déjà « cling ».",
-        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit-2" }]
+        "reponses": [{ "texte": "Je réécoute.", "vers": "dit-2" }]
       },
       {
         "id": "dit-2-non-2",
         "texte": "Ça, c'est Lucien. Il s'est assis dessus. On évite d'en parler devant lui.",
-        "reponses": [{ "texte": "Voyons…", "vers": "dit-2" }]
+        "reponses": [{ "texte": "Je réécoute. Discrètement.", "vers": "dit-2" }]
       },
       {
         "id": "attend",
         "texte": "Il m'en faut trois. (Il lève trois doigts. Cent vingt moutons regardent leurs sabots, bien embêtés. Le cent vingt et unième y arrive très bien.)",
-        "reponses": [{ "texte": "Encore un peu de patience." }]
+        "reponses": [{ "texte": "J'y retourne." }]
       }
     ]
   },
@@ -110,7 +110,7 @@
       {
         "id": "dit-2-non-1",
         "texte": "(Il fait grand jour. Un mouton finit de mâcher ton lacet.) … On recommence ?",
-        "reponses": [{ "texte": "Je réessaie.", "vers": "dit-2" }]
+        "reponses": [{ "texte": "(Se rasseoir dans l'herbe, un seul lacet au pied.)", "vers": "dit-2" }]
       }
     ]
   },
@@ -207,7 +207,7 @@
       {
         "id": "dit-non-1",
         "texte": "(Il s'écarte encore un peu. Il a l'habitude.)",
-        "reponses": [{ "texte": "Voyons…", "vers": "dit" }]
+        "reponses": [{ "texte": "(Revenir sur ses pas, un peu honteusement.)", "vers": "dit" }]
       }
     ]
   },
@@ -247,7 +247,7 @@
       {
         "id": "dit-non-1",
         "texte": "(Toute la file s'arrête de mâcher.) … Je n'ai rien entendu. Eux non plus. Reprenons.",
-        "reponses": [{ "texte": "Je réessaie.", "vers": "dit" }]
+        "reponses": [{ "texte": "(Laisser passer un mouton d'ange.)", "vers": "dit" }]
       }
     ]
   },
@@ -281,7 +281,7 @@
       {
         "id": "dit-2-non-1",
         "texte": "(Elle commence à dérouler, sans discuter. Elle grelotte en silence, pour ne pas déranger.)",
-        "reponses": [{ "texte": "Je réessaie.", "vers": "dit-2" }]
+        "reponses": [{ "texte": "Attends, attends. Tu disais ?", "vers": "dit-2" }]
       }
     ]
   },
@@ -362,7 +362,7 @@
       {
         "id": "dit-non-1",
         "texte": "(Au dernier rang, quelqu'un arrête de mâcher.) … Un quoi ? Il y a du vent, je n'ai pas bien entendu.",
-        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit" }]
+        "reponses": [{ "texte": "Il y a beaucoup de vent.", "vers": "dit" }]
       }
     ]
   },
@@ -433,7 +433,7 @@
       {
         "id": "dit-non-1",
         "texte": "(Elle l'attrape au vol, d'une patte, sans te quitter des yeux. Pas une goutte ne tombe. Elle te la rend.) Reprenons.",
-        "reponses": [{ "texte": "Voyons…", "vers": "dit" }]
+        "reponses": [{ "texte": "(Reprendre la tarte, et contenance.)", "vers": "dit" }]
       },
       {
         "id": "attend",
@@ -470,12 +470,12 @@
       },
       {
         "id": "plus-tard",
-        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Petit à petit, l'oiseau fait son prix » (Grand-Étal).",
+        "texte": "Des moutons, et il y en a un de trop. Mais vous-même, vous n'avez pas encore votre compte. Commençons par le vôtre. (Après « Petit à petit, l'oiseau fait son prix », Grand-Étal.)",
         "reponses": [{ "texte": "À bientôt !" }]
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 10, on en reparlera.",
+        "texte": "Des moutons, et il y en a un de trop. Mais vous-même, vous n'avez pas encore votre compte. Commençons par le vôtre. (Au niveau 10.)",
         "reponses": [{ "texte": "Je file." }]
       },
       {
@@ -494,26 +494,20 @@
         "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Saluer, le dos bien droit.)" }]
       },
       {
-        "id": "bavardage-3",
-        "texte": "Des moutons, et il y en a un de trop. Mais on vous attend à Grand-Étal, pour une affaire d'oiseau. Or on ne commence pas deux comptes à la fois. Finissez le vôtre.",
-        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Saluer, le dos bien droit.)" }]
-      },
-      {
         "id": "suite",
         "texte": "Autre chose ?",
         "reponses": [
           {
             "texte": "Que comptez-vous ?",
+            "vers": "offre",
             "condition": {
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "jamais" },
                 { "type": "niveau", "min": 10 },
-                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" },
                 { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
               ]
-            },
-            "vers": "offre"
+            }
           },
           {
             "texte": "Que comptez-vous ?",
@@ -525,8 +519,7 @@
                 {
                   "type": "non",
                   "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
-                },
-                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+                }
               ]
             }
           },
@@ -538,21 +531,12 @@
               "conditions": [
                 { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "jamais" },
                 { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" },
-                { "type": "non", "condition": { "type": "niveau", "min": 10 } },
-                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+                { "type": "non", "condition": { "type": "niveau", "min": 10 } }
               ]
             }
           },
           { "texte": "Vous ne plaisantez jamais ?", "vers": "bavardage-1" },
           { "texte": "Vous connaissez Mère Fournil ?", "vers": "bavardage-2" },
-          {
-            "texte": "Que comptez-vous ?",
-            "condition": {
-              "type": "non",
-              "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
-            },
-            "vers": "bavardage-3"
-          },
           { "texte": "(Saluer, le dos bien droit.)" }
         ]
       },
@@ -562,14 +546,6 @@
         "reponses": [
           { "texte": "Vous ne plaisantez jamais ?", "vers": "bavardage-1" },
           { "texte": "Vous connaissez Mère Fournil ?", "vers": "bavardage-2" },
-          {
-            "texte": "Que comptez-vous ?",
-            "condition": {
-              "type": "non",
-              "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
-            },
-            "vers": "bavardage-3"
-          },
           { "texte": "(Saluer, le dos bien droit.)" }
         ]
       },
@@ -579,16 +555,15 @@
         "reponses": [
           {
             "texte": "Que comptez-vous ?",
+            "vers": "offre",
             "condition": {
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "jamais" },
                 { "type": "niveau", "min": 10 },
-                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" },
                 { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
               ]
-            },
-            "vers": "offre"
+            }
           },
           {
             "texte": "Que comptez-vous ?",
@@ -600,8 +575,7 @@
                 {
                   "type": "non",
                   "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
-                },
-                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+                }
               ]
             }
           },
@@ -613,21 +587,12 @@
               "conditions": [
                 { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "jamais" },
                 { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" },
-                { "type": "non", "condition": { "type": "niveau", "min": 10 } },
-                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+                { "type": "non", "condition": { "type": "niveau", "min": 10 } }
               ]
             }
           },
           { "texte": "Vous ne plaisantez jamais ?", "vers": "bavardage-1" },
           { "texte": "Vous connaissez Mère Fournil ?", "vers": "bavardage-2" },
-          {
-            "texte": "Que comptez-vous ?",
-            "condition": {
-              "type": "non",
-              "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
-            },
-            "vers": "bavardage-3"
-          },
           { "texte": "(Saluer, le dos bien droit.)" }
         ]
       },
@@ -637,16 +602,15 @@
         "reponses": [
           {
             "texte": "Que comptez-vous ?",
+            "vers": "offre",
             "condition": {
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "jamais" },
                 { "type": "niveau", "min": 10 },
-                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" },
                 { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
               ]
-            },
-            "vers": "offre"
+            }
           },
           {
             "texte": "Que comptez-vous ?",
@@ -658,8 +622,7 @@
                 {
                   "type": "non",
                   "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
-                },
-                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+                }
               ]
             }
           },
@@ -671,21 +634,12 @@
               "conditions": [
                 { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "jamais" },
                 { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" },
-                { "type": "non", "condition": { "type": "niveau", "min": 10 } },
-                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+                { "type": "non", "condition": { "type": "niveau", "min": 10 } }
               ]
             }
           },
           { "texte": "Vous ne plaisantez jamais ?", "vers": "bavardage-1" },
           { "texte": "Vous connaissez Mère Fournil ?", "vers": "bavardage-2" },
-          {
-            "texte": "Que comptez-vous ?",
-            "condition": {
-              "type": "non",
-              "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
-            },
-            "vers": "bavardage-3"
-          },
           { "texte": "(Saluer, le dos bien droit.)" }
         ]
       }
@@ -717,7 +671,7 @@
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 14, on en reparlera.",
+        "texte": "Pas encore. Si je te le dis maintenant, tu vas te retourner. Et si tu te retournes, ils se retournent tous. (Au niveau 14.)",
         "reponses": [{ "texte": "Je file." }]
       },
       {
@@ -876,7 +830,7 @@
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 12, on en reparlera.",
+        "texte": "(Il te mesure du regard, une épaule après l'autre.) Pas encore. Il te manque quelques rangs. (Au niveau 12.)",
         "reponses": [{ "texte": "Bonne journée !" }]
       },
       {
@@ -1024,7 +978,7 @@
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 16, on en reparlera.",
+        "texte": "(Elle te soupèse, un œil fermé.) Pas encore, il te manque une pincée. … Et un grain. (Au niveau 16.)",
         "reponses": [{ "texte": "À bientôt !" }]
       },
       {
@@ -1173,7 +1127,7 @@
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 11, on en reparlera.",
+        "texte": "C'est encore trop t… (Il bâille.) …ôt. Même pour aller se coucher. (Au niveau 11.)",
         "reponses": [{ "texte": "Je file." }]
       },
       {
@@ -1301,7 +1255,7 @@
       {
         "id": "accueil",
         "texte": "(Il avance à quatre pattes, le nez dans l'herbe, avec beaucoup de méthode, et à reculons.)",
-        "reponses": [{ "texte": "Bonne journée !" }]
+        "reponses": [{ "texte": "(Le laisser reculer.)" }]
       }
     ]
   },
@@ -1319,22 +1273,26 @@
   {
     "id": "dernier-de-la-file.dialogue",
     "entrees": [{ "noeud": "accueil" }],
-    "noeuds": [{ "id": "accueil", "texte": "(Il s'écarte pour te laisser passer.)", "reponses": [{ "texte": "À bientôt !" }] }]
+    "noeuds": [
+      { "id": "accueil", "texte": "(Il s'écarte pour te laisser passer.)", "reponses": [{ "texte": "(Ne pas oser passer.)" }] }
+    ]
   },
   {
     "id": "aigrette-frileuse.dialogue",
     "entrees": [{ "noeud": "accueil" }],
-    "noeuds": [{ "id": "accueil", "texte": "(Elle renifle avec beaucoup d'élégance.)", "reponses": [{ "texte": "Je file." }] }]
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Elle renifle avec beaucoup d'élégance.)",
+        "reponses": [{ "texte": "(Renifler aussi, mais moins bien.)" }]
+      }
+    ]
   },
   {
     "id": "un-mouton.dialogue",
     "entrees": [{ "noeud": "accueil" }],
     "noeuds": [
-      {
-        "id": "accueil",
-        "texte": "Bêêê. (Un temps.) C'était bien, ou je recommence ?",
-        "reponses": [{ "texte": "Bonne journée !" }]
-      }
+      { "id": "accueil", "texte": "Bêêê. (Un temps.) C'était bien, ou je recommence ?", "reponses": [{ "texte": "Bêêê." }] }
     ]
   },
   {
@@ -1344,7 +1302,7 @@
       {
         "id": "accueil",
         "texte": "(Une averse passe. Tout le troupeau lève la tête vers le ciel. Personne ne se tourne vers lui.) … Bêêê. (C'est un très grand « bêêê ».)",
-        "reponses": [{ "texte": "Je file." }]
+        "reponses": [{ "texte": "(Regarder la pluie, comme tout le monde.)" }]
       }
     ]
   }

@@ -87,5 +87,22 @@ export function construire(fichiers: Fichiers): Contenu {
     for (const s of d.salles) c.cartes.set(s.carte.id, { carte: s.carte, zone: d.zone });
     c.cartes.set(d.sallesBoss.id, { carte: d.sallesBoss, zone: d.zone });
   }
+  enjamber(c);
   return c;
+}
+
+/**
+ * Un pays pas encore écrit ne doit jamais arrêter l'aventure : le chemin qui y mène continue jusqu'au village du pays suivant (par niveau),
+ * et une quête qui attendait une de ses quêtes n'attend plus. Dès que le pays existe, rien de tout cela ne s'applique.
+ */
+function enjamber(c: Contenu): void {
+  const pays = [...c.zones.values()].filter(z => z.niveaux).sort((a, b) => a.niveaux![0] - b.niveaux![0]);
+  for (const z of c.zones.values()) {
+    if (!z.passages.some(p => !c.cartes.has(p.vers))) continue;
+    const village = pays.find(x => z.niveaux && x.niveaux![0] > z.niveaux[0])?.cartes.find(k => k.role === 'village')?.id;
+    if (village) c.zones.set(z.id, { ...z, passages: z.passages.map(p => (c.cartes.has(p.vers) ? p : { ...p, vers: village, texte: 'En route pour un nouveau pays ! Tiens bien ta toque.' })) });
+  }
+  for (const q of c.quetes.values()) {
+    if (q.prealables.some(k => k.type === 'quete' && !c.quetes.has(k.quete))) c.quetes.set(q.id, { ...q, prealables: q.prealables.filter(k => k.type !== 'quete' || c.quetes.has(k.quete)) });
+  }
 }

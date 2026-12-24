@@ -1,0 +1,78 @@
+[
+  {
+    "id": "chateau-des-fins-de-serie",
+    "zone": "foret-noire",
+    "nom": "Le Château des Fins de Série",
+    "niveau": 61,
+    "cle": "pied-de-biche",
+    "porte": { "carte": "foret-noire.ca-sent-le-sapin" },
+    "salles": [
+      {
+        "carte": {
+          "id": "foret-noire.chateau-des-fins-de-serie-1",
+          "nom": "L'Entrée Froide",
+          "pos": null,
+          "role": "salle",
+          "traits": ["grotte", "gouffre"],
+          "texte": "Servie sur son lit de salade, avec un cornichon. Personne n'y a touché. On t'a mis un couvert."
+        },
+        "groupes": [
+          ["tete-de-gondole", "coucoulis"],
+          ["tete-de-gondole", "coucoulis", "citrouille-garou", "tete-de-gondole"],
+          ["tete-de-gondole", "coucoulis", "citrouille-garou", "tete-de-gondole", "kirschouette", "kirschouette"],
+          ["tete-de-gondole", "coucoulis", "citrouille-garou", "tete-de-gondole", "kirschouette", "kirschouette", "coucoulis"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "foret-noire.chateau-des-fins-de-serie-2",
+          "nom": "La Galerie des Glaces",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "place"],
+          "texte": "Vanille, fraise, pistache : tu t'y vois en entier. La pistache te va très bien au teint."
+        },
+        "groupes": [
+          ["marge-arriere", "citrouille-garou"],
+          ["marge-arriere", "citrouille-garou", "citrouille-garou", "ecoeureuil"],
+          ["marge-arriere", "citrouille-garou", "citrouille-garou", "ecoeureuil", "tete-de-gondole", "ecoeureuil"],
+          ["marge-arriere", "citrouille-garou", "citrouille-garou", "ecoeureuil", "tete-de-gondole", "ecoeureuil", "kirschouette"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "foret-noire.chateau-des-fins-de-serie-3",
+          "nom": "L'Escalier de Service-Après-Vente",
+          "pos": null,
+          "role": "salle",
+          "traits": ["rochers", "croisement"],
+          "texte": "Pour une réclamation, descendre. Pour un remboursement, descendre encore."
+        },
+        "groupes": [
+          ["datte-limite", "sanglier-chantilly"],
+          ["datte-limite", "sanglier-chantilly", "kirschouette", "tete-de-gondole"],
+          ["datte-limite", "sanglier-chantilly", "kirschouette", "tete-de-gondole", "marge-arriere", "marge-arriere"],
+          [
+            "datte-limite",
+            "sanglier-chantilly",
+            "kirschouette",
+            "tete-de-gondole",
+            "marge-arriere",
+            "marge-arriere",
+            "kirschouette"
+          ]
+        ]
+      }
+    ],
+    "boss": "nozferatu",
+    "sallesBoss": {
+      "id": "foret-noire.chateau-des-fins-de-serie-boss",
+      "nom": "Le Caveau des Invendus",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 1276, "objets": [{ "objet": "carton-plein", "n": 2 }], "titre": "Croque-comte" },
+    "texte": "Un château, cent volets, et pas une fenêtre ouverte. Tout y finit un jour : les chaussettes seules, les tasses sans soucoupe, les calendriers de l'an dernier."
+  }
+]

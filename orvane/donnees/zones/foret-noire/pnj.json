@@ -1,0 +1,217 @@
+[
+  {
+    "id": "petit-chapon-rouge",
+    "nom": "Le Petit Chapon Rouge",
+    "titre": "porteur de galette et de petit pot de beurre",
+    "carte": "foret-noire.bedaine-bedaine",
+    "dessin": { "id": "petit-chapon-rouge" },
+    "role": "quete",
+    "dialogue": "petit-chapon-rouge.dialogue"
+  },
+  {
+    "id": "bretzel",
+    "nom": "Bretzel",
+    "titre": "boulangère aux bras croisés",
+    "carte": "foret-noire.bedaine-bedaine",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "f",
+      "peau": "#6E4527",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#A8152C", "#3A231B"] },
+        { "forme": "cape", "couleurs": ["#3A231B", "#F4F1EA"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "foret-noire.etal",
+    "dialogue": "bretzel.dialogue"
+  },
+  {
+    "id": "justin-copeau",
+    "nom": "Justin Copeau",
+    "titre": "horloger-chocolatier",
+    "carte": "foret-noire.bedaine-bedaine",
+    "dessin": {
+      "classe": "patissorcier",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#3A231B", "#A8152C"] },
+        { "forme": "cape", "couleurs": ["#A8152C", "#F4EADF"] }
+      ]
+    },
+    "role": "etabli",
+    "dialogue": "justin-copeau.dialogue"
+  },
+  {
+    "id": "marc-assin",
+    "nom": "Marc Assin",
+    "titre": "garde forestier",
+    "carte": "foret-noire.mille-feuilles-mortes",
+    "dessin": {
+      "classe": "bouchevalier",
+      "sexe": "h",
+      "peau": "#F3D3B3",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F4F1EA", "#A8152C"] },
+        { "forme": "cape", "couleurs": ["#A8152C", "#F4EADF"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "marc-assin.dialogue"
+  },
+  {
+    "id": "igor-gonzola",
+    "nom": "Igor Gonzola",
+    "titre": "concierge du château",
+    "carte": "foret-noire.ca-sent-le-sapin",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F4F1EA", "#F4EADF"] },
+        { "forme": "cape", "couleurs": ["#F4EADF", "#A8152C"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "foret-noire.guichet",
+    "dialogue": "igor-gonzola.dialogue"
+  },
+  {
+    "id": "inconnu",
+    "nom": "Un inconnu",
+    "titre": "très poli",
+    "carte": "foret-noire.mille-feuilles-mortes",
+    "dessin": {
+      "classe": "pateladin",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#A8152C", "#3A231B"] },
+        { "forme": "cape", "couleurs": ["#3A231B", "#F4EADF"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "inconnu.dialogue",
+    "condition": { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "ancien-inconnu",
+    "nom": "Un ancien inconnu",
+    "titre": "du village, maintenant",
+    "carte": "foret-noire.bedaine-bedaine",
+    "dessin": {
+      "classe": "pateladin",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#A8152C", "#F4F1EA"] },
+        { "forme": "cape", "couleurs": ["#F4F1EA", "#3A231B"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "ancien-inconnu.dialogue",
+    "condition": { "type": "zone-liberee", "zone": "foret-noire" }
+  },
+  {
+    "id": "loup",
+    "nom": "Un loup",
+    "titre": "ne joue pas aux cartes",
+    "carte": "foret-noire.part-du-loup",
+    "dessin": { "id": "citrouille-garou" },
+    "role": "ambiance",
+    "dialogue": "loup.dialogue",
+    "condition": { "type": "heure", "de": 21, "a": 6 }
+  },
+  {
+    "id": "fausse-mere-grand",
+    "nom": "La Mère-Grand",
+    "titre": "un peu enrouée",
+    "carte": "foret-noire.bois-gourmand",
+    "dessin": { "id": "tete-de-gondole" },
+    "role": "ambiance",
+    "dialogue": "fausse-mere-grand.dialogue",
+    "condition": { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "compagnon-du-tour-foret-noire",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "foret-noire.cerise-sur-le-gateau",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-foret-noire.dialogue",
+    "condition": { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "encours", "etape": "e3" }
+  },
+  {
+    "id": "mere-grand",
+    "nom": "La Mère-Grand",
+    "titre": "rangée, mais pas pliée",
+    "carte": "foret-noire.cerise-sur-le-gateau",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "f",
+      "peau": "#9A6840",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "bonnet", "couleurs": ["#A8152C", "#3A231B"], "ornement": "ruban" },
+        { "forme": "blouse", "couleurs": ["#A8152C", "#3A231B"], "motif": "pois" }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "mere-grand.dialogue",
+    "condition": { "type": "quete", "quete": "pour-des-queues-de-cerises", "etat": "encours", "etape": "e4" }
+  },
+  {
+    "id": "meneur-des-coucous",
+    "nom": "Le meneur des coucous",
+    "titre": "très remonté",
+    "carte": "foret-noire.coulee-douce",
+    "dessin": { "id": "coucoulis" },
+    "role": "ambiance",
+    "dialogue": "meneur-des-coucous.dialogue",
+    "condition": {
+      "type": "et",
+      "conditions": [
+        { "type": "quete", "quete": "la-greve-des-coucous", "etat": "encours" },
+        { "type": "non", "condition": { "type": "quete", "quete": "la-greve-des-coucous", "etat": "encours", "etape": "e3" } }
+      ]
+    }
+  },
+  {
+    "id": "hansel",
+    "nom": "Hansel",
+    "titre": "en pleine contemplation",
+    "carte": "foret-noire.sous-bois-de-chantilly",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F4F1EA", "#A8152C"] },
+        { "forme": "cape", "couleurs": ["#A8152C", "#3A231B"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "hansel.dialogue",
+    "condition": { "type": "quete", "quete": "suivre-les-miettes", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "cerf-de-lune",
+    "nom": "Un cerf en fleurs",
+    "titre": "boit la lune",
+    "carte": "foret-noire.clairiere-de-lune",
+    "dessin": { "id": "cerf-ise" },
+    "role": "ambiance",
+    "dialogue": "cerf-de-lune.dialogue",
+    "condition": { "type": "quete", "quete": "il-en-manque-une", "etat": "encours", "etape": "e1" }
+  }
+]

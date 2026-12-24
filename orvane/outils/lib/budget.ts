@@ -75,6 +75,14 @@ export function composer(
 export const budgetPieces = (pieces: ObjetDef[]): number =>
   pieces.reduce((s, o) => s + (o.equipement ? budgetVise(o.niveau, o.equipement.qualite, o.equipement.emplacement) : 0), 0);
 
+/** Ce que laisse aux autres lignes un bonus qui donne un +1 trop cher pour lui, en part du bonus ordinaire. */
+export const RESTE_DU_RARE = 0.18;
+/** Poids visé du bonus complet. Une panoplie de boss donne +1 CM dès le niveau 40, même quand il pèse plus que le quart des pièces. */
+export const bonusVise = (pieces: ObjetDef[], rare?: CaracObjet | null): number => {
+  const quart = budgetPieces(pieces) * PART_PANOPLIE;
+  return rare ? Math.max(quart, POIDS[rare] + quart * RESTE_DU_RARE) : quart;
+};
+
 /** Part du bonus complet donnée à n pièces sur N : (n − 1) / (N − 1). */
 export const partBonus = (n: number, N: number): number => (N > 1 ? (n - 1) / (N - 1) : 0);
 

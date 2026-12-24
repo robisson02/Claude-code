@@ -1,7 +1,7 @@
 // Objets, panoplies, recettes et points de récolte : budgets (BIBLE §3.2), icônes, prix, cohérence.
 import type { CaracObjet, EmplacementObjet, ObjetDef } from '../../src/types/contenu';
 import {
-  budgetPieces, budgetVise, EMPLACEMENTS_RARES, JET, NIVEAU_RARES, PART_PANOPLIE, poidsDe, poidsNominal, prix, PRIX, PUISSANCE_PAR_CM, composer
+  bonusVise, budgetPieces, budgetVise, EMPLACEMENTS_RARES, JET, NIVEAU_RARES, poidsDe, poidsNominal, prix, PRIX, PUISSANCE_PAR_CM, composer
 } from '../lib/budget';
 import { FABRIQUE, FAMILLES_OUTILS, FORMES_EQUIPEMENT, ICONES, METIERS_RECOLTE } from '../lib/catalogue';
 import { champ, ref, verifierNiveau, victuaillesReference, type Contexte, type Entree } from './contenu';
@@ -166,9 +166,10 @@ function panoplies(x: Contexte): void {
     const complet = p.bonus[N];
     if (!complet) continue;
     for (const k of FIXES) if (complet[k] && (complet[k]! > 1 || niveauMax < NIVEAU_RARES)) r.faute('panoplie', champ(l, `bonus.${N}.${k}`), `+${complet[k]} ${k} en bonus de panoplie`, `Au plus 1, et pas avant le niveau ${NIVEAU_RARES}.`);
-    const budget = budgetPieces(pieces), part = poidsDe(complet) / budget;
-    if (Math.abs(poidsDe(complet) - budget * PART_PANOPLIE) > 3 && (part < PART_PANOPLIE * 0.7 || part > PART_PANOPLIE * 1.3)) {
-      r[part < PART_PANOPLIE * 0.4 || part > PART_PANOPLIE * 1.8 ? 'faute' : 'avertir']('panoplie', champ(l, `bonus.${N}`), `le bonus complet vaut ${pct(part)} du budget des pièces`, `Vise 25 %, soit un poids de ${Math.round(budget * PART_PANOPLIE)} (il est de ${Math.round(poidsDe(complet))}).`);
+    const rare = FIXES.find(k => complet[k]), poids = poidsDe(complet), vise = bonusVise(pieces, rare), part = poids / vise;
+    if (Math.abs(poids - vise) > 3 && (part < 0.7 || part > 1.3)) {
+      r[part < 0.4 || part > 1.8 ? 'faute' : 'avertir']('panoplie', champ(l, `bonus.${N}`), `le bonus complet vaut ${pct(poids / budgetPieces(pieces))} du budget des pièces`,
+        `Vise un poids de ${Math.round(vise)} (il est de ${Math.round(poids)})${rare ? '' : ', soit 25 % du budget'}.`);
     }
   }
 }
