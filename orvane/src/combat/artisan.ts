@@ -91,6 +91,8 @@ export function multiplicateurDeReference(niveau: number): number {
   const eq = D.courbes.EQUIPEMENT?.[niveau];
   return (100 + affiniteAchetee(CONST.CAPITAL_PAR_NIVEAU * (niveau - 1)) + (eq?.affinite ?? 0) + (eq?.levure ?? 0)) / 100;
 }
+/** De combien grandissent les soins, les boucliers et les Commis d'un artisan : comme le coup de référence, à partir du niveau 5. */
+export const croissance = (niveau: number): number => Math.max(1, courbe('D', niveau) / courbe('D', 5));
 /**
  * Un sort d'artisan. Ses briques en `puissance` (outils) valent, au bout du compte, ce multiple du coup de référence quand un
  * artisan ordinaire du niveau du sort le lance : on divise donc par ce que son affinité y ajoutera.

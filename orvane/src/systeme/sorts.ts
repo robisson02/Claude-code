@@ -1,5 +1,5 @@
 // Les sorts d'un artisan : débloqués, choisis, à son rang, et l'ordre de sa barre. Le Coup d'outil vient de l'outil porté.
-import { coupDOutil, mainsNues } from '../combat/artisan';
+import { coupDOutil, croissance, mainsNues } from '../combat/artisan';
 import { rangSort, sortAuRang } from '../combat/sorts';
 import { D } from '../donnees';
 import type { ClasseId } from '../types/commun';
@@ -15,12 +15,12 @@ export interface SortConnu {
   emplacement: number; base: SortDef; declinaison: SortDef | null; choisi: 'base' | 'declinaison'; debloque: boolean; declinaisonDebloquee: boolean;
 }
 
-const rangs = new WeakMap<SortDef, SortDef[]>();
-/** Le sort au rang de l'artisan (rang 2 à +50 niveaux, rang 3 à +100). Copie partagée : à lire, jamais à modifier. */
+const prets = new WeakMap<SortDef, Map<number, SortDef>>();
+/** Le sort au niveau de l'artisan (rang 2 à +50 niveaux, rang 3 à +100). Copie partagée : à lire, jamais à modifier. */
 function auRang(sort: SortDef, niveau: number): SortDef {
-  const rang = rangSort(sort.niveau, niveau), faits = rangs.get(sort) ?? [];
-  rangs.set(sort, faits);
-  return (faits[rang] ??= sortAuRang(sort, rang));
+  const faits = prets.get(sort) ?? new Map<number, SortDef>(), s = faits.get(niveau) ?? sortAuRang(sort, rangSort(sort.niveau, niveau), croissance(niveau));
+  prets.set(sort, faits.set(niveau, s));
+  return s;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

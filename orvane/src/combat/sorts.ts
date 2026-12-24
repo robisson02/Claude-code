@@ -93,11 +93,25 @@ export function multiplierBriques(effets: Brique[] | undefined, m: number): void
     }
   }
 }
-/** Copie du sort au rang donné : rang 2 × 1,15 ; rang 3 × 1,30 et relance − 1. */
-export function sortAuRang(sort: SortDef, rang: number): Sort {
+/** Ce que ni l'affinité ni la Levure n'augmentent (soins, boucliers, Victuailles posées ou appelées, coups des Commis) : × g. */
+export function grandir(effets: Brique[] | undefined, g: number): void {
+  for (const b of effets ?? []) {
+    if (b.type === 'soin' || b.type === 'bouclier') multiplierBriques([b], g);
+    if (b.type === 'si' || b.type === 'pose') grandir(b.effets, g);
+    if (b.type === 'pose' && b.victuailles) b.victuailles = arrondi(b.victuailles * g);
+    const k = b.commis as (NonNullable<Brique['commis']> & { echelle?: boolean }) | undefined;
+    if (!k) continue;
+    k.victuailles = arrondi((k.victuailles ?? 20) * g);
+    k.echelle = true;
+    for (const s of k.sorts ?? []) { normaliserBriques(s.effets, s.element || 'N'); multiplierBriques(s.effets, g); }
+  }
+}
+/** Copie du sort au rang donné : rang 2 × 1,15 ; rang 3 × 1,30 et relance − 1. `g` : la croissance de l'artisan (croissance). */
+export function sortAuRang(sort: SortDef, rang: number, g = 1): Sort {
   const n = normaliserSort(sort), m = CONST.RANGS.multiplicateur[rang] ?? 1;
   n.rang = rang;
   if (m !== 1) multiplierBriques(n.effets, m);
+  if (g > 1) grandir(n.effets, g);
   if (rang >= 3) n.relance = Math.max(0, n.relance - CONST.RANGS.baisseRelanceRang3);
   return n;
 }

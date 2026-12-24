@@ -1,6 +1,6 @@
 // Le Concours des Halles : des brigades tenues par l'ordinateur, de la taille et du niveau de la tienne, et une cote qui monte ou descend.
 // Un artisan simulé se bat comme un monstre pour le moteur : ses points, son équipement de référence et ses vrais sorts sont fondus dans une fiche.
-import { affiniteAchetee, deriverArtisan, type StatsArtisan } from '../combat/artisan';
+import { affiniteAchetee, croissance, deriverArtisan, type StatsArtisan } from '../combat/artisan';
 import { CONST } from '../combat/constantes';
 import { courbe } from '../combat/monstres';
 import { rangSort, sortAuRang } from '../combat/sorts';
@@ -90,7 +90,7 @@ function sortsDe({ classe, niveau }: ArtisanSimule, graine: string): SortDef[] {
   const alea = creerAlea(graine);
   return D.grimoire(classe).filter(p => p?.base && p.base.niveau <= niveau && (p.base.emplacement !== CHEF_DOEUVRE || niveau >= NIVEAU_MAX)).map(({ base, declinaison }) => {
     const s = declinaison && declinaison.niveau <= niveau && alea.chance(0.5) ? declinaison : base;
-    return sortAuRang(s, rangSort(s.niveau, niveau));
+    return sortAuRang(s, rangSort(s.niveau, niveau), croissance(niveau));
   });
 }
 /** L'élément où il met ses points : celui de la plupart de ses attaques. */

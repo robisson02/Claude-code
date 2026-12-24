@@ -4,6 +4,7 @@ import { invoquerCommis } from '../../../combat/commis';
 import { calculerDegats, calculerSoin } from '../../../combat/degats';
 import type { Acteur, Sort } from '../../../combat/interne';
 import { raisonForme } from '../../../combat/lancer';
+import { croissance } from '../../../combat/artisan';
 import { chanceMaitre, normaliserSort, rangSort, rayonMax, sortAuRang } from '../../../combat/sorts';
 import { contenuCourant } from '../../../donnees';
 import { iconeElement, iconeObjet, iconeUi } from '../../../rendu/icones';
@@ -38,7 +39,7 @@ const surMoi = (n = 0): string => (n <= 0 ? 'pour tout le combat' : n === 1 ? 'j
 const dansTours = (n: number): string => (n <= 0 ? 'tout de suite' : n === 1 ? 'au début de ton prochain tour' : `dans ${tours(n)}, au début de ton tour`);
 
 /** Le sort au rang de l'artisan, prêt à lire. Un sort déjà monté en rang (barre, grimoire) reste tel quel. */
-export const preparer = (s: SortDef, niveau: number): Sort => ((s as Sort).rang || !s.classe ? normaliserSort(s) : sortAuRang(s, rangSort(s.niveau, niveau)));
+export const preparer = (s: SortDef, niveau: number): Sort => ((s as Sort).rang || !s.classe ? normaliserSort(s) : sortAuRang(s, rangSort(s.niveau, niveau), croissance(niveau)));
 
 // ---------------------------------------------------------------------------------------------------------------------
 // États, bonus, conditions
