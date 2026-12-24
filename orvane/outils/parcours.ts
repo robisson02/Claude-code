@@ -149,7 +149,9 @@ export class Joueur {
   private chasser(bon: (monstre: string) => boolean, fini: () => boolean, max: number, commande?: string): number | string {
     const zones = D.tout.zones.filter(z => [...z.monstres, ...z.rares, ...z.groupes.flatMap(g => g.composition)].some(bon)), ici = this.q?.zone;
     if (!zones.length) return 'aucun pays ne l\'abrite';
-    zones.sort((x, y) => Number(y.id === ici) - Number(x.id === ici));
+    // Le pays de la quête d'abord, puis ceux à sa mesure : personne ne va faire ses gammes chez des monstres de cent niveaux de plus
+    const ecart = ([a, b]: readonly [number, number] = [1, 200]): number => Math.max(a - this.a.niveau, this.a.niveau - b, 0);
+    zones.sort((x, y) => Number(y.id === ici) - Number(x.id === ici) || ecart(x.niveaux ?? undefined) - ecart(y.niveaux ?? undefined));
     const ouvertes = this.atteintes();
     let faits = 0, raison = 'on ne peut pas y aller';
     for (const z of zones) {

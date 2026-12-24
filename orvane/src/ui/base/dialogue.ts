@@ -4,11 +4,12 @@ import type { ActionDialogue, DialogueDef, NoeudDialogue, PnjDef } from '../../t
 import type { Demande } from '../../types/api';
 import { h, mouvementReduit, remplacer, vider } from '../dom';
 import { fr } from '../composants';
-import { iconeUi, portraitArtisan } from '../../rendu/icones';
+import { iconeObjet, iconeUi, portraitArtisan } from '../../rendu/icones';
 import { bus } from '../../noyau/bus';
 import { jeu } from '../../noyau/jeu';
 import { systeme } from '../../systeme';
 import { ouvrirPanneau } from '../panneaux';
+import { enBref } from '../panneaux/artisan/objets';
 import { couche, fenetre } from './couches';
 import { message } from './messages';
 import { portraitPnj } from './portraits';
@@ -73,10 +74,12 @@ function ouvrir(pnj: PnjDef): Fenetre {
       return new Promise(tenir => {
         repondre = r => { repondre = null; tenir(r); };
         choix.classList.add('dialogue__reponses--attente');
-        choix.append(...reponses.map(r => h('button', {
+        // Une récompense à choisir se montre : son dessin, son genre et ce qu'elle apporte
+        const recompense = (r: ReponseMontree) => { const ref = r.actions.map(a => (a.type === 'terminer-quete' ? (a as { choix?: string }).choix : undefined)).find(Boolean); return ref ? systeme.objet(ref) : null; };
+        choix.append(...reponses.map(r => ({ r, prix: recompense(r) })).map(({ r, prix }) => h('button', {
           class: 'reponse', type: 'button', 'aria-disabled': r.raison ? 'true' : null,
           onclick: (e: Event) => { if (finir) return; e.stopPropagation(); if (r.raison) message(r.raison, 'refus'); else repondre?.(r); }
-        }, iconeUi(r.raison ? 'menu-verrou' : iconeReponse(r), 30), h('span.reponse__texte', null, h('span', null, fr(r.texte)), r.raison ? h('small', null, fr(r.raison)) : null))));
+        }, prix && !r.raison ? iconeObjet(prix, 46) : iconeUi(r.raison ? 'menu-verrou' : iconeReponse(r), 30), h('span.reponse__texte', null, h('span', null, fr(r.texte)), r.raison || prix ? h('small', null, fr(r.raison ?? enBref(prix!))) : null))));
         finir = ecrire(texte, t, () => {
           finir = null;
           choix.classList.remove('dialogue__reponses--attente');

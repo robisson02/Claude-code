@@ -12,6 +12,8 @@ export interface Repere {
   texte: string;
   /** Ce que fait le toucher, pour qui écoute l'écran ; d'ordinaire « y aller ». */
   geste?: string;
+  /** L'objectif de l'étape qu'il sert, quand il en reste plusieurs : la tuile de quête montre le même. */
+  objectif?: number;
   image: () => Enfant;
   aller(): void;
 }
@@ -20,7 +22,7 @@ const SVG = 'http://www.w3.org/2000/svg', NULLE = { x: NaN, y: NaN, angle: NaN, 
 /** Combien de temps le mot se lit avant de laisser la place au paysage, en millisecondes. */
 const MOT = 6000;
 let piece: { racine: HTMLElement; image: HTMLElement; mot: HTMLElement } | null = null, repere: Repere | null = null, dit = 0, vu = NULLE;
-let lu: { cadre: Cadre; a: number } | null = null, taille: { l: number; h: number } | null = null;
+let prevenir: () => void = () => {}, lu: { cadre: Cadre; a: number } | null = null, taille: { l: number; h: number } | null = null;
 
 /** Une goutte de laiton : ronde derrière, pointue devant. */
 function pointe(): SVGElement {
@@ -30,20 +32,22 @@ function pointe(): SVGElement {
   s.append(p);
   return s;
 }
-/** Le bouton : le HUD d'exploration le tient, il disparaît avec lui. */
-export function creerBoussole(): HTMLElement {
+/** Le bouton : le HUD d'exploration le tient, il disparaît avec lui. `change` : la boussole sert un autre objectif. */
+export function creerBoussole(change: () => void): HTMLElement {
   const image = h('span.boussole__rond'), mot = h('span.boussole__mot', { 'aria-hidden': 'true' }), tour = h('span.boussole__tour');
   tour.append(pointe());
   const racine = h('button.boussole', { type: 'button', hidden: true, data: { cle: 'boussole' }, onclick: () => repere?.aller() }, tour, image, mot);
   clearTimeout(dit);
-  piece = { racine, image, mot }; repere = null; vu = NULLE; lu = null; taille = null;
+  piece = { racine, image, mot }; repere = null; prevenir = change; vu = NULLE; lu = null; taille = null;
   return racine;
 }
 
+export const objectifVise = (): number | undefined => repere?.objectif;
 /** Montre ce repère, ou l'enlève. */
 export function montrerRepere(r: Repere | null): void {
-  const neuf = r?.cle !== repere?.cle;
+  const neuf = r?.cle !== repere?.cle, autre = r?.objectif !== repere?.objectif;
   repere = r;
+  if (autre) prevenir();
   if (!piece) return;
   if (!r) { piece.racine.hidden = true; return; }
   if (!neuf) return;

@@ -6,11 +6,12 @@ import { jeu } from '../../../noyau/jeu';
 import { feuille, portraitExiste, portraitMonstre } from '../../../rendu/icones';
 import { image } from '../../../rendu/images';
 import { matiere } from '../../../rendu/sol/matieres';
+import { systeme } from '../../../systeme';
 import { NOMS_CARAC } from '../../../systeme/constantes';
 import type { Demande, Resultat } from '../../../types/api';
 import type { Element } from '../../../types/commun';
 import type { BiomeDef, BossDef, MonstreDef } from '../../../types/contenu';
-import { caseObjet, fr as francais } from '../../composants';
+import { caseObjet, fr as francais, jauge } from '../../composants';
 import { h, type Enfant } from '../../dom';
 import { ouvrirPanneau, panneauExiste } from '../../panneaux';
 
@@ -27,6 +28,12 @@ export const tauxConnus = (m: MonstreDef, vaincus: number): boolean => vaincus >
 // ---------------------------------------------------------------------------------------------------------------------
 // Monstres
 // ---------------------------------------------------------------------------------------------------------------------
+
+/** Ceux de la brigade à qui il reste moins que cette part de leurs Victuailles : le dire avant d'y aller. */
+export function fatigue(seuil: number): HTMLElement | null {
+  const tous = systeme.brigade(jeu.compte), l = tous.map(a => ({ a, part: a.victuailles / Math.max(1, systeme.caracteristiques(a).victuaillesMax) })).filter(x => x.part < seuil);
+  return l.length ? h('div.fatigue', null, h('div.fatigue__jauges', { class: l.length === 1 ? 'fatigue__jauges--une' : '' }, l.map(({ a, part }) => h('div', null, h('span', null, tous.length > 1 ? a.nom : 'Tes Victuailles'), jauge(part * 100, 100, { genre: 'vie', texte: `${Math.round(part * 100)} %` })))), h('p', null, 'Mange un morceau avant, ou repose-toi près d’un four.')) : null;
+}
 
 export const monstreDe = (id: string): MonstreDef | BossDef | null => (D.existe('boss', id) ? D.boss(id) : D.existe('monstre', id) ? D.monstre(id) : null);
 export const estBoss = (m: MonstreDef | BossDef): m is BossDef => m.role === 'boss' && 'phases' in m;

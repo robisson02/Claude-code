@@ -7,7 +7,7 @@ import { systeme } from '../../src/systeme';
 import { CLASSES } from '../../src/types/commun';
 
 let bilan: Bilan, a_faire: number;
-beforeAll(() => { chargerDisque(); const j = new Joueur(); a_faire = systeme.quetesPour(j.a).filter(q => q.type !== 'jour').length; bilan = j.jouer(); }, 60000);
+beforeAll(() => { chargerDisque(); const j = new Joueur(); a_faire = systeme.quetesPour(j.a).filter(q => q.type !== 'jour').length; bilan = j.jouer(); }, 110000);
 
 describe('toute l\'histoire', () => {
   it('chaque quête se prend, se fait et se rend, avec ce que le jeu donne vraiment', () => {

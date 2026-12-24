@@ -10,7 +10,7 @@ import type { ButinDef, CaracObjet, EffetConso, EmplacementObjet, MonstreDef, Ob
 import type { Artisan, Compte, Emplacement, InstanceObjet } from '../../../types/etat';
 import { h } from '../../dom';
 import { caseObjet, fr } from '../../composants';
-import { nomCarac, signe, unite, valeursDe, type Stats } from './mots';
+import { NOMS_GENRES, ORDRE, nomCarac, signe, unite, valeursDe, type Stats } from './mots';
 import { aLEtabli } from './pieces';
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -48,6 +48,13 @@ export const NOMS_RAYONS: Record<ObjetDef['type'], string> = {
 };
 const SOUS_TYPES: Record<string, string> = { recolte: 'Récolte', monstre: 'Prise sur un monstre', fabrication: 'Fabrication', boss: 'Prise sur un boss', friandise: 'Friandise' };
 export const genreObjet = (def: ObjetDef): string => (def.type === 'ressource' && SOUS_TYPES[def.sousType ?? '']) || NOMS_RAYONS[def.type];
+/** Un objet en une ligne, pour choisir sans ouvrir sa fiche : « Toque, niveau 8 : Victuailles 30 à 44, Flambée 12 à 16 ». */
+export function enBref(def: ObjetDef): string {
+  const eq = def.equipement;
+  if (!eq) return genreObjet(def);
+  const stats = ORDRE.flatMap(c => { const p = eq.stats[c]; return p ? [`${nomCarac(c)} ${p[0] === p[1] ? signe(p[0], unite(c)) : `${nombre(p[0])} à ${nombre(p[1])}${unite(c)}`}`] : []; });
+  return `${NOMS_GENRES[eq.emplacement][0]}, niveau ${def.niveau}${stats.length ? ` : ${stats.slice(0, 4).join(', ')}${stats.length > 4 ? '…' : ''}` : ''}`;
+}
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Porter, comparer

@@ -5,7 +5,7 @@ import { monde } from '../../src/monde';
 import { systeme } from '../../src/systeme';
 import { ciblesDeQuete } from '../../src/systeme/cap';
 import type { Cible } from '../../src/types/api';
-import type { QueteDef, ZoneDef } from '../../src/types/contenu';
+import type { ObjectifDef, PnjDef, QueteDef, ZoneDef } from '../../src/types/contenu';
 import type { Artisan, Compte } from '../../src/types/etat';
 import { aller, creer, donner, ok, preparer } from './contenu';
 
@@ -58,8 +58,8 @@ describe('ce que la quête attend', () => {
     donner(a, 'farine', 1);
     expect(ciblesDeQuete(a, 'q-panier'), 'il manque les oreilles : on ne montre que les mulots').toEqual([{ cartes: ['prairie.champ', 'prairie.porte'], monstres: ['mulot'] }]);
     donner(a, 'oreille', 2);
-    expect(ciblesDeQuete(a, 'q-panier')[0]).toEqual({ cartes: ['prairie.village'], pnj: 'marchande' });
-    expect(systeme.cap(compte, a, () => true)?.cible).toEqual({ cartes: ['prairie.village'], pnj: 'marchande' });
+    expect(ciblesDeQuete(a, 'q-panier')[0]).toEqual({ cartes: ['prairie.village'], pnj: 'marchande', objectif: 0 });
+    expect(systeme.cap(compte, a, () => true)?.cible).toMatchObject({ cartes: ['prairie.village'], pnj: 'marchande' });
   });
 
   it('montre qui donne une quête pas encore prise, et à qui rendre une quête finie', () => {
@@ -80,9 +80,60 @@ describe('ce que la quête attend', () => {
     expect(ciblesDeQuete(a, 'q-equiper')).toEqual([{ cartes: ['prairie.village'], porter: autres[0] }]);
   });
 
+  it('trouve d\'abord les ingrédients, et ne mène à l\'établi que quand tout est réuni', () => {
+    const etape = (objectifs: ObjectifDef[]) => {
+      compte = preparer(f => { (f['zones/prairie/quetes.json'] as QueteDef[]).push({ ...D.quete('q-parler'), id: 'q-cuire', etapes: [{ id: 'seule', texte: '', objectifs }] }); });
+      a = creer(compte, { niveau: 6 }); aller(a, 'prairie.village'); a.sac = [];
+      a.quetes['q-cuire'] = { etat: 'encours', etape: 'seule', compteurs: objectifs.map(() => 0) }; a.queteSuivie = 'q-cuire';
+    };
+    const vise = () => ciblesDeQuete(a, 'q-cuire'), etabli = () => vise().map(c => !!c.etabli);
+    // Trois pains de route, deux par fournée : il faut quatre farines
+    etape([{ type: 'fabriquer', objet: 'pain-de-route', n: 3 }]);
+    expect(vise()).toContainEqual({ cartes: ['prairie.village'], pnj: 'marchande', etal: true, achat: 'farine' });
+    expect(vise().some(c => c.monstres?.includes('epi'))).toBe(true); expect(etabli()).not.toContain(true);
+    donner(a, 'farine', 3); expect(etabli(), 'il en manque une').not.toContain(true);
+    donner(a, 'farine', 1); expect(etabli()).toEqual([true]);
+    // Acheter quelque chose, et cette farine : un seul étal, avec le nom de ce qu'on y prend
+    etape([{ type: 'ville', geste: 'acheter', n: 1 }, { type: 'fabriquer', objet: 'pain-de-route', n: 1 }]);
+    expect(vise().filter(c => c.pnj)).toEqual([{ cartes: ['prairie.village'], pnj: 'marchande', etal: true, achat: 'farine', objectif: 1 }]);
+    // Un ingrédient se fabrique lui aussi : on remonte à ce qu'il lui faut
+    etape([{ type: 'fabriquer', objet: 'soupe', n: 1 }]);
+    donner(a, 'sel', 2); expect(vise().map(c => c.achat ?? c.monstres?.[0]).sort()).toEqual(['epi', 'farine', 'mulot']);
+    donner(a, 'farine', 3); expect(vise().map(c => c.monstres?.[0])).toEqual(['mulot']);
+    donner(a, 'poil', 1); expect(etabli()).toEqual([true]);
+    // Un objet à rapporter que l'on ne peut que fabriquer se cherche de la même façon
+    etape([{ type: 'rapporter', objet: 'pate', n: 1 }]); donner(a, 'farine', 3);
+    expect(vise().map(c => c.monstres?.[0])).toEqual(['mulot']); donner(a, 'poil', 1); expect(etabli()).toEqual([true]);
+  });
+
+  it('reste au pays de la quête pour l\'établi et les étals, même si un autre village est plus près', () => {
+    compte = preparer(f => {
+      (f['zones/caverne/zone.json'] as unknown as ZoneDef).cartes.find(c => c.id === 'caverne.camp')!.role = 'village';
+      const q = f['zones/prairie/quetes.json'] as QueteDef[], parler = q.find(x => x.id === 'q-parler')!;
+      q.push({ ...parler, id: 'q-cuire', etapes: [{ id: 'seule', texte: '', objectifs: [{ type: 'fabriquer', objet: 'pain-de-route', n: 1 }] }] });
+      const marchand = (f['zones/prairie/pnj.json'] as PnjDef[]).find(p => p.id === 'marchande')!;
+      (f['zones/caverne/pnj.json'] as PnjDef[]).push({ ...marchand, id: 'colporteur', carte: 'caverne.camp' });
+    });
+    a = creer(compte, { niveau: 6 }); aller(a, 'prairie.porte'); prendre('q-cuire'); a.sac = [];
+    expect(ciblesDeQuete(a, 'q-cuire').filter(c => c.etal).map(c => c.pnj)).toEqual(['marchande']);
+    donner(a, 'farine', 2);
+    expect(ciblesDeQuete(a, 'q-cuire')).toEqual([{ cartes: ['prairie.village'], etabli: true }]);
+    // Dans un autre village, l'établi d'ici fait l'affaire
+    aller(a, 'caverne.camp');
+    expect(ciblesDeQuete(a, 'q-cuire')[0]!.cartes.sort()).toEqual(['caverne.camp', 'prairie.village']);
+  });
+
+  it('dit quel objectif sert la cible, quand il en reste plusieurs', () => {
+    a.quetes['q-principale'] = { etat: 'encours', etape: 'chasser', compteurs: [0, 0] };
+    const l = ciblesDeQuete(a, 'q-principale');
+    expect(new Set(l.map(c => c.objectif))).toEqual(new Set([0, 1]));
+    a.quetes['q-principale'].compteurs = [2, 0];
+    expect(ciblesDeQuete(a, 'q-principale').map(c => c.objectif)).toEqual([undefined]);
+  });
+
   it('mène aux marchands du pays pour acheter ou vendre', () => {
-    expect(cibles('q-acheter')).toEqual([{ cartes: ['prairie.village'], pnj: 'marchande' }]);
-    expect(cibles('q-vendre')).toEqual([{ cartes: ['prairie.village'], pnj: 'marchande' }]);
+    expect(cibles('q-acheter')).toEqual([{ cartes: ['prairie.village'], pnj: 'marchande', etal: true }]);
+    expect(cibles('q-vendre')).toEqual([{ cartes: ['prairie.village'], pnj: 'marchande', etal: true }]);
   });
 
   it('ramène au village quand rien ne se montre du doigt, et ne dit rien d\'une quête inconnue', () => {

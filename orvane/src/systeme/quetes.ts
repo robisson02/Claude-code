@@ -1,5 +1,5 @@
 // Les quêtes : ce qu'on propose, ce qui avance avec les événements, ce qu'on rend.
-import { D } from '../donnees';
+import { D, contenuCourant } from '../donnees';
 import { horloge } from '../noyau/horloge';
 import { aQui, dansLaPhrase } from '../noyau/textes';
 import type { EvenementJeu, Resultat } from '../types/api';
@@ -297,11 +297,29 @@ export function aRendre(artisan: Artisan, id: string): boolean {
 }
 export const quetesARendre = (artisan: Artisan, pnj?: string): QueteDef[] =>
   quetesEnCours(artisan).filter(q => aRendre(artisan, q.id) && (!pnj || pnjDeFin(q).includes(pnj)));
+const guides = new WeakMap<object, Map<string, string[]>>();
+/** Un boss sans donjon se défie de vive voix, le Concours s'ouvre chez son organisateur : qui y mène. Les conversations ne changent qu'avec le contenu, on ne les relit donc qu'une fois. */
+export function quiMeneA(quoi: `combat:${string}` | `ouvrir:${string}`): string[] {
+  const c = contenuCourant();
+  let tous = guides.get(c);
+  if (!tous) {
+    const m = (tous = new Map<string, string[]>()), noter = (cle: string, pnj: string) => { if (!m.get(cle)?.includes(pnj)) m.set(cle, [...(m.get(cle) ?? []), pnj]); };
+    for (const p of D.tout.pnj) for (const n of c.dialogues.get(p.dialogue)?.noeuds ?? []) for (const r of n.reponses) for (const x of r.actions ?? []) {
+      if (x.type === 'combat') x.groupe.forEach(g => noter(`combat:${g}`, p.id)); else if (x.type === 'ouvrir') noter(`ouvrir:${x.panneau}`, p.id);
+    }
+    guides.set(c, m);
+  }
+  return tous.get(quoi) ?? [];
+}
 /** Ce qui flotte au-dessus d'un PNJ : une quête à rendre, une étape qui passe par lui (ou l'étal que gêne le Moineau-Prix), une quête à prendre. */
 export function marqueurPnj(compte: Compte, artisan: Artisan, pnj: string): 'a-rendre' | 'etape' | 'a-prendre' | null {
   if (quetesARendre(artisan, pnj).length) return 'a-rendre';
-  const attendu = quetesEnCours(artisan).some(q => progression(artisan, q.id)!.objectifs.some(({ def, fait, total }) =>
-    ((def.type === 'parler' || def.type === 'duel') && def.pnj === pnj && fait < total) || (def.type === 'rapporter' && destinataire(q, def) === pnj && fait >= total && compter(artisan, def.objet) >= def.n)));
+  const attendu = quetesEnCours(artisan).some(q => progression(artisan, q.id)!.objectifs.some(({ def, fait, total }) => {
+    if (def.type === 'rapporter') return destinataire(q, def) === pnj && fait >= total && compter(artisan, def.objet) >= def.n;
+    if (fait >= total) return false;
+    if (def.type === 'parler' || def.type === 'duel') return def.pnj === pnj;
+    return (def.type === 'vaincre-boss' ? quiMeneA(`combat:${def.boss}`) : def.type === 'ville' && def.geste === 'concours' ? quiMeneA('ouvrir:concours') : []).includes(pnj);
+  }));
   return attendu || attendDeLAide(compte, pnj) ? 'etape' : quetesProposees(compte, artisan, pnj).length ? 'a-prendre' : null;
 }
 

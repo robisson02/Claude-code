@@ -15,7 +15,7 @@ import { couche } from '../base/couches';
 import { infobulle } from '../base/bulles';
 import { ouvrirPanneau, panneauExiste } from '../panneaux';
 import { nouvelles } from './plus';
-import { creerBoussole } from './boussole';
+import { creerBoussole, objectifVise } from './boussole';
 import { partie, poserAttribut, poserStyle, poserTexte } from './outils';
 
 interface Hud { racine: HTMLElement; maj(): void; fermer(): void }
@@ -54,13 +54,14 @@ function creer(): Hud {
     return { ...o, b, badge };
   });
   const barre = h('nav.barre', { 'aria-label': 'Panneaux', data: { occupe: 'oui' } }, outils.map(o => o.b));
-  const racine = h('div.he', null, h('div.he__gauche', null, profil, equipe), h('div.he__droite', null, lieu, suivi), creerBoussole(), barre);
+  const racine = h('div.he', null, h('div.he__gauche', null, profil, equipe), h('div.he__droite', null, lieu, suivi), creerBoussole(() => bientot()), barre);
 
   const dPortrait = partie(portrait), dVie = partie(vie), dXp = partie(xp), dEquipe = partie(equipe), dBle = partie(ble), dSuivi = partie(suivi);
 
   function majQuete(a: Artisan): void {
     const id = a.queteSuivie, p = id && D.existe('quete', id) ? systeme.progression(a, id) : null, prete = !!id && systeme.quetesARendre(a).some(q => q.id === id);
-    const suite = p?.objectifs.find(o => o.fait < o.total) ?? p?.objectifs[p.objectifs.length - 1];
+    // La même chose que la boussole, si elle montre l'un des objectifs ; sinon le premier qui manque
+    const l = p?.objectifs ?? [], vise = l[objectifVise() ?? -1], suite = vise && (vise.fait < vise.total || vise.aDonner) ? vise : l.find(o => o.fait < o.total) ?? l[l.length - 1];
     suivi.hidden = !p || !panneauExiste('quetes');
     if (!p || !id) return;
     poserAttribut(suivi, 'data-prete', prete ? 'oui' : null);

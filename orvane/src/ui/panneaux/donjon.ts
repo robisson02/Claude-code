@@ -14,7 +14,7 @@ import { h } from '../dom';
 import { definirPanneau, ouvrirPanneau } from '../panneaux';
 import { ouTrouver } from './artisan/objets';
 import { connue } from './monde/betes';
-import { decor, demander, fr, meneur, monstreDe, nomCarte, portrait, reussi, ruban, scene, voirMonstre, voirObjet } from './monde/commun';
+import { decor, demander, fatigue, fr, meneur, monstreDe, nomCarte, portrait, reussi, ruban, scene, voirMonstre, voirObjet } from './monde/commun';
 import { cadeaux } from './monde/quete';
 
 /** Les monstres d'une salle pour la brigade du moment, un portrait par espèce. */
@@ -74,7 +74,7 @@ definirPanneau<{ donjon: string }>({
     const p = d.premierPassage, recu = !!compte.compteurs[`passage:${d.id}:${moi.id}`], premiere = !recu ? h('section', null, titreSection(tous.length > 1 ? `Première victoire ${deQui(moi.nom)}` : 'Pour ta première victoire'),
       cadeaux({ ...p, ...(p.ble ? { ble: bleRecu(compte, p.ble) } : {}) }), h('p.note', null, 'Et une pièce de la panoplie du boss, c’est promis.')) : null;
 
-    c.corps.append(h('div.deux', null, h('div', null, entree, h('p.bete-texte', null, fr(d.texte))), h('div', null, reprise, h('section', null, titreSection('Le parcours'), salles), serrure, soir, defis, premiere)));
+    c.corps.append(h('div.deux', null, h('div', null, entree, h('p.bete-texte', null, fr(d.texte))), h('div', null, reprise, ici?.dedans ? null : fatigue(.75), h('section', null, titreSection('Le parcours'), salles), serrure, soir, defis, premiere)));
 
     if (ici?.dedans) c.pied.append(bouton('Rester', { genre: 'discret', clic: c.fermer }), bouton('Faire une pause', { genre: 'principal', icone: 'ui-pas', cle: 'sortir', clic: () => { if (reussi(systeme.sortirDonjon(compte))) { c.fermer(); demander({ quoi: 'quitter-donjon' }); } } }));
     else if (!devant) c.pied.append(h('p.pied-mot', null, `La porte est ici : ${nomCarte(d.porte.carte)}`), bouton('Y aller', { genre: 'principal', icone: 'menu-monde', cle: 'porte', clic: () => void ouvrirPanneau('carte', { carte: d.porte.carte }) }));

@@ -498,7 +498,7 @@ export class Exploration implements Tenant {
     const { moi, carte } = this;
     if (!moi || !carte) return null;
     const pres = (a: { case: Case }, b: { case: Case }) => loin(a.case, moi.case) - loin(b.case, moi.case);
-    if (c.pnj) { const h = this.habitants.get(c.pnj); return h ? { point: () => ({ x: h.pion.pieds.x, y: h.pion.boite.y }), aller: () => this.aborder(h), signe: true } : null; }
+    if (c.pnj) { const h = this.habitants.get(c.pnj); return h ? { point: () => ({ x: h.pion.pieds.x, y: h.pion.boite.y }), aller: () => this.aborder(h), ...(!c.etal && systeme.marqueurPnj(jeu.compte, jeu.artisan, c.pnj) ? { signe: true } : {}) } : null; }
     if (c.porte || c.passage) { const q = this.passages.find(p => (c.porte ? this.versDonjon(p.def) === c.porte : p.def.id === c.passage)); return q ? this.viserPassage(q) : null; }
     if (c.porter) { const o = jeu.artisan.sac.find(x => x.ref === c.porter); return o ? { point: () => (this.moi ? { x: this.moi.pieds.x, y: this.moi.boite.y } : null), aller: () => void ui.ouvrir('fiche-objet', { uid: o.uid }) } : null; }
     if (c.etabli) { const t = this.etabli, b = t?.image.getBounds(); return t && b ? { point: () => ({ x: b.centerX, y: b.top - 18 }), aller: () => this.travailler(t) } : null; }
@@ -528,7 +528,7 @@ export class Exploration implements Tenant {
   private viserLaQuete(): void {
     const cap = this.carte && jeu.compte.options.boussole ? systeme.cap(jeu.compte, jeu.artisan, c => !!this.trouver(c)) : null, vise = cap && (cap.route ? this.viserPas(cap.route) : this.trouver(cap.cible));
     this.vise = vise;
-    montrerRepere(cap && vise ? { cle: JSON.stringify([this.carte!.id, cap]), texte: motDuCap(cap), ...(cap.cible.porter && !cap.route ? { geste: 'la regarder' } : {}), image: () => imageDuCap(cap), aller: () => { if (this.occupe) return; son.jouer('toucher'); vise.aller(); } } : null);
+    montrerRepere(cap && vise ? { cle: JSON.stringify([this.carte!.id, cap]), texte: motDuCap(cap), ...(cap.cible.objectif === undefined ? {} : { objectif: cap.cible.objectif }), ...(cap.cible.porter && !cap.route ? { geste: 'la regarder' } : {}), image: () => imageDuCap(cap), aller: () => { if (this.occupe) return; son.jouer('toucher'); vise.aller(); } } : null);
   }
 
   /** Va au contact d'un groupe ; faux si l'on ne peut pas l'atteindre. */

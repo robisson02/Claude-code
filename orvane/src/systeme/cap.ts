@@ -6,7 +6,7 @@ import type { CarteDef, ObjectifDef, QueteDef, ZoneDef } from '../types/contenu'
 import type { Artisan, Compte } from '../types/etat';
 import { visite } from './donjons';
 import { compter } from './objets';
-import { defQuete, pnjDeFin, progression, quetesARendre, quetesProposees } from './quetes';
+import { defQuete, pnjDeFin, progression, quetesARendre, quetesProposees, quiMeneA } from './quetes';
 import { villageDe } from './voyage';
 
 const chez = (pnj: string | undefined): Cible[] => (pnj && D.existe('pnj', pnj) ? [{ cartes: [D.pnj(pnj).carte], pnj }] : []);
@@ -19,7 +19,8 @@ const promenades = (l: readonly ZoneDef[]): Cible[] => { const cartes = l.flatMa
 /** Les cartes où ces monstres se promènent. Les sbires n'ont pas de pays : on les trouve sur les cartes envahies. */
 function chasse(ids: readonly string[], ici: string | null): Cible[] {
   return ids.flatMap(id => {
-    if (D.existe('boss', id)) return porteDe(D.tout.donjons.find(d => d.boss === id)?.id);
+    // Au bout de son donjon ; sans donjon, chez qui le défie
+    if (D.existe('boss', id)) { const d = D.tout.donjons.find(x => x.boss === id); return d ? porteDe(d.id) : quiMeneA(`combat:${id}`).flatMap(p => chez(p)); }
     if (!D.existe('monstre', id)) return [];
     const m = D.monstre(id), sbire = !m.zone, cartes = zone(m.zone ?? ici).flatMap(z => z.cartes).filter(c => DEHORS.includes(c.role) && (!sbire || c.groupes?.envahie)).map(c => c.id);
     return cartes.length ? [{ cartes, monstres: [id] }] : [];
@@ -30,30 +31,41 @@ function cueillette(ressource: string, ici: string | null): Cible[] {
   const cartes = pays.slice(0, 1).flatMap(z => z.cartes.filter(c => monde.pousses(c.id).some(r => r.ressource === ressource)).map(c => c.id));
   return cartes.length ? [{ cartes, ressource }] : [];
 }
-/** Où un objet se trouve : sur des monstres, dans la nature, sur un étal, sinon à l'établi. Le pays de la quête d'abord. */
-function sources(objet: string, ici: string | null): Cible[] {
+/** Où un objet se trouve : sur des monstres, dans la nature, sur un étal, sinon en le fabriquant. Le pays de la quête d'abord. */
+function sources(objet: string, ici: string | null, artisan: Artisan, n = 1, dejaVus: readonly string[] = []): Cible[] {
   const porteurs = D.tout.monstres.filter(m => m.butin.some(b => b.objet === objet)), duPays = porteurs.filter(m => m.zone === ici);
   const chasser = chasse((duPays.length ? duPays : porteurs.filter(m => !m.rare)).map(m => m.id), ici);
   const cueillir = D.tout.recoltes.filter(r => r.objet === objet).flatMap(r => cueillette(r.id, ici));
-  const etals = D.tout.boutiques.filter(b => b.articles.some(a => a.objet === objet)).flatMap(b => D.tout.pnj.filter(p => p.boutique === b.id)).flatMap(p => chez(p.id));
+  const vendeurs = D.tout.boutiques.filter(b => b.articles.some(a => a.objet === objet)).flatMap(b => D.tout.pnj.filter(p => p.boutique === b.id)), voisins = vendeurs.filter(p => zone(ici).some(z => z.cartes.some(c => c.id === p.carte)));
+  const etals = (voisins.length ? voisins : vendeurs).flatMap(p => chez(p.id)).map((c): Cible => ({ ...c, etal: true, achat: objet }));
   const tout = [...chasser, ...cueillir, ...etals];
-  return tout.length ? tout : D.tout.recettes.some(r => r.objet === objet) ? atelier() : [];
+  return tout.length ? tout : D.tout.recettes.some(r => r.objet === objet) && !dejaVus.includes(objet) ? confection(objet, n, ici, artisan, dejaVus) : [];
+}
+/** De quoi fabriquer : les ingrédients qui manquent se trouvent d'abord ; tout réuni, on mène à l'établi. */
+function confection(objet: string | undefined, n: number, ici: string | null, artisan: Artisan, dejaVus: readonly string[] = []): Cible[] {
+  const r = D.tout.recettes.find(x => x.objet === objet), fois = r ? Math.ceil(n / Math.max(1, r.quantite)) : 0;
+  const manque = (r?.ingredients ?? []).flatMap(i => { const x = i.n * fois - compter(artisan, i.objet); return x > 0 ? sources(i.objet, ici, artisan, x, [...dejaVus, r!.objet]) : []; });
+  return manque.length ? manque : atelier(ici, artisan);
 }
 /** Ce qu'il faut porter : c'est déjà dans le sac, ou bien là où on se le procure. */
 function habits(o: Extract<ObjectifDef, { type: 'equiper' }>, ici: string | null, artisan: Artisan): Cible[] {
   const voulus = o.objet ? [o.objet] : o.panoplie && D.existe('panoplie', o.panoplie) ? D.panoplie(o.panoplie).pieces : [], auSac = voulus.find(v => compter(artisan, v) > 0);
-  return auSac ? [{ cartes: [artisan.position.carte], porter: auSac }] : voulus.filter(v => !Object.values(artisan.equipement).some(p => p?.ref === v)).flatMap(v => sources(v, ici));
+  return auSac ? [{ cartes: [artisan.position.carte], porter: auSac }] : voulus.filter(v => !Object.values(artisan.equipement).some(p => p?.ref === v)).flatMap(v => sources(v, ici, artisan));
 }
 /** Qui tient boutique dans le pays de la quête. */
-const marchands = (ici: string | null): Cible[] => zone(ici).flatMap(z => D.tout.pnj.filter(p => p.boutique && z.cartes.some(c => c.id === p.carte)).flatMap(p => chez(p.id)));
-/** Chaque village a son établi. */
-const atelier = (): Cible[] => [{ cartes: D.tout.zones.flatMap(z => z.cartes.filter(c => c.role === 'village').map(c => c.id)), etabli: true }];
+const marchands = (ici: string | null): Cible[] => zone(ici).flatMap(z => D.tout.pnj.filter(p => p.boutique && z.cartes.some(c => c.id === p.carte)).flatMap(p => chez(p.id))).map(c => ({ ...c, etal: true }));
+/** Chaque village a son établi : celui où l'on est, ou ceux du pays de la quête. On n'envoie pas au loin qui débute, même si c'est plus court. */
+function atelier(ici: string | null, artisan: Artisan): Cible[] {
+  const villages = (l: readonly ZoneDef[]) => l.flatMap(z => z.cartes.filter(c => c.role === 'village').map(c => c.id)), tous = villages(D.tout.zones), pays = villages(zone(ici));
+  return [{ cartes: pays.length ? tous.filter(c => pays.includes(c) || c === artisan.position.carte) : tous, etabli: true }];
+}
 
-function ciblesDe(o: ObjectifDef, q: QueteDef, artisan: Artisan): Cible[] {
+/** `reste` : combien il en manque encore. */
+function ciblesDe(o: ObjectifDef, q: QueteDef, artisan: Artisan, reste: number): Cible[] {
   switch (o.type) {
     case 'parler': case 'duel': return chez(o.pnj);
     case 'visiter': return [{ cartes: [o.carte] }];
-    case 'rapporter': return compter(artisan, o.objet) >= o.n ? chez(o.a ?? q.donneur) : sources(o.objet, q.zone);
+    case 'rapporter': return compter(artisan, o.objet) >= o.n ? chez(o.a ?? q.donneur) : sources(o.objet, q.zone, artisan, o.n - compter(artisan, o.objet));
     case 'tuer': return chasse(o.monstre ? [o.monstre] : D.tout.monstres.filter(m => !m.rare && m.famille === o.famille && (m.zone === q.zone || !m.zone)).map(m => m.id), q.zone);
     case 'vaincre-groupe': return promenades(zone(q.zone));
     // Le geste du métier se fait dans n'importe quel combat : on mène aux monstres à sa mesure
@@ -61,10 +73,10 @@ function ciblesDe(o: ObjectifDef, q: QueteDef, artisan: Artisan): Cible[] {
     case 'vaincre-boss': return chasse([o.boss], q.zone);
     case 'donjon': return porteDe(o.donjon);
     case 'recolter': return o.ressource ? cueillette(o.ressource, q.zone) : [];
-    case 'fabriquer': return atelier();
+    case 'fabriquer': return confection(o.objet, reste, q.zone, artisan);
     case 'voyager': return D.tout.zones.flatMap(z => z.passages).filter(p => p.moyen === o.moyen).map(p => ({ cartes: [p.carte], passage: p.id }));
     case 'equiper': return habits(o, q.zone, artisan);
-    case 'ville': return o.geste === 'acheter' || o.geste === 'vendre' ? marchands(q.zone) : o.geste === 'concours' && D.existe('carte', 'grand-etal.arene') ? [{ cartes: ['grand-etal.arene'] }] : [];
+    case 'ville': return o.geste === 'acheter' || o.geste === 'vendre' ? marchands(q.zone) : o.geste === 'concours' ? quiMeneA('ouvrir:concours').flatMap(p => chez(p)) : [];
     default: return [];
   }
 }
@@ -75,8 +87,10 @@ export function ciblesDeQuete(artisan: Artisan, id: string): Cible[] {
   if (!p) return chez(q.donneur);
   if (p.derniere && p.complete) return [...chez(pnjDeFin(q)[0]), ...chez(q.donneur)].slice(0, 1);
   // Ce qui manque d'abord ; tout réuni, ceux à qui le remettre
-  const manque = p.objectifs.filter(o => o.fait < o.total), reste = (manque.length ? manque : p.objectifs.filter(o => o.aDonner)).flatMap(o => ciblesDe(o.def, q, artisan));
-  if (reste.length) return reste;
+  const manque = p.objectifs.filter(o => o.fait < o.total), suite = manque.length ? manque : p.objectifs.filter(o => o.aDonner);
+  const reste = suite.flatMap(o => ciblesDe(o.def, q, artisan, o.total - o.fait).map((c): Cible => (suite.length > 1 ? { ...c, objectif: p.objectifs.indexOf(o) } : c)));
+  // « Acheter quelque chose » et « acheter ce sel » chez la même personne : le second dit tout
+  if (reste.length) return reste.filter(c => !c.etal || c.achat || !reste.some(d => d.achat && d.pnj === c.pnj));
   const village = q.zone ? villageDe(q.zone) : null;
   return village ? [{ cartes: [village] }] : [];
 }

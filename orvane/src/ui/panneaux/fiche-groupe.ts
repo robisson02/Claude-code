@@ -9,7 +9,7 @@ import type { EtatGroupe } from '../../types/etat';
 import { bouton, jauge, vide } from '../composants';
 import { h } from '../dom';
 import { definirPanneau } from '../panneaux';
-import { casesObjets, demander, faiblesses, monstreDe, nomElement, portrait, ruban, scene, tauxConnus, voirMonstre, zoneDeCarte } from './monde/commun';
+import { casesObjets, demander, faiblesses, fatigue, monstreDe, nomElement, portrait, ruban, scene, tauxConnus, voirMonstre, zoneDeCarte } from './monde/commun';
 import { gainsDuGroupe, texteTaux } from './monde/gains';
 
 export interface PropsGroupe { carte: string; groupe: string }
@@ -70,11 +70,11 @@ definirPanneau<PropsGroupe>({
     }));
 
     // À quel point c'est dur
-    const { note, score } = monde.difficulte(compte, g), N = NOTES[note], moral = tous.map(a => ({ a, part: a.victuailles / Math.max(1, systeme.caracteristiques(a).victuaillesMax) })), fatigue = moral.filter(x => x.part < Math.max(.5, Math.min(.9, score)));
+    const { note, score } = monde.difficulte(compte, g), N = NOTES[note];
     const dur = h(`div.difficulte.difficulte--${note}`, null,
       h('span.piments', { role: 'img', 'aria-label': `Difficulté : ${N.force} piment${N.force > 1 ? 's' : ''} sur 4` }, [1, 2, 3, 4].map(i => h(`span${i > N.force ? '.eteint' : ''}`, null, iconeObjet({ icone: { forme: 'piment', couleurs: ['#D42A1C', '#4C7A34'] } }, 34)))),
       h('p', null, h('strong', null, N.nom), h('span', null, espaces(N.mot)), h('small', null, espaces(cout(score)))));
-    const soin = fatigue.length ? h('div.fatigue', null, h('div.fatigue__jauges', { class: fatigue.length === 1 ? 'fatigue__jauges--une' : '' }, fatigue.map(({ a, part }) => h('div', null, h('span', null, tous.length > 1 ? a.nom : 'Tes Victuailles'), jauge(part * 100, 100, { genre: 'vie', texte: `${Math.round(part * 100)} %` })))), h('p', null, 'Mange un morceau avant, ou repose-toi près d’un four.')) : null;
+    const soin = fatigue(Math.max(.5, Math.min(.9, score)));
 
     // Ce que ça rapporte
     const gains = gainsDuGroupe(compte, moi, g), connu = (ids: string[]) => ids.some(id => { const d = monstreDe(id); return !!d && tauxConnus(d, compte.bestiaire[id]?.vaincus ?? 0); });

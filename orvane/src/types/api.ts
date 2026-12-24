@@ -162,7 +162,12 @@ export interface CarteJouable {
 /** Ce qu'une quête attend quelque part : les cartes où cela se trouve, et ce qu'on y cherche (rien : il suffit d'y aller). */
 export interface Cible {
   cartes: string[];
+  /** Son rang dans les objectifs de l'étape, quand il en reste plusieurs. */
+  objectif?: number;
   pnj?: string;
+  /** C'est à son étal que l'on va ; `achat` : pour y prendre cet objet. */
+  etal?: true;
+  achat?: string;
   /** La porte de ce donjon. */
   porte?: string;
   /** Un groupe où se trouve l'un de ces monstres ; une liste vide : n'importe quel groupe. */

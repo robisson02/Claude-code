@@ -1,6 +1,6 @@
 // Le guide : ce que dit la boussole de quête, en mots et en image. La carte sait où c'est, et comment y aller.
 import { D } from '../donnees';
-import { dansLaPhrase } from '../noyau/textes';
+import { dansLaPhrase, deQui } from '../noyau/textes';
 import { iconeObjet, iconeUi, portraitMonstre, portraitPnj } from '../rendu/icones';
 import type { Cap } from '../types/api';
 
@@ -10,7 +10,7 @@ export function motDuCap({ cible, route }: Cap): string {
   if (route?.four) return 'Le Four banal';
   if (route) return `Vers ${dansLaPhrase(D.carte(route.vers).carte.nom)}`;
   if (cible.porter) return `${D.objet(cible.porter).nom}, à porter`;
-  if (cible.pnj) return D.pnj(cible.pnj).nom;
+  if (cible.pnj) { const { nom } = D.pnj(cible.pnj); return cible.achat ? `${D.objet(cible.achat).nom}, chez ${dansLaPhrase(nom)}` : cible.etal ? `L’étal ${deQui(nom)}` : nom; }
   if (cible.porte) return D.donjon(cible.porte).nom;
   if (cible.monstres) return cible.monstres[0] ? D.monstre(cible.monstres[0]).nom : 'Un groupe de monstres';
   if (cible.etabli) return 'L’établi';

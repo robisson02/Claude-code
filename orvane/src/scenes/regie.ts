@@ -1,6 +1,7 @@
 // La régie : qui tient l'écran (titre, exploration, combat), et la réponse à chaque demande de l'interface.
 import type { Demande, ResultatFinDeCombat } from '../types/api';
 import type { BossDef, MoyenVoyage } from '../types/contenu';
+import type { Artisan } from '../types/etat';
 import { combat } from '../combat';
 import { groupeBoss } from '../combat/monstres';
 import type { ArtisanCombat } from '../combat/types';
@@ -8,6 +9,7 @@ import { D } from '../donnees';
 import { monde } from '../monde';
 import { bus } from '../noyau/bus';
 import { jeu } from '../noyau/jeu';
+import { nombre } from '../noyau/textes';
 import { son } from '../audio';
 import { artisanDePnj } from '../rendu/artisan';
 import { systeme } from '../systeme';
@@ -143,12 +145,17 @@ export class Regie {
     this.ou = 'exploration';
     await this.exploration.entrer();
   }
+  /** Ce qu'il reste de Victuailles à chacun, pour choisir en connaissance de cause. */
+  private forces(): string {
+    const l = systeme.brigade(jeu.compte), reste = (a: Artisan) => `${nombre(a.victuailles)} Victuailles sur ${nombre(systeme.caracteristiques(a).victuaillesMax)}`;
+    return l.length === 1 ? `Il te reste ${reste(l[0]!)}.` : `${l.map(a => `${a.nom} : ${reste(a)}`).join('. ')}.`;
+  }
   private async continuer(titre: string): Promise<boolean> {
     for (;;) {
       const k = await ui.choisir(titre, [
         { id: 'oui', texte: 'On continue', detail: 'La brigade pousse la porte.', icone: 'ui-epee' }, { id: 'sac', texte: 'Ouvrir le sac', detail: 'Le temps de manger un morceau.', icone: 'menu-sac' },
         { id: 'non', texte: 'Souffler dehors', detail: 'La visite reste ouverte, sans repayer la clé.', icone: 'menu-retour' }
-      ], { annuler: null });
+      ], { annuler: null, texte: this.forces() });
       if (k !== 'sac') return k === 'oui';
       await ui.ouvrir('sac');
     }
