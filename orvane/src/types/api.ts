@@ -171,6 +171,8 @@ export interface Cible {
   passage?: string;
   /** L'établi du village. */
   etabli?: true;
+  /** Une pièce qu'on a dans son sac et qu'il faut mettre : la boussole la montre sur l'artisan. */
+  porter?: string;
 }
 /** Vers où marcher pour la quête : `route` est le premier pas quand la cible n'est pas sur cette carte. */
 export interface Cap { quete: string; etat: 'prendre' | 'suivre' | 'rendre'; cible: Cible; route: EtapeRoute | null }

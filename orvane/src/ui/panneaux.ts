@@ -18,8 +18,8 @@ export interface Contexte<P> {
   titre(texte: string): void;
   fermer(): void;
   rafraichir(): void;
-  /** À faire à la fermeture ou avant le prochain rendu (écouteurs, minuteries). */
-  quitter(f: () => void): void;
+  /** À faire à la fermeture (`ferme` est vrai) ou avant le prochain rendu : écouteurs, minuteries, dernière question. */
+  quitter(f: (ferme: boolean) => void): void;
 }
 
 export interface Panneau<P = unknown> {
@@ -40,7 +40,7 @@ const registre = new Map<string, Panneau<never>>();
 export function definirPanneau<P>(p: Panneau<P>): void { registre.set(p.nom, p as unknown as Panneau<never>); }
 export const panneauExiste = (nom: string): boolean => registre.has(nom);
 
-interface Ouvert { nom: string; def: Panneau<unknown>; props: unknown; etat: Record<string, unknown>; racine: HTMLElement; quitter: (() => void)[]; retour: Element | null; fini: (() => void)[]; redessiner(): void }
+interface Ouvert { nom: string; def: Panneau<unknown>; props: unknown; etat: Record<string, unknown>; racine: HTMLElement; quitter: ((ferme: boolean) => void)[]; retour: Element | null; fini: (() => void)[]; redessiner(): void }
 const pile: Ouvert[] = [];
 let hote: HTMLElement | null = null;
 const temoins = new Set<(nom: string | null) => void>();
@@ -94,7 +94,7 @@ export function ouvrirPanneau(nom: string, props: unknown = {}, force = false): 
     redessiner() {
       const y = corps.scrollTop, avant = rangees(racine), actif = document.activeElement as HTMLElement | null, cle = actif && racine.contains(actif) ? actif.dataset.cle ?? actif.id : '';
       const sel = actif instanceof HTMLInputElement && /text|search/.test(actif.type) ? [actif.selectionStart, actif.selectionEnd] as const : null;
-      o.quitter.splice(0).forEach(f => f());
+      o.quitter.splice(0).forEach(f => f(false));
       vider(corps); vider(pied); vider(bande);
       titre.textContent = typeof def.titre === 'function' ? (def.titre as (p: unknown) => string)(o.props) : def.titre;
       def.rendre({
@@ -127,7 +127,7 @@ export function fermerPanneau(nom?: string, muet = false): boolean {
   for (const t of temoins) t(pile[pile.length - 1]?.nom ?? null);
   seulLeDessus();
   for (const o of fermes) {
-    o.quitter.splice(0).forEach(f => f());
+    o.quitter.splice(0).forEach(f => f(true));
     o.racine.classList.remove('voile--ouvert');
     o.racine.classList.add('voile--ferme');
     o.racine.inert = true;

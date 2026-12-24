@@ -1,6 +1,6 @@
 // La boussole de quête : où se pose le médaillon, et vers où pointe-t-il.
 import { describe, expect, it } from 'vitest';
-import { place, RAYON, seVoit } from '../../src/ui/hud/boussole-place';
+import { place, placeDuMot, RAYON, seVoit } from '../../src/ui/hud/boussole-place';
 
 const telephone = { gauche: 0, haut: 135, droite: 412, bas: 809 };
 const dedans = (p: { x: number; y: number }, c = telephone) => p.x - RAYON >= c.gauche && p.x + RAYON <= c.droite && p.y - RAYON >= c.haut && p.y + RAYON <= c.bas;
@@ -35,5 +35,25 @@ describe('le médaillon', () => {
     expect(seVoit({ x: 37, y: 430 }, telephone)).toBe(true);
     expect(seVoit({ x: 4, y: 430 }, telephone)).toBe(false);
     expect(seVoit({ x: 200, y: 120 }, telephone)).toBe(false);
+  });
+});
+
+describe('le mot', () => {
+  it('reste à l\'écran sans cacher le médaillon, où que soit la cible', () => {
+    for (const [large, l, h] of [[412, 190, 48], [360, 173, 48], [360, 90, 29], [320, 154, 48]] as const) {
+      const c = { gauche: 0, haut: 135, droite: large, bas: 560 };
+      for (let x = -200; x <= large + 200; x += 9) for (let y = -100; y <= 800; y += 9) {
+        const p = place({ x, y }, c), m = placeDuMot(p, c, l, h), vrai = Math.min(l, m.place), ou = JSON.stringify({ large, x, y, p, m });
+        const g = m.cote === 'dessus' ? p.x + m.glisse - l / 2 : m.cote === 'droite' ? p.x - RAYON - 8 - vrai : p.x + RAYON + 8;
+        expect(g, ou).toBeGreaterThanOrEqual(c.gauche); expect(g + vrai, ou).toBeLessThanOrEqual(c.droite); expect(vrai, ou).toBeGreaterThanOrEqual(Math.min(l, 95));
+        if (m.cote === 'dessus') expect(p.y - RAYON - 8 - h, ou).toBeGreaterThanOrEqual(c.haut);
+      }
+    }
+  });
+
+  it('s\'écrit au-dessus quand il y a la place, sinon à côté', () => {
+    expect(placeDuMot(place({ x: 200, y: 500 }, telephone), telephone, 150, 29)).toMatchObject({ cote: 'dessus', glisse: 0 });
+    expect(placeDuMot(place({ x: 60, y: 500 }, telephone), telephone, 150, 29)).toMatchObject({ cote: 'dessus', glisse: 21 });
+    expect(placeDuMot(place({ x: 60, y: 235 }, telephone), telephone, 150, 29).cote).toBe('gauche');
   });
 });

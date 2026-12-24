@@ -1,5 +1,6 @@
 // Le cap : ce qu'attend la quête suivie devient un lieu où marcher, et ce qu'on y cherche.
 import { beforeEach, describe, expect, it } from 'vitest';
+import { D } from '../../src/donnees';
 import { monde } from '../../src/monde';
 import { systeme } from '../../src/systeme';
 import { ciblesDeQuete } from '../../src/systeme/cap';
@@ -51,6 +52,23 @@ describe('ce que la quête attend', () => {
     expect(ciblesDeQuete(a, 'q-tuer')).toEqual([{ cartes: ['prairie.village'], pnj: 'boulanger' }]);
     prendre('q-tuer'); a.quetes['q-tuer']!.compteurs = [3];
     expect(ciblesDeQuete(a, 'q-tuer')).toEqual([{ cartes: ['prairie.village'], pnj: 'boulanger' }]);
+  });
+
+  it('montre sur soi la pièce à mettre quand elle est au sac, sinon où la trouver', () => {
+    prendre('q-equiper');
+    const [toque, ...autres] = D.panoplie('paille').pieces;
+    donner(a, toque!, 1);
+    expect(ciblesDeQuete(a, 'q-equiper')).toEqual([{ cartes: ['prairie.village'], porter: toque }]);
+    // Portée : ce sont les autres pièces que l'on cherche
+    ok(systeme.equiper(a, a.sac.find(o => o.ref === toque)!.uid));
+    expect(ciblesDeQuete(a, 'q-equiper').some(c => c.porter)).toBe(false);
+    donner(a, autres[0]!, 1);
+    expect(ciblesDeQuete(a, 'q-equiper')).toEqual([{ cartes: ['prairie.village'], porter: autres[0] }]);
+  });
+
+  it('mène aux marchands du pays pour acheter ou vendre', () => {
+    expect(cibles('q-acheter')).toEqual([{ cartes: ['prairie.village'], pnj: 'marchande' }]);
+    expect(cibles('q-vendre')).toEqual([{ cartes: ['prairie.village'], pnj: 'marchande' }]);
   });
 
   it('ramène au village quand rien ne se montre du doigt, et ne dit rien d\'une quête inconnue', () => {

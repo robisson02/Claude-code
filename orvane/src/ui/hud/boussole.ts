@@ -2,7 +2,7 @@
 import '../styles/boussole.css';
 import { h, remplacer, type Enfant } from '../dom';
 import { fr } from '../composants';
-import { type Cadre, type Point, place, seVoit } from './boussole-place';
+import { type Cadre, type Point, place, placeDuMot, seVoit } from './boussole-place';
 import { poserAttribut, poserTexte } from './outils';
 
 export interface Repere {
@@ -10,15 +10,17 @@ export interface Repere {
   cle: string;
   /** Où l'on va, en deux ou trois mots. */
   texte: string;
+  /** Ce que fait le toucher, pour qui écoute l'écran ; d'ordinaire « y aller ». */
+  geste?: string;
   image: () => Enfant;
   aller(): void;
 }
 
-const SVG = 'http://www.w3.org/2000/svg', NULLE = { x: NaN, y: NaN, angle: NaN, cote: '' };
+const SVG = 'http://www.w3.org/2000/svg', NULLE = { x: NaN, y: NaN, angle: NaN, cote: '', glisse: NaN, large: NaN };
 /** Combien de temps le mot se lit avant de laisser la place au paysage, en millisecondes. */
 const MOT = 6000;
 let piece: { racine: HTMLElement; image: HTMLElement; mot: HTMLElement } | null = null, repere: Repere | null = null, dit = 0, vu = NULLE;
-let lu: { cadre: Cadre; a: number } | null = null;
+let lu: { cadre: Cadre; a: number } | null = null, taille: { l: number; h: number } | null = null;
 
 /** Une goutte de laiton : ronde derrière, pointue devant. */
 function pointe(): SVGElement {
@@ -34,7 +36,7 @@ export function creerBoussole(): HTMLElement {
   tour.append(pointe());
   const racine = h('button.boussole', { type: 'button', hidden: true, data: { cle: 'boussole' }, onclick: () => repere?.aller() }, tour, image, mot);
   clearTimeout(dit);
-  piece = { racine, image, mot }; repere = null; vu = NULLE; lu = null;
+  piece = { racine, image, mot }; repere = null; vu = NULLE; lu = null; taille = null;
   return racine;
 }
 
@@ -47,8 +49,8 @@ export function montrerRepere(r: Repere | null): void {
   if (!neuf) return;
   const { racine, image, mot } = piece;
   remplacer(image, r.image());
-  poserTexte(mot, fr(r.texte)); poserAttribut(racine, 'aria-label', fr(`${r.texte} : y aller`));
-  vu = NULLE;
+  poserTexte(mot, fr(r.texte)); poserAttribut(racine, 'aria-label', fr(`${r.texte} : ${r.geste ?? 'y aller'}`));
+  vu = NULLE; taille = null;
   clearTimeout(dit); racine.dataset.mot = 'oui'; dit = window.setTimeout(() => { delete racine.dataset.mot; }, MOT);
 }
 
@@ -68,12 +70,16 @@ function cadreLibre(racine: HTMLElement, t: number): Cadre {
 /** Suit la cible à chaque image, et n'écrit que ce qui a bougé. `seMontre` : la cible porte déjà un signe, le médaillon s'efface quand on la voit. */
 export function suivreRepere(cible: Point, t: number, seMontre: boolean): void {
   if (!piece || !repere) return;
-  const { racine } = piece, c = cadreLibre(racine, t), p = place(cible, c), cache = seMontre && seVoit(cible, c);
+  const { racine, mot } = piece, c = cadreLibre(racine, t), p = place(cible, c), cache = seMontre && seVoit(cible, c);
   if (racine.hidden !== cache) racine.hidden = cache;
   if (cache) return;
-  const x = Math.round(p.x * 2) / 2, y = Math.round(p.y * 2) / 2, angle = Math.round(p.angle), cote = p.surPlace ? 'dessus' : p.x > (c.gauche + c.droite) / 2 ? 'droite' : 'gauche';
+  // Le mot se mesure une fois, à sa largeur naturelle ; ensuite seule sa place change
+  if (!taille?.l) { mot.style.maxWidth = ''; taille = { l: mot.offsetWidth, h: mot.offsetHeight }; }
+  const x = Math.round(p.x * 2) / 2, y = Math.round(p.y * 2) / 2, angle = Math.round(p.angle), m = placeDuMot(p, c, taille.l, taille.h), { cote } = m, glisse = Math.round(m.glisse), large = m.place < taille.l ? Math.floor(m.place) : NaN;
   if (x !== vu.x || y !== vu.y) racine.style.transform = `translate(${x}px, ${y}px)`;
   if (angle !== vu.angle) racine.style.setProperty('--angle', `${angle}deg`);
   if (cote !== vu.cote) racine.dataset.cote = cote;
-  vu = { x, y, angle, cote };
+  if (glisse !== vu.glisse) mot.style.transform = glisse ? `translateX(${glisse}px)` : '';
+  if (!Object.is(large, vu.large)) mot.style.maxWidth = large ? `${large}px` : '';
+  vu = { x, y, angle, cote, glisse, large };
 }

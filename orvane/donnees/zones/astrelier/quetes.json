@@ -191,12 +191,12 @@
       },
       {
         "id": "e6",
-        "texte": "Touche un épi d'avoine folle pour le cueillir. Il en faut trois poignées. Il en pousse sur presque toutes les îles.",
+        "texte": "Touche l'avoine folle pour la cueillir : elle louche, mais elle ne mord pas. Il en faut trois poignées. Il en pousse sur presque toutes les îles.",
         "objectifs": [{ "type": "recolter", "ressource": "champ-d-avoine", "n": 3 }]
       },
       {
         "id": "e7",
-        "texte": "À la Halle, demande l'établi à Ébauche-Bée. Métier cuisinier, recette « Pain d'essai ». Ne lui dis pas encore pour qui.",
+        "texte": "À la Halle, touche l'établi. Métier cuisinier, recette « Pain d'essai ». Ne dis pas encore à Ébauche-Bée pour qui.",
         "objectifs": [{ "type": "fabriquer", "objet": "pain-d-essai", "n": 1 }]
       },
       {

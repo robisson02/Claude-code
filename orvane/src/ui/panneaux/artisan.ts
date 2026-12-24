@@ -12,6 +12,7 @@ import { ELEMENTS, type Element } from '../../types/commun';
 import type { CaracObjet } from '../../types/contenu';
 import type { ApparenceArtisan, Artisan, CapitalArtisan } from '../../types/etat';
 import { iconeUi, portraitArtisan } from '../../rendu/icones';
+import { confirmer } from '../base/boites';
 import { h } from '../dom';
 import { bouton, fr, ligne, onglets, titreSection, vide } from '../composants';
 import { definirPanneau, type Contexte } from '../panneaux';
@@ -41,6 +42,9 @@ definirPanneau<{ onglet?: Onglet }>({
     ], e.onglet, o => { e.onglet = o; c.rafraichir(); c.corps.scrollTop = 0; }));
     deuxColonnes(c);
     ({ valeurs: ongletValeurs, panoplies: ongletPanoplies, apparence: ongletApparence, titre: ongletTitre })[e.onglet](c, e, a);
+    // Fermer sans valider ne jette rien : on demande
+    const voulu = e.brouillon;
+    if (voulu) c.quitter(ferme => { if (ferme) void garderLesPoints(a, voulu); });
   }
 });
 
@@ -65,6 +69,11 @@ function appliquer(a: Artisan, voulu: CapitalArtisan): boolean {
     }
     return true;
   });
+}
+
+const valider = (a: Artisan, voulu: CapitalArtisan): void => { if (appliquer(a, voulu)) son.jouer('valider'), message(fr('C’est noté : tes points sont placés.'), 'succes'); };
+async function garderLesPoints(a: Artisan, voulu: CapitalArtisan): Promise<void> {
+  if (await confirmer('Tu as déplacé des points sans les valider. On les garde comme ça ?', { titre: 'Tes points', oui: 'Je garde', non: 'Je laisse tomber' })) valider(a, voulu);
 }
 
 function ongletValeurs(c: Contexte<unknown>, e: Etat, a: Artisan): void {
@@ -96,7 +105,7 @@ function ongletValeurs(c: Contexte<unknown>, e: Etat, a: Artisan): void {
     c.pied.append(
       h('div.pied__bilan', { 'aria-live': 'polite', tabindex: l.length > 3 ? '0' : null }, l.length ? l.map(([x, v]) => h(`span.total__un${v < 0 ? '.total__un--perte' : ''}`, null, iconeCarac(x, 20), texteStat(x, v))) : h('span.pied__note', null, 'Rien de changé au total')),
       bouton('Annuler', { genre: 'discret', cle: 'annuler', clic: () => { e.brouillon = null; c.rafraichir(); } }),
-      bouton('Valider', { genre: 'principal', icone: 'menu-valider', cle: 'valider', clic: () => { const v = e.brouillon!; e.brouillon = null; if (appliquer(a, v)) son.jouer('valider'), message(fr('C’est noté : tes points sont placés.'), 'succes'); c.rafraichir(); } }));
+      bouton('Valider', { genre: 'principal', icone: 'menu-valider', cle: 'valider', clic: () => { const v = e.brouillon!; e.brouillon = null; valider(a, v); c.rafraichir(); } }));
   }
 }
 

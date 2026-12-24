@@ -6,6 +6,9 @@ export interface Cadre { gauche: number; haut: number; droite: number; bas: numb
 export const RAYON = 28;
 const AIR = 16, ECART = 20;
 
+/** Ce qui sépare le mot du médaillon, et du bord de l'écran. */
+const JOUR = 8, BORD = 6;
+
 /** La cible est à l'écran, même tout au bord. */
 export const seVoit = (p: Point, c: Cadre): boolean => p.x > c.gauche + 12 && p.x < c.droite - 12 && p.y > c.haut + 8 && p.y < c.bas - 24;
 
@@ -16,4 +19,12 @@ export function place(cible: Point, c: Cadre): Point & { angle: number; surPlace
   const mx = (g + d) / 2, my = (h + b) / 2, dx = cible.x - mx, dy = cible.y - my;
   const k = Math.min(1, dx ? (d - g) / 2 / Math.abs(dx) : 1, dy ? (b - h) / 2 / Math.abs(dy) : 1), x = mx + dx * k, y = my + dy * k;
   return { x, y, angle: Math.atan2(cible.y - y, cible.x - x) * 180 / Math.PI, surPlace: false };
+}
+
+export type Cote = 'dessus' | 'droite' | 'gauche';
+/** Où s'écrit le mot, de `l` sur `h` : au-dessus du médaillon posé sur sa cible, glissé pour rester à l'écran ; sinon du côté le plus large, sans dépasser `place`. */
+export function placeDuMot(p: Point & { surPlace: boolean }, c: Cadre, l: number, h: number): { cote: Cote; glisse: number; place: number } {
+  const largeur = c.droite - c.gauche, aDroite = p.x > (c.gauche + c.droite) / 2;
+  if (p.surPlace && l + 2 * BORD <= largeur && p.y - RAYON - JOUR - h >= c.haut) return { cote: 'dessus', glisse: Math.min(Math.max(p.x, c.gauche + BORD + l / 2), c.droite - BORD - l / 2) - p.x, place: largeur - 2 * BORD };
+  return { cote: aDroite ? 'droite' : 'gauche', glisse: 0, place: (aDroite ? p.x - c.gauche : c.droite - p.x) - RAYON - JOUR - BORD };
 }

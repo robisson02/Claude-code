@@ -39,6 +39,13 @@ function sources(objet: string, ici: string | null): Cible[] {
   const tout = [...chasser, ...cueillir, ...etals];
   return tout.length ? tout : D.tout.recettes.some(r => r.objet === objet) ? atelier() : [];
 }
+/** Ce qu'il faut porter : c'est déjà dans le sac, ou bien là où on se le procure. */
+function habits(o: Extract<ObjectifDef, { type: 'equiper' }>, ici: string | null, artisan: Artisan): Cible[] {
+  const voulus = o.objet ? [o.objet] : o.panoplie && D.existe('panoplie', o.panoplie) ? D.panoplie(o.panoplie).pieces : [], auSac = voulus.find(v => compter(artisan, v) > 0);
+  return auSac ? [{ cartes: [artisan.position.carte], porter: auSac }] : voulus.filter(v => !Object.values(artisan.equipement).some(p => p?.ref === v)).flatMap(v => sources(v, ici));
+}
+/** Qui tient boutique dans le pays de la quête. */
+const marchands = (ici: string | null): Cible[] => zone(ici).flatMap(z => D.tout.pnj.filter(p => p.boutique && z.cartes.some(c => c.id === p.carte)).flatMap(p => chez(p.id)));
 /** Chaque village a son établi. */
 const atelier = (): Cible[] => [{ cartes: D.tout.zones.flatMap(z => z.cartes.filter(c => c.role === 'village').map(c => c.id)), etabli: true }];
 
@@ -56,7 +63,8 @@ function ciblesDe(o: ObjectifDef, q: QueteDef, artisan: Artisan): Cible[] {
     case 'recolter': return o.ressource ? cueillette(o.ressource, q.zone) : [];
     case 'fabriquer': return atelier();
     case 'voyager': return D.tout.zones.flatMap(z => z.passages).filter(p => p.moyen === o.moyen).map(p => ({ cartes: [p.carte], passage: p.id }));
-    case 'ville': return o.geste === 'concours' && D.existe('carte', 'grand-etal.arene') ? [{ cartes: ['grand-etal.arene'] }] : [];
+    case 'equiper': return habits(o, q.zone, artisan);
+    case 'ville': return o.geste === 'acheter' || o.geste === 'vendre' ? marchands(q.zone) : o.geste === 'concours' && D.existe('carte', 'grand-etal.arene') ? [{ cartes: ['grand-etal.arene'] }] : [];
     default: return [];
   }
 }

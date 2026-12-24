@@ -9,6 +9,7 @@ const ROND = 46;
 export function motDuCap({ cible, route }: Cap): string {
   if (route?.four) return 'Le Four banal';
   if (route) return `Vers ${dansLaPhrase(D.carte(route.vers).carte.nom)}`;
+  if (cible.porter) return `${D.objet(cible.porter).nom}, à porter`;
   if (cible.pnj) return D.pnj(cible.pnj).nom;
   if (cible.porte) return D.donjon(cible.porte).nom;
   if (cible.monstres) return cible.monstres[0] ? D.monstre(cible.monstres[0]).nom : 'Un groupe de monstres';
@@ -20,7 +21,7 @@ export function motDuCap({ cible, route }: Cap): string {
 export function imageDuCap({ cible: c }: Cap): HTMLElement {
   if (c.pnj) return portraitPnj(D.pnj(c.pnj).dessin, ROND);
   if (c.monstres?.[0]) return portraitMonstre(c.monstres[0], ROND);
-  const objet = c.ressource ? D.tout.recoltes.find(r => r.id === c.ressource)?.objet : null;
+  const objet = c.porter ?? (c.ressource ? D.tout.recoltes.find(r => r.id === c.ressource)?.objet : null);
   if (objet && D.existe('objet', objet)) return iconeObjet(D.objet(objet), 38);
   return iconeUi(c.etabli ? 'menu-metiers' : c.porte ? 'menu-verrou' : c.monstres ? 'ui-epee' : 'menu-carte', 36);
 }

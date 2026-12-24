@@ -1,6 +1,7 @@
 // Ce que plusieurs panneaux montrent d'une quête : où aller, qui la donne, ses objectifs, ce qu'elle rapporte.
 import { systeme } from '../../../systeme';
 import { D } from '../../../donnees';
+import { monde } from '../../../monde';
 import { jeu } from '../../../noyau/jeu';
 import { nombre } from '../../../noyau/textes';
 import { iconeObjet, iconeUi } from '../../../rendu/icones';
@@ -17,8 +18,11 @@ export const GENRES: Record<QueteDef['type'], { nom: string; icone: string }> = 
 };
 export const dernierPas = (artisan: Artisan, id: string): boolean => { const p = systeme.progression(artisan, id); return !!p && p.derniere && p.complete; };
 
-/** Là où il faut aller pour avancer : le premier objectif pas encore fait, sinon celui à qui la rendre. */
-export const lieuDeQuete = (artisan: Artisan, q: QueteDef): string | null => systeme.ciblesDeQuete(artisan, q.id)[0]?.cartes[0] ?? null;
+/** Là où il faut aller pour avancer : ici si cela s'y trouve, sinon au plus près, comme la boussole. */
+export function lieuDeQuete(artisan: Artisan, q: QueteDef): string | null {
+  const cartes = systeme.ciblesDeQuete(artisan, q.id).flatMap(c => c.cartes), ici = artisan.position.carte;
+  return cartes.includes(ici) ? ici : monde.route(jeu.compte, ici, cartes)?.but ?? cartes[0] ?? null;
+}
 
 function iconeObjectif(o: ObjectifDef, taille: number): HTMLElement {
   const objet = (id: string | undefined) => (id && D.existe('objet', id) ? iconeObjet(D.objet(id), taille) : null);
