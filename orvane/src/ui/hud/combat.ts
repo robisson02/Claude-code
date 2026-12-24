@@ -190,7 +190,7 @@ export function hudCombat(etat: EtatCombat | null, actions?: ActionsHudCombat): 
   if (!etat || !actions) { setTimeout(() => { if (!hud) retenirAnnonces('combat', false); }, 900); return; }
   retenirAnnonces('combat', true);
   // Un sac ou une carte restés ouverts cacheraient le combat, minuteur en marche.
-  while (fermerPanneau());
+  while (fermerPanneau(undefined, true));
   hud = creer(etat, actions);
   couche('hud').append(hud.racine);
   hud.maj(etat, VIDE);

@@ -56,7 +56,7 @@ export const blocFriandise = (def: ObjetDef): HTMLElement => h('ul.effets-objet'
 /** Du sac à la gamelle : on choisit qui mange, s'il y a le choix. */
 export async function donnerABete(a: Artisan, friandise: InstanceObjet): Promise<void> {
   const betes = systeme.betesPour(a, friandise.ref), plat = systeme.objet(friandise.ref);
-  if (!betes.length) { son.jouer('refus'); message(fr(`Aucune bête à toi n’en veut : il en faut une de niveau ${plat.repas!.jusqua} ou moins, qui grandit encore.`), 'info'); return; }
+  if (!betes.length) { message(fr(`Aucune bête à toi n’en veut : il en faut une de niveau ${plat.repas!.jusqua} ou moins, qui grandit encore.`), 'info'); return; }
   const choix = betes.length === 1 ? betes[0]!.uid : await choisir('Qui la mange ?', betes.slice(0, 12).map(b => {
     const k = systeme.croissance(b);
     return { id: b.uid, texte: systeme.objet(b.ref).nom, detail: `Repas ${k.mange} sur ${k.total} : encore ${k.reste} avant de grandir` };

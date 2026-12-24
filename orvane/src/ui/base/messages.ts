@@ -1,4 +1,5 @@
 // Les petites bandes du haut de l'écran : elles se lisent, ne bloquent aucun geste et s'en vont seules.
+import { son } from '../../audio';
 import { h } from '../dom';
 import { fr } from '../composants';
 import { iconeUi } from '../../rendu/icones';
@@ -35,6 +36,7 @@ function mettreAJour(): void {
 
 export function message(texte: string, genre: GenreMessage = 'info'): void {
   if (!texte) return;
+  if (genre === 'refus') son.jouer('refus'); else if (genre === 'butin') son.jouer(texte.includes('Blé') ? 'ble' : 'objet');
   bandes.ajouter(fr(texte), genre, performance.now());
   mettreAJour();
 }

@@ -1,4 +1,5 @@
 // Une recette ouverte : ce qu'elle donne, ce qu'elle demande et où le trouver, puis la fabrication et son résultat.
+import { GESTES, son } from '../../../audio';
 import { systeme } from '../../../systeme';
 import { jeu } from '../../../noyau/jeu';
 import { nombre, nombreCourt, pluriel } from '../../../noyau/textes';
@@ -24,7 +25,8 @@ export function recetteOuverte(c: Contexte<unknown>, e: Atelier, r: RecetteDef, 
   const max = Math.max(1, etat.possible), n = e.n = Math.min(Math.max(1, e.n), max), sortie = e.sortie?.recette === r.id ? e.sortie : null;
   const fabriquer = () => {
     const f = systeme.fabriquer(jeu.compte, a, r.id, e.n);
-    if (!dire(f)) return;
+    if (!dire(f, undefined, systeme.estBete(def) ? 'calin' : GESTES[r.metier])) return;
+    if (f.niveaux) son.jouer('niveau', { delai: 500 });
     const sorties = (f.objets ?? []).reduce((s, o) => s + o.n, 0);
     e.sortie = { recette: r.id, objets: f.objets ?? [], n: sorties, xp: f.xp ?? 0, niveaux: f.niveaux ?? 0, tours: f.tours ?? 0, plus: sorties - e.n * r.quantite };
     c.etat.yColonne = 0;

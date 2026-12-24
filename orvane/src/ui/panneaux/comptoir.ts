@@ -93,7 +93,7 @@ function annonces(c: Contexte<unknown>, e: Etat): void {
       caseObjet(def, { inst: { ...x.objet, nouveau: false }, taille: 58, cle: `offre-${x.uid}`, clic: () => { void ouvrirPanneau('fiche-objet', { uid: x.objet.uid }); } }),
       h('div.offre__dit', null, h('strong', null, fr(`${x.objet.n > 1 ? `${nombre(x.objet.n)} × ` : ''}${def.nom}`)),
         vendu ? h('small', null, prix(x.net), ' t’attendent au garde-manger.') : [h('small.offre__prix', null, prix(x.prix), x.net < x.prix ? h('span', null, `, dont ${nombre(x.net)} pour toi`) : null), h('small', null, attenteLisible(x.attente))]),
-      vendu ? h('span.offre__tampon', { 'aria-hidden': 'true' }, 'Vendu') : bouton('Retirer', { genre: 'discret', petit: true, cle: `retirer-${x.uid}`, etiquette: fr(`Retirer de la vente : ${def.nom}`), clic: () => { dire(retirer(x), `${def.nom} : de retour dans ton sac.`); } }));
+      vendu ? h('span.offre__tampon', { 'aria-hidden': 'true' }, 'Vendu') : bouton('Retirer', { genre: 'discret', petit: true, cle: `retirer-${x.uid}`, etiquette: fr(`Retirer de la vente : ${def.nom}`), clic: () => { dire(retirer(x), `${def.nom} : de retour dans ton sac.`, 'objet'); } }));
   };
   if (!l.length) {
     c.corps.append(vide('Tu n’as rien en vente. Mets un premier lot sur ton étal !', 'menu-comptoir'));

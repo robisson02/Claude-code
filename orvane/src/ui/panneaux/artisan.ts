@@ -1,4 +1,5 @@
 // L'artisan : ses points et ses valeurs, ses panoplies, son allure, son titre.
+import { son } from '../../audio';
 import '../styles/artisan.css';
 import { systeme } from '../../systeme';
 import { CONST } from '../../combat/constantes';
@@ -95,7 +96,7 @@ function ongletValeurs(c: Contexte<unknown>, e: Etat, a: Artisan): void {
     c.pied.append(
       h('div.pied__bilan', { 'aria-live': 'polite', tabindex: l.length > 3 ? '0' : null }, l.length ? l.map(([x, v]) => h(`span.total__un${v < 0 ? '.total__un--perte' : ''}`, null, iconeCarac(x, 20), texteStat(x, v))) : h('span.pied__note', null, 'Rien de changé au total')),
       bouton('Annuler', { genre: 'discret', cle: 'annuler', clic: () => { e.brouillon = null; c.rafraichir(); } }),
-      bouton('Valider', { genre: 'principal', icone: 'menu-valider', cle: 'valider', clic: () => { const v = e.brouillon!; e.brouillon = null; if (appliquer(a, v)) message(fr('C’est noté : tes points sont placés.'), 'succes'); c.rafraichir(); } }));
+      bouton('Valider', { genre: 'principal', icone: 'menu-valider', cle: 'valider', clic: () => { const v = e.brouillon!; e.brouillon = null; if (appliquer(a, v)) son.jouer('valider'), message(fr('C’est noté : tes points sont placés.'), 'succes'); c.rafraichir(); } }));
   }
 }
 
@@ -167,7 +168,7 @@ function ongletApparence(c: Contexte<unknown>, e: Etat, a: Artisan): void {
 }
 
 function ongletTitre(c: Contexte<unknown>, _e: Etat, a: Artisan): void {
-  const l = systeme.titres(jeu.compte, a), choisir = (t: string | null) => { dire(systeme.choisirTitre(jeu.compte, a, t), t ? `On t’appellera « ${a.nom}, ${t} ».` : 'Plus de titre : ton prénom suffit.'); };
+  const l = systeme.titres(jeu.compte, a), choisir = (t: string | null) => { dire(systeme.choisirTitre(jeu.compte, a, t), t ? `On t’appellera « ${a.nom}, ${t} ».` : 'Plus de titre : ton prénom suffit.', 'craie'); };
   const enseigne = h('div.enseigne', null, h('strong', null, a.nom), h('span', null, a.titre ?? nomDeClasse(a)));
   if (!l.length) { c.corps.append(enseigne, vide('Pas encore de titre. Les succès, les quêtes et les donjons en donnent.', 'menu-succes')); return; }
   c.corps.append(h('div.colonnes', null, h('section', { 'aria-label': 'Ton enseigne' }, enseigne), h('section', { 'aria-label': 'Mes titres' }, titreSection('Mes titres', pluriel(l.length, 'gagné')), h('div.liste-titres', null,

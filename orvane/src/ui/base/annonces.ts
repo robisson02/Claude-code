@@ -1,4 +1,5 @@
 // Les grands moments : le ruban au centre (niveau, zone libérée, boss, succès, quête) et le nom du lieu où l'on arrive.
+import { son, type NomEffet } from '../../audio';
 import { h } from '../dom';
 import { fr } from '../composants';
 import { iconeUi } from '../../rendu/icones';
@@ -6,7 +7,7 @@ import { couche } from './couches';
 import { FileDAttente } from './files';
 
 export type GenreAnnonce = 'niveau' | 'succes' | 'zone' | 'boss' | 'quete';
-interface Annonce { titre: string; sous: string; genre: GenreAnnonce }
+interface Annonce { titre: string; sous: string; genre: GenreAnnonce; bruit: NomEffet | null }
 
 const DUREE = 2000, DUREE_PRESSEE = 1500, SORTIE = 260;
 /** Ce qui coiffe le ruban : un ornement peint de public/ressources/ui, ou une icône. */
@@ -27,7 +28,7 @@ function dessiner(a: Annonce, duree: number): HTMLElement {
 }
 
 const file = new FileDAttente<Annonce>({
-  montrer(a, duree) { partir(affiche); couche('annonces').append((affiche = dessiner(a, duree))); },
+  montrer(a, duree) { partir(affiche); couche('annonces').append((affiche = dessiner(a, duree))); son.jouer(a.bruit); },
   cacher() { partir(affiche); affiche = null; },
   duree: (_, attente) => (attente > 1 ? DUREE_PRESSEE : DUREE),
   pareil: (a, b) => a.titre === b.titre && a.genre === b.genre,
@@ -35,7 +36,8 @@ const file = new FileDAttente<Annonce>({
   plusTard: (f, ms) => { setTimeout(f, ms); }
 });
 
-export const annonce = (titre: string, sousTitre = '', genre: GenreAnnonce = 'succes'): void => { file.ajouter({ titre: fr(titre), sous: fr(sousTitre), genre }); };
+/** `bruit` s'entend quand le ruban se déroule, pas quand on le demande : il attend parfois la fin d'un combat. */
+export const annonce = (titre: string, sousTitre = '', genre: GenreAnnonce = 'succes', bruit: NomEffet | null = null): void => { file.ajouter({ titre: fr(titre), sous: fr(sousTitre), genre, bruit }); };
 const retenues = new Set<string>();
 /**
  * Pendant un combat, l'addition, le titre… les annonces attendent, sauf l'entrée d'un boss. `qui` : l'écran qui les retient, puis les relâche.

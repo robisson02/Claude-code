@@ -233,7 +233,7 @@ export function preparer(changer: (f: Fichiers) => void = () => {}): Compte {
   jeu.installer(compte);
   for (const s of sourd) s();
   for (const k of Object.keys(entendu)) delete entendu[k as keyof EvenementsBus];
-  sourd = (['compte:change', 'artisan:change', 'niveau:gagne', 'quete:change', 'succes:obtenu', 'zone:liberee', 'carte:entree', 'combat:fin', 'message'] as const)
+  sourd = (['compte:change', 'artisan:change', 'niveau:gagne', 'quete:change', 'quete:pas', 'succes:obtenu', 'zone:liberee', 'carte:entree', 'combat:fin', 'message'] as const)
     .map(nom => bus.sur(nom, (x: unknown) => { ((entendu as Record<string, unknown[]>)[nom] ??= []).push(x); }));
   return compte;
 }

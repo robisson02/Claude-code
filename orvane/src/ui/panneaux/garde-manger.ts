@@ -1,4 +1,5 @@
 // Le garde-manger : le sac d'un côté, de l'autre les étagères, communes à tous les artisans du compte.
+import { son } from '../../audio';
 import '../styles/artisan.css';
 import { systeme } from '../../systeme';
 import { grouper } from '../../systeme/signaux';
@@ -38,12 +39,13 @@ definirPanneau({
       const agir = cote === 'sac' ? systeme.deposer : systeme.reprendre, passes = new Set<string>();
       grouper('garde-manger', () => { for (const x of l) { const { ref } = x.inst; if (!dire(agir(compte, a, x.inst.uid, x.n))) break; passes.add(ref); } });
       vider(e[cote]);
+      if (passes.size) son.jouer('objet');
       if (passes.size) e.arrive = { cote: FACE[cote], refs: passes };
     };
     const pied = () => {
       const cote: Cote = Object.keys(e.coffre.choisis).length || e.ble === 'coffre' ? 'coffre' : 'sac';
       if (e.ble) {
-        const max = ble[cote], verser = (n: number) => { if (dire((cote === 'sac' ? systeme.deposerBle : systeme.reprendreBle)(compte, a, n), `${nombre(n)} Blé ${cote === 'sac' ? 'au garde-manger' : 'dans ta bourse'}.`)) e.ble = ''; };
+        const max = ble[cote], verser = (n: number) => { if (dire((cote === 'sac' ? systeme.deposerBle : systeme.reprendreBle)(compte, a, n), `${nombre(n)} Blé ${cote === 'sac' ? 'au garde-manger' : 'dans ta bourse'}.`, 'ble')) e.ble = ''; };
         remplirPied(c, max ? [h('div.pied__objet', null, iconeUi('ui-ble', 44), h('span', null, h('strong', null, `${VERBES[cote]} du Blé`), h('small', null, cote === 'sac' ? 'Il servira à tous tes artisans.' : 'Il ira dans ta bourse.'))),
           saisieBle('Combien de Blé', Math.min(e.montant, max), max, [['La moitié', max / 2], ['Tout', max]], { cle: 'ble', poser: n => { e.montant = n; }, redessiner: pied }), bouton(VERBES[cote], { genre: 'principal', cle: 'agir', clic: () => verser(Math.min(e.montant, max)) })]
           : h('p.pied__note', null, cote === 'sac' ? 'Ta bourse est vide.' : 'Il n’y a pas de Blé sur les étagères.'));

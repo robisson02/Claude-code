@@ -1,5 +1,6 @@
 // Les panneaux de l'interface : une pile de fenêtres HTML au-dessus du terrain. Chaque panneau est un fichier de
 // src/ui/panneaux/ qui appelle definirPanneau(…) ; src/ui/index.ts les importe tous.
+import { son } from '../audio';
 import { h, vider, ajouter, type Enfant } from './dom';
 import { iconeUi } from '../rendu/icones';
 import { bus, message } from '../noyau/bus';
@@ -80,7 +81,8 @@ export function ouvrirPanneau(nom: string, props: unknown = {}, force = false): 
   const haut = pile[pile.length - 1];
   if (haut?.nom === nom) { haut.props = props; haut.redessiner(); return new Promise(f => haut.fini.push(f)); }
   const forme = def.forme ?? 'plein';
-  if (forme !== 'feuille') while (pile.length && !pile[pile.length - 1]!.def.bloquant) fermerPanneau();
+  if (forme !== 'feuille') while (pile.length && !pile[pile.length - 1]!.def.bloquant) fermerPanneau(undefined, true);
+  if (forme !== 'ecran') son.jouer(forme === 'feuille' ? 'page' : 'ouvrir');
   const titre = h('h2.panneau__titre', { id: `titre-${nom}` }), corps = h('div.panneau__corps', { tabindex: '-1' }), pied = h('footer.panneau__pied'), bande = h('div.panneau__bande');
   const racine = h(`div.voile.voile--${forme}`, { onpointerdown: (e: PointerEvent) => { if (e.target === racine && !def.bloquant && forme !== 'ecran') fermerPanneau(nom); } },
     h(`section.panneau.panneau--${forme}`, { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': `titre-${nom}`, data: { panneau: nom } },
@@ -115,11 +117,12 @@ export function ouvrirPanneau(nom: string, props: unknown = {}, force = false): 
   return new Promise(f => o.fini.push(f));
 }
 
-/** Ferme le panneau nommé (et ceux posés dessus), ou celui du dessus. Vrai s'il y avait quelque chose à fermer. */
-export function fermerPanneau(nom?: string): boolean {
+/** Ferme le panneau nommé (et ceux posés dessus), ou celui du dessus. Vrai s'il y avait quelque chose à fermer. `muet` : sans bruit, quand c'est le jeu qui range. */
+export function fermerPanneau(nom?: string, muet = false): boolean {
   const i = nom === undefined ? pile.length - 1 : pile.findIndex(o => o.nom === nom);
   if (i < 0) return false;
-  const fermes = pile.splice(i).reverse();
+  const fermes = pile.splice(i).reverse(), dessous = fermes[fermes.length - 1]!.def.forme ?? 'plein';
+  if (!muet && dessous !== 'ecran') son.jouer(dessous === 'feuille' ? 'page' : 'fermer');
   // Avant de rendre le clavier à ce qui est dessous : tant qu'un panneau est ouvert, il n'y a pas droit (base/couches.ts).
   for (const t of temoins) t(pile[pile.length - 1]?.nom ?? null);
   seulLeDessus();

@@ -15,12 +15,15 @@ regie.suiveurs.push(musique, ambiances);
 /** Un nom connu est proposé par l'éditeur ; les autres passent aussi (le contenu est libre) et ne font qu'un avertissement. */
 type Libre<T extends string> = T | (string & {});
 
+let demandes = 0;
 export const son = {
   /** Change de musique, en fondu ; null : silence. Le morceau de la zone reprend où il en était après un combat. */
   musique(id: Libre<NomMusique> | null): void { musique.changer(id); },
   /** Joue un bruitage (null : rien, pour enchaîner sur effetPour). `delai` en millisecondes, `hauteur` en demi-tons, `pan` de −1
    *  (gauche) à 1 (droite). */
-  jouer(effet: Libre<NomEffet> | null, opts?: OptionsSon): void { if (effet !== null) regie.jouer(effet, opts); },
+  jouer(effet: Libre<NomEffet> | null, opts?: OptionsSon): void { if (effet !== null) { demandes++; regie.jouer(effet, opts); } },
+  /** Combien de bruitages ont été demandés : l'interface sait ainsi qu'un toucher a déjà fait le sien. */
+  demandes: (): number => demandes,
   /** Volumes de 0 à 1. */
   volumes(musique: number, sons: number): void { regie.volumes(musique, sons); },
   /** À appeler au tout début du jeu, avant la première image. Les navigateurs se taisent jusqu'au premier geste : le son l'attend, et

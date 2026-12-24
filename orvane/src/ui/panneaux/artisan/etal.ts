@@ -35,7 +35,7 @@ export function etal(c: Contexte<unknown>, e: EtatEtal, articles: readonly Artic
   const enMain = () => {
     const x = pris(), max = x ? Math.max(1, Math.min(x.stock ?? LOT_MAX, Math.floor(a.ble / x.prix), LOT_MAX)) : 1, raison = !x ? undefined : x.raison ?? (a.ble < x.prix ? `Il te manque ${nombre(x.prix - a.ble)} Blé.` : undefined);
     e.n = Math.min(Math.max(1, e.n), max);
-    const texte = () => ['Acheter', aPayer(x!.prix * e.n)], payer = x ? bouton(texte(), { genre: 'principal', cle: 'acheter', desactive: !!raison, raison, clic: () => { const n = e.n; if (dire(o.acheter(x.def.id, n), `${n > 1 ? `${nombre(n)} × ` : ''}${x.def.nom} : dans ton sac.`)) e.n = 1; } }) : null;
+    const texte = () => ['Acheter', aPayer(x!.prix * e.n)], payer = x ? bouton(texte(), { genre: 'principal', cle: 'acheter', desactive: !!raison, raison, clic: () => { const n = e.n; if (dire(o.acheter(x.def.id, n), `${n > 1 ? `${nombre(n)} × ` : ''}${x.def.nom} : dans ton sac.`, 'ble')) e.n = 1; } }) : null;
     const agir: Enfant[] = [raison ? h('p.pied__refus', null, fr(raison)) : null, x && !raison && max > 1 ? compter(e.n, max, { cle: 'combien', poser: n => { e.n = n; }, suivre: () => retexter(payer!, texte()), redessiner: enMain }) : null, payer];
     if (o.large) {
       refaire(cote, x ? [h('h3.recette-ouverte__nom', null, fr(x.def.nom)), enteteObjet(x.def, 1, o.contexte), valeursPrevues(a, x.def), x.def.equipement ? h('p.etal-choix__note', null, 'La qualité de son jet se découvre à l’achat.') : null, h('div.recette-ouverte__pied', null, agir)] : vide(o.accueil, 'menu-boutique'));

@@ -64,7 +64,7 @@ function choisirPourMoi(c: Contexte<Props>, a: Artisan): void {
 }
 function paire(c: Contexte<Props>, a: Artisan, b: Banc, x: Connu): HTMLElement {
   const autre = x.choisi === 'base' ? x.declinaison : x.base, actuel = x.choisi === 'base' ? x.base : x.declinaison!;
-  const basculer = () => { dire(systeme.choisirSort(a, x.emplacement, x.choisi === 'base' ? 'declinaison' : 'base'), `« ${autre!.nom} » prend la place de « ${actuel.nom} ».`); };
+  const basculer = () => { dire(systeme.choisirSort(a, x.emplacement, x.choisi === 'base' ? 'declinaison' : 'base'), `« ${autre!.nom} » prend la place de « ${actuel.nom} ».`, 'page'); };
   return h('li.paire', null,
     version(c, b, x.base, x.debloque, x.debloque && x.choisi === 'base'),
     x.declinaison ? x.declinaisonDebloquee
@@ -113,7 +113,7 @@ function maBarre(c: Contexte<Props>, e: Etat, a: Artisan, b: Banc, liste: boolea
     const l = [...places];
     [l[de], l[vers]] = [l[vers]!, l[de]!];
     e.choisi = '';
-    dire(systeme.rangerBarre(a, l));
+    dire(systeme.rangerBarre(a, l), undefined, 'page');
   };
   const toucher = (i: number): void => {
     const id = places[i]!;

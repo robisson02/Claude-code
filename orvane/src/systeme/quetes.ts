@@ -15,7 +15,7 @@ import { nomMetier } from './metiers';
 import { bleRecu, gagnerXp, xpRecue } from './niveaux';
 import { compter, consommer, creerObjets, objet } from './objets';
 import { entier, graineNeuve, refus } from './outils';
-import { annoncer, changement, grouper, queteChangee } from './signaux';
+import { annoncer, changement, emettre, grouper, queteChangee } from './signaux';
 import { classeDeQuete } from './sorts';
 
 type Etape = QueteDef['etapes'][number];
@@ -65,6 +65,7 @@ export function accepterQuete(compte: Compte, artisan: Artisan, id: string): Res
     artisan.queteSuivie ??= id;
     changement('quete', artisan);
     queteChangee(id);
+    emettre('quete:pas', { quete: id, pas: 'prise' });
     commencerEtape(compte, artisan, q, e, q.etapes[0]!);
     return { ok: true };
   });
@@ -146,6 +147,7 @@ function poursuivre(compte: Compte, artisan: Artisan, q: QueteDef, e: EtatQuete)
   const i = q.etapes.findIndex(x => x.id === e.etape);
   if (i < 0 || !q.etapes[i]!.objectifs.every((o, k) => (e.compteurs[k] ?? 0) >= totalObjectif(o))) return;
   const suite = q.etapes[i + 1];
+  emettre('quete:pas', { quete: q.id, pas: 'etape' });
   if (suite) commencerEtape(compte, artisan, q, e, suite);
   else if (!pnjDeFin(q).length && (q.recompenses.choix?.length ?? 0) < 2 && terminerQuete(compte, artisan, q.id).ok) annoncer(`Quête terminée : « ${q.nom} »`, 'quete');
 }
@@ -315,6 +317,7 @@ export function terminerQuete(compte: Compte, artisan: Artisan, id: string, choi
     x.e.etat = 'faite';
     x.e.compteurs = x.etape.objectifs.map(totalObjectif);
     x.e.fin = horloge.jour(compte.monde.temps);
+    emettre('quete:pas', { quete: id, pas: 'finie' });
     if (artisan.queteSuivie === id) suivreSuivante(artisan);
     changement('quete', artisan);
     queteChangee(id);

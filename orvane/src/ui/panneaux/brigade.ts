@@ -23,7 +23,7 @@ definirPanneau({
     const { compte } = jeu, membres = systeme.brigade(compte), ids = membres.map(a => a.id), repos = compte.artisans.filter(a => !membres.includes(a)), e = etatDe(c, { choisi: ids[0]! });
     const a = compte.artisans.find(x => x.id === e.choisi) ?? membres[0]!, rang = membres.indexOf(a), f = a.apparence.sexe === 'f', il = f ? 'elle' : 'il', large = deuxColonnes(c), peut = systeme.peutCreerArtisan(compte);
     e.choisi = a.id;
-    const ranger = (l: string[], dit: string) => dire(systeme.definirBrigade(compte, l), dit);
+    const ranger = (l: string[], dit: string) => dire(systeme.definirBrigade(compte, l), dit, 'valider');
     const embaucher = () => { if (!peut.ok) dire(peut); else if (panneauExiste('creation')) void ouvrirPanneau('creation', {}); };
     const appeler = async (): Promise<void> => {
       if (!repos.length) { embaucher(); return; }
@@ -54,9 +54,9 @@ definirPanneau({
       if (await confirmer(`${a.nom} rend son tablier pour de bon. Ses affaires et ${a.ble ? `ses ${nombre(a.ble)} Blé` : 'ses outils'} iront au garde-manger, mais son niveau et ses métiers seront perdus.`, { titre: `Congédier ${a.nom} ?`, oui: 'Congédier', non: 'Garder', danger: true })) dire(systeme.supprimerArtisan(compte, a.id), `${a.nom} est ${f ? 'partie' : 'parti'} cuisiner ailleurs.`);
     };
     const actions: Enfant[] = [
-      rang > 0 ? bouton('Mener', { genre: 'principal', icone: 'menu-artisan', cle: 'mener', etiquette: fr(`${a.nom} mène la brigade`), clic: () => { dire(systeme.mener(compte, a.id), `${a.nom} mène la brigade.`); } }) : null,
+      rang > 0 ? bouton('Mener', { genre: 'principal', icone: 'menu-artisan', cle: 'mener', etiquette: fr(`${a.nom} mène la brigade`), clic: () => { dire(systeme.mener(compte, a.id), `${a.nom} mène la brigade.`, 'valider'); } }) : null,
       rang < 0 && membres.length < BRIGADE_MAX ? bouton('Dans la brigade', { genre: 'principal', cle: 'prendre', clic: () => { ranger([...ids, a.id], `${a.nom} rejoint la brigade.`); } }) : null,
-      rang < 0 ? bouton('Partir seul', { genre: 'cuivre', cle: 'seul', etiquette: fr(`Jouer ${a.nom}, sans la brigade`), clic: () => { dire(systeme.mener(compte, a.id), `${a.nom} reprend la route en solo.`); } }) : null,
+      rang < 0 ? bouton('Partir seul', { genre: 'cuivre', cle: 'seul', etiquette: fr(`Jouer ${a.nom}, sans la brigade`), clic: () => { dire(systeme.mener(compte, a.id), `${a.nom} reprend la route en solo.`, 'valider'); } }) : null,
       rang >= 0 && membres.length > 1 ? bouton('Au repos', { genre: 'ardoise', cle: 'repos', clic: () => { ranger(ids.filter(x => x !== a.id), `${a.nom} va se reposer.`); } }) : null
     ].filter(Boolean);
     const fiche = h('section.employe', { 'aria-label': a.nom, data: { sujet: a.id } },

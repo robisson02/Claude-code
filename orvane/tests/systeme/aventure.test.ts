@@ -117,6 +117,8 @@ describe('quêtes', () => {
     expect(systeme.compter(a, 'farine')).toBe(5);
     expect([systeme.compter(a, 'sabots-paille'), systeme.compter(a, 'toque-paille')]).toEqual([1, 0]);
     expect(systeme.titres(compte, a)).toEqual(['Ami du fournil']);
+    // L'interface fait un bruit à chaque pas : prise, trois étapes remplies, finie.
+    expect(entendu['quete:pas']!.map(q => q.pas)).toEqual(['prise', 'etape', 'etape', 'etape', 'finie']);
     const avant = JSON.stringify(compte);
     expect(refus(systeme.terminerQuete(compte, a, 'q-principale', 'toque-paille'))).toMatch(/déjà rendu/);
     expect(JSON.stringify(compte)).toBe(avant);
@@ -128,6 +130,7 @@ describe('quêtes', () => {
     expect(a.quetes['q-seule']!.etat).toBe('faite');
     expect(a.xp).toBe(20);
     expect(messages().some(m => /Quête terminée/.test(m))).toBe(true);
+    expect(entendu['quete:pas']!.at(-1)).toEqual({ quete: 'q-seule', pas: 'finie' });
   });
   it('une quête du jour revient le lendemain, en temps de jeu', () => {
     accepter('q-jour');

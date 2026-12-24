@@ -1,4 +1,5 @@
 // Petites pièces communes aux panneaux de l'artisan.
+import { son, type NomEffet } from '../../../audio';
 import type { Resultat } from '../../../types/api';
 import { monde } from '../../../monde';
 import { message } from '../../../noyau/bus';
@@ -17,10 +18,10 @@ export function etatDe<T extends object>(c: { etat: Record<string, unknown> }, d
   for (const [k, v] of Object.entries(depart)) if (!(k in c.etat)) c.etat[k] = v;
   return c.etat as T;
 }
-/** Dit ce qu'une action a donné : la raison d'un refus, ou la réussite. */
-export function dire(r: Resultat, reussite?: string): boolean {
+/** Dit ce qu'une action a donné : la raison d'un refus, ou la réussite, avec le bruit qui lui va. */
+export function dire(r: Resultat, reussite?: string, bruit: NomEffet | null = null): boolean {
   if (!r.ok) message(fr(r.raison ?? 'Ce n’est pas possible pour le moment.'), 'refus');
-  else if (reussite) message(fr(reussite), 'succes');
+  else { son.jouer(bruit); if (reussite) message(fr(reussite), 'succes'); }
   return r.ok;
 }
 

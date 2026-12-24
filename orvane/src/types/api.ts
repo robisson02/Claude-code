@@ -468,6 +468,8 @@ export interface EvenementsBus {
   'artisan:change': { id: string };
   'niveau:gagne': { id: string; niveau: number; sorts: SortDef[]; points: number };
   'quete:change': { quetes: string[] };
+  /** Une quête vient d'être prise, a passé une étape, ou se termine. */
+  'quete:pas': { quete: string; pas: 'prise' | 'etape' | 'finie' };
   'succes:obtenu': { succes: SuccesDef };
   'zone:liberee': { zone: string };
   /** `pays` : c'est aussi le premier pas dans ce pays. */

@@ -1,4 +1,5 @@
 // La boutique d'un marchand : son étal, et ce qu'il rachète.
+import { son } from '../../audio';
 import '../styles/artisan.css';
 import { systeme } from '../../systeme';
 import { grouper } from '../../systeme/signaux';
@@ -46,7 +47,7 @@ function vendre(c: Contexte<{ boutique: string }>, e: Etat, a: Artisan, rachete:
     if (chers.length && !await confirmer(`${chers.slice(0, 4).map(x => systeme.objet(x.inst.ref).nom).join(', ')}${chers.length > 4 ? ` et ${pluriel(chers.length - 4, 'autre')}` : ''} : une belle pièce vendue ne revient pas.`, { titre: chers.length > 1 ? 'Vendre aussi ces belles pièces ?' : 'Vendre cette belle pièce ?', oui: 'Vendre', non: 'Garder', danger: true })) return;
     const total = grouper('vente', () => l.reduce((s, x) => { const r = systeme.vendre(jeu.compte, a, x.inst.uid, x.n); return s + (r.ok || dire(r) ? r.ble ?? 0 : 0); }, 0));
     vider(e);
-    if (total) message(fr(`Vendu ! +${nombre(total)} Blé.`), 'succes');
+    if (total) son.jouer('ble'), message(fr(`Vendu ! +${nombre(total)} Blé.`), 'succes');
   };
   const caisse = () => {
     const l = contenu(e, sac), total = somme(l), dernier = l.find(x => x.inst.uid === e.dernier)?.inst;

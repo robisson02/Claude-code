@@ -473,7 +473,7 @@ export class Exploration implements Tenant {
   }
 
   private travailler(t: EtabliVu): void {
-    if (!this.aller(t.case, () => { this.moi?.regarderVers(t.case); son.jouer('ouvrir'); void ui.ouvrir('etabli'); }, true)) this.refuser();
+    if (!this.aller(t.case, () => { this.moi?.regarderVers(t.case); void ui.ouvrir('etabli'); }, true)) this.refuser();
   }
   /** Va parler à cette personne, si elle est sur la carte. */
   saluer(pnj: string): void { const h = this.habitants.get(pnj); if (h) this.aborder(h); }
@@ -556,7 +556,7 @@ export class Exploration implements Tenant {
       if (this.occupe || !this.vue || !this.carte || !this.moi) return;
       const q = this.viser(x, y);
       if (q.habitant) { this.aborder(q.habitant); return; }
-      if (q.groupe) { son.jouer('toucher'); void ui.ouvrir('fiche-groupe', { carte: this.carte.id, groupe: q.groupe.etat.uid }); return; }
+      if (q.groupe) { void ui.ouvrir('fiche-groupe', { carte: this.carte.id, groupe: q.groupe.etat.uid }); return; }
       if (q.recolte) { this.cueillir(q.recolte); return; }
       if (q.passage) { this.passer(q.passage); return; }
       if (q.etabli) { this.travailler(q.etabli); return; }
@@ -601,7 +601,7 @@ export class Exploration implements Tenant {
     this.foulee = !this.foulee;
     if (this.foulee) son.jouer(b.roule ? 'roues' : b.flotte ? 'pas-eau' : 'trot');
   }
-  private refuser(): void { son.jouer('refus'); ui.message('Impossible d’aller là.', 'refus'); }
+  private refuser(): void { ui.message('Impossible d’aller là.', 'refus'); }
 
   // --- Vivre --------------------------------------------------------------------------------------------------------------
   maj(t: number, dt: number): void {

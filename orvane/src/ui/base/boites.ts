@@ -1,4 +1,5 @@
 // Les petites fenêtres qui attendent une réponse : confirmer, choisir. Elles passent au-dessus de tout.
+import { son } from '../../audio';
 import type { OptionChoix } from '../../types/api';
 import { h, type Enfant } from '../dom';
 import { bouton, fr, ligne } from '../composants';
@@ -44,6 +45,7 @@ function ouvrir(titre: string | undefined, role: 'alertdialog' | 'dialog', monte
     b.racine.append(h('section.boite', { role, 'aria-modal': 'true', 'aria-label': titre ?? 'Question', tabindex: '-1' },
       titre ? h('h2.boite__titre', null, fr(titre)) : null, h('div.boite__corps', null, corps), h('footer.boite__pied', null, pied)));
     pile.push(b);
+    son.jouer('page');
     couche('boites').append(b.racine);
     fenetre('boites', true);
     retenirAnnonces('boite', true, true);

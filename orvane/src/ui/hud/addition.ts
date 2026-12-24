@@ -1,5 +1,6 @@
 // L'addition : le ticket de caisse d'un combat. Ce que chacun gagne, la Commande, les premières fois, les succès. « Continuer » le range.
 import '../styles/addition.css';
+import { son } from '../../audio';
 import { COMMANDES } from '../../combat';
 import type { EtatCombat } from '../../combat/types';
 import { D } from '../../donnees';
@@ -126,6 +127,9 @@ export function addition(r: ResultatFinDeCombat, etat: EtatCombat): Promise<void
   couche('dialogue').append(racine);
   fenetre('dialogue', true);
   suite.focus({ preventScroll: true });
+  son.jouer('tampon', { delai: IMPRESSION + 160 });
+  // Le niveau gagné se fête ici, puisque son ruban ne passera pas ; sinon, le succès.
+  if (parts.some(([, p]) => p.niveaux)) son.jouer('niveau', { delai: IMPRESSION + 700 }); else if (r.succes.length) son.jouer('succes', { delai: IMPRESSION + 700 }); else if (somme('ble')) son.jouer('ble', { delai: IMPRESSION + 350 });
   return new Promise(fini => {
     ouverte = () => {
       ouverte = null;

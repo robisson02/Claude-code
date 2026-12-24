@@ -148,7 +148,7 @@ export class Secrets {
   async suivre(v: SecretVu, suite: SuiteSecret, moi: Pion): Promise<void> {
     const { vue } = this, { def } = v.pose;
     // L'indice se lit à son rythme ; ce qui avance passe en haut de l'écran
-    if (suite.quoi === 'indice') { son.jouer('page'); await ui.lire('Tiens, tiens…', suite.texte); return; }
+    if (suite.quoi === 'indice') { await ui.lire('Tiens, tiens…', suite.texte); return; }
     if (suite.quoi === 'avance') { if (v.image) tremble(v.image, 3); if (suite.texte === def.indice) await ui.lire('Tiens, tiens…', suite.texte); else if (suite.texte) ui.message(suite.texte, 'info'); return; }
     if (suite.quoi !== 'trouve') return;
     // Le succès qui va avec attend que le coffre soit ouvert et la page lue

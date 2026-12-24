@@ -1,4 +1,5 @@
 // La conversation avec un habitant : son portrait, son texte qui s'écrit, les réponses. Ce que font les réponses passe par systeme.executer.
+import { son } from '../../audio';
 import type { ActionDialogue, DialogueDef, NoeudDialogue, PnjDef } from '../../types/contenu';
 import type { Demande } from '../../types/api';
 import { h, mouvementReduit, remplacer, vider } from '../dom';
@@ -103,6 +104,7 @@ async function agir(r: ReponseMontree, apres: Demande[]): Promise<string | null 
   const x = systeme.executer(jeu.compte, jeu.artisan, r.actions);
   if (x.refuse) { x.textes.forEach(t => message(t, 'refus')); return undefined; }
   x.textes.forEach(t => message(t, genreDe(t)));
+  if (r.actions.some(a => a.type === 'soigner')) son.jouer('soin');
   let fin = r.vers === null;
   for (const a of x.effets as ActionDialogue[]) {
     switch (a.type) {

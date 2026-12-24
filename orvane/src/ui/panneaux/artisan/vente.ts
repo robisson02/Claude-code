@@ -69,7 +69,7 @@ export function lotAVendre(e: EtatVente, inst: InstanceObjet, poser: (corps: Enf
     remplacer(attend, iconeUi('ui-sablier', 24), h('span', null, attenteLisible(x.attente)));
   };
   const plein = enVente(compte).length >= COMPTOIR.annoncesMax, texte = () => ['Mettre en vente', h('span.a-payer', null, prix(e.prix))];
-  const vendre = bouton(texte(), { genre: 'principal', cle: 'mettre-en-vente', desactive: plein, clic: () => { if (dire(systeme.mettreEnVente(compte, a, inst.uid, e.n, e.prix), `${e.n > 1 ? `${nombre(e.n)} × ` : ''}${def.nom} : en vente pour ${nombre(e.prix)} Blé.`)) fini(); } });
+  const vendre = bouton(texte(), { genre: 'principal', cle: 'mettre-en-vente', desactive: plein, clic: () => { if (dire(systeme.mettreEnVente(compte, a, inst.uid, e.n, e.prix), `${e.n > 1 ? `${nombre(e.n)} × ` : ''}${def.nom} : en vente pour ${nombre(e.prix)} Blé.`, 'craie')) fini(); } });
   const suivre = () => { calculer(); retexter(vendre, texte()); };
   calculer();
   poser([

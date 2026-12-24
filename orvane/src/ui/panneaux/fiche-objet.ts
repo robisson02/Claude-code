@@ -170,23 +170,23 @@ function actions(c: Contexte<Props>, e: Etat, a: Artisan, def: ObjetDef, t: Trou
   const rachat = systeme.prixDeRachat(inst), prend = !!etal && t.lieu === 'sac' && rachat > 0 && (etal.rachete === 'tout' || etal.rachete.includes(def.type));
   if (prend) {
     e.vendre = Math.min(e.vendre, inst.n);
-    const texte = () => [inst.n > 1 ? `Vendre ${nombre(e.vendre)}` : 'Vendre', aPayer(rachat * e.vendre)], b = bouton(texte(), { genre: 'principal', cle: 'vendre', clic: () => { const r = systeme.vendre(compte, a, inst.uid, e.vendre); dire(r, `Vendu : ${def.nom}. +${nombre(r.ble ?? 0)} Blé.`); } });
+    const texte = () => [inst.n > 1 ? `Vendre ${nombre(e.vendre)}` : 'Vendre', aPayer(rachat * e.vendre)], b = bouton(texte(), { genre: 'principal', cle: 'vendre', clic: () => { const r = systeme.vendre(compte, a, inst.uid, e.vendre); dire(r, `Vendu : ${def.nom}. +${nombre(r.ble ?? 0)} Blé.`, 'ble'); } });
     if (inst.n > 1) c.pied.append(compter(e.vendre, inst.n, { cle: 'combien', poser: n => { e.vendre = n; }, suivre: () => retexter(b, texte()), redessiner: c.rafraichir }));
     c.pied.append(b);
   }
   if (eq) {
     const place = placeVisee(a, def, e.place);
-    if (t.lieu === 'porte') c.pied.append(bouton('Enlever', { genre: 'ardoise', cle: 'enlever', clic: () => { const p = placeActuelle(a, inst.uid); if (p) dire(systeme.desequiper(a, p)); } }));
+    if (t.lieu === 'porte') c.pied.append(bouton('Enlever', { genre: 'ardoise', cle: 'enlever', clic: () => { const p = placeActuelle(a, inst.uid); if (p) dire(systeme.desequiper(a, p), undefined, 'equiper'); } }));
     else {
       const ok = systeme.conditionsPortees(a, inst);
       if (!ok.ok) c.pied.append(h('p.pied__refus', null, ok.raison));
       c.pied.append(bouton(place && a.equipement[place] ? 'Équiper à la place' : 'Équiper', {
-        genre: prend ? 'cuivre' : 'principal', icone: 'menu-valider', cle: 'equiper', desactive: !ok.ok, raison: ok.raison, clic: () => { if (dire(systeme.equiper(a, inst.uid, place), `${def.nom} : équipé.`)) c.fermer(); }
+        genre: prend ? 'cuivre' : 'principal', icone: 'menu-valider', cle: 'equiper', desactive: !ok.ok, raison: ok.raison, clic: () => { if (dire(systeme.equiper(a, inst.uid, place), `${def.nom} : équipé.`, 'equiper')) c.fermer(); }
       }));
     }
     fines.push(bouton('Assaisonner', { genre: 'discret', petit: true, cle: 'assaisonner', clic: () => { void ouvrirPanneau('etabli', { onglet: 'assaisonnement', objet: inst.uid, lecture: !aLEtabli() }); } }));
   }
-  if (def.consommable && def.consommable.usage !== 'combat') c.pied.append(bouton('Utiliser', { genre: prend ? 'cuivre' : 'principal', cle: 'utiliser', clic: () => { if (dire(systeme.utiliserObjet(compte, a, inst.uid))) message(fr(`${def.nom} : c’est avalé.`), 'succes'); } }));
+  if (def.consommable && def.consommable.usage !== 'combat') c.pied.append(bouton('Utiliser', { genre: prend ? 'cuivre' : 'principal', cle: 'utiliser', clic: () => { if (dire(systeme.utiliserObjet(compte, a, inst.uid), undefined, def.consommable?.effets.some(x => x.type === 'xpMetier') ? 'page' : 'croquer')) message(fr(`${def.nom} : c’est avalé.`), 'succes'); } }));
   if (objetDeCombat(def.id)) fines.push(bouton('Placer dans la barre', { genre: 'discret', petit: true, cle: 'barre', clic: () => { void ouvrirPanneau('sorts', { onglet: 'barre', choisi: def.id }); } }));
   if (def.repas) c.pied.append(bouton('Donner à une bête', { genre: prend ? 'cuivre' : 'principal', cle: 'nourrir', clic: () => { void donnerABete(a, inst); } }));
   if (def.epice) c.pied.append(bouton('Assaisonner un équipement', { genre: 'principal', cle: 'epicer', clic: () => { void ouvrirPanneau('etabli', { onglet: 'assaisonnement', epice: inst.uid, lecture: !aLEtabli() }); } }));

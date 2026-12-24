@@ -1,4 +1,5 @@
 // L'Assaisonnement : un équipement, une épice, ses chances avant de se lancer, et ce que ça a donné.
+import { son } from '../../../audio';
 import { systeme } from '../../../systeme';
 import { ASSAISONNEMENT, EMPLACEMENTS } from '../../../systeme/constantes';
 import { jeu } from '../../../noyau/jeu';
@@ -38,7 +39,8 @@ export function assaisonnement(c: Contexte<unknown>, e: EtatEpices, large: boole
   };
   const essayer = () => {
     const x = epice!.def.epice!, r = systeme.assaisonner(a, e.objet, e.epice);
-    if (!dire(r)) return;
+    if (!dire(r, undefined, 'petrir')) return;
+    son.jouer(r.reussite === 'pleine' ? 'bonus' : r.reussite === 'ratee' ? 'malus' : 'fermer', { delai: 320 });
     e.essai = { reussite: r.reussite, carac: x.carac, valeur: x.valeur, objet: e.objet, ...(r.perdu ? { perdu: r.perdu } : {}) };
     c.rafraichir();
     if (!large) c.corps.scrollTop = 0;

@@ -1,12 +1,14 @@
 // L'interface du jeu (contrat ModuleUI) : les couches de l'écran, les panneaux, les HUD, les messages et les conversations.
 import './styles.css';
 import './styles/base.css';
+import { son } from '../audio';
 import type { ModuleUI } from '../types/api';
 import { bus } from '../noyau/bus';
 import { jeu } from '../noyau/jeu';
 import { pluriel } from '../noyau/textes';
 import { D } from '../donnees';
 import { fermerPanneau, garderPanneaux, ouvrirPanneau, panneauOuvert, retourPanneau } from './panneaux';
+import { ecouterTouchers } from './bruits';
 import { fr } from './composants';
 import { h } from './dom';
 import { installerCouches } from './base/couches';
@@ -37,27 +39,36 @@ function ecouter(): void {
   bus.sur('message', m => message(m.texte, m.genre));
   bus.sur('niveau:gagne', n => {
     const a = jeu.compte.artisans.find(x => x.id === n.id), sorts = n.sorts.length ? ` et ${n.sorts.length > 1 ? `${n.sorts.length} nouveaux sorts` : `le sort « ${n.sorts[0]!.nom} »`}` : '';
-    annonce(`Niveau ${n.niveau} !`, `${a?.nom ?? 'Ton artisan'} gagne ${pluriel(n.points, 'point')} à placer${sorts}`, 'niveau');
+    annonce(`Niveau ${n.niveau} !`, `${a?.nom ?? 'Ton artisan'} gagne ${pluriel(n.points, 'point')} à placer${sorts}`, 'niveau', 'niveau');
   });
-  bus.sur('succes:obtenu', s => annonce(s.succes.nom, 'Succès obtenu', 'succes'));
-  bus.sur('zone:liberee', z => { if (D.existe('zone', z.zone)) annonce('Zone libérée !', D.zone(z.zone).nom, 'zone'); });
+  bus.sur('succes:obtenu', s => annonce(s.succes.nom, 'Succès obtenu', 'succes', 'succes'));
+  bus.sur('zone:liberee', z => { if (D.existe('zone', z.zone)) annonce('Zone libérée !', D.zone(z.zone).nom, 'zone', 'zone-liberee'); });
+  // Une même action peut finir une quête et en ouvrir une autre : on n'entend que le plus beau.
+  let entendu = -1;
+  bus.sur('quete:pas', q => {
+    if (entendu < 0) queueMicrotask(() => { const [bruit] = PAS[entendu]!; entendu = -1; if (bruit === 'valider' && document.documentElement.classList.contains('en-combat')) return; son.jouer(bruit); });
+    entendu = Math.max(entendu, PAS.findIndex(([, pas]) => pas === q.pas));
+  });
 }
+/** Le bruit de chaque pas d'une quête, du plus discret au plus beau. */
+const PAS = [['valider', 'etape'], ['quete-acceptee', 'prise'], ['quete-finie', 'finie']] as const;
 
 export const ui: ModuleUI = {
-  monter(racine) { installerCouches(racine); suivreMouvement(); ecouter(); garderPanneaux(nom => (EN_SERVICE.has(nom) ? null : occupe())); },
+  monter(racine) { installerCouches(racine); ecouterTouchers(racine); suivreMouvement(); ecouter(); garderPanneaux(nom => (EN_SERVICE.has(nom) ? null : occupe())); },
   // Une scène sait ce qu'elle fait : elle ouvre toujours.
   ouvrir: (nom, props) => ouvrirPanneau(nom, props, true),
-  fermer: fermerPanneau,
+  fermer: () => fermerPanneau(undefined, true),
   ouvert: () => (boiteOuverte() ? 'boite' : panneauOuvert() ?? (additionOuverte() ? 'addition' : dialogueOuvert() ? 'dialogue' : null)),
   retour: () => fermerBulle() || fermerBoite() || retourPanneau() || fermerAddition() || quitterDialogue(),
   hudExploration, majHud,
   hudCombat, majCombat,
-  message, confirmer, choisir, dialogue, arrivee, annonce,
+  message, confirmer, choisir, dialogue, arrivee,
+  annonce: (titre, sousTitre, genre) => annonce(titre, sousTitre, genre),
   lire: (titre, texte, bouton) => annoncerBoite(titre, h('p.boite__texte', null, fr(texte)), bouton),
   pays(zone, libre) {
     const z = D.zone(zone), texte = libre ? z.texteLiberee : z.texteArrivee;
     if (!texte) return Promise.resolve();
-    if (libre) annoncesDites(['zone']);   // la boîte le dit déjà
+    if (libre) { annoncesDites(['zone']); son.jouer('zone-liberee'); }   // la boîte le dit déjà
     return annoncerBoite(z.nom, [h(`p.boite__sous${libre ? '.boite__sous--libre' : ''}`, null, libre ? 'Zone libérée !' : fr(z.sousTitre)), h('p.boite__texte', null, fr(texte))], libre ? 'Ça fait plaisir !' : 'En route !');
   },
   secret: (def, g) => annoncerBoite(def.nom, [
