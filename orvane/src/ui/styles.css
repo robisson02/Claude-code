@@ -17,7 +17,7 @@
   /* Éléments : teinte pleine, puis teinte lisible en texte sur parchemin */
   --F: #E2571E; --E: #2F86C9; --T: #8A6A2B; --S: #3FA08A; --C: #D9A514; --N: #8B8172;
   --Ft: #A8360C; --Et: #1B5E95; --Tt: #654A14; --St: #1F6B59; --Ct: #7A5600; --Nt: #5B5347;
-  --q-commun: #8C7B62; --q-soigne: #3E7D4A; --q-artisan: #2F6FA8; --q-boss: #8B3FA0; --q-feve: #D98E1F;
+  --q-commun: #8C7B62; --q-soigne: #3E7D4A; --q-artisan: #2F6FA8; --q-boss: #8B3FA0; --q-metier: #B8352C; --q-feve: #D98E1F;
   --texte: 'Atkinson', system-ui, sans-serif; --titre: 'Bricolage', 'Atkinson', system-ui, sans-serif;
   --haut: env(safe-area-inset-top, 0px); --bas: env(safe-area-inset-bottom, 0px); --gauche: env(safe-area-inset-left, 0px); --droite: env(safe-area-inset-right, 0px);
   --rayon: 12px; --ombre: 0 10px 34px rgb(0 0 0 / .45); --relief: inset 0 1px 0 rgb(255 255 255 / .45), 0 1px 2px rgb(40 24 8 / .35);
@@ -147,7 +147,7 @@ button.ligne[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--or-vif), 0 3px 1
 .case-objet { --case: 58px; --q: var(--q-commun); position: relative; display: grid; place-items: center; width: var(--case); height: var(--case); border-radius: 12px; flex: none;
   background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--q) 26%, #FFF6DF) 0%, color-mix(in srgb, var(--q) 38%, #DDBF8A) 78%); box-shadow: inset 0 0 0 2px var(--q), inset 0 0 0 3px rgb(255 250 230 / .55), inset 0 -8px 12px rgb(70 40 8 / .28), 0 2px 4px rgb(50 28 5 / .4); transition: transform .08s; }
 .case-objet:active { transform: scale(.95); }
-.case-objet--soigne { --q: var(--q-soigne); } .case-objet--artisan { --q: var(--q-artisan); } .case-objet--boss { --q: var(--q-boss); } .case-objet--feve { --q: var(--q-feve); }
+.case-objet--soigne { --q: var(--q-soigne); } .case-objet--artisan { --q: var(--q-artisan); } .case-objet--boss { --q: var(--q-boss); } .case-objet--metier { --q: var(--q-metier); } .case-objet--feve { --q: var(--q-feve); }
 .case-objet--vide { background: rgb(92 62 28 / .22); box-shadow: inset 0 2px 7px rgb(60 34 6 / .5), inset 0 0 0 1px rgb(92 62 28 / .5); }
 .case-objet--grise .icone { filter: grayscale(.9) opacity(.5); }
 .case-objet[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--q), 0 0 0 3px var(--or-vif), 0 0 14px rgb(255 200 80 / .75); }

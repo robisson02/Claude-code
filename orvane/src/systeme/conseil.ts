@@ -65,7 +65,7 @@ export interface Reglage { force: number; versions: { emplacement: number; versi
 
 /** Le meilleur choix de déclinaisons pour frapper dans un élément. On ne change un sort que si le tour y gagne vraiment, et bien davantage quand il faut lâcher une protection. */
 export function reglagePour(artisan: Artisan, el: Element): Reglage {
-  const cm = cmOrdinaires(artisan.niveau), connus = sortsConnus(artisan).filter(s => s.debloque), outil = coupDOutilDe(artisan);
+  const cm = cmOrdinaires(artisan.niveau), connus = sortsConnus(artisan).filter(s => s.debloque), outil = coupDOutilDe(artisan, el);
   const choix = connus.map(() => false);
   const total = (c: readonly boolean[]): number => forceDesSorts([...connus.map((s, i) => (c[i] ? s.declinaison! : s.base)), outil], cm, el);
   let force = total(choix);

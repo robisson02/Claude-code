@@ -233,6 +233,8 @@ export interface OutilDef {
   /** L'attaque « Coup d'outil » : dégâts en puissance (multiple de D(niveau de l'objet)). */
   attaque: SortDef;
   classes?: ClasseId[];
+  /** Son attaque se fait dans l'élément le plus fort de l'artisan qui le porte, et non dans celui qui est écrit. */
+  suitLaMain?: boolean;
 }
 
 /** Aspect d'un vêtement ou d'un outil sur l'artisan et dans son icône (voir ARCHITECTURE.md, « Apparence »). */
@@ -285,7 +287,8 @@ export interface ObjetDef {
     emplacement: EmplacementObjet;
     /** Fourchette [min, max] de chaque caractéristique. */
     stats: Partial<Record<CaracObjet, Plage>>;
-    qualite: 'commun' | 'soigne' | 'artisan' | 'boss' | 'feve';
+    /** « metier » : gagné auprès d'un maître, réservé à une classe, jamais vendu. */
+    qualite: 'commun' | 'soigne' | 'artisan' | 'boss' | 'metier' | 'feve';
     panoplie?: string;
     condition?: { classe?: ClasseId[]; affinite?: Partial<Record<Element, number>>; sexe?: Sexe };
     /** Pièces de métier : ce qu'elles changent aux sorts de la classe. */

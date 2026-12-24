@@ -101,12 +101,12 @@
 .objet__plat { --q: var(--q-commun); position: relative; flex: none; display: grid; place-items: center; width: 126px; height: 124px; margin: -2px 0 0 -4px; background: url('/ressources/ui/assiette.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 4px 5px rgb(50 25 5 / .45)); }
 .objet__plat::before { content: ''; position: absolute; inset: 17%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--q) 42%, transparent), transparent 72%); }
 .objet__plat .icone { position: relative; filter: drop-shadow(0 3px 2px rgb(50 25 5 / .4)); }
-.objet__plat--soigne { --q: var(--q-soigne); } .objet__plat--artisan { --q: var(--q-artisan); } .objet__plat--boss { --q: var(--q-boss); } .objet__plat--feve { --q: var(--q-feve); }
+.objet__plat--soigne { --q: var(--q-soigne); } .objet__plat--artisan { --q: var(--q-artisan); } .objet__plat--boss { --q: var(--q-boss); } .objet__plat--metier { --q: var(--q-metier); } .objet__plat--feve { --q: var(--q-feve); }
 .objet__dit { flex: 1; min-width: 0; }
 .objet__dit .pastille { margin: 0 4px 5px 0; }
 .objet__texte { font-size: .98rem; line-height: 1.35; color: var(--encre-2); font-style: italic; }
 .pastille.pastille--q { color: #fff; background: var(--q); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35); }
-.q--commun { --q: #6E5F4A; } .q--soigne { --q: #2F6B3B; } .q--artisan { --q: #235B8E; } .q--boss { --q: #74308A; } .q--feve { --q: #9A5B08; }
+.q--commun { --q: #6E5F4A; } .q--soigne { --q: #2F6B3B; } .q--artisan { --q: #235B8E; } .q--boss { --q: #74308A; } .q--metier { --q: #9C2B25; } .q--feve { --q: #9A5B08; }
 .jet { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 12px; margin-top: 10px; font-weight: 700; font-size: .95rem; }
 
 .stats { margin-top: 6px; border-radius: 12px; overflow: hidden; background: rgb(255 251 238 / .62); box-shadow: inset 0 0 0 1.5px rgb(122 84 38 / .42); }

@@ -1,7 +1,7 @@
 // La fiche d'un objet : ce qu'il vaut, ce qu'il change, où le trouver, ce qu'on peut en faire.
 import '../styles/artisan.css';
 import { systeme } from '../../systeme';
-import { CONST, coupDOutil } from '../../combat';
+import { CONST } from '../../combat';
 import { objetDeCombat } from '../../combat/objets';
 import { contenuCourant } from '../../donnees';
 import { jeu } from '../../noyau/jeu';
@@ -100,9 +100,9 @@ function equipement(c: Contexte<Props>, e: Etat, a: Artisan, def: ObjetDef, t: T
   if (d.length) l.push(titreSection(porte ? 'Si tu l’enlèves' : 'Sur toi, tout compris'), h('div.total', null, triees(Object.fromEntries(d.map(([x, avant, apres]) => [x, apres - avant])) as Stats).map(([x, v]) =>
     h(`span.total__un${v < 0 ? '.total__un--perte' : ''}`, null, iconeCarac(x, 20), texteStat(x, v)))));
 
-  const attaque = eq.outil?.attaque;
+  const attaque = eq.outil ? systeme.coupPour(a, def) : null;
   if (attaque) l.push(titreSection('L’attaque de cet outil'), ligne({
-    icone: iconeObjet(def, 40), titre: fr(attaque.nom), cle: 'attaque', detail: `${attaque.cm} CM, Rayon ${attaque.rayon.max}. C’est ton Coup d’outil tant que tu le portes.`, clic: () => { void ouvrirPanneau('fiche-sort', { sort: coupDOutil(def) }); }
+    icone: iconeObjet(def, 40), titre: fr(attaque.nom), cle: 'attaque', detail: `${attaque.cm} CM, Rayon ${attaque.rayon.max}. ${eq.outil!.suitLaMain ? 'Elle frappe dans ton élément le plus fort.' : 'C’est ton Coup d’outil tant que tu le portes.'}`, clic: () => { void ouvrirPanneau('fiche-sort', { sort: attaque }); }
   }));
   if (inst?.epices?.length) l.push(titreSection('Assaisonné avec'), h('div.faits', null, inst.epices.map(x => pastille([iconeCarac(x.carac, 18), systeme.texteEpice(x.carac, x.valeur)], 'or'))));
   return l;

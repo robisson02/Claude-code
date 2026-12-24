@@ -55,8 +55,8 @@ export function idNeuf(compte: Compte): string {
   return `artisan-${n}`;
 }
 
-const simple = (a: ObjetDef, b: ObjetDef): number =>
-  ['commun', 'soigne', 'artisan', 'boss', 'feve'].indexOf(a.equipement!.qualite) - ['commun', 'soigne', 'artisan', 'boss', 'feve'].indexOf(b.equipement!.qualite) || a.id.localeCompare(b.id);
+const QUALITES = ['commun', 'soigne', 'artisan', 'boss', 'metier', 'feve'];
+const simple = (a: ObjetDef, b: ObjetDef): number => QUALITES.indexOf(a.equipement!.qualite) - QUALITES.indexOf(b.equipement!.qualite) || a.id.localeCompare(b.id);
 /** La tenue du premier jour : l'outil de sa classe et un tablier, de niveau 1, s'ils existent. */
 function tenueDeDepart(classe: ClasseId): ObjetDef[] {
   const sans = D.tout.objets.filter(o => o.equipement && o.niveau === 1 && !o.equipement.condition?.affinite && !o.equipement.condition?.sexe

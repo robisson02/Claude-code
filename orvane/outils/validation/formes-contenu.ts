@@ -117,7 +117,7 @@ const EQUIPEMENT = objet({
   stats: carac(plage()), qualite: parmi(Object.keys(QUALITES), 'qualité')
 }, {
   panoplie: id, condition: objet({}, { classe: liste(classe, { min: 1 }), affinite: table(ELEMENTS, entier(1), 'élément'), sexe: parmi(['h', 'f'], 'sexe') }),
-  sorts: liste(BONUS_SORT, { min: 1, max: 2 }), outil: objet({ famille: id, attaque: sort }, { classes: liste(classe, { min: 1 }) }), apparence, mascotte: objet({ dessin: id }),
+  sorts: liste(BONUS_SORT, { min: 1, max: 2 }), outil: objet({ famille: id, attaque: sort }, { classes: liste(classe, { min: 1 }), suitLaMain: booleen }), apparence, mascotte: objet({ dessin: id }),
   monture: objet({ dessin: id, vitesse: nombre({ min: 1, max: 2.5 }) })
 });
 export const OBJET = objet({

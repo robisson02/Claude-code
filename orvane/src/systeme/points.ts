@@ -64,10 +64,14 @@ function affinitesPortees(artisan: Artisan): Record<Element, number> {
 }
 /** Un ou deux éléments où placer ses points : ceux qui donnent le tour le plus fort avec les sorts et l'équipement du moment. */
 export function elementsConseilles(artisan: Artisan): Element[] {
-  const sorts = [...sortsEquipes(artisan), coupDOutilDe(artisan)], cm = cmOrdinaires(artisan.niveau), porte = affinitesPortees(artisan), points = Math.max(5, capitalTotal(artisan.niveau) * 0.7);
+  const sorts = sortsEquipes(artisan), cm = cmOrdinaires(artisan.niveau), porte = affinitesPortees(artisan), points = Math.max(5, capitalTotal(artisan.niveau) * 0.7);
   const montee = (budget: number): number => { let n = 0; while (coutAffinite(n + 1) <= budget) n++; return n; }, seul = montee(points), deux = montee(points / 2);
   const essais: Element[][] = [...ELEMENTS.map(e => [e]), ...ELEMENTS.flatMap((e, i) => ELEMENTS.slice(i + 1).map(f => [e, f]))];
-  const force = (els: readonly Element[]): number => forceDuTour(sorts, cm, Object.fromEntries(ELEMENTS.map(e => [e, porte[e] + (els.includes(e) ? (els.length > 1 ? deux : seul) : 0)])) as Record<Element, number>);
+  const force = (els: readonly Element[]): number => {
+    const a = Object.fromEntries(ELEMENTS.map(e => [e, porte[e] + (els.includes(e) ? (els.length > 1 ? deux : seul) : 0)])) as Record<Element, number>;
+    // Un outil qui suit la main frappera là où ces points rendent le plus fort.
+    return forceDuTour([...sorts, coupDOutilDe(artisan, ELEMENTS.reduce((x, y) => (a[y] > a[x] ? y : x)))], cm, a);
+  };
   const notes = essais.map(els => ({ els, f: force(els) })), rien = force([]);
   // Deux éléments demandent deux équipements : il faut que le tour y gagne nettement.
   const mieux = notes.reduce((a, b) => (b.f > a.f * (b.els.length > a.els.length ? 1.05 : 1) + 1e-9 ? b : a));

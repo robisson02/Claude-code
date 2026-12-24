@@ -42,7 +42,7 @@ export function jauge(valeur: number, max: number, o: { genre?: 'vie' | 'xp' | '
     o.texte === null ? null : h('span.jauge__texte', null, o.texte ?? `${nombre(valeur)} / ${nombre(max)}`));
 }
 
-export const QUALITES: Record<string, string> = { commun: 'Commun', soigne: 'Soigné', artisan: 'D’artisan', boss: 'De boss', feve: 'Fève légendaire' };
+export const QUALITES: Record<string, string> = { commun: 'Commun', soigne: 'Soigné', artisan: 'D’artisan', boss: 'De boss', metier: 'De métier', feve: 'Fève légendaire' };
 
 /** Case d'objet (sac, équipement, étal). Clic : choisir ; appui long : fiche. */
 export function caseObjet(def: ObjetDef | null, o: { inst?: InstanceObjet; n?: number; choisi?: boolean; grise?: boolean; clic?: () => void; long?: () => void; taille?: number; vide?: string; cle?: string; nouveau?: boolean; coin?: Enfant } = {}): HTMLButtonElement {

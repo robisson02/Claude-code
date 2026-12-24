@@ -1,8 +1,8 @@
 // Objets de la zone : ressources, clés, panoplies, compagnon, trouvailles de l'auteur. Statistiques par le budget (outils/lib/budget.ts), prix par le niveau.
-import type { Element, Plage } from '../../src/types/commun';
-import type { ApparenceObjet, ButinDef, CaracBonus, CaracObjet, EffetConso, EmplacementObjet, ObjetDef, SortDef } from '../../src/types/contenu';
+import type { ClasseId, Element, Plage } from '../../src/types/commun';
+import type { ApparenceObjet, BonusSort, ButinDef, CaracBonus, CaracObjet, EffetConso, EmplacementObjet, ObjetDef, SortDef } from '../../src/types/contenu';
 import {
-  bonusVise, budgetPieces, budgetVise, composer, composerPanoplie, NIVEAU_RARES, PART_PANOPLIE, poidsDe, POIDS, prix, PRIX, type Qualite
+  bonusVise, budgetPieces, budgetVise, composer, composerPanoplie, NIVEAU_RARES, PART_PANOPLIE, poidsDe, poidsDesSorts, POIDS, prix, PRIX, type Qualite
 } from '../lib/budget';
 import { FAMILLES_OUTILS, FORMES_EQUIPEMENT, ICONES, MOTIFS, ORNEMENTS } from '../lib/catalogue';
 import { tousLesBossDe, type PanoplieCasting } from '../lib/casting';
@@ -122,8 +122,8 @@ const PART_ACCENT = 0.15;
 /** Toute pièce nourrit son artisan : au moins cette part du budget en Victuailles. Sans elle, un pays entier peut laisser un élément sans rien pour tenir debout. */
 const PART_VICTUAILLES = 1 / 3;
 
-/** Répartit le budget d'une pièce : le profil d'abord, l'accent de l'emplacement ensuite ; ce qui ne donnerait pas un point entier est rendu au reste. */
-export function statistiques(niveau: number, qualite: Qualite, emplacement: EmplacementObjet, profil: Profil, plus: CaracObjet | null, avecAccent = true): NonNullable<ObjetDef['equipement']>['stats'] {
+/** Répartit le budget d'une pièce : le profil d'abord, l'accent de l'emplacement ensuite ; ce qui ne donnerait pas un point entier est rendu au reste. `autre` : ce que pèse déjà ce qu'elle change aux sorts. */
+export function statistiques(niveau: number, qualite: Qualite, emplacement: EmplacementObjet, profil: Profil, plus: CaracObjet | null, avecAccent = true, autre = 0): NonNullable<ObjetDef['equipement']>['stats'] {
   const parts: Profil = {}, total = Object.values(profil).reduce((s, x) => s + x, 0) || 1, a = avecAccent ? accent(emplacement, profil, true) : {}, fixes = plus ? { [plus]: 1 } : {};
   const part = Object.keys(a).length ? PART_ACCENT : 0;
   for (const [k, v] of Object.entries(profil)) if (!RARES.includes(k as CaracObjet)) parts[k] = (parts[k] ?? 0) + (v / total) * (1 - part);
@@ -133,7 +133,7 @@ export function statistiques(niveau: number, qualite: Qualite, emplacement: Empl
     for (const k of Object.keys(parts)) parts[k as CaracObjet]! *= (1 - PART_VICTUAILLES) / Math.max(0.01, 1 - nourrit);
     parts.victuailles = PART_VICTUAILLES;
   }
-  const reste = budgetVise(niveau, qualite, emplacement) - poidsDe(fixes);
+  const reste = budgetVise(niveau, qualite, emplacement) - poidsDe(fixes) - autre;
   for (;;) {
     const l = Object.entries(parts), somme = l.reduce((s, [, v]) => s + v, 0);
     if (l.length < 2) break;
@@ -141,7 +141,7 @@ export function statistiques(niveau: number, qualite: Qualite, emplacement: Empl
     if (!petit) break;
     delete parts[petit.k];
   }
-  return composer(niveau, qualite, emplacement, parts, fixes);
+  return composer(niveau, qualite, emplacement, parts, fixes, autre);
 }
 
 /** « rayon », « +1 pas » : la caractéristique rare d'une pièce, si son niveau et sa place le permettent ; « aucun » pour y renoncer. */
@@ -151,6 +151,28 @@ export function lirePlus(a: Atelier, brut: string | undefined, champ: string, ni
   if (!RARES.includes(k)) { a.carnet.faute(champ, `« ${brut} » ne se donne pas en plus`, parmi(k, [...RARES, 'aucun'])); return null; }
   if (niveau < NIVEAU_RARES) { a.carnet.faute(champ, `+1 ${k} avant le niveau ${NIVEAU_RARES}`, 'Retire « plus », ou mets une autre caractéristique dans le profil.'); return null; }
   return k;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ce qu'une pièce de métier change aux sorts de sa classe
+// ---------------------------------------------------------------------------------------------------------------------
+
+const CHANGEMENTS = 'cm-1 ; rayon+1 ; relance-1 ; tour+1 ; force+15 ; sans-vue';
+/** Au-delà de cette part de son budget, il ne reste plus rien d'une pièce que son petit tour de main. */
+const PART_SORTS = 0.75;
+/** « fournee rayon+1 force+10 » : un sort de base de la classe, et ce que la pièce y change. */
+function lireChangement(a: Atelier, brut: string, classe: ClasseId, champ: string): BonusSort | null {
+  const [quel = '', ...mots] = brut.trim().split(/\s+/), bases = (a.communs.grimoires?.[classe] ?? []).map(p => p.base.id), court = (id: string) => id.slice(classe.length + 1), sort = bases.find(id => id === quel || court(id) === quel);
+  if (!sort) { a.carnet.faute(champ, `« ${quel} » n'est pas un sort de base de cette classe`, parmi(quel, bases.map(court), 'Ses sorts')); return null; }
+  const b: BonusSort = { sort };
+  if (!mots.length) a.carnet.faute(champ, `que change-t-on à « ${quel} » ?`, `Écris après le sort : ${CHANGEMENTS}.`);
+  for (const m of mots) {
+    const x = /^(cm|rayon|relance|tour|force)([+-]\d+)$/.exec(m);
+    if (m === 'sans-vue') b.sansVue = true;
+    else if (x) b[x[1] === 'tour' ? 'parTour' : x[1] as 'cm' | 'rayon' | 'relance' | 'force'] = Number(x[2]);
+    else a.carnet.faute(champ, `changement illisible « ${m} »`, `Possibles : ${CHANGEMENTS}.`);
+  }
+  return b;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -196,22 +218,25 @@ function coupDOutil(objet: string, niveau: number, famille: string, element: Ele
 const VISIBLES: readonly EmplacementObjet[] = ['toque', 'tablier', 'ceinture', 'sabots', 'outil'];
 interface Piece {
   id: string; nom: string; emplacement: EmplacementObjet; niveau: number; qualite: Qualite; couleurs: string[]; profil: Profil; plus?: CaracObjet | null; piece: FichePiece; panoplie?: string; famille?: string; coup?: string;
-  dessin?: string; champ: string;
+  dessin?: string; champ: string; /** Une pièce de métier : pour cette classe seulement, sans prix ni recette. */ classe?: ClasseId;
 }
 
-function monterPiece(a: Atelier, p: Piece): ObjetDef {
+export function monterPiece(a: Atelier, p: Piece): ObjetDef {
   const f = p.piece, niveau = f.niveau ?? p.niveau, forme = p.famille ? FAMILLES_OUTILS[p.famille] : undefined, plus = f.plus !== undefined ? lirePlus(a, f.plus, `${p.champ}.plus`, niveau) : p.plus ?? null;
   if (p.famille && !forme) a.carnet.faute(p.champ, `famille d'outil inconnue « ${p.famille} »`, parmi(p.famille, Object.keys(FAMILLES_OUTILS)));
   const profil = f.profil ?? p.profil, element = elementPrincipal(profil) ?? elementPrincipal(p.profil) ?? 'T', allure = lireAllure(a, f.allure, p.emplacement, f.couleurs ?? p.couleurs, `${p.champ}.allure`);
   if (forme) allure.forme = forme;
   if (!f.texte) a.carnet.faute(p.champ, `« ${p.nom} » n'a pas de texte`, 'Écris « allure | Une phrase courte et drôle. »');
-  const monstre = p.emplacement === 'mascotte' || p.emplacement === 'monture';
+  const monstre = p.emplacement === 'mascotte' || p.emplacement === 'monture', change = [f.change ?? []].flat();
+  if (change.length && !p.classe) a.carnet.faute(`${p.champ}.change`, `« ${p.nom} » change un sort, mais tout le monde peut la porter`, 'Réservé aux fiches de métier (docs/classes/).');
+  const sorts = p.classe ? change.map((t, i) => lireChangement(a, t, p.classe!, `${p.champ}.change${change.length > 1 ? `[${i}]` : ''}`)).filter(b => !!b) : [], pese = poidsDesSorts(sorts), budget = budgetVise(niveau, p.qualite, p.emplacement);
+  if (pese > budget * PART_SORTS) a.carnet.faute(`${p.champ}.change`, `ce changement pèse ${Math.round(pese)} sur les ${Math.round(budget)} de la pièce : il ne lui reste rien`, 'Allège-le, ou donne-le à une pièce de plus haut niveau.');
   return ajouterObjet(a, {
     id: p.id, nom: insecables(p.nom), type: 'equipement', niveau, prix: f.prix ?? prix(niveau, PRIX.equipement[p.qualite]), texte: insecables(f.texte ?? ''), icone: allure,
     equipement: {
-      emplacement: p.emplacement, stats: (f.stats as NonNullable<ObjetDef['equipement']>['stats']) ?? statistiques(niveau, p.qualite, p.emplacement, profil, plus, !monstre), qualite: p.qualite,
-      ...(p.panoplie ? { panoplie: p.panoplie } : {}), ...(VISIBLES.includes(p.emplacement) ? { apparence: { ...allure } } : {}),
-      ...(p.famille ? { outil: { famille: p.famille, attaque: coupDOutil(p.id, niveau, p.famille, element, p.coup) } } : {}),
+      emplacement: p.emplacement, stats: (f.stats as NonNullable<ObjetDef['equipement']>['stats']) ?? statistiques(niveau, p.qualite, p.emplacement, profil, plus, !monstre, Math.min(pese, budget * PART_SORTS)), qualite: p.qualite,
+      ...(p.panoplie ? { panoplie: p.panoplie } : {}), ...(p.classe && !p.famille ? { condition: { classe: [p.classe] } } : {}), ...(sorts.length ? { sorts } : {}), ...(VISIBLES.includes(p.emplacement) ? { apparence: { ...allure } } : {}),
+      ...(p.famille ? { outil: { famille: p.famille, attaque: coupDOutil(p.id, niveau, p.famille, element, p.coup), ...(p.classe ? { classes: [p.classe], ...(elementPrincipal(profil) ? {} : { suitLaMain: true }) } : {}) } } : {}),
       ...(p.emplacement === 'mascotte' ? { mascotte: { dessin: p.dessin ?? p.id } } : {}), ...(p.emplacement === 'monture' ? { monture: { dessin: p.dessin ?? p.id, vitesse: 1.6 } } : {})
     }
   }, p.champ);
@@ -221,27 +246,31 @@ function monterPiece(a: Atelier, p: Piece): ObjetDef {
 const ORDRE: EmplacementObjet[] = ['sabots', 'ceinture', 'bague', 'medaille', 'toque', 'tablier'];
 const idPiece = (a: Atelier, nom: string, emplacement: string): string => { const id = slug(nom); return a.objets.has(id) ? `${id}-${emplacement}` : id; };
 
-function monterPanoplie(a: Atelier, k: PanoplieCasting, f: FichePanoplie | undefined, champ: string, boss: boolean, niveauBoss: number): void {
-  if (!f) { a.carnet.faute(champ, `« ${k.nom} » n'est pas décrite`, `Ajoute "${champ}": { "profil": { "T": 2, "victuailles": 1 }, "pieces": { … } }.`); return; }
+/** Comment sont faites les pièces d'une panoplie : celles d'un pays s'étalent sur ses niveaux ; celles d'un boss ou d'un maître sont toutes au même. */
+interface Regle { qualite: Qualite; niveau?: number; classe?: ClasseId }
+/** Rend les pièces montées. */
+export function monterPanoplie(a: Atelier, k: PanoplieCasting, f: FichePanoplie | undefined, champ: string, regle: Regle): string[] {
+  const fixe = regle.niveau !== undefined;
+  if (!f) { a.carnet.faute(champ, `« ${k.nom} » n'est pas décrite`, `Ajoute "${champ}": { "profil": { "T": 2, "victuailles": 1 }, "pieces": { … } }.`); return []; }
   const noms = Object.entries(k.pieces ?? {}) as [EmplacementObjet, string][], pieces: ObjetDef[] = [];
   for (const e of Object.keys(f.pieces ?? {})) if (!noms.some(([n]) => n === e)) a.carnet.faute(`${champ}.pieces.${e}`, `le casting n'a pas de « ${e} » dans « ${k.nom} »`, `Ses pièces : ${noms.map(([n]) => n).join(', ')}.`);
   if (Object.values(f.profil).every(v => !v)) a.carnet.faute(`${champ}.profil`, 'le profil est vide', 'Par exemple { "T": 2, "victuailles": 1 }.');
   for (const [emplacement, nom] of noms) {
     const brut = f.pieces?.[emplacement], ici = `${champ}.pieces.${emplacement}`;
     if (brut === undefined) { a.carnet.faute(ici, `« ${nom} » manque`, `Ajoute "${emplacement}": "${FORMES_EQUIPEMENT[emplacement][0]} | Une phrase courte et drôle."`); continue; }
-    const rang = Math.max(0, ORDRE.indexOf(emplacement)), niveau = boss ? f.niveau ?? niveauBoss : a.n0 + Math.min(a.n1 - a.n0, 1 + Math.round(rang / 5 * Math.max(0, a.n1 - a.n0 - 1)));
+    const rang = Math.max(0, ORDRE.indexOf(emplacement)), niveau = fixe ? f.niveau ?? regle.niveau! : a.n0 + Math.min(a.n1 - a.n0, 1 + Math.round(rang / 5 * Math.max(0, a.n1 - a.n0 - 1)));
     // Passé le niveau 100, le budget d'une pièce suffit pour un Pas ou un CM.
-    const plus: CaracObjet | null = !boss && emplacement === 'sabots' && niveau >= 100 ? 'pas' : boss && emplacement === 'medaille' && niveau >= 110 ? 'cm' : null;
+    const plus: CaracObjet | null = !fixe && emplacement === 'sabots' && niveau >= 100 ? 'pas' : fixe && emplacement === 'medaille' && niveau >= 110 ? 'cm' : null;
     pieces.push(monterPiece(a, {
-      id: idPiece(a, nom, emplacement), nom, emplacement, niveau, qualite: boss ? 'boss' : 'artisan', couleurs: k.couleurs ?? ['#C9A66B'], profil: f.profil, plus, piece: lirePiece(brut, emplacement), panoplie: k.id, champ: ici,
+      id: idPiece(a, nom, emplacement), nom, emplacement, niveau, qualite: regle.qualite, couleurs: k.couleurs ?? ['#C9A66B'], profil: f.profil, plus, piece: lirePiece(brut, emplacement), panoplie: k.id, champ: ici, ...(regle.classe ? { classe: regle.classe } : {}),
       ...(emplacement === 'outil' ? { famille: familleOutil(k.outilFamille), coup: f.coup } : {})
     }));
   }
-  if (pieces.length < 2) return;
+  if (pieces.length < 2) return pieces.map(o => o.id);
   // Le bonus complet vaut le quart des pièces. Une panoplie de zone donne un Pas dès qu'elle peut le payer ; celle d'un boss donne
-  // un CM dès le niveau 40, quitte à dépasser : c'est sa vraie récompense, et les monstres de ces niveaux comptent dessus.
-  const niveau = Math.max(...pieces.map(o => o.niveau)), vise = budgetPieces(pieces) * PART_PANOPLIE, prefere: CaracObjet = boss ? 'cm' : 'pas';
-  const plus = f.plus !== undefined ? lirePlus(a, f.plus, `${champ}.plus`, niveau) : niveau >= NIVEAU_RARES && (boss || POIDS[prefere] <= vise * 1.05) ? prefere : null;
+  // un CM dès le niveau 40, quitte à dépasser : c'est sa vraie récompense, et les monstres de ces niveaux comptent dessus. Celle d'un maître aussi.
+  const niveau = Math.max(...pieces.map(o => o.niveau)), vise = budgetPieces(pieces) * PART_PANOPLIE, prefere: CaracObjet = fixe ? 'cm' : 'pas';
+  const plus = f.plus !== undefined ? lirePlus(a, f.plus, `${champ}.plus`, niveau) : niveau >= NIVEAU_RARES && (fixe || POIDS[prefere] <= vise * 1.05) ? prefere : null;
   const parts: Profil = {};
   for (const [c, v] of Object.entries(f.profil)) if (!RARES.includes(c as CaracObjet)) parts[c] = v;
   let bonus = composerPanoplie(pieces, parts);
@@ -253,7 +282,10 @@ function monterPanoplie(a: Atelier, k: PanoplieCasting, f: FichePanoplie | undef
   }
   // Aux petits niveaux, deux lignes peuvent s'arrondir au même total : on ajoute des Victuailles pour que chaque pièce compte.
   for (let n = 3; n <= pieces.length; n++) while (poidsDe(bonus[n]!) <= poidsDe(bonus[n - 1]!)) bonus[n] = { ...bonus[n]!, victuailles: (bonus[n]!.victuailles ?? 0) + 5 };
-  a.panoplies.push({ id: k.id, nom: insecables(k.nom), niveau, pieces: pieces.map(o => o.id), bonus: (f.bonus as unknown as typeof bonus) ?? bonus, ...(f.texte ? { texte: insecables(f.texte) } : {}) });
+  a.panoplies.push({
+    id: k.id, nom: insecables(k.nom), niveau, pieces: pieces.map(o => o.id), bonus: (f.bonus as unknown as typeof bonus) ?? bonus, ...(regle.classe ? { classe: regle.classe } : {}), ...(f.texte ? { texte: insecables(f.texte) } : {})
+  });
+  return pieces.map(o => o.id);
 }
 
 function monterCompagnon(a: Atelier): void {
@@ -280,8 +312,9 @@ const PLATS: Record<string, { carac: CaracBonus; valeur: (L: number) => number }
   degats: { carac: 'degatsPct', valeur: L => 2.5 + 0.02 * L }
 };
 
-function monterNouveau(a: Atelier, f: FicheNouveau, i: number, rangs: { plats: number; pieces: number }): void {
-  const champ = `nouveaux[${i}]`, [genre = '', famille] = f.genre.trim().split(/\s+/), id = f.id ?? slug(f.nom), palette = a.k.palette, teintes = [palette?.accent ?? '#C9A66B', palette?.appui ?? '#8A6A40'];
+/** `classe` : la trouvaille d'une fiche de métier, réservée à cette classe quand elle se porte. */
+export function monterNouveau(a: Atelier, f: FicheNouveau, champ: string, rangs: { plats: number; pieces: number }, classe?: ClasseId): void {
+  const [genre = '', famille] = f.genre.trim().split(/\s+/), id = f.id ?? slug(f.nom), palette = a.k.palette, teintes = [palette?.accent ?? '#C9A66B', palette?.appui ?? '#8A6A40'];
   if (!GENRES.includes(genre)) { a.carnet.faute(`${champ}.genre`, `genre inconnu « ${f.genre} »`, parmi(genre, GENRES)); return; }
   const base = { id, nom: insecables(f.nom), texte: insecables(f.texte ?? '') }, icone = (forme: string) => (f.icone ? lireIcone(a, f.icone, `${champ}.icone`, f.couleurs ?? teintes) : { forme, couleurs: f.couleurs ?? teintes });
   if (genre === 'quete' || genre === 'ressource' || genre === 'divers') {
@@ -311,12 +344,12 @@ function monterNouveau(a: Atelier, f: FicheNouveau, i: number, rangs: { plats: n
     semer(a, f.sur, id, `${champ}.sur`, 8);
     return;
   }
-  const emplacement = genre as EmplacementObjet, niveau = f.niveau ?? Math.min(a.n1, a.n0 + 2 + 2 * rangs.pieces++);
+  const emplacement = genre as EmplacementObjet, niveau = f.niveau ?? (classe ? a.n0 : Math.min(a.n1, a.n0 + 2 + 2 * rangs.pieces++));
   if (!f.profil) { a.carnet.faute(`${champ}.profil`, `« ${f.nom} » n'a pas de profil`, 'Par exemple { "T": 2, "victuailles": 1 }.'); return; }
   if (genre === 'mascotte') { a.carnet.faute(`${champ}.genre`, 'une mascotte vient du casting', 'Décris le compagnon de la zone dans « compagnon ».'); return; }
   monterPiece(a, {
-    id, nom: f.nom, emplacement, niveau, qualite: (f.qualite as Qualite | undefined) ?? 'soigne', couleurs: f.couleurs ?? teintes, profil: f.profil, piece: { texte: f.texte, allure: f.allure ?? f.icone, plus: f.plus, prix: f.prix }, champ,
-    ...(genre === 'outil' ? { famille: familleOutil(famille), coup: f.coup } : {})
+    id, nom: f.nom, emplacement, niveau, qualite: classe ? 'metier' : (f.qualite as Qualite | undefined) ?? 'soigne', couleurs: f.couleurs ?? teintes, profil: f.profil, piece: { texte: f.texte, allure: f.allure ?? f.icone, plus: f.plus, prix: f.prix, change: f.change }, champ,
+    ...(genre === 'outil' ? { famille: familleOutil(famille), coup: f.coup } : {}), ...(classe ? { classe } : {})
   });
   semer(a, f.sur, id, `${champ}.sur`, 2);
 }
@@ -347,12 +380,12 @@ export function monterObjets(a: Atelier): void {
     }, `objets.${d.cle.id}`);
     semer(a, f.sur, d.cle.id, `objets.${d.cle.id}.sur`, 3);
   }
-  if (a.k.panoplie) monterPanoplie(a, a.k.panoplie, a.f.panoplie, 'panoplie', false, a.n1);
-  if (a.k.panoplieBoss) monterPanoplie(a, a.k.panoplieBoss, a.f.panoplieBoss, 'panoplieBoss', true, a.boss.length > 1 ? borner(a.n1 - 4, a.n0, a.n1) : a.n1);
-  if (a.k.panoplieBossFinal) monterPanoplie(a, a.k.panoplieBossFinal, a.f.panoplieBossFinal, 'panoplieBossFinal', true, a.n1);
+  if (a.k.panoplie) monterPanoplie(a, a.k.panoplie, a.f.panoplie, 'panoplie', { qualite: 'artisan' });
+  if (a.k.panoplieBoss) monterPanoplie(a, a.k.panoplieBoss, a.f.panoplieBoss, 'panoplieBoss', { qualite: 'boss', niveau: a.boss.length > 1 ? borner(a.n1 - 4, a.n0, a.n1) : a.n1 });
+  if (a.k.panoplieBossFinal) monterPanoplie(a, a.k.panoplieBossFinal, a.f.panoplieBossFinal, 'panoplieBossFinal', { qualite: 'boss', niveau: a.n1 });
   monterCompagnon(a);
   const rangs = { plats: 0, pieces: 0 };
-  (a.f.nouveaux ?? []).forEach((n, i) => monterNouveau(a, n, i, rangs));
+  (a.f.nouveaux ?? []).forEach((n, i) => monterNouveau(a, n, `nouveaux[${i}]`, rangs));
   // La Fève légendaire : au bout du chapitre, ou sur l'Élé-Clair. La fiche peut réécrire son texte dans « objets ».
   const feve = feveDe(a.zone, a.n1);
   if (feve) {

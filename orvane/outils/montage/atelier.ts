@@ -1,11 +1,11 @@
 // L'établi du monteur : le casting, la fiche, les tables communes et tout ce qui se fabrique pour une zone, partagé par les étapes du montage.
 import type { ButinDef, Condition, MonstreDef, ObjetDef, PanoplieDef, RecetteDef, RessourceRecolteDef, BoutiqueDef, PnjDef, DialogueDef, QueteDef } from '../../src/types/contenu';
-import type { Plage } from '../../src/types/commun';
+import type { ClasseId, Plage } from '../../src/types/commun';
 import { METIERS } from '../lib/catalogue';
 import { adversaires, bossDe, donjonsDe, tousLesBossDe, type BossCasting, type Casting, type DonjonCasting, type MonstreCasting } from '../lib/casting';
 import { slug } from '../validation/forme';
 import { parmi, type Carnet } from './carnet';
-import type { Fiche } from './fiche';
+import type { Fiche, FicheClasse } from './fiche';
 
 export interface ZoneOrdre { id: string; nom: string; niveaux: Plage | null; bloc: [number, number] | null; boss: string[] }
 export interface Communs {
@@ -14,6 +14,10 @@ export interface Communs {
   castings: Casting[];
   /** docs/boss/<id>.json, par identifiant de boss (une erreur si le fichier est illisible). */
   fichesBoss: Record<string, unknown>;
+  /** docs/classes/<classe>.json, par classe (une erreur si le fichier est illisible) : un métier, son maître et ses quêtes, montés à Grand-Étal. */
+  fichesClasses?: Record<string, unknown>;
+  /** Le geste de chaque classe, et ses sorts de base dans l'ordre du grimoire. */
+  classes?: { id: string; mecanique: { geste: string } }[]; grimoires?: Record<string, { base: { id: string; nom: string } }[]>;
   /** Ce que les fiches ajoutent au casting : les habitants (identifiant → nom) et les titres de quêtes. Une quête peut passer la frontière. */
   gens?: ReadonlyMap<string, string>; titres?: readonly string[];
 }
@@ -29,7 +33,9 @@ export interface Atelier {
   panoplies: PanoplieDef[]; recettes: RecetteDef[]; recoltes: RessourceRecolteDef[]; boutiques: BoutiqueDef[];
   pnj: PnjDef[]; dialogues: DialogueDef[]; quetes: QueteDef[];
   /** Quêtes de la fiche, avec leur identifiant : connues avant d'être montées, pour qu'un butin puisse les citer. */
-  annonces: { id: string; titre: string; donneur: string; niveau: number; champ: string; faire: string[][] }[];
+  annonces: { id: string; titre: string; donneur: string; niveau: number; champ: string; faire: string[][]; /** Une quête de métier. */ classe?: ClasseId }[];
+  /** Les métiers dont les maîtres vivent ici, dans l'ordre des classes (Grand-Étal seulement). */
+  metiers: FicheClasse[];
   dessins: string[];
   /** Butins en plus de l'ordinaire : ce que la fiche fait tomber (« sur »), par monstre ou boss. */
   butins: Map<string, ButinDef[]>;
@@ -49,7 +55,7 @@ export function ouvrirAtelier(k: Casting, f: Fiche, carnet: Carnet, communs: Com
   return {
     zone: k.zone, nom: o?.nom ?? k.nom ?? k.zone, k, f, carnet, communs, niveaux, bloc: o ? o.bloc : k.bloc ?? null, chapitre: rang + 1, n0, n1,
     adversaires: adversaires(k), boss: bossDe(k), donjons: donjonsDe(k), objets: new Map(communs.objets.map(q => [q.id, q])), propres: [], panoplies: [], recettes: [], recoltes: [], boutiques: [], pnj: [],
-    dialogues: [], quetes: [], annonces: [], dessins: [...(k.monstres ?? []).map(m => m.id), ...tousLesBossDe(k).map(b => b.id), ...(k.invites ?? []).map(i => i.id), ...(k.compagnon ? [k.compagnon.id] : [])],
+    dialogues: [], quetes: [], annonces: [], metiers: [], dessins: [...(k.monstres ?? []).map(m => m.id), ...tousLesBossDe(k).map(b => b.id), ...(k.invites ?? []).map(i => i.id), ...(k.compagnon ? [k.compagnon.id] : [])],
     butins: new Map(), cadeaux: new Map(), employes: new Set(), tient: new Map(), sbires: []
   };
 }
@@ -68,6 +74,9 @@ export function ajouterObjet(a: Atelier, o: ObjetDef, champ: string): ObjetDef {
 export const objetAilleurs = (a: Atelier, id: string): string | undefined =>
   a.communs.castings.flatMap(k => [...adversaires(k).map(m => m.ressource), ...tousLesBossDe(k).map(b => b.ressource), ...(k.recoltes ?? []).map(r => r.objet)]).find(o => o?.id === id)?.nom;
 export const bossAilleurs = (a: Atelier, id: string): string | undefined => a.communs.castings.flatMap(tousLesBossDe).find(b => b.id === id)?.nom;
+export const monstreAilleurs = (a: Atelier, id: string): string | undefined => a.communs.castings.flatMap(adversaires).find(m => m.id === id)?.nom;
+export const donjonAilleurs = (a: Atelier, id: string): string | undefined => a.communs.castings.flatMap(donjonsDe).find(d => d.id === id)?.nom;
+export const pointAilleurs = (a: Atelier, id: string): string | undefined => a.communs.castings.flatMap(k => k.recoltes ?? []).find(r => r.id === id)?.nom;
 
 const chercher = (brut: string, ids: readonly string[]): string | undefined => { const t = brut.trim(); return ids.find(i => i === t) ?? ids.find(i => i === slug(t, true)) ?? ids.find(i => i.endsWith(`.${slug(t)}`)); };
 function trouver(a: Atelier, brut: string, ids: readonly string[], champ: string, quoi: string): string {
@@ -80,12 +89,13 @@ export const idObjet = (a: Atelier, brut: string, champ: string): string => {
   const id = chercher(brut, [...a.objets.keys()]) ?? (objetAilleurs(a, brut.trim()) ? brut.trim() : undefined);
   return id ?? trouver(a, brut, a.propres.map(o => o.id), champ, 'l\'objet');
 };
-export const idMonstre = (a: Atelier, brut: string, champ: string): string => {
-  const siens = [...a.adversaires.map(m => m.id), ...(a.k.invites ?? []).map(i => i.id)], id = chercher(brut, [...siens, ...a.communs.sbires.map(s => s.id)]);
+/** `partout` : une quête peut envoyer chasser dans un autre pays ; un groupe, un butin, non. */
+export const idMonstre = (a: Atelier, brut: string, champ: string, partout = false): string => {
+  const siens = [...a.adversaires.map(m => m.id), ...(a.k.invites ?? []).map(i => i.id)], id = chercher(brut, [...siens, ...a.communs.sbires.map(s => s.id)]) ?? (partout && monstreAilleurs(a, brut.trim()) ? brut.trim() : undefined);
   return id ?? trouver(a, brut, siens, champ, 'le monstre');
 };
 export const idBoss = (a: Atelier, brut: string, champ: string): string => bossAilleurs(a, brut.trim()) ? brut.trim() : trouver(a, brut, tousLesBossDe(a.k).map(b => b.id), champ, 'le boss');
-export const idDonjon = (a: Atelier, brut: string, champ: string): string => trouver(a, brut, a.donjons.map(d => d.id), champ, 'le donjon');
+export const idDonjon = (a: Atelier, brut: string, champ: string): string => donjonAilleurs(a, brut.trim()) ? brut.trim() : trouver(a, brut, a.donjons.map(d => d.id), champ, 'le donjon');
 export const idCarte = (a: Atelier, brut: string, champ: string): string => {
   const t = brut.trim(), ailleurs = a.communs.castings.flatMap(k => (k.cartes ?? []).map(c => c.id));
   return ailleurs.includes(t) ? t : trouver(a, brut, (a.k.cartes ?? []).map(c => c.id), champ, 'la carte');
@@ -103,9 +113,9 @@ export const idQuete = (a: Atelier, brut: string, champ: string): string => {
   const ailleurs = a.communs.castings.flatMap(k => [k.quetes?.chapitre, ...(k.quetes?.secondaires ?? [])].filter(q => !!q).map(q => slug(q.titre)));
   return chercher(brut, [...a.annonces.map(q => q.id), ...ailleurs, ...(a.communs.titres ?? []).map(t => slug(t))]) ?? (brut === 'chapitre' && a.annonces[0] ? a.annonces[0].id : trouver(a, brut, a.annonces.map(q => q.id), champ, 'la quête'));
 };
-export const idPoint = (a: Atelier, brut: string, champ: string): string => {
+export const idPoint = (a: Atelier, brut: string, champ: string, partout = false): string => {
   const siens = (a.k.recoltes ?? []).map(r => r.id), tous = [...siens, ...a.communs.recoltes.map(r => r.id)], parObjet = [...(a.k.recoltes ?? []).map(r => ({ id: r.id, objet: r.objet?.id })), ...a.communs.recoltes];
-  return chercher(brut, tous) ?? parObjet.find(r => r.objet === slug(brut))?.id ?? trouver(a, brut, siens, champ, 'le point de récolte');
+  return chercher(brut, tous) ?? parObjet.find(r => r.objet === slug(brut))?.id ?? (partout && pointAilleurs(a, brut.trim()) ? brut.trim() : trouver(a, brut, siens, champ, 'le point de récolte'));
 };
 
 /** « sable-fin x3 », « sable-fin x2-4 », « x3 » tout seul : ce qui reste devant, et la quantité. */

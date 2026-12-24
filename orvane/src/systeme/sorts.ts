@@ -2,11 +2,11 @@
 import { coupDOutil, croissance, mainsNues } from '../combat/artisan';
 import { multiplierBriques, rangSort, sortAuRang } from '../combat/sorts';
 import { D } from '../donnees';
-import type { ClasseId } from '../types/commun';
+import { ELEMENTS, type ClasseId, type Element } from '../types/commun';
 import type { Resultat } from '../types/api';
 import type { BonusSort, Condition, ObjetDef, QueteDef, SortDef } from '../types/contenu';
 import type { Artisan } from '../types/etat';
-import { pieces } from './caracteristiques';
+import { caracteristiques, pieces } from './caracteristiques';
 import { NIVEAU_MAX, PAIN_DE_ROUTE } from './constantes';
 import { compter, defObjet, objet } from './objets';
 import { refus } from './outils';
@@ -115,9 +115,16 @@ export function raisonVerrou(artisan: Artisan, s: SortConnu): string {
   return `« ${s.base.nom} » s'apprend avec la quête « ${queteDuChefDoeuvre(artisan.classe)?.nom ?? 'du chef-d\'œuvre'} ».`;
 }
 /** L'attaque de l'outil porté, ou « Mains nues » : toujours la première case de la barre. */
-export function coupDOutilDe(artisan: Artisan): SortDef {
+export function coupDOutilDe(artisan: Artisan, element?: Element): SortDef {
   const def = artisan.equipement.outil ? defObjet(artisan.equipement.outil.ref) : null;
-  return def?.equipement?.outil ? coupDOutil(def) : mainsNues(artisan.niveau);
+  return def?.equipement?.outil ? coupPour(artisan, def, element) : mainsNues(artisan.niveau);
+}
+/** Ce que donne cet outil dans la main de cet artisan : un outil qui la suit frappe dans son élément le plus fort (ou dans `element`, pour comparer). */
+export function coupPour(artisan: Artisan, def: ObjetDef, element?: Element): SortDef {
+  const coup: SortDef = coupDOutil(def);
+  if (!def.equipement?.outil?.suitLaMain) return coup;
+  const affinites = element ? null : caracteristiques(artisan).affinites, el = element ?? ELEMENTS.reduce((a, b) => (affinites![b] > affinites![a] ? b : a));
+  return { ...coup, element: el, effets: coup.effets.map(b => (b.type === 'degats' ? { ...b, element: el } : b)) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

@@ -12,7 +12,8 @@ export const POIDS: Record<CaracObjet, number> = {
 };
 export const CARACS = Object.keys(POIDS) as CaracObjet[];
 
-export const QUALITES = { commun: 0.9, soigne: 1, artisan: 1.1, boss: 1.2, feve: 2 } as const;
+/** « metier » : ce que donne le maître d'une classe à ses artisans. Aussi fort qu'une pièce de boss, il ne se vend pas. */
+export const QUALITES = { commun: 0.9, soigne: 1, artisan: 1.1, boss: 1.2, metier: 1.2, feve: 2 } as const;
 export type Qualite = keyof typeof QUALITES;
 /** Les emplacements qui n'ont pas le budget entier. */
 export const PART_EMPLACEMENT: Partial<Record<EmplacementObjet, number>> = { mascotte: 0.7, monture: 0.5 };
@@ -141,7 +142,7 @@ export function degatsOutil(niveau: number, puissance: number): Plage {
 export const PRIX = {
   ressource: { commune: 0.5, 'peu-commune': 1, rare: 3, boss: 6 },
   consommable: 1, cle: 5, epice: 4, divers: 1,
-  equipement: { commun: 12, soigne: 15, artisan: 20, boss: 30, feve: 0 } as Record<Qualite, number>
+  equipement: { commun: 12, soigne: 15, artisan: 20, boss: 30, metier: 0, feve: 0 } as Record<Qualite, number>
 };
 /** Un prix rond et lisible. */
 export function prixRond(x: number): number {

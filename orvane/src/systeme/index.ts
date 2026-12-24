@@ -34,7 +34,7 @@ import {
 import { chargerCompte, importerAncien } from './sauvegarde';
 import { attendreSecret, donnerAuSecret, essaiSecret, repondreAuSecret, revenirSecret, secrets, secretTrouve, secretVisible, toucherSecret, tournerSecret } from './secrets';
 import { arreterService, choisirService, combatService, commencerService, serviceSansFin } from './service';
-import { barre, choisirSort, coupDOutilDe, objetsDeCombat, rangerBarre, raisonVerrou, sortsConnus, sortsEquipes } from './sorts';
+import { barre, choisirSort, coupDOutilDe, coupPour, objetsDeCombat, rangerBarre, raisonVerrou, sortsConnus, sortsEquipes } from './sorts';
 import { pointsDeSucces, succes, titres } from './succes';
 import { cap, ciblesDeQuete } from './cap';
 import { allumerFour, arriver, avancerTemps, lieuDeRepos, retourAuFour, voyagerParFour } from './voyage';
@@ -60,7 +60,7 @@ const contrat = {
 const enPlus = {
   importerAncien, peutCreerArtisan, supprimerArtisan, definirBrigade, mener, confier, changerOptions, choisirTitre, titres, pointsDeSucces,
   caracteristiquesAvec, progresNiveau, coutPoints, pointsPossibles, repasDe,
-  choisirSort, choisirSorts, elementJoue, raisonVerrou, coupDOutilDe, barre, rangerBarre, objetsDeCombat,
+  choisirSort, choisirSorts, elementJoue, raisonVerrou, coupDOutilDe, coupPour, barre, rangerBarre, objetsDeCombat,
   creerObjets, recevoir, marquerVus, equiperMeilleur, prioritesConseillees, apercuAssaisonnement, texteEpice,
   niveauMetier, progresMetier, coupDoeil, xpRecette,
   prixDeRachat, deposerBle, reprendreBle, prixConseille, retirerAnnonce, articlesDuComptoir,
