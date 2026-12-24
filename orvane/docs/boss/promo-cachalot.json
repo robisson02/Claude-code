@@ -1,6 +1,6 @@
 {
   "boss": {
-    "element": "E", "faible": "C", "famille": "baleine", "comportement": "colle", "victuailles": 7.6, "degats": 2.75, "cm": 9, "pas": 4, "ouverture": 0.9, "rideau": 0.5, "fauxFuyant": 0,
+    "element": "E", "faible": "C", "famille": "baleine", "comportement": "colle", "victuailles": 7.6, "degats": 2.6, "cm": 9, "pas": 4, "ouverture": 0.9, "rideau": 0.5, "fauxFuyant": 0,
     "conservation": { "E": 15, "C": -10 },
     "texte": "Il ne mange jamais un poisson : il en mange douze, c'est moins cher. Une fois, il a avalé un phare, et depuis il digère la lumière allumée.",
     "repliques": ["Trois pour le prix de trois ! Une affaire !", "À l'unité ? Vous plaisantez.", "Ouvrez grand. Non, attendez : moi, j'ouvre grand."],

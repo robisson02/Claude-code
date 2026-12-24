@@ -7,7 +7,7 @@ import { creerCatalogue, genreDecor } from './catalogue';
 import type { Contexte } from './contexte';
 import { type Ebauche, auBord, casesSortie, pointSortie, reserverSorties } from './ebauche';
 import { CASES, CU, CV, caseDe, creerBruit, indice, xDe, yDe } from './geometrie';
-import { adoucirRelief, decorsMalPlaces, eclaircir, exporter, peindreSols, relierLeSol, retirerOrphelins, semer } from './finitions';
+import { adoucirRelief, decorsMalPlaces, eclaircir, elargirGoulots, exporter, peindreSols, relierLeSol, retirerOrphelins, semer } from './finitions';
 import { type Attendu, verifierCarte } from './garanties';
 import { composerCanaux, composerCaverne, composerHalle, composerIles, composerInterieur, composerSalle, composerVille } from './bati';
 import { composerNature } from './pays';
@@ -108,7 +108,7 @@ function essayer(ctx0: Contexte, graine: string, simple: boolean): { carte: Cart
   else if (simple) composerSecours(e);
   else composer(e);
   poserFixes(e);
-  if (!lu) { relierLeSol(e); adoucirRelief(e); eclaircir(e); retirerOrphelins(e); adoucirRelief(e); }
+  if (!lu) { relierLeSol(e); adoucirRelief(e); eclaircir(e); retirerOrphelins(e); if (ctx.role === 'salle' || ctx.role === 'boss') elargirGoulots(e); adoucirRelief(e); }
   const vie = placer(e, lu ? { a: lu.departs.a, m: lu.departs.m } : undefined);
   peindreSols(e);
   semer(e, vie.pris);

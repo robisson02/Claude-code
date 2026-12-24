@@ -33,6 +33,8 @@ export interface Savoir {
   /** 1 : on n'y marche pas. */
   murs: Uint8Array;
   ennemis: Acteur[];
+  /** Ceux qui valent un coup (tous, si aucun n'en vaut) : c'est d'eux qu'on s'approche. Un tas ou une borne sans intérêt n'arrête personne en chemin. */
+  vises: Acteur[];
   allies: Acteur[];
   menaces: Menace[];
   /** Intérêt de chaque combattant de `tous` (1 : normal). */
@@ -174,8 +176,9 @@ export function savoirDe(etat: Etat, c: Acteur): Savoir {
   }
   allies.push(c);
   if (interet.length < tous.length) interet = new Float64Array(tous.length * 2);
+  const interessants = ennemis.filter(e => e.interne.interet > 0);
   const v: Savoir = {
-    etat, c, largeur, hauteur, k: Math.max(0.5, courbe('D', c.niveau) / COUP_DE_BASE), tous, qui, vue, murs, ennemis, allies, interet, sol, annonce, sortie, marche, fragile: null, regle: null,
+    vises: interessants.length ? interessants : ennemis, etat, c, largeur, hauteur, k: Math.max(0.5, courbe('D', c.niveau) / COUP_DE_BASE), tous, qui, vue, murs, ennemis, allies, interet, sol, annonce, sortie, marche, fragile: null, regle: null,
     prudence: Math.max(0, Math.min(1, (PATIENCE.courage - etat.manche) / (PATIENCE.courage - PATIENCE.prudence))),
     menaces: ennemis.map(e => {
       const rayon = porteeDegats(e), sonne = etatDe(e, 'etourdi') !== null;
@@ -267,7 +270,7 @@ export function distancesMarche(v: Savoir, dist: Int16Array, departs: readonly C
     }
   }
 }
-const noterMarche = (v: Savoir): void => distancesMarche(v, v.marche, v.ennemis.map(e => e.case!));
+const noterMarche = (v: Savoir): void => distancesMarche(v, v.marche, v.vises.map(e => e.case!));
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Questions sur une case
@@ -290,7 +293,7 @@ export function auContact(v: Savoir, x: number, y: number): boolean {
 }
 export function ennemiProche(v: Savoir, x: number, y: number): number {
   let d = LOIN;
-  for (const e of v.ennemis) d = Math.min(d, Math.abs(e.case![0] - x) + Math.abs(e.case![1] - y));
+  for (const e of v.vises) d = Math.min(d, Math.abs(e.case![0] - x) + Math.abs(e.case![1] - y));
   return d;
 }
 export const voit = (v: Savoir, ax: number, ay: number, bx: number, by: number): boolean => vueLibre(v.vue, v.largeur, v.hauteur, ax, ay, bx, by);

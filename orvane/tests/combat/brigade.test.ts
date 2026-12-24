@@ -97,13 +97,13 @@ describe('les monstres tirés de leur fiche', () => {
 });
 
 describe('un boss s\'adapte à la brigade', () => {
-  const PART = [0.45, 0.7, 0.85, 1];
+  const PART = [0.45, 0.7, 0.85, 1], FORCE = [0.45, 0.75, 1, 1.25];
   const face = (groupe: MonstreCombat[], options: OptionsCombat['options'] = {}) => mk({ lignes: grille(18, 18), artisans: [{ id: 'a', niveau: 40, case: [9, 15], sorts: [COUP], equipement: { victuailles: 9999 } }], departsM: [[9, 3], [7, 3], [11, 3], [5, 3], [13, 3]], prets: groupe, options });
-  test('Victuailles, dégâts et soins à 45, 70, 85 et 100 % ; 0, 1, 2 et 3 gardes ; garde inconnu ignoré', () => {
+  test('Victuailles à 45, 70, 85 et 100 %, dégâts à 45, 75, 100 et 125 % ; 0, 1, 2 et 3 gardes ; garde inconnu ignoré', () => {
     for (let n = 1; n <= 4; n++) {
-      const e = face(combat.groupeBoss(BOSS, n)), b = C(e, 'essai-chef'), f = PART[n - 1]!;
+      const e = face(combat.groupeBoss(BOSS, n)), b = C(e, 'essai-chef'), f = PART[n - 1]!, d = FORCE[n - 1]!;
       assert.equal(b.victuaillesMax, Math.round(courbe('H', 40) * 10 * f));
-      assert.ok(Math.abs(b.sorts[0]!.effets[0]!.max! - courbe('D', 40) * 2 * f * 1.15) <= 1);
+      assert.ok(Math.abs(b.sorts[0]!.effets[0]!.max! - courbe('D', 40) * 2 * d * 1.15) <= 1);
       assert.ok(Math.abs(b.sorts[1]!.effets[0]!.max! - courbe('D', 40) * f * 1.15) <= 1, 'ses soins gardent la même part de ses Victuailles');
       assert.equal(e.combattants.filter(c => c.monstre === 'essai-garde').length, n - 1);
       assert.equal(C(e, 'essai-chef').boss, true);

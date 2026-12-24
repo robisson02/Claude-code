@@ -254,8 +254,9 @@ fabrication. Une fabrication prend un instant ; on peut fabriquer par lots.
   puis le Nid d'Orage). Chacun : une **clé** (fabriquée ou achetée au gardien), **3 salles** de groupes préparés (monstres de la zone et
   sbires), puis **la salle du boss** (le boss et ses gardes). Les Victuailles ne se rendent pas entre les salles (sauf pains de route) ;
   la progression est sauvée si on s'arrête.
-- **Adaptation à la brigade** : la taille des groupes suit le nombre d'artisans ; les Victuailles et dégâts du boss sont multipliés
-  par 0,45 / 0,7 / 0,85 / 1 pour 1 / 2 / 3 / 4 artisans.
+- **Adaptation à la brigade** : la taille des groupes suit le nombre d'artisans ; les Victuailles du boss sont multipliées
+  par 0,45 / 0,7 / 0,85 / 1 pour 1 / 2 / 3 / 4 artisans, et ses dégâts par 0,45 / 0,75 / 1 / 1,25 : à plusieurs on se relaie et on se soigne,
+  il faut des coups plus lourds plutôt qu'un combat plus long.
 - **Récompenses** : pièces de la panoplie de boss, ressource unique du boss, premier passage récompensé (titre, XP, parfois une Fève).
 - **Défis** (les Commandes de donjon) : trois conditions par donjon pour les succès.
 - **Le Service du soir** : une fois un donjon fini, on peut le refaire avec des règles plus dures (3 niveaux) pour un meilleur butin.

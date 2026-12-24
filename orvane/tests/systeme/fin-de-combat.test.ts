@@ -126,6 +126,18 @@ describe('objets de quête et pièces uniques', () => {
     gagner(compte, { graine: 4 });
     expect(systeme.compter(a, 'oreille')).toBe(2);
   });
+  it('un objet de quête ne se refuse jamais deux combats de suite', () => {
+    const compte = preparer(), a = creer(compte), butin = D.monstre('mulot').butin.find(b => b.objet === 'oreille')!, avant = butin.taux;
+    systeme.accepterQuete(compte, a, 'q-rapporter');
+    butin.taux = 0;
+    try {
+      gagner(compte); expect(systeme.compter(a, 'oreille'), 'premier combat : pas de chance').toBe(0);
+      gagner(compte); expect(systeme.compter(a, 'oreille'), 'deuxième : il tombe').toBe(1);
+      gagner(compte); expect(systeme.compter(a, 'oreille')).toBe(1);
+      gagner(compte); expect(systeme.compter(a, 'oreille')).toBe(2);
+      gagner(compte); gagner(compte); expect(systeme.compter(a, 'oreille'), 'la quête a son compte').toBe(2);
+    } finally { butin.taux = avant; }
+  });
 
   it('une pièce unique ne tombe qu\'une fois par artisan, même portée', () => {
     gagner(compte, { monstres: ['mulot', 'mulot'] });

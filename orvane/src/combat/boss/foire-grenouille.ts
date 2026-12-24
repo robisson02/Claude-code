@@ -6,6 +6,7 @@
 // La langue. Elle gobe un objet du sac et s'en sert à son tour suivant. Lui faire perdre assez de Victuailles d'ici là : elle le recrache.
 // Les têtards. Un Tôt-ou-Têtard qui passe trois manches debout devient grenouille : bien plus costaud.
 // À la moitié de ses Victuailles, tout doit disparaître : elle vide son grenier, trois tas de plus.
+// Personne à sa portée pendant deux manches : elle s'impatiente, quitte ses tas et saute droit sur le client le plus proche.
 //
 // Fiches attendues : le boss « foire-grenouille » (2 phases, sans Pas : elle saute ; un sort « Langue de belle-mère »), « tas-de-bonnes-affaires »
 // (fragile, immobile) et « tot-ou-tetard ».
@@ -27,6 +28,8 @@ const FOURBI: Record<'seul' | 'brigade' | 'grenier', Cachette[]> = {
 const PLACE = { rayon: 5, ecart: 3 };
 /** Part d'un coup qui passe quand elle est cachée, et portée de ses sauts. */
 const CACHEE = 0.5, SAUT = 5;
+/** Personne à moins de `portee` cases pendant `manches` manches : elle perd patience et quitte ses tas (sinon, deux joueurs prudents danseraient sans fin). */
+const PATIENCE = { portee: 4, manches: 2 };
 /** Le vol, en pour cent de ses Victuailles à elle : ce qu'il faut lui faire perdre, et ce que l'objet lui rend. */
 const VOL = { recrache: 6, rend: 9 };
 const CROISSANCE = { manches: 3, victuailles: 2, degats: 60 };
@@ -42,8 +45,10 @@ interface Memoire {
   tetards: Record<string, number>;
   poche: { de: string; ref: string | null; nom: string; perdu: number } | null;
   grenier: boolean;
+  /** Manches de suite sans personne à sa portée. */
+  seule: number;
 }
-const memoire = (ctx: ContexteBoss): Memoire => memoireDe<Memoire>(ctx, { tas: {}, poses: 0, tetards: {}, poche: null, grenier: false });
+const memoire = (ctx: ContexteBoss): Memoire => memoireDe<Memoire>(ctx, { tas: {}, poses: 0, tetards: {}, poche: null, grenier: false, seule: 0 });
 
 /** Les tas collés à cette case. */
 const tasPres = (ctx: ContexteBoss, c: Case | null): string[] => (c ? Object.keys(memoire(ctx).tas).filter(id => { const t = debout(ctx, id); return !!t?.case && distance(t.case, c) === 1; }) : []);
@@ -118,13 +123,15 @@ function vider(ctx: ContexteBoss, id: string, ou: Case, qui: Combattant | null):
 // Sauter, gober, recracher
 // ---------------------------------------------------------------------------------------------------------------------
 
-/** D'un tas à un autre, au plus près d'un artisan ; sans autre tas à portée, elle saute droit vers lui. */
+/** D'un tas à un autre, au plus près d'un artisan ; sans autre tas à portée, ou lasse d'attendre un client, elle saute droit vers lui. */
 function sauter(ctx: ContexteBoss): void {
   const { boss, actions } = ctx, ici = boss.case!, avant = tasPres(ctx, ici), cibles = artisans(ctx);
   if (!cibles.length) return;
   const loin = (c: Case) => Math.min(...cibles.map(a => distance(a.case!, c))), libres = autour(ctx, ici, SAUT);
-  const autres = libres.filter(c => tasPres(ctx, c).some(id => !avant.includes(id))), choix = autres.length ? autres : avant.length ? [] : libres;
+  const m = memoire(ctx), lasse = m.seule >= PATIENCE.manches;
+  const autres = lasse ? [] : libres.filter(c => tasPres(ctx, c).some(id => !avant.includes(id))), choix = autres.length ? autres : avant.length && !lasse ? [] : libres;
   const mieux = choix.reduce<Case | null>((m, c) => (!m || loin(c) < loin(m) ? c : m), null);
+  m.seule = loin(mieux ?? ici) > PATIENCE.portee ? m.seule + 1 : 0;
   if (!mieux || distance(mieux, ici) === 0) return;
   actions.effet('bond-tas', { de: ici, vers: [mieux] });
   actions.teleporter(boss.id, mieux);

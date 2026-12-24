@@ -3,7 +3,7 @@ import type { CarteJouable } from '../../types/api';
 import { COMMUNS, MATIERE_PLANCHES, MATIERE_TAPIS, matiereDuPont, tirer } from './catalogue';
 import type { Ebauche } from './ebauche';
 import { aplanirEaux } from './formes';
-import { CASES, COINS, COTE, COTE_COINS, CU, CV, KU, KV, N, N_COINS, TOUR, UM, VM, VOISINES, caseDe, indice, lisse, xDe, yDe } from './geometrie';
+import { CASES, COINS, COTE, COTE_COINS, CU, CV, KU, KV, N, N_COINS, TOUR, UM, VM, VOISINES, caseDe, distance, indice, lisse, xDe, yDe } from './geometrie';
 import { ARENE, BORDURE, CHEMIN, EAU, GUE, MASSE, PLEIN, PONT, RANGS_MAX, RESERVE, SOL, SORTIE, STRUCTURE, VIDE } from './toile';
 import { distanceTrace } from './traces';
 
@@ -97,6 +97,55 @@ export function retirerOrphelins(e: Ebauche): void {
     if (!suite && !t.a(p.i, MASSE)) { t.retirer(p.i); n++; }
   }
   if (n) { relierLeSol(e); eclaircir(e); }
+}
+/** Le plus petit recoin qui mérite deux issues, et ce qu'on élargit au plus dans une salle. */
+const RECOIN = 3, GOULOTS_MAX = 12;
+/**
+ * Dans une salle fermée, un recoin ne tient jamais à une seule case : celui qui s'y placerait serait enfermé par le premier monstre venu
+ * (ou par un boss, qui ne se contourne pas). On ouvre une case de plus à côté du goulot ; s'il n'y en a pas, le recoin se bouche.
+ */
+export function elargirGoulots(e: Ebauche): void {
+  const { t } = e, sol = [...CASES].filter(i => t.t[i] === SOL), morceau = new Int16Array(N), bouche = new Set<number>();
+  for (let tour = 0; tour < GOULOTS_MAX; tour++) {
+    let goulot = -1, pire: number[] = [];
+    for (const b of sol) {
+      if (t.t[b] !== SOL || bouche.has(b)) continue;
+      // Le goulot retiré, le sol se coupe-t-il ? On garde le plus gros des petits morceaux.
+      morceau.fill(-1);
+      const blocs: number[][] = [];
+      for (let k = b * 4; k < b * 4 + 4; k++) {
+        const depart = VOISINES[k]!;
+        if (depart < 0 || t.t[depart] !== SOL || morceau[depart] !== -1) continue;
+        const bloc = [depart]; morceau[depart] = blocs.length;
+        for (let a = 0; a < bloc.length; a++) for (let j = bloc[a]! * 4; j < bloc[a]! * 4 + 4; j++) {
+          const q = VOISINES[j]!;
+          if (q >= 0 && q !== b && t.t[q] === SOL && morceau[q] === -1) { morceau[q] = blocs.length; bloc.push(q); }
+        }
+        blocs.push(bloc);
+      }
+      const petit = blocs.sort((a, c) => c.length - a.length)[1];
+      if (petit && petit.length >= RECOIN && petit.length > pire.length) { pire = petit; goulot = b; }
+    }
+    if (goulot < 0) return;
+    // Une case pleine qui touche des deux côtés : un décor d'abord, un bout de mur sinon.
+    const dedans = new Set(pire); let mieux = -1, note = Infinity;
+    for (const i of pire) for (let k = i * 4; k < i * 4 + 4; k++) {
+      const q = VOISINES[k]!;
+      if (q < 0 || t.t[q] !== PLEIN) continue;
+      let dehors = false;
+      for (let j = q * 4; j < q * 4 + 4; j++) { const v = VOISINES[j]!; if (v >= 0 && v !== goulot && t.t[v] === SOL && !dedans.has(v)) dehors = true; }
+      if (!dehors) continue;
+      const p = t.pose(q), n = (p ? (p.garde ? 100 : p.ex * p.ey) : 4) + distance(q, goulot) * 0.1;
+      if (n < note) { note = n; mieux = q; }
+    }
+    if (mieux >= 0 && note < 100) {
+      const relief = t.relief[goulot]!;
+      t.retirer(mieux);
+      if (t.t[mieux] !== SOL) { t.t[mieux] = SOL; t.franche[mieux] = ''; t.relief[mieux] = relief; }
+      sol.push(mieux);
+    } else if (!pire.some(i => t.a(i, SORTIE | CHEMIN))) for (const i of pire) boucher(e, i);
+    else bouche.add(goulot);
+  }
 }
 /** Une case de chaque décor qui gêne : troisième rang, ou collé à un chemin. */
 export function decorsMalPlaces(e: Ebauche): number[] {

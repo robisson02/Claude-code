@@ -114,7 +114,7 @@ function servir(compte: Compte, { a, c }: Servi, etat: Etat, contexte: ContexteC
   if (r.victoire) {
     // Le Service du soir sert parfois double.
     for (const o of addition.objets[a.id] ?? []) donner(o.objet, o.n * (dur && alea.chance(SERVICE_DU_SOIR.butin * dur) ? 2 : 1));
-    if (!contexte.special || contexte.special === 'didacticiel') tirerLesSiens(a, c, etat, alea, lots, donner);
+    if (!contexte.special || contexte.special === 'didacticiel') tirerLesSiens(compte, a, c, etat, alea, lots, donner);
     if (boss && premier) {
       const p = d!.premierPassage, garantie = pieceDuBoss(a, boss, lots, alea);
       ble += entier(p.ble, 0);
@@ -131,20 +131,31 @@ function servir(compte: Compte, { a, c }: Servi, etat: Etat, contexte: ContexteC
   return Object.assign(ligne, { niveaux: monte.niveaux, sortsGagnes: monte.sorts, pointsGagnes: monte.points });
 }
 
-/** Les lignes que le moteur laisse à chaque artisan : objets de ses quêtes, pièces qu'il n'a pas encore. */
-function tirerLesSiens(a: Artisan, c: Acteur, etat: Etat, alea: Alea, lots: ReadonlyMap<string, number>, donner: (ref: string, n: number) => void): void {
+/**
+ * Les lignes que le moteur laisse à chaque artisan : objets de ses quêtes, pièces qu'il n'a pas encore.
+ * Un objet de quête ne se refuse jamais deux combats de suite : la malchance ne doit pas faire une corvée d'une quête.
+ */
+function tirerLesSiens(compte: Compte, a: Artisan, c: Acteur, etat: Etat, alea: Alea, lots: ReadonlyMap<string, number>, donner: (ref: string, n: number) => void): void {
   const k = etat.commande, prime = etat.resultat!.addition.commande;
   const ristourne = c.carac.ristourne + (prime?.appliquee && k?.choix[a.id] === 'ristourne' ? prime.bonus : 0);
   const tombe = (b: ButinDef) => alea.chance(b.taux / 100 * (1 + ristourne / 100) * (1 + entier(etat.options.arrivage, 0) / 100));
+  const attendus = new Set<string>();
   for (const m of etat.combattants) {
     if (m.genre !== 'monstre' || m.interne.renfortBoss) continue;
     for (const b of m.interne.butin) {
       const eu = lots.get(b.objet) ?? 0;
       if (b.quete) {
         const manque = manquePourQuete(a, b.quete, b.objet) - eu;
+        if (manque > 0) attendus.add(b.objet);
         if (manque > 0 && tombe(b)) donner(b.objet, Math.min(manque, b.n ? alea.entier(b.n[0], b.n[1]) : 1));
       } else if (b.unique && !eu && !possede(a, b.objet) && tombe(b)) donner(b.objet, 1);
     }
+  }
+  for (const objet of attendus) {
+    const cle = `bredouille:${a.id}:${objet}`;
+    if (!lots.has(objet) && !compte.compteurs[cle]) { compte.compteurs[cle] = 1; continue; }
+    if (!lots.has(objet)) donner(objet, 1);
+    delete compte.compteurs[cle];
   }
 }
 /** Première victoire dans ce donjon : une pièce du boss qu'il n'a pas, sauf s'il vient d'en gagner une. */

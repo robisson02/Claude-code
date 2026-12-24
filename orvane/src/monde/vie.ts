@@ -238,8 +238,8 @@ export function difficulteDe(compte: Compte, groupe: EtatGroupe): ReturnType<Mod
   }
   if (!frappe || !tient) return { note: 'mortel', score: 9.99 };
   const groupePese = poids(groupe.membres.map(m => {
-    const f = fiche(m.monstre), fort = f?.role === 'boss' ? adaptationBoss(tous.length) : 1;
-    return { v: fort * (f?.multiplicateurs.victuailles ?? 1) * courbe('H', m.niveau), d: fort * (f?.multiplicateurs.degats ?? 1) * courbe('D', m.niveau) * (f ? portee(f) : 1) };
+    const f = fiche(m.monstre), fort = f?.role === 'boss' ? adaptationBoss(tous.length) : { victuailles: 1, degats: 1 };
+    return { v: fort.victuailles * (f?.multiplicateurs.victuailles ?? 1) * courbe('H', m.niveau), d: fort.degats * (f?.multiplicateurs.degats ?? 1) * courbe('D', m.niveau) * (f ? portee(f) : 1) };
   }));
   const score = Math.min(9.99, Math.round(12 * groupePese / (frappe * tient)) / 100), { equilibre, rude, mortel } = VIE.notes;
   return { note: score < equilibre ? 'facile' : score < rude ? 'equilibre' : score < mortel ? 'rude' : 'mortel', score };

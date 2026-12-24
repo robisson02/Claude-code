@@ -86,6 +86,8 @@ export const CONST = {
   MANCHES_FAIT_MINUTE: 5,
   /** Boss : Victuailles et dégâts selon la brigade (indice = nombre d'artisans). */
   ADAPTATION_BOSS: [0.45, 0.45, 0.7, 0.85, 1],
+  /** La même chose pour ses dégâts : une grande brigade se soigne et se relaie, il lui faut des coups plus lourds, pas un combat plus long. */
+  ADAPTATION_DEGATS_BOSS: [0.45, 0.45, 0.75, 1, 1.25],
   /** Coups écrits en `puissance` : la fourchette autour du coup de référence. */
   FOURCHETTE_PUISSANCE: 0.15,
   /** Service du soir : facteurs par niveau de difficulté (0 à 3). */

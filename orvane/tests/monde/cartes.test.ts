@@ -144,6 +144,27 @@ describe('toutes les cartes', () => {
     })).toEqual([]);
   });
 
+  it('ne laissent, dans une salle, aucun recoin tenir à une seule case', () => {
+    expect(partout(({ carte: c }) => {
+      if (c.role !== 'salle' && c.role !== 'boss') return undefined;
+      const sol: Case[] = [];
+      for (let y = 0; y < 42; y++) for (let x = 0; x < 42; x++) if (terrain(c, [x, y]) === 'sol') sol.push([x, y]);
+      const cle = (x: number, y: number) => y * 42 + x, la = new Set(sol.map(([x, y]) => cle(x, y)));
+      for (const [bx, by] of sol) {
+        const vu = new Set([cle(bx, by)]), tailles: number[] = [];
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+          if (!la.has(cle(bx + dx, by + dy)) || vu.has(cle(bx + dx, by + dy))) continue;
+          const file: Case[] = [[bx + dx, by + dy]]; vu.add(cle(bx + dx, by + dy));
+          for (const [x, y] of file) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) { const k = cle(x + a, y + b); if (la.has(k) && !vu.has(k)) { vu.add(k); file.push([x + a, y + b]); } }
+          tailles.push(file.length);
+        }
+        const petit = tailles.sort((a, b) => b - a)[1] ?? 0;
+        if (petit >= 3) return `${petit} cases derrière la seule case (${bx}, ${by})`;
+      }
+      return undefined;
+    })).toEqual([]);
+  });
+
   it('logent les groupes à l\'écart des habitants, des portes et de l\'arrivée', () => {
     expect(partout(({ carte: c }) => {
       if (c.role === 'salle' || c.role === 'boss') return undefined;

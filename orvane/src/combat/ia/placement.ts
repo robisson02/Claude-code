@@ -27,8 +27,8 @@ function choisirCible(v: Savoir): Acteur | null {
   return best ?? v.ennemis[0] ?? null;
 }
 
-/** La case où finir son tour, ou null s'il vaut mieux rester. */
-export function finDeTour(v: Savoir): Case | null {
+/** La case où finir son tour, ou null s'il vaut mieux rester. `sansCoup` : il n'a rien pu lancer de tout le tour. */
+export function finDeTour(v: Savoir, sansCoup = false): Case | null {
   const { c, etat, largeur: L, k } = v;
   if (c.pas <= 0 || c.comportement === 'immobile' || etatDe(c, 'enracine')) return null;
   // Plus un ennemi en vue (un boss sous terre) : il quitte au moins les cases dangereuses.
@@ -43,6 +43,8 @@ export function finDeTour(v: Savoir): Case | null {
     if (cible) distancesMarche(v, versCible, [cible.case!]); else return null;
   }
   const T = ECART[c.comportement] ?? ECART.tire!, portee = Math.max(T.max, Math.min(7, porteeDegats(c) - 1)), max = c.comportement === 'tire' ? portee : T.max;
+  // Tout près, et pourtant aucun coup n'est parti : quelque chose les sépare. Il s'approche au lieu d'attendre.
+  const separe = !colle && sansCoup && c.comportement !== 'fuit' && ennemiProche(v, c.case![0], c.case![1]) <= max && v.marche[ici]! > 2;
   let tireur: { x: number; y: number } | null = null, plusLoin = -1;
   for (const m of v.menaces) if (m.rayon > plusLoin) { plusLoin = m.rayon; tireur = m; }
   const blesse = c.comportement === 'soigne' || c.comportement === 'soutien' ? allieAuPlusMal(v) : null;
@@ -56,10 +58,12 @@ export function finDeTour(v: Savoir): Case | null {
       const d = versCible[i]!;
       return s - (d === LOIN ? 50 + ennemiProche(v, x, y) : d) * 10 - risque * 0.02;
     }
-    const d = ennemiProche(v, x, y);
+    if (separe) return s - Math.min(v.marche[i]!, 60) * 10 - risque * 0.02;
+    // À vol d'oiseau on se croirait assez près ; derrière un mur, sans personne en vue, c'est le chemin à pied qui compte.
+    const d = ennemiProche(v, x, y), aPied = Math.min(v.marche[i]!, d + 25);
     if (contact) s -= 100;
+    else if (d > max || (aPied > max + 2 && !v.vises.some(e => voit(v, x, y, e.case![0], e.case![1])))) s -= (aPied - max) * 8;
     else if (d < T.min) s -= (T.min - d) * 15 * v.prudence;
-    else if (d > max) s -= (Math.min(v.marche[i]!, d + 25) - max) * 8;
     else s += 20;
     if (tireur && !voit(v, x, y, tireur.x, tireur.y)) s += 12 * v.prudence;
     if (c.comportement === 'embusque' || c.comportement === 'fuit') for (const m of v.menaces) if (!voit(v, x, y, m.x, m.y)) s += 5;

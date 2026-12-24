@@ -7,7 +7,7 @@ import { grouper } from './signaux';
 import { choisirSort, coupDOutilDe, sortsConnus } from './sorts';
 
 // Réglé sur plusieurs milliers de combats de boss joués dans chaque élément.
-const BRULE = 1.2, CONTACT = 0.7, LIGNE = 0.85;
+const BRULE = 1.5, CONTACT = 0.6, LIGNE = 0.6;
 /** Ce que fait la brûlure posée par un sort, tour après tour. */
 const brulure = (b: Brique): number => (b.type === 'etat' && b.etat === 'brule' ? (b.valeur || CONST.ETATS.brule.degats!) * (b.tours ?? CONST.ETATS.brule.tours) * (b.couches ?? 1) * BRULE : 0);
 /** Dégâts moyens d'un sort dans un élément. Ce qui dépend d'une condition compte pour moitié, ce qui reste au sol un peu moins qu'un coup. */

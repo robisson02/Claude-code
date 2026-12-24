@@ -27,7 +27,7 @@
   },
   "invites": {
     "pochette-surprise": {
-      "role": "melee", "comportement": "tire", "element": "S", "famille": "carton", "victuailles": 0.3, "degats": 0.4, "cm": 3, "pas": 3, "rideau": 0, "xp": 0.1, "ble": 0,
+      "role": "melee", "comportement": "tire", "element": "S", "famille": "carton", "victuailles": 0.3, "degats": 0.4, "cm": 5, "pas": 3, "rideau": 0, "xp": 0.1, "ble": 0,
       "texte": "Elle sautille, elle glousse, et elle refuse de dire ce qu'elle contient. C'est toujours la même chose : un sifflet, un bonbon et un autre sifflet.",
       "repliques": ["Devine ce que j'ai dedans !", "Tu brûles ! Non, c'est moi."],
       "sorts": ["Pluie de dragées | 3 cm, 1-5 : degats 1 | Des dragées de baptême, d'un baptême très ancien."]

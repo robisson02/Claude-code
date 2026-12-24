@@ -34,8 +34,11 @@ export function instancierMonstre(def: MonstreDef | BossDef, niveau: number, uid
   };
 }
 
-/** Facteur de Victuailles et de dégâts d'un boss pour 1 à 4 artisans. */
-export const adaptationBoss = (brigade: number): number => CONST.ADAPTATION_BOSS[borne(Math.round(brigade) || 1, 1, 4)]!;
+/** Facteurs de Victuailles et de dégâts d'un boss pour 1 à 4 artisans. */
+export const adaptationBoss = (brigade: number): { victuailles: number; degats: number } => {
+  const n = borne(Math.round(brigade) || 1, 1, 4);
+  return { victuailles: CONST.ADAPTATION_BOSS[n]!, degats: CONST.ADAPTATION_DEGATS_BOSS[n]! };
+};
 
 /**
  * Le boss (en premier, au plus haut niveau de sa fiche) et ses gardes pour cette brigade. Service du soir, à 3 ou 4 artisans : un
@@ -44,8 +47,8 @@ export const adaptationBoss = (brigade: number): number => CONST.ADAPTATION_BOSS
  * combat (voir serviceDuSoir), jamais ici : elles ne peuvent pas compter deux fois.
  */
 export function groupeBoss(boss: BossDef, brigade: number, opts: { difficulte?: number; niveau?: number } = {}): MonstreCombat[] {
-  const nb = borne(Math.round(brigade) || 1, 1, 4), f = adaptationBoss(nb), difficulte = opts.difficulte ?? 0, niveau = borne(opts.niveau ?? boss.niveaux[1], boss.niveaux[0], boss.niveaux[1]);
-  const groupe = [instancierMonstre(boss, niveau, boss.id, { victuailles: f, degats: f })];
+  const nb = borne(Math.round(brigade) || 1, 1, 4), adaptation = adaptationBoss(nb), difficulte = opts.difficulte ?? 0, niveau = borne(opts.niveau ?? boss.niveaux[1], boss.niveaux[0], boss.niveaux[1]);
+  const groupe = [instancierMonstre(boss, niveau, boss.id, adaptation)];
   boss.gardes.forEach((g, rang) => {
     if (!D.existe('monstre', g.monstre)) return;
     const def = D.monstre(g.monstre), enPlus = nb >= 3 && (difficulte >= 3 || (difficulte >= 2 && rang === 0)) ? 1 : 0;

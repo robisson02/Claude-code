@@ -146,6 +146,21 @@ describe('les artisans de l\'ordinateur jouent bien', () => {
     assert.ok(fin('tire', 6) >= 5, 'hors d\'atteinte du monstre');
     assert.equal(fin('colle', 1), 1);
   });
+  test('derrière un mur, un tireur suit le chemin au lieu d\'attendre', () => {
+    // Quatre cases à vol d'oiseau, seize à pied : le seul passage est tout en bas.
+    const lignes = grille(12, 12).map((l, y) => (y < 10 ? l.slice(0, 5) + '#' + l.slice(6) : l));
+    const e = mk({ lignes, artisans: [{ id: 'a', case: [7, 2], comportement: 'tire', sorts: [COUP(4)], controle: 'ia' }], monstres: [{ ...cible('m', [3, 2]), comportement: 'immobile', pas: 0 }] });
+    let touche = false;
+    for (let n = 0; n < 9 && !touche; n++) touche = de(joue(e), 'degats').some(d => d.cible === 'm');
+    assert.ok(touche, 'resté en ' + C(e, 'a').case);
+  });
+  test('ce qui ne vaut pas un coup n\'arrête personne en chemin', () => {
+    const e = mk({ artisans: [{ id: 'a', case: [1, 5], comportement: 'tire', sorts: [COUP(3)], controle: 'ia' }], monstres: [{ ...cible('tas', [3, 6]), comportement: 'immobile', pas: 0 }, { ...cible('m', [11, 5]), comportement: 'immobile', pas: 0 }] });
+    C(e, 'tas').interne.interet = 0;
+    let touche = false;
+    for (let n = 0; n < 5 && !touche; n++) touche = de(joue(e), 'degats').some(d => d.cible === 'm');
+    assert.ok(touche, 'resté en ' + C(e, 'a').case);
+  });
   test('ils soignent un allié mal en point avant qu\'il ne tombe', () => {
     const soin = Sp({ id: 'soin', cm: 3, parTour: 1, cible: 'allie', touche: 'allies', rayon: { min: 0, max: 5, modifiable: false }, effets: [{ type: 'soin', min: 40, max: 40, element: 'S' }] });
     const e = mk({ artisans: [{ id: 'a', case: [5, 8], comportement: 'soigne', sorts: [COUP(5), soin], controle: 'ia', equipement: { ouverture: 500 } }, { id: 'b', case: [6, 6], sorts: [COUP()], controle: 'ia', victuailles: 12 }], monstres: [cible('m', [6, 3])] });

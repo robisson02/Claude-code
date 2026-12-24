@@ -27,6 +27,7 @@ export function iaJoue(etat: Etat, id: string): ResultatAction {
     apresAction(etat, ev);
     if (fini) { if (estActif(etat, c)) suivre(finDuTour(etat, id)); return reussite(ev); }
   }
+  let lances = 0;
   for (let n = 0; n < ACTIONS_MAX && estActif(etat, c); n++) {
     if (suivreConseil(etat, c, suivre)) continue;
     const v = savoirDe(etat, c);
@@ -38,10 +39,10 @@ export function iaJoue(etat: Etat, id: string): ResultatAction {
       if (!suivre(deplacer(etat, id, coup.depuis))) break;
       if (!estActif(etat, c) || !meme(coup.depuis, c.case)) continue;
     }
-    if (!suivre(lancer(etat, id, coup.sortId, coup.cible))) exclus.add(coup.sortId);
+    if (suivre(lancer(etat, id, coup.sortId, coup.cible))) lances++; else exclus.add(coup.sortId);
   }
   if (estActif(etat, c)) {
-    const cs = finDeTour(savoirDe(etat, c));
+    const cs = finDeTour(savoirDe(etat, c), !lances);
     if (cs) suivre(deplacer(etat, id, cs));
   }
   if (estActif(etat, c)) suivreConseil(etat, c, suivre);

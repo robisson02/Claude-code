@@ -93,8 +93,8 @@ function creerActions(etat: Etat, l: { ev: Evenement[] }): ActionsBoss {
       if (!place || etat.combattants.filter(k => k.vivant && k.genre === 'monstre').length >= MONSTRES_DEBOUT_MAX) return null;
       const connu = D.existe('monstre', monstre), def = connu ? D.monstre(monstre) : D.existe('boss', monstre) ? D.boss(monstre) : ficheDeSecours(monstre);
       if (def.id === monstre && !connu && !D.existe('boss', monstre)) avertir(etat, 'Fiche de monstre absente : « ' + monstre + ' » (renfort de secours)');
-      // Un renfort suit la brigade comme son boss, sauf facteur donné.
-      const f = adaptationBoss(nombre(etat, 'artisan')), id = def.id + '.' + prochainId(etat);
+      // Un renfort suit la brigade comme les Victuailles de son boss, sauf facteur donné : seuls les coups du boss lui-même s'alourdissent davantage.
+      const f = adaptationBoss(nombre(etat, 'artisan')).victuailles, id = def.id + '.' + prochainId(etat);
       const m = instancierMonstre(def, o.niveau ?? borne(b.niveau, def.niveaux[0], def.niveaux[1]), id, { victuailles: o.victuailles ?? f, degats: f });
       const k = acteurDeMonstre(o.nom ? { ...m, nom: typo(o.nom) } : m, id, etat.options);
       modifierActeur(etat.options.modificateurs, k);

@@ -113,8 +113,8 @@ function clients(niveau: number, nombre: number, alea: Alea): { zone: string | n
   return { zone, monstres: sortes.length ? Array.from({ length: nombre }, (_, i) => { const def = sortes[i % sortes.length]!; return instancierMonstre(def, niveau, `${def.id}-${i + 1}`); }) : [] };
 }
 function bossEtGardes(d: DonjonDef, niveau: number, taille: number): MonstreCombat[] {
-  const f = adaptationBoss(taille);
-  return groupeBoss(D.boss(d.boss), taille).map((m, i) => instancierMonstre(m.def, niveau, m.uid, i ? {} : { victuailles: f, degats: f }));
+  const adaptation = adaptationBoss(taille);
+  return groupeBoss(D.boss(d.boss), taille).map((m, i) => instancierMonstre(m.def, niveau, m.uid, i ? {} : adaptation));
 }
 
 /** De quoi lancer le combat de l'étage ; il ne manque que la carte, les artisans et la graine. Null s'il reste un choix à faire. */
