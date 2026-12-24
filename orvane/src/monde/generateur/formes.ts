@@ -164,19 +164,28 @@ export function creuserRond(e: Ebauche, o: Rond, fond: 'eau' | 'vide', plage = 1
   return d;
 }
 
-/** L'eau dormante est plate : la surface prend le niveau le plus bas de ses rives. */
+/** L'eau dormante est plate : la surface prend le niveau le plus bas de ses rives. Un torrent garde ses chutes ; un lac ou la mer n'en ont pas. */
 export function aplanirEaux(e: Ebauche): void {
-  const { t } = e, vu = new Uint8Array(t.t.length);
-  for (const i of CASES) {
-    if (t.t[i] !== EAU || vu[i]) continue;
-    const nappe = [i]; let bas = 9; vu[i] = 1;
-    for (let k = 0; k < nappe.length; k++) {
-      bas = Math.min(bas, t.relief[nappe[k]!]!);
-      for (let d = 0; d < 4; d++) { const q = VOISINES[nappe[k]! * 4 + d]!; if (q >= 0 && t.t[q] === EAU && !vu[q] && Math.abs(t.relief[q]! - t.relief[nappe[k]!]!) < 2) { vu[q] = 1; nappe.push(q); } }
+  const { t } = e, eau = (i: number): boolean => t.t[i] === EAU || (t.franche[i] === e.sols.eau && t.t[i] !== VIDE);   // un décor les pieds dans l'eau en fait partie
+  const nappes = (ecart: number): number[][] => {
+    const vu = new Uint8Array(t.t.length), l: number[][] = [];
+    for (const i of CASES) {
+      if (!eau(i) || vu[i]) continue;
+      const nappe = [i]; vu[i] = 1;
+      for (let k = 0; k < nappe.length; k++) for (let d = 0; d < 4; d++) {
+        const q = VOISINES[nappe[k]! * 4 + d]!;
+        if (q >= 0 && eau(q) && !vu[q] && Math.abs(t.relief[q]! - t.relief[nappe[k]!]!) < ecart) { vu[q] = 1; nappe.push(q); }
+      }
+      l.push(nappe);
     }
-    for (const q of nappe) t.relief[q] = bas;
-  }
+    return l;
+  };
+  const aplanir = (nappe: readonly number[]): void => { const bas = Math.min(...nappe.map(q => t.relief[q]!)); for (const q of nappe) t.relief[q] = bas; };
+  nappes(2).forEach(aplanir);
+  for (const n of nappes(9)) if (n.length > GRANDE_EAU) aplanir(n);
 }
+/** En cases : au-delà, une étendue d'eau est un lac ou la mer. */
+const GRANDE_EAU = 90;
 
 /** Un filet d'eau peu profond : les chemins le passent à gué, les clairières le repoussent. */
 export function ruisseau(e: Ebauche, distance: (u: number, v: number) => number): void {

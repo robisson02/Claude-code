@@ -12,10 +12,11 @@ spéciales, murets, paliers et phases, leurres, face et dos, annonce « à l'abr
    monstres que vous pouvez invoquer, `donjon.defis`). Garder **deux ou trois règles fortes**, pas huit.
 2. Copier le squelette du §2 dans `<id>.ts`. L'`id` du module est `BossDef.mecanique` (en général l'id du boss).
 3. L'inscrire dans `boss/index.ts` : un `import` et un nom dans `modules()`. Rien d'autre à brancher.
-4. Écrire une fiche d'essai dans `tests/combat/fiches-boss.ts` (si `donnees/` n'a pas encore la vraie) et `tests/combat/boss-<id>.test.ts`.
+4. Écrire sa fiche, la vraie, dans `docs/boss/<id>.json` (modèle : `docs/boss/vivaloup.json`) : les essais et le montage de la zone la lisent. Puis
+   `tests/combat/boss-<id>.test.ts`.
 5. Mesurer (§8), régler, relire « Avant de rendre » (fin du §8).
 
-`boss/index.ts` et `fiches-boss.ts` sont partagés : n'y ajouter que vos lignes, sans jamais réécrire le fichier entier.
+`boss/index.ts` est partagé : n'y ajouter que vos lignes, sans jamais réécrire le fichier entier.
 
 ## 2. Squelette
 

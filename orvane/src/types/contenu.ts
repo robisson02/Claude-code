@@ -542,7 +542,9 @@ export type ObjectifDef =
   | { type: 'voyager'; moyen: MoyenVoyage; n: number }
   | { type: 'equiper'; panoplie?: string; objet?: string }
   | { type: 'niveau'; niveau: number }
-  | { type: 'commande'; commande?: string; n: number };
+  | { type: 'commande'; commande?: string; n: number }
+  /** Un geste de la ville. `concours` : un match joué, gagné ou perdu. */
+  | { type: 'ville'; geste: 'vendre' | 'acheter' | 'livrer' | 'concours'; n: number };
 
 export interface QueteDef {
   id: string;

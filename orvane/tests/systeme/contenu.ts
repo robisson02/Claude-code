@@ -164,6 +164,8 @@ const QUETES: QueteDef[] = [
   quete('q-parler', [{ type: 'parler', pnj: 'marchande' }]), quete('q-visiter', [{ type: 'visiter', carte: 'prairie.champ' }]), quete('q-recolter', [{ type: 'recolter', metier: 'moissonneur', n: 2 }]),
   quete('q-fabriquer', [{ type: 'fabriquer', objet: 'pain-de-route', n: 4 }]), quete('q-voyager', [{ type: 'voyager', moyen: 'four-banal', n: 1 }]), quete('q-equiper', [{ type: 'equiper', panoplie: 'paille' }]),
   quete('q-niveau', [{ type: 'niveau', niveau: 6 }]), quete('q-commande', [{ type: 'commande', n: 1 }]),
+  quete('q-vendre', [{ type: 'ville', geste: 'vendre', n: 2 }]), quete('q-acheter', [{ type: 'ville', geste: 'acheter', n: 1 }]), quete('q-livrer', [{ type: 'ville', geste: 'livrer', n: 1 }]),
+  quete('q-concours', [{ type: 'ville', geste: 'concours', n: 1 }]),
   quete('q-principale', [], {
     type: 'principale', nom: 'La Reconquête', etapes: [
       { id: 'dire', texte: 'Va voir la marchande.', objectifs: [{ type: 'parler', pnj: 'marchande' }] }, { id: 'chasser', texte: '', objectifs: [{ type: 'tuer', monstre: 'mulot', n: 2 }, { type: 'vaincre-groupe', n: 1 }] },

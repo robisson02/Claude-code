@@ -5,7 +5,7 @@ import { COTE_DONNEES as N, DECALAGE_DONNEES as DEC } from './nuanceur';
 
 export interface DonneesSol {
   cases: Uint8Array; poidsA: Uint8Array; poidsB: Uint8Array;
-  /** Base, quatre matières fondues, une matière à bord net. */
+  /** Base, quatre matières fondues, une matière à bord net. `poidsB` : vert, part d'eau ; bleu, rive en falaise. */
   matieres: Matiere[];
   /** Bornes du terrain en (x − y) et (x + y). */
   bornes: [number, number, number, number];
@@ -16,7 +16,7 @@ const CODES = { vide: 0, sol: 1, plein: 2, eau: 3 } as const;
 export function preparerSol(c: CarteJouable): DonneesSol {
   const { boite: b } = c;
   const u0 = Math.round(b.x / 32) + 1, u1 = Math.round((b.x + b.w) / 32) - 1, s0 = Math.round(b.y / 16) + 1, s1 = Math.round((b.y + b.h) / 16) - 1;
-  const couches = c.melange ?? [], eau = couches.find(m => matiere(m.matiere).texture === 'mer' || /eau|mer$/.test(m.matiere) || eauDe(c) === m.matiere);
+  const couches = c.melange ?? [], flot = eauDe(c), eau = couches.find(m => m.matiere === flot);   // la matière des cases d'eau, quel que soit son nom
   const fondues = couches.filter(m => m !== eau).slice(0, 3);
   const connues = new Set(couches.map(m => m.matiere));
   // La matière de base : la plus répandue de celles qui ne sont pas fondues ; l'autre (planches…) a un bord net.
@@ -24,7 +24,8 @@ export function preparerSol(c: CarteJouable): DonneesSol {
   c.matieres.forEach((l, y) => l.forEach((m, x) => { if (m && !connues.has(m) && c.terrain[y]![x] !== 'eau') compte.set(m, (compte.get(m) ?? 0) + 1); }));
   const tri = [...compte].sort((p, q) => q[1] - p[1]), base = tri[0]?.[0] ?? couches[0]?.matiere ?? 'terre', net = tri[1]?.[0];
 
-  const terrain = (x: number, y: number) => c.terrain[y]?.[x] ?? 'vide';
+  // Un rocher les pieds dans l'eau : sa case est pleine, mais on peint de l'eau dessous
+  const terrain = (x: number, y: number) => { const t = c.terrain[y]?.[x] ?? 'vide'; return t === 'plein' && flot && c.matieres[y]![x] === flot ? 'eau' : t; };
   /** Hors du terrain, on prolonge la case la plus proche. */
   const proche = (x: number, y: number): [number, number] => {
     const u = Math.max(u0, Math.min(u1, x - y)); let s = Math.max(s0, Math.min(s1, x + y));
@@ -43,15 +44,24 @@ export function preparerSol(c: CarteJouable): DonneesSol {
   const lireCoin = (g: number[][] | undefined, i: number, j: number): number => {
     if (!g) return 0;
     const u = Math.max(u0 - 1, Math.min(u1 + 1, i - j)), v = Math.max(s0, Math.min(s1 + 2, i + j)), en = (w: number) => g[(w - u) / 2]?.[(w + u) / 2] ?? 0;
-    return (u + v) & 1 ? (en(Math.max(s0, v - 1)) + en(Math.min(s1 + 2, v + 1))) / 2 : en(v);
+    if (!((u + v) & 1)) return en(v);
+    const q = v > s0 ? en(v - 1) : en(v + 1);
+    return (q + (v < s1 + 2 ? en(v + 1) : q)) / 2;
+  };
+  /** Au coin (x, y), l'eau touche-t-elle une terre plus haute qu'elle ? Là, la rive n'est pas une pente douce : elle suit le bord des cases. */
+  const falaise = (x: number, y: number): boolean => {
+    let eaux = 9, terres = -1;
+    for (const [a, b] of [[x - 1, y - 1], [x, y - 1], [x - 1, y], [x, y]] as const) { const [u, v] = proche(a, b), t = terrain(u, v), r = c.relief[v]?.[u] ?? 0; if (t === 'eau') eaux = Math.min(eaux, r); else if (t !== 'vide') terres = Math.max(terres, r); }
+    return terres > eaux;
   };
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
     const k = (j * N + i) * 4;
     for (let q = 0; q < 3; q++) poidsA[k + q] = Math.round(255 * lireCoin(fondues[q]?.poids, i - DEC, j - DEC));
     poidsB[k + 1] = Math.round(255 * lireCoin(eau?.poids, i - DEC, j - DEC));
+    poidsB[k + 2] = falaise(i - DEC, j - DEC) ? 255 : 0;
     poidsA[k + 3] = poidsB[k + 3] = 255;
   }
-  const noms = [base, ...[0, 1, 2].map(q => fondues[q]?.matiere ?? base), eau?.matiere ?? eauDe(c) ?? 'eau', net ?? base];
+  const noms = [base, ...[0, 1, 2].map(q => fondues[q]?.matiere ?? base), eau?.matiere ?? flot ?? 'eau', net ?? base];
   return { cases, poidsA, poidsB, matieres: noms.map(matiere), bornes: [u0, u1, s0, s1], haut, bas: vide ? -7 : -0.8, eauDouce: !!eau, aEau };
 }
 

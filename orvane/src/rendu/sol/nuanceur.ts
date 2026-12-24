@@ -31,6 +31,12 @@ vec4 donnees(vec2 c) { vec2 i = floor(c + .5) + DEC + .5; return texture2D(uCase
 vec3 poids(sampler2D s, vec2 c) { vec2 i = c + 1. + DEC; return texture2D(s, vec2(i.x, N - i.y) / N).rgb; }
 vec3 bruit(vec2 c, float e) { return texture2D(uBruit, c / e).rgb; }
 
+// Part d'eau en un point : une berge en pente douce, ou bien (canaux, falaises) le bord des cases.
+float partEau(vec2 c) {
+  vec3 b = bruit(c, 5.3), p = poids(uPoidsB, c);
+  if (uEauDouce > .5 && p.b < .5) return smoothstep(.43, .57, p.g + (b.z - .5) * .35);
+  return step(2.5, floor(donnees(c + (b.xy - .5) * uRugueux).r * 4.25 + .5));
+}
 // Hauteur du terrain, en paliers. dur : planches et autres sols à bord net.
 float hauteur(vec2 c, out float dur) {
   vec3 b = bruit(c, 5.3);
@@ -40,8 +46,7 @@ float hauteur(vec2 c, out float dur) {
   float t = floor(k.r * 4.25 + .5), r = floor(k.g * 4.25 + .5);
   if (t < .5) return uBas;
   if (dur > .5) return r;
-  float e = uEauDouce > .5 ? smoothstep(.43, .57, poids(uPoidsB, c).g + (b.z - .5) * .35) : step(2.5, t);
-  return r - .55 * e;
+  return r - .55 * partEau(c);
 }
 float hauteur(vec2 c) { float d; return hauteur(c, d); }
 
@@ -71,7 +76,9 @@ vec3 matieres(vec2 c, float dur, vec3 b) {
   couvrir(col, lum, uM1, c, uP1, uT1, wa.r, n, n2);
   couvrir(col, lum, uM2, c, uP2, uT2, wa.g, n, n2);
   couvrir(col, lum, uM3, c, uP3, uT3, wa.b, n, 1. - n2);
-  couvrir(col, lum, uM4, c, uP4, uT4, wb.r, n, n2);
+  // L'eau suit exactement la berge que hauteur() creuse ; juste avant elle, le sol est mouillé
+  if (uEauDouce > .5) col *= 1. - .26 * smoothstep(.16, .44, wb.g + (bruit(c, 5.3).z - .5) * .35) * (1. - wb.b);
+  col = mix(col, texturer(uM4, c, uP4, n) * uT4, partEau(c));
   vec3 d = texturer(uM5, c, uP5, n) * uT5;
   return mix(col, d, dur);
 }
@@ -96,11 +103,12 @@ void main(void) {
   bool dessus = h > uHaut - .01 || (abs(Hd - H) < .04 && H < h + PAS + .03);
   if (!dessus) {
     float bas = h, haut = h + PAS;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 6; i++) {
       float m = (bas + haut) * .5, x;
       if (hauteur(versCase(P + vec2(0., m * uPalier)), x) >= m) bas = m; else haut = m;
     }
     h = bas; c = versCase(P + vec2(0., h * uPalier)); H = hauteur(c, dur);
+    dessus = uEauDouce > .5 && H - h < .14 && dur < .5;   // une berge descend en pente douce : ce n'est pas un mur
   } else { c = cd; H = Hd; h = H; dur = dur2; }
 
   vec3 b = bruit(c, 3.1);
@@ -118,17 +126,18 @@ void main(void) {
   flanc = mix(flanc, sol * mix(.62, .42, droite), dur);
 
   // L'eau peinte : claire au bord, profonde au large, écume à la rive
-  float w = uEauDouce > .5 ? poids(uPoidsB, c).g + (bruit(c, 5.3).z - .5) * .35 : 0.;
-  float mouille = uEauDouce > .5 ? smoothstep(.43, .57, w) * (1. - dur) : step(2.5, floor(donnees(c).r * 4.25 + .5)) * (1. - dur);
+  vec3 onde = poids(uPoidsB, c);
+  float w = uEauDouce > .5 ? onde.g + (bruit(c, 5.3).z - .5) * .35 : 0.;
+  float mouille = partEau(c) * (1. - dur);
   float large = uEauDouce > .5 ? smoothstep(.5, 1.05, w) : .7;
-  vec3 eau = mix(mix(sol, uT4, .35) * 1.12, sol * .82, large);
-  float ecume = smoothstep(.045, .0, abs(w - .555 - .03 * b.r)) * uEauDouce;
+  vec3 eau = mix(sol * 1.30 + .05, sol * .84, large);
+  float ecume = smoothstep(.045, .0, abs(w - .555 - .03 * b.r)) * uEauDouce * (1. - onde.b);
   eau = mix(eau, vec3(.96, .98, .97), ecume * .75);
   sol = mix(sol, eau, mouille);
 
   // Lumière sur le dessus : arête claire au bord d'un à-pic, pied d'un mur assombri, ombre portée vers la droite
   float devant = min(hauteur(c + vec2(.07, .0)), hauteur(c + vec2(.0, .07)));
-  float arete = step(.3, H - devant) * (1. - mouille);
+  float arete = step(.6, H - devant) * (1. - mouille);
   float pied = 0.;
   pied += step(.3, hauteur(c - vec2(.10, .0)) - H) * .5 + step(.3, hauteur(c - vec2(.0, .10)) - H) * .5;
   pied += step(.3, hauteur(c - vec2(.24, .0)) - H) * .3 + step(.3, hauteur(c - vec2(.0, .24)) - H) * .3;

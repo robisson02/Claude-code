@@ -68,7 +68,8 @@ const OBJECTIF = selonType({
   voyager: objet({ type: T('voyager'), moyen: parmi(MOYENS, 'moyen de voyage'), n: entier(1) }),
   equiper: objet({ type: T('equiper') }, { panoplie: id, objet: id }),
   niveau: objet({ type: T('niveau'), niveau }),
-  commande: objet({ type: T('commande'), n: entier(1) }, { commande: parmi(COMMANDES, 'Commande') })
+  commande: objet({ type: T('commande'), n: entier(1) }, { commande: parmi(COMMANDES, 'Commande') }),
+  ville: objet({ type: T('ville'), geste: parmi(['vendre', 'acheter', 'livrer', 'concours'], 'geste de la ville'), n: entier(1) })
 });
 
 const apparence = objet({ forme: id, couleurs: liste(couleur, { min: 1, max: 4 }) }, { motif: parmi(MOTIFS, 'motif', 'apparence'), ornement: parmi(ORNEMENTS, 'ornement', 'apparence') });

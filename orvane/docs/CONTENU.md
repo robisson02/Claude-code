@@ -298,6 +298,8 @@ un bavardage : on pourrait la redemander.
   **À la fin, la première réponse accepte, la deuxième refuse.**
 - `encours` : ce que dit le donneur tant que ce n'est pas fini. Elle doit rester vraie à toutes les étapes.
 - `etapes` : `faire`, et `dit` si on y rencontre quelqu'un (ce qu'il dit quand l'étape est réussie). `attend` : ce qu'il dit s'il manque des objets ; sinon, `encours`.
+  **L'étape compte quand la conversation est finie** : si une réponse donne quelque chose (`{donner …}`), c'est elle qui valide l'étape ; sinon, n'importe quelle
+  dernière réponse. Un joueur qui s'en va au milieu recommence la scène : ne mets jamais deux cadeaux sur deux chemins différents.
 - `rendue` : la fin. Si la dernière étape n'est pas une rencontre, le programme ajoute « Retourne voir … » et c'est là que `rendue` se dit.
 - **Le chapitre** : quatre à six étapes, la dernière est `donjon`. Le casting raconte les siennes. La première (« aller écouter Untel ») se joue
   dans l'`offre` : **ta fiche a donc une étape de moins**, et les autres prennent les phrases du casting, dans l'ordre. Si tu découpes autrement, écris
@@ -319,6 +321,8 @@ un bavardage : on pourrait la redemander.
 | `visiter carte`, `voyager barque` | nom court de la carte |
 | `recolter dattier-du-jour x3`, `fabriquer sand-wich`, `equiper chapeau-d-eau` | |
 | `niveau 36`, `commande fait-main` | |
+| `vendre x2`, `acheter x2`, `livrer` | à un marchand ou au Comptoir ; `livrer` : la Commande du jour |
+| `concours` | un match du Concours des Halles, gagné ou perdu |
 
 Plusieurs objectifs dans une étape : `"faire": ["tuer sucricate x2", "visiter dune-part"]`. **Une seule rencontre par étape.** Ne commence pas une quête par
 `parler` à celui qui vient de la donner : le joueur vient de lui parler.

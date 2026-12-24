@@ -15,19 +15,26 @@ function relever(vue: VueCarte): Rive | null {
   /** Poids au point (x, y), en cases (les coins sont aux demis). */
   const lire = (x: number, y: number) => { const u = x + 0.5, v = y + 0.5, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j; return (poids(i, j) * (1 - a) + poids(i + 1, j) * a) * (1 - b) + (poids(i, j + 1) * (1 - a) + poids(i + 1, j + 1) * a) * b; };
   const quatre = (x: number, y: number) => { let o = 0; [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]].forEach(([a, b], k) => { o |= Math.round(255 * lire(x + a!, y + b!)) << (k * 8); }); return o >>> 0; };
+  const lue = (x: number, y: number, canal: number) => d.cases[((Math.max(0, Math.min(N - 1, y + DEC))) * N + Math.max(0, Math.min(N - 1, x + DEC))) * 4 + canal]!;
   /** Planches et autres sols à bord net : l'eau ne passe jamais dessus. */
-  const dur = (x: number, y: number) => d.cases[((Math.max(0, Math.min(N - 1, y + DEC))) * N + Math.max(0, Math.min(N - 1, x + DEC))) * 4 + 2]! > 127;
-  const eau = (x: number, y: number) => carte.terrain[y]?.[x] === 'eau', cases: ConstructorParameters<typeof Rive>[0][number][] = [], M = 4;
+  const dur = (x: number, y: number) => lue(x, y, 2) > 127, eau = (x: number, y: number) => lue(x, y, 0) === 180, vide = (x: number, y: number) => lue(x, y, 0) === 0, haut = (x: number, y: number) => lue(x, y, 1) / 60;
+  /** Une terre au-dessus de l'eau qui la touche : une falaise. */
+  const falaise = (x: number, y: number) => { if (eau(x, y) || vide(x, y)) return false; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) if (eau(x + a, y + b) && haut(x + a, y + b) < haut(x, y)) return true; return false; };
+  /** Ce que la case (x, y), devant, cache de l'eau de niveau h derrière elle, en parts de case (un palier fait 14 unités, une case 32). */
+  const cache = (x: number, y: number, h: number) => (eau(x, y) || vide(x, y) || (!dur(x, y) && haut(x, y) <= h) ? 0 : Math.round(255 * Math.min(1, ((haut(x, y) - h + 0.55) * PALIER) / (2 * DEMI_H))));
+  const cases: ConstructorParameters<typeof Rive>[0][number][] = [], M = 4;
   for (let y = -M; y < carte.hauteur + M; y++) for (let x = -M; x < carte.largeur + M; x++) {
-    let cotes = 0;
+    const h = haut(x, y), devant = (cache(x + 1, y, h) | (cache(x, y + 1, h) << 8) | (cache(x + 1, y + 1, h) << 16)) >>> 0;
+    let cotes = devant;
     if (d.eauDouce) {
-      if (dur(x, y) || Math.max(lire(x - 0.5, y - 0.5), lire(x + 0.5, y - 0.5), lire(x - 0.5, y + 0.5), lire(x + 0.5, y + 0.5)) < 0.3) continue;
-      cotes = (dur(x + 1, y) ? 255 : 0) | (dur(x, y + 1) ? 65280 : 0) | (dur(x + 1, y + 1) ? 255 << 16 : 0);
+      if (vide(x, y) || dur(x, y) || falaise(x, y) || Math.max(lire(x - 0.5, y - 0.5), lire(x + 0.5, y - 0.5), lire(x - 0.5, y + 0.5), lire(x + 0.5, y + 0.5)) < 0.3) continue;
+    } else {
+      if (!eau(x, y)) continue;
+      cotes = 0; [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([a, b], k) => { if (!eau(x + a!, y + b!)) cotes |= 255 << (k * 8); });
     }
-    else { if (!eau(x, y)) continue; [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([a, b], k) => { if (!eau(x + a!, y + b!)) cotes |= 255 << (k * 8); }); }
     // Hors du terrain, la carte se fond dans l'ombre : l'eau aussi
-    const dehors = Math.max(0, carte.boite.x + DEMI_H - pointX(x, y), pointX(x, y) - carte.boite.x - carte.boite.w + DEMI_H, carte.boite.y - pointY(x, y), pointY(x, y) - carte.boite.y - carte.boite.h) / 90;
-    if (dehors < 1) cases.push({ X: pointX(x, y), Y: pointY(x, y) + CREUX, cx: x, cy: y, plein: 1 - dehors, ici: d.eauDouce ? quatre(x, y) : 0, bas: d.eauDouce ? quatre(x + 0.24, y + 0.24) : 0, cotes: cotes >>> 0 });
+    const Y = pointY(x, y) - h * PALIER, dehors = Math.max(0, carte.boite.x + DEMI_H - pointX(x, y), pointX(x, y) - carte.boite.x - carte.boite.w + DEMI_H, carte.boite.y - Y, Y - carte.boite.y - carte.boite.h) / 90;
+    if (dehors < 1) cases.push({ X: pointX(x, y), Y: Y + CREUX, cx: x, cy: y, plein: 1 - dehors, ici: d.eauDouce ? quatre(x, y) : 0, bas: d.eauDouce ? quatre(x + 0.24, y + 0.24) : devant, cotes: cotes >>> 0 });
   }
   return cases.length ? new Rive(cases, !d.eauDouce) : null;
 }

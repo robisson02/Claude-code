@@ -11,6 +11,8 @@ import { contexteDe, noeud } from '../../src/monde/graphe';
 import type { Case } from '../../src/types/commun';
 import { atteintes, cle, couvre, installerEssai, partCachee, terrain, toutesLesCases } from './outils';
 import { ZONES_ESSAI } from './zones';
+import { type DonneesSol, preparerSol } from '../../src/rendu/sol/donnees-sol';
+import { COTE_DONNEES, DECALAGE_DONNEES } from '../../src/rendu/sol/nuanceur';
 
 const TRAITS = ['riviere-NS', 'riviere-EO', 'chemin-NS', 'chemin-EO', 'croisement', 'place', 'clairiere', 'bosquet', 'champs', 'ruines', 'rochers', 'falaise-N', 'falaise-S', 'lac', 'pont',
   'colline', 'gouffre', 'mur', 'etals', 'cour', 'grotte', 'sommet', 'plage', 'quai', 'jardin', 'cimetiere'];
@@ -207,10 +209,12 @@ describe('les sols que le rendu sait peindre', () => {
     })).toEqual([]);
   });
 
-  /** Part d'une case que le rendu montre en eau : il mélange les poids des quatre coins et passe à l'eau au-dessus de la moitié. */
-  const mouillee = (g: number[][], x: number, y: number): number => {
-    const [a, b, c, d] = coins(g, x, y); let n = 0;
-    for (let j = 0.05; j < 1; j += 0.1) for (let i = 0.05; i < 1; i += 0.1) if (a! * (1 - i) * (1 - j) + b! * i * (1 - j) + c! * (1 - i) * j + d! * i * j > 0.5) n++;
+  /** Part d'une case que le rendu montre en eau : au pied d'une falaise il suit le bord des cases ; ailleurs il mélange les poids des quatre coins et passe à l'eau au-dessus de la moitié. */
+  const mouillee = (d: DonneesSol, eau: boolean, x: number, y: number): number => {
+    const lire = (canal: number) => [[0, 0], [1, 0], [0, 1], [1, 1]].map(([i, j]) => d.poidsB[((y + j! + DECALAGE_DONNEES) * COTE_DONNEES + x + i! + DECALAGE_DONNEES) * 4 + canal]! / 255), poids = lire(1), falaise = lire(2);
+    const en = (p: number[], i: number, j: number) => p[0]! * (1 - i) * (1 - j) + p[1]! * i * (1 - j) + p[2]! * (1 - i) * j + p[3]! * i * j;
+    let n = 0;
+    for (let j = 0.05; j < 1; j += 0.1) for (let i = 0.05; i < 1; i += 0.1) if (en(falaise, i, j) >= 0.5 ? eau : en(poids, i, j) > 0.5) n++;
     return n / 100;
   };
 
@@ -220,10 +224,11 @@ describe('les sols que le rendu sait peindre', () => {
       const m = c.melange?.find(x => x.matiere === eauDe(id));
       if (!m) return undefined;
       avec++;
+      const d = preparerSol(c);
       // Tout ou rien : quand la couche existe, elle couvre toute l'eau de la carte
-      for (const [x, y] of toutesLesCases(c, 'eau')) if (mouillee(m.poids, x, y) < 0.5) return `l'eau manque en (${x}, ${y})`;
+      for (const [x, y] of toutesLesCases(c, 'eau')) if (mouillee(d, true, x, y) < 0.5) return `l'eau manque en (${x}, ${y})`;
       // Au sec, sauf aux gués et sous les planches d'un pont
-      for (const [x, y] of toutesLesCases(c, 'sol')) if (!t.a(indice(x, y), GUE | PONT)) { seches++; const p = mouillee(m.poids, x, y); if (p > 0.5) trempees++; if (p > 0.8) return `l'eau noie (${x}, ${y})`; }
+      for (const [x, y] of toutesLesCases(c, 'sol')) if (!t.a(indice(x, y), GUE | PONT)) { seches++; const p = mouillee(d, false, x, y); if (p > 0.5) trempees++; if (p > 0.8) return `l'eau noie (${x}, ${y})`; }
       return undefined;
     })).toEqual([]);
     expect(avec).toBeGreaterThan(50);

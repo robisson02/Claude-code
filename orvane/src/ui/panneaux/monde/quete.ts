@@ -34,6 +34,7 @@ function lieuObjectif(o: ObjectifDef, q: QueteDef, artisan: Artisan): string | n
     case 'vaincre-groupe': return carteMonstre(q.zone);
     case 'vaincre-boss': return D.tout.donjons.find(d => d.boss === o.boss)?.porte.carte ?? null;
     case 'donjon': return D.existe('donjon', o.donjon) ? D.donjon(o.donjon).porte.carte : null;
+    case 'ville': return o.geste === 'concours' && D.existe('carte', 'grand-etal.arene') ? 'grand-etal.arene' : null;
     case 'recolter': return carteMonstre(D.tout.zones.find(z => z.recoltes.some(r => r.ressource === o.ressource))?.id ?? q.zone);
     default: return null;
   }
@@ -56,6 +57,7 @@ function iconeObjectif(o: ObjectifDef, taille: number): HTMLElement {
     case 'recolter': return objet(D.tout.recoltes.find(r => r.id === o.ressource)?.objet) ?? iconeUi('menu-metiers', taille);
     case 'fabriquer': return objet(o.objet) ?? iconeUi('menu-metiers', taille);
     case 'equiper': return objet(o.objet) ?? iconeUi('menu-artisan', taille);
+    case 'ville': return iconeUi(o.geste === 'concours' ? 'ui-epee' : 'ui-ble', taille);
     default: return iconeUi(({ parler: 'menu-messages', visiter: 'menu-carte', donjon: 'menu-verrou', voyager: 'ui-pas', niveau: 'ui-xp', commande: 'menu-valider', 'vaincre-groupe': 'ui-epee' } as Record<string, string>)[o.type] ?? 'menu-quetes', taille);
   }
 }

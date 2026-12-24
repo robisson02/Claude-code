@@ -193,7 +193,7 @@ describe('Concours des Halles', () => {
     match(false); match(false);
     expect(compte.monde.concours).toMatchObject({ victoires: 2, defaites: 2, serie: -2 });
     expect(a.position.carte, 'perdre ne renvoie pas au four').toBe('prairie.champ');
-    expect(compte.compteurs).toMatchObject({ 'concours-victoires': 2, 'concours-cote': haut });
+    expect(compte.compteurs).toMatchObject({ 'concours-matchs': 4, 'concours-victoires': 2, 'concours-cote': haut });
   });
   it('l\'affiche change après chaque match, et suit la cote jusqu\'aux bords', () => {
     const vues = new Set<string>();

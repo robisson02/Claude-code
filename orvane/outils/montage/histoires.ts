@@ -89,7 +89,7 @@ const agir = (r: Reponse, ...actions: ActionDialogue[]): void => { r.actions = [
 // Objectifs
 // ---------------------------------------------------------------------------------------------------------------------
 
-const OBJECTIFS = 'parler pnj ; rapporter objet x3 a pnj ; tuer monstre x4 ; famille insecte x5 ; groupes x3 ; boss ; donjon ; visiter carte ; recolter point x3 ; fabriquer objet ; equiper objet ; voyager moyen ; niveau 36 ; commande id';
+const OBJECTIFS = 'parler pnj ; rapporter objet x3 a pnj ; tuer monstre x4 ; famille insecte x5 ; groupes x3 ; boss ; donjon ; visiter carte ; recolter point x3 ; fabriquer objet ; equiper objet ; voyager moyen ; niveau 36 ; commande id ; vendre x2 ; acheter x2 ; livrer ; concours';
 interface Objectif { def: ObjectifDef; pnj?: string; phrase: string }
 
 function lireObjectif(a: Atelier, brut: string, donneur: string, champ: string): Objectif | null {
@@ -131,6 +131,11 @@ function lireObjectif(a: Atelier, brut: string, donneur: string, champ: string):
   if (verbe === 'voyager' && reste) { if (!MOYENS.includes(reste)) a.carnet.faute(champ, `moyen de voyage inconnu « ${reste} »`, parmi(reste, MOYENS)); return { def: { type: 'voyager', moyen: reste as never, n }, phrase: `Voyage : ${reste}${n > 1 ? ` × ${n}` : ''}.` }; }
   if (verbe === 'niveau' && Number(reste)) return { def: { type: 'niveau', niveau: Number(reste) }, phrase: `Atteins le niveau ${reste}.` };
   if (verbe === 'commande') { if (reste && !COMMANDES.includes(reste)) a.carnet.faute(champ, `commande inconnue « ${reste} »`, parmi(reste, COMMANDES)); return { def: { type: 'commande', n, ...(reste ? { commande: reste } : {}) }, phrase: `Réussis ${n} commande${n > 1 ? 's' : ''}.` }; }
+  const geste = ({
+    vendre: `Vends quelque chose à un marchand${n > 1 ? ` (${n} fois)` : ''}.`, acheter: `Achète quelque chose à un marchand ou au Comptoir${n > 1 ? ` (${n} fois)` : ''}.`,
+    livrer: `Livre la Commande du jour${n > 1 ? ` (${n} fois)` : ''}.`, concours: `Joue ${n > 1 ? `${n} matchs` : 'un match'} du Concours des Halles, gagné ou perdu.`
+  } as Record<string, string>)[verbe];
+  if (geste && !reste) return { def: { type: 'ville', geste: verbe as never, n }, phrase: geste };
   a.carnet.faute(champ, `objectif illisible : « ${brut} »`, `Écris : ${OBJECTIFS}.`);
   return null;
 }

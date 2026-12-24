@@ -109,6 +109,8 @@ function dejaFait(artisan: Artisan, o: ObjectifDef): number {
 const familleDe = (monstre: string): string | null => (D.existe('monstre', monstre) ? D.monstre(monstre).famille : null);
 /** Repère d'une étape, pour la laisser de côté tant que la conversation qui la raconte n'est pas allée au bout. */
 export const repereEtape = (quete: string, etape: string): string => `${quete}/${etape}`;
+/** Les gestes de la ville qui se lisent sur un compteur du compte. */
+const COMPTEURS_VILLE = { acheter: 'achats', livrer: 'commandes-du-jour', concours: 'concours-matchs' } as const;
 /** De combien cet événement fait avancer cet objectif. */
 function apport(q: QueteDef, artisan: Artisan, o: ObjectifDef, e: EvenementJeu): number {
   switch (o.type) {
@@ -123,6 +125,7 @@ function apport(q: QueteDef, artisan: Artisan, o: ObjectifDef, e: EvenementJeu):
     case 'voyager': return Number(e.type === 'voyage' && e.moyen === o.moyen);
     case 'equiper': return Number(e.type === 'equipement' && porteCequiFaut(artisan, o));
     case 'commande': return Number(e.type === 'commande-reussie' && (!o.commande || e.commande === o.commande));
+    case 'ville': return o.geste === 'vendre' ? Number(e.type === 'vente') : e.type === 'compteur' && e.compteur === COMPTEURS_VILLE[o.geste] ? e.n : 0;
     // Se remet en main propre (remettre), ou se lit sur l'artisan (dejaFait).
     case 'rapporter': case 'niveau': return 0;
   }
@@ -252,6 +255,7 @@ export function texteObjectif(o: ObjectifDef, q: QueteDef): string {
     case 'equiper': return o.panoplie ? `Porter toute la panoplie « ${nomDe('panoplie', o.panoplie)} »` : `Porter : ${o.objet ? objet(o.objet).nom : 'un équipement'}`;
     case 'niveau': return `Atteindre le niveau ${o.niveau}`;
     case 'commande': return o.commande ? `Réussir la Commande « ${COMMANDES[o.commande]?.nom ?? '…'} »` : 'Réussir des Commandes';
+    case 'ville': return { vendre: 'Vendre à un marchand', acheter: 'Acheter à un marchand ou au Comptoir', livrer: 'Livrer la Commande du jour', concours: 'Jouer un match du Concours des Halles' }[o.geste];
   }
 }
 /** Où en est une quête en cours. `complete` : tout est fait, il reste à le dire ; `derniere` : c'était la dernière étape. */

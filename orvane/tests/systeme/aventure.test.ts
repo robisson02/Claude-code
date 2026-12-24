@@ -37,7 +37,11 @@ describe('objectifs de quête, un par sorte', () => {
     ['q-voyager', () => { a.ble = 1000; ok(systeme.allumerFour(compte, 'prairie.village')); ok(systeme.allumerFour(compte, 'caverne.camp')); ok(systeme.voyagerParFour(compte, 'caverne.camp')); }, 1, 1],
     ['q-equiper', () => { for (const x of ['toque-paille', 'sabots-paille', 'bague-paille']) ok(systeme.equiper(a, donner(a, x)[0]!)); }, 1, 1],
     ['q-niveau', () => systeme.gagnerXp(compte, a, systeme.xpNiveau(4)), 4, 6],
-    ['q-commande', () => signaler({ type: 'commande-reussie', commande: 'fait-minute' }), 1, 1]
+    ['q-commande', () => signaler({ type: 'commande-reussie', commande: 'fait-minute' }), 1, 1],
+    ['q-vendre', () => ok(systeme.vendre(compte, a, donner(a, 'farine', 5)[0]!, 3)), 1, 2],
+    ['q-acheter', () => { a.ble = 500; ok(systeme.acheter(compte, a, 'epicerie', 'pain-de-route', 1)); }, 1, 1],
+    ['q-livrer', () => { signaler({ type: 'compteur', compteur: 'achats', n: 1 }); signaler({ type: 'compteur', compteur: 'commandes-du-jour', n: 1 }); }, 1, 1],
+    ['q-concours', () => signaler({ type: 'compteur', compteur: 'concours-matchs', n: 1 }), 1, 1]
   ];
   it.each(cas)('%s', (id, faire, fait, total) => {
     if (systeme.empechementQuete(compte, a, D.quete(id))) a.niveau = 5;

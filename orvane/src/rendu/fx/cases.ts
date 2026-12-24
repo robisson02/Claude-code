@@ -200,14 +200,12 @@ float reflets(vec2 e, vec2 k, float vite) {
 }
 // L'eau qui bouge, par-dessus l'eau peinte. vCoins, vTrait : part d'eau aux quatre coins de la case, ici et un peu plus bas (la berge de devant cache l'eau).
 vec4 eau(vec2 l, vec2 c) {
-  float w, w2;
-  if (vSombre.a > .5) { w = .5 + bord(l, .3); w2 = .5 + bord(l + .24, .3); }
+  float w, w2; vec3 o = vCotes.xyz;   // o : jusqu'où les trois cases de devant (à droite, à gauche, en bas) cachent l'eau : un ponton, une falaise
+  if (vSombre.a > .5) { w = .5 + bord(l, .3); w2 = .5 + bord(l + .24, .3); o = vTrait.xyz; }
   else { w = coins(vCoins, l) + (N(c / 5.3).r - .5) * .35; w2 = coins(vTrait, l) + (N((c + .24) / 5.3).r - .5) * .35; }
   float s = min(w, w2), dedans = smoothstep(.50, .60, s), large = smoothstep(.55, 1., w);
   if (dedans < .004) return vec4(0.);
-  // Un ponton posé devant cache l'eau, lui aussi
-  vec2 p2 = step(1., l + .24);
-  if (vSombre.a < .5) dedans *= 1. - max(max(p2.x * (1. - p2.y) * vCotes.x, (1. - p2.x) * p2.y * vCotes.y), p2.x * p2.y * vCotes.z);
+  dedans *= 1. - max(max(step(1., l.x + o.x) * step(l.y + o.x, 1.), step(1., l.y + o.y) * step(l.x + o.y, 1.)), step(1., l.x + o.z) * step(1., l.y + o.z));
   vec3 n = N(c / 9.7 - t * vec2(.006, .009));
   vec2 v = N(c / 6.3 + t * vec2(.013, .009)).rg - .5, e = vec2(c.x - c.y, c.x + c.y) + v * vec2(.6, 1.1);
   // La surface respire : un filet de lumière, large et doux, qui n'est jamais partout à la fois

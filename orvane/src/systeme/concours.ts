@@ -178,6 +178,7 @@ export function matchFini(compte: Compte, id: string | undefined, victoire: bool
     c.cote = Math.max(0, c.cote + ecart);
     if (victoire) { c.victoires++; c.serie = Math.max(0, c.serie) + 1; } else { c.defaites++; c.serie = Math.min(0, c.serie) - 1; }
     changement('concours');
+    dire({ type: 'compteur', compteur: 'concours-matchs', n: 1 });
     if (victoire) dire({ type: 'compteur', compteur: 'concours-victoires', n: 1 });
     // Ce compteur-là garde la meilleure cote : les succès le lisent.
     dire({ type: 'compteur', compteur: 'concours-cote', n: Math.max(0, c.cote - entier(compte.compteurs['concours-cote'], 0)) });

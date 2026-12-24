@@ -2,6 +2,7 @@
 import type { CarteJouable } from '../../types/api';
 import { COMMUNS, MATIERE_PLANCHES, MATIERE_TAPIS, matiereDuPont, tirer } from './catalogue';
 import type { Ebauche } from './ebauche';
+import { aplanirEaux } from './formes';
 import { CASES, COINS, COTE, COTE_COINS, CU, CV, KU, KV, N, N_COINS, TOUR, UM, VM, VOISINES, caseDe, indice, lisse, xDe, yDe } from './geometrie';
 import { ARENE, BORDURE, CHEMIN, EAU, GUE, MASSE, PLEIN, PONT, RANGS_MAX, RESERVE, SOL, SORTIE, STRUCTURE, VIDE } from './toile';
 import { distanceTrace } from './traces';
@@ -178,13 +179,13 @@ export function peindreSols(e: Ebauche): void {
 
 /**
  * La couche d'eau, tout ou rien : ou bien elle couvre toutes les cases d'eau de la carte et déborde un peu sur leurs rives, ou bien elle manque et l'eau suit
- * le bord des cases (quais, canaux, berges hautes). Aux gués elle reste mince : on voit le fond.
+ * le bord des cases (quais, canaux). Au pied d'une falaise, le rendu suit lui aussi le bord des cases. Aux gués elle reste mince : on voit le fond.
  */
 function coucheEau(e: Ebauche): void {
   const { t, sols, style } = e;
   if (style.bergesFranches) return;
   const eau = (i: number): boolean => t.t[i] === EAU || t.franche[i] === sols.eau, mouilles = new Uint8Array(N_COINS), secs = new Uint8Array(N_COINS), hautes = new Uint8Array(N_COINS), gues = new Uint8Array(N_COINS);
-  let rives = 0, falaises = 0;
+  let rives = 0;
   for (const i of CASES) {
     const k = i + ((i / COTE) | 0);                        // coin (x, y) de la case
     if (t.a(i, GUE) && t.t[i] === SOL) for (const d of QUATRE_COINS) gues[k + d] = 1;
@@ -194,10 +195,10 @@ function coucheEau(e: Ebauche): void {
       const q = VOISINES[i * 4 + d]!;
       if (q < 0 || eau(q) || t.t[q] === VIDE) continue;
       rives++;
-      if (t.relief[q]! > t.relief[i]!) { falaises++; for (const c of COINS_COTE[d]!) hautes[k + c] = 1; }
+      if (t.relief[q]! > t.relief[i]!) for (const c of COINS_COTE[d]!) hautes[k + c] = 1;
     }
   }
-  if (!rives || falaises > rives * 0.4) return;
+  if (!rives) return;
   const c = t.couche(sols.eau);
   for (const k of COINS) c[k] = mouilles[k] ? (gues[k] ? 0.62 : hautes[k] ? 0.55 : RIVE[secs[k]!]!) : gues[k] ? 0.47 : 0;
   // Une langue de terre, ou un filet d'eau, d'une case de large n'a que des rives : l'une se noierait, l'autre s'interromprait
@@ -268,6 +269,7 @@ export type CarteSansVie = Omit<CarteJouable, 'sorties' | 'departs' | 'recoltes'
 
 export function exporter(e: Ebauche): CarteSansVie {
   const { t, ctx, sols } = e;
+  aplanirEaux(e);   // le cadre et les finitions ont pu creuser d'autres cases d'eau
   tenirDansLeRendu(e);
   coucheEau(e);
   // Ordre de peinture : la seconde matière, la troisième, le chemin, l'eau par-dessus.
