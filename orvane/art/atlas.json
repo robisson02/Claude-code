@@ -5181,7 +5181,7 @@
    },
    {
     "nom": "secret-grand-etal-excali-beurre",
-    "source": "decors/secret-grand-etal-excali-beurre",
+    "source": "composes/secret-grand-etal-excali-beurre",
     "haut": 260
    }
   ]
@@ -5776,37 +5776,37 @@
   "images": [
    {
     "nom": "lac-tose-pin-beurre",
-    "source": "cousins/lac-tose-pin-beurre",
+    "source": "composes/lac-tose-pin-beurre",
     "haut": 451
    },
    {
     "nom": "lac-tose-motte-de-passe",
-    "source": "cousins/lac-tose-motte-de-passe",
+    "source": "composes/lac-tose-motte-de-passe",
     "haut": 246
    },
    {
     "nom": "lac-tose-pedalait",
-    "source": "cousins/lac-tose-pedalait",
+    "source": "composes/lac-tose-pedalait",
     "haut": 287
    },
    {
     "nom": "lac-tose-creme-fleurette",
-    "source": "cousins/lac-tose-creme-fleurette",
+    "source": "composes/lac-tose-creme-fleurette",
     "haut": 61
    },
    {
     "nom": "lac-tose-lotus-et-bouche-cousue",
-    "source": "cousins/lac-tose-lotus-et-bouche-cousue",
+    "source": "composes/lac-tose-lotus-et-bouche-cousue",
     "haut": 92
    },
    {
     "nom": "lac-tose-chalaitier",
-    "source": "cousins/lac-tose-chalaitier",
+    "source": "composes/lac-tose-chalaitier",
     "haut": 512
    },
    {
     "nom": "lac-tose-reverbeurre",
-    "source": "cousins/lac-tose-reverbeurre",
+    "source": "composes/lac-tose-reverbeurre",
     "haut": 451
    },
    {
@@ -5821,23 +5821,53 @@
    },
    {
     "nom": "banc-de-bremes-fraiches",
-    "source": "cousins/banc-de-bremes-fraiches",
+    "source": "composes/banc-de-bremes-fraiches",
     "haut": 176
    },
    {
     "nom": "riziere-au-lait",
-    "source": "cousins/riziere-au-lait",
+    "source": "composes/riziere-au-lait",
     "haut": 176
    },
    {
     "nom": "craie-miere",
-    "source": "cousins/craie-miere",
+    "source": "composes/craie-miere",
     "haut": 176
    },
    {
     "nom": "bois-du-lait",
-    "source": "cousins/bois-du-lait",
+    "source": "composes/bois-du-lait",
     "haut": 176
+   },
+   {
+    "nom": "lac-tose--cloture",
+    "source": "composes/lac-tose--cloture",
+    "haut": 154
+   },
+   {
+    "nom": "lac-tose--haie",
+    "source": "composes/lac-tose--haie",
+    "haut": 205
+   },
+   {
+    "nom": "lac-tose--mur-pierres",
+    "source": "composes/lac-tose--mur-pierres",
+    "haut": 194
+   },
+   {
+    "nom": "lac-tose--torche",
+    "source": "composes/lac-tose--torche",
+    "haut": 328
+   },
+   {
+    "nom": "lac-tose-motte-de-passe~2",
+    "source": "composes/lac-tose-motte-de-passe~2",
+    "haut": 246
+   },
+   {
+    "nom": "lac-tose-pin-beurre~2",
+    "source": "composes/lac-tose-pin-beurre~2",
+    "haut": 451
    }
   ]
  },

@@ -4,7 +4,7 @@
     atlas.py [nom…] [--liste art/atlas.json]
 
 La liste donne, pour chaque atlas : { "cote": 2048, "images": [ { "nom", "source": "monstres/vivaloup", "haut": 270 } … ] }.
-Plan : { atlas: { "l": largeur, "h": hauteur, "i": { nom: [x, y, l, h, pied_x, base] } } } ; pied_x : milieu de l'appui, base : largeur de l'appui.
+Plan : { atlas: { "l": largeur, "h": hauteur, "i": { nom: [x, y, l, h, pied_x, base] } } } ; pied_x : milieu de l'appui, base : largeur de l'appui (une image composée porte les siens, composer.py).
 """
 import argparse, json, os, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -47,7 +47,7 @@ def appui(im):
 
 
 def charger(e):
-    im = rogner(Image.open(os.path.join(IMAGES, e["source"] + ".png")).convert("RGBA")); h = e.get("haut")
+    im = Image.open(os.path.join(IMAGES, e["source"] + ".png")); pied = im.info.get("pied"); im = rogner(im.convert("RGBA")); h = e.get("haut")
     if e["source"].split("/")[0] in ("monstres", "boss"): im = defranger(im)
     if e.get("cote"):                                      # icône : tient dans un carré
         k = min(e["cote"] / im.width, e["cote"] / im.height); taille = (max(1, round(im.width * k)), max(1, round(im.height * k)))
@@ -58,7 +58,7 @@ def charger(e):
         c = [Image.fromarray(p[..., i]).resize(taille, Image.LANCZOS) for i in range(4)]; p = np.stack([np.asarray(x) for x in c], -1)
         al = np.clip(p[..., 3:], 0, 255); p[..., :3] = np.where(al > .5, p[..., :3] * 255 / np.maximum(al, .5), 0); p[..., 3:] = al
         im = Image.fromarray(np.clip(p + .5, 0, 255).astype(np.uint8), "RGBA")
-    return e["nom"], im
+    return e["nom"], im, [float(v) for v in pied.split()] if pied else None
 
 
 def ranger(boites, L, H):
@@ -86,7 +86,7 @@ def ranger(boites, L, H):
 
 
 def assembler(arg):
-    nom, d = arg; ims = dict(charger(e) for e in d["images"]); boites = [(n, i.width + MARGE * 2, i.height + MARGE * 2) for n, i in ims.items()]
+    nom, d = arg; lus = [charger(e) for e in d["images"]]; ims = {n: i for n, i, _ in lus}; pieds = {n: p for n, _, p in lus}; boites = [(n, i.width + MARGE * 2, i.height + MARGE * 2) for n, i in ims.items()]
     aire = sum(w * h for _, w, h in boites); tailles = sorted({(l, h) for l in (512, 1024, 2048, 4096) for h in (512, 1024, 2048, 4096) if l / h in (.5, 1, 2)}, key=lambda t: (t[0] * t[1], abs(t[0] - t[1])))
     for L, H in tailles:
         if L * H < aire or max(L, H) > d.get("max", 2048):
@@ -98,7 +98,7 @@ def assembler(arg):
         return nom, None, f"{nom} : trop d'images pour un atlas ({aire} px)"
     o = Image.new("RGBA", (L, H), (0, 0, 0, 0)); plan = {}
     for n, i in ims.items():
-        x, y = p[n]; o.paste(i, (x + MARGE, y + MARGE)); px, base = appui(i); plan[n] = [x + MARGE, y + MARGE, i.width, i.height, px, base]
+        x, y = p[n]; o.paste(i, (x + MARGE, y + MARGE)); px, base = (round(pieds[n][0] * i.width), max(4, round(pieds[n][1] * i.width))) if pieds[n] else appui(i); plan[n] = [x + MARGE, y + MARGE, i.width, i.height, px, base]
     f = os.path.join(SORTIE, nom + ".webp"); o.save(f, quality=d.get("qualite", 88), method=6, alpha_quality=92, exact=False)
     return nom, {"l": L, "h": H, "i": plan}, f"{nom} : {L} x {H}, {len(ims)} images, rempli à {100 * aire // (L * H)} %, {os.path.getsize(f) // 1024} Ko"
 

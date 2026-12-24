@@ -171,7 +171,8 @@ Essais attendus (voir `boss-lezard-prix.test.ts`) : chaque règle, une fois avec
 `npx tsx tests/combat/mesure-boss.ts <id> combats=30 v=6 d=1.6` donne victoires, manches et Victuailles restantes ; `v` et `d` remplacent les
 multiplicateurs de la fiche. À viser, à niveau égal : **90 à 100 % de victoires** pour l'ordinateur, seul **90 %** au moins avec 5 à 30 % de
 Victuailles restantes, 8 à 15 manches. Un boss qui se soigne ou se protège demande un `v` plus bas (Lézard-Prix : 6 ; Vivaloup : 10). Régler
-d'abord `v` (durée), puis `d` (danger), enfin les `gardes` pour les brigades de 3 et 4, que l'adaptation du moteur avantage. `soir=1` à `soir=3` :
+d'abord `v` (durée), puis `d` (danger), enfin les `gardes` pour les brigades de 3 et 4. Le moteur adapte déjà le boss au nombre d'artisans (Victuailles × 0,45 / 0,7 / 0,85 / 1 ;
+dégâts × 0,45 / 0,75 / 1 / 1,25) : règle-le seul, puis vérifie à quatre. `soir=1` à `soir=3` :
 le Service du soir, fait pour une brigade plus forte que le boss ; perdre à niveau égal y est normal.
 
 Deux essais prennent chaque boss tout seuls dès que sa fiche existe : `contenu-reel` (1 à 4 artisans jusqu'au bout, sans avertissement, reprise

@@ -29,7 +29,7 @@
 .ruban { display: inline-grid; place-items: center; height: 46px; min-width: 150px; padding: 0 38px 9px; background: url('/ressources/ui/ruban.webp') 50% 50% / 100% 100% no-repeat; font: 700 .98rem/1 var(--titre); color: #FFF1D6; text-shadow: 0 1px 2px rgb(70 5 5 / .9); white-space: nowrap; filter: drop-shadow(0 3px 3px rgb(30 10 0 / .45)); }
 .ruban--or { background-image: url('/ressources/ui/ruban-or.webp'); color: #4A2A05; text-shadow: 0 1px 0 rgb(255 240 190 / .7); }
 .coin-quete { position: absolute; top: -6px; right: -6px; }
-.note { margin-top: 8px; font-size: .88rem; color: var(--encre-2); }
+.note { margin-top: 8px; font-size: .88rem; color: var(--encre-2); } .note.version { margin-top: 20px; text-align: center; }
 
 /* --- Fiche de groupe ------------------------------------------------------------------------------------------------ */
 .figures { min-height: 162px; padding: 10px 6px 50px; display: flex; flex-direction: column; justify-content: flex-end; }

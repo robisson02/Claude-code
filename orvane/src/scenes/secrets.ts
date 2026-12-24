@@ -6,6 +6,7 @@ import { son } from '../audio';
 import { type PoseSecret, ecart, tailleSigne } from '../monde/secrets';
 import { jeu } from '../noyau/jeu';
 import type { Objet, VueCarte } from '../rendu/carte';
+import { PLAN } from '../rendu/constantes';
 import { Effets } from '../rendu/effets';
 import { objetPeint } from '../rendu/icones';
 import { type Image, image } from '../rendu/images';
@@ -112,9 +113,16 @@ export class Secrets {
       if (suite) this.suivre(v, suite, moi);
     }
   }
+  /** Trois petits éclats, l'un après l'autre : on les voit même si un arbre passe devant. */
   private briller(v: SecretVu): void {
-    const b = v.image!.getBounds();
-    this.vue!.flotter('✦', { x: b.centerX + (Math.random() - 0.5) * b.width * 0.5, y: b.centerY }, { teinte: 0xfff0a8, corps: 17, duree: 1500 });
+    const eclat = image('fx-impact'), { vue } = this;
+    if (!eclat || !vue || !v.image) return;
+    const b = v.image.getBounds();
+    for (let k = 0; k < 3; k++) {
+      const taille = (40 - 9 * k) / eclat.w, o = vue.scene.add.image(b.centerX + (Math.random() - 0.5) * b.width * 0.6, b.y + b.height * (0.2 + 0.45 * Math.random()), eclat.cle, eclat.nom)
+        .setDepth(PLAN.dessus).setAlpha(0).setScale(taille * 0.3).setAngle(45 * Math.random());
+      vue.scene.tweens.add({ targets: o, alpha: { from: 0, to: 1 }, scale: taille, angle: o.angle + 50, duration: 340, hold: 130, delay: k * 230, yoyo: true, ease: 'Sine.out', onComplete: () => o.destroy() });
+    }
   }
 
   /** On touche le signe : une question, une chose à donner, ou juste un coup de doigt. */

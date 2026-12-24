@@ -53,7 +53,7 @@ export class VueCarte implements Terrain {
     const v = new VueCarte(scene, carte, biome, options), q = options.qualite;
     const finesse = q === 'haute' ? 2 : q === 'normale' ? 1.6 : 1.15;
     const atlas = new Set(['communs', 'icones-ui', 'effets']);
-    for (const d of carte.decors) { const a = imageDecor(d.id); if (a) atlas.add(atlasDe(a.nom)!); }
+    for (const d of carte.decors) { const a = imageDecor(d.id, carte.zone, d.variante); if (a) atlas.add(atlasDe(a.nom)!); }
     await Promise.all([chargerAtlas(scene, [...atlas]), creerPolice(scene)]);
     if (v.detruite) return v;
     v.sol = await SolPeint.peindre(scene, carte, { finesse: Math.min(finesse, Math.max(1.15, options.densite)), flancs: biome.flancs, dessus: () => ombresDecors(scene, v.poses) });

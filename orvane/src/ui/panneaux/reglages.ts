@@ -15,6 +15,10 @@ import { h, type Enfant } from '../dom';
 import { definirPanneau } from '../panneaux';
 import { demander, fr } from './monde/commun';
 
+/** Le numéro du fichier VERSION, posé par la construction (vite.config.ts). */
+declare const __VERSION__: string;
+const version = typeof __VERSION__ === 'string' ? __VERSION__ : '';
+
 /** Un choix parmi quelques-uns, côte à côte, avec une phrase qui explique celui qu'on a pris. */
 function reglette<T extends string | number | boolean>(titre: string, options: readonly (readonly [valeur: T, nom: string, detail?: string])[], actuel: T, changer: (v: T) => void): HTMLElement {
   const detail = h('p.reglette__dit', { 'aria-live': 'polite' }), dire = (v: T) => { detail.textContent = options.find(o => o[0] === v)?.[2] ?? ''; detail.hidden = !detail.textContent; };
@@ -98,6 +102,6 @@ definirPanneau({
         reglette('Beauté de l’image', [['auto', 'Auto', 'Le jeu choisit ce que ton appareil supporte.'], ['haute', 'Haute', 'Toutes les lumières et toutes les ombres.'], ['normale', 'Normale', 'Un bon équilibre.'], ['basse', 'Légère', 'Pour les appareils modestes et les petites batteries.']], o.qualite, v => changer({ qualite: v })),
         levier('Coordonnées', 'coordonnees', 'Ta position sur le quadrillage, à côté du nom du lieu.')),
       h('section', null, titreSection('Ton rythme'), reglette('Tu gagnes de l’XP', RYTHMES, o.rythmeXp, v => changer({ rythmeXp: v }))),
-      sauvegarde(c.fermer, !document.querySelector('[data-panneau="titre"]')));
+      sauvegarde(c.fermer, !document.querySelector('[data-panneau="titre"]')), version ? h('p.note.version', null, `Orvane, version ${version}`) : '');
   }
 });

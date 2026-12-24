@@ -12,9 +12,21 @@ const ALIAS: Record<string, string> = {
   caisse: 'caisses', sacs: 'caisses', muret: 'mur-pierres', barriere: 'cloture', maison: 'maison-normande', haie: 'touffe-herbe', coffre: 'caisses', poteau: 'pancarte', torche: 'lanterne',
   etabli: 'etal', banc: 'cloture', tombe: 'rochers', colonne: 'rochers', pilier: 'rochers', 'porte-salle': 'four-pain', culture: 'touffe-herbe', roseaux: 'touffe-herbe', nenuphar: 'fleurs-champs'
 };
-export function imageDecor(id: string): Image | undefined {
-  const i = image(id) ?? (ALIAS[id] ? image(ALIAS[id]!) : undefined);
-  if (i) return i;
+/** Les dessins d'un même décor : « id », « id~2 », « id~3 »… */
+const suites = new Map<string, readonly Image[]>();
+function suite(nom: string): readonly Image[] {
+  let l = suites.get(nom);
+  if (!l) {
+    const tous: Image[] = [];
+    for (let k = 1, i = image(nom); i; i = image(`${nom}~${++k}`)) tous.push(i);
+    suites.set(nom, (l = tous));
+  }
+  return l;
+}
+/** Le dessin d'un décor : pour un décor commun, celui du pays s'il en a un (« lac-tose--haie ») ; puis la variante tirée par la carte. */
+export function imageDecor(id: string, zone = '', variante = 0): Image | undefined {
+  const nom = image(id) ? id : ALIAS[id], ici = nom && zone ? suite(`${zone}--${nom}`) : [], l = ici.length ? ici : nom ? suite(nom) : [];
+  if (l.length) return l[variante % l.length];
   // Un décor de zone pas encore peint : on emprunte un cousin d'après son nom
   const m = /maison|echoppe|cabane|chalet|hutte/.test(id) ? 'maison-normande' : /roch|pierre|bloc|caillou/.test(id) ? 'rochers' : /mur/.test(id) ? 'mur-pierres' : /herbe|touffe|fleur/.test(id) ? 'touffe-herbe'
     : /porte|four/.test(id) ? 'four-pain' : /arbre|pin|chene/.test(id) ? 'pommier' : 'caisses';
@@ -30,7 +42,7 @@ export interface DecorPose {
 export function poserDecors(carte: CarteJouable): DecorPose[] {
   const o: DecorPose[] = [];
   for (const d of carte.decors) {
-    const im = imageDecor(d.id);
+    const im = imageDecor(d.id, carte.zone, d.variante);
     if (!im) continue;
     const [ex, ey] = d.emprise ?? [1, 1], [cx, cy] = d.case, k = d.echelle / FINESSE_DECOR, w = im.w * k, h = im.h * k, base = im.base * k, grand = ex > 1 || ey > 1;
     const piedX = (grand ? (im.piedX + im.w) / 3 + im.w / 6 * 0.5 : im.piedX) * k;

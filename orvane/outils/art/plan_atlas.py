@@ -5,7 +5,7 @@
 
 Atlas fixes : icônes d'objets (i:…), sorts par classe (s:…), icônes d'interface (u:…), effets (fx-…), chapeaux (h:…) et ustensiles (o:…).
 Atlas de zones, d'après docs/casting/ : c-<zone> (créatures, boss, habitants dessinés) et d-<zone> (décors, récoltes) ; « commis » : les sbires des Enseignes et les voyageurs.
-Un décor pas encore peint est remplacé par son cousin teinté (cousins.py).
+Un décor pas encore peint est remplacé par un composé (composer.py, images déjà peintes assemblées), sinon par son cousin teinté (cousins.py).
 """
 import glob, json, os
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(os.path.dirname(ICI)); IMAGES = os.path.join(RACINE, "art", "images")
@@ -15,6 +15,11 @@ MONSTRE = ["griffes", "morsure", "charge", "jet", "crachat", "cri", "venin", "ra
 
 def fichiers(genre):
     return sorted(os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(IMAGES, genre, "*.png")))
+
+
+def decor(ident):
+    """Où prendre un décor : peint, sinon composé, sinon cousin."""
+    return next((f"{d}/{ident}" for d in ("decors", "composes") if existe(f"{d}/{ident}")), f"cousins/{ident}")
 
 
 def existe(source):
@@ -68,12 +73,17 @@ def zones():
         plan[f"c-{z}"] = {"max": 2048, "qualite": 86, "images": ims}
         dd = []
         for x in d.get("decors", []):
-            dd.append({"nom": x["id"], "source": ("decors/" if x["id"] in D else "cousins/") + x["id"], "haut": HAUTS.get(x["id"]) or round(x.get("hauteur", 1) * CASE)})
+            dd.append({"nom": x["id"], "source": decor(x["id"]), "haut": HAUTS.get(x["id"]) or round(x.get("hauteur", 1) * CASE)})
         for x in d.get("recoltes", []):
             if x["id"] in dec_vus: continue
-            dd.append({"nom": x["id"], "source": ("decors/" if x["id"] in D else "cousins/") + x["id"], "haut": min(HAUTS.get(x["id"]) or 154, 176)})
-        # Les signes de secrets composés pour cette zone (secrets.py)
-        dd += [{"nom": n, "source": f"decors/{n}", "haut": 260} for n in sorted(D) if n.startswith(f"secret-{z}-")]
+            dd.append({"nom": x["id"], "source": decor(x["id"]), "haut": min(HAUTS.get(x["id"]) or 154, 176)})
+        # Les variantes d'un décor (« id~2 ») et les décors communs aux couleurs du pays (« <zone>--haie »), à la taille de leur modèle
+        tailles = {x["nom"]: x["haut"] for x in dd}
+        for n in fichiers("composes"):
+            m = n.split("~")[0]; h = tailles.get(m) if "~" in n and m in tailles else haut_commun(m.split("--")[1]) if m.startswith(z + "--") else None
+            if h: dd.append({"nom": n, "source": f"composes/{n}", "haut": h})
+        # Les signes de secrets composés pour cette zone
+        dd += [{"nom": n, "source": f"composes/{n}", "haut": 260} for n in fichiers("composes") if n.startswith(f"secret-{z}-")]
         dec_vus |= {x["nom"] for x in dd}; plan[f"d-{z}"] = {"max": 2048, "qualite": 84, "images": dd}
     # Ce qui reste : le chien boss final et ses deux aides, les sbires et les voyageurs
     for i in ("colissos", "metrognome-presse", "neon-relais"):
@@ -86,6 +96,9 @@ def zones():
 # Les seize premiers décors communs, à l'œil
 FIXES_COMMUNS = {"pommier": 471, "rochers": 235, "mur-pierres": 194, "meule-paille": 256, "maison-normande": 594, "puits": 308, "etal": 348, "lanterne": 358, "four-pain": 348, "pancarte": 235, "caisses": 204, "tonneau": 174,
                  "touffe-herbe": 102, "fleurs-champs": 102, "cailloux-fougere": 86, "cloture": 154}
+
+
+def haut_commun(n): return HAUTS.get(n) or FIXES_COMMUNS[n]
 
 
 if __name__ == "__main__":

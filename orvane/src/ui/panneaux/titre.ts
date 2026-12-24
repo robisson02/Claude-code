@@ -35,18 +35,6 @@ const LEVEE = `<svg width="0" height="0" style="position:absolute"><filter id="l
 <feComposite in="o" in2="s" operator="arithmetic" k2="1" k3=".75" result="l"/>
 <feComposite in="l" in2="SourceAlpha" operator="in"/></filter></svg>`;
 
-/** L'affiche peinte, si elle existe, prend la place du four. */
-let affiche: string | null | undefined;
-function chercherAffiche(e: HTMLElement): void {
-  const poser = (url: string) => { e.classList.add('titre--affiche'); e.style.setProperty('--affiche', `url('${url}')`); };
-  if (affiche) return poser(affiche);
-  if (affiche === null) return;
-  const i = new Image();
-  i.onload = () => { affiche = i.src; poser(i.src); };
-  i.onerror = () => { affiche = null; };
-  i.src = './ressources/affiches/titre.webp';
-}
-
 function lieu(a: Artisan): string { try { return D.existe('carte', a.position.carte) ? monde.zoneDe(a.position.carte).nom : ''; } catch { return ''; } }
 
 function comptoir(chef: Artisan | null): Enfant {
@@ -71,7 +59,6 @@ definirPanneau({
         chef ? bouton([h('strong', null, 'Continuer'), h('small', null, fr([chef.nom, `niveau ${chef.niveau}`, ou].filter(Boolean).join(', ')))], { genre: 'principal', large: true, cle: 'continuer', clic: () => { fermerPanneau('titre'); bus.emettre('demande', { quoi: 'jouer' }); } }) : null,
         bouton(chef ? 'Nouvel artisan' : 'Enfiler le tablier', { genre: chef ? 'cuivre' : 'principal', large: true, cle: 'nouveau', clic: () => { if (peut.ok) void ouvrirPanneau('creation'); else message(peut.raison ?? '', 'refus'); } }),
         panneauExiste('reglages') ? bouton('Réglages', { genre: 'discret', large: true, icone: 'menu-reglages', cle: 'reglages', clic: () => { void ouvrirPanneau('reglages'); } }) : null));
-    chercherAffiche(page);
     page.querySelector('.titre__enseigne')!.insertAdjacentHTML('beforeend', LEVEE);
     c.corps.append(page);
     // Au clavier, Entrée reprend la partie ; au doigt, pas de cerne inutile sur le bouton.

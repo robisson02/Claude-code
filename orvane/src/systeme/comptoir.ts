@@ -130,7 +130,8 @@ export function tournerComptoir(compte: Compte): { uid: string; prix: number }[]
     const total = ventes.reduce((s, v) => s + v.prix, 0), seule = ventes.length === 1 ? c.annonces.find(a => a.uid === ventes[0]!.uid) : undefined;
     compte.gardeManger.ble += total;
     changement('comptoir');
-    for (const v of ventes) signalerPour(compte, [], { type: 'vente', ble: v.prix });
+    // L'étal est celui de tout le compte : la vente compte pour chacun de ses artisans
+    for (const v of ventes) signalerPour(compte, compte.artisans, { type: 'vente', ble: v.prix });
     annoncer(`${seule ? `« ${objet(seule.objet.ref).nom} » vendu` : `${pluriel(ventes.length, 'vente')}`} au Comptoir : ${nombre(total)} Blé t'attendent au garde-manger.`, 'butin');
   });
   return ventes;

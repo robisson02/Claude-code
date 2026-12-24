@@ -174,6 +174,14 @@ describe('Comptoir', () => {
     expect(messages().some(m => /Comptoir.*garde-manger/.test(m))).toBe(true);
     expect(compte.compteurs.ventes).toBe(1);
   });
+  it('une vente au Comptoir compte pour la quête, même faite pendant que l\'artisan se promène', () => {
+    const b = creer(compte, { niveau: 10 });
+    for (const x of [a, b]) ok(systeme.accepterQuete(compte, x, 'q-vendre'));
+    for (const n of [20, 21]) { donner(a, 'farine', n); ok(systeme.mettreEnVente(compte, a, 'farine', n, systeme.prixConseille(compte, a.sac.find(o => o.ref === 'farine')!, n))); }
+    passer(5 * JOURNEE);
+    expect(systeme.tournerComptoir(compte)).toHaveLength(2);
+    for (const x of [a, b]) expect(x.quetes['q-vendre']!.compteurs, 'l\'étal est à tout le compte').toEqual([2]);
+  });
   it('bon marché part vite, cher traîne', () => {
     const duree = (part: number): number => {
       let total = 0;

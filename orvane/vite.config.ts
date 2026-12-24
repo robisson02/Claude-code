@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitest/config';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const ici = (chemin: string) => fileURLToPath(new URL(chemin, import.meta.url));
@@ -7,6 +8,7 @@ const ici = (chemin: string) => fileURLToPath(new URL(chemin, import.meta.url));
 // hébergée, dans un fichier local et dans l'application Android, sans aucune ressource externe.
 export default defineConfig({
   base: './',
+  define: { __VERSION__: JSON.stringify(readFileSync(ici('./VERSION'), 'utf8').trim()) },
   plugins: [{
     name: 'script-classique',
     enforce: 'post',
