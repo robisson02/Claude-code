@@ -1,0 +1,182 @@
+[
+  {
+    "id": "tom-dessavoie",
+    "nom": "Tom Dessavoie",
+    "titre": "affineur, chef de la Cave qui se Rebiffe",
+    "carte": "caves-de-roquefort-knox.fort-mage",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "capuche", "couleurs": ["#3B5563", "#8FB3A9"] },
+        { "forme": "salopette", "couleurs": ["#8FB3A9", "#F4F1EA"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "tom-dessavoie.dialogue"
+  },
+  {
+    "id": "emma-mental",
+    "nom": "Emma Mental",
+    "titre": "comptable de la réserve de Blé",
+    "carte": "caves-de-roquefort-knox.fort-mage",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "f",
+      "peau": "#E3BC94",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "capuche", "couleurs": ["#F4F1EA", "#D9A441"] },
+        { "forme": "salopette", "couleurs": ["#D9A441", "#3B5563"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "caves-de-roquefort-knox.etal",
+    "dialogue": "emma-mental.dialogue"
+  },
+  {
+    "id": "uppercuit",
+    "nom": "Uppercuit",
+    "titre": "ancien champion de quartier, reconverti aux fourneaux",
+    "carte": "caves-de-roquefort-knox.fort-mage",
+    "dessin": {
+      "classe": "bouchevalier",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "capuche", "couleurs": ["#F4F1EA", "#D9A441"] },
+        { "forme": "salopette", "couleurs": ["#D9A441", "#3B5563"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "uppercuit.dialogue"
+  },
+  {
+    "id": "souris-d-agneau",
+    "nom": "Souris-d'Agneau",
+    "titre": "gardienne des mille clés",
+    "carte": "caves-de-roquefort-knox.rue-des-sosie-ssons",
+    "dessin": { "id": "souris-d-agneau" },
+    "role": "donjon",
+    "boutique": "caves-de-roquefort-knox.guichet",
+    "dialogue": "souris-d-agneau.dialogue"
+  },
+  {
+    "id": "compagnon-du-tour-caves-de-roquefort-knox",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "caves-de-roquefort-knox.planche-a-billets",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-caves-de-roquefort-knox.dialogue",
+    "condition": { "type": "quete", "quete": "pignon-sur-cave", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "franchignon-17",
+    "nom": "Franchignon nº 17",
+    "titre": "gérant, depuis cette nuit",
+    "carte": "caves-de-roquefort-knox.petit-creux",
+    "dessin": { "id": "franchignon" },
+    "role": "ambiance",
+    "dialogue": "franchignon-17.dialogue",
+    "condition": { "type": "non", "condition": { "type": "zone-liberee", "zone": "caves-de-roquefort-knox" } }
+  },
+  {
+    "id": "dix-sept",
+    "nom": "Dix-Sept",
+    "titre": "champignons au panier, à son compte",
+    "carte": "caves-de-roquefort-knox.fort-mage",
+    "dessin": { "id": "franchignon" },
+    "role": "marchand",
+    "boutique": "caves-de-roquefort-knox.chez-dix-sept",
+    "dialogue": "dix-sept.dialogue",
+    "condition": { "type": "zone-liberee", "zone": "caves-de-roquefort-knox" }
+  },
+  {
+    "id": "anna-lyse",
+    "nom": "Anna Lyse",
+    "titre": "goûteuse de goutte",
+    "carte": "caves-de-roquefort-knox.goutte-a-gout",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "f",
+      "peau": "#F3D3B3",
+      "cheveux": "#A8743F",
+      "tenue": [
+        { "forme": "capuche", "couleurs": ["#8FB3A9", "#3B5563"] },
+        { "forme": "salopette", "couleurs": ["#3B5563", "#D9A441"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "anna-lyse.dialogue"
+  },
+  {
+    "id": "aude-orante",
+    "nom": "Aude Orante",
+    "titre": "tresseuse d'ail",
+    "carte": "caves-de-roquefort-knox.courant-d-ail",
+    "dessin": {
+      "classe": "legumancien",
+      "sexe": "f",
+      "peau": "#C98F62",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "capuche", "couleurs": ["#3B5563", "#8FB3A9"] },
+        { "forme": "salopette", "couleurs": ["#8FB3A9", "#D9A441"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "aude-orante.dialogue"
+  },
+  {
+    "id": "jacques-cumule",
+    "nom": "Jacques Cumule",
+    "titre": "ramasse ce qui tombe",
+    "carte": "caves-de-roquefort-knox.gouffre-financier",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "capuche", "couleurs": ["#3B5563", "#F4F1EA"] },
+        { "forme": "salopette", "couleurs": ["#F4F1EA", "#D9A441"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "jacques-cumule.dialogue"
+  },
+  {
+    "id": "escarmagot-enrichi",
+    "nom": "Un Escarmagot",
+    "titre": "riche, depuis hier soir",
+    "carte": "caves-de-roquefort-knox.gouffre-financier",
+    "dessin": { "id": "escarmagot" },
+    "role": "ambiance",
+    "dialogue": "escarmagot-enrichi.dialogue",
+    "condition": { "type": "quete", "quete": "calcul-mental", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "souriceau",
+    "nom": "Un souriceau",
+    "titre": "aux entrées",
+    "carte": "caves-de-roquefort-knox.cave-qui-se-rebiffe",
+    "dessin": { "id": "souris-d-agneau" },
+    "role": "ambiance",
+    "dialogue": "souriceau.dialogue",
+    "condition": { "type": "quete", "quete": "quand-le-chat-n-est-pas-la", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "penny",
+    "nom": "Penny-Cilline",
+    "titre": "petite moisissure, sans le sou",
+    "carte": "caves-de-roquefort-knox.chambre-forte-en-gout",
+    "dessin": { "id": "penny-cilline" },
+    "role": "ambiance",
+    "dialogue": "penny.dialogue",
+    "condition": { "type": "non", "condition": { "type": "quete", "quete": "un-sou-vaillant", "etat": "faite" } }
+  }
+]

@@ -1,0 +1,1438 @@
+[
+  {
+    "id": "emballe-c-est-pese.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Tu ouvres la boîte. Dedans, une boîte. Dedans, une boîte. Dedans, le Compagnon du Tour, plié en huit, un nœud sur la tête.) Oh ! On est arrivés ?",
+        "reponses": [{ "texte": "Qu'est-ce que tu fais là-dedans ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "J'ai demandé mon chemin à un grand monsieur en carton. Il m'a dit : « C'est pour offrir ? » J'ai répondu oui. Pour être poli.",
+        "reponses": [{ "texte": "Tu n'as pas essayé de sortir ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Si ! J'ai lancé mon sabot. Le film me l'a renvoyé en pleine figure. Je me suis collé contre lui pour lui parler, et là, il a cédé tout de suite ! Derrière, il y avait du polystyrène.",
+        "reponses": [{ "texte": "Et le polystyrène ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "De près, il avale tous les coups. Il aurait fallu reculer de deux cases pour taper. (Il montre la boîte. Elle fait une case et demie.) Alors, j'ai fait la sieste.",
+        "reponses": [{ "texte": "(Lui ôter son nœud.)", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "(Bzz. Au-dessus de vous, une vieille enseigne s'allume : une poire, blanche, toute froide. Elle s'éteint.) Ça les prend la nuit, une par une. Elles ne sont même pas branchées. J'ai collé l'oreille au sol : quelqu'un les rallume, d'en dessous.",
+        "reponses": [{ "texte": "L'Élé-Clair…", "vers": "dit-6" }]
+      },
+      {
+        "id": "dit-6",
+        "texte": "Moi, je vais en haut. C'est écrit ! « HAUT », avec une flèche ! (Il serre son bout de carton contre lui.) Vingt-cinq pays que je me perds, et enfin, on m'indique le chemin. C'est au Massif, c'est tout droit, et j'ai presque fini mon tour !",
+        "reponses": [{ "texte": "Regarde où tu mets les…", "vers": "dit-7" }]
+      },
+      {
+        "id": "dit-7",
+        "texte": "(Il part, le nez en l'air. Il met un pied dans une boîte, puis l'autre. Le couvercle se rabat. La boîte s'éloigne en trottinant.)",
+        "reponses": [{ "texte": "(Elle va dans la bonne direction. C'est la première fois.)" }]
+      }
+    ]
+  },
+  {
+    "id": "emballe-c-est-pese.e4",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Deux Revenants, une Liche, un Chariognard, assis en rang, la tête levée. Personne ne se bat.) Ding dong. Le soleil est attendu au rayon du fond, dans un instant. Il restera une minute.",
+        "reponses": [{ "texte": "(T'asseoir. Le chariot se pousse un peu.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Ça commence par un fil. Le fil s'élargit. Il descend entre deux étagères vides, et elles deviennent dorées. La Liche ferme les yeux.)",
+        "reponses": [{ "texte": "(Fermer les yeux aussi.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il passe sur tes mains, et s'arrête au bout du rayon, sur un carré de sol tout propre. La place d'une boîte.) Là, c'était lui. Le dernier soir, un tout petit a sorti le nez du carton. Il m'a dit : « Bonsoir, je suis un petit b… »",
+        "reponses": [{ "texte": "Un petit quoi ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Quelqu'un a refermé la boîte. Pour qu'il ne se casse pas. (Elle serre son micro.) Et puis on a remis une boîte autour. Et encore une autre. Cet hiver, tout ça s'est levé, et c'est parti vers le Retour-à-l'Emballeur.",
+        "reponses": [{ "texte": "Il est encore dedans ?", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "Je l'appelle tous les soirs. (Le soleil s'en va. Chacun se lève, sans un bruit.) Ding dong. Un petit est attendu à l'accueil. … On me dit que c'est beaucoup d'emballage pour pas grand-chose. Pas grand-chose, c'est QUELQU'UN.",
+        "reponses": [{ "texte": "(Suivre les flèches. Vite.)" }]
+      }
+    ]
+  },
+  {
+    "id": "emballe-c-est-pese.e5",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Prenez un numéro, je vous prie. (Tu prends le un.) Merci de patienter. (Il regarde la salle. Il n'y a que toi.) J'appelle le ZÉRO !",
+        "reponses": [{ "texte": "… Je suis le un.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Je vois bien. Mais il y a un ordre. (Il attend le zéro. Il l'attend longtemps, par correction.) Tant pis pour lui. Le UN !",
+        "reponses": [{ "texte": "C'est moi !", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Félicitations. Une Clé en kit : un anneau, un paneton, six vis, une notice. À monter sur place. Il ne doit rien rester.",
+        "reponses": [
+          { "texte": "(Suivre la notice.)", "vers": "dit-3-non-1" },
+          { "texte": "(Ranger la notice. Réfléchir.)", "vers": "dit-4" },
+          { "texte": "(Demander de l'aide.)", "vers": "dit-3-non-2" }
+        ]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(L'anneau, le paneton, cinq vis. Ça tourne. Il en reste une. Vous la regardez tous les deux.) … Il ne doit rien rester.",
+        "reponses": [{ "texte": "(Chercher le trou. Partout.)", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "(Il prend la vis. Il sort de son guichet, pour la première fois en vingt ans. Au-dessus, un écriteau pend par un coin. Il le redresse. Il visse. « OUVERT ».) … Elle était à moi.",
+        "reponses": [{ "texte": "(Prendre la clé.)", "actions": [{ "type": "donner", "objet": "cle-en-kit", "n": 1 }] }]
+      },
+      {
+        "id": "dit-3-non-1",
+        "texte": "(Le petit bonhomme du dessin sourit, alors tu souris. Une heure plus tard, tu as une étagère. Elle est très belle.)",
+        "reponses": [{ "texte": "(Démonter l'étagère.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3-non-2",
+        "texte": "Il faut reprendre un numéro. (Tu le reprends. C'est le un. Il se lève, et il appelle le zéro.)",
+        "reponses": [{ "texte": "(Rendre le numéro. Se débrouiller.)", "vers": "dit-3" }]
+      }
+    ]
+  },
+  {
+    "id": "emballe-c-est-pese.e7",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Au bout du sillon, un grand carton à plat. Dessus, un tout petit biscuit. Il ne court plus. Il tient le carton par un coin.) Il ne veut pas le lâcher. Je lui ai proposé une soucoupe.",
+        "reponses": [{ "texte": "La boîte est vide. Il est libre.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Pour toi, elle est vide. Lui, il a grandi dedans. (Elle s'accroupit, tout son pot craque.) Et elle, elle a eu peur pour lui pendant vingt ans. Elle ne savait faire que ça : une couche de plus. … J'ai fait pareil avec un citronnier.",
+        "reponses": [{ "texte": "On la remonte ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Un peu de ficelle, quatre coins. La boîte se tient debout, au milieu des radis. Elle tremble. Mère Fermeboutique sort ses ciseaux.) Chut, ma belle. Ça ne fait pas mal. (Elle découpe un petit carré.)",
+        "reponses": [{ "texte": "(Tenir la boîte.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Le soir entre par le carré. Le biscuit y passe la tête. Il regarde le parking, les radis tout nus, le ciel.) Une boîte, c'est fermé. Avec une fenêtre, c'est une maison.",
+        "reponses": [{ "texte": "(Écouter. Au loin, un micro qu'on allume.)", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "« Ding dong. Un petit biscuit est attendu… » (Ça grésille. Quelqu'un se mouche, très près du micro.) « … Non. Pardon. Il est chez lui. »",
+        "reponses": [{ "texte": "(Regarder ailleurs, très fort.)", "vers": "dit-6" }]
+      },
+      {
+        "id": "dit-6",
+        "texte": "(Il est rentré. Il ressort. Il accroche son étiquette à la porte, bien droite : « OUVERTURE FACILE ». Et, pour une fois, c'est vrai.)",
+        "reponses": [
+          { "texte": "(Frapper, pour voir.)", "actions": [{ "type": "terminer-quete", "quete": "emballe-c-est-pese" }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "j-enseigne-tu-enseignes.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Une énorme tomate, sous un drap de papier. Quatre cageots couverts.) Ferme les yeux. Ouvre la bouche. Et dis-moi QUAND on est.",
+        "reponses": [{ "texte": "(Fermer les yeux. Goûter.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(C'est tiède. Ça a poussé contre un mur, et quelqu'un a crié « Pas avant le dîner ! ») Alors ? Quand est-on ?",
+        "reponses": [
+          { "texte": "On est mardi.", "vers": "dit-2-non-1" },
+          { "texte": "En juin. C'est une fraise.", "vers": "dit-3" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Juin… (Sa voix tremble un peu.) Et maintenant ? (Ça craque. C'est froid. Ça sent le grenier, la paille, et l'armoire de quelqu'un que tu aimais bien.)",
+        "reponses": [
+          { "texte": "En janvier. Une pomme qu'on a gardée.", "vers": "dit-4" },
+          { "texte": "En janvier. Un navet.", "vers": "dit-3-non-2" }
+        ]
+      },
+      {
+        "id": "dit-4",
+        "texte": "On les rangeait sans qu'elles se touchent. (Elle pousse les quatre cageots vers toi.) Prends. Un fruit, s'il n'y a personne pour dire quand il est, ce n'est qu'une boule.",
+        "reponses": [{ "texte": "Et toi, la tomate ? Tu es un fruit ?", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "(Elle devient encore plus rouge. C'était difficile.) … On ne me l'avait jamais demandé gentiment.",
+        "reponses": [
+          {
+            "texte": "(L'embrasser sur la joue. Août.)",
+            "actions": [{ "type": "donner", "objet": "panier-des-quatre-saisons", "n": 1 }]
+          }
+        ]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "(Un silence de tomate.) Tu as mâché avec la tête. Recommence avec le reste.",
+        "reponses": [{ "texte": "(Mâcher avec le reste.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-3-non-2",
+        "texte": "Un navet. (Elle attend, le temps que tu aies honte.) Un navet n'a jamais senti la grand-mère.",
+        "reponses": [{ "texte": "(Reprendre une bouchée.)", "vers": "dit-3" }]
+      }
+    ]
+  },
+  {
+    "id": "j-enseigne-tu-enseignes.e2",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "panier-des-quatre-saisons" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il est en haut de l'échelle, toi en bas. Entre vous, une pomme, une vraie.) Rouge. Mais avec du jaune, là. Et un petit point. Je le fais, le petit point ?",
+        "reponses": [{ "texte": "Fais-le.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il le fait. Il descend. Il recule. Il remonte. Il l'efface. L'ombre de l'échelle a fait le tour de l'échelle.) … Je le refais ?",
+        "reponses": [
+          { "texte": "(Secouer l'échelle.)", "vers": "dit-2-non-1" },
+          { "texte": "(Croquer la pomme.)", "vers": "dit-3" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Tu as mangé le MODÈLE ! (Il regarde le trognon. Il regarde l'enseigne.) Alors… je ne peux plus comparer. (Son pinceau retombe.) Mais alors, c'est FINI !",
+        "reponses": [{ "texte": "(S'asseoir dans l'herbe avec lui.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(La nuit vient. Bzz. Un tube s'allume, blanc, tout froid. Seulement, maintenant, il y a du rouge devant. Ça fait une lumière de cuisine, le soir, vue de la route.)",
+        "reponses": [{ "texte": "Elle est belle, ta Nature-Morte.", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "Morte ? (Il remonte. Il barre le mot. Il réfléchit. Il ajoute quelque chose.) « NÂTURE ». … Il restait de la place.",
+        "reponses": [
+          {
+            "texte": "(Tenir l'échelle. Il repense au petit point.)",
+            "actions": [{ "type": "terminer-quete", "quete": "j-enseigne-tu-enseignes" }]
+          }
+        ]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "(Il fait les raisins d'un seul coup, en criant. Ce sont les plus beaux raisins du monde.) … Mais le petit point ?",
+        "reponses": [{ "texte": "(Arrêter de secouer.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "attend",
+        "texte": "J'ai commencé par le fond. (Il l'a refait quatre fois.) C'est un gris, mais un gris qui hésite.",
+        "reponses": [{ "texte": "Je m'en occupe." }]
+      }
+    ]
+  },
+  {
+    "id": "la-liste-de-courses.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il est au bœuf. Vingt ans de carrefour, et personne ne lui a jamais posé une question. Il clignote un peu. C'est l'émotion.)",
+        "reponses": [
+          { "texte": "Sa voiture était bleue ?", "vers": "dit-non-1" },
+          { "texte": "Elle était verte ?", "vers": "dit-non-2" },
+          { "texte": "Il avait une voiture, au moins ?", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Carotte. Carotte. … Carotte. Il cherche ses mots, et il n'en a que trois.)",
+        "reponses": [{ "texte": "Ce jour-là, il est passé ici en voiture ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(BŒUF. Puis, tout en bas du poteau, une petite lampe que personne n'allume jamais : un bonhomme en persil. Il marche.)",
+        "reponses": [{ "texte": "… (Regarder le bonhomme marcher.)" }]
+      },
+      { "id": "dit-non-1", "texte": "(Bœuf.)", "reponses": [{ "texte": "(Pas bleue.)", "vers": "dit" }] },
+      { "id": "dit-non-2", "texte": "(Bœuf.)", "reponses": [{ "texte": "(Pas verte non plus.)", "vers": "dit" }] }
+    ]
+  },
+  {
+    "id": "la-liste-de-courses.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Pardon, excusez-moi. Vous êtes garé là ? Non ? Moi non plus. (Au fond de ses sacs, quelque chose goutte, sans se plaindre.)",
+        "reponses": [{ "texte": "On va lire votre liste. « Des œufs. Du pain. »", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Je les ai. (Il vérifie. Il revérifie.)",
+        "reponses": [{ "texte": "« Des poireaux. »", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "C'est là. J'ai levé la tête des poireaux, et je ne savais plus où elle était garée. (Ses mains de papier se froissent.) La suite, je n'ai jamais eu le cœur.",
+        "reponses": [{ "texte": "« Du beurre. » (Sortir la plaquette.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Oh. (Il la range tout au fond, contre les surgelés. Ça ne goutte plus.) … C'est fini ?",
+        "reponses": [{ "texte": "Il y a un mot, au dos.", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "(Ce n'est pas son écriture. Il la reconnaît avant de lire. Il te rend la feuille : ses yeux sont devenus trop ronds.) Lisez, vous. S'il vous plaît.",
+        "reponses": [{ "texte": "« Je garde la voiture. Rentre à pied, il fait beau. »", "vers": "dit-6" }]
+      },
+      {
+        "id": "dit-6",
+        "texte": "… À pied ? (Il soulève un pied, pour voir. Il le repose. Il se met à rire : on dirait un sac qu'on défroisse.) Et c'est tout ?",
+        "reponses": [{ "texte": "« Prends ton temps. »", "vers": "dit-7" }]
+      },
+      {
+        "id": "dit-7",
+        "texte": "Ça, je l'ai PRIS ! (Il s'en va tout droit, entre les lignes blanches. Au bout du parking, il se retourne, et il agite un poireau.)",
+        "reponses": [
+          { "texte": "(Agiter la liste. Longtemps.)", "actions": [{ "type": "terminer-quete", "quete": "la-liste-de-courses" }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compter-pour-des-prunes.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Arrêt devant un arbre : trois prunes. (Un papier te tombe sur le nez.) Six, si vous comptez discuter.",
+        "reponses": [{ "texte": "« Un. Carotte garée de travers. »", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Je maintiens.",
+        "reponses": [{ "texte": "« Quatre. Garée de travers, mais bonne mine. »", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Une feuille se détache, toute seule.) C'est une simple observation.",
+        "reponses": [{ "texte": "« Neuf. Elle a pris des fanes. Penser à arroser. »", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Il ne pleuvait pas ! Il fallait bien que quelqu'un le SIGNALE.",
+        "reponses": [{ "texte": "« Douze. Toujours là. Merci. »", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "(Le vent traverse les mille places vides.) … Les voitures, ça restait une heure. Deux, le samedi. Jamais personne n'était resté jusqu'à l'été.",
+        "reponses": [
+          { "texte": "Je peux payer pour elles ?", "vers": "dit-5-non-1" },
+          { "texte": "Et si elles se garaient plus près de vous ?", "vers": "dit-6" }
+        ]
+      },
+      {
+        "id": "dit-6",
+        "texte": "(Il ne répond pas. Il secoue ses branches, une seule fois. Douze prunes te tombent dans les bras. Pas un papier avec.) C'est pour la confiture. Circulez. … Pas trop vite.",
+        "reponses": [
+          { "texte": "(Circuler très lentement.)", "actions": [{ "type": "donner", "objet": "prunes-sans-rancune", "n": 1 }] }
+        ]
+      },
+      {
+        "id": "dit-5-non-1",
+        "texte": "(Il te met une prune. Pour tentative de politesse.)",
+        "reponses": [{ "texte": "(La glisser dans ta poche.)", "vers": "dit-5" }]
+      }
+    ]
+  },
+  {
+    "id": "compter-pour-des-prunes.e3",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "prunes-sans-rancune" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(La bassine est sur le feu. Elle sent encore un peu la marée.) Alors, ces prunes ? Sautées, ou mijotées ?",
+        "reponses": [{ "texte": "Sautées !", "vers": "dit-2" }, { "texte": "Mijotées !", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Bon choix. (Elle fait exactement ce qu'elle avait prévu.) Remue, toi, au lieu de conseiller.",
+        "reponses": [{ "texte": "Tu devrais lire la douzième.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Elle la lit. Elle s'essuie les mains. Elle la relit. Puis elle retire les papiers du bâton, un par un, et les range dans sa poche, avec les radis.) … Demain matin, j'ouvre un rang de carottes. Au pied du prunier.",
+        "reponses": [{ "texte": "Il va être content.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Attends. (Elle goûte. Elle rajoute du sucre.) Je les plante en DOUBLE file.",
+        "reponses": [
+          { "texte": "(Lécher la cuillère.)", "actions": [{ "type": "terminer-quete", "quete": "compter-pour-des-prunes" }] }
+        ]
+      },
+      {
+        "id": "attend",
+        "texte": "La douzième, je ne l'ai pas lue. C'est écrit tout petit, et j'avais de la terre dans l'œil.",
+        "reponses": [{ "texte": "Encore un peu de patience." }]
+      }
+    ]
+  },
+  {
+    "id": "tirer-le-diable-par-la-queue.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Deux cornes rouges dépassent. Elles voient la caisse. Un petit tour de roue. Encore un.)",
+        "reponses": [{ "texte": "(Tirer la queue.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il démarre. Toi aussi. Vous visitez le rayon des casseroles, puis les casseroles. Un !)",
+        "reponses": [
+          { "texte": "(Se mettre devant.)", "vers": "dit-2-non-1" },
+          { "texte": "(Tirer encore, sans lâcher.)", "vers": "dit-3" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il tourne autour de toi. Tu tournes autour de lui. On ne sait plus qui tire qui, et la caisse compte les tours. Deux !)",
+        "reponses": [{ "texte": "(Tirer une dernière fois. Tout doucement.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Il s'arrête. Il glisse sa pelle sous la caisse. Il la soulève. Tout son châssis se redresse, et ses deux roues se mettent à ronronner.)",
+        "reponses": [{ "texte": "Trois. On rentre ?" }]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "(Il te passe dessus, puis il revient voir si ça va, et il te repasse dessus.)",
+        "reponses": [{ "texte": "(Se mettre derrière.)", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "tirer-le-diable-par-la-queue.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il voit le diable. Il voit la caisse. Il lâche son crayon.) … Une livraison. C'est une LIVRAISON ! Expéditeur ?",
+        "reponses": [{ "texte": "« Toute l'équipe. En haut. »", "vers": "dit-2" }]
+      },
+      { "id": "dit-2", "texte": "Destinataire ?", "reponses": [{ "texte": "« Ari Vage. »", "vers": "dit-3" }] },
+      {
+        "id": "dit-3",
+        "texte": "(Il ouvre. C'est un pot. Un gros pot de grès, fermé à la cire, avec un mot.) « On t'a appelé trois fois. On t'a gardé ta part. »",
+        "reponses": [{ "texte": "C'est ton pot de départ.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Du confit. (Il soulève le couvercle, tout doucement.) Ça se garde. … Alors, ce n'était pas un camion. C'était moi, qu'on appelait.",
+        "reponses": [{ "texte": "Goûte.", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "(Il goûte. Pour la première fois, il tourne le dos à la route.) Reçu. (Il s'essuie les yeux avec le bon de livraison.) Le diable, emmène-le. Il a besoin de rouler. Moi : arrivé.",
+        "reponses": [
+          {
+            "texte": "(Attraper les cornes. Il piaffe.)",
+            "actions": [
+              { "type": "terminer-quete", "quete": "tirer-le-diable-par-la-queue" },
+              { "type": "donner", "objet": "bon-petit-diable", "n": 1 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mere-fermeboutique.dialogue",
+    "entrees": [
+      { "noeud": "q1-encours", "condition": { "type": "quete", "quete": "emballe-c-est-pese", "etat": "encours" } },
+      { "noeud": "q2-encours", "condition": { "type": "quete", "quete": "compter-pour-des-prunes", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "friches-cassees" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "q1-offre",
+        "texte": "Mes radis. (Elle ôte un carton. Dessous, un film. Dessous, un sachet. Dessous, un radis, très gêné.) Quelqu'un me les a emballés cette nuit. Un par un. J'en ai deux cents.",
+        "reponses": [{ "texte": "Qui emballe un radis ?", "vers": "q1-offre-2" }]
+      },
+      {
+        "id": "q1-offre-2",
+        "texte": "Le Contenant. Une grande boîte, avec des boîtes dedans. Il a peur que les choses s'abîment, alors il les range. Les radis, l'arrosoir, la brouette. (Un paquet miaule.) … Ça, c'est le chat.",
+        "reponses": [{ "texte": "(Déballer le chat.)", "vers": "q1-offre-3" }]
+      },
+      {
+        "id": "q1-offre-3",
+        "texte": "Un radis qui ne voit plus le jour, il devient tout blanc, puis tout mou. Moi, j'ai vu tout fermer, ici. Alors, chaque matin, j'ouvre un sillon. (Elle s'essuie les mains.) Au parking, il a mis les pruniers sous carton. Tu as de bons ongles ?",
+        "reponses": [
+          { "texte": "J'ai de très bons ongles.", "actions": [{ "type": "accepter-quete", "quete": "emballe-c-est-pese" }] },
+          { "texte": "Je trouve ça pratique, le sachet." }
+        ]
+      },
+      {
+        "id": "q1-plus-tard",
+        "texte": "Reviens un peu plus tard. Ce matin, j'ouvre la terre, et elle est dure. (Après « Défendre son bifteck », La Côte de Bœuf.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "q1-trop-tot",
+        "texte": "Reviens un peu plus tard. Ce matin, j'ouvre la terre, et elle est dure. (Au niveau 174.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "q2-offre",
+        "texte": "Des prunes. Douze. (Elle les a piquées sur un bâton, contre les oiseaux.) Stationnement prolongé. De carottes.",
+        "reponses": [{ "texte": "Elles sont garées là depuis quand ?", "vers": "q2-offre-2" }]
+      },
+      {
+        "id": "q2-offre-2",
+        "texte": "Depuis mars. Ça ne se déplace pas beaucoup, une carotte. C'est le vieux prunier. Il n'a plus de voitures, alors il se fait la main sur mes légumes.",
+        "reponses": [{ "texte": "On peut les faire sauter ?", "vers": "q2-offre-3" }]
+      },
+      {
+        "id": "q2-offre-3",
+        "texte": "Sauter, mijoter, du moment qu'il y a du sucre. Seulement, ma bassine à confiture est tombée au Fond-de-Commerce, et il y a des arêtes assises dedans.",
+        "reponses": [
+          { "texte": "Je ramène la bassine.", "actions": [{ "type": "accepter-quete", "quete": "compter-pour-des-prunes" }] },
+          { "texte": "Déplace les carottes." }
+        ]
+      },
+      {
+        "id": "q2-trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 177, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "J'ai vu fermer la poissonnerie. J'ai vu fermer les casseroles. Le dernier soir, quelqu'un a éteint. Et là, dans une fente du bitume, il y avait un pissenlit.",
+        "reponses": [{ "texte": "Et alors ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "(Elle hausse ses épaules en terre cuite.) Lui, il ouvrait.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Je marche entre les lignes." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "Qu'est-ce que tu épluches ?",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "emballe-c-est-pese", "etat": "jamais" },
+                { "type": "niveau", "min": 174 },
+                { "type": "quete", "quete": "defendre-son-bifteck", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Qu'est-ce que tu épluches ?",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "emballe-c-est-pese", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "defendre-son-bifteck", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Qu'est-ce que tu épluches ?",
+            "vers": "q1-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "emballe-c-est-pese", "etat": "jamais" },
+                { "type": "quete", "quete": "defendre-son-bifteck", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 174 } }
+              ]
+            }
+          },
+          {
+            "texte": "C'est quoi, tous ces papiers ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "compter-pour-des-prunes", "etat": "jamais" },
+                { "type": "niveau", "min": 177 }
+              ]
+            }
+          },
+          {
+            "texte": "C'est quoi, tous ces papiers ?",
+            "vers": "q2-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "compter-pour-des-prunes", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 177 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi planter sur un parking ?", "vers": "bavardage-1" },
+          { "texte": "Je marche entre les lignes." }
+        ]
+      },
+      {
+        "id": "q1-encours",
+        "texte": "Le chat est ressorti de son paquet. Il est déjà dans une autre boîte. (Elle lève les yeux au ciel.) Lui, c'est par plaisir.",
+        "reponses": [
+          {
+            "texte": "C'est quoi, tous ces papiers ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "compter-pour-des-prunes", "etat": "jamais" },
+                { "type": "niveau", "min": 177 }
+              ]
+            }
+          },
+          {
+            "texte": "C'est quoi, tous ces papiers ?",
+            "vers": "q2-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "compter-pour-des-prunes", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 177 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi planter sur un parking ?", "vers": "bavardage-1" },
+          { "texte": "Je marche entre les lignes." }
+        ]
+      },
+      {
+        "id": "q2-encours",
+        "texte": "La douzième, je ne l'ai pas lue. C'est écrit tout petit, et j'avais de la terre dans l'œil.",
+        "reponses": [
+          {
+            "texte": "Qu'est-ce que tu épluches ?",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "emballe-c-est-pese", "etat": "jamais" },
+                { "type": "niveau", "min": 174 },
+                { "type": "quete", "quete": "defendre-son-bifteck", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Qu'est-ce que tu épluches ?",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "emballe-c-est-pese", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "defendre-son-bifteck", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Qu'est-ce que tu épluches ?",
+            "vers": "q1-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "emballe-c-est-pese", "etat": "jamais" },
+                { "type": "quete", "quete": "defendre-son-bifteck", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 174 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi planter sur un parking ?", "vers": "bavardage-1" },
+          { "texte": "Je marche entre les lignes." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Plus un sachet ! (Elle croque un radis, avec un peu de terre, pour le goût.) Ce matin, j'ai ouvert la grille du parking. Demain, j'ouvre un banc.",
+        "reponses": [
+          {
+            "texte": "Qu'est-ce que tu épluches ?",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "emballe-c-est-pese", "etat": "jamais" },
+                { "type": "niveau", "min": 174 },
+                { "type": "quete", "quete": "defendre-son-bifteck", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Qu'est-ce que tu épluches ?",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "emballe-c-est-pese", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "defendre-son-bifteck", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Qu'est-ce que tu épluches ?",
+            "vers": "q1-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "emballe-c-est-pese", "etat": "jamais" },
+                { "type": "quete", "quete": "defendre-son-bifteck", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 174 } }
+              ]
+            }
+          },
+          {
+            "texte": "C'est quoi, tous ces papiers ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "compter-pour-des-prunes", "etat": "jamais" },
+                { "type": "niveau", "min": 177 }
+              ]
+            }
+          },
+          {
+            "texte": "C'est quoi, tous ces papiers ?",
+            "vers": "q2-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "compter-pour-des-prunes", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 177 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi planter sur un parking ?", "vers": "bavardage-1" },
+          { "texte": "Je marche entre les lignes." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Regarde où tu marches : c'est semé. (Elle arrose une ligne blanche.) Oui, ça aussi. On ne sait jamais.",
+        "reponses": [
+          {
+            "texte": "Qu'est-ce que tu épluches ?",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "emballe-c-est-pese", "etat": "jamais" },
+                { "type": "niveau", "min": 174 },
+                { "type": "quete", "quete": "defendre-son-bifteck", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Qu'est-ce que tu épluches ?",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "emballe-c-est-pese", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "defendre-son-bifteck", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Qu'est-ce que tu épluches ?",
+            "vers": "q1-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "emballe-c-est-pese", "etat": "jamais" },
+                { "type": "quete", "quete": "defendre-son-bifteck", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 174 } }
+              ]
+            }
+          },
+          {
+            "texte": "C'est quoi, tous ces papiers ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "compter-pour-des-prunes", "etat": "jamais" },
+                { "type": "niveau", "min": 177 }
+              ]
+            }
+          },
+          {
+            "texte": "C'est quoi, tous ces papiers ?",
+            "vers": "q2-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "compter-pour-des-prunes", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 177 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi planter sur un parking ?", "vers": "bavardage-1" },
+          { "texte": "Je marche entre les lignes." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ade-zif.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "la-liste-de-courses", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "friches-cassees" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Un Revenant-des-Courses. Il-cherche-sa-voiture-depuis-vingt-ans. (Elle recolle une anse, sans regarder.) Il voulait bien rentrer chez lui, mais pas sans elle.",
+        "reponses": [{ "texte": "Et ses courses ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Ses surgelés commencent à s'inquiéter. Et il n'a jamais trouvé le beurre. Tiens. (Elle te donne une plaquette.) Presque-neuf. Lis-lui donc sa liste, jusqu'au bout. Moi, je ne peux pas : il renifle aux poireaux, et je me décolle.",
+        "reponses": [
+          { "texte": "Je retrouve sa voiture.", "actions": [{ "type": "accepter-quete", "quete": "la-liste-de-courses" }] },
+          { "texte": "Vingt ans ? Il a dû s'y faire." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Pas-encore-mais-bientôt. Ça sèche. (Au niveau 174.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Presque-neuf ! Cette assiette a eu deux vies. Ce vase, quatre. Le monsieur, là-bas… (Elle plisse les yeux.) Recollé une fois, après un chagrin. On ne voit pas la fente, sauf quand il chante.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Au-revoir-à-bientôt." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Qui est ce monsieur en papier, au parking ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-liste-de-courses", "etat": "jamais" },
+                { "type": "niveau", "min": 174 }
+              ]
+            }
+          },
+          {
+            "texte": "Qui est ce monsieur en papier, au parking ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-liste-de-courses", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 174 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "friches-cassees.etal" }] },
+          { "texte": "Tout est d'occasion, ici ?", "vers": "bavardage-1" },
+          { "texte": "Au-revoir-à-bientôt." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "J'ai recollé des tasses, des chaises, deux cousins fâchés. (Elle regarde vers le parking.) Lui, je ne trouve pas l'autre morceau.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "friches-cassees.etal" }] },
+          { "texte": "Tout est d'occasion, ici ?", "vers": "bavardage-1" },
+          { "texte": "Au-revoir-à-bientôt." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Avec les cartons du Contenant, on a doublé tous les murs du village. On-a-chaud-on-est-bien. (Elle tire dessus. Ça tient.)",
+        "reponses": [
+          {
+            "texte": "Qui est ce monsieur en papier, au parking ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-liste-de-courses", "etat": "jamais" },
+                { "type": "niveau", "min": 174 }
+              ]
+            }
+          },
+          {
+            "texte": "Qui est ce monsieur en papier, au parking ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-liste-de-courses", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 174 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "friches-cassees.etal" }] },
+          { "texte": "Tout est d'occasion, ici ?", "vers": "bavardage-1" },
+          { "texte": "Au-revoir-à-bientôt." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Bonjour-comment-ça-va. En un seul morceau, ça tient mieux. (Elle tire dessus.) Tu vois ? Solide.",
+        "reponses": [
+          {
+            "texte": "Qui est ce monsieur en papier, au parking ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-liste-de-courses", "etat": "jamais" },
+                { "type": "niveau", "min": 174 }
+              ]
+            }
+          },
+          {
+            "texte": "Qui est ce monsieur en papier, au parking ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-liste-de-courses", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 174 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "friches-cassees.etal" }] },
+          { "texte": "Tout est d'occasion, ici ?", "vers": "bavardage-1" },
+          { "texte": "Au-revoir-à-bientôt." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jean-seigne.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "j-enseigne-tu-enseignes", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "friches-cassees" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Depuis vingt ans. La nuit, un fruit s'allume tout seul, blanc comme un frigo vide. Je voudrais la repeindre. (Il a trois pots de rouge dans les bras.) Mais les pommes… rouge comment ?",
+        "reponses": [{ "texte": "Rouge pomme.", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Voilà ! Et c'est comment, rouge pomme ? (Il trempe son pinceau. Il le repose.) J'ai peint tellement de photos de fruits que je ne sais plus. Il m'en faudrait un vrai. Un par saison.",
+        "reponses": [
+          {
+            "texte": "Je t'apporte l'année entière.",
+            "actions": [{ "type": "accepter-quete", "quete": "j-enseigne-tu-enseignes" }]
+          },
+          { "texte": "Fais des bananes." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Plus tard. Je suis au milieu d'un E, et je ne sais pas encore quel accent. (Au niveau 175.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "La nuit, elles se rallument sans qu'on leur demande. On lit « PROMO », et on n'a plus sommeil. (Il souffle sur sa peinture.) Alors, je leur écris un nom par-dessus. Avec un nom, elles se tiennent mieux.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Vérifier que ton nom n'a pas d'accent.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Elle est éteinte, ta corbeille de fruits ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "j-enseigne-tu-enseignes", "etat": "jamais" },
+                { "type": "niveau", "min": 175 }
+              ]
+            }
+          },
+          {
+            "texte": "Elle est éteinte, ta corbeille de fruits ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "j-enseigne-tu-enseignes", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 175 } }
+              ]
+            }
+          },
+          { "texte": "Et les enseignes qui grésillent ?", "vers": "bavardage-1" },
+          { "texte": "(Vérifier que ton nom n'a pas d'accent.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "J'ai commencé par le fond. (Il l'a refait quatre fois.) C'est un gris, mais un gris qui hésite.",
+        "reponses": [
+          { "texte": "Et les enseignes qui grésillent ?", "vers": "bavardage-1" },
+          { "texte": "(Vérifier que ton nom n'a pas d'accent.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Sur le carton neuf, la peinture prend tout de suite. J'ai mis « BÔULANGERIE », et personne ne veut que je corrige. On m'a dit que ça sentait meilleur.",
+        "reponses": [
+          {
+            "texte": "Elle est éteinte, ta corbeille de fruits ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "j-enseigne-tu-enseignes", "etat": "jamais" },
+                { "type": "niveau", "min": 175 }
+              ]
+            }
+          },
+          {
+            "texte": "Elle est éteinte, ta corbeille de fruits ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "j-enseigne-tu-enseignes", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 175 } }
+              ]
+            }
+          },
+          { "texte": "Et les enseignes qui grésillent ?", "vers": "bavardage-1" },
+          { "texte": "(Vérifier que ton nom n'a pas d'accent.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "« BOÛCHERIE ». (Il recule. Il penche la tête.) Il restait de la place au-dessus du U.",
+        "reponses": [
+          {
+            "texte": "Elle est éteinte, ta corbeille de fruits ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "j-enseigne-tu-enseignes", "etat": "jamais" },
+                { "type": "niveau", "min": 175 }
+              ]
+            }
+          },
+          {
+            "texte": "Elle est éteinte, ta corbeille de fruits ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "j-enseigne-tu-enseignes", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 175 } }
+              ]
+            }
+          },
+          { "texte": "Et les enseignes qui grésillent ?", "vers": "bavardage-1" },
+          { "texte": "(Vérifier que ton nom n'a pas d'accent.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guy-chet.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "friches-cassees" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Des boîtes vides. (Il en tamponne une.) On les a posées l'une dans l'autre, pour gagner de la place. Cet hiver, un éclat de prix est tombé dessus, et la pile s'est levée. Sans prendre de numéro.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Rendre le numéro.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Couche par couche. La consigne est écrite dessus, et personne ne lit les consignes. Exemple : au papier bulle, on marche d'abord. Chaque bulle rend 1 CM, et la couche résiste moins.",
+        "reponses": [{ "texte": "Et la dernière couche ?", "vers": "bavardage-2-2" }]
+      },
+      {
+        "id": "bavardage-2-2",
+        "texte": "Gardez 2 CM et quelques Pas. (Il se penche au guichet.) Ce qu'il y a dessous ne prend pas de numéro non plus. Ça file.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Rendre le numéro.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "friches-cassees.guichet" }] },
+          { "texte": "Que rapporte-t-on, ici ?", "vers": "bavardage-1" },
+          { "texte": "Le Contenant, ça s'ouvre comment ?", "vers": "bavardage-2" },
+          { "texte": "(Rendre le numéro.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Ce matin, j'ai appelé le deux. (Il ôte sa casquette. Il la remet.) Quelqu'un s'est levé.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "friches-cassees.guichet" }] },
+          { "texte": "Que rapporte-t-on, ici ?", "vers": "bavardage-1" },
+          { "texte": "Le Contenant, ça s'ouvre comment ?", "vers": "bavardage-2" },
+          { "texte": "(Rendre le numéro.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Prenez un numéro, je vous prie. (C'est le un.) Merci. Vous me le rendrez en partant : c'est le seul.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "friches-cassees.guichet" }] },
+          { "texte": "Que rapporte-t-on, ici ?", "vers": "bavardage-1" },
+          { "texte": "Le Contenant, ça s'ouvre comment ?", "vers": "bavardage-2" },
+          { "texte": "(Rendre le numéro.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compagnon-du-tour-friches-cassees.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Une boîte, au milieu de l'herbe. Elle tousse.) Il y a quelqu'un ? … Moi, oui.",
+        "reponses": [{ "texte": "Je file." }]
+      }
+    ]
+  },
+  {
+    "id": "anne-once.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "friches-cassees" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Au magasin. Le matin, j'annonce qu'on n'ouvre pas. Le soir, j'annonce qu'on ferme. (Elle baisse la voix.) S'il n'entendait plus rien, il se croirait vide.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Ding dong !" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Je l'ai appelé trois fois, le dernier soir. « Ari Vage est attendu en salle de repos. » Mais, au quai, le haut-parleur mangeait la fin des phrases. (Un temps.) Il n'est jamais monté.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Ding dong !" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          { "texte": "À qui parles-tu, dans ce micro ?", "vers": "bavardage-1" },
+          { "texte": "Tu connais Ari Vage ?", "vers": "bavardage-2" },
+          { "texte": "Ding dong !" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Ding dong. Un petit garçon a perdu sa maman au rayon des poireaux. (Elle est radieuse.) Vous vous rendez compte ? Il y a assez de monde pour se PERDRE !",
+        "reponses": [
+          { "texte": "À qui parles-tu, dans ce micro ?", "vers": "bavardage-1" },
+          { "texte": "Tu connais Ari Vage ?", "vers": "bavardage-2" },
+          { "texte": "Ding dong !" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Ding dong. (Elle le fait avec la bouche.) Un client est entré dans le magasin. Je répète : UN client. (Elle s'écarte du micro, pour se moucher.) Bonne visite.",
+        "reponses": [
+          { "texte": "À qui parles-tu, dans ce micro ?", "vers": "bavardage-1" },
+          { "texte": "Tu connais Ari Vage ?", "vers": "bavardage-2" },
+          { "texte": "Ding dong !" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ari-vage.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "tirer-le-diable-par-la-queue", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "friches-cassees" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Mon diable. Rouge, deux roues, deux cornes. Statut : sorti sans signature. (Ses mains portent une caisse. Il n'y a pas de caisse.)",
+        "reponses": [{ "texte": "Pourquoi est-il parti ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Un diable, ça porte. Ici, il n'y a plus rien à porter depuis le dernier soir. On a crié d'en haut : « Ari Vage ! » Alors, je suis descendu au quai, attendre le camion.",
+        "reponses": [{ "texte": "… « Arrivage », ou « Ari Vage » ?", "vers": "offre-3" }]
+      },
+      {
+        "id": "offre-3",
+        "texte": "(Il ouvre la bouche. Il la referme. Un rideau de fer claque.) Question : reçue. Réponse : retardée.",
+        "reponses": [
+          {
+            "texte": "Je te ramène ton diable.",
+            "actions": [{ "type": "accepter-quete", "quete": "tirer-le-diable-par-la-queue" }]
+          },
+          { "texte": "Je repasserai avec le camion." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Demande : trop tôt. À représenter au quai ultérieurement. (Au niveau 178.)",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Moral : en transit. Genou gauche : en réparation. (Un rideau de fer claque. Il sursaute, il se recoiffe, il regarde la route.) … Fausse livraison.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Départ : enregistré." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Il te manque quelque chose ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "tirer-le-diable-par-la-queue", "etat": "jamais" },
+                { "type": "niveau", "min": 178 }
+              ]
+            }
+          },
+          {
+            "texte": "Il te manque quelque chose ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "tirer-le-diable-par-la-queue", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 178 } }
+              ]
+            }
+          },
+          { "texte": "Tout va bien ?", "vers": "bavardage-1" },
+          { "texte": "Départ : enregistré." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Diable : en cours. Camion : en cours. Moi : en cours. (Il taille son crayon. Il ne reste presque plus de crayon.)",
+        "reponses": [{ "texte": "Tout va bien ?", "vers": "bavardage-1" }, { "texte": "Départ : enregistré." }]
+      },
+      {
+        "id": "libere",
+        "texte": "Camion : ARRIVÉ ! (C'est une brouette.) Contenu : dix kilos de carottes. Emballage : (Il cherche. Il retourne la brouette. Il rayonne.) Néant !",
+        "reponses": [
+          {
+            "texte": "Il te manque quelque chose ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "tirer-le-diable-par-la-queue", "etat": "jamais" },
+                { "type": "niveau", "min": 178 }
+              ]
+            }
+          },
+          {
+            "texte": "Il te manque quelque chose ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "tirer-le-diable-par-la-queue", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 178 } }
+              ]
+            }
+          },
+          { "texte": "Tout va bien ?", "vers": "bavardage-1" },
+          { "texte": "Départ : enregistré." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Bonjour : reçu. Café : en cours d'acheminement. (Il regarde au loin, un crayon derrière l'oreille.) Camion : demain.",
+        "reponses": [
+          {
+            "texte": "Il te manque quelque chose ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "tirer-le-diable-par-la-queue", "etat": "jamais" },
+                { "type": "niveau", "min": 178 }
+              ]
+            }
+          },
+          {
+            "texte": "Il te manque quelque chose ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "tirer-le-diable-par-la-queue", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 178 } }
+              ]
+            }
+          },
+          { "texte": "Tout va bien ?", "vers": "bavardage-1" },
+          { "texte": "Départ : enregistré." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "poteau-feu.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "friches-cassees" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "(Bœuf. Une feuille morte s'arrête au bord du trottoir. Elle attend. Poireau. Elle traverse.)",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Attendre le poireau.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [{ "texte": "Il passe encore du monde ?", "vers": "bavardage-1" }, { "texte": "(Attendre le poireau.)" }]
+      },
+      {
+        "id": "libere",
+        "texte": "(Poireau. Poireau. Poireau. Une brouette passe, puis une poussette, puis un canard. Il ne veut plus arrêter personne.)",
+        "reponses": [{ "texte": "Il passe encore du monde ?", "vers": "bavardage-1" }, { "texte": "(Attendre le poireau.)" }]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Rondelle de bœuf : tu t'arrêtes. Il n'y a personne. … Rondelle de carotte. … Rondelle de poireau. Tu peux y aller.)",
+        "reponses": [{ "texte": "Il passe encore du monde ?", "vers": "bavardage-1" }, { "texte": "(Attendre le poireau.)" }]
+      }
+    ]
+  },
+  {
+    "id": "le-revenant.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Pardon, excusez-moi. Vous n'auriez pas vu une voiture ? Bleue. Ou verte. Avec des roues.",
+        "reponses": [{ "texte": "Je regarderai en partant." }]
+      }
+    ]
+  },
+  {
+    "id": "deux-revenants.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "On est revenus ensemble, cette fois. C'est elle qui conduisait. (Elle fouille dans son sac. Elle regarde les mille places.) … Elle ne sait plus où elle s'est garée.",
+        "reponses": [{ "texte": "Prenez votre temps." }]
+      }
+    ]
+  },
+  {
+    "id": "vieux-prunier.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "friches-cassees" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "libere",
+        "texte": "Trois familles ont pique-niqué sur mes places. Sans ticket. (Il en tremble de toutes ses feuilles.) J'ai rédigé trente-deux amendes. Quelle journée !",
+        "reponses": [{ "texte": "(Circuler.)" }]
+      },
+      {
+        "id": "accueil",
+        "texte": "Circulez. (Une prune roule jusqu'à ton pied. Elle est tamponnée.) Voilà : vous étiez arrêté.",
+        "reponses": [{ "texte": "(Circuler.)" }]
+      }
+    ]
+  },
+  {
+    "id": "vieille-fantomate.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "friches-cassees" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "libere",
+        "texte": "On vend de vraies tomates, au village. En août. Le reste de l'année, les gens demandent de mes nouvelles. (Elle rougit sous son drap.) C'est bien mieux que de hanter.",
+        "reponses": [{ "texte": "À cet été." }]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Elle entrouvre un cageot. Elle respire. Elle referme.) Encore là. … Quand plus personne ne se souvient d'un goût, il s'en va. Alors, je reste.",
+        "reponses": [{ "texte": "À cet été." }]
+      }
+    ]
+  },
+  {
+    "id": "le-diable.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Deux cornes dépassent de l'étagère. Elles se baissent. Elles pensent que tu ne les as pas vues.)",
+        "reponses": [{ "texte": "Je file." }]
+      }
+    ]
+  },
+  {
+    "id": "biscourt.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "J'ai perdu une miette, hier. Un moineau l'a mangée. (Il regarde à droite, à gauche. Il chuchote.) Il a dit que j'étais très bon.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Toc, toc.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [{ "texte": "Tu n'as plus peur de te casser ?", "vers": "bavardage-1" }, { "texte": "(Toc, toc.)" }]
+      },
+      {
+        "id": "accueil",
+        "texte": "Entrez, c'est ouvert ! (Il ferme.) Entrez, c'est ouvert ! (Il ferme.) … Je ne m'en lasse pas.",
+        "reponses": [{ "texte": "Tu n'as plus peur de te casser ?", "vers": "bavardage-1" }, { "texte": "(Toc, toc.)" }]
+      }
+    ]
+  }
+]

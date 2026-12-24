@@ -1,0 +1,94 @@
+[
+  {
+    "id": "rat-yons",
+    "zone": "massif-centrale",
+    "nom": "Les Rat-yons",
+    "niveau": 192,
+    "cle": "rat-cle",
+    "porte": { "carte": "massif-centrale.toit-et-moi" },
+    "salles": [
+      {
+        "carte": {
+          "id": "massif-centrale.rat-yons-1",
+          "nom": "Le Rat-yon Bricolage",
+          "pos": null,
+          "role": "salle",
+          "traits": ["grotte", "gouffre"],
+          "texte": "Des étagères à monter soi-même. Quelqu'un les a rongées en suivant la notice."
+        },
+        "groupes": [
+          ["tete-de-gondole"],
+          ["tete-de-gondole", "tete-de-gondole", "neon-neandertal", "neon-neandertal"],
+          ["tete-de-gondole", "tete-de-gondole", "neon-neandertal", "neon-neandertal", "transpalettosaure", "semoule-remorque"],
+          [
+            "tete-de-gondole",
+            "tete-de-gondole",
+            "neon-neandertal",
+            "neon-neandertal",
+            "transpalettosaure",
+            "semoule-remorque",
+            "transpalettosaure"
+          ]
+        ]
+      },
+      {
+        "carte": {
+          "id": "massif-centrale.rat-yons-2",
+          "nom": "Le Rat-yon Papeterie",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "chemin-EO"],
+          "texte": "Cent mille cahiers neufs, et pas une ligne. Dans la marge, en rouge, des petites dents ont corrigé."
+        },
+        "groupes": [
+          ["marge-arriere", "transpalettosaure"],
+          ["marge-arriere", "transpalettosaure", "transpalettosaure", "semoule-remorque"],
+          ["marge-arriere", "transpalettosaure", "transpalettosaure", "semoule-remorque", "semoule-remorque", "tete-de-gondole"],
+          [
+            "marge-arriere",
+            "transpalettosaure",
+            "transpalettosaure",
+            "semoule-remorque",
+            "semoule-remorque",
+            "tete-de-gondole",
+            "neon-neandertal"
+          ]
+        ]
+      },
+      {
+        "carte": {
+          "id": "massif-centrale.rat-yons-3",
+          "nom": "Le Rat-yon de Soleil",
+          "pos": null,
+          "role": "salle",
+          "traits": ["ruines", "cour"],
+          "texte": "Une lampe à bronzer, douze serviettes, douze rats. On te prie de ne pas rester devant."
+        },
+        "groupes": [
+          ["promo-flash", "rond-point-virgule", "semoule-remorque"],
+          ["promo-flash", "rond-point-virgule", "semoule-remorque", "cone-glace"],
+          ["promo-flash", "rond-point-virgule", "semoule-remorque", "cone-glace", "rond-point-virgule", "semoule-remorque"],
+          [
+            "promo-flash",
+            "rond-point-virgule",
+            "semoule-remorque",
+            "cone-glace",
+            "rond-point-virgule",
+            "semoule-remorque",
+            "transpalettosaure"
+          ]
+        ]
+      }
+    ],
+    "boss": "rat-co",
+    "sallesBoss": {
+      "id": "massif-centrale.rat-yons-boss",
+      "nom": "Le Trône à Roulettes",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 6982, "objets": [{ "objet": "capsule-consignee", "n": 2 }], "titre": "Chat-mpion" },
+    "texte": "Un toit d'entrepôt, une gueule de rat en chariots pliés, et dessous, des Rat-yons à perte de vue. Tout ce qui a disparu dans le Massif est rangé là, par ordre de grignotage."
+  }
+]

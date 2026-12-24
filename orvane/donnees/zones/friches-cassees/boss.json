@@ -1,0 +1,138 @@
+[
+  {
+    "id": "contenant",
+    "nom": "Le Contenant",
+    "zone": "friches-cassees",
+    "niveaux": [184, 184],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "emballage",
+    "multiplicateurs": { "victuailles": 6.2, "degats": 2 },
+    "cm": 9,
+    "pas": 4,
+    "ouverture": 0.3,
+    "rideau": 0.5,
+    "fauxFuyant": 0,
+    "conservation": { "T": 15, "F": -10 },
+    "sorts": [
+      {
+        "id": "contenant.coup-de-coin",
+        "nom": "Coup de coin",
+        "niveau": 1,
+        "element": "T",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1.1 }],
+        "texte": "Personne ne se méfie d'un coin de carton. Ton petit orteil, si.",
+        "icone": "griffes"
+      },
+      {
+        "id": "contenant.chips-de-calage",
+        "nom": "Chips de calage",
+        "niveau": 1,
+        "element": "T",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 6, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.8 }],
+        "texte": "Une poignée de polystyrène. Tu en retrouveras encore dans dix ans.",
+        "icone": "jet"
+      },
+      {
+        "id": "contenant.ce-cote-vers-le-haut",
+        "nom": "Ce côté vers le haut",
+        "niveau": 1,
+        "element": "T",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 3, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 3,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.7 }, { "type": "pousse", "cases": 2 }],
+        "texte": "Il suit la flèche. La flèche te montre du doigt.",
+        "priorite": 1.5,
+        "icone": "jet"
+      }
+    ],
+    "butin": [
+      { "objet": "huitieme-couche", "taux": 100, "n": [2, 3] },
+      { "objet": "boite-cranienne", "taux": 12 },
+      { "objet": "cape-de-film-catastrophe", "taux": 12 },
+      { "objet": "coeur-fragile", "taux": 12 },
+      { "objet": "ouvre-boite-de-nuit", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "contenant",
+    "taille": 2.8,
+    "repliques": ["Ce côté vers le haut. Non, celui-ci.", "Ouverture facile ! Enfin, c'est écrit.", "Fragile ? Qui ça, fragile ?"],
+    "texte": "Une boîte dans une boîte dans une boîte, avec des flèches qui ne sont pas d'accord entre elles. Il promet un grand contenu, et il demande surtout de garder l'emballage.",
+    "mecanique": "contenant",
+    "titre": "Beaucoup d'emballage pour pas grand-chose",
+    "affiche": "contenant",
+    "gardes": [{ "monstre": "chariognard", "n": [0, 1, 2, 3] }, { "monstre": "rideau-d-enfer", "n": [0, 1, 1, 2] }],
+    "phases": [
+      {
+        "nom": "Sept couches",
+        "annonce": "Carton, film, blister… Il y a forcément quelque chose dedans !",
+        "texte": "Chaque couche s'ouvre à sa façon : lis la consigne. Toutes les trois manches, un colis vise un artisan et tombe à la manche suivante : quitte les cases marquées."
+      },
+      {
+        "nom": "Tout ça pour ça",
+        "annonce": "Un biscuit. Un seul. Et il court !",
+        "texte": "Attrape le Biscourt : 2 CM, juste à côté de lui. Il fuit deux tours, revient au pied de sa boîte au troisième, et se remballe au quatrième."
+      }
+    ],
+    "conseils": [
+      "Le film renvoie les sorts lancés de loin : colle-toi à lui. Le polystyrène avale les coups de près : recule de deux cases. L'ordre ne change jamais.",
+      "Sur le papier bulle, marche avant de frapper : chaque bulle éclatée te donne 1 CM, et la couche te résiste moins.",
+      "Avant de déchirer l'étiquette, garde 2 CM et quelques Pas : le Biscourt tombe de ton côté. S'il file, attends-le au pied de sa boîte."
+    ],
+    "defis": [
+      {
+        "id": "encore-tiede",
+        "nom": "Encore tiède",
+        "texte": "Attrape le Biscourt avant qu'il ait fait un seul pas.",
+        "condition": { "type": "mecanique", "cle": "biscuit-chaud" }
+      },
+      {
+        "id": "pop-pop-pop",
+        "nom": "Pop, pop, pop",
+        "texte": "Fais éclater toutes les bulles de la couche de papier bulle.",
+        "condition": { "type": "mecanique", "cle": "toutes-les-bulles" }
+      },
+      {
+        "id": "rien-a-renvoyer",
+        "nom": "Rien à renvoyer",
+        "texte": "Gagne sans que le film ait renvoyé un seul sort.",
+        "condition": { "type": "mecanique", "cle": "film-muet" }
+      }
+    ]
+  }
+]

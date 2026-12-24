@@ -1,0 +1,32 @@
+[
+  {
+    "id": "pleurotes-a-chaudes-larmes",
+    "nom": "Pleurotes à chaudes larmes",
+    "metier": "cueilleur",
+    "niveau": 154,
+    "objet": "pleurote-console",
+    "dessin": "pleurotes-a-chaudes-larmes",
+    "repousse": 460,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "coup-de-veine",
+    "nom": "Coup de veine",
+    "metier": "saunier",
+    "niveau": 156,
+    "objet": "minerai-persille",
+    "dessin": "coup-de-veine",
+    "repousse": 460,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "poutre-monnaie",
+    "nom": "Poutre-monnaie",
+    "metier": "bucheron",
+    "niveau": 159,
+    "objet": "bois-de-coffre",
+    "dessin": "poutre-monnaie",
+    "repousse": 470,
+    "quantite": [1, 3]
+  }
+]

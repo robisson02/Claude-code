@@ -1,0 +1,25 @@
+[
+  {
+    "id": "massif-centrale.etal",
+    "nom": "L'étal de Dédé Stockage",
+    "articles": [
+      { "objet": "pain-des-grands-chemins" },
+      { "objet": "pain-forteresse" },
+      { "objet": "bisque-bisque-rage" },
+      { "objet": "retour-au-four" },
+      { "objet": "pain-au-chat-colat" },
+      { "objet": "soupe-ape-de-securite" },
+      { "objet": "poule-au-pot-d-echappement" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "massif-centrale.guichet",
+    "nom": "Le guichet d'Otto Matique",
+    "articles": [{ "objet": "rat-cle" }],
+    "rachete": ["ressource"]
+  }
+]

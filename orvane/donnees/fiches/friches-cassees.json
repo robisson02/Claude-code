@@ -1,0 +1,482 @@
+{
+  "zone": "friches-cassees",
+  "sousTitre": "Mille places de parking, pas une voiture, et des radis entre les lignes blanches",
+  "arrivee": "Le vent pousse un chariot vide sur un parking vide. Le chariot s'arrête à la ligne blanche, laisse passer une carotte, et repart. Des rideaux de fer claquent. Une vieille enseigne fait bzz. Elle est débranchée depuis vingt ans.",
+  "style": "friches",
+  "flancs": "friches-cassees-bitume",
+  "sbires": ["blisterique", "rupture-de-stock", "automate-de-caisse"],
+
+  "monstres": {
+    "liche-lorraine": {
+      "texte": "On l'a sortie du four il y a mille ans. Elle estime qu'il lui manquait dix minutes, et que c'est ta faute.",
+      "repliques": ["Une petite part ? Tu ne t'en relèveras pas. Moi, si."],
+      "sorts": [
+        "Croûte maudite | 3 cm, 1-4 : degats | Un morceau du bord. Personne n'en veut jamais, alors elle le lance.",
+        {
+          "sort": "Lever de lardons | 3 cm, 1-3, relance 3 : invoque | Un lardon sort du sol, très grognon, et court te coller aux chevilles. Deux au plus.",
+          "commis": { "nom": "Lardon grognon", "victuailles": 0.15, "sorts": ["Coller aux chevilles | 3 cm : degats 0.35 + retire 1 pas | Petit, salé, tenace : 1 Pas de moins. Une pichenette suffit, mais il faut la donner."] }
+        },
+        "Appareil maudit | 3 cm, 2-5, relance 3 : pose nappe rond 1 2t debut : degats 0.45 | Une nappe d'œufs battus, brûlante, pour deux tours. Qui y commence son tour y laisse des Victuailles : sors de la quiche.",
+        "Revenir en parts | 1 cm, 1-4, cible caseLibre, relance 2 : bond | Elle se coupe en huit, et se recolle jusqu'à quatre cases plus loin. Il manque toujours un morceau."
+      ]
+    },
+    "arete-toi": {
+      "degats": 1.35,
+      "texte": "Il barre le passage, les bras écartés. Enfin, les côtes. Il ne sait plus pourquoi il faut s'arrêter. Il sait seulement que c'est ici.",
+      "repliques": ["Arête-toi ! … Merci. C'était tout. Reste là."],
+      "sorts": [
+        "Coup d'arête | 3 cm : degats | De préférence entre deux dents. On y pense encore le lendemain.",
+        "Arrêt obligatoire | 2 cm, soi, relance 2 : pose nappe rond 1 2t fin : enracine 2t | Il trace un arrêt autour de lui, pour deux tours. Qui finit son tour dedans reste Enraciné au suivant. Frappe, puis va te garer ailleurs.",
+        "Noyer le poisson | 2 cm, 1-5, cible ennemi, relance 3 : aveugle 2 1t | Il t'explique. C'est long, c'est flou : pendant un tour, tu ne vises plus à plus de 2 cases. À deux cases pile, on est très bien.",
+        "En travers de la gorge | 2 cm, 2-4, relance 3 : pose nappe travers 1 2t entree : degats 0.35 + retire 1 pas | Trois cases d'arêtes en travers du chemin, pour deux tours. Y entrer pique, et coûte 1 Pas."
+      ]
+    },
+    "chariognard": {
+      "texte": "Un chariot sans maître. Il suit de loin les gens fatigués, en grinçant, au cas où ils laisseraient tomber quelque chose. Ou au cas où ils tomberaient.",
+      "repliques": ["(Grii… grii… grii…)", "Tu n'as pas l'air dans ton assiette. Je débarrasse ?"],
+      "sorts": [
+        "Coup de grille | 3 cm : degats + si blessee : degats 0.5 | Sous la moitié de tes Victuailles, il en prend moitié plus. Mange avant d'avoir faim.",
+        "Fondre sur les restes | 2 cm, 2-5, cible ennemi, relance 2 : dans-le-dos | Jusqu'à cinq cases d'élan, et il se range derrière toi. De là, il te pousse où il veut : regarde ce que tu as devant.",
+        "Mettre au panier | 3 cm, contact, relance 2 : degats 0.5 + pousse 3 | Il te ramasse et te dépose 3 cases plus loin, tout droit. S'il y a un mur avant, la livraison est plus rude."
+      ]
+    },
+    "rideau-d-enfer": {
+      "texte": "Le magasin a fermé il y a vingt ans. Lui, il ferme encore, plusieurs fois par jour, pour garder la main.",
+      "repliques": ["CLAC ! C'est FERMÉ !", "Revenez hier."],
+      "sorts": [
+        "Claquer | 3 cm : degats | De haut en bas. Attention aux doigts, et au reste.",
+        "Tirer le rideau | 2 cm, soi, relance 4, attente 1 : invulnerable 2t | Baissé jusqu'à la fin de son prochain tour : rien ne le blesse. Adresse-toi à quelqu'un d'autre, c'est affiché.",
+        "Fermeture exceptionnelle | 2 cm, contact, relance 3 : degats 0.3 + enracine 1t | Il se referme sur toi : un tour sans marcher. « Exceptionnelle », dit-il. Il le dit chaque fois.",
+        "Grincer des dents | 2 cm, soi, rond 1 sans-centre, ennemis, relance 3 : retire 1 cm | Un bruit affreux. Chacun de ses voisins perd 1 CM, et l'envie de discuter. Une case de recul, et on n'entend plus rien."
+      ]
+    },
+    "revenant-des-courses": {
+      "texte": "Il revient des courses depuis vingt ans. Il s'excuse quand il te frappe : il essayait d'ouvrir le coffre.",
+      "repliques": ["Pardon ! Excusez-moi ! Je crois que c'est ma place !"],
+      "sorts": [
+        "Petits pois en boîte | 3 cm, 1-4 : degats | Extra-fins. Extra-lourds.",
+        "Je suis garé où, déjà | 2 cm, 2-6, cible ennemi, relance 3 : echange | Il change de place avec toi, puis il s'excuse longuement. Te voilà où il était : avec ses amis.",
+        "J'ai oublié le beurre | 3 cm, 1-4, cible allie, relance 2 : soin 0.6 | Il revient sur ses pas, et rend des Victuailles à un ami. Tant qu'il a une liste, il a de quoi faire : commence par lui.",
+        "Sac percé | 2 cm, soi, relance 3 : pose nappe croix 2 2t entree : degats 0.25 + attendri 2t | Des conserves roulent en croix, sur deux cases, pour deux tours. Marcher dessus fait mal, et te laisse Attendri deux tours."
+      ]
+    },
+    "fantomate": {
+      "texte": "La dernière vraie tomate du rayon. Elle ne hante pas par méchanceté : elle voudrait qu'on se souvienne du goût.",
+      "repliques": ["Souviens-toi du mois d'août."],
+      "sorts": [
+        "Coup de soleil | 3 cm, 1-2 : degats | Il y a tout un après-midi de juillet dedans. Ça chauffe jusqu'aux oreilles.",
+        "Hanter les papilles | 2 cm, 1-5, cible ennemi, relance 3 : retire 1 cm + marque 20 2t | Le goût d'avant te revient : 1 CM de moins. Pendant deux tours, ils te visent tous, et tu prends 20 % de dégâts en plus.",
+        "Faire coulis-ser | 3 cm, 1-4 ligne, relance 3 : pose nappe ligne 3 2t entree : degats 0.35 + retire 1 pas | Quatre cases de coulis, tout droit, pour deux tours. Y entrer brûle, coûte 1 Pas, et ne part pas au lavage.",
+        "Se faire concentré | 2 cm, soi, relance 3, priorite 2 : +40% degats 2t + +2 pas 2t + marque 30 2t | Elle réduit : 40 % de dégâts et 2 Pas en plus, jusqu'à la fin de son prochain tour. Elle encaisse aussi 30 % de plus. Tape fort, ou cours vite."
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "Une grande boîte. Par le trou, on voit une boîte. Par le trou de la boîte… Bon. Ça sent le carton, et, tout au fond, un peu le beurre.",
+    "titre": "Grand Déballeur",
+    "salles": [
+      "C'est écrit « HAUT » sur les quatre murs, sur le sol et sur le plafond. Quelqu'un avait très peur de se tromper.",
+      "Du polystyrène jusqu'aux genoux. Tu avances en faisant « crouic ». Eux aussi. Au moins, on s'entend venir.",
+      "Le papier est doux, il fait tiède, et tous les coins sont arrondis. On dirait que quelqu'un a peur que tu te casses."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "T2 rideau1",
+    "pieces": {
+      "toque": "casquette uni | Si plate qu'on peut y poser un café. Évite de dire oui de la tête.",
+      "tablier": "gilet pois | Il arrête tous les coups. Les enfants, eux, n'arrêtent pas de le faire éclater.",
+      "medaille": "medaille ruban | À ne pas ouvrir avant cent ans. Dedans, il reste quelques bulles.",
+      "bague": "bague broderie | Ô couvercle, mon couvercle ! On lit le poème au fond, quand on a tout léché.",
+      "ceinture": "ceinture rayures | Facile à mettre. Pour l'ôter, prévoir un ami et un mur.",
+      "sabots": "sabots bouton | Quatre roulettes, dont une qui n'est pas d'accord."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "F2 ouverture1",
+    "coup": "Faire l'ouverture | Un quart de tour à gauche, et la soirée commence.",
+    "pieces": {
+      "toque": "casque uni | Toutes tes idées, rangées par taille. La plus petite, au fond, ne veut pas sortir.",
+      "tablier": "cape uni | Transparente, étirable, et toujours collée à elle-même au pire moment.",
+      "medaille": "broche ruban | « Manipuler avec soin. » C'est écrit des deux côtés, et ça vaut pour les deux.",
+      "outil": "Il n'ouvre pas avant vingt-deux heures. Et pas en sabots."
+    }
+  },
+  "compagnon": { "profil": "victuailles2 savoirFaire1", "texte": "Il porte tout, et il ne se plaint de rien. Il ne montre les cornes que dans les escaliers." },
+
+  "objets": {
+    "part-d-ombre": "Coupée en huit, servie froide. Recompte : il y en a neuf.",
+    "arete-de-bus": "Rien n'y passe jamais. Mais il y a un banc.",
+    "roue-de-secousse": "À garder dans le coffre, pour les jours où tout irait trop bien.",
+    "fer-meture-definitive": "Elle a déjà rouvert deux fois.",
+    "commission-oubliee": "Tu savais bien que tu oubliais quelque chose. C'était ça.",
+    "gout-d-avant": "On ferme les yeux, et on a sept ans, un short, et le menton qui coule.",
+    "huitieme-couche": "On croyait qu'il y en avait sept. Elle aussi.",
+    "prune-majoree": "Si tu ne la cueilles pas sous quinze jours, elle triple.",
+    "zinc-de-comptoir": "On s'y accoude, et on a tout de suite un avis sur tout.",
+    "planche-de-salut": "Elle t'a sauvé une fois. Elle en parle à toutes les autres planches.",
+    "cle-en-kit": "Un anneau, un paneton, six vis, et une notice où un petit bonhomme a l'air bien trop content."
+  },
+  "nouveaux": [
+    "quete | Panier des quatre saisons | panier #C8321F #8DB05A | Quatre fruits, une année entière. Ça ne pèse presque rien.",
+    "quete | Prunes sans rancune | baies #5E3A78 #B9A8CC | Douze, et pas un papier avec. Ça lui a coûté.",
+    "pain | Pain-toufle | On le retrouve toujours sous un meuble. Encore tiède, et jamais par deux.",
+    "soupe | Velouté de feu vert | Du poireau, de la crème, et on redémarre.",
+    "plat | Radis-moi tout | donne maitre | Poêlé au beurre, avec ses fanes. Il ne sait pas garder un secret.",
+    "bague | Bague d'ouverture facile | E2 ouverture1, allure anneau uni | Tu tires un petit coup, et c'est la bague qui vient.",
+    "outil ciseau | Ciseau rare | T2 coupDeMaitre1 | Il ne découpe que des fenêtres. On en voit très peu, et toujours au printemps."
+  ],
+
+  "pnj": {
+    "mere-fermeboutique": {
+      "accueil": "Regarde où tu marches : c'est semé. (Elle arrose une ligne blanche.) Oui, ça aussi. On ne sait jamais.",
+      "libere": "Plus un sachet ! (Elle croque un radis, avec un peu de terre, pour le goût.) Ce matin, j'ai ouvert la grille du parking. Demain, j'ouvre un banc.",
+      "bavardages": [
+        ["Pourquoi planter sur un parking ?", ["J'ai vu fermer la poissonnerie. J'ai vu fermer les casseroles. Le dernier soir, quelqu'un a éteint. Et là, dans une fente du bitume, il y avait un pissenlit.", "> Et alors ?", "(Elle hausse ses épaules en terre cuite.) Lui, il ouvrait."]]
+      ],
+      "adieu": "Je marche entre les lignes."
+    },
+    "ade-zif": {
+      "accueil": "Bonjour-comment-ça-va. En un seul morceau, ça tient mieux. (Elle tire dessus.) Tu vois ? Solide.",
+      "libere": "Avec les cartons du Contenant, on a doublé tous les murs du village. On-a-chaud-on-est-bien. (Elle tire dessus. Ça tient.)",
+      "bavardages": [
+        ["Tout est d'occasion, ici ?", "Presque-neuf ! Cette assiette a eu deux vies. Ce vase, quatre. Le monsieur, là-bas… (Elle plisse les yeux.) Recollé une fois, après un chagrin. On ne voit pas la fente, sauf quand il chante."]
+      ],
+      "adieu": "Au-revoir-à-bientôt."
+    },
+    "jean-seigne": {
+      "accueil": "« BOÛCHERIE ». (Il recule. Il penche la tête.) Il restait de la place au-dessus du U.",
+      "libere": "Sur le carton neuf, la peinture prend tout de suite. J'ai mis « BÔULANGERIE », et personne ne veut que je corrige. On m'a dit que ça sentait meilleur.",
+      "bavardages": [
+        ["Et les enseignes qui grésillent ?", "La nuit, elles se rallument sans qu'on leur demande. On lit « PROMO », et on n'a plus sommeil. (Il souffle sur sa peinture.) Alors, je leur écris un nom par-dessus. Avec un nom, elles se tiennent mieux."]
+      ],
+      "adieu": "(Vérifier que ton nom n'a pas d'accent.)"
+    },
+    "guy-chet": {
+      "accueil": "Prenez un numéro, je vous prie. (C'est le un.) Merci. Vous me le rendrez en partant : c'est le seul.",
+      "libere": "Ce matin, j'ai appelé le deux. (Il ôte sa casquette. Il la remet.) Quelqu'un s'est levé.",
+      "bavardages": [
+        ["Que rapporte-t-on, ici ?", "Des boîtes vides. (Il en tamponne une.) On les a posées l'une dans l'autre, pour gagner de la place. Cet hiver, un éclat de prix est tombé dessus, et la pile s'est levée. Sans prendre de numéro."],
+        ["Le Contenant, ça s'ouvre comment ?", ["Couche par couche. La consigne est écrite dessus, et personne ne lit les consignes. Exemple : au papier bulle, on marche d'abord. Chaque bulle rend 1 CM, et la couche résiste moins.", "> Et la dernière couche ?", "Gardez 2 CM et quelques Pas. (Il se penche au guichet.) Ce qu'il y a dessous ne prend pas de numéro non plus. Ça file."]]
+      ],
+      "adieu": "(Rendre le numéro.)"
+    },
+    "compagnon-du-tour": { "carte": "grande-surface", "quand": "quete chapitre encours e2", "accueil": "(Une boîte, au milieu de l'herbe. Elle tousse.) Il y a quelqu'un ? … Moi, oui." },
+    "anne-once": {
+      "nom": "Anne Once", "titre": "voix du magasin", "carte": "dernier-rayon", "dessin": "fromagicien f",
+      "accueil": "Ding dong. (Elle le fait avec la bouche.) Un client est entré dans le magasin. Je répète : UN client. (Elle s'écarte du micro, pour se moucher.) Bonne visite.",
+      "libere": "Ding dong. Un petit garçon a perdu sa maman au rayon des poireaux. (Elle est radieuse.) Vous vous rendez compte ? Il y a assez de monde pour se PERDRE !",
+      "bavardages": [
+        ["À qui parles-tu, dans ce micro ?", "Au magasin. Le matin, j'annonce qu'on n'ouvre pas. Le soir, j'annonce qu'on ferme. (Elle baisse la voix.) S'il n'entendait plus rien, il se croirait vide."],
+        ["Tu connais Ari Vage ?", "Je l'ai appelé trois fois, le dernier soir. « Ari Vage est attendu en salle de repos. » Mais, au quai, le haut-parleur mangeait la fin des phrases. (Un temps.) Il n'est jamais monté."]
+      ],
+      "adieu": "Ding dong !"
+    },
+    "ari-vage": {
+      "nom": "Ari Vage", "titre": "seul au quai numéro trois", "carte": "galere-marchande", "dessin": "bouchevalier h",
+      "accueil": "Bonjour : reçu. Café : en cours d'acheminement. (Il regarde au loin, un crayon derrière l'oreille.) Camion : demain.",
+      "libere": "Camion : ARRIVÉ ! (C'est une brouette.) Contenu : dix kilos de carottes. Emballage : (Il cherche. Il retourne la brouette. Il rayonne.) Néant !",
+      "bavardages": [
+        ["Tout va bien ?", "Moral : en transit. Genou gauche : en réparation. (Un rideau de fer claque. Il sursaute, il se recoiffe, il regarde la route.) … Fausse livraison."]
+      ],
+      "adieu": "Départ : enregistré."
+    },
+    "poteau-feu": {
+      "nom": "Le Poteau-Feu", "titre": "bœuf, carotte, poireau", "carte": "plein-de-vide", "dessin": "friches-cassees-poteau-feu",
+      "accueil": "(Rondelle de bœuf : tu t'arrêtes. Il n'y a personne. … Rondelle de carotte. … Rondelle de poireau. Tu peux y aller.)",
+      "libere": "(Poireau. Poireau. Poireau. Une brouette passe, puis une poussette, puis un canard. Il ne veut plus arrêter personne.)",
+      "bavardages": [
+        ["Il passe encore du monde ?", "(Bœuf. Une feuille morte s'arrête au bord du trottoir. Elle attend. Poireau. Elle traverse.)"]
+      ],
+      "adieu": "(Attendre le poireau.)"
+    },
+    "le-revenant": {
+      "nom": "Un Revenant-des-Courses", "titre": "cherche sa voiture", "carte": "parking-aux-prunes", "dessin": "revenant-des-courses", "quand": "non quete la-liste-de-courses faite",
+      "accueil": "Pardon, excusez-moi. Vous n'auriez pas vu une voiture ? Bleue. Ou verte. Avec des roues.",
+      "adieu": "Je regarderai en partant."
+    },
+    "deux-revenants": {
+      "nom": "Deux Revenants", "titre": "un sac chacun", "carte": "parking-aux-prunes", "dessin": "revenant-des-courses", "quand": "quete la-liste-de-courses faite",
+      "accueil": "On est revenus ensemble, cette fois. C'est elle qui conduisait. (Elle fouille dans son sac. Elle regarde les mille places.) … Elle ne sait plus où elle s'est garée.",
+      "adieu": "Prenez votre temps."
+    },
+    "vieux-prunier": {
+      "nom": "Le Vieux Prunier", "titre": "verbalise encore", "carte": "parking-aux-prunes", "dessin": "steppe-tartare-arbre-a-caprices",
+      "accueil": "Circulez. (Une prune roule jusqu'à ton pied. Elle est tamponnée.) Voilà : vous étiez arrêté.",
+      "libere": "Trois familles ont pique-niqué sur mes places. Sans ticket. (Il en tremble de toutes ses feuilles.) J'ai rédigé trente-deux amendes. Quelle journée !",
+      "adieu": "(Circuler.)"
+    },
+    "vieille-fantomate": {
+      "nom": "Une très vieille Fantomate", "titre": "se souvient du goût", "carte": "terrain-vague-a-l-ame", "dessin": "fantomate",
+      "accueil": "(Elle entrouvre un cageot. Elle respire. Elle referme.) Encore là. … Quand plus personne ne se souvient d'un goût, il s'en va. Alors, je reste.",
+      "libere": "On vend de vraies tomates, au village. En août. Le reste de l'année, les gens demandent de mes nouvelles. (Elle rougit sous son drap.) C'est bien mieux que de hanter.",
+      "adieu": "À cet été."
+    },
+    "le-diable": {
+      "nom": "Deux cornes rouges", "titre": "derrière l'étagère", "carte": "dernier-rayon", "dessin": "bon-petit-diable", "quand": "quete tirer-le-diable-par-la-queue encours e2",
+      "accueil": "(Deux cornes dépassent de l'étagère. Elles se baissent. Elles pensent que tu ne les as pas vues.)"
+    },
+    "biscourt": {
+      "nom": "Biscourt", "titre": "a une adresse", "carte": "carton-pate", "dessin": "petit-biscuit", "quand": "quete chapitre faite",
+      "accueil": "Entrez, c'est ouvert ! (Il ferme.) Entrez, c'est ouvert ! (Il ferme.) … Je ne m'en lasse pas.",
+      "bavardages": [
+        ["Tu n'as plus peur de te casser ?", "J'ai perdu une miette, hier. Un moineau l'a mangée. (Il regarde à droite, à gauche. Il chuchote.) Il a dit que j'étais très bon."]
+      ],
+      "adieu": "(Toc, toc.)"
+    }
+  },
+
+  "chapitre": {
+    "resume": "Une grande boîte passe la nuit dans les Friches, et elle emballe tout ce qui pousse. Elle a peur que ça s'abîme. Mère Fermeboutique, elle, a surtout peur que ça s'ennuie.",
+    "offre": [
+      "> Qu'est-ce que tu épluches ?",
+      "Mes radis. (Elle ôte un carton. Dessous, un film. Dessous, un sachet. Dessous, un radis, très gêné.) Quelqu'un me les a emballés cette nuit. Un par un. J'en ai deux cents.",
+      "> Qui emballe un radis ?",
+      "Le Contenant. Une grande boîte, avec des boîtes dedans. Il a peur que les choses s'abîment, alors il les range. Les radis, l'arrosoir, la brouette. (Un paquet miaule.) … Ça, c'est le chat.",
+      "> (Déballer le chat.)",
+      "Un radis qui ne voit plus le jour, il devient tout blanc, puis tout mou. Moi, j'ai vu tout fermer, ici. Alors, chaque matin, j'ouvre un sillon. (Elle s'essuie les mains.) Au parking, il a mis les pruniers sous carton. Tu as de bons ongles ?",
+      "> J'ai de très bons ongles.", "> Je trouve ça pratique, le sachet."
+    ],
+    "tot": "Reviens un peu plus tard. Ce matin, j'ouvre la terre, et elle est dure.",
+    "encours": "Le chat est ressorti de son paquet. Il est déjà dans une autre boîte. (Elle lève les yeux au ciel.) Lui, c'est par plaisir.",
+    "etapes": [
+      { "faire": ["visiter parking-aux-prunes", "tuer chariognard x2"], "texte": "Au Parking aux Prunes, cinq arbres sont sous carton, ficelés comme des rôtis. Les déballer, et chasser deux Chariognards qui attendent les restes." },
+      { "faire": "parler compagnon-du-tour", "texte": "À La Grande Surface, une boîte appelle au secours, très poliment. L'ouvrir. Ouvrir celle qui est dedans.",
+        "dit": [
+          "(Tu ouvres la boîte. Dedans, une boîte. Dedans, une boîte. Dedans, le Compagnon du Tour, plié en huit, un nœud sur la tête.) Oh ! On est arrivés ?",
+          "> Qu'est-ce que tu fais là-dedans ?",
+          "J'ai demandé mon chemin à un grand monsieur en carton. Il m'a dit : « C'est pour offrir ? » J'ai répondu oui. Pour être poli.",
+          "> Tu n'as pas essayé de sortir ?",
+          "Si ! J'ai lancé mon sabot. Le film me l'a renvoyé en pleine figure. Je me suis collé contre lui pour lui parler, et là, il a cédé tout de suite ! Derrière, il y avait du polystyrène.",
+          "> Et le polystyrène ?",
+          "De près, il avale tous les coups. Il aurait fallu reculer de deux cases pour taper. (Il montre la boîte. Elle fait une case et demie.) Alors, j'ai fait la sieste.",
+          "> (Lui ôter son nœud.)",
+          "(Bzz. Au-dessus de vous, une vieille enseigne s'allume : une poire, blanche, toute froide. Elle s'éteint.) Ça les prend la nuit, une par une. Elles ne sont même pas branchées. J'ai collé l'oreille au sol : quelqu'un les rallume, d'en dessous.",
+          "> L'Élé-Clair…",
+          "Moi, je vais en haut. C'est écrit ! « HAUT », avec une flèche ! (Il serre son bout de carton contre lui.) Vingt-cinq pays que je me perds, et enfin, on m'indique le chemin. C'est au Massif, c'est tout droit, et j'ai presque fini mon tour !",
+          "> Regarde où tu mets les…",
+          "(Il part, le nez en l'air. Il met un pied dans une boîte, puis l'autre. Le couvercle se rabat. La boîte s'éloigne en trottinant.)",
+          "> (Elle va dans la bonne direction. C'est la première fois.)"
+        ] },
+      { "faire": ["visiter dernier-rayon", "tuer rideau-d-enfer"], "texte": "Au Dernier Rayon, relever un Rideau-d'Enfer. Derrière, une flèche montre le haut. La suivante montre un autre haut. Les suivre toutes les deux, en penchant la tête." },
+      { "faire": "parler anne-once", "texte": "Au Dernier Rayon, tout le monde s'est assis, et tout le monde se tait. Demander pourquoi à Anne Once. Tout bas.",
+        "dit": [
+          "(Deux Revenants, une Liche, un Chariognard, assis en rang, la tête levée. Personne ne se bat.) Ding dong. Le soleil est attendu au rayon du fond, dans un instant. Il restera une minute.",
+          "> (T'asseoir. Le chariot se pousse un peu.)",
+          "(Ça commence par un fil. Le fil s'élargit. Il descend entre deux étagères vides, et elles deviennent dorées. La Liche ferme les yeux.)",
+          "> (Fermer les yeux aussi.)",
+          "(Il passe sur tes mains, et s'arrête au bout du rayon, sur un carré de sol tout propre. La place d'une boîte.) Là, c'était lui. Le dernier soir, un tout petit a sorti le nez du carton. Il m'a dit : « Bonsoir, je suis un petit b… »",
+          "> Un petit quoi ?",
+          "Quelqu'un a refermé la boîte. Pour qu'il ne se casse pas. (Elle serre son micro.) Et puis on a remis une boîte autour. Et encore une autre. Cet hiver, tout ça s'est levé, et c'est parti vers le Retour-à-l'Emballeur.",
+          "> Il est encore dedans ?",
+          "Je l'appelle tous les soirs. (Le soleil s'en va. Chacun se lève, sans un bruit.) Ding dong. Un petit est attendu à l'accueil. … On me dit que c'est beaucoup d'emballage pour pas grand-chose. Pas grand-chose, c'est QUELQU'UN.",
+          "> (Suivre les flèches. Vite.)"
+        ] },
+      { "faire": "parler guy-chet", "texte": "Au Retour-à-l'Emballeur, prendre un numéro et attendre son tour. Puis monter la Clé en kit de Guy Chet, sans qu'il reste une seule vis.",
+        "dit": [
+          "Prenez un numéro, je vous prie. (Tu prends le un.) Merci de patienter. (Il regarde la salle. Il n'y a que toi.) J'appelle le ZÉRO !",
+          "> … Je suis le un.",
+          "Je vois bien. Mais il y a un ordre. (Il attend le zéro. Il l'attend longtemps, par correction.) Tant pis pour lui. Le UN !",
+          "> C'est moi !",
+          "Félicitations. Une Clé en kit : un anneau, un paneton, six vis, une notice. À monter sur place. Il ne doit rien rester.",
+          ">! (Suivre la notice.) | (Le petit bonhomme du dessin sourit, alors tu souris. Une heure plus tard, tu as une étagère. Elle est très belle.) | (Démonter l'étagère.)",
+          "> (Ranger la notice. Réfléchir.)",
+          ">! (Demander de l'aide.) | Il faut reprendre un numéro. (Tu le reprends. C'est le un. Il se lève, et il appelle le zéro.) | (Rendre le numéro. Se débrouiller.)",
+          "(L'anneau, le paneton, cinq vis. Ça tourne. Il en reste une. Vous la regardez tous les deux.) … Il ne doit rien rester.",
+          "> (Chercher le trou. Partout.)",
+          "(Il prend la vis. Il sort de son guichet, pour la première fois en vingt ans. Au-dessus, un écriteau pend par un coin. Il le redresse. Il visse. « OUVERT ».) … Elle était à moi.",
+          "> (Prendre la clé.) {donner cle-en-kit}"
+        ] },
+      { "faire": "donjon", "texte": "Entrer dans la Boîte dans la Boîte, et éplucher le Contenant jusqu'à la dernière couche. Doucement, sur la fin : quelqu'un attend depuis vingt ans qu'on ouvre." }
+    ],
+    "rendue": [
+      "(Au bout du sillon, un grand carton à plat. Dessus, un tout petit biscuit. Il ne court plus. Il tient le carton par un coin.) Il ne veut pas le lâcher. Je lui ai proposé une soucoupe.",
+      "> La boîte est vide. Il est libre.",
+      "Pour toi, elle est vide. Lui, il a grandi dedans. (Elle s'accroupit, tout son pot craque.) Et elle, elle a eu peur pour lui pendant vingt ans. Elle ne savait faire que ça : une couche de plus. … J'ai fait pareil avec un citronnier.",
+      "> On la remonte ?",
+      "(Un peu de ficelle, quatre coins. La boîte se tient debout, au milieu des radis. Elle tremble. Mère Fermeboutique sort ses ciseaux.) Chut, ma belle. Ça ne fait pas mal. (Elle découpe un petit carré.)",
+      "> (Tenir la boîte.)",
+      "(Le soir entre par le carré. Le biscuit y passe la tête. Il regarde le parking, les radis tout nus, le ciel.) Une boîte, c'est fermé. Avec une fenêtre, c'est une maison.",
+      "> (Écouter. Au loin, un micro qu'on allume.)",
+      "« Ding dong. Un petit biscuit est attendu… » (Ça grésille. Quelqu'un se mouche, très près du micro.) « … Non. Pardon. Il est chez lui. »",
+      "> (Regarder ailleurs, très fort.)",
+      "(Il est rentré. Il ressort. Il accroche son étiquette à la porte, bien droite : « OUVERTURE FACILE ». Et, pour une fois, c'est vrai.)",
+      "> (Frapper, pour voir.)"
+    ]
+  },
+  "secondaires": [
+    {
+      "niveau": 178,
+      "offre": [
+        "> Elle est éteinte, ta corbeille de fruits ?",
+        "Depuis vingt ans. La nuit, un fruit s'allume tout seul, blanc comme un frigo vide. Je voudrais la repeindre. (Il a trois pots de rouge dans les bras.) Mais les pommes… rouge comment ?",
+        "> Rouge pomme.",
+        "Voilà ! Et c'est comment, rouge pomme ? (Il trempe son pinceau. Il le repose.) J'ai peint tellement de photos de fruits que je ne sais plus. Il m'en faudrait un vrai. Un par saison.",
+        "> Je t'apporte l'année entière.", "> Fais des bananes."
+      ],
+      "tot": "Plus tard. Je suis au milieu d'un E, et je ne sais pas encore quel accent.",
+      "encours": "J'ai commencé par le fond. (Il l'a refait quatre fois.) C'est un gris, mais un gris qui hésite.",
+      "etapes": [
+        { "faire": "parler vieille-fantomate", "texte": "Au Terrain Vague-à-l'Âme, une très vieille Fantomate garde quatre cageots. Elle ne donne ses fruits qu'à ceux qui les reconnaissent. Les yeux fermés.",
+          "dit": [
+            "(Une énorme tomate, sous un drap de papier. Quatre cageots couverts.) Ferme les yeux. Ouvre la bouche. Et dis-moi QUAND on est.",
+            "> (Fermer les yeux. Goûter.)",
+            "(C'est tiède. Ça a poussé contre un mur, et quelqu'un a crié « Pas avant le dîner ! ») Alors ? Quand est-on ?",
+            ">! On est mardi. | (Un silence de tomate.) Tu as mâché avec la tête. Recommence avec le reste. | (Mâcher avec le reste.)",
+            "> En juin. C'est une fraise.",
+            "Juin… (Sa voix tremble un peu.) Et maintenant ? (Ça craque. C'est froid. Ça sent le grenier, la paille, et l'armoire de quelqu'un que tu aimais bien.)",
+            "> En janvier. Une pomme qu'on a gardée.",
+            ">! En janvier. Un navet. | Un navet. (Elle attend, le temps que tu aies honte.) Un navet n'a jamais senti la grand-mère. | (Reprendre une bouchée.)",
+            "On les rangeait sans qu'elles se touchent. (Elle pousse les quatre cageots vers toi.) Prends. Un fruit, s'il n'y a personne pour dire quand il est, ce n'est qu'une boule.",
+            "> Et toi, la tomate ? Tu es un fruit ?",
+            "(Elle devient encore plus rouge. C'était difficile.) … On ne me l'avait jamais demandé gentiment.",
+            "> (L'embrasser sur la joue. Août.) {donner panier-des-quatre-saisons}"
+          ] },
+        { "faire": "rapporter panier-des-quatre-saisons a jean-seigne", "texte": "Rapporter le panier à Jean Seigne, et tenir l'échelle pendant qu'il hésite. Prévoir l'après-midi.",
+          "dit": [
+            "(Il est en haut de l'échelle, toi en bas. Entre vous, une pomme, une vraie.) Rouge. Mais avec du jaune, là. Et un petit point. Je le fais, le petit point ?",
+            "> Fais-le.",
+            "(Il le fait. Il descend. Il recule. Il remonte. Il l'efface. L'ombre de l'échelle a fait le tour de l'échelle.) … Je le refais ?",
+            ">! (Secouer l'échelle.) | (Il fait les raisins d'un seul coup, en criant. Ce sont les plus beaux raisins du monde.) … Mais le petit point ? | (Arrêter de secouer.)",
+            "> (Croquer la pomme.)",
+            "Tu as mangé le MODÈLE ! (Il regarde le trognon. Il regarde l'enseigne.) Alors… je ne peux plus comparer. (Son pinceau retombe.) Mais alors, c'est FINI !",
+            "> (S'asseoir dans l'herbe avec lui.)",
+            "(La nuit vient. Bzz. Un tube s'allume, blanc, tout froid. Seulement, maintenant, il y a du rouge devant. Ça fait une lumière de cuisine, le soir, vue de la route.)",
+            "> Elle est belle, ta Nature-Morte.",
+            "Morte ? (Il remonte. Il barre le mot. Il réfléchit. Il ajoute quelque chose.) « NÂTURE ». … Il restait de la place.",
+            "> (Tenir l'échelle. Il repense au petit point.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 177,
+      "offre": [
+        "> Qui est ce monsieur en papier, au parking ?",
+        "Un Revenant-des-Courses. Il-cherche-sa-voiture-depuis-vingt-ans. (Elle recolle une anse, sans regarder.) Il voulait bien rentrer chez lui, mais pas sans elle.",
+        "> Et ses courses ?",
+        "Ses surgelés commencent à s'inquiéter. Et il n'a jamais trouvé le beurre. Tiens. (Elle te donne une plaquette.) Presque-neuf. Lis-lui donc sa liste, jusqu'au bout. Moi, je ne peux pas : il renifle aux poireaux, et je me décolle.",
+        "> Je retrouve sa voiture.", "> Vingt ans ? Il a dû s'y faire."
+      ],
+      "tot": "Pas-encore-mais-bientôt. Ça sèche.",
+      "encours": "J'ai recollé des tasses, des chaises, deux cousins fâchés. (Elle regarde vers le parking.) Lui, je ne trouve pas l'autre morceau.",
+      "etapes": [
+        { "faire": "parler poteau-feu", "texte": "Au Plein de Vide, interroger le Poteau-Feu : il a vu passer tout le monde. Poireau, c'est oui. Bœuf, c'est non. Carotte, c'est délicat.",
+          "dit": [
+            "(Il est au bœuf. Vingt ans de carrefour, et personne ne lui a jamais posé une question. Il clignote un peu. C'est l'émotion.)",
+            ">! Sa voiture était bleue ? | (Bœuf.) | (Pas bleue.)",
+            ">! Elle était verte ? | (Bœuf.) | (Pas verte non plus.)",
+            "> Il avait une voiture, au moins ?",
+            "(Carotte. Carotte. … Carotte. Il cherche ses mots, et il n'en a que trois.)",
+            "> Ce jour-là, il est passé ici en voiture ?",
+            "(BŒUF. Puis, tout en bas du poteau, une petite lampe que personne n'allume jamais : un bonhomme en persil. Il marche.)",
+            "> … (Regarder le bonhomme marcher.)"
+          ] },
+        { "faire": "parler le-revenant", "texte": "Au Parking aux Prunes, lire sa liste au Revenant. Jusqu'au bout, cette fois. Personne n'est jamais allé plus loin que les poireaux.",
+          "dit": [
+            "Pardon, excusez-moi. Vous êtes garé là ? Non ? Moi non plus. (Au fond de ses sacs, quelque chose goutte, sans se plaindre.)",
+            "> On va lire votre liste. « Des œufs. Du pain. »",
+            "Je les ai. (Il vérifie. Il revérifie.)",
+            "> « Des poireaux. »",
+            "C'est là. J'ai levé la tête des poireaux, et je ne savais plus où elle était garée. (Ses mains de papier se froissent.) La suite, je n'ai jamais eu le cœur.",
+            "> « Du beurre. » (Sortir la plaquette.)",
+            "Oh. (Il la range tout au fond, contre les surgelés. Ça ne goutte plus.) … C'est fini ?",
+            "> Il y a un mot, au dos.",
+            "(Ce n'est pas son écriture. Il la reconnaît avant de lire. Il te rend la feuille : ses yeux sont devenus trop ronds.) Lisez, vous. S'il vous plaît.",
+            "> « Je garde la voiture. Rentre à pied, il fait beau. »",
+            "… À pied ? (Il soulève un pied, pour voir. Il le repose. Il se met à rire : on dirait un sac qu'on défroisse.) Et c'est tout ?",
+            "> « Prends ton temps. »",
+            "Ça, je l'ai PRIS ! (Il s'en va tout droit, entre les lignes blanches. Au bout du parking, il se retourne, et il agite un poireau.)",
+            "> (Agiter la liste. Longtemps.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 180,
+      "offre": [
+        "> C'est quoi, tous ces papiers ?",
+        "Des prunes. Douze. (Elle les a piquées sur un bâton, contre les oiseaux.) Stationnement prolongé. De carottes.",
+        "> Elles sont garées là depuis quand ?",
+        "Depuis mars. Ça ne se déplace pas beaucoup, une carotte. C'est le vieux prunier. Il n'a plus de voitures, alors il se fait la main sur mes légumes.",
+        "> On peut les faire sauter ?",
+        "Sauter, mijoter, du moment qu'il y a du sucre. Seulement, ma bassine à confiture est tombée au Fond-de-Commerce, et il y a des arêtes assises dedans.",
+        "> Je ramène la bassine.", "> Déplace les carottes."
+      ],
+      "encours": "La douzième, je ne l'ai pas lue. C'est écrit tout petit, et j'avais de la terre dans l'œil.",
+      "etapes": [
+        { "faire": ["visiter fond-de-commerce", "tuer arete-toi x2"], "texte": "Au Fond-de-Commerce, faire sortir deux Arête-toi de la bassine à confiture. Ils soutiennent que c'est un arrêt de bus." },
+        { "faire": "parler vieux-prunier", "texte": "Au Parking aux Prunes, relire les douze amendes devant celui qui les a écrites. Rester debout : assis, c'est du stationnement.",
+          "dit": [
+            "Arrêt devant un arbre : trois prunes. (Un papier te tombe sur le nez.) Six, si vous comptez discuter.",
+            "> « Un. Carotte garée de travers. »",
+            "Je maintiens.",
+            "> « Quatre. Garée de travers, mais bonne mine. »",
+            "(Une feuille se détache, toute seule.) C'est une simple observation.",
+            "> « Neuf. Elle a pris des fanes. Penser à arroser. »",
+            "Il ne pleuvait pas ! Il fallait bien que quelqu'un le SIGNALE.",
+            "> « Douze. Toujours là. Merci. »",
+            "(Le vent traverse les mille places vides.) … Les voitures, ça restait une heure. Deux, le samedi. Jamais personne n'était resté jusqu'à l'été.",
+            ">! Je peux payer pour elles ? | (Il te met une prune. Pour tentative de politesse.) | (La glisser dans ta poche.)",
+            "> Et si elles se garaient plus près de vous ?",
+            "(Il ne répond pas. Il secoue ses branches, une seule fois. Douze prunes te tombent dans les bras. Pas un papier avec.) C'est pour la confiture. Circulez. … Pas trop vite.",
+            "> (Circuler très lentement.) {donner prunes-sans-rancune}"
+          ] },
+        { "faire": "rapporter prunes-sans-rancune a mere-fermeboutique", "texte": "Rapporter les prunes à Mère Fermeboutique, et trancher la question : sautées, ou mijotées ?",
+          "dit": [
+            "(La bassine est sur le feu. Elle sent encore un peu la marée.) Alors, ces prunes ? Sautées, ou mijotées ?",
+            "> Sautées !", "> Mijotées !",
+            "Bon choix. (Elle fait exactement ce qu'elle avait prévu.) Remue, toi, au lieu de conseiller.",
+            "> Tu devrais lire la douzième.",
+            "(Elle la lit. Elle s'essuie les mains. Elle la relit. Puis elle retire les papiers du bâton, un par un, et les range dans sa poche, avec les radis.) … Demain matin, j'ouvre un rang de carottes. Au pied du prunier.",
+            "> Il va être content.",
+            "Attends. (Elle goûte. Elle rajoute du sucre.) Je les plante en DOUBLE file.",
+            "> (Lécher la cuillère.)"
+          ] }
+      ]
+    },
+    {
+      "titre": "Tirer le diable par la queue", "donneur": "ari-vage", "niveau": 181,
+      "resume": "Ari Vage attend un camion depuis vingt ans. Son diable, lui, s'est lassé : il est parti sans bon de sortie. Pour l'attraper, il faut quelque chose à porter, et trois bons coups de queue.",
+      "offre": [
+        "> Il te manque quelque chose ?",
+        "Mon diable. Rouge, deux roues, deux cornes. Statut : sorti sans signature. (Ses mains portent une caisse. Il n'y a pas de caisse.)",
+        "> Pourquoi est-il parti ?",
+        "Un diable, ça porte. Ici, il n'y a plus rien à porter depuis le dernier soir. On a crié d'en haut : « Ari Vage ! » Alors, je suis descendu au quai, attendre le camion.",
+        "> … « Arrivage », ou « Ari Vage » ?",
+        "(Il ouvre la bouche. Il la referme. Un rideau de fer claque.) Question : reçue. Réponse : retardée.",
+        "> Je te ramène ton diable.", "> Je repasserai avec le camion."
+      ],
+      "tot": "Demande : trop tôt. À représenter au quai ultérieurement.",
+      "encours": "Diable : en cours. Camion : en cours. Moi : en cours. (Il taille son crayon. Il ne reste presque plus de crayon.)",
+      "etapes": [
+        { "faire": ["visiter terrain-vague-a-l-ame", "tuer liche-lorraine x2"], "texte": "Pour appâter un diable, il faut une caisse. Deux Liches-Lorraines sont assises sur la dernière. Les faire se lever, puis passer au Terrain Vague-à-l'Âme : il y a des traces de roues." },
+        { "faire": "parler le-diable", "texte": "Derrière Le Dernier Rayon, poser la caisse bien en vue, et tirer le diable par la queue. Trois fois. Rester sur le côté.",
+          "dit": [
+            "(Deux cornes rouges dépassent. Elles voient la caisse. Un petit tour de roue. Encore un.)",
+            "> (Tirer la queue.)",
+            "(Il démarre. Toi aussi. Vous visitez le rayon des casseroles, puis les casseroles. Un !)",
+            ">! (Se mettre devant.) | (Il te passe dessus, puis il revient voir si ça va, et il te repasse dessus.) | (Se mettre derrière.)",
+            "> (Tirer encore, sans lâcher.)",
+            "(Il tourne autour de toi. Tu tournes autour de lui. On ne sait plus qui tire qui, et la caisse compte les tours. Deux !)",
+            "> (Tirer une dernière fois. Tout doucement.)",
+            "(Il s'arrête. Il glisse sa pelle sous la caisse. Il la soulève. Tout son châssis se redresse, et ses deux roues se mettent à ronronner.)",
+            "> Trois. On rentre ?"
+          ] },
+        { "faire": "parler ari-vage", "texte": "Ramener la caisse et le diable à La Galère-Marchande. Marcher derrière. Au passage, lire l'étiquette de la caisse.",
+          "dit": [
+            "(Il voit le diable. Il voit la caisse. Il lâche son crayon.) … Une livraison. C'est une LIVRAISON ! Expéditeur ?",
+            "> « Toute l'équipe. En haut. »",
+            "Destinataire ?",
+            "> « Ari Vage. »",
+            "(Il ouvre. C'est un pot. Un gros pot de grès, fermé à la cire, avec un mot.) « On t'a appelé trois fois. On t'a gardé ta part. »",
+            "> C'est ton pot de départ.",
+            "Du confit. (Il soulève le couvercle, tout doucement.) Ça se garde. … Alors, ce n'était pas un camion. C'était moi, qu'on appelait.",
+            "> Goûte.",
+            "(Il goûte. Pour la première fois, il tourne le dos à la route.) Reçu. (Il s'essuie les yeux avec le bon de livraison.) Le diable, emmène-le. Il a besoin de rouler. Moi : arrivé.",
+            "> (Attraper les cornes. Il piaffe.) {donner bon-petit-diable}"
+          ] }
+      ]
+    }
+  ],
+  "succes": { "liberee": "Emballé, c'est déballé", "bestiaire": "Le rayon des revenants", "cartes": "Tour de parking", "panoplie": "Tiré du tiroir", "quetes": "Pas grand-chose, c'est quelqu'un" }
+}

@@ -1,0 +1,410 @@
+[
+  {
+    "id": "cuir-de-haut-vol",
+    "nom": "Cuir de haut vol",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 173,
+    "prix": 490,
+    "texte": "On en fait des sacs qui ne touchent jamais le sol. Il faut courir après, mais quelle ligne.",
+    "icone": { "forme": "cuir", "couleurs": ["#8A5A3A", "#EADBC4"] }
+  },
+  {
+    "id": "ongle-incarne",
+    "nom": "Ongle incarné",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 173,
+    "prix": 490,
+    "texte": "Dans une vie antérieure, c'était un autre ongle. Il en garde quelque chose.",
+    "icone": { "forme": "griffe", "couleurs": ["#E8D6B8", "#B4483C"] }
+  },
+  {
+    "id": "langue-bien-pendue",
+    "nom": "Langue bien pendue",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 173,
+    "prix": 490,
+    "texte": "Elle sèche au crochet depuis lundi. Elle n'a pas fini sa phrase.",
+    "icone": { "forme": "viande-tranche", "couleurs": ["#B4483C", "#F0DCC8"] }
+  },
+  {
+    "id": "filet-garni",
+    "nom": "Filet garni",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 173,
+    "prix": 490,
+    "texte": "Un jambon, une bouteille, trois algues. C'est le gros lot de la marée.",
+    "icone": { "forme": "toile", "couleurs": ["#C8B48A", "#B4483C"] }
+  },
+  {
+    "id": "corne-de-brume",
+    "nom": "Corne de brume",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 173,
+    "prix": 490,
+    "texte": "On souffle dedans pour savoir où est la côte. La côte répond : « Meuh. »",
+    "icone": { "forme": "corne", "couleurs": ["#D9C7A4", "#5A3A28"] }
+  },
+  {
+    "id": "jambe-de-boeuf",
+    "nom": "Jambe de bœuf",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 176,
+    "prix": 1520,
+    "texte": "Le Capitaine en a une pour la mer, une pour le parquet, et une pour la soupe.",
+    "icone": { "forme": "os", "couleurs": ["#EADCC0", "#7A4A2B"] }
+  },
+  {
+    "id": "moutarde-tres-a-l-ancienne",
+    "nom": "Moutarde très à l'ancienne",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 176,
+    "prix": 3000,
+    "texte": "Avant elle, on mangeait sa saucisse en silence.",
+    "icone": { "forme": "confiture-pot", "couleurs": ["#D9A21B", "#7A5A12"] }
+  },
+  {
+    "id": "merlan-ficele",
+    "nom": "Merlan ficelé",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 170,
+    "prix": 240,
+    "texte": "Il arrive déjà ficelé. On n'ose plus lui demander pourquoi.",
+    "icone": { "forme": "nageoire", "couleurs": ["#B9C4CC", "#B4483C"] }
+  },
+  {
+    "id": "graine-d-eternuement",
+    "nom": "Graine d'éternuement",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 172,
+    "prix": 240,
+    "texte": "Une, ça va. Deux, ça v… ça va… Ah. Non.",
+    "icone": { "forme": "graines", "couleurs": ["#D9A21B", "#6F7A2A"] }
+  },
+  {
+    "id": "botte-de-foin-gras",
+    "nom": "Botte de foin-gras",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 173,
+    "prix": 250,
+    "texte": "Sur un toast, avec une figue. Les vaches te laisseront la figue.",
+    "icone": { "forme": "epis", "couleurs": ["#C9B45A", "#6FA04A"] }
+  },
+  {
+    "id": "sel-bien-leche",
+    "nom": "Sel bien léché",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 175,
+    "prix": 250,
+    "texte": "Poli à la main ? Non. Ne pose pas la question suivante.",
+    "icone": { "forme": "sel-cristal", "couleurs": ["#DDE3E6", "#E3C79A"] }
+  },
+  {
+    "id": "cle-a-corned-beef",
+    "nom": "Clé à corned-beef",
+    "type": "cle",
+    "niveau": 175,
+    "prix": 2500,
+    "texte": "On l'accroche au bord, et on tourne. Toute la falaise vient avec.",
+    "icone": { "forme": "cle", "couleurs": ["#6FA04A", "#5A241F"] }
+  },
+  {
+    "id": "chapeau-a-large-bord-de-mer",
+    "nom": "Chapeau à large bord de mer",
+    "type": "equipement",
+    "niveau": 175,
+    "prix": 10000,
+    "texte": "On y pose un verre à gauche, une serviette à droite. Pour saluer, il faut tout débarrasser.",
+    "icone": { "forme": "chapeau", "couleurs": ["#B4483C", "#F0DCC8"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "S": [67, 103], "ouverture": [169, 259], "levure": [17, 26] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-cow-boeuf",
+      "apparence": { "forme": "chapeau", "couleurs": ["#B4483C", "#F0DCC8"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "la-grande-bavette",
+    "nom": "La Grande bavette",
+    "type": "equipement",
+    "niveau": 176,
+    "prix": 10100,
+    "texte": "Pour manger salement, mais avec beaucoup de tenue.",
+    "icone": { "forme": "tablier", "couleurs": ["#B4483C", "#F0DCC8"], "motif": "vichy" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "S": [68, 104], "ouverture": [170, 260], "victuailles": [170, 260] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-cow-boeuf",
+      "apparence": { "forme": "tablier", "couleurs": ["#B4483C", "#F0DCC8"], "motif": "vichy" }
+    }
+  },
+  {
+    "id": "medaille-d-aloyaute",
+    "nom": "Médaille d'aloyauté",
+    "type": "equipement",
+    "niveau": 174,
+    "prix": 9900,
+    "texte": "Remise à ceux qui n'ont jamais dit de mal du rôti. Même tiède. Même le lundi.",
+    "icone": { "forme": "medaille", "couleurs": ["#B4483C", "#F0DCC8"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "S": [67, 103], "ouverture": [168, 257], "coupDeMaitre": [4, 6] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-cow-boeuf"
+    }
+  },
+  {
+    "id": "anneau-de-mufle",
+    "nom": "Anneau de mufle",
+    "type": "equipement",
+    "niveau": 172,
+    "prix": 9700,
+    "texte": "Il se porte au doigt. On a essayé ailleurs, et on a éternué.",
+    "icone": { "forme": "anneau", "couleurs": ["#B4483C", "#F0DCC8"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "S": [99, 153], "ouverture": [166, 254] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-cow-boeuf"
+    }
+  },
+  {
+    "id": "ceinture-tour-de-rein",
+    "nom": "Ceinture tour-de-rein",
+    "type": "equipement",
+    "niveau": 171,
+    "prix": 9700,
+    "texte": "Elle tient le dos, le pantalon, et la conversation, surtout quand il va pleuvoir.",
+    "icone": { "forme": "ceinture", "couleurs": ["#B4483C", "#F0DCC8"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "S": [66, 101], "ouverture": [165, 253], "conservationS": [11, 17] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-cow-boeuf",
+      "apparence": { "forme": "ceinture", "couleurs": ["#B4483C", "#F0DCC8"], "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "santi-gras",
+    "nom": "Santi-gras",
+    "type": "equipement",
+    "niveau": 170,
+    "prix": 9600,
+    "texte": "Elles marquent le pas. Elles marquent aussi le parquet.",
+    "icone": { "forme": "bottes", "couleurs": ["#B4483C", "#F0DCC8"], "motif": "broderie" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "S": [36, 55], "ouverture": [89, 136], "fauxFuyant": [6, 9], "pas": [1, 1] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-cow-boeuf",
+      "apparence": { "forme": "bottes", "couleurs": ["#B4483C", "#F0DCC8"], "motif": "broderie" }
+    }
+  },
+  {
+    "id": "le-couvercle-chef",
+    "nom": "Le Couvercle-chef",
+    "type": "equipement",
+    "niveau": 176,
+    "prix": 15200,
+    "texte": "S'il résiste, passe-toi la tête sous l'eau chaude, et tourne.",
+    "icone": { "forme": "casque", "couleurs": ["#D9A21B", "#8C8F92"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "F": [74, 113], "coupDeMaitre": [5, 7], "levure": [18, 28] },
+      "qualite": "boss",
+      "panoplie": "panoplie-extra-fort",
+      "apparence": { "forme": "casque", "couleurs": ["#D9A21B", "#8C8F92"], "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "plastron-de-gres-ou-de-force",
+    "nom": "Plastron de grès ou de force",
+    "type": "equipement",
+    "niveau": 176,
+    "prix": 15200,
+    "texte": "Vingt kilos de poterie. On y entre de gré, on en sort à trois.",
+    "icone": { "forme": "plastron", "couleurs": ["#D9A21B", "#8C8F92"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "F": [74, 113], "coupDeMaitre": [5, 7], "victuailles": [185, 284] },
+      "qualite": "boss",
+      "panoplie": "panoplie-extra-fort",
+      "apparence": { "forme": "plastron", "couleurs": ["#D9A21B", "#8C8F92"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "la-larme-a-l-oeil",
+    "nom": "La Larme à l'œil",
+    "type": "equipement",
+    "niveau": 176,
+    "prix": 15200,
+    "texte": "« Ce n'est rien, c'est la moutarde. » On le dit à tout le monde. Des fois, c'est vrai.",
+    "icone": { "forme": "collier", "couleurs": ["#D9A21B", "#8C8F92"], "ornement": "epingle" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "F": [40, 62], "coupDeMaitre": [5, 8], "cm": [1, 1] },
+      "qualite": "boss",
+      "panoplie": "panoplie-extra-fort"
+    }
+  },
+  {
+    "id": "la-legitime-defense",
+    "nom": "La Légitime Défense",
+    "type": "equipement",
+    "niveau": 176,
+    "prix": 15200,
+    "texte": "Un grand coup de cuillère, et c'est toujours l'autre qui avait commencé.",
+    "icone": { "forme": "louche", "couleurs": ["#D9A21B", "#8C8F92"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "F": [111, 170], "coupDeMaitre": [5, 7] },
+      "qualite": "boss",
+      "panoplie": "panoplie-extra-fort",
+      "apparence": { "forme": "louche", "couleurs": ["#D9A21B", "#8C8F92"] },
+      "outil": {
+        "famille": "louche",
+        "attaque": {
+          "id": "la-legitime-defense.defense-d-entrer",
+          "nom": "Défense d'entrer",
+          "emplacement": 0,
+          "niveau": 176,
+          "element": "F",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "F", "puissance": 2.25 }],
+          "texte": "Ça fait mal, et pourtant, c'était écrit dessus."
+        }
+      }
+    }
+  },
+  {
+    "id": "charolais-a-voile",
+    "nom": "Charolais-à-voile",
+    "type": "equipement",
+    "niveau": 172,
+    "prix": 7300,
+    "texte": "Au repos, il rumine. Par grand vent, il rumine penché.",
+    "icone": { "forme": "monture", "couleurs": ["#6FA04A", "#B4483C"] },
+    "equipement": {
+      "emplacement": "monture",
+      "stats": { "ouverture": [201, 308], "fauxFuyant": [7, 10] },
+      "qualite": "soigne",
+      "monture": { "dessin": "charolais-a-voile", "vitesse": 1.6 }
+    }
+  },
+  {
+    "id": "heure-du-the",
+    "nom": "Heure du thé",
+    "texte": "Elle fume encore. Elle dure soixante minutes, dont trois pour les biscuits.",
+    "type": "quete",
+    "niveau": 171,
+    "prix": 0,
+    "icone": { "forme": "tasse", "couleurs": ["#F0DCC8", "#B4483C"] }
+  },
+  {
+    "id": "pain-de-mer",
+    "nom": "Pain de mer",
+    "texte": "On y trempe un orteil, on dit qu'il est froid, et on finit par y aller tout entier.",
+    "type": "consommable",
+    "niveau": 170,
+    "prix": 290,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#F0DCC8", "#F3E0BE"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 260 }], "parCombat": 3 }
+  },
+  {
+    "id": "pot-au-feu-de-detresse",
+    "nom": "Pot-au-feu de détresse",
+    "texte": "On l'allume en cas de naufrage. Les secours arrivent tout de suite, avec des bols.",
+    "type": "consommable",
+    "niveau": 172,
+    "prix": 490,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#6FA04A", "#F0DCC8"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 1080 }] }
+  },
+  {
+    "id": "pave-dans-la-mer",
+    "nom": "Pavé dans la mer",
+    "texte": "Ça éclabousse toute la table, et on en parle jusqu'au dessert.",
+    "type": "consommable",
+    "niveau": 174,
+    "prix": 990,
+    "icone": { "forme": "tarte", "couleurs": ["#F0DCC8", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "degatsPct", "valeur": 6, "minutes": 12 }] }
+  },
+  {
+    "id": "boudin-de-sauvetage",
+    "nom": "Boudin de sauvetage",
+    "type": "equipement",
+    "niveau": 171,
+    "prix": 7200,
+    "texte": "On le gonfle, on le serre, on attend les secours. Surtout, ne pas le griller avant.",
+    "icone": { "forme": "ceinture", "couleurs": ["#6FA04A", "#F0DCC8"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "T": [60, 92], "victuailles": [150, 230], "conservationT": [10, 15] },
+      "qualite": "soigne",
+      "apparence": { "forme": "ceinture", "couleurs": ["#6FA04A", "#F0DCC8"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "pique-assiette",
+    "nom": "Pique-assiette",
+    "type": "equipement",
+    "niveau": 173,
+    "prix": 7400,
+    "texte": "Un très long manche, et trois petites dents. Il mange chez toi sans entrer.",
+    "icone": { "forme": "harpon", "couleurs": ["#6FA04A", "#F0DCC8"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "C": [91, 139], "rideau": [10, 15] },
+      "qualite": "soigne",
+      "apparence": { "forme": "harpon", "couleurs": ["#6FA04A", "#F0DCC8"] },
+      "outil": {
+        "famille": "harpon",
+        "attaque": {
+          "id": "pique-assiette.coup-de-harpon",
+          "nom": "Coup de harpon",
+          "emplacement": 0,
+          "niveau": 173,
+          "element": "C",
+          "cm": 4,
+          "rayon": { "min": 2, "max": 5, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "C", "puissance": 2.05 }],
+          "texte": "Il part, il pique, il revient."
+        }
+      }
+    }
+  }
+]

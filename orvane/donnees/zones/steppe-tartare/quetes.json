@@ -1,0 +1,195 @@
+[
+  {
+    "id": "qui-l-eut-cru",
+    "nom": "Qui l'eût cru ?",
+    "type": "principale",
+    "zone": "steppe-tartare",
+    "niveau": 137,
+    "donneur": "grand-khanape",
+    "prealables": [{ "type": "quete", "quete": "quand-ca-bout-tu-baisses", "etat": "faite" }],
+    "resume": "Tous les soirs, dans la steppe, il y a un dîner à gagner. Alors on ne garde plus les bêtes, on n'allume plus les feux : on remplit un bulletin, et on attend. Personne n'a dîné depuis un an.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Dans les Hautes-Herbes de Provence, trois Yackourts broutent le thym et se croient en promenade. Deux Loups-des-Steaks se croient au restaurant. Détromper les loups.",
+        "objectifs": [
+          { "type": "visiter", "carte": "steppe-tartare.hautes-herbes-de-provence" },
+          { "type": "tuer", "monstre": "loup-des-steaks", "n": 2 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Ramener les trois Yackourts à Natacha Lote, sur la Route de la Sauce. Marcher devant : derrière, ça glisse.",
+        "objectifs": [{ "type": "parler", "pnj": "natacha-lote" }],
+        "dialogue": "qui-l-eut-cru.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rattraper Michel Stroganoff à Samarviande, et lire enfin son message. Il court depuis le Bayou. Il se serait bien dépêché, mais il y avait des poêles.",
+        "objectifs": [{ "type": "parler", "pnj": "michel-stroganoff" }],
+        "dialogue": "qui-l-eut-cru.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "À L'Œuf-au-Plat-Pays, attendre le coucher du jaune à côté d'Ella Coque. Il dure deux heures. Apporter de quoi s'asseoir, et rien à faire.",
+        "objectifs": [{ "type": "parler", "pnj": "ella-coque" }],
+        "dialogue": "qui-l-eut-cru.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Au Concours-de-Circonstances, demander un Mot-clé à Maître Rumsteck. Il est quelque part dans le règlement. Ne pas s'asseoir : c'est là qu'on s'endort.",
+        "objectifs": [{ "type": "parler", "pnj": "maitre-rumsteck" }],
+        "dialogue": "qui-l-eut-cru.e5"
+      },
+      {
+        "id": "e6",
+        "texte": "Traverser la Salle des Jeux-Concours, et laisser le Casse-Rhino se casser le nez tout seul. Il fonce toujours tout droit : prévoir un rocher, et ne pas rester devant.",
+        "objectifs": [{ "type": "donjon", "donjon": "salle-des-jeux-concours" }]
+      },
+      {
+        "id": "e7",
+        "texte": "Retourne voir le Grand Khanapé.",
+        "objectifs": [{ "type": "parler", "pnj": "grand-khanape" }],
+        "dialogue": "qui-l-eut-cru.e7"
+      }
+    ],
+    "recompenses": {
+      "xp": 423650,
+      "ble": 10950,
+      "choix": [
+        { "objet": "chapkaviar", "n": 1 },
+        { "objet": "collier-de-boeuf", "n": 1 },
+        { "objet": "bottes-de-persil", "n": 1 }
+      ]
+    },
+    "chapitre": 20
+  },
+  {
+    "id": "monter-a-cru",
+    "nom": "Monter à cru",
+    "type": "secondaire",
+    "zone": "steppe-tartare",
+    "niveau": 138,
+    "donneur": "natacha-lote",
+    "prealables": [],
+    "resume": "Le dernier Yackourt de Natacha Lote n'a jamais été monté, et il fond de contrariété dès qu'on le brusque. Reste sur son dos jusqu'au soir, sans selle, sans cuillère et sans confiture.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Câpre-Horn, faire connaissance avec le dernier Yackourt de Natacha Lote. Ne rien brusquer. Ranger tout ce qui ressemble à une cuillère.",
+        "objectifs": [{ "type": "parler", "pnj": "yackourt-sauvage" }],
+        "dialogue": "monter-a-cru.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Rester sur son dos jusqu'au soir, et le laisser choisir la route : les Mouillettes-Levées, L'Œuf-au-Plat-Pays, Oulan-Batavia. Ce n'est pas la plus courte. C'est celle des fleurs.",
+        "objectifs": [
+          { "type": "visiter", "carte": "steppe-tartare.mouillettes-levees" },
+          { "type": "visiter", "carte": "steppe-tartare.oeuf-au-plat-pays" },
+          { "type": "visiter", "carte": "steppe-tartare.oulan-batavia" }
+        ]
+      },
+      {
+        "id": "e3",
+        "texte": "Le soir tombe sur la Route de la Sauce. Descendre du Yackourt sans se presser, et constater que personne n'a fondu.",
+        "objectifs": [{ "type": "parler", "pnj": "natacha-lote" }],
+        "dialogue": "monter-a-cru.e3"
+      }
+    ],
+    "recompenses": { "xp": 115550, "ble": 2950, "objets": [{ "objet": "toast-bien-portant", "n": 3 }] }
+  },
+  {
+    "id": "regarde-de-tous-tes-oeufs",
+    "nom": "Regarde de tous tes œufs",
+    "type": "secondaire",
+    "zone": "steppe-tartare",
+    "niveau": 141,
+    "donneur": "michel-stroganoff",
+    "prealables": [],
+    "resume": "Chaque matin, un cavalier jaune et blanc double Michel Stroganoff sans même lui dire bonjour. Poste-toi à l'aube sur la Route de la Sauce, ouvre l'œil et coupe la route à l'Œuf-à-Cheval.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "À l'aube, sur la Route de la Sauce, se mettre en travers du chemin de l'Œuf-à-Cheval. Il ne freine pas. Il va falloir l'arrêter quand même.",
+        "objectifs": [{ "type": "tuer", "monstre": "oeuf-a-cheval", "n": 1 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Aider le cavalier à se relever. Le cheval d'abord. Puis lui demander pourquoi il ne dit jamais bonjour.",
+        "objectifs": [{ "type": "parler", "pnj": "cavalier-jaune" }],
+        "dialogue": "regarde-de-tous-tes-oeufs.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter la gamelle à Michel Stroganoff, à Samarviande. Ne pas l'ouvrir en route. Ne pas la renifler non plus.",
+        "objectifs": [{ "type": "rapporter", "objet": "gamelle-de-michel", "n": 1, "a": "michel-stroganoff" }],
+        "dialogue": "regarde-de-tous-tes-oeufs.e3"
+      }
+    ],
+    "recompenses": { "xp": 115550, "ble": 2950, "objets": [{ "objet": "soupe-hunnique", "n": 2 }] }
+  },
+  {
+    "id": "bande-de-cornichons",
+    "nom": "Bande de cornichons !",
+    "type": "secondaire",
+    "zone": "steppe-tartare",
+    "niveau": 140,
+    "donneur": "taras-boulgour",
+    "prealables": [],
+    "resume": "Les Corni-chiens ont creusé leur terrier juste sous l'étal de Taras Boulgour, et ses bocaux se vident par le fond. Fais signer la paix aux deux camps, puis rends les couvercles : ils s'en servaient de tambours.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Le terrier commence sous l'étal et finit aux Mouillettes-Levées, beaucoup plus loin que prévu. Deux Chevaux-de-frisée en bouchent la sortie. Ils ne se pousseront pas d'eux-mêmes.",
+        "objectifs": [
+          { "type": "visiter", "carte": "steppe-tartare.mouillettes-levees" },
+          { "type": "tuer", "monstre": "cheval-de-frisee", "n": 2 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Entre les mouillettes, trente Corni-chiens au garde-à-vous, et douze tambours très bien astiqués. Demander le chef. Proposer la paix.",
+        "objectifs": [{ "type": "parler", "pnj": "chef-corni-chien" }],
+        "dialogue": "bande-de-cornichons.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rendre les douze couvercles à Taras Boulgour. Il en est aux trois mille neuf cents. Entrer sans bruit, poser sans bruit, ressortir sans bruit.",
+        "objectifs": [{ "type": "rapporter", "objet": "pile-de-couvercles", "n": 1, "a": "taras-boulgour" }],
+        "dialogue": "bande-de-cornichons.e3"
+      }
+    ],
+    "recompenses": { "xp": 115550, "ble": 2950, "objets": [{ "objet": "steak-ou-double", "n": 2 }] }
+  },
+  {
+    "id": "perdu-de-dos",
+    "nom": "Perdu de dos",
+    "type": "secondaire",
+    "zone": "steppe-tartare",
+    "niveau": 143,
+    "donneur": "jacques-pot",
+    "prealables": [],
+    "resume": "Après quatre cent onze défaites, Jacques Pot a gagné quelque chose : une nappe pour deux. Il ne connaît qu'une personne à inviter, et il ne l'a jamais vue que de dos.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Pour savoir ce que devient quelqu'un, demander à ceux qui parlent de tout le monde. Les Persils-fleurs poussent aux Collines du Haché-Menu. Tendre l'oreille.",
+        "objectifs": [{ "type": "parler", "pnj": "persil-fleur" }],
+        "dialogue": "perdu-de-dos.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Dans les Hautes-Herbes de Provence, chercher un carré tondu, une chaise, un gâteau, et le chignon qui va avec.",
+        "objectifs": [{ "type": "parler", "pnj": "marjo-laine" }],
+        "dialogue": "perdu-de-dos.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Retourner au Concours-de-Circonstances, et répéter à Jacques Pot, mot pour mot : « Je lui garde la place. »",
+        "objectifs": [{ "type": "parler", "pnj": "jacques-pot" }],
+        "dialogue": "perdu-de-dos.e3"
+      }
+    ],
+    "recompenses": { "xp": 115550, "ble": 2950, "objets": [{ "objet": "toast-bien-portant", "n": 3 }] }
+  }
+]

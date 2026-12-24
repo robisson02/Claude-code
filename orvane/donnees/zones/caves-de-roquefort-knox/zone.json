@@ -1,0 +1,205 @@
+{
+  "id": "caves-de-roquefort-knox",
+  "nom": "Les Caves de Roquefort-Knox",
+  "sousTitre": "Mille ans d'affinage, trois murailles, et une odeur de peinture fraîche",
+  "niveaux": [153, 160],
+  "bloc": [0, 2],
+  "biome": {
+    "palette": {
+      "dominante": "#3B5563",
+      "appui": "#8FB3A9",
+      "accent": "#D9A441",
+      "ciel": ["#141C2B", "#2E4552"],
+      "ombre": "#10161F"
+    },
+    "sols": {
+      "base": "caves-de-roquefort-knox-roche",
+      "secondaires": ["caves-de-roquefort-knox-mycelium"],
+      "chemin": "caves-de-roquefort-knox-dalles-blindees"
+    },
+    "flancs": "ardoise",
+    "decors": [
+      { "id": "caves-de-roquefort-knox-stalagmiette", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 1.8 },
+      { "id": "caves-de-roquefort-knox-bleus-de-travail", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.6 },
+      { "id": "caves-de-roquefort-knox-beurre-en-barre", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1 },
+      { "id": "caves-de-roquefort-knox-petits-gris-mine", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
+      { "id": "caves-de-roquefort-knox-sous-au-sol", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
+      { "id": "caves-de-roquefort-knox-maison-a-double-tour", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.6 },
+      { "id": "caves-de-roquefort-knox-reverbleu", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.8 },
+      { "id": "caves-de-roquefort-knox-pied-de-porte", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.8 },
+      { "id": "caves-de-roquefort-knox-coffre-fourme", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.4 }
+    ],
+    "lumiere": { "jour": "#D5E0EA", "soir": "#C2CFE0", "nuit": "#8C9CC0" },
+    "style": "caves"
+  },
+  "cartes": [
+    {
+      "id": "caves-de-roquefort-knox.petit-creux",
+      "nom": "Le Petit Creux",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["grotte", "rochers"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Une grotte de rien du tout, où l'on a toujours faim vers onze heures."
+    },
+    {
+      "id": "caves-de-roquefort-knox.courant-d-ail",
+      "nom": "Le Courant d'Ail",
+      "pos": [1, 0],
+      "role": "sauvage",
+      "traits": ["grotte", "chemin-EO"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un long couloir où sèchent des milliers de tresses : le vent y passe, et l'on ne vous parle plus que de loin."
+    },
+    {
+      "id": "caves-de-roquefort-knox.goutte-a-gout",
+      "nom": "Le Goutte-à-Goût",
+      "pos": [2, 0],
+      "role": "sauvage",
+      "traits": ["grotte", "lac"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Une goutte toutes les six secondes depuis mille ans : on commence tout juste à sentir la noisette."
+    },
+    {
+      "id": "caves-de-roquefort-knox.planche-a-billets",
+      "nom": "La Planche à Billets",
+      "pos": [0, 1],
+      "role": "sauvage",
+      "traits": ["grotte", "pont", "gouffre"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "Une planche à fromages longue comme un pont, qu'on traverse en posant un pied devant l'autre et un morceau de côté."
+    },
+    {
+      "id": "caves-de-roquefort-knox.fort-mage",
+      "nom": "Fort-Mage",
+      "pos": [1, 1],
+      "role": "village",
+      "traits": ["place", "etals", "mur"],
+      "texte": "Le village des affineurs, avec ses trois murailles, ses deux ponts-levis et sa seule odeur."
+    },
+    {
+      "id": "caves-de-roquefort-knox.gouffre-financier",
+      "nom": "Le Gouffre Financier",
+      "pos": [2, 1],
+      "role": "sauvage",
+      "traits": ["gouffre", "grotte", "falaise-S"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Tout ce qu'on y met disparaît : les pièces, les bonnes idées et une fois, une brouette."
+    },
+    {
+      "id": "caves-de-roquefort-knox.rue-des-sosie-ssons",
+      "nom": "La Rue des Sosie-ssons",
+      "pos": [0, 2],
+      "role": "entree-donjon",
+      "traits": ["grotte", "chemin-NS", "place"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "Vingt petites boutiques, toutes pareilles ; la vingt et unième aussi, mais celle-là, c'est la porte."
+    },
+    {
+      "id": "caves-de-roquefort-knox.chambre-forte-en-gout",
+      "nom": "La Chambre-Forte-en-Goût",
+      "pos": [1, 2],
+      "role": "remarquable",
+      "traits": ["grotte", "cour", "mur"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "La réserve de Blé d'Orvane dort ici, dans un coffre si bien affiné qu'on ne l'ouvre qu'avec du pain."
+    },
+    {
+      "id": "caves-de-roquefort-knox.cave-qui-se-rebiffe",
+      "nom": "La Cave qui se Rebiffe",
+      "pos": [2, 2],
+      "role": "sauvage",
+      "traits": ["grotte", "ruines", "mur"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "La dernière galerie sans boutique : on y a entassé des tonneaux en travers, et on y chante faux exprès."
+    }
+  ],
+  "passages": [],
+  "monstres": ["stalac-tomme", "chauve-saucisse", "mimolette-mitraillette", "coffre-fort-en-gueule", "cepe-tique"],
+  "rares": ["escarmagot"],
+  "groupes": [
+    { "composition": ["stalac-tomme", "mimolette-mitraillette", "cepe-tique"], "poids": 3 },
+    { "composition": ["chauve-saucisse", "coffre-fort-en-gueule"], "poids": 3 },
+    { "composition": ["stalac-tomme", "stalac-tomme", "cepe-tique"], "poids": 3 },
+    { "composition": ["chauve-saucisse", "chauve-saucisse"], "poids": 3 },
+    { "composition": ["stalac-tomme", "mimolette-mitraillette", "mimolette-mitraillette"], "poids": 3 },
+    { "composition": ["stalac-tomme", "stalac-tomme", "chauve-saucisse"], "poids": 3 },
+    {
+      "composition": [
+        "coffre-fort-en-gueule",
+        "coffre-fort-en-gueule",
+        "coffre-fort-en-gueule",
+        "coffre-fort-en-gueule",
+        "cepe-tique"
+      ],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": [
+        "chauve-saucisse",
+        "mimolette-mitraillette",
+        "mimolette-mitraillette",
+        "mimolette-mitraillette",
+        "cepe-tique"
+      ],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    { "composition": ["stalac-tomme", "cepe-tique", "cepe-tique", "cepe-tique", "cepe-tique"], "poids": 3, "brigadeMin": 2 },
+    {
+      "composition": [
+        "chauve-saucisse",
+        "chauve-saucisse",
+        "mimolette-mitraillette",
+        "coffre-fort-en-gueule",
+        "coffre-fort-en-gueule",
+        "coffre-fort-en-gueule"
+      ],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": [
+        "stalac-tomme",
+        "chauve-saucisse",
+        "mimolette-mitraillette",
+        "mimolette-mitraillette",
+        "mimolette-mitraillette",
+        "cepe-tique"
+      ],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": [
+        "stalac-tomme",
+        "chauve-saucisse",
+        "coffre-fort-en-gueule",
+        "coffre-fort-en-gueule",
+        "coffre-fort-en-gueule",
+        "coffre-fort-en-gueule"
+      ],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    {
+      "composition": ["chauve-saucisse", "chauve-saucisse", "chauve-saucisse", "chauve-saucisse", "cepe-tique", "cepe-tique"],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "pleurotes-a-chaudes-larmes", "densite": 3 },
+    { "ressource": "coup-de-veine", "densite": 3 },
+    { "ressource": "poutre-monnaie", "densite": 3 },
+    { "ressource": "champ-de-mais", "densite": 1.5 },
+    { "ressource": "buisson-de-poivre-rose", "densite": 0.5 },
+    { "ressource": "roche-de-sucre", "densite": 0.5 },
+    { "ressource": "reglisse-sauvage", "densite": 0.5 }
+  ],
+  "donjons": ["franchignonniere"],
+  "musique": "pays-sombre",
+  "texteArrivee": "Il fait frais, ça goutte, et les bleus luisent sur leurs étagères comme des veilleuses. Ça sent la pierre mouillée, la croûte… et la peinture. Une vitrine s'allume dans le noir : « Bienvenue ! » Puis une autre, toute pareille. Puis vingt-huit.",
+  "texteLiberee": "Les boutiques jumelles ont rapetissé jusqu'à redevenir de simples champignons, et on les vend au panier, sur un vrai étal de Fort-Mage. Les bleus brillent si fort sur leurs étagères que le village a pu éteindre la moitié de ses Réverbleus."
+}

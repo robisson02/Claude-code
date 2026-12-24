@@ -1,0 +1,216 @@
+{
+  "id": "patacombes",
+  "nom": "Les Patacombes",
+  "sousTitre": "Quatre galeries, quatre fois la même, et quelqu'un qui dit bonjour pour la neuvième fois",
+  "niveaux": [161, 168],
+  "bloc": null,
+  "parent": "grand-etal",
+  "biome": {
+    "palette": {
+      "dominante": "#8A6A42",
+      "appui": "#C9A66B",
+      "accent": "#57B7B5",
+      "ciel": ["#1E1712", "#3B2C1F"],
+      "ombre": "#1B130D"
+    },
+    "sols": {
+      "base": "patacombes-terre-de-pomme",
+      "secondaires": ["patacombes-pave-de-pommes"],
+      "chemin": "patacombes-grande-dalle",
+      "eau": "patacombes-eau-claire"
+    },
+    "flancs": "craquele",
+    "decors": [
+      { "id": "patacombes-mur-mur", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 1.4 },
+      { "id": "patacombes-colonne-vertebrale", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
+      { "id": "patacombes-gratincophage", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1 },
+      { "id": "patacombes-patates-a-l-oeil", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
+      { "id": "patacombes-epluchurne", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.6 },
+      { "id": "patacombes-maison-en-robe-des-champs", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.2 },
+      { "id": "patacombes-cornet-de-lueurs", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.6 },
+      { "id": "patacombes-porte-a-flots", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.6 },
+      { "id": "patacombes-nappe-phreatique", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 2 }
+    ],
+    "lumiere": { "jour": "#F0DFC4", "soir": "#E2C7A0", "nuit": "#A9A7C4" },
+    "style": "catacombes"
+  },
+  "cartes": [
+    {
+      "id": "patacombes.sous-chef-lieu",
+      "nom": "Le Sous-Chef-Lieu",
+      "pos": null,
+      "role": "village",
+      "traits": ["place", "etals", "grotte"],
+      "texte": "Le village du dessous, au pied de l'escalier de Grand-Étal : tout le monde y est l'adjoint de quelqu'un. À l'est, une arche mène à la Croisée des Mêmes-Chemins.",
+      "sorties": { "E": "patacombes.croisee" }
+    },
+    {
+      "id": "patacombes.croisee",
+      "nom": "La Croisée des Mêmes-Chemins",
+      "pos": null,
+      "role": "sauvage",
+      "traits": ["croisement", "grotte"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "Quatre galeries, quatre fois la même : à l'ouest le Sous-Chef-Lieu, au nord le Purégatoire, à l'est la Friture-sur-la-Ligne, au sud le Cul-de-Sac-à-Patates.",
+      "sorties": {
+        "O": "patacombes.sous-chef-lieu",
+        "N": "patacombes.puregatoire",
+        "E": "patacombes.friture",
+        "S": "patacombes.cul-de-sac"
+      }
+    },
+    {
+      "id": "patacombes.puregatoire",
+      "nom": "Le Purégatoire",
+      "pos": null,
+      "role": "sauvage",
+      "traits": ["grotte", "cimetiere"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "On y attend de savoir si l'on finira en gratin ou en soupe. Au sud, la Croisée des Mêmes-Chemins ; au nord, le Dortoir en Robe-de-Chambre.",
+      "sorties": { "S": "patacombes.croisee", "N": "patacombes.dortoir" }
+    },
+    {
+      "id": "patacombes.dortoir",
+      "nom": "Le Dortoir en Robe-de-Chambre",
+      "pos": null,
+      "role": "sauvage",
+      "traits": ["grotte", "cour", "mur"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Mille pommes de terre y dorment, chacune dans sa niche, et il est défendu d'éplucher après dix heures. Une seule sortie, au sud, vers le Purégatoire.",
+      "sorties": { "S": "patacombes.puregatoire" }
+    },
+    {
+      "id": "patacombes.friture",
+      "nom": "La Friture-sur-la-Ligne",
+      "pos": null,
+      "role": "sauvage",
+      "traits": ["grotte", "chemin-EO"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un long couloir où l'écho grésille si fort qu'on n'entend que la moitié des phrases. À l'ouest, la Croisée des Mêmes-Chemins ; à l'est, les Épluchettes.",
+      "sorties": { "O": "patacombes.croisee", "E": "patacombes.epluchettes" }
+    },
+    {
+      "id": "patacombes.epluchettes",
+      "nom": "Les Épluchettes",
+      "pos": null,
+      "role": "sauvage",
+      "traits": ["grotte", "gouffre"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Les oubliettes d'autrefois, remplies d'épluchures à ras bord : on y tombe toujours, mais on rebondit. À l'ouest, la Friture-sur-la-Ligne ; au sud, la Nappe Phréatique.",
+      "sorties": { "O": "patacombes.friture", "S": "patacombes.nappe-phreatique" }
+    },
+    {
+      "id": "patacombes.nappe-phreatique",
+      "nom": "La Nappe Phréatique",
+      "pos": null,
+      "role": "remarquable",
+      "traits": ["grotte", "lac"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Une table de pierre où l'eau est mise tous les jours, et bien repassée. Au nord, les Épluchettes ; à l'ouest, le Quai-ce-que-c'est.",
+      "sorties": { "N": "patacombes.epluchettes", "O": "patacombes.quai" }
+    },
+    {
+      "id": "patacombes.quai",
+      "nom": "Le Quai-ce-que-c'est",
+      "pos": null,
+      "role": "entree-donjon",
+      "traits": ["quai", "riviere-EO", "grotte"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "Tout le monde s'arrête au bord de l'eau et pose la même question. À l'est, la Nappe Phréatique ; en barque, la porte des Cryptes Noyées.",
+      "sorties": { "E": "patacombes.nappe-phreatique" }
+    },
+    {
+      "id": "patacombes.cul-de-sac",
+      "nom": "Le Cul-de-Sac-à-Patates",
+      "pos": null,
+      "role": "sauvage",
+      "traits": ["grotte", "mur"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "La galerie s'arrête net contre un mur de sacs, et le plus vexé, c'est le mur. Une seule sortie, au nord, vers la Croisée des Mêmes-Chemins.",
+      "sorties": { "N": "patacombes.croisee" }
+    }
+  ],
+  "passages": [
+    {
+      "id": "patacombes.descente-escalier-sous-chef-lieu",
+      "moyen": "escalier",
+      "carte": "grand-etal.descente",
+      "vers": "patacombes.sous-chef-lieu",
+      "texte": "Ça sent la cave, et le bouton de lumière qu'on ne trouve pas."
+    },
+    {
+      "id": "patacombes.epluchettes-toboggan-croisee",
+      "moyen": "toboggan",
+      "carte": "patacombes.epluchettes",
+      "vers": "patacombes.croisee",
+      "texte": "Une longue épluchure. On glisse, on tourne, et c'est la Croisée.",
+      "sensUnique": true
+    }
+  ],
+  "monstres": ["patate-chaude", "pomme-fatale", "hache-parmentier", "squelette-frites", "vite-lotte"],
+  "rares": ["cavalier-de-l-apocachips"],
+  "groupes": [
+    { "composition": ["pomme-fatale", "hache-parmentier"], "poids": 3 },
+    { "composition": ["squelette-frites", "squelette-frites", "vite-lotte"], "poids": 3 },
+    { "composition": ["patate-chaude", "patate-chaude"], "poids": 3 },
+    { "composition": ["pomme-fatale", "vite-lotte", "vite-lotte"], "poids": 3 },
+    { "composition": ["patate-chaude", "vite-lotte", "vite-lotte"], "poids": 3 },
+    { "composition": ["patate-chaude", "hache-parmentier"], "poids": 3 },
+    {
+      "composition": ["pomme-fatale", "pomme-fatale", "hache-parmentier", "hache-parmentier", "squelette-frites"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["pomme-fatale", "squelette-frites", "squelette-frites", "squelette-frites", "squelette-frites"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["patate-chaude", "patate-chaude", "patate-chaude", "hache-parmentier", "hache-parmentier"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["pomme-fatale", "pomme-fatale", "pomme-fatale", "pomme-fatale", "hache-parmentier", "vite-lotte"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["patate-chaude", "hache-parmentier", "hache-parmentier", "squelette-frites", "vite-lotte", "vite-lotte"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["patate-chaude", "patate-chaude", "patate-chaude", "patate-chaude", "hache-parmentier", "squelette-frites"],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    {
+      "composition": [
+        "pomme-fatale",
+        "hache-parmentier",
+        "hache-parmentier",
+        "hache-parmentier",
+        "hache-parmentier",
+        "squelette-frites"
+      ],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "germes-de-discorde", "densite": 3 },
+    { "ressource": "sel-pulcre", "densite": 3 },
+    { "ressource": "ecrevisses-sans-fin", "densite": 3 },
+    { "ressource": "champ-de-mais", "densite": 1.5 },
+    { "ressource": "buisson-de-poivre-rose", "densite": 0.5 },
+    { "ressource": "casier-a-homards", "densite": 0.5 },
+    { "ressource": "roche-de-sucre", "densite": 0.5 },
+    { "ressource": "reglisse-sauvage", "densite": 1.5 }
+  ],
+  "donjons": ["cryptes-noyees"],
+  "musique": "pays-sombre",
+  "texteArrivee": "L'escalier descend longtemps. En bas, des lanternes basses, des murs de pommes de terre, et si peu de bruit qu'on entend germer. Au mur, un panneau : « VOUS ÊTES ICI ». Trois pas plus loin, un autre : « VOUS ÊTES ICI ». C'est vrai aussi.",
+  "texteLiberee": "L'eau claire s'est retirée des cryptes, et le Sous-Chef-Lieu a accroché une lanterne à chaque croisement : aucune ne ressemble à une autre, et plus personne ne se perd. Le brochet tourne toujours, mais dans l'autre sens et en prenant son temps, et Croquette-Mort règle sa montre dessus."
+}

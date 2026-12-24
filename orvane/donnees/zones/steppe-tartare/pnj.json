@@ -1,0 +1,189 @@
+[
+  {
+    "id": "grand-khanape",
+    "nom": "Le Grand Khanapé",
+    "titre": "seigneur de la steppe, assis depuis un an",
+    "carte": "steppe-tartare.oulan-batavia",
+    "dessin": { "id": "grand-khanape" },
+    "role": "quete",
+    "dialogue": "grand-khanape.dialogue"
+  },
+  {
+    "id": "taras-boulgour",
+    "nom": "Taras Boulgour",
+    "titre": "marchand au grain près",
+    "carte": "steppe-tartare.oulan-batavia",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#A8743F",
+      "tenue": [{ "forme": "bonnet", "couleurs": ["#F4F1EA", "#FFB400"] }, { "forme": "cape", "couleurs": ["#FFB400", "#8E2A2E"] }]
+    },
+    "role": "marchand",
+    "boutique": "steppe-tartare.etal",
+    "dialogue": "taras-boulgour.dialogue"
+  },
+  {
+    "id": "natacha-lote",
+    "nom": "Natacha Lote",
+    "titre": "éleveuse de Yackourts",
+    "carte": "steppe-tartare.route-de-la-sauce",
+    "dessin": {
+      "classe": "legumancien",
+      "sexe": "f",
+      "peau": "#E3BC94",
+      "cheveux": "#D9B36A",
+      "tenue": [{ "forme": "bonnet", "couleurs": ["#FFB400", "#F4F1EA"] }, { "forme": "cape", "couleurs": ["#F4F1EA", "#A89C4A"] }]
+    },
+    "role": "quete",
+    "dialogue": "natacha-lote.dialogue"
+  },
+  {
+    "id": "michel-stroganoff",
+    "nom": "Michel Stroganoff",
+    "titre": "courrier de la steppe",
+    "carte": "steppe-tartare.samarviande",
+    "dessin": {
+      "classe": "bouchevalier",
+      "sexe": "h",
+      "peau": "#F3D3B3",
+      "cheveux": "#2B2019",
+      "tenue": [{ "forme": "bonnet", "couleurs": ["#FFB400", "#F4F1EA"] }, { "forme": "cape", "couleurs": ["#F4F1EA", "#A89C4A"] }]
+    },
+    "role": "quete",
+    "dialogue": "michel-stroganoff.dialogue"
+  },
+  {
+    "id": "maitre-rumsteck",
+    "nom": "Maître Rumsteck",
+    "titre": "huissier des jeux-concours",
+    "carte": "steppe-tartare.concours-de-circonstances",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#2B2019",
+      "tenue": [{ "forme": "bonnet", "couleurs": ["#A89C4A", "#FFB400"] }, { "forme": "cape", "couleurs": ["#FFB400", "#8E2A2E"] }]
+    },
+    "role": "donjon",
+    "boutique": "steppe-tartare.guichet",
+    "dialogue": "maitre-rumsteck.dialogue"
+  },
+  {
+    "id": "ella-coque",
+    "nom": "Ella Coque",
+    "titre": "veille sur le coucher du jaune",
+    "carte": "steppe-tartare.oeuf-au-plat-pays",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "f",
+      "peau": "#C98F62",
+      "cheveux": "#D9B36A",
+      "tenue": [{ "forme": "bonnet", "couleurs": ["#8E2A2E", "#A89C4A"] }, { "forme": "cape", "couleurs": ["#A89C4A", "#FFB400"] }]
+    },
+    "role": "ambiance",
+    "dialogue": "ella-coque.dialogue"
+  },
+  {
+    "id": "persil-fleur",
+    "nom": "Deux Persils-fleurs",
+    "titre": "n'ont rien dit",
+    "carte": "steppe-tartare.collines-du-hache-menu",
+    "dessin": { "id": "steppe-tartare-persil-fleur" },
+    "role": "ambiance",
+    "dialogue": "persil-fleur.dialogue"
+  },
+  {
+    "id": "jacques-pot",
+    "nom": "Jacques Pot",
+    "titre": "n'a jamais rien gagné",
+    "carte": "steppe-tartare.concours-de-circonstances",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#A8743F",
+      "tenue": [{ "forme": "bonnet", "couleurs": ["#8E2A2E", "#FFB400"] }, { "forme": "cape", "couleurs": ["#FFB400", "#F4F1EA"] }]
+    },
+    "role": "ambiance",
+    "dialogue": "jacques-pot.dialogue",
+    "condition": { "type": "non", "condition": { "type": "quete", "quete": "perdu-de-dos", "etat": "faite" } }
+  },
+  {
+    "id": "marjo-laine",
+    "nom": "Marjo Laine",
+    "titre": "a quitté la file",
+    "carte": "steppe-tartare.hautes-herbes-de-provence",
+    "dessin": {
+      "classe": "patissorcier",
+      "sexe": "f",
+      "peau": "#C98F62",
+      "cheveux": "#B5452C",
+      "tenue": [{ "forme": "bonnet", "couleurs": ["#F4F1EA", "#8E2A2E"] }, { "forme": "cape", "couleurs": ["#8E2A2E", "#FFB400"] }]
+    },
+    "role": "ambiance",
+    "dialogue": "marjo-laine.dialogue"
+  },
+  {
+    "id": "jacques-au-dessert",
+    "nom": "Jacques",
+    "titre": "a perdu sa place, l'a retrouvée",
+    "carte": "steppe-tartare.hautes-herbes-de-provence",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "h",
+      "peau": "#9A6840",
+      "cheveux": "#A8743F",
+      "tenue": [{ "forme": "bonnet", "couleurs": ["#8E2A2E", "#F4F1EA"] }, { "forme": "cape", "couleurs": ["#F4F1EA", "#FFB400"] }]
+    },
+    "role": "ambiance",
+    "dialogue": "jacques-au-dessert.dialogue",
+    "condition": { "type": "quete", "quete": "perdu-de-dos", "etat": "faite" }
+  },
+  {
+    "id": "chef-corni-chien",
+    "nom": "Le Chef des Corni-chiens",
+    "titre": "premier tambour",
+    "carte": "steppe-tartare.mouillettes-levees",
+    "dessin": { "id": "corni-chien" },
+    "role": "ambiance",
+    "dialogue": "chef-corni-chien.dialogue"
+  },
+  {
+    "id": "cavalier-jaune",
+    "nom": "Le Cavalier jaune et blanc",
+    "titre": "regarde loin devant",
+    "carte": "steppe-tartare.route-de-la-sauce",
+    "dessin": { "id": "oeuf-a-cheval" },
+    "role": "ambiance",
+    "dialogue": "cavalier-jaune.dialogue",
+    "condition": {
+      "type": "et",
+      "conditions": [
+        { "type": "quete", "quete": "regarde-de-tous-tes-oeufs", "etat": "encours" },
+        { "type": "non", "condition": { "type": "objet", "objet": "gamelle-de-michel" } }
+      ]
+    }
+  },
+  {
+    "id": "yackourt-sauvage",
+    "nom": "Un Yackourt",
+    "titre": "le petit dernier",
+    "carte": "steppe-tartare.capre-horn",
+    "dessin": { "id": "yackourt" },
+    "role": "ambiance",
+    "dialogue": "yackourt-sauvage.dialogue",
+    "condition": { "type": "quete", "quete": "monter-a-cru", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "casse-rhino-a-table",
+    "nom": "Le Casse-Rhino",
+    "titre": "a perdu, a repris du dessert",
+    "carte": "steppe-tartare.oulan-batavia",
+    "dessin": { "id": "casse-rhino" },
+    "role": "ambiance",
+    "dialogue": "casse-rhino-a-table.dialogue",
+    "condition": { "type": "quete", "quete": "qui-l-eut-cru", "etat": "faite" }
+  }
+]

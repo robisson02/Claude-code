@@ -1,6 +1,6 @@
-// Mesure un boss : npx tsx tests/combat/mesure-boss.ts <id du boss> [combats=20] [soir=0 à 3] [v=…] [d=…]
+// Mesure un boss : npx tsx tests/combat/mesure-boss.ts <id du boss> [combats=20] [soir=0 à 3] [niveau=…] [v=…] [d=…]
 // 1 à 4 artisans de son niveau, tous joués par l'ordinateur. `v` et `d` remplacent les multiplicateurs de sa fiche (Victuailles, dégâts)
-// pour chercher le bon réglage. Contenu : donnees/, complété par les fiches d'essai.
+// pour chercher le bon réglage ; `niveau`, pour un boss qui se bat au niveau de l'artisan. Contenu : donnees/, complété par les fiches d'essai.
 import { serviceDuSoir } from '../../src/combat';
 import { mesurer, toutInstaller } from './brigade';
 
@@ -10,7 +10,7 @@ const combats = nombre('combats', 20), difficulte = nombre('soir', 0);
 const c = toutInstaller();
 const fiche = c.boss.get(id);
 if (!fiche) { console.error('Boss inconnu : ' + id + '. Connus : ' + [...c.boss.keys()].join(', ')); process.exit(1); }
-const m = fiche.multiplicateurs, boss = { ...fiche, multiplicateurs: { victuailles: nombre('v', m.victuailles), degats: nombre('d', m.degats) } };
+const m = fiche.multiplicateurs, niveau = nombre('niveau', fiche.niveaux[1]), boss = { ...fiche, niveaux: [niveau, niveau] as [number, number], multiplicateurs: { victuailles: nombre('v', m.victuailles), degats: nombre('d', m.degats) } };
 c.boss.set(id, boss);
 console.log(boss.nom + ', niveau ' + boss.niveaux[1] + ', Victuailles ×' + boss.multiplicateurs.victuailles + ', dégâts ×' + boss.multiplicateurs.degats + ', ' + combats
   + ' combats par brigade' + (difficulte ? ', Service du soir ' + difficulte : ''));

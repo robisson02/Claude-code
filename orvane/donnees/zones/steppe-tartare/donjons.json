@@ -1,0 +1,82 @@
+[
+  {
+    "id": "salle-des-jeux-concours",
+    "zone": "steppe-tartare",
+    "nom": "La Salle des Jeux-Concours",
+    "niveau": 144,
+    "cle": "mot-cle",
+    "porte": { "carte": "steppe-tartare.concours-de-circonstances" },
+    "salles": [
+      {
+        "carte": {
+          "id": "steppe-tartare.salle-des-jeux-concours-1",
+          "nom": "Le Règlement à Rallonge",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "chemin-EO"],
+          "texte": "Le règlement couvre les murs, le sol et le plafond. Il continue dans la salle suivante. On marche sur l'alinéa douze."
+        },
+        "groupes": [
+          ["tete-de-gondole"],
+          ["tete-de-gondole", "cheval-de-frisee", "tete-de-gondole", "capricorne"],
+          ["tete-de-gondole", "cheval-de-frisee", "tete-de-gondole", "capricorne", "capricorne", "tarte-arentule"],
+          [
+            "tete-de-gondole",
+            "cheval-de-frisee",
+            "tete-de-gondole",
+            "capricorne",
+            "capricorne",
+            "tarte-arentule",
+            "tarte-arentule"
+          ]
+        ]
+      },
+      {
+        "carte": {
+          "id": "steppe-tartare.salle-des-jeux-concours-2",
+          "nom": "Le Bocal aux Haricots",
+          "pos": null,
+          "role": "salle",
+          "traits": ["grotte", "gouffre"],
+          "texte": "« Combien de haricots dans le bocal ? » Quelqu'un a voulu vérifier. Il est encore dedans. Il en est à la moitié."
+        },
+        "groupes": [
+          ["promo-flash", "capricorne", "corni-chien"],
+          ["promo-flash", "capricorne", "corni-chien", "tarte-arentule"],
+          ["promo-flash", "capricorne", "corni-chien", "tarte-arentule", "tete-de-gondole", "promo-flash"],
+          ["promo-flash", "capricorne", "corni-chien", "tarte-arentule", "tete-de-gondole", "promo-flash", "corni-chien"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "steppe-tartare.salle-des-jeux-concours-3",
+          "nom": "La Salle des Pas-Perdants",
+          "pos": null,
+          "role": "salle",
+          "traits": ["rochers", "croisement"],
+          "texte": "Des bancs, des plantes vertes, et une affiche : « Votre tour viendra. » L'affiche est jaunie. Les plantes aussi."
+        },
+        "groupes": [
+          ["fil-d-attente", "tarte-arentule"],
+          ["fil-d-attente", "tarte-arentule", "capricorne", "loup-des-steaks"],
+          ["fil-d-attente", "tarte-arentule", "capricorne", "loup-des-steaks", "tarte-arentule", "capricorne"],
+          ["fil-d-attente", "tarte-arentule", "capricorne", "loup-des-steaks", "tarte-arentule", "capricorne", "loup-des-steaks"]
+        ]
+      }
+    ],
+    "boss": "casse-rhino",
+    "sallesBoss": {
+      "id": "steppe-tartare.salle-des-jeux-concours-boss",
+      "nom": "Le Casse du Siècle",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": {
+      "ble": 4413,
+      "objets": [{ "objet": "corne-en-tole-ondulee", "n": 2 }],
+      "titre": "N'a pas gagné, a bien dîné"
+    },
+    "texte": "Un hangar en forme de rhinocéros, tout en ampoules et en confettis. On y entre par la bouche. Au-dessus, une guirlande clignote : « Cent pour cent des gagnants ont tenté leur chance. »"
+  }
+]

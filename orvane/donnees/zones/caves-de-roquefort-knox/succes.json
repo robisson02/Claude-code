@@ -1,0 +1,90 @@
+[
+  {
+    "id": "caves-de-roquefort-knox.liberee",
+    "nom": "Le gnon de la fin",
+    "categorie": "monde",
+    "texte": "Libère la zone « Les Caves de Roquefort-Knox ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "caves-de-roquefort-knox" }
+  },
+  {
+    "id": "caves-de-roquefort-knox.bestiaire",
+    "nom": "Tous dans le même coffre",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « Les Caves de Roquefort-Knox », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "stalac-tomme",
+        "chauve-saucisse",
+        "mimolette-mitraillette",
+        "coffre-fort-en-gueule",
+        "cepe-tique",
+        "escarmagot",
+        "champ-pignon"
+      ]
+    }
+  },
+  {
+    "id": "caves-de-roquefort-knox.defi-1",
+    "nom": "Fermé avant d'ouvrir",
+    "categorie": "donjon",
+    "texte": "Pas une spore-boutique n'a le temps d'ouvrir. Celles du début ne comptent pas.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "franchignonniere", "defi": "ferme-avant-d-ouvrir" }
+  },
+  {
+    "id": "caves-de-roquefort-knox.defi-2",
+    "nom": "Avant la cloche",
+    "categorie": "donjon",
+    "texte": "Gagne en dix manches au plus : au-delà, on compte les points.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "franchignonniere", "defi": "avant-la-cloche" }
+  },
+  {
+    "id": "caves-de-roquefort-knox.defi-3",
+    "nom": "Sauvé par le gong",
+    "categorie": "donjon",
+    "texte": "Aucun artisan n'encaisse les trois coups d'un même Champi-Gnon.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "franchignonniere", "defi": "sauve-par-le-gong" }
+  },
+  {
+    "id": "caves-de-roquefort-knox.cartes",
+    "nom": "Au bon endroit, au bon moisi",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Les Caves de Roquefort-Knox ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "caves-de-roquefort-knox.petit-creux",
+        "caves-de-roquefort-knox.courant-d-ail",
+        "caves-de-roquefort-knox.goutte-a-gout",
+        "caves-de-roquefort-knox.planche-a-billets",
+        "caves-de-roquefort-knox.fort-mage",
+        "caves-de-roquefort-knox.gouffre-financier",
+        "caves-de-roquefort-knox.rue-des-sosie-ssons",
+        "caves-de-roquefort-knox.chambre-forte-en-gout",
+        "caves-de-roquefort-knox.cave-qui-se-rebiffe"
+      ]
+    }
+  },
+  {
+    "id": "caves-de-roquefort-knox.panoplie",
+    "nom": "Habillé pour le casse-croûte",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Perceur de meules.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-perceur-de-meules" }
+  },
+  {
+    "id": "caves-de-roquefort-knox.chapitre",
+    "nom": "Les bons comtés font les bons amis",
+    "categorie": "quete",
+    "texte": "Termine « Pignon sur cave ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "pignon-sur-cave" }
+  }
+]

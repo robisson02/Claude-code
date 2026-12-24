@@ -1,0 +1,142 @@
+[
+  {
+    "id": "mammoutarde",
+    "nom": "Le Mammoutarde",
+    "zone": "cote-de-boeuf",
+    "niveaux": [176, 176],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "mammouth",
+    "multiplicateurs": { "victuailles": 5.8, "degats": 2.4 },
+    "cm": 6,
+    "pas": 2,
+    "ouverture": 0.9,
+    "rideau": 1,
+    "fauxFuyant": 0,
+    "conservation": { "F": 15, "E": -10 },
+    "sorts": [
+      {
+        "id": "mammoutarde.coup-de-cuillere",
+        "nom": "Coup de cuillère",
+        "niveau": 1,
+        "element": "T",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 4,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1 }],
+        "texte": "Une défense en bois de hêtre, bien à plat. Il goûte après, pour voir s'il manque du sel.",
+        "icone": "griffes"
+      },
+      {
+        "id": "mammoutarde.moutarde-a-tartiner",
+        "nom": "Moutarde à tartiner",
+        "niveau": 1,
+        "element": "F",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 6, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "croix", "taille": 1 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.8 }],
+        "texte": "Une bonne cuillerée, lancée de loin. Il ne demande jamais si tu en voulais.",
+        "icone": "jet"
+      },
+      {
+        "id": "mammoutarde.pique-a-cornichon",
+        "nom": "Pique à cornichon",
+        "niveau": 1,
+        "element": "F",
+        "cm": 2,
+        "rayon": { "min": 2, "max": 5, "modifiable": true },
+        "lancer": "ligne",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 2,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.4 }, { "type": "attire", "cases": 3 }],
+        "texte": "Il pique dans le bocal et ramène ce qu'il trouve, trois cases plus près. Aujourd'hui, c'est toi.",
+        "priorite": 1.5,
+        "icone": "racines"
+      }
+    ],
+    "butin": [
+      { "objet": "moutarde-tres-a-l-ancienne", "taux": 100, "n": [2, 3] },
+      { "objet": "le-couvercle-chef", "taux": 12 },
+      { "objet": "plastron-de-gres-ou-de-force", "taux": 12 },
+      { "objet": "la-larme-a-l-oeil", "taux": 12 },
+      { "objet": "la-legitime-defense", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "mammoutarde",
+    "taille": 2.8,
+    "repliques": [
+      "Je suis très calme. Je suis très… ah… aaah…",
+      "De mon temps, on disait « à vos souhaits ».",
+      "Qui a dit « douce » ? QUI a dit « moutarde douce » ?"
+    ],
+    "texte": "Il s'est endormi dans un pot, il se réveille dans un bloc de sel, et personne ne lui a gardé de cornichons. Il n'est pas méchant : c'est juste qu'elle lui monte au nez.",
+    "mecanique": "mammoutarde",
+    "titre": "Celui à qui elle monte au nez",
+    "affiche": "mammoutarde",
+    "gardes": [{ "monstre": "boeuf-carotte", "n": [0, 0, 1, 2] }, { "monstre": "bavette-bavarde", "n": [0, 0, 1, 1] }],
+    "phases": [
+      {
+        "nom": "Ça commence à piquer",
+        "annonce": "Le bloc de sel se fend, et deux narines s'ouvrent !",
+        "texte": "Chaque sort qui le blesse lui fait monter la moutarde au nez. Jauge pleine, il retient son souffle ; à la manche suivante, il éternue devant lui, part en arrière et reprend 5 % de ses Victuailles."
+      },
+      {
+        "nom": "Extra-forte",
+        "annonce": "Il cherche son mouchoir. Il n'a jamais eu de mouchoir !",
+        "texte": "Maintenant, il éternue toujours deux fois, à une manche d'écart. Mouche-le entre les deux, et le second ne sort pas."
+      }
+    ],
+    "conseils": [
+      "Il retient son souffle ? Va sur son côté. Devant, la moutarde aveugle, et elle reste au sol ; derrière, il recule sans regarder, de 2 cases par croûte de sel perdue.",
+      "« Le moucher » coûte 2 CM, juste à côté de lui : 4 crans de moins, et l'éternuement est annulé. Ton mouchoir sèche ensuite 3 manches, alors choisis ton moment.",
+      "À la fin de son tour, une vague lui prend une croûte de sel : il devient tendre, mais rapide. S'il l'est trop, « Le saler » (1 CM) ou un sort Terroir en remet une ; un sort Eaudace en enlève une."
+    ],
+    "defis": [
+      {
+        "id": "jamais-deux-sans-trois",
+        "nom": "Jamais deux sans trois",
+        "texte": "Gagne avant son troisième éternuement.",
+        "condition": { "type": "mecanique", "cle": "avant-trois" }
+      },
+      {
+        "id": "ouvre-l-oeil",
+        "nom": "Ouvre l'œil",
+        "texte": "Finis le combat sans qu'aucun artisan soit aveuglé par la moutarde.",
+        "condition": { "type": "mecanique", "cle": "sans-aveugle" }
+      },
+      {
+        "id": "on-le-garde-au-sel",
+        "nom": "On le garde au sel",
+        "texte": "Gagne sans lancer un seul sort d'Eaudace.",
+        "condition": { "type": "sans-element", "element": "E" }
+      }
+    ]
+  }
+]

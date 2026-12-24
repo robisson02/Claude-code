@@ -2,6 +2,7 @@
 import type { Demande, ResultatFinDeCombat } from '../types/api';
 import type { BossDef } from '../types/contenu';
 import { combat } from '../combat';
+import { groupeBoss } from '../combat/monstres';
 import type { ArtisanCombat } from '../combat/types';
 import { D } from '../donnees';
 import { monde } from '../monde';
@@ -107,10 +108,12 @@ export class Regie {
   /** Un combat lancé par une conversation. À l'Astrelier, on s'entraîne : perdre ne coûte rien. */
   private async combatVoulu(ids: readonly string[]): Promise<void> {
     const a = jeu.artisan, carte = monde.carte(a.position.carte), boss = ids.map(id => (D.existe('boss', id) ? D.boss(id) : null)).find(Boolean) as BossDef | undefined, compte = new Map<string, number>();
-    const monstres = ids.filter(id => D.existe('monstre', id)).map(id => {
+    const monstres = ids.filter(id => D.existe('monstre', id) && !D.existe('boss', id)).map(id => {
       const def = D.monstre(id), n = (compte.get(id) ?? 0) + 1; compte.set(id, n);
       return combat.instancierMonstre(def, borner(a.niveau, def.niveaux[0], def.niveaux[1]), `${id}-${n}`);
     });
+    // Un boss défié de vive voix vient avec sa garde ; le Moineau-Prix, au niveau de celui qui mène
+    if (boss) monstres.push(...(boss.id === 'moineau-prix' ? systeme.combatImplantation(jeu.compte)?.monstres ?? [] : groupeBoss(boss, this.artisans().length)));
     if (!monstres.length) { ui.message('Personne ne répond à l’appel.', 'info'); return; }
     const r = await this.livrer({
       carte, autour: a.position.case, artisans: this.artisans(), monstres, ...(boss ? { boss: boss.mecanique } : {}), options: { minuteur: jeu.compte.options.minuteur },

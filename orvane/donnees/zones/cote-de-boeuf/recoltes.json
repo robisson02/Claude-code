@@ -1,0 +1,42 @@
+[
+  {
+    "id": "merlan-du-boucher",
+    "nom": "Merlan du boucher",
+    "metier": "pecheur",
+    "niveau": 170,
+    "objet": "merlan-ficele",
+    "dessin": "merlan-du-boucher",
+    "repousse": 490,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "monte-au-nez",
+    "nom": "Monte-au-nez",
+    "metier": "cueilleur",
+    "niveau": 172,
+    "objet": "graine-d-eternuement",
+    "dessin": "monte-au-nez",
+    "repousse": 490,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "foin-gras",
+    "nom": "Foin-gras",
+    "metier": "moissonneur",
+    "niveau": 173,
+    "objet": "botte-de-foin-gras",
+    "dessin": "foin-gras",
+    "repousse": 490,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "pierre-a-lecher",
+    "nom": "Pierre à lécher",
+    "metier": "saunier",
+    "niveau": 175,
+    "objet": "sel-bien-leche",
+    "dessin": "pierre-a-lecher",
+    "repousse": 500,
+    "quantite": [1, 3]
+  }
+]

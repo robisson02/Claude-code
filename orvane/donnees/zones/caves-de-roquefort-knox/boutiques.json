@@ -1,0 +1,31 @@
+[
+  {
+    "id": "caves-de-roquefort-knox.etal",
+    "nom": "L'étal d'Emma Mental",
+    "articles": [
+      { "objet": "pain-de-mie-nuit" },
+      { "objet": "pain-des-grands-chemins" },
+      { "objet": "soupe-au-caillou-precieux" },
+      { "objet": "retour-au-four" },
+      { "objet": "quignon-de-resistance" },
+      { "objet": "soupe-con-de-bleu" },
+      { "objet": "fondue-de-pension" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "caves-de-roquefort-knox.guichet",
+    "nom": "Le guichet de Souris-d'Agneau",
+    "articles": [{ "objet": "cle-sous-la-porte" }],
+    "rachete": ["ressource"]
+  },
+  {
+    "id": "caves-de-roquefort-knox.chez-dix-sept",
+    "nom": "L'étal de Dix-Sept",
+    "articles": [{ "objet": "soupe-con-de-bleu" }],
+    "rachete": "tout"
+  }
+]

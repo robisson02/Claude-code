@@ -1,0 +1,90 @@
+[
+  {
+    "id": "friches-cassees.liberee",
+    "nom": "Emballé, c'est déballé",
+    "categorie": "monde",
+    "texte": "Libère la zone « Les Friches-Cassées ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "friches-cassees" }
+  },
+  {
+    "id": "friches-cassees.bestiaire",
+    "nom": "Le rayon des revenants",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « Les Friches-Cassées », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "liche-lorraine",
+        "arete-toi",
+        "chariognard",
+        "rideau-d-enfer",
+        "revenant-des-courses",
+        "fantomate",
+        "contenant"
+      ]
+    }
+  },
+  {
+    "id": "friches-cassees.defi-1",
+    "nom": "Encore tiède",
+    "categorie": "donjon",
+    "texte": "Attrape le Biscourt avant qu'il ait fait un seul pas.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "boite-dans-la-boite", "defi": "encore-tiede" }
+  },
+  {
+    "id": "friches-cassees.defi-2",
+    "nom": "Pop, pop, pop",
+    "categorie": "donjon",
+    "texte": "Fais éclater toutes les bulles de la couche de papier bulle.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "boite-dans-la-boite", "defi": "pop-pop-pop" }
+  },
+  {
+    "id": "friches-cassees.defi-3",
+    "nom": "Rien à renvoyer",
+    "categorie": "donjon",
+    "texte": "Gagne sans que le film ait renvoyé un seul sort.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "boite-dans-la-boite", "defi": "rien-a-renvoyer" }
+  },
+  {
+    "id": "friches-cassees.cartes",
+    "nom": "Tour de parking",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Les Friches-Cassées ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "friches-cassees.plein-de-vide",
+        "friches-cassees.parking-aux-prunes",
+        "friches-cassees.terrain-vague-a-l-ame",
+        "friches-cassees.carton-pate",
+        "friches-cassees.grande-surface",
+        "friches-cassees.galere-marchande",
+        "friches-cassees.fond-de-commerce",
+        "friches-cassees.dernier-rayon",
+        "friches-cassees.retour-a-l-emballeur"
+      ]
+    }
+  },
+  {
+    "id": "friches-cassees.panoplie",
+    "nom": "Tiré du tiroir",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Fond de tiroir.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-fond-de-tiroir" }
+  },
+  {
+    "id": "friches-cassees.chapitre",
+    "nom": "Pas grand-chose, c'est quelqu'un",
+    "categorie": "quete",
+    "texte": "Termine « Emballé, c'est pesé ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "emballe-c-est-pese" }
+  }
+]

@@ -1,0 +1,475 @@
+{
+  "zone": "cote-de-boeuf",
+  "sousTitre": "Vent du large, falaises bien marbrées, et toutes les assiettes qui s'envolent",
+  "arrivee": "Le vent sent le sel et la grillade. Les falaises sont rouges, veinées de blanc, très bien tranchées. Au bout, un phare, éteint. Et soudain, tout en bas, quelque chose d'énorme éternue. Les vaches lèvent la tête. Personne n'ose dire « à tes souhaits ».",
+  "style": "falaises",
+  "flancs": "cote-de-boeuf-roche",
+  "sbires": ["panier-moyen-age", "coupon-jarret", "premier-prix"],
+
+  "monstres": {
+    "veau-tour": {
+      "degats": 1,
+      "texte": "Il plane au-dessus des falaises, et il pleure. Vu d'en bas, on dirait qu'il va pleuvoir. Et il pleut.",
+      "repliques": ["Snif. … Ne me regarde pas quand je tourne."],
+      "sorts": [
+        "Regarder de haut | 3 cm, 3-6 : degats + si blessee : degats 0.4 | De 3 à 6 cases, et plus fort si tu es sous la moitié de tes Victuailles. Tout près de lui, tu ne risques rien : il a le cou raide.",
+        "Pleurer comme un veau | 3 cm, contact, cone 2, relance 3 : degats 0.5 + pousse 3 | De grosses larmes, en cône, devant lui. Ça glisse : tu recules de 3 cases, juste là où il vise bien. Attaque-le par le côté.",
+        "Prendre de la hauteur | 1 cm, soi, relance 3 : glissant 2t + +2 pas 2t | Il décolle : jusqu'à la fin de son prochain tour, 2 Pas de plus, et il quitte le contact sans rien perdre."
+      ]
+    },
+    "onglet-griffu": {
+      "texte": "Dix griffes, dix limes, et un rendez-vous toutes les heures avec la falaise. Il ne se bat pas : il fait les finitions.",
+      "repliques": ["Attention, ce n'est pas sec."],
+      "sorts": [
+        "Rubis sur l'ongle | 3 cm : degats | Un coup de griffe, payé comptant.",
+        "Se faire les ongles | 2 cm, soi, relance 3, priorite 2 : renforce rubis-sur-l-ongle 80% 2t | Il lime. Jusqu'à la fin de son prochain tour, Rubis sur l'ongle fera 80 % de plus. Quand tu entends limer, éloigne-toi.",
+        "Toutes griffes dehors | 2 cm, contact, relance 2 : dissipe boucliers + degats 0.5 | Ton bouclier part en lanières, et toi un peu avec. Garde-le pour quelqu'un qui n'a pas de griffes.",
+        "À l'échalote | 2 cm, contact, travers 1, relance 3 : degats 0.4 + -1 rayon 2t | Trois cases en arc de cercle. Tu as les larmes aux yeux : 1 Rayon de moins pendant deux tours."
+      ]
+    },
+    "bavette-bavarde": {
+      "texte": "Elle a commencé une phrase au printemps. On attend toujours le verbe.",
+      "repliques": ["Alors ! Tu ne devineras jamais. Assieds-toi."],
+      "sorts": [
+        "Coup de langue | 3 cm, 1-3 : degats | Elle n'est pas méchante. Elle est au courant.",
+        "Tailler une bavette | 2 cm, soi, relance 3 : pose nappe rond 1 2t debut : retire 1 cm | Pendant deux tours, qui commence son tour dans son rond, une case autour d'elle, perd 1 CM à l'écouter. Finis ton tour plus loin.",
+        "Couper la parole | 3 cm, 1-2, cible ennemi, relance 5 : silence 1t + degats 0.4 | À une ou deux cases, elle finit ta phrase, et ça blesse : un tour avec ton seul Coup d'outil. À trois cases, tu gardes le dernier mot.",
+        "Faire du boniment | 2 cm, soi, rond 3, allies, relance 3 : +20% degats 2t allies | « Mais c'est qu'il est beau ! » Elle et ses amis à trois cases frappent 20 % plus fort, jusqu'à la fin de leur prochain tour."
+      ]
+    },
+    "faux-filet": {
+      "texte": "Une vraie faux, un vrai filet, et c'est lui qu'on appelle faux. Il ne s'en plaint pas. Il attend que ça passe.",
+      "repliques": ["(Il consulte sa liste. Il te regarde. Il prend un crayon.)"],
+      "sorts": [
+        "Coup de faux | 3 cm, contact, travers 1 : degats | Il balaie trois cases devant lui, sans se presser. Ne vous mettez pas côte à côte.",
+        "Filet mignon | 2 cm, 2-5, relance 3 : pose fournee rond 1 1t : degats 0.5 + enracine 1t | Il lance son filet en l'air. Au début de son prochain tour, il retombe sur ce rond. Dessous, ça fait mal, et on passe un tour sans marcher.",
+        "Faux départ | 3 cm, soi, rond 1 sans-centre, ennemis, relance 2 : degats 0.4 + pousse 2 | Il tombe, il se relève, et tous ses voisins reculent de 2 cases. Avant de l'approcher, regarde où est son filet."
+      ]
+    },
+    "boeuf-carotte": {
+      "degats": 1.2,
+      "texte": "Il suit sa carotte depuis toujours. Elle est accrochée à son front. Il n'a pas fait le rapprochement.",
+      "repliques": ["Pousse-toi, tu me la caches."],
+      "sorts": [
+        "Coup de collier | 3 cm : degats | Il y va de tout son cou, et il en a beaucoup.",
+        "Suivre sa carotte | 3 cm, contact, ligne 3, relance 2 : degats 0.6 + pousse 3 | Tout droit, sur quatre cases : ce qui gêne recule de 3 cases. Contre un rocher, on s'écrase. Ne reste jamais entre lui et le mur.",
+        "Souffler comme un bœuf | 2 cm, contact, cone 3, relance 3 : pousse 1 + retire 1 pas | Un grand cône de vent chaud : 1 case de recul, 1 Pas de moins. Ça sent le laurier.",
+        "Peau de vache | 2 cm, soi, relance 3 : +25 conservation 2t + plante 2t | Il se plante là jusqu'à la fin de son prochain tour : 25 de Conservation en plus, et rien ne le déplace. Occupe-toi de ses amis."
+      ]
+    },
+    "capitaine-rhum-steak": {
+      "texte": "Un vieux morceau de pirate, flambé quatre fois, jamais cuit. Il a enterré sa première poêle, et il pleure encore dessus.",
+      "repliques": ["À l'abordage ! … Où est passée ma jambe ?"],
+      "sorts": [
+        "Coup de crochet | 3 cm : degats | Un crochet de boucher, un crochet du droit. C'est le même.",
+        "Mettre le grappin dessus | 2 cm, 2-4 ligne, cible ennemi, relance 2 : degats 0.3 + attire 3 | En ligne droite, jusqu'à quatre cases, il t'accroche et te ramène de 3 cases. Un pas de côté, et il pêche une chaise.",
+        "Flambé maison | 3 cm, contact, cone 3, relance 3 : degats 0.5 + brule 0.3 2t | Une gorgée pour lui, une gorgée pour toi, en cône et en flammes : tu brûles pendant deux tours.",
+        "Branle-bas de côtes | 4 cm, 2-4, cible caseLibre, rond 1 sans-centre, ennemis, relance 3 : bond + degats 0.9 | Il saute jusqu'à quatre cases et frappe tout autour en retombant. Dispersez-vous : il n'aime que les groupes."
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "Un goulot de grès, planté dans la falaise. À côté, un bouchon grand comme une porte. Sur l'étiquette : « Conserver au frais. Ne pas réveiller. » Tu poses la main dessus. C'est tiède.",
+    "titre": "Premier moutardier",
+    "salles": [
+      "Tu ne pleures pas. C'est le couloir qui pleure, et ça tombe sur toi.",
+      "On les a mis là en attendant la viande froide. C'était il y a très longtemps, et ils sont devenus aigres.",
+      "C'est minuscule, c'est à carreaux, et quelqu'un s'en est déjà servi."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "S2 ouverture1",
+    "pieces": {
+      "toque": "chapeau uni | On y pose un verre à gauche, une serviette à droite. Pour saluer, il faut tout débarrasser.",
+      "tablier": "tablier vichy | Pour manger salement, mais avec beaucoup de tenue.",
+      "medaille": "medaille ruban | Remise à ceux qui n'ont jamais dit de mal du rôti. Même tiède. Même le lundi.",
+      "bague": "anneau uni | Il se porte au doigt. On a essayé ailleurs, et on a éternué.",
+      "ceinture": "ceinture bouton | Elle tient le dos, le pantalon, et la conversation, surtout quand il va pleuvoir.",
+      "sabots": "bottes broderie | Elles marquent le pas. Elles marquent aussi le parquet."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "F2 coupDeMaitre1",
+    "coup": "Défense d'entrer | Ça fait mal, et pourtant, c'était écrit dessus.",
+    "pieces": {
+      "toque": "casque bouton | S'il résiste, passe-toi la tête sous l'eau chaude, et tourne.",
+      "tablier": "plastron uni | Vingt kilos de poterie. On y entre de gré, on en sort à trois.",
+      "medaille": "collier epingle | « Ce n'est rien, c'est la moutarde. » On le dit à tout le monde. Des fois, c'est vrai.",
+      "outil": "Un grand coup de cuillère, et c'est toujours l'autre qui avait commencé."
+    }
+  },
+  "compagnon": { "profil": "ouverture2 fauxFuyant1", "texte": "Au repos, il rumine. Par grand vent, il rumine penché." },
+
+  "objets": {
+    "cuir-de-haut-vol": "On en fait des sacs qui ne touchent jamais le sol. Il faut courir après, mais quelle ligne.",
+    "ongle-incarne": "Dans une vie antérieure, c'était un autre ongle. Il en garde quelque chose.",
+    "langue-bien-pendue": "Elle sèche au crochet depuis lundi. Elle n'a pas fini sa phrase.",
+    "filet-garni": "Un jambon, une bouteille, trois algues. C'est le gros lot de la marée.",
+    "corne-de-brume": "On souffle dedans pour savoir où est la côte. La côte répond : « Meuh. »",
+    "jambe-de-boeuf": "Le Capitaine en a une pour la mer, une pour le parquet, et une pour la soupe.",
+    "moutarde-tres-a-l-ancienne": "Avant elle, on mangeait sa saucisse en silence.",
+    "merlan-ficele": "Il arrive déjà ficelé. On n'ose plus lui demander pourquoi.",
+    "graine-d-eternuement": "Une, ça va. Deux, ça v… ça va… Ah. Non.",
+    "botte-de-foin-gras": "Sur un toast, avec une figue. Les vaches te laisseront la figue.",
+    "sel-bien-leche": "Poli à la main ? Non. Ne pose pas la question suivante.",
+    "cle-a-corned-beef": "On l'accroche au bord, et on tourne. Toute la falaise vient avec."
+  },
+  "nouveaux": [
+    "quete | Heure du thé | tasse #F0DCC8 #B4483C | Elle fume encore. Elle dure soixante minutes, dont trois pour les biscuits.",
+    "pain | Pain de mer | On y trempe un orteil, on dit qu'il est froid, et on finit par y aller tout entier.",
+    "soupe | Pot-au-feu de détresse | On l'allume en cas de naufrage. Les secours arrivent tout de suite, avec des bols.",
+    "plat | Pavé dans la mer | donne degats | Ça éclabousse toute la table, et on en parle jusqu'au dessert.",
+    "ceinture | Boudin de sauvetage | T2 victuailles1, allure ceinture rayures | On le gonfle, on le serre, on attend les secours. Surtout, ne pas le griller avant.",
+    "outil harpon | Pique-assiette | C2 rideau1 | Un très long manche, et trois petites dents. Il mange chez toi sans entrer."
+  ],
+
+  "pnj": {
+    "pere-sillade": {
+      "accueil": "J'ai vu passer des tempêtes, des baleines, et une armoire. (Il te regarde de haut en bas.) L'armoire a dit bonjour.",
+      "libere": "Belle soirée. (Il attend. Il se gratte le persil.) … D'habitude, c'est là que je dis que j'ai vu pire. Ce soir, je n'ai plus envie.",
+      "bavardages": [
+        ["Qu'est-ce que tu as vu de pire ?", "Une soupe de poisson. En pleine nuit. Sans croûtons. (Il remonte son col.) Certains, dans l'équipage, n'ont jamais voulu en reparler."],
+        ["C'est du persil, ta barbe ?", ["Du frisé. Rose vient le dimanche, avec des ciseaux et un air de rien.", "> Et ça repousse ?", "J'ai vu plus lent."]]
+      ],
+      "adieu": "Bon vent !"
+    },
+    "rose-bif": {
+      "accueil": "Bleu, saignant ou à point ? … C'est pour la chambre. Bleu, vue sur la mer. Saignant, vue sur la falaise. À point, c'est au-dessus de la cuisine.",
+      "libere": "Bleu, saignant ou… (Elle te regarde. Elle range son crayon.) À point. Il y a des jours, ça se voit sur les gens.",
+      "bavardages": [
+        ["Je voudrais juste un café.", "Bleu, je te montre la tasse. Saignant, il est tiède. À point, la cuillère tient debout, et toi aussi."],
+        ["Et si je réponds « bien cuit » ?", ["(Elle repose son crayon. Au fond de la salle, un client ramasse son chapeau et sort sans payer.)", "> Je plaisantais.", "(Elle reprend son crayon.) Je note « à point ». On n'en parlera à personne."]]
+      ],
+      "adieu": "À point, merci."
+    },
+    "sir-loin": {
+      "accueil": "Bonjour. On m'avait promis une côte de bœuf. (Serviette au cou, il contemple la falaise.) C'est copieux. J'attends les couverts.",
+      "libere": "On m'a enfin servi. Une vraie, avec du gros sel et des pommes de terre. (Il pose ses couverts, bien parallèles.) Puis-je te confier quelque chose ? La grande était mieux.",
+      "bavardages": [
+        ["Tu viens d'où ?", "D'assez loin. On prend à gauche après la brume, et c'est tout droit pendant trois semaines. Je ne voudrais pas te retenir."]
+      ],
+      "adieu": "Bon appétit. Un jour."
+    },
+    "tante-recote": {
+      "accueil": "Trente-huit, trente-neuf… (Un doigt levé : attends.) … quarante. Bonsoir. Ouvre ton sac. (Elle regarde dedans.) Bien. Pas de falaise.",
+      "libere": "Fermé ! (Elle tend une chaîne entre deux rochers. La mer passe dessous.) Tout compté, du premier coup. Il me reste une soirée entière. … Qu'est-ce que les gens en font ?",
+      "bavardages": [
+        ["Qu'est-ce qui éternue, là-dessous ?", ["Le Mammoutarde. De face, je ne sais pas à quoi il ressemble : personne n'y reste. De côté, il a un très beau profil.", "> Et de derrière ?", "Quand il éternue, il recule sans regarder. Les vagues lui emportent son sel, et moins il en a, plus il recule loin. J'ai mesuré."]],
+        ["Qui volerait une côte ?", "Une nuit, quelqu'un a pris une baie. Avec la vue. (Elle vérifie sa chaîne.) Ma grand-mère n'était partie que cinq minutes."]
+      ],
+      "adieu": "Bonne garde."
+    },
+    "compagnon-du-tour": { "carte": "basse-cote", "quand": "quete chapitre encours e3", "accueil": "At… aaat… (Il se pince le nez.) Non. C'est pas… TCHOUM !" },
+    "couveur": {
+      "nom": "Un Veau-tour assis", "titre": "attend un heureux événement", "carte": "cap-a-l-os", "dessin": "veau-tour", "quand": "quete chapitre encours e2",
+      "accueil": "Chut. Elle a bougé."
+    },
+    "bavette": {
+      "nom": "Une Bavette-bavarde", "titre": "au milieu du sentier, et de sa phrase", "carte": "tournedos-a-la-mer", "dessin": "bavette-bavarde", "quand": "quete chapitre encours e4",
+      "accueil": "… et là, ma cousine se retourne, et devine qui était dans la poêle ?"
+    },
+    "barbe-ecue": {
+      "nom": "Barbe Écue", "titre": "vacancière, côté pile", "carte": "bifteck-les-bains", "dessin": "pateladin f",
+      "accueil": "(Un minuteur sonne. Elle se retourne sur sa serviette.) Voilà. Quatre minutes de ce côté. Parle à mon dos, il écoute.",
+      "libere": "(Le minuteur sonne. Il sonne encore. Elle ne bouge pas.) Laisse. Sans les éternuements, on s'endort. Aujourd'hui, je fais la croûte.",
+      "bavardages": [
+        ["Tu devrais mettre de la crème.", "Du beurre. Et une branche de thym. (Le minuteur sonne. Elle se retourne.) Je ne suis pas venue ici pour sécher."]
+      ],
+      "adieu": "(Souffler dessus, par politesse.)"
+    },
+    "les-tendron": {
+      "nom": "Les Tendron", "titre": "un banc, deux cous, une écharpe", "carte": "cote-a-cote", "dessin": "legumancien f",
+      "accueil": "« Il fait bon », dit-il. « Un peu frais », dit-elle. (Il lui passe l'écharpe.) « Il fait bon », dit-elle. « Un peu frais », dit-il. (Elle la lui rend.)",
+      "libere": "« On ne l'entend plus éternuer », dit-elle. « Ça me manque un peu », dit-il. (La mer fait ce qu'elle peut.) « Atchoum », dit-elle, pour lui faire plaisir.",
+      "bavardages": [
+        ["Vous ne vous disputez jamais ?", "« Jamais », dit-elle. « Une fois », dit-il. « Quand ça ? », dit-elle. (Il regarde longuement la mer.) « Jamais », dit-il."]
+      ],
+      "adieu": "(S'en aller sur la pointe des pieds.)"
+    },
+    "theo-reme": {
+      "nom": "Théo Rème", "titre": "taureau géomètre", "carte": "pre-carre", "dessin": "burrataureau",
+      "accueil": "Tu arrives de biais. (Il te prend par les épaules, et te tourne d'un huitième.) Là. Bien droit. On respire mieux, non ?",
+      "libere": "J'ai ôté une barrière, pour la vue. (Il transpire.) Trois côtés et un courant d'air. J'essaie de le regarder sans compter.",
+      "bavardages": [
+        ["Pourquoi un pré carré ?", "Un rond, on ne sait pas où ça commence. Un triangle, ça pique. Un carré, ça se range."]
+      ],
+      "adieu": "(Sortir à angle droit.)"
+    },
+    "vache-a-part": {
+      "nom": "Une vache à part", "titre": "regarde dans l'autre sens", "carte": "plancher-des-vaches", "dessin": "meuh-le",
+      "accueil": "Les autres attendent un train. (Elle mâche.) Il n'y a pas de train. (Elle mâche.) Moi, je regarde l'escalier.",
+      "libere": "J'ai essayé de regarder comme les autres. (Elle mâche.) Il n'est toujours pas passé. (Elle mâche.) C'est bien, d'attendre à plusieurs.",
+      "bavardages": [
+        ["Quel escalier ?", "Dans la falaise. On descend, on tourne, il y a un coffre. (Elle regarde ses sabots. Elle regarde tes mains.) Voilà. J'attendais quelqu'un avec des mains."]
+      ],
+      "adieu": "Meuh. … Pardon, c'est contagieux."
+    },
+    "marin-ade": {
+      "nom": "Marin Ade", "titre": "loup de mer, à terre", "carte": "plancher-des-vaches", "dessin": "merlanceur h", "role": "quete",
+      "accueil": "(À genoux, il embrasse l'herbe.) Terre… Terre ! Je suis rentré il y a onze ans, et je n'en reviens toujours pas.",
+      "libere": "J'ai mis un pied dans l'eau ! Un seul ! (Il le regarde, très ému.) Depuis, il raconte tout à l'autre.",
+      "bavardages": [
+        ["Tu as le mal de mer ?", "Jamais ! (Au large, une vaguelette. Il s'assied d'un coup.) C'est elle qui a le mal de moi. Elle devient toute verte."]
+      ],
+      "adieu": "Bonne terre !"
+    },
+    "charolais": {
+      "nom": "Le Charolais-à-voile", "titre": "sur la ligne de départ", "carte": "plancher-des-vaches", "dessin": "charolais-a-voile", "quand": "non quete le-vent-en-croupe faite",
+      "accueil": "(Il ne regarde pas les vaches. Il ne regarde pas l'herbe. Il regarde le soleil, et le soleil descend.)"
+    },
+    "boeuf-a-table": {
+      "nom": "Un Bœuf-Carotte", "titre": "entre le buffet et le mur", "carte": "bifteck-les-bains", "dessin": "boeuf-carotte", "quand": "quete la-carotte-et-le-baton encours e1",
+      "accueil": "(Il pousse le mur. Le mur réfléchit.)"
+    },
+    "boeuf-au-pre": {
+      "nom": "Le Bœuf-Carotte", "titre": "lancé, avec une porte autour du cou", "carte": "pre-carre", "dessin": "boeuf-carotte", "quand": "quete la-carotte-et-le-baton encours e3",
+      "accueil": "PLUS VITE ! Elle s'en VA !"
+    },
+    "faucheur": {
+      "nom": "Un Faux-Filet", "titre": "ramasse ce dont l'heure est venue", "carte": "plat-de-cotes", "dessin": "faux-filet", "quand": "quete sir-loin-de-tout encours e2",
+      "accueil": "(Il te regarde. Il regarde sa liste. Il secoue la tête.) Pas toi. Pas aujourd'hui."
+    },
+    "onglet-suspect": {
+      "nom": "Un Onglet-griffu", "titre": "en pleine manucure", "carte": "cote-a-cote", "dessin": "onglet-griffu", "quand": "quete se-tenir-les-cotes encours e2",
+      "accueil": "(Il lime. Il souffle. Il tend la patte, pour admirer de loin.)"
+    }
+  },
+
+  "chapitre": {
+    "resume": "Depuis trois nuits, quelque chose éternue au pied des falaises, et toutes les assiettes de la plage s'envolent. Pour y voir clair, il faudrait un phare. On vient de lui voler sa lampe.",
+    "offre": [
+      "> Ton phare est éteint. C'est normal ?",
+      "J'ai vu pire. (Il secoue la barbe. Il en tombe un peu de persil.) Cette nuit, les Veaux-tours m'ont pris la lampe. Ils la couvent. Ils croient que c'est un œuf.",
+      "> Et qu'est-ce qu'elle éclairait, cette lampe ?",
+      "Un bloc de sel, gros comme un port. Il a toujours été là. (Il baisse la voix.) Mais depuis trois nuits, dedans, ça éternue.",
+      "> Tu as vu pire ?",
+      "Bien sûr. (Il ne dit pas quand.) À chaque fois, la plage s'envole. Hier, un homme a couru jusqu'au Cap derrière son bifteck. Une côte où l'on ne peut plus poser son assiette, ce n'est pas une côte. C'est un courant d'air.",
+      "> Je vais défendre son bifteck.", "> Moi, je mange debout."
+    ],
+    "tot": "J'ai vu plus jeune que toi. (Il cherche.) Mais c'était dans un œuf.",
+    "encours": "J'ai vu pire. (Il compte les assiettes qui restent. Il y en a quatre.) J'ai vu trois.",
+    "etapes": [
+      { "faire": ["visiter cap-a-l-os", "tuer veau-tour x2"], "texte": "Monter au Cap-à-l'Os, où les Veaux-tours couvent la lampe du Phare-à-Moelle à tour de rôle. Convaincre deux d'entre eux que ce n'est pas leur tour." },
+      { "faire": "parler couveur", "texte": "Au Cap-à-l'Os, un dernier Veau-tour est resté assis sur la lampe. Il refuse de se lever : il jure qu'elle a bougé.",
+        "dit": [
+          "(Il est assis sur la lampe. De la lumière lui sort de sous les plumes.) Chut. Elle a bougé.",
+          "> C'est une lampe.",
+          "Elle est ronde, elle est chaude, et elle ne dort pas de la nuit. (Il la retourne, du bout du museau.) Si ce n'est pas un petit, qu'est-ce que c'est ?",
+          ">! Un vol. | (Ses yeux se remplissent. Ça déborde. Le sentier commence à couler.) | (Trouver mieux. Vite.)",
+          "> C'est un petit. Et il est temps qu'il vole.",
+          ">! De la moelle. | (Il bouche les oreilles de la lampe. Il met un moment à les trouver.) | (Choisir ses mots.)",
+          "Déjà ? (Il se lève. Il ne s'était pas levé depuis hier soir. Vous montez la lampe à deux, marche par marche.) … Et s'il tombe ?",
+          "> (Allumer.)",
+          "(Un grand rayon se déplie. Il passe sur les falaises, sur les vagues, il va jusqu'au bout de la mer. Et il revient.) … Il VOLE !",
+          "> (Le laisser pleurer. Bien tenir la rampe.)"
+        ] },
+      { "faire": "parler compagnon-du-tour", "texte": "La lampe est rallumée : au pied des falaises, le bloc de sel s'émiette. Sur la Basse-Côte, quelqu'un ramasse les morceaux. À reculons.",
+        "dit": [
+          "(Dans le sable, une longue trace de pas, à l'envers. Au bout, le Compagnon, le nez rouge, du gros sel plein les poches.) Je t'avais dit que j'irais tout droit !",
+          "> Tu recules.",
+          "Je ne recule pas, j'éternue ! Je ramasse, ça pique, at… ATCHOUM ! (Le voilà trois pas en arrière. Devant lui, il y avait un château de sable.) Et ça me lance vers le morceau suivant ! C'est très pratique !",
+          "> Et si tu te mouchais avant ?",
+          "(Il se mouche. Il attend. Rien.) … Depuis ce MATIN, je recule ! (Il regarde son mouchoir avec beaucoup de respect.)",
+          "> Fais voir ce sel. … Il est tiède.",
+          "Tout le bloc est tiède ! Et regarde, sous les morceaux du fond : ça a grillé. (Une trace brune, en zigzag.) C'est joli, non ?",
+          "> C'est l'Élé-Clair. Il réchauffe, par en dessous.",
+          "(Il ne sourit plus. Il repose le morceau tout doucement.) Alors, là-dedans, il y a quelqu'un qui dormait. Et on l'a réveillé exprès.",
+          "> (Écouter le bloc. Il renifle.)",
+          "Moi, je file aux Friches ! C'est grand, c'est plat, il n'y a plus rien. (Il s'en va. De face. Il en est très fier.) Je ne vois vraiment pas où je pourrais me coincer !",
+          "> (Se souvenir de cette phrase.)"
+        ] },
+      { "faire": "parler bavette", "texte": "Au Tournedos-à-la-Mer, une Bavette-bavarde sait par où l'on entre. Elle sait aussi tout le reste, et elle a commencé par le reste.",
+        "dit": [
+          "(Le sentier est étroit. Elle est au milieu.) … et le mari de ma cousine, un rôti, très bien, très droit, eh bien figure-toi qu'il était déjà ficelé avec une AUTRE !",
+          ">! Par où entre-t-on dans la crique ? | Ne me coupe pas, je perds le fil ! Je reprends. Alors, ma cousine… | (Essayer autrement.)",
+          ">! Tais-toi une minute ! | « Une minute ! » C'est ce qu'elle a dit au steak ! Tu la connais ? Je reprends. Alors, ma cousine… | (Fermer la bouche. Attendre.)",
+          "> (Ne rien dire.)",
+          "… Tu ne dis rien ? (Le vent. Une mouette.) Tu peux parler, tu sais. (La mouette s'en va.) C'est affreux, ce silence. On m'entend PENSER !",
+          "> (Ne rien dire, un peu plus fort.)",
+          "D'accord ! C'est aux Bas-Morceaux, à marée basse, Tante Recôte a la clé ! Et il faut le prendre par le flanc ! Et le flan du Gîte, mardi, c'était MOI !",
+          "> Merci.",
+          "… Tu as dit « merci » ? (Elle reprend des couleurs.) C'est drôle, ma cousine aussi, une fois, elle a dit « merci ». Je reprends.",
+          "> (Partir de côté. Le nez contre la roche.)"
+        ] },
+      { "faire": "parler tante-recote", "texte": "Aux Bas-Morceaux, attendre la marée basse et obtenir une Clé à corned-beef de Tante Recôte. Elle compte ses falaises. Ne prononcer aucun chiffre.",
+        "dit": [
+          "Quarante. Quarante et une. Quarante-d… (Elle te voit.) Bonsoir. … (Elle ferme les yeux.) Une. Deux.",
+          ">! J'ai trois questions. | Trois. Quatre. (Elle s'arrête.) … C'était toi, le trois ? (Elle ferme les yeux.) Une. Deux. | (S'asseoir. Se taire.)",
+          "> (S'asseoir sur un rocher. Compté.)",
+          "(La mer descend pendant qu'elle compte. À la dernière, un goulot de grès dépasse du sable.) … Voilà. Tu viens pour le Mammoutarde.",
+          "> Il était là avant toi ?",
+          "Avant tout le monde. C'est la première enseigne de la côte. La toute première : on n'avait pas encore inventé la porte. Il a ouvert, et personne n'a su par où entrer.",
+          "> Et alors ?",
+          "Alors, il s'est endormi. Ma mère le comptait avec les rochers. (Elle décroche une clé de sa ceinture. Elle hésite. Elle ajoute un mouchoir.) Prends ça aussi. Il n'en a jamais eu.",
+          "> (Prendre les deux.) {donner cle-a-corned-beef}"
+        ] },
+      { "faire": "donjon", "texte": "Descendre dans la Crique Extra-Forte et moucher le Mammoutarde. Rester sur le côté. Après, quelqu'un devrait tout de même lui dire « à vos souhaits »." }
+    ],
+    "rendue": [
+      "(La grande table de la plage. Les assiettes restent où on les pose. Au milieu, un pot de moutarde, pas plus haut qu'une tasse.) Assieds-toi. C'est servi.",
+      "> C'est… lui ?",
+      "Ce qu'il en reste, une fois la colère partie. Rose lui a trouvé un couvercle. (Il tend son pain, comme tout le monde.) C'est lui qui offre. On est ses premiers clients.",
+      "> (Tendre ton pain.)",
+      "(Un tout petit « atchoum ». Le couvercle saute, et retombe de travers. Autour de la table, plus personne ne mâche.)",
+      "> À vos souhaits.",
+      "(On entend la mer. On l'entend longtemps. Puis, du fond du pot, une voix très grave, et minuscule.) … Merci.",
+      "> (Lui remettre son couvercle.)",
+      "(Là-haut, le rayon passe. Un Veau-tour vole à côté, pour lui montrer.) Tu sais, moi, en mer, j'ai vu… (Il cherche. Il cherche longtemps.) … Non. Ça, je ne l'avais jamais vu.",
+      "> (Lui passer la moutarde.)"
+    ]
+  },
+
+  "secondaires": [
+    {
+      "niveau": 170,
+      "offre": [
+        "> Il y a un bœuf dans ta salle à manger.",
+        "Saignant ou à… Ah. Celui-là. (Elle repose son crayon.) Sa carotte est entrée, alors il est entré. Depuis, elle montre le mur, et il pousse le mur.",
+        "> Il pousse fort ?",
+        "Ce matin, j'avais une salle de bains. (Un craquement. Elle n'y fait plus attention.) Trouve-lui une carotte plus belle, et emmène-le au Pré-Carré. Mais qu'il ne l'attrape jamais.",
+        "> Pourquoi jamais ?",
+        "Un bœuf qui n'a plus rien à suivre, ça s'assied. Et ici, il s'assiérait sur les desserts.",
+        "> Je trouve une carotte.", "> Ça te fera une belle grande salle."
+      ],
+      "tot": "(Elle te regarde. Elle note : « bleu ».) Reviens quand ce sera à point.",
+      "encours": "Bleu, saignant ou… (Un craquement.) … avec ou sans mur ?",
+      "etapes": [
+        { "faire": "parler boeuf-a-table", "texte": "À Bifteck-les-Bains, demander au Bœuf-Carotte ce qu'il trouve à la sienne. Puis lui en montrer une plus belle. Il est fidèle : ce ne sera pas la première venue.",
+          "dit": [
+            "(Il pousse. Au bout de son bâton pend une carotte très ordinaire.) Elle est belle, hein ? Huit ans que je la suis. Je n'ai encore vu que son côté gauche.",
+            ">! (Montrer les carottes râpées du buffet.) | Oh ! (Il détourne les yeux.) Qu'est-ce qui leur est ARRIVÉ ? | (Cacher le saladier.)",
+            ">! (En dessiner une sur la nappe.) | Elle a l'air gentille. (Il pousse le mur, pour ne pas te faire de peine.) | (Voir plus grand.)",
+            "> (Lui montrer le hublot. Et, au loin, le phare.)",
+            "(Au bout d'un mât, la manche à air du Cap-à-l'Os : orange, immense, et qui danse. Le mur s'arrête de craquer.) … Elle me fait SIGNE !",
+            "> Je vais la chercher. Ne pousse plus rien."
+          ] },
+        { "faire": ["visiter cap-a-l-os", "tuer boeuf-carotte x2"], "texte": "Décrocher la manche à air du Cap-à-l'Os. Elle est très belle, très orange, et deux autres Bœufs-Carottes l'ont vue les premiers." },
+        { "faire": "parler boeuf-au-pre", "texte": "Courir jusqu'au Pré-Carré, la manche à air au vent, le Bœuf-Carotte derrière. Ne pas ralentir. Ne pas se retourner. Surtout, ne pas sentir la carotte.",
+          "dit": [
+            "(Il galope. Il a emporté la porte du Gîte, la nappe et deux fauteuils. Il ne s'en est pas aperçu.) PLUS VITE ! Elle s'en VA !",
+            "> (Sauter la barrière.)",
+            "(Il fait un tour de pré. Puis deux. Dans un coin, un taureau se cache les yeux : quelqu'un tourne en rond dans son carré.)",
+            "> (Planter le mât au milieu. S'écarter.)",
+            "(Il freine. La manche à air flotte juste au-dessus de lui. Elle descend. Elle lui touche le nez. Il n'aurait qu'à ouvrir la bouche.)",
+            "> Tu ne l'attrapes pas ?",
+            "Et après, je ferais quoi ? (Il s'assied dessous. Le vent tourne, et elle tourne avec.) … Oh. D'ici, on voit aussi le côté droit.",
+            "> (Rapporter les fauteuils.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 171,
+      "offre": [
+        "> Tu as l'air un peu perdu.",
+        "Pas du tout. Ce sont les autres qui ont disparu : mes bagages, mon chemin, et l'heure du thé. (Il plie sa serviette en huit.) Les bagages, ce n'est rien. Le chemin, il reviendra.",
+        "> Et l'heure du thé ?",
+        "C'est plus délicat. Hier, je mets l'eau à chauffer. Je regarde ma montre : quatre heures. Je la regarde encore : six heures. (Il baisse la voix.) Quelqu'un s'est servi.",
+        "> Je te ramène cinq heures.", "> Il te reste l'heure de l'apéritif."
+      ],
+      "tot": "Rien ne presse. Grandis d'abord, je t'en prie. J'ai une chaise.",
+      "encours": "Prends ton temps. (Il consulte sa montre. Elle passe de quatre heures à six heures.) Le mien, on me l'a pris.",
+      "etapes": [
+        { "faire": ["visiter plat-de-cotes", "tuer faux-filet x2"], "texte": "Au Plat-de-Côtes, les Faux-Filets ramassent tout ce qui traîne : les valises, les coquillages, les après-midi. En prier deux de poser leur faux." },
+        { "faire": "parler faucheur", "texte": "Au Plat-de-Côtes, un Faux-Filet très calme trie sa pêche du jour. Au fond de son filet, quelque chose fume, et sent la bergamote.",
+          "dit": [
+            "(Il te regarde. Il regarde sa liste. Il secoue la tête.) Pas toi. Pas aujourd'hui. … C'est pour quoi ?",
+            "> Tu as pris l'heure du thé.",
+            "Je prends ce dont l'heure est venue. C'est le métier. (Il ouvre son filet : deux valises, une étoile de mer, une tasse qui fume.) Celle-là est venue à cinq heures pile.",
+            ">! Elle est à Sir Loin. | Ils disent tous : « Elle est à moi. » (Il referme le filet, sans se fâcher.) | (Lui expliquer le thé.)",
+            "> Elle revient demain. Et après-demain.",
+            "… Elle REVIENT ? (Il pose sa faux.) Les miennes ne reviennent jamais. Et quand elle est là, qu'est-ce qu'on en fait ?",
+            "> On s'assied. On boit quelque chose de chaud.",
+            "C'est tout ? (Il regarde la tasse. Il la regarde longtemps. Il te la tend, à deux mains.) … Attention. Elle est pleine.",
+            "> (La porter sans courir.) {donner heure-du-the}"
+          ] },
+        { "faire": "rapporter heure-du-the a sir-loin", "texte": "Rapporter l'heure du thé à Sir Loin, au Pré-Carré. Quelqu'un suit, à vingt pas, avec une faux et deux valises. Il fait semblant de se promener.",
+          "dit": [
+            "Cinq heures ! (Il la pose sur la nappe. Tout se range autour : la lumière, les ombres, l'appétit.) Trois tasses, je te prie. Nous avons un invité.",
+            "> Où ça ?",
+            "(Derrière la barrière, un grand capuchon se baisse. Trop tard.) Approche donc. Un sucre, ou deux ?",
+            "> (Il n'approche pas. Personne ne lui a jamais dit ça.)",
+            "(Il appuie sa faux contre la barrière. Il s'assied, tout au bord de la chaise.) « D'habitude, quand j'arrive, on me répond : pas tout de suite. »",
+            "> (Lui passer les biscuits.)",
+            "(On boit. Personne ne parle. À six heures, il se lève, il reprend sa faux, il hésite. « Demain ? ») Cinq heures précises. Je mettrai trois tasses.",
+            "> (Finir ta tasse.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 172,
+      "offre": [
+        "> Tu recomptes ?",
+        "Pour la quatrième fois. Quarante-trois. Lundi, j'en avais quarante-quatre. (Elle soulève un galet, au cas où.) Depuis mardi, il m'en manque une.",
+        "> Une côte ? En entier ?",
+        "Avec l'herbe, et deux mouettes. Ma mère n'en a jamais perdu. Enfin, elle ne l'a jamais dit. (Elle te tend un mètre ruban, tout usé.) Fais le tour. Moi, je recompte celles-ci.",
+        "> Je mesure, et je reviens.", "> Quarante-trois, c'est déjà bien."
+      ],
+      "tot": "(Elle feuillette son carnet.) Toi, je t'ai mis dans la colonne « à venir ».",
+      "encours": "Quarante et une, quarante-deux, quarante-trois. (Elle secoue son carnet. Il n'en tombe rien.)",
+      "etapes": [
+        { "faire": ["visiter cote-a-cote", "visiter cap-a-l-os", "visiter tournedos-a-la-mer"], "texte": "Dérouler le mètre ruban au Côte-à-Côte, au Cap-à-l'Os et au Tournedos-à-la-Mer. Chercher une côte. À défaut, chercher l'endroit où elle était." },
+        { "faire": "parler onglet-suspect", "texte": "Au Côte-à-Côte, quelqu'un lime la falaise. Il y a de la poussière rouge partout, et un grand trou tout neuf. L'interroger avec tact : il n'a pas fini la patte gauche.",
+          "dit": [
+            "(Il lime. Il souffle. Il tend la patte, pour admirer de loin.) Rouge falaise. C'est ma teinte.",
+            ">! C'est toi qui as mangé la côte ! | MOI ? Avec CES pattes ? (Il les cache dans son dos. Il est très vexé. On entend limer.) | (Parler d'abord de ses ongles.)",
+            "> Superbe. Et ce grand trou, derrière toi ?",
+            "Ah, ça. Mardi, ça a éternué en bas, et elle est tombée. (Il examine son pouce.) Mais elle ne tenait plus. La mer la grignotait depuis des hivers. Moi, je lime. Elle, elle se ronge.",
+            "> Et elle en prend souvent ?",
+            "Une bouchée chaque hiver. (Aux Bas-Morceaux, une petite lanterne va et vient. Elle compte.) On le sait tous. Personne n'a jamais osé le lui dire. Prends des gants.",
+            "> (Ramasser un galet rouge.)"
+          ] },
+        { "faire": "parler tante-recote", "texte": "Retourner aux Bas-Morceaux, un galet rouge dans la poche. La vérité tient dans une main. Reste à trouver par quel bout la donner.",
+          "dit": [
+            "Alors ? Où est ma quarante-quatrième ?",
+            "> (Poser le galet rouge dans sa main.)",
+            ">! Je l'ai vue ! Tout va bien ! | (Elle te regarde longtemps.) Tu mens comme ma mère. Elle comptait deux fois la dernière. | (Sortir le galet.)",
+            "(Elle le pèse. Elle referme les doigts dessus.) C'est bien elle. … Ne fais pas cette tête. Je sais que la mer en mange. Ma grand-mère en avait cinquante.",
+            "> Alors, pourquoi est-ce que tu comptes ?",
+            "Pour qu'elle voie que quelqu'un regarde. (Une vague monte, s'arrête juste devant ses bottes, et repart sans rien prendre.) Tu vois ? Elle n'ose pas.",
+            "> La Basse-Côte s'est agrandie, tu sais. Que des galets.",
+            "Des galets de chez moi ? (Elle rouvre son carnet. Elle tourne la page. En haut, elle écrit : « Galets ». Elle pose le sien sur la table.) … Un.",
+            "> (Aller lui chercher le deuxième.)"
+          ] }
+      ]
+    },
+    {
+      "titre": "Le vent en croupe", "donneur": "marin-ade", "niveau": 173,
+      "resume": "Marin Ade a construit un bateau qui ne quitte jamais l'herbe : quatre roues, une voile, un bœuf. Un éternuement a déchiré la voile, et le bœuf regarde passer le vent sans lui.",
+      "offre": [
+        "> C'est un bateau, ça ?",
+        "Un Charolais-à-voile ! J'ai toujours rêvé de naviguer. (Il caresse l'herbe.) C'est la mer qui gâchait tout.",
+        "> Et sa voile ?",
+        "Déchirée ! Au premier éternuement, crac, de haut en bas. (Le bœuf soupire.) Chaque soir, il faisait la course avec le soleil. D'ici jusqu'au bord.",
+        "> Et qui gagnait ?",
+        "Le soleil. … Mais de très peu.",
+        "> Je vais recoudre cette voile.", "> Le soleil a de l'avance, tu sais."
+      ],
+      "tot": "Pas encore ! (Il plante un doigt mouillé dans le vent.) Tu n'as pas assez de toile.",
+      "encours": "Un marin sans voile, ça va encore. (Il embrasse un peu d'herbe, pour se remettre.) Mais un bœuf sans voile, c'est un bœuf.",
+      "etapes": [
+        { "faire": "rapporter cuir-de-haut-vol x3 a marin-ade", "texte": "Une bonne voile se taille dans un cuir qui a déjà volé. En demander trois morceaux aux Veaux-tours, et les rapporter à Marin Ade, au Plancher-des-Vaches.",
+          "attend": "Il en faut trois ! À deux, on penche, et je sais très bien comment ça finit.",
+          "dit": [
+            "Du haut vol ! (Il coud, la langue entre les dents. La voile se gonfle avant le dernier point.) Attention, il… Tiens-le ! TIENS-LE !",
+            "> (Attraper la queue.)",
+            "(Le bœuf regarde l'horizon. Le soleil est à trois doigts de l'eau.) C'est l'heure. Va avec lui. Moi, je reste : il faut bien quelqu'un pour garder la terre.",
+            "> (Lui laisser ton sac. Il le tient très fort.)"
+          ] },
+        { "faire": "parler charolais", "texte": "Au Plancher-des-Vaches, le Charolais-à-voile est sur la ligne de départ. Le soleil aussi. Monter, et ne pas chercher les freins : personne n'y a pensé.",
+          "dit": [
+            "(Il racle l'herbe. Personne n'a dit « partez ». Tout le monde a compris.)",
+            "> (S'accrocher.)",
+            "(Le vent se lève. Les roues ne touchent l'herbe qu'une fois sur deux. Toutes les vaches tournent la tête en même temps : enfin, un train.)",
+            "> (Leur faire signe.)",
+            "(Le bord ! Il plante les quatre sabots. La voile claque, et retombe. Le soleil est encore là, juste au-dessus de l'eau, tout rouge.)",
+            "> On a gagné.",
+            "(Il ne répond pas. Il s'assied. C'est la première fois qu'il est en avance : il le regarde se coucher jusqu'au bout.)",
+            "> (Rester aussi.) {donner charolais-a-voile}"
+          ] }
+      ]
+    }
+  ],
+  "succes": { "liberee": "Bien mouché", "bestiaire": "Tous les bons morceaux", "cartes": "Côte que côte", "panoplie": "Vache de tenue", "quetes": "Tailler le bout de gras" }
+}

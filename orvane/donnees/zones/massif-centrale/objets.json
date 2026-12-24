@@ -1,0 +1,418 @@
+[
+  {
+    "id": "point-de-suspension",
+    "nom": "Point de suspension",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 189,
+    "prix": 570,
+    "texte": "Il laisse la route respirer, et la phrase…",
+    "icone": { "forme": "ressort", "couleurs": ["#9AA3A8", "#F2A61B"] }
+  },
+  {
+    "id": "fourchette-haute",
+    "nom": "Fourchette haute",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 189,
+    "prix": 570,
+    "texte": "Au-dessus de son prix, mais bien pratique pour les grandes assiettes.",
+    "icone": { "forme": "croc", "couleurs": ["#9A8F7A", "#F2A61B"] }
+  },
+  {
+    "id": "tube-de-l-ete",
+    "nom": "Tube de l'été",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 189,
+    "prix": 570,
+    "texte": "Voilà. Maintenant, tu l'as dans la tête.",
+    "icone": { "forme": "neon", "couleurs": ["#EAF6FF", "#8FB3C9"] }
+  },
+  {
+    "id": "cardan-de-lait",
+    "nom": "Cardan de lait",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 189,
+    "prix": 570,
+    "texte": "Ça tourne, ça tourne, et un beau matin, c'est du beurre.",
+    "icone": { "forme": "boulon", "couleurs": ["#C7CDD1", "#F0E6CF"] }
+  },
+  {
+    "id": "boule-a-zero",
+    "nom": "Boule à zéro",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 189,
+    "prix": 570,
+    "texte": "Zéro degré, zéro cheveu, zéro regret.",
+    "icone": { "forme": "glace", "couleurs": ["#F3E9C8", "#E8742A"] }
+  },
+  {
+    "id": "andouiller-de-vire",
+    "nom": "Andouiller de Vire",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 192,
+    "prix": 1750,
+    "texte": "Il en repousse un chaque printemps. Il se mange froid, avec de la moutarde, et après le virage.",
+    "icone": { "forme": "corne", "couleurs": ["#8C6A44", "#2F2B28"] }
+  },
+  {
+    "id": "capsule-consignee",
+    "nom": "Capsule consignée",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 192,
+    "prix": 3500,
+    "texte": "On t'en rend trois sous si tu la rapportes. Le roi en a mille, et n'a jamais osé demander où.",
+    "icone": { "forme": "capsule", "couleurs": ["#C8A23C", "#7A2E26"] }
+  },
+  {
+    "id": "lentille-clairvoyante",
+    "nom": "Lentille clairvoyante",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 186,
+    "prix": 280,
+    "texte": "Elle te regarde sortir la casserole. Elle sait très bien comment ça finit.",
+    "icone": { "forme": "graines", "couleurs": ["#7E9A5A", "#C9D6B2"] }
+  },
+  {
+    "id": "brin-de-folie",
+    "nom": "Brin de folie",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 188,
+    "prix": 280,
+    "texte": "Un seul brin, et tu poursuis ton ombre jusqu'au dîner.",
+    "icone": { "forme": "herbes", "couleurs": ["#8FB060", "#B9A3CF"] }
+  },
+  {
+    "id": "basalte-obeissant",
+    "nom": "Basalte obéissant",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 189,
+    "prix": 280,
+    "texte": "« Basalte-là ! » Il s'arrête. Il était déjà arrêté, mais il l'a fait pour toi.",
+    "icone": { "forme": "pierre", "couleurs": ["#3A3F45", "#8C949B"] }
+  },
+  {
+    "id": "rat-cle",
+    "nom": "Rat-clé",
+    "type": "cle",
+    "niveau": 191,
+    "prix": 2900,
+    "texte": "Elle ouvre tout, à condition de gratter un peu.",
+    "icone": { "forme": "cle", "couleurs": ["#F2A61B", "#2B3138"] }
+  },
+  {
+    "id": "chat-peau-a-oreilles",
+    "nom": "Chat-peau à oreilles",
+    "type": "equipement",
+    "niveau": 191,
+    "prix": 11500,
+    "texte": "Les oreilles entendent tout. Elles n'en tiennent aucun compte.",
+    "icone": { "forme": "chapeau", "couleurs": ["#4B545D", "#F2A61B"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "S": [73, 113], "fauxFuyant": [12, 19], "levure": [18, 28] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-chat-pardeur",
+      "apparence": { "forme": "chapeau", "couleurs": ["#4B545D", "#F2A61B"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "chat-suble-fluo",
+    "nom": "Chat-suble fluo",
+    "type": "equipement",
+    "niveau": 192,
+    "prix": 11600,
+    "texte": "Pour qu'on te voie bien, la nuit. Les chats ont voté contre.",
+    "icone": { "forme": "gilet", "couleurs": ["#4B545D", "#F2A61B"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "S": [74, 113], "fauxFuyant": [12, 19], "victuailles": [184, 283] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-chat-pardeur",
+      "apparence": { "forme": "gilet", "couleurs": ["#4B545D", "#F2A61B"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "chat-pelet-de-grelots",
+    "nom": "Chat-pelet de grelots",
+    "type": "equipement",
+    "niveau": 190,
+    "prix": 11400,
+    "texte": "Dix grelots, pour chasser en toute discrétion.",
+    "icone": { "forme": "collier", "couleurs": ["#4B545D", "#F2A61B"], "ornement": "grelot" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "S": [73, 112], "fauxFuyant": [12, 19], "coupDeMaitre": [5, 7] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-chat-pardeur"
+    }
+  },
+  {
+    "id": "bague-a-chaton",
+    "nom": "Bague à chaton",
+    "type": "equipement",
+    "niveau": 188,
+    "prix": 11200,
+    "texte": "Tourne-la vers l'intérieur de la main : elle ronronne.",
+    "icone": { "forme": "bague", "couleurs": ["#4B545D", "#F2A61B"], "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "S": [108, 166], "fauxFuyant": [12, 18] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-chat-pardeur"
+    }
+  },
+  {
+    "id": "ceinture-queue-de-chat",
+    "nom": "Ceinture queue-de-chat",
+    "type": "equipement",
+    "niveau": 187,
+    "prix": 11100,
+    "texte": "Elle se dresse quand tu es content. Pour marchander, c'est une catastrophe.",
+    "icone": { "forme": "ceinture", "couleurs": ["#4B545D", "#F2A61B"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "S": [72, 110], "fauxFuyant": [12, 18], "conservationS": [12, 18] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-chat-pardeur",
+      "apparence": { "forme": "ceinture", "couleurs": ["#4B545D", "#F2A61B"], "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "sabots-a-coussinets",
+    "nom": "Sabots à coussinets",
+    "type": "equipement",
+    "niveau": 186,
+    "prix": 11100,
+    "texte": "On ne t'entend plus arriver. On entend seulement ce que tu fais tomber de la table.",
+    "icone": { "forme": "chaussons", "couleurs": ["#4B545D", "#F2A61B"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "S": [42, 64], "fauxFuyant": [14, 21], "pas": [1, 1] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-chat-pardeur",
+      "apparence": { "forme": "chaussons", "couleurs": ["#4B545D", "#F2A61B"], "motif": "pois" }
+    }
+  },
+  {
+    "id": "couronne-de-capsules",
+    "nom": "Couronne de capsules",
+    "type": "equipement",
+    "niveau": 192,
+    "prix": 17500,
+    "texte": "Vingt et une capsules, toutes consignées. Officiellement, il faut la rendre.",
+    "icone": { "forme": "couronne", "couleurs": ["#7A2E26", "#C8A23C"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "C": [80, 123], "coupDeMaitre": [5, 8], "levure": [20, 31] },
+      "qualite": "boss",
+      "panoplie": "panoplie-rat-pace",
+      "apparence": { "forme": "couronne", "couleurs": ["#7A2E26", "#C8A23C"], "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "cape-rat-piecee",
+    "nom": "Cape rat-piécée",
+    "type": "equipement",
+    "niveau": 192,
+    "prix": 17500,
+    "texte": "Chaque pièce vient d'une autre cape. Les autres capes commencent à se parler.",
+    "icone": { "forme": "cape", "couleurs": ["#7A2E26", "#C8A23C"], "motif": "carreaux" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "C": [80, 123], "coupDeMaitre": [5, 8], "victuailles": [201, 308] },
+      "qualite": "boss",
+      "panoplie": "panoplie-rat-pace",
+      "apparence": { "forme": "cape", "couleurs": ["#7A2E26", "#C8A23C"], "motif": "carreaux" }
+    }
+  },
+  {
+    "id": "medaille-rat-dieuse",
+    "nom": "Médaille rat-dieuse",
+    "type": "equipement",
+    "niveau": 192,
+    "prix": 17500,
+    "texte": "Elle brille surtout quand on a la bouche pleine.",
+    "icone": { "forme": "medaille", "couleurs": ["#7A2E26", "#C8A23C"], "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "C": [47, 72], "coupDeMaitre": [6, 9], "cm": [1, 1] },
+      "qualite": "boss",
+      "panoplie": "panoplie-rat-pace"
+    }
+  },
+  {
+    "id": "rat-pe-a-prix",
+    "nom": "Rat-pe à prix",
+    "type": "equipement",
+    "niveau": 192,
+    "prix": 17500,
+    "texte": "Elle enlève les centimes qui dépassent. Attention aux doigts, ils dépassent aussi.",
+    "icone": { "forme": "rape", "couleurs": ["#7A2E26", "#C8A23C"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "C": [121, 185], "coupDeMaitre": [5, 8] },
+      "qualite": "boss",
+      "panoplie": "panoplie-rat-pace",
+      "apparence": { "forme": "rape", "couleurs": ["#7A2E26", "#C8A23C"] },
+      "outil": {
+        "famille": "rape",
+        "attaque": {
+          "id": "rat-pe-a-prix.rat-boter",
+          "nom": "Rat-boter",
+          "emplacement": 0,
+          "niveau": 192,
+          "element": "C",
+          "cm": 3,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 15,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "C", "puissance": 1.8 }],
+          "texte": "Un copeau par-ci, un copeau par-là. À la fin, il ne reste que l'étiquette."
+        }
+      }
+    }
+  },
+  {
+    "id": "chat-riot",
+    "nom": "Chat-riot",
+    "type": "equipement",
+    "niveau": 188,
+    "prix": 8400,
+    "texte": "Trois roues vont tout droit. La quatrième a vu un papillon.",
+    "icone": { "forme": "mascotte", "couleurs": ["#F2A61B", "#8C949B"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "fauxFuyant": [20, 31], "remontant": [15, 24] },
+      "qualite": "soigne",
+      "mascotte": { "dessin": "chat-riot" }
+    }
+  },
+  {
+    "id": "accuse-de-reception",
+    "nom": "Accusé de réception",
+    "texte": "Fort-Mage a signé d'un coup de dent. C'est parfaitement légal.",
+    "type": "quete",
+    "niveau": 188,
+    "prix": 0,
+    "icone": { "forme": "lettre", "couleurs": ["#F4ECD8", "#F2A61B"] }
+  },
+  {
+    "id": "lentilles-d-ella",
+    "nom": "Lentilles d'Ella",
+    "texte": "Il y en a deux. Elles te suivent du regard, et elles ont l'air de t'aimer bien.",
+    "type": "quete",
+    "niveau": 186,
+    "prix": 0,
+    "icone": { "forme": "graines", "couleurs": ["#7E9A5A", "#C9D6B2"] }
+  },
+  {
+    "id": "confetti-de-prospectus",
+    "nom": "Confetti de prospectus",
+    "texte": "On lit « GRA ». On ne saura jamais si c'était « TUIT » ou « TIN ».",
+    "type": "quete",
+    "niveau": 189,
+    "prix": 0,
+    "icone": { "forme": "ticket", "couleurs": ["#F4F1E6", "#F2A61B"] }
+  },
+  {
+    "id": "pain-au-chat-colat",
+    "nom": "Pain au chat-colat",
+    "texte": "Deux barres, quatre pattes. Il retombe toujours du bon côté.",
+    "type": "consommable",
+    "niveau": 186,
+    "prix": 330,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#F2A61B", "#F3E0BE"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 289 }], "parCombat": 3 }
+  },
+  {
+    "id": "soupe-ape-de-securite",
+    "nom": "Soupe-ape de sécurité",
+    "texte": "Quand la pression monte, on en boit un bol, et on siffle un peu.",
+    "type": "consommable",
+    "niveau": 188,
+    "prix": 560,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#F2A61B", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 1197 }] }
+  },
+  {
+    "id": "poule-au-pot-d-echappement",
+    "nom": "Poule au pot d'échappement",
+    "texte": "On la pose sur le moteur en partant. À l'arrivée, elle est fondante, et le camion sent le thym.",
+    "type": "consommable",
+    "niveau": 190,
+    "prix": 1140,
+    "icone": { "forme": "tarte", "couleurs": ["#F2A61B", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "degatsPct", "valeur": 6, "minutes": 12 }] }
+  },
+  {
+    "id": "bottes-de-sept-lieux-communs",
+    "nom": "Bottes de sept lieux communs",
+    "type": "equipement",
+    "niveau": 187,
+    "prix": 8400,
+    "texte": "En trois pas, tu es loin, et tu as déjà dit qu'il n'y avait plus de saisons.",
+    "icone": { "forme": "bottes", "couleurs": ["#F2A61B", "#4B545D"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "S": [65, 100], "victuailles": [163, 251], "fauxFuyant": [11, 17] },
+      "qualite": "soigne",
+      "apparence": { "forme": "bottes", "couleurs": ["#F2A61B", "#4B545D"] }
+    }
+  },
+  {
+    "id": "batteur-a-plat",
+    "nom": "Batteur à plat",
+    "type": "equipement",
+    "niveau": 189,
+    "prix": 8500,
+    "texte": "Il ne démarre que si on le secoue. Ça tombe bien, c'est le principe.",
+    "icone": { "forme": "fouet", "couleurs": ["#F2A61B", "#4B545D"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "C": [99, 152], "levure": [17, 25] },
+      "qualite": "soigne",
+      "apparence": { "forme": "fouet", "couleurs": ["#F2A61B", "#4B545D"] },
+      "outil": {
+        "famille": "fouet",
+        "attaque": {
+          "id": "batteur-a-plat.coup-de-fouet",
+          "nom": "Coup de fouet",
+          "emplacement": 0,
+          "niveau": 189,
+          "element": "C",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "croix", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "C", "puissance": 1.8 }],
+          "texte": "Un tour de poignet, et ça mousse partout."
+        }
+      }
+    }
+  }
+]

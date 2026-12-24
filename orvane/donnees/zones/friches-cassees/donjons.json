@@ -1,0 +1,86 @@
+[
+  {
+    "id": "boite-dans-la-boite",
+    "zone": "friches-cassees",
+    "nom": "La Boîte dans la Boîte",
+    "niveau": 184,
+    "cle": "cle-en-kit",
+    "porte": { "carte": "friches-cassees.retour-a-l-emballeur" },
+    "salles": [
+      {
+        "carte": {
+          "id": "friches-cassees.boite-dans-la-boite-1",
+          "nom": "La Boîte de Dehors",
+          "pos": null,
+          "role": "salle",
+          "traits": ["ruines", "cour"],
+          "texte": "C'est écrit « HAUT » sur les quatre murs, sur le sol et sur le plafond. Quelqu'un avait très peur de se tromper."
+        },
+        "groupes": [
+          ["blisterique", "rideau-d-enfer"],
+          ["blisterique", "rideau-d-enfer", "chariognard", "liche-lorraine"],
+          ["blisterique", "rideau-d-enfer", "chariognard", "liche-lorraine", "revenant-des-courses", "chariognard"],
+          [
+            "blisterique",
+            "rideau-d-enfer",
+            "chariognard",
+            "liche-lorraine",
+            "revenant-des-courses",
+            "chariognard",
+            "rupture-de-stock"
+          ]
+        ]
+      },
+      {
+        "carte": {
+          "id": "friches-cassees.boite-dans-la-boite-2",
+          "nom": "La Boîte de Dedans",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "place"],
+          "texte": "Du polystyrène jusqu'aux genoux. Tu avances en faisant « crouic ». Eux aussi. Au moins, on s'entend venir."
+        },
+        "groupes": [
+          ["rupture-de-stock", "arete-toi"],
+          ["rupture-de-stock", "arete-toi", "arete-toi", "liche-lorraine"],
+          ["rupture-de-stock", "arete-toi", "arete-toi", "liche-lorraine", "revenant-des-courses", "rupture-de-stock"],
+          [
+            "rupture-de-stock",
+            "arete-toi",
+            "arete-toi",
+            "liche-lorraine",
+            "revenant-des-courses",
+            "rupture-de-stock",
+            "chariognard"
+          ]
+        ]
+      },
+      {
+        "carte": {
+          "id": "friches-cassees.boite-dans-la-boite-3",
+          "nom": "La Boîte d'Encore Dedans",
+          "pos": null,
+          "role": "salle",
+          "traits": ["rochers", "croisement"],
+          "texte": "Le papier est doux, il fait tiède, et tous les coins sont arrondis. On dirait que quelqu'un a peur que tu te casses."
+        },
+        "groupes": [
+          ["automate-de-caisse", "chariognard"],
+          ["automate-de-caisse", "chariognard", "chariognard", "revenant-des-courses"],
+          ["automate-de-caisse", "chariognard", "chariognard", "revenant-des-courses", "blisterique", "arete-toi"],
+          ["automate-de-caisse", "chariognard", "chariognard", "revenant-des-courses", "blisterique", "arete-toi", "blisterique"]
+        ]
+      }
+    ],
+    "boss": "contenant",
+    "sallesBoss": {
+      "id": "friches-cassees.boite-dans-la-boite-boss",
+      "nom": "Le Fond de la Boîte",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 6516, "objets": [{ "objet": "huitieme-couche", "n": 2 }], "titre": "Grand Déballeur" },
+    "texte": "Une grande boîte. Par le trou, on voit une boîte. Par le trou de la boîte… Bon. Ça sent le carton, et, tout au fond, un peu le beurre."
+  }
+]

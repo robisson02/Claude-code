@@ -1,0 +1,32 @@
+[
+  {
+    "id": "prunier-verbal",
+    "nom": "Prunier-verbal",
+    "metier": "cueilleur",
+    "niveau": 178,
+    "objet": "prune-majoree",
+    "dessin": "prunier-verbal",
+    "repousse": 500,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "mine-de-rien",
+    "nom": "Mine de rien",
+    "metier": "saunier",
+    "niveau": 180,
+    "objet": "zinc-de-comptoir",
+    "dessin": "mine-de-rien",
+    "repousse": 500,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "palettuvier",
+    "nom": "Palettuvier",
+    "metier": "bucheron",
+    "niveau": 183,
+    "objet": "planche-de-salut",
+    "dessin": "palettuvier",
+    "repousse": 510,
+    "quantite": [1, 3]
+  }
+]

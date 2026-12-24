@@ -1,0 +1,78 @@
+[
+  {
+    "id": "cryptes-noyees",
+    "zone": "patacombes",
+    "nom": "Les Cryptes Noyées",
+    "niveau": 168,
+    "cle": "cle-psydre",
+    "porte": { "carte": "patacombes.quai" },
+    "salles": [
+      {
+        "carte": {
+          "id": "patacombes.cryptes-noyees-1",
+          "nom": "La Crypte Pareille",
+          "pos": null,
+          "role": "salle",
+          "traits": ["rochers", "croisement"],
+          "texte": "Un canal, douze colonnes, une lanterne. Retiens bien l'endroit."
+        },
+        "groupes": [
+          ["coupon-jarret", "hache-parmentier"],
+          ["coupon-jarret", "hache-parmentier", "patate-chaude", "pomme-fatale"],
+          ["coupon-jarret", "hache-parmentier", "patate-chaude", "pomme-fatale", "patate-chaude", "hache-parmentier"],
+          [
+            "coupon-jarret",
+            "hache-parmentier",
+            "patate-chaude",
+            "pomme-fatale",
+            "patate-chaude",
+            "hache-parmentier",
+            "squelette-frites"
+          ]
+        ]
+      },
+      {
+        "carte": {
+          "id": "patacombes.cryptes-noyees-2",
+          "nom": "L'Autre Crypte Pareille",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "chemin-EO"],
+          "texte": "Un canal, douze colonnes, une lanterne. Tu te retournes. Un canal, douze colonnes, une lanterne."
+        },
+        "groupes": [
+          ["blisterique", "patate-chaude"],
+          ["blisterique", "patate-chaude", "coupon-jarret", "vite-lotte"],
+          ["blisterique", "patate-chaude", "coupon-jarret", "vite-lotte", "hache-parmentier", "vite-lotte"],
+          ["blisterique", "patate-chaude", "coupon-jarret", "vite-lotte", "hache-parmentier", "vite-lotte", "coupon-jarret"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "patacombes.cryptes-noyees-3",
+          "nom": "La Crypte Encore Pareille",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "place"],
+          "texte": "Un canal, onze colonnes… ONZE ! Enfin du nouveau ! … Ah, non. La douzième était derrière toi."
+        },
+        "groupes": [
+          ["datte-limite", "vite-lotte", "squelette-frites"],
+          ["datte-limite", "vite-lotte", "squelette-frites", "patate-chaude"],
+          ["datte-limite", "vite-lotte", "squelette-frites", "patate-chaude", "patate-chaude", "coupon-jarret"],
+          ["datte-limite", "vite-lotte", "squelette-frites", "patate-chaude", "patate-chaude", "coupon-jarret", "coupon-jarret"]
+        ]
+      }
+    ],
+    "boss": "brochet-dore",
+    "sallesBoss": {
+      "id": "patacombes.cryptes-noyees-boss",
+      "nom": "Le Grand Circuit",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 5628, "objets": [{ "objet": "ecaille-toute-pareille", "n": 2 }], "titre": "Hors circuit" },
+    "texte": "Une arche de travers, les pieds dans l'eau. Au-dessus, un panneau : « VOUS ÊTES ICI ». Dessous, quelqu'un a ajouté à la main : « Encore »."
+  }
+]

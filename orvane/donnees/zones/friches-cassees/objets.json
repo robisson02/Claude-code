@@ -1,0 +1,404 @@
+[
+  {
+    "id": "part-d-ombre",
+    "nom": "Part d'ombre",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 181,
+    "prix": 530,
+    "texte": "Coupée en huit, servie froide. Recompte : il y en a neuf.",
+    "icone": { "forme": "tarte", "couleurs": ["#D9A84A", "#5A5148"] }
+  },
+  {
+    "id": "arete-de-bus",
+    "nom": "Arête de bus",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 181,
+    "prix": 530,
+    "texte": "Rien n'y passe jamais. Mais il y a un banc.",
+    "icone": { "forme": "arete", "couleurs": ["#E6EBE4", "#7FA7A0"] }
+  },
+  {
+    "id": "roue-de-secousse",
+    "nom": "Roue de secousse",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 181,
+    "prix": 530,
+    "texte": "À garder dans le coffre, pour les jours où tout irait trop bien.",
+    "icone": { "forme": "roue", "couleurs": ["#8A5A3A", "#6E7478"] }
+  },
+  {
+    "id": "fer-meture-definitive",
+    "nom": "Fer-meture définitive",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 181,
+    "prix": 530,
+    "texte": "Elle a déjà rouvert deux fois.",
+    "icone": { "forme": "tole", "couleurs": ["#8B8F91", "#A65A35"] }
+  },
+  {
+    "id": "commission-oubliee",
+    "nom": "Commission oubliée",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 181,
+    "prix": 530,
+    "texte": "Tu savais bien que tu oubliais quelque chose. C'était ça.",
+    "icone": { "forme": "panier", "couleurs": ["#B98A5A", "#8DB05A"] }
+  },
+  {
+    "id": "gout-d-avant",
+    "nom": "Goût d'avant",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 184,
+    "prix": 1630,
+    "texte": "On ferme les yeux, et on a sept ans, un short, et le menton qui coule.",
+    "icone": { "forme": "pomme", "couleurs": ["#C8321F", "#5E8C3A"] }
+  },
+  {
+    "id": "huitieme-couche",
+    "nom": "Huitième couche",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 184,
+    "prix": 3300,
+    "texte": "On croyait qu'il y en avait sept. Elle aussi.",
+    "icone": { "forme": "carton", "couleurs": ["#B98A56", "#D7E3E6"] }
+  },
+  {
+    "id": "prune-majoree",
+    "nom": "Prune majorée",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 178,
+    "prix": 260,
+    "texte": "Si tu ne la cueilles pas sous quinze jours, elle triple.",
+    "icone": { "forme": "baies", "couleurs": ["#5E3A78", "#B9A8CC"] }
+  },
+  {
+    "id": "zinc-de-comptoir",
+    "nom": "Zinc de comptoir",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 180,
+    "prix": 260,
+    "texte": "On s'y accoude, et on a tout de suite un avis sur tout.",
+    "icone": { "forme": "lingot", "couleurs": ["#AEB6BA", "#7C7A72"] }
+  },
+  {
+    "id": "planche-de-salut",
+    "nom": "Planche de salut",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 183,
+    "prix": 270,
+    "texte": "Elle t'a sauvé une fois. Elle en parle à toutes les autres planches.",
+    "icone": { "forme": "buche", "couleurs": ["#B98E5E", "#8DB05A"] }
+  },
+  {
+    "id": "cle-en-kit",
+    "nom": "Clé en kit",
+    "type": "cle",
+    "niveau": 183,
+    "prix": 2700,
+    "texte": "Un anneau, un paneton, six vis, et une notice où un petit bonhomme a l'air bien trop content.",
+    "icone": { "forme": "cle", "couleurs": ["#8DB05A", "#35332F"] }
+  },
+  {
+    "id": "casquette-plate-forme",
+    "nom": "Casquette plate-forme",
+    "type": "equipement",
+    "niveau": 183,
+    "prix": 10800,
+    "texte": "Si plate qu'on peut y poser un café. Évite de dire oui de la tête.",
+    "icone": { "forme": "casquette", "couleurs": ["#7C7A72", "#8DB05A"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "T": [70, 108], "rideau": [12, 18], "levure": [18, 27] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-fond-de-tiroir",
+      "apparence": { "forme": "casquette", "couleurs": ["#7C7A72", "#8DB05A"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "gilet-pare-bulles",
+    "nom": "Gilet pare-bulles",
+    "type": "equipement",
+    "niveau": 184,
+    "prix": 10900,
+    "texte": "Il arrête tous les coups. Les enfants, eux, n'arrêtent pas de le faire éclater.",
+    "icone": { "forme": "gilet", "couleurs": ["#7C7A72", "#8DB05A"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "T": [71, 109], "rideau": [12, 18], "victuailles": [177, 271] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-fond-de-tiroir",
+      "apparence": { "forme": "gilet", "couleurs": ["#7C7A72", "#8DB05A"], "motif": "pois" }
+    }
+  },
+  {
+    "id": "capsule-temporelle",
+    "nom": "Capsule temporelle",
+    "type": "equipement",
+    "niveau": 182,
+    "prix": 10700,
+    "texte": "À ne pas ouvrir avant cent ans. Dedans, il reste quelques bulles.",
+    "icone": { "forme": "medaille", "couleurs": ["#7C7A72", "#8DB05A"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "T": [70, 107], "rideau": [12, 18], "coupDeMaitre": [4, 7] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-fond-de-tiroir"
+    }
+  },
+  {
+    "id": "opercule-des-poetes-disparus",
+    "nom": "Opercule des poètes disparus",
+    "type": "equipement",
+    "niveau": 180,
+    "prix": 10500,
+    "texte": "Ô couvercle, mon couvercle ! On lit le poème au fond, quand on a tout léché.",
+    "icone": { "forme": "bague", "couleurs": ["#7C7A72", "#8DB05A"], "motif": "broderie" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "T": [104, 159], "rideau": [12, 18] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-fond-de-tiroir"
+    }
+  },
+  {
+    "id": "ceinture-colle-au-corps",
+    "nom": "Ceinture colle-au-corps",
+    "type": "equipement",
+    "niveau": 179,
+    "prix": 10400,
+    "texte": "Facile à mettre. Pour l'ôter, prévoir un ami et un mur.",
+    "icone": { "forme": "ceinture", "couleurs": ["#7C7A72", "#8DB05A"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "T": [69, 106], "rideau": [23, 35] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-fond-de-tiroir",
+      "apparence": { "forme": "ceinture", "couleurs": ["#7C7A72", "#8DB05A"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "sabots-roule-ma-poule",
+    "nom": "Sabots roule-ma-poule",
+    "type": "equipement",
+    "niveau": 178,
+    "prix": 10300,
+    "texte": "Quatre roulettes, dont une qui n'est pas d'accord.",
+    "icone": { "forme": "sabots", "couleurs": ["#7C7A72", "#8DB05A"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "T": [39, 59], "rideau": [6, 10], "ouverture": [96, 148], "pas": [1, 1] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-fond-de-tiroir",
+      "apparence": { "forme": "sabots", "couleurs": ["#7C7A72", "#8DB05A"], "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "boite-cranienne",
+    "nom": "Boîte crânienne",
+    "type": "equipement",
+    "niveau": 184,
+    "prix": 16300,
+    "texte": "Toutes tes idées, rangées par taille. La plus petite, au fond, ne veut pas sortir.",
+    "icone": { "forme": "casque", "couleurs": ["#B98A56", "#D7E3E6"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "F": [77, 118], "ouverture": [193, 296], "levure": [19, 30] },
+      "qualite": "boss",
+      "panoplie": "panoplie-suremballe",
+      "apparence": { "forme": "casque", "couleurs": ["#B98A56", "#D7E3E6"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "cape-de-film-catastrophe",
+    "nom": "Cape de film catastrophe",
+    "type": "equipement",
+    "niveau": 184,
+    "prix": 16300,
+    "texte": "Transparente, étirable, et toujours collée à elle-même au pire moment.",
+    "icone": { "forme": "cape", "couleurs": ["#B98A56", "#D7E3E6"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "F": [77, 118], "ouverture": [193, 296], "victuailles": [193, 296] },
+      "qualite": "boss",
+      "panoplie": "panoplie-suremballe",
+      "apparence": { "forme": "cape", "couleurs": ["#B98A56", "#D7E3E6"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "coeur-fragile",
+    "nom": "Cœur fragile",
+    "type": "equipement",
+    "niveau": 184,
+    "prix": 16300,
+    "texte": "« Manipuler avec soin. » C'est écrit des deux côtés, et ça vaut pour les deux.",
+    "icone": { "forme": "broche", "couleurs": ["#B98A56", "#D7E3E6"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "F": [43, 67], "ouverture": [109, 167], "coupDeMaitre": [3, 4], "cm": [1, 1] },
+      "qualite": "boss",
+      "panoplie": "panoplie-suremballe"
+    }
+  },
+  {
+    "id": "ouvre-boite-de-nuit",
+    "nom": "Ouvre-boîte de nuit",
+    "type": "equipement",
+    "niveau": 184,
+    "prix": 16300,
+    "texte": "Il n'ouvre pas avant vingt-deux heures. Et pas en sabots.",
+    "icone": { "forme": "couteau", "couleurs": ["#B98A56", "#D7E3E6"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "F": [116, 178], "ouverture": [193, 296] },
+      "qualite": "boss",
+      "panoplie": "panoplie-suremballe",
+      "apparence": { "forme": "couteau", "couleurs": ["#B98A56", "#D7E3E6"] },
+      "outil": {
+        "famille": "couteau",
+        "attaque": {
+          "id": "ouvre-boite-de-nuit.faire-l-ouverture",
+          "nom": "Faire l'ouverture",
+          "emplacement": 0,
+          "niveau": 184,
+          "element": "F",
+          "cm": 3,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 15,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "F", "puissance": 1.85 }],
+          "texte": "Un quart de tour à gauche, et la soirée commence."
+        }
+      }
+    }
+  },
+  {
+    "id": "bon-petit-diable",
+    "nom": "Bon-Petit-Diable",
+    "type": "equipement",
+    "niveau": 180,
+    "prix": 7900,
+    "texte": "Il porte tout, et il ne se plaint de rien. Il ne montre les cornes que dans les escaliers.",
+    "icone": { "forme": "monture", "couleurs": ["#8DB05A", "#7C7A72"] },
+    "equipement": {
+      "emplacement": "monture",
+      "stats": { "victuailles": [210, 322], "savoirFaire": [14, 21] },
+      "qualite": "soigne",
+      "monture": { "dessin": "bon-petit-diable", "vitesse": 1.6 }
+    }
+  },
+  {
+    "id": "panier-des-quatre-saisons",
+    "nom": "Panier des quatre saisons",
+    "texte": "Quatre fruits, une année entière. Ça ne pèse presque rien.",
+    "type": "quete",
+    "niveau": 178,
+    "prix": 0,
+    "icone": { "forme": "panier", "couleurs": ["#C8321F", "#8DB05A"] }
+  },
+  {
+    "id": "prunes-sans-rancune",
+    "nom": "Prunes sans rancune",
+    "texte": "Douze, et pas un papier avec. Ça lui a coûté.",
+    "type": "quete",
+    "niveau": 180,
+    "prix": 0,
+    "icone": { "forme": "baies", "couleurs": ["#5E3A78", "#B9A8CC"] }
+  },
+  {
+    "id": "pain-toufle",
+    "nom": "Pain-toufle",
+    "texte": "On le retrouve toujours sous un meuble. Encore tiède, et jamais par deux.",
+    "type": "consommable",
+    "niveau": 178,
+    "prix": 310,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#A65A35", "#F3E0BE"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 275 }], "parCombat": 3 }
+  },
+  {
+    "id": "veloute-de-feu-vert",
+    "nom": "Velouté de feu vert",
+    "texte": "Du poireau, de la crème, et on redémarre.",
+    "type": "consommable",
+    "niveau": 180,
+    "prix": 520,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#8DB05A", "#A65A35"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 1138 }] }
+  },
+  {
+    "id": "radis-moi-tout",
+    "nom": "Radis-moi tout",
+    "texte": "Poêlé au beurre, avec ses fanes. Il ne sait pas garder un secret.",
+    "type": "consommable",
+    "niveau": 182,
+    "prix": 1070,
+    "icone": { "forme": "tarte", "couleurs": ["#A65A35", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "coupDeMaitre", "valeur": 7, "minutes": 12 }] }
+  },
+  {
+    "id": "bague-d-ouverture-facile",
+    "nom": "Bague d'ouverture facile",
+    "type": "equipement",
+    "niveau": 179,
+    "prix": 7800,
+    "texte": "Tu tires un petit coup, et c'est la bague qui vient.",
+    "icone": { "forme": "anneau", "couleurs": ["#8DB05A", "#A65A35"], "motif": "uni" },
+    "equipement": { "emplacement": "bague", "stats": { "E": [94, 144], "ouverture": [157, 240] }, "qualite": "soigne" }
+  },
+  {
+    "id": "ciseau-rare",
+    "nom": "Ciseau rare",
+    "type": "equipement",
+    "niveau": 181,
+    "prix": 7900,
+    "texte": "Il ne découpe que des fenêtres. On en voit très peu, et toujours au printemps.",
+    "icone": { "forme": "ciseau", "couleurs": ["#8DB05A", "#A65A35"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "T": [95, 146], "coupDeMaitre": [4, 6] },
+      "qualite": "soigne",
+      "apparence": { "forme": "ciseau", "couleurs": ["#8DB05A", "#A65A35"] },
+      "outil": {
+        "famille": "ciseau",
+        "attaque": {
+          "id": "ciseau-rare.coup-de-ciseaux",
+          "nom": "Coup de ciseaux",
+          "emplacement": 0,
+          "niveau": 181,
+          "element": "T",
+          "cm": 3,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 15,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 1.7 }],
+          "texte": "Clic. C'était déjà fini."
+        }
+      }
+    }
+  }
+]

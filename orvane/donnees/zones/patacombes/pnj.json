@@ -1,0 +1,180 @@
+[
+  {
+    "id": "croquette-mort",
+    "nom": "Croquette-Mort",
+    "titre": "gardien des galeries",
+    "carte": "patacombes.sous-chef-lieu",
+    "dessin": { "id": "croquette-mort" },
+    "role": "quete",
+    "dialogue": "croquette-mort.dialogue"
+  },
+  {
+    "id": "la-dauphine",
+    "nom": "La Dauphine",
+    "titre": "future reine des lieux, elle attend",
+    "carte": "patacombes.sous-chef-lieu",
+    "dessin": {
+      "classe": "patissorcier",
+      "sexe": "f",
+      "peau": "#6E4527",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "bonnet", "couleurs": ["#C9A66B", "#8A6A42"] },
+        { "forme": "tunique", "couleurs": ["#8A6A42", "#57B7B5"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "la-dauphine.dialogue"
+  },
+  {
+    "id": "la-duchesse",
+    "nom": "La Duchesse",
+    "titre": "marchande de tout ce qui pousse dans le noir",
+    "carte": "patacombes.sous-chef-lieu",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "f",
+      "peau": "#E3BC94",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "bonnet", "couleurs": ["#C9A66B", "#F4F1EA"] },
+        { "forme": "tunique", "couleurs": ["#F4F1EA", "#8A6A42"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "patacombes.etal",
+    "dialogue": "la-duchesse.dialogue"
+  },
+  {
+    "id": "cousin-germain",
+    "nom": "Cousin Germain",
+    "titre": "cousin de tout le monde, bricoleur du village",
+    "carte": "patacombes.sous-chef-lieu",
+    "dessin": {
+      "classe": "legumancien",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "bonnet", "couleurs": ["#F4F1EA", "#8A6A42"] },
+        { "forme": "tunique", "couleurs": ["#8A6A42", "#57B7B5"] }
+      ]
+    },
+    "role": "etabli",
+    "dialogue": "cousin-germain.dialogue"
+  },
+  {
+    "id": "passe-puree",
+    "nom": "Passe-Purée",
+    "titre": "passeur de l'eau claire",
+    "carte": "patacombes.quai",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "bonnet", "couleurs": ["#C9A66B", "#57B7B5"] },
+        { "forme": "tunique", "couleurs": ["#57B7B5", "#8A6A42"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "patacombes.guichet",
+    "dialogue": "passe-puree.dialogue"
+  },
+  {
+    "id": "compagnon-du-tour-patacombes",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "patacombes.croisee",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-patacombes.dialogue",
+    "condition": { "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "mille-patates",
+    "nom": "Mille patates",
+    "titre": "ne dorment pas",
+    "carte": "patacombes.dortoir",
+    "dessin": { "id": "patacombes-mur-mur" },
+    "role": "ambiance",
+    "dialogue": "mille-patates.dialogue"
+  },
+  {
+    "id": "amy-don",
+    "nom": "Amy Don",
+    "titre": "repasseuse de l'eau",
+    "carte": "patacombes.nappe-phreatique",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "f",
+      "peau": "#F3D3B3",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "bonnet", "couleurs": ["#F4F1EA", "#C9A66B"] },
+        { "forme": "tunique", "couleurs": ["#C9A66B", "#8A6A42"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "amy-don.dialogue"
+  },
+  {
+    "id": "mur-vexe",
+    "nom": "Le mur du fond",
+    "titre": "vexé",
+    "carte": "patacombes.cul-de-sac",
+    "dessin": { "id": "patacombes-mur-mur" },
+    "role": "ambiance",
+    "dialogue": "mur-vexe.dialogue"
+  },
+  {
+    "id": "doyenne",
+    "nom": "La doyenne",
+    "titre": "écrevisse, très bien vissée",
+    "carte": "patacombes.nappe-phreatique",
+    "dessin": { "id": "homardi-gras" },
+    "role": "ambiance",
+    "dialogue": "doyenne.dialogue",
+    "condition": { "type": "quete", "quete": "mene-en-bateau", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "petite-chaude",
+    "nom": "La petite Patate-Chaude",
+    "titre": "ne reste jamais longtemps",
+    "carte": "patacombes.epluchettes",
+    "dessin": { "id": "patate-chaude" },
+    "role": "ambiance",
+    "dialogue": "petite-chaude.dialogue",
+    "condition": { "type": "quete", "quete": "passer-la-patate-chaude", "etat": "encours", "etape": "e3" }
+  },
+  {
+    "id": "trois-patates",
+    "nom": "Trois patates",
+    "titre": "numéros 4 806, 4 807 et 4 808",
+    "carte": "patacombes.puregatoire",
+    "dessin": { "id": "patacombes-patates-a-l-oeil" },
+    "role": "ambiance",
+    "dialogue": "trois-patates.dialogue",
+    "condition": { "type": "non", "condition": { "type": "quete", "quete": "chacun-son-tour", "etat": "faite" } }
+  },
+  {
+    "id": "prepose",
+    "nom": "Le Préposé",
+    "titre": "guichet unique, frite unique",
+    "carte": "patacombes.friture",
+    "dessin": { "id": "squelette-frites" },
+    "role": "ambiance",
+    "dialogue": "prepose.dialogue"
+  },
+  {
+    "id": "mere-fournil-patacombes",
+    "nom": "Mère Fournil",
+    "titre": "boulangère de la toute première fournée",
+    "carte": "patacombes.sous-chef-lieu",
+    "dessin": { "id": "mere-fournil" },
+    "role": "quete",
+    "dialogue": "mere-fournil-patacombes.dialogue",
+    "condition": { "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "faite" }
+  }
+]

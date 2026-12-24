@@ -1,0 +1,192 @@
+[
+  {
+    "id": "defendre-son-bifteck",
+    "nom": "Défendre son bifteck",
+    "type": "principale",
+    "zone": "cote-de-boeuf",
+    "niveau": 169,
+    "donneur": "pere-sillade",
+    "prealables": [{ "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "faite" }],
+    "resume": "Depuis trois nuits, quelque chose éternue au pied des falaises, et toutes les assiettes de la plage s'envolent. Pour y voir clair, il faudrait un phare. On vient de lui voler sa lampe.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Monter au Cap-à-l'Os, où les Veaux-tours couvent la lampe du Phare-à-Moelle à tour de rôle. Convaincre deux d'entre eux que ce n'est pas leur tour.",
+        "objectifs": [
+          { "type": "visiter", "carte": "cote-de-boeuf.cap-a-l-os" },
+          { "type": "tuer", "monstre": "veau-tour", "n": 2 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Au Cap-à-l'Os, un dernier Veau-tour est resté assis sur la lampe. Il refuse de se lever : il jure qu'elle a bougé.",
+        "objectifs": [{ "type": "parler", "pnj": "couveur" }],
+        "dialogue": "defendre-son-bifteck.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "La lampe est rallumée : au pied des falaises, le bloc de sel s'émiette. Sur la Basse-Côte, quelqu'un ramasse les morceaux. À reculons.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-cote-de-boeuf" }],
+        "dialogue": "defendre-son-bifteck.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Au Tournedos-à-la-Mer, une Bavette-bavarde sait par où l'on entre. Elle sait aussi tout le reste, et elle a commencé par le reste.",
+        "objectifs": [{ "type": "parler", "pnj": "bavette" }],
+        "dialogue": "defendre-son-bifteck.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Aux Bas-Morceaux, attendre la marée basse et obtenir une Clé à corned-beef de Tante Recôte. Elle compte ses falaises. Ne prononcer aucun chiffre.",
+        "objectifs": [{ "type": "parler", "pnj": "tante-recote" }],
+        "dialogue": "defendre-son-bifteck.e5"
+      },
+      {
+        "id": "e6",
+        "texte": "Descendre dans la Crique Extra-Forte et moucher le Mammoutarde. Rester sur le côté. Après, quelqu'un devrait tout de même lui dire « à vos souhaits ».",
+        "objectifs": [{ "type": "donjon", "donjon": "crique-extra-forte" }]
+      },
+      {
+        "id": "e7",
+        "texte": "Retourne voir le Père Sillade.",
+        "objectifs": [{ "type": "parler", "pnj": "pere-sillade" }],
+        "dialogue": "defendre-son-bifteck.e7"
+      }
+    ],
+    "recompenses": {
+      "xp": 848750,
+      "ble": 20600,
+      "choix": [
+        { "objet": "chapeau-a-large-bord-de-mer", "n": 1 },
+        { "objet": "medaille-d-aloyaute", "n": 1 },
+        { "objet": "santi-gras", "n": 1 }
+      ]
+    },
+    "chapitre": 24
+  },
+  {
+    "id": "la-carotte-et-le-baton",
+    "nom": "La carotte et le bâton",
+    "type": "secondaire",
+    "zone": "cote-de-boeuf",
+    "niveau": 170,
+    "donneur": "rose-bif",
+    "prealables": [],
+    "resume": "Un Bœuf-Carotte a suivi sa carotte jusque dans la salle à manger du Gîte à la Noix, et il bloque le buffet. Trouve une carotte plus belle que la sienne et ramène-le au Pré-Carré, sans jamais le laisser la rattraper.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "À Bifteck-les-Bains, demander au Bœuf-Carotte ce qu'il trouve à la sienne. Puis lui en montrer une plus belle. Il est fidèle : ce ne sera pas la première venue.",
+        "objectifs": [{ "type": "parler", "pnj": "boeuf-a-table" }],
+        "dialogue": "la-carotte-et-le-baton.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Décrocher la manche à air du Cap-à-l'Os. Elle est très belle, très orange, et deux autres Bœufs-Carottes l'ont vue les premiers.",
+        "objectifs": [
+          { "type": "visiter", "carte": "cote-de-boeuf.cap-a-l-os" },
+          { "type": "tuer", "monstre": "boeuf-carotte", "n": 2 }
+        ]
+      },
+      {
+        "id": "e3",
+        "texte": "Courir jusqu'au Pré-Carré, la manche à air au vent, le Bœuf-Carotte derrière. Ne pas ralentir. Ne pas se retourner. Surtout, ne pas sentir la carotte.",
+        "objectifs": [{ "type": "parler", "pnj": "boeuf-au-pre" }],
+        "dialogue": "la-carotte-et-le-baton.e3"
+      }
+    ],
+    "recompenses": { "xp": 231500, "ble": 5600, "objets": [{ "objet": "pain-de-mer", "n": 3 }] }
+  },
+  {
+    "id": "sir-loin-de-tout",
+    "nom": "Sir Loin de tout",
+    "type": "secondaire",
+    "zone": "cote-de-boeuf",
+    "niveau": 171,
+    "donneur": "sir-loin",
+    "prealables": [],
+    "resume": "Entre le Plat-de-Côtes et la mer, Sir Loin a perdu ses bagages, son chemin et l'heure du thé. Retrouve au moins l'heure du thé : pour le reste, il dit qu'il n'est pas pressé.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Plat-de-Côtes, les Faux-Filets ramassent tout ce qui traîne : les valises, les coquillages, les après-midi. En prier deux de poser leur faux.",
+        "objectifs": [
+          { "type": "visiter", "carte": "cote-de-boeuf.plat-de-cotes" },
+          { "type": "tuer", "monstre": "faux-filet", "n": 2 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Au Plat-de-Côtes, un Faux-Filet très calme trie sa pêche du jour. Au fond de son filet, quelque chose fume, et sent la bergamote.",
+        "objectifs": [{ "type": "parler", "pnj": "faucheur" }],
+        "dialogue": "sir-loin-de-tout.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter l'heure du thé à Sir Loin, au Pré-Carré. Quelqu'un suit, à vingt pas, avec une faux et deux valises. Il fait semblant de se promener.",
+        "objectifs": [{ "type": "rapporter", "objet": "heure-du-the", "n": 1, "a": "sir-loin" }],
+        "dialogue": "sir-loin-de-tout.e3"
+      }
+    ],
+    "recompenses": { "xp": 231500, "ble": 5600, "objets": [{ "objet": "pot-au-feu-de-detresse", "n": 2 }] }
+  },
+  {
+    "id": "se-tenir-les-cotes",
+    "nom": "Se tenir les côtes",
+    "type": "secondaire",
+    "zone": "cote-de-boeuf",
+    "niveau": 172,
+    "donneur": "tante-recote",
+    "prealables": [],
+    "resume": "Tante Recôte a recompté trois fois, et il manque une côte depuis mardi. Fais le tour des falaises avec son mètre ruban, et ne lui dis pas trop vite que la mer en reprend un morceau chaque hiver.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Dérouler le mètre ruban au Côte-à-Côte, au Cap-à-l'Os et au Tournedos-à-la-Mer. Chercher une côte. À défaut, chercher l'endroit où elle était.",
+        "objectifs": [
+          { "type": "visiter", "carte": "cote-de-boeuf.cote-a-cote" },
+          { "type": "visiter", "carte": "cote-de-boeuf.cap-a-l-os" },
+          { "type": "visiter", "carte": "cote-de-boeuf.tournedos-a-la-mer" }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Au Côte-à-Côte, quelqu'un lime la falaise. Il y a de la poussière rouge partout, et un grand trou tout neuf. L'interroger avec tact : il n'a pas fini la patte gauche.",
+        "objectifs": [{ "type": "parler", "pnj": "onglet-suspect" }],
+        "dialogue": "se-tenir-les-cotes.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Retourner aux Bas-Morceaux, un galet rouge dans la poche. La vérité tient dans une main. Reste à trouver par quel bout la donner.",
+        "objectifs": [{ "type": "parler", "pnj": "tante-recote" }],
+        "dialogue": "se-tenir-les-cotes.e3"
+      }
+    ],
+    "recompenses": { "xp": 231500, "ble": 5600, "objets": [{ "objet": "pave-dans-la-mer", "n": 2 }] }
+  },
+  {
+    "id": "le-vent-en-croupe",
+    "nom": "Le vent en croupe",
+    "type": "secondaire",
+    "zone": "cote-de-boeuf",
+    "niveau": 173,
+    "donneur": "marin-ade",
+    "prealables": [],
+    "resume": "Marin Ade a construit un bateau qui ne quitte jamais l'herbe : quatre roues, une voile, un bœuf. Un éternuement a déchiré la voile, et le bœuf regarde passer le vent sans lui.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Une bonne voile se taille dans un cuir qui a déjà volé. En demander trois morceaux aux Veaux-tours, et les rapporter à Marin Ade, au Plancher-des-Vaches.",
+        "objectifs": [{ "type": "rapporter", "objet": "cuir-de-haut-vol", "n": 3, "a": "marin-ade" }],
+        "dialogue": "le-vent-en-croupe.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Au Plancher-des-Vaches, le Charolais-à-voile est sur la ligne de départ. Le soleil aussi. Monter, et ne pas chercher les freins : personne n'y a pensé.",
+        "objectifs": [{ "type": "parler", "pnj": "charolais" }],
+        "dialogue": "le-vent-en-croupe.e2"
+      }
+    ],
+    "recompenses": { "xp": 231500, "ble": 5600, "objets": [{ "objet": "pain-de-mer", "n": 3 }] }
+  }
+]

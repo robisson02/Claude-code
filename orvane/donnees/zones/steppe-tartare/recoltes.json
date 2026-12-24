@@ -1,0 +1,42 @@
+[
+  {
+    "id": "capre-diem",
+    "nom": "Câpre diem",
+    "metier": "cueilleur",
+    "niveau": 138,
+    "objet": "capre-du-jour",
+    "dessin": "capre-diem",
+    "repousse": 430,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "orge-de-barbarie",
+    "nom": "Orge de Barbarie",
+    "metier": "moissonneur",
+    "niveau": 140,
+    "objet": "grain-de-barbarie",
+    "dessin": "orge-de-barbarie",
+    "repousse": 430,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "selle-de-sel",
+    "nom": "Selle de sel",
+    "metier": "saunier",
+    "niveau": 142,
+    "objet": "sel-de-cheval",
+    "dessin": "selle-de-sel",
+    "repousse": 440,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "buisson-a-allumettes",
+    "nom": "Buisson à allumettes",
+    "metier": "bucheron",
+    "niveau": 144,
+    "objet": "bois-de-pomme-allumette",
+    "dessin": "buisson-a-allumettes",
+    "repousse": 440,
+    "quantite": [1, 3]
+  }
+]

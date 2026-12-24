@@ -1,0 +1,419 @@
+[
+  {
+    "id": "meche-vendue",
+    "nom": "Mèche vendue",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 165,
+    "prix": 460,
+    "texte": "Vendue pour une bouchée de pain. Tout le monde était déjà au courant.",
+    "icone": { "forme": "ficelle", "couleurs": ["#C8A878", "#E2662C"] }
+  },
+  {
+    "id": "oeil-de-velours",
+    "nom": "Œil de velours",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 165,
+    "prix": 460,
+    "texte": "Il te suit partout. Même dans le sac. Surtout dans le sac.",
+    "icone": { "forme": "tissu", "couleurs": ["#6B4A8A", "#D8B56A"] }
+  },
+  {
+    "id": "dessus-du-gratin",
+    "nom": "Dessus du gratin",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 165,
+    "prix": 460,
+    "texte": "On dit toujours qu'on le partage.",
+    "icone": { "forme": "galette", "couleurs": ["#D99A3C", "#F0DCA8"] }
+  },
+  {
+    "id": "frite-a-moelle",
+    "nom": "Frite à moelle",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 165,
+    "prix": 460,
+    "texte": "On la trempe, on la croque, et on regarde s'il n'en reste pas une au fond.",
+    "icone": { "forme": "os", "couleurs": ["#E9B54A", "#FFF0C8"] }
+  },
+  {
+    "id": "loupi-lotte",
+    "nom": "Loupi-lotte",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 165,
+    "prix": 460,
+    "texte": "Elle s'éteint quand on ferme le sac. Enfin, on suppose.",
+    "icone": { "forme": "ampoule", "couleurs": ["#F0B84A", "#5B3A78"] }
+  },
+  {
+    "id": "cotte-de-chips",
+    "nom": "Cotte de chips",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 168,
+    "prix": 1410,
+    "texte": "Elle arrête tous les coups. Elle n'arrête pas les gourmands.",
+    "icone": { "forme": "carapace", "couleurs": ["#E8C05A", "#FFF3CF"] }
+  },
+  {
+    "id": "ecaille-toute-pareille",
+    "nom": "Écaille toute pareille",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 168,
+    "prix": 2800,
+    "texte": "Il en a mille. Celle-ci est de loin la plus… Non. C'est la même.",
+    "icone": { "forme": "ecaille", "couleurs": ["#D9B23C", "#3F6B4A"] }
+  },
+  {
+    "id": "germe-reconcilie",
+    "nom": "Germe réconcilié",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 162,
+    "prix": 220,
+    "texte": "Ils se sont serré la feuille. Pour la racine, on verra plus tard.",
+    "icone": { "forme": "racine", "couleurs": ["#C9C27A", "#8A5FA0"] }
+  },
+  {
+    "id": "sel-d-outre-tombe",
+    "nom": "Sel d'outre-tombe",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 164,
+    "prix": 230,
+    "texte": "Une pincée dans la soupe, et la soupe te raconte son enfance.",
+    "icone": { "forme": "sel-tas", "couleurs": ["#E9E4DA", "#BFE0DE"] }
+  },
+  {
+    "id": "queue-de-vis",
+    "nom": "Queue de vis",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 167,
+    "prix": 230,
+    "texte": "Un quart de tour à droite, et elle tient toute seule dans l'assiette.",
+    "icone": { "forme": "pince", "couleurs": ["#5B7C8A", "#C9D3D6"] }
+  },
+  {
+    "id": "cle-psydre",
+    "nom": "Clé-psydre",
+    "type": "cle",
+    "niveau": 167,
+    "prix": 2300,
+    "texte": "Elle coule goutte à goutte. Quand elle est vide, c'est trop tard, ou c'est l'heure du goûter.",
+    "icone": { "forme": "cle", "couleurs": ["#57B7B5", "#1B130D"] }
+  },
+  {
+    "id": "bonnet-d-epluchures",
+    "nom": "Bonnet d'épluchures",
+    "type": "equipement",
+    "niveau": 167,
+    "prix": 9300,
+    "texte": "Une seule épluchure, d'un bout à l'autre. Celui qui l'a faite n'a plus jamais parlé d'autre chose.",
+    "icone": { "forme": "bonnet", "couleurs": ["#8A6A42", "#C9A66B"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "T": [64, 99], "coupDeMaitre": [4, 6], "levure": [16, 25] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-patachon",
+      "apparence": { "forme": "bonnet", "couleurs": ["#8A6A42", "#C9A66B"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "la-robe-des-champs",
+    "nom": "La Robe des champs",
+    "type": "equipement",
+    "niveau": 168,
+    "prix": 9400,
+    "texte": "On la porte à même la peau. Surtout la peau.",
+    "icone": { "forme": "tunique", "couleurs": ["#8A6A42", "#C9A66B"], "motif": "carreaux" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "T": [65, 99], "coupDeMaitre": [4, 6], "victuailles": [162, 249] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-patachon",
+      "apparence": { "forme": "tunique", "couleurs": ["#8A6A42", "#C9A66B"], "motif": "carreaux" }
+    }
+  },
+  {
+    "id": "l-ordre-de-la-frite",
+    "nom": "L'Ordre de la Frite",
+    "type": "equipement",
+    "niveau": 166,
+    "prix": 9200,
+    "texte": "Décernée à quelqu'un qui l'avait, un lundi matin.",
+    "icone": { "forme": "medaille", "couleurs": ["#8A6A42", "#C9A66B"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "T": [64, 98], "coupDeMaitre": [8, 12] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-patachon"
+    }
+  },
+  {
+    "id": "l-oeil-de-patate",
+    "nom": "L'Œil-de-patate",
+    "type": "equipement",
+    "niveau": 164,
+    "prix": 9000,
+    "texte": "Il s'ouvre quand tu cherches tes clés. Il sait très bien où elles sont.",
+    "icone": { "forme": "bague", "couleurs": ["#8A6A42", "#C9A66B"], "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "T": [95, 146], "coupDeMaitre": [4, 6] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-patachon"
+    }
+  },
+  {
+    "id": "ceinture-sac-a-patates",
+    "nom": "Ceinture sac-à-patates",
+    "type": "equipement",
+    "niveau": 163,
+    "prix": 8900,
+    "texte": "Contenance : dix kilos. On te demande souvent si tu livres.",
+    "icone": { "forme": "sacoche", "couleurs": ["#8A6A42", "#C9A66B"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "T": [63, 97], "coupDeMaitre": [4, 6], "conservationT": [10, 16] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-patachon",
+      "apparence": { "forme": "sacoche", "couleurs": ["#8A6A42", "#C9A66B"], "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "sabots-pommes-sautees",
+    "nom": "Sabots pommes-sautées",
+    "type": "equipement",
+    "niveau": 162,
+    "prix": 8900,
+    "texte": "À feu vif, dans le beurre, en secouant bien. Après, on tient à peine en place.",
+    "icone": { "forme": "sabots", "couleurs": ["#8A6A42", "#C9A66B"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "T": [33, 50], "coupDeMaitre": [2, 3], "fauxFuyant": [5, 8], "pas": [1, 1] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-patachon",
+      "apparence": { "forme": "sabots", "couleurs": ["#8A6A42", "#C9A66B"], "motif": "pois" }
+    }
+  },
+  {
+    "id": "coiffe-a-rebrousse-ecailles",
+    "nom": "Coiffe à rebrousse-écailles",
+    "type": "equipement",
+    "niveau": 168,
+    "prix": 14100,
+    "texte": "Elle se met dans le mauvais sens. C'est le bon.",
+    "icone": { "forme": "casque", "couleurs": ["#3F6B4A", "#D9B23C"], "motif": "ecailles" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "E": [71, 108], "ouverture": [177, 271], "levure": [18, 27] },
+      "qualite": "boss",
+      "panoplie": "panoplie-circuit-court",
+      "apparence": { "forme": "casque", "couleurs": ["#3F6B4A", "#D9B23C"], "motif": "ecailles" }
+    }
+  },
+  {
+    "id": "cotte-tout-pareil",
+    "nom": "Cotte tout-pareil",
+    "type": "equipement",
+    "niveau": 168,
+    "prix": 14100,
+    "texte": "Mille écailles, et c'est mille fois la même. On a vérifié jusqu'à la huit centième.",
+    "icone": { "forme": "plastron", "couleurs": ["#3F6B4A", "#D9B23C"], "motif": "ecailles" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "E": [71, 108], "ouverture": [177, 271], "victuailles": [177, 271] },
+      "qualite": "boss",
+      "panoplie": "panoplie-circuit-court",
+      "apparence": { "forme": "plastron", "couleurs": ["#3F6B4A", "#D9B23C"], "motif": "ecailles" }
+    }
+  },
+  {
+    "id": "le-revers-de-la-medaille",
+    "nom": "Le Revers de la médaille",
+    "type": "equipement",
+    "niveau": 168,
+    "prix": 14100,
+    "texte": "Devant, elle brille. Derrière, il est écrit : « Voir devant ».",
+    "icone": { "forme": "medaille", "couleurs": ["#3F6B4A", "#D9B23C"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "E": [37, 57], "ouverture": [92, 142], "coupDeMaitre": [2, 4], "cm": [1, 1] },
+      "qualite": "boss",
+      "panoplie": "panoplie-circuit-court"
+    }
+  },
+  {
+    "id": "brochette-a-brochet",
+    "nom": "Brochette à brochet",
+    "type": "equipement",
+    "niveau": 168,
+    "prix": 14100,
+    "texte": "Un brochet, une brochette. Quelqu'un a dû se dire que c'était écrit.",
+    "icone": { "forme": "harpon", "couleurs": ["#3F6B4A", "#D9B23C"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "E": [106, 163], "ouverture": [177, 271] },
+      "qualite": "boss",
+      "panoplie": "panoplie-circuit-court",
+      "apparence": { "forme": "harpon", "couleurs": ["#3F6B4A", "#D9B23C"] },
+      "outil": {
+        "famille": "harpon",
+        "attaque": {
+          "id": "brochette-a-brochet.pique-au-vif",
+          "nom": "Piqué au vif",
+          "emplacement": 0,
+          "niveau": 168,
+          "element": "E",
+          "cm": 4,
+          "rayon": { "min": 2, "max": 5, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "E", "puissance": 2.05 }],
+          "texte": "Droit devant, et retour par le même chemin."
+        }
+      }
+    }
+  },
+  {
+    "id": "tubermule",
+    "nom": "Tubermule",
+    "type": "equipement",
+    "niveau": 164,
+    "prix": 6800,
+    "texte": "Le Cavalier faisait trop de bruit : elle s'est choisi quelqu'un de plus calme. Elle va partout, à condition que ce soit son idée.",
+    "icone": { "forme": "monture", "couleurs": ["#57B7B5", "#8A6A42"] },
+    "equipement": {
+      "emplacement": "monture",
+      "stats": { "victuailles": [192, 294], "rideau": [6, 10] },
+      "qualite": "soigne",
+      "monture": { "dessin": "tubermule", "vitesse": 1.6 }
+    }
+  },
+  {
+    "id": "pouf-de-terre",
+    "nom": "Pouf de terre",
+    "texte": "On s'assied dessus, et il fait « pouf ». Il ne sait rien faire d'autre, mais il le fait bien.",
+    "type": "quete",
+    "niveau": 162,
+    "prix": 0,
+    "icone": { "forme": "farine-sac", "couleurs": ["#C9A66B", "#8A6A42"] }
+  },
+  {
+    "id": "bouchon-de-puree",
+    "nom": "Bouchon de purée",
+    "texte": "Il prend toutes les formes, et il les garde. Surtout celle du doigt.",
+    "type": "quete",
+    "niveau": 163,
+    "prix": 0,
+    "icone": { "forme": "pomme-de-terre", "couleurs": ["#F0DCA8", "#D99A3C"] }
+  },
+  {
+    "id": "pain-eperdu",
+    "nom": "Pain éperdu",
+    "texte": "Il a tourné neuf fois dans la galerie. Il est très, très content de te voir.",
+    "type": "consommable",
+    "niveau": 162,
+    "prix": 270,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#C9A66B", "#F3E0BE"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 246 }], "parCombat": 3 }
+  },
+  {
+    "id": "soupe-terraine",
+    "nom": "Soupe-terraine",
+    "texte": "On la commence au rez-de-chaussée, et on finit au fond du bol.",
+    "type": "consommable",
+    "niveau": 164,
+    "prix": 450,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#C9A66B", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 1021 }] }
+  },
+  {
+    "id": "gratin-tamarre",
+    "nom": "Gratin-tamarre",
+    "texte": "Ça croustille si fort que la conversation attendra le dessert.",
+    "type": "consommable",
+    "niveau": 166,
+    "prix": 920,
+    "icone": { "forme": "tarte", "couleurs": ["#C9A66B", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "coupDeMaitre", "valeur": 7, "minutes": 12 }] }
+  },
+  {
+    "id": "chaussons-aux-pommes-de-terre",
+    "nom": "Chaussons aux pommes de terre",
+    "type": "equipement",
+    "niveau": 163,
+    "prix": 6700,
+    "texte": "Une étourderie du boulanger. Depuis, on fait la queue pour en avoir.",
+    "icone": { "forme": "chaussons", "couleurs": ["#57B7B5", "#C9A66B"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "T": [57, 88], "fauxFuyant": [19, 29] },
+      "qualite": "soigne",
+      "apparence": { "forme": "chaussons", "couleurs": ["#57B7B5", "#C9A66B"] }
+    }
+  },
+  {
+    "id": "econome-de-ses-gestes",
+    "nom": "Économe de ses gestes",
+    "type": "equipement",
+    "niveau": 165,
+    "prix": 6800,
+    "texte": "Il épluche une seule fois, d'un seul geste, et il se repose en le regardant tomber.",
+    "icone": { "forme": "couteau", "couleurs": ["#57B7B5", "#C9A66B"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "S": [87, 133], "levure": [14, 22] },
+      "qualite": "soigne",
+      "apparence": { "forme": "couteau", "couleurs": ["#57B7B5", "#C9A66B"] },
+      "outil": {
+        "famille": "couteau",
+        "attaque": {
+          "id": "econome-de-ses-gestes.coup-de-couteau",
+          "nom": "Coup de couteau",
+          "emplacement": 0,
+          "niveau": 165,
+          "element": "S",
+          "cm": 3,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 15,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "S", "puissance": 1.85 }],
+          "texte": "Un petit geste, là où il faut."
+        }
+      }
+    }
+  },
+  {
+    "id": "feve-de-l-eclair",
+    "nom": "Fève de l'Éclair",
+    "type": "equipement",
+    "niveau": 168,
+    "prix": 0,
+    "texte": "Un éclair qui ne fond pas et ne se mange pas. Trois gourmands ont vérifié, trois dents s'en souviennent.",
+    "icone": { "forme": "feve", "couleurs": ["#F2C230", "#FFF6D0"] },
+    "equipement": { "emplacement": "feve", "stats": { "C": [126, 194], "coupDeMaitre": [5, 8], "cm": [1, 1] }, "qualite": "feve" }
+  }
+]

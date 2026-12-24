@@ -1,0 +1,515 @@
+{
+  "zone": "steppe-tartare",
+  "sousTitre": "Un dîner à gagner tous les soirs, et personne à table",
+  "arrivee": "Le ciel prend toute la place. En dessous, de l'herbe blonde, des collines hachées menu, et un vent plein de poivre. Il éternue. « À tes souhaits », dis-tu, par réflexe. Au loin, une file d'attente traverse la plaine. Elle n'avance pas.",
+  "style": "steppe",
+  "flancs": "steppe-tartare-terre-hachee",
+  "sbires": ["tete-de-gondole", "promo-flash", "fil-d-attente"],
+  "groupes": [
+    "corni-chien + loup-des-steaks x2 3", "capricorne + tarte-arentule + corni-chien 3", "cheval-de-frisee + tarte-arentule 3", "capricorne x2 + corni-chien 2",
+    "cheval-de-frisee + loup-des-steaks 2", "corni-chien x2 + tarte-arentule 2",
+    "cheval-de-frisee + loup-des-steaks x2 + corni-chien 2 brigade 2", "capricorne x2 + tarte-arentule x2 2 brigade 2",
+    "loup-des-steaks x3 + corni-chien x2 + cheval-de-frisee 2 brigade 3"
+  ],
+
+  "monstres": {
+    "capricorne": {
+      "texte": "Il monte tout en haut du rocher. Une fois en haut, il veut être en bas. Il tient le rocher pour responsable.",
+      "repliques": ["Je fonce ! Non. Si. … Si !"],
+      "sorts": [
+        "Coup de câpre | 3 cm : degats | Petit, rond, vinaigré. On ne le voit pas venir, on le sent passer.",
+        "Tête de bois | 3 cm, contact, relance 2 : degats 0.6 + pousse 3 | Il baisse la tête, et tu recules de 3 cases. S'il y a un rocher avant, c'est toi qui le salues.",
+        "Saute-artisan | 2 cm, 1-4, cible ennemi, relance 2 : dans-le-dos | Il passe par-dessus toi et retombe juste derrière. De là, il peut te pousser vers ses amis : regarde qui est devant toi.",
+        "Câprice | 1 cm, soi, relance 3 : dissipe etats + +2 pas 2t | Il a changé d'avis. Tout ce que tu lui avais collé tombe, et il gagne 2 Pas jusqu'à la fin de son prochain tour."
+      ]
+    },
+    "cheval-de-frisee": {
+      "degats": 1.2,
+      "texte": "Un cheval qui ne galope pas, une salade qui ne se laisse pas faire. On ne l'a jamais vu bouger. On ne l'a jamais vu perdre une course non plus.",
+      "repliques": ["(Il hennit. Il reste là.)"],
+      "sorts": [
+        "Coup de vinaigrette | 3 cm, 1-4 : degats | Trois mesures d'huile, une de vinaigre, et le tout dans l'œil.",
+        "Barrage frisé | 3 cm, soi, relance 3 : pose nappe rond 2 2t entree : degats 0.35 + retire 1 pas | Des feuilles hérissées à deux cases autour de lui, pour deux tours. Chaque fois qu'on y entre, ça pique, et ça coûte 1 Pas.",
+        "Au galop, sur place | 3 cm, soi, rond 1 sans-centre, relance 2 : degats 0.6 + pousse 2 | Il rue dans tous les sens. Ses voisins reculent de 2 cases. Lui, d'aucune.",
+        "Derrière moi ! | 2 cm, soi, rond 2, allies, relance 3 : bouclier 0.5 2t | Ses amis à deux cases ou moins, et lui, reçoivent un bouclier pour deux tours. Attire-les ailleurs : lui ne suivra pas."
+      ]
+    },
+    "tarte-arentule": {
+      "texte": "Huit pattes, une croûte dorée, et des croisillons tirés au cordeau. Elle te déconseille la part du milieu : c'est elle.",
+      "repliques": ["Reste donc pour le dessert."],
+      "sorts": [
+        "Coup de fourchette | 3 cm, 1-3 : degats | Elle en a une au bout de chaque patte. À table, c'est très commode. En face, moins.",
+        "Croisillons | 2 cm, 1-4, relance 3 : pose nappe carre 1 2t entree : retire 2 pas | Une grille de pâte sur neuf cases, pour deux tours. Qui y entre perd 2 Pas : fais le tour.",
+        "Fil de confiture | 3 cm, 2-4 ligne, cible ennemi, relance 2 : degats 0.6 + attire 3 | En ligne droite, jusqu'à quatre cases, elle t'accroche et te tire de 3 cases vers elle. Décale-toi d'un pas, et la confiture passe à côté.",
+        "Tarte en pleine figure | 2 cm, contact, relance 3 : aveugle 1 1t | De la fraise dans les deux yeux : pendant un tour, tu ne vises plus que tes voisins. Tu peux lécher. Ça ne va pas plus vite."
+      ]
+    },
+    "loup-des-steaks": {
+      "texte": "Il chasse en bande, entre l'entrée et le dessert. Il dit qu'il ne mord que les gens bien cuits. Il te demande si tu as eu chaud.",
+      "repliques": ["Saignant, ou à point ?", "Ne te retourne pas. Vraiment. Ça m'arrange."],
+      "sorts": [
+        "À point nommé | 3 cm : degats + si dos : degats 0.6 | Un coup de dents. Dans le dos, il en prend deux tiers de plus : finis ton tour en le regardant, ou contre un mur.",
+        "Meute saisie | 2 cm, soi, rond 3, allies, relance 3 : +20% degats 2t | Il hurle, et toute la bande a faim : ceux qui sont à trois cases ou moins font 20 % de dégâts en plus, jusqu'à la fin de leur prochain tour.",
+        {
+          "sort": "Loupé ! | 3 cm, 1-2, relance 4 : invoque | Il laisse une tranche debout à côté de lui. De loin, c'est tout à fait un loup. De près, c'est une tranche qui mord un peu. Deux au plus.",
+          "commis": { "nom": "Loup au carpaccio", "victuailles": 0.15, "coup": "Dent fine" }
+        }
+      ]
+    },
+    "corni-chien": {
+      "texte": "Il se tient tout droit au bord de son trou, et il prévient. De quoi ? De tout. Hier, il a prévenu qu'il était mardi.",
+      "repliques": ["ALERTE ! … C'est toi, l'alerte."],
+      "sorts": [
+        "Aboiement aigre | 3 cm, 1-4 : degats | Un jet de vinaigre à quatre cases. L'aboiement, c'est pour qu'on sache d'où ça vient.",
+        "Sentinelle | 2 cm, 1-7 sans-vue, cible ennemi, relance 3, priorite 2 : marque 20 2t | Il te montre de la patte, même derrière un mur : pendant deux tours, ils te visent tous, et tu prends 20 % de dégâts en plus.",
+        "Tous au terrier ! | 2 cm, 1-5 sans-vue, cible allie, relance 2 : echange + bouclier 0.5 2t | Il plonge dans son trou et change de place avec un ami, qui reçoit un bouclier pour deux tours. Tu visais un cornichon ? C'est un loup."
+      ]
+    },
+    "oeuf-a-cheval": {
+      "degats": 2.1,
+      "texte": "Un œuf très fier, sur un cheval très haché. Il a gagné toutes ses batailles en arrivant le premier. Parfois avant l'ennemi.",
+      "repliques": ["En avant ! Au jaune !"],
+      "sorts": [
+        "Sabre au clair d'œuf | 3 cm : degats | Un moulinet, un salut, un coup. Le salut prend beaucoup de temps, mais il y tient.",
+        "Au grand galop | 3 cm, contact, ligne 4, relance 2 : degats 0.7 + pousse 1 | Le souffle du galop, sur cinq cases, tout droit devant lui : un coup, et 1 case de recul pour qui s'y trouve. Ne faites pas la file. Pour une fois.",
+        "L'œuf du maître | 2 cm, soi, relance 3, priorite 2 : +40 maitre 2t | Son jaune s'allume : jusqu'à la fin de son prochain tour, 40 % de chances en plus de Coup de maître. Quand il brille, va voir ailleurs.",
+        {
+          "sort": "Mettre pied à terre | 2 cm, 1-2, relance 20, attente 2 : invoque | À son troisième tour, il descend de selle. Une seule fois. Il faut alors battre l'œuf et le cheval, et c'est le cheval qui réfléchit.",
+          "commis": { "nom": "Le cheval, tout seul", "victuailles": 0.3, "coup": "Ruade à point" }
+        }
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "Un hangar en forme de rhinocéros, tout en ampoules et en confettis. On y entre par la bouche. Au-dessus, une guirlande clignote : « Cent pour cent des gagnants ont tenté leur chance. »",
+    "titre": "N'a pas gagné, a bien dîné",
+    "salles": [
+      "Le règlement couvre les murs, le sol et le plafond. Il continue dans la salle suivante. On marche sur l'alinéa douze.",
+      "« Combien de haricots dans le bocal ? » Quelqu'un a voulu vérifier. Il est encore dedans. Il en est à la moitié.",
+      "Des bancs, des plantes vertes, et une affiche : « Votre tour viendra. » L'affiche est jaunie. Les plantes aussi."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "F2 coupDeMaitre1",
+    "pieces": {
+      "toque": "bonnet grelot | Des œufs de poisson, une fourrure, deux oreillettes. On n'entend rien, mais on est très bien reçu.",
+      "tablier": "cape carreaux | Des carreaux rouges sur fond rouge. C'est un tartan qui n'aime pas se faire remarquer.",
+      "medaille": "collier medaillon | On le met pour la photo. Pour l'enlever, on appelle deux amis.",
+      "bague": "bague bouton | Elle est faite avec beaucoup de soin. Elle fait pleurer la mariée avant le discours.",
+      "ceinture": "ceinture uni | Un cran pour bleue, un cran pour saignante. Après le banquet, c'est semelle.",
+      "sabots": "bottes ruban | Elles se fanent un peu au talon. On les met dans un verre d'eau, la nuit."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "T2 victuailles1",
+    "coup": "Mot-dièse | Un coup sec. Tout le monde en parle, et le lendemain, c'est oublié.",
+    "pieces": {
+      "toque": "casque epingle | Il protège de tout ce qui arrive en face. Il est aussi la raison pour laquelle ça arrive en face.",
+      "tablier": "plastron uni | Une plaque de hangar, avec les rivets. Elle ne laisse rien passer. Même pas les excuses.",
+      "medaille": "medaille epingle | On souffle dedans : il en sort des fruits. On resouffle : il en sort un rhinocéros. Souffle une fois.",
+      "outil": "Il coupe la conversation. En petits carrés."
+    }
+  },
+  "compagnon": { "profil": "victuailles2 remontant1", "texte": "Il fait son yaourt en marchant. Ajoute la confiture. Ne lui dis jamais « allez »." },
+
+  "objets": {
+    "corne-de-capre": "Il en a deux. Il hésite toujours entre la gauche et la droite.",
+    "feuille-de-frise": "Elle se défend jusque dans l'assiette. Prévois une grande fourchette, et un petit bouclier.",
+    "toile-a-croisillons": "Dix fils dessus, dix fils dessous. Il reste une mouche. Elle dit que c'est un raisin.",
+    "fourrure-persillee": "Très chaude. Elle devient très bonne si on s'approche trop du feu.",
+    "queue-de-cornichon": "Elle ne sert à rien. Il la remuait quand même.",
+    "jaune-au-galop": "Il coule toujours vers l'avant. C'est une question d'honneur.",
+    "corne-en-tole-ondulee": "Quand il pleut, elle fait un bruit de vacances.",
+    "capre-du-jour": "À cueillir aujourd'hui. Demain, elle aura d'autres projets.",
+    "grain-de-barbarie": "On tourne la manivelle, et ça joue une valse. Un peu farineuse.",
+    "sel-de-cheval": "On s'assied dessus, et on repart relevé.",
+    "bois-de-pomme-allumette": "On le frotte, il s'allume. On le sale, il disparaît.",
+    "mot-cle": "Il ouvre presque toutes les portes. Il suffit de le dire en premier."
+  },
+  "nouveaux": [
+    "quete | Gamelle de Michel | conserve #B9BEC4 #C98A4B | Onze mois à cheval, et encore tiède. C'est le genre de gamelle qu'on ne fait pas soi-même.",
+    "quete | Pile de couvercles | capsule #C9A24B #5E8C3A | Douze couvercles, un peu cabossés au milieu. En tendant l'oreille, on entend encore trois coups.",
+    "pain | Toast bien portant | Grillé le matin, en forme toute la journée.",
+    "soupe | Soupe hunnique | Il n'y en a pas deux comme elle. Les autres ont été envahies.",
+    "plat | Steak ou double | donne maitre | Si tu gagnes, tu te ressers. Si tu perds, tu te ressers aussi.",
+    "tablier | Poncho-froid | C2 victuailles1, allure cape losanges | Chaud devant, froid derrière. Quand le vent tourne, on tourne avec.",
+    "outil fouet | Lasso-cisson | C2 coupDeMaitre1 | On le lance, on attrape. On tire, on en coupe une tranche."
+  ],
+
+  "pnj": {
+    "grand-khanape": {
+      "accueil": "(Il est allongé sur un canapé de velours. Il ouvre un œil. L'autre lui fait confiance.) Je ne dors pas. Je prends du recul.",
+      "libere": "J'ai marché jusqu'aux troupeaux ! (Il est debout. Il cherche un accoudoir. Il s'en passe.) C'est très loin. C'est très beau. J'y retourne demain.",
+      "bavardages": [
+        ["Comment gagne-t-on un canapé ?", ["On remplit un bulletin, et on n'y pense plus. Un soir, un rhinocéros le pose devant ta porte, tout doucement, sur la pointe des pieds, en tirant la langue.", "> Et il n'a rien cassé ?", "Rien. (Il lisse un coussin.) Il est resté un moment à me regarder m'asseoir. Il avait l'air plus content que moi."]],
+        ["Et le pouvoir, assis, ça va ?", "J'ai essayé debout. On voit surtout ce qui ne va pas."]
+      ],
+      "adieu": "Ne te lève pas."
+    },
+    "taras-boulgour": {
+      "accueil": "Quatre mille deux cent onze, quatre mille deux cent douze… (Il lève la tête.) Bonjour ! (Il baisse la tête. Il ferme les yeux.) … Un.",
+      "libere": "Neuf cent six, neuf cent sept… On m'a demandé combien il fallait de grains pour le dîner de ce soir. (Il pousse le sac entier vers toi.) J'ai répondu « tout ». C'est plus vite compté.",
+      "bavardages": [
+        ["Pourquoi compter ?", ["Pour être sûr qu'ils sont tous là. Un grain, ça ne se plaint pas, quand ça manque. Deux. Trois.", "> Et s'il en manque un ?", "On l'attend."]]
+      ],
+      "adieu": "(Partir sans un mot. C'est plus gentil.)"
+    },
+    "natacha-lote": {
+      "accueil": "Tu as vu ce ciel ? Il me rappelle le ciel de mes six ans. C'était le même. (Un piquet de clôture renifle.) Qu'est-ce qu'ils ont tous ?",
+      "libere": "Hier, on a dîné dehors, avec les bêtes. Il y avait du vent, on a mangé un peu d'herbe. C'est déjà un très bon souvenir ! (Tu cherches un mouchoir. Elle te tend le sien. Il est neuf.)",
+      "bavardages": [
+        ["Raconte-moi quelque chose de gai.", ["Le Yackourt de ma grand-mère avait peur du noir. Alors, chaque soir, elle laissait la lanterne. Et un matin, il lui a rapporté la lanterne. Il l'avait portée toute la nuit.", "> (Ça va. Ça va aller.)", "Elle l'a rallumée tout de suite, tu penses. (Elle rit. Autour, plus personne ne voit clair.)"]]
+      ],
+      "adieu": "(Partir en reniflant.)"
+    },
+    "michel-stroganoff": {
+      "accueil": "J'ai juré de courir jusqu'au bout du monde sans m'arrêter ! (Il court sur place, le nez en l'air. Il court de moins en moins.) … Tu sens ça ? À gauche. Non, à droite. (Il y va déjà.) C'est sur mon chemin, de toute façon.",
+      "libere": "J'ai juré de porter l'invitation partout ! C'est écrit : « Ce soir, dîner. Venir. » (Il renifle.) Je commence par les endroits où il y a déjà des oignons. Ça ira plus vite.",
+      "bavardages": [
+        ["C'est loin, le bout du monde ?", "Au Câpre-Horn, on y est presque. Il restait dix pas. (Il regarde ses souliers.) Quelqu'un faisait revenir des échalotes, de l'autre côté. Alors, je suis revenu aussi."]
+      ],
+      "adieu": "Cours ! Ça ne sent rien, là-bas !"
+    },
+    "maitre-rumsteck": {
+      "accueil": "Le participant approche. Le participant s'arrête devant la ligne jaune. (Il n'y a pas de ligne jaune. Il la trace.) Le participant a deux sabots sur la ligne jaune.",
+      "libere": "Nouveau règlement ! Article premier : à table. (Il retourne la feuille. Il n'y a rien derrière. Il la regarde avec fierté.) Le rédacteur n'a jamais rien écrit d'aussi beau.",
+      "bavardages": [
+        ["Que gagne-t-on, exactement ?", ["Article cent six : une Pochette-surprise. Elle mord. Mais à qui la bat, il est rendu un peu de Victuailles. (Il baisse la voix.) L'article cent sept conseille de la battre vite.", "> Et l'article cent huit ?", "« Voir l'article cent sept. » C'est le seul qui ait jamais servi."]]
+      ],
+      "adieu": "(Reculer derrière la ligne jaune.)"
+    },
+    "ella-coque": {
+      "nom": "Ella Coque", "titre": "veille sur le coucher du jaune", "carte": "oeuf-au-plat-pays", "dessin": "levainqueur f",
+      "accueil": "(Elle retourne un petit sablier.) Trois minutes. … Pas pour toi. Pour moi. J'aime bien savoir qu'elles sont passées.",
+      "libere": "Ils sont revenus. Trente, sur la couverture. (Elle est tout au bord, un pied dans l'herbe.) On est très mal installés. C'est parfait.",
+      "bavardages": [
+        ["Pourquoi un coquetier ?", "Pour que le jaune ne roule pas. Avant, il se couchait n'importe où. (Elle regarde l'horizon.) Certains matins, il se levait chez les voisins."],
+        ["Tu connais les Mouillettes-Levées ?", "Douze pierres. Je les ai comptées. Et quand le jaune se couche, treize ombres. Je les ai comptées aussi. (Un temps.) À ta place, je creuserais au bout de la treizième."]
+      ],
+      "adieu": "Prends ton temps. Il en reste."
+    },
+    "persil-fleur": {
+      "nom": "Deux Persils-fleurs", "titre": "n'ont rien dit", "carte": "collines-du-hache-menu", "dessin": "steppe-tartare-persil-fleur",
+      "accueil": "(Ils chuchotent. Tu approches. Ils se taisent. Ils regardent tes sabots, tous les deux, en même temps.)",
+      "libere": "(Ils chuchotent.) … Non, rien. On disait du bien. (Un silence gêné.) On débute.",
+      "bavardages": [
+        ["Vous parliez du rhinocéros ?", "Nous ? Jamais ! … Il paraît grand, comme ça, mais il va toujours TOUT DROIT, ma chère. L'autre jour, en plein dans un rocher. Assis par terre, le pauvre, un tour entier. On n'a rien dit. On a regardé."]
+      ],
+      "adieu": "(S'éloigner. Les entendre reprendre.)"
+    },
+    "jacques-pot": {
+      "nom": "Jacques Pot", "titre": "n'a jamais rien gagné", "carte": "concours-de-circonstances", "dessin": "merlanceur h", "quand": "non quete perdu-de-dos faite",
+      "accueil": "Quatre cent onze ! (Il ouvre un classeur.) Quatre cent onze défaites, rangées par date. La trente-sixième est ma préférée. Il pleuvait, et le stylo ne marchait pas.",
+      "bavardages": [
+        ["Tu as vu le rhinocéros de près ?", ["Une fois. Un gros lot est tombé du plafond, juste devant lui, en pleine course. Il l'a pris dans le nez. Aussi dur qu'un rocher : il en est resté assis.", "> C'était quoi, le lot ?", "Un piano. (Il tourne une page.) Pas le mien."]]
+      ],
+      "adieu": "Bonne chance ! Enfin, bonne malchance."
+    },
+    "marjo-laine": {
+      "nom": "Marjo Laine", "titre": "a quitté la file", "carte": "hautes-herbes-de-provence", "dessin": "patissorcier f",
+      "accueil": "(Un carré d'herbe tondu au ciseau. Une chaise. Un livre. Elle lève la main, sans se retourner.) Il y a quelqu'un devant toi ? … Non, bien sûr. Excuse-moi. L'habitude.",
+      "libere": "Il n'y a plus de file du tout ? (Elle ferme son livre.) Et les gens, ils se rangent comment ? … Autour ? Autour de QUOI ?",
+      "bavardages": [
+        ["Que lis-tu ?", "Un roman de mille pages. Je l'avais commencé dans la file. (Elle montre le marque-page.) Dans la file, j'en étais à la page neuf : on me poussait toujours au même endroit."]
+      ],
+      "adieu": "Après toi."
+    },
+    "jacques-au-dessert": {
+      "nom": "Jacques", "titre": "a perdu sa place, l'a retrouvée", "carte": "hautes-herbes-de-provence", "dessin": "merlanceur h", "quand": "quete perdu-de-dos faite",
+      "accueil": "(Une nappe à carreaux, bien à plat. Dessus, deux assiettes, et un classeur fermé.) On joue aux cartes, le soir. Je perds. Elle me ressert.",
+      "adieu": "(Marcher autour de la nappe.)"
+    },
+    "chef-corni-chien": {
+      "nom": "Le Chef des Corni-chiens", "titre": "premier tambour", "carte": "mouillettes-levees", "dessin": "corni-chien",
+      "accueil": "Halte ! Qui va là ! Mot de passe ! (Il attend. Il se penche vers l'arrière.) On en avait choisi un, de mot de passe ? … Repos !",
+      "libere": "Halte ! Qui v… ah, c'est l'heure du dîner ! ROMPEZ LES RANGS ! (Trente petites queues vertes disparaissent au galop vers Oulan-Batavia.)",
+      "bavardages": [
+        ["Vous montez la garde contre quoi ?", ["Affirmatif !", "> Non : contre quoi ?", "… (Il se tourne vers les autres. Trente haussements d'épaules.) C'est justement ça qui est inquiétant."]]
+      ],
+      "adieu": "(Saluer. Trente fois.)"
+    },
+    "cavalier-jaune": {
+      "nom": "Le Cavalier jaune et blanc", "titre": "regarde loin devant", "carte": "route-de-la-sauce", "dessin": "oeuf-a-cheval", "quand": ["quete regarde-de-tous-tes-oeufs encours", "non objet gamelle-de-michel"],
+      "accueil": ["(Un nuage de poivre, au bout de la route. Dedans, un œuf, un cheval, et quatre sabots qui ne freinent pas.) Place ! Place ! Je cherche quelqu'un !", "> (Rester au milieu.) {combat oeuf-a-cheval, capricorne}", "> (Sauter dans le fossé.)"],
+      "adieu": "(S'écarter. Vite.)"
+    },
+    "yackourt-sauvage": {
+      "nom": "Un Yackourt", "titre": "le petit dernier", "carte": "capre-horn", "dessin": "yackourt", "quand": "quete monter-a-cru encours e1",
+      "accueil": "(Il regarde le vide. Le vide n'a rien contre.)",
+      "adieu": "(Reculer sans bruit.)"
+    },
+    "casse-rhino-a-table": {
+      "nom": "Le Casse-Rhino", "titre": "a perdu, a repris du dessert", "carte": "oulan-batavia", "dessin": "casse-rhino", "quand": "quete chapitre faite",
+      "accueil": "(Ses yeux tournent. À gauche, une botte. À droite, un citron.) Encore PERDU ! (Il est ravi. Il tend son assiette.)",
+      "bavardages": [
+        ["Tu ne casses plus rien ?", "Si. Un œuf, ce matin. (Il baisse la voix, très ému.) On m'a dit que c'était FAIT POUR."]
+      ],
+      "adieu": "Bon appétit."
+    }
+  },
+
+  "chapitre": {
+    "resume": "Tous les soirs, dans la steppe, il y a un dîner à gagner. Alors on ne garde plus les bêtes, on n'allume plus les feux : on remplit un bulletin, et on attend. Personne n'a dîné depuis un an.",
+    "offre": [
+      "> Tu dors ?",
+      "Je réfléchis à l'horizontale. (Il referme l'œil, pour mieux réfléchir.) Depuis un an, je prends du recul. J'en ai pris tellement que je ne vois presque plus rien.",
+      "> Il est beau, ton canapé.",
+      "Gagné ! Premier tirage, premier prix. Depuis, toute la steppe remplit des bulletins. Il y a un dîner à gagner, tous les soirs.",
+      "> Et hier soir, qui a gagné ?",
+      "Personne. C'est remis en jeu. (Le vent éternue.) On ne garde plus les bêtes. On n'allume plus les feux. On attend de savoir qui va dîner.",
+      "> Et toi, avec qui dînes-tu ?",
+      "(Il regarde le canapé. Trois places. Il en occupe une et demie.) … Les Yackourts de Natacha Lote se sont perdus dans les Hautes-Herbes. J'irais bien. Mais je suis assis.",
+      "> J'y vais. Debout.", "> Je remplis un bulletin d'abord."
+    ],
+    "tot": "Reviens plus tard. Ce sera pareil, mais avec plus de recul.",
+    "encours": "Je te suis pas à pas. (Il n'a pas bougé d'un coussin.) En pensée. C'est la partie de moi qui marche le mieux.",
+    "etapes": [
+      { "faire": ["visiter hautes-herbes-de-provence", "tuer loup-des-steaks x2"], "texte": "Dans les Hautes-Herbes de Provence, trois Yackourts broutent le thym et se croient en promenade. Deux Loups-des-Steaks se croient au restaurant. Détromper les loups." },
+      { "faire": "parler natacha-lote", "texte": "Ramener les trois Yackourts à Natacha Lote, sur la Route de la Sauce. Marcher devant : derrière, ça glisse.",
+        "dit": [
+          "(Trois Yackourts trottinent derrière toi. Elle les compte. Elle les recompte, avec les bras.) Mes petits ! Ça me rappelle le jour où le premier est né. Il faisait beau. On était tous là.",
+          "> (Tu as une poussière dans l'œil.)",
+          "Il a voulu se lever, et il est tombé dans la confiture. Ma grand-mère a dit : « Laissez-le, il est bien. » (Un Yackourt sanglote. Un buisson aussi.) C'est un BON souvenir ! Pourquoi pleurez-vous ?",
+          "> (Te moucher.) Ils étaient tout seuls, là-bas.",
+          "Le soir, je fais la queue au Concours. Si je gagne le dîner, je le partage avec eux. (Elle regarde ses bêtes. Elles sont toutes maigres, et très polies.) … Du coup, ça fait un an qu'on n'a pas dîné.",
+          "> Et si tu ne gagnes pas ?",
+          "Je n'y ai jamais pensé. (Elle a l'air d'y penser.) Va voir Michel Stroganoff : il a un message pour quelqu'un, et il ne trouve pas qui. Il est à Samarviande. Ça sentait l'oignon, ce matin.",
+          "> (Remonter au nord. Suivre l'oignon.)"
+        ] },
+      { "faire": "parler michel-stroganoff", "texte": "Rattraper Michel Stroganoff à Samarviande, et lire enfin son message. Il court depuis le Bayou. Il se serait bien dépêché, mais il y avait des poêles.",
+        "dit": [
+          "(Un grand feu. Une grande poêle. Autour, dix personnes, un bulletin sur les genoux. Personne ne touche à rien.) Chut ! On attend le tirage. J'ai juré de ne m'arrêter qu'une minute.",
+          "> Il y a de quoi manger pour dix, là-dedans.",
+          "C'est le dîner du gagnant. (Il remue les oignons. Dix ventres répondent.) On le prépare tous les soirs. Tous les soirs, il brûle. … Tu ne serais pas « Toi, par exemple » ?",
+          "> Pardon ?",
+          "C'est écrit sur l'enveloppe. « À toi, par exemple. » (Elle sent la marée, la vase, et trois sortes d'oignons.) J'ai demandé à tout le monde. Personne ne s'appelle comme ça.",
+          "> … C'est moi.",
+          "(C'est l'écriture du Compagnon du Tour. Elle part tout droit, puis elle se perd.) « Je l'ai RETROUVÉE ! J'ai goûté une soupe qui n'avait goût de rien, et j'ai pensé à celle de chez moi ! Assieds-toi, et lis bien fort. »",
+          "> (T'asseoir. Lire bien fort.)",
+          "« Quand j'étais petit, on jouait aux cartes, avant la soupe. J'ai perdu tous les soirs. »",
+          "> (Tourner la page.)",
+          "« Et tous les soirs, j'ai eu de la soupe. »",
+          "> (Il reste une ligne.)",
+          "« On peut très bien dîner sans avoir gagné. »",
+          "> …",
+          "(Plus personne ne parle. Les oignons grésillent. Quelqu'un regarde son bulletin. Quelqu'un regarde la poêle. Et, tout au bout du banc, une petite voix :) … Il y a des assiettes ?",
+          "> (Il y en a dix. Elles attendaient aussi.)",
+          "(On se pousse, on se sert, on se brûle. Un bulletin tombe dans le feu. Personne ne le ramasse. Michel remplit une onzième assiette, et te la tend.) … Il y a un mot au dos. Il l'a ajouté avant-hier, en me doublant.",
+          "> Il aurait pu me le dire lui-même !",
+          "Il ne voulait pas arriver avant son message. (Il lit, la bouche pleine.) « J'ai agité mon torchon pour dire bonjour à un rhinocéros. Il a foncé vers moi ! J'étais derrière un rocher, à refaire mon lacet. J'ai entendu BOUM. Je file au Mont ! »",
+          "> (Saucer. Ranger la lettre. Pas trop loin.)"
+        ] },
+      { "faire": "parler ella-coque", "texte": "À L'Œuf-au-Plat-Pays, attendre le coucher du jaune à côté d'Ella Coque. Il dure deux heures. Apporter de quoi s'asseoir, et rien à faire.",
+        "dit": [
+          "(Elle est assise au pied du grand coquetier, une mouillette à la main. Elle tapote la couverture, à côté d'elle.) Il descend. Ça prend deux heures. On ne peut pas l'aider.",
+          "> (T'asseoir.)",
+          "(L'herbe devient rousse, puis rose. Un Yackourt passe. C'est tout ce qui passe.) … Avant, on était trente, sur cette couverture.",
+          "> Ils font la queue ?",
+          "Juste là, devant le soleil. Ils ne lèvent pas la tête : ils auraient peur de rater leur tour. (Elle casse sa mouillette en deux.) Tiens.",
+          "> (Tremper. Manger. Ne rien dire.)",
+          "(Le jaune touche le bord. La lumière rase la plaine, et toutes les ombres s'allongent d'un coup. Au nord, il y en a une énorme, pointue, toute de travers.) Là. Tu vois ? Ce n'est pas une colline.",
+          "> Des canapés. Des pianos. Tous cassés.",
+          "Les gros lots. Il en est si fier qu'il les serre contre lui. (Un temps.) En un an, il n'en a réussi qu'un : celui du Khanapé.",
+          "> Et les dîners ?",
+          "Tout en bas. (Sous le tas, des assiettes. Propres, vides, en mille morceaux.) Je crois qu'il n'en a jamais vu une pleine.",
+          "> (Rester encore. Il reste un bout de soleil.)"
+        ] },
+      { "faire": "parler maitre-rumsteck", "texte": "Au Concours-de-Circonstances, demander un Mot-clé à Maître Rumsteck. Il est quelque part dans le règlement. Ne pas s'asseoir : c'est là qu'on s'endort.",
+        "dit": [
+          "Le participant désire entrer. Article premier : tout le monde peut gagner. Article deux : ce ne sera pas ce soir. Article trois : voir l'article deux. (Il tourne une page. Il en reste quatre cents.)",
+          ">! (Signer tout de suite, en bas.) | Le participant signe sans lire. Le participant possède désormais quarante balais, payables d'avance. | (Rendre les balais. Un par un.)",
+          "> (Écouter jusqu'au bout. Vraiment au bout.)",
+          ">! (Bâiller, très discrètement.) | Article quarante : si le participant bâille, on reprend au début. (Il reprend au début.) | (Te pincer. Fort.)",
+          "(La nuit tombe. Le jour se lève. Sa voix s'use.) « Article quatre cent douze, et dernier. Si le participant est encore là, qu'il le dise. » (Il lève les yeux. Il n'est jamais arrivé jusqu'ici avec quelqu'un.)",
+          "> Je suis encore là.",
+          "(Il ôte ses lunettes. Il les essuie longtemps.) Le mot-clé, c'est « s'il te plaît ». En un an, personne ne l'a trouvé. Ils cherchaient plus compliqué.",
+          "> Et dîner sans avoir gagné, c'est interdit ?",
+          "(Il cherche. Il feuillette dans un sens, puis dans l'autre. Il referme le dossier.) Aucun article ne s'y oppose. C'est un oubli du rédacteur. (Son ventre gargouille.) … Le rédacteur, c'est moi.",
+          "> Alors, la clé, s'il te plaît. {donner mot-cle}"
+        ] },
+      { "faire": "donjon", "texte": "Traverser la Salle des Jeux-Concours, et laisser le Casse-Rhino se casser le nez tout seul. Il fonce toujours tout droit : prévoir un rocher, et ne pas rester devant." }
+    ],
+    "rendue": [
+      "(Toute la steppe est là. On a rallumé le feu et mélangé les chaises. Au bout du tapis, le Casse-Rhino n'ose pas avancer. Ses yeux se mettent à tourner.) … Il veut savoir qui a gagné.",
+      "> (Regarder ses yeux.)",
+      "(Ils tournent. Ils tournent. Plus personne ne mâche. Ils ralentissent. À gauche, une cerise. À droite, un parapluie.) « … Perdu », dit-il, tout bas.",
+      "> (Chercher une assiette.)",
+      "(Il en a déjà une devant lui. Pleine. Il la regarde. Il cherche l'erreur.) « Mais… j'ai PERDU. »",
+      "> Oui. Attention, c'est chaud.",
+      "(Il ne sait pas où s'asseoir. Rien n'est à sa taille. Alors, pour la première fois depuis un an, le Grand Khanapé pose un pied par terre. Puis l'autre.) Prends ma place. Elle est faite pour trois.",
+      "> (Retenir ton souffle.)",
+      "(Le rhinocéros s'assied, tout au bord. Ça grince. Ça grince encore. … Ça tient. Il prend sa fourchette entre deux gros doigts, et il ne casse rien du tout.)",
+      "> Et toi, tu restes debout ?",
+      "(Une assiette à la main, il regarde la tablée. Il la regarde longtemps.) C'est curieux. D'ici, on voit tout le monde.",
+      "> (Passer le sel.)"
+    ]
+  },
+  "secondaires": [
+    {
+      "niveau": 138,
+      "offre": [
+        "> Ils sont tous rentrés ?",
+        "Tous, sauf le petit dernier. Personne ne l'a jamais monté. Si on le brusque, il fond. (Elle sourit.) Une fois, on lui a dit « allez ». On a mis deux jours à le ramasser.",
+        "> Où est-il ?",
+        "Au Câpre-Horn. Il regarde le vide. J'aimerais qu'il rentre dormir ici, ce soir. Sans selle, sans cuillère, sans confiture. Et surtout, ne lui dis pas le mot.",
+        "> J'y vais. Tout doucement.", "> Je suis plutôt du genre pressé."
+      ],
+      "tot": "Il est encore trop petit. Et toi, encore trop vif.",
+      "encours": "Il n'est pas en retard. Il n'a jamais dit quand il viendrait. (Elle regarde la route avec tendresse. La route a la larme à l'œil.)",
+      "etapes": [
+        { "faire": "parler yackourt-sauvage", "texte": "Au Câpre-Horn, faire connaissance avec le dernier Yackourt de Natacha Lote. Ne rien brusquer. Ranger tout ce qui ressemble à une cuillère.",
+          "dit": [
+            "(Il est au bord du rocher, tout blanc dans le vent. Il te regarde. Une goutte lui tombe du menton : il fond un peu, par prudence.)",
+            ">! Allez, hop ! | (Il ne reste qu'une flaque, et deux cornes. La flaque te regarde avec reproche. Au bout d'un quart d'heure, elle se relève.) | Pardon. On recommence.",
+            ">! (Sortir une pomme de ta poche.) | (Ce n'était pas une pomme. C'était une cuillère. Il recule de six pas, sans la quitter des yeux.) | (La lancer dans le vide.)",
+            "> (T'asseoir à côté. Regarder le vide aussi.)",
+            "(Il y a beaucoup de vent, et beaucoup de vide. Vous en regardez chacun la moitié. Puis il plie les genoux, comme si l'idée venait de lui.)",
+            "> (Monter. Penser très fort à autre chose.)",
+            "(Il part tout droit. Puis de travers. Il s'arrête devant une fleur, et il attend que tu l'aies bien vue.)",
+            "> (Bien voir la fleur.)"
+          ] },
+        { "faire": ["visiter mouillettes-levees", "visiter oeuf-au-plat-pays", "visiter oulan-batavia"], "texte": "Rester sur son dos jusqu'au soir, et le laisser choisir la route : les Mouillettes-Levées, L'Œuf-au-Plat-Pays, Oulan-Batavia. Ce n'est pas la plus courte. C'est celle des fleurs." },
+        { "faire": "parler natacha-lote", "texte": "Le soir tombe sur la Route de la Sauce. Descendre du Yackourt sans se presser, et constater que personne n'a fondu.",
+          "dit": [
+            "(Elle est devant l'enclos, une lanterne à la main. Elle vous voit arriver au pas, couverts de pollen. Elle ne raconte rien. C'est rare.)",
+            "> (Descendre. Ouvrir la barrière.)",
+            "(Le Yackourt entre. Il fait le tour. Il ressort, et pose le menton sur ton épaule. C'est froid.) … Oh. Il ne rentre pas. Il t'adopte.",
+            "> Tu es triste ?",
+            "Moi ? Je ne pleure jamais ! (C'est vrai. Derrière elle, l'enclos entier se mouche.) Fais-lui voir du pays. Et reviens me raconter. J'ai besoin de souvenirs neufs.",
+            "> (À l'oreille, tout bas.) Allez ?",
+            "(Natacha ferme les yeux. Le Yackourt réfléchit. Une goutte. Une seule. … Et il se met en route.)",
+            "> (Courir derrière.) {donner yackourt}"
+          ] }
+      ]
+    },
+    {
+      "niveau": 141,
+      "offre": [
+        "> Pourquoi cours-tu si tôt, le matin ?",
+        "Pour ne pas être doublé ! Chaque matin, un cavalier jaune et blanc me passe devant, au grand galop. Sans un bonjour ! Moi, j'ai juré de saluer tout ce qui bouge.",
+        "> Il ne t'a peut-être pas vu.",
+        "Je crie ! Je fais des signes ! Je me suis acheté un CHAPEAU ! (Il renifle, et cette fois, il n'y a pas d'oignon.) Ça finit par toucher.",
+        "> Demain, je lui coupe la route.", "> Il est joli, ce chapeau."
+      ],
+      "tot": "J'ai juré de ne pas en parler tout de suite. … C'est au sujet d'un chapeau.",
+      "encours": "J'ai juré de ne plus m'en faire. (Il se hausse sur la pointe des pieds. Il regarde la route.) … Il est passé ?",
+      "etapes": [
+        { "faire": "tuer oeuf-a-cheval", "texte": "À l'aube, sur la Route de la Sauce, se mettre en travers du chemin de l'Œuf-à-Cheval. Il ne freine pas. Il va falloir l'arrêter quand même." },
+        { "faire": "parler cavalier-jaune", "texte": "Aider le cavalier à se relever. Le cheval d'abord. Puis lui demander pourquoi il ne dit jamais bonjour.",
+          "dit": [
+            "(Il s'assied au bord de la route. Le cheval s'assied aussi.) Onze mois que je galope. C'est la première fois que je m'arrête. … C'est joli, ici. Ça a toujours été là ?",
+            "> Tu doubles Michel tous les matins, sans le saluer.",
+            "Michel ? Michel STROGANOFF ? (Son jaune tremble.) Mais c'est lui que je poursuis ! Le plus grand coureur de la steppe ! Il est forcément loin devant ! Alors, je regarde loin devant !",
+            "> Il est derrière. C'est celui qui agite un chapeau.",
+            "… Le monsieur au CHAPEAU ? Je le croise tous les jours ! (Un très long silence. Le cheval regarde ailleurs.) Il faut que j'apprenne à regarder de l'autre côté.",
+            "> Et que lui voulais-tu ?",
+            "Lui rendre ça. (Il décroche une gamelle de sa selle.) C'est de la part de sa mère. Il l'avait oubliée sur la table, le jour de son départ.",
+            "> (La prendre à deux mains.) {donner gamelle-de-michel}"
+          ] },
+        { "faire": "rapporter gamelle-de-michel a michel-stroganoff", "texte": "Rapporter la gamelle à Michel Stroganoff, à Samarviande. Ne pas l'ouvrir en route. Ne pas la renifler non plus.",
+          "dit": [
+            "(Il courait sur place. Il s'arrête. Pourtant, cette fois, il n'y a pas de poêle.) … Où as-tu trouvé ça ?",
+            "> Sur un cheval. C'est de la part de ta mère.",
+            "(Il soulève le couvercle. Des oignons. Fondus pendant trois heures, tout doucement, avec un peu de sucre. Il ne jure plus rien du tout.)",
+            "> Ça sent bon.",
+            "C'est cette odeur-LÀ. (Il renifle pour de bon.) Je m'arrêtais à chaque poêle. Je me disais : « C'est peut-être elle. » Ce n'était jamais elle.",
+            "> (Chercher deux fourchettes.)",
+            "Trois. (Sur la route, un cheval arrive au pas. Dessus, un œuf regarde à gauche, à droite, derrière. Et il lève la main, très haut.) « BONJOUR ! »",
+            "> (Faire une place. Faire deux places.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 140,
+      "offre": [
+        "> Que se passe-t-il, sous ton étal ?",
+        "Trois mille un… Bonjour. (Il ferme les yeux.) … Un. Des Corni-chiens ! Deux. Ils ont creusé, et mes bocaux se vident par le fond ! Trois. Et la nuit, ils tapent sur mes couvercles !",
+        "> Ils tapent bien ?",
+        "Toujours trois coups. Et puis un silence. (Il réfléchit.) Le silence est très réussi. … Où en étais-je ? Un. Ramène-moi mes couvercles. Deux. Et la paix.",
+        "> J'y vais, sans dire au revoir.", "> Bon courage ! … Oh. Pardon."
+      ],
+      "tot": "Soixante, soixante et un… Repasse quand je serai à dix mille.",
+      "encours": "Mille six cent huit, mille six cent neuf… (Il te voit. Des yeux, il te supplie de ne rien dire.)",
+      "etapes": [
+        { "faire": ["visiter mouillettes-levees", "tuer cheval-de-frisee x2"], "texte": "Le terrier commence sous l'étal et finit aux Mouillettes-Levées, beaucoup plus loin que prévu. Deux Chevaux-de-frisée en bouchent la sortie. Ils ne se pousseront pas d'eux-mêmes." },
+        { "faire": "parler chef-corni-chien", "texte": "Entre les mouillettes, trente Corni-chiens au garde-à-vous, et douze tambours très bien astiqués. Demander le chef. Proposer la paix.",
+          "dit": [
+            "Halte ! Tu viens pour les bocaux ! (Il ne tremble pas. Il vibre.) On ne vole pas, nous ! On LIBÈRE ! Tu as vu ce qu'il y avait dedans ? Debout ! Serrés ! Dans le VINAIGRE !",
+            "> Des cornichons ?",
+            "Mon ONCLE ! (Au premier rang, un vieux cornichon salue. Il est encore un peu fripé.)",
+            "> Taras ne savait pas. Il veut faire la paix.",
+            "La paix. (Trente museaux se tournent vers toi.) À quelles conditions ?",
+            ">! Vous rendez tout. Même l'oncle. | (Trente aboiements très aigres. L'oncle s'évanouit, bien droit.) | Sans l'oncle ! Sans l'oncle !",
+            "> À lui les bocaux. À vous les cornichons.",
+            ">! Vous ne tapez plus la nuit. | « Et on s'endort avec QUOI ? » (Trois coups, un silence. C'est une berceuse. Le deuxième rang dort déjà.) | (Chuchoter.) D'accord. Autre chose.",
+            "… Signé ! (Il regarde son tambour. Il passe la patte dessus.) Un bocal, ça a besoin de son couvercle. C'est juste. On les rend. On tapera… (Il cherche.) … On ne tapera pas.",
+            "> (Prendre la pile. C'est lourd.) {donner pile-de-couvercles}"
+          ] },
+        { "faire": "rapporter pile-de-couvercles a taras-boulgour", "texte": "Rendre les douze couvercles à Taras Boulgour. Il en est aux trois mille neuf cents. Entrer sans bruit, poser sans bruit, ressortir sans bruit.",
+          "dit": [
+            "Trois mille neuf cent un, trois mille neuf cent deux… (Tu poses la pile. Tout doucement. Un couvercle roule. Il roule longtemps. Il tombe. Clang.)",
+            "> (Fermer les yeux.)",
+            "… Trois mille neuf cent TROIS. (Il rouvre un œil.) Tiens. Je ne me suis pas perdu. … Refais-le ?",
+            "> Clang.",
+            "Trois mille neuf cent quatre ! (Il en a les mains qui tremblent.) Vingt ans que je cherche la mesure ! (Sous l'étal, un museau vert dépasse. Puis trente.)",
+            "> Je connais un orchestre.",
+            "(Douze couvercles. Un coup, un grain. Tout l'après-midi. Le soir, il pose le dernier, et la steppe entière se tait.) Douze mille six cent quarante. … Voilà. Ils sont tous là.",
+            "> Bravo, Taras !",
+            "(Il ouvre la bouche. Il regarde le tas. Il regarde les tambours. Il sourit.) … Un.",
+            "> (S'en aller en rythme.)"
+          ] }
+      ]
+    },
+    {
+      "titre": "Perdu de dos", "donneur": "jacques-pot", "niveau": 143,
+      "resume": "Après quatre cent onze défaites, Jacques Pot a gagné quelque chose : une nappe pour deux. Il ne connaît qu'une personne à inviter, et il ne l'a jamais vue que de dos.",
+      "offre": [
+        "> Tu en fais, une tête.",
+        "J'ai GAGNÉ. (Il tient une nappe à carreaux du bout des doigts.) Quatre cent onze défaites de suite, et puis ça. C'est la seule chose que le rhinocéros ne pouvait pas casser.",
+        "> C'est plutôt une bonne nouvelle.",
+        "C'est une nappe pour DEUX. (Il regarde à côté de lui.) En un an de file, je n'ai connu que la dame de devant. Un chignon, avec une brindille piquée dedans. Je ne l'ai jamais vue que de dos. Un jour, elle n'était plus là.",
+        "> Je vais te la retrouver, de face.", "> Invite la personne de derrière."
+      ],
+      "tot": "Pas maintenant. Je sens venir une très belle défaite.",
+      "encours": "Si tu ne la trouves pas, ce n'est rien. (Il lisse la nappe, qui n'a pas un pli.) Perdre, je sais faire.",
+      "etapes": [
+        { "faire": "parler persil-fleur", "texte": "Pour savoir ce que devient quelqu'un, demander à ceux qui parlent de tout le monde. Les Persils-fleurs poussent aux Collines du Haché-Menu. Tendre l'oreille.",
+          "dit": [
+            "(Tu approches. Ils se taisent. Tu recules. Ils reprennent.) … et celle au chignon, tu te souviens ? Partie ! De la FILE ! Au bout d'un an ! Comme ça !",
+            ">! Vous la connaissez ? | (Ils sursautent.) « On n'a rien dit ! On est du PERSIL ! » | (Reculer encore. Siffloter.)",
+            "> (Reculer encore un peu.)",
+            "Elle TOND, ma chère ! Un carré, au beau milieu des Hautes-Herbes ! Avec une chaise ! Et un gâteau, qu'elle coupe toujours en deux ! En DEUX, toute seule ! Pour qui, je te le demande ?",
+            "> (Retenir : une chaise, un gâteau, deux parts.)",
+            "… Et l'autre, là, qui nous écoute en sifflotant. Et qui siffle FAUX.",
+            "> (S'éloigner sans siffler.)"
+          ] },
+        { "faire": "parler marjo-laine", "texte": "Dans les Hautes-Herbes de Provence, chercher un carré tondu, une chaise, un gâteau, et le chignon qui va avec.",
+          "dit": [
+            "(Une chaise, un livre, un gâteau coupé en deux. Et, de dos, un chignon avec une brindille.) C'est à qui le tour ? … Pardon. Un an de file, ça laisse des plis.",
+            "> Pourquoi es-tu partie ?",
+            "Un soir, j'ai demandé ce qu'on attendait. Personne ne savait. Alors, j'ai dit « excusez-moi », et je suis sortie sur le côté. (Elle en est encore étonnée.) Il y avait un côté !",
+            "> Et la deuxième part ?",
+            "Pour le monsieur de derrière. Il soupirait très poliment. Je ne l'ai jamais vu : quand on se retourne, on perd sa place. (Elle pousse un peu l'assiette.) J'en laisse une à chaque fois. S'il passait.",
+            ">! Il a perdu quatre cent onze fois. | Quatre cent onze ? (Elle repose son livre.) Et jamais un soupir plus haut que l'autre. Quel homme ! | Et il a gagné une fois.",
+            "> Il s'appelle Jacques. Il a une nappe pour deux.",
+            "(Elle refait son chignon. Elle le défait. Elle le refait pareil.) … Dis-lui que je lui garde la place.",
+            "> (Courir.)"
+          ] },
+        { "faire": "parler jacques-pot", "texte": "Retourner au Concours-de-Circonstances, et répéter à Jacques Pot, mot pour mot : « Je lui garde la place. »",
+          "dit": [
+            "(Il est assis par terre, la nappe sur les genoux.) Ne dis rien. Quatre cent douze. Je l'ai sentie venir.",
+            "> Elle te coupe une part de gâteau. À chaque fois.",
+            "(Il ouvre la bouche. Il la referme. Il ouvre son classeur. Il n'y a pas de page pour ça.) … À moi ?",
+            "> Elle a dit : « Je lui garde la place. »",
+            "(Devant lui, la file avance d'un pas, par habitude. C'est son tour. Il regarde le guichet. Il regarde les Hautes-Herbes. Et il découvre qu'il y a un côté.) … Après vous, dit-il au suivant.",
+            "> (Le regarder partir, la nappe au vent.)",
+            "(Dix pas plus loin, il se retourne, très inquiet.) Et… elle est comment ?",
+            "> De face."
+          ] }
+      ]
+    }
+  ],
+  "succes": { "liberee": "Rien ne va plus, tout va bien", "bestiaire": "Cru et approuvé", "cartes": "Steppe par steppe", "panoplie": "Tenue de horde", "quetes": "Qui perd dîne" }
+}

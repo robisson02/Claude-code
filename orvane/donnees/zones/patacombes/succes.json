@@ -1,0 +1,90 @@
+[
+  {
+    "id": "patacombes.liberee",
+    "nom": "Dans l'autre sens",
+    "categorie": "monde",
+    "texte": "Libère la zone « Les Patacombes ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "patacombes" }
+  },
+  {
+    "id": "patacombes.bestiaire",
+    "nom": "Toute la récolte",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « Les Patacombes », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "patate-chaude",
+        "pomme-fatale",
+        "hache-parmentier",
+        "squelette-frites",
+        "vite-lotte",
+        "cavalier-de-l-apocachips",
+        "brochet-dore"
+      ]
+    }
+  },
+  {
+    "id": "patacombes.defi-1",
+    "nom": "Les pieds au sec",
+    "categorie": "donjon",
+    "texte": "Gagne sans qu'aucun artisan ait été poussé par le courant.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "cryptes-noyees", "defi": "les-pieds-au-sec" }
+  },
+  {
+    "id": "patacombes.defi-2",
+    "nom": "Coupure de courant",
+    "categorie": "donjon",
+    "texte": "Gagne sans lancer un seul sort d'Éclair.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "cryptes-noyees", "defi": "coupure-de-courant" }
+  },
+  {
+    "id": "patacombes.defi-3",
+    "nom": "Gros sur la patate",
+    "categorie": "donjon",
+    "texte": "Bloque le brochet trois fois avec un barrage de pommes de terre.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "cryptes-noyees", "defi": "gros-sur-la-patate" }
+  },
+  {
+    "id": "patacombes.cartes",
+    "nom": "Vous êtes partout",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Les Patacombes ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "patacombes.sous-chef-lieu",
+        "patacombes.croisee",
+        "patacombes.puregatoire",
+        "patacombes.dortoir",
+        "patacombes.friture",
+        "patacombes.epluchettes",
+        "patacombes.nappe-phreatique",
+        "patacombes.quai",
+        "patacombes.cul-de-sac"
+      ]
+    }
+  },
+  {
+    "id": "patacombes.panoplie",
+    "nom": "Une vie de patachon",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Patachon.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-patachon" }
+  },
+  {
+    "id": "patacombes.chapitre",
+    "nom": "Avoir la frite",
+    "categorie": "quete",
+    "texte": "Termine « En avoir gros sur la patate ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "en-avoir-gros-sur-la-patate" }
+  }
+]

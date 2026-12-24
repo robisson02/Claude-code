@@ -1,0 +1,228 @@
+[
+  {
+    "id": "recette.rat-cle",
+    "metier": "outilleur",
+    "niveau": 191,
+    "objet": "rat-cle",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "point-de-suspension", "n": 2 },
+      { "objet": "lentille-clairvoyante", "n": 2 }
+    ],
+    "xp": 241
+  },
+  {
+    "id": "recette.chat-peau-a-oreilles",
+    "metier": "couturier",
+    "niveau": 191,
+    "objet": "chat-peau-a-oreilles",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fourchette-haute", "n": 3 },
+      { "objet": "tube-de-l-ete", "n": 2 },
+      { "objet": "brin-de-folie", "n": 2 },
+      { "objet": "toile-ciree", "n": 2 }
+    ],
+    "xp": 281
+  },
+  {
+    "id": "recette.chat-suble-fluo",
+    "metier": "couturier",
+    "niveau": 192,
+    "objet": "chat-suble-fluo",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "cardan-de-lait", "n": 3 },
+      { "objet": "boule-a-zero", "n": 2 },
+      { "objet": "basalte-obeissant", "n": 3 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "andouiller-de-vire", "n": 1 }
+    ],
+    "xp": 323
+  },
+  {
+    "id": "recette.chat-pelet-de-grelots",
+    "metier": "orfevre",
+    "niveau": 190,
+    "objet": "chat-pelet-de-grelots",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "point-de-suspension", "n": 4 },
+      { "objet": "fourchette-haute", "n": 2 },
+      { "objet": "lentille-clairvoyante", "n": 3 },
+      { "objet": "caramel-a-sertir", "n": 2 }
+    ],
+    "xp": 280
+  },
+  {
+    "id": "recette.bague-a-chaton",
+    "metier": "orfevre",
+    "niveau": 188,
+    "objet": "bague-a-chaton",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "tube-de-l-ete", "n": 3 },
+      { "objet": "cardan-de-lait", "n": 2 },
+      { "objet": "lentille-clairvoyante", "n": 2 },
+      { "objet": "caramel-a-sertir", "n": 2 }
+    ],
+    "xp": 277
+  },
+  {
+    "id": "recette.ceinture-queue-de-chat",
+    "metier": "sabotier",
+    "niveau": 187,
+    "objet": "ceinture-queue-de-chat",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "boule-a-zero", "n": 4 },
+      { "objet": "point-de-suspension", "n": 2 },
+      { "objet": "lentille-clairvoyante", "n": 2 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 276
+  },
+  {
+    "id": "recette.sabots-a-coussinets",
+    "metier": "sabotier",
+    "niveau": 186,
+    "objet": "sabots-a-coussinets",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fourchette-haute", "n": 4 },
+      { "objet": "tube-de-l-ete", "n": 2 },
+      { "objet": "lentille-clairvoyante", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 274
+  },
+  {
+    "id": "recette.couronne-de-capsules",
+    "metier": "couturier",
+    "niveau": 192,
+    "objet": "couronne-de-capsules",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "capsule-consignee", "n": 2 },
+      { "objet": "cardan-de-lait", "n": 3 },
+      { "objet": "andouiller-de-vire", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 323
+  },
+  {
+    "id": "recette.cape-rat-piecee",
+    "metier": "couturier",
+    "niveau": 192,
+    "objet": "cape-rat-piecee",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "capsule-consignee", "n": 2 },
+      { "objet": "boule-a-zero", "n": 4 },
+      { "objet": "andouiller-de-vire", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "ressort-de-caisse", "n": 2 }
+    ],
+    "xp": 323
+  },
+  {
+    "id": "recette.medaille-rat-dieuse",
+    "metier": "orfevre",
+    "niveau": 192,
+    "objet": "medaille-rat-dieuse",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "capsule-consignee", "n": 2 },
+      { "objet": "point-de-suspension", "n": 4 },
+      { "objet": "andouiller-de-vire", "n": 1 },
+      { "objet": "caramel-a-sertir", "n": 2 },
+      { "objet": "capsule-de-promo", "n": 2 }
+    ],
+    "xp": 323
+  },
+  {
+    "id": "recette.rat-pe-a-prix",
+    "metier": "outilleur",
+    "niveau": 192,
+    "objet": "rat-pe-a-prix",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "capsule-consignee", "n": 2 },
+      { "objet": "fourchette-haute", "n": 4 },
+      { "objet": "andouiller-de-vire", "n": 1 },
+      { "objet": "plaque-de-cuivre", "n": 2 },
+      { "objet": "neon-fatigue", "n": 2 }
+    ],
+    "xp": 323
+  },
+  {
+    "id": "recette.pain-au-chat-colat",
+    "metier": "cuisinier",
+    "niveau": 186,
+    "objet": "pain-au-chat-colat",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "millet-des-mille-nuits", "n": 3 },
+      { "objet": "lentille-clairvoyante", "n": 2 },
+      { "objet": "tube-de-l-ete", "n": 1 }
+    ],
+    "xp": 235
+  },
+  {
+    "id": "recette.soupe-ape-de-securite",
+    "metier": "cuisinier",
+    "niveau": 188,
+    "objet": "soupe-ape-de-securite",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "lentille-clairvoyante", "n": 3 },
+      { "objet": "safran-des-cretes", "n": 2 },
+      { "objet": "cardan-de-lait", "n": 1 }
+    ],
+    "xp": 238
+  },
+  {
+    "id": "recette.poule-au-pot-d-echappement",
+    "metier": "cuisinier",
+    "niveau": 190,
+    "objet": "poule-au-pot-d-echappement",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "lentille-clairvoyante", "n": 3 },
+      { "objet": "boule-a-zero", "n": 2 },
+      { "objet": "millet-des-mille-nuits", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 280
+  },
+  {
+    "id": "recette.bottes-de-sept-lieux-communs",
+    "metier": "sabotier",
+    "niveau": 187,
+    "objet": "bottes-de-sept-lieux-communs",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "point-de-suspension", "n": 3 },
+      { "objet": "lentille-clairvoyante", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "fourchette-haute", "n": 1 }
+    ],
+    "xp": 276
+  },
+  {
+    "id": "recette.batteur-a-plat",
+    "metier": "outilleur",
+    "niveau": 189,
+    "objet": "batteur-a-plat",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "tube-de-l-ete", "n": 2 },
+      { "objet": "basalte-obeissant", "n": 3 },
+      { "objet": "plaque-de-cuivre", "n": 1 },
+      { "objet": "cardan-de-lait", "n": 1 }
+    ],
+    "xp": 279
+  }
+]

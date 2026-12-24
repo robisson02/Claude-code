@@ -1,0 +1,228 @@
+[
+  {
+    "id": "recette.cle-en-kit",
+    "metier": "outilleur",
+    "niveau": 183,
+    "objet": "cle-en-kit",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "part-d-ombre", "n": 2 },
+      { "objet": "prune-majoree", "n": 2 }
+    ],
+    "xp": 232
+  },
+  {
+    "id": "recette.casquette-plate-forme",
+    "metier": "couturier",
+    "niveau": 183,
+    "objet": "casquette-plate-forme",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "arete-de-bus", "n": 4 },
+      { "objet": "roue-de-secousse", "n": 2 },
+      { "objet": "zinc-de-comptoir", "n": 2 },
+      { "objet": "toile-ciree", "n": 2 }
+    ],
+    "xp": 270
+  },
+  {
+    "id": "recette.gilet-pare-bulles",
+    "metier": "couturier",
+    "niveau": 184,
+    "objet": "gilet-pare-bulles",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fer-meture-definitive", "n": 4 },
+      { "objet": "commission-oubliee", "n": 2 },
+      { "objet": "planche-de-salut", "n": 4 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "gout-d-avant", "n": 1 }
+    ],
+    "xp": 310
+  },
+  {
+    "id": "recette.capsule-temporelle",
+    "metier": "orfevre",
+    "niveau": 182,
+    "objet": "capsule-temporelle",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "part-d-ombre", "n": 4 },
+      { "objet": "arete-de-bus", "n": 2 },
+      { "objet": "zinc-de-comptoir", "n": 2 },
+      { "objet": "caramel-a-sertir", "n": 2 }
+    ],
+    "xp": 269
+  },
+  {
+    "id": "recette.opercule-des-poetes-disparus",
+    "metier": "orfevre",
+    "niveau": 180,
+    "objet": "opercule-des-poetes-disparus",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "roue-de-secousse", "n": 4 },
+      { "objet": "fer-meture-definitive", "n": 2 },
+      { "objet": "prune-majoree", "n": 4 },
+      { "objet": "caramel-a-sertir", "n": 2 }
+    ],
+    "xp": 266
+  },
+  {
+    "id": "recette.ceinture-colle-au-corps",
+    "metier": "sabotier",
+    "niveau": 179,
+    "objet": "ceinture-colle-au-corps",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "commission-oubliee", "n": 4 },
+      { "objet": "part-d-ombre", "n": 2 },
+      { "objet": "prune-majoree", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 265
+  },
+  {
+    "id": "recette.sabots-roule-ma-poule",
+    "metier": "sabotier",
+    "niveau": 178,
+    "objet": "sabots-roule-ma-poule",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "arete-de-bus", "n": 3 },
+      { "objet": "roue-de-secousse", "n": 2 },
+      { "objet": "prune-majoree", "n": 2 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 263
+  },
+  {
+    "id": "recette.boite-cranienne",
+    "metier": "couturier",
+    "niveau": 184,
+    "objet": "boite-cranienne",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "huitieme-couche", "n": 2 },
+      { "objet": "fer-meture-definitive", "n": 3 },
+      { "objet": "gout-d-avant", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "puce-savante", "n": 2 }
+    ],
+    "xp": 310
+  },
+  {
+    "id": "recette.cape-de-film-catastrophe",
+    "metier": "couturier",
+    "niveau": 184,
+    "objet": "cape-de-film-catastrophe",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "huitieme-couche", "n": 2 },
+      { "objet": "commission-oubliee", "n": 3 },
+      { "objet": "gout-d-avant", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "film-etirable", "n": 2 }
+    ],
+    "xp": 310
+  },
+  {
+    "id": "recette.coeur-fragile",
+    "metier": "orfevre",
+    "niveau": 184,
+    "objet": "coeur-fragile",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "huitieme-couche", "n": 2 },
+      { "objet": "part-d-ombre", "n": 4 },
+      { "objet": "gout-d-avant", "n": 1 },
+      { "objet": "caramel-a-sertir", "n": 2 },
+      { "objet": "ressort-de-caisse", "n": 2 }
+    ],
+    "xp": 310
+  },
+  {
+    "id": "recette.ouvre-boite-de-nuit",
+    "metier": "outilleur",
+    "niveau": 184,
+    "objet": "ouvre-boite-de-nuit",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "huitieme-couche", "n": 2 },
+      { "objet": "arete-de-bus", "n": 3 },
+      { "objet": "gout-d-avant", "n": 1 },
+      { "objet": "plaque-de-cuivre", "n": 2 },
+      { "objet": "carton-plat", "n": 2 }
+    ],
+    "xp": 310
+  },
+  {
+    "id": "recette.pain-toufle",
+    "metier": "cuisinier",
+    "niveau": 178,
+    "objet": "pain-toufle",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "millet-des-mille-nuits", "n": 3 },
+      { "objet": "prune-majoree", "n": 2 },
+      { "objet": "roue-de-secousse", "n": 1 }
+    ],
+    "xp": 226
+  },
+  {
+    "id": "recette.veloute-de-feu-vert",
+    "metier": "cuisinier",
+    "niveau": 180,
+    "objet": "veloute-de-feu-vert",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "prune-majoree", "n": 3 },
+      { "objet": "safran-des-cretes", "n": 2 },
+      { "objet": "fer-meture-definitive", "n": 1 }
+    ],
+    "xp": 228
+  },
+  {
+    "id": "recette.radis-moi-tout",
+    "metier": "cuisinier",
+    "niveau": 182,
+    "objet": "radis-moi-tout",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "zinc-de-comptoir", "n": 3 },
+      { "objet": "commission-oubliee", "n": 2 },
+      { "objet": "millet-des-mille-nuits", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 269
+  },
+  {
+    "id": "recette.bague-d-ouverture-facile",
+    "metier": "orfevre",
+    "niveau": 179,
+    "objet": "bague-d-ouverture-facile",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "part-d-ombre", "n": 3 },
+      { "objet": "prune-majoree", "n": 3 },
+      { "objet": "caramel-a-sertir", "n": 1 },
+      { "objet": "arete-de-bus", "n": 1 }
+    ],
+    "xp": 265
+  },
+  {
+    "id": "recette.ciseau-rare",
+    "metier": "outilleur",
+    "niveau": 181,
+    "objet": "ciseau-rare",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "roue-de-secousse", "n": 3 },
+      { "objet": "zinc-de-comptoir", "n": 3 },
+      { "objet": "plaque-de-cuivre", "n": 1 },
+      { "objet": "fer-meture-definitive", "n": 1 }
+    ],
+    "xp": 267
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "panoplie-fond-de-tiroir",
+    "nom": "Panoplie du Fond de tiroir",
+    "niveau": 184,
+    "pieces": [
+      "casquette-plate-forme",
+      "gilet-pare-bulles",
+      "capsule-temporelle",
+      "opercule-des-poetes-disparus",
+      "ceinture-colle-au-corps",
+      "sabots-roule-ma-poule"
+    ],
+    "bonus": {
+      "2": { "T": 26, "rideau": 4 },
+      "3": { "T": 53, "rideau": 9 },
+      "4": { "T": 79, "rideau": 14 },
+      "5": { "T": 106, "rideau": 18 },
+      "6": { "T": 133, "rideau": 22, "pas": 1 }
+    }
+  },
+  {
+    "id": "panoplie-suremballe",
+    "nom": "Panoplie du Suremballé",
+    "niveau": 184,
+    "pieces": ["boite-cranienne", "cape-de-film-catastrophe", "coeur-fragile", "ouvre-boite-de-nuit"],
+    "bonus": { "2": { "F": 26, "ouverture": 64 }, "3": { "F": 52, "ouverture": 129 }, "4": { "F": 77, "ouverture": 193, "cm": 1 } }
+  }
+]

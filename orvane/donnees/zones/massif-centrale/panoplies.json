@@ -1,0 +1,33 @@
+[
+  {
+    "id": "panoplie-chat-pardeur",
+    "nom": "Panoplie du Chat-pardeur",
+    "niveau": 192,
+    "pieces": [
+      "chat-peau-a-oreilles",
+      "chat-suble-fluo",
+      "chat-pelet-de-grelots",
+      "bague-a-chaton",
+      "ceinture-queue-de-chat",
+      "sabots-a-coussinets"
+    ],
+    "bonus": {
+      "2": { "S": 28, "fauxFuyant": 4 },
+      "3": { "S": 56, "fauxFuyant": 9 },
+      "4": { "S": 84, "fauxFuyant": 14 },
+      "5": { "S": 112, "fauxFuyant": 19 },
+      "6": { "S": 141, "fauxFuyant": 23, "pas": 1 }
+    }
+  },
+  {
+    "id": "panoplie-rat-pace",
+    "nom": "Panoplie du Rat-pace",
+    "niveau": 192,
+    "pieces": ["couronne-de-capsules", "cape-rat-piecee", "medaille-rat-dieuse", "rat-pe-a-prix"],
+    "bonus": {
+      "2": { "C": 28, "coupDeMaitre": 2 },
+      "3": { "C": 55, "coupDeMaitre": 3 },
+      "4": { "C": 83, "coupDeMaitre": 5, "cm": 1 }
+    }
+  }
+]

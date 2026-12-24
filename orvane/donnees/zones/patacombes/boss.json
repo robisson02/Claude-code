@@ -1,0 +1,142 @@
+[
+  {
+    "id": "brochet-dore",
+    "nom": "Le Brochet-Doré",
+    "zone": "patacombes",
+    "niveaux": [168, 168],
+    "role": "boss",
+    "comportement": "immobile",
+    "famille": "poisson",
+    "multiplicateurs": { "victuailles": 12, "degats": 3.7 },
+    "cm": 9,
+    "pas": 0,
+    "ouverture": 0.9,
+    "rideau": 0,
+    "fauxFuyant": 0,
+    "conservation": { "E": 15, "C": -10 },
+    "sorts": [
+      {
+        "id": "brochet-dore.nageoire-reglementaire",
+        "nom": "Nageoire réglementaire",
+        "niveau": 1,
+        "element": "E",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 2, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1.1 }],
+        "texte": "Une claque de trente centimètres, ni plus ni moins. La même qu'hier, au même endroit.",
+        "icone": "crachat"
+      },
+      {
+        "id": "brochet-dore.ecaille-toute-pareille",
+        "nom": "Écaille toute pareille",
+        "niveau": 1,
+        "element": "E",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 7, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.9 }],
+        "texte": "Il en lance une, puis la même. Le temps de les comparer, tu as pris les deux.",
+        "icone": "crachat"
+      },
+      {
+        "id": "brochet-dore.rond-dans-l-eau",
+        "nom": "Rond dans l'eau",
+        "niveau": 1,
+        "element": "E",
+        "cm": 2,
+        "rayon": { "min": 0, "max": 0, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "soi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 3,
+        "relanceInitiale": 0,
+        "maitre": 0,
+        "zone": { "forme": "rond", "taille": 1, "tailleMin": 1 },
+        "touche": "ennemis",
+        "effets": [{ "type": "pousse", "cases": 2 }],
+        "texte": "Il fait un rond parfait, et tout ce qui dépasse recule de deux cases.",
+        "priorite": 2,
+        "icone": "charge"
+      }
+    ],
+    "butin": [
+      { "objet": "ecaille-toute-pareille", "taux": 100, "n": [2, 3] },
+      { "objet": "coiffe-a-rebrousse-ecailles", "taux": 12 },
+      { "objet": "cotte-tout-pareil", "taux": 12 },
+      { "objet": "le-revers-de-la-medaille", "taux": 12 },
+      { "objet": "brochette-a-brochet", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "brochet-dore",
+    "taille": 2.4,
+    "repliques": [
+      "Ici, c'est exactement comme là-bas.",
+      "Un, la queue. Deux, la vague. Trois, le reflet.",
+      "Du nouveau ? Quelle horreur !"
+    ],
+    "texte": "Il fait le même tour, dans le même sens, à la même heure. Un matin, il a failli tourner de l'autre côté : il en tremble encore.",
+    "mecanique": "brochet-dore",
+    "titre": "Le poisson qui tourne en rond",
+    "affiche": "brochet-dore",
+    "gardes": [{ "monstre": "patate-chaude", "n": [0, 1, 2, 2] }, { "monstre": "squelette-frites", "n": [0, 0, 1, 2] }],
+    "phases": [
+      {
+        "nom": "Partout pareil",
+        "annonce": "Il entame son tour. Le même qu'hier, et que demain.",
+        "texte": "De face, rien ne le blesse ; de dos, tes coups comptent double. La queue, la vague, le reflet : toujours dans cet ordre, annoncés une manche avant."
+      },
+      {
+        "nom": "Double ration",
+        "annonce": "Il est en retard sur son programme : il en fait deux à la fois !",
+        "texte": "L'ordre ne change pas, mais deux attaques tombent à chaque manche. Coince-le dans un barrage, ou fais un court-circuit : un sort Éclair sur l'eau lui coûte aussi un tour."
+      }
+    ],
+    "conseils": [
+      "Ne l'attaque jamais de face : ses écailles d'or arrêtent tout. Passe derrière lui, et chaque coup compte double.",
+      "Roule un barrage de pommes de terre dans l'eau, à quatre cases au plus devant lui : il s'y coince, perd son tour, et tous tes coups comptent double.",
+      "Apprends son programme par cœur : la queue derrière, la vague sur une berge, le reflet devant. Il n'en changera jamais."
+    ],
+    "defis": [
+      {
+        "id": "les-pieds-au-sec",
+        "nom": "Les pieds au sec",
+        "texte": "Gagne sans qu'aucun artisan ait été poussé par le courant.",
+        "condition": { "type": "mecanique", "cle": "sans-courant" }
+      },
+      {
+        "id": "coupure-de-courant",
+        "nom": "Coupure de courant",
+        "texte": "Gagne sans lancer un seul sort d'Éclair.",
+        "condition": { "type": "sans-element", "element": "C" }
+      },
+      {
+        "id": "gros-sur-la-patate",
+        "nom": "Gros sur la patate",
+        "texte": "Bloque le brochet trois fois avec un barrage de pommes de terre.",
+        "condition": { "type": "mecanique", "cle": "trois-barrages" }
+      }
+    ]
+  }
+]

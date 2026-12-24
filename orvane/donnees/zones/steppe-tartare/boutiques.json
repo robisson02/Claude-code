@@ -1,0 +1,25 @@
+[
+  {
+    "id": "steppe-tartare.etal",
+    "nom": "L'étal de Taras Boulgour",
+    "articles": [
+      { "objet": "pain-de-sept-lieues" },
+      { "objet": "pain-de-mie-nuit" },
+      { "objet": "consomme-sans-moderation" },
+      { "objet": "retour-au-four" },
+      { "objet": "toast-bien-portant" },
+      { "objet": "soupe-hunnique" },
+      { "objet": "steak-ou-double" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "steppe-tartare.guichet",
+    "nom": "Le guichet de Maître Rumsteck",
+    "articles": [{ "objet": "mot-cle" }],
+    "rachete": ["ressource"]
+  }
+]

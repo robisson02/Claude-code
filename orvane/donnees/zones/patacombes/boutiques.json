@@ -1,0 +1,26 @@
+[
+  {
+    "id": "patacombes.etal",
+    "nom": "L'étal de La Duchesse",
+    "articles": [
+      { "objet": "pain-de-mie-nuit" },
+      { "objet": "pain-des-grands-chemins" },
+      { "objet": "soupe-au-caillou-precieux" },
+      { "objet": "retour-au-four" },
+      { "objet": "pain-eperdu" },
+      { "objet": "soupe-terraine" },
+      { "objet": "gratin-tamarre" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" },
+      { "objet": "chaussons-aux-pommes-de-terre" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "patacombes.guichet",
+    "nom": "Le guichet de Passe-Purée",
+    "articles": [{ "objet": "cle-psydre" }],
+    "rachete": ["ressource"]
+  }
+]

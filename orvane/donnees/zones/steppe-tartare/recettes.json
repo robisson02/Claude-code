@@ -1,0 +1,229 @@
+[
+  {
+    "id": "recette.mot-cle",
+    "metier": "outilleur",
+    "niveau": 143,
+    "objet": "mot-cle",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "corne-de-capre", "n": 2 },
+      { "objet": "capre-du-jour", "n": 2 }
+    ],
+    "xp": 184
+  },
+  {
+    "id": "recette.chapkaviar",
+    "metier": "couturier",
+    "niveau": 143,
+    "objet": "chapkaviar",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "feuille-de-frise", "n": 3 },
+      { "objet": "toile-a-croisillons", "n": 2 },
+      { "objet": "grain-de-barbarie", "n": 4 },
+      { "objet": "toile-ciree", "n": 2 }
+    ],
+    "xp": 214
+  },
+  {
+    "id": "recette.le-tartan-tartare",
+    "metier": "couturier",
+    "niveau": 144,
+    "objet": "le-tartan-tartare",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fourrure-persillee", "n": 3 },
+      { "objet": "queue-de-cornichon", "n": 2 },
+      { "objet": "sel-de-cheval", "n": 4 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "jaune-au-galop", "n": 1 },
+      { "objet": "bois-de-pomme-allumette", "n": 2 }
+    ],
+    "xp": 277
+  },
+  {
+    "id": "recette.collier-de-boeuf",
+    "metier": "orfevre",
+    "niveau": 142,
+    "objet": "collier-de-boeuf",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "corne-de-capre", "n": 3 },
+      { "objet": "feuille-de-frise", "n": 2 },
+      { "objet": "capre-du-jour", "n": 4 },
+      { "objet": "caramel-a-sertir", "n": 2 }
+    ],
+    "xp": 213
+  },
+  {
+    "id": "recette.bague-aux-petits-oignons",
+    "metier": "orfevre",
+    "niveau": 140,
+    "objet": "bague-aux-petits-oignons",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "toile-a-croisillons", "n": 3 },
+      { "objet": "fourrure-persillee", "n": 2 },
+      { "objet": "capre-du-jour", "n": 4 },
+      { "objet": "caramel-a-sertir", "n": 2 }
+    ],
+    "xp": 210
+  },
+  {
+    "id": "recette.ceinture-a-point",
+    "metier": "sabotier",
+    "niveau": 139,
+    "objet": "ceinture-a-point",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "queue-de-cornichon", "n": 3 },
+      { "objet": "corne-de-capre", "n": 2 },
+      { "objet": "capre-du-jour", "n": 4 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 209
+  },
+  {
+    "id": "recette.bottes-de-persil",
+    "metier": "sabotier",
+    "niveau": 138,
+    "objet": "bottes-de-persil",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "feuille-de-frise", "n": 4 },
+      { "objet": "toile-a-croisillons", "n": 2 },
+      { "objet": "capre-du-jour", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 207
+  },
+  {
+    "id": "recette.le-casque-rhino",
+    "metier": "couturier",
+    "niveau": 144,
+    "objet": "le-casque-rhino",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "corne-en-tole-ondulee", "n": 2 },
+      { "objet": "fourrure-persillee", "n": 4 },
+      { "objet": "jaune-au-galop", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 246
+  },
+  {
+    "id": "recette.la-tole-erance-zero",
+    "metier": "couturier",
+    "niveau": 144,
+    "objet": "la-tole-erance-zero",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "corne-en-tole-ondulee", "n": 2 },
+      { "objet": "queue-de-cornichon", "n": 3 },
+      { "objet": "jaune-au-galop", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "carton-plat", "n": 2 }
+    ],
+    "xp": 246
+  },
+  {
+    "id": "recette.la-corne-d-abondance",
+    "metier": "orfevre",
+    "niveau": 144,
+    "objet": "la-corne-d-abondance",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "corne-en-tole-ondulee", "n": 2 },
+      { "objet": "corne-de-capre", "n": 3 },
+      { "objet": "jaune-au-galop", "n": 1 },
+      { "objet": "caramel-a-sertir", "n": 2 },
+      { "objet": "jeton-de-chariot", "n": 2 }
+    ],
+    "xp": 246
+  },
+  {
+    "id": "recette.le-hache-tag",
+    "metier": "outilleur",
+    "niveau": 144,
+    "objet": "le-hache-tag",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "corne-en-tole-ondulee", "n": 2 },
+      { "objet": "feuille-de-frise", "n": 4 },
+      { "objet": "jaune-au-galop", "n": 1 },
+      { "objet": "feuille-d-etain", "n": 2 },
+      { "objet": "capsule-de-promo", "n": 2 }
+    ],
+    "xp": 246
+  },
+  {
+    "id": "recette.toast-bien-portant",
+    "metier": "cuisinier",
+    "niveau": 138,
+    "objet": "toast-bien-portant",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "mais-a-tresses", "n": 3 },
+      { "objet": "capre-du-jour", "n": 2 },
+      { "objet": "toile-a-croisillons", "n": 1 }
+    ],
+    "xp": 178
+  },
+  {
+    "id": "recette.soupe-hunnique",
+    "metier": "cuisinier",
+    "niveau": 140,
+    "objet": "soupe-hunnique",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "capre-du-jour", "n": 3 },
+      { "objet": "poivre-rose", "n": 2 },
+      { "objet": "fourrure-persillee", "n": 1 }
+    ],
+    "xp": 180
+  },
+  {
+    "id": "recette.steak-ou-double",
+    "metier": "cuisinier",
+    "niveau": 142,
+    "objet": "steak-ou-double",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "capre-du-jour", "n": 3 },
+      { "objet": "queue-de-cornichon", "n": 2 },
+      { "objet": "mais-a-tresses", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 213
+  },
+  {
+    "id": "recette.poncho-froid",
+    "metier": "couturier",
+    "niveau": 139,
+    "objet": "poncho-froid",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "corne-de-capre", "n": 2 },
+      { "objet": "capre-du-jour", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "feuille-de-frise", "n": 1 }
+    ],
+    "xp": 209
+  },
+  {
+    "id": "recette.lasso-cisson",
+    "metier": "outilleur",
+    "niveau": 141,
+    "objet": "lasso-cisson",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "toile-a-croisillons", "n": 2 },
+      { "objet": "grain-de-barbarie", "n": 3 },
+      { "objet": "feuille-d-etain", "n": 1 },
+      { "objet": "fourrure-persillee", "n": 1 }
+    ],
+    "xp": 211
+  }
+]

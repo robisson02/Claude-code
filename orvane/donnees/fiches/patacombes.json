@@ -1,0 +1,500 @@
+{
+  "zone": "patacombes",
+  "sousTitre": "Quatre galeries, quatre fois la même, et quelqu'un qui dit bonjour pour la neuvième fois",
+  "arrivee": "L'escalier descend longtemps. En bas, des lanternes basses, des murs de pommes de terre, et si peu de bruit qu'on entend germer. Au mur, un panneau : « VOUS ÊTES ICI ». Trois pas plus loin, un autre : « VOUS ÊTES ICI ». C'est vrai aussi.",
+  "style": "catacombes",
+  "liens": [
+    "sous-chef-lieu E croisee",
+    "croisee N puregatoire",
+    "puregatoire N dortoir",
+    "croisee E friture",
+    "croisee S cul-de-sac",
+    "friture E epluchettes",
+    "epluchettes S nappe-phreatique",
+    "nappe-phreatique O quai"
+  ],
+  "passages": [
+    "grand-etal.descente escalier sous-chef-lieu : Ça sent la cave, et le bouton de lumière qu'on ne trouve pas.",
+    "epluchettes toboggan croisee : Une longue épluchure. On glisse, on tourne, et c'est la Croisée. {sens-unique}"
+  ],
+
+  "monstres": {
+    "patate-chaude": {
+      "texte": "Tout le monde l'a eue entre les mains. Personne ne l'a gardée. À force, ça échauffe.",
+      "repliques": ["Tiens ! C'est pour toi ! Tiens !"],
+      "sorts": [
+        "Main brûlante | 3 cm : degats | Elle te serre la main. Longtemps. C'est toi qui lâches le premier.",
+        "Refiler la patate | 3 cm, contact, relance 2 : degats 0.4 + pose fournee rond 1 1t : degats 1.1 | Elle pose sa mèche à tes pieds. Au début de son prochain tour, ça saute, ici et une case tout autour. Va-t'en, et pas chez un ami.",
+        "Avoir la patate | 2 cm, soi, relance 3 : +1 pas 2t + +25% degats 2t | Jusqu'à la fin de son prochain tour, 1 Pas et 25 % de dégâts en plus. Elle déborde d'énergie. C'est mauvais signe."
+      ]
+    },
+    "pomme-fatale": {
+      "texte": "Elle a des yeux partout, et elle te regarde avec tous à la fois. On ne sait jamais dans lesquels se perdre.",
+      "repliques": ["Tu viens souvent dans cette cave ?"],
+      "sorts": [
+        "Coup de cœur | 3 cm, 1-4 : degats | Jusqu'à quatre cases. Ça commence par un pincement, et ça finit par une bosse.",
+        "Faire les yeux doux | 2 cm, 2-6, cible ennemi, relance 2 : attire 2 | Tu avances de deux cases vers elle, et tu jurerais que c'est ton idée. Regarde plutôt ce qu'il y a entre vous.",
+        "Prendre racine | 3 cm, 1-4, cible ennemi, relance 3 : enracine 1t + marque 20 2t | Un tour sans marcher, tout rêveur. Pendant deux tours, les autres te visent, et tu prends 20 % de dégâts en plus. C'est beau, l'amour.",
+        "Poser un lapin | 2 cm, soi, relance 4 : derobe 2t | Invisible jusqu'à son prochain tour. Le rendez-vous était pourtant à cette case-là."
+      ]
+    },
+    "hache-parmentier": {
+      "texte": "Une couche de purée, une couche de mauvaise humeur, une couche de purée. On sent que c'est fait maison.",
+      "repliques": ["Grosse part, ou petite part ?"],
+      "sorts": [
+        "Tomber en hachis | 3 cm, contact, ligne 2 : degats | Il fend les deux cases devant lui. Se cacher derrière un ami, c'est faire deux parts.",
+        "Gratiner | 2 cm, soi, relance 3 : bouclier 1 2t + pose nappe rond 1 2t fin : brule 0.3 2t | Un bouclier de croûte, jusqu'à la fin de son prochain tour. Pendant deux tours, finir le tien à côté de lui, c'est Brûler. Tape, et recule.",
+        "Hacher menu | 3 cm, contact, relance 2 : degats 0.6 + attendri 2t | Un coup, et ta Conservation baisse de 10 % pendant deux tours. Les autres aiment la viande tendre."
+      ]
+    },
+    "squelette-frites": {
+      "texte": "Tout en os, tout en frites. Quand il a peur, on l'entend croustiller.",
+      "repliques": ["J'ai la frite ! J'en ai même deux cent six."],
+      "sorts": [
+        "Allumettes | 3 cm, 2-6 : degats | Une poignée de frites très fines, de deux à six cases. Tout contre lui, il ne peut plus viser : fais-lui un câlin.",
+        "Se désosser | 1 cm, 2-4 sans-vue, cible caseLibre, relance 2 : bond | Il s'éparpille, et se remonte jusqu'à quatre cases plus loin. Il lui reste toujours un os dans la main.",
+        "Bain de friture | 3 cm, 2-5, croix 1, relance 3 : pose nappe croix 1 2t debut : brule 0.35 2t | Une croix d'huile, pour deux tours. Qui y commence son tour Brûle pendant deux tours. Attention, ça saute.",
+        "Second bain | 2 cm, soi, attente 2, relance 20 : soin 1.2 | Une fois par combat, il replonge, et il reprend des Victuailles. C'est le secret d'un bon squelette : deux cuissons."
+      ]
+    },
+    "vite-lotte": {
+      "texte": "Une petite lumière dans le noir, très jolie. On s'approche. En général, l'histoire s'arrête là.",
+      "repliques": ["Vite, vite ! J'ai quelqu'un juste après toi."],
+      "sorts": [
+        "Croquer sur le pouce | 3 cm : degats + si dos : degats 0.4 | Un coup de dents. Dans le dos, elle mord bien plus fort, et elle a déjà la bouche pleine de quelqu'un d'autre.",
+        "Extinction des feux | 2 cm, soi, relance 3 : derobe 2t + renforce vite-fait-bien-fait 60% 2t | Invisible jusqu'à son prochain tour. Son « Vite fait, bien fait » fera alors 60 % de plus : colle ton dos à un mur, il lui faut la place.",
+        "Vite fait, bien fait | 3 cm, 1-5, cible ennemi, relance 2 : dans-le-dos + degats 0.7 | Elle te voit à cinq cases, et la voilà déjà dans ton dos, la bouche ouverte. C'est vite fait. Pour le reste, ça se discute.",
+        "Loupiote | 2 cm, soi, rond 2 sans-centre, ennemis, relance 3 : aveugle 2 1t | Elle rallume d'un coup. À deux cases d'elle ou moins, tu ne vises plus à plus de 2 cases pendant un tour. Reste à trois, et admire."
+      ]
+    },
+    "cavalier-de-l-apocachips": {
+      "texte": "Il devait annoncer la fin de tout. Avec ce bruit de paquet, on l'entend venir de loin, et tout le monde tend la main.",
+      "repliques": ["(Crrrch.) TREMBLEZ ! (Crrrch.) … Qui a mangé mon épaule ?"],
+      "sorts": [
+        "Coup de brochette | 3 cm, 1-2 ligne : degats | Tout droit, à deux cases au plus. Il s'excuse auprès de la brochette.",
+        "Craquer pour quelqu'un | 3 cm, 2-5 ligne, cible caseLibre, croix 1 sans-centre, relance 2 : bond + degats 0.7 + pousse 2 | Il charge tout droit, jusqu'à cinq cases. À l'arrivée, ses quatre voisins prennent un coup et reculent de 2 cases. En diagonale, il n'a rien vu.",
+        "Paquet de nerfs | 3 cm, soi, rond 1 sans-centre, ennemis, relance 3 : degats 0.8 + entame 25% 2t | Des éclats partout, sur toutes les cases autour de lui. Pendant deux tours, un quart des dégâts que tu prends ne se soignera plus. Le sel, ça pique.",
+        "Fond de paquet | 2 cm, soi, rond 3, allies, attente 2, relance 4 : gain-cm 1 allies + +15% degats 2t | À trois cases, ses amis gagnent 1 CM et frappent 15 % plus fort, jusqu'à la fin de leur prochain tour. Le fond, c'est le meilleur."
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "Une arche de travers, les pieds dans l'eau. Au-dessus, un panneau : « VOUS ÊTES ICI ». Dessous, quelqu'un a ajouté à la main : « Encore ».",
+    "titre": "Hors circuit",
+    "salles": [
+      "Un canal, douze colonnes, une lanterne. Retiens bien l'endroit.",
+      "Un canal, douze colonnes, une lanterne. Tu te retournes. Un canal, douze colonnes, une lanterne.",
+      "Un canal, onze colonnes… ONZE ! Enfin du nouveau ! … Ah, non. La douzième était derrière toi."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "T2 coupDeMaitre1",
+    "pieces": {
+      "toque": "bonnet uni | Une seule épluchure, d'un bout à l'autre. Celui qui l'a faite n'a plus jamais parlé d'autre chose.",
+      "tablier": "tunique carreaux | On la porte à même la peau. Surtout la peau.",
+      "medaille": "medaille ruban | Décernée à quelqu'un qui l'avait, un lundi matin.",
+      "bague": "bague medaillon | Il s'ouvre quand tu cherches tes clés. Il sait très bien où elles sont.",
+      "ceinture": "sacoche bouton | Contenance : dix kilos. On te demande souvent si tu livres.",
+      "sabots": "sabots pois | À feu vif, dans le beurre, en secouant bien. Après, on tient à peine en place."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "E2 ouverture1",
+    "coup": "Piqué au vif | Droit devant, et retour par le même chemin.",
+    "pieces": {
+      "toque": "casque ecailles | Elle se met dans le mauvais sens. C'est le bon.",
+      "tablier": "plastron ecailles | Mille écailles, et c'est mille fois la même. On a vérifié jusqu'à la huit centième.",
+      "medaille": "medaille uni | Devant, elle brille. Derrière, il est écrit : « Voir devant ».",
+      "outil": "Un brochet, une brochette. Quelqu'un a dû se dire que c'était écrit."
+    }
+  },
+  "compagnon": {
+    "profil": "victuailles2 rideau1", "sur": "cavalier-de-l-apocachips 4%",
+    "texte": "Le Cavalier faisait trop de bruit : elle s'est choisi quelqu'un de plus calme. Elle va partout, à condition que ce soit son idée."
+  },
+
+  "objets": {
+    "meche-vendue": "Vendue pour une bouchée de pain. Tout le monde était déjà au courant.",
+    "oeil-de-velours": "Il te suit partout. Même dans le sac. Surtout dans le sac.",
+    "dessus-du-gratin": "On dit toujours qu'on le partage.",
+    "frite-a-moelle": "On la trempe, on la croque, et on regarde s'il n'en reste pas une au fond.",
+    "loupi-lotte": "Elle s'éteint quand on ferme le sac. Enfin, on suppose.",
+    "cotte-de-chips": "Elle arrête tous les coups. Elle n'arrête pas les gourmands.",
+    "ecaille-toute-pareille": "Il en a mille. Celle-ci est de loin la plus… Non. C'est la même.",
+    "germe-reconcilie": "Ils se sont serré la feuille. Pour la racine, on verra plus tard.",
+    "sel-d-outre-tombe": "Une pincée dans la soupe, et la soupe te raconte son enfance.",
+    "queue-de-vis": "Un quart de tour à droite, et elle tient toute seule dans l'assiette.",
+    "cle-psydre": "Elle coule goutte à goutte. Quand elle est vide, c'est trop tard, ou c'est l'heure du goûter."
+  },
+  "nouveaux": [
+    "quete | Pouf de terre | farine-sac #C9A66B #8A6A42 | On s'assied dessus, et il fait « pouf ». Il ne sait rien faire d'autre, mais il le fait bien.",
+    "quete | Bouchon de purée | pomme-de-terre #F0DCA8 #D99A3C, hache-parmentier 60% | Il prend toutes les formes, et il les garde. Surtout celle du doigt.",
+    "pain | Pain éperdu | Il a tourné neuf fois dans la galerie. Il est très, très content de te voir.",
+    "soupe | Soupe-terraine | On la commence au rez-de-chaussée, et on finit au fond du bol.",
+    "plat | Gratin-tamarre | donne maitre | Ça croustille si fort que la conversation attendra le dessert.",
+    "sabots | Chaussons aux pommes de terre | T2 fauxFuyant1, allure chaussons | Une étourderie du boulanger. Depuis, on fait la queue pour en avoir.",
+    "outil couteau | Économe de ses gestes | S2 levure1 | Il épluche une seule fois, d'un seul geste, et il se repose en le regardant tomber."
+  ],
+
+  "pnj": {
+    "croquette-mort": {
+      "accueil": "(Tout bas.) Baisse la voix. Encore. … Là. Maintenant, je ne t'entends plus, c'est parfait.",
+      "libere": "(Tout bas.) Je règle ma montre sur le poisson. Il passe quand ça lui chante. Depuis, je suis en retard partout. (Sa lèvre tremble.) C'est délicieux.",
+      "bavardages": [
+        ["Tu ris vraiment une fois par an ?", ["À date fixe. On prévient les voisins, on décroche les lampes. (Tout bas.) L'an dernier, une feuille est tombée.", "> Et alors ?", "Il n'y a pas d'arbre, ici. (Sa lèvre tremble. Il la rattrape de justesse.) … Non. Pas aujourd'hui."]],
+        ["Qu'est-ce qui tourne, en bas ?", "La queue, la vague, le reflet. La queue derrière lui, la vague sur les bords, le reflet devant. (Il compte sur sa montre.) Toujours dans cet ordre. S'il se trompait une seule fois, il en serait malade."]
+      ],
+      "adieu": "(S'en aller sur la pointe des sabots.)"
+    },
+    "la-dauphine": {
+      "accueil": "Nous attendons notre couronne. (Elle est ronde, elle est dorée, et elle gonfle encore un peu.) Elle ne devrait plus tarder. Trois récoltes, ce n'est rien.",
+      "libere": "Nous avons enfin eu notre couronne ! (Elle s'essuie le coin de la bouche.) Elle sortait du four.",
+      "bavardages": [
+        ["De quoi seras-tu reine ?", ["De tout ceci. (Un grand geste. Son chignon met du temps à suivre.) Nous avons déjà nos sujets.", "> Qui ça ?", "L'humidité. Le manque de place. Et notre cousine. Nous pouvons en parler des heures."]]
+      ],
+      "adieu": "(Une révérence. Ton sac se vide par terre.)"
+    },
+    "la-duchesse": {
+      "accueil": "(Elle retord son chignon. Il penche. Elle le retord.) Touche, mon chou, c'est tout frais. Pour le prix… (Elle regarde à gauche. Elle regarde à droite.) … approche.",
+      "libere": "Avec toutes ces lanternes, on peut LIRE mes prix ! (Elle est rouge jusqu'au chignon.) Moi qui les chuchotais. … Remarque, on ne m'a jamais autant acheté.",
+      "bavardages": [
+        ["Qu'est-ce qui pousse, dans le noir ?", "Les endives. Les champignons. Les rumeurs. (Elle baisse la voix.) Les rumeurs, c'est ce qui part le mieux."]
+      ],
+      "adieu": "(Payer. En chuchotant.)",
+      "vend": ["soupe-terraine", "chaussons-aux-pommes-de-terre"]
+    },
+    "cousin-germain": {
+      "accueil": "Cousin ! On est forcément cousins, en creusant un peu. (Il se gratte derrière l'oreille.) Attends, j'ai une idée qui pousse. … Non. C'est une feuille.",
+      "libere": "C'est moi qui ai fait les lanternes ! Aucune n'est pareille ! (Il en montre une, à quatre pieds, avec un dossier.) Celle-là, c'était parti pour être une chaise.",
+      "bavardages": [
+        ["On est vraiment cousins ?", "Tu as des yeux ? Moi aussi ! Tu as des pieds ? Moi aussi ! (Il te serre très fort la main.) Je ne vois pas ce qu'il te faut de plus."],
+        ["Une idée, pour le gros poisson ?", ["Elle germe ! (Il attend, le nez en l'air. Toi aussi.) … Rouler des patates dans son canal. Un bon tas, à quatre pas devant son nez. Il ne saura pas le contourner : ce n'est pas dans son programme.", "> C'est tout ?", "C'est l'avantage de la patate, cousin. Une seule, et ça cale."]]
+      ],
+      "adieu": "À la prochaine, cousin."
+    },
+    "passe-puree": {
+      "accueil": "Bonjour ! Écope ! (Il rame. Il vide. Il te tend un seau.) On fera les présentations au sec !",
+      "libere": "Il tourne dans l'AUTRE sens ! Je pars à gauche, j'arrive à droite ! (Il vide son seau, ravi.) Vingt ans que je traverse, et je découvre l'autre rive !",
+      "bavardages": [
+        ["Qu'est-ce que c'est, ici ?", ["Oui.", "> Pardon ?", "C'est le Quai-ce-que-c'est !", "> C'est ce que je te demande !", "C'est ce que je te réponds ! (Il écope, à bout de souffle.) Avant, c'était le Quai Tout Court. On perdait moins de temps."]],
+        ["Et le gros poisson ?", "De face, j'y ai cassé trois rames : c'est de l'or. De dos, c'est du beurre ! Passe derrière lui ! (L'eau lui arrive aux genoux.) Et finis ton tour au sec, sinon le courant t'emporte. Écope !"]
+      ],
+      "adieu": "(Rendre le seau. Plein.)"
+    },
+
+    "compagnon-du-tour": { "carte": "croisee", "quand": "quete chapitre encours e2", "accueil": "Bonjour ! Encore un nouveau visage !" },
+    "mille-patates": {
+      "nom": "Mille patates", "titre": "ne dorment pas", "carte": "dortoir", "dessin": "patacombes-mur-mur",
+      "accueil": "« Tu dors ? » « Non. Et toi ? » « Non. Et toi ? »",
+      "libere": "(Mille petits ronflements. Un œil s'ouvre, tout en haut. Il te reconnaît. Il se referme.)",
+      "adieu": "(Refermer la porte. Il n'y a pas de porte. Faire comme si.)"
+    },
+    "amy-don": {
+      "nom": "Amy Don", "titre": "repasseuse de l'eau", "carte": "nappe-phreatique", "dessin": "fromagicien f",
+      "accueil": "N'approche pas tes manches. (Elle est très droite. Elle passe un fer sur l'eau, et l'eau se tient tranquille.) C'est de l'eau de source. Ça marque.",
+      "libere": "Il passe où il veut, maintenant. (La Nappe est froissée de partout. Elle a posé son fer.) Je me suis dit : c'est du lin. Le lin, ça se porte froissé.",
+      "bavardages": [
+        ["Tu ne plies jamais ?", "Jamais. (Elle s'assied, toute droite. Elle se relève, toute droite.) Petite, je suis tombée dans la bassine d'empois. On m'a mise à sécher debout."]
+      ],
+      "adieu": "Je sors sans faire de plis."
+    },
+    "mur-vexe": {
+      "nom": "Le mur du fond", "titre": "vexé", "carte": "cul-de-sac", "dessin": "patacombes-mur-mur",
+      "accueil": "(Un mur. Il fait semblant de ne pas t'avoir vu.)",
+      "libere": "On m'a accroché une lanterne ! Les gens arrivent, ils disent : « Oh ! Un mur ! » (Un peu de terre tombe. C'est l'émotion.) Et ils RESTENT.",
+      "bavardages": [
+        ["Tu connais les autres murs ?", "On ne se parle plus. Ils ont des portes. (Un silence de mur.) Ça se croit ouvert."]
+      ],
+      "adieu": "Je ne fais que passer. … Non. Pardon."
+    },
+    "doyenne": {
+      "nom": "La doyenne", "titre": "écrevisse, très bien vissée", "carte": "nappe-phreatique", "dessin": "homardi-gras", "quand": "quete mene-en-bateau encours e2",
+      "accueil": "(Un quart de tour vers toi. Elle attend la suite.)"
+    },
+    "petite-chaude": {
+      "nom": "La petite Patate-Chaude", "titre": "ne reste jamais longtemps", "carte": "epluchettes", "dessin": "patate-chaude", "quand": "quete passer-la-patate-chaude encours e3",
+      "accueil": "(Tic. Tic.)"
+    },
+    "trois-patates": {
+      "nom": "Trois patates", "titre": "numéros 4 806, 4 807 et 4 808", "carte": "puregatoire", "dessin": "patacombes-patates-a-l-oeil", "quand": "non quete chacun-son-tour faite",
+      "accueil": "(Trois patates, en rang, un ticket chacune. Elles se tiennent très bien.) C'est à nous ?",
+      "adieu": "Pas encore. Je crois."
+    },
+    "prepose": {
+      "nom": "Le Préposé", "titre": "guichet unique, frite unique", "carte": "friture", "dessin": "squelette-frites",
+      "accueil": "QUATRE MILLE HUIT CENT S… (Cric, crac.) Suivant ! (Il n'y a pas de suivant.) Tu te rends compte ? Toute la jour… (Cric.)",
+      "libere": "Plus une seule vague ! Fini, le grésillement ! (Il prend son élan.) QUATRE MILLE HUIT CENT S… (Cric.) … Ah. Ce n'était pas la vague.",
+      "adieu": "Au rev… (Cric.)"
+    },
+    "mere-fournil": {
+      "carte": "sous-chef-lieu", "quand": "quete chapitre faite",
+      "accueil": "(Elle est assise sur la dernière marche de l'escalier. À côté d'elle, un torchon, bien étalé.) Assieds-toi. Mange. J'ai gardé la marche.",
+      "bavardages": [
+        ["Tu as compté ?", ["(Quatre doigts repliés. Elle regarde le pouce, longtemps. Elle le replie.) Cinq.", "> Ça fait un poing.", "(Elle regarde ce poing. Il ne lui va pas du tout. Alors elle le rouvre, et elle te prend la main.)", "> … Et maintenant, la porte ?", "Elle est loin encore. Et derrière, il y a quelqu'un. (Elle reprend sa main, pour beurrer.) Il a froid, lui aussi. … Mange. C'est la deuxième."]]
+      ],
+      "adieu": "(Rester encore une marche ou deux.)"
+    }
+  },
+
+  "chapitre": {
+    "resume": "Sous Grand-Étal, chaque galerie avait sa lanterne, et chacun retrouvait sa porte. Puis quelque chose s'est mis à tourner, tout en bas, toujours pareil. Depuis, tout est pareil. Même les gens.",
+    "offre": [
+      "> Pourquoi parles-tu si bas ?",
+      "Il y a mille patates qui dorment, là-derrière. (Il baisse encore la voix.) Enfin, qui dormaient. Quelque chose tourne, tout en bas. Ça fait des vagues. Et à chaque tour, ça range.",
+      "> Ça range quoi ?",
+      "(Il lève sa lanterne. Quatre arches. Quatre fois la même.) Il y avait une lanterne bleue. Une de travers. Une qui clignait de l'œil. Il les a faites toutes pareilles. C'est plus pratique, paraît-il.",
+      "> Et ça ne l'est pas ?",
+      "Mardi, le boulanger est parti chercher du sel. Il passe devant chez lui tous les matins. (Tout bas.) Il me salue. Il croit que c'est une autre porte.",
+      "> … On a le droit de rire ?",
+      "Toi, oui. Moi, c'est une fois par an, à date fixe. (Il regarde sa montre.) Ce n'est pas aujourd'hui. (Il te tend une craie.) Marque les galeries. Toutes. Et ne fais pas de bruit en écrivant.",
+      "> (Prendre la craie, sans bruit.)", "> (Remonter, sans bruit.)"
+    ],
+    "tot": "(Tout bas.) Pas encore. Tu marches trop fort. Reviens quand tu pèseras davantage, et qu'on t'entendra moins.",
+    "encours": "(Tout bas.) J'ai compté : ce matin, le boulanger est passé trois fois. À la troisième, il m'a trouvé un air de famille avec moi-même.",
+    "etapes": [
+      { "faire": ["visiter puregatoire", "visiter friture", "visiter cul-de-sac", "tuer vite-lotte x2"], "texte": "Depuis la Croisée des Mêmes-Chemins, marquer les galeries à la craie : au nord, à l'est, au sud. Deux Vite-lottes suivent derrière, et lèchent les croix. Leur demander d'arrêter." },
+      { "faire": "parler compagnon-du-tour", "texte": "Revenir à la Croisée, vérifier la craie. Au pied d'une colonne, quelqu'un salue trois petites patates, très poliment, puis repart vers la droite. C'est le Compagnon du Tour.",
+        "dit": [
+          "(Il arrive par la gauche, tout essoufflé, un câble sur l'épaule.) Bonjour ! C'est la neuvième croisée que je traverse, et c'est la plus jolie !",
+          "> C'est neuf fois la même.",
+          "Impossible : dans les huit autres, tu n'y étais pas. (Il salue les patates.) Elles, si. Il y en a trois à chaque fois. Quelle famille nombreuse !",
+          "> Et ce câble ?",
+          "Celui de l'Élé-Clair ! Je le suis depuis les Caves. Il est encore tiède. (Le câble fait neuf fois le tour de la colonne.) Pour un éclair, il ne va pas très droit.",
+          ">! Tu tournes en rond. | En rond ? Pas du tout. À droite. Je tourne toujours à droite. | (Respirer un grand coup.)",
+          "> Tu as essayé à gauche ?",
+          "À GAUCHE ? (Il regarde à gauche. Il n'avait jamais regardé à gauche.) … On peut ? J'ai croisé un poisson, en bas, qui ne savait pas non plus. J'avais laissé rouler trois patates dans son canal. Il s'est arrêté devant, tout perdu, avec le dos qui dépassait.",
+          "> Il t'a parlé ?",
+          "Il m'a dit qu'ici, c'était comme là-bas. Alors je vais voir là-bas ! À la côte ! Tout droit, cette fois. (Il part. Tout droit. « Oh, pardon ! » C'était un mur.)",
+          "> (Dérouler le câble. Il plonge tout droit, sous la terre.)"
+        ] },
+      { "faire": ["tuer patate-chaude x3", "parler mille-patates"], "texte": 3,
+        "dit": [
+          "(Mille niches, mille patates, mille chuchotements.) « Tu dors ? » « Non. Et toi ? » « Non. Et toi ? » Ça monte jusqu'en haut du mur, ça redescend, et ça n'a aucune raison de finir.",
+          ">! (Raconter une histoire.) | (Elles écoutent jusqu'au bout, dans un silence parfait. Puis mille petites voix, très réveillées : « Une autre ! ») | (Trouver moins passionnant.)",
+          ">! (Crier : « Au lit ! ») | (Elles y sont déjà. Elles n'en sortent jamais. Elles te regardent avec beaucoup de gentillesse.) | (S'excuser. Tout bas.)",
+          "> (Commencer par la première.) Bonne nuit.",
+          "(Elle ferme un œil. Elle en a six. Elle les ferme tous.) … Bonne nuit, toi.",
+          "> Bonne nuit. Bonne nuit. Bonne nuit.",
+          "(Tu remontes le mur, niche après niche. Deux cents. Cinq cents. À sept cents, la vague passe, là-dessous. Personne ne bouge. À neuf cents, tu bâilles.)",
+          "> Bonne nuit. Bonne n…",
+          "(Tu rouvres un œil. Tu es dans une niche. On t'a mis une petite couverture en toile de jute. Contre ton oreille, une toute petite voix dit aux autres : « Chut. Ça y est. Ça dort. »)",
+          "> (Dormir encore un peu.)"
+        ] },
+      { "faire": "parler amy-don", "texte": 4,
+        "dit": [
+          "Trente ans que je la repasse. Regarde : pas un pli. (Elle consulte l'eau.) … Et maintenant, chut. C'est dans une minute.",
+          "> (Se taire.)",
+          "(Une goutte. Rien. Encore rien. Puis un grand dos doré glisse sous la table, sans se presser. La Nappe fait un pli. Un seul, bien net, du nord au sud.)",
+          "> C'est lui ?",
+          "Toutes les sept minutes, au même endroit. Je repasse. Il repasse. Je repasse. (Elle repasse.) Il a pris le pli. Et ces plis-là, ça ne part pas au fer.",
+          "> Il n'a jamais changé ?",
+          "Une fois. Un matin, il s'est arrêté, juste là. Il a regardé de l'autre côté. Longtemps. Moi, je tenais mon fer en l'air. … Et puis il a refait son pli.",
+          "> Il a eu peur ?",
+          "Il tremblait de partout. (Pour la première fois, elle laisse le pli où il est.) On ne tremble pas comme ça pour une chose dont on n'a pas envie. … File. Il te reste six minutes.",
+          "> (Courir. Sans faire de vagues.)"
+        ] },
+      { "faire": "parler passe-puree", "texte": 5,
+        "dit": [
+          "Monte ! Assieds-toi ! Écope ! (Sa barque est une passoire. Ce n'est pas une façon de parler. Il y a le manche.)",
+          "> Il me faudrait une Clé-psydre.",
+          "Pour la Porte-à-Flots ? J'en ai une ! Sous le banc ! (Écope !) Le banc est sous l'eau !",
+          ">! (Écoper plus vite.) | (L'eau descend d'un doigt. Par les trous, il en revient deux. Tu as fait de gros progrès en écopage.) | (Regarder la passoire. Réfléchir.)",
+          "> (Soulever la barque hors de l'eau.)",
+          "(Elle se vide toute seule, en deux secondes. C'est une passoire.) … (Passe-Purée regarde la barque. Il regarde son seau.) Vingt ans. Vingt ans que j'écope.",
+          "> Et la clé ?",
+          "(Elle est sous le banc, au sec. Ploc. Ploc.) Elle goutte, c'est normal : elle ouvre tant qu'il en reste. Vite ! On remet à l'eau ! Rame !",
+          "> (Écoper, par politesse.) {donner cle-psydre}"
+        ] },
+      { "faire": "donjon", "texte": "Entrer dans les Cryptes Noyées, où tout est toujours pareil, et montrer au Brochet-Doré qu'on peut aussi tourner dans l'autre sens. Il en meurt d'envie." }
+    ],
+    "rendue": [
+      "(Les lanternes sont revenues. Une bleue. Une de travers. Une qui cligne de l'œil. Croquette-Mort est debout sous la dernière, sa montre à la main. On n'entend pas une vague.)",
+      "> Regarde. Voilà le boulanger.",
+      "(Il passe, son sel sous le bras, comme tous les matins. Il salue. Il fait trois pas. Il s'arrête sous la lanterne de travers.) « … Mais c'est CHEZ MOI, ici ! »",
+      "> (Regarder Croquette-Mort.)",
+      "(Sa lèvre tremble. Il regarde sa montre : ce n'est pas le jour. Il se mord la joue. Et ça part. Un rire énorme, qui fait le tour des galeries, qui revient, et qui le reprend au passage.)",
+      "> Chut ! Les patates !",
+      "(Mille patates rient aussi. Il se fend la pomme. Dans le mur, il y en a une qui se fend pour de bon. Au milieu, un petit zigzag de porcelaine blanche. Il crépite.)",
+      "> (Le prendre. Ça pique un peu les doigts.)",
+      "La Fève de l'Éclair… (Il s'essuie les yeux. Il ne pense plus du tout à chuchoter.) L'éclair, ça ne tombe jamais deux fois au même endroit. Elle attendait quelqu'un qui ne fasse pas comme la veille.",
+      "> Et l'an prochain, tu ris quel jour ?",
+      "(Il ouvre sa montre. Il la regarde un moment. Il la referme.) … On verra bien.",
+      "> (Rire aussi. Un peu moins fort.)"
+    ]
+  },
+
+  "secondaires": [
+    {
+      "niveau": 162,
+      "offre": [
+        "> Pourquoi restes-tu debout ?",
+        "Une reine s'assied sur un trône, ou pas du tout. (Au milieu de la place, un fauteuil. Il a trois pieds. Il penche.) Or notre cousine la Duchesse veut le même.",
+        "> Et si vous le partagiez ?",
+        "Un trône ? En DEUX ? (Ses genoux tremblent.) Nous avons organisé un concours : le plus beau chignon l'emporte. Tout le monde a voté. Une voix partout.",
+        "> Je vais trouver autre chose.", "> Tout le monde, c'était vous deux ?"
+      ],
+      "tot": "Nous te recevrons plus tard. Attendre, c'est ce que nous faisons de mieux.",
+      "encours": "Nous sommes parfaitement bien debout. (Elle change de jambe.) Nous étions un peu moins bien sur l'autre.",
+      "etapes": [
+        { "faire": "parler la-duchesse", "texte": "Écouter l'autre moitié de la famille. La Duchesse tient son étal juste en face. Elles ne se parlent plus depuis trois récoltes, sauf pour se souhaiter la bonne nuit.",
+          "dit": [
+            "Elle t'a raconté le concours. (Elle retord son chignon, un tour de trop.) Une voix partout. (Tout bas.) … Moi, j'ai voté pour elle.",
+            "> Pour ELLE ?",
+            "Elle a un port de tête, mon chou ! Ne le lui répète pas. (Elle réfléchit.) Mais alors, l'autre voix… (Elle range trois endives. Elle les range encore.)",
+            "> Tu le veux vraiment, ce trône ?",
+            "Je suis debout depuis cinq heures du matin. Je veux une CHAISE. (Elle regarde à gauche. Elle regarde à droite.) Germain dit que pour s'asseoir, rien ne vaut un cul-de-sac.",
+            "> … Il n'a pas tort."
+          ] },
+        { "faire": "parler mur-vexe", "texte": "Au Cul-de-Sac-à-Patates, la galerie s'arrête contre un mur de sacs, ronds, dodus, bien tassés. De vrais fauteuils. Reste à demander au mur.",
+          "dit": [
+            "(Un mur. Il soupire.) Vas-y. Dis-le. « Oh, zut, un mur. » Et puis demi-tour. Vous faites tous pareil.",
+            ">! Oh, zut, un mur. | Voilà. (Un peu de terre tombe.) Vingt ans de métier, et pas un bonjour. | (Faire demi-tour. Revenir. Recommencer.)",
+            "> Bonjour. C'est toi que je viens voir.",
+            "… Moi ? (Il se redresse. C'est long, un mur qui se redresse.) EXPRÈS ? D'habitude, on vient voir ce qu'il y a derrière.",
+            "> Et qu'est-ce qu'il y a, derrière ?",
+            "Un jeu de dames. Je joue contre l'autre côté. Il gagne toujours. (Il se penche, il chuchote.) Que puis-je faire pour toi ?",
+            "> Il me faudrait un de tes sacs. C'est pour une reine.",
+            "Un sac à MOI ? Sous une REINE ? (Tout le mur se pousse du coude.) Prends celui du milieu. C'est le plus moelleux.",
+            "> Je repasserai te voir. {donner pouf-de-terre}"
+          ] },
+        { "faire": "rapporter pouf-de-terre a la-dauphine", "texte": "Rapporter le Pouf de terre à la Dauphine. Il pèse son poids, et il donne son avis à chaque virage.",
+          "attend": "Et sur quoi est-ce que nous nous asseyons ? Sur ta parole ?",
+          "dit": [
+            "(La Duchesse a traversé la place. Les voilà côte à côte, très droites, le chignon en l'air.) Puisque tu es là, tranche. Laquelle ?",
+            ">! (Montrer la Dauphine.) | (La Dauphine rosit. « Ah, tu vois ! », dit la Duchesse, enchantée. « Jamais de la vie ! », dit la Dauphine. Et ça repart, dans l'autre sens.) | (Annuler le vote.)",
+            ">! (Montrer la Duchesse.) | (« Nous l'avions BIEN DIT ! », s'écrie la Dauphine. « Tu avais voté pour moi ? », dit la Duchesse. Elles se regardent. Puis elles se redisputent, très émues.) | (Annuler le vote.)",
+            "> (Poser le sac.)",
+            "(Pouf. Deux fauteuils, deux cousines. Elles regardent le trône. Elles regardent le pouf. Elles se jettent toutes les deux sur le pouf.)",
+            "> Il reste un trône.",
+            "Il est très beau. (Elle s'enfonce. Trois récoltes qu'elle ne s'était pas assise.) … Nous sommes serrées, cousine. « Affreusement », dit la Duchesse. (Aucune des deux ne bouge.)",
+            "> (S'asseoir sur le trône. Pencher.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 164,
+      "offre": [
+        "> Qu'est-ce qui fume, derrière toi ?",
+        "Cousin ! Tends les mains ! (Elle est toute petite, toute rouge, et elle fait « tic ».) On me l'a livrée par erreur. Elle a déjà fait le tour du village. Personne ne la garde plus d'un tour : après, elle saute !",
+        "> Et pourquoi moi ?",
+        "Tu as tendu les mains. (Il a déjà reculé.) J'ai une idée qui germe : aux Épluchettes, c'est tout mou. Tu la poses, tu cours, elle saute, elle rebondit. Personne n'a rien.",
+        "> Vite, vite, vite !", "> (Remettre les mains dans les poches.)"
+      ],
+      "tot": "J'ai une idée pour toi, cousin, mais elle est encore verte.",
+      "encours": "Tu ne l'as pas gardée, au moins ? Montre tes mains. … De l'autre côté.",
+      "etapes": [
+        { "faire": "parler la-dauphine", "texte": "Traverser la place, et passer la Patate à quelqu'un qui a les mains libres. La Dauphine ne porte jamais rien. C'est le moment.",
+          "dit": [
+            "Nous ne portons rien. (Tu tends la Patate. Elle la prend : c'est un réflexe.) … Nous portons quelque chose. Cela fait TIC.",
+            "> Passe-la !",
+            "(La Dauphine la passe à la Duchesse. La Duchesse la passe à Croquette-Mort. Croquette-Mort lui dit « chut », et la passe au boulanger, qui passait. Le boulanger te la tend, très poliment : « C'est à vous, je crois ? »)",
+            "> … Merci.",
+            "(Tic. Tic. Elle ne te regarde pas. Elle cherche déjà des yeux qui sera le suivant.)",
+            "> (Courir.)"
+          ] },
+        { "faire": ["visiter friture", "tuer squelette-frites x2"], "texte": "À la Friture-sur-la-Ligne, deux Squelettes-Frites ont senti passer une patate déjà chaude. Ils ont sorti le cornet et le gros sel. Leur expliquer qu'elle n'est pas pour eux." },
+        { "faire": "parler petite-chaude", "texte": "Aux Épluchettes, choisir le tas le plus mou. Poser la Patate dessus. S'éloigner. Se boucher les oreilles.",
+          "dit": [
+            "(Elle s'enfonce dans les épluchures. Tic. Tic. Elle te regarde partir. Elle ne dit rien : elle connaît la suite.)",
+            ">! (S'éloigner encore.) | (Tic. Tic. Elle se tourne vers le mur, pour ne pas t'éclabousser.) | (S'arrêter.)",
+            "> (Revenir. La reprendre.)",
+            "(Un tour. Tic. … Deux tours. Tic. Elle ferme les yeux très fort. Toi aussi.)",
+            "> (Ne pas la lâcher.)",
+            "(Trois tours. … Tu rouvres un œil. La mèche s'est éteinte. Elle dort, la bouche ouverte, un germe autour de ton pouce. Elle est tiède. Juste tiède.)",
+            "> (Rentrer. Par le chemin le plus long.)"
+          ] },
+        { "faire": "parler cousin-germain", "texte": "Ramener la Patate au village, dans les bras. Ne pas la réveiller. Croiser des gens qui tendent les mains, et leur faire non de la tête.",
+          "dit": [
+            "Alors ? Elle a sauté ? (Il est caché derrière l'établi. On voit son chapeau.)",
+            "> Elle dort.",
+            "(Il s'approche. Il la regarde de tout près.) Ce germe, derrière l'oreille… Cette fossette… (Il devient tout pâle.) Mais… c'est ma COUSINE !",
+            "> Personne ne l'avait gardée plus d'un tour.",
+            "(Il la prend. Il la cale au creux de son bras, et il ne bouge plus du tout.) … On n'a jamais dit un tour de quoi.",
+            "> (Souffler la lampe de l'établi.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 163, "apres": "quete chapitre faite",
+      "offre": [
+        "> Ta barque a des trous.",
+        "Cent huit ! Écope ! (Il rame d'une main, il vide de l'autre.) Elle me vient de ma grand-mère. On m'en a proposé une neuve, sans trous. Et par où est-ce qu'on REGARDE, dans une barque sans trous ?",
+        "> On pourrait en boucher quelques-uns.",
+        "Les… (Le seau reste en l'air.) … Avec de la purée ? De la bien tassée ? Les Haches-Parmentier en sont pleines ! Mais cent sept, pas plus. Le dernier, je le garde.",
+        "> Cent sept. C'est noté.", "> (Écoper une minute, et filer.)"
+      ],
+      "tot": "Pas le temps ! Plus tard ! Écope !",
+      "encours": "Les trous, je les recompte tous les matins. (Il compte sur ses doigts, avec son seau.) On n'est pas à l'abri d'une bonne surprise.",
+      "etapes": [
+        { "faire": "rapporter bouchon-de-puree x4 a passe-puree", "texte": "Prendre quatre bons Bouchons de purée aux Haches-Parmentier. Bien étalés, ça bouche cent sept trous. Passe-Purée a fait le calcul sur sa manche. Sa manche est trempée.",
+          "attend": "Quatre bouchons ! Avec trois, je coule ! J'ai déjà essayé avec trois !",
+          "dit": [
+            "(Il étale. Il lisse. Il compte.) Cent cinq. Cent six. Cent sept. (Plus une goutte. Il regarde son seau. Il regarde ses mains.) … Qu'est-ce que je fais, maintenant ?",
+            "> Il en reste un.",
+            "C'est par celui-là que grand-mère regardait les écrevisses. Tous les soirs, à plat ventre. Et moi après elle. (Il approche le pouce.) Si je le laisse, ça prend l'eau. Si je le bouche… elles vont se demander.",
+            "> Je vais leur poser la question."
+          ] },
+        { "faire": "parler doyenne", "texte": "À la Nappe Phréatique, trouver la plus vieille des écrevisses, et lui demander si elle tient à ce trou.",
+          "dit": [
+            "(Elle est énorme, et vissée à son caillou. Elle se dévisse d'un quart de tour, pour mieux te voir.) Le trou rond ? Sous la barque ? Avec l'œil dedans ?",
+            "> C'est l'œil de Passe-Purée.",
+            "Avant, c'était un œil plus doux, avec une moitié de lunettes. (Un quart de tour.) La pauvre dame s'ennuyait. Alors, tous les soirs, on montait lui faire un petit spectacle.",
+            "> Mais… c'est elle qui venait vous voir.",
+            "(Elle se visse. Elle se dévisse.) Soixante ans qu'on se tient compagnie. Et personne n'a jamais su qui rendait service à qui.",
+            "> Il se demande s'il doit le boucher.",
+            "(Tout le fond de l'eau s'arrête de bouger.) … Dis-lui qu'il y a une nouvelle danse, ce soir. Avec une vis sans fin. (Un quart de tour.) C'est un peu long, mais c'est très beau.",
+            "> (Promettre un œil. À l'heure.)"
+          ] },
+        { "faire": "parler passe-puree", "texte": "Rapporter l'invitation à Passe-Purée, avant ce soir. Il attend sur le Quai-ce-que-c'est, le pouce en l'air, au-dessus du dernier trou.",
+          "dit": [
+            "Alors ? Je bouche ?",
+            "> Ce soir, elles dansent. C'est pour toi.",
+            "Pour… (Il se jette à plat ventre. Il colle son œil au trou. On ne voit plus que ses bottes.) Elles y sont TOUTES ! Il y en a une qui VISSE !",
+            "> Ça prend un peu l'eau.",
+            "(Un petit jet, tout droit. Sans quitter le trou de l'œil, il glisse son seau dessous. Ploc. Ploc. Il pousse un long soupir d'aise.) Ah. Je ne savais plus quoi faire de mes mains.",
+            "> (Attendre l'entracte pour écoper.)"
+          ] }
+      ]
+    },
+    {
+      "titre": "Chacun son tour", "donneur": "trois-patates", "niveau": 165,
+      "resume": "Au Purégatoire, trois patates attendent qu'on leur dise : gratin, ou soupe ? On appelle bien leurs numéros, mais la ligne grésille. Trouve la voix au bout du couloir, et la réponse avec.",
+      "offre": [
+        "> Vous attendez quoi ?",
+        "Notre tour ! (Elles lèvent leurs tickets.) On va nous dire si c'est gratin, ou si c'est soupe. On est prêtes. On s'est lavées.",
+        "> Et ça fait longtemps ?",
+        "(La première montre son germe. Il fait deux fois le tour de la salle.) Une voix appelle, de temps en temps. Mais ça grésille : « Quatre mille huit cent s… » Six ? Sept ? Dans le doute, on n'ose pas.",
+        "> Je vais voir qui appelle.", "> Moi, j'ai le numéro quatre."
+      ],
+      "tot": "Prends un ticket. (Sur le tien, il est écrit : « Plus tard ».)",
+      "encours": "On n'a pas bougé. On a eu un peu envie, mais on n'a pas bougé.",
+      "etapes": [
+        { "faire": "parler prepose", "texte": "La voix vient de la Friture-sur-la-Ligne. Suivre le grésillement jusqu'à quelqu'un qui crie des numéros dans un cornet.",
+          "dit": [
+            "QUATRE MILLE HUIT CENT S… (Cric, crac.) Personne. (Il coche une case.) C'est comme ça toute la journée. Les gens ne savent plus attendre.",
+            "> Elles attendent. Elles n'entendent que la moitié.",
+            "La m… (Cric.) Comment ? (Il regarde dans son cornet. Il en retire une frite. Il souffle dedans. La ligne devient très claire.) … Ah. Elle est là depuis quand, celle-là ?",
+            "> Alors ? Gratin, ou soupe ?",
+            "(Il ouvre un registre énorme. Il tourne une page. Il en tourne cent. On entend croustiller son front.) C'est écrit : « Leur demander. » … Quelqu'un leur a demandé ?",
+            "> J'y vais. Et garde la frite."
+          ] },
+        { "faire": "parler trois-patates", "texte": "Retourner au Purégatoire, et poser la question. Bien écouter la réponse. Elle n'a jamais servi.",
+          "dit": [
+            "C'est à nous ! (Elles se redressent, elles se recoiffent le germe.) Gratin, ou soupe ? Dis-le vite. On prendra ce qu'on nous donnera.",
+            ">! Gratin ! | Bien. (Elles font oui de la tête, toutes les trois. Il y en a deux qui le font moins fort.) | (Regarder mieux.)",
+            ">! Soupe ! | Très bien. (Un silence.) C'est très bien, la soupe. (Une seule a l'air de le penser.) | (Regarder mieux.)",
+            "> Et vous, vous aimeriez quoi ?",
+            "(On entendrait germer.) … NOUS ? « Le gratin ! », dit la première. « Il n'y a que du beau monde ! » « La soupe », dit la deuxième, tout bas. « J'ai toujours eu un peu froid. »",
+            "> Et toi, la troisième ?",
+            "(Elle regarde son ticket. Elle regarde le sol : de la bonne terre, bien noire, bien fraîche.) … On a le droit de pousser ?",
+            "> (Creuser un petit trou.)",
+            "(Elle s'installe. Elle se borde, jusque sous le nez. Elle ferme les yeux, et elle les rouvre aussitôt, ravie.) Repasse au printemps. On sera douze.",
+            "> (Planter le ticket à côté. Bien droit.)"
+          ] }
+      ]
+    }
+  ],
+  "succes": { "liberee": "Dans l'autre sens", "bestiaire": "Toute la récolte", "cartes": "Vous êtes partout", "panoplie": "Une vie de patachon", "quetes": "Avoir la frite" }
+}

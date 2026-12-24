@@ -1,0 +1,150 @@
+{
+  "id": "steppe-tartare",
+  "nom": "La Steppe-Tartare",
+  "sousTitre": "Un dîner à gagner tous les soirs, et personne à table",
+  "niveaux": [137, 144],
+  "bloc": [2, -2],
+  "biome": {
+    "palette": {
+      "dominante": "#A89C4A",
+      "appui": "#8E2A2E",
+      "accent": "#FFB400",
+      "ciel": ["#7E8CB9", "#FFC765"],
+      "ombre": "#3C2F3A"
+    },
+    "sols": {
+      "base": "steppe-tartare-herbe-blonde",
+      "secondaires": ["steppe-tartare-terre-hachee"],
+      "chemin": "steppe-tartare-poivre-concasse"
+    },
+    "flancs": "steppe-tartare-terre-hachee",
+    "decors": [
+      { "id": "steppe-tartare-mouillette-levee", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2 },
+      { "id": "steppe-tartare-butte-teck", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.2 },
+      { "id": "steppe-tartare-arbre-a-caprices", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
+      { "id": "steppe-tartare-persil-fleur", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.5 },
+      { "id": "steppe-tartare-roule-ma-frisee", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.5 },
+      { "id": "steppe-tartare-yaourte", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2 },
+      { "id": "steppe-tartare-braseroti", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.4 },
+      { "id": "steppe-tartare-porte-jeux-concours", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 3 },
+      { "id": "steppe-tartare-coquetier-du-couchant", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 4 }
+    ],
+    "lumiere": { "jour": "#FFF5DC", "soir": "#FFB878", "nuit": "#909ACB" },
+    "style": "steppe",
+    "meteo": { "type": "sable", "frequence": 0.25 }
+  },
+  "cartes": [
+    {
+      "id": "steppe-tartare.collines-du-hache-menu",
+      "nom": "Les Collines du Haché-Menu",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["colline", "falaise-N"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "Des buttes rouges hachées si fin que même l'écho y revient en petits morceaux."
+    },
+    {
+      "id": "steppe-tartare.concours-de-circonstances",
+      "nom": "Le Concours-de-Circonstances",
+      "pos": [1, 0],
+      "role": "entree-donjon",
+      "traits": ["place", "chemin-NS"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "Personne n'y vient exprès : on y arrive par hasard, et l'on a déjà un bulletin à la main."
+    },
+    {
+      "id": "steppe-tartare.capre-horn",
+      "nom": "Le Câpre-Horn",
+      "pos": [2, 0],
+      "role": "sauvage",
+      "traits": ["falaise-N", "rochers"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Le dernier rocher avant le vide, où le vent retourne les parapluies, les chapeaux et les opinions."
+    },
+    {
+      "id": "steppe-tartare.samarviande",
+      "nom": "Samarviande",
+      "pos": [0, 1],
+      "role": "sauvage",
+      "traits": ["ruines", "etals", "chemin-NS"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "La grande étape des caravanes d'autrefois : il en reste des arches, des crochets et une odeur de grillade."
+    },
+    {
+      "id": "steppe-tartare.oeuf-au-plat-pays",
+      "nom": "L'Œuf-au-Plat-Pays",
+      "pos": [1, 1],
+      "role": "remarquable",
+      "traits": ["place", "chemin-NS"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Le pays le plus plat du monde, avec un seul coquetier au milieu : c'est là que le soleil vient se coucher."
+    },
+    {
+      "id": "steppe-tartare.mouillettes-levees",
+      "nom": "Les Mouillettes-Levées",
+      "pos": [2, 1],
+      "role": "sauvage",
+      "traits": ["cimetiere", "clairiere"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Douze mouillettes dressées en rond par des géants, un matin où l'œuf était trop cuit."
+    },
+    {
+      "id": "steppe-tartare.route-de-la-sauce",
+      "nom": "La Route de la Sauce",
+      "pos": [0, 2],
+      "role": "sauvage",
+      "traits": ["chemin-EO", "champs"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Les caravanes y transportaient le poivre, l'échalote et la moutarde, et n'arrivaient jamais sans avoir goûté."
+    },
+    {
+      "id": "steppe-tartare.oulan-batavia",
+      "nom": "Oulan-Batavia",
+      "pos": [1, 2],
+      "role": "village",
+      "traits": ["place", "etals", "chemin-EO"],
+      "texte": "Un village de Yaourtes posé dans l'herbe, qu'on déplace de trois pas dès que la salade commence à flétrir."
+    },
+    {
+      "id": "steppe-tartare.hautes-herbes-de-provence",
+      "nom": "Les Hautes-Herbes de Provence",
+      "pos": [2, 2],
+      "role": "sauvage",
+      "traits": ["champs", "bosquet"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Du thym et du romarin hauts comme des maisons : on s'y perd en trois pas, et l'on en ressort parfumé."
+    }
+  ],
+  "passages": [],
+  "monstres": ["capricorne", "cheval-de-frisee", "tarte-arentule", "loup-des-steaks", "corni-chien"],
+  "rares": ["oeuf-a-cheval"],
+  "groupes": [
+    { "composition": ["corni-chien", "loup-des-steaks", "loup-des-steaks"], "poids": 3 },
+    { "composition": ["capricorne", "tarte-arentule", "corni-chien"], "poids": 3 },
+    { "composition": ["cheval-de-frisee", "tarte-arentule"], "poids": 3 },
+    { "composition": ["capricorne", "capricorne", "corni-chien"], "poids": 2 },
+    { "composition": ["cheval-de-frisee", "loup-des-steaks"], "poids": 2 },
+    { "composition": ["corni-chien", "corni-chien", "tarte-arentule"], "poids": 2 },
+    { "composition": ["cheval-de-frisee", "loup-des-steaks", "loup-des-steaks", "corni-chien"], "poids": 2, "brigadeMin": 2 },
+    { "composition": ["capricorne", "capricorne", "tarte-arentule", "tarte-arentule"], "poids": 2, "brigadeMin": 2 },
+    {
+      "composition": ["loup-des-steaks", "loup-des-steaks", "loup-des-steaks", "corni-chien", "corni-chien", "cheval-de-frisee"],
+      "poids": 2,
+      "brigadeMin": 3
+    }
+  ],
+  "recoltes": [
+    { "ressource": "capre-diem", "densite": 3 },
+    { "ressource": "orge-de-barbarie", "densite": 3 },
+    { "ressource": "selle-de-sel", "densite": 3 },
+    { "ressource": "buisson-a-allumettes", "densite": 3 },
+    { "ressource": "champ-de-mais", "densite": 0.5 },
+    { "ressource": "buisson-de-poivre-rose", "densite": 0.5 },
+    { "ressource": "roche-de-sucre", "densite": 0.5 },
+    { "ressource": "reglisse-sauvage", "densite": 0.5 }
+  ],
+  "donjons": ["salle-des-jeux-concours"],
+  "musique": "pays-sauvage",
+  "texteArrivee": "Le ciel prend toute la place. En dessous, de l'herbe blonde, des collines hachées menu, et un vent plein de poivre. Il éternue. « À tes souhaits », dis-tu, par réflexe. Au loin, une file d'attente traverse la plaine. Elle n'avance pas.",
+  "texteLiberee": "À Oulan-Batavia, le Grand Khanapé s'est levé : il a marché jusqu'aux troupeaux, il a trouvé cela très loin, et il y est retourné le lendemain. On ne tire plus rien au sort : quand il y a à manger, il y en a pour tout le monde."
+}

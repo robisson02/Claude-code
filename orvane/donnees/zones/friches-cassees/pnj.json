@@ -1,0 +1,180 @@
+[
+  {
+    "id": "mere-fermeboutique",
+    "nom": "Mère Fermeboutique",
+    "titre": "fermière de parking",
+    "carte": "friches-cassees.carton-pate",
+    "dessin": { "id": "mere-fermeboutique" },
+    "role": "quete",
+    "dialogue": "mere-fermeboutique.dialogue"
+  },
+  {
+    "id": "ade-zif",
+    "nom": "Adé Zif",
+    "titre": "marchande de presque neuf",
+    "carte": "friches-cassees.carton-pate",
+    "dessin": {
+      "classe": "patissorcier",
+      "sexe": "f",
+      "peau": "#E3BC94",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "casquette", "couleurs": ["#7C7A72", "#8DB05A"] },
+        { "forme": "gilet", "couleurs": ["#8DB05A", "#F4F1EA"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "friches-cassees.etal",
+    "dialogue": "ade-zif.dialogue"
+  },
+  {
+    "id": "jean-seigne",
+    "nom": "Jean Seigne",
+    "titre": "peintre d'enseignes",
+    "carte": "friches-cassees.grande-surface",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "casquette", "couleurs": ["#A65A35", "#7C7A72"] },
+        { "forme": "gilet", "couleurs": ["#7C7A72", "#F4F1EA"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "jean-seigne.dialogue"
+  },
+  {
+    "id": "guy-chet",
+    "nom": "Guy Chet",
+    "titre": "gardien du dernier guichet",
+    "carte": "friches-cassees.retour-a-l-emballeur",
+    "dessin": {
+      "classe": "pateladin",
+      "sexe": "h",
+      "peau": "#F3D3B3",
+      "cheveux": "#A8743F",
+      "tenue": [
+        { "forme": "casquette", "couleurs": ["#F4F1EA", "#8DB05A"] },
+        { "forme": "gilet", "couleurs": ["#8DB05A", "#7C7A72"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "friches-cassees.guichet",
+    "dialogue": "guy-chet.dialogue"
+  },
+  {
+    "id": "compagnon-du-tour-friches-cassees",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "friches-cassees.grande-surface",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-friches-cassees.dialogue",
+    "condition": { "type": "quete", "quete": "emballe-c-est-pese", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "anne-once",
+    "nom": "Anne Once",
+    "titre": "voix du magasin",
+    "carte": "friches-cassees.dernier-rayon",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "f",
+      "peau": "#C98F62",
+      "cheveux": "#2B2019",
+      "tenue": [
+        { "forme": "casquette", "couleurs": ["#7C7A72", "#A65A35"] },
+        { "forme": "gilet", "couleurs": ["#A65A35", "#8DB05A"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "anne-once.dialogue"
+  },
+  {
+    "id": "ari-vage",
+    "nom": "Ari Vage",
+    "titre": "seul au quai numéro trois",
+    "carte": "friches-cassees.galere-marchande",
+    "dessin": {
+      "classe": "bouchevalier",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "casquette", "couleurs": ["#8DB05A", "#F4F1EA"] },
+        { "forme": "gilet", "couleurs": ["#F4F1EA", "#A65A35"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "ari-vage.dialogue"
+  },
+  {
+    "id": "poteau-feu",
+    "nom": "Le Poteau-Feu",
+    "titre": "bœuf, carotte, poireau",
+    "carte": "friches-cassees.plein-de-vide",
+    "dessin": { "id": "friches-cassees-poteau-feu" },
+    "role": "ambiance",
+    "dialogue": "poteau-feu.dialogue"
+  },
+  {
+    "id": "le-revenant",
+    "nom": "Un Revenant-des-Courses",
+    "titre": "cherche sa voiture",
+    "carte": "friches-cassees.parking-aux-prunes",
+    "dessin": { "id": "revenant-des-courses" },
+    "role": "ambiance",
+    "dialogue": "le-revenant.dialogue",
+    "condition": { "type": "non", "condition": { "type": "quete", "quete": "la-liste-de-courses", "etat": "faite" } }
+  },
+  {
+    "id": "deux-revenants",
+    "nom": "Deux Revenants",
+    "titre": "un sac chacun",
+    "carte": "friches-cassees.parking-aux-prunes",
+    "dessin": { "id": "revenant-des-courses" },
+    "role": "ambiance",
+    "dialogue": "deux-revenants.dialogue",
+    "condition": { "type": "quete", "quete": "la-liste-de-courses", "etat": "faite" }
+  },
+  {
+    "id": "vieux-prunier",
+    "nom": "Le Vieux Prunier",
+    "titre": "verbalise encore",
+    "carte": "friches-cassees.parking-aux-prunes",
+    "dessin": { "id": "steppe-tartare-arbre-a-caprices" },
+    "role": "ambiance",
+    "dialogue": "vieux-prunier.dialogue"
+  },
+  {
+    "id": "vieille-fantomate",
+    "nom": "Une très vieille Fantomate",
+    "titre": "se souvient du goût",
+    "carte": "friches-cassees.terrain-vague-a-l-ame",
+    "dessin": { "id": "fantomate" },
+    "role": "ambiance",
+    "dialogue": "vieille-fantomate.dialogue"
+  },
+  {
+    "id": "le-diable",
+    "nom": "Deux cornes rouges",
+    "titre": "derrière l'étagère",
+    "carte": "friches-cassees.dernier-rayon",
+    "dessin": { "id": "bon-petit-diable" },
+    "role": "ambiance",
+    "dialogue": "le-diable.dialogue",
+    "condition": { "type": "quete", "quete": "tirer-le-diable-par-la-queue", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "biscourt",
+    "nom": "Biscourt",
+    "titre": "a une adresse",
+    "carte": "friches-cassees.carton-pate",
+    "dessin": { "id": "petit-biscuit" },
+    "role": "ambiance",
+    "dialogue": "biscourt.dialogue",
+    "condition": { "type": "quete", "quete": "emballe-c-est-pese", "etat": "faite" }
+  }
+]

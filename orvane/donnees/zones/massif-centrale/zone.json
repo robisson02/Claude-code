@@ -1,0 +1,194 @@
+{
+  "id": "massif-centrale",
+  "nom": "Le Massif-Centrale",
+  "sousTitre": "Douze sorties, un volcan, et un navet qui a fait neuf cents kilomètres pour aller en face",
+  "niveaux": [185, 192],
+  "bloc": [1, 2],
+  "biome": {
+    "palette": {
+      "dominante": "#8C949B",
+      "appui": "#4B545D",
+      "accent": "#F2A61B",
+      "ciel": ["#7C8793", "#CBD0D2"],
+      "ombre": "#2B3138"
+    },
+    "sols": {
+      "base": "massif-centrale-beton",
+      "secondaires": ["massif-centrale-bitume"],
+      "chemin": "massif-centrale-tapis-roulant"
+    },
+    "flancs": "beton",
+    "decors": [
+      { "id": "massif-centrale-mille-parkings", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
+      { "id": "massif-centrale-grue-yere", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
+      { "id": "massif-centrale-palette-tectonique", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.3 },
+      { "id": "massif-centrale-prospec-tas", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
+      { "id": "massif-centrale-trefle-a-quatre-voies", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.5 },
+      { "id": "massif-centrale-chat-let", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.2 },
+      { "id": "massif-centrale-arbre-a-chats", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 2 },
+      { "id": "massif-centrale-rat-porte", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.6 },
+      { "id": "massif-centrale-puy-de-promo", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.8 }
+    ],
+    "lumiere": { "jour": "#EEF1F2", "soir": "#E3C6A8", "nuit": "#8798B8" },
+    "style": "beton",
+    "meteo": { "type": "prospectus", "frequence": 0.25 }
+  },
+  "cartes": [
+    {
+      "id": "massif-centrale.plat-du-detour",
+      "nom": "Le Plat-du-Détour",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["place", "colline"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Tous les camions s'y arrêtent pour manger, et aucun n'avait prévu de passer par là."
+    },
+    {
+      "id": "massif-centrale.col-roule",
+      "nom": "Le Col-Roulé",
+      "pos": [1, 0],
+      "role": "sauvage",
+      "traits": ["chemin-NS", "colline", "falaise-N"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un col si froid et si serré que la route a remonté le sien jusqu'aux oreilles."
+    },
+    {
+      "id": "massif-centrale.ceinture-et-bretelles",
+      "nom": "La Ceinture-et-Bretelles",
+      "pos": [2, 0],
+      "role": "sauvage",
+      "traits": ["croisement", "pont"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un périphérique, seize bretelles, et malgré tout cela, rien ne tient."
+    },
+    {
+      "id": "massif-centrale.rond-point-d-interrogation",
+      "nom": "Le Rond-Point-d'Interrogation",
+      "pos": [0, 1],
+      "role": "sauvage",
+      "traits": ["croisement", "place"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Douze sorties, aucun panneau, et une question qui revient à chaque tour."
+    },
+    {
+      "id": "massif-centrale.chaine-des-prix",
+      "nom": "La Chaîne des Prix",
+      "pos": [1, 1],
+      "role": "remarquable",
+      "traits": ["sommet", "rochers"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Une chaîne de montagnes à remises, avec un vieux volcan de palettes au milieu : quand il gronde, tout baisse de moitié."
+    },
+    {
+      "id": "massif-centrale.centrale-a-chats",
+      "nom": "La Centrale-à-Chats",
+      "pos": [2, 1],
+      "role": "village",
+      "traits": ["place", "etals", "cour"],
+      "texte": "Le seul endroit du Massif où l'on ne négocie rien : on ronronne, et ensuite on voit."
+    },
+    {
+      "id": "massif-centrale.dernier-kilometre",
+      "nom": "Le Dernier Kilomètre",
+      "pos": [0, 2],
+      "role": "sauvage",
+      "traits": ["chemin-EO", "mur"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Il est toujours un peu plus long que prévu, et personne n'en a jamais vu la fin."
+    },
+    {
+      "id": "massif-centrale.pic-des-ventes",
+      "nom": "Le Pic-des-Ventes",
+      "pos": [1, 2],
+      "role": "sauvage",
+      "traits": ["sommet", "falaise-S"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "On y monte très vite au mois de décembre, et l'on redescend sur les fesses en janvier."
+    },
+    {
+      "id": "massif-centrale.toit-et-moi",
+      "nom": "Le Toit-et-Moi",
+      "pos": [2, 2],
+      "role": "entree-donjon",
+      "traits": ["cour", "mur", "place"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "Un toit d'entrepôt grand comme un village, avec vue sur d'autres toits ; on y serait bien à deux, sans les rats."
+    }
+  ],
+  "passages": [],
+  "monstres": ["rond-point-virgule", "transpalettosaure", "neon-neandertal", "semoule-remorque", "cone-glace"],
+  "rares": ["cerf-veau-lent"],
+  "groupes": [
+    { "composition": ["neon-neandertal", "semoule-remorque"], "poids": 3 },
+    { "composition": ["rond-point-virgule", "transpalettosaure"], "poids": 3 },
+    { "composition": ["cone-glace", "transpalettosaure"], "poids": 3 },
+    { "composition": ["cone-glace", "cone-glace", "semoule-remorque"], "poids": 3 },
+    { "composition": ["neon-neandertal", "rond-point-virgule"], "poids": 3 },
+    { "composition": ["neon-neandertal", "cone-glace"], "poids": 2 },
+    {
+      "composition": ["rond-point-virgule", "rond-point-virgule", "neon-neandertal", "semoule-remorque"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["transpalettosaure", "transpalettosaure", "cone-glace", "cone-glace", "semoule-remorque"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    { "composition": ["neon-neandertal", "neon-neandertal", "transpalettosaure", "cone-glace"], "poids": 3, "brigadeMin": 2 },
+    {
+      "composition": [
+        "neon-neandertal",
+        "neon-neandertal",
+        "neon-neandertal",
+        "semoule-remorque",
+        "semoule-remorque",
+        "cone-glace"
+      ],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": [
+        "rond-point-virgule",
+        "rond-point-virgule",
+        "transpalettosaure",
+        "transpalettosaure",
+        "cone-glace",
+        "cone-glace"
+      ],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": [
+        "transpalettosaure",
+        "transpalettosaure",
+        "neon-neandertal",
+        "neon-neandertal",
+        "neon-neandertal",
+        "semoule-remorque"
+      ],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    {
+      "composition": ["rond-point-virgule", "rond-point-virgule", "cone-glace", "cone-glace", "neon-neandertal", "neon-neandertal"],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "lentilles-de-contact", "densite": 3 },
+    { "ressource": "herbe-a-chats", "densite": 3 },
+    { "ressource": "basalte-la", "densite": 3 },
+    { "ressource": "champ-de-millet", "densite": 0.5 },
+    { "ressource": "crocus-des-cretes", "densite": 0.5 },
+    { "ressource": "filon-de-cuivre", "densite": 0.5 },
+    { "ressource": "vanillier", "densite": 1.5 }
+  ],
+  "donjons": ["rat-yons"],
+  "musique": "pays-sombre",
+  "texteArrivee": "Il neige. Tu tends la langue : c'est un prospectus. Un tapis roulant te prend sous les sabots, très poliment, et te dépose devant un autre tapis roulant. Ici, tout monte, tout tourne, tout klaxonne. Et au loin, quelqu'un marche en rond, un doigt sur la bouche.",
+  "texteLiberee": "Les prospectus ont cessé de tomber, la Centrale-à-Chats en a fait des nids pour tout l'hiver, et les camions repartent vers les marchés par la première sortie. Au fond du Puy-de-Promo, l'escalier du Grand Fournil est ouvert, et il en monte une odeur de four froid."
+}

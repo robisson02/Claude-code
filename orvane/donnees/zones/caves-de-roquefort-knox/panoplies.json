@@ -1,0 +1,33 @@
+[
+  {
+    "id": "panoplie-perceur-de-meules",
+    "nom": "Panoplie du Perceur de meules",
+    "niveau": 160,
+    "pieces": [
+      "cagoule-caillee",
+      "bleu-de-cave",
+      "jeton-de-presure",
+      "bague-passe-partomme",
+      "ceinture-a-combinaisons",
+      "sabots-pied-de-biche"
+    ],
+    "bonus": {
+      "2": { "E": 21, "fauxFuyant": 3 },
+      "3": { "E": 44, "fauxFuyant": 7 },
+      "4": { "E": 65, "fauxFuyant": 11 },
+      "5": { "E": 87, "fauxFuyant": 15 },
+      "6": { "E": 109, "fauxFuyant": 18, "pas": 1 }
+    }
+  },
+  {
+    "id": "panoplie-poids-lard",
+    "nom": "Panoplie du Poids-lard",
+    "niveau": 160,
+    "pieces": ["casque-a-gnons", "peignoir-en-velours-cotelette", "le-poing-final", "poele-a-marrons"],
+    "bonus": {
+      "2": { "T": 20, "coupDeMaitre": 2 },
+      "3": { "T": 40, "coupDeMaitre": 3 },
+      "4": { "T": 60, "coupDeMaitre": 4, "cm": 1 }
+    }
+  }
+]

@@ -1,0 +1,409 @@
+[
+  {
+    "id": "tomme-a-tomber",
+    "nom": "Tomme à tomber",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 157,
+    "prix": 420,
+    "texte": "Ceux qui l'ont goûtée le disent tous. Surtout ceux qui étaient dessous.",
+    "icone": { "forme": "fromage-part", "couleurs": ["#E4C77A", "#8A7A5C"] }
+  },
+  {
+    "id": "aile-a-l-ail",
+    "nom": "Aile à l'ail",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 157,
+    "prix": 420,
+    "texte": "Un délice à deux. Tout seul aussi, du coup.",
+    "icone": { "forme": "aile", "couleurs": ["#8E3B32", "#E9D7C0"] }
+  },
+  {
+    "id": "bille-en-tete",
+    "nom": "Bille en tête",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 157,
+    "prix": 420,
+    "texte": "Ronde, dure, orange. On fonce d'abord, on mâche après.",
+    "icone": { "forme": "perle", "couleurs": ["#E88A2E"] }
+  },
+  {
+    "id": "combinaison-gagnante",
+    "nom": "Combinaison gagnante",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 157,
+    "prix": 420,
+    "texte": "Trois chiffres, ultra-secrets. Le coffre les a criés à toute la galerie.",
+    "icone": { "forme": "boulon", "couleurs": ["#8D98A0", "#D9A441"] }
+  },
+  {
+    "id": "benefice-du-doute",
+    "nom": "Bénéfice du doute",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 157,
+    "prix": 420,
+    "texte": "Il est peut-être comestible.",
+    "icone": { "forme": "champignon", "couleurs": ["#8A5A34", "#EADBC0"] }
+  },
+  {
+    "id": "coquille-fort",
+    "nom": "Coquille-fort",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 160,
+    "prix": 1300,
+    "texte": "Colle ton oreille : on entend quelqu'un compter.",
+    "icone": { "forme": "coquillage", "couleurs": ["#B9C2C6", "#D9A441"] }
+  },
+  {
+    "id": "gant-de-veloute",
+    "nom": "Gant de velouté",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 160,
+    "prix": 2600,
+    "texte": "Il s'enfile comme un gant, et il se mange comme une soupe. Pas dans cet ordre.",
+    "icone": { "forme": "cuir", "couleurs": ["#9C3B30", "#E6D3B4"] }
+  },
+  {
+    "id": "pleurote-console",
+    "nom": "Pleurote consolé",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 154,
+    "prix": 200,
+    "texte": "On lui a parlé doucement, avec une noix de beurre. Ça va mieux.",
+    "icone": { "forme": "champignon", "couleurs": ["#B9BEC4", "#EFE8DC"] }
+  },
+  {
+    "id": "minerai-persille",
+    "nom": "Minerai persillé",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 156,
+    "prix": 210,
+    "texte": "Une pierre très dure, avec du bleu dedans. Un mineur a essayé sur du pain. Il a changé de dents.",
+    "icone": { "forme": "gemme", "couleurs": ["#3F7C8A", "#D9A441"] }
+  },
+  {
+    "id": "bois-de-coffre",
+    "nom": "Bois qui a du coffre",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 159,
+    "prix": 210,
+    "texte": "On tape dessus, il répond en baryton.",
+    "icone": { "forme": "buche", "couleurs": ["#8A6238", "#D9A441"] }
+  },
+  {
+    "id": "cle-sous-la-porte",
+    "nom": "Clé sous la porte",
+    "type": "cle",
+    "niveau": 159,
+    "prix": 2100,
+    "texte": "Un petit gérant l'a laissée là, avec un mot d'excuse et la petite musique dans la tête.",
+    "icone": { "forme": "cle", "couleurs": ["#D9A441", "#10161F"] }
+  },
+  {
+    "id": "cagoule-caillee",
+    "nom": "Cagoule caillée",
+    "type": "equipement",
+    "niveau": 159,
+    "prix": 8600,
+    "texte": "Personne ne te reconnaît. Tout le monde te sent.",
+    "icone": { "forme": "capuche", "couleurs": ["#3B5563", "#8FB3A9"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "E": [62, 94], "fauxFuyant": [10, 16], "levure": [15, 24] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-perceur-de-meules",
+      "apparence": { "forme": "capuche", "couleurs": ["#3B5563", "#8FB3A9"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "bleu-de-cave",
+    "nom": "Bleu de cave",
+    "type": "equipement",
+    "niveau": 160,
+    "prix": 8700,
+    "texte": "On y entre bleu, on en sort persillé.",
+    "icone": { "forme": "salopette", "couleurs": ["#3B5563", "#8FB3A9"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "E": [62, 95], "fauxFuyant": [10, 16], "victuailles": [155, 237] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-perceur-de-meules",
+      "apparence": { "forme": "salopette", "couleurs": ["#3B5563", "#8FB3A9"], "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "jeton-de-presure",
+    "nom": "Jeton de présure",
+    "type": "equipement",
+    "niveau": 158,
+    "prix": 8500,
+    "texte": "Il fait cailler n'importe quelle situation.",
+    "icone": { "forme": "medaille", "couleurs": ["#3B5563", "#8FB3A9"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "E": [61, 94], "fauxFuyant": [10, 16], "coupDeMaitre": [4, 6] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-perceur-de-meules"
+    }
+  },
+  {
+    "id": "bague-passe-partomme",
+    "nom": "Bague passe-partomme",
+    "type": "equipement",
+    "niveau": 156,
+    "prix": 8300,
+    "texte": "Elle ouvre toutes les portes, à condition d'arriver avec du pain.",
+    "icone": { "forme": "anneau", "couleurs": ["#3B5563", "#8FB3A9"], "ornement": "grelot" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "E": [91, 139], "fauxFuyant": [10, 15] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-perceur-de-meules"
+    }
+  },
+  {
+    "id": "ceinture-a-combinaisons",
+    "nom": "Ceinture à combinaisons",
+    "type": "equipement",
+    "niveau": 155,
+    "prix": 8300,
+    "texte": "Trois tours à droite, un à gauche, et elle s'ouvre. Commence à y penser bien avant d'avoir envie.",
+    "icone": { "forme": "ceinture", "couleurs": ["#3B5563", "#8FB3A9"], "motif": "losanges" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "E": [60, 92], "fauxFuyant": [10, 15], "conservationE": [10, 15] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-perceur-de-meules",
+      "apparence": { "forme": "ceinture", "couleurs": ["#3B5563", "#8FB3A9"], "motif": "losanges" }
+    }
+  },
+  {
+    "id": "sabots-pied-de-biche",
+    "nom": "Sabots pied-de-biche",
+    "type": "equipement",
+    "niveau": 154,
+    "prix": 8200,
+    "texte": "On les glisse sous la porte, on appuie, et c'est le sabot qui vient.",
+    "icone": { "forme": "bottes", "couleurs": ["#3B5563", "#8FB3A9"], "ornement": "epingle" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "E": [30, 45], "fauxFuyant": [10, 15], "pas": [1, 1] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-perceur-de-meules",
+      "apparence": { "forme": "bottes", "couleurs": ["#3B5563", "#8FB3A9"], "ornement": "epingle" }
+    }
+  },
+  {
+    "id": "casque-a-gnons",
+    "nom": "Casque à gnons",
+    "type": "equipement",
+    "niveau": 160,
+    "prix": 13000,
+    "texte": "Il a tout pris, et il n'a rien retenu.",
+    "icone": { "forme": "casque", "couleurs": ["#9C3B30", "#E6D3B4"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "T": [68, 103], "coupDeMaitre": [4, 6], "levure": [17, 26] },
+      "qualite": "boss",
+      "panoplie": "panoplie-poids-lard",
+      "apparence": { "forme": "casque", "couleurs": ["#9C3B30", "#E6D3B4"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "peignoir-en-velours-cotelette",
+    "nom": "Peignoir en velours côtelette",
+    "type": "equipement",
+    "niveau": 160,
+    "prix": 13000,
+    "texte": "Entre deux rounds, on se met dessous et on ne parle plus à personne.",
+    "icone": { "forme": "cape", "couleurs": ["#9C3B30", "#E6D3B4"], "motif": "broderie" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "T": [68, 103], "coupDeMaitre": [4, 6], "victuailles": [169, 259] },
+      "qualite": "boss",
+      "panoplie": "panoplie-poids-lard",
+      "apparence": { "forme": "cape", "couleurs": ["#9C3B30", "#E6D3B4"], "motif": "broderie" }
+    }
+  },
+  {
+    "id": "le-poing-final",
+    "nom": "Le Poing final",
+    "type": "equipement",
+    "niveau": 160,
+    "prix": 13000,
+    "texte": "On le met au bout de la phrase, et la conversation est finie.",
+    "icone": { "forme": "medaille", "couleurs": ["#9C3B30", "#E6D3B4"], "ornement": "epingle" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "T": [34, 52], "coupDeMaitre": [4, 6], "cm": [1, 1] },
+      "qualite": "boss",
+      "panoplie": "panoplie-poids-lard"
+    }
+  },
+  {
+    "id": "poele-a-marrons",
+    "nom": "Poêle à marrons",
+    "type": "equipement",
+    "niveau": 160,
+    "prix": 13000,
+    "texte": "On les fend d'abord, on les secoue ensuite. Les marrons, c'est pareil.",
+    "icone": { "forme": "poele", "couleurs": ["#9C3B30", "#E6D3B4"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "T": [101, 155], "coupDeMaitre": [4, 6] },
+      "qualite": "boss",
+      "panoplie": "panoplie-poids-lard",
+      "apparence": { "forme": "poele", "couleurs": ["#9C3B30", "#E6D3B4"] },
+      "outil": {
+        "famille": "poele",
+        "attaque": {
+          "id": "poele-a-marrons.marron-chaud",
+          "nom": "Marron chaud",
+          "emplacement": 0,
+          "niveau": 160,
+          "element": "T",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 2.4 }],
+          "texte": "Ça part de la poêle, et ça arrive sous l'œil."
+        }
+      }
+    }
+  },
+  {
+    "id": "penny-cilline",
+    "nom": "Penny-Cilline",
+    "type": "equipement",
+    "niveau": 156,
+    "prix": 6300,
+    "texte": "Elle a un sou, elle dort dessus, et elle n'a jamais demandé ce qu'il valait.",
+    "icone": { "forme": "mascotte", "couleurs": ["#D9A441", "#3B5563"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "coupDeMaitre": [6, 10], "victuailles": [128, 196] },
+      "qualite": "soigne",
+      "mascotte": { "dessin": "penny-cilline" }
+    }
+  },
+  {
+    "id": "zero-tout-rond",
+    "nom": "Zéro tout rond",
+    "texte": "Il ne vaut rien. Tout dépend de qui l'accompagne.",
+    "type": "quete",
+    "niveau": 154,
+    "prix": 0,
+    "icone": { "forme": "roue", "couleurs": ["#F4EBD4", "#D9A441"] }
+  },
+  {
+    "id": "piece-a-dormir",
+    "nom": "Pièce à dormir",
+    "texte": "Lisse d'un côté, lisse de l'autre, un peu de duvet bleu sur la tranche. Elle est encore tiède.",
+    "type": "quete",
+    "niveau": 158,
+    "prix": 0,
+    "icone": { "forme": "jeton", "couleurs": ["#C9A24A", "#6FA39A"] }
+  },
+  {
+    "id": "quignon-de-resistance",
+    "nom": "Quignon de résistance",
+    "texte": "On ne le coupe pas : on négocie.",
+    "type": "consommable",
+    "niveau": 154,
+    "prix": 250,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#D9A441", "#F3E0BE"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 238 }], "parCombat": 3 }
+  },
+  {
+    "id": "soupe-con-de-bleu",
+    "nom": "Soupe-çon de bleu",
+    "texte": "Juste un soupçon. On en reprend, et ça devient une certitude.",
+    "type": "consommable",
+    "niveau": 156,
+    "prix": 420,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#D9A441", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 977 }] }
+  },
+  {
+    "id": "fondue-de-pension",
+    "nom": "Fondue de pension",
+    "texte": "On cotise, on cotise, et tout au fond, il y a la croûte. C'est le meilleur.",
+    "type": "consommable",
+    "niveau": 158,
+    "prix": 850,
+    "icone": { "forme": "tarte", "couleurs": ["#D9A441", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "conservation", "valeur": 4, "minutes": 12 }] }
+  },
+  {
+    "id": "talons-de-cheque",
+    "nom": "Talons de chèque",
+    "type": "equipement",
+    "niveau": 155,
+    "prix": 6200,
+    "texte": "Très élégants. Au premier pas sans provision, ils se décollent.",
+    "icone": { "forme": "souliers", "couleurs": ["#D9A441", "#8FB3A9"], "ornement": "epingle" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "E": [55, 84], "ouverture": [136, 209], "fauxFuyant": [9, 14] },
+      "qualite": "soigne",
+      "apparence": { "forme": "souliers", "couleurs": ["#D9A441", "#8FB3A9"], "ornement": "epingle" }
+    }
+  },
+  {
+    "id": "rape-a-sous",
+    "nom": "Râpe à sous",
+    "type": "equipement",
+    "niveau": 157,
+    "prix": 6300,
+    "texte": "On glisse une pièce, on tourne, il tombe du gruyère. Personne ne sait s'arrêter.",
+    "icone": { "forme": "rape", "couleurs": ["#D9A441", "#8FB3A9"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "T": [83, 127], "levure": [14, 21] },
+      "qualite": "soigne",
+      "apparence": { "forme": "rape", "couleurs": ["#D9A441", "#8FB3A9"] },
+      "outil": {
+        "famille": "rape",
+        "attaque": {
+          "id": "rape-a-sous.coup-de-rape",
+          "nom": "Coup de rape",
+          "emplacement": 0,
+          "niveau": 157,
+          "element": "T",
+          "cm": 3,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 15,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 1.8 }],
+          "texte": "Un petit coup sec, et il en reste moins."
+        }
+      }
+    }
+  }
+]

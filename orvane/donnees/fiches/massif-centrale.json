@@ -1,0 +1,514 @@
+{
+  "zone": "massif-centrale",
+  "sousTitre": "Douze sorties, un volcan, et un navet qui a fait neuf cents kilomètres pour aller en face",
+  "arrivee": "Il neige. Tu tends la langue : c'est un prospectus. Un tapis roulant te prend sous les sabots, très poliment, et te dépose devant un autre tapis roulant. Ici, tout monte, tout tourne, tout klaxonne. Et au loin, quelqu'un marche en rond, un doigt sur la bouche.",
+  "style": "beton",
+  "sbires": ["tete-de-gondole", "marge-arriere", "promo-flash"],
+  "groupes": [
+    "neon-neandertal + semoule-remorque 3",
+    "rond-point-virgule + transpalettosaure 3",
+    "cone-glace + transpalettosaure 3",
+    "cone-glace x2 + semoule-remorque 3",
+    "neon-neandertal + rond-point-virgule 3",
+    "neon-neandertal + cone-glace 2",
+    "rond-point-virgule x2 + neon-neandertal + semoule-remorque 3 brigade 2",
+    "transpalettosaure x2 + cone-glace x2 + semoule-remorque 3 brigade 2",
+    "neon-neandertal x2 + transpalettosaure + cone-glace 3 brigade 2",
+    "neon-neandertal x3 + semoule-remorque x2 + cone-glace 3 brigade 3",
+    "rond-point-virgule x2 + transpalettosaure x2 + cone-glace x2 3 brigade 3",
+    "transpalettosaure x2 + neon-neandertal x3 + semoule-remorque 3 brigade 4",
+    "rond-point-virgule x2 + cone-glace x2 + neon-neandertal x2 3 brigade 4"
+  ],
+
+  "monstres": {
+    "rond-point-virgule": {
+      "degats": 1.25,
+      "texte": "Il fait tourner les gens ; puis il leur coupe la parole ; puis il recommence. Il n'a jamais fini une phrase de sa vie ;",
+      "repliques": ["Je disais donc ; non, rien ;"],
+      "sorts": [
+        "Mettre les points sur les i | 3 cm, 1-5 : degats | Il vise la tête. C'est là que se met le point.",
+        "Couper la phrase en deux | 2 cm, 1-5, cible ennemi, relance 3, priorite 2 : degats 0.3 + -40% degats 1t cible | Un petit coup, et à ton prochain tour, tu fais 40 % de dégâts en moins. Garde ton plus beau sort pour la phrase d'après ;",
+        "Sens giratoire | 3 cm, 1-5, relance 3 : pose nappe anneau 2 2t entree : degats 0.4 + retire 1 pas | Un rond-point se trace, à 2 cases autour de sa cible, pour deux tours. Entrer sur l'anneau fait mal et coûte 1 Pas. Au milieu, on est très bien.",
+        "Cédez le passage | 2 cm, 1-2, relance 2 : degats 0.3 + pousse 2 | Une bourrade, et tu recules de 2 cases. S'il y a un rond-point derrière toi, tu le prends."
+      ]
+    },
+    "transpalettosaure": {
+      "degats": 1.2,
+      "texte": "Il soulève d'abord, il demande ensuite. En soixante millions d'années, personne n'a eu le temps de répondre.",
+      "repliques": ["BIP. BIP. BIP. (Il ne regarde pas derrière.)"],
+      "sorts": [
+        "Coup de fourches | 3 cm : degats | Deux dents bien parallèles. Il en est très fier.",
+        "Levée de fourches | 3 cm, contact, relance 2 : degats 0.5 + pousse 3 | Il te dépose 3 cases plus loin. S'il y a un mur avant, la pose est rude. Choisis bien ce que tu as dans le dos.",
+        "Bip, bip, bip | 2 cm, 2-4 ligne, cible ennemi, relance 3 : attire 3 | Il glisse une fourche sous tes pieds et te ramène de 3 cases. En ligne droite seulement : pour tourner, il faut un permis.",
+        "Remettre une couche | 2 cm, soi, relance 3 : bouclier 1 2t + renforce coup-de-fourches 40% 2t | Une palette de plus : un gros bouclier, et des Coups de fourches 40 % plus forts, jusqu'à la fin de son prochain tour. Laisse-le empiler tout seul."
+      ]
+    },
+    "neon-neandertal": {
+      "degats": 1.4,
+      "texte": "Il a découvert l'interrupteur hier soir. Il a appuyé. Il a rappuyé. Depuis, personne n'a dormi dans la tribu.",
+      "repliques": ["Allumé ! Éteint ! Allumé ! … Allumé !"],
+      "sorts": [
+        "Coup de massue lumineuse | 3 cm : degats + rebond x1 1 50% | La moitié du coup saute sur ton voisin, s'il te touche. Venez à plusieurs, mais pas en grappe.",
+        "La découverte de l'interrupteur | 3 cm, 1-2, cone 2, relance 3 : degats 0.4 + aveugle 2 1t | Clac ! Un cône de lumière : pendant un tour, tu ne vises plus à plus de 2 cases. Lui, ça tombe bien, il est tout près.",
+        "L'âge du néon | 2 cm, soi, attente 2, relance 20 : +40% degats 20t + +1 pas 20t | Au troisième tour, il finit de chauffer : 40 % de dégâts et 1 Pas en plus, jusqu'à la fin du combat. Éteins-le avant."
+      ]
+    },
+    "semoule-remorque": {
+      "degats": 1.2,
+      "texte": "Un camion plein, quatre roues qui tournent, et une route qui n'avance pas. Il pédale dedans depuis le départ.",
+      "repliques": ["J'arrive ! … J'arrive ! … J'arrive !"],
+      "sorts": [
+        "Coup de pare-chocs | 3 cm : degats | Il a freiné. La semoule a mis un peu plus longtemps.",
+        "Ravitailler les troupes | 3 cm, soi, rond 1 sans-centre, allies, relance 2 : soin 0.6 | Une louche pour chacun de ses voisins, qui reprend des Victuailles. À deux cases, il n'y a plus rien : écarte-les de la table.",
+        "Benne soit qui mal y pense | 3 cm, 1-4, relance 3 : pose nappe croix 1 2t debut : degats 0.3 + retire 2 pas | Une croix de semoule, pour deux tours. Qui y commence son tour prend un coup et perd 2 Pas. Sors-en avant de finir le tien.",
+        "Coup de klaxon | 2 cm, soi, croix 2 sans-centre, ennemis, relance 3 : pousse 2 | Pouêt ! Ceux qui sont en ligne droite avec lui, à 2 cases au plus, reculent de 2 cases. En diagonale, on sursaute seulement."
+      ]
+    },
+    "cone-glace": {
+      "texte": "Il barre la route, parce que la route est barrée. Quand on lui demande par quoi, il fond un peu.",
+      "repliques": ["On ne passe pas. (Une goutte coule.) On ne PASSE pas."],
+      "sorts": [
+        "Jeter un froid | 3 cm, 2-5 : degats | Une boule, bien lancée, de 2 à 5 cases. Tout contre lui, tu n'as que le cornet.",
+        { "sort": "Rue barrée | 3 cm, 1-4, relance 3 : invoque | Un petit cône bouche une case. Deux au plus. Une pichenette suffit, mais il faut la donner. Ou bien fais le détour, c'est fléché.",
+          "commis": { "nom": "Petit cône", "victuailles": 0.12, "comportement": "immobile", "sorts": ["Faire les gros yeux | 3 cm : degats 0.25 | Il a huit centimètres de haut, et énormément d'autorité."] } },
+        "Le cerveau gelé | 2 cm, 1-4, cible ennemi, relance 3 : degats 0.3 + retire 1 cm | Tu as avalé trop vite : 1 CM de moins à ton prochain tour. Appuie ta langue contre le palais, ça passe.",
+        "Fondre en larmes | 2 cm, soi, relance 3 : pose nappe croix 1 2t entree : degats 0.3 + retire 1 pas | Une flaque en croix autour de lui, pour deux tours. Y entrer fait mal et coûte 1 Pas. Le consoler, c'est cher."
+      ]
+    },
+    "cerf-veau-lent": {
+      "pas": 3, "degats": 1.7, "victuailles": 1.5,
+      "texte": "Il a très bien vu que la route tournait. Il l'a même signalé, trois virages plus tard.",
+      "repliques": ["(Il te regarde. Il mâche.) … Bonjour à toi aussi, hier."],
+      "sorts": [
+        "Coup de bois | 3 cm, 1-2 : degats | Ses bois arrivent une case avant lui. Le reste suit, dans la journée.",
+        "Convoi exceptionnel | 2 cm, 2-6, cible ennemi, relance 3, priorite 2 : attire 4 + pesant 1t | Il t'accroche à sa remorque : tu avances de 4 cases vers lui, et tu ne bondis plus pendant un tour. On ne double pas.",
+        "Temps de réaction | 3 cm, soi, relance 2 : pose fournee rond 2 1t : degats 1.3 | Il vient de comprendre que tu l'as tapé. La réponse éclate au début de son prochain tour, ici et à 2 cases tout autour. Sors du convoi.",
+        "Donner un coup de volant | 3 cm, contact, travers 1, relance 2 : degats 0.7 + pousse 2 | Il braque, sur trois cases de large, et tout le monde glisse de 2 cases. Le clignotant s'allumera demain."
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "Un toit d'entrepôt, une gueule de rat en chariots pliés, et dessous, des Rat-yons à perte de vue. Tout ce qui a disparu dans le Massif est rangé là, par ordre de grignotage.",
+    "titre": "Chat-mpion",
+    "salles": [
+      "Des étagères à monter soi-même. Quelqu'un les a rongées en suivant la notice.",
+      "Cent mille cahiers neufs, et pas une ligne. Dans la marge, en rouge, des petites dents ont corrigé.",
+      "Une lampe à bronzer, douze serviettes, douze rats. On te prie de ne pas rester devant."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "S2 fauxFuyant1",
+    "pieces": {
+      "toque": "chapeau uni | Les oreilles entendent tout. Elles n'en tiennent aucun compte.",
+      "tablier": "gilet rayures | Pour qu'on te voie bien, la nuit. Les chats ont voté contre.",
+      "medaille": "collier grelot | Dix grelots, pour chasser en toute discrétion.",
+      "bague": "bague medaillon | Tourne-la vers l'intérieur de la main : elle ronronne.",
+      "ceinture": "ceinture ruban | Elle se dresse quand tu es content. Pour marchander, c'est une catastrophe.",
+      "sabots": "chaussons pois | On ne t'entend plus arriver. On entend seulement ce que tu fais tomber de la table."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "C2 coupDeMaitre1",
+    "coup": "Rat-boter | Un copeau par-ci, un copeau par-là. À la fin, il ne reste que l'étiquette.",
+    "pieces": {
+      "toque": "couronne bouton | Vingt et une capsules, toutes consignées. Officiellement, il faut la rendre.",
+      "tablier": "cape carreaux | Chaque pièce vient d'une autre cape. Les autres capes commencent à se parler.",
+      "medaille": "medaille medaillon | Elle brille surtout quand on a la bouche pleine.",
+      "outil": "Elle enlève les centimes qui dépassent. Attention aux doigts, ils dépassent aussi."
+    }
+  },
+  "compagnon": { "profil": "fauxFuyant2 remontant1", "texte": "Trois roues vont tout droit. La quatrième a vu un papillon." },
+
+  "objets": {
+    "point-de-suspension": "Il laisse la route respirer, et la phrase…",
+    "fourchette-haute": "Au-dessus de son prix, mais bien pratique pour les grandes assiettes.",
+    "tube-de-l-ete": "Voilà. Maintenant, tu l'as dans la tête.",
+    "cardan-de-lait": "Ça tourne, ça tourne, et un beau matin, c'est du beurre.",
+    "boule-a-zero": "Zéro degré, zéro cheveu, zéro regret.",
+    "andouiller-de-vire": "Il en repousse un chaque printemps. Il se mange froid, avec de la moutarde, et après le virage.",
+    "capsule-consignee": "On t'en rend trois sous si tu la rapportes. Le roi en a mille, et n'a jamais osé demander où.",
+    "lentille-clairvoyante": "Elle te regarde sortir la casserole. Elle sait très bien comment ça finit.",
+    "brin-de-folie": "Un seul brin, et tu poursuis ton ombre jusqu'au dîner.",
+    "basalte-obeissant": "« Basalte-là ! » Il s'arrête. Il était déjà arrêté, mais il l'a fait pour toi.",
+    "rat-cle": "Elle ouvre tout, à condition de gratter un peu."
+  },
+  "nouveaux": [
+    "quete | Accusé de réception | lettre #F4ECD8 #F2A61B | Fort-Mage a signé d'un coup de dent. C'est parfaitement légal.",
+    "quete | Lentilles d'Ella | graines #7E9A5A #C9D6B2 | Il y en a deux. Elles te suivent du regard, et elles ont l'air de t'aimer bien.",
+    "quete | Confetti de prospectus | ticket #F4F1E6 #F2A61B, transpalettosaure 60% | On lit « GRA ». On ne saura jamais si c'était « TUIT » ou « TIN ».",
+    "pain | Pain au chat-colat | Deux barres, quatre pattes. Il retombe toujours du bon côté.",
+    "soupe | Soupe-ape de sécurité | Quand la pression monte, on en boit un bol, et on siffle un peu.",
+    "plat | Poule au pot d'échappement | donne degats | On la pose sur le moteur en partant. À l'arrivée, elle est fondante, et le camion sent le thym.",
+    "sabots | Bottes de sept lieux communs | S2 victuailles1, allure bottes | En trois pas, tu es loin, et tu as déjà dit qu'il n'y avait plus de saisons.",
+    "outil fouet | Batteur à plat | C2 levure1 | Il ne démarre que si on le secoue. Ça tombe bien, c'est le principe."
+  ],
+
+  "pnj": {
+    "chat-boite": {
+      "accueil": "Ne reste pas derrière moi. (Il pivote dans son carton, dos au mur.) Voilà. C'est stratégique.",
+      "libere": "(Il a un carton neuf. Au dos, quelqu'un a écrit « SOLIDE ». Dessous, en tout petit, une patte a ajouté : « ça dépend des jours ».) … Quoi ? C'est stratégique.",
+      "bavardages": [
+        ["Pourquoi vis-tu dans un carton ?", "J'y suis entré pour voir. (Il rentre la tête. Il la ressort.) J'ai vu. C'est très bien."],
+        ["Combien êtes-vous, dans la résistance ?", "Quarante. (Il regarde le mur, au soleil, où trente-neuf chats dorment les uns sur les autres.) Je suis de garde."]
+      ],
+      "adieu": "(Partir sans regarder son dos.)"
+    },
+    "camille-honneur": {
+      "accueil": "Assieds-toi. (Elle tape la banquette.) J'ai fait neuf fois le tour d'Orvane. La première, c'était pour le voir. Les huit autres, j'avais raté la sortie.",
+      "libere": "Ce matin, j'ai pris la première à droite, et je suis ARRIVÉE. À dix heures ! (Elle n'en revient pas.) Qu'est-ce que les gens font, du reste de la journée ?",
+      "bavardages": [
+        ["Tu ne t'ennuies pas, sur la route ?", "J'ai mes habitués. Au rond-point de la Fourchette, je salue les géraniums. (Elle baisse la voix.) Depuis cinq ans, il y en a un qui répond."]
+      ],
+      "voyages": ["col-roule : Au Col-Roulé. J'ai pris une écharpe. {ble -20}", "dernier-kilometre : Au Dernier Kilomètre, si on y arrive. {ble -20}", "toit-et-moi : Au Toit-et-Moi. On se garera dessus. {ble -20}"],
+      "adieu": "Bonne route. Dans un sens ou dans l'autre."
+    },
+    "dede-stockage": {
+      "accueil": "J'ai tout, en un seul exemplaire ! (Il fouille.) Une botte. Une demi-tente. Un secret de famille… Non, ça, c'est le mien.",
+      "libere": "Les camions m'ont livré un double. (Il le tient à deux mains, très ému.) Le double de quoi ? Aucune idée. Mais ils sont DEUX.",
+      "bavardages": [
+        ["Tu aurais une fourchette ?", "J'en ai UNE. (Il fouille.) La voilà ! … Non, c'est un peigne. (Il regarde de plus près.) Remarque, quelqu'un a mangé avec."]
+      ],
+      "adieu": "Surtout, ne range rien."
+    },
+    "ella-stique": {
+      "accueil": "Bretelle ! On la bâtit, on la coud, on tire dessus, elle claque, et le lendemain, qu'est-ce qu'il faut recoudre ? La bretelle !",
+      "libere": "Partir ! J'ai pris la première sortie, je suis allée jusqu'au bout, il y avait la mer. (Un temps.) Je suis revenue vous le dire. Demain, je recommence. Partir !",
+      "bavardages": [
+        ["Une bretelle, ça tient avec quoi ?", "Un élastique ! On l'accroche à l'entrée, on l'accroche à la sortie, et on lâche. Tchoïng ! (Elle se frotte le nez.) Et qu'est-ce qu'on prend dans la figure ? Un élastique !"]
+      ],
+      "adieu": "Je reviendrai. Toi aussi, d'ailleurs."
+    },
+    "otto-matique": {
+      "accueil": "Très bien, merci. Non, il ne mord pas. Oui, il y en a après la porte à gauche. (Il croise les mains.) Vas-y : pose tes questions.",
+      "libere": "(Il ouvre la bouche. Il la referme. Il attend. On voit que ça lui demande un effort.) … Et toi ? Raconte. Je ne sais pas DU TOUT ce que tu vas dire.",
+      "bavardages": [
+        ["Comment fais-tu pour savoir ?", "« Comment fais-tu pour savoir ? » (Il l'avait dit en même temps que toi.) Tout le monde pose les mêmes questions. J'ai pris de l'avance. Un jour, j'ai même répondu à un courant d'air."]
+      ],
+      "adieu": "(Il t'a déjà dit au revoir.)"
+    },
+    "compagnon-du-tour": {
+      "carte": "chaine-des-prix", "quand": "quete chapitre encours e3",
+      "accueil": "Bonjour ! Ne m'attends pas, j'y suis presque !"
+    },
+    "sam-tourne": {
+      "nom": "Sam Tourne", "titre": "dans le rond-point depuis dix-neuf jours", "carte": "rond-point-d-interrogation", "dessin": "levainqueur h", "quand": "non quete le-tour-de-garde faite",
+      "accueil": "(Il passe.) Chut ! … (Il repasse.) Il dort !",
+      "libere": "(Il passe.) Plus un camion ! … (Il repasse.) Il dort beaucoup mieux ! … (Il repasse.) Moi, non !",
+      "adieu": "(Lui faire signe au prochain passage.)"
+    },
+    "sam-assis": {
+      "nom": "Sam, assis", "titre": "ne tourne plus", "carte": "rond-point-d-interrogation", "dessin": "levainqueur h", "quand": "quete le-tour-de-garde faite",
+      "accueil": "(Il est assis dans l'herbe. Sa tête, elle, fait encore le tour.) Ça passe. Le troisième jour, on marche presque droit.",
+      "bavardages": [
+        ["Il ne te manque pas trop ?", "Le petit ? (Il regarde le milieu de la pelouse.) Le jour, ça va. La nuit, je me lève, je fais trois tours, et je me recouche."]
+      ],
+      "adieu": "Repose-toi, papa."
+    },
+    "chat-riot-dort": {
+      "nom": "Une boule grise", "titre": "dort, pour l'instant", "carte": "rond-point-d-interrogation", "dessin": "chat-riot", "quand": "quete le-tour-de-garde encours e2",
+      "accueil": "(Il ronfle. Tout petit. Les quatre roues tremblent un peu.)",
+      "adieu": "(Reculer sans respirer.)"
+    },
+    "cerf-qui-voit": {
+      "nom": "Un Cerf-Veau-Lent", "titre": "voit très bien", "carte": "plat-du-detour", "dessin": "cerf-veau-lent", "quand": "quete chercher-a-quatre-pattes encours e1",
+      "accueil": "(Il ne bouge pas. Il est très occupé.)"
+    },
+    "achille-ometre": {
+      "nom": "Achille Omètre", "titre": "coureur de fond", "carte": "dernier-kilometre", "dessin": "merlanceur h", "quand": "non quete tout-droit faite",
+      "accueil": "Plus que la moitié ! (Il trottine.) Ensuite, plus que la moitié de ce qui reste ! Ensuite, plus que la moitié de…",
+      "libere": "La voie est libre ! (Il court. Il ralentit. Il marche. Il s'accroupit.) … Il y a des pâquerettes, au bord. Depuis quand y a-t-il des pâquerettes ?",
+      "bavardages": [
+        ["Tu cours pour gagner quoi ?", ["Une tortue. (Il regarde loin devant.) Elle est partie avant moi. Je la rattrape tout le temps.", "> Et tu la doubles quand ?", "C'est là que le calcul se complique."]]
+      ],
+      "adieu": "Courage ! Tu y es presque !"
+    },
+    "achille-pieds-nus": {
+      "nom": "Achille, pieds nus", "titre": "est arrivé", "carte": "dernier-kilometre", "dessin": "merlanceur h", "quand": "quete tout-droit faite",
+      "accueil": "J'ai réfléchi. (Il est couché dans l'herbe, les doigts de pied en éventail.) Demain, je rentre à la maison. … La moitié, pour commencer.",
+      "bavardages": [
+        ["Et la tortue ?", "Elle est arrivée ce matin. (Il montre, à côté de lui, un caillou qui mâche un pissenlit.) On n'a pas parlé de la course. C'est mieux."]
+      ],
+      "adieu": "(Partir en marchant.)"
+    },
+    "charentaise": {
+      "nom": "Mémé Charentaise", "titre": "était là avant le béton", "carte": "centrale-a-chats", "dessin": "legumancien f",
+      "accueil": "Essuie tes pieds, mon chou. (Il n'y a pas de paillasson. Il n'y a pas de porte. Tu les essuies quand même.)",
+      "libere": "Cette nuit, je me suis réveillée en sursaut. Plus un camion. (Elle sourit.) C'était le silence. Je ne l'avais pas reconnu.",
+      "bavardages": [
+        ["C'était comment, ici, avant ?", "C'était en pente. On la descendait sur les fesses, et on la remontait pour la soupe. Maintenant, c'est plat. (Elle tape du chausson.) Mais elle est là-dessous. Je la sens, dans mon genou."]
+      ],
+      "adieu": "À tout à l'heure, Mémé."
+    },
+    "chat-pitre": {
+      "nom": "Chat-Pitre", "titre": "trois mois, et toutes ses dents", "carte": "centrale-a-chats", "dessin": "chaton-gateau",
+      "accueil": "Regarde ! Regarde ! (Il tient en équilibre sur une oreille. Il tombe.) T'as pas regardé au bon moment.",
+      "libere": "J'ai un copain ! Il a une cape, une grande queue, et il court trop vite ! (Tout bas.) Mémé dit que c'est un rat. Moi, je trouve pas.",
+      "bavardages": [
+        ["Tu chasses les rats, toi aussi ?", "J'en ai attrapé un ! Tout seul ! (Il est immense de fierté.) Il m'a demandé de le lâcher. Alors voilà."]
+      ],
+      "adieu": "J'ai tout vu. C'était très haut."
+    },
+    "sacha-baisse": {
+      "nom": "Sacha Baisse", "titre": "guide de haute promotion", "carte": "pic-des-ventes", "dessin": "patissorcier f",
+      "accueil": "Bonjour à moins soixante ! (Elle plante son piolet dans un carton.) Profites-en : demain, je ne dirai plus que « jour ».",
+      "libere": "Bonjour. (Elle écoute l'effet que ça fait.) … Plein tarif. Ça tient au corps, hein ?",
+      "bavardages": [
+        ["C'est dur, l'ascension ?", ["Monter ? Non. En décembre, la foule te porte. C'est en janvier. Tout baisse, et toi, tu es dessus.", "> Et tout en bas ?", "En bas, il y a février. (Elle ôte son bonnet, par respect.) Personne ne l'a jamais vu en promotion."]]
+      ],
+      "adieu": "Au revoir. En entier."
+    },
+    "rat-co-a-table": {
+      "nom": "Le Rat-Co", "titre": "la bouche vide", "carte": "centrale-a-chats", "dessin": "rat-co", "quand": "quete chapitre faite",
+      "accueil": "(Il mâche. Les chatons l'encouragent. Il mâche encore. Il avale.) … Et après, ça va où ?",
+      "bavardages": [
+        ["Et ta couronne ?", "Je l'ai rapportée. On m'a rendu soixante-trois sous. (Il les a rangés dans sa joue. Il te voit regarder. Il les ressort.) … L'habitude."]
+      ],
+      "adieu": "Bon appétit, Majesté."
+    }
+  },
+
+  "chapitre": {
+    "resume": "Chaque nuit, des Rats-bais descendent des toits et repartent les joues pleines de Blé. On sait où ils vont : chez leur roi. On ne sait pas par où : ici, toutes les routes reviennent.",
+    "offre": [
+      "> Les rats viennent chaque nuit, et vous êtes des chats ?",
+      "Oui. (Un silence.) On en a parlé. On a même fait une réunion. Mais la table était au soleil.",
+      "> Vous vous êtes endormis dessus.",
+      "C'était stratégique. (Il resserre sa ficelle.) Seulement, cette nuit, ils ont pris le Blé du pain. Et ce matin, j'ai vu un petit lécher une boîte vide. Il faisait semblant que c'était bon.",
+      "> Où l'emportent-ils ?",
+      "Là-haut, chez leur roi. On les suit jusqu'au grand rond-point, et là, la route revient. Toujours. (Il te regarde de haut en bas.) Toi, tu as l'air de quelqu'un qui finit par sortir.",
+      "> Je trouverai la sortie.", "> J'ai une réunion, au soleil."
+    ],
+    "tot": "Reviens plus tard. On n'a pas fini la réunion. On ne l'a pas commencée non plus.",
+    "encours": "Mes espions sont partout. (Sur le mur, trois chats dorment, chacun tourné vers un toit différent.) Rien ne leur échappe, sauf ce qui se passe.",
+    "etapes": [
+      { "faire": "parler sam-tourne", "texte": "Au Rond-Point-d'Interrogation, il y a douze sorties, et onze ramènent au même endroit. Demander la bonne à l'homme qui tourne. Il doit connaître, depuis le temps.",
+        "dit": [
+          "(Un homme passe devant toi, à grands pas, sur la pointe des pieds.) Chut ! Bonjour ! Tu cherches la… (Il est passé.)",
+          "> (Attendre qu'il revienne.)",
+          "(Il revient.) … sortie ? Il y en a douze ! Onze reviennent ici ! La bonne, c'est la… (Il est passé.)",
+          "> (Attendre. On s'y fait.)",
+          "(Il revient. Il fronce les sourcils.) … Pardon. C'était quoi, la question ?",
+          ">! (Prendre la plus large.) | (Trois cols, deux tunnels, un pont, et deux fois le même canard. Te revoilà.) | (Saluer le canard. Chercher mieux.)",
+          "> (Suivre les grains de Blé, par terre.)",
+          ">! (Prendre celle où tout le monde va.) | (Tout le monde te suivait. On se regarde. On fait demi-tour, à quarante, en s'excusant beaucoup.) | (Revenir à la question.)",
+          "(Des joues trop pleines, ça déborde. Un grain, un grain, un grain, jusqu'à un tout petit panneau, couché dans l'herbe : « Surtout pas par ici ».) Dix-neuf jours que je marche dessus ! (Il est passé.)",
+          "> Pourquoi ne t'arrêtes-tu jamais ?",
+          "(Il revient. Il montre le milieu de la pelouse. Il pose la joue sur ses deux mains.) Parce que, si je m'arrête, il… (Il est passé.)",
+          "> (Sortir tout doucement. Surtout par là.)"
+        ] },
+      { "faire": ["visiter plat-du-detour", "tuer semoule-remorque x2", "parler camille-honneur"], "texte": "Au Plat-du-Détour, quatre camions pédalent dans la semoule. Calmer deux Semoule-Remorques, pousser les camions, puis demander à Camille Honneur, au village, où ils allaient tous.",
+        "attend": "J'en vois encore pédaler, d'ici. (Elle met sa main en visière.) Dégage la route, et je t'explique.",
+        "dit": [
+          "Sortis de la semoule, tous les quatre ! (Elle klaxonne, de joie.) Ouvre le premier. Vas-y. Qu'est-ce qu'il y a dedans ?",
+          "> Un navet.",
+          "Un navet. (Elle déplie sa carte.) Cueilli lundi par madame Gauche. Deuxième sortie, quatre cols, neuf cents kilomètres, une nuit ici pour l'étiquette. Livré ce soir à monsieur Droite.",
+          "> Et il habite où, monsieur Droite ?",
+          "(Elle pose un doigt sur la carte, chez madame Gauche. Elle ne le bouge pas.) En face.",
+          "> Ils pourraient se le passer par-dessus la haie !",
+          "C'est ce qu'ils faisaient. Et puis ils restaient un peu, chacun de son côté, à parler du temps. (Elle replie la carte.) Maintenant, ils ne parlent plus. Et le navet est fatigué.",
+          "> Et les trois autres camions ?",
+          "Même adresse : ici ! Tout monte au Puy-de-Promo, on compte tout, et tout redescend. Au passage, hop, une poignée dans les joues du roi. (Elle regarde tourner les phares.) Ça fait trois semaines qu'ils sont arrivés. Ils se garent.",
+          "> (Garder le navet. Repérer la haie.)"
+        ] },
+      { "faire": "parler compagnon-du-tour", "texte": "Sur La Chaîne des Prix, un tapis roulant grimpe au Puy-de-Promo. Ou alors, il en descend. Le Compagnon du Tour est dessus : monter avec lui, et regarder par-dessus le bord.",
+        "dit": [
+          "(Un tapis roulant descend du volcan. Le Compagnon du Tour le monte, à toutes jambes. Il ne bouge pas d'un pouce.) Bonjour ! J'y suis presque ! Depuis hier !",
+          "> Ton tapis descend.",
+          "Ah ? (Il s'arrête, pour vérifier. Le tapis le dépose en bas, très poliment.) Je trouvais aussi que le paysage insistait.",
+          "> (Prendre l'escalier, avec lui.)",
+          "J'ai rencontré le roi ! Chez nous, on fait la bise. Une bise bien de côté, sur la joue, et il a recraché tout mon pique-nique ! Avec trois sacs de Blé ! Il a les joues très émotives.",
+          "> Et ses rats ?",
+          "Charmants ! À quatre, on jouait aux cartes. Un cinquième est arrivé, et là, ils m'ont tous couru dessus. (Il se retourne. Il a des petites pattes plein le dos.) Depuis, je compte mes invités.",
+          "> (Arriver en haut. Se pencher.)",
+          "(C'est profond. Sur la paroi, un gros câble tiède descend en zigzag. Les prospectus tombent dans le noir, sans un bruit. Et tout doucement, il monte une odeur. Du pain. Du pain froid.)",
+          "> (Fermer les yeux.)",
+          "(Il ne dit rien. C'est si rare que tu rouvres un œil.) … Ça sent le matin où je suis parti. (Il ouvre son carnet.) J'ai presque fini mon tour. Vingt-six pays. Il n'en manque qu'un, et il n'est sur aucune carte.",
+          "> Je crois qu'il est là-dessous.",
+          "Où ça ? (Il se penche pour mieux voir. Il se penche encore un peu. … Très loin, tout en bas : « pouf ».) Tout va bien ! C'est mou !",
+          "> (Lui lancer son chapeau.)"
+        ] },
+      { "faire": "parler otto-matique", "texte": "Des palettes ont glissé : le cratère est rebouché. Il reste la porte du roi. Au Toit-et-Moi, demander une Rat-clé à Otto Matique, qui a déjà répondu.",
+        "dit": [
+          "Oui, c'est ici. (La porte est ouverte. Tu avais encore le poing en l'air, pour frapper.)",
+          "> Bonjour, je cherche les Rat-yons…",
+          "Une couronne, un trône, quatre roulettes. Tu ne peux pas le rater.",
+          "> À quoi ressemble le roi ?",
+          "Déjà prête. Depuis mardi. Il faut gratter un peu.",
+          "> Il me faudrait une clé.",
+          "Merci, toi de même. (Il te la tend. Il attend. D'habitude, c'est là que les gens s'en vont.)",
+          "> Et toi, ça va ?",
+          "(Il ouvre la bouche. Rien ne sort. Il cherche dans son carnet. Il tourne la page. Elle est blanche.) … Celle-là, on ne me l'avait jamais posée.",
+          "> Prends ton temps.",
+          "(Il le prend. Il a l'air de le trouver grand.) … Je crois que j'ai froid aux mains. (Il en est tout étonné.) Depuis longtemps.",
+          "> (Lui laisser tes gants.) {donner rat-cle}"
+        ] },
+      { "faire": "donjon", "texte": "Traverser les Rat-yons, vider les joues du Rat-Co, et le faire descendre de son trône à roulettes. Compter les rats en chemin : à cinq, ils se sentent très nombreux." }
+    ],
+    "rendue": [
+      "(La nuit. Rien ne descend des toits. Quarante chats attendent quand même, assis en rang, par correction.) … Personne. C'est presque vexant.",
+      "> Écoute. Des roulettes.",
+      "(Un trône s'arrête de travers devant la Centrale. Dessus, un roi aux joues plates. Derrière, tous ses rats, en file, un sac de Blé chacun. Ils les posent. Il n'en manque pas un.)",
+      "> (Attendre qu'il parle.)",
+      "« Un hiver, il n'y avait plus rien, dit le Rat-Co. Alors j'ai gardé. Tout. » (C'est la première fois qu'on comprend ce qu'il dit.) « Je n'ai jamais goûté. J'avais peur qu'après, il n'y en ait plus. »",
+      "> (Couper une tartine. La lui tendre.)",
+      "(Il la range dans sa joue. « Non, dit Chat-Pitre. Faut avaler. » Il avale. Ses moustaches se lèvent, l'une après l'autre.) « … Oh. »",
+      "> (Il grelotte. Les joues vides, on a froid.)",
+      "(Le Chat Boîté ne dit rien. Il défait sa ficelle. Il sort de son carton. Personne ne l'avait jamais vu dehors. Il est tout maigre.) Tiens, prends. C'est stratégique.",
+      "> (Lire ce qu'il y a au dos du carton.)",
+      "« FRAGILE ». (Il regarde ailleurs, très droit dans ses bottes.) … Ça parlait du carton.",
+      "> Bien sûr.",
+      "(Le Rat-Co regarde le mot. Il regarde le chat. Alors, tout doucement, il tourne le carton, le mot contre le mur. Pour une fois qu'il a la bouche vide, il ne dit rien.)",
+      "> (Ne rien dire non plus.)"
+    ]
+  },
+  "secondaires": [
+    {
+      "niveau": 186,
+      "resume": "Ella Stique a perdu ses lentilles dans un champ de lentilles, et elle n'y voit plus assez pour les chercher. Au Plat-du-Détour, quelqu'un a brouté le champ. Quelqu'un qui, depuis, regarde tout de très près.",
+      "offre": [
+        "> Tu as perdu quelque chose ?",
+        "Mes lentilles ! (Elle est à quatre pattes. Elle s'adresse à un lampadaire.) Je les ai ôtées une minute, pour me frotter les yeux, et je les ai posées dans un champ. Un champ de quoi ? De lentilles !",
+        "> Moi, je suis par ici.",
+        "Et vous êtes venus à deux, c'est gentil ! (Elle serre la main du lampadaire.) Vous avez les doigts gelés, jeune homme. Tenez, je vous raconterai tout, en attendant.",
+        "> Je te les retrouve.", "> (Vous laisser faire connaissance.)"
+      ],
+      "tot": "Plus tard ! Je couds, je pique, je tire, et on verra ça plus tard !",
+      "encours": "Alors là, jeune homme, je lui ai dit… (Le lampadaire l'écoute depuis une heure. Il a mis sa plus belle lumière.) Où en étais-je ? Ah oui. Alors là…",
+      "etapes": [
+        { "faire": "parler cerf-qui-voit", "texte": "Au Plat-du-Détour, le champ de lentilles est brouté à ras. Il ne reste que des traces de sabots, très espacées dans le temps. Les suivre jusqu'à quelqu'un qui n'a jamais été pressé.",
+          "dit": [
+            "(Un Cerf-Veau-Lent, devant une pâquerette. Il a deux lentilles vertes sur les yeux. D'après l'herbe autour, il est là depuis deux jours.) … Elle a des BORDS.",
+            "> Ce sont les lentilles d'Ella Stique.",
+            "(Il mâche. Le soleil se déplace un peu.) … Avant, c'était une tache. Une jolie tache. Je disais bonjour à des taches.",
+            ">! Il faudrait les rendre. | (Une larme commence à descendre. À cette vitesse, elle arrivera demain. Tu ne tiendras pas jusque-là.) | (Chercher autre chose.)",
+            "> Et si tu t'approchais ?",
+            "(Il réfléchit. Une saison passe, ou presque. Il ôte les lentilles. Il avance le nez. Encore. Encore. Il a la pâquerette sur le museau.) … Oh. D'ici aussi.",
+            "> Il suffit de prendre son temps.",
+            "(Il te regarde, et pour la première fois, il a une réponse tout de suite.) J'en ai plein.",
+            "> (Le laisser avec elle.) {donner lentilles-d-ella}"
+          ] },
+        { "faire": "rapporter lentilles-d-ella a ella-stique", "texte": "Rapporter les lentilles à Ella Stique. Prévenir le lampadaire en douceur.",
+          "dit": [
+            "Donne ! (Elle les met. Elle cligne. Elle te regarde. Elle regarde le lampadaire. Elle devient très rouge.) … Je l'ai demandé en mariage.",
+            "> Qu'est-ce qu'il a répondu ?",
+            "Il s'est allumé. (Elle tousse. Elle lève la tête. Et là, pour la première fois depuis des mois, elle voit les seize bretelles, qui partent, qui tournent, et qui reviennent.) Mais QUI a cousu ça ?",
+            "> … C'est très solide.",
+            "C'est MOI ? (Elle devient toute blanche.) À l'œil nu ? Et tous ces pauvres gens qui tournent… (Elle attrape une craie, des ciseaux, et la plus grande règle du monde.) Demain, la première sortie SORT.",
+            "> (Tenir l'autre bout de la règle.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 188,
+      "resume": "Camille Honneur doit livrer un seul fromage à Fort-Mage, et le Massif l'oblige à passer par trente-deux ronds-points. Il existe une ligne droite. Elle passe par Le Col-Roulé, et elle ne finit jamais tout à fait.",
+      "offre": [
+        "> C'est pour qui, ce fromage ?",
+        "Pour Fort-Mage. Une meule. UNE. (Elle lui a mis la ceinture.) À vol d'oiseau, on y est pour le goûter. Par la route, trente-deux ronds-points. La dernière, elle est arrivée plus vieille que moi.",
+        "> Il n'y a pas plus court ?",
+        "Tout droit, par le Col ! Mais des Cônes-Glacés l'ont fermé. (Elle caresse le volant.) Tu vas rire. Neuf tours d'Orvane, et je n'ai jamais conduit tout droit. Pas une fois.",
+        "> Je t'ouvre le Col.", "> Tourner, ça fait les bras."
+      ],
+      "tot": "Pas encore. Celle-là, il faut d'abord qu'elle s'affine. Toi aussi, un peu.",
+      "encours": "Je lui parle, pour qu'elle ne s'inquiète pas. (La meule est attachée à l'avant, côté fenêtre.) Elle adore quand je dis « ça roule ».",
+      "etapes": [
+        { "faire": ["visiter col-roule", "tuer cone-glace x3"], "texte": "Au Col-Roulé, trois Cônes-Glacés gardent une route barrée. Barrée par quoi ? Par trois Cônes-Glacés. Les dégivrer, un par un." },
+        { "faire": "parler achille-ometre", "texte": "Après le col, la route se rétrécit, et le camion ne passe plus. Confier la meule à Achille Omètre, au Dernier Kilomètre. Il court très bien. Il n'est jamais arrivé.",
+          "dit": [
+            "Une meule pour Fort-Mage ? Donne ! (Il part comme une flèche.) Ça y est : la moitié ! Maintenant, la moitié de ce qui reste ! Maintenant, la moitié de…",
+            "> Tu n'arriveras jamais.",
+            "C'est ce que dit le calcul. (Il trottine sur place.) Hier, j'étais à un pas. Ce matin, à un demi-pas. C'est le plus long que j'aie jamais couru.",
+            ">! Et si tu allais plus vite ? | (Il essaie. Il fait deux fois plus de moitiés. Il est écarlate, et toujours un peu avant.) | (Refaire le calcul.)",
+            "> Fais une moitié. Je fais l'autre.",
+            "(Il s'arrête. Ses jambes continuent un moment sans lui.) … On peut être DEUX ?",
+            "> (Prendre la meule de l'autre côté.)",
+            "(Au bout de la route, il y a une boîte aux lettres, grande comme une maison. « FORT-MAGE, ARRIVAGES ». La fente est toute ronde. On pousse. … Poum.)",
+            "> On est arrivés.",
+            "(Il regarde ses pieds. Ils ne font rien. Il s'assied. Pas un klaxon. Un peu de vent.) … C'est donc ça, la fin. C'est tout petit. (Il enlève un sabot, puis l'autre.) On est bien.",
+            "> (S'asseoir aussi. Un bon moment.) {donner accuse-de-reception}"
+          ] },
+        { "faire": "rapporter accuse-de-reception a camille-honneur", "texte": "Rapporter l'accusé de réception à Camille Honneur. Il est signé d'un coup de dent : c'est bien Fort-Mage.",
+          "dit": [
+            "Signé ! À quatre heures ! (Elle regarde l'horloge, la route, l'horloge.) Monte. Il faut que je voie ça.",
+            "> (Monter. Prendre la place de la meule.)",
+            "(Elle passe le Col. Elle ne tourne pas. Elle lâche le volant d'une main, puis de l'autre. Tout doucement, elle regarde par la vitre.) … C'est quoi, tout ça ?",
+            "> Le paysage.",
+            "(Un champ. Une vache. Un nuage, qui va dans le même sens qu'elle.) Il était là, les neuf fois ?",
+            "> Je crois, oui.",
+            "(Elle ne dit plus rien pendant dix kilomètres. Elle renifle. Puis elle met son clignotant, pour rien, pour le plaisir.) … On la refait ?",
+            "> (Boucler ta ceinture.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 189,
+      "resume": "Dédé Stockage a retrouvé un objet dont il n'existe qu'un seul exemplaire, et il en a vendu deux. Convaincs l'un des acheteurs de rendre le sien, ou trouve de quoi en fabriquer un autre, à la main.",
+      "offre": [
+        "> Tu as l'air d'avoir perdu quelque chose.",
+        "Au contraire ! Je l'ai RETROUVÉE ! (Il ouvre les mains. Une boule de verre. Dedans, une montagne, une vache, et de la neige. De la vraie.) Unique au monde. Et je l'ai vendue !",
+        "> Bravo ! À qui ?",
+        "À Mémé Charentaise, lundi. (Il fouille ses poches.) Et à Chat-Pitre, mardi. (Il arrête de fouiller.) … Oh. J'ai vendu deux fois la seule.",
+        "> Je vais leur parler.", "> Coupe-la en deux."
+      ],
+      "tot": "Attends, je l'ai vue hier… (Il fouille.) Non. Reviens. Je la retrouverai quand je ne la chercherai plus.",
+      "encours": "J'ai retrouvé le reçu ! (Il le retourne.) Non, c'est une recette de crêpes. (Il la relit.) Pour une personne. Forcément.",
+      "etapes": [
+        { "faire": "parler charentaise", "texte": "Au village, Mémé Charentaise et Chat-Pitre ont le nez collé à la même boule à neige. Il n'y en a qu'une. Écouter Mémé, regarder le petit, puis choisir.",
+          "dit": [
+            "(Elle retourne la boule. La neige tombe sur la vache.) C'est ici, avant le béton. Derrière le sapin, tu vois, c'est ma fenêtre. Quand il neigeait, on n'entendait plus rien. Même pas les vaches.",
+            "> Et le petit ?",
+            "Il n'a jamais vu de montagne. Il croit que je l'invente. (Chat-Pitre a le museau écrasé sur le verre. Pour une fois, il ne fait pas le pitre.)",
+            ">! (Demander à Chat-Pitre de renoncer.) | « D'accord. » (Tout petit. Il s'en va. Il se retourne. Il se retourne onze fois. C'est insupportable.) | (Lui courir après. Trouver mieux.)",
+            ">! (Demander à Mémé de renoncer.) | Bien sûr, mon chou. J'en ai une autre, là-dedans. (Elle se tapote la tempe.) Elle a des trous, mais il y neige encore. | (Non. Surtout pas. Trouver mieux.)",
+            "> Et si on en faisait une deuxième ?",
+            "À la main ? (Elle regarde la tienne. Elle regarde la sienne. Elle va rincer un pot de confiture, et elle le pose devant le petit.) Alors, il nous faut de la neige.",
+            "> (Retrousser tes manches.)"
+          ] },
+        { "faire": "rapporter confetti-de-prospectus x3 a chat-pitre", "texte": "De la vraie neige, il n'en tombe plus : ici, il ne tombe que des prospectus. Les Transpalettosaures les écrasent très fin. En rapporter trois poignées à Chat-Pitre.",
+          "attend": "(Il tient le pot ouvert au-dessus de sa tête, au cas où ça tomberait sans toi.)",
+          "dit": [
+            "J'ai fait la mienne ! (Dans le pot, il a mis trois cailloux, un chalet en carton, et un tout petit camion garé de travers.) Manque plus que toi !",
+            "> (Verser. Visser. Secouer.)",
+            "(Il neige des prospectus sur la Centrale-à-Chats. Un confetti se pose sur le camion, tout doucement. Personne ne respire.)",
+            "> Ce n'est pas la même que Mémé.",
+            "Ben non ! La sienne, c'est avant. La mienne, c'est maintenant. (Il court la poser à côté de l'autre. Mémé secoue. Il secoue. Ils regardent dans celle du voisin.)",
+            "> (Regarder neiger deux fois.)",
+            "(Dédé arrive en courant. Il compte : une, deux. Il se penche. Il oublie de fouiller.) Deux exemplaires uniques. … Celles-là, je ne les vends pas.",
+            "> De toute façon, c'est déjà fait."
+          ] }
+      ]
+    },
+    {
+      "titre": "Le tour de garde", "donneur": "sam-tourne", "niveau": 187, "apres": "non quete chapitre encours e1",
+      "resume": "Sam Tourne n'est pas perdu. Au milieu du rond-point, un petit dort, et il ne dort que si quelqu'un tourne autour. Ça fait dix-neuf jours. Sam aimerait bien s'asseoir.",
+      "offre": [
+        "> Qu'est-ce qu'il y a, au milieu ?",
+        "(Il passe.) Un petit ! Dans un chariot ! Un soir, il pleurait. J'ai marché un peu autour, pour réfléchir… (Il est passé.)",
+        "> (Attendre le tour suivant.)",
+        "(Il revient.) … et il s'est ENDORMI ! Mais dès que je m'arrête, il se réveille ! (Ses chaussettes fument.) Tu n'aurais pas cinq m… (Il est passé.)",
+        "> Je prends le prochain tour.", "> Courage, papa."
+      ],
+      "tot": "(Il passe.) Trop tôt ! … (Il repasse.) Encore trop tôt !",
+      "encours": "(Il passe, les yeux fermés. Il prend très bien le virage.) Rrrr… (Il repasse.) … ne dors pas. Je repose… (Il repasse.) … les paupières.",
+      "etapes": [
+        { "faire": ["visiter ceinture-et-bretelles", "tuer neon-neandertal x2"], "texte": "À La Ceinture-et-Bretelles, deux Néons-Néandertal clignotent toute la nuit, en plein dans les yeux du petit. Aller les éteindre. Sans crier, si possible." },
+        { "faire": "parler chat-riot-dort", "texte": "Relayer Sam Tourne au Rond-Point-d'Interrogation. Trois tours complets, sans réveiller celui qui dort au milieu.",
+          "dit": [
+            "(Sam te tape dans la main, comme au relais. Il fait deux pas dans l'herbe, il se couche, et il n'est plus là. Au milieu, dans un chariot minuscule, une boule grise ronfle.)",
+            "> (Premier tour. Sur la pointe des sabots.)",
+            "(Rien ne bouge. Une moustache, peut-être. … Au bord du rond-point, un camion prend sa respiration pour klaxonner.)",
+            ">! (Crier : « NON ! ») | (Le camion n'a pas klaxonné. Toi, si. Un œil s'ouvre. Un chagrin commence. Il faut dix-huit tours pour le bercer.) | (Reprendre au premier tour.)",
+            "> (Faire les gros yeux au camion.)",
+            "(Deuxième tour. Le camion se dégonfle : pfff. Il coupe son moteur. Derrière lui, onze camions coupent le leur. Le dernier éteint ses phares.)",
+            "> (Troisième tour. Presque sans toucher terre.)",
+            "(Il ronronne. Voilà. C'est fait. Tu t'arrêtes, avec un grand sourire.)",
+            "> (Oh non.)",
+            "(Un œil. Deux yeux. Il te regarde. Tu ne bouges pas. Rien ne bouge. Alors il pose ses pattes sur le bord du chariot et, pour la première fois, c'est lui qui roule. Vers toi. Un peu de travers.)",
+            "> (Avancer d'un pas, pour voir. Il suit.) {donner chat-riot}"
+          ] }
+      ]
+    }
+  ],
+  "succes": { "liberee": "À bon chat, bon Rat-Co", "bestiaire": "Poids lourds et petites bêtes", "cartes": "Toutes directions", "panoplie": "Chat-pardé des oreilles aux pattes", "quetes": "La première sortie" }
+}

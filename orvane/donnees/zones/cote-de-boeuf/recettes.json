@@ -1,0 +1,229 @@
+[
+  {
+    "id": "recette.cle-a-corned-beef",
+    "metier": "outilleur",
+    "niveau": 175,
+    "objet": "cle-a-corned-beef",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "cuir-de-haut-vol", "n": 2 },
+      { "objet": "merlan-ficele", "n": 2 },
+      { "objet": "sel-bien-leche", "n": 2 }
+    ],
+    "xp": 259
+  },
+  {
+    "id": "recette.chapeau-a-large-bord-de-mer",
+    "metier": "couturier",
+    "niveau": 175,
+    "objet": "chapeau-a-large-bord-de-mer",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ongle-incarne", "n": 4 },
+      { "objet": "langue-bien-pendue", "n": 2 },
+      { "objet": "graine-d-eternuement", "n": 4 },
+      { "objet": "toile-ciree", "n": 2 }
+    ],
+    "xp": 259
+  },
+  {
+    "id": "recette.la-grande-bavette",
+    "metier": "couturier",
+    "niveau": 176,
+    "objet": "la-grande-bavette",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "filet-garni", "n": 3 },
+      { "objet": "corne-de-brume", "n": 2 },
+      { "objet": "botte-de-foin-gras", "n": 3 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "jambe-de-boeuf", "n": 1 }
+    ],
+    "xp": 298
+  },
+  {
+    "id": "recette.medaille-d-aloyaute",
+    "metier": "orfevre",
+    "niveau": 174,
+    "objet": "medaille-d-aloyaute",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "cuir-de-haut-vol", "n": 4 },
+      { "objet": "ongle-incarne", "n": 2 },
+      { "objet": "merlan-ficele", "n": 2 },
+      { "objet": "caramel-a-sertir", "n": 2 }
+    ],
+    "xp": 258
+  },
+  {
+    "id": "recette.anneau-de-mufle",
+    "metier": "orfevre",
+    "niveau": 172,
+    "objet": "anneau-de-mufle",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "langue-bien-pendue", "n": 4 },
+      { "objet": "filet-garni", "n": 2 },
+      { "objet": "merlan-ficele", "n": 4 },
+      { "objet": "caramel-a-sertir", "n": 2 }
+    ],
+    "xp": 255
+  },
+  {
+    "id": "recette.ceinture-tour-de-rein",
+    "metier": "sabotier",
+    "niveau": 171,
+    "objet": "ceinture-tour-de-rein",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "corne-de-brume", "n": 3 },
+      { "objet": "cuir-de-haut-vol", "n": 2 },
+      { "objet": "merlan-ficele", "n": 2 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 253
+  },
+  {
+    "id": "recette.santi-gras",
+    "metier": "sabotier",
+    "niveau": 170,
+    "objet": "santi-gras",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ongle-incarne", "n": 4 },
+      { "objet": "langue-bien-pendue", "n": 2 },
+      { "objet": "merlan-ficele", "n": 4 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 252
+  },
+  {
+    "id": "recette.le-couvercle-chef",
+    "metier": "couturier",
+    "niveau": 176,
+    "objet": "le-couvercle-chef",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "moutarde-tres-a-l-ancienne", "n": 2 },
+      { "objet": "filet-garni", "n": 3 },
+      { "objet": "jambe-de-boeuf", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "capsule-de-promo", "n": 2 }
+    ],
+    "xp": 298
+  },
+  {
+    "id": "recette.plastron-de-gres-ou-de-force",
+    "metier": "couturier",
+    "niveau": 176,
+    "objet": "plastron-de-gres-ou-de-force",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "moutarde-tres-a-l-ancienne", "n": 2 },
+      { "objet": "corne-de-brume", "n": 3 },
+      { "objet": "jambe-de-boeuf", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "carton-plat", "n": 2 }
+    ],
+    "xp": 298
+  },
+  {
+    "id": "recette.la-larme-a-l-oeil",
+    "metier": "orfevre",
+    "niveau": 176,
+    "objet": "la-larme-a-l-oeil",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "moutarde-tres-a-l-ancienne", "n": 2 },
+      { "objet": "cuir-de-haut-vol", "n": 4 },
+      { "objet": "jambe-de-boeuf", "n": 1 },
+      { "objet": "caramel-a-sertir", "n": 2 },
+      { "objet": "jeton-de-chariot", "n": 2 }
+    ],
+    "xp": 298
+  },
+  {
+    "id": "recette.la-legitime-defense",
+    "metier": "outilleur",
+    "niveau": 176,
+    "objet": "la-legitime-defense",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "moutarde-tres-a-l-ancienne", "n": 2 },
+      { "objet": "ongle-incarne", "n": 3 },
+      { "objet": "jambe-de-boeuf", "n": 1 },
+      { "objet": "plaque-de-cuivre", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 298
+  },
+  {
+    "id": "recette.pain-de-mer",
+    "metier": "cuisinier",
+    "niveau": 170,
+    "objet": "pain-de-mer",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "millet-des-mille-nuits", "n": 3 },
+      { "objet": "merlan-ficele", "n": 2 },
+      { "objet": "langue-bien-pendue", "n": 1 }
+    ],
+    "xp": 216
+  },
+  {
+    "id": "recette.pot-au-feu-de-detresse",
+    "metier": "cuisinier",
+    "niveau": 172,
+    "objet": "pot-au-feu-de-detresse",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "merlan-ficele", "n": 3 },
+      { "objet": "safran-des-cretes", "n": 2 },
+      { "objet": "filet-garni", "n": 1 }
+    ],
+    "xp": 218
+  },
+  {
+    "id": "recette.pave-dans-la-mer",
+    "metier": "cuisinier",
+    "niveau": 174,
+    "objet": "pave-dans-la-mer",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "merlan-ficele", "n": 3 },
+      { "objet": "corne-de-brume", "n": 2 },
+      { "objet": "millet-des-mille-nuits", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 258
+  },
+  {
+    "id": "recette.boudin-de-sauvetage",
+    "metier": "sabotier",
+    "niveau": 171,
+    "objet": "boudin-de-sauvetage",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "cuir-de-haut-vol", "n": 2 },
+      { "objet": "merlan-ficele", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "ongle-incarne", "n": 1 }
+    ],
+    "xp": 253
+  },
+  {
+    "id": "recette.pique-assiette",
+    "metier": "outilleur",
+    "niveau": 173,
+    "objet": "pique-assiette",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "langue-bien-pendue", "n": 3 },
+      { "objet": "botte-de-foin-gras", "n": 3 },
+      { "objet": "plaque-de-cuivre", "n": 1 },
+      { "objet": "filet-garni", "n": 1 }
+    ],
+    "xp": 256
+  }
+]

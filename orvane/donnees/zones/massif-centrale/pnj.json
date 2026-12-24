@@ -1,0 +1,246 @@
+[
+  {
+    "id": "chat-boite",
+    "nom": "Le Chat Boîté",
+    "titre": "chef de la résistance, dans son carton",
+    "carte": "massif-centrale.centrale-a-chats",
+    "dessin": { "id": "chat-boite" },
+    "role": "quete",
+    "dialogue": "chat-boite.dialogue"
+  },
+  {
+    "id": "camille-honneur",
+    "nom": "Camille Honneur",
+    "titre": "camionneuse au grand cœur",
+    "carte": "massif-centrale.centrale-a-chats",
+    "dessin": {
+      "classe": "bouchevalier",
+      "sexe": "f",
+      "peau": "#C98F62",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F4F1EA", "#4B545D"] },
+        { "forme": "gilet", "couleurs": ["#4B545D", "#F2A61B"] }
+      ]
+    },
+    "role": "voyage",
+    "dialogue": "camille-honneur.dialogue"
+  },
+  {
+    "id": "dede-stockage",
+    "nom": "Dédé Stockage",
+    "titre": "marchand d'exemplaires uniques",
+    "carte": "massif-centrale.centrale-a-chats",
+    "dessin": {
+      "classe": "pateladin",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#4B545D", "#F2A61B"] },
+        { "forme": "gilet", "couleurs": ["#F2A61B", "#F4F1EA"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "massif-centrale.etal",
+    "dialogue": "dede-stockage.dialogue"
+  },
+  {
+    "id": "ella-stique",
+    "nom": "Ella Stique",
+    "titre": "couturière de bretelles d'autoroute",
+    "carte": "massif-centrale.centrale-a-chats",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "f",
+      "peau": "#C98F62",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F2A61B", "#F4F1EA"] },
+        { "forme": "gilet", "couleurs": ["#F4F1EA", "#8C949B"] }
+      ]
+    },
+    "role": "etabli",
+    "dialogue": "ella-stique.dialogue"
+  },
+  {
+    "id": "otto-matique",
+    "nom": "Otto Matique",
+    "titre": "portier des Rat-yons",
+    "carte": "massif-centrale.toit-et-moi",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F2A61B", "#F4F1EA"] },
+        { "forme": "gilet", "couleurs": ["#F4F1EA", "#8C949B"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "massif-centrale.guichet",
+    "dialogue": "otto-matique.dialogue"
+  },
+  {
+    "id": "compagnon-du-tour-massif-centrale",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "massif-centrale.chaine-des-prix",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-massif-centrale.dialogue",
+    "condition": { "type": "quete", "quete": "chat-alors", "etat": "encours", "etape": "e3" }
+  },
+  {
+    "id": "sam-tourne",
+    "nom": "Sam Tourne",
+    "titre": "dans le rond-point depuis dix-neuf jours",
+    "carte": "massif-centrale.rond-point-d-interrogation",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#A8743F",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#8C949B", "#4B545D"] },
+        { "forme": "gilet", "couleurs": ["#4B545D", "#F2A61B"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "sam-tourne.dialogue",
+    "condition": { "type": "non", "condition": { "type": "quete", "quete": "le-tour-de-garde", "etat": "faite" } }
+  },
+  {
+    "id": "sam-assis",
+    "nom": "Sam, assis",
+    "titre": "ne tourne plus",
+    "carte": "massif-centrale.rond-point-d-interrogation",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#A8743F",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#8C949B", "#4B545D"] },
+        { "forme": "gilet", "couleurs": ["#4B545D", "#F4F1EA"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "sam-assis.dialogue",
+    "condition": { "type": "quete", "quete": "le-tour-de-garde", "etat": "faite" }
+  },
+  {
+    "id": "chat-riot-dort",
+    "nom": "Une boule grise",
+    "titre": "dort, pour l'instant",
+    "carte": "massif-centrale.rond-point-d-interrogation",
+    "dessin": { "id": "chat-riot" },
+    "role": "ambiance",
+    "dialogue": "chat-riot-dort.dialogue",
+    "condition": { "type": "quete", "quete": "le-tour-de-garde", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "cerf-qui-voit",
+    "nom": "Un Cerf-Veau-Lent",
+    "titre": "voit très bien",
+    "carte": "massif-centrale.plat-du-detour",
+    "dessin": { "id": "cerf-veau-lent" },
+    "role": "ambiance",
+    "dialogue": "cerf-qui-voit.dialogue",
+    "condition": { "type": "quete", "quete": "chercher-a-quatre-pattes", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "achille-ometre",
+    "nom": "Achille Omètre",
+    "titre": "coureur de fond",
+    "carte": "massif-centrale.dernier-kilometre",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "h",
+      "peau": "#F3D3B3",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F4F1EA", "#4B545D"] },
+        { "forme": "gilet", "couleurs": ["#4B545D", "#8C949B"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "achille-ometre.dialogue",
+    "condition": { "type": "non", "condition": { "type": "quete", "quete": "tout-droit", "etat": "faite" } }
+  },
+  {
+    "id": "achille-pieds-nus",
+    "nom": "Achille, pieds nus",
+    "titre": "est arrivé",
+    "carte": "massif-centrale.dernier-kilometre",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "h",
+      "peau": "#F3D3B3",
+      "cheveux": "#2B2019",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F4F1EA", "#8C949B"] },
+        { "forme": "gilet", "couleurs": ["#8C949B", "#4B545D"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "achille-pieds-nus.dialogue",
+    "condition": { "type": "quete", "quete": "tout-droit", "etat": "faite" }
+  },
+  {
+    "id": "charentaise",
+    "nom": "Mémé Charentaise",
+    "titre": "était là avant le béton",
+    "carte": "massif-centrale.centrale-a-chats",
+    "dessin": {
+      "classe": "legumancien",
+      "sexe": "f",
+      "peau": "#6E4527",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F4F1EA", "#F2A61B"] },
+        { "forme": "gilet", "couleurs": ["#F2A61B", "#8C949B"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "charentaise.dialogue"
+  },
+  {
+    "id": "chat-pitre",
+    "nom": "Chat-Pitre",
+    "titre": "trois mois, et toutes ses dents",
+    "carte": "massif-centrale.centrale-a-chats",
+    "dessin": { "id": "chaton-gateau" },
+    "role": "ambiance",
+    "dialogue": "chat-pitre.dialogue"
+  },
+  {
+    "id": "sacha-baisse",
+    "nom": "Sacha Baisse",
+    "titre": "guide de haute promotion",
+    "carte": "massif-centrale.pic-des-ventes",
+    "dessin": {
+      "classe": "patissorcier",
+      "sexe": "f",
+      "peau": "#6E4527",
+      "cheveux": "#A8743F",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#8C949B", "#F2A61B"] },
+        { "forme": "gilet", "couleurs": ["#F2A61B", "#4B545D"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "sacha-baisse.dialogue"
+  },
+  {
+    "id": "rat-co-a-table",
+    "nom": "Le Rat-Co",
+    "titre": "la bouche vide",
+    "carte": "massif-centrale.centrale-a-chats",
+    "dessin": { "id": "rat-co" },
+    "role": "ambiance",
+    "dialogue": "rat-co-a-table.dialogue",
+    "condition": { "type": "quete", "quete": "chat-alors", "etat": "faite" }
+  }
+]

@@ -1,0 +1,176 @@
+{
+  "id": "friches-cassees",
+  "nom": "Les Friches-Cassées",
+  "sousTitre": "Mille places de parking, pas une voiture, et des radis entre les lignes blanches",
+  "niveaux": [177, 184],
+  "bloc": [2, 2],
+  "biome": {
+    "palette": {
+      "dominante": "#7C7A72",
+      "appui": "#A65A35",
+      "accent": "#8DB05A",
+      "ciel": ["#8E97A0", "#D9CBA6"],
+      "ombre": "#35332F"
+    },
+    "sols": { "base": "friches-cassees-bitume", "secondaires": ["friches-cassees-carrelage"], "chemin": "friches-cassees-carton" },
+    "flancs": "friches-cassees-bitume",
+    "decors": [
+      { "id": "friches-cassees-chari-vari", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 1.2 },
+      { "id": "friches-cassees-rayon-fraisier", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.1 },
+      { "id": "friches-cassees-poteau-feu", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
+      { "id": "friches-cassees-fines-herbes-folles", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.6 },
+      { "id": "friches-cassees-prix-casses", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
+      { "id": "friches-cassees-maison-faite-maison", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.2 },
+      { "id": "friches-cassees-chariot-bien-ordonne", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.4 },
+      { "id": "friches-cassees-emballage-perdu", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.6 },
+      { "id": "friches-cassees-nature-morte", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.6 }
+    ],
+    "lumiere": { "jour": "#F1ECDC", "soir": "#E6B98C", "nuit": "#7F8FB0" },
+    "style": "friches",
+    "meteo": { "type": "feuilles", "frequence": 0.25 }
+  },
+  "cartes": [
+    {
+      "id": "friches-cassees.plein-de-vide",
+      "nom": "Le Plein de Vide",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["place", "ruines", "chemin-EO"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Une vieille station où l'on faisait le plein : les pompes ne donnent plus que du vent, mais elles en donnent beaucoup."
+    },
+    {
+      "id": "friches-cassees.parking-aux-prunes",
+      "nom": "Le Parking aux Prunes",
+      "pos": [1, 0],
+      "role": "sauvage",
+      "traits": ["place", "bosquet"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Mille places, pas une voiture, et des pruniers qui distribuent encore des amendes, pour ne pas perdre la main."
+    },
+    {
+      "id": "friches-cassees.terrain-vague-a-l-ame",
+      "nom": "Le Terrain Vague-à-l'Âme",
+      "pos": [2, 0],
+      "role": "sauvage",
+      "traits": ["clairiere", "ruines"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un terrain si vague qu'il ne sait plus ce qu'on devait y construire ; on y soupire très bien."
+    },
+    {
+      "id": "friches-cassees.carton-pate",
+      "nom": "Carton-Pâte",
+      "pos": [0, 1],
+      "role": "village",
+      "traits": ["place", "etals", "jardin"],
+      "texte": "Un village monté en une nuit avec des cartons de récupération ; il tient par la ficelle, et surtout par l'entêtement."
+    },
+    {
+      "id": "friches-cassees.grande-surface",
+      "nom": "La Grande Surface",
+      "pos": [1, 1],
+      "role": "remarquable",
+      "traits": ["place", "ruines", "champs"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Le toit est parti, l'herbe est entrée, et c'est enfin une très belle surface."
+    },
+    {
+      "id": "friches-cassees.galere-marchande",
+      "nom": "La Galère-Marchande",
+      "pos": [2, 1],
+      "role": "sauvage",
+      "traits": ["ruines", "mur", "chemin-NS"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "Cent rideaux de fer qui claquent en cadence, comme des rames, et personne à la barre."
+    },
+    {
+      "id": "friches-cassees.fond-de-commerce",
+      "nom": "Le Fond-de-Commerce",
+      "pos": [0, 2],
+      "role": "sauvage",
+      "traits": ["gouffre", "ruines"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Le sol a cédé un soir d'inventaire ; depuis, on cherche toujours le fond."
+    },
+    {
+      "id": "friches-cassees.dernier-rayon",
+      "nom": "Le Dernier Rayon",
+      "pos": [1, 2],
+      "role": "sauvage",
+      "traits": ["ruines", "mur", "chemin-EO"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Le soleil n'y passe qu'une minute par jour, entre deux étagères, et tout le monde vient la voir."
+    },
+    {
+      "id": "friches-cassees.retour-a-l-emballeur",
+      "nom": "Le Retour-à-l'Emballeur",
+      "pos": [2, 2],
+      "role": "entree-donjon",
+      "traits": ["cour", "ruines", "mur"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "C'est ici que reviennent tous les emballages vides, et ils ont fini par s'emboîter."
+    }
+  ],
+  "passages": [],
+  "monstres": ["liche-lorraine", "arete-toi", "chariognard", "rideau-d-enfer", "revenant-des-courses"],
+  "rares": ["fantomate"],
+  "groupes": [
+    { "composition": ["chariognard", "revenant-des-courses", "revenant-des-courses"], "poids": 3 },
+    { "composition": ["liche-lorraine", "rideau-d-enfer"], "poids": 3 },
+    { "composition": ["arete-toi", "arete-toi"], "poids": 3 },
+    { "composition": ["liche-lorraine", "chariognard", "chariognard"], "poids": 3 },
+    { "composition": ["arete-toi", "rideau-d-enfer"], "poids": 3 },
+    { "composition": ["chariognard", "chariognard", "revenant-des-courses"], "poids": 3 },
+    {
+      "composition": ["liche-lorraine", "liche-lorraine", "arete-toi", "rideau-d-enfer", "rideau-d-enfer"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["liche-lorraine", "rideau-d-enfer", "revenant-des-courses", "revenant-des-courses", "revenant-des-courses"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    { "composition": ["arete-toi", "arete-toi", "arete-toi", "arete-toi", "rideau-d-enfer"], "poids": 3, "brigadeMin": 2 },
+    {
+      "composition": [
+        "liche-lorraine",
+        "liche-lorraine",
+        "liche-lorraine",
+        "liche-lorraine",
+        "chariognard",
+        "revenant-des-courses"
+      ],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["chariognard", "chariognard", "chariognard", "chariognard", "rideau-d-enfer", "rideau-d-enfer"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["arete-toi", "arete-toi", "rideau-d-enfer", "rideau-d-enfer", "rideau-d-enfer", "revenant-des-courses"],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    {
+      "composition": ["arete-toi", "arete-toi", "arete-toi", "arete-toi", "revenant-des-courses", "revenant-des-courses"],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "prunier-verbal", "densite": 3 },
+    { "ressource": "mine-de-rien", "densite": 3 },
+    { "ressource": "palettuvier", "densite": 3 },
+    { "ressource": "champ-de-millet", "densite": 1.5 },
+    { "ressource": "crocus-des-cretes", "densite": 0.5 },
+    { "ressource": "filon-de-cuivre", "densite": 0.5 },
+    { "ressource": "vanillier", "densite": 0.5 }
+  ],
+  "donjons": ["boite-dans-la-boite"],
+  "musique": "pays-sombre",
+  "texteArrivee": "Le vent pousse un chariot vide sur un parking vide. Le chariot s'arrête à la ligne blanche, laisse passer une carotte, et repart. Des rideaux de fer claquent. Une vieille enseigne fait bzz. Elle est débranchée depuis vingt ans.",
+  "texteLiberee": "Les cartons vides ont servi à isoler toutes les maisons de Carton-Pâte, et les rideaux de fer, remontés une bonne fois, font de très belles tonnelles. Au milieu du parking, on vend enfin des carottes sans sachet, sans film et sans étiquette, et tout le monde les a reconnues."
+}

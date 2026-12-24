@@ -1,0 +1,173 @@
+[
+  {
+    "id": "chat-alors",
+    "nom": "Chat alors !",
+    "type": "principale",
+    "zone": "massif-centrale",
+    "niveau": 185,
+    "donneur": "chat-boite",
+    "prealables": [{ "type": "quete", "quete": "emballe-c-est-pese", "etat": "faite" }],
+    "resume": "Chaque nuit, des Rats-bais descendent des toits et repartent les joues pleines de Blé. On sait où ils vont : chez leur roi. On ne sait pas par où : ici, toutes les routes reviennent.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Rond-Point-d'Interrogation, il y a douze sorties, et onze ramènent au même endroit. Demander la bonne à l'homme qui tourne. Il doit connaître, depuis le temps.",
+        "objectifs": [{ "type": "parler", "pnj": "sam-tourne" }],
+        "dialogue": "chat-alors.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Au Plat-du-Détour, quatre camions pédalent dans la semoule. Calmer deux Semoule-Remorques, pousser les camions, puis demander à Camille Honneur, au village, où ils allaient tous.",
+        "objectifs": [
+          { "type": "visiter", "carte": "massif-centrale.plat-du-detour" },
+          { "type": "tuer", "monstre": "semoule-remorque", "n": 2 },
+          { "type": "parler", "pnj": "camille-honneur" }
+        ],
+        "dialogue": "chat-alors.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Sur La Chaîne des Prix, un tapis roulant grimpe au Puy-de-Promo. Ou alors, il en descend. Le Compagnon du Tour est dessus : monter avec lui, et regarder par-dessus le bord.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-massif-centrale" }],
+        "dialogue": "chat-alors.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Des palettes ont glissé : le cratère est rebouché. Il reste la porte du roi. Au Toit-et-Moi, demander une Rat-clé à Otto Matique, qui a déjà répondu.",
+        "objectifs": [{ "type": "parler", "pnj": "otto-matique" }],
+        "dialogue": "chat-alors.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Traverser les Rat-yons, vider les joues du Rat-Co, et le faire descendre de son trône à roulettes. Compter les rats en chemin : à cinq, ils se sentent très nombreux.",
+        "objectifs": [{ "type": "donjon", "donjon": "rat-yons" }]
+      },
+      {
+        "id": "e6",
+        "texte": "Retourne voir le Chat Boîté.",
+        "objectifs": [{ "type": "parler", "pnj": "chat-boite" }],
+        "dialogue": "chat-alors.e6"
+      }
+    ],
+    "recompenses": {
+      "xp": 1149500,
+      "ble": 27200,
+      "choix": [
+        { "objet": "chat-peau-a-oreilles", "n": 1 },
+        { "objet": "chat-pelet-de-grelots", "n": 1 },
+        { "objet": "sabots-a-coussinets", "n": 1 }
+      ]
+    },
+    "chapitre": 26
+  },
+  {
+    "id": "chercher-a-quatre-pattes",
+    "nom": "Chercher à quatre pattes",
+    "type": "secondaire",
+    "zone": "massif-centrale",
+    "niveau": 186,
+    "donneur": "ella-stique",
+    "prealables": [],
+    "resume": "Ella Stique a perdu ses lentilles dans un champ de lentilles, et elle n'y voit plus assez pour les chercher. Au Plat-du-Détour, quelqu'un a brouté le champ. Quelqu'un qui, depuis, regarde tout de très près.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Plat-du-Détour, le champ de lentilles est brouté à ras. Il ne reste que des traces de sabots, très espacées dans le temps. Les suivre jusqu'à quelqu'un qui n'a jamais été pressé.",
+        "objectifs": [{ "type": "parler", "pnj": "cerf-qui-voit" }],
+        "dialogue": "chercher-a-quatre-pattes.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Rapporter les lentilles à Ella Stique. Prévenir le lampadaire en douceur.",
+        "objectifs": [{ "type": "rapporter", "objet": "lentilles-d-ella", "n": 1, "a": "ella-stique" }],
+        "dialogue": "chercher-a-quatre-pattes.e2"
+      }
+    ],
+    "recompenses": { "xp": 313500, "ble": 7400, "objets": [{ "objet": "pain-au-chat-colat", "n": 3 }] }
+  },
+  {
+    "id": "tout-droit",
+    "nom": "Tout droit",
+    "type": "secondaire",
+    "zone": "massif-centrale",
+    "niveau": 188,
+    "donneur": "camille-honneur",
+    "prealables": [],
+    "resume": "Camille Honneur doit livrer un seul fromage à Fort-Mage, et le Massif l'oblige à passer par trente-deux ronds-points. Il existe une ligne droite. Elle passe par Le Col-Roulé, et elle ne finit jamais tout à fait.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Col-Roulé, trois Cônes-Glacés gardent une route barrée. Barrée par quoi ? Par trois Cônes-Glacés. Les dégivrer, un par un.",
+        "objectifs": [
+          { "type": "visiter", "carte": "massif-centrale.col-roule" },
+          { "type": "tuer", "monstre": "cone-glace", "n": 3 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Après le col, la route se rétrécit, et le camion ne passe plus. Confier la meule à Achille Omètre, au Dernier Kilomètre. Il court très bien. Il n'est jamais arrivé.",
+        "objectifs": [{ "type": "parler", "pnj": "achille-ometre" }],
+        "dialogue": "tout-droit.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter l'accusé de réception à Camille Honneur. Il est signé d'un coup de dent : c'est bien Fort-Mage.",
+        "objectifs": [{ "type": "rapporter", "objet": "accuse-de-reception", "n": 1, "a": "camille-honneur" }],
+        "dialogue": "tout-droit.e3"
+      }
+    ],
+    "recompenses": { "xp": 313500, "ble": 7400, "objets": [{ "objet": "soupe-ape-de-securite", "n": 2 }] }
+  },
+  {
+    "id": "unique-en-deux-exemplaires",
+    "nom": "Unique en deux exemplaires",
+    "type": "secondaire",
+    "zone": "massif-centrale",
+    "niveau": 189,
+    "donneur": "dede-stockage",
+    "prealables": [],
+    "resume": "Dédé Stockage a retrouvé un objet dont il n'existe qu'un seul exemplaire, et il en a vendu deux. Convaincs l'un des acheteurs de rendre le sien, ou trouve de quoi en fabriquer un autre, à la main.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au village, Mémé Charentaise et Chat-Pitre ont le nez collé à la même boule à neige. Il n'y en a qu'une. Écouter Mémé, regarder le petit, puis choisir.",
+        "objectifs": [{ "type": "parler", "pnj": "charentaise" }],
+        "dialogue": "unique-en-deux-exemplaires.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "De la vraie neige, il n'en tombe plus : ici, il ne tombe que des prospectus. Les Transpalettosaures les écrasent très fin. En rapporter trois poignées à Chat-Pitre.",
+        "objectifs": [{ "type": "rapporter", "objet": "confetti-de-prospectus", "n": 3, "a": "chat-pitre" }],
+        "dialogue": "unique-en-deux-exemplaires.e2"
+      }
+    ],
+    "recompenses": { "xp": 313500, "ble": 7400, "objets": [{ "objet": "poule-au-pot-d-echappement", "n": 2 }] }
+  },
+  {
+    "id": "le-tour-de-garde",
+    "nom": "Le tour de garde",
+    "type": "secondaire",
+    "zone": "massif-centrale",
+    "niveau": 187,
+    "donneur": "sam-tourne",
+    "prealables": [{ "type": "non", "condition": { "type": "quete", "quete": "chat-alors", "etat": "encours", "etape": "e1" } }],
+    "resume": "Sam Tourne n'est pas perdu. Au milieu du rond-point, un petit dort, et il ne dort que si quelqu'un tourne autour. Ça fait dix-neuf jours. Sam aimerait bien s'asseoir.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "À La Ceinture-et-Bretelles, deux Néons-Néandertal clignotent toute la nuit, en plein dans les yeux du petit. Aller les éteindre. Sans crier, si possible.",
+        "objectifs": [
+          { "type": "visiter", "carte": "massif-centrale.ceinture-et-bretelles" },
+          { "type": "tuer", "monstre": "neon-neandertal", "n": 2 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Relayer Sam Tourne au Rond-Point-d'Interrogation. Trois tours complets, sans réveiller celui qui dort au milieu.",
+        "objectifs": [{ "type": "parler", "pnj": "chat-riot-dort" }],
+        "dialogue": "le-tour-de-garde.e2"
+      }
+    ],
+    "recompenses": { "xp": 313500, "ble": 7400, "objets": [{ "objet": "pain-au-chat-colat", "n": 3 }] }
+  }
+]

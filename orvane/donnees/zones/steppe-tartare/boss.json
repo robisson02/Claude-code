@@ -1,0 +1,142 @@
+[
+  {
+    "id": "casse-rhino",
+    "nom": "Le Géant Casse-Rhino",
+    "zone": "steppe-tartare",
+    "niveaux": [144, 144],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "rhinoceros",
+    "multiplicateurs": { "victuailles": 7, "degats": 3.4 },
+    "cm": 9,
+    "pas": 5,
+    "ouverture": 1,
+    "rideau": 0,
+    "fauxFuyant": 0,
+    "conservation": { "T": 15, "C": -10 },
+    "sorts": [
+      {
+        "id": "casse-rhino.coup-de-corne",
+        "nom": "Coup de corne",
+        "niveau": 1,
+        "element": "T",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "dissipe", "quoi": "boucliers" }, { "type": "degats", "puissance": 1 }],
+        "texte": "Il casse d'abord ton bouclier, puis le reste. Il appelle ça une remise.",
+        "icone": "charge"
+      },
+      {
+        "id": "casse-rhino.rafale-d-etiquettes",
+        "nom": "Rafale d'étiquettes",
+        "niveau": 1,
+        "element": "T",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 8, "modifiable": true },
+        "lancer": "libre",
+        "vue": false,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.8 }],
+        "texte": "Elles passent par-dessus les murs, elles piquent, et le prix est faux.",
+        "icone": "jet"
+      },
+      {
+        "id": "casse-rhino.coup-de-hanche",
+        "nom": "Coup de hanche",
+        "niveau": 1,
+        "element": "T",
+        "cm": 3,
+        "rayon": { "min": 0, "max": 0, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "soi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 3,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "rond", "taille": 1, "tailleMin": 1 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.5 }, { "type": "pousse", "cases": 2 }],
+        "texte": "Il se retourne dans un rayon trop étroit. Tous les rayons sont trop étroits.",
+        "priorite": 1.5,
+        "icone": "charge"
+      }
+    ],
+    "butin": [
+      { "objet": "corne-en-tole-ondulee", "taux": 100, "n": [2, 3] },
+      { "objet": "le-casque-rhino", "taux": 12 },
+      { "objet": "la-tole-erance-zero", "taux": 12 },
+      { "objet": "la-corne-d-abondance", "taux": 12 },
+      { "objet": "le-hache-tag", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "casse-rhino",
+    "taille": 2.6,
+    "repliques": [
+      "Rien à miser, tout à casser !",
+      "Félicitations ! Vous êtes le millionième aplati.",
+      "Qui a mis un rocher dans mon magasin ?"
+    ],
+    "texte": "Il a cassé tellement de prix qu'il ne sait plus combien coûte un mur. Ses yeux tournent, s'arrêtent, et c'est toujours toi qui gagnes : hélas.",
+    "mecanique": "casse-rhino",
+    "titre": "Il casse les prix, les murs et les pieds",
+    "affiche": "casse-rhino",
+    "gardes": [{ "monstre": "corni-chien", "n": [0, 1, 1, 1] }, { "monstre": "capricorne", "n": [0, 0, 1, 2] }],
+    "phases": [
+      {
+        "nom": "Tirage gratuit",
+        "annonce": "Ses yeux tournent… ding ! C'est tombé sur toi !",
+        "texte": "Ses yeux tirent son attaque un tour à l'avance. S'il charge sans toucher d'artisan et finit dans un rocher, il s'assomme : il perd 8 % de ses Victuailles et son tour."
+      },
+      {
+        "nom": "Double tirage",
+        "annonce": "Un œil ne suffit plus : les deux tournent !",
+        "texte": "Ses yeux tirent maintenant deux attaques à la fois : quitte toutes les cases rouges. Son piétinement frappe à deux cases de lui, et il y broie les rochers."
+      }
+    ],
+    "conseils": [
+      "Pour 1 CM, agite ton torchon : sa charge part de ton côté. Mets-toi du côté d'un rocher, agite, puis quitte la ligne rouge.",
+      "S'il touche un artisan, le choc est amorti : le rocher casse, et lui n'a rien. Personne sur la ligne, donc !",
+      "Un gros lot tombé du plafond l'assomme aussi bien qu'un rocher. Et la Pochette-surprise qui en sort rend 8 % de Victuailles à qui la bat."
+    ],
+    "defis": [
+      {
+        "id": "rocher-3-rhino-0",
+        "nom": "Rocher, 3 ; rhino, 0",
+        "texte": "Le Casse-Rhino s'assomme trois fois contre un rocher ou un gros lot.",
+        "condition": { "type": "mecanique", "cle": "trois-chocs" }
+      },
+      {
+        "id": "ole",
+        "nom": "Olé !",
+        "texte": "Aucun artisan n'est touché par une charge.",
+        "condition": { "type": "mecanique", "cle": "jamais-charge" }
+      },
+      {
+        "id": "pas-touche-aux-cailloux",
+        "nom": "Pas touche aux cailloux",
+        "texte": "Un seul rocher cassé au plus pendant tout le combat. Les gros lots ne comptent pas.",
+        "condition": { "type": "mecanique", "cle": "rochers-debout" }
+      }
+    ]
+  }
+]

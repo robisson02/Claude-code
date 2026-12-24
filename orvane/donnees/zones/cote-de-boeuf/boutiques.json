@@ -1,0 +1,25 @@
+[
+  {
+    "id": "cote-de-boeuf.etal",
+    "nom": "L'étal de Rose Bif",
+    "articles": [
+      { "objet": "pain-de-mie-nuit" },
+      { "objet": "pain-des-grands-chemins" },
+      { "objet": "bisque-bisque-rage" },
+      { "objet": "retour-au-four" },
+      { "objet": "pain-de-mer" },
+      { "objet": "pot-au-feu-de-detresse" },
+      { "objet": "pave-dans-la-mer" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "cote-de-boeuf.guichet",
+    "nom": "Le guichet de Tante Recôte",
+    "articles": [{ "objet": "cle-a-corned-beef" }],
+    "rachete": ["ressource"]
+  }
+]

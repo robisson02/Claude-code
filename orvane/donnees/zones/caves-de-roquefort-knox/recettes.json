@@ -1,0 +1,228 @@
+[
+  {
+    "id": "recette.cle-sous-la-porte",
+    "metier": "outilleur",
+    "niveau": 159,
+    "objet": "cle-sous-la-porte",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "tomme-a-tomber", "n": 2 },
+      { "objet": "pleurote-console", "n": 2 }
+    ],
+    "xp": 203
+  },
+  {
+    "id": "recette.cagoule-caillee",
+    "metier": "couturier",
+    "niveau": 159,
+    "objet": "cagoule-caillee",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "aile-a-l-ail", "n": 4 },
+      { "objet": "bille-en-tete", "n": 2 },
+      { "objet": "minerai-persille", "n": 4 },
+      { "objet": "toile-ciree", "n": 2 }
+    ],
+    "xp": 237
+  },
+  {
+    "id": "recette.bleu-de-cave",
+    "metier": "couturier",
+    "niveau": 160,
+    "objet": "bleu-de-cave",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "combinaison-gagnante", "n": 4 },
+      { "objet": "benefice-du-doute", "n": 2 },
+      { "objet": "bois-de-coffre", "n": 3 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "coquille-fort", "n": 1 }
+    ],
+    "xp": 272
+  },
+  {
+    "id": "recette.jeton-de-presure",
+    "metier": "orfevre",
+    "niveau": 158,
+    "objet": "jeton-de-presure",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "tomme-a-tomber", "n": 3 },
+      { "objet": "aile-a-l-ail", "n": 2 },
+      { "objet": "minerai-persille", "n": 2 },
+      { "objet": "caramel-a-sertir", "n": 2 }
+    ],
+    "xp": 235
+  },
+  {
+    "id": "recette.bague-passe-partomme",
+    "metier": "orfevre",
+    "niveau": 156,
+    "objet": "bague-passe-partomme",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "bille-en-tete", "n": 3 },
+      { "objet": "combinaison-gagnante", "n": 2 },
+      { "objet": "pleurote-console", "n": 4 },
+      { "objet": "caramel-a-sertir", "n": 2 }
+    ],
+    "xp": 232
+  },
+  {
+    "id": "recette.ceinture-a-combinaisons",
+    "metier": "sabotier",
+    "niveau": 155,
+    "objet": "ceinture-a-combinaisons",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "benefice-du-doute", "n": 4 },
+      { "objet": "tomme-a-tomber", "n": 2 },
+      { "objet": "pleurote-console", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 231
+  },
+  {
+    "id": "recette.sabots-pied-de-biche",
+    "metier": "sabotier",
+    "niveau": 154,
+    "objet": "sabots-pied-de-biche",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "aile-a-l-ail", "n": 4 },
+      { "objet": "bille-en-tete", "n": 2 },
+      { "objet": "pleurote-console", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 230
+  },
+  {
+    "id": "recette.casque-a-gnons",
+    "metier": "couturier",
+    "niveau": 160,
+    "objet": "casque-a-gnons",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "gant-de-veloute", "n": 2 },
+      { "objet": "combinaison-gagnante", "n": 4 },
+      { "objet": "coquille-fort", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "capsule-de-promo", "n": 2 }
+    ],
+    "xp": 272
+  },
+  {
+    "id": "recette.peignoir-en-velours-cotelette",
+    "metier": "couturier",
+    "niveau": 160,
+    "objet": "peignoir-en-velours-cotelette",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "gant-de-veloute", "n": 2 },
+      { "objet": "benefice-du-doute", "n": 3 },
+      { "objet": "coquille-fort", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "neon-fatigue", "n": 2 }
+    ],
+    "xp": 272
+  },
+  {
+    "id": "recette.le-poing-final",
+    "metier": "orfevre",
+    "niveau": 160,
+    "objet": "le-poing-final",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "gant-de-veloute", "n": 2 },
+      { "objet": "tomme-a-tomber", "n": 4 },
+      { "objet": "coquille-fort", "n": 1 },
+      { "objet": "caramel-a-sertir", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 272
+  },
+  {
+    "id": "recette.poele-a-marrons",
+    "metier": "outilleur",
+    "niveau": 160,
+    "objet": "poele-a-marrons",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "gant-de-veloute", "n": 2 },
+      { "objet": "aile-a-l-ail", "n": 4 },
+      { "objet": "coquille-fort", "n": 1 },
+      { "objet": "feuille-d-etain", "n": 2 },
+      { "objet": "ressort-de-caisse", "n": 2 }
+    ],
+    "xp": 272
+  },
+  {
+    "id": "recette.quignon-de-resistance",
+    "metier": "cuisinier",
+    "niveau": 154,
+    "objet": "quignon-de-resistance",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "mais-a-tresses", "n": 3 },
+      { "objet": "pleurote-console", "n": 2 },
+      { "objet": "bille-en-tete", "n": 1 }
+    ],
+    "xp": 197
+  },
+  {
+    "id": "recette.soupe-con-de-bleu",
+    "metier": "cuisinier",
+    "niveau": 156,
+    "objet": "soupe-con-de-bleu",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "pleurote-console", "n": 3 },
+      { "objet": "poivre-rose", "n": 2 },
+      { "objet": "combinaison-gagnante", "n": 1 }
+    ],
+    "xp": 199
+  },
+  {
+    "id": "recette.fondue-de-pension",
+    "metier": "cuisinier",
+    "niveau": 158,
+    "objet": "fondue-de-pension",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "minerai-persille", "n": 3 },
+      { "objet": "benefice-du-doute", "n": 2 },
+      { "objet": "mais-a-tresses", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 235
+  },
+  {
+    "id": "recette.talons-de-cheque",
+    "metier": "sabotier",
+    "niveau": 155,
+    "objet": "talons-de-cheque",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "tomme-a-tomber", "n": 2 },
+      { "objet": "pleurote-console", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "aile-a-l-ail", "n": 1 }
+    ],
+    "xp": 231
+  },
+  {
+    "id": "recette.rape-a-sous",
+    "metier": "outilleur",
+    "niveau": 157,
+    "objet": "rape-a-sous",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "bille-en-tete", "n": 3 },
+      { "objet": "minerai-persille", "n": 3 },
+      { "objet": "feuille-d-etain", "n": 1 },
+      { "objet": "combinaison-gagnante", "n": 1 }
+    ],
+    "xp": 234
+  }
+]

@@ -1,6 +1,6 @@
 {
   "boss": {
-    "element": "C", "famille": "dragon", "comportement": "colle", "victuailles": 9, "degats": 2.4, "cm": 9, "pas": 4, "ouverture": 0.8, "rideau": 1, "fauxFuyant": 0.5,
+    "element": "C", "famille": "dragon", "comportement": "colle", "victuailles": 11, "degats": 1.75, "cm": 9, "pas": 4, "ouverture": 0.8, "rideau": 1, "fauxFuyant": 0.5,
     "conservation": { "C": 0, "T": -10 },
     "texte": "Un dragon de néons, long comme une rue, ouvert jour et nuit. Il a volé l'Éclair aux artisans pour ne plus jamais dormir dans le noir : au fond, il a un peu peur.",
     "repliques": ["Bzzzt.", "Bzzt ? Bzzt. (Il a l'air sûr de lui.)", "Krrr… clic. Krrr… clic."],
@@ -9,16 +9,16 @@
       "Vente éclair | 3 cm, 2-6, 1 par tour : degats 0.8 | Tout doit disparaître, à commencer par toi.",
       "Plein les yeux | 2 cm, soi, rond 2 sans-centre, relance 3 : degats 0.5 + pousse 1 | Il allume toutes ses ailes d'un coup. Tu recules d'une case, une main sur les yeux."
     ],
-    "gardes": [["four-mi", [0, 1, 1, 2]], ["minute-rit", [0, 0, 1, 1]]],
+    "gardes": [["four-mi", [0, 1, 2, 3]], ["minute-rit", [0, 1, 1, 2]]],
     "phases": [
-      ["Haute tension", "L'Éclair volé brille dans sa poitrine, et trois néons-relais bourdonnent.", "Tant qu'un relais tient, le dragon ne prend que la moitié des dégâts, et l'Éclair le soigne. Un sort Éclair grille un relais d'un coup ; il faut trois coups avec le reste. Quitte les câbles quand ils clignotent. À la moitié de ses Victuailles, il lâche l'Éclair."],
-      ["Reprendre l'Éclair", "L'Éclair tombe en trois étincelles, et elles courent partout !", "Passe à côté d'une étincelle : elle te saute dans les bras. Porte-la au foyer, avec 1 Pas de moins par étincelle portée. Le dragon file vers la plus proche : chaque sort qui le touche lui coupe 1 Pas. S'il en avale une, un relais se rallume, et il la recrache deux manches plus tard."],
-      ["Court-circuit", "Le premier four du monde se rallume, et l'Éclair change de camp !", "L'Éclair lui fait maintenant double dégâts. « Se brancher », c'est gratuit : ton prochain sort compte comme de l'Éclair, une fois par tour. Toutes les trois manches, il fonce vers le foyer : si un artisan s'y tient, il s'arrête net et perd son tour. Sinon, il reprend des Victuailles et rallume un relais."]
+      ["Haute tension", "L'Éclair volé brille dans sa poitrine, et trois néons-relais bourdonnent.", "Tant qu'un relais tient, le dragon ne prend que la moitié des dégâts, et l'Éclair le soigne. Un sort Éclair grille un relais d'un coup ; avec les autres sorts, il en faut trois. Quitte les cases qui clignotent. Un quart de ses Victuailles en moins, et il lâche l'Éclair."],
+      ["Reprendre l'Éclair", "L'Éclair tombe en trois étincelles, et elles veulent rentrer au four !", "Passe à côté d'une étincelle pour la prendre, puis marche jusqu'au foyer : 1 Pas de moins par étincelle portée. Le dragon file vers la plus proche. Chaque sort qui le touche lui coupe 1 Pas. S'il en avale une, un relais se rallume, et il la recrache deux manches après."],
+      ["Court-circuit", "Le premier four du monde se rallume, et l'Éclair change de camp !", "L'Éclair lui fait double dégâts. « Se brancher » est gratuit : une fois par tour, ton prochain sort compte comme de l'Éclair. Toutes les trois manches, il fonce vers le foyer. Un artisan posté dessus l'arrête net, et il perd son tour ; sinon, il se recharge et rallume un relais."]
     ],
     "conseils": [
       "Garde tes sorts Éclair pour les relais, et frappe le dragon avec tout le reste. Pas d'Éclair dans ton grimoire ? Trois coups de n'importe quoi grillent aussi un relais.",
       "Un sort qui pousse ou qui attire marche aussi sur les étincelles : arrivée sur le foyer, elle y saute toute seule. Seul, prends-en deux d'un coup, quitte à marcher moins vite.",
-      "Quand le foyer s'entoure de lumière, finis ton tour dessus : rien ne t'en pousse. Et branche-toi à chaque tour, juste avant ton plus gros sort."
+      "Quand il vise le foyer, finis ton tour dessus : rien ne t'en pousse, et un seul artisan suffit. Et branche-toi à chaque tour, juste avant ton plus gros sort."
     ],
     "defis": [
       "Faire sauter les plombs | Grille les trois premiers néons-relais avec des sorts Éclair, et rien d'autre. | mecanique trois-plombs",

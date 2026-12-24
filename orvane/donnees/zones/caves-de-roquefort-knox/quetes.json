@@ -1,0 +1,174 @@
+[
+  {
+    "id": "pignon-sur-cave",
+    "nom": "Pignon sur cave",
+    "type": "principale",
+    "zone": "caves-de-roquefort-knox",
+    "niveau": 153,
+    "donneur": "tom-dessavoie",
+    "prealables": [{ "type": "quete", "quete": "sonnez-les-matines", "etat": "faite" }],
+    "resume": "Dans les Caves, il fait noir, et chacun rentre chez soi au nez : chaque cave a son odeur. Mais des boutiques toutes pareilles poussent pendant la nuit, et tout sent le neuf. On se trompe de maison.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Petit Creux, cinq boutiques ont ouvert pendant la nuit. Trois Cèpes-tiques montent la garde dans le quartier, et ne croient pas une seconde qu'on puisse les déloger. Leur en apporter la preuve.",
+        "objectifs": [
+          { "type": "visiter", "carte": "caves-de-roquefort-knox.petit-creux" },
+          { "type": "tuer", "monstre": "cepe-tique", "n": 3 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Un fil blanc court d'une boutique à l'autre, par-dessous. À la Planche à Billets, quelqu'un le suit déjà depuis plusieurs jours. Pour l'instant, c'est le fil qui gagne.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-caves-de-roquefort-knox" }],
+        "dialogue": "pignon-sur-cave.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "La réserve de Blé d'Orvane dort dans la Chambre-Forte-en-Goût. Quatre Chauves-saucisses rôdent dans les galeries, un mètre ruban entre les dents. Les décrocher du plafond.",
+        "objectifs": [
+          { "type": "visiter", "carte": "caves-de-roquefort-knox.chambre-forte-en-gout" },
+          { "type": "tuer", "monstre": "chauve-saucisse", "n": 4 }
+        ]
+      },
+      {
+        "id": "e4",
+        "texte": "À Fort-Mage, demander à Emma Mental si la réserve est entière. Elle fait tous ses comptes de tête : ne pas éternuer.",
+        "objectifs": [{ "type": "parler", "pnj": "emma-mental" }],
+        "dialogue": "pignon-sur-cave.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Rue des Sosie-ssons, il y a vingt et une portes : vingt boutiques, et un patron. Trouver la bonne sous l'œil de Souris-d'Agneau, qui a mille clés et n'aide personne.",
+        "objectifs": [{ "type": "parler", "pnj": "souris-d-agneau" }],
+        "dialogue": "pignon-sur-cave.e5"
+      },
+      {
+        "id": "e6",
+        "texte": "Entrer dans la Franchignonnière et envoyer le Champ-Pignon au tapis. Avant de compter jusqu'à dix, compter les boutiques encore ouvertes.",
+        "objectifs": [{ "type": "donjon", "donjon": "franchignonniere" }]
+      },
+      {
+        "id": "e7",
+        "texte": "Retourne voir Tom Dessavoie.",
+        "objectifs": [{ "type": "parler", "pnj": "tom-dessavoie" }],
+        "dialogue": "pignon-sur-cave.e7"
+      }
+    ],
+    "recompenses": {
+      "xp": 609650,
+      "ble": 15200,
+      "choix": [
+        { "objet": "cagoule-caillee", "n": 1 },
+        { "objet": "jeton-de-presure", "n": 1 },
+        { "objet": "sabots-pied-de-biche", "n": 1 }
+      ]
+    },
+    "chapitre": 22
+  },
+  {
+    "id": "calcul-mental",
+    "nom": "Calcul mental",
+    "type": "secondaire",
+    "zone": "caves-de-roquefort-knox",
+    "niveau": 154,
+    "donneur": "emma-mental",
+    "prealables": [],
+    "resume": "Emma Mental a perdu un zéro dans ses comptes, et la réserve paraît dix fois trop petite. Retrouve-le au fond du Gouffre Financier : il est rond, il est creux, et il roule vite.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Gouffre Financier, un Escarmagot admire sa fortune : elle a décuplé dans la nuit. Regarder de plus près ce qu'il a posé au bout.",
+        "objectifs": [{ "type": "parler", "pnj": "escarmagot-enrichi" }],
+        "dialogue": "calcul-mental.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Rapporter le zéro à Emma Mental. Le tenir à deux mains : il est rond, et la rue descend.",
+        "objectifs": [{ "type": "rapporter", "objet": "zero-tout-rond", "n": 1, "a": "emma-mental" }],
+        "dialogue": "calcul-mental.e2"
+      }
+    ],
+    "recompenses": { "xp": 166250, "ble": 4150, "objets": [{ "objet": "quignon-de-resistance", "n": 3 }] }
+  },
+  {
+    "id": "remettre-les-gants",
+    "nom": "Remettre les gants",
+    "type": "secondaire",
+    "zone": "caves-de-roquefort-knox",
+    "niveau": 156,
+    "donneur": "uppercuit",
+    "prealables": [],
+    "resume": "Les vieux gants d'Uppercuit sont accrochés trop haut, et ses souvenirs aussi. Un soir, contre le Champ-Pignon, on l'a compté dix. Il se demande encore s'il est vraiment resté si longtemps par terre.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Trois Coffres-forts-en-gueule ont avalé l'échelle, barreau par barreau. Les convaincre d'ouvrir. Ils vont dire non, et toute la galerie va l'entendre.",
+        "objectifs": [{ "type": "tuer", "monstre": "coffre-fort-en-gueule", "n": 3 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Quelqu'un a tout entendu, le soir du grand combat : Anna Lyse, au Goutte-à-Goût. Lui demander combien de temps Uppercuit est resté par terre.",
+        "objectifs": [{ "type": "parler", "pnj": "anna-lyse" }],
+        "dialogue": "remettre-les-gants.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Retourner voir Uppercuit. Il a son échelle, il a ses gants, et il n'ose pas les mettre. Lui dire ce que la goutte a compté.",
+        "objectifs": [{ "type": "parler", "pnj": "uppercuit" }],
+        "dialogue": "remettre-les-gants.e3"
+      }
+    ],
+    "recompenses": { "xp": 166250, "ble": 4150, "objets": [{ "objet": "soupe-con-de-bleu", "n": 2 }] }
+  },
+  {
+    "id": "quand-le-chat-n-est-pas-la",
+    "nom": "Quand le chat n'est pas là",
+    "type": "secondaire",
+    "zone": "caves-de-roquefort-knox",
+    "niveau": 157,
+    "donneur": "souris-d-agneau",
+    "prealables": [],
+    "resume": "Une clé manque au trousseau de Souris-d'Agneau, la toute petite, celle du garde-manger. Il y a des miettes jusqu'à la Cave qui se Rebiffe. Il y a aussi de la musique.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Suivre les miettes jusqu'à la Cave qui se Rebiffe. Il y en a une tous les dix pas, avec une petite flèche à la craie. Pour un vol, c'est très bien organisé.",
+        "objectifs": [{ "type": "parler", "pnj": "souriceau" }],
+        "dialogue": "quand-le-chat-n-est-pas-la.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Rue des Sosie-ssons, Souris-d'Agneau attend ton rapport, très droite. Son pied gauche bat la mesure.",
+        "objectifs": [{ "type": "parler", "pnj": "souris-d-agneau" }],
+        "dialogue": "quand-le-chat-n-est-pas-la.e2"
+      }
+    ],
+    "recompenses": { "xp": 166250, "ble": 4100, "objets": [{ "objet": "fondue-de-pension", "n": 2 }] }
+  },
+  {
+    "id": "un-sou-vaillant",
+    "nom": "Un sou vaillant",
+    "type": "secondaire",
+    "zone": "caves-de-roquefort-knox",
+    "niveau": 158,
+    "donneur": "penny",
+    "prealables": [],
+    "resume": "Penny-Cilline est une toute petite moisissure, avec un prénom, et une pièce bien à elle. La pièce est tombée dans le Gouffre Financier. Penny n'achetait rien avec. Elle dormait dessus.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Gouffre Financier, Jacques Cumule ramasse tout ce qui tombe, et ne jette rien. Il doit bien avoir une pièce. Il risque même d'en avoir plusieurs.",
+        "objectifs": [{ "type": "parler", "pnj": "jacques-cumule" }],
+        "dialogue": "un-sou-vaillant.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Rapporter la pièce à Penny-Cilline, dans la Chambre-Forte-en-Goût. Elle ne vaut presque plus rien. La tenir à deux mains quand même.",
+        "objectifs": [{ "type": "rapporter", "objet": "piece-a-dormir", "n": 1, "a": "penny" }],
+        "dialogue": "un-sou-vaillant.e2"
+      }
+    ],
+    "recompenses": { "xp": 166250, "ble": 4100, "objets": [{ "objet": "quignon-de-resistance", "n": 3 }] }
+  }
+]

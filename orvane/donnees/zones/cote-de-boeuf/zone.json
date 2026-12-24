@@ -1,0 +1,176 @@
+{
+  "id": "cote-de-boeuf",
+  "nom": "La Côte de Bœuf",
+  "sousTitre": "Vent du large, falaises bien marbrées, et toutes les assiettes qui s'envolent",
+  "niveaux": [169, 176],
+  "bloc": [1, -2],
+  "biome": {
+    "palette": {
+      "dominante": "#B4483C",
+      "appui": "#F0DCC8",
+      "accent": "#6FA04A",
+      "ciel": ["#5FA3C4", "#F7D9B0"],
+      "ombre": "#5A241F"
+    },
+    "sols": {
+      "base": "cote-de-boeuf-herbe",
+      "secondaires": ["cote-de-boeuf-roche"],
+      "chemin": "cote-de-boeuf-poivre",
+      "eau": "cote-de-boeuf-mer"
+    },
+    "flancs": "cote-de-boeuf-roche",
+    "decors": [
+      { "id": "cote-de-boeuf-aiguillette", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
+      { "id": "cote-de-boeuf-bosquet-garni", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.8 },
+      { "id": "cote-de-boeuf-pave-au-gros-sel", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1 },
+      { "id": "cote-de-boeuf-boutons-d-os", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
+      { "id": "cote-de-boeuf-gras-vier", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
+      { "id": "cote-de-boeuf-gite-a-la-noix", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.4 },
+      { "id": "cote-de-boeuf-billot-doux", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.2 },
+      { "id": "cote-de-boeuf-goulot-d-etranglement", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.6 },
+      { "id": "cote-de-boeuf-phare-a-moelle", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.8 }
+    ],
+    "lumiere": { "jour": "#FFF4E2", "soir": "#FFC79A", "nuit": "#8EA2D0" },
+    "style": "falaises",
+    "meteo": { "type": "embruns", "frequence": 0.25 }
+  },
+  "cartes": [
+    {
+      "id": "cote-de-boeuf.cote-a-cote",
+      "nom": "Le Côte-à-Côte",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["falaise-N", "rochers", "gouffre"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Deux falaises se tiennent là depuis toujours, l'une contre l'autre, et la mer n'a jamais réussi à les fâcher."
+    },
+    {
+      "id": "cote-de-boeuf.cap-a-l-os",
+      "nom": "Le Cap-à-l'Os",
+      "pos": [1, 0],
+      "role": "remarquable",
+      "traits": ["falaise-N", "sommet"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Le bout du bout : en creusant pour bâtir le phare, on est tombé sur un os, et on a gardé l'os."
+    },
+    {
+      "id": "cote-de-boeuf.bas-morceaux",
+      "nom": "Les Bas-Morceaux",
+      "pos": [2, 0],
+      "role": "entree-donjon",
+      "traits": ["plage", "falaise-S", "rochers"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "Tout ce qui tombe des falaises finit ici ; à marée basse, une crique qui pique les yeux s'ouvre au milieu."
+    },
+    {
+      "id": "cote-de-boeuf.basse-cote",
+      "nom": "La Basse-Côte",
+      "pos": [0, 1],
+      "role": "sauvage",
+      "traits": ["plage", "rochers"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Une petite plage tendre et modeste, que les gens du coin préfèrent de loin aux grandes falaises."
+    },
+    {
+      "id": "cote-de-boeuf.bifteck-les-bains",
+      "nom": "Bifteck-les-Bains",
+      "pos": [1, 1],
+      "role": "village",
+      "traits": ["place", "etals", "quai"],
+      "texte": "Station balnéaire de première catégorie : on s'y baigne à point, on s'y sèche au torchon."
+    },
+    {
+      "id": "cote-de-boeuf.tournedos-a-la-mer",
+      "nom": "Le Tournedos-à-la-Mer",
+      "pos": [2, 1],
+      "role": "sauvage",
+      "traits": ["chemin-NS", "falaise-N", "colline"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "Le sentier est si étroit qu'on le suit de côté, le nez contre la roche et le dos au plus beau paysage du monde."
+    },
+    {
+      "id": "cote-de-boeuf.plancher-des-vaches",
+      "nom": "Le Plancher-des-Vaches",
+      "pos": [0, 2],
+      "role": "sauvage",
+      "traits": ["champs", "clairiere"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Les marins l'embrassent en descendant de bateau ; les vaches trouvent ça un peu familier."
+    },
+    {
+      "id": "cote-de-boeuf.pre-carre",
+      "nom": "Le Pré-Carré",
+      "pos": [1, 2],
+      "role": "sauvage",
+      "traits": ["champs", "chemin-NS", "mur"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Quatre côtés, quatre barrières et un taureau qui tient beaucoup à la géométrie."
+    },
+    {
+      "id": "cote-de-boeuf.plat-de-cotes",
+      "nom": "Le Plat-de-Côtes",
+      "pos": [2, 2],
+      "role": "sauvage",
+      "traits": ["colline", "bosquet"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "C'est la partie plate de la côte : on y monte quand même tout le temps."
+    }
+  ],
+  "passages": [],
+  "monstres": ["veau-tour", "onglet-griffu", "bavette-bavarde", "faux-filet", "boeuf-carotte"],
+  "rares": ["capitaine-rhum-steak"],
+  "groupes": [
+    { "composition": ["veau-tour", "boeuf-carotte"], "poids": 3 },
+    { "composition": ["onglet-griffu", "faux-filet"], "poids": 3 },
+    { "composition": ["veau-tour", "bavette-bavarde", "bavette-bavarde"], "poids": 3 },
+    { "composition": ["onglet-griffu", "onglet-griffu"], "poids": 3 },
+    { "composition": ["bavette-bavarde", "boeuf-carotte"], "poids": 3 },
+    { "composition": ["veau-tour", "veau-tour", "bavette-bavarde"], "poids": 3 },
+    { "composition": ["faux-filet", "faux-filet", "faux-filet", "faux-filet", "boeuf-carotte"], "poids": 3, "brigadeMin": 2 },
+    {
+      "composition": ["veau-tour", "onglet-griffu", "onglet-griffu", "bavette-bavarde", "boeuf-carotte"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["veau-tour", "bavette-bavarde", "boeuf-carotte", "boeuf-carotte", "boeuf-carotte"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["veau-tour", "onglet-griffu", "onglet-griffu", "bavette-bavarde", "faux-filet", "faux-filet"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["onglet-griffu", "bavette-bavarde", "faux-filet", "faux-filet", "boeuf-carotte", "boeuf-carotte"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["veau-tour", "onglet-griffu", "onglet-griffu", "onglet-griffu", "bavette-bavarde", "boeuf-carotte"],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    {
+      "composition": ["veau-tour", "bavette-bavarde", "faux-filet", "faux-filet", "boeuf-carotte", "boeuf-carotte"],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "merlan-du-boucher", "densite": 3 },
+    { "ressource": "monte-au-nez", "densite": 3 },
+    { "ressource": "foin-gras", "densite": 3 },
+    { "ressource": "pierre-a-lecher", "densite": 3 },
+    { "ressource": "champ-de-millet", "densite": 0.5 },
+    { "ressource": "crocus-des-cretes", "densite": 0.5 },
+    { "ressource": "banc-d-esturgeons", "densite": 0.5 },
+    { "ressource": "filon-de-cuivre", "densite": 0.5 },
+    { "ressource": "vanillier", "densite": 1.5 }
+  ],
+  "donjons": ["crique-extra-forte"],
+  "musique": "pays-sombre",
+  "texteArrivee": "Le vent sent le sel et la grillade. Les falaises sont rouges, veinées de blanc, très bien tranchées. Au bout, un phare, éteint. Et soudain, tout en bas, quelque chose d'énorme éternue. Les vaches lèvent la tête. Personne n'ose dire « à tes souhaits ».",
+  "texteLiberee": "La mer a fondu ce qui restait du bloc de sel, et Bifteck-les-Bains en a rempli toutes ses salières pour dix ans. Sur la grande table de la plage trône un pot de moutarde tout à fait ordinaire, et chacun se mouche poliment avant de se servir."
+}

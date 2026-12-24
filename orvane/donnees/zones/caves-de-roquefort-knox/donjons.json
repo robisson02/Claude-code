@@ -1,0 +1,101 @@
+[
+  {
+    "id": "franchignonniere",
+    "zone": "caves-de-roquefort-knox",
+    "nom": "La Franchignonnière",
+    "niveau": 160,
+    "cle": "cle-sous-la-porte",
+    "porte": { "carte": "caves-de-roquefort-knox.rue-des-sosie-ssons" },
+    "salles": [
+      {
+        "carte": {
+          "id": "caves-de-roquefort-knox.franchignonniere-1",
+          "nom": "La Galerie des Boutiques Jumelles",
+          "pos": null,
+          "role": "salle",
+          "traits": ["ruines", "cour"],
+          "texte": "À gauche, une boutique. À droite, la même. Au bout de la galerie, la même galerie. Quelqu'un a écrit sur une vitrine : « Je suis déjà passé par ici. » C'est écrit douze fois."
+        },
+        "groupes": [
+          ["lot-de-trois", "mimolette-mitraillette", "stalac-tomme"],
+          ["lot-de-trois", "mimolette-mitraillette", "stalac-tomme", "cepe-tique"],
+          [
+            "lot-de-trois",
+            "mimolette-mitraillette",
+            "stalac-tomme",
+            "cepe-tique",
+            "mimolette-mitraillette",
+            "coffre-fort-en-gueule"
+          ],
+          [
+            "lot-de-trois",
+            "mimolette-mitraillette",
+            "stalac-tomme",
+            "cepe-tique",
+            "mimolette-mitraillette",
+            "coffre-fort-en-gueule",
+            "lot-de-trois"
+          ]
+        ]
+      },
+      {
+        "carte": {
+          "id": "caves-de-roquefort-knox.franchignonniere-2",
+          "nom": "La Salle des Mycé-liens",
+          "pos": null,
+          "role": "salle",
+          "traits": ["rochers", "croisement"],
+          "texte": "Tous les fils blancs se rejoignent au plafond. Quand on en frôle un, trente petites voix, très loin, disent bonjour."
+        },
+        "groupes": [
+          ["promo-flash", "cepe-tique", "chauve-saucisse"],
+          ["promo-flash", "cepe-tique", "chauve-saucisse", "coffre-fort-en-gueule"],
+          ["promo-flash", "cepe-tique", "chauve-saucisse", "coffre-fort-en-gueule", "chauve-saucisse", "cepe-tique"],
+          [
+            "promo-flash",
+            "cepe-tique",
+            "chauve-saucisse",
+            "coffre-fort-en-gueule",
+            "chauve-saucisse",
+            "cepe-tique",
+            "stalac-tomme"
+          ]
+        ]
+      },
+      {
+        "carte": {
+          "id": "caves-de-roquefort-knox.franchignonniere-3",
+          "nom": "Le Vestiaire des Gnons",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "chemin-EO"],
+          "texte": "Trente paires de gants, une seule taille : trop grande. Au mur, le portrait de l'employé du mois. C'est un miroir, et il est accroché trop haut."
+        },
+        "groupes": [
+          ["marge-arriere", "mimolette-mitraillette", "stalac-tomme"],
+          ["marge-arriere", "mimolette-mitraillette", "stalac-tomme", "chauve-saucisse"],
+          ["marge-arriere", "mimolette-mitraillette", "stalac-tomme", "chauve-saucisse", "cepe-tique", "chauve-saucisse"],
+          [
+            "marge-arriere",
+            "mimolette-mitraillette",
+            "stalac-tomme",
+            "chauve-saucisse",
+            "cepe-tique",
+            "chauve-saucisse",
+            "cepe-tique"
+          ]
+        ]
+      }
+    ],
+    "boss": "champ-pignon",
+    "sallesBoss": {
+      "id": "caves-de-roquefort-knox.franchignonniere-boss",
+      "nom": "Le Ring-ard",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 5208, "objets": [{ "objet": "gant-de-veloute", "n": 2 }], "titre": "Poids lourd de sens" },
+    "texte": "Un pied de champignon gros comme une tour, une porte ronde, deux gants pendus. Sur le paillasson, on lisait « Bienvenue chez nous ». À force de s'essuyer les pieds dessus, il reste « Bien… chez nous »."
+  }
+]

@@ -1,0 +1,228 @@
+[
+  {
+    "id": "recette.cle-psydre",
+    "metier": "outilleur",
+    "niveau": 167,
+    "objet": "cle-psydre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "meche-vendue", "n": 2 },
+      { "objet": "germe-reconcilie", "n": 2 }
+    ],
+    "xp": 212
+  },
+  {
+    "id": "recette.bonnet-d-epluchures",
+    "metier": "couturier",
+    "niveau": 167,
+    "objet": "bonnet-d-epluchures",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "oeil-de-velours", "n": 4 },
+      { "objet": "dessus-du-gratin", "n": 2 },
+      { "objet": "sel-d-outre-tombe", "n": 4 },
+      { "objet": "toile-ciree", "n": 2 }
+    ],
+    "xp": 248
+  },
+  {
+    "id": "recette.la-robe-des-champs",
+    "metier": "couturier",
+    "niveau": 168,
+    "objet": "la-robe-des-champs",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "frite-a-moelle", "n": 4 },
+      { "objet": "loupi-lotte", "n": 2 },
+      { "objet": "queue-de-vis", "n": 4 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "cotte-de-chips", "n": 1 }
+    ],
+    "xp": 285
+  },
+  {
+    "id": "recette.l-ordre-de-la-frite",
+    "metier": "orfevre",
+    "niveau": 166,
+    "objet": "l-ordre-de-la-frite",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "meche-vendue", "n": 3 },
+      { "objet": "oeil-de-velours", "n": 2 },
+      { "objet": "sel-d-outre-tombe", "n": 4 },
+      { "objet": "caramel-a-sertir", "n": 2 }
+    ],
+    "xp": 246
+  },
+  {
+    "id": "recette.l-oeil-de-patate",
+    "metier": "orfevre",
+    "niveau": 164,
+    "objet": "l-oeil-de-patate",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "dessus-du-gratin", "n": 3 },
+      { "objet": "frite-a-moelle", "n": 2 },
+      { "objet": "germe-reconcilie", "n": 3 },
+      { "objet": "caramel-a-sertir", "n": 2 }
+    ],
+    "xp": 244
+  },
+  {
+    "id": "recette.ceinture-sac-a-patates",
+    "metier": "sabotier",
+    "niveau": 163,
+    "objet": "ceinture-sac-a-patates",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "loupi-lotte", "n": 4 },
+      { "objet": "meche-vendue", "n": 2 },
+      { "objet": "germe-reconcilie", "n": 4 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 242
+  },
+  {
+    "id": "recette.sabots-pommes-sautees",
+    "metier": "sabotier",
+    "niveau": 162,
+    "objet": "sabots-pommes-sautees",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "oeil-de-velours", "n": 3 },
+      { "objet": "dessus-du-gratin", "n": 2 },
+      { "objet": "germe-reconcilie", "n": 4 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 241
+  },
+  {
+    "id": "recette.coiffe-a-rebrousse-ecailles",
+    "metier": "couturier",
+    "niveau": 168,
+    "objet": "coiffe-a-rebrousse-ecailles",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ecaille-toute-pareille", "n": 2 },
+      { "objet": "frite-a-moelle", "n": 4 },
+      { "objet": "cotte-de-chips", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "capsule-de-promo", "n": 2 }
+    ],
+    "xp": 285
+  },
+  {
+    "id": "recette.cotte-tout-pareil",
+    "metier": "couturier",
+    "niveau": 168,
+    "objet": "cotte-tout-pareil",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ecaille-toute-pareille", "n": 2 },
+      { "objet": "loupi-lotte", "n": 4 },
+      { "objet": "cotte-de-chips", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 285
+  },
+  {
+    "id": "recette.le-revers-de-la-medaille",
+    "metier": "orfevre",
+    "niveau": 168,
+    "objet": "le-revers-de-la-medaille",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ecaille-toute-pareille", "n": 2 },
+      { "objet": "meche-vendue", "n": 4 },
+      { "objet": "cotte-de-chips", "n": 1 },
+      { "objet": "caramel-a-sertir", "n": 2 },
+      { "objet": "etiquette-decollee", "n": 2 }
+    ],
+    "xp": 285
+  },
+  {
+    "id": "recette.brochette-a-brochet",
+    "metier": "outilleur",
+    "niveau": 168,
+    "objet": "brochette-a-brochet",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ecaille-toute-pareille", "n": 2 },
+      { "objet": "oeil-de-velours", "n": 3 },
+      { "objet": "cotte-de-chips", "n": 1 },
+      { "objet": "feuille-d-etain", "n": 2 },
+      { "objet": "film-etirable", "n": 2 }
+    ],
+    "xp": 285
+  },
+  {
+    "id": "recette.pain-eperdu",
+    "metier": "cuisinier",
+    "niveau": 162,
+    "objet": "pain-eperdu",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "mais-a-tresses", "n": 3 },
+      { "objet": "germe-reconcilie", "n": 2 },
+      { "objet": "dessus-du-gratin", "n": 1 }
+    ],
+    "xp": 206
+  },
+  {
+    "id": "recette.soupe-terraine",
+    "metier": "cuisinier",
+    "niveau": 164,
+    "objet": "soupe-terraine",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "germe-reconcilie", "n": 3 },
+      { "objet": "poivre-rose", "n": 2 },
+      { "objet": "frite-a-moelle", "n": 1 }
+    ],
+    "xp": 209
+  },
+  {
+    "id": "recette.gratin-tamarre",
+    "metier": "cuisinier",
+    "niveau": 166,
+    "objet": "gratin-tamarre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "sel-d-outre-tombe", "n": 3 },
+      { "objet": "loupi-lotte", "n": 2 },
+      { "objet": "mais-a-tresses", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 246
+  },
+  {
+    "id": "recette.chaussons-aux-pommes-de-terre",
+    "metier": "sabotier",
+    "niveau": 163,
+    "objet": "chaussons-aux-pommes-de-terre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "meche-vendue", "n": 2 },
+      { "objet": "germe-reconcilie", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "oeil-de-velours", "n": 1 }
+    ],
+    "xp": 242
+  },
+  {
+    "id": "recette.econome-de-ses-gestes",
+    "metier": "outilleur",
+    "niveau": 165,
+    "objet": "econome-de-ses-gestes",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "dessus-du-gratin", "n": 2 },
+      { "objet": "sel-d-outre-tombe", "n": 3 },
+      { "objet": "feuille-d-etain", "n": 1 },
+      { "objet": "frite-a-moelle", "n": 1 }
+    ],
+    "xp": 245
+  }
+]

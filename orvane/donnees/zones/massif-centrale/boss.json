@@ -1,0 +1,142 @@
+[
+  {
+    "id": "rat-co",
+    "nom": "Le Rat-Co",
+    "zone": "massif-centrale",
+    "niveaux": [192, 192],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "rat",
+    "multiplicateurs": { "victuailles": 8, "degats": 3.5 },
+    "cm": 9,
+    "pas": 4,
+    "ouverture": 1,
+    "rideau": 0.5,
+    "fauxFuyant": 0.5,
+    "conservation": { "C": 15, "T": -10 },
+    "sorts": [
+      {
+        "id": "rat-co.coup-de-queue",
+        "nom": "Coup de queue",
+        "niveau": 1,
+        "element": "C",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 2, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1.1 }],
+        "texte": "Il balaie devant son trône. Ce matin, la poussière, c'est toi.",
+        "icone": "queue"
+      },
+      {
+        "id": "rat-co.pluie-de-capsules",
+        "nom": "Pluie de capsules",
+        "niveau": 1,
+        "element": "C",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 7, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "croix", "taille": 1 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.85 }],
+        "texte": "Il secoue sa couronne au-dessus de ta tête. Aucune capsule n'est gagnante.",
+        "icone": "etincelle"
+      },
+      {
+        "id": "rat-co.chariot-fou",
+        "nom": "Chariot fou",
+        "niveau": 1,
+        "element": "C",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 5, "modifiable": true },
+        "lancer": "ligne",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 3,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.7 }, { "type": "pousse", "cases": 2 }],
+        "texte": "Il lâche un chariot dans l'allée. Une roue sur quatre tourne rond, et elle te vise.",
+        "priorite": 1.5,
+        "icone": "etincelle"
+      }
+    ],
+    "butin": [
+      { "objet": "capsule-consignee", "taux": 100, "n": [2, 3] },
+      { "objet": "couronne-de-capsules", "taux": 12 },
+      { "objet": "cape-rat-piecee", "taux": 12 },
+      { "objet": "medaille-rat-dieuse", "taux": 12 },
+      { "objet": "rat-pe-a-prix", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "rat-co",
+    "taille": 2.4,
+    "repliques": [
+      "Mmmf ! Mmmf mmmf ! Pardon : tout doit partir !",
+      "Ce ne sont pas des voleurs, ce sont des remises.",
+      "Pas les joues ! Pas les joues !"
+    ],
+    "texte": "Il porte une couronne de capsules et parle toujours la bouche pleine, parce qu'il y range la caisse. Son trône a quatre roulettes, et aucune ne va dans le même sens.",
+    "mecanique": "rat-co",
+    "titre": "Sa Majesté des Rats-bais",
+    "affiche": "rat-co",
+    "gardes": [{ "monstre": "neon-neandertal", "n": [0, 0, 1, 2] }, { "monstre": "cone-glace", "n": [0, 0, 1, 1] }],
+    "phases": [
+      {
+        "nom": "Sur le trône",
+        "annonce": "Sa Majesté casse ses prix, et les Rats-bais accourent !",
+        "texte": "Ils volent tes sacs de Blé et les rapportent au roi, qui les grignote. Frappe-le de côté, sur la joue : il recrache tout. Cinq Rats-bais debout, et c'est la Rat-fle !"
+      },
+      {
+        "nom": "En bas du trône",
+        "annonce": "Une roulette lâche : le Rat-Co descend de son trône !",
+        "texte": "Il marche, il a repris trois sacs dans les joues, et il appelle deux Rats-bais à chaque tour. Vise la joue, et garde moins de cinq rats debout."
+      }
+    ],
+    "conseils": [
+      "Plus ses joues sont pleines, plus la claque est forte : 10 % de dégâts en plus par sac. Mets-toi à sa gauche ou à sa droite, jamais devant ni derrière.",
+      "Cinq Rats-bais debout ou plus ? Tu as une manche pour redescendre à quatre, et la Rat-fle est annulée. Souvent, un seul rat de moins suffit.",
+      "Un Rat-bais qui porte un sac court droit vers son roi. Fais-le tomber en route : ton Blé te revient, et tu gagnes 2 CM."
+    ],
+    "defis": [
+      {
+        "id": "deux-ca-va",
+        "nom": "Deux, ça va",
+        "texte": "Ne laisse jamais trois Rats-bais debout en même temps.",
+        "condition": { "type": "mecanique", "cle": "jamais-trois" }
+      },
+      {
+        "id": "rien-a-rafler",
+        "nom": "Rien à rafler",
+        "texte": "Gagne sans subir une seule Rat-fle.",
+        "condition": { "type": "mecanique", "cle": "sans-rafle" }
+      },
+      {
+        "id": "jusqu-au-dernier-grain",
+        "nom": "Jusqu'au dernier grain",
+        "texte": "Gagne sans laisser un seul sac de Blé dans ses joues.",
+        "condition": { "type": "mecanique", "cle": "joues-vides" }
+      }
+    ]
+  }
+]

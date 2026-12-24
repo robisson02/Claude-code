@@ -380,6 +380,15 @@ export function arreter(ctx: ContexteBoss, id: string): void {
   const c = agirSur(ctx, id);
   if (c) c.pas = 0;
 }
+/** Un bouton « Courir » : il suit ce chemin et le paie de ses Pas, sans rien perdre au Rideau. Enraciné, il ne bouge pas. */
+export function courir(ctx: ContexteBoss, id: string, chemin: readonly Case[]): void {
+  const c = agirSur(ctx, id), depart = c?.case && copieCase(c.case), etapes = chemin.slice(0, c?.pas ?? 0);
+  if (!c || !depart || !etapes.length || c.etats.some(e => e.etat === 'enracine')) return;
+  ctx.actions.deplacer(id, etapes);
+  const faits = etapes.findIndex(k => meme(k, c.case)) + 1;
+  c.pas = Math.max(0, c.pas - faits);
+  c.interne.tour.pasMarches += faits;
+}
 /** Frappe tous ceux du camp visé qui se tiennent sur ces cases ; renvoie qui a été visé. `puissance` : multiple du coup de référence du boss. */
 export function frapperCases(ctx: ContexteBoss, cases: readonly Case[], puissance: number, element: 'F' | 'E' | 'T' | 'S' | 'C', o: { camp?: Camp; raison?: string } = {}): Combattant[] {
   const vises = ctx.vivants(o.camp ?? 'artisans').filter(c => contient(cases, c.case));

@@ -1,0 +1,219 @@
+[
+  {
+    "id": "pere-sillade",
+    "nom": "Le Père Sillade",
+    "titre": "gardien du Phare-à-Moelle, descendu exprès",
+    "carte": "cote-de-boeuf.bifteck-les-bains",
+    "dessin": { "id": "pere-sillade" },
+    "role": "quete",
+    "dialogue": "pere-sillade.dialogue"
+  },
+  {
+    "id": "rose-bif",
+    "nom": "Rose Bif",
+    "titre": "patronne du Gîte à la Noix",
+    "carte": "cote-de-boeuf.bifteck-les-bains",
+    "dessin": {
+      "classe": "bouchevalier",
+      "sexe": "f",
+      "peau": "#9A6840",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F4F1EA", "#B4483C"] },
+        { "forme": "tablier", "couleurs": ["#B4483C", "#F0DCC8"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "cote-de-boeuf.etal",
+    "dialogue": "rose-bif.dialogue"
+  },
+  {
+    "id": "sir-loin",
+    "nom": "Sir Loin",
+    "titre": "touriste venu de très loin",
+    "carte": "cote-de-boeuf.pre-carre",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "h",
+      "peau": "#F3D3B3",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#B4483C", "#6FA04A"] },
+        { "forme": "tablier", "couleurs": ["#6FA04A", "#F4F1EA"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "sir-loin.dialogue"
+  },
+  {
+    "id": "tante-recote",
+    "nom": "Tante Recôte",
+    "titre": "garde-côtes de mère en fille",
+    "carte": "cote-de-boeuf.bas-morceaux",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "f",
+      "peau": "#E3BC94",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#6FA04A", "#F4F1EA"] },
+        { "forme": "tablier", "couleurs": ["#F4F1EA", "#F0DCC8"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "cote-de-boeuf.guichet",
+    "dialogue": "tante-recote.dialogue"
+  },
+  {
+    "id": "compagnon-du-tour-cote-de-boeuf",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "cote-de-boeuf.basse-cote",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-cote-de-boeuf.dialogue",
+    "condition": { "type": "quete", "quete": "defendre-son-bifteck", "etat": "encours", "etape": "e3" }
+  },
+  {
+    "id": "couveur",
+    "nom": "Un Veau-tour assis",
+    "titre": "attend un heureux événement",
+    "carte": "cote-de-boeuf.cap-a-l-os",
+    "dessin": { "id": "veau-tour" },
+    "role": "ambiance",
+    "dialogue": "couveur.dialogue",
+    "condition": { "type": "quete", "quete": "defendre-son-bifteck", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "bavette",
+    "nom": "Une Bavette-bavarde",
+    "titre": "au milieu du sentier, et de sa phrase",
+    "carte": "cote-de-boeuf.tournedos-a-la-mer",
+    "dessin": { "id": "bavette-bavarde" },
+    "role": "ambiance",
+    "dialogue": "bavette.dialogue",
+    "condition": { "type": "quete", "quete": "defendre-son-bifteck", "etat": "encours", "etape": "e4" }
+  },
+  {
+    "id": "barbe-ecue",
+    "nom": "Barbe Écue",
+    "titre": "vacancière, côté pile",
+    "carte": "cote-de-boeuf.bifteck-les-bains",
+    "dessin": {
+      "classe": "pateladin",
+      "sexe": "f",
+      "peau": "#9A6840",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F4F1EA", "#6FA04A"] },
+        { "forme": "tablier", "couleurs": ["#6FA04A", "#F0DCC8"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "barbe-ecue.dialogue"
+  },
+  {
+    "id": "les-tendron",
+    "nom": "Les Tendron",
+    "titre": "un banc, deux cous, une écharpe",
+    "carte": "cote-de-boeuf.cote-a-cote",
+    "dessin": {
+      "classe": "legumancien",
+      "sexe": "f",
+      "peau": "#9A6840",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F0DCC8", "#B4483C"] },
+        { "forme": "tablier", "couleurs": ["#B4483C", "#F4F1EA"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "les-tendron.dialogue"
+  },
+  {
+    "id": "theo-reme",
+    "nom": "Théo Rème",
+    "titre": "taureau géomètre",
+    "carte": "cote-de-boeuf.pre-carre",
+    "dessin": { "id": "burrataureau" },
+    "role": "ambiance",
+    "dialogue": "theo-reme.dialogue"
+  },
+  {
+    "id": "vache-a-part",
+    "nom": "Une vache à part",
+    "titre": "regarde dans l'autre sens",
+    "carte": "cote-de-boeuf.plancher-des-vaches",
+    "dessin": { "id": "meuh-le" },
+    "role": "ambiance",
+    "dialogue": "vache-a-part.dialogue"
+  },
+  {
+    "id": "marin-ade",
+    "nom": "Marin Ade",
+    "titre": "loup de mer, à terre",
+    "carte": "cote-de-boeuf.plancher-des-vaches",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#2B2019",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F0DCC8", "#6FA04A"] },
+        { "forme": "tablier", "couleurs": ["#6FA04A", "#B4483C"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "marin-ade.dialogue"
+  },
+  {
+    "id": "charolais",
+    "nom": "Le Charolais-à-voile",
+    "titre": "sur la ligne de départ",
+    "carte": "cote-de-boeuf.plancher-des-vaches",
+    "dessin": { "id": "charolais-a-voile" },
+    "role": "ambiance",
+    "dialogue": "charolais.dialogue",
+    "condition": { "type": "non", "condition": { "type": "quete", "quete": "le-vent-en-croupe", "etat": "faite" } }
+  },
+  {
+    "id": "boeuf-a-table",
+    "nom": "Un Bœuf-Carotte",
+    "titre": "entre le buffet et le mur",
+    "carte": "cote-de-boeuf.bifteck-les-bains",
+    "dessin": { "id": "boeuf-carotte" },
+    "role": "ambiance",
+    "dialogue": "boeuf-a-table.dialogue",
+    "condition": { "type": "quete", "quete": "la-carotte-et-le-baton", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "boeuf-au-pre",
+    "nom": "Le Bœuf-Carotte",
+    "titre": "lancé, avec une porte autour du cou",
+    "carte": "cote-de-boeuf.pre-carre",
+    "dessin": { "id": "boeuf-carotte" },
+    "role": "ambiance",
+    "dialogue": "boeuf-au-pre.dialogue",
+    "condition": { "type": "quete", "quete": "la-carotte-et-le-baton", "etat": "encours", "etape": "e3" }
+  },
+  {
+    "id": "faucheur",
+    "nom": "Un Faux-Filet",
+    "titre": "ramasse ce dont l'heure est venue",
+    "carte": "cote-de-boeuf.plat-de-cotes",
+    "dessin": { "id": "faux-filet" },
+    "role": "ambiance",
+    "dialogue": "faucheur.dialogue",
+    "condition": { "type": "quete", "quete": "sir-loin-de-tout", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "onglet-suspect",
+    "nom": "Un Onglet-griffu",
+    "titre": "en pleine manucure",
+    "carte": "cote-de-boeuf.cote-a-cote",
+    "dessin": { "id": "onglet-griffu" },
+    "role": "ambiance",
+    "dialogue": "onglet-suspect.dialogue",
+    "condition": { "type": "quete", "quete": "se-tenir-les-cotes", "etat": "encours", "etape": "e2" }
+  }
+]

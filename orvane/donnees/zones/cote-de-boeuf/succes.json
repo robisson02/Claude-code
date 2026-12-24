@@ -1,0 +1,90 @@
+[
+  {
+    "id": "cote-de-boeuf.liberee",
+    "nom": "Bien mouché",
+    "categorie": "monde",
+    "texte": "Libère la zone « La Côte de Bœuf ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "cote-de-boeuf" }
+  },
+  {
+    "id": "cote-de-boeuf.bestiaire",
+    "nom": "Tous les bons morceaux",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « La Côte de Bœuf », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "veau-tour",
+        "onglet-griffu",
+        "bavette-bavarde",
+        "faux-filet",
+        "boeuf-carotte",
+        "capitaine-rhum-steak",
+        "mammoutarde"
+      ]
+    }
+  },
+  {
+    "id": "cote-de-boeuf.defi-1",
+    "nom": "Jamais deux sans trois",
+    "categorie": "donjon",
+    "texte": "Gagne avant son troisième éternuement.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "crique-extra-forte", "defi": "jamais-deux-sans-trois" }
+  },
+  {
+    "id": "cote-de-boeuf.defi-2",
+    "nom": "Ouvre l'œil",
+    "categorie": "donjon",
+    "texte": "Finis le combat sans qu'aucun artisan soit aveuglé par la moutarde.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "crique-extra-forte", "defi": "ouvre-l-oeil" }
+  },
+  {
+    "id": "cote-de-boeuf.defi-3",
+    "nom": "On le garde au sel",
+    "categorie": "donjon",
+    "texte": "Gagne sans lancer un seul sort d'Eaudace.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "crique-extra-forte", "defi": "on-le-garde-au-sel" }
+  },
+  {
+    "id": "cote-de-boeuf.cartes",
+    "nom": "Côte que côte",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « La Côte de Bœuf ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "cote-de-boeuf.cote-a-cote",
+        "cote-de-boeuf.cap-a-l-os",
+        "cote-de-boeuf.bas-morceaux",
+        "cote-de-boeuf.basse-cote",
+        "cote-de-boeuf.bifteck-les-bains",
+        "cote-de-boeuf.tournedos-a-la-mer",
+        "cote-de-boeuf.plancher-des-vaches",
+        "cote-de-boeuf.pre-carre",
+        "cote-de-boeuf.plat-de-cotes"
+      ]
+    }
+  },
+  {
+    "id": "cote-de-boeuf.panoplie",
+    "nom": "Vache de tenue",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Cow-bœuf.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-cow-boeuf" }
+  },
+  {
+    "id": "cote-de-boeuf.chapitre",
+    "nom": "Tailler le bout de gras",
+    "categorie": "quete",
+    "texte": "Termine « Défendre son bifteck ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "defendre-son-bifteck" }
+  }
+]

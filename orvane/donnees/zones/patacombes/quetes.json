@@ -1,0 +1,196 @@
+[
+  {
+    "id": "en-avoir-gros-sur-la-patate",
+    "nom": "En avoir gros sur la patate",
+    "type": "principale",
+    "zone": "patacombes",
+    "niveau": 161,
+    "donneur": "croquette-mort",
+    "prealables": [{ "type": "quete", "quete": "pignon-sur-cave", "etat": "faite" }],
+    "resume": "Sous Grand-Étal, chaque galerie avait sa lanterne, et chacun retrouvait sa porte. Puis quelque chose s'est mis à tourner, tout en bas, toujours pareil. Depuis, tout est pareil. Même les gens.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Depuis la Croisée des Mêmes-Chemins, marquer les galeries à la craie : au nord, à l'est, au sud. Deux Vite-lottes suivent derrière, et lèchent les croix. Leur demander d'arrêter.",
+        "objectifs": [
+          { "type": "visiter", "carte": "patacombes.puregatoire" },
+          { "type": "visiter", "carte": "patacombes.friture" },
+          { "type": "visiter", "carte": "patacombes.cul-de-sac" },
+          { "type": "tuer", "monstre": "vite-lotte", "n": 2 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Revenir à la Croisée, vérifier la craie. Au pied d'une colonne, quelqu'un salue trois petites patates, très poliment, puis repart vers la droite. C'est le Compagnon du Tour.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-patacombes" }],
+        "dialogue": "en-avoir-gros-sur-la-patate.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Au Dortoir en Robe-de-Chambre, rendormir les patates réveillées par les vagues et désamorcer trois Patates-Chaudes.",
+        "objectifs": [{ "type": "tuer", "monstre": "patate-chaude", "n": 3 }, { "type": "parler", "pnj": "mille-patates" }],
+        "dialogue": "en-avoir-gros-sur-la-patate.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "À la Nappe Phréatique, regarder l'eau sans faire de bruit : la même vague, au même endroit, toutes les sept minutes.",
+        "objectifs": [{ "type": "parler", "pnj": "amy-don" }],
+        "dialogue": "en-avoir-gros-sur-la-patate.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Au Quai-ce-que-c'est, obtenir une Clé-psydre auprès de Passe-Purée et traverser avant que sa barque ne coule.",
+        "objectifs": [{ "type": "parler", "pnj": "passe-puree" }],
+        "dialogue": "en-avoir-gros-sur-la-patate.e5"
+      },
+      {
+        "id": "e6",
+        "texte": "Entrer dans les Cryptes Noyées, où tout est toujours pareil, et montrer au Brochet-Doré qu'on peut aussi tourner dans l'autre sens. Il en meurt d'envie.",
+        "objectifs": [{ "type": "donjon", "donjon": "cryptes-noyees" }]
+      },
+      {
+        "id": "e7",
+        "texte": "Retourne voir Croquette-Mort.",
+        "objectifs": [{ "type": "parler", "pnj": "croquette-mort" }],
+        "dialogue": "en-avoir-gros-sur-la-patate.e7"
+      }
+    ],
+    "recompenses": {
+      "xp": 722050,
+      "ble": 17750,
+      "choix": [
+        { "objet": "bonnet-d-epluchures", "n": 1 },
+        { "objet": "l-ordre-de-la-frite", "n": 1 },
+        { "objet": "sabots-pommes-sautees", "n": 1 }
+      ],
+      "feve": "feve-de-l-eclair"
+    },
+    "chapitre": 23
+  },
+  {
+    "id": "le-trone-a-trois-pieds",
+    "nom": "Le trône à trois pieds",
+    "type": "secondaire",
+    "zone": "patacombes",
+    "niveau": 162,
+    "donneur": "la-dauphine",
+    "prealables": [],
+    "resume": "La Dauphine et la Duchesse, qui sont cousines, se disputent le seul fauteuil du village, et il lui manque un pied. Départage-les au concours du plus beau chignon, ou fabrique un deuxième fauteuil et sauve la famille.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Écouter l'autre moitié de la famille. La Duchesse tient son étal juste en face. Elles ne se parlent plus depuis trois récoltes, sauf pour se souhaiter la bonne nuit.",
+        "objectifs": [{ "type": "parler", "pnj": "la-duchesse" }],
+        "dialogue": "le-trone-a-trois-pieds.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Au Cul-de-Sac-à-Patates, la galerie s'arrête contre un mur de sacs, ronds, dodus, bien tassés. De vrais fauteuils. Reste à demander au mur.",
+        "objectifs": [{ "type": "parler", "pnj": "mur-vexe" }],
+        "dialogue": "le-trone-a-trois-pieds.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter le Pouf de terre à la Dauphine. Il pèse son poids, et il donne son avis à chaque virage.",
+        "objectifs": [{ "type": "rapporter", "objet": "pouf-de-terre", "n": 1, "a": "la-dauphine" }],
+        "dialogue": "le-trone-a-trois-pieds.e3"
+      }
+    ],
+    "recompenses": { "xp": 196900, "ble": 4850, "objets": [{ "objet": "pain-eperdu", "n": 3 }] }
+  },
+  {
+    "id": "passer-la-patate-chaude",
+    "nom": "Passer la patate chaude",
+    "type": "secondaire",
+    "zone": "patacombes",
+    "niveau": 164,
+    "donneur": "cousin-germain",
+    "prealables": [],
+    "resume": "Cousin Germain a reçu une Patate-Chaude par erreur, et depuis ce matin elle a fait le tour du village. Accompagne-la de main en main jusqu'aux Épluchettes : personne n'a le droit de la garder plus d'un tour.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Traverser la place, et passer la Patate à quelqu'un qui a les mains libres. La Dauphine ne porte jamais rien. C'est le moment.",
+        "objectifs": [{ "type": "parler", "pnj": "la-dauphine" }],
+        "dialogue": "passer-la-patate-chaude.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "À la Friture-sur-la-Ligne, deux Squelettes-Frites ont senti passer une patate déjà chaude. Ils ont sorti le cornet et le gros sel. Leur expliquer qu'elle n'est pas pour eux.",
+        "objectifs": [
+          { "type": "visiter", "carte": "patacombes.friture" },
+          { "type": "tuer", "monstre": "squelette-frites", "n": 2 }
+        ]
+      },
+      {
+        "id": "e3",
+        "texte": "Aux Épluchettes, choisir le tas le plus mou. Poser la Patate dessus. S'éloigner. Se boucher les oreilles.",
+        "objectifs": [{ "type": "parler", "pnj": "petite-chaude" }],
+        "dialogue": "passer-la-patate-chaude.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Ramener la Patate au village, dans les bras. Ne pas la réveiller. Croiser des gens qui tendent les mains, et leur faire non de la tête.",
+        "objectifs": [{ "type": "parler", "pnj": "cousin-germain" }],
+        "dialogue": "passer-la-patate-chaude.e4"
+      }
+    ],
+    "recompenses": { "xp": 196900, "ble": 4800, "objets": [{ "objet": "soupe-terraine", "n": 2 }] }
+  },
+  {
+    "id": "mene-en-bateau",
+    "nom": "Mené en bateau",
+    "type": "secondaire",
+    "zone": "patacombes",
+    "niveau": 163,
+    "donneur": "passe-puree",
+    "prealables": [{ "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "faite" }],
+    "resume": "La barque de Passe-Purée fuit par cent huit trous, et il refuse d'en changer : elle lui vient de sa grand-mère. Récolte de quoi en boucher cent sept, et laisse-lui le dernier, c'est par là qu'il regarde les écrevisses.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Prendre quatre bons Bouchons de purée aux Haches-Parmentier. Bien étalés, ça bouche cent sept trous. Passe-Purée a fait le calcul sur sa manche. Sa manche est trempée.",
+        "objectifs": [{ "type": "rapporter", "objet": "bouchon-de-puree", "n": 4, "a": "passe-puree" }],
+        "dialogue": "mene-en-bateau.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "À la Nappe Phréatique, trouver la plus vieille des écrevisses, et lui demander si elle tient à ce trou.",
+        "objectifs": [{ "type": "parler", "pnj": "doyenne" }],
+        "dialogue": "mene-en-bateau.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter l'invitation à Passe-Purée, avant ce soir. Il attend sur le Quai-ce-que-c'est, le pouce en l'air, au-dessus du dernier trou.",
+        "objectifs": [{ "type": "parler", "pnj": "passe-puree" }],
+        "dialogue": "mene-en-bateau.e3"
+      }
+    ],
+    "recompenses": { "xp": 196900, "ble": 4800, "objets": [{ "objet": "gratin-tamarre", "n": 2 }] }
+  },
+  {
+    "id": "chacun-son-tour",
+    "nom": "Chacun son tour",
+    "type": "secondaire",
+    "zone": "patacombes",
+    "niveau": 165,
+    "donneur": "trois-patates",
+    "prealables": [],
+    "resume": "Au Purégatoire, trois patates attendent qu'on leur dise : gratin, ou soupe ? On appelle bien leurs numéros, mais la ligne grésille. Trouve la voix au bout du couloir, et la réponse avec.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "La voix vient de la Friture-sur-la-Ligne. Suivre le grésillement jusqu'à quelqu'un qui crie des numéros dans un cornet.",
+        "objectifs": [{ "type": "parler", "pnj": "prepose" }],
+        "dialogue": "chacun-son-tour.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Retourner au Purégatoire, et poser la question. Bien écouter la réponse. Elle n'a jamais servi.",
+        "objectifs": [{ "type": "parler", "pnj": "trois-patates" }],
+        "dialogue": "chacun-son-tour.e2"
+      }
+    ],
+    "recompenses": { "xp": 196900, "ble": 4800, "objets": [{ "objet": "pain-eperdu", "n": 3 }] }
+  }
+]

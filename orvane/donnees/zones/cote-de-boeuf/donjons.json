@@ -1,0 +1,70 @@
+[
+  {
+    "id": "crique-extra-forte",
+    "zone": "cote-de-boeuf",
+    "nom": "La Crique Extra-Forte",
+    "niveau": 176,
+    "cle": "cle-a-corned-beef",
+    "porte": { "carte": "cote-de-boeuf.bas-morceaux" },
+    "salles": [
+      {
+        "carte": {
+          "id": "cote-de-boeuf.crique-extra-forte-1",
+          "nom": "Le Couloir qui Pique",
+          "pos": null,
+          "role": "salle",
+          "traits": ["grotte", "gouffre"],
+          "texte": "Tu ne pleures pas. C'est le couloir qui pleure, et ça tombe sur toi."
+        },
+        "groupes": [
+          ["panier-moyen-age", "faux-filet"],
+          ["panier-moyen-age", "faux-filet", "panier-moyen-age", "onglet-griffu"],
+          ["panier-moyen-age", "faux-filet", "panier-moyen-age", "onglet-griffu", "veau-tour", "boeuf-carotte"],
+          ["panier-moyen-age", "faux-filet", "panier-moyen-age", "onglet-griffu", "veau-tour", "boeuf-carotte", "onglet-griffu"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "cote-de-boeuf.crique-extra-forte-2",
+          "nom": "La Grotte aux Cornichons",
+          "pos": null,
+          "role": "salle",
+          "traits": ["rochers", "croisement"],
+          "texte": "On les a mis là en attendant la viande froide. C'était il y a très longtemps, et ils sont devenus aigres."
+        },
+        "groupes": [
+          ["coupon-jarret", "onglet-griffu"],
+          ["coupon-jarret", "onglet-griffu", "bavette-bavarde", "onglet-griffu"],
+          ["coupon-jarret", "onglet-griffu", "bavette-bavarde", "onglet-griffu", "faux-filet", "veau-tour"],
+          ["coupon-jarret", "onglet-griffu", "bavette-bavarde", "onglet-griffu", "faux-filet", "veau-tour", "faux-filet"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "cote-de-boeuf.crique-extra-forte-3",
+          "nom": "Le Mouchoir de Poche",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "chemin-EO"],
+          "texte": "C'est minuscule, c'est à carreaux, et quelqu'un s'en est déjà servi."
+        },
+        "groupes": [
+          ["premier-prix", "boeuf-carotte"],
+          ["premier-prix", "boeuf-carotte", "veau-tour", "veau-tour"],
+          ["premier-prix", "boeuf-carotte", "veau-tour", "veau-tour", "bavette-bavarde", "bavette-bavarde"],
+          ["premier-prix", "boeuf-carotte", "veau-tour", "veau-tour", "bavette-bavarde", "bavette-bavarde", "faux-filet"]
+        ]
+      }
+    ],
+    "boss": "mammoutarde",
+    "sallesBoss": {
+      "id": "cote-de-boeuf.crique-extra-forte-boss",
+      "nom": "Le Fond du Pot",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 6064, "objets": [{ "objet": "moutarde-tres-a-l-ancienne", "n": 2 }], "titre": "Premier moutardier" },
+    "texte": "Un goulot de grès, planté dans la falaise. À côté, un bouchon grand comme une porte. Sur l'étiquette : « Conserver au frais. Ne pas réveiller. » Tu poses la main dessus. C'est tiède."
+  }
+]

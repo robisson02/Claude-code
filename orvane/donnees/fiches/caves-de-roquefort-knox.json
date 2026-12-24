@@ -1,0 +1,441 @@
+{
+  "zone": "caves-de-roquefort-knox",
+  "sousTitre": "Mille ans d'affinage, trois murailles, et une odeur de peinture fraîche",
+  "arrivee": "Il fait frais, ça goutte, et les bleus luisent sur leurs étagères comme des veilleuses. Ça sent la pierre mouillée, la croûte… et la peinture. Une vitrine s'allume dans le noir : « Bienvenue ! » Puis une autre, toute pareille. Puis vingt-huit.",
+  "style": "caves",
+
+  "monstres": {
+    "stalac-tomme": {
+      "texte": "Elle pend au plafond depuis trois siècles, et elle attend quelqu'un. Ne le prends pas pour toi. Enfin, si.",
+      "repliques": ["(Un petit craquement, juste au-dessus de toi.)"],
+      "sorts": [
+        "Tomber dans les bras | 3 cm : degats | Elle se laisse aller. Elle pèse quarante kilos.",
+        "La chute des cours | 3 cm, 1-4, relance 2 : pose fournee croix 1 1t : degats 1.2 | Elle vise une case. Au début de son prochain tour, ça s'écrase là, et une case tout autour. Sois ailleurs.",
+        "Gagner sa croûte | 2 cm, soi, relance 3 : bouclier 1.1 2t | Elle s'épaissit : un bouclier, pour deux tours. Elle, elle a tout son temps."
+      ]
+    },
+    "chauve-saucisse": {
+      "texte": "Elle dort la tête en bas, au milieu des saucissons. Le charcutier en a décroché une, une fois. Il est devenu poissonnier.",
+      "repliques": ["(Elle t'a entendu. Elle t'a même entendu avoir faim.)"],
+      "sorts": [
+        "Coup de dent à l'ail | 3 cm : degats | Petit coup de dent, grosse haleine.",
+        "Écho-lard-cation | 2 cm, 1-6 sans-vue, cible ennemi, relance 3, priorite 2 : marque 20 2t | Elle crie, l'écho te trouve, même derrière un mur : pendant deux tours, tous te visent, et tu prends 20 % de dégâts en plus.",
+        "Vol de nuit | 3 cm, contact, relance 2 : degats 0.8 + vole 40% victuailles | Elle te pique un peu de Victuailles, et elle les garde. C'est un vol, il fait nuit : tout est dit.",
+        "Saucissonner | 2 cm, contact, relance 3 : degats 0.4 + retire 2 pas | Elle fait trois tours de ficelle : 2 Pas de moins. Si quelque chose doit te tomber dessus, c'est maintenant."
+      ]
+    },
+    "mimolette-mitraillette": {
+      "texte": "Une boule de fromage qui tire droit, longtemps, et sans avoir rien demandé. De biais, elle perd tous ses moyens.",
+      "repliques": ["En ligne, s'il vous plaît. Oui, comme ça."],
+      "sorts": [
+        "Rafale affinée | 3 cm, 1-6 ligne : degats x2 | Des billes de croûte, tout droit, jusqu'à 6 cases. Décale-toi d'un pas, et elle repeint le mur.",
+        "Tirer à boulets rouges | 4 cm, 3-6, relance 2 : degats 0.9 + brule 0.3 2t | Un boulet, de 3 à 6 cases, dans toutes les directions : tu brûles pendant deux tours. À moins de 3 cases, elle n'ose pas.",
+        "Perdre la boule | 1 cm, 2-4, cible caseLibre, relance 3 : bond | Elle roule se mettre à l'abri, jusqu'à 4 cases plus loin. C'est l'avantage d'être ronde."
+      ]
+    },
+    "coffre-fort-en-gueule": {
+      "texte": "Il garde tout : les pièces, les secrets, et surtout les rancunes. Il connaît la combinaison, et il la hurle quand il est contrarié.",
+      "repliques": ["DOUZE À GAUCHE ! … Oubliez ce que je viens de dire."],
+      "sorts": [
+        "Grincer des dents | 3 cm : degats | Ça grince, ça mord, et ça réveille toute la galerie.",
+        "Claquer la porte | 3 cm, contact, relance 2 : degats 0.7 + pousse 2 | En pleine figure : tu recules de 2 cases. Regarde où tu vas atterrir.",
+        "Fermé à double tour | 2 cm, soi, relance 5, attente 1 : invulnerable 2t + plante 2t | Il se verrouille jusqu'à la fin de son prochain tour : rien ne le blesse, rien ne le pousse. Occupe-toi des autres.",
+        "Mettre à gauche | 2 cm, 1-2, cible ennemi, relance 2 : dissipe boucliers + degats 0.5 | Il avale ton bouclier d'une bouchée. Tu ne le reverras pas : il ne fait pas de reçu."
+      ]
+    },
+    "cepe-tique": {
+      "texte": "Il ne croit ni aux bonus, ni aux fées, ni au beau temps. On lui a montré le soleil, un jour. Il a demandé qui le finançait.",
+      "repliques": ["Vous êtes un héros. Bien sûr. Et moi, une truffe."],
+      "sorts": [
+        "Hausser le sourcil | 3 cm, 1-4 : degats | Rien qu'un sourcil. Ça fait très mal à l'amour-propre, et un peu au reste.",
+        "J'en doute fort | 2 cm, 1-5, cible ennemi, relance 2 : dissipe bonus + degats 0.4 | Il retire tous tes bonus, parce qu'il n'y croit pas une seconde. Garde les meilleurs pour quand il regarde ailleurs.",
+        "Je demande à voir | 3 cm, 1-4, relance 3 : degats 0.5 + aveugle 2 1t | Des spores plein les yeux : pendant un tour, tu ne vises plus à plus de 2 cases. Lui, il a vu.",
+        "Émettre des réserves | 2 cm, 1-4, rond 1, cible ennemi, ennemis, relance 3 : -1 rayon 2t ennemis | Le doute se répand, une case tout autour : 1 Rayon de moins pendant deux tours."
+      ]
+    },
+    "escarmagot": {
+      "ble": 2,
+      "texte": "Toute sa fortune tient sur son dos. Il ne prête rien, il ne donne rien, et il laisse quand même quelque chose derrière lui : ça glisse.",
+      "repliques": ["Au voleur ! … Par précaution."],
+      "sorts": [
+        "La petite monnaie | 3 cm, 1-4 : degats | Une pièce, bien envoyée. Il a noté le numéro.",
+        "Jeter l'argent par les fenêtres | 4 cm, 1-3, cone 2, relance 2 : degats 0.9 | Une volée de pièces, en cône. Tu gardes les bosses, il reprend la monnaie.",
+        "S'enfuir à toute allure | 2 cm, soi, relance 3 : pose nappe croix 1 2t entree : retire 1 pas + +1 pas 2t | Il bave une croix autour de lui, pour deux tours : y entrer coûte 1 Pas. Lui en gagne 1. Il trouve ça grisant.",
+        "Rentrer dans sa coquille | 2 cm, soi, relance 3 : +30 conservation 2t | Il ferme la porte blindée : 30 % de Conservation en plus jusqu'à la fin de son prochain tour. Frappe avant, ou frappe après."
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "Un pied de champignon gros comme une tour, une porte ronde, deux gants pendus. Sur le paillasson, on lisait « Bienvenue chez nous ». À force de s'essuyer les pieds dessus, il reste « Bien… chez nous ».",
+    "titre": "Poids lourd de sens",
+    "salles": [
+      "À gauche, une boutique. À droite, la même. Au bout de la galerie, la même galerie. Quelqu'un a écrit sur une vitrine : « Je suis déjà passé par ici. » C'est écrit douze fois.",
+      "Tous les fils blancs se rejoignent au plafond. Quand on en frôle un, trente petites voix, très loin, disent bonjour.",
+      "Trente paires de gants, une seule taille : trop grande. Au mur, le portrait de l'employé du mois. C'est un miroir, et il est accroché trop haut."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "E2 fauxFuyant1",
+    "pieces": {
+      "toque": "capuche uni | Personne ne te reconnaît. Tout le monde te sent.",
+      "tablier": "salopette bouton | On y entre bleu, on en sort persillé.",
+      "medaille": "medaille rayures | Il fait cailler n'importe quelle situation.",
+      "bague": "anneau grelot | Elle ouvre toutes les portes, à condition d'arriver avec du pain.",
+      "ceinture": "ceinture losanges | Trois tours à droite, un à gauche, et elle s'ouvre. Commence à y penser bien avant d'avoir envie.",
+      "sabots": "bottes epingle | On les glisse sous la porte, on appuie, et c'est le sabot qui vient."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "T2 coupDeMaitre1",
+    "coup": "Marron chaud | Ça part de la poêle, et ça arrive sous l'œil.",
+    "pieces": {
+      "toque": "casque rayures | Il a tout pris, et il n'a rien retenu.",
+      "tablier": "cape broderie | Entre deux rounds, on se met dessous et on ne parle plus à personne.",
+      "medaille": "medaille epingle | On le met au bout de la phrase, et la conversation est finie.",
+      "outil": "On les fend d'abord, on les secoue ensuite. Les marrons, c'est pareil."
+    }
+  },
+  "compagnon": { "profil": "coupDeMaitre2 victuailles1", "texte": "Elle a un sou, elle dort dessus, et elle n'a jamais demandé ce qu'il valait." },
+
+  "objets": {
+    "tomme-a-tomber": "Ceux qui l'ont goûtée le disent tous. Surtout ceux qui étaient dessous.",
+    "aile-a-l-ail": "Un délice à deux. Tout seul aussi, du coup.",
+    "bille-en-tete": "Ronde, dure, orange. On fonce d'abord, on mâche après.",
+    "combinaison-gagnante": "Trois chiffres, ultra-secrets. Le coffre les a criés à toute la galerie.",
+    "benefice-du-doute": "Il est peut-être comestible.",
+    "coquille-fort": "Colle ton oreille : on entend quelqu'un compter.",
+    "gant-de-veloute": "Il s'enfile comme un gant, et il se mange comme une soupe. Pas dans cet ordre.",
+    "pleurote-console": "On lui a parlé doucement, avec une noix de beurre. Ça va mieux.",
+    "minerai-persille": "Une pierre très dure, avec du bleu dedans. Un mineur a essayé sur du pain. Il a changé de dents.",
+    "bois-de-coffre": "On tape dessus, il répond en baryton.",
+    "cle-sous-la-porte": "Un petit gérant l'a laissée là, avec un mot d'excuse et la petite musique dans la tête."
+  },
+  "nouveaux": [
+    "quete | Zéro tout rond | roue #F4EBD4 #D9A441 | Il ne vaut rien. Tout dépend de qui l'accompagne.",
+    "quete | Pièce à dormir | jeton #C9A24A #6FA39A | Lisse d'un côté, lisse de l'autre, un peu de duvet bleu sur la tranche. Elle est encore tiède.",
+    "pain | Quignon de résistance | On ne le coupe pas : on négocie.",
+    "soupe | Soupe-çon de bleu | Juste un soupçon. On en reprend, et ça devient une certitude.",
+    "plat | Fondue de pension | donne conservation | On cotise, on cotise, et tout au fond, il y a la croûte. C'est le meilleur.",
+    "sabots | Talons de chèque | E2 ouverture1, allure souliers epingle | Très élégants. Au premier pas sans provision, ils se décollent.",
+    "outil rape | Râpe à sous | T2 levure1 | On glisse une pièce, on tourne, il tombe du gruyère. Personne ne sait s'arrêter."
+  ],
+
+  "pnj": {
+    "tom-dessavoie": {
+      "accueil": "Pas un pouce. Ils n'auront plus un pouce de cette cave. (Il regarde tes mains.) … Tu as mangé ?",
+      "libere": "Hier soir, je suis rentré les yeux fermés. Chez moi. (Il coupe le pain, il t'en tend la moitié.) J'étais presque déçu : Emma avait fait une tarte.",
+      "bavardages": [
+        ["C'est quoi, la Cave qui se Rebiffe ?", ["La dernière galerie sans boutique. On a mis des tonneaux en travers, et on y chante faux.", "> Pourquoi faux ?", "Leur petite musique tombe toujours juste. (Il mâche.) Il faut bien que quelqu'un s'en charge."]]
+      ],
+      "adieu": "Garde-moi le talon."
+    },
+    "emma-mental": {
+      "accueil": "Bonjour ! Toi et moi, deux. Et Tom, qui fait ma vaisselle, trois. (Elle fronce les sourcils.) Pourquoi Tom fait-il ma vaisselle ? … Je pose Tom, et je retiens un.",
+      "libere": "Trente moins trente, zéro ! J'adore quand il est à sa place. (Elle baisse la voix.) Tom a trouvé une facture. Je l'ai lue une seule fois, et je la sais par cœur. D'habitude, j'oublie. J'aurais bien voulu.",
+      "bavardages": [
+        ["Tu ne notes jamais rien ?", ["Jamais ! Le papier, ça se perd. (Elle tâte la table, ses poches, le fromage.) Tiens, comme mes lunettes.", "> Elles sont sur ton nez.", "(Elle louche.) Sur mon nez ! J'avais presque bon."]]
+      ],
+      "adieu": "Moins un !"
+    },
+    "uppercuit": {
+      "accueil": "(Il salue à gauche. Il salue à droite. Il n'y a que toi.) Dans le coin gauche, quatre litres, toute en rondeurs… la BÉCHAMEL !",
+      "libere": "Affaire conclue avec le Champ-Pignon ! Le jeudi, il met les maniques, je mets les gants, et on échange à la cloche du four. (Tout bas.) Sa sauce manque de sel. Je le laisse chercher.",
+      "bavardages": [
+        ["Tu as connu le Champ-Pignon ?", ["On a boxé dans la même cave ! Au troisième round, il arme le poing, et il ne bouge plus d'un cheveu. C'est superbe. Recule de trois pas, pour bien voir.", "> Et si je reste tout près ?", "De tout près, on voit surtout le lendemain."]]
+      ],
+      "adieu": "(Saluer la foule. À droite aussi.)"
+    },
+    "souris-d-agneau": {
+      "accueil": "On m'a confié un fromage. À moi. Une souris. (Elle lève sa lanterne et te regarde longtemps.) … Bien. Tu peux rester.",
+      "libere": "Vingt portes de moins. (Elle décroche vingt clés, une par une.) J'ai ri, ce matin. Il n'y avait personne. Tu gardes ça pour toi.",
+      "bavardages": [
+        ["Tu n'y as jamais goûté ?", ["Jamais. (Elle ne cligne pas des yeux.) La vraie question, c'est : pourquoi le demandes-tu ?", "> Par curiosité.", "Le dernier curieux est resté coincé dans la grille. On lui passe du pain. Pas de fromage : du pain."]]
+      ],
+      "adieu": "(Partir. Sans rire. C'est long.)"
+    },
+    "compagnon-du-tour": { "carte": "planche-a-billets", "quand": "quete chapitre encours e2", "accueil": "Je suis par ici ! Non, par là ! Suis le fil !" },
+    "franchignon-17": {
+      "nom": "Franchignon nº 17", "titre": "gérant, depuis cette nuit", "carte": "petit-creux", "dessin": "franchignon", "quand": "non liberee",
+      "accueil": "Bienvenue chez nous ! Que puis-je pour vous ? (Il regarde les murs. Il regarde la porte.) … Dites. C'est où, chez nous ?",
+      "bavardages": [
+        ["Qu'est-ce qu'on vend, ici ?", ["Je ne sais pas encore ! Il y a une caisse, un comptoir et un sourire. (Il montre le sourire.) La marchandise doit suivre.", "> Elle arrive quand ?", "Bientôt ! C'est ce qui est écrit. (Il passe un chiffon sur une étagère vide.) En attendant, elles brillent."]],
+        ["Il est comment, ton patron ?", "Il tombe souvent ! Mais une boutique ferme pour payer la note, et hop, il se relève. Tant qu'il en reste une. (Il regarde sa petite vitrine.) J'aimerais bien que ce ne soit pas celle-ci."]
+      ],
+      "adieu": "(Lui rendre son sourire. Le sien est loué.)"
+    },
+    "dix-sept": {
+      "nom": "Dix-Sept", "titre": "champignons au panier, à son compte", "carte": "fort-mage", "dessin": "franchignon", "role": "marchand", "quand": "liberee",
+      "accueil": "Bienvenue chez m… (Il s'arrête. Il recommence, tout bas.) Chez moi. (L'étal penche. Il l'a cloué lui-même.) Un panier ? Il n'y en a pas deux pareils. J'ai vérifié.",
+      "bavardages": [
+        ["Dix-Sept, c'est ton vrai nom ?", "C'était mon numéro. On m'a rendu mon contrat, et on m'a demandé comment je m'appelais. (Il gonfle la poitrine.) J'ai répondu ce que je savais écrire."]
+      ],
+      "vend": ["soupe-con-de-bleu"],
+      "adieu": "Bonne journée, Dix-Sept."
+    },
+    "anna-lyse": {
+      "nom": "Anna Lyse", "titre": "goûteuse de goutte", "carte": "goutte-a-gout", "dessin": "merlanceur f",
+      "accueil": "(Elle tire la langue. Ploc.) Non. (Ploc.) Non plus. (Ploc.) … Reviens dans six secondes.",
+      "libere": "Noisette ! (Ploc.) NOISETTE ! (Elle s'arrête. Elle fouille sa poche. Elle en sort une coquille.) … Non. C'était la mienne.",
+      "bavardages": [
+        ["Qu'est-ce que tu goûtes ?", ["La goutte. Une toutes les six secondes, depuis mille ans. (Ploc.) Ma grand-mère sentait la pierre. Ma mère, le beurre. Moi, j'attends la noisette.", "> Et si elle ne vient pas ?", "(Ploc.) Ma fille s'entraîne déjà à tirer la langue. Dans toute l'école, c'est la meilleure."]]
+      ],
+      "adieu": "(Attendre la suivante. Ploc. Partir.)"
+    },
+    "aude-orante": {
+      "nom": "Aude Orante", "titre": "tresseuse d'ail", "carte": "courant-d-ail", "dessin": "legumancien f",
+      "accueil": "N'APPROCHE PAS ! (Elle est à vingt pas. Elle agite une tresse.) … Enfin, si, tu peux. C'est juste que j'aime bien le dire la première.",
+      "libere": "UN MONSIEUR S'EST ARRÊTÉ ! À DEUX PAS ! ON A PARLÉ UNE HEURE ! (Elle devient toute rose.) Il est enrhumé. Pourvu que ça dure.",
+      "bavardages": [
+        ["On t'entend très bien, d'ici !", "C'EST LE MÉTIER ! On ne m'a plus parlé de près depuis mes fiançailles. (Elle noue une gousse, avec soin.) Il tressait l'oignon. On pleurait tout le temps, mais on se comprenait."]
+      ],
+      "adieu": "(Faire un pas vers elle. Un vrai.)"
+    },
+    "jacques-cumule": {
+      "nom": "Jacques Cumule", "titre": "ramasse ce qui tombe", "carte": "gouffre-financier", "dessin": "levainqueur h",
+      "accueil": "Pousse-toi. (Une brouette s'écrase là où tu étais.) C'est la deuxième en trente ans. Ça peut resservir : maintenant, j'ai la paire.",
+      "libere": "Trente caisses, trente comptoirs, trente sonnettes. (Il caresse la pile.) Ça peut resservir. … Pas la petite musique. J'ai essayé.",
+      "bavardages": [
+        ["Qu'est-ce qui tombe, ici ?", ["Des pièces. Et des idées : les gens se penchent, ils disent « et si on… », et hop. (Il secoue un bocal.) Celle-là, c'est « et si on y mettait des roues ».", "> Des roues à quoi ?", "Ça, c'était le début de la phrase. Il est tombé ailleurs."]]
+      ],
+      "adieu": "(Tenir ton sac. Et tes idées.)"
+    },
+    "escarmagot-enrichi": {
+      "nom": "Un Escarmagot", "titre": "riche, depuis hier soir", "carte": "gouffre-financier", "dessin": "escarmagot", "quand": "quete calcul-mental encours e1",
+      "accueil": "On ne touche pas. On ne souffle pas. On ne compte pas tout haut."
+    },
+    "souriceau": {
+      "nom": "Un souriceau", "titre": "aux entrées", "carte": "cave-qui-se-rebiffe", "dessin": "souris-d-agneau", "quand": "quete quand-le-chat-n-est-pas-la encours e1",
+      "accueil": "Une personne ? (Il fait un trait sur une liste, avec beaucoup d'application.)"
+    },
+    "penny": {
+      "nom": "Penny-Cilline", "titre": "petite moisissure, sans le sou", "carte": "chambre-forte-en-gout", "dessin": "penny-cilline", "quand": "non quete un-sou-vaillant faite",
+      "accueil": "(Une petite boule bleue te regarde. Elle tient ses bras en rond, comme autour de quelque chose. Il n'y a rien dedans.)",
+      "adieu": "(Lui faire un petit signe.)"
+    }
+  },
+
+  "chapitre": {
+    "resume": "Dans les Caves, il fait noir, et chacun rentre chez soi au nez : chaque cave a son odeur. Mais des boutiques toutes pareilles poussent pendant la nuit, et tout sent le neuf. On se trompe de maison.",
+    "offre": [
+      "> Tu fais tes comptes ?",
+      "Hier, trois boutiques. Ce matin, trente. (Il les raye au couteau, sur la table.) Même vitrine, même paillasson, même bonjour. Elles ont poussé pendant qu'on dormait.",
+      "> Une boutique, ça peut servir.",
+      "Elles sentent le neuf. (Il coupe un quignon et t'en tend la moitié, sans te regarder.) Ici, on n'y a jamais vu à trois pas. On rentre chez soi au nez. Chaque cave a son odeur, et chacun suit la sienne.",
+      "> Et maintenant, tout sent pareil.",
+      "Avant-hier, je suis rentré, j'ai dîné, j'ai fait la vaisselle, je me suis couché. (Un silence.) C'était chez Emma.",
+      "> Elle a dit quelque chose ?",
+      "Que c'était bien rangé. (Il referme son couteau.) Ça a commencé au Petit Creux. Je ne lâcherai plus un pouce de cave. Toi, prends du fromage. Tu as une petite mine.",
+      "> Donne le fromage. J'y vais.", "> Moi, j'aime bien le neuf."
+    ],
+    "tot": "Trop tôt. Un fromage qu'on sort trop tôt, c'est du lait qui a eu peur.",
+    "encours": "Moi, je tiens la cave. (Il mâche.) Toi, tiens bon. Et reprends du pain : on ne tient pas bon le ventre vide.",
+    "etapes": [
+      { "faire": ["visiter petit-creux", "tuer cepe-tique x3"], "texte": "Au Petit Creux, cinq boutiques ont ouvert pendant la nuit. Trois Cèpes-tiques montent la garde dans le quartier, et ne croient pas une seconde qu'on puisse les déloger. Leur en apporter la preuve." },
+      { "faire": "parler compagnon-du-tour", "texte": "Un fil blanc court d'une boutique à l'autre, par-dessous. À la Planche à Billets, quelqu'un le suit déjà depuis plusieurs jours. Pour l'instant, c'est le fil qui gagne.",
+        "dit": [
+          "(Au milieu de la planche, une pelote blanche, plus haute que toi. Une main en sort, et te fait bonjour.) Je tire ce fil depuis le Mont ! Je me suis dit : au bout, il y a forcément un pull !",
+          "> Et au bout, il y a quoi ?",
+          "Des boutiques. Il les coud toutes ensemble. J'ai coupé un brin avec les dents, pour faire un nœud, et la boutique a fait « pouf ». (Il ouvre la main : un tout petit champignon.) Je suis désolé. Je crois que je l'ai cassée.",
+          "> Tu l'as fermée. Il suffisait de couper.",
+          ">! (Regarder le champignon.) | Il est mignon, non ? Je lui ai fait un petit col, avec de la laine. | (Revenir au fil.)",
+          "Ah bon ? (Il est très fier. Puis il se penche sous la planche.) Viens voir. Ici, il descend, et ce n'est plus du fil. C'est noir, c'est gros comme mon bras, et c'est tiède. Ça ronronne.",
+          "> On dirait un câble. N'y touche pas.",
+          "Je ne touche pas, je longe ! En dessous, il y aura bien quelqu'un pour me dire à qui il est. (Il descend. La pelote se met à tourner.) Je file tout droit ! On ne peut pas se perdre, tout droit !",
+          "> (Tenir la pelote. Elle tourne de plus en plus vite.)"
+        ] },
+      { "faire": ["visiter chambre-forte-en-gout", "tuer chauve-saucisse x4"], "texte": "La réserve de Blé d'Orvane dort dans la Chambre-Forte-en-Goût. Quatre Chauves-saucisses rôdent dans les galeries, un mètre ruban entre les dents. Les décrocher du plafond." },
+      { "faire": "parler emma-mental", "texte": "À Fort-Mage, demander à Emma Mental si la réserve est entière. Elle fait tous ses comptes de tête : ne pas éternuer.",
+        "dit": [
+          "Chut, je retiens sept. (Elle ferme les yeux.) Je retiens sept. (Elle les rouvre.) … Sept quoi ?",
+          "> Le Blé de la Chambre-Forte. Il est tout là ?",
+          "Jusqu'au dernier grain ! C'est ce qui m'inquiète. Des voleurs qui ne volent pas, ça ne tombe pas juste.",
+          "> Les Chauves-saucisses avaient un mètre ruban.",
+          "Un mètre… (Elle pose un chiffre en l'air. Elle l'efface avec sa manche.) Elles ne comptaient pas le Blé. Elles mesuraient les murs. Leur patron ne veut pas la réserve. Il veut le LOCAL !",
+          "> Pour y mettre quoi ?",
+          "La même qu'en face. (Elle s'assied.) Et trente vitrines allumées, jour et nuit, qui paie la lumière ? J'ai refait l'addition quatre fois. Il y a un trou. Et celui-là, il n'est pas de moi.",
+          "> (Retenir ça pour elle.)"
+        ] },
+      { "faire": "parler souris-d-agneau", "texte": "Rue des Sosie-ssons, il y a vingt et une portes : vingt boutiques, et un patron. Trouver la bonne sous l'œil de Souris-d'Agneau, qui a mille clés et n'aide personne.",
+        "dit": [
+          "(Elle lève sa lanterne jusqu'à ton nez.) Vingt et une portes. Une seule est la sienne. Moi, je sais laquelle. Toi, tu cherches.",
+          ">! La mieux éclairée ? | Elles le sont toutes autant. On n'y voit plus rien, avec toute cette lumière. | (Baisser les yeux.)",
+          "> Celle dont le paillasson est usé.",
+          ">! Celle où l'on dit bonjour ? | (Vingt portes s'ouvrent. « BONJOUR ! » Elle les referme une par une. Il faut un moment.) | (Chercher plus bas. En chuchotant.)",
+          "… Explique.",
+          "> Personne n'achète. Mais tout le monde vient se plaindre.",
+          "(Ses moustaches ont bougé. Elle les remet droites.) Quand un petit gérant n'y arrive plus, il met la clé sous la porte. Toujours celle-là. (Elle soulève le paillasson. Il y en a déjà onze.)",
+          "> (Ne pas rire du tout.)",
+          "(Elle te regarde. Elle vérifie. Puis elle en ramasse une, l'essuie sur sa laine, et te la tend.) Et ferme derrière toi, s'il te plaît. Ferme tout.",
+          "> Compte sur moi. {donner cle-sous-la-porte}"
+        ] },
+      { "faire": "donjon", "texte": "Entrer dans la Franchignonnière et envoyer le Champ-Pignon au tapis. Avant de compter jusqu'à dix, compter les boutiques encore ouvertes." }
+    ],
+    "rendue": [
+      "(Trente boutiques, au fond d'un panier, pas plus grosses que le pouce. Tom en coupe une en lamelles, la fait sauter au beurre, et pousse vers toi la plus grosse part.) Enfin, elles servent à quelque chose.",
+      "> (Goûter. Tremper ton pain.)",
+      "J'en ai gardé un souvenir. (Au mur, une enseigne : « OUVERT ». Elle est débranchée, le fil pend.) Et sous la caisse du patron, il y avait ça. Touche : c'est encore tiède.",
+      "> Une facture ?",
+      "D'éclairage. Trente vitrines, jour et nuit. « Reste à payer : tout. » (Il retourne la feuille.) C'est signé d'un zigzag. Et dessous, il y a un nom.",
+      "> Ce zigzag, je le vois partout. Lis.",
+      "(Il approche la lanterne. Il lit lentement, comme on marche sur de la glace.) « À l'ordre de… l'Élé-Clair. »",
+      "> (Ne rien dire.)",
+      "(Au mur, l'enseigne s'allume. Le fil pend toujours. Elle grésille, elle éclaire la table, le panier, ta figure, sans se presser. Puis elle s'éteint, et la lanterne avec.)",
+      "> (Une goutte tombe, très loin. Puis une autre.)",
+      "(Tout au fond, un bleu se met à luire. Puis l'étagère. Puis toutes les étagères, une à une, jusqu'à vous.) … Ceux-là, personne ne les a jamais branchés.",
+      "> Il nous a entendus.",
+      "Alors, qu'il écoute bien. (Il plie la facture en deux, en quatre, en huit, et la glisse sous le pied de la table. Elle ne boite plus.) Voilà. C'est réglé.",
+      "> (Finir les champignons.)"
+    ]
+  },
+  "secondaires": [
+    {
+      "niveau": 154,
+      "offre": [
+        "> Quelque chose ne va pas ?",
+        "Dans le coffre, tout va bien. Dans ma tête, la réserve est dix fois trop petite ! (Elle compte sur ses doigts. Elle en trouve un.) J'ai éternué, et depuis, il me manque un chiffre.",
+        "> Lequel ?",
+        "Le zéro ! Le plus gentil ! On croit qu'il ne vaut rien, et quand il s'en va, tout le monde maigrit. (Elle mime un rond, qui roule, et qui tombe.) Il est parti par là. Vers le Gouffre.",
+        "> Je te ramène ton zéro.", "> Bah. Un zéro, ça ne compte pas."
+      ],
+      "tot": "Reviens plus tard, je te retiens ! (Elle ferme les yeux très fort. Elle les rouvre.) … Bonjour !",
+      "encours": "Sept, huit, neuf… un. (Elle s'arrête net.) C'est affreux, sans lui. On retombe tout de suite.",
+      "etapes": [
+        { "faire": "parler escarmagot-enrichi", "texte": "Au Gouffre Financier, un Escarmagot admire sa fortune : elle a décuplé dans la nuit. Regarder de plus près ce qu'il a posé au bout.",
+          "dit": [
+            "(Un 1, un 0, tracés dans la bave. Et au bout, bien calé, un deuxième zéro, un peu trop rond.) Cent ! Hier encore, j'avais dix. C'est ce qu'on appelle un placement.",
+            ">! C'est le zéro d'Emma. Rends-le. | Rendre ? (Il cherche le mot. Il ne l'a pas en rayon.) | (Trouver une phrase qui rapporte.)",
+            ">! Je te l'achète une pièce. | Une pièce, contre quatre-vingt-dix ? (Il rit. Lentement. Tu as le temps de t'asseoir.) | (Te relever. Chercher mieux.)",
+            "> Tu devrais le mettre devant. C'est plus chic.",
+            "Devant ? (Il rajuste son monocle. Il roule le zéro jusqu'en tête, et recule d'un pas pour admirer. On a le temps de regarder ailleurs.) Zéro… dix. … DIX ?",
+            "> Ah. Il doit être cassé.",
+            "Il m'a tout MANGÉ ! Emporte-moi ça ! (Il te le pousse du bout d'une corne.) Et ne dis à personne que j'ai été pauvre.",
+            "> Promis. {donner zero-tout-rond}"
+          ] },
+        { "faire": "rapporter zero-tout-rond a emma-mental", "texte": "Rapporter le zéro à Emma Mental. Le tenir à deux mains : il est rond, et la rue descend.",
+          "dit": [
+            "Mon petit rond ! (Elle le serre contre elle. Elle se fige.) Et je le mets… où ?",
+            "> Derrière. Tout au bout.",
+            ">! Devant ? | (Elle essaie. Elle penche la tête.) C'est décoratif, mais on va avoir faim. | (Lui montrer l'autre côté.)",
+            "(Elle le pose. Derrière ses lunettes, quelque chose se remet d'aplomb.) Dix fois plus ! D'un coup ! Tu viens d'enrichir tout le monde avec rien du tout !",
+            "> Recompte tes doigts, pour voir.",
+            "Un, deux… (Elle va jusqu'au bout. Elle en agite dix.) Ils sont revenus ! TOUS !",
+            "> (Reculer un peu. Elle va éternuer.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 156,
+      "resume": "Les vieux gants d'Uppercuit sont accrochés trop haut, et ses souvenirs aussi. Un soir, contre le Champ-Pignon, on l'a compté dix. Il se demande encore s'il est vraiment resté si longtemps par terre.",
+      "offre": [
+        "> Qu'est-ce que tu regardes, là-haut ?",
+        "Mes GANTS ! (Il attend la fin des applaudissements. Il n'y en a pas.) Raccrochés il y a vingt ans, contre le Champ-Pignon. Je tombe. Je me relève. J'entends « dix ». Et c'est fini.",
+        "> Tu étais resté longtemps par terre ?",
+        "Le temps de voir une étoile. Une petite. (Il remue sa sauce.) J'aimerais le refaire une fois, mon crochet du gauche. Mais les Coffres-forts-en-gueule ont pris mon échelle, et ils ne rendent rien.",
+        "> Je vais leur parler, à ces coffres.", "> Tu es très bien en cuisine."
+      ],
+      "tot": "Tu n'es pas encore dans la bonne catégorie ! (Il te tâte le bras.) Mange. C'est l'entraîneur qui parle.",
+      "encours": "Neuvième reprise ! La casserole mène aux points ! (Il s'éponge avec le torchon.) Elle a une très belle garde.",
+      "etapes": [
+        { "faire": "tuer coffre-fort-en-gueule x3", "texte": "Trois Coffres-forts-en-gueule ont avalé l'échelle, barreau par barreau. Les convaincre d'ouvrir. Ils vont dire non, et toute la galerie va l'entendre." },
+        { "faire": "parler anna-lyse", "texte": "Quelqu'un a tout entendu, le soir du grand combat : Anna Lyse, au Goutte-à-Goût. Lui demander combien de temps Uppercuit est resté par terre.",
+          "dit": [
+            "Le grand combat ? (Ploc.) On l'entendait d'ici. Il est tombé juste après une goutte. (Ploc.) Boum. Je m'en souviens, ça l'a fait trembler.",
+            "> Et l'arbitre a compté jusqu'à dix.",
+            "Oui. (Ploc.) Avant la suivante.",
+            "> Il y a combien de temps, entre deux gouttes ?",
+            "Six secondes. Depuis mille… (Elle rentre la langue. Elle ne l'avait jamais fait.) Oh. Dix secondes, en six secondes. Personne ne m'avait posé la question.",
+            "> Qui le payait, cet arbitre ?",
+            "Le champignon. (Ploc. Elle l'a manquée. Elle regarde la petite tache, par terre.) Va vite le lui dire. Vingt ans, ça fait beaucoup de gouttes.",
+            "> (Courir.)"
+          ] },
+        { "faire": "parler uppercuit", "texte": "Retourner voir Uppercuit. Il a son échelle, il a ses gants, et il n'ose pas les mettre. Lui dire ce que la goutte a compté.",
+          "dit": [
+            "(Les gants sont sur la table, à côté du persil.) Alors ? Je suis resté combien ?",
+            ">! Dix secondes. Désolé. | Bon. (Il remue la sauce. Il la remue encore. Elle est prête depuis longtemps.) Dix, c'est dix. | (Non. Lui dire la vérité.)",
+            "> Moins de six. L'arbitre a triché.",
+            "Moins de six ? (Il s'assied sur l'échelle.) Vingt ans que je m'endors en me disant : « Relève-toi plus vite. » … Je m'étais relevé à temps.",
+            "> Alors, ce crochet ?",
+            "(Il enfile les gants. Il salue. Il arme du gauche. C'est magnifique. Ça part, ça siffle, et ça s'arrête à un cheveu de la casserole.) … Elle déborde.",
+            "> Vas-y. Tu as les mains qu'il faut.",
+            "(Il la soulève, à deux gants. Il ne se brûle pas. Il regarde ses mains, et il comprend.) Et par abandon du feu… VAINQUEUR… LE VELOUTÉ !",
+            "> (Applaudir. À toi tout seul, tu fais une foule.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 157,
+      "resume": "Une clé manque au trousseau de Souris-d'Agneau, la toute petite, celle du garde-manger. Il y a des miettes jusqu'à la Cave qui se Rebiffe. Il y a aussi de la musique.",
+      "offre": [
+        "> Tu recomptes tes clés ?",
+        "Neuf cent quatre-vingt-dix-neuf. (Elle recompte. C'est le même nombre, en plus sévère.) Il manque la toute petite. Celle du garde-manger.",
+        "> On te l'a volée ?",
+        "Des souris. (Elle te regarde, pour voir si tu ris.) Il y a des miettes jusqu'à la Cave qui se Rebiffe. Et de la musique. Moi, je ne quitte pas mes portes. Va voir. Tu me diras… s'il y a du monde.",
+        "> Je suis les miettes.", "> (Rire.)"
+      ],
+      "tot": "(La lanterne monte. La lanterne redescend.) Pas encore.",
+      "encours": "Et ma clé ? (Un temps.) Et la musique, elle est bien ? C'est pour le rapport.",
+      "etapes": [
+        { "faire": "parler souriceau", "texte": "Suivre les miettes jusqu'à la Cave qui se Rebiffe. Il y en a une tous les dix pas, avec une petite flèche à la craie. Pour un vol, c'est très bien organisé.",
+          "dit": [
+            "(Derrière les tonneaux, quarante souris dansent la bourrée. Un tout petit, debout sur une caisse, garde l'entrée.) C'est pour le bal ? Il faut une invitation.",
+            "> Je cherche une petite clé.",
+            "Celle du buffet ? Elle était dans l'enveloppe ! (Il déplie une carte.) « Bal des souris. Quand le chat n'est pas là. Venez nombreux. Signé : S. d'A. »",
+            "> Souris-d'Agneau organise le bal ?",
+            "Tous les ans ! Les lampions, l'accordéon, la liste des danses ! (Il baisse la voix.) Elle n'est jamais venue. Elle dit qu'il faut bien que quelqu'un garde les portes.",
+            "> Et le chat, c'est qui ?",
+            "Ben… (Il regarde ses pattes.) C'est elle.",
+            "> (Remonter les miettes, dans l'autre sens.)"
+          ] },
+        { "faire": "parler souris-d-agneau", "texte": "Rue des Sosie-ssons, Souris-d'Agneau attend ton rapport, très droite. Son pied gauche bat la mesure.",
+          "dit": [
+            "(Elle ne parle pas de la clé.) Il y avait du monde ?",
+            "> Quarante. Il manquait quelqu'un.",
+            "(La lanterne tremble un peu.) J'ai mille clés, une rue et un fromage. Quand on est une souris, et qu'on vous confie un fromage, on ne va pas danser.",
+            "> Alors confie-les-moi. Le temps d'une chanson.",
+            "(Elle te regarde. C'est très long. Tu ne ris pas. Elle décroche son trousseau et le pose dans tes mains. Il est plus lourd qu'elle.) … Je reviens tout de suite.",
+            "> (Garder les portes. Écouter, au loin.)",
+            "(Une chanson. Deux. Neuf. Elle revient, la laine de travers, une miette dans les moustaches. Elle voit que tu l'as vue.) C'est du pain.",
+            "> (Rendre les clés. Ne pas rire. Elle, si.)"
+          ] }
+      ]
+    },
+    {
+      "titre": "Un sou vaillant", "donneur": "penny", "niveau": 158,
+      "resume": "Penny-Cilline est une toute petite moisissure, avec un prénom, et une pièce bien à elle. La pièce est tombée dans le Gouffre Financier. Penny n'achetait rien avec. Elle dormait dessus.",
+      "offre": [
+        "> Qu'est-ce que tu serres comme ça ?",
+        "(Rien. Elle te montre. Puis elle dessine dans la poussière : un petit rond, un grand trou, une goutte. La goutte, c'est elle qui l'a faite, sans le vouloir.)",
+        "> Ta pièce est tombée dans le Gouffre ?",
+        "(Elle dit oui de tout son corps. Derrière elle, il y a une montagne d'or. Tu lui tends une pièce, au hasard. Elle la renifle, et elle te la rend, très poliment.)",
+        "> Je vais chercher la tienne.", "> Elles se valent toutes, non ?"
+      ],
+      "tot": "(Elle dessine le grand trou. À côté, elle te dessine. Tout petit. Elle préfère que tu attendes.)",
+      "encours": "(Elle a dessiné une pièce dans la poussière, et elle s'est couchée dessus. Elle ne dort pas.)",
+      "etapes": [
+        { "faire": "parler jacques-cumule", "texte": "Au Gouffre Financier, Jacques Cumule ramasse tout ce qui tombe, et ne jette rien. Il doit bien avoir une pièce. Il risque même d'en avoir plusieurs.",
+          "dit": [
+            "Une pièce ? J'en ai quatre mille. (Il ouvre une armoire. Ça brille jusqu'au plafond.) Prends la tienne. Mais une seule. Ça peut resservir.",
+            ">! La plus brillante. | Celle-là, personne ne l'a jamais tenue. Regarde comme elle est fière. | (La reposer. Chercher encore.)",
+            "> La plus usée.",
+            ">! La plus grosse. | C'est un couvercle. (Il te le reprend.) Et je m'en sers. | (S'excuser. Chercher encore.)",
+            "(Il la tourne sous la lampe. Il n'y a presque plus de dessin. Sur la tranche, un peu de duvet bleu.) … Ça, ce n'est pas d'avoir payé. C'est d'avoir été serrée très fort, tous les soirs.",
+            "> Elle a une petite place vide, là-haut.",
+            "(Il la souffle, il la frotte à sa manche. Il a du mal à la lâcher.) Trente ans que je garde tout, au cas où. C'est la première qui ressert. … Alors, ça marche.",
+            "> Merci, Jacques. {donner piece-a-dormir}"
+          ] },
+        { "faire": "rapporter piece-a-dormir a penny", "texte": "Rapporter la pièce à Penny-Cilline, dans la Chambre-Forte-en-Goût. Elle ne vaut presque plus rien. La tenir à deux mains quand même.",
+          "dit": [
+            "(Elle la renifle. Elle la retourne. Elle referme ses bras en rond, et cette fois, il y a quelque chose dedans.)",
+            "> (Attendre qu'elle s'endorme. Partir sans bruit.)",
+            "(Un pas. Deux pas. Derrière toi, une pièce roule. Elle s'arrête quand tu t'arrêtes. Elle roule encore.)",
+            "> (Te retourner.)",
+            "(Elle pousse son sou devant elle, de toutes ses forces, jusqu'à ton sabot. Puis elle referme les bras : un autour de la pièce, un autour de ta cheville.)",
+            "> (Repartir à trois, en comptant le sou.) {donner penny-cilline}"
+          ] }
+      ]
+    }
+  ],
+  "succes": { "liberee": "Le gnon de la fin", "bestiaire": "Tous dans le même coffre", "cartes": "Au bon endroit, au bon moisi", "panoplie": "Habillé pour le casse-croûte", "quetes": "Les bons comtés font les bons amis" }
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "massif-centrale.liberee",
+    "nom": "À bon chat, bon Rat-Co",
+    "categorie": "monde",
+    "texte": "Libère la zone « Le Massif-Centrale ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "massif-centrale" }
+  },
+  {
+    "id": "massif-centrale.bestiaire",
+    "nom": "Poids lourds et petites bêtes",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « Le Massif-Centrale », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "rond-point-virgule",
+        "transpalettosaure",
+        "neon-neandertal",
+        "semoule-remorque",
+        "cone-glace",
+        "cerf-veau-lent",
+        "rat-co"
+      ]
+    }
+  },
+  {
+    "id": "massif-centrale.defi-1",
+    "nom": "Deux, ça va",
+    "categorie": "donjon",
+    "texte": "Ne laisse jamais trois Rats-bais debout en même temps.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "rat-yons", "defi": "deux-ca-va" }
+  },
+  {
+    "id": "massif-centrale.defi-2",
+    "nom": "Rien à rafler",
+    "categorie": "donjon",
+    "texte": "Gagne sans subir une seule Rat-fle.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "rat-yons", "defi": "rien-a-rafler" }
+  },
+  {
+    "id": "massif-centrale.defi-3",
+    "nom": "Jusqu'au dernier grain",
+    "categorie": "donjon",
+    "texte": "Gagne sans laisser un seul sac de Blé dans ses joues.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "rat-yons", "defi": "jusqu-au-dernier-grain" }
+  },
+  {
+    "id": "massif-centrale.cartes",
+    "nom": "Toutes directions",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Le Massif-Centrale ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "massif-centrale.plat-du-detour",
+        "massif-centrale.col-roule",
+        "massif-centrale.ceinture-et-bretelles",
+        "massif-centrale.rond-point-d-interrogation",
+        "massif-centrale.chaine-des-prix",
+        "massif-centrale.centrale-a-chats",
+        "massif-centrale.dernier-kilometre",
+        "massif-centrale.pic-des-ventes",
+        "massif-centrale.toit-et-moi"
+      ]
+    }
+  },
+  {
+    "id": "massif-centrale.panoplie",
+    "nom": "Chat-pardé des oreilles aux pattes",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Chat-pardeur.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-chat-pardeur" }
+  },
+  {
+    "id": "massif-centrale.chapitre",
+    "nom": "La première sortie",
+    "categorie": "quete",
+    "texte": "Termine « Chat alors ! ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "chat-alors" }
+  }
+]

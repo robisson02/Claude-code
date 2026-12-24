@@ -1,0 +1,142 @@
+[
+  {
+    "id": "champ-pignon",
+    "nom": "Le Champ-Pignon",
+    "zone": "caves-de-roquefort-knox",
+    "niveaux": [160, 160],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "champignon",
+    "multiplicateurs": { "victuailles": 5, "degats": 2.5 },
+    "cm": 9,
+    "pas": 4,
+    "ouverture": 1,
+    "rideau": 1,
+    "fauxFuyant": 0.5,
+    "conservation": { "C": 15, "T": -10 },
+    "sorts": [
+      {
+        "id": "champ-pignon.direct-eclair",
+        "nom": "Direct éclair",
+        "niveau": 1,
+        "element": "C",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1 }],
+        "texte": "Un direct du droit, livré en un éclair. Les frais de port sont pour toi.",
+        "icone": "etincelle"
+      },
+      {
+        "id": "champ-pignon.volee-de-spores",
+        "nom": "Volée de spores",
+        "niveau": 1,
+        "element": "C",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 6, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "croix", "taille": 1 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.8 }],
+        "texte": "Il éternue des prospectus. Ça pique les yeux, et l'offre est déjà finie.",
+        "icone": "etincelle"
+      },
+      {
+        "id": "champ-pignon.dans-les-cordes",
+        "nom": "Dans les cordes",
+        "niveau": 1,
+        "element": "C",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 3,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.7 }, { "type": "pousse", "cases": 2 }],
+        "texte": "Il t'envoie deux cases plus loin. Les cordes sont en option.",
+        "priorite": 1.5,
+        "icone": "charge"
+      }
+    ],
+    "butin": [
+      { "objet": "gant-de-veloute", "taux": 100, "n": [2, 3] },
+      { "objet": "casque-a-gnons", "taux": 12 },
+      { "objet": "peignoir-en-velours-cotelette", "taux": 12 },
+      { "objet": "le-poing-final", "taux": 12 },
+      { "objet": "poele-a-marrons", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "champ-pignon",
+    "taille": 2.5,
+    "repliques": [
+      "J'ai pignon sur rue, pignon sur cave, et bientôt gnon sur toi.",
+      "Au tapis ? Parfait, j'ouvre une boutique de tapis.",
+      "On remet les gants, et on remet ça !"
+    ],
+    "texte": "Il veut une boutique à chaque coin de cave, et il est sûr que la prochaine marchera. Sur le ring, il n'a jamais perdu : c'est lui qui paie l'arbitre.",
+    "mecanique": "champ-pignon",
+    "titre": "Champion toutes caves confondues",
+    "affiche": "champ-pignon",
+    "gardes": [{ "monstre": "cepe-tique", "n": [0, 1, 1, 2] }, { "monstre": "mimolette-mitraillette", "n": [0, 1, 1, 2] }],
+    "phases": [
+      {
+        "nom": "Premier round",
+        "annonce": "Il enfile ses gants, et il cherche déjà des locaux !",
+        "texte": "Une spore-boutique ouvre à la manche suivante : casse-la, ou coupe son fil blanc. Ouverte, une boutique le soigne, et elle le relève une fois quand il tombe."
+      },
+      {
+        "nom": "Deuxième round",
+        "annonce": "Il crache son protège-dents : cette fois, il ouvre une chaîne !",
+        "texte": "En brigade, il plante une boutique de plus à chaque fois. Ferme-les toutes avant de le mettre au tapis : chaque boutique ouverte le remet debout."
+      }
+    ],
+    "conseils": [
+      "À côté du fil blanc d'une boutique, coupe-le pour 2 CM : elle disparaît, et plus rien ne pousse dans ce coin. Un sort Terroir le coupe de loin.",
+      "Avant le coup final, compte les boutiques ouvertes. Chacune le relève une fois, avec 10 % de ses Victuailles : ferme-les d'abord.",
+      "Il arme le poing ? Va à trois cases de lui, ou lève ta garde pour 2 CM. Et si une boutique est dans la zone rouge, il la démolit lui-même."
+    ],
+    "defis": [
+      {
+        "id": "ferme-avant-d-ouvrir",
+        "nom": "Fermé avant d'ouvrir",
+        "texte": "Pas une spore-boutique n'a le temps d'ouvrir. Celles du début ne comptent pas.",
+        "condition": { "type": "mecanique", "cle": "aucune-ouverture" }
+      },
+      {
+        "id": "avant-la-cloche",
+        "nom": "Avant la cloche",
+        "texte": "Gagne en dix manches au plus : au-delà, on compte les points.",
+        "condition": { "type": "manches", "max": 10 }
+      },
+      {
+        "id": "sauve-par-le-gong",
+        "nom": "Sauvé par le gong",
+        "texte": "Aucun artisan n'encaisse les trois coups d'un même Champi-Gnon.",
+        "condition": { "type": "mecanique", "cle": "sans-gnon" }
+      }
+    ]
+  }
+]

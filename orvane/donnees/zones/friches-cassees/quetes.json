@@ -1,0 +1,185 @@
+[
+  {
+    "id": "emballe-c-est-pese",
+    "nom": "Emballé, c'est pesé",
+    "type": "principale",
+    "zone": "friches-cassees",
+    "niveau": 177,
+    "donneur": "mere-fermeboutique",
+    "prealables": [{ "type": "quete", "quete": "defendre-son-bifteck", "etat": "faite" }],
+    "resume": "Une grande boîte passe la nuit dans les Friches, et elle emballe tout ce qui pousse. Elle a peur que ça s'abîme. Mère Fermeboutique, elle, a surtout peur que ça s'ennuie.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Parking aux Prunes, cinq arbres sont sous carton, ficelés comme des rôtis. Les déballer, et chasser deux Chariognards qui attendent les restes.",
+        "objectifs": [
+          { "type": "visiter", "carte": "friches-cassees.parking-aux-prunes" },
+          { "type": "tuer", "monstre": "chariognard", "n": 2 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "À La Grande Surface, une boîte appelle au secours, très poliment. L'ouvrir. Ouvrir celle qui est dedans.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-friches-cassees" }],
+        "dialogue": "emballe-c-est-pese.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Au Dernier Rayon, relever un Rideau-d'Enfer. Derrière, une flèche montre le haut. La suivante montre un autre haut. Les suivre toutes les deux, en penchant la tête.",
+        "objectifs": [
+          { "type": "visiter", "carte": "friches-cassees.dernier-rayon" },
+          { "type": "tuer", "monstre": "rideau-d-enfer", "n": 1 }
+        ]
+      },
+      {
+        "id": "e4",
+        "texte": "Au Dernier Rayon, tout le monde s'est assis, et tout le monde se tait. Demander pourquoi à Anne Once. Tout bas.",
+        "objectifs": [{ "type": "parler", "pnj": "anne-once" }],
+        "dialogue": "emballe-c-est-pese.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Au Retour-à-l'Emballeur, prendre un numéro et attendre son tour. Puis monter la Clé en kit de Guy Chet, sans qu'il reste une seule vis.",
+        "objectifs": [{ "type": "parler", "pnj": "guy-chet" }],
+        "dialogue": "emballe-c-est-pese.e5"
+      },
+      {
+        "id": "e6",
+        "texte": "Entrer dans la Boîte dans la Boîte, et éplucher le Contenant jusqu'à la dernière couche. Doucement, sur la fin : quelqu'un attend depuis vingt ans qu'on ouvre.",
+        "objectifs": [{ "type": "donjon", "donjon": "boite-dans-la-boite" }]
+      },
+      {
+        "id": "e7",
+        "texte": "Retourne voir Mère Fermeboutique.",
+        "objectifs": [{ "type": "parler", "pnj": "mere-fermeboutique" }],
+        "dialogue": "emballe-c-est-pese.e7"
+      }
+    ],
+    "recompenses": {
+      "xp": 990900,
+      "ble": 23750,
+      "choix": [
+        { "objet": "casquette-plate-forme", "n": 1 },
+        { "objet": "capsule-temporelle", "n": 1 },
+        { "objet": "sabots-roule-ma-poule", "n": 1 }
+      ]
+    },
+    "chapitre": 25
+  },
+  {
+    "id": "j-enseigne-tu-enseignes",
+    "nom": "J'enseigne, tu enseignes",
+    "type": "secondaire",
+    "zone": "friches-cassees",
+    "niveau": 178,
+    "donneur": "jean-seigne",
+    "prealables": [],
+    "resume": "Jean Seigne veut rallumer la Nature-Morte, mais il a oublié la couleur des pommes. Rapporte-lui un vrai fruit de chaque saison, et tiens l'échelle pendant qu'il hésite.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Terrain Vague-à-l'Âme, une très vieille Fantomate garde quatre cageots. Elle ne donne ses fruits qu'à ceux qui les reconnaissent. Les yeux fermés.",
+        "objectifs": [{ "type": "parler", "pnj": "vieille-fantomate" }],
+        "dialogue": "j-enseigne-tu-enseignes.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Rapporter le panier à Jean Seigne, et tenir l'échelle pendant qu'il hésite. Prévoir l'après-midi.",
+        "objectifs": [{ "type": "rapporter", "objet": "panier-des-quatre-saisons", "n": 1, "a": "jean-seigne" }],
+        "dialogue": "j-enseigne-tu-enseignes.e2"
+      }
+    ],
+    "recompenses": { "xp": 270250, "ble": 6450, "objets": [{ "objet": "pain-toufle", "n": 3 }] }
+  },
+  {
+    "id": "la-liste-de-courses",
+    "nom": "La liste de courses",
+    "type": "secondaire",
+    "zone": "friches-cassees",
+    "niveau": 177,
+    "donneur": "ade-zif",
+    "prealables": [],
+    "resume": "Un Revenant-des-Courses cherche sa voiture depuis vingt ans, et ses surgelés commencent à s'inquiéter. Retrouve sa place au Parking aux Prunes et lis-lui sa liste jusqu'au bout : il ne lui manquait que le beurre.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Plein de Vide, interroger le Poteau-Feu : il a vu passer tout le monde. Poireau, c'est oui. Bœuf, c'est non. Carotte, c'est délicat.",
+        "objectifs": [{ "type": "parler", "pnj": "poteau-feu" }],
+        "dialogue": "la-liste-de-courses.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Au Parking aux Prunes, lire sa liste au Revenant. Jusqu'au bout, cette fois. Personne n'est jamais allé plus loin que les poireaux.",
+        "objectifs": [{ "type": "parler", "pnj": "le-revenant" }],
+        "dialogue": "la-liste-de-courses.e2"
+      }
+    ],
+    "recompenses": { "xp": 270250, "ble": 6450, "objets": [{ "objet": "veloute-de-feu-vert", "n": 2 }] }
+  },
+  {
+    "id": "compter-pour-des-prunes",
+    "nom": "Compter pour des prunes",
+    "type": "secondaire",
+    "zone": "friches-cassees",
+    "niveau": 180,
+    "donneur": "mere-fermeboutique",
+    "prealables": [],
+    "resume": "Mère Fermeboutique a reçu douze amendes pour stationnement prolongé de carottes. Fais-les sauter, ou fais-les mijoter : elle veut bien en tirer de la confiture.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Fond-de-Commerce, faire sortir deux Arête-toi de la bassine à confiture. Ils soutiennent que c'est un arrêt de bus.",
+        "objectifs": [
+          { "type": "visiter", "carte": "friches-cassees.fond-de-commerce" },
+          { "type": "tuer", "monstre": "arete-toi", "n": 2 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Au Parking aux Prunes, relire les douze amendes devant celui qui les a écrites. Rester debout : assis, c'est du stationnement.",
+        "objectifs": [{ "type": "parler", "pnj": "vieux-prunier" }],
+        "dialogue": "compter-pour-des-prunes.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter les prunes à Mère Fermeboutique, et trancher la question : sautées, ou mijotées ?",
+        "objectifs": [{ "type": "rapporter", "objet": "prunes-sans-rancune", "n": 1, "a": "mere-fermeboutique" }],
+        "dialogue": "compter-pour-des-prunes.e3"
+      }
+    ],
+    "recompenses": { "xp": 270250, "ble": 6450, "objets": [{ "objet": "radis-moi-tout", "n": 2 }] }
+  },
+  {
+    "id": "tirer-le-diable-par-la-queue",
+    "nom": "Tirer le diable par la queue",
+    "type": "secondaire",
+    "zone": "friches-cassees",
+    "niveau": 181,
+    "donneur": "ari-vage",
+    "prealables": [],
+    "resume": "Ari Vage attend un camion depuis vingt ans. Son diable, lui, s'est lassé : il est parti sans bon de sortie. Pour l'attraper, il faut quelque chose à porter, et trois bons coups de queue.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Pour appâter un diable, il faut une caisse. Deux Liches-Lorraines sont assises sur la dernière. Les faire se lever, puis passer au Terrain Vague-à-l'Âme : il y a des traces de roues.",
+        "objectifs": [
+          { "type": "visiter", "carte": "friches-cassees.terrain-vague-a-l-ame" },
+          { "type": "tuer", "monstre": "liche-lorraine", "n": 2 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Derrière Le Dernier Rayon, poser la caisse bien en vue, et tirer le diable par la queue. Trois fois. Rester sur le côté.",
+        "objectifs": [{ "type": "parler", "pnj": "le-diable" }],
+        "dialogue": "tirer-le-diable-par-la-queue.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Ramener la caisse et le diable à La Galère-Marchande. Marcher derrière. Au passage, lire l'étiquette de la caisse.",
+        "objectifs": [{ "type": "parler", "pnj": "ari-vage" }],
+        "dialogue": "tirer-le-diable-par-la-queue.e3"
+      }
+    ],
+    "recompenses": { "xp": 270250, "ble": 6450, "objets": [{ "objet": "pain-toufle", "n": 3 }] }
+  }
+]

@@ -1,0 +1,1386 @@
+[
+  {
+    "id": "en-avoir-gros-sur-la-patate.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il arrive par la gauche, tout essoufflé, un câble sur l'épaule.) Bonjour ! C'est la neuvième croisée que je traverse, et c'est la plus jolie !",
+        "reponses": [{ "texte": "C'est neuf fois la même.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Impossible : dans les huit autres, tu n'y étais pas. (Il salue les patates.) Elles, si. Il y en a trois à chaque fois. Quelle famille nombreuse !",
+        "reponses": [{ "texte": "Et ce câble ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Celui de l'Élé-Clair ! Je le suis depuis les Caves. Il est encore tiède. (Le câble fait neuf fois le tour de la colonne.) Pour un éclair, il ne va pas très droit.",
+        "reponses": [
+          { "texte": "Tu tournes en rond.", "vers": "dit-3-non-1" },
+          { "texte": "Tu as essayé à gauche ?", "vers": "dit-4" }
+        ]
+      },
+      {
+        "id": "dit-4",
+        "texte": "À GAUCHE ? (Il regarde à gauche. Il n'avait jamais regardé à gauche.) … On peut ? J'ai croisé un poisson, en bas, qui ne savait pas non plus. J'avais laissé rouler trois patates dans son canal. Il s'est arrêté devant, tout perdu, avec le dos qui dépassait.",
+        "reponses": [{ "texte": "Il t'a parlé ?", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "Il m'a dit qu'ici, c'était comme là-bas. Alors je vais voir là-bas ! À la côte ! Tout droit, cette fois. (Il part. Tout droit. « Oh, pardon ! » C'était un mur.)",
+        "reponses": [{ "texte": "(Dérouler le câble. Il plonge tout droit, sous la terre.)" }]
+      },
+      {
+        "id": "dit-3-non-1",
+        "texte": "En rond ? Pas du tout. À droite. Je tourne toujours à droite.",
+        "reponses": [{ "texte": "(Respirer un grand coup.)", "vers": "dit-3" }]
+      }
+    ]
+  },
+  {
+    "id": "en-avoir-gros-sur-la-patate.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Mille niches, mille patates, mille chuchotements.) « Tu dors ? » « Non. Et toi ? » « Non. Et toi ? » Ça monte jusqu'en haut du mur, ça redescend, et ça n'a aucune raison de finir.",
+        "reponses": [
+          { "texte": "(Raconter une histoire.)", "vers": "dit-non-1" },
+          { "texte": "(Crier : « Au lit ! »)", "vers": "dit-non-2" },
+          { "texte": "(Commencer par la première.) Bonne nuit.", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Elle ferme un œil. Elle en a six. Elle les ferme tous.) … Bonne nuit, toi.",
+        "reponses": [{ "texte": "Bonne nuit. Bonne nuit. Bonne nuit.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Tu remontes le mur, niche après niche. Deux cents. Cinq cents. À sept cents, la vague passe, là-dessous. Personne ne bouge. À neuf cents, tu bâilles.)",
+        "reponses": [{ "texte": "Bonne nuit. Bonne n…", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Tu rouvres un œil. Tu es dans une niche. On t'a mis une petite couverture en toile de jute. Contre ton oreille, une toute petite voix dit aux autres : « Chut. Ça y est. Ça dort. »)",
+        "reponses": [{ "texte": "(Dormir encore un peu.)" }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Elles écoutent jusqu'au bout, dans un silence parfait. Puis mille petites voix, très réveillées : « Une autre ! »)",
+        "reponses": [{ "texte": "(Trouver moins passionnant.)", "vers": "dit" }]
+      },
+      {
+        "id": "dit-non-2",
+        "texte": "(Elles y sont déjà. Elles n'en sortent jamais. Elles te regardent avec beaucoup de gentillesse.)",
+        "reponses": [{ "texte": "(S'excuser. Tout bas.)", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "en-avoir-gros-sur-la-patate.e4",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Trente ans que je la repasse. Regarde : pas un pli. (Elle consulte l'eau.) … Et maintenant, chut. C'est dans une minute.",
+        "reponses": [{ "texte": "(Se taire.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Une goutte. Rien. Encore rien. Puis un grand dos doré glisse sous la table, sans se presser. La Nappe fait un pli. Un seul, bien net, du nord au sud.)",
+        "reponses": [{ "texte": "C'est lui ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Toutes les sept minutes, au même endroit. Je repasse. Il repasse. Je repasse. (Elle repasse.) Il a pris le pli. Et ces plis-là, ça ne part pas au fer.",
+        "reponses": [{ "texte": "Il n'a jamais changé ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Une fois. Un matin, il s'est arrêté, juste là. Il a regardé de l'autre côté. Longtemps. Moi, je tenais mon fer en l'air. … Et puis il a refait son pli.",
+        "reponses": [{ "texte": "Il a eu peur ?", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "Il tremblait de partout. (Pour la première fois, elle laisse le pli où il est.) On ne tremble pas comme ça pour une chose dont on n'a pas envie. … File. Il te reste six minutes.",
+        "reponses": [{ "texte": "(Courir. Sans faire de vagues.)" }]
+      }
+    ]
+  },
+  {
+    "id": "en-avoir-gros-sur-la-patate.e5",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Monte ! Assieds-toi ! Écope ! (Sa barque est une passoire. Ce n'est pas une façon de parler. Il y a le manche.)",
+        "reponses": [{ "texte": "Il me faudrait une Clé-psydre.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Pour la Porte-à-Flots ? J'en ai une ! Sous le banc ! (Écope !) Le banc est sous l'eau !",
+        "reponses": [
+          { "texte": "(Écoper plus vite.)", "vers": "dit-2-non-1" },
+          { "texte": "(Soulever la barque hors de l'eau.)", "vers": "dit-3" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Elle se vide toute seule, en deux secondes. C'est une passoire.) … (Passe-Purée regarde la barque. Il regarde son seau.) Vingt ans. Vingt ans que j'écope.",
+        "reponses": [{ "texte": "Et la clé ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Elle est sous le banc, au sec. Ploc. Ploc.) Elle goutte, c'est normal : elle ouvre tant qu'il en reste. Vite ! On remet à l'eau ! Rame !",
+        "reponses": [{ "texte": "(Écoper, par politesse.)", "actions": [{ "type": "donner", "objet": "cle-psydre", "n": 1 }] }]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "(L'eau descend d'un doigt. Par les trous, il en revient deux. Tu as fait de gros progrès en écopage.)",
+        "reponses": [{ "texte": "(Regarder la passoire. Réfléchir.)", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "en-avoir-gros-sur-la-patate.e7",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Les lanternes sont revenues. Une bleue. Une de travers. Une qui cligne de l'œil. Croquette-Mort est debout sous la dernière, sa montre à la main. On n'entend pas une vague.)",
+        "reponses": [{ "texte": "Regarde. Voilà le boulanger.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il passe, son sel sous le bras, comme tous les matins. Il salue. Il fait trois pas. Il s'arrête sous la lanterne de travers.) « … Mais c'est CHEZ MOI, ici ! »",
+        "reponses": [{ "texte": "(Regarder Croquette-Mort.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Sa lèvre tremble. Il regarde sa montre : ce n'est pas le jour. Il se mord la joue. Et ça part. Un rire énorme, qui fait le tour des galeries, qui revient, et qui le reprend au passage.)",
+        "reponses": [{ "texte": "Chut ! Les patates !", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Mille patates rient aussi. Il se fend la pomme. Dans le mur, il y en a une qui se fend pour de bon. Au milieu, un petit zigzag de porcelaine blanche. Il crépite.)",
+        "reponses": [{ "texte": "(Le prendre. Ça pique un peu les doigts.)", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "La Fève de l'Éclair… (Il s'essuie les yeux. Il ne pense plus du tout à chuchoter.) L'éclair, ça ne tombe jamais deux fois au même endroit. Elle attendait quelqu'un qui ne fasse pas comme la veille.",
+        "reponses": [{ "texte": "Et l'an prochain, tu ris quel jour ?", "vers": "dit-6" }]
+      },
+      {
+        "id": "dit-6",
+        "texte": "(Il ouvre sa montre. Il la regarde un moment. Il la referme.) … On verra bien.",
+        "reponses": [
+          {
+            "texte": "(Rire aussi. Un peu moins fort.)",
+            "actions": [{ "type": "terminer-quete", "quete": "en-avoir-gros-sur-la-patate" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "le-trone-a-trois-pieds.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Elle t'a raconté le concours. (Elle retord son chignon, un tour de trop.) Une voix partout. (Tout bas.) … Moi, j'ai voté pour elle.",
+        "reponses": [{ "texte": "Pour ELLE ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Elle a un port de tête, mon chou ! Ne le lui répète pas. (Elle réfléchit.) Mais alors, l'autre voix… (Elle range trois endives. Elle les range encore.)",
+        "reponses": [{ "texte": "Tu le veux vraiment, ce trône ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Je suis debout depuis cinq heures du matin. Je veux une CHAISE. (Elle regarde à gauche. Elle regarde à droite.) Germain dit que pour s'asseoir, rien ne vaut un cul-de-sac.",
+        "reponses": [{ "texte": "… Il n'a pas tort." }]
+      }
+    ]
+  },
+  {
+    "id": "le-trone-a-trois-pieds.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Un mur. Il soupire.) Vas-y. Dis-le. « Oh, zut, un mur. » Et puis demi-tour. Vous faites tous pareil.",
+        "reponses": [
+          { "texte": "Oh, zut, un mur.", "vers": "dit-non-1" },
+          { "texte": "Bonjour. C'est toi que je viens voir.", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "… Moi ? (Il se redresse. C'est long, un mur qui se redresse.) EXPRÈS ? D'habitude, on vient voir ce qu'il y a derrière.",
+        "reponses": [{ "texte": "Et qu'est-ce qu'il y a, derrière ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Un jeu de dames. Je joue contre l'autre côté. Il gagne toujours. (Il se penche, il chuchote.) Que puis-je faire pour toi ?",
+        "reponses": [{ "texte": "Il me faudrait un de tes sacs. C'est pour une reine.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Un sac à MOI ? Sous une REINE ? (Tout le mur se pousse du coude.) Prends celui du milieu. C'est le plus moelleux.",
+        "reponses": [{ "texte": "Je repasserai te voir.", "actions": [{ "type": "donner", "objet": "pouf-de-terre", "n": 1 }] }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "Voilà. (Un peu de terre tombe.) Vingt ans de métier, et pas un bonjour.",
+        "reponses": [{ "texte": "(Faire demi-tour. Revenir. Recommencer.)", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "le-trone-a-trois-pieds.e3",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "pouf-de-terre" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(La Duchesse a traversé la place. Les voilà côte à côte, très droites, le chignon en l'air.) Puisque tu es là, tranche. Laquelle ?",
+        "reponses": [
+          { "texte": "(Montrer la Dauphine.)", "vers": "dit-non-1" },
+          { "texte": "(Montrer la Duchesse.)", "vers": "dit-non-2" },
+          { "texte": "(Poser le sac.)", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Pouf. Deux fauteuils, deux cousines. Elles regardent le trône. Elles regardent le pouf. Elles se jettent toutes les deux sur le pouf.)",
+        "reponses": [{ "texte": "Il reste un trône.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Il est très beau. (Elle s'enfonce. Trois récoltes qu'elle ne s'était pas assise.) … Nous sommes serrées, cousine. « Affreusement », dit la Duchesse. (Aucune des deux ne bouge.)",
+        "reponses": [
+          {
+            "texte": "(S'asseoir sur le trône. Pencher.)",
+            "actions": [{ "type": "terminer-quete", "quete": "le-trone-a-trois-pieds" }]
+          }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(La Dauphine rosit. « Ah, tu vois ! », dit la Duchesse, enchantée. « Jamais de la vie ! », dit la Dauphine. Et ça repart, dans l'autre sens.)",
+        "reponses": [{ "texte": "(Annuler le vote.)", "vers": "dit" }]
+      },
+      {
+        "id": "dit-non-2",
+        "texte": "(« Nous l'avions BIEN DIT ! », s'écrie la Dauphine. « Tu avais voté pour moi ? », dit la Duchesse. Elles se regardent. Puis elles se redisputent, très émues.)",
+        "reponses": [{ "texte": "(Annuler le vote.)", "vers": "dit" }]
+      },
+      {
+        "id": "attend",
+        "texte": "Et sur quoi est-ce que nous nous asseyons ? Sur ta parole ?",
+        "reponses": [{ "texte": "J'y retourne." }]
+      }
+    ]
+  },
+  {
+    "id": "passer-la-patate-chaude.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Nous ne portons rien. (Tu tends la Patate. Elle la prend : c'est un réflexe.) … Nous portons quelque chose. Cela fait TIC.",
+        "reponses": [{ "texte": "Passe-la !", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(La Dauphine la passe à la Duchesse. La Duchesse la passe à Croquette-Mort. Croquette-Mort lui dit « chut », et la passe au boulanger, qui passait. Le boulanger te la tend, très poliment : « C'est à vous, je crois ? »)",
+        "reponses": [{ "texte": "… Merci.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Tic. Tic. Elle ne te regarde pas. Elle cherche déjà des yeux qui sera le suivant.)",
+        "reponses": [{ "texte": "(Courir.)" }]
+      }
+    ]
+  },
+  {
+    "id": "passer-la-patate-chaude.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Elle s'enfonce dans les épluchures. Tic. Tic. Elle te regarde partir. Elle ne dit rien : elle connaît la suite.)",
+        "reponses": [
+          { "texte": "(S'éloigner encore.)", "vers": "dit-non-1" },
+          { "texte": "(Revenir. La reprendre.)", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Un tour. Tic. … Deux tours. Tic. Elle ferme les yeux très fort. Toi aussi.)",
+        "reponses": [{ "texte": "(Ne pas la lâcher.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Trois tours. … Tu rouvres un œil. La mèche s'est éteinte. Elle dort, la bouche ouverte, un germe autour de ton pouce. Elle est tiède. Juste tiède.)",
+        "reponses": [{ "texte": "(Rentrer. Par le chemin le plus long.)" }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Tic. Tic. Elle se tourne vers le mur, pour ne pas t'éclabousser.)",
+        "reponses": [{ "texte": "(S'arrêter.)", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "passer-la-patate-chaude.e4",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Alors ? Elle a sauté ? (Il est caché derrière l'établi. On voit son chapeau.)",
+        "reponses": [{ "texte": "Elle dort.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il s'approche. Il la regarde de tout près.) Ce germe, derrière l'oreille… Cette fossette… (Il devient tout pâle.) Mais… c'est ma COUSINE !",
+        "reponses": [{ "texte": "Personne ne l'avait gardée plus d'un tour.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il la prend. Il la cale au creux de son bras, et il ne bouge plus du tout.) … On n'a jamais dit un tour de quoi.",
+        "reponses": [
+          {
+            "texte": "(Souffler la lampe de l'établi.)",
+            "actions": [{ "type": "terminer-quete", "quete": "passer-la-patate-chaude" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mene-en-bateau.e1",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "bouchon-de-puree", "n": 4 } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il étale. Il lisse. Il compte.) Cent cinq. Cent six. Cent sept. (Plus une goutte. Il regarde son seau. Il regarde ses mains.) … Qu'est-ce que je fais, maintenant ?",
+        "reponses": [{ "texte": "Il en reste un.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "C'est par celui-là que grand-mère regardait les écrevisses. Tous les soirs, à plat ventre. Et moi après elle. (Il approche le pouce.) Si je le laisse, ça prend l'eau. Si je le bouche… elles vont se demander.",
+        "reponses": [{ "texte": "Je vais leur poser la question." }]
+      },
+      {
+        "id": "attend",
+        "texte": "Quatre bouchons ! Avec trois, je coule ! J'ai déjà essayé avec trois !",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "patacombes.guichet" }] },
+          { "texte": "Je m'en occupe." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mene-en-bateau.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Elle est énorme, et vissée à son caillou. Elle se dévisse d'un quart de tour, pour mieux te voir.) Le trou rond ? Sous la barque ? Avec l'œil dedans ?",
+        "reponses": [{ "texte": "C'est l'œil de Passe-Purée.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Avant, c'était un œil plus doux, avec une moitié de lunettes. (Un quart de tour.) La pauvre dame s'ennuyait. Alors, tous les soirs, on montait lui faire un petit spectacle.",
+        "reponses": [{ "texte": "Mais… c'est elle qui venait vous voir.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Elle se visse. Elle se dévisse.) Soixante ans qu'on se tient compagnie. Et personne n'a jamais su qui rendait service à qui.",
+        "reponses": [{ "texte": "Il se demande s'il doit le boucher.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Tout le fond de l'eau s'arrête de bouger.) … Dis-lui qu'il y a une nouvelle danse, ce soir. Avec une vis sans fin. (Un quart de tour.) C'est un peu long, mais c'est très beau.",
+        "reponses": [{ "texte": "(Promettre un œil. À l'heure.)" }]
+      }
+    ]
+  },
+  {
+    "id": "mene-en-bateau.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Alors ? Je bouche ?",
+        "reponses": [{ "texte": "Ce soir, elles dansent. C'est pour toi.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Pour… (Il se jette à plat ventre. Il colle son œil au trou. On ne voit plus que ses bottes.) Elles y sont TOUTES ! Il y en a une qui VISSE !",
+        "reponses": [{ "texte": "Ça prend un peu l'eau.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Un petit jet, tout droit. Sans quitter le trou de l'œil, il glisse son seau dessous. Ploc. Ploc. Il pousse un long soupir d'aise.) Ah. Je ne savais plus quoi faire de mes mains.",
+        "reponses": [
+          { "texte": "(Attendre l'entracte pour écoper.)", "actions": [{ "type": "terminer-quete", "quete": "mene-en-bateau" }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chacun-son-tour.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "QUATRE MILLE HUIT CENT S… (Cric, crac.) Personne. (Il coche une case.) C'est comme ça toute la journée. Les gens ne savent plus attendre.",
+        "reponses": [{ "texte": "Elles attendent. Elles n'entendent que la moitié.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "La m… (Cric.) Comment ? (Il regarde dans son cornet. Il en retire une frite. Il souffle dedans. La ligne devient très claire.) … Ah. Elle est là depuis quand, celle-là ?",
+        "reponses": [{ "texte": "Alors ? Gratin, ou soupe ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il ouvre un registre énorme. Il tourne une page. Il en tourne cent. On entend croustiller son front.) C'est écrit : « Leur demander. » … Quelqu'un leur a demandé ?",
+        "reponses": [{ "texte": "J'y vais. Et garde la frite." }]
+      }
+    ]
+  },
+  {
+    "id": "chacun-son-tour.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "C'est à nous ! (Elles se redressent, elles se recoiffent le germe.) Gratin, ou soupe ? Dis-le vite. On prendra ce qu'on nous donnera.",
+        "reponses": [
+          { "texte": "Gratin !", "vers": "dit-non-1" },
+          { "texte": "Soupe !", "vers": "dit-non-2" },
+          { "texte": "Et vous, vous aimeriez quoi ?", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(On entendrait germer.) … NOUS ? « Le gratin ! », dit la première. « Il n'y a que du beau monde ! » « La soupe », dit la deuxième, tout bas. « J'ai toujours eu un peu froid. »",
+        "reponses": [{ "texte": "Et toi, la troisième ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Elle regarde son ticket. Elle regarde le sol : de la bonne terre, bien noire, bien fraîche.) … On a le droit de pousser ?",
+        "reponses": [{ "texte": "(Creuser un petit trou.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Elle s'installe. Elle se borde, jusque sous le nez. Elle ferme les yeux, et elle les rouvre aussitôt, ravie.) Repasse au printemps. On sera douze.",
+        "reponses": [
+          {
+            "texte": "(Planter le ticket à côté. Bien droit.)",
+            "actions": [{ "type": "terminer-quete", "quete": "chacun-son-tour" }]
+          }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "Bien. (Elles font oui de la tête, toutes les trois. Il y en a deux qui le font moins fort.)",
+        "reponses": [{ "texte": "(Regarder mieux.)", "vers": "dit" }]
+      },
+      {
+        "id": "dit-non-2",
+        "texte": "Très bien. (Un silence.) C'est très bien, la soupe. (Une seule a l'air de le penser.)",
+        "reponses": [{ "texte": "(Regarder mieux.)", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "croquette-mort.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "patacombes" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Il y a mille patates qui dorment, là-derrière. (Il baisse encore la voix.) Enfin, qui dormaient. Quelque chose tourne, tout en bas. Ça fait des vagues. Et à chaque tour, ça range.",
+        "reponses": [{ "texte": "Ça range quoi ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "(Il lève sa lanterne. Quatre arches. Quatre fois la même.) Il y avait une lanterne bleue. Une de travers. Une qui clignait de l'œil. Il les a faites toutes pareilles. C'est plus pratique, paraît-il.",
+        "reponses": [{ "texte": "Et ça ne l'est pas ?", "vers": "offre-3" }]
+      },
+      {
+        "id": "offre-3",
+        "texte": "Mardi, le boulanger est parti chercher du sel. Il passe devant chez lui tous les matins. (Tout bas.) Il me salue. Il croit que c'est une autre porte.",
+        "reponses": [{ "texte": "… On a le droit de rire ?", "vers": "offre-4" }]
+      },
+      {
+        "id": "offre-4",
+        "texte": "Toi, oui. Moi, c'est une fois par an, à date fixe. (Il regarde sa montre.) Ce n'est pas aujourd'hui. (Il te tend une craie.) Marque les galeries. Toutes. Et ne fais pas de bruit en écrivant.",
+        "reponses": [
+          {
+            "texte": "(Prendre la craie, sans bruit.)",
+            "actions": [{ "type": "accepter-quete", "quete": "en-avoir-gros-sur-la-patate" }]
+          },
+          { "texte": "(Remonter, sans bruit.)" }
+        ]
+      },
+      {
+        "id": "plus-tard",
+        "texte": "(Tout bas.) Pas encore. Tu marches trop fort. Reviens quand tu pèseras davantage, et qu'on t'entendra moins. (Après « Pignon sur cave », Les Caves de Roquefort-Knox.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "(Tout bas.) Pas encore. Tu marches trop fort. Reviens quand tu pèseras davantage, et qu'on t'entendra moins. (Au niveau 158.)",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "À date fixe. On prévient les voisins, on décroche les lampes. (Tout bas.) L'an dernier, une feuille est tombée.",
+        "reponses": [{ "texte": "Et alors ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Il n'y a pas d'arbre, ici. (Sa lèvre tremble. Il la rattrape de justesse.) … Non. Pas aujourd'hui.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(S'en aller sur la pointe des sabots.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "La queue, la vague, le reflet. La queue derrière lui, la vague sur les bords, le reflet devant. (Il compte sur sa montre.) Toujours dans cet ordre. S'il se trompait une seule fois, il en serait malade.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(S'en aller sur la pointe des sabots.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Pourquoi parles-tu si bas ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "jamais" },
+                { "type": "niveau", "min": 158 },
+                { "type": "quete", "quete": "pignon-sur-cave", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi parles-tu si bas ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "pignon-sur-cave", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi parles-tu si bas ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "jamais" },
+                { "type": "quete", "quete": "pignon-sur-cave", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 158 } }
+              ]
+            }
+          },
+          { "texte": "Tu ris vraiment une fois par an ?", "vers": "bavardage-1" },
+          { "texte": "Qu'est-ce qui tourne, en bas ?", "vers": "bavardage-2" },
+          { "texte": "(S'en aller sur la pointe des sabots.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "(Tout bas.) J'ai compté : ce matin, le boulanger est passé trois fois. À la troisième, il m'a trouvé un air de famille avec moi-même.",
+        "reponses": [
+          { "texte": "Tu ris vraiment une fois par an ?", "vers": "bavardage-1" },
+          { "texte": "Qu'est-ce qui tourne, en bas ?", "vers": "bavardage-2" },
+          { "texte": "(S'en aller sur la pointe des sabots.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "(Tout bas.) Je règle ma montre sur le poisson. Il passe quand ça lui chante. Depuis, je suis en retard partout. (Sa lèvre tremble.) C'est délicieux.",
+        "reponses": [
+          {
+            "texte": "Pourquoi parles-tu si bas ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "jamais" },
+                { "type": "niveau", "min": 158 },
+                { "type": "quete", "quete": "pignon-sur-cave", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi parles-tu si bas ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "pignon-sur-cave", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi parles-tu si bas ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "jamais" },
+                { "type": "quete", "quete": "pignon-sur-cave", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 158 } }
+              ]
+            }
+          },
+          { "texte": "Tu ris vraiment une fois par an ?", "vers": "bavardage-1" },
+          { "texte": "Qu'est-ce qui tourne, en bas ?", "vers": "bavardage-2" },
+          { "texte": "(S'en aller sur la pointe des sabots.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Tout bas.) Baisse la voix. Encore. … Là. Maintenant, je ne t'entends plus, c'est parfait.",
+        "reponses": [
+          {
+            "texte": "Pourquoi parles-tu si bas ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "jamais" },
+                { "type": "niveau", "min": 158 },
+                { "type": "quete", "quete": "pignon-sur-cave", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi parles-tu si bas ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "pignon-sur-cave", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi parles-tu si bas ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "jamais" },
+                { "type": "quete", "quete": "pignon-sur-cave", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 158 } }
+              ]
+            }
+          },
+          { "texte": "Tu ris vraiment une fois par an ?", "vers": "bavardage-1" },
+          { "texte": "Qu'est-ce qui tourne, en bas ?", "vers": "bavardage-2" },
+          { "texte": "(S'en aller sur la pointe des sabots.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "la-dauphine.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "le-trone-a-trois-pieds", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "patacombes" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Une reine s'assied sur un trône, ou pas du tout. (Au milieu de la place, un fauteuil. Il a trois pieds. Il penche.) Or notre cousine la Duchesse veut le même.",
+        "reponses": [{ "texte": "Et si vous le partagiez ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Un trône ? En DEUX ? (Ses genoux tremblent.) Nous avons organisé un concours : le plus beau chignon l'emporte. Tout le monde a voté. Une voix partout.",
+        "reponses": [
+          { "texte": "Je vais trouver autre chose.", "actions": [{ "type": "accepter-quete", "quete": "le-trone-a-trois-pieds" }] },
+          { "texte": "Tout le monde, c'était vous deux ?" }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Nous te recevrons plus tard. Attendre, c'est ce que nous faisons de mieux. (Au niveau 159.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "De tout ceci. (Un grand geste. Son chignon met du temps à suivre.) Nous avons déjà nos sujets.",
+        "reponses": [{ "texte": "Qui ça ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "L'humidité. Le manque de place. Et notre cousine. Nous pouvons en parler des heures.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Une révérence. Ton sac se vide par terre.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "Pourquoi restes-tu debout ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-trone-a-trois-pieds", "etat": "jamais" },
+                { "type": "niveau", "min": 159 }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi restes-tu debout ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-trone-a-trois-pieds", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 159 } }
+              ]
+            }
+          },
+          { "texte": "De quoi seras-tu reine ?", "vers": "bavardage-1" },
+          { "texte": "(Une révérence. Ton sac se vide par terre.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Nous sommes parfaitement bien debout. (Elle change de jambe.) Nous étions un peu moins bien sur l'autre.",
+        "reponses": [
+          { "texte": "De quoi seras-tu reine ?", "vers": "bavardage-1" },
+          { "texte": "(Une révérence. Ton sac se vide par terre.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Nous avons enfin eu notre couronne ! (Elle s'essuie le coin de la bouche.) Elle sortait du four.",
+        "reponses": [
+          {
+            "texte": "Pourquoi restes-tu debout ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-trone-a-trois-pieds", "etat": "jamais" },
+                { "type": "niveau", "min": 159 }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi restes-tu debout ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-trone-a-trois-pieds", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 159 } }
+              ]
+            }
+          },
+          { "texte": "De quoi seras-tu reine ?", "vers": "bavardage-1" },
+          { "texte": "(Une révérence. Ton sac se vide par terre.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Nous attendons notre couronne. (Elle est ronde, elle est dorée, et elle gonfle encore un peu.) Elle ne devrait plus tarder. Trois récoltes, ce n'est rien.",
+        "reponses": [
+          {
+            "texte": "Pourquoi restes-tu debout ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-trone-a-trois-pieds", "etat": "jamais" },
+                { "type": "niveau", "min": 159 }
+              ]
+            }
+          },
+          {
+            "texte": "Pourquoi restes-tu debout ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-trone-a-trois-pieds", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 159 } }
+              ]
+            }
+          },
+          { "texte": "De quoi seras-tu reine ?", "vers": "bavardage-1" },
+          { "texte": "(Une révérence. Ton sac se vide par terre.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "la-duchesse.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "patacombes" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Les endives. Les champignons. Les rumeurs. (Elle baisse la voix.) Les rumeurs, c'est ce qui part le mieux.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Payer. En chuchotant.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "patacombes.etal" }] },
+          { "texte": "Qu'est-ce qui pousse, dans le noir ?", "vers": "bavardage-1" },
+          { "texte": "(Payer. En chuchotant.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Avec toutes ces lanternes, on peut LIRE mes prix ! (Elle est rouge jusqu'au chignon.) Moi qui les chuchotais. … Remarque, on ne m'a jamais autant acheté.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "patacombes.etal" }] },
+          { "texte": "Qu'est-ce qui pousse, dans le noir ?", "vers": "bavardage-1" },
+          { "texte": "(Payer. En chuchotant.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Elle retord son chignon. Il penche. Elle le retord.) Touche, mon chou, c'est tout frais. Pour le prix… (Elle regarde à gauche. Elle regarde à droite.) … approche.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "patacombes.etal" }] },
+          { "texte": "Qu'est-ce qui pousse, dans le noir ?", "vers": "bavardage-1" },
+          { "texte": "(Payer. En chuchotant.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cousin-germain.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "passer-la-patate-chaude", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "patacombes" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Cousin ! Tends les mains ! (Elle est toute petite, toute rouge, et elle fait « tic ».) On me l'a livrée par erreur. Elle a déjà fait le tour du village. Personne ne la garde plus d'un tour : après, elle saute !",
+        "reponses": [{ "texte": "Et pourquoi moi ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Tu as tendu les mains. (Il a déjà reculé.) J'ai une idée qui germe : aux Épluchettes, c'est tout mou. Tu la poses, tu cours, elle saute, elle rebondit. Personne n'a rien.",
+        "reponses": [
+          { "texte": "Vite, vite, vite !", "actions": [{ "type": "accepter-quete", "quete": "passer-la-patate-chaude" }] },
+          { "texte": "(Remettre les mains dans les poches.)" }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "J'ai une idée pour toi, cousin, mais elle est encore verte. (Au niveau 161.)",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Tu as des yeux ? Moi aussi ! Tu as des pieds ? Moi aussi ! (Il te serre très fort la main.) Je ne vois pas ce qu'il te faut de plus.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "À la prochaine, cousin." }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Elle germe ! (Il attend, le nez en l'air. Toi aussi.) … Rouler des patates dans son canal. Un bon tas, à quatre pas devant son nez. Il ne saura pas le contourner : ce n'est pas dans son programme.",
+        "reponses": [{ "texte": "C'est tout ?", "vers": "bavardage-2-2" }]
+      },
+      {
+        "id": "bavardage-2-2",
+        "texte": "C'est l'avantage de la patate, cousin. Une seule, et ça cale.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "À la prochaine, cousin." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Qu'est-ce qui fume, derrière toi ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "passer-la-patate-chaude", "etat": "jamais" },
+                { "type": "niveau", "min": 161 }
+              ]
+            }
+          },
+          {
+            "texte": "Qu'est-ce qui fume, derrière toi ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "passer-la-patate-chaude", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 161 } }
+              ]
+            }
+          },
+          { "texte": "Je peux utiliser l'établi ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          { "texte": "On est vraiment cousins ?", "vers": "bavardage-1" },
+          { "texte": "Une idée, pour le gros poisson ?", "vers": "bavardage-2" },
+          { "texte": "À la prochaine, cousin." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Tu ne l'as pas gardée, au moins ? Montre tes mains. … De l'autre côté.",
+        "reponses": [
+          { "texte": "Je peux utiliser l'établi ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          { "texte": "On est vraiment cousins ?", "vers": "bavardage-1" },
+          { "texte": "Une idée, pour le gros poisson ?", "vers": "bavardage-2" },
+          { "texte": "À la prochaine, cousin." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "C'est moi qui ai fait les lanternes ! Aucune n'est pareille ! (Il en montre une, à quatre pieds, avec un dossier.) Celle-là, c'était parti pour être une chaise.",
+        "reponses": [
+          {
+            "texte": "Qu'est-ce qui fume, derrière toi ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "passer-la-patate-chaude", "etat": "jamais" },
+                { "type": "niveau", "min": 161 }
+              ]
+            }
+          },
+          {
+            "texte": "Qu'est-ce qui fume, derrière toi ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "passer-la-patate-chaude", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 161 } }
+              ]
+            }
+          },
+          { "texte": "Je peux utiliser l'établi ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          { "texte": "On est vraiment cousins ?", "vers": "bavardage-1" },
+          { "texte": "Une idée, pour le gros poisson ?", "vers": "bavardage-2" },
+          { "texte": "À la prochaine, cousin." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Cousin ! On est forcément cousins, en creusant un peu. (Il se gratte derrière l'oreille.) Attends, j'ai une idée qui pousse. … Non. C'est une feuille.",
+        "reponses": [
+          {
+            "texte": "Qu'est-ce qui fume, derrière toi ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "passer-la-patate-chaude", "etat": "jamais" },
+                { "type": "niveau", "min": 161 }
+              ]
+            }
+          },
+          {
+            "texte": "Qu'est-ce qui fume, derrière toi ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "passer-la-patate-chaude", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 161 } }
+              ]
+            }
+          },
+          { "texte": "Je peux utiliser l'établi ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          { "texte": "On est vraiment cousins ?", "vers": "bavardage-1" },
+          { "texte": "Une idée, pour le gros poisson ?", "vers": "bavardage-2" },
+          { "texte": "À la prochaine, cousin." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "passe-puree.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "mene-en-bateau", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "patacombes" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Cent huit ! Écope ! (Il rame d'une main, il vide de l'autre.) Elle me vient de ma grand-mère. On m'en a proposé une neuve, sans trous. Et par où est-ce qu'on REGARDE, dans une barque sans trous ?",
+        "reponses": [{ "texte": "On pourrait en boucher quelques-uns.", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Les… (Le seau reste en l'air.) … Avec de la purée ? De la bien tassée ? Les Haches-Parmentier en sont pleines ! Mais cent sept, pas plus. Le dernier, je le garde.",
+        "reponses": [
+          { "texte": "Cent sept. C'est noté.", "actions": [{ "type": "accepter-quete", "quete": "mene-en-bateau" }] },
+          { "texte": "(Écoper une minute, et filer.)" }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Pas le temps ! Plus tard ! Écope ! (Au niveau 160.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      { "id": "bavardage-1", "texte": "Oui.", "reponses": [{ "texte": "Pardon ?", "vers": "bavardage-1-2" }] },
+      {
+        "id": "bavardage-1-2",
+        "texte": "C'est le Quai-ce-que-c'est !",
+        "reponses": [{ "texte": "C'est ce que je te demande !", "vers": "bavardage-1-3" }]
+      },
+      {
+        "id": "bavardage-1-3",
+        "texte": "C'est ce que je te réponds ! (Il écope, à bout de souffle.) Avant, c'était le Quai Tout Court. On perdait moins de temps.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Rendre le seau. Plein.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "De face, j'y ai cassé trois rames : c'est de l'or. De dos, c'est du beurre ! Passe derrière lui ! (L'eau lui arrive aux genoux.) Et finis ton tour au sec, sinon le courant t'emporte. Écope !",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Rendre le seau. Plein.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Ta barque a des trous.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "mene-en-bateau", "etat": "jamais" },
+                { "type": "niveau", "min": 160 },
+                { "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Ta barque a des trous.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "mene-en-bateau", "etat": "jamais" },
+                { "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 160 } }
+              ]
+            }
+          },
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "patacombes.guichet" }] },
+          { "texte": "Qu'est-ce que c'est, ici ?", "vers": "bavardage-1" },
+          { "texte": "Et le gros poisson ?", "vers": "bavardage-2" },
+          { "texte": "(Rendre le seau. Plein.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Les trous, je les recompte tous les matins. (Il compte sur ses doigts, avec son seau.) On n'est pas à l'abri d'une bonne surprise.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "patacombes.guichet" }] },
+          { "texte": "Qu'est-ce que c'est, ici ?", "vers": "bavardage-1" },
+          { "texte": "Et le gros poisson ?", "vers": "bavardage-2" },
+          { "texte": "(Rendre le seau. Plein.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Il tourne dans l'AUTRE sens ! Je pars à gauche, j'arrive à droite ! (Il vide son seau, ravi.) Vingt ans que je traverse, et je découvre l'autre rive !",
+        "reponses": [
+          {
+            "texte": "Ta barque a des trous.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "mene-en-bateau", "etat": "jamais" },
+                { "type": "niveau", "min": 160 },
+                { "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Ta barque a des trous.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "mene-en-bateau", "etat": "jamais" },
+                { "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 160 } }
+              ]
+            }
+          },
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "patacombes.guichet" }] },
+          { "texte": "Qu'est-ce que c'est, ici ?", "vers": "bavardage-1" },
+          { "texte": "Et le gros poisson ?", "vers": "bavardage-2" },
+          { "texte": "(Rendre le seau. Plein.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Bonjour ! Écope ! (Il rame. Il vide. Il te tend un seau.) On fera les présentations au sec !",
+        "reponses": [
+          {
+            "texte": "Ta barque a des trous.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "mene-en-bateau", "etat": "jamais" },
+                { "type": "niveau", "min": 160 },
+                { "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Ta barque a des trous.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "mene-en-bateau", "etat": "jamais" },
+                { "type": "quete", "quete": "en-avoir-gros-sur-la-patate", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 160 } }
+              ]
+            }
+          },
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "patacombes.guichet" }] },
+          { "texte": "Qu'est-ce que c'est, ici ?", "vers": "bavardage-1" },
+          { "texte": "Et le gros poisson ?", "vers": "bavardage-2" },
+          { "texte": "(Rendre le seau. Plein.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compagnon-du-tour-patacombes.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "Bonjour ! Encore un nouveau visage !", "reponses": [{ "texte": "Bonne journée !" }] }]
+  },
+  {
+    "id": "mille-patates.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "patacombes" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "libere",
+        "texte": "(Mille petits ronflements. Un œil s'ouvre, tout en haut. Il te reconnaît. Il se referme.)",
+        "reponses": [{ "texte": "(Refermer la porte. Il n'y a pas de porte. Faire comme si.)" }]
+      },
+      {
+        "id": "accueil",
+        "texte": "« Tu dors ? » « Non. Et toi ? » « Non. Et toi ? »",
+        "reponses": [{ "texte": "(Refermer la porte. Il n'y a pas de porte. Faire comme si.)" }]
+      }
+    ]
+  },
+  {
+    "id": "amy-don.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "patacombes" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Jamais. (Elle s'assied, toute droite. Elle se relève, toute droite.) Petite, je suis tombée dans la bassine d'empois. On m'a mise à sécher debout.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Je sors sans faire de plis." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [{ "texte": "Tu ne plies jamais ?", "vers": "bavardage-1" }, { "texte": "Je sors sans faire de plis." }]
+      },
+      {
+        "id": "libere",
+        "texte": "Il passe où il veut, maintenant. (La Nappe est froissée de partout. Elle a posé son fer.) Je me suis dit : c'est du lin. Le lin, ça se porte froissé.",
+        "reponses": [{ "texte": "Tu ne plies jamais ?", "vers": "bavardage-1" }, { "texte": "Je sors sans faire de plis." }]
+      },
+      {
+        "id": "accueil",
+        "texte": "N'approche pas tes manches. (Elle est très droite. Elle passe un fer sur l'eau, et l'eau se tient tranquille.) C'est de l'eau de source. Ça marque.",
+        "reponses": [{ "texte": "Tu ne plies jamais ?", "vers": "bavardage-1" }, { "texte": "Je sors sans faire de plis." }]
+      }
+    ]
+  },
+  {
+    "id": "mur-vexe.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "patacombes" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "On ne se parle plus. Ils ont des portes. (Un silence de mur.) Ça se croit ouvert.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Je ne fais que passer. … Non. Pardon." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          { "texte": "Tu connais les autres murs ?", "vers": "bavardage-1" },
+          { "texte": "Je ne fais que passer. … Non. Pardon." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "On m'a accroché une lanterne ! Les gens arrivent, ils disent : « Oh ! Un mur ! » (Un peu de terre tombe. C'est l'émotion.) Et ils RESTENT.",
+        "reponses": [
+          { "texte": "Tu connais les autres murs ?", "vers": "bavardage-1" },
+          { "texte": "Je ne fais que passer. … Non. Pardon." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Un mur. Il fait semblant de ne pas t'avoir vu.)",
+        "reponses": [
+          { "texte": "Tu connais les autres murs ?", "vers": "bavardage-1" },
+          { "texte": "Je ne fais que passer. … Non. Pardon." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doyenne.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Un quart de tour vers toi. Elle attend la suite.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      }
+    ]
+  },
+  {
+    "id": "petite-chaude.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "(Tic. Tic.)", "reponses": [{ "texte": "Je file." }] }]
+  },
+  {
+    "id": "trois-patates.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "chacun-son-tour", "etat": "encours" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Notre tour ! (Elles lèvent leurs tickets.) On va nous dire si c'est gratin, ou si c'est soupe. On est prêtes. On s'est lavées.",
+        "reponses": [{ "texte": "Et ça fait longtemps ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "(La première montre son germe. Il fait deux fois le tour de la salle.) Une voix appelle, de temps en temps. Mais ça grésille : « Quatre mille huit cent s… » Six ? Sept ? Dans le doute, on n'ose pas.",
+        "reponses": [
+          { "texte": "Je vais voir qui appelle.", "actions": [{ "type": "accepter-quete", "quete": "chacun-son-tour" }] },
+          { "texte": "Moi, j'ai le numéro quatre." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Prends un ticket. (Sur le tien, il est écrit : « Plus tard ».) (Au niveau 162.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "encours",
+        "texte": "On n'a pas bougé. On a eu un peu envie, mais on n'a pas bougé.",
+        "reponses": [{ "texte": "Pas encore. Je crois." }]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Trois patates, en rang, un ticket chacune. Elles se tiennent très bien.) C'est à nous ?",
+        "reponses": [
+          {
+            "texte": "Vous attendez quoi ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "chacun-son-tour", "etat": "jamais" }, { "type": "niveau", "min": 162 }]
+            }
+          },
+          {
+            "texte": "Vous attendez quoi ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "chacun-son-tour", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 162 } }
+              ]
+            }
+          },
+          { "texte": "Pas encore. Je crois." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "prepose.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "patacombes" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "libere",
+        "texte": "Plus une seule vague ! Fini, le grésillement ! (Il prend son élan.) QUATRE MILLE HUIT CENT S… (Cric.) … Ah. Ce n'était pas la vague.",
+        "reponses": [{ "texte": "Au rev… (Cric.)" }]
+      },
+      {
+        "id": "accueil",
+        "texte": "QUATRE MILLE HUIT CENT S… (Cric, crac.) Suivant ! (Il n'y a pas de suivant.) Tu te rends compte ? Toute la jour… (Cric.)",
+        "reponses": [{ "texte": "Au rev… (Cric.)" }]
+      }
+    ]
+  },
+  {
+    "id": "mere-fournil-patacombes.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "(Quatre doigts repliés. Elle regarde le pouce, longtemps. Elle le replie.) Cinq.",
+        "reponses": [{ "texte": "Ça fait un poing.", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "(Elle regarde ce poing. Il ne lui va pas du tout. Alors elle le rouvre, et elle te prend la main.)",
+        "reponses": [{ "texte": "… Et maintenant, la porte ?", "vers": "bavardage-1-3" }]
+      },
+      {
+        "id": "bavardage-1-3",
+        "texte": "Elle est loin encore. Et derrière, il y a quelqu'un. (Elle reprend sa main, pour beurrer.) Il a froid, lui aussi. … Mange. C'est la deuxième.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Rester encore une marche ou deux.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [{ "texte": "Tu as compté ?", "vers": "bavardage-1" }, { "texte": "(Rester encore une marche ou deux.)" }]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Elle est assise sur la dernière marche de l'escalier. À côté d'elle, un torchon, bien étalé.) Assieds-toi. Mange. J'ai gardé la marche.",
+        "reponses": [{ "texte": "Tu as compté ?", "vers": "bavardage-1" }, { "texte": "(Rester encore une marche ou deux.)" }]
+      }
+    ]
+  }
+]

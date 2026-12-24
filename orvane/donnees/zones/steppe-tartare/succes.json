@@ -1,0 +1,90 @@
+[
+  {
+    "id": "steppe-tartare.liberee",
+    "nom": "Rien ne va plus, tout va bien",
+    "categorie": "monde",
+    "texte": "Libère la zone « La Steppe-Tartare ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "steppe-tartare" }
+  },
+  {
+    "id": "steppe-tartare.bestiaire",
+    "nom": "Cru et approuvé",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « La Steppe-Tartare », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "capricorne",
+        "cheval-de-frisee",
+        "tarte-arentule",
+        "loup-des-steaks",
+        "corni-chien",
+        "oeuf-a-cheval",
+        "casse-rhino"
+      ]
+    }
+  },
+  {
+    "id": "steppe-tartare.defi-1",
+    "nom": "Rocher, 3 ; rhino, 0",
+    "categorie": "donjon",
+    "texte": "Le Casse-Rhino s'assomme trois fois contre un rocher ou un gros lot.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "salle-des-jeux-concours", "defi": "rocher-3-rhino-0" }
+  },
+  {
+    "id": "steppe-tartare.defi-2",
+    "nom": "Olé !",
+    "categorie": "donjon",
+    "texte": "Aucun artisan n'est touché par une charge.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "salle-des-jeux-concours", "defi": "ole" }
+  },
+  {
+    "id": "steppe-tartare.defi-3",
+    "nom": "Pas touche aux cailloux",
+    "categorie": "donjon",
+    "texte": "Un seul rocher cassé au plus pendant tout le combat. Les gros lots ne comptent pas.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "salle-des-jeux-concours", "defi": "pas-touche-aux-cailloux" }
+  },
+  {
+    "id": "steppe-tartare.cartes",
+    "nom": "Steppe par steppe",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « La Steppe-Tartare ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "steppe-tartare.collines-du-hache-menu",
+        "steppe-tartare.concours-de-circonstances",
+        "steppe-tartare.capre-horn",
+        "steppe-tartare.samarviande",
+        "steppe-tartare.oeuf-au-plat-pays",
+        "steppe-tartare.mouillettes-levees",
+        "steppe-tartare.route-de-la-sauce",
+        "steppe-tartare.oulan-batavia",
+        "steppe-tartare.hautes-herbes-de-provence"
+      ]
+    }
+  },
+  {
+    "id": "steppe-tartare.panoplie",
+    "nom": "Tenue de horde",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie de la Horde-d'Œuvre.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-horde-d-oeuvre" }
+  },
+  {
+    "id": "steppe-tartare.chapitre",
+    "nom": "Qui perd dîne",
+    "categorie": "quete",
+    "texte": "Termine « Qui l'eût cru ? ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "qui-l-eut-cru" }
+  }
+]

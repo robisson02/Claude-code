@@ -1,0 +1,25 @@
+[
+  {
+    "id": "friches-cassees.etal",
+    "nom": "L'étal d'Adé Zif",
+    "articles": [
+      { "objet": "pain-des-grands-chemins" },
+      { "objet": "pain-forteresse" },
+      { "objet": "bisque-bisque-rage" },
+      { "objet": "retour-au-four" },
+      { "objet": "pain-toufle" },
+      { "objet": "veloute-de-feu-vert" },
+      { "objet": "radis-moi-tout" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "friches-cassees.guichet",
+    "nom": "Le guichet de Guy Chet",
+    "articles": [{ "objet": "cle-en-kit" }],
+    "rachete": ["ressource"]
+  }
+]
