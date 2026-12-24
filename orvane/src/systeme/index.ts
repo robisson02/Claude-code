@@ -29,6 +29,7 @@ import { gagnerXp, progresNiveau } from './niveaux';
 import { betesPour, croissance, friandisesPour, nourrir } from './elevage';
 import { compter, creerObjets, estBete, marquerVus, objet, prixObjet, qualiteJet, retirerObjet, statsObjet, tirerObjet } from './objets';
 import { coutPoints, placerPoint, pointsPossibles, repartir, reprendrePoints } from './points';
+import { accrocher, decrocher, enfiler, pateresDe, portemanteau } from './portemanteau';
 import { preparerCombat } from './preparation';
 import {
   abandonnerQuete, accepterQuete, empechementQuete, marqueurPnj, progression, quetesARendre, quetesEnCours, quetesPour, quetesProposees, suivreQuete, terminerQuete
@@ -64,6 +65,7 @@ const enPlus = {
   caracteristiquesAvec, progresNiveau, coutPoints, pointsPossibles, repasDe,
   choisirSort, choisirSorts, elementJoue, raisonVerrou, aiguisagePour, coupDOutilDe, coupPour, barre, rangerBarre, objetsDeCombat,
   creerObjets, recevoir, marquerVus, equiperMeilleur, prioritesConseillees, apercuAssaisonnement, texteEpice,
+  portemanteau, accrocher, decrocher, enfiler, pateresDe,
   nourrir, croissance, friandisesPour, betesPour, estBete,
   niveauMetier, progresMetier, coupDoeil, xpRecette, xpFabrication, tenue, paliersTenue,
   prixDeRachat, deposerBle, reprendreBle, prixConseille, retirerAnnonce, articlesDuComptoir,

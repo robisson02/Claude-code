@@ -102,6 +102,8 @@ du code, voir `ARCHITECTURE.md`.
   classe et sa déclinaison : un CM de moins, plus de Rayon, une relance plus courte, un lancer de plus par tour, plus de force, plus besoin de voir la cible. Ce
   changement se paie sur les autres valeurs de la pièce (`poidsDuChangement` dans `outils/lib/budget.ts`), aux trois quarts de son budget au plus. Deux pièces qui
   changent le même sort s'ajoutent.
+- **Le portemanteau** : quatre patères par artisan, dans le Sac. Chacune garde une tenue entière (pièces, points et sorts) ; un toucher l'enfile. Une pièce gardée
+  n'est jamais vendue sans qu'on le demande.
 - **Panoplies** : 2 pièces donnent un premier bonus, puis chaque pièce un de plus ; la panoplie complète vaut environ 25 % du budget
   de ses pièces. Une panoplie par zone (6 pièces), une panoplie de boss par donjon (3 pièces et un outil), une panoplie par
   classe (niveaux 50 et 150), une tenue par métier de récolte ou d'artisanat (§6.3). Noms en jeux de mots (panoplie du Grumeau, du Pré-Salé, du Faubourguignon…).

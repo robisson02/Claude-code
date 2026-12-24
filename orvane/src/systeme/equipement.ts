@@ -263,19 +263,24 @@ export function meilleurEquipement(artisan: Artisan, voulues?: Partial<Record<Ca
   return pieces(e).map(([emplacement, o]) => ({ emplacement, uid: o.uid }));
 }
 
-/** Porte l'ensemble conseillé d'un seul geste. */
-export function equiperMeilleur(artisan: Artisan, priorites?: Partial<Record<CaracObjet, number>>): Resultat & { changes: number } {
-  const choix = meilleurEquipement(artisan, priorites);
+/** Change toute la tenue d'un seul geste : ce qui n'est pas choisi revient au sac. `avant` : ce qui change en même temps (les points). Rend le nombre de pièces nouvelles. */
+export function poserTenue(artisan: Artisan, choix: readonly { emplacement: Emplacement; uid: string }[], avant: () => void = () => {}): number {
   const nouvelles = choix.filter(c => artisan.equipement[c.emplacement]?.uid !== c.uid && !porte(artisan)(c.uid));
-  if (!nouvelles.length) return { ok: true, changes: 0 };
-  return grouper('equipement', () => {
+  grouper('equipement', () => {
     const victuailles = garderVictuailles(artisan), tout = new Map([...pieces(artisan.equipement).map(([, o]) => o), ...artisan.sac].map(o => [o.uid, o]));
     const garde = new Set(choix.map(c => c.uid));
+    avant();
     for (const [p, o] of pieces(artisan.equipement)) { delete artisan.equipement[p]; if (!garde.has(o.uid)) ranger(artisan.sac, o); }
     for (const c of choix) artisan.equipement[c.emplacement] = sortir(artisan.sac, c.uid, 1) ?? tout.get(c.uid)!;
     apresChangement(artisan, victuailles);
     const compte = compteDe(artisan);
     if (compte) for (const c of nouvelles) signalerPour(compte, [artisan], { type: 'equipement', objet: tout.get(c.uid)!.ref, panoplie: objet(tout.get(c.uid)!.ref).equipement?.panoplie });
-    return { ok: true, changes: nouvelles.length };
   });
+  return nouvelles.length;
+}
+/** Porte l'ensemble conseillé d'un seul geste. */
+export function equiperMeilleur(artisan: Artisan, priorites?: Partial<Record<CaracObjet, number>>): Resultat & { changes: number } {
+  const choix = meilleurEquipement(artisan, priorites);
+  const nouvelles = choix.filter(c => artisan.equipement[c.emplacement]?.uid !== c.uid && !porte(artisan)(c.uid));
+  return { ok: true, changes: nouvelles.length ? poserTenue(artisan, choix) : 0 };
 }

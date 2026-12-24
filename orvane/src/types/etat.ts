@@ -47,6 +47,14 @@ export interface ApparenceArtisan {
   coiffure?: string;
 }
 
+/** Une tenue gardée au portemanteau : les pièces et leur place, les points, les sorts choisis et l'ordre de la barre. */
+export interface TenueGardee {
+  pieces: Partial<Record<Emplacement, { uid: string; ref: string }>>;
+  capital: CapitalArtisan;
+  sorts: Record<number, 'base' | 'declinaison'>;
+  barre: string[];
+}
+
 export interface Artisan {
   id: string;
   nom: string;
@@ -61,6 +69,8 @@ export interface Artisan {
   /** Ordre de la barre de sorts : ids de sorts et d'objets de combat ; '' = case vide. */
   barre: string[];
   equipement: Partial<Record<Emplacement, InstanceObjet>>;
+  /** Une tenue par patère, ou rien. */
+  portemanteau?: (TenueGardee | null)[];
   sac: InstanceObjet[];
   ble: number;
   metiers: Partial<Record<MetierId, { niveau: number; xp: number }>>;

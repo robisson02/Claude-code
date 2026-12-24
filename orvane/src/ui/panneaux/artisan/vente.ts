@@ -10,6 +10,7 @@ import { h, remplacer, type Enfant } from '../../dom';
 import { ardoise, bouton, caseObjet, fr, pastille, prix, titreSection } from '../../composants';
 import { ouvrirPanneau } from '../../panneaux';
 import { genreObjet } from './objets';
+import { surPatere } from './patere';
 import { compter, dire, retexter, saisieBle } from './pieces';
 import { svg } from './sorts';
 
@@ -62,7 +63,7 @@ export function lotAVendre(e: EtatVente, inst: InstanceObjet, poser: (corps: Enf
   if (e.uid !== inst.uid) Object.assign(e, { uid: inst.uid, n: Math.min(inst.n, LOT), facteur: 1 });
   e.n = Math.min(e.n, inst.n);
   e.prix = Math.max(1, Math.min(plafond(e.n), Math.round(conseille(e.n) * e.facteur)));
-  const refaire = () => lotAVendre(e, inst, poser, fini), jet = def.equipement ? Math.round(systeme.qualiteJet(inst) * 100) : null;
+  const refaire = () => lotAVendre(e, inst, poser, fini), jet = def.equipement ? Math.round(systeme.qualiteJet(inst) * 100) : null, pend = surPatere(a, inst.uid);
   const compte1 = h('div.recu.recu--lot', { 'aria-live': 'polite' }), attend = h('p.lot__attente'), calculer = () => {
     const x = systeme.comptoir({ ...compte, monde: { ...compte.monde, comptoir: { ...compte.monde.comptoir, annonces: [{ uid: 'apercu', objet: { ...inst, n: e.n }, prix: e.prix, misEnVente: compte.monde.temps }] } } }).annonces[0]!, ligne = (t: string, n: string) => h('li', null, h('span', null, t), h('i', { 'aria-hidden': 'true' }), h('b', null, n));
     remplacer(compte1, h('ul', null, ligne(e.n > 1 ? `Le lot de ${nombre(e.n)}` : 'Prix de vente', nombre(e.prix)), ligne(fr(`Taxe du Comptoir (${Math.round(COMPTOIR.taxe * 100)} %)`), `− ${nombre(e.prix - x.net)}`)), h('p', null, h('span', null, 'Tu recevras'), prix(x.net)));
@@ -74,7 +75,7 @@ export function lotAVendre(e: EtatVente, inst: InstanceObjet, poser: (corps: Enf
   calculer();
   poser([
     h('header.lot__tete', null, caseObjet(def, { inst: { ...inst, nouveau: false }, taille: 62, cle: 'voir', clic: () => { void ouvrirPanneau('fiche-objet', { uid: inst.uid }); } }),
-      h('div', null, h('h3.recette-ouverte__nom', null, fr(def.nom)), h('div.objet__dit', null, pastille(`Niveau ${def.niveau}`), jet === null ? pastille(genreObjet(def)) : pastille(fr(`Jet de ${jet} %`), jet >= 80 ? 'or' : ''), inst.n > 1 ? pastille(`${nombre(inst.n)} dans ton sac`) : null))),
+      h('div', null, h('h3.recette-ouverte__nom', null, fr(def.nom)), h('div.objet__dit', null, pastille(`Niveau ${def.niveau}`), jet === null ? pastille(genreObjet(def)) : pastille(fr(`Jet de ${jet} %`), jet >= 80 ? 'or' : ''), inst.n > 1 ? pastille(`${nombre(inst.n)} dans ton sac`) : null, pend ? pastille(pend, 'or') : null))),
     ardoise(semaine(compte, inst.ref)),
     inst.n > 1 ? h('div.lot__combien', null, h('strong', null, 'Combien'), compter(e.n, inst.n, { cle: 'combien', poser: n => { e.n = n; e.prix = Math.max(1, Math.min(plafond(n), Math.round(conseille(n) * e.facteur))); }, suivre, redessiner: refaire })) : null,
     titreSection(e.n > 1 ? 'Le prix du lot' : 'Le prix', h('span', null, 'conseillé : ', prix(conseille(e.n)))),

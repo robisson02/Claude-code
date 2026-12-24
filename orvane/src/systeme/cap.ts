@@ -74,7 +74,8 @@ export function ciblesDeQuete(artisan: Artisan, id: string): Cible[] {
   if (!q) return [];
   if (!p) return chez(q.donneur);
   if (p.derniere && p.complete) return [...chez(pnjDeFin(q)[0]), ...chez(q.donneur)].slice(0, 1);
-  const reste = p.objectifs.filter(o => o.fait < o.total).flatMap(o => ciblesDe(o.def, q, artisan));
+  // Ce qui manque d'abord ; tout réuni, ceux à qui le remettre
+  const manque = p.objectifs.filter(o => o.fait < o.total), reste = (manque.length ? manque : p.objectifs.filter(o => o.aDonner)).flatMap(o => ciblesDe(o.def, q, artisan));
   if (reste.length) return reste;
   const village = q.zone ? villageDe(q.zone) : null;
   return village ? [{ cartes: [village] }] : [];
@@ -87,7 +88,8 @@ const OUBLI = 300;
 
 /** Vers où marcher : la quête suivie ; sans elle, qui propose la suite de l'histoire. `present` dit si la cible se voit vraiment sur cette carte. */
 export function cap(compte: Compte, artisan: Artisan, present: (c: Cible) => boolean = () => true): Cap | null {
-  if (visite(compte)) return null;
+  // Dans un donjon, on avance de salle en salle ; dehors, même avec une visite ouverte, la boussole ramène à la porte
+  if (visite(compte)?.dedans) return null;
   const suivie = artisan.queteSuivie && progression(artisan, artisan.queteSuivie) ? artisan.queteSuivie : null, ici = artisan.position.carte;
   // Les premiers pas laissés de côté ne rappellent pas en arrière qui a déjà pris l'histoire
   const suite = suivie ? undefined : quetesProposees(compte, artisan).filter(q => (q.type === 'didacticiel' || q.type === 'principale') && chez(q.donneur).length).sort((a, b) => b.niveau - a.niveau)[0], quete = suivie ?? suite?.id;

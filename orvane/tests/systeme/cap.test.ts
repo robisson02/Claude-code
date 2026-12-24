@@ -48,6 +48,20 @@ describe('ce que la quête attend', () => {
     expect(ciblesDeQuete(a, 'q-rapporter')).toEqual([{ cartes: ['prairie.village'], pnj: 'boulanger' }]);
   });
 
+  it('mène à qui attend le lot même quand l\'histoire continue après', () => {
+    // Tout est dans le sac, mais rien n'est encore remis : l'étape n'est pas la dernière, et c'est la marchande qu'il faut aller voir
+    compte = preparer(f => { (f['zones/prairie/quetes.json'] as QueteDef[]).push({ ...D.quete('q-rapporter'), id: 'q-panier', etapes: [
+      { id: 'panier', texte: '', objectifs: [{ type: 'rapporter', objet: 'oreille', n: 2, a: 'marchande' }, { type: 'rapporter', objet: 'farine', n: 1, a: 'marchande' }] }, { id: 'dire', texte: '', objectifs: [{ type: 'parler', pnj: 'boulanger' }] }
+    ] }); });
+    a = creer(compte, { niveau: 6 }); aller(a, 'prairie.village');
+    a.quetes['q-panier'] = { etat: 'encours', etape: 'panier', compteurs: [0, 0] }; a.queteSuivie = 'q-panier';
+    donner(a, 'farine', 1);
+    expect(ciblesDeQuete(a, 'q-panier'), 'il manque les oreilles : on ne montre que les mulots').toEqual([{ cartes: ['prairie.champ', 'prairie.porte'], monstres: ['mulot'] }]);
+    donner(a, 'oreille', 2);
+    expect(ciblesDeQuete(a, 'q-panier')[0]).toEqual({ cartes: ['prairie.village'], pnj: 'marchande' });
+    expect(systeme.cap(compte, a, () => true)?.cible).toEqual({ cartes: ['prairie.village'], pnj: 'marchande' });
+  });
+
   it('montre qui donne une quête pas encore prise, et à qui rendre une quête finie', () => {
     expect(ciblesDeQuete(a, 'q-tuer')).toEqual([{ cartes: ['prairie.village'], pnj: 'boulanger' }]);
     prendre('q-tuer'); a.quetes['q-tuer']!.compteurs = [3];
@@ -138,6 +152,17 @@ describe('le cap', () => {
     monter((_, cav) => { cav.bloc = null; });
     prendre('q-parler'); aller(a, 'caverne.camp');
     expect(systeme.cap(compte, a)).toBeNull();
+  });
+
+  it('ramène à la porte quand on est sorti souffler, la visite ouverte', () => {
+    prendre('q-donjon'); donner(a, 'cle-moulin'); aller(a, 'prairie.porte'); ok(systeme.entrerDonjon(compte, 'moulin', 0));
+    expect(systeme.cap(compte, a), 'dedans, on avance de salle en salle').toBeNull();
+    ok(systeme.sortirDonjon(compte));
+    expect(compte.monde.donjonEnCours).toBeDefined();
+    expect(systeme.cap(compte, a)).toMatchObject({ cible: { porte: 'moulin' }, route: null });
+    // Au four du village après une défaite : la boussole y remène aussi
+    aller(a, 'prairie.village');
+    expect(systeme.cap(compte, a)).toMatchObject({ cible: { porte: 'moulin' }, route: { but: 'prairie.porte' } });
   });
 
   it('ne rappelle pas vers les premiers pas qui a déjà l\'histoire à suivre', () => {

@@ -412,7 +412,8 @@ export interface InfosCombat {
   accelere: boolean;
 }
 
-export interface OptionChoix { id: string; texte: string; detail?: string; icone?: string; desactive?: boolean }
+/** `icone` : le nom d'une image de l'interface, ou une image déjà faite. */
+export interface OptionChoix { id: string; texte: string; detail?: string; icone?: string | HTMLElement; desactive?: boolean }
 
 export interface ModuleUI {
   monter(racine: HTMLElement): void;

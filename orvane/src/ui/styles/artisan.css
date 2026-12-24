@@ -83,6 +83,18 @@
 .place--mascotte { left: 7px; } .place--monture { right: 7px; }
 .vestiaire__feves { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; margin-top: 10px; padding-top: 9px; border-top: 2px solid rgb(222 178 108 / .35); justify-items: center; }
 .vestiaire__feves .case-objet { --case: 48px; border-radius: 50%; } .vestiaire__feves .icone { width: 36px !important; height: 36px !important; }
+/* Le portemanteau : une planche, quatre patères de laiton, une tenue sur chacune. */
+.portemanteau { display: grid; grid-template-columns: repeat(4, 48px) minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 10px; padding: 8px 9px 9px; border-radius: 10px; background: linear-gradient(rgb(255 230 180 / .22), rgb(30 12 0 / .3)), url('/ressources/ui/bois.webp') #7A4E27; background-size: auto, 220px; box-shadow: inset 0 0 0 1.5px rgb(255 224 160 / .45), 0 2px 5px rgb(10 4 0 / .5); }
+.patere { position: relative; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border-radius: 50%; background: radial-gradient(circle at 40% 28%, #FFF7E3, #E9D2A2 72%); box-shadow: 0 0 0 2px #8A5A22, 0 0 0 4px #E3B65A, 0 0 0 5px #4A2B12, 0 4px 6px rgb(10 4 0 / .5); }
+.patere:active { transform: translateY(1px) scale(.96); }
+.patere--vide { background: radial-gradient(circle at 50% 35%, rgb(20 8 0 / .75), rgb(40 18 4 / .55)); box-shadow: inset 0 3px 7px rgb(0 0 0 / .7), 0 0 0 2px #8A5A22, 0 0 0 3.5px rgb(227 182 90 / .55); }
+.patere--vide::before { content: ''; width: 13px; height: 17px; border: solid #E3B65A; border-width: 0 4px 4px 4px; border-radius: 0 0 9px 9px; opacity: .8; }
+.patere[aria-pressed='true'] { box-shadow: 0 0 0 2.5px #2F7A3A, 0 0 0 5px #BDE8A0, 0 0 0 6px #1E4A24, 0 4px 6px rgb(10 4 0 / .5); }
+.patere__points { position: absolute; right: -6px; bottom: -5px; display: flex; gap: 1px; padding: 1px 2px; border-radius: 9px; background: #3A2010; }
+.patere__manque { position: absolute; left: -4px; top: -5px; width: 19px; height: 19px; border-radius: 50%; font: 800 .9rem/19px var(--titre); text-align: center; color: #fff; background: #B3341C; box-shadow: 0 0 0 1.5px #FFF3D6; }
+.portemanteau .bouton { min-width: 0; padding-inline: 4px; }
+@media (max-width: 400px) { .portemanteau { grid-template-columns: repeat(4, 44px) minmax(0, 1fr); gap: 8px 7px; padding-inline: 8px; } .patere { width: 44px; height: 44px; } }
+.portemanteau__mot { grid-column: 1 / -1; margin: 1px 0 0; font-size: .92rem; line-height: 1.3; color: #FFF0D0; text-shadow: 0 1px 2px rgb(20 8 0 / .8); }
 .valeurs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; width: 100%; margin-top: 10px; padding: 2px; color: #FCEFD2; }
 .valeurs__une { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 30px; padding: 2px 9px 2px 6px; border-radius: 9px; background: rgb(10 4 0 / .42); box-shadow: inset 0 1px 3px rgb(0 0 0 / .6), 0 1px 0 rgb(255 214 150 / .22); font-variant-numeric: tabular-nums; }
 .valeurs__points { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 30px; padding: 2px 12px 2px 6px; border-radius: 9px; font-weight: 700; color: #3E2106; background: linear-gradient(#FBE6A8, #DDA94A); }

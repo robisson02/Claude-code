@@ -14,6 +14,7 @@ import { bouton, caseObjet, element, filtres, fr, onglets, recherche, vide } fro
 import { definirPanneau, ouvrirPanneau } from '../panneaux';
 import { FEVES, NOMS_GENRES, NOMS_PLACES, nomDeClasse, ombrePlace } from './artisan/mots';
 import { TRIS, caseDuSac, cherche, meilleures, rangees, rayonDe, trier, type Rayon, type Tri } from './artisan/objets';
+import { portemanteau } from './artisan/patere';
 import { bourse, choix, deuxColonnes, estCouche, etatDe, parLots } from './artisan/pieces';
 
 const RAYONS: { id: Rayon; texte: string; vide: string }[] = [
@@ -56,6 +57,7 @@ definirPanneau({
           })),
         h('div.vestiaire__rang', null, DROITE.map(p => place(p)))),
       feves ? h('div.vestiaire__feves', null, FEVES.map(p => place(p))) : null,
+      portemanteau(a),
       resume(a, k));
 
     // --- Le contenu du sac ---

@@ -82,7 +82,7 @@ export function choisir(titre: string, options: OptionChoix[], o: { texte?: stri
     corps: [
       o.texte ? h('p.boite__texte', null, fr(o.texte)) : null,
       h('div.boite__options', null, options.map(x => ligne({
-        icone: x.icone ? iconeUi(x.icone, 34) : null, titre: fr(x.texte), detail: x.detail ? fr(x.detail) : undefined, grise: x.desactive, ...(x.desactive ? {} : { clic: () => repondre(x.id) })
+        icone: typeof x.icone === 'string' ? iconeUi(x.icone, 34) : x.icone ?? null, titre: fr(x.texte), detail: x.detail ? fr(x.detail) : undefined, grise: x.desactive, ...(x.desactive ? {} : { clic: () => repondre(x.id) })
       })))
     ],
     pied: o.annuler === null ? null : bouton(o.annuler ?? 'Annuler', { genre: 'discret', clic: () => repondre(null) })

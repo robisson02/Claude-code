@@ -269,13 +269,15 @@ export function texteObjectif(o: ObjectifDef, q: QueteDef): string {
 }
 /** Où en est une quête en cours. `complete` : tout est fait, il reste à le dire ; `derniere` : c'était la dernière étape. */
 export function progression(artisan: Artisan, quete: string): {
-  etape: Etape; objectifs: { def: ObjectifDef; fait: number; total: number; texte: string }[]; complete: boolean; derniere: boolean;
+  etape: Etape; objectifs: { def: ObjectifDef; fait: number; total: number; texte: string; aDonner?: true }[]; complete: boolean; derniere: boolean;
 } | null {
   const x = enCours(artisan, quete);
   if (!x) return null;
   const objectifs = x.etape.objectifs.map((def, i) => {
     const total = totalObjectif(def), compte = x.e.compteurs[i] ?? 0;
-    return { def, fait: Math.min(total, def.type === 'rapporter' && compte < total ? compter(artisan, def.objet) : compte), total, texte: texteObjectif(def, x.q) };
+    const fait = Math.min(total, def.type === 'rapporter' && compte < total ? compter(artisan, def.objet) : compte);
+    // `aDonner` : tout est dans le sac, il ne reste qu'à le remettre
+    return { def, fait, total, texte: texteObjectif(def, x.q), ...(def.type === 'rapporter' && compte < total && fait >= total ? { aDonner: true as const } : {}) };
   });
   return { etape: x.etape, objectifs, complete: objectifs.every(o => o.fait >= o.total), derniere: x.derniere };
 }

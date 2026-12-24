@@ -43,7 +43,7 @@ function vendre(c: Contexte<{ boutique: string }>, e: Etat, a: Artisan, rachete:
   if (!rayons.some(([id]) => id === e.rayon)) e.rayon = 'tout';
   const vus = trier(vendables.filter(r => e.rayon === 'tout' || rayonDe(r.def) === e.rayon), 'recent'), sac = a.sac, mieux = meilleures(a), cote = h('section.etal-choix', { 'aria-label': 'Ticket de caisse' });
   const vente = async (): Promise<void> => {
-    const l = contenu(e, sac), chers = l.filter(x => x.inst.epices?.length || mieux.has(x.inst.uid) || ['artisan', 'boss', 'feve'].includes(systeme.objet(x.inst.ref).equipement?.qualite ?? ''));
+    const l = contenu(e, sac), chers = l.filter(x => x.inst.epices?.length || mieux.has(x.inst.uid) || systeme.pateresDe(a, x.inst.uid).length || ['artisan', 'boss', 'feve'].includes(systeme.objet(x.inst.ref).equipement?.qualite ?? ''));
     if (chers.length && !await confirmer(`${chers.slice(0, 4).map(x => systeme.objet(x.inst.ref).nom).join(', ')}${chers.length > 4 ? ` et ${pluriel(chers.length - 4, 'autre')}` : ''} : une belle pièce vendue ne revient pas.`, { titre: chers.length > 1 ? 'Vendre aussi ces belles pièces ?' : 'Vendre cette belle pièce ?', oui: 'Vendre', non: 'Garder', danger: true })) return;
     const total = grouper('vente', () => l.reduce((s, x) => { const r = systeme.vendre(jeu.compte, a, x.inst.uid, x.n); return s + (r.ok || dire(r) ? r.ble ?? 0 : 0); }, 0));
     vider(e);
@@ -57,7 +57,7 @@ function vendre(c: Contexte<{ boutique: string }>, e: Etat, a: Artisan, rachete:
       refaire(cote, l.length ? [recu(l, total), h('div.recette-ouverte__pied', null, agir)] : vide('Touche ce que tu veux vendre. Le marchand donne un cinquième du prix.', 'menu-sac'));
     } else remplirPied(c, l.length ? [dernier ? enTete(dernier, c.props.boutique) : null, agir] : h('p.pied__note', null, 'Coche ce que tu veux vendre. Le marchand donne un cinquième du prix.'));
   };
-  const grille = grillePanier(c, e, vus, { cle: 'vendre', mieux, dessous: r => h('span.case-et-prix__prix', null, prix(systeme.prixDeRachat(r.inst))), change: caisse });
+  const grille = grillePanier(c, e, vus, { cle: 'vendre', mieux, tient: r => systeme.pateresDe(a, r.inst.uid).length > 0, dessous: r => h('span.case-et-prix__prix', null, prix(systeme.prixDeRachat(r.inst))), change: caisse });
   const droite = h('section.a-vendre', { 'aria-label': 'Ton sac' },
     rayons.length > 1 ? filtres([{ id: 'tout' as const, texte: 'Tout' }, ...rayons.map(([id, texte]) => ({ id, texte }))], e.rayon, rayon => { e.rayon = rayon; vider(e); e.montres = 0; c.rafraichir(); }) : null,
     vus.length ? [h('div.a-vendre__tete', null, bourse(a.ble), bouton('Tout cocher', { genre: 'discret', petit: true, cle: 'tout', clic: () => grille.tout() })), grille.hote]

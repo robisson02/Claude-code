@@ -62,7 +62,7 @@ definirPanneau({
       return cote === 'sac' ? trier(l, 'recent') : trier(l, 'nom').sort((x, y) => ORDRE_RAYONS.indexOf(rayonDe(x.def)) - ORDRE_RAYONS.indexOf(rayonDe(y.def)));
     };
     const remplir = (cote: Cote) => {
-      const l = vus(cote), grille = grilles[cote] = grillePanier({ corps: hotes[cote], quitter: c.quitter }, e[cote], l, { cle: cote, change: () => choisir(cote, 'objets') });
+      const l = vus(cote), grille = grilles[cote] = grillePanier({ corps: hotes[cote], quitter: c.quitter }, e[cote], l, { cle: cote, tient: r => cote === 'sac' && systeme.pateresDe(a, r.inst.uid).length > 0, change: () => choisir(cote, 'objets') });
       remplacer(hotes[cote], l.length ? grille.hote : vide(e.mots || e.rayon !== 'tout' ? 'Rien ne correspond.' : cote === 'sac' ? 'Ton sac est vide. Tout est bien rangé.' : 'Les étagères sont vides. Range ici ce qui pèse dans ton sac.', cote === 'sac' ? 'menu-sac' : 'menu-coffre'));
     };
     const volet = (cote: Cote): HTMLElement => h(`section.volet.volet--${cote}`, { 'aria-label': NOMS[cote] },

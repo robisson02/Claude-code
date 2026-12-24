@@ -87,6 +87,7 @@
     {"id": "ble", "mot": "Blé", "groupe": "objets", "def": "La monnaie d'Orvane. Il vient des combats, des quêtes et de ce que tu vends.", "aussi": ["argent", "monnaie"], "icone": "ui-ble"},
     {"id": "jet", "mot": "Qualité d'un objet", "groupe": "objets", "def": "Deux tabliers pareils n'ont pas tout à fait les mêmes chiffres : chacun est tiré à sa fabrication, plus ou moins réussi.", "aussi": ["jet"]},
     {"id": "panoplie", "mot": "Panoplie", "groupe": "objets", "def": "Des pièces faites pour aller ensemble. Dès deux pièces portées, un bonus ; chaque pièce de plus l'agrandit.", "aussi": ["set"], "icone": "menu-artisan"},
+    {"id": "portemanteau", "mot": "Portemanteau", "groupe": "objets", "def": "Dans ton Sac, quatre patères gardent chacune une tenue entière : pièces, points et sorts. Un toucher, et tu changes de tout.", "aussi": ["tenue", "patère"], "icone": "menu-artisan"},
     {"id": "metiers", "mot": "Métiers", "groupe": "objets", "def": "Cinq pour récolter, six pour fabriquer. Tu peux tous les apprendre : ils montent en travaillant.", "aussi": ["récolte", "artisanat"], "icone": "menu-metiers"},
     {"id": "recolte", "mot": "Récolte", "groupe": "objets", "def": "Une plante ou un rocher cueilli repousse après quelques minutes. Avec du métier, un coup d'œil peut doubler la récolte.", "aussi": ["coup d'œil"]},
     {"id": "etabli", "mot": "Établi", "groupe": "objets", "def": "C'est là qu'on fabrique. Il y en a un dans chaque village, et des ateliers à Grand-Étal.", "aussi": ["recette", "fabriquer"]},

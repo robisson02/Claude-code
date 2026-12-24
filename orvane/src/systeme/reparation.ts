@@ -11,6 +11,7 @@ import { apparenceSure, idNeuf, nomSur } from './compte';
 import { BLE_MAX, ELEVAGE, EMPLACEMENTS, METIERS, NIVEAU_MAX, NOMS_CARAC, PILE_MAX, PLACES } from './constantes';
 import { niveauPourXp, xpNiveau } from './courbes';
 import { retirerInvalides } from './equipement';
+import { portemanteauSur } from './portemanteau';
 import type { CompteEtendu, MisDeCote } from './etendu';
 import { niveauPourXpMetier, xpMetierNiveau } from './metiers';
 import { defObjet, estBete, tirerObjet, type Stats } from './objets';
@@ -188,6 +189,7 @@ export function reparerArtisan(at: Atelier, brut: Brut, ids: Set<string>): Artis
   for (const e of Object.keys(sorts)) if (!/^\d+$/.test(e) || (sorts[e] !== 'base' && sorts[e] !== 'declinaison')) delete sorts[e];
   if (!Array.isArray(brut.barre)) a.barre = [];
   else if (a.barre.some(x => typeof x !== 'string')) a.barre = a.barre.map(x => (typeof x === 'string' ? x : ''));
+  if (brut.portemanteau !== undefined) { const p = portemanteauSur(brut.portemanteau); if (p) a.portemanteau = p; else delete a.portemanteau; }
   if (nombreSur(brut, 'ble', 0, 0, BLE_MAX)) note('son Blé était illisible ou impossible, il a été corrigé.');
   const metiers = table(brut, 'metiers');
   for (const id of Object.keys(metiers)) {

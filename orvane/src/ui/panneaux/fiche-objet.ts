@@ -17,6 +17,7 @@ import { choisir, confirmer } from '../base/boites';
 import { NOMS_GENRES, NOMS_PLACES, iconeCarac, nomCarac, nomDeClasse, sensCarac, signe, texteAiguisage, texteStat, triees, unite, type Stats } from './artisan/mots';
 import { changement, effetConso, genreObjet, limiteEnCombat, ouTrouver, placeActuelle, placeVisee, placesDe, sertA } from './artisan/objets';
 import { blocPanoplie } from './artisan/panoplie';
+import { surPatere } from './artisan/patere';
 import { blocFriandise, blocRepas, donnerABete } from './artisan/repas';
 import { aLEtabli, aPayer, compter, dire, etatDe, retexter } from './artisan/pieces';
 
@@ -139,6 +140,8 @@ function prixEtBesoins(a: Artisan, def: ObjetDef, t: Trouve | null, voulue?: Emp
     for (const [x, v] of Object.entries(k?.affinite ?? {})) l.push(pastille(`${nombre(v!)} en ${nomCarac(x as CaracObjet)} (tu as ${nombre(affinites[x as 'F'])} sans lui)`, affinites[x as 'F'] >= v! ? 'ok' : 'non'));
     if (k?.sexe) l.push(pastille(k.sexe === 'f' ? 'Pour les artisanes' : 'Pour les artisans', k.sexe === a.apparence.sexe ? 'ok' : 'non'));
   }
+  const pend = inst && t?.lieu !== 'reserve' ? surPatere(a, inst.uid) : null;
+  if (pend) l.push(pastille(pend, 'or'));
   const vaut = inst ? systeme.prixObjet(inst) : def.prix;
   l.push(pastille(vaut > 0 ? ['Vaut ', prix(vaut)] : 'Ne se vend pas'));
   return h('div.faits', null, l);
@@ -200,7 +203,7 @@ async function jeter(a: Artisan, def: ObjetDef, inst: InstanceObjet): Promise<vo
   if (n > 1) {
     const v = await choisir('Jeter', [{ id: '1', texte: 'En jeter un seul' }, { id: String(n), texte: `Jeter les ${nombre(n)}` }], { texte: `${def.nom} : ce qui est jeté est perdu.`, annuler: 'Garder' });
     if (v && systeme.retirerObjet(a, inst.uid, Number(v))) message(fr(`${def.nom} : jeté.`));
-  } else if (await confirmer(`${def.nom} sera perdu pour de bon.`, { titre: 'Jeter cet objet ?', oui: 'Jeter', non: 'Garder', danger: true })) {
+  } else if (await confirmer(`${def.nom} : ce qui est jeté est perdu pour de bon.${surPatere(a, inst.uid) ? ' Cette pièce fait partie d’une tenue gardée au portemanteau.' : ''}`, { titre: 'Jeter cet objet ?', oui: 'Jeter', non: 'Garder', danger: true })) {
     if (systeme.retirerObjet(a, inst.uid, 1)) message(fr(`${def.nom} : jeté.`));
   }
 }
