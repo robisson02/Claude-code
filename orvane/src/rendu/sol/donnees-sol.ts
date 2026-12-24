@@ -63,7 +63,7 @@ export function preparerSol(c: CarteJouable): DonneesSol {
     poidsA[k + 3] = poidsB[k + 3] = 255;
   }
   const noms = [base, ...[0, 1, 2].map(q => fondues[q]?.matiere ?? base), eau?.matiere ?? flot ?? 'eau', net ?? base];
-  return { cases, poidsA, poidsB, matieres: noms.map(matiere), bornes: [u0, u1, s0, s1], haut, bas: vide ? -7 : -0.8, eauDouce: !!eau, aEau, mer: !!c.flot, franc: !!net && (matiere(net).droite || matiere(net).bord < 0.45), pilotis: net === 'planches' };
+  return { cases, poidsA, poidsB, matieres: noms.map(matiere), bornes: [u0, u1, s0, s1], haut, bas: vide ? -7 : -0.8, eauDouce: !!eau, aEau, mer: !!c.flot, franc: !!net && (matiere(net).droite || matiere(net).bord < 0.45), pilotis: !!net && !!matiere(net).pilotis };
 }
 
 function eauDe(c: CarteJouable): string | undefined {

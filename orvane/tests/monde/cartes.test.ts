@@ -280,6 +280,15 @@ describe('les sols que le rendu sait peindre', () => {
     };
     for (const chemin of ['terre', 'planches']) { const { ponts, fondues } = poser(chemin); expect(ponts.length, chemin).toBeGreaterThan(3); for (const p of ponts) expect(fondues).not.toContain(p); }
   });
+
+  it('un pays qui a ses propres ponts n\'en montre pas d\'autres, et ils restent nets, sur pilotis', () => {
+    const base = contexteDe('pres.carte-2'), avec = (pont?: string) => genererEnDetail({ ...base, biome: { ...base.biome, sols: { ...base.biome.sols, ...(pont ? { pont } : {}) } } }).carte;
+    const nu = avec(), beau = avec('iles-flottantes-plaques'), ou = (c: typeof nu, m: RegExp) => c.matieres.flatMap((l, y) => l.flatMap((n, x) => (m.test(n) ? [`${x},${y}`] : [])));
+    expect(ou(beau, /^planches/)).toEqual([]);
+    expect(ou(beau, /^iles-flottantes-plaques$/)).toEqual(ou(nu, /^planches$/));
+    expect((beau.melange ?? []).map(m => m.matiere)).not.toContain('iles-flottantes-plaques');
+    expect([preparerSol(beau), preparerSol(nu)].map(d => [d.franc, d.pilotis])).toEqual([[true, true], [true, true]]);
+  });
 });
 
 describe('déterminisme', () => {

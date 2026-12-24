@@ -101,7 +101,7 @@ export const COMMUNS = {
 export const MATIERE_EAU = 'eau';
 export const MATIERE_PLANCHES = 'planches';
 export const MATIERE_TAPIS = 'tapis-roulant';
-/** Au fournil, on passe la rivière sur un tapis roulant ; partout ailleurs, sur des planches. */
+/** Un pays qui n'a pas ses propres ponts (BiomeDef.sols.pont) : au fournil, on passe la rivière sur un tapis roulant ; partout ailleurs, sur des planches. */
 export const matiereDuPont = (style: string): string => (style === 'fournil' ? MATIERE_TAPIS : MATIERE_PLANCHES);
 
 export interface Catalogue {

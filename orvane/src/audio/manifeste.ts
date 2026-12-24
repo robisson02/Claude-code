@@ -180,7 +180,7 @@ export const nomMusique = (id: string): string => id.replace(/^pays-/, '');
  *  l'eau. Aucun de ces mots ne doit figurer dans un nom de zone (« lac », « marais ») : il précède celui du sol. Une seule exception, ENTETE. */
 const SOLS = ([
   ['pas-eau', 'sables-d-olonne-caramel'], ['pas-neige', 'croute-de-sel'],
-  ['pas-bois', 'planche planches plancher bois ponton parquet plan-de-travail caille-botis carton tapis-roulant'],
+  ['pas-bois', 'planche planches plancher bois ponton parquet plan-de-travail caille-botis carton tapis-roulant rouleaux saucissons baguettes plaques tablettes cageots batonnets'],
   ['pas-pierre', 'pave paves dalle dalles carrelage carreaux tomettes damier brique briques ardoise ardoises beton bitume asphalte goudron parking acier metal tole mailles roche pierre marbre calcaire croute digue passage rondelles grenailles lard caramel glace'],
   ['pas-eau', 'eau mer flaque lait creme bouillon vase boue canal maree jus kirsch menthe levain cafe sauce oeillets pate'],
   ['pas-neige', 'neige farine givre chantilly meringue blancs puree beurre fromage duvet genoise savarin'],

@@ -18,9 +18,11 @@ export interface Matiere {
   grain: number;
   /** Un liquide qui n'a pas la couleur de l'eau : celle de ses reflets, celle de ses creux, et la force des deux (0 à 1). */
   liquide?: { reflet: string; creux: string; force: number };
+  /** Un plancher : au-dessus du vide ou de l'eau, il tient sur des pilotis. */
+  pilotis?: boolean;
 }
 /** `joint`, `degrade` et `grains` ne servent qu'à l'atelier (outils/art/sols.py). */
-type Fiche = { texture?: string; periode?: number; droite?: boolean; aligne?: boolean; joint?: number[]; degrade?: string[]; grains?: number; teinte?: string; bord?: number; grain?: number; liquide?: Matiere['liquide'] };
+type Fiche = { texture?: string; periode?: number; droite?: boolean; aligne?: boolean; joint?: number[]; degrade?: string[]; grains?: number; teinte?: string; bord?: number; grain?: number; liquide?: Matiere['liquide']; pilotis?: boolean };
 const FICHES = liste as Record<string, Fiche>;
 
 // Une matière inconnue se rapproche d'une connue par son nom.
@@ -40,7 +42,7 @@ export function matiere(id: string): Matiere {
   const h = parseInt((f.teinte ?? '#ffffff').slice(1), 16);
   m = {
     id, texture: base.texture ?? f.texture ?? (FICHES[id] ? id : proche), periode: f.periode ?? base.periode ?? 6, droite: f.droite ?? base.droite ?? false, aligne: f.aligne ?? base.aligne ?? false,
-    teinte: [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255], bord: f.bord ?? base.bord ?? 0.5, grain: f.grain ?? base.grain ?? 0.5, liquide: f.liquide ?? base.liquide
+    teinte: [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255], bord: f.bord ?? base.bord ?? 0.5, grain: f.grain ?? base.grain ?? 0.5, liquide: f.liquide ?? base.liquide, pilotis: f.pilotis ?? base.pilotis
   };
   cache.set(id, m);
   return m;

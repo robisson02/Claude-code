@@ -54,6 +54,10 @@ bas de l'image, pas de texte ni de logo, rien qui ressemble à une vraie mascott
 l'eau). `joint`, `degrade` et `grains` ne servent qu'à `sols.py`, qui rend la texture répétable. Un sol est peint une seule fois, à l'ouverture de
 la carte, par un programme graphique (`nuanceur.ts`). À midi la lumière éclaircit d'environ 10 % : peins une nuance plus sombre que voulu.
 
+Les ponts et les pontons sont en planches, sauf dans les pays qui ont les leurs : un sol d'usage `pont` dans `docs/casting/<zone>.json`, une ligne
+`pilotis` dans `matieres.json`, et une texture calculée par `python3 outils/art/ponts.py [nom…]` (rouleaux à pâtisserie, saucissons, baguettes, plaques de
+caramel, tablettes, cageots, bâtonnets, boudoirs). Aucune image peinte là-dedans : des volumes éclairés comme le reste.
+
 ## 4. Tailles et places
 
 - Décors : 3,2 pixels d'atlas par unité monde (`FINESSE_DECOR`, `src/rendu/pose.ts`). Une case fait 64 × 32 unités.

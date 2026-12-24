@@ -1,6 +1,5 @@
 // Les grandes formes du terrain : rivières, failles, lacs, rivages, parois, falaises et buttes.
 import type { Bord } from '../../types/commun';
-import { matiereDuPont } from './catalogue';
 import { type Ebauche, type Fosse, auBord } from './ebauche';
 import { CASES, CU, CV, UM, VM, TOUR, VOISINES, borne, indice, indiceProche, lisse, paveDe, xDe, yDe } from './geometrie';
 import { ACCES, ARENE, CHEMIN, EAU, GUE, MASSE, PLEIN, PONT, RESERVE, SOL, SORTIE, STRUCTURE, VIDE } from './toile';
@@ -107,7 +106,7 @@ export function franchir(e: Ebauche, a: Point, b: Point): Point[] {
   for (const k of [k0 - 2, k1 + 2]) { const [u, v] = bout(k); for (const i of CASES) if (Math.hypot(CU[i]! - u, CV[i]! - v) <= 2.1) t.marquer(i, ACCES | CHEMIN); }
   const passage = { avant: bout(k0 - 2), apres: bout(k1 + 2) };
   f.passages.push(passage);
-  if (!f.gue) e.travaux.push(() => { for (const i of tablier) if (t.t[i] === SOL) t.franche[i] = matiereDuPont(e.ctx.biome.style); });
+  if (!f.gue) e.travaux.push(() => { for (const i of tablier) if (t.t[i] === SOL) t.franche[i] = e.sols.pont; });
   return sensDe(passage);
 }
 
@@ -139,7 +138,7 @@ export function creuserFosse(e: Ebauche): void {
   }
   for (const i of deborde) if (t.t[i] === SOL && creux(i) < -0.7) {
     t.marquer(i, f.vide ? PONT : GUE);
-    if (f.vide) e.travaux.push(() => { if (t.t[i] === SOL) t.franche[i] = matiereDuPont(e.ctx.biome.style); });
+    if (f.vide) e.travaux.push(() => { if (t.t[i] === SOL) t.franche[i] = e.sols.pont; });
   }
 }
 
@@ -280,7 +279,7 @@ export function ponton(e: Ebauche, depuis: number, dir: readonly [number, number
   for (let k = 0; k < longueur; k++) for (const w of [0, 1]) {
     const i = indice(x0 + dx * k + (dy ? w : 0), y0 + dy * k + (dx ? w : 0));
     if (i < 0 || t.dessus[i] || (t.t[i] !== EAU && t.t[i] !== SOL)) continue;
-    t.t[i] = SOL; t.franche[i] = matiereDuPont(e.ctx.biome.style); t.marquer(i, PONT);
+    t.t[i] = SOL; t.franche[i] = e.sols.pont; t.marquer(i, PONT);
     cases.push(i);
   }
   return cases;

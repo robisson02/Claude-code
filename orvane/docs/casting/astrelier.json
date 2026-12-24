@@ -14,7 +14,8 @@
     { "id": "astrelier-torchons", "nom": "chemin de torchons", "usage": "chemin",
       "visuel": "Seamless top-down thick woven linen kitchen towel, cream threads crossed by slim midnight-blue stripes, visible coarse weave, soft pressed folds, light dusting of flour, dense regular pattern, flat even light." },
     { "id": "astrelier-lait-d-etoiles", "nom": "lait d'étoiles", "usage": "eau",
-      "visuel": "Seamless top-down surface of luminous whole milk swirled with deep indigo, slow creamy ripples, countless tiny golden sugar sparkles evenly scattered, silky opaque sheen, soft inner glow, no edges." }
+      "visuel": "Seamless top-down surface of luminous whole milk swirled with deep indigo, slow creamy ripples, countless tiny golden sugar sparkles evenly scattered, silky opaque sheen, soft inner glow, no edges." },
+    { "id": "astrelier-rouleaux", "nom": "rouleaux à pâtisserie", "usage": "pont", "visuel": "calculé : outils/art/ponts.py" }
   ],
 
   "monstres": [

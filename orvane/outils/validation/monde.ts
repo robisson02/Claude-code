@@ -84,7 +84,7 @@ function zone(x: Contexte, z: ZoneDef, l: Lieu): void {
 
   // Biome
   const { biome } = z;
-  for (const s of [biome.sols.base, ...biome.sols.secondaires, biome.sols.chemin, biome.sols.eau]) if (s && k?.sols && !k.sols.some(d => d.id === s) && !x.dessinsCommuns.has(s) && !/^(sol|eau|chemin|commun)-/.test(s)) r.avertir('dessin', champ(l, 'biome.sols'), `aucune matière prévue pour le sol « ${s} »`, `Sols du casting : ${k.sols.map(d => d.id).join(', ')}.`);
+  for (const s of [biome.sols.base, ...biome.sols.secondaires, biome.sols.chemin, biome.sols.eau, biome.sols.pont]) if (s && k?.sols && !k.sols.some(d => d.id === s) && !x.dessinsCommuns.has(s) && !/^(sol|eau|chemin|commun)-/.test(s)) r.avertir('dessin', champ(l, 'biome.sols'), `aucune matière prévue pour le sol « ${s} »`, `Sols du casting : ${k.sols.map(d => d.id).join(', ')}.`);
   for (const [i, d] of biome.decors.entries()) decorConnu(x, z, d.id, champ(l, `biome.decors[${i}]`));
   if (k?.decors) for (const d of k.decors) if (!biome.decors.some(b => b.id === d.id) && !z.cartes.some(q => q.decorsFixes?.some(f => f.id === d.id))) r.avertir('dessin', champ(l, 'biome.decors'), `le décor « ${d.id} » ne sert nulle part`, 'Ajoute-le : il sera peint.');
 

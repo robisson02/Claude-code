@@ -22,7 +22,8 @@
     {
       "id": "marais-chou-canal", "nom": "canal aux lentilles", "usage": "eau",
       "visuel": "Seamless top-down surface of still dark-green canal water, evenly covered with tiny round bright green duckweed like floating lentils, bottle-green depth showing in the gaps, soft morning gleam."
-    }
+    },
+    { "id": "marais-chou-cageots", "nom": "lattes de cageot", "usage": "pont", "visuel": "calculé : outils/art/ponts.py" }
   ],
 
   "monstres": [

@@ -240,7 +240,7 @@ export function composerCanaux(e: Ebauche): void {
     if (fx < 0 && fy < 0) continue;
     if (fx >= 0 && fy < 0 && comble(fx, Math.floor((y - place.y) / 7) + 20)) continue;
     if (fy >= 0 && fx < 0 && comble(fy + 50, Math.floor((x - place.x) / 7) + 20)) continue;
-    if (t.a(i, RESERVE)) { if (!e.ctx.sorties.length || t.ouvert[i]! <= 0) { t.franche[i] = MATIERE_PLANCHES; t.marquer(i, PONT); } continue; }
+    if (t.a(i, RESERVE)) { if (!e.ctx.sorties.length || t.ouvert[i]! <= 0) { t.franche[i] = e.sols.pont; t.marquer(i, PONT); } continue; }
     if (t.ouvert[i]! <= -0.2) continue;
     t.t[i] = EAU; t.relief[i] = 0; eau.push(i);
   }
@@ -315,7 +315,7 @@ export function composerIles(e: Ebauche): void {
     if (d <= 0) continue;
     if (t.a(i, RESERVE)) {
       // Une rue enjambe l'eau sur des planches ; un chenal, on le prend en barque
-      if (chemins.some(k => distanceTrace(k, CU[i]!, CV[i]!) <= 0.1) || !chenaux.length) { if (!racines || d > 1.2) { t.franche[i] = MATIERE_PLANCHES; t.marquer(i, PONT); } } else mettreAFlot(e, i);
+      if (chemins.some(k => distanceTrace(k, CU[i]!, CV[i]!) <= 0.1) || !chenaux.length) { if (!racines || d > 1.2) { t.franche[i] = e.sols.pont; t.marquer(i, PONT); } } else mettreAFlot(e, i);
       continue;
     }
     if (t.a(i, ARENE)) continue;

@@ -3,7 +3,7 @@
 import type { CarteJouable } from '../../types/api';
 import type { Bord } from '../../types/commun';
 import { creerAlea, graineDe } from '../../noyau/alea';
-import { creerCatalogue, genreDecor } from './catalogue';
+import { creerCatalogue, genreDecor, matiereDuPont } from './catalogue';
 import type { Contexte } from './contexte';
 import { type Ebauche, auBord, casesSortie, pointSortie, reserverSorties } from './ebauche';
 import { CASES, CU, CV, caseDe, creerBruit, indice, xDe, yDe } from './geometrie';
@@ -38,7 +38,7 @@ function ebaucher(ctx: Contexte, graine: string, simple = false): Ebauche {
   const alea = creerAlea(graine), style = styleDe(ctx.biome.style), s = ctx.biome.sols, second = s.secondaires[0] ?? s.base;
   const e: Ebauche = {
     ctx, t: new Toile(alea), alea, bruit: creerBruit(graineDe(`${graine}/bruit`)), cat: creerCatalogue(ctx.biome, style.masses, ctx.zone, style.navigable), style,
-    sols: { base: s.base, second, tiers: s.secondaires[1] ?? second, chemin: s.chemin ?? second, eau: s.eau ?? 'eau', flancs: ctx.biome.flancs },
+    sols: { base: s.base, second, tiers: s.secondaires[1] ?? second, chemin: s.chemin ?? second, eau: s.eau ?? 'eau', flancs: ctx.biome.flancs, pont: s.pont ?? matiereDuPont(ctx.biome.style) },
     traits: new Set(ctx.traits), fermes: (['N', 'E', 'S', 'O'] as Bord[]).filter(b => !ctx.sorties.some(x => x.bord === b)),
     centre: { u: 0, v: 27, r: 8 }, arenes: [], traces: [], fosse: null, travaux: [], poids: new Array<number>(8).fill(0.5), pris: [], places: [], scenes: {}
   };

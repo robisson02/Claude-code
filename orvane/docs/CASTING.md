@@ -40,7 +40,7 @@ sont définitifs) et à la fabrication des images (les champs `visuel` sont envo
   "panorama": "English, 40–70 words: a wide painted landscape of the zone, foreground, middle, far, light. No characters close-up, no text.",
 
   "sols": [                                                                    // exactement 3 (4 si la zone a une eau à elle)
-    { "id": "pres-sales-herbe", "nom": "herbe salée", "usage": "base", "visuel": "…" },          // base | secondaire | chemin | eau
+    { "id": "pres-sales-herbe", "nom": "herbe salée", "usage": "base", "visuel": "…" },          // base | secondaire | chemin | eau | pont (outils/art/ponts.py)
   ],
 
   "monstres": [                                                                // 6 : les 3 de monde.json, 2 nouveaux, 1 rare

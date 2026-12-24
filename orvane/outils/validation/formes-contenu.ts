@@ -140,7 +140,7 @@ const DECOR_BIOME = objet({ id, densite: nombre({ min: 0, max: 1 }), bloquant: b
 });
 const BIOME = objet({
   palette: objet({ dominante: couleur, appui: couleur, accent: couleur, ciel: liste(couleur, { min: 2, max: 2 }), ombre: couleur }),
-  sols: objet({ base: id, secondaires: liste(id) }, { chemin: id, eau: id }), flancs: id, decors: liste(DECOR_BIOME, { min: 1 }),
+  sols: objet({ base: id, secondaires: liste(id) }, { chemin: id, eau: id, pont: id }), flancs: id, decors: liste(DECOR_BIOME, { min: 1 }),
   lumiere: objet({ jour: couleur, soir: couleur, nuit: couleur }), style: parmi(STYLES_CARTE, 'style de carte')
 }, { meteo: objet({ type: parmi(METEOS, 'météo'), frequence: nombre({ min: 0, max: 1 }) }) });
 export const CARTE = objet({ id: idPoints, nom: texte(), pos: ouNul(liste(entier(0, 2), { min: 2, max: 2 })), role: parmi(ROLES_CARTE, 'rôle de carte'), traits: liste(parmi(TRAITS_CARTE, 'trait')) }, {

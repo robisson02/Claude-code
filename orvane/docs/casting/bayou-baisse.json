@@ -14,7 +14,8 @@
     { "id": "bayou-baisse-croutons", "nom": "gué de croûtons", "usage": "chemin",
       "visuel": "Seamless top-down path of toasted bread croutons packed tightly together, small golden squares rubbed with garlic and oil, crunchy open crumb, darker grilled edges, joints soaked with orange broth, flat even light." },
     { "id": "bayou-baisse-bouillon", "nom": "bouillon aux yeux d'or", "usage": "eau",
-      "visuel": "Seamless top-down hot orange fish broth, translucent saffron liquid evenly covered with round golden oil eyes, tiny simmering bubbles, faint wisps of steam, glossy, flat light." }
+      "visuel": "Seamless top-down hot orange fish broth, translucent saffron liquid evenly covered with round golden oil eyes, tiny simmering bubbles, faint wisps of steam, glossy, flat light." },
+    { "id": "bayou-baisse-baguettes", "nom": "baguettes bien cuites", "usage": "pont", "visuel": "calculé : outils/art/ponts.py" }
   ],
 
   "monstres": [

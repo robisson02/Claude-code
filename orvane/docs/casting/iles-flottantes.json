@@ -14,7 +14,8 @@
     { "id": "iles-flottantes-caramel", "nom": "caramel craquant", "usage": "chemin",
       "visuel": "Seamless top-down sheet of hard amber caramel, glassy translucent golden-brown slab with tiny trapped air bubbles, thin crackle lines and fine spun-sugar threads, glossy, evenly spread, flat light." },
     { "id": "iles-flottantes-creme-anglaise", "nom": "crème anglaise", "usage": "eau",
-      "visuel": "Seamless top-down custard sea, silky pale-yellow cream with slow soft ripples, countless tiny black vanilla specks and faint trails of foam, thick and glossy, evenly spread, flat light." }
+      "visuel": "Seamless top-down custard sea, silky pale-yellow cream with slow soft ripples, countless tiny black vanilla specks and faint trails of foam, thick and glossy, evenly spread, flat light." },
+    { "id": "iles-flottantes-plaques", "nom": "plaques de caramel, cousues au sucre filé", "usage": "pont", "visuel": "calculé : outils/art/ponts.py" }
   ],
 
   "monstres": [

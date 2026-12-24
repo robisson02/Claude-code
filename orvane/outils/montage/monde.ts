@@ -30,7 +30,7 @@ function biome(a: Atelier): BiomeDef {
   for (const id of Object.keys(f.decors ?? {})) if (!(k.decors ?? []).some(d => d.id === id || d.id === `${a.zone}-${id}`)) a.carnet.faute(`decors.${id}`, `aucun décor « ${id} » dans le casting`, parmi(id, (k.decors ?? []).map(d => d.id)));
   return {
     palette: k.palette ?? { dominante: '#D9C27A', appui: '#8A6A40', accent: '#C9A66B', ciel: ['#BFE3F2', '#F4EAD2'], ombre: '#4A3A2A' },
-    sols: { base: sol('base')[0] ?? 'herbe', secondaires: sol('secondaire'), ...(sol('chemin')[0] ? { chemin: sol('chemin')[0]! } : {}), ...(sol('eau')[0] ? { eau: sol('eau')[0]! } : {}) },
+    sols: { base: sol('base')[0] ?? 'herbe', secondaires: sol('secondaire'), ...(sol('chemin')[0] ? { chemin: sol('chemin')[0]! } : {}), ...(sol('eau')[0] ? { eau: sol('eau')[0]! } : {}), ...(sol('pont')[0] ? { pont: sol('pont')[0]! } : {}) },
     flancs,
     decors: (k.decors ?? []).map(d => {
       const usage = d.usage ?? 'ambiance', rang = rangs.get(usage) ?? 0, force = f.decors?.[d.id] ?? f.decors?.[d.id.replace(`${a.zone}-`, '')], l = DENSITES[usage] ?? [0.5];

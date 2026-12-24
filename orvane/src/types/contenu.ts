@@ -372,7 +372,7 @@ export interface BiomeDef {
   /** Couleurs hexadécimales. */
   palette: { dominante: string; appui: string; accent: string; ciel: [string, string]; ombre: string };
   /** Matières de sol (identifiants de textures, public/ressources/textures/<id>.webp, ou matières dessinées). */
-  sols: { base: string; secondaires: string[]; chemin?: string; eau?: string };
+  sols: { base: string; secondaires: string[]; chemin?: string; eau?: string; /** Ce dont sont faits les ponts et les pontons ; des planches, sinon. */ pont?: string };
   /** Matière des bords, falaises et flancs. */
   flancs: string;
   decors: {

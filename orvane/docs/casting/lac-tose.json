@@ -14,7 +14,8 @@
     { "id": "lac-tose-caille-botis", "nom": "caillé-botis", "usage": "chemin",
       "visuel": "Seamless top-down boardwalk of pale whitewashed wooden slats laid side by side, narrow dark gaps, milk-stained grain, small round wooden pegs in neat rows, smooth worn surface, cream and grey tones, regular pattern, flat light." },
     { "id": "lac-tose-lait", "nom": "lait entier", "usage": "eau",
-      "visuel": "Seamless top-down surface of fresh whole milk, pure creamy white with faint blue shadows, slow regular ripples, soft satin reflections, fine tiny bubbles spread evenly, smooth silky liquid, no objects." }
+      "visuel": "Seamless top-down surface of fresh whole milk, pure creamy white with faint blue shadows, slow regular ripples, soft satin reflections, fine tiny bubbles spread evenly, smooth silky liquid, no objects." },
+    { "id": "lac-tose-batonnets", "nom": "bâtonnets d'esquimau", "usage": "pont", "visuel": "calculé : outils/art/ponts.py" }
   ],
 
   "monstres": [

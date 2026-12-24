@@ -2,7 +2,7 @@
 //   .  sol    ~ ou espace  vide    =  eau    #  mur    a m  départs    < > ^ v  sorties    1 à 9  habitants    P  passages
 //   Toute lettre de la légende : 'decor', '.decor' (qu'on traverse), ':matiere' (sol particulier), 'decor:matiere' (les deux).
 import type { Bord, Case } from '../../types/commun';
-import { COMMUNS, MATIERE_PLANCHES, type Modele, genreDecor } from './catalogue';
+import { COMMUNS, type Modele, genreDecor } from './catalogue';
 import type { Contexte } from './contexte';
 import type { Ebauche } from './ebauche';
 import { massif } from './formes';
@@ -88,7 +88,7 @@ export function lirePlan(e: Ebauche, plan: readonly string[], legende: Record<st
   // Les murs montent au fond, restent bas devant : on voit la pièce
   for (const i of CASES) if (t.t[i] === PLEIN && !t.dessus[i]) { const fond = [0, 1].some(d => { const q = VOISINES[i * 4 + d]!; return q >= 0 && t.t[q] === SOL; }); massif(e, i, fond ? 2 : 1); }
   // Un ponton : du sol étroit entre deux eaux
-  for (const i of CASES) if (t.t[i] === SOL && !t.franche[i] && !t.dessus[i]) { const v = [0, 1, 2, 3].map(d => { const q = VOISINES[i * 4 + d]!; return q < 0 ? VIDE : t.t[q]!; }); if ((v[0] === EAU && v[2] === EAU) || (v[1] === EAU && v[3] === EAU)) { t.franche[i] = MATIERE_PLANCHES; t.marquer(i, PONT); } }
+  for (const i of CASES) if (t.t[i] === SOL && !t.franche[i] && !t.dessus[i]) { const v = [0, 1, 2, 3].map(d => { const q = VOISINES[i * 4 + d]!; return q < 0 ? VIDE : t.t[q]!; }); if ((v[0] === EAU && v[2] === EAU) || (v[1] === EAU && v[3] === EAU)) { t.franche[i] = e.sols.pont; t.marquer(i, PONT); } }
   // Du sol que le dessin enferme derrière ses décors : on le voit, on n'y va pas
   const vus = new Uint8Array(t.t.length), morceaux: number[][] = [];
   for (const i of CASES) {

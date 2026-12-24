@@ -14,7 +14,8 @@
     { "id": "abyscuits-dalles-au-beurre", "nom": "dalles au beurre", "usage": "chemin",
       "visuel": "Seamless top-down paving of rectangular butter biscuits with scalloped edges, plain golden surface pricked with tiny regular holes, narrow joints filled with fine crumbs, gently worn by water, flat even light." },
     { "id": "abyscuits-cafe-noir", "nom": "café des profondeurs", "usage": "eau",
-      "visuel": "Seamless top-down deep black coffee, very dark brown liquid with thin swirls of hazelnut foam, slow soft ripples, faint turquoise glimmers under the surface, glossy, evenly spread, flat light." }
+      "visuel": "Seamless top-down deep black coffee, very dark brown liquid with thin swirls of hazelnut foam, slow soft ripples, faint turquoise glimmers under the surface, glossy, evenly spread, flat light." },
+    { "id": "abyscuits-boudoirs-ranges", "nom": "boudoirs bien rangés", "usage": "pont", "visuel": "calculé : outils/art/ponts.py" }
   ],
 
   "monstres": [

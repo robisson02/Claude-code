@@ -1,6 +1,6 @@
 // Les dernières touches : réparations (tout le sol se rejoint), matières en fondu, petits décors, et la carte finale.
 import type { CarteJouable } from '../../types/api';
-import { COMMUNS, MATIERE_PLANCHES, MATIERE_TAPIS, matiereDuPont, tirer } from './catalogue';
+import { COMMUNS, MATIERE_PLANCHES, MATIERE_TAPIS, tirer } from './catalogue';
 import type { Ebauche } from './ebauche';
 import { aplanirEaux } from './formes';
 import { mouiller } from './mer';
@@ -195,7 +195,7 @@ function percer(e: Ebauche, de: number): void {
   for (let i = but; i >= 0; i = prec[i]!) {
     if (t.dessus[i]) t.retirer(i);
     if (t.t[i] !== SOL) {
-      t.franche[i] = t.t[i] === PLEIN ? '' : matiereDuPont(e.ctx.biome.style);
+      t.franche[i] = t.t[i] === PLEIN ? '' : e.sols.pont;
       if (t.t[i] !== PLEIN) t.marquer(i, PONT);
       t.t[i] = SOL;
     }
@@ -265,7 +265,7 @@ const COUCHES_MAX = 3;
  * exactement leurs cases. S'il y a trop de couches, la moins étendue des taches du pays s'en va.
  */
 function tenirDansLeRendu(e: Ebauche): void {
-  const { t, sols } = e, n = new Map<string, number>(), surQuoi = [MATIERE_PLANCHES, MATIERE_TAPIS];
+  const { t, sols } = e, n = new Map<string, number>(), surQuoi = [sols.pont, MATIERE_PLANCHES, MATIERE_TAPIS];
   // Un pays dont le chemin est déjà en planches : son pont prend un autre nom, pour rester net au-dessus de l'eau
   for (const m of surQuoi) if (m === sols.base || t.couches.has(m)) for (const i of CASES) if (t.franche[i] === m) t.franche[i] = `${m}-pont`;
   for (const i of CASES) { const m = t.franche[i]; if (m && t.t[i] !== VIDE && m !== sols.base && m !== sols.eau) n.set(m, (n.get(m) ?? 0) + 1); }

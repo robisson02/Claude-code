@@ -14,7 +14,8 @@
     { "id": "foret-noire-genoise", "nom": "génoise au cacao", "usage": "chemin",
       "visuel": "Seamless top-down path of moist cocoa sponge cake, even open crumb with tiny bubbles, deep warm brown evenly soaked with dark cherry syrup, springy porous texture slightly flattened by footsteps, regular pattern, flat light." },
     { "id": "foret-noire-kirsch", "nom": "ruisseau de kirsch", "usage": "eau",
-      "visuel": "Seamless top-down surface of clear ruby cherry syrup, deep garnet depth, smooth regular ripples with bright crimson highlights, fine pale bubbles spread evenly, jewel-like glossy liquid, no objects." }
+      "visuel": "Seamless top-down surface of clear ruby cherry syrup, deep garnet depth, smooth regular ripples with bright crimson highlights, fine pale bubbles spread evenly, jewel-like glossy liquid, no objects." },
+    { "id": "foret-noire-tablettes", "nom": "tablettes de chocolat", "usage": "pont", "visuel": "calculé : outils/art/ponts.py" }
   ],
 
   "monstres": [

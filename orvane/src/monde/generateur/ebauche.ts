@@ -32,7 +32,7 @@ export interface Ebauche {
   bruit: Bruit;
   cat: Catalogue;
   style: ReglageStyle;
-  sols: { base: string; second: string; tiers: string; chemin: string; eau: string; flancs: string };
+  sols: { base: string; second: string; tiers: string; chemin: string; eau: string; flancs: string; pont: string };
   traits: Set<string>;
   /** Bords sans sortie. */
   fermes: Bord[];
