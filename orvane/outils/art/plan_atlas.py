@@ -96,7 +96,7 @@ def zones():
             dd.append({"nom": x["id"], "source": decor(x["id"]), "haut": HAUTS.get(x["id"]) or round(x.get("hauteur", 1) * CASE)})
         for x in d.get("recoltes", []):
             if x["id"] in dec_vus: continue
-            dd.append({"nom": x["id"], "source": decor(x["id"]), "haut": min(HAUTS.get(x["id"]) or 154, 176)})
+            dd.append({"nom": x["id"], "source": decor(x["id"]), "haut": haut_recolte(x["id"], HAUTS.get(x["id"]) or 154)})
         # Les variantes d'un décor (« id~2 »), sa version sans rides d'eau quand on le pose à terre (« id--sec ») et les décors communs aux couleurs du pays (« <zone>--haie »), à la taille de leur modèle
         tailles = {x["nom"]: x["haut"] for x in dd}
         for n in fichiers("composes"):
@@ -112,6 +112,8 @@ def zones():
         if i in B and i not in vus: vus.add(i); plan["c-grand-fournil"]["images"].append({"nom": i, "source": f"boss/{i}", "haut": 440 if i == "colissos" else 300})
     plan["commis"] = {"max": 2048, "qualite": 86, "images": [{"nom": i, "source": f"monstres/{i}", "haut": 226} for i in sorted(M - vus)]}
     plan.update(compagnons(castings))
+    # Les récoltes communes à plusieurs pays, et ce qui reste de toute récolte une fois cueillie (composes/_recoltes.py)
+    plan["recoltes"] = {"max": 2048, "qualite": 86, "images": [{"nom": r["dessin"], "source": f"composes/{r['dessin']}", "haut": haut_recolte(r["dessin"], 176)} for r in json.load(open(os.path.join(RACINE, "donnees", "communs", "recoltes.json"), encoding="utf-8"))] + [{"nom": f"reste-{m}", "source": f"composes/reste-{m}", "haut": 100} for m in ("moissonneur", "cueilleur", "pecheur", "saunier", "bucheron")]}
     plan["communs"] = {"max": 2048, "images": [{"nom": i, "source": f"decors/{i}", "haut": HAUTS.get(i) or FIXES_COMMUNS[i]} for i in sorted(D - dec_vus) if i in FIXES_COMMUNS or HAUTS.get(i)]}
     return plan
 
@@ -124,6 +126,14 @@ FIXES_COMMUNS = {"pommier": 471, "rochers": 235, "mur-pierres": 194, "meule-pail
 
 
 def haut_commun(n): return HAUTS.get(n) or FIXES_COMMUNS[n]
+
+
+# Un arbre où l'on récolte arrive au menton d'un artisan ; le reste, à la taille
+ARBRES = {"arbre-a-fagots", "chene-a-rouleaux", "chene-liege", "cannelier", "vanillier", "chene-alimentaire", "palettuvier", "petit-bouleau", "peut-hetre", "vanillier-nu-pieds", "vanillier-sous-le-vent", "buis-cotte", "cep-pas-moi", "saule-dat",
+          "mat-tiere-premiere", "cerisier-porte-guigne", "dattier-du-jour", "prunier-verbal", "carambolier-filant", "badianier-du-campeur", "ne-m-houbliez-pas"}
+
+
+def haut_recolte(n, haut): return 236 if n in ARBRES else min(haut, 176)
 
 
 if __name__ == "__main__":

@@ -41,6 +41,12 @@ Une image vraiment peinte l'emporte sur un composé, un composé l'emporte sur u
 Dans tous les pays, `_partout.py` monte d'office l'étal à la couleur du pays et `_village.py` les étals fermés et les panneaux du boss.
 Les fichiers de recettes se prêtent des fonctions : n'en renomme pas un sans chercher qui l'importe.
 
+**Les récoltes.** Celles d'un pays sont dans ses recettes. Les trente communes (`donnees/communs/recoltes.json`) et les cinq `reste-<métier>` (ce qui
+demeure une fois qu'on a cueilli, pour toutes les récoltes : chaume, tiges, ronds dans l'eau, creux, souche) sont dans `_recoltes.py`, qui se lance tout
+seul : `python3 outils/art/composes/_recoltes.py [id…] [--vue planche.png]`. Elles vont dans la planche `recoltes`, chargée avec toute carte où quelque
+chose pousse. 176 pixels de haut, 236 pour les arbres (`ARBRES` dans `plan_atlas.py`). Une récolte sans image ne se verrait pas et ne se cueillerait
+pas : `tests/monde/contenu-reel.test.ts` vérifie que tout ce que le monde montre a son dessin.
+
 `sculpter.py` fait ce que la composition ne sait pas faire (une saucière, une théière) : des volumes décrits par leur distance, éclairés
 comme le reste. `betes.py` tire les bêtes de l'Éleveur de bêtes déjà peintes, à d'autres couleurs.
 

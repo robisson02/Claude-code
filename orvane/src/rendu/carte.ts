@@ -3,6 +3,7 @@ import * as Phaser from 'phaser';
 import type { CarteJouable } from '../types/api';
 import type { Case } from '../types/commun';
 import type { BiomeDef } from '../types/contenu';
+import { D } from '../donnees';
 import { CameraCarte, DEBORD } from './camera';
 import { Calques } from './calques';
 import { CREUX, PALIER, PLAN, caseEn, hauteurDe, pointX, pointY, profondeur } from './constantes';
@@ -56,6 +57,7 @@ export class VueCarte implements Terrain {
     const finesse = q === 'haute' ? 2 : q === 'normale' ? 1.6 : 1.15;
     const atlas = new Set(['communs', 'icones-ui', 'effets']);
     for (const d of carte.decors) { const a = imageDecor(d.id, carte.zone, d.variante); if (a) atlas.add(atlasDe(a.nom)!); }
+    for (const r of carte.recoltes) { const a = atlasDe(D.recolte(r.ressource).dessin); if (a) atlas.add(a); atlas.add('recoltes'); }   // une récolte vient parfois d'un pays voisin, et ce qu'elle laisse est dans la planche commune
     await Promise.all([chargerAtlas(scene, [...atlas]), creerPolice(scene)]);
     if (v.detruite) return v;
     v.sol = await SolPeint.peindre(scene, carte, { finesse: Math.min(finesse, Math.max(1.15, options.densite)), flancs: biome.flancs, dessus: () => ombresDecors(scene, v.poses) });

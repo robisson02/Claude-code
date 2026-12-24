@@ -14,7 +14,7 @@ import type { Objet, VueCarte } from '../rendu/carte';
 import { Compagnon } from '../rendu/compagnon';
 import type { Apparence } from '../rendu/creature';
 import type { SuiteGestes } from '../rendu/gestes';
-import { type Image, image } from '../rendu/images';
+import { image } from '../rendu/images';
 import { imageDecor } from '../rendu/pose';
 import { apparenceCreature, apparenceMascotte, apparenceMonture, apparenceNef, chargerCompagnons, chargerCreatures } from '../rendu/monstres';
 import { NEF } from '../rendu/montures';
@@ -41,6 +41,8 @@ const NOTES = { facile: 0xb8f0a0, equilibre: 0xfff2d6, rude: 0xffb45c, mortel: 0
 const memes = (a: Case, b: Case): boolean => a[0] === b[0] && a[1] === b[1];
 const loin = (a: Case, b: Case): number => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
 
+/** Le temps de lire « +2 Avoine folle » et l'XP avant que l'épingle de la boussole revienne au-dessus. */
+const LECTURE = 1900;
 interface GroupeVu { etat: EtatGroupe; pions: Pion[]; maison: Case; rayon: number; prochain: number }
 interface Attendu { def: PnjDef; case: Case; regard: Direction }
 interface HabitantVu extends Attendu { pion: Pion }
@@ -69,6 +71,8 @@ export class Exploration implements Tenant {
   private readonly enChemin = new Set<string>();
   private readonly groupes = new Map<string, GroupeVu>();
   private readonly recoltes = new Map<string, RecolteVue>();
+  /** Millisecondes pendant lesquelles la boussole laisse lire ce que l'on vient de cueillir. */
+  private discret = 0;
   private passages: PassageVu[] = [];
   private etabli: EtabliVu | null = null;
   private vise: Vise | null = null;
@@ -290,13 +294,14 @@ export class Exploration implements Tenant {
   }
   private versDonjon(d: PassageDef): string | null { return D.tout.donjons.find(x => x.salles.some(s => s.carte.id === d.vers) || x.sallesBoss.id === d.vers)?.id ?? null; }
 
+  /** Les ressources ; une fois cueillies, il n'en reste que du chaume, une souche, des ronds dans l'eau… */
   private poserRecoltes(vue: VueCarte, carte: CarteJouable): void {
     for (const r of monde.pointsDeRecolte(jeu.compte, carte.id)) {
-      const im = image(r.ressource.dessin); if (!im) continue;
+      const im = image(r.pleine ? r.ressource.dessin : `reste-${r.ressource.metier}`); if (!im) continue;
       const lieu = carte.recoltes.find(x => x.uid === r.uid)?.eau ?? r.case, vu = this.recoltes.get(r.uid);
       if (vu && vu.pleine === r.pleine) continue;
       vu?.objet.detruire();
-      this.recoltes.set(r.uid, { uid: r.uid, objet: poserRecolte(vue, im, lieu, r.pleine), pleine: r.pleine, case: r.case, dessin: lieu });
+      this.recoltes.set(r.uid, { uid: r.uid, objet: vue.poser(im, lieu, { hauteur: Math.min(im.h / 3.2, 75), k: 0.5, ombre: r.pleine }), pleine: r.pleine, case: r.case, dessin: lieu });
     }
   }
   private montrerSorties(vue: VueCarte, carte: CarteJouable): void { vue.calques.poser('sorties', carte.sorties.flatMap(s => s.cases), 'sortie'); }
@@ -430,6 +435,7 @@ export class Exploration implements Tenant {
     const x = systeme.recolter(jeu.compte, jeu.artisan, carte.id, uid);
     if (!x.ok) { ui.message(x.raison ?? 'La récolte a échoué.', 'refus'); return; }
     son.jouer('objet');
+    this.discret = LECTURE;
     let k = 0;
     for (const o of x.objets ?? []) vue.flotter(`+${o.n} ${systeme.objet(o.ref).nom}`, moi, { teinte: 0xfff2d6, corps: 15, retard: 160 * k++ });
     if (x.doublon) vue.flotter('Coup d’œil !', moi, { teinte: 0xffd23f, corps: 16, retard: 160 * k++ });
@@ -621,7 +627,8 @@ export class Exploration implements Tenant {
       this.secrets.pas(this.derniereCase, moi); this.bouge = true;
     }
     const la = this.vise?.point();
-    if (la) suivreRepere(vue.camera.versPage(la.x, la.y), t, !!this.vise!.signe); else if (this.vise) this.viserLaQuete();
+    this.discret -= dt;
+    if (la) suivreRepere(vue.camera.versPage(la.x, la.y), t, !!this.vise!.signe || this.discret > 0); else if (this.vise) this.viserLaQuete();
     if (!this.occupe) for (const g of this.groupes.values()) if (t > g.prochain) this.promener(g, t);
     this.passants.maj(t);
     this.seconde += dt;
@@ -687,12 +694,6 @@ export class Exploration implements Tenant {
   recadrer(): void { if (this.moi && this.vue) this.vue.camera.poser(this.moi.pieds.x, this.moi.pieds.y - 30); }
 }
 
-/** Une ressource : entière, ou coupée court quand elle est vide. */
-function poserRecolte(vue: VueCarte, im: Image, c: Case, pleine: boolean): Objet {
-  const o = vue.poser(im, c, { hauteur: Math.min(im.h / 3.2, 58), k: 0.5, ombre: true });
-  if (!pleine) { o.image.setCrop(0, im.h * 0.7, im.w, im.h * 0.3); o.image.setTint(0xb8a88c); }
-  return o;
-}
 /** Les habitants dont c'est le moment d'être là : leur condition (quête, heure, pays libéré…) est remplie. */
 const attendus = (carte: CarteJouable): Attendu[] =>
   carte.pnj.flatMap(q => (D.existe('pnj', q.id) ? [{ ...q, def: D.pnj(q.id) }] : [])).filter(q => !q.def.condition || systeme.evaluer(q.def.condition, jeu.compte, jeu.artisan));

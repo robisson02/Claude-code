@@ -93,7 +93,8 @@ function assembler(k: Casting, brut: unknown, communs: Communs, fichier: string)
   const poserBoss = (b: BossCasting, i: number, n: number, defis: string[]): void => {
     const s = reunis.boss.get(b.id), gains = butinBoss(a, b.id, i);
     const batir = (fiche: FicheBoss, ici: Carnet): BossDef | null => (ici.fautes.length ? null : monterBoss(b, fiche, 'boss', {
-      zone: a.zone, niveaux: [n, n], dessins: a.dessins, butin: [...gains, ...butinEcrit({ ...a, carnet: ici }, fiche.butin, 'boss.butin')], defis, secret: i < 0, gardesPossibles: gardes,
+      // Celui d'une ville sans niveaux revient toute l'aventure, au niveau de qui le défie
+      zone: a.zone, niveaux: i < 0 || a.niveaux ? [n, n] : [n, 200], dessins: a.dessins, butin: [...gains, ...butinEcrit({ ...a, carnet: ici }, fiche.butin, 'boss.butin')], defis, secret: i < 0, gardesPossibles: gardes,
       gardesParDefaut: i < 0 ? [] : ordinaires.slice(i * 2, i * 2 + 2).map(m => m.id), mecaniques: communs.mecaniques
     }, ici));
     const vrai = s ? batir(s.fiche, s.k) : null;
