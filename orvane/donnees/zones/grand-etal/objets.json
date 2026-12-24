@@ -612,5 +612,1630 @@
     "niveau": 150,
     "prix": 0,
     "icone": { "forme": "pain-rond", "couleurs": ["#C98A3E", "#A8332A"] }
+  },
+  {
+    "id": "beret-beurre-sucre",
+    "nom": "Béret beurre-sucre",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Comme toutes les crêpes, il se plie en quatre pour toi.",
+    "icone": { "forme": "beret", "couleurs": ["#F0AFC0", "#8A4B2F"], "motif": "uni", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "levure": [5, 7], "remontant": [3, 4], "victuailles": [37, 57] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-quatre-heures",
+      "condition": { "classe": ["patissorcier"] },
+      "sorts": [{ "sort": "patissorcier.crepe-volante", "cm": -1 }],
+      "apparence": { "forme": "beret", "couleurs": ["#F0AFC0", "#8A4B2F"], "motif": "uni", "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "gilet-pare-miettes",
+    "nom": "Gilet pare-miettes",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Il arrête les miettes, les coups, et les questions.",
+    "icone": { "forme": "gilet", "couleurs": ["#F0AFC0", "#8A4B2F"], "motif": "carreaux", "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "levure": [9, 14], "remontant": [6, 9], "victuailles": [76, 117] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-quatre-heures",
+      "condition": { "classe": ["patissorcier"] },
+      "apparence": { "forme": "gilet", "couleurs": ["#F0AFC0", "#8A4B2F"], "motif": "carreaux", "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "ceinture-a-dessert",
+    "nom": "Ceinture à dessert",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Avant le goûter, elle serre. Après, elle dessert.",
+    "icone": { "forme": "ceinture", "couleurs": ["#F0AFC0", "#8A4B2F"], "motif": "vichy", "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "levure": [8, 12], "remontant": [5, 8], "rideau": [2, 2], "victuailles": [76, 117] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-quatre-heures",
+      "condition": { "classe": ["patissorcier"] },
+      "apparence": { "forme": "ceinture", "couleurs": ["#F0AFC0", "#8A4B2F"], "motif": "vichy", "ornement": "medaillon" }
+    }
+  },
+  {
+    "id": "escarpains-d-epices",
+    "nom": "Escarpains d'épices",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Bien glacés. Un pas, une couche : derrière toi, tout brille.",
+    "icone": { "forme": "souliers", "couleurs": ["#F0AFC0", "#8A4B2F"], "motif": "uni", "ornement": "epingle" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "levure": [4, 6], "remontant": [2, 4], "victuailles": [37, 56] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-quatre-heures",
+      "condition": { "classe": ["patissorcier"] },
+      "sorts": [{ "sort": "patissorcier.glacage", "rayon": 1, "force": 10 }],
+      "apparence": { "forme": "souliers", "couleurs": ["#F0AFC0", "#8A4B2F"], "motif": "uni", "ornement": "epingle" }
+    }
+  },
+  {
+    "id": "couronne-bijou-caillou-chou",
+    "nom": "Couronne bijou-caillou-chou",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Il manque le hibou. Il la trouvait trop sucrée.",
+    "icone": { "forme": "couronne", "couleurs": ["#FBEBD0", "#C47A2C"], "motif": "losanges", "ornement": "fleur" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "levure": [9, 14], "remontant": [4, 7], "victuailles": [67, 102] },
+      "qualite": "metier",
+      "panoplie": "panoplie-de-la-bonne-nouvelle",
+      "condition": { "classe": ["patissorcier"] },
+      "sorts": [{ "sort": "patissorcier.chou-chou", "parTour": 1, "force": 15 }],
+      "apparence": { "forme": "couronne", "couleurs": ["#FBEBD0", "#C47A2C"], "motif": "losanges", "ornement": "fleur" }
+    }
+  },
+  {
+    "id": "veste-dragee-haute",
+    "nom": "Veste dragée haute",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "À tenir hors de portée des enfants, et des ennemis.",
+    "icone": { "forme": "veste", "couleurs": ["#FBEBD0", "#C47A2C"], "motif": "broderie", "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "levure": [10, 15], "remontant": [6, 10], "victuailles": [81, 124] },
+      "qualite": "metier",
+      "panoplie": "panoplie-de-la-bonne-nouvelle",
+      "condition": { "classe": ["patissorcier"] },
+      "sorts": [{ "sort": "patissorcier.douceur", "cm": -1 }],
+      "apparence": { "forme": "veste", "couleurs": ["#FBEBD0", "#C47A2C"], "motif": "broderie", "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "cordon-file-doux",
+    "nom": "Cordon File-doux",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Du sucre filé. Autour de lui, tout le monde file doux.",
+    "icone": { "forme": "cordon", "couleurs": ["#FBEBD0", "#C47A2C"], "motif": "uni", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "levure": [14, 22], "remontant": [10, 15], "victuailles": [146, 224], "rideau": [3, 5] },
+      "qualite": "metier",
+      "panoplie": "panoplie-de-la-bonne-nouvelle",
+      "condition": { "classe": ["patissorcier"] },
+      "sorts": [{ "sort": "patissorcier.paris-brest", "cm": -1 }],
+      "apparence": { "forme": "cordon", "couleurs": ["#FBEBD0", "#C47A2C"], "motif": "uni", "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "souliers-vernis-au-caramel",
+    "nom": "Souliers vernis au caramel",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Laisser refroidir avant d'y mettre le pied. Toujours.",
+    "icone": { "forme": "souliers", "couleurs": ["#FBEBD0", "#C47A2C"], "motif": "uni", "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "levure": [16, 25], "remontant": [11, 17], "victuailles": [164, 251], "fauxFuyant": [4, 6] },
+      "qualite": "metier",
+      "panoplie": "panoplie-de-la-bonne-nouvelle",
+      "condition": { "classe": ["patissorcier"] },
+      "sorts": [{ "sort": "patissorcier.piece-montee", "cm": -1, "rayon": 1 }],
+      "apparence": { "forme": "souliers", "couleurs": ["#FBEBD0", "#C47A2C"], "motif": "uni", "ornement": "medaillon" }
+    }
+  },
+  {
+    "id": "fouet-a-lier",
+    "nom": "Fouet à lier",
+    "type": "equipement",
+    "niveau": 100,
+    "prix": 0,
+    "texte": "Il lie les sauces, les crèmes, et quelques amitiés.",
+    "icone": { "forme": "fouet", "couleurs": ["#D9A24B", "#F0AFC0"], "motif": "losanges", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "levure": [8, 13], "remontant": [3, 4], "victuailles": [55, 84] },
+      "qualite": "metier",
+      "sorts": [{ "sort": "patissorcier.coup-de-fouet", "rayon": 1, "force": 15 }],
+      "apparence": { "forme": "fouet", "couleurs": ["#D9A24B", "#F0AFC0"], "motif": "losanges", "ornement": "ruban" },
+      "outil": {
+        "famille": "fouet",
+        "attaque": {
+          "id": "fouet-a-lier.coup-monte",
+          "nom": "Coup monté",
+          "emplacement": 0,
+          "niveau": 100,
+          "element": "T",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "croix", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 1.8 }],
+          "texte": "Des blancs, du poignet, et quelqu'un en dessous."
+        },
+        "classes": ["patissorcier"],
+        "suitLaMain": true
+      }
+    }
+  },
+  {
+    "id": "mon-petit-chou",
+    "nom": "Mon petit chou",
+    "type": "equipement",
+    "niveau": 12,
+    "prix": 0,
+    "texte": "Il le dit à tout le monde. À toi, il l'a écrit.",
+    "icone": { "forme": "broche", "couleurs": ["#D9483B", "#E8D3A8"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "levure": [1, 2], "victuailles": [9, 14] },
+      "qualite": "metier",
+      "condition": { "classe": ["patissorcier"] },
+      "sorts": [{ "sort": "patissorcier.glacage", "force": 15 }]
+    }
+  },
+  {
+    "id": "chou-d-essai",
+    "nom": "Chou d'essai",
+    "texte": "Trois couches de glaçage. S'il tombe, recule tes orteils.",
+    "type": "quete",
+    "niveau": 12,
+    "prix": 0,
+    "icone": { "forme": "meringue", "couleurs": ["#FFF3E4", "#E8A9B8"] }
+  },
+  {
+    "id": "grain-de-trop",
+    "nom": "Grain de trop",
+    "texte": "Un seul grain. Dans un verre d'eau, il fait une tempête.",
+    "type": "quete",
+    "niveau": 50,
+    "prix": 0,
+    "icone": { "forme": "sel-cristal", "couleurs": ["#F4F7F5", "#9FB8C0"] }
+  },
+  {
+    "id": "demi-cornichon",
+    "nom": "Demi-cornichon",
+    "texte": "L'autre moitié a refermé un client.",
+    "type": "quete",
+    "niveau": 50,
+    "prix": 0,
+    "icone": { "forme": "gousse", "couleurs": ["#5E8C3A", "#C7D98A"] }
+  },
+  {
+    "id": "mauvais-quart-d-heure",
+    "nom": "Mauvais quart d'heure",
+    "texte": "De midi à midi et quart, cent pour cent cacao. On le sent passer. D'habitude.",
+    "type": "quete",
+    "niveau": 100,
+    "prix": 0,
+    "icone": { "forme": "chocolat", "couleurs": ["#2A1510", "#5A2E1E"] }
+  },
+  {
+    "id": "pot-aux-piments",
+    "nom": "Pot aux piments",
+    "texte": "On l'a découvert une fois. Depuis, on le laisse couvert.",
+    "type": "quete",
+    "niveau": 150,
+    "prix": 0,
+    "icone": { "forme": "confiture-pot", "couleurs": ["#C8321E", "#F6E7C8"] }
+  },
+  {
+    "id": "cache-langue",
+    "nom": "Cache-langue",
+    "texte": "Comme un cache-nez, en plus court. Au bout, c'est le pompon.",
+    "type": "quete",
+    "niveau": 150,
+    "prix": 0,
+    "icone": { "forme": "laine", "couleurs": ["#E8747C", "#F7DFA8"] }
+  },
+  {
+    "id": "mouchoir-d-avance",
+    "nom": "Mouchoir d'avance",
+    "texte": "Plié en quatre, et bien sec. Pour l'instant.",
+    "type": "quete",
+    "niveau": 200,
+    "prix": 0,
+    "icone": { "forme": "tissu", "couleurs": ["#FFFFFF", "#BFD4E6"] }
+  },
+  {
+    "id": "couvre-chef-d-accusation",
+    "nom": "Couvre-chef d'accusation",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Il couvre le front, les oreilles, et une toute petite chose qu'on n'a pas dite.",
+    "icone": { "forme": "chapeau", "couleurs": ["#B5483A", "#F1E4D0"], "motif": "uni", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "levure": [12, 19], "victuailles": [63, 96] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-pied-tendre",
+      "condition": { "classe": ["bouchevalier"] },
+      "sorts": [{ "sort": "bouchevalier.croc-de-boucher", "rayon": 1 }],
+      "apparence": { "forme": "chapeau", "couleurs": ["#B5483A", "#F1E4D0"], "motif": "uni", "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "tunique-en-son-genre",
+    "nom": "Tunique en son genre",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Cousue main. À chaque point, il a demandé pardon à l'aiguille.",
+    "icone": { "forme": "tunique", "couleurs": ["#B5483A", "#F1E4D0"], "motif": "rayures", "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "levure": [12, 18], "victuailles": [112, 172] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-pied-tendre",
+      "condition": { "classe": ["bouchevalier"] },
+      "apparence": { "forme": "tunique", "couleurs": ["#B5483A", "#F1E4D0"], "motif": "rayures", "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "ceinture-et-bretzels",
+    "nom": "Ceinture et bretzels",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Au cas où la ceinture lâcherait. Et au cas où on aurait faim.",
+    "icone": { "forme": "ceinture", "couleurs": ["#B5483A", "#F1E4D0"], "motif": "uni", "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "levure": [8, 12], "victuailles": [51, 78], "rideau": [2, 2] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-pied-tendre",
+      "condition": { "classe": ["bouchevalier"] },
+      "sorts": [{ "sort": "bouchevalier.tomber-sur-un-os", "cm": -1 }],
+      "apparence": { "forme": "ceinture", "couleurs": ["#B5483A", "#F1E4D0"], "motif": "uni", "ornement": "medaillon" }
+    }
+  },
+  {
+    "id": "mise-a-pied",
+    "nom": "Mise à pied",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Du cinquante-deux. Personne ne la lui demandait : il se l'est donnée tout seul.",
+    "icone": { "forme": "sabots", "couleurs": ["#B5483A", "#F1E4D0"], "motif": "uni", "ornement": "epingle" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "levure": [12, 18], "victuailles": [78, 120], "fauxFuyant": [2, 4] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-pied-tendre",
+      "condition": { "classe": ["bouchevalier"] },
+      "apparence": { "forme": "sabots", "couleurs": ["#B5483A", "#F1E4D0"], "motif": "uni", "ornement": "epingle" }
+    }
+  },
+  {
+    "id": "heaume-sweet-heaume",
+    "nom": "Heaume sweet heaume",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "On n'y voit rien, on n'entend rien. On s'y sent tout de suite chez soi.",
+    "icone": { "forme": "casque", "couleurs": ["#94A0AC", "#8E2F2A"], "motif": "ecailles", "ornement": "plume" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "levure": [28, 42], "victuailles": [174, 267], "rideau": [5, 7] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-chevalier-servant",
+      "condition": { "classe": ["bouchevalier"] },
+      "sorts": [{ "sort": "bouchevalier.croc-de-boucher", "sansVue": true, "rayon": 1 }],
+      "apparence": { "forme": "casque", "couleurs": ["#94A0AC", "#8E2F2A"], "motif": "ecailles", "ornement": "plume" }
+    }
+  },
+  {
+    "id": "cuirasse-croute",
+    "nom": "Cuirasse-croûte",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Elle protège l'essentiel. L'essentiel est au jambon, dans la poche.",
+    "icone": { "forme": "plastron", "couleurs": ["#94A0AC", "#8E2F2A"], "motif": "losanges", "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "levure": [25, 39], "victuailles": [168, 258], "rideau": [6, 9] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-chevalier-servant",
+      "condition": { "classe": ["bouchevalier"] },
+      "sorts": [{ "sort": "bouchevalier.billot", "cm": -1 }],
+      "apparence": { "forme": "plastron", "couleurs": ["#94A0AC", "#8E2F2A"], "motif": "losanges", "ornement": "medaillon" }
+    }
+  },
+  {
+    "id": "tour-de-table",
+    "nom": "Tour de table",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Huit crans, un par convive. On vient d'en percer un neuvième.",
+    "icone": { "forme": "ceinture", "couleurs": ["#94A0AC", "#8E2F2A"], "motif": "broderie", "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "levure": [23, 35], "victuailles": [185, 284], "rideau": [10, 15] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-chevalier-servant",
+      "condition": { "classe": ["bouchevalier"] },
+      "sorts": [{ "sort": "bouchevalier.cote-de-mailles", "relance": -1 }],
+      "apparence": { "forme": "ceinture", "couleurs": ["#94A0AC", "#8E2F2A"], "motif": "broderie", "ornement": "medaillon" }
+    }
+  },
+  {
+    "id": "un-pied-devant-l-hote",
+    "nom": "Un pied devant l'hôte",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Pour entrer chez les gens. Le deuxième pied, c'est le plus dur.",
+    "icone": { "forme": "bottes", "couleurs": ["#94A0AC", "#8E2F2A"], "motif": "ecailles", "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "levure": [24, 37], "victuailles": [196, 301], "rideau": [5, 8], "ouverture": [71, 109] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-chevalier-servant",
+      "condition": { "classe": ["bouchevalier"] },
+      "sorts": [{ "sort": "bouchevalier.coup-de-jarret", "rayon": 1 }],
+      "apparence": { "forme": "bottes", "couleurs": ["#94A0AC", "#8E2F2A"], "motif": "ecailles", "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "la-coupable",
+    "nom": "La Coupable",
+    "type": "equipement",
+    "niveau": 100,
+    "prix": 0,
+    "texte": "Elle n'a fait que ce qu'on lui demandait. Elle est juste allée un peu trop loin.",
+    "icone": { "forme": "hachoir", "couleurs": ["#C7CDD6", "#7A2E22"], "motif": "uni", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "levure": [15, 23], "victuailles": [86, 133] },
+      "qualite": "metier",
+      "sorts": [{ "sort": "bouchevalier.tranche-de-vie", "rayon": 1, "force": 10 }],
+      "apparence": { "forme": "hachoir", "couleurs": ["#C7CDD6", "#7A2E22"], "motif": "uni", "ornement": "ruban" },
+      "outil": {
+        "famille": "feuille-de-boucher",
+        "attaque": {
+          "id": "la-coupable.faute-avouee",
+          "nom": "Faute avouée",
+          "emplacement": 0,
+          "niveau": 100,
+          "element": "T",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 25,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 2.3 }],
+          "texte": "À moitié pardonnée. L'autre moitié, tchac."
+        },
+        "classes": ["bouchevalier"],
+        "suitLaMain": true
+      }
+    }
+  },
+  {
+    "id": "rond-de-serviette-neuf",
+    "nom": "Rond de serviette neuf",
+    "type": "equipement",
+    "niveau": 12,
+    "prix": 0,
+    "texte": "On en avait huit. Celui-ci est neuf.",
+    "icone": { "forme": "anneau", "couleurs": ["#D9483B", "#E8D3A8"], "motif": "uni", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "levure": [2, 3], "victuailles": [12, 18] },
+      "qualite": "metier",
+      "condition": { "classe": ["bouchevalier"] },
+      "sorts": [{ "sort": "bouchevalier.tranche-de-vie", "rayon": 1 }]
+    }
+  },
+  {
+    "id": "tranche-sans-croute",
+    "nom": "Tranche sans croûte",
+    "texte": "Coupée exprès. Elle ne l'a jamais demandé. Il ne l'a jamais oublié.",
+    "type": "quete",
+    "niveau": 12,
+    "prix": 0,
+    "icone": { "forme": "biscuit", "couleurs": ["#F6E7C8", "#E4C79A"] }
+  },
+  {
+    "id": "pied-de-table",
+    "nom": "Pied de table",
+    "texte": "À quatre pieds, une table boite. À trois, jamais : il y a toujours une majorité.",
+    "type": "quete",
+    "niveau": 50,
+    "prix": 0,
+    "icone": { "forme": "buche", "couleurs": ["#8C5A34", "#C79A5B"] }
+  },
+  {
+    "id": "tranche-de-hetre",
+    "nom": "Tranche de hêtre",
+    "texte": "Trois cents ans d'un seul coup d'œil. Sacrée tranche de vie.",
+    "type": "quete",
+    "niveau": 100,
+    "prix": 0,
+    "icone": { "forme": "fromage-meule", "couleurs": ["#C79A5B", "#8C5A34"] }
+  },
+  {
+    "id": "saliere-a-ras-bord",
+    "nom": "Salière à ras bord",
+    "texte": "Ne pas courir. Ne pas rire. Surtout, ne pas éternuer.",
+    "type": "quete",
+    "niveau": 200,
+    "prix": 0,
+    "icone": { "forme": "confiture-pot", "couleurs": ["#F4F7F5", "#B9C2CC"] }
+  },
+  {
+    "id": "toque-show",
+    "nom": "Toque-show",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Une toque, un public, et c'est parti. Le public aussi, d'ailleurs.",
+    "icone": { "forme": "toque", "couleurs": ["#8C3B3B", "#EBD3AE"], "motif": "rayures", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "levure": [5, 8], "remontant": [3, 4], "victuailles": [38, 58] },
+      "qualite": "metier",
+      "panoplie": "panoplie-de-la-parenthese",
+      "condition": { "classe": ["pateladin"] },
+      "sorts": [{ "sort": "pateladin.coup-de-saucisson", "rayon": 1, "force": 10 }],
+      "apparence": { "forme": "toque", "couleurs": ["#8C3B3B", "#EBD3AE"], "motif": "rayures", "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "blouse-a-tiroirs",
+    "nom": "Blouse à tiroirs",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Dans chaque tiroir, une histoire. Dans chaque histoire, un tiroir.",
+    "icone": { "forme": "blouse", "couleurs": ["#8C3B3B", "#EBD3AE"], "motif": "carreaux", "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "levure": [9, 14], "remontant": [6, 9], "victuailles": [76, 117] },
+      "qualite": "metier",
+      "panoplie": "panoplie-de-la-parenthese",
+      "condition": { "classe": ["pateladin"] },
+      "apparence": { "forme": "blouse", "couleurs": ["#8C3B3B", "#EBD3AE"], "motif": "carreaux", "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "ceinture-boucle-la",
+    "nom": "Ceinture Boucle-la",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Un cran pour se taire. Henri Yettes le cherche encore.",
+    "icone": { "forme": "ceinture", "couleurs": ["#8C3B3B", "#EBD3AE"], "motif": "uni", "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "levure": [8, 12], "remontant": [5, 8], "rideau": [2, 2], "victuailles": [76, 117] },
+      "qualite": "metier",
+      "panoplie": "panoplie-de-la-parenthese",
+      "condition": { "classe": ["pateladin"] },
+      "apparence": { "forme": "ceinture", "couleurs": ["#8C3B3B", "#EBD3AE"], "motif": "uni", "ornement": "medaillon" }
+    }
+  },
+  {
+    "id": "sabots-a-reculons",
+    "nom": "Sabots à reculons",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Pour écouter poliment, en s'éloignant.",
+    "icone": { "forme": "sabots", "couleurs": ["#8C3B3B", "#EBD3AE"], "motif": "uni", "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "levure": [6, 10], "remontant": [4, 6], "fauxFuyant": [1, 2], "victuailles": [61, 94] },
+      "qualite": "metier",
+      "panoplie": "panoplie-de-la-parenthese",
+      "condition": { "classe": ["pateladin"] },
+      "sorts": [{ "sort": "pateladin.jambondissement", "rayon": 1 }],
+      "apparence": { "forme": "sabots", "couleurs": ["#8C3B3B", "#EBD3AE"], "motif": "uni", "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "casque-a-point",
+    "nom": "Casque à point",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Saignant, il prend l'eau. À point, il prend les coups.",
+    "icone": { "forme": "casque", "couleurs": ["#6E6578", "#D8A23A"], "motif": "uni", "ornement": "epingle" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "levure": [28, 43], "remontant": [7, 11], "victuailles": [177, 271] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-reviens-y",
+      "condition": { "classe": ["pateladin"] },
+      "sorts": [{ "sort": "pateladin.fumee-sacree", "relance": -1 }],
+      "apparence": { "forme": "casque", "couleurs": ["#6E6578", "#D8A23A"], "motif": "uni", "ornement": "epingle" }
+    }
+  },
+  {
+    "id": "plastron-pate-de-foi",
+    "nom": "Plastron Pâté-de-foi",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Il y croit dur comme croûte. Ça tient chaud.",
+    "icone": { "forme": "plastron", "couleurs": ["#6E6578", "#D8A23A"], "motif": "broderie", "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "levure": [22, 34], "remontant": [7, 11], "victuailles": [146, 224] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-reviens-y",
+      "condition": { "classe": ["pateladin"] },
+      "sorts": [{ "sort": "pateladin.pate-en-croute", "cm": -1 }],
+      "apparence": { "forme": "plastron", "couleurs": ["#6E6578", "#D8A23A"], "motif": "broderie", "ornement": "medaillon" }
+    }
+  },
+  {
+    "id": "cordon-de-rappel",
+    "nom": "Cordon de rappel",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "On tire dessus, et quelqu'un revient. Des fois, c'est long.",
+    "icone": { "forme": "cordon", "couleurs": ["#6E6578", "#D8A23A"], "motif": "rayures", "ornement": "grelot" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "levure": [16, 25], "remontant": [5, 8], "victuailles": [133, 204], "rideau": [3, 5] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-reviens-y",
+      "condition": { "classe": ["pateladin"] },
+      "sorts": [{ "sort": "pateladin.rillettes-reconfortantes", "relance": -1 }],
+      "apparence": { "forme": "cordon", "couleurs": ["#6E6578", "#D8A23A"], "motif": "rayures", "ornement": "grelot" }
+    }
+  },
+  {
+    "id": "souliers-aller-retour",
+    "nom": "Souliers aller-retour",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Henri Yettes insiste sur le retour.",
+    "icone": { "forme": "souliers", "couleurs": ["#6E6578", "#D8A23A"], "motif": "vichy", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "levure": [18, 28], "remontant": [6, 9], "victuailles": [146, 224], "fauxFuyant": [4, 5] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-reviens-y",
+      "condition": { "classe": ["pateladin"] },
+      "sorts": [{ "sort": "pateladin.jambondissement", "cm": -1 }],
+      "apparence": { "forme": "souliers", "couleurs": ["#6E6578", "#D8A23A"], "motif": "vichy", "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "le-fil-de-l-histoire",
+    "nom": "Le Fil de l'Histoire",
+    "type": "equipement",
+    "niveau": 100,
+    "prix": 0,
+    "texte": "Henri Yettes l'a cherché partout. Il était sur la lame.",
+    "icone": { "forme": "couteau", "couleurs": ["#C9CED6", "#8C3B3B"], "motif": "uni", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "levure": [10, 16], "remontant": [3, 5], "victuailles": [67, 103] },
+      "qualite": "metier",
+      "sorts": [{ "sort": "pateladin.fumoir", "cm": -1, "force": 10 }],
+      "apparence": { "forme": "couteau", "couleurs": ["#C9CED6", "#8C3B3B"], "motif": "uni", "ornement": "ruban" },
+      "outil": {
+        "famille": "couteau",
+        "attaque": {
+          "id": "le-fil-de-l-histoire.rentrer-dans-le-lard",
+          "nom": "Rentrer dans le lard",
+          "emplacement": 0,
+          "niveau": 100,
+          "element": "T",
+          "cm": 3,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 15,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 1.85 }],
+          "texte": "Droit au but, et sans digression."
+        },
+        "classes": ["pateladin"],
+        "suitLaMain": true
+      }
+    }
+  },
+  {
+    "id": "medaille-du-porc-parole",
+    "nom": "Médaille du porc-parole",
+    "type": "equipement",
+    "niveau": 12,
+    "prix": 0,
+    "texte": "Tu as porté la parole d'Henri Yettes. Entière. C'était lourd.",
+    "icone": { "forme": "medaille", "couleurs": ["#D9483B", "#E8D3A8"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "levure": [2, 2], "victuailles": [14, 22] },
+      "qualite": "metier",
+      "condition": { "classe": ["pateladin"] },
+      "sorts": [{ "sort": "pateladin.fumoir", "rayon": 1 }]
+    }
+  },
+  {
+    "id": "tartine-jusqu-aux-bords",
+    "nom": "Tartine jusqu'aux bords",
+    "texte": "Il y a du pain, dessous. Il suffit de creuser.",
+    "type": "quete",
+    "niveau": 12,
+    "prix": 0,
+    "icone": { "forme": "pain-rond", "couleurs": ["#E9C792", "#B5654A"] }
+  },
+  {
+    "id": "fin-de-rechange",
+    "nom": "Fin de rechange",
+    "texte": "« Et ils vécurent heureux. » Taille unique. Va avec tout.",
+    "type": "quete",
+    "niveau": 50,
+    "prix": 0,
+    "icone": { "forme": "parchemin", "couleurs": ["#F4E9CF", "#6FA35B"] }
+  },
+  {
+    "id": "couteau-sans-fil",
+    "nom": "Couteau sans fil",
+    "texte": "Un modèle sans fil. Ça ne coupe jamais.",
+    "type": "quete",
+    "niveau": 100,
+    "prix": 0,
+    "icone": { "forme": "tole", "couleurs": ["#C9CED6", "#8C3B3B"] }
+  },
+  {
+    "id": "miette-de-la-veille",
+    "nom": "Miette de la veille",
+    "texte": "De la veille, sûrement. Reste à savoir laquelle.",
+    "type": "quete",
+    "niveau": 100,
+    "prix": 0,
+    "icone": { "forme": "miettes", "couleurs": ["#C98A3E", "#8C3B3B"] }
+  },
+  {
+    "id": "pot-de-la-fin",
+    "nom": "Pot de la fin",
+    "texte": "De la moutarde. En vingt-huit ans, elle n'est montée au nez de personne.",
+    "type": "quete",
+    "niveau": 150,
+    "prix": 0,
+    "icone": { "forme": "confiture-pot", "couleurs": ["#D9A41E", "#6B4A1E"] }
+  },
+  {
+    "id": "couvre-chevre",
+    "nom": "Couvre-chèvre",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Il bêle un peu quand on le retire. Alors, on le garde.",
+    "icone": { "forme": "beret", "couleurs": ["#3F5F8A", "#EFE6CF"], "motif": "uni", "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "levure": [12, 19], "victuailles": [76, 117], "rideau": [2, 3] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-petit-bleu",
+      "condition": { "classe": ["fromagicien"] },
+      "apparence": { "forme": "beret", "couleurs": ["#3F5F8A", "#EFE6CF"], "motif": "uni", "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "bleu-de-froid",
+    "nom": "Bleu de froid",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Un bleu de travail, pour la cave. On en ressort de la même couleur. Attention à l'épingle.",
+    "icone": { "forme": "blouse", "couleurs": ["#3F5F8A", "#EFE6CF"], "motif": "uni", "ornement": "epingle" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "levure": [8, 12], "victuailles": [53, 81], "rideau": [2, 3] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-petit-bleu",
+      "condition": { "classe": ["fromagicien"] },
+      "sorts": [{ "sort": "fromagicien.affinage", "parTour": 1 }],
+      "apparence": { "forme": "blouse", "couleurs": ["#3F5F8A", "#EFE6CF"], "motif": "uni", "ornement": "epingle" }
+    }
+  },
+  {
+    "id": "cordon-en-cas-de-brie",
+    "nom": "Cordon en cas de brie",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "« En cas de brie, tirer le cordon. » Quelqu'un arrive toujours. Avec du pain.",
+    "icone": { "forme": "cordon", "couleurs": ["#3F5F8A", "#EFE6CF"], "motif": "uni", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "levure": [9, 14], "victuailles": [76, 117], "rideau": [4, 6] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-petit-bleu",
+      "condition": { "classe": ["fromagicien"] },
+      "apparence": { "forme": "cordon", "couleurs": ["#3F5F8A", "#EFE6CF"], "motif": "uni", "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "patins-a-raclette",
+    "nom": "Patins à raclette",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "On ne freine pas : on fond.",
+    "icone": { "forme": "chaussons", "couleurs": ["#3F5F8A", "#EFE6CF"], "motif": "carreaux", "ornement": "grelot" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "levure": [8, 12], "victuailles": [61, 94], "rideau": [2, 3], "ouverture": [22, 34] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-petit-bleu",
+      "condition": { "classe": ["fromagicien"] },
+      "sorts": [{ "sort": "fromagicien.glissade-a-raclette", "rayon": 1 }],
+      "apparence": { "forme": "chaussons", "couleurs": ["#3F5F8A", "#EFE6CF"], "motif": "carreaux", "ornement": "grelot" }
+    }
+  },
+  {
+    "id": "haut-de-fourme",
+    "nom": "Haut-de-fourme",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "On y plonge la main, et il en sort un lapin. Vexé : il dînait.",
+    "icone": { "forme": "chapeau", "couleurs": ["#2B2740", "#E6C65A"], "motif": "uni", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "levure": [30, 46], "victuailles": [189, 290], "ouverture": [77, 119] },
+      "qualite": "metier",
+      "panoplie": "panoplie-des-grandes-occasions",
+      "condition": { "classe": ["fromagicien"] },
+      "sorts": [{ "sort": "fromagicien.trou-d-emmental", "sansVue": true }],
+      "apparence": { "forme": "chapeau", "couleurs": ["#2B2740", "#E6C65A"], "motif": "uni", "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "queue-de-pis",
+    "nom": "Queue-de-pis",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "L'habit des très grandes soirées. Quatre boutons. Ne tire pas dessus.",
+    "icone": { "forme": "veste", "couleurs": ["#2B2740", "#E6C65A"], "motif": "uni", "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "levure": [22, 34], "victuailles": [146, 224], "ouverture": [73, 112] },
+      "qualite": "metier",
+      "panoplie": "panoplie-des-grandes-occasions",
+      "condition": { "classe": ["fromagicien"] },
+      "sorts": [{ "sort": "fromagicien.petit-lait", "cm": -1 }],
+      "apparence": { "forme": "veste", "couleurs": ["#2B2740", "#E6C65A"], "motif": "uni", "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "montre-a-gout-sec",
+    "nom": "Montre à goût sec",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Elle ne donne pas l'heure. Elle dit : « Pas encore. »",
+    "icone": { "forme": "chaine", "couleurs": ["#2B2740", "#E6C65A"], "motif": "uni", "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "levure": [21, 32], "victuailles": [168, 258], "ouverture": [69, 106], "rideau": [4, 6] },
+      "qualite": "metier",
+      "panoplie": "panoplie-des-grandes-occasions",
+      "condition": { "classe": ["fromagicien"] },
+      "sorts": [{ "sort": "fromagicien.comte-a-rebours", "cm": -1 }],
+      "apparence": { "forme": "chaine", "couleurs": ["#2B2740", "#E6C65A"], "motif": "uni", "ornement": "medaillon" }
+    }
+  },
+  {
+    "id": "souliers-a-talon-de-comte",
+    "nom": "Souliers à talon de comté",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Des souliers du dimanche. Quelqu'un a barré « dimanche », et écrit « jeudi ».",
+    "icone": { "forme": "souliers", "couleurs": ["#2B2740", "#E6C65A"], "motif": "uni", "ornement": "epingle" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "levure": [16, 25], "victuailles": [131, 201], "ouverture": [54, 82], "fauxFuyant": [3, 5] },
+      "qualite": "metier",
+      "panoplie": "panoplie-des-grandes-occasions",
+      "condition": { "classe": ["fromagicien"] },
+      "sorts": [{ "sort": "fromagicien.glissade-a-raclette", "cm": -1, "rayon": 1 }],
+      "apparence": { "forme": "souliers", "couleurs": ["#2B2740", "#E6C65A"], "motif": "uni", "ornement": "epingle" }
+    }
+  },
+  {
+    "id": "quelque-chose-de-louche",
+    "nom": "Quelque Chose de Louche",
+    "type": "equipement",
+    "niveau": 100,
+    "prix": 0,
+    "texte": "Elle était au mur. Elle a tout vu. Elle ne dira rien.",
+    "icone": { "forme": "louche", "couleurs": ["#D8B441", "#3F5F8A"], "motif": "uni", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "levure": [16, 24], "victuailles": [89, 136] },
+      "qualite": "metier",
+      "sorts": [{ "sort": "fromagicien.fondue", "rayon": 1, "force": 10 }],
+      "apparence": { "forme": "louche", "couleurs": ["#D8B441", "#3F5F8A"], "motif": "uni", "ornement": "ruban" },
+      "outil": {
+        "famille": "louche",
+        "attaque": {
+          "id": "quelque-chose-de-louche.une-louche-de-plus",
+          "nom": "Une louche de plus",
+          "emplacement": 0,
+          "niveau": 100,
+          "element": "T",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 2.25 }],
+          "texte": "On ressert l'ennemi. Il n'a pas osé dire non."
+        },
+        "classes": ["fromagicien"],
+        "suitLaMain": true
+      }
+    }
+  },
+  {
+    "id": "cle-du-paillasson",
+    "nom": "Clé du paillasson",
+    "type": "equipement",
+    "niveau": 12,
+    "prix": 0,
+    "texte": "Elle ouvre toutes les portes de la réserve. Sauf une.",
+    "icone": { "forme": "collier", "couleurs": ["#D9483B", "#E8D3A8"], "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "levure": [2, 3], "victuailles": [12, 18] },
+      "qualite": "metier",
+      "condition": { "classe": ["fromagicien"] },
+      "sorts": [{ "sort": "fromagicien.bleu-d-orage", "rayon": 1 }]
+    }
+  },
+  {
+    "id": "boudin-de-porte",
+    "nom": "Boudin de porte",
+    "texte": "On lui demande de rester couché devant une porte. Il a ça dans le sang.",
+    "type": "quete",
+    "niveau": 12,
+    "prix": 0,
+    "icone": { "forme": "saucisse", "couleurs": ["#5A2A2E", "#E9D2B0"] }
+  },
+  {
+    "id": "assiette-de-plus",
+    "nom": "Assiette de plus",
+    "texte": "Il en reste toujours une. C'est le principe.",
+    "type": "quete",
+    "niveau": 150,
+    "prix": 0,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#F4F1EA", "#7A8FA6"] }
+  },
+  {
+    "id": "casquette-de-quatre-quarts",
+    "nom": "Casquette de quatre-quarts",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "De quart le matin, à midi, le soir et la nuit. Ça finit par faire un gâteau.",
+    "icone": { "forme": "casquette", "couleurs": ["#2F4B6E", "#D8573C"], "motif": "uni", "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "levure": [6, 10], "ouverture": [16, 24], "victuailles": [39, 60] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-quai-vive",
+      "condition": { "classe": ["merlanceur"] },
+      "sorts": [{ "sort": "merlanceur.harpon", "sansVue": true, "rayon": 1 }],
+      "apparence": { "forme": "casquette", "couleurs": ["#2F4B6E", "#D8573C"], "motif": "uni", "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "caban-a-frites",
+    "nom": "Caban à frites",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Deux grandes poches : une pour le sel, une pour la mayonnaise.",
+    "icone": { "forme": "veste", "couleurs": ["#2F4B6E", "#D8573C"], "motif": "rayures", "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "levure": [11, 18], "ouverture": [38, 59], "victuailles": [76, 117] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-quai-vive",
+      "condition": { "classe": ["merlanceur"] },
+      "apparence": { "forme": "veste", "couleurs": ["#2F4B6E", "#D8573C"], "motif": "rayures", "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "ceinture-a-petits-bulots",
+    "nom": "Ceinture à petits bulots",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "En attendant de partir, elle en a fait plusieurs.",
+    "icone": { "forme": "sacoche", "couleurs": ["#2F4B6E", "#D8573C"], "motif": "uni", "ornement": "grelot" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "levure": [9, 14], "ouverture": [31, 48], "victuailles": [76, 117], "rideau": [2, 3] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-quai-vive",
+      "condition": { "classe": ["merlanceur"] },
+      "apparence": { "forme": "sacoche", "couleurs": ["#2F4B6E", "#D8573C"], "motif": "uni", "ornement": "grelot" }
+    }
+  },
+  {
+    "id": "bottes-en-touche",
+    "nom": "Bottes en touche",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Dès qu'on lui pose une question, elle les enfile.",
+    "icone": { "forme": "bottes", "couleurs": ["#2F4B6E", "#D8573C"], "motif": "uni", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "levure": [6, 9], "ouverture": [21, 31], "victuailles": [50, 77], "fauxFuyant": [1, 2] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-quai-vive",
+      "condition": { "classe": ["merlanceur"] },
+      "sorts": [{ "sort": "merlanceur.maree-montante", "cm": -1 }],
+      "apparence": { "forme": "bottes", "couleurs": ["#2F4B6E", "#D8573C"], "motif": "uni", "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "bicorne-de-brume",
+    "nom": "Bicorne de brume",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Un chapeau d'amiral. Elle l'agitait quand les autres partaient.",
+    "icone": { "forme": "chapeau", "couleurs": ["#F2E2BF", "#2B3D5E"], "motif": "broderie", "ornement": "plume" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "levure": [9, 14], "victuailles": [58, 90], "fauxFuyant": [2, 2] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-faux-depart",
+      "condition": { "classe": ["merlanceur"] },
+      "sorts": [{ "sort": "merlanceur.thon-nerre", "cm": -1, "sansVue": true }],
+      "apparence": { "forme": "chapeau", "couleurs": ["#F2E2BF", "#2B3D5E"], "motif": "broderie", "ornement": "plume" }
+    }
+  },
+  {
+    "id": "cape-de-bonne-esperance",
+    "nom": "Cape de Bonne-Espérance",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Vingt ans qu'elle rêve de la passer.",
+    "icone": { "forme": "cape", "couleurs": ["#F2E2BF", "#2B3D5E"], "motif": "etoiles", "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "levure": [26, 40], "victuailles": [172, 264], "fauxFuyant": [6, 9] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-faux-depart",
+      "condition": { "classe": ["merlanceur"] },
+      "sorts": [{ "sort": "merlanceur.banc-de-sardines", "parTour": 1 }],
+      "apparence": { "forme": "cape", "couleurs": ["#F2E2BF", "#2B3D5E"], "motif": "etoiles", "ornement": "medaillon" }
+    }
+  },
+  {
+    "id": "noeud-de-saint-jacques",
+    "nom": "Nœud de Saint-Jacques",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Celui-là, elle sait le défaire. Elle te montre. Trois fois.",
+    "icone": { "forme": "cordon", "couleurs": ["#F2E2BF", "#2B3D5E"], "motif": "uni", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "levure": [21, 33], "victuailles": [174, 267], "fauxFuyant": [5, 7], "rideau": [4, 6] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-faux-depart",
+      "condition": { "classe": ["merlanceur"] },
+      "sorts": [{ "sort": "merlanceur.hamecon", "sansVue": true, "rayon": 1 }],
+      "apparence": { "forme": "cordon", "couleurs": ["#F2E2BF", "#2B3D5E"], "motif": "uni", "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "espadon-drilles",
+    "nom": "Espadon-drilles",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Taillées pour les sept mers. Elles ont fait le tour du quai, une fois.",
+    "icone": { "forme": "espadrilles", "couleurs": ["#F2E2BF", "#2B3D5E"], "motif": "rayures", "ornement": "epingle" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "levure": [21, 32], "victuailles": [168, 258], "fauxFuyant": [9, 13] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-faux-depart",
+      "condition": { "classe": ["merlanceur"] },
+      "sorts": [{ "sort": "merlanceur.bain-de-mer", "cm": -1 }],
+      "apparence": { "forme": "espadrilles", "couleurs": ["#F2E2BF", "#2B3D5E"], "motif": "rayures", "ornement": "epingle" }
+    }
+  },
+  {
+    "id": "le-petit-harpon-rouge",
+    "nom": "Le Petit Harpon rouge",
+    "type": "equipement",
+    "niveau": 100,
+    "prix": 0,
+    "texte": "Comme neuf. Il n'a jamais piqué que des frites.",
+    "icone": { "forme": "harpon", "couleurs": ["#C8372D", "#8A5A33"], "motif": "uni", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "levure": [8, 13], "ouverture": [27, 42], "victuailles": [55, 84] },
+      "qualite": "metier",
+      "sorts": [{ "sort": "merlanceur.harpon", "rayon": 1, "force": 15 }],
+      "apparence": { "forme": "harpon", "couleurs": ["#C8372D", "#8A5A33"], "motif": "uni", "ornement": "ruban" },
+      "outil": {
+        "famille": "harpon",
+        "attaque": {
+          "id": "le-petit-harpon-rouge.pour-mieux-te-piquer",
+          "nom": "Pour mieux te piquer",
+          "emplacement": 0,
+          "niveau": 100,
+          "element": "T",
+          "cm": 4,
+          "rayon": { "min": 2, "max": 5, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 2.05 }],
+          "texte": "… mon enfant. Un baiser de Mère-Grand Large."
+        },
+        "classes": ["merlanceur"],
+        "suitLaMain": true
+      }
+    }
+  },
+  {
+    "id": "ancre-sympathique",
+    "nom": "Ancre sympathique",
+    "type": "equipement",
+    "niveau": 12,
+    "prix": 0,
+    "texte": "Elle n'a jamais touché le fond. Il reste l'étiquette.",
+    "icone": { "forme": "collier", "couleurs": ["#3F7F9E", "#F4F1EA"], "motif": "uni", "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "levure": [1, 2], "victuailles": [9, 14] },
+      "qualite": "metier",
+      "condition": { "classe": ["merlanceur"] },
+      "sorts": [{ "sort": "merlanceur.saut-de-carpe", "cm": -1 }]
+    }
+  },
+  {
+    "id": "bouchon-de-bouche-a-oreille",
+    "nom": "Bouchon de bouche-à-oreille",
+    "texte": "Offert à Judas Bricot, pour sa bouche. N'a jamais servi. Tout le monde le sait.",
+    "type": "quete",
+    "niveau": 12,
+    "prix": 0,
+    "icone": { "forme": "bouchon", "couleurs": ["#B98A57", "#8C6238"] }
+  },
+  {
+    "id": "bouteille-a-l-amer",
+    "nom": "Bouteille à l'amer",
+    "texte": "Vingt ans au fond, et pas une trace. Il l'a relavée avant de la rendre.",
+    "type": "quete",
+    "niveau": 150,
+    "prix": 0,
+    "icone": { "forme": "bouteille", "couleurs": ["#9CC3C9", "#5E8C98"] }
+  },
+  {
+    "id": "vrai-filet",
+    "nom": "Vrai filet",
+    "texte": "Cousu main par Marin Ade. Son seul défaut : il pêche par excès.",
+    "type": "quete",
+    "niveau": 200,
+    "prix": 0,
+    "icone": { "forme": "toile", "couleurs": ["#E8D9B5", "#8B6B43"] }
+  },
+  {
+    "id": "serre-tete-a-tete",
+    "nom": "Serre-tête-à-tête",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Pour les secrets à deux. À trois, il serre.",
+    "icone": { "forme": "serre-tete", "couleurs": ["#7A8450", "#EFA24C"], "motif": "uni", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "levure": [8, 13], "victuailles": [53, 81], "ouverture": [22, 33] },
+      "qualite": "metier",
+      "panoplie": "panoplie-de-l-air-de-rien",
+      "condition": { "classe": ["traitreur"] },
+      "sorts": [{ "sort": "traitreur.amuse-bouche", "parTour": 1 }],
+      "apparence": { "forme": "serre-tete", "couleurs": ["#7A8450", "#EFA24C"], "motif": "uni", "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "veste-a-retourner",
+    "nom": "Veste à retourner",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Un côté pour servir, un côté pour trahir. Dans la poche, une tache orange. Elle était là avant toi.",
+    "icone": { "forme": "veste", "couleurs": ["#7A8450", "#EFA24C"], "motif": "carreaux", "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "levure": [11, 18], "victuailles": [76, 117], "ouverture": [38, 59] },
+      "qualite": "metier",
+      "panoplie": "panoplie-de-l-air-de-rien",
+      "condition": { "classe": ["traitreur"] },
+      "apparence": { "forme": "veste", "couleurs": ["#7A8450", "#EFA24C"], "motif": "carreaux", "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "sacoche-bouche-cousue",
+    "nom": "Sacoche bouche cousue",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Elle avale tout, elle ne répète rien. Judas l'a portée une matinée.",
+    "icone": { "forme": "sacoche", "couleurs": ["#7A8450", "#EFA24C"], "motif": "uni", "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "levure": [9, 14], "victuailles": [76, 117], "ouverture": [31, 48], "rideau": [2, 3] },
+      "qualite": "metier",
+      "panoplie": "panoplie-de-l-air-de-rien",
+      "condition": { "classe": ["traitreur"] },
+      "apparence": { "forme": "sacoche", "couleurs": ["#7A8450", "#EFA24C"], "motif": "uni", "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "chaussons-a-pas-de-veloute",
+    "nom": "Chaussons à pas de velouté",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Sans un bruit. Surtout, n'y ajoute jamais de croûtons.",
+    "icone": { "forme": "chaussons", "couleurs": ["#7A8450", "#EFA24C"], "motif": "pois", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "levure": [6, 9], "victuailles": [50, 77], "ouverture": [21, 31], "fauxFuyant": [1, 2] },
+      "qualite": "metier",
+      "panoplie": "panoplie-de-l-air-de-rien",
+      "condition": { "classe": ["traitreur"] },
+      "sorts": [{ "sort": "traitreur.service-discret", "cm": -1 }],
+      "apparence": { "forme": "chaussons", "couleurs": ["#7A8450", "#EFA24C"], "motif": "pois", "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "kepigeon",
+    "nom": "Képigeon",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "On a pu élargir le gilet. Le képi, non. La plume est d'origine.",
+    "icone": { "forme": "casquette", "couleurs": ["#6E7C94", "#EFA24C"], "motif": "uni", "ornement": "plume" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "levure": [28, 42], "victuailles": [174, 267], "coupDeMaitre": [2, 3] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-pigeon-voyageur",
+      "condition": { "classe": ["traitreur"] },
+      "sorts": [{ "sort": "traitreur.canape", "sansVue": true, "rayon": 1 }],
+      "apparence": { "forme": "casquette", "couleurs": ["#6E7C94", "#EFA24C"], "motif": "uni", "ornement": "plume" }
+    }
+  },
+  {
+    "id": "gilet-a-ramages",
+    "nom": "Gilet à ramages",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Le ramage va avec le plumage. Le fromage est dans le panier.",
+    "icone": { "forme": "gilet", "couleurs": ["#6E7C94", "#EFA24C"], "motif": "losanges", "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "levure": [25, 39], "victuailles": [168, 258], "coupDeMaitre": [2, 3] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-pigeon-voyageur",
+      "condition": { "classe": ["traitreur"] },
+      "sorts": [{ "sort": "traitreur.buffet-a-volonte", "cm": -1 }],
+      "apparence": { "forme": "gilet", "couleurs": ["#6E7C94", "#EFA24C"], "motif": "losanges", "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "ceinture-du-panier-perce",
+    "nom": "Ceinture du panier percé",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Tout ce qu'on y met finit chez les autres. C'est fait exprès.",
+    "icone": { "forme": "ceinture", "couleurs": ["#6E7C94", "#EFA24C"], "motif": "broderie", "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "levure": [18, 28], "victuailles": [146, 224], "coupDeMaitre": [1, 2], "rideau": [4, 5] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-pigeon-voyageur",
+      "condition": { "classe": ["traitreur"] },
+      "sorts": [{ "sort": "traitreur.cocktail-explosif", "cm": -1 }],
+      "apparence": { "forme": "ceinture", "couleurs": ["#6E7C94", "#EFA24C"], "motif": "broderie", "ornement": "medaillon" }
+    }
+  },
+  {
+    "id": "souliers-poids-plume",
+    "nom": "Souliers poids plume",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "On pose le pied, on pose le panier, et on ne pose pas de questions.",
+    "icone": { "forme": "souliers", "couleurs": ["#6E7C94", "#EFA24C"], "motif": "uni", "ornement": "plume" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "levure": [24, 37], "victuailles": [194, 298], "coupDeMaitre": [2, 3], "fauxFuyant": [5, 7] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-pigeon-voyageur",
+      "condition": { "classe": ["traitreur"] },
+      "sorts": [{ "sort": "traitreur.service-discret", "relance": -1 }],
+      "apparence": { "forme": "souliers", "couleurs": ["#6E7C94", "#EFA24C"], "motif": "uni", "ornement": "plume" }
+    }
+  },
+  {
+    "id": "le-coupe-court",
+    "nom": "Le Coupe-Court",
+    "type": "equipement",
+    "niveau": 100,
+    "prix": 0,
+    "texte": "Il ne coupe pas les cheveux en quatre. Juste les questions en deux.",
+    "icone": { "forme": "couteau", "couleurs": ["#EFA24C", "#5E6B3A"], "motif": "rayures", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "levure": [13, 20], "ouverture": [44, 68], "victuailles": [89, 136] },
+      "qualite": "metier",
+      "sorts": [{ "sort": "traitreur.service-a-l-assiette", "cm": -1, "relance": -1 }],
+      "apparence": { "forme": "couteau", "couleurs": ["#EFA24C", "#5E6B3A"], "motif": "rayures", "ornement": "ruban" },
+      "outil": {
+        "famille": "couteau",
+        "attaque": {
+          "id": "le-coupe-court.question-tranchee",
+          "nom": "Question tranchée",
+          "emplacement": 0,
+          "niveau": 100,
+          "element": "T",
+          "cm": 3,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 15,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 1.85 }],
+          "texte": "Net, d'un seul coup. On n'y reviendra pas."
+        },
+        "classes": ["traitreur"],
+        "suitLaMain": true
+      }
+    }
+  },
+  {
+    "id": "judas-de-poche",
+    "nom": "Judas de poche",
+    "type": "equipement",
+    "niveau": 12,
+    "prix": 0,
+    "texte": "Un petit trou, et toute la ville dedans. On regarde, mais on ne reste pas.",
+    "icone": { "forme": "medaille", "couleurs": ["#D9483B", "#E8D3A8"], "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "levure": [1, 2], "ouverture": [6, 10], "victuailles": [11, 17] },
+      "qualite": "metier",
+      "condition": { "classe": ["traitreur"] },
+      "sorts": [{ "sort": "traitreur.amuse-bouche", "rayon": 1 }]
+    }
+  },
+  {
+    "id": "plat-bien-lave",
+    "nom": "Plat bien lavé",
+    "texte": "Une petite tache orange n'a pas voulu partir. Elle a peut-être quelque chose à dire.",
+    "type": "quete",
+    "niveau": 12,
+    "prix": 0,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#F4F1EA", "#EFA24C"] }
+  },
+  {
+    "id": "panier-encore-chaud",
+    "nom": "Panier encore chaud",
+    "texte": "Entrée, plat, dessert. L'étiquette est à l'envers, et personne ne t'a demandé de la retourner.",
+    "type": "quete",
+    "niveau": 150,
+    "prix": 0,
+    "icone": { "forme": "panier", "couleurs": ["#C9A36B", "#EFA24C"] }
+  },
+  {
+    "id": "chapeau-bas",
+    "nom": "Chapeau bas",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "On le lève devant chaque rang. Il y a quarante rangs.",
+    "icone": { "forme": "chapeau", "couleurs": ["#5B8C3E", "#D9506B"], "motif": "epis", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "levure": [7, 10], "victuailles": [41, 63], "ouverture": [17, 26] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-jardin-secret",
+      "condition": { "classe": ["legumancien"] },
+      "sorts": [{ "sort": "legumancien.semis", "parTour": 1 }],
+      "apparence": { "forme": "chapeau", "couleurs": ["#5B8C3E", "#D9506B"], "motif": "epis", "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "tablier-de-madame-arrosoir",
+    "nom": "Tablier de Madame Arrosoir",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Quelqu'un a brodé « Rita » dessus. C'est une autre Rita.",
+    "icone": { "forme": "tablier", "couleurs": ["#5B8C3E", "#D9506B"], "motif": "broderie", "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "levure": [6, 9], "victuailles": [39, 60], "ouverture": [20, 30], "commis": [1, 1] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-jardin-secret",
+      "condition": { "classe": ["legumancien"] },
+      "apparence": { "forme": "tablier", "couleurs": ["#5B8C3E", "#D9506B"], "motif": "broderie", "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "ceinture-de-haricots-verts",
+    "nom": "Ceinture de haricots verts",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Dix haricots, dix crans. Au dernier, c'est la fin.",
+    "icone": { "forme": "ceinture", "couleurs": ["#5B8C3E", "#D9506B"], "motif": "uni", "ornement": "epingle" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "levure": [9, 14], "victuailles": [76, 117], "ouverture": [31, 48], "rideau": [2, 3] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-jardin-secret",
+      "condition": { "classe": ["legumancien"] },
+      "apparence": { "forme": "ceinture", "couleurs": ["#5B8C3E", "#D9506B"], "motif": "uni", "ornement": "epingle" }
+    }
+  },
+  {
+    "id": "bottes-de-radis",
+    "nom": "Bottes de radis",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Une botte à gauche, une botte à droite. Douze radis par pied.",
+    "icone": { "forme": "bottes", "couleurs": ["#5B8C3E", "#D9506B"], "motif": "pois", "ornement": "fleur" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "levure": [5, 7], "victuailles": [37, 57], "ouverture": [15, 23], "fauxFuyant": [1, 1] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-jardin-secret",
+      "condition": { "classe": ["legumancien"] },
+      "sorts": [{ "sort": "legumancien.repiquage", "cm": -1 }],
+      "apparence": { "forme": "bottes", "couleurs": ["#5B8C3E", "#D9506B"], "motif": "pois", "ornement": "fleur" }
+    }
+  },
+  {
+    "id": "chouchou-de-la-maitresse",
+    "nom": "Chouchou de la maîtresse",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Un vrai chou, sur un ruban. Les autres élèves n'ont rien dit : ce sont des poireaux.",
+    "icone": { "forme": "serre-tete", "couleurs": ["#D9782D", "#2F5D3A"], "motif": "uni", "ornement": "fleur" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "levure": [13, 20], "victuailles": [81, 124], "rideau": [2, 3] },
+      "qualite": "metier",
+      "panoplie": "panoplie-de-la-grosse-legume",
+      "condition": { "classe": ["legumancien"] },
+      "sorts": [{ "sort": "legumancien.semis", "cm": -1 }],
+      "apparence": { "forme": "serre-tete", "couleurs": ["#D9782D", "#2F5D3A"], "motif": "uni", "ornement": "fleur" }
+    }
+  },
+  {
+    "id": "coeur-de-laitue",
+    "nom": "Cœur de laitue",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "On l'effeuille, on l'effeuille, et au bout, il y a toujours quelqu'un.",
+    "icone": { "forme": "plastron", "couleurs": ["#D9782D", "#2F5D3A"], "motif": "ecailles", "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "levure": [16, 25], "victuailles": [109, 167], "rideau": [4, 6], "commis": [1, 1] },
+      "qualite": "metier",
+      "panoplie": "panoplie-de-la-grosse-legume",
+      "condition": { "classe": ["legumancien"] },
+      "sorts": [{ "sort": "legumancien.bouillon-de-legumes", "cm": -1 }],
+      "apparence": { "forme": "plastron", "couleurs": ["#D9782D", "#2F5D3A"], "motif": "ecailles", "ornement": "medaillon" }
+    }
+  },
+  {
+    "id": "grand-cordon-du-poireau",
+    "nom": "Grand Cordon du Poireau",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Décoration remise aux gens qui savent poireauter.",
+    "icone": { "forme": "cordon", "couleurs": ["#D9782D", "#2F5D3A"], "motif": "rayures", "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "levure": [20, 30], "victuailles": [161, 248], "rideau": [8, 13] },
+      "qualite": "metier",
+      "panoplie": "panoplie-de-la-grosse-legume",
+      "condition": { "classe": ["legumancien"] },
+      "sorts": [{ "sort": "legumancien.chou-fleur-carnivore", "cm": -1, "relance": -1 }],
+      "apparence": { "forme": "cordon", "couleurs": ["#D9782D", "#2F5D3A"], "motif": "rayures", "ornement": "medaillon" }
+    }
+  },
+  {
+    "id": "sabots-racines",
+    "nom": "Sabots-racines",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Ne pas rester trop longtemps au même endroit : ils s'attachent.",
+    "icone": { "forme": "sabots", "couleurs": ["#D9782D", "#2F5D3A"], "motif": "uni", "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "levure": [20, 30], "victuailles": [161, 248], "rideau": [4, 7], "ouverture": [58, 89] },
+      "qualite": "metier",
+      "panoplie": "panoplie-de-la-grosse-legume",
+      "condition": { "classe": ["legumancien"] },
+      "sorts": [{ "sort": "legumancien.citrouille-de-garde", "cm": -1, "relance": -1 }],
+      "apparence": { "forme": "sabots", "couleurs": ["#D9782D", "#2F5D3A"], "motif": "uni", "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "la-serpette-a-sonnettes",
+    "nom": "La Serpette à sonnettes",
+    "type": "equipement",
+    "niveau": 100,
+    "prix": 0,
+    "texte": "Elle sonne avant de couper. On a des manières, ou on n'en a pas.",
+    "icone": { "forme": "serpette", "couleurs": ["#C9A24B", "#5B8C3E"], "motif": "uni", "ornement": "grelot" },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "levure": [8, 13], "ouverture": [27, 42], "victuailles": [55, 84] },
+      "qualite": "metier",
+      "sorts": [{ "sort": "legumancien.navet-en-cloche", "rayon": 1, "force": 15 }],
+      "apparence": { "forme": "serpette", "couleurs": ["#C9A24B", "#5B8C3E"], "motif": "uni", "ornement": "grelot" },
+      "outil": {
+        "famille": "serpette",
+        "attaque": {
+          "id": "la-serpette-a-sonnettes.sonner-les-clochettes",
+          "nom": "Sonner les clochettes",
+          "emplacement": 0,
+          "niveau": 100,
+          "element": "T",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "ligne", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 2.05 }],
+          "texte": "Pas les cloches, quand même. On reste poli."
+        },
+        "classes": ["legumancien"],
+        "suitLaMain": true
+      }
+    }
+  },
+  {
+    "id": "radis-sur-l-ongle",
+    "nom": "Radis sur l'ongle",
+    "type": "equipement",
+    "niveau": 12,
+    "prix": 0,
+    "texte": "Un vrai radis, monté en bague. Plus moyen de dire qu'on n'a pas un radis.",
+    "icone": { "forme": "bague", "couleurs": ["#D9483B", "#E8D3A8"], "motif": "pois", "ornement": "fleur" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "levure": [2, 3], "victuailles": [12, 18] },
+      "qualite": "metier",
+      "condition": { "classe": ["legumancien"] },
+      "sorts": [{ "sort": "legumancien.semis", "rayon": 1 }]
+    }
+  },
+  {
+    "id": "tisane-a-voix-basse",
+    "nom": "Tisane à voix basse",
+    "texte": "Elle infuse sans un bruit. On la remue avec le petit doigt.",
+    "type": "quete",
+    "niveau": 50,
+    "prix": 0,
+    "icone": { "forme": "fiole", "couleurs": ["#D9483B", "#E8D3A8"] }
+  },
+  {
+    "id": "cornet-acoustique",
+    "nom": "Cornet acoustique",
+    "texte": "Ancien cornet de frites. Il reste un peu de friture sur la ligne.",
+    "type": "quete",
+    "niveau": 200,
+    "prix": 0,
+    "icone": { "forme": "corne", "couleurs": ["#D9483B", "#E8D3A8"] }
   }
 ]

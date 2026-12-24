@@ -439,5 +439,1496 @@
       }
     ],
     "recompenses": { "xp": 786300, "ble": 18250, "titre": "Bonne pâte" }
+  },
+  {
+    "id": "du-sucre-sur-le-dos",
+    "nom": "Du sucre sur le dos",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 12,
+    "donneur": "sacha-rine",
+    "prealables": [{ "type": "classe", "classe": "patissorcier" }],
+    "resume": "Sacha Rine est tout sucre, tout miel, surtout quand la nouvelle est mauvaise. Là, elle est mauvaise. Heureusement, il a une leçon pour la faire passer : le Glaçage.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Poser quatre couches de Glaçage en combat, sur un allié ou sur toi. Une seule par tour et par personne : commence avant les coups, pas après.",
+        "objectifs": [{ "type": "geste", "n": 4 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Revenir voir Sacha Rine, sur la Place du Marché-Conclu. Il a fait des choux pour fêter ça. Prévoir un grand verre d'eau.",
+        "objectifs": [{ "type": "parler", "pnj": "sacha-rine" }],
+        "dialogue": "du-sucre-sur-le-dos.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "À Grand-Étal, porter le chou à Henri Yettes, aux Halles-Truistes, et ne pas quitter sa tête des yeux. Pour en placer une, attendre qu'il respire.",
+        "objectifs": [{ "type": "rapporter", "objet": "chou-d-essai", "n": 1, "a": "henri-yettes" }],
+        "dialogue": "du-sucre-sur-le-dos.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Retourner voir Sacha Rine, sur la Place du Marché-Conclu, et lui refaire le portrait. Celui d'Henri Yettes.",
+        "objectifs": [{ "type": "parler", "pnj": "sacha-rine" }],
+        "dialogue": "du-sucre-sur-le-dos.e4"
+      }
+    ],
+    "recompenses": { "xp": 360, "ble": 22, "objets": [{ "objet": "mon-petit-chou", "n": 1 }] }
+  },
+  {
+    "id": "une-grimace-pour-deux",
+    "nom": "Une grimace pour deux",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 50,
+    "donneur": "sacha-rine",
+    "prealables": [
+      { "type": "classe", "classe": "patissorcier" },
+      { "type": "quete", "quete": "du-sucre-sur-le-dos", "etat": "faite" }
+    ],
+    "resume": "Sacha Rine a une recette qui dort depuis douze ans. Pour la réveiller, il lui faut du très salé, du très aigre, et quelqu'un pour courir les chercher.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aux Prés-Salés, prendre quatre pointes de sel aux Sali-cornes, puis les porter à Flore Desel, à Bêle-Île-en-Prés. Elle ne vend qu'à la pincée. Ça tombe bien : il en faut une.",
+        "objectifs": [{ "type": "rapporter", "objet": "pointe-de-sel", "n": 4, "a": "flore-desel" }],
+        "dialogue": "une-grimace-pour-deux.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Aux Causses-Croûtes, demander un cornichon à Cass Dalle, à Pain-Sec-les-Eaux. Bien lire le mode d'emploi avant de l'approcher de sa figure.",
+        "objectifs": [{ "type": "parler", "pnj": "cass-dalle" }],
+        "dialogue": "une-grimace-pour-deux.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter le grain et le demi-cornichon à Sacha Rine, sur la Place du Marché-Conclu. Sans les mélanger, sans les respirer, et sans pleurer dessus.",
+        "objectifs": [
+          { "type": "rapporter", "objet": "grain-de-trop", "n": 1, "a": "sacha-rine" },
+          { "type": "rapporter", "objet": "demi-cornichon", "n": 1, "a": "sacha-rine" }
+        ],
+        "dialogue": "une-grimace-pour-deux.e3"
+      }
+    ],
+    "recompenses": {
+      "xp": 9200,
+      "ble": 340,
+      "objets": [
+        { "objet": "beret-beurre-sucre", "n": 1 },
+        { "objet": "gilet-pare-miettes", "n": 1 },
+        { "objet": "ceinture-a-dessert", "n": 1 },
+        { "objet": "escarpains-d-epices", "n": 1 }
+      ]
+    }
+  },
+  {
+    "id": "un-mauvais-quart-d-heure",
+    "nom": "Un mauvais quart d'heure",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 100,
+    "donneur": "sacha-rine",
+    "prealables": [
+      { "type": "classe", "classe": "patissorcier" },
+      { "type": "quete", "quete": "une-grimace-pour-deux", "etat": "faite" }
+    ],
+    "resume": "Ni le salé ni l'aigre n'ont réveillé la recette de Sacha Rine. Reste l'amer. En Forêt-Noire, un horloger garde une pendule en chocolat que même lui n'ose pas croquer.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "En Forêt-Noire, prendre cinq coulis du temps aux Coucoulis, puis les porter à Justin Copeau, l'horloger de Bedaine-Bedaine. Ne pas lui demander l'heure : il la mange.",
+        "objectifs": [{ "type": "rapporter", "objet": "coulis-du-temps", "n": 5, "a": "justin-copeau" }],
+        "dialogue": "un-mauvais-quart-d-heure.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Toujours à Bedaine-Bedaine, faire goûter un chou de Sacha à Bretzel, la boulangère aux bras croisés. Elle a les bras pris : il faudra viser.",
+        "objectifs": [{ "type": "parler", "pnj": "bretzel" }],
+        "dialogue": "un-mauvais-quart-d-heure.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter à Sacha Rine, sur la Place du Marché-Conclu, son mauvais quart d'heure. Et lui dire la vérité sur ses choux. Ça ne prend qu'une seconde. Normalement.",
+        "objectifs": [{ "type": "rapporter", "objet": "mauvais-quart-d-heure", "n": 1, "a": "sacha-rine" }],
+        "dialogue": "un-mauvais-quart-d-heure.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Sur la Place du Marché-Conclu, donner à Sacha Rine un bon coup de fouet. Il se remet une couche à chaque tour : frappe tôt, avant la troisième. Et sors de sa ligne : son Eau douce tire tout droit.",
+        "objectifs": [{ "type": "duel", "pnj": "sacha-rine" }],
+        "dialogue": "un-mauvais-quart-d-heure.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Retourne voir Sacha Rine.",
+        "objectifs": [{ "type": "parler", "pnj": "sacha-rine" }],
+        "dialogue": "un-mauvais-quart-d-heure.e5"
+      }
+    ],
+    "recompenses": { "xp": 78000, "ble": 2250, "objets": [{ "objet": "fouet-a-lier", "n": 1 }] }
+  },
+  {
+    "id": "avaler-sa-langue",
+    "nom": "Avaler sa langue",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 150,
+    "donneur": "sacha-rine",
+    "prealables": [
+      { "type": "classe", "classe": "patissorcier" },
+      { "type": "quete", "quete": "un-mauvais-quart-d-heure", "etat": "faite" }
+    ],
+    "resume": "Ni le salé, ni l'aigre, ni l'amer, ni les coups de fouet. Il reste le piquant. Sur la Nationale Sept-Épices, quelqu'un goûte à tout, même à ce qu'on ne dit pas.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Poser huit couches de Glaçage en combat. Trois tours de suite sur la même personne, et la voilà en triple épaisseur. Là où tu vas, ce ne sera pas de trop.",
+        "objectifs": [{ "type": "geste", "n": 8 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Sur la Nationale Sept-Épices, prendre cinq tickets pimentés aux Piments-Péages, puis les porter à Papi Rika, à la Croisée-des-Cumins. Lui offrir un chou. Reculer.",
+        "objectifs": [{ "type": "rapporter", "objet": "ticket-pimente", "n": 5, "a": "papi-rika" }],
+        "dialogue": "avaler-sa-langue.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Aux Îles Flottantes, trouver Flo Tante, à l'Îlot Central, et lui donner des nouvelles de Sacha. Elle va demander s'il mange bien. Elle demande toujours.",
+        "objectifs": [{ "type": "parler", "pnj": "flo-tante" }],
+        "dialogue": "avaler-sa-langue.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Rapporter à Sacha Rine, sur la Place du Marché-Conclu, le pot aux piments et le cache-langue. Trouver quoi dire. Ou trouver comment ne rien dire.",
+        "objectifs": [
+          { "type": "rapporter", "objet": "pot-aux-piments", "n": 1, "a": "sacha-rine" },
+          { "type": "rapporter", "objet": "cache-langue", "n": 1, "a": "sacha-rine" }
+        ],
+        "dialogue": "avaler-sa-langue.e4"
+      }
+    ],
+    "recompenses": {
+      "xp": 299800,
+      "ble": 7500,
+      "objets": [
+        { "objet": "couronne-bijou-caillou-chou", "n": 1 },
+        { "objet": "veste-dragee-haute", "n": 1 },
+        { "objet": "cordon-file-doux", "n": 1 },
+        { "objet": "souliers-vernis-au-caramel", "n": 1 }
+      ]
+    }
+  },
+  {
+    "id": "sans-sucre-ajoute",
+    "nom": "Sans sucre ajouté",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 200,
+    "donneur": "sacha-rine",
+    "prealables": [
+      { "type": "classe", "classe": "patissorcier" },
+      { "type": "quete", "quete": "avaler-sa-langue", "etat": "faite" }
+    ],
+    "resume": "Sacha Rine a une bonne nouvelle, et il ne l'a même pas sucrée. C'est inquiétant. La recette qui dort a enfin un nom : le Croquembouche. Il manque quelqu'un pour le goûter.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Grand Fournil, trouver Madeleine, à la Mie-Temps, et lui demander à quoi on sent que c'est bon. Si elle tend un mouchoir, le prendre.",
+        "objectifs": [{ "type": "parler", "pnj": "madeleine" }],
+        "dialogue": "sans-sucre-ajoute.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Prendre cinq four-millements aux Four-mis du Grand Fournil : ça picote, comme un pied qui se réveille. Puis les porter à Sacha Rine, sur la Place du Marché-Conclu, avec le mouchoir.",
+        "objectifs": [
+          { "type": "rapporter", "objet": "four-millement", "n": 5, "a": "sacha-rine" },
+          { "type": "rapporter", "objet": "mouchoir-d-avance", "n": 1, "a": "sacha-rine" }
+        ],
+        "dialogue": "sans-sucre-ajoute.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Sur la Place du Marché-Conclu, recevoir le Croquembouche de Sacha Rine. La tour ne tombe pas avant le troisième tour : d'ici là, casse ses couches. Et gare à sa Charlotte : elle t'enferme sur place.",
+        "objectifs": [{ "type": "duel", "pnj": "sacha-rine" }],
+        "dialogue": "sans-sucre-ajoute.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Retourne voir Sacha Rine.",
+        "objectifs": [{ "type": "parler", "pnj": "sacha-rine" }],
+        "dialogue": "sans-sucre-ajoute.e4"
+      }
+    ],
+    "recompenses": { "xp": 786300, "ble": 18250, "titre": "De bon goût" }
+  },
+  {
+    "id": "pardon-de-te-couper",
+    "nom": "Pardon de te couper",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 12,
+    "donneur": "gontran-chelard",
+    "prealables": [{ "type": "classe", "classe": "bouchevalier" }],
+    "resume": "Gontran Chelard coupe n'importe quoi en une seconde. Les excuses, ça lui prend la matinée. Il veut bien t'apprendre le Tranchant, si le pain n'y voit pas d'inconvénient.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Entamer quatre fois la Conservation d'un ennemi en combat : se coller à lui, et frapper avec Tranche de vie ou Coupe-vent. S'il reste loin, le Croc de boucher le ramène.",
+        "objectifs": [{ "type": "geste", "n": 4 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Revenir voir Gontran Chelard, à l'Arène-Claude, dans Grand-Étal. Il a tout regardé, entre ses doigts.",
+        "objectifs": [{ "type": "parler", "pnj": "gontran-chelard" }],
+        "dialogue": "pardon-de-te-couper.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Porter la tranche sans croûte à Camille Embert, à la Cour Sous-Toutes-Réserves, dans Grand-Étal. S'essuyer les pieds. Deux fois.",
+        "objectifs": [{ "type": "rapporter", "objet": "tranche-sans-croute", "n": 1, "a": "camille-embert" }],
+        "dialogue": "pardon-de-te-couper.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Retourner à l'Arène-Claude, et raconter à Gontran Chelard comment c'était. Il attend derrière une colonne. Il dépasse des deux côtés.",
+        "objectifs": [{ "type": "parler", "pnj": "gontran-chelard" }],
+        "dialogue": "pardon-de-te-couper.e4"
+      }
+    ],
+    "recompenses": { "xp": 360, "ble": 22, "objets": [{ "objet": "rond-de-serviette-neuf", "n": 1 }] }
+  },
+  {
+    "id": "des-pieds-et-des-mains",
+    "nom": "Des pieds et des mains",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 50,
+    "donneur": "gontran-chelard",
+    "prealables": [
+      { "type": "classe", "classe": "bouchevalier" },
+      { "type": "quete", "quete": "pardon-de-te-couper", "etat": "faite" }
+    ],
+    "resume": "Gontran Chelard cherche un pied. Enfin, trois. C'est pour une grande voyageuse, qui ne tient plus debout. Il n'en dira pas plus. Il en a déjà trop dit.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aux Faubourguignons, demander trois pieds de table à Blanche Quette, dans la Rue Minant. Ne rien poser de fragile à côté d'elle.",
+        "objectifs": [{ "type": "parler", "pnj": "blanche-quette" }],
+        "dialogue": "des-pieds-et-des-mains.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Aux Causses-Croûtes, prendre quatre croûtes terrestres aux Durs-à-cuire, et les porter à Pierre Sèche, à la Grande Lézarde. Il fait tenir les choses sans clou, sans mortier et sans sourire.",
+        "objectifs": [{ "type": "rapporter", "objet": "croute-terrestre", "n": 4, "a": "pierre-seche" }],
+        "dialogue": "des-pieds-et-des-mains.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter les trois pieds à Gontran Chelard, à l'Arène-Claude. Il va faire semblant d'être surpris.",
+        "objectifs": [{ "type": "rapporter", "objet": "pied-de-table", "n": 3, "a": "gontran-chelard" }],
+        "dialogue": "des-pieds-et-des-mains.e3"
+      }
+    ],
+    "recompenses": {
+      "xp": 9200,
+      "ble": 340,
+      "objets": [
+        { "objet": "couvre-chef-d-accusation", "n": 1 },
+        { "objet": "tunique-en-son-genre", "n": 1 },
+        { "objet": "ceinture-et-bretzels", "n": 1 },
+        { "objet": "mise-a-pied", "n": 1 }
+      ]
+    }
+  },
+  {
+    "id": "sur-un-plateau",
+    "nom": "Sur un plateau",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 100,
+    "donneur": "gontran-chelard",
+    "prealables": [
+      { "type": "classe", "classe": "bouchevalier" },
+      { "type": "quete", "quete": "des-pieds-et-des-mains", "etat": "faite" }
+    ],
+    "resume": "La grande voyageuse a retrouvé ses pieds. Au-dessus, il n'y a rien. Gontran Chelard lui cherche un plateau, un rond. Et il a quelque chose à te confier, s'il ose te serrer la main.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "En Forêt-Noire, demander une tranche d'arbre à Marc Assin, aux Mille-Feuilles Mortes. Quand il arrive, se mettre sur le côté.",
+        "objectifs": [{ "type": "parler", "pnj": "marc-assin" }],
+        "dialogue": "sur-un-plateau.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Un bois coupé finit par se fendre. Aux Monts d'Or, prendre quatre miels de chèvre aux Chèvres-chauds, et porter le tout à Vincent Glier, au Plateau de Fromages. Tenir les choses, c'est son métier.",
+        "objectifs": [
+          { "type": "rapporter", "objet": "tranche-de-hetre", "n": 1, "a": "vincent-glier" },
+          { "type": "rapporter", "objet": "miel-de-chevre", "n": 4, "a": "vincent-glier" }
+        ],
+        "dialogue": "sur-un-plateau.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Se battre contre Gontran Chelard, à l'Arène-Claude. De peur de te casser, il t'arrose de loin : ramène-le avec le Croc de boucher, colle-toi à lui, et ne traîne pas dans sa marinade.",
+        "objectifs": [{ "type": "duel", "pnj": "gontran-chelard" }],
+        "dialogue": "sur-un-plateau.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Retourne voir Gontran Chelard.",
+        "objectifs": [{ "type": "parler", "pnj": "gontran-chelard" }],
+        "dialogue": "sur-un-plateau.e4"
+      }
+    ],
+    "recompenses": { "xp": 78000, "ble": 2250, "objets": [{ "objet": "la-coupable", "n": 1 }] }
+  },
+  {
+    "id": "cartes-sur-table",
+    "nom": "Cartes sur table",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 150,
+    "donneur": "gontran-chelard",
+    "prealables": [{ "type": "classe", "classe": "bouchevalier" }, { "type": "quete", "quete": "sur-un-plateau", "etat": "faite" }],
+    "resume": "Depuis le premier jour, Gontran Chelard cache quelque chose derrière lui. Aujourd'hui, il se décale. Il va falloir sept chaises, cinq clous, et du courage pour les deux dernières.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Dans la vieille table, il y a de quoi tailler sept chaises, en sept coupes bien nettes. D'abord, se faire la main : entamer sept fois la Conservation d'un ennemi en combat, au contact.",
+        "objectifs": [{ "type": "geste", "n": 7 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Sur la Nationale Sept-Épices, prendre cinq girofles tordus aux Clous-de-Crevaison. Les porter à Jean Gembre, à la Patte-d'Oie, avec un bout de la vieille table. Il redresse tout.",
+        "objectifs": [{ "type": "rapporter", "objet": "girofle-tordu", "n": 5, "a": "jean-gembre" }],
+        "dialogue": "cartes-sur-table.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Dix ans de voyage, ça se termine comment ? Au Bayou-Baisse, poser la question au Capitaine Larouille, sur le Mississi-Pissaladière. Les grands départs, il connaît : il en ordonne un chaque matin.",
+        "objectifs": [{ "type": "parler", "pnj": "capitaine-larouille" }],
+        "dialogue": "cartes-sur-table.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Retourner à l'Arène-Claude, et répéter à Gontran Chelard la loi de la mer. Après, il restera une carte à écrire. La dernière.",
+        "objectifs": [{ "type": "parler", "pnj": "gontran-chelard" }],
+        "dialogue": "cartes-sur-table.e4"
+      }
+    ],
+    "recompenses": {
+      "xp": 299800,
+      "ble": 7500,
+      "objets": [
+        { "objet": "heaume-sweet-heaume", "n": 1 },
+        { "objet": "cuirasse-croute", "n": 1 },
+        { "objet": "tour-de-table", "n": 1 },
+        { "objet": "un-pied-devant-l-hote", "n": 1 }
+      ]
+    }
+  },
+  {
+    "id": "se-mettre-a-table",
+    "nom": "Se mettre à table",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 200,
+    "donneur": "gontran-chelard",
+    "prealables": [
+      { "type": "classe", "classe": "bouchevalier" },
+      { "type": "quete", "quete": "cartes-sur-table", "etat": "faite" }
+    ],
+    "resume": "La Table rentre ce soir : c'est écrit sur la carte. Avant, Gontran Chelard veut savoir si elle tient. Il faut taper dessus de toutes ses forces. Et il ne sait plus comment on fait.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aux Caves de Roquefort-Knox, demander à Uppercuit, à Fort-Mage, comment on frappe de toutes ses forces sans rien casser. Applaudir en entrant : ça le met en confiance.",
+        "objectifs": [{ "type": "parler", "pnj": "uppercuit" }],
+        "dialogue": "se-mettre-a-table.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "On n'arrive pas les mains vides. À la Côte de Bœuf, prendre quatre filets garnis aux Faux-Filets, et les échanger contre du sel chez Rose Bif, à Bifteck-les-Bains.",
+        "objectifs": [{ "type": "rapporter", "objet": "filet-garni", "n": 4, "a": "rose-bif" }],
+        "dialogue": "se-mettre-a-table.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter la salière à Gontran Chelard, à l'Arène-Claude, et lui répéter le mot d'Uppercuit. Le dire doucement : il est fragile.",
+        "objectifs": [{ "type": "rapporter", "objet": "saliere-a-ras-bord", "n": 1, "a": "gontran-chelard" }],
+        "dialogue": "se-mettre-a-table.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Se battre contre Gontran Chelard, à l'Arène-Claude. Il ne retient plus rien : dès son troisième tour, sa Taille royale fend tout droit, sur six cases. Finis tes tours en diagonale, jamais en face.",
+        "objectifs": [{ "type": "duel", "pnj": "gontran-chelard" }],
+        "dialogue": "se-mettre-a-table.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Retourne voir Gontran Chelard.",
+        "objectifs": [{ "type": "parler", "pnj": "gontran-chelard" }],
+        "dialogue": "se-mettre-a-table.e5"
+      }
+    ],
+    "recompenses": { "xp": 786300, "ble": 18250, "titre": "Passe le sel" }
+  },
+  {
+    "id": "toute-une-tartine",
+    "nom": "Toute une tartine",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 12,
+    "donneur": "henri-yettes",
+    "prealables": [{ "type": "classe", "classe": "pateladin" }],
+    "resume": "Tu venais juste demander s'il restait du pâté. Henri Yettes a commencé à répondre. Comme ça risque de prendre un moment, il t'apprend le Fumage en attendant la suite.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Enfumer quatre ennemis en combat : ouvre ton Fumoir sous leurs pieds, la fumée prend ceux qui y commencent leur tour. Ou donne un Coup de saucisson, de tout près.",
+        "objectifs": [{ "type": "geste", "n": 4 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Revenir voir Henri Yettes, aux Halles-Truistes, à Grand-Étal. Il raconte toujours. Il n'a peut-être pas remarqué ton départ.",
+        "objectifs": [{ "type": "parler", "pnj": "henri-yettes" }],
+        "dialogue": "toute-une-tartine.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Porter la tartine à Sam Endort, au Pré-Dateur, dans les Prés-Salés, juste après le Square des Racines Carrées. S'il a les yeux fermés, c'est qu'il écoute. D'après Henri Yettes.",
+        "objectifs": [{ "type": "rapporter", "objet": "tartine-jusqu-aux-bords", "n": 1, "a": "sam-endort" }],
+        "dialogue": "toute-une-tartine.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Retourner voir Henri Yettes, aux Halles-Truistes, à Grand-Étal, et lui répéter ça. Mot pour mot, et pas un de plus.",
+        "objectifs": [{ "type": "parler", "pnj": "henri-yettes" }],
+        "dialogue": "toute-une-tartine.e4"
+      }
+    ],
+    "recompenses": { "xp": 360, "ble": 22, "objets": [{ "objet": "medaille-du-porc-parole", "n": 1 }] }
+  },
+  {
+    "id": "a-dormir-de-bout-en-bout",
+    "nom": "À dormir de bout en bout",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 50,
+    "donneur": "henri-yettes",
+    "prealables": [{ "type": "classe", "classe": "pateladin" }, { "type": "quete", "quete": "toute-une-tartine", "etat": "faite" }],
+    "resume": "Sam Endort est resté jusqu'au bout. Il dormait. À son réveil, il a demandé la fin, et Henri Yettes a cherché partout : il n'en a plus une seule en boutique.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aux Faubourguignons, trouver Marc Miton, Place de la Marmite. S'il s'arrête de tourner, ça attache : prendre quatre beurres très noirs aux Escar-Goths, et il soufflera une minute.",
+        "objectifs": [{ "type": "rapporter", "objet": "beurre-tres-noir", "n": 4, "a": "marc-miton" }],
+        "dialogue": "a-dormir-de-bout-en-bout.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Aux Sablés-d'Olonne, porter quatre gousses-café à Shéhérasalade, au Caramel-Sérail. Les Cara-vanilles en transportent. Elle raconte jusqu'à l'aube, et l'aube, c'est loin.",
+        "objectifs": [{ "type": "rapporter", "objet": "gousse-cafe", "n": 4, "a": "sheherasalade" }],
+        "dialogue": "a-dormir-de-bout-en-bout.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter la fin à Henri Yettes, aux Halles-Truistes, à Grand-Étal. Ne pas la lire en route : ça gâcherait tout.",
+        "objectifs": [{ "type": "rapporter", "objet": "fin-de-rechange", "n": 1, "a": "henri-yettes" }],
+        "dialogue": "a-dormir-de-bout-en-bout.e3"
+      }
+    ],
+    "recompenses": {
+      "xp": 9200,
+      "ble": 340,
+      "objets": [
+        { "objet": "toque-show", "n": 1 },
+        { "objet": "blouse-a-tiroirs", "n": 1 },
+        { "objet": "ceinture-boucle-la", "n": 1 },
+        { "objet": "sabots-a-reculons", "n": 1 }
+      ]
+    }
+  },
+  {
+    "id": "qui-va-a-la-sauce-perd-sa-place",
+    "nom": "Qui va à la sauce perd sa place",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 100,
+    "donneur": "henri-yettes",
+    "prealables": [
+      { "type": "classe", "classe": "pateladin" },
+      { "type": "quete", "quete": "a-dormir-de-bout-en-bout", "etat": "faite" }
+    ],
+    "resume": "Henri Yettes a perdu le fil. Celui de son couteau, cette fois. Aux Gorges du Lardon, Jean Bonneau sait le refaire. Et sur la lame, il reste une miette qui en sait long.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aux Gorges du Lardon, porter le couteau à Jean Bonneau, à Bourg-en-Graisse. Appeler « Jean » : quelqu'un viendra forcément.",
+        "objectifs": [{ "type": "rapporter", "objet": "couteau-sans-fil", "n": 1, "a": "jean-bonneau" }],
+        "dialogue": "qui-va-a-la-sauce-perd-sa-place.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Faire goûter la miette au Professeur Couenne, à deux pas, à Bourg-en-Graisse. Il date une falaise d'un coup de dent. Une miette, c'est une toute petite falaise.",
+        "objectifs": [{ "type": "rapporter", "objet": "miette-de-la-veille", "n": 1, "a": "professeur-couenne" }],
+        "dialogue": "qui-va-a-la-sauce-perd-sa-place.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Affronter Henri Yettes, aux Halles-Truistes, à Grand-Étal. Sa terrine te cloue sur place, sa chipolata te fait traîner les pieds : il a horreur qu'on s'en aille. Garde de quoi frapper de loin.",
+        "objectifs": [{ "type": "duel", "pnj": "henri-yettes" }],
+        "dialogue": "qui-va-a-la-sauce-perd-sa-place.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Retourne voir Henri Yettes.",
+        "objectifs": [{ "type": "parler", "pnj": "henri-yettes" }],
+        "dialogue": "qui-va-a-la-sauce-perd-sa-place.e4"
+      }
+    ],
+    "recompenses": { "xp": 78000, "ble": 2250, "objets": [{ "objet": "le-fil-de-l-histoire", "n": 1 }] }
+  },
+  {
+    "id": "signaux-de-fumet",
+    "nom": "Signaux de fumet",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 150,
+    "donneur": "henri-yettes",
+    "prealables": [
+      { "type": "classe", "classe": "pateladin" },
+      { "type": "quete", "quete": "qui-va-a-la-sauce-perd-sa-place", "etat": "faite" }
+    ],
+    "resume": "Un ami est parti chercher la moutarde. C'était il y a vingt-huit ans. Henri Yettes a réfléchi toute la nuit, et il commence à se demander s'il ne s'est pas perdu.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Envoyer sept signaux de fumet : enfumer sept ennemis en combat, n'importe où. Il faut que ça se voie de loin, et que ça se sente d'encore plus loin.",
+        "objectifs": [{ "type": "geste", "n": 7 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Aux Abyscuits, interroger Jonas Avalé, à la Gueule du Lot. Tout ce qui se perd en mer finit dans le cachalot, et lui, il en connaît les étagères.",
+        "objectifs": [{ "type": "parler", "pnj": "jonas-avale" }],
+        "dialogue": "signaux-de-fumet.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Aux Îles Flottantes, sur l'Île Desserte, Robinson Crumble compte les jours en miettes. Il dira qu'il n'y a personne. Lui parler du pâté.",
+        "objectifs": [{ "type": "parler", "pnj": "robinson-crumble" }],
+        "dialogue": "signaux-de-fumet.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Rapporter le pot de moutarde à Henri Yettes, aux Halles-Truistes, à Grand-Étal. L'aller a été un peu long. Soigner le retour.",
+        "objectifs": [{ "type": "rapporter", "objet": "pot-de-la-fin", "n": 1, "a": "henri-yettes" }],
+        "dialogue": "signaux-de-fumet.e4"
+      }
+    ],
+    "recompenses": {
+      "xp": 299800,
+      "ble": 7500,
+      "objets": [
+        { "objet": "casque-a-point", "n": 1 },
+        { "objet": "plastron-pate-de-foi", "n": 1 },
+        { "objet": "cordon-de-rappel", "n": 1 },
+        { "objet": "souliers-aller-retour", "n": 1 }
+      ]
+    }
+  },
+  {
+    "id": "soigner-la-chute",
+    "nom": "Soigner la chute",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 200,
+    "donneur": "henri-yettes",
+    "prealables": [{ "type": "classe", "classe": "pateladin" }, { "type": "quete", "quete": "signaux-de-fumet", "etat": "faite" }],
+    "resume": "Henri Yettes a décidé de finir l'histoire du pâté, devant tout le monde. Il en connaît la fin. Elle fait trois mots. Après vingt-huit ans, il trouve que c'est un peu court.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Massif-Centrale, demander à Chat-Pitre, à la Centrale-à-Chats, comment on soigne une chute. Bien regarder, et au bon moment : il y tient.",
+        "objectifs": [{ "type": "parler", "pnj": "chat-pitre" }],
+        "dialogue": "soigner-la-chute.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Au Massif-Centrale, le Rond-Point-Virgule sème ses points de suspension. En porter trois à Henri Yettes, aux Halles-Truistes : il lui faut un point final, et ça ne se trouve pas tout fait.",
+        "objectifs": [{ "type": "rapporter", "objet": "point-de-suspension", "n": 3, "a": "henri-yettes" }],
+        "dialogue": "soigner-la-chute.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Affronter Henri Yettes une dernière fois, aux Halles-Truistes. Son Grand Plateau brûle tout à trois cases, et la fumée le soigne tant qu'il y reste. Le pousser dehors, ou filer à reculons : là, c'est permis.",
+        "objectifs": [{ "type": "duel", "pnj": "henri-yettes" }],
+        "dialogue": "soigner-la-chute.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Retourne voir Henri Yettes.",
+        "objectifs": [{ "type": "parler", "pnj": "henri-yettes" }],
+        "dialogue": "soigner-la-chute.e4"
+      }
+    ],
+    "recompenses": { "xp": 786300, "ble": 18250, "titre": "Jamais en reste" }
+  },
+  {
+    "id": "plus-si-affinage",
+    "nom": "Plus si affinage",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 12,
+    "donneur": "camille-embert",
+    "prealables": [{ "type": "classe", "classe": "fromagicien" }],
+    "resume": "Camille Embert connaît un tour, un seul : attendre. Au fond de ses réserves, il y a une petite porte. Elle te demande de ne pas la remarquer.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Mettre cinq ennemis à l'affinage en combat : un Bleu d'orage ou un Bleu marine, et les voilà en cave. Attends un tour ou deux avant ton Coup de meule : plus ils sont faits, plus il pèse.",
+        "objectifs": [{ "type": "geste", "n": 5 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Revenir voir Camille Embert, à la Cour Sous-Toutes-Réserves. Ça sent un peu plus fort que tout à l'heure. C'est peut-être toi.",
+        "objectifs": [{ "type": "parler", "pnj": "camille-embert" }],
+        "dialogue": "plus-si-affinage.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "À l'Arène-Claude, demander un boudin de porte à Gontran Chelard, le maître des Bouchevaliers. Bien articuler « de porte ».",
+        "objectifs": [{ "type": "parler", "pnj": "gontran-chelard" }],
+        "dialogue": "plus-si-affinage.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Rapporter le boudin à Camille Embert, à la Cour Sous-Toutes-Réserves. Se méfier du Chien-de-Garde-Manger : d'un coup, il s'intéresse beaucoup aux portes.",
+        "objectifs": [{ "type": "rapporter", "objet": "boudin-de-porte", "n": 1, "a": "camille-embert" }],
+        "dialogue": "plus-si-affinage.e4"
+      }
+    ],
+    "recompenses": { "xp": 360, "ble": 22, "objets": [{ "objet": "cle-du-paillasson", "n": 1 }] }
+  },
+  {
+    "id": "le-chien-a-bon-dos",
+    "nom": "Le chien a bon dos",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 50,
+    "donneur": "camille-embert",
+    "prealables": [
+      { "type": "classe", "classe": "fromagicien" },
+      { "type": "quete", "quete": "plus-si-affinage", "etat": "faite" }
+    ],
+    "resume": "Ça sent de plus en plus fort, à la Cour Sous-Toutes-Réserves. Camille Embert est formelle : c'est le chien. D'ailleurs, le chien a une question.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aux Causses-Croûtes, chercher Alain Proviste du côté du Gîte et du Couvert, et lui demander comment on sait que c'est prêt. Si on demande, c'est pour le chien.",
+        "objectifs": [{ "type": "parler", "pnj": "alain-proviste" }],
+        "dialogue": "le-chien-a-bon-dos.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "À la Pointe-de-Brie, trouver Jean Demeaux, affineur, sur la Falaise Faite-à-Cœur. Lui, au moins, il prévient. C'est encore pire.",
+        "objectifs": [{ "type": "parler", "pnj": "jean-demeaux" }],
+        "dialogue": "le-chien-a-bon-dos.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Prendre quatre pinces-monseigneur aux Tourteaux-pilleurs de la Pointe-de-Brie, pour le nez des voisins. Puis tout raconter à Camille Embert, à la Cour Sous-Toutes-Réserves. Enfin, au chien.",
+        "objectifs": [{ "type": "rapporter", "objet": "pince-monseigneur", "n": 4, "a": "camille-embert" }],
+        "dialogue": "le-chien-a-bon-dos.e3"
+      }
+    ],
+    "recompenses": {
+      "xp": 9200,
+      "ble": 340,
+      "objets": [
+        { "objet": "couvre-chevre", "n": 1 },
+        { "objet": "bleu-de-froid", "n": 1 },
+        { "objet": "cordon-en-cas-de-brie", "n": 1 },
+        { "objet": "patins-a-raclette", "n": 1 }
+      ]
+    }
+  },
+  {
+    "id": "ce-n-est-pas-la-porte-a-cote",
+    "nom": "Ce n'est pas la porte à côté",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 100,
+    "donneur": "camille-embert",
+    "prealables": [
+      { "type": "classe", "classe": "fromagicien" },
+      { "type": "quete", "quete": "le-chien-a-bon-dos", "etat": "faite" }
+    ],
+    "resume": "La petite porte a pris du ventre. Derrière, ça pousse, et ça fait « glou ». Camille Embert a une explication très simple : c'est une vache.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aux Monts d'Or, trouver Reine Blochon à Camembertville, et lui demander comment on sait qu'un fromage est prêt. Elle tape d'abord, elle répond ensuite.",
+        "objectifs": [{ "type": "parler", "pnj": "reine-blochon" }],
+        "dialogue": "ce-n-est-pas-la-porte-a-cote.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Prendre quatre boîtes à meuh aux Meuh-les des Monts d'Or, puis les porter à Camille Embert, à la Cour Sous-Toutes-Réserves. En attendant, elle fait la vache elle-même.",
+        "objectifs": [{ "type": "rapporter", "objet": "boite-a-meuh", "n": 4, "a": "camille-embert" }],
+        "dialogue": "ce-n-est-pas-la-porte-a-cote.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "À la Cour Sous-Toutes-Réserves, battre Camille Embert : tu fais le fromage, elle fait la porte. Elle te repousse, et chaque tour passé dans sa cave te coûte plus cher : frappe vite, et garde de quoi revenir.",
+        "objectifs": [{ "type": "duel", "pnj": "camille-embert" }],
+        "dialogue": "ce-n-est-pas-la-porte-a-cote.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Retourne voir Camille Embert.",
+        "objectifs": [{ "type": "parler", "pnj": "camille-embert" }],
+        "dialogue": "ce-n-est-pas-la-porte-a-cote.e4"
+      }
+    ],
+    "recompenses": { "xp": 78000, "ble": 2250, "objets": [{ "objet": "quelque-chose-de-louche", "n": 1 }] }
+  },
+  {
+    "id": "a-la-premiere-occasion",
+    "nom": "À la première occasion",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 150,
+    "donneur": "camille-embert",
+    "prealables": [
+      { "type": "classe", "classe": "fromagicien" },
+      { "type": "quete", "quete": "ce-n-est-pas-la-porte-a-cote", "etat": "faite" }
+    ],
+    "resume": "Cette fois, c'est le mur. Camille Embert a pris une grande décision : elle ouvrira la petite porte à la première grande occasion. Il suffit d'en trouver une. Assez grande.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Mettre sept ennemis à l'affinage en combat. Une grande occasion, ça se mûrit, et Camille Embert n'est pas pressée du tout.",
+        "objectifs": [{ "type": "geste", "n": 7 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Dans les Purénées, à Il-Était-Une-Foie, demander une grande occasion à Marie-Foy Deveau. Elle vend de tout, à condition que ça se chuchote.",
+        "objectifs": [{ "type": "parler", "pnj": "marie-foy-deveau" }],
+        "dialogue": "a-la-premiere-occasion.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Juste en face, à Il-Était-Une-Foie, dans les Purénées, voir Rob Dechambre, le gardien du refuge. Il paraît qu'il a une grande occasion tous les soirs.",
+        "objectifs": [{ "type": "parler", "pnj": "rob-dechambre" }],
+        "dialogue": "a-la-premiere-occasion.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Dans la Steppe-Tartare, sur la Route de la Sauce, demander à Natacha Lote le plus beau jour de sa vie. Prévoir un mouchoir. Deux.",
+        "objectifs": [{ "type": "parler", "pnj": "natacha-lote" }],
+        "dialogue": "a-la-premiere-occasion.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Rentrer à Grand-Étal, et donner l'assiette de plus à Camille Embert, à la Cour Sous-Toutes-Réserves. Pour la grande occasion, on verra sur place.",
+        "objectifs": [{ "type": "rapporter", "objet": "assiette-de-plus", "n": 1, "a": "camille-embert" }],
+        "dialogue": "a-la-premiere-occasion.e5"
+      }
+    ],
+    "recompenses": {
+      "xp": 299800,
+      "ble": 7500,
+      "objets": [
+        { "objet": "haut-de-fourme", "n": 1 },
+        { "objet": "queue-de-pis", "n": 1 },
+        { "objet": "montre-a-gout-sec", "n": 1 },
+        { "objet": "souliers-a-talon-de-comte", "n": 1 }
+      ]
+    }
+  },
+  {
+    "id": "faire-son-trou",
+    "nom": "Faire son trou",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 200,
+    "donneur": "camille-embert",
+    "prealables": [
+      { "type": "classe", "classe": "fromagicien" },
+      { "type": "quete", "quete": "a-la-premiere-occasion", "etat": "faite" }
+    ],
+    "resume": "Camille Embert a posé un couteau sur la table. Depuis trois jours, ils se regardent. Pour ouvrir Désiré, il faut un Grand Cru : toute la cave servie d'un coup, sans rien garder. Elle ne sait que garder.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aux Caves de Roquefort-Knox, trouver Tom Dessavoie, à Fort-Mage, et regarder comment il partage. Y aller le ventre vide.",
+        "objectifs": [{ "type": "parler", "pnj": "tom-dessavoie" }],
+        "dialogue": "faire-son-trou.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Toujours à Fort-Mage, demander à Emma Mental combien de parts on peut faire dans un fromage de dix-huit ans. Elle compte tout de tête. S'il y a des trous, c'est normal.",
+        "objectifs": [{ "type": "parler", "pnj": "emma-mental" }],
+        "dialogue": "faire-son-trou.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Camille Embert a cinq doutes. Il ne lui en manque que le bénéfice : en prendre cinq aux Cèpes-tiques des Caves de Roquefort-Knox, et les lui porter, à Grand-Étal.",
+        "objectifs": [{ "type": "rapporter", "objet": "benefice-du-doute", "n": 5, "a": "camille-embert" }],
+        "dialogue": "faire-son-trou.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "À la Cour Sous-Toutes-Réserves, Camille Embert sert son premier Grand Cru, et c'est à toi. Il couvre tout le terrain dès son troisième tour : inutile de courir. Frappe tôt, avant d'avoir vieilli dans sa cave.",
+        "objectifs": [{ "type": "duel", "pnj": "camille-embert" }],
+        "dialogue": "faire-son-trou.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Retourne voir Camille Embert.",
+        "objectifs": [{ "type": "parler", "pnj": "camille-embert" }],
+        "dialogue": "faire-son-trou.e5"
+      }
+    ],
+    "recompenses": { "xp": 786300, "ble": 18250, "titre": "Fait son trou" }
+  },
+  {
+    "id": "vive-la-maree",
+    "nom": "Vive la marée !",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 12,
+    "donneur": "lou-demer",
+    "prealables": [{ "type": "classe", "classe": "merlanceur" }],
+    "resume": "Lou Demer lève l'ancre dans cinq minutes. C'est juste assez pour apprendre la marée, et pour lui trouver un bouchon.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "En combat, lancer cinq sorts à marée basse. La marée change à chacun de tes tours : haute au premier, basse au deuxième, haute au troisième, et ainsi de suite.",
+        "objectifs": [{ "type": "geste", "n": 5 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Revenir voir Lou Demer, au Quai-Dira-t-on. Elle partait dans cinq minutes. Avec un peu de chance, elle y est encore.",
+        "objectifs": [{ "type": "parler", "pnj": "lou-demer" }],
+        "dialogue": "vive-la-maree.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Demander un bouchon à Judas Bricot, au Comptoir des Bons Comptes. Lui parler tout bas. De toute façon, il répétera tout haut.",
+        "objectifs": [{ "type": "parler", "pnj": "judas-bricot" }],
+        "dialogue": "vive-la-maree.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Rapporter le bouchon à Lou Demer, au Quai-Dira-t-on. Courir : la nouvelle a de l'avance, et elle grossit.",
+        "objectifs": [{ "type": "rapporter", "objet": "bouchon-de-bouche-a-oreille", "n": 1, "a": "lou-demer" }],
+        "dialogue": "vive-la-maree.e4"
+      }
+    ],
+    "recompenses": { "xp": 360, "ble": 22, "objets": [{ "objet": "ancre-sympathique", "n": 1 }] }
+  },
+  {
+    "id": "un-ami-qui-vous-veut-du-lien",
+    "nom": "Un ami qui vous veut du lien",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 50,
+    "donneur": "lou-demer",
+    "prealables": [{ "type": "classe", "classe": "merlanceur" }, { "type": "quete", "quete": "vive-la-maree", "etat": "faite" }],
+    "resume": "Lou Demer a un ami. L'ami a un bateau. Le bateau a un nœud, et le nœud ne veut rien savoir. Elle demande pour lui, bien sûr.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aux Prés-Salés, trouver Gilles Édelaine, à Bêle-Île-en-Prés, et lui parler du nœud. Il marche en tricotant : suivre le fil.",
+        "objectifs": [{ "type": "parler", "pnj": "gilles-edelaine" }],
+        "dialogue": "un-ami-qui-vous-veut-du-lien.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "À la Pointe-de-Brie, trouver Corinne Debrume, au Cap de Bonne-Pitance. D'un seul bonjour, elle arrête les bateaux. Peut-être qu'elle sait aussi les faire repartir.",
+        "objectifs": [{ "type": "parler", "pnj": "corinne-debrume" }],
+        "dialogue": "un-ami-qui-vous-veut-du-lien.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "À la Pointe-de-Brie, prendre quatre gras du bras aux Étoiles-de-Merguez, puis les porter à Lou Demer, au Quai-Dira-t-on. Elle fera passer. À son ami.",
+        "objectifs": [{ "type": "rapporter", "objet": "gras-du-bras", "n": 4, "a": "lou-demer" }],
+        "dialogue": "un-ami-qui-vous-veut-du-lien.e3"
+      }
+    ],
+    "recompenses": {
+      "xp": 9200,
+      "ble": 340,
+      "objets": [
+        { "objet": "casquette-de-quatre-quarts", "n": 1 },
+        { "objet": "caban-a-frites", "n": 1 },
+        { "objet": "ceinture-a-petits-bulots", "n": 1 },
+        { "objet": "bottes-en-touche", "n": 1 }
+      ]
+    }
+  },
+  {
+    "id": "noeud-me-quitte-pas",
+    "nom": "Nœud me quitte pas",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 100,
+    "donneur": "lou-demer",
+    "prealables": [
+      { "type": "classe", "classe": "merlanceur" },
+      { "type": "quete", "quete": "un-ami-qui-vous-veut-du-lien", "etat": "faite" }
+    ],
+    "resume": "Le nœud de l'ami de Lou Demer a bu tout le gras, et il a pris des joues. Elle a fait son portrait. Quelqu'un, quelque part, reconnaîtra bien cette tête-là.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "En Forêt-Noire, montrer le portrait à Bretzel, à Bedaine-Bedaine. Si elle garde les bras croisés, c'est bon signe. C'est son seul signe.",
+        "objectifs": [{ "type": "parler", "pnj": "bretzel" }],
+        "dialogue": "noeud-me-quitte-pas.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "À la Grande Savarine, montrer le portrait à Marabout-de-Ficelle, le maître-emballeur d'Ouaga-Doux-Goût. Attention à la fin des phrases.",
+        "objectifs": [{ "type": "parler", "pnj": "marabout-de-ficelle" }],
+        "dialogue": "noeud-me-quitte-pas.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Répondre à Lou Demer, au Quai-Dira-t-on. Ça va finir en duel. Son Hameçon file tout droit et te ramène de trois cases : sors de sa ligne. De près, son Fumet empeste : va respirer plus loin.",
+        "objectifs": [{ "type": "duel", "pnj": "lou-demer" }],
+        "dialogue": "noeud-me-quitte-pas.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Retourne voir Lou Demer.",
+        "objectifs": [{ "type": "parler", "pnj": "lou-demer" }],
+        "dialogue": "noeud-me-quitte-pas.e4"
+      }
+    ],
+    "recompenses": { "xp": 78000, "ble": 2250, "objets": [{ "objet": "le-petit-harpon-rouge", "n": 1 }] }
+  },
+  {
+    "id": "jeter-l-encre",
+    "nom": "Jeter l'encre",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 150,
+    "donneur": "lou-demer",
+    "prealables": [
+      { "type": "classe", "classe": "merlanceur" },
+      { "type": "quete", "quete": "noeud-me-quitte-pas", "etat": "faite" }
+    ],
+    "resume": "Une bouteille est arrivée pour Lou Demer. Elle flotte, elle a un bouchon, et elle est signée : « Le fond de la mer ». Quelqu'un, là-dessous, reçoit son courrier.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aux Îles Flottantes, demander à Robinson Crumble, à l'Île Desserte, où vont les bouteilles à la mer. Il n'y aura personne. Insister.",
+        "objectifs": [{ "type": "parler", "pnj": "robinson-crumble" }],
+        "dialogue": "jeter-l-encre.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "C'est à marée basse qu'on voit ce qu'il y a au fond. En combat, lancer sept sorts à marée basse : la mer finira bien par se retirer.",
+        "objectifs": [{ "type": "geste", "n": 7 }]
+      },
+      {
+        "id": "e3",
+        "texte": "Descendre aux Abyscuits, chez Firmin Laplonge, à Trempette-les-Bains. Chercher mille quarante bouteilles. Ça doit se voir.",
+        "objectifs": [{ "type": "parler", "pnj": "firmin-laplonge" }],
+        "dialogue": "jeter-l-encre.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Rapporter la première bouteille à Lou Demer, au Quai-Dira-t-on. Elle est vide. Bizarrement, elle est lourde.",
+        "objectifs": [{ "type": "rapporter", "objet": "bouteille-a-l-amer", "n": 1, "a": "lou-demer" }],
+        "dialogue": "jeter-l-encre.e4"
+      }
+    ],
+    "recompenses": {
+      "xp": 299800,
+      "ble": 7500,
+      "objets": [
+        { "objet": "bicorne-de-brume", "n": 1 },
+        { "objet": "cape-de-bonne-esperance", "n": 1 },
+        { "objet": "noeud-de-saint-jacques", "n": 1 },
+        { "objet": "espadon-drilles", "n": 1 }
+      ]
+    }
+  },
+  {
+    "id": "filer-a-l-anglaise",
+    "nom": "Filer à l'anglaise",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 200,
+    "donneur": "lou-demer",
+    "prealables": [{ "type": "classe", "classe": "merlanceur" }, { "type": "quete", "quete": "jeter-l-encre", "etat": "faite" }],
+    "resume": "Lou Demer veut partir, pour de vrai. Le nœud ne se défait pas, et il n'est pas question de le couper. Reste une solution : attraper le large, et tirer dessus.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "À la Côte de Bœuf, prendre cinq filets garnis aux Faux-Filets, puis les porter à Marin Ade, au Plancher-des-Vaches. Ne pas prononcer le mot « vague ».",
+        "objectifs": [{ "type": "rapporter", "objet": "filet-garni", "n": 5, "a": "marin-ade" }],
+        "dialogue": "filer-a-l-anglaise.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Porter le vrai filet à Lou Demer, au Quai-Dira-t-on. Marcher doucement : en chemin, il attrape les passants.",
+        "objectifs": [{ "type": "rapporter", "objet": "vrai-filet", "n": 1, "a": "lou-demer" }],
+        "dialogue": "filer-a-l-anglaise.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Au Comptoir des Bons Comptes, confier un secret à Judas Bricot : ce soir, il faut des bras sur le quai. Surtout, lui faire promettre de se taire.",
+        "objectifs": [{ "type": "parler", "pnj": "judas-bricot" }],
+        "dialogue": "filer-a-l-anglaise.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Affronter Lou Demer, au Quai-Dira-t-on. Son Requin-scie mord à quatre cases : garde tes distances. Et elle tient son grand filet à l'envers : il pousse au lieu de tirer. Ne reste pas dos à un obstacle.",
+        "objectifs": [{ "type": "duel", "pnj": "lou-demer" }],
+        "dialogue": "filer-a-l-anglaise.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Retourne voir Lou Demer.",
+        "objectifs": [{ "type": "parler", "pnj": "lou-demer" }],
+        "dialogue": "filer-a-l-anglaise.e5"
+      }
+    ],
+    "recompenses": { "xp": 786300, "ble": 18250, "titre": "Loup de mer" }
+  },
+  {
+    "id": "de-bouchee-a-oreille",
+    "nom": "De bouchée à oreille",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 12,
+    "donneur": "judas-bricot",
+    "prealables": [{ "type": "classe", "classe": "traitreur" }],
+    "resume": "Judas Bricot t'apprend à poser des pièges sans un bruit, et il le crie à toute la place. Il a aussi un mystère sur les bras : chaque matin, quelqu'un offre un repas chaud, et s'en va sans signer.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Prendre trois ennemis à tes pièges, en combat. L'Amuse-bouche se pose sur une case libre, entre l'ennemi et toi, là où il va marcher. Inutile de toquer.",
+        "objectifs": [{ "type": "geste", "n": 3 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Revenir voir Judas Bricot, au Comptoir des Bons Comptes. Il mène une enquête. Pour l'instant, il interroge un pigeon.",
+        "objectifs": [{ "type": "parler", "pnj": "judas-bricot" }],
+        "dialogue": "de-bouchee-a-oreille.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Sur la Place du Marché-Conclu, trouver qui a dit « aïe ». Parasol-idaire a un plat planté dans la toile : ça ressemble à un indice. Garder un œil en l'air : Nath a peut-être aussi lavé les couverts.",
+        "objectifs": [{ "type": "parler", "pnj": "parasol-idaire" }],
+        "dialogue": "de-bouchee-a-oreille.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Rapporter le plat à Judas Bricot, au Comptoir des Bons Comptes. Il est si bien lavé qu'on y voit la tête du coupable. Ça dépend de qui le tient.",
+        "objectifs": [{ "type": "rapporter", "objet": "plat-bien-lave", "n": 1, "a": "judas-bricot" }],
+        "dialogue": "de-bouchee-a-oreille.e4"
+      }
+    ],
+    "recompenses": { "xp": 360, "ble": 22, "objets": [{ "objet": "judas-de-poche", "n": 1 }] }
+  },
+  {
+    "id": "deux-temoins-a-cuisiner",
+    "nom": "Deux témoins à cuisiner",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 50,
+    "donneur": "judas-bricot",
+    "prealables": [
+      { "type": "classe", "classe": "traitreur" },
+      { "type": "quete", "quete": "de-bouchee-a-oreille", "etat": "faite" }
+    ],
+    "resume": "Judas Bricot a choisi lui-même les deux témoins de son enquête : un faux malade qui ment jusqu'à dix-huit heures, et une affamée qui mange les preuves. Il a l'air ravi de son choix.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aux Faubourguignons, prendre quatre boniments en cosse aux Pigeons-aux-petits-pois, et les faire écouter à Sam Lance, à la Cour des Mirepoix. Avant dix-huit heures : après, il ne ment plus.",
+        "objectifs": [{ "type": "rapporter", "objet": "boniment-en-cosse", "n": 4, "a": "sam-lance" }],
+        "dialogue": "deux-temoins-a-cuisiner.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Aux Causses-Croûtes, grimper Sur-le-Pouce, et examiner le panier qu'Ella Ladalle a gardé comme preuve. Se dépêcher : elle a la dalle.",
+        "objectifs": [{ "type": "parler", "pnj": "ella-ladalle" }],
+        "dialogue": "deux-temoins-a-cuisiner.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rentrer au Comptoir des Bons Comptes, et dire à Judas Bricot ce que valent ses témoins. Il compte sur eux pour ne rien valoir du tout.",
+        "objectifs": [{ "type": "parler", "pnj": "judas-bricot" }],
+        "dialogue": "deux-temoins-a-cuisiner.e3"
+      }
+    ],
+    "recompenses": {
+      "xp": 9200,
+      "ble": 340,
+      "objets": [
+        { "objet": "serre-tete-a-tete", "n": 1 },
+        { "objet": "veste-a-retourner", "n": 1 },
+        { "objet": "sacoche-bouche-cousue", "n": 1 },
+        { "objet": "chaussons-a-pas-de-veloute", "n": 1 }
+      ]
+    }
+  },
+  {
+    "id": "anguille-sous-cloche",
+    "nom": "Anguille sous cloche",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 100,
+    "donneur": "judas-bricot",
+    "prealables": [
+      { "type": "classe", "classe": "traitreur" },
+      { "type": "quete", "quete": "deux-temoins-a-cuisiner", "etat": "faite" }
+    ],
+    "resume": "D'où vient la pile de plats de Judas Bricot ? Il te supplie de ne pas aller voir. Il te donne même l'adresse exacte où ne pas aller.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aux Hauts-de-Cuisse, trouver Abel Occase au Vide-Grenouille, au bord de la mare, et lui demander à qui il vend ses plats. Merci pour l'adresse, Judas.",
+        "objectifs": [{ "type": "parler", "pnj": "abel-occase" }],
+        "dialogue": "anguille-sous-cloche.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Reprendre quatre fils de la conversation aux Coqs-à-l'Âne des Hauts-de-Cuisse, et les rapporter à Abel Occase, au Vide-Grenouille. Surtout, ne pas leur répondre.",
+        "objectifs": [{ "type": "rapporter", "objet": "fil-de-la-conversation", "n": 4, "a": "abel-occase" }],
+        "dialogue": "anguille-sous-cloche.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Battre Judas Bricot en duel, au Comptoir des Bons Comptes. Il disparaît, il revient, et il te sert une Bouchée à la reine : dans le dos, elle compte double. Garde le tien contre un mur.",
+        "objectifs": [{ "type": "duel", "pnj": "judas-bricot" }],
+        "dialogue": "anguille-sous-cloche.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Retourne voir Judas Bricot.",
+        "objectifs": [{ "type": "parler", "pnj": "judas-bricot" }],
+        "dialogue": "anguille-sous-cloche.e4"
+      }
+    ],
+    "recompenses": { "xp": 78000, "ble": 2250, "objets": [{ "objet": "le-coupe-court", "n": 1 }] }
+  },
+  {
+    "id": "un-froid-de-pigeon",
+    "nom": "Un froid de pigeon",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 150,
+    "donneur": "judas-bricot",
+    "prealables": [
+      { "type": "classe", "classe": "traitreur" },
+      { "type": "quete", "quete": "anguille-sous-cloche", "etat": "faite" }
+    ],
+    "resume": "Le pigeon de Judas Bricot a pris froid. Ça ne devrait rien changer à rien. Pourtant, deux paniers attendent sur le comptoir, et Judas chuchote.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Prendre six ennemis à tes pièges, en combat. Un panier se pose comme un piège : au bon endroit, sans un bruit, et on s'en va. Judas veut être sûr que tu as la patte aussi légère que le pigeon.",
+        "objectifs": [{ "type": "geste", "n": 6 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Prendre les paniers chez Judas Bricot, au Comptoir des Bons Comptes. Le pigeon a laissé des consignes très claires : « Rrrou. »",
+        "objectifs": [{ "type": "parler", "pnj": "judas-bricot" }],
+        "dialogue": "un-froid-de-pigeon.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Aux Purénées, poser le premier panier à la porte de Rob Dechambre, à Il-Était-Une-Foie. Toquer, et filer sans attendre. Enfin, essayer.",
+        "objectifs": [{ "type": "rapporter", "objet": "panier-encore-chaud", "n": 1, "a": "rob-dechambre" }],
+        "dialogue": "un-froid-de-pigeon.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Au Bayou-Baisse, accrocher l'autre panier à la corde de Louise Iane, à La Nouvelle-Aïoléans. Elle achète les nouvelles au poids. Et tu en as une très lourde.",
+        "objectifs": [{ "type": "rapporter", "objet": "panier-encore-chaud", "n": 1, "a": "louise-iane" }],
+        "dialogue": "un-froid-de-pigeon.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Rentrer au Comptoir des Bons Comptes, et raconter ta tournée à Judas Bricot. Deux paniers, deux portes, et pas un mot de trop. Un vrai travail de pigeon.",
+        "objectifs": [{ "type": "parler", "pnj": "judas-bricot" }],
+        "dialogue": "un-froid-de-pigeon.e5"
+      }
+    ],
+    "recompenses": {
+      "xp": 299800,
+      "ble": 7500,
+      "objets": [
+        { "objet": "kepigeon", "n": 1 },
+        { "objet": "gilet-a-ramages", "n": 1 },
+        { "objet": "ceinture-du-panier-perce", "n": 1 },
+        { "objet": "souliers-poids-plume", "n": 1 }
+      ]
+    }
+  },
+  {
+    "id": "le-silence-est-d-orge",
+    "nom": "Le silence est d'orge",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 200,
+    "donneur": "judas-bricot",
+    "prealables": [
+      { "type": "classe", "classe": "traitreur" },
+      { "type": "quete", "quete": "un-froid-de-pigeon", "etat": "faite" }
+    ],
+    "resume": "Depuis douze jours, on se tait quand Judas Bricot arrive. Lui cacher un secret, à LUI ! Il n'en dort plus. Il t'apprendra son chef-d'œuvre, mais d'abord, il veut savoir ce qu'on lui cache.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aux Friches-Cassées, à Carton-Pâte, trouver Mère Fermeboutique, et découvrir ce qu'on cache à Judas Bricot. Depuis hier, elle plante des chaises.",
+        "objectifs": [{ "type": "parler", "pnj": "mere-fermeboutique" }],
+        "dialogue": "le-silence-est-d-orge.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Prendre cinq parts d'ombre aux Liches-Lorraines des Friches-Cassées, et les livrer à Ari Vage, à la Galère-Marchande. Il faut de quoi cacher quarante personnes, et un pigeon.",
+        "objectifs": [{ "type": "rapporter", "objet": "part-d-ombre", "n": 5, "a": "ari-vage" }],
+        "dialogue": "le-silence-est-d-orge.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Revenir au Comptoir des Bons Comptes, et tenir tête à Judas Bricot pendant qu'on met la table chez lui. Il va deviner, il va supplier, il va payer. Rester bouche cousue.",
+        "objectifs": [{ "type": "parler", "pnj": "judas-bricot" }],
+        "dialogue": "le-silence-est-d-orge.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Occuper Judas Bricot, au Comptoir des Bons Comptes. Il flambe tout jusqu'à cinq cases, et son Banquet sert tout le terrain. Disparais avec ton Service discret : ne plus te voir, ça lui coupe l'appétit.",
+        "objectifs": [{ "type": "duel", "pnj": "judas-bricot" }],
+        "dialogue": "le-silence-est-d-orge.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Retourne voir Judas Bricot.",
+        "objectifs": [{ "type": "parler", "pnj": "judas-bricot" }],
+        "dialogue": "le-silence-est-d-orge.e5"
+      }
+    ],
+    "recompenses": { "xp": 786300, "ble": 18250, "titre": "De mèche" }
+  },
+  {
+    "id": "prends-en-de-la-graine",
+    "nom": "Prends-en de la graine",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 12,
+    "donneur": "rita-touille",
+    "prealables": [{ "type": "classe", "classe": "legumancien" }],
+    "resume": "Rita Touille donne sa leçon tout bas, pour ne pas gêner le radis. Elle a aussi une question à faire poser, en ville. Par simple curiosité.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Faire sortir de terre trois légumes en combat. Sème sur une case libre, tout près de l'ennemi : au tour suivant, un Radis furieux y pousse. Il a très faim.",
+        "objectifs": [{ "type": "geste", "n": 3 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Revenir voir Rita Touille, au Square des Racines Carrées. Elle voudra tout savoir. Surtout ce qu'ils ont dit.",
+        "objectifs": [{ "type": "parler", "pnj": "rita-touille" }],
+        "dialogue": "prends-en-de-la-graine.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "À Grand-Étal, trouver Gontran Chelard, à l'Arène-Claude, et lui demander si le pain lui répond. Attendre qu'il ait posé son couteau.",
+        "objectifs": [{ "type": "parler", "pnj": "gontran-chelard" }],
+        "dialogue": "prends-en-de-la-graine.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Rapporter la réponse à Rita Touille, au Square des Racines Carrées. Elle n'est pas pressée. Elle l'a dit trois fois.",
+        "objectifs": [{ "type": "parler", "pnj": "rita-touille" }],
+        "dialogue": "prends-en-de-la-graine.e4"
+      }
+    ],
+    "recompenses": { "xp": 360, "ble": 22, "objets": [{ "objet": "radis-sur-l-ongle", "n": 1 }] }
+  },
+  {
+    "id": "c-est-pour-une-amie",
+    "nom": "C'est pour une amie",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 50,
+    "donneur": "rita-touille",
+    "prealables": [
+      { "type": "classe", "classe": "legumancien" },
+      { "type": "quete", "quete": "prends-en-de-la-graine", "etat": "faite" }
+    ],
+    "resume": "Rita Touille a une amie à qui les légumes ne répondent pas. C'est une amie. Ce n'est pas elle. Deux personnes, en Orvane, savent se faire répondre : l'une crie, l'autre chuchote.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "À la Pointe-de-Brie, trouver Corinne Debrume, au Cap de Bonne-Pitance. On l'entend avant de la voir.",
+        "objectifs": [{ "type": "parler", "pnj": "corinne-debrume" }],
+        "dialogue": "c-est-pour-une-amie.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Prendre quatre feux très doux aux Pots-au-Feu-Follets des Faubourguignons, puis les porter à Aubin Marie, sur la Place du Petit-Feu. Se pencher pour l'entendre.",
+        "objectifs": [{ "type": "rapporter", "objet": "feu-tres-doux", "n": 4, "a": "aubin-marie" }],
+        "dialogue": "c-est-pour-une-amie.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter la tisane à Rita Touille, au Square des Racines Carrées, avec les conseils des deux écoles. Elle n'en retiendra qu'un.",
+        "objectifs": [{ "type": "rapporter", "objet": "tisane-a-voix-basse", "n": 1, "a": "rita-touille" }],
+        "dialogue": "c-est-pour-une-amie.e3"
+      }
+    ],
+    "recompenses": {
+      "xp": 9200,
+      "ble": 340,
+      "objets": [
+        { "objet": "chapeau-bas", "n": 1 },
+        { "objet": "tablier-de-madame-arrosoir", "n": 1 },
+        { "objet": "ceinture-de-haricots-verts", "n": 1 },
+        { "objet": "bottes-de-radis", "n": 1 }
+      ]
+    }
+  },
+  {
+    "id": "faire-chou-blanc",
+    "nom": "Faire chou blanc",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 100,
+    "donneur": "rita-touille",
+    "prealables": [
+      { "type": "classe", "classe": "legumancien" },
+      { "type": "quete", "quete": "c-est-pour-une-amie", "etat": "faite" }
+    ],
+    "resume": "Au Marais-Chou, un maraîcher parle à ses légumes, et ils lui répondent tous. Rita Touille n'est pas jalouse. Elle voudrait seulement savoir s'il triche.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Marais-Chou, trouver Omar Aîcher à Brumexelles. S'il parle à une courge, attendre qu'elle ait fini.",
+        "objectifs": [{ "type": "parler", "pnj": "omar-aicher" }],
+        "dialogue": "faire-chou-blanc.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Prendre quatre pétales aux Choux-Fleurs du Marais-Chou, puis rentrer au Square des Racines Carrées. En route, réfléchir à ce qu'on va dire à Rita Touille.",
+        "objectifs": [{ "type": "rapporter", "objet": "petale-de-chou-fleur", "n": 4, "a": "rita-touille" }],
+        "dialogue": "faire-chou-blanc.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Gagner le duel contre Rita Touille, au Square des Racines Carrées. Mets-toi sur sa graine : tant que tu y restes, rien ne sort. Ce n'est pas très poli, mais ça marche.",
+        "objectifs": [{ "type": "duel", "pnj": "rita-touille" }],
+        "dialogue": "faire-chou-blanc.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Retourne voir Rita Touille.",
+        "objectifs": [{ "type": "parler", "pnj": "rita-touille" }],
+        "dialogue": "faire-chou-blanc.e4"
+      }
+    ],
+    "recompenses": { "xp": 78000, "ble": 2250, "objets": [{ "objet": "la-serpette-a-sonnettes", "n": 1 }] }
+  },
+  {
+    "id": "raconter-des-salades",
+    "nom": "Raconter des salades",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 150,
+    "donneur": "rita-touille",
+    "prealables": [
+      { "type": "classe", "classe": "legumancien" },
+      { "type": "quete", "quete": "faire-chou-blanc", "etat": "faite" }
+    ],
+    "resume": "Dimanche, une grosse légume fait un discours au Square, et c'est Rita Touille qui traduit. Elle a un trac affreux. Il lui faut des phrases de vrais légumes, et vite.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Bayou-Baisse, trouver Gus Dail à Ail-Leurs, et noter ce que dit son ail. Respirer avant, pas pendant.",
+        "objectifs": [{ "type": "parler", "pnj": "gus-dail" }],
+        "dialogue": "raconter-des-salades.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Faire sortir de terre six légumes en combat, et noter ce qu'ils disent. S'ils mordent, noter plus vite.",
+        "objectifs": [{ "type": "geste", "n": 6 }]
+      },
+      {
+        "id": "e3",
+        "texte": "Dans la Steppe-Tartare, aux Collines du Haché-Menu, écouter les deux Persils-fleurs. Ils n'ont jamais rien dit, mais ils ne supportent pas qu'on se trompe.",
+        "objectifs": [{ "type": "parler", "pnj": "persil-fleur" }],
+        "dialogue": "raconter-des-salades.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Rentrer au Square des Racines Carrées. C'est samedi soir. Rita Touille attend ses phrases, et la courge aussi.",
+        "objectifs": [{ "type": "parler", "pnj": "rita-touille" }],
+        "dialogue": "raconter-des-salades.e4"
+      }
+    ],
+    "recompenses": {
+      "xp": 299800,
+      "ble": 7500,
+      "objets": [
+        { "objet": "chouchou-de-la-maitresse", "n": 1 },
+        { "objet": "coeur-de-laitue", "n": 1 },
+        { "objet": "grand-cordon-du-poireau", "n": 1 },
+        { "objet": "sabots-racines", "n": 1 }
+      ]
+    }
+  },
+  {
+    "id": "silence-radis",
+    "nom": "Silence radis",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 200,
+    "donneur": "rita-touille",
+    "prealables": [
+      { "type": "classe", "classe": "legumancien" },
+      { "type": "quete", "quete": "raconter-des-salades", "etat": "faite" }
+    ],
+    "resume": "Pour la Grande Récolte, il faut appeler tout le potager d'un coup. Donc crier. Rita Touille n'a crié qu'une fois dans sa vie, et elle s'en veut encore.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Mont-Saint-Miche, trouver Sœur Tympan, au Parvis Sonnant et Trébuchant. C'est jeudi : elle a remis ses bouchons de mie. Parler fort. Très fort.",
+        "objectifs": [{ "type": "parler", "pnj": "soeur-tympan" }],
+        "dialogue": "silence-radis.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Prendre cinq loupi-lottes aux Vite-lottes des Patacombes : tout un potager doit trouver la sortie, dans le noir. Puis les porter à Rita Touille, au Square des Racines Carrées, avec le cornet.",
+        "objectifs": [
+          { "type": "rapporter", "objet": "cornet-acoustique", "n": 1, "a": "rita-touille" },
+          { "type": "rapporter", "objet": "loupi-lotte", "n": 5, "a": "rita-touille" }
+        ],
+        "dialogue": "silence-radis.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Affronter Rita Touille au Square des Racines Carrées. Quand elle appelle tout le potager, le sol te repousse d'une case : n'aie jamais un de ses légumes dans le dos.",
+        "objectifs": [{ "type": "duel", "pnj": "rita-touille" }],
+        "dialogue": "silence-radis.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Retourne voir Rita Touille.",
+        "objectifs": [{ "type": "parler", "pnj": "rita-touille" }],
+        "dialogue": "silence-radis.e4"
+      }
+    ],
+    "recompenses": { "xp": 786300, "ble": 18250, "titre": "Oreille verte" }
   }
 ]

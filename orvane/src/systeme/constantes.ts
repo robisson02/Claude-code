@@ -155,10 +155,12 @@ export const SIMULE = { affinite: 0.7 };
 /**
  * Un maître du métier défié en duel : sa force aux niveaux 100 et 200, 1 pour un artisan bien équipé de ce niveau. Chaque métier se bat à sa façon contre lui-même :
  * ces forces sont mesurées pour que l'ordinateur, bien habillé, gagne huit ou neuf duels sur dix (npm run simuler -- --duel).
+ * `mordant` : au-dessus de 1, des coups plus forts et d'autant moins de Victuailles, pour les métiers dont le duel s'éterniserait (on y soigne, on s'y protège).
  */
-export const DUEL: { niveaux: [number, number]; force: Record<ClasseId, [number, number]> } = {
+export const DUEL: { niveaux: [number, number]; force: Record<ClasseId, [number, number]>; mordant: Partial<Record<ClasseId, [number, number]>> } = {
   niveaux: [100, 200],
   force: {
-    levainqueur: [0.74, 0.48], patissorcier: [0.96, 0.76], bouchevalier: [0.9, 0.76], pateladin: [0.94, 1.18], fromagicien: [1.2, 1.06], merlanceur: [1.03, 0.93], traitreur: [1.12, 0.78], legumancien: [1.02, 0.9]
-  }
+    levainqueur: [0.73, 0.48], patissorcier: [0.96, 0.72], bouchevalier: [0.9, 0.75], pateladin: [0.88, 1], fromagicien: [1.2, 1.08], merlanceur: [1.04, 0.94], traitreur: [1.11, 0.79], legumancien: [1, 0.86]
+  },
+  mordant: { patissorcier: [1, 1.25], pateladin: [1.25, 1.3] }
 };

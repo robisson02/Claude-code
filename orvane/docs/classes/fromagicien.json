@@ -1,7 +1,7 @@
 {
   "classe": "fromagicien",
   "maitre": "camille-embert",
-  "accueil": "Quelqu'un du métier. (Elle te renifle, très sérieusement.) … Trop jeune. (Un silence.) Remarque, ça se garde bien. … Tu veux un coussin ?",
+  "accueil": "(Elle te renifle, très sérieusement.) Du métier. Mais trop jeune. (Un silence.) Remarque, ça se garde bien. … Tu veux un coussin ?",
   "revanche": "On rejoue ? Je fais le fromage.",
 
   "quetes": [
@@ -9,30 +9,31 @@
       "titre": "Plus si affinage",
       "resume": "Camille Embert connaît un tour, un seul : attendre. Au fond de ses réserves, il y a une petite porte. Elle te demande de ne pas la remarquer.",
       "offre": [
-        "> Tu m'apprends un tour ?",
+        "> Tu me montres un tour ?",
         "Un tour, ça ne suffit pas. (Elle croise les bras.) Quand un ennemi part à l'affinage, il en faut trois. Au premier, il ne sent rien. Au deuxième, il sent. Au troisième, on le sent d'ici.",
         "> Et moi, pendant ce temps-là ?",
-        "Tu attends. C'est tout le métier. (Un silence. Ses bras se décroisent tout seuls.) … Tu veux un coussin ?",
+        "Tu attends. C'est tout le métier : plus il est fait, plus tes sorts font mal. (Ses bras se décroisent tout seuls.) Tu veux un coussin ?",
         "> Et cette petite porte, au fond ?",
-        "Quelle petite porte ? (Elle se met devant. La poignée dépasse.) … Ce n'est pas prêt.",
+        "Quelle petite porte ? Il n'y en a pas. Et ce n'est pas prêt. (Elle se met devant. La poignée dépasse.)",
         "> Ce sera prêt quand ?",
-        "La semaine des quatre jeudis. (Elle vérifie tout de même, sur le calendrier.) … Pas cette année. Mets plutôt cinq ennemis en cave. Et laisse-leur le temps, avant de frapper : un fromage, ça ne se bouscule pas.",
+        "La semaine des quatre jeudis. (Elle vérifie tout de même, sur le calendrier.) Pas cette année. Mets plutôt cinq ennemis en cave, et laisse-leur le temps avant de frapper : un fromage, ça ne se bouscule pas.",
         "> Cinq, et je les laisse mûrir !",
         "> Je m'entraîne déjà : j'attends."
       ],
-      "encours": "Ça ne se presse pas. (Un silence.) … Prends ton temps. Prends un coussin, aussi.",
+      "tot": "Il te faut encore un peu de cave. Un an ou deux. Prends ton temps : moi, j'ai pris le mien.",
+      "encours": "Ça ne se presse pas. Prends ton temps, et prends un coussin. (Elle en pose un deuxième.) Celui-là, c'est pour le temps.",
       "etapes": [
         { "faire": "geste x5", "texte": "Mettre cinq ennemis à l'affinage en combat : un Bleu d'orage ou un Bleu marine, et les voilà en cave. Attends un tour ou deux avant ton Coup de meule : plus ils sont faits, plus il pèse." },
         {
           "faire": "parler camille-embert",
           "texte": "Revenir voir Camille Embert, à la Cour Sous-Toutes-Réserves. Ça sent un peu plus fort que tout à l'heure. C'est peut-être toi.",
           "dit": [
-            "(Elle ouvre son registre.) Cinq entrées. Ce qui entre est noté, ce qui sort est noté. … C'est du bon travail. (Elle l'a dit très vite, et très bas.)",
+            "(Elle ouvre son registre.) Cinq entrées. Ce qui entre est noté, ce qui sort est noté. C'est du bon travail. (Elle l'a dit très vite, et très bas.)",
             "> Et la petite porte, elle est notée ?",
-            "(Elle referme le registre. Une odeur sort de sous la petite porte. Elle traverse la pièce. Vous la regardez passer.) … C'est un courant d'air.",
+            "(Elle referme le registre. Une odeur sort de sous la petite porte. Elle traverse la pièce. Vous la regardez passer.) C'est un courant d'air.",
             "> Il sent le fromage.",
-            "Il a dû passer par la cuisine. … Il me faudrait un boudin. De porte. Gontran Chelard doit avoir ça, à l'Arène-Claude. Ne lui dis pas pour quelle porte.",
-            "> (Sortir sans respirer.)"
+            "Il a dû passer par la cuisine. Il me faudrait un boudin. De porte. Gontran Chelard doit avoir ça, à l'Arène-Claude. Ne lui dis pas pour quelle porte.",
+            "> Quelle porte ?"
           ]
         },
         {
@@ -42,16 +43,16 @@
             "Un boudin ? Bien sûr ! (Il en choisit un beau. Il s'excuse auprès des autres.) On le mange comment ? Aux pommes ?",
             ">! Aux pommes, oui. | (Il va chercher les pommes. Il s'excuse auprès du pommier. Ça prend un moment.) | (Reprendre depuis le début.)",
             "> C'est pour une porte.",
-            "Pour une… (Il réfléchit. Il ne veut vexer personne.) … Elle a faim, cette porte ?",
+            "Pour une… (Il réfléchit. Il ne veut vexer personne.) Elle a faim, cette porte ?",
             "> Elle a un courant d'air.",
             "Oh, pardon ! La pauvre ! (Il te donne le plus long. Il a du mal à le lâcher.) Il n'a jamais quitté sa famille. Tu lui parleras un peu, en route ?",
-            "> (Le porter à deux bras.) {donner boudin-de-porte}"
+            "> Je lui parlerai des pommes. {donner boudin-de-porte}"
           ]
         },
         {
           "faire": "rapporter boudin-de-porte a camille-embert",
           "texte": "Rapporter le boudin à Camille Embert, à la Cour Sous-Toutes-Réserves. Se méfier du Chien-de-Garde-Manger : d'un coup, il s'intéresse beaucoup aux portes.",
-          "attend": "Il y a toujours ce courant d'air. (L'odeur arrive au bout de la pièce. Elle fait demi-tour.) … Je ne vois pas d'où il vient.",
+          "attend": "Il y a toujours ce courant d'air. (L'odeur arrive au bout de la pièce. Elle fait demi-tour.) Je ne vois pas d'où il vient.",
           "dit": [
             "(Elle glisse le boudin sous la petite porte. L'odeur s'arrête net. Le Chien-de-Garde-Manger s'assied devant. Il ne regarde pas le boudin. Il ne le regarde vraiment pas.) Voilà.",
             "> Et derrière, il y a quoi ?",
@@ -59,35 +60,35 @@
             "> Jeudi.",
             "Il en manque trois. (Tu ne dis rien. Elle non plus. Ça dure. Elle s'affaisse un peu, sur un coin.) … Tu attends bien, toi. C'est rare.",
             "> (Attendre encore un peu.)",
-            "Tiens, la clé du paillasson. Elle ouvre toutes les portes d'ici. (Un temps.) Sauf une.",
+            "Tiens, la clé du paillasson. Elle ouvre toutes les portes d'ici. (Elle l'essaie sur la petite, pour être sûre.) Sauf une.",
             "> (Rendre le coussin.)"
           ]
         }
       ],
-      "ensuite": "Le boudin tient bon. (Elle regarde le chien. Le chien regarde le plafond.) … Ton coussin est là. Il a gardé ta forme.",
+      "ensuite": "Le boudin tient bon. (Elle regarde le chien. Le chien regarde le plafond.) Ton coussin est là. Il a gardé ta forme.",
       "gagne": { "objets": ["cle-du-paillasson"] }
     },
     {
-      "titre": "À vue de nez",
+      "titre": "Le chien a bon dos",
       "resume": "Ça sent de plus en plus fort, à la Cour Sous-Toutes-Réserves. Camille Embert est formelle : c'est le chien. D'ailleurs, le chien a une question.",
       "offre": [
         "> Où est passé le boudin ?",
-        "Quel boudin ? (Elle regarde le chien. Le chien regarde un mur. Il a pris trois kilos.) … Ne dis rien à Gontran.",
+        "Quel boudin ? Ne dis rien à Gontran. (Le chien a pris trois kilos. De sa vie, il n'a jamais vu de boudin.)",
         "> Et cette odeur ?",
-        "C'est le chien. (Le chien relève la tête. Elle lui montre l'endroit où était le boudin. Le chien baisse la tête.) … C'est le chien.",
+        "C'est le chien. (Le chien relève la tête. Elle lui montre l'endroit où était le boudin. Le chien baisse la tête.) C'est le chien.",
         "> Tous les voisins ont fermé leurs volets.",
-        "C'est pour le soleil. (Il pleut.) … Le chien a une question. Il voudrait savoir quand un fromage est prêt. Il n'ose pas demander. Il a peur de déranger.",
+        "C'est pour le soleil. (Il pleut.) Justement, le chien a une question. Il voudrait savoir quand un fromage est prêt. Il n'ose pas demander. Il a peur de déranger.",
         "> Et à qui veut-il demander ?",
         "À quelqu'un qui a dîné partout. Alain Proviste, aux Causses-Croûtes. Il arrive chez les gens SANS PRÉVENIR. (Elle s'assied, le temps que ça passe.)",
         "> Je demande pour le chien.",
         "> Le chien n'a qu'à goûter."
       ],
-      "tot": "On le cherche. (Le chien ne cherche pas.) … Reviens plus tard.",
-      "encours": "Le chien te remercie beaucoup. (Le chien dort.) … Il est très ému.",
+      "tot": "On le cherche. (Le chien ne cherche pas très fort.) Reviens plus tard.",
+      "encours": "Le chien te remercie beaucoup. Il est très ému. (Le chien dort.)",
       "etapes": [
         {
           "faire": "parler alain-proviste",
-          "texte": "Aux Causses-Croûtes, chercher Alain Proviste du côté du Gîte et du Couvert, et lui demander comment on sait que c'est prêt. Ne pas dire que c'est pour le chien.",
+          "texte": "Aux Causses-Croûtes, chercher Alain Proviste du côté du Gîte et du Couvert, et lui demander comment on sait que c'est prêt. Si on demande, c'est pour le chien.",
           "dit": [
             "Ne te dérange pas pour moi, je ne fais que… (Il renifle.) C'est toi qui sens comme ça ? C'est BON. (Une fourchette lui pousse dans la main.)",
             "> Comment sait-on que c'est prêt ?",
@@ -106,18 +107,18 @@
             "Attention, recule d'un pas, j'en ai une. « C'est au pied du MÛR qu'on voit le fromage ! » … Mûr, avec le petit chapeau. (Un bout de falaise saute à la mer, de lui-même.)",
             "> C'est pour un chien. Il a un fromage.",
             "Un chien ? (Il devient sérieux. C'est encore plus inquiétant.) Et il le retourne tous les deux jours, au moins ?",
-            ">! Bien sûr ! | (Il attend. Une mouette attend aussi. Tu rougis.) … Il ne le retourne pas. | (Avouer, pour le chien.)",
             "> Il n'ouvre jamais la porte.",
+            ">! Bien sûr ! | (Il attend. Une mouette attend aussi. Tu rougis.) … Il ne le retourne pas. | (Avouer, pour le chien.)",
             "JAMAIS ? Alors, le jour où il ouvrira, c'est LUI qui sera retourné. … Pardon. Celle-là, je n'avais pas prévenu.",
             "> Et comment saura-t-il que c'est prêt ?",
-            "On goûte, voyons ! Moi, je goûte ma falaise tous les matins. (Il a du sable entre les dents.) … Elle n'est pas prête.",
-            "> (S'éloigner avant la prochaine.)"
+            "On goûte, voyons ! Moi, je goûte ma falaise tous les matins. (Il a du sable entre les dents.) Elle n'est pas prête.",
+            "> Moi non plus."
           ]
         },
         {
           "faire": "rapporter pince-monseigneur x4 a camille-embert",
-          "texte": "Prendre quatre pinces-monseigneur aux Tourteaux-pilleurs de la Pointe-de-Brie, pour le nez des voisins. Puis tout raconter à Camille Embert. Enfin, au chien.",
-          "attend": "Quatre pinces, pour quatre voisins. (Un silence.) … Les autres sont partis en vacances. Tous ensemble. Hier soir.",
+          "texte": "Prendre quatre pinces-monseigneur aux Tourteaux-pilleurs de la Pointe-de-Brie, pour le nez des voisins. Puis tout raconter à Camille Embert, à la Cour Sous-Toutes-Réserves. Enfin, au chien.",
+          "attend": "(Elle agite un éventail devant la petite porte.) J'ai quatre voisins qui se pincent le nez. Les autres sont partis en vacances. Tous ensemble. Hier soir.",
           "dit": [
             "(Elle voit les pinces. Elle se plaque contre la petite porte, les bras en croix.) Des pinces-monseigneur ? Ça sert à FORCER les portes !",
             "> C'est pour le nez.",
@@ -125,14 +126,14 @@
             "> Il faut goûter.",
             "Don. Ce d'est pas prêt.",
             "> Assieds-toi quand même.",
-            "(Elle s'assied. Elle se relève aussitôt. Elle retire la pince.) … C'est le chien qui ne veut pas. Moi, je serais restée assise.",
+            "(Elle s'assied. Elle se relève aussitôt. Elle retire la pince.) C'est le chien qui ne veut pas. Moi, je serais restée assise.",
             "> Et le chien, il l'ouvrira quand ?",
-            "La semaine des quatre jeudis. (Elle s'arrête. Le chien la regarde.) … Comme moi. C'est fou, ce qu'on se ressemble. Tiens, prends cette tenue. Il y reste une épingle : elle n'est pas tout à fait prête.",
+            "La semaine des quatre jeudis. (Elle s'arrête. Le chien la regarde.) … Comme moi. C'est fou, ce qu'on se ressemble. Essaie cette tenue. Il y reste une épingle : elle n'est pas tout à fait prête.",
             "> (Respirer un grand coup. Le regretter.)"
           ]
         }
       ],
-      "ensuite": "Le chien va beaucoup bieux. (Elle retire la pince.) Beaucoup mieux. (Elle respire. Elle remet la pince.) … Tu veux ud coussid ?"
+      "ensuite": "Le chien va beaucoup bieux. (Elle retire la pince.) Beaucoup mieux. (Elle respire. Elle remet la pince.) Tu veux ud coussid ?"
     },
     {
       "titre": "Ce n'est pas la porte à côté",
@@ -141,16 +142,16 @@
         "> Ta petite porte a pris du ventre.",
         "C'est le bois. Il travaille. (Derrière la porte : « glou ».) … Beaucoup.",
         "> Le bois fait « glou » ?",
-        "Non. Ça, c'est une vache. (Elle rougit.) Une petite. (« Glou. ») … Qui boit.",
+        "Non. Ça, c'est une vache. (Elle rougit.) Une petite. (« Glou. ») Qui boit.",
         "> Une vache, ça fait « meuh ».",
-        "Elle débute. (Un silence.) Il me faudrait quatre « meuh ». Et le chien voudrait un deuxième avis.",
+        "Elle débute. Il me faudrait quatre « meuh », pour lui montrer. Et le chien voudrait un deuxième avis.",
         "> Et si tu ouvrais, simplement ?",
         "On est mercredi. … Reine Blochon, aux Monts d'Or, ne se trompe jamais. C'est à Camembertville. Une ville presque à mon nom. Je n'ai jamais osé leur demander pourquoi.",
         "> Ce n'est pas la porte à côté, mais j'y vais !",
         "> Je préfère les grandes vaches."
       ],
-      "tot": "C'est la croissance. (Un silence.) … Finis d'abord la tienne.",
-      "encours": "(« Glou. ») C'est la vache. (« Glou. ») … Elle cherche encore son « meuh ».",
+      "tot": "C'est la croissance. (Elle te mesure contre la porte. Elle fait une marque.) Finis d'abord la tienne.",
+      "encours": "(« Glou. ») C'est la vache. (« Glou. ») Elle cherche encore son « meuh ».",
       "etapes": [
         {
           "faire": "parler reine-blochon",
@@ -158,11 +159,11 @@
           "dit": [
             "(Elle te tape sur l'épaule. Elle écoute.) Tiens. Ça se remplit, là-dedans. Qu'est-ce qu'il te faut ?",
             "> Comment sait-on qu'un fromage est prêt ?",
-            "On tape. Creux : trop tôt. Plein : à point. S'il répond : trop tard. (Elle tape sur une meule. Elle hoche la tête.) Il a quel âge, le tien ?",
+            "On tape. Creux : trop tôt. Plein : à point. S'il répond : trop tard. Il a quel âge, le tien ?",
             ">! Trois mois. | (Elle te tape sur le front. Elle écoute.) Ça sonne creux, ce que tu dis. Recommence. | (Se frotter le front.)",
             "> Assez pour pousser la porte.",
             "La PORTE ? (Elle tape du poing sur la table. Douze meules sautent.) Un fromage ne pousse pas pour sortir. Il pousse pour qu'on OUVRE !",
-            "> C'est pour une amie.",
+            "> Et si on n'ose pas ouvrir ?",
             "Ah. (Pour une fois, elle ne tape sur rien.) Alors, dis-lui de taper. Tout doucement. Et d'écouter jusqu'au bout.",
             "> Et… pour la vache ?",
             "Quelle vache ?",
@@ -171,54 +172,54 @@
         },
         {
           "faire": "rapporter boite-a-meuh x4 a camille-embert",
-          "texte": "Prendre quatre boîtes à meuh aux Meuh-les des Monts d'Or, puis les porter à Camille Embert. En attendant, elle fait la vache elle-même.",
-          "attend": "(Derrière la porte : « glou ».) Meuh. (Elle devient écarlate.) … Je ne tiendrai pas longtemps. Il me faut quatre boîtes.",
+          "texte": "Prendre quatre boîtes à meuh aux Meuh-les des Monts d'Or, puis les porter à Camille Embert, à la Cour Sous-Toutes-Réserves. En attendant, elle fait la vache elle-même.",
+          "attend": "(Derrière la porte : « glou ».) Meuh. (Elle devient écarlate.) Je ne tiendrai pas longtemps. Il me faut quatre boîtes.",
           "dit": [
-            "(Elle retourne une boîte. « Meuh. » Elle hoche la tête, très digne.) Voilà. C'est une vache. … Qu'est-ce qu'elle a dit, Reine ?",
+            "(Elle retourne une boîte. « Meuh. » Elle hoche la tête, très digne.) Voilà. C'est une vache. Et Reine, qu'est-ce qu'elle a dit ?",
             "> De taper. Et d'écouter.",
             "(Elle approche un doigt de la petite porte. Elle le retire. Elle le rapproche. « Toc, toc. » Vous écoutez. Ça sonne… creux.)",
             "> Creux ? Alors, c'est trop tôt.",
-            "TROP TÔT ! (Elle te serre dans ses bras. Elle te repose. Elle te remet la toque droite.) … C'est une très bonne nouvelle. Pour le chien.",
+            "TROP TÔT ! (Elle te serre dans ses bras. Elle te repose. Elle te remet la toque droite.) C'est une très bonne nouvelle. … Pour le chien.",
             "> Et si ça pousse encore ?",
-            "(Crac. La porte avance d'un doigt.) … Il faudrait savoir si elle tient. (Elle te regarde des pieds à la tête.) Tu ferais un très bon fromage.",
+            "(Crac. La porte avance d'un doigt.) Il faudrait savoir si elle tient. (Elle te regarde des pieds à la tête.) Tu ferais un très bon fromage.",
             "> … Merci ?"
           ]
         },
         {
           "faire": "duel",
-          "texte": "Camille Embert veut savoir si sa porte tiendra : tu fais le fromage, elle fait la porte. Elle repousse, et chaque tour passé dans sa cave te coûte plus cher : frappe vite, et garde de quoi revenir.",
+          "texte": "À la Cour Sous-Toutes-Réserves, battre Camille Embert : tu fais le fromage, elle fait la porte. Elle te repousse, et chaque tour passé dans sa cave te coûte plus cher : frappe vite, et garde de quoi revenir.",
           "dit": [
-            "C'est simple. Toi, tu fais le fromage : tu pousses. Moi, je fais la porte. (Elle écarte les bras.) On ne passe pas. (Un silence.) … Tu me dis, si je te fais mal.",
+            "C'est simple. Toi, tu fais le fromage : tu pousses. Moi, je fais la porte. (Elle écarte les bras.) On ne passe pas. (Elle les baisse un peu.) Tu me dis, si je te fais mal.",
             "> Glou.",
             "> Ce n'est pas prêt."
           ]
         }
       ],
       "rendue": [
-        "(Elle est assise sur le paillasson, toute penchée.) La porte a cédé. (Un temps.) La porte, c'était moi.",
+        "(Elle est assise sur le paillasson, toute penchée.) La porte a cédé. … La porte, c'était moi.",
         "> Tu as tenu longtemps.",
-        "On m'a toujours dit que j'étais ferme. (Elle se redresse. Elle glisse.) … Et si l'autre cède aussi ? Tout le monde verra.",
+        "On m'a toujours dit que j'étais ferme. (Elle se redresse. Elle glisse.) Et si l'autre cède aussi ? Tout le monde verra.",
         "> Il y a quelque chose de louche, ici.",
-        "(Elle regarde autour d'elle. Elle décroche une louche, et te la met dans les mains.) Emporte-la. … Voilà. Il n'y a plus rien de louche, ici. (« Glou », fait la petite porte.)",
+        "(Elle regarde autour d'elle. Elle décroche une louche, et te la met dans les mains.) Emporte-la. Voilà. Il n'y a plus rien de louche, ici. (« Glou », fait la petite porte.)",
         "> Meuh."
       ],
-      "ensuite": "(« Meuh. ») Ne fais pas attention, c'est la vache. (« Meuh. ») … Elle te passe le bonjour."
+      "ensuite": "(« Meuh. ») Ne fais pas attention, c'est la vache. (« Meuh. ») Elle te passe le bonjour."
     },
     {
       "titre": "À la première occasion",
       "resume": "Cette fois, c'est le mur. Camille Embert a pris une grande décision : elle ouvrira la petite porte à la première grande occasion. Il suffit d'en trouver une. Assez grande.",
       "offre": [
         "> Ton mur a pris du ventre. {si non objet lettre-a-la-corporation}",
-        "C'est l'âge. (Elle accroche un tableau sur la bosse. Le tableau glisse.) … J'ai décidé quelque chose. J'ouvrirai. À la première grande occasion.",
+        "C'est l'âge. (Elle accroche un tableau sur la bosse. Le tableau glisse.) J'ai décidé quelque chose. J'ouvrirai. À la première grande occasion.",
         "> Tu n'en as jamais eu ?",
-        "Si. Une fois, il y avait trop de monde. Une fois, pas assez. Une fois, il pleuvait. (Elle penche. Le mur aussi.) … Tu voyages, toi. Tu m'en trouverais une ?",
+        "Si. Une fois, il y avait trop de monde. Une fois, pas assez. Une fois, il pleuvait. (Elle penche. Le mur aussi.) Tu voyages, toi. Tu m'en trouverais une ?",
         "> Grande comment ?",
-        "Grande. Et en chemin, mets-en sept en cave. … Ce n'est pas pour gagner du temps. (Un silence.) Si. Un peu.",
+        "Grande. Et en chemin, mets sept ennemis en cave. Ce n'est pas pour gagner du temps. … Si. Un peu.",
         "> Je rapporte la plus grande !",
         "> Pas aujourd'hui. Il va pleuvoir."
       ],
-      "tot": "Non. (Elle appuie sur la bosse. La bosse ressort à côté.) … Reviens plus tard.",
-      "encours": "Tu en as trouvé une ? Grande ? (« Crac », fait le mur.) … Prends ton temps. Vraiment.",
+      "tot": "Non. (Elle appuie sur la bosse. La bosse ressort à côté.) Reviens plus tard.",
+      "encours": "Tu en as trouvé une ? Grande ? (« Crac », fait le mur.) Prends ton temps. Vraiment.",
       "etapes": [
         { "faire": "geste x7", "texte": "Mettre sept ennemis à l'affinage en combat. Une grande occasion, ça se mûrit, et Camille Embert n'est pas pressée du tout." },
         {
@@ -228,15 +229,15 @@
             "(Elle crie tout bas.) Une GRANDE occasion ? J'en ai une ! Un mariage ! Comme neuf ! Il n'a servi qu'une foie !",
             "> Je ne cherchais pas une occasion d'occasion.",
             "J'ai aussi un anniversaire. Il est d'hier : moitié prix ! Une foie… deux foies…",
+            "> C'est pour quelqu'un qui attend depuis des années.",
             ">! … Trois foies ? | ADJUGÉ ! (Trois passants te chantent la chanson. Ce n'est pas ton anniversaire. Personne n'ose s'arrêter.) | (Souffler quand même.)",
-            "> C'est pour une amie. Elle attend depuis des années.",
             "(Elle ne crie plus, même tout bas.) Des années ? Mais une occasion, c'est comme le foie : ça se mange FRAIS ! Va voir Rob, en face. Il en a une tous les soirs.",
             "> Tous les soirs ?"
           ]
         },
         {
           "faire": "parler rob-dechambre",
-          "texte": "Juste en face, à Il-Était-Une-Foie, voir Rob Dechambre, le gardien du refuge. Il paraît qu'il a une grande occasion tous les soirs.",
+          "texte": "Juste en face, à Il-Était-Une-Foie, dans les Purénées, voir Rob Dechambre, le gardien du refuge. Il paraît qu'il a une grande occasion tous les soirs.",
           "dit": [
             "Oh, purée, une grande occasion ? (Il regarde le calendrier. Il regarde la table.) Il y a ce soir !",
             "> Qu'est-ce qu'il y a, ce soir ?",
@@ -245,7 +246,7 @@
             "Oh, purée, non ! Il y a du PAIN ! (Il pose une assiette de plus.) Et quelqu'un, peut-être. Je ne sais jamais qui. Si j'attendais de savoir, ce serait froid.",
             "> J'ai une amie qui attend de savoir.",
             "Oh. (Il reprend l'assiette. Il l'essuie avec sa manche.) Alors, donne-lui celle-là. Si, si : il m'en reste toujours une de plus. (Il vérifie. Il en reste une de plus.)",
-            "> (La tenir bien à plat.) {donner assiette-de-plus}"
+            "> (La porter comme si elle était pleine.) {donner assiette-de-plus}"
           ]
         },
         {
@@ -269,7 +270,7 @@
             "> Il y a de la soupe. Et du pain !",
             "> C'était un jeudi. Il pleuvait.",
             "> Presque neuve. Elle a servi une foie.",
-            "(Elle prend l'assiette. Elle la pose à côté de la sienne. Elle la tourne un peu.) … Et c'est tout ? Il me fallait quelque chose d'immense !",
+            "(Elle prend l'assiette. Elle la pose à côté de la sienne. Elle la tourne un peu.) Et c'est tout ? Il me fallait quelque chose d'immense !",
             "> Tu ne vas pas en faire tout un fromage ?",
             "(Un très long silence. Derrière le mur : « glou ».) … C'est fait.",
             "> Le chien a fait un fromage ?",
@@ -278,7 +279,7 @@
             "> (Prendre l'air très surpris.)",
             "(Elle rit. Ça coule un peu, aux coins.) Il est prêt depuis des années, tu sais. … C'est moi qui n'étais pas prête. À une lettre près, je n'ai jamais menti.",
             "> Mais il sonnait creux !",
-            "Je n'ai pas cherché à comprendre. J'étais bien contente. … Tiens. Ma tenue des grandes occasions. Elle n'a jamais servi. Mets-la aujourd'hui. Pour rien.",
+            "Je n'ai pas cherché à comprendre. J'étais bien contente. Tiens. Ma tenue des grandes occasions. Elle n'a jamais servi. Mets-la aujourd'hui. Pour rien.",
             "> (La mettre tout de suite.)"
           ]
         }
@@ -292,14 +293,14 @@
         "> C'est pour quoi faire, ce couteau ? {si non objet lettre-a-la-corporation}",
         "Couper Désiré. (Sa voix est ferme. Le couteau tremble.) J'avais dit : la semaine des quatre jeudis. J'ai regardé tous les calendriers. … Il n'y en a qu'un par semaine. Depuis toujours.",
         "> Alors, on coupe ?",
-        "Il lui faut un Grand Cru. Toute la cave, servie d'un coup, sans rien garder. (Elle serre son trousseau.) … Garder, je sais. Servir, je n'ai jamais appris.",
+        "Il lui faut un Grand Cru. Toute la cave, servie d'un coup, sans rien garder. Garder, je sais. Servir, je n'ai jamais appris.",
         "> Qui pourrait te montrer ?",
-        "Tom Dessavoie, aux Caves de Roquefort-Knox. Il partage son casse-croûte sans même y penser. Regarde bien ses mains. … Ne dis pas que c'est pour moi.",
+        "Tom Dessavoie, aux Caves de Roquefort-Knox. Il partage son casse-croûte sans même y penser. Regarde bien ses mains. Et ne dis pas que c'est pour moi.",
         "> Je dirai que c'est pour une amie.",
         "> Je ne partage pas mon casse-croûte."
       ],
-      "tot": "C'est pour du beurre. (Un silence.) … Pour l'instant.",
-      "encours": "J'ai mis la nappe. Je l'ai enlevée. Je l'ai remise. … Désiré trouve que je tourne en rond. (Un temps.) Il peut parler.",
+      "tot": "C'est pour du beurre. … Pour l'instant.",
+      "encours": "J'ai mis la nappe. Je l'ai enlevée. Je l'ai remise. Désiré trouve que je tourne en rond. … Il peut parler.",
       "etapes": [
         {
           "faire": "parler tom-dessavoie",
@@ -312,13 +313,13 @@
             "Alors, regarde. (Il pose son pain entre vous.) On coupe au milieu. Pas au bord : au bord, on peut encore changer d'avis. Au milieu, c'est trop tard, il faut être deux.",
             "> Et ensuite ?",
             "Même au milieu, il y a toujours un gros bout. (Il te le donne.) Un Grand Cru, c'est pareil, en plus grand : tu laisses mûrir un tour, trois tours, cinq tours… et tu sers TOUT.",
-            ">! (Lui rendre le gros bout.) | (Il te le redonne. Tu le lui rends. Il te le redonne. Ça peut durer des heures. C'est déjà arrivé.) | (Le garder, cette fois.)",
-            "> (Mordre dedans.)"
+            "> (Mordre dedans.)",
+            ">! (Lui rendre le gros bout.) | (Il te le redonne. Tu le lui rends. Il te le redonne. Ça peut durer des heures. C'est déjà arrivé.) | (Le garder, cette fois.)"
           ]
         },
         {
           "faire": "parler emma-mental",
-          "texte": "À Fort-Mage, demander à Emma Mental combien de parts on peut faire dans un fromage de dix-huit ans. Elle compte tout de tête. S'il y a des trous, c'est normal.",
+          "texte": "Toujours à Fort-Mage, demander à Emma Mental combien de parts on peut faire dans un fromage de dix-huit ans. Elle compte tout de tête. S'il y a des trous, c'est normal.",
           "dit": [
             "Un fromage de dix-huit ans ? Grand comment ? (Elle ferme les yeux. Elle ouvre les mains.)",
             "> Il pousse la porte. Et le mur.",
@@ -326,30 +327,30 @@
             "> Comme d'habitude ?",
             "Comme d'habitude ! (Elle recommence. Elle retombe dedans.) Ça fait deux parts.",
             "> DEUX ? Pour tout ce fromage ?",
-            "Deux. Et je ne retiens rien. (Elle fronce les sourcils.) D'habitude, il me reste toujours quelque chose.",
-            "> (Ne rien dire à Camille.)"
+            "Deux. Et je ne retiens rien. C'est drôle : d'habitude, il me reste toujours quelque chose.",
+            "> Ça, je vais le garder pour moi."
           ]
         },
         {
           "faire": "rapporter benefice-du-doute x5 a camille-embert",
-          "texte": "Camille Embert a cinq doutes. Il ne lui en manque que le bénéfice : en prendre cinq aux Cèpes-tiques des Caves de Roquefort-Knox, et les lui porter.",
+          "texte": "Camille Embert a cinq doutes. Il ne lui en manque que le bénéfice : en prendre cinq aux Cèpes-tiques des Caves de Roquefort-Knox, et les lui porter, à Grand-Étal.",
           "attend": "Et s'il est trop salé ? (Elle range le couteau.) Et s'il pleut ? (Elle le ressort.) … J'ai cinq doutes. Il m'en faudrait le bénéfice.",
           "dit": [
-            "Et s'il est trop salé ? Et s'il est trop fait ? Et s'il pleut ? Et si personne n'en reprend ? (Le chien lève la patte.) Et s'il ne veut pas ? … Ça fait cinq doutes. Je les ai notés.",
+            "Et s'il est trop salé ? Et s'il est trop fait ? Et s'il pleut ? Et si personne n'en reprend ? (Le chien lève la patte.) Et s'il ne veut pas ? Ça fait cinq doutes. Je les ai notés.",
             "> Voilà cinq bénéfices.",
-            "(Elle en pose un sur chaque ligne. Ça tombe juste.) … Et Tom ? Comment fait-il ?",
+            "(Elle en pose un sur chaque ligne. Ça tombe juste.) Et Tom ? Comment fait-il ?",
             "> Au milieu. Et le gros bout pour l'autre.",
-            "Au milieu. (Elle avale sa salive.) … Et si ce n'est pas prêt ?",
+            "Au milieu. … Et si ce n'est pas prêt ?",
             "> Assieds-toi quand même.",
-            "(Elle s'assied. Elle reste assise.) … Bon. Je n'ai jamais servi un Grand Cru. Il faut que j'essaie une fois, avant. Sur quelqu'un que j'aime bien.",
+            "(Elle s'assied. Elle reste assise.) Bon. Je n'ai jamais servi un Grand Cru. Il faut que j'essaie une fois, avant. Sur quelqu'un que j'aime bien.",
             "> … Je vais prendre un coussin."
           ]
         },
         {
           "faire": "duel",
-          "texte": "Camille Embert sert son premier Grand Cru, et c'est à toi qu'elle le sert. Il couvre tout le terrain dès son troisième tour : inutile de courir. Frappe tôt, avant d'avoir vieilli dans sa cave.",
+          "texte": "À la Cour Sous-Toutes-Réserves, Camille Embert sert son premier Grand Cru, et c'est à toi. Il couvre tout le terrain dès son troisième tour : inutile de courir. Frappe tôt, avant d'avoir vieilli dans sa cave.",
           "dit": [
-            "Toute la cave, d'un coup. Je ne garde rien. (Sa main ne tremble plus.) Ce sera un Grand Cru. … Si ça déborde, c'est une Grande Crue. (Elle te tend des bottes.) Si tu n'en veux plus, tu le dis.",
+            "Toute la cave, d'un coup. Je ne garde rien. (Sa main ne tremble plus.) Ce sera un Grand Cru. Si ça déborde, c'est une Grande Crue. (Elle te tend des bottes.) Si tu n'en veux plus, tu le dis.",
             "> Sers-moi.",
             "> J'ai grignoté avant de venir."
           ]
@@ -365,7 +366,7 @@
         "> Entre !",
         "Il a RÉPONDU ! (Sa tête passe par le trou.) … Ah. C'est toi. (Elle regarde. Il y a la place pour une petite table, et pour deux coussins. Exactement deux.)",
         "> Emma avait bien compté.",
-        "(Elle pose un coussin. Elle pose l'autre. Elle s'assied. On dirait qu'on a pris ses mesures.) … Je le gardais pour une grande occasion. Et lui, il me gardait la place.",
+        "(Elle pose un coussin. Elle pose l'autre. Entre les deux, l'assiette de plus. Elle s'assied : on dirait qu'on a pris ses mesures.) Je le gardais pour une grande occasion. Et lui, il me gardait la place.",
         "> Il est bien fait.",
         "Oui. (Tout bas.) Bien fait pour moi. (Elle te donne le gros bout.) … On est quel jour ?",
         "> Jeudi.",
@@ -376,7 +377,7 @@
         "(Elle compte sur ses doigts. Le registre est resté dehors.) Ça fait trois. … Reviens après-demain.",
         "> (Garder le coussin.)"
       ],
-      "ensuite": "C'EST JEUDI ! (Elle l'a crié dans toute la cour. Elle rougit jusqu'aux oreilles.) … Le quatrième. Entre. C'est prêt.",
+      "ensuite": "C'EST JEUDI ! (Elle l'a crié dans toute la cour. Elle rougit jusqu'aux oreilles.) Le quatrième. Entre. C'est prêt.",
       "gagne": { "titre": "Fait son trou" }
     }
   ],
@@ -397,9 +398,9 @@
       "texte": "Dix-huit ans dans du papier de soie, pour une grande occasion. C'était un jeudi.",
       "pieces": {
         "toque": "Haut-de-fourme | chapeau uni ruban, change trou-d-emmental sans-vue | On y plonge la main, et il en sort un lapin. Vexé : il dînait.",
-        "tablier": "Queue-de-pis | veste uni bouton, change lait-caille tour+1 | L'habit des très grandes soirées. Quatre boutons. Ne tire pas dessus.",
+        "tablier": "Queue-de-pis | veste uni bouton, change petit-lait cm-1 | L'habit des très grandes soirées. Quatre boutons. Ne tire pas dessus.",
         "ceinture": "Montre à goût sec | chaine uni medaillon, change comte-a-rebours cm-1 | Elle ne donne pas l'heure. Elle dit : « Pas encore. »",
-        "sabots": "Souliers à talon de comté | souliers uni epingle, change glissade-a-raclette cm-1 | Des souliers du dimanche. Quelqu'un a rayé « dimanche »."
+        "sabots": "Souliers à talon de comté | souliers uni epingle, change glissade-a-raclette cm-1 rayon+1 | Des souliers du dimanche. Quelqu'un a barré « dimanche », et écrit « jeudi »."
       }
     }
   },
@@ -407,12 +408,12 @@
     "nom": "Quelque Chose de Louche", "famille": "louche", "allure": "louche uni ruban", "couleurs": ["#D8B441", "#3F5F8A"], "profil": "levure3 victuailles1",
     "texte": "Elle était au mur. Elle a tout vu. Elle ne dira rien.",
     "coup": "Une louche de plus | On ressert l'ennemi. Il n'a pas osé dire non.",
-    "change": "fondue tour+1"
+    "change": "fondue rayon+1 force+10"
   },
 
   "nouveaux": [
     "medaille | Clé du paillasson | levure2 victuailles1, allure collier medaillon, change bleu-d-orage rayon+1 | Elle ouvre toutes les portes de la réserve. Sauf une.",
-    "quete | Boudin de porte | saucisse #5A2A2E #E9D2B0 | Il n'a jamais gardé de porte. Il est très ému.",
+    "quete | Boudin de porte | saucisse #5A2A2E #E9D2B0 | On lui demande de rester couché devant une porte. Il a ça dans le sang.",
     "quete | Assiette de plus | soupe-bol #F4F1EA #7A8FA6 | Il en reste toujours une. C'est le principe."
   ]
 }

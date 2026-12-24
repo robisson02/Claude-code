@@ -51,5 +51,187 @@
     },
     "classe": "levainqueur",
     "texte": "Trois coups de rouleau sur la porte, et la journée commence."
+  },
+  {
+    "id": "panoplie-du-quatre-heures",
+    "nom": "Panoplie du Quatre-Heures",
+    "niveau": 50,
+    "pieces": ["beret-beurre-sucre", "gilet-pare-miettes", "ceinture-a-dessert", "escarpains-d-epices"],
+    "bonus": {
+      "2": { "levure": 1, "remontant": 1 },
+      "3": { "levure": 2, "remontant": 1 },
+      "4": { "levure": 3, "remontant": 2, "cm": 1 }
+    },
+    "classe": "patissorcier",
+    "texte": "La tenue du goûter. Sacha ne la mettait plus. Il n'a pas dit pourquoi."
+  },
+  {
+    "id": "panoplie-de-la-bonne-nouvelle",
+    "nom": "Panoplie de la Bonne Nouvelle",
+    "niveau": 150,
+    "pieces": ["couronne-bijou-caillou-chou", "veste-dragee-haute", "cordon-file-doux", "souliers-vernis-au-caramel"],
+    "bonus": {
+      "2": { "levure": 7, "remontant": 4, "victuailles": 22 },
+      "3": { "levure": 13, "remontant": 9, "victuailles": 44 },
+      "4": { "levure": 20, "remontant": 13, "victuailles": 66, "cm": 1 }
+    },
+    "classe": "patissorcier",
+    "texte": "Elle attendait une bonne nouvelle. Te voilà."
+  },
+  {
+    "id": "panoplie-du-pied-tendre",
+    "nom": "Panoplie du Pied-Tendre",
+    "niveau": 50,
+    "pieces": ["couvre-chef-d-accusation", "tunique-en-son-genre", "ceinture-et-bretzels", "mise-a-pied"],
+    "bonus": {
+      "2": { "levure": 1, "victuailles": 7 },
+      "3": { "levure": 2, "victuailles": 15 },
+      "4": { "levure": 3, "victuailles": 22, "cm": 1 }
+    },
+    "classe": "bouchevalier",
+    "texte": "La tenue des débuts. On casse beaucoup, on s'excuse davantage."
+  },
+  {
+    "id": "panoplie-du-chevalier-servant",
+    "nom": "Panoplie du Chevalier Servant",
+    "niveau": 150,
+    "pieces": ["heaume-sweet-heaume", "cuirasse-croute", "tour-de-table", "un-pied-devant-l-hote"],
+    "bonus": {
+      "2": { "levure": 8, "victuailles": 26, "rideau": 2 },
+      "3": { "levure": 16, "victuailles": 53, "rideau": 4 },
+      "4": { "levure": 24, "victuailles": 79, "rideau": 5, "cm": 1 }
+    },
+    "classe": "bouchevalier",
+    "texte": "Il sert à boire, il sert à manger, et il ne s'assied jamais."
+  },
+  {
+    "id": "panoplie-de-la-parenthese",
+    "nom": "Panoplie de la Parenthèse",
+    "niveau": 50,
+    "pieces": ["toque-show", "blouse-a-tiroirs", "ceinture-boucle-la", "sabots-a-reculons"],
+    "bonus": {
+      "2": { "levure": 1, "remontant": 1 },
+      "3": { "levure": 2, "remontant": 1 },
+      "4": { "levure": 3, "remontant": 2, "cm": 1 }
+    },
+    "classe": "pateladin",
+    "texte": "On l'ouvre le matin. Personne n'est resté assez tard pour la voir fermée."
+  },
+  {
+    "id": "panoplie-du-reviens-y",
+    "nom": "Panoplie du Reviens-y",
+    "niveau": 150,
+    "pieces": ["casque-a-point", "plastron-pate-de-foi", "cordon-de-rappel", "souliers-aller-retour"],
+    "bonus": {
+      "2": { "levure": 8, "remontant": 3, "victuailles": 26 },
+      "3": { "levure": 16, "remontant": 5, "victuailles": 53 },
+      "4": { "levure": 24, "remontant": 8, "victuailles": 79, "cm": 1 }
+    },
+    "classe": "pateladin",
+    "texte": "Cousue pour aller chercher quelqu'un. En vingt-huit ans, elle n'a pas passé la porte."
+  },
+  {
+    "id": "panoplie-du-petit-bleu",
+    "nom": "Panoplie du Petit Bleu",
+    "niveau": 50,
+    "pieces": ["couvre-chevre", "bleu-de-froid", "cordon-en-cas-de-brie", "patins-a-raclette"],
+    "bonus": {
+      "2": { "levure": 1, "victuailles": 4, "rideau": 1 },
+      "3": { "levure": 2, "victuailles": 7, "rideau": 1 },
+      "4": { "levure": 3, "victuailles": 11, "rideau": 1, "cm": 1 }
+    },
+    "classe": "fromagicien",
+    "texte": "On commence tous en petit bleu. Après, il faut de la veine."
+  },
+  {
+    "id": "panoplie-des-grandes-occasions",
+    "nom": "Panoplie des Grandes Occasions",
+    "niveau": 150,
+    "pieces": ["haut-de-fourme", "queue-de-pis", "montre-a-gout-sec", "souliers-a-talon-de-comte"],
+    "bonus": {
+      "2": { "levure": 8, "victuailles": 26, "ouverture": 26 },
+      "3": { "levure": 16, "victuailles": 53, "ouverture": 53 },
+      "4": { "levure": 24, "victuailles": 79, "ouverture": 79, "cm": 1 }
+    },
+    "classe": "fromagicien",
+    "texte": "Dix-huit ans dans du papier de soie, pour une grande occasion. C'était un jeudi."
+  },
+  {
+    "id": "panoplie-du-quai-vive",
+    "nom": "Panoplie du Quai-Vive",
+    "niveau": 50,
+    "pieces": ["casquette-de-quatre-quarts", "caban-a-frites", "ceinture-a-petits-bulots", "bottes-en-touche"],
+    "bonus": {
+      "2": { "levure": 1, "ouverture": 4, "victuailles": 4 },
+      "3": { "levure": 2, "ouverture": 7, "victuailles": 7 },
+      "4": { "levure": 3, "ouverture": 11, "victuailles": 11, "cm": 1 }
+    },
+    "classe": "merlanceur",
+    "texte": "On ne sait jamais quand on part. Cinq minutes, ça passe vite."
+  },
+  {
+    "id": "panoplie-du-faux-depart",
+    "nom": "Panoplie du Faux Départ",
+    "niveau": 150,
+    "pieces": ["bicorne-de-brume", "cape-de-bonne-esperance", "noeud-de-saint-jacques", "espadon-drilles"],
+    "bonus": {
+      "2": { "levure": 8, "victuailles": 26, "fauxFuyant": 2 },
+      "3": { "levure": 16, "victuailles": 53, "fauxFuyant": 4 },
+      "4": { "levure": 24, "victuailles": 79, "fauxFuyant": 5, "cm": 1 }
+    },
+    "classe": "merlanceur",
+    "texte": "Repassée tous les dimanches, pendant vingt ans. Pas un pli, pas une vague."
+  },
+  {
+    "id": "panoplie-de-l-air-de-rien",
+    "nom": "Panoplie de l'Air de Rien",
+    "niveau": 50,
+    "pieces": ["serre-tete-a-tete", "veste-a-retourner", "sacoche-bouche-cousue", "chaussons-a-pas-de-veloute"],
+    "bonus": {
+      "2": { "levure": 1, "victuailles": 4, "ouverture": 4 },
+      "3": { "levure": 2, "victuailles": 7, "ouverture": 7 },
+      "4": { "levure": 3, "victuailles": 11, "ouverture": 11, "cm": 1 }
+    },
+    "classe": "traitreur",
+    "texte": "On ne remarque personne dedans. C'est très remarqué."
+  },
+  {
+    "id": "panoplie-du-pigeon-voyageur",
+    "nom": "Panoplie du Pigeon Voyageur",
+    "niveau": 150,
+    "pieces": ["kepigeon", "gilet-a-ramages", "ceinture-du-panier-perce", "souliers-poids-plume"],
+    "bonus": {
+      "2": { "levure": 8, "victuailles": 26, "coupDeMaitre": 1 },
+      "3": { "levure": 16, "victuailles": 53, "coupDeMaitre": 1 },
+      "4": { "levure": 24, "victuailles": 79, "coupDeMaitre": 2, "cm": 1 }
+    },
+    "classe": "traitreur",
+    "texte": "L'uniforme du livreur, repris à ta taille. Il a fallu un peu plus de tissu que prévu."
+  },
+  {
+    "id": "panoplie-du-jardin-secret",
+    "nom": "Panoplie du Jardin secret",
+    "niveau": 50,
+    "pieces": ["chapeau-bas", "tablier-de-madame-arrosoir", "ceinture-de-haricots-verts", "bottes-de-radis"],
+    "bonus": {
+      "2": { "levure": 1, "victuailles": 4, "ouverture": 4 },
+      "3": { "levure": 2, "victuailles": 7, "ouverture": 7 },
+      "4": { "levure": 3, "victuailles": 11, "ouverture": 11, "cm": 1 }
+    },
+    "classe": "legumancien",
+    "texte": "On y range ses gants, ses graines, et ce qu'on ne dit à personne."
+  },
+  {
+    "id": "panoplie-de-la-grosse-legume",
+    "nom": "Panoplie de la Grosse Légume",
+    "niveau": 150,
+    "pieces": ["chouchou-de-la-maitresse", "coeur-de-laitue", "grand-cordon-du-poireau", "sabots-racines"],
+    "bonus": {
+      "2": { "levure": 14, "victuailles": 46, "rideau": 3 },
+      "3": { "levure": 28, "victuailles": 93, "rideau": 7 },
+      "4": { "levure": 42, "victuailles": 139, "rideau": 9, "commis": 1 }
+    },
+    "classe": "legumancien",
+    "texte": "La tenue du dimanche. Une grosse légume ne sort jamais seule."
   }
 ]

@@ -1,10 +1,7 @@
 // Le jeu entier, du premier niveau à la dernière quête écrite, mené par le joueur virtuel (outils/parcours.ts).
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { chargerDisque } from '../../outils/charge-disque';
 import { Joueur, type Bilan } from '../../outils/parcours';
-import { RACINE } from '../../outils/lib/json';
 import { D } from '../../src/donnees';
 import { systeme } from '../../src/systeme';
 import { CLASSES } from '../../src/types/commun';
@@ -28,7 +25,7 @@ describe('toute l\'histoire', () => {
 });
 
 describe('les quêtes de classe', () => {
-  it.each(CLASSES.filter(c => existsSync(join(RACINE, 'docs/classes', `${c}.json`))))('%s : les cinq quêtes de son métier vont jusqu\'au chef-d\'œuvre', classe => {
+  it.each(CLASSES)('%s : les cinq quêtes de son métier vont jusqu\'au chef-d\'œuvre', classe => {
     const j = new Joueur(() => undefined, classe, ['classe']), b = j.jouer();
     expect(b.blocages).toEqual([]);
     expect(b.corvees).toEqual([]);

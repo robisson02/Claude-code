@@ -9,8 +9,8 @@
       "titre": "Vive la marée !",
       "resume": "Lou Demer lève l'ancre dans cinq minutes. C'est juste assez pour apprendre la marée, et pour lui trouver un bouchon.",
       "offre": [
-        "> Tu m'apprends à lancer ?",
-        "En cinq minutes ? Ha ! Facile ! La marée change à chacun de tes tours. Le premier, elle est HAUTE : tu lances deux cases plus loin.",
+        "> On a le temps pour une leçon ?",
+        "En cinq minutes ? On est LARGE ! La marée change à chacun de tes tours. Le premier, elle est HAUTE : tu lances deux cases plus loin.",
         "> Et le deuxième ?",
         "Elle est BASSE : tu lances de moins loin, mais tu cognes plus fort. Vingt pour cent ! Et puis haute, et puis basse, et puis haute… Un tour pour viser, un tour pour cogner !",
         "> Et une marée qui resterait toujours basse ?",
@@ -28,9 +28,9 @@
           "dit": [
             "Cinq ! Ha ! Même l'huile des frites a fait des vagues ! (Elle griffonne trois lignes, les roule dans une bouteille, et la lance très loin.) Et voilà ! Une par semaine, tous les lundis !",
             "> Tu n'as pas mis le bouchon.",
-            "J'oublie toujours. (La bouteille coule. Elle la regarde couler jusqu'à la dernière bulle, très soigneusement.) … Quelle étourdie !",
+            "J'oublie toujours. (La bouteille coule. Elle la regarde couler, avec soin, jusqu'à la dernière bulle.) … Quelle étourdie !",
             "> Je t'en trouve un, si tu veux.",
-            "Un bouchon ? (Elle ne rit plus. Ça dure une seconde.) Ha ! Si ça t'amuse ! Vois Judas Bricot, au Comptoir des Bons Comptes. Il garde tout, sauf les secrets.",
+            "Un bouchon ? (Elle ne rit plus. L'huile des frites non plus.) Ha ! Si ça t'amuse ! Vois Judas Bricot, au Comptoir des Bons Comptes. Il garde tout, sauf les secrets.",
             "> Donne-moi cinq minutes."
           ]
         },
@@ -38,9 +38,9 @@
           "faire": "parler judas-bricot",
           "texte": "Demander un bouchon à Judas Bricot, au Comptoir des Bons Comptes. Lui parler tout bas. De toute façon, il répétera tout haut.",
           "dit": [
-            "Un bouchon ? J'en ai un. Mes amis me l'ont offert. (Il regarde à gauche. Il regarde à droite.) Ils m'ont dit : « C'est pour ta bouche. » Je n'ai pas compris le message. Je l'ai répété à tout le monde.",
+            "Un bouchon ? J'en ai un ! Un cadeau de mes amis. Ils m'ont dit : « C'est pour ta bouche. » Je n'ai pas compris le message. Alors, je l'ai répété à tout le monde.",
             "> C'est pour Lou Demer. N'en parle pas.",
-            "Une tombe. (Il ferme la bouche. Il rougit. Il gonfle un peu.) … LOU DEMER VEUT UN BOUCHON ! … Zut. Cours. Sur le quai, les nouvelles grossissent en route.",
+            "Une tombe. … LOU DEMER VEUT UN BOUCHON ! … Zut. Cours ! D'ici au quai, une nouvelle a le temps de grossir.",
             "> (Prendre le bouchon, et courir.) {donner bouchon-de-bouche-a-oreille}"
           ]
         },
@@ -58,10 +58,10 @@
       "rendue": [
         "(Elle la lève à bout de bras. Une ancre grande comme une cuillère, toute neuve. Elle te la passe autour du cou.) Voilà. Levée ! Avec ça, ta carpe saute à moitié prix.",
         "> Et toi, sans ancre, tu ne vas pas dériver ?",
-        "Moi ? Ha ! Ce quai, j'y suis très attachée. (Derrière elle, il y a quelque chose de gros, sous une nappe à carreaux. Elle lui tapote le dessus.) Excusez-nous, Monsieur.",
+        "Moi ? Ha ! Ce quai, j'y suis très attachée. (À côté d'elle, une nappe à carreaux. Dessous, on dirait des épaules. Elle les tapote.) Excusez-nous, Monsieur.",
         "> … Bonjour, Monsieur."
       ],
-      "ensuite": "Comment ça, toujours là ? Ha ! C'est la marée. Elle était trop humide. (Elle lisse la nappe à carreaux.) Je pars dans cinq minutes !",
+      "ensuite": "Comment ça, toujours là ? C'est la marée. Elle était trop humide. Je pars dans cinq minutes ! (Elle lisse la nappe à carreaux.)",
       "gagne": { "objets": ["ancre-sympathique"] }
     },
     {
@@ -78,7 +78,7 @@
         "> Pour ton ami, d'accord.",
         "> Moi, les nœuds… Je porte des sabots, exprès."
       ],
-      "tot": "À une nappe ? Moi ? Ha ! (Plus bas.) Reviens plus tard. Il écoute.",
+      "tot": "À une nappe ? Moi ? (Plus bas.) Reviens plus tard. Il écoute.",
       "encours": "Mon ami demande si ça avance. Moi, je m'en moque, hein ! (Elle mange une frite. Elle en pose une autre sur la nappe. Au bout d'un moment, elle la mange aussi.)",
       "etapes": [
         {
@@ -99,9 +99,9 @@
           "dit": [
             "BONJOUR ! (Au large, un bateau s'arrête.) … Pas vous, monsieur ! Faire REPARTIR un bateau ? Ah, moi, je ne fais que les ARRÊTS.",
             "> Et si tu criais « Partez » ?",
-            "« PARTEZ ! » (Au large, trois bateaux s'arrêtent. Ils sont très vexés.) … Tu vois. Avec « ALLEZ-Y ! », ils s'arrêtent aussi. Ils demandent où.",
+            "« PARTEZ ! » (Au large, trois bateaux s'arrêtent, vexés.) … Tu vois. Avec « ALLEZ-Y ! », ils s'arrêtent aussi. Ils demandent où.",
             "> Et Lou Demer ? Elle s'arrête ?",
-            "La grande Lou Demer ? JAMAIS ! C'est la seule que je n'aie jamais arrêtée. Je ne l'ai même jamais vue PASSER. (Elle en reste sans voix. Presque.) QUELLE VITESSE !",
+            "La grande Lou Demer ? JAMAIS ! C'est la seule que je n'aie jamais arrêtée. Je ne l'ai même jamais vue PASSER. … QUELLE VITESSE !",
             "> … Oui. Ça doit être ça."
           ]
         },
@@ -111,13 +111,13 @@
           "dit": [
             "Du gras ! Ha ! Tourne-toi. … Mon ami est très pudique. (Derrière toi, ça frotte, ça souffle, ça dit « pardon, Monsieur ». Ça dure longtemps.)",
             "> Il va mieux ?",
-            "(La nappe est devenue trop petite.) Il a tout bu. Il a pris des joues. Et il serre encore mieux qu'avant ! … Mon ami va être fou de joie. (Elle mange une frite, très lentement.)",
+            "(La nappe est devenue trop petite.) Il a tout bu. Il a pris des joues. Et il serre encore mieux qu'avant ! … Mon ami va être fou de joie. (Elle mange une frite. Lentement.)",
             "> Dis-lui que je pense à lui."
           ]
         }
       ],
       "rendue": [
-        "J'ai deux tenues : une pour attendre, une pour partir. (Elle te tend la première. Elle est usée, surtout aux fesses.) Tiens, moussaillon. Celle-là connaît bien le quai.",
+        "J'ai deux tenues : une pour attendre, une pour partir. Prends la première, moussaillon. Elle connaît bien le quai. (Elle est usée, surtout aux fesses.)",
         "> Et celle pour partir ?",
         "Ha ! Comme neuve !",
         "> (Regarder la nappe. Regarder ailleurs.)"
@@ -137,14 +137,14 @@
         "> Je vais le présenter à tout le monde.",
         "> Pas aujourd'hui. Il m'intimide."
       ],
-      "tot": "Chut ! Il dort. (Elle éloigne une mouette de la nappe.) Plus tard.",
+      "tot": "(Elle éloigne une mouette de la nappe.) Chut ! Il dort. Reviens plus tard.",
       "encours": "Demande-leur gentiment. Il n'aime pas qu'on parle de lui. (Il fait un soleil magnifique. Elle a mis un parapluie au-dessus de la nappe.)",
       "etapes": [
         {
           "faire": "parler bretzel",
           "texte": "En Forêt-Noire, montrer le portrait à Bretzel, à Bedaine-Bedaine. Si elle garde les bras croisés, c'est bon signe. C'est son seul signe.",
           "dit": [
-            "(Les bras croisés, elle se penche sur la feuille. Elle la regarde très longtemps.) … Il a les yeux de mon oncle.",
+            "(Les bras croisés, elle se penche sur la feuille. Longtemps.) … Il a les yeux de mon oncle.",
             "> C'est un nœud.",
             "Mon oncle aussi. Qu'il est beau ! Et il ne lâche pas, hein ? Ça se voit aux coudes.",
             "> Et si quelqu'un voulait le défaire ?",
@@ -168,7 +168,7 @@
         },
         {
           "faire": "duel",
-          "texte": "Répondre à Lou Demer, au Quai-Dira-t-on. Sa marée change en même temps que la tienne. Haute, elle tire de très loin : colle-toi à elle. Basse, elle cogne plus fort : recule.",
+          "texte": "Répondre à Lou Demer, au Quai-Dira-t-on. Ça va finir en duel. Son Hameçon file tout droit et te ramène de trois cases : sors de sa ligne. De près, son Fumet empeste : va respirer plus loin.",
           "dit": [
             "Alors ? Il a dit quoi, ton emballeur ?",
             "> Que c'est un nœud pour rester.",
@@ -214,8 +214,8 @@
           "dit": [
             "Il n'y a personne ! (Le cocottier baisse la voix.) … Lou Demer ? Ah ! Une grande dame. La plus délicate de toutes les mers !",
             "> Tu la connais ?",
-            "Justement, non ! Tous les grands marins sont passés au large. Ils ont fait COUCOU. (Les dix orteils se crispent.) Elle, jamais. En vingt-huit ans, pas une voile, pas un signe. Quel tact !",
-            "> … Quel tact, oui.",
+            "Justement, non ! Tous les grands marins sont passés au large. Ils ont fait COUCOU. (Sous le cocottier, dix orteils se crispent.) Elle, jamais. En vingt-huit ans, pas une voile, pas un signe. Quel tact !",
+            "> … Elle fait dire que ça tangue.",
             "Voilà quelqu'un qui sait ne pas venir. Pour tes bouteilles, c'est simple : ce qui flotte, c'est pour moi. Ce qui coule, c'est pour Firmin Laplonge, aux Abyscuits.",
             "> Au revoir, personne."
           ]
@@ -227,9 +227,9 @@
           "dit": [
             "(Derrière le hublot, il fait noir. Derrière lui, mille quarante bouteilles brillent.) Une assiette sale, c'est quelqu'un qui a bien mangé. Une bouteille avec un mot dedans, c'est quelqu'un qui a soif.",
             "> Et qu'est-ce qu'ils disent, ces mots ?",
-            "Ah. (Il regarde ses gants.) Je les ai lavés. Le réflexe. Il n'en reste que des bouts, toujours les mêmes : « Je n'ai jamais… » Une tache de frite. « … le quai. »",
+            "Ah. … Je les ai lavés. Le réflexe. Il n'en reste que des bouts, toujours les mêmes : « Je n'ai jamais… » Une tache de frite. « … le quai. »",
             ">! « Je n'ai jamais lavé le quai » ? | (Il montre la vase, au fond d'une bouteille.) Ça, elle n'avait pas besoin de l'écrire. | Attends. J'ai mieux.",
-            ">! « Je n'ai jamais aimé le quai » ? | Avec une tache de frite à chaque fois ? (Il secoue le casque. Ça clapote.) On ne goûte pas mille quarante fois quand on n'aime pas. | C'est vrai. Alors…",
+            ">! « Je n'ai jamais aimé le quai » ? | Avec une tache de frite à chaque fois ? On ne se ressert pas mille quarante fois d'un plat qu'on n'aime pas. | C'est vrai. Alors…",
             "> « Je n'ai jamais quitté le quai. »",
             "(Dans le casque, on n'entend plus que des bulles.) … Tous les lundis. Et moi qui croyais que c'était pour la consigne.",
             "> Elle pense que personne ne le sait.",
@@ -242,10 +242,10 @@
           "texte": "Rapporter la première bouteille à Lou Demer, au Quai-Dira-t-on. Elle est vide. Bizarrement, elle est lourde.",
           "dit": [
             "(Elle lève la bouteille. À travers, on voit tout le quai, à l'envers.) Elles devaient COULER.",
-            "> Elles ont coulé.",
+            "> Elles ont coulé. Firmin les attend, le lundi.",
             "Et on me les rend LAVÉES ? (Elle voudrait rire. Ça ne sort pas.) … Tu sais, alors.",
             "> Tu n'as jamais quitté le quai.",
-            "J'ai amarré cinq minutes. Le temps d'un cornet ! J'ai fait un nœud si beau que tout le monde a applaudi. Et quand j'ai eu fini mes frites… (Elle regarde Monsieur.) Vingt ans.",
+            "C'était mon tout premier départ. J'ai amarré cinq minutes, le temps d'un cornet ! Un nœud si beau que tout le monde a applaudi. Et quand j'ai eu fini mes frites… (Elle regarde Monsieur.) Vingt ans.",
             "> Et personne n'a rien vu ?",
             "On m'a demandé mon nom. J'ai dit : « Lou Demer. » Ils ont entendu : « loup de mer ». Ils avaient l'air si contents ! … L'ami, c'est moi.",
             "> Je m'en doutais un peu.",
@@ -256,7 +256,7 @@
       ],
       "rendue": [
         "… Ha. (Un tout petit. Le premier qu'elle ne fait pas pour les autres.) Ma tenue pour partir, je la repasse tous les dimanches. Prends-la. Elle, au moins, elle partira.",
-        "> (La prendre. Bien à plat.)"
+        "> Toi aussi. Bientôt."
       ],
       "ensuite": "J'ai compté, cette nuit. Vingt ans, ça fait deux millions de fois cinq minutes. (Elle mange une frite. Elle en pose une sur le nœud.) … J'avais le temps."
     },
@@ -269,7 +269,7 @@
         "> Alors, on fait comment ?",
         "La Pêche miraculeuse ! On lance un filet immense, et tout ce qu'il attrape vient à toi. Moi, j'attrape le LARGE, et je tire ! Ou bien c'est lui qui vient, ou bien c'est moi qui pars !",
         "> C'est… presque logique.",
-        "Ha ! Il me faut un vrai filet. À la Côte de Bœuf, Marin Ade a lancé le dernier, il y a onze ans. Apporte-lui cinq filets garnis. Et pas un mot sur la mer : il s'en remet à peine.",
+        "Il me faut un vrai filet ! À la Côte de Bœuf, Marin Ade a lancé le dernier, il y a onze ans. Apporte-lui cinq filets garnis. Et pas un mot sur la mer : il s'en remet à peine.",
         "> Je rapporte un vrai filet !",
         "> Je révise d'abord ma brasse."
       ],
@@ -283,9 +283,9 @@
           "dit": [
             "Cinq faux-filets, ça en fait un vrai. (Il coud, la langue entre les dents, le dos tourné à la mer. Par politesse.) C'est pour qui ?",
             "> Pour une amie. Elle veut attraper le large.",
-            "Le LARGE ? (Il se pique le doigt.) J'ai fait ça, il y a onze ans. J'ai lancé mon filet, j'ai attrapé la côte, j'ai tiré, tiré, TIRÉ… et c'est moi qui suis venu.",
+            "Le LARGE ? J'ai fait ça, il y a onze ans. J'ai lancé mon filet, j'ai attrapé la côte, j'ai tiré, tiré, TIRÉ… et c'est moi qui suis venu.",
             "> C'est comme ça que tu es rentré ?",
-            "C'est ça, le miracle : on ne sait jamais qui pêche qui. (Il te tend le filet, du bout des doigts.) Dis à ton amie de s'accrocher à quelque chose qui tient.",
+            "(Il te tend le filet, du bout des doigts.) C'est ça, le miracle : on ne sait jamais qui pêche qui. Dis à ton amie de s'accrocher à quelque chose qui tient.",
             "> Ça, elle a ce qu'il faut. {donner vrai-filet}"
           ]
         },
@@ -303,20 +303,20 @@
           "faire": "parler judas-bricot",
           "texte": "Au Comptoir des Bons Comptes, confier un secret à Judas Bricot : ce soir, il faut des bras sur le quai. Surtout, lui faire promettre de se taire.",
           "dit": [
-            "Non ! Pas de secret ! (Il se bouche les oreilles.) J'en ai gardé un tout un mardi. J'ai eu de la FIÈVRE.",
+            "Non ! Pas de secret ! Le dernier, je l'ai gardé tout un mardi. J'ai eu de la FIÈVRE !",
             ">! Tant pis. Je m'en vais. | (Il te rattrape par la manche.) … Un petit ? Un tout petit ? | Minuscule. Approche.",
             "> Ce soir, il faut des bras au quai. Pour une amie. Chut.",
             "(Il serre les lèvres. Il devient rouge, puis violet, puis rond.) … TOUT LE MONDE AU QUAI ! C'EST POUR UNE AMIE ! … Zut. Oh, pardon. Pardon !",
-            "> Non. Merci, Judas.",
-            "Merci ? (On ne le lui avait jamais dit. Sa lèvre tremble. Il lutte. Il lutte.) … ON M'A DIT MERCI !",
+            "> Pardon de quoi ? Merci, Judas.",
+            "Merci ? (Sa lèvre tremble. Il lutte. Il lutte.) … ON M'A DIT MERCI !",
             "> (Filer au quai. Derrière toi, tout le marché court.)"
           ]
         },
         {
           "faire": "duel",
-          "texte": "Affronter Lou Demer, au Quai-Dira-t-on. Un obstacle devant toi arrête son grand filet, qui tire tout vers elle. Un obstacle derrière toi, et sa Criée t'écrase.",
+          "texte": "Affronter Lou Demer, au Quai-Dira-t-on. Son Requin-scie mord à quatre cases : garde tes distances. Et elle tient son grand filet à l'envers : il pousse au lieu de tirer. Ne reste pas dos à un obstacle.",
           "dit": [
-            "Ils sont venus. TOUS. (Elle serre le filet contre elle.) Qu'est-ce que tu leur as dit ?",
+            "(Elle serre le filet contre elle.) Ils sont venus. TOUS. Qu'est-ce que tu leur as dit ?",
             "> Que c'était pour une amie.",
             "… J'ai la frousse. La FRITE ! J'ai dit : j'ai la FRITE ! Ha ! (Elle déplie le filet à l'envers.) D'abord, un essai. Un filet pareil, ça se lance sur quelqu'un qu'on aime bien.",
             "> Attrape-moi si tu peux !",
@@ -335,12 +335,12 @@
         "> Et Monsieur tient toujours.",
         "S'il avait lâché, je partais toute seule. (Elle s'accroupit près du nœud.) … Merci, toi. (En vingt ans, elle ne lui avait jamais dit « tu ».)",
         "> (Regarder ailleurs. La mer, par exemple.)",
-        "(Elle déboutonne sa poche. Ton bouchon est là. Elle écrit un mot, bouche la bouteille, et la pose sur l'eau.) « J'arrive. » (Très loin, un cocottier se met à trembler.)",
+        "(Elle déboutonne sa poche. Ton bouchon est là. Elle écrit un mot, bouche la bouteille, et la pose sur la crème.) « J'arrive. » (Très loin, un cocottier se met à trembler.)",
         "> Elle flotte !",
         "Elle, oui. Moi… (Elle est verte. Elle n'a jamais été aussi heureuse.) J'ai le mal de MER ! Ha ! … Tiens, moussaillon. « Loup de mer », je te le donne. Moi, Lou Demer, ça me va très bien.",
         "> (Lui tendre une frite.)"
       ],
-      "ensuite": "Ha ! On est rentrés : plus une patate à bord. On repart dimanche ! (Elle lance une bouteille sans bouchon.) Celle-là, c'est pour Firmin. Avec un bouchon, elle n'arriverait pas.",
+      "ensuite": "Ha ! On est rentrés : plus une patate à bord. Mais Corinne Debrume m'a vue PASSER ! Et on repart dimanche. (Elle lance une bouteille sans bouchon.) Celle-là, c'est pour Firmin. Avec un bouchon, elle n'arriverait pas.",
       "gagne": { "titre": "Loup de mer" }
     }
   ],
@@ -364,7 +364,7 @@
       "profil": "levure3 victuailles1 fauxFuyant1",
       "texte": "Repassée tous les dimanches, pendant vingt ans. Pas un pli, pas une vague.",
       "pieces": {
-        "toque": "Bicorne de brume | chapeau broderie plume, change thon-nerre sans-vue rayon+1 | Un chapeau d'amiral. Elle l'agitait quand les autres partaient.",
+        "toque": "Bicorne de brume | chapeau broderie plume, change thon-nerre cm-1 sans-vue | Un chapeau d'amiral. Elle l'agitait quand les autres partaient.",
         "tablier": "Cape de Bonne-Espérance | cape etoiles medaillon, change banc-de-sardines tour+1 | Vingt ans qu'elle rêve de la passer.",
         "ceinture": "Nœud de Saint-Jacques | cordon uni ruban, change hamecon sans-vue rayon+1 | Celui-là, elle sait le défaire. Elle te montre. Trois fois.",
         "sabots": "Espadon-drilles | espadrilles rayures epingle, change bain-de-mer cm-1 | Taillées pour les sept mers. Elles ont fait le tour du quai, une fois."
@@ -387,6 +387,6 @@
     "medaille | Ancre sympathique | #3F7F9E #F4F1EA, levure2 victuailles1, allure collier uni medaillon, change saut-de-carpe cm-1 | Elle n'a jamais touché le fond. Il reste l'étiquette.",
     "quete | Bouchon de bouche-à-oreille | bouchon #B98A57 #8C6238 | Offert à Judas Bricot, pour sa bouche. N'a jamais servi. Tout le monde le sait.",
     "quete | Bouteille à l'amer | bouteille #9CC3C9 #5E8C98 | Vingt ans au fond, et pas une trace. Il l'a relavée avant de la rendre.",
-    "quete | Vrai filet | toile #E8D9B5 #8B6B43 | Cinq faux, bien cousus. Ça en fait un vrai."
+    "quete | Vrai filet | toile #E8D9B5 #8B6B43 | Cousu main par Marin Ade. Son seul défaut : il pêche par excès."
   ]
 }

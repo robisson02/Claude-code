@@ -1,24 +1,25 @@
 {
   "classe": "traitreur",
   "maitre": "judas-bricot",
-  "accueil": "Quelqu'un du métier ! Viens plus près. (Il baisse la voix. Elle remonte toute seule.) CHEZ NOUS, ON SE TAIT ! … Mon silence à moi, je le vends deux pour cent. On ne l'a jamais entendu.",
-  "revanche": "On remet le couvert ?",
+  "accueil": "Toi, tu es de chez nous. Viens plus près. (Il baisse la voix. Elle remonte toute seule.) CHEZ NOUS, ON SE TAIT ! … Mon silence à moi, je le vends deux pour cent. On ne l'a jamais entendu.",
+  "revanche": "Un duel ? Ça restera entre nous.",
 
   "quetes": [
     {
       "titre": "De bouchée à oreille",
       "resume": "Judas Bricot t'apprend à poser des pièges sans un bruit, et il le crie à toute la place. Il a aussi un mystère sur les bras : chaque matin, quelqu'un offre un repas chaud, et s'en va sans signer.",
       "offre": [
-        "> Tu m'apprends à poser un piège ?",
+        "> (Tout bas.) Comment on pose un piège ?",
         "MOINS FORT ! … C'est très simple. Tu le poses devant la porte, tu toques, et tu t'en vas très vite.",
         "> On toque, pour un piège ?",
-        "Non ! J'ai confondu. (Il rougit.) Tu le poses sur le chemin de l'ennemi, l'air de rien, et tu attends qu'il marche dessus. C'est un buffet : il se sert. À trois par terre, le buffet est complet : ça te rend un coup de main.",
+        "Non ! J'ai confondu. Tu le poses sur le chemin de l'ennemi, l'air de rien, et tu attends qu'il marche dessus. C'est un buffet : il se sert. À trois par terre, le buffet est complet : ça te rend un coup de main.",
         "> Et si je reste pour regarder ?",
         "On voit que c'est toi. C'est le plus dur, dans le métier : ne jamais voir leur tête. … Bon. Trois ennemis au piège, et je t'offre une médaille. (Il regarde à gauche. Il regarde à droite.) C'EST UNE SURPRISE ! … Je n'ai rien dit.",
         "> Trois. Et je prendrai l'air surpris.",
-        "> Moi, j'aime bien voir leur tête."
+        "> Plus tard. Moi, j'aime bien voir leur tête."
       ],
-      "encours": "(Il interroge un pigeon.) Où étais-tu ce matin, à six heures ? (Le pigeon regarde ailleurs.) Il ne dit RIEN ! C'est louche. Moi, à sa place, j'aurais déjà tout raconté.",
+      "tot": "TROP TÔT ! … Je voulais le dire tout bas.",
+      "encours": "(Il interroge un pigeon.) Où étais-tu ce matin, à six heures ? (« Rrrou. ») Il ne dit RIEN ! C'est louche. Moi, à sa place, j'aurais déjà tout raconté.",
       "etapes": [
         { "faire": "geste x3", "texte": "Prendre trois ennemis à tes pièges, en combat. L'Amuse-bouche se pose sur une case libre, entre l'ennemi et toi, là où il va marcher. Inutile de toquer." },
         {
@@ -39,7 +40,7 @@
         },
         {
           "faire": "parler parasol-idaire",
-          "texte": "Sur la Place du Marché-Conclu, trouver qui a dit « aïe », et récupérer le plat. Garder un œil en l'air : Nath a peut-être aussi lavé les couverts.",
+          "texte": "Sur la Place du Marché-Conclu, trouver qui a dit « aïe ». Parasol-idaire a un plat planté dans la toile : ça ressemble à un indice. Garder un œil en l'air : Nath a peut-être aussi lavé les couverts.",
           "dit": [
             "(Un plat est planté dans sa toile, bien droit. Il fait comme si de rien n'était.) Mets-toi là. Non, un peu plus loin. Ici, il tombe des plats.",
             "> C'est toi qui as dit « aïe » ?",
@@ -74,7 +75,7 @@
         "> Où en est ton enquête ?",
         "Mon pigeon refuse de parler. Mais il a des COUSINS ! Aux Faubourguignons ! Prends-leur quatre boniments, et fais-les écouter à Sam Lance. Il ment jusqu'à dix-huit heures : c'est un professionnel.",
         "> Et un témoin qui dit la vérité, tu en as un ?",
-        "Ella Ladalle, aux Causses-Croûtes ! Elle a gardé un panier entier. Enfin, gardé… Elle mange tout ce qu'elle trouve. (Il se frotte les mains.) Un menteur et une affamée. Je les ai choisis moi-même.",
+        "Ella Ladalle, aux Causses-Croûtes ! Elle a gardé un panier entier. Enfin, gardé… Elle mange tout ce qu'elle trouve. Un menteur et une affamée ! Je les ai choisis moi-même.",
         "> Tu veux vraiment savoir qui c'est ?",
         "OUI ! Non. OUI ! … Je n'ai rien dit.",
         "> Je vais les cuisiner.",
@@ -139,16 +140,16 @@
         "> D'accord. Quels plats ?"
       ],
       "tot": "Il est trop tôt pour parler des plats. … QUELS PLATS ?",
-      "encours": "Si on te demande, je ne connais aucun Abel. (Il réfléchit.) Et si Abel te demande, je ne connais aucun Judas.",
+      "encours": "Si on te demande, je ne connais aucun Abel. … Et si Abel te demande, je ne connais aucun Judas.",
       "etapes": [
         {
           "faire": "parler abel-occase",
           "texte": "Aux Hauts-de-Cuisse, trouver Abel Occase au Vide-Grenouille, au bord de la mare, et lui demander à qui il vend ses plats. Merci pour l'adresse, Judas.",
           "dit": [
-            "Approche. (Il baisse la voix.) Je t'ai gardé quelque chose d'exceptionnel. Je ne le montre à personne.",
+            "Approche, approche. Je t'ai gardé quelque chose d'exceptionnel. Je ne le montre à personne.",
             "> Une chaise ?",
             "Un SECRET. (Derrière toi, trois clients récitent déjà le début.) Cent plats et cent paniers, vendus d'un coup ! L'acheteur regarde à gauche. Il regarde à droite. Et là… (Un Coq-à-l'Âne passe entre vous.) … Tu aimes les navets ?",
-            ">! Et là, QUOI ? | Et là, des navets. (Il fronce les sourcils.) Non. Il y avait quelqu'un, dans cette histoire. Avec un côté gauche, et un côté droit. | (Regarder le Coq s'éloigner.)",
+            ">! Et là, QUOI ? | Et là, des navets. … Non. Il y avait quelqu'un, dans cette histoire. Avec un côté gauche, et un côté droit. | (Regarder le Coq s'éloigner.)",
             "> Tu as perdu le fil.",
             "C'est ce Coq ! Il passe, et on saute du coq à l'âne. Rattrape-moi le fil de la conversation ! Rapporte-m'en quatre bouts : le mien est forcément dedans.",
             "> (Courir après les Coqs.)"
@@ -169,7 +170,7 @@
         },
         {
           "faire": "duel",
-          "texte": "Battre Judas Bricot en duel, au Comptoir des Bons Comptes. En ligne droite, il t'attire sur ses pièges, et ils sont cachés : approche de biais. Et au contact, ne lui tourne pas le dos : ça compte double.",
+          "texte": "Battre Judas Bricot en duel, au Comptoir des Bons Comptes. Il disparaît, il revient, et il te sert une Bouchée à la reine : dans le dos, elle compte double. Garde le tien contre un mur.",
           "dit": [
             "Tu as parlé à Abel. (Il baisse le rideau du Comptoir. Le pigeon se cache sous son aile.) On va régler ça à la loyale. (Le pigeon tousse.) Si tu gagnes, je te dis TOUT. Si je gagne, tu arrêtes de chercher.",
             "> Marché conclu.",
@@ -184,7 +185,7 @@
         "> Tout ?",
         "Presque.",
         "> … « Presque » ?",
-        "(C'est sorti tout seul. Il se couvre la bouche à deux mains. Puis il te tend un couteau.) Tiens. Il coupe le pain, le jambon, et surtout la conversation.",
+        "(Le mot est sorti. Il essaie de le rattraper au vol. Il n'attrape qu'un couteau, et il te le tend.) Tiens. Il coupe le pain, le jambon, et surtout la conversation.",
         "> (Prendre l'air surpris. Et le couteau.)"
       ],
       "ensuite": "Je n'ai jamais dit « presque ». Demande au pigeon. (Le pigeon fait non de la tête, beaucoup trop vite.)"
@@ -194,7 +195,7 @@
       "resume": "Le pigeon de Judas Bricot a pris froid. Ça ne devrait rien changer à rien. Pourtant, deux paniers attendent sur le comptoir, et Judas chuchote.",
       "offre": [
         "> Qu'est-ce qu'il a, ton pigeon ?",
-        "Il a pris froid en livr… en se promenant. (Sous une écharpe, le pigeon éternue. Une plume s'envole.) Ça tombe mal, parce que… (Il baisse la voix. C'est la première fois.) … parce que rien.",
+        "Il a pris froid en livr… en se promenant. (Sous une écharpe, le pigeon éternue. Une plume s'envole.) Ça tombe mal, parce que… (Il baisse la voix. Cette fois, elle ne remonte pas.) … parce que rien.",
         "> Tu cherches quelqu'un pour le remplacer ?",
         "Je n'ai pas dit ça ! Mais si je l'avais dit, il me faudrait quelqu'un de léger. Qui pose sans bruit, qui s'en va aussitôt, et qui ne demande pas ce qu'il y a dedans.",
         "> Attends. Tu me prends pour un pigeon ?",
@@ -212,7 +213,7 @@
           "dit": [
             "(Deux paniers qui fument. Deux serviettes pliées en quatre.) Un pour Rob Dechambre, aux Purénées. Un pour Louise Iane, au Bayou-Baisse. Et là, tu as le droit de toquer.",
             "> Je pose, je toque, et je m'en vais très vite.",
-            "(Il sursaute. C'est sa phrase. Il ne savait plus qu'il te l'avait dite.) … Voilà. Et on ne reste pas. Même si, derrière la porte, on entend rire.",
+            "(Il sursaute : c'est sa phrase.) … Voilà. Et on ne reste pas. Même si, derrière la porte, on entend rire.",
             "> Et l'étiquette, elle dit quoi ?",
             "Rien. C'est EXACTEMENT ce qu'elle dit.",
             "> (Prendre les deux paniers.) {donner panier-encore-chaud x2}"
@@ -221,6 +222,7 @@
         {
           "faire": "rapporter panier-encore-chaud a rob-dechambre",
           "texte": "Aux Purénées, poser le premier panier à la porte de Rob Dechambre, à Il-Était-Une-Foie. Toquer, et filer sans attendre. Enfin, essayer.",
+          "attend": "(Tu toques, les mains vides. Il est déjà là, une bougie à la main.) Oh, purée. Il n'y a rien ? Même pas une plume ?",
           "dit": [
             "(Tu poses. Tu toques. Tu te retournes. Il est déjà là, en robe de chambre, une bougie à la main.) Oh, purée, je l'ai eu ! … Ah non. D'habitude, c'est plus petit. Et ça a des plumes.",
             "> Il a pris froid.",
@@ -229,7 +231,7 @@
             "Eh bien, si, puisque c'est écrit. Et toujours la même petite tache, dans le coin. Ça, je n'ai jamais trouvé ce que c'était.",
             ">! De la purée ? | Oh, purée, non ! La purée, je l'aurais reconnue : c'est la famille. | (Goûter un tout petit bout.)",
             "> C'est du jus d'abricot.",
-            "Jus d'abricot ? (Il le répète, pour voir. Il le répète plus vite.) Jus d'abricot, jus d'abricot… On dirait un nom.",
+            "Jus d'abricot ? Jus d'abricot, jus d'abricot, judabricot… Tiens. On dirait un nom.",
             "> … Oh, purée.",
             "C'est ce que je dis toujours. (Il te regarde. Il lève la main.) Non. Ne me dis rien. S'il voulait qu'on le sache, il resterait manger. Dis-lui seulement que son assiette est mise.",
             "> Je le lui dirai."
@@ -238,11 +240,12 @@
         {
           "faire": "rapporter panier-encore-chaud a louise-iane",
           "texte": "Au Bayou-Baisse, accrocher l'autre panier à la corde de Louise Iane, à La Nouvelle-Aïoléans. Elle achète les nouvelles au poids. Et tu en as une très lourde.",
+          "attend": "(Le panier descend. Il remonte, vide. Il redescend aussitôt.) « On a senti la soupe. Où est la soupe ? »",
           "dit": [
             "(Le panier monte. Toute la rue se met à sentir la soupe. Un mot redescend, au bout de la corde.) « Tu n'es pas le pigeon habituel. Quoi de neuf ? »",
             "> Rien. Je livre.",
             "« Toute la rue en mange, et on ne sait même pas qui remercier ! Pendant ce temps, à Grand-Étal, un certain Judas garde DEUX POUR CENT pour se taire. Quel radin ! »",
-            ">! Mais c'est LUI ! | (Onze volets s'ouvrent. Un chat tombe d'un balcon.) « Lui ? Lui QUI ? » | (Tousser. Regarder le ciel.)",
+            ">! Mais c'est LUI ! | (Tous les volets s'ouvrent. À chacun, une oreille.) « Lui ? Lui QUI ? » | (Tousser. Regarder le ciel.)",
             "> (Se mordre la langue.)",
             "(La corde tremble. Le panier redescend : trois gousses d'ail, deux bagues, et la recette du mois.) « Tu sais quelque chose. C'est combien ? »",
             "> Je n'ai rien dit.",
@@ -261,7 +264,9 @@
         "> Chez Rob, ton assiette est mise. Vas-y.",
         "(Il ne crie pas. Elle est toute petite, sa voix, quand il ne crie pas.) Si je voyais leur tête, je dirais tout. Tu me connais. Alors, je fais comme on a fait pour moi, un hiver où je n'avais plus rien.",
         "> Qui ça, « on » ?",
-        "J'ai demandé PARTOUT. J'ai trouvé tous les secrets de la ville, et jamais celui-là. Devant la porte, il n'y avait personne. Juste un pigeon, et ça. (Une vieille étiquette, écrite en pattes de pigeon : « Je n'ai rien dit. ») … Depuis, je le répète.",
+        "J'ai demandé PARTOUT. J'ai trouvé tous les secrets de la ville, et jamais celui-là. Devant la porte, il n'y avait personne. Juste un pigeon, et ça.",
+        "> C'est quoi, « ça » ?",
+        "(Une vieille étiquette, écrite en pattes de pigeon : « Je n'ai rien dit. ») … Depuis, je le répète.",
         "> (Regarder l'étiquette. Regarder le pigeon.)",
         "Quoi ? Qu'est-ce qu'il a, mon pigeon ? (Le pigeon regarde ailleurs.) Tiens, voilà son uniforme. Je l'ai fait reprendre à ta taille.",
         "> … Je n'ai rien dit."
@@ -281,7 +286,7 @@
         "> Qui ça ?",
         "… Moi. Va aux Friches-Cassées, à Carton-Pâte. Ça chuchote beaucoup, de ce côté-là. Trouve ce qu'on me cache, et reviens me le DIRE !",
         "> Je trouverai ce que c'est.",
-        "> Et si tu préférais ne pas savoir ?"
+        "> Dors d'abord, Judas. On verra demain."
       ],
       "tot": "Trop tôt pour mon chef-d'œuvre ! C'est le Banquet des tr… (Il se mord la langue. Elle tient. Elle lâche.) … des traîtres. ZUT.",
       "encours": "On vient de me dire « bonjour ». Juste « bonjour ». (Il en tremble.) Qu'est-ce qu'on a voulu dire PAR LÀ ?",
@@ -292,7 +297,7 @@
           "dit": [
             "(Elle arrose une chaise.) Regarde où tu marches : c'est dressé. Toi, tu connais celui des paniers. Ne dis pas non. On a suivi le pigeon.",
             "> Je n'ai rien dit, moi !",
-            "On sait. La mèche, c'est lui qui l'a vendue. (Le pigeon est là. Il a de l'encre à la patte. Il regarde ailleurs.) Trente villages en file, derrière un pigeon. Au bout, une fenêtre allumée. Et un monsieur qui pelait des carottes, sans crier.",
+            "On sait. C'est lui qui a vendu la mèche. (Le pigeon a de l'encre à la patte. Il regarde ailleurs.) Trente villages en file, derrière un pigeon. Au bout, une fenêtre allumée. Et un monsieur qui pelait des carottes, sans crier.",
             "> Alors, vous savez.",
             "J'ai vu tout fermer, ici. Un matin, devant mon rideau baissé, il y avait un panier. Je me suis dit : tiens, il reste quelqu'un d'ouvert. (Elle s'essuie les mains.) Ce soir, j'ouvre une table. Chez lui. Sans signature.",
             "> Qu'est-ce qu'il vous manque ?",
@@ -328,7 +333,7 @@
         },
         {
           "faire": "duel",
-          "texte": "Occuper Judas Bricot pendant qu'on met la table chez lui. Son Banquet des traîtres sert tout le terrain, où que tu te caches, mais jamais avant son troisième tour : frappe fort, et tôt.",
+          "texte": "Occuper Judas Bricot, au Comptoir des Bons Comptes. Il flambe tout jusqu'à cinq cases, et son Banquet sert tout le terrain. Disparais avec ton Service discret : ne plus te voir, ça lui coupe l'appétit.",
           "dit": [
             "(Il étale une nappe grande comme la place.) Le Banquet des traîtres, c'est tout un art : on sert tout le monde, et PERSONNE ne l'a vu venir ! (Derrière lui, quarante convives passent sur la pointe des pieds, avec une soupière.)",
             "> À table ! (Ne pas regarder derrière lui.)",
@@ -340,7 +345,7 @@
         "(Il fait nuit. Tu le raccompagnes. Il a la mèche basse.) J'ai perdu. Je ne saurai jamais. (Il cherche sa clé.) … Tiens. Tout est éteint, et ça sent la soupe à l'orge.",
         "> Prends l'air surpris.",
         "L'air de qu… (La porte s'ouvre. Tout s'allume. Ils sont tous là. Ella n'a touché à rien. Sam n'a mal nulle part. Louise n'a prévenu personne. Et lui, pour la première fois, il voit leur tête.)",
-        "> (Lui tendre le panier.)",
+        "> (Lui tendre un panier.)",
         "(Un repas complet, encore chaud. Une étiquette, à l'envers. Il la retourne : « On n'a rien dit. » En pattes de pigeon. Il sort la sienne, la vieille. C'est la même écriture.) …",
         "> … Judas ?",
         "(Il regarde le pigeon. Cette fois, le pigeon ne regarde pas ailleurs. Judas prend son souffle. Toute la salle se bouche les oreilles.) …",
@@ -349,7 +354,7 @@
         "> Il n'a rien dit !",
         "(« IL N'A RIEN DIT ! » On rit, on crie, on tape sur la soupière. Lui, il tient ses deux étiquettes bien serrées. Le pigeon se pousse, pour lui faire une place.) …",
         "> C'est donc ça, ton silence. Il vaut cher.",
-        "(Il fait oui de la tête, longtemps. On lui met une cuillère dans la main. Tout le monde attend. Il te regarde : il faut bien que quelqu'un le dise.) …",
+        "(Il fait oui de la tête, longtemps. Son assiette est mise : Rob y a veillé. Tout le monde attend. Il te regarde : il faut bien que quelqu'un le dise.) …",
         "> À table, les traîtres !"
       ],
       "ensuite": "ILS M'ONT FAIT UNE SURPRISE ! À MOI ! … Et maintenant, j'ai un secret. Un VRAI. (Il regarde à gauche. Il regarde à droite. Il referme la bouche. Le pigeon te fait un clin d'œil.)",
@@ -365,14 +370,14 @@
         "toque": "Serre-tête-à-tête | serre-tete uni ruban, change amuse-bouche tour+1 | Pour les secrets à deux. À trois, il serre.",
         "tablier": "Veste à retourner | veste carreaux bouton | Un côté pour servir, un côté pour trahir. Dans la poche, une tache orange. Elle était là avant toi.",
         "ceinture": "Sacoche bouche cousue | sacoche uni bouton | Elle avale tout, elle ne répète rien. Judas l'a portée une matinée.",
-        "sabots": "Chaussons à pas de velouté | chaussons pois ruban, change service-discret cm-1 | On n'entend rien. On suit juste les traces de potiron."
+        "sabots": "Chaussons à pas de velouté | chaussons pois ruban, change service-discret cm-1 | Sans un bruit. Surtout, n'y ajoute jamais de croûtons."
       }
     },
     "150": {
       "nom": "Panoplie du Pigeon Voyageur", "couleurs": ["#6E7C94", "#EFA24C"], "profil": "levure3 victuailles1 coupDeMaitre1",
       "texte": "L'uniforme du livreur, repris à ta taille. Il a fallu un peu plus de tissu que prévu.",
       "pieces": {
-        "toque": "Képigeon | casquette uni plume, change canape rayon+1 | Le képi du livreur. La plume est d'origine.",
+        "toque": "Képigeon | casquette uni plume, change canape sans-vue rayon+1 | On a pu élargir le gilet. Le képi, non. La plume est d'origine.",
         "tablier": "Gilet à ramages | gilet losanges bouton, change buffet-a-volonte cm-1 | Le ramage va avec le plumage. Le fromage est dans le panier.",
         "ceinture": "Ceinture du panier percé | ceinture broderie medaillon, change cocktail-explosif cm-1 | Tout ce qu'on y met finit chez les autres. C'est fait exprès.",
         "sabots": "Souliers poids plume | souliers uni plume, change service-discret relance-1 | On pose le pied, on pose le panier, et on ne pose pas de questions."

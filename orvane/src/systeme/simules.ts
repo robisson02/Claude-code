@@ -48,10 +48,10 @@ function renforcer(effets: Brique[] | undefined, element: ElementSort, facteur: 
     if (b.type === 'si' || b.type === 'pose') renforcer(b.effets, element, facteur);
   }
 }
-/** Sa fiche de combattant. `force` : 1 pour un artisan bien équipé de son niveau. */
-export function enMonstre(a: Pick<ArtisanSimule, 'nom' | 'classe' | 'niveau'>, uid: string, force: number): MonstreCombat {
-  const n = a.niveau, sorts = sortsDe(a, uid), s = statsDe(n, elementPrincipal(sorts)), victuaillesMax = Math.max(1, Math.round(s.victuailles * force));
-  const part = (v: number, c: 'O' | 'R') => v / Math.max(1, courbe(c, n)), facteur = (e: ElementSort) => force * (100 + s.carac.levure + (e === 'N' ? 0 : s.affinites[e])) / 100;
+/** Sa fiche de combattant. `force` : 1 pour un artisan bien équipé de son niveau. `mordant` : au-dessus de 1, des coups plus forts et d'autant moins de Victuailles. */
+export function enMonstre(a: Pick<ArtisanSimule, 'nom' | 'classe' | 'niveau'>, uid: string, force: number, mordant = 1): MonstreCombat {
+  const n = a.niveau, sorts = sortsDe(a, uid), s = statsDe(n, elementPrincipal(sorts)), victuaillesMax = Math.max(1, Math.round(s.victuailles * force / mordant));
+  const part = (v: number, c: 'O' | 'R') => v / Math.max(1, courbe(c, n)), facteur = (e: ElementSort) => force * mordant * (100 + s.carac.levure + (e === 'N' ? 0 : s.affinites[e])) / 100;
   for (const x of sorts) renforcer(x.effets, x.element, facteur);
   const def: MonstreDef = {
     id: uid, nom: a.nom, zone: null, niveaux: [n, n], role: 'melee', comportement: sorts.some(x => x.rayon.max >= 4 && faitDesDegats(x.effets)) ? 'tire' : 'colle', famille: 'artisan',

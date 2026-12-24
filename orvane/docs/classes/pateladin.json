@@ -1,0 +1,336 @@
+{
+  "classe": "pateladin",
+  "maitre": "henri-yettes",
+  "accueil": "Quelqu'un de la maison ! Assieds-toi ! Non, pas là : c'est pris. J'ai une histoire toute fraîche. Elle commence ce matin. Enfin, la veille. Enfin… disons au début.",
+  "revanche": "Où en étions-nous ? Ah oui : en garde !",
+  "quetes": [
+    {
+      "titre": "Toute une tartine",
+      "resume": "Tu venais juste demander s'il restait du pâté. Henri Yettes a commencé à répondre. Comme ça risque de prendre un moment, il t'apprend le Fumage en attendant la suite.",
+      "offre": [
+        "> Bonjour ! Il reste du pâté ?",
+        "Du pâté ! Ah, ça, c'est toute une histoire ! Alors, ce matin, je me lève (la veille, j'avais mal dormi, à cause du pâté, justement, et ce pâté-là… (Il tartine.) Je ne tartine pas, je précise !",
+        "> Et… il en reste ?",
+        "J'y viens ! D'abord, la leçon. Tu ouvres le Fumoir, et la fumée s'installe. Un ami dedans ? Elle le soigne. Un ennemi ? Il tousse, et il tape moins fort. Et elle RESTE ! Deux tours ! Je n'ai jamais eu un public pareil.",
+        "> Et si l'ennemi ne veut pas entrer ?",
+        "Un Coup de saucisson, et il emporte l'odeur avec lui. Retiens bien : un ennemi, on le fume pour l'affaiblir. Un ami, on le fume pour le garder. Enfume-m'en quatre. Des ennemis, hein ! … Où en étais-je ?",
+        "> Au saucisson. Allez, j'en enfume quatre !",
+        "> Commence sans moi !"
+      ],
+      "tot": "Pour le pâté, il est trop tôt. Pour l'histoire du pâté, en revanche… Assieds-toi !",
+      "encours": "Prends ton temps ! Moi, j'avance : ce matin, donc, je me lève… (Il n'a toujours pas fini de se lever.)",
+      "etapes": [
+        { "faire": "geste x4", "texte": "Enfumer quatre ennemis en combat : ouvre ton Fumoir sous leurs pieds, la fumée prend ceux qui y commencent leur tour. Ou donne un Coup de saucisson, de tout près." },
+        { "faire": "parler henri-yettes", "texte": "Revenir voir Henri Yettes, aux Halles-Truistes, à Grand-Étal. Il raconte toujours. Il n'a peut-être pas remarqué ton départ.",
+          "dit": [
+            "(Il raconte. À un tabouret. Le tien. Tu n'es plus dessus depuis longtemps.) … et là, la poignée me reste dans la main ! (Il lève les yeux.) Tiens, tu es debout ?",
+            "> Quatre ennemis, bien fumés.",
+            "Et tu es là ! D'habitude, on me crie : « Commence sans moi ! », et on file. Alors, je commence. Les gens sont très polis. Assieds-toi, assieds-toi !",
+            ">! (Prendre la chaise vide, à côté.) | Pas celle-là ! Elle est prise. Il arrive. (Il redresse la serviette, posée dessus. Elle n'avait pas bougé.) | (Se relever. Très vite.)",
+            "> (Reprendre le tabouret.)",
+            "Mon meilleur public, c'est Sam Endort, aux Prés-Salés. Quelqu'un de la maison, lui aussi ! J'ai dit : « Alors… » Il a fermé les yeux, pour mieux écouter. Porte-lui cette tartine : écouter, ça creuse.",
+            "> Il y a du pain, là-dessous ? {donner tartine-jusqu-aux-bords}"
+          ] },
+        { "faire": "rapporter tartine-jusqu-aux-bords a sam-endort", "texte": "Porter la tartine à Sam Endort, au Pré-Dateur, dans les Prés-Salés, juste après le Square des Racines Carrées. S'il a les yeux fermés, c'est qu'il écoute. D'après Henri Yettes.",
+          "dit": [
+            "T… (Il bâille. La tartine manque d'y passer.) …iens ! C'est du monsieur qui se lève ? Alors ? Il s'est levé ?",
+            "> Oui. Il en est à la poignée.",
+            "Il y a une POIGNÉE ? J'ai dû m'endormir avant. J'en étais à « Alors ». Et puis, plus rien. Huit heures, d'une traite !",
+            "> Toi ? Le compteur de moutons ?",
+            "J'endors les autres, moi. Personne ne m'avait jamais endormi ! Lui conteur, moi compteur : les yeux fermés, c'est le même métier.",
+            ">! C'était si ennuyeux que ça ? | Ennuyeux ? Chut ! (Il couvre les oreilles d'un mouton.) Moi, il me faut cinq bêtes. Lui, UN mot. C'est un maître. | C'est un maître, oui.",
+            "> Il y a une suite, tu sais.",
+            "Une suite ? (Il en oublie de bâiller.) Dis-lui que je l'attends ! Depuis ce soir-là, je n'en dors plus.",
+            "> Je le lui dirai. Mot pour mot."
+          ] },
+        { "faire": "parler henri-yettes", "texte": "Retourner voir Henri Yettes, aux Halles-Truistes, à Grand-Étal, et lui répéter ça. Mot pour mot, et pas un de plus." }
+      ],
+      "rendue": [
+        "… et la poignée, donc… Ah ! Alors ? Il a aimé ?",
+        "> Il attend la suite.",
+        "La sui… (Il s'arrête au milieu d'un mot. Il n'avait jamais vu le milieu d'un mot.) …te ? Il a DEMANDÉ la suite ?",
+        "> Il n'en dort plus.",
+        "… Je connais ça. (Il lisse la serviette, sur la chaise vide.) Approche, que je t'accroche ça. Tu as porté ma parole : chez nous, ça s'appelle un porc-parole.",
+        "> Merci ! Et le pâté, il en reste ?",
+        "Le pâté ! Justement (mais là, il faut d'abord que je te parle de la croûte, parce que la croûte, à l'époque…",
+        "> (S'éloigner à reculons. Il continue.)"
+      ],
+      "ensuite": "Ah ! On en était à la croûte. Enfin, moi. Toi, tu en étais à la porte.",
+      "gagne": { "objets": ["medaille-du-porc-parole"] }
+    },
+    {
+      "titre": "À dormir de bout en bout",
+      "resume": "Sam Endort est resté jusqu'au bout. Il dormait. À son réveil, il a demandé la fin, et Henri Yettes a cherché partout : il n'en a plus une seule en boutique.",
+      "offre": [
+        "> Tu en fais, une tête.",
+        "Sam Endort est venu ! Exprès ! Et il est resté jusqu'au BOUT ! Bon, il dormait (et il ronflait, même, un ronflement en deux parties, et la première…) Bref ! Il se réveille, et il me demande : « Et à la fin ? »",
+        "> Et à la fin ?",
+        "La FIN ! J'ai regardé sous le comptoir. J'ai regardé dans la réserve. Des débuts, j'en ai plein, ils sont de ce matin. Des fins, plus une !",
+        "> Et celle du pâté ?",
+        "(Il tartine. Il a oublié le pain.) Celle-là n'est pas à vendre. Va voir Marc Miton, aux Faubourguignons : quand je lui parle, il s'en va, mais il REVIENT. Il en a peut-être retenu une.",
+        "> Une fin, bien emballée. J'y vais.",
+        "> Fin. (S'éloigner à reculons.)"
+      ],
+      "tot": "Trop tôt ! Il manque un détail. Un tout petit. Je te le mets entre parenthèses.",
+      "encours": "(Il soulève un jambon. Il regarde dessous.) Toujours pas de fin ! Et Sam qui repasse dimanche… Il n'en dort plus, le pauvre.",
+      "etapes": [
+        { "faire": "rapporter beurre-tres-noir x4 a marc-miton", "texte": "Aux Faubourguignons, trouver Marc Miton, Place de la Marmite. S'il s'arrête de tourner, ça attache : prendre quatre beurres très noirs aux Escar-Goths, et il soufflera une minute.",
+          "attend": "(Il passe.) La fin d'Henri ? Je veux bien m'arrêter ! Mais là… (Il fait le tour.) …ça attache ! (Il fait le tour.) Quatre beurres, et je freine !",
+          "dit": [
+            "(Il beurre la Marmite. Il ralentit. Il s'arrête. Toute la place se retourne.) Voilà ! Depuis le temps que je l'écoute ! Alors ? Comment ça finit ?",
+            "> C'est ce que je venais te demander.",
+            "À MOI ? Mais j'entends un mot sur dix ! « Ce matin… la poignée… le pâté… » (Il réfléchit.) C'est très bien raconté, d'ailleurs. Un peu court.",
+            "> Personne ne connaît la fin, alors ?",
+            "(Ça attache. Il repart.) Demande à quelqu'un qui sait… (Il fait le tour.) …s'arrêter ! Au Caramel-Sérail… (Il fait le tour.) …elle s'arrête tous les soirs ! Pile… (Il fait le tour.) …au bon moment !",
+            "> (Lui laisser le beurre.)"
+          ] },
+        { "faire": "rapporter gousse-cafe x4 a sheherasalade", "texte": "Aux Sablés-d'Olonne, porter quatre gousses-café à Shéhérasalade, au Caramel-Sérail. Les Cara-vanilles en transportent. Elle raconte jusqu'à l'aube, et l'aube, c'est loin.",
+          "attend": "Une fin ? Quatre gousses-café d'abord. La nuit est longue. Et moi aussi.",
+          "dit": [
+            "(Elle croque une gousse.) Une fin ? Chut. (Elle ouvre un coffre. Il déborde.) J'en ai mille et une. Toutes neuves : je ne m'en sers jamais.",
+            "> Jamais ?",
+            "Si je finis, qui revient demain ? (Elle fouille.) Celle-ci est triste. Celle-là pique un peu. Et ton conteur, lui, il s'arrête où ?",
+            "> Nulle part. Il ouvre des parenthèses.",
+            "(Elle referme le coffre, tout doucement.) Moi, je m'arrête pour qu'on revienne. Lui, s'il ne s'arrête pas… c'est que quelqu'un n'est pas encore revenu.",
+            "> Qui ça ?",
+            "Eh bien, vois-tu, c'était… Oh, il est tard. C'est mon métier, voyons. (Elle te tend une feuille, pliée en quatre.)",
+            "> (Soupirer. La prendre.) {donner fin-de-rechange}"
+          ] },
+        { "faire": "rapporter fin-de-rechange a henri-yettes", "texte": "Rapporter la fin à Henri Yettes, aux Halles-Truistes, à Grand-Étal. Ne pas la lire en route : ça gâcherait tout.",
+          "dit": [
+            "« Et ils vécurent heureux. » (Il retourne la feuille. Derrière, il n'y a rien.) C'est tout ?",
+            "> C'est une fin. On s'arrête là.",
+            "Mais c'est un DÉBUT, ça ! Qui, « ils » ? Heureux comment ? Et le lendemain ? (Car il y a forcément un lendemain, et ce lendemain-là…",
+            ">! (Attendre qu'il ait fini.) | … et le SURlendemain, figure-toi… (Le soir tombe. Une araignée commence à te relier au tabouret.) | (Poser la main sur la feuille.)",
+            "> Dis donc. Tu le fais exprès.",
+            "(Il s'arrête. Il regarde la chaise vide, celle qui est prise.) … Moi, j'aime mieux les débuts. On y est plus nombreux. Tiens, prends ma tenue : elle a des tiroirs.",
+            "> Et dans le dernier, il y a une fin ?",
+            "J'ai cherché. Il y a un tiroir.",
+            "> (En fermer un. Il s'en ouvre deux.)"
+          ] }
+      ],
+      "ensuite": "Ta fin est en vitrine. Les gens la lisent, ils sourient, et ils rentrent chez eux. (Il a posé un jambon devant.)"
+    },
+    {
+      "titre": "Qui va à la sauce perd sa place",
+      "resume": "Henri Yettes a perdu le fil. Celui de son couteau, cette fois. Aux Gorges du Lardon, Jean Bonneau sait le refaire. Et sur la lame, il reste une miette qui en sait long.",
+      "offre": [
+        "> Tu scies cette terrine ?",
+        "Je la TRANCHE ! (Il appuie. La terrine prend ça pour un massage.) … Bon. J'ai perdu le fil.",
+        "> De l'histoire ?",
+        "Du COUTEAU ! Il était au fond du dernier tiroir. Il n'a pas servi depuis un certain dimanche, et ce dimanche-là (il faisait beau, j'avais sorti deux assiettes…",
+        "> Deux assiettes ?",
+        "Jean Bonneau ! Aux Gorges du Lardon ! Il refait les fils à merveille ! File ! Moi, j'ai… un truc. Par là. (Et c'est lui qui s'éloigne à reculons.)",
+        "> (Attraper le couteau au passage.) {donner couteau-sans-fil}",
+        "> Je repasserai."
+      ],
+      "tot": "Pas encore. (Cette parenthèse-ci est de moi. La suivante, je ne sais pas qui la met.)",
+      "encours": "(Il beurre une tartine avec le doigt.) On s'en sort très bien, sans couteau. On s'étale, c'est tout.",
+      "etapes": [
+        { "faire": "rapporter couteau-sans-fil a jean-bonneau", "texte": "Aux Gorges du Lardon, porter le couteau à Jean Bonneau, à Bourg-en-Graisse. Appeler « Jean » : quelqu'un viendra forcément.",
+          "dit": [
+            "Le couteau d'Henri ! Jean, viens voir ! (Onze personnes viennent voir.) On a appris le métier ensemble. On était neuf : sept Jean, Henri, et le petit qui livrait le pain.",
+            "> Lui non plus ne s'appelait pas Jean ?",
+            "Non ! Les deux seuls de l'atelier. Forcément, ça rapproche. (Il passe le pouce sur la lame.) Tiens, une miette. Et pas d'hier ! Montre-la au Professeur Couenne. Moi, je refais le fil, et Jean rapportera le couteau.",
+            ">! Jean ? Lequel ? | Ben, Jean. (Onze personnes hochent la tête.) | (Renoncer.)",
+            "> La miette, je m'en occupe. {donner miette-de-la-veille}"
+          ] },
+        { "faire": "rapporter miette-de-la-veille a professeur-couenne", "texte": "Faire goûter la miette au Professeur Couenne, à deux pas, à Bourg-en-Graisse. Il date une falaise d'un coup de dent. Une miette, c'est une toute petite falaise.",
+          "dit": [
+            "(Il pose la miette sur sa langue. Il mâche longtemps, pour une miette.) Pâté en croûte. Vingt-huit ans. Un dimanche. Il faisait beau.",
+            "> Il avait sorti deux assiettes.",
+            "C'était un pâté pour DEUX. (Il remâche.) La première part, on l'a mangée en parlant. La deuxième, personne n'y a touché. Il devait manquer quelque chose…",
+            ">! Du sel ? | (Il tousse.) Ah non. On a forcé dessus. | (Renifler la miette.)",
+            "> La moutarde !",
+            "Pas une trace ! Rien ne l'interdisait, pourtant. Donc, quelqu'un s'est levé pour aller la chercher. (Il note. Il remâche. Il attend la suite.) … C'est curieux. Le goût s'arrête là.",
+            "> (Rentrer. Vite.)"
+          ] },
+        { "faire": "duel", "texte": "Affronter Henri Yettes, aux Halles-Truistes, à Grand-Étal. Sa terrine te cloue sur place, sa chipolata te fait traîner les pieds : il a horreur qu'on s'en aille. Garde de quoi frapper de loin.",
+          "dit": [
+            "(Le couteau est revenu. Jean est reparti. Henri regarde la lame, et la lame le regarde.) … Tu as fait parler la miette.",
+            "> Un pâté pour deux. Sans moutarde.",
+            "(Il ouvre la bouche. Il n'en sort rien. Un client, inquiet, lui apporte un verre d'eau.) … Bats-moi, et je te raconte. Jusqu'où je sais.",
+            "> En garde !",
+            "> Je reviens. Pour de vrai."
+          ] }
+      ],
+      "rendue": [
+        "(Il s'assied à côté de la chaise vide. Il parle tout bas. Toute la halle se penche.) C'était mon premier pâté pas raté. Lui, il goûte, du bout de mon couteau. Il me dit : « Il manque la moutarde. » Il se lève.",
+        "> Et alors ?",
+        "À la porte, il se retourne, et il me crie : « Commence sans moi ! » … Alors, j'ai commencé.",
+        "> Et ensuite ?",
+        "… J'en suis là.",
+        "> Vingt-huit ans ! Qui va à la chasse perd sa place.",
+        "Pas chez moi. (Il redresse la serviette.) Tiens, garde le couteau : il a retrouvé le fil. Et moi, je sais où j'en étais.",
+        "> (Ne pas demander la suite. C'est dur.)"
+      ],
+      "ensuite": "Où en étais-je ? (Il lève la main.) Ne dis rien. Je le sais. (Il regarde la porte.)"
+    },
+    {
+      "titre": "Signaux de fumet",
+      "resume": "Un ami est parti chercher la moutarde. C'était il y a vingt-huit ans. Henri Yettes a réfléchi toute la nuit, et il commence à se demander s'il ne s'est pas perdu.",
+      "offre": [
+        "> Qu'est-ce que tu fais revenir, là-dedans ?",
+        "Quelqu'un. (Le fumoir fume. Beaucoup plus que d'habitude.) Cette nuit, je me suis dit (je ne dormais pas, à cause du pâté, tu sais lequel) : et s'il s'était PERDU ?",
+        "> En vingt-huit ans, c'est possible.",
+        "Au début, je me disais : il y a la queue. Mais il n'a jamais su s'orienter ! Un jour, il m'a cherché une heure dans la réserve. Je lui parlais. Par contre, il avait du NEZ ! Alors, je lui fais des signaux.",
+        "> Des signaux de fumée ?",
+        "De FUMET ! Fais-m'en sept, bien gras. S'il ne répond pas, va voir en mer. La moutarde, à l'époque, ça arrivait par bateau (et les bateaux, ça dépend du vent, et ce vent-là, justement…",
+        "> Je te le retrouve.",
+        "> Je manque un peu de souffle."
+      ],
+      "tot": "Rien ! Enfin… personne. Enfin… pas encore. (Il referme le fumoir.)",
+      "encours": "Tu l'as vu ? Un petit jeune, avec un pot de moutarde. (Il se voit dans la vitrine.) … Un monsieur, avec un pot de moutarde.",
+      "etapes": [
+        { "faire": "geste x7", "texte": "Envoyer sept signaux de fumet : enfumer sept ennemis en combat, n'importe où. Il faut que ça se voie de loin, et que ça se sente d'encore plus loin." },
+        { "faire": "parler jonas-avale", "texte": "Aux Abyscuits, interroger Jonas Avalé, à la Gueule du Lot. Tout ce qui se perd en mer finit dans le cachalot, et lui, il en connaît les étagères.",
+          "dit": [
+            "Un jeune homme, avec un pot ? Avalé, non. Je connais tout le monde, là-dedans. (Il réfléchit.) Par contre, il y a une barque. Deuxième étagère, entre deux palettes.",
+            "> Quelle barque ?",
+            "La « Je-Reviens ». C'est peint dessus, en grand. Elle n'a pas bougé.",
+            "> Et dedans ?",
+            "Des miettes. Une par jour, bien alignées. Douze. Et puis plus rien : il a dû trouver une île. Moi, je n'ai rien vu, il n'y a pas de fenêtre. Ça te dit quelqu'un ?",
+            "> Oui. Il dit toujours qu'il n'y a personne."
+          ] },
+        { "faire": "parler robinson-crumble", "texte": "Aux Îles Flottantes, sur l'Île Desserte, Robinson Crumble compte les jours en miettes. Il dira qu'il n'y a personne. Lui parler du pâté.",
+          "dit": [
+            "Il n'y a personne ! (Le cocottier a dix orteils.) Sept fumées, à l'horizon ! SEPT ! D'habitude, le soir, il n'y en a qu'une ! C'est un coup monté pour me SAUVER !",
+            "> C'est Henri Yettes qui te fait signe.",
+            "(Plus un orteil ne bouge. Un nez sort.) … Ça sent… Le PÂTÉ ! Et alors ? La suite ? Je suis parti au meilleur moment ! Depuis, je n'en dors plus !",
+            "> Tu cherchais la moutarde.",
+            "Au port, elle venait de partir ! J'ai sauté dans une barque. L'aller, parfait ! C'est le retour… (Il montre l'île. On en a vite fait le tour.) Je lui avais crié : « Commence sans moi ! » … Il a fini, depuis ?",
+            "> Non. Il a ouvert une parenthèse.",
+            "De vingt-huit ANS ? (Il s'assied. Une vague arrive. Elle attend un peu.) … Il m'a attendu.",
+            ">! Et la deuxième assiette, sur ta table ? | C'est la marée. C'est la marée, je te dis ! (La marée a aussi plié la serviette.) | (Ne pas insister.)",
+            "> Il te garde ta chaise. Tu viens ?",
+            "Moi ? Mais on me SAUVERAIT ! (Il creuse sous le cocottier. Il déterre un pot, jamais ouvert : de la moutarde sans pâté, ça ne se fait pas.) Porte-lui ça. Et demande-lui… (Tout bas.) … s'il en reste.",
+            "> (Prendre le pot.) {donner pot-de-la-fin}"
+          ] },
+        { "faire": "rapporter pot-de-la-fin a henri-yettes", "texte": "Rapporter le pot de moutarde à Henri Yettes, aux Halles-Truistes, à Grand-Étal. L'aller a été un peu long. Soigner le retour.",
+          "dit": [
+            "(Il voit le pot. Il s'essuie les mains. Il les essuie encore.) … Il l'a trouvée.",
+            "> Un peu tard. C'est de la moutarde après dîner.",
+            "Pas du tout ! Je n'ai pas fini de dîner. (Il pleure.) Je ne pleure pas, c'est la moutarde !",
+            "> Le pot est fermé.",
+            "Elle est très forte. … Il revient quand ?",
+            "> Il est bien, sur son île. Il ne veut pas qu'on le sauve.",
+            "Alors, on ne le sauve pas. … Il n'a rien dit d'autre ?",
+            "> Il demande s'il en reste."
+          ] }
+      ],
+      "rendue": [
+        "(Il s'assied. Il lui faut un moment.) « Commence sans moi ! » Je n'ai jamais su s'il parlait du pâté ou de l'histoire. Alors, j'ai commencé les deux.",
+        "> Et tu n'as fini ni l'un ni l'autre ?",
+        "C'était pour deux. Sa part, je la refume tous les soirs. Ça garde. (Il pose le pot devant la chaise, bien au milieu.)",
+        "> Il la voit, ta fumée. Tous les soirs.",
+        "(Il ouvre la bouche. Il la referme. Personne ne l'avait jamais vu faire la deuxième partie.) … Tiens. Cette tenue, je l'avais cousue pour aller à sa rencontre. Et s'il rentrait par l'autre rue ? Alors, je suis resté. Il revient, tu vois. À feu doux.",
+        "> C'est un début. Et les débuts, c'est ton rayon."
+      ],
+      "ensuite": "Le pot ? Je ne l'ouvre pas. On ne commence pas sans lui. Pas deux fois."
+    },
+    {
+      "titre": "Soigner la chute",
+      "resume": "Henri Yettes a décidé de finir l'histoire du pâté, devant tout le monde. Il en connaît la fin. Elle fait trois mots. Après vingt-huit ans, il trouve que c'est un peu court.",
+      "offre": [
+        "> Rien à raconter, ce matin ?",
+        "Si. (Tu attends la suite. C'était tout.) Assieds-toi. Je vais finir. L'histoire du pâté. Devant tout le monde.",
+        "> Tu connais la fin ?",
+        "Depuis le début. (Il écarte deux doigts. À peine.) Trois mots. Vingt-huit ans d'attente, et TROIS MOTS ! On va me jeter des cornichons.",
+        "> Alors, il faut soigner la chute.",
+        "Voilà. Moi, je n'en ai jamais fait. Au Massif-Centrale, il y a un spécialiste : Chat-Pitre. Il paraît qu'il en fait douze par jour.",
+        "> J'y vais. Garde-moi une place.",
+        "> Commence sans… Non. Oublie."
+      ],
+      "tot": "Trop tôt. (Il n'ajoute rien. Ça lui coûte.)",
+      "encours": "Trois mots. J'ai essayé d'en ajouter un. Ça faisait tartine.",
+      "etapes": [
+        { "faire": "parler chat-pitre", "texte": "Au Massif-Centrale, demander à Chat-Pitre, à la Centrale-à-Chats, comment on soigne une chute. Bien regarder, et au bon moment : il y tient.",
+          "dit": [
+            "Regarde ! Regarde ! (Il marche sur une rambarde, sur une seule patte. Il tombe.) T'as vu ma chute ?",
+            ">! Pardon, j'ai cligné des yeux. | T'as pas regardé au bon moment ! (Il remonte. Il retombe.) Et celle-là ? | (Ne plus cligner.)",
+            "> Superbe. C'est quoi, ton secret ?",
+            "Faut pas prévenir. Faut que ce soit court : si tu tombes trop longtemps, les gens rentrent chez eux. Et surtout, faut que quelqu'un regarde.",
+            "> Et si personne ne regarde ?",
+            "Ben, tu tombes pareil. Mais là, ça fait juste mal. (Il se lèche le genou.)",
+            "> (Retenir ça. Tout ça.)"
+          ] },
+        { "faire": "rapporter point-de-suspension x3 a henri-yettes", "texte": "Au Massif-Centrale, le Rond-Point-Virgule sème ses points de suspension. En porter trois à Henri Yettes, aux Halles-Truistes : il lui faut un point final, et ça ne se trouve pas tout fait.",
+          "attend": "Un point. Il me faut UN point ! J'ai fouillé toute la boutique, et je n'ai que des… des… (Il te les montre du doigt. Il y en a trois.)",
+          "dit": [
+            "Des points de SUSPENSION ? Mais j'en ai plein la boutique… C'est un point final, qu'il me faut !",
+            "> Ceux-là sont neufs. Enlèves-en deux.",
+            "(Il en retire un. Il hésite. Il retire l'autre. Il regarde ce qui reste, au creux de sa main.) … C'est tout petit.",
+            "> Une bonne chute, c'est court. Chat-Pitre est formel.",
+            "(Il referme la main dessus.) Et s'ils s'en vont juste avant ? Ils s'en vont toujours juste avant.",
+            "> On regardera. Promis."
+          ] },
+        { "faire": "duel", "texte": "Affronter Henri Yettes une dernière fois, aux Halles-Truistes. Son Grand Plateau brûle tout à trois cases, et la fumée le soigne tant qu'il y reste. Le pousser dehors, ou filer à reculons : là, c'est permis.",
+          "dit": [
+            "(Il a posé sa tartine.) Le Grand Plateau, ça ne se sert pas à une personne : c'est pour toute une tablée. Tiens-toi bien. Si je gagne, j'ouvre une dernière parenthèse. Si tu gagnes, je ferme.",
+            "> On ferme. En garde !",
+            "> Laisse ouvert encore un peu."
+          ] }
+      ],
+      "rendue": [
+        "(Toute la ville entre aux Halles. À reculons : l'habitude. Au fond, Panurge s'assied. Alors, tout le monde s'assied. Au premier rang, sur la chaise vide, il y a un cocottier.) Vous… vous RESTEZ ?",
+        "> On reste. Vas-y.",
+        "Alors, ce matin-là, je me lève (la veille, un pâté, un pâté pour deux, et lui, il me dit… (Il tartine.) C'est vrai. J'abrège. (Il a vu le cocottier. Le cocottier a dix orteils.) … Où en étais-je ?",
+        "> « À LA MOUTARDE ! » (Toute la salle l'a dit.)",
+        "… À la moutarde. (Il ouvre le pot. Poc.) Alors, il revient. Il s'assied à sa place. Et il me demande : « Il reste du pâté ? »",
+        "> Et alors ?",
+        "(Il t'emprunte le couteau. Il coupe une tranche. Il la pose devant le cocottier. Il regarde la salle : personne n'est parti.) Il en reste.))))))",
+        "> (Écouter les parenthèses se fermer, une par une.)",
+        "(Un silence. Personne n'a cligné des yeux. Même pas Sam Endort. Au premier rang, on entend mâcher un cocottier. Et puis, une petite voix, dans les palmes : « … Une autre ! »)",
+        "> « UNE AUTRE ! » (Toute la salle l'a dit.)",
+        "Une autre ? (Il regarde les chaises. Elles sont toutes prises.) Eh bien… demain matin, je me lève (",
+        "> (Rester.)"
+      ],
+      "ensuite": "Alors, ce matin, je me lève (la veille, j'avais très bien dormi). Voilà. … Quel cocottier ? Il n'y avait personne ! Il revient dimanche. Assieds-toi. Non, pas le tabouret : la chaise.",
+      "gagne": { "titre": "Jamais en reste" }
+    }
+  ],
+  "panoplies": {
+    "50": {
+      "nom": "Panoplie de la Parenthèse",
+      "couleurs": ["#8C3B3B", "#EBD3AE"],
+      "profil": "levure3 remontant2",
+      "texte": "On l'ouvre le matin. Personne n'est resté assez tard pour la voir fermée.",
+      "pieces": {
+        "toque": "Toque-show | toque rayures ruban, change coup-de-saucisson rayon+1 force+10 | Une toque, un public, et c'est parti. Le public aussi, d'ailleurs.",
+        "tablier": "Blouse à tiroirs | blouse carreaux bouton | Dans chaque tiroir, une histoire. Dans chaque histoire, un tiroir.",
+        "ceinture": "Ceinture Boucle-la | ceinture uni medaillon | Un cran pour se taire. Henri Yettes le cherche encore.",
+        "sabots": "Sabots à reculons | sabots uni bouton, change jambondissement rayon+1 | Pour écouter poliment, en s'éloignant."
+      }
+    },
+    "150": {
+      "nom": "Panoplie du Reviens-y",
+      "couleurs": ["#6E6578", "#D8A23A"],
+      "profil": "levure3 remontant1 victuailles1",
+      "texte": "Cousue pour aller chercher quelqu'un. En vingt-huit ans, elle n'a pas passé la porte.",
+      "pieces": {
+        "toque": "Casque à point | casque uni epingle, change fumee-sacree relance-1 | Saignant, il prend l'eau. À point, il prend les coups.",
+        "tablier": "Plastron Pâté-de-foi | plastron broderie medaillon, change pate-en-croute cm-1 | Il y croit dur comme croûte. Ça tient chaud.",
+        "ceinture": "Cordon de rappel | cordon rayures grelot, change rillettes-reconfortantes relance-1 | On tire dessus, et quelqu'un revient. Des fois, c'est long.",
+        "sabots": "Souliers aller-retour | souliers vichy ruban, change jambondissement cm-1 | Henri Yettes insiste sur le retour."
+      }
+    }
+  },
+  "outil": {
+    "nom": "Le Fil de l'Histoire",
+    "famille": "couteau",
+    "allure": "couteau uni ruban",
+    "couleurs": ["#C9CED6", "#8C3B3B"],
+    "profil": "levure3 remontant1",
+    "texte": "Henri Yettes l'a cherché partout. Il était sur la lame.",
+    "coup": "Rentrer dans le lard | Droit au but, et sans digression.",
+    "change": "fumoir cm-1 force+10"
+  },
+  "nouveaux": [
+    "medaille | Médaille du porc-parole | levure2 remontant1, allure medaille ruban, change fumoir rayon+1 | Tu as porté la parole d'Henri Yettes. Entière. C'était lourd.",
+    "quete | Tartine jusqu'aux bords | pain-rond #E9C792 #B5654A | Il y a du pain, dessous. Il suffit de creuser.",
+    "quete | Fin de rechange | parchemin #F4E9CF #6FA35B | « Et ils vécurent heureux. » Taille unique. Va avec tout.",
+    "quete | Couteau sans fil | tole #C9CED6 #8C3B3B | Un modèle sans fil. Ça ne coupe jamais.",
+    "quete | Miette de la veille | miettes #C98A3E #8C3B3B | De la veille, sûrement. Reste à savoir laquelle.",
+    "quete | Pot de la fin | confiture-pot #D9A41E #6B4A1E | De la moutarde. En vingt-huit ans, elle n'est montée au nez de personne."
+  ]
+}

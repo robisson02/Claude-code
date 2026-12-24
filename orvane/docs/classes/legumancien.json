@@ -14,12 +14,12 @@
         "> Et s'il ne sort pas ?",
         "C'est que quelqu'un est assis dessus. Et au début, un seul légume dehors à la fois : le suivant attend son tour, sous la terre. C'est très bien élevé, un légume.",
         "> Et si je me plante ?",
-        "Mais c'est le principe ! (Elle est ravie.) Fais-m'en pousser trois. Et si jamais ils te disent quelque chose… tu me raconteras ?",
+        "Mais c'est le principe ! Fais-m'en pousser trois. Et si jamais ils te disent quelque chose… tu me raconteras ?",
         "> Je vais me planter trois fois !",
         "> Je repasserai à l'heure de la soupe."
       ],
       "tot": "C'est encore un peu vert. … Pas vous ! (C'était pour le radis.)",
-      "encours": "Alors ? (Elle attend ta réponse. Elle attend encore. Elle est douée.) Prends ton temps. J'ai l'habitude.",
+      "encours": "(Elle attend ta réponse. Elle attend encore. Elle est douée.) Prends ton temps. J'ai l'habitude.",
       "etapes": [
         { "faire": "geste x3", "texte": "Faire sortir de terre trois légumes en combat. Sème sur une case libre, tout près de l'ennemi : au tour suivant, un Radis furieux y pousse. Il a très faim." },
         {
@@ -29,7 +29,7 @@
             "Trois ! (Elle ouvre un carnet gros comme une souche : « Ce qu'ils m'ont dit ».) Et alors… ils t'ont dit quelque chose ?",
             "> « Grrr. »",
             ">! Rien du tout. | Rien ? Vraiment rien ? (Elle repose son crayon.) … Cherche bien. | Attends. Si. Il y a eu un bruit.",
-            "« Grrr » ! (Elle l'écrit. Elle le souligne deux fois. La page était toute propre.) C'est un bon début.",
+            "« Grrr » ! (Elle l'écrit, et le souligne deux fois. La page était toute propre.) C'est un bon début.",
             "> Tu notes tout ce qu'ils disent ?",
             "Tout. (Elle referme le carnet un peu vite.) Dis-moi… à l'Arène-Claude, Gontran Chelard demande pardon au pain avant de le couper. Va donc voir si le pain lui répond. C'est par curiosité.",
             "> Je lui demande. Au pain aussi."
@@ -37,7 +37,7 @@
         },
         {
           "faire": "parler gontran-chelard",
-          "texte": "À l'Arène-Claude, demander à Gontran Chelard si le pain lui répond. Attendre qu'il ait posé son couteau.",
+          "texte": "À Grand-Étal, trouver Gontran Chelard, à l'Arène-Claude, et lui demander si le pain lui répond. Attendre qu'il ait posé son couteau.",
           "dit": [
             "Pardon. (C'était pour la miche.) … Oh, pardon ! (C'était pour toi.) S'il me RÉPOND, le pain ? Non. Jamais. (Sa lèvre tremble.) Tu crois qu'il m'en veut ?",
             ">! Un peu, oui. | (Il s'assied. Le banc craque.) Pardon. (C'était pour le banc.) | Non ! Pas du tout ! Regarde-le.",
@@ -72,7 +72,7 @@
       "resume": "Rita Touille a une amie à qui les légumes ne répondent pas. C'est une amie. Ce n'est pas elle. Deux personnes, en Orvane, savent se faire répondre : l'une crie, l'autre chuchote.",
       "offre": [
         "> Tu as l'air ailleurs.",
-        "J'ai une amie. (Elle arrose ses sabots. Elle ne s'en aperçoit pas.) Elle dit bonjour à ses légumes, tous les matins, et ils ne répondent pas. C'est curieux, hein ? Moi, ça ne m'est jamais arrivé.",
+        "J'ai une amie. (Elle arrose ses sabots sans s'en apercevoir.) Elle a dit onze mille fois bonjour à son radis, et il n'a jamais répondu. C'est curieux, hein ? Moi, ça ne m'est jamais arrivé.",
         "> Et comment s'appelle ton amie ?",
         "Elle s'appelle… (Elle regarde autour d'elle.) Arrosoir. Madame Arrosoir.",
         "> Comme ton arrosoir ?",
@@ -87,7 +87,7 @@
           "faire": "parler corinne-debrume",
           "texte": "À la Pointe-de-Brie, trouver Corinne Debrume, au Cap de Bonne-Pitance. On l'entend avant de la voir.",
           "dit": [
-            "BONJOUR ! (Au large, un bateau s'arrête.) Si on me RÉPOND ? TOUJOURS ! TOUT LE MONDE !",
+            "BONJOUR ! (Tes sourcils changent de côté.) Si on me RÉPOND ? TOUJOURS ! TOUT LE MONDE !",
             "> Et qu'est-ce qu'on te répond ?",
             "« MOINS FORT ! » C'est gentil, hein ?",
             "> C'est pour une amie. À elle, on ne répond jamais.",
@@ -125,16 +125,20 @@
         "(Un long silence. Même pour elle.) … Rita Arrosoir. C'est comme ça qu'on s'est connues.",
         "> (Faire comme si.)"
       ],
-      "ensuite": "(Ses lèvres bougent. Tu te penches. Tu te penches encore.) … Bonjour. C'est bien mieux, tout bas. Le radis n'a rien dit contre."
+      "ensuite": [
+        "(Ses lèvres bougent. Tu te penches. Tu te penches encore.) … Bonjour. C'est bien mieux, tout bas. Le radis n'a rien dit contre.",
+        "> Il sert à quoi, le tablier de ton amie ?",
+        "À faire sortir deux légumes à la fois. Elle dit qu'à deux, on s'ennuie moins. (Elle regarde le radis.) … Enfin, il paraît."
+      ]
     },
     {
       "titre": "Faire chou blanc",
       "resume": "Au Marais-Chou, un maraîcher parle à ses légumes, et ils lui répondent tous. Rita Touille n'est pas jalouse. Elle voudrait seulement savoir s'il triche.",
       "offre": [
-        "> Comment va Madame Arrosoir ?",
+        "> Des nouvelles de Madame Arrosoir ?",
         "Qui ? … Ah ! Elle. (Elle murmure de mieux en mieux.) Elle a entendu parler d'Omar Aîcher, au Marais-Chou. Il paraît que ses légumes lui répondent. Tous.",
         "> Tu es jalouse ?",
-        "Pas du tout. (Elle taille un buisson. Il n'avait rien fait.) Le navet dit que si. Il n'est jamais d'accord.",
+        "Pas du tout. (Elle taille un buisson. Il n'avait rien fait.) Le navet dit que si. (Au navet :) Toi, on ne t'a rien demandé.",
         "> Et si j'allais voir ?",
         "Oh, si tu y tiens… (Elle t'a déjà préparé un casse-croûte.) Et demande-lui, pour un radis, combien de temps ça met à répondre. En général.",
         "> J'y vais. Pour le radis, bien sûr.",
@@ -147,11 +151,11 @@
           "faire": "parler omar-aicher",
           "texte": "Au Marais-Chou, trouver Omar Aîcher à Brumexelles. S'il parle à une courge, attendre qu'elle ait fini.",
           "dit": [
-            "(Il tient debout parce que son râteau tient debout.) Chut. La courge vient de s'endormir. Elle a parlé toute la nuit. Si on me répond ? J'ai un ami, ses légumes ne se taisent JAMAIS.",
+            "(Il tient debout parce que son râteau tient debout.) Chut. La courge vient de s'endormir. Trois jours pour répondre, et toute la nuit pour finir sa phrase. Si on me répond ? J'ai un ami, ses légumes ne se taisent JAMAIS.",
             "> Et qu'est-ce qu'ils lui disent ?",
             "« Arrose. » À minuit : « Arrose. » À trois heures : « Arrose. » Alors, il arrose. Il n'ose pas leur couper la parole. On leur coupe déjà tout le reste.",
             "> J'ai une amie. Elle, c'est le contraire.",
-            "Le SILENCE ? (Ses yeux brillent.) Dis-lui que mon ami échange ! Une nuit de silence contre un persil qui chante ! C'est quoi, comme légume ?",
+            "Le SILENCE ? Dis-lui que mon ami échange ! Une nuit de silence contre un persil qui chante ! C'est quoi, comme légume ?",
             "> Un radis. Onze mille bonjours, zéro réponse.",
             "Mais un radis, ça répond tout de suite ! (Il voit ta tête. Il ôte son chapeau.) Oh. Qu'elle se mette du chou-fleur sur les oreilles. Deux pétales de chaque côté. Quand on n'entend pas bien, ça aide.",
             "> (Repartir sans réveiller la courge.)"
@@ -169,7 +173,7 @@
             "> Avec ces oreilles en chou-fleur ? D'un boxeur.",
             "Et ils entendent bien, les boxeurs ?",
             "> Des cloches, surtout.",
-            "C'est déjà ça ! (Elle retrousse ses manches.) Bats-toi avec moi. … S'il te plaît.",
+            "C'est déjà ça ! Alors, bats-toi avec moi. … S'il te plaît.",
             "> Puisque c'est demandé poliment."
           ]
         },
@@ -188,7 +192,7 @@
         "> … C'était moi.",
         "(Le crayon s'arrête.) Ah. Et à part toi, tu as entendu quelque chose ?",
         "> Non. Rien.",
-        "Moi non plus. (C'est sorti tout seul. Un silence. Pas poli du tout, celui-là.) Aujourd'hui ! Je voulais dire : AUJOURD'HUI !",
+        "Moi non plus. (C'est sorti tout seul. Un silence, et pas poli du tout, celui-là.) Aujourd'hui ! Je voulais dire : AUJOURD'HUI !",
         "> Bien sûr. Aujourd'hui.",
         "(Vite, elle te tend une serpette.) Elle sonne quand on marche. Comme ça, ils t'entendent venir, et ils ont le temps de préparer quelque chose à dire.",
         "> (Repartir en sonnant un peu.)"
@@ -217,7 +221,7 @@
           "dit": [
             "MON AIL ? BIEN SÛR QU'IL PARLE ! (Il est à un doigt de ton nez. Il arrache une tête d'ail. « Aïe ! ») TU VOIS ? IL DIT SON NOM !",
             "> Gus… Je crois surtout qu'il a mal.",
-            "MAL ? (Il regarde son champ. Il compte les récoltes.) Moi qui croyais qu'il se présentait. À chaque fois, je répondais : « ENCHANTÉ ! »",
+            "MAL ? Moi qui croyais qu'il se présentait ! À chaque fois, je répondais : « ENCHANTÉ ! »",
             "> C'était très poli.",
             "(Il recule d'un pas. D'habitude, ce sont les autres.) Pardon, tout le monde. (Douze rangs se redressent.) Note ça aussi, tiens.",
             "> « Aïe. » Voilà, c'est noté."
@@ -259,7 +263,7 @@
         "Au cas où ce serait aujourd'hui.",
         "> Bonne nuit, la courge. (Attendre un peu.)"
       ],
-      "ensuite": "La courge n'a rien dit. J'ai traduit : « Rien. » (Elle n'en revient pas.) On a applaudi dix minutes ! Il paraît que c'est le meilleur discours depuis des années."
+      "ensuite": "La courge n'a rien dit. J'ai traduit : « Rien. » On a applaudi dix minutes ! Il paraît que c'est le meilleur discours depuis des années."
     },
     {
       "titre": "Silence radis",
@@ -270,13 +274,13 @@
         "> Et alors ?",
         "Sur des LÉGUMES ? Je n'ai crié qu'une fois dans ma vie. C'était le prénom d'un poireau. J'en rêve encore.",
         "> Il t'en a voulu ?",
-        "Il ne m'en a jamais parlé. (Elle s'entend.) Évidemment. J'ai bien réfléchi : partout, les légumes parlent. C'est moi qui entends mal. Je suis dure de la feuille.",
+        "Il ne m'en a jamais parlé. … Évidemment. J'ai bien réfléchi : partout, les légumes parlent. C'est moi qui entends mal. Je suis dure de la feuille.",
         "> Alors, commençons par tes oreilles.",
         "Au Mont-Saint-Miche, Sœur Tympan n'entend rien du tout, et elle s'en sort à merveille. Va lui demander comment elle fait.",
         "> J'y vais ! Et je lui demande comment on crie.",
         "> (Dire « plus tard ». Tout bas.)"
       ],
-      "tot": "On ne fait pas pousser un poireau en tirant dessus. (Un temps.) Ce n'est pas lui qui le dit. C'est moi.",
+      "tot": "On ne fait pas pousser un poireau en tirant dessus. … Ce n'est pas lui qui le dit. C'est moi.",
       "encours": "(Elle prend une grande inspiration.) … debout. (Un brin d'herbe penche.) Tu as vu ? J'ai failli réveiller quelqu'un.",
       "etapes": [
         {
@@ -287,7 +291,7 @@
             "> COMMENT FAIS-TU POUR ENTENDRE ?",
             "Pour ATTENDRE ? On s'assied, mon pauvre chou ! Et on prend un tricot.",
             "> C'EST POUR UNE AMIE !",
-            "De la MIE ? J'en ai ! (Elle ôte celle de son oreille gauche. Elle te la donne.) Elle est d'hier, mais elle est bien tassée.",
+            "De la MIE ? J'en ai ! (Elle ôte celle de son oreille gauche, et te la donne.) Elle est d'hier, mais elle est bien tassée.",
             "> Merci. Et là, tu m'entends ?",
             "Très bien ! C'est beaucoup moins drôle. … Quand je n'entends pas, je fais répéter. Une fois, deux fois. La troisième, je n'ose plus. Alors, je souris, et je dis : « Mardi ! »",
             "> Et pour crier sans gronder ?",
@@ -297,7 +301,7 @@
         },
         {
           "faire": ["rapporter cornet-acoustique a rita-touille", "rapporter loupi-lotte x5 a rita-touille"],
-          "texte": "Prendre cinq loupi-lottes aux Vite-lottes des Patacombes : tout un potager doit trouver la sortie, dans le noir. Puis porter le cornet à Rita Touille, au Square des Racines Carrées.",
+          "texte": "Prendre cinq loupi-lottes aux Vite-lottes des Patacombes : tout un potager doit trouver la sortie, dans le noir. Puis les porter à Rita Touille, au Square des Racines Carrées, avec le cornet.",
           "attend": "Il me faut cinq loupi-lottes. Sous la terre, il fait noir. S'ils se cognent en sortant, ce sera ma faute.",
           "dit": [
             "(Elle plante les lumières au bout des rangs. Elle met le cornet à son oreille.) J'entends quelque chose ! Ah. Non. C'est de la friture.",
@@ -349,7 +353,7 @@
       "texte": "On y range ses gants, ses graines, et ce qu'on ne dit à personne.",
       "pieces": {
         "toque": "Chapeau bas | chapeau epis ruban, change semis tour+1 | On le lève devant chaque rang. Il y a quarante rangs.",
-        "tablier": "Tablier de Madame Arrosoir | tablier broderie bouton | Quelqu'un a brodé « Rita » dessus. C'est une autre Rita.",
+        "tablier": { "nom": "Tablier de Madame Arrosoir", "allure": "tablier broderie bouton", "plus": "commis", "texte": "Quelqu'un a brodé « Rita » dessus. C'est une autre Rita." },
         "ceinture": "Ceinture de haricots verts | ceinture uni epingle | Dix haricots, dix crans. Au dernier, c'est la fin.",
         "sabots": "Bottes de radis | bottes pois fleur, change repiquage cm-1 | Une botte à gauche, une botte à droite. Douze radis par pied."
       }
@@ -359,17 +363,17 @@
       "texte": "La tenue du dimanche. Une grosse légume ne sort jamais seule.",
       "pieces": {
         "toque": "Chouchou de la maîtresse | serre-tete uni fleur, change semis cm-1 | Un vrai chou, sur un ruban. Les autres élèves n'ont rien dit : ce sont des poireaux.",
-        "tablier": "Cœur de laitue | plastron ecailles medaillon, change bouillon-de-legumes cm-1 | On l'effeuille, on l'effeuille, et au bout, il y a toujours quelqu'un.",
-        "ceinture": "Grand Cordon du Poireau | cordon rayures medaillon, change chou-fleur-carnivore relance-1 | Décoration remise aux gens qui savent poireauter.",
-        "sabots": "Sabots-racines | sabots uni bouton, change citrouille-de-garde relance-1 | Ne pas rester trop longtemps au même endroit : ils s'attachent."
+        "tablier": { "nom": "Cœur de laitue", "allure": "plastron ecailles medaillon", "plus": "commis", "change": "bouillon-de-legumes cm-1", "texte": "On l'effeuille, on l'effeuille, et au bout, il y a toujours quelqu'un." },
+        "ceinture": "Grand Cordon du Poireau | cordon rayures medaillon, change chou-fleur-carnivore cm-1 relance-1 | Décoration remise aux gens qui savent poireauter.",
+        "sabots": "Sabots-racines | sabots uni bouton, change citrouille-de-garde cm-1 relance-1 | Ne pas rester trop longtemps au même endroit : ils s'attachent."
       }
     }
   },
   "outil": {
     "nom": "La Serpette à sonnettes", "famille": "serpette", "allure": "serpette uni grelot", "couleurs": ["#C9A24B", "#5B8C3E"], "profil": "levure3 ouverture1",
     "texte": "Elle sonne avant de couper. On a des manières, ou on n'en a pas.",
-    "coup": "Sonner les clochettes | Comme sonner les cloches à quelqu'un, en plus poli. Ça fait mal pareil.",
-    "change": "navet-en-cloche tour+1 force+10"
+    "coup": "Sonner les clochettes | Pas les cloches, quand même. On reste poli.",
+    "change": "navet-en-cloche rayon+1 force+15"
   },
 
   "nouveaux": [
