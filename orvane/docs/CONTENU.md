@@ -300,7 +300,7 @@ un bavardage : on pourrait la redemander.
   `"texte": 3` dans une étape pour reprendre la 3ᵉ phrase du casting, ou ta propre phrase.
 - **Les secondaires** : titre, donneur et résumé viennent du casting. Une à trois étapes. Varie : une enquête, un choix, un goût, une course ; pas trois
   fois « rapporte-moi des peaux ».
-- Autres champs : `resume` (deux phrases ; sinon celui du casting), `niveau`, `apres` (condition pour qu'elle se propose), `titre` et `donneur` (quête de ton cru).
+- Autres champs : `resume` (deux phrases ; sinon celui du casting), `niveau`, `apres` (condition pour qu'elle se propose ; avant, le donneur n'en parle pas), `titre` et `donneur` (quête de ton cru).
 - `gagne` : facultatif. `{ "objets": ["sand-wich x3"], "choix": ["cheche-midi", "palmier-d-or"], "titre": "Nez creux" }` ; `xp` et `ble` se comptent en monstres
   vaincus. Sans rien : le chapitre donne une pièce de panoplie au choix, une secondaire de quoi manger.
 
@@ -338,7 +338,7 @@ Plusieurs objectifs dans une étape : `"faire": ["tuer sucricate x2", "visiter d
 | un monstre | `faible`, `victuailles`, `degats`, `cm`, `pas`, `ouverture`, `rideau`, `fauxFuyant`, `rayon`, `commis`, `conservation {"F": 20, "E": -20}`, `xp`, `ble`, `role`, `comportement`, `element`, `famille`, `taille`, `butin ["objet 20% x1-2"]` |
 | une pièce, un objet | la forme longue `{ "allure": …, "texte": …, "profil": …, "niveau": …, "prix": …, "plus": …, "couleurs": […] }` à la place de la ligne |
 | le donjon | `groupes` : trois salles, chacune quatre listes de monstres (pour 1, 2, 3 et 4 artisans) |
-| la zone | `liberee`, `musique`, `flancs` (matière des bords), `meteo` (fréquence de 0 à 1), `sbires` (trois), `envahies` (cartes tenues par les Enseignes), `groupes ["a + b x2 3 brigade 2"]` (poids 3, dès 2 artisans), `recoltes ["champ-de-seigle 2"]` (densité), `decors {"id": {"densite": 0.4}}` |
+| la zone | `liberee`, `musique`, `flancs` (matière des bords), `meteo` (fréquence de 0 à 1), `sbires` (trois), `envahies` (cartes tenues par les Enseignes), `groupes ["a + b x2 3 brigade 2"]` (poids 3, dès 2 artisans), `niveauxCartes {"voie-lactee": "1-3"}` (niveau des groupes d'une carte ; d'ordinaire, il monte du village au donjon), `recoltes ["champ-de-seigle 2"]` (densité), `decors {"id": {"densite": 0.4}}` |
 
 `victuailles`, `degats`, `ouverture`, `rideau`, `fauxFuyant`, `xp` et `ble` sont des **multiples** d'un monstre normal du niveau : 1 = normal.
 

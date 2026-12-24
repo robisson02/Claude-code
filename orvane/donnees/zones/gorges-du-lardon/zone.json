@@ -1,0 +1,196 @@
+{
+  "id": "gorges-du-lardon",
+  "nom": "Les Gorges du Lardon",
+  "sousTitre": "Une falaise rayée, un torrent qui bout, un écho qui parle la bouche pleine",
+  "niveaux": [76, 82],
+  "bloc": [2, 0],
+  "biome": {
+    "palette": {
+      "dominante": "#9A3F35",
+      "appui": "#F3DFC6",
+      "accent": "#6F8F3C",
+      "ciel": ["#7E9FB0", "#F2C89A"],
+      "ombre": "#3E1F22"
+    },
+    "sols": {
+      "base": "gorges-du-lardon-lard",
+      "secondaires": ["gorges-du-lardon-sciure"],
+      "chemin": "gorges-du-lardon-rondelles",
+      "eau": "gorges-du-lardon-bouillon"
+    },
+    "flancs": "gorges-du-lardon-lard",
+    "decors": [
+      { "id": "gorges-du-lardon-lard-doise", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 1.6 },
+      { "id": "gorges-du-lardon-lard-buste", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.2 },
+      { "id": "gorges-du-lardon-cornichactus", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.9 },
+      { "id": "gorges-du-lardon-poivre-a-terre", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
+      { "id": "gorges-du-lardon-ficelle-du-vent", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.6 },
+      { "id": "gorges-du-lardon-maison-a-porc-he", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.5 },
+      { "id": "gorges-du-lardon-seche-saucisses", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.5 },
+      { "id": "gorges-du-lardon-porte-des-galeries", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.7 },
+      { "id": "gorges-du-lardon-pont-de-saucisson", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 2.4 }
+    ],
+    "lumiere": { "jour": "#FFEEDE", "soir": "#FFB98A", "nuit": "#8C86B8" },
+    "style": "canyon",
+    "meteo": { "type": "cendres", "frequence": 0.25 }
+  },
+  "cartes": [
+    {
+      "id": "gorges-du-lardon.court-bouillon",
+      "nom": "Le Court-Bouillon",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["riviere-NS", "rochers"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "La crème des Monts d'Or y tombe dans un torrent si court qu'il bout avant d'arriver : ça fait un velouté."
+    },
+    {
+      "id": "gorges-du-lardon.gorge-deployee",
+      "nom": "La Gorge-Déployée",
+      "pos": [1, 0],
+      "role": "sauvage",
+      "traits": ["gouffre", "falaise-N"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "On y rit plus fort qu'ailleurs, parce que l'écho rit avec vous, toujours une demi-seconde trop tard."
+    },
+    {
+      "id": "gorges-du-lardon.grand-baconyon",
+      "nom": "Le Grand Baconyon",
+      "pos": [2, 0],
+      "role": "sauvage",
+      "traits": ["falaise-N", "falaise-S"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Mille mètres de strates, une tranche par siècle : les savants y lisent l'histoire du pays, des années maigres aux années grasses."
+    },
+    {
+      "id": "gorges-du-lardon.pont-de-saucisson",
+      "nom": "Le Pont de Saucisson",
+      "pos": [0, 1],
+      "role": "remarquable",
+      "traits": ["riviere-NS", "pont", "chemin-EO"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Un pont tout en rondelles au-dessus du bouillon : il tient depuis cent ans, à condition de ne pas traverser à midi."
+    },
+    {
+      "id": "gorges-du-lardon.bourg-en-graisse",
+      "nom": "Bourg-en-Graisse",
+      "pos": [1, 1],
+      "role": "village",
+      "traits": ["place", "etals", "croisement"],
+      "texte": "Des maisons creusées dans la falaise, des saucissons aux fenêtres : ici, on étend le dîner à côté des chaussettes."
+    },
+    {
+      "id": "gorges-du-lardon.vallee-de-la-mort-adelle",
+      "nom": "La Vallée de la Mort-Adelle",
+      "pos": [2, 1],
+      "role": "sauvage",
+      "traits": ["rochers", "chemin-NS"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "Un nom qui fait trembler, et pourtant : personne n'en est jamais revenu le ventre vide."
+    },
+    {
+      "id": "gorges-du-lardon.brouil-lard",
+      "nom": "Le Brouil-Lard",
+      "pos": [0, 2],
+      "role": "sauvage",
+      "traits": ["riviere-NS", "rochers"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Le torrent y finit en vapeur, et les fumoirs font le reste : on n'y voit rien, mais on sait ce qu'on mange ce soir."
+    },
+    {
+      "id": "gorges-du-lardon.farce-west",
+      "nom": "Le Farce-West",
+      "pos": [1, 2],
+      "role": "sauvage",
+      "traits": ["chemin-NS", "ruines", "etals"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Une rue, un saloir aux portes battantes et beaucoup de poussière : ici, les comptes se règlent au cornichon, à midi pile."
+    },
+    {
+      "id": "gorges-du-lardon.coupe-gorge",
+      "nom": "Le Coupe-Gorge",
+      "pos": [2, 2],
+      "role": "entree-donjon",
+      "traits": ["grotte", "falaise-N"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "Un raccourci où plus rien ne dépasse, ni un caillou ni une moustache : la Net-Taupe est déjà passée."
+    }
+  ],
+  "passages": [],
+  "monstres": ["rosette-roquette", "andouille-fripouille", "jambon-dissant", "coyotelette", "boudin-constrictor"],
+  "rares": ["condor-bleu"],
+  "groupes": [
+    { "composition": ["jambon-dissant", "coyotelette"], "poids": 3 },
+    { "composition": ["andouille-fripouille", "boudin-constrictor"], "poids": 3 },
+    { "composition": ["rosette-roquette", "rosette-roquette"], "poids": 3 },
+    { "composition": ["rosette-roquette", "andouille-fripouille", "boudin-constrictor"], "poids": 3 },
+    { "composition": ["jambon-dissant", "jambon-dissant"], "poids": 3 },
+    { "composition": ["coyotelette", "coyotelette"], "poids": 3 },
+    {
+      "composition": ["andouille-fripouille", "jambon-dissant", "boudin-constrictor", "boudin-constrictor"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    { "composition": ["rosette-roquette", "rosette-roquette", "andouille-fripouille", "coyotelette"], "poids": 3, "brigadeMin": 2 },
+    {
+      "composition": ["andouille-fripouille", "coyotelette", "boudin-constrictor", "boudin-constrictor"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["rosette-roquette", "jambon-dissant", "jambon-dissant", "jambon-dissant", "coyotelette"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": [
+        "andouille-fripouille",
+        "andouille-fripouille",
+        "andouille-fripouille",
+        "andouille-fripouille",
+        "coyotelette"
+      ],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": [
+        "rosette-roquette",
+        "rosette-roquette",
+        "rosette-roquette",
+        "coyotelette",
+        "boudin-constrictor",
+        "boudin-constrictor"
+      ],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    {
+      "composition": [
+        "jambon-dissant",
+        "jambon-dissant",
+        "jambon-dissant",
+        "coyotelette",
+        "boudin-constrictor",
+        "boudin-constrictor"
+      ],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "chene-alimentaire", "densite": 3 },
+    { "ressource": "remous-de-carpe-accio", "densite": 3 },
+    { "ressource": "saloir-des-quatre-salaisons", "densite": 3 },
+    { "ressource": "genevrier-de-cheval", "densite": 3 },
+    { "ressource": "champ-de-seigle", "densite": 1.5 },
+    { "ressource": "pied-de-laurier", "densite": 0.5 },
+    { "ressource": "banc-de-truites", "densite": 0.5 },
+    { "ressource": "veine-de-craie", "densite": 0.5 },
+    { "ressource": "chene-liege", "densite": 0.5 }
+  ],
+  "donjons": ["galeries-taupinieres"],
+  "musique": "pays-sauvage",
+  "texteArrivee": "Des falaises rayées comme une tranche de lard, du ciel jusqu'au bouillon. Tu cries « Bonjour ! ». L'écho finit sa bouchée, puis répond. Quelque chose te gêne. Pas un caillou ne dépasse. On dirait que quelqu'un est passé avec une règle.",
+  "texteLiberee": "Les galeries sont rebouchées, et tout ce qui dépassait a retrouvé sa place : les balcons, les jambons, les moustaches. Le soir, Bourg-en-Graisse dresse une planche longue comme la rue, et l'écho demande s'il reste des cornichons."
+}

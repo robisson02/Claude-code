@@ -1,6 +1,6 @@
 // La zone elle-même : biome, cartes, liaisons, donjons, succès.
 import { creerAlea } from '../../src/noyau/alea';
-import type { Bord } from '../../src/types/commun';
+import type { Bord, Plage } from '../../src/types/commun';
 import type { BiomeDef, CarteDef, DonjonDef, MonstreDef, PassageDef, SuccesDef, TypeMeteo, ZoneDef } from '../../src/types/contenu';
 import { BLE } from '../courbes';
 import { MOYENS } from '../lib/catalogue';
@@ -48,16 +48,26 @@ function biome(a: Atelier): BiomeDef {
 const GROUPES: Record<string, [number, number]> = { sauvage: [2, 4], 'entree-donjon': [1, 2], remarquable: [1, 3] };
 const OPPOSE: Record<Bord, Bord> = { N: 'S', S: 'N', E: 'O', O: 'E' };
 
+/** « 1-3 » : les niveaux des groupes d'une carte, dans ceux de la zone. */
+function lireNiveaux(a: Atelier, brut: string, champ: string): Plage {
+  const m = /^(\d+)\s*-\s*(\d+)$/.exec(brut.trim()), n: Plage = m ? [Number(m[1]), Number(m[2])] : [a.n0, a.n1];
+  if (!m || n[0] > n[1]) a.carnet.faute(champ, `niveaux illisibles : « ${brut} »`, 'Écris « 1-3 » : du plus bas au plus haut.');
+  else if (n[0] < a.n0 || n[1] > a.n1) a.carnet.faute(champ, `« ${brut} » sort des niveaux de la zone`, `Reste entre ${a.n0} et ${a.n1}.`);
+  return n;
+}
+
 function cartes(a: Atelier): CarteDef[] {
   const combat = a.adversaires.length > 0, sauvages = (a.k.cartes ?? []).filter(c => c.role === 'sauvage'), porte = (a.k.cartes ?? []).find(c => c.id === a.donjons[0]?.carte), loin = (c: { pos?: [number, number] | null }) => (c.pos && porte?.pos ? Math.abs(c.pos[0] - porte.pos[0]) + Math.abs(c.pos[1] - porte.pos[1]) : 9);
   // Les Enseignes campent sur une carte, à côté de leur donjon.
   const envahies = new Set((a.f.envahies ?? []).map((c, i) => idCarte(a, c, `envahies[${i}]`)));
   if (!a.f.envahies && combat && a.donjons.length && a.chapitre > 2) { const c = [...sauvages].sort((x, y) => loin(x) - loin(y))[0]; if (c) envahies.add(c.id); }
+  const niveaux = new Map(Object.entries(a.f.niveauxCartes ?? {}).map(([c, brut]): [string, Plage] => [idCarte(a, c, 'niveauxCartes'), lireNiveaux(a, brut, `niveauxCartes.${c}`)]));
   const l = (a.k.cartes ?? []).map((c): CarteDef => {
-    const n = combat ? GROUPES[c.role ?? ''] : undefined;
+    const n = combat ? GROUPES[c.role ?? ''] : undefined, siens = niveaux.get(c.id);
+    if (siens && !n) a.carnet.faute(`niveauxCartes.${c.id.split('.').at(-1)}`, `« ${c.nom} » n'a pas de groupes de monstres`, 'Retire cette ligne.');
     return {
       id: c.id, nom: insecables(c.nom), pos: a.bloc ? c.pos ?? null : null, role: (c.role ?? 'sauvage') as CarteDef['role'], traits: c.traits ?? [],
-      ...(n ? { groupes: { nombre: n, ...(envahies.has(c.id) ? { envahie: true } : {}) } } : {}), ...(c.texte ? { texte: insecables(c.texte) } : {})
+      ...(n ? { groupes: { nombre: n, ...(envahies.has(c.id) ? { envahie: true } : {}), ...(siens ? { niveaux: siens } : {}) } } : {}), ...(c.texte ? { texte: insecables(c.texte) } : {})
     };
   });
   // « carte E carte » : deux cartes qui se touchent, quand la zone n'est pas sur la grande carte.

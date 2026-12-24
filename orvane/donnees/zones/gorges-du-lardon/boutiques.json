@@ -1,0 +1,25 @@
+[
+  {
+    "id": "gorges-du-lardon.etal",
+    "nom": "L'étal de Jean Bonneau",
+    "articles": [
+      { "objet": "pain-bis-repetita" },
+      { "objet": "pain-quotidien" },
+      { "objet": "veloute-de-velours" },
+      { "objet": "retour-au-four" },
+      { "objet": "pain-de-mie-di-pile" },
+      { "objet": "soupe-a-l-echo" },
+      { "objet": "petit-sale-aux-lentilles-de-vue" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "gorges-du-lardon.guichet",
+    "nom": "Le guichet d'Andy Ouillette",
+    "articles": [{ "objet": "cle-de-sous-sol" }],
+    "rachete": ["ressource"]
+  }
+]

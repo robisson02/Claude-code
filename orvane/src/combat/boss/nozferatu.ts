@@ -16,20 +16,20 @@ import type { Case } from '../../types/commun';
 import { distance, meme } from '../base';
 import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
 import {
-  aEtat, arreter, artisans, autour, bonus, changerDeCamp, contient, debout, defi, horsJeu, interet, ligne, marche, meilleurChemin, memoireDe, milieu, parBrigade, part, plusProche, pourcent, retirerAnnonce, terrainEn, voisines
+  aEtat, arreter, artisans, autour, bonus, changerDeCamp, contient, debout, defi, horsJeu, interet, ligne, marche, meilleurChemin, memoireDe, milieu, part, plusProche, pourcent, retirerAnnonce, terrainEn, voisines
 } from './outils';
 
 const CARTON = 'carton-surprise', ZOMBISCUIT = 'zombiscuit';
 /** Volets de la salle, cases entre deux cordons, rayon autour du milieu, et CM pour en tirer un. */
-const VOLETS = { n: 4, ecart: 5, rayon: 7, cm: 2 };
+const VOLETS = { n: 4, ecart: 4, rayon: 5, cm: 2 };
 /** Ébloui : ce qu'il perd (en % de ses Victuailles), et manches avant qu'il puisse l'être encore. */
 const EBLOUI = { perte: 6, repos: 2 };
 /** Les coups reçus au soleil et les sorts Éclair, en %. */
 const EN_PLEIN = 150;
 /** Tours enfermé, sans personne à mordre, avant qu'il referme un volet. */
 const PATIENCE = 2;
-/** Victuailles d'un invendu, de 1 à 4 artisans : la moitié de celles du monstre. */
-const MOITIE = [0.23, 0.35, 0.43, 0.5] as const;
+/** Victuailles d'un invendu : la moitié de celles du monstre. */
+const MOITIE = 0.5;
 /** Une livraison une manche sur deux, à cette distance d'un artisan. */
 const LIVRAISON = { chaque: 2, de: 2, a: 3 };
 /** Ce que rapporte le contenu d'un carton : repas (artisan, puis boss) et ail en % de Victuailles, piment en % de dégâts et en tours. */
@@ -145,7 +145,7 @@ function relever(ctx: ContexteBoss): void {
   for (const r of m.retours.splice(0)) {
     actions.retirerCase(r.objet);
     if (auSoleil(ctx, r.case)) { actions.effet('grille', { vers: [r.case], texte: 'Grillé au soleil !' }); continue; }
-    const id = actions.invoquer(r.monstre, r.case, { nom: 'Invendu : ' + r.nom, victuailles: parBrigade(ctx, MOITIE) });
+    const id = actions.invoquer(r.monstre, r.case, { nom: 'Invendu : ' + r.nom, victuailles: MOITIE });
     if (id) { m.invendus.push(id); actions.effet('eclos-invendu', { vers: [r.case], texte: 'Remis en rayon !' }); }
   }
 }

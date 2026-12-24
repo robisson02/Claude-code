@@ -1,0 +1,419 @@
+[
+  {
+    "id": "oeuf-vraiment-dur",
+    "nom": "Œuf vraiment dur",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 51,
+    "prix": 85,
+    "texte": "Trois minutes : à la coque. Dix minutes : dur. Celui-ci est sur le feu depuis l'âge de pierre.",
+    "icone": { "forme": "oeuf", "couleurs": ["#A9A79B", "#6E7A52"] }
+  },
+  {
+    "id": "plume-flambee",
+    "nom": "Plume flambée",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 51,
+    "prix": 85,
+    "texte": "Idéale pour les lettres enflammées. Prévoir un seau.",
+    "icone": { "forme": "plume", "couleurs": ["#F06A22", "#7A1F12"] }
+  },
+  {
+    "id": "chair-de-poule",
+    "nom": "Chair de poule",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 51,
+    "prix": 85,
+    "texte": "Elle frissonne encore. Mets-lui un foulard.",
+    "icone": { "forme": "viande-tranche", "couleurs": ["#EBD2B4", "#C99D7C"] }
+  },
+  {
+    "id": "fil-de-la-conversation",
+    "nom": "Fil de la conversation",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 51,
+    "prix": 85,
+    "texte": "Tout le monde le perd. Toi, tu l'as dans la poche.",
+    "icone": { "forme": "ficelle", "couleurs": ["#C9A36B", "#B33A2B"] }
+  },
+  {
+    "id": "farce-fine",
+    "nom": "Farce fine",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 51,
+    "prix": 85,
+    "texte": "Si fine que personne ne l'a comprise.",
+    "icone": { "forme": "epices", "couleurs": ["#8A6B3C", "#6F8A3F"] }
+  },
+  {
+    "id": "article-de-l-oie",
+    "nom": "Article de l'oie",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 54,
+    "prix": 270,
+    "texte": "Article premier : l'oie a raison. Il n'y a pas d'article deux.",
+    "icone": { "forme": "plume", "couleurs": ["#FFF8E8", "#E0A93A"] }
+  },
+  {
+    "id": "langue-de-poche",
+    "nom": "Langue de poche",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 54,
+    "prix": 540,
+    "texte": "Toujours dans la poche. Souvent dans celle des autres.",
+    "icone": { "forme": "tentacule", "couleurs": ["#C4606A", "#8E2F42"] }
+  },
+  {
+    "id": "gardon-tres-calme",
+    "nom": "Gardon très calme",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 49,
+    "prix": 40,
+    "texte": "Il a vu l'hameçon. Il a vu la poêle. Il respire par le ventre.",
+    "icone": { "forme": "nageoire", "couleurs": ["#B9C4C8", "#E07B32"] }
+  },
+  {
+    "id": "baie-de-cane-berge",
+    "nom": "Baie de cane-berge",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 50,
+    "prix": 40,
+    "texte": "Une cane la couve depuis trois semaines. On n'ose pas lui dire.",
+    "icone": { "forme": "baies", "couleurs": ["#A3122B"] }
+  },
+  {
+    "id": "cone-inhoubliable",
+    "nom": "Cône inhoubliable",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 52,
+    "prix": 45,
+    "texte": "Tu t'en souviendras toute ta vie. De quoi, déjà ?",
+    "icone": { "forme": "houblon", "couleurs": ["#A9BF5A", "#6FA0C8"] }
+  },
+  {
+    "id": "buche-a-mi-temps",
+    "nom": "Bûche à mi-temps",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 53,
+    "prix": 45,
+    "texte": "Elle brûle le matin. L'après-midi, elle a piscine.",
+    "icone": { "forme": "buche", "couleurs": ["#EDE6D6", "#4A423B"] }
+  },
+  {
+    "id": "cle-de-cuisse",
+    "nom": "Clé de cuisse",
+    "type": "cle",
+    "niveau": 53,
+    "prix": 440,
+    "texte": "Un tour à gauche, un tour à droite. Ensuite, elle fait un très bon bouillon.",
+    "icone": { "forme": "cle", "couleurs": ["#E48A32", "#2F2B35"] }
+  },
+  {
+    "id": "crete-a-porter",
+    "nom": "Crête-à-Porter",
+    "type": "equipement",
+    "niveau": 53,
+    "prix": 1770,
+    "texte": "La mode de la saison : rouge, molle, et portée très haut.",
+    "icone": { "forme": "serre-tete", "couleurs": ["#7B5C86", "#E48A32"], "ornement": "plume" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "S": [22, 34], "remontant": [6, 8], "levure": [6, 8] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-haute-volaille",
+      "apparence": { "forme": "serre-tete", "couleurs": ["#7B5C86", "#E48A32"], "ornement": "plume" }
+    }
+  },
+  {
+    "id": "poule-over",
+    "nom": "Poule-Over",
+    "type": "equipement",
+    "niveau": 54,
+    "prix": 1810,
+    "texte": "Tricoté main. Il gratte, il est trop grand, et tu le garderas toute ta vie.",
+    "icone": { "forme": "gilet", "couleurs": ["#7B5C86", "#E48A32"], "motif": "losanges" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "S": [23, 35], "remontant": [6, 9], "victuailles": [56, 86] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-haute-volaille",
+      "apparence": { "forme": "gilet", "couleurs": ["#7B5C86", "#E48A32"], "motif": "losanges" }
+    }
+  },
+  {
+    "id": "coq-arde",
+    "nom": "Coq-Arde",
+    "type": "equipement",
+    "niveau": 52,
+    "prix": 1720,
+    "texte": "Pour avoir chanté juste, une fois, un mardi.",
+    "icone": { "forme": "medaille", "couleurs": ["#7B5C86", "#E48A32"], "ornement": "plume" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "S": [22, 33], "remontant": [5, 8], "coupDeMaitre": [1, 2] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-haute-volaille"
+    }
+  },
+  {
+    "id": "chevaliere-de-basse-cour",
+    "nom": "Chevalière de Basse-Cour",
+    "type": "equipement",
+    "niveau": 51,
+    "prix": 1680,
+    "texte": "Elle donne le droit de gratter la terre en public.",
+    "icone": { "forme": "bague", "couleurs": ["#7B5C86", "#E48A32"], "motif": "ecailles" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "S": [32, 49], "remontant": [5, 8] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-haute-volaille"
+    }
+  },
+  {
+    "id": "cordon-bleu-de-volaille",
+    "nom": "Cordon Bleu de Volaille",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 1640,
+    "texte": "Jambon, fromage, chapelure. Il tient la taille, et il tient au ventre.",
+    "icone": { "forme": "cordon", "couleurs": ["#7B5C86", "#E48A32"], "motif": "broderie" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "S": [21, 32], "remontant": [5, 8], "conservationS": [4, 5] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-haute-volaille",
+      "apparence": { "forme": "cordon", "couleurs": ["#7B5C86", "#E48A32"], "motif": "broderie" }
+    }
+  },
+  {
+    "id": "cuissardes-de-poulet",
+    "nom": "Cuissardes de Poulet",
+    "type": "equipement",
+    "niveau": 49,
+    "prix": 1600,
+    "texte": "Elles montent très haut, se retirent à deux mains, et se finissent avec les doigts.",
+    "icone": { "forme": "bottes", "couleurs": ["#7B5C86", "#E48A32"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "S": [21, 32], "remontant": [5, 8], "fauxFuyant": [3, 5] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-haute-volaille",
+      "apparence": { "forme": "bottes", "couleurs": ["#7B5C86", "#E48A32"] }
+    }
+  },
+  {
+    "id": "abat-jour-de-fete",
+    "nom": "Abat-Jour de Fête",
+    "type": "equipement",
+    "niveau": 54,
+    "prix": 2700,
+    "texte": "Dans chaque fête, à minuit, quelqu'un finit par le porter. Ce soir, c'est toi.",
+    "icone": { "forme": "chapeau", "couleurs": ["#5E7A34", "#D9A441"], "ornement": "grelot" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "E": [25, 38], "ouverture": [61, 94], "levure": [6, 9] },
+      "qualite": "boss",
+      "panoplie": "panoplie-grand-deballage",
+      "apparence": { "forme": "chapeau", "couleurs": ["#5E7A34", "#D9A441"], "ornement": "grelot" }
+    }
+  },
+  {
+    "id": "rideau-de-douche-froide",
+    "nom": "Rideau de Douche Froide",
+    "type": "equipement",
+    "niveau": 54,
+    "prix": 2700,
+    "texte": "Imperméable à tout, sauf aux remarques.",
+    "icone": { "forme": "cape", "couleurs": ["#5E7A34", "#D9A441"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "E": [25, 38], "ouverture": [61, 94], "victuailles": [61, 94] },
+      "qualite": "boss",
+      "panoplie": "panoplie-grand-deballage",
+      "apparence": { "forme": "cape", "couleurs": ["#5E7A34", "#D9A441"], "motif": "pois" }
+    }
+  },
+  {
+    "id": "cadre-superieur",
+    "nom": "Cadre Supérieur",
+    "type": "equipement",
+    "niveau": 54,
+    "prix": 2700,
+    "texte": "Il est vide. Il a beaucoup de réunions.",
+    "icone": { "forme": "medaille", "couleurs": ["#5E7A34", "#D9A441"], "ornement": "epingle" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "E": [25, 38], "ouverture": [61, 94], "coupDeMaitre": [2, 2] },
+      "qualite": "boss",
+      "panoplie": "panoplie-grand-deballage"
+    }
+  },
+  {
+    "id": "langue-de-belle-mere",
+    "nom": "Langue-de-Belle-Mère",
+    "type": "equipement",
+    "niveau": 54,
+    "prix": 2700,
+    "texte": "On souffle, elle se déroule sur six mètres. C'est la fête, surtout pour celui qui souffle.",
+    "icone": { "forme": "fouet", "couleurs": ["#5E7A34", "#D9A441"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "E": [37, 57], "ouverture": [61, 94] },
+      "qualite": "boss",
+      "panoplie": "panoplie-grand-deballage",
+      "apparence": { "forme": "fouet", "couleurs": ["#5E7A34", "#D9A441"] },
+      "outil": {
+        "famille": "fouet",
+        "attaque": {
+          "id": "langue-de-belle-mere.fin-de-la-fete",
+          "nom": "Fin de la fête",
+          "emplacement": 0,
+          "niveau": 54,
+          "element": "E",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "croix", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "E", "puissance": 1.8 }],
+          "texte": "Elle se déroule d'un coup, et ceux d'en face rentrent chez eux."
+        }
+      }
+    }
+  },
+  {
+    "id": "oeuf-a-la-coq",
+    "nom": "Œuf-à-la-Coq",
+    "type": "equipement",
+    "niveau": 51,
+    "prix": 1260,
+    "texte": "Ni l'œuf ni la poule : les deux. Il a gardé son coquetier, et il est de mauvaise humeur jusqu'à midi.",
+    "icone": { "forme": "mascotte", "couleurs": ["#E48A32", "#66783F"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "coupDeMaitre": [2, 3], "rideau": [3, 5] },
+      "qualite": "soigne",
+      "mascotte": { "dessin": "oeuf-a-la-coq" }
+    }
+  },
+  {
+    "id": "oeuf-de-la-ligne-de-depart",
+    "nom": "Œuf de la ligne de départ",
+    "texte": "Il en faut douze. Celui-ci a le trac.",
+    "type": "quete",
+    "niveau": 49,
+    "prix": 0,
+    "icone": { "forme": "oeuf", "couleurs": ["#F6E7CF", "#D98A3A"] }
+  },
+  {
+    "id": "rien-du-tout",
+    "nom": "Rien du tout",
+    "texte": "C'était écrit sur le coffre. C'est plié en quatre, et ça sent la vanille.",
+    "type": "quete",
+    "niveau": 51,
+    "prix": 0,
+    "icone": { "forme": "parchemin", "couleurs": ["#EFE3C2", "#6E7A52"] }
+  },
+  {
+    "id": "mouillette-de-secours",
+    "nom": "Mouillette de secours",
+    "texte": "À tremper dans un œuf, dans une soupe, ou dans un gros chagrin.",
+    "type": "consommable",
+    "niveau": 49,
+    "prix": 50,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#E48A32", "#7B5C86"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 87 }], "parCombat": 3 }
+  },
+  {
+    "id": "coup-de-pot-au-feu",
+    "nom": "Coup de pot-au-feu",
+    "texte": "Une chance sur deux d'y trouver un trèfle à quatre feuilles. Sinon, c'est du persil.",
+    "type": "consommable",
+    "niveau": 51,
+    "prix": 85,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#E48A32", "#7B5C86"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 368 }] }
+  },
+  {
+    "id": "omelette-sans-casser-d-oeufs",
+    "nom": "Omelette sans casser d'œufs",
+    "texte": "Personne ne sait comment c'est fait. Les œufs non plus : ils dorment.",
+    "type": "consommable",
+    "niveau": 53,
+    "prix": 175,
+    "icone": { "forme": "tarte", "couleurs": ["#E48A32", "#7B5C86"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "conservation", "valeur": 2, "minutes": 12 }] }
+  },
+  {
+    "id": "canard-de-bain-marie",
+    "nom": "Canard de bain-marie",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 1230,
+    "texte": "Une bouée. Elle flotte, elle couine, et elle tient au chaud.",
+    "icone": { "forme": "ceinture", "couleurs": ["#E48A32", "#7B5C86"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "C": [19, 29], "victuailles": [48, 73], "conservationC": [3, 5] },
+      "qualite": "soigne",
+      "apparence": { "forme": "ceinture", "couleurs": ["#E48A32", "#7B5C86"] }
+    }
+  },
+  {
+    "id": "pilon-de-poulet",
+    "nom": "Pilon de poulet",
+    "type": "equipement",
+    "niveau": 52,
+    "prix": 1290,
+    "texte": "On écrase avec le gros bout, on grignote par l'autre.",
+    "icone": { "forme": "pilon", "couleurs": ["#E48A32", "#7B5C86"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "T": [30, 46], "coupDeMaitre": [1, 2] },
+      "qualite": "soigne",
+      "apparence": { "forme": "pilon", "couleurs": ["#E48A32", "#7B5C86"] },
+      "outil": {
+        "famille": "pilon",
+        "attaque": {
+          "id": "pilon-de-poulet.coup-de-pilon",
+          "nom": "Coup de pilon",
+          "emplacement": 0,
+          "niveau": 52,
+          "element": "T",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "ligne",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "ligne", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 2.05 }],
+          "texte": "On écrase bien, jusqu'au fond."
+        }
+      }
+    }
+  }
+]

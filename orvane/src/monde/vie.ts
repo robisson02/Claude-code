@@ -40,13 +40,31 @@ const tailleBrigade = (compte: Compte): number => borne(systeme.brigade(compte).
 // Composer un groupe
 // ---------------------------------------------------------------------------------------------------------------------
 
-/** Le niveau visé sur une carte : bas près du village, haut près du donjon. */
-function niveauVise(n: Noeud, [min, max]: Plage): number {
+/** Combien de cartes on traverse depuis le village, par les bords d'abord, puis par les passages pour celles qu'aucun bord ne relie. */
+function marche(z: ZoneDef): Map<string, number> {
+  const village = z.cartes.find(c => c.role === 'village'), pas = new Map<string, number>(village ? [[village.id, 0]] : []);
+  for (const passages of [false, true]) for (let k = 0; k < z.cartes.length; k++) for (const [id, d] of [...pas]) {
+    if (d !== k) continue;
+    const { voisines, passages: l } = noeud(id);
+    for (const v of [...Object.values(voisines), ...(passages ? l.map(p => p.vers) : [])]) if (!pas.has(v) && z.cartes.some(c => c.id === v)) pas.set(v, k + 1);
+  }
+  return pas;
+}
+/** Où en est une carte dans sa zone, de 0 (au pied du village) à 1 (au pied du donjon). */
+function avancee(n: Noeud): number {
   const { cartes } = n.zone, village = cartes.find(c => c.role === 'village'), donjon = cartes.find(c => c.role === 'entree-donjon');
   const loin = (a: CarteDef | undefined): number | null => (a?.pos && n.def.pos ? Math.abs(a.pos[0] - n.def.pos[0]) + Math.abs(a.pos[1] - n.def.pos[1]) : null);
   const v = loin(village), d = loin(donjon);
-  const t = v !== null && d !== null ? (v + 0.5) / (v + d + 1) : v !== null ? Math.min(1, v / 4) : 0.5;
-  return min + (max - min) * borne(0.1 + 0.85 * t, 0, 1);
+  if (v !== null) return d !== null ? (v + 0.5) / (v + d + 1) : Math.min(1, v / 4);
+  // Sans place sur la grande carte : on compte les cartes à traverser
+  const pas = marche(n.zone), ici = pas.get(n.def.id);
+  return n.def === donjon ? 1 : ici === undefined ? 0.5 : Math.max(0, ici - 1) / Math.max(1, ...pas.values());
+}
+/** Le niveau visé par un groupe : n'importe où dans la plage de la carte si la fiche en donne une, sinon bas près du village et haut près du donjon. */
+function niveauVise(n: Noeud, [min, max]: Plage, alea: Alea): number {
+  if (n.def.groupes?.niveaux) return alea.entier(min, max);
+  const milieu = min + (max - min) * borne(0.1 + 0.85 * avancee(n), 0, 1);
+  return borne(Math.round(milieu + (alea.suivant() * 2 - 1) * Math.max(1, (max - min) * 0.18)), min, max);
 }
 const peutEtre = (m: MonstreDef, niveau: number, marge = 3): boolean => m.niveaux[0] - marge <= niveau && m.niveaux[1] + marge >= niveau;
 const monstresConnus = (ids: readonly string[]): MonstreDef[] => ids.filter(id => D.existe('monstre', id)).map(id => D.monstre(id));
@@ -89,15 +107,15 @@ const cle = (uid: string): { place: string; instant: number; brigade: number } =
 
 /** Le hasard part de la place et de l'instant seulement : quand la brigade change de taille, le même groupe grandit ou rétrécit. */
 function creerGroupe(n: Noeud, carte: CarteJouable, place: CarteJouable['groupes'][number], instant: number, brigade: number, o: { envahi: boolean; rare: boolean; depuis: number }): EtatGroupe | null {
-  const t = Math.floor(instant), alea = creerAlea(`groupe/${carte.id}/${place.uid}.${t}`), z = n.zone, bornes = z.niveaux;
+  const t = Math.floor(instant), alea = creerAlea(`groupe/${carte.id}/${place.uid}.${t}`), z = n.zone, bornes = n.def.groupes?.niveaux ?? z.niveaux;
   if (!bornes) return null;
-  const vise = borne(Math.round(niveauVise(n, bornes) + (alea.suivant() * 2 - 1) * Math.max(1, (bornes[1] - bornes[0]) * 0.18)), bornes[0], bornes[1]);
+  const vise = niveauVise(n, bornes, alea);
   const tombe = alea.chance(n.def.role === 'remarquable' ? VIE.rareRemarquable : VIE.rare), lequel = alea.choix(monstresConnus(z.rares)), rare = o.rare && tombe && !o.envahi && !!lequel;
   let fiches = composer(alea, z, vise, brigade, o.envahi);
   // Le rare prend la place d'un monstre du groupe ; devant un artisan seul, il vient seul
   if (rare) fiches = [lequel, ...(brigade === 1 ? [] : fiches.slice(1))];
   if (!fiches.length) return null;
-  const membres = fiches.map((m, k) => ({ monstre: m.id, niveau: borne(borne(vise + (rare && k === 0 ? 1 : alea.entier(-1, 1)), m.niveaux[0], m.niveaux[1]), 1, 200) }));
+  const membres = fiches.map((m, k) => ({ monstre: m.id, niveau: borne(borne(borne(vise + (rare && k === 0 ? 1 : alea.entier(-1, 1)), bornes[0], bornes[1]), m.niveaux[0], m.niveaux[1]), 1, 200) }));
   // Le chef d'abord : le rare, sinon le plus haut niveau
   if (!rare) membres.sort((a, b) => b.niveau - a.niveau);
   return { uid: `${place.uid}.${t}.${brigade}`, membres, case: [place.maison[0], place.maison[1]], depuis: Math.max(0, o.depuis), ...(rare ? { rare: true } : {}) };
@@ -129,11 +147,14 @@ export function groupesDe(compte: Compte, carte: CarteJouable): EtatGroupe[] {
     }
     monde.groupes[carte.id] = gardes;
   }
+  const [bas, haut] = def.groupes?.niveaux ?? zone.niveaux;
+  const connu = (m: EtatGroupe['membres'][number]): boolean => D.existe('monstre', m.monstre) && m.niveau === borne(borne(m.niveau, bas, haut), ...D.monstre(m.monstre).niveaux);
   gardes.forEach((g, k) => {
     const c = cle(g.uid), revenu = g.revient !== undefined && g.revient <= temps;
     if (g.revient !== undefined && !revenu) return;
-    // Un groupe fait pour une autre brigade, ou d'un autre contenu, se recompose ; son Arrivage reste.
-    const juste = g.membres.length > 0 && g.membres.every(m => D.existe('monstre', m.monstre)) && carte.terrain[g.case[1]]?.[g.case[0]] === 'sol';
+    // Un groupe fait pour une autre brigade, ou avant un changement du contenu (monstres, niveaux, carte), se recompose ; son Arrivage reste.
+    const chez = places.find(p => p.uid === c.place), pres = !!chez && Math.abs(g.case[0] - chez.maison[0]) + Math.abs(g.case[1] - chez.maison[1]) <= 2 * chez.rayon + 2;
+    const juste = pres && carte.terrain[g.case[1]]?.[g.case[0]] === 'sol' && g.membres.length > 0 && g.membres.every(connu);
     if (!revenu && juste && c.brigade === brigade) return;
     const prises = new Set(gardes!.filter(x => x !== g && x.revient === undefined).map(x => cle(x.uid).place)), instant = revenu ? g.revient! : c.instant;
     const libres = places.filter(p => !prises.has(p.uid));

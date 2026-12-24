@@ -17,7 +17,7 @@ export type Qualite = 'haute' | 'normale' | 'basse';
 export interface OptionsVue { qualite: Qualite; /** Pixels d'écran par pixel de page. */ densite: number }
 
 interface DecorVu { pose: DecorPose; image: Phaser.GameObjects.Image; haut: boolean; alpha: number; vise: number; souple: number; gene: boolean }
-interface Flottant { o: Phaser.GameObjects.BitmapText; x: number; y: number; dx: number; debut: number; duree: number; taille: number; cible: string; pion: Pion | null }
+interface Flottant { o: Phaser.GameObjects.BitmapText; x: number; y: number; debut: number; duree: number; taille: number; cible: string; pion: Pion | null }
 export interface OptionsFlottant { teinte?: number; corps?: number; duree?: number; retard?: number }
 /** Une chose posée sur la carte (récolte, passage, coffre…), avec son ombre. */
 export interface Objet { image: Phaser.GameObjects.Image; ombre: Phaser.GameObjects.Image | null; case: Case; source: Image; detruire(): void }
@@ -114,9 +114,12 @@ export class VueCarte implements Terrain {
   // --- Textes qui montent -------------------------------------------------------------------------------------------------
   flotter(texte: string, ou: Pion | { x: number; y: number }, o: OptionsFlottant = {}): void {
     const pion = ou instanceof Pion ? ou : null, p = pion ? pion.tete : (ou as { x: number; y: number }), cible = pion ? pion.id : `${Math.round(p.x)},${Math.round(p.y)}`, t = this.scene.time.now;
-    const recents = this.flottants.filter(f => f.cible === cible && t - f.debut < 520).length, corps = (o.corps ?? 22) / Math.max(0.6, Math.min(1.15, this.camera.zoom / 0.85));
+    const recents = this.flottants.filter(f => f.cible === cible && t - f.debut < 520).length, debut = t + (o.retard ?? 0) + recents * 70, corps = (o.corps ?? 22) / Math.max(0.6, Math.min(1.15, this.camera.zoom / 0.85));
     const e = ecrire(this.scene, texte, corps, o.teinte ?? 0xffffff).setDepth(PLAN.textes + 10).setAlpha(0);
-    this.flottants.push({ o: e, x: p.x, y: p.y + 6, dx: recents ? (recents & 1 ? 1 : -1) * (8 + recents * 7) : 0, debut: t + (o.retard ?? 0) + recents * 110, duree: (o.duree ?? 1150) / Math.sqrt(this.vitesse), taille: e.scale, cible, pion });
+    // Deux textes au même endroit au même moment : le nouveau se range au-dessus
+    let y = p.y + 6;
+    for (let i = 0; i < 6; i++) { const q = this.flottants.find(f => Math.abs(f.debut - debut) < 620 && Math.abs(f.x - p.x) < (f.o.width + e.width) * 0.46 && Math.abs(f.y - y) < (f.o.height + e.height) * 0.36); if (!q) break; y = q.y - (q.o.height + e.height) * 0.37; }
+    this.flottants.push({ o: e, x: p.x, y, debut, duree: (o.duree ?? 1150) / Math.sqrt(this.vitesse), taille: e.scale, cible, pion });
   }
   private majFlottants(t: number): void {
     for (let i = this.flottants.length - 1; i >= 0; i--) {
@@ -124,7 +127,7 @@ export class VueCarte implements Terrain {
       if (k < 0) continue;
       if (k >= 1) { f.o.destroy(); this.flottants.splice(i, 1); continue; }
       const pop = k < 0.14 ? 0.5 + 0.75 * (k / 0.14) : k < 0.26 ? 1.25 - 0.25 * ((k - 0.14) / 0.12) : 1, monte = 1 - (1 - k) * (1 - k);
-      f.o.setPosition(f.x + f.dx * Math.min(1, k * 4), f.y - 8 - 40 * monte).setScale(f.taille * pop).setAlpha(k > 0.72 ? (1 - k) / 0.28 : 1);
+      f.o.setPosition(f.x, f.y - 8 - 40 * monte).setScale(f.taille * pop).setAlpha(k > 0.72 ? (1 - k) / 0.28 : 1);
     }
   }
 

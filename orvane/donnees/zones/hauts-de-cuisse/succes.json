@@ -1,0 +1,90 @@
+[
+  {
+    "id": "hauts-de-cuisse.liberee",
+    "nom": "Mare de rien",
+    "categorie": "monde",
+    "texte": "Libère la zone « Les Hauts-de-Cuisse ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "hauts-de-cuisse" }
+  },
+  {
+    "id": "hauts-de-cuisse.bestiaire",
+    "nom": "Volaille que vaille",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « Les Hauts-de-Cuisse », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "caille-ou",
+        "poule-ardente",
+        "poule-mouillee",
+        "coq-a-l-ane",
+        "dindon-de-la-farce",
+        "oie-du-plus-fort",
+        "foire-grenouille"
+      ]
+    }
+  },
+  {
+    "id": "hauts-de-cuisse.defi-1",
+    "nom": "Range ta chambre",
+    "categorie": "donjon",
+    "texte": "Vider tous les tas avant de porter le dernier coup.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "mare-au-bazar", "defi": "range-ta-chambre" }
+  },
+  {
+    "id": "hauts-de-cuisse.defi-2",
+    "nom": "Plus tôt que têtard",
+    "categorie": "donjon",
+    "texte": "Ne laisser aucun Tôt-ou-Têtard devenir grenouille.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "mare-au-bazar", "defi": "plus-tot-que-tetard" }
+  },
+  {
+    "id": "hauts-de-cuisse.defi-3",
+    "nom": "Rien dans les poches",
+    "categorie": "donjon",
+    "texte": "Gagner sans que la Foire-Grenouille se serve d'un seul objet volé.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "mare-au-bazar", "defi": "rien-dans-les-poches" }
+  },
+  {
+    "id": "hauts-de-cuisse.cartes",
+    "nom": "Les cuisses à son cou",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Les Hauts-de-Cuisse ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "hauts-de-cuisse.mont-blanc-de-poulet",
+        "hauts-de-cuisse.vide-grenouille",
+        "hauts-de-cuisse.tourbiere-pression",
+        "hauts-de-cuisse.poule-position",
+        "hauts-de-cuisse.aile-ou-la-cuisse",
+        "hauts-de-cuisse.lande-de-hurle-ventre",
+        "hauts-de-cuisse.oeufs-brouillards",
+        "hauts-de-cuisse.haute-basse-cour",
+        "hauts-de-cuisse.poule-de-troie"
+      ]
+    }
+  },
+  {
+    "id": "hauts-de-cuisse.panoplie",
+    "nom": "Un drôle d'oiseau",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie de Haute Volaille.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-haute-volaille" }
+  },
+  {
+    "id": "hauts-de-cuisse.chapitre",
+    "nom": "Chose promise, chose cuite",
+    "categorie": "quete",
+    "texte": "Termine « Quand les poules auront des dents ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "quand-les-poules-auront-des-dents" }
+  }
+]

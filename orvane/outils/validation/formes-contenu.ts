@@ -137,7 +137,7 @@ const BIOME = objet({
   lumiere: objet({ jour: couleur, soir: couleur, nuit: couleur }), style: parmi(STYLES_CARTE, 'style de carte')
 }, { meteo: objet({ type: parmi(METEOS, 'météo'), frequence: nombre({ min: 0, max: 1 }) }) });
 export const CARTE = objet({ id: idPoints, nom: texte(), pos: ouNul(liste(entier(0, 2), { min: 2, max: 2 })), role: parmi(ROLES_CARTE, 'rôle de carte'), traits: liste(parmi(TRAITS_CARTE, 'trait')) }, {
-  graine: entier(), groupes: objet({ nombre: plage(0, 8) }, { envahie: booleen }), recoltes: liste(objet({ ressource: id, n: entier(1, 12) })), pnj: liste(id), passages: liste(idPoints),
+  graine: entier(), groupes: objet({ nombre: plage(0, 8) }, { envahie: booleen, niveaux: plage(1, 200) }), recoltes: liste(objet({ ressource: id, n: entier(1, 12) })), pnj: liste(id), passages: liste(idPoints),
   decorsFixes: liste(objet({ id, case: case_, bloquant: booleen })), sorties: table(['N', 'E', 'S', 'O'], ouNul(idPoints), 'bord'), plan: liste(texte({ vide: true }), { min: 3 }),
   legende: table(/^.$/u, texte(), 'caractère'), texte: texte()
 });

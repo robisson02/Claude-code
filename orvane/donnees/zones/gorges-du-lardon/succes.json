@@ -1,0 +1,90 @@
+[
+  {
+    "id": "gorges-du-lardon.liberee",
+    "nom": "Que ça dépasse !",
+    "categorie": "monde",
+    "texte": "Libère la zone « Les Gorges du Lardon ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "gorges-du-lardon" }
+  },
+  {
+    "id": "gorges-du-lardon.bestiaire",
+    "nom": "L'assiette de charcuterie",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « Les Gorges du Lardon », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "rosette-roquette",
+        "andouille-fripouille",
+        "jambon-dissant",
+        "coyotelette",
+        "boudin-constrictor",
+        "condor-bleu",
+        "net-taupe"
+      ]
+    }
+  },
+  {
+    "id": "gorges-du-lardon.defi-1",
+    "nom": "Jamais deux fois la même sortie",
+    "categorie": "donjon",
+    "texte": "Gagner sans que la Net-Taupe remonte deux fois par la même taupinière.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "galeries-taupinieres", "defi": "jamais-deux-fois-la-meme-sortie" }
+  },
+  {
+    "id": "gorges-du-lardon.defi-2",
+    "nom": "Rien qui dépasse",
+    "categorie": "donjon",
+    "texte": "Vaincre la Net-Taupe sans lancer un seul bonus ; de toute façon, elle les nettoie.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "galeries-taupinieres", "defi": "rien-qui-depasse" }
+  },
+  {
+    "id": "gorges-du-lardon.defi-3",
+    "nom": "Les pieds sur terre",
+    "categorie": "donjon",
+    "texte": "Boucher trois taupinières avec ses pieds dans le même combat.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "galeries-taupinieres", "defi": "les-pieds-sur-terre" }
+  },
+  {
+    "id": "gorges-du-lardon.cartes",
+    "nom": "À gorges déployées",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Les Gorges du Lardon ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "gorges-du-lardon.court-bouillon",
+        "gorges-du-lardon.gorge-deployee",
+        "gorges-du-lardon.grand-baconyon",
+        "gorges-du-lardon.pont-de-saucisson",
+        "gorges-du-lardon.bourg-en-graisse",
+        "gorges-du-lardon.vallee-de-la-mort-adelle",
+        "gorges-du-lardon.brouil-lard",
+        "gorges-du-lardon.farce-west",
+        "gorges-du-lardon.coupe-gorge"
+      ]
+    }
+  },
+  {
+    "id": "gorges-du-lardon.panoplie",
+    "nom": "Le lard et la manière",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Lard-tisan.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-du-lard-tisan" }
+  },
+  {
+    "id": "gorges-du-lardon.chapitre",
+    "nom": "Tout un lard de vivre",
+    "categorie": "quete",
+    "texte": "Termine « Taupe là ! ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "taupe-la" }
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "boss": {
+    "element": "E", "faible": "C", "famille": "genie", "comportement": "tire", "victuailles": 6, "degats": 2.4, "cm": 9, "pas": 4, "ouverture": 1.2, "rideau": 1, "fauxFuyant": 1.5,
+    "conservation": { "E": 20, "C": -10 },
+    "texte": "Il exauce trois vœux à prix cassé, et il lit le contrat à voix haute, par honnêteté. Il se conserve six mois, et trois jours après ouverture.",
+    "repliques": ["Trois vœux, tout compris, rien de caché.", "Bien agiter le génie avant de le fâcher.", "À consommer rapidement après ouverture."],
+    "sorts": [
+      "Jet demi-écrémé | 3 cm, 1-6 : degats 1 | Il vise avec le bec verseur : toujours de travers, et toujours sur toi.",
+      "Nuage de lait | 3 cm, 2-6, rond 1, 1 par tour : degats 0.7 | Juste un nuage, promet-il. Il pleut depuis un quart d'heure.",
+      "Sourire caillé | 2 cm, 1-5, relance 3 : retire 1 cm + retire 1 pas | Son sourire tourne d'un coup, et tes jambes avec."
+    ],
+    "gardes": [["lait-viathan", [0, 0, 1, 2]], ["burrataureau", [0, 0, 1, 2]]],
+    "phases": [
+      ["Ouverture facile", "Un génie de lait sort de la brique !", "Tant qu'un bouchon ferme la brique, il n'est que fumée et tes coups portent peu. Chaque coup dévisse un bouchon d'un cran, même le plus petit."],
+      ["Bien agité", "À moitié vidé, il mousse de colère !", "Les bouchons giclent maintenant à deux cases. Au troisième bouchon sauté, il est toujours aspiré dans sa brique : c'est là qu'il faut cogner."]
+    ],
+    "conseils": [
+      "Un bouchon compte les coups, pas leur force : garde tes petits sorts pour lui, et les gros pour la brique.",
+      "Avant de signer un vœu, compte tes tours : 4 de bonus, puis 2 où tout s'inverse. Refuser rapporte un bouclier.",
+      "Entame les trois bouchons, puis fais-les sauter ensemble : il reste coincé cette manche et la suivante."
+    ],
+    "defis": ["mecanique sans-facon", "mecanique ca-se-fete", "mecanique promesse-tenue"]
+  },
+  "invites": {
+    "bouchon-a-vice": {
+      "role": "melee", "comportement": "immobile", "element": "E", "famille": "bouchon", "victuailles": 0.3, "degats": 0.1, "cm": 0, "pas": 0, "rideau": 0, "xp": 0.1, "ble": 0,
+      "texte": "Il se croit indispensable parce qu'il ferme tout. Il tourne sur lui-même pour se donner un genre, et se visse toujours de travers.",
+      "repliques": ["Dans l'autre sens ! Non, l'autre !", "Je serre, donc je suis."],
+      "sorts": ["Petit tour de vis | 3 cm : degats 0.1 | Il te visse le petit doigt. Pas bien fort, mais très longtemps."]
+    }
+  }
+}

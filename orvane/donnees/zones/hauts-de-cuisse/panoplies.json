@@ -1,0 +1,29 @@
+[
+  {
+    "id": "panoplie-haute-volaille",
+    "nom": "Panoplie de Haute Volaille",
+    "niveau": 54,
+    "pieces": [
+      "crete-a-porter",
+      "poule-over",
+      "coq-arde",
+      "chevaliere-de-basse-cour",
+      "cordon-bleu-de-volaille",
+      "cuissardes-de-poulet"
+    ],
+    "bonus": {
+      "2": { "S": 2, "remontant": 1 },
+      "3": { "S": 4, "remontant": 1 },
+      "4": { "S": 6, "remontant": 2 },
+      "5": { "S": 8, "remontant": 2 },
+      "6": { "S": 10, "remontant": 3, "pas": 1 }
+    }
+  },
+  {
+    "id": "panoplie-grand-deballage",
+    "nom": "Panoplie du Grand Déballage",
+    "niveau": 54,
+    "pieces": ["abat-jour-de-fete", "rideau-de-douche-froide", "cadre-superieur", "langue-de-belle-mere"],
+    "bonus": { "2": { "E": 15, "ouverture": 36 }, "3": { "E": 29, "ouverture": 73 }, "4": { "E": 44, "ouverture": 109 } }
+  }
+]

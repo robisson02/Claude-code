@@ -88,7 +88,9 @@ function dialogues(x: Contexte): void {
       if (!vus.has(n.id)) r.avertir('dialogue', ou, 'aucune réponse ne mène à ce nœud', 'Relie-le par « vers », ou retire-le.');
       else if (!sortie.has(n.id)) r.faute('dialogue', ou, 'on tourne en rond sans pouvoir s\'en aller', 'Ajoute une réponse sans « vers » : elle ferme le dialogue.');
       // Celles qui ont une condition se montrent rarement toutes ensemble.
-      if (n.reponses.filter(q => !q.condition).length > 4 || n.reponses.length > 7) r.avertir('dialogue', ou, `${n.reponses.length} réponses : trop pour un téléphone`, 'Quatre au plus : regroupe-les.');
+      // La même question, avec des conditions différentes, ne se montre qu'une fois : « trop tôt » et « d'accord » s'excluent.
+      const questions = new Set(n.reponses.map(q => q.texte)).size;
+      if (n.reponses.filter(q => !q.condition).length > 4 || questions > 7) r.avertir('dialogue', ou, `${questions} réponses : trop pour un téléphone`, 'Quatre au plus : regroupe-les.');
       if (n.reponses.length && n.reponses.every(q => q.condition)) r.avertir('dialogue', ou, 'toutes ses réponses ont une condition : on pourrait rester bloqué', 'Garde une réponse sans condition.');
       n.reponses.forEach((q, i) => {
         const la = champ(ou, `reponses[${i}]`);

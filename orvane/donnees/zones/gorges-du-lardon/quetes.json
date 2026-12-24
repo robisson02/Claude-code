@@ -1,0 +1,174 @@
+[
+  {
+    "id": "taupe-la",
+    "nom": "Taupe là !",
+    "type": "principale",
+    "zone": "gorges-du-lardon",
+    "niveau": 76,
+    "donneur": "professeur-couenne",
+    "prealables": [{ "type": "quete", "quete": "qui-d-or-dine", "etat": "faite" }],
+    "resume": "À Bourg-en-Graisse, le Professeur Couenne montre la falaise : quelqu'un a coupé net tout ce qui dépassait, même les points de ses i.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Grand Baconyon, retrouver trois tranches de falaise disparues : elles sont rangées sous terre, par ordre de taille.",
+        "objectifs": [{ "type": "rapporter", "objet": "tranche-de-falaise", "n": 3, "a": "professeur-couenne" }],
+        "dialogue": "taupe-la.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Au Pont de Saucisson, relayer le Compagnon du Tour, qui remplace une tranche coupée en tenant les deux bouts du pont depuis le matin.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-gorges-du-lardon" }],
+        "dialogue": "taupe-la.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Dans la Vallée de la Mort-Adelle, monter à pieds joints sur les taupinières : quand toutes les sorties sont bouchées, la Net-Taupe doit bien sortir ailleurs.",
+        "objectifs": [{ "type": "parler", "pnj": "taupiniere" }],
+        "dialogue": "taupe-la.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Au Coupe-Gorge, convaincre le chairif Andy Ouillette de confier la Clé de Sous-Sol à quelqu'un qui sait creuser une question.",
+        "objectifs": [{ "type": "parler", "pnj": "andy-ouillette" }],
+        "dialogue": "taupe-la.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Descendre dans les Galeries Taupinières et toper là avec la Net-Taupe, une bonne fois pour toutes.",
+        "objectifs": [{ "type": "donjon", "donjon": "galeries-taupinieres" }]
+      },
+      {
+        "id": "e6",
+        "texte": "Retourne voir Professeur Couenne.",
+        "objectifs": [{ "type": "parler", "pnj": "professeur-couenne" }],
+        "dialogue": "taupe-la.e6"
+      }
+    ],
+    "recompenses": {
+      "xp": 28250,
+      "ble": 1800,
+      "choix": [{ "objet": "fou-lard", "n": 1 }, { "objet": "rondelle-d-honneur", "n": 1 }, { "objet": "jambonnieres", "n": 1 }]
+    },
+    "chapitre": 12
+  },
+  {
+    "id": "un-chat-dans-la-gorge",
+    "nom": "Un chat dans la gorge",
+    "type": "secondaire",
+    "zone": "gorges-du-lardon",
+    "niveau": 77,
+    "donneur": "marie-nade",
+    "prealables": [],
+    "resume": "Depuis trois jours, l'écho de la Gorge-Déployée est enroué : il ne répond plus que « miaou ». Descends chercher le chat coincé tout au fond, et l'écho, pour te remercier, chantera une chanson en entier.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Suivre le « miaou » jusqu'en bas, dans le Brouil-Lard. Quand on ne voit plus ses pieds, c'est qu'on y est.",
+        "objectifs": [{ "type": "parler", "pnj": "chat-dans-la-gorge" }],
+        "dialogue": "un-chat-dans-la-gorge.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Présenter le chat à Marie Nade : elle répond à tout le monde, il faut juste un peu de patience.",
+        "objectifs": [{ "type": "parler", "pnj": "marie-nade" }],
+        "dialogue": "un-chat-dans-la-gorge.e2"
+      }
+    ],
+    "recompenses": { "xp": 7700, "ble": 485, "objets": [{ "objet": "pain-de-mie-di-pile", "n": 3 }] }
+  },
+  {
+    "id": "le-lard-de-la-fugue",
+    "nom": "Le lard de la fugue",
+    "type": "secondaire",
+    "zone": "gorges-du-lardon",
+    "niveau": 78,
+    "donneur": "jean-bonneau",
+    "prealables": [],
+    "resume": "Son plus beau jambon s'est sauvé pendant la sieste, et il saute mieux que tout le monde. Poursuis-le de falaise en falaise, écoute ses raisons, et trouve-lui un métier où l'on bondit : facteur, par exemple.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Le suivre de falaise en falaise jusqu'au Farce-West, et demander son chemin à trois Jambons-dissants. Ils répondent en sautant : il faut insister.",
+        "objectifs": [
+          { "type": "visiter", "carte": "gorges-du-lardon.farce-west" },
+          { "type": "tuer", "monstre": "jambon-dissant", "n": 3 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Le coincer au bord du Court-Bouillon. Un jambon saute partout, sauf là-dedans.",
+        "objectifs": [{ "type": "parler", "pnj": "jean-le-jambon" }],
+        "dialogue": "le-lard-de-la-fugue.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Annoncer la nouvelle à Jean Bonneau. Le faire asseoir d'abord.",
+        "objectifs": [{ "type": "parler", "pnj": "jean-bonneau" }],
+        "dialogue": "le-lard-de-la-fugue.e3"
+      }
+    ],
+    "recompenses": { "xp": 7700, "ble": 480, "objets": [{ "objet": "soupe-a-l-echo", "n": 2 }] }
+  },
+  {
+    "id": "couper-les-ponts",
+    "nom": "Couper les ponts",
+    "type": "secondaire",
+    "zone": "gorges-du-lardon",
+    "niveau": 80,
+    "donneur": "jean-passe",
+    "prealables": [],
+    "resume": "Chaque nuit, une tranche du pont disparaît, et chaque matin le pont est un peu plus court. Monte la garde avec du pain et des cornichons : c'est le meilleur moyen d'attraper quelqu'un qui a faim.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Demander à Jean Bonneau de quoi veiller toute une nuit : du pain, des cornichons, et son avis sur la question.",
+        "objectifs": [{ "type": "parler", "pnj": "jean-bonneau" }],
+        "dialogue": "couper-les-ponts.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Sur le Pont de Saucisson, à la nuit tombée, attendre quelqu'un qui a faim. Et ouvrir les cornichons sans bruit.",
+        "objectifs": [{ "type": "parler", "pnj": "dormeur-du-pont" }],
+        "dialogue": "couper-les-ponts.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Au matin, laisser Jean Passe recompter. Puis choisir ce qu'on lui dit.",
+        "objectifs": [{ "type": "parler", "pnj": "jean-passe" }],
+        "dialogue": "couper-les-ponts.e3"
+      }
+    ],
+    "recompenses": { "xp": 7700, "ble": 475, "objets": [{ "objet": "petit-sale-aux-lentilles-de-vue", "n": 2 }] }
+  },
+  {
+    "id": "le-bon-la-brute-et-le-friand",
+    "nom": "Le Bon, la Brute et le Friand",
+    "type": "secondaire",
+    "zone": "gorges-du-lardon",
+    "niveau": 82,
+    "donneur": "andy-ouillette",
+    "prealables": [{ "type": "quete", "quete": "taupe-la", "etat": "faite" }],
+    "resume": "Au Farce-West, on se regarde dans les yeux depuis midi. Midi de mardi dernier. Au milieu, sur la table, il ne reste qu'un friand, et personne n'ose bouger.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Farce-West, s'approcher de la table du friand. Sans aucun geste brusque.",
+        "objectifs": [{ "type": "parler", "pnj": "la-brute" }],
+        "dialogue": "le-bon-la-brute-et-le-friand.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Rapporter sa part au chairif, avant la fin de sa pause.",
+        "objectifs": [{ "type": "rapporter", "objet": "tiers-de-friand", "n": 1, "a": "andy-ouillette" }],
+        "dialogue": "le-bon-la-brute-et-le-friand.e2"
+      }
+    ],
+    "recompenses": {
+      "xp": 7700,
+      "ble": 475,
+      "objets": [{ "objet": "pain-de-mie-di-pile", "n": 3 }],
+      "titre": "Adjoint du chairif"
+    }
+  }
+]

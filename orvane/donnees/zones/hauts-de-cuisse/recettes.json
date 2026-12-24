@@ -1,0 +1,230 @@
+[
+  {
+    "id": "recette.cle-de-cuisse",
+    "metier": "outilleur",
+    "niveau": 53,
+    "objet": "cle-de-cuisse",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "oeuf-vraiment-dur", "n": 2 },
+      { "objet": "gardon-tres-calme", "n": 2 },
+      { "objet": "buche-a-mi-temps", "n": 2 }
+    ],
+    "xp": 88
+  },
+  {
+    "id": "recette.crete-a-porter",
+    "metier": "couturier",
+    "niveau": 53,
+    "objet": "crete-a-porter",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "plume-flambee", "n": 3 },
+      { "objet": "chair-de-poule", "n": 2 },
+      { "objet": "baie-de-cane-berge", "n": 4 },
+      { "objet": "toile-a-torchon", "n": 2 },
+      { "objet": "craie-d-ardoise", "n": 1 }
+    ],
+    "xp": 101
+  },
+  {
+    "id": "recette.poule-over",
+    "metier": "couturier",
+    "niveau": 54,
+    "objet": "poule-over",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fil-de-la-conversation", "n": 4 },
+      { "objet": "farce-fine", "n": 2 },
+      { "objet": "cone-inhoubliable", "n": 4 },
+      { "objet": "toile-a-torchon", "n": 2 },
+      { "objet": "article-de-l-oie", "n": 1 }
+    ],
+    "xp": 102
+  },
+  {
+    "id": "recette.coq-arde",
+    "metier": "orfevre",
+    "niveau": 52,
+    "objet": "coq-arde",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "oeuf-vraiment-dur", "n": 4 },
+      { "objet": "plume-flambee", "n": 2 },
+      { "objet": "gardon-tres-calme", "n": 2 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 87
+  },
+  {
+    "id": "recette.chevaliere-de-basse-cour",
+    "metier": "orfevre",
+    "niveau": 51,
+    "objet": "chevaliere-de-basse-cour",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "chair-de-poule", "n": 4 },
+      { "objet": "fil-de-la-conversation", "n": 2 },
+      { "objet": "gardon-tres-calme", "n": 2 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 85
+  },
+  {
+    "id": "recette.cordon-bleu-de-volaille",
+    "metier": "sabotier",
+    "niveau": 50,
+    "objet": "cordon-bleu-de-volaille",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "farce-fine", "n": 3 },
+      { "objet": "oeuf-vraiment-dur", "n": 2 },
+      { "objet": "baie-de-cane-berge", "n": 2 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 84
+  },
+  {
+    "id": "recette.cuissardes-de-poulet",
+    "metier": "sabotier",
+    "niveau": 49,
+    "objet": "cuissardes-de-poulet",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "plume-flambee", "n": 4 },
+      { "objet": "chair-de-poule", "n": 2 },
+      { "objet": "gardon-tres-calme", "n": 2 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 83
+  },
+  {
+    "id": "recette.abat-jour-de-fete",
+    "metier": "couturier",
+    "niveau": 54,
+    "objet": "abat-jour-de-fete",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "langue-de-poche", "n": 2 },
+      { "objet": "fil-de-la-conversation", "n": 4 },
+      { "objet": "article-de-l-oie", "n": 1 },
+      { "objet": "toile-a-torchon", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 102
+  },
+  {
+    "id": "recette.rideau-de-douche-froide",
+    "metier": "couturier",
+    "niveau": 54,
+    "objet": "rideau-de-douche-froide",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "langue-de-poche", "n": 2 },
+      { "objet": "farce-fine", "n": 4 },
+      { "objet": "article-de-l-oie", "n": 1 },
+      { "objet": "toile-a-torchon", "n": 2 },
+      { "objet": "ressort-de-caisse", "n": 2 }
+    ],
+    "xp": 102
+  },
+  {
+    "id": "recette.cadre-superieur",
+    "metier": "orfevre",
+    "niveau": 54,
+    "objet": "cadre-superieur",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "langue-de-poche", "n": 2 },
+      { "objet": "oeuf-vraiment-dur", "n": 3 },
+      { "objet": "article-de-l-oie", "n": 1 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 },
+      { "objet": "film-etirable", "n": 2 }
+    ],
+    "xp": 102
+  },
+  {
+    "id": "recette.langue-de-belle-mere",
+    "metier": "outilleur",
+    "niveau": 54,
+    "objet": "langue-de-belle-mere",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "langue-de-poche", "n": 2 },
+      { "objet": "plume-flambee", "n": 3 },
+      { "objet": "article-de-l-oie", "n": 1 },
+      { "objet": "feuille-de-fer-blanc", "n": 2 },
+      { "objet": "carton-plat", "n": 2 }
+    ],
+    "xp": 102
+  },
+  {
+    "id": "recette.mouillette-de-secours",
+    "metier": "cuisinier",
+    "niveau": 49,
+    "objet": "mouillette-de-secours",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "orge-perlee", "n": 3 },
+      { "objet": "gardon-tres-calme", "n": 2 },
+      { "objet": "chair-de-poule", "n": 1 }
+    ],
+    "xp": 71
+  },
+  {
+    "id": "recette.coup-de-pot-au-feu",
+    "metier": "cuisinier",
+    "niveau": 51,
+    "objet": "coup-de-pot-au-feu",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "gardon-tres-calme", "n": 3 },
+      { "objet": "laurier-sauce", "n": 2 },
+      { "objet": "fil-de-la-conversation", "n": 1 }
+    ],
+    "xp": 73
+  },
+  {
+    "id": "recette.omelette-sans-casser-d-oeufs",
+    "metier": "cuisinier",
+    "niveau": 53,
+    "objet": "omelette-sans-casser-d-oeufs",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "baie-de-cane-berge", "n": 3 },
+      { "objet": "farce-fine", "n": 2 },
+      { "objet": "seigle-grincheux", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 88
+  },
+  {
+    "id": "recette.canard-de-bain-marie",
+    "metier": "sabotier",
+    "niveau": 50,
+    "objet": "canard-de-bain-marie",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "oeuf-vraiment-dur", "n": 3 },
+      { "objet": "gardon-tres-calme", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "plume-flambee", "n": 1 }
+    ],
+    "xp": 84
+  },
+  {
+    "id": "recette.pilon-de-poulet",
+    "metier": "outilleur",
+    "niveau": 52,
+    "objet": "pilon-de-poulet",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "chair-de-poule", "n": 3 },
+      { "objet": "cone-inhoubliable", "n": 3 },
+      { "objet": "feuille-de-fer-blanc", "n": 1 },
+      { "objet": "fil-de-la-conversation", "n": 1 }
+    ],
+    "xp": 87
+  }
+]

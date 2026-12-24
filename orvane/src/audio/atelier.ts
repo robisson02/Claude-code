@@ -94,6 +94,8 @@ export class Atelier {
   readonly sortie: GainNode;
   private readonly bout: BiquadFilterNode;
   private readonly commandes: (() => Generator<void, void> | void)[] = [];
+  /** Tenues jusqu'à la fin du rendu : une fois les sources muettes, le ramasse-miettes jetterait la chaîne, et son écho avec. */
+  private readonly sources: AudioNode[] = [];
 
   constructor(readonly ctx: BaseAudioContext, graine: string, readonly stereo = false) {
     this.alea = creerAlea(graine);
@@ -110,6 +112,10 @@ export class Atelier {
     for (let i = 0; i < this.commandes.length; i++) { const suite = this.commandes[i]!(); if (suite) yield* suite; yield; }
     this.commandes.length = 0;
   }
+
+  /** Rend ce qui a été bâti. */
+  async rendre(): Promise<AudioBuffer> { const b = await (this.ctx as OfflineAudioContext).startRendering(); this.sources.length = 0; return b; }
+  private tenir<T extends AudioNode>(s: T): T { this.sources.push(s); return s; }
 
   entre(min: number, max: number): number { return min + this.alea.suivant() * (max - min); }
   /** La valeur, à ± `part` près. */
@@ -175,7 +181,7 @@ export class Atelier {
   }
   /** Battement régulier d'un réglage (vibrato, trémolo). */
   onduler(p: AudioParam, t: number, d: number, vitesse: number, ampleur: number, apres = 0): void {
-    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    const o = this.tenir(this.ctx.createOscillator()), g = this.ctx.createGain();
     o.frequency.value = vitesse;
     g.gain.value = 0; g.gain.setValueAtTime(0, t + apres); g.gain.linearRampToValueAtTime(ampleur, t + apres + 0.15);
     o.connect(g); g.connect(p); o.start(t); o.stop(t + d);
@@ -183,7 +189,7 @@ export class Atelier {
   /** Joue un signal calculé échantillon par échantillon. */
   jouer(x: Float32Array<ArrayBuffer>, c: Couche): void {
     this.plus(() => {
-      const s = this.ctx.createBufferSource(), b = this.ctx.createBuffer(1, x.length, this.ctx.sampleRate), t = c.t ?? 0;
+      const s = this.tenir(this.ctx.createBufferSource()), b = this.ctx.createBuffer(1, x.length, this.ctx.sampleRate), t = c.t ?? 0;
       b.copyToChannel(x, 0); s.buffer = b;
       this.couche(s, t, c.env || c.r !== undefined ? c : { ...c, a: 0.0005, m: x.length / this.ctx.sampleRate, r: 0.002 });
       s.start(t);
@@ -197,7 +203,7 @@ export class Atelier {
     const { ctx } = this, couleur = c.couleur ?? 'blanc';
     if (!bruits.has(`${couleur}${ctx.sampleRate}`)) this.plus(() => faireBruit(ctx.sampleRate, couleur));
     this.plus(() => {
-      const s = ctx.createBufferSource(), t = c.t ?? 0;
+      const s = this.tenir(ctx.createBufferSource()), t = c.t ?? 0;
       s.buffer = bruitDe(ctx.sampleRate, couleur); s.loop = true;
       const fin = this.couche(s, t, { ...c, g: (c.g ?? 1) * Math.min(30, 1.4 / reste(couleur, c.filtres ?? [], ctx.sampleRate)) });
       s.start(t, this.alea.suivant() * (DUREE_BRUIT - 0.2)); s.stop(fin);
@@ -207,7 +213,7 @@ export class Atelier {
   /** Chanter une note tenue : sinus, triangle ou onde douce. */
   ton(c: Couche & { f: Courbe; onde?: OscillatorType | PeriodicWave; vibrato?: readonly [number, number, number?] }): void {
     this.plus(() => {
-      const o = this.ctx.createOscillator(), t = c.t ?? 0;
+      const o = this.tenir(this.ctx.createOscillator()), t = c.t ?? 0;
       if (typeof c.onde === 'object') o.setPeriodicWave(c.onde); else o.type = c.onde ?? 'sine';
       this.courbe(o.frequency, t, c.f);
       const fin = this.couche(o, t, c);
@@ -219,7 +225,7 @@ export class Atelier {
   /** Chanter en FM : une porteuse que `rapport` fois sa fréquence fait briller, selon la courbe `indice`. */
   fm(c: Couche & { f: number; rapport: number; indice: Courbe }): void {
     this.plus(() => {
-      const { ctx } = this, t = c.t ?? 0, p = ctx.createOscillator(), m = ctx.createOscillator(), i = ctx.createGain(), k = c.f * c.rapport;
+      const { ctx } = this, t = c.t ?? 0, p = this.tenir(ctx.createOscillator()), m = this.tenir(ctx.createOscillator()), i = ctx.createGain(), k = c.f * c.rapport;
       p.frequency.value = c.f; m.frequency.value = k;
       this.courbe(i.gain, t, typeof c.indice === 'number' ? c.indice * k : c.indice.map(([x, v]) => [x, v * k] as const));
       m.connect(i); i.connect(p.frequency);
@@ -230,22 +236,23 @@ export class Atelier {
 
   /** Frapper un corps : chaque mode est une sinusoïde amortie, plus le bruit bref du contact.
    *  `duree` : tient plus ou moins longtemps ; `eclat` : aigus plus ou moins forts ; `contact` : dureté de la mailloche. */
-  frappe(matiere: Matiere, c: { t?: number; f?: number; g?: number; duree?: number; eclat?: number; contact?: number; pan?: number; vers?: AudioNode } = {}): void {
-    this.plus(() => {
-      const m = MATIERES[matiere], t = c.t ?? 0, g = c.g ?? 1, f = c.f ?? m.f, eclat = c.eclat ?? 1, dest = c.vers ?? this.sortie;
-      let sortie: AudioNode = dest;
-      if (c.pan && this.stereo) { const p = this.ctx.createStereoPanner(); p.pan.value = c.pan; p.connect(dest); sortie = p; }
-      m.modes.forEach(([rapport, force, tient], i) => {
-        const hz = f * this.environ(rapport, m.ecart), v = g * this.environ(force, 0.12) * eclat ** (i / 2), r = tient * (c.duree ?? 1);
-        if (hz > this.ctx.sampleRate * 0.45 || v < 0.002) return;
-        const o = this.ctx.createOscillator(), e = this.ctx.createGain();
-        o.frequency.value = hz;
-        e.gain.value = v; e.gain.setValueAtTime(v, t); e.gain.setTargetAtTime(0, t + 0.0005, r);
-        o.connect(e); e.connect(sortie); o.start(t); o.stop(t + r * 7 + 0.01);
-      });
-      const [fc, rc, gc] = m.contact, k = c.contact ?? 1;
-      if (gc * k > 0) this.bruit({ t, g: g * gc * k, a: 0.0006, r: rc, filtres: [['bandpass', Math.min(fc * eclat ** 0.5, 8000), 0.8]], vers: sortie });
-    });
+  frappe(matiere: Matiere, c: { t?: number; f?: number; g?: number; duree?: number; eclat?: number; contact?: number; pan?: number; vers?: AudioNode } = {}): void { this.plus(() => this.frapper(matiere, c)); }
+  /** Les modes sont calculés ici, pas confiés à des oscillateurs : trois fois moins de nœuds à créer, et surtout à détruire (le
+   *  ramasse-miettes du navigateur les détruit par milliers, d'un seul coup). */
+  private *frapper(matiere: Matiere, c: Parameters<Atelier['frappe']>[1] & object): Generator<void, void> {
+    const { ctx } = this, sr = ctx.sampleRate, m = MATIERES[matiere], g = c.g ?? 1, f = c.f ?? m.f, eclat = c.eclat ?? 1, dest = c.vers ?? this.sortie, debut = Math.round((c.t ?? 0) * sr), reste = 'length' in ctx ? (ctx as OfflineAudioContext).length - debut : Infinity;
+    let sortie: AudioNode = dest;
+    if (c.pan && this.stereo) { const p = ctx.createStereoPanner(); p.pan.value = c.pan; p.connect(dest); sortie = p; }
+    const modes = m.modes.map(([rapport, force, tient], i) => ({ w: (2 * Math.PI * f * this.environ(rapport, m.ecart)) / sr, v: g * this.environ(force, 0.12) * eclat ** (i / 2), n: tient * (c.duree ?? 1) * sr })).filter(o => o.w < 0.9 * Math.PI && o.v >= 0.002);
+    const [fc, rc, gc] = m.contact, k = c.contact ?? 1, x = new Float32Array(Math.max(1, Math.min(reste, Math.ceil(Math.max(0, ...modes.map(o => o.n)) * 7))));
+    for (const { w, v, n } of modes) {
+      const q = Math.exp(-1 / n), a = 2 * q * Math.cos(w), b = q * q;
+      let y = 0, z = v * q * Math.sin(w);
+      for (const [de, fin] of paquets(0, Math.min(x.length, Math.ceil(n * 7)))) { for (let i = de; i < fin; i++) { x[i]! += y; const u = a * z - b * y; y = z; z = u; } yield; }
+    }
+    const s = this.tenir(ctx.createBufferSource()), tampon = ctx.createBuffer(1, x.length, sr);
+    tampon.copyToChannel(x, 0); s.buffer = tampon; s.connect(sortie); s.start(debut / sr);
+    if (gc * k > 0) this.bruit({ t: c.t, g: g * gc * k, a: 0.0006, r: rc, filtres: [['bandpass', Math.min(fc * eclat ** 0.5, 8000), 0.8]], vers: sortie });
   }
 
   /** Égrener : `n` petits grains au hasard sur la durée `d`. Genres : sec (craquement), bulle (goutte, plus aiguë en mourant),

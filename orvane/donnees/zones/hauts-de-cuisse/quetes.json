@@ -1,0 +1,144 @@
+[
+  {
+    "id": "quand-les-poules-auront-des-dents",
+    "nom": "Quand les poules auront des dents",
+    "type": "principale",
+    "zone": "hauts-de-cuisse",
+    "niveau": 48,
+    "donneur": "mere-poule",
+    "prealables": [{ "type": "quete", "quete": "il-y-a-un-lezard", "etat": "faite" }],
+    "resume": "Toutes les poules ont des dents, et chaque matin, il manque une bouilloire. Tiens les promesses du village, trouve d'où viennent ces dentiers, et rapporte de quoi faire une tisane.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Tenir les promesses du village : un tango avec deux Cailles-ou (c'était l'instituteur), et deux Poules-ardentes à souffler comme des bougies (c'était tante Agathe).",
+        "objectifs": [{ "type": "tuer", "monstre": "caille-ou", "n": 2 }, { "type": "tuer", "monstre": "poule-ardente", "n": 2 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Rattraper à L'Aile ou la Cuisse le Compagnon du Tour, qui avait juré que, ce jour-là, il apprendrait à nager.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-hauts-de-cuisse" }],
+        "dialogue": "quand-les-poules-auront-des-dents.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Repêcher avec Jean Pêche, dans La Tourbière Pression, une caisse de dentiers toute neuve : elle vient de la mare, et la mare fait la foire.",
+        "objectifs": [{ "type": "parler", "pnj": "jean-peche" }],
+        "dialogue": "quand-les-poules-auront-des-dents.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Négocier une Clé de cuisse avec Abel Occase, plonger dans la Mare au Bazar et faire rendre à la Foire-Grenouille tout ce qu'elle a volé.",
+        "objectifs": [{ "type": "donjon", "donjon": "mare-au-bazar" }]
+      },
+      {
+        "id": "e5",
+        "texte": "Retourne voir la Mère Poule.",
+        "objectifs": [{ "type": "parler", "pnj": "mere-poule" }],
+        "dialogue": "quand-les-poules-auront-des-dents.e5"
+      }
+    ],
+    "recompenses": {
+      "xp": 7500,
+      "ble": 565,
+      "choix": [
+        { "objet": "crete-a-porter", "n": 1 },
+        { "objet": "coq-arde", "n": 1 },
+        { "objet": "cuissardes-de-poulet", "n": 1 }
+      ]
+    },
+    "chapitre": 8
+  },
+  {
+    "id": "l-oeuf-ou-la-poule",
+    "nom": "L'œuf ou la poule ?",
+    "type": "secondaire",
+    "zone": "hauts-de-cuisse",
+    "niveau": 53,
+    "donneur": "paul-ailler",
+    "prealables": [],
+    "resume": "Paul Ailler et la Mère Poule se disputent depuis quarante ans pour savoir qui était là en premier. Un témoin a tout vu ; par malheur, il change toujours de sujet. Prépare-toi à fâcher la moitié de la basse-cour.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aux Œufs Brouillards, faire parler le doyen des Coqs-à-l'Âne. Il ne dit jamais ce qu'on lui demande.",
+        "objectifs": [{ "type": "parler", "pnj": "vieux-coq" }],
+        "dialogue": "l-oeuf-ou-la-poule.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Au Mont Blanc-de-Poulet, trouver l'œuf que personne n'a fini de couver. Prévoir la nuit.",
+        "objectifs": [{ "type": "parler", "pnj": "oeuf-oublie" }],
+        "dialogue": "l-oeuf-ou-la-poule.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter la réponse à Paul Ailler, devant toute la basse-cour.",
+        "objectifs": [{ "type": "parler", "pnj": "paul-ailler" }],
+        "dialogue": "l-oeuf-ou-la-poule.e3"
+      }
+    ],
+    "recompenses": { "xp": 2050, "ble": 150, "objets": [{ "objet": "mouillette-de-secours", "n": 3 }] }
+  },
+  {
+    "id": "marcher-sur-des-oeufs",
+    "nom": "Marcher sur des œufs",
+    "type": "secondaire",
+    "zone": "hauts-de-cuisse",
+    "niveau": 49,
+    "donneur": "coco-rico",
+    "prealables": [],
+    "resume": "Coco Rico a oublié une couvée entière sur la ligne de départ de la Poule-Position, une heure avant la course. Traverse la carte sans faire un seul crac, puis va retenir les coureuses.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Des Dindons-de-la-Farce ont glissé leurs coussins sous la ligne de départ. En convaincre deux de les reprendre, avant qu'un œuf ne sursaute.",
+        "objectifs": [{ "type": "tuer", "monstre": "dindon-de-la-farce", "n": 2 }]
+      },
+      {
+        "id": "e2",
+        "texte": "À La Poule-Position, ramasser les douze œufs sans un crac. Et retenir les coureuses, si possible.",
+        "objectifs": [{ "type": "parler", "pnj": "la-favorite" }],
+        "dialogue": "marcher-sur-des-oeufs.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter les douze œufs à Coco Rico, sans un seul crac.",
+        "objectifs": [{ "type": "rapporter", "objet": "oeuf-de-la-ligne-de-depart", "n": 12, "a": "coco-rico" }],
+        "dialogue": "marcher-sur-des-oeufs.e3"
+      }
+    ],
+    "recompenses": { "xp": 2050, "ble": 155, "objets": [{ "objet": "coup-de-pot-au-feu", "n": 2 }] }
+  },
+  {
+    "id": "poule-y-es-tu",
+    "nom": "Poule, y es-tu ?",
+    "type": "secondaire",
+    "zone": "hauts-de-cuisse",
+    "niveau": 51,
+    "donneur": "jean-peche",
+    "prealables": [],
+    "resume": "La nuit, la Poule de Troie caquette, et ça sent la bougie parfumée. Entre par la trappe et compte les passagers : officiellement, il n'y en a aucun.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Ouvrir la trappe, sous l'aile gauche de la Poule de Troie, et compter les passagers. Officiellement, il n'y en a aucun.",
+        "objectifs": [{ "type": "parler", "pnj": "trappe" }],
+        "dialogue": "poule-y-es-tu.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Apporter trois Coups de pot-au-feu à la Poule de Troie. Cela devrait suffire pour personne.",
+        "objectifs": [{ "type": "rapporter", "objet": "coup-de-pot-au-feu", "n": 3, "a": "trappe" }],
+        "dialogue": "poule-y-es-tu.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter « Rien du tout » à Jean Pêche. Ne pas le perdre en route.",
+        "objectifs": [{ "type": "rapporter", "objet": "rien-du-tout", "n": 1, "a": "jean-peche" }],
+        "dialogue": "poule-y-es-tu.e3"
+      }
+    ],
+    "recompenses": { "xp": 2050, "ble": 150, "objets": [{ "objet": "omelette-sans-casser-d-oeufs", "n": 2 }] }
+  }
+]

@@ -317,7 +317,8 @@ export type EvenementJeu =
   | { type: 'recolte'; ressource: string; metier: MetierId; n: number }
   | { type: 'fabrication'; objet: string; metier: MetierId; n: number }
   | { type: 'carte-visitee'; carte: string }
-  | { type: 'pnj-parle'; pnj: string }
+  /** `differees` : les étapes « quête/étape » qui ne compteront qu'au bout de la conversation. */
+  | { type: 'pnj-parle'; pnj: string; differees?: readonly string[] }
   | { type: 'voyage'; moyen: string }
   | { type: 'equipement'; panoplie?: string; objet?: string }
   | { type: 'niveau'; niveau: number; classe: ClasseId }

@@ -167,7 +167,7 @@ function* faireLit(nom: NomAmbiance, nuit: boolean, lu: Float32Array[] | null): 
     const ctx = new Hors(2, Math.round(lit.d * SR) + k, SR), a = new Atelier(ctx, `${nom}${nuit ? ' nuit' : ''}`, true);
     lit.faire(a, lit.d + COUTURE, nuit);
     yield* a.batir();
-    brut = canauxDe(yield* attendre(ctx.startRendering()));
+    brut = canauxDe(yield* attendre(a.rendre()));
   }
   const n = brut[0]!.length - k, gain = 10 ** ((NIVEAU_LIT - (yield* moyenneDe(brut, SR))) / 20), noue = new AudioBuffer({ numberOfChannels: brut.length, length: n, sampleRate: SR });
   for (const [c, x] of brut.entries()) {

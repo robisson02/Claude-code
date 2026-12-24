@@ -26,6 +26,8 @@ export const ANNEAU = grain({ forme: 'anneau', mode: LUEUR, sombre: 0.6, vie: [3
 export const RESSERRE = grain({ forme: 'anneau', mode: LUEUR, sombre: 0.25, vie: [300, 300], taille: [120, 120], pousse: [1.15, 0.42], entre: 0.25, sort: 0.25, aplat: 0.5, alpha: 0.95 });
 /** Un anneau qui monte le long du corps. */
 export const MONTE = grain({ forme: 'anneau', mode: LUEUR, sombre: 0.1, vie: [620, 620], taille: [76, 76], pousse: [1, 0.86], entre: 0.2, sort: 0.45, aplat: 0.42, monte: [105, 105], air: 0.4, alpha: 0.9 });
+/** Une colonne de lumière, posée au sol. */
+export const COLONNE = grain({ forme: 'colonne', mode: LUEUR, sombre: 0.2, vie: [560, 560], taille: [150, 150], pousse: [0.8, 1.05], entre: 0.22, sort: 0.6, pied: true, alpha: 0.8 });
 export const SOUFFLE = grain({ forme: 'souffle', mode: MATIERE, teinte: [0xfff3dc], sombre: 0xb89a74, vie: [420, 420], taille: [160, 160], pousse: [0.3, 1], sort: 0.8, aplat: 0.5, alpha: 0.75, angle: [-PI, PI] });
 export const BRILLE = grain({ forme: 'eclat', mode: LUEUR, sombre: 0.25, vie: [320, 620], taille: [16, 30], pousse: [0.5, 0.7], surgit: 0.4, sort: 0.5, monte: [16, 62], vitesse: [0, 30], air: 1.4, frisson: 16, angle: [-0.4, 0.4] });
 export const POUDRE = grain({ forme: VOLUTES, mode: MATIERE, teinte: [0xfff6e4], sombre: 0xc9b191, vie: [420, 680], taille: [30, 48], pousse: [0.45, 1.25], sort: 0.75, vitesse: [40, 120], monte: [4, 34], air: 3.4, angle: [-PI, PI], tourne: [-1, 1], alpha: 0.85 });

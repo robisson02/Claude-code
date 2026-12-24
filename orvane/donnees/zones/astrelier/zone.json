@@ -18,7 +18,7 @@
       "chemin": "astrelier-torchons",
       "eau": "astrelier-lait-d-etoiles"
     },
-    "flancs": "craquele",
+    "flancs": "astrelier-plan-de-travail",
     "decors": [
       { "id": "astrelier-fouet-pleureur", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.1 },
       { "id": "astrelier-rouleau-compresseur", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.1 },
@@ -41,7 +41,7 @@
       "pos": null,
       "role": "sauvage",
       "traits": ["clairiere"],
-      "groupes": { "nombre": [2, 4] },
+      "groupes": { "nombre": [2, 4], "niveaux": [1, 3] },
       "texte": "Là où tout commence : on touche la constellation de son métier, on monte sur la grande balance de la Pesée, et l'on rejoint la Halle par la planche à découper."
     },
     {
@@ -59,7 +59,7 @@
       "pos": null,
       "role": "sauvage",
       "traits": ["pont", "riviere-EO"],
-      "groupes": { "nombre": [2, 4] },
+      "groupes": { "nombre": [2, 4], "niveaux": [1, 3] },
       "texte": "Un pont de lait d'étoiles entre la Halle et le Fourneau, avec un embranchement vers la Grande Casserole ; on y marche sans se mouiller, sauf si l'on s'arrête pour boire.",
       "sorties": { "N": "astrelier.halle-des-ebauches", "S": "astrelier.fourneau" }
     },
@@ -69,7 +69,7 @@
       "pos": null,
       "role": "sauvage",
       "traits": ["cour", "chemin-EO"],
-      "groupes": { "nombre": [2, 4] },
+      "groupes": { "nombre": [2, 4], "niveaux": [2, 4] },
       "texte": "L'île des premiers combats et de Mère Fournil : la Voie lactée ramène à la Halle, le monte-plats grimpe à la Penderie, et l'odeur de pâte tiède conduit à la Chambre à Lever.",
       "sorties": { "N": "astrelier.voie-lactee", "E": "astrelier.chambre-a-lever" }
     },
@@ -79,7 +79,7 @@
       "pos": null,
       "role": "sauvage",
       "traits": ["clairiere", "colline"],
-      "groupes": { "nombre": [2, 4] },
+      "groupes": { "nombre": [2, 4], "niveaux": [4, 7] },
       "texte": "On y borde la pâte sous des torchons tièdes et l'on parle tout bas ; elle touche le Fourneau d'un côté, le Grand Chariot de l'autre, et l'on en ressort toujours un peu plus gros.",
       "sorties": { "O": "astrelier.fourneau", "E": "astrelier.grand-chariot" }
     },
@@ -89,7 +89,7 @@
       "pos": null,
       "role": "sauvage",
       "traits": ["lac", "chemin-NS"],
-      "groupes": { "nombre": [2, 4] },
+      "groupes": { "nombre": [2, 4], "niveaux": [6, 9] },
       "texte": "La seule constellation où l'on puisse faire cuire des pâtes : son manche sert de pont depuis la Voie lactée, et son bec verseur donne tout droit sur le Grand Chariot.",
       "sorties": { "S": "astrelier.grand-chariot" }
     },
@@ -99,7 +99,7 @@
       "pos": null,
       "role": "sauvage",
       "traits": ["colline", "chemin-NS"],
-      "groupes": { "nombre": [2, 4] },
+      "groupes": { "nombre": [2, 4], "niveaux": [8, 11] },
       "texte": "Une constellation à roulettes, chargée de trois étages de gâteaux : on y monte de la Chambre à Lever ou de la Grande Casserole, et elle descend toute seule jusqu'au Moule.",
       "sorties": { "O": "astrelier.chambre-a-lever", "N": "astrelier.grande-casserole", "S": "astrelier.moule" }
     },
@@ -109,7 +109,7 @@
       "pos": null,
       "role": "entree-donjon",
       "traits": ["sommet", "mur"],
-      "groupes": { "nombre": [1, 2] },
+      "groupes": { "nombre": [1, 2], "niveaux": [10, 12] },
       "texte": "L'île la plus haute, où sèchent les tabliers de tous les métiers : passe-plat vers la Halle, monte-plats vers le Fourneau, et un toboggan-crêpe vers le Moule qui ne se remonte pas."
     },
     {
@@ -118,7 +118,7 @@
       "pos": null,
       "role": "remarquable",
       "traits": ["place", "gouffre"],
-      "groupes": { "nombre": [1, 3] },
+      "groupes": { "nombre": [1, 3], "niveaux": [10, 12] },
       "texte": "Tout en bas, une forêt de moules à gâteaux autour du Grand Moule qui ronfle ; on y arrive par le Grand Chariot ou par le toboggan, et la Grande Pelle y enfourne les artisans prêts pour Grand-Étal.",
       "sorties": { "N": "astrelier.grand-chariot" }
     }
@@ -173,33 +173,36 @@
   "monstres": ["croque-monsieur", "pain-perdu", "mie-graine", "grumeau", "mie-tron"],
   "rares": ["grumeau-chef"],
   "groupes": [
-    { "composition": ["pain-perdu", "mie-graine", "mie-tron"], "poids": 3 },
+    { "composition": ["grumeau"], "poids": 2 },
+    { "composition": ["mie-tron"], "poids": 2 },
+    { "composition": ["grumeau", "grumeau"], "poids": 3 },
+    { "composition": ["croque-monsieur", "mie-tron"], "poids": 3 },
     { "composition": ["croque-monsieur", "grumeau"], "poids": 3 },
     { "composition": ["pain-perdu", "mie-graine"], "poids": 3 },
-    { "composition": ["croque-monsieur", "mie-tron"], "poids": 3 },
-    { "composition": ["grumeau", "grumeau"], "poids": 3 },
-    { "composition": ["mie-graine", "mie-tron", "mie-tron"], "poids": 3 },
+    { "composition": ["mie-graine", "grumeau"], "poids": 3 },
+    { "composition": ["mie-graine", "mie-tron", "mie-tron"], "poids": 2 },
+    { "composition": ["pain-perdu", "mie-graine", "mie-tron"], "poids": 2 },
     { "composition": ["croque-monsieur", "croque-monsieur", "pain-perdu", "mie-graine"], "poids": 3, "brigadeMin": 2 },
-    { "composition": ["pain-perdu", "mie-graine", "grumeau", "mie-tron"], "poids": 3, "brigadeMin": 2 },
-    { "composition": ["croque-monsieur", "pain-perdu", "pain-perdu", "mie-tron"], "poids": 3, "brigadeMin": 2 },
-    { "composition": ["croque-monsieur", "mie-graine", "grumeau", "grumeau", "grumeau"], "poids": 3, "brigadeMin": 3 },
-    { "composition": ["croque-monsieur", "pain-perdu", "pain-perdu", "mie-graine", "mie-tron"], "poids": 3, "brigadeMin": 3 },
+    { "composition": ["grumeau", "grumeau", "grumeau", "mie-tron"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["pain-perdu", "mie-graine", "mie-graine", "mie-tron"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["croque-monsieur", "grumeau", "grumeau", "mie-tron", "mie-tron"], "poids": 3, "brigadeMin": 3 },
+    { "composition": ["croque-monsieur", "pain-perdu", "pain-perdu", "mie-graine", "mie-graine"], "poids": 3, "brigadeMin": 3 },
     {
-      "composition": ["croque-monsieur", "croque-monsieur", "croque-monsieur", "mie-graine", "grumeau", "mie-tron"],
+      "composition": ["croque-monsieur", "croque-monsieur", "mie-graine", "mie-graine", "mie-tron", "mie-tron"],
       "poids": 3,
       "brigadeMin": 4
     },
-    { "composition": ["pain-perdu", "mie-graine", "mie-graine", "grumeau", "mie-tron", "mie-tron"], "poids": 3, "brigadeMin": 4 }
+    { "composition": ["grumeau", "grumeau", "grumeau", "grumeau", "pain-perdu", "mie-tron"], "poids": 3, "brigadeMin": 4 }
   ],
   "recoltes": [
     { "ressource": "meteo-riz", "densite": 3 },
-    { "ressource": "carambolier-filant", "densite": 3 },
-    { "ressource": "banc-de-constellottes", "densite": 3 },
-    { "ressource": "cuillere-a-souche", "densite": 3 },
-    { "ressource": "champ-d-avoine", "densite": 3 },
-    { "ressource": "touffe-de-persil", "densite": 0.5 },
+    { "ressource": "carambolier-filant", "densite": 1.5 },
+    { "ressource": "banc-de-constellottes", "densite": 2 },
+    { "ressource": "cuillere-a-souche", "densite": 1 },
+    { "ressource": "champ-d-avoine", "densite": 5 },
+    { "ressource": "touffe-de-persil", "densite": 1.5 },
     { "ressource": "banc-de-gardons", "densite": 0.5 },
-    { "ressource": "tas-de-sel-gris", "densite": 1.5 },
+    { "ressource": "tas-de-sel-gris", "densite": 1 },
     { "ressource": "arbre-a-fagots", "densite": 0.5 }
   ],
   "donjons": ["penderie-des-tabliers"],

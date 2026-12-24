@@ -32,7 +32,7 @@ export async function rendre(graine: string, r: Recette, variante: number, sr: n
   const ctx = new Hors(r.stereo ? 2 : 1, Math.ceil(r.d * sr), sr), a = new Atelier(ctx, `${graine}#${variante}`, r.stereo === true);
   r.faire(a, variante);
   await derouler(a.batir(), presse);
-  return ctx.startRendering();
+  return a.rendre();
 }
 export const canauxDe = (b: AudioBuffer): Float32Array[] => Array.from({ length: b.numberOfChannels }, (_, i) => b.getChannelData(i));
 export function enTampon(canaux: readonly Float32Array<ArrayBuffer>[], sr: number): AudioBuffer {

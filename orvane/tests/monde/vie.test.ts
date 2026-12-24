@@ -5,6 +5,7 @@ import { D } from '../../src/donnees';
 import { monde } from '../../src/monde';
 import { creerAlea } from '../../src/noyau/alea';
 import { systeme } from '../../src/systeme';
+import type { Case } from '../../src/types/commun';
 import type { BossDef, MonstreDef } from '../../src/types/contenu';
 import type { Compte, EtatGroupe } from '../../src/types/etat';
 import { cle, compteDe, compteHabille, installerEssai } from './outils';
@@ -50,15 +51,28 @@ describe('les groupes d\'une carte', () => {
       expect(l.length).toBeGreaterThan(200);
       for (const g of l) for (const m of g.membres) {
         const [a, b] = D.monstre(m.monstre).niveaux;
-        expect(m.niveau).toBeGreaterThanOrEqual(Math.max(a, min - 1)); expect(m.niveau).toBeLessThanOrEqual(Math.min(b, max + 1));
+        expect(m.niveau).toBeGreaterThanOrEqual(Math.max(a, min)); expect(m.niveau).toBeLessThanOrEqual(Math.min(b, max));
       }
     }
   });
 
+  const niveau = (id: string) => { const l = tirages(60, [16], [id]).flatMap(g => g.membres.map(m => m.niveau)); return l.reduce((s, x) => s + x, 0) / l.length; };
   it('sont plus forts vers le donjon que près du village', () => {
     // Le village des Prés est au milieu, le donjon au sud-ouest : la carte 7 est plus haute que la carte 3, à l'opposé
-    const niveau = (id: string) => { const l = tirages(60, [16], [id]).flatMap(g => g.membres.map(m => m.niveau)); return l.reduce((s, x) => s + x, 0) / l.length; };
     expect(niveau('pres.carte-7')).toBeGreaterThan(niveau('pres.carte-3') + 0.5);
+  });
+
+  it('montent avec la marche depuis le village quand la zone n\'a pas de place sur la grande carte', () => {
+    installerEssai(['centrale', 'fournil']);
+    // Le village est la carte 3 : la 2 est juste après, la 4 à trois cartes, la 7 à quatre ; le donjon est sur la 9
+    const [pres, loin, bout, donjon] = [2, 4, 7, 9].map(k => niveau(`fournil.carte-${k}`)) as [number, number, number, number];
+    expect(loin).toBeGreaterThan(pres + 0.5); expect(bout).toBeGreaterThan(loin); expect(donjon).toBeGreaterThan(bout);
+  });
+
+  it('suivent la plage que la fiche donne à la carte', () => {
+    installerEssai(ZONES, c => { const { carte } = c.cartes.get('pres.carte-7')!; carte.groupes = { nombre: [2, 4], niveaux: [14, 15] }; for (const m of c.monstres.values()) if (m.zone === 'pres') m.niveaux = [1, 40]; });
+    const vus = new Set([1, 4].flatMap(n => tirages(30, new Array<number>(n).fill(16), ['pres.carte-7'])).flatMap(g => g.membres.map(m => m.niveau)));
+    expect([...vus].sort()).toEqual([14, 15]);
   });
 
   it('grandissent avec la brigade, sans dépasser six monstres', () => {
@@ -69,6 +83,26 @@ describe('les groupes d\'une carte', () => {
       moyennes.push(l.reduce((s, x) => s + x, 0) / l.length);
     });
     for (let k = 1; k < 4; k++) expect(moyennes[k]!).toBeGreaterThan(moyennes[k - 1]!);
+  });
+
+  it('se remettent à jour dans une partie commencée avant un changement du contenu, sans perdre leur Arrivage', () => {
+    const c = compteDe(16), avant = structuredClone(monde.groupes(c, 'pres.carte-7')), partie = JSON.parse(JSON.stringify(c)) as Compte;
+    // La fiche donne maintenant une plage à la carte : les groupes gardés dans la partie étaient trop forts
+    installerEssai(ZONES, k => { k.cartes.get('pres.carte-7')!.carte.groupes = { nombre: [2, 4], niveaux: [13, 13] }; for (const m of k.monstres.values()) if (m.zone === 'pres') m.niveaux = [1, 40]; });
+    const apres = structuredClone(monde.groupes(partie, 'pres.carte-7'));
+    expect(avant.some(g => g.membres.some(m => m.niveau > 13))).toBe(true);
+    expect(apres.map(g => [g.uid, g.depuis])).toEqual(avant.map(g => [g.uid, g.depuis]));
+    expect(new Set(apres.flatMap(g => g.membres.map(m => m.niveau)))).toEqual(new Set([13]));
+    // Et on n'y touche plus ensuite
+    expect(monde.groupes(partie, 'pres.carte-7')).toEqual(apres);
+  });
+
+  it('rentrent chez eux quand la carte a été refaite, mais se promènent librement autour', () => {
+    const c = compteDe(16), carte = monde.carte('pres.carte-7'), g = monde.groupes(c, carte.id)[0]!, place = carte.groupes.find(p => p.uid === g.uid.split('.')[0])!;
+    const loin = (q: Case) => Math.abs(q[0] - place.maison[0]) + Math.abs(q[1] - place.maison[1]), cases = carte.terrain.flatMap((l, y) => l.flatMap((t, x) => (t === 'sol' ? [[x, y] as Case] : [])));
+    const aCote = cases.find(q => loin(q) === place.rayon)!, auBout = cases.find(q => loin(q) > 15)!;
+    g.case = [...aCote]; expect(monde.groupes(c, carte.id).find(x => x.uid === g.uid)!.case).toEqual(aCote);
+    g.case = [...auBout]; expect(monde.groupes(c, carte.id).find(x => x.uid === g.uid)!.case).toEqual(place.maison);
   });
 
   it('se recomposent quand la brigade change, à la même place et sans perdre leur Arrivage', () => {

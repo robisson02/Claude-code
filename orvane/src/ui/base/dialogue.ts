@@ -127,8 +127,13 @@ export async function dialogue(pnj: PnjDef, d: DialogueDef): Promise<void> {
       const { compte, artisan } = jeu, n = systeme.noeudDialogue(compte, artisan, d, id);
       if (!n) break;
       const brut = d.noeuds.find(x => x.id === n.id) ?? n;
-      const r = await f.dire(n, reponsesMontrees(brut, n, c => systeme.evaluer(c, compte, artisan), c => systeme.expliquer(c, compte, artisan)));
-      if (!r) break;
+      const l = reponsesMontrees(brut, n, c => systeme.evaluer(c, compte, artisan), c => systeme.expliquer(c, compte, artisan)), r = await f.dire(n, l);
+      if (!r) {
+        // Partir quand il ne restait qu'à dire au revoir, c'est dire au revoir : l'étape racontée compte
+        const adieu = l.every(x => x.vers === null) ? l.find(x => !x.raison && x.actions.every(a => a.type === 'fin' || (a.type as string) === 'valider-etape')) : undefined;
+        if (adieu) await agir(adieu, apres);
+        break;
+      }
       const suite = await agir(r, apres);
       if (suite === null) break;
       id = suite ?? n.id;

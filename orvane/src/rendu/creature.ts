@@ -93,6 +93,8 @@ export class Corps {
 
   transparence(a: number): void { this.alphaVoulu = a; }
   teinter(c: number): void { this.teinte = c; }
+  /** Visé : le corps s'éclaire doucement, en cadence. */
+  vise = false;
 
   /** À chaque image : pose du moment, puis déformation du maillage. */
   maj(t: number): void {
@@ -149,6 +151,7 @@ export class Corps {
         v[k] = X + x * cos - y * sin; v[k + 1] = Y + x * sin + y * cos;
       }
     }
+    if (this.vise) P.eclat = Math.max(P.eclat, 0.13 + 0.12 * Math.sin(t / 115));
     const al = P.alpha * this.alphaVoulu;
     maille.setAlpha(al);
     if (P.eclat > 0.02) { const e = Math.round(255 * Math.min(1, P.eclat)); maille.setTintMode(Phaser.TintModes.ADD).setTint((e << 16) | (e << 8) | Math.round(e * 0.86)); }

@@ -198,6 +198,8 @@ export class Pion {
     if (texte) this.signe = ecrire(this.terrain.scene, texte, 30, teinte).setDepth(PLAN.textes + 1);
   }
 
+  /** Une cible du sort qu'on s'apprête à lancer. */
+  viser(oui: boolean): void { this.corps.vise = oui; }
   transparence(a: number): void { this.alpha = a; this.corps.transparence(a); }
   /** Haut de la tête, en unités monde. */
   get tete(): { x: number; y: number } { const b = this.corps.boite; return { x: this.corps.x, y: b.y }; }

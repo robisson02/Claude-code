@@ -1,0 +1,358 @@
+{
+  "zone": "hauts-de-cuisse",
+  "sousTitre": "Vent debout, poules assises, foulard obligatoire",
+  "arrivee": "Il pleut. Le vent sent la bruyère et le bouillon, et la lande caquette de partout à la fois. Quelque chose claque, aussi. Clac, clac, clac. Ce n'est pas ton tablier. Une poule te sourit. De toutes ses dents.",
+  "style": "landes",
+  "flancs": "hauts-de-cuisse-tourbe",
+
+  "monstres": {
+    "caille-ou": {
+      "texte": "Elle couve des cailloux depuis toujours. Personne n'a osé le lui dire. Elle trouve qu'ils ont ses yeux.",
+      "repliques": ["(Elle te fixe. Depuis lundi.)"],
+      "sorts": [
+        "Caille-asse | 3 cm, 1-3, 1 par cible : degats + retire 1 pas | Une poignée de gravier, à trois cases au plus. Il en reste dans tes sabots : 1 Pas de moins.",
+        "Dure comme pierre | 2 cm, soi, relance 2, priorite 2 : +15 conservation 5t | À la coque, mollet, dur : 15 de Conservation de plus tous les deux tours, et ça s'ajoute. N'attends pas la fin de la cuisson.",
+        "Pierre qui roule | 3 cm, 1-3 ligne, cible caseLibre, croix 1 sans-centre, relance 2 : bond + degats + pousse 1 | Elle dévale tout droit, trois cases au plus, et bouscule d'une case tous ceux qu'elle trouve autour de l'arrivée."
+      ]
+    },
+    "poule-ardente": {
+      "texte": "Elle prend feu pour un oui, pour un non, et surtout pour un « calme-toi ». Ne lui dis pas « calme-toi ».",
+      "repliques": ["MOI, ÉNERVÉE ?!"],
+      "sorts": [
+        "Prise de bec | 3 cm : degats x2 | Deux coups de bec. Le premier pour discuter, le second pour conclure.",
+        "Voler dans les plumes | 3 cm, 2-4, cible ennemi, relance 2 : dans-le-dos + degats + brule 2t | Elle te saute par-dessus, te tombe dans le dos, et tu Brûles pendant deux tours.",
+        "Cuite à point | 2 cm, soi, relance 3 : si blessee : +40% degats 3t + +1 pas 3t | Sous la moitié de ses Victuailles, elle s'embrase pour trois tours : 40 % de dégâts et 1 Pas de plus. Finis-la d'un coup, ou laisse-la tiède."
+      ]
+    },
+    "poule-mouillee": {
+      "texte": "Elle a peur de l'eau, du vent, de toi et de son ombre. Mais qu'une amie soit blessée, et elle traverse la lande avec un bol, sans en renverser une goutte.",
+      "repliques": ["Je vous soutiens, les filles ! De très loin !"],
+      "sorts": [
+        "Goutte au bec | 3 cm, 1-4 : degats | Elle éternue dans ta direction, elle s'excuse, et elle éternue encore.",
+        "Sauve qui pleut | 2 cm, 1-3, cible caseLibre, relance 2 : bond + pose nappe croix 1 2t entree : retire 1 pas | Elle détale à trois cases, et une flaque s'étale autour d'elle pour deux tours : qui y entre perd 1 Pas.",
+        "Bouillon de poule | 3 cm : soin | Une tasse bien chaude, pour elle ou pour une amie, à quatre cases au plus. Elle souffle dessus avant."
+      ]
+    },
+    "coq-a-l-ane": {
+      "texte": "Une bête très ancienne, connue surtout pour… Tiens, il pleut. Tu as pensé à rentrer ton linge ?",
+      "repliques": ["Je vais te régler ton… Oh, un nuage !"],
+      "sorts": [
+        "Raconter des âneries | 3 cm, 1-5 : degats | Ça ne veut rien dire, ça dure longtemps, et ça fait mal quand même.",
+        "Changer de sujet | 2 cm, 1-5, cible ennemi, relance 2 : dissipe bonus | Tu parlais de ta Levure ? Il parle d'autre chose, et tous tes bonus s'effacent. Garde-les pour quand il aura le dos tourné.",
+        "« À propos… » | 3 cm, 1-4, cible ennemi, relance 2 : degats 0.5 + retire 1 cm | Une histoire sans queue ni crête. Le temps de l'écouter, tu perds 1 CM.",
+        "Cocori-han | 3 cm, soi, rond 1 sans-centre, relance 2 : degats 0.5 + pousse 2 | Il crie des deux côtés à la fois : ses voisins prennent un coup et reculent de deux cases."
+      ]
+    },
+    "dindon-de-la-farce": {
+      "texte": "Toute sa vie, on a ri de lui. Il s'est acheté un coussin qui fait du bruit, et maintenant, c'est lui qui rit. Il rit tout seul, mais il rit.",
+      "repliques": ["Assieds-toi donc. Si, si. J'insiste."],
+      "sorts": [
+        "Farce et attrape | 3 cm, 2-5 : degats | « C'est une farce », dit-il. Une grosse boule de farce, de deux à cinq cases. Attrape.",
+        "Coussin surprise | 2 cm, 1-4, relance 2, plafond 3 : pose piege 4t : degats 0.5 + pousse 2 | Un coussin, caché sous une case. Qui marche dessus est repoussé de deux cases, loin du Dindon, dans un bruit qu'on ne décrira pas.",
+        "Poignée de patte | 3 cm, contact, relance 2 : degats + rebond x2 2 50% | Il te serre la patte, et la secousse saute sur deux voisins, à deux cases, pour la moitié des dégâts. N'y allez pas en groupe."
+      ]
+    },
+    "oie-du-plus-fort": {
+      "texte": "Juge, avocate et gendarme à la fois. Elle a gagné tous ses procès : en face, personne n'a osé venir.",
+      "repliques": ["Article premier : TOI."],
+      "sorts": [
+        "Coup de règlement | 3 cm : degats | En trois exemplaires. Signe ici, ici, et là où ça fait mal.",
+        "Jeu de l'oie | 3 cm, relance 2 : degats + pousse 3 | Tu recules de trois cases. Un mur t'arrête avant ? Ça fait plus mal, c'est dans le règlement.",
+        "Nul n'est censé ignorer l'oie | 2 cm, soi, rond 5 sans-centre, ennemis, relance 2 : attire 2 | Convocation générale : tous ceux qui gardent leurs distances, à cinq cases au plus, sont attirés de deux cases.",
+        "Hors-l'oie | 2 cm, 1-5, cible ennemi, relance 3 : marque 20 2t | Elle désigne un coupable. Pendant deux tours, tous ses amis le visent, et il reçoit 20 % de dégâts en plus."
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "Un étang couvert d'étiquettes. On y entre pour une boîte d'allumettes, on en ressort avec un paravent, six bougies et un flamant rose. Sans les allumettes.",
+    "titre": "Sans fourbi ni loi",
+    "salles": [
+      "On avance de nénuphar en nénuphar. Chacun porte un prix, et s'enfonce un peu quand on le lit.",
+      "Tout ce que tu as perdu un jour est ici : le parapluie, la petite cuillère, la chaussette gauche. Ils font semblant de ne pas te reconnaître.",
+      "L'étang est donné, c'est écrit dessus. C'est la sortie qui est payante."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "S2 remontant1",
+    "pieces": {
+      "toque": "serre-tete plume | La mode de la saison : rouge, molle, et portée très haut.",
+      "tablier": "gilet losanges | Tricoté main. Il gratte, il est trop grand, et tu le garderas toute ta vie.",
+      "medaille": "medaille plume | Pour avoir chanté juste, une fois, un mardi.",
+      "bague": "bague ecailles | Elle donne le droit de gratter la terre en public.",
+      "ceinture": "cordon broderie | Jambon, fromage, chapelure. Il tient la taille, et il tient au ventre.",
+      "sabots": "bottes | Elles montent très haut, se retirent à deux mains, et se finissent avec les doigts."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "E2 ouverture1",
+    "coup": "Fin de la fête | Elle se déroule d'un coup, et ceux d'en face rentrent chez eux.",
+    "pieces": {
+      "toque": "chapeau grelot | Dans chaque fête, à minuit, quelqu'un finit par le porter. Ce soir, c'est toi.",
+      "tablier": "cape pois | Imperméable à tout, sauf aux remarques.",
+      "medaille": "medaille epingle | Il est vide. Il a beaucoup de réunions.",
+      "outil": "On souffle, elle se déroule sur six mètres. C'est la fête, surtout pour celui qui souffle."
+    }
+  },
+  "compagnon": { "profil": "coupDeMaitre2 rideau1", "texte": "Ni l'œuf ni la poule : les deux. Il a gardé son coquetier, et il est de mauvaise humeur jusqu'à midi." },
+
+  "objets": {
+    "oeuf-vraiment-dur": "Trois minutes : à la coque. Dix minutes : dur. Celui-ci est sur le feu depuis l'âge de pierre.",
+    "plume-flambee": "Idéale pour les lettres enflammées. Prévoir un seau.",
+    "chair-de-poule": "Elle frissonne encore. Mets-lui un foulard.",
+    "fil-de-la-conversation": "Tout le monde le perd. Toi, tu l'as dans la poche.",
+    "farce-fine": "Si fine que personne ne l'a comprise.",
+    "article-de-l-oie": "Article premier : l'oie a raison. Il n'y a pas d'article deux.",
+    "langue-de-poche": "Toujours dans la poche. Souvent dans celle des autres.",
+    "gardon-tres-calme": "Il a vu l'hameçon. Il a vu la poêle. Il respire par le ventre.",
+    "baie-de-cane-berge": "Une cane la couve depuis trois semaines. On n'ose pas lui dire.",
+    "cone-inhoubliable": "Tu t'en souviendras toute ta vie. De quoi, déjà ?",
+    "buche-a-mi-temps": "Elle brûle le matin. L'après-midi, elle a piscine.",
+    "cle-de-cuisse": "Un tour à gauche, un tour à droite. Ensuite, elle fait un très bon bouillon."
+  },
+  "nouveaux": [
+    "quete | Œuf de la ligne de départ | oeuf #F6E7CF #D98A3A | Il en faut douze. Celui-ci a le trac.",
+    "quete | Rien du tout | parchemin #EFE3C2 #6E7A52 | C'était écrit sur le coffre. C'est plié en quatre, et ça sent la vanille.",
+    "pain | Mouillette de secours | À tremper dans un œuf, dans une soupe, ou dans un gros chagrin.",
+    "soupe | Coup de pot-au-feu | Une chance sur deux d'y trouver un trèfle à quatre feuilles. Sinon, c'est du persil.",
+    "plat | Omelette sans casser d'œufs | donne conservation | Personne ne sait comment c'est fait. Les œufs non plus : ils dorment.",
+    "ceinture | Canard de bain-marie | C2 victuailles1, allure ceinture | Une bouée. Elle flotte, elle couine, et elle tient au chaud.",
+    "outil pilon | Pilon de poulet | T2 coupDeMaitre1 | On écrase avec le gros bout, on grignote par l'autre."
+  ],
+
+  "pnj": {
+    "mere-poule": {
+      "accueil": "Tu as manzé ? (Elle retire son dentier.) Mangé. Tu as mangé ? Et ton foulard ? … Ne me dis pas que tu as mangé sans ton foulard.",
+      "libere": "J'ai tricoté une écharpe à la Poule de Troie. Vingt-deux mètres. (Elle regarde ton cou.) Il me reste de la laine.",
+      "bavardages": [
+        ["Tu tricotes pour qui ?", "Pour l'Époulevantail. Il dit qu'il n'a pas froid. Ils disent tous ça, et après, ils toussent."],
+        ["Tu as combien de poussins ?", ["Six. Plus ceux des autres. Plus toi.", "> Je ne suis pas un poussin.", "Tourne-toi, que je voie ce col. (Elle te recoiffe avec un coin de son châle.) … Sept."]]
+      ],
+      "adieu": "Oui, j'ai mon foulard."
+    },
+    "paul-ailler": {
+      "accueil": "Quarante-sept, quarante-huit, quarante-n… Bonjour. (Il ferme les yeux un instant.) Un. Deux.",
+      "libere": "Quatre cent douze ! J'ai fini ! Quarante ans, et j'ai fini ! (Il regarde ses œufs. Il te regarde.) … Dis-moi bonjour, s'il te plaît.",
+      "bavardages": [
+        ["C'est combien, l'œuf ?", "Cinq. Six. Sept. … Pardon, tu disais ?"],
+        ["(Ne surtout pas dire bonjour.)", "Soixante. Soixante et un. C'est délicat de ta part. Soixante-deux. Ça fait un peu froid, quand même. Soixante-trois."]
+      ],
+      "adieu": "(Partir sans dire au revoir.)"
+    },
+    "coco-rico": {
+      "accueil": "COCORICO ! … (Elle bâille.) Voilà. C'est tout pour aujourd'hui. Demain, même heure, même volume.",
+      "libere": "Ce matin, ils étaient tous debout avant moi, à embrasser leur bouilloire. (Elle bâille.) J'ai crié quand même. Tout bas. Pour le principe.",
+      "bavardages": [
+        ["Pourquoi cinq heures ?", "À six heures, les gens se réveillent tout seuls. Où serait le métier ?"],
+        ["On voit quoi, à cinq heures ?", ["Tout. Le soleil qui se lève, là. Et là-bas, au sud, un éclair. Toujours au même endroit.", "> Et que fait-il ?", "Rien. J'ai crié pour le réveiller. (Elle remonte sa couette.) Il ne dormait pas."]]
+      ],
+      "adieu": "(Éteindre la lumière.)"
+    },
+    "jean-peche": {
+      "accueil": "J'en pêche. (Il montre l'eau. Puis le ciel. Puis toi.)",
+      "libere": "J'en pêche plus. (C'est la plus longue phrase de sa vie. Il s'assoit.)",
+      "bavardages": [["De quoi, exactement ?", ["J'en pêche.", "> Des gros ?", "(Il te montre la taille avec une seule main, parce que l'autre tient la canne. Ça n'aide pas beaucoup.)", "> Impressionnant. (Par politesse.)"]]],
+      "adieu": "Moi aussi, à bientôt."
+    },
+    "abel-occase": {
+      "accueil": "Approche. (Il baisse la voix.) Je t'ai gardé quelque chose d'exceptionnel. Je ne le montre à personne. … C'est une chaise.",
+      "libere": "Vendue ! La chaise ! Un prix fou ! (Il reste debout. Il regarde autour de lui.) … Je m'assois où, moi, maintenant ?",
+      "bavardages": [
+        ["Qu'a-t-elle d'exceptionnel ?", "Elle a appartenu à quelqu'un d'assis."],
+        ["Et au fond de la mare ?", "Des tas. Fouille-les avant elle, sinon c'est sur toi qu'elle essaie la marchandise. Et ne laisse pas traîner les têtards : ça grandit, et ça a faim."]
+      ],
+      "adieu": "Je préfère rester debout."
+    },
+    "compagnon-du-tour": { "carte": "aile-ou-la-cuisse", "quand": "quete chapitre encours e2", "accueil": "Chut ! On ne parle pas à quelqu'un qui nage." },
+    "vieux-coq": {
+      "nom": "Le doyen des Coqs-à-l'Âne", "titre": "témoin de tout, sauf de la fin", "carte": "oeufs-brouillards", "dessin": "coq-a-l-ane", "quand": "quete l-oeuf-ou-la-poule encours e1",
+      "accueil": "Où en étions-nous ? Moi, j'étais aux navets."
+    },
+    "oeuf-oublie": {
+      "nom": "L'œuf oublié", "titre": "froid d'un côté", "carte": "mont-blanc-de-poulet", "dessin": "oeuf-a-la-coq", "quand": "quete l-oeuf-ou-la-poule encours e2",
+      "accueil": "(Il ne dit rien. C'est un œuf.)"
+    },
+    "la-favorite": {
+      "nom": "La Favorite", "titre": "en tête depuis avant le départ", "carte": "poule-position", "dessin": "poule-ardente", "quand": "quete marcher-sur-des-oeufs encours",
+      "accueil": "Je suis première ! (Personne n'est encore parti.)"
+    },
+    "trappe": {
+      "nom": "Une trappe", "titre": "sous l'aile gauche", "carte": "poule-de-troie", "dessin": "tot-ou-tetard", "quand": "quete poule-y-es-tu encours",
+      "accueil": "(Douze voix.) Il n'y a toujours personne !"
+    }
+  },
+
+  "chapitre": {
+    "resume": "Toutes les poules ont des dents, et chaque matin, il manque une bouilloire. Tiens les promesses du village, trouve d'où viennent ces dentiers, et rapporte de quoi faire une tisane.",
+    "offre": [
+      "> C'est quoi, ce bruit de castagnettes ?",
+      "Ce sont les poules. Elles claquent des dents. Elles ont des DENTS ! Un matin, devant chaque porte, un dentier à ressort. Gratuit. Avec un ruban.",
+      "> C'est plutôt gentil.",
+      "C'est affreux ! Tout le monde avait promis quelque chose « pour quand les poules auraient des dents » ! L'instituteur doit danser avec un Caille-ou ! Il a mal au dos, cet homme-là !",
+      "> Et les dentiers, c'est vraiment gratuit ?",
+      "Penses-tu ! Le soir, un dentier. Et le matin, plus de bouilloire ! (Elle referme ton col, sans te demander.) On a froid, on n'a pas de tisane, et la liste est longue.",
+      "> Donne-moi la liste.", "> Je reviendrai quand les poules auront des ailes."
+    ],
+    "encours": "Ça claque toute la nuit, la liste s'allonge, et toi, tu n'as pas fini ta soupe.",
+    "etapes": [
+      { "faire": ["tuer caille-ou x2", "tuer poule-ardente x2"], "texte": "Tenir les promesses du village : un tango avec deux Cailles-ou (c'était l'instituteur), et deux Poules-ardentes à souffler comme des bougies (c'était tante Agathe)." },
+      { "faire": "parler compagnon-du-tour",
+        "dit": [
+          "(À plat ventre sur un rocher, une bouée canard autour du ventre, il nage. Il n'y a pas une goutte d'eau.) Ne me parle pas ! Je suis en pleine mer !",
+          "> Tu es sur un rocher.",
+          "Justement, je m'accroche ! J'avais juré d'apprendre quand les poules auraient des dents. Je me croyais tranquille pour la vie.",
+          ">! Tu veux que je te pousse ? | Pas avant la troisième leçon !", "> (Lui verser un verre d'eau sur la tête.)",
+          "(Il boit la tasse. Il se débat. Il traverse le rocher dans toute sa largeur, touche le bord, et se relève, ruisselant de fierté.) J'ai NAGÉ !",
+          "> C'était magnifique.",
+          "Au fait, à la Tourbière, il y a une caisse qui claque des dents, sous l'eau. Elle doit avoir froid. Moi, je file en Forêt-Noire : j'ai reçu un carton d'invitation. Un grand carton, juste à ma taille.",
+          "> Juste à ta taille ?",
+          "Avec des trous pour respirer. Les gens sont d'une délicatesse ! (Il s'en va à la brasse, sur le chemin.)",
+          "> (Dire au revoir à la bouée.)"
+        ] },
+      { "faire": "parler jean-peche",
+        "dit": [
+          "(Il tient sa canne à deux mains. Au bout du fil, quelque chose tire très fort.) J'en pêche !",
+          "> (Tirer avec lui.)",
+          "(La Tourbière mousse, gonfle, déborde. Une grosse caisse sort de l'eau, en claquant des dents.)",
+          "> Des dentiers !",
+          "J'en pêche. (Il te montre l'étiquette : « Dentiers à ressort, taille poule. Un offert, une bouilloire reprise. En cas de question, voir la mare. »)",
+          "> C'est la mare qui fait l'échange !",
+          "(Il hoche la tête. Puis il en essaie un. Clac.) Z'en pêche.",
+          "> Ça te va très bien."
+        ] },
+      { "faire": "donjon" }
+    ],
+    "rendue": [
+      "(Les poules rendent leurs dentiers, une par une. Ça claque au fond du panier. Dans chaque maison, une bouilloire siffle.) Tu as mangé ? Tu as ton foulard ? Tu as mangé avec ton f…",
+      "> Et toi ? Tu as mangé ?",
+      "(Elle s'arrête net. Les six poussins aussi. Personne ne lui avait jamais posé la question.) … Moi ? Un bout de quelque chose. Debout. Hier, je crois.",
+      "> Assieds-toi. (Lui couper une tartine.)",
+      "(Elle mange, assise, très droite. Elle a mis son foulard.) … C'est bon. (Un temps.) La prochaine fois, on fera attention à ce qu'on promet. On dira : quand les grenouilles auront des poils.",
+      "> (Regarder la mare, par prudence.)"
+    ]
+  },
+  "secondaires": [
+    {
+      "niveau": 53,
+      "resume": "Paul Ailler et la Mère Poule se disputent depuis quarante ans pour savoir qui était là en premier. Un témoin a tout vu ; par malheur, il change toujours de sujet. Prépare-toi à fâcher la moitié de la basse-cour.",
+      "offre": [
+        "> La Mère Poule ne te parle plus ?",
+        "Elle dit que la poule était là en premier. (Il pose un œuf sur la table.) Un. Moi, je dis : l'œuf. Ça dure depuis quarante ans. Deux.",
+        "> Et qui a raison ?",
+        "Le doyen des Coqs-à-l'Âne y était. Il vit aux Œufs Brouillards. Seulement, il change de sujet juste avant la fin. Trois.",
+        "> Je vais le faire parler.", "> Bonjour ! (Et partir en courant.)"
+      ],
+      "encours": "Alors, l'un ou l'autre ? Ou l'autre et l'un ? … Voilà, j'ai perdu le compte.",
+      "etapes": [
+        { "faire": "parler vieux-coq", "texte": "Aux Œufs Brouillards, faire parler le doyen des Coqs-à-l'Âne. Il ne dit jamais ce qu'on lui demande.",
+          "dit": [
+            "L'œuf ou la poule ? Mais j'y étais ! Je le revois encore ! Le premier arrivé, c'était… Tiens, il pleut.",
+            ">! Et le premier, c'était ? | C'était un mardi. Tu aimes les mardis ? Moi, ce sont les navets.", "> Parlons de la pluie, alors.",
+            "La pluie ? Oh, elle ne le dérange pas. L'œuf, je veux dire. Le tout premier. Il est resté là-haut, au Mont Blanc-de-Poulet. Personne n'a jamais fini de le couver.",
+            "> Merci ! Et la pluie ?",
+            "Quelle pluie ?",
+            "> (Partir, vite.)"
+          ] },
+        { "faire": "parler oeuf-oublie", "texte": "Au Mont Blanc-de-Poulet, trouver l'œuf que personne n'a fini de couver. Prévoir la nuit.",
+          "dit": [
+            "(Un œuf, tout seul, dans un coquetier de cuivre. Il est froid d'un côté.)",
+            ">! (Lui poser la question.) | (Il ne répond pas. C'est un œuf.)", "> (S'asseoir dessus, tout doucement.)",
+            "(Il pleut. D'ici, on voit toutes les fenêtres du pays. Elles s'éteignent, l'une après l'autre.)",
+            "> (Ne pas bouger.)",
+            "(Il pleut autrement. Tes sabots se remplissent. Dessous, quelque chose devient tiède.)",
+            "> (Ne toujours pas bouger.)",
+            "(Cinq heures. Très loin, quelqu'un crie « cocorico ». Et, juste sous toi, une toute petite voix répond. Crac.)",
+            "> Bonjour, toi. {donner oeuf-a-la-coq}"
+          ] },
+        { "faire": "parler paul-ailler", "texte": "Rapporter la réponse à Paul Ailler, devant toute la basse-cour.",
+          "dit": [
+            "Alors ? L'œuf ? (La Mère Poule arrive, les ailes sur les hanches.) Ou la poule ? (Toute la basse-cour s'approche.)",
+            ">! L'œuf. | (La moitié de la basse-cour t'applaudit. L'autre moitié retrousse ses plumes.) Réfléchis encore.",
+            ">! La poule. | (L'autre moitié t'applaudit. La première retire ses applaudissements.) Réfléchis mieux.",
+            "> Les deux. (Sortir le petit de ton sac.)",
+            "(Une coquille. Une crête. Un coquetier.) … Un. (Paul le regarde d'en haut.) Deux. (Il le regarde d'en bas.) … Un ?",
+            "> Voilà.",
+            "(La Mère Poule n'a rien dit. Elle lui a déjà mis un foulard.)",
+            "> (Recompter avec Paul. Trouver un.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 49,
+      "offre": [
+        "> (Soulever un coin de la couette.)",
+        "Hmm ? Il est midi ? … MES ŒUFS ! Je les ai laissés sur la ligne de départ ! La course des poules part dans une heure !",
+        "> Alors, cours !",
+        "Trente coureuses, soixante pattes, et mes douze œufs au milieu. J'irais bien. (Elle se recouche.) Mais j'ai déjà fait ma journée.",
+        "> J'y vais. Sur la pointe des pieds.", "> Moi aussi, j'ai fait ma journée."
+      ],
+      "encours": "Zzz… Pas un seul crac, hein. J'ai l'oreille fine. … Zzz.",
+      "etapes": [
+        { "faire": "tuer dindon-de-la-farce x2", "texte": "Des Dindons-de-la-Farce ont glissé leurs coussins sous la ligne de départ. En convaincre deux de les reprendre, avant qu'un œuf ne sursaute." },
+        { "faire": "parler la-favorite", "texte": "À La Poule-Position, ramasser les douze œufs sans un crac. Et retenir les coureuses, si possible.",
+          "dit": [
+            "(Douze œufs, bien alignés sur la ligne. Derrière, trente poules, le bec tendu.)",
+            "> (Retirer tes sabots, et avancer.)", ">! (Courir les ramasser.) | (Crac. C'était ton genou. Trente poules sursautent. Toi aussi.)",
+            "(Un œuf. Deux. Cinq. Onze. La Favorite lève la patte.) À vos marques ! Prêtes !",
+            "> Attends ! Elle est où, l'arrivée ?",
+            "Eh bien, elle est… (Elle ouvre le bec. Elle regarde à gauche. Elle regarde à droite.) C'est… Quelqu'un sait ? (Trente poules réfléchissent. On n'avait jamais entendu ça.)",
+            "> (Prendre le douzième, et filer.) {donner oeuf-de-la-ligne-de-depart x12}"
+          ] },
+        { "faire": "rapporter oeuf-de-la-ligne-de-depart x12 a coco-rico", "texte": "Rapporter les douze œufs à Coco Rico, sans un seul crac.",
+          "dit": [
+            "Tous les douze ! Et pas un crac ! (Elle en prend un, et le casse sur le bord du lit.)",
+            "> MAIS ?!",
+            "Quoi ? Ils sont durs. C'est mon pique-nique. (Elle sale.) Tu me vois laisser des œufs frais sur une ligne de départ ? C'est dangereux.",
+            "> (S'asseoir. Respirer.)",
+            "Tiens, prends-en un. Tu as une tête à avoir marché sur quelque chose.",
+            "> (Crac.)"
+          ] }
+      ]
+    },
+    {
+      "niveau": 51,
+      "offre": [
+        "> Elle fait du bruit, la nuit, la Poule de Troie ?",
+        "J'en pêche. (Il met un doigt sur sa bouche. Au loin, la grande poule de bois caquette. Ça sent la bougie à la vanille.)",
+        "> Il y a quelqu'un dedans ?",
+        "(Il hausse les épaules. Il lève le bras gauche, et montre une trappe, dessous. Puis il te montre, toi.) J'en pêche.",
+        "> Compris. J'y vais, et je compte.", "> J'en pêche aussi."
+      ],
+      "encours": "J'en pêche ? (Cette fois, c'est une question.)",
+      "etapes": [
+        { "faire": "parler trappe", "texte": "Ouvrir la trappe, sous l'aile gauche de la Poule de Troie, et compter les passagers. Officiellement, il n'y en a aucun.",
+          "dit": [
+            "(Douze petits lits. Douze bougies à la vanille. Douze bosses sous les draps, qui ne respirent plus.)",
+            "> Il y a quelqu'un ?",
+            "(Douze voix.) Non !",
+            ">! Combien êtes-vous ? | (Douze voix.) Zéro !", "> Qui veut de la soupe ?", ">! Sortez de là ! | (Personne ne sort. On entend même quelqu'un se cacher mieux.)",
+            "(Douze pattes se lèvent. Puis les douze autres.)",
+            "> Ne bougez pas. Enfin, continuez."
+          ] },
+        { "faire": "rapporter coup-de-pot-au-feu x3 a trappe", "texte": "Apporter trois Coups de pot-au-feu à la Poule de Troie. Cela devrait suffire pour personne.",
+          "attend": "(Douze cuillères dépassent des draps. Elles attendent.)",
+          "dit": [
+            "(Douze bols. Douze têtards, un petit foulard autour du cou. Officiellement, personne ne mange, et personne n'en reprend.)",
+            "> Que faites-vous là ?",
+            "La nuit, on sort. Un dentier posé, une bouilloire emportée. C'est la grande, dans la mare, qui veut. Mais dehors, il fait noir. Alors, on allume, et on caquette, pour avoir moins peur.",
+            "> Et ces foulards, qui les tricote ?",
+            "(Douze voix.) Personne ! (C'est du point mousse. Tu connais quelqu'un qui fait du point mousse.)",
+            "> Et le coffre marqué « Rien du tout » ?",
+            "C'est rien du tout ! … C'est une commande. Des bougies. Toutes les bougies. Pour un client, très loin, qui a toujours froid.",
+            "> (Prendre « Rien du tout ».) {donner rien-du-tout}"
+          ] },
+        { "faire": "rapporter rien-du-tout a jean-peche", "texte": "Rapporter « Rien du tout » à Jean Pêche. Ne pas le perdre en route.",
+          "dit": [
+            "(Il déplie le papier. « Douze mille bougies. À livrer sous la montagne, au pied de l'éclair. Ne pas éteindre en partant. » Il te regarde, les sourcils levés : combien ?)",
+            "> Aucun. Officiellement.", "> Douze. Et ils ont peur du noir.",
+            "(Il replie « Rien du tout ». Il décroche sa lanterne, s'en va dans la lande, et revient sans.)",
+            "> Tu la leur as laissée ?",
+            "J'empêche. (Il se rassoit. Au loin, la Poule de Troie a cessé de caquetter. Elle ronfle.)",
+            "> (Cette fois, tu as compris le mot.)"
+          ] }
+      ]
+    }
+  ],
+  "succes": { "liberee": "Mare de rien", "bestiaire": "Volaille que vaille", "cartes": "Les cuisses à son cou", "panoplie": "Un drôle d'oiseau", "quetes": "Chose promise, chose cuite" }
+}

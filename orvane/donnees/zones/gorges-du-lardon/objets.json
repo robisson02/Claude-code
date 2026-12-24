@@ -1,0 +1,419 @@
+[
+  {
+    "id": "meche-de-rosette",
+    "nom": "Mèche de rosette",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 79,
+    "prix": 150,
+    "texte": "Ne l'allume pas. Ne l'allume pas. … Bon. Cours.",
+    "icone": { "forme": "ficelle", "couleurs": ["#E8D9BE", "#C8452E"] }
+  },
+  {
+    "id": "tripe-de-fripouille",
+    "nom": "Tripe de fripouille",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 79,
+    "prix": 150,
+    "texte": "Elle a changé de poche deux fois depuis que tu la regardes.",
+    "icone": { "forme": "saucisse", "couleurs": ["#8A5A48", "#E3C6A8"] }
+  },
+  {
+    "id": "os-a-ressort",
+    "nom": "Os à ressort",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 79,
+    "prix": 150,
+    "texte": "Pose-le par terre. Voilà. Maintenant, va le chercher sur le toit.",
+    "icone": { "forme": "os", "couleurs": ["#F2E6CF", "#C98A7A"] }
+  },
+  {
+    "id": "papillote-de-coyote",
+    "nom": "Papillote de coyote",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 79,
+    "prix": 150,
+    "texte": "Une manchette en papier, pour qu'on le tienne sans se salir. C'est très prévenant de sa part.",
+    "icone": { "forme": "bonbon", "couleurs": ["#F7F1E3", "#B5482E"] }
+  },
+  {
+    "id": "mue-de-boudin",
+    "nom": "Mue de boudin",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 79,
+    "prix": 150,
+    "texte": "Tous les ans, il change de peau. Tous les ans, l'ancienne lui manque.",
+    "icone": { "forme": "mue", "couleurs": ["#4A1F28", "#E9D2B0"] }
+  },
+  {
+    "id": "plume-panee",
+    "nom": "Plume panée",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 82,
+    "prix": 480,
+    "texte": "Légère, dorée, croustillante. Pour écrire avec, il faut avoir déjà mangé.",
+    "icone": { "forme": "plume", "couleurs": ["#D9A24A", "#6F8CA0"] }
+  },
+  {
+    "id": "griffe-sans-bavure",
+    "nom": "Griffe sans bavure",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 82,
+    "prix": 960,
+    "texte": "Limée droit, rangée droit. Elle raye tout, mais parallèlement.",
+    "icone": { "forme": "griffe", "couleurs": ["#C9D2D8", "#2E2B33"] }
+  },
+  {
+    "id": "maillon-de-chene",
+    "nom": "Maillon de chêne",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 76,
+    "prix": 70,
+    "texte": "Retire-le de la chaîne, et plus personne ne sait qui mange qui.",
+    "icone": { "forme": "buche", "couleurs": ["#7A4A30", "#D9B07A"] }
+  },
+  {
+    "id": "carpe-accio",
+    "nom": "Carpe-accio",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 78,
+    "prix": 75,
+    "texte": "Une carpe coupée si fin qu'on lit le menu à travers.",
+    "icone": { "forme": "viande-tranche", "couleurs": ["#B5443C", "#F3DFC6"] }
+  },
+  {
+    "id": "sel-des-quatre-salaisons",
+    "nom": "Sel des quatre-salaisons",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 80,
+    "prix": 75,
+    "texte": "Dans l'ordre : le printemps, l'été, l'automne et le jambon.",
+    "icone": { "forme": "sel-tas", "couleurs": ["#E9E2D6", "#C99A5B"] }
+  },
+  {
+    "id": "genievre-de-cheval",
+    "nom": "Genièvre de cheval",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 82,
+    "prix": 80,
+    "texte": "Une baie, et on a chaud. Deux baies, et on hennit.",
+    "icone": { "forme": "baies", "couleurs": ["#33405F", "#8FA0B8"] }
+  },
+  {
+    "id": "cle-de-sous-sol",
+    "nom": "Clé de Sous-Sol",
+    "type": "cle",
+    "niveau": 81,
+    "prix": 780,
+    "texte": "Quand on la tourne, elle fait une note. Toujours la même. Devine laquelle.",
+    "icone": { "forme": "cle", "couleurs": ["#6F8F3C", "#3E1F22"] }
+  },
+  {
+    "id": "fou-lard",
+    "nom": "Fou-Lard",
+    "type": "equipement",
+    "niveau": 81,
+    "prix": 3100,
+    "texte": "Il sent le fumoir. Depuis que tu le portes, tous les chiens te trouvent formidable.",
+    "icone": { "forme": "foulard", "couleurs": ["#9A3F35", "#F3DFC6"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "F": [33, 50], "victuailles": [81, 125], "levure": [8, 12] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-lard-tisan",
+      "apparence": { "forme": "foulard", "couleurs": ["#9A3F35", "#F3DFC6"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "lard-mure",
+    "nom": "Lard-Mure",
+    "type": "equipement",
+    "niveau": 82,
+    "prix": 3200,
+    "texte": "Une seule tranche, mais épaisse. Les coups glissent dessus, les regards s'y attardent.",
+    "icone": { "forme": "plastron", "couleurs": ["#9A3F35", "#F3DFC6"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "F": [33, 50], "victuailles": [165, 252] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-lard-tisan",
+      "apparence": { "forme": "plastron", "couleurs": ["#9A3F35", "#F3DFC6"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "rondelle-d-honneur",
+    "nom": "Rondelle d'Honneur",
+    "type": "equipement",
+    "niveau": 80,
+    "prix": 3100,
+    "texte": "Pour un saucisson partagé en parts parfaitement égales. On en décerne très peu.",
+    "icone": { "forme": "medaille", "couleurs": ["#9A3F35", "#F3DFC6"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "F": [32, 49], "victuailles": [80, 123], "coupDeMaitre": [2, 3] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-lard-tisan"
+    }
+  },
+  {
+    "id": "bague-en-lard-gent",
+    "nom": "Bague en Lard-gent",
+    "type": "equipement",
+    "niveau": 79,
+    "prix": 3000,
+    "texte": "Elle brille surtout sur les doigts. C'est du gras.",
+    "icone": { "forme": "bague", "couleurs": ["#9A3F35", "#F3DFC6"] },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "F": [48, 73], "victuailles": [80, 122] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-lard-tisan"
+    }
+  },
+  {
+    "id": "chapelet-de-saucisses",
+    "nom": "Chapelet de Saucisses",
+    "type": "equipement",
+    "niveau": 78,
+    "prix": 3000,
+    "texte": "Une saucisse par vœu. Le premier est toujours « pourvu qu'il en reste ».",
+    "icone": { "forme": "chaine", "couleurs": ["#9A3F35", "#F3DFC6"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "F": [31, 48], "victuailles": [79, 120], "conservationF": [5, 8] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-lard-tisan",
+      "apparence": { "forme": "chaine", "couleurs": ["#9A3F35", "#F3DFC6"] }
+    }
+  },
+  {
+    "id": "jambonnieres",
+    "nom": "Jambonnières",
+    "type": "equipement",
+    "niveau": 77,
+    "prix": 2900,
+    "texte": "Fumées à l'ancienne. Après une longue marche, elles fument toutes seules.",
+    "icone": { "forme": "bottes", "couleurs": ["#9A3F35", "#F3DFC6"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "F": [31, 48], "victuailles": [78, 119], "fauxFuyant": [5, 8] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-lard-tisan",
+      "apparence": { "forme": "bottes", "couleurs": ["#9A3F35", "#F3DFC6"] }
+    }
+  },
+  {
+    "id": "haut-de-taupe",
+    "nom": "Haut-de-Taupe",
+    "type": "equipement",
+    "niveau": 82,
+    "prix": 4800,
+    "texte": "Un haut-de-forme dont on a coupé le haut, parce qu'il dépassait. Reste le de-forme.",
+    "icone": { "forme": "chapeau", "couleurs": ["#2E2B33", "#C9D2D8"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "T": [36, 55], "ouverture": [90, 138], "levure": [9, 14] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-la-taupe-modele",
+      "apparence": { "forme": "chapeau", "couleurs": ["#2E2B33", "#C9D2D8"] }
+    }
+  },
+  {
+    "id": "tablier-sans-un-pli",
+    "nom": "Tablier Sans-un-Pli",
+    "type": "equipement",
+    "niveau": 82,
+    "prix": 4800,
+    "texte": "Repassé une fois, il y a six ans. Il n'a pas osé se froisser depuis.",
+    "icone": { "forme": "tablier", "couleurs": ["#2E2B33", "#C9D2D8"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "T": [36, 55], "ouverture": [90, 138], "victuailles": [90, 138] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-la-taupe-modele",
+      "apparence": { "forme": "tablier", "couleurs": ["#2E2B33", "#C9D2D8"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "medaille-du-taupe-dix",
+    "nom": "Médaille du Taupe-Dix",
+    "type": "equipement",
+    "niveau": 82,
+    "prix": 4800,
+    "texte": "Dixième sur dix, mais alors, très bien rangé.",
+    "icone": { "forme": "medaille", "couleurs": ["#2E2B33", "#C9D2D8"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "T": [36, 55], "ouverture": [90, 138], "coupDeMaitre": [2, 3] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-la-taupe-modele"
+    }
+  },
+  {
+    "id": "coupe-net",
+    "nom": "Coupe-Net",
+    "type": "equipement",
+    "niveau": 82,
+    "prix": 4800,
+    "texte": "Il coupe droit, même quand on lui demande un biais. Surtout quand on lui demande un biais.",
+    "icone": { "forme": "couteau", "couleurs": ["#2E2B33", "#C9D2D8"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "T": [54, 83], "ouverture": [90, 138] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-la-taupe-modele",
+      "apparence": { "forme": "couteau", "couleurs": ["#2E2B33", "#C9D2D8"] },
+      "outil": {
+        "famille": "couteau",
+        "attaque": {
+          "id": "coupe-net.net-et-sans-bavure",
+          "nom": "Net et sans bavure",
+          "emplacement": 0,
+          "niveau": 82,
+          "element": "T",
+          "cm": 3,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 15,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 1.85 }],
+          "texte": "D'un seul geste. La tranche met une bonne seconde à s'en apercevoir."
+        }
+      }
+    }
+  },
+  {
+    "id": "rouge-gorge-des-gorges",
+    "nom": "Rouge-Gorge",
+    "type": "equipement",
+    "niveau": 79,
+    "prix": 2300,
+    "texte": "Il bombe le torse pour un oui, pour un non. C'est du lard, il en est fier, et il a raison.",
+    "icone": { "forme": "mascotte", "couleurs": ["#6F8F3C", "#9A3F35"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "ouverture": [135, 207], "levure": [7, 10] },
+      "qualite": "soigne",
+      "mascotte": { "dessin": "rouge-gorge-des-gorges" }
+    }
+  },
+  {
+    "id": "tranche-de-falaise",
+    "nom": "Tranche de falaise",
+    "texte": "Un siècle entier, coupé net. Un peu salé sur les bords.",
+    "type": "quete",
+    "niveau": 76,
+    "prix": 0,
+    "icone": { "forme": "viande-tranche", "couleurs": ["#9A3F35", "#F3DFC6"] }
+  },
+  {
+    "id": "tiers-de-friand",
+    "nom": "Tiers de friand",
+    "texte": "Un tiers exactement. On a mesuré, remesuré, et léché la règle.",
+    "type": "quete",
+    "niveau": 82,
+    "prix": 0,
+    "icone": { "forme": "gateau-part", "couleurs": ["#D9A24A", "#9A3F35"] }
+  },
+  {
+    "id": "pain-de-mie-di-pile",
+    "nom": "Pain de mie-di pile",
+    "texte": "À manger à midi. À midi une, il est rassis, et il t'en veut.",
+    "type": "consommable",
+    "niveau": 77,
+    "prix": 90,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#6F8F3C", "#F3DFC6"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 129 }], "parCombat": 3 }
+  },
+  {
+    "id": "soupe-a-l-echo",
+    "nom": "Soupe à l'écho",
+    "texte": "Elle a du goût. Du goût. Du goût…",
+    "type": "consommable",
+    "niveau": 79,
+    "prix": 150,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#6F8F3C", "#F3DFC6"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 543 }] }
+  },
+  {
+    "id": "petit-sale-aux-lentilles-de-vue",
+    "nom": "Petit salé aux lentilles de vue",
+    "texte": "Dès la première cuillère, on y voit mieux. À la dernière, on voit le fond.",
+    "type": "consommable",
+    "niveau": 81,
+    "prix": 310,
+    "icone": { "forme": "tarte", "couleurs": ["#6F8F3C", "#F3DFC6"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "coupDeMaitre", "valeur": 5, "minutes": 12 }] }
+  },
+  {
+    "id": "fouet-du-farce-west",
+    "nom": "Fouet du Farce-West",
+    "type": "equipement",
+    "niveau": 78,
+    "prix": 2200,
+    "texte": "Il claque, il bat les œufs, et il rentre toujours à l'heure du dîner.",
+    "icone": { "forme": "fouet", "couleurs": ["#6F8F3C", "#F3DFC6"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "C": [43, 66], "coupDeMaitre": [2, 3] },
+      "qualite": "soigne",
+      "apparence": { "forme": "fouet", "couleurs": ["#6F8F3C", "#F3DFC6"] },
+      "outil": {
+        "famille": "fouet",
+        "attaque": {
+          "id": "fouet-du-farce-west.coup-de-fouet",
+          "nom": "Coup de fouet",
+          "emplacement": 0,
+          "niveau": 78,
+          "element": "C",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "croix", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "C", "puissance": 1.8 }],
+          "texte": "Un tour de poignet, et ça mousse partout."
+        }
+      }
+    }
+  },
+  {
+    "id": "ceinturon-a-cornichons",
+    "nom": "Ceinturon à cornichons",
+    "type": "equipement",
+    "niveau": 80,
+    "prix": 2300,
+    "texte": "Six cornichons, trois de chaque côté. Dégaine, croque, rengaine.",
+    "icone": { "forme": "ceinture", "couleurs": ["#6F8F3C", "#F3DFC6"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "S": [29, 45], "ouverture": [73, 112], "conservationS": [5, 7] },
+      "qualite": "soigne",
+      "apparence": { "forme": "ceinture", "couleurs": ["#6F8F3C", "#F3DFC6"] }
+    }
+  }
+]

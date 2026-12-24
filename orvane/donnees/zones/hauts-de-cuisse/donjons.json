@@ -1,0 +1,70 @@
+[
+  {
+    "id": "mare-au-bazar",
+    "zone": "hauts-de-cuisse",
+    "nom": "La Mare au Bazar",
+    "niveau": 54,
+    "cle": "cle-de-cuisse",
+    "porte": { "carte": "hauts-de-cuisse.vide-grenouille" },
+    "salles": [
+      {
+        "carte": {
+          "id": "hauts-de-cuisse.mare-au-bazar-1",
+          "nom": "L'Allée des Nénu-Foires",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "chemin-EO"],
+          "texte": "On avance de nénuphar en nénuphar. Chacun porte un prix, et s'enfonce un peu quand on le lit."
+        },
+        "groupes": [
+          ["lot-de-trois", "dindon-de-la-farce", "poule-mouillee"],
+          ["lot-de-trois", "dindon-de-la-farce", "poule-mouillee", "coq-a-l-ane"],
+          ["lot-de-trois", "dindon-de-la-farce", "poule-mouillee", "coq-a-l-ane", "lot-de-trois"],
+          ["lot-de-trois", "dindon-de-la-farce", "poule-mouillee", "coq-a-l-ane", "lot-de-trois", "dindon-de-la-farce"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "hauts-de-cuisse.mare-au-bazar-2",
+          "nom": "Le Bon Débarras",
+          "pos": null,
+          "role": "salle",
+          "traits": ["grotte", "gouffre"],
+          "texte": "Tout ce que tu as perdu un jour est ici : le parapluie, la petite cuillère, la chaussette gauche. Ils font semblant de ne pas te reconnaître."
+        },
+        "groupes": [
+          ["promo-flash", "caille-ou", "coq-a-l-ane"],
+          ["promo-flash", "caille-ou", "coq-a-l-ane", "coq-a-l-ane"],
+          ["promo-flash", "caille-ou", "coq-a-l-ane", "coq-a-l-ane", "lot-de-trois"],
+          ["promo-flash", "caille-ou", "coq-a-l-ane", "coq-a-l-ane", "lot-de-trois", "poule-ardente"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "hauts-de-cuisse.mare-au-bazar-3",
+          "nom": "L'Étang-Donné",
+          "pos": null,
+          "role": "salle",
+          "traits": ["ruines", "cour"],
+          "texte": "L'étang est donné, c'est écrit dessus. C'est la sortie qui est payante."
+        },
+        "groupes": [
+          ["marge-arriere", "poule-mouillee", "poule-ardente"],
+          ["marge-arriere", "poule-mouillee", "poule-ardente", "coq-a-l-ane", "lot-de-trois"],
+          ["marge-arriere", "poule-mouillee", "poule-ardente", "coq-a-l-ane", "lot-de-trois", "lot-de-trois"],
+          ["marge-arriere", "poule-mouillee", "poule-ardente", "coq-a-l-ane", "lot-de-trois", "lot-de-trois", "poule-ardente"]
+        ]
+      }
+    ],
+    "boss": "foire-grenouille",
+    "sallesBoss": {
+      "id": "hauts-de-cuisse.mare-au-bazar-boss",
+      "nom": "Y'en-a-Mare",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 1087, "objets": [{ "objet": "langue-de-poche", "n": 2 }], "titre": "Sans fourbi ni loi" },
+    "texte": "Un étang couvert d'étiquettes. On y entre pour une boîte d'allumettes, on en ressort avec un paravent, six bougies et un flamant rose. Sans les allumettes."
+  }
+]

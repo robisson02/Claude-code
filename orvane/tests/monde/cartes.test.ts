@@ -24,9 +24,10 @@ beforeAll(() => {
   installerEssai();
   ids = monde.toutesLesCartes().map(c => c.id);
   generer(contexteDe(ids[0]!));
-  const debut = performance.now();
+  // Le temps de calcul, et non celui de l'horloge : il ne dépend pas de ce que la machine fait d'autre
+  const debut = process.cpuUsage();
   for (const id of ids) cartes.set(id, genererEnDetail(contexteDe(id)));
-  temps = performance.now() - debut;
+  const { user, system } = process.cpuUsage(debut); temps = (user + system) / 1000;
 }, 120_000);
 
 describe('ce que couvrent les essais', () => {

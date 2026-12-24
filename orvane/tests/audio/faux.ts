@@ -117,6 +117,7 @@ export class FauxContexte extends FauxBase {
 export class FauxHorsLigne extends FauxBase {
   static readonly tous: FauxHorsLigne[] = [];
   readonly currentTime = 0;
+  get length(): number { return this.longueur; }
   constructor(readonly canaux: number, readonly longueur: number, sr: number) { super(sr); if (!Number.isInteger(longueur) || longueur < 1) throw new RangeError(`rendu de ${longueur} échantillons`); FauxHorsLigne.tous.push(this); }
   startRendering(): Promise<FauxTampon> {
     const joue = [...this.sources].some(s => s.atteint(this.destination) === 'sortie');

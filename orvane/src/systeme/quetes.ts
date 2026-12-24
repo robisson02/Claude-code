@@ -105,6 +105,8 @@ function dejaFait(artisan: Artisan, o: ObjectifDef): number {
   return Number(o.type === 'visiter' && artisan.position.carte === o.carte);
 }
 const familleDe = (monstre: string): string | null => (D.existe('monstre', monstre) ? D.monstre(monstre).famille : null);
+/** Repère d'une étape, pour la laisser de côté tant que la conversation qui la raconte n'est pas allée au bout. */
+export const repereEtape = (quete: string, etape: string): string => `${quete}/${etape}`;
 /** De combien cet événement fait avancer cet objectif. */
 function apport(q: QueteDef, artisan: Artisan, o: ObjectifDef, e: EvenementJeu): number {
   switch (o.type) {
@@ -112,7 +114,7 @@ function apport(q: QueteDef, artisan: Artisan, o: ObjectifDef, e: EvenementJeu):
     case 'vaincre-groupe': return Number(e.type === 'groupe-vaincu' && (!q.zone || e.zone === q.zone));
     case 'vaincre-boss': return Number(e.type === 'boss-vaincu' && e.boss === o.boss);
     case 'donjon': return Number(e.type === 'donjon-fini' && e.donjon === o.donjon);
-    case 'parler': return Number(e.type === 'pnj-parle' && e.pnj === o.pnj);
+    case 'parler': return Number(e.type === 'pnj-parle' && e.pnj === o.pnj && !e.differees?.includes(repereEtape(q.id, artisan.quetes[q.id]?.etape ?? '')));
     case 'visiter': return Number(e.type === 'carte-visitee' && e.carte === o.carte);
     case 'recolter': return e.type === 'recolte' && (!o.ressource || e.ressource === o.ressource) && (!o.metier || e.metier === o.metier) ? e.n : 0;
     case 'fabriquer': return e.type === 'fabrication' && (!o.objet || e.objet === o.objet) && (!o.metier || e.metier === o.metier) ? e.n : 0;
@@ -161,12 +163,12 @@ export function avancerQuetes(compte: Compte, artisan: Artisan, evenement: Evene
 export function relancerQuetes(compte: Compte, artisan: Artisan): void {
   for (const id of Object.keys(artisan.quetes)) { const x = enCours(artisan, id); if (x) poursuivre(compte, artisan, x.q, x.e); }
 }
-/** On parle à ce PNJ : il prend ce qu'on lui rapporte, si tout y est. Renvoie ce qu'il a pris. */
-export function remettre(compte: Compte, artisan: Artisan, pnj: string): { objet: string; n: number }[] {
+/** On parle à ce PNJ : il prend ce qu'on lui rapporte, si tout y est. Renvoie ce qu'il a pris. `differees` : les étapes qui attendent la fin de l'échange. */
+export function remettre(compte: Compte, artisan: Artisan, pnj: string, differees: readonly string[] = []): { objet: string; n: number }[] {
   const pris: { objet: string; n: number }[] = [];
   for (const id of Object.keys(artisan.quetes)) {
     const x = enCours(artisan, id);
-    if (!x) continue;
+    if (!x || differees.includes(repereEtape(id, x.etape.id))) continue;
     let bouge = false;
     x.etape.objectifs.forEach((o, i) => {
       if (o.type !== 'rapporter' || destinataire(x.q, o) !== pnj || (x.e.compteurs[i] ?? 0) >= o.n || !consommer(artisan, o.objet, o.n)) return;
@@ -180,6 +182,27 @@ export function remettre(compte: Compte, artisan: Artisan, pnj: string): { objet
     poursuivre(compte, artisan, x.q, x.e);
   }
   return pris;
+}
+/** La conversation d'une étape est allée au bout : on a parlé, on donne ce qu'on rapportait. Renvoie ce qui a été donné, ou null si rien n'a bougé. */
+export function validerEtape(compte: Compte, artisan: Artisan, id: string, etape: string, pnj: string): { objet: string; n: number }[] | null {
+  const x = enCours(artisan, id), pris: { objet: string; n: number }[] = [];
+  if (!x || x.etape.id !== etape) return null;
+  let bouge = false;
+  x.etape.objectifs.forEach((o, i) => {
+    const fait = x.e.compteurs[i] ?? 0;
+    if (o.type === 'parler' && o.pnj === pnj && fait < 1) { x.e.compteurs[i] = 1; bouge = true; }
+    if (o.type === 'rapporter' && destinataire(x.q, o) === pnj && fait < o.n && consommer(artisan, o.objet, o.n)) { x.e.compteurs[i] = o.n; pris.push({ objet: o.objet, n: o.n }); bouge = true; }
+  });
+  if (!bouge) return null;
+  changement('quete', artisan);
+  queteChangee(id);
+  poursuivre(compte, artisan, x.q, x.e);
+  return pris;
+}
+/** Au bout de cette conversation, la quête sera-t-elle prête à être rendue ? */
+export function bientotFinie(artisan: Artisan, id: string, pnj: string): boolean {
+  const p = progression(artisan, id);
+  return !!p && p.derniere && p.objectifs.every(o => o.fait >= o.total || (o.def.type === 'parler' && o.def.pnj === pnj));
 }
 /** Combien il manque encore d'un objet de quête à cet artisan. */
 export function manquePourQuete(artisan: Artisan, quete: string, ref: string): number {

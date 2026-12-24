@@ -372,7 +372,8 @@ export interface CarteDef {
    *  'etals', 'cour', 'grotte', 'sommet', 'plage', 'quai', 'jardin', 'cimetiere'. */
   traits: string[];
   graine?: number;
-  groupes?: { nombre: Plage; envahie?: boolean };
+  /** `niveaux` : la plage des groupes de cette carte ; sans elle, le niveau suit la distance au village et au donjon. */
+  groupes?: { nombre: Plage; envahie?: boolean; niveaux?: Plage };
   recoltes?: { ressource: string; n: number }[];
   pnj?: string[];
   passages?: string[];

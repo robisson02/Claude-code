@@ -46,6 +46,8 @@ function zone(x: Contexte, z: ZoneDef, l: Lieu): void {
       if (!z.bloc) r.avertir('carte', ou, 'une position dans une zone sans bloc', 'Mets pos null, et relie la carte par « sorties » ou un passage.');
     } else if (z.bloc && !['interieur', 'ile', 'salle', 'boss'].includes(q.role)) r.faute('carte', ou, 'cette carte n\'a pas de place dans le bloc 3 × 3', 'Donne-lui sa position [colonne, ligne].');
     if (q.role === 'village' && q.groupes && q.groupes.nombre[1] > 0) r.faute('carte', ou, 'des monstres dans le village', 'Le village est un lieu sûr : retire « groupes ».');
+    const siens = q.groupes?.niveaux;
+    if (siens && z.niveaux && (siens[0] < z.niveaux[0] || siens[1] > z.niveaux[1])) r.faute('niveau', champ(ou, 'groupes.niveaux'), `des groupes de niveau ${siens.join(' à ')} dans une zone ${z.niveaux.join(' à ')}`, 'Reste dans les niveaux de la zone.');
     if (q.role === 'salle' || q.role === 'boss') r.faute('carte', ou, 'une salle de donjon parmi les cartes de la zone', 'Décris-la dans donjons.json.');
     if (!q.texte) r.avertir('carte', ou, 'elle n\'a pas de phrase d\'arrivée', 'Ajoute « texte » (le casting en propose une).');
     q.recoltes?.forEach((p, i) => {

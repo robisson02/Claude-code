@@ -1,0 +1,230 @@
+[
+  {
+    "id": "recette.cle-de-sous-sol",
+    "metier": "outilleur",
+    "niveau": 81,
+    "objet": "cle-de-sous-sol",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "meche-de-rosette", "n": 2 },
+      { "objet": "maillon-de-chene", "n": 2 }
+    ],
+    "xp": 109
+  },
+  {
+    "id": "recette.fou-lard",
+    "metier": "couturier",
+    "niveau": 81,
+    "objet": "fou-lard",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "tripe-de-fripouille", "n": 3 },
+      { "objet": "os-a-ressort", "n": 2 },
+      { "objet": "carpe-accio", "n": 3 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "craie-d-ardoise", "n": 1 }
+    ],
+    "xp": 146
+  },
+  {
+    "id": "recette.lard-mure",
+    "metier": "couturier",
+    "niveau": 82,
+    "objet": "lard-mure",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "papillote-de-coyote", "n": 3 },
+      { "objet": "mue-de-boudin", "n": 2 },
+      { "objet": "sel-des-quatre-salaisons", "n": 2 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "plume-panee", "n": 1 },
+      { "objet": "genievre-de-cheval", "n": 2 }
+    ],
+    "xp": 166
+  },
+  {
+    "id": "recette.rondelle-d-honneur",
+    "metier": "orfevre",
+    "niveau": 80,
+    "objet": "rondelle-d-honneur",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "meche-de-rosette", "n": 3 },
+      { "objet": "tripe-de-fripouille", "n": 2 },
+      { "objet": "maillon-de-chene", "n": 4 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 126
+  },
+  {
+    "id": "recette.bague-en-lard-gent",
+    "metier": "orfevre",
+    "niveau": 79,
+    "objet": "bague-en-lard-gent",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "os-a-ressort", "n": 4 },
+      { "objet": "papillote-de-coyote", "n": 2 },
+      { "objet": "maillon-de-chene", "n": 2 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 125
+  },
+  {
+    "id": "recette.chapelet-de-saucisses",
+    "metier": "sabotier",
+    "niveau": 78,
+    "objet": "chapelet-de-saucisses",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "mue-de-boudin", "n": 3 },
+      { "objet": "meche-de-rosette", "n": 2 },
+      { "objet": "carpe-accio", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 123
+  },
+  {
+    "id": "recette.jambonnieres",
+    "metier": "sabotier",
+    "niveau": 77,
+    "objet": "jambonnieres",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "tripe-de-fripouille", "n": 4 },
+      { "objet": "os-a-ressort", "n": 2 },
+      { "objet": "maillon-de-chene", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 122
+  },
+  {
+    "id": "recette.haut-de-taupe",
+    "metier": "couturier",
+    "niveau": 82,
+    "objet": "haut-de-taupe",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "griffe-sans-bavure", "n": 2 },
+      { "objet": "papillote-de-coyote", "n": 3 },
+      { "objet": "plume-panee", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "boulon-tetu", "n": 2 }
+    ],
+    "xp": 147
+  },
+  {
+    "id": "recette.tablier-sans-un-pli",
+    "metier": "couturier",
+    "niveau": 82,
+    "objet": "tablier-sans-un-pli",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "griffe-sans-bavure", "n": 2 },
+      { "objet": "mue-de-boudin", "n": 3 },
+      { "objet": "plume-panee", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "puce-savante", "n": 2 }
+    ],
+    "xp": 147
+  },
+  {
+    "id": "recette.medaille-du-taupe-dix",
+    "metier": "orfevre",
+    "niveau": 82,
+    "objet": "medaille-du-taupe-dix",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "griffe-sans-bavure", "n": 2 },
+      { "objet": "meche-de-rosette", "n": 3 },
+      { "objet": "plume-panee", "n": 1 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 },
+      { "objet": "jeton-de-chariot", "n": 2 }
+    ],
+    "xp": 147
+  },
+  {
+    "id": "recette.coupe-net",
+    "metier": "outilleur",
+    "niveau": 82,
+    "objet": "coupe-net",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "griffe-sans-bavure", "n": 2 },
+      { "objet": "tripe-de-fripouille", "n": 4 },
+      { "objet": "plume-panee", "n": 1 },
+      { "objet": "feuille-de-fer-blanc", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 147
+  },
+  {
+    "id": "recette.pain-de-mie-di-pile",
+    "metier": "cuisinier",
+    "niveau": 77,
+    "objet": "pain-de-mie-di-pile",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "seigle-grincheux", "n": 3 },
+      { "objet": "maillon-de-chene", "n": 2 },
+      { "objet": "os-a-ressort", "n": 1 }
+    ],
+    "xp": 104
+  },
+  {
+    "id": "recette.soupe-a-l-echo",
+    "metier": "cuisinier",
+    "niveau": 79,
+    "objet": "soupe-a-l-echo",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "maillon-de-chene", "n": 3 },
+      { "objet": "laurier-sauce", "n": 2 },
+      { "objet": "papillote-de-coyote", "n": 1 }
+    ],
+    "xp": 107
+  },
+  {
+    "id": "recette.petit-sale-aux-lentilles-de-vue",
+    "metier": "cuisinier",
+    "niveau": 81,
+    "objet": "petit-sale-aux-lentilles-de-vue",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "maillon-de-chene", "n": 3 },
+      { "objet": "mue-de-boudin", "n": 2 },
+      { "objet": "seigle-grincheux", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 127
+  },
+  {
+    "id": "recette.fouet-du-farce-west",
+    "metier": "outilleur",
+    "niveau": 78,
+    "objet": "fouet-du-farce-west",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "meche-de-rosette", "n": 2 },
+      { "objet": "maillon-de-chene", "n": 3 },
+      { "objet": "feuille-de-fer-blanc", "n": 1 },
+      { "objet": "tripe-de-fripouille", "n": 1 }
+    ],
+    "xp": 123
+  },
+  {
+    "id": "recette.ceinturon-a-cornichons",
+    "metier": "sabotier",
+    "niveau": 80,
+    "objet": "ceinturon-a-cornichons",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "os-a-ressort", "n": 2 },
+      { "objet": "sel-des-quatre-salaisons", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "papillote-de-coyote", "n": 1 }
+    ],
+    "xp": 126
+  }
+]

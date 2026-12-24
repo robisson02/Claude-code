@@ -300,8 +300,13 @@
       },
       {
         "id": "plus-tard",
-        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Privés de désert » (Les Sablés-d'Olonne). Et reviens au moins au niveau 38.",
+        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Privés de désert » (Les Sablés-d'Olonne).",
         "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 38, on en reparlera.",
+        "reponses": [{ "texte": "À bientôt !" }]
       },
       {
         "id": "bavardage-1",
@@ -336,16 +341,19 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "jamais" },
-                {
-                  "type": "non",
-                  "condition": {
-                    "type": "et",
-                    "conditions": [
-                      { "type": "niveau", "min": 38 },
-                      { "type": "quete", "quete": "prives-de-desert", "etat": "faite" }
-                    ]
-                  }
-                }
+                { "type": "non", "condition": { "type": "quete", "quete": "prives-de-desert", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Je peux aider ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "jamais" },
+                { "type": "quete", "quete": "prives-de-desert", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 38 } }
               ]
             }
           },
@@ -384,16 +392,19 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "jamais" },
-                {
-                  "type": "non",
-                  "condition": {
-                    "type": "et",
-                    "conditions": [
-                      { "type": "niveau", "min": 38 },
-                      { "type": "quete", "quete": "prives-de-desert", "etat": "faite" }
-                    ]
-                  }
-                }
+                { "type": "non", "condition": { "type": "quete", "quete": "prives-de-desert", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Je peux aider ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "jamais" },
+                { "type": "quete", "quete": "prives-de-desert", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 38 } }
               ]
             }
           },
@@ -424,16 +435,19 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "jamais" },
-                {
-                  "type": "non",
-                  "condition": {
-                    "type": "et",
-                    "conditions": [
-                      { "type": "niveau", "min": 38 },
-                      { "type": "quete", "quete": "prives-de-desert", "etat": "faite" }
-                    ]
-                  }
-                }
+                { "type": "non", "condition": { "type": "quete", "quete": "prives-de-desert", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Je peux aider ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "jamais" },
+                { "type": "quete", "quete": "prives-de-desert", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 38 } }
               ]
             }
           },
@@ -473,7 +487,7 @@
         ]
       },
       {
-        "id": "plus-tard",
+        "id": "trop-tot",
         "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 41, on en reparlera.",
         "reponses": [{ "texte": "Bonne journée !" }]
       },
@@ -499,7 +513,7 @@
           },
           {
             "texte": "Tu fermes déjà ?",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -539,7 +553,7 @@
           },
           {
             "texte": "Tu fermes déjà ?",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -570,7 +584,7 @@
           },
           {
             "texte": "Tu fermes déjà ?",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -607,7 +621,7 @@
         ]
       },
       {
-        "id": "plus-tard",
+        "id": "trop-tot",
         "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 39, on en reparlera.",
         "reponses": [{ "texte": "Bonne journée !" }]
       },
@@ -640,7 +654,7 @@
           },
           {
             "texte": "Que mesures-tu, là-haut ?",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -677,7 +691,7 @@
           },
           {
             "texte": "Que mesures-tu, là-haut ?",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -715,7 +729,7 @@
         ]
       },
       {
-        "id": "plus-tard",
+        "id": "trop-tot",
         "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 43, on en reparlera.",
         "reponses": [{ "texte": "À bientôt !" }]
       },
@@ -738,7 +752,7 @@
           },
           {
             "texte": "Tu attends quelqu'un ?",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -770,7 +784,7 @@
           },
           {
             "texte": "Tu attends quelqu'un ?",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -797,7 +811,7 @@
           },
           {
             "texte": "Tu attends quelqu'un ?",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [

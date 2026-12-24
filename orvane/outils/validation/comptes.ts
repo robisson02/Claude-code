@@ -49,7 +49,7 @@ export function verifierComptes(x: Contexte): void {
     const quetes = deZone(c.quetes).filter(q => q.sain).map(q => q.def);
     if (!quetes.some(q => q.type === 'principale')) r.avertir('comptes', { zone, fichier: `zones/${zone}/quetes.json`, ou: '' }, 'pas de chapitre de l\'histoire', 'Une quête « principale » par zone (BIBLE §8).');
     compter(quetes.filter(q => q.type !== 'principale').length, [2, 6], 'quête(s) secondaire(s)', 'quetes', 'De 2 à 4');
-    compter(deZone(c.pnj).length, [4, 9], 'PNJ', 'pnj', 'Environ 5');
+    compter(deZone(c.pnj).length, [4, 12], 'PNJ', 'pnj', 'Environ 6');
     if (!deZone(c.pnj).some(p => p.sain && p.def.boutique)) r.avertir('comptes', { zone, fichier: `zones/${zone}/pnj.json`, ou: '' }, 'aucun marchand', 'Un village sans boutique, ça n\'existe pas.');
     compter(deZone(c.donjons).length, [1, 2], 'donjon(s)', 'donjons', 'Un par zone');
     if (e.sain && !k && !x.casting) continue;

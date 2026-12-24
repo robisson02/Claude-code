@@ -3,10 +3,10 @@ import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { chargerDisque } from '../../outils/charge-disque';
-import { installer } from '../../src/donnees';
+import { D, installer } from '../../src/donnees';
 import { monde } from '../../src/monde';
 import { genererEnDetail } from '../../src/monde/generateur';
-import { contexteDe } from '../../src/monde/graphe';
+import { contexteDe, graphe } from '../../src/monde/graphe';
 import { compteDe } from './outils';
 
 const dossier = fileURLToPath(new URL('../../donnees/zones', import.meta.url));
@@ -29,6 +29,15 @@ describe.skipIf(!zones.length)(`les zones écrites (${zones.length})`, () => {
       for (const g of monde.groupes(c, id)) { expect(g.membres.length, id).toBeGreaterThan(0); expect(monde.difficulte(c, g).score).toBeGreaterThan(0); }
       expect(monde.pointsDeRecolte(c, id).length, id).toBe(monde.carte(id).recoltes.length);
       for (const p of monde.passages(c, id)) expect(p.passage.texte, id).toBeTruthy();
+    }
+  });
+
+  it('un artisan qui débute trouve à sa taille en sortant du premier village', () => {
+    for (const z of D.tout.zones.filter(q => q.niveaux?.[0] === 1)) {
+      const village = z.cartes.find(c => c.role === 'village')!, voisines = Object.values(graphe().noeuds.get(village.id)!.voisines);
+      expect(voisines.length, z.id).toBeGreaterThan(0);
+      const notes = voisines.flatMap(id => Array.from({ length: 40 }, (_, k) => { const c = compteDe(1); c.monde.temps = 1000 + 977 * k; return monde.groupes(c, id).map(g => monde.difficulte(c, g).note); }).flat());
+      expect(notes.filter(n => n === 'mortel').length / notes.length, `${z.id} : part de groupes mortels pour un niveau 1 seul`).toBeLessThan(0.2);
     }
   });
 });

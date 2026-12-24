@@ -101,10 +101,10 @@ export const idPoint = (a: Atelier, brut: string, champ: string): string => {
   return chercher(brut, tous) ?? parObjet.find(r => r.objet === slug(brut))?.id ?? trouver(a, brut, siens, champ, 'le point de récolte');
 };
 
-/** « sable-fin x3 », « sable-fin x2-4 » : ce qui reste devant, et la quantité. */
+/** « sable-fin x3 », « sable-fin x2-4 », « x3 » tout seul : ce qui reste devant, et la quantité. */
 export function lireQuantite(brut: string): { reste: string; n: Plage | null } {
-  const m = /^(.*?)\s+[x×](\d+)(?:-(\d+))?$/.exec(brut.trim());
-  return m ? { reste: m[1]!, n: [Number(m[2]), Number(m[3] ?? m[2])] } : { reste: brut.trim(), n: null };
+  const m = /^(?:(.*?)\s+)?[x×](\d+)(?:-(\d+))?$/.exec(brut.trim());
+  return m ? { reste: m[1] ?? '', n: [Number(m[2]), Number(m[3] ?? m[2])] } : { reste: brut.trim(), n: null };
 }
 export function lireLot(a: Atelier, brut: string, champ: string): { objet: string; n: number } {
   const { reste, n } = lireQuantite(brut);

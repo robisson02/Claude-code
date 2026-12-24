@@ -1,0 +1,42 @@
+[
+  {
+    "id": "gardons-notre-calme",
+    "nom": "Gardons-notre-calme",
+    "metier": "pecheur",
+    "niveau": 49,
+    "objet": "gardon-tres-calme",
+    "dessin": "gardons-notre-calme",
+    "repousse": 270,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "cane-berge",
+    "nom": "Cane-berge",
+    "metier": "cueilleur",
+    "niveau": 50,
+    "objet": "baie-de-cane-berge",
+    "dessin": "cane-berge",
+    "repousse": 270,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "ne-m-houbliez-pas",
+    "nom": "Ne-m'houbliez-pas",
+    "metier": "moissonneur",
+    "niveau": 52,
+    "objet": "cone-inhoubliable",
+    "dessin": "ne-m-houbliez-pas",
+    "repousse": 270,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "petit-bouleau",
+    "nom": "Petit bouleau",
+    "metier": "bucheron",
+    "niveau": 53,
+    "objet": "buche-a-mi-temps",
+    "dessin": "petit-bouleau",
+    "repousse": 280,
+    "quantite": [1, 3]
+  }
+]

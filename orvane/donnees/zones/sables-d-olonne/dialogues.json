@@ -248,8 +248,13 @@
       },
       {
         "id": "plus-tard",
-        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Fermé comme une huître » (La Pointe-de-Brie). Et reviens au moins au niveau 31.",
+        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Fermé comme une huître » (La Pointe-de-Brie).",
         "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 31, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
       },
       {
         "id": "bavardage-1",
@@ -284,16 +289,19 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "prives-de-desert", "etat": "jamais" },
-                {
-                  "type": "non",
-                  "condition": {
-                    "type": "et",
-                    "conditions": [
-                      { "type": "niveau", "min": 31 },
-                      { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
-                    ]
-                  }
-                }
+                { "type": "non", "condition": { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Je peux aider ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "prives-de-desert", "etat": "jamais" },
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 31 } }
               ]
             }
           },
@@ -329,16 +337,19 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "prives-de-desert", "etat": "jamais" },
-                {
-                  "type": "non",
-                  "condition": {
-                    "type": "et",
-                    "conditions": [
-                      { "type": "niveau", "min": 31 },
-                      { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
-                    ]
-                  }
-                }
+                { "type": "non", "condition": { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Je peux aider ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "prives-de-desert", "etat": "jamais" },
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 31 } }
               ]
             }
           },
@@ -369,16 +380,19 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "prives-de-desert", "etat": "jamais" },
-                {
-                  "type": "non",
-                  "condition": {
-                    "type": "et",
-                    "conditions": [
-                      { "type": "niveau", "min": 31 },
-                      { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
-                    ]
-                  }
-                }
+                { "type": "non", "condition": { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Je peux aider ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "prives-de-desert", "etat": "jamais" },
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 31 } }
               ]
             }
           },
@@ -409,7 +423,7 @@
         ]
       },
       {
-        "id": "plus-tard",
+        "id": "trop-tot",
         "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 36, on en reparlera.",
         "reponses": [{ "texte": "Je file." }]
       },
@@ -440,7 +454,7 @@
           },
           {
             "texte": "Il ne t'en manque pas une ?",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -480,7 +494,7 @@
           },
           {
             "texte": "Il ne t'en manque pas une ?",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -517,7 +531,7 @@
         ]
       },
       {
-        "id": "plus-tard",
+        "id": "trop-tot",
         "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 34, on en reparlera.",
         "reponses": [{ "texte": "Je file." }]
       },
@@ -548,7 +562,7 @@
           },
           {
             "texte": "Tu as perdu quelque chose ?",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -583,7 +597,7 @@
           },
           {
             "texte": "Tu as perdu quelque chose ?",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -622,7 +636,7 @@
         ]
       },
       {
-        "id": "plus-tard",
+        "id": "trop-tot",
         "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 32, on en reparlera.",
         "reponses": [{ "texte": "Je file." }]
       },
@@ -648,7 +662,7 @@
           },
           {
             "texte": "Quel air sévère !",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -683,7 +697,7 @@
           },
           {
             "texte": "Quel air sévère !",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [

@@ -99,7 +99,7 @@
       },
       {
         "id": "dit-3",
-        "texte": "Dedans, cherche les portes ouvertes ! Dans la lumière, la Proxi-Mite n'y voit rien, et tes coups comptent DOUBLE. Dans le noir, elle te grignote des CM.",
+        "texte": "Dedans, cherche les portes ouvertes ! La Proxi-Mite ne supporte pas la lumière ! Dans le noir, par contre, c'est elle qui te grignote !",
         "reponses": [{ "texte": "(Faire oui de la tête, sans ouvrir la bouche.)" }]
       },
       {
@@ -123,18 +123,23 @@
       },
       {
         "id": "dit-2",
-        "texte": "Ici, oui. En bas, les prix ont cassé, et chaque morceau a ouvert boutique. La Proxi-Mite, c'était la plus petite.",
-        "reponses": [{ "texte": "La plus petite ?!", "vers": "dit-3" }]
+        "texte": "Ici, oui. En bas, quelqu'un a cassé les prix, et chaque morceau a ouvert boutique. La Proxi-Mite, c'était la plus petite. Et la mieux élevée.",
+        "reponses": [{ "texte": "Qui casserait des prix, exprès ?", "vers": "dit-3" }]
       },
       {
         "id": "dit-3",
-        "texte": "Et la mieux élevée. Quand tu auras le niveau, prends la Grande Pelle jusqu'à Grand-Étal. Ton apprenti y est déjà : il l'a prise pour un raccourci.",
-        "reponses": [{ "texte": "(Regarder en bas, un long moment.)", "vers": "dit-4" }]
+        "texte": "Si je le savais, j'aurais deux mots à lui dire. (Elle soupèse son rouleau.) Le deuxième est long.",
+        "reponses": [{ "texte": "(Reculer d'un pas.)", "vers": "dit-4" }]
       },
       {
         "id": "dit-4",
+        "texte": "Quand tu auras le niveau, prends la Grande Pelle jusqu'à Grand-Étal. Ton apprenti y est déjà : il l'a prise pour un raccourci.",
+        "reponses": [{ "texte": "(Regarder en bas, un long moment.)", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
         "texte": "Allez, choisis quelque chose. On ne part pas les mains vides. Ni la tête, ni les pieds.",
-        "reponses": [{ "texte": "Quand tu veux.", "actions": [{ "type": "terminer-quete", "quete": "rendre-son-tablier" }] }]
+        "reponses": [{ "texte": "Merci, cheffe.", "actions": [{ "type": "terminer-quete", "quete": "rendre-son-tablier" }] }]
       }
     ]
   },
@@ -327,7 +332,7 @@
       },
       {
         "id": "dit-3",
-        "texte": "Voici un Grumeau. Personne ne l'a jamais écrasé. Choisis un sort : les cases dorées montrent où il porte. Touche la sienne, lance, puis finis ton tour.",
+        "texte": "Voici un Grumeau. Personne ne l'a jamais écrasé. Choisis un sort : les cases bleues montrent où il porte. Touche la sienne, lance, puis finis ton tour.",
         "reponses": [
           { "texte": "Laisse-moi faire !", "actions": [{ "type": "combat", "groupe": ["grumeau"] }] },
           { "texte": "Il me regarde de travers, non ?", "actions": [{ "type": "combat", "groupe": ["grumeau"] }] }
@@ -438,7 +443,7 @@
         ]
       },
       {
-        "id": "q1-plus-tard",
+        "id": "q1-trop-tot",
         "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 4, on en reparlera.",
         "reponses": [{ "texte": "Je file." }]
       },
@@ -476,17 +481,19 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "le-tour-de-l-astrelier", "etat": "jamais" },
-                { "type": "niveau", "min": 4 }
+                { "type": "niveau", "min": 4 },
+                { "type": "quete", "quete": "premier-service", "etat": "faite" }
               ]
             }
           },
           {
             "texte": "Tu ne quittes jamais la Halle ?",
-            "vers": "q1-plus-tard",
+            "vers": "q1-trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "le-tour-de-l-astrelier", "etat": "jamais" },
+                { "type": "quete", "quete": "premier-service", "etat": "faite" },
                 { "type": "non", "condition": { "type": "niveau", "min": 4 } }
               ]
             }
@@ -550,17 +557,19 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "le-tour-de-l-astrelier", "etat": "jamais" },
-                { "type": "niveau", "min": 4 }
+                { "type": "niveau", "min": 4 },
+                { "type": "quete", "quete": "premier-service", "etat": "faite" }
               ]
             }
           },
           {
             "texte": "Tu ne quittes jamais la Halle ?",
-            "vers": "q1-plus-tard",
+            "vers": "q1-trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "le-tour-de-l-astrelier", "etat": "jamais" },
+                { "type": "quete", "quete": "premier-service", "etat": "faite" },
                 { "type": "non", "condition": { "type": "niveau", "min": 4 } }
               ]
             }
@@ -590,17 +599,19 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "le-tour-de-l-astrelier", "etat": "jamais" },
-                { "type": "niveau", "min": 4 }
+                { "type": "niveau", "min": 4 },
+                { "type": "quete", "quete": "premier-service", "etat": "faite" }
               ]
             }
           },
           {
             "texte": "Tu ne quittes jamais la Halle ?",
-            "vers": "q1-plus-tard",
+            "vers": "q1-trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "le-tour-de-l-astrelier", "etat": "jamais" },
+                { "type": "quete", "quete": "premier-service", "etat": "faite" },
                 { "type": "non", "condition": { "type": "niveau", "min": 4 } }
               ]
             }
@@ -638,17 +649,19 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "le-tour-de-l-astrelier", "etat": "jamais" },
-                { "type": "niveau", "min": 4 }
+                { "type": "niveau", "min": 4 },
+                { "type": "quete", "quete": "premier-service", "etat": "faite" }
               ]
             }
           },
           {
             "texte": "Tu ne quittes jamais la Halle ?",
-            "vers": "q1-plus-tard",
+            "vers": "q1-trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "le-tour-de-l-astrelier", "etat": "jamais" },
+                { "type": "quete", "quete": "premier-service", "etat": "faite" },
                 { "type": "non", "condition": { "type": "niveau", "min": 4 } }
               ]
             }
@@ -700,7 +713,7 @@
         ]
       },
       {
-        "id": "q1-plus-tard",
+        "id": "q1-trop-tot",
         "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 2, on en reparlera.",
         "reponses": [{ "texte": "Bonne journée !" }]
       },
@@ -718,7 +731,7 @@
         ]
       },
       {
-        "id": "q2-plus-tard",
+        "id": "q2-trop-tot",
         "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 8, on en reparlera.",
         "reponses": [{ "texte": "À bientôt !" }]
       },
@@ -737,11 +750,6 @@
         "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "À plus tard, cheffe !" }]
       },
       {
-        "id": "bavardage-3",
-        "texte": "Si je le savais, j'aurais deux mots à lui dire. (Elle soupèse son rouleau.) Le deuxième est long.",
-        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "À plus tard, cheffe !" }]
-      },
-      {
         "id": "suite",
         "texte": "Et avec ça ?",
         "reponses": [
@@ -750,16 +758,21 @@
             "vers": "q1-offre",
             "condition": {
               "type": "et",
-              "conditions": [{ "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" }, { "type": "niveau", "min": 2 }]
+              "conditions": [
+                { "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" },
+                { "type": "niveau", "min": 2 },
+                { "type": "non", "condition": { "type": "quete", "quete": "premier-service", "etat": "encours" } }
+              ]
             }
           },
           {
             "texte": "Ces tabliers ont beaucoup de trous.",
-            "vers": "q1-plus-tard",
+            "vers": "q1-trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "premier-service", "etat": "encours" } },
                 { "type": "non", "condition": { "type": "niveau", "min": 2 } }
               ]
             }
@@ -771,24 +784,25 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "le-moule-et-la-maniere", "etat": "jamais" },
-                { "type": "niveau", "min": 8 }
+                { "type": "niveau", "min": 8 },
+                { "type": "quete", "quete": "rendre-son-tablier", "etat": "faite" }
               ]
             }
           },
           {
             "texte": "Il me manque quelque chose, avant de partir ?",
-            "vers": "q2-plus-tard",
+            "vers": "q2-trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "le-moule-et-la-maniere", "etat": "jamais" },
+                { "type": "quete", "quete": "rendre-son-tablier", "etat": "faite" },
                 { "type": "non", "condition": { "type": "niveau", "min": 8 } }
               ]
             }
           },
           { "texte": "Je peux m'entraîner un peu ?", "vers": "bavardage-1" },
           { "texte": "Tu n'as jamais raté une cuisson ?", "vers": "bavardage-2" },
-          { "texte": "Qui a cassé les prix ?", "vers": "bavardage-3" },
           { "texte": "À plus tard, cheffe !" }
         ]
       },
@@ -803,24 +817,25 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "le-moule-et-la-maniere", "etat": "jamais" },
-                { "type": "niveau", "min": 8 }
+                { "type": "niveau", "min": 8 },
+                { "type": "quete", "quete": "rendre-son-tablier", "etat": "faite" }
               ]
             }
           },
           {
             "texte": "Il me manque quelque chose, avant de partir ?",
-            "vers": "q2-plus-tard",
+            "vers": "q2-trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "le-moule-et-la-maniere", "etat": "jamais" },
+                { "type": "quete", "quete": "rendre-son-tablier", "etat": "faite" },
                 { "type": "non", "condition": { "type": "niveau", "min": 8 } }
               ]
             }
           },
           { "texte": "Je peux m'entraîner un peu ?", "vers": "bavardage-1" },
           { "texte": "Tu n'as jamais raté une cuisson ?", "vers": "bavardage-2" },
-          { "texte": "Qui a cassé les prix ?", "vers": "bavardage-3" },
           { "texte": "À plus tard, cheffe !" }
         ]
       },
@@ -833,23 +848,27 @@
             "vers": "q1-offre",
             "condition": {
               "type": "et",
-              "conditions": [{ "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" }, { "type": "niveau", "min": 2 }]
+              "conditions": [
+                { "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" },
+                { "type": "niveau", "min": 2 },
+                { "type": "non", "condition": { "type": "quete", "quete": "premier-service", "etat": "encours" } }
+              ]
             }
           },
           {
             "texte": "Ces tabliers ont beaucoup de trous.",
-            "vers": "q1-plus-tard",
+            "vers": "q1-trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "premier-service", "etat": "encours" } },
                 { "type": "non", "condition": { "type": "niveau", "min": 2 } }
               ]
             }
           },
           { "texte": "Je peux m'entraîner un peu ?", "vers": "bavardage-1" },
           { "texte": "Tu n'as jamais raté une cuisson ?", "vers": "bavardage-2" },
-          { "texte": "Qui a cassé les prix ?", "vers": "bavardage-3" },
           { "texte": "À plus tard, cheffe !" }
         ]
       },
@@ -862,16 +881,21 @@
             "vers": "q1-offre",
             "condition": {
               "type": "et",
-              "conditions": [{ "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" }, { "type": "niveau", "min": 2 }]
+              "conditions": [
+                { "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" },
+                { "type": "niveau", "min": 2 },
+                { "type": "non", "condition": { "type": "quete", "quete": "premier-service", "etat": "encours" } }
+              ]
             }
           },
           {
             "texte": "Ces tabliers ont beaucoup de trous.",
-            "vers": "q1-plus-tard",
+            "vers": "q1-trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "premier-service", "etat": "encours" } },
                 { "type": "non", "condition": { "type": "niveau", "min": 2 } }
               ]
             }
@@ -883,24 +907,25 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "le-moule-et-la-maniere", "etat": "jamais" },
-                { "type": "niveau", "min": 8 }
+                { "type": "niveau", "min": 8 },
+                { "type": "quete", "quete": "rendre-son-tablier", "etat": "faite" }
               ]
             }
           },
           {
             "texte": "Il me manque quelque chose, avant de partir ?",
-            "vers": "q2-plus-tard",
+            "vers": "q2-trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "le-moule-et-la-maniere", "etat": "jamais" },
+                { "type": "quete", "quete": "rendre-son-tablier", "etat": "faite" },
                 { "type": "non", "condition": { "type": "niveau", "min": 8 } }
               ]
             }
           },
           { "texte": "Je peux m'entraîner un peu ?", "vers": "bavardage-1" },
           { "texte": "Tu n'as jamais raté une cuisson ?", "vers": "bavardage-2" },
-          { "texte": "Qui a cassé les prix ?", "vers": "bavardage-3" },
           { "texte": "À plus tard, cheffe !" }
         ]
       },
@@ -913,16 +938,21 @@
             "vers": "q1-offre",
             "condition": {
               "type": "et",
-              "conditions": [{ "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" }, { "type": "niveau", "min": 2 }]
+              "conditions": [
+                { "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" },
+                { "type": "niveau", "min": 2 },
+                { "type": "non", "condition": { "type": "quete", "quete": "premier-service", "etat": "encours" } }
+              ]
             }
           },
           {
             "texte": "Ces tabliers ont beaucoup de trous.",
-            "vers": "q1-plus-tard",
+            "vers": "q1-trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "premier-service", "etat": "encours" } },
                 { "type": "non", "condition": { "type": "niveau", "min": 2 } }
               ]
             }
@@ -934,24 +964,25 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "le-moule-et-la-maniere", "etat": "jamais" },
-                { "type": "niveau", "min": 8 }
+                { "type": "niveau", "min": 8 },
+                { "type": "quete", "quete": "rendre-son-tablier", "etat": "faite" }
               ]
             }
           },
           {
             "texte": "Il me manque quelque chose, avant de partir ?",
-            "vers": "q2-plus-tard",
+            "vers": "q2-trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "le-moule-et-la-maniere", "etat": "jamais" },
+                { "type": "quete", "quete": "rendre-son-tablier", "etat": "faite" },
                 { "type": "non", "condition": { "type": "niveau", "min": 8 } }
               ]
             }
           },
           { "texte": "Je peux m'entraîner un peu ?", "vers": "bavardage-1" },
           { "texte": "Tu n'as jamais raté une cuisson ?", "vers": "bavardage-2" },
-          { "texte": "Qui a cassé les prix ?", "vers": "bavardage-3" },
           { "texte": "À plus tard, cheffe !" }
         ]
       }
@@ -985,7 +1016,7 @@
         ]
       },
       {
-        "id": "plus-tard",
+        "id": "trop-tot",
         "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 3, on en reparlera.",
         "reponses": [{ "texte": "À bientôt !" }]
       },
@@ -1021,7 +1052,7 @@
           },
           {
             "texte": "Mon premier sort, tu l'as pesé aussi ?",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -1061,7 +1092,7 @@
           },
           {
             "texte": "Mon premier sort, tu l'as pesé aussi ?",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -1092,7 +1123,7 @@
           },
           {
             "texte": "Mon premier sort, tu l'as pesé aussi ?",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -1170,7 +1201,7 @@
       },
       {
         "id": "bavardage-2",
-        "texte": "COLLANTE ! Où que tu ailles, elle est à deux pas. N'essaie pas de la semer : trouve une porte ouverte, et reste dans la lumière. Elle, ça l'éblouit.",
+        "texte": "COLLANTE ! Où que tu ailles, elle est à deux pas ! N'essaie pas de la semer : plante-toi dans la lumière d'une porte, et laisse-la venir s'y BRÛLER les ailes !",
         "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Sortir, et respirer.)" }]
       },
       {

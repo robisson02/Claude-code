@@ -1,0 +1,92 @@
+[
+  {
+    "id": "galeries-taupinieres",
+    "zone": "gorges-du-lardon",
+    "nom": "Les Galeries Taupinières",
+    "niveau": 82,
+    "cle": "cle-de-sous-sol",
+    "porte": { "carte": "gorges-du-lardon.coupe-gorge" },
+    "salles": [
+      {
+        "carte": {
+          "id": "gorges-du-lardon.galeries-taupinieres-1",
+          "nom": "Le Taupe-Départ",
+          "pos": null,
+          "role": "salle",
+          "traits": ["ruines", "cour"],
+          "texte": "Au sol, une ligne blanche. Au bout de la ligne, une flèche. Au bout de la flèche, une autre ligne. On ne s'est jamais perdu avec autant d'ordre."
+        },
+        "groupes": [
+          ["sans-contact", "jambon-dissant"],
+          ["sans-contact", "jambon-dissant", "jambon-dissant", "andouille-fripouille"],
+          ["sans-contact", "jambon-dissant", "jambon-dissant", "andouille-fripouille", "coyotelette"],
+          ["sans-contact", "jambon-dissant", "jambon-dissant", "andouille-fripouille", "coyotelette"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "gorges-du-lardon.galeries-taupinieres-2",
+          "nom": "Le Taupe-Niveau",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "place"],
+          "texte": "Les étagères sont droites, les pots sont droits, les ombres sont droites. Tu te surprends à rentrer les coudes."
+        },
+        "groupes": [
+          ["fil-d-attente", "rosette-roquette", "andouille-fripouille"],
+          ["fil-d-attente", "rosette-roquette", "andouille-fripouille", "andouille-fripouille"],
+          ["fil-d-attente", "rosette-roquette", "andouille-fripouille", "andouille-fripouille", "fil-d-attente"],
+          [
+            "fil-d-attente",
+            "rosette-roquette",
+            "andouille-fripouille",
+            "andouille-fripouille",
+            "fil-d-attente",
+            "rosette-roquette"
+          ]
+        ]
+      },
+      {
+        "carte": {
+          "id": "gorges-du-lardon.galeries-taupinieres-3",
+          "nom": "Le Taupe-Secret",
+          "pos": null,
+          "role": "salle",
+          "traits": ["grotte", "gouffre"],
+          "texte": "Derrière un rideau, bien gardé, le grand secret de la maison : une étiquette collée de travers."
+        },
+        "groupes": [
+          ["automate-de-caisse", "andouille-fripouille", "boudin-constrictor"],
+          ["automate-de-caisse", "andouille-fripouille", "boudin-constrictor", "sans-contact", "boudin-constrictor"],
+          [
+            "automate-de-caisse",
+            "andouille-fripouille",
+            "boudin-constrictor",
+            "sans-contact",
+            "boudin-constrictor",
+            "rosette-roquette"
+          ],
+          [
+            "automate-de-caisse",
+            "andouille-fripouille",
+            "boudin-constrictor",
+            "sans-contact",
+            "boudin-constrictor",
+            "rosette-roquette",
+            "andouille-fripouille"
+          ]
+        ]
+      }
+    ],
+    "boss": "net-taupe",
+    "sallesBoss": {
+      "id": "gorges-du-lardon.galeries-taupinieres-boss",
+      "nom": "La Place-Nette",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 1913, "objets": [{ "objet": "griffe-sans-bavure", "n": 2 }], "titre": "Taupe chrono" },
+    "texte": "Des portes vitrées, au milieu d'une taupinière. Elles s'ouvrent toutes seules. Derrière, un escalier roulant descend, descend, et une voix très douce te prie d'essuyer tes griffes."
+  }
+]

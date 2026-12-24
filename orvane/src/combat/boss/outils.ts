@@ -74,6 +74,8 @@ export function plusProche(liste: readonly Combattant[], de: Case, loin = false)
 }
 /** Ce qu'il lui reste de Victuailles, de 0 à 1 (l'Entame compte comme perdue). */
 export const part = (c: Combattant): number => c.victuailles / c.victuaillesMax;
+/** Ce que vaut un coup normal du boss, en Victuailles : l'échelle des boucliers et de ce qui s'écrit sans `puissance`. */
+export const coupDuBoss = (ctx: ContexteBoss): number => trouver(E(ctx.etat), ctx.etat.boss!.boss)?.interne.reference?.degats ?? 1;
 /** `pct` % de ses Victuailles de départ, arrondis. */
 export const pourcent = (c: Combattant, pct: number): number => Math.max(1, arrondi(c.victuaillesMax * pct / 100));
 

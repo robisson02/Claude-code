@@ -6,7 +6,7 @@
     "zone": "astrelier",
     "niveau": 5,
     "donneur": "mere-fournil-du-fourneau",
-    "prealables": [],
+    "prealables": [{ "type": "non", "condition": { "type": "quete", "quete": "premier-service", "etat": "encours" } }],
     "resume": "Quelqu'un grignote les tabliers de l'Astrelier, la nuit, en commençant par les poches. Sans tablier, les Ébauches ne partiront jamais. Il faut trouver qui mâche, et l'envoyer au placard.",
     "etapes": [
       {
@@ -37,7 +37,7 @@
       },
       {
         "id": "e5",
-        "texte": "Entrer dans la Penderie des Tabliers, ouvrir toutes les portes, et décoller la Proxi-Mite.",
+        "texte": "Entrer dans la Penderie des Tabliers, la traverser de porte en porte, et décoller la Proxi-Mite.",
         "objectifs": [{ "type": "donjon", "donjon": "penderie-des-tabliers" }]
       },
       {
@@ -65,7 +65,7 @@
     "zone": "astrelier",
     "niveau": 7,
     "donneur": "ebauche-bee",
-    "prealables": [],
+    "prealables": [{ "type": "quete", "quete": "premier-service", "etat": "faite" }],
     "resume": "Ébauche-Bée n'a qu'un pied de fini : elle ne quitte jamais la Halle. Monte dans le monte-plats, glisse sur le toboggan, trouve l'étoile qui manque au plafond, et reviens tout lui raconter.",
     "etapes": [
       {
@@ -91,7 +91,7 @@
         "dialogue": "le-tour-de-l-astrelier.e4"
       }
     ],
-    "recompenses": { "xp": 61, "ble": 8, "objets": [{ "objet": "pain-d-essai", "n": 3 }], "titre": "Tête en l'air" }
+    "recompenses": { "xp": 61, "ble": 8, "objets": [{ "objet": "croute-celeste", "n": 2 }], "titre": "Tête en l'air" }
   },
   {
     "id": "decliner-sa-premiere-recette",
@@ -124,7 +124,7 @@
     "zone": "astrelier",
     "niveau": 11,
     "donneur": "mere-fournil-du-fourneau",
-    "prealables": [],
+    "prealables": [{ "type": "quete", "quete": "rendre-son-tablier", "etat": "faite" }],
     "resume": "On ne quitte pas l'Astrelier sans passer par le Grand Moule : c'est lui qui donne la forme. Mais il dort, il ronfle, et il n'aime pas qu'on le réveille n'importe comment.",
     "etapes": [
       {
@@ -136,7 +136,7 @@
       {
         "id": "e2",
         "texte": "Gagner trois combats dans l'Astrelier, le temps que le Grand Moule soit bien chaud.",
-        "objectifs": [{ "type": "vaincre-groupe", "n": 1 }]
+        "objectifs": [{ "type": "vaincre-groupe", "n": 3 }]
       },
       {
         "id": "e3",
@@ -145,7 +145,11 @@
         "dialogue": "le-moule-et-la-maniere.e3"
       }
     ],
-    "recompenses": { "xp": 61, "ble": 8, "objets": [{ "objet": "croute-celeste", "n": 2 }] }
+    "recompenses": {
+      "xp": 61,
+      "ble": 8,
+      "objets": [{ "objet": "retour-au-four", "n": 2 }, { "objet": "soupe-con-de-lait", "n": 2 }]
+    }
   },
   {
     "id": "premier-service",
@@ -159,13 +163,13 @@
     "etapes": [
       {
         "id": "e1",
-        "texte": "Touche une case pour marcher. Au sud, les cases qui brillent mènent au pont de lait. Mère Fournil est juste après, au Fourneau.",
+        "texte": "Touche une case pour marcher. En bas de la carte, les cases qui brillent mènent au pont de lait. Mère Fournil est juste après, au Fourneau.",
         "objectifs": [{ "type": "parler", "pnj": "mere-fournil-du-fourneau" }],
         "dialogue": "premier-service.e1"
       },
       {
         "id": "e2",
-        "texte": "Choisis un sort, touche une case dorée, puis « Lancer ». Quand tu n'as plus rien à faire : « Fin du tour ». En cas de malheur, Mère Fournil a d'autres Grumeaux.",
+        "texte": "Choisis un sort, touche une case bleue, puis « Lancer ». Quand tu n'as plus rien à faire : « Fin du tour ». En cas de malheur, Mère Fournil a d'autres Grumeaux.",
         "objectifs": [{ "type": "tuer", "monstre": "grumeau", "n": 1 }]
       },
       {
@@ -203,7 +207,7 @@
       }
     ],
     "recompenses": {
-      "xp": 61,
+      "xp": 35,
       "ble": 11,
       "objets": [{ "objet": "pain-de-route", "n": 3 }, { "objet": "ficelle-de-cuisine", "n": 2 }]
     }

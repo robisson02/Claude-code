@@ -1,0 +1,22 @@
+[
+  {
+    "id": "panoplie-du-lard-tisan",
+    "nom": "Panoplie du Lard-tisan",
+    "niveau": 82,
+    "pieces": ["fou-lard", "lard-mure", "rondelle-d-honneur", "bague-en-lard-gent", "chapelet-de-saucisses", "jambonnieres"],
+    "bonus": {
+      "2": { "F": 6, "victuailles": 16 },
+      "3": { "F": 13, "victuailles": 32 },
+      "4": { "F": 19, "victuailles": 48 },
+      "5": { "F": 25, "victuailles": 64 },
+      "6": { "F": 32, "victuailles": 80, "pas": 1 }
+    }
+  },
+  {
+    "id": "panoplie-de-la-taupe-modele",
+    "nom": "Panoplie de la Taupe-Modèle",
+    "niveau": 82,
+    "pieces": ["haut-de-taupe", "tablier-sans-un-pli", "medaille-du-taupe-dix", "coupe-net"],
+    "bonus": { "2": { "T": 4, "ouverture": 10 }, "3": { "T": 8, "ouverture": 19 }, "4": { "T": 12, "ouverture": 29, "cm": 1 } }
+  }
+]

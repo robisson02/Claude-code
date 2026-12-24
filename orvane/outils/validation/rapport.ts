@@ -2,10 +2,11 @@
 
 export type Gravite = 'faute' | 'avertissement';
 
-export type Code =
-  | 'chargement' | 'format' | 'champ-manquant' | 'champ-inconnu' | 'id' | 'id-double' | 'reference' | 'icone' | 'dessin' | 'apparence'
-  | 'budget' | 'panoplie' | 'niveau' | 'prix' | 'sort' | 'monstre' | 'boss' | 'condition' | 'obtention' | 'quete' | 'dialogue' | 'carte'
-  | 'zone-isolee' | 'zone-absente' | 'recette' | 'calendrier' | 'grimoire' | 'courbes' | 'typographie' | 'accent' | 'mot-interdit' | 'longueur' | 'comptes';
+export const CODES = [
+  'chargement', 'format', 'champ-manquant', 'champ-inconnu', 'id', 'id-double', 'reference', 'icone', 'dessin', 'apparence', 'budget', 'panoplie', 'niveau', 'prix', 'sort', 'monstre', 'boss', 'condition',
+  'obtention', 'quete', 'dialogue', 'carte', 'zone-isolee', 'zone-absente', 'recette', 'calendrier', 'grimoire', 'courbes', 'typographie', 'accent', 'mot-interdit', 'longueur', 'comptes'
+] as const;
+export type Code = (typeof CODES)[number];
 
 export interface Probleme {
   gravite: Gravite;

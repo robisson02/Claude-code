@@ -3,9 +3,9 @@ import type { Case, ElementSort } from '../../types/commun';
 import type { EtatId } from '../../types/contenu';
 import type { ObjetAuSol } from '../../combat/types';
 import type { Cible, Regie } from './regie';
-import { LUEUR, MATIERE } from './lot';
+import { MATIERE } from './lot';
 import { balayer, foudroyer, parCases } from './gestes';
-import { ANNEAU, BRILLE, ETOILE, FARINE, FISSURE, FLASH, FOUDRE, FUMEE, HALO, HALO_SOL, HERBE, LANGUE, MATIERES, MONTE, MOTTE, OR, PLUME, POINT, POUDRE, RAYONS, RESSERRE, SOUFFLE, TERRE, VAPEUR } from './matieres';
+import { ANNEAU, BRILLE, COLONNE, ETOILE, FARINE, FISSURE, FLASH, FOUDRE, FUMEE, HALO_SOL, HERBE, LANGUE, MATIERES, MONTE, MOTTE, OR, PLUME, POINT, POUDRE, RAYONS, RESSERRE, SOUFFLE, TERRE, VAPEUR } from './matieres';
 import { type GrainPret, alea, entre, grain } from './nuee';
 
 const PI = Math.PI, TOUR = PI * 2, borne = (v: number, a: number, b: number): number => (v < a ? a : v > b ? b : v);
@@ -61,7 +61,7 @@ export function soigner(r: Regie, c: Cible, force: number): void {
   const g = borne(c.h / 84, 0.85, 1.5) * (0.92 + 0.22 * force), n = Math.round(6 + 8 * force);
   r.lueurs.allumer(c.x, c.y - c.coeur * 0.5, 100 * g, 0xbdf08a, 0.7, 760);
   r.sol.poser(HALO_SOL, c.x, c.y, 0, g * 0.95, 0, 0, 0xa6f07a, -1, 1.1); r.sol.poser(RESSERRE, c.x, c.y, 0, g * 0.95, 0, 0, 0xd2ff9c);
-  r.air.poser(HALO, c.x, c.y, c.coeur * 0.8, g * 1.15, 0, 120, 0xffe9a0, -1, 0.5);
+  r.air.poser(COLONNE, c.x, c.y + 14, 0, g, 0, 40, 0xa6f07a, -1, 0.75); r.air.poser(COLONNE, c.x, c.y + 14, 0, g * 0.8, 0, 380, 0xffe58a, -1, 0.6);
   for (let i = 0; i < 2; i++) r.air.poser(MONTE, c.x, c.y, 0, g * 0.95, 0, 90 + i * 210, i ? 0xfff0b0 : 0xb8f58a, -1, 0.85);
   r.air.poser(SPIRALE, c.x + 2, c.y + 3, 0, g * c.h / 84);
   r.air.jeter(TROUSSE, 3 + Math.round(3 * force), c.x, c.y, 8, 24 * g, 1, 1, 0, TOUR, 60, 420); r.air.jeter(BRILLE, n, c.x, c.y, 8, 28 * g, 1.2, 0.95, 0, TOUR, 60, 520, 0xfff2a8);
@@ -81,7 +81,7 @@ export function cloche(r: Regie, c: Cible, teinte = 0xffffff, clair = 0xd6f3ff, 
 
 // --- États ------------------------------------------------------------------------------------------------------------------------------
 const signe = (forme: string): GrainPret => grain({ forme, vie: [980, 980], taille: [32, 32], pousse: [1, 1], surgit: 0.24, sort: 0.28, monte: [34, 34], air: 3.2, essentiel: true });
-const SIGNES = { haut: signe('signe-haut'), bas: signe('signe-bas'), spirale: signe('signe-spirale'), cible: signe('signe-cible'), oeil: signe('signe-oeil'), muet: signe('signe-muet'), pas: signe('signe-pas'), cadenas: signe('signe-cadenas'), poids: signe('signe-poids'), couronne: signe('signe-couronne'), sablier: signe('signe-sablier'), coeur: signe('signe-coeur') };
+const SIGNES = { haut: signe('signe-haut'), bas: signe('signe-bas'), spirale: signe('signe-spirale'), cible: signe('signe-cible'), oeil: signe('signe-oeil'), muet: signe('signe-muet'), pas: signe('signe-pas'), cadenas: signe('signe-cadenas'), poids: signe('signe-poids'), couronne: signe('signe-couronne'), ecu: signe('signe-ecu'), sablier: signe('signe-sablier'), coeur: signe('signe-coeur') };
 const COULURE = grain({ forme: 'goutte', mode: MATIERE, vie: [520, 820], taille: [10, 19], pousse: [0.7, 1], vitesse: [2, 14], monte: [-34, 6], poids: 210, rebond: 0, file: 0.5, sort: 0.3, entre: 0.12 });
 const NAPPAGE = grain({ forme: 'fx-caramel', vie: [620, 620], taille: [74, 74], pousse: [0.5, 1.05], surgit: 0.35, sort: 0.45, aplat: 0.62 });
 const CREME = grain({ forme: 'fx-creme', mode: MATIERE, vie: [640, 640], taille: [84, 84], pousse: [0.5, 1.05], surgit: 0.3, sort: 0.45, aplat: 0.52 });
@@ -102,7 +102,7 @@ export function marquerEtat(r: Regie, c: Cible, etat: EtatId): void {
     case 'ramolli': sol.poser(CREME, x, y, 0, g * 0.95, 0, 0, 0xd7f0ff, 0x7aa9c4); air.jeter(COULURE, 9, x, y, z * 1.25, 18, 1, 1, 0, TOUR, 0, 260, 0xd2efff, 0x5c93b5); dire(SIGNES.pas, MAL); air.poser(SIGNES.bas, x + 21, y, h + 6, 0.62, 0, 130, MAL); break;
     case 'enracine': case 'plante': {
       const bon = etat === 'plante'; sol.jeter(TERRE, 5, x, y, 0, 8, 0.7, 0.8); for (let i = 0; i < 4; i++) { const a = i * PI / 2 + 0.6; air.poser(RACINE, x + Math.cos(a) * 21 * g, y + 9 + Math.sin(a) * 9 * g, 0, g, Math.cos(a) * -0.5, i * 35); }
-      air.jeter(MOTTE, 5, x, y, 4, 14, 0.6, 0.8); air.jeter(HERBE, bon ? 8 : 4, x, y, 8, 16, 0.8); dire(bon ? SIGNES.haut : SIGNES.cadenas, bon ? BIEN : MAL); break;
+      air.jeter(MOTTE, 5, x, y, 4, 14, 0.6, 0.8); air.jeter(HERBE, bon ? 8 : 4, x, y, 8, 16, 0.8); dire(bon ? SIGNES.ecu : SIGNES.cadenas, bon ? BIEN : MAL); break;
     }
     case 'glissant': sol.poser(CREME, x, y, 0, g * 0.95, 0, 0, 0xffef9c, 0xd89a2c); air.jeter(COULURE, 6, x, y, z * 0.7, 20, 1, 0.9, 0, TOUR, 0, 160, 0xfff3b0, 0xd89a2c); balayer(r, MATIERES.N, x, y - 6, 40 * g, 0.2, 5.6, 8, 260, 0, 0.42); air.jeter(BRILLE, 6, x, y, 10, 26, 1, 1, 0, TOUR, 60, 200, 0xfff3b0); dire(SIGNES.pas, BIEN); break;
     case 'derobe': air.jeter(FARINE, 12, x, y, z, 16, 0.85, 1.1, 0, TOUR, 0, 90, 0xdfe6f2, 0x6d7894); air.jeter(BRILLE, 6, x, y, 20, 30, 1, 0.9, 0, TOUR, 120, 260, 0xdfe6ff); dire(SIGNES.oeil, 0xcfe0ff); break;
@@ -125,7 +125,7 @@ export function marquerEtat(r: Regie, c: Cible, etat: EtatId): void {
 }
 
 // --- Au sol --------------------------------------------------------------------------------------------------------------------------------
-const FLAQUE = grain({ forme: 'fx-creme', mode: MATIERE, vie: [460, 560], taille: [56, 68], pousse: [0.45, 1.08], surgit: 0.4, sort: 0.55, aplat: 0.5, angle: [-PI, PI] });
+const FLAQUE = grain({ forme: 'fx-caramel', mode: MATIERE, vie: [460, 560], taille: [58, 70], pousse: [0.45, 1.08], surgit: 0.4, sort: 0.55, aplat: 0.5, angle: [-PI, PI] });
 /** Une matière se pose : chaque case reçoit la sienne, du centre vers les bords. */
 export function deposer(r: Regie, cases: readonly Case[], e: ElementSort, quoi: ObjetAuSol['quoi']): void {
   if (!cases.length) return;
@@ -133,8 +133,8 @@ export function deposer(r: Regie, cases: readonly Case[], e: ElementSort, quoi: 
   parCases(r, cases, centre, r.budget.finesse > 0.9 ? 25 : 13, 0, Math.min(200, cases.length * 14), (x, y, t, d) => {
     const n = (k: number): number => Math.max(k >= 2 ? 1 : 0, Math.round(k * d));
     if (quoi === 'nappe' || quoi === 'case-speciale') {
-      sol.poser(FLAQUE, x, y, 0, 1, 0, t, m.clair, m.vif); sol.poser(HALO_SOL, x, y, 0, 0.5, 0, t, m.vif, -1, 0.8);
-      if (e === 'F') { air.poser(LANGUE, x + entre(-12, 12), y + 4, 0, 0.7, 0, t + 40); air.jeter(m.trainee, n(3), x, y, 4, 14, 0.8, 1, 0, TOUR, t, 200); } else if (e === 'T') sol.jeter(TERRE, n(2), x, y, 0, 8, 0.5, 0.7, 0, TOUR, t); else if (e === 'S') air.jeter(FARINE, n(2), x, y, 2, 10, 0.4, 0.7, 0, TOUR, t); else if (e === 'C') air.jeter(m.menu, n(4), x, y, 4, 18, 0.8, 0.9, 0, TOUR, t, 160); else if (e === 'E') air.jeter(m.eclats, n(3), x, y, 2, 10, 0.55, 0.7, 0, TOUR, t); else air.jeter(FUMEE, n(2), x, y, 2, 12, 0.6, 0.8, 0, TOUR, t, 160);
+      sol.poser(FLAQUE, x, y, 0, 1, 0, t, e === 'S' || e === 'N' ? 0xfffaf0 : m.vif, e === 'S' ? 0x9dc4b2 : e === 'N' ? 0xc8a878 : m.sombre); sol.poser(HALO_SOL, x, y, 0, 0.5, 0, t, m.vif, -1, 0.8);
+      if (e === 'F') { air.poser(LANGUE, x + entre(-12, 12), y + 4, 0, 0.7, 0, t + 40); air.jeter(m.trainee, n(3), x, y, 4, 14, 0.8, 1, 0, TOUR, t, 200); } else if (e === 'T') sol.jeter(TERRE, n(2), x, y, 0, 8, 0.5, 0.7, 0, TOUR, t); else if (e === 'S') air.jeter(FARINE, n(2), x, y, 2, 10, 0.4, 0.7, 0, TOUR, t); else if (e === 'C') air.jeter(m.menu, n(4), x, y, 4, 18, 0.8, 0.9, 0, TOUR, t, 160); else if (e === 'E') air.jeter(m.eclats, n(3), x, y, 2, 10, 0.55, 0.7, 0, TOUR, t); else air.jeter(POUDRE, n(2), x, y, 2, 12, 0.6, 0.8, 0, TOUR, t, 160);
     } else if (quoi === 'piege') { sol.poser(RESSERRE, x, y, 0, 0.55, 0, t, 0xffe2b0); air.poser(FLASH, x, y, 5, 0.42, 0, t + 220, 0xffffff); sol.jeter(POUDRE, n(3), x, y, 0, 6, 0.4, 0.5, 0, TOUR, t + 200); }
     else if (quoi === 'fournee') { sol.poser(HALO_SOL, x, y, 0, 0.75, 0, t, 0xff9a3c); sol.jeter(POUDRE, n(4), x, y, 0, 8, 0.6, 0.7, 0, TOUR, t); air.poser(LANGUE, x - 9, y + 5, 0, 0.72, 0, t + 60); air.poser(LANGUE, x + 10, y + 3, 0, 0.6, 0, t + 120); air.jeter(FUMEE, n(2), x, y, 34, 6, 0.8, 0.7, 0, TOUR, t + 160, 200); }
     else if (quoi === 'graine') { sol.jeter(TERRE, n(3), x, y, 0, 6, 0.4, 0.6, 0, TOUR, t); air.jeter(MOTTE, n(4), x, y, 3, 6, 0.55, 0.65, 0, TOUR, t); air.jeter(HERBE, n(5), x, y, 6, 6, 0.8, 0.9, 0, TOUR, t + 60); sol.poser(ANNEAU, x, y, 0, 0.45, 0, t + 80, 0xb9f07a); }
@@ -164,9 +164,8 @@ export function tomber(r: Regie, c: Cible, grand: boolean): void {
   for (let i = 1; i < 4; i++) r.puis(i * 190, () => { const X = x + entre(-34, 34) * g, Y = y + entre(-10, 10), Z = z * entre(0.5, 1.7); air.poser(GERBE, X, Y, Z, g * 0.7); air.poser(POINT, X, Y, Z, g, 0, 0, 0xfff2cc); air.jeter(MIETTE, 8, X, Y, Z, 8, 1, g); air.jeter(FUMEE, 2, X, Y, Z, 10, 1, g); sol.poser(ANNEAU, x, y, 0, g * (0.9 + i * 0.35), 0, 0, 0xffd880); r.secouer(4); });
 }
 
-const COLONNE = grain({ forme: 'bande', mode: LUEUR, sombre: 0.1, vie: [420, 420], taille: [150, 150], pousse: [1, 1], entre: 0.2, sort: 0.7, angle: [PI / 2, PI / 2], alpha: 0.5 });
 export function apparaitre(r: Regie, c: Cible): void {
   const g = borne(c.h / 84, 0.7, 1.7), { x, y } = c;
-  r.sol.poser(RESSERRE, x, y, 0, g * 1.05, 0, 0, 0xffe6a8); r.sol.poser(ANNEAU, x, y, 0, g * 0.9, 0, 190, 0xfff2cc); r.sol.poser(HALO_SOL, x, y, 0, g, 0, 120, 0xffe0a0); r.air.poser(COLONNE, x, y, 70, g, 0, 100, 0xffe9b8);
+  r.sol.poser(RESSERRE, x, y, 0, g * 1.05, 0, 0, 0xffe6a8); r.sol.poser(ANNEAU, x, y, 0, g * 0.9, 0, 190, 0xfff2cc); r.sol.poser(HALO_SOL, x, y, 0, g, 0, 120, 0xffe0a0); r.air.poser(COLONNE, x, y + 14, 0, g * 1.05, 0, 90, 0xffe2a4, -1, 0.75);
   r.air.jeter(POUDRE, 9, x, y, 6, 12, 1.1, g, 0, TOUR, 150, 60); r.air.poser(POINT, x, y, c.h * 0.5, g * 1.5, 0, 170, 0xfff6dc); r.air.jeter(BRILLE, 9, x, y, 10, 30 * g, 1.2, 1, 0, TOUR, 150, 240, 0xffe9a8); r.air.jeter(PLUME, 2, x, y, 30, 8, 0.7, 0.8, 0, TOUR, 170);
 }

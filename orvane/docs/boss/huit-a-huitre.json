@@ -1,0 +1,35 @@
+{
+  "boss": {
+    "element": "E", "faible": "C", "famille": "coquillage", "comportement": "immobile", "victuailles": 7.5, "degats": 5, "cm": 9, "pas": 0, "ouverture": 0.7, "rideau": 0, "fauxFuyant": 0,
+    "conservation": { "E": 20, "C": -10 },
+    "texte": "Une huître de supérette, ouverte de huit heures à huit heures une. Elle a huit bras pour tenir la porte, et elle la tient surtout fermée.",
+    "repliques": ["On ferme !", "Revenez hier.", "C'est écrit sur la porte. Lisez la porte."],
+    "sorts": [
+      "Jet de sel | 3 cm, 1-5 : degats 1.1 | Elle te crache dessus. C'est frais, c'est iodé, c'est vexant.",
+      "Perle de comptoir | 4 cm, 2-6, croix 1, relance 2 : degats 1.5 | Une petite phrase bien lourde, lancée depuis la caisse.",
+      "Heure creuse | 3 cm, 1-4, 1 par tour : degats 0.8 + retire 1 cm | Elle bâille, tu bâilles. Chez elle, c'est toujours l'heure creuse."
+    ],
+    "gardes": [],
+    "phases": [
+      ["Horaires d'huître", "Ouvert ! Ah non, fermé.", "Fermée, sa coquille te renvoie la moitié de chaque coup : coupe ses bras. Une manche sur trois, la marée monte et elle s'ouvre : frappe le cœur."],
+      ["Ouvert en continu", "Plus un seul bras pour tenir la porte !", "Elle ne peut plus fermer. À chaque manche, elle aspire le plus proche, puis elle claque : frappe, et recule d'une case."]
+    ],
+    "conseils": [
+      "Lis l'écriteau avant de frapper : fermée, elle te renvoie la moitié de ton coup.",
+      "Fermée, coupe ses bras. Au huitième, elle reste ouverte pour de bon.",
+      "Ouverte, frappe le cœur, puis finis ton tour à deux cases d'elle : elle se referme en claquant."
+    ],
+    "defis": ["mecanique huit-bras", "mecanique sans-renvoi", "mecanique pieds-au-sec"]
+  },
+  "invites": {
+    "bras-long": {
+      "role": "melee", "comportement": "immobile", "element": "E", "famille": "crustace", "victuailles": 0.3, "degats": 2, "cm": 6, "pas": 0, "rideau": 0, "fauxFuyant": 0, "xp": 0.1, "ble": 0,
+      "texte": "Il a le bras long : il connaît quelqu'un à la mairie, au port et à la caisse. Il tapote sa montre, qui n'a pas d'aiguilles.",
+      "repliques": ["C'est à quel sujet ?", "Vous n'aviez pas rendez-vous."],
+      "sorts": [
+        "À tour de bras | 3 cm, 1-2 : degats 1 | Il tape sans regarder. De toute façon, il n'a pas d'yeux.",
+        "Le bras long | 3 cm, 2-5 : degats 0.8 | Il te cueille à cinq cases sans se lever. Sa manchette reste impeccable."
+      ]
+    }
+  }
+}

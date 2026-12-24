@@ -3,6 +3,7 @@
   "sousTitre": "Ici, on met la main à la pâte, et la pâte rend les coups",
   "arrivee": "Des îles posées sur le ciel, un pont de lait au milieu, et partout l'odeur du pain qui lève. Tout ce qui marche, tape ou mijote en Orvane a commencé ici. Toi aussi, il y a cinq minutes.",
   "style": "ile",
+  "flancs": "astrelier-plan-de-travail",
   "liens": [
     "halle-des-ebauches S voie-lactee",
     "voie-lactee S fourneau",
@@ -19,7 +20,29 @@
     "penderie toboggan moule : Une crêpe bien beurrée. On la descend, on ne la remonte pas. {sens-unique}",
     "moule grande-pelle grand-etal.place : Tout en bas, un marché grand comme l'ongle. Tiens bien ta toque. {sens-unique; si niveau 12}"
   ],
-  "recoltes": ["champ-d-avoine 3"],
+  "recoltes": ["champ-d-avoine 5", "touffe-de-persil 1.5", "tas-de-sel-gris 1", "meteo-riz 3", "carambolier-filant 1.5", "banc-de-constellottes 2", "cuillere-a-souche 1"],
+  "niveauxCartes": {
+    "etabli": "1-3", "voie-lactee": "1-3", "fourneau": "2-4", "chambre-a-lever": "4-7",
+    "grande-casserole": "6-9", "grand-chariot": "8-11", "moule": "10-12", "penderie": "10-12"
+  },
+  "groupes": [
+    "grumeau 2",
+    "mie-tron 2",
+    "grumeau x2 3",
+    "croque-monsieur + mie-tron 3",
+    "croque-monsieur + grumeau 3",
+    "pain-perdu + mie-graine 3",
+    "mie-graine + grumeau 3",
+    "mie-graine + mie-tron x2 2",
+    "pain-perdu + mie-graine + mie-tron 2",
+    "croque-monsieur x2 + pain-perdu + mie-graine 3 brigade 2",
+    "grumeau x3 + mie-tron 3 brigade 2",
+    "pain-perdu + mie-graine x2 + mie-tron 3 brigade 2",
+    "croque-monsieur + grumeau x2 + mie-tron x2 3 brigade 3",
+    "croque-monsieur + pain-perdu x2 + mie-graine x2 3 brigade 3",
+    "croque-monsieur x2 + mie-graine x2 + mie-tron x2 3 brigade 4",
+    "grumeau x4 + pain-perdu + mie-tron 3 brigade 4"
+  ],
 
   "monstres": {
     "croque-monsieur": {
@@ -140,8 +163,7 @@
       "libere": "Quarante tabliers, et pas un trou de trop. Enfin, si : un chacun. Il faut bien passer la tête.",
       "bavardages": [
         ["Je peux m'entraîner un peu ?", ["J'ai toujours un Grumeau au frais. Il s'ennuie, il se vante. Rends-nous service.", "> En place ! {combat grumeau}", "> Plus tard, alors."]],
-        ["Tu n'as jamais raté une cuisson ?", ["Jamais.", "> Jamais, jamais ?", "… Une fois. Il est parti avant la fin, encore tout tiède. Depuis, il court. Je crois qu'il a peur de refroidir."]],
-        ["Qui a cassé les prix ?", "Si je le savais, j'aurais deux mots à lui dire. (Elle soupèse son rouleau.) Le deuxième est long."]
+        ["Tu n'as jamais raté une cuisson ?", ["Jamais.", "> Jamais, jamais ?", "… Une fois. Il est parti avant la fin, encore tout tiède. Depuis, il court. Je crois qu'il a peur de refroidir."]]
       ],
       "adieu": "À plus tard, cheffe !"
     },
@@ -169,7 +191,7 @@
       "libere": "PLUS UNE MITE ! … Tu trouves que je crie ? C'était pour elles. Attends, je chuchote. (Elle chuchote. Les cintres tremblent.)",
       "bavardages": [
         ["Qu'est-ce qui sent si fort ?", "MOI ! Trente ans de boules antimites ! La première année, on pleure. La deuxième, on pleure moins. Après, on n'a plus de nez, et tout va très bien."],
-        ["La Proxi-Mite, elle est comment ?", "COLLANTE ! Où que tu ailles, elle est à deux pas. N'essaie pas de la semer : trouve une porte ouverte, et reste dans la lumière. Elle, ça l'éblouit."]
+        ["La Proxi-Mite, elle est comment ?", "COLLANTE ! Où que tu ailles, elle est à deux pas ! N'essaie pas de la semer : plante-toi dans la lumière d'une porte, et laisse-la venir s'y BRÛLER les ailes !"]
       ],
       "adieu": "(Sortir, et respirer.)"
     },
@@ -212,7 +234,7 @@
   },
 
   "chapitre": {
-    "niveau": 5,
+    "niveau": 5, "apres": "non quete premier-service encours",
     "resume": "Quelqu'un grignote les tabliers de l'Astrelier, la nuit, en commençant par les poches. Sans tablier, les Ébauches ne partiront jamais. Il faut trouver qui mâche, et l'envoyer au placard.",
     "offre": [
       "> Ces tabliers ont beaucoup de trous.",
@@ -267,29 +289,33 @@
           "> (Retenir sa respiration.)",
           "(Elle écrase, elle roule, elle souffle dessus. Tes yeux pleurent tout seuls.) Et voilà ! Elle ouvre la Penderie, et elle débouche le nez !",
           "> (Prendre la clé du bout des doigts.) {donner cle-antimite}",
-          "Dedans, cherche les portes ouvertes ! Dans la lumière, la Proxi-Mite n'y voit rien, et tes coups comptent DOUBLE. Dans le noir, elle te grignote des CM.",
+          "Dedans, cherche les portes ouvertes ! La Proxi-Mite ne supporte pas la lumière ! Dans le noir, par contre, c'est elle qui te grignote !",
           "> (Faire oui de la tête, sans ouvrir la bouche.)"
         ]
       },
       {
         "faire": "donjon",
-        "texte": "Entrer dans la Penderie des Tabliers, ouvrir toutes les portes, et décoller la Proxi-Mite."
+        "texte": "Entrer dans la Penderie des Tabliers, la traverser de porte en porte, et décoller la Proxi-Mite."
       }
     ],
     "rendue": [
       "(Elle compte les tabliers, une fois, deux fois. Puis elle les étend tous dehors, en plein ciel.) Voilà. Ça, c'est un ciel.",
       "> Alors, tout est réglé ?",
-      "Ici, oui. En bas, les prix ont cassé, et chaque morceau a ouvert boutique. La Proxi-Mite, c'était la plus petite.",
-      "> La plus petite ?!",
-      "Et la mieux élevée. Quand tu auras le niveau, prends la Grande Pelle jusqu'à Grand-Étal. Ton apprenti y est déjà : il l'a prise pour un raccourci.",
+      "Ici, oui. En bas, quelqu'un a cassé les prix, et chaque morceau a ouvert boutique. La Proxi-Mite, c'était la plus petite. Et la mieux élevée.",
+      "> Qui casserait des prix, exprès ?",
+      "Si je le savais, j'aurais deux mots à lui dire. (Elle soupèse son rouleau.) Le deuxième est long.",
+      "> (Reculer d'un pas.)",
+      "Quand tu auras le niveau, prends la Grande Pelle jusqu'à Grand-Étal. Ton apprenti y est déjà : il l'a prise pour un raccourci.",
       "> (Regarder en bas, un long moment.)",
-      "Allez, choisis quelque chose. On ne part pas les mains vides. Ni la tête, ni les pieds."
+      "Allez, choisis quelque chose. On ne part pas les mains vides. Ni la tête, ni les pieds.",
+      "> Merci, cheffe."
     ]
   },
 
   "secondaires": [
     {
       "niveau": 7,
+      "apres": "quete premier-service faite",
       "resume": "Ébauche-Bée n'a qu'un pied de fini : elle ne quitte jamais la Halle. Monte dans le monte-plats, glisse sur le toboggan, trouve l'étoile qui manque au plafond, et reviens tout lui raconter.",
       "offre": [
         "> Tu ne quittes jamais la Halle ?",
@@ -336,7 +362,7 @@
         "Oh ! … Oh ! … Elle a un bec ! (Ils se regardent, la bouche ouverte, tous les deux. Ça dure.) Six ! Sept ! Sept !",
         "> (Compter avec elle.)"
       ],
-      "gagne": { "titre": "Tête en l'air" }
+      "gagne": { "titre": "Tête en l'air", "objets": ["croute-celeste x2"] }
     },
     {
       "niveau": 6,
@@ -367,6 +393,7 @@
     },
     {
       "niveau": 11,
+      "apres": "quete chapitre faite",
       "resume": "On ne quitte pas l'Astrelier sans passer par le Grand Moule : c'est lui qui donne la forme. Mais il dort, il ronfle, et il n'aime pas qu'on le réveille n'importe comment.",
       "offre": [
         "> Il me manque quelque chose, avant de partir ?",
@@ -411,7 +438,8 @@
         "> Et maintenant ?",
         "La Grande Pelle, quand tu voudras. Elle est au Moule, et elle ne remonte pas. Pour revenir, fais une sieste à Grand-Étal : on rêve toujours de l'endroit où l'on a levé.",
         "> (La serrer fort, farine comprise.)"
-      ]
+      ],
+      "gagne": { "objets": ["retour-au-four x2", "soupe-con-de-lait x2"] }
     },
     {
       "titre": "Premier service",
@@ -430,20 +458,20 @@
       "etapes": [
         {
           "faire": "parler mere-fournil-du-fourneau",
-          "texte": "Touche une case pour marcher. Au sud, les cases qui brillent mènent au pont de lait. Mère Fournil est juste après, au Fourneau.",
+          "texte": "Touche une case pour marcher. En bas de la carte, les cases qui brillent mènent au pont de lait. Mère Fournil est juste après, au Fourneau.",
           "dit": [
             "(Elle te renifle, te retourne, te tapote.) Belle croûte, bonne mie. Vingt minutes de four, ce matin. Je m'en souviens : tu chantais.",
             "> Qu'est-ce que je chantais ?",
             "Faux. Bon ! Un artisan, ça cueille, ça cuisine, et ça se défend. On commence par le plus salissant.",
             "> (Retrousser ses manches.)",
-            "Voici un Grumeau. Personne ne l'a jamais écrasé. Choisis un sort : les cases dorées montrent où il porte. Touche la sienne, lance, puis finis ton tour.",
+            "Voici un Grumeau. Personne ne l'a jamais écrasé. Choisis un sort : les cases bleues montrent où il porte. Touche la sienne, lance, puis finis ton tour.",
             "> Laisse-moi faire ! {combat grumeau}",
             "> Il me regarde de travers, non ? {combat grumeau}"
           ]
         },
         {
           "faire": "tuer grumeau x1",
-          "texte": "Choisis un sort, touche une case dorée, puis « Lancer ». Quand tu n'as plus rien à faire : « Fin du tour ». En cas de malheur, Mère Fournil a d'autres Grumeaux."
+          "texte": "Choisis un sort, touche une case bleue, puis « Lancer ». Quand tu n'as plus rien à faire : « Fin du tour ». En cas de malheur, Mère Fournil a d'autres Grumeaux."
         },
         {
           "faire": "parler mere-fournil-du-fourneau",
@@ -500,7 +528,7 @@
         "Et tu sais quoi ? Mère Fournil regarde ses tabliers d'un drôle d'air ! Ils ont plein de trous ! De très jolis trous !",
         "> J'irai voir ça."
       ],
-      "gagne": { "objets": ["pain-de-route x3", "ficelle-de-cuisine x2"] }
+      "gagne": { "xp": 2, "objets": ["pain-de-route x3", "ficelle-de-cuisine x2"] }
     }
   ],
 

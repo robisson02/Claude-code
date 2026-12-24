@@ -85,6 +85,8 @@ const PEINTRES: Record<string, [number, number, Peintre]> = {
   trait: [128, 24, points((x, y) => { const u = (x + 1) / 2, l = (0.12 + 0.8 * Math.pow(u, 1.3)) * (u > 0.88 ? Math.sqrt(Math.max(0, 1 - ((u - 0.88) / 0.12) ** 2)) : 1); return l > 0.01 ? doux(1, 0.15, Math.abs(y) / l) * Math.pow(u, 1.2) : 0; })],
   eclat: [96, 96, points((x, y) => { const X = Math.abs(x), Y = Math.abs(y), r = Math.hypot(x, y), f = (u: number, v: number) => Math.pow(Math.max(0, 1 - u), 2.2) * Math.exp(-((v / (0.018 + 0.05 * (1 - u))) ** 2)), p = Math.abs(x + y) * 0.707, q = Math.abs(x - y) * 0.707; return f(X, Y) + f(Y, X) + 0.5 * (f(p * 1.7, q) + f(q * 1.7, p)) + 0.75 * Math.exp(-r * r * 26); })],
   bande: [32, 64, points((_x, y) => doux(1, 0.1, Math.abs(y)))],
+  // Une colonne de lumière : vive au pied, perdue vers le haut
+  colonne: [96, 160, points((x, y) => { const q = Math.abs(x); return doux(-1, 0.75, y) * (0.55 * doux(1, 0.1, q) + 0.45 * doux(0.95, 0.72, q) * doux(0.3, 0.8, q)) * doux(1, 0.82, y + 0.12 * x * x) * (0.82 + 0.3 * (bruit(x * 9 + 3, 2) - 0.5)); })],
   coup: [256, 64, points((x, y) => {
     // Un coup de pinceau : les poils laissent des stries, la queue s'effiloche
     const u = (x + 1) / 2, s = nuage(y * 9 + 20, u * 2.4), t = bruit(y * 15 + 4, u * 1.5), bord = 0.94 - 0.35 * Math.pow(1 - u, 2);
@@ -150,6 +152,17 @@ const PEINTRES: Record<string, [number, number, Peintre]> = {
     const o = g.createRadialGradient(c - 6, 20, 2, c, 26, 20); o.addColorStop(0, '#fffbe0'); o.addColorStop(0.35, '#f8cf63'); o.addColorStop(1, '#a5681c');
     g.fillStyle = '#b87a24'; g.beginPath(); g.ellipse(c, 44, 13, 5.5, 0, 0, 7); g.fill(); g.fillStyle = o; g.beginPath(); g.arc(c, 26, 16, 0, 7); g.fill(); g.lineWidth = 2.5; g.strokeStyle = 'rgba(84,48,12,.8)'; g.stroke();
   })],
+  // Un filet qui tombe : mailles en losange, cordelette claire cernée de sombre, plombs au bord
+  filet: [160, 144, trace((g, w) => {
+    const c = w / 2, P = (u: number, v: number): [number, number] => { const a = u * Math.PI * 2, q = Math.pow(v, 0.8); return [c + Math.cos(a) * 72 * q, 14 + 92 * Math.pow(v, 1.5) + Math.sin(a) * 20 * q]; };
+    g.lineCap = g.lineJoin = 'round';
+    for (const [l, t] of [[6, 'rgba(48,30,14,.75)'], [2.8, '#fff1cd']] as const) {
+      g.lineWidth = l; g.strokeStyle = g.fillStyle = t;
+      for (let s = -1; s <= 1; s += 2) for (let i = 0; i < 12; i++) { g.beginPath(); for (let k = 0; k <= 12; k++) g.lineTo(...P((i + s * k * 0.21) / 12, k / 12)); g.stroke(); }
+      g.beginPath(); for (let k = 0; k <= 48; k++) g.lineTo(...P(k / 48, 1)); g.stroke();
+      for (let i = 0; i < 12; i++) { const [x, y] = P((i + 0.5) / 12, 1); g.beginPath(); g.arc(x, y, l === 6 ? 6 : 4, 0, 7); g.fill(); }
+    }
+  })],
   etoile: [64, 64, trace(g => { g.lineJoin = 'round'; etoile(g, 32, 34, 25, 11.5); g.strokeStyle = 'rgba(92,48,8,.9)'; g.lineWidth = 9; g.stroke(); const f = g.createLinearGradient(16, 8, 46, 58); f.addColorStop(0, '#fffbd6'); f.addColorStop(0.45, '#ffd74a'); f.addColorStop(1, '#ee951c'); g.fillStyle = f; g.fill(); g.strokeStyle = '#ffe88f'; g.lineWidth = 2.4; g.stroke(); })],
   // Signes des états
   'signe-haut': [64, 64, signe(g => { g.beginPath(); g.moveTo(-15, 3); g.lineTo(0, -14); g.lineTo(15, 3); g.moveTo(0, -12); g.lineTo(0, 17); }, 8)],
@@ -162,6 +175,7 @@ const PEINTRES: Record<string, [number, number, Peintre]> = {
   'signe-cadenas': [64, 64, signe(g => { g.beginPath(); g.roundRect(-14, -3, 28, 21, 4); g.moveTo(-9, -4); g.lineTo(-9, -9); g.arc(0, -9, 9, Math.PI, 0); g.lineTo(9, -4); }, 5)],
   'signe-poids': [64, 64, signe(g => { g.beginPath(); g.moveTo(-11, -4); g.lineTo(11, -4); g.lineTo(18, 17); g.lineTo(-18, 17); g.closePath(); g.moveTo(6, -11); g.arc(0, -11, 6, 0, 7); }, 5)],
   'signe-couronne': [64, 64, signe(g => { g.beginPath(); g.moveTo(-18, 13); g.lineTo(-20, -11); g.lineTo(-9, 0); g.lineTo(0, -16); g.lineTo(9, 0); g.lineTo(20, -11); g.lineTo(18, 13); g.closePath(); }, 5)],
+  'signe-ecu': [64, 64, signe(g => { g.beginPath(); g.moveTo(0, -19); g.quadraticCurveTo(8, -13, 17, -13); g.quadraticCurveTo(18, 10, 0, 20); g.quadraticCurveTo(-18, 10, -17, -13); g.quadraticCurveTo(-8, -13, 0, -19); g.closePath(); }, 5)],
   'signe-sablier': [64, 64, signe(g => { g.beginPath(); g.moveTo(-13, -18); g.lineTo(13, -18); g.lineTo(-13, 18); g.lineTo(13, 18); g.closePath(); }, 5)],
   'signe-coeur': [64, 64, signe(g => { g.beginPath(); g.moveTo(0, 17); g.bezierCurveTo(-30, -3, -14, -23, 0, -8); g.bezierCurveTo(14, -23, 30, -3, 0, 17); g.closePath(); g.moveTo(3, -7); g.lineTo(-4, 0); g.lineTo(4, 5); g.lineTo(-1, 12); }, 4)]
 };

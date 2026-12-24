@@ -97,6 +97,7 @@ function lireObjectif(a: Atelier, brut: string, donneur: string, champ: string):
   const nomPnj = (id: string): string => a.f.pnj?.[id.replace(`-${a.zone}`, '')]?.nom ?? a.communs.castings.flatMap(c => c.pnj ?? []).find(p => p.id === id || pnjIci(a, p.id) === id)?.nom ?? id;
   const nomMonstre = (id: string): string => [...a.adversaires, ...(k.invites ?? []), ...a.communs.sbires].find(m => m.id === id)?.nom ?? id, nomObjet = (id: string): string => a.objets.get(id)?.nom ?? id;
   const fois = (x: string): string => (n > 1 ? `${x} (${n} fois)` : x);
+  if (q && ['parler', 'boss', 'donjon', 'visiter', 'equiper', 'niveau'].includes(verbe)) a.carnet.faute(champ, `« ${verbe} » ne se compte pas : « ${brut} »`, 'Retire la quantité.');
   if (verbe === 'parler' && reste) { const id = idPnj(a, suite, champ); return { def: { type: 'parler', pnj: id }, pnj: id, phrase: `Parle ${versNom(nomPnj(id))}.` }; }
   if (verbe === 'rapporter' && reste) {
     const m = /^(.*?)\s+[aà]\s+(.*)$/.exec(suite), l = lireLot(a, m ? m[1]! : suite, champ), pnj = m ? idPnj(a, m[2]!, champ) : donneur;
@@ -110,7 +111,7 @@ function lireObjectif(a: Atelier, brut: string, donneur: string, champ: string):
     if (!familles.includes(reste)) a.carnet.faute(champ, `aucune famille « ${reste} » ici`, parmi(reste, familles, 'Familles'));
     return { def: { type: 'tuer', famille: reste, n }, phrase: `Gagne contre ${n} bêtes de la famille « ${reste} ».` };
   }
-  if (verbe === 'groupes') return { def: { type: 'vaincre-groupe', n }, phrase: `Gagne ${n} combat${n > 1 ? 's' : ''} dans la zone.` };
+  if (verbe === 'groupes' && (!reste || reste === 'vaincus')) return { def: { type: 'vaincre-groupe', n }, phrase: `Gagne ${n} combat${n > 1 ? 's' : ''} dans la zone.` };
   if (verbe === 'boss') { const id = reste ? idBoss(a, reste, champ) : a.boss[0]?.id ?? ''; return { def: { type: 'vaincre-boss', boss: id }, phrase: `Affronte ${dansLaPhrase(a.boss.find(b => b.id === id)?.nom ?? id)}.` }; }
   if (verbe === 'donjon') { const id = reste ? idDonjon(a, reste, champ) : a.donjons[0]?.id ?? ''; return { def: { type: 'donjon', donjon: id }, phrase: `Va au bout du donjon : ${a.donjons.find(d => d.id === id)?.nom ?? id}.` }; }
   if (verbe === 'visiter' && reste) { const id = idCarte(a, suite, champ); return { def: { type: 'visiter', carte: id }, phrase: `Va voir ${dansLaPhrase(a.communs.castings.flatMap(c => c.cartes ?? []).find(c => c.id === id)?.nom ?? id)}.` }; }
@@ -292,7 +293,7 @@ function dialogueDe(a: Atelier, id: string, f: FichePnj, role: PnjDef['role'], c
   // Les quêtes qu'il propose
   for (const { q, champ: c } of quetes) {
     const n = a.annonces.find(x => x.champ === c)!, offre = filer(a, q.offre, `${marque(c)}offre`, `${c}.offre`, tic), def = a.quetes.find(x => x.id === n.id);
-    const appel = offre.appel ?? { texte: insecables(quetes.length > 1 ? `« ${n.titre} » ? C'est quoi ?` : tic.dire('aide')) }, prealables = def?.prealables ?? [], pret: Condition[] = [{ type: 'niveau', min: Math.max(1, n.niveau - 3) }, ...prealables];
+    const appel = offre.appel ?? { texte: insecables(quetes.length > 1 ? `« ${n.titre} » ? C'est quoi ?` : tic.dire('aide')) }, prealables = def?.prealables ?? [], niveau = Math.max(1, n.niveau - 3), assez: Condition = { type: 'niveau', min: niveau };
     if (offre.restes.length > 3) a.carnet.faute(`${c}.offre`, `${offre.restes.length} réponses à la fin`, 'La première accepte, la deuxième refuse : trois au plus.');
     const oui = offre.restes[0] ?? { texte: tic.dire('oui') };
     if (!offre.restes.length) offre.fin.reponses.push(oui);
@@ -300,14 +301,16 @@ function dialogueDe(a: Atelier, id: string, f: FichePnj, role: PnjDef['role'], c
     if (offre.restes.length < 2) offre.fin.reponses.push({ texte: tic.dire('non') });
     noeuds.push(...offre.noeuds);
     const proposer = (r: Reponse): void => { offres.set(r, n.id); carrefour.push(r); };
-    proposer({ ...appel, vers: offre.debut, condition: { type: 'et', conditions: [{ type: 'quete', quete: n.id, etat: 'jamais' }, ...pret, ...(appel.condition ? [appel.condition] : [])] } });
-    // Trop tôt : on dit ce qui manque, plutôt que de se taire.
+    const siCa = (...l: Condition[]): Condition => ({ type: 'et', conditions: [{ type: 'quete', quete: n.id, etat: 'jamais' }, ...l, ...(appel.condition ? [appel.condition] : [])] });
+    proposer({ ...appel, vers: offre.debut, condition: siCa(assez, ...prealables) });
+    // Trop tôt : on dit ce qui manque, plutôt que de se taire. Une quête qui attend autre chose que des niveaux ou le chapitre d'avant ne s'annonce pas.
+    const refuser = (court: string, texte: string, ...l: Condition[]): void => {
+      noeuds.push({ id: marque(c) + court, texte: insecables(texte), reponses: [{ texte: tic.dire('adieu') }] });
+      proposer({ texte: appel.texte, vers: marque(c) + court, condition: siCa(...l) });
+    };
     const avant = c === 'chapitre' ? chapitreDe(a, a.communs.ordre[a.chapitre - 2]?.id ?? '') : undefined, zoneAvant = a.communs.ordre[a.chapitre - 2]?.nom;
-    if (n.niveau > 4 || prealables.length) {
-      const tot = `${marque(c)}plus-tard`;
-      noeuds.push({ id: tot, texte: insecables(avant ? `Pas tout de suite. Finis d'abord ce que tu as commencé : « ${avant.titre} » (${zoneAvant}). Et reviens au moins au niveau ${pret[0]!.type === 'niveau' ? Math.max(1, n.niveau - 3) : 1}.` : `C'est encore un peu tôt pour toi. Reviens au niveau ${Math.max(1, n.niveau - 3)}, on en reparlera.`), reponses: [{ texte: tic.dire('adieu') }] });
-      proposer({ texte: appel.texte, vers: tot, condition: { type: 'et', conditions: [{ type: 'quete', quete: n.id, etat: 'jamais' }, { type: 'non', condition: pret.length > 1 ? { type: 'et', conditions: pret } : pret[0]! }] } });
-    }
+    if (avant) refuser('plus-tard', `Pas tout de suite. Finis d'abord ce que tu as commencé : « ${avant.titre} » (${zoneAvant}).`, { type: 'non', condition: { type: 'quete', quete: slug(avant.titre), etat: 'faite' } });
+    if (niveau > 1) refuser('trop-tot', `C'est encore un peu tôt pour toi. Reviens au niveau ${niveau}, on en reparlera.`, ...prealables, { type: 'non', condition: assez });
   }
   const etal = boutiqueDe(a, id);
   if (etal) carrefour.push(etal);

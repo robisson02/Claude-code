@@ -299,11 +299,12 @@
         "parCible": 0,
         "relance": 2,
         "relanceInitiale": 0,
-        "maitre": 0,
+        "maitre": 5,
         "zone": { "forme": "case", "taille": 0 },
-        "touche": "allies",
-        "effets": [{ "type": "echange" }],
-        "texte": "Tu la voyais là ? Elle est ici, et toi, là-bas : vous échangez vos places.",
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.4 }, { "type": "echange" }],
+        "texte": "Tu la voyais là ? Elle est ici, et toi, là-bas : une pichenette, et vous échangez vos places.",
+        "priorite": 1.5,
         "icone": "bond"
       },
       {

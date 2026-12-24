@@ -1,0 +1,103 @@
+[
+  {
+    "id": "foire-grenouille",
+    "nom": "La Foire-Grenouille",
+    "zone": "hauts-de-cuisse",
+    "niveaux": [54, 54],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "animal",
+    "multiplicateurs": { "victuailles": 6.5, "degats": 1.25 },
+    "cm": 9,
+    "pas": 3,
+    "ouverture": 1.2,
+    "rideau": 1.5,
+    "fauxFuyant": 0,
+    "conservation": { "S": 25, "F": -15 },
+    "sorts": [
+      {
+        "id": "foire-grenouille.coup-de-patron",
+        "nom": "Coup de patron",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.9 }],
+        "texte": "Un bon coup, en attendant mieux.",
+        "icone": "griffes"
+      },
+      {
+        "id": "foire-grenouille.du-balai",
+        "nom": "Du balai",
+        "niveau": 1,
+        "element": "S",
+        "cm": 4,
+        "rayon": { "min": 0, "max": 0, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "soi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 2,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "rond", "taille": 2, "tailleMin": 1 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1.1 }],
+        "texte": "Il fait de la place autour de lui, à deux cases.",
+        "priorite": 1.5,
+        "icone": "queue"
+      }
+    ],
+    "butin": [
+      { "objet": "langue-de-poche", "taux": 100, "n": [2, 3] },
+      { "objet": "abat-jour-de-fete", "taux": 12 },
+      { "objet": "rideau-de-douche-froide", "taux": 12 },
+      { "objet": "cadre-superieur", "taux": 12 },
+      { "objet": "langue-de-belle-mere", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "foire-grenouille",
+    "taille": 2,
+    "texte": "Il se fait attendre. Les gens importants font toujours ça.",
+    "mecanique": "foire-grenouille",
+    "titre": "La Reine du Fourbi",
+    "affiche": "foire-grenouille",
+    "gardes": [{ "monstre": "caille-ou", "n": [0, 1, 1, 2] }, { "monstre": "poule-ardente", "n": [0, 0, 1, 1] }],
+    "phases": [
+      { "nom": "Tour de chauffe", "annonce": "Il s'échauffe !", "texte": "Un combat ordinaire, en attendant ses vraies règles." }
+    ],
+    "conseils": ["Il n'a pas encore de secret : frappe, soigne, recommence."],
+    "defis": [
+      {
+        "id": "range-ta-chambre",
+        "nom": "Range ta chambre",
+        "texte": "Vider tous les tas avant de porter le dernier coup.",
+        "condition": { "type": "mecanique", "cle": "range-ta-chambre" }
+      },
+      {
+        "id": "plus-tot-que-tetard",
+        "nom": "Plus tôt que têtard",
+        "texte": "Ne laisser aucun Tôt-ou-Têtard devenir grenouille.",
+        "condition": { "type": "mecanique", "cle": "plus-tot-que-tetard" }
+      },
+      {
+        "id": "rien-dans-les-poches",
+        "nom": "Rien dans les poches",
+        "texte": "Gagner sans que la Foire-Grenouille se serve d'un seul objet volé.",
+        "condition": { "type": "mecanique", "cle": "rien-dans-les-poches" }
+      }
+    ]
+  }
+]

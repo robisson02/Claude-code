@@ -18,7 +18,7 @@ export interface StyleCalque {
 
 export const STYLES = {
   pas: { teinte: 0x4ff08c, fond: 0.4, bord: 0.9, rang: 1 },
-  pasRisque: { teinte: 0xffc14d, fond: 0.36, bord: 0.8, rang: 1.2 },
+  pasRisque: { teinte: 0xffa02e, fond: 0.72, bord: 1, motif: 'hachures', rang: 1.2 },
   portee: { teinte: 0x58b4ff, fond: 0.46, bord: 0.95, rang: 1 },
   porteeCachee: { teinte: 0x9db4c8, fond: 0.16, bord: 0, rang: 0.9 },
   zone: { teinte: 0xff7b45, fond: 0.5, bord: 1, rang: 2 },

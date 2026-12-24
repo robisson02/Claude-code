@@ -1,0 +1,996 @@
+[
+  {
+    "id": "quand-les-poules-auront-des-dents.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(À plat ventre sur un rocher, une bouée canard autour du ventre, il nage. Il n'y a pas une goutte d'eau.) Ne me parle pas ! Je suis en pleine mer !",
+        "reponses": [{ "texte": "Tu es sur un rocher.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Justement, je m'accroche ! J'avais juré d'apprendre quand les poules auraient des dents. Je me croyais tranquille pour la vie.",
+        "reponses": [
+          { "texte": "Tu veux que je te pousse ?", "vers": "dit-2-non-1" },
+          { "texte": "(Lui verser un verre d'eau sur la tête.)", "vers": "dit-3" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il boit la tasse. Il se débat. Il traverse le rocher dans toute sa largeur, touche le bord, et se relève, ruisselant de fierté.) J'ai NAGÉ !",
+        "reponses": [{ "texte": "C'était magnifique.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Au fait, à la Tourbière, il y a une caisse qui claque des dents, sous l'eau. Elle doit avoir froid. Moi, je file en Forêt-Noire : j'ai reçu un carton d'invitation. Un grand carton, juste à ma taille.",
+        "reponses": [{ "texte": "Juste à ta taille ?", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "Avec des trous pour respirer. Les gens sont d'une délicatesse ! (Il s'en va à la brasse, sur le chemin.)",
+        "reponses": [{ "texte": "(Dire au revoir à la bouée.)" }]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "Pas avant la troisième leçon !",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "quand-les-poules-auront-des-dents.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il tient sa canne à deux mains. Au bout du fil, quelque chose tire très fort.) J'en pêche !",
+        "reponses": [{ "texte": "(Tirer avec lui.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(La Tourbière mousse, gonfle, déborde. Une grosse caisse sort de l'eau, en claquant des dents.)",
+        "reponses": [{ "texte": "Des dentiers !", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "J'en pêche. (Il te montre l'étiquette : « Dentiers à ressort, taille poule. Un offert, une bouilloire reprise. En cas de question, voir la mare. »)",
+        "reponses": [{ "texte": "C'est la mare qui fait l'échange !", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Il hoche la tête. Puis il en essaie un. Clac.) Z'en pêche.",
+        "reponses": [{ "texte": "Ça te va très bien." }]
+      }
+    ]
+  },
+  {
+    "id": "quand-les-poules-auront-des-dents.e5",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Les poules rendent leurs dentiers, une par une. Ça claque au fond du panier. Dans chaque maison, une bouilloire siffle.) Tu as mangé ? Tu as ton foulard ? Tu as mangé avec ton f…",
+        "reponses": [{ "texte": "Et toi ? Tu as mangé ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Elle s'arrête net. Les six poussins aussi. Personne ne lui avait jamais posé la question.) … Moi ? Un bout de quelque chose. Debout. Hier, je crois.",
+        "reponses": [{ "texte": "Assieds-toi. (Lui couper une tartine.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Elle mange, assise, très droite. Elle a mis son foulard.) … C'est bon. (Un temps.) La prochaine fois, on fera attention à ce qu'on promet. On dira : quand les grenouilles auront des poils.",
+        "reponses": [
+          {
+            "texte": "(Regarder la mare, par prudence.)",
+            "actions": [{ "type": "terminer-quete", "quete": "quand-les-poules-auront-des-dents" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "l-oeuf-ou-la-poule.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "L'œuf ou la poule ? Mais j'y étais ! Je le revois encore ! Le premier arrivé, c'était… Tiens, il pleut.",
+        "reponses": [
+          { "texte": "Et le premier, c'était ?", "vers": "dit-non-1" },
+          { "texte": "Parlons de la pluie, alors.", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "La pluie ? Oh, elle ne le dérange pas. L'œuf, je veux dire. Le tout premier. Il est resté là-haut, au Mont Blanc-de-Poulet. Personne n'a jamais fini de le couver.",
+        "reponses": [{ "texte": "Merci ! Et la pluie ?", "vers": "dit-3" }]
+      },
+      { "id": "dit-3", "texte": "Quelle pluie ?", "reponses": [{ "texte": "(Partir, vite.)" }] },
+      {
+        "id": "dit-non-1",
+        "texte": "C'était un mardi. Tu aimes les mardis ? Moi, ce sont les navets.",
+        "reponses": [{ "texte": "Je réessaie.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "l-oeuf-ou-la-poule.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Un œuf, tout seul, dans un coquetier de cuivre. Il est froid d'un côté.)",
+        "reponses": [
+          { "texte": "(Lui poser la question.)", "vers": "dit-non-1" },
+          { "texte": "(S'asseoir dessus, tout doucement.)", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il pleut. D'ici, on voit toutes les fenêtres du pays. Elles s'éteignent, l'une après l'autre.)",
+        "reponses": [{ "texte": "(Ne pas bouger.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il pleut autrement. Tes sabots se remplissent. Dessous, quelque chose devient tiède.)",
+        "reponses": [{ "texte": "(Ne toujours pas bouger.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Cinq heures. Très loin, quelqu'un crie « cocorico ». Et, juste sous toi, une toute petite voix répond. Crac.)",
+        "reponses": [{ "texte": "Bonjour, toi.", "actions": [{ "type": "donner", "objet": "oeuf-a-la-coq", "n": 1 }] }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Il ne répond pas. C'est un œuf.)",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "l-oeuf-ou-la-poule.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Alors ? L'œuf ? (La Mère Poule arrive, les ailes sur les hanches.) Ou la poule ? (Toute la basse-cour s'approche.)",
+        "reponses": [
+          { "texte": "L'œuf.", "vers": "dit-non-1" },
+          { "texte": "La poule.", "vers": "dit-non-2" },
+          { "texte": "Les deux. (Sortir le petit de ton sac.)", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Une coquille. Une crête. Un coquetier.) … Un. (Paul le regarde d'en haut.) Deux. (Il le regarde d'en bas.) … Un ?",
+        "reponses": [{ "texte": "Voilà.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(La Mère Poule n'a rien dit. Elle lui a déjà mis un foulard.)",
+        "reponses": [
+          {
+            "texte": "(Recompter avec Paul. Trouver un.)",
+            "actions": [{ "type": "terminer-quete", "quete": "l-oeuf-ou-la-poule" }]
+          }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(La moitié de la basse-cour t'applaudit. L'autre moitié retrousse ses plumes.) Réfléchis encore.",
+        "reponses": [{ "texte": "Voyons…", "vers": "dit" }]
+      },
+      {
+        "id": "dit-non-2",
+        "texte": "(L'autre moitié t'applaudit. La première retire ses applaudissements.) Réfléchis mieux.",
+        "reponses": [{ "texte": "Je réessaie.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "marcher-sur-des-oeufs.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Douze œufs, bien alignés sur la ligne. Derrière, trente poules, le bec tendu.)",
+        "reponses": [
+          { "texte": "(Retirer tes sabots, et avancer.)", "vers": "dit-2" },
+          { "texte": "(Courir les ramasser.)", "vers": "dit-non-1" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Un œuf. Deux. Cinq. Onze. La Favorite lève la patte.) À vos marques ! Prêtes !",
+        "reponses": [{ "texte": "Attends ! Elle est où, l'arrivée ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Eh bien, elle est… (Elle ouvre le bec. Elle regarde à gauche. Elle regarde à droite.) C'est… Quelqu'un sait ? (Trente poules réfléchissent. On n'avait jamais entendu ça.)",
+        "reponses": [
+          {
+            "texte": "(Prendre le douzième, et filer.)",
+            "actions": [{ "type": "donner", "objet": "oeuf-de-la-ligne-de-depart", "n": 12 }]
+          }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Crac. C'était ton genou. Trente poules sursautent. Toi aussi.)",
+        "reponses": [{ "texte": "Je réessaie.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "marcher-sur-des-oeufs.e3",
+    "entrees": [
+      { "noeud": "dit", "condition": { "type": "objet", "objet": "oeuf-de-la-ligne-de-depart", "n": 12 } },
+      { "noeud": "attend" }
+    ],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Tous les douze ! Et pas un crac ! (Elle en prend un, et le casse sur le bord du lit.)",
+        "reponses": [{ "texte": "MAIS ?!", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Quoi ? Ils sont durs. C'est mon pique-nique. (Elle sale.) Tu me vois laisser des œufs frais sur une ligne de départ ? C'est dangereux.",
+        "reponses": [{ "texte": "(S'asseoir. Respirer.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Tiens, prends-en un. Tu as une tête à avoir marché sur quelque chose.",
+        "reponses": [{ "texte": "(Crac.)", "actions": [{ "type": "terminer-quete", "quete": "marcher-sur-des-oeufs" }] }]
+      },
+      {
+        "id": "attend",
+        "texte": "Zzz… Pas un seul crac, hein. J'ai l'oreille fine. … Zzz.",
+        "reponses": [{ "texte": "Je m'en occupe." }]
+      }
+    ]
+  },
+  {
+    "id": "poule-y-es-tu.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Douze petits lits. Douze bougies à la vanille. Douze bosses sous les draps, qui ne respirent plus.)",
+        "reponses": [{ "texte": "Il y a quelqu'un ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Douze voix.) Non !",
+        "reponses": [
+          { "texte": "Combien êtes-vous ?", "vers": "dit-2-non-1" },
+          { "texte": "Qui veut de la soupe ?", "vers": "dit-3" },
+          { "texte": "Sortez de là !", "vers": "dit-2-non-2" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Douze pattes se lèvent. Puis les douze autres.)",
+        "reponses": [{ "texte": "Ne bougez pas. Enfin, continuez." }]
+      },
+      { "id": "dit-2-non-1", "texte": "(Douze voix.) Zéro !", "reponses": [{ "texte": "Je réessaie.", "vers": "dit-2" }] },
+      {
+        "id": "dit-2-non-2",
+        "texte": "(Personne ne sort. On entend même quelqu'un se cacher mieux.)",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "poule-y-es-tu.e2",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "coup-de-pot-au-feu", "n": 3 } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Douze bols. Douze têtards, un petit foulard autour du cou. Officiellement, personne ne mange, et personne n'en reprend.)",
+        "reponses": [{ "texte": "Que faites-vous là ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "La nuit, on sort. Un dentier posé, une bouilloire emportée. C'est la grande, dans la mare, qui veut. Mais dehors, il fait noir. Alors, on allume, et on caquette, pour avoir moins peur.",
+        "reponses": [{ "texte": "Et ces foulards, qui les tricote ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Douze voix.) Personne ! (C'est du point mousse. Tu connais quelqu'un qui fait du point mousse.)",
+        "reponses": [{ "texte": "Et le coffre marqué « Rien du tout » ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "C'est rien du tout ! … C'est une commande. Des bougies. Toutes les bougies. Pour un client, très loin, qui a toujours froid.",
+        "reponses": [
+          { "texte": "(Prendre « Rien du tout ».)", "actions": [{ "type": "donner", "objet": "rien-du-tout", "n": 1 }] }
+        ]
+      },
+      {
+        "id": "attend",
+        "texte": "(Douze cuillères dépassent des draps. Elles attendent.)",
+        "reponses": [{ "texte": "Encore un peu de patience." }]
+      }
+    ]
+  },
+  {
+    "id": "poule-y-es-tu.e3",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "rien-du-tout" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il déplie le papier. « Douze mille bougies. À livrer sous la montagne, au pied de l'éclair. Ne pas éteindre en partant. » Il te regarde, les sourcils levés : combien ?)",
+        "reponses": [
+          { "texte": "Aucun. Officiellement.", "vers": "dit-2" },
+          { "texte": "Douze. Et ils ont peur du noir.", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il replie « Rien du tout ». Il décroche sa lanterne, s'en va dans la lande, et revient sans.)",
+        "reponses": [{ "texte": "Tu la leur as laissée ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "J'empêche. (Il se rassoit. Au loin, la Poule de Troie a cessé de caquetter. Elle ronfle.)",
+        "reponses": [
+          { "texte": "(Cette fois, tu as compris le mot.)", "actions": [{ "type": "terminer-quete", "quete": "poule-y-es-tu" }] }
+        ]
+      },
+      { "id": "attend", "texte": "J'en pêche ? (Cette fois, c'est une question.)", "reponses": [{ "texte": "Je m'en occupe." }] }
+    ]
+  },
+  {
+    "id": "mere-poule.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "hauts-de-cuisse" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Ce sont les poules. Elles claquent des dents. Elles ont des DENTS ! Un matin, devant chaque porte, un dentier à ressort. Gratuit. Avec un ruban.",
+        "reponses": [{ "texte": "C'est plutôt gentil.", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "C'est affreux ! Tout le monde avait promis quelque chose « pour quand les poules auraient des dents » ! L'instituteur doit danser avec un Caille-ou ! Il a mal au dos, cet homme-là !",
+        "reponses": [{ "texte": "Et les dentiers, c'est vraiment gratuit ?", "vers": "offre-3" }]
+      },
+      {
+        "id": "offre-3",
+        "texte": "Penses-tu ! Le soir, un dentier. Et le matin, plus de bouilloire ! (Elle referme ton col, sans te demander.) On a froid, on n'a pas de tisane, et la liste est longue.",
+        "reponses": [
+          {
+            "texte": "Donne-moi la liste.",
+            "actions": [{ "type": "accepter-quete", "quete": "quand-les-poules-auront-des-dents" }]
+          },
+          { "texte": "Je reviendrai quand les poules auront des ailes." }
+        ]
+      },
+      {
+        "id": "plus-tard",
+        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Il y a un lézard » (Les Causses-Croûtes).",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 45, on en reparlera.",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Pour l'Époulevantail. Il dit qu'il n'a pas froid. Ils disent tous ça, et après, ils toussent.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Oui, j'ai mon foulard." }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Six. Plus ceux des autres. Plus toi.",
+        "reponses": [{ "texte": "Je ne suis pas un poussin.", "vers": "bavardage-2-2" }]
+      },
+      {
+        "id": "bavardage-2-2",
+        "texte": "Tourne-toi, que je voie ce col. (Elle te recoiffe avec un coin de son châle.) … Sept.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Oui, j'ai mon foulard." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "C'est quoi, ce bruit de castagnettes ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "jamais" },
+                { "type": "niveau", "min": 45 },
+                { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "C'est quoi, ce bruit de castagnettes ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "C'est quoi, ce bruit de castagnettes ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "jamais" },
+                { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 45 } }
+              ]
+            }
+          },
+          { "texte": "Tu tricotes pour qui ?", "vers": "bavardage-1" },
+          { "texte": "Tu as combien de poussins ?", "vers": "bavardage-2" },
+          { "texte": "Oui, j'ai mon foulard." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Ça claque toute la nuit, la liste s'allonge, et toi, tu n'as pas fini ta soupe.",
+        "reponses": [
+          { "texte": "Tu tricotes pour qui ?", "vers": "bavardage-1" },
+          { "texte": "Tu as combien de poussins ?", "vers": "bavardage-2" },
+          { "texte": "Oui, j'ai mon foulard." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "J'ai tricoté une écharpe à la Poule de Troie. Vingt-deux mètres. (Elle regarde ton cou.) Il me reste de la laine.",
+        "reponses": [
+          {
+            "texte": "C'est quoi, ce bruit de castagnettes ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "jamais" },
+                { "type": "niveau", "min": 45 },
+                { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "C'est quoi, ce bruit de castagnettes ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "C'est quoi, ce bruit de castagnettes ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "jamais" },
+                { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 45 } }
+              ]
+            }
+          },
+          { "texte": "Tu tricotes pour qui ?", "vers": "bavardage-1" },
+          { "texte": "Tu as combien de poussins ?", "vers": "bavardage-2" },
+          { "texte": "Oui, j'ai mon foulard." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Tu as manzé ? (Elle retire son dentier.) Mangé. Tu as mangé ? Et ton foulard ? … Ne me dis pas que tu as mangé sans ton foulard.",
+        "reponses": [
+          {
+            "texte": "C'est quoi, ce bruit de castagnettes ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "jamais" },
+                { "type": "niveau", "min": 45 },
+                { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "C'est quoi, ce bruit de castagnettes ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "C'est quoi, ce bruit de castagnettes ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "jamais" },
+                { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 45 } }
+              ]
+            }
+          },
+          { "texte": "Tu tricotes pour qui ?", "vers": "bavardage-1" },
+          { "texte": "Tu as combien de poussins ?", "vers": "bavardage-2" },
+          { "texte": "Oui, j'ai mon foulard." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "paul-ailler.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "l-oeuf-ou-la-poule", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "hauts-de-cuisse" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Elle dit que la poule était là en premier. (Il pose un œuf sur la table.) Un. Moi, je dis : l'œuf. Ça dure depuis quarante ans. Deux.",
+        "reponses": [{ "texte": "Et qui a raison ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Le doyen des Coqs-à-l'Âne y était. Il vit aux Œufs Brouillards. Seulement, il change de sujet juste avant la fin. Trois.",
+        "reponses": [
+          { "texte": "Je vais le faire parler.", "actions": [{ "type": "accepter-quete", "quete": "l-oeuf-ou-la-poule" }] },
+          { "texte": "Bonjour ! (Et partir en courant.)" }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 50, on en reparlera.",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Cinq. Six. Sept. … Pardon, tu disais ?",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Partir sans dire au revoir.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Soixante. Soixante et un. C'est délicat de ta part. Soixante-deux. Ça fait un peu froid, quand même. Soixante-trois.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Partir sans dire au revoir.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "La Mère Poule ne te parle plus ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "l-oeuf-ou-la-poule", "etat": "jamais" }, { "type": "niveau", "min": 50 }]
+            }
+          },
+          {
+            "texte": "La Mère Poule ne te parle plus ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "l-oeuf-ou-la-poule", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 50 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "hauts-de-cuisse.etal" }] },
+          { "texte": "C'est combien, l'œuf ?", "vers": "bavardage-1" },
+          { "texte": "(Ne surtout pas dire bonjour.)", "vers": "bavardage-2" },
+          { "texte": "(Partir sans dire au revoir.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Alors, l'un ou l'autre ? Ou l'autre et l'un ? … Voilà, j'ai perdu le compte.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "hauts-de-cuisse.etal" }] },
+          { "texte": "C'est combien, l'œuf ?", "vers": "bavardage-1" },
+          { "texte": "(Ne surtout pas dire bonjour.)", "vers": "bavardage-2" },
+          { "texte": "(Partir sans dire au revoir.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Quatre cent douze ! J'ai fini ! Quarante ans, et j'ai fini ! (Il regarde ses œufs. Il te regarde.) … Dis-moi bonjour, s'il te plaît.",
+        "reponses": [
+          {
+            "texte": "La Mère Poule ne te parle plus ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "l-oeuf-ou-la-poule", "etat": "jamais" }, { "type": "niveau", "min": 50 }]
+            }
+          },
+          {
+            "texte": "La Mère Poule ne te parle plus ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "l-oeuf-ou-la-poule", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 50 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "hauts-de-cuisse.etal" }] },
+          { "texte": "C'est combien, l'œuf ?", "vers": "bavardage-1" },
+          { "texte": "(Ne surtout pas dire bonjour.)", "vers": "bavardage-2" },
+          { "texte": "(Partir sans dire au revoir.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Quarante-sept, quarante-huit, quarante-n… Bonjour. (Il ferme les yeux un instant.) Un. Deux.",
+        "reponses": [
+          {
+            "texte": "La Mère Poule ne te parle plus ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "l-oeuf-ou-la-poule", "etat": "jamais" }, { "type": "niveau", "min": 50 }]
+            }
+          },
+          {
+            "texte": "La Mère Poule ne te parle plus ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "l-oeuf-ou-la-poule", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 50 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "hauts-de-cuisse.etal" }] },
+          { "texte": "C'est combien, l'œuf ?", "vers": "bavardage-1" },
+          { "texte": "(Ne surtout pas dire bonjour.)", "vers": "bavardage-2" },
+          { "texte": "(Partir sans dire au revoir.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "coco-rico.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "marcher-sur-des-oeufs", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "hauts-de-cuisse" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Hmm ? Il est midi ? … MES ŒUFS ! Je les ai laissés sur la ligne de départ ! La course des poules part dans une heure !",
+        "reponses": [{ "texte": "Alors, cours !", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Trente coureuses, soixante pattes, et mes douze œufs au milieu. J'irais bien. (Elle se recouche.) Mais j'ai déjà fait ma journée.",
+        "reponses": [
+          {
+            "texte": "J'y vais. Sur la pointe des pieds.",
+            "actions": [{ "type": "accepter-quete", "quete": "marcher-sur-des-oeufs" }]
+          },
+          { "texte": "Moi aussi, j'ai fait ma journée." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 46, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "À six heures, les gens se réveillent tout seuls. Où serait le métier ?",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Éteindre la lumière.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Tout. Le soleil qui se lève, là. Et là-bas, au sud, un éclair. Toujours au même endroit.",
+        "reponses": [{ "texte": "Et que fait-il ?", "vers": "bavardage-2-2" }]
+      },
+      {
+        "id": "bavardage-2-2",
+        "texte": "Rien. J'ai crié pour le réveiller. (Elle remonte sa couette.) Il ne dormait pas.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Éteindre la lumière.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "(Soulever un coin de la couette.)",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "marcher-sur-des-oeufs", "etat": "jamais" },
+                { "type": "niveau", "min": 46 }
+              ]
+            }
+          },
+          {
+            "texte": "(Soulever un coin de la couette.)",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "marcher-sur-des-oeufs", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 46 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi cinq heures ?", "vers": "bavardage-1" },
+          { "texte": "On voit quoi, à cinq heures ?", "vers": "bavardage-2" },
+          { "texte": "(Éteindre la lumière.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Zzz… Pas un seul crac, hein. J'ai l'oreille fine. … Zzz.",
+        "reponses": [
+          { "texte": "Pourquoi cinq heures ?", "vers": "bavardage-1" },
+          { "texte": "On voit quoi, à cinq heures ?", "vers": "bavardage-2" },
+          { "texte": "(Éteindre la lumière.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Ce matin, ils étaient tous debout avant moi, à embrasser leur bouilloire. (Elle bâille.) J'ai crié quand même. Tout bas. Pour le principe.",
+        "reponses": [
+          {
+            "texte": "(Soulever un coin de la couette.)",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "marcher-sur-des-oeufs", "etat": "jamais" },
+                { "type": "niveau", "min": 46 }
+              ]
+            }
+          },
+          {
+            "texte": "(Soulever un coin de la couette.)",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "marcher-sur-des-oeufs", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 46 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi cinq heures ?", "vers": "bavardage-1" },
+          { "texte": "On voit quoi, à cinq heures ?", "vers": "bavardage-2" },
+          { "texte": "(Éteindre la lumière.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "COCORICO ! … (Elle bâille.) Voilà. C'est tout pour aujourd'hui. Demain, même heure, même volume.",
+        "reponses": [
+          {
+            "texte": "(Soulever un coin de la couette.)",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "marcher-sur-des-oeufs", "etat": "jamais" },
+                { "type": "niveau", "min": 46 }
+              ]
+            }
+          },
+          {
+            "texte": "(Soulever un coin de la couette.)",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "marcher-sur-des-oeufs", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 46 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi cinq heures ?", "vers": "bavardage-1" },
+          { "texte": "On voit quoi, à cinq heures ?", "vers": "bavardage-2" },
+          { "texte": "(Éteindre la lumière.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jean-peche.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "poule-y-es-tu", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "hauts-de-cuisse" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "J'en pêche. (Il met un doigt sur sa bouche. Au loin, la grande poule de bois caquette. Ça sent la bougie à la vanille.)",
+        "reponses": [{ "texte": "Il y a quelqu'un dedans ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "(Il hausse les épaules. Il lève le bras gauche, et montre une trappe, dessous. Puis il te montre, toi.) J'en pêche.",
+        "reponses": [
+          { "texte": "Compris. J'y vais, et je compte.", "actions": [{ "type": "accepter-quete", "quete": "poule-y-es-tu" }] },
+          { "texte": "J'en pêche aussi." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 48, on en reparlera.",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      { "id": "bavardage-1", "texte": "J'en pêche.", "reponses": [{ "texte": "Des gros ?", "vers": "bavardage-1-2" }] },
+      {
+        "id": "bavardage-1-2",
+        "texte": "(Il te montre la taille avec une seule main, parce que l'autre tient la canne. Ça n'aide pas beaucoup.)",
+        "reponses": [{ "texte": "Impressionnant. (Par politesse.)" }]
+      },
+      {
+        "id": "encours",
+        "texte": "J'en pêche ? (Cette fois, c'est une question.)",
+        "reponses": [{ "texte": "De quoi, exactement ?", "vers": "bavardage-1" }, { "texte": "Moi aussi, à bientôt." }]
+      },
+      {
+        "id": "libere",
+        "texte": "J'en pêche plus. (C'est la plus longue phrase de sa vie. Il s'assoit.)",
+        "reponses": [
+          {
+            "texte": "Elle fait du bruit, la nuit, la Poule de Troie ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "poule-y-es-tu", "etat": "jamais" }, { "type": "niveau", "min": 48 }]
+            }
+          },
+          {
+            "texte": "Elle fait du bruit, la nuit, la Poule de Troie ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "poule-y-es-tu", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 48 } }
+              ]
+            }
+          },
+          { "texte": "De quoi, exactement ?", "vers": "bavardage-1" },
+          { "texte": "Moi aussi, à bientôt." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "J'en pêche. (Il montre l'eau. Puis le ciel. Puis toi.)",
+        "reponses": [
+          {
+            "texte": "Elle fait du bruit, la nuit, la Poule de Troie ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "poule-y-es-tu", "etat": "jamais" }, { "type": "niveau", "min": 48 }]
+            }
+          },
+          {
+            "texte": "Elle fait du bruit, la nuit, la Poule de Troie ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "poule-y-es-tu", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 48 } }
+              ]
+            }
+          },
+          { "texte": "De quoi, exactement ?", "vers": "bavardage-1" },
+          { "texte": "Moi aussi, à bientôt." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "abel-occase.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "hauts-de-cuisse" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Elle a appartenu à quelqu'un d'assis.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Je préfère rester debout." }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Des tas. Fouille-les avant elle, sinon c'est sur toi qu'elle essaie la marchandise. Et ne laisse pas traîner les têtards : ça grandit, et ça a faim.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Je préfère rester debout." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "hauts-de-cuisse.guichet" }] },
+          { "texte": "Qu'a-t-elle d'exceptionnel ?", "vers": "bavardage-1" },
+          { "texte": "Et au fond de la mare ?", "vers": "bavardage-2" },
+          { "texte": "Je préfère rester debout." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Vendue ! La chaise ! Un prix fou ! (Il reste debout. Il regarde autour de lui.) … Je m'assois où, moi, maintenant ?",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "hauts-de-cuisse.guichet" }] },
+          { "texte": "Qu'a-t-elle d'exceptionnel ?", "vers": "bavardage-1" },
+          { "texte": "Et au fond de la mare ?", "vers": "bavardage-2" },
+          { "texte": "Je préfère rester debout." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Approche. (Il baisse la voix.) Je t'ai gardé quelque chose d'exceptionnel. Je ne le montre à personne. … C'est une chaise.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "hauts-de-cuisse.guichet" }] },
+          { "texte": "Qu'a-t-elle d'exceptionnel ?", "vers": "bavardage-1" },
+          { "texte": "Et au fond de la mare ?", "vers": "bavardage-2" },
+          { "texte": "Je préfère rester debout." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compagnon-du-tour-hauts-de-cuisse.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      { "id": "accueil", "texte": "Chut ! On ne parle pas à quelqu'un qui nage.", "reponses": [{ "texte": "Bonne journée !" }] }
+    ]
+  },
+  {
+    "id": "vieux-coq.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      { "id": "accueil", "texte": "Où en étions-nous ? Moi, j'étais aux navets.", "reponses": [{ "texte": "Bonne journée !" }] }
+    ]
+  },
+  {
+    "id": "oeuf-oublie.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "(Il ne dit rien. C'est un œuf.)", "reponses": [{ "texte": "Je file." }] }]
+  },
+  {
+    "id": "la-favorite.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      { "id": "accueil", "texte": "Je suis première ! (Personne n'est encore parti.)", "reponses": [{ "texte": "Je file." }] }
+    ]
+  },
+  {
+    "id": "trappe.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "(Douze voix.) Il n'y a toujours personne !", "reponses": [{ "texte": "Je file." }] }]
+  }
+]

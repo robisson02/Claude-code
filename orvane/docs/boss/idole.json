@@ -1,0 +1,32 @@
+{
+  "boss": {
+    "element": "S", "faible": "F", "famille": "statue", "comportement": "immobile", "victuailles": 8, "degats": 2, "cm": 9, "pas": 0, "ouverture": 0.8, "rideau": 0, "fauxFuyant": 0,
+    "conservation": { "S": 20, "T": 10, "F": -10 },
+    "texte": "On vient la prier de très loin, le lundi et le jeudi, à l'ouverture. Elle n'a jamais exaucé personne, mais un jour elle a lâché un kayak.",
+    "repliques": ["Quantités limitées. Ferveur illimitée.", "Prends ce qui tombe, et dis merci.", "Je ne bouge pas. Les prix non plus."],
+    "sorts": [
+      "Article du jour | 3 cm, 1-7 : degats 0.9 | Elle ouvre la bouche, et un article en sort. Il est lourd, il est utile, il est sur ton pied.",
+      "Regard de granit | 3 cm, 2-6, 1 par tour : degats 0.7 + retire 1 pas | Elle te fixe. Tu te rappelles soudain que tu es venu pour autre chose.",
+      "Coup de socle | 3 cm, soi, rond 1 sans-centre, relance 2 : degats 1 + pousse 2 | Le socle tressaute, et te voilà renvoyé au bout de la file."
+    ],
+    "gardes": [["raclette", [0, 0, 1, 1]], ["tomme-hawk", [0, 0, 0, 1]]],
+    "phases": [
+      ["Jour d'arrivage", "Des ombres grossissent dans l'allée !", "Un article tombe dans chaque ombre à la manche suivante. Marche dessus avant les Fidèles : ce qu'ils attrapent rend des Victuailles à l'Idole."],
+      ["Têtes de gondole", "Deux têtes de pierre lui poussent sur les épaules !", "Chaque tête lance une pierre par manche. Quand une tête tombe, cautérise le cou tout de suite, sinon il en repousse deux."]
+    ],
+    "conseils": [
+      "Les ombres te disent où l'article va tomber : poste-toi à côté, et joue avant les Fidèles.",
+      "Reste dessous si tu veux être sûr de l'avoir : c'est une bosse, mais personne ne te le prendra.",
+      "Garde 2 CM pour cautériser. Un sort Flambée sur l'Idole le fait aussi, dès que la tête est tombée."
+    ],
+    "defis": ["mecanique rien-a-declarer", "mecanique premier-servi", "mecanique une-seule-fois"]
+  },
+  "invites": {
+    "fidele-au-poste": {
+      "role": "melee", "comportement": "colle", "element": "T", "famille": "statue", "victuailles": 0.55, "degats": 0.6, "cm": 6, "pas": 4, "ouverture": 0.5, "rideau": 0.5, "xp": 0.2, "ble": 0,
+      "texte": "Il fait la queue depuis la veille avec un pliant et un thermos. Il ne sait pas ce qui va tomber, mais il en veut deux.",
+      "repliques": ["J'étais là avant !", "C'est pour offrir. À elle.", "Il en reste ? Il en reste ?"],
+      "sorts": ["Coup de panier | 3 cm : degats 1 | Il joue des coudes, puis du panier. En s'excusant, quand même."]
+    }
+  }
+}

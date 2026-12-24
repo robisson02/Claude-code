@@ -1,6 +1,6 @@
 {
   "boss": {
-    "element": "S", "faible": "C", "famille": "vampire", "victuailles": 7, "degats": 2.4, "cm": 9, "pas": 5, "ouverture": 1.2, "rideau": 1.5, "fauxFuyant": 1.5,
+    "element": "S", "faible": "C", "famille": "vampire", "victuailles": 5.2, "degats": 2, "cm": 9, "pas": 5, "ouverture": 1.2, "rideau": 1.5, "fauxFuyant": 1.5,
     "conservation": { "S": 15, "C": -10 },
     "texte": "Il dort debout dans un carton de palette, bien à plat, sans froisser sa cape. Il ne mord que ce qui est à moins soixante-dix pour cent.",
     "repliques": ["Tout doit disparaître. Même vous.", "Qui a touché aux volets ?", "Je ne dors pas, je fais l'inventaire."],
@@ -9,7 +9,7 @@
       "Regard du fond du rayon | 3 cm, 2-6, 1 par tour : degats 0.75 | Il te regarde comme un article abîmé. C'est froid, et c'est très vexant.",
       "Cape en bâche | 2 cm, soi, relance 3 : bouclier 1.2 2t | Il s'enroule dans sa bâche. C'est imperméable, et ça fait un bruit de pique-nique."
     ],
-    "gardes": [["citrouille-garou", [1, 1, 1, 2]], ["kirschouette", [0, 1, 1, 1]], ["sanglier-chantilly", [0, 0, 1, 1]]],
+    "gardes": [["citrouille-garou", [1, 1, 1, 2]], ["kirschouette", [0, 0, 1, 2]], ["sanglier-chantilly", [0, 0, 1, 1]]],
     "phases": [
       ["Nuit de déstockage", "Le caveau est plongé dans le noir.", "Il ne franchit jamais un rayon de soleil. À côté d'un cordon, tire-le pour 2 CM : tu peux l'enfermer, ou l'éblouir si le volet s'ouvre pile sur lui."],
       ["Soldes de minuit", "À moitié vidé, il claque tous les volets !", "Tout est à rouvrir. Un monstre vaincu à l'ombre se relève toujours en invendu, avec moitié moins de Victuailles. Au soleil, jamais."]

@@ -2,7 +2,7 @@
 import type { Case, ElementSort } from '../../types/commun';
 import type { Cible, Regie } from './regie';
 import { LUEUR, MATIERE, PEINT } from './lot';
-import { ANNEAU, BRILLE, FARINE, FLASH, FOUDRE, FUMEE, HALO, HALO_SOL, LANGUE, MATIERES, type Matiere, MONTE, POINT, POUDRE, RESSERRE, SOUFFLE, TERRE, VAPEUR } from './matieres';
+import { ANNEAU, BRILLE, COLONNE, FARINE, FLASH, FOUDRE, FUMEE, HALO, HALO_SOL, LANGUE, MATIERES, type Matiere, MONTE, POINT, POUDRE, RESSERRE, SOUFFLE, TERRE, VAPEUR } from './matieres';
 import { type Grain, type GrainPret, alea, entre, grain } from './nuee';
 
 const PI = Math.PI, borne = (v: number, a: number, b: number): number => (v < a ? a : v > b ? b : v);
@@ -53,7 +53,7 @@ function vrille(r: Regie, c: Cible, teinte: number, clair: number, phase: number
   r.acte(retard, duree, k => {
     ru.vider();
     const t = sortie(k) * 1.7;
-    for (let i = 0; i < n; i++) { const u = t - i * 0.032; if (u < 0) break; const q = Math.min(1, u), a = phase + q * 10.5, R = (36 - 14 * q) * c.h / 84; ru.point(c.x + Math.cos(a) * R, c.y - 2 - q * H + Math.sin(a) * R * 0.44, large * Math.min(1, 0.1 + i / 4) * Math.pow(1 - i / n, 0.7) * (0.62 + 0.38 * Math.sin(a)) * (u > 1 ? 0 : 1)); }
+    for (let i = 0; i < n; i++) { const u = t - i * 0.032; if (u < 0) break; const q = Math.min(1, u), a = phase + q * 10.5, R = (36 - 14 * q) * c.h / 84; ru.point(c.x + Math.cos(a) * R, c.y - 2 - q * H + Math.sin(a) * R * 0.44, large * Math.min(1, 0.1 + i / 4) * Math.pow(1 - i / n, 0.7) * (0.62 + 0.38 * Math.sin(a)) * borne((1 - u) * 7, 0, 1)); }
     ru.alphaA = k < 0.75 ? 1 : (1 - k) / 0.25;
   }, () => r.air.rendre(ru));
 }
@@ -171,7 +171,6 @@ export function enZone(r: Regie, e: ElementSort, de: Cible, vers: Cible, cases: 
 
 /** Ce qui s'élève autour d'un allié, selon la matière. */
 const essor = (g: Omit<Grain, 'vie'>): GrainPret => grain({ vie: [460, 800], vitesse: [0, 18], monte: [120, 250], air: 1.3, frisson: 40, sort: 0.4, entre: 0.1, ...g });
-const COLONNE = grain({ forme: 'bande', mode: LUEUR, sombre: 0.15, vie: [560, 560], taille: [170, 170], pousse: [0.9, 1.05], entre: 0.25, sort: 0.55, angle: [PI / 2, PI / 2], alpha: 0.42 });
 const ESSORS: Record<ElementSort, GrainPret> = {
   F: essor({ forme: 'fx-flamme', taille: [15, 26], pousse: [1, 0.4], pied: true, angle: [-0.2, 0.2] }), E: essor({ forme: 'bulle', mode: LUEUR, sombre: 0.35, teinte: [0xb8f0ff], taille: [9, 18], pousse: [0.7, 1.15] }), T: essor({ forme: 'feuille', mode: MATIERE, teinte: [0xbde66e], sombre: 0x2f6420, taille: [11, 18], tourne: [-5, 5], angle: [-PI, PI] }),
   S: essor({ forme: 'plume', mode: MATIERE, teinte: [0xffffff], sombre: 0x7fa593, taille: [16, 27], tourne: [-3, 3], angle: [-PI, PI] }), C: essor({ forme: 'eclat', mode: LUEUR, sombre: 0.4, teinte: [0xffffff, 0xffe060, 0xffa52a], taille: [18, 32], pousse: [0.6, 0.8], surgit: 0.4 }), N: essor({ forme: 'etoile', taille: [11, 17], pousse: [0.8, 0.9], surgit: 0.3, angle: [-0.5, 0.5], tourne: [-2, 2] })
@@ -187,7 +186,7 @@ export function enSoutien(r: Regie, e: ElementSort, de: Cible, vers: Cible, mait
   }
   r.sol.poser(RESSERRE, vers.x, vers.y, 0, 0.95 * g, 0, retard, teinte); r.sol.poser(HALO_SOL, vers.x, vers.y, 0, 0.75 * g, 0, retard + 120, teinte);
   for (let i = 0; i < 2; i++) { r.air.poser(MONTE, vers.x, vers.y, 0, g, 0, retard + 90 + i * 130, i ? clair : teinte); vrille(r, vers, teinte, clair, i * PI, 520, retard + 60); }
-  r.air.jeter(BRILLE, 8, vers.x, vers.y, 8, 26, 1.1, 1, 0, PI * 2, retard + 60, 260, clair); r.air.jeter(ESSORS[e], 10, vers.x, vers.y, 4, 30, 1, 1, 0, PI * 2, retard + 20, 230); r.air.poser(COLONNE, vers.x, vers.y, 62, borne(vers.h / 84, 0.85, 1.5), 0, retard + 40, teinte);
+  r.air.jeter(BRILLE, 8, vers.x, vers.y, 8, 26, 1.1, 1, 0, PI * 2, retard + 60, 260, clair); r.air.jeter(ESSORS[e], 10, vers.x, vers.y, 4, 30, 1, 1, 0, PI * 2, retard + 20, 230); r.air.poser(COLONNE, vers.x, vers.y + 14, 0, borne(vers.h / 84, 0.85, 1.6), 0, retard + 40, teinte);
   return r.attendre(retard + 210);
 }
 

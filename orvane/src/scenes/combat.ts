@@ -121,6 +121,13 @@ export class SceneCombat implements Tenant {
     this.infos.moi = premier?.id ?? null; this.infos.occupe = false;
     this.cadrer(true); this.choisirAPlacer(this.infos.moi); this.majHud();
     await this.p.devoiler(220);
+    // Le tout premier combat commence aussitôt : on découvre les Pas et les sorts, le reste viendra après
+    if (this.demande.contexte.special === 'didacticiel' && premier?.niveau === 1) {
+      combat.choisirCommande(this.etat, null);
+      const r = combat.commencer(this.etat);
+      this.vue.calques.effacer('departs-amis', 'departs-ennemis'); this.vue.degager([]);
+      if (r.ok) { this.infos.occupe = true; this.infos.moi = null; await this.attendre(400); await this.montrer(r); this.p.marges(); this.cadrer(); return; }
+    }
     if (this.etat.boss) { const b = this.etat.combattants.find(c => c.boss); if (b) ui.annonce(b.nom, D.existe('boss', b.monstre ?? '') ? D.boss(b.monstre!).titre : '', 'boss'); }
     await new Promise<void>(f => { this.depart = f; });
     this.vue.calques.effacer('departs-amis', 'departs-ennemis'); this.vue.degager([]);
@@ -257,7 +264,7 @@ export class SceneCombat implements Tenant {
   // =====================================================================================================================
   private nettoyer(): void {
     this.vue.calques.effacer('pas', 'pas-risque', 'portee', 'portee-cachee', 'zone', 'viseur', 'regarde', 'rideaux'); this.vue.calques.chemin(null);
-    for (const p of this.etiquetes) if (!p.detruit) p.etiquette(null);
+    for (const p of this.etiquetes) if (!p.detruit) { p.etiquette(null); p.viser(false); }
     this.etiquetes = []; this.pas.clear(); this.visables.clear(); this.vise = null; this.infos.apercu = null; this.infos.choisi = null; this.vue.degager([]);
   }
   /** Dessine ce qu'on peut faire : les Pas, ou la portée du sort choisi. */
@@ -280,7 +287,7 @@ export class SceneCombat implements Tenant {
   }
   private oublierApercu(): void {
     this.vue.calques.effacer('zone', 'viseur', 'rideaux'); this.vue.calques.chemin(null);
-    for (const p of this.etiquetes) if (!p.detruit) p.etiquette(null);
+    for (const p of this.etiquetes) if (!p.detruit) { p.etiquette(null); p.viser(false); }
     this.etiquetes = []; this.infos.apercu = null; this.vise = null;
   }
   /** Montre ce que donnerait ce geste sur cette case. Faux si l'on ne peut pas. */
@@ -313,7 +320,7 @@ export class SceneCombat implements Tenant {
       const plage = (o: { min: number; max: number }, s: string): string => (o.min === o.max ? `${s}${o.min}` : `${s}${o.min} à ${o.max}`);
       const t = x.degats ? `${plage(x.degats, '−')}${x.tombe === 'sur' ? ' !!' : x.tombe ? ' !' : ''}` : x.soin ? plage(x.soin, '+') : x.bouclier ? `+${x.bouclier}` : x.raison ? 'Aucun effet' : null;
       if (!t) continue;
-      p.etiquette(t, x.degats ? (x.allie ? 0xffb45c : ROUGE) : x.soin ? VERT : BLEU, 17); this.etiquetes.push(p);
+      p.etiquette(t, x.degats ? (x.allie ? 0xffb45c : ROUGE) : x.soin ? VERT : BLEU, 17); p.viser(true); this.etiquetes.push(p);
     }
   }
   private sort(id: string, sortId: string): SortDef | undefined { return combat.trouver(this.etat, id)?.sorts.find(s => s.id === sortId); }

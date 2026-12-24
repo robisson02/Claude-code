@@ -334,8 +334,13 @@
       },
       {
         "id": "q1-plus-tard",
-        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Ça sent le roussi » (Les Faubourguignons). Et reviens au moins au niveau 24.",
+        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Ça sent le roussi » (Les Faubourguignons).",
         "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "q1-trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 24, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
       },
       {
         "id": "q2-offre",
@@ -351,9 +356,9 @@
         ]
       },
       {
-        "id": "q2-plus-tard",
+        "id": "q2-trop-tot",
         "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 30, on en reparlera.",
-        "reponses": [{ "texte": "Je file." }]
+        "reponses": [{ "texte": "Bonne journée !" }]
       },
       {
         "id": "bavardage-1",
@@ -393,16 +398,19 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "jamais" },
-                {
-                  "type": "non",
-                  "condition": {
-                    "type": "et",
-                    "conditions": [
-                      { "type": "niveau", "min": 24 },
-                      { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" }
-                    ]
-                  }
-                }
+                { "type": "non", "condition": { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Tout est fermé, ici ?",
+            "vers": "q1-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "jamais" },
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 24 } }
               ]
             }
           },
@@ -420,21 +428,13 @@
           },
           {
             "texte": "Tu ne dors pas ?",
-            "vers": "q2-plus-tard",
+            "vers": "q2-trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "s-o-s-en-morse", "etat": "jamais" },
-                {
-                  "type": "non",
-                  "condition": {
-                    "type": "et",
-                    "conditions": [
-                      { "type": "niveau", "min": 30 },
-                      { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
-                    ]
-                  }
-                }
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 30 } }
               ]
             }
           },
@@ -461,21 +461,13 @@
           },
           {
             "texte": "Tu ne dors pas ?",
-            "vers": "q2-plus-tard",
+            "vers": "q2-trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "s-o-s-en-morse", "etat": "jamais" },
-                {
-                  "type": "non",
-                  "condition": {
-                    "type": "et",
-                    "conditions": [
-                      { "type": "niveau", "min": 30 },
-                      { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
-                    ]
-                  }
-                }
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 30 } }
               ]
             }
           },
@@ -507,16 +499,19 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "jamais" },
-                {
-                  "type": "non",
-                  "condition": {
-                    "type": "et",
-                    "conditions": [
-                      { "type": "niveau", "min": 24 },
-                      { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" }
-                    ]
-                  }
-                }
+                { "type": "non", "condition": { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Tout est fermé, ici ?",
+            "vers": "q1-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "jamais" },
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 24 } }
               ]
             }
           },
@@ -548,16 +543,19 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "jamais" },
-                {
-                  "type": "non",
-                  "condition": {
-                    "type": "et",
-                    "conditions": [
-                      { "type": "niveau", "min": 24 },
-                      { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" }
-                    ]
-                  }
-                }
+                { "type": "non", "condition": { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Tout est fermé, ici ?",
+            "vers": "q1-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "jamais" },
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 24 } }
               ]
             }
           },
@@ -575,21 +573,13 @@
           },
           {
             "texte": "Tu ne dors pas ?",
-            "vers": "q2-plus-tard",
+            "vers": "q2-trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "s-o-s-en-morse", "etat": "jamais" },
-                {
-                  "type": "non",
-                  "condition": {
-                    "type": "et",
-                    "conditions": [
-                      { "type": "niveau", "min": 30 },
-                      { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
-                    ]
-                  }
-                }
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 30 } }
               ]
             }
           },
@@ -621,16 +611,19 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "jamais" },
-                {
-                  "type": "non",
-                  "condition": {
-                    "type": "et",
-                    "conditions": [
-                      { "type": "niveau", "min": 24 },
-                      { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" }
-                    ]
-                  }
-                }
+                { "type": "non", "condition": { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Tout est fermé, ici ?",
+            "vers": "q1-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "jamais" },
+                { "type": "quete", "quete": "ca-sent-le-roussi", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 24 } }
               ]
             }
           },
@@ -648,21 +641,13 @@
           },
           {
             "texte": "Tu ne dors pas ?",
-            "vers": "q2-plus-tard",
+            "vers": "q2-trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "s-o-s-en-morse", "etat": "jamais" },
-                {
-                  "type": "non",
-                  "condition": {
-                    "type": "et",
-                    "conditions": [
-                      { "type": "niveau", "min": 30 },
-                      { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" }
-                    ]
-                  }
-                }
+                { "type": "quete", "quete": "ferme-comme-une-huitre", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 30 } }
               ]
             }
           },
@@ -695,7 +680,7 @@
         ]
       },
       {
-        "id": "plus-tard",
+        "id": "trop-tot",
         "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 28, on en reparlera.",
         "reponses": [{ "texte": "À bientôt !" }]
       },
@@ -726,7 +711,7 @@
           },
           {
             "texte": "Tes casiers sont bien pleins, dis donc.",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -766,7 +751,7 @@
           },
           {
             "texte": "Tes casiers sont bien pleins, dis donc.",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -797,7 +782,7 @@
           },
           {
             "texte": "Tes casiers sont bien pleins, dis donc.",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -835,7 +820,7 @@
         ]
       },
       {
-        "id": "plus-tard",
+        "id": "trop-tot",
         "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 26, on en reparlera.",
         "reponses": [{ "texte": "Bonne journée !" }]
       },
@@ -866,7 +851,7 @@
           },
           {
             "texte": "On y voit très clair, ce matin.",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -901,7 +886,7 @@
           },
           {
             "texte": "On y voit très clair, ce matin.",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -931,7 +916,7 @@
           },
           {
             "texte": "On y voit très clair, ce matin.",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -968,7 +953,7 @@
         ]
       },
       {
-        "id": "plus-tard",
+        "id": "trop-tot",
         "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 25, on en reparlera.",
         "reponses": [{ "texte": "Je file." }]
       },
@@ -991,7 +976,7 @@
           },
           {
             "texte": "Tu as l'air triste, pour un homme drôle.",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -1023,7 +1008,7 @@
           },
           {
             "texte": "Tu as l'air triste, pour un homme drôle.",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [
@@ -1050,7 +1035,7 @@
           },
           {
             "texte": "Tu as l'air triste, pour un homme drôle.",
-            "vers": "plus-tard",
+            "vers": "trop-tot",
             "condition": {
               "type": "et",
               "conditions": [

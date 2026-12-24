@@ -47,7 +47,7 @@ export interface Fiche {
   compagnon?: FicheObjet; objets: Record<string, string | FicheObjet>; nouveaux?: FicheNouveau[];
   pnj: Record<string, FichePnj>; chapitre?: FicheQuete; secondaires?: FicheQuete[];
   sbires?: string[]; groupes?: string[]; decors?: Record<string, { densite?: number; pres?: string; taille?: [number, number] }>;
-  liens?: string[]; passages?: string[]; recoltes?: string[]; envahies?: string[]; succes?: Record<string, string>;
+  liens?: string[]; passages?: string[]; recoltes?: string[]; envahies?: string[]; /** « 1-3 » par nom court de carte : le niveau des groupes, quand la distance au village ne suffit pas. */ niveauxCartes?: Record<string, string>; succes?: Record<string, string>;
 }
 export interface FicheDonjon { texte?: string; titre?: string; salles?: string[]; groupes?: string[][][]; }
 
@@ -99,7 +99,7 @@ export const FICHE: Forme = objet(
     monstres: table(/^[a-z0-9-]+$/, MONSTRE, 'monstre'), invites: table(/^[a-z0-9-]+$/, libre, 'invité'), boss: libre, donjon: libre, panoplie: PANOPLIE, panoplieBoss: PANOPLIE, panoplieBossFinal: PANOPLIE,
     compagnon: objet({ texte: texte() }, OBJET_LIBRE), nouveaux: liste(ouTexte(NOUVEAU)), chapitre: QUETE, secondaires: liste(QUETE, { max: 6 }),
     liberee: texte(), musique: texte(), flancs: texte(), meteo: nombre({ min: 0, max: 1 }), parent: texte(), sbires: liste(texte()), groupes: liste(texte()), decors: table(/^[a-z0-9-]+$/, DECOR, 'décor'),
-    liens: liste(texte()), passages: liste(texte()), recoltes: liste(texte()), envahies: liste(texte()), succes: table(['liberee', 'bestiaire', 'cartes', 'panoplie', 'quetes'], texte(), 'succès')
+    liens: liste(texte()), passages: liste(texte()), recoltes: liste(texte()), envahies: liste(texte()), niveauxCartes: table(/^[a-z0-9.-]+$/, texte(), 'carte'), succes: table(['liberee', 'bestiaire', 'cartes', 'panoplie', 'quetes'], texte(), 'succès')
   });
 export const DONJON = objet({}, { texte: texte(), titre: texte(), salles: liste(texte(), { min: 3, max: 3 }), groupes: libre });
 

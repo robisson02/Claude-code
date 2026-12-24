@@ -1,0 +1,168 @@
+{
+  "id": "hauts-de-cuisse",
+  "nom": "Les Hauts-de-Cuisse",
+  "sousTitre": "Vent debout, poules assises, foulard obligatoire",
+  "niveaux": [48, 54],
+  "bloc": [0, -1],
+  "biome": {
+    "palette": {
+      "dominante": "#66783F",
+      "appui": "#7B5C86",
+      "accent": "#E48A32",
+      "ciel": ["#74869A", "#D8D0BE"],
+      "ombre": "#2F2B35"
+    },
+    "sols": {
+      "base": "hauts-de-cuisse-bruyere",
+      "secondaires": ["hauts-de-cuisse-tourbe"],
+      "chemin": "hauts-de-cuisse-coquilles",
+      "eau": "hauts-de-cuisse-bouillon"
+    },
+    "flancs": "hauts-de-cuisse-tourbe",
+    "decors": [
+      { "id": "hauts-de-cuisse-rocher-pilon", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 1.8 },
+      { "id": "hauts-de-cuisse-poule-ailleurs", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.6 },
+      { "id": "hauts-de-cuisse-epoulevantail", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.5 },
+      { "id": "hauts-de-cuisse-bruyere-rapee", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
+      { "id": "hauts-de-cuisse-linaigrette", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.45 },
+      { "id": "hauts-de-cuisse-nid-douillet", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.5 },
+      { "id": "hauts-de-cuisse-oeufs-de-signalisation", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 2 },
+      { "id": "hauts-de-cuisse-porte-mare-au-bazar", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.6 },
+      { "id": "hauts-de-cuisse-poule-de-troie", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.9 }
+    ],
+    "lumiere": { "jour": "#F3F3EA", "soir": "#F4C79A", "nuit": "#8493CF" },
+    "style": "landes",
+    "meteo": { "type": "pluie", "frequence": 0.25 }
+  },
+  "cartes": [
+    {
+      "id": "hauts-de-cuisse.mont-blanc-de-poulet",
+      "nom": "Le Mont Blanc-de-Poulet",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["sommet", "rochers"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "Le plus haut sommet des Hauts-de-Cuisse : tout blanc, très maigre, et un peu sec si l'on y reste trop longtemps."
+    },
+    {
+      "id": "hauts-de-cuisse.vide-grenouille",
+      "nom": "Le Vide-Grenouille",
+      "pos": [1, 0],
+      "role": "entree-donjon",
+      "traits": ["lac", "etals"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "Un vide-grenier au bord de l'eau, où l'on trouve de tout, sauf ce qu'on était venu chercher."
+    },
+    {
+      "id": "hauts-de-cuisse.tourbiere-pression",
+      "nom": "La Tourbière Pression",
+      "pos": [2, 0],
+      "role": "sauvage",
+      "traits": ["lac", "pont"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "L'eau y est brune, bien fraîche, et elle mousse dès qu'on pose le sabot dessus."
+    },
+    {
+      "id": "hauts-de-cuisse.poule-position",
+      "nom": "La Poule-Position",
+      "pos": [0, 1],
+      "role": "sauvage",
+      "traits": ["chemin-EO", "champs"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "La ligne de départ de la grande course des poules : toutes veulent la première place, aucune ne sait où est l'arrivée."
+    },
+    {
+      "id": "hauts-de-cuisse.aile-ou-la-cuisse",
+      "nom": "L'Aile ou la Cuisse",
+      "pos": [1, 1],
+      "role": "sauvage",
+      "traits": ["croisement", "rochers"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "À gauche l'aile, à droite la cuisse : un croisement où les familles se disputent depuis toujours."
+    },
+    {
+      "id": "hauts-de-cuisse.lande-de-hurle-ventre",
+      "nom": "La Lande de Hurle-Ventre",
+      "pos": [2, 1],
+      "role": "sauvage",
+      "traits": ["colline", "rochers"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Le vent y gémit toute la nuit ; enfin, on a longtemps cru que c'était le vent."
+    },
+    {
+      "id": "hauts-de-cuisse.oeufs-brouillards",
+      "nom": "Les Œufs Brouillards",
+      "pos": [0, 2],
+      "role": "sauvage",
+      "traits": ["bosquet", "lac"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un brouillard si épais qu'il faut le tourner à la cuillère, tout doucement, pour qu'il n'attache pas."
+    },
+    {
+      "id": "hauts-de-cuisse.haute-basse-cour",
+      "nom": "La Haute-Basse-Cour",
+      "pos": [1, 2],
+      "role": "village",
+      "traits": ["cour", "place"],
+      "texte": "Une basse-cour perchée tout en haut de la lande : on y rend la justice à coups de bec, le mardi et le jeudi."
+    },
+    {
+      "id": "hauts-de-cuisse.poule-de-troie",
+      "nom": "La Poule de Troie",
+      "pos": [2, 2],
+      "role": "remarquable",
+      "traits": ["colline", "clairiere"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Une poule de bois géante, livrée un matin sans expéditeur : personne n'ose l'ouvrir, et la nuit, elle caquette."
+    }
+  ],
+  "passages": [],
+  "monstres": ["caille-ou", "poule-ardente", "poule-mouillee", "coq-a-l-ane", "dindon-de-la-farce"],
+  "rares": ["oie-du-plus-fort"],
+  "groupes": [
+    { "composition": ["poule-mouillee", "coq-a-l-ane", "dindon-de-la-farce"], "poids": 3 },
+    { "composition": ["caille-ou", "poule-ardente"], "poids": 3 },
+    { "composition": ["caille-ou", "poule-mouillee", "dindon-de-la-farce"], "poids": 3 },
+    { "composition": ["poule-ardente", "coq-a-l-ane"], "poids": 3 },
+    { "composition": ["poule-ardente", "dindon-de-la-farce"], "poids": 3 },
+    { "composition": ["poule-mouillee", "coq-a-l-ane", "coq-a-l-ane"], "poids": 3 },
+    { "composition": ["caille-ou", "caille-ou", "poule-mouillee", "dindon-de-la-farce"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["caille-ou", "poule-ardente", "coq-a-l-ane", "dindon-de-la-farce"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["poule-ardente", "poule-ardente", "poule-mouillee", "poule-mouillee"], "poids": 3, "brigadeMin": 2 },
+    {
+      "composition": ["caille-ou", "poule-ardente", "coq-a-l-ane", "coq-a-l-ane", "dindon-de-la-farce"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["caille-ou", "poule-ardente", "poule-mouillee", "poule-mouillee", "dindon-de-la-farce"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["caille-ou", "caille-ou", "poule-ardente", "poule-mouillee", "coq-a-l-ane", "dindon-de-la-farce"],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    {
+      "composition": ["caille-ou", "poule-ardente", "coq-a-l-ane", "coq-a-l-ane", "coq-a-l-ane", "dindon-de-la-farce"],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "gardons-notre-calme", "densite": 3 },
+    { "ressource": "cane-berge", "densite": 3 },
+    { "ressource": "ne-m-houbliez-pas", "densite": 3 },
+    { "ressource": "petit-bouleau", "densite": 3 },
+    { "ressource": "champ-de-seigle", "densite": 0.5 },
+    { "ressource": "pied-de-laurier", "densite": 0.5 },
+    { "ressource": "banc-de-truites", "densite": 0.5 },
+    { "ressource": "veine-de-craie", "densite": 1.5 },
+    { "ressource": "chene-liege", "densite": 0.5 }
+  ],
+  "donjons": ["mare-au-bazar"],
+  "musique": "pays-paisible",
+  "texteArrivee": "Il pleut. Le vent sent la bruyère et le bouillon, et la lande caquette de partout à la fois. Quelque chose claque, aussi. Clac, clac, clac. Ce n'est pas ton tablier. Une poule te sourit. De toutes ses dents.",
+  "texteLiberee": "Les poules rendent leurs dentiers, la mare rend tout ce qu'elle a volé, et La Haute-Basse-Cour tient enfin un vrai vide-grenier où chacun retrouve sa propre bouilloire. La Mère Poule a tricoté une écharpe à la Poule de Troie, qui ne tousse plus la nuit."
+}

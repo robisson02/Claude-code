@@ -1,0 +1,141 @@
+[
+  {
+    "id": "net-taupe",
+    "nom": "La Net-Taupe",
+    "zone": "gorges-du-lardon",
+    "niveaux": [82, 82],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "taupe",
+    "multiplicateurs": { "victuailles": 6, "degats": 3.4 },
+    "cm": 9,
+    "pas": 4,
+    "ouverture": 1.2,
+    "rideau": 1.5,
+    "fauxFuyant": 1,
+    "conservation": { "T": 20, "S": -15 },
+    "sorts": [
+      {
+        "id": "net-taupe.coup-de-cutter",
+        "nom": "Coup de cutter",
+        "niveau": 1,
+        "element": "T",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1 }],
+        "texte": "Elle ouvre les cartons comme les artisans : d'un geste net, en suivant les pointillés.",
+        "icone": "griffes"
+      },
+      {
+        "id": "net-taupe.jet-de-mottes",
+        "nom": "Jet de mottes",
+        "niveau": 1,
+        "element": "T",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 5, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.75 }],
+        "texte": "Elle ne jette rien. Elle « redistribue la terre », dit-elle.",
+        "icone": "jet"
+      },
+      {
+        "id": "net-taupe.frais-d-excavation",
+        "nom": "Frais d'excavation",
+        "niveau": 1,
+        "element": "T",
+        "cm": 2,
+        "rayon": { "min": 0, "max": 0, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "soi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 3,
+        "relanceInitiale": 0,
+        "maitre": 0,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "allies",
+        "effets": [
+          { "type": "bonus", "carac": "degatsPct", "valeur": 30, "tours": 3, "qui": "soi" },
+          { "type": "bouclier", "puissance": 1.2, "tours": 3 }
+        ],
+        "texte": "Elle ajoute des frais sur l'addition. Prix nets les effacera avec le reste.",
+        "priorite": 2,
+        "icone": "carapace"
+      }
+    ],
+    "butin": [
+      { "objet": "griffe-sans-bavure", "taux": 100, "n": [2, 3] },
+      { "objet": "haut-de-taupe", "taux": 12 },
+      { "objet": "tablier-sans-un-pli", "taux": 12 },
+      { "objet": "medaille-du-taupe-dix", "taux": 12 },
+      { "objet": "coupe-net", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "net-taupe",
+    "taille": 1.9,
+    "repliques": ["Rien ne dépasse. Sauf toi.", "Attention à la marche… et à la taupe.", "Prix nets, sol net, conscience nette."],
+    "texte": "Elle range tout ce qui dépasse : les miettes, les racines et les clients. Chez elle, une étagère de travers est une affaire d'État.",
+    "mecanique": "net-taupe",
+    "titre": "La Taupe-Modèle",
+    "affiche": "net-taupe",
+    "gardes": [{ "monstre": "jambon-dissant", "n": [0, 1, 1, 2] }, { "monstre": "rosette-roquette", "n": [0, 0, 1, 2] }],
+    "phases": [
+      {
+        "nom": "Ouverture des galeries",
+        "annonce": "Elle a creusé toute la salle !",
+        "texte": "Elle plonge toutes les trois manches. Tiens-toi sur la taupinière qui tremble : elle s'y cogne, et c'est elle qui voit des étoiles."
+      },
+      {
+        "nom": "Tout doit rentrer",
+        "annonce": "À moitié vidée, elle creuse deux fois plus fort !",
+        "texte": "Sa sortie frappe maintenant à deux cases. En remontant, elle efface toujours les bonus, les boucliers et les états, les tiens comme les siens."
+      }
+    ],
+    "conseils": [
+      "Elle plonge aux manches 2, 5, 8 et ainsi de suite. Finis ton tour d'avant tout près d'une taupinière libre.",
+      "N'importe qui peut boucher une taupinière : toi, un Commis, ou même un monstre poussé dessus.",
+      "Pose tes bonus juste après Prix nets : ils tiendront deux manches au lieu d'une."
+    ],
+    "defis": [
+      {
+        "id": "jamais-deux-fois-la-meme-sortie",
+        "nom": "Jamais deux fois la même sortie",
+        "texte": "Gagner sans que la Net-Taupe remonte deux fois par la même taupinière.",
+        "condition": { "type": "mecanique", "cle": "jamais-deux-fois" }
+      },
+      {
+        "id": "rien-qui-depasse",
+        "nom": "Rien qui dépasse",
+        "texte": "Vaincre la Net-Taupe sans lancer un seul bonus ; de toute façon, elle les nettoie.",
+        "condition": { "type": "mecanique", "cle": "rien-qui-depasse" }
+      },
+      {
+        "id": "les-pieds-sur-terre",
+        "nom": "Les pieds sur terre",
+        "texte": "Boucher trois taupinières avec ses pieds dans le même combat.",
+        "condition": { "type": "mecanique", "cle": "pieds-sur-terre" }
+      }
+    ]
+  }
+]

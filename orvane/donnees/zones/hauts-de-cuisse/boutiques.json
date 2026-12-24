@@ -1,0 +1,25 @@
+[
+  {
+    "id": "hauts-de-cuisse.etal",
+    "nom": "L'étal de Paul Ailler",
+    "articles": [
+      { "objet": "pain-complet-de-chez-complet" },
+      { "objet": "pain-sur-la-planche" },
+      { "objet": "l-oignon-fait-la-force" },
+      { "objet": "retour-au-four" },
+      { "objet": "mouillette-de-secours" },
+      { "objet": "coup-de-pot-au-feu" },
+      { "objet": "omelette-sans-casser-d-oeufs" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "hauts-de-cuisse.guichet",
+    "nom": "Le guichet d'Abel Occase",
+    "articles": [{ "objet": "cle-de-cuisse" }],
+    "rachete": ["ressource"]
+  }
+]

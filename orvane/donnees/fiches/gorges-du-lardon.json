@@ -1,0 +1,413 @@
+{
+  "zone": "gorges-du-lardon",
+  "sousTitre": "Une falaise rayée, un torrent qui bout, un écho qui parle la bouche pleine",
+  "arrivee": "Des falaises rayées comme une tranche de lard, du ciel jusqu'au bouillon. Tu cries « Bonjour ! ». L'écho finit sa bouchée, puis répond. Quelque chose te gêne. Pas un caillou ne dépasse. On dirait que quelqu'un est passé avec une règle.",
+  "style": "canyon",
+  "flancs": "gorges-du-lardon-lard",
+
+  "monstres": {
+    "rosette-roquette": {
+      "texte": "Un saucisson qui rêve d'espace. Mille décollages réussis, zéro atterrissage. Elle y travaille.",
+      "repliques": ["Cinq, quatre… Oh, et puis zéro !"],
+      "sorts": [
+        "Rondelle perdue | 3 cm, 2-5 : degats | Une rondelle, lancée de deux à cinq cases. Elle t'était destinée, d'ailleurs.",
+        "Trois, deux, un… | 4 cm, 2-6, relance 2 : pose fournee croix 1 1t : degats 1.2 | Elle montre la case qu'elle vise. Au tour suivant, tout explode en croix : d'ici là, va voir ailleurs.",
+        "Décollage immédiat | 2 cm, 3-5 sans-vue, relance 2 : bond | Serrée de trop près, elle s'envole et se repose trois à cinq cases plus loin. Un peu roussie."
+      ]
+    },
+    "andouille-fripouille": {
+      "texte": "Serre-lui la main, puis recompte tes doigts. Ils y sont tous ? Alors, c'est la bague qu'elle voulait.",
+      "repliques": ["Je ne vole pas. J'emprunte vite."],
+      "sorts": [
+        "Tour de passe-passe | 3 cm, 1-3 : degats | Regarde bien cette main. Voilà. C'était l'autre.",
+        "Main basse | 3 cm, 1-3, relance 2 : degats 0.4 + vole 1 cm | Elle te chipe 1 CM et s'en sert aussitôt. Elle trouve qu'il lui va mieux.",
+        "La main dans le sac | 2 cm, 1-2, relance 3 : dissipe bonus | Elle te fait les poches : tous tes bonus s'envolent. Elle n'en fait rien. C'est pour le geste.",
+        "Filer à l'andouillaise | 2 cm, soi, relance 3 : derobe 2t + +2 pas 2t | Elle disparaît jusqu'à son prochain tour, avec 2 Pas de plus. On l'entend siffloter, et c'est tout."
+      ]
+    },
+    "jambon-dissant": {
+      "texte": "Il traverse le canyon en trois bonds, et la rue en un. Il n'a jamais compris à quoi servait un escalier.",
+      "repliques": ["Hop ! Pardon. Hop ! Pardon."],
+      "sorts": [
+        "Coup de jambonneau | 3 cm : degats | De la couenne, un os, et beaucoup d'élan.",
+        "À saute-falaise | 3 cm, 1-4, cible ennemi, relance 2 : dans-le-dos + degats 0.7 | Jusqu'à quatre cases, il saute par-dessus toi et frappe en retombant, juste dans ton dos.",
+        "Jouer des jambonneaux | 3 cm, soi, rond 1 sans-centre, relance 2 : degats 0.5 + pousse 1 | Il fait de la place : tous ses voisins prennent un coup et reculent d'une case."
+      ]
+    },
+    "coyotelette": {
+      "texte": "Il hurle à la braise comme d'autres à la lune. Elle ne répond pas non plus, mais au moins, elle réchauffe.",
+      "repliques": ["Saignant, ou à point ? Je parle de toi."],
+      "sorts": [
+        "Jusqu'à l'os | 3 cm : degats 0.8 + si blessee : degats 0.5 | Il mord. Sous la moitié de tes Victuailles, il mord bien plus fort. Il a senti la sauce.",
+        "Hurler à la braise | 3 cm, soi, terrain, allies, relance 3 : +20% degats 2t allies | Il hurle, et tous ses amis font 20 % de dégâts en plus pendant deux tours. L'écho aussi hurle, mais il ne mord pas.",
+        "Saisi à point | 3 cm, relance 2 : degats 0.5 + brule 0.35 2t | Il te marque au gril : tu Brûles pendant deux tours. Le quadrillage, lui, est très réussi."
+      ]
+    },
+    "boudin-constrictor": {
+      "texte": "Il serre parce qu'il aime. L'ennui, c'est qu'il aime tout le monde.",
+      "repliques": ["Un câlin ? Un petit. Un long."],
+      "sorts": [
+        "Pression amicale | 3 cm : degats | Il serre un peu. Pour lui, c'est un peu.",
+        "Ficelé comme un rôti | 3 cm, 2-4 ligne, relance 2 : attire 3 + retire 1 pas | En ligne droite, jusqu'à quatre cases, il te ramène contre lui et te retire 1 Pas. De biais, il te rate.",
+        "Câlin de boudin | 3 cm, relance 3 : degats 0.5 + enracine 1t | Il s'enroule : un coup, et tu ne marches plus pendant un tour. Il faut un bond, ou un ami qui te pousse.",
+        "Bouderie | 2 cm, soi, relance 3 : bouclier 1.4 2t | Vexé, il se retourne et se couvre d'un bouclier pour deux tours. N'insiste pas : il n'attend que ça."
+      ]
+    },
+    "condor-bleu": {
+      "texte": "Pané, fourré, hautain. Il plane si haut qu'il faut crier pour lui passer la sauce.",
+      "repliques": ["On ne me mange pas. On me contemple."],
+      "sorts": [
+        "Miette de haut vol | 3 cm, 2-6 : degats | Une miette, lâchée de très haut. À l'arrivée, c'est une enclume.",
+        "Courant ascendant | 3 cm, 1-5, relance 2 : pousse 3 | D'un coup d'aile, il te repousse de trois cases. Regarde ce qu'il y a derrière toi : lui, il l'a fait.",
+        "Pluie de chapelure | 4 cm, 1-3 ligne, cone 2, relance 3 : degats 0.5 + aveugle 2 1t | Un cône de miettes grillées. Qui le prend ne vise plus à plus de deux cases, pendant un tour.",
+        "Cœur fondant | 2 cm, soi, relance 3 : pose nappe croix 1 2t entree : ramolli 2 1t | Sa panure craque, et le fromage nappe les cases voisines pour deux tours. Qui y met le pied perd 2 Pas."
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "Des portes vitrées, au milieu d'une taupinière. Elles s'ouvrent toutes seules. Derrière, un escalier roulant descend, descend, et une voix très douce te prie d'essuyer tes griffes.",
+    "titre": "Taupe chrono",
+    "salles": [
+      "Au sol, une ligne blanche. Au bout de la ligne, une flèche. Au bout de la flèche, une autre ligne. On ne s'est jamais perdu avec autant d'ordre.",
+      "Les étagères sont droites, les pots sont droits, les ombres sont droites. Tu te surprends à rentrer les coudes.",
+      "Derrière un rideau, bien gardé, le grand secret de la maison : une étiquette collée de travers."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "F2 victuailles1",
+    "pieces": {
+      "toque": "foulard rayures | Il sent le fumoir. Depuis que tu le portes, tous les chiens te trouvent formidable.",
+      "tablier": "plastron rayures | Une seule tranche, mais épaisse. Les coups glissent dessus, les regards s'y attardent.",
+      "medaille": "medaille ruban | Pour un saucisson partagé en parts parfaitement égales. On en décerne très peu.",
+      "bague": "bague | Elle brille surtout sur les doigts. C'est du gras.",
+      "ceinture": "chaine | Une saucisse par vœu. Le premier est toujours « pourvu qu'il en reste ».",
+      "sabots": "bottes | Fumées à l'ancienne. Après une longue marche, elles fument toutes seules."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "T2 ouverture1",
+    "coup": "Net et sans bavure | D'un seul geste. La tranche met une bonne seconde à s'en apercevoir.",
+    "pieces": {
+      "toque": "chapeau | Un haut-de-forme dont on a coupé le haut, parce qu'il dépassait. Reste le de-forme.",
+      "tablier": "tablier uni | Repassé une fois, il y a six ans. Il n'a pas osé se froisser depuis.",
+      "medaille": "medaille ruban | Dixième sur dix, mais alors, très bien rangé.",
+      "outil": "Il coupe droit, même quand on lui demande un biais. Surtout quand on lui demande un biais."
+    }
+  },
+  "compagnon": { "profil": "ouverture2 levure1", "texte": "Il bombe le torse pour un oui, pour un non. C'est du lard, il en est fier, et il a raison." },
+
+  "objets": {
+    "meche-de-rosette": "Ne l'allume pas. Ne l'allume pas. … Bon. Cours.",
+    "tripe-de-fripouille": "Elle a changé de poche deux fois depuis que tu la regardes.",
+    "os-a-ressort": "Pose-le par terre. Voilà. Maintenant, va le chercher sur le toit.",
+    "papillote-de-coyote": "Une manchette en papier, pour qu'on le tienne sans se salir. C'est très prévenant de sa part.",
+    "mue-de-boudin": "Tous les ans, il change de peau. Tous les ans, l'ancienne lui manque.",
+    "plume-panee": "Légère, dorée, croustillante. Pour écrire avec, il faut avoir déjà mangé.",
+    "griffe-sans-bavure": "Limée droit, rangée droit. Elle raye tout, mais parallèlement.",
+    "maillon-de-chene": "Retire-le de la chaîne, et plus personne ne sait qui mange qui.",
+    "carpe-accio": "Une carpe coupée si fin qu'on lit le menu à travers.",
+    "sel-des-quatre-salaisons": "Dans l'ordre : le printemps, l'été, l'automne et le jambon.",
+    "genievre-de-cheval": "Une baie, et on a chaud. Deux baies, et on hennit.",
+    "cle-de-sous-sol": "Quand on la tourne, elle fait une note. Toujours la même. Devine laquelle."
+  },
+  "nouveaux": [
+    "quete | Tranche de falaise | viande-tranche #9A3F35 #F3DFC6, boudin-constrictor 60% | Un siècle entier, coupé net. Un peu salé sur les bords.",
+    "quete | Tiers de friand | gateau-part #D9A24A #9A3F35 | Un tiers exactement. On a mesuré, remesuré, et léché la règle.",
+    "pain | Pain de mie-di pile | À manger à midi. À midi une, il est rassis, et il t'en veut.",
+    "soupe | Soupe à l'écho | Elle a du goût. Du goût. Du goût…",
+    "plat | Petit salé aux lentilles de vue | donne maitre | Dès la première cuillère, on y voit mieux. À la dernière, on voit le fond.",
+    "outil fouet | Fouet du Farce-West | C2 coupDeMaitre1 | Il claque, il bat les œufs, et il rentre toujours à l'heure du dîner.",
+    "ceinture | Ceinturon à cornichons | S2 ouverture1, allure ceinture | Six cornichons, trois de chaque côté. Dégaine, croque, rengaine."
+  ],
+
+  "pnj": {
+    "professeur-couenne": {
+      "accueil": "(Il mord dans la falaise, mâche longtemps, et note.) Douzième siècle. Un hiver rude. On a forcé sur le sel.",
+      "libere": "(Il mord.) Aujourd'hui. (Il mâche longtemps.) Un peu de fumée, beaucoup de soleil… et tout au fond, une miette de pain chaud. Tiens. Ça faisait des années.",
+      "bavardages": [
+        ["Tu manges les preuves ?", ["Je les consulte.", "> Avec de la moutarde ?", "La science n'interdit pas la moutarde."]],
+        ["Que lit-on, dans ces rayures ?", "Une bande claire : une année grasse. Une bande sombre : une année maigre. Et ici, regarde, la trace d'un tout petit doigt. Quelqu'un a goûté avant que ça sèche."],
+        ["Et la couche grise, tout en haut ?", [
+          "La nôtre. (Il goûte, et fait la moue.) Dessous, pendant des siècles, il y a un arrière-goût de pain chaud. Dans celle-ci, plus rien.",
+          "> Depuis quand ?",
+          "Depuis qu'un four s'est éteint, quelque part. Un très grand. Personne ne se souvient du jour. La falaise, si."
+        ]]
+      ],
+      "adieu": "Bon appétit, Professeur."
+    },
+    "jean-bonneau": {
+      "accueil": "Jean ! Un client ! (Onze personnes se retournent.) … Non, laissez, je m'en occupe.",
+      "libere": "On a retrouvé le balcon ! C'est Jean qui le tient, pendant que Jean cloue. Et Jean surveille Jean. On s'en sort très bien.",
+      "bavardages": [["Vous vous appelez tous Jean ?", ["Tous ! Mon père, Jean. Son père, Jean. Pour broder les tabliers, on gagne un temps fou.", "> Et ta fille ?", "Ah non, elle, c'est Jeanne. On a voulu un peu d'originalité."]]],
+      "adieu": "Au revoir, Jean. Et Jean. Et Jean."
+    },
+    "marie-nade": {
+      "accueil": "Tu m'as dit bonjour. C'est gentil. Je te répondrai demain : je laisse toujours reposer une nuit.",
+      "libere": "Hier, on m'a dit que la Taupe avait perdu. J'ai laissé reposer. (Un temps.) Youpi.",
+      "bavardages": [
+        ["Tu ne te fâches jamais ?", ["Si. Un soir, j'ai cassé un plat, de colère. J'ai laissé reposer une nuit.", "> Et le matin ?", "Je n'étais plus fâchée. Le plat, lui, était toujours cassé."]],
+        ["Quand est-ce que c'est fumé ?", "On ouvre la porte : on tousse. On referme. On attend. On rouvre : on salive. C'est fumé."]
+      ],
+      "adieu": "Alors, à hier !"
+    },
+    "jean-passe": {
+      "quand": "non quete couper-les-ponts encours e2",
+      "accueil": "Cent douze, cent treize… Jean Passe, et des meilleures ! … Zut. Un, deux, trois…",
+      "libere": "Cent vingt tranches sur cent vingt ! J'ai recompté en partant de l'autre bout, pour la prendre par surprise : pareil.",
+      "bavardages": [
+        ["Combien de tranches, en tout ?", ["Cent vingt. Attends, je vérifie. Un, deux, trois… Tu as quel âge ?", "> Pourquoi ?", "Pour rien, j'aime bavarder. … Zut. J'en étais où ?"]],
+        ["Pourquoi pas à midi ?", "À midi, le soleil descend jusqu'ici. Le gras fond, et le pont mollit. On passe quand même. Mais on passe au travers."]
+      ],
+      "voyages": ["grand-baconyon : Voilà 20 Blés. Direction le Baconyon ! {ble -20}"],
+      "adieu": "Tu en étais à cent treize."
+    },
+    "andy-ouillette": {
+      "accueil": "(Il mâche un cornichon. Il plisse les yeux. C'est le vinaigre.) La Net-Taupe, je l'ai arrêtée trois fois. Trois fois, elle a creusé.",
+      "libere": "C'est calme. (Il écoute.) C'est trop calme. (Il écoute encore.) … Non. En fait, c'est très bien.",
+      "bavardages": [
+        ["Comment arrête-t-on une taupe ?", "Là où ça tremble, elle sort. Alors, mets-toi dessus, bien d'aplomb. Elle se cogne, elle voit des étoiles, et tu as un tour pour lui parler du pays."],
+        ["Je prépare mes bonus avant ?", "Quand elle remonte, elle nettoie tout le monde : bonus, boucliers, le reste. Elle aussi, elle y passe. Moi, je me recoiffe toujours après."]
+      ],
+      "adieu": "(Toucher le bord de son chapeau.)"
+    },
+    "compagnon-du-tour": { "carte": "pont-de-saucisson", "quand": "quete chapitre encours e2", "accueil": "Ne me fais pas rire. Ne me fais pas parler. Et si tu as une main de libre, j'ai le nez qui gratte." },
+    "taupiniere": {
+      "nom": "Une taupinière", "titre": "allée principale", "carte": "vallee-de-la-mort-adelle", "dessin": "taupiniere-marchande", "quand": "quete chapitre encours e3",
+      "accueil": "(Elle tremble un peu. Dessous, quelqu'un passe le balai.)"
+    },
+    "chat-dans-la-gorge": {
+      "nom": "Un chat", "titre": "dans la gorge", "carte": "brouil-lard", "dessin": "chat-pelure", "quand": "quete un-chat-dans-la-gorge encours e1",
+      "accueil": "Miaou."
+    },
+    "jean-le-jambon": {
+      "nom": "Jean, le plus beau jambon", "titre": "en fugue, et en pleine forme", "carte": "court-bouillon", "dessin": "jambon-dissant", "quand": "quete le-lard-de-la-fugue encours e2",
+      "accueil": "Je préviens : je saute !"
+    },
+    "dormeur-du-pont": {
+      "nom": "Quelqu'un en chemise de nuit", "titre": "les yeux fermés", "carte": "pont-de-saucisson", "dessin": "levainqueur h", "quand": "quete couper-les-ponts encours e2",
+      "accueil": "(Il ronfle, debout.)"
+    },
+    "la-brute": {
+      "nom": "La Brute", "titre": "n'a pas cligné des yeux depuis mardi", "carte": "farce-west", "dessin": "coyotelette", "quand": "quete le-bon-la-brute-et-le-friand encours e1",
+      "accueil": "Un geste, et je dégaine."
+    }
+  },
+
+  "chapitre": {
+    "offre": [
+      "> Tu manges la falaise ?",
+      "Je la date. (Il goûte.) Quatorzième siècle, un été sec. Quinzième, une noce. Seizième… (Il goûte. Il regoûte.) Il n'y a plus de seizième.",
+      "> Comment ça, plus de seizième ?",
+      "Coupé net ! Comme tout ce qui dépassait : les corniches, les balcons, les moustaches. Et ça ! (Il ouvre son carnet, transparent de gras. Plus un seul point sur les i.)",
+      "> Qui ferait une chose pareille ?",
+      "Quelqu'un de très soigneux. Il me manque trois tranches : le seizième siècle, l'an mil, et un mardi. Les Boudins-Constrictors dorment enroulés dessus, au Grand Baconyon.",
+      "> Je vais te les chercher !", "> Un mardi, ça se remplace."
+    ],
+    "encours": "(Il compare deux cailloux, à la loupe, puis à la dent.) Rien de neuf. C'est le métier qui veut ça.",
+    "etapes": [
+      { "faire": "rapporter tranche-de-falaise x3 a professeur-couenne",
+        "dit": [
+          "(Il les goûte une par une, les yeux fermés.) L'an mil. Le seizième. Mon mardi ! Où étaient-elles ?",
+          "> Sous terre. Rangées par ordre de taille.",
+          "Par ordre de TAILLE ? (Il s'assoit.) Le Moyen Âge après un mardi…",
+          "> Il y avait aussi des griffures. Bien parallèles.",
+          "Alors, c'est la Net-Taupe. Elle ne vole pas : elle range. Tout ce qui dépasse finit chez elle, sur une étagère.",
+          "> Et le pont, il dépasse ?",
+          "Le pont… (Il pâlit, ce qui est difficile, pour un blaireau.) Cours !",
+          "> (Courir.)"
+        ] },
+      { "faire": "parler compagnon-du-tour",
+        "dit": [
+          "(Il est couché au-dessus du vide, à la place d'une tranche. Les mains d'un côté, les pieds de l'autre. Un voyageur lui marche dessus, et soulève son chapeau.)",
+          "> Qu'est-ce que tu fais ?",
+          "Le pont. Il en manquait un bout, et une dame arrivait avec des œufs. J'ai dit : cinq minutes. C'était ce matin.",
+          ">! (Lui chatouiller les pieds.) | (Le pont éclate de rire. Tout le monde s'accroche. Tu recules.)", "> (Lui gratter le nez.)",
+          "Aaah. Merci. … Elle est passée, tu sais. La terre a tremblé juste sous la dame. Mais elle, avec ses œufs, elle n'a pas bougé d'un pouce. Alors : bonk.",
+          "> Bonk ?",
+          "La Taupe s'est cognée ! Elle a demandé pardon, et elle est repartie en zigzag.",
+          "> (Poser une planche, et l'aider à se relever.)",
+          "Dis, je ne suis pas un peu plus long qu'avant ? … Bon, je file à la Grande Savarine. Il paraît que c'est plat. Et cette fois, c'est juré : je n'achète RIEN.",
+          "> Bien sûr."
+        ] },
+      { "faire": "parler taupiniere",
+        "dit": [
+          "(Douze taupinières, au carré, à un pas l'une de l'autre. Chacune a son écriteau : « Sortie ». La dernière : « Sortie des sorties ».)",
+          "> (Sauter dessus à pieds joints.)",
+          "(Bonk. Sous tes semelles, une voix très polie : « L'allée doit rester dégagée, s'il vous plaît. »)",
+          ">! Oh, pardon. (Descendre.) | (« Merci bien. » La terre remonte aussitôt, avec son écriteau. Tout est à refaire.)", "> (Sauter plus fort.)",
+          "(Bonk. Bonk. Un soupir. « Très bien. Je sortirai donc par le Coupe-Gorge. C'est propre, il n'y a personne, et… » Un silence. « Vous n'avez rien entendu. »)",
+          "> Moi ? Rien du tout."
+        ] },
+      { "faire": "parler andy-ouillette",
+        "dit": [
+          "Trois fois, je l'ai mise en cellule. Barreaux neufs, porte neuve, tapis propre. Trois fois, au matin : plus personne. (Il mâche.) Pas une trace.",
+          ">! Elle a scié les barreaux ? | Même pas. Elle les a astiqués.", ">! Quelqu'un l'a aidée ? | Qui ? J'étais assis devant. Elle m'avait même apporté une chaise.", "> Pourquoi un tapis ?",
+          "C'est elle qui l'a demandé. Pour faire… (Il ne mâche plus.) … propre.",
+          "> (Soulever le tapis.)",
+          "(Un trou. Parfaitement rond, avec une petite rampe. Andy le regarde longtemps.) Trois fois.",
+          "> Ça arrive à tout le monde.",
+          "Non. (Il te tend la clé.) Tiens. Ça va à quelqu'un qui sait creuser une question. Moi, je ne me creuse que l'appétit.",
+          "> Merci, chairif ! {donner cle-de-sous-sol}"
+        ] },
+      { "faire": "donjon" }
+    ],
+    "rendue": [
+      "(Il a taillé un crayon, très fin. Il remet les points sur les i, un par un. Il y en a quatre cent six.)",
+      "> Je peux t'aider ?",
+      "Prends les accents.",
+      "> (Prendre les accents.)",
+      "(Vous travaillez jusqu'au soir. Dehors, on revisse un balcon. Loin sous vos pieds, quelqu'un range aussi, mais chez soi, et tout doucement.)",
+      "> Et la coupure, dans la falaise ?",
+      "Je la garde. Ça s'est passé, ça doit se lire. (Il goûte le bord.) Un peu amer, au début… et puis ça va. Allez. Tope là !",
+      "> Tope là !",
+      "(Sous le plancher, une petite voix, très nette : « Taupe là. »)",
+      "> (Toper aussi le plancher.)"
+    ]
+  },
+  "secondaires": [
+    {
+      "offre": [
+        "> (Se pencher sur la gorge.) Ohé !",
+        "(« Miaou », répond l'écho.) Trois jours que ça dure. J'ai laissé reposer une nuit, puis deux. Il miaule toujours.",
+        "> Il a un chat dans la gorge ?",
+        "C'est ce que je me suis dit. Et la gorge est profonde. Il faudrait que quelqu'un descende voir. (Elle réfléchit.) Demain, j'aurai trouvé qui.",
+        "> Moi. Et aujourd'hui !", "> Repose-moi la question demain."
+      ],
+      "encours": "J'ai bien réfléchi à ta question d'hier. La réponse est oui. … C'était quoi, déjà, la question ?",
+      "etapes": [
+        { "faire": "parler chat-dans-la-gorge", "texte": "Suivre le « miaou » jusqu'en bas, dans le Brouil-Lard. Quand on ne voit plus ses pieds, c'est qu'on y est.",
+          "dit": [
+            "(Dans la vapeur, un chat, assis sur un caillou. Il n'a pas l'air coincé du tout. Il lève la tête, et il dit « Miaou ».)",
+            "> (Attendre.)",
+            "(Tout là-haut, l'écho répond « Miaou ». Les oreilles du chat se dressent. Il répond. L'écho aussi. Ils parlent comme ça depuis trois jours.)",
+            "> Tu crois que c'est un autre chat…",
+            "(Il te regarde. Puis il regarde en haut. C'est la première fois que quelqu'un lui répond.)",
+            ">! C'est l'écho, tu sais. | (Il réfléchit. « Miaou », dit-il. « Miaou », dit l'écho. Il te regarde : tu vois bien.)", "> (S'asseoir à côté.) Miaou ?",
+            "(Il monte sur tes genoux. Et là-haut, pour la première fois depuis trois jours, l'écho reprend son souffle.)",
+            "> Viens. Je connais quelqu'un qui répond toujours."
+          ] },
+        { "faire": "parler marie-nade", "texte": "Présenter le chat à Marie Nade : elle répond à tout le monde, il faut juste un peu de patience.",
+          "dit": [
+            "« Miaou », dit le chat. … Bonne question. Je lui répondrai demain.",
+            "> Il va attendre toute la nuit !",
+            "(Le chat s'assoit, la queue bien rangée autour des pattes. Il attend. Dans la gorge, l'écho se racle les rochers, et il se met à chanter. Une chanson entière, avec tous les couplets.)",
+            "> Qui la lui a apprise ?",
+            "(Personne ne sait. Quelqu'un, il y a très longtemps. Au dernier couplet, un petit oiseau au ventre de lard se pose sur ton épaule. Il connaît l'air.)",
+            "> Tu viens avec moi ? {donner rouge-gorge-des-gorges}",
+            "(Derrière toi, tout bas, quelqu'un se penche vers le chat.) … Miaou. (Marie Nade rougit.) Je n'ai pas pu attendre demain.",
+            "> Miaou."
+          ] }
+      ]
+    },
+    {
+      "offre": [
+        "> Il manque un jambon, à ce crochet.",
+        "Le plus beau ! Il s'est sauvé pendant ma sieste, par la fenêtre. Je lui avais tout donné : le sel, le poivre, tout un hiver de fumoir !",
+        "> Il a laissé un mot ?",
+        "« Ne m'attendez pas pour dîner. » (Il se mouche.) Rattrape-le ! Il répond au nom de… de Jean.",
+        "> Je te ramène Jean !", "> Je vais plutôt l'attendre pour dîner."
+      ],
+      "encours": "(Il a remis un couvert pour le jambon. Il l'enlève. Il le remet.) Au cas où.",
+      "etapes": [
+        { "faire": ["visiter farce-west", "tuer jambon-dissant x3"], "texte": "Le suivre de falaise en falaise jusqu'au Farce-West, et demander son chemin à trois Jambons-dissants. Ils répondent en sautant : il faut insister." },
+        { "faire": "parler jean-le-jambon", "texte": "Le coincer au bord du Court-Bouillon. Un jambon saute partout, sauf là-dedans.",
+          "dit": [
+            "N'approche pas ! Je saute ! (Il regarde l'eau, qui bout. Il renifle une feuille de laurier.) … Bon. Je ne saute pas.",
+            "> Pourquoi es-tu parti, Jean ?",
+            "Chez nous, quand on crie « Jean ! », tout le monde vient. Mais quand on vient pour moi, on vient avec un couteau.",
+            "> … Ça se défend.",
+            "Et pendu à un crochet, on voit toujours la même fenêtre. Moi, j'ai de la détente ! Qu'est-ce qu'on fait, dans la vie, quand on ne sait que sauter ?",
+            ">! Des sandwichs ? | (Il recule d'un pas. Le bouillon aussi.) Cherche encore.", "> Il y a quatre cents marches, ici. Facteur !",
+            "Facteur ? Avec une casquette ? Et des gens contents quand j'arrive ? (Il ne touche plus terre. Il ne s'en rend même pas compte.)",
+            "> Avec une casquette."
+          ] },
+        { "faire": "parler jean-bonneau", "texte": "Annoncer la nouvelle à Jean Bonneau. Le faire asseoir d'abord.",
+          "dit": [
+            "Facteur ? Mon jambon ? Mais chez nous, on est charcutier de père en fils, et jambon de… (Il s'arrête.) C'est vrai qu'on ne leur a jamais demandé.",
+            "> Il saute très bien.",
+            "Ça, il tient de ma mère. … Tu crois qu'il m'en veut ?",
+            "> Écoute. Quelqu'un arrive.",
+            "(Hop. Hop. Une lettre tombe sur le comptoir. Il la lit, et ses joues tremblent.) « Cher Jean, je mange bien. Signé : Jean. »",
+            "> C'est bien de la famille.",
+            "(Il décroche le crochet du mur, et pose à la place une petite casquette de rechange.) Au cas où.",
+            "> À demain, avec le courrier."
+          ] }
+      ]
+    },
+    {
+      "offre": [
+        "> Tu recomptes encore ?",
+        "Hier soir, cent vingt tranches. Ce matin, cent dix-neuf. Il en disparaît une chaque nuit ! Je la remplace, je recompte, et le lendemain, rebelote.",
+        "> Tu ne vois rien, la nuit ?",
+        "La nuit, je dors comme une souche. Et le matin, j'ai mal au ventre. C'est le souci, sûrement.",
+        "> Je vais veiller à ta place.", "> Fais un nœud à ton pont."
+      ],
+      "encours": "Cent sept, cent huit, cent… Tu respires fort. … Un, deux…",
+      "etapes": [
+        { "faire": "parler jean-bonneau", "texte": "Demander à Jean Bonneau de quoi veiller toute une nuit : du pain, des cornichons, et son avis sur la question.",
+          "dit": [
+            "Pour mon cousin Jean Passe ? Un gros pain, un pot de cornichons. Lui, il n'y a plus droit, le pauvre. Il est au régime.",
+            "> Au régime ?",
+            "Le pont porte cent kilos, il en pesait cent un. Alors, le soir, c'est une feuille de salade, et au lit.",
+            "> Et il dort bien ?",
+            "Comme un loir. Petit, il se levait même en dormant. On le retrouvait toujours dans le garde-manger. … Pourquoi tu souris ?",
+            "> Pour rien. Mets deux pots."
+          ] },
+        { "faire": "parler dormeur-du-pont", "texte": "Sur le Pont de Saucisson, à la nuit tombée, attendre quelqu'un qui a faim. Et ouvrir les cornichons sans bruit.",
+          "dit": [
+            "(Minuit. Une chemise de nuit, un bonnet, des pieds nus. Les yeux fermés, Jean Passe s'agenouille devant la première tranche, et ouvre grand la bouche.) Cent vingt…",
+            ">! JEAN ! | (Il sursaute. Le pont entier sursaute. Il se rendort au vol.) … Cent vingt…", "> (Glisser un cornichon sous son nez.)",
+            "(Il renifle. Il lâche le pont, prend le cornichon, puis le pain, et s'assoit au bord du vide, avec un sourire de petit garçon.) … Un. … Deux.",
+            "> (Lui passer le pot.)",
+            "(Il compte jusqu'au dernier. Puis il te tapote la tête, fait demi-tour, et rentre se coucher sans rater une marche.)",
+            "> Bonne nuit, Jean."
+          ] },
+        { "faire": "parler jean-passe", "texte": "Au matin, laisser Jean Passe recompter. Puis choisir ce qu'on lui dit.",
+          "dit": [
+            "Cent vingt ! Pas une de moins ! Tu l'as attrapé ? C'était qui ?",
+            ">! C'était toi. | (Il rit. Il rit beaucoup.) Moi ! Et avec quel ventre ? Non, sérieusement : c'était qui ?", "> Quelqu'un qui avait très faim.",
+            "Oh. (Il réfléchit.) On ne met pas les gens en prison pour ça. … Et s'il revient ?",
+            "> Laisse-lui du pain et des cornichons.",
+            "Tous les soirs, au bout du pont ? Avec une serviette, alors. On n'est pas des sauvages. (Un temps.) C'est drôle : ce matin, je n'ai mal nulle part.",
+            "> (Ne rien dire, et compter avec lui.)"
+          ] }
+      ]
+    },
+    {
+      "titre": "Le Bon, la Brute et le Friand", "donneur": "andy-ouillette", "niveau": 82, "apres": "quete chapitre faite",
+      "resume": "Au Farce-West, on se regarde dans les yeux depuis midi. Midi de mardi dernier. Au milieu, sur la table, il ne reste qu'un friand, et personne n'ose bouger.",
+      "offre": [
+        "> Tu n'es pas de service, au Farce-West ?",
+        "Si. (Il montre la rue, très loin.) Je suis en plein duel contre la Brute. Depuis mardi. Là, c'est la pause.",
+        "> Et qui a commencé ?",
+        "Le friand. C'était le dernier du saloir. Le premier qui tend la main paie l'addition. Alors, personne ne tend la main.",
+        "> Je vais arranger ça.", "> Je ne bouge pas non plus."
+      ],
+      "encours": "(Il compte entre ses dents.) Vingt-huit… vingt-neuf… La pause, c'est trente. Dépêche-toi.",
+      "etapes": [
+        { "faire": "parler la-brute", "texte": "Au Farce-West, s'approcher de la table du friand. Sans aucun geste brusque.",
+          "dit": [
+            "(Une rue vide. Une ficelle roule. Au bout, la Brute, un cornichon à la ceinture. Au milieu, une table, et un friand tout seul.) Un geste, et je dégaine.",
+            "> (Avancer d'un demi-pas.)",
+            "Grr. (Son ventre gargouille. L'écho répète, en plus fort. Toute la rue fait semblant de n'avoir rien entendu.)",
+            "> Tu as faim.",
+            "… Je suis la Brute. Je n'ai pas le droit de dire ça.",
+            ">! (Manger le friand.) | (Un cornichon se lève. Tu reposes le friand. Le cornichon redescend.)", "> (Couper le friand en trois.)",
+            "(Personne ne tire. Personne ne paie. Au Farce-West, ça ne s'était jamais vu. La Brute regarde sa part.) … Elle est plus grosse que la tienne.",
+            "> Je sais. {donner tiers-de-friand}"
+          ] },
+        { "faire": "rapporter tiers-de-friand a andy-ouillette", "texte": "Rapporter sa part au chairif, avant la fin de sa pause.",
+          "dit": [
+            "(Il la pèse, il la hume, il la croque. Une larme coule. C'est la moutarde.) Alors ? Qui a gagné ?",
+            "> Personne.",
+            "Personne. (Il remet son chapeau.) C'est la première fois que tout le monde est encore là pour le dessert.",
+            "> (Regarder le soleil se coucher.)"
+          ] }
+      ],
+      "gagne": { "titre": "Adjoint du chairif" }
+    }
+  ],
+  "succes": { "liberee": "Que ça dépasse !", "bestiaire": "L'assiette de charcuterie", "cartes": "À gorges déployées", "panoplie": "Le lard et la manière", "quetes": "Tout un lard de vivre" }
+}

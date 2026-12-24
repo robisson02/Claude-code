@@ -1,0 +1,155 @@
+[
+  {
+    "id": "professeur-couenne",
+    "nom": "Professeur Couenne",
+    "titre": "lard-chéologue",
+    "carte": "gorges-du-lardon.bourg-en-graisse",
+    "dessin": { "id": "professeur-couenne" },
+    "role": "quete",
+    "dialogue": "professeur-couenne.dialogue"
+  },
+  {
+    "id": "jean-bonneau",
+    "nom": "Jean Bonneau",
+    "titre": "charcutier de père en fils",
+    "carte": "gorges-du-lardon.bourg-en-graisse",
+    "dessin": {
+      "classe": "pateladin",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#A8743F",
+      "tenue": [
+        { "forme": "foulard", "couleurs": ["#F4F1EA", "#9A3F35"] },
+        { "forme": "plastron", "couleurs": ["#9A3F35", "#F3DFC6"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "gorges-du-lardon.etal",
+    "dialogue": "jean-bonneau.dialogue"
+  },
+  {
+    "id": "marie-nade",
+    "nom": "Marie Nade",
+    "titre": "maîtresse du fumoir",
+    "carte": "gorges-du-lardon.gorge-deployee",
+    "dessin": {
+      "classe": "bouchevalier",
+      "sexe": "f",
+      "peau": "#C98F62",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "foulard", "couleurs": ["#6F8F3C", "#9A3F35"] },
+        { "forme": "plastron", "couleurs": ["#9A3F35", "#F4F1EA"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "marie-nade.dialogue"
+  },
+  {
+    "id": "jean-passe",
+    "nom": "Jean Passe",
+    "titre": "garde-pont, cousin de Jean Bonneau",
+    "carte": "gorges-du-lardon.pont-de-saucisson",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "foulard", "couleurs": ["#F3DFC6", "#6F8F3C"] },
+        { "forme": "plastron", "couleurs": ["#6F8F3C", "#9A3F35"] }
+      ]
+    },
+    "role": "voyage",
+    "dialogue": "jean-passe.dialogue",
+    "condition": { "type": "non", "condition": { "type": "quete", "quete": "couper-les-ponts", "etat": "encours", "etape": "e2" } }
+  },
+  {
+    "id": "andy-ouillette",
+    "nom": "Andy Ouillette",
+    "titre": "chairif du Farce-West",
+    "carte": "gorges-du-lardon.coupe-gorge",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "foulard", "couleurs": ["#6F8F3C", "#F4F1EA"] },
+        { "forme": "plastron", "couleurs": ["#F4F1EA", "#9A3F35"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "gorges-du-lardon.guichet",
+    "dialogue": "andy-ouillette.dialogue"
+  },
+  {
+    "id": "compagnon-du-tour-gorges-du-lardon",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "gorges-du-lardon.pont-de-saucisson",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-gorges-du-lardon.dialogue",
+    "condition": { "type": "quete", "quete": "taupe-la", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "taupiniere",
+    "nom": "Une taupinière",
+    "titre": "allée principale",
+    "carte": "gorges-du-lardon.vallee-de-la-mort-adelle",
+    "dessin": { "id": "taupiniere-marchande" },
+    "role": "ambiance",
+    "dialogue": "taupiniere.dialogue",
+    "condition": { "type": "quete", "quete": "taupe-la", "etat": "encours", "etape": "e3" }
+  },
+  {
+    "id": "chat-dans-la-gorge",
+    "nom": "Un chat",
+    "titre": "dans la gorge",
+    "carte": "gorges-du-lardon.brouil-lard",
+    "dessin": { "id": "chat-pelure" },
+    "role": "ambiance",
+    "dialogue": "chat-dans-la-gorge.dialogue",
+    "condition": { "type": "quete", "quete": "un-chat-dans-la-gorge", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "jean-le-jambon",
+    "nom": "Jean, le plus beau jambon",
+    "titre": "en fugue, et en pleine forme",
+    "carte": "gorges-du-lardon.court-bouillon",
+    "dessin": { "id": "jambon-dissant" },
+    "role": "ambiance",
+    "dialogue": "jean-le-jambon.dialogue",
+    "condition": { "type": "quete", "quete": "le-lard-de-la-fugue", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "dormeur-du-pont",
+    "nom": "Quelqu'un en chemise de nuit",
+    "titre": "les yeux fermés",
+    "carte": "gorges-du-lardon.pont-de-saucisson",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "h",
+      "peau": "#F3D3B3",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "foulard", "couleurs": ["#F3DFC6", "#F4F1EA"] },
+        { "forme": "plastron", "couleurs": ["#F4F1EA", "#6F8F3C"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "dormeur-du-pont.dialogue",
+    "condition": { "type": "quete", "quete": "couper-les-ponts", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "la-brute",
+    "nom": "La Brute",
+    "titre": "n'a pas cligné des yeux depuis mardi",
+    "carte": "gorges-du-lardon.farce-west",
+    "dessin": { "id": "coyotelette" },
+    "role": "ambiance",
+    "dialogue": "la-brute.dialogue",
+    "condition": { "type": "quete", "quete": "le-bon-la-brute-et-le-friand", "etat": "encours", "etape": "e1" }
+  }
+]

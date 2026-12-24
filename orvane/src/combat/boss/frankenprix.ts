@@ -1,9 +1,9 @@
 // Le Frankenprix (Faubourguignons, « Le Laboratoire du Docteur Rabais ») : un patchwork de fins de série, qui marche à la foudre.
 //
 // La foudre. Trois Para-Tonneaux, chacun avec sa plaque de cuivre à ses pieds. Aux manches 4, 7, 10…, la foudre tombe sur une plaque ; on sait
-// laquelle dès la foudre d'avant. Qui s'y tient la prend : lui, ça le requinque, alors il s'y plante deux tours avant ; un artisan encaisse,
-// puis frappe plus fort pendant un tour. On prend sa place à pied avant lui, ou par le bouton « Prendre sa place » (2 CM, au contact). On peut
-// aussi abattre le Para-Tonneau : la foudre reste chez elle.
+// laquelle dès la foudre d'avant. Qui s'y tient la prend : lui, ça le requinque, et il y court juste avant ; un artisan encaisse, puis frappe
+// plus fort pendant un tour. On prend sa place à pied avant lui (il joue en dernier), ou par le bouton « Prendre sa place » (2 CM, au contact)
+// s'il y est déjà. On peut aussi l'en éloigner, ou abattre le Para-Tonneau : la foudre reste alors chez elle.
 // Les greffes. Un monstre qui tombe à 3 cases de lui ou moins finit sur la table d'opération : il se recoud avec, et garde un de ses sorts.
 // À la moitié de ses Victuailles, le Docteur Rabais lui livre des pièces détachées : des monstres tout neufs.
 //
@@ -162,7 +162,7 @@ export const frankenprix: MecaniqueBoss = {
     for (const k of ctx.vivants('monstres')) if (k.id !== ctx.boss.id && k.monstre !== TONNEAU) interet(ctx, k.id, distance(k.case!, ctx.boss.case!) <= GREFFE.portee ? 0.5 : 1.3);
   },
   finTour(ctx) { guider(ctx, null); consigne(ctx); },
-  // Deux tours avant la foudre, il file sur la plaque et n'en bouge plus ; il frappe de là.
+  // Juste avant la foudre, il file sur la plaque et n'en bouge plus ; il frappe de là.
   jouer(ctx) {
     const { boss, actions } = ctx, p = plaque(ctx);
     if (!p || reste(ctx) > FOUDRE.attend || aEtat(boss, 'enracine')) return false;

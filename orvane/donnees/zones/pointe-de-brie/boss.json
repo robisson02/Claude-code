@@ -5,23 +5,23 @@
     "zone": "pointe-de-brie",
     "niveaux": [33, 33],
     "role": "boss",
-    "comportement": "colle",
-    "famille": "animal",
-    "multiplicateurs": { "victuailles": 6.5, "degats": 1.25 },
+    "comportement": "immobile",
+    "famille": "coquillage",
+    "multiplicateurs": { "victuailles": 7.5, "degats": 5 },
     "cm": 9,
-    "pas": 3,
-    "ouverture": 1.2,
-    "rideau": 1.5,
+    "pas": 0,
+    "ouverture": 0.7,
+    "rideau": 0,
     "fauxFuyant": 0,
-    "conservation": { "E": 25, "C": -15 },
+    "conservation": { "E": 20, "C": -10 },
     "sorts": [
       {
-        "id": "huit-a-huitre.coup-de-patron",
-        "nom": "Coup de patron",
+        "id": "huit-a-huitre.jet-de-sel",
+        "nom": "Jet de sel",
         "niveau": 1,
         "element": "E",
         "cm": 3,
-        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "rayon": { "min": 1, "max": 5, "modifiable": true },
         "lancer": "libre",
         "vue": true,
         "cible": "ennemi",
@@ -32,31 +32,52 @@
         "maitre": 5,
         "zone": { "forme": "case", "taille": 0 },
         "touche": "ennemis",
-        "effets": [{ "type": "degats", "puissance": 0.9 }],
-        "texte": "Un bon coup, en attendant mieux.",
-        "icone": "griffes"
+        "effets": [{ "type": "degats", "puissance": 1.1 }],
+        "texte": "Elle te crache dessus. C'est frais, c'est iodé, c'est vexant.",
+        "icone": "crachat"
       },
       {
-        "id": "huit-a-huitre.du-balai",
-        "nom": "Du balai",
+        "id": "huit-a-huitre.perle-de-comptoir",
+        "nom": "Perle de comptoir",
         "niveau": 1,
         "element": "E",
         "cm": 4,
-        "rayon": { "min": 0, "max": 0, "modifiable": false },
+        "rayon": { "min": 2, "max": 6, "modifiable": true },
         "lancer": "libre",
         "vue": true,
-        "cible": "soi",
+        "cible": "ennemi",
         "parTour": 1,
         "parCible": 0,
         "relance": 2,
         "relanceInitiale": 0,
         "maitre": 5,
-        "zone": { "forme": "rond", "taille": 2, "tailleMin": 1 },
+        "zone": { "forme": "croix", "taille": 1 },
         "touche": "ennemis",
-        "effets": [{ "type": "degats", "puissance": 1.1 }],
-        "texte": "Il fait de la place autour de lui, à deux cases.",
+        "effets": [{ "type": "degats", "puissance": 1.5 }],
+        "texte": "Une petite phrase bien lourde, lancée depuis la caisse.",
         "priorite": 1.5,
-        "icone": "queue"
+        "icone": "crachat"
+      },
+      {
+        "id": "huit-a-huitre.heure-creuse",
+        "nom": "Heure creuse",
+        "niveau": 1,
+        "element": "E",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 4, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.8 }, { "type": "retire", "quoi": "cm", "n": 1 }],
+        "texte": "Elle bâille, tu bâilles. Chez elle, c'est toujours l'heure creuse.",
+        "icone": "crachat"
       }
     ],
     "butin": [
@@ -70,33 +91,47 @@
     "ble": 8,
     "dessin": "huit-a-huitre",
     "taille": 2,
-    "texte": "Il se fait attendre. Les gens importants font toujours ça.",
+    "repliques": ["On ferme !", "Revenez hier.", "C'est écrit sur la porte. Lisez la porte."],
+    "texte": "Une huître de supérette, ouverte de huit heures à huit heures une. Elle a huit bras pour tenir la porte, et elle la tient surtout fermée.",
     "mecanique": "huit-a-huitre",
     "titre": "Ferme toujours juste quand vous arrivez",
     "affiche": "huit-a-huitre",
-    "gardes": [{ "monstre": "bar-bare", "n": [0, 1, 1, 2] }, { "monstre": "tourteau-pilleur", "n": [0, 0, 1, 1] }],
+    "gardes": [],
     "phases": [
-      { "nom": "Tour de chauffe", "annonce": "Il s'échauffe !", "texte": "Un combat ordinaire, en attendant ses vraies règles." }
+      {
+        "nom": "Horaires d'huître",
+        "annonce": "Ouvert ! Ah non, fermé.",
+        "texte": "Fermée, sa coquille te renvoie la moitié de chaque coup : coupe ses bras. Une manche sur trois, la marée monte et elle s'ouvre : frappe le cœur."
+      },
+      {
+        "nom": "Ouvert en continu",
+        "annonce": "Plus un seul bras pour tenir la porte !",
+        "texte": "Elle ne peut plus fermer. À chaque manche, elle aspire le plus proche, puis elle claque : frappe, et recule d'une case."
+      }
     ],
-    "conseils": ["Il n'a pas encore de secret : frappe, soigne, recommence."],
+    "conseils": [
+      "Lis l'écriteau avant de frapper : fermée, elle te renvoie la moitié de ton coup.",
+      "Fermée, coupe ses bras. Au huitième, elle reste ouverte pour de bon.",
+      "Ouverte, frappe le cœur, puis finis ton tour à deux cases d'elle : elle se referme en claquant."
+    ],
     "defis": [
       {
         "id": "huit-bras-casses",
         "nom": "Huit bras cassés",
         "texte": "Couper les huit bras avant de toucher le cœur une seule fois.",
-        "condition": { "type": "mecanique", "cle": "huit-bras-casses" }
+        "condition": { "type": "mecanique", "cle": "huit-bras" }
       },
       {
         "id": "lire-l-ecriteau",
         "nom": "Lire l'écriteau",
         "texte": "Gagner sans qu'un seul sort soit renvoyé par la coquille fermée.",
-        "condition": { "type": "mecanique", "cle": "lire-l-ecriteau" }
+        "condition": { "type": "mecanique", "cle": "sans-renvoi" }
       },
       {
         "id": "les-pieds-au-sec",
         "nom": "Les pieds au sec",
         "texte": "Gagner sans qu'un seul artisan se laisse surprendre par la marée.",
-        "condition": { "type": "mecanique", "cle": "les-pieds-au-sec" }
+        "condition": { "type": "mecanique", "cle": "pieds-au-sec" }
       }
     ]
   }

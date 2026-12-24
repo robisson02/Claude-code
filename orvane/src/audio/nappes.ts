@@ -238,7 +238,7 @@ function* jouerPiece(nom: NomMusique, encore: () => boolean): Generator<unknown,
     const ctx = new Hors(son.large ? 2 : 1, Math.ceil(son.d * SR), SR), a = new Atelier(ctx, `${nom} ${cle}`, son.large);
     son.faire(a);
     yield* a.batir();
-    enVol.push([cle, ctx.startRendering()]);
+    enVol.push([cle, a.rendre()]);
     if (enVol.length > 2) yield* ranger();
   }
   while (enVol.length) yield* ranger();
@@ -253,7 +253,7 @@ function* jouerPiece(nom: NomMusique, encore: () => boolean): Generator<unknown,
   s.buffer = sec; s.connect(a.sortie); s.start();
   a.sortie.gain.value = piece.gain; a.piece(...piece.echo);
   yield* a.batir();
-  const b = yield* attendre(ctx.startRendering());
+  const b = yield* attendre(a.rendre());
   if (MUSIQUES[nom].silence[1] > 0) return b;
   const boucle = new AudioBuffer({ numberOfChannels: 2, length: n, sampleRate: SR });
   for (const [c, x] of canauxDe(b).entries()) {

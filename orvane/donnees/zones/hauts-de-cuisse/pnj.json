@@ -1,0 +1,135 @@
+[
+  {
+    "id": "mere-poule",
+    "nom": "La Mère Poule",
+    "titre": "maman de tout le monde",
+    "carte": "hauts-de-cuisse.haute-basse-cour",
+    "dessin": { "id": "mere-poule" },
+    "role": "quete",
+    "dialogue": "mere-poule.dialogue"
+  },
+  {
+    "id": "paul-ailler",
+    "nom": "Paul Ailler",
+    "titre": "marchand d'œufs et de perchoirs",
+    "carte": "hauts-de-cuisse.haute-basse-cour",
+    "dessin": {
+      "classe": "pateladin",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#A8743F",
+      "tenue": [
+        { "forme": "serre-tete", "couleurs": ["#7B5C86", "#E48A32"] },
+        { "forme": "gilet", "couleurs": ["#E48A32", "#66783F"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "hauts-de-cuisse.etal",
+    "dialogue": "paul-ailler.dialogue"
+  },
+  {
+    "id": "coco-rico",
+    "nom": "Coco Rico",
+    "titre": "crieuse du matin",
+    "carte": "hauts-de-cuisse.poule-position",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "f",
+      "peau": "#9A6840",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "serre-tete", "couleurs": ["#7B5C86", "#66783F"] },
+        { "forme": "gilet", "couleurs": ["#66783F", "#E48A32"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "coco-rico.dialogue"
+  },
+  {
+    "id": "jean-peche",
+    "nom": "Jean Pêche",
+    "titre": "pêcheur de la Tourbière",
+    "carte": "hauts-de-cuisse.tourbiere-pression",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#2B2019",
+      "tenue": [
+        { "forme": "serre-tete", "couleurs": ["#E48A32", "#F4F1EA"] },
+        { "forme": "gilet", "couleurs": ["#F4F1EA", "#7B5C86"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "jean-peche.dialogue"
+  },
+  {
+    "id": "abel-occase",
+    "nom": "Abel Occase",
+    "titre": "brocanteur et gardien de la mare",
+    "carte": "hauts-de-cuisse.vide-grenouille",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "h",
+      "peau": "#F3D3B3",
+      "cheveux": "#A8743F",
+      "tenue": [
+        { "forme": "serre-tete", "couleurs": ["#66783F", "#F4F1EA"] },
+        { "forme": "gilet", "couleurs": ["#F4F1EA", "#E48A32"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "hauts-de-cuisse.guichet",
+    "dialogue": "abel-occase.dialogue"
+  },
+  {
+    "id": "compagnon-du-tour-hauts-de-cuisse",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "hauts-de-cuisse.aile-ou-la-cuisse",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-hauts-de-cuisse.dialogue",
+    "condition": { "type": "quete", "quete": "quand-les-poules-auront-des-dents", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "vieux-coq",
+    "nom": "Le doyen des Coqs-à-l'Âne",
+    "titre": "témoin de tout, sauf de la fin",
+    "carte": "hauts-de-cuisse.oeufs-brouillards",
+    "dessin": { "id": "coq-a-l-ane" },
+    "role": "ambiance",
+    "dialogue": "vieux-coq.dialogue",
+    "condition": { "type": "quete", "quete": "l-oeuf-ou-la-poule", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "oeuf-oublie",
+    "nom": "L'œuf oublié",
+    "titre": "froid d'un côté",
+    "carte": "hauts-de-cuisse.mont-blanc-de-poulet",
+    "dessin": { "id": "oeuf-a-la-coq" },
+    "role": "ambiance",
+    "dialogue": "oeuf-oublie.dialogue",
+    "condition": { "type": "quete", "quete": "l-oeuf-ou-la-poule", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "la-favorite",
+    "nom": "La Favorite",
+    "titre": "en tête depuis avant le départ",
+    "carte": "hauts-de-cuisse.poule-position",
+    "dessin": { "id": "poule-ardente" },
+    "role": "ambiance",
+    "dialogue": "la-favorite.dialogue",
+    "condition": { "type": "quete", "quete": "marcher-sur-des-oeufs", "etat": "encours" }
+  },
+  {
+    "id": "trappe",
+    "nom": "Une trappe",
+    "titre": "sous l'aile gauche",
+    "carte": "hauts-de-cuisse.poule-de-troie",
+    "dessin": { "id": "tot-ou-tetard" },
+    "role": "ambiance",
+    "dialogue": "trappe.dialogue",
+    "condition": { "type": "quete", "quete": "poule-y-es-tu", "etat": "encours" }
+  }
+]
