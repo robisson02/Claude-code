@@ -66,7 +66,7 @@ function installer(ctx: ContexteBoss): void {
     horsJeu(ctx, id);
     interet(ctx, id, 0);
     actions.etat(id, 'plante', 0);
-    actions.poserCase(c, { aspect: 'plaque', texte: 'Une plaque de cuivre : quand la foudre tombe ici, celui qui s\'y tient la prend.', tours: 0 });
+    actions.poserCase(c, { aspect: 'plaque', texte: 'Une plaque de cuivre : quand la foudre tombe ici, qui s\'y tient la prend.', tours: 0 });
   }
 }
 /** La foudre choisit sa prochaine plaque, si possible une autre que la dernière. */
@@ -74,7 +74,7 @@ function viser(ctx: ContexteBoss): void {
   const m = memoire(ctx), debouts = m.tonneaux.map((_, i) => i).filter(i => debout(ctx, m.tonneaux[i]!.id)), autres = debouts.filter(i => i !== m.vise);
   m.vise = ctx.alea.choix(autres.length ? autres : debouts) ?? -1;
   if (m.vise < 0) { m.foudre = JAMAIS; return; }
-  ctx.actions.annoncer({ id: 'foudre', texte: 'La foudre tombera sur cette plaque : celui qui s\'y tient la prend.', cases: [plaque(ctx)!], type: 'cible', dansTours: reste(ctx) });
+  ctx.actions.annoncer({ id: 'foudre', texte: 'La foudre tombera sur cette plaque : qui s\'y tient la prend.', cases: [plaque(ctx)!], type: 'cible', dansTours: reste(ctx) });
 }
 function tomber(ctx: ContexteBoss): void {
   const m = memoire(ctx), { boss, actions } = ctx, p = plaque(ctx)!, qui = surPlaque(ctx);

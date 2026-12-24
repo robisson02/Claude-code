@@ -81,7 +81,7 @@ function plonger(ctx: ContexteBoss): void {
   const places = voisines(ou).sort((c, d) => distance(c, boss.case!) - distance(d, boss.case!));
   if (!meme(a.case, ou)) actions.teleporter(a.id, ou);
   if (!meme(boss.case, places[0]!)) actions.teleporter(boss.id, places[0]!);
-  actions.effet('gobe-artisan', { de: boss.case!, vers: [ou], texte: 'Gloup ! ' + a.nom + ' est avalé !' });
+  actions.effet('gobe-artisan', { de: boss.case!, vers: [ou], texte: 'Gloup ! Il avale ' + a.nom + ' !' });
   Object.assign(m, { avale: a.id, ventre: copieCase(ou), tours: VENTRE.tours, palettes: places.slice(1).map(c => actions.invoquer(PALETTE, c, { victuailles: 1 })).filter((id): id is string => !!id) });
   for (const id of m.palettes) { actions.etat(id, 'plante', 0); interet(ctx, id, 0); }
   actions.etat(a.id, 'enracine', 0);
@@ -113,10 +113,10 @@ function sortir(ctx: ContexteBoss, file = false): void {
 function montrer(ctx: ContexteBoss): void {
   const m = memoire(ctx), { actions, boss } = ctx, a = debout(ctx, m.avale), n = CYCLE - temps(ctx), proie = !a && n === 1 && boss.case ? plusProche(artisans(ctx), boss.case) : null;
   actions.jauge({ id: 'plongee', nom: 'Prochaine plongée', valeur: n === CYCLE ? 0 : CYCLE - n, max: CYCLE, couleur: BLEU, texte: 'Quand il plonge, tout le monde perd ' + PRESSION + ' CM, et il avale l\'artisan le plus proche.' });
-  actions.jauge({ id: 'palettes', nom: 'Palettes à casser', valeur: Math.max(1, m.palettes.length), max: a ? 3 : 0, couleur: BOIS, texte: a ? a.nom + ' est le seul à pouvoir les casser. ' + (m.tours > 1 ? 'Il a deux tours.' : 'C\'est son dernier tour !') : '' });
+  actions.jauge({ id: 'palettes', nom: 'Palettes à casser', valeur: Math.max(1, m.palettes.length), max: a ? 3 : 0, couleur: BOIS, texte: a ? 'Personne d\'autre que ' + a.nom + ' ne peut les casser. ' + (m.tours > 1 ? 'Encore deux tours.' : 'C\'est le dernier tour !') : '' });
   if (proie?.case) actions.annoncer({ id: 'gueule', type: 'cible', cases: [proie.case], dansTours: 1, texte: 'Il prend sa respiration. À la prochaine manche, il avale l\'artisan le plus proche : ' + (artisans(ctx).length > 1 ? 'choisissez qui !' : 'prépare tes meilleurs coups !') });
   else retirerAnnonce(ctx, 'gueule');
-  actions.consigne(a ? a.nom + ' est dans son ventre. Qu\'il casse les trois palettes en deux tours, et le cachalot sera malade !'
+  actions.consigne(a ? a.nom + ' est dans son ventre : trois palettes à casser en deux tours, et le cachalot sera malade !'
     : malade(ctx) ? 'Il a mal au ventre : ' + VENTRE.nausee + ' % de dégâts en plus. C\'est le moment !'
       : m.soldes ? 'Sur une case de soldes, tout est à moitié prix : bon pour s\'abriter, mauvais pour frapper.'
         : 'Frappe-le avant sa prochaine plongée, et reste groupé avec celui que tu veux envoyer dans son ventre.');

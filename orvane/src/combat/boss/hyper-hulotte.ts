@@ -163,10 +163,10 @@ function montrer(ctx: ContexteBoss): void {
   const m = memoire(ctx), { actions } = ctx, a = porteur(ctx), dernier = a && m.derniers[a.id], seul = artisans(ctx).length < 2;
   actions.jauge({
     id: 'points', nom: 'Points de fidélité', valeur: m.points, max: CARTE.max, couleur: VIOLET,
-    texte: dernier ? 'Dernier sort de ' + a.nom + ' : ' + dernier.nom + '. S\'il le relance, elle gagne ' + (double(ctx) ? 'deux points.' : 'un point.') : 'À ' + CARTE.max + ' points, un bon d\'achat soigne toute sa troupe.'
+    texte: dernier ? 'Dernier sort de ' + a.nom + ' : ' + dernier.nom + '. Le même encore une fois, et elle gagne ' + (double(ctx) ? 'deux points.' : 'un point.') : 'À ' + CARTE.max + ' points, un bon d\'achat soigne toute sa troupe.'
   });
   actions.consigne(!a ? 'Elle a perdu son client fidèle : elle en tamponnera un autre à la prochaine manche.' : seul ? 'Un coup de tampon ! Ne lance jamais deux fois de suite le même sort, sinon elle marque des points.'
-    : a.nom + ' est tamponné : qu\'il change de sort à chaque fois, ou qu\'il finisse son tour à côté d\'un ami pour lui passer le tampon.');
+    : a.nom + ' porte le tampon : change de sort à chaque fois, ou finis ce tour-là à côté d\'un ami, qui le prendra.');
   defi(ctx, 'deux-ponts', m.ponts.filter(p => !p.reprend).length >= 2);
 }
 

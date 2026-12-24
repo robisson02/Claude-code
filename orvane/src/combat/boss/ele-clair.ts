@@ -324,7 +324,7 @@ function montrer(ctx: ContexteBoss): void {
     else retirerAnnonce(ctx, 'proie');
   }
   actions.consigne(n === 1 ? (relais ? 'Grille les relais avec tes sorts Éclair. Tout le reste, garde-le pour le dragon.' : 'Plus un relais ! Frappe le dragon avec tout, sauf l\'Éclair : aux trois quarts de ses Victuailles, il lâchera ce qu\'il a volé.')
-    : n === 2 ? (porteurs[0] ? porteurs[0].nom + ' porte l\'Éclair : vite, au foyer !' : m.auSol.length ? 'Passe à côté d\'une étincelle pour la prendre, puis porte-la au foyer, avant que le dragon l\'avale.' : 'Il a tout avalé ! Tiens-toi prêt : il recrache bientôt.')
+    : n === 2 ? (porteurs[0] ? porteurs[0].nom + ' porte l\'Éclair : vite, au foyer !' : m.auSol.length ? 'Passe à côté d\'une étincelle pour la prendre, puis porte-la au foyer, avant que le dragon l\'avale.' : 'Il a tout avalé ! Patience : il recrache bientôt.')
       : rueeAnnoncee(ctx) ? 'Il va foncer vers le foyer ! Un artisan doit finir son tour dessus.' : relais ? 'Un relais le protège encore : grille-le, puis frappe en Éclair.' : 'L\'Éclair est avec toi : il fait double dégâts. Branche-toi avant ton plus gros sort !');
 }
 

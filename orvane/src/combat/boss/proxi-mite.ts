@@ -130,7 +130,7 @@ function consigne(ctx: ContexteBoss): void {
   const m = memoire(ctx), p = artisans(ctx).length > 1 ? proie(ctx) : null;
   ctx.actions.consigne(m.cocons.some(c => c.reste === 1) ? 'Écrase le Cocon-tinu ce tour-ci, puis retourne au milieu de la lumière.'
     : m.finissante ? 'La lumière change de porte : va au milieu de la nouvelle, la Proxi-Mite te suivra.'
-      : p ? 'Elle suit ' + p.nom + ', le plus fatigué : attendez-la au milieu de la lumière, elle s\'y brûlera les ailes.'
+      : p ? 'Elle suit ' + p.nom + ', à bout de forces : attendez-la au milieu de la lumière, elle s\'y brûlera les ailes.'
         : 'Finis ton tour au milieu de la lumière : la Proxi-Mite te suit partout, et elle s\'y brûlera les ailes.');
 }
 

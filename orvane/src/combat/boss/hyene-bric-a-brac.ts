@@ -134,12 +134,12 @@ function montrer(ctx: ContexteBoss): void {
     id: 'meute', nom: 'Petits serrés contre elle', valeur: n, max: MEUTE.partageurs, couleur: SABLE,
     texte: n ? 'Ils prennent ' + MEUTE.part * n + ' % de tes coups à sa place. Vaincs-les, pousse-les, ou attends qu\'ils chargent.' : 'Elle est seule : elle prend tout.'
   });
-  actions.jauge({ id: 'rire', nom: 'Fou rire', valeur: Math.max(0, chaque - reste + 1), max: chaque, couleur: ROUGE, texte: 'Plein, il part à la manche suivante, et la meute charge celui qui a le plus craqué.' });
+  actions.jauge({ id: 'rire', nom: 'Fou rire', valeur: Math.max(0, chaque - reste + 1), max: chaque, couleur: ROUGE, texte: 'Plein, il part à la manche suivante, et la meute charge l\'artisan qui a le plus craqué.' });
   if (m.coeurs.length) actions.annoncer({ id: 'tentation', texte: 'Finis ton tour ici, et tu craques.', type: 'info', cases: m.coeurs.flatMap(k => ctx.casesDe({ forme: 'rond', taille: 1 }, k.case)), dansTours: 0 });
   if (reste === 1) {
     actions.annoncer({
       id: 'rire', type: 'cible', cases: proie ? [proie.case!] : [], dansTours: 1,
-      texte: proie ? 'Fou rire à la prochaine manche : la meute foncera sur ' + proie.nom + '. S\'il s\'éloigne de la hyène, elle restera seule !' : 'Fou rire à la prochaine manche. Si personne ne craque d\'ici là, elle s\'étranglera toute seule !'
+      texte: proie ? 'Fou rire à la prochaine manche : la meute foncera sur ' + proie.nom + '. Si ' + proie.nom + ' s\'éloigne de la hyène, elle restera seule !' : 'Fou rire à la prochaine manche. Si personne ne craque d\'ici là, elle s\'étranglera toute seule !'
     });
   }
   actions.consigne(m.charge === etat.manche && !n ? 'La meute est partie, elle est toute seule : frappe-la maintenant !'

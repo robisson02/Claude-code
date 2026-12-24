@@ -94,7 +94,7 @@ describe('la mite', () => {
     const e = face({ b: true });
     C(e, 'b').victuailles = Math.floor(C(e, 'b').victuaillesMax / 2);
     manche(e, 2);
-    assert.match(clair(e.boss!.consigne), /^Elle suit b, le plus fatigué/);
+    assert.match(clair(e.boss!.consigne), /^Elle suit b, à bout de forces/);
     const avant = distance(mite(e).case!, [2, 2]);
     attendre(e, [8, 12]);
     assert.ok(distance(mite(e).case!, [2, 2]) < avant);

@@ -143,7 +143,7 @@ function montrer(ctx: ContexteBoss): void {
   const m = memoire(ctx), { actions, etat } = ctx, p = debout(ctx, m.porteur), lot = prepare(ctx, 'lot'), bidon = prepare(ctx, 'bidon');
   actions.jauge({
     id: 'carte', nom: 'Carte de membre', valeur: p ? 1 : 0, max: 1, couleur: OR,
-    texte: p ? 'Dans la poche de ' + p.nom + ' : lui seul peut blesser le Costaud-Croc.' : 'Par terre : personne ne peut blesser le Costaud-Croc.'
+    texte: p ? p.nom + ' l\'a en poche. Personne d\'autre ne peut blesser le Costaud-Croc.' : 'Par terre : personne ne peut blesser le Costaud-Croc.'
   });
   actions.jauge({ id: 'lot', nom: 'Lot de trois', valeur: etat.manche % LOT.chaque + 1, max: LOT.chaque, couleur: VERT, texte: 'Pleine : il mord trois fois à la manche suivante.' });
   actions.consigne(lot ? 'Il ouvre la gueule ! Finis ton tour sous son menton, ou à plus de 6 cases de lui.'

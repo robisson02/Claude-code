@@ -139,7 +139,7 @@ function montrer(ctx: ContexteBoss): void {
   actions.jauge({ id: 'armure', nom: 'Armure de givre', valeur: m.armure, max: ARMURE.pieces, couleur: BLANC, texte: m.armure ? 'Tes coups perdent ' + ARMURE.part * m.armure + ' %. Le feu la fait fondre, et elle ne regèle jamais.' : 'Fondue : tes coups portent à plein.' });
   actions.jauge({ id: 'chaine', nom: 'Chaîne du froid', valeur: Math.min(CHAINE.maillons, longue), max: CHAINE.maillons, couleur: GLACE, texte: 'Artisans et pains de glace à ' + CHAINE.portee + ' cases ou moins les uns des autres : le givre saute de l\'un à l\'autre. Gelée, une chaîne de trois éclate.' });
   if (givres.length) {
-    actions.annoncer({ id: 'givre', type: 'cible', cases: givres.map(a => a.case!), dansTours: 1, texte: givres.map(a => a.nom).join(' et ') + (givres.length > 1 ? ' sont givrés' : ' est givré') + ' ! Un brasero à deux cases, un sort Flambée ou « Réchauffer », sinon c\'est un tour perdu.' });
+    actions.annoncer({ id: 'givre', type: 'cible', cases: givres.map(a => a.case!), dansTours: 1, texte: 'Du givre sur ' + givres.map(a => a.nom).join(' et ') + ' ! Un brasero à deux cases, un sort Flambée ou « Réchauffer », sinon c\'est un tour perdu.' });
   } else retirerAnnonce(ctx, 'givre');
   if (menace) actions.annoncer({ id: 'chaine', type: 'danger', cases: alentours(ctx, prises), dansTours: 1, texte: 'La chaîne a trois maillons : elle éclatera à la prochaine manche ! Dégivre quelqu\'un, ou casse un pain de glace.' });
   else retirerAnnonce(ctx, 'chaine');
@@ -211,7 +211,7 @@ export const picArctique: MecaniqueBoss = {
     const m = memoire(ctx), qui = aRechauffer(ctx, artisan);
     if (!m.givres.length && !m.geles.length) return [];
     return [{
-      id: 'rechauffer', nom: 'Réchauffer', cm: GIVRE.cm, disponible: !!qui, texte: !qui || qui.id === artisan.id ? 'Tu te frottes les mains, très vite : plus de givre.' : 'Tu frictionnes ' + qui.nom + ' : le voilà dégelé.',
+      id: 'rechauffer', nom: 'Réchauffer', cm: GIVRE.cm, disponible: !!qui, texte: !qui || qui.id === artisan.id ? 'Tu te frottes les mains, très vite : plus de givre.' : 'Tu frictionnes ' + qui.nom + ' : plus de givre.',
       ...(qui ? {} : { raison: 'Personne à réchauffer à côté de toi' })
     }];
   },
