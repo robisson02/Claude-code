@@ -112,14 +112,21 @@ export class VueCarte implements Terrain {
   }
 
   // --- Textes qui montent -------------------------------------------------------------------------------------------------
+  /** Bas des cadres posés en haut de l'écran, en pixels de page (le plateau le donne). */
+  entete: () => number = () => 0;
   flotter(texte: string, ou: Pion | { x: number; y: number }, o: OptionsFlottant = {}): void {
     const pion = ou instanceof Pion ? ou : null, p = pion ? pion.tete : (ou as { x: number; y: number }), cible = pion ? pion.id : `${Math.round(p.x)},${Math.round(p.y)}`, t = this.scene.time.now;
     const recents = this.flottants.filter(f => f.cible === cible && t - f.debut < 520).length, debut = t + (o.retard ?? 0) + recents * 70, corps = (o.corps ?? 22) / Math.max(0.6, Math.min(1.15, this.camera.zoom / 0.85));
     const e = ecrire(this.scene, texte, corps, o.teinte ?? 0xffffff).setDepth(PLAN.textes + 10).setAlpha(0);
-    // Deux textes au même endroit au même moment : le nouveau se range au-dessus
-    let y = p.y + 6;
-    for (let i = 0; i < 6; i++) { const q = this.flottants.find(f => Math.abs(f.debut - debut) < 620 && Math.abs(f.x - p.x) < (f.o.width + e.width) * 0.46 && Math.abs(f.y - y) < (f.o.height + e.height) * 0.36); if (!q) break; y = q.y - (q.o.height + e.height) * 0.37; }
-    this.flottants.push({ o: e, x: p.x, y, debut, duree: (o.duree ?? 1150) / Math.sqrt(this.vitesse), taille: e.scale, cible, pion });
+    // Il finit sa montée 48 unités plus haut : il doit rester lisible, donc sous les cadres du haut et entre les bords de l'écran
+    const b = this.camera.bords(this.entete()), plafond = b.y + 50 + e.height / 2, x = e.width + 12 > b.w ? b.x + b.w / 2 : Math.min(Math.max(p.x, b.x + 6 + e.width / 2), b.x + b.w - 6 - e.width / 2);
+    // Deux textes au même endroit au même moment : le nouveau se range au-dessus, ou dessous s'il n'y a plus de place
+    let y = Math.max(plafond, p.y + 6), sens = -1;
+    for (let i = 0; i < 6; i++) {
+      const q = this.flottants.find(f => Math.abs(f.debut - debut) < 620 && Math.abs(f.x - x) < (f.o.width + e.width) * 0.46 && Math.abs(f.y - y) < (f.o.height + e.height) * 0.36); if (!q) break;
+      const pas = (q.o.height + e.height) * 0.37; if (q.y - pas < plafond) sens = 1; y = q.y + sens * pas;
+    }
+    this.flottants.push({ o: e, x, y, debut, duree: (o.duree ?? 1150) / Math.sqrt(this.vitesse), taille: e.scale, cible, pion });
   }
   private majFlottants(t: number): void {
     for (let i = this.flottants.length - 1; i >= 0; i--) {

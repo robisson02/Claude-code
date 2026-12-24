@@ -2,6 +2,7 @@
 import { son } from './audio';
 import { jeu } from './noyau/jeu';
 import { bus } from './noyau/bus';
+import { pluriel } from './noyau/textes';
 import { Plateau } from './scenes/plateau';
 import { Regie } from './scenes/regie';
 import { ui } from './ui';
@@ -20,8 +21,10 @@ async function demarrer(): Promise<void> {
   Object.assign(window, { __orvaneRetour: (): boolean => ui.retour() });
   document.addEventListener('visibilitychange', () => { if (document.hidden && jeu.charge) jeu.sauver(); });
   addEventListener('pagehide', () => { if (jeu.charge) jeu.sauver(); });
-  if (reparations.length) ui.message('Ta sauvegarde était abîmée : elle a été réparée.', 'info');
   await regie.titre();
+  // Ce qui a changé dans la partie depuis la dernière fois, en toutes lettres
+  const plus = reparations.length - 6;
+  if (plus > -6) void ui.lire('Du nouveau dans ta partie', [...reparations.slice(0, 6), ...(plus > 0 ? [`… et ${pluriel(plus, 'autre petite chose', 'autres petites choses')}.`] : [])].join('\n'), 'Compris');
 }
 demarrer().catch(e => {
   console.error('[démarrage]', e);

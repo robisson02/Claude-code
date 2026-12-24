@@ -29,6 +29,8 @@ const cas: Cas[] = [
   ['id', 'faute', 'un identifiant avec un accent', f => { premier(f, 'objets').id = 'bosse-à-infuser'; }, 'objets.json', /bosse-à-infuser/],
   ['id-double', 'faute', 'deux objets du même nom', f => { de(f, 'objets').push(copie(premier(f, 'objets'))); }, 'objets.json', /bosse-a-infuser/],
   ['reference', 'faute', 'un butin qui n\'existe pas', f => { premier(f, 'monstres').butin[0].objet = 'bosse-a-infusser'; }, 'monstres.json', /bosse-a-infuser/],
+  ['reference', 'faute', 'un succès qui compte ce que le jeu ne compte pas', f => { premier(f, 'succes').condition = { type: 'compteur', compteur: 'monstre-vaincus', n: 10 }; }, 'succes.json', /monstre-vaincus/],
+  ['reference', 'faute', 'un succès impossible à finir', f => { premier(f, 'succes').condition = { type: 'compteur', compteur: 'fours-allumes', n: 400 }; }, 'succes.json', /400, c'est trop/],
   ['icone', 'faute', 'une icône inconnue', f => { premier(f, 'objets').icone.forme = 'licorne'; }, 'objets.json', /licorne/],
   ['dessin', 'faute', 'un monstre que personne n\'a peint', f => { premier(f, 'monstres').dessin = 'dromadaire'; }, 'monstres.json', /dromadaire/],
   ['apparence', 'faute', 'un motif inconnu', f => { piece(f).equipement.apparence.motif = 'zebre'; }, 'objets.json', /zebre/],

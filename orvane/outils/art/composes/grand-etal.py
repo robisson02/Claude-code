@@ -265,6 +265,12 @@ def excali_beurre():
     return s.pose(tranche(prendre("i:argile", large=80, c1="#F6DC86"), y0=.45), 28, 214, .15)
 
 
+def avis_de_passage():
+    """La porte de la Cour, entrebâillée ; un avis jaune est resté coincé dessous."""
+    s = Scene(); s.pose(prendre("porte-salle", haut=300), 0, 0)
+    s.pose(prendre("i:lettre", large=132, c1="#F4D65C", c2=ROUGE, angle=-9), -14, -22, .45); return s
+
+
 RECETTES = {
     "grand-etal-arbre-a-pain": arbre_a_pain, "grand-etal-arbre-a-pain~2": arbre_piece_montee, "grand-etal-arbre-a-pain~3": baguettier,
     "grand-etal-echoppe-la": echoppe, "grand-etal-echoppe-la~2": echoppe_haute, "grand-etal-echoppe-la~3": echoppe_bleue, "grand-etal-manege-en-chantilly": manege,
@@ -272,5 +278,5 @@ RECETTES = {
     "grand-etal-sous-les-paves-la-sauge~2": sauge_en_fleur, "grand-etal-sous-les-paves-la-sauge~3": sauge_au_chapeau, "grand-etal-ardoise-laissee~2": ardoise_ronde,
     "grand-etal--mur-pierres": muret, "grand-etal--mur-pierres~2": muret_du_gouter, "grand-etal--lanterne": reverbere, "grand-etal--tonneau": tonneau_de_pommes, "grand-etal--sacs": sacs_a_pain,
     "grand-etal--etal": etal_cremier, "grand-etal--etal~2": etal_primeur, "grand-etal--etal~3": etal_poissonnier, "grand-etal--caisses": caisses_du_primeur, "grand-etal--culture": carre_de_potager,
-    "secret-grand-etal-excali-beurre": excali_beurre
+    "secret-grand-etal-excali-beurre": excali_beurre, "secret-grand-etal-avis": avis_de_passage
 }

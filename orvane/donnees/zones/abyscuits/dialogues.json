@@ -979,7 +979,7 @@
       },
       {
         "id": "suite",
-        "texte": "Je t'écoute.",
+        "texte": "J'écoute.",
         "reponses": [
           {
             "texte": "(Frapper à la coquille.)",
@@ -1098,7 +1098,7 @@
       },
       {
         "id": "suite",
-        "texte": "Je t'écoute.",
+        "texte": "J'écoute.",
         "reponses": [
           { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "abyscuits.guichet" }] },
           { "texte": "C'est comment, à l'intérieur ?", "vers": "bavardage-1" },

@@ -8,7 +8,7 @@ import { type Qualite, VueCarte } from '../rendu/carte';
 import { Ciel } from '../rendu/ciel';
 import { type Ecran, creerEcran } from '../rendu/ecran';
 import { Gestes, type SuiteGestes } from '../rendu/gestes';
-import { zoneLibre } from '../ui';
+import { entete, zoneLibre } from '../ui';
 
 /** Celui qui tient le plateau : il reçoit les gestes et le temps. */
 export interface Tenant {
@@ -75,7 +75,7 @@ export class Plateau {
     this.ecran.regler(this.qualite);
     const v = await VueCarte.ouvrir(this.scene, carte, D.zone(carte.zone).biome, { qualite: this.qualite, densite: this.ecran.densite });
     if (n !== this.ouverture) { v.detruire(); return null; }
-    this.vue = v;
+    this.vue = v; v.entete = entete;
     this.ciel = new Ciel(v, { qualite: this.qualite, reduit: this.reduit });
     this.marges();
     this.mesure = { somme: 0, n: 0, repos: 40 };

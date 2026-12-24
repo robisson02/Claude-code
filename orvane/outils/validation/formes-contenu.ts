@@ -154,7 +154,7 @@ export const DONJON = objet({
   boss: id, sallesBoss: CARTE, premierPassage: objet({}, { objets: liste(lot), ble: entier(0), titre: texte(), feve: id }), texte: texte()
 });
 
-const DESSIN_PNJ = objet({}, { id, classe, sexe: parmi(['h', 'f'], 'sexe'), peau: couleur, cheveux: couleur, tenue: liste(apparence), taille: nombre({ min: 0.4, max: 2 }) });
+const DESSIN_PNJ = objet({}, { id, classe, sexe: parmi(['h', 'f'], 'sexe'), peau: couleur, cheveux: couleur, tenue: liste(apparence), taille: nombre({ min: 0.4, max: 3 }) });
 export const PNJ = objet({ id, nom: texte(), carte: idPoints, dessin: DESSIN_PNJ, role: parmi(['quete', 'marchand', 'banque', 'comptoir', 'atelier', 'etabli', 'donjon', 'voyage', 'ambiance'], 'rôle de PNJ'), dialogue: idPoints },
   { titre: texte(), case: case_, regard: parmi(['NE', 'SE', 'SO', 'NO'], 'direction'), boutique: idPoints, condition });
 export const DIALOGUE = objet({

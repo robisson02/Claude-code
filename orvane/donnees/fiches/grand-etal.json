@@ -174,7 +174,7 @@
       "adieu": "(Lui laisser une miette. Une seule.)"
     },
     "colissos-sur-la-place": {
-      "nom": "Le Colissos", "titre": "a sonné trois fois", "carte": "place", "dessin": "colissos", "quand": "quete mieux-vaut-tarte-que-jamais encours e1",
+      "nom": "Le Colissos", "titre": "a sonné trois fois", "carte": "place", "dessin": "colissos 2.4", "quand": "quete mieux-vaut-tarte-que-jamais encours e1",
       "accueil": "Vous n'étiez pas là. (Ça vient de la fente, sur le devant.)",
       "adieu": "(Reculer, pour le voir en entier.)"
     },
@@ -541,6 +541,11 @@
       "indice": "Une motte de beurre, plus haute que les autres. Un manche doré en dépasse. Autour, des années de marques de doigts : tout le monde a essayé, et tout le monde s'est essuyé quelque part.",
       "encore": "Ça glisse, mais ça vient. Doucement. Sans rien étaler…",
       "trouve": "D'un coup, sans un bruit, sans une tache. Dans les Halles, on arrête de crier les prix. Un vieux fromager retire sa toque. Quelqu'un murmure : « Majesté… » Puis quelqu'un d'autre : « Et le pain, c'est toi qui l'apportes ? »",
-      "gagne": { "objets": ["excali-beurre"], "titre": "Règne sur la tartine" } }
+      "gagne": { "objets": ["excali-beurre"], "titre": "Règne sur la tartine" } },
+    { "nom": "L'avis de passage", "carte": "garde-manger", "signe": "secret-grand-etal-avis", "pres": "echoppe-la", "geste": "attendre 60",
+      "indice": "Un avis jaune, coincé sous la porte de la Cour. « Vous n'étiez pas là. Nous repassons tout de suite. » Le papier a bien dix ans. Au dos, quelqu'un a ajouté au crayon : « Cette fois, soyez là. »",
+      "encore": "Des pas dans la rue. Ça souffle, ça grince, ça pose quelque chose de lourd. Surtout, ne bouge pas…",
+      "trouve": "On frappe. Tu es là. De l'autre côté, un long silence : ça ne lui était jamais arrivé. Puis un second avis glisse sous la porte. « Un très grand colis. Livraison : après la fin. » La fin de quoi ? Il ne dit pas. Mais il laisse trois petits pains, tellement pressé qu'il les a pressés aussi.",
+      "gagne": { "objets": ["petit-pain-presse x3"] } }
   ]
 }

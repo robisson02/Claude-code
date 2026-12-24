@@ -762,7 +762,7 @@
       },
       {
         "id": "suite",
-        "texte": "Je t'écoute.",
+        "texte": "J'écoute.",
         "reponses": [
           { "texte": "Je peux utiliser l'atelier ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
           {
@@ -850,7 +850,7 @@
       },
       {
         "id": "suite",
-        "texte": "Je t'écoute.",
+        "texte": "J'écoute.",
         "reponses": [
           {
             "texte": "Qui a mordu ta brioche ?",
@@ -1234,7 +1234,7 @@
       },
       {
         "id": "suite",
-        "texte": "Je t'écoute.",
+        "texte": "J'écoute.",
         "reponses": [
           {
             "texte": "Ça ne va pas, Camille ?",
@@ -1589,7 +1589,7 @@
       },
       {
         "id": "suite",
-        "texte": "Je t'écoute.",
+        "texte": "J'écoute.",
         "reponses": [
           {
             "texte": "Qu'est-ce qui grince, comme ça ?",
@@ -1820,7 +1820,7 @@
       },
       {
         "id": "suite",
-        "texte": "Je t'écoute.",
+        "texte": "J'écoute.",
         "reponses": [{ "texte": "Et si le Moineau recommence ?", "vers": "bavardage-1" }, { "texte": "(Applaudir aussi.)" }]
       },
       {

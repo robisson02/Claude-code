@@ -40,4 +40,12 @@ describe('caméra', () => {
     const q = camera(); q.poser(0, -900);
     expect(p.centre.y).toBeGreaterThan(q.centre.y);
   });
+  it('donne ce qu\'on verra vraiment, sous les cadres du haut', () => {
+    const c = camera(); c.aller(30, 200, 0.9);
+    for (const haut of [0, 260]) {
+      const b = c.bords(haut), e = aLEcran(c, b);
+      expect(e.gauche).toBeCloseTo(0, 3); expect(e.droite).toBeCloseTo(LARGE, 3);
+      expect(e.haut).toBeCloseTo(Math.max(haut, MARGES.haut), 3); expect(e.bas).toBeCloseTo(HAUT - MARGES.bas, 3);
+    }
+  });
 });

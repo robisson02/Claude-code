@@ -740,7 +740,7 @@
       },
       {
         "id": "suite",
-        "texte": "Je t'écoute.",
+        "texte": "J'écoute.",
         "reponses": [
           {
             "texte": "Tu attends quelqu'un ?",
@@ -842,7 +842,7 @@
       },
       {
         "id": "suite",
-        "texte": "Je t'écoute.",
+        "texte": "J'écoute.",
         "reponses": [
           { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "causses-croutes.guichet" }] },
           { "texte": "Comment arrête-t-on ce lézard ?", "vers": "bavardage-1" },

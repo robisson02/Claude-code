@@ -36,6 +36,12 @@ export function succes(compte: Compte): { def: SuccesDef; obtenu: boolean; progr
     return { def, obtenu, progres: obtenu ? total : Math.min(fait, total), total };
   });
 }
+/** À la reprise d'une partie : ce qu'elle avait déjà mérité (une nouvelle version ajoute des succès) est rangé sans ruban. Renvoie combien. */
+export function rattraperSucces(compte: Compte): number {
+  const merites = succes(compte).filter(s => !s.obtenu && s.total > 0 && s.progres >= s.total);
+  for (const s of merites) compte.succes[s.def.id] = { obtenu: compte.monde.temps };
+  return merites.length;
+}
 /** Accorde ce qui vient d'être atteint. Un succès obtenu l'est pour toujours. */
 export function verifierSucces(compte: Compte): SuccesDef[] {
   const vues = new Set(compte.monde.cartesVues), nouveaux: SuccesDef[] = [];

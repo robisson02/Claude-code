@@ -11,7 +11,7 @@ import { fr } from './composants';
 import { h } from './dom';
 import { installerCouches } from './base/couches';
 import { suivreMouvement } from './base/mouvement';
-export { zoneLibre } from './base/couches';
+export { entete, zoneLibre } from './base/couches';
 import { message } from './base/messages';
 import { annonce, arrivee } from './base/annonces';
 import { annoncerBoite, boiteOuverte, choisir, confirmer, fermerBoite } from './base/boites';

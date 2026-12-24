@@ -17,7 +17,7 @@ function regler(a: Artisan, impose?: Element): Element | undefined {
   const el = impose ?? elementDuMetier(a);
   if (!el) return undefined;
   for (const v of reglagePour(a, el).versions) systeme.choisirSort(a, v.emplacement, v.version);
-  repartirEntre(a, [el], Number(process.env.ATTAQUE) || undefined);
+  repartirEntre(a, [el]);
   return el;
 }
 

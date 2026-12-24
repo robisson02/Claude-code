@@ -13,7 +13,7 @@ import { partie, poserAttribut } from './outils';
 const LECTURE_MS = 9000;
 
 export function creerBandeau(): { racine: HTMLElement; maj(etat: EtatCombat): void } {
-  const racine = h('div.bandeau'), commande = h('div.bandeau__commande'), boss = h('div.bandeau__boss');
+  const racine = h('div.bandeau'), commande = h('div.bandeau__commande'), boss = h('div.bandeau__boss', { data: { occupe: 'oui' } });
   const dessinerCommande = partie(commande), dessinerBoss = partie(boss);
   racine.append(boss, commande);
   let lue = '', montree = '', minuterie = 0;

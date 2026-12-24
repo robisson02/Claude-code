@@ -2,6 +2,7 @@
 // un artisan n'est jamais perdu, et ce que le contenu ne connaît plus est mis de côté au lieu d'être jeté.
 import { contenuCourant } from '../donnees';
 import { horloge } from '../noyau/horloge';
+import { deQui } from '../noyau/textes';
 import { CLASSES, ELEMENTS, type ClasseId } from '../types/commun';
 import type { CaracObjet } from '../types/contenu';
 import type { Artisan, InstanceObjet } from '../types/etat';
@@ -166,7 +167,7 @@ export function reparerArtisan(at: Atelier, brut: Brut, ids: Set<string>): Artis
   }
   b.dire(at, `Équipement de ${nom}`);
   if (deplaces) note('un équipement mal rangé est revenu au sac.');
-  a.sac = objetsSurs(at, sac, `Sac de ${nom}`, pris);
+  a.sac = objetsSurs(at, sac, `Sac ${deQui(nom)}`, pris);
 
   const capital = table(brut, 'capital'), affinites = table(capital, 'affinites');
   let abime = nombreSur(capital, 'victuailles', 0, 0, capitalTotal(NIVEAU_MAX));
@@ -176,7 +177,7 @@ export function reparerArtisan(at: Atelier, brut: Brut, ids: Set<string>): Artis
   if (accorder(brut, niveauPourXp, xpNiveau, Math.max(1, parPoints, ...pieces(a.equipement).map(([, o]) => defObjet(o.ref)?.niveau ?? 1)))) {
     note(niveau === a.niveau ? 'son expérience a été remise d\'accord avec son niveau.' : `son niveau était illisible, il a été retrouvé : ${a.niveau}.`);
   }
-  if (place > capitalTotal(a.niveau)) { a.capital = capitalVide(); note('il avait plus de points de caractéristique que son niveau n\'en donne : ils sont tous à replacer.'); }
+  if (place > capitalTotal(a.niveau)) { a.capital = capitalVide(); note('trop de points de caractéristique pour son niveau : ils sont tous à replacer.'); }
   else if (abime) note('des points de caractéristique étaient illisibles : ils sont à replacer.');
 
   const sorts = table(brut, 'sorts');
@@ -241,7 +242,7 @@ function quetesSures(at: Atelier, a: Artisan, note: (t: string) => void): void {
 function positionSure(a: Artisan, note: (t: string) => void): void {
   const p = table(a as unknown as Brut, 'position'), c = p.case;
   if (!connu('carte', p.carte)) {
-    if (p.carte !== undefined) note('le lieu où il s\'était arrêté n\'existe plus, il repart du début du voyage.');
+    if (p.carte !== undefined) note('le lieu de sa dernière étape n\'existe plus : retour au début du voyage.');
     p.carte = carteDeDepart();
     p.case = caseDArrivee(p.carte as string);
   } else if (!Array.isArray(c) || c.length !== 2 || !c.every(v => Number.isInteger(v) && v >= 0 && v < 1000)) p.case = caseDArrivee(p.carte);

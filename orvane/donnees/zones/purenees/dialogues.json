@@ -493,7 +493,7 @@
       },
       {
         "id": "suite",
-        "texte": "Je t'écoute.",
+        "texte": "J'écoute.",
         "reponses": [
           {
             "texte": "Ça ne sent rien, chez toi.",
@@ -916,7 +916,7 @@
       },
       {
         "id": "suite",
-        "texte": "Je t'écoute.",
+        "texte": "J'écoute.",
         "reponses": [
           { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "purenees.guichet" }] },
           { "texte": "Comment se bat-on contre ce Pic ?", "vers": "bavardage-1" },
@@ -1152,7 +1152,7 @@
       },
       {
         "id": "suite",
-        "texte": "Je t'écoute.",
+        "texte": "J'écoute.",
         "reponses": [
           {
             "texte": "Pour quelqu'un qui a chaud, tu as l'air triste.",
@@ -1315,7 +1315,7 @@
       },
       {
         "id": "suite",
-        "texte": "Je t'écoute.",
+        "texte": "J'écoute.",
         "reponses": [
           { "texte": "Pourquoi rangeais-tu tous les plats ?", "vers": "bavardage-1" },
           { "texte": "Deux boules, s'il te plaît. Et une cuillère." }

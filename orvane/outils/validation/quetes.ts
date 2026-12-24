@@ -1,5 +1,6 @@
 // PNJ, dialogues, quêtes, boutiques, succès : tout ce qui se dit mène quelque part, et chaque quête peut se finir.
 import type { ActionDialogue, ObjectifDef, QueteDef } from '../../src/types/contenu';
+import { COMMANDES } from '../../src/combat/constantes';
 import { BLE, NIVEAU, XP } from '../courbes';
 import { dessinsDePersonnages } from '../lib/casting';
 import { satisfaire } from './conditions';
@@ -238,10 +239,38 @@ function recompenses(x: Contexte, e: Entree<QueteDef>): void {
   if (q.recompenses.feve) ref(x, c.objets, q.recompenses.feve, champ(l, 'feve'), 'la Fève');
 }
 
+/** Les compteurs que tient src/systeme : un nom qui n'y est pas ne monterait jamais. */
+export const COMPTEURS = ['combats', 'victoires', 'defaites', 'monstres-vaincus', 'monstres-rares', 'groupes-vaincus', 'boss-vaincus', 'donjons-finis', 'donjons-du-soir', 'defis', 'recoltes', 'fabrications',
+  'assaisonnements', 'assaisonnements-reussis', 'cartes-visitees', 'pnj-rencontres', 'fours-allumes', 'voyages', 'commandes-reussies', 'commandes-du-jour', 'quetes-faites', 'ventes', 'achats', 'ble-gagne',
+  'secrets', 'service-etages', 'service-etage', 'concours-matchs', 'concours-victoires', 'concours-cote', 'artisans-crees'] as const;
+
+/** Un compteur connu, et un nombre qu'on peut atteindre. */
+function compteur(x: Contexte): (nom: string, n: number, l: Lieu) => void {
+  const { c, r } = x, sains = <T>(t: ReadonlyMap<string, Entree<T>>): T[] => [...t.values()].flatMap(e => (e.sain ? [e.def] : [])), metiers = sains(c.metiers), boss = sains(c.boss);
+  const de = (genre: string) => metiers.filter(m => m.genre === genre).map(m => m.id);
+  const cartes = [...c.cartes.values()].filter(k => k.sain), moyens = sains(c.zones).flatMap(z => z.passages).map(p => p.moyen);
+  const plafonds: Record<string, number> = {
+    'cartes-visitees': cartes.length, 'pnj-rencontres': c.pnj.size, 'fours-allumes': cartes.filter(k => k.def.role === 'village').length, secrets: c.secrets.size, defis: boss.reduce((s, b) => s + b.defis.length, 0)
+  };
+  // « famille:pain », « boss:rat-co », « defi:rat-co:rien-a-rafler » : ce qui peut suivre
+  const suites: Record<string, readonly string[]> = {
+    famille: [...sains(c.monstres), ...boss].map(m => m.famille), boss: [...c.boss.keys()], donjon: [...c.donjons.keys()], pnj: [...c.pnj.keys()], recoltes: de('recolte'), fabrications: de('artisanat'),
+    voyages: [...VOYAGES_LIBRES, ...moyens], 'commandes-reussies': Object.keys(COMMANDES), 'quetes-faites': sains(c.quetes).map(q => q.type), defi: boss.flatMap(b => b.defis.map(d => `${b.id}:${d.id}`))
+  };
+  return (nom, n, l) => {
+    const i = nom.indexOf(':'), liste = i < 0 ? COMPTEURS : suites[nom.slice(0, i)], suite = nom.slice(i + 1);
+    if (!liste) r.faute('reference', l, `aucun compteur ne commence par « ${nom.slice(0, i)}: »`, `Débuts possibles : ${Object.keys(suites).join(', ')}.`);
+    else if (!(liste as readonly string[]).includes(suite)) r.faute('reference', l, `le jeu ne compte pas « ${nom} »`, `Vérifie le nom.${suggestion(suite, liste)}`);
+    else if (n > (plafonds[nom] ?? Infinity)) r.faute('reference', l, `« ${nom} » ne peut pas dépasser ${plafonds[nom]} : ${n}, c'est trop`, `${plafonds[nom]} au plus.`);
+  };
+}
+
 function succes(x: Contexte): void {
-  const { c, r } = x;
-  for (const e of c.succes.values()) if (e.sain) {
+  const { c, r } = x, compte = compteur(x), complet = c.ordre.every(z => c.zones.has(z.id));
+  // Les succès communs parlent du monde entier : on les vérifie quand toutes les zones sont là.
+  for (const e of c.succes.values()) if (e.sain && (complet || e.zone !== 'communs')) {
     const k = e.def.condition, l = champ(e.lieu, 'condition');
+    if (k.type === 'compteur') compte(k.compteur, k.n, l);
     if (k.type === 'zone-liberee' && !c.zones.has(k.zone) && !zoneAVenir(c, k.zone)) ref(x, c.zones, k.zone, l, 'la zone');
     if (k.type === 'defi') {
       const d = ref(x, c.donjons, k.donjon, l, 'le donjon'), b = d?.sain ? c.boss.get(d.def.boss) : undefined;

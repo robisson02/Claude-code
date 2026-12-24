@@ -237,7 +237,7 @@
     "nom": "Le Colissos",
     "titre": "a sonné trois fois",
     "carte": "grand-etal.place",
-    "dessin": { "id": "colissos" },
+    "dessin": { "id": "colissos", "taille": 2.4 },
     "role": "ambiance",
     "dialogue": "colissos-sur-la-place.dialogue",
     "condition": { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "encours", "etape": "e1" }

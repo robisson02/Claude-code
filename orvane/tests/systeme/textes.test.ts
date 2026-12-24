@@ -10,6 +10,8 @@ describe('articles', () => {
     expect(aQui("L'œuf oublié")).toBe("à l'œuf oublié");
     expect(aQui('Octave Bidon')).toBe('à Octave Bidon');
     expect(aQui('Léa')).toBe('à Léa');
+    expect(aQui('Professeur Couenne')).toBe('au Professeur Couenne');
+    expect(aQui('Mère Fournil')).toBe('à Mère Fournil');
   });
   it('« de » devant un nom', () => {
     expect(deQui('Le Sphinx')).toBe('du Sphinx');
@@ -17,6 +19,8 @@ describe('articles', () => {
     expect(deQui('La Favorite')).toBe('de la Favorite');
     expect(deQui("L'épouvantail")).toBe("de l'épouvantail");
     expect(deQui('Alba')).toBe("d'Alba");
+    expect(deQui('Capitaine Rhum-Steak')).toBe('du Capitaine Rhum-Steak');
+    expect(dansLaPhrase('Professeur Couenne')).toBe('le Professeur Couenne');
     expect(deQui('Émile')).toBe("d'Émile");
     expect(deQui('Mona')).toBe('de Mona');
   });

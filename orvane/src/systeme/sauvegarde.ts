@@ -13,6 +13,7 @@ import { estObjet } from './outils';
 import { importerPrototype } from './prototype';
 import { defQuete, relancerQuetes } from './quetes';
 import { Bilan, connu, exemplaireSur, lisible, nombreSur, objetsSurs, reparerArtisan, suite, table, type Atelier, type Brut } from './reparation';
+import { rattraperSucces } from './succes';
 import { carteDeDepart, caseDArrivee } from './voyage';
 
 export function chargerCompte(json: unknown): { compte: Compte; reparations: string[] } {
@@ -98,6 +99,8 @@ function reparerCompte(brut: Brut, note: (t: string) => void): Compte {
   collections(brut, compte.monde.temps);
   rendreMisDeCote(at);
   for (const a of compte.artisans) relancerQuetes(compte, a);
+  const merites = rattraperSucces(compte);
+  if (merites) note(merites > 1 ? `${merites} succès déjà mérités t'attendent dans ton carnet.` : 'Un succès déjà mérité t\'attend dans ton carnet.');
   return compte;
 }
 

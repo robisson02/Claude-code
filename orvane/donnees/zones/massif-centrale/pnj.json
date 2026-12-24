@@ -216,7 +216,7 @@
     "nom": "Le Colissos",
     "titre": "ne fait que passer",
     "carte": "massif-centrale.dernier-kilometre",
-    "dessin": { "id": "colissos" },
+    "dessin": { "id": "colissos", "taille": 2.4 },
     "role": "ambiance",
     "dialogue": "colissos-de-passage.dialogue",
     "condition": { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "encours", "etape": "e3" }
@@ -226,7 +226,7 @@
     "nom": "Le Colissos",
     "titre": "livré",
     "carte": "massif-centrale.dernier-kilometre",
-    "dessin": { "id": "colissos" },
+    "dessin": { "id": "colissos", "taille": 2.4 },
     "role": "ambiance",
     "dialogue": "colissos-livre.dialogue",
     "condition": { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "faite" }

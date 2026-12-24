@@ -38,6 +38,15 @@ function choisirAuxFleches(e: KeyboardEvent): void {
   suivant.focus(); suivant.click();
 }
 
+/** Bas du dernier cadre posé en haut de l'écran (frise, plaque du boss, Commande), en pixels : ce qui s'écrit sur le terrain reste dessous. */
+export function entete(): number {
+  const cadre = couches.hud.getBoundingClientRect(); let bas = 0;
+  for (const e of couches.hud.querySelectorAll<HTMLElement>('[data-occupe], .bandeau > *')) {
+    const b = e.getBoundingClientRect(); if (b.width > b.height && b.height && b.top - cadre.top < cadre.height / 2) bas = Math.max(bas, b.bottom - cadre.top);
+  }
+  return bas;
+}
+
 /** Ce que le HUD laisse au terrain, en pixels depuis chaque bord : la scène y centre sa caméra. Compte les pièces marquées `data-occupe`. */
 export function zoneLibre(): { haut: number; bas: number; gauche: number; droite: number } {
   const z = { haut: 0, bas: 0, gauche: 0, droite: 0 }, cadre = couches.hud.getBoundingClientRect();

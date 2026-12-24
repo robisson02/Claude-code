@@ -90,6 +90,12 @@ export class CameraCarte {
     return { x: (X - this.x) * this.z + width / d / 2 + (m.gauche - m.droite) / 2, y: (Y - this.y) * this.z + height / d / 2 + (m.haut - m.bas) / 2 };
   }
 
+  /** Ce que la vue montrera une fois arrivée, en unités monde. `haut` : pixels de page couverts par les cadres posés en haut de l'écran. */
+  bords(haut = 0): Cadre {
+    const { width, height } = this.scene.scale, m = this.marges, L = width / this.densite, H = height / this.densite, y0 = Math.max(haut, m.haut);
+    return { x: this.vx + (m.gauche - L / 2 - (m.gauche - m.droite) / 2) / this.vz, y: this.vy + (y0 - H / 2 - (m.haut - m.bas) / 2) / this.vz, w: (L - m.gauche - m.droite) / this.vz, h: (H - m.bas - y0) / this.vz };
+  }
+
   private appliquer(): void {
     const c = this.scene.cameras.main, m = this.marges, q = this.secousse, f = q.force * Math.max(0, 1 - q.t / 320), sx = Math.sin(q.t * 0.09) * f, sy = Math.cos(q.t * 0.117) * f * 0.7;
     c.setZoom(this.z * this.densite);

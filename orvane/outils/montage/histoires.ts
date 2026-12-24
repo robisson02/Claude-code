@@ -21,7 +21,7 @@ type Reponse = NoeudDialogue['reponses'][number];
 const TICS = {
   suite: ['Je t\'écoute.', 'Et ensuite ?', 'Raconte.', 'Continue.', 'Et alors ?', 'Ah bon ?'], aide: ['Besoin d\'un coup de main ?', 'Un souci ?', 'Je peux aider ?'], adieu: ['À bientôt !', 'Je file.', 'Bonne journée !'],
   oui: ['J\'accepte !'], non: ['Plus tard.'], compris: ['D\'accord !', 'J\'y vais !', 'Compris.'], merci: ['Avec plaisir !', 'Quand tu veux.', 'C\'était un plaisir.'], encore: ['Je réessaie.', 'Attends, je recommence.', 'Voyons…'],
-  autre: ['Autre chose…', 'Et sinon…'], relance: ['Autre chose ?', 'Et avec ça ?', 'Je t\'écoute.'], attends: ['Je m\'en occupe.', 'J\'y retourne.', 'Encore un peu de patience.']
+  autre: ['Autre chose…', 'Et sinon…'], relance: ['Autre chose ?', 'Et avec ça ?', 'J\'écoute.'], attends: ['Je m\'en occupe.', 'J\'y retourne.', 'Encore un peu de patience.']
 } as const;
 class Souffleur {
   private readonly rangs = new Map<string, number>();
@@ -265,6 +265,8 @@ function dessinDe(a: Atelier, id: string, f: FichePnj, qui: { visuel?: string; d
   if (f.dessin) {
     const m = /^(\S+)\s+([hf])$/.exec(f.dessin);
     if (m) return { classe: m[1] as never, sexe: m[2] as never, ...habiller(a, id, f, champ) };
+    const t = /^(\S+)\s+(\d(?:\.\d+)?)$/.exec(f.dessin);   // « colissos 2.4 » : une créature et sa taille
+    if (t) return { id: MEMES[t[1]!] ?? t[1]!, taille: Number(t[2]) };
     return { id: MEMES[f.dessin] ?? f.dessin };
   }
   if (qui?.dessin) return { id: MEMES[qui.dessin] ?? qui.dessin };

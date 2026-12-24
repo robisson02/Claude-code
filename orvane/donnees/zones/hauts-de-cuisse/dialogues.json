@@ -578,7 +578,7 @@
       },
       {
         "id": "suite",
-        "texte": "Je t'écoute.",
+        "texte": "J'écoute.",
         "reponses": [
           {
             "texte": "La Mère Poule ne te parle plus ?",
@@ -721,7 +721,7 @@
       },
       {
         "id": "suite",
-        "texte": "Je t'écoute.",
+        "texte": "J'écoute.",
         "reponses": [
           {
             "texte": "(Soulever un coin de la couette.)",
@@ -932,7 +932,7 @@
       },
       {
         "id": "suite",
-        "texte": "Je t'écoute.",
+        "texte": "J'écoute.",
         "reponses": [
           { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "hauts-de-cuisse.guichet" }] },
           { "texte": "Qu'a-t-elle d'exceptionnel ?", "vers": "bavardage-1" },

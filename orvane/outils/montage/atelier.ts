@@ -141,12 +141,5 @@ export function lireCondition(a: Atelier, brut: string | string[], champ: string
   return { type: 'niveau', min: 1 };
 }
 
-/** « Le Marchand » au milieu d'une phrase : « le Marchand », « au Marchand ». */
-export const dansLaPhrase = (nom: string): string => nom.replace(/^(?:Le |La |Les |L')/, m => m.toLowerCase());
-export const versNom = (nom: string): string => (nom.startsWith('Le ') ? `au ${nom.slice(3)}` : nom.startsWith('Les ') ? `aux ${nom.slice(4)}` : `à ${dansLaPhrase(nom)}`);
-/** « le Marchand » → « du Marchand » ; « Ali Baba » → « d'Ali Baba » ; « les Sablés » → « des Sablés ». */
-export function de(nom: string): string {
-  if (/^le /i.test(nom)) return `du ${nom.slice(3)}`;
-  if (/^les /i.test(nom)) return `des ${nom.slice(4)}`;
-  return /^[aeiouyhàâéèêëîïôöûüœ]/i.test(nom) ? `d'${nom}` : `de ${nom}`;
-}
+// « Le Marchand » dans une phrase : « le Marchand », « au Marchand », « du Marchand »
+export { aQui as versNom, dansLaPhrase, deQui as de } from '../../src/noyau/textes';
