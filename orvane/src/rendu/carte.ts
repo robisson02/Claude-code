@@ -3,7 +3,7 @@ import * as Phaser from 'phaser';
 import type { CarteJouable } from '../types/api';
 import type { Case } from '../types/commun';
 import type { BiomeDef } from '../types/contenu';
-import { CameraCarte } from './camera';
+import { CameraCarte, DEBORD } from './camera';
 import { Calques } from './calques';
 import { PALIER, PLAN, caseEn, pointX, pointY, profondeur } from './constantes';
 import type { Apparence } from './creature';
@@ -186,7 +186,7 @@ export class VueCarte implements Terrain {
     for (const o of [...this.objets]) o.detruire();
     for (const f of this.flottants) f.o.destroy(); this.flottants.length = 0;
     for (const d of this.decors) if (d.casse) { d.casse = false; d.vise = 1; }
-    this.calques.toutEffacer(); this.degager([]); this.pointee = null; this.vitesse = 1; this.camera.suivre(null);
+    this.calques.toutEffacer(); this.degager([]); this.pointee = null; this.vitesse = 1; this.camera.suivre(null); this.camera.debord = DEBORD;
   }
   detruire(): void {
     if (this.detruite) return;

@@ -5,7 +5,7 @@ export interface ReponseMontree { texte: string; vers: string | null; actions: A
 
 type Reponse = NoeudDialogue['reponses'][number];
 /** Ce que le joueur peut réunir de lui-même. Le reste (quêtes, succès, classe…) reste caché : le montrer gâcherait l'histoire. */
-const A_ANNONCER = new Set<Condition['type']>(['objet', 'metier', 'ble', 'four-allume', 'zone-liberee', 'heure']);
+const A_ANNONCER = new Set<Condition['type']>(['objet', 'metier', 'ble', 'four-allume', 'zone-liberee', 'donjon', 'heure']);
 
 /** Vrai si tout ce qui manque mérite d'être annoncé. */
 function annoncable(c: Condition, remplie: (c: Condition) => boolean): boolean {

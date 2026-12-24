@@ -27,6 +27,7 @@ const CONDITION = selonType({
   niveau: objet({ type: T('niveau') }, { min: niveau, max: niveau }),
   quete: objet({ type: T('quete'), quete: idPoints, etat: parmi(['faite', 'encours', 'jamais'], 'état de quête') }, { etape: id }),
   'zone-liberee': objet({ type: T('zone-liberee'), zone: id }),
+  donjon: objet({ type: T('donjon'), donjon: id }),
   objet: objet({ type: T('objet'), objet: id }, { n: entier(1) }),
   classe: objet({ type: T('classe'), classe }),
   metier: objet({ type: T('metier'), metier, niveau }),

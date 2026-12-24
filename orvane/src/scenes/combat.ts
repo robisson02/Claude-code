@@ -12,6 +12,7 @@ import { jeu } from '../noyau/jeu';
 import { nombre } from '../noyau/textes';
 import { apparenceArtisan } from '../rendu/artisan';
 import type { StyleCalque } from '../rendu/calques';
+import { DEBORD_COMBAT } from '../rendu/camera';
 import type { VueCarte } from '../rendu/carte';
 import type { Apparence } from '../rendu/creature';
 import { Effets, type Geste, TEINTE_ELEMENT } from '../rendu/effets';
@@ -66,6 +67,8 @@ export class SceneCombat implements Tenant {
   private hudSale = false;
   private hudQuand = 0;
   private lignes0: string[] = [];
+  /** Le sol au dernier quadrillage dessiné. */
+  private quadrille = '';
   private annonces: string[] = [];
   /** Animations légères en cours : on les laisse finir avant la suite. */
   private legeres: Promise<unknown>[] = [];
@@ -92,6 +95,7 @@ export class SceneCombat implements Tenant {
     const vue = await this.p.ouvrir(d.carte);
     if (!vue) throw new Error('Une autre carte est passée devant le combat');
     this.vue = vue; this.effets = new Effets(vue); this.objets = new ObjetsAuSol(vue);
+    vue.camera.debord = DEBORD_COMBAT;
     await this.peupler();
     const o = jeu.charge ? jeu.compte.options : null;
     this.infos.accelere = !!o?.accelerer;
@@ -160,7 +164,7 @@ export class SceneCombat implements Tenant {
     this.vue.vitesse = 1; this.aAgi = false;
     Object.assign(this.infos, { moi: c.id, choisi: null, apercu: null, message: '', occupe: false, regarde: null, temps: this.etat.minuteur.actif && total > 0 ? { reste: total, total } : null });
     son.jouer('tour');
-    if (pion) this.vue.camera.montrer(pion.coeur, 70);
+    if (pion) this.enEntier(pion, 70);
     await new Promise<void>(f => { this.finDeTour = f; this.preparer(); this.majHud(); });
     this.finDeTour = null; this.nettoyer(); this.infos.moi = null; this.infos.temps = null; this.majHud();
   }
@@ -248,9 +252,11 @@ export class SceneCombat implements Tenant {
     // Un décor brisé disparaît ; ce qui en reste debout se voit encore
     if (ouvert) for (const c of this.vue.casser(([x, y]) => lignes[y]?.[x] === '.' && this.lignes0[y]![x] !== '.')) if (lignes[c[1]]?.[c[0]] === '#') murs.push(c);
     calques.poser('boss-murs', murs, MUR); calques.poser('boss-trous', trous, TROU);
+    if (this.quadrille && lignes.join() !== this.quadrille) this.grille();
   }
   private grille(): void {
-    const { lignes } = this.etat.carte, o = this.demande.autour, l: Case[] = [];
+    const { lignes } = this.vu.carte, o = this.demande.autour, l: Case[] = [];
+    this.quadrille = lignes.join();
     lignes.forEach((s, y) => { for (let x = 0; x < s.length; x++) if (s[x] === '.' && Math.abs(x - o[0]) + Math.abs(y - o[1]) < 26) l.push([x, y]); });
     this.vue.calques.grille(l);
   }
@@ -258,10 +264,15 @@ export class SceneCombat implements Tenant {
     this.p.marges();
     const d = this.etat.phase === 'miseEnPlace' ? this.etat.carte.departs[this.etat.depart]! : null, { camera } = this.vue;
     const l = [...this.vu.combattants.flatMap(c => (c.vivant && c.case ? [c.case] : [])), ...(d ? [...d.artisans, ...d.monstres] : [])].map(c => this.vue.point(c));
+    // Un boss est bien plus haut que sa case : son visage compte aussi
+    for (const p of this.vue.pions.values()) l.push({ x: p.tete.x, y: p.tete.y + 66 });
     camera.suivre(null);
     camera.cadrer(l, { marge: 62, zoomMax: camera.zoomNormal() * 1.08 });
     if (vite) camera.poser(camera.centre.x, camera.centre.y, camera.zoom);
   }
+
+  /** Montre quelqu'un de la tête aux pieds, sous la barre du boss. */
+  private enEntier(p: Pion, marge: number): void { const { camera } = this.vue; camera.montrer(p.coeur, marge); camera.contenir(p.boite); }
 
   // =====================================================================================================================
   // Mon tour : marcher, viser, confirmer
@@ -389,7 +400,7 @@ export class SceneCombat implements Tenant {
     this.infos.regarde = c?.id ?? null;
     this.vue.calques.effacer('regarde');
     if (c?.case && this.etat.phase === 'combat') {
-      const p = this.vue.pions.get(c.id); if (p) this.vue.camera.montrer(p.coeur, 80);
+      const p = this.vue.pions.get(c.id); if (p) this.enEntier(p, 80);
       if (c.camp === 'monstres' && this.infos.moi && !this.infos.choisi) this.vue.calques.poser('regarde', combat.deplacementsPossibles(this.vu, c.id, { sansRideau: true }).map(a => a.case), ATTEINTE);
     }
     this.majHud();
@@ -554,7 +565,8 @@ export class SceneCombat implements Tenant {
         for (const p of vue.pions.values()) { const c = this.vu.combattants.find(x => x.id === p.id); p.anneau(c?.genre !== 'ustensile', p.id === e.id); }
         const p = pion(e.id), c = this.vu.combattants.find(x => x.id === e.id);
         vue.vitesse = c?.genre === 'artisan' && c.controle === 'joueur' ? 1 : this.vitesse;
-        if (p) vue.camera.montrer(p.coeur, 62);
+        this.p.marges();
+        if (p) this.enEntier(p, 62);
         await this.attendre(140); return;
       }
       case 'fin-tour': pion(e.id)?.anneau(true, false); return;

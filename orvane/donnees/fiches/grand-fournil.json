@@ -11,11 +11,11 @@
     "mie-temps S pataugeoire",
     "train-train S courant-qui-passe",
     "chambre-de-pousse-toi S cendrillonniere",
-    "pataugeoire S pas-cadence",
-    "pas-cadence S four-tout-premier"
+    "pataugeoire S pas-cadence"
   ],
   "passages": [
-    "massif-centrale.chaine-des-prix escalier allee-des-petits-fours : Mille marches, dans le noir. Ça sent le four froid. {si liberee massif-centrale}"
+    "massif-centrale.chaine-des-prix escalier allee-des-petits-fours : Mille marches, dans le noir. Ça sent le four froid. {si liberee massif-centrale}",
+    "pas-cadence escalier four-tout-premier : Le balancier s'est tu. Derrière lui, trois marches, et le noir. {si donjon salle-des-cadences}"
   ],
 
   "monstres": {

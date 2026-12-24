@@ -488,6 +488,8 @@ export type Condition =
   | { type: 'niveau'; min?: number; max?: number }
   | { type: 'quete'; quete: string; etat: 'faite' | 'encours' | 'jamais'; etape?: string }
   | { type: 'zone-liberee'; zone: string }
+  /** Donjon terminé au moins une fois, son boss vaincu. */
+  | { type: 'donjon'; donjon: string }
   | { type: 'objet'; objet: string; n?: number }
   | { type: 'classe'; classe: ClasseId }
   | { type: 'metier'; metier: MetierId; niveau: number }

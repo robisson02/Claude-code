@@ -26,6 +26,7 @@ export function evaluer(condition: Condition | undefined, compte: Compte, artisa
       return q?.etat === c.etat && (c.etat !== 'encours' || !c.etape || q.etape === c.etape);
     }
     case 'zone-liberee': return !!compte.monde.zonesLiberees[c.zone];
+    case 'donjon': return !!compte.monde.donjonsFinis[c.donjon]?.fois;
     case 'objet': return possede(artisan, c.objet) >= (c.n ?? 1);
     case 'classe': return artisan.classe === c.classe;
     case 'metier': return niveauMetier(artisan, c.metier) >= c.niveau;
@@ -53,6 +54,7 @@ export function expliquer(condition: Condition | undefined, compte: Compte, arti
       if (c.etat === 'faite') return `Il faut d'abord avoir fait la quête ${quete(c.quete)}.`;
       return c.etat === 'encours' ? `Il faut être en train de faire la quête ${quete(c.quete)}.` : `La quête ${quete(c.quete)} est déjà commencée.`;
     case 'zone-liberee': return `Il faut d'abord libérer cette zone : ${nomZone(c.zone)}.`;
+    case 'donjon': return `Il faut d'abord aller au bout de ce donjon : ${D.existe('donjon', c.donjon) ? D.donjon(c.donjon).nom : 'un autre'}.`;
     case 'objet': return (c.n ?? 1) > 1 ? `Il faut ${c.n} exemplaires de cet objet : « ${objet(c.objet).nom} ».` : `Il faut avoir cet objet : « ${objet(c.objet).nom} ».`;
     case 'classe': return `C'est réservé à une classe : ${nomClasse(c.classe)}.`;
     case 'metier': return `Il faut le métier ${nomMetier(c.metier)} au niveau ${c.niveau}.`;

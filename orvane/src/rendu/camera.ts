@@ -4,6 +4,7 @@ import type * as Phaser from 'phaser';
 export interface Marges { haut: number; bas: number; gauche: number; droite: number }
 export interface Cadre { x: number; y: number; w: number; h: number }
 const borne = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
+export const DEBORD = 46, DEBORD_COMBAT = 170;
 
 export class CameraCarte {
   /** Centre voulu (monde) et zoom voulu, en pixels de page par unité monde. */
@@ -13,8 +14,8 @@ export class CameraCarte {
   private suivi: (() => { x: number; y: number } | null) | null = null;
   private elan = { x: 0, y: 0 };
   private secousse = { force: 0, t: 0 };
-  /** Débord permis autour de la carte, en unités monde. */
-  debord = 46;
+  /** Débord permis autour de la carte, en unités monde. En combat, il est plus large : un boss adossé au fond de sa salle doit tenir en entier. */
+  debord = DEBORD;
   /** Hauteur (pixels de page) des petits cadres posés en haut de l'écran : au bord nord, on descend la vue d'autant pour ne rien y cacher. */
   survol = 0;
 
@@ -61,6 +62,12 @@ export class CameraCarte {
   montrer(p: { x: number; y: number }, marge = 90): void {
     const { l, h } = this.vue, w = Math.max(20, l / 2 - marge) / this.vz, k = Math.max(20, h / 2 - marge) / this.vz, dx = p.x - this.vx, dy = p.y - this.vy;
     if (Math.abs(dx) > w || Math.abs(dy) > k) this.aller(this.vx + dx - borne(dx, -w, w), this.vy + dy - borne(dy, -k, k));
+  }
+  /** Fait entrer tout un cadre dans la vue. S'il est trop large, il est centré ; trop haut, on en garde le haut. */
+  contenir(b: Cadre, marge = 14): void {
+    const { l, h } = this.vue, w = Math.max(20, l / 2 - marge) / this.vz, k = Math.max(20, h / 2 - marge) / this.vz;
+    const x = b.w > w * 2 ? b.x + b.w / 2 : borne(this.vx, b.x + b.w - w, b.x + w), y = b.h > k * 2 ? b.y + k : borne(this.vy, b.y + b.h - k, b.y + k);
+    if (Math.abs(x - this.vx) + Math.abs(y - this.vy) > 0.5) this.aller(x, y);
   }
 
   glisser(dx: number, dy: number): void { this.vx -= dx / this.vz; this.vy -= dy / this.vz; this.limiter(); this.x = this.vx; this.y = this.vy; }

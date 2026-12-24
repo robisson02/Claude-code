@@ -118,7 +118,7 @@
       "traits": ["cour", "place"],
       "groupes": { "nombre": [1, 2] },
       "texte": "Impossible d'y marcher autrement qu'en mesure. Au nord, la Pâtaugeoire ; au sud, derrière le balancier, le Four-Tout-Premier.",
-      "sorties": { "N": "grand-fournil.pataugeoire", "S": "grand-fournil.four-tout-premier" }
+      "sorties": { "N": "grand-fournil.pataugeoire" }
     },
     {
       "id": "grand-fournil.four-tout-premier",
@@ -127,8 +127,7 @@
       "role": "remarquable",
       "traits": ["place", "ruines"],
       "groupes": { "nombre": [1, 3] },
-      "texte": "Le premier four du monde, froid et grand ouvert : l'escalier du Nid d'Orage descend dans sa gueule. Au nord, le Pas-Cadencé, une fois le Métrognome arrêté.",
-      "sorties": { "N": "grand-fournil.pas-cadence" }
+      "texte": "Le premier four du monde, froid et grand ouvert : l'escalier du Nid d'Orage descend dans sa gueule. Au nord, le Pas-Cadencé, une fois le Métrognome arrêté."
     }
   ],
   "passages": [
@@ -139,6 +138,14 @@
       "vers": "grand-fournil.allee-des-petits-fours",
       "texte": "Mille marches, dans le noir. Ça sent le four froid.",
       "condition": { "type": "zone-liberee", "zone": "massif-centrale" }
+    },
+    {
+      "id": "grand-fournil.pas-cadence-escalier-four-tout-premier",
+      "moyen": "escalier",
+      "carte": "grand-fournil.pas-cadence",
+      "vers": "grand-fournil.four-tout-premier",
+      "texte": "Le balancier s'est tu. Derrière lui, trois marches, et le noir.",
+      "condition": { "type": "donjon", "donjon": "salle-des-cadences" }
     }
   ],
   "monstres": ["brioche-stressee", "baguette-magique", "four-mi", "tapi-roulant", "minute-rit"],

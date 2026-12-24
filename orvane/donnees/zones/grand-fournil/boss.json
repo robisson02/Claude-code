@@ -105,7 +105,7 @@
       {
         "nom": "Et un, et deux",
         "annonce": "Le balancier se met à battre, et tes pieds suivent tout seuls.",
-        "texte": "Ton premier sort tombe sur le tic : ses dégâts comptent double. Le deuxième tombe sur le tac : moitié moins. Et ainsi de suite. « Taper du pied » (1 CM) laisse passer le tac."
+        "texte": "Ton premier sort tombe sur le tic : dégâts doublés. Le suivant tombe sur le tac : moitié moins. Et ainsi de suite. « Taper du pied » (1 CM) laisse passer le tac."
       },
       {
         "nom": "À contretemps",
@@ -115,7 +115,7 @@
     ],
     "conseils": [
       "Le tic est fait pour frapper, le tac pour aider : un soin, un bouclier ou un bond y valent autant qu'ailleurs. Rien à jouer ? Tape du pied, 1 CM.",
-      "Le balancier balaie les cases rouges une manche après. Écarte-toi, ou retiens-le (2 CM) sur la rangée du milieu : seul, un artisan suffit ; à deux ou trois, il en faut deux ; à quatre, trois. Coincé, il ne fait plus que tic pendant deux manches.",
+      "Le balancier balaie les cases rouges une manche après. Écarte-toi, ou retiens-le (2 CM) sur la rangée du milieu : coincé, il ne fait que tic pendant deux manches.",
       "Rallume un four pour 2 CM, juste à côté, ou de loin avec un sort Flambée. Finis ton tour dans sa chaleur : tu reprends des Victuailles."
     ],
     "defis": [
@@ -241,22 +241,22 @@
       {
         "nom": "Haute tension",
         "annonce": "L'Éclair volé brille dans sa poitrine, et trois néons-relais bourdonnent.",
-        "texte": "Tant qu'un relais tient, le dragon ne prend que la moitié des dégâts, et l'Éclair le soigne. Un sort Éclair grille un relais d'un coup ; avec les autres sorts, il en faut trois. Quitte les cases qui clignotent. Un quart de ses Victuailles en moins, et il lâche l'Éclair."
+        "texte": "Tant qu'un relais tient, le dragon ne prend que la moitié des dégâts, et l'Éclair le soigne. Un sort Éclair grille un relais d'un coup ; les autres sorts, en trois."
       },
       {
         "nom": "Reprendre l'Éclair",
         "annonce": "L'Éclair tombe en trois étincelles, et elles veulent rentrer au four !",
-        "texte": "Passe à côté d'une étincelle pour la prendre, puis marche jusqu'au foyer : 1 Pas de moins par étincelle portée. Le dragon file vers la plus proche. Chaque sort qui le touche lui coupe 1 Pas. S'il en avale une, un relais se rallume, et il la recrache deux manches après."
+        "texte": "Passe à côté d'une étincelle pour la prendre, puis porte-la au foyer avant que le dragon ne l'avale : un relais se rallumerait. Le toucher lui coupe 1 Pas."
       },
       {
         "nom": "Court-circuit",
         "annonce": "Le premier four du monde se rallume, et l'Éclair change de camp !",
-        "texte": "L'Éclair lui fait double dégâts. « Se brancher » est gratuit : une fois par tour, ton prochain sort compte comme de l'Éclair. Toutes les trois manches, il fonce vers le foyer. Un artisan posté dessus l'arrête net, et il perd son tour ; sinon, il se recharge et rallume un relais."
+        "texte": "L'Éclair lui fait double dégâts, et « Se brancher » change un sort par tour en Éclair. Toutes les trois manches, il fonce vers le foyer : un artisan dessus l'arrête net."
       }
     ],
     "conseils": [
       "Garde tes sorts Éclair pour les relais, et frappe le dragon avec tout le reste. Pas d'Éclair dans ton grimoire ? Trois coups de n'importe quoi grillent aussi un relais.",
-      "Un sort qui pousse ou qui attire marche aussi sur les étincelles : arrivée sur le foyer, elle y saute toute seule. Seul, prends-en deux d'un coup, quitte à marcher moins vite.",
+      "Un sort qui pousse ou qui attire marche aussi sur les étincelles : sur le foyer, elles y sautent. Seul, prends-en deux d'un coup, quitte à marcher moins vite.",
       "Quand il vise le foyer, finis ton tour dessus : rien ne t'en pousse, et un seul artisan suffit. Et branche-toi à chaque tour, juste avant ton plus gros sort."
     ],
     "defis": [

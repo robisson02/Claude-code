@@ -201,6 +201,8 @@ export class Pion {
   /** Une cible du sort qu'on s'apprête à lancer. */
   viser(oui: boolean): void { this.corps.vise = oui; }
   transparence(a: number): void { this.alpha = a; this.corps.transparence(a); }
+  /** Tout le corps, en unités monde. */
+  get boite(): { x: number; y: number; w: number; h: number } { return this.corps.boite; }
   /** Haut de la tête, en unités monde. */
   get tete(): { x: number; y: number } { const b = this.corps.boite; return { x: this.corps.x, y: b.y }; }
   get pieds(): { x: number; y: number } { return { x: this.corps.x, y: this.corps.y - this.corps.z }; }

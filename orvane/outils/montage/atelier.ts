@@ -111,7 +111,7 @@ export function lireLot(a: Atelier, brut: string, champ: string): { objet: strin
   return { objet: idObjet(a, reste, champ), n: n?.[0] ?? 1 };
 }
 
-const CONDITIONS = 'niveau 36 ; quete chapitre encours|faite|jamais ; liberee ; objet sable-fin x3 ; classe levainqueur ; metier cueilleur 30 ; ble 50 ; heure 20-6 ; succes id. « non » devant pour dire le contraire';
+const CONDITIONS = 'niveau 36 ; quete chapitre encours|faite|jamais ; liberee ; donjon salle-des-cadences ; objet sable-fin x3 ; classe levainqueur ; metier cueilleur 30 ; ble 50 ; heure 20-6 ; succes id. « non » devant pour dire le contraire';
 /** « niveau 36 », « quete chapitre encours », « non liberee »… ; une liste se lit « et ». */
 export function lireCondition(a: Atelier, brut: string | string[], champ: string): Condition {
   if (Array.isArray(brut)) { const l = brut.map((t, i) => lireCondition(a, t, `${champ}[${i}]`)); return l.length === 1 ? l[0]! : { type: 'et', conditions: l }; }
@@ -121,6 +121,7 @@ export function lireCondition(a: Atelier, brut: string | string[], champ: string
     case 'niveau': if (Number(arg)) return { type, min: Number(arg) }; break;
     case 'quete': if (['encours', 'faite', 'jamais'].includes(plus || 'faite')) return { type, quete: idQuete(a, arg, champ), etat: (plus || 'faite') as 'faite', ...(mots[3] ? { etape: mots[3] } : {}) }; break;
     case 'liberee': return { type: 'zone-liberee', zone: arg || a.zone };
+    case 'donjon': if (arg) return { type, donjon: arg }; break;
     case 'objet': if (arg) { const l = lireLot(a, mots.slice(1).join(' '), champ); return { type, objet: l.objet, ...(l.n > 1 ? { n: l.n } : {}) }; } break;
     case 'classe': return { type, classe: arg as never };
     case 'metier': if (METIERS.includes(arg) && Number(plus)) return { type, metier: arg as never, niveau: Number(plus) }; break;

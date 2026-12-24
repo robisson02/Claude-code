@@ -63,6 +63,7 @@ function niveauAtome(x: Contexte, c: Condition): number {
   if (c.type === 'quete' && c.etat !== 'jamais') return x.c.quetes.get(c.quete)?.def.niveau ?? 1;
   if (c.type === 'zone-liberee') { const d = [...x.c.donjons.values()].find(k => k.sain && k.def.zone === c.zone); return d?.def.niveau ?? niveauDeZone(x.c, c.zone); }
   if (c.type === 'four-allume') return niveauDeZone(x.c, c.zone);
+  if (c.type === 'donjon') return x.c.donjons.get(c.donjon)?.def.niveau ?? 1;
   return 1;
 }
 
@@ -79,6 +80,7 @@ function citer(x: Contexte, cond: Condition, l: Lieu): void {
     }
   } else if (cond.type === 'objet') ref(x, c.objets, cond.objet, l, 'l\'objet');
   else if (cond.type === 'succes') ref(x, c.succes, cond.succes, l, 'le succès');
+  else if (cond.type === 'donjon') ref(x, c.donjons, cond.donjon, l, 'le donjon');
   else if (cond.type === 'zone-liberee' || cond.type === 'four-allume') {
     if (c.zones.has(cond.zone) || (c.ordre.some(o => o.id === cond.zone) && !x.strict)) {
       const z = c.zones.get(cond.zone);
