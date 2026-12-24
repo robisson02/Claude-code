@@ -1,5 +1,6 @@
 // Mesure un boss : npx tsx tests/combat/mesure-boss.ts <id du boss> [combats=20] [soir=0 à 3] [niveau=…] [v=…] [d=…]
-// 1 à 4 artisans de son niveau, tous joués par l'ordinateur. `v` et `d` remplacent les multiplicateurs de sa fiche (Victuailles, dégâts)
+// 1 à 4 artisans de son niveau, tous joués par l'ordinateur : toujours la même équipe, équipée selon les courbes. C'est un premier regard ; pour juger un
+// boss, préfère de vraies équipes : npm run simuler -- --zone <zone> --boss --brigade 2 --equipement vrai. `v` et `d` remplacent les multiplicateurs de sa fiche (Victuailles, dégâts)
 // pour chercher le bon réglage ; `niveau`, pour un boss qui se bat au niveau de l'artisan. Contenu : donnees/, complété par les fiches d'essai.
 import { serviceDuSoir } from '../../src/combat';
 import { mesurer, toutInstaller } from './brigade';
