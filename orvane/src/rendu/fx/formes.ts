@@ -32,19 +32,19 @@ const points = (f: (x: number, y: number) => number): Peintre => (g, X, Y, w, h)
 const trace = (f: (g: G, w: number, h: number) => void): Peintre => (g, x, y, w, h) => { g.save(); g.translate(x, y); g.beginPath(); g.rect(0, 0, w, h); g.clip(); g.beginPath(); f(g, w, h); g.restore(); };
 
 // --- Volumes ----------------------------------------------------------------------------------------------------------------
-/** Une bouffée : des boules fondues ensemble, éclairées d'en haut à gauche. Bord effiloché. */
+/** Une bouffée : des boules fondues ensemble, éclairées d'en haut à gauche. Le contour ondule, sans grain : farine, fumée, vapeur. */
 const volute = (graine: number): Peintre => (g, X, Y, w, h) => {
-  const n = 9, b = Array.from({ length: n }, (_, i) => { const a = i / n * 6.283 + hasard(graine, i) * 0.9, d = i ? 0.3 + 0.18 * hasard(i, graine) : 0; return { x: Math.cos(a) * d * 1.05, y: Math.sin(a) * d * 0.95 + 0.03, r: i ? 0.27 + 0.16 * hasard(graine + 3, i) : 0.46 }; });
+  const n = 11, F = 0.05, b = Array.from({ length: n }, (_, i) => { const a = i / (n - 1) * 6.283 + hasard(graine, i) * 0.8, d = i ? 0.36 + 0.15 * hasard(i, graine) : 0; return { x: Math.cos(a) * d * 1.08, y: Math.sin(a) * d * 0.95 + 0.02, r: i ? 0.2 + 0.17 * hasard(graine + 3, i) : 0.5 }; });
   const H = new Float32Array(w * h), im = g.createImageData(w, h), d = im.data;
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-    const x = (i + 0.5) / w * 2 - 1, y = (j + 0.5) / h * 2 - 1, e = (nuage(x * 3.2 + graine * 5, y * 3.2 + graine) - 0.5) * 0.24;
+    const x0 = (i + 0.5) / w * 2 - 1, y0 = (j + 0.5) / h * 2 - 1, x = x0 + (nuage(x0 * 2.2 + graine * 5, y0 * 2.2) - 0.5) * 0.3, y = y0 + (nuage(x0 * 2.2 + 40, y0 * 2.2 + graine * 7) - 0.5) * 0.3;
     let s = 0;
-    for (const q of b) { const k = 1 - ((x - q.x) ** 2 + (y - q.y) ** 2) / (q.r + e) ** 2; if (k > 0) { const v = Math.sqrt(k) * q.r; s = v > s ? v + s * 0.12 : s + v * 0.12; } }
-    H[j * w + i] = s;
+    for (const q of b) { const k = ((x - q.x) ** 2 + (y - q.y) ** 2) / (q.r * q.r); s += Math.exp((k < 1 ? q.r * Math.sqrt(1 - k) : q.r * 1.3 * (1 - Math.sqrt(k))) / F); }
+    H[j * w + i] = F * Math.log(s);
   }
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-    const o = j * w + i, s = H[o]!, dx = (H[o + (i < w - 1 ? 1 : 0)]! - H[o - (i ? 1 : 0)]!) * w * 0.25, dy = (H[o + (j < h - 1 ? w : 0)]! - H[o - (j ? w : 0)]!) * h * 0.25, nz = 1 / Math.sqrt(1 + dx * dx + dy * dy);
-    const l = 0.46 + 0.42 * (dx * 0.52 + dy * 0.78 + 0.5) * nz + 0.2 * s, a = doux(0.02, 0.3, s) * 0.96;
+    const o = j * w + i, s = H[o]!, dx = (H[o + (i < w - 2 ? 2 : 0)]! - H[o - (i > 1 ? 2 : 0)]!) * w * 0.125, dy = (H[o + (j < h - 2 ? w * 2 : 0)]! - H[o - (j > 1 ? w * 2 : 0)]!) * h * 0.125, nz = 1 / Math.sqrt(1 + dx * dx + dy * dy);
+    const l = 0.3 + 0.62 * Math.max(0, (dx * 0.48 + dy * 0.66 + 0.58) * nz) + 0.24 * s, a = doux(-0.03, 0.2, s) * (0.8 + 0.2 * doux(0.1, 0.5, s));
     d[o * 4] = d[o * 4 + 1] = d[o * 4 + 2] = Math.max(0, Math.min(1, l)) * 255; d[o * 4 + 3] = a * 255;
   }
   g.putImageData(im, X, Y);
@@ -95,12 +95,13 @@ const PEINTRES: Record<string, [number, number, Peintre]> = {
   goutte: [64, 64, points((x, y) => { const k = Math.hypot(x, y) / 0.86; clarte = 0.34 + 0.3 * doux(0.95, 0.2, k) + 0.12 * doux(-0.2, 0.7, y) + 0.75 * doux(0.34, 0.12, Math.hypot(x + 0.32, y + 0.36)) + 0.18 * doux(0.5, 0.9, y) * doux(0.95, 0.7, k); return doux(1.03, 0.9, k); })],
   bulle: [64, 64, points((x, y) => { const k = Math.hypot(x, y) / 0.9; return doux(1.03, 0.94, k) * (0.1 + 0.62 * Math.pow(Math.min(1, k), 6)) + 0.9 * doux(0.2, 0.08, Math.hypot((x + 0.36) * 0.8, y + 0.42)) + 0.4 * doux(0.14, 0.02, Math.hypot(x - 0.42, y - 0.4)); })],
   'miette-a': [48, 48, miette(1, 1.2, 0.6)], 'miette-b': [48, 48, miette(4, 1.7, 0.7)], 'miette-c': [48, 48, miette(7, 0.9, 0.5)],
-  plume: [128, 48, trace((g, w, h) => {
-    const c = h / 2, f = g.createLinearGradient(0, c - 18, 0, c + 18); f.addColorStop(0, '#fff'); f.addColorStop(0.5, '#e8e8e8'); f.addColorStop(0.53, '#c4c4c4'); f.addColorStop(1, '#9a9a9a');
-    g.moveTo(8, c + 3); g.bezierCurveTo(24, c - 16, 74, c - 26, w - 5, c - 6); g.bezierCurveTo(w - 16, c + 5, 70, c + 24, 24, c + 9); g.closePath(); g.fillStyle = f; g.fill();
-    g.globalCompositeOperation = 'destination-out'; g.lineWidth = 2.2; g.strokeStyle = 'rgba(0,0,0,.8)';
-    for (const [x, y, u, v] of [[60, c - 21, 70, c - 6], [92, c - 20, 97, c - 7], [54, c + 19, 66, c + 3], [84, c + 15, 92, c + 1]] as const) { g.beginPath(); g.moveTo(x, y); g.lineTo(u, v); g.stroke(); }
-    g.globalCompositeOperation = 'source-over'; g.lineWidth = 2; g.strokeStyle = '#8a8a8a'; g.beginPath(); g.moveTo(2, c + 7); g.quadraticCurveTo(60, c - 2, w - 10, c - 6); g.stroke();
+  plume: [128, 64, points((x, y) => {
+    // Une tige qui se courbe, deux rangs de barbes, quelques accrocs, du duvet à la base
+    const u = (x + 1) / 2, v = y - 0.62 * (u - 0.42) ** 2 * 1.9 + 0.2, q = Math.abs(v), t = Math.max(0, (u - 0.1) / 0.9), l = Math.pow(Math.max(0, Math.sin(Math.PI * Math.pow(t, 0.66))), 0.72) * (v < 0 ? 0.56 : 0.68), b = u * 17 - q * 7 + (v < 0 ? 0 : 5), i = Math.floor(b), e = hasard(i, v < 0 ? 3 : 8), f = b - i;
+    const bord = l * (e > 0.8 ? 0.66 : 0.9 + 0.14 * e) * (0.9 + 0.1 * Math.sin(f * 3.14)), duvet = u < 0.3 ? 0.3 * bruit(x * 26, y * 14) : 0;
+    clarte = (v < 0 ? 0.98 : 0.74) - 0.2 * Math.pow(f, 5) - 0.12 * doux(0.12, 0, q) + duvet * 0.3;
+    if (q < 0.045 - 0.03 * u) { clarte = 0.5; return u < 0.93 ? 1 : 0; }
+    return doux(bord, bord - 0.09, q) * (e > 0.8 && f > 0.72 ? 0.35 : 1) * (1 - duvet) * (t > 0 ? 1 : 0);
   })],
   feuille: [64, 40, trace((g, w, h) => {
     const c = h / 2, f = g.createLinearGradient(0, 4, 0, h - 4); f.addColorStop(0, '#fff'); f.addColorStop(0.48, '#b4b4b4'); f.addColorStop(0.52, '#808080'); f.addColorStop(1, '#5c5c5c');
@@ -115,14 +116,21 @@ const PEINTRES: Record<string, [number, number, Peintre]> = {
   // Papiers qui volent : deux prospectus
   'papier-a': [64, 56, trace(g => { polygone(g, [6, 14, 50, 4, 59, 40, 15, 52]); g.fillStyle = '#fbf6ea'; g.fill(); polygone(g, [6, 14, 50, 4, 52.6, 14, 8.4, 24.4]); g.fillStyle = '#d8402f'; g.fill(); g.fillStyle = '#f6c93b'; g.beginPath(); g.arc(24, 36, 7, 0, 7); g.fill(); g.strokeStyle = '#7d766a'; g.lineWidth = 2; g.beginPath(); for (const k of [0, 6, 12]) { g.moveTo(35 + k * 0.25, 26 + k); g.lineTo(51 + k * 0.25, 22.4 + k); } g.stroke(); polygone(g, [6, 14, 50, 4, 59, 40, 15, 52]); g.strokeStyle = 'rgba(70,58,44,.55)'; g.lineWidth = 1.4; g.stroke(); })],
   'papier-b': [64, 56, trace(g => { g.moveTo(5, 22); g.quadraticCurveTo(26, 2, 58, 12); g.quadraticCurveTo(48, 28, 54, 42); g.quadraticCurveTo(28, 34, 10, 50); g.quadraticCurveTo(14, 34, 5, 22); g.fillStyle = '#fff3c9'; g.fill(); g.strokeStyle = 'rgba(70,58,44,.55)'; g.lineWidth = 1.4; g.stroke(); g.strokeStyle = '#2f7d5b'; g.lineWidth = 5; g.beginPath(); g.moveTo(15, 23); g.quadraticCurveTo(30, 12, 48, 17); g.stroke(); g.strokeStyle = '#8d8676'; g.lineWidth = 1.8; for (const k of [0, 5, 10]) { g.beginPath(); g.moveTo(18, 31 + k); g.quadraticCurveTo(30, 23 + k, 46, 26 + k); g.stroke(); } })],
-  // Sol fendu
+  // Sol fendu : des failles pleines, qui s'amincissent, avec un bord éclairé
   fissure: [192, 192, trace((g, w) => {
-    const c = w / 2; g.translate(c, c); g.lineCap = g.lineJoin = 'round';
-    for (let i = 0; i < 9; i++) {
-      let a = i / 9 * 6.283 + hasard(i, 2) * 0.5, x = 0, y = 0; const n = 5 + Math.floor(hasard(3, i) * 3), pas = (c - 8) / n * (0.62 + 0.38 * hasard(i, 6)), p = [[0, 0]];
-      for (let k = 0; k < n; k++) { a += (hasard(i, k + 11) - 0.5) * 0.95; x += Math.cos(a) * pas; y += Math.sin(a) * pas; p.push([x, y]); }
-      for (let k = 1; k < p.length; k++) { const f = 1 - k / p.length; g.strokeStyle = `rgba(22,14,9,${0.35 + 0.6 * f})`; g.lineWidth = 1.2 + 6.5 * f; g.beginPath(); g.moveTo(p[k - 1]![0]!, p[k - 1]![1]!); g.lineTo(p[k]![0]!, p[k]![1]!); g.stroke(); }
-      const q = p[2]!, b = a + 1.1; g.lineWidth = 2; g.strokeStyle = 'rgba(22,14,9,.6)'; g.beginPath(); g.moveTo(q[0]!, q[1]!); g.lineTo(q[0]! + Math.cos(b) * 20, q[1]! + Math.sin(b) * 20); g.stroke();
+    const c = w / 2, failles: number[][][] = []; g.translate(c, c); g.lineCap = g.lineJoin = 'round';
+    for (let i = 0; i < 8; i++) {
+      let a = i / 8 * 6.283 + hasard(i, 2) * 0.55, x = 0, y = 0; const n = 5, pas = (c - 9) / n * (0.6 + 0.4 * hasard(i, 6)), p = [[0, 0]];
+      for (let k = 0; k < n; k++) { a += (hasard(i, k + 11) - 0.5) * 1.15; x += Math.cos(a) * pas; y += Math.sin(a) * pas; p.push([x, y]); }
+      failles.push(p); const q = p[2 + (i & 1)]!, b = a + (i & 1 ? 1 : -1); failles.push([q, [q[0]! + Math.cos(b) * 12, q[1]! + Math.sin(b) * 12], [q[0]! + Math.cos(b + 0.4) * 24, q[1]! + Math.sin(b + 0.4) * 24]]);
+    }
+    for (const [dx, dy, teinte, plus] of [[1.6, 2.2, 'rgba(255,226,176,.34)', 1.2], [0, 0, 'rgba(24,14,8,.86)', 0]] as const) {
+      g.fillStyle = teinte;
+      failles.forEach((p, i) => {
+        const large = (i & 1 ? 3 : 8.5) + plus; g.beginPath();
+        for (let s = -1; s <= 1; s += 2) for (let k = 0; k < p.length; k++) { const j = s < 0 ? k : p.length - 1 - k, q = p[j]!, u = p[Math.max(0, j - 1)]!, v = p[Math.min(p.length - 1, j + 1)]!, m = Math.hypot(v[0]! - u[0]!, v[1]! - u[1]!) || 1, l = large * Math.pow(1 - j / (p.length - 1), 0.85) * (0.75 + 0.5 * hasard(j, i)) * s; g.lineTo(q[0]! - (v[1]! - u[1]!) / m * l + dx, q[1]! + (v[0]! - u[0]!) / m * l + dy); }
+        g.closePath(); g.fill();
+      });
     }
   })],
   // La cloche de verre, qui sert de bouclier

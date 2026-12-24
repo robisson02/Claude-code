@@ -72,6 +72,8 @@ export class Regie {
   private bonus(): Record<string, 'savoirFaire' | 'ristourne'> { return Object.fromEntries(systeme.brigade(jeu.compte).map(a => [a.id, jeu.compte.options.bonusCommande])); }
 
   private async livrer(d: DemandeCombat): Promise<ResultatFinDeCombat> {
+    // Un panneau resté ouvert cacherait le combat
+    for (let i = 0; i < 6 && ui.fermer(); i++);
     this.exploration.partir(); this.ou = 'combat'; son.ambiance(null);
     this.combat = new SceneCombat(this.p);
     try { return await this.combat.jouer(d); } finally { this.combat = null; ui.hudCombat(null); }

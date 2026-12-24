@@ -126,7 +126,10 @@ export class Exploration implements Tenant {
 
   // --- Peupler ------------------------------------------------------------------------------------------------------------
   private poserBrigade(vue: VueCarte, carte: CarteJouable, brigade: readonly Artisan[], vus: readonly (Apparence | null)[]): void {
-    const prises: Case[] = [], libre = (c: Case) => monde.caseLibre(carte, c, x => this.obstacle(x) || prises.some(q => memes(q, x))) ?? carte.depart, depart = libre(brigade[0]!.position.case);
+    // Ni sur un habitant, ni juste devant ou derrière lui : l'un cacherait l'autre
+    const cache = (x: Case) => [...this.habitants.values()].some(h => h.case[0] - x[0] === h.case[1] - x[1] && Math.abs(h.case[0] - x[0]) < 2);
+    const prises: Case[] = [], prise = (x: Case) => this.obstacle(x) || prises.some(q => memes(q, x));
+    const libre = (c: Case) => monde.caseLibre(carte, c, x => prise(x) || cache(x)) ?? monde.caseLibre(carte, c, prise) ?? carte.depart, depart = libre(brigade[0]!.position.case);
     brigade.forEach((a, i) => {
       const v = vus[i]; if (!v) return;
       const c = i ? libre(depart) : depart, pion = vue.ajouter(a.id, v, { case: c, camp: 'ami', regard: a.position.regard });

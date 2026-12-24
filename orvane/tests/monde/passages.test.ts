@@ -53,6 +53,37 @@ describe('un passage', () => {
     }
     expect(vus).toBeGreaterThan(15);
   });
+
+  it('mène devant le passage qui ramène d\'où l\'on vient', () => {
+    installerEssai();
+    let vus = 0;
+    for (const c of monde.toutesLesCartes()) for (const { passage: p } of monde.passages(compteDe(16), c.id)) {
+      if (p.vers === c.id || p.sensUnique) { expect(p.versCase, p.id).toBeUndefined(); continue; }
+      vus++;
+      const la = monde.carte(p.vers), devant = la.passages.filter(q => q.passage.vers === c.id).map(q => q.acces);
+      expect(terrain(la, p.versCase!), p.id).toBe('sol');
+      expect(la.pnj.map(q => q.case), p.id).not.toContainEqual(p.versCase);
+      expect(Math.min(...devant.map(q => Math.abs(q[0] - p.versCase![0]) + Math.abs(q[1] - p.versCase![1]))), p.id).toBeLessThanOrEqual(1);
+    }
+    expect(vus).toBeGreaterThan(50);
+  });
+
+  it('mène à la case demandée par le contenu, même vers un sens unique', () => {
+    installerEssai(['pres', 'brie']);
+    const la = monde.carte('brie.carte-5'), voulue = la.departs[0]!.artisans[0]!;
+    installerEssai(['pres', 'brie'], avec({ versCase: voulue, sensUnique: true }));
+    expect(lire(compteDe(16)).passage.versCase).toEqual(voulue);
+  });
+
+  it('s\'ouvre dans la façade d\'une maison quand c\'est une porte de village', () => {
+    installerEssai();
+    const portes = monde.toutesLesCartes().filter(c => c.role === 'village').flatMap(c => {
+      const carte = monde.carte(c.id), maisons = carte.decors.filter(d => (d.emprise?.[0] ?? 1) > 1);
+      return maisons.length ? carte.passages.filter(p => p.passage.moyen === 'porte').map(p => ({ id: p.passage.id, dedans: maisons.some(d => p.case[0] <= d.case[0] && p.case[0] > d.case[0] - 2 && p.case[1] <= d.case[1] && p.case[1] > d.case[1] - 2) })) : [];
+    });
+    expect(portes.length).toBeGreaterThan(20);
+    expect(portes.filter(p => !p.dedans).map(p => p.id)).toEqual([]);
+  });
 });
 
 describe('le tarif des Fours banals', () => {

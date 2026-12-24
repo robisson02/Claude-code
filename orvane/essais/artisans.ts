@@ -1,10 +1,10 @@
-// Page d'essai des artisans peints : npx vite --port 5199, puis /essais/artisans.html?vue=teints (ou chapeaux, outils, habits, portraits, scene).
+// Page d'essai des artisans peints : npx vite --port 5199, puis /essais/artisans.html?vue=teints (ou chapeaux, outils, habits, portraits, habitants, scene).
 import * as Phaser from 'phaser';
 import { CLASSES, type ClasseId, type Direction, type Sexe } from '../src/types/commun';
-import type { ApparenceObjet } from '../src/types/contenu';
+import type { ApparenceObjet, DessinPnj } from '../src/types/contenu';
 import { apparenceArtisan, chargerArtisans, dessinerArtisan, type ArtisanVu } from '../src/rendu/artisan';
 import { Corps, type Anim } from '../src/rendu/creature';
-import { portraitArtisan } from '../src/rendu/icones';
+import { portraitArtisan, portraitPnj } from '../src/rendu/icones';
 
 const q = new URLSearchParams(location.search), t = document.getElementById('t')!, vue = q.get('vue') ?? 'teints', taille = Number(q.get('taille') ?? 0), choix = q.get('classes')?.split(',') as ClasseId[] | undefined, formes = q.get('formes')?.split(',');
 const LISTE = CLASSES.filter(c => !choix || choix.includes(c)), SEXES = (q.get('sexes')?.split(',') ?? ['h', 'f']) as Sexe[];
@@ -59,6 +59,9 @@ if (vue === 'teints') {
   for (const dos of [false, true]) for (const [i, c] of LISTE.entries()) for (const s of SEXES) montrer(portraitArtisan(artisan(c, s, i), taille || 110, { dos }));
   for (const [i, c] of LISTE.entries()) montrer(portraitArtisan(artisan(c, 'f', i), taille || 110, { cadrage: 'entier' }));
   for (const [i, c] of LISTE.entries()) montrer(portraitArtisan(artisan(c, 'h', i), 40));
+} else if (vue === 'habitants') {
+  const fiches = import.meta.glob<{ nom: string; dessin: DessinPnj }[]>('../donnees/zones/*/pnj.json', { eager: true, import: 'default' });
+  for (const o of [{}, { cadrage: 'entier' }] as const) for (const p of Object.values(fiches).flat()) { const c = portraitPnj(p.dessin, taille || 92, o); c.style.cssText += o.cadrage ? '' : ';border-radius:50%;background:#EADBBB'; montrer(c, p.nom); }
 } else await scene();
 if (n) mesures.msParVue = Math.round(somme / n * 10) / 10;
 Object.assign(window, { pret: true, mesures });

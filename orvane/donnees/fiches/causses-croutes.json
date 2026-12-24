@@ -1,0 +1,334 @@
+{
+  "zone": "causses-croutes",
+  "sousTitre": "Pierre sèche, pain sec, humour sec : pense à boire",
+  "arrivee": "Un soleil blanc, un vent qui sent le thym et la croûte chaude, des grillons à perte d'oreille. Derrière un muret, une petite étiquette remue. Une brebis la regarde. L'instant d'après, plus d'étiquette. Ni de brebis.",
+  "style": "plateau",
+  "flancs": "causses-croutes-calcaire",
+
+  "monstres": {
+    "brebis-cuit": {
+      "texte": "Rassise dehors, tendre dedans. Quand l'une s'émiette, les autres ramassent : dans le troupeau, on ne gâche rien.",
+      "repliques": ["Une pour toutes, toutes pour le thé !"],
+      "sorts": [
+        "3 cm : degats + pousse 1",
+        "S'émietter | 3 cm, soi, croix 1 sans-centre, allies, relance 2 : soin 0.7 | Elle se secoue : ses amies, sur les quatre cases voisines, grignotent les miettes et reprennent des Victuailles.",
+        "Bêle-mêle | 2 cm, soi, rond 3 sans-centre, allies, relance 3 : ramene 2 + +15 rideau 2t | Elle bêle, et tout le troupeau à trois cases se serre contre elle : 15 de Rideau de plus pendant deux tours."
+      ]
+    },
+    "herisson-saucisson": {
+      "texte": "Un jour, il s'est roulé dans le poivre, pour voir. Depuis, plus personne ne lui fait la bise.",
+      "repliques": ["À tes souhaits. Je prends de l'avance."],
+      "sorts": [
+        "Grain de poivre | 3 cm, 1-3 : degats | Une pichenette, jusqu'à trois cases, toujours dans le nez.",
+        "Qui s'y pique | 3 cm, soi, relance 3 : pose nappe croix 1 2t fin : degats 0.45 | Il dresse ses piquants sur les quatre cases voisines, pour deux tours. Qui y finit son tour se pique. Qui recule à temps, non.",
+        "Moulin à poivre | 3 cm, soi, rond 1 sans-centre, relance 2 : degats 0.5 + retire 1 cm | Il tourne sur lui-même : ses voisins prennent un coup, éternuent et perdent 1 CM.",
+        "En boule | 2 cm, 1-4 ligne, cible caseLibre, relance 2 : bond | Il roule tout droit, jusqu'à quatre cases, et s'arrête juste à côté de toi. Exprès."
+      ]
+    },
+    "fougasse-fugace": {
+      "texte": "Tu tends la main, elle n'est plus là. Il ne reste qu'une odeur d'olive et un trou. Le trou aussi est à elle.",
+      "repliques": ["Tu m'as vue ? Non. Tu crois."],
+      "sorts": [
+        "Coup de mie | 3 cm : degats | Une claque toute molle, qui arrive toujours d'où tu ne regardais pas.",
+        "Ni vue ni mangée | 3 cm, soi, relance 3 : derobe 2t + renforce coup-de-mie 60% 2t x1 | Elle disparaît jusqu'à son prochain coup. S'il vient au tour suivant, il fera 60 % de dégâts en plus.",
+        "Mie-rage | 2 cm, 1-4, cible ennemi, relance 2 : echange | Tu la voyais là ? Elle est ici, et toi, là-bas : vous échangez vos places.",
+        "Courant d'air | 1 cm, 1-3 sans-vue, relance 2 : bond | Elle passe au travers d'un muret, et ressort de l'autre côté, à trois cases au plus."
+      ]
+    },
+    "grillon-pain": {
+      "texte": "Il chante tout l'été, et quand il a fini de chanter, ça saute. Les voisins ont toujours du pain grillé. Ils dorment très mal.",
+      "repliques": ["Bien dorée, ta tartine ? Trop tard."],
+      "sorts": [
+        "Ça saute ! | 3 cm, 2-5 : degats + rebond x1 2 50% | Une tartine brûlante, de deux à cinq cases. Elle rebondit sur un voisin à deux cases, pour la moitié des dégâts.",
+        "Thermostat | 4 cm, soi, relance 3 : renforce ca-saute 100% 2t x1 | Il chauffe et il rougit : au tour suivant, sa première tartine fera deux fois plus mal. Tu as un tour pour te cacher.",
+        "Concert de l'été | 3 cm, soi, rond 2 sans-centre, relance 20 : silence 1t | Une seule fois par combat, il chante si fort qu'à deux cases on ne s'entend plus penser : rien que le Coup d'outil, pendant un tour."
+      ]
+    },
+    "dur-a-cuire": {
+      "texte": "Passé trois fois au four, et une fois à tabac. On s'est cassé des dents dessus : il les garde en souvenir.",
+      "repliques": ["Mords. Vas-y. Mords."],
+      "sorts": [
+        "Coup de miche | 3 cm : degats | Une miche en pleine figure, sans beurre et sans excuses.",
+        "Se prendre un pain | 2 cm, 1-4, cible allie, relance 2 : echange + bouclier 1 2t | Il échange sa place avec un ami en danger et lui laisse un bouclier pour deux tours. Devant toi, maintenant, c'est lui.",
+        "Distribution de pains | 4 cm, soi, rond 1 sans-centre, relance 2 : degats | Un pain à chaque voisin. Il a recompté : il y en a pour tout le monde.",
+        "Rassis et fier de l'être | 2 cm, soi, relance 3 : bouclier 1.2 2t + plante 2t | Il se tasse : un bouclier, et plus moyen de le pousser ni de l'attirer pendant deux tours."
+      ]
+    },
+    "bete-a-manger-du-foin": {
+      "texte": "Tout le pays a peur d'elle. Elle a peur de tout le pays. Alors elle hurle un bon coup, et elle retourne brouter.",
+      "repliques": ["GRRR ! … Pardon. C'était trop fort ?"],
+      "sorts": [
+        "Coup de patte | 3 cm : degats | Elle s'excuse avant, pendant et après.",
+        "Tout un foin | 3 cm, soi, rond 2 sans-centre, relance 3 : pousse 1 + aveugle 2 1t | Elle hurle, le foin vole : à deux cases, tout le monde recule d'une case et ne vise plus à plus de deux cases, pendant un tour.",
+        "Faim de loup | 3 cm, soi, relance 3 : pose nappe croix 1 3t debut : soin 0.6 | Elle étale son foin autour d'elle. Pendant deux tours, elle et ses amis reprennent des Victuailles s'ils y commencent leur tour. Pousse-la dehors.",
+        "Une aiguille là-dedans | 2 cm, 1-3, relance 2, plafond 2 : pose piege 3t : degats 0.9 | Elle cache une aiguille dans l'herbe, à trois cases au plus. Qui marche dessus la trouve tout de suite."
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "« Moins vingt, moins cinquante, moins soixante-dix ! » annoncent les pancartes. Ce ne sont pas des prix. C'est le nombre de marches.",
+    "titre": "Prix d'excellence",
+    "salles": [
+      "On y range les remises. Il y en a tant qu'il a fallu une remise pour les remises de la remise.",
+      "Tout doit disparaître. Les étagères sont parties, les murs suivent, et le plancher réfléchit.",
+      "Des queues partout. Les unes attendent leur tour, les autres attendent leur lézard."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "F2 coupDeMaitre1",
+    "pieces": {
+      "toque": "beret epi | On ne lui résiste pas. Même tout seul sur une chaise, il a du charme.",
+      "tablier": "cape epis | Pour les duels à la baguette. Celui qui perd apporte le beurre.",
+      "medaille": "medaille ruban | Pour un quignon défendu jusqu'à la dernière miette.",
+      "bague": "bague | Elle se porte au doigt. Ou sous le bras, le dimanche matin.",
+      "ceinture": "ceinture | Un cran avant le repas, trois après. Dans l'autre sens.",
+      "sabots": "sabots | Inusables. En cas de grande faim, compter trois heures de cuisson."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "C2 fauxFuyant1",
+    "coup": "Kata-strophe | Un seul geste, très lent, répété mille fois. Et du gruyère partout.",
+    "pieces": {
+      "toque": "chapeau ecailles | Un lézard posé sur la tête. Il ne sert à rien, mais qu'est-ce qu'il fait bien !",
+      "tablier": "tablier ecailles | Il fait la poussière tout seul, du moment qu'elle est au soleil.",
+      "medaille": "medaille epingle | Diplôme de sieste appliquée, mention « tiède des deux côtés ».",
+      "outil": "Une râpe à trente-six prises. La trente-septième, c'est la queue."
+    }
+  },
+  "compagnon": { "profil": "levure2 fauxFuyant1", "texte": "Il gonfle quand il est content. Le soir, il ne tient plus tout à fait dans ton sac." },
+
+  "objets": {
+    "toison-d-orge": "Un certain Jason l'a cherchée jusqu'au bout du monde. Elle était dans la soupe.",
+    "peau-de-saucisson": "À ne pas porter devant les yeux : on n'y voit plus rien, et ça donne faim.",
+    "trou-de-fougasse": "C'est ce qu'il y a de meilleur dedans. Range-le bien : un trou, ça se perd.",
+    "toast-a-porter": "Doré des deux côtés, coupé très près du corps. Taille unique : une tranche.",
+    "croute-terrestre": "Toute la cuisine repose dessus. Dessous, c'est encore chaud.",
+    "aiguille-dans-le-foin": "Tu l'as trouvée. C'était censé être impossible.",
+    "queue-de-promo": "Offre valable tant qu'elle remue.",
+    "grain-d-epeautre-fois": "Il était une fois un grain. Fin. C'est une toute petite histoire.",
+    "prunelle-de-mes-yeux": "Elle te suit du regard jusque dans la confiture.",
+    "sel-j-aime": "Le sel que j'aime est rose, il brille, et il ne répond pas à mes lettres.",
+    "branche-de-buis-cotte": "Elle casse net dès qu'on veut la beurrer.",
+    "cle-de-croute": "Sans elle, tout s'écroule. Avec du beurre aussi, mais c'est meilleur."
+  },
+  "nouveaux": [
+    "quete | Brin de causette | herbes #E2B84E #8F9C5C, brebis-cuit 60% | Du foin de conversation. On le mâche à deux, et les mots viennent tout seuls.",
+    "quete | Échelle à la meunière | branche #C98A3E #F0D29A | Huit barreaux farinés des deux côtés. On monte, on redescend, on en reprend.",
+    "pain | Talon d'Achille | Le bout du pain, le meilleur. Aucun n'est jamais arrivé jusqu'à la maison.",
+    "soupe | Soupe de Pierre | Un caillou, de l'eau, des légumes, du lard. À la fin, on retire le caillou : c'est tout le secret.",
+    "plat | Tripoux de mémoire | donne levure | Délicieux. La recette ? Quelle recette ?",
+    "outil ciseau | Ciseau de bon augure | S2 ouverture1 | Il coupe la laine, le pain et la parole. Causse-Toujours le regarde de travers.",
+    "medaille | Broche à rôtir | T2 victuailles1, allure broche | À épingler sur le cœur, puis à tourner doucement pendant trois heures."
+  ],
+
+  "pnj": {
+    "causse-toujours": {
+      "accueil": "Assieds-toi, j'en ai pour deux minutes. C'était l'hiver. Ou l'été. Enfin, il faisait un temps, et mon chien, qui s'appelait Brebis, à cause d'un malentendu…",
+      "libere": "Plus de lézard ! Il n'y a plus de lézard ! Je te l'ai dit hier ? C'est encore vrai. Et l'âne a épousé la barrière. Attends, j'y viens…",
+      "bavardages": [["Qui t'a dit « cause toujours » ?", ["Mon maître d'école, la première semaine. J'ai trouvé le conseil excellent.", "> Et lui ?", "Il a pris sa retraite. La deuxième semaine."]]],
+      "adieu": "(Partir sur la pointe des pieds.)"
+    },
+    "cass-dalle": {
+      "accueil": "Casse-dalle six étages. Un : tu l'attrapes à deux mains. Deux : tu préviens ta mâchoire. Trois : tu ne parles plus pendant une heure.",
+      "libere": "La fontaine de farine coule : j'ai ouvert un neuvième étage. Consigne : casque obligatoire, et personne ne mâche sous l'échafaudage.",
+      "bavardages": [["Tu n'as rien de plus petit ?", "Si. (Elle retire une feuille de salade.)"]],
+      "adieu": "Cinq : dire au revoir."
+    },
+    "ella-ladalle": {
+      "accueil": "Tu sens le pain. C'est toi, ou tu en as ? Réponds vite : j'ai la main qui part toute seule.",
+      "bavardages": [
+        ["Tu as toujours faim ?", "Non. Le mardi, j'ai soif."],
+        ["On voit loin, d'ici ?", ["Jusqu'au prochain repas. Et la nuit, il y a un éclair, là-bas. Toujours au même endroit.", "> Un éclair ?", "Au café, je dirais. J'attends qu'il s'approche."]]
+      ]
+    },
+    "alain-proviste": {
+      "accueil": "Ne te dérange pas pour moi, je ne fais que passer. … C'est une casserole que j'entends ?",
+      "libere": "On m'a invité ! Par écrit ! Avec mon nom dessus ! Je ne sais pas quoi mettre. D'habitude, je mets les pieds dans le plat.",
+      "bavardages": [["Tu ne préviens jamais ?", "Une fois. J'ai frappé, on m'a crié « Entrez ! », et j'ai eu si peur que je suis reparti."]],
+      "adieu": "À l'improviste, alors !"
+    },
+    "pierre-seche": {
+      "accueil": "C'est l'histoire d'un mur. (Il pose une pierre.) … Voilà.",
+      "libere": "J'ai ri, hier, à seize heures. Personne ne l'a vu. C'est très bien comme ça.",
+      "bavardages": [
+        ["Comment arrête-t-on ce lézard ?", "Au soleil, il reprend des forces. À l'ombre, non. Pousse-le derrière un mur, j'en ai mis partout. … Ce n'était pas pour lui. C'était pour ma sieste."],
+        ["Tes murs tiennent sans mortier ?", "Oui. Personne ne leur a dit qu'il en fallait."]
+      ]
+    },
+    "queue-perdue": {
+      "nom": "Une queue, toute seule", "titre": "en promotion, visiblement", "carte": "table-d-orientation", "dessin": "queue-leurre-leurre", "quand": "quete chapitre encours e2",
+      "accueil": "(Elle frétille.)"
+    },
+    "compagnon-du-tour": { "carte": "gite-et-le-couvert", "quand": "quete chapitre encours e3", "accueil": "Ne touche à rien ! C'est de la pierre sèche : ça ne tient que par politesse." },
+    "mere-fournil": {
+      "carte": "pain-sec-les-eaux", "quand": "quete chapitre faite",
+      "accueil": "Assieds-toi. Mange. On parlera après.",
+      "bavardages": [["C'est quoi, cette fève ?", [
+        "(Elle te tend une tartine. Elle attend.)", "> (Manger la tartine.)", "(Elle t'en tend une deuxième.)", "> (Manger la deuxième.)",
+        "Sous Orvane, une porte en forme de galette garde le premier four du monde. Il lui manque cinq fèves. Tu en as une. … Finis ta croûte."
+      ]]],
+      "adieu": "Merci pour les tartines."
+    },
+    "bete-timide": {
+      "nom": "La Bête du Causse Perdu", "titre": "terreur du pays, au foin", "carte": "causse-perdu", "dessin": "bete-a-manger-du-foin", "quand": "quete en-faire-tout-un-foin encours",
+      "accueil": "GRRR ! … C'était bien ? Je répète pour ce soir."
+    },
+    "toute-petite-table": {
+      "nom": "Une toute petite table", "titre": "mise pour deux", "carte": "faim-des-haricots", "dessin": "lapain-nain", "quand": "quete un-couvert-de-plus encours e2",
+      "accueil": "(Quelqu'un retient son souffle, juste dessous.)"
+    }
+  },
+
+  "chapitre": {
+    "offre": [
+      "Le soir, je compte mes brebis. Une, deux, et à la troisième, je pense à mon oncle, qui avait un âne. Un âne très bien, d'ailleurs…",
+      ">! (Lui couper la parole.) | Tu m'as coupé. Je reprends du début.", "> Et ensuite ?",
+      "Ensuite, l'âne tombe amoureux d'une barrière. Mon oncle lui parle, la barrière ne dit rien, il me manque trois brebis, et là, l'âne…",
+      "> Attends. Trois brebis ?",
+      "Parties une par une, au Plateau-Repas, derrière une étiquette qui remuait au bout d'une queue. Moi, je dis : il y a un lézard. Donc, l'âne…",
+      "> Je vais chercher tes brebis !", "> Finis d'abord l'histoire de l'âne."
+    ],
+    "encours": "Où en étais-je ? Ah oui. L'âne regarde la barrière, la barrière regarde ailleurs, et… Dis, tu ne devais pas t'occuper d'un lézard, toi ?",
+    "etapes": [
+      { "faire": "tuer brebis-cuit x3" },
+      { "faire": "parler queue-perdue",
+        "dit": [
+          "(Sur la grande table, la fourchette, le couteau et le vent montrent le même endroit : la Grande Lézarde. Devant, une queue de lézard frétille toute seule. Au bout, une étiquette : « −50 % ».)",
+          ">! (La frapper.) | (Elle frétille deux fois plus. Très loin, quelqu'un soupire d'aise.)", "> (L'ignorer.)",
+          "(Elle frétille. Tu admires la vue. Elle frétille mieux. Tu admires encore. Elle finit par sécher sur place, vexée comme une biscotte.)",
+          "> (Suivre la fourchette.)"
+        ] },
+      { "faire": "parler compagnon-du-tour",
+        "dit": [
+          "(Un beau muret tout rond, sans une faute. Une voix sort du milieu.) J'ai presque fini ! Il ne me manque que la sortie.",
+          "> Qui t'a appris ?",
+          "Causse-Toujours. Il m'a tout expliqué. J'ai dû partir un peu avant la fin.",
+          ">! (Pousser le muret.) | (Il pousse de l'autre côté, pour t'aider. Rien ne bouge. C'est du très beau travail.)", "> (Retirer une pierre.)",
+          "Ah, de l'air ! Tu sais qu'un lézard est passé ? J'ai crié : rien. J'ai jeté ma chaussure : rien. Et puis l'ombre du mur l'a touché. Il a bâillé, et il a fait demi-tour.",
+          "> C'est l'ombre qui le ralentit !",
+          "Pousse-le derrière un muret, et vise la tête. La queue, c'est de la réclame. Moi, je file en Hauts-de-Cuisse. J'ai juré d'y apprendre à nager quand les poules auront des dents : je suis tranquille.",
+          "> (Lui rendre sa chaussure.)"
+        ] },
+      { "faire": "donjon" }
+    ],
+    "rendue": [
+      "(Pour une fois, il ne dit rien. Il soulève un torchon. Dessous, une part de galette fume encore.)",
+      "> Elle sort du four ?",
+      "Il y a mille ans, oui. Chez nous, on cause en mangeant, alors ça dure. C'est la dernière part, et elle est toujours tiède.",
+      "> (Croquer, tout doucement.)",
+      "(Quelque chose tinte contre ta dent : une petite flamme de porcelaine.) La Fève de la Flambée ! Elle attendait quelqu'un qui écoute une histoire jusqu'au bout.",
+      "> C'est fini, alors ?",
+      "C'est fini. (Il a l'air tout étonné.) C'est la première que je finis. Ça fait drôle. Ça fait… du silence.",
+      "> Et ensuite ?"
+    ]
+  },
+  "secondaires": [
+    {
+      "resume": "Ella Ladalle veut monter le plus grand casse-croûte du monde sur l'ongle du Pouce. Il lui faut du pain qui tienne debout, une échelle, et quelqu'un pour l'empêcher de commencer sans les autres.",
+      "offre": [
+        "> Que mesures-tu, là-haut ?",
+        "Le plus grand casse-croûte du monde ! Ici, sur l'ongle du Pouce. J'ai le sel, la vue, et ma serviette autour du cou depuis lundi.",
+        "> Il te manque le pain.",
+        "Du pain sur lequel on puisse marcher : deux Durs-à-cuire, une tranche chacun. Et une échelle, Cass en a une. Vite ! J'ai déjà mangé le plan.",
+        "> Je m'en occupe. Ne commence pas !", "> Pas aujourd'hui, je sors de table."
+      ],
+      "encours": "Je n'ai pas commencé. Je goûte, ce n'est pas pareil. … Dépêche-toi, je goûte vite.",
+      "etapes": [
+        { "faire": "tuer dur-a-cuire x2", "texte": "Obtenir une belle tranche de deux Durs-à-cuire. Ils ne la donnent pas : il faut insister." },
+        { "faire": "parler cass-dalle", "texte": "Demander à Cass Dalle son échelle, et lire le mode d'emploi jusqu'au bout.",
+          "dit": [
+            "L'échelle va avec le huit-étages. Un : tu la poses. Deux : tu montes. Trois : tu redescends, tu as oublié la moutarde.",
+            "> Et ensuite ?",
+            "Quatre : on partage. Montre-le bien à Ella, c'est l'étape qu'elle saute toujours.",
+            "> Je vais le souligner. {donner echelle-a-la-meuniere}"
+          ] },
+        { "faire": "rapporter echelle-a-la-meuniere a ella-ladalle", "texte": "Monter l'échelle à Sur-le-Pouce, et empêcher Ella de commencer sans les autres.",
+          "dit": [
+            "(Le casse-croûte a trois étages, un balcon, et il fait de l'ombre jusqu'au village. Ella ouvre la bouche.)",
+            "> Étape quatre !",
+            "… Attendre les AUTRES ? (Elle s'assoit sur ses mains.)",
+            "> (S'asseoir à côté d'elle.)",
+            "(Le village monte, chacun avec sa chaise. On tend à Ella la première bouchée. Elle la regarde longtemps, puis elle la donne à la plus petite.)",
+            "> Tu n'as plus faim ?",
+            "Si. Mais ça va. (Elle les regarde mâcher.) C'est drôle. Ça nourrit aussi.",
+            "> (Lui garder une part.)"
+          ] }
+      ]
+    },
+    {
+      "offre": [
+        "> Tu fermes déjà ?",
+        "Consignes du soir. Un : rentrer. Deux : fermer les volets. Trois : ne pas parler de la Bête.",
+        "> Quelle Bête ?",
+        "Trois ! … Bon. Elle hante le Causse Perdu. Elle a vidé trois granges, et elle n'a pas touché une brebis. Ça, ce n'est pas dans le mode d'emploi.",
+        "> Et si on lui demandait ?",
+        "Quatre : y aller avec du foin, les Brebis-cuit en ont plein la laine. Cinq : dire bonjour.",
+        "> Je prends le quatre et le cinq.", "> Je préfère le deux."
+      ],
+      "encours": "Rapport. Un : tu as tes deux bras ? Deux : tes deux jambes ? Trois : alors, la Bête ?",
+      "etapes": [
+        { "faire": "rapporter brin-de-causette x3 a bete-timide", "texte": "Prendre trois brins de causette aux Brebis-cuit, et faire la conversation à la Bête, au Causse Perdu, sous le parapluie ouvert.",
+          "attend": "GRRR ! … Tu n'as rien à mâcher ? Dommage. On aurait causé.",
+          "dit": [
+            "GRRR ! … Oh. C'est pour moi ? (Elle choisit un brin, et te rend les deux autres.) On cause mieux la bouche pleine.",
+            "> (Mâcher.)",
+            "C'est bon, hein ? La viande, je n'ai jamais pu. Les brebis me racontent leur journée. On ne mange pas quelqu'un qui te raconte sa journée.",
+            "> Et les trois granges ?",
+            "J'ai eu un petit creux. (Elle rougit jusqu'aux oreilles.) … Tu vas leur dire quoi, au village ?",
+            ">! Que tu es très gentille. | Oh non ! Ils viendraient tous me gratter la tête. C'est trop de monde.", "> Que tu es ABSOLUMENT terrible.",
+            "Merci. (Elle se redresse.) GRRR ! … Je peux aussi faire les yeux.",
+            "> Épouvantable. Bravo."
+          ] },
+        { "faire": "parler cass-dalle", "texte": "Rentrer au village, et tenir sa promesse devant Cass Dalle.",
+          "dit": [
+            "Alors ? Un : elle mord ? Deux : elle griffe ? Trois : elle hurle ?",
+            "> Elle est absolument terrible.",
+            "C'est bien ce que je pensais. (Elle ferme le volet. Elle le rouvre, pose dehors une énorme botte de foin, et le referme.) Quatre : on n'en parle pas.",
+            "> On ne parle pas de quoi ?"
+          ] }
+      ]
+    },
+    {
+      "offre": [
+        "> Tu attends quelqu'un ?",
+        "Non, et c'est bien le malheur. Je me suis invité à trois tables, ce soir, à la même heure. J'en ai fait une. Ma ceinture a démissionné.",
+        "> Et les deux autres ?",
+        "Pierre Sèche, à la Grande Lézarde, et une toute petite table, à la Faim des Haricots. Goûte à ma place ! Dis que j'ai eu un empêchement. Ma tante.",
+        "> Je m'invite pour toi.", "> J'ai un empêchement. Ma tante."
+      ],
+      "encours": "On ne fait pas attendre un dessert ! … Retiens bien le goût. Et la taille des assiettes.",
+      "etapes": [
+        { "faire": "parler pierre-seche", "texte": "À La Grande Lézarde, dîner chez Pierre Sèche à la place d'Alain. Y laisser le moins de dents possible.",
+          "dit": [
+            "Le dîner était à vingt heures. Il est vingt heures deux.",
+            "> Alain a eu un empêchement.",
+            "Sa tante. (Il pose quelque chose dans ton assiette. Ça fait un bruit de caillou.) Dessert.",
+            "> (Croquer, très prudemment.)",
+            "Ça, c'était un caillou. Le biscuit est à côté. … C'était une blague.",
+            "> Il y a une assiette de trop, non ?",
+            "La sienne. Tout le pays en met une, tous les soirs. Lui, il croit qu'il nous surprend. (Il pose une pierre.) Ne lui dis rien.",
+            "> Pas un mot."
+          ] },
+        { "faire": "parler toute-petite-table", "texte": "À La Faim des Haricots, trouver la toute petite table. Regarder par terre.",
+          "dit": [
+            "(Une feuille pour nappe. Deux cosses pour chaises. Trois miettes dans chaque assiette, bien rangées. Quelqu'un s'est donné du mal, et se cache.)",
+            ">! (Tout manger.) | (C'est très bon. Dans le terrier, on entend un tout petit soupir.)", "> (Manger une miette.) Je n'en peux plus !",
+            "(Deux oreilles sortent, dorées, un peu gonflées. Puis tout le lapain, tiède comme à la sortie du four. Il compte ce qui reste. Cinq ! Il n'en revient pas.)",
+            "> C'est pour toi.",
+            "(Il plie les cinq miettes dans la nappe, met la nappe sous son bras, et grimpe dans ton sac. Visiblement, tu as de bonnes manières.)",
+            "> Bien au chaud ? En route. {donner lapain-nain}"
+          ] },
+        { "faire": "parler alain-proviste", "texte": "Raconter à Alain les desserts qu'il n'a pas mangés. Et garder le secret de l'assiette.",
+          "dit": [
+            "Alors ? Où était le meilleur dessert ?",
+            ">! Chez Pierre Sèche. | Le biscuit, ou le caillou ? … Je n'ai jamais osé lui demander.", "> À la toute petite table.",
+            "Les petites tables, c'est là qu'on est le mieux : on se serre. (Il soupire.) Un jour, je préviendrai avant de venir. Juste pour voir leur tête.",
+            "> Surtout, ne change rien."
+          ] }
+      ]
+    }
+  ],
+  "succes": { "liberee": "Il n'y a plus de lézard", "bestiaire": "Chercher la petite bête", "cartes": "Le tour du plateau", "panoplie": "Tenue de casse-croûte exigée", "quetes": "Causse toujours, tu m'intéresses" }
+}

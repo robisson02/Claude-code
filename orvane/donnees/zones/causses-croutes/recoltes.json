@@ -1,0 +1,42 @@
+[
+  {
+    "id": "epeautre-fois",
+    "nom": "Épeautre-fois",
+    "metier": "moissonneur",
+    "niveau": 42,
+    "objet": "grain-d-epeautre-fois",
+    "dessin": "epeautre-fois",
+    "repousse": 260,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "prunellier-de-mes-yeux",
+    "nom": "Prunellier de mes yeux",
+    "metier": "cueilleur",
+    "niveau": 44,
+    "objet": "prunelle-de-mes-yeux",
+    "dessin": "prunellier-de-mes-yeux",
+    "repousse": 260,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "filon-de-sel-j-aime",
+    "nom": "Filon de sel-j'aime",
+    "metier": "saunier",
+    "niveau": 45,
+    "objet": "sel-j-aime",
+    "dessin": "filon-de-sel-j-aime",
+    "repousse": 260,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "buis-cotte",
+    "nom": "Buis-cotte",
+    "metier": "bucheron",
+    "niveau": 46,
+    "objet": "branche-de-buis-cotte",
+    "dessin": "buis-cotte",
+    "repousse": 260,
+    "quantite": [1, 3]
+  }
+]

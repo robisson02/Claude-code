@@ -1,0 +1,157 @@
+{
+  "id": "causses-croutes",
+  "nom": "Les Causses-Croûtes",
+  "sousTitre": "Pierre sèche, pain sec, humour sec : pense à boire",
+  "niveaux": [41, 47],
+  "bloc": [1, 1],
+  "biome": {
+    "palette": {
+      "dominante": "#D8CDB2",
+      "appui": "#8F9C5C",
+      "accent": "#C4472F",
+      "ciel": ["#3F8FD6", "#EAF2E8"],
+      "ombre": "#4B4A5E"
+    },
+    "sols": { "base": "causses-croutes-herbe", "secondaires": ["causses-croutes-calcaire"], "chemin": "causses-croutes-draille" },
+    "flancs": "causses-croutes-calcaire",
+    "decors": [
+      { "id": "causses-croutes-muret-de-pain-sec", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 0.9 },
+      { "id": "causses-croutes-dolmen", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.5 },
+      { "id": "causses-croutes-chene-hi-fi", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 2.1 },
+      { "id": "causses-croutes-thym-bre", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.35 },
+      { "id": "causses-croutes-chardons-ardents", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.5 },
+      { "id": "causses-croutes-hutte-a-pain", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.4 },
+      { "id": "causses-croutes-fontaine-de-farine", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.3 },
+      { "id": "causses-croutes-porte-pierrier", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.7 },
+      { "id": "causses-croutes-rocher-du-pouce", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.8 }
+    ],
+    "lumiere": { "jour": "#FFFAF0", "soir": "#FFD6A0", "nuit": "#93A4E2" },
+    "style": "plateau"
+  },
+  "cartes": [
+    {
+      "id": "causses-croutes.plateau-repas",
+      "nom": "Le Plateau-Repas",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["champs", "mur"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un plateau si plat que les brebis s'y servent toutes seules, sans même faire la queue."
+    },
+    {
+      "id": "causses-croutes.table-d-orientation",
+      "nom": "La Table d'Orientation",
+      "pos": [1, 0],
+      "role": "sauvage",
+      "traits": ["sommet", "rochers"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Quatre couverts, un par point cardinal : le nord à la fourchette, le sud au couteau, et le vent au service."
+    },
+    {
+      "id": "causses-croutes.gaufre-sans-fond",
+      "nom": "La Gaufre sans Fond",
+      "pos": [2, 0],
+      "role": "sauvage",
+      "traits": ["gouffre", "rochers"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Des trous bien carrés à perte de vue : on y jette une pierre, on tend l'oreille, et on attend toujours."
+    },
+    {
+      "id": "causses-croutes.pain-sec-les-eaux",
+      "nom": "Pain-Sec-les-Eaux",
+      "pos": [0, 1],
+      "role": "village",
+      "traits": ["place", "mur", "etals"],
+      "texte": "Une station thermale sans une goutte d'eau : on y prend des bains de farine et des cures de croûte."
+    },
+    {
+      "id": "causses-croutes.sur-le-pouce",
+      "nom": "Sur-le-Pouce",
+      "pos": [1, 1],
+      "role": "remarquable",
+      "traits": ["colline", "place"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Le rocher géant où l'on mange sur le pouce : la vue est belle, mais il ne faut pas être plus de trois sur l'ongle."
+    },
+    {
+      "id": "causses-croutes.causse-perdu",
+      "nom": "Le Causse Perdu",
+      "pos": [2, 1],
+      "role": "sauvage",
+      "traits": ["champs", "mur"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "Personne n'y croit, personne n'y va, et quelqu'un y a planté un parapluie ouvert, au cas où."
+    },
+    {
+      "id": "causses-croutes.gite-et-le-couvert",
+      "nom": "Le Gîte et le Couvert",
+      "pos": [0, 2],
+      "role": "sauvage",
+      "traits": ["ruines", "cour"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Une bergerie sans toit : le couvert est mis, et le gîte est à la belle étoile."
+    },
+    {
+      "id": "causses-croutes.faim-des-haricots",
+      "nom": "La Faim des Haricots",
+      "pos": [1, 2],
+      "role": "sauvage",
+      "traits": ["champs", "jardin"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Trois rangs de haricots si secs et si affamés qu'ils ont mangé leurs tuteurs."
+    },
+    {
+      "id": "causses-croutes.grande-lezarde",
+      "nom": "La Grande Lézarde",
+      "pos": [2, 2],
+      "role": "entree-donjon",
+      "traits": ["falaise-N", "rochers"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "Une fissure plein sud, toujours tiède : on y passe la tête pour voir, et on y reste pour la sieste."
+    }
+  ],
+  "passages": [],
+  "monstres": ["brebis-cuit", "herisson-saucisson", "fougasse-fugace", "grillon-pain", "dur-a-cuire"],
+  "rares": ["bete-a-manger-du-foin"],
+  "groupes": [
+    { "composition": ["herisson-saucisson", "fougasse-fugace", "grillon-pain"], "poids": 3 },
+    { "composition": ["brebis-cuit", "dur-a-cuire"], "poids": 3 },
+    { "composition": ["herisson-saucisson", "grillon-pain"], "poids": 3 },
+    { "composition": ["brebis-cuit", "fougasse-fugace"], "poids": 3 },
+    { "composition": ["herisson-saucisson", "dur-a-cuire"], "poids": 3 },
+    { "composition": ["fougasse-fugace", "grillon-pain", "grillon-pain"], "poids": 3 },
+    { "composition": ["brebis-cuit", "herisson-saucisson", "fougasse-fugace", "dur-a-cuire"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["brebis-cuit", "dur-a-cuire", "dur-a-cuire"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["brebis-cuit", "herisson-saucisson", "fougasse-fugace", "grillon-pain"], "poids": 3, "brigadeMin": 2 },
+    {
+      "composition": ["brebis-cuit", "herisson-saucisson", "fougasse-fugace", "grillon-pain", "dur-a-cuire"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["herisson-saucisson", "herisson-saucisson", "fougasse-fugace", "grillon-pain", "dur-a-cuire"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    { "composition": ["brebis-cuit", "brebis-cuit", "brebis-cuit", "grillon-pain", "dur-a-cuire"], "poids": 3, "brigadeMin": 4 },
+    {
+      "composition": ["herisson-saucisson", "fougasse-fugace", "fougasse-fugace", "fougasse-fugace", "grillon-pain", "dur-a-cuire"],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "epeautre-fois", "densite": 3 },
+    { "ressource": "prunellier-de-mes-yeux", "densite": 3 },
+    { "ressource": "filon-de-sel-j-aime", "densite": 3 },
+    { "ressource": "buis-cotte", "densite": 3 },
+    { "ressource": "champ-d-orge", "densite": 0.5 },
+    { "ressource": "touffe-de-thym", "densite": 0.5 },
+    { "ressource": "filon-de-fer-blanc", "densite": 0.5 },
+    { "ressource": "chene-a-rouleaux", "densite": 0.5 }
+  ],
+  "donjons": ["pierrier-des-prix-casses"],
+  "musique": "pays-paisible",
+  "texteArrivee": "Un soleil blanc, un vent qui sent le thym et la croûte chaude, des grillons à perte d'oreille. Derrière un muret, une petite étiquette remue. Une brebis la regarde. L'instant d'après, plus d'étiquette. Ni de brebis.",
+  "texteLiberee": "À Pain-Sec-les-Eaux, la fontaine coule de nouveau, une belle farine blanche à volonté, et les enfants s'y roulent avant d'aller se faire dorer au soleil. Causse-Toujours annonce à tout le monde qu'il n'y a « plus de lézard » ; il l'annonce encore le soir, et le lendemain aussi."
+}

@@ -37,13 +37,13 @@ export interface DessinArtisan {
 
 // --- Images -----------------------------------------------------------------------------------------------------------
 const images = new Map<string, Promise<unknown>>(), pretes = new Map<string, HTMLImageElement>();
+/** Charge une image et la décode à l'avance : le premier dessin ne fige pas l'écran. */
 function image(nom: string): Promise<unknown> {
   let p = images.get(nom);
-  if (!p) images.set(nom, (p = nom === 'habits' ? feuille(nom).then(i => { if (i) pretes.set(nom, i); else images.delete(nom); }) : new Promise<void>(fini => {
-    const i = new Image();
-    i.onload = () => { pretes.set(nom, i); fini(); };
-    i.onerror = () => { console.warn(`Image absente : ${nom}`); images.delete(nom); fini(); };
-    i.src = `./ressources/heros/${nom}.webp`;
+  if (!p) images.set(nom, (p = feuille(nom === 'habits' ? nom : `../heros/${nom}`).then(async i => {
+    if (!i) return images.delete(nom);
+    await i.decode().catch(() => undefined);
+    return pretes.set(nom, i);
   })));
   return p;
 }
@@ -71,7 +71,8 @@ const TUILE = 64;
 /** Recolore sur place : chaque zone prend la rampe de sa couleur, à la clarté de la base. m : trois rangées de masques. */
 function teindre(p: Uint8ClampedArray, m: Uint8ClampedArray, large: number, t: Teintes, cuir: readonly number[], motif: Motif | null): void {
   const n = p.length, parts = [0, 0, 0, 0, 0, 0, 0, 0], decale = [0, 1, 2, n, n + 1, n + 2, 2 * n, 2 * n + 1], zones = t.flatMap((x, z) => (x ? [z] : []));
-  const gain = [0, 0, 0, 0, 0, 0, ...cuir.map(c => (c ? .5 / c : 1))];
+  // le cuir garde ses couleurs dans la base : sa clarté est ramenée au ton moyen, ses reflets adoucis
+  const cuirs = cuir.map(c => Uint16Array.from({ length: 256 }, (_, L) => { const x = L / 255 / (c || .5); return Math.min(255, (x < 1 ? x / 2 : 1 - .5 / x) * 255 | 0) * 3; }));
   for (let i = 0, q = 0; i < n; i += 4, q++) {
     if (!p[i + 3]) continue;
     let s = 0;
@@ -82,7 +83,7 @@ function teindre(p: Uint8ClampedArray, m: Uint8ClampedArray, large: number, t: T
     for (const z of zones) {
       const w = parts[z]!; if (!w) continue;
       const T = t[z]!;
-      if (z > 5) { const j = Math.min(255, L * gain[z]! | 0) * 3; R2 += w * T[j]!; V2 += w * T[j + 1]!; B2 += w * T[j + 2]!; continue; }
+      if (z > 5) { const j = cuirs[z - 6]![L]!; R2 += w * T[j]!; V2 += w * T[j + 1]!; B2 += w * T[j + 2]!; continue; }
       const j = L * 3;
       let a = T[j]!, b = T[j + 1]!, c = T[j + 2]!;
       if (z === 2 && motif) {
@@ -322,33 +323,40 @@ function dessiner(a: ArtisanVu, dos: boolean, echelle: number): DessinArtisan | 
   if (mo && outil) poser(mo, outil.toile);
   if (capuche && !dos) poser(mc!, coiffe.toile);
   g.drawImage(nu, X, Y);
-  if (mc) poser(mc, devant!);
+  if (mc && !c?.dessus) poser(mc, devant!);              // vu de dos, un serre-tête ne dépasse pas de la tête : son ombre l'y a déjà posé
   if (vraieTete) { g.save(); g.translate(X, Y); g.beginPath(); contour(g, MECHES[vue]!, W, H); g.clip(); g.drawImage(vraieTete, 0, 0); g.restore(); }
   // le buste : on remonte et on élargit un peu pour garder le chapeau dans le cadre
-  const [bx, by, bc] = q.buste as [number, number, number], bas = (by + bc) / 100 * H, haut = coiffe && mc ? Math.max(cadre(mc, coiffe.w, coiffe.h)[1], (by - bc * .38) / 100 * H) : by / 100 * H, cote = bas - Math.min(haut, by / 100 * H);
+  const [bx, by, bc] = q.buste as [number, number, number], bas = (by + bc) / 100 * H, haut = coiffe && mc ? Math.max(cadre(mc, coiffe.w, coiffe.h)[1], (by - bc * .32) / 100 * H) : by / 100 * H, cote = bas - Math.min(haut, by / 100 * H);
   return { toile: sortie, corps: { x: X, y: Y, w: W, h: H }, pied: { x: q.pied[0]! * k, base: q.pied[1]! * k }, buste: { x: X + bx / 100 * W - cote / 2, y: Y + bas - cote, c: cote } };
 }
 
-const reserve = new Map<string, DessinArtisan>(), RESERVE_MAX = 40;
-const cleDe = (a: ArtisanVu, dos: boolean, echelle: number): string => `${signature(a)}|${dos ? 1 : 0}|${echelle}`;
-let file: Promise<unknown> = Promise.resolve();
+const reserve = new Map<string, DessinArtisan>(), RESERVE_MAX = 40, PAUSE = 40;
+let file: Promise<unknown> = Promise.resolve(), dernier = -PAUSE;
 
 export interface OptionsDessin { dos?: boolean; /** 1 : pleine finesse (portraits) ; 0,62 : celle du jeu ; jusqu'à 1,5 pour les très grands portraits. */ echelle?: number }
-/** Le dessin s'il est déjà en réserve ou si ses images sont chargées, sinon null : pour afficher sans clignoter. */
-export function dessinPret(a: ArtisanVu, o: OptionsDessin = {}): DessinArtisan | null {
-  const dos = !!o.dos, k = o.echelle ?? 1, cle = cleDe(a, dos, k), d = reserve.get(cle) ?? dessiner(a, dos, k);
+function garder(a: ArtisanVu, { dos = false, echelle = 1 }: OptionsDessin, calculer: boolean): DessinArtisan | null {
+  const cle = `${signature(a)}|${dos}|${echelle}`, d = reserve.get(cle) ?? (calculer ? dessiner(a, dos, echelle) : null);
   if (!d) return null;
   reserve.delete(cle); reserve.set(cle, d);
   if (reserve.size > RESERVE_MAX) reserve.delete(reserve.keys().next().value!);
   return d;
 }
+/** Le dessin tout de suite, pour afficher sans clignoter : s'il est en réserve, ou si ses images sont là et qu'on n'en demande pas
+ *  plusieurs d'affilée (une page de portraits ne fige pas l'écran). Sinon null : passer par `dessinerArtisan`. */
+export function dessinPret(a: ArtisanVu, o: OptionsDessin = {}): DessinArtisan | null {
+  const libre = performance.now() - dernier > PAUSE, d = garder(a, o, libre);
+  if (libre) dernier = performance.now();
+  return d;
+}
 /** Dessine un artisan (un seul à la fois, en rendant la main entre deux). Null si ses peintures manquent. */
 export function dessinerArtisan(a: ArtisanVu, o: OptionsDessin = {}): Promise<DessinArtisan | null> {
   const suite = file.then(async () => {
+    const deja = garder(a, o, false);
+    if (deja) return deja;
     const t = tenueDe(a);
     await Promise.all([...imagesDe(classeSure(a.classe), a.apparence.sexe === 'f' ? 'f' : 'h'), ...(t.toque || t.outil ? ['habits'] : [])].map(image));
-    if (!reserve.has(cleDe(a, !!o.dos, o.echelle ?? 1))) await new Promise(f => setTimeout(f));
-    return dessinPret(a, o);
+    await new Promise(f => setTimeout(f));
+    return garder(a, o, true);
   });
   file = suite.catch(() => null);
   return suite;

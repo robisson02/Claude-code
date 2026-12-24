@@ -30,7 +30,9 @@ function choisirCible(v: Savoir): Acteur | null {
 /** La case où finir son tour, ou null s'il vaut mieux rester. */
 export function finDeTour(v: Savoir): Case | null {
   const { c, etat, largeur: L, k } = v;
-  if (c.pas <= 0 || c.comportement === 'immobile' || etatDe(c, 'enracine') || !v.ennemis.length) return null;
+  if (c.pas <= 0 || c.comportement === 'immobile' || etatDe(c, 'enracine')) return null;
+  // Plus un ennemi en vue (un boss sous terre) : il quitte au moins les cases dangereuses.
+  if (!v.ennemis.length) return caseSure(v);
   if (versCible.length !== v.marche.length) versCible = new Int16Array(v.marche.length);
   const colle = c.comportement === 'colle', regle = v.regle, deja = c.interne.tour.pasMarches;
   // Au contact, il y reste, sauf si la case est dangereuse ou si la Commande l'interdit.
@@ -69,6 +71,16 @@ export function finDeTour(v: Savoir): Case | null {
     if (regle === 'plan-de-travail' && deja + p.cout > 1) continue;
     const s = noter(p.x, p.y, p.cout);
     if (s > best) { best = s; choix = [p.x, p.y]; }
+  }
+  return choix;
+}
+/** Sans ennemi en vue, la case atteignable la moins dangereuse ; null si la sienne l'est déjà. */
+function caseSure(v: Savoir): Case | null {
+  const { c, largeur: L } = v, prix = (x: number, y: number) => v.sol[y * L + x]!;
+  let best = prix(c.case![0], c.case![1]), choix: Case | null = null, pas = 0;
+  for (const p of planifier(v.etat, c).values()) {
+    const s = prix(p.x, p.y);
+    if (s < best || (s === best && choix && p.cout < pas)) { best = s; choix = [p.x, p.y]; pas = p.cout; }
   }
   return choix;
 }

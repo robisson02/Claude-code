@@ -1,0 +1,28 @@
+{
+  "boss": {
+    "element": "T", "faible": "S", "famille": "taupe", "victuailles": 6, "degats": 3.4, "cm": 9, "pas": 4, "ouverture": 1.2, "rideau": 1.5, "fauxFuyant": 1,
+    "conservation": { "T": 20, "S": -15 },
+    "texte": "Elle range tout ce qui dépasse : les miettes, les racines et les clients. Chez elle, une étagère de travers est une affaire d'État.",
+    "repliques": ["Rien ne dépasse. Sauf toi.", "Attention à la marche… et à la taupe.", "Prix nets, sol net, conscience nette."],
+    "sorts": [
+      "Coup de cutter | 3 cm : degats 1 | Elle ouvre les cartons comme les artisans : d'un geste net, en suivant les pointillés.",
+      "Jet de mottes | 3 cm, 2-5, 1 par tour : degats 0.75 | Elle ne jette rien. Elle « redistribue la terre », dit-elle.",
+      "Frais d'excavation | 2 cm, soi, relance 3 : +30% degats 3t + bouclier 1.2 3t | Elle ajoute des frais sur l'addition. Prix nets les effacera avec le reste."
+    ],
+    "gardes": [["jambon-dissant", [0, 1, 1, 2]], ["rosette-roquette", [0, 0, 1, 2]]],
+    "phases": [
+      ["Ouverture des galeries", "Elle a creusé toute la salle !", "Elle plonge toutes les trois manches. Tiens-toi sur la taupinière qui tremble : elle s'y cogne, et c'est elle qui voit des étoiles."],
+      ["Tout doit rentrer", "À moitié vidée, elle creuse deux fois plus fort !", "Sa sortie frappe maintenant à deux cases. En remontant, elle efface toujours les bonus, les boucliers et les états, les tiens comme les siens."]
+    ],
+    "conseils": [
+      "Elle plonge aux manches 2, 5, 8 et ainsi de suite. Finis ton tour d'avant tout près d'une taupinière libre.",
+      "N'importe qui peut boucher une taupinière : toi, un Commis, ou même un monstre poussé dessus.",
+      "Pose tes bonus juste après Prix nets : ils tiendront deux manches au lieu d'une."
+    ],
+    "defis": [
+      "mecanique jamais-deux-fois",
+      "mecanique rien-qui-depasse",
+      "Les pieds sur terre | Boucher trois taupinières avec ses pieds dans le même combat. | mecanique pieds-sur-terre"
+    ]
+  }
+}

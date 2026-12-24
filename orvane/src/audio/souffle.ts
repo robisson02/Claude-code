@@ -3,8 +3,8 @@
 
 /** Durée d'une tranche, en millisecondes. */
 const TRANCHE = 4;
-/** Échantillons traités d'une traite dans un long calcul. */
-const PAQUET = 8192;
+/** Échantillons traités d'une traite dans un long calcul : peu, car un calcul tout neuf tourne d'abord dix fois plus lentement. */
+export const PAQUET = 4096;
 
 /** Attend le prochain creux ; renvoie l'instant où il faudra rendre la main. */
 const creux = (presse: boolean): Promise<number> => new Promise(ok => {

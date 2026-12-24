@@ -20,14 +20,14 @@ export class Regie {
   readonly budget: Budget;
   /** Arrêtée, elle n'avance plus que par `avancer` (pages d'essai). */
   figee = false;
-  private t = 0;
+  private t = 0; private finie = false;
   private actes: Acte[] = [];
   private readonly tic = (_t: number, dt: number): void => { if (!this.figee) this.avancer(Math.min(dt, 60) * this.vue.vitesse); };
 
   constructor(readonly vue: VueCarte, readonly reduit: boolean) {
     const q = reduit ? 'basse' : vue.options.qualite;
     this.budget = { max: PLACES[q], n: 0, finesse: FINESSE[q] };
-    this.sol = new Nuee(vue.scene, RANG_SOL, this.budget, 2); this.air = new Nuee(vue.scene, RANG_AIR, this.budget, q === 'basse' ? 6 : 12);
+    this.sol = new Nuee(vue.scene, RANG_SOL, this.budget, 0, 6); this.air = new Nuee(vue.scene, RANG_AIR, this.budget, q === 'basse' ? 6 : 12, 12);
     this.lueurs = lueursDe(vue);
     vue.suite.add(this.tic);
   }
@@ -45,10 +45,11 @@ export class Regie {
     const [r, v, b] = this.lueurs.ambiance;
     for (const n of [this.sol, this.air]) { n.ambiance[0] = r; n.ambiance[1] = v; n.ambiance[2] = b; n.avancer(dt); }
   }
-  acte(retard: number, duree: number, image: Acte['image'], fin: Acte['fin'] = null): void { this.actes.push({ debut: this.t + retard, duree, image, fin }); }
+  acte(retard: number, duree: number, image: Acte['image'], fin: Acte['fin'] = null): void { if (!this.finie) this.actes.push({ debut: this.t + retard, duree, image, fin }); }
   puis(retard: number, f: () => void): void { this.acte(retard, 0, null, f); }
   /** Se tient au bout de `ms` d'effet ; et quoi qu'il arrive (jeu en pause, vue fermée), un combat ne reste jamais suspendu. */
   attendre(ms: number): Promise<void> {
+    if (this.finie) return Promise.resolve();
     return new Promise(tenu => { const secours = this.figee ? 0 : setTimeout(tenu, ms * 3 + 1500); this.acte(0, ms, null, () => { clearTimeout(secours); tenu(); }); });
   }
 
@@ -69,5 +70,5 @@ export class Regie {
 
   /** Oublie ce qui est en cours ; ce que l'on attendait est tenu pour fait. */
   vider(): void { const a = this.actes; this.actes = []; for (const q of a) q.fin?.(); this.actes = []; this.sol.vider(); this.air.vider(); }
-  detruire(): void { this.vue.suite.delete(this.tic); this.vider(); this.sol.detruire(); this.air.detruire(); }
+  detruire(): void { if (this.finie) return; this.vue.suite.delete(this.tic); this.vider(); this.finie = true; this.sol.detruire(); this.air.detruire(); }
 }

@@ -1,0 +1,922 @@
+[
+  {
+    "id": "il-y-a-un-lezard.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Sur la grande table, la fourchette, le couteau et le vent montrent le même endroit : la Grande Lézarde. Devant, une queue de lézard frétille toute seule. Au bout, une étiquette : « −50 % ».)",
+        "reponses": [{ "texte": "(La frapper.)", "vers": "dit-non-1" }, { "texte": "(L'ignorer.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Elle frétille. Tu admires la vue. Elle frétille mieux. Tu admires encore. Elle finit par sécher sur place, vexée comme une biscotte.)",
+        "reponses": [{ "texte": "(Suivre la fourchette.)" }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Elle frétille deux fois plus. Très loin, quelqu'un soupire d'aise.)",
+        "reponses": [{ "texte": "Voyons…", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "il-y-a-un-lezard.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Un beau muret tout rond, sans une faute. Une voix sort du milieu.) J'ai presque fini ! Il ne me manque que la sortie.",
+        "reponses": [{ "texte": "Qui t'a appris ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Causse-Toujours. Il m'a tout expliqué. J'ai dû partir un peu avant la fin.",
+        "reponses": [
+          { "texte": "(Pousser le muret.)", "vers": "dit-2-non-1" },
+          { "texte": "(Retirer une pierre.)", "vers": "dit-3" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Ah, de l'air ! Tu sais qu'un lézard est passé ? J'ai crié : rien. J'ai jeté ma chaussure : rien. Et puis l'ombre du mur l'a touché. Il a bâillé, et il a fait demi-tour.",
+        "reponses": [{ "texte": "C'est l'ombre qui le ralentit !", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Pousse-le derrière un muret, et vise la tête. La queue, c'est de la réclame. Moi, je file en Hauts-de-Cuisse. J'ai juré d'y apprendre à nager quand les poules auront des dents : je suis tranquille.",
+        "reponses": [{ "texte": "(Lui rendre sa chaussure.)" }]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "(Il pousse de l'autre côté, pour t'aider. Rien ne bouge. C'est du très beau travail.)",
+        "reponses": [{ "texte": "Je réessaie.", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "il-y-a-un-lezard.e5",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Pour une fois, il ne dit rien. Il soulève un torchon. Dessous, une part de galette fume encore.)",
+        "reponses": [{ "texte": "Elle sort du four ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Il y a mille ans, oui. Chez nous, on cause en mangeant, alors ça dure. C'est la dernière part, et elle est toujours tiède.",
+        "reponses": [{ "texte": "(Croquer, tout doucement.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Quelque chose tinte contre ta dent : une petite flamme de porcelaine.) La Fève de la Flambée ! Elle attendait quelqu'un qui écoute une histoire jusqu'au bout.",
+        "reponses": [{ "texte": "C'est fini, alors ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "C'est fini. (Il a l'air tout étonné.) C'est la première que je finis. Ça fait drôle. Ça fait… du silence.",
+        "reponses": [{ "texte": "Et ensuite ?", "actions": [{ "type": "terminer-quete", "quete": "il-y-a-un-lezard" }] }]
+      }
+    ]
+  },
+  {
+    "id": "elle-a-la-dalle.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "L'échelle va avec le huit-étages. Un : tu la poses. Deux : tu montes. Trois : tu redescends, tu as oublié la moutarde.",
+        "reponses": [{ "texte": "Et ensuite ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Quatre : on partage. Montre-le bien à Ella, c'est l'étape qu'elle saute toujours.",
+        "reponses": [
+          { "texte": "Je vais le souligner.", "actions": [{ "type": "donner", "objet": "echelle-a-la-meuniere", "n": 1 }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elle-a-la-dalle.e3",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "echelle-a-la-meuniere" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Le casse-croûte a trois étages, un balcon, et il fait de l'ombre jusqu'au village. Ella ouvre la bouche.)",
+        "reponses": [{ "texte": "Étape quatre !", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "… Attendre les AUTRES ? (Elle s'assoit sur ses mains.)",
+        "reponses": [{ "texte": "(S'asseoir à côté d'elle.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Le village monte, chacun avec sa chaise. On tend à Ella la première bouchée. Elle la regarde longtemps, puis elle la donne à la plus petite.)",
+        "reponses": [{ "texte": "Tu n'as plus faim ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Si. Mais ça va. (Elle les regarde mâcher.) C'est drôle. Ça nourrit aussi.",
+        "reponses": [{ "texte": "(Lui garder une part.)", "actions": [{ "type": "terminer-quete", "quete": "elle-a-la-dalle" }] }]
+      },
+      {
+        "id": "attend",
+        "texte": "Je n'ai pas commencé. Je goûte, ce n'est pas pareil. … Dépêche-toi, je goûte vite.",
+        "reponses": [{ "texte": "Encore un peu de patience." }]
+      }
+    ]
+  },
+  {
+    "id": "en-faire-tout-un-foin.e1",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "brin-de-causette", "n": 3 } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "GRRR ! … Oh. C'est pour moi ? (Elle choisit un brin, et te rend les deux autres.) On cause mieux la bouche pleine.",
+        "reponses": [{ "texte": "(Mâcher.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "C'est bon, hein ? La viande, je n'ai jamais pu. Les brebis me racontent leur journée. On ne mange pas quelqu'un qui te raconte sa journée.",
+        "reponses": [{ "texte": "Et les trois granges ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "J'ai eu un petit creux. (Elle rougit jusqu'aux oreilles.) … Tu vas leur dire quoi, au village ?",
+        "reponses": [
+          { "texte": "Que tu es très gentille.", "vers": "dit-3-non-1" },
+          { "texte": "Que tu es ABSOLUMENT terrible.", "vers": "dit-4" }
+        ]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Merci. (Elle se redresse.) GRRR ! … Je peux aussi faire les yeux.",
+        "reponses": [{ "texte": "Épouvantable. Bravo." }]
+      },
+      {
+        "id": "dit-3-non-1",
+        "texte": "Oh non ! Ils viendraient tous me gratter la tête. C'est trop de monde.",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit-3" }]
+      },
+      {
+        "id": "attend",
+        "texte": "GRRR ! … Tu n'as rien à mâcher ? Dommage. On aurait causé.",
+        "reponses": [{ "texte": "Je m'en occupe." }]
+      }
+    ]
+  },
+  {
+    "id": "en-faire-tout-un-foin.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Alors ? Un : elle mord ? Deux : elle griffe ? Trois : elle hurle ?",
+        "reponses": [{ "texte": "Elle est absolument terrible.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "C'est bien ce que je pensais. (Elle ferme le volet. Elle le rouvre, pose dehors une énorme botte de foin, et le referme.) Quatre : on n'en parle pas.",
+        "reponses": [
+          { "texte": "On ne parle pas de quoi ?", "actions": [{ "type": "terminer-quete", "quete": "en-faire-tout-un-foin" }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "un-couvert-de-plus.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Le dîner était à vingt heures. Il est vingt heures deux.",
+        "reponses": [{ "texte": "Alain a eu un empêchement.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Sa tante. (Il pose quelque chose dans ton assiette. Ça fait un bruit de caillou.) Dessert.",
+        "reponses": [{ "texte": "(Croquer, très prudemment.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Ça, c'était un caillou. Le biscuit est à côté. … C'était une blague.",
+        "reponses": [{ "texte": "Il y a une assiette de trop, non ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "La sienne. Tout le pays en met une, tous les soirs. Lui, il croit qu'il nous surprend. (Il pose une pierre.) Ne lui dis rien.",
+        "reponses": [{ "texte": "Pas un mot." }]
+      }
+    ]
+  },
+  {
+    "id": "un-couvert-de-plus.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Une feuille pour nappe. Deux cosses pour chaises. Trois miettes dans chaque assiette, bien rangées. Quelqu'un s'est donné du mal, et se cache.)",
+        "reponses": [
+          { "texte": "(Tout manger.)", "vers": "dit-non-1" },
+          { "texte": "(Manger une miette.) Je n'en peux plus !", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Deux oreilles sortent, dorées, un peu gonflées. Puis tout le lapain, tiède comme à la sortie du four. Il compte ce qui reste. Cinq ! Il n'en revient pas.)",
+        "reponses": [{ "texte": "C'est pour toi.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il plie les cinq miettes dans la nappe, met la nappe sous son bras, et grimpe dans ton sac. Visiblement, tu as de bonnes manières.)",
+        "reponses": [{ "texte": "Bien au chaud ? En route.", "actions": [{ "type": "donner", "objet": "lapain-nain", "n": 1 }] }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(C'est très bon. Dans le terrier, on entend un tout petit soupir.)",
+        "reponses": [{ "texte": "Je réessaie.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "un-couvert-de-plus.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Alors ? Où était le meilleur dessert ?",
+        "reponses": [
+          { "texte": "Chez Pierre Sèche.", "vers": "dit-non-1" },
+          { "texte": "À la toute petite table.", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Les petites tables, c'est là qu'on est le mieux : on se serre. (Il soupire.) Un jour, je préviendrai avant de venir. Juste pour voir leur tête.",
+        "reponses": [
+          { "texte": "Surtout, ne change rien.", "actions": [{ "type": "terminer-quete", "quete": "un-couvert-de-plus" }] }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "Le biscuit, ou le caillou ? … Je n'ai jamais osé lui demander.",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "causse-toujours.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "causses-croutes" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Le soir, je compte mes brebis. Une, deux, et à la troisième, je pense à mon oncle, qui avait un âne. Un âne très bien, d'ailleurs…",
+        "reponses": [{ "texte": "(Lui couper la parole.)", "vers": "offre-non-1" }, { "texte": "Et ensuite ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Ensuite, l'âne tombe amoureux d'une barrière. Mon oncle lui parle, la barrière ne dit rien, il me manque trois brebis, et là, l'âne…",
+        "reponses": [{ "texte": "Attends. Trois brebis ?", "vers": "offre-3" }]
+      },
+      {
+        "id": "offre-3",
+        "texte": "Parties une par une, au Plateau-Repas, derrière une étiquette qui remuait au bout d'une queue. Moi, je dis : il y a un lézard. Donc, l'âne…",
+        "reponses": [
+          { "texte": "Je vais chercher tes brebis !", "actions": [{ "type": "accepter-quete", "quete": "il-y-a-un-lezard" }] },
+          { "texte": "Finis d'abord l'histoire de l'âne." }
+        ]
+      },
+      {
+        "id": "offre-non-1",
+        "texte": "Tu m'as coupé. Je reprends du début.",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "offre" }]
+      },
+      {
+        "id": "plus-tard",
+        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Privés de désert » (Les Sablés-d'Olonne). Et reviens au moins au niveau 38.",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Mon maître d'école, la première semaine. J'ai trouvé le conseil excellent.",
+        "reponses": [{ "texte": "Et lui ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Il a pris sa retraite. La deuxième semaine.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Partir sur la pointe des pieds.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Je peux aider ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "jamais" },
+                { "type": "niveau", "min": 38 },
+                { "type": "quete", "quete": "prives-de-desert", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Je peux aider ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "jamais" },
+                {
+                  "type": "non",
+                  "condition": {
+                    "type": "et",
+                    "conditions": [
+                      { "type": "niveau", "min": 38 },
+                      { "type": "quete", "quete": "prives-de-desert", "etat": "faite" }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          { "texte": "Qui t'a dit « cause toujours » ?", "vers": "bavardage-1" },
+          { "texte": "(Partir sur la pointe des pieds.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Où en étais-je ? Ah oui. L'âne regarde la barrière, la barrière regarde ailleurs, et… Dis, tu ne devais pas t'occuper d'un lézard, toi ?",
+        "reponses": [
+          { "texte": "Qui t'a dit « cause toujours » ?", "vers": "bavardage-1" },
+          { "texte": "(Partir sur la pointe des pieds.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Plus de lézard ! Il n'y a plus de lézard ! Je te l'ai dit hier ? C'est encore vrai. Et l'âne a épousé la barrière. Attends, j'y viens…",
+        "reponses": [
+          {
+            "texte": "Je peux aider ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "jamais" },
+                { "type": "niveau", "min": 38 },
+                { "type": "quete", "quete": "prives-de-desert", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Je peux aider ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "jamais" },
+                {
+                  "type": "non",
+                  "condition": {
+                    "type": "et",
+                    "conditions": [
+                      { "type": "niveau", "min": 38 },
+                      { "type": "quete", "quete": "prives-de-desert", "etat": "faite" }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          { "texte": "Qui t'a dit « cause toujours » ?", "vers": "bavardage-1" },
+          { "texte": "(Partir sur la pointe des pieds.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Assieds-toi, j'en ai pour deux minutes. C'était l'hiver. Ou l'été. Enfin, il faisait un temps, et mon chien, qui s'appelait Brebis, à cause d'un malentendu…",
+        "reponses": [
+          {
+            "texte": "Je peux aider ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "jamais" },
+                { "type": "niveau", "min": 38 },
+                { "type": "quete", "quete": "prives-de-desert", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Je peux aider ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "jamais" },
+                {
+                  "type": "non",
+                  "condition": {
+                    "type": "et",
+                    "conditions": [
+                      { "type": "niveau", "min": 38 },
+                      { "type": "quete", "quete": "prives-de-desert", "etat": "faite" }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          { "texte": "Qui t'a dit « cause toujours » ?", "vers": "bavardage-1" },
+          { "texte": "(Partir sur la pointe des pieds.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cass-dalle.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "en-faire-tout-un-foin", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "causses-croutes" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Consignes du soir. Un : rentrer. Deux : fermer les volets. Trois : ne pas parler de la Bête.",
+        "reponses": [{ "texte": "Quelle Bête ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Trois ! … Bon. Elle hante le Causse Perdu. Elle a vidé trois granges, et elle n'a pas touché une brebis. Ça, ce n'est pas dans le mode d'emploi.",
+        "reponses": [{ "texte": "Et si on lui demandait ?", "vers": "offre-3" }]
+      },
+      {
+        "id": "offre-3",
+        "texte": "Quatre : y aller avec du foin, les Brebis-cuit en ont plein la laine. Cinq : dire bonjour.",
+        "reponses": [
+          {
+            "texte": "Je prends le quatre et le cinq.",
+            "actions": [{ "type": "accepter-quete", "quete": "en-faire-tout-un-foin" }]
+          },
+          { "texte": "Je préfère le deux." }
+        ]
+      },
+      {
+        "id": "plus-tard",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 41, on en reparlera.",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Si. (Elle retire une feuille de salade.)",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Cinq : dire au revoir." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Tu fermes déjà ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "en-faire-tout-un-foin", "etat": "jamais" },
+                { "type": "niveau", "min": 41 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu fermes déjà ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "en-faire-tout-un-foin", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 41 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "causses-croutes.etal" }] },
+          { "texte": "Tu n'as rien de plus petit ?", "vers": "bavardage-1" },
+          { "texte": "Cinq : dire au revoir." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Rapport. Un : tu as tes deux bras ? Deux : tes deux jambes ? Trois : alors, la Bête ?",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "causses-croutes.etal" }] },
+          { "texte": "Tu n'as rien de plus petit ?", "vers": "bavardage-1" },
+          { "texte": "Cinq : dire au revoir." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "La fontaine de farine coule : j'ai ouvert un neuvième étage. Consigne : casque obligatoire, et personne ne mâche sous l'échafaudage.",
+        "reponses": [
+          {
+            "texte": "Tu fermes déjà ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "en-faire-tout-un-foin", "etat": "jamais" },
+                { "type": "niveau", "min": 41 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu fermes déjà ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "en-faire-tout-un-foin", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 41 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "causses-croutes.etal" }] },
+          { "texte": "Tu n'as rien de plus petit ?", "vers": "bavardage-1" },
+          { "texte": "Cinq : dire au revoir." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Casse-dalle six étages. Un : tu l'attrapes à deux mains. Deux : tu préviens ta mâchoire. Trois : tu ne parles plus pendant une heure.",
+        "reponses": [
+          {
+            "texte": "Tu fermes déjà ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "en-faire-tout-un-foin", "etat": "jamais" },
+                { "type": "niveau", "min": 41 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu fermes déjà ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "en-faire-tout-un-foin", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 41 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "causses-croutes.etal" }] },
+          { "texte": "Tu n'as rien de plus petit ?", "vers": "bavardage-1" },
+          { "texte": "Cinq : dire au revoir." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ella-ladalle.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "elle-a-la-dalle", "etat": "encours" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Le plus grand casse-croûte du monde ! Ici, sur l'ongle du Pouce. J'ai le sel, la vue, et ma serviette autour du cou depuis lundi.",
+        "reponses": [{ "texte": "Il te manque le pain.", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Du pain sur lequel on puisse marcher : deux Durs-à-cuire, une tranche chacun. Et une échelle, Cass en a une. Vite ! J'ai déjà mangé le plan.",
+        "reponses": [
+          { "texte": "Je m'en occupe. Ne commence pas !", "actions": [{ "type": "accepter-quete", "quete": "elle-a-la-dalle" }] },
+          { "texte": "Pas aujourd'hui, je sors de table." }
+        ]
+      },
+      {
+        "id": "plus-tard",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 39, on en reparlera.",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Non. Le mardi, j'ai soif.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Jusqu'au prochain repas. Et la nuit, il y a un éclair, là-bas. Toujours au même endroit.",
+        "reponses": [{ "texte": "Un éclair ?", "vers": "bavardage-2-2" }]
+      },
+      {
+        "id": "bavardage-2-2",
+        "texte": "Au café, je dirais. J'attends qu'il s'approche.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Je file." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "Que mesures-tu, là-haut ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "elle-a-la-dalle", "etat": "jamais" }, { "type": "niveau", "min": 39 }]
+            }
+          },
+          {
+            "texte": "Que mesures-tu, là-haut ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "elle-a-la-dalle", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 39 } }
+              ]
+            }
+          },
+          { "texte": "Tu as toujours faim ?", "vers": "bavardage-1" },
+          { "texte": "On voit loin, d'ici ?", "vers": "bavardage-2" },
+          { "texte": "Bonne journée !" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Je n'ai pas commencé. Je goûte, ce n'est pas pareil. … Dépêche-toi, je goûte vite.",
+        "reponses": [
+          { "texte": "Tu as toujours faim ?", "vers": "bavardage-1" },
+          { "texte": "On voit loin, d'ici ?", "vers": "bavardage-2" },
+          { "texte": "À bientôt !" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Tu sens le pain. C'est toi, ou tu en as ? Réponds vite : j'ai la main qui part toute seule.",
+        "reponses": [
+          {
+            "texte": "Que mesures-tu, là-haut ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "elle-a-la-dalle", "etat": "jamais" }, { "type": "niveau", "min": 39 }]
+            }
+          },
+          {
+            "texte": "Que mesures-tu, là-haut ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "elle-a-la-dalle", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 39 } }
+              ]
+            }
+          },
+          { "texte": "Tu as toujours faim ?", "vers": "bavardage-1" },
+          { "texte": "On voit loin, d'ici ?", "vers": "bavardage-2" },
+          { "texte": "Je file." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alain-proviste.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "un-couvert-de-plus", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "causses-croutes" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Non, et c'est bien le malheur. Je me suis invité à trois tables, ce soir, à la même heure. J'en ai fait une. Ma ceinture a démissionné.",
+        "reponses": [{ "texte": "Et les deux autres ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Pierre Sèche, à la Grande Lézarde, et une toute petite table, à la Faim des Haricots. Goûte à ma place ! Dis que j'ai eu un empêchement. Ma tante.",
+        "reponses": [
+          { "texte": "Je m'invite pour toi.", "actions": [{ "type": "accepter-quete", "quete": "un-couvert-de-plus" }] },
+          { "texte": "J'ai un empêchement. Ma tante." }
+        ]
+      },
+      {
+        "id": "plus-tard",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 43, on en reparlera.",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Une fois. J'ai frappé, on m'a crié « Entrez ! », et j'ai eu si peur que je suis reparti.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "À l'improviste, alors !" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Tu attends quelqu'un ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "un-couvert-de-plus", "etat": "jamais" }, { "type": "niveau", "min": 43 }]
+            }
+          },
+          {
+            "texte": "Tu attends quelqu'un ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-couvert-de-plus", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 43 } }
+              ]
+            }
+          },
+          { "texte": "Tu ne préviens jamais ?", "vers": "bavardage-1" },
+          { "texte": "À l'improviste, alors !" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "On ne fait pas attendre un dessert ! … Retiens bien le goût. Et la taille des assiettes.",
+        "reponses": [{ "texte": "Tu ne préviens jamais ?", "vers": "bavardage-1" }, { "texte": "À l'improviste, alors !" }]
+      },
+      {
+        "id": "libere",
+        "texte": "On m'a invité ! Par écrit ! Avec mon nom dessus ! Je ne sais pas quoi mettre. D'habitude, je mets les pieds dans le plat.",
+        "reponses": [
+          {
+            "texte": "Tu attends quelqu'un ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "un-couvert-de-plus", "etat": "jamais" }, { "type": "niveau", "min": 43 }]
+            }
+          },
+          {
+            "texte": "Tu attends quelqu'un ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-couvert-de-plus", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 43 } }
+              ]
+            }
+          },
+          { "texte": "Tu ne préviens jamais ?", "vers": "bavardage-1" },
+          { "texte": "À l'improviste, alors !" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Ne te dérange pas pour moi, je ne fais que passer. … C'est une casserole que j'entends ?",
+        "reponses": [
+          {
+            "texte": "Tu attends quelqu'un ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "un-couvert-de-plus", "etat": "jamais" }, { "type": "niveau", "min": 43 }]
+            }
+          },
+          {
+            "texte": "Tu attends quelqu'un ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-couvert-de-plus", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 43 } }
+              ]
+            }
+          },
+          { "texte": "Tu ne préviens jamais ?", "vers": "bavardage-1" },
+          { "texte": "À l'improviste, alors !" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pierre-seche.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "causses-croutes" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Au soleil, il reprend des forces. À l'ombre, non. Pousse-le derrière un mur, j'en ai mis partout. … Ce n'était pas pour lui. C'était pour ma sieste.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Oui. Personne ne leur a dit qu'il en fallait.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "causses-croutes.guichet" }] },
+          { "texte": "Comment arrête-t-on ce lézard ?", "vers": "bavardage-1" },
+          { "texte": "Tes murs tiennent sans mortier ?", "vers": "bavardage-2" },
+          { "texte": "À bientôt !" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "J'ai ri, hier, à seize heures. Personne ne l'a vu. C'est très bien comme ça.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "causses-croutes.guichet" }] },
+          { "texte": "Comment arrête-t-on ce lézard ?", "vers": "bavardage-1" },
+          { "texte": "Tes murs tiennent sans mortier ?", "vers": "bavardage-2" },
+          { "texte": "Je file." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "C'est l'histoire d'un mur. (Il pose une pierre.) … Voilà.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "causses-croutes.guichet" }] },
+          { "texte": "Comment arrête-t-on ce lézard ?", "vers": "bavardage-1" },
+          { "texte": "Tes murs tiennent sans mortier ?", "vers": "bavardage-2" },
+          { "texte": "Bonne journée !" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "queue-perdue.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "(Elle frétille.)", "reponses": [{ "texte": "À bientôt !" }] }]
+  },
+  {
+    "id": "compagnon-du-tour-causses-croutes.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Ne touche à rien ! C'est de la pierre sèche : ça ne tient que par politesse.",
+        "reponses": [{ "texte": "Je file." }]
+      }
+    ]
+  },
+  {
+    "id": "mere-fournil-causses-croutes.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "(Elle te tend une tartine. Elle attend.)",
+        "reponses": [{ "texte": "(Manger la tartine.)", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "(Elle t'en tend une deuxième.)",
+        "reponses": [{ "texte": "(Manger la deuxième.)", "vers": "bavardage-1-3" }]
+      },
+      {
+        "id": "bavardage-1-3",
+        "texte": "Sous Orvane, une porte en forme de galette garde le premier four du monde. Il lui manque cinq fèves. Tu en as une. … Finis ta croûte.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Merci pour les tartines." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [{ "texte": "C'est quoi, cette fève ?", "vers": "bavardage-1" }, { "texte": "Merci pour les tartines." }]
+      },
+      {
+        "id": "accueil",
+        "texte": "Assieds-toi. Mange. On parlera après.",
+        "reponses": [{ "texte": "C'est quoi, cette fève ?", "vers": "bavardage-1" }, { "texte": "Merci pour les tartines." }]
+      }
+    ]
+  },
+  {
+    "id": "bete-timide.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      { "id": "accueil", "texte": "GRRR ! … C'était bien ? Je répète pour ce soir.", "reponses": [{ "texte": "À bientôt !" }] }
+    ]
+  },
+  {
+    "id": "toute-petite-table.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      { "id": "accueil", "texte": "(Quelqu'un retient son souffle, juste dessous.)", "reponses": [{ "texte": "À bientôt !" }] }
+    ]
+  }
+]

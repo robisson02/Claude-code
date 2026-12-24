@@ -7,12 +7,20 @@ const ici = (chemin: string) => fileURLToPath(new URL(chemin, import.meta.url));
 // hébergée, dans un fichier local et dans l'application Android, sans aucune ressource externe.
 export default defineConfig({
   base: './',
+  plugins: [{
+    name: 'script-classique',
+    enforce: 'post',
+    // Un script ordinaire, pas un module : il se charge aussi depuis un fichier local et dans l'application Android
+    transformIndexHtml: { order: 'post', handler: (html: string) => html.replace(/<script type="module" crossorigin src="(\.\/assets\/[^"]+)"/, '<script defer src="$1"').replace(/<link rel="stylesheet" crossorigin/g, '<link rel="stylesheet"') }
+  }],
   resolve: { alias: { '@': ici('./src'), '@donnees': ici('./donnees') } },
   publicDir: 'public',
   build: {
     target: 'es2022',
     outDir: 'dist',
     emptyOutDir: true,
+    // une seule feuille de style, à part : la page est habillée avant que le jeu démarre
+    cssCodeSplit: false,
     assetsDir: 'assets',
     // les polices sont incluses dans la feuille de style : la page publiée n'accepte pas de fichier de police
     assetsInlineLimit: chemin => chemin.endsWith('.woff2'),
@@ -23,8 +31,7 @@ export default defineConfig({
       output: {
         format: 'iife',
         entryFileNames: 'assets/orvane.js',
-        assetFileNames: 'assets/[name][extname]',
-        inlineDynamicImports: true
+        assetFileNames: 'assets/[name][extname]'
       }
     }
   },

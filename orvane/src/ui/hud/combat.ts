@@ -14,7 +14,7 @@ import { couche } from '../base/couches';
 import { choisir, confirmer } from '../base/boites';
 import { montrerBulle } from '../base/bulles';
 import { retenirAnnonces } from '../base/annonces';
-import { ouvrirPanneau, panneauExiste } from '../panneaux';
+import { fermerPanneau, ouvrirPanneau, panneauExiste } from '../panneaux';
 import { creerArdoise, type GesteDeBoss } from './ardoise';
 import { creerBandeau } from './bandeau';
 import { creerBarre } from './barre';
@@ -189,6 +189,8 @@ export function hudCombat(etat: EtatCombat | null, actions?: ActionsHudCombat): 
   // L'addition suit de près : on laisse passer le temps qu'elle s'ouvre.
   if (!etat || !actions) { setTimeout(() => { if (!hud) retenirAnnonces('combat', false); }, 900); return; }
   retenirAnnonces('combat', true);
+  // Un sac ou une carte restés ouverts cacheraient le combat, minuteur en marche.
+  while (fermerPanneau());
   hud = creer(etat, actions);
   couche('hud').append(hud.racine);
   hud.maj(etat, VIDE);

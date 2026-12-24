@@ -3,7 +3,7 @@ import '../../styles/monde.css';
 import { D } from '../../../donnees';
 import { bus, message } from '../../../noyau/bus';
 import { jeu } from '../../../noyau/jeu';
-import { feuille, nomsIcones, portraitMonstre } from '../../../rendu/icones';
+import { feuille, portraitExiste, portraitMonstre } from '../../../rendu/icones';
 import { image } from '../../../rendu/images';
 import { matiere } from '../../../rendu/sol/matieres';
 import { NOMS_CARAC } from '../../../systeme/constantes';
@@ -31,11 +31,10 @@ export const tauxConnus = (m: MonstreDef, vaincus: number): boolean => vaincus >
 export const monstreDe = (id: string): MonstreDef | BossDef | null => (D.existe('boss', id) ? D.boss(id) : D.existe('monstre', id) ? D.monstre(id) : null);
 export const estBoss = (m: MonstreDef | BossDef): m is BossDef => m.role === 'boss' && 'phases' in m;
 
-let peints: Set<string> | null = null;
 /** Portrait d'un monstre. Pas encore peint : une cloche de service, le plat reste une surprise. */
 export function portrait(id: string, taille: number, o: { silhouette?: boolean; miroir?: boolean; classe?: string } = {}): HTMLCanvasElement {
-  peints ??= new Set(nomsIcones('p:'));
-  return peints.has(id) ? portraitMonstre(id, taille, o) : cloche(taille, o.classe);
+  const nom = portraitExiste(id) ? id : monstreDe(id)?.dessin ?? id;
+  return portraitExiste(nom) ? portraitMonstre(nom, taille, o) : cloche(taille, o.classe);
 }
 function cloche(taille: number, classe = ''): HTMLCanvasElement {
   const c = document.createElement('canvas'), d = Math.min(3, Math.max(1, devicePixelRatio || 1)), g = c.getContext('2d')!;

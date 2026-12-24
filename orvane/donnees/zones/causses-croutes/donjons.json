@@ -1,0 +1,78 @@
+[
+  {
+    "id": "pierrier-des-prix-casses",
+    "zone": "causses-croutes",
+    "nom": "Le Pierrier des Prix Cassés",
+    "niveau": 47,
+    "cle": "cle-de-croute",
+    "porte": { "carte": "causses-croutes.grande-lezarde" },
+    "salles": [
+      {
+        "carte": {
+          "id": "causses-croutes.pierrier-des-prix-casses-1",
+          "nom": "La Remise aux Remises",
+          "pos": null,
+          "role": "salle",
+          "traits": ["ruines", "cour"],
+          "texte": "On y range les remises. Il y en a tant qu'il a fallu une remise pour les remises de la remise."
+        },
+        "groupes": [
+          ["bonsai-de-reduction", "dur-a-cuire"],
+          ["bonsai-de-reduction", "dur-a-cuire", "panier-moyen-age", "dur-a-cuire"],
+          ["bonsai-de-reduction", "dur-a-cuire", "panier-moyen-age", "dur-a-cuire"],
+          ["bonsai-de-reduction", "dur-a-cuire", "panier-moyen-age", "dur-a-cuire", "panier-moyen-age"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "causses-croutes.pierrier-des-prix-casses-2",
+          "nom": "La Crevasse Tout-Doit-Disparaître",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "place"],
+          "texte": "Tout doit disparaître. Les étagères sont parties, les murs suivent, et le plancher réfléchit."
+        },
+        "groupes": [
+          ["panier-moyen-age", "brebis-cuit"],
+          ["panier-moyen-age", "brebis-cuit", "herisson-saucisson", "panier-moyen-age"],
+          ["panier-moyen-age", "brebis-cuit", "herisson-saucisson", "panier-moyen-age", "brebis-cuit"],
+          ["panier-moyen-age", "brebis-cuit", "herisson-saucisson", "panier-moyen-age", "brebis-cuit", "grillon-pain"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "causses-croutes.pierrier-des-prix-casses-3",
+          "nom": "Le Couloir où l'on Fait la Queue",
+          "pos": null,
+          "role": "salle",
+          "traits": ["grotte", "gouffre"],
+          "texte": "Des queues partout. Les unes attendent leur tour, les autres attendent leur lézard."
+        },
+        "groupes": [
+          ["prix-barrage", "herisson-saucisson", "grillon-pain"],
+          ["prix-barrage", "herisson-saucisson", "grillon-pain", "bonsai-de-reduction", "fougasse-fugace"],
+          ["prix-barrage", "herisson-saucisson", "grillon-pain", "bonsai-de-reduction", "fougasse-fugace", "herisson-saucisson"],
+          [
+            "prix-barrage",
+            "herisson-saucisson",
+            "grillon-pain",
+            "bonsai-de-reduction",
+            "fougasse-fugace",
+            "herisson-saucisson",
+            "fougasse-fugace"
+          ]
+        ]
+      }
+    ],
+    "boss": "lezard-prix",
+    "sallesBoss": {
+      "id": "causses-croutes.pierrier-des-prix-casses-boss",
+      "nom": "Le Soldarium",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 909, "objets": [{ "objet": "queue-de-promo", "n": 2 }], "titre": "Prix d'excellence" },
+    "texte": "« Moins vingt, moins cinquante, moins soixante-dix ! » annoncent les pancartes. Ce ne sont pas des prix. C'est le nombre de marches."
+  }
+]

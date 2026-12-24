@@ -3,11 +3,11 @@ import { CLASSES } from '../../types/commun';
 import type { ApparenceArtisan } from '../../types/etat';
 import type { Combattant, EtatCombat } from '../../combat/types';
 import { h, mouvementReduit } from '../dom';
-import { nomsIcones, portraitArtisan, portraitMonstre } from '../../rendu/icones';
+import { portraitArtisan, portraitExiste, portraitMonstre } from '../../rendu/icones';
+import { dessinRenfort } from '../../rendu/monstres';
 import { jeu } from '../../noyau/jeu';
 import { partie, poserAttribut, poserStyle, poserTexte } from './outils';
 
-let connus: Set<string> | null = null;
 const ORDINAIRE: ApparenceArtisan = { sexe: 'h', peau: '#E3BC94', cheveux: '#6B4A2E', yeux: '#4A3222', tenue: ['#F4EBDD', '#FFFDF8', '#FFFFFF'] };
 /** Le portrait d'un combattant, ou sa première lettre quand personne ne l'a dessiné (Commis, Ustensiles). */
 export function portraitDe(c: Combattant, taille: number): HTMLElement {
@@ -15,8 +15,7 @@ export function portraitDe(c: Combattant, taille: number): HTMLElement {
   // Au Concours, les adversaires sont des artisans aussi : « artisan.<classe> ».
   const classe = a?.classe ?? c.classe ?? CLASSES.find(x => c.dessin === `artisan.${x}`);
   if (classe) return portraitArtisan(a ?? { classe, apparence: ORDINAIRE }, taille);
-  connus ??= new Set(nomsIcones('p:'));
-  const id = [c.monstre, c.dessin].find(x => x && connus!.has(x));
+  const id = [c.dessin, c.monstre, ...(c.genre === 'commis' || c.genre === 'ustensile' ? [dessinRenfort(c.nom, c.dessin)] : [])].find(x => x && portraitExiste(x));
   return id ? portraitMonstre(id, taille) : h('span.portrait-lettre', { 'aria-hidden': 'true', style: { width: `${taille}px`, height: `${taille}px`, 'font-size': `${taille * .5}px` } }, c.nom.charAt(0));
 }
 /** Le plus de Victuailles qu'il puisse encore avoir. */

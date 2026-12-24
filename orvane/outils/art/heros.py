@@ -37,9 +37,9 @@ CLASSES = {
         ceinture=(((21, 24, 82, 52),), ((28, 25, 78, 53),), ((21, 24, 82, 50),), ((28, 24, 78, 52),)),
         sabots=(((8, 78, 84, 101),),) * 4,
         pain=(([(0, 53), (8, 51), (20, 52), (26, 55), (26, 72), (0, 72)], [(67, 69), (71, 66), (84, 64.5), (101, 64), (101, 86), (80, 86), (69.5, 80.5), (65.8, 75)]),
-              ([(0, 61), (8, 62.5), (20, 68), (31, 69.5), (30, 73.5), (26, 78), (18, 82), (0, 83)], [(75.6, 54), (82, 57), (92, 59), (101, 57.5), (101, 71), (81.5, 69.7), (78.6, 65), (76.6, 60)]),
+              ([(0, 61), (8, 62.5), (20, 68), (31, 69.5), (30, 73.5), (26, 78), (18, 82), (0, 83)], [(75.6, 54), (80, 58), (86, 60), (92, 59.5), (96, 57.5), (101, 55), (101, 71), (81.5, 69.7), (78.6, 65), (76.6, 60)]),
               ([(0, 51), (10, 50.5), (22, 51), (28, 54), (28, 72), (0, 72)], [(67, 67), (71, 64), (86, 61.5), (101, 61.5), (101, 83), (80, 83), (69.5, 78.5), (65.8, 73)]),
-              ([(0, 59.5), (8, 60), (20, 65.5), (31, 67.5), (30, 71), (26, 75), (18, 79), (0, 80)], [(74.5, 53), (84, 58), (101, 58), (101, 71), (83, 68.4), (80, 65), (77.3, 60.4), (75.5, 57)])),
+              ([(0, 59.5), (8, 60), (20, 65.5), (31, 67.5), (30, 71), (26, 75), (18, 79), (0, 80)], [(74.5, 53.5), (80, 58.5), (86, 59.5), (92, 58.5), (96, 56.5), (101, 54), (101, 71), (83, 68.4), (80, 65), (77.3, 60.4), (75.5, 57)])),
         toile=([(21, 57), (72, 57), (72, 88), (52, 88), (52, 82), (21, 82)], [(22, 57), (84, 57), (84, 83), (55, 83), (55, 90), (22, 90)]) * 2),
     "patissorcier": dict(haut=205, buste=((54, -1, 60), (54, -1, 60)), cou=(52, 49, 52, 49),
         tete=((57, 14, 47, 0), (57, 14, 46, 0), (59, 14, 50, 0), (55, 14, 48, 0)), main=((8, 62), (95, 60), (7, 64), (92, 62)),
@@ -68,7 +68,7 @@ CLASSES = {
     "pateladin": dict(haut=240, buste=((47, -1, 36), (50, -1, 36)), cou=(26, 23, 26, 25),
         tete=((47, 7, 29, 0), (51, 8, 28, 0), (45, 9, 32, 0), (48, 8, 29, 0)), main=((15, 58), (78, 55), (13, 58), (79, 55)),
         yeux=(((38.7, 13.2, 1.1, 1.1), (47.3, 13.4, 1.6, 1.3)), ((36.9, 15.0, 1.4, 1.4), (46.5, 15.5, 1.7, 1.4))),
-        galon=((28, 54, 66), (44, 71, 66), (25, 51, 66), (44, 73, 66)),
+        pointe=True, galon=((28, 54, 66), (44, 71, 66), (25, 51, 66), (44, 73, 66)),
         acier=(([(30.5, 22), (36.5, 23.4), (36.5, 27), (34, 32), (25.7, 33.2), (20.5, 31), (24, 26)], [(62.7, 22.3), (72.5, 23), (79.3, 32), (72.5, 34.2), (65.9, 33.6), (57.6, 30), (57.6, 25)]),
                ([(35, 25.4), (41.7, 26.7), (44.5, 32), (40, 36.7), (31.9, 36.7), (23, 34.6), (27, 29)], [(67.8, 22.4), (73.5, 22.4), (79.8, 29), (77, 32.3), (71.9, 32.8), (67.8, 27)]),
                ([(31.8, 22.3), (36.8, 23.8), (36.5, 28), (33.5, 32.7), (28.4, 33.6), (21.5, 31.5), (26, 26)], [(58.6, 27), (63.5, 24), (68.6, 24.6), (77.2, 32.5), (70.2, 35.5), (63.5, 34.8), (58.6, 32)]),
@@ -158,15 +158,25 @@ def zone(formes, h, l):
     return np.asarray(im)
 
 
-def ourlet(t, g, H, L, bande=(.8, 3.0)):
-    """Bande qui suit le bas du tablier : g = x de gauche, x de droite, hauteur où commencer à chercher."""
+def ajuster(u, v, bon, degre, tolere):
+    """Courbe douce qui suit les points sûrs de v, sourde aux accidents."""
+    poids = bon.astype(np.float32)
+    for _ in range(12):
+        doux = np.polyval(np.polyfit(u, v, degre, w=poids + 1e-6), u); poids = bon / (1 + ((v - doux) / tolere) ** 2)
+    return doux
+
+
+def ourlet(t, g, H, L, bande=(.8, 3.0), pointe=False):
+    """Bande qui suit le bas du tablier, rond ou en pointe : g = x de gauche, x de droite, hauteur où commencer à chercher."""
     r = np.zeros_like(t); x0, x1, y0 = int(g[0] * L / 100), min(L, int(g[1] * L / 100)), int(g[2] * H / 100); c = t[y0:, x0:x1]
     bon = c.any(0)
     if bon.sum() < 12:
         return r
-    n = c.shape[0]; ix = np.arange(c.shape[1]); u = ix / len(ix) * 2 - 1; bas = np.where(bon, n - 1 - np.argmax(c[::-1], 0), 0).astype(np.float32); poids = bon.astype(np.float32)
-    for _ in range(12):                                    # une courbe douce, sourde aux accidents du bord
-        doux = np.polyval(np.polyfit(u, bas, 3, w=poids + 1e-6), u); poids = bon / (1 + ((bas - doux) / (H * .004)) ** 2)
+    n = c.shape[0]; ix = np.arange(c.shape[1]); u = ix / len(ix) * 2 - 1; bas = np.where(bon, n - 1 - np.argmax(c[::-1], 0), 0).astype(np.float32)
+    if pointe:
+        s = int(np.argmax(ndi.median_filter(bas, 15))); doux = np.minimum(ajuster(u, bas, bon & (ix <= s), 1, H * .004), ajuster(u, bas, bon & (ix >= s), 1, H * .004))
+    else:
+        doux = ajuster(u, bas, bon, 3, H * .004)
     d = (doux[None] - np.arange(n)[:, None]) * np.cos(np.arctan(np.gradient(doux)))[None]; r[y0:, x0:x1] = c & (d > H * bande[0] / 100) & (d < H * bande[1] / 100)
     return r
 
@@ -254,7 +264,7 @@ def preparer(a, nom, i):
         N[toile] = np.clip(teinte * (o ** 1.15 * trait)[..., None], 0, 1)[toile]
 
     # zones habillées : galon, ceinture, sabots, iris
-    galon = ourlet(tabl & ~Z(de("ruban")), K["galon"][i], H, L, K.get("bande", (.8, 3.0))) if K["galon"][i] else np.zeros_like(tabl)
+    galon = ourlet(tabl & ~Z(de("ruban")), K["galon"][i], H, L, K.get("bande", (.8, 3.0)), K.get("pointe", False)) if K["galon"][i] else np.zeros_like(tabl)
     galon |= (Z(de("ruban")) & tabl) | dore
     cuir = nat & ~yeux & (v > .10) & (h > 6) & (h < 50) & (s > .16) & (pain < .3) & ~acier
     ceint = Z(de("ceinture")) & cuir & ((s > .34) | (v < .5)) & ~((h > 31) & (s > .6) & (v > .5)); sab = Z(de("sabots")) & (cuir | (nat & (v > .08))) & (pain < .3) & ~ceint
@@ -266,7 +276,7 @@ def preparer(a, nom, i):
         g = np.clip((lum / milieu(lum, peau & (al > .5), .64)) ** .95 * .5, 0, 1)[..., None]; pb = pain[..., None]; ici = (peau | (nat & (flou(peau, r * .8) > .02))) & (pain > .01)
         A[ici] = (N * pb + g * (1 - pb))[ici]; M[ici, PEAU] = (1 - pain)[ici]
     M /= np.maximum(1, M.sum(-1, keepdims=True))
-    cuirs = [milieu(lum, z, .55) if z.sum() > 30 else 0 for z in (ceint, sab)]
+    cuirs = [milieu(lum, z & (al > .5), .55) if z.sum() > 30 else 0 for z in (ceint, sab)]
     return np.dstack([np.clip(A, 0, 1), al]).astype(np.float32), M.astype(np.float32), cuirs
 
 

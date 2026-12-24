@@ -29,6 +29,9 @@ export interface Couche {
   vers?: AudioNode;
 }
 
+/** Multiplie tout un signal par `k`, sur place. */
+function* doser(x: Float32Array, k: number): Generator<void, void> { for (const [de, fin] of paquets(0, x.length, 4 * PAQUET)) { for (let i = de; i < fin; i++) x[i]! *= k; yield; } }
+
 type Couleur = 'blanc' | 'rose' | 'brun';
 const bruits = new Map<string, AudioBuffer>();
 const DUREE_BRUIT = 3;
@@ -47,8 +50,7 @@ function* faireBruit(sr: number, couleur: Couleur): Generator<void, void> {
     }
     yield;
   }
-  const k = 0.35 / Math.sqrt(e / n);
-  for (let i = 0; i < n; i++) x[i]! *= k;
+  yield* doser(x, 0.35 / Math.sqrt(e / n));
   // La fin rejoint le début : le bruit se répète sans saut.
   const f = Math.round(sr * 0.05);
   for (let i = 0; i < f; i++) { const k = i / f; x[n - f + i] = x[n - f + i]! * Math.sqrt(1 - k) + x[i]! * Math.sqrt(k); }
@@ -162,14 +164,15 @@ export class Atelier {
   }
   /** Fait varier un réglage au hasard et en douceur autour de `centre`. */
   trembler(p: AudioParam, t: number, d: number, vitesse: number, centre: number, ampleur: number): void {
-    const n = Math.max(2, Math.min(4096, Math.ceil(d * vitesse) + 1)), pas = Math.max(1, Math.min(16, Math.floor(4096 / n))), points = new Float32Array((n - 1) * pas + 1);
+    // Un tableau ordinaire : le navigateur lirait un Float32Array point par point, cinq fois plus lentement.
+    const n = Math.max(2, Math.min(4096, Math.ceil(d * vitesse) + 1)), pas = Math.max(1, Math.min(16, Math.floor(4096 / n))), points: number[] = [];
     let v = this.entre(-1, 1);
     for (let i = 0; i < n - 1; i++) {
       const w = this.entre(-1, 1);
-      for (let k = 0; k < pas; k++) points[i * pas + k] = centre + ampleur * (v + (w - v) * (0.5 - 0.5 * Math.cos((Math.PI * k) / pas)));
+      for (let k = 0; k < pas; k++) points.push(centre + ampleur * (v + (w - v) * (0.5 - 0.5 * Math.cos((Math.PI * k) / pas))));
       v = w;
     }
-    points[points.length - 1] = centre + ampleur * v;
+    points.push(centre + ampleur * v);
     p.setValueCurveAtTime(points, t, Math.max(0.01, d));
   }
   /** Battement régulier d'un réglage (vibrato, trémolo). */
@@ -273,12 +276,10 @@ export class Atelier {
         const s = c1 * s1 - s0; s0 = s1; s1 = s;
         if (genre === 'verre') { const r = c2 * r1 - r0; r0 = r1; r1 = r; x[debut + k]! += (s + 0.4 * r * e2) * g * 0.7; e2 *= meurt; } else x[debut + k]! += (s * 0.55 + (alea.suivant() - 0.5) * 0.9) * g;
       }
-      if ((faits += Math.max(0, n)) > 8192) { faits = 0; yield; }
+      if ((faits += Math.max(0, n)) > PAQUET) { faits = 0; yield; }
     }
-    let max = 0;
-    for (let i = 0; i < x.length; i++) { const v = Math.abs(x[i]!); if (v > max) max = v; }
-    yield;
-    if (max > 0) for (let i = 0; i < x.length; i++) x[i]! /= max;
+    const max = yield* creteDe([x]);
+    if (max > 0) yield* doser(x, 1 / max);
     this.jouer(x, c);
   }
 
@@ -299,10 +300,7 @@ export class Atelier {
       for (let k = 0; k < 24 && i + k < x.length; k++) x[i + k]! += v * Math.exp(-k / 6) * (0.7 + 0.6 * (this.alea.suivant() - 0.5));
       s += (1 + jeu * (this.alea.suivant() + this.alea.suivant() - 1) * 2) / a(s);
     }
-    let e = 0;
-    for (let i = 0; i < x.length; i++) e += x[i]! * x[i]!;
-    const k = 0.7 / Math.sqrt(e / x.length || 1);
-    for (let i = 0; i < x.length; i++) x[i]! *= k;
+    yield* doser(x, 0.7 / Math.sqrt((yield* carresDe(x)) / x.length || 1));
     this.jouer(x, c);
   }
 
@@ -338,7 +336,7 @@ export class Atelier {
     const sr = this.ctx.sampleRate, tout = duree * sr, n = Math.ceil(tout * 0.75), canaux: Float32Array[] = [];
     for (let c = 0; c < (this.stereo ? 2 : 1); c++) {
       const x = new Float32Array(n), retard = Math.floor(sr * this.entre(0.004, 0.009)), meurt = Math.exp(-6.2 / tout), ouvre = (2 * Math.PI * clarte) / sr, montee = sr * 0.003;
-      let y = 0, v = 1, e = 0;
+      let y = 0, v = 1;
       for (const [de, fin] of paquets(retard, n)) {
         for (let i = de; i < fin; i++, v *= meurt) {
           const j = i - retard;
@@ -348,10 +346,8 @@ export class Atelier {
         yield;
       }
       for (let m = 0; m < 5; m++) { const i = Math.floor(sr * this.entre(0.006, Math.min(0.045, duree * 0.4))); if (i < n) x[i]! += this.entre(-0.5, 0.5); }
-      for (let i = 0; i < n; i++) e += x[i]! * x[i]!;
-      const k = 1 / Math.sqrt(e);
-      for (let i = 0; i < n; i++) x[i]! *= k;
-      canaux.push(x); yield;
+      yield* doser(x, 1 / Math.sqrt(yield* carresDe(x)));
+      canaux.push(x);
     }
     return canaux;
   }
@@ -399,7 +395,7 @@ export class Atelier {
     let m = ondes.get(this.ctx);
     if (!m) ondes.set(this.ctx, (m = new Map()));
     let o = m.get(nom);
-    if (!o) { const h = [0, ...harmoniques()]; m.set(nom, (o = this.ctx.createPeriodicWave(new Float32Array(h.length), new Float32Array(h)))); }
+    if (!o) { const h = [0, ...harmoniques()]; m.set(nom, (o = this.ctx.createPeriodicWave(h.map(() => 0), h))); }
     return o;
   }
 }

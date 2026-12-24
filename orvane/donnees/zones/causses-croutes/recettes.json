@@ -1,0 +1,229 @@
+[
+  {
+    "id": "recette.cle-de-croute",
+    "metier": "outilleur",
+    "niveau": 46,
+    "objet": "cle-de-croute",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "toison-d-orge", "n": 2 },
+      { "objet": "grain-d-epeautre-fois", "n": 2 },
+      { "objet": "branche-de-buis-cotte", "n": 2 }
+    ],
+    "xp": 78
+  },
+  {
+    "id": "recette.beret-sistible",
+    "metier": "couturier",
+    "niveau": 46,
+    "objet": "beret-sistible",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "peau-de-saucisson", "n": 4 },
+      { "objet": "trou-de-fougasse", "n": 2 },
+      { "objet": "prunelle-de-mes-yeux", "n": 2 },
+      { "objet": "toile-a-torchon", "n": 2 }
+    ],
+    "xp": 78
+  },
+  {
+    "id": "recette.de-cape-et-d-epi",
+    "metier": "couturier",
+    "niveau": 47,
+    "objet": "de-cape-et-d-epi",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "toast-a-porter", "n": 4 },
+      { "objet": "croute-terrestre", "n": 2 },
+      { "objet": "sel-j-aime", "n": 3 },
+      { "objet": "toile-a-torchon", "n": 2 },
+      { "objet": "aiguille-dans-le-foin", "n": 1 }
+    ],
+    "xp": 91
+  },
+  {
+    "id": "recette.croute-de-guerre",
+    "metier": "orfevre",
+    "niveau": 45,
+    "objet": "croute-de-guerre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "toison-d-orge", "n": 3 },
+      { "objet": "peau-de-saucisson", "n": 2 },
+      { "objet": "grain-d-epeautre-fois", "n": 4 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 77
+  },
+  {
+    "id": "recette.bague-ette",
+    "metier": "orfevre",
+    "niveau": 44,
+    "objet": "bague-ette",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "trou-de-fougasse", "n": 3 },
+      { "objet": "toast-a-porter", "n": 2 },
+      { "objet": "grain-d-epeautre-fois", "n": 2 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 76
+  },
+  {
+    "id": "recette.serre-la-ceinture",
+    "metier": "sabotier",
+    "niveau": 43,
+    "objet": "serre-la-ceinture",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "croute-terrestre", "n": 3 },
+      { "objet": "toison-d-orge", "n": 2 },
+      { "objet": "grain-d-epeautre-fois", "n": 2 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 74
+  },
+  {
+    "id": "recette.godillots-en-croute-de-cuir",
+    "metier": "sabotier",
+    "niveau": 42,
+    "objet": "godillots-en-croute-de-cuir",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "peau-de-saucisson", "n": 3 },
+      { "objet": "trou-de-fougasse", "n": 2 },
+      { "objet": "grain-d-epeautre-fois", "n": 2 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 73
+  },
+  {
+    "id": "recette.lezard-decoratif",
+    "metier": "couturier",
+    "niveau": 47,
+    "objet": "lezard-decoratif",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "queue-de-promo", "n": 2 },
+      { "objet": "toast-a-porter", "n": 4 },
+      { "objet": "aiguille-dans-le-foin", "n": 1 },
+      { "objet": "toile-a-torchon", "n": 2 },
+      { "objet": "etiquette-decollee", "n": 2 }
+    ],
+    "xp": 91
+  },
+  {
+    "id": "recette.lezard-menager",
+    "metier": "couturier",
+    "niveau": 47,
+    "objet": "lezard-menager",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "queue-de-promo", "n": 2 },
+      { "objet": "croute-terrestre", "n": 3 },
+      { "objet": "aiguille-dans-le-foin", "n": 1 },
+      { "objet": "toile-a-torchon", "n": 2 },
+      { "objet": "film-etirable", "n": 2 }
+    ],
+    "xp": 91
+  },
+  {
+    "id": "recette.lezards-et-metiers",
+    "metier": "orfevre",
+    "niveau": 47,
+    "objet": "lezards-et-metiers",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "queue-de-promo", "n": 2 },
+      { "objet": "toison-d-orge", "n": 4 },
+      { "objet": "aiguille-dans-le-foin", "n": 1 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 },
+      { "objet": "carton-plat", "n": 2 }
+    ],
+    "xp": 91
+  },
+  {
+    "id": "recette.lezard-martial",
+    "metier": "outilleur",
+    "niveau": 47,
+    "objet": "lezard-martial",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "queue-de-promo", "n": 2 },
+      { "objet": "peau-de-saucisson", "n": 4 },
+      { "objet": "aiguille-dans-le-foin", "n": 1 },
+      { "objet": "feuille-de-fer-blanc", "n": 2 },
+      { "objet": "jeton-de-chariot", "n": 2 }
+    ],
+    "xp": 91
+  },
+  {
+    "id": "recette.talon-d-achille",
+    "metier": "cuisinier",
+    "niveau": 42,
+    "objet": "talon-d-achille",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "orge-perlee", "n": 3 },
+      { "objet": "grain-d-epeautre-fois", "n": 2 },
+      { "objet": "trou-de-fougasse", "n": 1 }
+    ],
+    "xp": 62
+  },
+  {
+    "id": "recette.soupe-de-pierre",
+    "metier": "cuisinier",
+    "niveau": 44,
+    "objet": "soupe-de-pierre",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "grain-d-epeautre-fois", "n": 3 },
+      { "objet": "thym-du-talus", "n": 2 },
+      { "objet": "toast-a-porter", "n": 1 }
+    ],
+    "xp": 65
+  },
+  {
+    "id": "recette.tripoux-de-memoire",
+    "metier": "cuisinier",
+    "niveau": 46,
+    "objet": "tripoux-de-memoire",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "prunelle-de-mes-yeux", "n": 3 },
+      { "objet": "croute-terrestre", "n": 2 },
+      { "objet": "orge-perlee", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 78
+  },
+  {
+    "id": "recette.ciseau-de-bon-augure",
+    "metier": "outilleur",
+    "niveau": 43,
+    "objet": "ciseau-de-bon-augure",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "toison-d-orge", "n": 3 },
+      { "objet": "grain-d-epeautre-fois", "n": 3 },
+      { "objet": "feuille-de-fer-blanc", "n": 1 },
+      { "objet": "peau-de-saucisson", "n": 1 }
+    ],
+    "xp": 74
+  },
+  {
+    "id": "recette.broche-a-rotir",
+    "metier": "orfevre",
+    "niveau": 45,
+    "objet": "broche-a-rotir",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "trou-de-fougasse", "n": 2 },
+      { "objet": "sel-j-aime", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "toast-a-porter", "n": 1 }
+    ],
+    "xp": 77
+  }
+]

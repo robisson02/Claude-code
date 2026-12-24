@@ -2,10 +2,12 @@
 // jeu : une seule grande règle, choisir où l'attendre.
 //
 // La lumière. Trois portes de penderie s'ouvrent l'une après l'autre et éclairent chacune une tache au sol ; la lumière change de place toutes
-// les 2 manches, et la nouvelle s'allume une manche avant que l'ancienne s'éteigne. La mite suit sa proie partout : dans la lumière elle est
-// éblouie, ne grignote rien et chaque coup compte double ; dans le noir, elle grignote 1 CM à ceux qu'elle touche à la fin de son tour (2 dès
-// qu'elle a perdu la moitié de ses Victuailles). Au milieu d'une tache, ses quatre voisines sont éclairées : elle n'a pas le choix.
+// les 3 manches, et la nouvelle s'allume une manche avant que l'ancienne s'éteigne. Comme tout papillon de nuit, la mite se brûle à la lampe :
+// si elle finit son tour dans la lumière, elle y laisse une part de ses Victuailles ; dans le noir, elle grignote 1 CM à chacun de ses voisins
+// (2 dès qu'elle a perdu la moitié de ses Victuailles). Elle suit sa proie partout, et au milieu d'une tache les quatre voisines sont éclairées :
+// l'attendre là suffit, quelle que soit la classe.
 // Les cocons. Toutes les 3 manches, elle pond un Cocon-tinu près d'elle. Deux tours pour l'écraser, sinon une Mite-à-jour en sort.
+// Le rythme : un cocon à la manche 2, il presse à la 3, une porte s'ouvre à la 4, et on recommence. Une seule chose à faire à la fois.
 //
 // Fiches attendues : le boss « proxi-mite » (2 phases, sans Rideau : on la quitte sans rien perdre), « cocon-tinu » et « mite-a-jour ».
 // Défi (memoire.defis) : « aucun-eclos » (aucun Cocon-tinu n'a éclos). « Manches courtes » et « Nettoyage à sec » viennent du moteur.
@@ -13,12 +15,12 @@ import type { Case } from '../../types/commun';
 import { DIRS, distance } from '../base';
 import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
 import {
-  annonceDue, artisans, autour, contient, debout, defi, horsJeu, interet, marche, memoireDe, parBrigade, part, retirerAnnonce, terrainEn, voisines
+  annonceDue, artisans, autour, contient, debout, defi, horsJeu, interet, marche, memoireDe, parBrigade, part, pourcent, retirerAnnonce, terrainEn, voisines
 } from './outils';
 
 const COCON = 'cocon-tinu', PETITE = 'mite-a-jour';
-/** Taille d'une tache, Pas du départ à la première porte, et ce que valent les coups sur la mite éblouie. */
-const LUMIERE = { taille: 2, depart: 3, eblouie: 2 };
+/** Taille d'une tache, Pas du départ à la première porte, manches entre deux portes, et part des Victuailles de la mite brûlée par tour, en %. */
+const LUMIERE = { taille: 2, depart: 3, chaque: 3, brule: 10 };
 /** CM grignotés dans le noir, puis sous cette part de ses Victuailles. */
 const GRIGNOTE = { cm: 1, affamee: 2, faim: 0.5 };
 /** Première ponte, manches entre deux pontes, manches avant l'éclosion, et cocons par ponte selon la brigade. */
@@ -39,7 +41,6 @@ interface Memoire {
 const memoire = (ctx: ContexteBoss): Memoire => memoireDe<Memoire>(ctx, { portes: [], rang: 0, lampe: '', finissante: '', lumiere: [], cocons: [], petites: [] });
 
 const tache = (ctx: ContexteBoss, centre: Case): Case[] => ctx.casesDe({ forme: 'rond', taille: LUMIERE.taille }, centre);
-const eblouie = (ctx: ContexteBoss): boolean => contient(memoire(ctx).lumiere, ctx.boss.case);
 /** Celui qu'elle suit : la plus petite part de Victuailles, puis le plus proche. */
 function proie(ctx: ContexteBoss): Combattant | null {
   const ici = ctx.boss.case!, loin = (c: Combattant) => distance(c.case!, ici);
@@ -63,31 +64,27 @@ function placerPortes(ctx: ContexteBoss): Case[] {
   return mieux;
 }
 const allumer = (ctx: ContexteBoss, centre: Case): string => ctx.actions.poserCase(centre, {
-  aspect: 'lumiere', texte: 'Une porte ouverte : ici, la Proxi-Mite est éblouie. Chaque coup compte double, et elle ne grignote rien.', tours: 0, cases: tache(ctx, centre)
+  aspect: 'lumiere', texte: 'Une porte ouverte : si la Proxi-Mite finit son tour dans cette lumière, elle s\'y brûle les ailes et ne grignote rien.', tours: 0, cases: tache(ctx, centre)
 });
 
-/** Manches paires : la porte suivante s'ouvre et l'ancienne faiblit. Manches impaires : l'ancienne se referme. */
+/** Manches 4, 7, 10… : la porte suivante s'ouvre et l'ancienne faiblit ; elle se referme à la manche d'après. */
 function tournerLesPortes(ctx: ContexteBoss): void {
-  const m = memoire(ctx), { actions, etat } = ctx, change = etat.manche % 2 === 0 && m.portes.length > 1;
+  const m = memoire(ctx), { actions, etat } = ctx, tour = (etat.manche - 1) % LUMIERE.chaque, change = !tour && etat.manche > 1 && m.portes.length > 1;
   if (!m.portes.length) return;
+  const ancienne = m.portes[m.rang]!;
   if (m.finissante) { actions.retirerCase(m.finissante); m.finissante = ''; }
   if (change) {
-    const ancienne = m.portes[m.rang]!;
     actions.retirerCase(m.lampe);
     m.finissante = actions.poserCase(ancienne, { aspect: 'lumiere-basse', texte: 'Cette porte se referme à la prochaine manche.', tours: 0, cases: tache(ctx, ancienne) });
     m.rang = (m.rang + 1) % m.portes.length;
-    m.lampe = allumer(ctx, m.portes[m.rang]!);
-    m.lumiere = [...tache(ctx, ancienne), ...tache(ctx, m.portes[m.rang]!)];
+    m.lampe = '';
     actions.effet('porte', { vers: [m.portes[m.rang]!], texte: 'Criiic… une porte s\'ouvre' });
-  } else {
-    if (!m.lampe) m.lampe = allumer(ctx, m.portes[0]!);
-    m.lumiere = tache(ctx, m.portes[m.rang]!);
   }
-  const milieu = m.portes[m.rang]!;
-  actions.annoncer({ id: 'lumiere', texte: 'Attends la Proxi-Mite ici, au milieu de la lumière.', cases: [milieu, ...voisines(milieu)], type: 'sur', dansTours: 1 });
-  actions.jauge({
-    id: 'lumiere', nom: 'Lumière', valeur: change ? 2 : 1, max: 2, couleur: DORE, texte: change ? 'Une porte s\'ouvre, l\'ancienne se referme à la prochaine manche' : 'Une autre porte s\'ouvre à la prochaine manche'
-  });
+  if (!m.lampe) m.lampe = allumer(ctx, m.portes[m.rang]!);
+  const coeurs = change ? [ancienne, m.portes[m.rang]!] : [m.portes[m.rang]!];
+  m.lumiere = coeurs.flatMap(c => tache(ctx, c));
+  actions.annoncer({ id: 'lumiere', texte: 'Attends la Proxi-Mite ici, au milieu de la lumière.', cases: coeurs.flatMap(c => [c, ...voisines(c)]), type: 'sur', dansTours: 1 });
+  actions.jauge({ id: 'lumiere', nom: 'Lumière', valeur: LUMIERE.chaque - tour, max: LUMIERE.chaque, couleur: DORE, texte: 'Manches avant qu\'une autre porte s\'ouvre et que celle-ci se referme' });
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -133,8 +130,8 @@ function consigne(ctx: ContexteBoss): void {
   const m = memoire(ctx), p = artisans(ctx).length > 1 ? proie(ctx) : null;
   ctx.actions.consigne(m.cocons.some(c => c.reste === 1) ? 'Écrase le Cocon-tinu ce tour-ci, puis retourne au milieu de la lumière.'
     : m.finissante ? 'La lumière change de porte : va au milieu de la nouvelle, la Proxi-Mite te suivra.'
-      : p ? 'Elle suit ' + p.nom + ', le plus fatigué : attendez-la au milieu de la lumière, elle y sera éblouie.'
-        : 'Finis ton tour au milieu de la lumière : la Proxi-Mite te suit partout, et elle y sera éblouie.');
+      : p ? 'Elle suit ' + p.nom + ', le plus fatigué : attendez-la au milieu de la lumière, elle s\'y brûlera les ailes.'
+        : 'Finis ton tour au milieu de la lumière : la Proxi-Mite te suit partout, et elle s\'y brûlera les ailes.');
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -162,14 +159,18 @@ export const proxiMite: MecaniqueBoss = {
   },
   finTour(ctx, c) {
     if (c.id !== ctx.boss.id) return;
-    const { actions, boss } = ctx, serre = voisines(boss.case!), touches = artisans(ctx).filter(a => contient(serre, a.case)), n = part(boss) <= GRIGNOTE.faim ? GRIGNOTE.affamee : GRIGNOTE.cm;
-    if (eblouie(ctx)) { actions.effet('eblouie', { vers: [boss.case!], texte: 'Éblouie !' }); return; }
-    for (const a of touches) {
+    const { actions, boss } = ctx;
+    if (contient(memoire(ctx).lumiere, boss.case)) {
+      actions.effet('ailes-brulees', { vers: [boss.case!], texte: 'Pschitt ! Mes ailes !' });
+      actions.degats(boss.id, pourcent(boss, LUMIERE.brule), 'F', { raison: 'Ailes brûlées' });
+      return;
+    }
+    const serre = voisines(boss.case!), n = part(boss) <= GRIGNOTE.faim ? GRIGNOTE.affamee : GRIGNOTE.cm;
+    for (const a of artisans(ctx).filter(x => contient(serre, x.case))) {
       actions.effet('grignote', { de: boss.case!, vers: [a.case!], texte: 'Croc ! −' + n + ' CM' });
       actions.retrait(a.id, 'cm', n);
     }
   },
-  modifierDegats: (ctx, { cible, valeur }) => (cible.id === ctx.boss.id && eblouie(ctx) ? { valeur: valeur * LUMIERE.eblouie, raison: 'Éblouie : coup double' } : valeur),
   apresDegats(ctx, { cible }) { if (cible.id === ctx.boss.id && cible.vivant && part(cible) <= GRIGNOTE.faim) ctx.actions.phase(2); },
   apresChute(ctx, c) {
     const m = memoire(ctx);

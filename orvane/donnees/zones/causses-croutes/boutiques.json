@@ -1,0 +1,25 @@
+[
+  {
+    "id": "causses-croutes.etal",
+    "nom": "L'étal de Cass Dalle",
+    "articles": [
+      { "objet": "jour-avec-pain" },
+      { "objet": "pain-complet-de-chez-complet" },
+      { "objet": "l-oignon-fait-la-force" },
+      { "objet": "retour-au-four" },
+      { "objet": "talon-d-achille" },
+      { "objet": "soupe-de-pierre" },
+      { "objet": "tripoux-de-memoire" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "causses-croutes.guichet",
+    "nom": "Le guichet de Pierre Sèche",
+    "articles": [{ "objet": "cle-de-croute" }],
+    "rachete": ["ressource"]
+  }
+]

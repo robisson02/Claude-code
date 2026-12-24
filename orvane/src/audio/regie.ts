@@ -72,7 +72,7 @@ export class Regie {
 
   // --- S'éveiller, s'endormir ---------------------------------------------------------------------------------------
 
-  /** À appeler au démarrage ou au premier geste, autant de fois qu'on veut. */
+  /** À appeler au tout début, avant la première image ; on peut le rappeler autant qu'on veut. */
   debloquer(): void {
     if (typeof document === 'undefined') return;
     if (!this.branchee) {
@@ -81,8 +81,9 @@ export class Regie {
       document.addEventListener('visibilitychange', () => { this.cacher(document.hidden); });
       addEventListener('pagehide', () => { this.cacher(true, true); });
       addEventListener('pageshow', () => { this.cacher(document.hidden); });
-      // Contexte et bruitages se préparent sans attendre le geste : le tout premier toucher s'entend, et ne fait rien attendre.
-      if (fabrique()) { this.banque = new Banque(FREQUENCE); this.accorder(); setTimeout(() => { if (!this.ctx) this.construire(); this.banque?.preparer(NOMS_EFFETS); }, 800); }
+      // Contexte et bruitages se préparent sans attendre le geste : le tout premier toucher s'entend déjà. Le contexte tout de suite,
+      // car le navigateur bloque la page le temps d'ouvrir le son (50 ms) : autant que ce soit avant la première image.
+      if (fabrique()) { this.construire(); this.banque = new Banque(FREQUENCE); this.accorder(); this.banque.preparer(['toucher']); setTimeout(() => { this.banque?.preparer(NOMS_EFFETS); }, 300); }
     }
     // Hors d'un geste, le navigateur refuserait : on attend le prochain.
     if (navigator.userActivation && !navigator.userActivation.hasBeenActive) this.armer(); else this.eveiller();

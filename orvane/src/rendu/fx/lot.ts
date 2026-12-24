@@ -7,9 +7,13 @@ type Contexte = Phaser.Renderer.WebGL.DrawingContext;
 type Rendu = Phaser.Renderer.WebGL.WebGLRenderer;
 type TextureGL = Phaser.Renderer.WebGL.Wrappers.WebGLTextureWrapper;
 
-/** PEINT : l'image, teintée. LUEUR : de la lumière en plus (`sombre` = part d'opacité gardée, 0 à 255). MATIERE : du gris vers une couleur, de `sombre` à `teinte`. */
-export const PEINT = 0, LUEUR = 9, MATIERE = 10;
-export type Mode = typeof PEINT | typeof LUEUR | typeof MATIERE;
+/**
+ * PEINT : l'image, teintée. LUEUR : de la lumière en plus (`sombre` = part d'opacité gardée, 0 à 255). MATIERE : du gris vers une couleur, de `sombre` à `teinte`.
+ * ARDENT : une image peinte dont la lumière s'ajoute, sans les franges pâles de son détourage.
+ */
+export const PEINT = 0, LUEUR = 9, MATIERE = 10, ARDENT = 11;
+export type Mode = typeof PEINT | typeof LUEUR | typeof MATIERE | typeof ARDENT;
+export const eclaire = (m: Mode): boolean => m === LUEUR || m === ARDENT;
 
 const NOM = 'LotOrvane', PAR_LOT = 512;
 const TEINTE = `vec4 applyTint(vec4 texture)
@@ -17,6 +21,7 @@ const TEINTE = `vec4 applyTint(vec4 texture)
     if (texture.a <= 0.0) return vec4(0.0);
     float mode = floor(outTintEffect.a + 0.5), a = texture.a * outTint.a;
     vec3 c = texture.rgb / texture.a;
+    if (mode == 11.0) { a *= smoothstep(0.12, 0.5, texture.a); mode = 9.0; }
     if (mode == 9.0) return vec4(c * outTint.bgr * a, a * outTintEffect.r);
     if (mode == 10.0)
     {

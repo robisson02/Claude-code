@@ -1,0 +1,90 @@
+[
+  {
+    "id": "causses-croutes.liberee",
+    "nom": "Il n'y a plus de lézard",
+    "categorie": "monde",
+    "texte": "Libère la zone « Les Causses-Croûtes ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "causses-croutes" }
+  },
+  {
+    "id": "causses-croutes.bestiaire",
+    "nom": "Chercher la petite bête",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « Les Causses-Croûtes », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "brebis-cuit",
+        "herisson-saucisson",
+        "fougasse-fugace",
+        "grillon-pain",
+        "dur-a-cuire",
+        "bete-a-manger-du-foin",
+        "lezard-prix"
+      ]
+    }
+  },
+  {
+    "id": "causses-croutes.defi-1",
+    "nom": "Sans queue ni tête, mais surtout sans queue",
+    "categorie": "donjon",
+    "texte": "Gagner sans frapper une seule Queue-leurre-leurre.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "pierrier-des-prix-casses", "defi": "sans-queue-ni-tete-mais-surtout-sans-queue" }
+  },
+  {
+    "id": "causses-croutes.defi-2",
+    "nom": "L'ombre au tableau",
+    "categorie": "donjon",
+    "texte": "Porter le dernier coup au Lézard-Prix pendant qu'il est à l'ombre d'un muret.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "pierrier-des-prix-casses", "defi": "l-ombre-au-tableau" }
+  },
+  {
+    "id": "causses-croutes.defi-3",
+    "nom": "Sans casser la croûte",
+    "categorie": "donjon",
+    "texte": "Finir le combat sans manger un seul pain de route.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "pierrier-des-prix-casses", "defi": "sans-casser-la-croute" }
+  },
+  {
+    "id": "causses-croutes.cartes",
+    "nom": "Le tour du plateau",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Les Causses-Croûtes ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "causses-croutes.plateau-repas",
+        "causses-croutes.table-d-orientation",
+        "causses-croutes.gaufre-sans-fond",
+        "causses-croutes.pain-sec-les-eaux",
+        "causses-croutes.sur-le-pouce",
+        "causses-croutes.causse-perdu",
+        "causses-croutes.gite-et-le-couvert",
+        "causses-croutes.faim-des-haricots",
+        "causses-croutes.grande-lezarde"
+      ]
+    }
+  },
+  {
+    "id": "causses-croutes.panoplie",
+    "nom": "Tenue de casse-croûte exigée",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Casse-Croûte.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-casse-croute" }
+  },
+  {
+    "id": "causses-croutes.chapitre",
+    "nom": "Causse toujours, tu m'intéresses",
+    "categorie": "quete",
+    "texte": "Termine « Il y a un lézard ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "il-y-a-un-lezard" }
+  }
+]

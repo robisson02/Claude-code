@@ -1,0 +1,139 @@
+[
+  {
+    "id": "il-y-a-un-lezard",
+    "nom": "Il y a un lézard",
+    "type": "principale",
+    "zone": "causses-croutes",
+    "niveau": 41,
+    "donneur": "causse-toujours",
+    "prealables": [{ "type": "quete", "quete": "prives-de-desert", "etat": "faite" }],
+    "resume": "À Pain-Sec-les-Eaux, écouter Causse-Toujours jusqu'au bout : au milieu de tout le reste, il finit par dire que ses brebis disparaissent et qu'il y a un lézard quelque part.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Plateau-Repas, ramener trois Brebis-cuit parties une par une derrière une étiquette qui remue au bout d'une queue.",
+        "objectifs": [{ "type": "tuer", "monstre": "brebis-cuit", "n": 3 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Suivre les étiquettes perdues jusqu'à La Table d'Orientation : les quatre couverts montrent maintenant tous le même endroit, La Grande Lézarde.",
+        "objectifs": [{ "type": "parler", "pnj": "queue-perdue" }],
+        "dialogue": "il-y-a-un-lezard.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Au Gîte et le Couvert, aider le Compagnon du Tour à relever un muret : ce n'est pas le bruit qui ralentit un lézard, c'est l'ombre.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-causses-croutes" }],
+        "dialogue": "il-y-a-un-lezard.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Obtenir une Clé de croûte auprès de Pierre Sèche, descendre dans le Pierrier des Prix Cassés et viser la tête du Lézard-Prix, jamais la queue.",
+        "objectifs": [{ "type": "donjon", "donjon": "pierrier-des-prix-casses" }]
+      },
+      {
+        "id": "e5",
+        "texte": "Retourne voir Causse-Toujours.",
+        "objectifs": [{ "type": "parler", "pnj": "causse-toujours" }],
+        "dialogue": "il-y-a-un-lezard.e5"
+      }
+    ],
+    "recompenses": {
+      "xp": 4950,
+      "ble": 395,
+      "choix": [
+        { "objet": "beret-sistible", "n": 1 },
+        { "objet": "croute-de-guerre", "n": 1 },
+        { "objet": "godillots-en-croute-de-cuir", "n": 1 }
+      ],
+      "feve": "feve-de-la-flambee"
+    },
+    "chapitre": 7
+  },
+  {
+    "id": "elle-a-la-dalle",
+    "nom": "Elle a la dalle",
+    "type": "secondaire",
+    "zone": "causses-croutes",
+    "niveau": 42,
+    "donneur": "ella-ladalle",
+    "prealables": [],
+    "resume": "Ella Ladalle veut monter le plus grand casse-croûte du monde sur l'ongle du Pouce. Il lui faut du pain qui tienne debout, une échelle, et quelqu'un pour l'empêcher de commencer sans les autres.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Obtenir une belle tranche de deux Durs-à-cuire. Ils ne la donnent pas : il faut insister.",
+        "objectifs": [{ "type": "tuer", "monstre": "dur-a-cuire", "n": 2 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Demander à Cass Dalle son échelle, et lire le mode d'emploi jusqu'au bout.",
+        "objectifs": [{ "type": "parler", "pnj": "cass-dalle" }],
+        "dialogue": "elle-a-la-dalle.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Monter l'échelle à Sur-le-Pouce, et empêcher Ella de commencer sans les autres.",
+        "objectifs": [{ "type": "rapporter", "objet": "echelle-a-la-meuniere", "n": 1, "a": "ella-ladalle" }],
+        "dialogue": "elle-a-la-dalle.e3"
+      }
+    ],
+    "recompenses": { "xp": 1350, "ble": 105, "objets": [{ "objet": "talon-d-achille", "n": 3 }] }
+  },
+  {
+    "id": "en-faire-tout-un-foin",
+    "nom": "En faire tout un foin",
+    "type": "secondaire",
+    "zone": "causses-croutes",
+    "niveau": 44,
+    "donneur": "cass-dalle",
+    "prealables": [],
+    "resume": "Une Bête terrible rôde au Causse Perdu : elle a vidé trois granges, et elle n'a pas touché une seule brebis. Approche-la avec une botte de foin sous le bras, et demande-lui poliment ce qu'elle a contre la viande.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Prendre trois brins de causette aux Brebis-cuit, et faire la conversation à la Bête, au Causse Perdu, sous le parapluie ouvert.",
+        "objectifs": [{ "type": "rapporter", "objet": "brin-de-causette", "n": 3, "a": "bete-timide" }],
+        "dialogue": "en-faire-tout-un-foin.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Rentrer au village, et tenir sa promesse devant Cass Dalle.",
+        "objectifs": [{ "type": "parler", "pnj": "cass-dalle" }],
+        "dialogue": "en-faire-tout-un-foin.e2"
+      }
+    ],
+    "recompenses": { "xp": 1350, "ble": 105, "objets": [{ "objet": "soupe-de-pierre", "n": 2 }] }
+  },
+  {
+    "id": "un-couvert-de-plus",
+    "nom": "Un couvert de plus",
+    "type": "secondaire",
+    "zone": "causses-croutes",
+    "niveau": 46,
+    "donneur": "alain-proviste",
+    "prealables": [],
+    "resume": "Alain Proviste s'est invité à trois tables le même soir, et il n'a qu'un seul estomac. Cours d'un repas à l'autre pour goûter à sa place, et reviens lui dire où était le meilleur dessert.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "À La Grande Lézarde, dîner chez Pierre Sèche à la place d'Alain. Y laisser le moins de dents possible.",
+        "objectifs": [{ "type": "parler", "pnj": "pierre-seche" }],
+        "dialogue": "un-couvert-de-plus.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "À La Faim des Haricots, trouver la toute petite table. Regarder par terre.",
+        "objectifs": [{ "type": "parler", "pnj": "toute-petite-table" }],
+        "dialogue": "un-couvert-de-plus.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Raconter à Alain les desserts qu'il n'a pas mangés. Et garder le secret de l'assiette.",
+        "objectifs": [{ "type": "parler", "pnj": "alain-proviste" }],
+        "dialogue": "un-couvert-de-plus.e3"
+      }
+    ],
+    "recompenses": { "xp": 1350, "ble": 105, "objets": [{ "objet": "tripoux-de-memoire", "n": 2 }] }
+  }
+]

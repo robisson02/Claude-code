@@ -141,6 +141,15 @@ describe('toutes les cartes', () => {
     })).toEqual([]);
   });
 
+  it('logent les groupes à l\'écart des habitants, des portes et de l\'arrivée', () => {
+    expect(partout(({ carte: c }) => {
+      if (c.role === 'salle' || c.role === 'boss') return undefined;
+      const calmes = [...c.pnj.map(p => p.case), ...c.passages.map(p => p.acces), c.depart];
+      const g = c.groupes.find(x => calmes.some(q => Math.abs(q[0] - x.maison[0]) + Math.abs(q[1] - x.maison[1]) < 4));
+      return g ? `le groupe ${g.uid} vit collé à un lieu calme` : undefined;
+    })).toEqual([]);
+  });
+
   it('se font en moins de 60 ms en moyenne', () => { expect(temps / ids.length).toBeLessThan(60); });
 });
 
@@ -149,8 +158,10 @@ describe('ce que le joueur voit', () => {
     let genees = 0, toutes = 0;
     expect(partout((d) => {
       const c = d.carte, trop = (quoi: string, q: Case, l: number, h: number, max: number): string | undefined => { const p = partCachee(d, q, l, h); return p > max ? `${quoi} en (${q}) caché à ${Math.round(p * 100)} %` : undefined; };
+      // Une porte dans la façade d'une maison se voit si l'on voit la case où l'on se tient devant elle
+      const enFacade = (q: Case): boolean => c.decors.some(m => { const [l, h] = m.emprise ?? [1, 1]; return l > 1 && (m.case[0] !== q[0] || m.case[1] !== q[1]) && q[0] <= m.case[0] && q[0] > m.case[0] - l && q[1] <= m.case[1] && q[1] > m.case[1] - h; });
       for (const r of c.recoltes) { toutes++; if (partCachee(d, r.eau ?? r.case, 40, 40) > 0.55) genees++; }
-      return c.pnj.map(p => trop(p.id, p.case, 40, 84, 0.5)).concat(c.groupes.map(g => trop(g.uid, g.maison, 60, 70, 0.5)), c.passages.map(p => trop(p.passage.id, p.case, 50, 70, 0.55)), c.recoltes.map(r => trop(r.uid, r.eau ?? r.case, 40, 40, 0.8))).find(Boolean);
+      return c.pnj.map(p => trop(p.id, p.case, 40, 84, 0.5)).concat(c.groupes.map(g => trop(g.uid, g.maison, 60, 70, 0.5)), c.passages.map(p => enFacade(p.case) ? trop(p.passage.id, p.acces, 40, 84, 0.5) : trop(p.passage.id, p.case, 50, 70, 0.55)), c.recoltes.map(r => trop(r.uid, r.eau ?? r.case, 40, 40, 0.8))).find(Boolean);
     })).toEqual([]);
     expect(genees / toutes).toBeLessThan(0.01);
   });

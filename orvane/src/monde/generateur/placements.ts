@@ -54,9 +54,9 @@ export function placer(e: Ebauche, voulus?: { a: number[]; m: number[] }): VieEt
   };
   mesurer();
   const accessible = (q: number): boolean => t.estSol(q) && PAS[q]! >= 0;
-  /** Ici, on peut poser quelqu'un ou quelque chose sans gêner. */
+  /** Ici, on peut poser quelqu'un ou quelque chose sans gêner, ni effacer ce qu'un plan a dessiné. */
   const passe = (q: number): boolean => accessible(q) && !pris[q];
-  const posable = (i: number, interdit = CHEMIN | SORTIE | ACCES | PONT | GUE): boolean => passe(i) && !t.a(i, interdit | SORTIE | ACCES) && t.issues(i) >= 2 && caseSimple(i, passe);
+  const posable = (i: number, interdit = CHEMIN | SORTIE | ACCES | PONT | GUE): boolean => passe(i) && !(ctx.plan && t.dessus[i]) && !t.a(i, interdit | SORTIE | ACCES) && t.issues(i) >= 2 && caseSimple(i, passe);
   const seuils = CASES.filter(q => t.a(q, SORTIE)), loinDesSorties = (i: number, d: number): boolean => seuils.every(q => distance(q, i) >= d);
   const meilleure = (note: (i: number) => number | null): number => {
     let m = -1, max = -Infinity;
@@ -166,17 +166,19 @@ export function placer(e: Ebauche, voulus?: { a: number[]; m: number[] }): VieEt
   /** Cases où l'on marche dans le carré de cinq sur cinq autour d'une case. */
   const autour = (q: number): number => { const x = xDe(q), y = yDe(q); let n = 0; for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) { const i = indice(x + a, y + b); if (i >= 0 && accessible(i)) n++; } return n; };
   if (clos && ctx.groupes > 0 && departs[0]) maisons.push(milieu(departs[0].monstres, cache));
+  const habites = [...cachees, ...devants];
   for (let k = maisons.length; k < ctx.groupes && !clos; k++) {
-    const maison = (vu: number): number => meilleure(q => {
-      if (!passe(q) || cache[q]! > vu || t.a(q, SORTIE | PONT | GUE | STRUCTURE) || !loinDesSorties(q, 7) || maisons.some(m => distance(m, q) < 9)) return null;
+    /** `ecart` : à combien de cases des habitants et des portes, pour qu'on les distingue et qu'on y passe sans se battre. `large` : cases libres autour. */
+    const maison = (vu: number, ecart: number, large: number): number => meilleure(q => {
+      if (!passe(q) || cache[q]! > vu || t.a(q, SORTIE | PONT | GUE | STRUCTURE) || !loinDesSorties(q, 7) || maisons.some(m => distance(m, q) < 9) || habites.some(h => h !== undefined && distance(h, q) < ecart)) return null;
       let air = 0;
       for (let j = q * 8; j < q * 8 + 8; j++) if (accessible(TOUR[j]!)) air++;
-      if (air < 6 || autour(q) < 13) return null;
+      if (air < 6 || autour(q) < large) return null;
       const a = e.arenes.reduce((m, z) => Math.min(m, Math.hypot(CU[q]! - z.u, CV[q]! - z.v) - z.r * 0.4), 99);
       return air * 0.5 - Math.max(0, a) * 0.35 - 5 * cache[q]! + alea.suivant() * 3;
     });
-    let i = maison(0.5);
-    if (i < 0) i = maison(1);
+    let i = -1;
+    for (const [vu, ecart, large] of [[0.5, 6, 16], [0.5, 4, 15], [1, 4, 13], [0.5, 0, 13], [1, 0, 13]] as const) if (i < 0) i = maison(vu, ecart, large);
     if (i < 0) break;
     maisons.push(i);
   }
@@ -254,7 +256,7 @@ export function placer(e: Ebauche, voulus?: { a: number[]; m: number[] }): VieEt
   let depart = four?.acces ?? null;
   if (!depart && clos && departs[0]) depart = caseDe(milieu(departs[0].artisans, cache));
   if (!depart) {
-    const i = meilleure(q => (pris[q] || t.a(q, SORTIE) ? null : (t.a(q, CHEMIN) ? 1.5 : 0) - Math.hypot(CU[q]! - e.centre.u, CV[q]! - e.centre.v) * 0.3 - (maisons.some(m => distance(m, q) < 5) ? 2 : 0)));
+    const i = meilleure(q => (pris[q] || t.a(q, SORTIE) ? null : (t.a(q, CHEMIN) ? 1.5 : 0) - Math.hypot(CU[q]! - e.centre.u, CV[q]! - e.centre.v) * 0.3 - (maisons.some(m => distance(m, q) < 5) ? 6 : 0)));
     depart = caseDe(i >= 0 ? i : origine);
   }
   return { departs, recoltes, pnj, passages, groupes, depart, pris };

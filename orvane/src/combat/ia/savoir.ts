@@ -229,14 +229,15 @@ function noterSol(v: Savoir): void {
   // Une attaque annoncée vaut mieux qu'on perde son tour à l'éviter.
   const grave = Math.max(25 * v.k, maxVictuailles(c) * 0.6);
   const ajouter = (cases: readonly Case[], prix: number) => { for (const k of cases) if (k[0] >= 0 && k[1] >= 0 && k[0] < v.largeur && k[1] < v.hauteur) v.sol[k[1] * v.largeur + k[0]]! += prix; };
-  let sur = false;
+  const dedans = (k: Case) => k[0] >= 0 && k[1] >= 0 && k[0] < v.largeur && k[1] < v.hauteur, sures: Case[] = [];
   for (const a of etat.boss.annonces) {
     if (a.type === 'danger') ajouter(a.cases, grave);
-    if (a.type === 'sur' && a.cases.length) sur = true;
+    if (a.type === 'sur') sures.push(...a.cases.filter(dedans));
   }
-  if (!sur) return;
-  for (let i = 0; i < v.sol.length; i++) v.sol[i]! += grave;
-  for (const a of etat.boss.annonces) if (a.type === 'sur') ajouter(a.cases, -grave);
+  if (!sures.length) return;
+  // Partout ailleurs, c'est grave ; un peu moins près d'un abri : trop loin pour ce tour, on marche quand même vers lui.
+  distancesMarche(v, v.marche, sures);
+  for (let i = 0; i < v.sol.length; i++) { const d = v.marche[i]!; if (d) v.sol[i]! += grave * (0.7 + 0.03 * Math.min(10, d)); }
 }
 /** Remplit `dist` avec les Pas à faire pour atteindre les cases de départ (on traverse les combattants). */
 export function distancesMarche(v: Savoir, dist: Int16Array, departs: readonly Case[]): void {

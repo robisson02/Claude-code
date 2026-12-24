@@ -1,0 +1,123 @@
+[
+  {
+    "id": "causse-toujours",
+    "nom": "Causse-Toujours",
+    "titre": "berger et vieux croûton",
+    "carte": "causses-croutes.pain-sec-les-eaux",
+    "dessin": { "id": "causse-toujours" },
+    "role": "quete",
+    "dialogue": "causse-toujours.dialogue"
+  },
+  {
+    "id": "cass-dalle",
+    "nom": "Cass Dalle",
+    "titre": "sandwichière",
+    "carte": "causses-croutes.pain-sec-les-eaux",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "f",
+      "peau": "#C98F62",
+      "cheveux": "#8C8780",
+      "tenue": [{ "forme": "beret", "couleurs": ["#8F9C5C", "#C4472F"] }, { "forme": "cape", "couleurs": ["#C4472F", "#F4F1EA"] }]
+    },
+    "role": "marchand",
+    "boutique": "causses-croutes.etal",
+    "dialogue": "cass-dalle.dialogue"
+  },
+  {
+    "id": "ella-ladalle",
+    "nom": "Ella Ladalle",
+    "titre": "affamée professionnelle",
+    "carte": "causses-croutes.sur-le-pouce",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "f",
+      "peau": "#E3BC94",
+      "cheveux": "#8C8780",
+      "tenue": [{ "forme": "beret", "couleurs": ["#C4472F", "#8F9C5C"] }, { "forme": "cape", "couleurs": ["#8F9C5C", "#F4F1EA"] }]
+    },
+    "role": "quete",
+    "dialogue": "ella-ladalle.dialogue"
+  },
+  {
+    "id": "alain-proviste",
+    "nom": "Alain Proviste",
+    "titre": "invité surprise",
+    "carte": "causses-croutes.gite-et-le-couvert",
+    "dessin": {
+      "classe": "pateladin",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#2B2019",
+      "tenue": [{ "forme": "beret", "couleurs": ["#C4472F", "#8F9C5C"] }, { "forme": "cape", "couleurs": ["#8F9C5C", "#F4F1EA"] }]
+    },
+    "role": "quete",
+    "dialogue": "alain-proviste.dialogue"
+  },
+  {
+    "id": "pierre-seche",
+    "nom": "Pierre Sèche",
+    "titre": "muretier à l'humour très sec",
+    "carte": "causses-croutes.grande-lezarde",
+    "dessin": {
+      "classe": "bouchevalier",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#A8743F",
+      "tenue": [{ "forme": "beret", "couleurs": ["#8F9C5C", "#C4472F"] }, { "forme": "cape", "couleurs": ["#C4472F", "#D8CDB2"] }]
+    },
+    "role": "donjon",
+    "boutique": "causses-croutes.guichet",
+    "dialogue": "pierre-seche.dialogue"
+  },
+  {
+    "id": "queue-perdue",
+    "nom": "Une queue, toute seule",
+    "titre": "en promotion, visiblement",
+    "carte": "causses-croutes.table-d-orientation",
+    "dessin": { "id": "queue-leurre-leurre" },
+    "role": "ambiance",
+    "dialogue": "queue-perdue.dialogue",
+    "condition": { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "compagnon-du-tour-causses-croutes",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "causses-croutes.gite-et-le-couvert",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-causses-croutes.dialogue",
+    "condition": { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "encours", "etape": "e3" }
+  },
+  {
+    "id": "mere-fournil-causses-croutes",
+    "nom": "Mère Fournil",
+    "titre": "boulangère de la toute première fournée",
+    "carte": "causses-croutes.pain-sec-les-eaux",
+    "dessin": { "id": "mere-fournil" },
+    "role": "quete",
+    "dialogue": "mere-fournil-causses-croutes.dialogue",
+    "condition": { "type": "quete", "quete": "il-y-a-un-lezard", "etat": "faite" }
+  },
+  {
+    "id": "bete-timide",
+    "nom": "La Bête du Causse Perdu",
+    "titre": "terreur du pays, au foin",
+    "carte": "causses-croutes.causse-perdu",
+    "dessin": { "id": "bete-a-manger-du-foin" },
+    "role": "ambiance",
+    "dialogue": "bete-timide.dialogue",
+    "condition": { "type": "quete", "quete": "en-faire-tout-un-foin", "etat": "encours" }
+  },
+  {
+    "id": "toute-petite-table",
+    "nom": "Une toute petite table",
+    "titre": "mise pour deux",
+    "carte": "causses-croutes.faim-des-haricots",
+    "dessin": { "id": "lapain-nain" },
+    "role": "ambiance",
+    "dialogue": "toute-petite-table.dialogue",
+    "condition": { "type": "quete", "quete": "un-couvert-de-plus", "etat": "encours", "etape": "e2" }
+  }
+]

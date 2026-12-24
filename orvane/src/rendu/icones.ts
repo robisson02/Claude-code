@@ -1,15 +1,14 @@
 // Les icônes de l'interface HTML : objets (recolorés selon leur fiche), sorts, menus, monstres, artisans.
 // Chaque fonction rend tout de suite un <canvas> à insérer ; le dessin y apparaît dès que son atlas est chargé.
-import { dessinPret, dessinerArtisan, type DessinArtisan } from './artisan';
+import { artisanDePnj, dessinPret, dessinerArtisan, type ArtisanVu, type DessinArtisan } from './artisan';
 import plan from './atlas.json';
 import { couleur, recolorier, POUR_ICONES, type Couleur } from './recolore';
-import type { ObjetDef, SortDef } from '../types/contenu';
-import type { Artisan } from '../types/etat';
+import type { DessinPnj, ObjetDef, SortDef } from '../types/contenu';
 
 type Place = [number, number, number, number, number, number];
 const PLAN = plan as unknown as Record<string, { l: number; h: number; i: Record<string, Place> }>;
 const ou = new Map<string, string>();
-for (const [atlas, a] of Object.entries(PLAN)) for (const n of Object.keys(a.i)) if (/^[isupho]:/.test(n)) ou.set(n, atlas);
+for (const [atlas, a] of Object.entries(PLAN)) for (const n of Object.keys(a.i)) if (/^[isupho]:/.test(n) || /^(c-|commis)/.test(atlas)) ou.set(n, atlas);
 
 const RACINE = './ressources/atlas/';
 const feuilles = new Map<string, Promise<HTMLImageElement | null>>();
@@ -37,9 +36,9 @@ function toile(taille: number, classe = ''): HTMLCanvasElement {
   return c;
 }
 
-/** Dessine une source au centre d'une toile carrée, sans la déformer. */
-function centrer(c: HTMLCanvasElement, src: CanvasImageSource, x: number, y: number, w: number, h: number, miroir = false): void {
-  const g = c.getContext('2d')!, k = Math.min(c.width / w, c.height / h) * .96, l = w * k, t = h * k;
+/** Dessine une source au centre d'une toile carrée, sans la déformer. marge : la part de la toile qu'elle remplit. */
+function centrer(c: HTMLCanvasElement, src: CanvasImageSource, x: number, y: number, w: number, h: number, miroir = false, marge = .96): void {
+  const g = c.getContext('2d')!, k = Math.min(c.width / w, c.height / h) * marge, l = w * k, t = h * k;
   g.imageSmoothingQuality = 'high';
   if (miroir) { g.translate(c.width, 0); g.scale(-1, 1); }
   g.drawImage(src, x, y, w, h, (c.width - l) / 2, (c.height - t) / 2, l, t);
@@ -129,8 +128,8 @@ export function iconeSort(s: SortDef, taille = 48, o: OptionsIcone = {}): HTMLCa
 
 /** Portrait d'un monstre ou d'un boss (petit atlas à part, léger). */
 export function portraitMonstre(id: string, taille = 64, o: OptionsIcone & { silhouette?: boolean } = {}): HTMLCanvasElement {
-  const c = toile(taille, o.classe);
-  void peinte(`p:${id}`, null, null).then(i => {
+  const c = toile(taille, o.classe), nom = imageDuPortrait(id);
+  void (nom ? peinte(nom, null, null) : Promise.resolve(null)).then(i => {
     if (!i) return manquante(c);
     centrer(c, i, 0, 0, i.width, i.height, o.miroir);
     if (o.silhouette) { const g = c.getContext('2d')!; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#3B2F22'; g.fillRect(0, 0, c.width, c.height); }
@@ -138,12 +137,37 @@ export function portraitMonstre(id: string, taille = 64, o: OptionsIcone & { sil
   return c;
 }
 
-/** Portrait d'un artisan avec sa tenue (équipement visible compris). 'buste' : tête et épaules ; 'entier' : de la tête aux pieds. */
-export function portraitArtisan(a: Pick<Artisan, 'classe' | 'apparence'> & { equipement?: Artisan['equipement'] }, taille = 96, o: OptionsIcone & { cadrage?: 'buste' | 'entier'; dos?: boolean } = {}): HTMLCanvasElement {
-  const c = toile(taille, o.classe), entier = o.cadrage === 'entier', vue = { dos: o.dos, echelle: c.height > (entier ? 300 : 130) ? 1 : .62 };
-  const poser = (d: DessinArtisan | null) => { if (!d) manquante(c); else if (entier) centrer(c, d.toile, 0, 0, d.toile.width, d.toile.height, o.miroir); else centrer(c, d.toile, d.buste.x, d.buste.y, d.buste.c, d.buste.c, o.miroir); };
+/** L'image qui sert de portrait à une créature : le sien, sinon la créature entière. */
+const imageDuPortrait = (id: string): string | null => (ou.has(`p:${id}`) ? `p:${id}` : ou.has(id) ? id : null);
+/** Cette créature a-t-elle de quoi faire un portrait ? */
+export const portraitExiste = (id: string): boolean => imageDuPortrait(id) !== null;
+
+/** 'buste' (par défaut) : tête et épaules ; 'entier' : de la tête aux pieds. */
+export interface OptionsPortrait extends OptionsIcone { cadrage?: 'buste' | 'entier'; dos?: boolean }
+
+/** Portrait d'un artisan avec sa tenue, équipement visible compris. */
+export function portraitArtisan(a: ArtisanVu, taille = 96, o: OptionsPortrait = {}): HTMLCanvasElement {
+  const c = toile(taille, o.classe), entier = o.cadrage === 'entier', f = c.height / (entier ? 310 : 145), vue = { dos: o.dos, echelle: f <= 1 ? .62 : f <= 1.75 ? 1 : 1.5 };
+  const poser = (d: DessinArtisan | null) => { if (!d) manquante(c); else if (entier) centrer(c, d.toile, 0, 0, d.toile.width, d.toile.height, o.miroir); else centrer(c, d.toile, d.buste.x, d.buste.y, d.buste.c, d.buste.c, o.miroir, 1); };
   const pret = dessinPret(a, vue);
   if (pret) poser(pret); else void dessinerArtisan(a, vue).then(poser);
+  return c;
+}
+
+/** Portrait d'un habitant : sa peinture à lui s'il en a une, sinon un artisan dans sa tenue. */
+export function portraitPnj(d: DessinPnj, taille = 96, o: OptionsPortrait = {}): HTMLCanvasElement {
+  const id = d.id;
+  if (!id || !ou.has(id)) return portraitArtisan(artisanDePnj(d), taille, o);
+  const c = toile(taille, o.classe);
+  void peinte(id, null, null).then(i => {
+    if (!i) return manquante(c);
+    if (o.cadrage === 'entier' || i.width > i.height * .92) return centrer(c, i, 0, 0, i.width, i.height, o.miroir);
+    // quelqu'un debout : un carré autour de la tête
+    const cote = i.height * .64, p = i.getContext('2d')!.getImageData(0, 0, i.width, Math.round(i.height * .36)).data;
+    let s = 0, n = 1;
+    for (let k = 3; k < p.length; k += 4) if (p[k]! > 128) { s += (k >> 2) % i.width; n++; }
+    centrer(c, i, s / n - cote / 2, -cote * .05, cote, cote, o.miroir, 1);
+  });
   return c;
 }
 

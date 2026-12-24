@@ -23,7 +23,8 @@ export const son = {
   jouer(effet: Libre<NomEffet> | null, opts?: OptionsSon): void { if (effet !== null) regie.jouer(effet, opts); },
   /** Volumes de 0 à 1. */
   volumes(musique: number, sons: number): void { regie.volumes(musique, sons); },
-  /** À appeler au démarrage, ou au premier geste du joueur (les navigateurs bloquent le son avant) : le son attend le geste. */
+  /** À appeler au tout début du jeu, avant la première image. Les navigateurs se taisent jusqu'au premier geste : le son l'attend, et
+   *  fabrique ses bruitages d'avance. */
   debloquer(): void { regie.debloquer(); },
   /** Fond naturel, à bas volume : un nom d'ambiance ou un style de carte ; null : aucun. */
   ambiance(nom: Libre<NomAmbiance> | null): void { ambiances.demander(nom); },

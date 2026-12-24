@@ -1,0 +1,130 @@
+[
+  {
+    "id": "lezard-prix",
+    "nom": "Le Lézard-Prix",
+    "zone": "causses-croutes",
+    "niveaux": [47, 47],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "lezard",
+    "multiplicateurs": { "victuailles": 6, "degats": 1.6 },
+    "cm": 9,
+    "pas": 4,
+    "ouverture": 1.2,
+    "rideau": 1.5,
+    "fauxFuyant": 1.5,
+    "conservation": { "F": 20, "E": -15 },
+    "sorts": [
+      {
+        "id": "lezard-prix.morsure-au-rabais",
+        "nom": "Morsure au rabais",
+        "niveau": 1,
+        "element": "T",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1 }],
+        "texte": "Une petite morsure, mais il t'en compte deux pour le prix d'une.",
+        "icone": "morsure"
+      },
+      {
+        "id": "lezard-prix.pluie-d-etiquettes",
+        "nom": "Pluie d'étiquettes",
+        "niveau": 1,
+        "element": "F",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 6, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "croix", "taille": 1 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.8 }],
+        "texte": "Des étiquettes brûlantes tombent en croix. Aucune n'annonce le vrai prix.",
+        "icone": "jet"
+      }
+    ],
+    "butin": [
+      { "objet": "queue-de-promo", "taux": 100, "n": [2, 3] },
+      { "objet": "lezard-decoratif", "taux": 12 },
+      { "objet": "lezard-menager", "taux": 12 },
+      { "objet": "lezards-et-metiers", "taux": 12 },
+      { "objet": "lezard-martial", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "lezard-prix",
+    "taille": 2,
+    "repliques": [
+      "Tout doit disparaître. Surtout vous.",
+      "Ne me faites pas d'ombre !",
+      "Regardez plutôt ma queue, elle est en solde."
+    ],
+    "texte": "Il bronze toute l'année sur un tas d'étiquettes et change de prix comme on change de peau. Sa queue est toujours en promotion : une achetée, une qui repousse.",
+    "mecanique": "lezard-prix",
+    "titre": "Le Bronzeur à prix cassé",
+    "affiche": "lezard-prix",
+    "gardes": [{ "monstre": "brebis-cuit", "n": [0, 1, 2, 2] }],
+    "phases": [
+      {
+        "nom": "Prix fort",
+        "annonce": "Il se dore au soleil.",
+        "texte": "De face, tes coups font plus mal ; de dos, ses étiquettes les amortissent. Au soleil, il reprend des forces : pousse-le à l'ombre d'un muret."
+      },
+      {
+        "nom": "Prix cassé : −25 %",
+        "annonce": "Il casse ses prix et abandonne sa queue !",
+        "texte": "Sa queue est un leurre : la moitié de ce que tu lui prends le nourrit. Laisse-la sécher."
+      },
+      {
+        "nom": "Prix cassé : −50 %",
+        "annonce": "Moitié prix !",
+        "texte": "Deux queues à ne pas frapper. Toutes les quatre manches, le soleil tape : mets-toi à l'ombre dès l'annonce."
+      },
+      {
+        "nom": "Prix cassé : −75 %",
+        "annonce": "Tout doit disparaître !",
+        "texte": "Trois queues, un lézard pressé d'en finir. Reste face à lui et ne regarde pas ailleurs."
+      }
+    ],
+    "conseils": [
+      "Frappe-le à la tête juste avant son tour : il oublie de bronzer.",
+      "Repère tout de suite les cases à l'ombre des murets : elles te sauveront au coup de soldes.",
+      "Une queue se dessèche seule en trois manches. Ne gaspille pas un seul sort dessus."
+    ],
+    "defis": [
+      {
+        "id": "sans-queue-ni-tete-mais-surtout-sans-queue",
+        "nom": "Sans queue ni tête, mais surtout sans queue",
+        "texte": "Gagner sans frapper une seule Queue-leurre-leurre.",
+        "condition": { "type": "mecanique", "cle": "sans-queue" }
+      },
+      {
+        "id": "l-ombre-au-tableau",
+        "nom": "L'ombre au tableau",
+        "texte": "Porter le dernier coup au Lézard-Prix pendant qu'il est à l'ombre d'un muret.",
+        "condition": { "type": "mecanique", "cle": "a-l-ombre" }
+      },
+      {
+        "id": "sans-casser-la-croute",
+        "nom": "Sans casser la croûte",
+        "texte": "Finir le combat sans manger un seul pain de route.",
+        "condition": { "type": "mecanique", "cle": "sans-pain" }
+      }
+    ]
+  }
+]

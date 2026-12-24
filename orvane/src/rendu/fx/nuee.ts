@@ -2,7 +2,7 @@
 // Une particule vit dans un petit monde en relief : (x, y) au sol, z au-dessus ; elle tombe, rebondit, tourne, change de couleur, s'éteint.
 import type * as Phaser from 'phaser';
 import { CADRES, cadre } from './formes';
-import { type Crayon, Feuille, LUEUR, MATIERE, type Mode, PEINT } from './lot';
+import { type Crayon, Feuille, LUEUR, MATIERE, type Mode, PEINT, eclaire } from './lot';
 
 const TOUR = Math.PI * 2;
 /** Un hasard à nous : les pages d'essai le remettent à zéro pour refaire deux fois la même image. */
@@ -40,7 +40,7 @@ export function grain(g: Grain): GrainPret {
   const t = g.teinte ?? [0xffffff], c = [t[0]!, t[t.length > 2 ? 1 : 0]!, t[t.length - 1]!], rgb = c.flatMap(q => [q >> 16 & 255, q >> 8 & 255, q & 255]);
   if (t.length === 2) for (let i = 0; i < 3; i++) rgb[3 + i] = (rgb[i]! + rgb[6 + i]!) / 2;
   const p: GrainPret = {
-    n: GRAINS.length, cadres: (typeof g.forme === 'string' ? [g.forme] : g.forme).map(cadre), mode: g.mode ?? PEINT, vie: g.vie, taille: g.taille, rgb, sombre: g.mode === LUEUR ? Math.round((g.sombre ?? 0) * 255) << 16 : g.sombre ?? 0, alpha: g.alpha ?? 1,
+    n: GRAINS.length, cadres: (typeof g.forme === 'string' ? [g.forme] : g.forme).map(cadre), mode: g.mode ?? PEINT, vie: g.vie, taille: g.taille, rgb, sombre: eclaire(g.mode ?? PEINT) ? Math.round((g.sombre ?? 0) * 255) << 16 : g.sombre ?? 0, alpha: g.alpha ?? 1,
     entre: g.entre ?? 0, sort: g.sort ?? 0.35, p0: g.pousse?.[0] ?? 1, p1: g.pousse?.[1] ?? 1, surgit: g.surgit ?? 0, vitesse: g.vitesse ?? [0, 0], monte: g.monte ?? [0, 0], poids: g.poids ?? 0, air: g.air ?? 0, rebond: g.rebond ?? -1,
     angle: g.angle ?? [0, 0], tourne: g.tourne ?? [0, 0], file: g.file ?? 0, aplat: g.aplat ?? 1, pied: g.pied ?? false, frisson: g.frisson ?? 0, large: g.large ?? 1, essentiel: g.essentiel ?? false
   };
@@ -54,7 +54,7 @@ export class Ruban {
   readonly p = new Float32Array(POINTS * 3);
   n = 0; pris = false; cadre = 0; mode: Mode = LUEUR; teinteA = 0xffffff; teinteB = 0xffffff; alphaA = 1; alphaB = 0; sombre = 0; coeur = 0; teinteCoeur = 0xffffff;
   regler(forme: string, mode: Mode, teinteA: number, teinteB: number, alphaA: number, alphaB: number, sombre = 0, coeur = 0, teinteCoeur = 0xffffff): this {
-    this.cadre = cadre(forme); this.mode = mode; this.teinteA = teinteA; this.teinteB = teinteB; this.alphaA = alphaA; this.alphaB = alphaB; this.sombre = mode === LUEUR ? Math.round(sombre * 255) << 16 : sombre; this.coeur = coeur; this.teinteCoeur = teinteCoeur; this.n = 0;
+    this.cadre = cadre(forme); this.mode = mode; this.teinteA = teinteA; this.teinteB = teinteB; this.alphaA = alphaA; this.alphaB = alphaB; this.sombre = eclaire(mode) ? Math.round(sombre * 255) << 16 : sombre; this.coeur = coeur; this.teinteCoeur = teinteCoeur; this.n = 0;
     return this;
   }
   vider(): void { this.n = 0; }
@@ -66,6 +66,10 @@ export class Ruban {
   }
   /** Donne à chaque point sa largeur : pleine à `ventre` (part de la longueur), nulle à la queue. */
   tailler(l: number, ventre = 0.12): void { for (let i = 0; i < this.n; i++) { const k = this.n > 1 ? i / (this.n - 1) : 0; this.p[i * 3 + 2] = l * (k < ventre ? 0.35 + 0.65 * k / ventre : Math.pow(1 - (k - ventre) / (1 - ventre), 0.8)); } }
+}
+/** Un acteur : une image que l'on mène soi-même, image après image (tête d'un projectile, halo qui suit). */
+export class Acteur {
+  pris = false; cadre = 0; mode: Mode = LUEUR; x = 0; y = 0; taille = 0; angle = 0; alpha = 1; teinte = 0xffffff; sombre = 0; aplat = 1; pied = false;
 }
 const melange = (a: number, b: number, k: number): number => {
   const r = (a >> 16 & 255) + ((b >> 16 & 255) - (a >> 16 & 255)) * k, v = (a >> 8 & 255) + ((b >> 8 & 255) - (a >> 8 & 255)) * k, q = (a & 255) + ((b & 255) - (a & 255)) * k;
@@ -83,13 +87,16 @@ export class Nuee extends Feuille {
   private readonly d: Float32Array;
   private n = 0;
   private readonly rubans: Ruban[];
+  private readonly acteurs: Acteur[];
+  /** Quand tout est pris, on travaille dans le vide : personne n'a à s'en soucier. */
+  private readonly sansRuban = new Ruban(); private readonly sansActeur = new Acteur();
   /** Lumière du moment sur ce qui n'éclaire pas : la nuit, la fumée s'assombrit et la flamme non. */
   readonly ambiance: [number, number, number] = [1, 1, 1];
 
-  constructor(scene: Phaser.Scene, profondeur: number, private readonly budget: Budget, rubans = 0) {
+  constructor(scene: Phaser.Scene, profondeur: number, private readonly budget: Budget, rubans = 0, acteurs = 0) {
     super(scene, profondeur);
     this.d = new Float32Array(budget.max * RANGS);
-    this.rubans = Array.from({ length: rubans }, () => new Ruban());
+    this.rubans = Array.from({ length: rubans }, () => new Ruban()); this.acteurs = Array.from({ length: acteurs }, () => new Acteur());
   }
   get vivantes(): number { return this.n; }
 
@@ -114,10 +121,15 @@ export class Nuee extends Feuille {
     this.jeter(g, 1, x, y, z, 0, 1, echelle, 0, TOUR, retard, 0, teinte, sombre, alpha);
     if (this.n > avant && angle) this.d[avant * RANGS + ANGLE]! += angle;
   }
-  /** Un ruban libre, ou null s'ils servent tous ; à rendre avec `rendre`. */
-  ruban(): Ruban | null { for (const r of this.rubans) if (!r.pris) { r.pris = true; r.n = 0; return r; } return null; }
-  rendre(r: Ruban | null): void { if (r) { r.pris = false; r.n = 0; } }
-  vider(): void { this.budget.n -= this.n; this.n = 0; for (const r of this.rubans) this.rendre(r); this.montrer(false); }
+  /** Un ruban, un acteur : à rendre avec `rendre`. */
+  ruban(): Ruban { for (const r of this.rubans) if (!r.pris) { r.pris = true; r.n = 0; return r; } return this.sansRuban; }
+  acteur(forme: string, mode: Mode, taille: number, teinte = 0xffffff, sombre = 0, aplat = 1): Acteur {
+    const a = this.acteurs.find(q => !q.pris) ?? this.sansActeur;
+    a.pris = true; a.cadre = cadre(forme); a.mode = mode; a.taille = taille; a.teinte = teinte; a.sombre = eclaire(mode) ? Math.round(sombre * 255) << 16 : sombre; a.aplat = aplat; a.alpha = 1; a.angle = 0; a.pied = false; a.x = a.y = -1e6;
+    return a;
+  }
+  rendre(...r: (Ruban | Acteur)[]): void { for (const q of r) { q.pris = false; if (q instanceof Ruban) q.n = 0; } }
+  vider(): void { this.budget.n -= this.n; this.n = 0; this.rendre(...this.rubans, ...this.acteurs); this.montrer(false); }
 
   avancer(dt: number): void {
     const { d } = this, s = dt / 1000;
@@ -140,6 +152,7 @@ export class Nuee extends Feuille {
     this.budget.n -= this.n - j; this.n = j;
     let v = j > 0;
     for (const r of this.rubans) if (r.n > 1) v = true;
+    for (const a of this.acteurs) if (a.pris) v = true;
     this.montrer(v);
   }
 
@@ -159,7 +172,7 @@ export class Nuee extends Feuille {
       const t = d[o + TEINTE]!;
       if (t >= 0) { R = t >> 16 & 255; V = t >> 8 & 255; B = t & 255; }
       else { const c3 = g.rgb, m = k < 0.5 ? k * 2 : k * 2 - 1, p = k < 0.5 ? 0 : 3; R = c3[p]! + (c3[p + 3]! - c3[p]!) * m; V = c3[p + 1]! + (c3[p + 4]! - c3[p + 1]!) * m; B = c3[p + 2]! + (c3[p + 5]! - c3[p + 2]!) * m; }
-      if (terne && g.mode !== LUEUR) { R *= ar; V *= av; B *= ab; if (g.mode === MATIERE) sombre = (((sombre >> 16 & 255) * ar) << 16) | (((sombre >> 8 & 255) * av) << 8) | ((sombre & 255) * ab); }
+      if (terne && !eclaire(g.mode)) { R *= ar; V *= av; B *= ab; if (g.mode === MATIERE) sombre = (((sombre >> 16 & 255) * ar) << 16) | (((sombre >> 8 & 255) * av) << 8) | ((sombre & 255) * ab); }
       const e = d[o + TAILLE]! * s / (q.w > q.h ? q.w : q.h) / 2;
       let l = q.w * e * g.large, h = q.h * e, cos = 1, sin = 0;
       if (g.file) {
@@ -167,6 +180,11 @@ export class Nuee extends Feuille {
         if (n > 1) { cos = vx / n; sin = vy / n; } l *= 1 + g.file * n * 0.01; h *= 1 / (1 + g.file * n * 0.0022);
       } else { const a = d[o + ANGLE]!; if (a) { cos = Math.cos(a); sin = Math.sin(a); } }
       c.image(d[o + CADRE]!, g.mode, d[o + X]!, d[o + Y]! - d[o + Z]!, l, h, cos, sin, g.aplat, (R << 16) | (V << 8) | B, al, sombre, g.pied ? 1 - 2 * q.px : 0, g.pied ? -1 : 0);
+    }
+    for (const a of this.acteurs) {
+      if (!a.pris) continue;
+      const q = CADRES[a.cadre]!, e = a.taille / Math.max(q.w, q.h) / 2, t = terne && !eclaire(a.mode) ? (((a.teinte >> 16 & 255) * ar) << 16) | (((a.teinte >> 8 & 255) * av) << 8) | ((a.teinte & 255) * ab) : a.teinte;
+      c.image(a.cadre, a.mode, a.x, a.y, q.w * e, q.h * e, a.angle ? Math.cos(a.angle) : 1, a.angle ? Math.sin(a.angle) : 0, a.aplat, t, a.alpha, a.sombre, a.pied ? 1 - 2 * q.px : 0, a.pied ? -1 : 0);
     }
   }
 
