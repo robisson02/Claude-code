@@ -17,14 +17,14 @@ interface Reglage { v: number; d: number; cm: number; pas: number; ouverture: nu
  * frappe plus fort, pour des combats courts où l'on fait attention (réglé avec `npm run simuler` : 4 à 6 manches, 25 à 40 % de Victuailles perdues).
  */
 export const ROLES: Record<Exclude<RoleMonstre, 'sbire'>, Reglage> = {
-  melee: { v: 0.75, d: 1.3, cm: 6, pas: 4, ouverture: 1, rideau: 1, fauxFuyant: 0.5, comportement: 'colle' },
-  tank: { v: 1, d: 1, cm: 6, pas: 3, ouverture: 0.8, rideau: 1.8, fauxFuyant: 0, comportement: 'colle' },
-  tireur: { v: 0.6, d: 1.1, cm: 6, pas: 3, ouverture: 1.2, rideau: 0, fauxFuyant: 1.5, comportement: 'tire' },
-  embusque: { v: 0.55, d: 1.3, cm: 6, pas: 4, ouverture: 1.3, rideau: 0.5, fauxFuyant: 2, comportement: 'embusque' },
-  controleur: { v: 0.7, d: 1.1, cm: 6, pas: 3, ouverture: 1, rideau: 0.5, fauxFuyant: 1, comportement: 'tire' },
-  soutien: { v: 0.6, d: 1, cm: 6, pas: 4, ouverture: 1.3, rideau: 0, fauxFuyant: 2, comportement: 'soutien' },
-  soigneur: { v: 0.55, d: 0.95, cm: 6, pas: 3, ouverture: 1.1, rideau: 0, fauxFuyant: 1.5, comportement: 'soigne' },
-  invocateur: { v: 0.7, d: 1.05, cm: 6, pas: 3, ouverture: 1, rideau: 0.5, fauxFuyant: 1, comportement: 'invoque' },
+  melee: { v: 0.7, d: 1.4, cm: 6, pas: 4, ouverture: 1, rideau: 1, fauxFuyant: 0.5, comportement: 'colle' },
+  tank: { v: 0.9, d: 1.1, cm: 6, pas: 3, ouverture: 0.8, rideau: 1.8, fauxFuyant: 0, comportement: 'colle' },
+  tireur: { v: 0.55, d: 1.2, cm: 6, pas: 3, ouverture: 1.2, rideau: 0, fauxFuyant: 1.5, comportement: 'tire' },
+  embusque: { v: 0.5, d: 1.4, cm: 6, pas: 4, ouverture: 1.3, rideau: 0.5, fauxFuyant: 2, comportement: 'embusque' },
+  controleur: { v: 0.65, d: 1.2, cm: 6, pas: 3, ouverture: 1, rideau: 0.5, fauxFuyant: 1, comportement: 'tire' },
+  soutien: { v: 0.55, d: 1.1, cm: 6, pas: 4, ouverture: 1.3, rideau: 0, fauxFuyant: 2, comportement: 'soutien' },
+  soigneur: { v: 0.5, d: 1.05, cm: 6, pas: 3, ouverture: 1.1, rideau: 0, fauxFuyant: 1.5, comportement: 'soigne' },
+  invocateur: { v: 0.65, d: 1.15, cm: 6, pas: 3, ouverture: 1, rideau: 0.5, fauxFuyant: 1, comportement: 'invoque' },
   boss: { v: 6.5, d: 1.25, cm: 9, pas: 3, ouverture: 1.2, rideau: 1.5, fauxFuyant: 0, comportement: 'colle' }
 };
 /** Qui craint qui : la Flambée craint l'Eaudace, qui craint l'Éclair, qui craint le Terroir, qui craint le Soufflé, qui craint la Flambée. */
@@ -155,7 +155,10 @@ export function composerGroupes(monstres: MonstreDef[], zone: string, niveau: nu
   const multi = (n: number, depuis = 0): string[][] => (n === 0 ? [[]] : ids.slice(depuis).flatMap((id, i) => multi(n - 1, depuis + i).map(r => [id, ...r])));
   const solide = (c: string[]) => c.reduce((s, id) => s + parId.get(id)!.multiplicateurs.victuailles, 0);
   const choisir = (tailles: number[], bas: number, haut: number, combien: number, brigadeMin?: number) => {
-    let l = tailles.flatMap(n => multi(n)).filter(c => { const p = poids(c); return p >= bas && p <= haut && (brigadeMin ? new Set(c).size >= 2 : solide(c) <= soliditeSeul(niveau) && (c.length < 3 || new Set(c).size >= 2)); });
+    const ecart = (c: string[]) => { const p = poids(c); return p < bas ? bas - p : Math.max(0, p - haut); };
+    let l = tailles.flatMap(n => multi(n)).filter(c => new Set(c).size >= (brigadeMin || c.length > 2 ? 2 : 1) && (brigadeMin || (!ecart(c) && solide(c) <= soliditeSeul(niveau))));
+    // Un pays de petites bêtes n'atteint pas toujours le poids voulu pour une brigade : on prend ce qui s'en approche le plus.
+    if (brigadeMin) { l.sort((a, b) => ecart(a) - ecart(b)); l = l.slice(0, Math.max(combien * 3, l.filter(c => !ecart(c)).length)); }
     // Les bêtes d'un même pays sortent en familles différentes : on préfère mélanger, et on fait passer les moins vues.
     for (let n = 0; n < combien && l.length; n++) {
       const note = (c: string[]) => c.reduce((s, id) => s + usage.get(id)!, 0) / c.length + (c.length === 1 ? 0.6 : 0) - new Set(c).size * 0.25 + pris.filter(g => g.composition.every(id => c.includes(id)) && g.composition.length === c.length).length * 5 + alea.suivant() * 0.5;
@@ -165,34 +168,35 @@ export function composerGroupes(monstres: MonstreDef[], zone: string, niveau: nu
       pris.push({ composition: mieux, poids: brigadeMin ? 3 : mieux.length === 1 ? 1 : 3, ...(brigadeMin ? { brigadeMin } : {}) });
     }
   };
-  choisir([1, 2, 3], POIDS_SEUL * 0.35, POIDS_SEUL * 0.95, 6);
+  choisir([1, 2, 3], POIDS_SEUL * 0.5, POIDS_SEUL * 0.98, 6);
   // Une bête trop lourde à deux sort seule.
   for (const id of ids) if (!usage.get(id)) { pris.push({ composition: [id], poids: 2 }); usage.set(id, 1); }
-  choisir([3, 4], POIDS_SEUL * 1.05, POIDS_SEUL * 2.2, 3, 2);
-  choisir([4, 5], POIDS_SEUL * 1.9, POIDS_SEUL * 3.4, 2, 3);
-  choisir([5, 6], POIDS_SEUL * 2.8, POIDS_SEUL * 5, 2, 4);
+  choisir([4, 5], POIDS_SEUL * 1.7, POIDS_SEUL * 3, 3, 2);
+  choisir([5, 6], POIDS_SEUL * 2.6, POIDS_SEUL * 4.5, 2, 3);
+  choisir([6], POIDS_SEUL * 3.4, POIDS_SEUL * 8, 2, 4);
   return pris;
 }
 
 /** Les trois salles d'un donjon : pour 1, 2, 3 et 4 artisans, des bêtes du pays et des sbires d'enseigne, de plus en plus fortes. */
-export function composerSalles(monstres: MonstreDef[], sbires: MonstreDef[], graine: string): string[][][] {
+export function composerSalles(monstres: MonstreDef[], sbires: MonstreDef[], niveau: number, graine: string): string[][][] {
   const alea = creerAlea(`salles/${graine}`), parId = new Map([...monstres, ...sbires].map(m => [m.id, m]));
   const poids = (c: string[]) => poidsDuGroupe(c.map(id => parId.get(id)!));
-  const bas = [0.55, 0.72, 0.88], usage = new Map<string, number>();
-  return bas.map((part, salle) => {
-    const vise = POIDS_SEUL * part * 1.12, sbire = sbires[salle % Math.max(1, sbires.length)], essais: string[][] = [];
+  const solide = (c: string[]) => c.reduce((s, id) => s + parId.get(id)!.multiplicateurs.victuailles, 0), usage = new Map<string, number>();
+  // Les Victuailles ne se rendent pas entre les salles : la première est légère, la dernière prépare au boss.
+  return [0.52, 0.65, 0.8].map((part, salle) => {
+    const vise = POIDS_SEUL * part, sbire = sbires[salle % Math.max(1, sbires.length)], essais: string[][] = [];
     for (let i = 0; i < 160; i++) {
       const n = alea.entier(2, 3), c = [...(sbire ? [sbire.id] : []), ...Array.from({ length: n - (sbire ? 1 : 0) }, () => alea.choix(monstres)!.id)];
-      if (poids(c) <= POIDS_SEUL * 1.12) essais.push(c);
+      if (poids(c) <= POIDS_SEUL * 0.9 && solide(c) <= soliditeSeul(niveau)) essais.push(c);
     }
     const note = (c: string[]) => Math.abs(poids(c) - vise) + c.reduce((s, id) => s + (usage.get(id) ?? 0), 0) * 0.35 + (c.length - new Set(c).size) * 0.4;
     const seul = essais.sort((a, b) => note(a) - note(b))[0] ?? [(sbire ?? monstres[0]!).id];
     for (const id of seul) usage.set(id, (usage.get(id) ?? 0) + 1);
     const listes = [seul];
-    // Pour les brigades, le groupe grandit : à peu près le double pour deux, le triple pour trois.
-    for (const [n, taille] of [[1, 4], [2, 5], [3, 6]] as const) {
-      const avant = listes[n - 1]!, plus = [...avant];
-      while (plus.length < Math.min(7, taille + (salle === 2 ? 1 : 0)) && poids(plus) < vise * (1 + 1.05 * n)) {
+    // Deux artisans frappent deux fois plus et encaissent deux fois plus : le poids grandit plus vite que la brigade.
+    for (const [n, taille] of [[2, 4], [3, 6], [4, 7]] as const) {
+      const plus = [...listes[n - 2]!];
+      while (plus.length < taille && poids(plus) < vise * n ** 1.7) {
         const dispo = [...monstres, ...sbires.slice(0, 2)].filter(m => plus.filter(id => id === m.id).length < 2);
         if (!dispo.length) break;
         plus.push(alea.choix(dispo)!.id);

@@ -34,7 +34,7 @@ describe('courbes de référence', () => {
   it('suivent les formules de la BIBLE', () => {
     expect(c.BUDGET[13]).toBeCloseTo(17.7);
     expect(c.BUDGET[200]).toBeCloseTo(186);
-    for (const n of [1, 13, 100, 199]) expect(c.NIVEAU[n]).toBe(Math.round(T(n) * (10 + 7 * n + 0.3 * n * n)));
+    for (const n of [1, 13, 100, 199]) expect(c.NIVEAU[n]).toBe(Math.round(2 * T(n) * (10 + 7 * n + 0.3 * n * n)));
     const combats = Array.from({ length: 199 }, (_, i) => T(i + 1)).reduce((s, x) => s + x, 0);
     expect(combats).toBeGreaterThan(1800);
     expect(combats).toBeLessThan(2600);

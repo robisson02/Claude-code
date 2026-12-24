@@ -1,0 +1,504 @@
+{
+  "zone": "pres-sales",
+  "sousTitre": "Ici, l'agneau s'assaisonne tout seul. Il préfère qu'on n'en parle pas",
+  "arrivee": "Le vent te sale les lèvres avant même de dire bonjour. À perte de vue, de l'herbe rase, des bassins blancs, et des moutons, partout, qui te regardent passer. Tu en comptes trois. Au quatrième, tu bâilles.",
+  "style": "champs",
+  "flancs": "pres-sales-herbe",
+  "meteo": 0.4,
+
+  "monstres": {
+    "bouc-emissaire": {
+      "texte": "Le lait a tourné ? C'est lui. Il pleut ? C'est lui. Un lacet défait, à l'autre bout du pays ? Il baisse la tête, et il dit pardon.",
+      "repliques": ["Vas-y, c'est sûrement mérité.", "Pardon. Pour quoi ? Pour tout."],
+      "sorts": [
+        "Vider son sac | 3 cm : degats | Tout ce qu'on lui a mis sur le dos, il te le rend d'un coup, cornes en avant.",
+        "« C'est encore ma faute » | 3 cm, soi, rond 2 sans-centre, allies, relance 3 : bouclier 0.9 2t | Il soupire, et il prend tout sur lui : ses amis, à deux cases ou moins, gagnent un bouclier pour deux tours."
+      ]
+    },
+    "sali-corne": {
+      "texte": "Une petite plante des marais, bien croquante, devenue une grosse bête à corne. Elle sait foncer. Elle ne sait pas tourner.",
+      "repliques": ["Attention, je ne freine pas !", "Croque ou craque !"],
+      "sorts": [
+        "Corne à croquer | 3 cm : degats | Un coup de corne, court et salé. Le « croc », c'est elle. Enfin, on espère.",
+        "Charge au jus | 3 cm, 2-4 ligne, cible caseLibre, croix 1 sans-centre, relance 2 : bond + degats 0.7 + pousse 1 | Elle fonce tout droit, jusqu'à quatre cases, et bouscule d'une case tout ce qui touche son arrivée."
+      ]
+    },
+    "grain-de-sel": {
+      "texte": "Il a un avis sur le temps, sur ton tablier, et sur ta façon de taper. Le plus agaçant, c'est qu'il est de bon conseil.",
+      "repliques": ["À ta place, je n'aurais pas fait ça.", "Je dis ça, je ne dis rien."],
+      "sorts": [
+        "Pincée de trop | 3 cm, 1-4 : degats | Une pincée, lancée jusqu'à quatre cases. Toujours dans l'œil, jamais dans la soupe.",
+        "« Si je peux me permettre… » | 2 cm, 1-4, cible allie, relance 2 : +20% degats 2t cible | Il souffle un conseil à un ami, qui fait 20 % de dégâts en plus pendant deux tours. Personne n'avait rien demandé."
+      ]
+    },
+    "aigrette-douce": {
+      "texte": "Son profil gauche te fait des compliments. Son profil droit les reprend, avec les intérêts.",
+      "repliques": ["Quelle jolie toque ! Dommage qu'il y ait quelqu'un dessous.", "On dirait que tu as presque fait un effort."],
+      "sorts": [
+        "Plume au vinaigre | 3 cm, 2-5 ligne : degats | Une plume bien droite, de deux à cinq cases. Elle ne tire jamais en biais : ce serait vulgaire.",
+        "Plume au miel | 3 cm, 2-5 ligne, relance 2 : degats 0.5 + retire 2 pas | Tout droit, elle aussi. Ça colle aux sabots : 2 Pas de moins à ton prochain tour."
+      ]
+    },
+    "berger-allume": {
+      "texte": "Il range les moutons par taille et les vagues par ordre d'arrivée. Toi, il ne sait pas encore où te mettre. Il cherche.",
+      "repliques": ["Qui a dépassé ? QUI A DÉPASSÉ ?", "En rang ! … Bon chien, moi."],
+      "sorts": [
+        "Coup de lanterne | 3 cm : degats | Un bon coup de lanterne, sur les doigts. On y voit plus clair après.",
+        "« Au pied ! » | 3 cm, 2-5, relance 2 : attire 4 | Un seul aboiement, et tu glisses vers lui, de quatre cases au plus. Le pire, c'est que ça marche.",
+        "Courir après sa queue | 3 cm, soi, rond 1 sans-centre, relance 2 : degats 0.9 | Il tourne sur lui-même et roussit tout ce qui le touche. Un jour, il l'attrapera."
+      ]
+    },
+    "mouton-a-cinq-pattes": {
+      "texte": "Tout le monde le cherche. Lui, il a une patte pour courir, une pour sauter, une pour tourner, une pour freiner, et une pour dire au revoir.",
+      "repliques": ["Compte bien mes pattes. Trop tard.", "On me dit rare. Je dirais : pressé."],
+      "sorts": [
+        "Cinquième patte | 3 cm : degats 0.08 x4 + degats 0.6 | Quatre petits coups, tout le monde se croit tranquille. Et puis le cinquième.",
+        "Pas de côté | 2 cm, 1-4 sans-vue, relance 2 : dans-le-dos | Il saute par-dessus toi et retombe dans ton dos, sur ses pattes. Il y en a toujours une de bonne.",
+        "Semer tout le monde | 3 cm, soi, relance 4 : derobe 2t | Il disparaît pendant deux tours. Dans de l'herbe rase, c'est du grand art."
+      ]
+    }
+  },
+
+  "boss": {
+    "defis": ["mecanique nez-creux", "Vite tondu | Vaincre le Vivaloup en neuf manches au plus. | manches 9", "mecanique sans-corne"]
+  },
+  "donjon": {
+    "texte": "Un rideau de fer, une clochette de boutique, et une bonne odeur de foin frais. « Entrez, les agneaux », dit l'écriteau. Il y a des traces de dents sur l'écriteau.",
+    "titre": "Comme le loup blanc",
+    "salles": [
+      "Tout le monde fait la queue, personne ne sait pour quoi. Celui de derrière dit que celui de devant le sait.",
+      "Les blancs à gauche, les rouges à droite. Au fond, un petit rosé bêle tout bas.",
+      "« Tondu ce soir, payé demain », promet l'affiche. En dessous, en tout petit : « et les chaussettes en garantie »."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "E2 remontant1",
+    "pieces": {
+      "toque": "chapeau | Il arrête la pluie, soi-disant. Prends quand même une serviette.",
+      "tablier": "tunique | L'air de rien, il tient très chaud. L'hiver, on te trouve soudain beaucoup d'amis.",
+      "medaille": "medaille grelot | Le vrai mérite s'entend de loin. Surtout dans les escaliers.",
+      "bague": "anneau | Il a dit « bêêê ». Dans le pays, ça veut dire oui.",
+      "ceinture": "ceinture bouton | Attache-la à chaque repas. Une main lourde est si vite arrivée.",
+      "sabots": "bottes | Légères, souples et bien ficelées. Au milieu d'un troupeau, marche vite."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "T2 fauxFuyant1",
+    "coup": "À pleines dents | Il mord d'abord. Il demande ensuite ce que c'était.",
+    "pieces": {
+      "toque": "capuche | Elle fait très peur aux moutons, et aux araignées du plafond.",
+      "tablier": "cape | Le mouton s'est retourné. On n'a jamais su ce qu'il avait vu.",
+      "medaille": "medaille ruban | Partout, on te salue. On ne sait plus d'où l'on te connaît, mais on te salue.",
+      "outil": "Il coupe le pain, le fromage, et l'appétit des autres."
+    }
+  },
+  "compagnon": { "profil": "victuailles2 rideau1", "texte": "Il laisse passer tout le monde. Même les portes." },
+
+  "objets": {
+    "bouc-d-oreille": "Se porte par paire. Le deuxième dit toujours que c'est la faute du premier.",
+    "pointe-de-sel": "« Juste une pointe », disait la recette. Elle n'avait pas dit laquelle.",
+    "cristal-mele-tout": "Approche-le de ton oreille : il te donne un conseil. Éloigne-le : il en donne deux.",
+    "plume-mi-figue-mi-raisin": "Un côté caresse, l'autre gratte. Parfaite pour les lettres de réclamation.",
+    "poil-a-frire": "Il gratte, il saute, il crépite. Ne surtout pas en remplir un coussin.",
+    "sabot-de-rechange": "Il en sème un par semaine, et ne s'en aperçoit qu'en se recomptant.",
+    "laine-du-grand-mechant-doux": "Épaisse, tiède, et pas du tout à lui. L'étiquette est restée dessus.",
+    "brin-de-plaisanterie": "Trois feuilles : c'est une blague. Quatre feuilles : c'est la même, mais bien racontée.",
+    "feuille-qui-bat-la-pierre": "Elle bat la pierre. Devant les ciseaux, elle change de sujet.",
+    "petale-de-sel": "On l'effeuille : un peu, beaucoup, une pincée, pas du tout.",
+    "palourde-oreille": "On la colle contre son oreille, et c'est elle qui écoute.",
+    "cle-des-songes": "Elle ouvre les bergeries et ferme les paupières."
+  },
+  "nouveaux": [
+    "quete | Clochette perdue | clochette #C9973F #6B4A33, bouc-emissaire 50% | Elle tinte encore un peu, toute seule, pour qu'on vienne la chercher.",
+    "quete | Grain de folie | sel-cristal #F3DAD2 #D98E7C, grain-de-sel 60% | Un seul, et l'on sourit. Trois, et l'on danse sur la table avec la soupière.",
+    "quete | Petite tarte à la crème | tarte | Bien ronde, bien légère, parfaitement équilibrée pour le lancer. C'est un hasard.",
+    "pain | Pain-bêche | Il ne parle pas aux tartines. Il se prend pour une brioche.",
+    "soupe | Velouté de trèfle à quatre louches | On en trouve rarement. Fais un vœu avant la dernière cuillère.",
+    "plat | Palourdes aux aguets | donne ouverture | Elles ont entendu ton ventre arriver bien avant toi.",
+    "toque | Toque Pré-Somptueuse | F2 coupDeMaitre1, allure beret plume | Elle n'a pas attendu ton avis : elle te va très bien.",
+    "outil harpon | Harpon Petit-Patapon | S2 ouverture1 | Il était une bergère, et ron et ron. Elle visait très bien."
+  ],
+
+  "pnj": {
+    "mouette-saunier": {
+      "accueil": "Je vous écoute. (Elle t'écoute vraiment. C'est un peu gênant.)",
+      "libere": "Cent vingt moutons, zéro loup. J'ai souri ce matin, de six heures à six heures une. C'est consigné.",
+      "bavardages": [
+        ["Vous ne plaisantez jamais ?", ["Si. Le mardi.", "> Et aujourd'hui, on est…", "Mercredi. Vous avez manqué quelque chose."]],
+        ["Vous connaissez Mère Fournil ?", "Je fournis son sel depuis trente ans. Elle m'écrit que je n'en manque pas. C'est exact : j'en ai douze tonnes."],
+        ["Que comptez-vous ? {si non quete petit-a-petit-l-oiseau-fait-son-prix faite}", "Des moutons, et il y en a un de trop. Mais on vous attend à Grand-Étal, pour une affaire d'oiseau. Or on ne commence pas deux comptes à la fois. Finissez le vôtre."]
+      ],
+      "adieu": "(Saluer, le dos bien droit.)"
+    },
+    "panurge": {
+      "accueil": "(Il s'arrête. Tout le troupeau s'arrête.) Bonjour. (Un long silence. Tous attendent la suite. Lui aussi.)",
+      "libere": "J'ai osé. (A… a… ATCHOUM ! Cent vingt moutons éternuent aussi. Très loin, un toit s'envole.) … Des années que j'attendais ça.",
+      "bavardages": [
+        ["Tu ne t'assieds jamais ?", "Une fois, au printemps. Il a fallu trois jours pour relever tout le monde."],
+        ["Tu as le nez qui remue. {si non liberee}", "Il me gratte depuis quatre ans. Si j'éternue, ils éternuent tous, et personne ne sait ce qui se passe après. Alors je pense à la mer."]
+      ],
+      "adieu": "(Partir à reculons, sans geste brusque.)"
+    },
+    "gilles-edelaine": {
+      "accueil": "(Il tricote en marchant. Le fil part de sa manche et se perd au bout de la rue.) Ne marche pas dessus : c'est mon chemin du retour.",
+      "libere": "Cette nuit, j'ai dormi trois mille mailles d'affilée. Et au réveil… maille à l'envers… mon toit avait encore grandi.",
+      "bavardages": [
+        ["Pourquoi tricoter des toits ?", ["Une maison, ça grandit. Un enfant, une grand-mère, un poêle… et hop, la cheminée dépasse des manches.", "> Et que fais-tu ?", "Je défais un rang, et je rallonge. Essaie donc avec des tuiles."]],
+        ["Et quand il pleut ?", "La laine rétrécit. L'automne dernier, toute la rue sortait à quatre pattes."]
+      ],
+      "adieu": "(Enjamber le fil, et filer.)"
+    },
+    "flore-desel": {
+      "accueil": "Bonjour ! … Et un tout petit bonjour en plus, pour la route.",
+      "libere": "(La clochette du loup tinte au-dessus de la porte.) Elle ne sonne que pour les gens bien. … Et un grain : pour les gens très bien.",
+      "bavardages": [
+        ["Tu ne vends rien par paquets ?", ["Un paquet, ça s'oublie au fond du placard. Une pincée, on y pense toute la journée.", "> Et un kilo, ça fait combien de pincées ?", "Neuf cent douze. J'ai compté, un jour de pluie. … Et une, pour arrondir."]]
+      ],
+      "adieu": "Merci ! … Et un petit merci en plus."
+    },
+    "sam-endort": {
+      "accueil": "B… (Il bâille. La marée s'arrête pour le regarder, puis elle bâille à son tour.) …onsoir. C'est le matin ? Alors, bonsoir quand même.",
+      "libere": "J'ai compté cinq. J'ai dormi. J'ai rêvé que je comptais cinq. Et je n'ai pas bâillé une seule f… (Il bâille.) …ois. Presque.",
+      "bavardages": [
+        ["Pourquoi comptes-tu les moutons ?", "Pour les autres. Eux, ils ferment les yeux. Moi, je fais passer les bêtes. C'est un métier de l'ombre. … De l'ombre tiède."],
+        ["Un conseil, avant que j'entre ?", "Ne tape pas les moutons : chacun que tu fr… (Il bâille.) …appes, c'est un repas que tu lui gardes. Lis les étiquettes. Un vrai mouton n'a pas de prix."]
+      ],
+      "adieu": "(Bâiller. C'est trop tard, de toute façon.)"
+    },
+    "compagnon-du-tour": {
+      "carte": "pre-ambule",
+      "quand": "quete chapitre encours e2",
+      "accueil": "(Il avance à quatre pattes, le nez dans l'herbe, avec beaucoup de méthode, et à reculons.)"
+    },
+    "quarante-deuxieme": {
+      "nom": "Le quarante-deuxième", "titre": "personne n'a jamais compté plus loin",
+      "carte": "pre-historique", "dessin": "mouton-sale", "quand": "non quete le-compte-est-mouton jamais",
+      "accueil": "(Il s'approche tout près de ton oreille.) Tu as bien travaillé, aujourd'hui.",
+      "adieu": "(Repartir, les épaules deux crans plus bas.)"
+    },
+    "dernier-de-la-file": {
+      "nom": "Le dernier de la file", "titre": "laisse passer tout le monde",
+      "carte": "sel-dorado", "dessin": "agneau-pascal", "quand": "quete le-compte-est-mouton encours e2",
+      "accueil": "(Il s'écarte pour te laisser passer.)"
+    },
+    "aigrette-frileuse": {
+      "nom": "Une Aigrette frileuse", "titre": "a pris froid au cou, et il y en a long",
+      "carte": "saline-d-attente", "dessin": "aigrette-douce", "quand": "quete laine-perdue-dix-de-retrouvees encours e3",
+      "accueil": "(Elle renifle avec beaucoup d'élégance.)"
+    },
+    "un-mouton": {
+      "nom": "Un mouton", "titre": "c'est lui qui le dit",
+      "carte": "vases-communicantes", "dessin": "bouc-emissaire", "quand": "quete un-mouton-peut-en-cacher-un-autre encours",
+      "accueil": "Bêêê. (Un temps.) C'était bien, ou je recommence ?"
+    },
+    "un-mouton-comme-les-autres": {
+      "nom": "Un vrai mouton", "titre": "demande à qui tu veux",
+      "carte": "pre-ambule", "dessin": "bouc-emissaire", "quand": "quete un-mouton-peut-en-cacher-un-autre faite",
+      "accueil": "(Une averse passe. Tout le troupeau lève la tête vers le ciel. Personne ne se tourne vers lui.) … Bêêê. (C'est un très grand « bêêê ».)"
+    }
+  },
+
+  "chapitre": {
+    "resume": "Il y a un mouton de trop dans les Prés-Salés. Tant que le compte est faux, personne ne s'endort : on recommence au début. Trouve le cent vingt et unième, et regarde-le bien en face.",
+    "offre": [
+      "> Que comptez-vous ? {si quete petit-a-petit-l-oiseau-fait-son-prix faite}",
+      "Les moutons. Cent vingt et un. Hier aussi, cent vingt et un. Or nous en avons cent vingt.",
+      "> Un de plus, c'est plutôt une bonne nouvelle.",
+      "Un de moins, c'est triste. Un de plus, c'est louche. Et tant que le compte est faux, personne ne s'endort : on recommence au début.",
+      "> Vous avez une piste ?",
+      "De la laine, sur la Laisse de Mer. Elle sent le chien mouillé. Or un mouton mouillé sent le mouton mouillé. J'ai vérifié.",
+      "> Je vais suivre la laine.",
+      "> Je vais dormir un peu. Enfin, essayer."
+    ],
+    "encours": "J'ai recompté, en vous enlevant. Cent vingt et un.",
+    "etapes": [
+      {
+        "faire": ["visiter laisse-de-mer", "tuer berger-allume x2"],
+        "texte": "Suivre les touffes de laine sur la Laisse de Mer. Elles sentent le chien mouillé : renifler deux Bergers-Allumés, et de très près."
+      },
+      {
+        "faire": "parler compagnon-du-tour",
+        "texte": "Les Bergers-Allumés sentent le chien grillé. Rien à voir. Reprendre la piste, le nez dans l'herbe, jusqu'au Pré-Ambule.",
+        "dit": [
+          "(Tu suis la laine, le nez dans l'herbe. Quelqu'un la suit aussi, le nez dans l'herbe, dans l'autre sens. Toc.)",
+          "> Aïe !",
+          "Aïe ! Bonjour ! Moi, je l'ai prise par la fin : j'aurai fini avant toi !",
+          "> Et qu'y avait-il, à la fin ?",
+          "Une vieille bergerie, avec une clochette de boutique ! J'ai sonné. Un gros mouton a ouvert. Il m'a reniflé, il a dit « pas assez cuit », et il a refermé. Très poli !",
+          "> Un mouton qui parle ?",
+          "Et qui sourit ! Des dents, des dents, des dents ! Bon, je file aux Faubourguignons : on m'a parlé d'une sauce ! (Il repart, droit vers la mer.)",
+          "> (Le prendre par les épaules, et le retourner.)",
+          "Ah ? Par là aussi ? Merci ! (Il s'éloigne en courant, du bon côté. Ça ne lui ressemble pas. Il a l'air un peu perdu.)",
+          "> (Se frotter le front.)"
+        ]
+      },
+      {
+        "faire": "rapporter clochette-perdue x3 a panurge",
+        "texte": "Un mouton qui parle, et une clochette de boutique… Panurge les reconnaît toutes à l'oreille, mais il en manque trois. On les a mises, comme tout le reste, sur le dos des Boucs-émissaires.",
+        "attend": "Il m'en faut trois. (Il lève trois doigts. Cent vingt moutons regardent leurs sabots, bien embêtés. Le cent vingt et unième y arrive très bien.)",
+        "dit": [
+          "Merci. Attends, je m'approche. (Cent vingt et un moutons s'approchent.) … Pas tous. (Ils reculent. Toi aussi.)",
+          "> Tu reconnais leurs voix ?",
+          "Toutes. Fais-les sonner, et dis-moi laquelle n'est pas d'ici.",
+          ">! Celle qui fait « cling ». | C'est Colette. Même toute petite, elle faisait déjà « cling ».",
+          "> Celle qui fait « et avec ceci ? ».",
+          ">! Celle qui fait « clong ». | Ça, c'est Lucien. Il s'est assis dessus. On évite d'en parler devant lui.",
+          "(Grand silence. Cent vingt moutons se tournent vers le cent vingt et unième. Il regarde ailleurs, en sifflotant.)",
+          "> C'est…",
+          "Surtout, ne cours pas. Si tu cours, ils courent, et ils ne s'arrêtent qu'une fois dans la mer. Va voir Sam Endort, au Pré-Dateur : c'est là que celui-ci rentre, la nuit.",
+          "> (S'éloigner en marchant. Tout le monde marche.)"
+        ]
+      },
+      {
+        "faire": "parler sam-endort",
+        "texte": "Au Pré-Dateur, Sam Endort garde cinq moutons, et il en compte six. Veiller une nuit avec lui, et aller jusqu'au bout sans s'endormir.",
+        "dit": [
+          "Tu tombes b… (Il bâille. Toi aussi. Un mouton aussi. Au loin, un phare aussi.) …ien. J'ai cinq moutons, et j'en compte six. Depuis un mois.",
+          "> Je vais compter avec toi.",
+          "(La nuit tombe. Ça sent le sel et la laine tiède. Un mouton passe la barrière. Un. Un autre. Deux. C'est doux, c'est lent, c'est…)",
+          ">! (Fermer les yeux, juste une seconde.) | (Il fait grand jour. Un mouton finit de mâcher ton lacet.) … On recommence ?",
+          "> (Se pincer le nez.) Trois…",
+          "Quatre. Cinq. Et s… (Il bâille.) …ix. (Le sixième passe la barrière debout, sur deux pattes. Il s'en aperçoit. Il se remet à quatre.)",
+          "> Tu as vu ses dents ?",
+          "Non, je comptais les pattes. (Au fond du pré, un rideau de fer se lève, tinte, et se baisse.) Prends ma clé. Et ne la regarde pas trop longtemps.",
+          "> (La prendre, les yeux grands ouverts.) {donner cle-des-songes}"
+        ]
+      },
+      { "faire": "donjon" }
+    ],
+    "rendue": [
+      "Cent vingt. (Elle recompte. Derrière elle, tout le village se met à ronfler.) Cent vingt. Qui était-ce ?",
+      "> Un loup, dans une peau de mouton.",
+      "Et personne n'a rien remarqué ?",
+      "> Si. L'étiquette : « Trois Blé. En promotion. »",
+      "(Un bruit. Très court. Comme une porte qui grince.) … Je vous présente mes excuses.",
+      "> (Lui tendre l'étiquette.)",
+      "Le prix est barré d'un trait en zigzag. Il est encore tiède. Or un prix ne se casse pas tout seul. … J'envoie ceci à Mère Fournil.",
+      "> Vous n'aviez jamais ri, avant ?",
+      "Une fois. Il y a neuf ans.",
+      "> Qu'est-ce qui était si drôle ?",
+      "Je ne peux pas vous le dire. Cela ferait trois.",
+      "> (Ne pas insister.)"
+    ]
+  },
+
+  "secondaires": [
+    {
+      "resume": "Sam Endort s'endort toujours au même mouton, le quarante-deuxième. Remonte la file à sa place, apprends les noms de ceux qui suivent, et découvre ce que celui-là murmure aux gens fatigués.",
+      "offre": [
+        "> Tu vas toujours jusqu'au dernier ?",
+        "Jamais. Quarante, quarante et un, quarante-d… (Il dort. Il se réveille.) …eux. Toujours au même. Après lui, je ne sais pas. Il y en a peut-être mille.",
+        "> Et si je comptais la suite ?",
+        "La file fait trois prés de long. Demande-leur leurs noms : un numéro, ce n'est pas poli. Et bouche-toi une oreille devant le quarante-deuxième. Il murmure.",
+        "> Je garde les yeux ouverts, promis.",
+        "> Rien que d'en parler, j'ai sommeil."
+      ],
+      "encours": "J'en suis à quarante et un. Je t'attends pour la suite.",
+      "etapes": [
+        {
+          "faire": "parler quarante-deuxieme",
+          "texte": "Remonter la file des moutons jusqu'au Pré-Historique, et s'arrêter devant le quarante-deuxième. Ne pas s'asseoir.",
+          "dit": [
+            "(Il attend que tu sois tout près. Il se penche. Il sent le foin et la pluie.) Tu as bien travaillé, aujourd'hui.",
+            "> … Moi ?",
+            "Toi. Pose ton sac, personne ne le prendra. Pose aussi tes épaules.",
+            "> (Poser ses épaules.)",
+            "(Tu te réveilles. L'herbe a dessiné sur ta joue. Le soleil a changé de côté. Le mouton, lui, n'a pas bougé : il te faisait de l'ombre.)",
+            "> C'est ça que tu dis à Sam ?",
+            "Toutes les nuits. Il veille pour tout le monde, et personne ne le lui dit. … Après moi, il y a Bêatrice, puis Robêrt, puis Élisabêth. Le dernier est tout au bout, au Sel-Dorado.",
+            "> Bêatrice, Robêrt, Élisabêth. Je retiens."
+          ]
+        },
+        {
+          "faire": "parler dernier-de-la-file",
+          "texte": "Suivre la file jusqu'au Sel-Dorado, et trouver le dernier. Ce sera facile : il laisse passer tout le monde.",
+          "dit": [
+            "(Tout au bout, il y a un agneau minuscule, saupoudré de sucre. Il s'écarte pour te laisser passer.)",
+            ">! (Passer devant lui.) | (Il s'écarte encore un peu. Il a l'habitude.)",
+            "> Après toi.",
+            "(Il regarde derrière lui. Il n'y a personne. Il te regarde.) … Moi ?",
+            "> Toi. Prends ton temps.",
+            "(Il fait un pas. Puis un autre. Il passe devant, bien droit, la clochette en avant. Il n'avait jamais vu la file de ce côté-là.)",
+            "> Comment t'appelles-tu ?",
+            "Pascal. (Il y tient beaucoup.)",
+            "> Viens, Pascal. Quelqu'un t'attend. {donner agneau-pascal}"
+          ]
+        },
+        {
+          "faire": "parler sam-endort",
+          "texte": "Raconter la fin à Sam Endort. Il ne l'a jamais entendue.",
+          "dit": [
+            "(Il tient ses paupières avec ses doigts.) Alors ? Après le quarante-deuxième, il y a qui ?",
+            ">! Gigot. | (Toute la file s'arrête de mâcher.) … Je n'ai rien entendu. Eux non plus. Reprenons.",
+            "> Bêatrice. Puis Robêrt. Puis Élisabêth.",
+            "Bêatrice… C'est joli. Et tout au bout, il y a un bout ?",
+            "> (S'écarter, pour que Pascal passe devant.)"
+          ]
+        }
+      ],
+      "rendue": [
+        "(Ils se regardent. L'un bâille. L'autre attend son tour.) … Alors, il y a une fin. Je croyais que c'était moi qui n'y arrivais pas.",
+        "> Sam ?",
+        "Mmh ?",
+        "> Tu as bien travaillé, aujourd'hui.",
+        "(Il dort déjà. Le soleil se lève. Pascal se met devant lui, pour lui faire de l'ombre.)",
+        "> … Quarante-trois. Quarante-quatre."
+      ],
+      "gagne": { "titre": "Dort sur ses deux oreilles", "objets": ["veloute-de-trefle-a-quatre-louches x2"] }
+    },
+    {
+      "resume": "Dans la nuit, le toit de Gilles Édelaine s'est détricoté, et le fil traverse trois prés. Suis-le en faisant la pelote. Au bout, quelqu'un avait très froid.",
+      "offre": [
+        "> Il n'y avait pas un toit, ici ?",
+        "Hier soir, si. Et ce matin, j'ouvre les yeux… maille à l'endroit… et je vois le ciel. Tout le ciel.",
+        "> Quelqu'un t'a pris ton toit ?",
+        "Quelqu'un a tiré sur le fil. Il sort par la fenêtre, il descend la rue, il s'en va vers la mer. Moi, je ne peux pas le suivre : d'habitude, c'est lui qui me ramène.",
+        "> Je vais faire la pelote.",
+        "> Dormir avec vue sur le ciel, ça doit être joli."
+      ],
+      "encours": "En attendant, je dors à la belle étoile. Elle est très belle. Elle est très froide.",
+      "etapes": [
+        {
+          "faire": "visiter laisse-de-mer",
+          "texte": "Suivre le fil jusqu'à la Laisse de Mer, en faisant la pelote. Pour l'instant, elle est grosse comme une pomme."
+        },
+        {
+          "faire": ["visiter pre-cipice", "tuer sali-corne x2"],
+          "texte": "Le fil grimpe au Pré-Cipice. Deux Sali-cornes se sont pris la corne dedans, et elles détestent le tricot. La pelote est grosse comme un melon."
+        },
+        {
+          "faire": "parler aigrette-frileuse",
+          "texte": "Le fil redescend vers la Saline d'Attente. La pelote est grosse comme toi. Au bout, quelqu'un renifle.",
+          "dit": [
+            "(Un cou. Encore du cou. Toujours du cou. Et tout autour, du bas jusqu'en haut, une écharpe au point de toit, avec un petit bout de cheminée.)",
+            "> Euh… bonjour.",
+            "Tu as vu cette longueur ? Quand un courant d'air entre en bas, il met deux jours à sortir. Un bout de laine dépassait. J'ai tiré. C'est venu tout seul.",
+            ">! C'est un toit. Rends-le. | (Elle commence à dérouler, sans discuter. Elle grelotte en silence, pour ne pas déranger.)",
+            "> Garde-la. Elle te va très bien.",
+            "(Elle rougit. Avec un cou pareil, ça prend un certain temps.)",
+            "> (Lui faire un nœud, pour que ça tienne.)",
+            "Quelle délicate attention. Quel nœud affreux. … Merci.",
+            "> (Refaire le nœud.)"
+          ]
+        },
+        {
+          "faire": "parler gilles-edelaine",
+          "texte": "Rapporter la pelote à Gilles Édelaine, avec une nouvelle un peu délicate.",
+          "dit": [
+            "Alors ? Il menait où, mon fil ?",
+            "> Au cou d'une Aigrette. Elle avait froid.",
+            "Ah. … (Trois mailles, en silence.) Et elle lui va bien, mon écharpe ?",
+            "> Très bien."
+          ]
+        }
+      ],
+      "rendue": [
+        "Alors, c'est un toit réussi. (Il regarde sa maison toute nue, puis la pelote.) J'en referai un plus petit. On se serrera.",
+        "> Gilles ? Lève la tête.",
+        "(L'Aigrette vient de se poser sur la cheminée. L'écharpe retombe des deux côtés, jusqu'aux fenêtres. La maison a déjà meilleure mine.)",
+        "> (Surtout, ne pas tirer sur le fil.)"
+      ],
+      "gagne": { "objets": ["toque-pre-somptueuse"] }
+    },
+    {
+      "resume": "Derrière chaque mouton de Panurge, il y en a un autre. Et derrière le dernier, il y a des traces bien trop pointues, qui marchent sur la pointe pour ne déranger personne. Suis-les.",
+      "offre": [
+        "> Quelque chose te tracasse ?",
+        "Ne te retourne pas. (Tu te retournes. Tout le troupeau se retourne.) … Bon. Derrière mon dernier mouton, il y a encore des traces. Et elles sont pointues.",
+        "> Un loup ?",
+        "Un loup, ça fait des trous. Là, ça marche sur la pointe, pour ne déranger personne. Ça va aux Vases Communicantes. Moi, je ne peux pas y aller discrètement. (Il fait un pas. Cent vingt moutons font un pas.)",
+        "> Je vois. J'irai sans faire de bruit.",
+        "> Je préfère les traces rondes."
+      ],
+      "encours": "Doucement, surtout. Quelqu'un qui marche sur la pointe, ça s'effraie vite.",
+      "etapes": [
+        {
+          "faire": "parler un-mouton",
+          "texte": "Suivre les traces jusqu'aux Vases Communicantes. Là-bas, le secret qu'on souffle dans le premier chenal ressort toujours dans le dernier.",
+          "dit": [
+            "(Il chuchote quelque chose dans le premier chenal. Derrière toi, le dernier chenal répète tout haut, avec des bulles : « JE NE SUIS PAS UN MOUTON ! »)",
+            "> …",
+            "Bêêê. (Il a des cornes, une barbiche, et un petit coton de laine noué sous le menton.) Je n'ai rien dit. … Si. C'est ma faute.",
+            "> Que fais-tu dans le troupeau ?",
+            "Chez moi, quand il pleut, c'est ma faute. Quand il ne pleut pas aussi. Ici, un mouton a marché sur un autre. L'autre a dit « bêêê », et ils ont continué. Personne n'a cherché qui.",
+            "> Et ça te plaît ?",
+            "J'ai trouvé ça très beau. Mais trois Aigrettes m'ont reconnu. Elles racontent partout que c'est moi. Elles n'ont pas encore dit quoi.",
+            "> Je vais aller leur parler."
+          ]
+        },
+        {
+          "faire": "tuer aigrette-douce x3",
+          "texte": "Trois Aigrettes-Douces racontent partout que c'est sa faute. De face, elles sourient. Leur apprendre la politesse, des deux côtés."
+        },
+        {
+          "faire": "parler panurge",
+          "texte": "Retourner voir Panurge, et lui dire la vérité. Ou presque.",
+          "dit": [
+            "(Derrière lui, au dernier rang, quelqu'un broute, un coton de laine sous le menton. Il demande pardon à l'herbe.) Alors ? C'était quoi, ces traces ?",
+            ">! Un bouc. | (Au dernier rang, quelqu'un arrête de mâcher.) … Un quoi ? Il y a du vent, je n'ai pas bien entendu.",
+            "> Un mouton.",
+            "Et il suit bien ?",
+            "> Très bien."
+          ]
+        }
+      ],
+      "rendue": [
+        "Alors, c'est un mouton. (Il hoche la tête. Cent vingt moutons hochent la tête. Au dernier rang, quelqu'un la hoche aussi, avec un tout petit retard.)",
+        "> (Hocher la tête.)"
+      ]
+    },
+    {
+      "titre": "Jamais deux sans trois",
+      "donneur": "flore-desel",
+      "niveau": 19,
+      "apres": "quete chapitre faite",
+      "resume": "La Mouette Sérieuse a ri deux fois en neuf ans. Flore Desel voudrait une troisième fois, rien qu'une petite. Il faut trois Grains de folie, une tarte, et quelqu'un pour la porter sans pouffer.",
+      "offre": [
+        "> Tu as l'air de préparer un mauvais coup.",
+        "Un tout petit. La Mouette a RI ! C'est la deuxième fois ! Et jamais deux sans trois. … Et un clin d'œil.",
+        "> Elle va encore présenter ses excuses.",
+        "On l'excusera. Rapporte-moi trois Grains de folie : les Grains-de-Sel en ont chacun un, bien caché sous leurs conseils. Moi, je prépare la pâte.",
+        "> Trois grains, pas un de plus.",
+        "> J'ai une réputation à tenir."
+      ],
+      "encours": "Une tarte, trois grains, une Mouette. On y est presque. … Et un sourire en plus, pour t'encourager.",
+      "etapes": [
+        {
+          "faire": "rapporter grain-de-folie x3 a flore-desel",
+          "texte": "Prendre trois Grains de folie aux Grains-de-Sel. Ils en ont tous un, et ils en ont un peu honte.",
+          "dit": [
+            "Un. Deux. Trois. (Elle saupoudre du bout des doigts, en tirant la langue.) Voilà : une tarte à la crème. Une toute petite. … Avec une cerise.",
+            "> Et ça suffira ?",
+            "Une tarte à la crème, ça fait rire depuis toujours. Tout est dans la façon de la donner.",
+            "> La façon de la donner. Compris. {donner petite-tarte-a-la-creme}"
+          ]
+        },
+        {
+          "faire": "rapporter petite-tarte-a-la-creme a mouette-saunier",
+          "texte": "Porter la tarte à la Mouette Sérieuse, bien à plat, sans pouffer. Tout est dans la façon de la donner.",
+          "attend": "Vous avez de la crème sur la manche, et rien dans les mains. Je ne pose pas de question.",
+          "dit": [
+            "Une tarte à la crème. (Elle la regarde. Elle te regarde. Elle mesure la distance.) Je vous écoute.",
+            ">! (La lui lancer au visage.) | (Elle l'attrape au vol, d'une patte, sans te quitter des yeux. Pas une goutte ne tombe. Elle te la rend.) Reprenons.",
+            "> (La lui offrir, avec une petite cuillère.)",
+            "(Elle goûte. Rien ne bouge. Elle goûte encore. Rien ne bouge, mais avec plus d'effort.) C'est drôle. Surtout vers la fin.",
+            "> Et il y a neuf ans, c'était quoi ?",
+            "… Ma cousine m'avait volé une frite. Trois ans plus tard, elle a eu des remords. Elle est venue me la rendre.",
+            "> C'est touchant.",
+            "Elle était encore chaude.",
+            "> …"
+          ]
+        }
+      ],
+      "rendue": [
+        "(Un bruit. Comme une porte qui grince. Puis comme tout un couloir.) … Trois. Je vous présente mes excuses.",
+        "> Je les accepte.",
+        "(En face, à la fenêtre de l'épicerie, Flore trace trois petites croix dans un carnet. … Et une quatrième, pour arrondir.)",
+        "> (Garder tout ça pour soi.)"
+      ],
+      "gagne": { "titre": "Fait rire les mouettes", "objets": ["palourdes-aux-aguets x2"] }
+    }
+  ],
+  "succes": { "liberee": "Tel est pris qui croyait tondre", "bestiaire": "Bêtes à manger du foin", "cartes": "Y regarder de plus prés", "panoplie": "En laine et en os", "quetes": "Tout le monde au bercail" }
+}

@@ -9,14 +9,16 @@
 //       Mie-tron (niv. 3) 26 = ×0,83 ; Grumeau chef (niv. 4) 43 = ×1,15. Les combats du début restent donc courts.
 //       Les termes en L² ont été réglés par des combats simulés (8 classes, 1 à 3 monstres, équipement de référence) : avec les
 //       0,085 et 0,004 de départ, un artisan seul perdait un combat sur deux dès le niveau 70. Avec ceux-ci il gagne en 4 à 7
-//       manches et y laisse 20 à 40 % de ses Victuailles à tous les niveaux (BIBLE §5). À revoir avec `npm run simuler`.
+//       manches et y laisse 20 à 40 % de ses Victuailles à tous les niveaux (BIBLE §5). La force de chaque rôle se règle dans
+//       outils/montage/creatures.ts, avec `npm run simuler`.
 //   R(L) = 5 + 0,1 L                  Rideau et Faux-fuyant normaux : ce qu'a un artisan ordinaire du même niveau. Entre égaux,
 //                                     on garde la moitié de ses Pas en quittant le contact.
 //   O(L) = 100 + 0,6 L                Ouverture normale (100 = celle d'un artisan sans équipement).
 //   XP(L) = 10 + 7 L + 0,3 L²         XP d'un monstre normal. Grumeau 25, Mie-tron 34 : comme dans le prototype.
 //   BLE(L) = 2 + 1,1 L + 0,01 L²      Blé d'un monstre normal ; c'est aussi l'unité des prix (docs/CONTENU.md).
-//   NIVEAU(n) = T(n) × XP(n)          XP pour passer du niveau n au suivant, avec T(n) = 1 + 0,006 n^1,6 monstres normaux à
-//                                     vaincre (BIBLE §2 : ~2 400 en tout, dont ~40 % donnés par les quêtes).
+//   NIVEAU(n) = 2 × T(n) × XP(n)      XP pour passer du niveau n au suivant, avec T(n) = 1 + 0,006 n^1,6 combats de référence (BIBLE §2 :
+//                                     ~2 400 en tout, dont ~40 % donnés par les quêtes). Un combat ordinaire d'un artisan seul rapporte
+//                                     l'XP de deux monstres normaux (2,06 en moyenne dans les zones écrites) : d'où le 2.
 //   BUDGET(L) = 6 + 0,9 L             poids total d'un objet « soigné » (BIBLE §3.2).
 //   EQUIPEMENT(L)                     ce que porte un artisan ordinaire, déduit du budget (voir equipementDeReference).
 import { join } from 'node:path';
@@ -32,6 +34,9 @@ export const O = (L: number) => 100 + 0.6 * L;
 export const XP = (L: number) => 10 + 7 * L + 0.3 * L * L;
 export const BLE = (L: number) => 2 + 1.1 * L + 0.01 * L * L;
 export const T = (n: number) => 1 + 0.006 * n ** 1.6;
+/** L'XP d'un combat ordinaire, en monstres normaux. */
+export const COMBAT = 2;
+export const NIVEAU = (n: number) => COMBAT * T(n) * XP(n);
 export const BUDGET = (L: number) => 6 + 0.9 * L;
 
 // L'artisan de référence : des pièces soignées, trois niveaux de retard, des jets moyens.
@@ -97,7 +102,7 @@ export function calculerCourbes(): Courbes {
   return {
     H: table(H), D: table(D), R: table(R), O: table(O),
     XP: table(XP, Math.round), BLE: table(BLE, Math.round),
-    NIVEAU: table(n => T(n) * XP(n), Math.round),
+    NIVEAU: table(NIVEAU, Math.round),
     BUDGET: table(BUDGET), EQUIPEMENT: EQUIPEMENT_REFERENCE
   };
 }

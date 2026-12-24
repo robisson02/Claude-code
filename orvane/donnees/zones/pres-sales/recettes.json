@@ -1,0 +1,229 @@
+[
+  {
+    "id": "recette.cle-des-songes",
+    "metier": "cuisinier",
+    "niveau": 18,
+    "objet": "cle-des-songes",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "pate-a-cle", "n": 1 },
+      { "objet": "bouc-d-oreille", "n": 2 },
+      { "objet": "brin-de-plaisanterie", "n": 2 },
+      { "objet": "palourde-oreille", "n": 2 }
+    ],
+    "xp": 39
+  },
+  {
+    "id": "recette.suroit-disant",
+    "metier": "couturier",
+    "niveau": 18,
+    "objet": "suroit-disant",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "pointe-de-sel", "n": 3 },
+      { "objet": "cristal-mele-tout", "n": 2 },
+      { "objet": "feuille-qui-bat-la-pierre", "n": 3 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 39
+  },
+  {
+    "id": "recette.tablier-laine-de-rien",
+    "metier": "couturier",
+    "niveau": 19,
+    "objet": "tablier-laine-de-rien",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "plume-mi-figue-mi-raisin", "n": 3 },
+      { "objet": "poil-a-frire", "n": 2 },
+      { "objet": "petale-de-sel", "n": 4 },
+      { "objet": "ficelle-de-cuisine", "n": 2 },
+      { "objet": "sabot-de-rechange", "n": 1 }
+    ],
+    "xp": 46
+  },
+  {
+    "id": "recette.cloche-du-merite",
+    "metier": "orfevre",
+    "niveau": 17,
+    "objet": "cloche-du-merite",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "bouc-d-oreille", "n": 3 },
+      { "objet": "pointe-de-sel", "n": 2 },
+      { "objet": "brin-de-plaisanterie", "n": 2 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 38
+  },
+  {
+    "id": "recette.agneau-de-fiancailles",
+    "metier": "orfevre",
+    "niveau": 16,
+    "objet": "agneau-de-fiancailles",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "cristal-mele-tout", "n": 4 },
+      { "objet": "plume-mi-figue-mi-raisin", "n": 2 },
+      { "objet": "brin-de-plaisanterie", "n": 4 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 36
+  },
+  {
+    "id": "recette.ceinture-de-sel-curite",
+    "metier": "sabotier",
+    "niveau": 15,
+    "objet": "ceinture-de-sel-curite",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "poil-a-frire", "n": 3 },
+      { "objet": "bouc-d-oreille", "n": 2 },
+      { "objet": "feuille-qui-bat-la-pierre", "n": 3 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 35
+  },
+  {
+    "id": "recette.bottes-de-foin",
+    "metier": "sabotier",
+    "niveau": 14,
+    "objet": "bottes-de-foin",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "pointe-de-sel", "n": 3 },
+      { "objet": "cristal-mele-tout", "n": 2 },
+      { "objet": "brin-de-plaisanterie", "n": 2 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 34
+  },
+  {
+    "id": "recette.toque-tete-de-loup",
+    "metier": "couturier",
+    "niveau": 19,
+    "objet": "toque-tete-de-loup",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "laine-du-grand-mechant-doux", "n": 2 },
+      { "objet": "plume-mi-figue-mi-raisin", "n": 4 },
+      { "objet": "sabot-de-rechange", "n": 1 },
+      { "objet": "ficelle-de-cuisine", "n": 2 },
+      { "objet": "jeton-de-chariot", "n": 2 }
+    ],
+    "xp": 46
+  },
+  {
+    "id": "recette.cape-en-mouton-retourne",
+    "metier": "couturier",
+    "niveau": 19,
+    "objet": "cape-en-mouton-retourne",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "laine-du-grand-mechant-doux", "n": 2 },
+      { "objet": "poil-a-frire", "n": 4 },
+      { "objet": "sabot-de-rechange", "n": 1 },
+      { "objet": "ficelle-de-cuisine", "n": 2 },
+      { "objet": "etiquette-decollee", "n": 2 }
+    ],
+    "xp": 46
+  },
+  {
+    "id": "recette.medaille-du-loup-blanc",
+    "metier": "orfevre",
+    "niveau": 19,
+    "objet": "medaille-du-loup-blanc",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "laine-du-grand-mechant-doux", "n": 2 },
+      { "objet": "bouc-d-oreille", "n": 4 },
+      { "objet": "sabot-de-rechange", "n": 1 },
+      { "objet": "ficelle-de-cuisine", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 46
+  },
+  {
+    "id": "recette.couteau-faim-de-loup",
+    "metier": "outilleur",
+    "niveau": 19,
+    "objet": "couteau-faim-de-loup",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "laine-du-grand-mechant-doux", "n": 2 },
+      { "objet": "pointe-de-sel", "n": 3 },
+      { "objet": "sabot-de-rechange", "n": 1 },
+      { "objet": "ficelle-de-cuisine", "n": 2 },
+      { "objet": "jeton-de-chariot", "n": 2 }
+    ],
+    "xp": 46
+  },
+  {
+    "id": "recette.pain-beche",
+    "metier": "cuisinier",
+    "niveau": 14,
+    "objet": "pain-beche",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "avoine-folle", "n": 3 },
+      { "objet": "brin-de-plaisanterie", "n": 2 },
+      { "objet": "cristal-mele-tout", "n": 1 }
+    ],
+    "xp": 29
+  },
+  {
+    "id": "recette.veloute-de-trefle-a-quatre-louches",
+    "metier": "cuisinier",
+    "niveau": 16,
+    "objet": "veloute-de-trefle-a-quatre-louches",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "brin-de-plaisanterie", "n": 3 },
+      { "objet": "persil-frise", "n": 2 },
+      { "objet": "plume-mi-figue-mi-raisin", "n": 1 }
+    ],
+    "xp": 31
+  },
+  {
+    "id": "recette.palourdes-aux-aguets",
+    "metier": "cuisinier",
+    "niveau": 18,
+    "objet": "palourdes-aux-aguets",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "feuille-qui-bat-la-pierre", "n": 3 },
+      { "objet": "poil-a-frire", "n": 2 },
+      { "objet": "avoine-folle", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 39
+  },
+  {
+    "id": "recette.toque-pre-somptueuse",
+    "metier": "couturier",
+    "niveau": 15,
+    "objet": "toque-pre-somptueuse",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "bouc-d-oreille", "n": 3 },
+      { "objet": "brin-de-plaisanterie", "n": 3 },
+      { "objet": "ficelle-de-cuisine", "n": 1 },
+      { "objet": "pointe-de-sel", "n": 1 }
+    ],
+    "xp": 35
+  },
+  {
+    "id": "recette.harpon-petit-patapon",
+    "metier": "outilleur",
+    "niveau": 17,
+    "objet": "harpon-petit-patapon",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "cristal-mele-tout", "n": 3 },
+      { "objet": "petale-de-sel", "n": 3 },
+      { "objet": "ficelle-de-cuisine", "n": 1 },
+      { "objet": "plume-mi-figue-mi-raisin", "n": 1 }
+    ],
+    "xp": 38
+  }
+]

@@ -263,6 +263,7 @@ Une réplique est un texte, ou une **liste** : ce que dit le PNJ, et, après `>`
 | `"> En forme de nez ?"` | le joueur répond, et le PNJ continue avec la ligne suivante |
 | plusieurs `>` à la suite | le joueur choisit ; toutes mènent à la même suite |
 | `">! Un escalier ? \| Un escalier qui retombe ? Change de maison."` | une mauvaise réponse : le PNJ répond, puis repose sa question |
+| `">! C'est un toit. \| (Elle grelotte.) \| Non, non, garde-la."` | pareil, et le joueur reprend avec tes mots plutôt qu'avec « Je réessaie. » |
 | `"> Merci ! {donner fennectar}"` | la réponse fait quelque chose |
 
 Deux répliques à la suite sans `>` : le programme ajoute « Et ensuite ? », « Raconte. »… Écris toi-même la réponse dès qu'elle peut être drôle.
@@ -300,6 +301,8 @@ un bavardage : on pourrait la redemander.
   `"texte": 3` dans une étape pour reprendre la 3ᵉ phrase du casting, ou ta propre phrase.
 - **Les secondaires** : titre, donneur et résumé viennent du casting. Une à trois étapes. Varie : une enquête, un choix, un goût, une course ; pas trois
   fois « rapporte-moi des peaux ».
+- `tot` : une phrase du donneur quand il est trop tôt, si « C'est encore un peu tôt pour toi… » ne va pas dans sa bouche. Ce qui manque (le niveau, ou le chapitre
+  d'avant) s'ajoute tout seul entre parenthèses.
 - Autres champs : `resume` (deux phrases ; sinon celui du casting), `niveau`, `apres` (condition pour qu'elle se propose ; avant, le donneur n'en parle pas), `titre` et `donneur` (quête de ton cru).
 - `gagne` : facultatif. `{ "objets": ["sand-wich x3"], "choix": ["cheche-midi", "palmier-d-or"], "titre": "Nez creux" }` ; `xp` et `ble` se comptent en monstres
   vaincus. Sans rien : le chapitre donne une pièce de panoplie au choix, une secondaire de quoi manger.

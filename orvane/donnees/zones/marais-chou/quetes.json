@@ -1,0 +1,170 @@
+[
+  {
+    "id": "plus-de-peur-que-de-mache",
+    "nom": "Plus de peur que de mâche",
+    "type": "principale",
+    "zone": "marais-chou",
+    "niveau": 90,
+    "donneur": "omar-aicher",
+    "prealables": [{ "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "faite" }],
+    "resume": "À Brumexelles, l'épouvantail est parti un matin, avec son chapeau, sa veste et toute la récolte. Depuis, il y a de la brume partout, et quelqu'un crie dedans.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "À l'Embarcad'Herbes, demander une place dans la barque de Gaston Ragoûdin, jusqu'aux Légubrumes. Et ne pas parler au batelier pendant qu'il rame.",
+        "objectifs": [{ "type": "parler", "pnj": "gaston-ragoudin" }, { "type": "visiter", "carte": "marais-chou.legubrumes" }],
+        "dialogue": "plus-de-peur-que-de-mache.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Reprendre aux Brocolins-Maillards trois brins de paille, et suivre la piste au sud des Légubrumes, jusqu'aux Plates-Bandes. Quelqu'un la suit déjà. Depuis hier.",
+        "objectifs": [{ "type": "rapporter", "objet": "brin-de-paille", "n": 3, "a": "compagnon-du-tour-marais-chou" }],
+        "dialogue": "plus-de-peur-que-de-mache.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "À la Grande Chou-Rave, apaiser un légume du marais au lieu de le battre : il rentre tout seul à la maison, et il ramène ses frères.",
+        "objectifs": [{ "type": "parler", "pnj": "navet-tout-seul" }],
+        "dialogue": "plus-de-peur-que-de-mache.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Aux Carottes-sont-Cuites, allumer quatre feux pour trouer la brume, puis recevoir la Clé des Champs des mains tremblantes de Harry Cover.",
+        "objectifs": [{ "type": "rapporter", "objet": "braise-d-artichaut", "n": 4, "a": "harry-cover" }],
+        "dialogue": "plus-de-peur-que-de-mache.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Entrer dans le Potager Brumisé, et dire « bouh » à la Grande Frayeur avant elle.",
+        "objectifs": [{ "type": "donjon", "donjon": "potager-brumise" }]
+      },
+      {
+        "id": "e6",
+        "texte": "Retourne voir Omar Aîcher.",
+        "objectifs": [{ "type": "parler", "pnj": "omar-aicher" }],
+        "dialogue": "plus-de-peur-que-de-mache.e6"
+      }
+    ],
+    "recompenses": {
+      "xp": 95100,
+      "ble": 2800,
+      "choix": [
+        { "objet": "chapeau-feuille-de-chou", "n": 1 },
+        { "objet": "coeur-d-artichaut", "n": 1 },
+        { "objet": "bottes-en-caout-chou", "n": 1 }
+      ]
+    },
+    "chapitre": 14
+  },
+  {
+    "id": "menager-la-chevre-et-le-chou",
+    "nom": "Ménager la chèvre et le chou",
+    "type": "secondaire",
+    "zone": "marais-chou",
+    "niveau": 91,
+    "donneur": "gaston-ragoudin",
+    "prealables": [],
+    "resume": "Gaston doit faire passer une chèvre, un chou et un loup d'une rive à l'autre, dans une barque à deux places. Tout le monde connaît la solution, sauf le loup, qui a le mal de mer.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Dégager le ponton : deux Crapotirons y attendent la chèvre, la bouche ouverte.",
+        "objectifs": [{ "type": "tuer", "monstre": "crapotiron", "n": 2 }]
+      },
+      {
+        "id": "e2",
+        "texte": "À l'Embarcad'Herbes, convaincre le loup de monter dans la barque. Lui parler de tout, sauf d'eau.",
+        "objectifs": [{ "type": "parler", "pnj": "loup-au-seau" }],
+        "dialogue": "menager-la-chevre-et-le-chou.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Annoncer la nouvelle solution à Gaston Ragoûdin. Il faudra peut-être lui prêter une perche.",
+        "objectifs": [{ "type": "parler", "pnj": "gaston-ragoudin" }],
+        "dialogue": "menager-la-chevre-et-le-chou.e3"
+      }
+    ],
+    "recompenses": { "xp": 25950, "ble": 765, "objets": [{ "objet": "pain-perdu-de-vue", "n": 3 }] }
+  },
+  {
+    "id": "faire-le-poireau",
+    "nom": "Faire le poireau",
+    "type": "secondaire",
+    "zone": "marais-chou",
+    "niveau": 92,
+    "donneur": "ruth-abaga",
+    "prealables": [],
+    "resume": "Ruth Abaga te demande d'attendre quelqu'un au bord du canal, sans bouger, et elle ne dit pas qui. Au bout d'un moment, un vrai poireau s'installe à côté de toi : c'était lui, et il s'excuse du retard.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aux Plates-Bandes, attendre quelqu'un au bord du canal. On ne sait pas qui. On ne sait pas quand. Ne pas bouger.",
+        "objectifs": [{ "type": "parler", "pnj": "pancarte-du-canal" }],
+        "dialogue": "faire-le-poireau.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Retourner voir Ruth Abaga, avec la soupe. Et des excuses, pour le panier.",
+        "objectifs": [{ "type": "parler", "pnj": "ruth-abaga" }],
+        "dialogue": "faire-le-poireau.e2"
+      }
+    ],
+    "recompenses": { "xp": 25950, "ble": 765, "objets": [{ "objet": "soupe-de-poireau-en-retard", "n": 2 }] }
+  },
+  {
+    "id": "des-vertes-et-des-pas-mures",
+    "nom": "Des vertes et des pas mûres",
+    "type": "secondaire",
+    "zone": "marais-chou",
+    "niveau": 94,
+    "donneur": "tobie-nambour",
+    "prealables": [],
+    "resume": "Tobie Nambour jure qu'il a vu un poireau danser, un chou chanter et un navet dire bonjour. Vérifie ses trois histoires une par une : deux sont fausses, et la troisième te demande l'heure.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Sur la Chou-Route, vérifier la première histoire : un poireau qui danse.",
+        "objectifs": [{ "type": "parler", "pnj": "poireau-danseur" }],
+        "dialogue": "des-vertes-et-des-pas-mures.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Au Chou-lossal, vérifier la deuxième histoire : un chou qui chante.",
+        "objectifs": [{ "type": "parler", "pnj": "chou-chanteur" }],
+        "dialogue": "des-vertes-et-des-pas-mures.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Retourner au Marécageot, et dire à Tobie Nambour ce qu'on pense de ses histoires.",
+        "objectifs": [{ "type": "parler", "pnj": "tobie-nambour" }],
+        "dialogue": "des-vertes-et-des-pas-mures.e3"
+      }
+    ],
+    "recompenses": { "xp": 25950, "ble": 755, "objets": [{ "objet": "petits-farcis-et-attrapes", "n": 2 }] }
+  },
+  {
+    "id": "ne-sous-une-bonne-feuille",
+    "nom": "Né sous une bonne feuille",
+    "type": "secondaire",
+    "zone": "marais-chou",
+    "niveau": 95,
+    "donneur": "epouvantail",
+    "prealables": [{ "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "faite" }],
+    "resume": "Au Chou-lossal, derrière la septième feuille, quelque chose fait « toc ». L'épouvantail voudrait bien savoir quoi. De loin.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Chou-lossal, compter les feuilles jusqu'à la septième, et regarder derrière. Sans faire de bruit.",
+        "objectifs": [{ "type": "parler", "pnj": "septieme-feuille" }],
+        "dialogue": "ne-sous-une-bonne-feuille.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Montrer à l'épouvantail ce qui faisait « toc ». Prévoir de le rattraper.",
+        "objectifs": [{ "type": "parler", "pnj": "epouvantail" }],
+        "dialogue": "ne-sous-une-bonne-feuille.e2"
+      }
+    ],
+    "recompenses": { "xp": 25950, "ble": 755, "objets": [{ "objet": "pain-perdu-de-vue", "n": 3 }], "titre": "Pas de velours" }
+  }
+]

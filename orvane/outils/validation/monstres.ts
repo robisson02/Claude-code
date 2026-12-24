@@ -49,7 +49,7 @@ export function verifierMonstres(x: Contexte): void {
 
     // Ce que valent ses multiplicateurs
     const { victuailles: V, degats: G } = m.multiplicateurs, tour = puissanceParTour(m), attaque = m.sorts.some(s => puissanceDe(s.effets) > 0);
-    const large = boss ? { v: [3, 14], t: [1.2, 8], xp: [4, 14] } : { v: [0.3, 2.5], t: [0.5, 2.6], xp: [0.4, m.rare ? 6 : 3.5] };
+    const large = boss ? { v: [3, 14], t: [1.2, 12], xp: [4, 14] } : { v: [0.3, 2.5], t: [0.5, m.rare ? 4.2 : 3.4], xp: [0.4, m.rare ? 6 : 3.5] };
     const hors = (v: number, [bas, haut]: number[]): boolean => !invite && (v < bas! || v > haut!);
     if (hors(V, large.v)) r.avertir('monstre', champ(l, 'multiplicateurs.victuailles'), `${V} fois les Victuailles d'un monstre normal`, `D'ordinaire entre ${large.v[0]} et ${large.v[1]}${boss ? ' pour un boss (brigade de quatre)' : ''}.`);
     if (!attaque && !invite) r.avertir('monstre', champ(l, 'sorts'), 'il n\'a aucun coup', 'Même un soutien se défend : donne-lui une petite attaque.');

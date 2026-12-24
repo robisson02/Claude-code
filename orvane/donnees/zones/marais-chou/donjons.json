@@ -1,0 +1,86 @@
+[
+  {
+    "id": "potager-brumise",
+    "zone": "marais-chou",
+    "nom": "Le Potager Brumisé",
+    "niveau": 96,
+    "cle": "cle-des-champs",
+    "porte": { "carte": "marais-chou.carottes-sont-cuites" },
+    "salles": [
+      {
+        "carte": {
+          "id": "marais-chou.potager-brumise-1",
+          "nom": "La Serre-Fesses",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "place"],
+          "texte": "Il fait frais, il fait flou. Quelque chose te frôle la jambe. C'est un poireau. Tu lui demandes pardon, au cas où."
+        },
+        "groupes": [
+          ["bonsai-de-reduction", "crapotiron"],
+          ["bonsai-de-reduction", "crapotiron", "navet-tueur", "crapotiron"],
+          ["bonsai-de-reduction", "crapotiron", "navet-tueur", "crapotiron", "artichaut-chaud", "chou-fleur"],
+          ["bonsai-de-reduction", "crapotiron", "navet-tueur", "crapotiron", "artichaut-chaud", "chou-fleur", "chou-fleur"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "marais-chou.potager-brumise-2",
+          "nom": "L'Allée des Sueurs-Froides",
+          "pos": null,
+          "role": "salle",
+          "traits": ["ruines", "cour"],
+          "texte": "Les brumisateurs s'allument sur ton passage. Un. Deux. Trois. Le quatrième s'allume derrière toi."
+        },
+        "groupes": [
+          ["panier-moyen-age", "brocolin-maillard"],
+          ["panier-moyen-age", "brocolin-maillard", "panier-moyen-age", "crapotiron"],
+          ["panier-moyen-age", "brocolin-maillard", "panier-moyen-age", "crapotiron", "bonsai-de-reduction", "chou-fleur"],
+          [
+            "panier-moyen-age",
+            "brocolin-maillard",
+            "panier-moyen-age",
+            "crapotiron",
+            "bonsai-de-reduction",
+            "chou-fleur",
+            "navet-tueur"
+          ]
+        ]
+      },
+      {
+        "carte": {
+          "id": "marais-chou.potager-brumise-3",
+          "nom": "La Chambre Froid-dans-le-Dos",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "chemin-EO"],
+          "texte": "Un chapeau, une veste, deux manches de paille, tout au fond. Ouf : ce n'est qu'un épouvantail. … Ah. Oui. Justement."
+        },
+        "groupes": [
+          ["prix-barrage", "navet-tueur"],
+          ["prix-barrage", "navet-tueur", "bonsai-de-reduction", "panier-moyen-age"],
+          ["prix-barrage", "navet-tueur", "bonsai-de-reduction", "panier-moyen-age", "artichaut-chaud", "artichaut-chaud"],
+          [
+            "prix-barrage",
+            "navet-tueur",
+            "bonsai-de-reduction",
+            "panier-moyen-age",
+            "artichaut-chaud",
+            "artichaut-chaud",
+            "panier-moyen-age"
+          ]
+        ]
+      }
+    ],
+    "boss": "grande-frayeur",
+    "sallesBoss": {
+      "id": "marais-chou.potager-brumise-boss",
+      "nom": "Le Carré de Pleine-Brume",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 2397, "objets": [{ "objet": "sueur-froide", "n": 2 }], "titre": "Bouh toi-même" },
+    "texte": "Une grande serre, toute en buée. Quelqu'un a écrit « BOUH » au doigt, de l'intérieur, et à l'envers, pour qu'on puisse le lire du dehors. C'est effrayant, mais c'est prévenant."
+  }
+]

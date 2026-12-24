@@ -26,9 +26,9 @@ definirPanneau({
   rendre(c) {
     if (!jeu.charge || !jeu.compte.artisans.length) { c.corps.append(vide('Les Halles ouvrent dès qu’il y a un artisan pour s’y présenter.', 'ui-epee')); return; }
     const v = systeme.concours(jeu.compte), joues = v.victoires + v.defaites, moi = v.rang - 1, tout = !!c.etat.tout, serie = Math.abs(v.serie);
-    const estrade = h('div.estrade', null, h('span.estrade__cote', null, h('small', null, 'ta cote'), h('b', null, nombre(v.cote))),
+    const estrade = h('div.podium', null, h('span.podium__cote', null, h('small', null, 'ta cote'), h('b', null, nombre(v.cote))),
       h('div', null, h('strong', null, `${enieme(v.rang)} sur ${v.total}`), h('p', null, joues ? `${pluriel(v.victoires, 'victoire', 'victoires')}, ${pluriel(v.defaites, 'défaite', 'défaites')}` : 'Aucun match pour l’instant'),
-        serie > 1 ? h('p.estrade__serie', { class: v.serie > 0 ? 'estrade__serie--feu' : '' }, iconeUi(v.serie > 0 ? 'el-feu' : 'el-eau', 24), v.serie > 0 ? `${serie} victoires d’affilée` : `${serie} défaites d’affilée`) : null));
+        serie > 1 ? h('p.podium__serie', { class: v.serie > 0 ? 'podium__serie--feu' : '' }, iconeUi(v.serie > 0 ? 'el-feu' : 'el-eau', 24), v.serie > 0 ? `${serie} victoires d’affilée` : `${serie} défaites d’affilée`) : null));
     // Le podium et les voisins ; le reste sur demande.
     const visible = (i: number) => tout || i < 3 || Math.abs(i - moi) <= 2, rangs: (HTMLElement | null)[] = [];
     v.classement.forEach((l, i) => {

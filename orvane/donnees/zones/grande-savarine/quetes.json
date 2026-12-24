@@ -46,7 +46,7 @@
       }
     ],
     "recompenses": {
-      "xp": 37000,
+      "xp": 74000,
       "ble": 2250,
       "choix": [
         { "objet": "bandeau-de-baba", "n": 1 },
@@ -79,7 +79,7 @@
         "dialogue": "peigner-la-girafe.e2"
       }
     ],
-    "recompenses": { "xp": 10100, "ble": 615, "objets": [{ "objet": "pain-tade", "n": 3 }] }
+    "recompenses": { "xp": 20200, "ble": 615, "objets": [{ "objet": "pain-tade", "n": 3 }] }
   },
   {
     "id": "c-est-pas-la-mare-a-boire",
@@ -113,7 +113,7 @@
         "dialogue": "c-est-pas-la-mare-a-boire.e3"
       }
     ],
-    "recompenses": { "xp": 10100, "ble": 610, "objets": [{ "objet": "soupe-de-fruits-defendus", "n": 2 }] }
+    "recompenses": { "xp": 20200, "ble": 610, "objets": [{ "objet": "soupe-de-fruits-defendus", "n": 2 }] }
   },
   {
     "id": "un-elephondant-ca-trempe-enormement",
@@ -144,7 +144,7 @@
         "dialogue": "un-elephondant-ca-trempe-enormement.e3"
       }
     ],
-    "recompenses": { "xp": 10100, "ble": 605, "objets": [{ "objet": "poulet-yassa-va", "n": 2 }] }
+    "recompenses": { "xp": 20200, "ble": 605, "objets": [{ "objet": "poulet-yassa-va", "n": 2 }] }
   },
   {
     "id": "pour-un-oui-ou-pour-un-non",
@@ -168,6 +168,6 @@
         "dialogue": "pour-un-oui-ou-pour-un-non.e2"
       }
     ],
-    "recompenses": { "xp": 10100, "ble": 605, "objets": [{ "objet": "pain-tade", "n": 3 }], "titre": "Professeur de non" }
+    "recompenses": { "xp": 20200, "ble": 605, "objets": [{ "objet": "pain-tade", "n": 3 }], "titre": "Professeur de non" }
   }
 ]

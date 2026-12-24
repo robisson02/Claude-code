@@ -1,0 +1,25 @@
+[
+  {
+    "id": "pres-sales.etal",
+    "nom": "L'étal de Flore Desel",
+    "articles": [
+      { "objet": "pain-de-route" },
+      { "objet": "pain-de-campagne-active" },
+      { "objet": "soupe-du-jour" },
+      { "objet": "retour-au-four" },
+      { "objet": "pain-beche" },
+      { "objet": "veloute-de-trefle-a-quatre-louches" },
+      { "objet": "palourdes-aux-aguets" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "pate-a-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "pres-sales.guichet",
+    "nom": "Le guichet de Sam Endort",
+    "articles": [{ "objet": "cle-des-songes" }],
+    "rachete": ["ressource"]
+  }
+]

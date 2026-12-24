@@ -339,7 +339,7 @@
     "type": "consommable",
     "niveau": 49,
     "prix": 50,
-    "icone": { "forme": "pain-de-route", "couleurs": ["#E48A32", "#7B5C86"] },
+    "icone": { "forme": "pain-de-route", "couleurs": ["#E48A32", "#F3E0BE"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 87 }], "parCombat": 3 }
   },
   {
@@ -349,7 +349,7 @@
     "type": "consommable",
     "niveau": 51,
     "prix": 85,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#E48A32", "#7B5C86"] },
+    "icone": { "forme": "soupe-bol", "couleurs": ["#E48A32", "#F3E0BE"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 368 }] }
   },
   {
@@ -359,7 +359,7 @@
     "type": "consommable",
     "niveau": 53,
     "prix": 175,
-    "icone": { "forme": "tarte", "couleurs": ["#E48A32", "#7B5C86"] },
+    "icone": { "forme": "tarte", "couleurs": ["#E48A32", "#F3E0BE"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "conservation", "valeur": 2, "minutes": 12 }] }
   },
   {

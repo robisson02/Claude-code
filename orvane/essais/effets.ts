@@ -3,7 +3,7 @@
 //   /essais/effets.html?joue=sort:distance:F:0.6&t=180    : un effet figé à 180 ms
 //   /essais/effets.html?joue=sol:nappe:F:ennemi&t=900     : ce qui reste posé au sol (nappe, piege, fournee, graine, ustensile, case:<aspect>), à l'heure voulue
 //   /essais/effets.html?planche=impacts                   : une planche de vignettes (liste dans PLANCHES), ou une liste « effet@instant,effet@instant »
-// Autres réglages : qualite=basse, reduit=1, carte=champs (sol vert) ou un identifiant de carte, dore=1 (Coup de maître), zoom=1.
+// Autres réglages : qualite=basse, reduit=1, carte=champs (sol vert) ou un identifiant de carte, dore=1 (Coup de maître), zoom=1, nu=1 (terrain plat et vide).
 import * as Phaser from 'phaser';
 import type { ObjetAuSol } from '../src/combat/types';
 import type { CarteJouable } from '../src/types/api';
@@ -28,19 +28,21 @@ const PLANCHES: Record<string, string[]> = {
   soutien: a(E.map(e => `sort:soutien:${e}`), [80, 180, 320, 480]), pose: a(E.map(e => `sort:pose:${e}`), [90, 180, 280, 420]),
   vie: ['soin@120', 'soin@300', 'soin@550', 'soin@850', 'bouclier@100', 'bouclier@230', 'bouclier@420', 'bouclier@750', 'chute@60', 'chute@180', 'chute@400', 'chute@750', 'chute:grand@60', 'chute:grand@300', 'chute:grand@650', 'chute:grand@950', 'apparition@80', 'apparition@200', 'apparition@320', 'apparition@520', 'ecrasement@60', 'ecrasement@200', 'rebond:C@60', 'rebond:F@110'],
   sol: E.map(e => `sol:nappe:${e}@1500`).concat(E.map(e => `sol:nappe:${e}:ennemi@1500`), ['sol:nappe:N:soin@1500', 'sol:nappe:F:dernier@2500', 'sol:piege:T@1500', 'sol:piege:E:carre@1500', 'sol:fournee:F:2@1500', 'sol:fournee:S:1@1500', 'sol:graine:T:1@1500', 'sol:graine:C:1@1500', 'sol:ustensile:E@1500']),
-  cases: ['danger', 'sur', 'brulure', 'glace', 'danger:parking', 'parking', 'plaque', 'ombre', 'lumiere', 'lumiere-basse', 'rayon-de-soleil', 'volet-ferme', 'cordon-de-volet', 'etiquette-invendu', 'taupiniere-marchande', 'taupiniere-marchande-ouverte', 'brique-de-lait', 'case-basse', 'mot-inconnu', 'courant-d-air'].map(x => `sol:case:${x}@1500`),
-  etale: a(['sol:nappe:E', 'sol:nappe:F', 'sol:fournee:F:3'], [60, 140, 240, 420]),
+  cases: ['danger', 'sur', 'brulure', 'glace', 'danger:parking', 'parking', 'plaque', 'ombre', 'lumiere', 'lumiere-basse', 'rayon-de-soleil', 'volet-ferme', 'cordon-de-volet', 'etiquette-invendu', 'taupiniere-marchande', 'taupiniere-marchande-ouverte', 'brique-de-lait', 'lanterne-allumee', 'lanterne-eteinte', 'coup-de-coeur', 'arrivage-perceuse', 'case-basse', 'mot-inconnu', 'courant-d-air'].map(x => `sol:case:${x}@1500`),
+  etale: a(['sol:nappe:E~0,0', 'sol:nappe:F~0,0', 'sol:nappe:N~0,0', 'sol:fournee:F:3'], [60, 140, 240, 420]),
   etats: ETATS.flatMap(e => [`etat:${e}@220`, `etat:${e}@600`]), nappes: a(E.map(e => `poser:nappe:${e}`), [60, 160, 320]).concat(a(['poser:piege:T', 'poser:fournee:F', 'poser:graine:T', 'poser:ustensile:N'], [160, 340])),
   boss: ['hurlement', 'coup-de-soldes', 'etiquette', 'rate', 'grignote', 'terre-sortie', 'terre-plonge', 'terre-creuse', 'ruee', 'eblouie', 'choc-bosse', 'terrain:plein', 'terrain:vide', 'cloche', 'porte', 'filet', 'saut', 'appel', 'vague', 'inconnu'].flatMap(b => [`boss:${b}@160`, `boss:${b}@360`])
 };
 
+if (q.has('reduit')) document.documentElement.classList.add('calme'); // le réglage « animations réduites » de l'interface
 const nom = q.get('planche'), planche = nom ? PLANCHES[nom] ?? nom.split(',') : null, boite = document.getElementById('t')!, menu = document.getElementById('m')!;
 if (planche) boite.classList.add('vignette');
 const ecran = creerEcran('t', {
   async create(this: Phaser.Scene) {
     const id = q.get('carte') ?? 'sables-d-olonne.dune-part', vraie = id.includes('.'), carte: CarteJouable = vraie ? monde.carte(id) : await (await fetch(`/essais/cartes/${id}.json`)).json(), biome = { ...D.zone(vraie ? carte.zone : 'sables-d-olonne').biome, ...(vraie ? {} : { flancs: 'terre' }) };
+    if (q.has('nu')) { carte.decors = []; carte.relief = carte.relief.map(l => l.map(() => 0)); } // un terrain plat et vide, pour bien voir
     await chargerAtlas(this, ['c-pres-sales', 'c-sables-d-olonne']);
-    const v = await VueCarte.ouvrir(this, carte, biome, { qualite: (q.get('qualite') ?? 'haute') as 'haute', densite: ecran.densite }), fx = new Effets(v, q.has('reduit') ? { reduit: true } : {}), sol = new ObjetsAuSol(v);
+    const v = await VueCarte.ouvrir(this, carte, biome, { qualite: (q.get('qualite') ?? 'haute') as 'haute', densite: ecran.densite }), fx = new Effets(v), sol = new ObjetsAuSol(v);
     // Un coin bien dégagé, près du milieu
     const plein = new Set(carte.decors.filter(d => d.bloquant).map(d => d.case.join())), libre = (c: Case) => v.terrain(c) === 'sol' && !plein.has(c.join()), mx = carte.boite.x + carte.boite.w / 2, my = carte.boite.y + carte.boite.h / 2;
     let C: Case = carte.depart, mieux = -1e9;
@@ -75,10 +77,10 @@ const ecran = creerEcran('t', {
     };
     /** Un objet au sol écrit en court : nappe:F:ennemi, fournee:F:2, case:danger… ; « ~4,-2 » le décale de quelques cases. */
     const objet = (d: string, i: number): ObjetAuSol => {
-      const [mots = '', decale = '0,0'] = d.split('~'), [ex = 0, ey = 0] = decale.split(',').map(Number), [quoi = 'nappe', x = 'F', ...reste] = mots.split(':'), special = quoi === 'case', plus = reste.join(':'), n = Number(plus) || 0, ici: Case = quoi === 'nappe' || quoi === 'ustensile' ? B : C, ou: Case = [ici[0] + ex, ici[1] + ey], large = num('rayon', 1);
+      const [mots = '', decale = '0,0'] = d.split('~'), [ex = 0, ey = 0] = decale.split(',').map(Number), [quoi = 'nappe', x = 'F', ...reste] = mots.split(':'), special = quoi === 'case', plus = reste.join(':'), n = parseInt(plus) || 0, ici: Case = !d.includes('~') && (quoi === 'nappe' || quoi === 'ustensile') ? B : C, ou: Case = [ici[0] + ex, ici[1] + ey], large = num('rayon', 1);
       return {
         id: `${d}-${i}`, quoi: (special ? 'case-speciale' : quoi) as ObjetAuSol['quoi'], poseur: 'moi', camp: special || plus.includes('ennemi') ? 'monstres' : 'artisans', sortId: 'essai', nom: d, element: (special ? 'N' : x) as ElementSort, case: ou,
-        cases: quoi === 'nappe' ? (plus.includes('terrain') ? croix(ou, 9) : croix(ou, large)) : special && !/taup|cordon|etiq|brique/.test(x + plus) ? croix(ou, large) : [ou], tours: plus.includes('dernier') ? 2 : n || 2, reste: plus.includes('dernier') ? 1 : n || 2, declenche: null,
+        cases: quoi === 'nappe' ? (plus.includes('terrain') ? croix(ou, 9) : croix(ou, large)) : special && !/taup|cordon|etiq|brique|lanterne|coeur|arrivage/.test(x + plus) ? croix(ou, large) : [ou], tours: plus.includes('dernier') ? 2 : n || 2, reste: plus.includes('dernier') ? 1 : n || 2, declenche: null,
         zone: quoi === 'piege' ? { forme: plus.includes('carre') ? 'carre' : plus.includes('croix') ? 'croix' : 'case', taille: 1 } : quoi === 'fournee' ? { forme: 'croix', taille: 2 } : quoi === 'ustensile' ? { forme: 'rond', taille: 1, tailleMin: 1 } : null,
         touche: plus.includes('soin') ? 'allies' : 'ennemis', effets: special ? [{ type: 'degats' } as never] : [], cache: quoi === 'piege', entite: null, ...(special ? { aspect: [x, ...reste].join(':') } : {})
       };

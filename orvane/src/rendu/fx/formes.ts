@@ -263,6 +263,32 @@ const PEINTRES: Record<string, [number, number, Peintre]> = {
     g.save(); polygone(g, [30, 38, 53, 27, 53, 64, 30, 76]); g.clip(); g.fillStyle = '#2d6ba8'; g.beginPath(); g.moveTo(28, 57); g.bezierCurveTo(38, 60, 44, 44, 56, 50); g.lineTo(56, 80); g.lineTo(28, 80); g.fill(); g.restore();
     g.fillStyle = '#26303f'; g.beginPath(); g.ellipse(22, 24, 5, 4, 0.4, 0, 7); g.fill(); g.fillStyle = '#5c6b80'; g.beginPath(); g.ellipse(22, 23, 3, 2, 0.4, 0, 7); g.fill();
   })],
+  lanterne: [54, 84, trace((g, w) => {
+    // Une lanterne de jardin en fer : toit, vitres claires, socle ; éteinte, on l'assombrit, allumée, on l'éclaire
+    const c = w / 2, fer = '#3a3f4a', bord = '#14161c'; g.lineJoin = g.lineCap = 'round';
+    g.strokeStyle = bord; g.lineWidth = 5; g.beginPath(); g.arc(c, 11, 7, Math.PI * 0.95, Math.PI * 2.05); g.stroke(); g.strokeStyle = '#7b8494'; g.lineWidth = 2.2; g.stroke();
+    const v = g.createLinearGradient(10, 30, 44, 70); v.addColorStop(0, '#fffbe8'); v.addColorStop(0.5, '#ffe9b0'); v.addColorStop(1, '#e8b060');
+    polygone(g, [11, 32, 43, 32, 40, 68, 14, 68]); g.fillStyle = v; g.fill(); g.strokeStyle = bord; g.lineWidth = 5.5; g.stroke(); g.strokeStyle = fer; g.lineWidth = 2.6; g.stroke();
+    for (const x of [21, 33]) { g.strokeStyle = bord; g.lineWidth = 3.4; g.beginPath(); g.moveTo(x, 32); g.lineTo(x + (c - x) * 0.14, 68); g.stroke(); g.strokeStyle = '#59616f'; g.lineWidth = 1.4; g.stroke(); }
+    const t = g.createLinearGradient(6, 14, 46, 34); t.addColorStop(0, '#8a93a3'); t.addColorStop(0.5, '#4a505d'); t.addColorStop(1, '#262a33');
+    polygone(g, [c - 7, 15, c + 7, 15, 50, 32, 4, 32]); g.fillStyle = t; g.fill(); g.strokeStyle = bord; g.lineWidth = 2.6; g.stroke(); polygone(g, [9, 68, 45, 68, 49, 79, 5, 79]); g.fillStyle = t; g.fill(); g.stroke();
+  })],
+  colis: [78, 66, trace(g => {
+    // Un colis de carton fermé d'un ruban adhésif, avec sa flèche « haut »
+    g.lineJoin = 'round'; const face = (p: readonly number[], t: string | CanvasGradient) => { polygone(g, p); g.fillStyle = t; g.fill(); g.strokeStyle = '#3b2210'; g.lineWidth = 2.8; g.stroke(); };
+    const a = g.createLinearGradient(5, 24, 38, 60); a.addColorStop(0, '#dba868'); a.addColorStop(1, '#b57f42'); const b = g.createLinearGradient(39, 36, 72, 50); b.addColorStop(0, '#93622f'); b.addColorStop(1, '#6f461f');
+    face([5, 21, 39, 37, 39, 63, 5, 46], a); face([39, 37, 73, 21, 73, 46, 39, 63], b); face([5, 21, 39, 5, 73, 21, 39, 37], '#efc58a');
+    g.fillStyle = 'rgba(255,240,196,.85)'; polygone(g, [19, 14.4, 25, 11.6, 59, 27.6, 53, 30.4]); g.fill(); polygone(g, [53, 30.4, 59, 27.6, 59, 37, 53, 40]); g.fillStyle = 'rgba(214,180,120,.8)'; g.fill();
+    g.strokeStyle = '#6b3d17'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(16, 47); g.lineTo(16, 36); g.moveTo(12, 38.5); g.lineTo(16, 34.4); g.lineTo(20, 42.4); g.moveTo(26, 52); g.lineTo(26, 41); g.moveTo(22, 43.4); g.lineTo(26, 39.4); g.lineTo(30, 47.4); g.stroke();
+  })],
+  coeur: [60, 54, trace(g => {
+    // Un gros cœur en sucre, brillant, avec sa petite étiquette
+    const c = () => { g.beginPath(); g.moveTo(30, 50); g.bezierCurveTo(-8, 28, 6, -4, 30, 13); g.bezierCurveTo(54, -4, 68, 28, 30, 50); g.closePath(); }, f = g.createRadialGradient(20, 14, 2, 30, 26, 32); g.lineJoin = 'round';
+    f.addColorStop(0, '#ffb3c4'); f.addColorStop(0.35, '#ff5a7e'); f.addColorStop(1, '#b3123c'); c(); g.fillStyle = f; g.fill(); g.strokeStyle = '#4e0a1e'; g.lineWidth = 3; g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.ellipse(17.5, 15.5, 6, 3.6, -0.7, 0, 7); g.fill(); g.beginPath(); g.arc(11.5, 23, 1.9, 0, 7); g.fill();
+  })],
+  // Un voile de brume : des nappes couchées, sans bord
+  brume: [256, 80, points((x, y) => { const n = nuage(x * 3.1 + 11, y * 1.5 + 3) * 0.62 + nuage(x * 7 + 2, y * 2.6 + 9) * 0.38; clarte = 0.8 + 0.2 * n; return doux(0.30, 0.66, n + 0.18 * (1 - y * y)) * doux(1, 0.35, Math.abs(x)) * doux(1, 0.15, Math.abs(y)); })],
   lettre: [64, 64, trace((g, w, h) => { g.font = '800 62px "Bricolage", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText('P', w / 2, h / 2 + 4); })],
   // Les tours qui restent
   pastille: [64, 64, trace(g => { const f = g.createRadialGradient(26, 22, 4, 32, 32, 30); f.addColorStop(0, '#4b3a30'); f.addColorStop(1, '#1d1410'); g.arc(32, 32, 28, 0, 7); g.fillStyle = f; g.fill(); g.lineWidth = 3; g.strokeStyle = 'rgba(12,8,6,.95)'; g.stroke(); })],

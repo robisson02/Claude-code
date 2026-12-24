@@ -1,0 +1,42 @@
+[
+  {
+    "id": "touffe-de-cressondo",
+    "nom": "Touffe de cressondo",
+    "metier": "cueilleur",
+    "niveau": 90,
+    "objet": "cressondo",
+    "dessin": "touffe-de-cressondo",
+    "repousse": 340,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "nappe-de-lentilles",
+    "nom": "Nappe de lentilles",
+    "metier": "pecheur",
+    "niveau": 92,
+    "objet": "lentilles-a-perte-de-vue",
+    "dessin": "nappe-de-lentilles",
+    "repousse": 350,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "rigole-a-riz",
+    "nom": "Rigole à riz",
+    "metier": "moissonneur",
+    "niveau": 94,
+    "objet": "riz-gole",
+    "dessin": "rigole-a-riz",
+    "repousse": 350,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "saule-dat",
+    "nom": "Saule-dat",
+    "metier": "bucheron",
+    "niveau": 96,
+    "objet": "osier-au-garde-a-vous",
+    "dessin": "saule-dat",
+    "repousse": 350,
+    "quantite": [1, 3]
+  }
+]

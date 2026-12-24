@@ -31,14 +31,16 @@ suite('les monstres écrits', () => {
   test('chacun joue un combat entier contre deux artisans, au bas, au milieu et au haut de ses niveaux', () => {
     const muets: string[] = [];
     for (const d of contenuCourant().monstres.values()) {
-      const lances = new Set<string>();
+      // Un invité de boss tombe au premier coup : ici, il tient assez pour jouer.
+      const lances = new Set<string>(), victuailles = Math.max(1, 1.2 / d.multiplicateurs.victuailles);
       for (const part of [0, 0.4, 1]) {
-        const n = Math.max(1, niveauDe(d, part)), e = face(brigade(2, n), [0, 1].map(i => combat.instancierMonstre(d, n, d.id + i)), d.id + n);
+        const n = Math.max(1, niveauDe(d, part)), e = face(brigade(2, n), [0, 1].map(i => combat.instancierMonstre(d, n, d.id + i, { victuailles })), d.id + n);
         jouer(e, { tours: 3000, surveiller: (x, evs) => { verifierEtat(x, d.id + ' niveau ' + n); for (const l of de(evs, 'lancer')) if (l.id.startsWith(d.id)) lances.add(l.sortId); } });
         assert.equal(e.phase, 'fin', d.id);
         assert.deepEqual(e.avertissements, [], d.id + ' niveau ' + n);
       }
-      if (!lances.size && d.sorts.length) muets.push(d.id);
+      // Sans aucun CM, c'est un figurant de boss (cocon, tas, tonneau…) : il ne joue jamais.
+      if (!lances.size && d.sorts.length && d.cm) muets.push(d.id);
     }
     assert.deepEqual(muets, [], 'ces monstres ne lancent jamais rien');
   });

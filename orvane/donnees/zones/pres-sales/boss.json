@@ -1,0 +1,116 @@
+[
+  {
+    "id": "vivaloup",
+    "nom": "Le Vivaloup",
+    "zone": "pres-sales",
+    "niveaux": [19, 19],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "loup",
+    "multiplicateurs": { "victuailles": 10, "degats": 2.4 },
+    "cm": 9,
+    "pas": 5,
+    "ouverture": 1.4,
+    "rideau": 1.5,
+    "fauxFuyant": 1.5,
+    "conservation": { "T": 10, "F": -10 },
+    "sorts": [
+      {
+        "id": "vivaloup.coup-de-croc",
+        "nom": "Coup de croc",
+        "niveau": 1,
+        "element": "T",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1 }],
+        "texte": "Il mord, puis il s'essuie la bouche avec une serviette en laine.",
+        "icone": "morsure"
+      },
+      {
+        "id": "vivaloup.tintement",
+        "nom": "Tintement",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 5, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.8 }, { "type": "attire", "cases": 2 }],
+        "texte": "La clochette sonne la gamelle : tu fais deux cases vers lui sans savoir pourquoi.",
+        "icone": "racines"
+      }
+    ],
+    "butin": [
+      { "objet": "laine-du-grand-mechant-doux", "taux": 100, "n": [2, 3] },
+      { "objet": "toque-tete-de-loup", "taux": 12 },
+      { "objet": "cape-en-mouton-retourne", "taux": 12 },
+      { "objet": "medaille-du-loup-blanc", "taux": 12 },
+      { "objet": "couteau-faim-de-loup", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "vivaloup",
+    "taille": 1.8,
+    "repliques": ["Bêêê… enfin, je veux dire : grr.", "On ne tond pas, on déguste.", "Quel loup ? Où ça, un loup ?"],
+    "texte": "Il compte les moutons pour ne pas dormir, et il en manque un tous les matins. Sa peau de laine le gratte horriblement, mais elle était en promotion.",
+    "mecanique": "vivaloup",
+    "titre": "Il vous mange la laine sur le dos",
+    "affiche": "vivaloup",
+    "gardes": [{ "monstre": "bouc-emissaire", "n": [0, 1, 2, 3] }],
+    "phases": [
+      {
+        "nom": "Sous la laine",
+        "annonce": "Six moutons, dont un loup.",
+        "texte": "Trouve le loup sans frapper les vrais moutons : chaque mouton frappé lui garde un repas. Au bout de trois manches, il se montre tout seul."
+      },
+      {
+        "nom": "Le loup est là",
+        "annonce": "La peau de mouton tombe : c'était lui !",
+        "texte": "Il appelle deux Sali-cornes. Toutes les trois manches, sa clochette tinte et des cases clignotent : quitte-les avant la manche suivante."
+      }
+    ],
+    "conseils": [
+      "Touche chaque mouton pour lire son étiquette : celle du loup porte un prix.",
+      "« Chercher l'étiquette » coûte 2 CM, au contact, et ne risque rien.",
+      "Garde tes gros sorts pour le moment où il est démasqué : il reste sonné un tour."
+    ],
+    "defis": [
+      {
+        "id": "il-y-a-loup-sous-laine",
+        "nom": "Il y a loup sous laine",
+        "texte": "Démasquer le Vivaloup du premier coup, sans frapper un seul vrai mouton.",
+        "condition": { "type": "mecanique", "cle": "nez-creux" }
+      },
+      {
+        "id": "vite-tondu",
+        "nom": "Vite tondu",
+        "texte": "Vaincre le Vivaloup en neuf manches au plus.",
+        "condition": { "type": "manches", "max": 9 }
+      },
+      {
+        "id": "sans-prendre-une-seule-corne",
+        "nom": "Sans prendre une seule corne",
+        "texte": "Gagner en laissant debout les deux Sali-cornes qu'il appelle.",
+        "condition": { "type": "mecanique", "cle": "sans-corne" }
+      }
+    ]
+  }
+]

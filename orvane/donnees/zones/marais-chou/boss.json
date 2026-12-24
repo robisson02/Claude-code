@@ -1,0 +1,138 @@
+[
+  {
+    "id": "grande-frayeur",
+    "nom": "La Grande Frayeur",
+    "zone": "marais-chou",
+    "niveaux": [96, 96],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "epouvantail",
+    "multiplicateurs": { "victuailles": 4.8, "degats": 2.3 },
+    "cm": 9,
+    "pas": 6,
+    "ouverture": 3,
+    "rideau": 1,
+    "fauxFuyant": 1.5,
+    "conservation": { "S": 15, "F": -10 },
+    "sorts": [
+      {
+        "id": "grande-frayeur.coup-de-manche",
+        "nom": "Coup de manche",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1.1 }],
+        "texte": "Il a le bras long, et un râteau au bout.",
+        "icone": "griffes"
+      },
+      {
+        "id": "grande-frayeur.corbeau-d-astreinte",
+        "nom": "Corbeau d'astreinte",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 6, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.8 }],
+        "texte": "Il n'effraie pas les corbeaux : il les embauche.",
+        "icone": "cri"
+      },
+      {
+        "id": "grande-frayeur.frisson-du-potager",
+        "nom": "Frisson du potager",
+        "niveau": 1,
+        "element": "S",
+        "cm": 2,
+        "rayon": { "min": 1, "max": 4, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 3,
+        "relanceInitiale": 0,
+        "maitre": 0,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "retire", "quoi": "cm", "n": 1 }, { "type": "etat", "etat": "ramolli", "tours": 2 }],
+        "texte": "Quelque chose te passe dans le dos. C'était une feuille. Sûrement une feuille.",
+        "priorite": 2,
+        "icone": "crachat"
+      }
+    ],
+    "butin": [
+      { "objet": "sueur-froide", "taux": 100, "n": [2, 3] },
+      { "objet": "casquagette", "taux": 12 },
+      { "objet": "veste-d-homme-de-paille", "taux": 12 },
+      { "objet": "frousse-de-secours", "taux": 12 },
+      { "objet": "fausse-frayeur", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "grande-frayeur",
+    "taille": 2.3,
+    "repliques": ["Je n'ai pas bougé. Retourne-toi.", "La brume, c'est bon pour le teint des salades.", "Bouh. Pardon. BOUH !"],
+    "texte": "Trois mètres de paille, de fanes et de boutons dépareillés. Il fait peur aux corbeaux, aux choux et aux adultes, mais il a horreur du noir.",
+    "mecanique": "grande-frayeur",
+    "titre": "Le Grand Méchant Flou",
+    "affiche": "grande-frayeur",
+    "gardes": [{ "monstre": "navet-tueur", "n": [0, 1, 1, 2] }, { "monstre": "crapotiron", "n": [0, 0, 1, 1] }],
+    "phases": [
+      {
+        "nom": "Un, deux, trois, potiron",
+        "annonce": "Il fait clair. Il ne bouge pas. Pour l'instant.",
+        "texte": "Une manche sur deux, la brume tombe et il chasse. Un sort Flambée ou une lanterne rallumée la dissipe : il se fige, et prend plus de dégâts."
+      },
+      {
+        "nom": "Pleine brume",
+        "annonce": "Il a perdu la moitié de sa paille, et toute sa patience !",
+        "texte": "Son cri porte une case plus loin. Éloigne-toi de lui avant la fin de la manche claire, ou bouche-toi les oreilles pour 1 CM."
+      }
+    ],
+    "conseils": [
+      "Finis tes manches claires près d'une lanterne : quand la brume tombe, tu n'as plus qu'à la rallumer.",
+      "Figé, il prend 30 % de dégâts en plus : dissipe la brume d'abord, garde tes gros sorts pour après.",
+      "Un légume à la moitié de ses Victuailles se laisse apaiser à côté de toi. Un Légumancien y arrive à quatre cases."
+    ],
+    "defis": [
+      {
+        "id": "eclaircies-en-fin-de-journee",
+        "nom": "Éclaircies en fin de journée",
+        "texte": "Dissiper la brume trois fois à la Flambée dans le même combat.",
+        "condition": { "type": "mecanique", "cle": "eclaircies" }
+      },
+      {
+        "id": "retourner-sa-veste",
+        "nom": "Retourner sa veste",
+        "texte": "Gagner avec deux légumes du marais passés du bon côté.",
+        "condition": { "type": "mecanique", "cle": "retourner-sa-veste" }
+      },
+      {
+        "id": "meme-pas-peur",
+        "nom": "Même pas peur",
+        "texte": "Ne jamais reculer devant son cri, pas même d'une case.",
+        "condition": { "type": "mecanique", "cle": "meme-pas-peur" }
+      }
+    ]
+  }
+]

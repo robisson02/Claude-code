@@ -5,23 +5,45 @@
     "zone": "hauts-de-cuisse",
     "niveaux": [54, 54],
     "role": "boss",
-    "comportement": "colle",
-    "famille": "animal",
-    "multiplicateurs": { "victuailles": 6.5, "degats": 1.25 },
+    "comportement": "immobile",
+    "famille": "amphibien",
+    "multiplicateurs": { "victuailles": 5, "degats": 2.5 },
     "cm": 9,
-    "pas": 3,
-    "ouverture": 1.2,
-    "rideau": 1.5,
+    "pas": 0,
+    "ouverture": 0.5,
+    "rideau": 0,
     "fauxFuyant": 0,
-    "conservation": { "S": 25, "F": -15 },
+    "conservation": { "E": 20, "C": -15 },
     "sorts": [
       {
-        "id": "foire-grenouille.coup-de-patron",
-        "nom": "Coup de patron",
+        "id": "foire-grenouille.langue-de-belle-mere",
+        "nom": "Langue de belle-mère",
         "niveau": 1,
-        "element": "S",
+        "element": "E",
         "cm": 3,
-        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "rayon": { "min": 1, "max": 6, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 3,
+        "relanceInitiale": 1,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.7 }],
+        "texte": "Sa langue se déroule jusqu'à ton sac et repart avec un objet. Elle s'en sert à son tour suivant.",
+        "priorite": 1.5,
+        "icone": "crachat"
+      },
+      {
+        "id": "foire-grenouille.bibelot-volant",
+        "nom": "Bibelot volant",
+        "niveau": 1,
+        "element": "E",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 6, "modifiable": true },
         "lancer": "libre",
         "vue": true,
         "cible": "ennemi",
@@ -32,15 +54,15 @@
         "maitre": 5,
         "zone": { "forme": "case", "taille": 0 },
         "touche": "ennemis",
-        "effets": [{ "type": "degats", "puissance": 0.9 }],
-        "texte": "Un bon coup, en attendant mieux.",
-        "icone": "griffes"
+        "effets": [{ "type": "degats", "puissance": 1 }],
+        "texte": "Elle te lance une bricole. Attrape-la, elle est offerte.",
+        "icone": "crachat"
       },
       {
-        "id": "foire-grenouille.du-balai",
-        "nom": "Du balai",
+        "id": "foire-grenouille.grand-plat",
+        "nom": "Grand plat",
         "niveau": 1,
-        "element": "S",
+        "element": "E",
         "cm": 4,
         "rayon": { "min": 0, "max": 0, "modifiable": false },
         "lancer": "libre",
@@ -53,10 +75,10 @@
         "maitre": 5,
         "zone": { "forme": "rond", "taille": 2, "tailleMin": 1 },
         "touche": "ennemis",
-        "effets": [{ "type": "degats", "puissance": 1.1 }],
-        "texte": "Il fait de la place autour de lui, à deux cases.",
+        "effets": [{ "type": "degats", "puissance": 1.1 }, { "type": "pousse", "cases": 1 }],
+        "texte": "Elle retombe de tout son poids. Ça éclabousse à deux cases, et ça recule.",
         "priorite": 1.5,
-        "icone": "queue"
+        "icone": "charge"
       }
     ],
     "butin": [
@@ -70,15 +92,33 @@
     "ble": 8,
     "dessin": "foire-grenouille",
     "taille": 2,
-    "texte": "Il se fait attendre. Les gens importants font toujours ça.",
+    "repliques": [
+      "Pas touche ! Ça peut toujours servir.",
+      "Trois pour le prix de deux. Non, je ne vends pas.",
+      "C'est à toi, ça ? Plus maintenant."
+    ],
+    "texte": "La Reine du Fourbi tient un vide-grenier depuis toujours. Elle n'a jamais rien vendu : elle garde tout, au cas où, et elle prend le reste dans tes poches.",
     "mecanique": "foire-grenouille",
     "titre": "La Reine du Fourbi",
     "affiche": "foire-grenouille",
-    "gardes": [{ "monstre": "caille-ou", "n": [0, 1, 1, 2] }, { "monstre": "poule-ardente", "n": [0, 0, 1, 1] }],
+    "gardes": [{ "monstre": "caille-ou", "n": [0, 1, 1, 1] }, { "monstre": "poule-mouillee", "n": [0, 0, 1, 1] }],
     "phases": [
-      { "nom": "Tour de chauffe", "annonce": "Il s'échauffe !", "texte": "Un combat ordinaire, en attendant ses vraies règles." }
+      {
+        "nom": "Vide-grenier",
+        "annonce": "Entrez, entrez ! On ne touche à rien !",
+        "texte": "Elle saute de tas en tas et se cache derrière : elle n'encaisse que la moitié des coups. Fouille le tas (1 CM) ou casse-le, puis frappe."
+      },
+      {
+        "nom": "Tout doit disparaître",
+        "annonce": "Je vide mon grenier !",
+        "texte": "Trois tas de plus dans la salle, avec leurs surprises. Vide-les : une grenouille sans fourbi n'a plus où se cacher."
+      }
     ],
-    "conseils": ["Il n'a pas encore de secret : frappe, soigne, recommence."],
+    "conseils": [
+      "Au contact d'un tas, fouille-le : 1 CM. Souvent une bonne affaire, parfois un piège à souris, et toujours une cachette de moins pour elle.",
+      "Elle a gobé un de tes objets ? Frappe-la avant son tour : quand la jauge est pleine, elle le recrache.",
+      "Un têtard laissé trois manches devient grenouille, et là, il tape fort. Occupe-toi de lui pendant qu'il est petit."
+    ],
     "defis": [
       {
         "id": "range-ta-chambre",
@@ -90,7 +130,7 @@
         "id": "plus-tot-que-tetard",
         "nom": "Plus tôt que têtard",
         "texte": "Ne laisser aucun Tôt-ou-Têtard devenir grenouille.",
-        "condition": { "type": "mecanique", "cle": "plus-tot-que-tetard" }
+        "condition": { "type": "mecanique", "cle": "aucune-grenouille" }
       },
       {
         "id": "rien-dans-les-poches",

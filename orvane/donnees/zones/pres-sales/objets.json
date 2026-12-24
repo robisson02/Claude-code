@@ -1,0 +1,428 @@
+[
+  {
+    "id": "bouc-d-oreille",
+    "nom": "Bouc d'oreille",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 16,
+    "prix": 20,
+    "texte": "Se porte par paire. Le deuxième dit toujours que c'est la faute du premier.",
+    "icone": { "forme": "clochette", "couleurs": ["#C9973F", "#6B4A33"] }
+  },
+  {
+    "id": "pointe-de-sel",
+    "nom": "Pointe de sel",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 16,
+    "prix": 20,
+    "texte": "« Juste une pointe », disait la recette. Elle n'avait pas dit laquelle.",
+    "icone": { "forme": "sel-cristal", "couleurs": ["#E9F0EC", "#7FA37A"] }
+  },
+  {
+    "id": "cristal-mele-tout",
+    "nom": "Cristal mêle-tout",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 16,
+    "prix": 20,
+    "texte": "Approche-le de ton oreille : il te donne un conseil. Éloigne-le : il en donne deux.",
+    "icone": { "forme": "gemme", "couleurs": ["#F3DAD2", "#D98E7C"] }
+  },
+  {
+    "id": "plume-mi-figue-mi-raisin",
+    "nom": "Plume mi-figue mi-raisin",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 16,
+    "prix": 20,
+    "texte": "Un côté caresse, l'autre gratte. Parfaite pour les lettres de réclamation.",
+    "icone": { "forme": "plume", "couleurs": ["#F6F1E6", "#C9772F"] }
+  },
+  {
+    "id": "poil-a-frire",
+    "nom": "Poil à frire",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 16,
+    "prix": 20,
+    "texte": "Il gratte, il saute, il crépite. Ne surtout pas en remplir un coussin.",
+    "icone": { "forme": "fourrure", "couleurs": ["#D9772B", "#3B3029"] }
+  },
+  {
+    "id": "sabot-de-rechange",
+    "nom": "Sabot de rechange",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 19,
+    "prix": 80,
+    "texte": "Il en sème un par semaine, et ne s'en aperçoit qu'en se recomptant.",
+    "icone": { "forme": "sabot-corne", "couleurs": ["#5A463C", "#E6D9C4"] }
+  },
+  {
+    "id": "laine-du-grand-mechant-doux",
+    "nom": "Laine du Grand Méchant Doux",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 19,
+    "prix": 160,
+    "texte": "Épaisse, tiède, et pas du tout à lui. L'étiquette est restée dessus.",
+    "icone": { "forme": "laine", "couleurs": ["#F1ECDF", "#8B8F99"] }
+  },
+  {
+    "id": "brin-de-plaisanterie",
+    "nom": "Brin de plaisanterie",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 13,
+    "prix": 9,
+    "texte": "Trois feuilles : c'est une blague. Quatre feuilles : c'est la même, mais bien racontée.",
+    "icone": { "forme": "feuille", "couleurs": ["#6FA25A", "#EDE7D2"] }
+  },
+  {
+    "id": "feuille-qui-bat-la-pierre",
+    "nom": "Feuille qui bat la pierre",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 15,
+    "prix": 10,
+    "texte": "Elle bat la pierre. Devant les ciseaux, elle change de sujet.",
+    "icone": { "forme": "algue", "couleurs": ["#5E9466", "#B5523B"] }
+  },
+  {
+    "id": "petale-de-sel",
+    "nom": "Pétale de sel",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 17,
+    "prix": 12,
+    "texte": "On l'effeuille : un peu, beaucoup, une pincée, pas du tout.",
+    "icone": { "forme": "sel-tas", "couleurs": ["#FBFAF5", "#C7D6DC"] }
+  },
+  {
+    "id": "palourde-oreille",
+    "nom": "Palourde-oreille",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 18,
+    "prix": 13,
+    "texte": "On la colle contre son oreille, et c'est elle qui écoute.",
+    "icone": { "forme": "coquillage", "couleurs": ["#E8DAC0", "#8C6B4F"] }
+  },
+  {
+    "id": "cle-des-songes",
+    "nom": "Clé des Songes",
+    "type": "cle",
+    "niveau": 18,
+    "prix": 125,
+    "texte": "Elle ouvre les bergeries et ferme les paupières.",
+    "icone": { "forme": "cle", "couleurs": ["#B5523B", "#3E5560"] }
+  },
+  {
+    "id": "suroit-disant",
+    "nom": "Suroît-Disant",
+    "type": "equipement",
+    "niveau": 18,
+    "prix": 500,
+    "texte": "Il arrête la pluie, soi-disant. Prends quand même une serviette.",
+    "icone": { "forme": "chapeau", "couleurs": ["#8FAE8B", "#F4F1EA"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "E": [9, 14], "remontant": [2, 4], "levure": [2, 4] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-pre-sale",
+      "apparence": { "forme": "chapeau", "couleurs": ["#8FAE8B", "#F4F1EA"] }
+    }
+  },
+  {
+    "id": "tablier-laine-de-rien",
+    "nom": "Tablier Laine-de-Rien",
+    "type": "equipement",
+    "niveau": 19,
+    "prix": 530,
+    "texte": "L'air de rien, il tient très chaud. L'hiver, on te trouve soudain beaucoup d'amis.",
+    "icone": { "forme": "tunique", "couleurs": ["#8FAE8B", "#F4F1EA"] },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "E": [10, 15], "remontant": [2, 4], "victuailles": [24, 37] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-pre-sale",
+      "apparence": { "forme": "tunique", "couleurs": ["#8FAE8B", "#F4F1EA"] }
+    }
+  },
+  {
+    "id": "cloche-du-merite",
+    "nom": "Cloche du Mérite",
+    "type": "equipement",
+    "niveau": 17,
+    "prix": 470,
+    "texte": "Le vrai mérite s'entend de loin. Surtout dans les escaliers.",
+    "icone": { "forme": "medaille", "couleurs": ["#8FAE8B", "#F4F1EA"], "ornement": "grelot" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "E": [12, 18], "remontant": [3, 4] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-pre-sale"
+    }
+  },
+  {
+    "id": "agneau-de-fiancailles",
+    "nom": "Agneau de Fiançailles",
+    "type": "equipement",
+    "niveau": 16,
+    "prix": 440,
+    "texte": "Il a dit « bêêê ». Dans le pays, ça veut dire oui.",
+    "icone": { "forme": "anneau", "couleurs": ["#8FAE8B", "#F4F1EA"] },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "E": [13, 19], "remontant": [2, 3] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-pre-sale"
+    }
+  },
+  {
+    "id": "ceinture-de-sel-curite",
+    "nom": "Ceinture de Sel-curité",
+    "type": "equipement",
+    "niveau": 15,
+    "prix": 420,
+    "texte": "Attache-la à chaque repas. Une main lourde est si vite arrivée.",
+    "icone": { "forme": "ceinture", "couleurs": ["#8FAE8B", "#F4F1EA"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "E": [8, 12], "remontant": [2, 3], "conservationE": [1, 2] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-pre-sale",
+      "apparence": { "forme": "ceinture", "couleurs": ["#8FAE8B", "#F4F1EA"], "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "bottes-de-foin",
+    "nom": "Bottes de Foin",
+    "type": "equipement",
+    "niveau": 14,
+    "prix": 390,
+    "texte": "Légères, souples et bien ficelées. Au milieu d'un troupeau, marche vite.",
+    "icone": { "forme": "bottes", "couleurs": ["#8FAE8B", "#F4F1EA"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "E": [8, 12], "remontant": [2, 3], "fauxFuyant": [1, 2] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-pre-sale",
+      "apparence": { "forme": "bottes", "couleurs": ["#8FAE8B", "#F4F1EA"] }
+    }
+  },
+  {
+    "id": "toque-tete-de-loup",
+    "nom": "Toque Tête-de-Loup",
+    "type": "equipement",
+    "niveau": 19,
+    "prix": 800,
+    "texte": "Elle fait très peur aux moutons, et aux araignées du plafond.",
+    "icone": { "forme": "capuche", "couleurs": ["#7C818C", "#F1ECDF"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "T": [10, 16], "fauxFuyant": [2, 3], "levure": [3, 4] },
+      "qualite": "boss",
+      "panoplie": "panoplie-a-pas-de-loup",
+      "apparence": { "forme": "capuche", "couleurs": ["#7C818C", "#F1ECDF"] }
+    }
+  },
+  {
+    "id": "cape-en-mouton-retourne",
+    "nom": "Cape en Mouton Retourné",
+    "type": "equipement",
+    "niveau": 19,
+    "prix": 800,
+    "texte": "Le mouton s'est retourné. On n'a jamais su ce qu'il avait vu.",
+    "icone": { "forme": "cape", "couleurs": ["#7C818C", "#F1ECDF"] },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "T": [10, 16], "fauxFuyant": [2, 3], "victuailles": [26, 40] },
+      "qualite": "boss",
+      "panoplie": "panoplie-a-pas-de-loup",
+      "apparence": { "forme": "cape", "couleurs": ["#7C818C", "#F1ECDF"] }
+    }
+  },
+  {
+    "id": "medaille-du-loup-blanc",
+    "nom": "Médaille du Loup Blanc",
+    "type": "equipement",
+    "niveau": 19,
+    "prix": 800,
+    "texte": "Partout, on te salue. On ne sait plus d'où l'on te connaît, mais on te salue.",
+    "icone": { "forme": "medaille", "couleurs": ["#7C818C", "#F1ECDF"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "T": [14, 21], "fauxFuyant": [2, 4] },
+      "qualite": "boss",
+      "panoplie": "panoplie-a-pas-de-loup"
+    }
+  },
+  {
+    "id": "couteau-faim-de-loup",
+    "nom": "Couteau Faim-de-Loup",
+    "type": "equipement",
+    "niveau": 19,
+    "prix": 800,
+    "texte": "Il coupe le pain, le fromage, et l'appétit des autres.",
+    "icone": { "forme": "couteau", "couleurs": ["#7C818C", "#F1ECDF"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "T": [16, 24], "fauxFuyant": [2, 3] },
+      "qualite": "boss",
+      "panoplie": "panoplie-a-pas-de-loup",
+      "apparence": { "forme": "couteau", "couleurs": ["#7C818C", "#F1ECDF"] },
+      "outil": {
+        "famille": "couteau",
+        "attaque": {
+          "id": "couteau-faim-de-loup.a-pleines-dents",
+          "nom": "À pleines dents",
+          "emplacement": 0,
+          "niveau": 19,
+          "element": "T",
+          "cm": 3,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 15,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 1.85 }],
+          "texte": "Il mord d'abord. Il demande ensuite ce que c'était."
+        }
+      }
+    }
+  },
+  {
+    "id": "agneau-pascal",
+    "nom": "Agneau-Pascal",
+    "type": "equipement",
+    "niveau": 16,
+    "prix": 330,
+    "texte": "Il laisse passer tout le monde. Même les portes.",
+    "icone": { "forme": "mascotte", "couleurs": ["#B5523B", "#8FAE8B"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "victuailles": [36, 55], "rideau": [1, 2] },
+      "qualite": "soigne",
+      "mascotte": { "dessin": "agneau-pascal" }
+    }
+  },
+  {
+    "id": "clochette-perdue",
+    "nom": "Clochette perdue",
+    "texte": "Elle tinte encore un peu, toute seule, pour qu'on vienne la chercher.",
+    "type": "quete",
+    "niveau": 13,
+    "prix": 0,
+    "icone": { "forme": "clochette", "couleurs": ["#C9973F", "#6B4A33"] }
+  },
+  {
+    "id": "grain-de-folie",
+    "nom": "Grain de folie",
+    "texte": "Un seul, et l'on sourit. Trois, et l'on danse sur la table avec la soupière.",
+    "type": "quete",
+    "niveau": 19,
+    "prix": 0,
+    "icone": { "forme": "sel-cristal", "couleurs": ["#F3DAD2", "#D98E7C"] }
+  },
+  {
+    "id": "petite-tarte-a-la-creme",
+    "nom": "Petite tarte à la crème",
+    "texte": "Bien ronde, bien légère, parfaitement équilibrée pour le lancer. C'est un hasard.",
+    "type": "quete",
+    "niveau": 19,
+    "prix": 0,
+    "icone": { "forme": "tarte", "couleurs": ["#B5523B", "#F4F1EA"] }
+  },
+  {
+    "id": "pain-beche",
+    "nom": "Pain-bêche",
+    "texte": "Il ne parle pas aux tartines. Il se prend pour une brioche.",
+    "type": "consommable",
+    "niveau": 14,
+    "prix": 12,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#B5523B", "#F4F1EA"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 36 }], "parCombat": 3 }
+  },
+  {
+    "id": "veloute-de-trefle-a-quatre-louches",
+    "nom": "Velouté de trèfle à quatre louches",
+    "texte": "On en trouve rarement. Fais un vœu avant la dernière cuillère.",
+    "type": "consommable",
+    "niveau": 16,
+    "prix": 20,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#B5523B", "#F4F1EA"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 163 }] }
+  },
+  {
+    "id": "palourdes-aux-aguets",
+    "nom": "Palourdes aux aguets",
+    "texte": "Elles ont entendu ton ventre arriver bien avant toi.",
+    "type": "consommable",
+    "niveau": 18,
+    "prix": 50,
+    "icone": { "forme": "tarte", "couleurs": ["#B5523B", "#F4F1EA"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "ouverture", "valeur": 23, "minutes": 12 }] }
+  },
+  {
+    "id": "toque-pre-somptueuse",
+    "nom": "Toque Pré-Somptueuse",
+    "type": "equipement",
+    "niveau": 15,
+    "prix": 310,
+    "texte": "Elle n'a pas attendu ton avis : elle te va très bien.",
+    "icone": { "forme": "beret", "couleurs": ["#B5523B", "#F4F1EA"], "ornement": "plume" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "F": [10, 15], "levure": [2, 4] },
+      "qualite": "soigne",
+      "apparence": { "forme": "beret", "couleurs": ["#B5523B", "#F4F1EA"], "ornement": "plume" }
+    }
+  },
+  {
+    "id": "harpon-petit-patapon",
+    "nom": "Harpon Petit-Patapon",
+    "type": "equipement",
+    "niveau": 17,
+    "prix": 350,
+    "texte": "Il était une bergère, et ron et ron. Elle visait très bien.",
+    "icone": { "forme": "harpon", "couleurs": ["#B5523B", "#F4F1EA"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "S": [12, 18], "ouverture": [20, 31] },
+      "qualite": "soigne",
+      "apparence": { "forme": "harpon", "couleurs": ["#B5523B", "#F4F1EA"] },
+      "outil": {
+        "famille": "harpon",
+        "attaque": {
+          "id": "harpon-petit-patapon.coup-de-harpon",
+          "nom": "Coup de harpon",
+          "emplacement": 0,
+          "niveau": 17,
+          "element": "S",
+          "cm": 4,
+          "rayon": { "min": 2, "max": 5, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "S", "puissance": 2.05 }],
+          "texte": "Il part, il pique, il revient."
+        }
+      }
+    }
+  }
+]

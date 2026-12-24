@@ -79,11 +79,11 @@ definirPanneau<PropsGroupe>({
     // Ce que ça rapporte
     const gains = gainsDuGroupe(compte, moi, g), connu = (ids: string[]) => ids.some(id => { const d = monstreDe(id); return !!d && tauxConnus(d, compte.bestiaire[id]?.vaincus ?? 0); });
     const cachee = gains.butin.some(b => !connu(b.de));
-    const rapport = h('div.addition', null,
+    const rapport = h('div.chiffres', null,
       h('dl', null,
         h('div', null, h('dt', null, iconeUi('ui-xp', 30), h('span', null, 'XP')), h('dd', null, nombre(gains.xp))),
         h('div', null, h('dt', null, iconeUi('ui-ble', 30), h('span', null, 'Blé')), h('dd', null, nombre(gains.ble))),
-        h('div', { class: gains.arrivage ? 'addition__plus' : '' }, h('dt', null, iconeUi('ui-sablier', 30), h('span', null, 'Arrivage')), h('dd', null, `+${gains.arrivage} %`))),
+        h('div', { class: gains.arrivage ? 'chiffres__plus' : '' }, h('dt', null, iconeUi('ui-sablier', 30), h('span', null, 'Arrivage')), h('dd', null, `+${gains.arrivage} %`))),
       h('p', null, espaces(`${tous.length > 1 ? `Pour ${moi.nom}. ` : ''}${gains.arrivage >= 100 ? 'C’est le meilleur moment : il n’attendra pas mieux.' : 'Plus un groupe attend, plus il rapporte.'}`)));
     const butin = gains.butin.length ? h('section.butin', null, h('h3.titre-section', null, h('span', null, 'Butin possible')),
       casesObjets(gains.butin.map(b => ({ objet: b.objet, sous: connu(b.de) ? texteTaux(b.chance) : '?', coin: b.quete ? h('span.coin-quete', { title: 'Pour une quête' }, iconeUi('menu-quetes', 20), h('span.lu', null, 'pour une quête')) : null })), 54),

@@ -1,0 +1,176 @@
+{
+  "id": "pres-sales",
+  "nom": "Les Prés-Salés",
+  "sousTitre": "Ici, l'agneau s'assaisonne tout seul. Il préfère qu'on n'en parle pas",
+  "niveaux": [13, 19],
+  "bloc": [-1, 0],
+  "biome": {
+    "palette": {
+      "dominante": "#8FAE8B",
+      "appui": "#F4F1EA",
+      "accent": "#B5523B",
+      "ciel": ["#8FB9C9", "#F6E9DC"],
+      "ombre": "#3E5560"
+    },
+    "sols": {
+      "base": "pres-sales-herbe",
+      "secondaires": ["pres-sales-croute-de-sel"],
+      "chemin": "pres-sales-coquilles-pilees",
+      "eau": "pres-sales-oeillets"
+    },
+    "flancs": "pres-sales-herbe",
+    "decors": [
+      { "id": "pres-sales-foin-de-non-recevoir", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 1.2 },
+      { "id": "pres-sales-tres-gros-sel", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.6 },
+      { "id": "pres-sales-pin-de-sel", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 2.1 },
+      { "id": "pres-sales-moutons-de-poussiere", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.35 },
+      { "id": "pres-sales-coques-en-stock", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.35 },
+      { "id": "pres-sales-tricottage", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.3 },
+      { "id": "pres-sales-compte-moutons", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.6 },
+      { "id": "pres-sales-porte-de-la-bergerie", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.6 },
+      { "id": "pres-sales-menhirsute", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.2 }
+    ],
+    "lumiere": { "jour": "#FBF7EC", "soir": "#FFD9C2", "nuit": "#94A7CE" },
+    "style": "champs",
+    "meteo": { "type": "embruns", "frequence": 0.4 }
+  },
+  "cartes": [
+    {
+      "id": "pres-sales.pre-cipice",
+      "nom": "Le Pré-Cipice",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["falaise-N", "champs"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un pré qui s'arrête d'un coup, au-dessus de la mer ; les moutons y broutent à reculons, pour être sûrs."
+    },
+    {
+      "id": "pres-sales.saline-d-attente",
+      "nom": "La Saline d'Attente",
+      "pos": [1, 0],
+      "role": "sauvage",
+      "traits": ["lac"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Des bassins bien rangés où l'eau patiente jusqu'à devenir sel : on prend un numéro, on s'assoit, et ça sèche quand ça veut."
+    },
+    {
+      "id": "pres-sales.vases-communicantes",
+      "nom": "Les Vases Communicantes",
+      "pos": [2, 0],
+      "role": "sauvage",
+      "traits": ["riviere-NS"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Des chenaux de vase reliés les uns aux autres : le secret qu'on souffle dans le premier ressort, tout mouillé, dans le dernier."
+    },
+    {
+      "id": "pres-sales.laisse-de-mer",
+      "nom": "La Laisse de Mer",
+      "pos": [0, 1],
+      "role": "sauvage",
+      "traits": ["plage"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "La marée y promène ses algues au bout d'une longue ligne brune ; elle tire fort, mais elle revient toujours."
+    },
+    {
+      "id": "pres-sales.bele-ile-en-pres",
+      "nom": "Bêle-Île-en-Prés",
+      "pos": [1, 1],
+      "role": "village",
+      "traits": ["place"],
+      "texte": "Un bourg bas, blanc et tricoté serré, où l'on s'appelle de porte en porte sans jamais savoir qui a bêlé le premier."
+    },
+    {
+      "id": "pres-sales.pre-ambule",
+      "nom": "Le Pré-Ambule",
+      "pos": [2, 1],
+      "role": "sauvage",
+      "traits": ["champs", "chemin-EO"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "Le premier pré en venant de Grand-Étal : il annonce tout le reste, avec des phrases un peu longues et beaucoup de moutons entre les virgules."
+    },
+    {
+      "id": "pres-sales.sel-dorado",
+      "nom": "Le Sel-Dorado",
+      "pos": [0, 2],
+      "role": "sauvage",
+      "traits": ["rochers", "colline"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Des montagnes de sel qui flambent au couchant comme un trésor ; on y a cherché de l'or, et on en est revenu avec soif."
+    },
+    {
+      "id": "pres-sales.pre-historique",
+      "nom": "Le Pré-Historique",
+      "pos": [1, 2],
+      "role": "remarquable",
+      "traits": ["clairiere"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Au milieu de l'herbe rase, le Menhirsute dort debout depuis toujours ; on le peigne une fois par an, et il grogne."
+    },
+    {
+      "id": "pres-sales.pre-dateur",
+      "nom": "Le Pré-Dateur",
+      "pos": [2, 2],
+      "role": "entree-donjon",
+      "traits": ["champs", "mur"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "Six moutons devant une vieille bergerie, toujours six ; pourtant, d'après le berger, il n'en a que cinq."
+    }
+  ],
+  "passages": [],
+  "monstres": ["bouc-emissaire", "sali-corne", "grain-de-sel", "aigrette-douce", "berger-allume"],
+  "rares": ["mouton-a-cinq-pattes"],
+  "groupes": [
+    { "composition": ["sali-corne", "berger-allume"], "poids": 3 },
+    { "composition": ["grain-de-sel", "aigrette-douce"], "poids": 3 },
+    { "composition": ["bouc-emissaire", "sali-corne"], "poids": 3 },
+    { "composition": ["bouc-emissaire", "aigrette-douce"], "poids": 3 },
+    { "composition": ["grain-de-sel", "berger-allume"], "poids": 3 },
+    { "composition": ["bouc-emissaire", "grain-de-sel"], "poids": 3 },
+    {
+      "composition": ["bouc-emissaire", "sali-corne", "grain-de-sel", "aigrette-douce", "berger-allume"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    { "composition": ["sali-corne", "aigrette-douce", "berger-allume", "berger-allume"], "poids": 3, "brigadeMin": 2 },
+    {
+      "composition": ["bouc-emissaire", "sali-corne", "grain-de-sel", "aigrette-douce", "aigrette-douce"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["bouc-emissaire", "sali-corne", "grain-de-sel", "berger-allume", "berger-allume"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["bouc-emissaire", "sali-corne", "grain-de-sel", "grain-de-sel", "grain-de-sel", "aigrette-douce"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["bouc-emissaire", "bouc-emissaire", "sali-corne", "aigrette-douce", "berger-allume", "berger-allume"],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    {
+      "composition": ["sali-corne", "sali-corne", "sali-corne", "sali-corne", "grain-de-sel", "aigrette-douce"],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "trefle-de-plaisanterie", "densite": 3 },
+    { "ressource": "perce-pierre-feuille-ciseaux", "densite": 3 },
+    { "ressource": "fleur-de-sel-en-bouton", "densite": 3 },
+    { "ressource": "trou-de-palourdes", "densite": 3 },
+    { "ressource": "champ-d-avoine", "densite": 0.5 },
+    { "ressource": "touffe-de-persil", "densite": 0.5 },
+    { "ressource": "banc-de-gardons", "densite": 0.5 },
+    { "ressource": "tas-de-sel-gris", "densite": 0.5 },
+    { "ressource": "arbre-a-fagots", "densite": 1.5 }
+  ],
+  "donjons": ["bergerie-superette"],
+  "musique": "pays-paisible",
+  "texteArrivee": "Le vent te sale les lèvres avant même de dire bonjour. À perte de vue, de l'herbe rase, des bassins blancs, et des moutons, partout, qui te regardent passer. Tu en comptes trois. Au quatrième, tu bâilles.",
+  "texteLiberee": "La clochette du Vivaloup pend au-dessus de l'épicerie de Flore Desel, et elle ne sonne plus que pour les vrais clients. Les moutons dorment de nouveau sur leurs deux oreilles, et quelquefois sur celles du voisin."
+}

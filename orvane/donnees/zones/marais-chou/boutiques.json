@@ -1,0 +1,25 @@
+[
+  {
+    "id": "marais-chou.etal",
+    "nom": "L'étal de Ruth Abaga",
+    "articles": [
+      { "objet": "pain-quotidien" },
+      { "objet": "pain-aux-noix-de-voyage" },
+      { "objet": "veloute-de-velours" },
+      { "objet": "retour-au-four" },
+      { "objet": "pain-perdu-de-vue" },
+      { "objet": "soupe-de-poireau-en-retard" },
+      { "objet": "petits-farcis-et-attrapes" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "marais-chou.guichet",
+    "nom": "Le guichet d'Harry Cover",
+    "articles": [{ "objet": "cle-des-champs" }],
+    "rachete": ["ressource"]
+  }
+]

@@ -139,8 +139,8 @@ export function monterDonjons(a: Atelier, monstres: MonstreDef[], fiches: Map<st
     if (!f.texte) a.carnet.faute(`${champ}.texte`, `« ${d.nom} » n'a pas de texte`, 'Deux phrases, lues devant la porte.');
     if (!d.cle) a.carnet.faute(champ, 'ce donjon n\'a pas de clé dans le casting', 'Demande au casting d\'en ajouter une.');
     const ordinaires = monstres.filter(m => !m.rare && a.adversaires.some(x => x.id === m.id)), sbires = a.sbires, poids = (g: string[]) => poidsDuGroupe(g.map(id => [...monstres, ...a.communs.sbires].find(m => m.id === id)).filter(m => !!m));
-    const inviter = (g: string[], id: string): string[] => g.map((_, j) => g.map((x, y) => (y === j ? id : x))).filter(c => poids(c) <= POIDS_SEUL * 1.12).sort((x, y) => poids(y) - poids(x))[0] ?? g;
-    let salles = f.groupes ?? (ordinaires.length ? composerSalles(ordinaires, sbires, d.id) : [[[]], [[]], [[]]]);
+    const inviter = (g: string[], id: string): string[] => g.map((_, j) => g.map((x, y) => (y === j ? id : x))).filter(c => poids(c) <= POIDS_SEUL * 0.9).sort((x, y) => poids(y) - poids(x))[0] ?? g;
+    let salles = f.groupes ?? (ordinaires.length ? composerSalles(ordinaires, sbires, niveau, d.id) : [[[]], [[]], [[]]]);
     // Les invités sans autre rôle attendent dans une salle ; un artisan seul ne les y croise que si le groupe reste à sa mesure.
     if (!f.groupes) for (const [n, m] of libres.entries()) if (a.donjons.length === 1 || i === n % a.donjons.length) salles = salles.map((s, x) => (x === 2 - (n % 3) ? s.map((g, y) => (y ? [...g.slice(0, 7), m.id] : inviter(g, m.id))) : s));
     if (f.groupes) f.groupes.forEach((s, x) => s.forEach((g, y) => g.forEach(id => idMonstre(a, id, `${champ}.groupes[${x}][${y}]`))));

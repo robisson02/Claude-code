@@ -1,0 +1,192 @@
+[
+  {
+    "id": "revenons-a-nos-moutons",
+    "nom": "Revenons à nos moutons",
+    "type": "principale",
+    "zone": "pres-sales",
+    "niveau": 13,
+    "donneur": "mouette-saunier",
+    "prealables": [{ "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }],
+    "resume": "Il y a un mouton de trop dans les Prés-Salés. Tant que le compte est faux, personne ne s'endort : on recommence au début. Trouve le cent vingt et unième, et regarde-le bien en face.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Suivre les touffes de laine sur la Laisse de Mer. Elles sentent le chien mouillé : renifler deux Bergers-Allumés, et de très près.",
+        "objectifs": [
+          { "type": "visiter", "carte": "pres-sales.laisse-de-mer" },
+          { "type": "tuer", "monstre": "berger-allume", "n": 2 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Les Bergers-Allumés sentent le chien grillé. Rien à voir. Reprendre la piste, le nez dans l'herbe, jusqu'au Pré-Ambule.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-pres-sales" }],
+        "dialogue": "revenons-a-nos-moutons.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Un mouton qui parle, et une clochette de boutique… Panurge les reconnaît toutes à l'oreille, mais il en manque trois. On les a mises, comme tout le reste, sur le dos des Boucs-émissaires.",
+        "objectifs": [{ "type": "rapporter", "objet": "clochette-perdue", "n": 3, "a": "panurge" }],
+        "dialogue": "revenons-a-nos-moutons.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Au Pré-Dateur, Sam Endort garde cinq moutons, et il en compte six. Veiller une nuit avec lui, et aller jusqu'au bout sans s'endormir.",
+        "objectifs": [{ "type": "parler", "pnj": "sam-endort" }],
+        "dialogue": "revenons-a-nos-moutons.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Entrer dans la Bergerie-Supérette, regarder six moutons bien en face, et trouver celui qui a de si grandes dents.",
+        "objectifs": [{ "type": "donjon", "donjon": "bergerie-superette" }]
+      },
+      {
+        "id": "e6",
+        "texte": "Retourne voir la Mouette Sérieuse.",
+        "objectifs": [{ "type": "parler", "pnj": "mouette-saunier" }],
+        "dialogue": "revenons-a-nos-moutons.e6"
+      }
+    ],
+    "recompenses": {
+      "xp": 940,
+      "ble": 56,
+      "choix": [
+        { "objet": "suroit-disant", "n": 1 },
+        { "objet": "cloche-du-merite", "n": 1 },
+        { "objet": "bottes-de-foin", "n": 1 }
+      ]
+    },
+    "chapitre": 3
+  },
+  {
+    "id": "le-compte-est-mouton",
+    "nom": "Le compte est mouton",
+    "type": "secondaire",
+    "zone": "pres-sales",
+    "niveau": 14,
+    "donneur": "sam-endort",
+    "prealables": [],
+    "resume": "Sam Endort s'endort toujours au même mouton, le quarante-deuxième. Remonte la file à sa place, apprends les noms de ceux qui suivent, et découvre ce que celui-là murmure aux gens fatigués.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Remonter la file des moutons jusqu'au Pré-Historique, et s'arrêter devant le quarante-deuxième. Ne pas s'asseoir.",
+        "objectifs": [{ "type": "parler", "pnj": "quarante-deuxieme" }],
+        "dialogue": "le-compte-est-mouton.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Suivre la file jusqu'au Sel-Dorado, et trouver le dernier. Ce sera facile : il laisse passer tout le monde.",
+        "objectifs": [{ "type": "parler", "pnj": "dernier-de-la-file" }],
+        "dialogue": "le-compte-est-mouton.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Raconter la fin à Sam Endort. Il ne l'a jamais entendue.",
+        "objectifs": [{ "type": "parler", "pnj": "sam-endort" }],
+        "dialogue": "le-compte-est-mouton.e3"
+      }
+    ],
+    "recompenses": {
+      "xp": 255,
+      "ble": 15,
+      "objets": [{ "objet": "veloute-de-trefle-a-quatre-louches", "n": 2 }],
+      "titre": "Dort sur ses deux oreilles"
+    }
+  },
+  {
+    "id": "laine-perdue-dix-de-retrouvees",
+    "nom": "Laine perdue, dix de retrouvées",
+    "type": "secondaire",
+    "zone": "pres-sales",
+    "niveau": 15,
+    "donneur": "gilles-edelaine",
+    "prealables": [],
+    "resume": "Dans la nuit, le toit de Gilles Édelaine s'est détricoté, et le fil traverse trois prés. Suis-le en faisant la pelote. Au bout, quelqu'un avait très froid.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Suivre le fil jusqu'à la Laisse de Mer, en faisant la pelote. Pour l'instant, elle est grosse comme une pomme.",
+        "objectifs": [{ "type": "visiter", "carte": "pres-sales.laisse-de-mer" }]
+      },
+      {
+        "id": "e2",
+        "texte": "Le fil grimpe au Pré-Cipice. Deux Sali-cornes se sont pris la corne dedans, et elles détestent le tricot. La pelote est grosse comme un melon.",
+        "objectifs": [{ "type": "visiter", "carte": "pres-sales.pre-cipice" }, { "type": "tuer", "monstre": "sali-corne", "n": 2 }]
+      },
+      {
+        "id": "e3",
+        "texte": "Le fil redescend vers la Saline d'Attente. La pelote est grosse comme toi. Au bout, quelqu'un renifle.",
+        "objectifs": [{ "type": "parler", "pnj": "aigrette-frileuse" }],
+        "dialogue": "laine-perdue-dix-de-retrouvees.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Rapporter la pelote à Gilles Édelaine, avec une nouvelle un peu délicate.",
+        "objectifs": [{ "type": "parler", "pnj": "gilles-edelaine" }],
+        "dialogue": "laine-perdue-dix-de-retrouvees.e4"
+      }
+    ],
+    "recompenses": { "xp": 255, "ble": 15, "objets": [{ "objet": "toque-pre-somptueuse", "n": 1 }] }
+  },
+  {
+    "id": "un-mouton-peut-en-cacher-un-autre",
+    "nom": "Un mouton peut en cacher un autre",
+    "type": "secondaire",
+    "zone": "pres-sales",
+    "niveau": 17,
+    "donneur": "panurge",
+    "prealables": [],
+    "resume": "Derrière chaque mouton de Panurge, il y en a un autre. Et derrière le dernier, il y a des traces bien trop pointues, qui marchent sur la pointe pour ne déranger personne. Suis-les.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Suivre les traces jusqu'aux Vases Communicantes. Là-bas, le secret qu'on souffle dans le premier chenal ressort toujours dans le dernier.",
+        "objectifs": [{ "type": "parler", "pnj": "un-mouton" }],
+        "dialogue": "un-mouton-peut-en-cacher-un-autre.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Trois Aigrettes-Douces racontent partout que c'est sa faute. De face, elles sourient. Leur apprendre la politesse, des deux côtés.",
+        "objectifs": [{ "type": "tuer", "monstre": "aigrette-douce", "n": 3 }]
+      },
+      {
+        "id": "e3",
+        "texte": "Retourner voir Panurge, et lui dire la vérité. Ou presque.",
+        "objectifs": [{ "type": "parler", "pnj": "panurge" }],
+        "dialogue": "un-mouton-peut-en-cacher-un-autre.e3"
+      }
+    ],
+    "recompenses": { "xp": 255, "ble": 14, "objets": [{ "objet": "palourdes-aux-aguets", "n": 2 }] }
+  },
+  {
+    "id": "jamais-deux-sans-trois",
+    "nom": "Jamais deux sans trois",
+    "type": "secondaire",
+    "zone": "pres-sales",
+    "niveau": 19,
+    "donneur": "flore-desel",
+    "prealables": [{ "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" }],
+    "resume": "La Mouette Sérieuse a ri deux fois en neuf ans. Flore Desel voudrait une troisième fois, rien qu'une petite. Il faut trois Grains de folie, une tarte, et quelqu'un pour la porter sans pouffer.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Prendre trois Grains de folie aux Grains-de-Sel. Ils en ont tous un, et ils en ont un peu honte.",
+        "objectifs": [{ "type": "rapporter", "objet": "grain-de-folie", "n": 3, "a": "flore-desel" }],
+        "dialogue": "jamais-deux-sans-trois.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Porter la tarte à la Mouette Sérieuse, bien à plat, sans pouffer. Tout est dans la façon de la donner.",
+        "objectifs": [{ "type": "rapporter", "objet": "petite-tarte-a-la-creme", "n": 1, "a": "mouette-saunier" }],
+        "dialogue": "jamais-deux-sans-trois.e2"
+      }
+    ],
+    "recompenses": {
+      "xp": 255,
+      "ble": 14,
+      "objets": [{ "objet": "palourdes-aux-aguets", "n": 2 }],
+      "titre": "Fait rire les mouettes"
+    }
+  }
+]

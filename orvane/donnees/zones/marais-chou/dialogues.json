@@ -1,0 +1,1325 @@
+[
+  {
+    "id": "plus-de-peur-que-de-mache.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il rame. Il s'arrête. Il s'assied.) Quoi ?",
+        "reponses": [{ "texte": "Tu as vu passer un épouvantail ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Un grand, plein de paille, qui crie ? (Crac. Il croque sa perche.) Droit dans les Légubrumes. Il perd ses brins partout, et les Brocolins les ramassent à tâtons.",
+        "reponses": [{ "texte": "Tu m'emmènes ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il se lève. Quand il est debout, il ne parle plus. Il te montre la barque, du menton.)",
+        "reponses": [
+          { "texte": "On arrive quand ?", "vers": "dit-3-non-1" },
+          { "texte": "(Embarquer. Se taire.)", "actions": [{ "type": "voyager", "carte": "marais-chou.legubrumes" }] }
+        ]
+      },
+      {
+        "id": "dit-3-non-1",
+        "texte": "(Il s'arrête. Il s'assied.) Quand on ne me demande pas quand on arrive. (Crac. Il se relève.)",
+        "reponses": [{ "texte": "Voyons…", "vers": "dit-3" }]
+      }
+    ]
+  },
+  {
+    "id": "plus-de-peur-que-de-mache.e2",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "brin-de-paille", "n": 3 } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Le nez au sol, le Compagnon du Tour fait le tour d'un chou.) Pas le temps ! Je suis une piste ! De la paille toute fraîche ! Et plus j'avance, plus il y en a !",
+        "reponses": [{ "texte": "Tu en as plein tes sabots.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il lève un pied. Un brin tombe. Il regarde le brin. Il regarde le chou, et le sillon, tout autour.) … Je me suivais de très près.",
+        "reponses": [{ "texte": "(Comparer avec tes trois brins.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Les tiens sont plus longs. Et glacés ! Cette nuit, j'ai vu quelqu'un de grand, dans la brume. J'ai allumé ma bougie, pour être poli. Il s'est figé, d'un coup. Tout raide.",
+        "reponses": [{ "texte": "Il a peur du feu.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Moi, je file aux Purénées. J'ai compris quelque chose de très important, ici, en marchant. Il faut que je le dise à quelqu'un !",
+        "reponses": [{ "texte": "À moi, par exemple ?", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "Pas le temps ! (Il part d'un bon pas. Il contourne le chou. Il revient.)",
+        "reponses": [{ "texte": "(Lui montrer la montagne.)" }]
+      },
+      {
+        "id": "attend",
+        "texte": "Bonjour ! … (Il fait le tour du chou.) Bonjour ! … Il y a du monde, sur cette route.",
+        "reponses": [{ "texte": "Je m'en occupe." }]
+      }
+    ]
+  },
+  {
+    "id": "plus-de-peur-que-de-mache.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "RAAAH ! (Un Navet-tueur, au milieu du champ. Il tremble si fort que ses serpettes font « ding ».) … Raah ?",
+        "reponses": [
+          { "texte": "(Crier plus fort.)", "vers": "dit-non-1" },
+          { "texte": "Bonjour. Tu as bien dormi ?", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il ouvre la bouche. Il la referme. Il réfléchit. Dans un navet, ça résonne un peu.)",
+        "reponses": [{ "texte": "(Attendre poliment la réponse.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "… Non. (Une toute petite voix.) La nuit, le grand monsieur crie. Alors, on crie aussi. Pour avoir l'air nombreux.",
+        "reponses": [{ "texte": "Chez Omar, il reste de la place.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Il renifle. Il range ses serpettes, la gauche dans la droite. Derrière lui, onze autres navets sortent de terre, avec leurs petites valises.)",
+        "reponses": [{ "texte": "On se tient par les fanes. On y va." }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Tu cries. Il crie. Au loin, un chou crie aussi, par politesse. On n'avance pas.)",
+        "reponses": [{ "texte": "Je réessaie.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "plus-de-peur-que-de-mache.e4",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "braise-d-artichaut", "n": 4 } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Q-qui va là ? (Il tient la clé à deux mains, pour qu'elle ne tinte pas. Il tient ses mains avec ses genoux.)",
+        "reponses": [{ "texte": "De la lumière. J'en ai quatre.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Un feu : la brume recule d'un pas. Deux feux : de deux. Au troisième, on voit des pieds. Il pousse un cri.) … Ah. Ce sont les miens.",
+        "reponses": [{ "texte": "(Allumer le dernier.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(La grille. Un grand chapeau. Deux longs bras de paille qui se cachent derrière un pilier.) … Il s'est caché. De moi. (Harry se redresse.) Il a eu peur de MOI ?",
+        "reponses": [{ "texte": "Tu es très impressionnant.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Il ouvre les mains. La clé ne tinte plus.) Prends-la. Je reste ici, près du feu. … Il y a quelqu'un, derrière moi ?",
+        "reponses": [
+          {
+            "texte": "C'est ton ombre. Elle est très grande.",
+            "actions": [{ "type": "donner", "objet": "cle-des-champs", "n": 1 }]
+          }
+        ]
+      },
+      {
+        "id": "attend",
+        "texte": "Sans feu, on ne voit rien. Avec du feu, on verrait. (Il réfléchit.) Je ne sais pas ce qui est pire.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "marais-chou.guichet" }] },
+          { "texte": "J'y retourne." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "plus-de-peur-que-de-mache.e6",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(La brume se lève. Tout Brumexelles est dehors, le nez en l'air. Personne ne dit rien, pendant un bon moment.) … On a un clocher ?",
+        "reponses": [{ "texte": "On dirait bien.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il se penche vers le radis.) Tu le savais, toi ? (Il attend.) … Il le savait.",
+        "reponses": [{ "texte": "Et ton épouvantail ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Rentré par le petit portail. Il a rendu le chapeau, la veste, les salades, une par une. Il n'osait pas lever les yeux. Je lui ai laissé la lumière, cette nuit.",
+        "reponses": [{ "texte": "Bouh.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Il sursaute. Le radis aussi. Au bout du rang, l'épouvantail tombe à la renverse. Et tout le village éclate de rire, à commencer par lui.) … Celle-là, je ne l'ai pas entendue pousser !",
+        "reponses": [
+          {
+            "texte": "(Rire aussi, sous le clocher.)",
+            "actions": [{ "type": "terminer-quete", "quete": "plus-de-peur-que-de-mache" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menager-la-chevre-et-le-chou.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Assis au bout du quai, il serre un seau contre lui.) D'habitude, je suis rouge.",
+        "reponses": [{ "texte": "Regarde l'horizon. Ça aide.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il regarde l'horizon. L'horizon penche. Il regarde le chou. Le chou a meilleure mine que lui.) Je ferai le tour à pied. Un loup, ça marche.",
+        "reponses": [
+          { "texte": "La chèvre dit que tu as peur.", "vers": "dit-2-non-1" },
+          { "texte": "Tu n'as pas une petite faim ?", "vers": "dit-3" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "FAIM ? (Il plaque les deux pattes sur sa gueule.) Ne me parle plus de manger. Plus jamais. Même pas d'herbe.",
+        "reponses": [{ "texte": "Alors, la chèvre peut monter avec toi.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Un silence. On entend quelque chose tourner dans sa tête. Dans celle de la chèvre aussi.) … Elle me tiendrait le seau ?",
+        "reponses": [{ "texte": "Demande-lui poliment." }]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "(Il se lève, très digne. Il se rassied.) … Elle est observatrice.",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "menager-la-chevre-et-le-chou.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "La chèvre AVEC le loup ? (Il s'assied. Il se relève. Il se rassied.) Mais la solution, c'est sept voyages ! J'ai un carnet !",
+        "reponses": [{ "texte": "Regarde-les.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Au milieu du canal, la barque tourne doucement. La chèvre tient le seau d'une patte, et la patte du loup de l'autre. Elle lui raconte sa vie. Ça l'occupe.)",
+        "reponses": [{ "texte": "Un seul voyage.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Un seul voyage… Et le chou ! (Il se retourne. Sur le quai, il reste un trognon. À côté, un canard regarde ailleurs.) … Le canard n'était pas dans le problème.",
+        "reponses": [
+          {
+            "texte": "On aura ménagé la chèvre.",
+            "actions": [{ "type": "terminer-quete", "quete": "menager-la-chevre-et-le-chou" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "faire-le-poireau.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Le canal. Des lentilles d'eau. Personne.)",
+        "reponses": [{ "texte": "(Attendre.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Une barque passe, avec trois salades endormies. Elle repasse, dans l'autre sens. Elles n'ont pas bougé. Toi non plus.)",
+        "reponses": [{ "texte": "(Regarder l'heure.)", "vers": "dit-2-non-1" }, { "texte": "(Attendre mieux.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Une libellule se pose sur ton chapeau. Elle s'endort. Tu n'oses plus éternuer. Ça dure longtemps, et ce n'est pas désagréable.)",
+        "reponses": [{ "texte": "(Attendre encore, mais pour le plaisir.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Quelqu'un s'installe à côté de toi. C'est un poireau. Il regarde l'eau, lui aussi.) … Pardon pour le retard. J'ai des racines.",
+        "reponses": [{ "texte": "Ce n'est rien. On est bien, ici.", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "On devait faire une soupe, tous les deux. Tu m'as laissé au fond du panier. (Il te tend une louche.) Ça arrive. J'ai eu le temps de trouver la recette.",
+        "reponses": [{ "texte": "(Faire la soupe avec lui.)" }]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "(C'est la même que tout à l'heure. Elle a l'air contente de te revoir.)",
+        "reponses": [{ "texte": "Voyons…", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "faire-le-poireau.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Il est venu ? (Elle barre une ligne dans le gros livre.) Un poireau, au fond d'un panier, un mardi. C'était toi.",
+        "reponses": [{ "texte": "Tu notes tout ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Les légumes, et ceux qui les oublient. (Elle te montre la première page. L'écriture est toute ronde.) « Un navet. » C'était moi. J'avais six ans.",
+        "reponses": [{ "texte": "Et il est venu ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Elle regarde le canal.) Il marche lentement. … Mange donc ta soupe, elle va refroidir.",
+        "reponses": [
+          {
+            "texte": "(Lui en servir un bol. Et un troisième, au cas où.)",
+            "actions": [{ "type": "terminer-quete", "quete": "faire-le-poireau" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "des-vertes-et-des-pas-mures.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il danse, c'est vrai. À gauche, à droite. Il a même un certain style.)",
+        "reponses": [{ "texte": "(Le regarder danser.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Le vent tombe. Le poireau s'arrête. Le vent se lève. Le poireau reprend, exactement où il en était.)",
+        "reponses": [{ "texte": "… C'est le vent.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Le poireau salue. Enfin, il penche.)",
+        "reponses": [
+          {
+            "texte": "(Lui laisser une pièce quand même.)",
+            "actions": [{ "type": "ble", "montant": -1 }],
+            "condition": { "type": "ble", "min": 1 }
+          },
+          { "texte": "(L'applaudir quand même.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "des-vertes-et-des-pas-mures.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "« À la claire fontaiiine… » (Ça vient bien du chou. Une belle voix grave. Un peu baveuse.)",
+        "reponses": [{ "texte": "Bravo !", "vers": "dit-non-1" }, { "texte": "(Faire le tour du chou.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Derrière, assis dans une flaque, un Crapotiron. Il tient sa partition à l'envers. Il rougit. Sur un potiron, il faut avoir l'œil.)",
+        "reponses": [{ "texte": "C'était toi ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il pose un doigt palmé sur sa bouche. Devant les copains, il ne fait que « croâ ».)",
+        "reponses": [{ "texte": "Je n'ai rien vu. Chante." }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Le chou tousse, très flatté. Il reprend deux tons plus haut. On n'a plus le droit de l'interrompre.)",
+        "reponses": [{ "texte": "Je réessaie.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "des-vertes-et-des-pas-mures.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Alors ? D'abord, la verte !",
+        "reponses": [{ "texte": "C'était le vent. Et le chou n'y était pour rien.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il s'assied sur un cageot, le nez dans son écharpe.) Bon. Le navet, je l'ai inventé. Il m'en fallait une troisième. À deux, ça ne fait pas une histoire.",
+        "reponses": [{ "texte": "Je m'en doutais un peu.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Un silence. Puis, derrière vous, une petite voix, très polie.) Excusez-moi. Vous auriez l'heure ? J'ai rendez-vous avec une dame, à Brumexelles.",
+        "reponses": [{ "texte": "(Se retourner, tout doucement.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(C'est un navet. Il soulève sa capuche.) Je suis un peu en retard. Je suis parti tôt, pourtant : elle avait six ans. … Votre ami ne se sent pas bien ? (Tobie est tombé du cageot.)",
+        "reponses": [
+          {
+            "texte": "(Donner l'heure au navet.)",
+            "actions": [{ "type": "terminer-quete", "quete": "des-vertes-et-des-pas-mures" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ne-sous-une-bonne-feuille.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Première feuille. Deuxième. Troisième. À la quatrième, une brindille : crac. Le Chou-lossal tout entier retient son souffle.)",
+        "reponses": [{ "texte": "(Ôter ses sabots.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Cinquième. Sixième, sur la pointe des pieds. Derrière la septième, un œuf violet, tout rond, tout froid.) … Toc.",
+        "reponses": [
+          { "texte": "(Le mettre dans sa poche, au chaud.)", "vers": "dit-3" },
+          { "texte": "Qui est là ?", "vers": "dit-2-non-1" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Tu redescends les marches de céleri, une par une. Dans ta poche, ça ne fait plus « toc ». Ça fait « crac ». Et puis « cui ».)",
+        "reponses": [{ "texte": "(Ne plus respirer.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Une petite tête violette. Elle regarde le chou, le ciel, le monde. Tout lui plaît. Surtout ton bouton de veste, qu'elle arrache, et qu'elle garde.)",
+        "reponses": [
+          { "texte": "Garde-le. Il te va mieux qu'à moi.", "actions": [{ "type": "donner", "objet": "chou-cas", "n": 1 }] }
+        ]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "(Plus un bruit. L'œuf fait semblant d'être un chou.)",
+        "reponses": [{ "texte": "Voyons…", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "ne-sous-une-bonne-feuille.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "C'était un monstre ? Combien de dents ?",
+        "reponses": [{ "texte": "Tends les bras.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il tend les bras. Le Chou-Cas se pose dessus. L'épouvantail ferme les yeux, serre sa paille, et attend la fin du monde. Elle tarde.)",
+        "reponses": [{ "texte": "Tu peux respirer.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "… Il est chaud. (Il ouvre un œil. L'oiseau s'est endormi dans sa manche.) J'avais oublié ce bout-là du métier.",
+        "reponses": [
+          {
+            "texte": "(Repartir sans bruit. Il ne bougera plus de la nuit.)",
+            "actions": [{ "type": "terminer-quete", "quete": "ne-sous-une-bonne-feuille" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gaston-ragoudin.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "menager-la-chevre-et-le-chou", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "marais-chou" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Une chèvre, un chou, un loup, et deux places dans la barque. (Il s'assied.) Tout le monde connaît la solution. Le boulanger. Les canards. La chèvre.",
+        "reponses": [{ "texte": "Alors, où est le problème ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Le loup. Il a le mal de mer. (Crac.) Et en face, deux Crapotirons se sont assis sur le ponton, la bouche ouverte. Ils attendent la chèvre.",
+        "reponses": [
+          {
+            "texte": "Je m'occupe du ponton. Et du loup.",
+            "actions": [{ "type": "accepter-quete", "quete": "menager-la-chevre-et-le-chou" }]
+          },
+          { "texte": "Et si on mangeait le chou ?" }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 88, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "voyages",
+        "texte": "Où va-t-on ?",
+        "reponses": [
+          {
+            "texte": "Les Légubrumes. Je ne dirai rien.",
+            "actions": [{ "type": "ble", "montant": -20 }, { "type": "voyager", "carte": "marais-chou.legubrumes" }],
+            "condition": { "type": "ble", "min": 20 }
+          },
+          {
+            "texte": "Au Chou-lossal, sans clapotis.",
+            "actions": [{ "type": "ble", "montant": -20 }, { "type": "voyager", "carte": "marais-chou.chou-lossal" }],
+            "condition": { "type": "ble", "min": 20 }
+          },
+          {
+            "texte": "À Brumexelles, s'il te plaît.",
+            "actions": [{ "type": "ble", "montant": -20 }, { "type": "voyager", "carte": "marais-chou.brumexelles" }],
+            "condition": { "type": "ble", "min": 20 }
+          },
+          { "texte": "Finalement, je reste." }
+        ]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Seulement quand le client m'agace. Au printemps, elle faisait quatre mètres.",
+        "reponses": [{ "texte": "Et là ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "(Il regarde sa perche. Il te regarde.) Là, ça va. Mais ne me demande pas si l'eau est bonne.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Merci ! … Au fait, elle est bonne ?" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Un problème, capitaine ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "menager-la-chevre-et-le-chou", "etat": "jamais" },
+                { "type": "niveau", "min": 88 }
+              ]
+            }
+          },
+          {
+            "texte": "Un problème, capitaine ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "menager-la-chevre-et-le-chou", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 88 } }
+              ]
+            }
+          },
+          { "texte": "On part en voyage ?", "vers": "voyages" },
+          { "texte": "Tu manges ta perche ?", "vers": "bavardage-1" },
+          { "texte": "Merci ! … Au fait, elle est bonne ?" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "(Il compte sur ses doigts.) La chèvre, je reviens, le loup, je ramène la chèvre… (Crac.) Tu m'as fait perdre le fil.",
+        "reponses": [
+          { "texte": "On part en voyage ?", "vers": "voyages" },
+          { "texte": "Tu manges ta perche ?", "vers": "bavardage-1" },
+          { "texte": "Merci ! … Au fait, elle est bonne ?" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "On voit les DEUX rives ! (Il s'assied, très ému.) Trente ans que je traverse. J'ai toujours cru que c'était la même.",
+        "reponses": [
+          {
+            "texte": "Un problème, capitaine ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "menager-la-chevre-et-le-chou", "etat": "jamais" },
+                { "type": "niveau", "min": 88 }
+              ]
+            }
+          },
+          {
+            "texte": "Un problème, capitaine ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "menager-la-chevre-et-le-chou", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 88 } }
+              ]
+            }
+          },
+          { "texte": "On part en voyage ?", "vers": "voyages" },
+          { "texte": "Tu manges ta perche ?", "vers": "bavardage-1" },
+          { "texte": "Merci ! … Au fait, elle est bonne ?" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Il rame. Il te voit. Il s'assied.) Je t'écoute. (Il croque un bout de sa perche.) Mais vite.",
+        "reponses": [
+          {
+            "texte": "Un problème, capitaine ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "menager-la-chevre-et-le-chou", "etat": "jamais" },
+                { "type": "niveau", "min": 88 }
+              ]
+            }
+          },
+          {
+            "texte": "Un problème, capitaine ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "menager-la-chevre-et-le-chou", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 88 } }
+              ]
+            }
+          },
+          { "texte": "On part en voyage ?", "vers": "voyages" },
+          { "texte": "Tu manges ta perche ?", "vers": "bavardage-1" },
+          { "texte": "Merci ! … Au fait, elle est bonne ?" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "omar-aicher.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "marais-chou" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "À ce radis. (Il se penche.) Tu as vu mon épouvantail ? (Il attend. Longtemps.) … Il dit que non. Mais il est tout rouge.",
+        "reponses": [{ "texte": "Un épouvantail, ça ne s'en va pas.", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Le mien, si. Un matin, plus rien : ni chapeau, ni veste, ni salades. À la place, de la brume. Et dans la brume, quelqu'un qui crie.",
+        "reponses": [{ "texte": "Et il crie quoi ?", "vers": "offre-3" }]
+      },
+      {
+        "id": "offre-3",
+        "texte": "« Bouh. » C'est idiot, mais ça marche : plus personne ne sort. Trouve Gaston, à l'Embarcad'Herbes. Il l'a peut-être vu passer, et il a une barque.",
+        "reponses": [
+          {
+            "texte": "J'y vais. (Au radis :) Merci quand même.",
+            "actions": [{ "type": "accepter-quete", "quete": "plus-de-peur-que-de-mache" }]
+          },
+          { "texte": "Le radis n'a qu'à y aller." }
+        ]
+      },
+      {
+        "id": "plus-tard",
+        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Rira bien qui rira le dessert » (La Grande Savarine).",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 87, on en reparlera.",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Toujours. Il faut leur laisser le temps. Une courge, c'est trois jours. Un poireau, ça commence par s'excuser.",
+        "reponses": [{ "texte": "Et ils disent quoi ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "« Arrose. » Surtout « arrose ».",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Au revoir. (Au persil :) Au revoir." }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Poli. Les choucas dormaient dans ses manches. Il gardait les bras tendus toute la nuit, pour ne pas les réveiller.",
+        "reponses": [{ "texte": "Et il a changé ?", "vers": "bavardage-2-2" }]
+      },
+      {
+        "id": "bavardage-2-2",
+        "texte": "Un éclat est tombé au bout du rang, tout froid, avec une voix dedans : « Et si tu voyais plus GRAND ? » Le lendemain, plus d'épouvantail. Plus d'oiseaux non plus.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Au revoir. (Au persil :) Au revoir." }]
+      },
+      {
+        "id": "bavardage-3",
+        "texte": "Laisse-les se fatiguer un peu. À la moitié de leurs forces, approche-toi, et parle-leur tout bas. (Il montre la laitue.) Elle m'a mordu trois fois. Maintenant, elle me borde.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Au revoir. (Au persil :) Au revoir." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Tu parles à qui ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "jamais" },
+                { "type": "niveau", "min": 87 },
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tu parles à qui ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Tu parles à qui ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "jamais" },
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 87 } }
+              ]
+            }
+          },
+          { "texte": "Ils te répondent vraiment ?", "vers": "bavardage-1" },
+          { "texte": "Il était comment, ton épouvantail ?", "vers": "bavardage-2" },
+          { "texte": "Et si tes légumes m'attaquent ?", "vers": "bavardage-3" },
+          { "texte": "Au revoir. (Au persil :) Au revoir." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "(Il lève un doigt, sans se retourner.) Chut. La laitue réfléchit.",
+        "reponses": [
+          { "texte": "Ils te répondent vraiment ?", "vers": "bavardage-1" },
+          { "texte": "Il était comment, ton épouvantail ?", "vers": "bavardage-2" },
+          { "texte": "Et si tes légumes m'attaquent ?", "vers": "bavardage-3" },
+          { "texte": "Au revoir. (Au persil :) Au revoir." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "On a un clocher ! Et moi qui croyais que midi, c'était dans ma tête ! (Il se penche vers le radis.) … Oui, oui. Tu me l'avais dit.",
+        "reponses": [
+          {
+            "texte": "Tu parles à qui ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "jamais" },
+                { "type": "niveau", "min": 87 },
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tu parles à qui ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Tu parles à qui ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "jamais" },
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 87 } }
+              ]
+            }
+          },
+          { "texte": "Ils te répondent vraiment ?", "vers": "bavardage-1" },
+          { "texte": "Il était comment, ton épouvantail ?", "vers": "bavardage-2" },
+          { "texte": "Et si tes légumes m'attaquent ?", "vers": "bavardage-3" },
+          { "texte": "Au revoir. (Au persil :) Au revoir." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Bonjour. (Ce n'est pas à toi qu'il parle, c'est à une botte de persil.) … Elle te dit bonjour aussi.",
+        "reponses": [
+          {
+            "texte": "Tu parles à qui ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "jamais" },
+                { "type": "niveau", "min": 87 },
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tu parles à qui ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "faite" } }
+              ]
+            }
+          },
+          {
+            "texte": "Tu parles à qui ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "jamais" },
+                { "type": "quete", "quete": "rira-bien-qui-rira-le-dessert", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 87 } }
+              ]
+            }
+          },
+          { "texte": "Ils te répondent vraiment ?", "vers": "bavardage-1" },
+          { "texte": "Il était comment, ton épouvantail ?", "vers": "bavardage-2" },
+          { "texte": "Et si tes légumes m'attaquent ?", "vers": "bavardage-3" },
+          { "texte": "Au revoir. (Au persil :) Au revoir." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ruth-abaga.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "faire-le-poireau", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "marais-chou" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Dans mon livre. (Elle tourne une page.) Voilà : quelqu'un t'attend. Enfin, non. C'est toi qui vas l'attendre. Aux Plates-Bandes, au bord du canal, près de la pancarte.",
+        "reponses": [{ "texte": "Et c'est qui ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Ah, ça. (Elle referme le livre.) Si je te le dis, tu vas regarder l'heure.",
+        "reponses": [
+          { "texte": "Bon. Je vais faire le poireau.", "actions": [{ "type": "accepter-quete", "quete": "faire-le-poireau" }] },
+          { "texte": "J'attends de savoir qui c'est." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 89, on en reparlera.",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Un légume comme un autre. Simplement, un jour, on a cessé de lui dire bonjour.",
+        "reponses": [{ "texte": "(Dire bonjour au crosne.)", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Tu vois ? Il s'est redressé.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Garde-moi un panais. Promis, cette fois." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "Tu cherches quelque chose ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "faire-le-poireau", "etat": "jamais" }, { "type": "niveau", "min": 89 }]
+            }
+          },
+          {
+            "texte": "Tu cherches quelque chose ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "faire-le-poireau", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 89 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "marais-chou.etal" }] },
+          { "texte": "C'est quoi, un légume oublié ?", "vers": "bavardage-1" },
+          { "texte": "Garde-moi un panais. Promis, cette fois." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Attendre, ça se fait sans bouger. Là, par exemple, tu bouges.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "marais-chou.etal" }] },
+          { "texte": "C'est quoi, un légume oublié ?", "vers": "bavardage-1" },
+          { "texte": "Garde-moi un panais. Promis, cette fois." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "On les voit enfin ! Les gens passent, ils s'arrêtent devant le panais, et ils disent : « Oh, mais oui ! » (Elle se mouche.) C'est le plus beau mot du métier.",
+        "reponses": [
+          {
+            "texte": "Tu cherches quelque chose ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "faire-le-poireau", "etat": "jamais" }, { "type": "niveau", "min": 89 }]
+            }
+          },
+          {
+            "texte": "Tu cherches quelque chose ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "faire-le-poireau", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 89 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "marais-chou.etal" }] },
+          { "texte": "C'est quoi, un légume oublié ?", "vers": "bavardage-1" },
+          { "texte": "Garde-moi un panais. Promis, cette fois." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Toi, je te connais. Un panais, l'hiver dernier. Tu l'as acheté, tu l'as rangé, et tu as dîné d'une galette. … Il ne t'en veut pas.",
+        "reponses": [
+          {
+            "texte": "Tu cherches quelque chose ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "faire-le-poireau", "etat": "jamais" }, { "type": "niveau", "min": 89 }]
+            }
+          },
+          {
+            "texte": "Tu cherches quelque chose ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "faire-le-poireau", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 89 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "marais-chou.etal" }] },
+          { "texte": "C'est quoi, un légume oublié ?", "vers": "bavardage-1" },
+          { "texte": "Garde-moi un panais. Promis, cette fois." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tobie-nambour.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "des-vertes-et-des-pas-mures", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "marais-chou" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "J'en ai trois ! D'abord, la verte : sur la Chou-Route, un poireau danse. Ensuite, la pas mûre : au Chou-lossal, un chou chante.",
+        "reponses": [{ "texte": "Et la troisième ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Un navet dit bonjour aux gens. (Il baisse la voix.) On ne me croit plus beaucoup, en ce moment. Tu irais voir, pour moi ?",
+        "reponses": [
+          {
+            "texte": "J'y vais. Dans cet ordre-là.",
+            "actions": [{ "type": "accepter-quete", "quete": "des-vertes-et-des-pas-mures" }]
+          },
+          { "texte": "Et moi, j'ai vu un colporteur se taire." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 91, on en reparlera.",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Jamais ! Une nouvelle, ça se cueille. Si elle est vraie, tant mieux. Si elle ne l'est pas encore, c'est qu'elle n'est pas mûre.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Je reviendrai quand elle sera mûre." }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Bien sûr. La verte : il est toujours au même endroit. La pas mûre : quelqu'un habite dessous. (Il hausse les épaules.) Celle-là, je n'y crois pas moi-même.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Je reviendrai quand elle sera mûre." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "Quelles nouvelles ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "des-vertes-et-des-pas-mures", "etat": "jamais" },
+                { "type": "niveau", "min": 91 }
+              ]
+            }
+          },
+          {
+            "texte": "Quelles nouvelles ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "des-vertes-et-des-pas-mures", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 91 } }
+              ]
+            }
+          },
+          { "texte": "Tu inventes, parfois ?", "vers": "bavardage-1" },
+          { "texte": "Tu as quelque chose sur l'éclair, la nuit ?", "vers": "bavardage-2" },
+          { "texte": "Je reviendrai quand elle sera mûre." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Alors ? C'était vert ? (Il n'attend pas la réponse.) C'était vert. Je le savais.",
+        "reponses": [
+          { "texte": "Tu inventes, parfois ?", "vers": "bavardage-1" },
+          { "texte": "Tu as quelque chose sur l'éclair, la nuit ?", "vers": "bavardage-2" },
+          { "texte": "Je reviendrai quand elle sera mûre." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "D'abord, la verte : la brume est partie. Ensuite, la pas mûre : derrière, il y aurait du soleil. (Il plisse les yeux.) Je vérifie avant d'en parler. C'est nouveau.",
+        "reponses": [
+          {
+            "texte": "Quelles nouvelles ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "des-vertes-et-des-pas-mures", "etat": "jamais" },
+                { "type": "niveau", "min": 91 }
+              ]
+            }
+          },
+          {
+            "texte": "Quelles nouvelles ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "des-vertes-et-des-pas-mures", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 91 } }
+              ]
+            }
+          },
+          { "texte": "Tu inventes, parfois ?", "vers": "bavardage-1" },
+          { "texte": "Tu as quelque chose sur l'éclair, la nuit ?", "vers": "bavardage-2" },
+          { "texte": "Je reviendrai quand elle sera mûre." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "J'en ai deux ! D'abord, la verte : le brouillard, c'est la soupe d'hier qui remonte. Ensuite, la pas mûre : … Ah non. Elle n'est pas mûre. Repasse demain.",
+        "reponses": [
+          {
+            "texte": "Quelles nouvelles ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "des-vertes-et-des-pas-mures", "etat": "jamais" },
+                { "type": "niveau", "min": 91 }
+              ]
+            }
+          },
+          {
+            "texte": "Quelles nouvelles ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "des-vertes-et-des-pas-mures", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 91 } }
+              ]
+            }
+          },
+          { "texte": "Tu inventes, parfois ?", "vers": "bavardage-1" },
+          { "texte": "Tu as quelque chose sur l'éclair, la nuit ?", "vers": "bavardage-2" },
+          { "texte": "Je reviendrai quand elle sera mûre." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "harry-cover.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "marais-chou" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "On cherchait quelqu'un qui ne ferme pas l'œil de la nuit. (Ses genoux se cognent.) J'étais parfait.",
+        "reponses": [
+          { "texte": "Autre chose…", "vers": "suite" },
+          { "texte": "(Partir sur la pointe des pieds, pour ne pas l'effrayer.)" }
+        ]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Il frappe d'où on ne le voit pas. Quand il crie, on recule de deux cases. Moi, j'ai reculé de deux villages. … Fais du feu, ou rallume une lanterne : ça troue la brume, et c'est LUI qui se fige.",
+        "reponses": [
+          { "texte": "Et sinon…", "vers": "suite" },
+          { "texte": "(Partir sur la pointe des pieds, pour ne pas l'effrayer.)" }
+        ]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "marais-chou.guichet" }] },
+          { "texte": "Pourquoi est-ce toi qui gardes la clé ?", "vers": "bavardage-1" },
+          { "texte": "Comment fait-on, dans cette brume ?", "vers": "bavardage-2" },
+          { "texte": "(Partir sur la pointe des pieds, pour ne pas l'effrayer.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "J'ai dormi ! Une nuit entière, dans le noir ! … Avec quatre bougies. Et Gaston. (Un temps.) J'ai rêvé que ça sentait le pain chaud. Au réveil, ça sentait encore.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "marais-chou.guichet" }] },
+          { "texte": "Pourquoi est-ce toi qui gardes la clé ?", "vers": "bavardage-1" },
+          { "texte": "Comment fait-on, dans cette brume ?", "vers": "bavardage-2" },
+          { "texte": "(Partir sur la pointe des pieds, pour ne pas l'effrayer.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Q-qui est là ? … C'est moi qui suis là. (Un temps.) Ça ne me rassure pas du tout.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "marais-chou.guichet" }] },
+          { "texte": "Pourquoi est-ce toi qui gardes la clé ?", "vers": "bavardage-1" },
+          { "texte": "Comment fait-on, dans cette brume ?", "vers": "bavardage-2" },
+          { "texte": "(Partir sur la pointe des pieds, pour ne pas l'effrayer.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compagnon-du-tour-marais-chou.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Bonjour ! … (Il fait le tour du chou.) Bonjour ! … Il y a du monde, sur cette route.",
+        "reponses": [{ "texte": "À bientôt !" }]
+      }
+    ]
+  },
+  {
+    "id": "navet-tout-seul.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "RAAAH ! … Raah ?", "reponses": [{ "texte": "Je file." }] }]
+  },
+  {
+    "id": "loup-au-seau.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      { "id": "accueil", "texte": "Ne me parle pas de clapotis. (Clapotis.) Oh non.", "reponses": [{ "texte": "À bientôt !" }] }
+    ]
+  },
+  {
+    "id": "chevre-qui-sait.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Bêê. (Elle a la solution depuis ce matin. Elle l'a dessinée dans le sable, avec des flèches. Personne ne regarde jamais le sable.)",
+        "reponses": [{ "texte": "Bêê." }]
+      }
+    ]
+  },
+  {
+    "id": "pancarte-du-canal.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "(« Attendre ici ». C'est clair.)", "reponses": [{ "texte": "Je file." }] }]
+  },
+  {
+    "id": "poireau-danseur.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "(Il danse. Il n'y a pas d'autre mot.)", "reponses": [{ "texte": "À bientôt !" }] }]
+  },
+  {
+    "id": "chou-chanteur.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "« Laaaa… »", "reponses": [{ "texte": "Bonne journée !" }] }]
+  },
+  {
+    "id": "navet-a-l-heure.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Il est assis sur l'étal de Ruth, entre le panais et les crosnes. Il a posé ses serpettes. Elle a écrit une pancarte : « Pas à vendre ».)",
+        "reponses": [{ "texte": "(Le saluer. Il soulève sa capuche.)" }]
+      }
+    ]
+  },
+  {
+    "id": "epouvantail.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "ne-sous-une-bonne-feuille", "etat": "encours" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "AAAH ! (Il tombe du poteau. Il remonte.) Avant, c'était moi qui le disais. Ça fait drôle, de l'autre côté.",
+        "reponses": [{ "texte": "Tu as peur de quoi ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "De la septième feuille du Chou-lossal. Quelque chose, derrière, fait « toc ». J'y suis allé, hier. J'ai compté jusqu'à deux, et je suis rentré.",
+        "reponses": [
+          {
+            "texte": "Je compterai jusqu'à sept.",
+            "actions": [{ "type": "accepter-quete", "quete": "ne-sous-une-bonne-feuille" }]
+          },
+          { "texte": "Toc, toc. (Il s'évanouit.)" }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 92, on en reparlera.",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "(Il tend les bras. Il attend un peu.) … C'est surtout les bras. On croit que c'est le chapeau, mais c'est les bras.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Reculer d'une case, pour lui faire plaisir.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Bouh.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ne-sous-une-bonne-feuille", "etat": "jamais" },
+                { "type": "niveau", "min": 92 },
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Bouh.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ne-sous-une-bonne-feuille", "etat": "jamais" },
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 92 } }
+              ]
+            }
+          },
+          { "texte": "Le métier te plaît toujours ?", "vers": "bavardage-1" },
+          { "texte": "(Reculer d'une case, pour lui faire plaisir.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Ça a fait « toc ». Et puis plus rien. C'est le « plus rien » qui m'inquiète.",
+        "reponses": [
+          { "texte": "Le métier te plaît toujours ?", "vers": "bavardage-1" },
+          { "texte": "(Reculer d'une case, pour lui faire plaisir.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Bouh. (Il se retourne.) … Qui a dit ça ?",
+        "reponses": [
+          {
+            "texte": "Bouh.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ne-sous-une-bonne-feuille", "etat": "jamais" },
+                { "type": "niveau", "min": 92 },
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Bouh.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "ne-sous-une-bonne-feuille", "etat": "jamais" },
+                { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 92 } }
+              ]
+            }
+          },
+          { "texte": "Le métier te plaît toujours ?", "vers": "bavardage-1" },
+          { "texte": "(Reculer d'une case, pour lui faire plaisir.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "septieme-feuille.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "… Toc.", "reponses": [{ "texte": "Je file." }] }]
+  },
+  {
+    "id": "bete-rave-la-nuit.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Elle danse au milieu du champ, les yeux fermés. Autour d'elle, tous les choux-raves suivent le rythme. Elle ne t'a pas entendu. Personne ne crie.)",
+        "reponses": [{ "texte": "(Danser un peu, au bout du rang. Personne ne regarde.)" }]
+      }
+    ]
+  }
+]

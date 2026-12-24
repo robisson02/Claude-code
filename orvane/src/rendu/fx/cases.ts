@@ -70,7 +70,7 @@ float bord(vec2 l, float R) {
   if (vCoins.w > .5) d = min(d, length(l));
   return d;
 }
-float rive(vec2 l, vec2 c, float e, float ampleur) { return bord(l, .5) - .035 - creux - ampleur * N(c / e + t * vec2(.006, .004)).r; }
+float rive(vec2 l, vec2 c, float e, float ampleur) { return bord(l, .38) - .012 - creux - ampleur * N(c / e + t * vec2(.006, .004)).r; }
 
 vec4 liquide(vec2 l, vec2 c) {
   float d = rive(l, c, 4.1, .17), a = smoothstep(0., .03 + uPixel, d);
@@ -107,7 +107,7 @@ vec4 vent(vec2 l, vec2 c) {
   vec3 n = N(c / 6.3 + t * vec2(.012, -.008));
   vec2 f = (n.rg - .5) * 1.5;
   float s = N((c + f * 1.1) / 3.7 + t * vec2(.055, -.022)).g, s2 = N(vec2(c.x + c.y, (c.x - c.y) * 1.9) / 7. + f * .3 + vec2(t * .05, 0.)).r;
-  float volute = smoothstep(.40, .74, s * .55 + s2 * .5), a = smoothstep(0., .34, bord(l, .5) - creux - .1 * n.g) * (.26 + .62 * volute);
+  float volute = smoothstep(.40, .74, s * .55 + s2 * .5), a = smoothstep(-.02, .26, bord(l, .5) - creux - .1 * n.g) * (.32 + .60 * volute);
   return vec4(mix(mix(sombre, vif, .62), BLANC, volute * .85) * a, a);
 }
 vec4 fumee(vec2 l, vec2 c) {
@@ -115,7 +115,7 @@ vec4 fumee(vec2 l, vec2 c) {
   vec2 f = c + (n.rg - .5) * 1.7;
   vec2 va = t * vec2(.028, -.016);
   float h = N(f / 3.3 + va).r * .62 + N(f / 1.7 - va).g * .38, h2 = N((f - JOUR * 1.6) / 3.3 + va).r * .62 + N((f - JOUR * 1.6) / 1.7 - va).g * .38;
-  float a = smoothstep(0., .36, bord(l, .5) - creux - .12 * n.g) * (.34 + .56 * smoothstep(.3, .62, h)), pente = (h - h2) * 3.2;
+  float a = smoothstep(-.02, .28, bord(l, .5) - creux - .12 * n.g) * (.40 + .52 * smoothstep(.3, .62, h)), pente = (h - h2) * 3.2;
   vec3 col = mix(sombre, vif, .5 + .5 * smoothstep(.25, .7, h));
   col = mix(col, pente > 0. ? BLANC : sombre, min(1., abs(pente)));
   return vec4(col * a, a);
@@ -142,18 +142,19 @@ vec4 glace(vec2 l, vec2 c) {
 }
 vec4 danger(vec2 l, vec2 c) {
   float h = abs(fract(c.y * 3. - t * .3) - .5) * 2., raie = smoothstep(.46, .46 + uPixel * 7., h), bat = .74 + .26 * sin(t * 4.2);
-  float a = (.24 + .5 * raie) * bat * smoothstep(0., .05, bord(l, .1) - creux);
-  return vec4(mix(sombre, vif, .4 + .6 * raie) * a, a);
+  float a = (.30 + .42 * raie) * bat * smoothstep(0., .05, bord(l, .1) - creux);
+  return vec4(mix(sombre, vif, .35 + .6 * raie) * a, a);
 }
 vec4 ombre(vec2 l, vec2 c) {
   float a = smoothstep(0., .34, bord(l, .5) - creux - .14 * N(c / 3.3 + t * vec2(.004, .002)).r) * .56;
   return vec4(mix(sombre, vif, .25 * N(c / 4. - t * .006).g) * a, a);
 }
 vec4 lumiere(vec2 l, vec2 c) {
-  float a = smoothstep(0., .4, bord(l, .5) - creux), v = .88 + .12 * sin(t * 1.7 + c.x);
+  // Une flaque de soleil : pleine au milieu, des rais plus clairs qui glissent, rien de sombre
+  float a = smoothstep(-.02, .3, bord(l, .5) - creux), v = .94 + .06 * sin(t * 1.7 + c.x), u = (c.x - c.y) * .5;
   if (vSombre.a > .8) v = .35 + .5 * step(.38, N(vec2(floor(t * 11.) * .137, .31)).g) + .15 * sin(t * 9.);
-  float raies = .62 + .7 * smoothstep(.25, .75, N(vec2((c.x - c.y) * 1.5, (c.x + c.y) * .1) / 4. + t * vec2(.012, 0.)).r), grain = smoothstep(.72, .8, N(c * .9 + t * vec2(.02, -.03)).r);
-  return vec4(vif * a * v * (raies * .5 + grain * .5), a * .14 * v);
+  float rais = smoothstep(.35, .65, N(vec2(u / 2.1 + t * .008, .37)).r) * .6 + smoothstep(.4, .62, N(vec2(u / .9 - t * .011, .71)).g) * .4;
+  return vec4(mix(vif, BLANC, .25 * rais) * a * v * (.30 + .30 * rais), a * .10 * v);
 }
 vec4 plaque(vec2 l, vec2 c) {
   float e = bord(l, .07), a = smoothstep(.05, .05 + uPixel * 1.5, e - creux), brosse = N(vec2(c.x * 1.7, c.y * .16)).g, r = .39;
@@ -196,13 +197,11 @@ void main() {
   float sep = (1. - smoothstep(.008, .008 + uPixel * 1.4, min(f.x, f.y))) * .42 * force;
   m = m * (1. - sep) + vec4(mix(trait, BLANC, .4) * sep, sep);
   float b = bord(l, .11), loin = bord(l, .5), filet = 1. - smoothstep(.026, .026 + uPixel, b), ligne = (1. - filet) * (1. - smoothstep(.074, .074 + uPixel, b)), lueur = (1. - smoothstep(.06, .26, loin)) * .38 * (1. - ligne) * (1. - filet);
-  if (g > 10.5 && g < 11.5) {
-    // Tirets qui tournent autour de la zone
-    vec2 e = vec2(min(vCotes.w > .5 ? l.x : 9., vCotes.y > .5 ? n.x : 9.), min(vCotes.x > .5 ? l.y : 9., vCotes.z > .5 ? n.y : 9.));
-    float s = e.y < e.x ? (vCotes.x > .5 && l.y < .5 ? c.x : -c.x) : (vCotes.y > .5 && l.x > .5 ? c.y : -c.y), tiret = smoothstep(.14, .14 + uPixel * 3., abs(fract(s * 2.5 - t * .22) - .5));
-    filet *= tiret; ligne *= tiret; lueur *= .5;
-  }
-  if (abs(vSombre.a - .5) < .1) { float dent = smoothstep(.5, .62, abs(fract((c.x + c.y) * 3.) - .5) * 2.); lueur = max(lueur, dent * (1. - smoothstep(.15, .15 + uPixel * 1.5, loin)) * (1. - ligne) * (1. - filet) * .95); }
+  // Où l'on est le long du contour, en tournant toujours dans le même sens
+  vec2 e = vec2(min(vCotes.w > .5 ? l.x : 9., vCotes.y > .5 ? n.x : 9.), min(vCotes.x > .5 ? l.y : 9., vCotes.z > .5 ? n.y : 9.));
+  float s = e.y < e.x ? (vCotes.x > .5 && l.y < .5 ? c.x : -c.x) : (vCotes.y > .5 && l.x > .5 ? c.y : -c.y);
+  if (g > 10.5 && g < 11.5) { float tiret = smoothstep(.14, .14 + uPixel * 3., abs(fract(s * 2.5 - t * .22) - .5)); filet *= tiret; ligne *= tiret; lueur *= .5; }
+  if (abs(vSombre.a - .5) < .1) { float croc = .055 + .115 * (1. - abs(fract(s * 4.) - .5) * 2.); lueur = max(lueur, (1. - smoothstep(croc, croc + uPixel * 1.2, loin)) * (1. - ligne) * (1. - filet)); }
   float af = filet * .72 * force; m = m * (1. - af) + vec4(vec3(.04, .05, .05) * af, af);
   float al = max(ligne, lueur) * force; m = m * (1. - al) + vec4(trait * al, al);
   gl_FragColor = m;

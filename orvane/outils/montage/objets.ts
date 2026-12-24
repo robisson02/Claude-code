@@ -22,6 +22,16 @@ const borner = (x: number, bas: number, haut: number): number => Math.min(haut, 
 // Lecture : icônes, allures, butins
 // ---------------------------------------------------------------------------------------------------------------------
 
+/** Couleurs qui donnent faim. Un plat prend les teintes de son pays, sauf si elles sont froides : personne ne mange un pain turquoise. */
+const A_TABLE: Record<string, string> = { pain: '#D9984A', soupe: '#E08A3A', plat: '#C9713A' };
+function aTable(couleurs: readonly string[], genre: string): string[] {
+  const appetissante = (c: string): boolean => {
+    const [r, v, b] = [1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16)) as [number, number, number];
+    return r >= b && (r >= v || (genre === 'soupe' && v - b > 40));
+  };
+  const bonnes = couleurs.filter(appetissante);
+  return [bonnes[0] ?? A_TABLE[genre] ?? A_TABLE.plat!, bonnes[1] ?? '#F3E0BE'];
+}
 const estCouleur = (t: string): boolean => /^#[0-9a-fA-F]{6}$/.test(t);
 
 /** « sable #E3B565 #B5652B » : une forme du catalogue d'icônes, puis une à quatre couleurs. */
@@ -287,7 +297,7 @@ function monterNouveau(a: Atelier, f: FicheNouveau, i: number, rangs: { plats: n
       else effet = { type: 'bonus', carac: p.carac, valeur: f.valeur ?? Math.max(1, Math.round(p.valeur(niveau))), minutes: 12 };
     }
     ajouterObjet(a, {
-      ...base, type: 'consommable', niveau, prix: f.prix ?? prix(niveau, genre === 'pain' ? 0.6 : genre === 'soupe' ? 1 : 2), icone: icone(genre === 'pain' ? 'pain-de-route' : genre === 'soupe' ? 'soupe-bol' : 'tarte'),
+      ...base, type: 'consommable', niveau, prix: f.prix ?? prix(niveau, genre === 'pain' ? 0.6 : genre === 'soupe' ? 1 : 2), icone: (i => (f.icone ? i : { ...i, couleurs: aTable(i.couleurs, genre) }))(icone(genre === 'pain' ? 'pain-de-route' : genre === 'soupe' ? 'soupe-bol' : 'tarte')),
       consommable: genre === 'pain' ? { usage: 'les-deux', effets: [effet], parCombat: 3 } : { usage: 'hors-combat', effets: [effet] }
     }, champ);
     semer(a, f.sur, id, `${champ}.sur`, 8);

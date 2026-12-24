@@ -1,0 +1,219 @@
+[
+  {
+    "id": "gaston-ragoudin",
+    "nom": "Gaston Ragoûdin",
+    "titre": "batelier du marais",
+    "carte": "marais-chou.embarcad-herbes",
+    "dessin": { "id": "gaston-ragoudin" },
+    "role": "voyage",
+    "dialogue": "gaston-ragoudin.dialogue"
+  },
+  {
+    "id": "omar-aicher",
+    "nom": "Omar Aîcher",
+    "titre": "maraîcher sans épouvantail",
+    "carte": "marais-chou.brumexelles",
+    "dessin": {
+      "classe": "legumancien",
+      "sexe": "h",
+      "peau": "#9A6840",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#5F8F5A", "#7A4F8F"] },
+        { "forme": "veste", "couleurs": ["#7A4F8F", "#3C3A2A"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "omar-aicher.dialogue"
+  },
+  {
+    "id": "ruth-abaga",
+    "nom": "Ruth Abaga",
+    "titre": "marchande de légumes oubliés",
+    "carte": "marais-chou.brumexelles",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "f",
+      "peau": "#6E4527",
+      "cheveux": "#A8743F",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#7A4F8F", "#5F8F5A"] },
+        { "forme": "veste", "couleurs": ["#5F8F5A", "#3C3A2A"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "marais-chou.etal",
+    "dialogue": "ruth-abaga.dialogue"
+  },
+  {
+    "id": "tobie-nambour",
+    "nom": "Tobie Nambour",
+    "titre": "colporteur de nouvelles",
+    "carte": "marais-chou.marecageot",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F4F1EA", "#3C3A2A"] },
+        { "forme": "veste", "couleurs": ["#3C3A2A", "#7A4F8F"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "tobie-nambour.dialogue"
+  },
+  {
+    "id": "harry-cover",
+    "nom": "Harry Cover",
+    "titre": "veilleur du dernier rang",
+    "carte": "marais-chou.carottes-sont-cuites",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#3C3A2A", "#7A4F8F"] },
+        { "forme": "veste", "couleurs": ["#7A4F8F", "#5F8F5A"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "marais-chou.guichet",
+    "dialogue": "harry-cover.dialogue"
+  },
+  {
+    "id": "compagnon-du-tour-marais-chou",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "marais-chou.plates-bandes",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-marais-chou.dialogue",
+    "condition": { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "navet-tout-seul",
+    "nom": "Un Navet-tueur, tout seul",
+    "titre": "ne tremble pas : il a froid",
+    "carte": "marais-chou.grande-chou-rave",
+    "dessin": { "id": "navet-tueur" },
+    "role": "ambiance",
+    "dialogue": "navet-tout-seul.dialogue",
+    "condition": { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "encours", "etape": "e3" }
+  },
+  {
+    "id": "loup-au-seau",
+    "nom": "Un loup",
+    "titre": "d'habitude, il est rouge",
+    "carte": "marais-chou.embarcad-herbes",
+    "dessin": { "id": "loup-des-steaks" },
+    "role": "ambiance",
+    "dialogue": "loup-au-seau.dialogue",
+    "condition": {
+      "type": "et",
+      "conditions": [
+        { "type": "quete", "quete": "menager-la-chevre-et-le-chou", "etat": "encours" },
+        {
+          "type": "non",
+          "condition": { "type": "quete", "quete": "menager-la-chevre-et-le-chou", "etat": "encours", "etape": "e3" }
+        }
+      ]
+    }
+  },
+  {
+    "id": "chevre-qui-sait",
+    "nom": "Une chèvre",
+    "titre": "connaît la solution",
+    "carte": "marais-chou.embarcad-herbes",
+    "dessin": { "id": "chevre-chaud" },
+    "role": "ambiance",
+    "dialogue": "chevre-qui-sait.dialogue",
+    "condition": {
+      "type": "et",
+      "conditions": [
+        { "type": "quete", "quete": "menager-la-chevre-et-le-chou", "etat": "encours" },
+        {
+          "type": "non",
+          "condition": { "type": "quete", "quete": "menager-la-chevre-et-le-chou", "etat": "encours", "etape": "e3" }
+        }
+      ]
+    }
+  },
+  {
+    "id": "pancarte-du-canal",
+    "nom": "Une pancarte",
+    "titre": "« Attendre ici »",
+    "carte": "marais-chou.plates-bandes",
+    "dessin": { "id": "pancarte" },
+    "role": "ambiance",
+    "dialogue": "pancarte-du-canal.dialogue",
+    "condition": { "type": "quete", "quete": "faire-le-poireau", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "poireau-danseur",
+    "nom": "Un poireau qui danse",
+    "titre": "d'après Tobie Nambour",
+    "carte": "marais-chou.chou-route",
+    "dessin": { "id": "marais-chou-poiroseaux" },
+    "role": "ambiance",
+    "dialogue": "poireau-danseur.dialogue",
+    "condition": { "type": "quete", "quete": "des-vertes-et-des-pas-mures", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "chou-chanteur",
+    "nom": "Un chou qui chante",
+    "titre": "toujours d'après Tobie",
+    "carte": "marais-chou.chou-lossal",
+    "dessin": { "id": "marais-chou-mon-p-tit-chou" },
+    "role": "ambiance",
+    "dialogue": "chou-chanteur.dialogue",
+    "condition": { "type": "quete", "quete": "des-vertes-et-des-pas-mures", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "navet-a-l-heure",
+    "nom": "Un navet",
+    "titre": "est arrivé",
+    "carte": "marais-chou.brumexelles",
+    "dessin": { "id": "navet-tueur" },
+    "role": "ambiance",
+    "dialogue": "navet-a-l-heure.dialogue",
+    "condition": {
+      "type": "et",
+      "conditions": [
+        { "type": "quete", "quete": "faire-le-poireau", "etat": "faite" },
+        { "type": "quete", "quete": "des-vertes-et-des-pas-mures", "etat": "faite" }
+      ]
+    }
+  },
+  {
+    "id": "epouvantail",
+    "nom": "L'épouvantail",
+    "titre": "de retour, un peu nerveux",
+    "carte": "marais-chou.brumexelles",
+    "dessin": { "id": "grande-frayeur" },
+    "role": "ambiance",
+    "dialogue": "epouvantail.dialogue",
+    "condition": { "type": "quete", "quete": "plus-de-peur-que-de-mache", "etat": "faite" }
+  },
+  {
+    "id": "septieme-feuille",
+    "nom": "La septième feuille",
+    "titre": "fait « toc »",
+    "carte": "marais-chou.chou-lossal",
+    "dessin": { "id": "marais-chou-mon-p-tit-chou" },
+    "role": "ambiance",
+    "dialogue": "septieme-feuille.dialogue",
+    "condition": { "type": "quete", "quete": "ne-sous-une-bonne-feuille", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "bete-rave-la-nuit",
+    "nom": "Une Bête-Rave",
+    "titre": "ne fait peur à personne, là",
+    "carte": "marais-chou.grande-chou-rave",
+    "dessin": { "id": "bete-rave" },
+    "role": "ambiance",
+    "dialogue": "bete-rave-la-nuit.dialogue",
+    "condition": { "type": "heure", "de": 21, "a": 5 }
+  }
+]

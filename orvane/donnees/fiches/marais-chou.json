@@ -1,0 +1,436 @@
+{
+  "zone": "marais-chou",
+  "sousTitre": "Des potagers qui flottent, une brume qui crie, et des légumes très bien élevés",
+  "arrivee": "De la brume, de la terre mouillée, un canal qui fait « ploc ». À gauche, un chou. À droite, un chou. Devant toi, une grande forme, les bras ouverts… Ouf : encore un chou. Au loin, quelqu'un crie « BOUH », et tous les volets se ferment.",
+  "style": "marais",
+  "flancs": "marais-chou-terreau",
+
+  "monstres": {
+    "chou-fleur": {
+      "texte": "On ne sait jamais s'il faut l'offrir ou le mettre au four. Dans le doute, il soigne tout le monde.",
+      "repliques": ["Je t'aime un peu… moins… plus du tout."],
+      "sorts": [
+        "Coup de fleuret | 3 cm, 1-2 : degats | Il en cache un entre ses feuilles. C'est petit, mais c'est poli.",
+        "Dites-le avec des choux | 3 cm, 1-5, cible allie, relance 2 : soin 1.1 + dissipe etats | Un bouquet pour un ami, avec un mot gentil : il reprend des Victuailles, et tout ce qui le gênait s'en va.",
+        "Un peu, beaucoup… | 3 cm, 1-4, relance 2 : dissipe bonus + degats 0.5 | Il t'effeuille : tous tes bonus s'envolent, pétale après pétale. Et « pas du tout » fait un peu mal.",
+        "S'épanouir | 4 cm, soi, rond 3 sans-centre, allies, attente 1, relance 3 : soin 0.6 + bouclier 0.4 2t | Laisse-lui un tour, et il s'ouvre en grand : tous ses amis à trois cases sont soignés et gagnent un bouclier."
+      ]
+    },
+    "navet-tueur": {
+      "texte": "Il part de la brume à l'heure, il frappe à l'heure, il rentre à l'heure. Le mardi, prévoir quelques perturbations.",
+      "repliques": ["Prochain arrêt : ton dos."],
+      "sorts": [
+        "Coup de navet | 3 cm : degats + si dos : degats 0.5 | De face, c'est un navet. De dos, ça fait beaucoup plus mal.",
+        "La Navette | 4 cm, 2-5, relance 2 : dans-le-dos + degats 0.7 | Départ dans la brume, arrivée dans ton dos. C'est direct, sans arrêt, et sans prévenir.",
+        "Terminus | 2 cm, 1-5 sans-vue, cible caseLibre, relance 3 : bond + derobe 2t | Il rentre au dépôt : invisible jusqu'à la fin de son prochain tour. Personne n'a jamais trouvé le dépôt.",
+        "Navet, boulot, dodo | 2 cm, soi, rond 4, allies, relance 3 : +1 pas 2t | Tout le monde est pressé : 1 Pas de plus pour lui et pour ses amis, jusqu'à quatre cases."
+      ]
+    },
+    "artichaut-chaud": {
+      "texte": "Il s'enflamme pour un regard, pour un bonjour, pour un courant d'air. Il écrit beaucoup de lettres d'amour. Elles brûlent.",
+      "repliques": ["C'est toi ! Je l'ai su tout de suite ! … Ou toi, derrière."],
+      "sorts": [
+        "Feuille piquante | 3 cm, 2-5 : degats | Une feuille, une épine, un soupir.",
+        "Feuille à feuille | 4 cm, 2-5, relance 2 : degats 0.8 + rebond x2 2 60% | Il en lance trois d'un coup. Les deux autres vont à tes voisins, jusqu'à deux cases. Il lui en reste toujours.",
+        "Cœur à prendre | 3 cm, 2-6, relance 3 : pose fournee croix 1 1t : degats 1.2 + brule 0.4 2t | Il te jette son cœur. Il éclate au tour suivant, en croix. Ne reste pas dessous, même par politesse.",
+        "Retour de flamme | 3 cm, soi, rond 1 sans-centre, relance 2 : pousse 2 + brule 0.4 2t | Trop près ! Il s'embrase : ses voisins reculent de deux cases et Brûlent pendant deux tours."
+      ]
+    },
+    "brocolin-maillard": {
+      "texte": "Il compte jusqu'à cent, il cherche, et il trouve quelqu'un. Ce n'est jamais la bonne personne, mais il est content quand même.",
+      "repliques": ["Attends, ne dis rien… C'est un nez !"],
+      "sorts": [
+        "À tâtons | 3 cm : degats | Il tape dans le noir. Il s'excuse. Il retape.",
+        "« Je te tiens ! » | 3 cm, contact, relance 2 : degats 0.5 + enracine 1t | Il t'attrape par la manche : te voilà Enraciné pendant un tour. On ne marche plus, mais on peut bondir.",
+        "« C'est toi le chat ! » | 3 cm, 1-2, relance 3 : aveugle 1 1t | Il te noue son bandeau sur les yeux : pendant un tour, tu ne vises plus qu'au contact.",
+        "« Tu chauffes ! » | 2 cm, soi, relance 2 : +2 pas 1t | Il t'a entendu respirer : 2 Pas de plus, tout de suite."
+      ]
+    },
+    "crapotiron": {
+      "texte": "Il ne chasse pas. Il ouvre la bouche, et il attend que le dîner s'y intéresse.",
+      "repliques": ["Installe-toi, je t'en prie. Plus près."],
+      "sorts": [
+        "Coup de courge | 3 cm : degats | Il donne de la tête. Il n'a que ça.",
+        "Sur le bout de la langue | 3 cm, 2-4 ligne, relance 2 : degats 0.5 + attire 3 | Elle part tout droit, jusqu'à quatre cases, et te ramène contre lui. Il savait bien que tu allais lui revenir.",
+        "Plus gros que le bœuf | 3 cm, soi, relance 3 : bouclier 1.6 2t + plante 2t | Il gonfle. Un gros bouclier pour deux tours, et on ne le déplace plus d'une case. Le bœuf est très vexé.",
+        "Que des pépins | 4 cm, 1-1 ligne, cone 2, relance 2 : degats 0.7 + retire 1 pas | Il crache ses graines devant lui, sur trois cases de long. Ça pique, et ça retire 1 Pas."
+      ]
+    },
+    "bete-rave": {
+      "texte": "On dit qu'elle hurle, la nuit, au milieu des champs. C'est vrai. Elle connaît toutes les paroles.",
+      "repliques": ["Tu danses ? … Ce n'était pas une question."],
+      "sorts": [
+        "Bête comme chou | 3 cm, 1-1 ligne, ligne 2 : degats | Un seul coup, tout droit, sur trois cases. Elle trouve que ça suffit bien.",
+        "Chercher la petite bête | 4 cm, 2-5, relance 2 : dans-le-dos + degats 0.7 + si blessee : degats 0.5 | Elle saute derrière toi, et frappe. Avec moins de la moitié de tes Victuailles, tu le sentiras passer.",
+        "Bête de scène | 3 cm, soi, rond 1 sans-centre, relance 2 : pousse 1 + retire 1 pas | Elle fait danser tous ses voisins : ils reculent d'une case et perdent 1 Pas. Personne ne sait qui menait.",
+        "Reprendre du poil | 3 cm, soi, relance 4 : soin 1.2 | Elle s'ébroue, elle reprend des Victuailles, elle reprend le refrain."
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "Une grande serre, toute en buée. Quelqu'un a écrit « BOUH » au doigt, de l'intérieur, et à l'envers, pour qu'on puisse le lire du dehors. C'est effrayant, mais c'est prévenant.",
+    "titre": "Bouh toi-même",
+    "salles": [
+      "Il fait frais, il fait flou. Quelque chose te frôle la jambe. C'est un poireau. Tu lui demandes pardon, au cas où.",
+      "Les brumisateurs s'allument sur ton passage. Un. Deux. Trois. Le quatrième s'allume derrière toi.",
+      "Un chapeau, une veste, deux manches de paille, tout au fond. Ouf : ce n'est qu'un épouvantail. … Ah. Oui. Justement."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "T2 victuailles1",
+    "pieces": {
+      "toque": "chapeau | Il garde la tête au frais. En cas de petite faim, commencer par les bords.",
+      "tablier": "veste | Huit couches, toutes fines. On pleure un peu en la quittant.",
+      "medaille": "medaille | Il se donne à tout le monde, feuille à feuille. Il t'en garde une.",
+      "bague": "bague pois | Glisse-la sous vingt matelas : tu la sentiras encore. Elle a du caractère, pour un légume vert.",
+      "ceinture": "sacoche | Une poche par légume. Celle du panais est vide. On a dû l'oublier.",
+      "sabots": "bottes | Étanches, souples, et croquantes au bout du pied."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "S2 levure1",
+    "coup": "Bouh ! | Le cri part en premier. La lame suit, un peu gênée.",
+    "pieces": {
+      "toque": "casquette | Une cagette sur la tête. On voit le monde entre les lattes, par tranches.",
+      "tablier": "veste | De la paille jusqu'au col. Ça gratte, mais personne n'ose te le faire remarquer.",
+      "medaille": "medaille | En cas d'urgence : ouvrir, crier, refermer.",
+      "outil": "Elle fauche d'abord, elle fait « bouh » ensuite. Parfois, elle oublie « bouh »."
+    }
+  },
+  "compagnon": { "profil": "coupDeMaitre1 rideau2", "texte": "Né dans un chou, comme tout le monde. Il collectionne les boutons. Compte les tiens." },
+
+  "objets": {
+    "petale-de-chou-fleur": "Un peu, beaucoup, passionnément, à la béchamel.",
+    "ticket-de-navette": "Valable un aller, un retour, et une correspondance dans ton dos.",
+    "feuille-roussie": "Encore tiède. Elle s'est enflammée pour quelqu'un. Ça n'a pas marché.",
+    "bandeau-a-carreaux": "On voit très bien au travers. Il trichait.",
+    "pepin-de-crapotiron": "Il en a craché des centaines. Celui-là, il le gardait pour plus tard.",
+    "poil-de-la-bete": "Quand ça ne va pas, on en reprend. Et ça va mieux.",
+    "sueur-froide": "Une goutte dans le cou, et on se retourne. Il n'y avait rien. … Il n'y avait rien ?",
+    "cressondo": "Il commence tout doux. Au fond de l'assiette, il y a des cymbales.",
+    "lentilles-a-perte-de-vue": "On les pose sur l'assiette, et on voit jusqu'au dessert.",
+    "riz-gole": "Il rit dans l'eau, il rit dans la casserole. À table, il se tient mieux.",
+    "osier-au-garde-a-vous": "Droit, raide, impeccable. Pour le tresser, il faut d'abord lui dire « repos ».",
+    "cle-des-champs": "D'habitude, on la prend pour s'enfuir. Cette fois, c'est pour entrer."
+  },
+  "nouveaux": [
+    "quete | Brin de paille | herbes #E3C76A #C9A55B, brocolin-maillard 60% | Long, froid, un peu inquiet. Il vient d'un chapeau, ou de quelqu'un.",
+    "quete | Braise d'artichaut | braise, artichaut-chaud 60% | Elle s'enflamme pour un rien. Surtout, pas de compliments.",
+    "pain | Pain perdu de vue | On l'avait posé là. La brume est passée. On l'a retrouvé à l'odeur.",
+    "soupe | Soupe de poireau en retard | Elle a mijoté trop longtemps. Elle s'en excuse. Elle a tort : elle est parfaite.",
+    "plat | Petits farcis et attrapes | donne ouverture | Ils ont l'air très sages. À la troisième bouchée, l'un d'eux fait « pouet ».",
+    "outil spatule | Spatule à l'aveuglette | F2 rideau1 | On retourne la crêpe sans regarder. Ensuite, on la cherche.",
+    "toque | Toque en sursaut | E2 ouverture1, allure bonnet | Elle saute au moindre bruit. En cuisine, on ne la voit jamais redescendre."
+  ],
+
+  "pnj": {
+    "omar-aicher": {
+      "accueil": "Bonjour. (Ce n'est pas à toi qu'il parle, c'est à une botte de persil.) … Elle te dit bonjour aussi.",
+      "libere": "On a un clocher ! Et moi qui croyais que midi, c'était dans ma tête ! (Il se penche vers le radis.) … Oui, oui. Tu me l'avais dit.",
+      "bavardages": [
+        ["Ils te répondent vraiment ?", ["Toujours. Il faut leur laisser le temps. Une courge, c'est trois jours. Un poireau, ça commence par s'excuser.", "> Et ils disent quoi ?", "« Arrose. » Surtout « arrose »."]],
+        ["Il était comment, ton épouvantail ?", ["Poli. Les choucas dormaient dans ses manches. Il gardait les bras tendus toute la nuit, pour ne pas les réveiller.", "> Et il a changé ?", "Un éclat est tombé au bout du rang, tout froid, avec une voix dedans : « Et si tu voyais plus GRAND ? » Le lendemain, plus d'épouvantail. Plus d'oiseaux non plus."]],
+        ["Et si tes légumes m'attaquent ?", "Laisse-les se fatiguer un peu. À la moitié de leurs forces, approche-toi, et parle-leur tout bas. (Il montre la laitue.) Elle m'a mordu trois fois. Maintenant, elle me borde."]
+      ],
+      "adieu": "Au revoir. (Au persil :) Au revoir."
+    },
+    "gaston-ragoudin": {
+      "accueil": "(Il rame. Il te voit. Il s'assied.) Je t'écoute. (Il croque un bout de sa perche.) Mais vite.",
+      "libere": "On voit les DEUX rives ! (Il s'assied, très ému.) Trente ans que je traverse. J'ai toujours cru que c'était la même.",
+      "bavardages": [["Tu manges ta perche ?", ["Seulement quand le client m'agace. Au printemps, elle faisait quatre mètres.", "> Et là ?", "(Il regarde sa perche. Il te regarde.) Là, ça va. Mais ne me demande pas si l'eau est bonne."]]],
+      "voyages": ["legubrumes : Les Légubrumes. Je ne dirai rien. {ble -20}", "chou-lossal : Au Chou-lossal, sans clapotis. {ble -20}", "brumexelles : À Brumexelles, s'il te plaît. {ble -20}"],
+      "adieu": "Merci ! … Au fait, elle est bonne ?"
+    },
+    "ruth-abaga": {
+      "accueil": "Toi, je te connais. Un panais, l'hiver dernier. Tu l'as acheté, tu l'as rangé, et tu as dîné d'une galette. … Il ne t'en veut pas.",
+      "libere": "On les voit enfin ! Les gens passent, ils s'arrêtent devant le panais, et ils disent : « Oh, mais oui ! » (Elle se mouche.) C'est le plus beau mot du métier.",
+      "bavardages": [["C'est quoi, un légume oublié ?", ["Un légume comme un autre. Simplement, un jour, on a cessé de lui dire bonjour.", "> (Dire bonjour au crosne.)", "Tu vois ? Il s'est redressé."]]],
+      "adieu": "Garde-moi un panais. Promis, cette fois."
+    },
+    "tobie-nambour": {
+      "accueil": "J'en ai deux ! D'abord, la verte : le brouillard, c'est la soupe d'hier qui remonte. Ensuite, la pas mûre : … Ah non. Elle n'est pas mûre. Repasse demain.",
+      "libere": "D'abord, la verte : la brume est partie. Ensuite, la pas mûre : derrière, il y aurait du soleil. (Il plisse les yeux.) Je vérifie avant d'en parler. C'est nouveau.",
+      "bavardages": [
+        ["Tu inventes, parfois ?", "Jamais ! Une nouvelle, ça se cueille. Si elle est vraie, tant mieux. Si elle ne l'est pas encore, c'est qu'elle n'est pas mûre."],
+        ["Tu as quelque chose sur l'éclair, la nuit ?", "Bien sûr. La verte : il est toujours au même endroit. La pas mûre : quelqu'un habite dessous. (Il hausse les épaules.) Celle-là, je n'y crois pas moi-même."]
+      ],
+      "adieu": "Je reviendrai quand elle sera mûre."
+    },
+    "harry-cover": {
+      "accueil": "Q-qui est là ? … C'est moi qui suis là. (Un temps.) Ça ne me rassure pas du tout.",
+      "libere": "J'ai dormi ! Une nuit entière, dans le noir ! … Avec quatre bougies. Et Gaston. (Un temps.) J'ai rêvé que ça sentait le pain chaud. Au réveil, ça sentait encore.",
+      "bavardages": [
+        ["Pourquoi est-ce toi qui gardes la clé ?", "On cherchait quelqu'un qui ne ferme pas l'œil de la nuit. (Ses genoux se cognent.) J'étais parfait."],
+        ["Comment fait-on, dans cette brume ?", "Il frappe d'où on ne le voit pas. Quand il crie, on recule de deux cases. Moi, j'ai reculé de deux villages. … Fais du feu, ou rallume une lanterne : ça troue la brume, et c'est LUI qui se fige."]
+      ],
+      "adieu": "(Partir sur la pointe des pieds, pour ne pas l'effrayer.)"
+    },
+    "compagnon-du-tour": { "carte": "plates-bandes", "quand": "quete chapitre encours e2", "accueil": "Bonjour ! … (Il fait le tour du chou.) Bonjour ! … Il y a du monde, sur cette route." },
+    "navet-tout-seul": {
+      "nom": "Un Navet-tueur, tout seul", "titre": "ne tremble pas : il a froid", "carte": "grande-chou-rave", "dessin": "navet-tueur", "quand": "quete chapitre encours e3",
+      "accueil": "RAAAH ! … Raah ?"
+    },
+    "loup-au-seau": {
+      "nom": "Un loup", "titre": "d'habitude, il est rouge", "carte": "embarcad-herbes", "dessin": "loup-des-steaks", "quand": ["quete menager-la-chevre-et-le-chou encours", "non quete menager-la-chevre-et-le-chou encours e3"],
+      "accueil": "Ne me parle pas de clapotis. (Clapotis.) Oh non."
+    },
+    "chevre-qui-sait": {
+      "nom": "Une chèvre", "titre": "connaît la solution", "carte": "embarcad-herbes", "dessin": "chevre-chaud", "quand": ["quete menager-la-chevre-et-le-chou encours", "non quete menager-la-chevre-et-le-chou encours e3"],
+      "accueil": "Bêê. (Elle a la solution depuis ce matin. Elle l'a dessinée dans le sable, avec des flèches. Personne ne regarde jamais le sable.)",
+      "adieu": "Bêê."
+    },
+    "pancarte-du-canal": {
+      "nom": "Une pancarte", "titre": "« Attendre ici »", "carte": "plates-bandes", "dessin": "pancarte", "quand": "quete faire-le-poireau encours e1",
+      "accueil": "(« Attendre ici ». C'est clair.)"
+    },
+    "poireau-danseur": {
+      "nom": "Un poireau qui danse", "titre": "d'après Tobie Nambour", "carte": "chou-route", "dessin": "marais-chou-poiroseaux", "quand": "quete des-vertes-et-des-pas-mures encours e1",
+      "accueil": "(Il danse. Il n'y a pas d'autre mot.)"
+    },
+    "chou-chanteur": {
+      "nom": "Un chou qui chante", "titre": "toujours d'après Tobie", "carte": "chou-lossal", "dessin": "marais-chou-mon-p-tit-chou", "quand": "quete des-vertes-et-des-pas-mures encours e2",
+      "accueil": "« Laaaa… »"
+    },
+    "navet-a-l-heure": {
+      "nom": "Un navet", "titre": "est arrivé", "carte": "brumexelles", "dessin": "navet-tueur", "quand": ["quete faire-le-poireau faite", "quete des-vertes-et-des-pas-mures faite"],
+      "accueil": "(Il est assis sur l'étal de Ruth, entre le panais et les crosnes. Il a posé ses serpettes. Elle a écrit une pancarte : « Pas à vendre ».)",
+      "adieu": "(Le saluer. Il soulève sa capuche.)"
+    },
+    "epouvantail": {
+      "nom": "L'épouvantail", "titre": "de retour, un peu nerveux", "carte": "brumexelles", "dessin": "grande-frayeur", "quand": "quete chapitre faite",
+      "accueil": "Bouh. (Il se retourne.) … Qui a dit ça ?",
+      "bavardages": [["Le métier te plaît toujours ?", "(Il tend les bras. Il attend un peu.) … C'est surtout les bras. On croit que c'est le chapeau, mais c'est les bras."]],
+      "adieu": "(Reculer d'une case, pour lui faire plaisir.)"
+    },
+    "septieme-feuille": {
+      "nom": "La septième feuille", "titre": "fait « toc »", "carte": "chou-lossal", "dessin": "marais-chou-mon-p-tit-chou", "quand": "quete ne-sous-une-bonne-feuille encours e1",
+      "accueil": "… Toc."
+    },
+    "bete-rave-la-nuit": {
+      "nom": "Une Bête-Rave", "titre": "ne fait peur à personne, là", "carte": "grande-chou-rave", "dessin": "bete-rave", "quand": "heure 21-5",
+      "accueil": "(Elle danse au milieu du champ, les yeux fermés. Autour d'elle, tous les choux-raves suivent le rythme. Elle ne t'a pas entendu. Personne ne crie.)",
+      "adieu": "(Danser un peu, au bout du rang. Personne ne regarde.)"
+    }
+  },
+
+  "chapitre": {
+    "resume": "À Brumexelles, l'épouvantail est parti un matin, avec son chapeau, sa veste et toute la récolte. Depuis, il y a de la brume partout, et quelqu'un crie dedans.",
+    "offre": [
+      "> Tu parles à qui ?",
+      "À ce radis. (Il se penche.) Tu as vu mon épouvantail ? (Il attend. Longtemps.) … Il dit que non. Mais il est tout rouge.",
+      "> Un épouvantail, ça ne s'en va pas.",
+      "Le mien, si. Un matin, plus rien : ni chapeau, ni veste, ni salades. À la place, de la brume. Et dans la brume, quelqu'un qui crie.",
+      "> Et il crie quoi ?",
+      "« Bouh. » C'est idiot, mais ça marche : plus personne ne sort. Trouve Gaston, à l'Embarcad'Herbes. Il l'a peut-être vu passer, et il a une barque.",
+      "> J'y vais. (Au radis :) Merci quand même.", "> Le radis n'a qu'à y aller."
+    ],
+    "encours": "(Il lève un doigt, sans se retourner.) Chut. La laitue réfléchit.",
+    "etapes": [
+      { "faire": ["parler gaston-ragoudin", "visiter legubrumes"], "texte": "À l'Embarcad'Herbes, demander une place dans la barque de Gaston Ragoûdin, jusqu'aux Légubrumes. Et ne pas parler au batelier pendant qu'il rame.",
+        "dit": [
+          "(Il rame. Il s'arrête. Il s'assied.) Quoi ?",
+          "> Tu as vu passer un épouvantail ?",
+          "Un grand, plein de paille, qui crie ? (Crac. Il croque sa perche.) Droit dans les Légubrumes. Il perd ses brins partout, et les Brocolins les ramassent à tâtons.",
+          "> Tu m'emmènes ?",
+          "(Il se lève. Quand il est debout, il ne parle plus. Il te montre la barque, du menton.)",
+          ">! On arrive quand ? | (Il s'arrête. Il s'assied.) Quand on ne me demande pas quand on arrive. (Crac. Il se relève.)", "> (Embarquer. Se taire.) {voyager legubrumes}"
+        ] },
+      { "faire": "rapporter brin-de-paille x3 a compagnon-du-tour", "texte": "Reprendre aux Brocolins-Maillards trois brins de paille, et suivre la piste au sud des Légubrumes, jusqu'aux Plates-Bandes. Quelqu'un la suit déjà. Depuis hier.",
+        "attend": "Bonjour ! … (Il fait le tour du chou.) Bonjour ! … Il y a du monde, sur cette route.",
+        "dit": [
+          "(Le nez au sol, le Compagnon du Tour fait le tour d'un chou.) Pas le temps ! Je suis une piste ! De la paille toute fraîche ! Et plus j'avance, plus il y en a !",
+          "> Tu en as plein tes sabots.",
+          "(Il lève un pied. Un brin tombe. Il regarde le brin. Il regarde le chou, et le sillon, tout autour.) … Je me suivais de très près.",
+          "> (Comparer avec tes trois brins.)",
+          "Les tiens sont plus longs. Et glacés ! Cette nuit, j'ai vu quelqu'un de grand, dans la brume. J'ai allumé ma bougie, pour être poli. Il s'est figé, d'un coup. Tout raide.",
+          "> Il a peur du feu.",
+          "Moi, je file aux Purénées. J'ai compris quelque chose de très important, ici, en marchant. Il faut que je le dise à quelqu'un !",
+          "> À moi, par exemple ?",
+          "Pas le temps ! (Il part d'un bon pas. Il contourne le chou. Il revient.)",
+          "> (Lui montrer la montagne.)"
+        ] },
+      { "faire": "parler navet-tout-seul",
+        "dit": [
+          "RAAAH ! (Un Navet-tueur, au milieu du champ. Il tremble si fort que ses serpettes font « ding ».) … Raah ?",
+          ">! (Crier plus fort.) | (Tu cries. Il crie. Au loin, un chou crie aussi, par politesse. On n'avance pas.)", "> Bonjour. Tu as bien dormi ?",
+          "(Il ouvre la bouche. Il la referme. Il réfléchit. Dans un navet, ça résonne un peu.)",
+          "> (Attendre poliment la réponse.)",
+          "… Non. (Une toute petite voix.) La nuit, le grand monsieur crie. Alors, on crie aussi. Pour avoir l'air nombreux.",
+          "> Chez Omar, il reste de la place.",
+          "(Il renifle. Il range ses serpettes, la gauche dans la droite. Derrière lui, onze autres navets sortent de terre, avec leurs petites valises.)",
+          "> On se tient par les fanes. On y va."
+        ] },
+      { "faire": "rapporter braise-d-artichaut x4 a harry-cover",
+        "attend": "Sans feu, on ne voit rien. Avec du feu, on verrait. (Il réfléchit.) Je ne sais pas ce qui est pire.",
+        "dit": [
+          "Q-qui va là ? (Il tient la clé à deux mains, pour qu'elle ne tinte pas. Il tient ses mains avec ses genoux.)",
+          "> De la lumière. J'en ai quatre.",
+          "(Un feu : la brume recule d'un pas. Deux feux : de deux. Au troisième, on voit des pieds. Il pousse un cri.) … Ah. Ce sont les miens.",
+          "> (Allumer le dernier.)",
+          "(La grille. Un grand chapeau. Deux longs bras de paille qui se cachent derrière un pilier.) … Il s'est caché. De moi. (Harry se redresse.) Il a eu peur de MOI ?",
+          "> Tu es très impressionnant.",
+          "(Il ouvre les mains. La clé ne tinte plus.) Prends-la. Je reste ici, près du feu. … Il y a quelqu'un, derrière moi ?",
+          "> C'est ton ombre. Elle est très grande. {donner cle-des-champs}"
+        ] },
+      { "faire": "donjon" }
+    ],
+    "rendue": [
+      "(La brume se lève. Tout Brumexelles est dehors, le nez en l'air. Personne ne dit rien, pendant un bon moment.) … On a un clocher ?",
+      "> On dirait bien.",
+      "(Il se penche vers le radis.) Tu le savais, toi ? (Il attend.) … Il le savait.",
+      "> Et ton épouvantail ?",
+      "Rentré par le petit portail. Il a rendu le chapeau, la veste, les salades, une par une. Il n'osait pas lever les yeux. Je lui ai laissé la lumière, cette nuit.",
+      "> Bouh.",
+      "(Il sursaute. Le radis aussi. Au bout du rang, l'épouvantail tombe à la renverse. Et tout le village éclate de rire, à commencer par lui.) … Celle-là, je ne l'ai pas entendue pousser !",
+      "> (Rire aussi, sous le clocher.)"
+    ]
+  },
+  "secondaires": [
+    {
+      "offre": [
+        "> Un problème, capitaine ?",
+        "Une chèvre, un chou, un loup, et deux places dans la barque. (Il s'assied.) Tout le monde connaît la solution. Le boulanger. Les canards. La chèvre.",
+        "> Alors, où est le problème ?",
+        "Le loup. Il a le mal de mer. (Crac.) Et en face, deux Crapotirons se sont assis sur le ponton, la bouche ouverte. Ils attendent la chèvre.",
+        "> Je m'occupe du ponton. Et du loup.", "> Et si on mangeait le chou ?"
+      ],
+      "encours": "(Il compte sur ses doigts.) La chèvre, je reviens, le loup, je ramène la chèvre… (Crac.) Tu m'as fait perdre le fil.",
+      "etapes": [
+        { "faire": "tuer crapotiron x2", "texte": "Dégager le ponton : deux Crapotirons y attendent la chèvre, la bouche ouverte." },
+        { "faire": "parler loup-au-seau", "texte": "À l'Embarcad'Herbes, convaincre le loup de monter dans la barque. Lui parler de tout, sauf d'eau.",
+          "dit": [
+            "(Assis au bout du quai, il serre un seau contre lui.) D'habitude, je suis rouge.",
+            "> Regarde l'horizon. Ça aide.",
+            "(Il regarde l'horizon. L'horizon penche. Il regarde le chou. Le chou a meilleure mine que lui.) Je ferai le tour à pied. Un loup, ça marche.",
+            ">! La chèvre dit que tu as peur. | (Il se lève, très digne. Il se rassied.) … Elle est observatrice.", "> Tu n'as pas une petite faim ?",
+            "FAIM ? (Il plaque les deux pattes sur sa gueule.) Ne me parle plus de manger. Plus jamais. Même pas d'herbe.",
+            "> Alors, la chèvre peut monter avec toi.",
+            "(Un silence. On entend quelque chose tourner dans sa tête. Dans celle de la chèvre aussi.) … Elle me tiendrait le seau ?",
+            "> Demande-lui poliment."
+          ] },
+        { "faire": "parler gaston-ragoudin", "texte": "Annoncer la nouvelle solution à Gaston Ragoûdin. Il faudra peut-être lui prêter une perche.",
+          "dit": [
+            "La chèvre AVEC le loup ? (Il s'assied. Il se relève. Il se rassied.) Mais la solution, c'est sept voyages ! J'ai un carnet !",
+            "> Regarde-les.",
+            "(Au milieu du canal, la barque tourne doucement. La chèvre tient le seau d'une patte, et la patte du loup de l'autre. Elle lui raconte sa vie. Ça l'occupe.)",
+            "> Un seul voyage.",
+            "Un seul voyage… Et le chou ! (Il se retourne. Sur le quai, il reste un trognon. À côté, un canard regarde ailleurs.) … Le canard n'était pas dans le problème.",
+            "> On aura ménagé la chèvre."
+          ] }
+      ]
+    },
+    {
+      "offre": [
+        "> Tu cherches quelque chose ?",
+        "Dans mon livre. (Elle tourne une page.) Voilà : quelqu'un t'attend. Enfin, non. C'est toi qui vas l'attendre. Aux Plates-Bandes, au bord du canal, près de la pancarte.",
+        "> Et c'est qui ?",
+        "Ah, ça. (Elle referme le livre.) Si je te le dis, tu vas regarder l'heure.",
+        "> Bon. Je vais faire le poireau.", "> J'attends de savoir qui c'est."
+      ],
+      "encours": "Attendre, ça se fait sans bouger. Là, par exemple, tu bouges.",
+      "etapes": [
+        { "faire": "parler pancarte-du-canal", "texte": "Aux Plates-Bandes, attendre quelqu'un au bord du canal. On ne sait pas qui. On ne sait pas quand. Ne pas bouger.",
+          "dit": [
+            "(Le canal. Des lentilles d'eau. Personne.)",
+            "> (Attendre.)",
+            "(Une barque passe, avec trois salades endormies. Elle repasse, dans l'autre sens. Elles n'ont pas bougé. Toi non plus.)",
+            ">! (Regarder l'heure.) | (C'est la même que tout à l'heure. Elle a l'air contente de te revoir.)", "> (Attendre mieux.)",
+            "(Une libellule se pose sur ton chapeau. Elle s'endort. Tu n'oses plus éternuer. Ça dure longtemps, et ce n'est pas désagréable.)",
+            "> (Attendre encore, mais pour le plaisir.)",
+            "(Quelqu'un s'installe à côté de toi. C'est un poireau. Il regarde l'eau, lui aussi.) … Pardon pour le retard. J'ai des racines.",
+            "> Ce n'est rien. On est bien, ici.",
+            "On devait faire une soupe, tous les deux. Tu m'as laissé au fond du panier. (Il te tend une louche.) Ça arrive. J'ai eu le temps de trouver la recette.",
+            "> (Faire la soupe avec lui.)"
+          ] },
+        { "faire": "parler ruth-abaga", "texte": "Retourner voir Ruth Abaga, avec la soupe. Et des excuses, pour le panier.",
+          "dit": [
+            "Il est venu ? (Elle barre une ligne dans le gros livre.) Un poireau, au fond d'un panier, un mardi. C'était toi.",
+            "> Tu notes tout ?",
+            "Les légumes, et ceux qui les oublient. (Elle te montre la première page. L'écriture est toute ronde.) « Un navet. » C'était moi. J'avais six ans.",
+            "> Et il est venu ?",
+            "(Elle regarde le canal.) Il marche lentement. … Mange donc ta soupe, elle va refroidir.",
+            "> (Lui en servir un bol. Et un troisième, au cas où.)"
+          ] }
+      ]
+    },
+    {
+      "offre": [
+        "> Quelles nouvelles ?",
+        "J'en ai trois ! D'abord, la verte : sur la Chou-Route, un poireau danse. Ensuite, la pas mûre : au Chou-lossal, un chou chante.",
+        "> Et la troisième ?",
+        "Un navet dit bonjour aux gens. (Il baisse la voix.) On ne me croit plus beaucoup, en ce moment. Tu irais voir, pour moi ?",
+        "> J'y vais. Dans cet ordre-là.", "> Et moi, j'ai vu un colporteur se taire."
+      ],
+      "encours": "Alors ? C'était vert ? (Il n'attend pas la réponse.) C'était vert. Je le savais.",
+      "etapes": [
+        { "faire": "parler poireau-danseur", "texte": "Sur la Chou-Route, vérifier la première histoire : un poireau qui danse.",
+          "dit": [
+            "(Il danse, c'est vrai. À gauche, à droite. Il a même un certain style.)",
+            "> (Le regarder danser.)",
+            "(Le vent tombe. Le poireau s'arrête. Le vent se lève. Le poireau reprend, exactement où il en était.)",
+            "> … C'est le vent.",
+            "(Le poireau salue. Enfin, il penche.)",
+            "> (Lui laisser une pièce quand même.) {ble -1}", "> (L'applaudir quand même.)"
+          ] },
+        { "faire": "parler chou-chanteur", "texte": "Au Chou-lossal, vérifier la deuxième histoire : un chou qui chante.",
+          "dit": [
+            "« À la claire fontaiiine… » (Ça vient bien du chou. Une belle voix grave. Un peu baveuse.)",
+            ">! Bravo ! | (Le chou tousse, très flatté. Il reprend deux tons plus haut. On n'a plus le droit de l'interrompre.)", "> (Faire le tour du chou.)",
+            "(Derrière, assis dans une flaque, un Crapotiron. Il tient sa partition à l'envers. Il rougit. Sur un potiron, il faut avoir l'œil.)",
+            "> C'était toi ?",
+            "(Il pose un doigt palmé sur sa bouche. Devant les copains, il ne fait que « croâ ».)",
+            "> Je n'ai rien vu. Chante."
+          ] },
+        { "faire": "parler tobie-nambour", "texte": "Retourner au Marécageot, et dire à Tobie Nambour ce qu'on pense de ses histoires.",
+          "dit": [
+            "Alors ? D'abord, la verte !",
+            "> C'était le vent. Et le chou n'y était pour rien.",
+            "(Il s'assied sur un cageot, le nez dans son écharpe.) Bon. Le navet, je l'ai inventé. Il m'en fallait une troisième. À deux, ça ne fait pas une histoire.",
+            "> Je m'en doutais un peu.",
+            "(Un silence. Puis, derrière vous, une petite voix, très polie.) Excusez-moi. Vous auriez l'heure ? J'ai rendez-vous avec une dame, à Brumexelles.",
+            "> (Se retourner, tout doucement.)",
+            "(C'est un navet. Il soulève sa capuche.) Je suis un peu en retard. Je suis parti tôt, pourtant : elle avait six ans. … Votre ami ne se sent pas bien ? (Tobie est tombé du cageot.)",
+            "> (Donner l'heure au navet.)"
+          ] }
+      ]
+    },
+    {
+      "titre": "Né sous une bonne feuille", "donneur": "epouvantail", "niveau": 95, "apres": "quete chapitre faite",
+      "resume": "Au Chou-lossal, derrière la septième feuille, quelque chose fait « toc ». L'épouvantail voudrait bien savoir quoi. De loin.",
+      "offre": [
+        "> Bouh.",
+        "AAAH ! (Il tombe du poteau. Il remonte.) Avant, c'était moi qui le disais. Ça fait drôle, de l'autre côté.",
+        "> Tu as peur de quoi ?",
+        "De la septième feuille du Chou-lossal. Quelque chose, derrière, fait « toc ». J'y suis allé, hier. J'ai compté jusqu'à deux, et je suis rentré.",
+        "> Je compterai jusqu'à sept.", "> Toc, toc. (Il s'évanouit.)"
+      ],
+      "encours": "Ça a fait « toc ». Et puis plus rien. C'est le « plus rien » qui m'inquiète.",
+      "etapes": [
+        { "faire": "parler septieme-feuille", "texte": "Au Chou-lossal, compter les feuilles jusqu'à la septième, et regarder derrière. Sans faire de bruit.",
+          "dit": [
+            "(Première feuille. Deuxième. Troisième. À la quatrième, une brindille : crac. Le Chou-lossal tout entier retient son souffle.)",
+            "> (Ôter ses sabots.)",
+            "(Cinquième. Sixième, sur la pointe des pieds. Derrière la septième, un œuf violet, tout rond, tout froid.) … Toc.",
+            "> (Le mettre dans sa poche, au chaud.)", ">! Qui est là ? | (Plus un bruit. L'œuf fait semblant d'être un chou.)",
+            "(Tu redescends les marches de céleri, une par une. Dans ta poche, ça ne fait plus « toc ». Ça fait « crac ». Et puis « cui ».)",
+            "> (Ne plus respirer.)",
+            "(Une petite tête violette. Elle regarde le chou, le ciel, le monde. Tout lui plaît. Surtout ton bouton de veste, qu'elle arrache, et qu'elle garde.)",
+            "> Garde-le. Il te va mieux qu'à moi. {donner chou-cas}"
+          ] },
+        { "faire": "parler epouvantail", "texte": "Montrer à l'épouvantail ce qui faisait « toc ». Prévoir de le rattraper.",
+          "dit": [
+            "C'était un monstre ? Combien de dents ?",
+            "> Tends les bras.",
+            "(Il tend les bras. Le Chou-Cas se pose dessus. L'épouvantail ferme les yeux, serre sa paille, et attend la fin du monde. Elle tarde.)",
+            "> Tu peux respirer.",
+            "… Il est chaud. (Il ouvre un œil. L'oiseau s'est endormi dans sa manche.) J'avais oublié ce bout-là du métier.",
+            "> (Repartir sans bruit. Il ne bougera plus de la nuit.)"
+          ] }
+      ],
+      "gagne": { "titre": "Pas de velours" }
+    }
+  ],
+  "succes": { "liberee": "On a un clocher !", "bestiaire": "Cinq fruits et légumes", "cartes": "Dans les choux", "panoplie": "Maraîchic et choc", "quetes": "Qui sème le bouh" }
+}

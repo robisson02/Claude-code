@@ -339,7 +339,7 @@
     "type": "consommable",
     "niveau": 42,
     "prix": 40,
-    "icone": { "forme": "pain-de-route", "couleurs": ["#C4472F", "#8F9C5C"] },
+    "icone": { "forme": "pain-de-route", "couleurs": ["#C4472F", "#F3E0BE"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 83 }], "parCombat": 3 }
   },
   {
@@ -359,7 +359,7 @@
     "type": "consommable",
     "niveau": 46,
     "prix": 150,
-    "icone": { "forme": "tarte", "couleurs": ["#C4472F", "#8F9C5C"] },
+    "icone": { "forme": "tarte", "couleurs": ["#C4472F", "#F3E0BE"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "levure", "valeur": 7, "minutes": 12 }] }
   },
   {

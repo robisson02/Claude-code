@@ -80,9 +80,9 @@ function craquer(ctx: ContexteBoss, a: Combattant): void {
   if (m.total >= 6) defi(ctx, 'allez-un-dernier', true);
   actions.effet('ticket-achat', { de: k.case, vers: [a.case!], texte: 'J\'en avais trop besoin !' });
   actions.soin(a.id, pourcent(a, COEUR.soin));
-  // Posé en fin de tour : le tour en cours use déjà le premier des deux.
+  // Posés en fin de tour : le tour qui s'achève use déjà le premier des deux.
   bonus(ctx, a.id, 'degatsPct', COEUR.degats, 2);
-  actions.retrait(a.id, 'cm', 1);
+  bonus(ctx, a.id, 'cm', -1, 2);
   if (phase(ctx) >= 2 || m.total % 2 === 0) agrandir(ctx, 1);
 }
 

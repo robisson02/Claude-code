@@ -38,6 +38,7 @@ export interface FichePnj {
 export interface FicheEtape { /** Le texte du carnet ; un nombre reprend celui de cette étape du casting. */ texte?: string | number; faire: string | string[]; dit?: Replique; attend?: Replique }
 export interface FicheQuete {
   titre?: string; donneur?: string; niveau?: number; resume?: string; offre: Replique; encours?: Replique; etapes: FicheEtape[]; rendue?: Replique; apres?: string | string[];
+  /** Ce que dit le donneur, dans sa voix, tant qu'il est trop tôt ; ce qui manque s'ajoute entre parenthèses. */ tot?: string;
   gagne?: { xp?: number; ble?: number; objets?: string[]; choix?: string[]; titre?: string };
 }
 export interface Fiche {
@@ -90,7 +91,7 @@ const FICHE_PNJ = objet({ accueil: replique }, {
 const ETAPE = objet({ faire: unOuListe(texte()) }, { texte: (v, c, pb) => (typeof v === 'number' ? entier(1, 8) : texte())(v, c, pb), dit: replique, attend: replique });
 const GAINS = objet({}, { xp: nombre({ min: 0 }), ble: nombre({ min: 0 }), objets: liste(texte()), choix: liste(texte()), titre: texte() });
 const QUETE = objet({ offre: replique, etapes: liste(ETAPE, { min: 1, max: 8 }) },
-  { titre: texte(), donneur: texte(), niveau: entier(1, 200), resume: texte(), encours: replique, rendue: replique, apres: unOuListe(texte()), gagne: GAINS });
+  { titre: texte(), donneur: texte(), niveau: entier(1, 200), resume: texte(), encours: replique, rendue: replique, apres: unOuListe(texte()), tot: texte(), gagne: GAINS });
 const DECOR = objet({}, { densite: nombre({ min: 0, max: 1 }), pres: parmi(['bord', 'eau', 'chemin', 'mur', 'coin']), taille: plage(0, 5, false) });
 
 export const FICHE: Forme = objet(

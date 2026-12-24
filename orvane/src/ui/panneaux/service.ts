@@ -30,14 +30,14 @@ function escalier(etage: number, record: number): HTMLElement {
     return h('li', { class: `${n < etage ? 'faite ' : n === etage ? 'ici ' : ''}${boss ? 'boss' : ''}`, 'aria-current': n === etage ? 'step' : null, style: { '--i': i } }, h('span', null, boss ? iconeUi('menu-succes', 26) : null, h('b', null, n)), n === record ? h('small', null, 'record') : null);
   }));
 }
-const ticket = (r: Regle, contrainte: boolean): HTMLElement => h('li.ticket', { class: contrainte ? 'ticket--contrainte' : '' }, dessin(r.id, 38), h('div', null, h('strong', null, fr(r.nom), r.fois > 1 ? h('b', null, ` ×${r.fois}`) : null), h('p', null, fr(r.texte))));
+const ticket = (r: Regle, contrainte: boolean): HTMLElement => h('li.souche', { class: contrainte ? 'souche--contrainte' : '' }, dessin(r.id, 38), h('div', null, h('strong', null, fr(r.nom), r.fois > 1 ? h('b', null, ` ×${r.fois}`) : null), h('p', null, fr(r.texte))));
 
 definirPanneau({
   nom: 'service', titre: 'Le Service sans fin', icone: 'ui-sablier',
   rendre(c) {
     if (!jeu.charge || !jeu.compte.artisans.length) { c.corps.append(vide('Le premier client attend déjà. Il manque juste quelqu’un en cuisine.', 'ui-sablier')); return; }
     const compte = jeu.compte, v = systeme.serviceSansFin(compte), S = SERVICE_SANS_FIN, etage = v.etage ?? 1, plus = etage - 1, e = c.etat as { recette?: string; contrainte?: string };
-    const fiche = (nom: string, valeur: Enfant, plusClair = false) => h('div', { class: plusClair ? 'addition__plus' : '' }, h('dt', null, nom), h('dd', null, valeur));
+    const fiche = (nom: string, valeur: Enfant, plusClair = false) => h('div', { class: plusClair ? 'chiffres__plus' : '' }, h('dt', null, nom), h('dd', null, valeur));
     const tete = h('div.tour', null, h('p.tour__etage', null, h('span', null, v.etage || !v.meilleurEtage ? 'Étage' : 'Ton record'), h('b', null, v.etage ?? (v.meilleurEtage || 1))), escalier(etage, v.meilleurEtage), h('p.tour__record', null, v.etage && v.meilleurEtage ? `Ton record : étage ${v.meilleurEtage}` : 'Un boss que tu connais, tous les cinq étages'));
 
     if (!v.etage) {
@@ -48,7 +48,7 @@ definirPanneau({
     } else {
       const combat = v.choix ? null : systeme.combatService(compte), clients = new Map<string, number>();
       for (const m of combat?.monstres ?? []) clients.set(m.def.id, (clients.get(m.def.id) ?? 0) + 1);
-      const chiffres = h('div.addition', null, h('dl', null, fiche('Victuailles', pct(S.victuailles * plus)), fiche('Leurs coups', pct(S.degats * plus)), fiche('Tes gains', pct(gainsDuService(compte) - 1), true)), h('p', null, 'Par rapport à un combat ordinaire de ton niveau.'));
+      const chiffres = h('div.chiffres', null, h('dl', null, fiche('Victuailles', pct(S.victuailles * plus)), fiche('Leurs coups', pct(S.degats * plus)), fiche('Tes gains', pct(gainsDuService(compte) - 1), true)), h('p', null, 'Par rapport à un combat ordinaire de ton niveau.'));
       const choix = v.choix, rayon = (titre: string, cle: 'recette' | 'contrainte', l: Regle[]) => h('section', null, titreSection(titre), h('div.menus', { role: 'radiogroup', 'aria-label': titre }, l.map(r => h('button.menu', {
         type: 'button', role: 'radio', 'aria-checked': String(e[cle] === r.id), class: `menu--${cle}`, data: { cle: `${cle}-${r.id}` }, onclick: () => { e[cle] = r.id; c.rafraichir(); }
       }, dessin(r.id, 50), h('strong', null, fr(r.nom)), h('span', null, fr(r.texte)), r.fois ? h('small', null, `déjà ${r.fois} fois`) : null))));

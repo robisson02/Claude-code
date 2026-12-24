@@ -1,7 +1,7 @@
 // PNJ, dialogues et quêtes : l'auteur écrit des répliques, le monteur construit les nœuds, les réponses, les conditions et les actions.
 import { creerAlea } from '../../src/noyau/alea';
 import type { ActionDialogue, ApparenceObjet, Condition, DialogueDef, NoeudDialogue, ObjectifDef, PnjDef, QueteDef } from '../../src/types/contenu';
-import { BLE, XP } from '../courbes';
+import { BLE, COMBAT, XP } from '../courbes';
 import { COMMANDES, FORMES_EQUIPEMENT, METIERS, MOTIFS, MOYENS, ORNEMENTS, PANNEAUX } from '../lib/catalogue';
 import { insecables } from '../lib/textes';
 import { slug } from '../validation/forme';
@@ -57,18 +57,18 @@ function lireReponse(a: Atelier, brut: string, champ: string): Reponse {
 
 interface Fil { debut: string; fin: NoeudDialogue; noeuds: NoeudDialogue[]; /** Réponses écrites après la dernière réplique : elles ferment l'échange. */ restes: Reponse[]; /** Réponse écrite avant la première : ce que dit le joueur pour lancer l'échange. */ appel?: Reponse }
 
-/** Une suite de répliques devient une suite de nœuds. « > » : ce que répond le joueur ; « >! réponse | retour » : une mauvaise réponse, qui ramène à la question. */
+/** Une suite de répliques devient une suite de nœuds. « > » : ce que répond le joueur ; « >! réponse | retour | reprise » : une mauvaise réponse, qui ramène à la question (la reprise, facultative, est ce que dit alors le joueur). */
 function filer(a: Atelier, brut: Replique, prefixe: string, champ: string, tic: Souffleur): Fil {
   const lignes = (Array.isArray(brut) ? brut : [brut]).map(t => String(t).trim()), noeuds: NoeudDialogue[] = [], annexes: NoeudDialogue[] = [];
   let courant: NoeudDialogue | null = null, attente: Reponse[] = [], appel: Reponse | undefined, rates = 0;
   lignes.forEach((t, i) => {
     const ici = Array.isArray(brut) ? `${champ}[${i}]` : champ;
     if (t.startsWith('>!')) {
-      const [dit = '', retour = ''] = t.slice(2).split('|').map(x => x.trim());
+      const [dit = '', retour = '', reprise = ''] = t.slice(2).split('|').map(x => x.trim());
       if (!courant) { a.carnet.faute(ici, 'une mauvaise réponse avant la question', 'Écris d\'abord la question du PNJ.'); return; }
       if (!retour) a.carnet.faute(ici, 'une mauvaise réponse sans retour', 'Écris « >! Mauvaise réponse | Ce que dit alors le PNJ ».');
       const id = `${courant.id}-non-${++rates}`, r = lireReponse(a, dit, ici);
-      annexes.push({ id, texte: insecables(retour), reponses: [{ texte: tic.dire('encore'), vers: courant.id }] });
+      annexes.push({ id, texte: insecables(retour), reponses: [{ ...(reprise ? lireReponse(a, reprise, ici) : { texte: tic.dire('encore') }), vers: courant.id }] });
       courant.reponses.push({ ...r, vers: id });
     } else if (t.startsWith('>')) {
       const r = lireReponse(a, t.slice(1), ici);
@@ -215,7 +215,7 @@ export function monterQuetes(a: Atelier): void {
       id: n.id, nom: insecables(n.titre), type: rang < 0 ? 'principale' : 'secondaire', zone: a.zone, niveau: n.niveau, donneur,
       prealables: [...(avant ? [{ type: 'quete', quete: slug(avant.titre), etat: 'faite' } as Condition] : []), ...enListe(q.apres).map((t, i) => lireCondition(a, t, `${champ}.apres[${i}]`))],
       resume: insecables(resume ?? ''), etapes,
-      recompenses: { xp: rond((g.xp ?? monstres) * XP(n.niveau)), ble: rond((g.ble ?? monstres) * BLE(n.niveau)), ...(objets.length ? { objets } : {}), ...(choix.length ? { choix } : {}), ...(g.titre ? { titre: insecables(g.titre) } : {}), ...(cadeau?.feve ? { feve: cadeau.feve } : {}) },
+      recompenses: { xp: rond((g.xp ?? monstres) * XP(n.niveau)), ble: rond((g.ble ?? monstres / COMBAT) * BLE(n.niveau)), ...(objets.length ? { objets } : {}), ...(choix.length ? { choix } : {}), ...(g.titre ? { titre: insecables(g.titre) } : {}), ...(cadeau?.feve ? { feve: cadeau.feve } : {}) },
       ...(rang < 0 ? { chapitre: a.chapitre } : {})
     });
   }
@@ -304,13 +304,13 @@ function dialogueDe(a: Atelier, id: string, f: FichePnj, role: PnjDef['role'], c
     const siCa = (...l: Condition[]): Condition => ({ type: 'et', conditions: [{ type: 'quete', quete: n.id, etat: 'jamais' }, ...l, ...(appel.condition ? [appel.condition] : [])] });
     proposer({ ...appel, vers: offre.debut, condition: siCa(assez, ...prealables) });
     // Trop tôt : on dit ce qui manque, plutôt que de se taire. Une quête qui attend autre chose que des niveaux ou le chapitre d'avant ne s'annonce pas.
-    const refuser = (court: string, texte: string, ...l: Condition[]): void => {
-      noeuds.push({ id: marque(c) + court, texte: insecables(texte), reponses: [{ texte: tic.dire('adieu') }] });
+    const refuser = (court: string, texte: string, manque: string, ...l: Condition[]): void => {
+      noeuds.push({ id: marque(c) + court, texte: insecables(q.tot ? `${q.tot} (${manque})` : texte), reponses: [{ texte: tic.dire('adieu') }] });
       proposer({ texte: appel.texte, vers: marque(c) + court, condition: siCa(...l) });
     };
     const avant = c === 'chapitre' ? chapitreDe(a, a.communs.ordre[a.chapitre - 2]?.id ?? '') : undefined, zoneAvant = a.communs.ordre[a.chapitre - 2]?.nom;
-    if (avant) refuser('plus-tard', `Pas tout de suite. Finis d'abord ce que tu as commencé : « ${avant.titre} » (${zoneAvant}).`, { type: 'non', condition: { type: 'quete', quete: slug(avant.titre), etat: 'faite' } });
-    if (niveau > 1) refuser('trop-tot', `C'est encore un peu tôt pour toi. Reviens au niveau ${niveau}, on en reparlera.`, ...prealables, { type: 'non', condition: assez });
+    if (avant) refuser('plus-tard', `Pas tout de suite. Finis d'abord ce que tu as commencé : « ${avant.titre} » (${zoneAvant}).`, `Après « ${avant.titre} », ${zoneAvant}.`, { type: 'non', condition: { type: 'quete', quete: slug(avant.titre), etat: 'faite' } });
+    if (niveau > 1) refuser('trop-tot', `C'est encore un peu tôt pour toi. Reviens au niveau ${niveau}, on en reparlera.`, `Au niveau ${niveau}.`, ...prealables, { type: 'non', condition: assez });
   }
   const etal = boutiqueDe(a, id);
   if (etal) carrefour.push(etal);

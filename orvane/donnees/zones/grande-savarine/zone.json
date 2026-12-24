@@ -119,24 +119,32 @@
   "monstres": ["gnou-gat", "hippopotarte", "phaco-pas-cher", "buffle-a-volonte", "baba-bouin"],
   "rares": ["elephondant"],
   "groupes": [
-    { "composition": ["buffle-a-volonte", "buffle-a-volonte", "baba-bouin"], "poids": 3 },
-    { "composition": ["gnou-gat", "phaco-pas-cher"], "poids": 3 },
-    { "composition": ["hippopotarte", "baba-bouin"], "poids": 3 },
+    { "composition": ["gnou-gat", "buffle-a-volonte"], "poids": 3 },
     { "composition": ["hippopotarte", "phaco-pas-cher"], "poids": 3 },
-    { "composition": ["gnou-gat", "gnou-gat"], "poids": 3 },
-    { "composition": ["buffle-a-volonte", "baba-bouin"], "poids": 3 },
-    { "composition": ["hippopotarte", "phaco-pas-cher", "phaco-pas-cher"], "poids": 3, "brigadeMin": 2 },
-    { "composition": ["gnou-gat", "hippopotarte", "buffle-a-volonte", "baba-bouin"], "poids": 3, "brigadeMin": 2 },
-    { "composition": ["gnou-gat", "hippopotarte", "phaco-pas-cher", "buffle-a-volonte"], "poids": 3, "brigadeMin": 2 },
-    { "composition": ["gnou-gat", "hippopotarte", "phaco-pas-cher", "baba-bouin", "baba-bouin"], "poids": 3, "brigadeMin": 3 },
+    { "composition": ["gnou-gat", "baba-bouin"], "poids": 3 },
+    { "composition": ["phaco-pas-cher", "buffle-a-volonte"], "poids": 3 },
+    { "composition": ["hippopotarte", "baba-bouin"], "poids": 3 },
+    { "composition": ["buffle-a-volonte", "buffle-a-volonte", "baba-bouin"], "poids": 3 },
+    { "composition": ["gnou-gat", "hippopotarte", "phaco-pas-cher", "phaco-pas-cher"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["gnou-gat", "hippopotarte", "hippopotarte", "buffle-a-volonte", "baba-bouin"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["gnou-gat", "hippopotarte", "phaco-pas-cher", "baba-bouin", "baba-bouin"], "poids": 3, "brigadeMin": 2 },
     {
-      "composition": ["phaco-pas-cher", "buffle-a-volonte", "buffle-a-volonte", "buffle-a-volonte", "baba-bouin"],
+      "composition": ["gnou-gat", "gnou-gat", "hippopotarte", "phaco-pas-cher", "buffle-a-volonte", "buffle-a-volonte"],
       "poids": 3,
       "brigadeMin": 3
     },
-    { "composition": ["gnou-gat", "gnou-gat", "gnou-gat", "gnou-gat", "hippopotarte"], "poids": 3, "brigadeMin": 4 },
     {
-      "composition": ["hippopotarte", "phaco-pas-cher", "phaco-pas-cher", "buffle-a-volonte", "baba-bouin", "baba-bouin"],
+      "composition": ["gnou-gat", "hippopotarte", "phaco-pas-cher", "phaco-pas-cher", "phaco-pas-cher", "baba-bouin"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["gnou-gat", "hippopotarte", "buffle-a-volonte", "baba-bouin", "baba-bouin", "baba-bouin"],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    {
+      "composition": ["gnou-gat", "phaco-pas-cher", "buffle-a-volonte", "buffle-a-volonte", "buffle-a-volonte", "buffle-a-volonte"],
       "poids": 3,
       "brigadeMin": 4
     }

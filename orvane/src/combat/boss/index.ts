@@ -3,6 +3,8 @@ import type { MecaniqueBoss } from '../types';
 import { alDjinn } from './al-djinn';
 import { idole } from './idole';
 import { frankenprix } from './frankenprix';
+import { foireGrenouille } from './foire-grenouille';
+import { grandeFrayeur } from './grande-frayeur';
 import { huitAHuitre } from './huit-a-huitre';
 import { hyeneBricABrac } from './hyene-bric-a-brac';
 import { lezardPrix } from './lezard-prix';
@@ -14,8 +16,8 @@ import { vivaloup } from './vivaloup';
 
 /** Lus au premier appel seulement : les modules et le moteur s'importent les uns les autres. */
 const modules = (): MecaniqueBoss[] => [
-  vivaloup, lezardPrix, proxiMite, frankenprix, huitAHuitre, sparadrap,
-  netTaupe, nozferatu, alDjinn, idole, hyeneBricABrac
+  vivaloup, lezardPrix, proxiMite, frankenprix, huitAHuitre, sparadrap, foireGrenouille,
+  netTaupe, nozferatu, alDjinn, idole, hyeneBricABrac, grandeFrayeur
 ];
 
 let registre: Map<string, MecaniqueBoss> | null = null;

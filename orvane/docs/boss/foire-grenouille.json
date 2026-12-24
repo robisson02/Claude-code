@@ -1,0 +1,41 @@
+{
+  "boss": {
+    "element": "E", "faible": "C", "famille": "amphibien", "comportement": "immobile", "victuailles": 5, "degats": 2.5, "cm": 9, "pas": 0, "ouverture": 0.5, "rideau": 0, "fauxFuyant": 0,
+    "conservation": { "E": 20, "C": -15 },
+    "texte": "La Reine du Fourbi tient un vide-grenier depuis toujours. Elle n'a jamais rien vendu : elle garde tout, au cas où, et elle prend le reste dans tes poches.",
+    "repliques": ["Pas touche ! Ça peut toujours servir.", "Trois pour le prix de deux. Non, je ne vends pas.", "C'est à toi, ça ? Plus maintenant."],
+    "sorts": [
+      "Langue de belle-mère | 3 cm, 1-6, attente 1, relance 3 : degats 0.7 | Sa langue se déroule jusqu'à ton sac et repart avec un objet. Elle s'en sert à son tour suivant.",
+      "Bibelot volant | 3 cm, 2-6 : degats 1 | Elle te lance une bricole. Attrape-la, elle est offerte.",
+      "Grand plat | 4 cm, soi, rond 2 sans-centre, relance 2 : degats 1.1 + pousse 1 | Elle retombe de tout son poids. Ça éclabousse à deux cases, et ça recule."
+    ],
+    "gardes": [["caille-ou", [0, 1, 1, 1]], ["poule-mouillee", [0, 0, 1, 1]]],
+    "phases": [
+      ["Vide-grenier", "Entrez, entrez ! On ne touche à rien !", "Elle saute de tas en tas et se cache derrière : elle n'encaisse que la moitié des coups. Fouille le tas (1 CM) ou casse-le, puis frappe."],
+      ["Tout doit disparaître", "Je vide mon grenier !", "Trois tas de plus dans la salle, avec leurs surprises. Vide-les : une grenouille sans fourbi n'a plus où se cacher."]
+    ],
+    "conseils": [
+      "Au contact d'un tas, fouille-le : 1 CM. Souvent une bonne affaire, parfois un piège à souris, et toujours une cachette de moins pour elle.",
+      "Elle a gobé un de tes objets ? Frappe-la avant son tour : quand la jauge est pleine, elle le recrache.",
+      "Un têtard laissé trois manches devient grenouille, et là, il tape fort. Occupe-toi de lui pendant qu'il est petit."
+    ],
+    "defis": ["mecanique range-ta-chambre", "mecanique aucune-grenouille", "mecanique rien-dans-les-poches"]
+  },
+  "invites": {
+    "tas-de-bonnes-affaires": {
+      "role": "tank", "comportement": "immobile", "element": "T", "famille": "objet", "victuailles": 0.2, "degats": 0, "cm": 0, "pas": 0, "rideau": 0, "fauxFuyant": 0, "xp": 0.1, "ble": 0,
+      "texte": "Un abat-jour, trois cadres vides, une bougie qui sent la rentrée. Dessous, quelque chose bouge un peu, ou alors c'est le tas.",
+      "repliques": ["Tout à un écu !"],
+      "sorts": ["Rien à déclarer | 1 cm, soi : bouclier 0.1 1t | Il ne fait rien, mais il le fait bien rangé."]
+    },
+    "tot-ou-tetard": {
+      "role": "melee", "comportement": "colle", "element": "E", "famille": "amphibien", "victuailles": 0.6, "degats": 0.8, "cm": 6, "pas": 4, "rideau": 0, "fauxFuyant": 0, "xp": 0.1, "ble": 0,
+      "texte": "Il a hâte d'être grand. Il a déjà les pattes arrière, l'abat-jour sur la tête, et beaucoup de projets.",
+      "repliques": ["Attendez-moi, je grandis !", "Bientôt grenouille ! Bientôt !"],
+      "sorts": [
+        "Coup de tête | 3 cm, contact : degats 1 | Un têtard, c'est surtout une tête. Il s'en sert.",
+        "Éclaboussure | 3 cm, 1-2, relance 2 : degats 0.7 + retire 1 pas | Tout mouillé, tu glisses, et lui, il rigole."
+      ]
+    }
+  }
+}

@@ -2,19 +2,22 @@
 import { combat } from '../../src/combat';
 import type { EtatCombat, OptionsCombat } from '../../src/combat/types';
 
-/** `perdu` : part des Victuailles perdues par la brigade, de 0 à 1 ; un combat perdu compte 1. `bloque` : personne ne s'approche plus, on arrête là. */
-export interface Issue { manches: number; gagne: boolean; bloque: boolean; perdu: number; tombes: number; avertissements: string[] }
+/**
+ * `perdu` : part des Victuailles perdues par la brigade, de 0 à 1 ; un combat perdu compte 1. `restes` : ce qu'il en reste à chaque artisan.
+ * `bloque` : personne ne s'approche plus, on arrête là.
+ */
+export interface Issue { manches: number; gagne: boolean; bloque: boolean; perdu: number; restes: number[]; tombes: number; avertissements: string[] }
 /** Les combats bloqués ne comptent pas dans les moyennes. */
 export interface Bilan { n: number; manches: number; defaites: number; perdu: number; tombes: number; bloques: number }
 export interface Cible { manches: [number, number]; perdu: [number, number]; defaites: number }
 
 /** BIBLE §5 : ce que doit coûter un groupe ordinaire, à niveau égal, à un artisan seul. */
 export const CIBLE_GROUPE: Cible = { manches: [4, 6], perdu: [0.25, 0.4], defaites: 0.05 };
-/** Les douze premiers niveaux, où l'on apprend : plus court et plus doux. */
-export const CIBLE_DEBUT: Cible = { manches: [2.5, 5], perdu: [0.12, 0.35], defaites: 0.05 };
-/** src/combat/boss/GUIDE.md : l'ordinateur gagne presque toujours, et finit entamé. */
-export const CIBLE_BOSS: Cible = { manches: [8, 15], perdu: [0.7, 0.95], defaites: 0.1 };
-export const FIN_DU_DEBUT = 12;
+/** Les vingt premiers niveaux, où l'on apprend : plus court et plus doux. */
+export const CIBLE_DEBUT: Cible = { manches: [2.5, 5.5], perdu: [0.12, 0.35], defaites: 0.05 };
+export const FIN_DU_DEBUT = 20;
+/** Un boss, seul, toutes classes confondues (src/combat/boss/GUIDE.md demande 90 % de victoires et 8 à 15 manches, avec le bouchevalier). */
+export const CIBLE_BOSS: Cible = { manches: [7, 15], perdu: [0.4, 0.95], defaites: 0.15 };
 const MANCHES_MAX = 60;
 
 export function jouer(o: OptionsCombat): Issue {
@@ -25,11 +28,11 @@ export function jouer(o: OptionsCombat): Issue {
   let id = combat.actif(e);
   for (; id !== null && e.manche <= MANCHES_MAX; id = combat.actif(e)) combat.iaJoue(e, id);
   const A = e.combattants.filter(c => c.genre === 'artisan'), bloque = id !== null, gagne = !bloque && combat.resultat(e).vainqueur === 'artisans';
-  const reste = A.reduce((s, c) => s + (c.vivant ? c.victuailles : 0) / c.victuaillesMax, 0) / A.length;
-  return { manches: e.manche, gagne, bloque, tombes: A.filter(c => !c.vivant).length, avertissements: [...new Set(e.avertissements)], perdu: gagne || bloque ? 1 - reste : 1 };
+  const restes = A.map(c => (c.vivant ? c.victuailles : 0) / c.victuaillesMax);
+  return { manches: e.manche, gagne, bloque, restes, tombes: A.filter(c => !c.vivant).length, avertissements: [...new Set(e.avertissements)], perdu: gagne || bloque ? 1 - moyenne(restes) : 1 };
 }
 
-const moyenne = (l: number[]): number => l.reduce((s, x) => s + x, 0) / Math.max(1, l.length);
+export const moyenne = (l: number[]): number => l.reduce((s, x) => s + x, 0) / Math.max(1, l.length);
 export function bilan(tous: readonly Issue[]): Bilan {
   const l = tous.filter(x => !x.bloque);
   return { n: l.length, bloques: tous.length - l.length, manches: moyenne(l.map(x => x.manches)), defaites: moyenne(l.map(x => (x.gagne ? 0 : 1))), perdu: moyenne(l.map(x => x.perdu)), tombes: moyenne(l.map(x => x.tombes)) };

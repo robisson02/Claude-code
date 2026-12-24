@@ -65,9 +65,9 @@ definirPanneau<{ donjon: string }>({
         : battu ? 'Le donjon comme la première fois. Essaie donc le Service du soir : plus dur, mieux payé.' : 'Finis-le une fois, et le Service du soir s’ouvrira : plus dur, mieux payé.'));
 
     // Les défis, la première visite
-    const defis = boss && 'defis' in boss && boss.defis.length ? h('section', null, titreSection('Les défis du chef', h('small.au-niveau', null, `${fini?.defis.length ?? 0} sur ${boss.defis.length}`)), h('ul.defis', null, boss.defis.map(x => {
+    const defis = boss && 'defis' in boss && boss.defis.length ? h('section', null, titreSection('Les défis du chef', h('small.au-niveau', null, `${fini?.defis.length ?? 0} sur ${boss.defis.length}`)), h('ul.epreuves', null, boss.defis.map(x => {
       const fait = !!fini?.defis.includes(x.id);
-      return h('li', { class: fait ? 'fait' : '' }, h('span.defis__etoile', null, iconeUi('ui-xp', 34)), h('div', null, h('strong', null, fr(x.nom), h('span.lu', null, fait ? ', réussi' : '')), h('p', null, fr(x.texte))));
+      return h('li', { class: fait ? 'fait' : '' }, h('span.epreuves__etoile', null, iconeUi('ui-xp', 34)), h('div', null, h('strong', null, fr(x.nom), h('span.lu', null, fait ? ', réussi' : '')), h('p', null, fr(x.texte))));
     }))) : null;
     // La première victoire se récompense une fois par artisan
     const p = d.premierPassage, recu = !!compte.compteurs[`passage:${d.id}:${moi.id}`], premiere = !recu ? h('section', null, titreSection(tous.length > 1 ? `Première victoire de ${moi.nom}` : 'Pour ta première victoire'),

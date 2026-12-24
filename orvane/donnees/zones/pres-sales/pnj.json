@@ -1,0 +1,145 @@
+[
+  {
+    "id": "mouette-saunier",
+    "nom": "La Mouette Sérieuse",
+    "titre": "chef des paludiers, cousine de la Mouette-Frite",
+    "carte": "pres-sales.bele-ile-en-pres",
+    "dessin": { "id": "mouette-saunier" },
+    "role": "quete",
+    "dialogue": "mouette-saunier.dialogue"
+  },
+  {
+    "id": "panurge",
+    "nom": "Panurge",
+    "titre": "berger très suivi",
+    "carte": "pres-sales.pre-ambule",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "h",
+      "peau": "#9A6840",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#8FAE8B", "#B5523B"] },
+        { "forme": "tunique", "couleurs": ["#B5523B", "#F4F1EA"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "panurge.dialogue"
+  },
+  {
+    "id": "gilles-edelaine",
+    "nom": "Gilles Édelaine",
+    "titre": "tricoteur de toits",
+    "carte": "pres-sales.bele-ile-en-pres",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "h",
+      "peau": "#F3D3B3",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#8FAE8B", "#F4F1EA"] },
+        { "forme": "tunique", "couleurs": ["#F4F1EA", "#F4F1EA"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "gilles-edelaine.dialogue"
+  },
+  {
+    "id": "flore-desel",
+    "nom": "Flore Desel",
+    "titre": "épicière à la pincée",
+    "carte": "pres-sales.bele-ile-en-pres",
+    "dessin": {
+      "classe": "merlanceur",
+      "sexe": "f",
+      "peau": "#C98F62",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#F4F1EA", "#B5523B"] },
+        { "forme": "tunique", "couleurs": ["#B5523B", "#F4F1EA"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "pres-sales.etal",
+    "dialogue": "flore-desel.dialogue"
+  },
+  {
+    "id": "sam-endort",
+    "nom": "Sam Endort",
+    "titre": "compteur de moutons de nuit",
+    "carte": "pres-sales.pre-dateur",
+    "dessin": {
+      "classe": "pateladin",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#B5523B", "#8FAE8B"] },
+        { "forme": "tunique", "couleurs": ["#8FAE8B", "#F4F1EA"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "pres-sales.guichet",
+    "dialogue": "sam-endort.dialogue"
+  },
+  {
+    "id": "compagnon-du-tour-pres-sales",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "pres-sales.pre-ambule",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-pres-sales.dialogue",
+    "condition": { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "quarante-deuxieme",
+    "nom": "Le quarante-deuxième",
+    "titre": "personne n'a jamais compté plus loin",
+    "carte": "pres-sales.pre-historique",
+    "dessin": { "id": "mouton-sale" },
+    "role": "ambiance",
+    "dialogue": "quarante-deuxieme.dialogue",
+    "condition": { "type": "non", "condition": { "type": "quete", "quete": "le-compte-est-mouton", "etat": "jamais" } }
+  },
+  {
+    "id": "dernier-de-la-file",
+    "nom": "Le dernier de la file",
+    "titre": "laisse passer tout le monde",
+    "carte": "pres-sales.sel-dorado",
+    "dessin": { "id": "agneau-pascal" },
+    "role": "ambiance",
+    "dialogue": "dernier-de-la-file.dialogue",
+    "condition": { "type": "quete", "quete": "le-compte-est-mouton", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "aigrette-frileuse",
+    "nom": "Une Aigrette frileuse",
+    "titre": "a pris froid au cou, et il y en a long",
+    "carte": "pres-sales.saline-d-attente",
+    "dessin": { "id": "aigrette-douce" },
+    "role": "ambiance",
+    "dialogue": "aigrette-frileuse.dialogue",
+    "condition": { "type": "quete", "quete": "laine-perdue-dix-de-retrouvees", "etat": "encours", "etape": "e3" }
+  },
+  {
+    "id": "un-mouton",
+    "nom": "Un mouton",
+    "titre": "c'est lui qui le dit",
+    "carte": "pres-sales.vases-communicantes",
+    "dessin": { "id": "bouc-emissaire" },
+    "role": "ambiance",
+    "dialogue": "un-mouton.dialogue",
+    "condition": { "type": "quete", "quete": "un-mouton-peut-en-cacher-un-autre", "etat": "encours" }
+  },
+  {
+    "id": "un-mouton-comme-les-autres",
+    "nom": "Un vrai mouton",
+    "titre": "demande à qui tu veux",
+    "carte": "pres-sales.pre-ambule",
+    "dessin": { "id": "bouc-emissaire" },
+    "role": "ambiance",
+    "dialogue": "un-mouton-comme-les-autres.dialogue",
+    "condition": { "type": "quete", "quete": "un-mouton-peut-en-cacher-un-autre", "etat": "faite" }
+  }
+]

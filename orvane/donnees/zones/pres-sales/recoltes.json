@@ -1,0 +1,42 @@
+[
+  {
+    "id": "trefle-de-plaisanterie",
+    "nom": "Trèfle de plaisanterie",
+    "metier": "moissonneur",
+    "niveau": 13,
+    "objet": "brin-de-plaisanterie",
+    "dessin": "trefle-de-plaisanterie",
+    "repousse": 200,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "perce-pierre-feuille-ciseaux",
+    "nom": "Perce-pierre-feuille-ciseaux",
+    "metier": "cueilleur",
+    "niveau": 15,
+    "objet": "feuille-qui-bat-la-pierre",
+    "dessin": "perce-pierre-feuille-ciseaux",
+    "repousse": 210,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "fleur-de-sel-en-bouton",
+    "nom": "Fleur de sel en bouton",
+    "metier": "saunier",
+    "niveau": 17,
+    "objet": "petale-de-sel",
+    "dessin": "fleur-de-sel-en-bouton",
+    "repousse": 210,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "trou-de-palourdes",
+    "nom": "Trou de palourdes",
+    "metier": "pecheur",
+    "niveau": 18,
+    "objet": "palourde-oreille",
+    "dessin": "trou-de-palourdes",
+    "repousse": 210,
+    "quantite": [1, 3]
+  }
+]

@@ -17,10 +17,10 @@
           "texte": "Cette heure-là est si creuse qu'on y descend par une échelle. En bas, quelqu'un attend son tour depuis mardi."
         },
         "groupes": [
-          ["sans-contact", "bar-bare"],
-          ["sans-contact", "bar-bare", "tourteau-pilleur", "bar-bare"],
-          ["sans-contact", "bar-bare", "tourteau-pilleur", "bar-bare"],
-          ["sans-contact", "bar-bare", "tourteau-pilleur", "bar-bare", "sans-contact"]
+          ["sans-contact", "tourteau-pilleur"],
+          ["sans-contact", "tourteau-pilleur", "tourteau-pilleur", "bar-bare"],
+          ["sans-contact", "tourteau-pilleur", "tourteau-pilleur", "bar-bare", "sans-contact", "bar-bare"],
+          ["sans-contact", "tourteau-pilleur", "tourteau-pilleur", "bar-bare", "sans-contact", "bar-bare", "bulutin"]
         ]
       },
       {
@@ -33,10 +33,18 @@
           "texte": "Ici, tout le monde arrive en même temps. Et tout le monde pique."
         },
         "groupes": [
-          ["fil-d-attente", "bulutin", "crevette-erinaire"],
-          ["fil-d-attente", "bulutin", "crevette-erinaire", "sans-contact"],
-          ["fil-d-attente", "bulutin", "crevette-erinaire", "sans-contact", "bar-bare"],
-          ["fil-d-attente", "bulutin", "crevette-erinaire", "sans-contact", "bar-bare", "fil-d-attente"]
+          ["fil-d-attente", "bar-bare"],
+          ["fil-d-attente", "bar-bare", "crevette-erinaire", "etoile-de-merguez"],
+          ["fil-d-attente", "bar-bare", "crevette-erinaire", "etoile-de-merguez", "fil-d-attente", "tourteau-pilleur"],
+          [
+            "fil-d-attente",
+            "bar-bare",
+            "crevette-erinaire",
+            "etoile-de-merguez",
+            "fil-d-attente",
+            "tourteau-pilleur",
+            "crevette-erinaire"
+          ]
         ]
       },
       {
@@ -49,10 +57,10 @@
           "texte": "Derrière le rideau, une grosse voix compte jusqu'à huit, puis recommence. On ne lui a jamais appris neuf."
         },
         "groupes": [
-          ["automate-de-caisse", "etoile-de-merguez", "etoile-de-merguez"],
-          ["automate-de-caisse", "etoile-de-merguez", "etoile-de-merguez", "bulutin", "tourteau-pilleur"],
-          ["automate-de-caisse", "etoile-de-merguez", "etoile-de-merguez", "bulutin", "tourteau-pilleur", "bulutin"],
-          ["automate-de-caisse", "etoile-de-merguez", "etoile-de-merguez", "bulutin", "tourteau-pilleur", "bulutin", "bar-bare"]
+          ["automate-de-caisse", "crevette-erinaire", "bulutin"],
+          ["automate-de-caisse", "crevette-erinaire", "bulutin", "crevette-erinaire"],
+          ["automate-de-caisse", "crevette-erinaire", "bulutin", "crevette-erinaire", "fil-d-attente", "bar-bare"],
+          ["automate-de-caisse", "crevette-erinaire", "bulutin", "crevette-erinaire", "fil-d-attente", "bar-bare", "bar-bare"]
         ]
       }
     ],

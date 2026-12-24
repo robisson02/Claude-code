@@ -191,6 +191,22 @@ describe('les conversations', () => {
     expect(d.noeuds.map(n => n.id)).toEqual(expect.arrayContaining(['plus-tard', 'trop-tot']));
     expect(d.noeuds.find(n => n.id === 'plus-tard')!.texte).toMatch(/^Pas tout de suite/);
   });
+  it('un donneur garde sa voix pour dire qu\'il est trop tôt, et dit ce qui manque', () => {
+    const f = fiche();
+    f.chapitre.tot = 'Revenez plus tard, cher ami.';
+    const d = dialogue(f, 'marchand-de-sables.dialogue'), dit = (id: string) => d.noeuds.find(n => n.id === id)!.texte;
+    expect(dit('trop-tot')).toMatch(/^Revenez plus tard, cher ami\. \(Au niveau \d+\.\)$/);
+    expect(dit('plus-tard')).toMatch(/^Revenez plus tard, cher ami\. \(Après «\u00a0.+\u00a0», .+\.\)$/);
+  });
+  it('après une mauvaise réponse, le joueur reprend avec les mots de la fiche, sinon avec une phrase toute prête', () => {
+    const f = fiche();
+    f.secondaires[0].offre = ['Tu me la rends ?', '>! Non. | (Elle grelotte.) | Tiens, garde-la.', '>! Jamais. | Oh.', '> La voilà.', 'Merci. Il fait froid.'];
+    const donneur = casting().quetes!.secondaires![0]!.donneur, d = dialogue(f, `${donneur}.dialogue`), rates = d.noeuds.filter(n => /-non-\d$/.test(n.id) && n.id.includes('offre'));
+    expect(rates.map(n => n.texte)).toEqual(['(Elle grelotte.)', 'Oh.']);
+    expect(rates[0]!.reponses[0]!.texte).toBe('Tiens, garde-la.');
+    expect(rates[1]!.reponses[0]!.texte.length).toBeGreaterThan(3);
+    expect(new Set(rates.map(n => n.reponses[0]!.vers)).size).toBe(1);
+  });
   it('accepter puis refuser, dans cet ordre', () => {
     const d = dialogue(fiche(), 'marchand-de-sables.dialogue'), fin = d.noeuds.filter(n => n.reponses.some(r => r.actions?.some(a => a.type === 'accepter-quete')));
     expect(fin.length).toBeGreaterThan(0);

@@ -30,8 +30,12 @@ const h = (genre: Habit['genre'], vif: number, sombre: number, trait: number, al
 const INFO = h('points', 0x9fd4ff, 0x20405a, 0xbfe0ff, 0.9);
 const SENS: readonly (readonly [RegExp, Aspect])[] = [
   [/parking/, { habit: h('asphalte', 0x8f949c, 0x33373f, 0xf4f1e6), objet: { dessin: 'lettre', taille: 40 } }],
-  [/volet|ferme/, { habit: portee(0xffe6a8, 0.75) }],
   [/cordon|levier|corde/, { habit: h('points', 0xffe08a, 0x4a3410, 0xffe9b0, 0.95), objet: { dessin: 'cordon', taille: 27 } }],
+  [/volet|ferme/, { habit: portee(0xffe6a8, 0.75) }],
+  [/lanterne.*eteint/, { habit: portee(0xc9d4ea, 0.8), objet: { dessin: 'lanterne-eteinte', taille: 30 } }],
+  [/lanterne|lampe|torche|bougie/, { habit: h('lumiere', 0xffc46a, 0x000000, 0xffe0a4, 0.9), objet: { dessin: 'lanterne', taille: 30 }, foyer: { teinte: 0xffb858, force: 1 } }],
+  [/coeur|envie|tentation/, { habit: h('points', 0xff8fb0, 0x5a1030, 0xffb6cb, 0.95), objet: { dessin: 'coeur', taille: 34 } }],
+  [/arrivage|colis|caisse|cadeau|livraison/, { habit: h('points', 0x8ff0b0, 0x0d4a26, VERT, 0.95), objet: { dessin: 'colis', taille: 42 } }],
   [/etiquette|solde|prix|promo|boutique|invendu/, { habit: h('points', 0xffd34a, 0x5a3408, 0xffe28a, 0.95), objet: { dessin: 'prix', taille: 38 } }],
   [/taupini.*ouvert|trou|terrier.*ouvert/, { habit: h('zone', 0xe0b27c, 0x201008, 0xe8c79a, 0.7, 0.8), objet: { dessin: 'butte-ouverte', taille: 54 } }],
   [/taupini|terrier|butte|tas/, { habit: h('zone', 0xe0b27c, 0x201008, 0xe8c79a, 0.7, 0.8), objet: { dessin: 'butte', taille: 52 } }],
@@ -41,13 +45,13 @@ const SENS: readonly (readonly [RegExp, Aspect])[] = [
   [/glace|givre|gel|froid|verglas/, { habit: h('glace', 0xa6dcff, 0x3f7fb4, 0xe8f8ff), semis: [{ dessin: 'givre', part: 1.6, taille: [9, 15] }] }],
   [/basse.*eau|case-basse|maree|eau|flaque|mouill/, { habit: { ...MATIERES.E.habit, alpha: 0.72 }, semis: MATIERES.E.semis }],
   [/lumiere-basse|lueur|veilleuse/, { habit: { ...h('lumiere', 0xffd98a, 0x000000, 0xffe6ae, 0.75), variante: 'vacille' }, foyer: { teinte: 0xffd08a, force: 0.4 } }],
-  [/lumiere|soleil|rayon|jour/, { habit: h('lumiere', 0xffdc8a, 0x000000, 0xfff0c0, 0.95), foyer: { teinte: 0xffe0a0, force: 0.9 } }],
+  [/lumiere|soleil|rayon|jour/, { habit: h('lumiere', 0xffdc8a, 0x000000, 0xfff0c0, 0.95), semis: [{ dessin: 'poussiere', part: 1.4, taille: [3, 6], teinte: 0xfff2c4 }], foyer: { teinte: 0xffe0a0, force: 0.9 } }],
   [/ombre|nuit|noir/, { habit: h('ombre', 0x4a4a86, 0x0b0d26, 0xa9b0f0, 0.8) }],
   [/fumee|brume|brouillard|vapeur/, MATIERES.N], [/vent|courant/, MATIERES.S], [/boue|terre|purin|colle/, MATIERES.T], [/sucre|electri|foudre/, MATIERES.C],
-  [/^danger|piege|mine|sortie|mal/, { habit: { ...h('danger', 0xff4b36, 0x7a0d06, ROUGE, 1), variante: 'dents' } }],
+  [/^danger|piege|mine|sortie|mal/, { habit: h('danger', 0xff4b36, 0x7a0d06, ROUGE, 1) }],
   [/sur$|^sur|abri|refuge|bouchon|sain/, { habit: h('points', 0x7ff0a6, 0x0d4a26, VERT, 1) }]
 ];
-const DANGER: Aspect = { habit: { ...h('danger', 0xff4b36, 0x7a0d06, ROUGE, 1), variante: 'dents' } };
+const DANGER: Aspect = { habit: h('danger', 0xff4b36, 0x7a0d06, ROUGE, 1) };
 
 /** Ce que l'on montre d'un objet, du mieux qu'on peut. */
 function aspectDe(o: ObjetAuSol, pourAllies: boolean, pourEnnemis: boolean): Aspect {
@@ -59,7 +63,7 @@ function aspectDe(o: ObjetAuSol, pourAllies: boolean, pourEnnemis: boolean): Asp
   }
   const teinte = hostile ? ROUGE : pourAllies && !pourEnnemis ? VERT : TEINTES[o.element], dents = hostile ? { variante: 'dents' as const } : {};
   switch (o.quoi) {
-    case 'nappe': { const m = MATIERES[o.element]; return { ...m, habit: { ...m.habit, ...dents, ...(hostile || teinte === VERT ? { trait: teinte } : {}), alpha: o.cases.length > 45 ? 0.6 : 1 } }; }
+    case 'nappe': { const m = MATIERES[o.element]; return { ...m, habit: { ...m.habit, ...dents, ...(hostile || teinte === VERT ? { trait: teinte } : {}), alpha: o.cases.length > 45 ? 0.6 : 1, alphaTrait: o.cases.length > 45 ? 0.75 : 1 } }; }
     case 'piege': return { habit: portee(teinte, 0.72), objet: { dessin: 'plat', taille: 37 } };
     case 'fournee': return { habit: { ...portee(teinte), ...dents }, ...(o.entite ? {} : { objet: { dessin: 'miche' as const, taille: 50, teinte: TEINTES[o.element] } }), foyer: { teinte: 0xff9a4a, force: 0.6 } };
     case 'graine': return { habit: portee(teinte), objet: { dessin: 'pousse', taille: 27, teinte: TEINTES[o.element] } };
@@ -68,7 +72,7 @@ function aspectDe(o: ObjetAuSol, pourAllies: boolean, pourEnnemis: boolean): Asp
 }
 
 // --- Une chose à l'écran ----------------------------------------------------------------------------------------------------------
-interface Chose extends Etalage, Compte { cle: string; region: Region; habit: Habit; foyer: Foyer | null; bibelots: Bibelot[]; chiffre: number; pop: number; presence: number; /** Où en est l'étalement, puis le retrait. */ etale: number; part: boolean; plein: number; vise: number; force: number }
+interface Chose extends Etalage, Compte { cle: string; region: Region; habit: Habit; foyer: Foyer | null; bibelots: Bibelot[]; chiffre: number; pop: number; presence: number; /** Où en est l'étalement, puis le retrait. */ etale: number; front: number; part: boolean; plein: number; vise: number; force: number }
 class Cases extends Tapis {
   constructor(vue: VueCarte, private readonly choses: readonly Chose[]) { super(vue.scene, PLAN.calques + 0.6); }
   protected habiller(p: Pinceau): void { for (let i = 0; i < this.choses.length; i++) { const c = this.choses[i]!; p.region(c.region, c.habit, c.etale, c.plein); } }
@@ -117,16 +121,16 @@ export class ObjetsAuSol {
     for (const q of a.semis ?? []) for (let i = 0, n = Math.max(1, Math.round(q.part * cases.length * k)); i < n; i++) {
       // Un par case d'abord, dans le désordre ; jamais sur le bord
       const c = cases[Math.floor((i + alea(++g, 3)) / n * cases.length) % cases.length]!, m = v.point(c), x = 0.2 + 0.6 * alea(g, 11), y = 0.2 + 0.6 * alea(g, 29);
-      bibelots.push({ dessin: q.dessin, x: m.x + (x - y) * 32, y: m.y + (x + y - 1) * 16, taille: q.taille[0] + (q.taille[1] - q.taille[0]) * alea(g, 5), phase: alea(g, 17) * 6.28, teinte: q.teinte ?? 0xffffff });
+      bibelots.push({ dessin: q.dessin, x: m.x + (x - y) * 32, y: m.y + (x + y - 1) * 16, taille: q.taille[0] + (q.taille[1] - q.taille[0]) * alea(g, 5), phase: alea(g, 17) * 6.28, teinte: q.teinte ?? 0xffffff, loin: Math.hypot(c[0] - o.case[0], c[1] - o.case[1]) });
     }
     bibelots.sort((b, c) => b.y - c.y);
     if (a.objet) {
       const ou = a.objet.dessin === 'lettre' ? cases.filter((_, i) => i % 3 === 0) : [o.case];
-      for (const c of ou) { const m = v.point(c); bibelots.push({ dessin: a.objet.dessin, x: m.x, y: m.y, taille: a.objet.taille, phase: alea(c[0], c[1]) * 6.28, teinte: a.objet.teinte ?? 0xffffff }); }
+      for (const c of ou) { const m = v.point(c); bibelots.push({ dessin: a.objet.dessin, x: m.x, y: m.y, taille: a.objet.taille, phase: alea(c[0], c[1]) * 6.28, teinte: a.objet.teinte ?? 0xffffff, loin: 0 }); }
     }
     const foyer: Foyer | null = a.foyer ? { x: p.x, y: p.y, rayon: 74 + 34 * (o.quoi === 'fournee' ? 0 : region.portee), teinte: a.foyer.teinte, force: 0 } : null;
     if (foyer) this.lueurs.foyers.add(foyer);
-    return { cle, region, habit: a.habit, foyer, bibelots, x: p.x + 17, y: p.y + 7, chiffre, teinte: a.habit.trait, pop: 0, presence: 0, etale: 0, part: false, plein: 1, vise: 1, force: a.foyer?.force ?? 0 };
+    return { cle, region, habit: a.habit, foyer, bibelots, x: p.x + 17, y: p.y + 7, chiffre, teinte: a.habit.trait, pop: 0, presence: 0, etale: 0, front: 0, part: false, plein: 1, vise: 1, force: a.foyer?.force ?? 0 };
   }
   /** Les cases que touchera une chose à retardement. Sa propre case compte toujours : on la voit d'un seul tenant. */
   private atteintes(o: ObjetAuSol): Case[] {
@@ -151,7 +155,7 @@ export class ObjetsAuSol {
     let parti = false;
     for (let i = this.choses.length - 1; i >= 0; i--) {
       const c = this.choses[i]!;
-      if (c.etale < 1) c.etale = Math.min(1, c.etale + vite / (260 + 70 * c.region.portee));
+      if (c.etale < 1) { c.etale = Math.min(1, c.etale + vite / (260 + 70 * c.region.portee)); c.front = c.etale < 1 ? c.etale * (c.region.portee + 1.4) : 999; }
       c.presence = c.part ? Math.max(0, c.presence - vite / 240) : Math.min(1, c.presence + vite / 320);
       c.plein += (c.vise - c.plein) * (1 - Math.exp(-vite / (c.part ? 90 : 260))); c.pop = Math.max(0, c.pop - vite / 420);
       if (c.foyer) c.foyer.force = c.force * c.presence;

@@ -42,7 +42,7 @@
       }
     ],
     "recompenses": {
-      "xp": 1800,
+      "xp": 3650,
       "ble": 170,
       "choix": [
         { "objet": "bonnet-a-pompon-l-eveque", "n": 1 },
@@ -83,7 +83,7 @@
         "dialogue": "jeux-de-meaux.e3"
       }
     ],
-    "recompenses": { "xp": 495, "ble": 46, "objets": [{ "objet": "pain-perdu-en-mer", "n": 3 }] }
+    "recompenses": { "xp": 990, "ble": 46, "objets": [{ "objet": "pain-perdu-en-mer", "n": 3 }] }
   },
   {
     "id": "a-couper-au-couteau",
@@ -108,7 +108,7 @@
         "dialogue": "a-couper-au-couteau.e2"
       }
     ],
-    "recompenses": { "xp": 495, "ble": 45, "objets": [{ "objet": "bouillabaisse-maree", "n": 2 }] }
+    "recompenses": { "xp": 990, "ble": 45, "objets": [{ "objet": "bouillabaisse-maree", "n": 2 }] }
   },
   {
     "id": "un-casier-bien-rempli",
@@ -139,7 +139,7 @@
         "dialogue": "un-casier-bien-rempli.e3"
       }
     ],
-    "recompenses": { "xp": 495, "ble": 44, "objets": [{ "objet": "filet-de-sole-itude", "n": 2 }] }
+    "recompenses": { "xp": 990, "ble": 44, "objets": [{ "objet": "filet-de-sole-itude", "n": 2 }] }
   },
   {
     "id": "s-o-s-en-morse",
@@ -164,6 +164,6 @@
         "dialogue": "s-o-s-en-morse.e2"
       }
     ],
-    "recompenses": { "xp": 495, "ble": 43, "objets": [{ "objet": "pain-perdu-en-mer", "n": 3 }] }
+    "recompenses": { "xp": 990, "ble": 43, "objets": [{ "objet": "pain-perdu-en-mer", "n": 3 }] }
   }
 ]

@@ -1,0 +1,1351 @@
+[
+  {
+    "id": "revenons-a-nos-moutons.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Tu suis la laine, le nez dans l'herbe. Quelqu'un la suit aussi, le nez dans l'herbe, dans l'autre sens. Toc.)",
+        "reponses": [{ "texte": "Aïe !", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Aïe ! Bonjour ! Moi, je l'ai prise par la fin : j'aurai fini avant toi !",
+        "reponses": [{ "texte": "Et qu'y avait-il, à la fin ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Une vieille bergerie, avec une clochette de boutique ! J'ai sonné. Un gros mouton a ouvert. Il m'a reniflé, il a dit « pas assez cuit », et il a refermé. Très poli !",
+        "reponses": [{ "texte": "Un mouton qui parle ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Et qui sourit ! Des dents, des dents, des dents ! Bon, je file aux Faubourguignons : on m'a parlé d'une sauce ! (Il repart, droit vers la mer.)",
+        "reponses": [{ "texte": "(Le prendre par les épaules, et le retourner.)", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "Ah ? Par là aussi ? Merci ! (Il s'éloigne en courant, du bon côté. Ça ne lui ressemble pas. Il a l'air un peu perdu.)",
+        "reponses": [{ "texte": "(Se frotter le front.)" }]
+      }
+    ]
+  },
+  {
+    "id": "revenons-a-nos-moutons.e3",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "clochette-perdue", "n": 3 } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Merci. Attends, je m'approche. (Cent vingt et un moutons s'approchent.) … Pas tous. (Ils reculent. Toi aussi.)",
+        "reponses": [{ "texte": "Tu reconnais leurs voix ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Toutes. Fais-les sonner, et dis-moi laquelle n'est pas d'ici.",
+        "reponses": [
+          { "texte": "Celle qui fait « cling ».", "vers": "dit-2-non-1" },
+          { "texte": "Celle qui fait « et avec ceci ? ».", "vers": "dit-3" },
+          { "texte": "Celle qui fait « clong ».", "vers": "dit-2-non-2" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Grand silence. Cent vingt moutons se tournent vers le cent vingt et unième. Il regarde ailleurs, en sifflotant.)",
+        "reponses": [{ "texte": "C'est…", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Surtout, ne cours pas. Si tu cours, ils courent, et ils ne s'arrêtent qu'une fois dans la mer. Va voir Sam Endort, au Pré-Dateur : c'est là que celui-ci rentre, la nuit.",
+        "reponses": [{ "texte": "(S'éloigner en marchant. Tout le monde marche.)" }]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "C'est Colette. Même toute petite, elle faisait déjà « cling ».",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2-non-2",
+        "texte": "Ça, c'est Lucien. Il s'est assis dessus. On évite d'en parler devant lui.",
+        "reponses": [{ "texte": "Voyons…", "vers": "dit-2" }]
+      },
+      {
+        "id": "attend",
+        "texte": "Il m'en faut trois. (Il lève trois doigts. Cent vingt moutons regardent leurs sabots, bien embêtés. Le cent vingt et unième y arrive très bien.)",
+        "reponses": [{ "texte": "Encore un peu de patience." }]
+      }
+    ]
+  },
+  {
+    "id": "revenons-a-nos-moutons.e4",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Tu tombes b… (Il bâille. Toi aussi. Un mouton aussi. Au loin, un phare aussi.) …ien. J'ai cinq moutons, et j'en compte six. Depuis un mois.",
+        "reponses": [{ "texte": "Je vais compter avec toi.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(La nuit tombe. Ça sent le sel et la laine tiède. Un mouton passe la barrière. Un. Un autre. Deux. C'est doux, c'est lent, c'est…)",
+        "reponses": [
+          { "texte": "(Fermer les yeux, juste une seconde.)", "vers": "dit-2-non-1" },
+          { "texte": "(Se pincer le nez.) Trois…", "vers": "dit-3" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Quatre. Cinq. Et s… (Il bâille.) …ix. (Le sixième passe la barrière debout, sur deux pattes. Il s'en aperçoit. Il se remet à quatre.)",
+        "reponses": [{ "texte": "Tu as vu ses dents ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Non, je comptais les pattes. (Au fond du pré, un rideau de fer se lève, tinte, et se baisse.) Prends ma clé. Et ne la regarde pas trop longtemps.",
+        "reponses": [
+          {
+            "texte": "(La prendre, les yeux grands ouverts.)",
+            "actions": [{ "type": "donner", "objet": "cle-des-songes", "n": 1 }]
+          }
+        ]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "(Il fait grand jour. Un mouton finit de mâcher ton lacet.) … On recommence ?",
+        "reponses": [{ "texte": "Je réessaie.", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "revenons-a-nos-moutons.e6",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Cent vingt. (Elle recompte. Derrière elle, tout le village se met à ronfler.) Cent vingt. Qui était-ce ?",
+        "reponses": [{ "texte": "Un loup, dans une peau de mouton.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Et personne n'a rien remarqué ?",
+        "reponses": [{ "texte": "Si. L'étiquette : « Trois Blé. En promotion. »", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Un bruit. Très court. Comme une porte qui grince.) … Je vous présente mes excuses.",
+        "reponses": [{ "texte": "(Lui tendre l'étiquette.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Le prix est barré d'un trait en zigzag. Il est encore tiède. Or un prix ne se casse pas tout seul. … J'envoie ceci à Mère Fournil.",
+        "reponses": [{ "texte": "Vous n'aviez jamais ri, avant ?", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "Une fois. Il y a neuf ans.",
+        "reponses": [{ "texte": "Qu'est-ce qui était si drôle ?", "vers": "dit-6" }]
+      },
+      {
+        "id": "dit-6",
+        "texte": "Je ne peux pas vous le dire. Cela ferait trois.",
+        "reponses": [
+          { "texte": "(Ne pas insister.)", "actions": [{ "type": "terminer-quete", "quete": "revenons-a-nos-moutons" }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "le-compte-est-mouton.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il attend que tu sois tout près. Il se penche. Il sent le foin et la pluie.) Tu as bien travaillé, aujourd'hui.",
+        "reponses": [{ "texte": "… Moi ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Toi. Pose ton sac, personne ne le prendra. Pose aussi tes épaules.",
+        "reponses": [{ "texte": "(Poser ses épaules.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Tu te réveilles. L'herbe a dessiné sur ta joue. Le soleil a changé de côté. Le mouton, lui, n'a pas bougé : il te faisait de l'ombre.)",
+        "reponses": [{ "texte": "C'est ça que tu dis à Sam ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Toutes les nuits. Il veille pour tout le monde, et personne ne le lui dit. … Après moi, il y a Bêatrice, puis Robêrt, puis Élisabêth. Le dernier est tout au bout, au Sel-Dorado.",
+        "reponses": [{ "texte": "Bêatrice, Robêrt, Élisabêth. Je retiens." }]
+      }
+    ]
+  },
+  {
+    "id": "le-compte-est-mouton.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Tout au bout, il y a un agneau minuscule, saupoudré de sucre. Il s'écarte pour te laisser passer.)",
+        "reponses": [{ "texte": "(Passer devant lui.)", "vers": "dit-non-1" }, { "texte": "Après toi.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il regarde derrière lui. Il n'y a personne. Il te regarde.) … Moi ?",
+        "reponses": [{ "texte": "Toi. Prends ton temps.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Il fait un pas. Puis un autre. Il passe devant, bien droit, la clochette en avant. Il n'avait jamais vu la file de ce côté-là.)",
+        "reponses": [{ "texte": "Comment t'appelles-tu ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Pascal. (Il y tient beaucoup.)",
+        "reponses": [
+          { "texte": "Viens, Pascal. Quelqu'un t'attend.", "actions": [{ "type": "donner", "objet": "agneau-pascal", "n": 1 }] }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Il s'écarte encore un peu. Il a l'habitude.)",
+        "reponses": [{ "texte": "Voyons…", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "le-compte-est-mouton.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il tient ses paupières avec ses doigts.) Alors ? Après le quarante-deuxième, il y a qui ?",
+        "reponses": [
+          { "texte": "Gigot.", "vers": "dit-non-1" },
+          { "texte": "Bêatrice. Puis Robêrt. Puis Élisabêth.", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Bêatrice… C'est joli. Et tout au bout, il y a un bout ?",
+        "reponses": [{ "texte": "(S'écarter, pour que Pascal passe devant.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Ils se regardent. L'un bâille. L'autre attend son tour.) … Alors, il y a une fin. Je croyais que c'était moi qui n'y arrivais pas.",
+        "reponses": [{ "texte": "Sam ?", "vers": "dit-4" }]
+      },
+      { "id": "dit-4", "texte": "Mmh ?", "reponses": [{ "texte": "Tu as bien travaillé, aujourd'hui.", "vers": "dit-5" }] },
+      {
+        "id": "dit-5",
+        "texte": "(Il dort déjà. Le soleil se lève. Pascal se met devant lui, pour lui faire de l'ombre.)",
+        "reponses": [
+          {
+            "texte": "… Quarante-trois. Quarante-quatre.",
+            "actions": [{ "type": "terminer-quete", "quete": "le-compte-est-mouton" }]
+          }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Toute la file s'arrête de mâcher.) … Je n'ai rien entendu. Eux non plus. Reprenons.",
+        "reponses": [{ "texte": "Je réessaie.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "laine-perdue-dix-de-retrouvees.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Un cou. Encore du cou. Toujours du cou. Et tout autour, du bas jusqu'en haut, une écharpe au point de toit, avec un petit bout de cheminée.)",
+        "reponses": [{ "texte": "Euh… bonjour.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Tu as vu cette longueur ? Quand un courant d'air entre en bas, il met deux jours à sortir. Un bout de laine dépassait. J'ai tiré. C'est venu tout seul.",
+        "reponses": [
+          { "texte": "C'est un toit. Rends-le.", "vers": "dit-2-non-1" },
+          { "texte": "Garde-la. Elle te va très bien.", "vers": "dit-3" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Elle rougit. Avec un cou pareil, ça prend un certain temps.)",
+        "reponses": [{ "texte": "(Lui faire un nœud, pour que ça tienne.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Quelle délicate attention. Quel nœud affreux. … Merci.",
+        "reponses": [{ "texte": "(Refaire le nœud.)" }]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "(Elle commence à dérouler, sans discuter. Elle grelotte en silence, pour ne pas déranger.)",
+        "reponses": [{ "texte": "Je réessaie.", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "laine-perdue-dix-de-retrouvees.e4",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Alors ? Il menait où, mon fil ?",
+        "reponses": [{ "texte": "Au cou d'une Aigrette. Elle avait froid.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Ah. … (Trois mailles, en silence.) Et elle lui va bien, mon écharpe ?",
+        "reponses": [{ "texte": "Très bien.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Alors, c'est un toit réussi. (Il regarde sa maison toute nue, puis la pelote.) J'en referai un plus petit. On se serrera.",
+        "reponses": [{ "texte": "Gilles ? Lève la tête.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(L'Aigrette vient de se poser sur la cheminée. L'écharpe retombe des deux côtés, jusqu'aux fenêtres. La maison a déjà meilleure mine.)",
+        "reponses": [
+          {
+            "texte": "(Surtout, ne pas tirer sur le fil.)",
+            "actions": [{ "type": "terminer-quete", "quete": "laine-perdue-dix-de-retrouvees" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "un-mouton-peut-en-cacher-un-autre.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il chuchote quelque chose dans le premier chenal. Derrière toi, le dernier chenal répète tout haut, avec des bulles : « JE NE SUIS PAS UN MOUTON ! »)",
+        "reponses": [{ "texte": "…", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Bêêê. (Il a des cornes, une barbiche, et un petit coton de laine noué sous le menton.) Je n'ai rien dit. … Si. C'est ma faute.",
+        "reponses": [{ "texte": "Que fais-tu dans le troupeau ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Chez moi, quand il pleut, c'est ma faute. Quand il ne pleut pas aussi. Ici, un mouton a marché sur un autre. L'autre a dit « bêêê », et ils ont continué. Personne n'a cherché qui.",
+        "reponses": [{ "texte": "Et ça te plaît ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "J'ai trouvé ça très beau. Mais trois Aigrettes m'ont reconnu. Elles racontent partout que c'est moi. Elles n'ont pas encore dit quoi.",
+        "reponses": [{ "texte": "Je vais aller leur parler." }]
+      }
+    ]
+  },
+  {
+    "id": "un-mouton-peut-en-cacher-un-autre.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Derrière lui, au dernier rang, quelqu'un broute, un coton de laine sous le menton. Il demande pardon à l'herbe.) Alors ? C'était quoi, ces traces ?",
+        "reponses": [{ "texte": "Un bouc.", "vers": "dit-non-1" }, { "texte": "Un mouton.", "vers": "dit-2" }]
+      },
+      { "id": "dit-2", "texte": "Et il suit bien ?", "reponses": [{ "texte": "Très bien.", "vers": "dit-3" }] },
+      {
+        "id": "dit-3",
+        "texte": "Alors, c'est un mouton. (Il hoche la tête. Cent vingt moutons hochent la tête. Au dernier rang, quelqu'un la hoche aussi, avec un tout petit retard.)",
+        "reponses": [
+          { "texte": "(Hocher la tête.)", "actions": [{ "type": "terminer-quete", "quete": "un-mouton-peut-en-cacher-un-autre" }] }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Au dernier rang, quelqu'un arrête de mâcher.) … Un quoi ? Il y a du vent, je n'ai pas bien entendu.",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "jamais-deux-sans-trois.e1",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "grain-de-folie", "n": 3 } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Un. Deux. Trois. (Elle saupoudre du bout des doigts, en tirant la langue.) Voilà : une tarte à la crème. Une toute petite. … Avec une cerise.",
+        "reponses": [{ "texte": "Et ça suffira ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Une tarte à la crème, ça fait rire depuis toujours. Tout est dans la façon de la donner.",
+        "reponses": [
+          {
+            "texte": "La façon de la donner. Compris.",
+            "actions": [{ "type": "donner", "objet": "petite-tarte-a-la-creme", "n": 1 }]
+          }
+        ]
+      },
+      {
+        "id": "attend",
+        "texte": "Une tarte, trois grains, une Mouette. On y est presque. … Et un sourire en plus, pour t'encourager.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "pres-sales.etal" }] },
+          { "texte": "Je m'en occupe." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jamais-deux-sans-trois.e2",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "petite-tarte-a-la-creme" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Une tarte à la crème. (Elle la regarde. Elle te regarde. Elle mesure la distance.) Je vous écoute.",
+        "reponses": [
+          { "texte": "(La lui lancer au visage.)", "vers": "dit-non-1" },
+          { "texte": "(La lui offrir, avec une petite cuillère.)", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Elle goûte. Rien ne bouge. Elle goûte encore. Rien ne bouge, mais avec plus d'effort.) C'est drôle. Surtout vers la fin.",
+        "reponses": [{ "texte": "Et il y a neuf ans, c'était quoi ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "… Ma cousine m'avait volé une frite. Trois ans plus tard, elle a eu des remords. Elle est venue me la rendre.",
+        "reponses": [{ "texte": "C'est touchant.", "vers": "dit-4" }]
+      },
+      { "id": "dit-4", "texte": "Elle était encore chaude.", "reponses": [{ "texte": "…", "vers": "dit-5" }] },
+      {
+        "id": "dit-5",
+        "texte": "(Un bruit. Comme une porte qui grince. Puis comme tout un couloir.) … Trois. Je vous présente mes excuses.",
+        "reponses": [{ "texte": "Je les accepte.", "vers": "dit-6" }]
+      },
+      {
+        "id": "dit-6",
+        "texte": "(En face, à la fenêtre de l'épicerie, Flore trace trois petites croix dans un carnet. … Et une quatrième, pour arrondir.)",
+        "reponses": [
+          { "texte": "(Garder tout ça pour soi.)", "actions": [{ "type": "terminer-quete", "quete": "jamais-deux-sans-trois" }] }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Elle l'attrape au vol, d'une patte, sans te quitter des yeux. Pas une goutte ne tombe. Elle te la rend.) Reprenons.",
+        "reponses": [{ "texte": "Voyons…", "vers": "dit" }]
+      },
+      {
+        "id": "attend",
+        "texte": "Vous avez de la crème sur la manche, et rien dans les mains. Je ne pose pas de question.",
+        "reponses": [{ "texte": "J'y retourne." }]
+      }
+    ]
+  },
+  {
+    "id": "mouette-saunier.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "pres-sales" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Les moutons. Cent vingt et un. Hier aussi, cent vingt et un. Or nous en avons cent vingt.",
+        "reponses": [{ "texte": "Un de plus, c'est plutôt une bonne nouvelle.", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Un de moins, c'est triste. Un de plus, c'est louche. Et tant que le compte est faux, personne ne s'endort : on recommence au début.",
+        "reponses": [{ "texte": "Vous avez une piste ?", "vers": "offre-3" }]
+      },
+      {
+        "id": "offre-3",
+        "texte": "De la laine, sur la Laisse de Mer. Elle sent le chien mouillé. Or un mouton mouillé sent le mouton mouillé. J'ai vérifié.",
+        "reponses": [
+          { "texte": "Je vais suivre la laine.", "actions": [{ "type": "accepter-quete", "quete": "revenons-a-nos-moutons" }] },
+          { "texte": "Je vais dormir un peu. Enfin, essayer." }
+        ]
+      },
+      {
+        "id": "plus-tard",
+        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Petit à petit, l'oiseau fait son prix » (Grand-Étal).",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 10, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Si. Le mardi.",
+        "reponses": [{ "texte": "Et aujourd'hui, on est…", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Mercredi. Vous avez manqué quelque chose.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Saluer, le dos bien droit.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Je fournis son sel depuis trente ans. Elle m'écrit que je n'en manque pas. C'est exact : j'en ai douze tonnes.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Saluer, le dos bien droit.)" }]
+      },
+      {
+        "id": "bavardage-3",
+        "texte": "Des moutons, et il y en a un de trop. Mais on vous attend à Grand-Étal, pour une affaire d'oiseau. Or on ne commence pas deux comptes à la fois. Finissez le vôtre.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Saluer, le dos bien droit.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Que comptez-vous ?",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "jamais" },
+                { "type": "niveau", "min": 10 },
+                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" },
+                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+              ]
+            },
+            "vers": "offre"
+          },
+          {
+            "texte": "Que comptez-vous ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "jamais" },
+                {
+                  "type": "non",
+                  "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+                },
+                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Que comptez-vous ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "jamais" },
+                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 10 } },
+                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+              ]
+            }
+          },
+          { "texte": "Vous ne plaisantez jamais ?", "vers": "bavardage-1" },
+          { "texte": "Vous connaissez Mère Fournil ?", "vers": "bavardage-2" },
+          {
+            "texte": "Que comptez-vous ?",
+            "condition": {
+              "type": "non",
+              "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+            },
+            "vers": "bavardage-3"
+          },
+          { "texte": "(Saluer, le dos bien droit.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "J'ai recompté, en vous enlevant. Cent vingt et un.",
+        "reponses": [
+          { "texte": "Vous ne plaisantez jamais ?", "vers": "bavardage-1" },
+          { "texte": "Vous connaissez Mère Fournil ?", "vers": "bavardage-2" },
+          {
+            "texte": "Que comptez-vous ?",
+            "condition": {
+              "type": "non",
+              "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+            },
+            "vers": "bavardage-3"
+          },
+          { "texte": "(Saluer, le dos bien droit.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Cent vingt moutons, zéro loup. J'ai souri ce matin, de six heures à six heures une. C'est consigné.",
+        "reponses": [
+          {
+            "texte": "Que comptez-vous ?",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "jamais" },
+                { "type": "niveau", "min": 10 },
+                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" },
+                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+              ]
+            },
+            "vers": "offre"
+          },
+          {
+            "texte": "Que comptez-vous ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "jamais" },
+                {
+                  "type": "non",
+                  "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+                },
+                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Que comptez-vous ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "jamais" },
+                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 10 } },
+                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+              ]
+            }
+          },
+          { "texte": "Vous ne plaisantez jamais ?", "vers": "bavardage-1" },
+          { "texte": "Vous connaissez Mère Fournil ?", "vers": "bavardage-2" },
+          {
+            "texte": "Que comptez-vous ?",
+            "condition": {
+              "type": "non",
+              "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+            },
+            "vers": "bavardage-3"
+          },
+          { "texte": "(Saluer, le dos bien droit.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Je vous écoute. (Elle t'écoute vraiment. C'est un peu gênant.)",
+        "reponses": [
+          {
+            "texte": "Que comptez-vous ?",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "jamais" },
+                { "type": "niveau", "min": 10 },
+                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" },
+                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+              ]
+            },
+            "vers": "offre"
+          },
+          {
+            "texte": "Que comptez-vous ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "jamais" },
+                {
+                  "type": "non",
+                  "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+                },
+                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Que comptez-vous ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "jamais" },
+                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 10 } },
+                { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+              ]
+            }
+          },
+          { "texte": "Vous ne plaisantez jamais ?", "vers": "bavardage-1" },
+          { "texte": "Vous connaissez Mère Fournil ?", "vers": "bavardage-2" },
+          {
+            "texte": "Que comptez-vous ?",
+            "condition": {
+              "type": "non",
+              "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+            },
+            "vers": "bavardage-3"
+          },
+          { "texte": "(Saluer, le dos bien droit.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "panurge.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "un-mouton-peut-en-cacher-un-autre", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "pres-sales" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Ne te retourne pas. (Tu te retournes. Tout le troupeau se retourne.) … Bon. Derrière mon dernier mouton, il y a encore des traces. Et elles sont pointues.",
+        "reponses": [{ "texte": "Un loup ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Un loup, ça fait des trous. Là, ça marche sur la pointe, pour ne déranger personne. Ça va aux Vases Communicantes. Moi, je ne peux pas y aller discrètement. (Il fait un pas. Cent vingt moutons font un pas.)",
+        "reponses": [
+          {
+            "texte": "Je vois. J'irai sans faire de bruit.",
+            "actions": [{ "type": "accepter-quete", "quete": "un-mouton-peut-en-cacher-un-autre" }]
+          },
+          { "texte": "Je préfère les traces rondes." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 14, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Une fois, au printemps. Il a fallu trois jours pour relever tout le monde.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Partir à reculons, sans geste brusque.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Il me gratte depuis quatre ans. Si j'éternue, ils éternuent tous, et personne ne sait ce qui se passe après. Alors je pense à la mer.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Partir à reculons, sans geste brusque.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Quelque chose te tracasse ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-mouton-peut-en-cacher-un-autre", "etat": "jamais" },
+                { "type": "niveau", "min": 14 }
+              ]
+            }
+          },
+          {
+            "texte": "Quelque chose te tracasse ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-mouton-peut-en-cacher-un-autre", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 14 } }
+              ]
+            }
+          },
+          { "texte": "Tu ne t'assieds jamais ?", "vers": "bavardage-1" },
+          {
+            "texte": "Tu as le nez qui remue.",
+            "condition": { "type": "non", "condition": { "type": "zone-liberee", "zone": "pres-sales" } },
+            "vers": "bavardage-2"
+          },
+          { "texte": "(Partir à reculons, sans geste brusque.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Doucement, surtout. Quelqu'un qui marche sur la pointe, ça s'effraie vite.",
+        "reponses": [
+          { "texte": "Tu ne t'assieds jamais ?", "vers": "bavardage-1" },
+          {
+            "texte": "Tu as le nez qui remue.",
+            "condition": { "type": "non", "condition": { "type": "zone-liberee", "zone": "pres-sales" } },
+            "vers": "bavardage-2"
+          },
+          { "texte": "(Partir à reculons, sans geste brusque.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "J'ai osé. (A… a… ATCHOUM ! Cent vingt moutons éternuent aussi. Très loin, un toit s'envole.) … Des années que j'attendais ça.",
+        "reponses": [
+          {
+            "texte": "Quelque chose te tracasse ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-mouton-peut-en-cacher-un-autre", "etat": "jamais" },
+                { "type": "niveau", "min": 14 }
+              ]
+            }
+          },
+          {
+            "texte": "Quelque chose te tracasse ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-mouton-peut-en-cacher-un-autre", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 14 } }
+              ]
+            }
+          },
+          { "texte": "Tu ne t'assieds jamais ?", "vers": "bavardage-1" },
+          {
+            "texte": "Tu as le nez qui remue.",
+            "condition": { "type": "non", "condition": { "type": "zone-liberee", "zone": "pres-sales" } },
+            "vers": "bavardage-2"
+          },
+          { "texte": "(Partir à reculons, sans geste brusque.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Il s'arrête. Tout le troupeau s'arrête.) Bonjour. (Un long silence. Tous attendent la suite. Lui aussi.)",
+        "reponses": [
+          {
+            "texte": "Quelque chose te tracasse ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-mouton-peut-en-cacher-un-autre", "etat": "jamais" },
+                { "type": "niveau", "min": 14 }
+              ]
+            }
+          },
+          {
+            "texte": "Quelque chose te tracasse ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "un-mouton-peut-en-cacher-un-autre", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 14 } }
+              ]
+            }
+          },
+          { "texte": "Tu ne t'assieds jamais ?", "vers": "bavardage-1" },
+          {
+            "texte": "Tu as le nez qui remue.",
+            "condition": { "type": "non", "condition": { "type": "zone-liberee", "zone": "pres-sales" } },
+            "vers": "bavardage-2"
+          },
+          { "texte": "(Partir à reculons, sans geste brusque.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gilles-edelaine.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "laine-perdue-dix-de-retrouvees", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "pres-sales" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Hier soir, si. Et ce matin, j'ouvre les yeux… maille à l'endroit… et je vois le ciel. Tout le ciel.",
+        "reponses": [{ "texte": "Quelqu'un t'a pris ton toit ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Quelqu'un a tiré sur le fil. Il sort par la fenêtre, il descend la rue, il s'en va vers la mer. Moi, je ne peux pas le suivre : d'habitude, c'est lui qui me ramène.",
+        "reponses": [
+          {
+            "texte": "Je vais faire la pelote.",
+            "actions": [{ "type": "accepter-quete", "quete": "laine-perdue-dix-de-retrouvees" }]
+          },
+          { "texte": "Dormir avec vue sur le ciel, ça doit être joli." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 12, on en reparlera.",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Une maison, ça grandit. Un enfant, une grand-mère, un poêle… et hop, la cheminée dépasse des manches.",
+        "reponses": [{ "texte": "Et que fais-tu ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Je défais un rang, et je rallonge. Essaie donc avec des tuiles.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Enjamber le fil, et filer.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "La laine rétrécit. L'automne dernier, toute la rue sortait à quatre pattes.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Enjamber le fil, et filer.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Il n'y avait pas un toit, ici ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "laine-perdue-dix-de-retrouvees", "etat": "jamais" },
+                { "type": "niveau", "min": 12 }
+              ]
+            }
+          },
+          {
+            "texte": "Il n'y avait pas un toit, ici ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "laine-perdue-dix-de-retrouvees", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 12 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi tricoter des toits ?", "vers": "bavardage-1" },
+          { "texte": "Et quand il pleut ?", "vers": "bavardage-2" },
+          { "texte": "(Enjamber le fil, et filer.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "En attendant, je dors à la belle étoile. Elle est très belle. Elle est très froide.",
+        "reponses": [
+          { "texte": "Pourquoi tricoter des toits ?", "vers": "bavardage-1" },
+          { "texte": "Et quand il pleut ?", "vers": "bavardage-2" },
+          { "texte": "(Enjamber le fil, et filer.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Cette nuit, j'ai dormi trois mille mailles d'affilée. Et au réveil… maille à l'envers… mon toit avait encore grandi.",
+        "reponses": [
+          {
+            "texte": "Il n'y avait pas un toit, ici ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "laine-perdue-dix-de-retrouvees", "etat": "jamais" },
+                { "type": "niveau", "min": 12 }
+              ]
+            }
+          },
+          {
+            "texte": "Il n'y avait pas un toit, ici ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "laine-perdue-dix-de-retrouvees", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 12 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi tricoter des toits ?", "vers": "bavardage-1" },
+          { "texte": "Et quand il pleut ?", "vers": "bavardage-2" },
+          { "texte": "(Enjamber le fil, et filer.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Il tricote en marchant. Le fil part de sa manche et se perd au bout de la rue.) Ne marche pas dessus : c'est mon chemin du retour.",
+        "reponses": [
+          {
+            "texte": "Il n'y avait pas un toit, ici ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "laine-perdue-dix-de-retrouvees", "etat": "jamais" },
+                { "type": "niveau", "min": 12 }
+              ]
+            }
+          },
+          {
+            "texte": "Il n'y avait pas un toit, ici ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "laine-perdue-dix-de-retrouvees", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 12 } }
+              ]
+            }
+          },
+          { "texte": "Pourquoi tricoter des toits ?", "vers": "bavardage-1" },
+          { "texte": "Et quand il pleut ?", "vers": "bavardage-2" },
+          { "texte": "(Enjamber le fil, et filer.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flore-desel.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "jamais-deux-sans-trois", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "pres-sales" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Un tout petit. La Mouette a RI ! C'est la deuxième fois ! Et jamais deux sans trois. … Et un clin d'œil.",
+        "reponses": [{ "texte": "Elle va encore présenter ses excuses.", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "On l'excusera. Rapporte-moi trois Grains de folie : les Grains-de-Sel en ont chacun un, bien caché sous leurs conseils. Moi, je prépare la pâte.",
+        "reponses": [
+          {
+            "texte": "Trois grains, pas un de plus.",
+            "actions": [{ "type": "accepter-quete", "quete": "jamais-deux-sans-trois" }]
+          },
+          { "texte": "J'ai une réputation à tenir." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 16, on en reparlera.",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Un paquet, ça s'oublie au fond du placard. Une pincée, on y pense toute la journée.",
+        "reponses": [{ "texte": "Et un kilo, ça fait combien de pincées ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Neuf cent douze. J'ai compté, un jour de pluie. … Et une, pour arrondir.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Merci ! … Et un petit merci en plus." }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Tu as l'air de préparer un mauvais coup.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "jamais-deux-sans-trois", "etat": "jamais" },
+                { "type": "niveau", "min": 16 },
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tu as l'air de préparer un mauvais coup.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "jamais-deux-sans-trois", "etat": "jamais" },
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 16 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "pres-sales.etal" }] },
+          { "texte": "Tu ne vends rien par paquets ?", "vers": "bavardage-1" },
+          { "texte": "Merci ! … Et un petit merci en plus." }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Une tarte, trois grains, une Mouette. On y est presque. … Et un sourire en plus, pour t'encourager.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "pres-sales.etal" }] },
+          { "texte": "Tu ne vends rien par paquets ?", "vers": "bavardage-1" },
+          { "texte": "Merci ! … Et un petit merci en plus." }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "(La clochette du loup tinte au-dessus de la porte.) Elle ne sonne que pour les gens bien. … Et un grain : pour les gens très bien.",
+        "reponses": [
+          {
+            "texte": "Tu as l'air de préparer un mauvais coup.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "jamais-deux-sans-trois", "etat": "jamais" },
+                { "type": "niveau", "min": 16 },
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tu as l'air de préparer un mauvais coup.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "jamais-deux-sans-trois", "etat": "jamais" },
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 16 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "pres-sales.etal" }] },
+          { "texte": "Tu ne vends rien par paquets ?", "vers": "bavardage-1" },
+          { "texte": "Merci ! … Et un petit merci en plus." }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Bonjour ! … Et un tout petit bonjour en plus, pour la route.",
+        "reponses": [
+          {
+            "texte": "Tu as l'air de préparer un mauvais coup.",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "jamais-deux-sans-trois", "etat": "jamais" },
+                { "type": "niveau", "min": 16 },
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tu as l'air de préparer un mauvais coup.",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "jamais-deux-sans-trois", "etat": "jamais" },
+                { "type": "quete", "quete": "revenons-a-nos-moutons", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 16 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "pres-sales.etal" }] },
+          { "texte": "Tu ne vends rien par paquets ?", "vers": "bavardage-1" },
+          { "texte": "Merci ! … Et un petit merci en plus." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sam-endort.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "le-compte-est-mouton", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "pres-sales" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Jamais. Quarante, quarante et un, quarante-d… (Il dort. Il se réveille.) …eux. Toujours au même. Après lui, je ne sais pas. Il y en a peut-être mille.",
+        "reponses": [{ "texte": "Et si je comptais la suite ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "La file fait trois prés de long. Demande-leur leurs noms : un numéro, ce n'est pas poli. Et bouche-toi une oreille devant le quarante-deuxième. Il murmure.",
+        "reponses": [
+          {
+            "texte": "Je garde les yeux ouverts, promis.",
+            "actions": [{ "type": "accepter-quete", "quete": "le-compte-est-mouton" }]
+          },
+          { "texte": "Rien que d'en parler, j'ai sommeil." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 11, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Pour les autres. Eux, ils ferment les yeux. Moi, je fais passer les bêtes. C'est un métier de l'ombre. … De l'ombre tiède.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Bâiller. C'est trop tard, de toute façon.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Ne tape pas les moutons : chacun que tu fr… (Il bâille.) …appes, c'est un repas que tu lui gardes. Lis les étiquettes. Un vrai mouton n'a pas de prix.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Bâiller. C'est trop tard, de toute façon.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Tu vas toujours jusqu'au dernier ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-compte-est-mouton", "etat": "jamais" },
+                { "type": "niveau", "min": 11 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu vas toujours jusqu'au dernier ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-compte-est-mouton", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 11 } }
+              ]
+            }
+          },
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "pres-sales.guichet" }] },
+          { "texte": "Pourquoi comptes-tu les moutons ?", "vers": "bavardage-1" },
+          { "texte": "Un conseil, avant que j'entre ?", "vers": "bavardage-2" },
+          { "texte": "(Bâiller. C'est trop tard, de toute façon.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "J'en suis à quarante et un. Je t'attends pour la suite.",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "pres-sales.guichet" }] },
+          { "texte": "Pourquoi comptes-tu les moutons ?", "vers": "bavardage-1" },
+          { "texte": "Un conseil, avant que j'entre ?", "vers": "bavardage-2" },
+          { "texte": "(Bâiller. C'est trop tard, de toute façon.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "J'ai compté cinq. J'ai dormi. J'ai rêvé que je comptais cinq. Et je n'ai pas bâillé une seule f… (Il bâille.) …ois. Presque.",
+        "reponses": [
+          {
+            "texte": "Tu vas toujours jusqu'au dernier ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-compte-est-mouton", "etat": "jamais" },
+                { "type": "niveau", "min": 11 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu vas toujours jusqu'au dernier ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-compte-est-mouton", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 11 } }
+              ]
+            }
+          },
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "pres-sales.guichet" }] },
+          { "texte": "Pourquoi comptes-tu les moutons ?", "vers": "bavardage-1" },
+          { "texte": "Un conseil, avant que j'entre ?", "vers": "bavardage-2" },
+          { "texte": "(Bâiller. C'est trop tard, de toute façon.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "B… (Il bâille. La marée s'arrête pour le regarder, puis elle bâille à son tour.) …onsoir. C'est le matin ? Alors, bonsoir quand même.",
+        "reponses": [
+          {
+            "texte": "Tu vas toujours jusqu'au dernier ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-compte-est-mouton", "etat": "jamais" },
+                { "type": "niveau", "min": 11 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu vas toujours jusqu'au dernier ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-compte-est-mouton", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 11 } }
+              ]
+            }
+          },
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "pres-sales.guichet" }] },
+          { "texte": "Pourquoi comptes-tu les moutons ?", "vers": "bavardage-1" },
+          { "texte": "Un conseil, avant que j'entre ?", "vers": "bavardage-2" },
+          { "texte": "(Bâiller. C'est trop tard, de toute façon.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compagnon-du-tour-pres-sales.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Il avance à quatre pattes, le nez dans l'herbe, avec beaucoup de méthode, et à reculons.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      }
+    ]
+  },
+  {
+    "id": "quarante-deuxieme.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Il s'approche tout près de ton oreille.) Tu as bien travaillé, aujourd'hui.",
+        "reponses": [{ "texte": "(Repartir, les épaules deux crans plus bas.)" }]
+      }
+    ]
+  },
+  {
+    "id": "dernier-de-la-file.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "(Il s'écarte pour te laisser passer.)", "reponses": [{ "texte": "À bientôt !" }] }]
+  },
+  {
+    "id": "aigrette-frileuse.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [{ "id": "accueil", "texte": "(Elle renifle avec beaucoup d'élégance.)", "reponses": [{ "texte": "Je file." }] }]
+  },
+  {
+    "id": "un-mouton.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Bêêê. (Un temps.) C'était bien, ou je recommence ?",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      }
+    ]
+  },
+  {
+    "id": "un-mouton-comme-les-autres.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Une averse passe. Tout le troupeau lève la tête vers le ciel. Personne ne se tourne vers lui.) … Bêêê. (C'est un très grand « bêêê ».)",
+        "reponses": [{ "texte": "Je file." }]
+      }
+    ]
+  }
+]

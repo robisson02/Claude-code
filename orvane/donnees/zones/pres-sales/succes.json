@@ -1,0 +1,90 @@
+[
+  {
+    "id": "pres-sales.liberee",
+    "nom": "Tel est pris qui croyait tondre",
+    "categorie": "monde",
+    "texte": "Libère la zone « Les Prés-Salés ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "pres-sales" }
+  },
+  {
+    "id": "pres-sales.bestiaire",
+    "nom": "Bêtes à manger du foin",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « Les Prés-Salés », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "bouc-emissaire",
+        "sali-corne",
+        "grain-de-sel",
+        "aigrette-douce",
+        "berger-allume",
+        "mouton-a-cinq-pattes",
+        "vivaloup"
+      ]
+    }
+  },
+  {
+    "id": "pres-sales.defi-1",
+    "nom": "Il y a loup sous laine",
+    "categorie": "donjon",
+    "texte": "Démasquer le Vivaloup du premier coup, sans frapper un seul vrai mouton.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "bergerie-superette", "defi": "il-y-a-loup-sous-laine" }
+  },
+  {
+    "id": "pres-sales.defi-2",
+    "nom": "Vite tondu",
+    "categorie": "donjon",
+    "texte": "Vaincre le Vivaloup en neuf manches au plus.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "bergerie-superette", "defi": "vite-tondu" }
+  },
+  {
+    "id": "pres-sales.defi-3",
+    "nom": "Sans prendre une seule corne",
+    "categorie": "donjon",
+    "texte": "Gagner en laissant debout les deux Sali-cornes qu'il appelle.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "bergerie-superette", "defi": "sans-prendre-une-seule-corne" }
+  },
+  {
+    "id": "pres-sales.cartes",
+    "nom": "Y regarder de plus prés",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Les Prés-Salés ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "pres-sales.pre-cipice",
+        "pres-sales.saline-d-attente",
+        "pres-sales.vases-communicantes",
+        "pres-sales.laisse-de-mer",
+        "pres-sales.bele-ile-en-pres",
+        "pres-sales.pre-ambule",
+        "pres-sales.sel-dorado",
+        "pres-sales.pre-historique",
+        "pres-sales.pre-dateur"
+      ]
+    }
+  },
+  {
+    "id": "pres-sales.panoplie",
+    "nom": "En laine et en os",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Pré-Salé.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-du-pre-sale" }
+  },
+  {
+    "id": "pres-sales.chapitre",
+    "nom": "Tout le monde au bercail",
+    "categorie": "quete",
+    "texte": "Termine « Revenons à nos moutons ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "revenons-a-nos-moutons" }
+  }
+]

@@ -339,7 +339,7 @@
     "type": "consommable",
     "niveau": 77,
     "prix": 90,
-    "icone": { "forme": "pain-de-route", "couleurs": ["#6F8F3C", "#F3DFC6"] },
+    "icone": { "forme": "pain-de-route", "couleurs": ["#F3DFC6", "#F3E0BE"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 129 }], "parCombat": 3 }
   },
   {
@@ -359,7 +359,7 @@
     "type": "consommable",
     "niveau": 81,
     "prix": 310,
-    "icone": { "forme": "tarte", "couleurs": ["#6F8F3C", "#F3DFC6"] },
+    "icone": { "forme": "tarte", "couleurs": ["#F3DFC6", "#F3E0BE"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "coupDeMaitre", "valeur": 5, "minutes": 12 }] }
   },
   {

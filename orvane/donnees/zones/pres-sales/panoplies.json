@@ -1,0 +1,29 @@
+[
+  {
+    "id": "panoplie-du-pre-sale",
+    "nom": "Panoplie du Pré-Salé",
+    "niveau": 19,
+    "pieces": [
+      "suroit-disant",
+      "tablier-laine-de-rien",
+      "cloche-du-merite",
+      "agneau-de-fiancailles",
+      "ceinture-de-sel-curite",
+      "bottes-de-foin"
+    ],
+    "bonus": {
+      "2": { "E": 5, "remontant": 1 },
+      "3": { "E": 9, "remontant": 2 },
+      "4": { "E": 14, "remontant": 3 },
+      "5": { "E": 18, "remontant": 5 },
+      "6": { "E": 23, "remontant": 6 }
+    }
+  },
+  {
+    "id": "panoplie-a-pas-de-loup",
+    "nom": "Panoplie à Pas de Loup",
+    "niveau": 19,
+    "pieces": ["toque-tete-de-loup", "cape-en-mouton-retourne", "medaille-du-loup-blanc", "couteau-faim-de-loup"],
+    "bonus": { "2": { "T": 6, "fauxFuyant": 1 }, "3": { "T": 12, "fauxFuyant": 2 }, "4": { "T": 18, "fauxFuyant": 3 } }
+  }
+]

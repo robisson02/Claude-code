@@ -46,7 +46,7 @@
       }
     ],
     "recompenses": {
-      "xp": 28250,
+      "xp": 56550,
       "ble": 1800,
       "choix": [{ "objet": "fou-lard", "n": 1 }, { "objet": "rondelle-d-honneur", "n": 1 }, { "objet": "jambonnieres", "n": 1 }]
     },
@@ -75,7 +75,7 @@
         "dialogue": "un-chat-dans-la-gorge.e2"
       }
     ],
-    "recompenses": { "xp": 7700, "ble": 485, "objets": [{ "objet": "pain-de-mie-di-pile", "n": 3 }] }
+    "recompenses": { "xp": 15400, "ble": 485, "objets": [{ "objet": "pain-de-mie-di-pile", "n": 3 }] }
   },
   {
     "id": "le-lard-de-la-fugue",
@@ -108,7 +108,7 @@
         "dialogue": "le-lard-de-la-fugue.e3"
       }
     ],
-    "recompenses": { "xp": 7700, "ble": 480, "objets": [{ "objet": "soupe-a-l-echo", "n": 2 }] }
+    "recompenses": { "xp": 15400, "ble": 480, "objets": [{ "objet": "soupe-a-l-echo", "n": 2 }] }
   },
   {
     "id": "couper-les-ponts",
@@ -139,7 +139,7 @@
         "dialogue": "couper-les-ponts.e3"
       }
     ],
-    "recompenses": { "xp": 7700, "ble": 475, "objets": [{ "objet": "petit-sale-aux-lentilles-de-vue", "n": 2 }] }
+    "recompenses": { "xp": 15400, "ble": 475, "objets": [{ "objet": "petit-sale-aux-lentilles-de-vue", "n": 2 }] }
   },
   {
     "id": "le-bon-la-brute-et-le-friand",
@@ -165,7 +165,7 @@
       }
     ],
     "recompenses": {
-      "xp": 7700,
+      "xp": 15400,
       "ble": 475,
       "objets": [{ "objet": "pain-de-mie-di-pile", "n": 3 }],
       "titre": "Adjoint du chairif"

@@ -1,0 +1,225 @@
+[
+  {
+    "id": "recette.cle-des-champs",
+    "metier": "outilleur",
+    "niveau": 95,
+    "objet": "cle-des-champs",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "petale-de-chou-fleur", "n": 2 },
+      { "objet": "cressondo", "n": 2 }
+    ],
+    "xp": 126
+  },
+  {
+    "id": "recette.chapeau-feuille-de-chou",
+    "metier": "couturier",
+    "niveau": 95,
+    "objet": "chapeau-feuille-de-chou",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ticket-de-navette", "n": 4 },
+      { "objet": "feuille-roussie", "n": 2 },
+      { "objet": "lentilles-a-perte-de-vue", "n": 4 },
+      { "objet": "toile-ciree", "n": 2 }
+    ],
+    "xp": 147
+  },
+  {
+    "id": "recette.pelure-d-oignon",
+    "metier": "couturier",
+    "niveau": 96,
+    "objet": "pelure-d-oignon",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "bandeau-a-carreaux", "n": 3 },
+      { "objet": "pepin-de-crapotiron", "n": 2 },
+      { "objet": "riz-gole", "n": 4 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "poil-de-la-bete", "n": 1 },
+      { "objet": "osier-au-garde-a-vous", "n": 2 }
+    ],
+    "xp": 191
+  },
+  {
+    "id": "recette.coeur-d-artichaut",
+    "metier": "orfevre",
+    "niveau": 94,
+    "objet": "coeur-d-artichaut",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "petale-de-chou-fleur", "n": 3 },
+      { "objet": "ticket-de-navette", "n": 2 },
+      { "objet": "cressondo", "n": 4 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 146
+  },
+  {
+    "id": "recette.bague-au-petit-pois",
+    "metier": "orfevre",
+    "niveau": 93,
+    "objet": "bague-au-petit-pois",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "feuille-roussie", "n": 4 },
+      { "objet": "bandeau-a-carreaux", "n": 2 },
+      { "objet": "cressondo", "n": 2 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 144
+  },
+  {
+    "id": "recette.ceinture-maraichere",
+    "metier": "sabotier",
+    "niveau": 92,
+    "objet": "ceinture-maraichere",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "pepin-de-crapotiron", "n": 3 },
+      { "objet": "petale-de-chou-fleur", "n": 2 },
+      { "objet": "lentilles-a-perte-de-vue", "n": 2 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 143
+  },
+  {
+    "id": "recette.bottes-en-caout-chou",
+    "metier": "sabotier",
+    "niveau": 91,
+    "objet": "bottes-en-caout-chou",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ticket-de-navette", "n": 4 },
+      { "objet": "feuille-roussie", "n": 2 },
+      { "objet": "cressondo", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 141
+  },
+  {
+    "id": "recette.casquagette",
+    "metier": "couturier",
+    "niveau": 96,
+    "objet": "casquagette",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "sueur-froide", "n": 2 },
+      { "objet": "bandeau-a-carreaux", "n": 4 },
+      { "objet": "poil-de-la-bete", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "etiquette-decollee", "n": 2 }
+    ],
+    "xp": 170
+  },
+  {
+    "id": "recette.veste-d-homme-de-paille",
+    "metier": "couturier",
+    "niveau": 96,
+    "objet": "veste-d-homme-de-paille",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "sueur-froide", "n": 2 },
+      { "objet": "pepin-de-crapotiron", "n": 4 },
+      { "objet": "poil-de-la-bete", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "film-etirable", "n": 2 }
+    ],
+    "xp": 170
+  },
+  {
+    "id": "recette.frousse-de-secours",
+    "metier": "orfevre",
+    "niveau": 96,
+    "objet": "frousse-de-secours",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "sueur-froide", "n": 2 },
+      { "objet": "petale-de-chou-fleur", "n": 3 },
+      { "objet": "poil-de-la-bete", "n": 1 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 },
+      { "objet": "carton-plat", "n": 2 }
+    ],
+    "xp": 170
+  },
+  {
+    "id": "recette.fausse-frayeur",
+    "metier": "outilleur",
+    "niveau": 96,
+    "objet": "fausse-frayeur",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "sueur-froide", "n": 2 },
+      { "objet": "ticket-de-navette", "n": 3 },
+      { "objet": "poil-de-la-bete", "n": 1 },
+      { "objet": "feuille-d-etain", "n": 2 },
+      { "objet": "jeton-de-chariot", "n": 2 }
+    ],
+    "xp": 170
+  },
+  {
+    "id": "recette.pain-perdu-de-vue",
+    "metier": "cuisinier",
+    "niveau": 91,
+    "objet": "pain-perdu-de-vue",
+    "quantite": 4,
+    "ingredients": [{ "objet": "epeautre-tetu", "n": 3 }, { "objet": "cressondo", "n": 2 }, { "objet": "feuille-roussie", "n": 1 }],
+    "xp": 121
+  },
+  {
+    "id": "recette.soupe-de-poireau-en-retard",
+    "metier": "cuisinier",
+    "niveau": 93,
+    "objet": "soupe-de-poireau-en-retard",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "cressondo", "n": 3 },
+      { "objet": "cepe-chapeaute", "n": 2 },
+      { "objet": "bandeau-a-carreaux", "n": 1 }
+    ],
+    "xp": 124
+  },
+  {
+    "id": "recette.petits-farcis-et-attrapes",
+    "metier": "cuisinier",
+    "niveau": 95,
+    "objet": "petits-farcis-et-attrapes",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "cressondo", "n": 3 },
+      { "objet": "pepin-de-crapotiron", "n": 2 },
+      { "objet": "epeautre-tetu", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 147
+  },
+  {
+    "id": "recette.spatule-a-l-aveuglette",
+    "metier": "outilleur",
+    "niveau": 92,
+    "objet": "spatule-a-l-aveuglette",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "petale-de-chou-fleur", "n": 3 },
+      { "objet": "cressondo", "n": 3 },
+      { "objet": "feuille-d-etain", "n": 1 },
+      { "objet": "ticket-de-navette", "n": 1 }
+    ],
+    "xp": 143
+  },
+  {
+    "id": "recette.toque-en-sursaut",
+    "metier": "couturier",
+    "niveau": 94,
+    "objet": "toque-en-sursaut",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "feuille-roussie", "n": 2 },
+      { "objet": "riz-gole", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "bandeau-a-carreaux", "n": 1 }
+    ],
+    "xp": 146
+  }
+]

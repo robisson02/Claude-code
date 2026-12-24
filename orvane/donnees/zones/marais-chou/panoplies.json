@@ -1,0 +1,29 @@
+[
+  {
+    "id": "panoplie-du-maraichic",
+    "nom": "Panoplie du Maraîchic",
+    "niveau": 96,
+    "pieces": [
+      "chapeau-feuille-de-chou",
+      "pelure-d-oignon",
+      "coeur-d-artichaut",
+      "bague-au-petit-pois",
+      "ceinture-maraichere",
+      "bottes-en-caout-chou"
+    ],
+    "bonus": {
+      "2": { "T": 9, "victuailles": 23 },
+      "3": { "T": 18, "victuailles": 46 },
+      "4": { "T": 27, "victuailles": 69 },
+      "5": { "T": 37, "victuailles": 92 },
+      "6": { "T": 46, "victuailles": 115, "pas": 1 }
+    }
+  },
+  {
+    "id": "panoplie-de-la-peur-bleue",
+    "nom": "Panoplie de la Peur-Bleue",
+    "niveau": 96,
+    "pieces": ["casquagette", "veste-d-homme-de-paille", "frousse-de-secours", "fausse-frayeur"],
+    "bonus": { "2": { "S": 5, "levure": 1 }, "3": { "S": 9, "levure": 2 }, "4": { "S": 14, "levure": 3, "cm": 1 } }
+  }
+]

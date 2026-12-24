@@ -1,6 +1,6 @@
 // PNJ, dialogues, quêtes, boutiques, succès : tout ce qui se dit mène quelque part, et chaque quête peut se finir.
 import type { ActionDialogue, ObjectifDef, QueteDef } from '../../src/types/contenu';
-import { BLE, T, XP } from '../courbes';
+import { BLE, NIVEAU, XP } from '../courbes';
 import { dessinsDePersonnages } from '../lib/casting';
 import { satisfaire } from './conditions';
 import { champ, fourchetteDeZone, ref, verifierNiveau, zoneAVenir, type Contexte, type Entree } from './contenu';
@@ -219,7 +219,7 @@ function objectif(x: Contexte, o: Obtention, e: Entree<QueteDef>, b: ObjectifDef
 }
 
 /** Toute l'XP qu'il faut pour monter les niveaux d'une zone. Les quêtes en donnent environ 40 % (BIBLE §2) : 22 % le chapitre, 6 % chaque quête secondaire. */
-export const xpDeZone = ([bas, haut]: readonly [number, number]): number => { let s = 0; for (let n = bas; n <= haut; n++) s += T(n) * XP(n); return s; };
+export const xpDeZone = ([bas, haut]: readonly [number, number]): number => { let s = 0; for (let n = bas; n <= haut; n++) s += NIVEAU(n); return s; };
 export const PART_QUETE = { principale: 0.22, secondaire: 0.06 };
 
 /** Une quête de zone rapporte une part de la zone ; les autres, de 2 à 15 monstres de son niveau. */
@@ -230,7 +230,7 @@ function recompenses(x: Contexte, e: Entree<QueteDef>): void {
   if (!xp && q.type !== 'didacticiel') r.avertir('quete', champ(l, 'xp'), 'aucune XP', `Environ ${Math.round(XP(q.niveau) * visee)} (${visee.toFixed(1)} monstres de niveau ${q.niveau}).`);
   else if (combats > haut * 2) r.faute('quete', champ(l, 'xp'), `${xp} XP : autant que ${Math.round(combats)} monstres`, `Environ ${Math.round(XP(q.niveau) * visee)}, ${Math.round(XP(q.niveau) * haut)} au plus.`);
   else if (combats > haut || (combats < bas && q.type !== 'didacticiel')) r.avertir('quete', champ(l, 'xp'), `${xp} XP : autant que ${combats.toFixed(1)} monstre(s) de niveau ${q.niveau}`, `Environ ${Math.round(XP(q.niveau) * visee)}.`);
-  if (bles > haut * 4) r.avertir('quete', champ(l, 'ble'), `${ble} Blé : autant que ${Math.round(bles)} monstres`, `${Math.round(BLE(q.niveau) * haut)} au plus.`);
+  if (bles > haut * 2) r.avertir('quete', champ(l, 'ble'), `${ble} Blé : autant que ${Math.round(bles)} monstres`, `${Math.round(BLE(q.niveau) * haut)} au plus.`);
   for (const [k, lots] of [['objets', objets], ['choix', choix]] as const) lots.forEach((p, i) => {
     const d = ref(x, c.objets, p.objet, champ(l, `${k}[${i}]`), 'la récompense');
     if (d?.sain && e.zone !== 'communs' && d.def.niveau > q.niveau + 10) r.avertir('niveau', champ(l, `${k}[${i}]`), `« ${d.def.nom} » est de niveau ${d.def.niveau}, la quête de niveau ${q.niveau}`, 'Donne quelque chose qui serve tout de suite.');

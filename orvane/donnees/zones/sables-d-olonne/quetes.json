@@ -40,7 +40,7 @@
       }
     ],
     "recompenses": {
-      "xp": 3100,
+      "xp": 6200,
       "ble": 265,
       "choix": [
         { "objet": "cheche-midi", "n": 1 },
@@ -79,7 +79,7 @@
         "dialogue": "qui-a-croque-le-nez-du-sphinx.e3"
       }
     ],
-    "recompenses": { "xp": 845, "ble": 72, "objets": [{ "objet": "sand-wich", "n": 3 }] }
+    "recompenses": { "xp": 1700, "ble": 72, "objets": [{ "objet": "sand-wich", "n": 3 }] }
   },
   {
     "id": "raconte-moi-des-salades",
@@ -98,7 +98,7 @@
         "dialogue": "raconte-moi-des-salades.e1"
       }
     ],
-    "recompenses": { "xp": 845, "ble": 70, "objets": [{ "objet": "harira-bien-qui-rira-le-dernier", "n": 2 }] }
+    "recompenses": { "xp": 1700, "ble": 70, "objets": [{ "objet": "harira-bien-qui-rira-le-dernier", "n": 2 }] }
   },
   {
     "id": "ali-baba-et-les-quarante-valeurs",
@@ -117,6 +117,6 @@
         "dialogue": "ali-baba-et-les-quarante-valeurs.e1"
       }
     ],
-    "recompenses": { "xp": 845, "ble": 69, "objets": [{ "objet": "couscous-toujours", "n": 2 }] }
+    "recompenses": { "xp": 1700, "ble": 69, "objets": [{ "objet": "couscous-toujours", "n": 2 }] }
   }
 ]

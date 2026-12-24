@@ -1,0 +1,90 @@
+[
+  {
+    "id": "marais-chou.liberee",
+    "nom": "On a un clocher !",
+    "categorie": "monde",
+    "texte": "Libère la zone « Le Marais-Chou ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "marais-chou" }
+  },
+  {
+    "id": "marais-chou.bestiaire",
+    "nom": "Cinq fruits et légumes",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « Le Marais-Chou », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "chou-fleur",
+        "navet-tueur",
+        "artichaut-chaud",
+        "brocolin-maillard",
+        "crapotiron",
+        "bete-rave",
+        "grande-frayeur"
+      ]
+    }
+  },
+  {
+    "id": "marais-chou.defi-1",
+    "nom": "Éclaircies en fin de journée",
+    "categorie": "donjon",
+    "texte": "Dissiper la brume trois fois à la Flambée dans le même combat.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "potager-brumise", "defi": "eclaircies-en-fin-de-journee" }
+  },
+  {
+    "id": "marais-chou.defi-2",
+    "nom": "Retourner sa veste",
+    "categorie": "donjon",
+    "texte": "Gagner avec deux légumes du marais passés du bon côté.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "potager-brumise", "defi": "retourner-sa-veste" }
+  },
+  {
+    "id": "marais-chou.defi-3",
+    "nom": "Même pas peur",
+    "categorie": "donjon",
+    "texte": "Ne jamais reculer devant son cri, pas même d'une case.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "potager-brumise", "defi": "meme-pas-peur" }
+  },
+  {
+    "id": "marais-chou.cartes",
+    "nom": "Dans les choux",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Le Marais-Chou ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "marais-chou.legubrumes",
+        "marais-chou.carottes-sont-cuites",
+        "marais-chou.chou-lossal",
+        "marais-chou.plates-bandes",
+        "marais-chou.brumexelles",
+        "marais-chou.grande-chou-rave",
+        "marais-chou.marecageot",
+        "marais-chou.chou-route",
+        "marais-chou.embarcad-herbes"
+      ]
+    }
+  },
+  {
+    "id": "marais-chou.panoplie",
+    "nom": "Maraîchic et choc",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Maraîchic.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-du-maraichic" }
+  },
+  {
+    "id": "marais-chou.chapitre",
+    "nom": "Qui sème le bouh",
+    "categorie": "quete",
+    "texte": "Termine « Plus de peur que de mâche ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "plus-de-peur-que-de-mache" }
+  }
+]

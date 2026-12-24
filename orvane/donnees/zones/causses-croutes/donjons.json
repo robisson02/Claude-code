@@ -19,8 +19,16 @@
         "groupes": [
           ["bonsai-de-reduction", "dur-a-cuire"],
           ["bonsai-de-reduction", "dur-a-cuire", "panier-moyen-age", "dur-a-cuire"],
-          ["bonsai-de-reduction", "dur-a-cuire", "panier-moyen-age", "dur-a-cuire", "panier-moyen-age"],
-          ["bonsai-de-reduction", "dur-a-cuire", "panier-moyen-age", "dur-a-cuire", "panier-moyen-age"]
+          ["bonsai-de-reduction", "dur-a-cuire", "panier-moyen-age", "dur-a-cuire", "panier-moyen-age", "grillon-pain"],
+          [
+            "bonsai-de-reduction",
+            "dur-a-cuire",
+            "panier-moyen-age",
+            "dur-a-cuire",
+            "panier-moyen-age",
+            "grillon-pain",
+            "herisson-saucisson"
+          ]
         ]
       },
       {
@@ -33,10 +41,18 @@
           "texte": "Tout doit disparaître. Les étagères sont parties, les murs suivent, et le plancher réfléchit."
         },
         "groupes": [
-          ["panier-moyen-age", "fougasse-fugace", "grillon-pain"],
-          ["panier-moyen-age", "fougasse-fugace", "grillon-pain", "herisson-saucisson"],
-          ["panier-moyen-age", "fougasse-fugace", "grillon-pain", "herisson-saucisson", "panier-moyen-age"],
-          ["panier-moyen-age", "fougasse-fugace", "grillon-pain", "herisson-saucisson", "panier-moyen-age", "brebis-cuit"]
+          ["panier-moyen-age", "brebis-cuit"],
+          ["panier-moyen-age", "brebis-cuit", "brebis-cuit", "dur-a-cuire"],
+          ["panier-moyen-age", "brebis-cuit", "brebis-cuit", "dur-a-cuire", "bonsai-de-reduction", "herisson-saucisson"],
+          [
+            "panier-moyen-age",
+            "brebis-cuit",
+            "brebis-cuit",
+            "dur-a-cuire",
+            "bonsai-de-reduction",
+            "herisson-saucisson",
+            "fougasse-fugace"
+          ]
         ]
       },
       {
@@ -49,17 +65,17 @@
           "texte": "Des queues partout. Les unes attendent leur tour, les autres attendent leur lézard."
         },
         "groupes": [
-          ["prix-barrage", "herisson-saucisson", "grillon-pain"],
-          ["prix-barrage", "herisson-saucisson", "grillon-pain", "dur-a-cuire", "grillon-pain"],
-          ["prix-barrage", "herisson-saucisson", "grillon-pain", "dur-a-cuire", "grillon-pain", "fougasse-fugace"],
+          ["prix-barrage", "fougasse-fugace"],
+          ["prix-barrage", "fougasse-fugace", "herisson-saucisson", "grillon-pain"],
+          ["prix-barrage", "fougasse-fugace", "herisson-saucisson", "grillon-pain", "panier-moyen-age", "panier-moyen-age"],
           [
             "prix-barrage",
+            "fougasse-fugace",
             "herisson-saucisson",
             "grillon-pain",
-            "dur-a-cuire",
-            "grillon-pain",
-            "fougasse-fugace",
-            "bonsai-de-reduction"
+            "panier-moyen-age",
+            "panier-moyen-age",
+            "grillon-pain"
           ]
         ]
       }

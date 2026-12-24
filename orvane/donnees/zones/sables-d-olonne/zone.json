@@ -120,28 +120,40 @@
   "monstres": ["chameau-mille", "scorpi-oignon", "cara-vanille", "scarabeignet", "sucricate"],
   "rares": ["pharaoignon"],
   "groupes": [
-    { "composition": ["scorpi-oignon", "cara-vanille", "sucricate"], "poids": 3 },
-    { "composition": ["chameau-mille", "scarabeignet"], "poids": 3 },
     { "composition": ["chameau-mille", "scorpi-oignon", "sucricate"], "poids": 3 },
     { "composition": ["cara-vanille", "scarabeignet"], "poids": 3 },
-    { "composition": ["chameau-mille", "sucricate", "sucricate"], "poids": 3 },
-    { "composition": ["scorpi-oignon", "cara-vanille"], "poids": 3 },
-    { "composition": ["chameau-mille", "scarabeignet", "scarabeignet"], "poids": 3, "brigadeMin": 2 },
-    { "composition": ["scorpi-oignon", "scorpi-oignon", "cara-vanille", "sucricate"], "poids": 3, "brigadeMin": 2 },
-    { "composition": ["chameau-mille", "scorpi-oignon", "cara-vanille", "scarabeignet"], "poids": 3, "brigadeMin": 2 },
-    { "composition": ["chameau-mille", "cara-vanille", "scarabeignet", "scarabeignet", "sucricate"], "poids": 3, "brigadeMin": 3 },
+    { "composition": ["scorpi-oignon", "cara-vanille", "sucricate"], "poids": 3 },
+    { "composition": ["chameau-mille", "scarabeignet"], "poids": 3 },
+    { "composition": ["chameau-mille", "scorpi-oignon", "cara-vanille"], "poids": 3 },
+    { "composition": ["scorpi-oignon", "sucricate", "sucricate"], "poids": 3 },
+    { "composition": ["chameau-mille", "cara-vanille", "scarabeignet", "scarabeignet", "sucricate"], "poids": 3, "brigadeMin": 2 },
     {
-      "composition": ["chameau-mille", "chameau-mille", "scorpi-oignon", "cara-vanille", "sucricate"],
+      "composition": ["chameau-mille", "scorpi-oignon", "scorpi-oignon", "cara-vanille", "scarabeignet"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["chameau-mille", "cara-vanille", "cara-vanille", "cara-vanille", "scarabeignet"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["chameau-mille", "scorpi-oignon", "scarabeignet", "sucricate", "sucricate", "sucricate"],
       "poids": 3,
       "brigadeMin": 3
     },
     {
-      "composition": ["scorpi-oignon", "cara-vanille", "cara-vanille", "scarabeignet", "scarabeignet", "sucricate"],
+      "composition": ["chameau-mille", "scorpi-oignon", "scarabeignet", "scarabeignet", "scarabeignet"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["chameau-mille", "chameau-mille", "chameau-mille", "scorpi-oignon", "scorpi-oignon", "cara-vanille"],
       "poids": 3,
       "brigadeMin": 4
     },
     {
-      "composition": ["chameau-mille", "scorpi-oignon", "scorpi-oignon", "scarabeignet", "sucricate", "sucricate"],
+      "composition": ["scarabeignet", "scarabeignet", "sucricate", "sucricate", "sucricate", "sucricate"],
       "poids": 3,
       "brigadeMin": 4
     }

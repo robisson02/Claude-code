@@ -1,0 +1,24 @@
+{
+  "boss": {
+    "element": "S", "faible": "F", "famille": "epouvantail", "victuailles": 4.8, "degats": 2.3, "cm": 9, "pas": 6, "ouverture": 3, "rideau": 1, "fauxFuyant": 1.5,
+    "conservation": { "S": 15, "F": -10 },
+    "texte": "Trois mètres de paille, de fanes et de boutons dépareillés. Il fait peur aux corbeaux, aux choux et aux adultes, mais il a horreur du noir.",
+    "repliques": ["Je n'ai pas bougé. Retourne-toi.", "La brume, c'est bon pour le teint des salades.", "Bouh. Pardon. BOUH !"],
+    "sorts": [
+      "Coup de manche | 3 cm : degats 1.1 | Il a le bras long, et un râteau au bout.",
+      "Corbeau d'astreinte | 3 cm, 2-6, 2 par tour : degats 0.8 | Il n'effraie pas les corbeaux : il les embauche.",
+      "Frisson du potager | 2 cm, 1-4, relance 3 : retire 1 cm + ramolli 2t | Quelque chose te passe dans le dos. C'était une feuille. Sûrement une feuille."
+    ],
+    "gardes": [["navet-tueur", [0, 1, 1, 2]], ["crapotiron", [0, 0, 1, 1]]],
+    "phases": [
+      ["Un, deux, trois, potiron", "Il fait clair. Il ne bouge pas. Pour l'instant.", "Une manche sur deux, la brume tombe et il chasse. Un sort Flambée ou une lanterne rallumée la dissipe : il se fige, et prend plus de dégâts."],
+      ["Pleine brume", "Il a perdu la moitié de sa paille, et toute sa patience !", "Son cri porte une case plus loin. Éloigne-toi de lui avant la fin de la manche claire, ou bouche-toi les oreilles pour 1 CM."]
+    ],
+    "conseils": [
+      "Finis tes manches claires près d'une lanterne : quand la brume tombe, tu n'as plus qu'à la rallumer.",
+      "Figé, il prend 30 % de dégâts en plus : dissipe la brume d'abord, garde tes gros sorts pour après.",
+      "Un légume à la moitié de ses Victuailles se laisse apaiser à côté de toi. Un Légumancien y arrive à quatre cases."
+    ],
+    "defis": ["mecanique eclaircies", "mecanique retourner-sa-veste", "mecanique meme-pas-peur"]
+  }
+}

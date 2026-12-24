@@ -1,0 +1,180 @@
+{
+  "id": "marais-chou",
+  "nom": "Le Marais-Chou",
+  "sousTitre": "Des potagers qui flottent, une brume qui crie, et des légumes très bien élevés",
+  "niveaux": [90, 96],
+  "bloc": [0, -2],
+  "biome": {
+    "palette": {
+      "dominante": "#5F8F5A",
+      "appui": "#3C3A2A",
+      "accent": "#7A4F8F",
+      "ciel": ["#A9BFB4", "#E9E8CE"],
+      "ombre": "#23302A"
+    },
+    "sols": {
+      "base": "marais-chou-persil",
+      "secondaires": ["marais-chou-terreau"],
+      "chemin": "marais-chou-poireaux",
+      "eau": "marais-chou-canal"
+    },
+    "flancs": "marais-chou-terreau",
+    "decors": [
+      { "id": "marais-chou-saule-meuniere", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
+      { "id": "marais-chou-mon-p-tit-chou", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.3 },
+      { "id": "marais-chou-poiroseaux", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.8 },
+      { "id": "marais-chou-nenufarci", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.35 },
+      { "id": "marais-chou-fans-de-carottes", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.5 },
+      { "id": "marais-chou-chou-miere", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.5 },
+      { "id": "marais-chou-barquette", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.4 },
+      { "id": "marais-chou-grille-du-potager", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.7 },
+      { "id": "marais-chou-chou-lossal", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 4 }
+    ],
+    "lumiere": { "jour": "#EEF7EA", "soir": "#E6C9A8", "nuit": "#7F95B5" },
+    "style": "marais",
+    "meteo": { "type": "brume", "frequence": 0.25 }
+  },
+  "cartes": [
+    {
+      "id": "marais-chou.legubrumes",
+      "nom": "Les Légubrumes",
+      "pos": [0, 0],
+      "role": "sauvage",
+      "traits": ["lac", "jardin"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "Des potagers flottants perdus dans le brouillard : on entend pousser les courges, et on préférerait ne pas."
+    },
+    {
+      "id": "marais-chou.carottes-sont-cuites",
+      "nom": "Les Carottes-sont-Cuites",
+      "pos": [1, 0],
+      "role": "entree-donjon",
+      "traits": ["jardin", "mur", "chemin-NS"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "Le bout du dernier rang : après, il n'y a plus que la brume, et l'on comprend d'où vient le nom."
+    },
+    {
+      "id": "marais-chou.chou-lossal",
+      "nom": "Le Chou-lossal",
+      "pos": [2, 0],
+      "role": "remarquable",
+      "traits": ["lac"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Un chou grand comme une cathédrale : on y entre par la troisième feuille, et l'on chuchote sans savoir pourquoi."
+    },
+    {
+      "id": "marais-chou.plates-bandes",
+      "nom": "Les Plates-Bandes",
+      "pos": [0, 1],
+      "role": "sauvage",
+      "traits": ["champs", "riviere-EO"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "On est bien obligé de marcher dessus, et chaque fois, ça vexe quelqu'un."
+    },
+    {
+      "id": "marais-chou.brumexelles",
+      "nom": "Brumexelles",
+      "pos": [1, 1],
+      "role": "village",
+      "traits": ["place", "etals", "riviere-EO", "pont"],
+      "texte": "Un bourg sur pilotis au milieu des petits choux : tout s'y livre en barque, même les bonjours."
+    },
+    {
+      "id": "marais-chou.grande-chou-rave",
+      "nom": "La Grande Chou-Rave",
+      "pos": [2, 1],
+      "role": "sauvage",
+      "traits": ["champs", "riviere-EO"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Le jour, un champ de choux-raves bien sages ; la nuit, on jurerait que ça danse."
+    },
+    {
+      "id": "marais-chou.marecageot",
+      "nom": "Le Marécageot",
+      "pos": [0, 2],
+      "role": "sauvage",
+      "traits": ["lac", "bosquet"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un vieux marécage où viennent s'échouer tous les cageots perdus : c'est bancal, mais c'est empilé avec soin."
+    },
+    {
+      "id": "marais-chou.chou-route",
+      "nom": "La Chou-Route",
+      "pos": [1, 2],
+      "role": "sauvage",
+      "traits": ["chemin-NS", "champs"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "La grande route du sud, bordée de choux des deux côtés : on la suit les yeux fermés, ça sent le dimanche."
+    },
+    {
+      "id": "marais-chou.embarcad-herbes",
+      "nom": "L'Embarcad'Herbes",
+      "pos": [2, 2],
+      "role": "sauvage",
+      "traits": ["quai", "lac"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Persil, ciboulette, estragon : ici, toutes les fines herbes prennent le bateau de huit heures."
+    }
+  ],
+  "passages": [],
+  "monstres": ["chou-fleur", "navet-tueur", "artichaut-chaud", "brocolin-maillard", "crapotiron"],
+  "rares": ["bete-rave"],
+  "groupes": [
+    { "composition": ["chou-fleur", "navet-tueur", "brocolin-maillard"], "poids": 3 },
+    { "composition": ["artichaut-chaud", "crapotiron"], "poids": 3 },
+    { "composition": ["chou-fleur", "artichaut-chaud", "brocolin-maillard"], "poids": 3 },
+    { "composition": ["navet-tueur", "crapotiron"], "poids": 3 },
+    { "composition": ["chou-fleur", "navet-tueur", "artichaut-chaud"], "poids": 3 },
+    { "composition": ["brocolin-maillard", "crapotiron"], "poids": 3 },
+    {
+      "composition": ["chou-fleur", "navet-tueur", "artichaut-chaud", "brocolin-maillard", "crapotiron"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["chou-fleur", "chou-fleur", "artichaut-chaud", "brocolin-maillard", "crapotiron"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["navet-tueur", "navet-tueur", "artichaut-chaud", "brocolin-maillard", "crapotiron"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["chou-fleur", "chou-fleur", "navet-tueur", "artichaut-chaud", "brocolin-maillard", "crapotiron"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["navet-tueur", "navet-tueur", "navet-tueur", "artichaut-chaud", "brocolin-maillard", "crapotiron"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["chou-fleur", "artichaut-chaud", "artichaut-chaud", "brocolin-maillard", "crapotiron", "crapotiron"],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    {
+      "composition": ["chou-fleur", "navet-tueur", "brocolin-maillard", "brocolin-maillard", "brocolin-maillard", "crapotiron"],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "touffe-de-cressondo", "densite": 3 },
+    { "ressource": "nappe-de-lentilles", "densite": 3 },
+    { "ressource": "rigole-a-riz", "densite": 3 },
+    { "ressource": "saule-dat", "densite": 3 },
+    { "ressource": "champ-d-epeautre", "densite": 0.5 },
+    { "ressource": "rond-de-cepes", "densite": 0.5 },
+    { "ressource": "banc-de-carpes", "densite": 0.5 },
+    { "ressource": "filon-d-etain", "densite": 1.5 },
+    { "ressource": "cannelier", "densite": 0.5 }
+  ],
+  "donjons": ["potager-brumise"],
+  "musique": "pays-sauvage",
+  "texteArrivee": "De la brume, de la terre mouillée, un canal qui fait « ploc ». À gauche, un chou. À droite, un chou. Devant toi, une grande forme, les bras ouverts… Ouf : encore un chou. Au loin, quelqu'un crie « BOUH », et tous les volets se ferment.",
+  "texteLiberee": "La brume se lève pour la première fois depuis des mois, et tout le monde découvre que Brumexelles a un clocher. L'épouvantail est rentré au potager : il sert de perchoir aux Chou-Cas et, maintenant, c'est lui qui a un peu peur."
+}

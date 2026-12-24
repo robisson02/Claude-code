@@ -88,7 +88,7 @@ function histoire(c: C, compte: Compte, moi: Artisan): void {
     const actuel = x === ici, vu = x.fini || actuel || compte.monde.cartesVues.some(k => zoneDeCarte(k) === x.z.id), libre = !!compte.monde.zonesLiberees[x.z.id], q = x.encours ?? x.quetes[x.quetes.length - 1], boss = x.z.boss[x.z.boss.length - 1];
     const battu = !!boss && (compte.bestiaire[boss]?.vaincus ?? 0) > 0;
     const corps = [
-      h(`span.medaillon${battu ? '' : '.medaillon--ombre'}`, null, boss ? portrait(boss, 60, { silhouette: !battu }) : null, x.fini ? h('span.sceau', { role: 'img', 'aria-label': 'chapitre fini' }) : null),
+      h(`span.blason${battu ? '' : '.blason--ombre'}`, null, boss ? portrait(boss, 60, { silhouette: !battu }) : null, x.fini ? h('span.sceau', { role: 'img', 'aria-label': 'chapitre fini' }) : null),
       h('span.chapitre__texte', null, h('small', null, `Chapitre ${x.n}`, libre ? h('span.lu', null, ', pays libéré') : null), h('strong', null, fr(vu && q ? q.nom : x.z.nom)),
         h('span', null, vu && q ? `${fr(x.z.nom)}, ${niveauxDe(x.z.niveaux as [number, number] | null)}` : niveauxDe(x.z.niveaux as [number, number] | null).replace(/^n/, 'N')),
         actuel && x.encours ? h('span.chapitre__ici', null, fr(systeme.progression(moi, x.encours.id)?.etape.texte ?? '')) : actuel && x.quetes.length ? h('span.chapitre__ici', null, fr(systeme.empechementQuete(compte, moi, x.quetes.find(k => !moi.quetes[k.id]) ?? x.quetes[0]!) ?? `Va voir ${nomPnj(x.quetes[0]!.donneur)} : ${adresse(D.existe('pnj', x.quetes[0]!.donneur) ? D.pnj(x.quetes[0]!.donneur).carte : null)}.`)) : null)

@@ -39,7 +39,7 @@
       }
     ],
     "recompenses": {
-      "xp": 7500,
+      "xp": 15050,
       "ble": 565,
       "choix": [
         { "objet": "crete-a-porter", "n": 1 },
@@ -78,7 +78,7 @@
         "dialogue": "l-oeuf-ou-la-poule.e3"
       }
     ],
-    "recompenses": { "xp": 2050, "ble": 150, "objets": [{ "objet": "mouillette-de-secours", "n": 3 }] }
+    "recompenses": { "xp": 4100, "ble": 150, "objets": [{ "objet": "mouillette-de-secours", "n": 3 }] }
   },
   {
     "id": "marcher-sur-des-oeufs",
@@ -108,7 +108,7 @@
         "dialogue": "marcher-sur-des-oeufs.e3"
       }
     ],
-    "recompenses": { "xp": 2050, "ble": 155, "objets": [{ "objet": "coup-de-pot-au-feu", "n": 2 }] }
+    "recompenses": { "xp": 4100, "ble": 155, "objets": [{ "objet": "coup-de-pot-au-feu", "n": 2 }] }
   },
   {
     "id": "poule-y-es-tu",
@@ -139,6 +139,6 @@
         "dialogue": "poule-y-es-tu.e3"
       }
     ],
-    "recompenses": { "xp": 2050, "ble": 150, "objets": [{ "objet": "omelette-sans-casser-d-oeufs", "n": 2 }] }
+    "recompenses": { "xp": 4100, "ble": 150, "objets": [{ "objet": "omelette-sans-casser-d-oeufs", "n": 2 }] }
   }
 ]

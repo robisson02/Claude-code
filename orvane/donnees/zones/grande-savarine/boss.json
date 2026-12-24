@@ -7,7 +7,7 @@
     "role": "boss",
     "comportement": "colle",
     "famille": "hyene",
-    "multiplicateurs": { "victuailles": 6, "degats": 2.2 },
+    "multiplicateurs": { "victuailles": 5.5, "degats": 2.6 },
     "cm": 9,
     "pas": 5,
     "ouverture": 1.2,
@@ -96,7 +96,7 @@
     "mecanique": "hyene-bric-a-brac",
     "titre": "La Ricaneuse-Enregistreuse",
     "affiche": "hyene-bric-a-brac",
-    "gardes": [{ "monstre": "baba-bouin", "n": [0, 0, 1, 1] }, { "monstre": "gnou-gat", "n": [0, 0, 0, 1] }],
+    "gardes": [{ "monstre": "baba-bouin", "n": [0, 0, 1, 1] }],
     "phases": [
       {
         "nom": "Vide-terrier",

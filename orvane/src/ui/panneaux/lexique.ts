@@ -38,8 +38,8 @@ function chercher(texte: string): Mot[] {
   const note = (m: Mot): number => { const nom = sansAccents(m.mot); return nom.startsWith(q) ? 5 : m.aussi?.some(x => sansAccents(x) === q) ? 4 : debut(nom) ? 3 : m.aussi?.some(debut) ? 2 : debut(m.def) ? 1 : 0; };
   return MOTS.map(m => ({ m, n: note(m) })).filter(x => x.n).sort((a, b) => b.n - a.n).map(x => x.m);
 }
-const unMot = (m: Mot, vise: boolean): HTMLElement => h('div.mot', { class: vise ? 'mot--vise' : '', data: { mot: m.id } }, h('dt', null, m.icone ? iconeUi(m.icone, 26) : null, fr(m.mot)),
-  h('dd', null, dire(m.def), m.id === 'elements' ? h('span.mot__elements', null, ELEMENTS.map(e => iconeElement(e, 34))) : null));
+const unMot = (m: Mot, vise: boolean): HTMLElement => h('div.definition', { class: vise ? 'definition--vise' : '', data: { mot: m.id } }, h('dt', null, m.icone ? iconeUi(m.icone, 26) : null, fr(m.mot)),
+  h('dd', null, dire(m.def), m.id === 'elements' ? h('span.definition__elements', null, ELEMENTS.map(e => iconeElement(e, 34))) : null));
 
 definirPanneau<{ mot?: string } | undefined>({
   nom: 'lexique', titre: 'Le Lexique', icone: 'menu-aide', fige: true,

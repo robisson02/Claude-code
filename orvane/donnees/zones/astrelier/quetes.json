@@ -48,7 +48,7 @@
       }
     ],
     "recompenses": {
-      "xp": 225,
+      "xp": 450,
       "ble": 33,
       "choix": [
         { "objet": "toque-farineuse", "n": 1 },
@@ -91,7 +91,7 @@
         "dialogue": "le-tour-de-l-astrelier.e4"
       }
     ],
-    "recompenses": { "xp": 61, "ble": 8, "objets": [{ "objet": "croute-celeste", "n": 2 }], "titre": "Tête en l'air" }
+    "recompenses": { "xp": 125, "ble": 8, "objets": [{ "objet": "croute-celeste", "n": 2 }], "titre": "Tête en l'air" }
   },
   {
     "id": "decliner-sa-premiere-recette",
@@ -115,7 +115,7 @@
         "dialogue": "decliner-sa-premiere-recette.e2"
       }
     ],
-    "recompenses": { "xp": 61, "ble": 9, "objets": [{ "objet": "soupe-con-de-lait", "n": 2 }] }
+    "recompenses": { "xp": 125, "ble": 9, "objets": [{ "objet": "soupe-con-de-lait", "n": 2 }] }
   },
   {
     "id": "le-moule-et-la-maniere",
@@ -146,7 +146,7 @@
       }
     ],
     "recompenses": {
-      "xp": 61,
+      "xp": 125,
       "ble": 8,
       "objets": [{ "objet": "retour-au-four", "n": 2 }, { "objet": "soupe-con-de-lait", "n": 2 }]
     }

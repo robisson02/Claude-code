@@ -42,8 +42,8 @@ function lesSucces(c: Contexte<unknown>, e: Etat): void {
     .sort((a, b) => Number(b.obtenu) - Number(a.obtenu) || (a.obtenu ? quand(b) - quand(a) : Number(!!a.def.cache) - Number(!!b.def.cache) || part(b) - part(a) || a.def.points - b.def.points));
   const hote = h('ul.succes-liste');
   c.corps.append(
-    h('div.etagere', null, h('div.etagere__tete', null, iconeUi('menu-succes', 62), h('div', null, h('p', null, h('b', null, nombre(points)), ` sur ${nombre(total)} points`), jauge(points, total, { texte: null }), h('small', null, `${faits} succès sur ${tous.length}`))),
-      h('div.etagere__rangs', null, (Object.keys(CATEGORIES) as Categorie[]).map(id => trophee(id, tous, e, c)))),
+    h('div.vitrine', null, h('div.vitrine__tete', null, iconeUi('menu-succes', 62), h('div', null, h('p', null, h('b', null, nombre(points)), ` sur ${nombre(total)} points`), jauge(points, total, { texte: null }), h('small', null, `${faits} succès sur ${tous.length}`))),
+      h('div.vitrine__rangs', null, (Object.keys(CATEGORIES) as Categorie[]).map(id => trophee(id, tous, e, c)))),
     filtres<Etat['voir']>([{ id: 'afaire', texte: 'À faire' }, { id: 'obtenus', texte: 'Obtenus' }, { id: 'tous', texte: 'Tous' }], e.voir, v => { e.voir = v; delete c.etat.montres; c.rafraichir(); }),
     liste.length ? hote : vide(e.voir === 'obtenus' ? 'Rien ici pour l’instant. Le premier fait toujours un drôle d’effet.' : 'Tout est décroché. L’étagère plie, mais elle tient.', 'menu-succes'));
   parLots(c, hote, liste, unSucces, 40);
@@ -54,8 +54,8 @@ function lesTitres(c: Contexte<unknown>, gagnes: string[]): void {
   const comment = new Map(d_ailleurs.filter((x): x is { titre: string; comment: string } => !!x.titre).map(x => [x.titre, x.comment])), aVenir = [...comment.keys()].filter(t => !gagnes.includes(t)), hote = h('ul.titres', { role: 'radiogroup', 'aria-label': 'Ton titre' });
   const rang = (titre: string | null) => {
     const choisi = (a.titre ?? null) === titre, ferme = titre !== null && !gagnes.includes(titre);
-    return h('li', null, h('button.titre', { type: 'button', role: 'radio', 'aria-checked': String(choisi), 'aria-disabled': ferme ? 'true' : null, data: { cle: `titre-${titre ?? ''}` }, onclick: () => { if (!ferme) reussi(systeme.choisirTitre(jeu.compte, a, titre)); } },
-      h('span.titre__rond', null, choisi ? iconeUi('menu-valider', 24) : ferme ? iconeUi('menu-verrou', 22) : null), h('span', null, h('strong', null, titre === null ? 'Aucun titre' : fr(titre)), titre === null ? null : h('small', null, fr(comment.get(titre) ?? 'Gagné, et bien gagné.')))));
+    return h('li', null, h('button.titre-porte', { type: 'button', role: 'radio', 'aria-checked': String(choisi), 'aria-disabled': ferme ? 'true' : null, data: { cle: `titre-${titre ?? ''}` }, onclick: () => { if (!ferme) reussi(systeme.choisirTitre(jeu.compte, a, titre)); } },
+      h('span.titre-porte__rond', null, choisi ? iconeUi('menu-valider', 24) : ferme ? iconeUi('menu-verrou', 22) : null), h('span', null, h('strong', null, titre === null ? 'Aucun titre' : fr(titre)), titre === null ? null : h('small', null, fr(comment.get(titre) ?? 'Gagné, et bien gagné.')))));
   };
   c.corps.append(h('div.plaque', null, h('strong', null, a.nom), h('span', null, a.titre ? fr(a.titre) : 'sans titre pour l’instant')),
     h('p.note', null, gagnes.length ? 'Touche un titre : il s’affiche sous ton nom.' : 'Les titres se gagnent avec les succès, les donjons et les grandes quêtes.'), hote);

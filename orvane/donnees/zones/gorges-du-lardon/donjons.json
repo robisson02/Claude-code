@@ -19,8 +19,16 @@
         "groupes": [
           ["sans-contact", "jambon-dissant"],
           ["sans-contact", "jambon-dissant", "jambon-dissant", "andouille-fripouille"],
-          ["sans-contact", "jambon-dissant", "jambon-dissant", "andouille-fripouille", "coyotelette"],
-          ["sans-contact", "jambon-dissant", "jambon-dissant", "andouille-fripouille", "coyotelette"]
+          ["sans-contact", "jambon-dissant", "jambon-dissant", "andouille-fripouille", "coyotelette", "fil-d-attente"],
+          [
+            "sans-contact",
+            "jambon-dissant",
+            "jambon-dissant",
+            "andouille-fripouille",
+            "coyotelette",
+            "fil-d-attente",
+            "boudin-constrictor"
+          ]
         ]
       },
       {
@@ -33,16 +41,17 @@
           "texte": "Les étagères sont droites, les pots sont droits, les ombres sont droites. Tu te surprends à rentrer les coudes."
         },
         "groupes": [
-          ["fil-d-attente", "rosette-roquette", "andouille-fripouille"],
-          ["fil-d-attente", "rosette-roquette", "andouille-fripouille", "andouille-fripouille"],
-          ["fil-d-attente", "rosette-roquette", "andouille-fripouille", "andouille-fripouille", "fil-d-attente"],
+          ["fil-d-attente", "coyotelette"],
+          ["fil-d-attente", "coyotelette", "rosette-roquette", "rosette-roquette"],
+          ["fil-d-attente", "coyotelette", "rosette-roquette", "rosette-roquette", "boudin-constrictor", "andouille-fripouille"],
           [
             "fil-d-attente",
+            "coyotelette",
             "rosette-roquette",
+            "rosette-roquette",
+            "boudin-constrictor",
             "andouille-fripouille",
-            "andouille-fripouille",
-            "fil-d-attente",
-            "rosette-roquette"
+            "boudin-constrictor"
           ]
         ]
       },
@@ -56,24 +65,17 @@
           "texte": "Derrière un rideau, bien gardé, le grand secret de la maison : une étiquette collée de travers."
         },
         "groupes": [
-          ["automate-de-caisse", "andouille-fripouille", "boudin-constrictor"],
-          ["automate-de-caisse", "andouille-fripouille", "boudin-constrictor", "sans-contact", "boudin-constrictor"],
+          ["automate-de-caisse", "andouille-fripouille", "andouille-fripouille"],
+          ["automate-de-caisse", "andouille-fripouille", "andouille-fripouille", "coyotelette"],
+          ["automate-de-caisse", "andouille-fripouille", "andouille-fripouille", "coyotelette", "fil-d-attente", "sans-contact"],
           [
             "automate-de-caisse",
             "andouille-fripouille",
-            "boudin-constrictor",
-            "sans-contact",
-            "boudin-constrictor",
-            "rosette-roquette"
-          ],
-          [
-            "automate-de-caisse",
             "andouille-fripouille",
-            "boudin-constrictor",
+            "coyotelette",
+            "fil-d-attente",
             "sans-contact",
-            "boudin-constrictor",
-            "rosette-roquette",
-            "andouille-fripouille"
+            "fil-d-attente"
           ]
         ]
       }

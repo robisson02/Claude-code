@@ -1,0 +1,419 @@
+[
+  {
+    "id": "petale-de-chou-fleur",
+    "nom": "Pétale de chou-fleur",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 93,
+    "prix": 190,
+    "texte": "Un peu, beaucoup, passionnément, à la béchamel.",
+    "icone": { "forme": "fleur", "couleurs": ["#F7F2DF", "#7FA36A"] }
+  },
+  {
+    "id": "ticket-de-navette",
+    "nom": "Ticket de navette",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 93,
+    "prix": 190,
+    "texte": "Valable un aller, un retour, et une correspondance dans ton dos.",
+    "icone": { "forme": "ticket", "couleurs": ["#F1E8F5", "#8A4F8F"] }
+  },
+  {
+    "id": "feuille-roussie",
+    "nom": "Feuille roussie",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 93,
+    "prix": 190,
+    "texte": "Encore tiède. Elle s'est enflammée pour quelqu'un. Ça n'a pas marché.",
+    "icone": { "forme": "feuille", "couleurs": ["#7A8B4A", "#C8582E"] }
+  },
+  {
+    "id": "bandeau-a-carreaux",
+    "nom": "Bandeau à carreaux",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 93,
+    "prix": 190,
+    "texte": "On voit très bien au travers. Il trichait.",
+    "icone": { "forme": "tissu", "couleurs": ["#F4F0E4", "#5E8C5A"] }
+  },
+  {
+    "id": "pepin-de-crapotiron",
+    "nom": "Pépin de crapotiron",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 93,
+    "prix": 190,
+    "texte": "Il en a craché des centaines. Celui-là, il le gardait pour plus tard.",
+    "icone": { "forme": "graines", "couleurs": ["#F0E3C0", "#D9772A"] }
+  },
+  {
+    "id": "poil-de-la-bete",
+    "nom": "Poil de la bête",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 96,
+    "prix": 600,
+    "texte": "Quand ça ne va pas, on en reprend. Et ça va mieux.",
+    "icone": { "forme": "fourrure", "couleurs": ["#6B2233", "#7FA652"] }
+  },
+  {
+    "id": "sueur-froide",
+    "nom": "Sueur froide",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 96,
+    "prix": 1200,
+    "texte": "Une goutte dans le cou, et on se retourne. Il n'y avait rien. … Il n'y avait rien ?",
+    "icone": { "forme": "fiole", "couleurs": ["#A9C7C9", "#5E8C5A"] }
+  },
+  {
+    "id": "cressondo",
+    "nom": "Cressondo",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 90,
+    "prix": 90,
+    "texte": "Il commence tout doux. Au fond de l'assiette, il y a des cymbales.",
+    "icone": { "forme": "herbes", "couleurs": ["#3F7A4A", "#BFE0A0"] }
+  },
+  {
+    "id": "lentilles-a-perte-de-vue",
+    "nom": "Lentilles à perte de vue",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 92,
+    "prix": 95,
+    "texte": "On les pose sur l'assiette, et on voit jusqu'au dessert.",
+    "icone": { "forme": "graines", "couleurs": ["#7FC36A", "#D8F0C0"] }
+  },
+  {
+    "id": "riz-gole",
+    "nom": "Riz-gole",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 94,
+    "prix": 95,
+    "texte": "Il rit dans l'eau, il rit dans la casserole. À table, il se tient mieux.",
+    "icone": { "forme": "epis", "couleurs": ["#E3C76A", "#F6F0DC"] }
+  },
+  {
+    "id": "osier-au-garde-a-vous",
+    "nom": "Osier au garde-à-vous",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 96,
+    "prix": 100,
+    "texte": "Droit, raide, impeccable. Pour le tresser, il faut d'abord lui dire « repos ».",
+    "icone": { "forme": "branche", "couleurs": ["#A5673F", "#C9B28A"] }
+  },
+  {
+    "id": "cle-des-champs",
+    "nom": "Clé des Champs",
+    "type": "cle",
+    "niveau": 95,
+    "prix": 980,
+    "texte": "D'habitude, on la prend pour s'enfuir. Cette fois, c'est pour entrer.",
+    "icone": { "forme": "cle", "couleurs": ["#7A4F8F", "#23302A"] }
+  },
+  {
+    "id": "chapeau-feuille-de-chou",
+    "nom": "Chapeau Feuille-de-Chou",
+    "type": "equipement",
+    "niveau": 95,
+    "prix": 3900,
+    "texte": "Il garde la tête au frais. En cas de petite faim, commencer par les bords.",
+    "icone": { "forme": "chapeau", "couleurs": ["#5F8F5A", "#7A4F8F"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "T": [38, 58], "victuailles": [94, 145], "levure": [9, 14] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-maraichic",
+      "apparence": { "forme": "chapeau", "couleurs": ["#5F8F5A", "#7A4F8F"] }
+    }
+  },
+  {
+    "id": "pelure-d-oignon",
+    "nom": "Pelure d'Oignon",
+    "type": "equipement",
+    "niveau": 96,
+    "prix": 4000,
+    "texte": "Huit couches, toutes fines. On pleure un peu en la quittant.",
+    "icone": { "forme": "veste", "couleurs": ["#5F8F5A", "#7A4F8F"] },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "T": [38, 58], "victuailles": [191, 292] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-maraichic",
+      "apparence": { "forme": "veste", "couleurs": ["#5F8F5A", "#7A4F8F"] }
+    }
+  },
+  {
+    "id": "coeur-d-artichaut",
+    "nom": "Cœur d'Artichaut",
+    "type": "equipement",
+    "niveau": 94,
+    "prix": 3900,
+    "texte": "Il se donne à tout le monde, feuille à feuille. Il t'en garde une.",
+    "icone": { "forme": "medaille", "couleurs": ["#5F8F5A", "#7A4F8F"] },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "T": [37, 57], "victuailles": [93, 143], "coupDeMaitre": [2, 4] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-maraichic"
+    }
+  },
+  {
+    "id": "bague-au-petit-pois",
+    "nom": "Bague au Petit Pois",
+    "type": "equipement",
+    "niveau": 93,
+    "prix": 3800,
+    "texte": "Glisse-la sous vingt matelas : tu la sentiras encore. Elle a du caractère, pour un légume vert.",
+    "icone": { "forme": "bague", "couleurs": ["#5F8F5A", "#7A4F8F"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "T": [56, 85], "victuailles": [93, 142] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-maraichic"
+    }
+  },
+  {
+    "id": "ceinture-maraichere",
+    "nom": "Ceinture Maraîchère",
+    "type": "equipement",
+    "niveau": 92,
+    "prix": 3800,
+    "texte": "Une poche par légume. Celle du panais est vide. On a dû l'oublier.",
+    "icone": { "forme": "sacoche", "couleurs": ["#5F8F5A", "#7A4F8F"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "T": [37, 56], "victuailles": [92, 140], "conservationT": [6, 9] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-maraichic",
+      "apparence": { "forme": "sacoche", "couleurs": ["#5F8F5A", "#7A4F8F"] }
+    }
+  },
+  {
+    "id": "bottes-en-caout-chou",
+    "nom": "Bottes en Caout-Chou",
+    "type": "equipement",
+    "niveau": 91,
+    "prix": 3700,
+    "texte": "Étanches, souples, et croquantes au bout du pied.",
+    "icone": { "forme": "bottes", "couleurs": ["#5F8F5A", "#7A4F8F"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "T": [36, 56], "victuailles": [91, 139], "fauxFuyant": [6, 9] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-maraichic",
+      "apparence": { "forme": "bottes", "couleurs": ["#5F8F5A", "#7A4F8F"] }
+    }
+  },
+  {
+    "id": "casquagette",
+    "nom": "Casquagette",
+    "type": "equipement",
+    "niveau": 96,
+    "prix": 6000,
+    "texte": "Une cagette sur la tête. On voit le monde entre les lattes, par tranches.",
+    "icone": { "forme": "casquette", "couleurs": ["#7A8FA6", "#C9A55B"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "S": [42, 64], "levure": [21, 32] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-la-peur-bleue",
+      "apparence": { "forme": "casquette", "couleurs": ["#7A8FA6", "#C9A55B"] }
+    }
+  },
+  {
+    "id": "veste-d-homme-de-paille",
+    "nom": "Veste d'Homme de Paille",
+    "type": "equipement",
+    "niveau": 96,
+    "prix": 6000,
+    "texte": "De la paille jusqu'au col. Ça gratte, mais personne n'ose te le faire remarquer.",
+    "icone": { "forme": "veste", "couleurs": ["#7A8FA6", "#C9A55B"] },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "S": [42, 64], "levure": [10, 16], "victuailles": [104, 159] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-la-peur-bleue",
+      "apparence": { "forme": "veste", "couleurs": ["#7A8FA6", "#C9A55B"] }
+    }
+  },
+  {
+    "id": "frousse-de-secours",
+    "nom": "Frousse de Secours",
+    "type": "equipement",
+    "niveau": 96,
+    "prix": 6000,
+    "texte": "En cas d'urgence : ouvrir, crier, refermer.",
+    "icone": { "forme": "medaille", "couleurs": ["#7A8FA6", "#C9A55B"] },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "S": [42, 64], "levure": [10, 16], "coupDeMaitre": [3, 4] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-la-peur-bleue"
+    }
+  },
+  {
+    "id": "fausse-frayeur",
+    "nom": "Fausse Frayeur",
+    "type": "equipement",
+    "niveau": 96,
+    "prix": 6000,
+    "texte": "Elle fauche d'abord, elle fait « bouh » ensuite. Parfois, elle oublie « bouh ».",
+    "icone": { "forme": "serpette", "couleurs": ["#7A8FA6", "#C9A55B"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "S": [62, 96], "levure": [10, 16] },
+      "qualite": "boss",
+      "panoplie": "panoplie-de-la-peur-bleue",
+      "apparence": { "forme": "serpette", "couleurs": ["#7A8FA6", "#C9A55B"] },
+      "outil": {
+        "famille": "serpette",
+        "attaque": {
+          "id": "fausse-frayeur.bouh",
+          "nom": "Bouh !",
+          "emplacement": 0,
+          "niveau": 96,
+          "element": "S",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "ligne", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "S", "puissance": 2.05 }],
+          "texte": "Le cri part en premier. La lame suit, un peu gênée."
+        }
+      }
+    }
+  },
+  {
+    "id": "chou-cas",
+    "nom": "Chou-Cas",
+    "type": "equipement",
+    "niveau": 93,
+    "prix": 2900,
+    "texte": "Né dans un chou, comme tout le monde. Il collectionne les boutons. Compte les tiens.",
+    "icone": { "forme": "mascotte", "couleurs": ["#7A4F8F", "#5F8F5A"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "coupDeMaitre": [2, 3], "rideau": [10, 16] },
+      "qualite": "soigne",
+      "mascotte": { "dessin": "chou-cas" }
+    }
+  },
+  {
+    "id": "brin-de-paille",
+    "nom": "Brin de paille",
+    "texte": "Long, froid, un peu inquiet. Il vient d'un chapeau, ou de quelqu'un.",
+    "type": "quete",
+    "niveau": 90,
+    "prix": 0,
+    "icone": { "forme": "herbes", "couleurs": ["#E3C76A", "#C9A55B"] }
+  },
+  {
+    "id": "braise-d-artichaut",
+    "nom": "Braise d'artichaut",
+    "texte": "Elle s'enflamme pour un rien. Surtout, pas de compliments.",
+    "type": "quete",
+    "niveau": 90,
+    "prix": 0,
+    "icone": { "forme": "braise", "couleurs": ["#7A4F8F", "#3C3A2A"] }
+  },
+  {
+    "id": "pain-perdu-de-vue",
+    "nom": "Pain perdu de vue",
+    "texte": "On l'avait posé là. La brume est passée. On l'a retrouvé à l'odeur.",
+    "type": "consommable",
+    "niveau": 91,
+    "prix": 110,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#3C3A2A", "#F3E0BE"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 152 }], "parCombat": 3 }
+  },
+  {
+    "id": "soupe-de-poireau-en-retard",
+    "nom": "Soupe de poireau en retard",
+    "texte": "Elle a mijoté trop longtemps. Elle s'en excuse. Elle a tort : elle est parfaite.",
+    "type": "consommable",
+    "niveau": 93,
+    "prix": 190,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#3C3A2A", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 626 }] }
+  },
+  {
+    "id": "petits-farcis-et-attrapes",
+    "nom": "Petits farcis et attrapes",
+    "texte": "Ils ont l'air très sages. À la troisième bouchée, l'un d'eux fait « pouet ».",
+    "type": "consommable",
+    "niveau": 95,
+    "prix": 390,
+    "icone": { "forme": "tarte", "couleurs": ["#3C3A2A", "#F3E0BE"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "ouverture", "valeur": 54, "minutes": 12 }] }
+  },
+  {
+    "id": "spatule-a-l-aveuglette",
+    "nom": "Spatule à l'aveuglette",
+    "type": "equipement",
+    "niveau": 92,
+    "prix": 2800,
+    "texte": "On retourne la crêpe sans regarder. Ensuite, on la cherche.",
+    "icone": { "forme": "spatule", "couleurs": ["#7A4F8F", "#3C3A2A"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "F": [50, 77], "rideau": [6, 9] },
+      "qualite": "soigne",
+      "apparence": { "forme": "spatule", "couleurs": ["#7A4F8F", "#3C3A2A"] },
+      "outil": {
+        "famille": "spatule",
+        "attaque": {
+          "id": "spatule-a-l-aveuglette.coup-de-spatule",
+          "nom": "Coup de spatule",
+          "emplacement": 0,
+          "niveau": 92,
+          "element": "F",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 3, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "F", "puissance": 1.95 }, { "type": "pousse", "cases": 1 }],
+          "texte": "On glisse dessous, et on retourne."
+        }
+      }
+    }
+  },
+  {
+    "id": "toque-en-sursaut",
+    "nom": "Toque en sursaut",
+    "type": "equipement",
+    "niveau": 94,
+    "prix": 2900,
+    "texte": "Elle saute au moindre bruit. En cuisine, on ne la voit jamais redescendre.",
+    "icone": { "forme": "bonnet", "couleurs": ["#7A4F8F", "#3C3A2A"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "E": [34, 52], "ouverture": [85, 130], "levure": [8, 13] },
+      "qualite": "soigne",
+      "apparence": { "forme": "bonnet", "couleurs": ["#7A4F8F", "#3C3A2A"] }
+    }
+  }
+]

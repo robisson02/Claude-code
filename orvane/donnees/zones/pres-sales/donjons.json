@@ -1,0 +1,74 @@
+[
+  {
+    "id": "bergerie-superette",
+    "zone": "pres-sales",
+    "nom": "La Bergerie-Supérette",
+    "niveau": 19,
+    "cle": "cle-des-songes",
+    "porte": { "carte": "pres-sales.pre-dateur" },
+    "salles": [
+      {
+        "carte": {
+          "id": "pres-sales.bergerie-superette-1",
+          "nom": "La File de Panurge",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "place"],
+          "texte": "Tout le monde fait la queue, personne ne sait pour quoi. Celui de derrière dit que celui de devant le sait."
+        },
+        "groupes": [
+          ["produit-d-appeau", "sali-corne"],
+          ["produit-d-appeau", "sali-corne", "bouc-emissaire", "grain-de-sel"],
+          ["produit-d-appeau", "sali-corne", "bouc-emissaire", "grain-de-sel", "aigrette-douce", "sali-corne"],
+          ["produit-d-appeau", "sali-corne", "bouc-emissaire", "grain-de-sel", "aigrette-douce", "sali-corne", "produit-d-appeau"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "pres-sales.bergerie-superette-2",
+          "nom": "Le Rayon Ovins",
+          "pos": null,
+          "role": "salle",
+          "traits": ["ruines", "cour"],
+          "texte": "Les blancs à gauche, les rouges à droite. Au fond, un petit rosé bêle tout bas."
+        },
+        "groupes": [
+          ["carte-a-puces", "bouc-emissaire"],
+          ["carte-a-puces", "bouc-emissaire", "sali-corne", "produit-d-appeau"],
+          ["carte-a-puces", "bouc-emissaire", "sali-corne", "produit-d-appeau", "berger-allume", "bouc-emissaire"],
+          ["carte-a-puces", "bouc-emissaire", "sali-corne", "produit-d-appeau", "berger-allume", "bouc-emissaire", "grain-de-sel"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "pres-sales.bergerie-superette-3",
+          "nom": "La Tonte à Crédit",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "chemin-EO"],
+          "texte": "« Tondu ce soir, payé demain », promet l'affiche. En dessous, en tout petit : « et les chaussettes en garantie »."
+        },
+        "groupes": [
+          ["chariot-d-assaut", "sali-corne"],
+          ["chariot-d-assaut", "sali-corne", "aigrette-douce", "sali-corne"],
+          ["chariot-d-assaut", "sali-corne", "aigrette-douce", "sali-corne", "grain-de-sel", "grain-de-sel"],
+          ["chariot-d-assaut", "sali-corne", "aigrette-douce", "sali-corne", "grain-de-sel", "grain-de-sel", "carte-a-puces"]
+        ]
+      }
+    ],
+    "boss": "vivaloup",
+    "sallesBoss": {
+      "id": "pres-sales.bergerie-superette-boss",
+      "nom": "Le Loup dans la Bergerie",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": {
+      "ble": 318,
+      "objets": [{ "objet": "laine-du-grand-mechant-doux", "n": 2 }],
+      "titre": "Comme le loup blanc"
+    },
+    "texte": "Un rideau de fer, une clochette de boutique, et une bonne odeur de foin frais. « Entrez, les agneaux », dit l'écriteau. Il y a des traces de dents sur l'écriteau."
+  }
+]

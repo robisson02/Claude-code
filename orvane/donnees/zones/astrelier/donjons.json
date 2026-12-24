@@ -19,8 +19,8 @@
         "groupes": [
           ["lot-de-trois", "croque-monsieur"],
           ["lot-de-trois", "croque-monsieur", "croque-monsieur", "pain-perdu"],
-          ["lot-de-trois", "croque-monsieur", "croque-monsieur", "pain-perdu"],
-          ["lot-de-trois", "croque-monsieur", "croque-monsieur", "pain-perdu", "pain-perdu"]
+          ["lot-de-trois", "croque-monsieur", "croque-monsieur", "pain-perdu", "pain-perdu", "lot-de-trois"],
+          ["lot-de-trois", "croque-monsieur", "croque-monsieur", "pain-perdu", "pain-perdu", "lot-de-trois", "mie-tron"]
         ]
       },
       {
@@ -35,8 +35,8 @@
         "groupes": [
           ["promo-flash", "mie-tron", "mie-graine"],
           ["promo-flash", "mie-tron", "mie-graine", "mie-tron"],
-          ["promo-flash", "mie-tron", "mie-graine", "mie-tron", "mie-graine"],
-          ["promo-flash", "mie-tron", "mie-graine", "mie-tron", "mie-graine", "promo-flash"]
+          ["promo-flash", "mie-tron", "mie-graine", "mie-tron", "lot-de-trois", "pain-perdu"],
+          ["promo-flash", "mie-tron", "mie-graine", "mie-tron", "lot-de-trois", "pain-perdu", "mie-graine"]
         ]
       },
       {
@@ -49,10 +49,10 @@
           "texte": "« Servez-vous », dit l'étiquette. Quelqu'un l'a prise au mot."
         },
         "groupes": [
-          ["marge-arriere", "mie-tron", "pain-perdu"],
-          ["marge-arriere", "mie-tron", "pain-perdu", "pain-perdu", "lot-de-trois"],
-          ["marge-arriere", "mie-tron", "pain-perdu", "pain-perdu", "lot-de-trois", "promo-flash"],
-          ["marge-arriere", "mie-tron", "pain-perdu", "pain-perdu", "lot-de-trois", "promo-flash", "croque-monsieur"]
+          ["marge-arriere", "grumeau"],
+          ["marge-arriere", "grumeau", "mie-graine", "promo-flash"],
+          ["marge-arriere", "grumeau", "mie-graine", "promo-flash", "promo-flash", "croque-monsieur"],
+          ["marge-arriere", "grumeau", "mie-graine", "promo-flash", "promo-flash", "croque-monsieur", "mie-graine"]
         ]
       }
     ],

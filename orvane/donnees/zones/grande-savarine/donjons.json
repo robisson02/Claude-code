@@ -17,10 +17,18 @@
           "texte": "Un couloir d'arrosoirs. Tu n'as pas de jardin. Au bout du couloir, tu te dis que tu pourrais en avoir un."
         },
         "groupes": [
-          ["code-barreaux", "gnou-gat"],
-          ["code-barreaux", "gnou-gat", "code-barreaux", "phaco-pas-cher"],
-          ["code-barreaux", "gnou-gat", "code-barreaux", "phaco-pas-cher"],
-          ["code-barreaux", "gnou-gat", "code-barreaux", "phaco-pas-cher", "phaco-pas-cher"]
+          ["code-barreaux", "baba-bouin"],
+          ["code-barreaux", "baba-bouin", "code-barreaux", "phaco-pas-cher"],
+          ["code-barreaux", "baba-bouin", "code-barreaux", "phaco-pas-cher", "phaco-pas-cher", "tete-de-gondole"],
+          [
+            "code-barreaux",
+            "baba-bouin",
+            "code-barreaux",
+            "phaco-pas-cher",
+            "phaco-pas-cher",
+            "tete-de-gondole",
+            "tete-de-gondole"
+          ]
         ]
       },
       {
@@ -33,10 +41,10 @@
           "texte": "Un panier. Dans le panier, un panier. Dans le tout dernier, un petit mot : « Tu y es presque. »"
         },
         "groupes": [
-          ["tete-de-gondole", "hippopotarte"],
-          ["tete-de-gondole", "hippopotarte", "gnou-gat", "baba-bouin"],
-          ["tete-de-gondole", "hippopotarte", "gnou-gat", "baba-bouin", "buffle-a-volonte"],
-          ["tete-de-gondole", "hippopotarte", "gnou-gat", "baba-bouin", "buffle-a-volonte", "code-barreaux"]
+          ["tete-de-gondole", "phaco-pas-cher"],
+          ["tete-de-gondole", "phaco-pas-cher", "buffle-a-volonte", "code-barreaux"],
+          ["tete-de-gondole", "phaco-pas-cher", "buffle-a-volonte", "code-barreaux", "hippopotarte", "hippopotarte"],
+          ["tete-de-gondole", "phaco-pas-cher", "buffle-a-volonte", "code-barreaux", "hippopotarte", "hippopotarte", "gnou-gat"]
         ]
       },
       {
@@ -49,17 +57,17 @@
           "texte": "Un broc. Un seul, sur une table, sous une lumière très douce. Tu n'as pas besoin d'un broc. Continue de te le dire."
         },
         "groupes": [
-          ["rupture-de-stock", "phaco-pas-cher", "buffle-a-volonte"],
-          ["rupture-de-stock", "phaco-pas-cher", "buffle-a-volonte", "code-barreaux", "baba-bouin"],
-          ["rupture-de-stock", "phaco-pas-cher", "buffle-a-volonte", "code-barreaux", "baba-bouin", "hippopotarte"],
+          ["rupture-de-stock", "buffle-a-volonte", "buffle-a-volonte"],
+          ["rupture-de-stock", "buffle-a-volonte", "buffle-a-volonte", "code-barreaux"],
+          ["rupture-de-stock", "buffle-a-volonte", "buffle-a-volonte", "code-barreaux", "phaco-pas-cher", "code-barreaux"],
           [
             "rupture-de-stock",
-            "phaco-pas-cher",
+            "buffle-a-volonte",
             "buffle-a-volonte",
             "code-barreaux",
-            "baba-bouin",
-            "hippopotarte",
-            "buffle-a-volonte"
+            "phaco-pas-cher",
+            "code-barreaux",
+            "tete-de-gondole"
           ]
         ]
       }
