@@ -113,6 +113,31 @@ export const EXPLORATION: Recettes<'exploration'> = {
     a.piece(0.32, 0.16, 2400);
   } },
 
+  'trot': { d: 0.4, faire(a, v) {
+    const f = a.environ(610, 0.05) * cote(v), t = 0.003 + a.entre(0.062, 0.078);
+    a.frappe('bois', { t: 0.003, f, g: 0.85, duree: 0.55, eclat: 0.45, contact: 0.7 });
+    a.frappe('bois', { t, f: f * 0.8, g: 0.62, duree: 0.55, eclat: 0.4, contact: 0.55 });
+    appui(a, 0, 0.6, 170); appui(a, t, 0.45, 170);
+    a.grains({ t: 0.02, d: 0.12, n: 9, f: [1300, 3000], tient: [0.0006, 0.002], g: 0.1 });
+    a.piece(0.15, 0.14, 2400);
+  } },
+  'roues': { d: 0.5, faire(a, v) {
+    a.frappe('planche', { t: 0.004, f: a.environ(210, 0.06) * cote(v), g: 0.6, eclat: 0.6, duree: 0.6 });
+    a.frappe('bois', { t: 0.004 + a.entre(0.05, 0.08), f: a.environ(520, 0.08), g: 0.35, duree: 0.4, eclat: 0.5 });
+    a.grains({ t: 0.01, d: 0.24, n: 26, f: [500, 1900], tient: [0.001, 0.004], profil: x => 1 - x, g: 0.32 });
+    // l'essieu
+    if (v % 2) a.frottement({ t: 0.06, d: 0.16, cadence: [[0, 170], [0.16, 260]], g: 0.07, a: 0.04, r: 0.03, filtres: [['bandpass', 1150, 6]] });
+    a.piece(0.16, 0.12, 2200);
+  } },
+  'calin': { d: 0.6, faire(a, v) {
+    const k = [1, 1.12, 0.9][v % 3]!;
+    ([[0, 1], [0.13, 1.16]] as const).forEach(([t, h], i) => {
+      a.ton({ t, onde: 'triangle', f: [[0, 640 * k * h], [0.05, 1080 * k * h], [0.11, 880 * k * h]], g: 0.6 - 0.12 * i, a: 0.012, m: 0.05, r: 0.026 });
+      a.bruit({ t, g: 0.05, a: 0.01, r: 0.03, filtres: [['bandpass', 2600, 1.2]] });
+    });
+    a.piece(0.2, 0.16, 3000);
+  } },
+
   'porte': { d: 1.5, faire(a) {
     a.frappe('ferblanc', { f: 820, g: 0.4, duree: 0.6, eclat: 0.7 });
     a.frappe('fonte', { t: 0.045, f: 610, g: 0.35, duree: 0.5, eclat: 0.6 });

@@ -5,6 +5,7 @@
 
 Atlas fixes : icônes d'objets (i:…), sorts par classe (s:…), icônes d'interface (u:…), effets (fx-…), chapeaux (h:…) et ustensiles (o:…).
 Atlas de zones, d'après docs/casting/ : c-<zone> (créatures, boss, habitants dessinés) et d-<zone> (décors, récoltes) ; « commis » : les sbires des Enseignes et les voyageurs.
+« mascottes » et « montures » (k:…) : les compagnons des artisans, à part, pour ne pas charger tout un pays avec un poussin.
 Un décor pas encore peint est remplacé par un composé (composer.py, images déjà peintes assemblées), sinon par son cousin teinté (cousins.py).
 """
 import glob, json, os
@@ -54,6 +55,15 @@ for f in glob.glob(os.path.join(RACINE, "art", "listes", "*.json")):
             if c.get("haut"): HAUTS.setdefault(c["nom"], c["haut"])
 
 
+def compagnons(castings):
+    """Les 27 compagnons, à la taille où l'on les voit au pied (ou sous la selle) d'un artisan : src/rendu/montures.ts."""
+    plan = {"mascottes": {"max": 2048, "qualite": 86, "images": []}, "montures": {"max": 2048, "qualite": 86, "images": []}}
+    for z, d in castings.items():
+        k = d.get("compagnon") if z[0] != "_" else None
+        if k: plan["montures" if k.get("genre") == "monture" else "mascottes"]["images"].append({"nom": f"k:{k['id']}", "source": f"monstres/{k['id']}", "haut": 330 if k.get("genre") == "monture" else 150})
+    return plan
+
+
 def zones():
     plan, vus, dec_vus = {}, set(), set(); D = set(fichiers("decors")); M = set(fichiers("monstres")); B = set(fichiers("boss"))
     castings = {os.path.basename(f)[:-5]: json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob(os.path.join(RACINE, "docs", "casting", "*.json")))}
@@ -89,6 +99,7 @@ def zones():
     for i in ("colissos", "metrognome-presse", "neon-relais"):
         if i in B and i not in vus: vus.add(i); plan["c-grand-fournil"]["images"].append({"nom": i, "source": f"boss/{i}", "haut": 440 if i == "colissos" else 300})
     plan["commis"] = {"max": 2048, "qualite": 86, "images": [{"nom": i, "source": f"monstres/{i}", "haut": 226} for i in sorted(M - vus)]}
+    plan.update(compagnons(castings))
     plan["communs"] = {"max": 2048, "images": [{"nom": i, "source": f"decors/{i}", "haut": HAUTS.get(i) or FIXES_COMMUNS[i]} for i in sorted(D - dec_vus) if i in FIXES_COMMUNS or HAUTS.get(i)]}
     return plan
 

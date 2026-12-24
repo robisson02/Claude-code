@@ -88,6 +88,10 @@ function equipement(c: Contexte<Props>, e: Etat, a: Artisan, def: ObjetDef, t: T
   });
   if (lignes.length) l.push(h(`div.stats${inst && !porte ? '' : '.stats--simple'}`, null, lignes));
 
+  // Une monture, une mascotte : ce qu'on en voit sur la carte
+  if (eq.monture) l.push(titreSection('Sur la carte'), h('p.page-sort__note', null, fr(`Tu la chevauches hors combat. Quand tu mènes la brigade, tout le monde avance ${String(eq.monture.vitesse).replace('.', ',')} fois plus vite.`)));
+  if (eq.mascotte) l.push(titreSection('Sur la carte'), h('p.page-sort__note', null, 'Elle trotte à tes pieds. Touche-la pour lui faire plaisir.'));
+
   // Une pièce de métier change des sorts de la classe
   const change = (eq.sorts ?? []).flatMap(b => { const s = contenuCourant().sorts.get(b.sort); return s ? [{ b, s }] : []; });
   if (change.length) l.push(titreSection('Ce qu’elle change à tes sorts'), h('div', null, change.map(({ b, s }) => {

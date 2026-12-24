@@ -61,8 +61,8 @@ du code, voir `ARCHITECTURE.md`.
 | Ceinture | cordons, ceintures à couteaux | taille |
 | Sabots | sabots, bottes de marché, chaussons de fournil | pieds |
 | Outil | rouleaux, couteaux, hachoirs, louches, cannes à pêche, fouets, spatules… | oui, main |
-| Mascotte | petits animaux du marché (chaton-gâteau, poussin-sablé…) | suit l'artisan |
-| Monture | dès le niveau 60 (âne-anis, chèvre-chariot, escargot de Bourgogne…) | chevauchée hors combat, vitesse ×1,5 |
+| Mascotte | petits animaux du marché (chaton-gâteau, poussin-sablé…) | trotte aux pieds de l'artisan sur la carte, saute de joie quand on la touche ; n'entre pas en combat |
+| Monture | dès le niveau 60 (âne-anis, chèvre-chariot, escargot de Bourgogne…) | chevauchée hors combat (selles et tailles : `src/rendu/montures.ts`) ; la brigade va à l'allure de qui mène, ×1,6 |
 | Fève (6) | les fèves légendaires (partie 10) | éclat dans la médaille |
 
 ### 3.2 Poids des caractéristiques (le « budget » d'un objet)

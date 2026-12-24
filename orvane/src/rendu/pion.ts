@@ -5,11 +5,13 @@ import { type Anim, type Apparence, Corps } from './creature';
 import { PLAN, pointX, pointY, profondeur } from './constantes';
 import { ecrire } from './glyphes';
 import { image } from './images';
+import type { Compagnon } from './compagnon';
+import { deFace } from './montures';
 
 /** Ce qu'un pion attend de la carte. */
 export interface Terrain { readonly scene: Phaser.Scene; hauteurCase(c: Case): number; /** Accélération des animations (1 = normale). */ readonly vitesse: number }
 export type CampPion = 'ami' | 'ennemi' | 'neutre';
-export interface OptionsPion { case: Case; camp?: CampPion; regard?: Direction; echelle?: number; nom?: string }
+export interface OptionsPion { case: Case; camp?: CampPion; regard?: Direction; echelle?: number; nom?: string; /** Ce qu'il chevauche. */ monture?: Apparence | null }
 export interface Marqueur { fx: string; teinte?: number }
 
 const UI = 'pion-ui', TEINTES: Record<CampPion, number> = { ami: 0x6cc4ff, ennemi: 0xff6a58, neutre: 0xffe6b0 };
@@ -54,6 +56,14 @@ interface Trajet { de: Case; vers: Case; debut: number; duree: number; genre: 'm
 
 export class Pion {
   readonly corps: Corps;
+  /** La bête (ou l'engin) qui le porte. */
+  readonly monture: Corps | null = null;
+  /** La mascotte à ses pieds : elle vit et disparaît avec lui. */
+  compagnon: Compagnon | null = null;
+  /** Allure des trajets à pied : 1,6 va 1,6 fois plus vite. */
+  allure = 1;
+  /** Où il regarde. */
+  regard: Direction = 'SO';
   /** Case logique, à jour dès le départ d'un trajet. */
   case: Case;
   /** Position continue, en cases. */
@@ -79,21 +89,29 @@ export class Pion {
 
   constructor(readonly terrain: Terrain, readonly id: string, apparence: Apparence, o: OptionsPion) {
     const cle = texturePion(terrain.scene);
+    if (o.monture) this.monture = new Corps(terrain.scene, o.monture);
     this.corps = new Corps(terrain.scene, apparence);
     this.corps.echelle = o.echelle ?? 1;
     this.case = o.case; [this.cx, this.cy] = o.case; this.camp = o.camp ?? 'neutre';
     this.anneauSol = terrain.scene.add.image(0, 0, cle, 'anneau').setDepth(PLAN.calques + 9).setVisible(false);
     this.fleche = terrain.scene.add.image(0, 0, cle, 'fleche').setDepth(PLAN.dessus + 2).setVisible(false).setTint(0xffd86b);
-    if (o.regard) this.corps.regarder(o.regard);
+    this.tourner(o.regard ?? 'SO');
     this.caler();
+    if (this.monture) { this.monture.maj(terrain.scene.time.now); this.seller(); }
   }
 
   // --- Place et trajets -------------------------------------------------------------------------------------------------
+  /** Qui marche : la monture, sinon lui. */
+  private get porteur(): Corps { return this.monture ?? this.corps; }
+  private tourner(d: Direction): void { this.regard = d; this.monture?.regarder(deFace(d)); this.corps.regarder(this.monture ? deFace(d) : d); }
+  /** Assis sur la selle, il en suit les mouvements. */
+  private seller(): void { const m = this.monture; if (m) this.corps.assise = { ...m.siege, penche: m.enCours === 'marche' ? 0.05 * (deFace(this.regard) === 'SE' ? 1 : -1) : 0 }; }
   private caler(): void {
-    const { cx, cy, corps } = this, x0 = Math.floor(cx), y0 = Math.floor(cy), h = this.terrain.hauteurCase([Math.round(cx), Math.round(cy)]);
+    const { cx, cy, corps, monture } = this, x0 = Math.floor(cx), y0 = Math.floor(cy), h = this.terrain.hauteurCase([Math.round(cx), Math.round(cy)]);
     corps.x = pointX(cx, cy);
     corps.y = pointY(cx, cy) + 5 - (cx === x0 && cy === y0 ? h : this.hauteurEntre());
-    corps.profondeur(profondeur(cx, cy, 5));
+    corps.profondeur(profondeur(cx, cy, monture ? 5.2 : 5));
+    if (monture) { monture.x = corps.x; monture.y = corps.y; monture.z = corps.z; monture.profondeur(profondeur(cx, cy, 5)); }
   }
   private hauteurEntre(): number {
     const t = this.trajets[0];
@@ -105,7 +123,7 @@ export class Pion {
   }
 
   placer(c: Case): void { this.trajets = []; this.finir(); this.case = c; [this.cx, this.cy] = c; this.corps.z = 0; this.caler(); }
-  orienter(d: Direction): void { this.corps.regarder(d); }
+  orienter(d: Direction): void { this.tourner(d); }
   regarderVers(c: Case): void { if (c[0] !== this.case[0] || c[1] !== this.case[1]) this.orienter(directionVers(this.case, c)); }
   get enMarche(): boolean { return this.trajets.length > 0; }
 
@@ -120,10 +138,10 @@ export class Pion {
 
   /** Marche le long d'un chemin (qui commence ou non par la case actuelle). `parCase` : millisecondes par case. */
   marcher(chemin: readonly Case[], parCase?: number): Promise<void> {
-    const pts = chemin.filter((c, i) => i > 0 || c[0] !== this.case[0] || c[1] !== this.case[1]), T = this.terrain.scene.time.now, d = (parCase ?? (pts.length > 3 ? 175 : 235)) / this.terrain.vitesse;
+    const pts = chemin.filter((c, i) => i > 0 || c[0] !== this.case[0] || c[1] !== this.case[1]), T = this.terrain.scene.time.now, d = (parCase ?? (pts.length > 3 ? 175 : 235) / this.allure) / this.terrain.vitesse;
     let de: Case = [this.cx, this.cy], quand = T;
     const o: Trajet[] = pts.map(v => { const n = Math.hypot(v[0] - de[0], v[1] - de[1]) || 1, t: Trajet = { de, vers: v, debut: quand, duree: d * n, genre: 'marche', haut: 0 }; quand += d * n; de = v; return t; });
-    if (o.length && this.corps.enCours !== 'marche') void this.corps.jouer('marche', { duree: 0 });
+    if (o.length && this.porteur.enCours !== 'marche') void this.porteur.jouer('marche', { duree: 0 });
     return this.lancer(o);
   }
   /** Change de chemin en route : finit la case commencée, puis suit le nouveau. Rend la case d'où part le nouveau chemin. */
@@ -131,7 +149,7 @@ export class Pion {
   bifurquer(chemin: readonly Case[], parCase?: number): Promise<void> {
     const t = this.trajets[0];
     if (!t || t.genre !== 'marche') return this.marcher(chemin, parCase);
-    const d = (parCase ?? 175) / this.terrain.vitesse;
+    const d = (parCase ?? 175 / this.allure) / this.terrain.vitesse;
     let de = t.vers, quand = t.debut + t.duree;
     const suite = chemin.filter((c, i) => i > 0 || c[0] !== de[0] || c[1] !== de[1]).map(v => { const s: Trajet = { de, vers: v, debut: quand, duree: d, genre: 'marche', haut: 0 }; quand += d; de = v; return s; });
     return this.lancer([t, ...suite]);
@@ -147,7 +165,7 @@ export class Pion {
   }
   bondir(vers: Case, o: { duree?: number; haut?: number } = {}): Promise<void> {
     const n = Math.hypot(vers[0] - this.cx, vers[1] - this.cy), duree = (o.duree ?? 260 + 45 * n) / this.terrain.vitesse;
-    this.regarderVers(vers); void this.corps.jouer('saut', { duree });
+    this.regarderVers(vers); void this.corps.jouer('saut', { duree }); void this.monture?.jouer('saut', { duree });
     return this.lancer([{ de: [this.cx, this.cy], vers, debut: this.terrain.scene.time.now, duree, genre: 'bond', haut: o.haut ?? 34 + 7 * n }]);
   }
   animer(a: Anim, o: { duree?: number; vers?: Case; garder?: boolean } = {}): Promise<void> {
@@ -200,15 +218,18 @@ export class Pion {
 
   /** Une cible du sort qu'on s'apprête à lancer. */
   viser(oui: boolean): void { this.corps.vise = oui; }
-  transparence(a: number): void { this.alpha = a; this.corps.transparence(a); }
+  transparence(a: number): void { this.alpha = a; this.corps.transparence(a); this.monture?.transparence(a); this.compagnon?.transparence(a); }
   /** Tout le corps, en unités monde. */
-  get boite(): { x: number; y: number; w: number; h: number } { return this.corps.boite; }
+  get boite(): { x: number; y: number; w: number; h: number } {
+    const b = this.corps.boite, m = this.monture?.boite; if (!m) return b;
+    const x = Math.min(b.x, m.x), y = Math.min(b.y, m.y); return { x, y, w: Math.max(b.x + b.w, m.x + m.w) - x, h: m.y + m.h - y };
+  }
   /** Haut de la tête, en unités monde. */
   get tete(): { x: number; y: number } { const b = this.corps.boite; return { x: this.corps.x, y: b.y }; }
   get pieds(): { x: number; y: number } { return { x: this.corps.x, y: this.corps.y - this.corps.z }; }
   /** Milieu du corps, là où l'on vise. */
   get coeur(): { x: number; y: number } { const b = this.corps.boite; return { x: this.corps.x, y: b.y + b.h * 0.55 }; }
-  contient(X: number, Y: number, marge = 0): boolean { const b = this.corps.boite, r = b.w * 0.16; return X > b.x + r - marge && X < b.x + b.w - r + marge && Y > b.y - marge && Y < b.y + b.h + 4 + marge; }
+  contient(X: number, Y: number, marge = 0): boolean { const b = this.boite, r = b.w * 0.16; return X > b.x + r - marge && X < b.x + b.w - r + marge && Y > b.y - marge && Y < b.y + b.h + 4 + marge; }
 
   maj(t: number, dt: number): void {
     // Trajets
@@ -217,7 +238,7 @@ export class Pion {
       const q = this.trajets[0]!, k = (t - q.debut) / q.duree;
       if (k < 0) break;
       bouge = true;
-      if (q.genre === 'marche' && (this.cx !== q.vers[0] || this.cy !== q.vers[1])) this.corps.regarder(directionVers([this.cx, this.cy], q.vers));
+      if (q.genre === 'marche' && (this.cx !== q.vers[0] || this.cy !== q.vers[1])) this.tourner(directionVers([this.cx, this.cy], q.vers));
       const p = Math.min(1, k);
       this.cx = q.de[0] + (q.vers[0] - q.de[0]) * p; this.cy = q.de[1] + (q.vers[1] - q.de[1]) * p;
       this.corps.z = q.genre === 'bond' ? Math.sin(Math.PI * p) * q.haut : 0;
@@ -226,14 +247,16 @@ export class Pion {
       const dernier = this.trajets.length === 1, marchait = q.genre === 'marche';
       if (dernier) this.caler();
       this.trajets.shift();
-      if (dernier) { if (marchait && this.corps.enCours === 'marche') void this.corps.jouer('repos'); this.finir(); }
+      if (dernier) { if (marchait && this.porteur.enCours === 'marche') void this.porteur.jouer('repos'); this.finir(); }
     }
     if (bouge || this.trajets.length) this.caler();
+    if (this.monture) { this.monture.cadence = Math.sqrt(this.allure); this.monture.maj(t); this.seller(); } else this.corps.cadence = this.allure > 1 ? 1 + (this.allure - 1) * 0.55 : 1;
     this.corps.maj(t);
+    this.compagnon?.maj(t, dt);
 
     const { x, y } = this.corps, b = this.corps.boite, s = this.corps.echelle;
     if (this.anneauVisible || this.actif) {
-      const k = this.actif ? 1 + 0.05 * Math.sin(t / 190) : 1, l = 62 * Math.max(0.8, Math.min(1.9, s * this.corps.apparence.hauteur / 84));
+      const k = this.actif ? 1 + 0.05 * Math.sin(t / 190) : 1, l = 62 * Math.max(0.8, Math.min(1.9, this.monture ? 1.35 : s * this.corps.apparence.hauteur / 84));
       this.anneauSol.setPosition(x, y - 3).setDisplaySize(l * k * 1.28, l * k * 0.69).setTint(this.actif ? 0xffd86b : TEINTES[this.camp]).setAlpha((this.actif ? 1 : 0.85) * this.alpha);
     }
     let haut = b.y - 7;
@@ -256,6 +279,6 @@ export class Pion {
   detruire(): void {
     if (this.detruit) return;
     this.detruit = true; this.trajets = []; this.finir(); this.barreDeVie(null); this.marqueurs([]); this.etiquette(null); this.signal(null);
-    this.anneauSol.destroy(); this.fleche.destroy(); this.corps.detruire();
+    this.anneauSol.destroy(); this.fleche.destroy(); this.corps.detruire(); this.monture?.detruire(); this.compagnon?.detruire(); this.compagnon = null;
   }
 }

@@ -367,6 +367,8 @@ export function dessinerArtisan(a: ArtisanVu, o: OptionsDessin = {}): Promise<De
 const HAUT_MOYEN = 247, ECHELLE_JEU = .62, textures = new WeakMap<object, Map<string, Promise<Apparence | null>>>();
 /** Allure : les lourds bougent lentement, les vifs plus vite ; le Pâtissorcier ne touche pas le sol. */
 const VIF: Partial<Record<ClasseId, number>> = { bouchevalier: .84, levainqueur: .9, fromagicien: .94, patissorcier: 1.08, traitreur: 1.14 }, FLOTTE: Partial<Record<ClasseId, number>> = { patissorcier: 6 };
+/** Hauteur des hanches, en part du corps : là où l'on plie pour s'asseoir sur une monture. */
+const HANCHE: Record<ClasseId, number> = { levainqueur: .27, patissorcier: .2, bouchevalier: .3, pateladin: .43, fromagicien: .2, merlanceur: .47, traitreur: .37, legumancien: .42 };
 
 /** L'apparence d'un artisan pour `Corps`. Les textures sont partagées entre artisans pareils. */
 export function apparenceArtisan(scene: Scene, a: ArtisanVu): Promise<Apparence | null> {
@@ -390,7 +392,7 @@ async function composer(scene: Scene, a: ArtisanVu, cle: string): Promise<Appare
   };
   const avant = vue(d, M), arriere = vue(o, d.toile.width + 3 * M);
   if (!scene.textures.exists(cle)) scene.textures.addCanvas(cle, c);
-  return { avant, arriere, dosVers: 'NO', hauteur: TAILLE_ARTISAN * PLAN[classe].haut / HAUT_MOYEN * haut / d.corps.h, vif: VIF[classe], flotte: FLOTTE[classe] };
+  return { avant, arriere, dosVers: 'NO', hauteur: TAILLE_ARTISAN * PLAN[classe].haut / HAUT_MOYEN * haut / d.corps.h, vif: VIF[classe], flotte: FLOTTE[classe], hanche: HANCHE[classe] * d.corps.h / haut };
 }
 /** Libère les textures des artisans, sauf ceux qu'on garde. À appeler quand plus aucun `Corps` ne s'en sert. */
 export function oublierArtisans(scene: Scene, garder: readonly ArtisanVu[] = []): void {

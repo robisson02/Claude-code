@@ -9648,5 +9648,152 @@
     "haut": 226
    }
   ]
+ },
+ "mascottes": {
+  "max": 2048,
+  "qualite": 86,
+  "images": [
+   {
+    "nom": "k:poussin-d-etoile",
+    "source": "monstres/poussin-d-etoile",
+    "haut": 150
+   },
+   {
+    "nom": "k:ra-thon-laveur",
+    "source": "monstres/ra-thon-laveur",
+    "haut": 150
+   },
+   {
+    "nom": "k:lapain-nain",
+    "source": "monstres/lapain-nain",
+    "haut": 150
+   },
+   {
+    "nom": "k:penny-cilline",
+    "source": "monstres/penny-cilline",
+    "haut": 150
+   },
+   {
+    "nom": "k:cocotte-en-fonte",
+    "source": "monstres/cocotte-en-fonte",
+    "haut": 150
+   },
+   {
+    "nom": "k:rouge-gorge-des-gorges",
+    "source": "monstres/rouge-gorge-des-gorges",
+    "haut": 150
+   },
+   {
+    "nom": "k:chaton-gateau",
+    "source": "monstres/chaton-gateau",
+    "haut": 150
+   },
+   {
+    "nom": "k:salamande",
+    "source": "monstres/salamande",
+    "haut": 150
+   },
+   {
+    "nom": "k:oeuf-a-la-coq",
+    "source": "monstres/oeuf-a-la-coq",
+    "haut": 150
+   },
+   {
+    "nom": "k:blanc-bec",
+    "source": "monstres/blanc-bec",
+    "haut": 150
+   },
+   {
+    "nom": "k:chou-cas",
+    "source": "monstres/chou-cas",
+    "haut": 150
+   },
+   {
+    "nom": "k:chat-riot",
+    "source": "monstres/chat-riot",
+    "haut": 150
+   },
+   {
+    "nom": "k:phoque-accia",
+    "source": "monstres/phoque-accia",
+    "haut": 150
+   },
+   {
+    "nom": "k:petit-morse-ceau",
+    "source": "monstres/petit-morse-ceau",
+    "haut": 150
+   },
+   {
+    "nom": "k:agneau-pascal",
+    "source": "monstres/agneau-pascal",
+    "haut": 150
+   },
+   {
+    "nom": "k:patou-petit",
+    "source": "monstres/patou-petit",
+    "haut": 150
+   },
+   {
+    "nom": "k:fennectar",
+    "source": "monstres/fennectar",
+    "haut": 150
+   }
+  ]
+ },
+ "montures": {
+  "max": 2048,
+  "qualite": 86,
+  "images": [
+   {
+    "nom": "k:hippo-campagne",
+    "source": "monstres/hippo-campagne",
+    "haut": 330
+   },
+   {
+    "nom": "k:charolais-a-voile",
+    "source": "monstres/charolais-a-voile",
+    "haut": 330
+   },
+   {
+    "nom": "k:cerf-ise",
+    "source": "monstres/cerf-ise",
+    "haut": 330
+   },
+   {
+    "nom": "k:bon-petit-diable",
+    "source": "monstres/bon-petit-diable",
+    "haut": 330
+   },
+   {
+    "nom": "k:clou-de-girafe",
+    "source": "monstres/clou-de-girafe",
+    "haut": 330
+   },
+   {
+    "nom": "k:veau-l-au-vent",
+    "source": "monstres/veau-l-au-vent",
+    "haut": 330
+   },
+   {
+    "nom": "k:bouquetin-garni",
+    "source": "monstres/bouquetin-garni",
+    "haut": 330
+   },
+   {
+    "nom": "k:taco-tacot",
+    "source": "monstres/taco-tacot",
+    "haut": 330
+   },
+   {
+    "nom": "k:tubermule",
+    "source": "monstres/tubermule",
+    "haut": 330
+   },
+   {
+    "nom": "k:yackourt",
+    "source": "monstres/yackourt",
+    "haut": 330
+   }
+  ]
  }
 }

@@ -2,6 +2,7 @@
 import * as Phaser from 'phaser';
 import type { Direction } from '../types/commun';
 import { OMBRE, creerOmbreRonde } from './decors';
+import { type Selle, hauteurLigne } from './montures';
 
 export type Anim = 'repos' | 'marche' | 'attaque' | 'incantation' | 'coup' | 'chute' | 'victoire' | 'saut' | 'apparition' | 'parade';
 
@@ -18,21 +19,56 @@ export interface Apparence {
   vif?: number;
   /** Ne touche pas le sol : flotte à cette hauteur. */
   flotte?: number;
+  /** Une monture : où l'on s'assied. */
+  selle?: Selle;
+  /** Elle a des roues : elle tressaute au lieu de marcher. */
+  roule?: boolean;
+  /** Hauteur des hanches (part de l'image, depuis le bas), pour s'asseoir. */
+  hanche?: number;
 }
 
-const NX = 4, NY = 6, NV = (NX + 1) * (NY + 1);
+/** Un maillage : `nx` colonnes de carreaux sur `ny` rangs ; chaque sommet a sa place dans l'image (parts, 0,0 en haut à gauche). */
+interface Grille { nx: number; ny: number; a: number[]; b: number[] }
+const regulier = (n: number) => Array.from({ length: n + 1 }, (_, i) => i / n);
+function grille(colonnes: number[], rangs: (x: number) => number[]): Grille {
+  const r = colonnes.map(rangs), ny = r[0]!.length - 1, g: Grille = { nx: colonnes.length - 1, ny, a: [], b: [] };
+  for (let j = 0; j <= ny; j++) for (let i = 0; i < colonnes.length; i++) { g.a.push(colonnes[i]!); g.b.push(r[i]![j]!); }
+  return g;
+}
+const CORPS = grille(regulier(4), () => regulier(6));
+/** Une monture : trois rangs au-dessus de la ligne de la selle, quatre en dessous. */
+const AU_DESSUS = 3, AU_DESSOUS = 4;
+const grilleSellee = (q: Selle): Grille => grille([...new Set([...regulier(4).filter(x => q.ligne.every(p => Math.abs(p[0] - x) > 0.05)), ...q.ligne.map(p => p[0])])].sort((a, b) => a - b),
+  x => { const h = hauteurLigne(q.ligne, x); return [...Array.from({ length: AU_DESSUS }, (_, i) => h * i / AU_DESSUS), ...Array.from({ length: AU_DESSOUS + 1 }, (_, i) => h + (1 - h) * i / AU_DESSOUS)]; });
 const DUREES: Record<Anim, number> = { repos: 0, marche: 0, attaque: 460, incantation: 620, coup: 380, chute: 620, victoire: 900, saut: 420, apparition: 460, parade: 420 };
-const INDICES: number[] = [];
-for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const a = j * (NX + 1) + i, b = a + 1, c = a + NX + 1, d = c + 1; INDICES.push(a, b, c, 0, b, d, c, 0); }
+/** Les triangles d'une grille, à partir d'un rang. */
+function triangles({ nx, ny }: Grille, rang = 0): number[] {
+  const o: number[] = [];
+  for (let j = rang; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1; o.push(a, b, c, 0, b, d, c, 0); }
+  return o;
+}
+const INDICES = triangles(CORPS);
+/** Assis, on plie les jambes. */
+const JAMBES = 0.42;
 
 interface Pose { dx: number; dy: number; ex: number; ey: number; rot: number; cis: number; gonfle: number; jambe: number; alpha: number; eclat: number }
 const P: Pose = { dx: 0, dy: 0, ex: 1, ey: 1, rot: 0, cis: 0, gonfle: 0, jambe: 0, alpha: 1, eclat: 0 };
+const PT = { x: 0, y: 0 };
 const doux = (t: number) => t * t * (3 - 2 * t), borne = (t: number) => (t < 0 ? 0 : t > 1 ? 1 : t), part = (t: number, a: number, b: number) => borne((t - a) / (b - a));
 
 export class Corps {
   readonly maille: Phaser.GameObjects.Mesh2D;
   readonly ombre: Phaser.GameObjects.Mesh2D;
   readonly contact: Phaser.GameObjects.Image;
+  /** Ce qu'une monture montre devant les jambes de qui la monte (mêmes sommets que `maille`). */
+  private readonly devant: Phaser.GameObjects.Mesh2D | null = null;
+  private readonly grille: Grille;
+  /** Où est la selle en ce moment, dans le monde : elle suit les mouvements de la bête. */
+  readonly siege = { x: 0, y: 0 };
+  /** Assis sur une monture : là où posent les hanches. Il ne touche plus le sol. */
+  assise: { x: number; y: number; penche: number } | null = null;
+  /** Rythme des pas : 1 = d'ordinaire. */
+  cadence = 1;
   x = 0; y = 0;
   /** Hauteur au-dessus du sol (bond). */
   z = 0;
@@ -52,13 +88,19 @@ export class Corps {
 
   constructor(readonly scene: Phaser.Scene, public apparence: Apparence) {
     this.vue = apparence.avant;
-    const v = new Array<number>(NV * 4).fill(0);
+    const q = apparence.selle;
+    this.grille = q ? grilleSellee(q) : CORPS;
+    const v = new Array<number>(this.grille.a.length * 4).fill(0);
     this.ombre = new Phaser.GameObjects.Mesh2D(scene, 0, 0, this.vue.cle, new Array<number>(16).fill(0), [0, 1, 2, 0, 1, 3, 2, 0]);
     this.ombre.setTintMode(Phaser.TintModes.FILL).setTint(0x10180f);
-    this.maille = new Phaser.GameObjects.Mesh2D(scene, 0, 0, this.vue.cle, v, INDICES.slice());
+    this.maille = new Phaser.GameObjects.Mesh2D(scene, 0, 0, this.vue.cle, v, q ? triangles(this.grille) : INDICES.slice());
+    if (q) {
+      this.devant = new Phaser.GameObjects.Mesh2D(scene, 0, 0, this.vue.cle, v, triangles(this.grille, AU_DESSUS));
+      this.devant.vertices = this.maille.vertices;
+    }
     creerOmbreRonde(scene);
     this.contact = scene.add.image(0, 0, 'ombre-ronde').setTint(0x10180f);
-    scene.add.existing(this.ombre); scene.add.existing(this.maille);
+    scene.add.existing(this.ombre); scene.add.existing(this.maille); if (this.devant) scene.add.existing(this.devant);
     this.poserTexture();
   }
 
@@ -72,13 +114,13 @@ export class Corps {
     this.vue = dos ? a.arriere! : a.avant;
     // Face peinte vers SO ; dos peint vers NE ou NO.
     this.miroir = dos ? this.direction !== (a.dosVers ?? 'NE') : this.direction === 'SE' || this.direction === 'NE';
-    if (this.maille.texture.key !== this.vue.cle) { this.maille.setTexture(this.vue.cle); this.ombre.setTexture(this.vue.cle); }
+    if (this.maille.texture.key !== this.vue.cle) { this.maille.setTexture(this.vue.cle); this.ombre.setTexture(this.vue.cle); this.devant?.setTexture(this.vue.cle); }
     this.poserTexture();
   }
 
   private poserTexture(): void {
-    const { vue: q, maille, ombre } = this, v = maille.vertices, o = ombre.vertices;
-    for (let j = 0, k = 0; j <= NY; j++) for (let i = 0; i <= NX; i++, k += 4) { v[k + 2] = (q.x + q.w * i / NX) / q.tl; v[k + 3] = 1 - (q.y + q.h * j / NY) / q.th; }
+    const { vue: q, maille, ombre, grille: { a, b } } = this, v = maille.vertices, o = ombre.vertices;
+    for (let n = 0; n < a.length; n++) { v[n * 4 + 2] = (q.x + q.w * a[n]!) / q.tl; v[n * 4 + 3] = 1 - (q.y + q.h * b[n]!) / q.th; }
     for (let k = 0; k < 4; k++) { o[k * 4 + 2] = (q.x + q.w * (k & 1)) / q.tl; o[k * 4 + 3] = 1 - (q.y + q.h * (k >> 1)) / q.th; }
   }
 
@@ -111,7 +153,9 @@ export class Corps {
     P.ex = 1 - 0.010 * r; P.ey = 1 + 0.017 * r; P.gonfle = 0.016 * r; P.cis = 0.012 * Math.sin(w * 1.3);
     switch (this.anim) {
       case 'marche': {
-        const c = (t - this.debut) / 1000 * vif * 5.6, saut = Math.abs(Math.sin(c * Math.PI / 2));
+        const c = (t - this.debut) / 1000 * vif * this.cadence * 5.6, saut = Math.abs(Math.sin(c * Math.PI / 2));
+        // Des roues : de petits cahots, et la caisse qui se cabre un peu
+        if (a.roule) { P.dy = -H * (0.012 * Math.abs(Math.sin(c * 4.7)) + 0.014 * saut); P.rot = 0.016 * Math.sin(c * 5.3) - 0.03 * (this.miroir ? 1 : -1); break; }
         P.dy = -H * 0.05 * saut; P.ey = 1 + 0.035 * saut - 0.02; P.ex = 1 - 0.02 * saut + 0.012; P.rot = 0.045 * Math.sin(c * Math.PI); P.jambe = Math.sin(c * Math.PI); P.cis = 0.05 * (this.miroir ? 1 : -1);
         break;
       }
@@ -141,21 +185,26 @@ export class Corps {
       case 'apparition': { const m = p < 1 ? 1 - Math.pow(2, -9 * p) * Math.cos(p * 9) : 1; P.ex = m * (1 + 0.3 * (1 - p)); P.ey = m; P.alpha = part(p, 0, 0.25); P.eclat = 0.8 * (1 - p); break; }
       default:
     }
-    const flotte = a.flotte ? a.flotte + Math.sin(w * 1.9) * a.flotte * 0.25 : 0, haut = this.z + flotte - P.dy;
-    const X = this.x + P.dx, Y = this.y - this.z - flotte + P.dy, m = this.miroir ? -1 : 1, cos = Math.cos(P.rot), sin = Math.sin(P.rot), v = maille.vertices;
-    for (let j = 0, k = 0; j <= NY; j++) {
-      const f = 1 - j / NY, y0 = -H * f * P.ey, g = 1 + P.gonfle * Math.sin(Math.PI * f), bas = f < 0.34 ? 1 - f / 0.34 : 0, cis = P.cis * f * f * H;
-      for (let i = 0; i <= NX; i++, k += 4) {
-        const ux = (W * i / NX - pied) * m, u = ux / (W * 0.5), pas = P.jambe > 0 ? Math.max(0, -u) * P.jambe : Math.max(0, u) * -P.jambe;
-        const x = ux * P.ex * g + cis, y = y0 - bas * pas * H * 0.11;
-        v[k] = X + x * cos - y * sin; v[k + 1] = Y + x * sin + y * cos;
-      }
-    }
+    // Assis, le corps est posé par les hanches, les jambes pliées
+    const s0 = this.assise, hanche = s0 ? a.hanche ?? 0.3 : 0;
+    if (s0) P.rot += s0.penche;
+    const flotte = a.flotte && !s0 ? a.flotte + Math.sin(w * 1.9) * a.flotte * 0.25 : 0, haut = this.z + flotte - P.dy;
+    const X = (s0 ? s0.x : this.x) + P.dx, Y = (s0 ? s0.y : this.y - this.z - flotte) + P.dy, m = this.miroir ? -1 : 1, cos = Math.cos(P.rot), sin = Math.sin(P.rot), v = maille.vertices, { a: ga, b: gb } = this.grille;
+    // Un point de l'image, déformé par la pose
+    const poser = (u0: number, v0: number): void => {
+      const f = 1 - v0, y0 = -H * (s0 ? (f - hanche) * (f < hanche ? JAMBES : 1) : f) * P.ey, g = 1 + P.gonfle * Math.sin(Math.PI * f), bas = f < 0.34 ? 1 - f / 0.34 : 0;
+      const ux = (W * u0 - pied) * m, u = ux / (W * 0.5), pas = P.jambe > 0 ? Math.max(0, -u) * P.jambe : Math.max(0, u) * -P.jambe, x = ux * P.ex * g + P.cis * f * f * H, y = y0 - bas * pas * H * 0.11;
+      PT.x = X + x * cos - y * sin; PT.y = Y + x * sin + y * cos;
+    };
+    for (let n = 0; n < ga.length; n++) { poser(ga[n]!, gb[n]!); v[n * 4] = PT.x; v[n * 4 + 1] = PT.y; }
+    if (a.selle) { poser(a.selle.x, a.selle.y); this.siege.x = PT.x; this.siege.y = PT.y; }
     if (this.vise) P.eclat = Math.max(P.eclat, 0.13 + 0.12 * Math.sin(t / 115));
     const al = P.alpha * this.alphaVoulu;
     maille.setAlpha(al);
     if (P.eclat > 0.02) { const e = Math.round(255 * Math.min(1, P.eclat)); maille.setTintMode(Phaser.TintModes.ADD).setTint((e << 16) | (e << 8) | Math.round(e * 0.86)); }
     else maille.setTintMode(Phaser.TintModes.MULTIPLY).setTint(this.teinte);
+    if (this.devant) { this.devant.vertices = maille.vertices; this.devant.setAlpha(al).setTintMode(maille.tintMode).setTint(maille.tint); }
+    if (s0) { ombre.setAlpha(0); this.contact.setAlpha(0); return; }
     // L'ombre : la silhouette couchée ; elle s'éloigne et pâlit quand le corps s'élève.
     const o = ombre.vertices, hx = H * OMBRE.x * P.ey, hy = H * OMBRE.y * P.ey, sx = this.x + P.dx * 0.8 + haut * OMBRE.x, sy = this.y - 1 + haut * OMBRE.y, x0 = -pied * m * P.ex, x1 = (W - pied) * m * P.ex;
     o[0] = sx + x0 + hx; o[1] = sy + hy; o[4] = sx + x1 + hx; o[5] = sy + hy; o[8] = sx + x0; o[9] = sy; o[12] = sx + x1; o[13] = sy;
@@ -164,11 +213,12 @@ export class Corps {
     this.contact.setPosition(this.x + P.dx * 0.8 + haut * OMBRE.x * 0.6, this.y - rc * 0.18 + haut * OMBRE.y * 0.6).setDisplaySize(rc * 2.2, rc * 1.15).setAlpha(0.8 * f);
   }
 
-  profondeur(p: number): void { this.maille.setDepth(p); this.ombre.setDepth(-790); this.contact.setDepth(-789); }
+  profondeur(p: number): void { this.maille.setDepth(p); this.devant?.setDepth(p + 0.4); this.ombre.setDepth(-790); this.contact.setDepth(-789); }
   /** Boîte approximative à l'écran, pour toucher et pour les étiquettes. */
   get boite(): { x: number; y: number; w: number; h: number } {
     const q = this.vue, s = this.apparence.hauteur / q.h * this.echelle, m = this.miroir ? q.w - q.piedX : q.piedX;
+    if (this.assise) return { x: this.assise.x - m * s, y: this.assise.y - q.h * s * (1 - (this.apparence.hanche ?? 0.3)), w: q.w * s, h: q.h * s };
     return { x: this.x - m * s, y: this.y - this.z - (this.apparence.flotte ?? 0) - q.h * s, w: q.w * s, h: q.h * s };
   }
-  detruire(): void { this.fini?.(); this.fini = null; this.maille.destroy(); this.ombre.destroy(); this.contact.destroy(); }
+  detruire(): void { this.fini?.(); this.fini = null; this.maille.destroy(); this.devant?.destroy(); this.ombre.destroy(); this.contact.destroy(); }
 }

@@ -138,6 +138,16 @@ export class VueCarte implements Terrain {
     }
   }
 
+  /** Un petit être posé là (position en cases) serait-il caché par un décor bas ? Les grands s'effacent d'eux-mêmes. */
+  cache(cx: number, cy: number, l: number, h: number): boolean {
+    const p = this.point([Math.round(cx), Math.round(cy)]), x = p.x + pointX(cx, cy) - pointX(Math.round(cx), Math.round(cy)), y = p.y + pointY(cx, cy) - pointY(Math.round(cx), Math.round(cy)) + 5, prof = profondeur(cx, cy, 4);
+    return this.decors.some(({ haut, casse, pose: q }) => {
+      if (haut || casse || q.prof <= prof) return false;
+      const x0 = q.x - q.piedX, large = Math.min(x + l / 2, x0 + q.w * 0.9) - Math.max(x - l / 2, x0 + q.w * 0.1), haute = Math.min(y, q.y) - Math.max(y - h, q.y - q.h * 0.9);
+      return large > l * 0.4 && haute > h * 0.4;
+    });
+  }
+
   // --- Vie ----------------------------------------------------------------------------------------------------------------
   /** Ces cases doivent se voir (portée d'un sort, places de départ) : ce qui se dresse devant elles s'efface tant qu'on en a besoin. */
   degager(cases: readonly Case[]): void {
@@ -162,7 +172,7 @@ export class VueCarte implements Terrain {
   /** Les grands décors s'effacent devant les personnages, ce qu'on peut toucher (récolte, passage, signe) et la case pointée. */
   private majDecors(t: number, dt: number): void {
     if (++this.compteur % 4 === 0) {
-      const pions = [...this.pions.values()].map(p => ({ b: p.corps.boite, prof: profondeur(p.cx, p.cy, 5) }));
+      const pions = [...this.pions.values()].flatMap(p => [p, ...(p.compagnon ? [p.compagnon] : [])]).map(p => ({ b: p.boite, prof: profondeur(p.cx, p.cy, 5) }));
       for (const { image: i } of this.objets) if (i.visible) pions.push({ b: { x: i.x - i.displayWidth * i.originX, y: i.y - i.displayHeight * i.originY, w: i.displayWidth, h: i.displayHeight }, prof: i.depth });
       if (this.pointee) { const p = this.point(this.pointee); pions.push({ b: { x: p.x - 16, y: p.y - 22, w: 32, h: 26 }, prof: profondeur(this.pointee[0], this.pointee[1], 5) }); }
       for (const d of this.decors) {
