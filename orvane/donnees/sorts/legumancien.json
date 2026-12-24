@@ -132,7 +132,7 @@
                 "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
                 "touche": "ennemis",
                 "effets": [
-                  { "type": "degats", "element": "C", "min": 6, "max": 8, "maitre": [8, 10] },
+                  { "type": "degats", "element": "C", "min": 6, "max": 8, "maitre": [8, 11] },
                   { "type": "rebond", "fois": 1, "rayon": 2, "part": 50 }
                 ],
                 "texte": "Une étincelle de radis frappe un ennemi, puis saute sur l'ennemi le plus proche.",
@@ -245,7 +245,7 @@
       "maitre": 5,
       "zone": { "forme": "ligne", "taille": 2, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 12, "max": 15, "maitre": [15, 19] }],
+      "effets": [{ "type": "degats", "element": "S", "min": 13, "max": 17, "maitre": [17, 21] }],
       "texte": "Ce haricot est aussi une petite flûte, et il siffle fort : le son traverse toute une ligne d'ennemis.",
       "change": "On ne change plus de place : le flageolet, haricot et petite flûte, siffle des dégâts Soufflé sur une ligne de 3 cases."
     }
@@ -353,7 +353,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 13, "max": 17, "maitre": [16, 21] },
+        { "type": "degats", "element": "E", "min": 14, "max": 18, "maitre": [17, 22] },
         { "type": "retire", "quoi": "pas", "n": 1 }
       ],
       "texte": "Le bouillon d'onze heures, celui qu'on sert pour empoisonner : il pèse sur l'estomac, et la cible perd 1 Pas.",
@@ -383,7 +383,7 @@
       "zone": { "forme": "rond", "taille": 1, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 11, "max": 14, "maitre": [14, 18] },
+        { "type": "degats", "element": "E", "min": 12, "max": 15, "maitre": [15, 19] },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 1 }
       ],
       "texte": "Une averse de petits pois tombe du ciel, par-dessus les obstacles, et s'écrase en purée sous les pieds : les ennemis touchés sont ramollis et pataugent.",
@@ -411,7 +411,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 10, "max": 13, "maitre": [13, 16] },
+        { "type": "degats", "element": "C", "min": 11, "max": 14, "maitre": [14, 17] },
         { "type": "si", "condition": "cibleTombe", "effets": [{ "type": "gainCM", "n": 1, "qui": "soi" }] }
       ],
       "texte": "Un petit pois chargé comme une pile, qui tombe pile poil. S'il fait tomber la cible, la charge te revient : 1 coup de main de plus.",
@@ -440,7 +440,7 @@
       "maitre": 5,
       "zone": { "forme": "rond", "taille": 2, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 11, "max": 14, "maitre": [14, 18] }],
+      "effets": [{ "type": "degats", "element": "S", "min": 12, "max": 16, "maitre": [16, 20] }],
       "texte": "Tu souffles sur l'aigrette : les graines s'envolent et piquent tous les ennemis d'une large zone.",
       "change": ""
     },
@@ -597,7 +597,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 14, "max": 18, "maitre": [18, 23] },
+        { "type": "degats", "element": "C", "min": 15, "max": 19, "maitre": [19, 24] },
         { "type": "rebond", "fois": 2, "rayon": 2, "part": 50 }
       ],
       "texte": "Un radis radioactif : son éclair saute d'un ennemi à l'autre, deux fois.",
@@ -655,7 +655,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 14, "max": 17, "maitre": [18, 21] },
+        { "type": "degats", "element": "E", "min": 15, "max": 18, "maitre": [19, 22] },
         { "type": "etat", "etat": "enracine", "tours": 2, "couches": 1 }
       ],
       "texte": "Des racines gorgées d'eau sortent du sol et se nouent aux chevilles : la cible ne marche plus pendant 2 tours. Il faut ensuite un tour pour refaire un nœud pareil : la cible a toujours un tour de répit.",
@@ -710,7 +710,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 14, "max": 18, "maitre": [18, 23] },
+        { "type": "degats", "element": "E", "min": 15, "max": 19, "maitre": [19, 24] },
         { "type": "etat", "etat": "ramolli", "tours": 2, "couches": 1 }
       ],
       "texte": "Un oignon qui fait pleurer : les yeux pleins de larmes, la cible avance à tâtons. Elle est ramollie pendant 2 tours ; un deuxième oignon le tour suivant, et elle perd 2 Pas.",
@@ -737,7 +737,7 @@
       "maitre": 5,
       "zone": { "forme": "ligne", "taille": 3, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 17, "max": 21, "maitre": [21, 26] }, { "type": "attire", "cases": 1 }],
+      "effets": [{ "type": "degats", "element": "S", "min": 19, "max": 24, "maitre": [24, 29] }, { "type": "attire", "cases": 1 }],
       "texte": "Un coup de vent prend toute la rangée, et chacun avance d'une case vers toi : les voilà en rang d'oignons.",
       "change": "L'oignon ne fait plus pleurer une seule cible : un coup de vent frappe toute une ligne de 4 cases en Soufflé et attire chaque ennemi d'une case vers toi."
     }
@@ -878,7 +878,7 @@
                 "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
                 "touche": "ennemis",
                 "effets": [
-                  { "type": "degats", "element": "E", "min": 17, "max": 21, "maitre": [21, 26] },
+                  { "type": "degats", "element": "E", "min": 18, "max": 22, "maitre": [22, 28] },
                   { "type": "retire", "quoi": "pas", "n": 1 }
                 ],
                 "texte": "Une torpille de chou, lancée de loin, qui coupe les jambes : la cible perd 1 Pas.",
@@ -942,7 +942,7 @@
       "maitre": 5,
       "zone": { "forme": "croix", "taille": 2, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 18, "max": 22, "maitre": [23, 28] }],
+      "effets": [{ "type": "degats", "element": "S", "min": 20, "max": 25, "maitre": [26, 31] }],
       "texte": "Les pommes de terre gonflent comme des ballons, puis éclatent toutes ensemble.",
       "change": "La patate ne vise plus une seule cible : les pommes soufflées éclatent sur une grande croix, en Soufflé, sans Brûlé."
     }
@@ -1017,7 +1017,7 @@
           "touche": "ennemis",
           "maitre": 10,
           "effets": [
-            { "type": "degats", "element": "C", "min": 13, "max": 16, "maitre": [16, 20] },
+            { "type": "degats", "element": "C", "min": 14, "max": 17, "maitre": [17, 21] },
             { "type": "rebond", "fois": 1, "rayon": 2, "part": 50 }
           ]
         }
@@ -1049,7 +1049,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 24, "max": 28, "maitre": [30, 35] },
+        { "type": "degats", "element": "C", "min": 25, "max": 30, "maitre": [32, 37] },
         { "type": "bonus", "carac": "pas", "valeur": 2, "tours": 1, "qui": "soi" }
       ],
       "texte": "Une branche de céleri branchée sur l'orage : la décharge part, et la célérité te donne 2 Pas pour ce tour.",
@@ -1077,7 +1077,7 @@
       "zone": { "forme": "ligne", "taille": 4, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 20, "max": 23, "maitre": [25, 29] },
+        { "type": "degats", "element": "E", "min": 21, "max": 24, "maitre": [27, 31] },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 1 }
       ],
       "texte": "Une branche de céleri pressée d'un coup : le jus gicle sur toute la ligne et colle aux pieds.",
@@ -1132,7 +1132,7 @@
       "zone": { "forme": "terrain", "taille": 0, "tailleMin": 0, "baisse": false },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "S", "min": 26, "max": 32, "maitre": [33, 40] },
+        { "type": "degats", "element": "S", "min": 29, "max": 36, "maitre": [37, 45] },
         {
           "type": "pose",
           "quoi": "graine",
@@ -1171,7 +1171,7 @@
                 "maitre": 5,
                 "zone": { "forme": "rond", "taille": 1, "tailleMin": 0, "baisse": true },
                 "touche": "ennemis",
-                "effets": [{ "type": "degats", "element": "S", "min": 15, "max": 19, "maitre": [19, 24] }],
+                "effets": [{ "type": "degats", "element": "S", "min": 17, "max": 21, "maitre": [21, 27] }],
                 "texte": "Le Pissenlit géant secoue sa tête : une nuée d'aigrettes pique les ennemis d'une petite zone.",
                 "change": ""
               }

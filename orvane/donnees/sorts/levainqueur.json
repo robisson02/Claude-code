@@ -21,7 +21,7 @@
       "maitre": 10,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "T", "min": 18, "max": 22, "maitre": [23, 28] }],
+      "effets": [{ "type": "degats", "element": "T", "min": 18, "max": 22, "maitre": [24, 29] }],
       "texte": "Un coup des deux pognes, et l'ennemi est dans le pétrin.",
       "change": ""
     },
@@ -47,7 +47,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 14, "max": 18, "maitre": [18, 23] },
+        { "type": "degats", "element": "E", "min": 15, "max": 20, "maitre": [20, 25] },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 2 }
       ],
       "texte": "Bassiner, c'est ajouter de l'eau pour assouplir la pâte. Ça marche aussi sur l'ennemi.",
@@ -111,7 +111,7 @@
       "maitre": 10,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "C", "min": 9, "max": 12, "maitre": [11, 15] }],
+      "effets": [{ "type": "degats", "element": "C", "min": 11, "max": 15, "maitre": [14, 18] }],
       "texte": "Une fournée faite en un éclair : pas le temps de cuire, et presque rien à payer.",
       "change": "Elle ne cuit plus au sol : elle part tout de suite, en ligne, sur une seule cible, et ne coûte que 2 coups de main, en Éclair."
     }
@@ -138,7 +138,7 @@
       "maitre": 5,
       "zone": { "forme": "rond", "taille": 1, "tailleMin": 1, "baisse": false },
       "touche": "ennemis",
-      "effets": [{ "type": "bond" }, { "type": "degats", "element": "S", "min": 15, "max": 17, "maitre": [19, 21] }],
+      "effets": [{ "type": "bond" }, { "type": "degats", "element": "S", "min": 20, "max": 22, "maitre": [24, 28] }],
       "texte": "Coûte que coûte, il y va : il bondit, et sa croûte éclate autour de lui quand il retombe.",
       "change": ""
     },
@@ -164,7 +164,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 10, "max": 13, "maitre": [13, 16] },
+        { "type": "degats", "element": "C", "min": 12, "max": 16, "maitre": [16, 19] },
         { "type": "bonus", "carac": "pas", "valeur": 2, "tours": 1, "qui": "soi" }
       ],
       "texte": "Un morceau sur le pouce, une pogne au passage, et ça repart.",
@@ -221,7 +221,7 @@
       "maitre": 5,
       "zone": { "forme": "cone", "taille": 2, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 12, "max": 16, "maitre": [15, 20] }],
+      "effets": [{ "type": "degats", "element": "S", "min": 15, "max": 21, "maitre": [20, 25] }],
       "texte": "Le mistral se lève et emporte les miettes.",
       "change": "Les miettes ne visent plus une cible : le vent les emporte en cône devant toi, sur 9 cases, en Soufflé, sans brûlure."
     }
@@ -274,7 +274,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 14, "max": 18, "maitre": [18, 23] },
+        { "type": "degats", "element": "C", "min": 17, "max": 22, "maitre": [22, 27] },
         { "type": "rebond", "fois": 1, "rayon": 2, "part": 50 }
       ],
       "texte": "Le ciel ne bénit plus : il foudroie, et la foudre saute sur le voisin.",
@@ -303,7 +303,7 @@
       "maitre": 10,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "T", "min": 16, "max": 20, "maitre": [20, 25] }, { "type": "pousse", "cases": 1 }],
+      "effets": [{ "type": "degats", "element": "T", "min": 16, "max": 20, "maitre": [20, 26] }, { "type": "pousse", "cases": 1 }],
       "texte": "Pas de magie : une baguette de la veille, dure comme du bois, et l'ennemi recule.",
       "change": ""
     },
@@ -329,7 +329,7 @@
       "zone": { "forme": "croix", "taille": 1, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 10, "max": 14, "maitre": [13, 18] },
+        { "type": "degats", "element": "E", "min": 11, "max": 15, "maitre": [14, 20] },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 1 }
       ],
       "texte": "Du sorcier au sourcier : la baguette tremble, et l'eau jaillit sous les pieds.",
@@ -367,7 +367,7 @@
           "zone": { "forme": "rond", "taille": 1, "tailleMin": 0, "baisse": true },
           "touche": "ennemis",
           "maitre": 15,
-          "effets": [{ "type": "degats", "element": "F", "min": 31, "max": 37, "maitre": [39, 46] }]
+          "effets": [{ "type": "degats", "element": "F", "min": 32, "max": 38, "maitre": [40, 47] }]
         }
       ],
       "texte": "Un vrai four au sol : il cuit deux tours en cachant la vue, puis il éclate, sauf si l'ennemi le casse avant. Un four, ça prend de la place : relance de 2 tours, deux au plus sur le terrain.",
@@ -402,7 +402,7 @@
           "zone": { "forme": "rond", "taille": 2, "tailleMin": 0, "baisse": true },
           "touche": "ennemis",
           "maitre": 5,
-          "effets": [{ "type": "degats", "element": "S", "min": 22, "max": 27, "maitre": [28, 34] }]
+          "effets": [{ "type": "degats", "element": "S", "min": 29, "max": 35, "maitre": [36, 44] }]
         }
       ],
       "texte": "Un four ventilé : la chaleur tourne un seul tour, puis elle souffle large, jusqu'à 2 cases autour.",
@@ -432,7 +432,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 15, "max": 19, "maitre": [19, 24] },
+        { "type": "degats", "element": "E", "min": 16, "max": 21, "maitre": [21, 26] },
         { "type": "etat", "etat": "ramolli", "tours": 2, "couches": 1 }
       ],
       "texte": "Un bâtard trempé : la mie molle colle aux pieds pendant deux tours.",
@@ -459,7 +459,7 @@
       "maitre": 10,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "T", "min": 18, "max": 23, "maitre": [23, 29] }],
+      "effets": [{ "type": "degats", "element": "T", "min": 18, "max": 24, "maitre": [24, 30] }],
       "texte": "Trois jours d'âge, dur comme la pierre : on le lance de tout près, même sans être au contact.",
       "change": "Le même bâtard, sec au lieu de trempé : il ne ralentit plus, il cogne plus fort, mais de 1 à 2 cases seulement, en Terroir."
     }
@@ -486,7 +486,7 @@
       "maitre": 5,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 14, "max": 17, "maitre": [18, 21] }, { "type": "attire", "cases": 3 }],
+      "effets": [{ "type": "degats", "element": "S", "min": 18, "max": 22, "maitre": [23, 28] }, { "type": "attire", "cases": 3 }],
       "texte": "On ramène la pâte vers soi, encore et encore, et l'ennemi avec.",
       "change": ""
     },
@@ -539,7 +539,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 15, "max": 19, "maitre": [19, 24] },
+        { "type": "degats", "element": "C", "min": 18, "max": 23, "maitre": [23, 28] },
         { "type": "rebond", "fois": 2, "rayon": 2, "part": 50 }
       ],
       "texte": "Une ficelle, c'est une baguette fine. Celle-ci conduit le courant d'un ennemi à l'autre.",
@@ -567,7 +567,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 13, "max": 17, "maitre": [16, 21] },
+        { "type": "degats", "element": "E", "min": 14, "max": 18, "maitre": [17, 23] },
         { "type": "etat", "etat": "enracine", "tours": 1, "couches": 1 }
       ],
       "texte": "Ficelé comme un rôti, il ne bouge plus.",
@@ -674,7 +674,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 16, "max": 21, "maitre": [20, 26] },
+        { "type": "degats", "element": "C", "min": 19, "max": 25, "maitre": [24, 32] },
         { "type": "si", "condition": "cibleTombe", "effets": [{ "type": "gainCM", "n": 1, "qui": "soi" }] }
       ],
       "texte": "On tire les rois, et on tire tout court : si la cible tombe, la fève est pour toi.",
@@ -703,7 +703,7 @@
       "maitre": 10,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "C", "min": 25, "max": 31, "maitre": [31, 39] }, { "type": "dans-le-dos" }],
+      "effets": [{ "type": "degats", "element": "C", "min": 31, "max": 37, "maitre": [37, 46] }, { "type": "dans-le-dos" }],
       "texte": "Comme une étoile filante, vive comme l'éclair : la brioche fonce, frappe et ressort derrière la cible. Elle revient un tour sur deux : on ne file pas deux fois de suite.",
       "change": ""
     },
@@ -728,7 +728,7 @@
       "maitre": 10,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "T", "min": 26, "max": 32, "maitre": [33, 40] }, { "type": "pousse", "cases": 1 }],
+      "effets": [{ "type": "degats", "element": "T", "min": 27, "max": 33, "maitre": [34, 41] }, { "type": "pousse", "cases": 1 }],
       "texte": "Un coup de tête de pioche, et la cible recule d'une case.",
       "change": "Plus de course : la brioche à tête frappe au contact, sans bouger, plus fort, et repousse d'une case, en Terroir."
     }
@@ -819,7 +819,7 @@
       "maitre": 5,
       "zone": { "forme": "ligne", "taille": 3, "tailleMin": 0, "baisse": false },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 20, "max": 24, "maitre": [25, 30] }],
+      "effets": [{ "type": "degats", "element": "S", "min": 25, "max": 31, "maitre": [32, 39] }],
       "texte": "Un courant d'air en tablier : on l'a à peine vu passer.",
       "change": "Le geindre ne reste plus : il passe en courant d'air et frappe tout de suite chaque ennemi d'une ligne de 4 cases, en Soufflé."
     }
@@ -847,7 +847,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 19, "max": 24, "maitre": [24, 30] },
+        { "type": "degats", "element": "E", "min": 21, "max": 26, "maitre": [26, 33] },
         { "type": "retire", "quoi": "cm", "n": 2 }
       ],
       "texte": "Le pain perdu ne l'est pas pour tout le monde : la cible perd 2 coups de main.",
@@ -874,7 +874,7 @@
       "maitre": 15,
       "zone": { "forme": "ligne", "taille": 1, "tailleMin": 0, "baisse": false },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "F", "min": 24, "max": 30, "maitre": [30, 38] }],
+      "effets": [{ "type": "degats", "element": "F", "min": 24, "max": 31, "maitre": [31, 39] }],
       "texte": "Doré des deux côtés.",
       "change": "Le pain perdu, doré à la poêle : il ne vole plus de coups de main, il frappe fort la cible et l'ennemi juste derrière, en Flambée."
     }
@@ -902,7 +902,7 @@
       "zone": { "forme": "rond", "taille": 3, "tailleMin": 1, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "F", "min": 40, "max": 50, "maitre": [50, 63] },
+        { "type": "degats", "element": "F", "min": 41, "max": 51, "maitre": [51, 64] },
         { "type": "renforce", "quoi": "famille:fournee", "valeur": 50, "tours": 2, "fois": 0 }
       ],
       "texte": "Le grand four s'ouvre : tout brûle autour de toi, et ce qui cuit encore éclate 50 % plus fort pendant 2 tours.",
@@ -930,7 +930,7 @@
       "zone": { "forme": "terrain", "taille": 0, "tailleMin": 0, "baisse": false },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 28, "max": 35, "maitre": [35, 44] },
+        { "type": "degats", "element": "E", "min": 31, "max": 38, "maitre": [38, 48] },
         { "type": "retire", "quoi": "pas", "n": 2 }
       ],
       "texte": "Tout le monde dans le pétrin : la pâte trop mouillée colle à tous les pieds.",

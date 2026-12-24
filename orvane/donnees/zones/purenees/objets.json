@@ -128,7 +128,7 @@
     "icone": { "forme": "beret", "couleurs": ["#F4E9C6", "#B6322C"] },
     "equipement": {
       "emplacement": "toque",
-      "stats": { "S": [41, 62], "rideau": [7, 10], "levure": [10, 16] },
+      "stats": { "S": [31, 47], "rideau": [5, 8], "levure": [4, 6], "victuailles": [136, 208] },
       "qualite": "artisan",
       "panoplie": "panoplie-du-pureneen",
       "apparence": { "forme": "beret", "couleurs": ["#F4E9C6", "#B6322C"] }
@@ -144,7 +144,7 @@
     "icone": { "forme": "cape", "couleurs": ["#F4E9C6", "#B6322C"] },
     "equipement": {
       "emplacement": "tablier",
-      "stats": { "S": [41, 63], "rideau": [7, 10], "victuailles": [103, 157] },
+      "stats": { "S": [37, 56], "rideau": [6, 9], "victuailles": [137, 210] },
       "qualite": "artisan",
       "panoplie": "panoplie-du-pureneen",
       "apparence": { "forme": "cape", "couleurs": ["#F4E9C6", "#B6322C"] }
@@ -160,7 +160,7 @@
     "icone": { "forme": "medaille", "couleurs": ["#F4E9C6", "#B6322C"] },
     "equipement": {
       "emplacement": "medaille",
-      "stats": { "S": [40, 62], "rideau": [7, 10], "coupDeMaitre": [3, 4] },
+      "stats": { "S": [30, 47], "rideau": [5, 8], "coupDeMaitre": [1, 2], "victuailles": [134, 206] },
       "qualite": "artisan",
       "panoplie": "panoplie-du-pureneen"
     }
@@ -175,7 +175,7 @@
     "icone": { "forme": "anneau", "couleurs": ["#F4E9C6", "#B6322C"] },
     "equipement": {
       "emplacement": "bague",
-      "stats": { "S": [59, 91], "rideau": [7, 10] },
+      "stats": { "S": [38, 58], "rideau": [5, 8], "victuailles": [132, 202] },
       "qualite": "artisan",
       "panoplie": "panoplie-du-pureneen"
     }
@@ -190,7 +190,7 @@
     "icone": { "forme": "ceinture", "couleurs": ["#F4E9C6", "#B6322C"] },
     "equipement": {
       "emplacement": "ceinture",
-      "stats": { "S": [39, 60], "rideau": [13, 20] },
+      "stats": { "S": [30, 45], "rideau": [8, 12], "victuailles": [131, 201] },
       "qualite": "artisan",
       "panoplie": "panoplie-du-pureneen",
       "apparence": { "forme": "ceinture", "couleurs": ["#F4E9C6", "#B6322C"] }
@@ -206,7 +206,7 @@
     "icone": { "forme": "espadrilles", "couleurs": ["#F4E9C6", "#B6322C"] },
     "equipement": {
       "emplacement": "sabots",
-      "stats": { "S": [39, 60], "rideau": [6, 10], "ouverture": [97, 149] },
+      "stats": { "S": [29, 45], "rideau": [5, 8], "ouverture": [39, 60], "victuailles": [130, 199] },
       "qualite": "artisan",
       "panoplie": "panoplie-du-pureneen",
       "apparence": { "forme": "espadrilles", "couleurs": ["#F4E9C6", "#B6322C"] }
@@ -222,7 +222,7 @@
     "icone": { "forme": "bonnet", "couleurs": ["#A8D4E8", "#4A6A8A"] },
     "equipement": {
       "emplacement": "toque",
-      "stats": { "E": [45, 69], "coupDeMaitre": [3, 4], "levure": [11, 17] },
+      "stats": { "E": [34, 52], "coupDeMaitre": [2, 3], "levure": [4, 7], "victuailles": [149, 229] },
       "qualite": "boss",
       "panoplie": "panoplie-du-pic-de-froid",
       "apparence": { "forme": "bonnet", "couleurs": ["#A8D4E8", "#4A6A8A"] }
@@ -238,7 +238,7 @@
     "icone": { "forme": "cape", "couleurs": ["#A8D4E8", "#4A6A8A"] },
     "equipement": {
       "emplacement": "tablier",
-      "stats": { "E": [45, 69], "coupDeMaitre": [3, 4], "victuailles": [112, 172] },
+      "stats": { "E": [40, 61], "coupDeMaitre": [2, 4], "victuailles": [149, 229] },
       "qualite": "boss",
       "panoplie": "panoplie-du-pic-de-froid",
       "apparence": { "forme": "cape", "couleurs": ["#A8D4E8", "#4A6A8A"] }
@@ -254,7 +254,7 @@
     "icone": { "forme": "medaille", "couleurs": ["#A8D4E8", "#4A6A8A"], "motif": "etoiles" },
     "equipement": {
       "emplacement": "medaille",
-      "stats": { "E": [45, 69], "coupDeMaitre": [6, 9] },
+      "stats": { "E": [34, 52], "coupDeMaitre": [3, 5], "victuailles": [149, 229] },
       "qualite": "boss",
       "panoplie": "panoplie-du-pic-de-froid"
     }
@@ -269,7 +269,7 @@
     "icone": { "forme": "harpon", "couleurs": ["#A8D4E8", "#4A6A8A"] },
     "equipement": {
       "emplacement": "outil",
-      "stats": { "E": [67, 103], "coupDeMaitre": [3, 4] },
+      "stats": { "E": [43, 66], "coupDeMaitre": [2, 3], "victuailles": [149, 229] },
       "qualite": "boss",
       "panoplie": "panoplie-du-pic-de-froid",
       "apparence": { "forme": "harpon", "couleurs": ["#A8D4E8", "#4A6A8A"] },
@@ -399,7 +399,7 @@
     "icone": { "forme": "poele", "couleurs": ["#B6322C", "#A8D4E8"] },
     "equipement": {
       "emplacement": "outil",
-      "stats": { "F": [53, 82], "victuailles": [89, 137] },
+      "stats": { "F": [48, 73], "victuailles": [119, 182] },
       "qualite": "soigne",
       "apparence": { "forme": "poele", "couleurs": ["#B6322C", "#A8D4E8"] },
       "outil": {
@@ -438,7 +438,7 @@
     "icone": { "forme": "bottes", "couleurs": ["#B6322C", "#A8D4E8"] },
     "equipement": {
       "emplacement": "sabots",
-      "stats": { "T": [36, 56], "fauxFuyant": [12, 19] },
+      "stats": { "T": [27, 42], "fauxFuyant": [7, 11], "victuailles": [121, 186] },
       "qualite": "soigne",
       "apparence": { "forme": "bottes", "couleurs": ["#B6322C", "#A8D4E8"] }
     }

@@ -128,7 +128,7 @@
     "icone": { "forme": "bonnet", "couleurs": ["#EFE3C8", "#2F7F86"], "motif": "rayures", "ornement": "bouton" },
     "equipement": {
       "emplacement": "toque",
-      "stats": { "S": [14, 22], "fauxFuyant": [2, 4], "levure": [4, 6] },
+      "stats": { "S": [11, 17], "fauxFuyant": [2, 3], "levure": [1, 2], "victuailles": [48, 73] },
       "qualite": "artisan",
       "panoplie": "panoplie-du-brie-coleur",
       "apparence": { "forme": "bonnet", "couleurs": ["#EFE3C8", "#2F7F86"], "motif": "rayures", "ornement": "bouton" }
@@ -144,7 +144,7 @@
     "icone": { "forme": "veste", "couleurs": ["#EFE3C8", "#2F7F86"] },
     "equipement": {
       "emplacement": "tablier",
-      "stats": { "S": [15, 23], "fauxFuyant": [2, 4], "victuailles": [37, 56] },
+      "stats": { "S": [13, 20], "fauxFuyant": [2, 3], "victuailles": [49, 75] },
       "qualite": "artisan",
       "panoplie": "panoplie-du-brie-coleur",
       "apparence": { "forme": "veste", "couleurs": ["#EFE3C8", "#2F7F86"] }
@@ -160,7 +160,7 @@
     "icone": { "forme": "medaille", "couleurs": ["#EFE3C8", "#2F7F86"], "ornement": "ruban" },
     "equipement": {
       "emplacement": "medaille",
-      "stats": { "S": [14, 21], "fauxFuyant": [2, 4], "coupDeMaitre": [1, 1] },
+      "stats": { "S": [12, 18], "fauxFuyant": [2, 3], "victuailles": [52, 79] },
       "qualite": "artisan",
       "panoplie": "panoplie-du-brie-coleur"
     }
@@ -175,7 +175,7 @@
     "icone": { "forme": "bague", "couleurs": ["#EFE3C8", "#2F7F86"] },
     "equipement": {
       "emplacement": "bague",
-      "stats": { "S": [20, 31], "fauxFuyant": [2, 3] },
+      "stats": { "S": [13, 20], "fauxFuyant": [2, 3], "victuailles": [45, 70] },
       "qualite": "artisan",
       "panoplie": "panoplie-du-brie-coleur"
     }
@@ -190,7 +190,7 @@
     "icone": { "forme": "cordon", "couleurs": ["#EFE3C8", "#2F7F86"] },
     "equipement": {
       "emplacement": "ceinture",
-      "stats": { "S": [13, 20], "fauxFuyant": [2, 3], "conservationS": [2, 3] },
+      "stats": { "S": [10, 15], "fauxFuyant": [2, 3], "conservationS": [1, 1], "victuailles": [44, 68] },
       "qualite": "artisan",
       "panoplie": "panoplie-du-brie-coleur",
       "apparence": { "forme": "cordon", "couleurs": ["#EFE3C8", "#2F7F86"] }
@@ -206,7 +206,7 @@
     "icone": { "forme": "bottes", "couleurs": ["#EFE3C8", "#2F7F86"], "motif": "ecailles" },
     "equipement": {
       "emplacement": "sabots",
-      "stats": { "S": [13, 20], "fauxFuyant": [4, 7] },
+      "stats": { "S": [10, 15], "fauxFuyant": [2, 4], "victuailles": [43, 66] },
       "qualite": "artisan",
       "panoplie": "panoplie-du-brie-coleur",
       "apparence": { "forme": "bottes", "couleurs": ["#EFE3C8", "#2F7F86"], "motif": "ecailles" }
@@ -222,7 +222,7 @@
     "icone": { "forme": "serre-tete", "couleurs": ["#5B4A75", "#F0A24A"] },
     "equipement": {
       "emplacement": "toque",
-      "stats": { "C": [16, 25], "ouverture": [40, 62], "levure": [4, 6] },
+      "stats": { "C": [12, 19], "ouverture": [30, 47], "levure": [2, 2], "victuailles": [54, 82] },
       "qualite": "boss",
       "panoplie": "panoplie-des-trois-huit",
       "apparence": { "forme": "serre-tete", "couleurs": ["#5B4A75", "#F0A24A"] }
@@ -238,7 +238,7 @@
     "icone": { "forme": "tablier", "couleurs": ["#5B4A75", "#F0A24A"], "motif": "rayures" },
     "equipement": {
       "emplacement": "tablier",
-      "stats": { "C": [16, 25], "ouverture": [40, 62], "victuailles": [40, 62] },
+      "stats": { "C": [14, 22], "ouverture": [36, 55], "victuailles": [54, 82] },
       "qualite": "boss",
       "panoplie": "panoplie-des-trois-huit",
       "apparence": { "forme": "tablier", "couleurs": ["#5B4A75", "#F0A24A"], "motif": "rayures" }
@@ -254,7 +254,7 @@
     "icone": { "forme": "medaille", "couleurs": ["#5B4A75", "#F0A24A"], "ornement": "ruban" },
     "equipement": {
       "emplacement": "medaille",
-      "stats": { "C": [16, 25], "ouverture": [40, 62], "coupDeMaitre": [1, 2] },
+      "stats": { "C": [13, 21], "ouverture": [34, 52], "victuailles": [60, 91] },
       "qualite": "boss",
       "panoplie": "panoplie-des-trois-huit"
     }
@@ -269,7 +269,7 @@
     "icone": { "forme": "harpon", "couleurs": ["#5B4A75", "#F0A24A"] },
     "equipement": {
       "emplacement": "outil",
-      "stats": { "C": [24, 37], "ouverture": [40, 62] },
+      "stats": { "C": [15, 24], "ouverture": [30, 47], "victuailles": [54, 82] },
       "qualite": "boss",
       "panoplie": "panoplie-des-trois-huit",
       "apparence": { "forme": "harpon", "couleurs": ["#5B4A75", "#F0A24A"] },
@@ -372,7 +372,7 @@
     "icone": { "forme": "louche", "couleurs": ["#F08A3C", "#2F7F86"] },
     "equipement": {
       "emplacement": "outil",
-      "stats": { "F": [18, 28], "victuailles": [30, 46] },
+      "stats": { "F": [16, 25], "victuailles": [40, 62] },
       "qualite": "soigne",
       "apparence": { "forme": "louche", "couleurs": ["#F08A3C", "#2F7F86"] },
       "outil": {
@@ -409,10 +409,6 @@
     "prix": 690,
     "texte": "Pour une tartine rattrapée au vol, côté beurre, par temps de brume.",
     "icone": { "forme": "medaille", "couleurs": ["#F08A3C", "#2F7F86"], "ornement": "ruban" },
-    "equipement": {
-      "emplacement": "medaille",
-      "stats": { "T": [13, 19], "victuailles": [32, 49], "coupDeMaitre": [1, 1] },
-      "qualite": "soigne"
-    }
+    "equipement": { "emplacement": "medaille", "stats": { "T": [16, 24], "victuailles": [49, 76] }, "qualite": "soigne" }
   }
 ]

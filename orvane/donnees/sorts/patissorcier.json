@@ -46,7 +46,7 @@
       "maitre": 5,
       "zone": { "forme": "rond", "taille": 1, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 6, "max": 9, "maitre": [8, 11] }],
+      "effets": [{ "type": "degats", "element": "S", "min": 7, "max": 10, "maitre": [9, 12] }],
       "texte": "Une poignée de chouquettes emportées par le vent, qui retombent en pluie sucrée.",
       "change": "Le chou lancé en cloche sur une seule cible devient une poignée de chouquettes qui retombent en zone, en Soufflé : il faut voir la case visée, mais les ennemis à côté sont touchés aussi."
     }
@@ -215,7 +215,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 14, "max": 17, "maitre": [18, 21] },
+        { "type": "degats", "element": "E", "min": 15, "max": 18, "maitre": [19, 22] },
         { "type": "retire", "quoi": "pas", "n": 1 }
       ],
       "texte": "Un jet d'eau sucrée en pleine figure : ça colle, et on avance moins vite.",
@@ -270,7 +270,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 14, "max": 18, "maitre": [18, 23] },
+        { "type": "degats", "element": "C", "min": 16, "max": 20, "maitre": [20, 25] },
         { "type": "rebond", "fois": 1, "rayon": 3, "part": 50 }
       ],
       "texte": "Le fouet claque si vite qu'il crépite : l'étincelle saute jusqu'à 3 cases, sur un deuxième ennemi.",
@@ -299,7 +299,7 @@
       "maitre": 5,
       "zone": { "forme": "rond", "taille": 2, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 13, "max": 17, "maitre": [16, 21] }],
+      "effets": [{ "type": "degats", "element": "S", "min": 15, "max": 19, "maitre": [18, 24] }],
       "texte": "La meringue part en tourbillon : un grand nuage sucré qui fouette tous les ennemis alentour.",
       "change": ""
     },
@@ -325,7 +325,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 14, "max": 17, "maitre": [18, 21] },
+        { "type": "degats", "element": "E", "min": 15, "max": 18, "maitre": [19, 22] },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 1 }
       ],
       "texte": "Des blancs montés en neige et tassés en boule : la neige colle aux bottes.",
@@ -410,7 +410,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 10, "max": 13, "maitre": [13, 16] },
+        { "type": "degats", "element": "C", "min": 11, "max": 15, "maitre": [15, 18] },
         { "type": "si", "condition": "cibleTombe", "effets": [{ "type": "gainCM", "n": 1, "qui": "soi" }] }
       ],
       "texte": "Vite fait, vite avalé : si l'éclair fait tomber la cible, le Pâtissorcier regagne 1 CM.",
@@ -465,7 +465,7 @@
       "zone": { "forme": "rond", "taille": 1, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 15, "max": 19, "maitre": [19, 24] },
+        { "type": "degats", "element": "E", "min": 16, "max": 20, "maitre": [20, 25] },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 1 }
       ],
       "texte": "Une île de blancs qui flotte sur la crème anglaise : les ennemis y pataugent et perdent 1 Pas.",
@@ -519,7 +519,7 @@
       "maitre": 5,
       "zone": { "forme": "travers", "taille": 2, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 12, "max": 16, "maitre": [15, 20] }],
+      "effets": [{ "type": "degats", "element": "S", "min": 13, "max": 18, "maitre": [17, 22] }],
       "texte": "Cinq feuilles tranchantes qui volent côte à côte : une belle part de mille-feuille, servie en travers.",
       "change": ""
     },
@@ -545,7 +545,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 19, "max": 23, "maitre": [24, 29] },
+        { "type": "degats", "element": "C", "min": 21, "max": 25, "maitre": [26, 32] },
         { "type": "rebond", "fois": 2, "rayon": 3, "part": 50 }
       ],
       "texte": "Mille feuilles, mille volts : le courant saute d'ennemi en ennemi.",
@@ -761,7 +761,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 21, "max": 25, "maitre": [26, 31] },
+        { "type": "degats", "element": "E", "min": 22, "max": 27, "maitre": [28, 33] },
         { "type": "etat", "etat": "enracine", "tours": 1, "couches": 1 }
       ],
       "texte": "La cible est enfermée dans une charlotte de biscuits : impossible de faire un pas pendant 1 tour.",
@@ -789,7 +789,7 @@
       "zone": { "forme": "croix", "taille": 1, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 17, "max": 21, "maitre": [21, 26] },
+        { "type": "degats", "element": "E", "min": 18, "max": 22, "maitre": [22, 28] },
         { "type": "retire", "quoi": "pas", "n": 2 }
       ],
       "texte": "Servie glacée, elle gèle les pieds : chaque ennemi de la croix perd 2 Pas.",
@@ -819,7 +819,7 @@
       "zone": { "forme": "rond", "taille": 1, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 16, "max": 20, "maitre": [20, 25] },
+        { "type": "degats", "element": "E", "min": 17, "max": 21, "maitre": [21, 27] },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 1 },
         {
           "type": "pose",
@@ -857,7 +857,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 22, "max": 26, "maitre": [27, 33] },
+        { "type": "degats", "element": "C", "min": 24, "max": 29, "maitre": [30, 36] },
         { "type": "retire", "quoi": "cm", "n": 1 }
       ],
       "texte": "Un coup de foudre, et on en perd ses moyens : la cible perd 1 coup de main.",
@@ -887,7 +887,7 @@
       "zone": { "forme": "rond", "taille": 2, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 36, "max": 44, "maitre": [45, 55] },
+        { "type": "degats", "element": "C", "min": 40, "max": 49, "maitre": [50, 60] },
         { "type": "si", "condition": "cibleTombe", "effets": [{ "type": "gainCM", "n": 2, "qui": "soi" }] }
       ],
       "texte": "La tour de choux s'écroule dans une pluie d'étincelles de caramel. Si un ennemi tombe sous la tour, le Pâtissorcier regagne 2 CM, une seule fois par lancer.",
@@ -915,7 +915,7 @@
       "zone": { "forme": "terrain", "taille": 0, "tailleMin": 0, "baisse": false },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "S", "min": 22, "max": 28, "maitre": [28, 35] },
+        { "type": "degats", "element": "S", "min": 25, "max": 31, "maitre": [31, 39] },
         {
           "type": "pose",
           "quoi": "nappe",

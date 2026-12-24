@@ -7,13 +7,13 @@
     "role": "boss",
     "comportement": "colle",
     "famille": "horloge",
-    "multiplicateurs": { "victuailles": 12, "degats": 2.6 },
+    "multiplicateurs": { "victuailles": 11.5, "degats": 2.35 },
     "cm": 9,
     "pas": 3,
     "ouverture": 1.2,
     "rideau": 1.2,
     "fauxFuyant": 1,
-    "conservation": { "S": 15, "F": -10 },
+    "conservation": { "S": 15, "E": -10 },
     "sorts": [
       {
         "id": "metrognome.coup-de-baguette",

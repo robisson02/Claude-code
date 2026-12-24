@@ -22,7 +22,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 5, "max": 7, "maitre": [6, 9] },
+        { "type": "degats", "element": "C", "min": 6, "max": 8, "maitre": [7, 12] },
         { "type": "rebond", "fois": 1, "rayon": 2, "part": 50 },
         { "type": "etat", "etat": "affine", "tours": 4, "couches": 0 }
       ],
@@ -51,7 +51,7 @@
       "zone": { "forme": "ligne", "taille": 2, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 6, "max": 8, "maitre": [8, 10] },
+        { "type": "degats", "element": "E", "min": 7, "max": 9, "maitre": [9, 12] },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 1 },
         { "type": "etat", "etat": "affine", "tours": 4, "couches": 0 }
       ],
@@ -263,7 +263,7 @@
       "maitre": 5,
       "zone": { "forme": "rond", "taille": 2, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 10, "max": 13, "maitre": [13, 16] }],
+      "effets": [{ "type": "degats", "element": "S", "min": 13, "max": 18, "maitre": [18, 22] }],
       "texte": "Il monte, monte, passe par-dessus les obstacles, puis retombe sur tout le monde.",
       "change": "Le coup brûlant sur une cible devient une grande zone ronde de 13 cases, lancée sans ligne de vue et sans brûlure, en Soufflé."
     }
@@ -371,7 +371,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 13, "max": 16, "maitre": [16, 20] },
+        { "type": "degats", "element": "E", "min": 16, "max": 19, "maitre": [19, 23] },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 1 },
         { "type": "etat", "etat": "affine", "tours": 4, "couches": 0 }
       ],
@@ -478,7 +478,7 @@
       "maitre": 5,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 14, "max": 17, "maitre": [18, 21] }, { "type": "attire", "cases": 2 }],
+      "effets": [{ "type": "degats", "element": "S", "min": 19, "max": 23, "maitre": [24, 29] }, { "type": "attire", "cases": 2 }],
       "texte": "Le trou de l'emmental aspire tout ce qui passe : la cible est tirée de 2 cases vers toi.",
       "change": ""
     },
@@ -504,7 +504,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 12, "max": 15, "maitre": [15, 19] },
+        { "type": "degats", "element": "C", "min": 16, "max": 19, "maitre": [19, 24] },
         { "type": "retire", "quoi": "cm", "n": 1 },
         { "type": "si", "condition": "cibleAffinee", "n": 3, "effets": [{ "type": "retire", "quoi": "cm", "n": 1 }] }
       ],
@@ -535,7 +535,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 14, "max": 17, "maitre": [18, 21] },
+        { "type": "degats", "element": "E", "min": 17, "max": 20, "maitre": [21, 24] },
         { "type": "retire", "quoi": "pas", "n": 1 },
         { "type": "si", "condition": "cibleAffinee", "n": 2, "effets": [{ "type": "retire", "quoi": "pas", "n": 1 }] }
       ],
@@ -564,7 +564,7 @@
       "zone": { "forme": "rond", "taille": 1, "tailleMin": 1, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 13, "max": 16, "maitre": [16, 20] },
+        { "type": "degats", "element": "E", "min": 16, "max": 19, "maitre": [19, 23] },
         { "type": "retire", "quoi": "pas", "n": 2 }
       ],
       "texte": "Ça caille ! Une fois par tour, un froid de cave tombe autour de toi : ceux qui te collent perdent 2 Pas.",
@@ -594,7 +594,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "T", "min": 21, "max": 25, "maitre": [26, 31] },
+        { "type": "degats", "element": "T", "min": 22, "max": 26, "maitre": [27, 32] },
         { "type": "pousse", "cases": 2 },
         {
           "type": "si",
@@ -627,7 +627,7 @@
       "maitre": 10,
       "zone": { "forme": "ligne", "taille": 3, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 17, "max": 21, "maitre": [21, 26] }],
+      "effets": [{ "type": "degats", "element": "S", "min": 23, "max": 29, "maitre": [29, 35] }],
       "texte": "Toujours du fort, mais en paroles : ton haleine de roquefort porte loin et traverse toute la file.",
       "change": "Le gros coup de près qui repousse devient une haleine en ligne, de 2 à 7 cases, qui touche 4 cases à la file, sans poussée, en Soufflé."
     }
@@ -655,7 +655,7 @@
       "zone": { "forme": "rond", "taille": 2, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "S", "min": 10, "max": 13, "maitre": [13, 16] },
+        { "type": "degats", "element": "S", "min": 13, "max": 18, "maitre": [18, 22] },
         {
           "type": "pose",
           "quoi": "nappe",
@@ -692,7 +692,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 16, "max": 19, "maitre": [20, 24] },
+        { "type": "degats", "element": "C", "min": 20, "max": 24, "maitre": [25, 30] },
         { "type": "rebond", "fois": 2, "rayon": 2, "part": 50 }
       ],
       "texte": "L'odeur charge l'air et attire la foudre, qui saute d'ennemi en ennemi.",
@@ -722,13 +722,13 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 15, "max": 18, "maitre": [19, 23] },
+        { "type": "degats", "element": "C", "min": 19, "max": 23, "maitre": [24, 29] },
         {
           "type": "si",
           "condition": "cibleAffinee",
           "n": 3,
           "effets": [
-            { "type": "degats", "element": "C", "min": 28, "max": 34, "maitre": [35, 43] },
+            { "type": "degats", "element": "C", "min": 36, "max": 43, "maitre": [44, 55] },
             { "type": "rebond", "fois": 1, "rayon": 2, "part": 50 }
           ]
         },
@@ -759,25 +759,25 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 17, "max": 20, "maitre": [21, 25] },
+        { "type": "degats", "element": "E", "min": 20, "max": 23, "maitre": [24, 30] },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 1 },
         {
           "type": "si",
           "condition": "cibleAffinee",
           "n": 1,
-          "effets": [{ "type": "degats", "element": "E", "min": 4, "max": 5, "maitre": [5, 6] }]
+          "effets": [{ "type": "degats", "element": "E", "min": 4, "max": 6, "maitre": [6, 7] }]
         },
         {
           "type": "si",
           "condition": "cibleAffinee",
           "n": 2,
-          "effets": [{ "type": "degats", "element": "E", "min": 4, "max": 5, "maitre": [5, 6] }]
+          "effets": [{ "type": "degats", "element": "E", "min": 4, "max": 6, "maitre": [6, 7] }]
         },
         {
           "type": "si",
           "condition": "cibleAffinee",
           "n": 3,
-          "effets": [{ "type": "degats", "element": "E", "min": 4, "max": 5, "maitre": [5, 6] }]
+          "effets": [{ "type": "degats", "element": "E", "min": 4, "max": 6, "maitre": [6, 7] }]
         },
         { "type": "etat", "etat": "affine", "tours": 4, "couches": 0 }
       ],
@@ -807,7 +807,7 @@
       "maitre": 10,
       "zone": { "forme": "ligne", "taille": 4, "tailleMin": 0, "baisse": false },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "T", "min": 17, "max": 21, "maitre": [21, 26] }, { "type": "pousse", "cases": 1 }],
+      "effets": [{ "type": "degats", "element": "T", "min": 17, "max": 22, "maitre": [22, 27] }, { "type": "pousse", "cases": 1 }],
       "texte": "La meule part de tes pieds et roule tout droit sur 5 cases, sans ralentir, en bousculant chacun d'une case.",
       "change": ""
     },
@@ -833,7 +833,7 @@
       "zone": { "forme": "croix", "taille": 1, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 17, "max": 20, "maitre": [21, 25] },
+        { "type": "degats", "element": "C", "min": 22, "max": 25, "maitre": [26, 32] },
         { "type": "rebond", "fois": 1, "rayon": 3, "part": 50 }
       ],
       "texte": "La meule tourne sur place, au loin, comme une meule à aiguiser, et crache des étincelles qui sautent sur les voisins.",
@@ -968,7 +968,7 @@
       "zone": { "forme": "croix", "taille": 2, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "S", "min": 18, "max": 22, "maitre": [23, 28] },
+        { "type": "degats", "element": "S", "min": 24, "max": 30, "maitre": [31, 37] },
         { "type": "etat", "etat": "affine", "tours": 4, "couches": 1 }
       ],
       "texte": "Le vacherin, l'autre nom du mont-d'or, fait une vacherie : on ouvre la boîte, l'odeur se répand, et tout le monde passe en cave.",
@@ -998,7 +998,7 @@
       "zone": { "forme": "terrain", "taille": 0, "tailleMin": 0, "baisse": false },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "T", "min": 26, "max": 32, "maitre": [33, 40] },
+        { "type": "degats", "element": "T", "min": 27, "max": 33, "maitre": [34, 41] },
         {
           "type": "si",
           "condition": "cibleAffinee",
@@ -1043,7 +1043,7 @@
       "zone": { "forme": "terrain", "taille": 0, "tailleMin": 0, "baisse": false },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 25, "max": 30, "maitre": [31, 38] },
+        { "type": "degats", "element": "E", "min": 30, "max": 36, "maitre": [37, 44] },
         { "type": "etat", "etat": "ramolli", "tours": 3, "couches": 1 },
         {
           "type": "si",

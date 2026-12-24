@@ -164,19 +164,41 @@ describe('points', () => {
     ok(systeme.placerPoint(a, 'victuailles', 10));
     expect(a.victuailles).toBe(30);
   });
-  it('« Répartir pour moi » place tout dans l\'élément de ses sorts, et ne laisse que ce qui ne suffit plus', () => {
+  it('« Répartir pour moi » place tout : l\'élément de ses sorts, et de quoi tenir debout', () => {
     systeme.repartir(a);
-    expect(a.capital.affinites.T).toBeGreaterThan(100);
-    expect(carac().capital.reste).toBeLessThan(3);
+    const { T, ...autres } = a.capital.affinites;
+    expect(T).toBeGreaterThanOrEqual(80);
+    expect(Object.values(autres)).toEqual([0, 0, 0, 0]);
+    expect(a.capital.victuailles).toBeGreaterThan(20);
+    expect(carac().capital.reste).toBe(0);
     const fois = JSON.stringify(a.capital);
     systeme.repartir(a);
     expect(JSON.stringify(a.capital)).toBe(fois);
   });
-  it('« Répartir » suit la déclinaison choisie', () => {
-    for (let i = 1; i <= 16; i++) systeme.choisirSort(a, i, 'declinaison');
+  it('« Répartir pour moi » garde l\'équilibre à tous les niveaux : jamais tout dans les coups, jamais tout dans les Victuailles', () => {
+    const part = (niveau: number): number => { a.niveau = niveau; systeme.repartir(a); return a.capital.victuailles / (5 * (niveau - 1)); };
+    for (const n of [10, 40, 80, 120, 160, 200]) { expect(part(n), `niveau ${n}`).toBeGreaterThan(0.15); expect(part(n), `niveau ${n}`).toBeLessThan(0.6); }
+  });
+  it('« Répartir » suit les déclinaisons choisies', () => {
+    a.niveau = 199;
+    for (let i = 1; i <= 15; i++) ok(systeme.choisirSort(a, i, 'declinaison'));
     systeme.repartir(a);
-    expect(a.capital.affinites.F).toBeGreaterThan(a.capital.affinites.E);
-    expect(a.capital.affinites.F).toBeGreaterThan(20);
+    expect(a.capital.affinites.F).toBeGreaterThan(150);
+    expect(a.capital.affinites.T).toBe(0);
+  });
+  it('« Choisir pour moi » prend les versions de l\'élément où sont les points', () => {
+    ok(systeme.placerPoint(a, 'F', 50));
+    const sorts = () => systeme.sortsEquipes(a).filter(s => s.element === 'F').length, avant = sorts(), dits = entendu['artisan:change']!.length;
+    const r = systeme.choisirSorts(a);
+    expect(entendu['artisan:change'], 'un seul signal pour tous les sorts').toHaveLength(dits + 1);
+    expect(r.element).toBe('F');
+    expect(r.changes).toBeGreaterThan(0);
+    expect(sorts()).toBe(avant + r.changes);
+    expect(systeme.choisirSorts(a)).toEqual({ element: 'F', changes: 0 });
+    systeme.reprendrePoints(a);
+    ok(systeme.placerPoint(a, 'T', 50));
+    systeme.choisirSorts(a);
+    expect(sorts()).toBe(avant);
   });
 });
 

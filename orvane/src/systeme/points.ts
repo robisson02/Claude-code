@@ -5,11 +5,15 @@ import { pluriel } from '../noyau/textes';
 import { ELEMENTS, type Element } from '../types/commun';
 import type { Resultat } from '../types/api';
 import type { Artisan, CapitalArtisan } from '../types/etat';
-import { garderVictuailles } from './caracteristiques';
+import { caracteristiques, garderVictuailles } from './caracteristiques';
+import { cmOrdinaires, forceDuTour } from './conseil';
 import { reajuster } from './equipement';
 import { QUANTITE_INVALIDE, quantite, refus } from './outils';
 import { changement, grouper } from './signaux';
 import { coupDOutilDe, sortsEquipes } from './sorts';
+
+/** Ce que vaut un tour plus fort, face à des Victuailles en plus, quand on répartit les points. */
+const ATTAQUE = 1.5;
 
 export const capitalVide = (): CapitalArtisan => ({ affinites: { F: 0, E: 0, T: 0, S: 0, C: 0 }, victuailles: 0 });
 export const capitalTotal = (niveau: number): number => CONST.CAPITAL_PAR_NIVEAU * (niveau - 1);
@@ -53,27 +57,40 @@ export function reprendrePoints(artisan: Artisan): void {
   modifier(artisan, () => { artisan.capital = capitalVide(); });
 }
 
-/** Les éléments des sorts de dégâts équipés : le plus fréquent, et le deuxième s'il compte au moins moitié autant. */
-export function elementsConseilles(artisan: Artisan): Element[] {
-  const vus = new Map<Element, { fois: number; rang: number }>();
-  for (const s of [...sortsEquipes(artisan), coupDOutilDe(artisan)]) {
-    if (s.element === 'N' || !JSON.stringify(s.effets).includes('"degats"')) continue;
-    const v = vus.get(s.element) ?? { fois: 0, rang: 99 };
-    vus.set(s.element, { fois: v.fois + 1, rang: Math.min(v.rang, s.emplacement || 99) });
-  }
-  const [un, deux] = [...vus].sort(([, a], [, b]) => b.fois - a.fois || a.rang - b.rang);
-  if (!un) return [];
-  return deux && deux[1].fois * 2 >= un[1].fois ? [un[0], deux[0]] : [un[0]];
+/** Ce que l'équipement porté donne à chaque affinité. */
+function affinitesPortees(artisan: Artisan): Record<Element, number> {
+  const { detail } = caracteristiques(artisan);
+  return Object.fromEntries(ELEMENTS.map(e => [e, (detail[e]?.equipement ?? 0) + (detail[e]?.panoplies ?? 0)])) as Record<Element, number>;
 }
-/** « Répartir pour moi » : reprend tout, puis un point à chacun des éléments conseillés, tour à tour, tant qu'il en reste. */
-export function repartir(artisan: Artisan): void {
-  const els = elementsConseilles(artisan);
+/** Un ou deux éléments où placer ses points : ceux qui donnent le tour le plus fort avec les sorts et l'équipement du moment. */
+export function elementsConseilles(artisan: Artisan): Element[] {
+  const sorts = [...sortsEquipes(artisan), coupDOutilDe(artisan)], cm = cmOrdinaires(artisan.niveau), porte = affinitesPortees(artisan), points = Math.max(5, capitalTotal(artisan.niveau) * 0.7);
+  const montee = (budget: number): number => { let n = 0; while (coutAffinite(n + 1) <= budget) n++; return n; }, seul = montee(points), deux = montee(points / 2);
+  const essais: Element[][] = [...ELEMENTS.map(e => [e]), ...ELEMENTS.flatMap((e, i) => ELEMENTS.slice(i + 1).map(f => [e, f]))];
+  const force = (els: readonly Element[]): number => forceDuTour(sorts, cm, Object.fromEntries(ELEMENTS.map(e => [e, porte[e] + (els.includes(e) ? (els.length > 1 ? deux : seul) : 0)])) as Record<Element, number>);
+  const notes = essais.map(els => ({ els, f: force(els) })), rien = force([]);
+  // Deux éléments demandent deux équipements : il faut que le tour y gagne nettement.
+  const mieux = notes.reduce((a, b) => (b.f > a.f * (b.els.length > a.els.length ? 1.05 : 1) + 1e-9 ? b : a));
+  return mieux.f > rien + 1e-9 ? mieux.els : [];
+}
+/**
+ * Place tous les points entre ces éléments et les Victuailles, chacun là où il rapporte le plus. Un point d'affinité augmente ce qu'on frappe, un point
+ * en Victuailles ce qu'on encaisse : comme les deux se multiplient, on finit toujours par nourrir un peu l'artisan. `attaque` dit combien on préfère
+ * frapper : à force égale, un combat plus court vaut mieux qu'un combat plus long.
+ */
+export function repartirEntre(artisan: Artisan, els: readonly Element[], attaque = ATTAQUE): void {
   modifier(artisan, () => {
-    artisan.capital = capitalVide();
-    if (!els.length) { artisan.capital.victuailles = capitalTotal(artisan.niveau); return; }
-    for (let place = true; place;) {
-      place = false;
-      for (const e of els) if (coutPoints(artisan, e, 1) <= pointsRestants(artisan)) { artisan.capital.affinites[e]++; place = true; }
+    const c = artisan.capital = capitalVide(), { affinites, carac, victuaillesMax } = caracteristiques(artisan), { parPoint } = CONST.VICTUAILLES;
+    for (let reste = capitalTotal(artisan.niveau); reste > 0;) {
+      let ou: Element | undefined, cout = 1, gain = parPoint / (victuaillesMax + parPoint * c.victuailles);
+      for (const e of els) {
+        const prix = coutAffinite(c.affinites[e] + 1) - coutAffinite(c.affinites[e]), g = attaque / els.length / (100 + affinites[e] + c.affinites[e] + carac.levure) / prix;
+        if (prix <= reste && g > gain) { ou = e; cout = prix; gain = g; }
+      }
+      if (ou) c.affinites[ou]++; else c.victuailles++;
+      reste -= cout;
     }
   });
 }
+/** « Répartir pour moi » : reprend tout, puis place les points selon les sorts choisis et l'équipement porté. */
+export function repartir(artisan: Artisan): void { repartirEntre(artisan, elementsConseilles(artisan)); }

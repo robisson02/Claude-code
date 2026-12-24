@@ -22,7 +22,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 13, "max": 16, "maitre": [16, 20] },
+        { "type": "degats", "element": "E", "min": 17, "max": 20, "maitre": [20, 25] },
         { "type": "si", "condition": "mareeBasse", "effets": [{ "type": "etat", "etat": "ramolli", "tours": 2, "couches": 1 }] }
       ],
       "texte": "Le harpon file droit et loin. À marée basse, la cible s'échoue sur le sable : elle est Ramollie (−1 Pas) pendant 2 tours.",
@@ -50,7 +50,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "T", "min": 12, "max": 15, "maitre": [15, 19] },
+        { "type": "degats", "element": "T", "min": 14, "max": 17, "maitre": [17, 22] },
         { "type": "pousse", "cases": 1 },
         { "type": "si", "condition": "mareeHaute", "effets": [{ "type": "pousse", "cases": 1 }] }
       ],
@@ -81,7 +81,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "S", "min": 6, "max": 8, "maitre": [8, 10] },
+        { "type": "degats", "element": "S", "min": 8, "max": 11, "maitre": [11, 13] },
         { "type": "bonus", "carac": "fauxFuyant", "valeur": 7, "tours": 1, "qui": "soi" }
       ],
       "texte": "Une écaille lancée d'une pichenette, même à bout portant. Et toi, tu glisses comme un poisson : +7 Faux-fuyant jusqu'à la fin du tour.",
@@ -109,7 +109,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 7, "max": 9, "maitre": [9, 11] },
+        { "type": "degats", "element": "C", "min": 8, "max": 12, "maitre": [12, 14] },
         { "type": "rebond", "fois": 1, "rayon": 2, "part": 50 }
       ],
       "texte": "Un reflet d'écaille file tout droit, puis saute sur l'ennemi le plus proche (à 2 cases au plus), à moitié des dégâts.",
@@ -200,7 +200,7 @@
       "maitre": 5,
       "zone": { "forme": "rond", "taille": 1, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 10, "max": 13, "maitre": [13, 16] }, { "type": "attire", "cases": 1 }],
+      "effets": [{ "type": "degats", "element": "S", "min": 13, "max": 18, "maitre": [18, 22] }, { "type": "attire", "cases": 1 }],
       "texte": "Un grand coup de filet sur le quai : chaque ennemi pris dedans est tiré d'une case vers toi.",
       "change": ""
     },
@@ -226,7 +226,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 12, "max": 15, "maitre": [15, 19] },
+        { "type": "degats", "element": "E", "min": 15, "max": 19, "maitre": [19, 24] },
         { "type": "retire", "quoi": "pas", "n": 2 }
       ],
       "texte": "Un filet d'eau glacée dans le cou : la cible perd 2 Pas à son prochain tour.",
@@ -284,7 +284,7 @@
       "zone": { "forme": "ligne", "taille": 2, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 10, "max": 13, "maitre": [13, 16] },
+        { "type": "degats", "element": "E", "min": 13, "max": 17, "maitre": [17, 20] },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 1 },
         {
           "type": "si",
@@ -319,7 +319,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 14, "max": 18, "maitre": [18, 23] },
+        { "type": "degats", "element": "C", "min": 18, "max": 22, "maitre": [22, 28] },
         { "type": "rebond", "fois": 1, "rayon": 2, "part": 50 }
       ],
       "texte": "L'anguille frappe, puis file vers l'ennemi le plus proche (à 2 cases au plus) et le secoue à son tour, à moitié des dégâts.",
@@ -346,7 +346,7 @@
       "maitre": 10,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "T", "min": 14, "max": 18, "maitre": [18, 23] }],
+      "effets": [{ "type": "degats", "element": "T", "min": 16, "max": 21, "maitre": [21, 26] }],
       "texte": "Il y a anguille sous roche : elle passe sous les obstacles et surgit sous la cible.",
       "change": "Plus de rebond : l'anguille passe sous terre, en Terroir, et touche une cible hors de vue, mais sans bonus de Rayon."
     }
@@ -411,7 +411,7 @@
       "zone": { "forme": "rond", "taille": 2, "tailleMin": 1, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "S", "min": 13, "max": 16, "maitre": [16, 20] },
+        { "type": "degats", "element": "S", "min": 18, "max": 22, "maitre": [22, 26] },
         { "type": "bonus", "carac": "fauxFuyant", "valeur": 10, "tours": 1, "qui": "soi" }
       ],
       "texte": "Le fumet monte d'un coup tout autour de toi : personne n'y échappe à 2 cases à la ronde. Pendant qu'ils se bouchent le nez, tu files : +10 Faux-fuyant jusqu'à la fin du tour.",
@@ -440,7 +440,7 @@
       "maitre": 10,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "T", "min": 12, "max": 15, "maitre": [15, 19] }, { "type": "pousse", "cases": 3 }],
+      "effets": [{ "type": "degats", "element": "T", "min": 14, "max": 17, "maitre": [17, 22] }, { "type": "pousse", "cases": 3 }],
       "texte": "La raie claque des ailes : répulsion garantie, la cible recule de 3 cases.",
       "change": ""
     },
@@ -492,7 +492,7 @@
       "maitre": 10,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 13, "max": 16, "maitre": [16, 20] }, { "type": "attire", "cases": 3 }],
+      "effets": [{ "type": "degats", "element": "S", "min": 18, "max": 22, "maitre": [22, 26] }, { "type": "attire", "cases": 3 }],
       "texte": "L'hameçon se plante et la ligne se tend : la cible est ferrée et tirée de 3 cases vers toi.",
       "change": ""
     },
@@ -518,7 +518,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 10, "max": 13, "maitre": [13, 16] },
+        { "type": "degats", "element": "C", "min": 13, "max": 16, "maitre": [16, 20] },
         { "type": "retire", "quoi": "cm", "n": 1 },
         { "type": "gainCM", "n": 1, "qui": "soi" }
       ],
@@ -549,7 +549,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 23, "max": 28, "maitre": [29, 35] },
+        { "type": "degats", "element": "C", "min": 28, "max": 35, "maitre": [37, 44] },
         { "type": "si", "condition": "cibleTombe", "effets": [{ "type": "gainCM", "n": 1, "qui": "soi" }] }
       ],
       "texte": "Un thon tombe du ciel dans un coup de tonnerre. Si la cible tombe, l'éclair te rend 1 coup de main.",
@@ -577,7 +577,7 @@
       "zone": { "forme": "croix", "taille": 2, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 15, "max": 19, "maitre": [19, 24] },
+        { "type": "degats", "element": "C", "min": 19, "max": 24, "maitre": [24, 29] },
         { "type": "si", "condition": "cibleTombe", "effets": [{ "type": "gainCM", "n": 1, "qui": "soi" }] }
       ],
       "texte": "Le juron du vieux marin tonne sur tout le quai : la foudre tombe en croix. Si un ennemi tombe, l'éclair te rend 1 coup de main (une fois par lancer).",
@@ -616,7 +616,7 @@
           "touche": "ennemis",
           "maitre": 5,
           "effets": [
-            { "type": "degats", "element": "E", "min": 7, "max": 9, "maitre": [9, 11] },
+            { "type": "degats", "element": "E", "min": 8, "max": 12, "maitre": [12, 14] },
             { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 1 }
           ]
         }
@@ -770,7 +770,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 24, "max": 29, "maitre": [30, 36] },
+        { "type": "degats", "element": "C", "min": 29, "max": 37, "maitre": [38, 45] },
         {
           "type": "si",
           "condition": "mareeHaute",
@@ -803,7 +803,7 @@
       "maitre": 15,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "T", "min": 31, "max": 37, "maitre": [39, 46] }, { "type": "pousse", "cases": 1 }],
+      "effets": [{ "type": "degats", "element": "T", "min": 36, "max": 43, "maitre": [45, 53] }, { "type": "pousse", "cases": 1 }],
       "texte": "Un coup de tête de requin-marteau : la cible recule d'une case, et si un obstacle l'arrête, elle s'écrase.",
       "change": ""
     },
@@ -828,7 +828,7 @@
       "maitre": 10,
       "zone": { "forme": "travers", "taille": 2, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 24, "max": 30, "maitre": [30, 38] }],
+      "effets": [{ "type": "degats", "element": "S", "min": 32, "max": 41, "maitre": [41, 52] }],
       "texte": "Le requin-scie balaie de côté avec son nez en dents de scie : 5 cases en travers, tranchées d'un coup.",
       "change": "Le marteau frappe une seule cible de près ; la scie balaie 5 cases en travers, en Soufflé, sans repousser."
     }
@@ -856,7 +856,7 @@
       "zone": { "forme": "ligne", "taille": 4, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 24, "max": 29, "maitre": [30, 36] },
+        { "type": "degats", "element": "E", "min": 30, "max": 37, "maitre": [38, 45] },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 1 }
       ],
       "texte": "Une vague immense balaie 5 cases en ligne : les ennemis noyés sont Ramollis.",
@@ -883,7 +883,7 @@
       "maitre": 15,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "T", "min": 27, "max": 33, "maitre": [34, 41] }, { "type": "pousse", "cases": 2 }],
+      "effets": [{ "type": "degats", "element": "T", "min": 31, "max": 38, "maitre": [39, 47] }, { "type": "pousse", "cases": 2 }],
       "texte": "La vague remonte du fond, chargée de sable et de galets, et jette la cible 2 cases plus loin.",
       "change": "Plus de vague sur toute une ligne qui ralentit : un seul gros coup de Terroir sur une cible, repoussée de 2 cases."
     }
@@ -911,7 +911,7 @@
       "zone": { "forme": "terrain", "taille": 0, "tailleMin": 0, "baisse": false },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "S", "min": 30, "max": 37, "maitre": [38, 46] },
+        { "type": "degats", "element": "S", "min": 41, "max": 49, "maitre": [52, 62] },
         { "type": "attire", "cases": 3 },
         { "type": "si", "condition": "mareeHaute", "effets": [{ "type": "attire", "cases": 2 }] }
       ],
@@ -939,7 +939,7 @@
       "maitre": 10,
       "zone": { "forme": "terrain", "taille": 0, "tailleMin": 0, "baisse": false },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "T", "min": 29, "max": 36, "maitre": [36, 45] }, { "type": "pousse", "cases": 2 }],
+      "effets": [{ "type": "degats", "element": "T", "min": 33, "max": 41, "maitre": [41, 52] }, { "type": "pousse", "cases": 2 }],
       "texte": "Adjugé, vendu ! Le marteau du commissaire-priseur s'abat et tout le port recule de 2 cases. Qui heurte un obstacle s'écrase.",
       "change": "L'inverse de la Pêche miraculeuse : au lieu de tout ramener vers toi, tu renvoies chaque ennemi 2 cases plus loin, en Terroir."
     }

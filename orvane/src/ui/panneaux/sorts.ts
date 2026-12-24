@@ -5,6 +5,7 @@ import { CONST } from '../../combat';
 import { objetDeCombat } from '../../combat/objets';
 import type { Sort } from '../../combat/interne';
 import { rayonMax } from '../../combat/sorts';
+import { message } from '../../noyau/bus';
 import { jeu } from '../../noyau/jeu';
 import { deQui, nombreCourt, pluriel } from '../../noyau/textes';
 import { iconeObjet, iconeSort, iconeUi } from '../../rendu/icones';
@@ -51,10 +52,16 @@ function grimoire(c: Contexte<Props>, a: Artisan, b: Banc, connus: readonly Conn
       h('strong', null, `Grimoire ${deQui(nomDeClasse(a))}`),
       h('small', null, fr(`${sus.length} sorts sur ${connus.length}, ${pluriel(doubles, 'déclinaison')}. ${prochains[0] ? `Le prochain : « ${prochains[0].nom} », niveau\u00a0${prochains[0].niveau}.` : 'Tu connais tout ton métier.'}`)))),
     h('p.grimoire__aide', null, 'Chaque emplacement a deux versions : tu en gardes une dans ta barre, et tu peux changer d’avis quand tu veux.'),
+    doubles ? h('div.points__aides', null, bouton('Choisir pour moi', { genre: 'ardoise', petit: true, cle: 'choisir', clic: () => choisirPourMoi(c, a) })) : null,
     h('ul.paires', null, sus.map(x => paire(c, a, b, x))),
     autres.length ? [titreSection('Encore à apprendre', pluriel(autres.length, 'sort')), h('ul.paires', null, autres.map(x => paire(c, a, b, x)))] : null);
 }
 
+function choisirPourMoi(c: Contexte<Props>, a: Artisan): void {
+  const { element, changes } = systeme.choisirSorts(a), nom = element ? nomElement(element) : '';
+  message(fr(changes ? `${pluriel(changes, 'sort changé', 'sorts changés')}, pour ton élément : ${nom}.` : nom ? `Tes sorts servent déjà au mieux ton élément : ${nom}.` : 'Tes sorts n’ont pas encore d’autre version.'), changes ? 'succes' : 'info');
+  c.rafraichir();
+}
 function paire(c: Contexte<Props>, a: Artisan, b: Banc, x: Connu): HTMLElement {
   const autre = x.choisi === 'base' ? x.declinaison : x.base, actuel = x.choisi === 'base' ? x.base : x.declinaison!;
   const basculer = () => { dire(systeme.choisirSort(a, x.emplacement, x.choisi === 'base' ? 'declinaison' : 'base'), `« ${autre!.nom} » prend la place de « ${actuel.nom} ».`); };

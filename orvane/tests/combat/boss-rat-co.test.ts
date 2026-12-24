@@ -42,7 +42,7 @@ const tourDesMonstres = (e: Etat): Evenement[] => {
 const tuer = (e: Etat, id: string) => L(e, 'a', 'massue', C(e, id).case!);
 
 describe('le prix cassé', () => {
-  test('à son tour, il perd 3 % de ses Victuailles et appelle un Rat-bais ; deux dès la seconde phase', () => {
+  test('à son tour, il perd 3 % de ses Victuailles et appelle un Rat-bais ; deux dès la seconde phase, sauf devant un artisan seul', () => {
     const e = face([10, 20]), roi = C(e, ROI), avant = roi.victuailles;
     memoire(e).joues = [];
     const evs = manche(e, 2), d = de(evs, 'degats').filter(x => x.cible === ROI);
@@ -51,7 +51,13 @@ describe('le prix cassé', () => {
     assert.equal(rats(e).length, 1);
     e.boss!.phase = 2;
     manche(e, 3);
-    assert.equal(rats(e).length, 3);
+    assert.equal(rats(e).length, 2);
+    const duo = face([10, 20], [12, 20]);
+    manche(duo, 2);
+    assert.equal(rats(duo).length, 1);
+    duo.boss!.phase = 2;
+    manche(duo, 3);
+    assert.equal(rats(duo).length, 3);
   });
   test('presque à terre, il ne se fait plus tomber tout seul', () => {
     const e = face([10, 20]), roi = C(e, ROI);
@@ -93,14 +99,14 @@ describe('les sacs de Blé', () => {
     tuer(e, rats(e)[0]!.id);
     assert.equal(C(e, 'a').cm, cm - 1);
   });
-  test('il grignote 2 % de Victuailles par sac au début de son tour ; les joues vides, rien', () => {
+  test('il grignote 1 % de Victuailles par sac au début de son tour ; les joues vides, rien', () => {
     const soin = (sacs: number) => {
       const e = face([10, 20]), roi = C(e, ROI);
       memoire(e).joues = Array.from({ length: sacs }, () => '');
       roi.victuailles = Math.round(roi.victuaillesMax * 0.8);
       return de(manche(e, 2), 'soin').filter(x => x.cible === ROI).reduce((s, x) => s + x.valeur, 0) / roi.victuaillesMax;
     };
-    assert.ok(Math.abs(soin(3) - 0.06) < 0.001);
+    assert.ok(Math.abs(soin(3) - 0.03) < 0.001);
     assert.equal(soin(0), 0);
   });
 });

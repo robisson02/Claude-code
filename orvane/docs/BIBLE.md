@@ -43,7 +43,8 @@ du code, voir `ARCHITECTURE.md`.
   XP à gagner au niveau n = T(n) × XP d'un combat de référence de ce niveau (partie 9). La table est générée par
   `outils/courbes.ts` et figée dans `donnees/courbes.json`.
 - **5 points de caractéristique par niveau**, placés librement (affinités F, E, T, S, C, Victuailles) ; paliers de coût et effets
-  secondaires du contrat ; « Répartir pour moi » ; on peut tout reprendre gratuitement chez Mère Fournil (hors combat).
+  secondaires du contrat ; « Répartir pour moi » (un ou deux éléments, ceux qui donnent le tour le plus fort avec les sorts et l'équipement du
+  moment, et de quoi tenir debout en Victuailles) ; on peut tout reprendre gratuitement chez Mère Fournil (hors combat).
 - **Sorts** : 16 emplacements par classe, un sort de base et sa déclinaison, niveaux du contrat §9. Le chef-d'œuvre au niveau 200.
 - **+1 CM au niveau 100** ; les autres CM, Pas et Rayon viennent de l'équipement (plafonds du moteur : 12 CM, 6 Pas, +6 Rayon,
   6 Commis…).
@@ -88,6 +89,14 @@ du code, voir `ARCHITECTURE.md`.
 - **Jets** : chaque objet a une fourchette par caractéristique ; le jet exact est tiré quand on l'obtient (min ≈ 75 % de la valeur
   nominale, max ≈ 115 %). L'interface montre la qualité du jet (en %).
 - **Conditions** : niveau de l'objet ; quelquefois une condition d'affinité ou de classe (outil réservé à une classe).
+- **Toute pièce nourrit** : au moins un tiers de son budget va aux Victuailles (sauf mascottes et montures), l'accent de l'emplacement en prend 15 %, le
+  reste suit le profil écrit par l'auteur. Sans cette part, un élément servi par peu de pays laisse un artisan très fragile.
+- **Les trois « pour moi »** : points (« Répartir pour moi »), sorts (« Choisir pour moi ») et équipement (« Équiper le meilleur ») visent ensemble la
+  même chose : ce qu'on frappe en un tour × ce qu'on peut encaisser. Aucun ne compte les sorts d'un élément, tous comptent leurs dégâts
+  (`src/systeme/conseil.ts`, `points.ts`, `equipement.ts`). Mesuré boss par boss avec `outils/simuler.ts --boss --equipement vrai`.
+- **Les cinq éléments se valent** : à équipement égal, un artisan seul perd à peu près autant de Victuailles contre un boss dans chacun des cinq
+  éléments. Chaque élément a ses boss, ceux qui le craignent : Éclair 9, Flambée 8, Eaudace 5, Soufflé 4, Terroir 3. Dans la fiche d'un boss,
+  `faible` est l'intention et `conservation` ce qui compte en combat : changer les deux ensemble.
 - **Panoplies** : 2 pièces donnent un premier bonus, puis chaque pièce un de plus ; la panoplie complète vaut environ 25 % du budget
   de ses pièces. Une panoplie par zone (6 pièces), une panoplie de boss par donjon (3 pièces et un outil), une panoplie par
   classe (niveaux 50 et 150), des panoplies de métier. Noms en jeux de mots (panoplie du Grumeau, du Pré-Salé, du Faubourguignon…).

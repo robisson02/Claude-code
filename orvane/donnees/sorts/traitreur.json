@@ -22,11 +22,11 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 12, "max": 15, "maitre": [15, 19] },
+        { "type": "degats", "element": "C", "min": 13, "max": 16, "maitre": [16, 20] },
         {
           "type": "si",
           "condition": "dansLeDos",
-          "effets": [{ "type": "degats", "element": "C", "min": 7, "max": 9, "maitre": [9, 11] }]
+          "effets": [{ "type": "degats", "element": "C", "min": 7, "max": 10, "maitre": [10, 12] }]
         }
       ],
       "texte": "La pique à cocktail de ta mèche, olive comprise, plantée d'un coup sec, de près (3 cases au plus). Dans le dos, elle pique bien plus fort : 7 à 9 dégâts de plus.",
@@ -91,7 +91,7 @@
           "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
           "touche": "ennemis",
           "maitre": 10,
-          "effets": [{ "type": "degats", "element": "T", "min": 11, "max": 14, "maitre": [14, 18] }]
+          "effets": [{ "type": "degats", "element": "T", "min": 12, "max": 15, "maitre": [15, 19] }]
         },
         { "type": "si", "condition": "buffetComplet", "effets": [{ "type": "gainCM", "n": 1, "qui": "soi" }] }
       ],
@@ -128,7 +128,7 @@
           "touche": "ennemis",
           "maitre": 10,
           "effets": [
-            { "type": "degats", "element": "S", "min": 8, "max": 10, "maitre": [10, 13] },
+            { "type": "degats", "element": "S", "min": 10, "max": 13, "maitre": [13, 17] },
             { "type": "attire", "cases": 2 }
           ]
         },
@@ -215,7 +215,7 @@
       "maitre": 10,
       "zone": { "forme": "ligne", "taille": 2, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 13, "max": 16, "maitre": [16, 20] }],
+      "effets": [{ "type": "degats", "element": "S", "min": 17, "max": 21, "maitre": [21, 25] }],
       "texte": "Le couteau file droit et ne s'arrête pas au premier client : il touche la cible et les 2 cases derrière elle.",
       "change": ""
     },
@@ -241,7 +241,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 15, "max": 18, "maitre": [19, 23] },
+        { "type": "degats", "element": "E", "min": 17, "max": 21, "maitre": [22, 26] },
         { "type": "retire", "quoi": "pas", "n": 1 }
       ],
       "texte": "Un petit coup sec, comme pour ouvrir une huître. La cible se referme : elle perd 1 Pas.",
@@ -279,7 +279,7 @@
           "touche": "ennemis",
           "maitre": 10,
           "effets": [
-            { "type": "degats", "element": "E", "min": 10, "max": 12, "maitre": [13, 15] },
+            { "type": "degats", "element": "E", "min": 12, "max": 14, "maitre": [15, 17] },
             { "type": "etat", "etat": "ramolli", "tours": 2, "couches": 1 }
           ]
         },
@@ -310,7 +310,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 13, "max": 16, "maitre": [16, 20] },
+        { "type": "degats", "element": "C", "min": 14, "max": 17, "maitre": [17, 21] },
         { "type": "rebond", "fois": 2, "rayon": 2, "part": 50 }
       ],
       "texte": "La verrine vole en éclats sur la cible, et les éclats rebondissent sur 2 ennemis proches, à moitié des dégâts.",
@@ -340,7 +340,7 @@
       "zone": { "forme": "croix", "taille": 1, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "F", "min": 15, "max": 19, "maitre": [19, 24] },
+        { "type": "degats", "element": "F", "min": 15, "max": 19, "maitre": [19, 25] },
         { "type": "etat", "etat": "brule", "tours": 2, "couches": 1 }
       ],
       "texte": "Un plateau de petits-fours tout juste sortis du four, sur la case visée et les 4 cases autour. Ça colle aux doigts : les ennemis touchés sont Brûlés.",
@@ -367,7 +367,7 @@
       "maitre": 10,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 13, "max": 16, "maitre": [16, 20] }, { "type": "attire", "cases": 2 }],
+      "effets": [{ "type": "degats", "element": "S", "min": 17, "max": 21, "maitre": [21, 25] }, { "type": "attire", "cases": 2 }],
       "texte": "Petits, mais fourbes : lancés en ligne, ils attirent la cible de 2 cases vers toi, droit sur tes pièges si tu les as bien placés.",
       "change": "Plus de zone ni de Brûlé : une seule cible, en ligne et en Soufflé, attirée de 2 cases vers toi. Un sort à 3 CM, qu'on peut lancer 2 fois par tour."
     }
@@ -394,7 +394,7 @@
       "maitre": 10,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "T", "min": 16, "max": 19, "maitre": [20, 24] }, { "type": "pousse", "cases": 2 }],
+      "effets": [{ "type": "degats", "element": "T", "min": 17, "max": 20, "maitre": [21, 25] }, { "type": "pousse", "cases": 2 }],
       "texte": "Un canapé si copieux qu'il enfonce la cible : elle recule de 2 cases. Contre un mur, elle s'écrase ; sur un piège, il claque.",
       "change": ""
     },
@@ -499,11 +499,11 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 16, "max": 19, "maitre": [20, 24] },
+        { "type": "degats", "element": "C", "min": 17, "max": 20, "maitre": [21, 25] },
         {
           "type": "si",
           "condition": "dansLeDos",
-          "effets": [{ "type": "degats", "element": "C", "min": 16, "max": 19, "maitre": [20, 24] }]
+          "effets": [{ "type": "degats", "element": "C", "min": 17, "max": 20, "maitre": [21, 25] }]
         },
         { "type": "si", "condition": "cibleTombe", "effets": [{ "type": "gainCM", "n": 1, "qui": "soi" }] }
       ],
@@ -532,7 +532,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "S", "min": 14, "max": 17, "maitre": [18, 21] },
+        { "type": "degats", "element": "S", "min": 18, "max": 22, "maitre": [23, 28] },
         { "type": "bonus", "carac": "pas", "valeur": 2, "tours": 1, "qui": "soi" },
         { "type": "bonus", "carac": "fauxFuyant", "valeur": 10, "tours": 1, "qui": "soi" }
       ],
@@ -562,7 +562,7 @@
       "maitre": 10,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 15, "max": 18, "maitre": [19, 23] }, { "type": "echange" }],
+      "effets": [{ "type": "degats", "element": "S", "min": 20, "max": 23, "maitre": [24, 30] }, { "type": "echange" }],
       "texte": "Le cocktail explose dans un grand souffle. Quand tout retombe, tu as pris la place de la cible... et elle la tienne, avec ce que tu avais laissé dessous.",
       "change": ""
     },
@@ -588,7 +588,7 @@
       "zone": { "forme": "rond", "taille": 1, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "F", "min": 17, "max": 21, "maitre": [21, 26] },
+        { "type": "degats", "element": "F", "min": 17, "max": 22, "maitre": [22, 27] },
         {
           "type": "pose",
           "quoi": "nappe",
@@ -663,7 +663,7 @@
           "touche": "ennemis",
           "maitre": 10,
           "effets": [
-            { "type": "degats", "element": "E", "min": 13, "max": 16, "maitre": [16, 20] },
+            { "type": "degats", "element": "E", "min": 15, "max": 18, "maitre": [18, 23] },
             { "type": "etat", "etat": "enracine", "tours": 1, "couches": 1 }
           ]
         },
@@ -695,7 +695,7 @@
       "maitre": 10,
       "zone": { "forme": "rond", "taille": 2, "tailleMin": 1, "baisse": false },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "T", "min": 16, "max": 20, "maitre": [20, 25] }, { "type": "pousse", "cases": 2 }],
+      "effets": [{ "type": "degats", "element": "T", "min": 17, "max": 21, "maitre": [21, 27] }, { "type": "pousse", "cases": 2 }],
       "texte": "Tu renverses la table d'un coup sec, et tout ce qui était dessus vole. Les ennemis à 2 cases ou moins sont repoussés de 2 cases. Contre un mur, ils s'écrasent ; sur un piège, il claque.",
       "change": ""
     },
@@ -720,7 +720,7 @@
       "maitre": 10,
       "zone": { "forme": "ligne", "taille": 3, "tailleMin": 0, "baisse": false },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 16, "max": 20, "maitre": [20, 25] }, { "type": "attire", "cases": 2 }],
+      "effets": [{ "type": "degats", "element": "S", "min": 21, "max": 25, "maitre": [25, 32] }, { "type": "attire", "cases": 2 }],
       "texte": "Tu tires le chemin de table d'un coup sec, sans rien casser : chaque ennemi sur la ligne de 4 cases est attiré de 2 cases vers toi.",
       "change": "On ne repousse plus autour de soi : on tire le chemin de table sur une ligne de 4 cases, en Soufflé, et chaque ennemi touché est attiré de 2 cases vers toi."
     }
@@ -748,7 +748,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "F", "min": 24, "max": 29, "maitre": [30, 36] },
+        { "type": "degats", "element": "F", "min": 25, "max": 30, "maitre": [31, 37] },
         { "type": "etat", "etat": "brule", "tours": 2, "couches": 1 }
       ],
       "texte": "Flambé à la minute, devant le client : de près (3 cases au plus), un grand coup de Flambée, et la cible reste Brûlée 2 tours. Le geste est sûr : coup de maître fréquent.",
@@ -776,7 +776,7 @@
       "zone": { "forme": "croix", "taille": 1, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 18, "max": 22, "maitre": [23, 28] },
+        { "type": "degats", "element": "E", "min": 21, "max": 25, "maitre": [26, 32] },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 2 }
       ],
       "texte": "Le chaud devient froid : la glace prend d'un coup sur la case visée et les 4 cases autour. Les ennemis gelés perdent 2 Pas à leur prochain tour.",
@@ -806,7 +806,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 21, "max": 25, "maitre": [26, 31] },
+        { "type": "degats", "element": "E", "min": 24, "max": 29, "maitre": [30, 36] },
         { "type": "retire", "quoi": "pas", "n": 1 },
         { "type": "si", "condition": "buffetComplet", "effets": [{ "type": "gainCM", "n": 1, "qui": "soi" }] }
       ],
@@ -842,7 +842,7 @@
           "zone": { "forme": "croix", "taille": 1, "tailleMin": 0, "baisse": true },
           "touche": "ennemis",
           "maitre": 10,
-          "effets": [{ "type": "degats", "element": "T", "min": 22, "max": 27, "maitre": [28, 34] }]
+          "effets": [{ "type": "degats", "element": "T", "min": 23, "max": 29, "maitre": [30, 36] }]
         },
         { "type": "si", "condition": "buffetComplet", "effets": [{ "type": "gainCM", "n": 1, "qui": "soi" }] }
       ],
@@ -873,7 +873,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 20, "max": 24, "maitre": [25, 30] },
+        { "type": "degats", "element": "C", "min": 21, "max": 25, "maitre": [27, 32] },
         { "type": "rebond", "fois": 2, "rayon": 3, "part": 50 }
       ],
       "texte": "Un menu complet, servi en trois temps : l'entrée sur la cible, puis le plat et le dessert rebondissent sur 2 ennemis proches, à moitié des dégâts.",
@@ -900,7 +900,7 @@
       "maitre": 10,
       "zone": { "forme": "croix", "taille": 2, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "T", "min": 21, "max": 25, "maitre": [26, 31] }, { "type": "pousse", "cases": 1 }],
+      "effets": [{ "type": "degats", "element": "T", "min": 22, "max": 27, "maitre": [28, 33] }, { "type": "pousse", "cases": 1 }],
       "texte": "Un plat du terroir, bien lourd, retombe de haut : il écrase une croix de 9 cases et repousse d'une case les ennemis touchés, loin du point de chute.",
       "change": "Le menu ne rebondit plus d'un ennemi à l'autre : le plat retombe en grande croix, en Terroir, et repousse."
     }
@@ -928,11 +928,11 @@
       "zone": { "forme": "terrain", "taille": 0, "tailleMin": 0, "baisse": false },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 30, "max": 37, "maitre": [38, 46] },
+        { "type": "degats", "element": "C", "min": 32, "max": 39, "maitre": [40, 49] },
         {
           "type": "si",
           "condition": "buffetComplet",
-          "effets": [{ "type": "degats", "element": "C", "min": 8, "max": 10, "maitre": [10, 13] }]
+          "effets": [{ "type": "degats", "element": "C", "min": 8, "max": 11, "maitre": [11, 14] }]
         }
       ],
       "texte": "À table, les traîtres ! Chaque ennemi du terrain est servi : dégâts Éclair. Si ton buffet est complet, la trahison est totale : 8 à 10 dégâts de plus chacun.",
@@ -960,7 +960,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "F", "min": 46, "max": 56, "maitre": [58, 70] },
+        { "type": "degats", "element": "F", "min": 47, "max": 57, "maitre": [59, 72] },
         {
           "type": "si",
           "condition": "buffetComplet",

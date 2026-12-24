@@ -128,7 +128,7 @@
     "icone": { "forme": "chapeau", "couleurs": ["#F6EBD8", "#3E5C8A"] },
     "equipement": {
       "emplacement": "toque",
-      "stats": { "S": [47, 72], "ouverture": [117, 179], "levure": [12, 18] },
+      "stats": { "S": [35, 54], "ouverture": [88, 135], "levure": [5, 7], "victuailles": [156, 238] },
       "qualite": "artisan",
       "panoplie": "panoplie-moussaillon",
       "apparence": { "forme": "chapeau", "couleurs": ["#F6EBD8", "#3E5C8A"] }
@@ -144,7 +144,7 @@
     "icone": { "forme": "tunique", "couleurs": ["#F6EBD8", "#3E5C8A"], "motif": "rayures" },
     "equipement": {
       "emplacement": "tablier",
-      "stats": { "S": [47, 72], "ouverture": [118, 180], "victuailles": [118, 180] },
+      "stats": { "S": [42, 64], "ouverture": [105, 160], "victuailles": [157, 240] },
       "qualite": "artisan",
       "panoplie": "panoplie-moussaillon",
       "apparence": { "forme": "tunique", "couleurs": ["#F6EBD8", "#3E5C8A"], "motif": "rayures" }
@@ -160,7 +160,7 @@
     "icone": { "forme": "medaille", "couleurs": ["#F6EBD8", "#3E5C8A"] },
     "equipement": {
       "emplacement": "medaille",
-      "stats": { "S": [46, 71], "ouverture": [116, 177], "coupDeMaitre": [3, 4] },
+      "stats": { "S": [35, 54], "ouverture": [87, 134], "coupDeMaitre": [1, 2], "victuailles": [154, 237] },
       "qualite": "artisan",
       "panoplie": "panoplie-moussaillon"
     }
@@ -175,7 +175,7 @@
     "icone": { "forme": "bague", "couleurs": ["#F6EBD8", "#3E5C8A"] },
     "equipement": {
       "emplacement": "bague",
-      "stats": { "S": [68, 105], "ouverture": [114, 175] },
+      "stats": { "S": [44, 67], "ouverture": [86, 132], "victuailles": [152, 233] },
       "qualite": "artisan",
       "panoplie": "panoplie-moussaillon"
     }
@@ -190,7 +190,7 @@
     "icone": { "forme": "ceinture", "couleurs": ["#F6EBD8", "#3E5C8A"] },
     "equipement": {
       "emplacement": "ceinture",
-      "stats": { "S": [45, 69], "ouverture": [113, 173], "conservationS": [8, 12] },
+      "stats": { "S": [34, 52], "ouverture": [85, 131], "conservationS": [3, 5], "victuailles": [151, 231] },
       "qualite": "artisan",
       "panoplie": "panoplie-moussaillon",
       "apparence": { "forme": "ceinture", "couleurs": ["#F6EBD8", "#3E5C8A"] }
@@ -206,7 +206,7 @@
     "icone": { "forme": "sabots", "couleurs": ["#F6EBD8", "#3E5C8A"] },
     "equipement": {
       "emplacement": "sabots",
-      "stats": { "S": [15, 23], "ouverture": [37, 57], "fauxFuyant": [2, 4], "pas": [1, 1] },
+      "stats": { "S": [11, 17], "ouverture": [28, 43], "fauxFuyant": [1, 2], "victuailles": [49, 76], "pas": [1, 1] },
       "qualite": "artisan",
       "panoplie": "panoplie-moussaillon",
       "apparence": { "forme": "sabots", "couleurs": ["#F6EBD8", "#3E5C8A"] }
@@ -222,7 +222,7 @@
     "icone": { "forme": "toque", "couleurs": ["#8A5A2B", "#F3E3BE"] },
     "equipement": {
       "emplacement": "toque",
-      "stats": { "C": [51, 79], "levure": [26, 39] },
+      "stats": { "C": [39, 59], "levure": [15, 23], "victuailles": [171, 262] },
       "qualite": "boss",
       "panoplie": "panoplie-de-hululu",
       "apparence": { "forme": "toque", "couleurs": ["#8A5A2B", "#F3E3BE"] }
@@ -238,7 +238,7 @@
     "icone": { "forme": "tablier", "couleurs": ["#8A5A2B", "#F3E3BE"], "motif": "pois" },
     "equipement": {
       "emplacement": "tablier",
-      "stats": { "C": [51, 79], "levure": [13, 20], "victuailles": [128, 197] },
+      "stats": { "C": [46, 70], "levure": [11, 17], "victuailles": [171, 262] },
       "qualite": "boss",
       "panoplie": "panoplie-de-hululu",
       "apparence": { "forme": "tablier", "couleurs": ["#8A5A2B", "#F3E3BE"], "motif": "pois" }
@@ -254,7 +254,7 @@
     "icone": { "forme": "medaille", "couleurs": ["#8A5A2B", "#F3E3BE"] },
     "equipement": {
       "emplacement": "medaille",
-      "stats": { "C": [18, 27], "levure": [4, 7], "coupDeMaitre": [1, 2], "cm": [1, 1] },
+      "stats": { "C": [15, 23], "levure": [4, 6], "victuailles": [65, 100], "cm": [1, 1] },
       "qualite": "boss",
       "panoplie": "panoplie-de-hululu"
     }
@@ -269,7 +269,7 @@
     "icone": { "forme": "fouet", "couleurs": ["#8A5A2B", "#F3E3BE"] },
     "equipement": {
       "emplacement": "outil",
-      "stats": { "C": [77, 118], "levure": [13, 20] },
+      "stats": { "C": [49, 75], "levure": [10, 15], "victuailles": [171, 262] },
       "qualite": "boss",
       "panoplie": "panoplie-de-hululu",
       "apparence": { "forme": "fouet", "couleurs": ["#8A5A2B", "#F3E3BE"] },
@@ -381,7 +381,7 @@
     "icone": { "forme": "harpon", "couleurs": ["#C46A1B", "#F2D27A"] },
     "equipement": {
       "emplacement": "outil",
-      "stats": { "E": [62, 94], "coupDeMaitre": [3, 4] },
+      "stats": { "E": [39, 60], "coupDeMaitre": [2, 3], "victuailles": [137, 210] },
       "qualite": "soigne",
       "apparence": { "forme": "harpon", "couleurs": ["#C46A1B", "#F2D27A"] },
       "outil": {
@@ -418,6 +418,6 @@
     "prix": 4000,
     "texte": "On y attache un bateau, ou quelqu'un qu'on ne veut pas voir partir.",
     "icone": { "forme": "anneau", "couleurs": ["#C46A1B", "#F2D27A"] },
-    "equipement": { "emplacement": "bague", "stats": { "T": [63, 96], "victuailles": [104, 160] }, "qualite": "soigne" }
+    "equipement": { "emplacement": "bague", "stats": { "T": [56, 85], "victuailles": [139, 213] }, "qualite": "soigne" }
   }
 ]

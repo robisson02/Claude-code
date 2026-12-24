@@ -7,13 +7,13 @@
     "role": "boss",
     "comportement": "colle",
     "famille": "cloche",
-    "multiplicateurs": { "victuailles": 7, "degats": 2.6 },
+    "multiplicateurs": { "victuailles": 7, "degats": 2.45 },
     "cm": 9,
     "pas": 3,
     "ouverture": 1,
     "rideau": 1,
     "fauxFuyant": 0.5,
-    "conservation": { "S": 15, "F": -10 },
+    "conservation": { "S": 15, "C": -10 },
     "sorts": [
       {
         "id": "haut-chant.coup-de-battant",

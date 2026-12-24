@@ -1,4 +1,5 @@
 // L'équipement porté : conditions, changement de pièce, panoplies, choix automatique.
+import { CONST } from '../combat/constantes';
 import { D } from '../donnees';
 import { ELEMENTS, type ClasseId, type Element } from '../types/commun';
 import type { Resultat } from '../types/api';
@@ -7,8 +8,8 @@ import type { Artisan, Emplacement, InstanceObjet } from '../types/etat';
 import { caracteristiquesAvec, garderVictuailles, panopliesPortees, pieces, type Equipement } from './caracteristiques';
 import { EMPLACEMENTS, NOMS_CARAC, PLACES, POIDS } from './constantes';
 import { signalerPour } from './evenements';
-import { defObjet, objet, poids, ranger, sortir, statsObjet, type Stats } from './objets';
-import { compteDe, entrees, enumerer, refus } from './outils';
+import { additionner, defObjet, objet, poids, ranger, sortir, statsObjet, type Stats } from './objets';
+import { borner, compteDe, entrees, enumerer, refus } from './outils';
 import { elementsConseilles } from './points';
 import { annoncer, changement, grouper } from './signaux';
 
@@ -178,20 +179,54 @@ function note(stats: Stats, priorites: Partial<Record<CaracObjet, number>>): num
     : POIDS[c] * (priorites[c] ?? AUTRE)), 0);
 }
 
+/** Ce que rapporte un point des autres caractéristiques, compté en part de la force de l'artisan. */
+const CONFORT: Partial<Record<CaracObjet, number>> = {
+  pas: 0.06, rayon: 0.04, commis: 0.02, rideau: 0.003, fauxFuyant: 0.003, remontant: 0.0004, ouverture: 0.0002, savoirFaire: 0.0002, ristourne: 0.0002
+};
+/** Un coup de maître fait un quart de dégâts en plus. */
+const GAIN_MAITRE = 0.25;
+
+/**
+ * Ce que vaut une tenue pour cet artisan : ce qu'il frappe multiplié par ce qu'il encaisse. Tout en force ou tout en Victuailles, on perd contre une
+ * tenue équilibrée ; la somme des poids, elle, ne verrait pas la différence.
+ */
+function puissance(artisan: Artisan): (tenue: Stats) => number {
+  const nu = caracteristiquesAvec(artisan, { equipement: {} }), choisis = ELEMENTS.filter(e => artisan.capital.affinites[e] > 0), els = choisis.length ? choisis : elementsConseilles(artisan);
+  const total = els.reduce((t, e) => t + Math.max(1, artisan.capital.affinites[e]), 0) || 1, parts = els.map(e => [e, Math.max(1, artisan.capital.affinites[e]) / total] as const);
+  const soigne = artisan.classe === 'patissorcier' || artisan.classe === 'pateladin', plafond = CONST.PLAFONDS;
+  return t => {
+    const a = (e: Element): number => nu.affinites[e] + (t[e] ?? 0) + (t.toutes ?? 0), plus = (e: Element): number => { const d = CONST.AFFINITES_SECONDAIRES[e]; return (Math.floor(a(e) / d.par) - Math.floor(nu.affinites[e] / d.par)) * d.gain; };
+    const levure = nu.carac.levure + (t.levure ?? 0), maitre = borner(nu.carac.coupDeMaitre + (t.coupDeMaitre ?? 0) + plus('F'), 0, plafond.coupDeMaitre);
+    const force = (parts.length ? parts.reduce((n, [e, part]) => n + part * (100 + a(e) + levure), 0) : 100 + levure) * (1 + GAIN_MAITRE * maitre / 100) * Math.max(1, Math.min(plafond.cm, nu.cm + (t.cm ?? 0)));
+    const garde = ELEMENTS.reduce((n, e) => n + borner(nu.conservation[e] + (t[`conservation${e}`] ?? 0), CONST.CONSERVATION.minimum, CONST.CONSERVATION.artisan), 0) / ELEMENTS.length;
+    const tient = (nu.victuaillesMax + (t.victuailles ?? 0) + plus('E')) / (1 - garde / 100);
+    const confort = entrees(t).reduce((n, [c, v]) => n + (c === 'remontant' && !soigne ? 0 : (CONFORT[c] ?? 0) * v), 0);
+    return Math.log(Math.max(1, force)) + Math.log(Math.max(1, tient)) + confort;
+  };
+}
+
 /**
  * Le meilleur ensemble parmi ce que l'artisan porte et ce qu'il a dans son sac, bonus de panoplie et conditions compris.
  * Recherche par améliorations : une pièce à la fois, ou une panoplie entière, tant que l'ensemble y gagne.
+ * Sans priorités, on cherche la tenue la plus forte au combat ; avec des priorités, on les suit à la lettre.
  */
-export function meilleurEquipement(artisan: Artisan, priorites: Partial<Record<CaracObjet, number>> = prioritesConseillees(artisan)): { emplacement: Emplacement; uid: string }[] {
+export function meilleurEquipement(artisan: Artisan, voulues?: Partial<Record<CaracObjet, number>>): { emplacement: Emplacement; uid: string }[] {
+  const priorites = voulues ?? prioritesConseillees(artisan), force = voulues ? null : puissance(artisan);
   const portees = pieces(artisan.equipement).map(([, o]) => o);
   const choix = [...portees, ...artisan.sac].filter(o => !empechementFixe(artisan, defObjet(o.ref))).map(o => ({ o, places: placesPour(defObjet(o.ref)), note: note(statsObjet(o), priorites) }));
   const exigeant = (o: InstanceObjet) => !!defObjet(o.ref)?.equipement?.condition?.affinite;
   const valeur = (e: Equipement): number => {
     const l = pieces(e);
     if (l.some(([p, o]) => exigeant(o) && empechement(artisan, o, sans(e, p)))) return -Infinity;
+    if (force) {
+      const tenue: Stats = {};
+      for (const [, o] of l) additionner(tenue, stats.get(o.uid));
+      for (const p of panopliesPortees(e)) additionner(tenue, p.bonus);
+      return force(tenue);
+    }
     return l.reduce((s, [, o]) => s + (notes.get(o.uid) ?? 0), 0) + panopliesPortees(e).reduce((s, p) => s + note(p.bonus, priorites), 0);
   };
-  const notes = new Map(choix.map(c => [c.o.uid, c.note]));
+  const notes = new Map(choix.map(c => [c.o.uid, c.note])), stats = new Map(choix.map(c => [c.o.uid, statsObjet(c.o)]));
   const libre = (e: Equipement, o: InstanceObjet, place: Emplacement) =>
     !pieces(e).some(([p, x]) => p !== place && (x.uid === o.uid || (place.startsWith('feve') && x.ref === o.ref)));
 

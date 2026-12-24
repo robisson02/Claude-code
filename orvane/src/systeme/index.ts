@@ -14,6 +14,7 @@ import { combatConcours, concours } from './concours';
 import { evaluer, expliquer } from './conditions';
 import { utiliserObjet } from './consommables';
 import { xpNiveau } from './courbes';
+import { choisirSorts, elementJoue } from './conseil';
 import { dialogue, executer, noeudDialogue, texteRecompenses } from './dialogues';
 import { combatDonjon, difficulteOuverte, donjon, entrerDonjon, quitterDonjon, salleSuivante, sortirDonjon, visite } from './donjons';
 import { conditionsPortees, desequiper, equiper, equiperMeilleur, meilleurEquipement, panoplies, prioritesConseillees } from './equipement';
@@ -56,7 +57,7 @@ const contrat = {
 const enPlus = {
   importerAncien, peutCreerArtisan, supprimerArtisan, definirBrigade, mener, confier, changerOptions, choisirTitre, titres, pointsDeSucces,
   caracteristiquesAvec, progresNiveau, coutPoints, pointsPossibles, repasDe,
-  choisirSort, raisonVerrou, coupDOutilDe, barre, rangerBarre, objetsDeCombat,
+  choisirSort, choisirSorts, elementJoue, raisonVerrou, coupDOutilDe, barre, rangerBarre, objetsDeCombat,
   creerObjets, recevoir, marquerVus, equiperMeilleur, prioritesConseillees, apercuAssaisonnement, texteEpice,
   niveauMetier, progresMetier, coupDoeil, xpRecette,
   prixDeRachat, deposerBle, reprendreBle, prixConseille, retirerAnnonce, articlesDuComptoir,

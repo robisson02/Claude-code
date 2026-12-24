@@ -118,7 +118,7 @@
     "icone": { "forme": "casquette", "couleurs": ["#7C7A72", "#8DB05A"], "motif": "uni" },
     "equipement": {
       "emplacement": "toque",
-      "stats": { "T": [70, 108], "rideau": [12, 18], "levure": [18, 27] },
+      "stats": { "T": [53, 82], "rideau": [9, 14], "levure": [7, 11], "victuailles": [235, 360] },
       "qualite": "artisan",
       "panoplie": "panoplie-fond-de-tiroir",
       "apparence": { "forme": "casquette", "couleurs": ["#7C7A72", "#8DB05A"], "motif": "uni" }
@@ -134,7 +134,7 @@
     "icone": { "forme": "gilet", "couleurs": ["#7C7A72", "#8DB05A"], "motif": "pois" },
     "equipement": {
       "emplacement": "tablier",
-      "stats": { "T": [71, 109], "rideau": [12, 18], "victuailles": [177, 271] },
+      "stats": { "T": [63, 96], "rideau": [10, 16], "victuailles": [236, 362] },
       "qualite": "artisan",
       "panoplie": "panoplie-fond-de-tiroir",
       "apparence": { "forme": "gilet", "couleurs": ["#7C7A72", "#8DB05A"], "motif": "pois" }
@@ -150,7 +150,7 @@
     "icone": { "forme": "medaille", "couleurs": ["#7C7A72", "#8DB05A"], "ornement": "ruban" },
     "equipement": {
       "emplacement": "medaille",
-      "stats": { "T": [70, 107], "rideau": [12, 18], "coupDeMaitre": [4, 7] },
+      "stats": { "T": [53, 81], "rideau": [9, 14], "coupDeMaitre": [2, 3], "victuailles": [233, 358] },
       "qualite": "artisan",
       "panoplie": "panoplie-fond-de-tiroir"
     }
@@ -165,7 +165,7 @@
     "icone": { "forme": "bague", "couleurs": ["#7C7A72", "#8DB05A"], "motif": "broderie" },
     "equipement": {
       "emplacement": "bague",
-      "stats": { "T": [104, 159], "rideau": [12, 18] },
+      "stats": { "T": [66, 102], "rideau": [9, 13], "victuailles": [231, 354] },
       "qualite": "artisan",
       "panoplie": "panoplie-fond-de-tiroir"
     }
@@ -180,7 +180,7 @@
     "icone": { "forme": "ceinture", "couleurs": ["#7C7A72", "#8DB05A"], "motif": "rayures" },
     "equipement": {
       "emplacement": "ceinture",
-      "stats": { "T": [69, 106], "rideau": [23, 35] },
+      "stats": { "T": [52, 80], "rideau": [13, 20], "victuailles": [230, 352] },
       "qualite": "artisan",
       "panoplie": "panoplie-fond-de-tiroir",
       "apparence": { "forme": "ceinture", "couleurs": ["#7C7A72", "#8DB05A"], "motif": "rayures" }
@@ -196,7 +196,7 @@
     "icone": { "forme": "sabots", "couleurs": ["#7C7A72", "#8DB05A"], "ornement": "bouton" },
     "equipement": {
       "emplacement": "sabots",
-      "stats": { "T": [39, 59], "rideau": [6, 10], "ouverture": [96, 148], "pas": [1, 1] },
+      "stats": { "T": [29, 45], "rideau": [5, 7], "ouverture": [39, 59], "victuailles": [129, 197], "pas": [1, 1] },
       "qualite": "artisan",
       "panoplie": "panoplie-fond-de-tiroir",
       "apparence": { "forme": "sabots", "couleurs": ["#7C7A72", "#8DB05A"], "ornement": "bouton" }
@@ -212,7 +212,7 @@
     "icone": { "forme": "casque", "couleurs": ["#B98A56", "#D7E3E6"], "motif": "uni" },
     "equipement": {
       "emplacement": "toque",
-      "stats": { "F": [77, 118], "ouverture": [193, 296], "levure": [19, 30] },
+      "stats": { "F": [58, 89], "ouverture": [146, 224], "levure": [8, 12], "victuailles": [257, 395] },
       "qualite": "boss",
       "panoplie": "panoplie-suremballe",
       "apparence": { "forme": "casque", "couleurs": ["#B98A56", "#D7E3E6"], "motif": "uni" }
@@ -228,7 +228,7 @@
     "icone": { "forme": "cape", "couleurs": ["#B98A56", "#D7E3E6"], "motif": "uni" },
     "equipement": {
       "emplacement": "tablier",
-      "stats": { "F": [77, 118], "ouverture": [193, 296], "victuailles": [193, 296] },
+      "stats": { "F": [69, 105], "ouverture": [172, 263], "victuailles": [257, 395] },
       "qualite": "boss",
       "panoplie": "panoplie-suremballe",
       "apparence": { "forme": "cape", "couleurs": ["#B98A56", "#D7E3E6"], "motif": "uni" }
@@ -244,7 +244,7 @@
     "icone": { "forme": "broche", "couleurs": ["#B98A56", "#D7E3E6"], "ornement": "ruban" },
     "equipement": {
       "emplacement": "medaille",
-      "stats": { "F": [43, 67], "ouverture": [109, 167], "coupDeMaitre": [3, 4], "cm": [1, 1] },
+      "stats": { "F": [33, 50], "ouverture": [82, 126], "coupDeMaitre": [1, 2], "victuailles": [145, 222], "cm": [1, 1] },
       "qualite": "boss",
       "panoplie": "panoplie-suremballe"
     }
@@ -259,7 +259,7 @@
     "icone": { "forme": "couteau", "couleurs": ["#B98A56", "#D7E3E6"] },
     "equipement": {
       "emplacement": "outil",
-      "stats": { "F": [116, 178], "ouverture": [193, 296] },
+      "stats": { "F": [74, 113], "ouverture": [146, 224], "victuailles": [257, 395] },
       "qualite": "boss",
       "panoplie": "panoplie-suremballe",
       "apparence": { "forme": "couteau", "couleurs": ["#B98A56", "#D7E3E6"] },
@@ -360,7 +360,11 @@
     "prix": 7800,
     "texte": "Tu tires un petit coup, et c'est la bague qui vient.",
     "icone": { "forme": "anneau", "couleurs": ["#8DB05A", "#A65A35"], "motif": "uni" },
-    "equipement": { "emplacement": "bague", "stats": { "E": [94, 144], "ouverture": [157, 240] }, "qualite": "soigne" }
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "E": [60, 92], "ouverture": [118, 181], "victuailles": [209, 320] },
+      "qualite": "soigne"
+    }
   },
   {
     "id": "ciseau-rare",
@@ -372,7 +376,7 @@
     "icone": { "forme": "ciseau", "couleurs": ["#8DB05A", "#A65A35"] },
     "equipement": {
       "emplacement": "outil",
-      "stats": { "T": [95, 146], "coupDeMaitre": [4, 6] },
+      "stats": { "T": [61, 93], "coupDeMaitre": [3, 5], "victuailles": [211, 324] },
       "qualite": "soigne",
       "apparence": { "forme": "ciseau", "couleurs": ["#8DB05A", "#A65A35"] },
       "outil": {

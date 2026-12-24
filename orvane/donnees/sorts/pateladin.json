@@ -50,7 +50,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 16, "max": 20, "maitre": [20, 25] },
+        { "type": "degats", "element": "C", "min": 17, "max": 22, "maitre": [22, 28] },
         { "type": "si", "condition": "cibleTombe", "effets": [{ "type": "gainCM", "n": 1, "qui": "soi" }] }
       ],
       "texte": "Son et lumière : le saucisson ferré lance un éclair. Si la cible tombe, le spectacle continue.",
@@ -126,7 +126,7 @@
       "zone": { "forme": "cone", "taille": 1, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "S", "min": 10, "max": 13, "maitre": [13, 16] },
+        { "type": "degats", "element": "S", "min": 11, "max": 15, "maitre": [15, 18] },
         { "type": "etat", "etat": "fume", "tours": 1, "couches": 1 }
       ],
       "texte": "Fumer à froid, c'est sans flamme : juste un courant d'air chargé de fumée.",
@@ -236,7 +236,7 @@
       "zone": { "forme": "croix", "taille": 1, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 10, "max": 12, "maitre": [13, 15] },
+        { "type": "degats", "element": "E", "min": 11, "max": 13, "maitre": [14, 16] },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 1 }
       ],
       "texte": "Un signe de croix à l'eau bénite : les ennemis traînent les pieds.",
@@ -313,7 +313,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 8, "max": 10, "maitre": [10, 13] },
+        { "type": "degats", "element": "C", "min": 8, "max": 11, "maitre": [11, 14] },
         { "type": "rebond", "fois": 2, "rayon": 2, "part": 50 }
       ],
       "texte": "Le jambon ricoche d'un ennemi à l'autre, vif comme l'éclair.",
@@ -343,7 +343,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 12, "max": 16, "maitre": [15, 20] },
+        { "type": "degats", "element": "E", "min": 13, "max": 17, "maitre": [16, 21] },
         { "type": "etat", "etat": "enracine", "tours": 1, "couches": 1 }
       ],
       "texte": "Cuite au bain-marie et bien tassée : la cible ne bouge plus de sa terrine.",
@@ -452,7 +452,7 @@
       "maitre": 5,
       "zone": { "forme": "anneau", "taille": 2, "tailleMin": 0, "baisse": false },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 12, "max": 15, "maitre": [15, 19] }, { "type": "attire", "cases": 1 }],
+      "effets": [{ "type": "degats", "element": "S", "min": 13, "max": 17, "maitre": [17, 21] }, { "type": "attire", "cases": 1 }],
       "texte": "Il fait l'andouille et entraîne tout le monde dans la farandole : la ronde happe les ennemis à 2 cases et les ramène au contact.",
       "change": ""
     },
@@ -508,7 +508,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 16, "max": 20, "maitre": [20, 25] },
+        { "type": "degats", "element": "E", "min": 17, "max": 21, "maitre": [21, 27] },
         { "type": "retire", "quoi": "pas", "n": 1 }
       ],
       "texte": "Un bain de saumure : la cible, bien salée, a les jambes lourdes.",
@@ -535,7 +535,7 @@
       "maitre": 5,
       "zone": { "forme": "rond", "taille": 2, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 15, "max": 18, "maitre": [19, 23] }],
+      "effets": [{ "type": "degats", "element": "S", "min": 17, "max": 20, "maitre": [21, 26] }],
       "texte": "Un coup de vent chargé de poivre et de sel : les ennemis éternuent et pleurent.",
       "change": "Le coup salé sur une cible devient un grand rond de 2 cases, en Soufflé, plus cher, qui ne retire plus de Pas."
     }
@@ -657,7 +657,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 16, "max": 20, "maitre": [20, 25] },
+        { "type": "degats", "element": "C", "min": 17, "max": 22, "maitre": [22, 28] },
         { "type": "retire", "quoi": "cm", "n": 1 }
       ],
       "texte": "Un coup de cervelas sur la tête : la cible voit trente-six chandelles et perd un coup de main.",
@@ -685,7 +685,7 @@
       "zone": { "forme": "rond", "taille": 1, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "S", "min": 16, "max": 20, "maitre": [20, 25] },
+        { "type": "degats", "element": "S", "min": 18, "max": 22, "maitre": [22, 28] },
         { "type": "bonus", "carac": "fauxFuyant", "valeur": -5, "tours": 1, "qui": "cible" }
       ],
       "texte": "Une tempête sous un cervelas : les ennemis, déboussolés, ne savent plus par où filer (−5 Faux-fuyant à leur prochain tour).",
@@ -780,7 +780,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 18, "max": 22, "maitre": [23, 28] },
+        { "type": "degats", "element": "C", "min": 19, "max": 24, "maitre": [25, 31] },
         { "type": "rebond", "fois": 2, "rayon": 3, "part": 50 }
       ],
       "texte": "Il pleut des lardons : comme la foudre, ils sautent d'un ennemi à l'autre.",
@@ -838,7 +838,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 28, "max": 33, "maitre": [35, 41] },
+        { "type": "degats", "element": "E", "min": 30, "max": 35, "maitre": [37, 43] },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 1 }
       ],
       "texte": "Le jambonneau sort tout juste du bouillon : il cogne fort, et il ramollit.",
@@ -865,7 +865,7 @@
       "maitre": 10,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "T", "min": 26, "max": 31, "maitre": [33, 39] }, { "type": "pousse", "cases": 3 }],
+      "effets": [{ "type": "degats", "element": "T", "min": 26, "max": 31, "maitre": [34, 40] }, { "type": "pousse", "cases": 3 }],
       "texte": "Jambon de pays : on renvoie la cible au pays, trois cases plus loin.",
       "change": "Le gros coup au contact devient un coup Terroir en ligne jusqu'à 3 cases, un peu moins fort, qui repousse la cible de 3 cases au lieu de la ramollir."
     }
@@ -892,7 +892,7 @@
       "maitre": 5,
       "zone": { "forme": "croix", "taille": 2, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 20, "max": 24, "maitre": [25, 30] }],
+      "effets": [{ "type": "degats", "element": "S", "min": 22, "max": 27, "maitre": [28, 34] }],
       "texte": "La rose des vents montre les quatre directions : le vent souffle dans les quatre à la fois.",
       "change": ""
     },
@@ -918,7 +918,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 22, "max": 27, "maitre": [28, 34] },
+        { "type": "degats", "element": "E", "min": 23, "max": 29, "maitre": [30, 36] },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 2 }
       ],
       "texte": "Une rosette bien arrosée : la cible a les jambes en coton.",
@@ -995,7 +995,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 40, "max": 50, "maitre": [50, 63] },
+        { "type": "degats", "element": "C", "min": 43, "max": 54, "maitre": [54, 69] },
         { "type": "rebond", "fois": 3, "rayon": 3, "part": 50 }
       ],
       "texte": "L'orage éclate sur le Grand Plateau : la foudre saute d'un ennemi à l'autre.",

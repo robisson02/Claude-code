@@ -1,10 +1,10 @@
 // Le Rat-Co (Massif-Centrale, « Les Rat-yons ») : un roi des rats sur son trône à roulettes, les joues gonflées de Blé volé.
 //
 // Prix cassé. Au début de chacun de ses tours, il perd 3 % de ses Victuailles et appelle des Rats-bais : un pour un ou deux artisans, deux pour
-// une brigade de trois ou quatre ; deux pour tout le monde dès qu'il est descendu de son trône.
+// une brigade de trois ou quatre ; deux dès qu'il est descendu de son trône, sauf devant un artisan seul.
 // Les sacs de Blé. Il commence avec trois sacs dans les joues. Un Rat-bais qui touche un artisan lui en prend un, recule de trois cases, et file au
 // roi à son tour suivant. Rattrapé en route, il rend le sac, et l'artisan y gagne 2 CM. À chaque tour, le roi grignote : il
-// reprend 2 % de ses Victuailles par sac.
+// reprend 1 % de ses Victuailles par sac.
 // La claque. De côté, on frappe une joue : il recrache tous les sacs d'un coup. Chaque sac rend la claque 10 % plus forte, et le roi, qui tousse,
 // perd 2 CM à son tour suivant.
 // La Rat-fle. Cinq Rats-bais debout au début d'une manche : elle est annoncée, et le roi n'appelle plus personne. S'ils sont encore cinq à la manche
@@ -22,10 +22,10 @@ import { aEtat, annonceDue, approcher, arreter, artisans, autour, bonus, cote, d
 
 const RAT = 'rat-bais';
 /** % de ses Victuailles perdus à chaque appel, et rats appelés sur le trône (de 1 à 4 artisans), puis en bas. */
-const PRIX = { perte: 3, rats: [1, 1, 2, 2] as const, enBas: 2 };
+const PRIX = { perte: 3, rats: [1, 1, 2, 2] as const, enBas: [1, 2, 2, 2] as const };
 /** Sacs que tiennent ses joues, sacs au départ et en descendant du trône, % de Victuailles repris par sac et par tour, Blé d'un sac (en % de la part
  *  de chaque artisan). */
-const JOUES = { max: 8, reserve: 3, grignote: 2, ble: 6 };
+const JOUES = { max: 8, reserve: 3, grignote: 1, ble: 6 };
 /** Ce que chaque sac ajoute à la claque, en %, et les CM perdus à tousser. */
 const CLAQUE = { parSac: 10, cm: 2 };
 /** Rats qu'il faut, dégâts (en coups du roi), sacs pris à chacun, % de Victuailles rendus au roi par rat. */
@@ -98,7 +98,7 @@ function casserLesPrix(ctx: ContexteBoss): void {
   if (etat.boss!.annonces.some(a => a.id === 'rat-fle')) return;
   actions.effet('prix-casse', { vers: [boss.case!], texte: 'Prix cassé !' });
   if (boss.victuailles > 2 * pourcent(boss, PRIX.perte)) actions.degats(boss.id, 1, 'C');
-  const n = etat.boss!.phase >= 2 ? PRIX.enBas : parBrigade(ctx, PRIX.rats);
+  const n = parBrigade(ctx, etat.boss!.phase >= 2 ? PRIX.enBas : PRIX.rats);
   for (const c of autour(ctx, boss.case!, 3).slice(0, n)) actions.invoquer(RAT, c);
 }
 function mettreEnJoue(ctx: ContexteBoss, artisan: string): void {

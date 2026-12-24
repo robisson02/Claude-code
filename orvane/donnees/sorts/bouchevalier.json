@@ -22,7 +22,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "T", "min": 16, "max": 20, "maitre": [20, 25] },
+        { "type": "degats", "element": "T", "min": 19, "max": 23, "maitre": [23, 29] },
         { "type": "entame", "part": 25, "tours": 2 }
       ],
       "texte": "Une tranche nette, au contact. C'est le Tranchant : pendant 2 tours, un quart des dégâts que la cible reçoit ne pourra plus être soigné de tout le combat. Une tranche de vie, au sens propre.",
@@ -50,7 +50,7 @@
       "zone": { "forme": "travers", "taille": 1, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "S", "min": 8, "max": 11, "maitre": [10, 14] },
+        { "type": "degats", "element": "S", "min": 11, "max": 14, "maitre": [13, 19] },
         { "type": "si", "condition": "auContact", "effets": [{ "type": "entame", "part": 25, "tours": 2 }] }
       ],
       "texte": "Un grand revers fend l'air devant toi : le vent coupe, la lame aussi.",
@@ -79,7 +79,7 @@
       "maitre": 5,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 7, "max": 9, "maitre": [9, 11] }, { "type": "attire", "cases": 3 }],
+      "effets": [{ "type": "degats", "element": "S", "min": 10, "max": 12, "maitre": [12, 14] }, { "type": "attire", "cases": 3 }],
       "texte": "Le croc accroche l'ennemi à 2 ou 3 cases et le tire jusqu'à toi. Collé à toi, il est pris dans ton Rideau. Un croc ne tient qu'une pièce à la fois : 2 lancers par tour, 1 par cible.",
       "change": ""
     },
@@ -105,7 +105,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 12, "max": 15, "maitre": [15, 19] },
+        { "type": "degats", "element": "C", "min": 16, "max": 19, "maitre": [19, 24] },
         { "type": "rebond", "fois": 1, "rayon": 2, "part": 50 }
       ],
       "texte": "Le hachoir part tout droit, frappe, puis ricoche sur l'ennemi le plus proche.",
@@ -162,7 +162,7 @@
       "maitre": 10,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "T", "min": 15, "max": 19, "maitre": [19, 24] }],
+      "effets": [{ "type": "degats", "element": "T", "min": 17, "max": 22, "maitre": [22, 28] }],
       "texte": "Un os lancé en cloche, par-dessus les obstacles : de quoi l'occuper un moment.",
       "change": "Tu ne gardes plus l'os pour toi : tu le lances en cloche, sans ligne de vue, sur un ennemi entre 2 et 4 cases, en Terroir."
     }
@@ -190,7 +190,7 @@
       "zone": { "forme": "carre", "taille": 1, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "F", "min": 9, "max": 12, "maitre": [11, 15] },
+        { "type": "degats", "element": "F", "min": 9, "max": 13, "maitre": [12, 16] },
         { "type": "etat", "etat": "brule", "tours": 2, "couches": 1 }
       ],
       "texte": "Tu allumes le gril, un carré de 3 cases sur 3 : tout ce qui est dessus grille, et brûle encore 2 tours.",
@@ -218,7 +218,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 14, "max": 17, "maitre": [18, 21] },
+        { "type": "degats", "element": "E", "min": 17, "max": 20, "maitre": [21, 24] },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 1 }
       ],
       "texte": "Le barbecue tombe à l'eau : la braise est noyée, et le jet trempe la cible jusqu'aux os.",
@@ -273,7 +273,7 @@
       "zone": { "forme": "rond", "taille": 1, "tailleMin": 1, "baisse": false },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 7, "max": 10, "maitre": [9, 13] },
+        { "type": "degats", "element": "C", "min": 8, "max": 13, "maitre": [12, 17] },
         { "type": "rebond", "fois": 1, "rayon": 2, "part": 50 }
       ],
       "texte": "Le mouton ne saute plus : il reste là, et sa laine chargée pique tous ceux qui le collent. Puis l'étincelle saute sur un voisin.",
@@ -330,7 +330,7 @@
       "maitre": 5,
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 12, "max": 15, "maitre": [15, 19] }, { "type": "attire", "cases": 2 }],
+      "effets": [{ "type": "degats", "element": "S", "min": 16, "max": 20, "maitre": [20, 25] }, { "type": "attire", "cases": 2 }],
       "texte": "Tu fais le vide d'un coup : la cible est aspirée de 2 cases vers toi, emballée.",
       "change": "Tu emballes l'ennemi au lieu de l'allié : petits dégâts Soufflé, et le vide l'aspire de 2 cases vers toi."
     }
@@ -358,7 +358,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 12, "max": 16, "maitre": [15, 20] },
+        { "type": "degats", "element": "E", "min": 14, "max": 19, "maitre": [18, 23] },
         { "type": "etat", "etat": "attendri", "tours": 2, "couches": 1 },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 1 }
       ],
@@ -396,7 +396,7 @@
           "touche": "ennemis",
           "maitre": 5,
           "effets": [
-            { "type": "degats", "element": "E", "min": 11, "max": 13, "maitre": [14, 16] },
+            { "type": "degats", "element": "E", "min": 13, "max": 15, "maitre": [17, 19] },
             { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 1 },
             { "type": "etat", "etat": "attendri", "tours": 2, "couches": 1 }
           ]
@@ -429,7 +429,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "F", "min": 15, "max": 19, "maitre": [19, 24] },
+        { "type": "degats", "element": "F", "min": 16, "max": 20, "maitre": [20, 25] },
         { "type": "etat", "etat": "attendri", "tours": 2, "couches": 1 },
         { "type": "entame", "part": 25, "tours": 2 }
       ],
@@ -516,7 +516,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "T", "min": 20, "max": 25, "maitre": [25, 31] },
+        { "type": "degats", "element": "T", "min": 23, "max": 29, "maitre": [29, 36] },
         { "type": "entame", "part": 25, "tours": 2 },
         { "type": "bonus", "carac": "rideau", "valeur": 10, "tours": 2, "qui": "soi" }
       ],
@@ -547,7 +547,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "T", "min": 16, "max": 20, "maitre": [20, 25] },
+        { "type": "degats", "element": "T", "min": 19, "max": 23, "maitre": [23, 29] },
         { "type": "entame", "part": 25, "tours": 2 },
         { "type": "pousse", "cases": 2 }
       ],
@@ -603,7 +603,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "S", "min": 17, "max": 21, "maitre": [21, 26] },
+        { "type": "degats", "element": "S", "min": 23, "max": 29, "maitre": [29, 35] },
         { "type": "entame", "part": 25, "tours": 2 },
         { "type": "dans-le-dos" }
       ],
@@ -632,7 +632,7 @@
       "zone": { "forme": "carre", "taille": 1, "tailleMin": 1, "baisse": false },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "F", "min": 15, "max": 19, "maitre": [19, 24] },
+        { "type": "degats", "element": "F", "min": 16, "max": 20, "maitre": [20, 25] },
         { "type": "etat", "etat": "brule", "tours": 2, "couches": 1 }
       ],
       "texte": "Tu tournes sur toi-même comme une broche : tout ce qui t'entoure rôtit.",
@@ -686,7 +686,7 @@
       "maitre": 5,
       "zone": { "forme": "rond", "taille": 3, "tailleMin": 2, "baisse": false },
       "touche": "ennemis",
-      "effets": [{ "type": "degats", "element": "S", "min": 11, "max": 14, "maitre": [14, 18] }, { "type": "attire", "cases": 2 }],
+      "effets": [{ "type": "degats", "element": "S", "min": 14, "max": 19, "maitre": [19, 24] }, { "type": "attire", "cases": 2 }],
       "texte": "Tu as maille à partir avec tout le monde : qu'ils viennent donc te chercher.",
       "change": "Au lieu de rendre tes alliés plus solides, tu cherches la bagarre : les ennemis à 2 ou 3 cases prennent des dégâts Soufflé et sont attirés de 2 cases vers toi. Une fois par tour, avec une relance de 2, car il déplace tout le monde."
     }
@@ -739,7 +739,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 15, "max": 19, "maitre": [19, 24] },
+        { "type": "degats", "element": "C", "min": 19, "max": 24, "maitre": [24, 30] },
         { "type": "retire", "quoi": "cm", "n": 1 }
       ],
       "texte": "Bien aiguisée, la lame file comme l'éclair jusqu'à la cible et lui coupe un coup de main.",
@@ -769,7 +769,7 @@
       "zone": { "forme": "croix", "taille": 1, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "T", "min": 23, "max": 28, "maitre": [29, 35] },
+        { "type": "degats", "element": "T", "min": 27, "max": 33, "maitre": [34, 41] },
         { "type": "pousse", "cases": 1 },
         { "type": "si", "condition": "auContact", "effets": [{ "type": "entame", "part": 25, "tours": 2 }] }
       ],
@@ -806,7 +806,7 @@
           "zone": { "forme": "rond", "taille": 1, "tailleMin": 1, "baisse": false },
           "touche": "ennemis",
           "maitre": 10,
-          "effets": [{ "type": "degats", "element": "F", "min": 14, "max": 17, "maitre": [18, 21] }]
+          "effets": [{ "type": "degats", "element": "F", "min": 15, "max": 18, "maitre": [19, 22] }]
         }
       ],
       "texte": "Tu deviens la pièce de résistance du repas, et tu chauffes comme la résistance d'un four : l'ennemi qui finit son tour collé à toi se brûle.",
@@ -836,11 +836,11 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "F", "min": 22, "max": 26, "maitre": [28, 33] },
+        { "type": "degats", "element": "F", "min": 23, "max": 27, "maitre": [29, 35] },
         {
           "type": "si",
           "condition": "cibleBlessee",
-          "effets": [{ "type": "degats", "element": "F", "min": 11, "max": 13, "maitre": [14, 16] }]
+          "effets": [{ "type": "degats", "element": "F", "min": 12, "max": 14, "maitre": [15, 17] }]
         }
       ],
       "texte": "Plus la cible est blessée, plus ça cuit : sous la moitié de sa vie (ses Victuailles), elle prend un supplément.",
@@ -868,7 +868,7 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 20, "max": 24, "maitre": [25, 30] },
+        { "type": "degats", "element": "E", "min": 23, "max": 28, "maitre": [30, 35] },
         { "type": "retire", "quoi": "pas", "n": 2 }
       ],
       "texte": "Une cuisson bleue : à peine saisie. La cible, saisie, perd 2 Pas.",
@@ -898,7 +898,7 @@
       "zone": { "forme": "rond", "taille": 2, "tailleMin": 1, "baisse": false },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "E", "min": 34, "max": 42, "maitre": [43, 53] },
+        { "type": "degats", "element": "E", "min": 40, "max": 50, "maitre": [51, 62] },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 2 },
         {
           "type": "pose",
@@ -936,7 +936,7 @@
       "zone": { "forme": "ligne", "taille": 5, "tailleMin": 0, "baisse": false },
       "touche": "ennemis",
       "effets": [
-        { "type": "degats", "element": "C", "min": 38, "max": 46, "maitre": [48, 58] },
+        { "type": "degats", "element": "C", "min": 48, "max": 59, "maitre": [61, 73] },
         { "type": "entame", "part": 25, "tours": 2 },
         { "type": "si", "condition": "cibleTombe", "effets": [{ "type": "gainCM", "n": 1, "qui": "soi" }] }
       ],

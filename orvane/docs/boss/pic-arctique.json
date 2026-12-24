@@ -1,6 +1,6 @@
 {
   "boss": {
-    "element": "C", "faible": "F", "famille": "oiseau", "victuailles": 5.2, "degats": 2.1, "cm": 9, "pas": 4, "ouverture": 1.2, "rideau": 1.5, "fauxFuyant": 1,
+    "element": "C", "faible": "F", "famille": "oiseau", "victuailles": 5.2, "degats": 1.75, "cm": 9, "pas": 4, "ouverture": 1.2, "rideau": 1.5, "fauxFuyant": 1,
     "conservation": { "C": 15, "F": -10 },
     "texte": "Il tape du bec sur tout ce qui est gelé, pour vérifier. Il niche dans un congélateur ouvert, et il râle quand on laisse la porte entrebâillée.",
     "repliques": ["Fermez la porte, on perd le froid !", "Toc, toc, toc. C'est bien pris.", "Ne jamais recongeler. Jamais. Ja-mais."],

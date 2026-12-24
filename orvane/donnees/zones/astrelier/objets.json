@@ -128,7 +128,7 @@
     "icone": { "forme": "toque", "couleurs": ["#E9DCC0", "#B98A55"] },
     "equipement": {
       "emplacement": "toque",
-      "stats": { "toutes": [1, 1], "victuailles": [19, 28], "savoirFaire": [1, 2], "levure": [2, 2] },
+      "stats": { "toutes": [1, 1], "victuailles": [21, 32], "savoirFaire": [1, 2], "levure": [1, 1] },
       "qualite": "artisan",
       "panoplie": "panoplie-du-grumeau",
       "apparence": { "forme": "toque", "couleurs": ["#E9DCC0", "#B98A55"] }
@@ -144,7 +144,7 @@
     "icone": { "forme": "tablier", "couleurs": ["#E9DCC0", "#B98A55"], "motif": "pois" },
     "equipement": {
       "emplacement": "tablier",
-      "stats": { "toutes": [1, 1], "victuailles": [38, 58], "savoirFaire": [1, 2] },
+      "stats": { "toutes": [1, 1], "victuailles": [34, 52], "savoirFaire": [2, 2] },
       "qualite": "artisan",
       "panoplie": "panoplie-du-grumeau",
       "apparence": { "forme": "tablier", "couleurs": ["#E9DCC0", "#B98A55"], "motif": "pois" }
@@ -175,7 +175,7 @@
     "icone": { "forme": "bague", "couleurs": ["#E9DCC0", "#B98A55"] },
     "equipement": {
       "emplacement": "bague",
-      "stats": { "toutes": [1, 2], "victuailles": [14, 22], "savoirFaire": [1, 1] },
+      "stats": { "toutes": [1, 1], "victuailles": [16, 25], "savoirFaire": [1, 2] },
       "qualite": "artisan",
       "panoplie": "panoplie-du-grumeau"
     }
@@ -190,7 +190,7 @@
     "icone": { "forme": "cordon", "couleurs": ["#E9DCC0", "#B98A55"] },
     "equipement": {
       "emplacement": "ceinture",
-      "stats": { "victuailles": [17, 26], "savoirFaire": [1, 2], "rideau": [1, 1] },
+      "stats": { "victuailles": [26, 40], "savoirFaire": [2, 3] },
       "qualite": "artisan",
       "panoplie": "panoplie-du-grumeau",
       "apparence": { "forme": "cordon", "couleurs": ["#E9DCC0", "#B98A55"] }
@@ -206,7 +206,7 @@
     "icone": { "forme": "sabots", "couleurs": ["#E9DCC0", "#B98A55"] },
     "equipement": {
       "emplacement": "sabots",
-      "stats": { "victuailles": [14, 21], "savoirFaire": [1, 1], "fauxFuyant": [1, 1] },
+      "stats": { "victuailles": [21, 33], "savoirFaire": [1, 2] },
       "qualite": "artisan",
       "panoplie": "panoplie-du-grumeau",
       "apparence": { "forme": "sabots", "couleurs": ["#E9DCC0", "#B98A55"] }
@@ -222,7 +222,7 @@
     "icone": { "forme": "toque", "couleurs": ["#8FA3B8", "#C9A46A"], "motif": "broderie" },
     "equipement": {
       "emplacement": "toque",
-      "stats": { "levure": [6, 9], "ouverture": [19, 29] },
+      "stats": { "levure": [4, 6], "ouverture": [14, 22], "victuailles": [25, 39] },
       "qualite": "boss",
       "panoplie": "panoplie-pret-a-grignoter",
       "apparence": { "forme": "toque", "couleurs": ["#8FA3B8", "#C9A46A"], "motif": "broderie" }
@@ -238,7 +238,7 @@
     "icone": { "forme": "tablier", "couleurs": ["#8FA3B8", "#C9A46A"], "motif": "broderie" },
     "equipement": {
       "emplacement": "tablier",
-      "stats": { "levure": [4, 6], "ouverture": [19, 29], "victuailles": [19, 29] },
+      "stats": { "levure": [3, 5], "ouverture": [17, 26], "victuailles": [25, 39] },
       "qualite": "boss",
       "panoplie": "panoplie-pret-a-grignoter",
       "apparence": { "forme": "tablier", "couleurs": ["#8FA3B8", "#C9A46A"], "motif": "broderie" }
@@ -254,7 +254,7 @@
     "icone": { "forme": "medaille", "couleurs": ["#8FA3B8", "#C9A46A"], "ornement": "ruban" },
     "equipement": {
       "emplacement": "medaille",
-      "stats": { "levure": [5, 8], "ouverture": [25, 39] },
+      "stats": { "levure": [3, 5], "ouverture": [16, 24], "victuailles": [28, 43] },
       "qualite": "boss",
       "panoplie": "panoplie-pret-a-grignoter"
     }
@@ -269,7 +269,7 @@
     "icone": { "forme": "rouleau", "couleurs": ["#8FA3B8", "#C9A46A"] },
     "equipement": {
       "emplacement": "outil",
-      "stats": { "levure": [4, 6], "ouverture": [19, 29], "victuailles": [19, 29] },
+      "stats": { "levure": [3, 5], "ouverture": [17, 26], "victuailles": [25, 39] },
       "qualite": "boss",
       "panoplie": "panoplie-pret-a-grignoter",
       "apparence": { "forme": "rouleau", "couleurs": ["#8FA3B8", "#C9A46A"] },
@@ -364,7 +364,7 @@
     "icone": { "forme": "chapeau", "couleurs": ["#F5C453", "#F3E6CC"] },
     "equipement": {
       "emplacement": "toque",
-      "stats": { "ouverture": [26, 40], "levure": [1, 2] },
+      "stats": { "ouverture": [21, 32], "victuailles": [18, 28] },
       "qualite": "soigne",
       "apparence": { "forme": "chapeau", "couleurs": ["#F5C453", "#F3E6CC"] }
     }

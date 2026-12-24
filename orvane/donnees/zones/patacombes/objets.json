@@ -118,7 +118,7 @@
     "icone": { "forme": "bonnet", "couleurs": ["#8A6A42", "#C9A66B"], "motif": "uni" },
     "equipement": {
       "emplacement": "toque",
-      "stats": { "T": [64, 99], "coupDeMaitre": [4, 6], "levure": [16, 25] },
+      "stats": { "T": [49, 75], "coupDeMaitre": [3, 5], "levure": [6, 10], "victuailles": [215, 330] },
       "qualite": "artisan",
       "panoplie": "panoplie-patachon",
       "apparence": { "forme": "bonnet", "couleurs": ["#8A6A42", "#C9A66B"], "motif": "uni" }
@@ -134,7 +134,7 @@
     "icone": { "forme": "tunique", "couleurs": ["#8A6A42", "#C9A66B"], "motif": "carreaux" },
     "equipement": {
       "emplacement": "tablier",
-      "stats": { "T": [65, 99], "coupDeMaitre": [4, 6], "victuailles": [162, 249] },
+      "stats": { "T": [58, 88], "coupDeMaitre": [4, 6], "victuailles": [216, 331] },
       "qualite": "artisan",
       "panoplie": "panoplie-patachon",
       "apparence": { "forme": "tunique", "couleurs": ["#8A6A42", "#C9A66B"], "motif": "carreaux" }
@@ -150,7 +150,7 @@
     "icone": { "forme": "medaille", "couleurs": ["#8A6A42", "#C9A66B"], "ornement": "ruban" },
     "equipement": {
       "emplacement": "medaille",
-      "stats": { "T": [64, 98], "coupDeMaitre": [8, 12] },
+      "stats": { "T": [48, 74], "coupDeMaitre": [5, 7], "victuailles": [214, 328] },
       "qualite": "artisan",
       "panoplie": "panoplie-patachon"
     }
@@ -165,7 +165,7 @@
     "icone": { "forme": "bague", "couleurs": ["#8A6A42", "#C9A66B"], "ornement": "medaillon" },
     "equipement": {
       "emplacement": "bague",
-      "stats": { "T": [95, 146], "coupDeMaitre": [4, 6] },
+      "stats": { "T": [61, 93], "coupDeMaitre": [3, 5], "victuailles": [211, 324] },
       "qualite": "artisan",
       "panoplie": "panoplie-patachon"
     }
@@ -180,7 +180,7 @@
     "icone": { "forme": "sacoche", "couleurs": ["#8A6A42", "#C9A66B"], "ornement": "bouton" },
     "equipement": {
       "emplacement": "ceinture",
-      "stats": { "T": [63, 97], "coupDeMaitre": [4, 6], "conservationT": [10, 16] },
+      "stats": { "T": [48, 73], "coupDeMaitre": [3, 5], "conservationT": [4, 6], "victuailles": [210, 322] },
       "qualite": "artisan",
       "panoplie": "panoplie-patachon",
       "apparence": { "forme": "sacoche", "couleurs": ["#8A6A42", "#C9A66B"], "ornement": "bouton" }
@@ -196,7 +196,7 @@
     "icone": { "forme": "sabots", "couleurs": ["#8A6A42", "#C9A66B"], "motif": "pois" },
     "equipement": {
       "emplacement": "sabots",
-      "stats": { "T": [33, 50], "coupDeMaitre": [2, 3], "fauxFuyant": [5, 8], "pas": [1, 1] },
+      "stats": { "T": [25, 38], "coupDeMaitre": [2, 2], "fauxFuyant": [2, 3], "victuailles": [109, 167], "pas": [1, 1] },
       "qualite": "artisan",
       "panoplie": "panoplie-patachon",
       "apparence": { "forme": "sabots", "couleurs": ["#8A6A42", "#C9A66B"], "motif": "pois" }
@@ -212,7 +212,7 @@
     "icone": { "forme": "casque", "couleurs": ["#3F6B4A", "#D9B23C"], "motif": "ecailles" },
     "equipement": {
       "emplacement": "toque",
-      "stats": { "E": [71, 108], "ouverture": [177, 271], "levure": [18, 27] },
+      "stats": { "E": [53, 82], "ouverture": [134, 205], "levure": [7, 11], "victuailles": [236, 362] },
       "qualite": "boss",
       "panoplie": "panoplie-circuit-court",
       "apparence": { "forme": "casque", "couleurs": ["#3F6B4A", "#D9B23C"], "motif": "ecailles" }
@@ -228,7 +228,7 @@
     "icone": { "forme": "plastron", "couleurs": ["#3F6B4A", "#D9B23C"], "motif": "ecailles" },
     "equipement": {
       "emplacement": "tablier",
-      "stats": { "E": [71, 108], "ouverture": [177, 271], "victuailles": [177, 271] },
+      "stats": { "E": [63, 96], "ouverture": [157, 241], "victuailles": [236, 362] },
       "qualite": "boss",
       "panoplie": "panoplie-circuit-court",
       "apparence": { "forme": "plastron", "couleurs": ["#3F6B4A", "#D9B23C"], "motif": "ecailles" }
@@ -244,7 +244,7 @@
     "icone": { "forme": "medaille", "couleurs": ["#3F6B4A", "#D9B23C"], "motif": "uni" },
     "equipement": {
       "emplacement": "medaille",
-      "stats": { "E": [37, 57], "ouverture": [92, 142], "coupDeMaitre": [2, 4], "cm": [1, 1] },
+      "stats": { "E": [28, 43], "ouverture": [70, 107], "coupDeMaitre": [1, 1], "victuailles": [123, 189], "cm": [1, 1] },
       "qualite": "boss",
       "panoplie": "panoplie-circuit-court"
     }
@@ -259,7 +259,7 @@
     "icone": { "forme": "harpon", "couleurs": ["#3F6B4A", "#D9B23C"] },
     "equipement": {
       "emplacement": "outil",
-      "stats": { "E": [106, 163], "ouverture": [177, 271] },
+      "stats": { "E": [68, 104], "ouverture": [134, 205], "victuailles": [236, 362] },
       "qualite": "boss",
       "panoplie": "panoplie-circuit-court",
       "apparence": { "forme": "harpon", "couleurs": ["#3F6B4A", "#D9B23C"] },
@@ -362,7 +362,7 @@
     "icone": { "forme": "chaussons", "couleurs": ["#57B7B5", "#C9A66B"] },
     "equipement": {
       "emplacement": "sabots",
-      "stats": { "T": [57, 88], "fauxFuyant": [19, 29] },
+      "stats": { "T": [43, 66], "fauxFuyant": [11, 17], "victuailles": [191, 293] },
       "qualite": "soigne",
       "apparence": { "forme": "chaussons", "couleurs": ["#57B7B5", "#C9A66B"] }
     }
@@ -377,7 +377,7 @@
     "icone": { "forme": "couteau", "couleurs": ["#57B7B5", "#C9A66B"] },
     "equipement": {
       "emplacement": "outil",
-      "stats": { "S": [87, 133], "levure": [14, 22] },
+      "stats": { "S": [55, 85], "levure": [11, 17], "victuailles": [193, 296] },
       "qualite": "soigne",
       "apparence": { "forme": "couteau", "couleurs": ["#57B7B5", "#C9A66B"] },
       "outil": {

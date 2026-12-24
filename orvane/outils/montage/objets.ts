@@ -118,7 +118,9 @@ function accent(emplacement: EmplacementObjet, p: Profil, panoplie: boolean): Pr
     default: return {};
   }
 }
-const PART_ACCENT = 0.25;
+const PART_ACCENT = 0.15;
+/** Toute pièce nourrit son artisan : au moins cette part du budget en Victuailles. Sans elle, un pays entier peut laisser un élément sans rien pour tenir debout. */
+const PART_VICTUAILLES = 1 / 3;
 
 /** Répartit le budget d'une pièce : le profil d'abord, l'accent de l'emplacement ensuite ; ce qui ne donnerait pas un point entier est rendu au reste. */
 export function statistiques(niveau: number, qualite: Qualite, emplacement: EmplacementObjet, profil: Profil, plus: CaracObjet | null, avecAccent = true): NonNullable<ObjetDef['equipement']>['stats'] {
@@ -126,6 +128,11 @@ export function statistiques(niveau: number, qualite: Qualite, emplacement: Empl
   const part = Object.keys(a).length ? PART_ACCENT : 0;
   for (const [k, v] of Object.entries(profil)) if (!RARES.includes(k as CaracObjet)) parts[k] = (parts[k] ?? 0) + (v / total) * (1 - part);
   for (const [k, v] of Object.entries(a)) parts[k] = (parts[k] ?? 0) + v * part;
+  const nourrit = parts.victuailles ?? 0;
+  if (avecAccent && nourrit < PART_VICTUAILLES) {
+    for (const k of Object.keys(parts)) parts[k as CaracObjet]! *= (1 - PART_VICTUAILLES) / Math.max(0.01, 1 - nourrit);
+    parts.victuailles = PART_VICTUAILLES;
+  }
   const reste = budgetVise(niveau, qualite, emplacement) - poidsDe(fixes);
   for (;;) {
     const l = Object.entries(parts), somme = l.reduce((s, [, v]) => s + v, 0);

@@ -1,7 +1,7 @@
 {
   "boss": {
-    "element": "T", "faible": "F", "famille": "loup", "victuailles": 10, "degats": 2.4, "cm": 9, "pas": 5, "ouverture": 1.4, "rideau": 1.5, "fauxFuyant": 1.5,
-    "conservation": { "T": 10, "F": -10 },
+    "element": "T", "faible": "S", "famille": "loup", "victuailles": 10, "degats": 2.4, "cm": 9, "pas": 5, "ouverture": 1.4, "rideau": 1.5, "fauxFuyant": 1.5,
+    "conservation": { "T": 10, "S": -10 },
     "texte": "Il compte les moutons pour ne pas dormir, et il en manque un tous les matins. Sa peau de laine le gratte horriblement, mais elle était en promotion.",
     "repliques": ["Bêêê… enfin, je veux dire : grr.", "On ne tond pas, on déguste.", "Quel loup ? Où ça, un loup ?"],
     "sorts": [

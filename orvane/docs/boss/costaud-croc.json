@@ -1,7 +1,7 @@
 {
   "boss": {
-    "element": "T", "faible": "F", "famille": "reptile", "victuailles": 6.8, "degats": 3.35, "cm": 9, "pas": 4, "ouverture": 1.1, "rideau": 1.3, "fauxFuyant": 1,
-    "conservation": { "T": 15, "F": -10 },
+    "element": "T", "faible": "S", "famille": "reptile", "victuailles": 6.8, "degats": 3.35, "cm": 9, "pas": 4, "ouverture": 1.1, "rideau": 1.3, "fauxFuyant": 1,
+    "conservation": { "T": 15, "S": -10 },
     "texte": "Il soulève des bidons d'huile matin et soir, et il ne mange que par lots de trois. Il a une carte de membre de son propre entrepôt, et il la perd tout le temps.",
     "repliques": ["Vous avez la carte ? Moi non plus. Je l'avais, pourtant.", "Un seul ? On ne fait pas à l'unité.", "Tâte le biscoteau. Format familial."],
     "sorts": [

@@ -31,9 +31,15 @@ describe('grimoire converti', () => {
     for (const c of CLASSES) for (const { declinaison } of grimoire[c]) expect(declinaison.change?.trim().length, declinaison.id).toBeGreaterThan(5);
   });
 
-  it('n\'a changé aucune valeur de l\'ancien prototype', () => {
-    const ancien = lireAncienGrimoire();
-    for (const c of CLASSES) expect(grimoire[c]).toEqual(ancien[c]);
+  it('n\'a changé que les dégâts de l\'ancien prototype, pour mettre les cinq éléments à égalité', () => {
+    const ancien = lireAncienGrimoire(), coups = (x: unknown): number[] => [...JSON.stringify(x).matchAll(/"type":"degats","element":"\w","min":(\d+),"max":(\d+)/g)].flatMap(m => [Number(m[1]), Number(m[2])]);
+    const sansCoups = (x: unknown): unknown => JSON.parse(JSON.stringify(x, (k, v) => (v && v.type === 'degats' ? { ...v, min: 0, max: 0, maitre: 0 } : v)));
+    for (const c of CLASSES) {
+      expect(sansCoups(grimoire[c])).toEqual(sansCoups(ancien[c]));
+      const avant = coups(ancien[c]), apres = coups(grimoire[c]);
+      expect(apres).toHaveLength(avant.length);
+      for (const [i, v] of apres.entries()) { expect(v).toBeGreaterThanOrEqual(avant[i]!); expect(v).toBeLessThanOrEqual(Math.ceil(avant[i]! * 1.4)); }
+    }
   });
 
   it('respecte le contrat des sorts, un par un', () => {
