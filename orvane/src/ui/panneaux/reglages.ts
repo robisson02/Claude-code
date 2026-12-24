@@ -92,7 +92,7 @@ definirPanneau({
     const compte = jeu.compte, o = compte.options, changer = (x: Partial<OptionsJeu>) => systeme.changerOptions(compte, x), volumes = () => son.volumes(o.volumeMusique, o.volumeSons);
     // La scène de combat ne lit ces deux leviers qu'au premier tour.
     const ensuite = enCombat() ? ' Pris en compte au prochain combat.' : '';
-    const levier = (texte: string, cle: 'minuteur' | 'accelerer' | 'coordonnees', detail: string): HTMLElement => { const b = interrupteur(texte, o[cle], () => { changer({ [cle]: !o[cle] }); b.setAttribute('aria-checked', String(o[cle])); }, detail); return b; };
+    const levier = (texte: string, cle: 'minuteur' | 'accelerer' | 'coordonnees' | 'boussole', detail: string): HTMLElement => { const b = interrupteur(texte, o[cle], () => { changer({ [cle]: !o[cle] }); b.setAttribute('aria-checked', String(o[cle])); }, detail); return b; };
     c.corps.append(
       h('section', null, titreSection('Le son'), curseur('Musique', 'menu-son', o.volumeMusique, v => { changer({ volumeMusique: v }); volumes(); }), curseur('Bruits de cuisine', 'menu-messages', o.volumeSons, v => { changer({ volumeSons: v }); volumes(); }, () => son.jouer('ble'))),
       h('section', null, titreSection('En combat'), levier('Minuteur', 'minuteur', `${CONST.MINUTEUR_S} secondes par tour. Coupé, chaque tour dure le temps que tu veux.${ensuite}`), levier('Accélérer', 'accelerer', `Les coups et les déplacements s’enchaînent plus vite.${ensuite}`),
@@ -100,6 +100,7 @@ definirPanneau({
         reglette('Une Commande tenue te donne', [['savoirFaire', 'Plus d’XP', 'Ton choix habituel. Il se change encore avant chaque combat.'], ['ristourne', 'Plus de butin', 'Ton choix habituel. Il se change encore avant chaque combat.']], o.bonusCommande, v => changer({ bonusCommande: v }))),
       h('section', null, titreSection('À l’écran'), reglette<boolean | 'systeme'>('Animations', [['systeme', 'Auto', 'Comme le réglage de ton appareil.'], [false, 'Toutes', 'Ça mijote, ça fume, ça bouge.'], [true, 'Réduites', 'Moins de mouvement, pour les yeux fatigués.']], o.animationsReduites, v => changer({ animationsReduites: v })),
         reglette('Beauté de l’image', [['auto', 'Auto', 'Le jeu choisit ce que ton appareil supporte.'], ['haute', 'Haute', 'Toutes les lumières et toutes les ombres.'], ['normale', 'Normale', 'Un bon équilibre.'], ['basse', 'Légère', 'Pour les appareils modestes et les petites batteries.']], o.qualite, v => changer({ qualite: v })),
+        levier('Boussole de quête', 'boussole', 'Un médaillon montre où mène ta quête. Touche-le : ton artisan y marche.'),
         levier('Coordonnées', 'coordonnees', 'Ta position sur le quadrillage, à côté du nom du lieu.')),
       h('section', null, titreSection('Ton rythme'), reglette('Tu gagnes de l’XP', RYTHMES, o.rythmeXp, v => changer({ rythmeXp: v }))),
       sauvegarde(c.fermer, !document.querySelector('[data-panneau="titre"]')), version ? h('p.note.numero', null, `Orvane, version ${version}`) : '');

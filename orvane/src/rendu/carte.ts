@@ -159,10 +159,11 @@ export class VueCarte implements Terrain {
     }
     return o;
   }
-  /** Les grands décors s'effacent devant les personnages et la case pointée. */
+  /** Les grands décors s'effacent devant les personnages, ce qu'on peut toucher (récolte, passage, signe) et la case pointée. */
   private majDecors(t: number, dt: number): void {
     if (++this.compteur % 4 === 0) {
       const pions = [...this.pions.values()].map(p => ({ b: p.corps.boite, prof: profondeur(p.cx, p.cy, 5) }));
+      for (const { image: i } of this.objets) if (i.visible) pions.push({ b: { x: i.x - i.displayWidth * i.originX, y: i.y - i.displayHeight * i.originY, w: i.displayWidth, h: i.displayHeight }, prof: i.depth });
       if (this.pointee) { const p = this.point(this.pointee); pions.push({ b: { x: p.x - 16, y: p.y - 22, w: 32, h: 26 }, prof: profondeur(this.pointee[0], this.pointee[1], 5) }); }
       for (const d of this.decors) {
         if (!d.haut || d.casse) continue;

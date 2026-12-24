@@ -9,7 +9,7 @@ def _de(zone, *noms):
 
 
 OEIL, ecran, pt, alea, bruit, seuil, bloc, bille, rondin, boudin, anneau, fondre, unir, creuser, limiter, pivoter, bosseler, chaine, sculpter, socle, fini, filet, paille, veines, cadrer, eclat = _de("pres-sales", *"OEIL ecran pt alea bruit seuil bloc bille rondin boudin anneau fondre unir creuser limiter pivoter bosseler chaine sculpter socle fini filet paille veines cadrer eclat".split())
-CROUTE, PATE, MIEL, CANARD, ORANGE, CREME, NUIT, LAITON, BOIS, CORDE, LUEUR = "#FFF7E4", "#F6CE6A", "#D99A34", "#2F7F86", "#F08A3C", "#FBF1DC", "#3B4A63", "#E3AC48", "#A98458", "#D6B47A", "#FFDD90"
+CROUTE, PATE, MIEL, CANARD, ORANGE, CREME, NUIT, LAITON, BOIS, CORDE, LUEUR = "#FFF6E0", "#F6CE6A", "#D99A34", "#2F7F86", "#F08A3C", "#FBF1DC", "#3B4A63", "#E3AC48", "#A98458", "#D6B47A", "#FFDD90"
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -68,11 +68,11 @@ def parasol(a, b, R=92, h=46, n=8):
     """Un parasol planté de a vers b (son sommet)."""
     a, b = np.array(a, float), np.array(b, float); L = (b - a) / np.linalg.norm(b - a); u = np.cross(L, (.3, -.8, .2)); u /= np.linalg.norm(u); v = np.cross(L, u)
     P = lambda f: lambda x, y, z: (lambda d: f(sum(i * k for i, k in zip(d, u)), sum(i * k for i, k in zip(d, v)), sum(i * k for i, k in zip(d, L))))((x - b[0], y - b[1], z - b[2])); A = lambda x, y: (np.arctan2(y, x) / 6.2832 * n) % 1
-    toile = P(lambda x, y, z: np.abs(z + h * (np.hypot(x, y) / R) ** 1.8 + 5 * np.cos((A(x, y) - .5) * 6.2832) * (np.hypot(x, y) / R) ** 2 * -1) * .55 - 2.6); bord = P(lambda x, y, z: np.hypot(x, y) - R - 5 * np.sin(A(x, y) * 3.1416))
+    q = lambda x, y: np.minimum(np.hypot(x, y) / R, 1.15); toile = P(lambda x, y, z: np.abs(z + h * q(x, y) ** 1.8 - 5 * np.cos((A(x, y) - .5) * 6.2832) * q(x, y) ** 2) * .55 - 2.6); bord = P(lambda x, y, z: np.hypot(x, y) - R - 5 * np.sin(A(x, y) * 3.1416))
     return [(boudin(a, b + L * 12, 5), CREME, .4), (lambda x, y, z: np.maximum(toile(x, y, z), bord(x, y, z) * .7), [ORANGE, (CREME, P(lambda x, y, z: 1. * ((np.arctan2(y, x) / 6.2832 * n / 2) % 1 < .5)))], .18), (bille(b + L * 14, 8), CANARD, .9)]
 
 
-def modeler(s, p, zone, graine=1): return sculpter(s, p, zone, graine=graine, grain=.045, clair=.24)
+def modeler(s, p, zone, graine=1): return sculpter(s, p, zone, graine=graine, grain=.045, clair=.24, chaud=1.1)
 
 
 def brie_a_brac():
@@ -90,7 +90,7 @@ def ancre(c, h, *tours):
 def bottes(x, y, h=58, c=CANARD):
     """Une paire de bottes de pêcheur, oubliée là."""
     b = lambda u, v: [(creuser(fondre(12, boudin((u, v, 14), (u, v, h), 14, 15), boudin((u, v, 11), (u + 4, v + 26, 10), 13, 11)), rondin((u, v, h + 14), 11, 14, 2)), [c, (CREME, lambda X, Y, Z: 1. * (Z < 5))], .7), (anneau((u, v, h + 9), 14, 3), ORANGE, .5)]; return b(x, y) + b(x + 34, y - 10)
-def tonnelet(c, R, h, *tours): return placer((lambda x, y, z: (np.hypot(x, y) - R * (1 - .22 * (z / h) ** 2)) * .8 if 0 else np.maximum((np.hypot(x, y) - R * (1.08 - .24 * (z / h) ** 2)) * .8, np.abs(z) - h), [BOIS, (CANARD, lambda x, y, z: 1. * (np.abs(np.abs(z) - h * .62) < h * .13)), ("#7C5A38", lambda x, y, z: (np.abs(z) >= h - 1.5) * .5)], .2, (lambda x, y, z: np.clip(.4 + 6 * np.abs((np.arctan2(y, x) / 6.2832 * 14) % 1 - .5) * .5 + .2 * bruit(x, y, z, (6, 6, 40)), 0, 1), 4, .4)), c, *tours)
+def tonnelet(c, R, h, *tours): return placer((lambda x, y, z: np.maximum((np.hypot(x, y) - R * (1.08 - .24 * np.clip(z / h, -1, 1) ** 2)) * .8, np.abs(z) - h), [BOIS, (CANARD, lambda x, y, z: 1. * (np.abs(np.abs(z) - h * .62) < h * .13)), ("#7C5A38", lambda x, y, z: (np.abs(z) >= h - 1.5) * .5)], .2, (lambda x, y, z: np.clip(.4 + 6 * np.abs((np.arctan2(y, x) / 6.2832 * 14) % 1 - .5) * .5 + .2 * bruit(x, y, z, (6, 6, 40)), 0, 1), 4, .4)), c, *tours)
 
 
 def brie_a_brac_etal():
@@ -162,11 +162,11 @@ def debrie_grignote():
 
 def algue_geometre():
     """L'algue-èbre a révisé : un escalier, un ressort, un éclair, et ses flotteurs enfilés comme sur un boulier."""
-    s = Scene(560, 460); V, C = "#4E8A4A", "#7DB15A"; a = np.linspace(0, 9 * math.pi, 46); [filet(s, [(x, -14), (x * .6, 20), (x * .2, 46)], "#3F7446", 13, 10) for x in (-24, 26)]
-    filet(s, [(x, y) for i in range(5) for x, y in ((-34 - 24 * i, -10 + 40 * i), (-34 - 24 * i, 12 + 40 * i), (-38 - 24 * i, 27 + 40 * i), (-54 - 24 * i, 29 + 40 * i))][:-1], C, 18, 9, .3); filet(s, [(40, -12), (92, 26), (62, 58), (118, 92), (88, 124), (146, 158), (128, 188)], C, 19, 8, .3)
-    for i in range(9): filet(s, [((38 - 3.2 * (k / 5)) * math.cos(k), 34 + k * 6.0 + 9 * math.sin(k)) for k in np.linspace(i * math.pi, (i + 1) * math.pi, 7)], V if i % 2 else "#6BA456", 15 - i, 14 - i, .3)
-    for x, y in ((-46, 28), (-70, 68), (-94, 108), (-118, 148), (88, 30), (66, 56), (112, 93), (92, 122)): s.pose(boule(17, "#E8B54A", .9), x, y, .3, "centre")
-    for x, L in ((-40, 64), (6, 80), (52, 62)): s.pose(teinter(prendre("cailloux-fougere", large=L), "#D8C8A4", .5), x, -20, .2)
+    s = Scene(560, 460); V, C = "#35703F", "#5D9A4B"; [filet(s, [(x, -14), (x * .6, 20), (x * .2, 46)], "#2F6540", 18, 14) for x in (-24, 26)]
+    filet(s, [(x, y) for i in range(4) for x, y in ((-38 - 30 * i, -10 + 46 * i), (-38 - 30 * i, 14 + 46 * i), (-43 - 30 * i, 31 + 46 * i), (-63 - 30 * i, 34 + 46 * i))] + [(-158, 176), (-158, 196)], C, 26, 12, .3); filet(s, [(44, -12), (100, 26), (66, 62), (130, 100), (96, 136), (162, 176), (146, 204)], C, 27, 10, .3)
+    for i in range(8): filet(s, [((42 - 3.4 * (k / 5)) * math.cos(k), 34 + k * 7.0 + 10 * math.sin(k)) for k in np.linspace(i * math.pi, (i + 1) * math.pi, 7)], V if i % 2 else "#4C8C46", 21 - 1.5 * i, 19.5 - 1.5 * i, .3)
+    for x, y in ((-54, 32), (-84, 79), (-114, 126), (-144, 170), (95, 30), (72, 62), (122, 101), (102, 135)): s.pose(boule(23, "#F0A24A", .9), x, y, .3, "centre")
+    for x, L in ((-44, 74), (6, 92), (56, 72)): s.pose(teinter(prendre("cailloux-fougere", large=L), "#D8C8A4", .5), x, -20, .2)
     return s
 
 

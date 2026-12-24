@@ -5,11 +5,12 @@ import { COTE_DONNEES as N, DECALAGE_DONNEES as DEC } from './nuanceur';
 
 export interface DonneesSol {
   cases: Uint8Array; poidsA: Uint8Array; poidsB: Uint8Array;
-  /** Base, quatre matières fondues, une matière à bord net. `poidsB` : vert, part d'eau ; bleu, rive en falaise. */
+  /** Base, quatre matières fondues, une matière à part. `poidsB` : vert, part d'eau ; bleu, rive en falaise. */
   matieres: Matiere[];
   /** Bornes du terrain en (x − y) et (x + y). */
   bornes: [number, number, number, number];
   haut: number; bas: number; eauDouce: boolean; aEau: boolean;
+  /** La matière à part a des bords droits (planches, pavés) ; et si c'est un plancher, il tient sur des pilotis. */ franc: boolean; pilotis: boolean;
 }
 const CODES = { vide: 0, sol: 1, plein: 2, eau: 3 } as const;
 
@@ -21,7 +22,7 @@ export function preparerSol(c: CarteJouable): DonneesSol {
   const connues = new Set(couches.map(m => m.matiere));
   // La matière de base : la plus répandue de celles qui ne sont pas fondues ; l'autre (planches…) a un bord net.
   const compte = new Map<string, number>();
-  c.matieres.forEach((l, y) => l.forEach((m, x) => { if (m && !connues.has(m) && c.terrain[y]![x] !== 'eau') compte.set(m, (compte.get(m) ?? 0) + 1); }));
+  c.matieres.forEach((l, y) => l.forEach((m, x) => { if (m && m !== flot && !connues.has(m) && c.terrain[y]![x] !== 'eau') compte.set(m, (compte.get(m) ?? 0) + 1); }));
   const tri = [...compte].sort((p, q) => q[1] - p[1]), base = tri[0]?.[0] ?? couches[0]?.matiere ?? 'terre', net = tri[1]?.[0];
 
   // Un rocher les pieds dans l'eau : sa case est pleine, mais on peint de l'eau dessous
@@ -62,7 +63,7 @@ export function preparerSol(c: CarteJouable): DonneesSol {
     poidsA[k + 3] = poidsB[k + 3] = 255;
   }
   const noms = [base, ...[0, 1, 2].map(q => fondues[q]?.matiere ?? base), eau?.matiere ?? flot ?? 'eau', net ?? base];
-  return { cases, poidsA, poidsB, matieres: noms.map(matiere), bornes: [u0, u1, s0, s1], haut, bas: vide ? -7 : -0.8, eauDouce: !!eau, aEau };
+  return { cases, poidsA, poidsB, matieres: noms.map(matiere), bornes: [u0, u1, s0, s1], haut, bas: vide ? -7 : -0.8, eauDouce: !!eau, aEau, franc: !!net && (matiere(net).droite || matiere(net).bord < 0.45), pilotis: net === 'planches' };
 }
 
 function eauDe(c: CarteJouable): string | undefined {

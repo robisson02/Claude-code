@@ -5,8 +5,6 @@ import { jeu } from '../../../noyau/jeu';
 import { nombre } from '../../../noyau/textes';
 import { iconeObjet, iconeUi } from '../../../rendu/icones';
 import { bleRecu, xpRecue } from '../../../systeme/niveaux';
-import { pnjDeFin } from '../../../systeme/quetes';
-import { villageDe } from '../../../systeme/voyage';
 import type { ObjectifDef, QueteDef } from '../../../types/contenu';
 import type { Artisan } from '../../../types/etat';
 import { pastille } from '../../composants';
@@ -19,34 +17,8 @@ export const GENRES: Record<QueteDef['type'], { nom: string; icone: string }> = 
 };
 export const dernierPas = (artisan: Artisan, id: string): boolean => { const p = systeme.progression(artisan, id); return !!p && p.derniere && p.complete; };
 
-const cartePnj = (id: string | undefined): string | null => (id && D.existe('pnj', id) ? D.pnj(id).carte : null);
-const carteMonstre = (zone: string | null): string | null => (zone && D.existe('zone', zone) ? D.zone(zone).cartes.find(c => c.role === 'sauvage')?.id ?? null : null);
-/** La carte où mène un objectif, quand il y en a une. */
-function lieuObjectif(o: ObjectifDef, q: QueteDef, artisan: Artisan): string | null {
-  switch (o.type) {
-    case 'parler': return cartePnj(o.pnj);
-    case 'visiter': return o.carte;
-    case 'rapporter': {
-      if (systeme.compter(artisan, o.objet) >= o.n) return cartePnj(o.a ?? q.donneur);
-      return carteMonstre(D.tout.monstres.find(m => m.zone && m.butin.some(b => b.objet === o.objet))?.zone ?? q.zone);
-    }
-    case 'tuer': return carteMonstre((o.monstre && D.existe('monstre', o.monstre) ? D.monstre(o.monstre).zone : null) ?? q.zone);
-    case 'vaincre-groupe': return carteMonstre(q.zone);
-    case 'vaincre-boss': return D.tout.donjons.find(d => d.boss === o.boss)?.porte.carte ?? null;
-    case 'donjon': return D.existe('donjon', o.donjon) ? D.donjon(o.donjon).porte.carte : null;
-    case 'ville': return o.geste === 'concours' && D.existe('carte', 'grand-etal.arene') ? 'grand-etal.arene' : null;
-    case 'recolter': return carteMonstre(D.tout.zones.find(z => z.recoltes.some(r => r.ressource === o.ressource))?.id ?? q.zone);
-    default: return null;
-  }
-}
 /** Là où il faut aller pour avancer : le premier objectif pas encore fait, sinon celui à qui la rendre. */
-export function lieuDeQuete(artisan: Artisan, q: QueteDef): string | null {
-  const p = systeme.progression(artisan, q.id);
-  if (!p) return cartePnj(q.donneur);
-  if (p.derniere && p.complete) return cartePnj(pnjDeFin(q)[0]) ?? cartePnj(q.donneur);
-  for (const o of p.objectifs) if (o.fait < o.total) { const l = lieuObjectif(o.def, q, artisan); if (l) return l; }
-  return q.zone ? villageDe(q.zone) : cartePnj(q.donneur);
-}
+export const lieuDeQuete = (artisan: Artisan, q: QueteDef): string | null => systeme.ciblesDeQuete(artisan, q.id)[0]?.cartes[0] ?? null;
 
 function iconeObjectif(o: ObjectifDef, taille: number): HTMLElement {
   const objet = (id: string | undefined) => (id && D.existe('objet', id) ? iconeObjet(D.objet(id), taille) : null);

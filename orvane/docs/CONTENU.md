@@ -311,6 +311,8 @@ un bavardage : on pourrait la redemander.
   `"texte": 3` dans une étape pour reprendre la 3ᵉ phrase du casting, ou ta propre phrase.
 - **Les secondaires** : titre, donneur et résumé viennent du casting. Une à trois étapes. Varie : une enquête, un choix, un goût, une course ; pas trois
   fois « rapporte-moi des peaux ».
+- **La quête qui apprend à jouer** : `"premiersPas": true`. Elle se range dans « Premiers pas », ne s'abandonne pas, et la boussole la montre dès le départ. Une
+  seule dans tout le jeu, à l'Astrelier.
 - `tot` : une phrase du donneur quand il est trop tôt, si « C'est encore un peu tôt pour toi… » ne va pas dans sa bouche. Ce qui manque (le niveau, ou le chapitre
   d'avant) s'ajoute tout seul entre parenthèses.
 - Autres champs : `resume` (deux phrases ; sinon celui du casting), `niveau`, `apres` (condition pour qu'elle se propose ; avant, le donneur n'en parle pas), `titre` et `donneur` (quête de ton cru).

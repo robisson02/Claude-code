@@ -1,0 +1,83 @@
+// Le cap : où mène la quête suivie. Ce qu'il reste à faire devient un lieu, et ce qu'on y cherche ; la boussole de l'écran le montre.
+import { D } from '../donnees';
+import { monde } from '../monde';
+import type { Cap, Cible } from '../types/api';
+import type { CarteDef, ObjectifDef, QueteDef, ZoneDef } from '../types/contenu';
+import type { Artisan, Compte } from '../types/etat';
+import { visite } from './donjons';
+import { compter } from './objets';
+import { defQuete, pnjDeFin, progression, quetesARendre, quetesProposees } from './quetes';
+import { villageDe } from './voyage';
+
+const chez = (pnj: string | undefined): Cible[] => (pnj && D.existe('pnj', pnj) ? [{ cartes: [D.pnj(pnj).carte], pnj }] : []);
+const porteDe = (donjon: string | undefined): Cible[] => (donjon && D.existe('donjon', donjon) ? [{ cartes: [D.donjon(donjon).porte.carte], porte: donjon }] : []);
+const zone = (id: string | null | undefined): ZoneDef[] => (id && D.existe('zone', id) ? [D.zone(id)] : []);
+const DEHORS: readonly CarteDef['role'][] = ['sauvage', 'remarquable', 'entree-donjon', 'ile'];
+
+/** Les cartes où ces monstres se promènent. Les sbires n'ont pas de pays : on les trouve sur les cartes envahies. */
+function chasse(ids: readonly string[], ici: string | null): Cible[] {
+  return ids.flatMap(id => {
+    if (D.existe('boss', id)) return porteDe(D.tout.donjons.find(d => d.boss === id)?.id);
+    if (!D.existe('monstre', id)) return [];
+    const m = D.monstre(id), sbire = !m.zone, cartes = zone(m.zone ?? ici).flatMap(z => z.cartes).filter(c => DEHORS.includes(c.role) && (!sbire || c.groupes?.envahie)).map(c => c.id);
+    return cartes.length ? [{ cartes, monstres: [id] }] : [];
+  });
+}
+function cueillette(ressource: string, ici: string | null): Cible[] {
+  const pays = [...zone(ici), ...D.tout.zones.filter(z => z.id !== ici)].filter(z => z.cartes.some(c => c.recoltes?.some(r => r.ressource === ressource)) || z.recoltes.some(r => r.ressource === ressource));
+  const cartes = pays.slice(0, 1).flatMap(z => z.cartes.filter(c => (c.recoltes ? c.recoltes.some(r => r.ressource === ressource) : c.role !== 'salle' && c.role !== 'boss')).map(c => c.id));
+  return cartes.length ? [{ cartes, ressource }] : [];
+}
+/** Où un objet se trouve : sur des monstres, dans la nature, sur un étal, sinon à l'établi. Le pays de la quête d'abord. */
+function sources(objet: string, ici: string | null): Cible[] {
+  const porteurs = D.tout.monstres.filter(m => m.butin.some(b => b.objet === objet)), duPays = porteurs.filter(m => m.zone === ici);
+  const chasser = chasse((duPays.length ? duPays : porteurs.filter(m => !m.rare)).map(m => m.id), ici);
+  const cueillir = D.tout.recoltes.filter(r => r.objet === objet).flatMap(r => cueillette(r.id, ici));
+  const etals = D.tout.boutiques.filter(b => b.articles.some(a => a.objet === objet)).flatMap(b => D.tout.pnj.filter(p => p.boutique === b.id)).flatMap(p => chez(p.id));
+  const tout = [...chasser, ...cueillir, ...etals];
+  return tout.length ? tout : D.tout.recettes.some(r => r.objet === objet) ? atelier() : [];
+}
+const atelier = (): Cible[] => D.tout.pnj.filter(p => p.role === 'etabli' || p.role === 'atelier').flatMap(p => chez(p.id));
+
+function ciblesDe(o: ObjectifDef, q: QueteDef, artisan: Artisan): Cible[] {
+  switch (o.type) {
+    case 'parler': return chez(o.pnj);
+    case 'visiter': return [{ cartes: [o.carte] }];
+    case 'rapporter': return compter(artisan, o.objet) >= o.n ? chez(o.a ?? q.donneur) : sources(o.objet, q.zone);
+    case 'tuer': return chasse(o.monstre ? [o.monstre] : D.tout.monstres.filter(m => !m.rare && m.famille === o.famille && (m.zone === q.zone || !m.zone)).map(m => m.id), q.zone);
+    case 'vaincre-groupe': { const cartes = zone(q.zone).flatMap(z => z.cartes).filter(c => DEHORS.includes(c.role)).map(c => c.id); return cartes.length ? [{ cartes, monstres: [] }] : []; }
+    case 'vaincre-boss': return chasse([o.boss], q.zone);
+    case 'donjon': return porteDe(o.donjon);
+    case 'recolter': return o.ressource ? cueillette(o.ressource, q.zone) : [];
+    case 'fabriquer': return atelier();
+    case 'voyager': return D.tout.zones.flatMap(z => z.passages).filter(p => p.moyen === o.moyen).map(p => ({ cartes: [p.carte], passage: p.id }));
+    case 'ville': return o.geste === 'concours' && D.existe('carte', 'grand-etal.arene') ? [{ cartes: ['grand-etal.arene'] }] : [];
+    default: return [];
+  }
+}
+/** Ce que la quête attend encore, dans l'ordre des objectifs ; prête à rendre, celui ou celle à qui la dire ; pas encore prise, qui la donne. */
+export function ciblesDeQuete(artisan: Artisan, id: string): Cible[] {
+  const q = defQuete(id), p = q && progression(artisan, id);
+  if (!q) return [];
+  if (!p) return chez(q.donneur);
+  if (p.derniere && p.complete) return [...chez(pnjDeFin(q)[0]), ...chez(q.donneur)].slice(0, 1);
+  const reste = p.objectifs.filter(o => o.fait < o.total).flatMap(o => ciblesDe(o.def, q, artisan));
+  if (reste.length) return reste;
+  const village = q.zone ? villageDe(q.zone) : null;
+  return village ? [{ cartes: [village] }] : [];
+}
+
+/** Vers où marcher : la quête suivie ; sans elle, qui propose la suite de l'histoire. `present` dit si la cible se voit vraiment sur cette carte. */
+export function cap(compte: Compte, artisan: Artisan, present: (c: Cible) => boolean = () => true): Cap | null {
+  if (visite(compte)) return null;
+  const suivie = artisan.queteSuivie && progression(artisan, artisan.queteSuivie) ? artisan.queteSuivie : null, ici = artisan.position.carte;
+  // Les premiers pas laissés de côté ne rappellent pas en arrière qui a déjà pris l'histoire
+  const suite = suivie ? undefined : quetesProposees(compte, artisan).filter(q => (q.type === 'didacticiel' || q.type === 'principale') && chez(q.donneur).length).sort((a, b) => b.niveau - a.niveau)[0], quete = suivie ?? suite?.id;
+  if (!quete) return null;
+  const cibles = ciblesDeQuete(artisan, quete), rendre = !!suivie && quetesARendre(artisan).some(q => q.id === quete), commun = { quete, etat: suite ? 'prendre' : rendre ? 'rendre' : 'suivre' } as const;
+  // Ici d'abord : ce qui se voit sur la carte passe avant un trajet
+  const la = cibles.find(c => c.cartes.includes(ici) && present(c));
+  if (la) return { ...commun, cible: la, route: null };
+  const trajets = cibles.flatMap(cible => { const r = monde.route(compte, ici, cible.cartes.filter(c => c !== ici)); return r ? [{ cible, route: r }] : []; }).sort((a, b) => a.route.cartes - b.route.cartes);
+  return trajets[0] ? { ...commun, ...trajets[0] } : null;
+}

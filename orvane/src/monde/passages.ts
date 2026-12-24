@@ -11,7 +11,7 @@ import { decalagePlan } from './generateur/plans';
 import { noeud } from './graphe';
 
 /** Ce qui empêche de passer, en une phrase, ou null. */
-function empechement(p: PassageDef, compte: Compte): string | null {
+export function empechement(p: PassageDef, compte: Compte): string | null {
   // systeme et monde se connaissent l'un l'autre : jamais d'appel à systeme au chargement, seulement ici
   const chef = systeme.brigade(compte)[0];
   if (!chef) return p.condition || p.prix ? "Il faut d'abord créer un artisan." : null;

@@ -1,0 +1,12 @@
+/* La boussole de quête : un médaillon de laiton. La pointe tourne autour, l'image reste droite. */
+.boussole { position: absolute; top: -28px; left: -28px; z-index: 2; display: grid; place-items: center; width: 56px; height: 56px; will-change: transform; }
+.boussole[hidden] { display: none; }
+.boussole__tour { position: absolute; inset: -16px; display: grid; place-items: center; transform: rotate(var(--angle, 0deg)); }
+.boussole__pointe { width: 88px; height: 88px; overflow: visible; filter: drop-shadow(0 3px 4px rgb(10 5 0 / .6)); animation: boussole-bat 1.5s ease-in-out infinite; }
+.boussole__pointe path { fill: #E9B44C; stroke: #5A3312; stroke-width: 2; stroke-linejoin: round; }
+.boussole__rond { position: relative; display: grid; place-items: center; width: 46px; height: 46px; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 42% 30%, #8A6B4C, #2A1A0E); box-shadow: inset 0 0 0 1.5px rgb(255 226 160 / .55), 0 0 0 1.5px #5A3312; }
+.boussole:active .boussole__rond { transform: scale(.94); }
+.boussole__mot { position: absolute; max-width: min(190px, 48vw); padding: 5px 11px 6px; font: 700 .95rem/1.2 var(--titre); color: var(--encre); white-space: normal; width: max-content; text-align: center; border-radius: 10px; background: linear-gradient(rgb(255 252 242 / .97), rgb(243 230 200 / .97)); box-shadow: 0 0 0 1.5px #C79A55, 0 3px 8px rgb(10 5 0 / .45); opacity: 0; pointer-events: none; transition: opacity .35s; }
+.boussole[data-mot] .boussole__mot, .boussole:hover .boussole__mot, .boussole:focus-visible .boussole__mot { opacity: 1; }
+.boussole[data-cote='droite'] .boussole__mot { right: 64px; } .boussole[data-cote='gauche'] .boussole__mot { left: 64px; } .boussole[data-cote='dessus'] .boussole__mot { bottom: 62px; }
+@keyframes boussole-bat { 50% { transform: translateX(4px); } }

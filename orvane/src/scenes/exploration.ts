@@ -1,5 +1,5 @@
 // L'exploration : marcher, parler, récolter, prendre un passage, toucher un groupe. Une carte à la fois.
-import type { CarteJouable } from '../types/api';
+import type { CarteJouable, Cible, EtapeRoute } from '../types/api';
 import type { Bord, Case, Direction } from '../types/commun';
 import type { MoyenVoyage, PassageDef, PnjDef } from '../types/contenu';
 import type { Artisan, EtatGroupe } from '../types/etat';
@@ -17,7 +17,8 @@ import { type Image, image } from '../rendu/images';
 import { apparenceCreature, chargerCreatures } from '../rendu/monstres';
 import type { Pion } from '../rendu/pion';
 import { systeme } from '../systeme';
-import { ui } from '../ui';
+import { montrerRepere, suivreRepere, ui } from '../ui';
+import { imageDuCap, motDuCap } from './guide';
 import type { Plateau, Tenant } from './plateau';
 import { secretsDe } from '../monde/secrets';
 import { preparerSignes, Secrets, type SecretVu } from './secrets';
@@ -40,6 +41,9 @@ interface RecolteVue { uid: string; objet: Objet; pleine: boolean; case: Case; d
 /** `decor` : la porte est déjà dessinée dans le décor de la carte ; c'est lui que le doigt vise. */
 interface PassageVu { def: PassageDef; case: Case; acces: Case; possible: boolean; raison?: string; objet: Objet | null; decor?: Phaser.GameObjects.Image }
 
+/** Ce que montre la boussole : un point du monde (null : il n'est plus là), et comment y aller. `signe` : la cible porte déjà un signe au-dessus d'elle. */
+interface Vise { point(): { x: number; y: number } | null; aller(): void; signe?: boolean }
+
 export class Exploration implements Tenant {
   carte: CarteJouable | null = null;
   private vue: VueCarte | null = null;
@@ -51,6 +55,7 @@ export class Exploration implements Tenant {
   private readonly groupes = new Map<string, GroupeVu>();
   private readonly recoltes = new Map<string, RecolteVue>();
   private passages: PassageVu[] = [];
+  private vise: Vise | null = null;
   private readonly secrets = new Secrets();
   /** Ce qu'on fera une fois arrivé. */
   private intention: (() => void) | null = null;
@@ -102,6 +107,7 @@ export class Exploration implements Tenant {
     oublierArtisans(p.scene, [...brigade, ...habitants.filter(q => q.def.dessin.classe).map(q => artisanDePnj(q.def.dessin))]);
     p.tenir(this);
     ui.hudExploration(true);
+    this.viserLaQuete();
     p.marges();
     const q = this.moi!.pieds;
     vue.camera.poser(q.x, q.y - 30, vue.camera.zoomNormal());
@@ -121,7 +127,7 @@ export class Exploration implements Tenant {
   partir(): void { this.entree++; this.vider(); if (this.p.estTenuPar(this)) this.p.tenir(null); }
   detruire(): void { this.partir(); this.quitter.forEach(f => f()); }
   private vider(): void {
-    this.moi = null; this.suiveurs = []; this.trace = []; this.habitants.clear(); this.groupes.clear(); this.recoltes.clear(); this.passages = []; this.intention = null; this.secrets.vider();
+    this.moi = null; this.suiveurs = []; this.trace = []; this.habitants.clear(); this.groupes.clear(); this.recoltes.clear(); this.passages = []; this.intention = null; this.vise = null; montrerRepere(null); this.secrets.vider();
     this.vue = null; this.carte = null;
   }
 
@@ -340,14 +346,15 @@ export class Exploration implements Tenant {
     const de = moi.prochaineCase(), mieux = s.pose.acces.filter(c => !this.obstacle(c)).map(c => ({ c, pas: memes(c, de) ? 0 : monde.chemin(carte, de, c, x => this.obstacle(x))?.length ?? Infinity })).sort((a, b) => a.pas - b.pas)[0];
     return !!mieux && mieux.pas < Infinity && this.aller(mieux.c, toucher);
   }
-  private async emprunter(q: PassageVu): Promise<void> {
+  private async emprunter(q: PassageVu, four?: string): Promise<void> {
     if (this.occupe || !this.carte) return;
     const { def } = q, donjon = this.versDonjon(def);
     this.moi?.regarderVers(q.case);
     if (def.moyen === 'four-banal') {
       const r = systeme.allumerFour(jeu.compte, this.carte.id);
       if (r.ok && r.nouveau) { son.jouer('four'); ui.annonce('Four allumé !', 'Tu pourras y revenir de partout', 'zone'); }
-      await ui.ouvrir('voyage', def.vers && def.vers !== this.carte.id ? { vers: def.vers } : {}); return;
+      const vers = four ?? def.vers;
+      await ui.ouvrir('voyage', vers && vers !== this.carte.id ? { vers } : {}); return;
     }
     if (donjon) { await ui.ouvrir('donjon', { donjon }); return; }
     if (!q.possible) { ui.message(q.raison ?? 'Ce passage est fermé.', 'refus'); return; }
@@ -356,6 +363,47 @@ export class Exploration implements Tenant {
     if (!r.ok) { ui.message(r.raison!, 'refus'); return; }
     son.jouer('porte');
     await this.entrer();
+  }
+
+  private aborder(h: HabitantVu): void { if (!this.aller(h.case, () => void this.parler(h), 'face')) this.refuser(); }
+  private cueillir(r: RecolteVue): void { if (!this.aller(r.case, () => void this.recolter(r.uid), r.dessin === r.case && r.pleine)) this.refuser(); }
+  private passer(q: PassageVu, four?: string): void { if (!this.aller(q.acces, () => void this.emprunter(q, four))) this.refuser(); }
+
+  // --- La boussole de quête -----------------------------------------------------------------------------------------------
+  /** Où se voit, sur cette carte, ce qu'attend la quête ; null si rien ne s'y montre. */
+  private trouver(c: Cible): Vise | null {
+    const { moi, carte } = this;
+    if (!moi || !carte) return null;
+    const pres = (a: { case: Case }, b: { case: Case }) => loin(a.case, moi.case) - loin(b.case, moi.case);
+    if (c.pnj) { const h = this.habitants.get(c.pnj); return h ? { point: () => ({ x: h.pion.pieds.x, y: h.pion.boite.y }), aller: () => this.aborder(h), signe: true } : null; }
+    if (c.porte || c.passage) { const q = this.passages.find(p => (c.porte ? this.versDonjon(p.def) === c.porte : p.def.id === c.passage)); return q ? this.viserPassage(q) : null; }
+    if (c.monstres) {
+      const g = [...this.groupes.values()].filter(x => !c.monstres!.length || x.etat.membres.some(m => c.monstres!.includes(m.monstre))).sort((a, b) => pres(a.pions[0]!, b.pions[0]!))[0], chef = g?.pions[0];
+      return chef ? { point: () => (chef.detruit ? null : { x: chef.pieds.x, y: chef.cartouche?.y ?? chef.boite.y }), aller: () => void ui.ouvrir('fiche-groupe', { carte: carte.id, groupe: g!.etat.uid }) } : null;
+    }
+    const la = new Set(c.ressource ? monde.pointsDeRecolte(jeu.compte, carte.id).filter(r => r.ressource.id === c.ressource).map(r => r.uid) : []);
+    const r = [...this.recoltes.values()].filter(x => x.pleine && la.has(x.uid)).sort(pres)[0];
+    if (!r) return null;
+    const b = r.objet.image.getBounds();
+    return { point: () => ({ x: b.centerX, y: b.top }), aller: () => this.cueillir(r) };
+  }
+  private viserPassage(q: PassageVu, four?: string): Vise {
+    const b = (q.objet?.image ?? q.decor)?.getBounds(), p = this.vue!.point(q.case), haut = b ? { x: b.centerX, y: b.top } : { x: p.x, y: p.y - 40 };
+    return { point: () => haut, aller: () => this.passer(q, four) };
+  }
+  /** Le premier pas vers une autre carte : un passage, ou le milieu du bord. */
+  private viserPas(r: EtapeRoute): Vise | null {
+    if (r.passage) { const q = this.passages.find(p => p.def.id === r.passage); return q ? this.viserPassage(q, r.four) : null; }
+    const cases = this.carte?.sorties.find(s => s.bord === r.bord && s.vers === r.vers)?.cases ?? [], milieu = cases[cases.length >> 1];
+    if (!milieu || !this.vue) return null;
+    const p = this.vue.point(milieu);
+    return { point: () => ({ x: p.x, y: p.y - 12 }), aller: () => { const moi = this.moi; if (moi && !moi.enMarche && cases.some(c => memes(c, moi.case))) this.sortie(moi.case); else if (![milieu, ...cases].some(c => this.aller(c))) this.refuser(); } };
+  }
+  /** Relit la quête suivie et pose la boussole sur ce qu'elle attend. */
+  private viserLaQuete(): void {
+    const cap = this.carte && jeu.compte.options.boussole ? systeme.cap(jeu.compte, jeu.artisan, c => !!this.trouver(c)) : null, vise = cap && (cap.route ? this.viserPas(cap.route) : this.trouver(cap.cible));
+    this.vise = vise;
+    montrerRepere(cap && vise ? { cle: JSON.stringify([this.carte!.id, cap]), texte: motDuCap(cap), image: () => imageDuCap(cap), aller: () => { if (this.occupe) return; son.jouer('toucher'); vise.aller(); } } : null);
   }
 
   /** Va au contact d'un groupe ; faux si l'on ne peut pas l'atteindre. */
@@ -391,10 +439,10 @@ export class Exploration implements Tenant {
     toucher: (x, y) => {
       if (this.occupe || !this.vue || !this.carte || !this.moi) return;
       const q = this.viser(x, y);
-      if (q.habitant) { const h = q.habitant; if (!this.aller(h.case, () => void this.parler(h), 'face')) this.refuser(); return; }
+      if (q.habitant) { this.aborder(q.habitant); return; }
       if (q.groupe) { son.jouer('toucher'); void ui.ouvrir('fiche-groupe', { carte: this.carte.id, groupe: q.groupe.etat.uid }); return; }
-      if (q.recolte) { const r = q.recolte, surPlace = r.dessin !== r.case; if (!this.aller(r.case, () => void this.recolter(r.uid), !surPlace && r.pleine)) this.refuser(); return; }
-      if (q.passage) { const s = q.passage; if (!this.aller(s.acces, () => void this.emprunter(s))) this.refuser(); return; }
+      if (q.recolte) { this.cueillir(q.recolte); return; }
+      if (q.passage) { this.passer(q.passage); return; }
       if (q.secret && this.approcher(q.secret)) return;
       let c = q.case;
       if (!c || this.vue.terrain(c) !== 'sol' || this.obstacle(c)) {
@@ -436,6 +484,8 @@ export class Exploration implements Tenant {
       if (moi.enMarche) son.jouer(pasPour(carte.matieres[this.derniereCase[1]]?.[this.derniereCase[0]] ?? ''));
       this.secrets.pas(this.derniereCase, moi); this.bouge = true;
     }
+    const la = this.vise?.point();
+    if (la) suivreRepere(vue.camera.versPage(la.x, la.y), t, !!this.vise!.signe); else if (this.vise) this.viserLaQuete();
     if (!this.occupe) for (const g of this.groupes.values()) if (t > g.prochain) this.promener(g, t);
     this.seconde += dt;
     if (this.seconde < 1000) return;
@@ -459,6 +509,7 @@ export class Exploration implements Tenant {
     if (!this.aRafraichir) return;
     this.aRafraichir = false;
     this.majSignaux();
+    this.viserLaQuete();
     for (const g of this.groupes.values()) this.etiqueterGroupe(g);
     const s = signatureBrigade();
     if (s !== this.signature) { this.signature = s; void this.rhabiller(); }

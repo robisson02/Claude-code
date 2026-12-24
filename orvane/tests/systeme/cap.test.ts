@@ -1,0 +1,100 @@
+// Le cap : ce qu'attend la quête suivie devient un lieu où marcher, et ce qu'on y cherche.
+import { beforeEach, describe, expect, it } from 'vitest';
+import { systeme } from '../../src/systeme';
+import { ciblesDeQuete } from '../../src/systeme/cap';
+import type { Cible } from '../../src/types/api';
+import type { ZoneDef } from '../../src/types/contenu';
+import type { Artisan, Compte } from '../../src/types/etat';
+import { aller, creer, donner, ok, preparer } from './contenu';
+
+let compte: Compte, a: Artisan;
+/** La Prairie et la Caverne côte à côte : village, champ, porte | camp, porte de la caverne. */
+const monter = (changer: (pre: ZoneDef, cav: ZoneDef) => void = () => {}): void => {
+  compte = preparer(f => { const pre = f['zones/prairie/zone.json'] as unknown as ZoneDef, cav = f['zones/caverne/zone.json'] as unknown as ZoneDef; pre.bloc = [0, 0]; cav.bloc = [1, 0]; changer(pre, cav); });
+  a = creer(compte, { niveau: 6 }); aller(a, 'prairie.village');
+};
+const prendre = (id: string): void => { a.quetes = {}; delete a.queteSuivie; a.quetes[id] = { etat: 'encours', etape: 'seule', compteurs: [0] }; a.queteSuivie = id; };
+const cibles = (id: string): Cible[] => { prendre(id); return ciblesDeQuete(a, id); };
+beforeEach(() => monter());
+
+describe('ce que la quête attend', () => {
+  it('devient quelqu\'un, une carte, une porte, des monstres ou une récolte', () => {
+    expect(cibles('q-parler')).toEqual([{ cartes: ['prairie.village'], pnj: 'marchande' }]);
+    expect(cibles('q-visiter')).toEqual([{ cartes: ['prairie.champ'] }]);
+    expect(cibles('q-donjon')).toEqual([{ cartes: ['prairie.porte'], porte: 'moulin' }]);
+    expect(cibles('q-boss')).toEqual([{ cartes: ['prairie.porte'], porte: 'moulin' }]);
+    expect(cibles('q-tuer')).toEqual([{ cartes: ['prairie.champ', 'prairie.porte'], monstres: ['mulot'] }]);
+    expect(cibles('q-groupe')).toEqual([{ cartes: ['prairie.champ', 'prairie.porte'], monstres: [] }]);
+  });
+
+  it('laisse de côté les monstres rares quand une famille suffit', () => {
+    expect(cibles('q-famille').flatMap(c => c.monstres)).toEqual(['mulot']);
+  });
+
+  it('cherche un objet là où il tombe, puis ramène à qui le demande', () => {
+    expect(cibles('q-rapporter')).toEqual([{ cartes: ['prairie.champ', 'prairie.porte'], monstres: ['mulot'] }]);
+    donner(a, 'oreille', 2);
+    expect(ciblesDeQuete(a, 'q-rapporter')).toEqual([{ cartes: ['prairie.village'], pnj: 'boulanger' }]);
+  });
+
+  it('montre qui donne une quête pas encore prise, et à qui rendre une quête finie', () => {
+    expect(ciblesDeQuete(a, 'q-tuer')).toEqual([{ cartes: ['prairie.village'], pnj: 'boulanger' }]);
+    prendre('q-tuer'); a.quetes['q-tuer']!.compteurs = [3];
+    expect(ciblesDeQuete(a, 'q-tuer')).toEqual([{ cartes: ['prairie.village'], pnj: 'boulanger' }]);
+  });
+
+  it('ramène au village quand rien ne se montre du doigt, et ne dit rien d\'une quête inconnue', () => {
+    expect(cibles('q-niveau')).toEqual([{ cartes: ['prairie.village'] }]);
+    expect(ciblesDeQuete(a, 'jamais-vue')).toEqual([]);
+  });
+
+  it('ne montre que ce qui reste à faire', () => {
+    a.quetes['q-principale'] = { etat: 'encours', etape: 'chasser', compteurs: [2, 0] };
+    expect(ciblesDeQuete(a, 'q-principale').map(c => c.monstres)).toEqual([[]]);
+  });
+});
+
+describe('le cap', () => {
+  it('sans quête, montre qui propose l\'histoire', () => {
+    expect(systeme.cap(compte, a)).toEqual({ quete: 'q-principale', etat: 'prendre', cible: { cartes: ['prairie.village'], pnj: 'boulanger' }, route: null });
+  });
+
+  it('préfère ce qui se voit ici à un trajet', () => {
+    prendre('q-tuer'); aller(a, 'prairie.champ');
+    expect(systeme.cap(compte, a)).toMatchObject({ etat: 'suivre', cible: { monstres: ['mulot'] }, route: null });
+    // Aucun mulot sur cette carte : on va voir à côté
+    expect(systeme.cap(compte, a, () => false)).toMatchObject({ route: { but: 'prairie.porte', cartes: 1, bord: 'E' } });
+  });
+
+  it('donne le premier pas vers une autre carte, même dans un autre pays', () => {
+    prendre('q-parler'); aller(a, 'caverne.porte');
+    expect(systeme.cap(compte, a)).toMatchObject({ quete: 'q-parler', cible: { pnj: 'marchande' }, route: { but: 'prairie.village', vers: 'caverne.camp', bord: 'O', cartes: 4 } });
+  });
+
+  it('dit quand il ne reste qu\'à rendre', () => {
+    prendre('q-tuer'); a.quetes['q-tuer']!.compteurs = [3]; aller(a, 'prairie.champ');
+    expect(systeme.cap(compte, a)).toMatchObject({ etat: 'rendre', cible: { pnj: 'boulanger' }, route: { vers: 'prairie.village' } });
+  });
+
+  it('se tait dans un donjon, et quand rien n\'y mène', () => {
+    prendre('q-parler');
+    expect(systeme.cap(compte, a)).not.toBeNull();
+    donner(a, 'cle-moulin'); aller(a, 'prairie.porte'); ok(systeme.entrerDonjon(compte, 'moulin', 0));
+    expect(systeme.cap(compte, a)).toBeNull();
+    monter((_, cav) => { cav.bloc = null; });
+    prendre('q-parler'); aller(a, 'caverne.camp');
+    expect(systeme.cap(compte, a)).toBeNull();
+  });
+
+  it('ne rappelle pas vers les premiers pas qui a déjà l\'histoire à suivre', () => {
+    // « q-seule » est une quête de premiers pas du même niveau : l'histoire passe devant dès qu'elle est plus loin
+    compte = preparer(f => {
+      const q = f['zones/prairie/quetes.json'] as unknown as { id: string; donneur: string; niveau: number }[];
+      q.find(x => x.id === 'q-seule')!.donneur = 'marchande'; q.find(x => x.id === 'q-principale')!.niveau = 5;
+    });
+    a = creer(compte, { niveau: 1 }); aller(a, 'prairie.village');
+    expect(systeme.cap(compte, a)?.quete).toBe('q-seule');
+    a.niveau = 6;
+    expect(systeme.cap(compte, a)?.quete).toBe('q-principale');
+  });
+});

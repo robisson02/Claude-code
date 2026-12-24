@@ -155,6 +155,32 @@ export interface CarteJouable {
   ambiance: { meteo: string | null; lumiere: { jour: string; soir: string; nuit: string } };
 }
 
+/** Ce qu'une quête attend quelque part : les cartes où cela se trouve, et ce qu'on y cherche (rien : il suffit d'y aller). */
+export interface Cible {
+  cartes: string[];
+  pnj?: string;
+  /** La porte de ce donjon. */
+  porte?: string;
+  /** Un groupe où se trouve l'un de ces monstres ; une liste vide : n'importe quel groupe. */
+  monstres?: string[];
+  ressource?: string;
+  passage?: string;
+}
+/** Vers où marcher pour la quête : `route` est le premier pas quand la cible n'est pas sur cette carte. */
+export interface Cap { quete: string; etat: 'prendre' | 'suivre' | 'rendre'; cible: Cible; route: EtapeRoute | null }
+
+/** Le premier pas d'un trajet de carte en carte. */
+export interface EtapeRoute {
+  /** La carte voulue que l'on rejoindra, et ce qu'il reste à parcourir (un voyage par Four banal compte pour trois cartes). */
+  but: string;
+  cartes: number;
+  /** La carte où mène ce premier pas : par un bord, ou par un passage (`four` : le Four banal à choisir). */
+  vers: string;
+  bord?: Bord;
+  passage?: string;
+  four?: string;
+}
+
 export interface ModuleMonde {
   /** Carte complète, déterministe (même id → même carte), en cache. */
   carte(id: string): CarteJouable;
@@ -180,6 +206,8 @@ export interface ModuleMonde {
   passages(compte: Compte, carteId: string): { passage: PassageDef; case: Case; acces: Case; possible: boolean; raison?: string }[];
   /** Prix d'un voyage par Four banal. */
   prixVoyage(deCarte: string, versCarte: string): number;
+  /** Par où quitter cette carte pour rejoindre la plus proche des cartes voulues ; null si l'on y est déjà, ou si rien n'y mène. */
+  route(compte: Compte, de: string, voulues: readonly string[]): EtapeRoute | null;
   /** Heure (0 à 24) et moment (aube, jour, soir, nuit) à partir du temps de jeu. */
   heure(temps: number): { heure: number; moment: 'aube' | 'jour' | 'soir' | 'nuit' };
 }

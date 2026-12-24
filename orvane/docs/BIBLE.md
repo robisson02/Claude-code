@@ -284,6 +284,10 @@ fabrication. Une fabrication prend un instant ; on peut fabriquer par lots.
 ## 11. Ce que l'écran montre
 - **Exploration** : la carte plein écran ; en haut, zone, coordonnées, heure, médaillon de l'artisan (niveau, Victuailles, XP) ;
   en bas, menus ronds (Sac, Artisan, Sorts, Quêtes, Carte, Brigade, Plus). Suivi de quête discret. Le doigt marche, touche, glisse, pince.
+- **La boussole de quête** : un médaillon de laiton au bord de l'écran, dont la pointe montre ce qu'attend la quête suivie (une personne, un
+  monstre, une porte de donjon, une récolte), ou le bord de carte et le passage qui y mènent. Sans quête suivie, elle montre qui propose la suite de
+  l'histoire. On la touche, l'artisan y marche. Elle s'efface quand la personne cherchée se voit déjà (elle porte un « ! », un « ? » ou des points
+  de suspension), et se tait dans les donjons. Un réglage l'éteint.
 - **Combat** : l'écran déjà éprouvé (frise, barre de sorts, aperçu en deux touchers, repères des sorts grisés, Minuteur, Accélérer),
   étendu à la brigade.
 - **Panneaux** : Sac (équipement, ressources, consommables, quêtes), Artisan (caractéristiques, points, panoplies, apparence), Sorts,

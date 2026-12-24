@@ -448,7 +448,7 @@
     {
       "titre": "Premier service",
       "donneur": "ebauche-bee",
-      "niveau": 1,
+      "niveau": 1, "premiersPas": true,
       "resume": "Tu viens de sortir du four. Marcher, aplatir un Grumeau, porter une toque, cueillir, pétrir : le métier s'apprend en une matinée. Et ton premier pain a déjà quelqu'un qui l'attend.",
       "offre": [
         "> Où suis-je ?",

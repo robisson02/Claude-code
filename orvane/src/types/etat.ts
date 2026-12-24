@@ -131,6 +131,8 @@ export interface OptionsJeu {
   qualite: 'auto' | 'haute' | 'normale' | 'basse';
   rythmeXp: 1 | 3 | 8;
   coordonnees: boolean;
+  /** Le médaillon qui montre où mène la quête suivie. */
+  boussole: boolean;
   bonusCommande: 'savoirFaire' | 'ristourne';
   vitesseMonstres: 1 | 2;
 }

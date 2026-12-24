@@ -56,8 +56,8 @@ def _viser(g, C, B, t, fond):
     r = B * .7072; o = np.full(len(C), -np.inf, np.float32); t = t.copy(); a = np.flatnonzero(t > -fond)
     for k in range(70):
         if not len(a): return o
-        d = g(*(C[a] + t[a, None] * OEIL).T); m = d < r + 4; o[a[m]] = t[a[m]]; t[a] -= np.sqrt(np.maximum(d * d - r * r, 16)) * .92; a = a[~m & (t[a] > -fond)]
-    o[a] = t[a]; return o
+        d = g(*(C[a] + t[a, None] * OEIL).T); m = d < r + 6; o[a[m]] = t[a[m]] + 14; t[a] -= np.sqrt(np.maximum(d * d - r * r, 16)) * .8; a = a[~m & (t[a] > -fond)]
+    o[a] = t[a] + 14; return o
 def _mini(F, ou, Q, actif=None):
     """La plus petite distance aux points Q ; ou[i] : les points que la pièce i concerne."""
     o = np.full(len(Q), 999., np.float32)
@@ -67,13 +67,13 @@ def _mini(F, ou, Q, actif=None):
     return o
 
 
-def sculpter(s, pieces, zone, ombre=.35, trait=2, graine=1, grain=.10, fond=520, ligne=.5, clair=.10):
+def sculpter(s, pieces, zone, ombre=.35, trait=2, graine=1, grain=.10, fond=520, ligne=.5, clair=.10, chaud=0):
     """Modèle et peint des pièces, puis les pose. pieces : (distance, couleur, brillant, maille) ; couleur : "#…" ou ["#…", ("#…", part(x, y, z))…] ; maille : (hauteur(x, y, z), relief, creux). zone : (x0, x1, y0, y1).
     On ne demande sa distance à une pièce que là où elle peut compter : d'abord par carrés de 32 puis de 8 pixels, ensuite par petits paquets de points."""
     x0, x1, y0, y1 = map(int, zone); W, H = x1 - x0, y1 - y0; F, de = zip(*[(g, i) for i, p in enumerate(pieces) for g in getattr(p[0], "membres", [p[0]])]); de = np.array(de)
     def grille(B): w, h = -(-W // B), -(-H // B); X, Y = np.meshgrid(x0 + B * (np.arange(w, dtype=np.float32) + .5), y1 - B * (np.arange(h, dtype=np.float32) + .5)); return X.reshape(-1, 1) * DROITE + Y.reshape(-1, 1) * HAUT, h, w
     G32, h, w = grille(32); G8, h8, w8 = grille(8); O, _, _ = grille(1); J, I = np.mgrid[:h8, :w8]; pere = (J // 4 * w + I // 4).ravel(); J, I = np.mgrid[:H, :W]; bloc8 = (J // 8 * w8 + I // 8).ravel()
-    vise = [_viser(g, G8, 8, np.minimum(_viser(g, G32, 32, np.full(len(G32), fond, np.float32), fond)[pere] + 0, fond), fond) for g in F]; t = np.max(vise, 0)[bloc8]; actif = t > -fond; ou = [np.flatnonzero(np.isfinite(k)[bloc8]) for k in vise]; touche = np.zeros(len(O), bool)
+    vise = [_viser(g, G8, 8, np.minimum(_viser(g, G32, 32, np.full(len(G32), fond, np.float32), fond)[pere] + 0, fond), fond) for g in F]; t = np.maximum(np.max(vise, 0), -fond)[bloc8]; actif = t > -fond; ou = [np.flatnonzero(np.isfinite(k)[bloc8]) for k in vise]; touche = np.zeros(len(O), bool)
     for k in range(100):
         if not actif.any(): break
         d = _mini(F, ou, O + t[:, None] * OEIL, actif); t[actif] -= d[actif] * .92; touche |= actif & (d < .4); actif &= (d >= .4) & (t > -fond)
@@ -106,7 +106,7 @@ def sculpter(s, pieces, zone, ombre=.35, trait=2, graine=1, grain=.10, fond=520,
         if not m.any(): continue
         C = p[1] if isinstance(p[1], list) else [p[1]]; b = p[2] if len(p) > 2 else .12; li = np.clip(l[m] * (1 + (G[m] - 1) * (1 - .6 * min(1, b))) + b * r[m] * .9, 0, 2); o = _rampe(rvb(C[0]), li)
         for q in C[1:]: w = np.clip(q[1](P[m, 0], P[m, 1], P[m, 2]), 0, 1)[:, None]; o = o * (1 - w) + _rampe(rvb(q[0]), li) * w
-        c[m] = o
+        c[m] = o * (1 - chaud * np.clip(1 - li, 0, 1)[:, None] * np.float32((0, .10, .34)))   # chaud : l'ombre prend la couleur du miel
     im = np.zeros((H * W, 3), np.float32); im[v] = c; im = im.reshape(H, W, 3); M = touche.reshape(H, W); Q = np.full(H * W, -1); Q[v] = qui; Q = Q.reshape(H, W); T = t.reshape(H, W); mx, mn = ndi.maximum_filter, ndi.minimum_filter; dedans = ndi.binary_erosion(M, iterations=2)
     bord = ((mx(Q, 3) != mn(Q, 3)) | (mx(T, 3) - mn(T, 3) > 11)) & dedans; im *= 1 - ligne * np.clip(ndi.gaussian_filter(bord.astype(np.float32), .8) * 1.5, 0, 1)[..., None]
     A = np.clip(ndi.gaussian_filter(M.astype(np.float32), .7) * 1.15, 0, 1); j = ndi.distance_transform_edt(~M, return_distances=False, return_indices=True); im = im[j[0], j[1]]

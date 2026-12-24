@@ -15,6 +15,7 @@ import { couche } from '../base/couches';
 import { infobulle } from '../base/bulles';
 import { ouvrirPanneau, panneauExiste } from '../panneaux';
 import { nouvelles } from './plus';
+import { creerBoussole } from './boussole';
 import { partie, poserAttribut, poserStyle, poserTexte } from './outils';
 
 interface Hud { racine: HTMLElement; maj(): void; fermer(): void }
@@ -53,7 +54,7 @@ function creer(): Hud {
     return { ...o, b, badge };
   });
   const barre = h('nav.barre', { 'aria-label': 'Panneaux', data: { occupe: 'oui' } }, outils.map(o => o.b));
-  const racine = h('div.he', null, h('div.he__gauche', null, profil, equipe), h('div.he__droite', null, lieu, suivi), barre);
+  const racine = h('div.he', null, h('div.he__gauche', null, profil, equipe), h('div.he__droite', null, lieu, suivi), creerBoussole(), barre);
 
   const dPortrait = partie(portrait), dVie = partie(vie), dXp = partie(xp), dEquipe = partie(equipe), dBle = partie(ble), dSuivi = partie(suivi);
 

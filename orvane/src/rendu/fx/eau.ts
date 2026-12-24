@@ -20,8 +20,10 @@ function relever(vue: VueCarte): Rive | null {
   const dur = (x: number, y: number) => lue(x, y, 2) > 127, eau = (x: number, y: number) => lue(x, y, 0) === 180, vide = (x: number, y: number) => lue(x, y, 0) === 0, haut = (x: number, y: number) => lue(x, y, 1) / 60;
   /** Une terre au-dessus de l'eau qui la touche : une falaise. */
   const falaise = (x: number, y: number) => { if (eau(x, y) || vide(x, y)) return false; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) if (eau(x + a, y + b) && haut(x + a, y + b) < haut(x, y)) return true; return false; };
-  /** Ce que la case (x, y), devant, cache de l'eau de niveau h derrière elle, en parts de case (un palier fait 14 unités, une case 32). */
-  const cache = (x: number, y: number, h: number) => (eau(x, y) || vide(x, y) || (!dur(x, y) && haut(x, y) <= h) ? 0 : Math.round(255 * Math.min(1, ((haut(x, y) - h + 0.55) * PALIER) / (2 * DEMI_H))));
+  /** De combien la case (x, y) dépasse l'eau de niveau h, en parts de case (un palier fait 14 unités, une case 32). Une rive en pente douce ne cache rien. */
+  const depasse = (x: number, y: number, h: number) => (eau(x, y) || vide(x, y) || (d.eauDouce && !dur(x, y) && haut(x, y) <= h) ? 0 : ((haut(x, y) - h + 0.55) * PALIER) / (2 * DEMI_H));
+  /** Ce que cachent, du même côté, la case de devant et celle d'après, si elle est assez haute. */
+  const cache = (x: number, y: number, h: number) => Math.round(255 * Math.max(0, Math.min(1, Math.max(depasse(x, y, h), depasse(x + 1, y + 1, h) - 1))));
   const cases: ConstructorParameters<typeof Rive>[0][number][] = [], M = 4;
   for (let y = -M; y < carte.hauteur + M; y++) for (let x = -M; x < carte.largeur + M; x++) {
     const h = haut(x, y), devant = (cache(x + 1, y, h) | (cache(x, y + 1, h) << 8) | (cache(x + 1, y + 1, h) << 16)) >>> 0;

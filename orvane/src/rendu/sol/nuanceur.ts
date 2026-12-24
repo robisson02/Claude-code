@@ -18,7 +18,7 @@ uniform vec4 uP0, uP1, uP2, uP3, uP4, uP5, uPF;
 uniform vec3 uT0, uT1, uT2, uT3, uT4, uT5, uTF, uTeinte;
 uniform vec2 uOrigine, uTaille;
 uniform vec4 uBornes;     // u min, u max, v min, v max du terrain, en cases
-uniform float uHaut, uBas, uPalier, uEauDouce, uRugueux, uDedans;
+uniform float uHaut, uBas, uPalier, uEauDouce, uRugueux, uDedans, uFranc, uPilotis;
 varying vec2 outTexCoord;
 const float N = ${COTE_DONNEES}.0;
 const float DEC = ${DECALAGE_DONNEES}.0;
@@ -37,18 +37,20 @@ float partEau(vec2 c) {
   if (uEauDouce > .5 && p.b < .5) return smoothstep(.43, .57, p.g + (b.z - .5) * .35);
   return step(2.5, floor(donnees(c + (b.xy - .5) * uRugueux).r * 4.25 + .5));
 }
-// Hauteur du terrain, en paliers. dur : planches et autres sols à bord net.
+// Hauteur du terrain, en paliers. dur : une matière à part, posée case par case. Planches et pavés (uFranc) ont des bords droits, terre et roche non.
 float hauteur(vec2 c, out float dur) {
   vec3 b = bruit(c, 5.3);
   vec4 k = donnees(c + (b.xy - .5) * uRugueux), brut = donnees(c);
-  dur = step(.5, brut.b);
-  if (dur > .5) k = brut;
+  if (uFranc > .5 && max(brut.b, k.b) > .5) k = brut;   // autour d'un plancher non plus, rien ne déborde
+  dur = step(.5, k.b);
   float t = floor(k.r * 4.25 + .5), r = floor(k.g * 4.25 + .5);
   if (t < .5) return uBas;
   if (dur > .5) return r;
   return r - .55 * partEau(c);
 }
 float hauteur(vec2 c) { float d; return hauteur(c, d); }
+// Le même point, là où les cases ont des bords droits : la rugosité est déjà comptée. Un mur y est toujours sur un demi-entier.
+vec2 droit(vec2 c, float franc) { return franc > .5 ? c : c + (bruit(c, 5.3).xy - .5) * uRugueux; }
 
 float hasard(vec2 c) { return fract(sin(dot(c, vec2(12.9898, 78.233))) * 43758.5453); }
 vec3 texturer(sampler2D s, vec2 c, vec4 p, float n) {
@@ -86,11 +88,22 @@ vec3 matieres(vec2 c, float dur, vec3 b) {
 void main(void) {
   vec2 P = uOrigine + vec2(outTexCoord.x, 1. - outTexCoord.y) * uTaille;
   // On descend le long du regard, du plus haut (le plus près de l'œil) au plus bas.
-  float h = uHaut, H = uHaut, dur = 0., touche = 0.;
-  vec2 c = versCase(P);
+  float h = uHaut, H = uHaut, dur = 0., touche = 0., pas = PAS;
+  vec2 c = versCase(P), brute = floor(c + .5), rude = floor(droit(c, 0.) + .5);
   for (int i = 0; i < 44; i++) {
     if (h < uBas - .01) break;
     c = versCase(P + vec2(0., h * uPalier));
+    // Passer d'une case à celle d'en face, c'est avoir sauté la pointe d'une troisième : on revient la chercher à petits pas
+    vec2 b1 = floor(c + .5), r1 = floor(droit(c, 0.) + .5), eb = abs(b1 - brute), er = abs(r1 - rude);
+    if (eb.x * eb.y + er.x * er.y > .5) {
+      for (int k = 7; k > 0; k--) {
+        float g = h + PAS * float(k) / 8.;
+        H = hauteur(versCase(P + vec2(0., g * uPalier)), dur);
+        if (H >= g - .002) { touche = 1.; h = g; pas = PAS / 8.; break; }
+      }
+      if (touche > .5) { c = versCase(P + vec2(0., h * uPalier)); break; }
+    }
+    brute = b1; rude = r1;
     H = hauteur(c, dur);
     if (H >= h - .002) { touche = 1.; break; }
     h -= PAS;
@@ -100,9 +113,9 @@ void main(void) {
   // Point exact : le dessus à la hauteur H, ou un flanc entre h et h + PAS
   vec2 cd = versCase(P + vec2(0., H * uPalier));
   float dur2, Hd = hauteur(cd, dur2);
-  bool dessus = h > uHaut - .01 || (abs(Hd - H) < .04 && H < h + PAS + .03);
+  bool dessus = h > uHaut - .01 || (abs(Hd - H) < .04 && H < h + pas + .03);
   if (!dessus) {
-    float bas = h, haut = h + PAS;
+    float bas = h, haut = h + pas;
     for (int i = 0; i < 6; i++) {
       float m = (bas + haut) * .5, x;
       if (hauteur(versCase(P + vec2(0., m * uPalier)), x) >= m) bas = m; else haut = m;
@@ -114,7 +127,8 @@ void main(void) {
   vec3 b = bruit(c, 3.1);
   vec3 sol = matieres(c, dur, b);
   // Le flanc : roche ou terre, éclairé à gauche, sombre à droite, avec une frange de la matière du dessus
-  vec2 f = c - floor(c + .5);
+  float dalle = dur * uFranc;
+  vec2 q = droit(c, dalle), f = q - floor(q + .5);
   float droite = step(f.y, f.x);
   vec2 cf = vec2(mix(c.x, c.y, droite) + droite * .5, -h * .42);
   vec3 flanc = texture2D(uFlanc, cf * uPF.x, BIAIS).rgb * uTF;
@@ -122,8 +136,13 @@ void main(void) {
   float profond = H - h;
   flanc *= mix(1.02, .62, droite) * (1. - .34 * smoothstep(0., 1.6, profond)) * (.86 + .28 * b.b);
   float frange = smoothstep(.04, -.04, profond - .16 - .42 * bruit(vec2(cf.x * 3., 2.), 3.).g);
-  flanc = mix(flanc, sol * mix(.86, .62, droite), frange * (1. - dur));
-  flanc = mix(flanc, sol * mix(.62, .42, droite), dur);
+  flanc = mix(flanc, sol * mix(.86, .62, droite), frange * (1. - dalle));
+  if (dalle > .5) {
+    // Une dalle ou un plancher a une épaisseur ; dessous, son ombre, et des pilotis si elle est en bois
+    float coin = .5 - abs(droite > .5 ? f.y : f.x), bois = uPilotis * smoothstep(.15, .12, coin);
+    vec3 dessous = mix(flanc * mix(.62, .34, uPilotis), sol * mix(.66, .40, droite) * (.72 + .28 * smoothstep(.0, .07, coin)), bois);
+    flanc = mix(dessous * (1. - .45 * smoothstep(.75, .5, profond)), sol * mix(.80, .54, droite), smoothstep(.52, .47, profond));
+  }
 
   // L'eau peinte : claire au bord, profonde au large, écume à la rive
   vec3 onde = poids(uPoidsB, c);

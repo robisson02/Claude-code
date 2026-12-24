@@ -205,7 +205,8 @@ vec4 eau(vec2 l, vec2 c) {
   else { w = coins(vCoins, l) + (N(c / 5.3).r - .5) * .35; w2 = coins(vTrait, l) + (N((c + .24) / 5.3).r - .5) * .35; }
   float s = min(w, w2), dedans = smoothstep(.50, .60, s), large = smoothstep(.55, 1., w);
   if (dedans < .004) return vec4(0.);
-  dedans *= 1. - max(max(step(1., l.x + o.x) * step(l.y + o.x, 1.), step(1., l.y + o.y) * step(l.x + o.y, 1.)), step(1., l.x + o.z) * step(1., l.y + o.z));
+  // Ce qui se dresse devant couvre son dessus et ses deux flancs. Un cheveu au-dessus de 1 : sur l'arête commune à deux cases d'eau, rien n'est caché
+  dedans *= 1. - max(max(step(1.002, l.x + o.x) * step(l.y, l.x), step(1.002, l.y + o.y) * step(l.x, l.y)), step(1.002, l.x + o.z) * step(1.002, l.y + o.z));
   vec3 n = N(c / 9.7 - t * vec2(.006, .009));
   vec2 v = N(c / 6.3 + t * vec2(.013, .009)).rg - .5, e = vec2(c.x - c.y, c.x + c.y) + v * vec2(.6, 1.1);
   // La surface respire : un filet de lumière, large et doux, qui n'est jamais partout à la fois
@@ -236,7 +237,7 @@ void main() {
   float g = floor(vCoin.z * 255. + .5), plein = vCoin.w;
   vif = vVif.bgr; sombre = vSombre.bgr; clair = mix(vif, BLANC, .68); t = uTemps; creux = (1. - plein) * .62;
   if (g > 15.5) { gl_FragColor = voile(c); return; }
-  if (g > 14.5) { gl_FragColor = eau(l, c) * vVif.a * plein; return; }
+  if (g > 14.5) { gl_FragColor = eau(clamp(l, 0., 1.), c) * vVif.a * plein; return; }   // au bord, un point peut être lu un cheveu hors de sa case
   if (g > 13.5) { gl_FragColor = ciel(c); return; }
   vec4 m;
   if (g < .5) m = liquide(l, c); else if (g < 1.5) m = feu(l, c); else if (g < 2.5) m = terre(l, c); else if (g < 3.5) m = vent(l, c);
@@ -263,6 +264,8 @@ void main() {
 
 // --- Le lot ------------------------------------------------------------------------------------------------------------------
 const NOM = 'CasesOrvane', PAR_LOT = 512, OCTETS = { size: 4, type: 'UNSIGNED_BYTE', normalized: true } as const;
+/** Au 256e de point : deux cases voisines donnent exactement les mêmes coins, sinon des points manquent le long de leur arête. */
+const caler = (v: number): number => Math.round(v * 256 + 0.237) / 256;
 class LotCases extends Phaser.Renderer.WebGL.RenderNodes.BatchHandlerQuad {
   temps = 0; pixel = 0.02;
   constructor(m: Phaser.Renderer.WebGL.RenderNodes.RenderNodeManager) {
@@ -280,7 +283,7 @@ class LotCases extends Phaser.Renderer.WebGL.RenderNodes.BatchHandlerQuad {
     let o = this.instanceCount * this.floatsPerInstance;
     for (let k = 0; k < 4; k++) {
       const a = k >> 1, b = k === 0 || k === 2 ? 1 : 0;
-      f![o] = x + (ux * a + vx * b) * n; f![o + 1] = y + (uy * a + vy * b) * n; f![o + 2] = cx + a * n; f![o + 3] = cy + b * n;
+      f![o] = caler(x + (ux * a + vx * b) * n); f![o + 1] = caler(y + (uy * a + vy * b) * n); f![o + 2] = cx + a * n; f![o + 3] = cy + b * n;
       u![o + 4] = ((a ? 255 : 0) | (b ? 65280 : 0) | genrePlein) >>> 0; u![o + 5] = cotes; u![o + 6] = coins; u![o + 7] = trait; u![o + 8] = vif; u![o + 9] = sombre;
       o += 10;
     }

@@ -6,6 +6,7 @@ import { caseLibre, chemin } from './chemins';
 import { generer } from './generateur';
 import { contexteDe, graphe, noeud } from './graphe';
 import { passagesDe, prixVoyage } from './passages';
+import { route } from './route';
 import { arrivageDe, difficulteDe, groupesDe, pointsDe, vaincre } from './vie';
 
 export { verifierCarte } from './generateur';
@@ -35,6 +36,6 @@ export const monde: ModuleMonde = {
   difficulte: difficulteDe,
   pointsDeRecolte: (compte, id) => pointsDe(compte, carte(id)),
   passages: (compte, id) => passagesDe(carte(id), compte, carte),
-  prixVoyage,
+  prixVoyage, route,
   heure: t => ({ heure: horloge.heure(t), moment: horloge.moment(t) })
 };

@@ -2,7 +2,7 @@
 //   /essais/ciel.html                                          : choisir l'heure et le temps au doigt
 //   /essais/ciel.html?carte=marais-chou.legubrumes&h=19.5&t=20 : une carte à 19 h 30, figée après 20 secondes de ciel
 //   meteo=neige (ou rien) : impose un temps ; force=1 : sa force, de 0 à 1 ; pays=purenees : la recette, la lumière et le ciel d'un autre pays
-//   ou=eau, ou=lampe, ou=<début d'un nom de décor>&n=2 : où regarder ; qualite=basse, reduit=1, zoom=0.88, dx=…&dy=… (décalage en unités du monde), pions=0, sans=1 (sans ciel, pour comparer), sort=… (des effets, voir la page des effets)
+//   ou=eau, ou=lampe, ou=<début d'un nom de décor>&n=2, case=24,19 : où regarder ; qualite=basse, reduit=1, zoom=0.88, dx=…&dy=… (décalage en unités du monde), pions=0, sans=1 (sans ciel, pour comparer), sort=… (des effets, voir la page des effets)
 import * as Phaser from 'phaser';
 import type { Case } from '../src/types/commun';
 import type { TypeMeteo } from '../src/types/contenu';
@@ -24,7 +24,7 @@ const ecran = creerEcran('t', {
     await chargerAtlas(this, ['c-pres-sales', 'c-sables-d-olonne']);
     const v = await VueCarte.ouvrir(this, carte, biome, { qualite: (q.get('qualite') ?? 'haute') as 'haute', densite: ecran.densite });
     // ou=eau : au milieu de l'eau ; ou=lampe : près de la première lumière ; ou=<décor> : devant lui
-    let d = carte.depart; const ou = q.get('ou');
+    let d = (q.get('case')?.split(',').map(Number) as Case | undefined) ?? carte.depart; const ou = q.get('ou');
     if (ou === 'eau') { let m = 0; carte.terrain.forEach((l, y) => l.forEach((_, x) => { let n = 0; for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) if (carte.terrain[y + j]?.[x + i] === 'eau') n += 5 - Math.max(Math.abs(i), Math.abs(j)); if (n > m) { m = n; d = [x, y]; } })); }
     else if (ou) { const m = ou === 'lampe' ? /lanterne|torche|four|phare|lamp|reverb|loupiote|nuit|bazar|passe-plat|maison/ : new RegExp(ou), o = carte.decors.filter(e => m.test(e.id))[num('n', 0)]; if (o) d = o.case; }
     const p = v.point(d);

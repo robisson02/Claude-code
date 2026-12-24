@@ -63,7 +63,7 @@ export class SolPeint {
     const reglages: Record<string, number | number[]> = {
       uM0: 0, uM1: 1, uM2: 2, uM3: 3, uM4: 4, uM5: 5, uFlanc: 6, uPoidsA: 7, uPoidsB: 8, uCases: 9, uBruit: 10,
       uPF: param(flancs), uTF: flancs.teinte, uTeinte: this.o.teinte ?? [1, 1, 1], uBornes: d.bornes, uHaut: d.haut, uBas: d.bas, uPalier: 14,
-      uEauDouce: d.eauDouce ? 1 : 0, uRugueux: 0.3, uDedans: 0.4
+      uEauDouce: d.eauDouce ? 1 : 0, uRugueux: 0.3, uDedans: 0.4, uFranc: d.franc ? 1 : 0, uPilotis: d.pilotis ? 1 : 0
     };
     d.matieres.forEach((m, i) => { reglages[`uP${i}`] = param(m); reglages[`uT${i}`] = m.teinte; });
     const f = this.o.finesse, nx = Math.ceil(c.w * f / 2048), ny = Math.ceil(c.h * f / 2048), w = c.w / nx, h = c.h / ny, pw = Math.ceil(w * f), ph = Math.ceil(h * f);

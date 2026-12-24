@@ -218,7 +218,7 @@ export function monterQuetes(a: Atelier): void {
     if (g.choix && choix.length < 2) a.carnet.faute(`${champ}.gagne.choix`, 'un choix entre une seule chose', 'Mets-en au moins deux, ou passe-la dans « objets ».');
     const avant = rang < 0 ? chapitreDe(a, a.communs.ordre[a.chapitre - 2]?.id ?? '') : undefined;
     a.quetes.push({
-      id: n.id, nom: insecables(n.titre), type: rang < 0 ? 'principale' : 'secondaire', zone: a.zone, niveau: n.niveau, donneur,
+      id: n.id, nom: insecables(n.titre), type: rang < 0 ? 'principale' : q.premiersPas ? 'didacticiel' : 'secondaire', zone: a.zone, niveau: n.niveau, donneur,
       prealables: [...(avant ? [{ type: 'quete', quete: slug(avant.titre), etat: 'faite' } as Condition] : []), ...enListe(q.apres).map((t, i) => lireCondition(a, t, `${champ}.apres[${i}]`))],
       resume: insecables(resume ?? ''), etapes,
       recompenses: { xp: rond((g.xp ?? monstres) * XP(n.niveau)), ble: rond((g.ble ?? monstres / COMBAT) * BLE(n.niveau)), ...(objets.length ? { objets } : {}), ...(choix.length ? { choix } : {}), ...(g.titre ? { titre: insecables(g.titre) } : {}), ...(cadeau?.feve ? { feve: cadeau.feve } : {}) },

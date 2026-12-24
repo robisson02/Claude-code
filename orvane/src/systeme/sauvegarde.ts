@@ -123,7 +123,7 @@ const CHOIX: { [K in keyof OptionsJeu]: (v: unknown) => boolean } = (() => {
   const volume = (v: unknown) => typeof v === 'number' && v >= 0 && v <= 1, ouiNon = (v: unknown) => typeof v === 'boolean', parmi = (...l: unknown[]) => (v: unknown) => l.includes(v);
   return {
     volumeMusique: volume, volumeSons: volume, minuteur: ouiNon, accelerer: ouiNon, animationsReduites: parmi(true, false, 'systeme'), qualite: parmi('auto', 'haute', 'normale', 'basse'),
-    rythmeXp: parmi(1, 3, 8), coordonnees: ouiNon, bonusCommande: parmi('savoirFaire', 'ristourne'), vitesseMonstres: parmi(1, 2)
+    rythmeXp: parmi(1, 3, 8), coordonnees: ouiNon, boussole: ouiNon, bonusCommande: parmi('savoirFaire', 'ristourne'), vitesseMonstres: parmi(1, 2)
   };
 })();
 function optionsSures(o: Brut): void {

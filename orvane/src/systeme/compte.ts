@@ -16,7 +16,7 @@ import { titres } from './succes';
 import { carteDeDepart, caseDArrivee, dansUnDonjon } from './voyage';
 
 export const optionsParDefaut = (): OptionsJeu => ({
-  volumeMusique: 0.6, volumeSons: 0.8, minuteur: true, accelerer: false, animationsReduites: 'systeme', qualite: 'auto', rythmeXp: 1, coordonnees: true,
+  volumeMusique: 0.6, volumeSons: 0.8, minuteur: true, accelerer: false, animationsReduites: 'systeme', qualite: 'auto', rythmeXp: 1, coordonnees: true, boussole: true,
   bonusCommande: 'savoirFaire', vitesseMonstres: 1
 });
 /** Le monde au premier matin : 8 heures. */
