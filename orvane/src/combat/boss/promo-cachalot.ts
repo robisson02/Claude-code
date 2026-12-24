@@ -3,6 +3,7 @@
 // La plongée. Toutes les 4 manches, il prend sa respiration ; à la manche suivante il plonge, la pression monte (chacun perd 1 CM) et il avale
 // l'artisan le plus proche. La cible se voit d'avance et change quand on bouge : la brigade choisit qui y va.
 // Le ventre. L'avalé est coincé entre le cachalot et trois palettes, que lui seul peut casser ; dehors, plus personne ne l'atteint. Il a deux tours.
+// Deux coups suffisent pour chacune, quelle que soit la classe, et chaque palette cassée reste sur l'estomac du cachalot : il perd des Victuailles.
 // Les trois cassées, le cachalot est malade : il perd son tour et prend 30 % de dégâts en plus. Sinon il digère, reprend des Victuailles et recrache.
 // Les soldes. Une manche sur quatre (sur deux en phase 2), son évent crache douze coupons ; à la manche suivante, douze cases passent en soldes.
 // Dessus, tout est à moitié prix : les coups qu'on donne, et ceux qu'on prend.
@@ -17,8 +18,10 @@ import { annonceDue, arreter, artisans, autour, contient, debout, defi, espacer,
 const PALETTE = 'palette-a-la-diable', SOLDES = 'danger-soldes';
 /** Le cachalot compte par quatre : au quatrième temps, il plonge. */
 const CYCLE = 4, PRESSION = 1;
-/** Le ventre : tours de l'avalé, digestion par tour (en coups), ce que rend chaque palette restante et ce que vaut la nausée, en %. */
-const VENTRE = { tours: 2, digestion: 0.6, repas: 4, nausee: 30 };
+/** Le ventre : tours de l'avalé, digestion par tour (en coups) ; en %, ce que rend chaque palette restante, ce que coûte chaque palette cassée, et la nausée. */
+const VENTRE = { tours: 2, digestion: 0.6, repas: 4, aigreur: 4, nausee: 30 };
+/** Une palette ne tient jamais plus de deux coups : sinon, les classes qui frappent de loin n'en sortiraient pas. */
+const COUPS = 2;
 const PROMOS = { coupons: 12, rayon: 2, tours: 2, prix: 50 };
 const BLEU = '#5E8FA8', BOIS = '#B98A4E';
 
@@ -157,13 +160,18 @@ export const promoCachalot: MecaniqueBoss = {
   modifierDegats(ctx, { source, cible, valeur }) {
     const m = memoire(ctx), qui = source?.maitre ?? source?.id, dehors = !!m.avale && ((m.palettes.includes(cible.id) && qui !== m.avale) || (cible.id === m.avale && !!source && source.id !== ctx.boss.id && !m.palettes.includes(source.id)));
     if (dehors) return { valeur: 0, raison: 'Dans son ventre' };
+    if (m.palettes.includes(cible.id) && valeur > 0) return Math.max(valeur, Math.ceil(cible.victuaillesMax / COUPS));
     const prix = (solde(ctx, source) ? PROMOS.prix / 100 : 1) * (solde(ctx, cible) ? PROMOS.prix / 100 : 1), v = valeur * prix * (cible.id === ctx.boss.id && malade(ctx) ? 1 + VENTRE.nausee / 100 : 1);
     return prix < 1 ? { valeur: v, raison: 'En soldes' } : v !== valeur ? { valeur: v, raison: 'Mal au ventre' } : valeur;
   },
   apresDegats(ctx, { cible }) { if (cible.id === ctx.boss.id && cible.vivant && part(cible) <= 0.5 && ctx.etat.boss!.phase < 2) ctx.actions.phase(2); },
   apresChute(ctx, c) {
     const m = memoire(ctx);
-    if (m.palettes.includes(c.id)) { m.palettes = m.palettes.filter(id => id !== c.id); if (!m.palettes.length) sortir(ctx); }
+    if (m.palettes.includes(c.id)) {
+      m.palettes = m.palettes.filter(id => id !== c.id);
+      if (ctx.boss.vivant) ctx.actions.degats(ctx.boss.id, pourcent(ctx.boss, VENTRE.aigreur), 'T', { raison: 'Sur l\'estomac' });
+      if (m.avale && !m.palettes.length) sortir(ctx);
+    }
     else if (m.avale && (c.id === m.avale || c.id === ctx.boss.id)) sortir(ctx);
     if (ctx.boss.vivant) montrer(ctx);
   }

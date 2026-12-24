@@ -1,0 +1,198 @@
+{
+  "id": "grand-fournil",
+  "nom": "Le Grand Fournil",
+  "sousTitre": "Tout en bas, le premier four du monde. Il est froid, et personne n'a encore dîné",
+  "niveaux": [193, 200],
+  "bloc": null,
+  "parent": "massif-centrale",
+  "biome": {
+    "palette": {
+      "dominante": "#A9502F",
+      "appui": "#F0D9B0",
+      "accent": "#FF9A2E",
+      "ciel": ["#2A130E", "#8C3A1E"],
+      "ombre": "#2B120C"
+    },
+    "sols": {
+      "base": "grand-fournil-tomettes",
+      "secondaires": ["grand-fournil-briques"],
+      "chemin": "grand-fournil-mailles",
+      "eau": "grand-fournil-pate"
+    },
+    "flancs": "briques",
+    "decors": [
+      { "id": "grand-fournil-pilier-de-fournil", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
+      { "id": "grand-fournil-sac-de-noeuds", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.1 },
+      { "id": "grand-fournil-echelle-sociale", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.8 },
+      { "id": "grand-fournil-braisillons", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
+      { "id": "grand-fournil-tas-mise", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
+      { "id": "grand-fournil-maison-mere", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.6 },
+      { "id": "grand-fournil-levain-quatre-heures", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.6 },
+      { "id": "grand-fournil-porte-battant-la-mesure", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.8 },
+      { "id": "grand-fournil-premier-four", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 4 }
+    ],
+    "lumiere": { "jour": "#FFE2C2", "soir": "#FFC890", "nuit": "#D9A18C" },
+    "style": "fournil",
+    "meteo": { "type": "cendres", "frequence": 0.25 }
+  },
+  "cartes": [
+    {
+      "id": "grand-fournil.allee-des-petits-fours",
+      "nom": "L'Allée des Petits Fours",
+      "pos": null,
+      "role": "sauvage",
+      "traits": ["chemin-NS", "mur"],
+      "groupes": { "nombre": [2, 4], "envahie": true },
+      "texte": "On y descend par le cratère du Puy-de-Promo, entre deux rangées de fours hauts comme trois pommes. Au sud, la Mie-Temps.",
+      "sorties": { "S": "grand-fournil.mie-temps" }
+    },
+    {
+      "id": "grand-fournil.mie-temps",
+      "nom": "La Mie-Temps",
+      "pos": null,
+      "role": "village",
+      "traits": ["place", "etals", "cour"],
+      "texte": "Le seul coin du Fournil où l'on a le droit de souffler. Au nord, l'Allée des Petits Fours ; à l'ouest, le Train-Train-Quotidien ; à l'est, la Chambre-de-Pousse-Toi ; au sud, la Pâtaugeoire.",
+      "sorties": {
+        "N": "grand-fournil.allee-des-petits-fours",
+        "O": "grand-fournil.train-train",
+        "E": "grand-fournil.chambre-de-pousse-toi",
+        "S": "grand-fournil.pataugeoire"
+      }
+    },
+    {
+      "id": "grand-fournil.train-train",
+      "nom": "Le Train-Train-Quotidien",
+      "pos": null,
+      "role": "sauvage",
+      "traits": ["chemin-EO", "chemin-NS"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Les tapis partent tous les jours à la même heure pour le même endroit, et ils reviennent. À l'est, la Mie-Temps ; au sud, le Courant-qui-Passe.",
+      "sorties": { "E": "grand-fournil.mie-temps", "S": "grand-fournil.courant-qui-passe" }
+    },
+    {
+      "id": "grand-fournil.chambre-de-pousse-toi",
+      "nom": "La Chambre-de-Pousse-Toi",
+      "pos": null,
+      "role": "sauvage",
+      "traits": ["cour", "mur"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Les pâtes y doublent de volume toutes les heures et ne s'excusent jamais. À l'ouest, la Mie-Temps ; au sud, la Cendrillonnière.",
+      "sorties": { "O": "grand-fournil.mie-temps", "S": "grand-fournil.cendrillonniere" }
+    },
+    {
+      "id": "grand-fournil.pataugeoire",
+      "nom": "La Pâtaugeoire",
+      "pos": null,
+      "role": "sauvage",
+      "traits": ["lac", "pont"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "On y entre en sabots, on en sort en chaussettes : la pâte garde tout ce qu'on lui prête. Au nord, la Mie-Temps ; au sud, le Pas-Cadencé.",
+      "sorties": { "N": "grand-fournil.mie-temps", "S": "grand-fournil.pas-cadence" }
+    },
+    {
+      "id": "grand-fournil.cendrillonniere",
+      "nom": "La Cendrillonnière",
+      "pos": null,
+      "role": "sauvage",
+      "traits": ["ruines", "place"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "La plus vieille salle, grise de cendre jusqu'aux genoux, où tous les fours s'éteignent à minuit. Une seule sortie, au nord, vers la Chambre-de-Pousse-Toi.",
+      "sorties": { "N": "grand-fournil.chambre-de-pousse-toi" }
+    },
+    {
+      "id": "grand-fournil.courant-qui-passe",
+      "nom": "Le Courant-qui-Passe",
+      "pos": null,
+      "role": "sauvage",
+      "traits": ["gouffre", "mur"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un gros câble blanc y plonge dans une fissure, et l'on sent ses cheveux se lever pour regarder. Une seule sortie, au nord, vers le Train-Train-Quotidien.",
+      "sorties": { "N": "grand-fournil.train-train" }
+    },
+    {
+      "id": "grand-fournil.pas-cadence",
+      "nom": "Le Pas-Cadencé",
+      "pos": null,
+      "role": "entree-donjon",
+      "traits": ["cour", "place"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "Impossible d'y marcher autrement qu'en mesure. Au nord, la Pâtaugeoire ; au sud, derrière le balancier, le Four-Tout-Premier.",
+      "sorties": { "N": "grand-fournil.pataugeoire", "S": "grand-fournil.four-tout-premier" }
+    },
+    {
+      "id": "grand-fournil.four-tout-premier",
+      "nom": "Le Four-Tout-Premier",
+      "pos": null,
+      "role": "remarquable",
+      "traits": ["place", "ruines"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Le premier four du monde, froid et grand ouvert : l'escalier du Nid d'Orage descend dans sa gueule. Au nord, le Pas-Cadencé, une fois le Métrognome arrêté.",
+      "sorties": { "N": "grand-fournil.pas-cadence" }
+    }
+  ],
+  "passages": [
+    {
+      "id": "grand-fournil.chaine-des-prix-escalier-allee-des-petits-fours",
+      "moyen": "escalier",
+      "carte": "massif-centrale.chaine-des-prix",
+      "vers": "grand-fournil.allee-des-petits-fours",
+      "texte": "Mille marches, dans le noir. Ça sent le four froid.",
+      "condition": { "type": "zone-liberee", "zone": "massif-centrale" }
+    }
+  ],
+  "monstres": ["brioche-stressee", "baguette-magique", "four-mi", "tapi-roulant", "minute-rit"],
+  "rares": ["petrinfernal"],
+  "groupes": [
+    { "composition": ["baguette-magique", "tapi-roulant", "tapi-roulant"], "poids": 3 },
+    { "composition": ["brioche-stressee", "brioche-stressee"], "poids": 3 },
+    { "composition": ["four-mi", "minute-rit"], "poids": 3 },
+    { "composition": ["baguette-magique", "baguette-magique", "tapi-roulant"], "poids": 3 },
+    { "composition": ["brioche-stressee", "minute-rit"], "poids": 3 },
+    { "composition": ["four-mi", "four-mi", "four-mi", "minute-rit"], "poids": 3, "brigadeMin": 2 },
+    {
+      "composition": ["brioche-stressee", "baguette-magique", "tapi-roulant", "minute-rit", "minute-rit"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["brioche-stressee", "baguette-magique", "four-mi", "tapi-roulant", "tapi-roulant"],
+      "poids": 3,
+      "brigadeMin": 2
+    },
+    {
+      "composition": ["brioche-stressee", "brioche-stressee", "baguette-magique", "four-mi", "tapi-roulant", "minute-rit"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["brioche-stressee", "baguette-magique", "baguette-magique", "four-mi", "four-mi", "minute-rit"],
+      "poids": 3,
+      "brigadeMin": 3
+    },
+    {
+      "composition": ["baguette-magique", "four-mi", "four-mi", "four-mi", "tapi-roulant", "minute-rit"],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    {
+      "composition": ["brioche-stressee", "brioche-stressee", "brioche-stressee", "tapi-roulant", "minute-rit", "minute-rit"],
+      "poids": 3,
+      "brigadeMin": 4
+    }
+  ],
+  "recoltes": [
+    { "ressource": "ble-noir-de-monde", "densite": 3 },
+    { "ressource": "derriere-les-fagots", "densite": 3 },
+    { "ressource": "brique-refractaire", "densite": 3 },
+    { "ressource": "champ-de-millet", "densite": 0.5 },
+    { "ressource": "crocus-des-cretes", "densite": 1.5 },
+    { "ressource": "banc-d-esturgeons", "densite": 1.5 },
+    { "ressource": "filon-de-cuivre", "densite": 0.5 },
+    { "ressource": "vanillier", "densite": 0.5 }
+  ],
+  "donjons": ["salle-des-cadences", "nid-d-orage"],
+  "musique": "pays-sombre",
+  "texteArrivee": "Cent fours, rangés jusqu'au plafond, tous allumés. Tu as froid : tu tends les mains. Rien. C'est de la lumière, bien orange, avec un petit « bzz ». Quelque part en dessous, des centaines de pieds marchent en mesure. Tic. Tac. Les tiens s'y mettent.",
+  "texteLiberee": "Le premier four du monde s'est rallumé, et toute la Mie-Temps sent le pain chaud ; les tapis roulants, débranchés, servent de bancs à ceux qui attendent la fournée. À la fenêtre de Mathusalevain, un tout petit néon grésille doucement : il éclaire juste assez pour lire l'heure, et il a l'air content."
+}

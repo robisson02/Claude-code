@@ -1,0 +1,301 @@
+[
+  {
+    "id": "recette.cle-a-remonter-le-temps",
+    "metier": "outilleur",
+    "niveau": 199,
+    "objet": "cle-a-remonter-le-temps",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "nerf-en-pelote", "n": 2 },
+      { "objet": "sarrasin-bouscule", "n": 2 }
+    ],
+    "xp": 251
+  },
+  {
+    "id": "recette.cle-de-contact",
+    "metier": "outilleur",
+    "niveau": 199,
+    "objet": "cle-de-contact",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ebauche-de-cle", "n": 1 },
+      { "objet": "poudre-de-perlimpinpain", "n": 2 },
+      { "objet": "fagot-des-grands-jours", "n": 2 }
+    ],
+    "xp": 251
+  },
+  {
+    "id": "recette.toque-haute-fournee",
+    "metier": "couturier",
+    "niveau": 199,
+    "objet": "toque-haute-fournee",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "four-millement", "n": 4 },
+      { "objet": "griffe-antiderapante", "n": 2 },
+      { "objet": "brique-convaincue", "n": 4 },
+      { "objet": "toile-ciree", "n": 2 }
+    ],
+    "xp": 293
+  },
+  {
+    "id": "recette.tablier-de-premiere-fournee",
+    "metier": "couturier",
+    "niveau": 200,
+    "objet": "tablier-de-premiere-fournee",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ressort-comique", "n": 4 },
+      { "objet": "nerf-en-pelote", "n": 2 },
+      { "objet": "sarrasin-bouscule", "n": 3 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "pate-a-retordre", "n": 1 }
+    ],
+    "xp": 336
+  },
+  {
+    "id": "recette.le-grain-a-moudre",
+    "metier": "orfevre",
+    "niveau": 198,
+    "objet": "le-grain-a-moudre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "poudre-de-perlimpinpain", "n": 3 },
+      { "objet": "four-millement", "n": 2 },
+      { "objet": "sarrasin-bouscule", "n": 2 },
+      { "objet": "caramel-a-sertir", "n": 2 }
+    ],
+    "xp": 291
+  },
+  {
+    "id": "recette.anneau-de-fumee",
+    "metier": "orfevre",
+    "niveau": 196,
+    "objet": "anneau-de-fumee",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "griffe-antiderapante", "n": 3 },
+      { "objet": "ressort-comique", "n": 2 },
+      { "objet": "fagot-des-grands-jours", "n": 2 },
+      { "objet": "caramel-a-sertir", "n": 2 }
+    ],
+    "xp": 288
+  },
+  {
+    "id": "recette.ceinture-de-feu",
+    "metier": "sabotier",
+    "niveau": 195,
+    "objet": "ceinture-de-feu",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "nerf-en-pelote", "n": 3 },
+      { "objet": "poudre-de-perlimpinpain", "n": 2 },
+      { "objet": "sarrasin-bouscule", "n": 2 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 287
+  },
+  {
+    "id": "recette.sabots-pieds-dans-le-plat",
+    "metier": "sabotier",
+    "niveau": 194,
+    "objet": "sabots-pieds-dans-le-plat",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "four-millement", "n": 4 },
+      { "objet": "griffe-antiderapante", "n": 2 },
+      { "objet": "sarrasin-bouscule", "n": 2 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 286
+  },
+  {
+    "id": "recette.bonnet-du-tic",
+    "metier": "couturier",
+    "niveau": 196,
+    "objet": "bonnet-du-tic",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "demi-mesure", "n": 2 },
+      { "objet": "ressort-comique", "n": 3 },
+      { "objet": "pate-a-retordre", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "ressort-de-caisse", "n": 2 }
+    ],
+    "xp": 330
+  },
+  {
+    "id": "recette.gilet-du-tac",
+    "metier": "couturier",
+    "niveau": 196,
+    "objet": "gilet-du-tac",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "demi-mesure", "n": 2 },
+      { "objet": "nerf-en-pelote", "n": 4 },
+      { "objet": "pate-a-retordre", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "boulon-tetu", "n": 2 }
+    ],
+    "xp": 330
+  },
+  {
+    "id": "recette.medaille-du-toc",
+    "metier": "orfevre",
+    "niveau": 196,
+    "objet": "medaille-du-toc",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "demi-mesure", "n": 2 },
+      { "objet": "poudre-de-perlimpinpain", "n": 4 },
+      { "objet": "pate-a-retordre", "n": 1 },
+      { "objet": "caramel-a-sertir", "n": 2 },
+      { "objet": "puce-savante", "n": 2 }
+    ],
+    "xp": 330
+  },
+  {
+    "id": "recette.fouet-a-trois-temps",
+    "metier": "outilleur",
+    "niveau": 196,
+    "objet": "fouet-a-trois-temps",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "demi-mesure", "n": 2 },
+      { "objet": "four-millement", "n": 4 },
+      { "objet": "pate-a-retordre", "n": 1 },
+      { "objet": "plaque-de-cuivre", "n": 2 },
+      { "objet": "roue-voilee", "n": 2 }
+    ],
+    "xp": 330
+  },
+  {
+    "id": "recette.toque-coup-de-tonnerre",
+    "metier": "couturier",
+    "niveau": 200,
+    "objet": "toque-coup-de-tonnerre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "coup-de-jus", "n": 2 },
+      { "objet": "griffe-antiderapante", "n": 3 },
+      { "objet": "pate-a-retordre", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "jeton-de-chariot", "n": 2 }
+    ],
+    "xp": 336
+  },
+  {
+    "id": "recette.tablier-paratonnerre",
+    "metier": "couturier",
+    "niveau": 200,
+    "objet": "tablier-paratonnerre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "coup-de-jus", "n": 2 },
+      { "objet": "ressort-comique", "n": 3 },
+      { "objet": "pate-a-retordre", "n": 1 },
+      { "objet": "toile-ciree", "n": 2 },
+      { "objet": "ressort-de-caisse", "n": 2 }
+    ],
+    "xp": 336
+  },
+  {
+    "id": "recette.l-idee-lumineuse",
+    "metier": "orfevre",
+    "niveau": 200,
+    "objet": "l-idee-lumineuse",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "coup-de-jus", "n": 2 },
+      { "objet": "nerf-en-pelote", "n": 3 },
+      { "objet": "pate-a-retordre", "n": 1 },
+      { "objet": "caramel-a-sertir", "n": 2 },
+      { "objet": "boulon-tetu", "n": 2 }
+    ],
+    "xp": 336
+  },
+  {
+    "id": "recette.rouleau-de-tonnerre",
+    "metier": "outilleur",
+    "niveau": 200,
+    "objet": "rouleau-de-tonnerre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "coup-de-jus", "n": 2 },
+      { "objet": "poudre-de-perlimpinpain", "n": 4 },
+      { "objet": "pate-a-retordre", "n": 1 },
+      { "objet": "plaque-de-cuivre", "n": 2 },
+      { "objet": "puce-savante", "n": 2 }
+    ],
+    "xp": 336
+  },
+  {
+    "id": "recette.pain-tagruel",
+    "metier": "cuisinier",
+    "niveau": 194,
+    "objet": "pain-tagruel",
+    "quantite": 4,
+    "ingredients": [
+      { "objet": "millet-des-mille-nuits", "n": 3 },
+      { "objet": "sarrasin-bouscule", "n": 2 },
+      { "objet": "four-millement", "n": 1 }
+    ],
+    "xp": 245
+  },
+  {
+    "id": "recette.soupe-de-midi-a-quatorze-heures",
+    "metier": "cuisinier",
+    "niveau": 196,
+    "objet": "soupe-de-midi-a-quatorze-heures",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "fagot-des-grands-jours", "n": 3 },
+      { "objet": "safran-des-cretes", "n": 2 },
+      { "objet": "griffe-antiderapante", "n": 1 }
+    ],
+    "xp": 247
+  },
+  {
+    "id": "recette.daube-du-premier-jour",
+    "metier": "cuisinier",
+    "niveau": 198,
+    "objet": "daube-du-premier-jour",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "sarrasin-bouscule", "n": 3 },
+      { "objet": "ressort-comique", "n": 2 },
+      { "objet": "millet-des-mille-nuits", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 291
+  },
+  {
+    "id": "recette.sabots-de-verre",
+    "metier": "sabotier",
+    "niveau": 195,
+    "objet": "sabots-de-verre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "nerf-en-pelote", "n": 2 },
+      { "objet": "sarrasin-bouscule", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "poudre-de-perlimpinpain", "n": 1 }
+    ],
+    "xp": 287
+  },
+  {
+    "id": "recette.pelle-aux-volontaires",
+    "metier": "outilleur",
+    "niveau": 197,
+    "objet": "pelle-aux-volontaires",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "four-millement", "n": 2 },
+      { "objet": "sarrasin-bouscule", "n": 3 },
+      { "objet": "plaque-de-cuivre", "n": 1 },
+      { "objet": "griffe-antiderapante", "n": 1 }
+    ],
+    "xp": 290
+  }
+]

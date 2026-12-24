@@ -1,0 +1,167 @@
+[
+  {
+    "id": "salle-des-cadences",
+    "zone": "grand-fournil",
+    "nom": "La Salle des Cadences",
+    "niveau": 196,
+    "cle": "cle-a-remonter-le-temps",
+    "porte": { "carte": "grand-fournil.pas-cadence" },
+    "salles": [
+      {
+        "carte": {
+          "id": "grand-fournil.salle-des-cadences-1",
+          "nom": "Le Couloir du Tic",
+          "pos": null,
+          "role": "salle",
+          "traits": ["rochers", "croisement"],
+          "texte": "Au mur, une pancarte : « DÉFENSE DE RALENTIR ». Elle est de travers. On l'a clouée en courant."
+        },
+        "groupes": [
+          ["automate-de-caisse", "minute-rit"],
+          ["automate-de-caisse", "minute-rit", "chariot-d-assaut", "brioche-stressee"],
+          ["automate-de-caisse", "minute-rit", "chariot-d-assaut", "brioche-stressee", "automate-de-caisse", "minute-rit"],
+          [
+            "automate-de-caisse",
+            "minute-rit",
+            "chariot-d-assaut",
+            "brioche-stressee",
+            "automate-de-caisse",
+            "minute-rit",
+            "tapi-roulant"
+          ]
+        ]
+      },
+      {
+        "carte": {
+          "id": "grand-fournil.salle-des-cadences-2",
+          "nom": "Le Couloir du Tac",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "chemin-EO"],
+          "texte": "C'est exactement le même couloir. Mais ici, tu es déjà en retard."
+        },
+        "groupes": [
+          ["chariot-d-assaut", "brioche-stressee"],
+          ["chariot-d-assaut", "brioche-stressee", "tapi-roulant", "four-mi"],
+          ["chariot-d-assaut", "brioche-stressee", "tapi-roulant", "four-mi", "tapi-roulant", "chariot-d-assaut"],
+          ["chariot-d-assaut", "brioche-stressee", "tapi-roulant", "four-mi", "tapi-roulant", "chariot-d-assaut", "minute-rit"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "grand-fournil.salle-des-cadences-3",
+          "nom": "La Salle du Contretemps",
+          "pos": null,
+          "role": "salle",
+          "traits": ["grotte", "gouffre"],
+          "texte": "Cent pendules. Chacune donne l'heure exacte. Il n'y en a pas deux d'accord."
+        },
+        "groupes": [
+          ["sans-contact", "four-mi"],
+          ["sans-contact", "four-mi", "tapi-roulant", "tapi-roulant"],
+          ["sans-contact", "four-mi", "tapi-roulant", "tapi-roulant", "minute-rit", "brioche-stressee"],
+          ["sans-contact", "four-mi", "tapi-roulant", "tapi-roulant", "minute-rit", "brioche-stressee", "automate-de-caisse"]
+        ]
+      }
+    ],
+    "boss": "metrognome",
+    "sallesBoss": {
+      "id": "grand-fournil.salle-des-cadences-boss",
+      "nom": "La Démesure",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 7221, "objets": [{ "objet": "demi-mesure", "n": 2 }], "titre": "Prend son temps" },
+    "texte": "Une porte en forme de métronome, haute comme un clocher. Le balancier passe : tic. On a juste le temps d'entrer. Tac. Ou de perdre son chapeau."
+  },
+  {
+    "id": "nid-d-orage",
+    "zone": "grand-fournil",
+    "nom": "Le Nid d'Orage",
+    "niveau": 200,
+    "cle": "cle-de-contact",
+    "porte": { "carte": "grand-fournil.four-tout-premier" },
+    "salles": [
+      {
+        "carte": {
+          "id": "grand-fournil.nid-d-orage-1",
+          "nom": "L'Escalier Haute Tension",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "place"],
+          "texte": "Tes cheveux se lèvent, pour mieux voir. Le Compagnon recoiffe les siens. Ils se relèvent."
+        },
+        "groupes": [
+          ["automate-de-caisse", "minute-rit"],
+          ["automate-de-caisse", "minute-rit", "brioche-stressee", "minute-rit"],
+          ["automate-de-caisse", "minute-rit", "brioche-stressee", "minute-rit", "baguette-magique", "baguette-magique"],
+          [
+            "automate-de-caisse",
+            "minute-rit",
+            "brioche-stressee",
+            "minute-rit",
+            "baguette-magique",
+            "baguette-magique",
+            "tapi-roulant"
+          ]
+        ]
+      },
+      {
+        "carte": {
+          "id": "grand-fournil.nid-d-orage-2",
+          "nom": "Le Couloir des Plombs qui Sautent",
+          "pos": null,
+          "role": "salle",
+          "traits": ["rochers", "croisement"],
+          "texte": "Clac : noir. Clac : lumière. Entre les deux, il manque une bouchée à ta tartine. « C'était pour m'occuper », dit le Compagnon."
+        },
+        "groupes": [
+          ["chariot-d-assaut", "brioche-stressee"],
+          ["chariot-d-assaut", "brioche-stressee", "tapi-roulant", "four-mi"],
+          ["chariot-d-assaut", "brioche-stressee", "tapi-roulant", "four-mi", "automate-de-caisse", "tapi-roulant"],
+          [
+            "chariot-d-assaut",
+            "brioche-stressee",
+            "tapi-roulant",
+            "four-mi",
+            "automate-de-caisse",
+            "tapi-roulant",
+            "automate-de-caisse"
+          ]
+        ]
+      },
+      {
+        "carte": {
+          "id": "grand-fournil.nid-d-orage-3",
+          "nom": "La Chambre des Braises Froides",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "chemin-EO"],
+          "texte": "Un beau tas de braises. Tu approches les mains : c'est du verre. Derrière, tout près, quelqu'un claque des dents."
+        },
+        "groupes": [
+          ["sans-contact", "four-mi"],
+          ["sans-contact", "four-mi", "brioche-stressee", "minute-rit"],
+          ["sans-contact", "four-mi", "brioche-stressee", "minute-rit", "chariot-d-assaut", "tapi-roulant"],
+          ["sans-contact", "four-mi", "brioche-stressee", "minute-rit", "chariot-d-assaut", "tapi-roulant", "chariot-d-assaut"]
+        ]
+      }
+    ],
+    "boss": "ele-clair",
+    "sallesBoss": {
+      "id": "grand-fournil.nid-d-orage-boss",
+      "nom": "Le Foyer",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": {
+      "ble": 7464,
+      "objets": [{ "objet": "coup-de-jus", "n": 2 }],
+      "titre": "Tout feu, tout four",
+      "feve": "feve-de-la-couronne"
+    },
+    "texte": "L'escalier descend dans la gueule du premier four. À chaque marche, il fait un peu plus clair, et un peu plus froid."
+  }
+]

@@ -1,0 +1,248 @@
+[
+  {
+    "id": "mathusalevain",
+    "nom": "Mathusalevain",
+    "titre": "mémoire du Fournil",
+    "carte": "grand-fournil.mie-temps",
+    "dessin": { "id": "mathusalevain" },
+    "role": "quete",
+    "dialogue": "mathusalevain.dialogue"
+  },
+  {
+    "id": "madeleine",
+    "nom": "Madeleine",
+    "titre": "marchande à la larme facile",
+    "carte": "grand-fournil.mie-temps",
+    "dessin": {
+      "classe": "patissorcier",
+      "sexe": "f",
+      "peau": "#9A6840",
+      "cheveux": "#2B2019",
+      "tenue": [
+        { "forme": "toque", "couleurs": ["#F0D9B0", "#A9502F"] },
+        { "forme": "tablier", "couleurs": ["#A9502F", "#FF9A2E"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "grand-fournil.etal",
+    "dialogue": "madeleine.dialogue"
+  },
+  {
+    "id": "honore",
+    "nom": "Honoré",
+    "titre": "maître de cérémonie",
+    "carte": "grand-fournil.mie-temps",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#D9B36A",
+      "tenue": [
+        { "forme": "toque", "couleurs": ["#F4F1EA", "#F0D9B0"] },
+        { "forme": "tablier", "couleurs": ["#F0D9B0", "#FF9A2E"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "honore.dialogue"
+  },
+  {
+    "id": "minute-papillon",
+    "nom": "Minute-Papillon",
+    "titre": "portière de la Salle des Cadences",
+    "carte": "grand-fournil.pas-cadence",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "f",
+      "peau": "#E3BC94",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "toque", "couleurs": ["#F4F1EA", "#FF9A2E"] },
+        { "forme": "tablier", "couleurs": ["#FF9A2E", "#F0D9B0"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "grand-fournil.guichet",
+    "dialogue": "minute-papillon.dialogue"
+  },
+  {
+    "id": "ampere-noel",
+    "nom": "Ampère Noël",
+    "titre": "électricien, tous réseaux",
+    "carte": "grand-fournil.four-tout-premier",
+    "dessin": {
+      "classe": "pateladin",
+      "sexe": "h",
+      "peau": "#9A6840",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "toque", "couleurs": ["#A9502F", "#F4F1EA"] },
+        { "forme": "tablier", "couleurs": ["#F4F1EA", "#F0D9B0"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "grand-fournil.chez-ampere-noel",
+    "dialogue": "ampere-noel.dialogue"
+  },
+  {
+    "id": "mere-fournil-grand-fournil",
+    "nom": "Mère Fournil",
+    "titre": "boulangère de la toute première fournée",
+    "carte": "grand-fournil.allee-des-petits-fours",
+    "dessin": { "id": "mere-fournil" },
+    "role": "quete",
+    "dialogue": "mere-fournil-grand-fournil.dialogue",
+    "condition": { "type": "quete", "quete": "pas-de-fumee-sans-four", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "compagnon-du-tour-grand-fournil",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "grand-fournil.pataugeoire",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-grand-fournil.dialogue",
+    "condition": { "type": "quete", "quete": "pas-de-fumee-sans-four", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "compagnon-pret",
+    "nom": "Le Compagnon du Tour",
+    "titre": "attend quelqu'un",
+    "carte": "grand-fournil.four-tout-premier",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "ambiance",
+    "dialogue": "compagnon-pret.dialogue",
+    "condition": { "type": "quete", "quete": "pas-de-fumee-sans-four", "etat": "encours", "etape": "e5" }
+  },
+  {
+    "id": "cendrine-rillon",
+    "nom": "Cendrine Rillon",
+    "titre": "invitée au bal, au début",
+    "carte": "grand-fournil.cendrillonniere",
+    "dessin": {
+      "classe": "legumancien",
+      "sexe": "f",
+      "peau": "#E3BC94",
+      "cheveux": "#2B2019",
+      "tenue": [
+        { "forme": "toque", "couleurs": ["#F4F1EA", "#FF9A2E"] },
+        { "forme": "tablier", "couleurs": ["#FF9A2E", "#F0D9B0"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "cendrine-rillon.dialogue"
+  },
+  {
+    "id": "alex-press",
+    "nom": "Alex Press",
+    "titre": "abonné au 7 h 12",
+    "carte": "grand-fournil.train-train",
+    "dessin": {
+      "classe": "pateladin",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "toque", "couleurs": ["#F0D9B0", "#A9502F"] },
+        { "forme": "tablier", "couleurs": ["#A9502F", "#F4F1EA"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "alex-press.dialogue"
+  },
+  {
+    "id": "multiprise",
+    "nom": "Une multiprise",
+    "titre": "vingt-sept trous",
+    "carte": "grand-fournil.courant-qui-passe",
+    "dessin": { "id": "neon-relais" },
+    "role": "ambiance",
+    "dialogue": "multiprise.dialogue",
+    "condition": { "type": "quete", "quete": "etre-au-courant", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "brique-refractaire-et-fiere",
+    "nom": "La Brique réfractaire",
+    "titre": "contre",
+    "carte": "grand-fournil.cendrillonniere",
+    "dessin": { "id": "brique-refractaire" },
+    "role": "ambiance",
+    "dialogue": "brique-refractaire-et-fiere.dialogue",
+    "condition": {
+      "type": "et",
+      "conditions": [
+        { "type": "non", "condition": { "type": "quete", "quete": "un-discours-bien-cuit", "etat": "encours", "etape": "e2" } },
+        { "type": "non", "condition": { "type": "quete", "quete": "un-discours-bien-cuit", "etat": "faite" } }
+      ]
+    }
+  },
+  {
+    "id": "brique-au-premier-rang",
+    "nom": "La Brique réfractaire",
+    "titre": "pour, sous réserve",
+    "carte": "grand-fournil.mie-temps",
+    "dessin": { "id": "brique-refractaire" },
+    "role": "ambiance",
+    "dialogue": "brique-au-premier-rang.dialogue",
+    "condition": { "type": "quete", "quete": "un-discours-bien-cuit", "etat": "faite" }
+  },
+  {
+    "id": "boule-doree",
+    "nom": "Une boule dorée",
+    "titre": "ne pas déranger",
+    "carte": "grand-fournil.cendrillonniere",
+    "dessin": { "id": "salamande" },
+    "role": "ambiance",
+    "dialogue": "boule-doree.dialogue",
+    "condition": { "type": "quete", "quete": "la-belle-au-four-dormant", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "mere-fournil-a-table",
+    "nom": "Mère Fournil",
+    "titre": "assise",
+    "carte": "grand-fournil.mie-temps",
+    "dessin": { "id": "mere-fournil" },
+    "role": "ambiance",
+    "dialogue": "mere-fournil-a-table.dialogue",
+    "condition": { "type": "quete", "quete": "pas-de-fumee-sans-four", "etat": "faite" }
+  },
+  {
+    "id": "compagnon-arrive",
+    "nom": "Le Compagnon du Tour",
+    "titre": "arrivé",
+    "carte": "grand-fournil.mie-temps",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "ambiance",
+    "dialogue": "compagnon-arrive.dialogue",
+    "condition": { "type": "quete", "quete": "pas-de-fumee-sans-four", "etat": "faite" }
+  },
+  {
+    "id": "metrognome-en-retard",
+    "nom": "Le Métrognome",
+    "titre": "en retard",
+    "carte": "grand-fournil.mie-temps",
+    "dessin": { "id": "metrognome" },
+    "role": "ambiance",
+    "dialogue": "metrognome-en-retard.dialogue",
+    "condition": { "type": "quete", "quete": "pas-de-fumee-sans-four", "etat": "faite" }
+  },
+  {
+    "id": "petit-neon",
+    "nom": "Un tout petit néon",
+    "titre": "à la fenêtre",
+    "carte": "grand-fournil.mie-temps",
+    "dessin": { "id": "neon-relais" },
+    "role": "ambiance",
+    "dialogue": "petit-neon.dialogue",
+    "condition": { "type": "quete", "quete": "pas-de-fumee-sans-four", "etat": "faite" }
+  },
+  {
+    "id": "grande-tablee",
+    "nom": "La grande tablée",
+    "titre": "il en vient encore",
+    "carte": "grand-fournil.mie-temps",
+    "dessin": { "id": "causse-toujours" },
+    "role": "ambiance",
+    "dialogue": "grande-tablee.dialogue",
+    "condition": { "type": "quete", "quete": "pas-de-fumee-sans-four", "etat": "faite" }
+  }
+]

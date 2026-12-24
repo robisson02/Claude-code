@@ -1,0 +1,31 @@
+[
+  {
+    "id": "grand-fournil.etal",
+    "nom": "L'étal de Madeleine",
+    "articles": [
+      { "objet": "pain-forteresse" },
+      { "objet": "pain-du-bout-du-monde" },
+      { "objet": "creme-de-la-creme" },
+      { "objet": "retour-au-four" },
+      { "objet": "pain-tagruel" },
+      { "objet": "soupe-de-midi-a-quatorze-heures" },
+      { "objet": "daube-du-premier-jour" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "ebauche-de-cle" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "grand-fournil.guichet",
+    "nom": "Le guichet de Minute-Papillon",
+    "articles": [{ "objet": "cle-a-remonter-le-temps" }],
+    "rachete": ["ressource"]
+  },
+  {
+    "id": "grand-fournil.chez-ampere-noel",
+    "nom": "Le guichet d'Ampère Noël",
+    "articles": [{ "objet": "cle-de-contact" }],
+    "rachete": ["ressource"]
+  }
+]

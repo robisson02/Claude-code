@@ -1,0 +1,115 @@
+[
+  {
+    "id": "grand-fournil.liberee",
+    "nom": "Cette fois, il y a le feu",
+    "categorie": "monde",
+    "texte": "Libère la zone « Le Grand Fournil ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "grand-fournil" }
+  },
+  {
+    "id": "grand-fournil.bestiaire",
+    "nom": "Toute la fournée des fous",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « Le Grand Fournil », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": [
+        "brioche-stressee",
+        "baguette-magique",
+        "four-mi",
+        "tapi-roulant",
+        "minute-rit",
+        "petrinfernal",
+        "metrognome",
+        "ele-clair"
+      ]
+    }
+  },
+  {
+    "id": "grand-fournil.defi-1",
+    "nom": "Le sens du rythme",
+    "categorie": "donjon",
+    "texte": "Vaincre sans blesser un seul monstre sur le tac.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "salle-des-cadences", "defi": "le-sens-du-rythme" }
+  },
+  {
+    "id": "grand-fournil.defi-2",
+    "nom": "Arrêt du balancier",
+    "categorie": "donjon",
+    "texte": "Bloquer le balancier deux fois dans le même combat.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "salle-des-cadences", "defi": "arret-du-balancier" }
+  },
+  {
+    "id": "grand-fournil.defi-3",
+    "nom": "Tous au four",
+    "categorie": "donjon",
+    "texte": "Rallumer tous les fours de la salle avant de le vaincre.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "salle-des-cadences", "defi": "tous-au-four" }
+  },
+  {
+    "id": "grand-fournil.defi-4",
+    "nom": "Faire sauter les plombs",
+    "categorie": "donjon",
+    "texte": "Grille les trois premiers néons-relais avec des sorts Éclair, et rien d'autre.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "nid-d-orage", "defi": "faire-sauter-les-plombs" }
+  },
+  {
+    "id": "grand-fournil.defi-5",
+    "nom": "Le dragon au régime",
+    "categorie": "donjon",
+    "texte": "Rapporte les trois étincelles sans que le dragon en avale une seule.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "nid-d-orage", "defi": "le-dragon-au-regime" }
+  },
+  {
+    "id": "grand-fournil.defi-6",
+    "nom": "On ne passe pas",
+    "categorie": "donjon",
+    "texte": "Arrête le dragon deux fois en te postant sur le foyer.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "nid-d-orage", "defi": "on-ne-passe-pas" }
+  },
+  {
+    "id": "grand-fournil.cartes",
+    "nom": "Tour de four",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « Le Grand Fournil ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "grand-fournil.allee-des-petits-fours",
+        "grand-fournil.mie-temps",
+        "grand-fournil.train-train",
+        "grand-fournil.chambre-de-pousse-toi",
+        "grand-fournil.pataugeoire",
+        "grand-fournil.cendrillonniere",
+        "grand-fournil.courant-qui-passe",
+        "grand-fournil.pas-cadence",
+        "grand-fournil.four-tout-premier"
+      ]
+    }
+  },
+  {
+    "id": "grand-fournil.panoplie",
+    "nom": "Au four et au moulin",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Four et du Moulin.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-four-et-moulin" }
+  },
+  {
+    "id": "grand-fournil.chapitre",
+    "nom": "Le mot de la faim",
+    "categorie": "quete",
+    "texte": "Termine « Pas de fumée sans four ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "pas-de-fumee-sans-four" }
+  }
+]

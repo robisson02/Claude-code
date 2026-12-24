@@ -1,0 +1,520 @@
+[
+  {
+    "id": "nerf-en-pelote",
+    "nom": "Nerf en pelote",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 197,
+    "prix": 610,
+    "texte": "On en tricote des pulls, pour les gens qui ont toujours quelque chose sur le feu. Ça gratte.",
+    "icone": { "forme": "laine", "couleurs": ["#D98A3A", "#F7DFA8"] }
+  },
+  {
+    "id": "poudre-de-perlimpinpain",
+    "nom": "Poudre de perlimpinpain",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 197,
+    "prix": 610,
+    "texte": "Un peu de farine, et un très beau geste. C'est le geste qui coûte cher.",
+    "icone": { "forme": "poudre-etoile", "couleurs": ["#F2D58A", "#FFF6DC"] }
+  },
+  {
+    "id": "four-millement",
+    "nom": "Four-millement",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 197,
+    "prix": 610,
+    "texte": "Ça commence dans le pied. À deux cents degrés, on finit par se lever.",
+    "icone": { "forme": "braise", "couleurs": ["#F0742A", "#5A2A1A"] }
+  },
+  {
+    "id": "griffe-antiderapante",
+    "nom": "Griffe antidérapante",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 197,
+    "prix": 610,
+    "texte": "Elle accroche à tout. D'ailleurs, essaie donc de la reposer.",
+    "icone": { "forme": "griffe", "couleurs": ["#2B2B2E", "#FF9A2E"] }
+  },
+  {
+    "id": "ressort-comique",
+    "nom": "Ressort comique",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 197,
+    "prix": 610,
+    "texte": "On appuie, il repart. Toujours au même endroit, et chaque fois, on rit.",
+    "icone": { "forme": "ressort", "couleurs": ["#C7CDD1", "#C8432B"] }
+  },
+  {
+    "id": "pate-a-retordre",
+    "nom": "Pâte à retordre",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 200,
+    "prix": 1870,
+    "texte": "Elle en donne à tout le monde. Personne n'a jamais réussi à lui en rendre.",
+    "icone": { "forme": "pate-crue", "couleurs": ["#F0E2C4", "#B5713A"] }
+  },
+  {
+    "id": "demi-mesure",
+    "nom": "Demi-mesure",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 200,
+    "prix": 3700,
+    "texte": "Il n'en prenait jamais. Il les gardait toutes au fond de sa poche.",
+    "icone": { "forme": "lingot", "couleurs": ["#C9A24A", "#6E4A2C"] }
+  },
+  {
+    "id": "coup-de-jus",
+    "nom": "Coup de jus",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 200,
+    "prix": 3700,
+    "texte": "Pressé du matin. À servir très frais, dans un verre en caoutchouc.",
+    "icone": { "forme": "neon", "couleurs": ["#EAF6FF", "#BFD7FF"] }
+  },
+  {
+    "id": "sarrasin-bouscule",
+    "nom": "Sarrasin bousculé",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 194,
+    "prix": 300,
+    "texte": "Demande pardon avant de le moudre. Il a déjà eu une journée difficile.",
+    "icone": { "forme": "graines", "couleurs": ["#3A3230", "#E9DCC0"] }
+  },
+  {
+    "id": "fagot-des-grands-jours",
+    "nom": "Fagot des grands jours",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 196,
+    "prix": 300,
+    "texte": "On le garde pour une grande occasion. Il en a déjà raté douze.",
+    "icone": { "forme": "branche", "couleurs": ["#8A5E3A", "#D9B27A"] }
+  },
+  {
+    "id": "brique-convaincue",
+    "nom": "Brique convaincue",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 199,
+    "prix": 310,
+    "texte": "Elle a dit non pendant mille ans. Il suffisait d'être de son avis.",
+    "icone": { "forme": "argile", "couleurs": ["#C98A5A", "#F0D9B0"] }
+  },
+  {
+    "id": "cle-a-remonter-le-temps",
+    "nom": "Clé à remonter le temps",
+    "type": "cle",
+    "niveau": 199,
+    "prix": 3100,
+    "texte": "Trois tours à gauche, et on a de nouveau le temps. Pas beaucoup. Assez.",
+    "icone": { "forme": "cle", "couleurs": ["#FF9A2E", "#2B120C"] }
+  },
+  {
+    "id": "cle-de-contact",
+    "nom": "Clé de contact",
+    "type": "cle",
+    "niveau": 199,
+    "prix": 3100,
+    "texte": "Un trou, un cran, et rien ne se passe. Il faut être deux à la tenir.",
+    "icone": { "forme": "cle", "couleurs": ["#FF9A2E", "#2B120C"] }
+  },
+  {
+    "id": "toque-haute-fournee",
+    "nom": "Toque haute-fournée",
+    "type": "equipement",
+    "niveau": 199,
+    "prix": 12300,
+    "texte": "Elle monte si haut qu'au sommet, il fait déjà bon.",
+    "icone": { "forme": "toque", "couleurs": ["#A9502F", "#F0D9B0"], "ornement": "epi" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "toutes": [15, 23], "victuailles": [191, 293], "levure": [19, 29] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-four-et-moulin",
+      "apparence": { "forme": "toque", "couleurs": ["#A9502F", "#F0D9B0"], "ornement": "epi" }
+    }
+  },
+  {
+    "id": "tablier-de-premiere-fournee",
+    "nom": "Tablier de première fournée",
+    "type": "equipement",
+    "niveau": 200,
+    "prix": 12400,
+    "texte": "Les taches ont mille ans. On les montre aux invités.",
+    "icone": { "forme": "tablier", "couleurs": ["#A9502F", "#F0D9B0"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "toutes": [15, 24], "victuailles": [384, 588] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-four-et-moulin",
+      "apparence": { "forme": "tablier", "couleurs": ["#A9502F", "#F0D9B0"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "le-grain-a-moudre",
+    "nom": "Le Grain à moudre",
+    "type": "equipement",
+    "niveau": 198,
+    "prix": 12200,
+    "texte": "Pour ceux qui en ont toujours un à ajouter. À force, ça fait de la farine.",
+    "icone": { "forme": "collier", "couleurs": ["#A9502F", "#F0D9B0"], "ornement": "epi" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "toutes": [15, 23], "victuailles": [190, 291], "coupDeMaitre": [5, 7] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-four-et-moulin"
+    }
+  },
+  {
+    "id": "anneau-de-fumee",
+    "nom": "Anneau de fumée",
+    "type": "equipement",
+    "niveau": 196,
+    "prix": 12000,
+    "texte": "Pas de fumée sans doigt.",
+    "icone": { "forme": "anneau", "couleurs": ["#A9502F", "#F0D9B0"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "toutes": [23, 35], "victuailles": [188, 288] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-four-et-moulin"
+    }
+  },
+  {
+    "id": "ceinture-de-feu",
+    "nom": "Ceinture de feu",
+    "type": "equipement",
+    "niveau": 195,
+    "prix": 11900,
+    "texte": "Un cran de moins avant le repas. On te préviendra quand ce sera le dernier.",
+    "icone": { "forme": "ceinture", "couleurs": ["#A9502F", "#F0D9B0"], "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "toutes": [15, 23], "victuailles": [187, 287], "rideau": [12, 19] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-four-et-moulin",
+      "apparence": { "forme": "ceinture", "couleurs": ["#A9502F", "#F0D9B0"], "ornement": "medaillon" }
+    }
+  },
+  {
+    "id": "sabots-pieds-dans-le-plat",
+    "nom": "Sabots pieds-dans-le-plat",
+    "type": "equipement",
+    "niveau": 194,
+    "prix": 11800,
+    "texte": "Tu entres, tout le monde se tait. Il y a de la sauce jusqu'au plafond.",
+    "icone": { "forme": "sabots", "couleurs": ["#A9502F", "#F0D9B0"], "motif": "carreaux" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "toutes": [9, 14], "victuailles": [111, 171], "fauxFuyant": [7, 11], "pas": [1, 1] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-four-et-moulin",
+      "apparence": { "forme": "sabots", "couleurs": ["#A9502F", "#F0D9B0"], "motif": "carreaux" }
+    }
+  },
+  {
+    "id": "bonnet-du-tic",
+    "nom": "Bonnet du Tic",
+    "type": "equipement",
+    "niveau": 196,
+    "prix": 18100,
+    "texte": "Il sonne à chaque pas. Tu n'es plus jamais en retard sans qu'on t'entende.",
+    "icone": { "forme": "bonnet", "couleurs": ["#6E4A2C", "#C9A24A"], "ornement": "grelot" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "E": [82, 126], "ouverture": [205, 315], "levure": [21, 31] },
+      "qualite": "boss",
+      "panoplie": "panoplie-derniere-minute",
+      "apparence": { "forme": "bonnet", "couleurs": ["#6E4A2C", "#C9A24A"], "ornement": "grelot" }
+    }
+  },
+  {
+    "id": "gilet-du-tac",
+    "nom": "Gilet du Tac",
+    "type": "equipement",
+    "niveau": 196,
+    "prix": 18100,
+    "texte": "Il se ferme juste après le bonnet. Dans l'autre sens, il se vexe.",
+    "icone": { "forme": "gilet", "couleurs": ["#6E4A2C", "#C9A24A"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "E": [82, 126], "ouverture": [205, 315], "victuailles": [205, 315] },
+      "qualite": "boss",
+      "panoplie": "panoplie-derniere-minute",
+      "apparence": { "forme": "gilet", "couleurs": ["#6E4A2C", "#C9A24A"], "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "medaille-du-toc",
+    "nom": "Médaille du Toc",
+    "type": "equipement",
+    "niveau": 196,
+    "prix": 18100,
+    "texte": "Elle est fausse. Mais à la seconde près.",
+    "icone": { "forme": "medaille", "couleurs": ["#6E4A2C", "#C9A24A"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "E": [48, 74], "ouverture": [121, 185], "coupDeMaitre": [3, 5], "cm": [1, 1] },
+      "qualite": "boss",
+      "panoplie": "panoplie-derniere-minute"
+    }
+  },
+  {
+    "id": "fouet-a-trois-temps",
+    "nom": "Fouet à trois temps",
+    "type": "equipement",
+    "niveau": 196,
+    "prix": 18100,
+    "texte": "Une, deux, trois. Une, deux, trois. Les blancs montent, et ils valsent.",
+    "icone": { "forme": "fouet", "couleurs": ["#6E4A2C", "#C9A24A"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "E": [123, 189], "ouverture": [205, 315] },
+      "qualite": "boss",
+      "panoplie": "panoplie-derniere-minute",
+      "apparence": { "forme": "fouet", "couleurs": ["#6E4A2C", "#C9A24A"] },
+      "outil": {
+        "famille": "fouet",
+        "attaque": {
+          "id": "fouet-a-trois-temps.battre-la-mesure",
+          "nom": "Battre la mesure",
+          "emplacement": 0,
+          "niveau": 196,
+          "element": "E",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "croix", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "E", "puissance": 1.8 }],
+          "texte": "En neige, de préférence."
+        }
+      }
+    }
+  },
+  {
+    "id": "toque-coup-de-tonnerre",
+    "nom": "Toque coup-de-tonnerre",
+    "type": "equipement",
+    "niveau": 200,
+    "prix": 18700,
+    "texte": "L'idée arrive d'abord. Le bruit, un peu après.",
+    "icone": { "forme": "chapeau", "couleurs": ["#EAF6FF", "#3A4F8C"], "ornement": "epingle" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "C": [84, 128], "levure": [42, 64] },
+      "qualite": "boss",
+      "panoplie": "panoplie-eclair-de-genie",
+      "apparence": { "forme": "chapeau", "couleurs": ["#EAF6FF", "#3A4F8C"], "ornement": "epingle" }
+    }
+  },
+  {
+    "id": "tablier-paratonnerre",
+    "nom": "Tablier paratonnerre",
+    "type": "equipement",
+    "niveau": 200,
+    "prix": 18700,
+    "texte": "Il attire tous les éclairs de la table. Surtout ceux au café.",
+    "icone": { "forme": "plastron", "couleurs": ["#EAF6FF", "#3A4F8C"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "C": [84, 128], "levure": [21, 32], "victuailles": [209, 321] },
+      "qualite": "boss",
+      "panoplie": "panoplie-eclair-de-genie",
+      "apparence": { "forme": "plastron", "couleurs": ["#EAF6FF", "#3A4F8C"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "l-idee-lumineuse",
+    "nom": "L'Idée lumineuse",
+    "type": "equipement",
+    "niveau": 200,
+    "prix": 18700,
+    "texte": "Elle s'allume toute seule, en général dans le bain.",
+    "icone": { "forme": "broche", "couleurs": ["#EAF6FF", "#3A4F8C"], "motif": "etoiles" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "C": [50, 77], "levure": [12, 19], "coupDeMaitre": [3, 5], "cm": [1, 1] },
+      "qualite": "boss",
+      "panoplie": "panoplie-eclair-de-genie"
+    }
+  },
+  {
+    "id": "rouleau-de-tonnerre",
+    "nom": "Rouleau de tonnerre",
+    "type": "equipement",
+    "niveau": 200,
+    "prix": 18700,
+    "texte": "Il gronde, il roule, et la pâte se couche avant même qu'on la touche.",
+    "icone": { "forme": "rouleau", "couleurs": ["#EAF6FF", "#3A4F8C"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "C": [126, 193], "levure": [21, 32] },
+      "qualite": "boss",
+      "panoplie": "panoplie-eclair-de-genie",
+      "apparence": { "forme": "rouleau", "couleurs": ["#EAF6FF", "#3A4F8C"] },
+      "outil": {
+        "famille": "rouleau",
+        "attaque": {
+          "id": "rouleau-de-tonnerre.coup-de-foudre",
+          "nom": "Coup de foudre",
+          "emplacement": 0,
+          "niveau": 200,
+          "element": "C",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "travers", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "C", "puissance": 2 }],
+          "texte": "Ça ne s'explique pas. Ça s'étale."
+        }
+      }
+    }
+  },
+  {
+    "id": "salamande",
+    "nom": "Salamande",
+    "type": "equipement",
+    "niveau": 196,
+    "prix": 9000,
+    "texte": "Elle dort sur ton épaule. Il ne faut ni courir, ni éternuer, ni avoir froid : elle s'occupe du dernier.",
+    "icone": { "forme": "mascotte", "couleurs": ["#FF9A2E", "#A9502F"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "levure": [32, 49], "victuailles": [160, 245] },
+      "qualite": "soigne",
+      "mascotte": { "dessin": "salamande" }
+    }
+  },
+  {
+    "id": "mouchoir-de-madeleine",
+    "nom": "Mouchoir de Madeleine",
+    "texte": "Lavé toutes les semaines, plié en quatre, jamais servi. On n'osait pas.",
+    "type": "quete",
+    "niveau": 194,
+    "prix": 0,
+    "icone": { "forme": "tissu", "couleurs": ["#F6EFE2", "#C46A7A"] }
+  },
+  {
+    "id": "pain-tagruel",
+    "nom": "Pain-tagruel",
+    "texte": "Pour une personne. Enfin, pour six. Enfin, appelle du monde.",
+    "type": "consommable",
+    "niveau": 194,
+    "prix": 360,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#FF9A2E", "#F0D9B0"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 303 }], "parCombat": 3 }
+  },
+  {
+    "id": "soupe-de-midi-a-quatorze-heures",
+    "nom": "Soupe de midi à quatorze heures",
+    "texte": "On la cherche partout. Elle était devant toi, et elle a refroidi.",
+    "type": "consommable",
+    "niveau": 196,
+    "prix": 600,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#FF9A2E", "#F0D9B0"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 1256 }] }
+  },
+  {
+    "id": "daube-du-premier-jour",
+    "nom": "Daube du premier jour",
+    "texte": "Mise au feu hier soir. Elle se lève avec le soleil.",
+    "type": "consommable",
+    "niveau": 198,
+    "prix": 1220,
+    "icone": { "forme": "tarte", "couleurs": ["#FF9A2E", "#F0D9B0"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "levure", "valeur": 20, "minutes": 12 }] }
+  },
+  {
+    "id": "sabots-de-verre",
+    "nom": "Sabots de verre",
+    "type": "equipement",
+    "niveau": 195,
+    "prix": 9000,
+    "texte": "À minuit, ils redeviennent des verres. À pied.",
+    "icone": { "forme": "souliers", "couleurs": ["#FF9A2E", "#F0D9B0"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "E": [68, 104], "fauxFuyant": [23, 35] },
+      "qualite": "soigne",
+      "apparence": { "forme": "souliers", "couleurs": ["#FF9A2E", "#F0D9B0"] }
+    }
+  },
+  {
+    "id": "pelle-aux-volontaires",
+    "nom": "Pelle aux volontaires",
+    "type": "equipement",
+    "niveau": 197,
+    "prix": 9100,
+    "texte": "Quand on la montre, tout le monde recule d'un pas. Sauf toi.",
+    "icone": { "forme": "pelle", "couleurs": ["#FF9A2E", "#F0D9B0"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "F": [103, 158], "victuailles": [172, 263] },
+      "qualite": "soigne",
+      "apparence": { "forme": "pelle", "couleurs": ["#FF9A2E", "#F0D9B0"] },
+      "outil": {
+        "famille": "pelle-a-enfourner",
+        "attaque": {
+          "id": "pelle-aux-volontaires.coup-de-pelle",
+          "nom": "Coup de pelle",
+          "emplacement": 0,
+          "niveau": 197,
+          "element": "F",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "F", "puissance": 2.05 }, { "type": "pousse", "cases": 1 }],
+          "texte": "On glisse, on soulève, et au four."
+        }
+      }
+    }
+  },
+  {
+    "id": "feve-de-la-couronne",
+    "nom": "Fève de la Couronne",
+    "type": "equipement",
+    "niveau": 200,
+    "prix": 0,
+    "texte": "La toute première fève, de la toute première galette. Celui qui la trouve est roi pour la journée, et fait la vaisselle.",
+    "icone": { "forme": "feve", "couleurs": ["#E8B93A", "#C0392B", "#FFF3C4"] },
+    "equipement": {
+      "emplacement": "feve",
+      "stats": { "toutes": [18, 28], "victuailles": [152, 232], "levure": [15, 23], "cm": [1, 1], "pas": [1, 1] },
+      "qualite": "feve"
+    }
+  }
+]

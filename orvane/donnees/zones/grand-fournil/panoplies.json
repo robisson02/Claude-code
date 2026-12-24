@@ -1,0 +1,36 @@
+[
+  {
+    "id": "panoplie-four-et-moulin",
+    "nom": "Panoplie du Four et du Moulin",
+    "niveau": 200,
+    "pieces": [
+      "toque-haute-fournee",
+      "tablier-de-premiere-fournee",
+      "le-grain-a-moudre",
+      "anneau-de-fumee",
+      "ceinture-de-feu",
+      "sabots-pieds-dans-le-plat"
+    ],
+    "bonus": {
+      "2": { "toutes": 6, "victuailles": 74 },
+      "3": { "toutes": 12, "victuailles": 149 },
+      "4": { "toutes": 18, "victuailles": 222 },
+      "5": { "toutes": 24, "victuailles": 296 },
+      "6": { "toutes": 29, "victuailles": 371, "pas": 1 }
+    }
+  },
+  {
+    "id": "panoplie-derniere-minute",
+    "nom": "Panoplie de la Dernière minute",
+    "niveau": 196,
+    "pieces": ["bonnet-du-tic", "gilet-du-tac", "medaille-du-toc", "fouet-a-trois-temps"],
+    "bonus": { "2": { "E": 29, "ouverture": 72 }, "3": { "E": 57, "ouverture": 143 }, "4": { "E": 86, "ouverture": 215, "cm": 1 } }
+  },
+  {
+    "id": "panoplie-eclair-de-genie",
+    "nom": "Panoplie de l'Éclair de génie",
+    "niveau": 200,
+    "pieces": ["toque-coup-de-tonnerre", "tablier-paratonnerre", "l-idee-lumineuse", "rouleau-de-tonnerre"],
+    "bonus": { "2": { "C": 30, "levure": 7 }, "3": { "C": 59, "levure": 15 }, "4": { "C": 89, "levure": 22, "cm": 1 } }
+  }
+]

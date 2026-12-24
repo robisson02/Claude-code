@@ -1,0 +1,283 @@
+[
+  {
+    "id": "metrognome",
+    "nom": "Le Métrognome",
+    "zone": "grand-fournil",
+    "niveaux": [196, 196],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "horloge",
+    "multiplicateurs": { "victuailles": 12, "degats": 2.6 },
+    "cm": 9,
+    "pas": 3,
+    "ouverture": 1.2,
+    "rideau": 1.2,
+    "fauxFuyant": 1,
+    "conservation": { "S": 15, "F": -10 },
+    "sorts": [
+      {
+        "id": "metrognome.coup-de-baguette",
+        "nom": "Coup de baguette",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 2, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1 }],
+        "texte": "Une baguette de chef d'orchestre. Celle du boulanger, au moins, il en serait resté un bout.",
+        "icone": "cri"
+      },
+      {
+        "id": "metrognome.plus-vite-que-ca",
+        "nom": "Plus vite que ça !",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 6, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.8 }, { "type": "retire", "quoi": "cm", "n": 1 }],
+        "texte": "Il te presse de loin : tu perds 1 CM à ton prochain tour. Il appelle ça « encourager ».",
+        "icone": "cri"
+      },
+      {
+        "id": "metrognome.fausse-note",
+        "nom": "Fausse note",
+        "niveau": 1,
+        "element": "S",
+        "cm": 2,
+        "rayon": { "min": 1, "max": 5, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 2,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.4 }, { "type": "pousse", "cases": 1 }],
+        "texte": "Un couac si franc que tu recules d'une case, même si tu retenais le balancier.",
+        "priorite": 1.5,
+        "icone": "cri"
+      }
+    ],
+    "butin": [
+      { "objet": "demi-mesure", "taux": 100, "n": [2, 3] },
+      { "objet": "bonnet-du-tic", "taux": 12 },
+      { "objet": "gilet-du-tac", "taux": 12 },
+      { "objet": "medaille-du-toc", "taux": 12 },
+      { "objet": "fouet-a-trois-temps", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "metrognome",
+    "taille": 2.6,
+    "repliques": [
+      "Et un, et deux, et tu traînes !",
+      "Le silence aussi, ça se joue en mesure.",
+      "En retard ? Moi ? Retire ça. Vite."
+    ],
+    "texte": "Un gnome haut comme trois pommes, sur un métronome haut comme trois étages. Il n'a jamais été en retard de sa vie, et on ne l'a jamais invité nulle part.",
+    "mecanique": "metrognome",
+    "titre": "Petit chef d'orchestre",
+    "affiche": "metrognome",
+    "gardes": [{ "monstre": "minute-rit", "n": [0, 1, 1, 2] }, { "monstre": "brioche-stressee", "n": [0, 0, 1, 2] }],
+    "phases": [
+      {
+        "nom": "Et un, et deux",
+        "annonce": "Le balancier se met à battre, et tes pieds suivent tout seuls.",
+        "texte": "Ton premier sort tombe sur le tic : ses dégâts comptent double. Le deuxième tombe sur le tac : moitié moins. Et ainsi de suite. « Taper du pied » (1 CM) laisse passer le tac."
+      },
+      {
+        "nom": "À contretemps",
+        "annonce": "Il remonte son ressort à l'envers, et il rit en mesure !",
+        "texte": "Maintenant, ton tour commence sur le tac. Ouvre avec un sort d'aide, ou tape du pied, et garde ton gros coup pour le tic. Le balancier passe aussi plus souvent."
+      }
+    ],
+    "conseils": [
+      "Le tic est fait pour frapper, le tac pour aider : un soin, un bouclier ou un bond y valent autant qu'ailleurs. Rien à jouer ? Tape du pied, 1 CM.",
+      "Le balancier balaie les cases rouges une manche après. Écarte-toi, ou retiens-le (2 CM) sur la rangée du milieu : seul, un artisan suffit ; à deux ou trois, il en faut deux ; à quatre, trois. Coincé, il ne fait plus que tic pendant deux manches.",
+      "Rallume un four pour 2 CM, juste à côté, ou de loin avec un sort Flambée. Finis ton tour dans sa chaleur : tu reprends des Victuailles."
+    ],
+    "defis": [
+      {
+        "id": "le-sens-du-rythme",
+        "nom": "Le sens du rythme",
+        "texte": "Vaincre sans blesser un seul monstre sur le tac.",
+        "condition": { "type": "mecanique", "cle": "sens-du-rythme" }
+      },
+      {
+        "id": "arret-du-balancier",
+        "nom": "Arrêt du balancier",
+        "texte": "Bloquer le balancier deux fois dans le même combat.",
+        "condition": { "type": "mecanique", "cle": "deux-blocages" }
+      },
+      {
+        "id": "tous-au-four",
+        "nom": "Tous au four",
+        "texte": "Rallumer tous les fours de la salle avant de le vaincre.",
+        "condition": { "type": "mecanique", "cle": "tous-les-fours" }
+      }
+    ]
+  },
+  {
+    "id": "ele-clair",
+    "nom": "L'Élé-Clair",
+    "zone": "grand-fournil",
+    "niveaux": [200, 200],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "dragon",
+    "multiplicateurs": { "victuailles": 11, "degats": 1.75 },
+    "cm": 9,
+    "pas": 4,
+    "ouverture": 0.8,
+    "rideau": 1,
+    "fauxFuyant": 0.5,
+    "conservation": { "C": 0, "T": -10 },
+    "sorts": [
+      {
+        "id": "ele-clair.coup-de-jus",
+        "nom": "Coup de jus",
+        "niveau": 1,
+        "element": "C",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 2, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1 }],
+        "texte": "Il te serre la main avec un fil dénudé. Tes cheveux applaudissent.",
+        "icone": "etincelle"
+      },
+      {
+        "id": "ele-clair.vente-eclair",
+        "nom": "Vente éclair",
+        "niveau": 1,
+        "element": "C",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 6, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.8 }],
+        "texte": "Tout doit disparaître, à commencer par toi.",
+        "icone": "etincelle"
+      },
+      {
+        "id": "ele-clair.plein-les-yeux",
+        "nom": "Plein les yeux",
+        "niveau": 1,
+        "element": "C",
+        "cm": 2,
+        "rayon": { "min": 0, "max": 0, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "soi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 3,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "rond", "taille": 2, "tailleMin": 1 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.5 }, { "type": "pousse", "cases": 1 }],
+        "texte": "Il allume toutes ses ailes d'un coup. Tu recules d'une case, une main sur les yeux.",
+        "priorite": 1.5,
+        "icone": "regard"
+      }
+    ],
+    "butin": [
+      { "objet": "coup-de-jus", "taux": 100, "n": [2, 3] },
+      { "objet": "toque-coup-de-tonnerre", "taux": 12 },
+      { "objet": "tablier-paratonnerre", "taux": 12 },
+      { "objet": "l-idee-lumineuse", "taux": 12 },
+      { "objet": "rouleau-de-tonnerre", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "ele-clair",
+    "taille": 3,
+    "repliques": ["Bzzzt.", "Bzzt ? Bzzt. (Il a l'air sûr de lui.)", "Krrr… clic. Krrr… clic."],
+    "texte": "Un dragon de néons, long comme une rue, ouvert jour et nuit. Il a volé l'Éclair aux artisans pour ne plus jamais dormir dans le noir : au fond, il a un peu peur.",
+    "mecanique": "ele-clair",
+    "titre": "Le Grand Court-Jus",
+    "affiche": "ele-clair",
+    "gardes": [{ "monstre": "four-mi", "n": [0, 1, 2, 3] }, { "monstre": "minute-rit", "n": [0, 1, 1, 2] }],
+    "phases": [
+      {
+        "nom": "Haute tension",
+        "annonce": "L'Éclair volé brille dans sa poitrine, et trois néons-relais bourdonnent.",
+        "texte": "Tant qu'un relais tient, le dragon ne prend que la moitié des dégâts, et l'Éclair le soigne. Un sort Éclair grille un relais d'un coup ; avec les autres sorts, il en faut trois. Quitte les cases qui clignotent. Un quart de ses Victuailles en moins, et il lâche l'Éclair."
+      },
+      {
+        "nom": "Reprendre l'Éclair",
+        "annonce": "L'Éclair tombe en trois étincelles, et elles veulent rentrer au four !",
+        "texte": "Passe à côté d'une étincelle pour la prendre, puis marche jusqu'au foyer : 1 Pas de moins par étincelle portée. Le dragon file vers la plus proche. Chaque sort qui le touche lui coupe 1 Pas. S'il en avale une, un relais se rallume, et il la recrache deux manches après."
+      },
+      {
+        "nom": "Court-circuit",
+        "annonce": "Le premier four du monde se rallume, et l'Éclair change de camp !",
+        "texte": "L'Éclair lui fait double dégâts. « Se brancher » est gratuit : une fois par tour, ton prochain sort compte comme de l'Éclair. Toutes les trois manches, il fonce vers le foyer. Un artisan posté dessus l'arrête net, et il perd son tour ; sinon, il se recharge et rallume un relais."
+      }
+    ],
+    "conseils": [
+      "Garde tes sorts Éclair pour les relais, et frappe le dragon avec tout le reste. Pas d'Éclair dans ton grimoire ? Trois coups de n'importe quoi grillent aussi un relais.",
+      "Un sort qui pousse ou qui attire marche aussi sur les étincelles : arrivée sur le foyer, elle y saute toute seule. Seul, prends-en deux d'un coup, quitte à marcher moins vite.",
+      "Quand il vise le foyer, finis ton tour dessus : rien ne t'en pousse, et un seul artisan suffit. Et branche-toi à chaque tour, juste avant ton plus gros sort."
+    ],
+    "defis": [
+      {
+        "id": "faire-sauter-les-plombs",
+        "nom": "Faire sauter les plombs",
+        "texte": "Grille les trois premiers néons-relais avec des sorts Éclair, et rien d'autre.",
+        "condition": { "type": "mecanique", "cle": "trois-plombs" }
+      },
+      {
+        "id": "le-dragon-au-regime",
+        "nom": "Le dragon au régime",
+        "texte": "Rapporte les trois étincelles sans que le dragon en avale une seule.",
+        "condition": { "type": "mecanique", "cle": "aucune-avalee" }
+      },
+      {
+        "id": "on-ne-passe-pas",
+        "nom": "On ne passe pas",
+        "texte": "Arrête le dragon deux fois en te postant sur le foyer.",
+        "condition": { "type": "mecanique", "cle": "deux-barrages" }
+      }
+    ]
+  }
+]

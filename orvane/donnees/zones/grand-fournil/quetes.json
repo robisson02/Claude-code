@@ -1,0 +1,167 @@
+[
+  {
+    "id": "pas-de-fumee-sans-four",
+    "nom": "Pas de fumée sans four",
+    "type": "principale",
+    "zone": "grand-fournil",
+    "niveau": 193,
+    "donneur": "mathusalevain",
+    "prealables": [{ "type": "quete", "quete": "chat-alors", "etat": "faite" }],
+    "resume": "Le premier four du monde est froid. Autour, cent autres font semblant d'être chauds, et tout un peuple enfourne du pain qui ressort cru. En mesure. Plus personne ne se rappelle comment on appelle les gens à dîner.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "À l'Allée des Petits Fours, la porte est une galette de pierre. Elle est fermée depuis si longtemps que tout le monde passe par le trou, à côté. Y poser les cinq Fèves légendaires.",
+        "objectifs": [{ "type": "parler", "pnj": "mere-fournil-grand-fournil" }],
+        "dialogue": "pas-de-fumee-sans-four.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Au Train-Train-Quotidien, trois tapis partent chaque jour pour nulle part. Leur apprendre que c'est dimanche. Puis repêcher celui qui appelle, dans la Pâtaugeoire. Il a l'air enchanté.",
+        "objectifs": [
+          { "type": "visiter", "carte": "grand-fournil.train-train" },
+          { "type": "tuer", "monstre": "tapi-roulant", "n": 3 },
+          { "type": "parler", "pnj": "compagnon-du-tour-grand-fournil" }
+        ],
+        "dialogue": "pas-de-fumee-sans-four.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Au Pas-Cadencé, demander à Minute-Papillon la Clé à remonter le temps. Elle n'est pas pressée. C'est même tout son métier.",
+        "objectifs": [{ "type": "parler", "pnj": "minute-papillon" }],
+        "dialogue": "pas-de-fumee-sans-four.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Traverser la Salle des Cadences et arrêter le Métrognome. Au tic, on frappe fort. Au tac, on aide un ami. C'est lui qui bat la mesure, mais c'est toi qui danses.",
+        "objectifs": [{ "type": "donjon", "donjon": "salle-des-cadences" }]
+      },
+      {
+        "id": "e5",
+        "texte": "Au Four-Tout-Premier, demander une Clé de contact à Ampère Noël. Le Compagnon du Tour est déjà là. Il est venu tout droit. Il ne se l'explique pas.",
+        "objectifs": [{ "type": "parler", "pnj": "ampere-noel" }],
+        "dialogue": "pas-de-fumee-sans-four.e5"
+      },
+      {
+        "id": "e6",
+        "texte": "Descendre au Nid d'Orage. Faire sauter les relais, reprendre l'Éclair à l'Élé-Clair, le rendre au foyer, et rallumer le premier four du monde. Quelqu'un a faim, là-haut.",
+        "objectifs": [{ "type": "donjon", "donjon": "nid-d-orage" }]
+      },
+      {
+        "id": "e7",
+        "texte": "Retourne voir Mathusalevain.",
+        "objectifs": [{ "type": "parler", "pnj": "mathusalevain" }],
+        "dialogue": "pas-de-fumee-sans-four.e7"
+      }
+    ],
+    "recompenses": {
+      "xp": 1325750,
+      "ble": 31050,
+      "choix": [
+        { "objet": "toque-haute-fournee", "n": 1 },
+        { "objet": "le-grain-a-moudre", "n": 1 },
+        { "objet": "sabots-pieds-dans-le-plat", "n": 1 }
+      ]
+    },
+    "chapitre": 27
+  },
+  {
+    "id": "pleurer-comme-une-madeleine",
+    "nom": "Pleurer comme une Madeleine",
+    "type": "secondaire",
+    "zone": "grand-fournil",
+    "niveau": 194,
+    "donneur": "madeleine",
+    "prealables": [],
+    "resume": "Madeleine n'a plus une larme, et sans elles, sa pâte est trop sèche. On a tout essayé : les oignons, les adieux, le caneton sous la pluie. Il faudrait retrouver ce qui la faisait pleurer avant.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Train-Train-Quotidien, retrouver le monsieur au chausson aux pommes. Quarante ans qu'il prend le même tapis, à la même heure, pour le même nulle part.",
+        "objectifs": [{ "type": "parler", "pnj": "alex-press" }],
+        "dialogue": "pleurer-comme-une-madeleine.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Rapporter le mouchoir à Madeleine. Prendre aussi une histoire triste et douze oignons. On ne sait jamais.",
+        "objectifs": [{ "type": "rapporter", "objet": "mouchoir-de-madeleine", "n": 1, "a": "madeleine" }],
+        "dialogue": "pleurer-comme-une-madeleine.e2"
+      }
+    ],
+    "recompenses": { "xp": 361550, "ble": 8450, "objets": [{ "objet": "pain-tagruel", "n": 3 }] }
+  },
+  {
+    "id": "etre-au-courant",
+    "nom": "Être au courant",
+    "type": "secondaire",
+    "zone": "grand-fournil",
+    "niveau": 197,
+    "donneur": "ampere-noel",
+    "prealables": [],
+    "resume": "Ampère Noël cherche d'où vient le courant du Courant-qui-Passe, parce qu'il passe sans jamais dire bonjour. Suis le câble jusqu'au bout sans marcher sur une seule étincelle, et débranche ce que tu trouves.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Courant-qui-Passe, suivre le câble jusqu'au bout, sans marcher sur une seule étincelle. Débrancher ce que tu trouves. Bien lire les étiquettes.",
+        "objectifs": [{ "type": "parler", "pnj": "multiprise" }],
+        "dialogue": "etre-au-courant.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Raconter à Ampère Noël où va le courant, et ce qu'il y avait d'écrit, tout au bout.",
+        "objectifs": [{ "type": "parler", "pnj": "ampere-noel" }],
+        "dialogue": "etre-au-courant.e2"
+      }
+    ],
+    "recompenses": { "xp": 361550, "ble": 8400, "objets": [{ "objet": "soupe-de-midi-a-quatorze-heures", "n": 2 }] }
+  },
+  {
+    "id": "un-discours-bien-cuit",
+    "nom": "Un discours bien cuit",
+    "type": "secondaire",
+    "zone": "grand-fournil",
+    "niveau": 195,
+    "donneur": "honore",
+    "prealables": [],
+    "resume": "Honoré prépare un discours pour le grand jour, et il en est à la page quarante. Trouve-lui un public patient à la Cendrillonnière, et coupe les pages qui brûlent.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "À la Cendrillonnière, inviter la Brique réfractaire à venir écouter. Elle est solide, elle est patiente, et elle est contre.",
+        "objectifs": [{ "type": "parler", "pnj": "brique-refractaire-et-fiere" }],
+        "dialogue": "un-discours-bien-cuit.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "À la Mie-Temps, assister au discours d'Honoré, et couper les pages qui brûlent. Il tient à toutes. La Brique, à aucune.",
+        "objectifs": [{ "type": "parler", "pnj": "honore" }],
+        "dialogue": "un-discours-bien-cuit.e2"
+      }
+    ],
+    "recompenses": { "xp": 361550, "ble": 8450, "objets": [{ "objet": "daube-du-premier-jour", "n": 2 }] }
+  },
+  {
+    "id": "la-belle-au-four-dormant",
+    "nom": "La Belle au four dormant",
+    "type": "secondaire",
+    "zone": "grand-fournil",
+    "niveau": 196,
+    "donneur": "cendrine-rillon",
+    "prealables": [],
+    "resume": "Dans un vieux four de la Cendrillonnière, une petite salamandre dorée aux amandes dort en boule. Le four s'éteint. Il faut le rallumer sans la réveiller : elle rêve qu'elle a chaud.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Trois Minute-Rits se racontent la même blague depuis minuit, et la fin les surprend toujours. Leur demander de rire ailleurs, sans hausser le ton.",
+        "objectifs": [{ "type": "tuer", "monstre": "minute-rit", "n": 3 }]
+      },
+      {
+        "id": "e2",
+        "texte": "À la Cendrillonnière, rallumer le vieux four sans réveiller celle qui dort dedans. Il reste une braise. Au Bayou, quelqu'un t'a montré comment on souffle.",
+        "objectifs": [{ "type": "parler", "pnj": "boule-doree" }],
+        "dialogue": "la-belle-au-four-dormant.e2"
+      }
+    ],
+    "recompenses": { "xp": 361550, "ble": 8450, "objets": [{ "objet": "pain-tagruel", "n": 3 }] }
+  }
+]
