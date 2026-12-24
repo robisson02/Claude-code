@@ -1,0 +1,323 @@
+[
+  {
+    "metier": "moissonneur",
+    "nom": "Tenue Moisson-Neuve",
+    "niveau": 26,
+    "couleurs": ["#D9B24C", "#7C5A34"],
+    "profil": { "T": 4, "victuailles": 3, "remontant": 1 },
+    "ingredients": ["avoine-folle 5", "orge-perlee 5"],
+    "pieces": {
+      "toque": {
+        "nom": "Chapeau de l'Épi-phanie",
+        "forme": "chapeau",
+        "ornement": "epi",
+        "texte": "On tire les rois, et c'est la paille qui fait la couronne."
+      },
+      "tablier": {
+        "nom": "Salopette Sème-le-Trouble",
+        "forme": "salopette",
+        "motif": "epis",
+        "texte": "Une poche pour les graines, une pour les ennuis. Ne pas confondre."
+      },
+      "ceinture": {
+        "nom": "Ceinture Fauche-qui-Peut",
+        "forme": "cordon",
+        "texte": "La bourse est vide. Normal : en ce moment, on est fauchés."
+      },
+      "sabots": {
+        "nom": "Sabots à ta Foin-ture",
+        "forme": "sabots",
+        "texte": "Ils existent en trente-huit, en quarante, et en meule."
+      }
+    }
+  },
+  {
+    "metier": "cueilleur",
+    "nom": "Tenue du Fruit-du-Hasard",
+    "niveau": 28,
+    "couleurs": ["#6FA04A", "#B0402E"],
+    "profil": { "S": 4, "fauxFuyant": 1, "victuailles": 3 },
+    "ingredients": ["persil-frise 5", "thym-du-talus 5"],
+    "pieces": {
+      "toque": {
+        "nom": "Bonnet Haut-comme-Trois-Pommes",
+        "forme": "bonnet",
+        "ornement": "fleur",
+        "texte": "Trois pommes, pas une de plus. La quatrième tombe."
+      },
+      "tablier": {
+        "nom": "Tablier Mi-Figue, Mi-Raisin",
+        "forme": "tablier",
+        "motif": "rayures",
+        "texte": "Content d'un côté, boudeur de l'autre. Pour les jours où l'on hésite."
+      },
+      "ceinture": {
+        "nom": "Ceinture Prends-en de la Graine",
+        "forme": "sacoche",
+        "texte": "Elle montre l'exemple. Et quelques pépins."
+      },
+      "sabots": {
+        "nom": "Souliers Tombe-dans-les-Pommes",
+        "forme": "souliers",
+        "ornement": "ruban",
+        "texte": "Semelles très souples : on tombe d'aussi haut, mais plus doucement."
+      }
+    }
+  },
+  {
+    "metier": "pecheur",
+    "nom": "Tenue Ça-Mord",
+    "niveau": 30,
+    "couleurs": ["#E3B93C", "#3E6E86"],
+    "profil": { "E": 4, "remontant": 1, "victuailles": 3 },
+    "ingredients": ["gardon-frais 5", "ecrevisse-a-reculons 4"],
+    "pieces": {
+      "toque": { "nom": "Suroît-Soleil", "forme": "chapeau", "texte": "Le chapeau qui règne sur la pluie. La cour reste au sec." },
+      "tablier": {
+        "nom": "Ciré-Moi-Fort",
+        "forme": "veste",
+        "ornement": "bouton",
+        "texte": "Par gros temps, c'est le seul qui te prend dans ses bras."
+      },
+      "ceinture": {
+        "nom": "Ceinture Garde-la-Ligne",
+        "forme": "cordon",
+        "texte": "Quatre hameçons, deux bouchons, et pas un gramme de trop."
+      },
+      "sabots": { "nom": "Bottes à Noyer le Poisson", "forme": "bottes", "texte": "Elles évitent le sujet. Et les flaques." }
+    }
+  },
+  {
+    "metier": "saunier",
+    "nom": "Tenue du Grain-de-Sel",
+    "niveau": 32,
+    "couleurs": ["#DCE3E6", "#7F97A6"],
+    "profil": { "C": 4, "rideau": 1, "victuailles": 3 },
+    "ingredients": ["sel-gris 8", "fer-blanc-brut 5"],
+    "pieces": {
+      "toque": {
+        "nom": "Casquette Sel-la-Vie",
+        "forme": "casquette",
+        "texte": "On fond au soleil, on croque sous la dent. Que veux-tu…"
+      },
+      "tablier": {
+        "nom": "Gilet Sans-Sel-ni-Loi",
+        "forme": "gilet",
+        "motif": "losanges",
+        "texte": "Personne ne lui dicte la recette. Ça se sent dans la soupe."
+      },
+      "ceinture": {
+        "nom": "Sacoche à Sel-aire",
+        "forme": "sacoche",
+        "texte": "Toute peine en mérite un. Le tien se compte en pincées."
+      },
+      "sabots": {
+        "nom": "Sabots à la Croque-au-Sel",
+        "forme": "sabots",
+        "texte": "Nature, sans sauce. Ils croustillent un peu en marchant."
+      }
+    }
+  },
+  {
+    "metier": "bucheron",
+    "nom": "Tenue Langue-de-Bois",
+    "niveau": 34,
+    "couleurs": ["#A03A2C", "#4E3524"],
+    "profil": { "F": 4, "rideau": 1, "victuailles": 3 },
+    "ingredients": ["fagot-de-four 7", "buche-de-chene 4"],
+    "pieces": {
+      "toque": { "nom": "Bonnet Tête-de-Bûche", "forme": "bonnet", "texte": "On te parle, tu souris. C'est le bonnet." },
+      "tablier": {
+        "nom": "Blouse Touchons-du-Bois",
+        "forme": "blouse",
+        "motif": "carreaux",
+        "texte": "Elle porte chance à qui la frotte. Attention aux échardes."
+      },
+      "ceinture": {
+        "nom": "Ceinture du Tronc-Commun",
+        "forme": "ceinture",
+        "texte": "Tout le monde la porte, les premières années. Après, on bifurque."
+      },
+      "sabots": {
+        "nom": "Bottes de Sève-Lieues",
+        "forme": "bottes",
+        "texte": "Un pas, une forêt. Au printemps, elles collent un peu."
+      }
+    }
+  },
+  {
+    "metier": "cuisinier",
+    "nom": "Tenue du Chef-en-Herbes",
+    "niveau": 36,
+    "couleurs": ["#F4F1EA", "#7FA05A"],
+    "profil": { "levure": 2, "victuailles": 4, "remontant": 1 },
+    "ingredients": ["thym-du-talus 4", "sel-gris 8", "soupe-sans-grimace 1"],
+    "pieces": {
+      "toque": {
+        "nom": "Toque Qui-est-Là",
+        "forme": "toque",
+        "texte": "« Toque, toque, toque ! » « Qui est là ? » « C'est prêt ! »"
+      },
+      "tablier": {
+        "nom": "Tablier Mijote-Quelque-Chose",
+        "forme": "tablier",
+        "motif": "vichy",
+        "texte": "Il a l'air tranquille. À petit feu, comme tous ceux qui préparent un coup."
+      },
+      "ceinture": {
+        "nom": "Cordon un peu Louche",
+        "forme": "cordon",
+        "texte": "On ne sait pas d'où il sort. Il sert très bien la soupe."
+      },
+      "sabots": { "nom": "Sabots Casse-la-Croûte", "forme": "sabots", "texte": "Un pas, une miette. On te suit facilement." }
+    }
+  },
+  {
+    "metier": "eleveur",
+    "nom": "Tenue Poil-de-la-Bête",
+    "niveau": 38,
+    "couleurs": ["#B98A55", "#EFE0C4"],
+    "profil": { "T": 3, "remontant": 2, "victuailles": 4 },
+    "ingredients": ["patee-maison 2", "orge-perlee 5"],
+    "pieces": {
+      "toque": {
+        "nom": "Bonnet d'Âne-onyme",
+        "forme": "bonnet",
+        "ornement": "grelot",
+        "texte": "Personne ne sait qui l'a tricoté. Les oreilles ont une idée."
+      },
+      "tablier": {
+        "nom": "Blouse Vache-ment Bien",
+        "forme": "blouse",
+        "motif": "pois",
+        "texte": "Quatre poches. La cinquième est un pis-aller."
+      },
+      "ceinture": {
+        "nom": "Ceinture Laisse-Tomber",
+        "forme": "ceinture",
+        "texte": "Elle tient très bien les bêtes. Le pantalon, moins."
+      },
+      "sabots": {
+        "nom": "Sabots Poule-Position",
+        "forme": "sabots",
+        "ornement": "plume",
+        "texte": "Toujours devant, au départ de la basse-cour. Après, ça picore."
+      }
+    }
+  },
+  {
+    "metier": "couturier",
+    "nom": "Tenue Cousue-de-Fil-Blanc",
+    "niveau": 40,
+    "couleurs": ["#F2EBDC", "#9A4B7C"],
+    "profil": { "S": 4, "ristourne": 1, "victuailles": 3 },
+    "ingredients": ["toile-a-torchon 2", "ficelle-de-cuisine 5"],
+    "pieces": {
+      "toque": {
+        "nom": "Béret De-Fil-en-Aiguille",
+        "forme": "beret",
+        "ornement": "epingle",
+        "texte": "Au départ, c'était une chaussette. Et puis, une maille en amenant une autre…"
+      },
+      "tablier": {
+        "nom": "Veste Retournée",
+        "forme": "veste",
+        "texte": "Elle change d'avis deux fois par jour. La doublure est très bien aussi."
+      },
+      "ceinture": { "nom": "Ceinture Mètre-à-Penser", "forme": "ceinture", "texte": "Elle mesure tout. Même ses paroles." },
+      "sabots": {
+        "nom": "Chaussons Point-de-Côté",
+        "forme": "chaussons",
+        "texte": "Cousus main. Après trois tours de pâté de maisons, on comprend le nom."
+      }
+    }
+  },
+  {
+    "metier": "outilleur",
+    "nom": "Tenue Fer-Play",
+    "niveau": 42,
+    "couleurs": ["#7F8C95", "#C46A3A"],
+    "profil": { "C": 4, "ouverture": 2, "victuailles": 3 },
+    "ingredients": ["feuille-de-fer-blanc 3", "fer-blanc-brut 5"],
+    "pieces": {
+      "toque": { "nom": "Casque de Tôle-érance", "forme": "casque", "texte": "Il prend les coups, il pardonne les bosses." },
+      "tablier": {
+        "nom": "Tablier Vis-à-Vis",
+        "forme": "tablier",
+        "ornement": "bouton",
+        "texte": "Deux vis se regardent toute la journée. L'une finit toujours par tourner."
+      },
+      "ceinture": {
+        "nom": "Ceinture Clé-en-Main",
+        "forme": "ceinture",
+        "texte": "Livrée montée. Il restait trois pièces dans le carton, comme d'habitude."
+      },
+      "sabots": {
+        "nom": "Souliers Ferrés-sur-la-Question",
+        "forme": "souliers",
+        "texte": "Ils ont réponse à tout. Surtout aux clous."
+      }
+    }
+  },
+  {
+    "metier": "orfevre",
+    "nom": "Tenue Or-Pair",
+    "niveau": 44,
+    "couleurs": ["#D6AE48", "#7A2F2B"],
+    "profil": { "C": 2, "F": 2, "coupDeMaitre": 1, "victuailles": 3 },
+    "ingredients": ["chainette-de-fer-blanc 2", "fer-blanc-brut 6"],
+    "pieces": {
+      "toque": {
+        "nom": "Bonnet d'Or-eiller",
+        "forme": "bonnet",
+        "ornement": "medaillon",
+        "texte": "On dort dessus, on se réveille avec des idées brillantes."
+      },
+      "tablier": {
+        "nom": "Tablier Or-Normes",
+        "forme": "plastron",
+        "ornement": "medaillon",
+        "texte": "Contrôlé, poinçonné, et beaucoup trop grand."
+      },
+      "ceinture": {
+        "nom": "Chaîne Bijou-Caillou-Chou",
+        "forme": "chaine",
+        "texte": "Au pluriel, elle prend un x. Au soleil, elle prend tous les regards."
+      },
+      "sabots": {
+        "nom": "Souliers Vair-itables",
+        "forme": "souliers",
+        "ornement": "ruban",
+        "texte": "À rendre avant minuit. Surtout le gauche."
+      }
+    }
+  },
+  {
+    "metier": "sabotier",
+    "nom": "Tenue du Bon-Pied",
+    "niveau": 56,
+    "couleurs": ["#8A5A34", "#D8B07A"],
+    "profil": { "T": 4, "fauxFuyant": 1, "victuailles": 3 },
+    "ingredients": ["liege-rieur 4", "buche-de-chene 5"],
+    "pieces": {
+      "toque": {
+        "nom": "Chapeau Pied-de-Nez",
+        "forme": "chapeau",
+        "ornement": "plume",
+        "texte": "De face, il est très poli. De profil, il tire la langue."
+      },
+      "tablier": {
+        "nom": "Tablier Copeaux-Cabana",
+        "forme": "tablier",
+        "motif": "broderie",
+        "texte": "Sable chaud, palmiers, et de la sciure jusque dans les poches."
+      },
+      "ceinture": {
+        "nom": "Sacoche à Cuir-iosités",
+        "forme": "sacoche",
+        "texte": "Une alêne, trois lacets, et un bout dont personne ne se souvient."
+      },
+      "sabots": { "nom": "Sabots Qui-me-Bottent", "forme": "sabots", "texte": "Le coup de foudre, pointure comprise." }
+    }
+  }
+]

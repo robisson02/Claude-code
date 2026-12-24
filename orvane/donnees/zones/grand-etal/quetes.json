@@ -327,8 +327,8 @@
       },
       {
         "id": "e2",
-        "texte": "Prendre cinq laines de glace aux Icebergers des Purénées, pour une couverture bien froide. Puis tout expliquer à Eva Lever. Doucement.",
-        "objectifs": [{ "type": "rapporter", "objet": "laine-de-glace", "n": 5, "a": "eva-lever" }],
+        "texte": "Prendre trois laines de glace aux Icebergers des Purénées, pour une couverture bien froide. Puis tout expliquer à Eva Lever. Doucement.",
+        "objectifs": [{ "type": "rapporter", "objet": "laine-de-glace", "n": 3, "a": "eva-lever" }],
         "dialogue": "levain-vidi-vici.e2"
       },
       {

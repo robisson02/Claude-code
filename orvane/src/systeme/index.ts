@@ -23,7 +23,8 @@ import { repasDe } from './etendu';
 import { ajouterObjet, recevoir, rencontrer, signaler } from './evenements';
 import { finDeCombat } from './fin-de-combat';
 import { combatImplantation, implantation } from './implantation';
-import { coupDoeil, fabriquer, metier, niveauMetier, peutRecolter, progresMetier, recettes, recolter, xpRecette } from './metiers';
+import { coupDoeil, fabriquer, metier, niveauMetier, peutRecolter, progresMetier, recettes, recolter, xpFabrication, xpRecette } from './metiers';
+import { paliersTenue, tenue } from './tenues';
 import { gagnerXp, progresNiveau } from './niveaux';
 import { compter, creerObjets, marquerVus, objet, prixObjet, qualiteJet, retirerObjet, statsObjet, tirerObjet } from './objets';
 import { coutPoints, placerPoint, pointsPossibles, repartir, reprendrePoints } from './points';
@@ -62,7 +63,7 @@ const enPlus = {
   caracteristiquesAvec, progresNiveau, coutPoints, pointsPossibles, repasDe,
   choisirSort, choisirSorts, elementJoue, raisonVerrou, coupDOutilDe, coupPour, barre, rangerBarre, objetsDeCombat,
   creerObjets, recevoir, marquerVus, equiperMeilleur, prioritesConseillees, apercuAssaisonnement, texteEpice,
-  niveauMetier, progresMetier, coupDoeil, xpRecette,
+  niveauMetier, progresMetier, coupDoeil, xpRecette, xpFabrication, tenue, paliersTenue,
   prixDeRachat, deposerBle, reprendreBle, prixConseille, retirerAnnonce, articlesDuComptoir,
   expliquer, quetesEnCours, quetesARendre, quetesPour, empechementQuete, abandonnerQuete, suivreQuete, marqueurPnj, noeudDialogue, texteRecompenses, rencontrer,
   arriver, allumerFour, voyagerParFour, retourAuFour, lieuDeRepos, avancerTemps,

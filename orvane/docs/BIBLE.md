@@ -103,7 +103,7 @@ du code, voir `ARCHITECTURE.md`.
   changent le même sort s'ajoutent.
 - **Panoplies** : 2 pièces donnent un premier bonus, puis chaque pièce un de plus ; la panoplie complète vaut environ 25 % du budget
   de ses pièces. Une panoplie par zone (6 pièces), une panoplie de boss par donjon (3 pièces et un outil), une panoplie par
-  classe (niveaux 50 et 150), des panoplies de métier. Noms en jeux de mots (panoplie du Grumeau, du Pré-Salé, du Faubourguignon…).
+  classe (niveaux 50 et 150), une tenue par métier de récolte ou d'artisanat (§6.3). Noms en jeux de mots (panoplie du Grumeau, du Pré-Salé, du Faubourguignon…).
 
 ### 3.3 Les outils et le Coup d'outil
 Un outil a une attaque (le « Coup d'outil », première case de la barre) : CM (3 à 5), Rayon, forme, lignes de dégâts par élément,
@@ -247,6 +247,13 @@ Un point de récolte se vide puis repousse. Une récolte prend 1 à 3 secondes ;
 
 Recettes : 2 à 8 ingrédients selon le niveau (ressources de monstres, récoltes, fabrications). XP de métier à la récolte et à la
 fabrication. Une fabrication prend un instant ; on peut fabriquer par lots.
+
+### 6.3 Les tenues de métier
+Onze tenues de quatre pièces (toque, tablier, ceinture, sabots), une par métier, à fabriquer entre les niveaux 20 et 56 avec ce que ce métier rapporte.
+Elles se portent comme les autres, mais **aident leur métier dès qu'on les a sur soi, même dans le sac** : pas besoin de se changer pour aller pêcher.
+Une à quatre pièces : +5, 10, 15 puis 30 % d'XP de métier, et 3, 6, 10 puis 20 chances sur 100 de plus de doubler une récolte ou de réussir un **tour de main** à
+l'établi (une fabrication offerte ; pour une pièce d'équipement, le meilleur de deux jets). Noms et textes : `docs/tenues-de-metier.json`, montés par
+`npx tsx outils/monter-tenues.ts` ; chiffres : `TENUE` dans `src/systeme/constantes.ts`.
 
 ## 7. Économie
 - Le **Blé** (monnaie) : butin, quêtes, ventes aux marchands, ventes au Comptoir.

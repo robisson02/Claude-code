@@ -1,0 +1,706 @@
+[
+  {
+    "id": "chapeau-de-l-epi-phanie",
+    "nom": "Chapeau de l'Épi-phanie",
+    "type": "equipement",
+    "niveau": 20,
+    "prix": 560,
+    "texte": "On tire les rois, et c'est la paille qui fait la couronne.",
+    "icone": { "forme": "chapeau", "couleurs": ["#D9B24C", "#7C5A34"], "ornement": "epi" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "T": [10, 15], "victuailles": [37, 57], "remontant": [1, 2] },
+      "qualite": "artisan",
+      "panoplie": "tenue-moisson-neuve",
+      "apparence": { "forme": "chapeau", "couleurs": ["#D9B24C", "#7C5A34"], "ornement": "epi" }
+    }
+  },
+  {
+    "id": "ceinture-fauche-qui-peut",
+    "nom": "Ceinture Fauche-qui-Peut",
+    "type": "equipement",
+    "niveau": 22,
+    "prix": 620,
+    "texte": "La bourse est vide. Normal : en ce moment, on est fauchés.",
+    "icone": { "forme": "cordon", "couleurs": ["#D9B24C", "#7C5A34"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "T": [11, 16], "victuailles": [40, 61], "remontant": [1, 2] },
+      "qualite": "artisan",
+      "panoplie": "tenue-moisson-neuve",
+      "apparence": { "forme": "cordon", "couleurs": ["#D9B24C", "#7C5A34"] }
+    }
+  },
+  {
+    "id": "sabots-a-ta-foin-ture",
+    "nom": "Sabots à ta Foin-ture",
+    "type": "equipement",
+    "niveau": 24,
+    "prix": 680,
+    "texte": "Ils existent en trente-huit, en quarante, et en meule.",
+    "icone": { "forme": "sabots", "couleurs": ["#D9B24C", "#7C5A34"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "T": [11, 17], "victuailles": [43, 65], "remontant": [1, 2] },
+      "qualite": "artisan",
+      "panoplie": "tenue-moisson-neuve",
+      "apparence": { "forme": "sabots", "couleurs": ["#D9B24C", "#7C5A34"] }
+    }
+  },
+  {
+    "id": "salopette-seme-le-trouble",
+    "nom": "Salopette Sème-le-Trouble",
+    "type": "equipement",
+    "niveau": 26,
+    "prix": 750,
+    "texte": "Une poche pour les graines, une pour les ennuis. Ne pas confondre.",
+    "icone": { "forme": "salopette", "couleurs": ["#D9B24C", "#7C5A34"], "motif": "epis" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "T": [12, 19], "victuailles": [45, 70], "remontant": [2, 2] },
+      "qualite": "artisan",
+      "panoplie": "tenue-moisson-neuve",
+      "apparence": { "forme": "salopette", "couleurs": ["#D9B24C", "#7C5A34"], "motif": "epis" }
+    }
+  },
+  {
+    "id": "bonnet-haut-comme-trois-pommes",
+    "nom": "Bonnet Haut-comme-Trois-Pommes",
+    "type": "equipement",
+    "niveau": 22,
+    "prix": 620,
+    "texte": "Trois pommes, pas une de plus. La quatrième tombe.",
+    "icone": { "forme": "bonnet", "couleurs": ["#6FA04A", "#B0402E"], "ornement": "fleur" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "S": [11, 16], "fauxFuyant": [1, 1], "victuailles": [40, 61] },
+      "qualite": "artisan",
+      "panoplie": "tenue-du-fruit-du-hasard",
+      "apparence": { "forme": "bonnet", "couleurs": ["#6FA04A", "#B0402E"], "ornement": "fleur" }
+    }
+  },
+  {
+    "id": "ceinture-prends-en-de-la-graine",
+    "nom": "Ceinture Prends-en de la Graine",
+    "type": "equipement",
+    "niveau": 24,
+    "prix": 680,
+    "texte": "Elle montre l'exemple. Et quelques pépins.",
+    "icone": { "forme": "sacoche", "couleurs": ["#6FA04A", "#B0402E"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "S": [11, 17], "fauxFuyant": [1, 1], "victuailles": [43, 65] },
+      "qualite": "artisan",
+      "panoplie": "tenue-du-fruit-du-hasard",
+      "apparence": { "forme": "sacoche", "couleurs": ["#6FA04A", "#B0402E"] }
+    }
+  },
+  {
+    "id": "souliers-tombe-dans-les-pommes",
+    "nom": "Souliers Tombe-dans-les-Pommes",
+    "type": "equipement",
+    "niveau": 26,
+    "prix": 750,
+    "texte": "Semelles très souples : on tombe d'aussi haut, mais plus doucement.",
+    "icone": { "forme": "souliers", "couleurs": ["#6FA04A", "#B0402E"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "S": [12, 19], "fauxFuyant": [1, 2], "victuailles": [45, 70] },
+      "qualite": "artisan",
+      "panoplie": "tenue-du-fruit-du-hasard",
+      "apparence": { "forme": "souliers", "couleurs": ["#6FA04A", "#B0402E"], "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "tablier-mi-figue-mi-raisin",
+    "nom": "Tablier Mi-Figue, Mi-Raisin",
+    "type": "equipement",
+    "niveau": 28,
+    "prix": 810,
+    "texte": "Content d'un côté, boudeur de l'autre. Pour les jours où l'on hésite.",
+    "icone": { "forme": "tablier", "couleurs": ["#6FA04A", "#B0402E"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "S": [13, 20], "fauxFuyant": [1, 2], "victuailles": [48, 74] },
+      "qualite": "artisan",
+      "panoplie": "tenue-du-fruit-du-hasard",
+      "apparence": { "forme": "tablier", "couleurs": ["#6FA04A", "#B0402E"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "suroit-soleil",
+    "nom": "Suroît-Soleil",
+    "type": "equipement",
+    "niveau": 24,
+    "prix": 680,
+    "texte": "Le chapeau qui règne sur la pluie. La cour reste au sec.",
+    "icone": { "forme": "chapeau", "couleurs": ["#E3B93C", "#3E6E86"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "E": [11, 17], "remontant": [1, 2], "victuailles": [43, 65] },
+      "qualite": "artisan",
+      "panoplie": "tenue-ca-mord",
+      "apparence": { "forme": "chapeau", "couleurs": ["#E3B93C", "#3E6E86"] }
+    }
+  },
+  {
+    "id": "ceinture-garde-la-ligne",
+    "nom": "Ceinture Garde-la-Ligne",
+    "type": "equipement",
+    "niveau": 26,
+    "prix": 750,
+    "texte": "Quatre hameçons, deux bouchons, et pas un gramme de trop.",
+    "icone": { "forme": "cordon", "couleurs": ["#E3B93C", "#3E6E86"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "E": [12, 19], "remontant": [2, 2], "victuailles": [45, 70] },
+      "qualite": "artisan",
+      "panoplie": "tenue-ca-mord",
+      "apparence": { "forme": "cordon", "couleurs": ["#E3B93C", "#3E6E86"] }
+    }
+  },
+  {
+    "id": "bottes-a-noyer-le-poisson",
+    "nom": "Bottes à Noyer le Poisson",
+    "type": "equipement",
+    "niveau": 28,
+    "prix": 810,
+    "texte": "Elles évitent le sujet. Et les flaques.",
+    "icone": { "forme": "bottes", "couleurs": ["#E3B93C", "#3E6E86"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "E": [13, 20], "remontant": [2, 2], "victuailles": [48, 74] },
+      "qualite": "artisan",
+      "panoplie": "tenue-ca-mord",
+      "apparence": { "forme": "bottes", "couleurs": ["#E3B93C", "#3E6E86"] }
+    }
+  },
+  {
+    "id": "cire-moi-fort",
+    "nom": "Ciré-Moi-Fort",
+    "type": "equipement",
+    "niveau": 30,
+    "prix": 880,
+    "texte": "Par gros temps, c'est le seul qui te prend dans ses bras.",
+    "icone": { "forme": "veste", "couleurs": ["#E3B93C", "#3E6E86"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "E": [14, 21], "remontant": [2, 3], "victuailles": [51, 78] },
+      "qualite": "artisan",
+      "panoplie": "tenue-ca-mord",
+      "apparence": { "forme": "veste", "couleurs": ["#E3B93C", "#3E6E86"], "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "casquette-sel-la-vie",
+    "nom": "Casquette Sel-la-Vie",
+    "type": "equipement",
+    "niveau": 26,
+    "prix": 750,
+    "texte": "On fond au soleil, on croque sous la dent. Que veux-tu…",
+    "icone": { "forme": "casquette", "couleurs": ["#DCE3E6", "#7F97A6"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "C": [12, 19], "rideau": [1, 2], "victuailles": [45, 70] },
+      "qualite": "artisan",
+      "panoplie": "tenue-du-grain-de-sel",
+      "apparence": { "forme": "casquette", "couleurs": ["#DCE3E6", "#7F97A6"] }
+    }
+  },
+  {
+    "id": "sacoche-a-sel-aire",
+    "nom": "Sacoche à Sel-aire",
+    "type": "equipement",
+    "niveau": 28,
+    "prix": 810,
+    "texte": "Toute peine en mérite un. Le tien se compte en pincées.",
+    "icone": { "forme": "sacoche", "couleurs": ["#DCE3E6", "#7F97A6"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "C": [13, 20], "rideau": [1, 2], "victuailles": [48, 74] },
+      "qualite": "artisan",
+      "panoplie": "tenue-du-grain-de-sel",
+      "apparence": { "forme": "sacoche", "couleurs": ["#DCE3E6", "#7F97A6"] }
+    }
+  },
+  {
+    "id": "sabots-a-la-croque-au-sel",
+    "nom": "Sabots à la Croque-au-Sel",
+    "type": "equipement",
+    "niveau": 30,
+    "prix": 880,
+    "texte": "Nature, sans sauce. Ils croustillent un peu en marchant.",
+    "icone": { "forme": "sabots", "couleurs": ["#DCE3E6", "#7F97A6"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "C": [14, 21], "rideau": [1, 2], "victuailles": [51, 78] },
+      "qualite": "artisan",
+      "panoplie": "tenue-du-grain-de-sel",
+      "apparence": { "forme": "sabots", "couleurs": ["#DCE3E6", "#7F97A6"] }
+    }
+  },
+  {
+    "id": "gilet-sans-sel-ni-loi",
+    "nom": "Gilet Sans-Sel-ni-Loi",
+    "type": "equipement",
+    "niveau": 32,
+    "prix": 950,
+    "texte": "Personne ne lui dicte la recette. Ça se sent dans la soupe.",
+    "icone": { "forme": "gilet", "couleurs": ["#DCE3E6", "#7F97A6"], "motif": "losanges" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "C": [14, 22], "rideau": [1, 2], "victuailles": [54, 83] },
+      "qualite": "artisan",
+      "panoplie": "tenue-du-grain-de-sel",
+      "apparence": { "forme": "gilet", "couleurs": ["#DCE3E6", "#7F97A6"], "motif": "losanges" }
+    }
+  },
+  {
+    "id": "bonnet-tete-de-buche",
+    "nom": "Bonnet Tête-de-Bûche",
+    "type": "equipement",
+    "niveau": 28,
+    "prix": 810,
+    "texte": "On te parle, tu souris. C'est le bonnet.",
+    "icone": { "forme": "bonnet", "couleurs": ["#A03A2C", "#4E3524"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "F": [13, 20], "rideau": [1, 2], "victuailles": [48, 74] },
+      "qualite": "artisan",
+      "panoplie": "tenue-langue-de-bois",
+      "apparence": { "forme": "bonnet", "couleurs": ["#A03A2C", "#4E3524"] }
+    }
+  },
+  {
+    "id": "ceinture-du-tronc-commun",
+    "nom": "Ceinture du Tronc-Commun",
+    "type": "equipement",
+    "niveau": 30,
+    "prix": 880,
+    "texte": "Tout le monde la porte, les premières années. Après, on bifurque.",
+    "icone": { "forme": "ceinture", "couleurs": ["#A03A2C", "#4E3524"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "F": [14, 21], "rideau": [1, 2], "victuailles": [51, 78] },
+      "qualite": "artisan",
+      "panoplie": "tenue-langue-de-bois",
+      "apparence": { "forme": "ceinture", "couleurs": ["#A03A2C", "#4E3524"] }
+    }
+  },
+  {
+    "id": "bottes-de-seve-lieues",
+    "nom": "Bottes de Sève-Lieues",
+    "type": "equipement",
+    "niveau": 32,
+    "prix": 950,
+    "texte": "Un pas, une forêt. Au printemps, elles collent un peu.",
+    "icone": { "forme": "bottes", "couleurs": ["#A03A2C", "#4E3524"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "F": [14, 22], "rideau": [1, 2], "victuailles": [54, 83] },
+      "qualite": "artisan",
+      "panoplie": "tenue-langue-de-bois",
+      "apparence": { "forme": "bottes", "couleurs": ["#A03A2C", "#4E3524"] }
+    }
+  },
+  {
+    "id": "blouse-touchons-du-bois",
+    "nom": "Blouse Touchons-du-Bois",
+    "type": "equipement",
+    "niveau": 34,
+    "prix": 1020,
+    "texte": "Elle porte chance à qui la frotte. Attention aux échardes.",
+    "icone": { "forme": "blouse", "couleurs": ["#A03A2C", "#4E3524"], "motif": "carreaux" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "F": [15, 23], "rideau": [1, 2], "victuailles": [57, 87] },
+      "qualite": "artisan",
+      "panoplie": "tenue-langue-de-bois",
+      "apparence": { "forme": "blouse", "couleurs": ["#A03A2C", "#4E3524"], "motif": "carreaux" }
+    }
+  },
+  {
+    "id": "toque-qui-est-la",
+    "nom": "Toque Qui-est-Là",
+    "type": "equipement",
+    "niveau": 30,
+    "prix": 880,
+    "texte": "« Toque, toque, toque ! » « Qui est là ? » « C'est prêt ! »",
+    "icone": { "forme": "toque", "couleurs": ["#F4F1EA", "#7FA05A"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "levure": [4, 6], "victuailles": [78, 119], "remontant": [2, 3] },
+      "qualite": "artisan",
+      "panoplie": "tenue-du-chef-en-herbes",
+      "apparence": { "forme": "toque", "couleurs": ["#F4F1EA", "#7FA05A"] }
+    }
+  },
+  {
+    "id": "cordon-un-peu-louche",
+    "nom": "Cordon un peu Louche",
+    "type": "equipement",
+    "niveau": 32,
+    "prix": 950,
+    "texte": "On ne sait pas d'où il sort. Il sert très bien la soupe.",
+    "icone": { "forme": "cordon", "couleurs": ["#F4F1EA", "#7FA05A"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "levure": [4, 6], "victuailles": [82, 126], "remontant": [2, 3] },
+      "qualite": "artisan",
+      "panoplie": "tenue-du-chef-en-herbes",
+      "apparence": { "forme": "cordon", "couleurs": ["#F4F1EA", "#7FA05A"] }
+    }
+  },
+  {
+    "id": "sabots-casse-la-croute",
+    "nom": "Sabots Casse-la-Croûte",
+    "type": "equipement",
+    "niveau": 34,
+    "prix": 1020,
+    "texte": "Un pas, une miette. On te suit facilement.",
+    "icone": { "forme": "sabots", "couleurs": ["#F4F1EA", "#7FA05A"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "levure": [4, 7], "victuailles": [86, 132], "remontant": [2, 3] },
+      "qualite": "artisan",
+      "panoplie": "tenue-du-chef-en-herbes",
+      "apparence": { "forme": "sabots", "couleurs": ["#F4F1EA", "#7FA05A"] }
+    }
+  },
+  {
+    "id": "tablier-mijote-quelque-chose",
+    "nom": "Tablier Mijote-Quelque-Chose",
+    "type": "equipement",
+    "niveau": 36,
+    "prix": 1090,
+    "texte": "Il a l'air tranquille. À petit feu, comme tous ceux qui préparent un coup.",
+    "icone": { "forme": "tablier", "couleurs": ["#F4F1EA", "#7FA05A"], "motif": "vichy" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "levure": [5, 7], "victuailles": [91, 139], "remontant": [2, 3] },
+      "qualite": "artisan",
+      "panoplie": "tenue-du-chef-en-herbes",
+      "apparence": { "forme": "tablier", "couleurs": ["#F4F1EA", "#7FA05A"], "motif": "vichy" }
+    }
+  },
+  {
+    "id": "bonnet-d-ane-onyme",
+    "nom": "Bonnet d'Âne-onyme",
+    "type": "equipement",
+    "niveau": 32,
+    "prix": 950,
+    "texte": "Personne ne sait qui l'a tricoté. Les oreilles ont une idée.",
+    "icone": { "forme": "bonnet", "couleurs": ["#B98A55", "#EFE0C4"], "ornement": "grelot" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "T": [10, 15], "remontant": [3, 5], "victuailles": [64, 98] },
+      "qualite": "artisan",
+      "panoplie": "tenue-poil-de-la-bete",
+      "apparence": { "forme": "bonnet", "couleurs": ["#B98A55", "#EFE0C4"], "ornement": "grelot" }
+    }
+  },
+  {
+    "id": "ceinture-laisse-tomber",
+    "nom": "Ceinture Laisse-Tomber",
+    "type": "equipement",
+    "niveau": 34,
+    "prix": 1020,
+    "texte": "Elle tient très bien les bêtes. Le pantalon, moins.",
+    "icone": { "forme": "ceinture", "couleurs": ["#B98A55", "#EFE0C4"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "T": [10, 15], "remontant": [3, 5], "victuailles": [67, 103] },
+      "qualite": "artisan",
+      "panoplie": "tenue-poil-de-la-bete",
+      "apparence": { "forme": "ceinture", "couleurs": ["#B98A55", "#EFE0C4"] }
+    }
+  },
+  {
+    "id": "sabots-poule-position",
+    "nom": "Sabots Poule-Position",
+    "type": "equipement",
+    "niveau": 36,
+    "prix": 1090,
+    "texte": "Toujours devant, au départ de la basse-cour. Après, ça picore.",
+    "icone": { "forme": "sabots", "couleurs": ["#B98A55", "#EFE0C4"], "ornement": "plume" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "T": [11, 16], "remontant": [4, 5], "victuailles": [70, 108] },
+      "qualite": "artisan",
+      "panoplie": "tenue-poil-de-la-bete",
+      "apparence": { "forme": "sabots", "couleurs": ["#B98A55", "#EFE0C4"], "ornement": "plume" }
+    }
+  },
+  {
+    "id": "blouse-vache-ment-bien",
+    "nom": "Blouse Vache-ment Bien",
+    "type": "equipement",
+    "niveau": 38,
+    "prix": 1160,
+    "texte": "Quatre poches. La cinquième est un pis-aller.",
+    "icone": { "forme": "blouse", "couleurs": ["#B98A55", "#EFE0C4"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "T": [11, 17], "remontant": [4, 6], "victuailles": [74, 113] },
+      "qualite": "artisan",
+      "panoplie": "tenue-poil-de-la-bete",
+      "apparence": { "forme": "blouse", "couleurs": ["#B98A55", "#EFE0C4"], "motif": "pois" }
+    }
+  },
+  {
+    "id": "beret-de-fil-en-aiguille",
+    "nom": "Béret De-Fil-en-Aiguille",
+    "type": "equipement",
+    "niveau": 34,
+    "prix": 1020,
+    "texte": "Au départ, c'était une chaussette. Et puis, une maille en amenant une autre…",
+    "icone": { "forme": "beret", "couleurs": ["#F2EBDC", "#9A4B7C"], "ornement": "epingle" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "S": [15, 23], "ristourne": [3, 4], "victuailles": [57, 87] },
+      "qualite": "artisan",
+      "panoplie": "tenue-cousue-de-fil-blanc",
+      "apparence": { "forme": "beret", "couleurs": ["#F2EBDC", "#9A4B7C"], "ornement": "epingle" }
+    }
+  },
+  {
+    "id": "ceinture-metre-a-penser",
+    "nom": "Ceinture Mètre-à-Penser",
+    "type": "equipement",
+    "niveau": 36,
+    "prix": 1090,
+    "texte": "Elle mesure tout. Même ses paroles.",
+    "icone": { "forme": "ceinture", "couleurs": ["#F2EBDC", "#9A4B7C"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "S": [16, 24], "ristourne": [3, 4], "victuailles": [59, 91] },
+      "qualite": "artisan",
+      "panoplie": "tenue-cousue-de-fil-blanc",
+      "apparence": { "forme": "ceinture", "couleurs": ["#F2EBDC", "#9A4B7C"] }
+    }
+  },
+  {
+    "id": "chaussons-point-de-cote",
+    "nom": "Chaussons Point-de-Côté",
+    "type": "equipement",
+    "niveau": 38,
+    "prix": 1160,
+    "texte": "Cousus main. Après trois tours de pâté de maisons, on comprend le nom.",
+    "icone": { "forme": "chaussons", "couleurs": ["#F2EBDC", "#9A4B7C"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "S": [17, 25], "ristourne": [3, 4], "victuailles": [62, 95] },
+      "qualite": "artisan",
+      "panoplie": "tenue-cousue-de-fil-blanc",
+      "apparence": { "forme": "chaussons", "couleurs": ["#F2EBDC", "#9A4B7C"] }
+    }
+  },
+  {
+    "id": "veste-retournee",
+    "nom": "Veste Retournée",
+    "type": "equipement",
+    "niveau": 40,
+    "prix": 1240,
+    "texte": "Elle change d'avis deux fois par jour. La doublure est très bien aussi.",
+    "icone": { "forme": "veste", "couleurs": ["#F2EBDC", "#9A4B7C"] },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "S": [17, 27], "ristourne": [3, 4], "victuailles": [65, 100] },
+      "qualite": "artisan",
+      "panoplie": "tenue-cousue-de-fil-blanc",
+      "apparence": { "forme": "veste", "couleurs": ["#F2EBDC", "#9A4B7C"] }
+    }
+  },
+  {
+    "id": "casque-de-tole-erance",
+    "nom": "Casque de Tôle-érance",
+    "type": "equipement",
+    "niveau": 36,
+    "prix": 1090,
+    "texte": "Il prend les coups, il pardonne les bosses.",
+    "icone": { "forme": "casque", "couleurs": ["#7F8C95", "#C46A3A"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "C": [14, 22], "ouverture": [35, 54], "victuailles": [53, 81] },
+      "qualite": "artisan",
+      "panoplie": "tenue-fer-play",
+      "apparence": { "forme": "casque", "couleurs": ["#7F8C95", "#C46A3A"] }
+    }
+  },
+  {
+    "id": "ceinture-cle-en-main",
+    "nom": "Ceinture Clé-en-Main",
+    "type": "equipement",
+    "niveau": 38,
+    "prix": 1160,
+    "texte": "Livrée montée. Il restait trois pièces dans le carton, comme d'habitude.",
+    "icone": { "forme": "ceinture", "couleurs": ["#7F8C95", "#C46A3A"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "C": [15, 23], "ouverture": [37, 57], "victuailles": [55, 85] },
+      "qualite": "artisan",
+      "panoplie": "tenue-fer-play",
+      "apparence": { "forme": "ceinture", "couleurs": ["#7F8C95", "#C46A3A"] }
+    }
+  },
+  {
+    "id": "souliers-ferres-sur-la-question",
+    "nom": "Souliers Ferrés-sur-la-Question",
+    "type": "equipement",
+    "niveau": 40,
+    "prix": 1240,
+    "texte": "Ils ont réponse à tout. Surtout aux clous.",
+    "icone": { "forme": "souliers", "couleurs": ["#7F8C95", "#C46A3A"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "C": [15, 24], "ouverture": [39, 59], "victuailles": [58, 89] },
+      "qualite": "artisan",
+      "panoplie": "tenue-fer-play",
+      "apparence": { "forme": "souliers", "couleurs": ["#7F8C95", "#C46A3A"] }
+    }
+  },
+  {
+    "id": "tablier-vis-a-vis",
+    "nom": "Tablier Vis-à-Vis",
+    "type": "equipement",
+    "niveau": 42,
+    "prix": 1320,
+    "texte": "Deux vis se regardent toute la journée. L'une finit toujours par tourner.",
+    "icone": { "forme": "tablier", "couleurs": ["#7F8C95", "#C46A3A"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "C": [16, 25], "ouverture": [40, 62], "victuailles": [60, 92] },
+      "qualite": "artisan",
+      "panoplie": "tenue-fer-play",
+      "apparence": { "forme": "tablier", "couleurs": ["#7F8C95", "#C46A3A"], "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "bonnet-d-or-eiller",
+    "nom": "Bonnet d'Or-eiller",
+    "type": "equipement",
+    "niveau": 38,
+    "prix": 1160,
+    "texte": "On dort dessus, on se réveille avec des idées brillantes.",
+    "icone": { "forme": "bonnet", "couleurs": ["#D6AE48", "#7A2F2B"], "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "C": [8, 13], "F": [8, 13], "coupDeMaitre": [1, 1], "victuailles": [62, 95] },
+      "qualite": "artisan",
+      "panoplie": "tenue-or-pair",
+      "apparence": { "forme": "bonnet", "couleurs": ["#D6AE48", "#7A2F2B"], "ornement": "medaillon" }
+    }
+  },
+  {
+    "id": "chaine-bijou-caillou-chou",
+    "nom": "Chaîne Bijou-Caillou-Chou",
+    "type": "equipement",
+    "niveau": 40,
+    "prix": 1240,
+    "texte": "Au pluriel, elle prend un x. Au soleil, elle prend tous les regards.",
+    "icone": { "forme": "chaine", "couleurs": ["#D6AE48", "#7A2F2B"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "C": [9, 13], "F": [9, 13], "coupDeMaitre": [1, 1], "victuailles": [65, 100] },
+      "qualite": "artisan",
+      "panoplie": "tenue-or-pair",
+      "apparence": { "forme": "chaine", "couleurs": ["#D6AE48", "#7A2F2B"] }
+    }
+  },
+  {
+    "id": "souliers-vair-itables",
+    "nom": "Souliers Vair-itables",
+    "type": "equipement",
+    "niveau": 42,
+    "prix": 1320,
+    "texte": "À rendre avant minuit. Surtout le gauche.",
+    "icone": { "forme": "souliers", "couleurs": ["#D6AE48", "#7A2F2B"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "C": [9, 14], "F": [9, 14], "coupDeMaitre": [1, 1], "victuailles": [68, 104] },
+      "qualite": "artisan",
+      "panoplie": "tenue-or-pair",
+      "apparence": { "forme": "souliers", "couleurs": ["#D6AE48", "#7A2F2B"], "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "tablier-or-normes",
+    "nom": "Tablier Or-Normes",
+    "type": "equipement",
+    "niveau": 44,
+    "prix": 1400,
+    "texte": "Contrôlé, poinçonné, et beaucoup trop grand.",
+    "icone": { "forme": "plastron", "couleurs": ["#D6AE48", "#7A2F2B"], "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "C": [9, 14], "F": [9, 14], "coupDeMaitre": [1, 1], "victuailles": [71, 108] },
+      "qualite": "artisan",
+      "panoplie": "tenue-or-pair",
+      "apparence": { "forme": "plastron", "couleurs": ["#D6AE48", "#7A2F2B"], "ornement": "medaillon" }
+    }
+  },
+  {
+    "id": "chapeau-pied-de-nez",
+    "nom": "Chapeau Pied-de-Nez",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 1640,
+    "texte": "De face, il est très poli. De profil, il tire la langue.",
+    "icone": { "forme": "chapeau", "couleurs": ["#8A5A34", "#D8B07A"], "ornement": "plume" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "T": [21, 32], "fauxFuyant": [2, 3], "victuailles": [79, 121] },
+      "qualite": "artisan",
+      "panoplie": "tenue-du-bon-pied",
+      "apparence": { "forme": "chapeau", "couleurs": ["#8A5A34", "#D8B07A"], "ornement": "plume" }
+    }
+  },
+  {
+    "id": "sacoche-a-cuir-iosites",
+    "nom": "Sacoche à Cuir-iosités",
+    "type": "equipement",
+    "niveau": 52,
+    "prix": 1720,
+    "texte": "Une alêne, trois lacets, et un bout dont personne ne se souvient.",
+    "icone": { "forme": "sacoche", "couleurs": ["#8A5A34", "#D8B07A"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "T": [22, 33], "fauxFuyant": [2, 3], "victuailles": [82, 125] },
+      "qualite": "artisan",
+      "panoplie": "tenue-du-bon-pied",
+      "apparence": { "forme": "sacoche", "couleurs": ["#8A5A34", "#D8B07A"] }
+    }
+  },
+  {
+    "id": "sabots-qui-me-bottent",
+    "nom": "Sabots Qui-me-Bottent",
+    "type": "equipement",
+    "niveau": 54,
+    "prix": 1810,
+    "texte": "Le coup de foudre, pointure comprise.",
+    "icone": { "forme": "sabots", "couleurs": ["#8A5A34", "#D8B07A"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "T": [23, 35], "fauxFuyant": [2, 3], "victuailles": [84, 130] },
+      "qualite": "artisan",
+      "panoplie": "tenue-du-bon-pied",
+      "apparence": { "forme": "sabots", "couleurs": ["#8A5A34", "#D8B07A"] }
+    }
+  },
+  {
+    "id": "tablier-copeaux-cabana",
+    "nom": "Tablier Copeaux-Cabana",
+    "type": "equipement",
+    "niveau": 56,
+    "prix": 1900,
+    "texte": "Sable chaud, palmiers, et de la sciure jusque dans les poches.",
+    "icone": { "forme": "tablier", "couleurs": ["#8A5A34", "#D8B07A"], "motif": "broderie" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "T": [23, 36], "fauxFuyant": [2, 3], "victuailles": [87, 134] },
+      "qualite": "artisan",
+      "panoplie": "tenue-du-bon-pied",
+      "apparence": { "forme": "tablier", "couleurs": ["#8A5A34", "#D8B07A"], "motif": "broderie" }
+    }
+  }
+]

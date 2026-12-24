@@ -12,6 +12,7 @@ import { h, type Enfant } from '../dom';
 import { bouton, caseObjet, fr, jauge, ligne, titreSection, vide } from '../composants';
 import { definirPanneau, ouvrirPanneau, type Contexte } from '../panneaux';
 import { deuxColonnes, etatDe, parLots } from './artisan/pieces';
+import { blocTenue } from './artisan/tenue';
 
 interface Etat { metier: MetierId; montres: number }
 const TOUS = Object.keys(METIERS) as MetierId[], GENRES = [['recolte', 'Récolte'], ['artisanat', 'Artisanat']] as const;
@@ -29,7 +30,7 @@ definirPanneau<{ metier?: MetierId }>({
     c.corps.append(h('div.colonnes', null,
       h('section', { 'aria-label': 'Tes métiers' }, GENRES.map(([id, titre]) => rang(id, titre)),
         h('article.fiche-metier', null, h('span.fiche-metier__image', null, iconeObjet(m, 58)), h('div', null, h('h3', null, m.nom), h('p', null, fr(m.texte))),
-          h('div.fiche-metier__xp', null, h('b', null, `Niveau ${p.niveau}`), jauge(p.xp, p.total, { genre: 'metier', texte: `${nombre(p.xp)} / ${nombre(p.total)} XP` })), detail.palier)),
+          h('div.fiche-metier__xp', null, h('b', null, `Niveau ${p.niveau}`), jauge(p.xp, p.total, { genre: 'metier', texte: `${nombre(p.xp)} / ${nombre(p.total)} XP` })), detail.palier), blocTenue(a, e.metier)),
       h('section', { 'aria-label': m.genre === 'recolte' ? 'À récolter' : 'À fabriquer' }, detail.liste)));
   }
 });

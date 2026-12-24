@@ -6,6 +6,7 @@ import { panopliesPortees } from './caracteristiques';
 import { niveauMetier } from './metiers';
 import { entier } from './outils';
 import { changement, emettre } from './signaux';
+import { tenuesEntieres } from './tenues';
 
 const combien = (l: readonly boolean[]): number => l.filter(Boolean).length;
 /** [où on en est, ce qu'il faut]. */
@@ -23,6 +24,7 @@ function avancement(compte: Compte, def: SuccesDef, cartesVues: ReadonlySet<stri
       const total = D.existe('panoplie', c.panoplie) ? D.panoplie(c.panoplie).pieces.length : 1;
       return [plusHaut(compte.artisans.map(a => panopliesPortees(a.equipement).find(p => p.def.id === c.panoplie)?.portees ?? 0)), total];
     }
+    case 'tenues': return [plusHaut(compte.artisans.map(tenuesEntieres)), c.n];
     case 'collection': return [combien(c.objets.map(o => !!compte.objetsVus[o])), c.objets.length];
     case 'cartes': return [combien(c.cartes.map(k => cartesVues.has(k))), c.cartes.length];
     default: return [0, 1];

@@ -34,16 +34,16 @@ export function monterRecoltes(a: Atelier): { ressource: string; densite: number
 // Recettes
 // ---------------------------------------------------------------------------------------------------------------------
 
-const METIER: Record<string, MetierId> = {
+export const METIER: Record<string, MetierId> = {
   toque: 'couturier', tablier: 'couturier', medaille: 'orfevre', bague: 'orfevre', ceinture: 'sabotier', sabots: 'sabotier', outil: 'outilleur', mascotte: 'eleveur', monture: 'eleveur', consommable: 'cuisinier'
 };
 /** Les fabrications communes de chaque métier, avec le niveau où l'on sait les faire. */
-const BASES: Record<string, [string, number][]> = {
+export const BASES: Record<string, [string, number][]> = {
   couturier: [['ficelle-de-cuisine', 1], ['toile-a-torchon', 20], ['toile-ciree', 60]], orfevre: [['ficelle-de-cuisine', 1], ['chainette-de-fer-blanc', 20], ['caramel-a-sertir', 130]],
   sabotier: [['ficelle-de-cuisine', 1], ['semelle-de-liege', 50]], outilleur: [['ficelle-de-cuisine', 1], ['feuille-de-fer-blanc', 20], ['feuille-d-etain', 90], ['plaque-de-cuivre', 170]],
   eleveur: [['ficelle-de-cuisine', 1], ['patee-maison', 10]], cuisinier: [['sel-gris', 1]]
 };
-const dernier = <T extends readonly [string, number]>(l: readonly T[], niveau: number): string | undefined => l.filter(([, n]) => n <= niveau).at(-1)?.[0];
+export const dernier = <T extends readonly [string, number]>(l: readonly T[], niveau: number): string | undefined => l.filter(([, n]) => n <= niveau).at(-1)?.[0];
 
 export function monterRecettes(a: Atelier): void {
   const alea = creerAlea(`recettes/${a.zone}`), dedans = (id: string | undefined): id is string => !!id && a.objets.has(id);

@@ -1,4 +1,5 @@
 // Objets, panoplies, recettes et points de récolte : budgets (BIBLE §3.2), icônes, prix, cohérence.
+import { TENUE } from '../../src/systeme/constantes';
 import type { BonusSort, CaracObjet, EmplacementObjet, ObjetDef, SortDef } from '../../src/types/contenu';
 import {
   bonusVise, budgetPieces, budgetVise, EMPLACEMENTS_RARES, JET, NIVEAU_RARES, poidsDe, poidsDesSorts, poidsNominal, prix, PRIX, PUISSANCE_PAR_CM, composer
@@ -192,6 +193,7 @@ function panoplies(x: Contexte): void {
     for (let i = 1; i < lignes.length; i++) if (poidsDe(p.bonus[lignes[i]!]!) <= poidsDe(p.bonus[lignes[i - 1]!]!)) {
       r.faute('panoplie', champ(l, `bonus.${lignes[i]}`), `${lignes[i]} pièces donnent moins que ${lignes[i - 1]}`, 'Chaque ligne donne le total : elle reprend la précédente et l\'augmente.');
     }
+    if (p.metier && (N !== TENUE.xp.length - 1 || [...c.panoplies.values()].some(q => q !== e && q.sain && q.def.metier === p.metier))) r.faute('panoplie', champ(l, 'metier'), `une tenue de ${p.metier} compte ${TENUE.xp.length - 1} pièces, et il n'y en a qu'une par métier`, 'Voir TENUE dans src/systeme/constantes.ts.');
     const complet = p.bonus[N];
     if (!complet) continue;
     for (const k of FIXES) if (complet[k] && (complet[k]! > 1 || niveauMax < NIVEAU_RARES)) r.faute('panoplie', champ(l, `bonus.${N}.${k}`), `+${complet[k]} ${k} en bonus de panoplie`, `Au plus 1, et pas avant le niveau ${NIVEAU_RARES}.`);

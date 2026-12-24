@@ -420,6 +420,9 @@ drôle et tendre. Entre deux quêtes, il se passe des mois : il a changé un peu
   (une Fournée qu'on pose plus loin, un bond qui revient plus vite) et qui servent le geste de la classe.
 - Noms de quêtes, de pièces, de panoplies et titres : **jamais deux fois dans tout le jeu**. Cherche avant : `grep -ri "ton nom" donnees docs/classes`.
 
+**Les tenues de métier** (moissonneur, cuisinier…, à ne pas confondre avec les panoplies de classe) s'écrivent dans `docs/tenues-de-metier.json` : quatre pièces, chacune
+`{ nom, forme, motif?, ornement?, texte }`, un profil et des ingrédients. `npx tsx outils/monter-tenues.ts` écrit `donnees/communs/tenues/`.
+
 ## 8. Les zones à part
 
 - **Pas de place sur la grande carte** (`astrelier`, `patacombes`, `grand-fournil`) : relie les cartes. `"liens": ["penderie E moule"]` : on sort de `penderie` par l'est (N, E, S,

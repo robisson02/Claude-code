@@ -311,6 +311,8 @@ export interface PanoplieDef {
   /** bonus[n] : bonus quand n pièces sont portées (n = 2 à nombre de pièces), cumulés déjà compris dans la ligne n. */
   bonus: Record<number, Partial<Record<CaracObjet, number>>>;
   classe?: ClasseId;
+  /** Une tenue de métier : ses pièces aident aussi ce métier, portées ou dans le sac (src/systeme/tenues.ts). */
+  metier?: MetierId;
   texte?: string;
 }
 
@@ -618,6 +620,8 @@ export interface SuccesDef {
     | { type: 'niveau'; niveau: number; classe?: ClasseId }
     | { type: 'metier'; metier: MetierId; niveau: number }
     | { type: 'panoplie'; panoplie: string }
+    /** Avoir sur soi n tenues de métier entières. */
+    | { type: 'tenues'; n: number }
     | { type: 'collection'; objets: string[] }
     | { type: 'cartes'; cartes: string[] };
   points: number;

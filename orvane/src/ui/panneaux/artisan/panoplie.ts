@@ -8,6 +8,7 @@ import { h } from '../../dom';
 import { caseObjet, fr, titreSection } from '../../composants';
 import { ouvrirPanneau } from '../../panneaux';
 import { texteStat, triees } from './mots';
+import { metierTenue, texteTenue } from './tenue';
 import { lignesPanoplie } from './objets';
 
 /** Mon exemplaire d'un objet : porté d'abord, sinon au sac. */
@@ -28,6 +29,7 @@ export function blocPanoplie(a: Artisan, id: string): HTMLElement[] {
       return b;
     })),
     h('div.paliers', null, lignes.map(x => h(`div.palier${x.n === atteint ? '.palier--atteint' : x.n < atteint ? '.palier--passe' : ''}`, null,
-      h('b', { 'aria-label': `${x.n} pièces :` }, x.n), h('span', null, triees(x.bonus).map(([s, v]) => texteStat(s, v)).join(', ')))))
+      h('b', { 'aria-label': `${x.n} pièces :` }, x.n), h('span', null, triees(x.bonus).map(([s, v]) => texteStat(s, v)).join(', '))))),
+    ...(p.metier ? [h('p.tenue__dit', null, fr(`Tenue de ${systeme.metier(p.metier).nom} : ses pièces aident aussi ton métier, portées ou dans le sac. ${texteTenue(a, p.metier)}`)), metierTenue(p.metier)] : [])
   ];
 }

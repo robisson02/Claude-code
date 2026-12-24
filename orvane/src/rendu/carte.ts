@@ -129,7 +129,8 @@ export class VueCarte implements Terrain {
     let y = Math.max(plafond, p.y + 6), sens = -1;
     for (let i = 0; i < 6; i++) {
       const q = this.flottants.find(f => Math.abs(f.debut - debut) < 620 && Math.abs(f.x - x) < (f.o.width + e.width) * 0.46 && Math.abs(f.y - y) < (f.o.height + e.height) * 0.36); if (!q) break;
-      const pas = (q.o.height + e.height) * 0.37; if (q.y - pas < plafond) sens = 1; y = q.y + sens * pas;
+      // Parti plus tard, il monte en retard : au-dessus, on lui laisse l'avance que l'autre a prise, sinon ils se croisent
+      const pas = (q.o.height + e.height) * 0.37, avance = 40 * (1 - (1 - Math.min(1, Math.max(0, debut - q.debut) / q.duree)) ** 2); if (q.y - pas - avance < plafond) sens = 1; y = q.y + (sens < 0 ? -pas - avance : pas);
     }
     this.flottants.push({ o: e, x, y, debut, duree: (o.duree ?? 1150) / Math.sqrt(this.vitesse), taille: e.scale, cible, pion });
   }

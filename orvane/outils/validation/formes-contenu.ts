@@ -127,7 +127,7 @@ export const OBJET = objet({
   consommable: objet({ usage: parmi(['combat', 'hors-combat', 'les-deux'], 'usage'), effets: liste(EFFET_CONSO, { min: 1 }) }, { parCombat: entier(1, 9) }),
   epice: objet({ carac: parmi(CARACS, 'caractéristique'), valeur: nombre({ min: 1 }), niveauEpice: entier(1, 3) })
 });
-export const PANOPLIE = objet({ id, nom: texte(), niveau, pieces: liste(id, { min: 2, max: 10 }), bonus: table(/^\d+$/, carac(nombre()), 'nombre de pièces') }, { classe, texte: texte() });
+export const PANOPLIE = objet({ id, nom: texte(), niveau, pieces: liste(id, { min: 2, max: 10 }), bonus: table(/^\d+$/, carac(nombre()), 'nombre de pièces') }, { classe, metier, texte: texte() });
 
 export const METIER = objet({ id: metier, nom: texte(), genre: parmi(['recolte', 'artisanat'], 'genre'), texte: texte(), icone: objet({ forme: id, couleurs: liste(couleur, { min: 1 }) }) });
 export const RECOLTE = objet({ id, nom: texte(), metier: parmi(METIERS.slice(0, 5), 'métier de récolte'), niveau, objet: id, dessin: id, repousse: entier(30, 7200), quantite: plage(1, 20) }, { dessinVide: id });
@@ -179,7 +179,7 @@ export const SUCCES = objet({
     compteur: objet({ type: T('compteur'), compteur: texte(), n: entier(1) }), 'zone-liberee': objet({ type: T('zone-liberee'), zone: id }),
     defi: objet({ type: T('defi'), donjon: id, defi: id }), monstres: objet({ type: T('monstres'), monstres: liste(id, { min: 1 }) }), quete: objet({ type: T('quete'), quete: idPoints }),
     niveau: objet({ type: T('niveau'), niveau }, { classe }), metier: objet({ type: T('metier'), metier, niveau }), panoplie: objet({ type: T('panoplie'), panoplie: id }),
-    collection: objet({ type: T('collection'), objets: liste(id, { min: 1 }) }), cartes: objet({ type: T('cartes'), cartes: liste(idPoints, { min: 1 }) })
+    tenues: objet({ type: T('tenues'), n: entier(1, 11) }), collection: objet({ type: T('collection'), objets: liste(id, { min: 1 }) }), cartes: objet({ type: T('cartes'), cartes: liste(idPoints, { min: 1 }) })
   })
 }, { titre: texte(), cache: booleen });
 export const SECRET = objet({

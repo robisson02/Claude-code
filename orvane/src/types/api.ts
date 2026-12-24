@@ -296,7 +296,7 @@ export interface ModuleSysteme {
   peutRecolter(artisan: Artisan, ressource: RessourceRecolteDef): Resultat;
   recolter(compte: Compte, artisan: Artisan, carteId: string, uid: string): { ok: boolean; raison?: string; objets?: InstanceObjet[]; xp?: number; niveaux?: number; doublon?: boolean };
   recettes(artisan: Artisan, metier: MetierId): { recette: RecetteDef; possible: number; niveauOk: boolean; manque: { objet: string; n: number }[] }[];
-  fabriquer(compte: Compte, artisan: Artisan, recette: string, n: number): { ok: boolean; raison?: string; objets?: InstanceObjet[]; xp?: number; niveaux?: number };
+  fabriquer(compte: Compte, artisan: Artisan, recette: string, n: number): { ok: boolean; raison?: string; objets?: InstanceObjet[]; xp?: number; niveaux?: number; tours?: number };
 
   // Commerce
   boutique(id: string): { nom: string; articles: { objet: ObjetDef; prix: number; stock: number | null; possible: boolean; raison?: string }[]; rachete: string[] | 'tout' };

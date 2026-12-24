@@ -81,6 +81,8 @@ export const COUP_DOEIL = { base: 0.05, parNiveau: 0.005, max: 0.3 };
 /** Un objet de plus par récolte tous les 25 niveaux au-dessus de la ressource. */
 export const RECOLTE_EN_PLUS = 25;
 export const LOT_FABRICATION_MAX = 999;
+/** Tenue de métier : ce qu'apportent 0, 1, 2, 3 puis 4 pièces, en %. XP de métier en plus ; chance en plus de doubler une récolte, ou de réussir un tour de main à l'établi. */
+export const TENUE = { xp: [0, 5, 10, 15, 30], double: [0, 3, 6, 10, 20] };
 
 export const METIERS: Record<MetierId, { nom: string; genre: MetierDef['genre'] }> = {
   moissonneur: { nom: 'Moissonneur', genre: 'recolte' }, cueilleur: { nom: 'Cueilleur', genre: 'recolte' }, pecheur: { nom: 'Pêcheur', genre: 'recolte' },

@@ -1,0 +1,99 @@
+[
+  {
+    "id": "tenue-moisson-neuve",
+    "nom": "Tenue Moisson-Neuve",
+    "niveau": 26,
+    "pieces": ["chapeau-de-l-epi-phanie", "ceinture-fauche-qui-peut", "sabots-a-ta-foin-ture", "salopette-seme-le-trouble"],
+    "bonus": { "2": { "T": 8, "remontant": 1 }, "3": { "T": 16, "remontant": 2 }, "4": { "T": 23, "remontant": 3 } },
+    "metier": "moissonneur"
+  },
+  {
+    "id": "tenue-du-fruit-du-hasard",
+    "nom": "Tenue du Fruit-du-Hasard",
+    "niveau": 28,
+    "pieces": [
+      "bonnet-haut-comme-trois-pommes",
+      "ceinture-prends-en-de-la-graine",
+      "souliers-tombe-dans-les-pommes",
+      "tablier-mi-figue-mi-raisin"
+    ],
+    "bonus": { "2": { "S": 8, "fauxFuyant": 1 }, "3": { "S": 17, "fauxFuyant": 1 }, "4": { "S": 25, "fauxFuyant": 2 } },
+    "metier": "cueilleur"
+  },
+  {
+    "id": "tenue-ca-mord",
+    "nom": "Tenue Ça-Mord",
+    "niveau": 30,
+    "pieces": ["suroit-soleil", "ceinture-garde-la-ligne", "bottes-a-noyer-le-poisson", "cire-moi-fort"],
+    "bonus": { "2": { "E": 9, "remontant": 1 }, "3": { "E": 18, "remontant": 2 }, "4": { "E": 27, "remontant": 3 } },
+    "metier": "pecheur"
+  },
+  {
+    "id": "tenue-du-grain-de-sel",
+    "nom": "Tenue du Grain-de-Sel",
+    "niveau": 32,
+    "pieces": ["casquette-sel-la-vie", "sacoche-a-sel-aire", "sabots-a-la-croque-au-sel", "gilet-sans-sel-ni-loi"],
+    "bonus": { "2": { "C": 9, "rideau": 1 }, "3": { "C": 19, "rideau": 2 }, "4": { "C": 28, "rideau": 2 } },
+    "metier": "saunier"
+  },
+  {
+    "id": "tenue-langue-de-bois",
+    "nom": "Tenue Langue-de-Bois",
+    "niveau": 34,
+    "pieces": ["bonnet-tete-de-buche", "ceinture-du-tronc-commun", "bottes-de-seve-lieues", "blouse-touchons-du-bois"],
+    "bonus": { "2": { "F": 10, "rideau": 1 }, "3": { "F": 20, "rideau": 2 }, "4": { "F": 30, "rideau": 2 } },
+    "metier": "bucheron"
+  },
+  {
+    "id": "tenue-du-chef-en-herbes",
+    "nom": "Tenue du Chef-en-Herbes",
+    "niveau": 36,
+    "pieces": ["toque-qui-est-la", "cordon-un-peu-louche", "sabots-casse-la-croute", "tablier-mijote-quelque-chose"],
+    "bonus": { "2": { "levure": 4, "remontant": 2 }, "3": { "levure": 9, "remontant": 4 }, "4": { "levure": 13, "remontant": 7 } },
+    "metier": "cuisinier"
+  },
+  {
+    "id": "tenue-poil-de-la-bete",
+    "nom": "Tenue Poil-de-la-Bête",
+    "niveau": 38,
+    "pieces": ["bonnet-d-ane-onyme", "ceinture-laisse-tomber", "sabots-poule-position", "blouse-vache-ment-bien"],
+    "bonus": { "2": { "T": 8, "remontant": 3 }, "3": { "T": 17, "remontant": 6 }, "4": { "T": 25, "remontant": 8 } },
+    "metier": "eleveur"
+  },
+  {
+    "id": "tenue-cousue-de-fil-blanc",
+    "nom": "Tenue Cousue-de-Fil-Blanc",
+    "niveau": 40,
+    "pieces": ["beret-de-fil-en-aiguille", "ceinture-metre-a-penser", "chaussons-point-de-cote", "veste-retournee"],
+    "bonus": { "2": { "S": 12, "ristourne": 2 }, "3": { "S": 23, "ristourne": 4 }, "4": { "S": 35, "ristourne": 6 } },
+    "metier": "couturier"
+  },
+  {
+    "id": "tenue-fer-play",
+    "nom": "Tenue Fer-Play",
+    "niveau": 42,
+    "pieces": ["casque-de-tole-erance", "ceinture-cle-en-main", "souliers-ferres-sur-la-question", "tablier-vis-a-vis"],
+    "bonus": { "2": { "C": 10, "ouverture": 25 }, "3": { "C": 20, "ouverture": 50 }, "4": { "C": 30, "ouverture": 75 } },
+    "metier": "outilleur"
+  },
+  {
+    "id": "tenue-or-pair",
+    "nom": "Tenue Or-Pair",
+    "niveau": 44,
+    "pieces": ["bonnet-d-or-eiller", "chaine-bijou-caillou-chou", "souliers-vair-itables", "tablier-or-normes"],
+    "bonus": {
+      "2": { "C": 6, "F": 6 },
+      "3": { "C": 13, "F": 13, "coupDeMaitre": 1 },
+      "4": { "C": 19, "F": 19, "coupDeMaitre": 1 }
+    },
+    "metier": "orfevre"
+  },
+  {
+    "id": "tenue-du-bon-pied",
+    "nom": "Tenue du Bon-Pied",
+    "niveau": 56,
+    "pieces": ["chapeau-pied-de-nez", "sacoche-a-cuir-iosites", "sabots-qui-me-bottent", "tablier-copeaux-cabana"],
+    "bonus": { "2": { "T": 16, "fauxFuyant": 1 }, "3": { "T": 32, "fauxFuyant": 3 }, "4": { "T": 47, "fauxFuyant": 4 } },
+    "metier": "sabotier"
+  }
+]

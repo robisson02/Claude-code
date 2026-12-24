@@ -1,0 +1,562 @@
+[
+  {
+    "id": "recette.chapeau-de-l-epi-phanie",
+    "metier": "couturier",
+    "niveau": 20,
+    "objet": "chapeau-de-l-epi-phanie",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "avoine-folle", "n": 5 },
+      { "objet": "orge-perlee", "n": 5 },
+      { "objet": "toile-a-torchon", "n": 2 }
+    ],
+    "xp": 36
+  },
+  {
+    "id": "recette.ceinture-fauche-qui-peut",
+    "metier": "sabotier",
+    "niveau": 22,
+    "objet": "ceinture-fauche-qui-peut",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "avoine-folle", "n": 10 },
+      { "objet": "orge-perlee", "n": 10 },
+      { "objet": "ficelle-de-cuisine", "n": 4 }
+    ],
+    "xp": 38
+  },
+  {
+    "id": "recette.sabots-a-ta-foin-ture",
+    "metier": "sabotier",
+    "niveau": 24,
+    "objet": "sabots-a-ta-foin-ture",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "avoine-folle", "n": 11 },
+      { "objet": "orge-perlee", "n": 11 },
+      { "objet": "ficelle-de-cuisine", "n": 5 }
+    ],
+    "xp": 41
+  },
+  {
+    "id": "recette.salopette-seme-le-trouble",
+    "metier": "couturier",
+    "niveau": 26,
+    "objet": "salopette-seme-le-trouble",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "avoine-folle", "n": 7 },
+      { "objet": "orge-perlee", "n": 7 },
+      { "objet": "toile-a-torchon", "n": 3 }
+    ],
+    "xp": 43
+  },
+  {
+    "id": "recette.bonnet-haut-comme-trois-pommes",
+    "metier": "couturier",
+    "niveau": 22,
+    "objet": "bonnet-haut-comme-trois-pommes",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "persil-frise", "n": 6 },
+      { "objet": "thym-du-talus", "n": 6 },
+      { "objet": "toile-a-torchon", "n": 3 }
+    ],
+    "xp": 38
+  },
+  {
+    "id": "recette.ceinture-prends-en-de-la-graine",
+    "metier": "sabotier",
+    "niveau": 24,
+    "objet": "ceinture-prends-en-de-la-graine",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "persil-frise", "n": 11 },
+      { "objet": "thym-du-talus", "n": 11 },
+      { "objet": "ficelle-de-cuisine", "n": 5 }
+    ],
+    "xp": 41
+  },
+  {
+    "id": "recette.souliers-tombe-dans-les-pommes",
+    "metier": "sabotier",
+    "niveau": 26,
+    "objet": "souliers-tombe-dans-les-pommes",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "persil-frise", "n": 12 },
+      { "objet": "thym-du-talus", "n": 12 },
+      { "objet": "ficelle-de-cuisine", "n": 5 }
+    ],
+    "xp": 43
+  },
+  {
+    "id": "recette.tablier-mi-figue-mi-raisin",
+    "metier": "couturier",
+    "niveau": 28,
+    "objet": "tablier-mi-figue-mi-raisin",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "persil-frise", "n": 7 },
+      { "objet": "thym-du-talus", "n": 7 },
+      { "objet": "toile-a-torchon", "n": 3 }
+    ],
+    "xp": 46
+  },
+  {
+    "id": "recette.suroit-soleil",
+    "metier": "couturier",
+    "niveau": 24,
+    "objet": "suroit-soleil",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "gardon-frais", "n": 7 },
+      { "objet": "ecrevisse-a-reculons", "n": 6 },
+      { "objet": "toile-a-torchon", "n": 3 }
+    ],
+    "xp": 41
+  },
+  {
+    "id": "recette.ceinture-garde-la-ligne",
+    "metier": "sabotier",
+    "niveau": 26,
+    "objet": "ceinture-garde-la-ligne",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "gardon-frais", "n": 14 },
+      { "objet": "ecrevisse-a-reculons", "n": 11 },
+      { "objet": "ficelle-de-cuisine", "n": 6 }
+    ],
+    "xp": 43
+  },
+  {
+    "id": "recette.bottes-a-noyer-le-poisson",
+    "metier": "sabotier",
+    "niveau": 28,
+    "objet": "bottes-a-noyer-le-poisson",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "gardon-frais", "n": 15 },
+      { "objet": "ecrevisse-a-reculons", "n": 12 },
+      { "objet": "ficelle-de-cuisine", "n": 6 }
+    ],
+    "xp": 46
+  },
+  {
+    "id": "recette.cire-moi-fort",
+    "metier": "couturier",
+    "niveau": 30,
+    "objet": "cire-moi-fort",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "gardon-frais", "n": 9 },
+      { "objet": "ecrevisse-a-reculons", "n": 7 },
+      { "objet": "toile-a-torchon", "n": 4 }
+    ],
+    "xp": 48
+  },
+  {
+    "id": "recette.casquette-sel-la-vie",
+    "metier": "couturier",
+    "niveau": 26,
+    "objet": "casquette-sel-la-vie",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "sel-gris", "n": 10 },
+      { "objet": "fer-blanc-brut", "n": 7 },
+      { "objet": "toile-a-torchon", "n": 3 }
+    ],
+    "xp": 43
+  },
+  {
+    "id": "recette.sacoche-a-sel-aire",
+    "metier": "sabotier",
+    "niveau": 28,
+    "objet": "sacoche-a-sel-aire",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "sel-gris", "n": 19 },
+      { "objet": "fer-blanc-brut", "n": 12 },
+      { "objet": "ficelle-de-cuisine", "n": 5 }
+    ],
+    "xp": 46
+  },
+  {
+    "id": "recette.sabots-a-la-croque-au-sel",
+    "metier": "sabotier",
+    "niveau": 30,
+    "objet": "sabots-a-la-croque-au-sel",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "sel-gris", "n": 20 },
+      { "objet": "fer-blanc-brut", "n": 13 },
+      { "objet": "ficelle-de-cuisine", "n": 5 }
+    ],
+    "xp": 48
+  },
+  {
+    "id": "recette.gilet-sans-sel-ni-loi",
+    "metier": "couturier",
+    "niveau": 32,
+    "objet": "gilet-sans-sel-ni-loi",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "sel-gris", "n": 13 },
+      { "objet": "fer-blanc-brut", "n": 8 },
+      { "objet": "toile-a-torchon", "n": 4 }
+    ],
+    "xp": 50
+  },
+  {
+    "id": "recette.bonnet-tete-de-buche",
+    "metier": "couturier",
+    "niveau": 28,
+    "objet": "bonnet-tete-de-buche",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fagot-de-four", "n": 11 },
+      { "objet": "buche-de-chene", "n": 6 },
+      { "objet": "toile-a-torchon", "n": 3 }
+    ],
+    "xp": 46
+  },
+  {
+    "id": "recette.ceinture-du-tronc-commun",
+    "metier": "sabotier",
+    "niveau": 30,
+    "objet": "ceinture-du-tronc-commun",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fagot-de-four", "n": 21 },
+      { "objet": "buche-de-chene", "n": 12 },
+      { "objet": "ficelle-de-cuisine", "n": 6 }
+    ],
+    "xp": 48
+  },
+  {
+    "id": "recette.bottes-de-seve-lieues",
+    "metier": "sabotier",
+    "niveau": 32,
+    "objet": "bottes-de-seve-lieues",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fagot-de-four", "n": 23 },
+      { "objet": "buche-de-chene", "n": 13 },
+      { "objet": "ficelle-de-cuisine", "n": 7 }
+    ],
+    "xp": 50
+  },
+  {
+    "id": "recette.blouse-touchons-du-bois",
+    "metier": "couturier",
+    "niveau": 34,
+    "objet": "blouse-touchons-du-bois",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fagot-de-four", "n": 13 },
+      { "objet": "buche-de-chene", "n": 8 },
+      { "objet": "toile-a-torchon", "n": 4 }
+    ],
+    "xp": 53
+  },
+  {
+    "id": "recette.toque-qui-est-la",
+    "metier": "couturier",
+    "niveau": 30,
+    "objet": "toque-qui-est-la",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "thym-du-talus", "n": 6 },
+      { "objet": "sel-gris", "n": 11 },
+      { "objet": "soupe-sans-grimace", "n": 2 },
+      { "objet": "toile-a-torchon", "n": 3 }
+    ],
+    "xp": 56
+  },
+  {
+    "id": "recette.cordon-un-peu-louche",
+    "metier": "sabotier",
+    "niveau": 32,
+    "objet": "cordon-un-peu-louche",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "thym-du-talus", "n": 10 },
+      { "objet": "sel-gris", "n": 19 },
+      { "objet": "soupe-sans-grimace", "n": 3 },
+      { "objet": "ficelle-de-cuisine", "n": 5 }
+    ],
+    "xp": 59
+  },
+  {
+    "id": "recette.sabots-casse-la-croute",
+    "metier": "sabotier",
+    "niveau": 34,
+    "objet": "sabots-casse-la-croute",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "thym-du-talus", "n": 10 },
+      { "objet": "sel-gris", "n": 20 },
+      { "objet": "soupe-sans-grimace", "n": 3 },
+      { "objet": "ficelle-de-cuisine", "n": 5 }
+    ],
+    "xp": 62
+  },
+  {
+    "id": "recette.tablier-mijote-quelque-chose",
+    "metier": "couturier",
+    "niveau": 36,
+    "objet": "tablier-mijote-quelque-chose",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "thym-du-talus", "n": 7 },
+      { "objet": "sel-gris", "n": 13 },
+      { "objet": "soupe-sans-grimace", "n": 2 },
+      { "objet": "toile-a-torchon", "n": 4 }
+    ],
+    "xp": 64
+  },
+  {
+    "id": "recette.bonnet-d-ane-onyme",
+    "metier": "couturier",
+    "niveau": 32,
+    "objet": "bonnet-d-ane-onyme",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "patee-maison", "n": 3 },
+      { "objet": "orge-perlee", "n": 7 },
+      { "objet": "toile-a-torchon", "n": 3 }
+    ],
+    "xp": 50
+  },
+  {
+    "id": "recette.ceinture-laisse-tomber",
+    "metier": "sabotier",
+    "niveau": 34,
+    "objet": "ceinture-laisse-tomber",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "patee-maison", "n": 5 },
+      { "objet": "orge-perlee", "n": 12 },
+      { "objet": "ficelle-de-cuisine", "n": 5 }
+    ],
+    "xp": 53
+  },
+  {
+    "id": "recette.sabots-poule-position",
+    "metier": "sabotier",
+    "niveau": 36,
+    "objet": "sabots-poule-position",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "patee-maison", "n": 5 },
+      { "objet": "orge-perlee", "n": 13 },
+      { "objet": "ficelle-de-cuisine", "n": 5 }
+    ],
+    "xp": 55
+  },
+  {
+    "id": "recette.blouse-vache-ment-bien",
+    "metier": "couturier",
+    "niveau": 38,
+    "objet": "blouse-vache-ment-bien",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "patee-maison", "n": 4 },
+      { "objet": "orge-perlee", "n": 9 },
+      { "objet": "toile-a-torchon", "n": 4 }
+    ],
+    "xp": 58
+  },
+  {
+    "id": "recette.beret-de-fil-en-aiguille",
+    "metier": "couturier",
+    "niveau": 34,
+    "objet": "beret-de-fil-en-aiguille",
+    "quantite": 1,
+    "ingredients": [{ "objet": "toile-a-torchon", "n": 6 }, { "objet": "ficelle-de-cuisine", "n": 14 }],
+    "xp": 44
+  },
+  {
+    "id": "recette.ceinture-metre-a-penser",
+    "metier": "sabotier",
+    "niveau": 36,
+    "objet": "ceinture-metre-a-penser",
+    "quantite": 1,
+    "ingredients": [{ "objet": "toile-a-torchon", "n": 6 }, { "objet": "ficelle-de-cuisine", "n": 15 }],
+    "xp": 46
+  },
+  {
+    "id": "recette.chaussons-point-de-cote",
+    "metier": "sabotier",
+    "niveau": 38,
+    "objet": "chaussons-point-de-cote",
+    "quantite": 1,
+    "ingredients": [{ "objet": "toile-a-torchon", "n": 6 }, { "objet": "ficelle-de-cuisine", "n": 15 }],
+    "xp": 48
+  },
+  {
+    "id": "recette.veste-retournee",
+    "metier": "couturier",
+    "niveau": 40,
+    "objet": "veste-retournee",
+    "quantite": 1,
+    "ingredients": [{ "objet": "toile-a-torchon", "n": 7 }, { "objet": "ficelle-de-cuisine", "n": 16 }],
+    "xp": 50
+  },
+  {
+    "id": "recette.casque-de-tole-erance",
+    "metier": "couturier",
+    "niveau": 36,
+    "objet": "casque-de-tole-erance",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "feuille-de-fer-blanc", "n": 4 },
+      { "objet": "fer-blanc-brut", "n": 6 },
+      { "objet": "toile-a-torchon", "n": 3 }
+    ],
+    "xp": 55
+  },
+  {
+    "id": "recette.ceinture-cle-en-main",
+    "metier": "sabotier",
+    "niveau": 38,
+    "objet": "ceinture-cle-en-main",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "feuille-de-fer-blanc", "n": 5 },
+      { "objet": "fer-blanc-brut", "n": 8 },
+      { "objet": "ficelle-de-cuisine", "n": 4 }
+    ],
+    "xp": 58
+  },
+  {
+    "id": "recette.souliers-ferres-sur-la-question",
+    "metier": "sabotier",
+    "niveau": 40,
+    "objet": "souliers-ferres-sur-la-question",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "feuille-de-fer-blanc", "n": 6 },
+      { "objet": "fer-blanc-brut", "n": 9 },
+      { "objet": "ficelle-de-cuisine", "n": 4 }
+    ],
+    "xp": 60
+  },
+  {
+    "id": "recette.tablier-vis-a-vis",
+    "metier": "couturier",
+    "niveau": 42,
+    "objet": "tablier-vis-a-vis",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "feuille-de-fer-blanc", "n": 4 },
+      { "objet": "fer-blanc-brut", "n": 7 },
+      { "objet": "toile-a-torchon", "n": 3 }
+    ],
+    "xp": 62
+  },
+  {
+    "id": "recette.bonnet-d-or-eiller",
+    "metier": "couturier",
+    "niveau": 38,
+    "objet": "bonnet-d-or-eiller",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "chainette-de-fer-blanc", "n": 3 },
+      { "objet": "fer-blanc-brut", "n": 8 },
+      { "objet": "toile-a-torchon", "n": 3 }
+    ],
+    "xp": 58
+  },
+  {
+    "id": "recette.chaine-bijou-caillou-chou",
+    "metier": "sabotier",
+    "niveau": 40,
+    "objet": "chaine-bijou-caillou-chou",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "chainette-de-fer-blanc", "n": 4 },
+      { "objet": "fer-blanc-brut", "n": 12 },
+      { "objet": "ficelle-de-cuisine", "n": 4 }
+    ],
+    "xp": 60
+  },
+  {
+    "id": "recette.souliers-vair-itables",
+    "metier": "sabotier",
+    "niveau": 42,
+    "objet": "souliers-vair-itables",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "chainette-de-fer-blanc", "n": 5 },
+      { "objet": "fer-blanc-brut", "n": 13 },
+      { "objet": "ficelle-de-cuisine", "n": 5 }
+    ],
+    "xp": 62
+  },
+  {
+    "id": "recette.tablier-or-normes",
+    "metier": "couturier",
+    "niveau": 44,
+    "objet": "tablier-or-normes",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "chainette-de-fer-blanc", "n": 4 },
+      { "objet": "fer-blanc-brut", "n": 10 },
+      { "objet": "toile-a-torchon", "n": 4 }
+    ],
+    "xp": 65
+  },
+  {
+    "id": "recette.chapeau-pied-de-nez",
+    "metier": "couturier",
+    "niveau": 50,
+    "objet": "chapeau-pied-de-nez",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "liege-rieur", "n": 6 },
+      { "objet": "buche-de-chene", "n": 8 },
+      { "objet": "toile-a-torchon", "n": 3 }
+    ],
+    "xp": 72
+  },
+  {
+    "id": "recette.sacoche-a-cuir-iosites",
+    "metier": "sabotier",
+    "niveau": 52,
+    "objet": "sacoche-a-cuir-iosites",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "liege-rieur", "n": 4 },
+      { "objet": "buche-de-chene", "n": 5 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 74
+  },
+  {
+    "id": "recette.sabots-qui-me-bottent",
+    "metier": "sabotier",
+    "niveau": 54,
+    "objet": "sabots-qui-me-bottent",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "liege-rieur", "n": 5 },
+      { "objet": "buche-de-chene", "n": 6 },
+      { "objet": "semelle-de-liege", "n": 3 }
+    ],
+    "xp": 77
+  },
+  {
+    "id": "recette.tablier-copeaux-cabana",
+    "metier": "couturier",
+    "niveau": 56,
+    "objet": "tablier-copeaux-cabana",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "liege-rieur", "n": 7 },
+      { "objet": "buche-de-chene", "n": 9 },
+      { "objet": "toile-a-torchon", "n": 4 }
+    ],
+    "xp": 79
+  }
+]
