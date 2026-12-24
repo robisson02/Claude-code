@@ -221,8 +221,10 @@ La première fois qu'on entre dans un pays, un court texte le raconte (`texteArr
 - **Groupes** visibles sur les cartes, 1 à 6 monstres, niveau affiché ; ils se promènent, on les touche pour voir leur fiche
   (membres, niveaux, XP et butin possible, difficulté estimée), puis « Engager ». Le combat a lieu sur la carte même. L'**Arrivage**
   (bonus) grandit avec le temps, jusqu'à +100 %. Un groupe vaincu revient après quelques minutes.
-- **Difficulté visée** au niveau de la zone, avec un équipement normal, seul : 4 à 6 manches, 25 à 40 % de Victuailles perdues,
-  au plus 5 % de défaites contre un groupe normal ; un groupe marqué « brigade » est fait pour 2 à 4 artisans.
+- **Difficulté visée** au niveau de la zone, seul contre un groupe normal : 4 à 7 manches et au plus 5 % de défaites. Avec des pièces
+  ordinaires d'un pays plus tôt, on y laisse 20 à 40 % de ses Victuailles ; avec ce qui se fait de mieux, 15 à 35 %. Les vingt premiers
+  niveaux sont plus courts et plus doux. Le « mordant » d'un pays (sa fiche) règle ce que frappent ses bêtes sans allonger les combats. Un
+  groupe marqué « brigade » est fait pour 2 à 4 artisans.
 
 ## 6. Métiers
 

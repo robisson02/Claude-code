@@ -15,7 +15,7 @@ import type { Case } from '../../types/commun';
 import { copieCase, distance, meme } from '../base';
 import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
 import {
-  aEtat, artisans, autour, contient, debout, defi, dirVers, frapperCases, memoireDe, milieu, parBrigade, part, plusProche, pourcent,
+  aEtat, artisans, autour, contient, debout, defi, degager, dirVers, frapperCases, memoireDe, milieu, parBrigade, part, plusProche, pourcent,
   regarder, retirerAnnonce, terrainEn, voisines
 } from './outils';
 
@@ -190,12 +190,8 @@ function charger(ctx: ContexteBoss): void {
   if (touche) defi(ctx, 'jamais-charge', false);
   if (!boss.vivant) return;
   // Le passage se libère : les pochettes finissent en confettis, les autres sont écartés.
-  for (const c of [...ctx.vivants('artisans'), ...ctx.vivants('monstres')]) {
-    if (c.id === boss.id || !contient(cases, c.case)) continue;
-    if (m.pochettes.includes(c.id)) { actions.retirer(c.id, 'Des confettis !'); continue; }
-    const place = autour(ctx, c.case!, 6, k => ctx.libre(k) && !contient(cases, k))[0];
-    if (place) actions.teleporter(c.id, place);
-  }
+  for (const c of ctx.vivants('monstres')) if (m.pochettes.includes(c.id) && contient(cases, c.case)) actions.retirer(c.id, 'Des confettis !');
+  degager(ctx, cases);
   actions.deplacer(boss.id, cases);
   // Un piège l'a peut-être arrêté en route.
   if (!boss.vivant || !mur || distance(boss.case!, mur.case) !== 1) return;

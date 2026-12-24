@@ -115,6 +115,8 @@ function assembler(k: Casting, brut: unknown, communs: Communs, fichier: string)
   monterPnj(a);
   const secrets = monterSecrets(a), donjons = monterDonjons(a, monstres, fichesDonjon, libres), zone = monterZone(a, monstres, recoltes), succes = monterSucces(a, zone, annonces, boss.find(b => b.secret));
   if (carnet.fautes.length) return rate;
+  // Après les groupes et les salles : le mordant change ce que coûte un combat, pas qui sort avec qui.
+  if (zone.mordant) for (const m of monstres) if (a.adversaires.some(x => x.id === m.id)) m.multiplicateurs.degats = Math.round(m.multiplicateurs.degats * zone.mordant * 100) / 100;
   const listes: [string, unknown[]][] = [
     ['monstres', monstres], ['boss', boss], ['objets', a.propres], ['panoplies', a.panoplies], ['recettes', a.recettes], ['recoltes', a.recoltes], ['pnj', a.pnj], ['dialogues', a.dialogues], ['quetes', a.quetes],
     ['donjons', donjons], ['boutiques', a.boutiques], ['succes', succes], ['secrets', secrets]

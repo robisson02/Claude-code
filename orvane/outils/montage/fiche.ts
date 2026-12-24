@@ -52,6 +52,8 @@ export interface FicheSecret {
 }
 export interface Fiche {
   zone: string; sousTitre: string; arrivee: string; liberee?: string; style: string; musique?: string; flancs?: string; meteo?: number; parent?: string;
+  /** Multiplie les dégâts des bêtes du pays (pas du boss ni de ses invités), une fois les groupes composés : 1 par défaut. Se règle avec « npm run simuler ». */
+  mordant?: number;
   monstres: Record<string, FicheMonstre>; /** Boss et invités viennent de docs/boss/ ; ce qui est écrit ici s'y ajoute ou le remplace, champ par champ. */ invites?: Record<string, Partial<FicheMonstre>>; boss?: Record<string, unknown>;
   donjon?: Record<string, unknown>; panoplie?: FichePanoplie; panoplieBoss?: FichePanoplie; panoplieBossFinal?: FichePanoplie;
   compagnon?: FicheObjet; objets: Record<string, string | FicheObjet>; nouveaux?: FicheNouveau[];
@@ -122,7 +124,7 @@ export const FICHE: Forme = objet(
   {
     monstres: table(/^[a-z0-9-]+$/, MONSTRE, 'monstre'), invites: table(/^[a-z0-9-]+$/, libre, 'invité'), boss: libre, donjon: libre, panoplie: PANOPLIE, panoplieBoss: PANOPLIE, panoplieBossFinal: PANOPLIE,
     compagnon: objet({ texte: texte() }, OBJET_LIBRE), nouveaux: liste(ouTexte(NOUVEAU)), chapitre: QUETE, secondaires: liste(QUETE, { max: 6 }), secrets: liste(SECRET, { max: 4 }),
-    liberee: texte(), musique: texte(), flancs: texte(), meteo: nombre({ min: 0, max: 1 }), parent: texte(), sbires: liste(texte()), groupes: liste(texte()), decors: table(/^[a-z0-9-]+$/, DECOR, 'décor'),
+    liberee: texte(), musique: texte(), flancs: texte(), meteo: nombre({ min: 0, max: 1 }), mordant: nombre({ min: 0.6, max: 2 }), parent: texte(), sbires: liste(texte()), groupes: liste(texte()), decors: table(/^[a-z0-9-]+$/, DECOR, 'décor'),
     liens: liste(texte()), passages: liste(texte()), recoltes: liste(texte()), envahies: liste(texte()), niveauxCartes: table(/^[a-z0-9.-]+$/, texte(), 'carte'), succes: table(['liberee', 'bestiaire', 'cartes', 'panoplie', 'quetes'], texte(), 'succès')
   });
 export const DONJON = objet({}, { texte: texte(), titre: texte(), salles: liste(texte(), { min: 3, max: 3 }), groupes: libre });

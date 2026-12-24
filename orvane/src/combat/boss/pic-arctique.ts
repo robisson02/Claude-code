@@ -15,7 +15,8 @@ import type { Case } from '../../types/commun';
 import { copieCase, distance } from '../base';
 import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
 import {
-  annonceDue, artisans, autour, contient, debout, defi, dirVers, espacer, frapperCases, interet, marche, memoireDe, milieu, parBrigade, part, retirerAnnonce, voisines
+  annonceDue, artisans, autour, blesseEn, contient, debout, defi, dirVers, espacer, estDe, frapperCases, interet, marche, memoireDe, milieu, parBrigade, part,
+  retirerAnnonce, voisines
 } from './outils';
 
 const PAIN = 'pain-de-glace', DEDANS = ['patou-patate', 'ours-garbure', 'aligot-gator', 'mauvais-glacon'];
@@ -179,7 +180,7 @@ export const picArctique: MecaniqueBoss = {
   },
   apresDeplacement(ctx, c) { if (pris(ctx, c) || c.monstre === PAIN) montrer(ctx); },
   apresSort(ctx, { lanceur, sort, case: ou, depuis }) {
-    if (lanceur.camp !== 'artisans' || (sort.element !== 'F' && !sort.effets.some(b => b.element === 'F'))) return;
+    if (lanceur.camp !== 'artisans' || !estDe(sort, 'F')) return;
     const cases = ctx.casesDe(sort.zone, ou, dirVers(depuis, ou));
     for (const a of artisans(ctx)) if (pris(ctx, a) && contient(cases, a.case)) degivrer(ctx, a, true);
     montrer(ctx);
@@ -220,6 +221,12 @@ export const picArctique: MecaniqueBoss = {
     degivrer(ctx, qui);
     montrer(ctx);
     return { ok: true, evenements: [] };
+  },
+  // Un sort Flambée par manche fait fondre une pièce d'armure, et dégivre un ami.
+  attraits(ctx, artisan, sort) {
+    const m = memoire(ctx), { boss, etat } = ctx;
+    if (!estDe(sort, 'F')) return [];
+    return [...(m.armure && boss.case && m.fondu[artisan.id] !== etat.manche && blesseEn(sort, 'F') ? [{ case: boss.case, valeur: 4 }] : []), ...debouts(ctx, [...m.givres, ...m.geles]).map(a => ({ case: a.case!, valeur: 2 }))];
   },
   conseilIA: (ctx, artisan) => (aRechauffer(ctx, artisan) && !(memoire(ctx).givres.includes(artisan.id) && auChaud(ctx, artisan) && artisan.pas < 1) ? 'rechauffer' : null)
 };

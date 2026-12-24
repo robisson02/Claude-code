@@ -458,7 +458,7 @@ quantités, les valeurs et l'XP. Une bête nouvelle demande un dessin (`outils/a
 | un monstre | `faible`, `victuailles`, `degats`, `cm`, `pas`, `ouverture`, `rideau`, `fauxFuyant`, `rayon`, `commis`, `conservation {"F": 20, "E": -20}`, `xp`, `ble`, `role`, `comportement`, `element`, `famille`, `taille`, `butin ["objet 20% x1-2"]` |
 | une pièce, un objet | la forme longue `{ "allure": …, "texte": …, "profil": …, "niveau": …, "prix": …, "plus": …, "couleurs": […] }` à la place de la ligne |
 | le donjon | `groupes` : trois salles, chacune quatre listes de monstres (pour 1, 2, 3 et 4 artisans) |
-| la zone | `liberee`, `musique`, `flancs` (matière des bords), `meteo` (fréquence de 0 à 1), `sbires` (trois), `envahies` (cartes tenues par les Enseignes), `groupes ["a + b x2 3 brigade 2"]` (poids 3, dès 2 artisans), `niveauxCartes {"voie-lactee": "1-3"}` (niveau des groupes d'une carte ; d'ordinaire, il monte du village au donjon), `recoltes ["champ-de-seigle 2"]` (densité), `decors {"id": {"densite": 0.4}}` |
+| la zone | `liberee`, `musique`, `flancs` (matière des bords), `meteo` (fréquence de 0 à 1), `mordant` (multiplie les dégâts des bêtes du pays, 1 par défaut : se règle avec `npm run simuler -- --zone <zone> --equipement courant`), `sbires` (trois), `envahies` (cartes tenues par les Enseignes), `groupes ["a + b x2 3 brigade 2"]` (poids 3, dès 2 artisans), `niveauxCartes {"voie-lactee": "1-3"}` (niveau des groupes d'une carte ; d'ordinaire, il monte du village au donjon), `recoltes ["champ-de-seigle 2"]` (densité), `decors {"id": {"densite": 0.4}}` |
 
 `victuailles`, `degats`, `ouverture`, `rideau`, `fauxFuyant`, `xp` et `ble` sont des **multiples** d'un monstre normal du niveau : 1 = normal.
 

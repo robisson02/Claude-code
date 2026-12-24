@@ -17,7 +17,7 @@ import type { SortDef } from '../../types/contenu';
 import { copieCase, distance, meme } from '../base';
 import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
 import {
-  aEtat, annonceDue, arreter, artisans, autour, bonus, contient, defi, dirVers, frapperCases, ligne, memoireDe, parBrigade, part, plusProche, pourcent, regarder, retirerAnnonce
+  aEtat, annonceDue, arreter, artisans, autour, bonus, contient, defi, degager, dirVers, frapperCases, ligne, memoireDe, parBrigade, part, plusProche, pourcent, regarder, retirerAnnonce
 } from './outils';
 
 /** Crans de la jauge, de 1 à 4 artisans. */
@@ -97,11 +97,7 @@ function reculer(ctx: ContexteBoss, route: Case[], sens: Case): void {
   const { boss, actions } = ctx;
   actions.effet('recul-atchoum', { de: boss.case!, vers: route });
   frapperCases(ctx, route, ATCHOUM.recul, 'T', { raison: 'Il recule' });
-  for (const c of [...ctx.vivants('artisans'), ...ctx.vivants('monstres')]) {
-    if (c.id === boss.id || !contient(route, c.case)) continue;
-    const place = autour(ctx, c.case!, 6, k => ctx.libre(k) && !contient(route, k))[0];
-    if (place) actions.teleporter(c.id, place);
-  }
+  degager(ctx, route);
   if (!boss.vivant) return;
   actions.deplacer(boss.id, route);
   regarderDevant(ctx, sens);

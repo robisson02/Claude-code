@@ -19,7 +19,8 @@ import type { Case } from '../../types/commun';
 import { copieCase, distance } from '../base';
 import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
 import {
-  annonceDue, arreter, artisans, autour, contient, debout, defi, espacer, horsJeu, interet, marche, memoireDe, parBrigade, part, pourcent, retirerAnnonce, terrainEn, voisines
+  annonceDue, arreter, artisans, autour, contient, debout, defi, espacer, estDe, horsJeu, interet, marche, memoireDe, parBrigade, part, pourcent,
+  retirerAnnonce, terrainEn, voisines
 } from './outils';
 
 const SPORE = 'spore-boutique', GERANT = 'franchignon';
@@ -246,8 +247,10 @@ export const champPignon: MecaniqueBoss = {
     m.gerants = m.gerants.filter(id => id !== c.id);
     if (b) { oublier(ctx, b); montrer(ctx); }
   },
+  // Un sort Terroir coupe le fil, ou la boutique, de loin.
+  attraits: (ctx, _, sort) => (estDe(sort, 'T') ? memoire(ctx).boutiques.flatMap(b => [...b.fil, debout(ctx, b.id)?.case].flatMap(c => (c ? [{ case: c, valeur: b.ouverte ? 2.5 : 2, une: true as const }] : []))) : []),
   apresSort(ctx, { lanceur, sort, zone }) {
-    if (lanceur.camp !== 'artisans' || !ctx.boss.vivant || (sort.element !== 'T' && !sort.effets.some(e => e.element === 'T'))) return;
+    if (lanceur.camp !== 'artisans' || !ctx.boss.vivant || !estDe(sort, 'T')) return;
     const coupes = memoire(ctx).boutiques.filter(b => [...b.fil, debout(ctx, b.id)?.case ?? null].some(c => contient(zone, c)));
     for (const b of coupes) couper(ctx, b);
     if (coupes.length) montrer(ctx);

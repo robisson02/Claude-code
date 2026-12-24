@@ -453,6 +453,8 @@ export interface ZoneDef {
   biome: BiomeDef;
   cartes: CarteDef[];
   passages: PassageDef[];
+  /** Ce que le pays ajoute aux dégâts de ses bêtes, déjà compté dans leurs multiplicateurs : le validateur en tient compte pour peser les groupes. */
+  mordant?: number;
   monstres: string[];
   rares: string[];
   groupes: GroupeDef[];

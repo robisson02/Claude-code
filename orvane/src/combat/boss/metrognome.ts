@@ -16,7 +16,8 @@ import type { Case } from '../../types/commun';
 import { copieCase, distance } from '../base';
 import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
 import {
-  annonceDue, arreter, artisans, autour, contient, defi, dirVers, espacer, frapperCases, memoireDe, milieu, parBrigade, part, terrainEn, voisines
+  annonceDue, arreter, artisans, autour, contient, defi, dirVers, espacer, estDe, frapperCases, memoireDe, milieu, parBrigade, part, terrainEn,
+  voisines
 } from './outils';
 
 /** Dégâts sur le tic et sur le tac, en % ; CM pour laisser passer le tac. */
@@ -185,9 +186,10 @@ export const metrognome: MecaniqueBoss = {
     if (sort && valeur > 0 && m.tac && !m.repart && cible.camp === 'monstres' && aSonTour(ctx, source)) defi(ctx, 'sens-du-rythme', false);
     if (cible.id === boss.id && boss.vivant && part(boss) <= 0.5 && phase(ctx) < 2) actions.phase(2);
   },
+  attraits: (ctx, _, sort) => (estDe(sort, 'F') ? memoire(ctx).fours.filter(f => !f.allume).map(f => ({ case: f.case, valeur: 1 })) : []),
   apresSort(ctx, { lanceur, sort, zone }) {
     const m = memoire(ctx);
-    if (lanceur.camp === 'artisans' && (sort.element === 'F' || sort.effets.some(b => b.element === 'F'))) rallumer(ctx, m.fours.filter(f => !f.allume && contient(zone, f.case)));
+    if (lanceur.camp === 'artisans' && estDe(sort, 'F')) rallumer(ctx, m.fours.filter(f => !f.allume && contient(zone, f.case)));
     if (aSonTour(ctx, lanceur)) m.tac = !m.tac;
     montrer(ctx);
   },

@@ -15,7 +15,8 @@ import type { Case } from '../../types/commun';
 import { copieCase, distance, meme } from '../base';
 import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
 import {
-  annonceDue, approcher, arreter, artisans, autour, bonus, bouclier, coupDuBoss, defi, espacer, frapperCases, interet, marche, memoireDe, milieu, parBrigade, part, pourcent
+  annonceDue, approcher, arreter, artisans, autour, blesseEn, bonus, bouclier, coupDuBoss, defi, espacer, frapperCases, interet, marche, memoireDe,
+  milieu, parBrigade, part, pourcent
 } from './outils';
 
 const FIDELE = 'fidele-au-poste';
@@ -203,6 +204,7 @@ export const idole: MecaniqueBoss = {
     servir(ctx, c, chemin);
     montrer(ctx);
   },
+  attraits: (ctx, _, sort) => (memoire(ctx).cous.length && ctx.boss.case && blesseEn(sort, 'F') ? [{ case: ctx.boss.case, valeur: 3 }] : []),
   apresDegats(ctx, { cible, perdu, element, sort }) {
     const m = memoire(ctx), { boss, actions, etat } = ctx;
     if (cible.id !== boss.id || !boss.vivant) return;

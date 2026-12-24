@@ -69,6 +69,7 @@ calculs de l'IA, des centaines de fois par tour : il lit et répond, il n'écrit
 | `actionsJoueur(ctx, artisan)` | Les boutons propres au combat. Toujours les lister : `disponible: false` et une `raison` pour les griser. | **muet** |
 | `agir(ctx, artisan, id)` | Bouton pressé, CM déjà payés. `{ ok: true, evenements: [] }`, ou `{ ok: false, raison }` (CM rendus) **avant** d'avoir rien changé. | vivant |
 | `conseilIA(ctx, artisan)` | L'id de l'action qu'un artisan joué par l'ordinateur devrait prendre, ou `null`. | **muet** |
+| `attraits(ctx, artisan, sort)` | Si un élément sert la mécanique : les cases où ce sort est utile à l'ordinateur, et combien (`valeur: 1` = un coup ordinaire ; `une: true` : plusieurs cases touchées ne comptent qu'une fois ; `case: null` : n'importe où). `estDe(sort, 'F')` et `blesseEn(sort, 'F')` disent si le sort est de cet élément, ou s'il blesse avec. | **muet** |
 
 Le contexte donne aussi `etat` (à lire), `boss`, `memoire`, `alea` (le seul hasard permis), `vivants(camp)`, `distance`, `libre(case)` et
 `casesDe({ forme, taille }, centre, orientation?)` : `case croix rond anneau ligne travers cone demi-rond carre terrain`.
@@ -95,7 +96,9 @@ Le contexte donne aussi `etat` (à lire), `boss`, `memoire`, `alea` (le seul has
 **`outils.ts`** (chaque fonction y est décrite) : `memoireDe defi` · `debout aEtat artisans parBrigade plusProche part pourcent` ·
 `voisines terrainEn contient cote dirVers ligne autour espacer marche` · `meilleurChemin approcher fuir` · `noyer assecher` · `annonceDue
 retirerAnnonce paliersPasses` · `donnerSort retirerSort lancerSort volerObjet donnerObjet nettoyer changerDeCamp` · `deguiser demasquer
-interet horsJeu enJeu` · `bonus bouclier regarder frapperCases`.
+interet horsJeu enJeu` · `bonus bouclier regarder frapperCases degager`.
+Un boss qui parcourt un chemin écrit d'avance appelle `degager(ctx, chemin)` juste avant `deplacer` : les combattants sont posés à côté, les Ustensiles
+sont écrasés. Sans cela, le premier Ustensile posé sur sa route l'arrête pour de bon.
 
 États utiles : `etourdi` (tour sauté), `invulnerable`, `silence` (plus que le Coup d'outil), `aveugle` (Rayon 2), `enracine`, `plante` (ne se
 pousse pas), `pesant` (ni bond ni échange), `derobe` (invisible), `marque` (+10 % reçus, visé d'abord), `brule` (¼ de coup par tour et couche).

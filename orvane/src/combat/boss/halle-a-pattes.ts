@@ -15,7 +15,7 @@ import type { Case } from '../../types/commun';
 import { copieCase, distance, meme } from '../base';
 import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
 import {
-  annonceDue, artisans, autour, contient, defi, dirVers, frapperCases, ligne, marche, memoireDe, parBrigade, part, regarder, retirerAnnonce, voisines
+  annonceDue, artisans, autour, contient, defi, degager, dirVers, estDe, frapperCases, ligne, marche, memoireDe, parBrigade, part, regarder, retirerAnnonce, voisines
 } from './outils';
 
 const MARCHE = { pas: 3, puissance: 1.2 };
@@ -107,11 +107,7 @@ function marcher(ctx: ContexteBoss): void {
   frapperCases(ctx, route, MARCHE.puissance, 'T', { raison: 'Piétiné' });
   if (!boss.vivant) return;
   // Qui reste en travers est écarté du passage.
-  for (const c of [...ctx.vivants('artisans'), ...ctx.vivants('monstres')]) {
-    if (c.id === boss.id || !contient(route, c.case)) continue;
-    const place = autour(ctx, c.case!, 6, k => ctx.libre(k) && !contient(route, k))[0];
-    if (place) actions.teleporter(c.id, place);
-  }
+  degager(ctx, route);
   actions.deplacer(boss.id, route);
   const fin = route.findIndex(c => meme(c, boss.case));
   for (const c of [depart, ...route.slice(0, Math.max(0, fin))]) if (!meme(c, boss.case)) goudronner(ctx, c);
@@ -187,7 +183,7 @@ export const halleAPattes: MecaniqueBoss = {
   apresSort(ctx, { lanceur, sort, case: ou, depuis }) {
     const m = memoire(ctx), patte = m.touchee;
     if (lanceur.camp !== 'artisans') return;
-    if (sort.element === 'T' || sort.effets.some(b => b.element === 'T')) rouvrir(ctx, ctx.casesDe(sort.zone, ou, dirVers(depuis, ou)));
+    if (estDe(sort, 'T')) rouvrir(ctx, ctx.casesDe(sort.zone, ou, dirVers(depuis, ou)));
     m.touchee = null;
     if (patte !== null && ctx.boss.vivant && !m.releve) {
       const i = patte as 0 | 1;
@@ -212,6 +208,9 @@ export const halleAPattes: MecaniqueBoss = {
     montrer(ctx);
     return { ok: true, evenements: [] };
   },
+  // Un sort Terroir rouvre tous les étals de sa zone : précieux là où un ami est garé.
+  // Garé lui-même, il rouvre sa case sans dépenser de sort : c'est pour dégager un ami que le Terroir vaut cher.
+  attraits: (ctx, moi, sort) => (estDe(sort, 'T') ? memoire(ctx).parking.map(k => ({ case: k.case, valeur: artisans(ctx).some(a => a.id !== moi.id && meme(a.case, k.case)) ? 2.5 : 0.1 })) : []),
   // Garé, il rouvre sa case ; sinon, il y passe les CM qui ne servent plus à frapper.
   conseilIA: (ctx, artisan) => (sur(memoire(ctx).parking, artisan.case) || (artisan.cm < 3 && aRouvrir(ctx, artisan)) ? 'etal' : null)
 };

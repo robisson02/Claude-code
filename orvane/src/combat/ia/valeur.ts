@@ -1,7 +1,7 @@
 // Ce que vaut un sort lancé d'une case vers une autre, en Victuailles environ. Aucune allocation : c'est la boucle la plus chaude.
 import type { Case, Element, ElementSort } from '../../types/commun';
 import type { Brique, ZoneSort } from '../../types/contenu';
-import { modifierDegats } from '../boss/crochets';
+import { attraitsDuBoss, modifierDegats } from '../boss/crochets';
 import { mecanique } from '../boss/index';
 import { bouclierTotal, caracEff, commisDe, conservationEff, etatDe, maxVictuailles } from '../combattants';
 import { CONDITIONS_LANCEUR, CONST } from '../constantes';
@@ -9,6 +9,7 @@ import { multDegats } from '../degats';
 import { apresRideau, partGardee } from '../deplacement';
 import { conditionVraie } from '../effets';
 import type { Acteur, Coup, ObjetSol, Sort } from '../interne';
+import type { Attrait } from '../types';
 import { chanceMaitre } from '../sorts';
 import { analyser, approche, auContact, baisse, danger, decalages, degatsParTour, ennemiProche, indiceAxe, LOIN, peurDe, porteeDegats, type Savoir } from './savoir';
 
@@ -19,6 +20,8 @@ export const IA = {
 };
 /** Un sort qui vaut moins que cela n'est pas lancé. */
 export const RIEN = 0.5;
+/** Un coup ordinaire, à l'échelle de Savoir.k. */
+const COUP = 7;
 
 const PLACES = 128;
 interface Liste { t: Int16Array; d: Int16Array; n: number }
@@ -37,6 +40,9 @@ let v: Savoir, sort: Sort, mult = 1, chance = 0, levure = 0, boss = false, val =
 let embuches: ObjetSol[] = [];
 /** Portée de ses propres coups, et les Pas qui lui restent là où il se tient. */
 let maPortee = 0, pasRestants = 0;
+/** Les cases où le sort du moment sert la mécanique du boss (faire fondre une armure, rallumer un four), et leur prix. */
+let attraits: readonly Attrait[] = [], prix = new Float64Array(0), prixUn = new Float64Array(0), partout = 0;
+export const attraitsDuSort = (): readonly Attrait[] => attraits;
 /** Le dernier sort évalué fait-il tomber quelqu'un à coup sûr ? */
 export let chuteSure = false;
 
@@ -57,6 +63,26 @@ export function choisirSort(s: Sort): void {
   sort = s;
   mult = multDegats(v.c, s);
   chance = chanceMaitre(v.c, s.maitre) / 100;
+  if (attraits.length) { prix.fill(0); prixUn.fill(0); partout = 0; }
+  attraits = v.etat.boss && v.c.camp === 'artisans' ? attraitsDuBoss(v.etat, v.c, s) : [];
+  if (!attraits.length) return;
+  if (prix.length !== v.largeur * v.hauteur) { prix = new Float64Array(v.largeur * v.hauteur); prixUn = new Float64Array(prix.length); }
+  for (const a of attraits) {
+    const x = a.valeur * COUP * v.k, i = a.case ? a.case[1] * v.largeur + a.case[0] : -1;
+    if (i < 0) partout += x; else if (a.une) prixUn[i] = Math.max(prixUn[i]!, x); else prix[i]! += x;
+  }
+}
+/** Ce que gagne la brigade aux cases touchées, en plus des dégâts. */
+function gagner(ox: number, oy: number, cx: number, cy: number): number {
+  const L = v.largeur, z = sort.zone.forme === 'terrain' ? [] : decalages(sort.zone, indiceAxe(cx - ox, cy - oy, v.c.orientation));
+  let s = partout, un = 0;
+  for (let i = 0; i < z.length; i += 3) {
+    const x = cx + z[i]!, y = cy + z[i + 1]!;
+    if (x < 0 || y < 0 || x >= L || y >= v.hauteur) continue;
+    s += prix[y * L + x]!;
+    un = Math.max(un, prixUn[y * L + x]!);
+  }
+  return s + un;
 }
 /** Vrai si la mécanique du boss peut changer les dégâts selon la case du lanceur. */
 export const dependDuBoss = (): boolean => boss;
@@ -91,13 +117,13 @@ function frapper(q: number, b: Brique, d: number, avecBaisse: boolean, poids: nu
   const n = poids === 1 ? 0 : 1, el = b.element ?? sort.element ?? 'N';
   const a = (100 + (el === 'N' ? 0 : v.c.affinites[el as Element] || 0) + levure) / 100 * conservation(q, el) * mult * renfort * (avecBaisse ? baisse(d) : 1);
   let bas = b.min! * a, haut = b.max! * a, mbas = (b.maitre?.[0] ?? b.min!) * a, mhaut = (b.maitre?.[1] ?? b.max!) * a;
-  if (boss && n === 0 && haut > 0) {
-    // Le module juge le coup depuis la case envisagée (de face, de dos…).
+  if (boss && haut > 0) {
+    // Le module juge le coup depuis la case envisagée (de face, de dos…). Ce qui frappera plus tard (un Ustensile, un piège) ne s'en ressent que s'il ne peut rien.
     const ici = v.c.case;
     v.c.case = depuis;
     const m = modifierDegats(v.etat, v.tous[q]!, haut, coup(el));
     v.c.case = ici;
-    if (m) { const r = m.valeur / haut; bas *= r; haut *= r; mbas *= r; mhaut *= r; }
+    if (m && (n === 0 || !m.valeur)) { const r = m.valeur / haut; bas *= r; haut *= r; mbas *= r; mhaut *= r; }
   }
   min[n]![q]! += bas; max[n]![q]! += haut; mmin[n]![q]! += mbas; mmax[n]![q]! += mhaut;
   poidsDe[n]![q] = poids;
@@ -426,21 +452,22 @@ export function evaluer(ox: number, oy: number, cx: number, cy: number): number 
   const k = v.k, regle = v.regle, outil = sort.emplacement === 0;
   for (let n = 0; n < 2; n++) for (let q = 1; q < nb; q++) {
     if (!max[n]![q] && !mmax[n]![q]) continue;
-    const t = v.tous[q]!, pv = t.victuailles + bouclierTotal(t), w = n ? poidsDe[n]![q]! : 1, prix = v.interet[q]!;
+    const t = v.tous[q]!, pv = t.victuailles + bouclierTotal(t), w = n ? poidsDe[n]![q]! : 1, cote = v.interet[q]!;
     const moyenne = (1 - chance) * (min[n]![q]! + max[n]![q]!) / 2 + chance * (mmin[n]![q]! + mmax[n]![q]!) / 2;
     let x = Math.min(moyenne, pv);
     if (t.genre !== 'ustensile') {
       const chute = (1 - chance) * probaAuMoins(min[n]![q]!, max[n]![q]!, pv) + chance * probaAuMoins(mmin[n]![q]!, mmax[n]![q]!, pv);
       x += chute * (IA.bonusChute * k + t.niveau) * (t.genre === 'commis' ? 0.4 : 1);
-      if (chute >= 1 && !n && prix > 0) chuteSure = true;
+      if (chute >= 1 && !n && cote > 0) chuteSure = true;
       if (chute > 0 && regle && !t.interne.renfortBoss && t.genre === 'monstre' && ((regle === 'fait-main' && !outil) || (regle === 'a-la-chaine' && t.id !== v.etat.commande!.ordre?.[v.etat.commande!.prochain ?? 0]))) {
         x -= chute * 400 * k;
         chuteSure = false;
       }
     }
     if (t === v.fragile && moyenne > 0) x += IA.bonusFragile * k;
-    val += x * w * (x < 0 ? 1 : prix);
+    val += x * w * (x < 0 ? 1 : cote);
   }
+  if (attraits.length) val += gagner(ox, oy, cx, cy);
   const p = sort.priorite ?? 1;
   return val > RIEN * k ? (p > 1 ? val + 200 * k * (p - 1) : val * p) : val;
 }

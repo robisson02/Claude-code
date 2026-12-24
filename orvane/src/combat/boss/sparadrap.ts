@@ -133,6 +133,7 @@ export const sparadrap: MecaniqueBoss = {
     else if (c.genre === 'artisan') rappeler(ctx, c);
   },
   /** Un sort de Flambée fait fondre les bandes de tous les artisans qu'il couvre. */
+  attraits: (ctx, _, sort) => (sort.element === 'F' ? artisans(ctx).filter(a => a.case && bandes(ctx, a.id)).map(a => ({ case: a.case!, valeur: bandes(ctx, a.id) >= TROIS ? 3 : 0.6 * bandes(ctx, a.id) })) : []),
   apresSort(ctx, { lanceur, sort, zone }) {
     if (lanceur.camp !== 'artisans' || sort.element !== 'F') return;
     for (const a of artisans(ctx)) if (bandes(ctx, a.id) && contient(zone, a.case)) {

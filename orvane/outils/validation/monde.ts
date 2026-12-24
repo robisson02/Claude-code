@@ -16,6 +16,9 @@ export function poidsDuGroupe(monstres: Pick<MonstreDef, 'multiplicateurs'>[]): 
   for (const m of l) { v += m.victuailles; s += v * m.degats; }
   return s;
 }
+/** Le poids sans le mordant des pays (`ZoneDef.mordant`), qui se règle à part, au simulateur. */
+export const mordantDe = (x: Contexte, m: Pick<MonstreDef, 'zone'>): number => { const z = m.zone ? x.c.zones.get(m.zone) : undefined; return (z?.sain && z.def.mordant) || 1; };
+const poidsNu = (x: Contexte, l: MonstreDef[]): number => poidsDuGroupe(l.map(m => ({ multiplicateurs: { ...m.multiplicateurs, degats: m.multiplicateurs.degats / mordantDe(x, m) } })));
 /** Au-delà, un groupe est fait pour une brigade. Réglé avec outils/simuler.ts. */
 export const POIDS_SEUL = 4.2;
 /** Ce qu'un artisan seul supporte à ce niveau : avant le niveau 20, un même poids lui coûte moins de Victuailles. */
@@ -98,7 +101,7 @@ function zone(x: Contexte, z: ZoneDef, l: Lieu): void {
   z.groupes.forEach((g, i) => {
     const ou = champ(l, `groupes[${i}]`);
     for (const id of g.composition) if (!z.monstres.includes(id)) r.faute('monstre', ou, `« ${id} » n'est pas un monstre ordinaire de la zone`, z.rares.includes(id) ? 'Le rare vient tout seul, à la place d\'un groupe.' : 'Prends les identifiants de « monstres ».');
-    const fiches = g.composition.map(id => c.monstres.get(id)).filter(m => m?.sain).map(m => m!.def), poids = poidsDuGroupe(fiches);
+    const fiches = g.composition.map(id => c.monstres.get(id)).filter(m => m?.sain).map(m => m!.def), poids = poidsNu(x, fiches);
     if (fiches.length === g.composition.length && !g.brigadeMin && poids > leger) r.avertir('monstre', ou, `trop fort pour un artisan seul (poids ${poids.toFixed(1)}, ${leger.toFixed(1)} au plus)`, 'Retire un monstre, ou ajoute "brigadeMin": 2.');
   });
   if (z.niveaux) for (const id of z.monstres) if (!z.groupes.some(g => g.composition.includes(id))) r.avertir('monstre', champ(l, 'groupes'), `« ${id} » n'est dans aucun groupe`, 'Ajoute-le à une composition.');
@@ -147,7 +150,7 @@ function donjons(x: Contexte): void {
         for (const id of g) { const m = ref(x, c.monstres, id, champ(ou, `groupes[${n}]`), 'le monstre'); if (m?.sain && m.def.zone === null) sbires++; }
         if (n && g.length < s.groupes[n - 1]!.length) r.avertir('monstre', champ(ou, `groupes[${n}]`), `moins de monstres pour ${n + 1} artisans que pour ${n}`, 'Les quatre listes vont d\'un artisan à quatre, de plus en plus fortes.');
       });
-      const seul = s.groupes[0]!.map(id => c.monstres.get(id)).filter(m => m?.sain).map(m => m!.def), poids = poidsDuGroupe(seul), limite = poidsSeul(d.niveau) * 1.15;
+      const seul = s.groupes[0]!.map(id => c.monstres.get(id)).filter(m => m?.sain).map(m => m!.def), poids = poidsNu(x, seul), limite = poidsSeul(d.niveau) * 1.15;
       if (poids > limite) r.avertir('monstre', champ(ou, 'groupes[0]'), `trop fort pour un artisan seul (poids ${poids.toFixed(1)}, ${limite.toFixed(1)} au plus)`, 'La première liste est pour un artisan seul, qui ne se repose pas entre les salles.');
     });
     if (d.salles.length && !sbires) r.avertir('monstre', champ(l, 'salles'), 'aucun sbire d\'enseigne', 'Le donjon est chez l\'ennemi : mêle des sbires (donnees/communs/sbires.json) aux bêtes du pays.');

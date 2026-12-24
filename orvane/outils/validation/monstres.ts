@@ -4,6 +4,7 @@ import type { Brique, MonstreDef, SortDef } from '../../src/types/contenu';
 import { D } from '../courbes';
 import { tousLesBossDe } from '../lib/casting';
 import { champ, ref, verifierNiveau, victuaillesReference, type Contexte, type Entree } from './contenu';
+import { mordantDe } from './monde';
 import { parcourir, verifierGrimoireDeClasse, verifierSort } from './sorts';
 
 /** Puissance d'un lancer sur une cible, conditions « si » comptées pour moitié. */
@@ -48,7 +49,8 @@ export function verifierMonstres(x: Contexte): void {
     if (e.def.sorts.some(s => !Array.isArray(s.effets))) continue;
 
     // Ce que valent ses multiplicateurs
-    const { victuailles: V, degats: G } = m.multiplicateurs, tour = puissanceParTour(m), attaque = m.sorts.some(s => puissanceDe(s.effets) > 0);
+    // Le mordant du pays se juge au simulateur : ici, on regarde la bête sans lui.
+    const { victuailles: V, degats: G } = m.multiplicateurs, tour = puissanceParTour(m) / (boss || invite ? 1 : mordantDe(x, m)), attaque = m.sorts.some(s => puissanceDe(s.effets) > 0);
     const large = boss ? { v: [3, 14], t: [1.2, 12], xp: [4, 14] } : { v: [0.3, 2.5], t: [0.5, m.rare ? 4.2 : 3.4], xp: [0.4, m.rare ? 6 : 3.5] };
     const hors = (v: number, [bas, haut]: number[]): boolean => !invite && (v < bas! || v > haut!);
     if (hors(V, large.v)) r.avertir('monstre', champ(l, 'multiplicateurs.victuailles'), `${V} fois les Victuailles d'un monstre normal`, `D'ordinaire entre ${large.v[0]} et ${large.v[1]}${boss ? ' pour un boss (brigade de quatre)' : ''}.`);

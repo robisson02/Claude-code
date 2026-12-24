@@ -6,7 +6,7 @@ import type { Sort } from '../interne';
 import { raisonCible, raisonForme, raisonSort } from '../lancer';
 import { rayonMax } from '../sorts';
 import { analyser, approche, auContact, danger, peurDe, voit, type Analyse, type Savoir } from './savoir';
-import { choisirSort, chuteSure, dependDuBoss, evaluer, IA, partirAvec, preparerValeurs, RIEN } from './valeur';
+import { attraitsDuSort, choisirSort, chuteSure, dependDuBoss, evaluer, IA, partirAvec, preparerValeurs, RIEN } from './valeur';
 
 export interface Coup { valeur: number; depuis: Case; sortId: string; cible: Case }
 
@@ -60,6 +60,7 @@ function noterCibles(v: Savoir, s: Sort, a: Analyse): void {
   const surEnnemi = s.cible === 'ennemi', surAllie = s.cible === 'allie';
   if (a.offensif || a.pose || a.bond) for (const e of v.ennemis) autour(e.case![0], e.case![1], surEnnemi ? 0 : a.bond ? 1 : Math.max(a.etendue, a.pose?.quoi === 'piege' ? 2 : 0));
   if (a.offensif && !surAllie) for (const e of v.tous) if (e.genre === 'ustensile' && e.camp !== c.camp) ajouter(e.case![0], e.case![1]);
+  for (const { case: k } of attraitsDuSort()) if (k) autour(k[0], k[1], surEnnemi ? 0 : a.etendue);
   if (a.place) for (const k of v.tous) if (k !== c && k.genre !== 'ustensile') ajouter(k.case![0], k.case![1]);
   if (a.soutien || surAllie || (a.pose && a.pose.touche === 'allies') || (!a.degats && !a.offensif)) {
     for (const k of v.allies) if (k !== c) autour(k.case![0], k.case![1], surAllie || (s.zone.forme === 'case' && s.cible !== 'caseLibre') ? 0 : a.etendue);

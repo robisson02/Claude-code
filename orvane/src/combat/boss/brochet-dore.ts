@@ -15,7 +15,7 @@ import type { Case } from '../../types/commun';
 import type { SortDef } from '../../types/contenu';
 import { copieCase, distance, meme } from '../base';
 import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
-import { aEtat, annonceDue, artisans, autour, contient, cote, defi, frapperCases, marche, memoireDe, milieu, part, regarder, terrainEn } from './outils';
+import { aEtat, annonceDue, artisans, autour, contient, cote, defi, degager, frapperCases, marche, memoireDe, milieu, part, regarder, terrainEn } from './outils';
 
 /** Cases nagées par manche ; côtés possibles de l'anneau. */
 const NAGE = 4, COTES = [7, 8, 6];
@@ -100,11 +100,7 @@ function nager(ctx: ContexteBoss): boolean {
   const m = memoire(ctx), { actions, boss } = ctx;
   if (!contient(m.circuit, boss.case)) actions.teleporter(boss.id, m.circuit[rang(ctx)]!);
   const toutes = route(ctx), arret = m.barrage ? toutes.findIndex(c => meme(c, m.barrage!.case)) : -1, chemin = arret < 0 ? toutes : toutes.slice(0, arret);
-  for (const c of [...ctx.vivants('artisans'), ...ctx.vivants('monstres')]) {
-    if (c.id === boss.id || !contient(chemin, c.case)) continue;
-    const place = autour(ctx, c.case!, 6, k => ctx.libre(k) && !contient(m.circuit, k))[0];
-    if (place) actions.teleporter(c.id, place);
-  }
+  degager(ctx, chemin, m.circuit);
   actions.deplacer(boss.id, chemin);
   redresser(ctx);
   return arret >= 0 && meme(suivante(m.circuit, rang(ctx)), m.barrage!.case);
@@ -303,6 +299,14 @@ export const brochetDore: MecaniqueBoss = {
     rouler(ctx, ou);
     montrer(ctx);
     return { ok: true, evenements: [] };
+  },
+  // Un sort Terroir sur sa route roule un barrage ; un sort Éclair n'importe où dans l'eau lui coûte son tour.
+  attraits(ctx, _, sort) {
+    const m = memoire(ctx), libre = !aEtat(ctx.boss, 'etourdi');
+    return [
+      ...(enEau(sort, 'T') && !empeche(ctx) ? route(ctx).map(c => ({ case: c, valeur: 3, une: true as const })) : []),
+      ...(enEau(sort, 'C') && libre && (m.joue === ctx.etat.manche ? ctx.etat.manche + 1 : ctx.etat.manche) >= m.perdu + 2 ? m.circuit.map(c => ({ case: c, valeur: 3, une: true as const })) : [])
+    ];
   },
   // Sur sa route, tout de suite ; ailleurs, avec les derniers CM : le courant est coupé, et le brochet finira bien par passer.
   conseilIA(ctx, artisan) {

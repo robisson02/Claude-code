@@ -44,7 +44,7 @@ const cas: Cas[] = [
   ['niveau', 'faute', 'un monstre hors des niveaux de sa zone', f => { premier(f, 'monstres').niveaux = [80, 90]; }, 'monstres.json', /niveau/],
   ['prix', 'faute', 'une boutique qui brade', f => { const b = de(f, 'boutiques').find((x: Libre) => x.id.endsWith('.guichet')); b.articles[0].prix = 1; }, 'boutiques.json', /1 Blé/],
   ['sort', 'faute', 'un sort sans effet', f => { premier(f, 'monstres').sorts[0].effets = []; }, 'monstres.json', /./],
-  ['monstre', 'faute', 'un monstre qui tape cinq fois trop fort', f => { premier(f, 'monstres').multiplicateurs.degats = 5; }, 'monstres.json', /./],
+  ['monstre', 'faute', 'un monstre qui tape cinq fois trop fort', f => { delete de(f, 'zone').mordant; premier(f, 'monstres').multiplicateurs.degats = 5; }, 'monstres.json', /./],
   ['boss', 'faute', 'neuf ennemis à la fois', f => { premier(f, 'boss').gardes = ['sucricate', 'scarabeignet'].map(monstre => ({ monstre, n: [4, 4, 4, 4] })); }, 'boss.json', /9 ennemis/],
   ['condition', 'faute', 'une condition jamais vraie', f => { premier(f, 'pnj').condition = { type: 'et', conditions: [{ type: 'niveau', min: 50 }, { type: 'niveau', max: 10 }] }; }, 'pnj.json', /jamais vraie/],
   ['obtention', 'faute', 'une quête demande un objet que personne n\'a', f => { for (const m of de(f, 'monstres')) m.butin = m.butin.filter((b: Libre) => b.objet !== 'feuille-envolee'); }, 'quetes.json', /Feuille envolée/],

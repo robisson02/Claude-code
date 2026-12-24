@@ -7,8 +7,11 @@ import { repartirEntre } from '../../src/systeme/points';
 import { CLASSES, type ClasseId, type Element } from '../../src/types/commun';
 import type { Artisan, Compte } from '../../src/types/etat';
 
-/** « reference » : ce que prévoit la courbe EQUIPEMENT ; « vrai » : le meilleur choix parmi les objets écrits, à ce niveau ; « aucun » : la tenue de départ. */
-export const EQUIPEMENTS = ['reference', 'vrai', 'aucun'] as const;
+/**
+ * « reference » : ce que prévoit la courbe EQUIPEMENT ; « vrai » : le meilleur choix parmi les objets écrits, à ce niveau, boss et maîtres compris ;
+ * « courant » : ce que porte un joueur qui arrive, les pièces ordinaires d'environ un pays plus tôt ; « aucun » : la tenue de départ.
+ */
+export const EQUIPEMENTS = ['reference', 'vrai', 'courant', 'aucun'] as const;
 export type Equipement = (typeof EQUIPEMENTS)[number];
 export { CLASSES };
 
@@ -22,8 +25,10 @@ function regler(a: Artisan, impose?: Element): Element | undefined {
 }
 
 /** Les pièces que cet artisan pourrait porter ; plus de quarante-cinq niveaux en dessous, personne ne les garde. */
-function habiller(a: Artisan): void {
-  const choix = D.tout.objets.filter(o => o.equipement && o.equipement.qualite !== 'feve' && !o.equipement.mascotte && !o.equipement.monture && o.niveau <= a.niveau && o.niveau > a.niveau - 45);
+function habiller(a: Artisan, courant: boolean): void {
+  const plafond = courant ? a.niveau - Math.min(7, Math.floor(a.niveau / 3)) : a.niveau, ordinaire = (q: string) => q === 'commun' || q === 'soigne' || q === 'artisan';
+  const choix = D.tout.objets.filter(o => o.equipement && o.equipement.qualite !== 'feve' && !o.equipement.mascotte && !o.equipement.monture && o.niveau <= plafond && o.niveau > a.niveau - 45
+    && (!courant || (ordinaire(o.equipement.qualite) && !o.equipement.condition)));
   for (const o of choix) for (const fois of o.equipement!.emplacement === 'bague' ? [1, 2] : [1]) a.sac.push(systeme.tirerObjet(o.id, `essai/${a.id}/${o.id}/${fois}`));
   systeme.equiperMeilleur(a);
 }
@@ -38,7 +43,7 @@ export function brigadeDEssai(classes: readonly ClasseId[], niveau: number, equi
   for (const [i, classe] of classes.entries()) {
     const a = systeme.creerArtisan(compte, { nom: `Essai ${'ABCD'[i]}`, classe, niveau, apparence: { sexe: i % 2 ? 'h' : 'f', peau: '#E3BC94', cheveux: '#2B2019', yeux: '#2B2019', tenue: ['#FFFFFF', '#FFFFFF', '#FFFFFF'] } as Artisan['apparence'] });
     elements.set(a.id, regler(a, element));
-    if (equipement === 'vrai') habiller(a);
+    if (equipement === 'vrai' || equipement === 'courant') habiller(a, equipement === 'courant');
     a.victuailles = systeme.caracteristiques(a).victuaillesMax;
   }
   systeme.definirBrigade(compte, compte.artisans.map(a => a.id));

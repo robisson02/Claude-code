@@ -10,12 +10,13 @@
 //
 //   --classe merlanceur    une seule classe (sinon les huit, à tour de rôle)
 //   --niveau 36            le niveau des artisans (sinon celui du groupe)
-//   --equipement reference | vrai | aucun     huit pièces faites pour lui (la courbe EQUIPEMENT), le meilleur des objets déjà écrits, ou la tenue de départ
+//   --equipement reference | vrai | courant | aucun     huit pièces faites pour lui (la courbe EQUIPEMENT), le meilleur des objets écrits, les pièces
+//                          ordinaires d'environ un pays plus tôt, ou la tenue de départ
 //   --combats 48           par mesure ; --graine essai : une autre série ; --json
 //
-// Ce qu'on vise, seul et à niveau égal (BIBLE §5) : 4 à 6 manches et 25 à 40 % de Victuailles perdues avec l'équipement « vrai », 15 à 35 % avec celui de
-// référence, 5 % de défaites au plus ; un peu moins jusqu'au niveau 20. Pour un boss : src/combat/boss/GUIDE.md. « vrai » est pessimiste tant que les zones
-// d'avant ne sont pas écrites : il manque leurs objets. « d'une traite » : le donjon entier sans se reposer, en mangeant comme le ferait un joueur.
+// Ce qu'on vise, seul et à niveau égal (BIBLE §5) : 4 à 7 manches, 5 % de défaites au plus, et 20 à 40 % de Victuailles perdues avec l'équipement « courant »,
+// 15 à 35 % avec les autres ; un peu moins jusqu'au niveau 20. Pour un boss : src/combat/boss/GUIDE.md. Trop doux ou trop dur ? Règle d'abord le « mordant » du
+// pays dans sa fiche. « d'une traite » : le donjon entier sans se reposer, en mangeant comme le ferait un joueur.
 // C'est l'ordinateur qui joue l'artisan : un joueur attentif fait mieux, un débutant moins bien. Un combat « bloqué » (deux tireurs qui ne se voient pas et
 // n'avancent plus) ne compte pas : cela n'arrive qu'entre ordinateurs.
 import { parseArgs } from 'node:util';
@@ -131,7 +132,7 @@ const CIBLE_DUEL: Cible = { manches: [4, 18], perdu: [0.3, 0.9], defaites: 0.25 
 const nombre = (x: number): string => x.toFixed(1).replace('.', ',').padStart(4), pct = (x: number): string => `${Math.round(x * 100)} %`.padStart(5);
 const ligne = (nom: string, b: Bilan, c?: Cible, large = 30): string => `  ${nom.padEnd(large)} ${nombre(b.manches)} manches  ${pct(b.perdu)} perdues  ${pct(b.defaites)} de défaites${b.bloques ? `   (${b.bloques} bloqué${b.bloques > 1 ? 's' : ''})` : ''}${c ? `   ${juger(b, c).join(', ') || 'bien'}` : ''}`;
 /** Rien à comparer pour une brigade, un artisan d'un autre niveau ou sans équipement. */
-const cible = (r: Reglages, niveau: number): Cible | undefined => (r.brigade > 1 || r.niveau !== undefined || r.equipement === 'aucun' ? undefined : cibleDe(niveau, r.equipement === 'reference'));
+const cible = (r: Reglages, niveau: number): Cible | undefined => (r.brigade > 1 || r.niveau !== undefined || r.equipement === 'aucun' ? undefined : cibleDe(niveau, r.equipement !== 'courant'));
 const parCle = <C extends 'classe' | 'groupe'>(l: readonly (Issue & Record<C, string>)[], cle: C): [string, Bilan][] => [...new Set(l.map(m => m[cle]))].map((x): [string, Bilan] => [x, bilan(l.filter(m => m[cle] === x))]);
 /** Une ligne par classe, celle qui souffre le plus en premier. */
 const direClasses = (l: readonly (Issue & { classe: string })[], marge: string): void => { for (const [nom, x] of parCle(l, 'classe').sort(([, p], [, q]) => q.perdu - p.perdu)) console.log(ligne(`${marge}${nom}`, x)); };
@@ -164,6 +165,8 @@ function direDonjon(d: DonjonDef, r: Reglages, bossSeul: boolean): { etapes: { e
 function sortir(message: string): never { console.error(message); process.exit(2); }
 
 if (lanceDirectement(import.meta)) {
+  // « … | head » referme le tuyau avant la fin : ce n'est pas une panne.
+  process.stdout.on('error', (e: NodeJS.ErrnoException) => { if (e.code === 'EPIPE') process.exit(0); });
   let o;
   try {
     o = parseArgs({ options: { zone: { type: 'string' }, carte: { type: 'string' }, groupe: { type: 'string' }, classe: { type: 'string' }, niveau: { type: 'string' }, brigade: { type: 'string' }, equipement: { type: 'string' }, combats: { type: 'string' }, graine: { type: 'string' }, donjon: { type: 'boolean' }, duel: { type: 'boolean' }, boss: { type: 'boolean' }, json: { type: 'boolean' } } }).values;
@@ -193,7 +196,7 @@ if (lanceDirectement(import.meta)) {
     if (o.groupe) {
       const ids = o.groupe.split('+').flatMap(t => { const x = /^\s*(\S+?)(?:\s*[x×]\s*(\d+))?\s*$/.exec(t), id = x?.[1] ?? t.trim(); if (!D.existe('monstre', id)) sortir(`Aucun monstre « ${id} ».${suggestion(id, D.tout.monstres.map((y: MonstreDef) => y.id))}`); return Array.from({ length: Number(x?.[2] ?? 1) }, () => id); });
       const l = mesurerGroupe(ids, r);
-      console.log(ligne(`${lireGroupe(ids)}, ${brigade > 1 ? `${brigade} artisans` : 'seul'} de niveau ${l[0]!.niveau}`, bilan(l), brigade === 1 && r.equipement !== 'aucun' ? cibleDe(l[0]!.niveau, r.equipement === 'reference') : undefined, 50));
+      console.log(ligne(`${lireGroupe(ids)}, ${brigade > 1 ? `${brigade} artisans` : 'seul'} de niveau ${l[0]!.niveau}`, bilan(l), brigade === 1 && r.equipement !== 'aucun' ? cibleDe(l[0]!.niveau, r.equipement !== 'courant') : undefined, 50));
       sortie.push({ groupe: lireGroupe(ids), brigade, ...bilan(l) });
       continue;
     }

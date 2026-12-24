@@ -14,7 +14,8 @@ import type { Case } from '../../types/commun';
 import { copieCase, distance, meme } from '../base';
 import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
 import {
-  aEtat, annonceDue, arreter, artisans, autour, bonus, changerDeCamp, contient, defi, dirVers, espacer, marche, memoireDe, milieu, parBrigade, part, retirerAnnonce, voisines
+  aEtat, annonceDue, arreter, artisans, autour, bonus, changerDeCamp, contient, defi, dirVers, espacer, estDe, marche, memoireDe, milieu, parBrigade,
+  part, retirerAnnonce, voisines
 } from './outils';
 
 const LEGUMES = ['navet-tueur', 'artichaut-chaud', 'crapotiron', 'brocolin-maillard'];
@@ -152,9 +153,12 @@ export const grandeFrayeur: MecaniqueBoss = {
   },
   debutTour(ctx, c) { if (c.id === ctx.boss.id && !memoire(ctx).brume) arreter(ctx, c.id); },
   finTour(ctx, c) { if (c.id === ctx.boss.id) montrer(ctx); },
+  // N'importe quel sort Flambée lève la brume, même lancé dans le vide : à défaut de cible, on le jette à côté de soi.
+  attraits: (ctx, artisan, sort) => (memoire(ctx).brume && estDe(sort, 'F') && artisan.case
+    ? [{ case: null, valeur: 2 }, ...autour(ctx, artisan.case, Math.max(1, sort.rayon.min), () => true).map(c => ({ case: c, valeur: 0 }))] : []),
   apresSort(ctx, { lanceur, sort }) {
     const m = memoire(ctx);
-    if (!m.brume || lanceur.camp !== 'artisans' || (sort.element !== 'F' && !sort.effets.some(b => b.element === 'F'))) return;
+    if (!m.brume || lanceur.camp !== 'artisans' || !estDe(sort, 'F')) return;
     dissiper(ctx);
     if (++m.flambees >= 3) defi(ctx, 'eclaircies', true);
     montrer(ctx);

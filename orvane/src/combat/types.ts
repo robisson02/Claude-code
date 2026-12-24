@@ -352,4 +352,8 @@ export interface MecaniqueBoss {
   agir?(ctx: ContexteBoss, artisan: Combattant, action: string): ResultatAction;
   /** Id de l'action qu'un artisan joué par l'ordinateur devrait prendre maintenant, ou null. */
   conseilIA?(ctx: ContexteBoss, artisan: Combattant): string | null;
+  /** Pour l'ordinateur : les cases où ce sort d'un artisan sert la mécanique, en plus de ses dégâts. */
+  attraits?(ctx: ContexteBoss, artisan: Combattant, sort: SortDef): Attrait[];
 }
+/** `case` : la case à toucher (null : n'importe où) ; `valeur` : 1 = un coup ordinaire ; `une` : toucher plusieurs de ces cases ne compte qu'une fois. */
+export interface Attrait { case: Case | null; valeur: number; une?: true }

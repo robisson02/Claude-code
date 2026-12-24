@@ -114,7 +114,7 @@ export function monterZone(a: Atelier, monstres: MonstreDef[], recoltes: ZoneDef
   if (!liberee && a.boss.length) a.carnet.faute('liberee', 'que se passe-t-il quand la zone est libérée ?', 'Ajoute « liberee » : le casting n\'en dit rien.');
   return {
     id: a.zone, nom: insecables(a.nom), sousTitre: insecables(a.f.sousTitre), niveaux: a.niveaux, bloc: a.bloc, ...(parent ? { parent } : {}), biome: biome(a), cartes: cartes(a), passages: passages(a),
-    monstres: ordinaires.map(m => m.id), rares: monstres.filter(m => m.rare).map(m => m.id), groupes: composerGroupes(ordinaires, a.zone, Math.round((a.n0 + a.n1) / 2), a.f.groupes, a.carnet), recoltes, donjons: a.donjons.map(d => d.id), musique,
+    ...(a.f.mordant && a.f.mordant !== 1 ? { mordant: a.f.mordant } : {}), monstres: ordinaires.map(m => m.id), rares: monstres.filter(m => m.rare).map(m => m.id), groupes: composerGroupes(ordinaires, a.zone, Math.round((a.n0 + a.n1) / 2), a.f.groupes, a.carnet), recoltes, donjons: a.donjons.map(d => d.id), musique,
     texteArrivee: insecables(a.f.arrivee), ...(liberee ? { texteLiberee: insecables(liberee) } : {})
   };
 }

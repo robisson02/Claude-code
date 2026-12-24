@@ -1,7 +1,7 @@
 // La boîte à outils des mécaniques de boss : ce que presque tous les modules ont à faire. Mode d'emploi : GUIDE.md.
 // Chaque fonction prend le contexte reçu du moteur. Dans un contexte muet (aperçus, calculs de l'IA), celles qui agissent ne font rien.
-import type { Case } from '../../types/commun';
-import type { CaracBonus, EtatId, SortDef } from '../../types/contenu';
+import type { Case, Element } from '../../types/commun';
+import type { Brique, CaracBonus, EtatId, SortDef } from '../../types/contenu';
 import { arrondi, borne, cle, copie, copieCase, DIRS, distance, meme, signe, typo } from '../base';
 import { orienter, trouver } from '../combattants';
 import { entrerDansLaFrise } from '../commis';
@@ -278,6 +278,13 @@ export function lancerSort(ctx: ContexteBoss, id: string, sortId: string, vers: 
   executerSort(etat, c, sort, copieCase(vers), lier(etat).ev);
   return true;
 }
+/** Un sort de cet élément, ou dont un effet en est. */
+export const estDe = (sort: SortDef, element: Element): boolean => sort.element === element || sort.effets.some(b => b.element === element);
+/** Un sort qui blesse l'ennemi avec cet élément. */
+export const blesseEn = (sort: SortDef, element: Element): boolean => {
+  const coup = (l: readonly Brique[]): boolean => l.some(b => (b.type === 'degats' ? (b.element ?? sort.element) === element : b.type === 'si' && coup(b.effets ?? [])));
+  return sort.touche !== 'allies' && coup(sort.effets);
+};
 /** Ce sort peut-il encore partir ce tour-ci (CM, relance, usages) ? Une simple question, permise dans un crochet muet comme `conseilIA`. */
 export function peutLancer(ctx: ContexteBoss, id: string, sortId: string): boolean {
   const etat = E(ctx.etat), c = trouver(etat, id), sort = c?.sorts.find(s => s.id === sortId);
@@ -399,6 +406,15 @@ export function frapperCases(ctx: ContexteBoss, cases: readonly Case[], puissanc
   const vises = ctx.vivants(o.camp ?? 'artisans').filter(c => contient(cases, c.case));
   for (const c of vises) ctx.actions.degats(c.id, puissance, element, { puissance: true, ...(o.raison ? { raison: o.raison } : {}) });
   return vises;
+}
+/** Libère ces cases pour le boss qui passe : ceux qui s'y trouvent sont posés à côté, hors de `eviter` ; les Ustensiles, que `vivants` ne donne pas, sont écrasés. */
+export function degager(ctx: ContexteBoss, chemin: readonly Case[], eviter = chemin): void {
+  for (const c of [...ctx.vivants('artisans'), ...ctx.vivants('monstres')]) {
+    if (c.id === ctx.boss.id || !contient(chemin, c.case)) continue;
+    const place = autour(ctx, c.case!, 6, k => ctx.libre(k) && !contient(eviter, k))[0];
+    if (place) ctx.actions.teleporter(c.id, place);
+  }
+  for (const c of ctx.etat.combattants) if (c.vivant && c.genre === 'ustensile' && contient(chemin, c.case)) ctx.actions.degats(c.id, 100 * c.victuaillesMax, 'T', { raison: 'Écrasé au passage' });
 }
 /** Change sa taille à l'écran (il rapetisse, il gonfle) ; ses cases et ses chiffres ne bougent pas. */
 export function redimensionner(ctx: ContexteBoss, id: string, taille: number): void {

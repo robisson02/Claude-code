@@ -234,7 +234,7 @@ Une seule IA pour les monstres, les Commis et les artisans confiés à l'aide au
 - `comportement` règle la distance et la part de danger acceptée : `colle` (au contact), `tire` (à distance), `soutien` et `soigne` (près des siens), `embusque` (frappe et s'écarte), `invoque` (à l'abri), `fuit`, `immobile`. `priorite: 2` sur un sort : dès que possible.
 - Les tours de passe-passe : `colle` et `embusque` bondissent, changent de place ou passent dans le dos pour rejoindre un ennemi, avant de frapper ; les autres s'en servent après, pour se mettre à l'abri (ou pour arriver à portée). On ramène un ami en danger, jamais celui qui tient son ennemi. Un tireur n'attire personne contre lui, sauf dans un piège ou sur une nappe de son camp.
 - Les cases annoncées `danger` et les cases spéciales « danger… » sont évitées ; les cases `sur` sont recherchées.
-- Un artisan de l'ordinateur mange sous 50 % de Victuailles, suit le conseil du boss (`conseilIA`) et respecte la Commande jusqu'à la manche 10 ; ensuite, gagner passe avant.
+- Un artisan de l'ordinateur mange sous 50 % de Victuailles, suit le conseil du boss (`conseilIA`) et respecte la Commande jusqu'à la manche 10 ; ensuite, gagner passe avant. Il connaît les éléments utiles à la mécanique (`attraits`), et il contourne un boss qu'on ne blesse pas de partout (`versLesBonsCotes`, d'après `modifierDegats`).
 - Durée : médiane sous 15 ms, 95 % des tours sous 40 ms, à 4 contre 8, au niveau 200, sur 30 × 30 cases (testé).
 
 ## 12. Essayer

@@ -17,7 +17,7 @@ import type { Case } from '../../types/commun';
 import { copieCase, distance, meme } from '../base';
 import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
 import {
-  aEtat, annonceDue, approcher, artisans, assecher, autour, contient, debout, defi, espacer, horsJeu, interet, marche, memoireDe, milieu, noyer, part, pourcent, regarder, retirerAnnonce, terrainEn,
+  aEtat, annonceDue, approcher, artisans, assecher, autour, blesseEn, contient, debout, defi, espacer, horsJeu, interet, marche, memoireDe, milieu, noyer, part, pourcent, regarder, retirerAnnonce, terrainEn,
   voisines
 } from './outils';
 
@@ -269,6 +269,8 @@ export const hautChant: MecaniqueBoss = {
     retourner(ctx, k);
     return { ok: true, evenements: [] };
   },
+  // Un sort Soufflé retourne de loin un haut-parleur encore tourné vers la salle.
+  attraits: (ctx, _, sort) => (blesseEn(sort, 'S') ? bruyants(ctx).flatMap(k => { const c = debout(ctx, k.id)?.case; return c ? [{ case: c, valeur: 3 }] : []; }) : []),
   // D'abord le haut-parleur d'à côté ; puis les oreilles, dès qu'il est (ou finit) assez près pour que le tube lui fasse mal.
   conseilIA(ctx, artisan) {
     if (aRetourner(ctx, artisan)) return 'retourner';
