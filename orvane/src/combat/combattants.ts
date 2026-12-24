@@ -83,6 +83,11 @@ export function conservationEff(c: Acteur, el: ElementSort): number {
   return Math.max(CONST.CONSERVATION.minimum, Math.min(c.interne.plafondConservation, v));
 }
 export const maxVictuailles = (c: Acteur): number => c.victuaillesMax - c.entame;
+/** Le Glaçage se compte en couches encore entières : un bouclier qui cède ou qui expire emporte la sienne. */
+export function compterCouches(c: Acteur): void {
+  const e = etatDe(c, 'nappe'), n = c.boucliers.reduce((t, b) => t + (b.glace ? 1 : 0), 0);
+  if (e && n) e.couches = Math.min(CONST.ETATS.nappe.max, n);
+}
 export const bouclierTotal = (c: { boucliers: { restant: number }[] }): number => c.boucliers.reduce((t, b) => t + b.restant, 0);
 export const partEntame = (c: Acteur): number =>
   (c.interne.entameSpeciale ? Math.min(CONST.ENTAME.maxPct, c.interne.entameSpeciale.part) : CONST.ENTAME.pct);

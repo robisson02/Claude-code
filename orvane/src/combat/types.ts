@@ -88,7 +88,8 @@ export interface OptionsCombat {
 
 export interface EtatCombattant { etat: EtatId; tours: number; couches: number; source: string | null; valeur?: number }
 export interface BonusActif { carac: CaracBonus; valeur: number; tours: number; source: string | null }
-export interface BouclierActif { valeur: number; restant: number; tours: number; source: string | null; sortId?: string }
+/** `glace` : une couche de Glaçage. */
+export interface BouclierActif { valeur: number; restant: number; tours: number; source: string | null; sortId?: string; glace?: true }
 
 export interface Combattant {
   id: string;

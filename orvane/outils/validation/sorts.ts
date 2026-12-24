@@ -46,10 +46,10 @@ const EXIGES_CLASSE = ['classe', 'emplacement', 'declinaisonDe', 'plafondPose', 
 
 /** Réglages de chaque brique : obligatoires, puis facultatifs. */
 const REGLAGES: Record<string, [string[], string[]]> = {
-  degats: [['min', 'max'], ['element', 'maitre', 'puissance']], soin: [['min', 'max'], ['maitre', 'puissance']], bouclier: [['valeur'], ['tours', 'couchesMax', 'couches', 'puissance']],
+  degats: [['min', 'max'], ['element', 'maitre', 'puissance']], soin: [['min', 'max'], ['maitre', 'puissance']], bouclier: [['valeur'], ['tours', 'couchesMax', 'couches', 'puissance', 'qui']],
   pousse: [['cases'], []], attire: [['cases'], []], ramene: [['cases'], []], bond: [[], []], echange: [[], []], 'dans-le-dos': [[], []],
   etat: [['etat', 'tours'], ['couches', 'couchesMax', 'valeur', 'puissance']], retire: [['quoi', 'n'], []], bonus: [['carac', 'valeur', 'tours', 'qui'], []], gainCM: [['n'], ['qui']],
-  entame: [['part', 'tours'], []], rebond: [['fois', 'rayon', 'part'], []], renforce: [['quoi', 'valeur'], ['tours', 'fois']], si: [['condition', 'effets'], ['n']],
+  entame: [['part', 'tours'], []], rebond: [['fois', 'rayon', 'part'], []], renforce: [['quoi', 'valeur'], ['tours', 'fois', 'poses']], si: [['condition', 'effets'], ['n']],
   pose: [['quoi'], ['tours', 'declenche', 'zone', 'touche', 'maitre', 'effets', 'victuailles', 'commis', 'nom', 'cuitTout', 'n']], invoque: [['commis'], []],
   vole: [['quoi'], ['n', 'part']], dissipe: [[], ['quoi']]
 };

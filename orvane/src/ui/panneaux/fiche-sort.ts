@@ -52,7 +52,7 @@ definirPanneau<Props>({
           s.texte ? h('p.objet__texte', null, fr(s.texte)) : null)),
       h('ul.page-sort__faits', null, faits(b, s).map(f => h('li', null, f.icone, h('b', null, f.valeur), h('small', null, f.nom)))),
       titreSection('Ce qu’il fait'), listeEffets(effets), h('p.page-sort__note', null, fr(noteChiffres(b, a, s))),
-      ...(connu?.aiguise ?? []).map(x => h('p.page-sort__note', { data: { aiguise: '' } }, iconeObjet(x.objet, 24), ' ', fr(`${x.objet.nom} : ${texteAiguisage(x.bonus)}.`))),
+      ...(connu?.aiguise ?? []).map(x => h('p.page-sort__note', { data: { aiguise: '' } }, iconeObjet(x.objet, 24), ' ', fr(`${x.objet.nom} : ${texteAiguisage(a ? systeme.aiguisagePour(a, x.bonus, version) : x.bonus)}.`))),
       titreSection('Où il porte'),
       s.cible === 'soi' && !zone ? null : h('div.page-sort__plans', null,
         s.cible === 'soi' ? null : h('figure', null, planRayon(b, s), h('figcaption', null, h('b', null, fr(texteRayon(s, rayonMax(b.moi, s)))), h('small', null, 'les cases que tu peux viser'))),

@@ -43,7 +43,10 @@ export interface Brique {
   quoi?: string;
   n?: number;
   carac?: CaracBonus;
+  /** `bonus` et `gainCM`. Pour `bouclier`, seulement « soi » : le lanceur d'un sort qui frappe se couvre aussi. */
   qui?: 'soi' | 'allies' | 'cible' | 'ennemis';
+  /** `renforce` d'une famille : vaut aussi pour ce qui est déjà posé. */
+  poses?: boolean;
   part?: number;
   fois?: number;
   rayon?: number;

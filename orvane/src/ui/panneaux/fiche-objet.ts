@@ -97,7 +97,7 @@ function equipement(c: Contexte<Props>, e: Etat, a: Artisan, def: ObjetDef, t: T
   const change = (eq.sorts ?? []).flatMap(b => { const s = contenuCourant().sorts.get(b.sort); return s ? [{ b, s }] : []; });
   if (change.length) l.push(titreSection('Ce qu’elle change à tes sorts'), h('div', null, change.map(({ b, s }) => {
     const autre = [...contenuCourant().sorts.values()].find(x => x.declinaisonDe === s.id);
-    return ligne({ icone: iconeSort(s, 40), titre: fr(autre ? `${s.nom} ou ${autre.nom}` : s.nom), detail: fr(texteAiguisage(b)), cle: `sort-${s.id}`, clic: () => { void ouvrirPanneau('fiche-sort', { sort: s.id }); } });
+    return ligne({ icone: iconeSort(s, 40), titre: fr(autre ? `${s.nom} ou ${autre.nom}` : s.nom), detail: fr(texteAiguisage(systeme.aiguisagePour(a, b))), cle: `sort-${s.id}`, clic: () => { void ouvrirPanneau('fiche-sort', { sort: s.id }); } });
   })));
 
   // Le vrai bilan, panoplies comprises

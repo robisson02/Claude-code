@@ -5,8 +5,8 @@ import { apresRideau, partGardee, planifier } from '../deplacement';
 import type { Sort } from '../interne';
 import { raisonCible, raisonForme, raisonSort } from '../lancer';
 import { rayonMax } from '../sorts';
-import { analyser, auContact, danger, voit, type Analyse, type Savoir } from './savoir';
-import { choisirSort, chuteSure, dependDuBoss, evaluer, IA, preparerValeurs, RIEN } from './valeur';
+import { analyser, approche, auContact, danger, peurDe, voit, type Analyse, type Savoir } from './savoir';
+import { choisirSort, chuteSure, dependDuBoss, evaluer, IA, partirAvec, preparerValeurs, RIEN } from './valeur';
 
 export interface Coup { valeur: number; depuis: Case; sortId: string; cible: Case }
 
@@ -21,11 +21,8 @@ const mieux = new Float64Array(PLACES * SORTS), ou = new Int32Array(PLACES * SOR
 let cibles = new Int32Array(2048), valeurs = new Float64Array(2048), surs = new Uint8Array(2048), marques = new Uint8Array(0), nc = 0;
 const sac = new Float64Array(CM), masque = new Int32Array(CM);
 
-/** Part du danger comptée selon le comportement : aller au contact fait partie du métier de « colle ». */
-const PEUR: Record<string, number> = { colle: 0.15, tire: 0.45, soutien: 0.5, soigne: 0.5, embusque: 0.3, invoque: 0.55, fuit: 0.7, immobile: 0 };
-
 function noterPositions(v: Savoir): void {
-  const { c, k } = v, peur = v.prudence * (PEUR[c.comportement] ?? 0.3) * (1 + 0.6 * (1 - c.victuailles / Math.max(1, c.victuaillesMax)));
+  const { c, k } = v, peur = v.prudence * peurDe(c);
   np = 0;
   const ajouter = (x: number, y: number, cm: number, pas: number, cout: number) => {
     if (np >= PLACES) return;
@@ -63,8 +60,9 @@ function noterCibles(v: Savoir, s: Sort, a: Analyse): void {
   const surEnnemi = s.cible === 'ennemi', surAllie = s.cible === 'allie';
   if (a.offensif || a.pose || a.bond) for (const e of v.ennemis) autour(e.case![0], e.case![1], surEnnemi ? 0 : a.bond ? 1 : Math.max(a.etendue, a.pose?.quoi === 'piege' ? 2 : 0));
   if (a.offensif && !surAllie) for (const e of v.tous) if (e.genre === 'ustensile' && e.camp !== c.camp) ajouter(e.case![0], e.case![1]);
+  if (a.place) for (const k of v.tous) if (k !== c && k.genre !== 'ustensile') ajouter(k.case![0], k.case![1]);
   if (a.soutien || surAllie || (a.pose && a.pose.touche === 'allies') || (!a.degats && !a.offensif)) {
-    for (const k of v.allies) if (k !== c) autour(k.case![0], k.case![1], surAllie || s.zone.forme === 'case' ? 0 : a.etendue);
+    for (const k of v.allies) if (k !== c) autour(k.case![0], k.case![1], surAllie || (s.zone.forme === 'case' && s.cible !== 'caseLibre') ? 0 : a.etendue);
     if (s.zone.forme === 'terrain') ajouter(c.case![0], c.case![1]);
   }
 }
@@ -86,9 +84,24 @@ function noterSort(v: Savoir, s: Sort, a: Analyse, is: number, ns: number): void
     }
   }
   if (max === 0) return;
+  // Se sauver d'un bond : toutes les cases libres à portée, depuis la sienne. Il marchera ensuite avec les Pas qui lui restent.
+  if (a.bond && a.depart && !approche(c)) {
+    if (s.cm > pcm[0]!) return;
+    partirAvec(ppas[0]!);
+    for (let dx = -max; dx <= max; dx++) for (let dy = Math.abs(dx) - max; dy <= max - Math.abs(dx); dy++) {
+      const x = px[0]! + dx, y = py[0]! + dy, d = Math.abs(dx) + Math.abs(dy);
+      cs[0] = x; cs[1] = y;
+      if (d < min || !d || x < 0 || y < 0 || x >= L || y >= v.hauteur || v.murs[y * L + x] || v.qui[y * L + x] || raisonForme(s, Math.abs(dx), Math.abs(dy)) || raisonCible(etat, c, s, cs, null)) continue;
+      if (s.vue && !voit(v, px[0]!, py[0]!, x, y)) continue;
+      const val = evaluer(px[0]!, py[0]!, x, y);
+      if (val > seuil) noter(0, val, y * L + x, 0);
+    }
+    return;
+  }
   noterCibles(v, s, a);
-  // Un Commis ou une graine se pose à côté de soi : les cases voisines de chaque position.
-  if (a.invoque || a.pose?.quoi === 'graine') {
+  // Un Commis, une graine ou un Ustensile se pose à côté de soi : les cases voisines de chaque position.
+  const ustensile = a.pose?.quoi === 'ustensile';
+  if (a.invoque || ustensile || a.pose?.quoi === 'graine') {
     for (let p = 0; p < np; p++) {
       if (s.cm > pcm[p]!) continue;
       for (let r = Math.max(1, min); r <= Math.min(max, 2); r++) for (let dx = -r; dx <= r; dx++) for (let q = -1; q <= 1; q += 2) {
@@ -96,11 +109,11 @@ function noterSort(v: Savoir, s: Sort, a: Analyse, is: number, ns: number): void
         cs[0] = x; cs[1] = y;
         if (x < 0 || y < 0 || x >= L || y >= v.hauteur || v.murs[y * L + x] || v.qui[y * L + x] || raisonForme(s, Math.abs(dx), Math.abs(dy)) || raisonCible(etat, c, s, cs, null)) continue;
         if (s.vue && !voit(v, px[p]!, py[p]!, x, y)) continue;
-        const val = evaluer(px[p]!, py[p]!, x, y) - Math.max(0, v.marche[y * L + x]! - 1) * 0.1 * v.k;
+        const val = evaluer(px[p]!, py[p]!, x, y) - (ustensile ? 0 : Math.max(0, v.marche[y * L + x]! - 1) * 0.1 * v.k);
         if (val > seuil) noter(p, val, y * L + x, 0);
       }
     }
-    if (!a.offensif) return;
+    if (!a.offensif && !ustensile) return;
   }
   const parPosition = a.position || dependDuBoss();
   let n = 0;
@@ -120,6 +133,7 @@ function noterSort(v: Savoir, s: Sort, a: Analyse, is: number, ns: number): void
   for (let p = 0; p < np; p++) {
     if (s.cm > pcm[p]!) continue;
     const x0 = px[p]!, y0 = py[p]!;
+    partirAvec(ppas[p]!);
     for (let i = 0; i < n; i++) {
       const t = cibles[i]!, x = t % L, y = (t - x) / L, dx = Math.abs(x - x0), dy = Math.abs(y - y0), d = dx + dy;
       if (d < min || d > max || d === 0 || raisonForme(s, dx, dy) || (s.vue && !voit(v, x0, y0, x, y))) continue;
@@ -157,7 +171,7 @@ export function meilleurCoup(v: Savoir, exclus: ReadonlySet<string>): Coup | nul
   if (!sorts.length) return null;
   preparerValeurs(v);
   noterPositions(v);
-  const ns = sorts.length, fiches = sorts.map(analyser), nombres = sorts.map(s => fois(v, s));
+  const ns = sorts.length, fiches = sorts.map(analyser), nombres = sorts.map(s => fois(v, s)), ordres = fiches.map(a => (!a.depart ? a.ordre : approche(c) ? 0 : 3));
   mieux.fill(0, 0, np * ns);
   for (let i = 0; i < ns; i++) noterSort(v, sorts[i]!, fiches[i]!, i, ns);
 
@@ -184,11 +198,11 @@ export function meilleurCoup(v: Savoir, exclus: ReadonlySet<string>): Coup | nul
     if (total <= best) continue;
     best = total; bp = p;
     if (chute >= 0) { bs = chute; continue; }
-    // Se préparer, puis affaiblir, puis frapper ; à ordre égal, le plus fort d'abord.
+    // Se préparer ou s'approcher, puis affaiblir, puis frapper, puis se sauver ; à ordre égal, le plus fort d'abord.
     bs = -1;
     for (let i = 0; i < ns; i++) {
       if (!(masque[cm]! & (1 << i))) continue;
-      if (bs < 0 || fiches[i]!.ordre < fiches[bs]!.ordre || (fiches[i]!.ordre === fiches[bs]!.ordre && mieux[base + i]! > mieux[base + bs]!)) bs = i;
+      if (bs < 0 || ordres[i]! < ordres[bs]! || (ordres[i] === ordres[bs] && mieux[base + i]! > mieux[base + bs]!)) bs = i;
     }
   }
   if (bp < 0) return null;

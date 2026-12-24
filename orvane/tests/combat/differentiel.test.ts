@@ -30,7 +30,8 @@ function etatCommun(e: Libre, neuf: boolean): Libre {
       const i = neuf ? c.interne : c;
       return {
         id: c.id, case: c.vivant ? c.case : null, orientation: c.orientation, vivant: c.vivant, victuailles: c.vivant ? c.victuailles : 0, max: c.victuaillesMax, entame: c.entame, cm: c.cm, pas: c.pas,
-        etats: trier(c.etats.map((x: Libre) => [x.etat, x.tours, x.couches, x.source])), bonus: trier(c.bonus.map((x: Libre) => [x.carac, x.valeur, x.tours])),
+        // Le nouveau moteur compte les couches de Glaçage encore entières ; l'ancien ne les recomptait pas.
+        etats: trier(c.etats.map((x: Libre) => [x.etat, x.tours, x.etat === 'nappe' ? 0 : x.couches, x.source])), bonus: trier(c.bonus.map((x: Libre) => [x.carac, x.valeur, x.tours])),
         boucliers: c.boucliers.map((x: Libre) => [x.restant, x.tours]), relances: c.relances, retraits: i.retraits, attente: i.attente, cmEnPlus: i.cmEnPlus, lances: i.tour.lances
       };
     }),

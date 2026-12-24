@@ -3,7 +3,7 @@ import type { Case, ElementSort } from '../types/commun';
 import type { Brique } from '../types/contenu';
 import { bas, copieCase, distance, entier, hasard, meme } from './base';
 import { apresDeplacement } from './boss/crochets';
-import { etatDe, maxVictuailles, orienter, partEntame, piegesDe } from './combattants';
+import { etatDe, maxVictuailles, orienter, partEntame, piegesDe, sortDe } from './combattants';
 import { invoquerCommis } from './commis';
 import { CONDITIONS_LANCEUR, CONST } from './constantes';
 import { calculerDegats, calculerSoin, donnerBouclier, infliger, soigner } from './degats';
@@ -12,6 +12,7 @@ import { appliquerRetrait, dissiper, donnerBonus, gainCM, poserEtat } from './et
 import { axe, axe4, dansLeDos, occupantReel, plusProche, praticable } from './grille';
 import type { Acteur, Coup, Etat, Force, Reference, Sort, Touche } from './interne';
 import { poser } from './poses';
+import { correspond } from './sorts';
 import type { Evenement } from './types';
 
 /** Ce qui frappe : un sort lancé, ou un objet posé qui se déclenche. */
@@ -119,7 +120,7 @@ const BRIQUES: Record<Brique['type'], Effet> = {
     }
   },
   bouclier(ctx, b, cibles) {
-    for (const t of cibles) donnerBouclier(t.c, b.valeur ?? 0, b.tours || 0, ctx.lanceur.id, ctx.sort.id, b.couchesMax || 0, ctx.ev);
+    for (const c of b.qui !== 'soi' ? cibles.map(t => t.c) : premiereFois(ctx, b) ? [ctx.lanceur] : []) donnerBouclier(c, b.valeur ?? 0, b.tours || 0, ctx.lanceur.id, ctx.sort.id, b.couchesMax || 0, ctx.ev);
   },
   pousse(ctx, b, cibles) {
     const origine = ctx.sort.zone.forme === 'case' ? ctx.origine : ctx.centre;
@@ -223,6 +224,8 @@ const BRIQUES: Record<Brique['type'], Effet> = {
     if (!premiereFois(ctx, b)) return;
     const r = { quoi: b.quoi!, valeur: b.valeur || 0, tours: b.tours || 0, fois: b.fois || 0 };
     ctx.lanceur.interne.renforts.push({ ...r, restant: r.fois, source: ctx.lanceur.id });
+    // Ce qui est déjà posé garde ses renforts d'alors : celui-ci s'y ajoute, si le sort le promet.
+    if (b.poses) for (const o of ctx.etat.sol) if (o.poseur === ctx.lanceur.id && correspond(sortDe(ctx.lanceur, o.sortId), r.quoi)) o.renfort = (o.renfort ?? 1) * (100 + r.valeur) / 100;
     ctx.ev.push({ type: 'renforce', id: ctx.lanceur.id, ...r });
   },
   si(ctx, b, cibles) {

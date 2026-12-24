@@ -900,6 +900,7 @@
       "effets": [
         { "type": "degats", "element": "E", "min": 40, "max": 50, "maitre": [51, 62] },
         { "type": "etat", "etat": "ramolli", "tours": 1, "couches": 2 },
+        { "type": "bouclier", "valeur": 40, "tours": 2, "couchesMax": 1, "qui": "soi" },
         {
           "type": "pose",
           "quoi": "nappe",
@@ -911,7 +912,7 @@
           "effets": [{ "type": "bouclier", "valeur": 40, "tours": 2, "couchesMax": 1 }]
         }
       ],
-      "texte": "Tu ouvres la chambre froide : le givre frappe les ennemis à 2 cases ou moins et les ralentit (−2 Pas). Les alliés qui commencent leur tour dans le froid, toi compris, se couvrent de givre : bouclier de 40.",
+      "texte": "Tu ouvres la chambre froide : le givre frappe les ennemis à 2 cases ou moins et les ralentit (−2 Pas). Il te couvre aussitôt d'un bouclier de 40, et fait de même avec les alliés qui commencent leur tour dans le froid.",
       "change": ""
     },
     "declinaison": {

@@ -416,7 +416,7 @@ drôle et tendre. Entre deux quêtes, il se passe des mois : il a changé un peu
   la classe les joue tous. La panoplie complète donne +1 CM ; `"plus"` et `"bonus"` le changent.
 - **`change <sort> …`** après l'allure : la pièce améliore un sort de base de la classe, et sa déclinaison avec lui. `cm-1`, `rayon+1`, `relance-1`, `tour+1` (un lancer de plus par
   tour), `force+15` (15 % de dégâts, de soins ou de bouclier), `sans-vue`. Deux pièces sur quatre au niveau 50, deux à quatre au niveau 150, toujours sur l'outil et sur la
-  première médaille. Le changement est payé par les autres valeurs de la pièce : trop lourd, il est refusé. `--sorts` donne les poids. **Choisis des changements qui se sentent**
+  première médaille. Sur un sort qui revient déjà à chaque tour, `relance-1` devient un lancer de plus par tour. Le changement est payé par les autres valeurs de la pièce : trop lourd, il est refusé. `--sorts` donne les poids. **Choisis des changements qui se sentent**
   (une Fournée qu'on pose plus loin, un bond qui revient plus vite) et qui servent le geste de la classe.
 - Noms de quêtes, de pièces, de panoplies et titres : **jamais deux fois dans tout le jeu**. Cherche avant : `grep -ri "ton nom" donnees docs/classes`.
 

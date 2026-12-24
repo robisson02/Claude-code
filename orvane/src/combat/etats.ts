@@ -2,7 +2,7 @@
 import type { Brique, CaracBonus, EtatId } from '../types/contenu';
 import { calculerDegats, infliger } from './degats';
 import { CONST, ETATS_GENANTS, ETATS_SOUTIEN } from './constantes';
-import { estActif, etatDe, sortDe, trouver } from './combattants';
+import { compterCouches, estActif, etatDe, sortDe, trouver } from './combattants';
 import type { Acteur, Etat, EtatPose, Reference } from './interne';
 import type { Evenement } from './types';
 
@@ -30,6 +30,12 @@ export function poserEtat(etat: Etat, source: string, cible: Acteur, d: DefEtat,
     else if (d.valeur !== undefined) e.valeur = d.valeur;
     cible.etats.push(e);
     ajout = e.couches;
+  }
+  if (nom === 'nappe') {
+    // La couche est le bouclier que ce sort vient de poser
+    const b = cible.boucliers.findLast(x => x.sortId === sortId && x.source === source);
+    if (b) b.glace = true;
+    compterCouches(cible);
   }
   ev.push({ type: 'etat', action: 'pose', source, cible: cible.id, etat: nom, tours: e.tours, couches: e.couches });
   if (!estActif(etat, cible)) return;
@@ -127,6 +133,7 @@ export function decompter(c: Acteur, ev: Evenement[]): void {
     return true;
   });
   c.boucliers = c.boucliers.filter(b => !(b.tours > 0 && --b.tours === 0));
+  compterCouches(c);
   i.renforts = i.renforts.filter(r => !(r.tours > 0 && --r.tours === 0) && !(r.fois > 0 && r.restant <= 0));
   if (i.entameSpeciale && i.entameSpeciale.tours > 0 && --i.entameSpeciale.tours === 0) i.entameSpeciale = null;
   for (const k in c.relances) if (c.relances[k]! > 0) c.relances[k]!--;

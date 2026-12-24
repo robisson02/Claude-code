@@ -164,7 +164,7 @@ export const SIMULE = { affinite: 0.7 };
 export const DUEL: { niveaux: [number, number]; force: Record<ClasseId, [number, number]>; mordant: Partial<Record<ClasseId, [number, number]>> } = {
   niveaux: [100, 200],
   force: {
-    levainqueur: [0.73, 0.48], patissorcier: [0.96, 0.72], bouchevalier: [0.9, 0.75], pateladin: [0.88, 1], fromagicien: [1.2, 1.08], merlanceur: [1.04, 0.94], traitreur: [1.11, 0.79], legumancien: [1, 0.86]
+    levainqueur: [0.73, 0.48], patissorcier: [0.96, 0.72], bouchevalier: [0.9, 0.75], pateladin: [0.88, 1], fromagicien: [1.2, 1.08], merlanceur: [1.04, 0.87], traitreur: [1.06, 0.79], legumancien: [1, 0.86]
   },
   mordant: { patissorcier: [1, 1.25], pateladin: [1.25, 1.3] }
 };

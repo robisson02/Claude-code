@@ -34,6 +34,15 @@ function auRang(sort: SortDef, niveau: number): SortDef {
 /** Ce que les pièces de métier portées changent aux sorts de la classe. */
 export const aiguisages = (artisan: Artisan): Aiguisage[] =>
   pieces(artisan.equipement).flatMap(([, o]) => { const objet = defObjet(o.ref); return (objet?.equipement?.sorts ?? []).map(bonus => ({ objet: objet!, bonus })); });
+/** Revenir n tours plus tôt. Un sort qui revient déjà à chaque tour ne peut pas faire mieux : il se lance alors une fois de plus par tour. */
+const deTrop = (s: SortDef, n: number): boolean => n > Math.max(0, s.relance - 1);
+/** Ce que cette pièce change vraiment au sort de cet artisan, à son rang : celui qu'il a choisi, ou la version demandée. */
+export function aiguisagePour(artisan: Artisan, b: BonusSort, version?: 'base' | 'declinaison' | null): BonusSort {
+  const p = b.relance ? D.grimoire(artisan.classe).find(x => x?.base?.id === b.sort) : undefined;
+  if (!p) return b;
+  const s = auRang((version ?? artisan.sorts[p.base.emplacement ?? 0]) === 'declinaison' && p.declinaison ? p.declinaison : p.base, artisan.niveau);
+  return deTrop(s, -b.relance!) ? { ...b, relance: undefined, parTour: (b.parTour ?? 0) + 1 } : b;
+}
 const aiguises = new WeakMap<SortDef, Map<string, SortDef>>();
 /** Le sort changé par ces pièces. Ce qui n'a pas de sens pour lui (le Rayon d'un sort lancé sur soi) ne change rien. Copie partagée, à lire seulement. */
 export function aiguiser(sort: SortDef, bonus: readonly BonusSort[]): SortDef {
@@ -44,8 +53,8 @@ export function aiguiser(sort: SortDef, bonus: readonly BonusSort[]): SortDef {
   for (const b of bonus) {
     s.cm = Math.max(1, s.cm + (b.cm ?? 0));
     if (s.cible !== 'soi' && s.rayon.max > 0) s.rayon.max += b.rayon ?? 0;
+    if (s.parTour > 0) s.parTour += (b.parTour ?? 0) + (b.relance && deTrop(s, -b.relance) ? 1 : 0);
     s.relance = Math.max(0, s.relance + (b.relance ?? 0));
-    if (s.parTour > 0) s.parTour += b.parTour ?? 0;
     if (b.sansVue) s.vue = false;
     if (b.force) multiplierBriques(s.effets, 1 + b.force / 100);
   }

@@ -74,10 +74,10 @@
       "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true },
       "touche": "allies",
       "effets": [
-        { "type": "bouclier", "valeur": 12, "tours": 3, "couchesMax": 3 },
-        { "type": "etat", "etat": "nappe", "tours": 3, "couches": 1 }
+        { "type": "bouclier", "valeur": 12, "tours": 4, "couchesMax": 3 },
+        { "type": "etat", "etat": "nappe", "tours": 4, "couches": 1 }
       ],
-      "texte": "Une couche de sucre glace qui durcit sur un allié, ou sur soi, et tient 3 tours. Le Glaçage se pose couche par couche : deux lancers par tour, une couche par allié et par tour, sans relance. Un allié glacé trois tours de suite porte trois couches.",
+      "texte": "Une couche de sucre glace qui durcit sur un allié, ou sur toi, et tient 4 tours, celui-ci compris. Le Glaçage se pose couche par couche : deux lancers par tour, une couche par allié et par tour, sans relance. Glacé trois tours de suite, on porte trois couches.",
       "change": ""
     },
     "declinaison": {
@@ -102,8 +102,8 @@
       "zone": { "forme": "croix", "taille": 1, "tailleMin": 0, "baisse": false },
       "touche": "allies",
       "effets": [
-        { "type": "bouclier", "valeur": 8, "tours": 3, "couchesMax": 3 },
-        { "type": "etat", "etat": "nappe", "tours": 3, "couches": 1 }
+        { "type": "bouclier", "valeur": 8, "tours": 4, "couchesMax": 3 },
+        { "type": "etat", "etat": "nappe", "tours": 4, "couches": 1 }
       ],
       "texte": "On ne lisse plus au couteau : on verse à la louche sur tout le monde, et tant pis pour les finitions.",
       "change": "Le glaçage versé à la louche couvre une croix d'alliés d'une couche plus fine (8 au lieu de 12), une fois par tour et sans relance, pour la reverser à chaque tour. Seul, c'est moins bien ; dès que trois alliés se serrent, c'est mieux."

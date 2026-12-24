@@ -163,7 +163,7 @@ const EFFETS: Record<Brique['type'], (v: Vue, b: Brique) => Effet> = {
     return { icone: () => iconeUi('coeur', TAILLE), fort: `+${plage(f(b.min), f(b.max))}`, texte: 'Victuailles rendues', maitre: v.maitre && b.maitre ? `+${plage(f(b.maitre[0]), f(b.maitre[1]))}` : undefined };
   },
   bouclier: (v, b) => ({
-    icone: () => iconeUi('ui-bouclier', TAILLE), fort: `${nombre(b.valeur ?? 0)}`, texte: `de bouclier ${v.sort.cible === 'soi' && v.sort.zone.forme === 'case' ? surMoi(b.tours) : pendant(b.tours)}`,
+    icone: () => iconeUi('ui-bouclier', TAILLE), fort: `${nombre(b.valeur ?? 0)}`, texte: `de bouclier ${b.qui === 'soi' ? 'pour toi, ' : ''}${b.qui === 'soi' || (v.sort.cible === 'soi' && v.sort.zone.forme === 'case') ? surMoi(b.tours) : pendant(b.tours)}`,
     detail: b.couchesMax === 1 ? 'Le relancer remplace le premier.' : b.couchesMax ? `Il se cumule : ${b.couchesMax} au plus.` : undefined
   }),
   pousse: (v, b) => ({
@@ -190,7 +190,7 @@ const EFFETS: Record<Brique['type'], (v: Vue, b: Brique) => Effet> = {
   gainCM: (_, b) => ({ icone: () => iconeUi('ui-cm', TAILLE), fort: `+${b.n ?? 1} CM`, texte: b.qui === 'allies' ? 'pour toute la brigade' : 'pour toi' }),
   entame: (_, b) => ({ icone: () => dessin('couteau', '#C9CED1', '#6B4326'), fort: `Entame à ${b.part ?? 25} %`, texte: pendant(b.tours ?? 1), detail: `Cette part des Victuailles perdues ne se soigne plus de tout le combat (${String(CONST.ENTAME.pct).replace('.', ',')} % d’habitude).` }),
   rebond: (_, b) => ({ icone: () => dessin('ressort', '#B9BEC2', '#6E7A80'), fort: `Rebondit ${b.fois ?? 1} fois`, texte: `à ${cases(b.rayon ?? 2)} au plus`, detail: `Sur l’ennemi le plus proche, avec ${b.part ?? 50} % des dégâts. Jamais deux fois sur le même.` }),
-  renforce: (_, b) => ({ icone: () => dessin('levain-pot', '#EAD9B0', '#C98A3E'), fort: signe(b.valeur ?? 0, ' %'), texte: `pour ${renforce(b.quoi ?? '')}, ${b.fois ? `${pluriel(b.fois, 'fois', 'fois')}, ` : ''}${surMoi(b.tours)}` }),
+  renforce: (_, b) => ({ icone: () => dessin('levain-pot', '#EAD9B0', '#C98A3E'), fort: signe(b.valeur ?? 0, ' %'), texte: `pour ${renforce(b.quoi ?? '')}, ${b.fois ? `${pluriel(b.fois, 'fois', 'fois')}, ` : ''}${surMoi(b.tours)}`, detail: b.poses ? 'Même ce qui est déjà posé.' : undefined }),
   si: (v, b) => ({ icone: () => h('span'), fort: '', dedans: [{ titre: condition(b), effets: lignes(v, b.effets) }] }),
   pose(v, b) {
     // Un objet qui agit plus tard a sa propre chance de coup de maître.

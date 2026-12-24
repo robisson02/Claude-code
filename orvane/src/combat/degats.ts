@@ -3,7 +3,7 @@ import type { ElementSort } from '../types/commun';
 import type { Brique } from '../types/contenu';
 import { bas, copieCase } from './base';
 import { apresDegats, modifierDegats, noterElement } from './boss/crochets';
-import { bouclierTotal, caracEff, conservationEff, etatDe, maxVictuailles, partEntame, sommeBonus } from './combattants';
+import { bouclierTotal, caracEff, compterCouches, conservationEff, etatDe, maxVictuailles, partEntame, sommeBonus } from './combattants';
 import { violerCommande } from './commandes';
 import { CONST } from './constantes';
 import { tomber } from './chute';
@@ -68,6 +68,7 @@ export function infliger(etat: Etat, cible: Acteur, valeur: number, coup: Coup, 
   }
   if (absorbe > 0) {
     cible.boucliers = cible.boucliers.filter(b => b.restant > 0);
+    compterCouches(cible);
     const nappe = cible.boucliers.length ? null : etatDe(cible, 'nappe');
     if (nappe) {
       cible.etats = cible.etats.filter(e => e !== nappe);

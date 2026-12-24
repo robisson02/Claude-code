@@ -903,9 +903,9 @@
       "touche": "ennemis",
       "effets": [
         { "type": "degats", "element": "F", "min": 41, "max": 51, "maitre": [51, 64] },
-        { "type": "renforce", "quoi": "famille:fournee", "valeur": 50, "tours": 2, "fois": 0 }
+        { "type": "renforce", "quoi": "famille:fournee", "valeur": 50, "tours": 2, "fois": 0, "poses": true }
       ],
-      "texte": "Le grand four s'ouvre : tout brûle autour de toi, et ce qui cuit encore éclate 50 % plus fort pendant 2 tours.",
+      "texte": "Le grand four s'ouvre : tout brûle autour de toi. Tes fournées déjà au four éclateront 50 % plus fort, et celles que tu poses avant la fin de ton prochain tour aussi.",
       "change": ""
     },
     "declinaison": {

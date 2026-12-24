@@ -67,6 +67,12 @@ export interface Analyse {
   pose: Brique | null;
   invoque: boolean;
   bond: boolean;
+  /** Il ne fait que déplacer le lanceur : il s'approche avant de frapper, il se sauve après. */
+  depart: boolean;
+  /** Il change quelqu'un de place : on vise les combattants eux-mêmes, amis ou ennemis. */
+  place: boolean;
+  /** Il frappe plus fort dans le dos. */
+  dos: boolean;
   /** Sa valeur dépend de la case d'où il part (zone orientée, dos, contact, poussée…). */
   position: boolean;
   /** Cases autour de la cible où il peut être utile de viser. */
@@ -91,17 +97,23 @@ export function analyser(s: Sort): Analyse {
   const taille = s.zone.forme === 'case' ? 0 : s.zone.taille, degats = a_('degats');
   const affaiblit = directs.some(b => (b.type === 'etat' && (b.etat === 'attendri' || b.etat === 'marque')) || (b.type === 'bonus' && b.qui !== 'soi' && (b.valeur ?? 0) < 0));
   a = {
-    degats, soin: a_('soin'), pose, invoque: a_('invoque'), bond: a_('bond'),
+    degats, soin: a_('soin'), pose, invoque: a_('invoque'), bond: a_('bond'), depart: !degats && a_('bond', 'echange', 'dans-le-dos'), place: a_('echange', 'dans-le-dos', 'ramene'), dos: a_('si:dansLeDos'),
     offensif: s.touche !== 'allies' && a_('degats', 'etat', 'retire', 'pousse', 'attire', 'entame', 'vole', 'dissipe', 'bonus'),
     soutien: s.touche === 'allies' || a_('soin', 'bouclier'),
     position: ORIENTEES.includes(s.zone.forme) || a_('si:dansLeDos', 'si:auContact', 'pousse', 'attire', 'bond', 'echange', 'dans-le-dos', 'ramene') || (s.cible === 'soi' && taille > 0),
     etendue: pose ? Math.max(1, taille, zonePose) : ORIENTEES.includes(s.zone.forme) ? 1 : taille,
     frappe: contientType(s.effets, ['degats']),
-    ordre: degats ? 2 : affaiblit ? 1 : a_('gainCM', 'renforce', 'bonus') ? 0 : 2
+    ordre: degats ? 2 : affaiblit || a_('attire') ? 1 : a_('gainCM', 'renforce', 'bonus') ? 0 : 2
   };
   analyses.set(s, a);
   return a;
 }
+/** Ceux qui vont chercher l'ennemi ; les autres gardent leurs distances. */
+export const approche = (c: Acteur): boolean => c.comportement === 'colle' || c.comportement === 'embusque';
+/** Part du danger comptée selon le comportement : aller au contact fait partie du métier de « colle ». */
+const PEUR: Record<string, number> = { colle: 0.15, tire: 0.45, soutien: 0.5, soigne: 0.5, embusque: 0.3, invoque: 0.55, fuit: 0.7, immobile: 0 };
+export const peurDe = (c: Acteur): number => (PEUR[c.comportement] ?? 0.3) * (1 + 0.6 * (1 - c.victuailles / Math.max(1, c.victuaillesMax)));
+
 /** Tout ce qu'un combattant pourrait faire comme dégâts en un tour, avec son meilleur sort. */
 export function degatsParTour(e: Acteur): number {
   const levure = caracEff(e, 'levure'), cm = Math.max(1, e.cmBase);
@@ -276,10 +288,10 @@ const noterMarche = (v: Savoir): void => distancesMarche(v, v.marche, v.vises.ma
 // Questions sur une case
 // ---------------------------------------------------------------------------------------------------------------------
 
-/** Dégâts que les ennemis pourraient y faire à leur prochain tour. */
-export function danger(v: Savoir, x: number, y: number): number {
+/** Dégâts que les ennemis pourraient y faire à leur prochain tour ; avec `pas`, s'il lui en reste autant pour s'en éloigner encore. */
+export function danger(v: Savoir, x: number, y: number, pas = 0): number {
   let d = 0;
-  for (const m of v.menaces) if (Math.abs(m.x - x) + Math.abs(m.y - y) <= m.portee) d += m.degats;
+  for (const m of v.menaces) if (Math.abs(m.x - x) + Math.abs(m.y - y) + pas <= m.portee) d += m.degats;
   return d;
 }
 export function auContact(v: Savoir, x: number, y: number): boolean {

@@ -64,6 +64,15 @@ describe('les limites du bon sens', () => {
     expect(aiguiser(sort({ relance: 1 }), [{ sort: SORT, relance: -2 }]).relance).toBe(0);
     expect(aiguiser(sort({ relance: 3 }), [{ sort: SORT, relance: -1 }]).relance).toBe(2);
   });
+  it('un sort qui revient déjà à chaque tour se lance une fois de plus, au lieu de rien', () => {
+    const avec = (relance: number, coupe: number, parTour = 1) => { const s = aiguiser(sort({ relance, parTour }), [{ sort: SORT, relance: coupe }]); return [s.relance, s.parTour]; };
+    expect(avec(3, -1)).toEqual([2, 1]);
+    expect(avec(2, -1)).toEqual([1, 1]);
+    expect(avec(1, -1)).toEqual([0, 2]);
+    expect(avec(3, -2)).toEqual([1, 1]);
+    expect(avec(2, -2)).toEqual([0, 2]);
+    expect(avec(1, -1, 0)).toEqual([0, 0]);
+  });
   it('un sort lancé sur soi reste sur soi, un sort sans limite par tour n\'en gagne pas', () => {
     expect(aiguiser(sort({ cible: 'soi', rayon: { min: 0, max: 0, modifiable: false } }), [{ sort: SORT, rayon: 2 }]).rayon.max).toBe(0);
     expect(aiguiser(sort({ parTour: 0 }), [{ sort: SORT, parTour: 1 }]).parTour).toBe(0);

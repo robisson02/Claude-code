@@ -74,7 +74,7 @@ Formes de zone : case (taille 0) | croix | rond | anneau | ligne | travers | con
 Briques d'effet (liste FERMÉE ; le moteur les implémente toutes) :
 - `{type:"degats", element, min, max, maitre:[min,max]}` : l'élément d'une brique de dégâts est celui du sort (sauf N interdit pour des dégâts : un sort N ne fait pas de dégâts).
 - `{type:"soin", min, max, maitre:[min,max]}` : Pâtissorcier et Pâtéladin seulement.
-- `{type:"bouclier", valeur, tours, couchesMax}`
+- `{type:"bouclier", valeur, tours, couchesMax, qui}` ; qui = "soi" : pour le lanceur d'un sort qui frappe (l'Étal royal), sinon les cibles
 - `{type:"pousse", cases}` · `{type:"attire", cases}` · `{type:"ramene", cases}` (attire un allié vers soi)
 - `{type:"bond"}` (le lanceur va sur la case visée, libre) · `{type:"echange"}` (lanceur ↔ cible) · `{type:"dans-le-dos"}` (le lanceur passe derrière la cible)
 - `{type:"etat", etat, tours, couches}` ; états (liste fermée) : brule, ramolli, enracine, plante, glissant, derobe, nappe, fume, attendri, affine, feve, maree-haute, maree-basse
@@ -83,12 +83,12 @@ Briques d'effet (liste FERMÉE ; le moteur les implémente toutes) :
 - `{type:"gainCM", n, qui:"soi"|"allies"}`
 - `{type:"entame", part, tours}` (porte l'Entame de la cible à `part` %, pour le Tranchant du Bouchevalier)
 - `{type:"rebond", fois, rayon, part}` (les dégâts du sort rebondissent `fois` fois sur l'ennemi le plus proche à `rayon` cases au plus, à `part` % de la valeur)
-- `{type:"renforce", quoi, valeur, tours, fois}` ; quoi = id de sort, "element:F", "famille:fournee"… ; valeur en % ; fois = nombre de lancers concernés (0 = tous pendant `tours`)
+- `{type:"renforce", quoi, valeur, tours, fois}` ; quoi = id de sort, "element:F", "famille:fournee"… ; valeur en % ; fois = nombre de lancers concernés (0 = tous pendant `tours`) ; `poses: true` sur une famille : vaut aussi pour ce qui est déjà posé (la Grande Fournée)
 - `{type:"si", condition, effets:[…]}` ; conditions : cibleBlessee (moins de 50 % de Victuailles), dansLeDos, auContact, cibleAffinee (paramètre `n`), mareeHaute, mareeBasse, buffetComplet (3 pièges posés), cibleTombe (après les dégâts du sort)
 - `{type:"pose", quoi:"nappe"|"piege"|"fournee"|"graine"|"ustensile", tours, declenche:"debut"|"entree"|"fin" (nappe), zone, touche, maitre, effets:[…], victuailles (ustensile, fournée qui occupe sa case), commis (fiche, pour une graine)}`
 - `{type:"invoque", commis:{nom, victuailles, cm, pas, ouverture, rideau, fauxFuyant, sorts:[sorts au même format, sans emplacement]}}`
 
-Mécaniques de classe dans ce format : Fournée = `pose` "fournee" ; Glaçage = `bouclier` + état nappe (3 couches) ; Tranchant = `entame` ;
+Mécaniques de classe dans ce format : Fournée = `pose` "fournee" ; Glaçage = `bouclier` + état nappe (3 couches, autant que de boucliers encore entiers) ; Tranchant = `entame` ;
 Fumage = `pose` "nappe" avec état fume ; Affinage = état affine + `si` cibleAffinee ; Marée = états maree-haute / maree-basse
 (alternent d'eux-mêmes à chaque tour du Merlanceur, gérés par le moteur) ; Buffet = `pose` "piege" (plafondPose 3) + `si` buffetComplet ;
 Potager = `pose` "graine" qui devient un Commis.

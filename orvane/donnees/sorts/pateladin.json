@@ -399,7 +399,7 @@
       "touche": "allies",
       "effets": [
         { "type": "bouclier", "valeur": 28, "tours": 2, "couchesMax": 1 },
-        { "type": "etat", "etat": "plante", "tours": 1, "couches": 1 }
+        { "type": "etat", "etat": "plante", "tours": 2, "couches": 1 }
       ],
       "texte": "Une bonne croûte autour du pâté : les coups n'atteignent pas la farce, et rien ne le déplace.",
       "change": ""

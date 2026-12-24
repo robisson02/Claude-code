@@ -94,6 +94,8 @@ export function verifierSort(sort: SortDef, opts: OptionsVerification = {}): str
     if ((b.type === 'pousse' || b.type === 'attire' || b.type === 'ramene') && b.cases !== undefined && !(Number.isInteger(b.cases) && b.cases >= 1)) pb(b.type + ' : cases entier, 1 ou plus');
     if (b.type === 'etat' && b.etat !== undefined && !(opts.monstre ? ETATS : ETATS_CONTRAT).includes(b.etat)) pb((ETATS.includes(b.etat) ? 'état réservé aux monstres ' : 'état inconnu ') + b.etat);
     if (b.type === 'bonus') verifierBonus(b, !!opts.monstre, pb);
+    if (b.type === 'bouclier' && b.qui !== undefined && b.qui !== 'soi') pb('bouclier : qui = soi, ou rien');
+    if (b.poses && !(b.type === 'renforce' && b.quoi?.startsWith('famille:'))) pb('poses : seulement pour un « renforce » d\'une famille');
     if (b.type === 'gainCM' && b.qui !== undefined && b.qui !== 'soi' && b.qui !== 'allies') pb('gainCM : qui = soi ou allies');
     if (b.type === 'si' && b.condition !== undefined && !CONDITIONS.includes(b.condition)) pb('condition inconnue ' + b.condition);
     if (b.type === 'si' && b.condition === 'cibleAffinee' && b.n === undefined) pb('condition cibleAffinee sans « n »');
