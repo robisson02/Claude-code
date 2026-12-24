@@ -385,5 +385,232 @@
         }
       }
     }
+  },
+  {
+    "id": "bonnet-de-nuit-blanche",
+    "nom": "Bonnet de nuit blanche",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Il connaît toutes les heures. Il préfère les deux premières.",
+    "icone": { "forme": "bonnet", "couleurs": ["#33426B", "#F0A65A"], "motif": "etoiles", "ornement": "grelot" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "levure": [10, 15], "victuailles": [49, 75] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-petit-matin",
+      "condition": { "classe": ["levainqueur"] },
+      "sorts": [{ "sort": "levainqueur.fournee", "force": 10 }],
+      "apparence": { "forme": "bonnet", "couleurs": ["#33426B", "#F0A65A"], "motif": "etoiles", "ornement": "grelot" }
+    }
+  },
+  {
+    "id": "pyjama-de-travail",
+    "nom": "Pyjama de travail",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Une manche pour dormir, une manche pour pétrir. La deuxième est usée.",
+    "icone": { "forme": "blouse", "couleurs": ["#33426B", "#F0A65A"], "motif": "rayures", "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "levure": [12, 18], "victuailles": [112, 172] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-petit-matin",
+      "condition": { "classe": ["levainqueur"] },
+      "apparence": { "forme": "blouse", "couleurs": ["#33426B", "#F0A65A"], "motif": "rayures", "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "ceinture-de-peignoir",
+    "nom": "Ceinture de peignoir",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Un nœud, et la nuit est finie.",
+    "icone": { "forme": "cordon", "couleurs": ["#33426B", "#F0A65A"], "motif": "uni", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "levure": [12, 18], "victuailles": [78, 120], "rideau": [2, 4] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-petit-matin",
+      "condition": { "classe": ["levainqueur"] },
+      "apparence": { "forme": "cordon", "couleurs": ["#33426B", "#F0A65A"], "motif": "uni", "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "chaussons-aux-pommes",
+    "nom": "Chaussons aux pommes",
+    "type": "equipement",
+    "niveau": 50,
+    "prix": 0,
+    "texte": "Fourrés maison. On ne t'entend pas arriver : on te sent.",
+    "icone": { "forme": "chaussons", "couleurs": ["#33426B", "#F0A65A"], "motif": "pois", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "levure": [4, 7], "victuailles": [30, 45], "fauxFuyant": [1, 1] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-petit-matin",
+      "condition": { "classe": ["levainqueur"] },
+      "sorts": [{ "sort": "levainqueur.croute-que-croute", "relance": -1 }],
+      "apparence": { "forme": "chaussons", "couleurs": ["#33426B", "#F0A65A"], "motif": "pois", "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "couronne-doree-au-four",
+    "nom": "Couronne dorée au four",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Les autres couronnes, on les dore à la main. Celle-ci croustille.",
+    "icone": { "forme": "couronne", "couleurs": ["#C9A24B", "#7A2E22"], "motif": "epis", "ornement": "epi" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "levure": [17, 26], "victuailles": [106, 162], "rideau": [3, 4] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-lever-de-rideau",
+      "condition": { "classe": ["levainqueur"] },
+      "sorts": [{ "sort": "levainqueur.fournee", "force": 15 }],
+      "apparence": { "forme": "couronne", "couleurs": ["#C9A24B", "#7A2E22"], "motif": "epis", "ornement": "epi" }
+    }
+  },
+  {
+    "id": "plastron-de-mie-sans-peur",
+    "nom": "Plastron de mie sans peur",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Croûte dehors, mie dedans. Comme les gens bien.",
+    "icone": { "forme": "plastron", "couleurs": ["#C9A24B", "#7A2E22"], "motif": "broderie", "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "levure": [29, 45], "victuailles": [194, 298], "rideau": [6, 10] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-lever-de-rideau",
+      "condition": { "classe": ["levainqueur"] },
+      "sorts": [{ "sort": "levainqueur.la-levee", "relance": -1 }],
+      "apparence": { "forme": "plastron", "couleurs": ["#C9A24B", "#7A2E22"], "motif": "broderie", "ornement": "medaillon" }
+    }
+  },
+  {
+    "id": "ceinture-des-mie-lourds",
+    "nom": "Ceinture des mie-lourds",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Se gagne au tour de main. Se desserre d'un cran après le repas.",
+    "icone": { "forme": "ceinture", "couleurs": ["#C9A24B", "#7A2E22"], "motif": "losanges", "ornement": "medaillon" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "levure": [18, 28], "victuailles": [146, 224], "rideau": [8, 12] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-lever-de-rideau",
+      "condition": { "classe": ["levainqueur"] },
+      "sorts": [{ "sort": "levainqueur.four-a-pain", "cm": -1 }],
+      "apparence": { "forme": "ceinture", "couleurs": ["#C9A24B", "#7A2E22"], "motif": "losanges", "ornement": "medaillon" }
+    }
+  },
+  {
+    "id": "bottes-de-sept-miches",
+    "nom": "Bottes de sept miches",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 0,
+    "texte": "Sept miches en un seul pas. Prévois le beurre.",
+    "icone": { "forme": "bottes", "couleurs": ["#C9A24B", "#7A2E22"], "motif": "ecailles", "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "levure": [24, 37], "victuailles": [196, 301], "rideau": [5, 8], "ouverture": [71, 109] },
+      "qualite": "metier",
+      "panoplie": "panoplie-du-lever-de-rideau",
+      "condition": { "classe": ["levainqueur"] },
+      "sorts": [{ "sort": "levainqueur.croute-que-croute", "rayon": 1 }],
+      "apparence": { "forme": "bottes", "couleurs": ["#C9A24B", "#7A2E22"], "motif": "ecailles", "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "la-pelle-du-devoir",
+    "nom": "La Pelle du Devoir",
+    "type": "equipement",
+    "niveau": 100,
+    "prix": 0,
+    "texte": "On l'entend de très loin, surtout à deux heures du matin.",
+    "icone": { "forme": "pelle", "couleurs": ["#B98A4E", "#33426B"], "motif": "epis", "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "levure": [13, 19], "victuailles": [72, 110] },
+      "qualite": "metier",
+      "sorts": [{ "sort": "levainqueur.fournee", "parTour": 1, "force": 5 }],
+      "apparence": { "forme": "pelle", "couleurs": ["#B98A4E", "#33426B"], "motif": "epis", "ornement": "ruban" },
+      "outil": {
+        "famille": "pelle-a-enfourner",
+        "attaque": {
+          "id": "la-pelle-du-devoir.appel-d-air-chaud",
+          "nom": "Appel d'air chaud",
+          "emplacement": 0,
+          "niveau": 100,
+          "element": "T",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 2.05 }, { "type": "pousse", "cases": 1 }],
+          "texte": "La porte du four s'ouvre, et c'est l'ennemi qui prend l'air."
+        },
+        "classes": ["levainqueur"],
+        "suitLaMain": true
+      }
+    }
+  },
+  {
+    "id": "reveille-mitron",
+    "nom": "Réveille-mitron",
+    "type": "equipement",
+    "niveau": 12,
+    "prix": 0,
+    "texte": "Sonne à deux heures. Du matin. Tous les matins. Il n'y a pas de bouton.",
+    "icone": { "forme": "medaille", "couleurs": ["#D9483B", "#E8D3A8"], "ornement": "grelot" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "levure": [2, 3], "victuailles": [12, 18] },
+      "qualite": "metier",
+      "condition": { "classe": ["levainqueur"] },
+      "sorts": [{ "sort": "levainqueur.fournee", "rayon": 1 }]
+    }
+  },
+  {
+    "id": "miche-du-petit-matin",
+    "nom": "Miche du petit matin",
+    "texte": "Ta première. Un peu de travers. On lui pardonne tout.",
+    "type": "quete",
+    "niveau": 12,
+    "prix": 0,
+    "icone": { "forme": "pain-rond", "couleurs": ["#D9483B", "#E8D3A8"] }
+  },
+  {
+    "id": "oreiller-tiede",
+    "nom": "Oreiller tiède",
+    "texte": "Tiède des deux côtés. Ne pas lire ceci la tête dessus.",
+    "type": "quete",
+    "niveau": 50,
+    "prix": 0,
+    "icone": { "forme": "plume", "couleurs": ["#F4E3C8", "#E9A24B"] }
+  },
+  {
+    "id": "miche-en-retard",
+    "nom": "Miche en retard",
+    "texte": "Trente et un ans de retard, et encore chaude. Comme quoi.",
+    "type": "quete",
+    "niveau": 150,
+    "prix": 0,
+    "icone": { "forme": "pain-rond", "couleurs": ["#C98A3E", "#A8332A"] }
   }
 ]

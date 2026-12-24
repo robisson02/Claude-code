@@ -197,6 +197,7 @@ export function reparerArtisan(at: Atelier, brut: Brut, ids: Set<string>): Artis
   if (typeof brut.aide !== 'boolean') a.aide = false;
   if (typeof brut.creeLe !== 'string') a.creeLe = at.compte.creeLe;
   if (a.titre !== undefined && typeof a.titre !== 'string') delete a.titre;
+  if (brut.chefDoeuvre !== undefined && brut.chefDoeuvre !== true) delete a.chefDoeuvre;
   nombreSur(brut, 'tempsDeJeu', 0, 0, Number.MAX_SAFE_INTEGER, false);
   repasSurs(brut, at.compte.monde.temps);
 

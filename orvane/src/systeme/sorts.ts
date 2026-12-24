@@ -72,7 +72,7 @@ export const queteDuChefDoeuvre = (classe: ClasseId): QueteDef | null =>
 function chefDoeuvreAppris(artisan: Artisan): boolean {
   if (artisan.niveau < NIVEAU_MAX) return false;
   const q = queteDuChefDoeuvre(artisan.classe);
-  return !q || artisan.quetes[q.id]?.etat === 'faite';
+  return !q || !!artisan.chefDoeuvre || artisan.quetes[q.id]?.etat === 'faite';
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

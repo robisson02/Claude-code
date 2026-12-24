@@ -67,7 +67,7 @@ describe('sauvegarde illisible ou absente', () => {
     const r = charger(x);
     expect(r.notes).toEqual([]);
     expect(r.compte.artisans).toEqual([]);
-    expect(r.compte.version).toBe(2);
+    expect(r.compte.version).toBe(3);
   });
   it.each([['pas du json'], [42], [true], [[]], ['[1, 2'], [{}], ['"texte"']])('%j : une nouvelle partie, dite au joueur', x => {
     const r = charger(x);
@@ -174,6 +174,16 @@ describe('valeurs folles', () => {
     expect(new Set(r.compte.artisans.map(a => a.id)).size).toBe(2);
     expect(r.compte.brigade).toEqual([r.compte.artisans[0]!.id]);
     expect(systeme.artisanActif(r.compte)).toBe(r.compte.artisans[0]);
+  });
+  it('qui savait déjà son chef-d\'œuvre le garde ; après, il s\'apprend avec sa quête', () => {
+    const chef = (r: Compte): boolean[] => r.artisans.map(a => systeme.sortsConnus(a).find(s => s.emplacement === 16)!.debloque), artisans = [{ nom: 'Mie', classe: 'levainqueur', niveau: 200 }, { nom: 'Croûton', classe: 'levainqueur', niveau: 199 }];
+    const ancienne = charger({ version: 2, artisans });
+    expect(ancienne.compte.artisans.map(a => a.chefDoeuvre)).toEqual([true, undefined]);
+    expect(chef(ancienne.compte)).toEqual([true, false]);
+    // Relu dans la version d'aujourd'hui, il le garde ; mais ni un compte neuf ni un champ inventé ne le donnent
+    expect(chef(charger(copie(ancienne.compte)).compte)).toEqual([true, false]);
+    expect(chef(charger({ version: 3, artisans }).compte)).toEqual([false, false]);
+    expect(chef(charger({ version: 3, artisans: [{ ...artisans[0], chefDoeuvre: 'oui' }] }).compte)).toEqual([false]);
   });
   it('un artisan presque vide est gardé et complété', () => {
     const r = charger({ version: 2, artisans: [{ nom: 'Miette', classe: 'patissorcier' }, { niveau: 40 }] });

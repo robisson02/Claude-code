@@ -177,6 +177,7 @@ const QUETES: QueteDef[] = [
   quete('q-seule', [{ type: 'tuer', monstre: 'epi', n: 1 }], { type: 'didacticiel', donneur: 'personne', recompenses: { xp: 20 } }),
   quete('q-feve', [{ type: 'niveau', niveau: 1 }], { recompenses: { feve: 'feve-flambee' }, donneur: 'mineur', zone: 'caverne' }),
   quete('q-jour', [{ type: 'recolter', n: 1 }], { type: 'jour', donneur: 'marchande' }),
+  quete('q-metier', [{ type: 'geste', n: 3 }], { type: 'classe', donneur: 'personne', prealables: [{ type: 'classe', classe: 'levainqueur' }] }),
   quete('q-chef', [{ type: 'niveau', niveau: 200 }], { type: 'classe', niveau: 200, donneur: 'mineur', prealables: [{ type: 'classe', classe: 'levainqueur' }] })
 ];
 const BOUTIQUES: BoutiqueDef[] = [{

@@ -65,7 +65,8 @@ export function monterRecettes(a: Atelier): void {
     if (o.equipement && vaut > 0 && vaut < vise) for (const [id, n] of l) l.set(id, Math.min(12, Math.ceil(n * vise / vaut)));
     a.recettes.push({ id: `recette.${o.id}`, metier, niveau: o.niveau, objet: o.id, quantite, ingredients: [...l].map(([objet, n]) => ({ objet, n })), xp: Math.round((10 + o.niveau) * (0.6 + 0.2 * l.size)) });
   };
-  for (const o of a.propres) {
+  // Une pièce de métier ne se fabrique pas : seul le maître la donne.
+  for (const o of a.propres.filter(x => x.equipement?.qualite !== 'metier')) {
     const nouveau = (a.f.nouveaux ?? []).find(n => (n.id ?? slug(n.nom)) === o.id), champ = nouveau ? `nouveaux[${a.f.nouveaux!.indexOf(nouveau)}]` : `objets.${o.id}`;
     const eq = o.equipement, L = o.niveau;
     if (Array.isArray(nouveau?.recette)) {
@@ -93,7 +94,7 @@ export function monterRecettes(a: Atelier): void {
     }
   }
   // Rien ne reste sur les bras : une ressource qui ne sert nulle part rejoint la recette la plus courte.
-  const servis = new Set([...a.recettes.flatMap(r => r.ingredients.map(g => g.objet)), ...a.annonces.flatMap(q => q.faire.flat()).map(t => /^rapporter\s+(\S+)/.exec(t.trim())?.[1] ?? '')]);
+  const servis = new Set([...a.recettes.flatMap(r => r.ingredients.map(g => g.objet)), ...a.annonces.filter(q => !q.classe).flatMap(q => q.faire.flat()).map(t => /^rapporter\s+(\S+)/.exec(t.trim())?.[1] ?? '')]);
   for (const o of a.propres) if (o.type === 'ressource' && !servis.has(o.id)) {
     const des = o.sousType === 'boss' ? a.n1 : Math.max(a.n0, a.recoltes.find(r => r.objet === o.id)?.niveau ?? a.n0);
     const r = a.recettes.filter(x => x.niveau >= des && x.ingredients.length < 7).sort((x, y) => x.ingredients.length - y.ingredients.length || y.niveau - x.niveau)[0];

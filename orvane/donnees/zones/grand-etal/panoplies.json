@@ -25,5 +25,31 @@
     "niveau": 15,
     "pieces": ["toque-huit-reflets", "tablier-tire-a-huit-epingles", "la-huitieme-merveille", "rouleau-d-honneur"],
     "bonus": { "2": { "C": 5 }, "3": { "C": 10, "coupDeMaitre": 1 }, "4": { "C": 16, "coupDeMaitre": 1 } }
+  },
+  {
+    "id": "panoplie-du-petit-matin",
+    "nom": "Panoplie du Petit Matin",
+    "niveau": 50,
+    "pieces": ["bonnet-de-nuit-blanche", "pyjama-de-travail", "ceinture-de-peignoir", "chaussons-aux-pommes"],
+    "bonus": {
+      "2": { "levure": 1, "victuailles": 7 },
+      "3": { "levure": 2, "victuailles": 15 },
+      "4": { "levure": 3, "victuailles": 22, "cm": 1 }
+    },
+    "classe": "levainqueur",
+    "texte": "La tenue de ceux qui croisent, à deux heures, ceux qui rentrent."
+  },
+  {
+    "id": "panoplie-du-lever-de-rideau",
+    "nom": "Panoplie du Lever de Rideau",
+    "niveau": 150,
+    "pieces": ["couronne-doree-au-four", "plastron-de-mie-sans-peur", "ceinture-des-mie-lourds", "bottes-de-sept-miches"],
+    "bonus": {
+      "2": { "levure": 8, "victuailles": 26, "rideau": 2 },
+      "3": { "levure": 16, "victuailles": 53, "rideau": 4 },
+      "4": { "levure": 24, "victuailles": 79, "rideau": 5, "cm": 1 }
+    },
+    "classe": "levainqueur",
+    "texte": "Trois coups de rouleau sur la porte, et la journée commence."
   }
 ]

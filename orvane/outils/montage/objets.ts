@@ -229,7 +229,7 @@ export function monterPiece(a: Atelier, p: Piece): ObjetDef {
   if (!f.texte) a.carnet.faute(p.champ, `« ${p.nom} » n'a pas de texte`, 'Écris « allure | Une phrase courte et drôle. »');
   const monstre = p.emplacement === 'mascotte' || p.emplacement === 'monture', change = [f.change ?? []].flat();
   if (change.length && !p.classe) a.carnet.faute(`${p.champ}.change`, `« ${p.nom} » change un sort, mais tout le monde peut la porter`, 'Réservé aux fiches de métier (docs/classes/).');
-  const sorts = p.classe ? change.map((t, i) => lireChangement(a, t, p.classe!, `${p.champ}.change${change.length > 1 ? `[${i}]` : ''}`)).filter(b => !!b) : [], pese = poidsDesSorts(sorts), budget = budgetVise(niveau, p.qualite, p.emplacement);
+  const sorts = p.classe ? change.map((t, i) => lireChangement(a, t, p.classe!, `${p.champ}.change${change.length > 1 ? `[${i}]` : ''}`)).filter(b => !!b) : [], pese = poidsDesSorts(sorts, niveau, s => a.communs.grimoires?.[p.classe ?? '']?.find(x => x.base.id === s)?.base), budget = budgetVise(niveau, p.qualite, p.emplacement);
   if (pese > budget * PART_SORTS) a.carnet.faute(`${p.champ}.change`, `ce changement pèse ${Math.round(pese)} sur les ${Math.round(budget)} de la pièce : il ne lui reste rien`, 'Allège-le, ou donne-le à une pièce de plus haut niveau.');
   return ajouterObjet(a, {
     id: p.id, nom: insecables(p.nom), type: 'equipement', niveau, prix: f.prix ?? prix(niveau, PRIX.equipement[p.qualite]), texte: insecables(f.texte ?? ''), icone: allure,

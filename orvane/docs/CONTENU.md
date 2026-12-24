@@ -367,6 +367,59 @@ l'**indice**, on trouve le **geste**. Un secret trouvé l'est pour toujours ; le
 L'indice doit suffire à un joueur attentif. Le signe garde sa place : elle est choisie toute seule, bien en vue, loin des habitants et des sorties. Un secret doit pouvoir se
 trouver encore une fois l'histoire finie. Une condition s'écrit comme partout ailleurs (§ 6).
 
+## 7 ter. Les métiers
+
+Chaque classe a son maître à Grand-Étal. Il donne cinq quêtes, deux panoplies et un outil, **réservés à sa classe**. Un métier s'écrit dans un seul fichier,
+`docs/classes/<classe>.json`, et se monte avec Grand-Étal. **Modèle complet, à lire avant de commencer : `docs/classes/levainqueur.json`.**
+
+```
+npm run classe -- merlanceur --sorts     # les sorts de la classe, et ce que pèse chaque changement qu'une pièce peut leur apporter
+npm run classe -- merlanceur             # monte ta fiche en mémoire, la contrôle, joue ses cinq quêtes. N'écrit rien : à lancer autant qu'on veut
+npm run classe -- merlanceur --lire      # affiche en plus ses pièces, ses quêtes et ses dialogues, à relire à voix haute
+npm run monter -- grand-etal             # écrit le résultat dans le jeu, quand tout est vert
+```
+
+| Quête | Niveau | Ce qui s'y passe | Ce qu'elle donne |
+|---|---|---|---|
+| 1 | 12 | la leçon : le geste de la classe, en trois phrases ; une petite course à Grand-Étal | une médaille ou une bague de niveau 12 (`nouveaux`) |
+| 2 | 50 | un voyage dans deux ou trois pays déjà libérés | la panoplie de niveau 50 (toute seule) |
+| 3 | 100 | un voyage, puis **le duel** contre le maître | l'outil (tout seul) |
+| 4 | 150 | un voyage plus long, chez des gens qu'on a déjà croisés | la panoplie de niveau 150 (toute seule) |
+| 5 | 200 | la recette du chef-d'œuvre, puis le grand duel : le maître le joue contre toi | **le chef-d'œuvre** (tout seul) et un titre |
+
+**Une seule histoire en cinq fois.** Le maître a un petit secret, qu'on devine à la première quête, qu'on comprend à la quatrième, et qui se dénoue à la cinquième,
+drôle et tendre. Entre deux quêtes, il se passe des mois : il a changé un peu, et `ensuite` le montre.
+
+```json
+{ "classe": "merlanceur", "maitre": "lou-demer",
+  "accueil": "Ce qu'il dit à quelqu'un de sa classe qui n'a encore rien fait pour lui.",
+  "revanche": "Ce que répond le joueur pour rejouer le duel, une fois gagné.",
+  "quetes": [ { "titre": "…", "resume": "…", "offre": ["…"], "encours": "…", "etapes": […], "rendue": ["…"], "ensuite": "…", "gagne": { "objets": ["…"] } }, … ],
+  "panoplies": {
+    "50": { "nom": "Panoplie du Petit Matin", "couleurs": ["#33426B", "#F0A65A"], "profil": "levure3 victuailles2", "texte": "Une phrase.",
+      "pieces": { "toque": "Bonnet de nuit blanche | bonnet etoiles grelot, change fournee force+10 | Il connaît toutes les heures.", "tablier": "…", "ceinture": "…", "sabots": "…" } },
+    "150": { … } },
+  "outil": { "nom": "La Pelle du Devoir", "famille": "pelle-a-enfourner", "allure": "pelle epis ruban", "profil": "levure3 victuailles1", "texte": "…", "coup": "Nom | Phrase", "change": "fournee tour+1" },
+  "nouveaux": ["medaille | Réveille-mitron | levure2 victuailles1, allure medaille grelot, change fournee rayon+1 | Sonne à deux heures.", "quete | Oreiller tiède | plume | …"] }
+```
+
+- **Tout s'écrit comme dans une zone** (§ 6 et 7) : `offre`, `encours`, `tot`, `etapes`, `dit`, `attend`, `rendue`, les actions, les conditions. En plus : `ensuite`, ce que dit le
+  maître quand cette quête-là est la dernière faite. Le niveau, les préalables, l'XP (un niveau entier), le Blé, les panoplies et l'outil sont calculés : ne les écris pas.
+- **`"faire": "geste x4"`** : faire quatre fois le geste de la classe en combat (`mecanique.geste` dans `donnees/communs/classes.json`). Trois à cinq au niveau 12, huit au plus ensuite.
+- **`"faire": "duel"`** : battre le maître, seul à seul. Toujours seul dans son étape. Dans `dit`, à la fin, **la première réponse engage le combat, la deuxième le remet à plus
+  tard**. Si c'est la dernière étape, « Retourne voir … » s'ajoute, et `rendue` s'y dit. Perdre ne coûte rien. Le texte de l'étape donne un conseil contre ses sorts à lui.
+- **Les étapes disent où l'on va** : le pays et le lieu, avec leur nom. On n'envoie que dans un pays déjà fini au niveau de la quête. Pour rapporter quelque chose, prends une
+  ressource de monstre, jamais une récolte (il faudrait le métier) ni la ressource d'un boss.
+- **Le maître parle à des gens de toutes les zones.** Va lire leur fiche avant de les faire parler : chacun garde son trait, et ce qu'on apprend de lui doit rester vrai partout.
+- **Le joueur est de n'importe quel genre** : jamais « prêt », « apprenti », « le meilleur » pour lui parler. Le titre aussi : « Bonne pâte », pas « Grand Levainqueur ».
+- **Les pièces.** Quatre par panoplie, une ligne chacune : `"Nom | allure | Une phrase."`. Le profil s'appuie sur `levure` (les dégâts des cinq éléments), jamais sur un seul élément :
+  la classe les joue tous. La panoplie complète donne +1 CM ; `"plus"` et `"bonus"` le changent.
+- **`change <sort> …`** après l'allure : la pièce améliore un sort de base de la classe, et sa déclinaison avec lui. `cm-1`, `rayon+1`, `relance-1`, `tour+1` (un lancer de plus par
+  tour), `force+15` (15 % de dégâts, de soins ou de bouclier), `sans-vue`. Deux pièces sur quatre au niveau 50, deux à quatre au niveau 150, toujours sur l'outil et sur la
+  première médaille. Le changement est payé par les autres valeurs de la pièce : trop lourd, il est refusé. `--sorts` donne les poids. **Choisis des changements qui se sentent**
+  (une Fournée qu'on pose plus loin, un bond qui revient plus vite) et qui servent le geste de la classe.
+- Noms de quêtes, de pièces, de panoplies et titres : **jamais deux fois dans tout le jeu**. Cherche avant : `grep -ri "ton nom" donnees docs/classes`.
+
 ## 8. Les zones à part
 
 - **Pas de place sur la grande carte** (`astrelier`, `patacombes`, `grand-fournil`) : relie les cartes. `"liens": ["penderie E moule"]` : on sort de `penderie` par l'est (N, E, S,

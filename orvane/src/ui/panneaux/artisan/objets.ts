@@ -152,7 +152,7 @@ export function ouTrouver(compte: Compte, a: Artisan, ref: string): Piste[] {
       : { icone: portraitMonstre(m.dessin || m.id, 40, { silhouette: true }), titre: 'Un monstre que tu n’as pas encore croisé', detail: ou });
   }
   for (const q of D.tout.quetes) if ([...(q.recompenses.objets ?? []), ...(q.recompenses.choix ?? [])].some(o => o.objet === ref) || q.recompenses.feve === ref) {
-    l.push({ icone: iconeUi('menu-quetes', 40), titre: q.nom, detail: `Récompense de quête, niveau ${q.niveau}` });
+    l.push({ icone: iconeUi('menu-quetes', 40), titre: q.nom, detail: `Récompense de quête${q.type === 'classe' ? ' de classe' : ''}, niveau ${q.niveau}` });
   }
   for (const d of D.tout.donjons) if (d.premierPassage.objets?.some(o => o.objet === ref) || d.premierPassage.feve === ref) {
     l.push({ icone: iconeUi('menu-succes', 40), titre: d.nom, detail: `Première victoire du donjon, niveau ${d.niveau}` });

@@ -20,6 +20,11 @@ type Cas = [Code, Gravite, string, (f: Fichiers) => void, string, RegExp];
 const de = (f: Fichiers, nom: string): Libre => f[`${Z}/${nom}.json`], premier = (f: Fichiers, nom: string, id?: string): Libre => (id ? de(f, nom).find((x: Libre) => x.id === id) : de(f, nom)[0]);
 const piece = (f: Fichiers): Libre => de(f, 'objets').find((o: Libre) => o.equipement?.panoplie);
 const secret = (o: Libre = {}): Libre => ({ id: `${MODELE}.essai`, nom: 'Essai', zone: MODELE, carte: `${MODELE}.dune-part`, signe: 'coffre', indice: 'Un coffre.', trouve: 'Ouvert.', geste: { type: 'toucher', n: 5 }, recompenses: { ble: 5 }, ...o });
+/** Huit réponses de plus au premier échange, chacune à sa condition. */
+const huit = (f: Fichiers, condition: (i: number) => Libre): void => { const n = de(f, 'dialogues')[0].noeuds[0]; n.reponses = [...Array.from({ length: 7 }, (_, i) => ({ texte: `Question ${i + 1} ?`, condition: condition(i) })), { texte: 'Au revoir.' }]; };
+/** Une quête d'une étape, sans conversation. */
+const etape = (f: Fichiers, objectif: Libre, o: Libre = {}): void => { const q = de(f, 'quetes').find((x: Libre) => x.type === 'secondaire'); q.etapes = [{ id: 'e1', texte: 'Essai.', objectifs: [objectif] }]; Object.assign(q, o); };
+const deMetier = (f: Fichiers, sorts: Libre[], classe = 'merlanceur'): void => { Object.assign(piece(f).equipement, { condition: { classe: [classe] }, sorts }); };
 const cas: Cas[] = [
   ['chargement', 'faute', 'un fichier illisible', f => { f[`${Z}/pnj.json`] = new Error('virgule en trop'); }, 'pnj.json', /virgule en trop/],
   ['chargement', 'faute', 'un fichier que le jeu ne lit pas', f => { f[`${Z}/montres.json`] = []; }, 'montres.json', /fichier inconnu/],
@@ -59,6 +64,16 @@ const cas: Cas[] = [
   ['accent', 'avertissement', 'un accent oublié', f => { premier(f, 'monstres').texte = 'Un gateau sur la bosse.'; }, 'monstres.json', /gateau/],
   ['mot-interdit', 'faute', 'un mot venu d\'un autre jeu', f => { premier(f, 'monstres').texte = 'Il ressemble à un bouftou.'; }, 'monstres.json', /bouftou/i],
   ['longueur', 'avertissement', 'un nom à rallonge', f => { premier(f, 'objets').nom = 'La très longue et très vieille bosse à infuser du désert'; }, 'objets.json', /signes/],
+  ['budget', 'faute', 'une pièce qui change un sort, ouverte à tous', f => { piece(f).equipement.sorts = [{ sort: 'merlanceur.harpon', rayon: 1 }]; }, 'objets.json', /change un sort sans être réservé/],
+  ['budget', 'faute', 'une pièce de métier ouverte à tous', f => { piece(f).equipement.qualite = 'metier'; }, 'objets.json', /pièce de métier sans être réservé/],
+  ['budget', 'faute', 'une relance offerte à un sort qui n\'en a pas', f => { deMetier(f, [{ sort: 'merlanceur.harpon', relance: -1 }]); }, 'objets.json', /ne change rien à « Harpon/],
+  ['reference', 'faute', 'une pièce qui change le sort d\'un autre métier', f => { deMetier(f, [{ sort: 'levainqueur.fournee', rayon: 1 }]); }, 'objets.json', /levainqueur\.fournee/],
+  ['niveau', 'faute', 'une pièce qui change un sort appris bien après elle', f => { deMetier(f, [{ sort: 'merlanceur.raz-de-maree', cm: -1 }]); }, 'objets.json', /s'apprend au niveau 182/],
+  ['quete', 'faute', 'un duel contre quelqu\'un sans métier', f => { etape(f, { type: 'duel', pnj: de(f, 'pnj').find((p: Libre) => !p.dessin.classe).id }); }, 'quetes.json', /n'a pas de classe/],
+  ['quete', 'faute', 'un duel que personne ne lance', f => { const p = premier(f, 'pnj'); p.dessin = { classe: 'merlanceur', sexe: 'f' }; etape(f, { type: 'duel', pnj: p.id }); }, 'quetes.json', /ne lance ce duel/],
+  ['quete', 'faute', 'un geste de métier demandé à tout le monde', f => { etape(f, { type: 'geste', n: 3 }); }, 'quetes.json', /ouverte à toutes les classes/],
+  ['quete', 'faute', 'une quête de classe ouverte à tout le monde', f => { etape(f, { type: 'vaincre-groupe', n: 1 }, { type: 'classe', prealables: [] }); }, 'quetes.json', /ouverte à tout le monde/],
+  ['dialogue', 'avertissement', 'huit réponses à la fois', f => { huit(f, i => ({ type: 'niveau', min: i + 1 })); }, 'dialogues.json', /8 réponses/],
   ['comptes', 'avertissement', 'un monstre du casting oublié', f => { const m = de(f, 'monstres').pop(); for (const g of de(f, 'zone').groupes) g.composition = g.composition.filter((x: string) => x !== m.id); }, 'monstres.json', /du casting manque/]
 ];
 
@@ -75,6 +90,12 @@ describe('chaque type de faute', () => {
   it('aucun type n\'est oublié ici', () => {
     expect(CODES.filter(c => !cas.some(x => x[0] === c))).toEqual([]);
   });
+});
+
+it('des réponses qui s\'excluent ne sont pas trop nombreuses', () => {
+  const f = copie({ ...base }) as Fichiers;
+  huit(f, i => ({ type: 'niveau', min: i * 10 + 1, max: i * 10 + 10 }));
+  expect(controler(f).filter(p => /trop pour un téléphone/.test(p.message))).toEqual([]);
 });
 
 it('en mode strict, une zone à écrire est une faute', () => {

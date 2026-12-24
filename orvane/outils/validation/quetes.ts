@@ -4,7 +4,7 @@ import { COMMANDES } from '../../src/combat/constantes';
 import { CLASSES } from '../../src/types/commun';
 import { BLE, NIVEAU, NIVEAU_MAX, XP } from '../courbes';
 import { dessinsDePersonnages } from '../lib/casting';
-import { satisfaire } from './conditions';
+import { ensemble, satisfaire } from './conditions';
 import { champ, fourchetteDeZone, ref, verifierNiveau, zoneAVenir, type Contexte, type Entree } from './contenu';
 import { exigerObjet, type Obtention } from './obtention';
 import { suggestion, type Lieu } from './rapport';
@@ -97,9 +97,7 @@ function dialogues(x: Contexte): void {
       const ou = champ(l, `noeuds › ${n.id}`);
       if (!vus.has(n.id)) r.avertir('dialogue', ou, 'aucune réponse ne mène à ce nœud', 'Relie-le par « vers », ou retire-le.');
       else if (!sortie.has(n.id)) r.faute('dialogue', ou, 'on tourne en rond sans pouvoir s\'en aller', 'Ajoute une réponse sans « vers » : elle ferme le dialogue.');
-      // Celles qui ont une condition se montrent rarement toutes ensemble.
-      // La même question, avec des conditions différentes, ne se montre qu'une fois : « trop tôt » et « d'accord » s'excluent.
-      const questions = new Set(n.reponses.map(q => q.texte)).size;
+      const phrases = new Set(n.reponses.map(q => q.texte)).size, questions = phrases > 7 ? ensemble(x, n.reponses) : phrases;
       if (n.reponses.filter(q => !q.condition).length > 4 || questions > 7) r.avertir('dialogue', ou, `${questions} réponses : trop pour un téléphone`, 'Quatre au plus : regroupe-les.');
       if (n.reponses.length && n.reponses.every(q => q.condition)) r.avertir('dialogue', ou, 'toutes ses réponses ont une condition : on pourrait rester bloqué', 'Garde une réponse sans condition.');
       n.reponses.forEach((q, i) => {

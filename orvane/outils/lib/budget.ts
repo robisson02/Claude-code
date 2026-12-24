@@ -1,6 +1,6 @@
 // Le budget des objets (BIBLE §3.2) : poids des caractéristiques, budget visé, fourchettes de jet, bonus de panoplie, prix.
 import type { Plage } from '../../src/types/commun';
-import type { BonusSort, CaracObjet, EmplacementObjet, ObjetDef, PanoplieDef } from '../../src/types/contenu';
+import type { BonusSort, CaracObjet, EmplacementObjet, ObjetDef, PanoplieDef, SortDef } from '../../src/types/contenu';
 import { BLE, BUDGET, D, EQUIPEMENT_REFERENCE } from '../courbes';
 
 /** Poids d'un point de chaque caractéristique. « toutes » compte les cinq affinités. */
@@ -35,10 +35,22 @@ const arrondi = (x: number, pas = 1) => Math.round(x / pas) * pas;
 export const poidsDe = (stats: Partial<Record<CaracObjet, number>>): number =>
   (Object.entries(stats) as [CaracObjet, number][]).reduce((s, [k, v]) => s + (POIDS[k] ?? 0) * v, 0);
 
-/** Ce que pèse, sur une pièce de métier, ce qu'elle change à un sort : un seul sort en profite, donc bien moins que la même chose pour tous. `force` : par %. */
-export const POIDS_SORT = { cm: 40, rayon: 12, relance: 15, parTour: 20, force: 0.9, sansVue: 18 } as const;
-export const poidsDesSorts = (l: readonly BonusSort[] | undefined): number => (l ?? []).reduce((s, b) =>
-  s - POIDS_SORT.cm * (b.cm ?? 0) + POIDS_SORT.rayon * (b.rayon ?? 0) - POIDS_SORT.relance * (b.relance ?? 0) + POIDS_SORT.parTour * (b.parTour ?? 0) + POIDS_SORT.force * (b.force ?? 0) + (b.sansVue ? POIDS_SORT.sansVue : 0), 0);
+/**
+ * Ce que pèse un changement apporté à un sort. Tout se ramène à des centièmes de dégâts par tour, puis au poids des points d'élément qui en donneraient autant :
+ * un CM de moins sur un sort lancé à chaque tour vaut presque un CM de plus, sur un sort qui revient tous les trois tours, le tiers. Mesuré sur les brigades d'essai.
+ */
+export function poidsDuChangement(b: BonusSort, sort: Pick<SortDef, 'cm' | 'parTour' | 'relance'> | undefined, niveau: number): number {
+  const s = sort ?? { cm: 3, parTour: 2, relance: 0 }, cm = niveau < 60 ? 6 : niveau < 140 ? 7 : 9, centieme = 1 + 0.056 * Math.min(150, niveau);
+  /** Combien de fois par tour on le lance. */
+  const fois = s.relance > 1 ? 1 / s.relance : Math.min(s.parTour || 3, Math.max(1, Math.floor(cm / s.cm)));
+  let gain = (100 * -(b.cm ?? 0) * fois) / cm + (b.force ?? 0) * Math.min(0.6, (fois * s.cm) / cm);
+  // Un sort à relance vaut mieux que les autres, un sort limité par tour un peu mieux : c'est ce qu'on gagne à le lancer plus souvent
+  if (b.relance && s.relance > 1) gain += (100 * (1 / Math.max(1, s.relance + b.relance) - 1 / s.relance) * s.cm * 0.4) / cm;
+  if (b.parTour) gain += (100 * b.parTour * s.cm * 0.15) / cm;
+  return gain * centieme + 12 * (b.rayon ?? 0) + (b.sansVue ? 18 : 0);
+}
+export const poidsDesSorts = (l: readonly BonusSort[] | undefined, niveau: number, sort: (id: string) => Pick<SortDef, 'cm' | 'parTour' | 'relance'> | undefined): number =>
+  (l ?? []).reduce((s, b) => s + poidsDuChangement(b, sort(b.sort), niveau), 0);
 
 /** Budget visé d'un objet : B(niveau) × qualité × emplacement. */
 export const budgetVise = (niveau: number, qualite: Qualite, emplacement: EmplacementObjet): number =>
@@ -151,4 +163,4 @@ export function prixRond(x: number): number {
   if (x < 2000) return arrondi(x, 10);
   return arrondi(x, 100);
 }
-export const prix = (niveau: number, facteur: number): number => prixRond(BLE(Math.max(1, niveau)) * facteur);
+export const prix = (niveau: number, facteur: number): number => (facteur ? prixRond(BLE(Math.max(1, niveau)) * facteur) : 0);

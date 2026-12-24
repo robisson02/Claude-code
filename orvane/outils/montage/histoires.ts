@@ -1,15 +1,19 @@
 // PNJ, dialogues et quêtes : l'auteur écrit des répliques, le monteur construit les nœuds, les réponses, les conditions et les actions.
 import { creerAlea } from '../../src/noyau/alea';
+import type { ClasseId } from '../../src/types/commun';
 import type { ActionDialogue, ApparenceObjet, Condition, DialogueDef, NoeudDialogue, ObjectifDef, PnjDef, QueteDef } from '../../src/types/contenu';
 import { BLE, COMBAT, XP } from '../courbes';
 import { COMMANDES, FORMES_EQUIPEMENT, METIERS, MOTIFS, MOYENS, ORNEMENTS, PANNEAUX } from '../lib/catalogue';
 import { tousLesBossDe } from '../lib/casting';
 import { insecables } from '../lib/textes';
 import { slug } from '../validation/forme';
-import { PART_QUETE, xpDeZone } from '../validation/quetes';
-import { bossAilleurs, dansLaPhrase, idBoss, idCarte, idDonjon, idMonstre, idPnj, idPoint, lireCondition, lireLot, lireQuantite, objetAilleurs, pnjIci, versNom, type Atelier } from './atelier';
+import { PART_QUETE, xpDeClasse, xpDeZone } from '../validation/quetes';
+import {
+  bossAilleurs, dansLaPhrase, donjonAilleurs, idBoss, idCarte, idDonjon, idMonstre, idPnj, idPoint, lireCondition, lireLot, lireQuantite, monstreAilleurs, objetAilleurs, pnjIci, pointAilleurs, versNom, type Atelier
+} from './atelier';
 import { parmi } from './carnet';
-import type { FichePnj, FicheQuete, Replique } from './fiche';
+import { champDe, NIVEAUX_METIER } from './classes';
+import type { FichePnj, FicheQuete, FicheQueteMetier, Replique } from './fiche';
 
 type Reponse = NoeudDialogue['reponses'][number];
 
@@ -21,7 +25,8 @@ type Reponse = NoeudDialogue['reponses'][number];
 const TICS = {
   suite: ['Je t\'écoute.', 'Et ensuite ?', 'Raconte.', 'Continue.', 'Et alors ?', 'Ah bon ?'], aide: ['Besoin d\'un coup de main ?', 'Un souci ?', 'Je peux aider ?'], adieu: ['À bientôt !', 'Je file.', 'Bonne journée !'],
   oui: ['J\'accepte !'], non: ['Plus tard.'], compris: ['D\'accord !', 'J\'y vais !', 'Compris.'], merci: ['Avec plaisir !', 'Quand tu veux.', 'C\'était un plaisir.'], encore: ['Je réessaie.', 'Attends, je recommence.', 'Voyons…'],
-  autre: ['Autre chose…', 'Et sinon…'], relance: ['Autre chose ?', 'Et avec ça ?', 'J\'écoute.'], attends: ['Je m\'en occupe.', 'J\'y retourne.', 'Encore un peu de patience.']
+  autre: ['Autre chose…', 'Et sinon…'], relance: ['Autre chose ?', 'Et avec ça ?', 'J\'écoute.'], attends: ['Je m\'en occupe.', 'J\'y retourne.', 'Encore un peu de patience.'],
+  garde: ['En garde !'], souffler: ['Laisse-moi souffler.', 'Pas tout de suite.']
 } as const;
 class Souffleur {
   private readonly rangs = new Map<string, number>();
@@ -47,7 +52,7 @@ function lireReponse(a: Atelier, brut: string, champ: string): Reponse {
     else if ((verbe === 'ble' || verbe === 'xp') && Number.isFinite(Number(arg)) && arg) { const n = Number(arg); actions.push({ type: verbe, montant: n }); if (verbe === 'ble' && n < 0) conditions.push({ type: 'ble', min: -n }); }
     else if (verbe === 'voyager' && arg) actions.push({ type: 'voyager', carte: idCarte(a, arg, champ) });
     else if (verbe === 'ouvrir' && arg) { if (!PANNEAUX.includes(arg)) a.carnet.faute(champ, `aucun panneau « ${arg} »`, parmi(arg, PANNEAUX)); actions.push({ type: 'ouvrir', panneau: arg }); }
-    else if (verbe === 'combat' && arg) actions.push({ type: 'combat', groupe: arg.split(',').flatMap(t => { const { reste, n } = lireQuantite(t); const boss = tousLesBossDe(a.k).find(b => b.id === reste)?.id; return Array.from({ length: n?.[0] ?? 1 }, () => boss ?? idMonstre(a, reste, champ)); }) });
+    else if (verbe === 'combat' && arg) actions.push({ type: 'combat', groupe: arg.split(',').flatMap(t => { const { reste, n } = lireQuantite(t); const boss = tousLesBossDe(a.k).find(b => b.id === reste)?.id; return Array.from({ length: n?.[0] ?? 1 }, () => boss ?? idMonstre(a, reste, champ, true)); }) });
     else if (verbe === 'si' && arg) conditions.push(lireCondition(a, arg, champ));
     else a.carnet.faute(champ, `action inconnue « ${morceau} »`, `Entre accolades, séparées par « ; » : ${ACTIONS}.`);
   }
@@ -90,23 +95,29 @@ const agir = (r: Reponse, ...actions: ActionDialogue[]): void => { r.actions = [
 // Objectifs
 // ---------------------------------------------------------------------------------------------------------------------
 
-const OBJECTIFS = 'parler pnj ; rapporter objet x3 a pnj ; tuer monstre x4 ; famille insecte x5 ; groupes x3 ; boss ; donjon ; visiter carte ; recolter point x3 ; fabriquer objet ; equiper objet ; voyager moyen ; niveau 36 ; commande id ; vendre x2 ; acheter x2 ; livrer ; concours';
+const OBJECTIFS = 'duel ; geste x4 (quêtes de métier) ; parler pnj ; rapporter objet x3 a pnj ; tuer monstre x4 ; famille insecte x5 ; groupes x3 ; boss ; donjon ; visiter carte ; recolter point x3 ; fabriquer objet ; equiper objet ; voyager moyen ; niveau 36 ; commande id ; vendre x2 ; acheter x2 ; livrer ; concours';
 interface Objectif { def: ObjectifDef; pnj?: string; phrase: string }
 
-function lireObjectif(a: Atelier, brut: string, donneur: string, champ: string): Objectif | null {
+function lireObjectif(a: Atelier, brut: string, donneur: string, champ: string, classe?: ClasseId): Objectif | null {
   const [verbe = '', ...mots] = brut.trim().split(/\s+/), suite = mots.join(' '), { reste, n: q } = lireQuantite(suite), n = q?.[0] ?? 1, k = a.k;
   const nomPnj = (id: string): string => a.f.pnj?.[id.replace(`-${a.zone}`, '')]?.nom ?? a.communs.castings.flatMap(c => c.pnj ?? []).find(p => p.id === id || pnjIci(a, p.id) === id)?.nom ?? a.communs.gens?.get(id) ?? id;
-  const nomMonstre = (id: string): string => [...a.adversaires, ...(k.invites ?? []), ...a.communs.sbires].find(m => m.id === id)?.nom ?? id, nomObjet = (id: string): string => a.objets.get(id)?.nom ?? objetAilleurs(a, id) ?? id;
+  const nomMonstre = (id: string): string => [...a.adversaires, ...(k.invites ?? []), ...a.communs.sbires].find(m => m.id === id)?.nom ?? monstreAilleurs(a, id) ?? id, nomObjet = (id: string): string => a.objets.get(id)?.nom ?? objetAilleurs(a, id) ?? id;
   const fois = (x: string): string => (n > 1 ? `${x} (${n} fois)` : x);
-  if (q && ['parler', 'boss', 'donjon', 'visiter', 'equiper', 'niveau'].includes(verbe)) a.carnet.faute(champ, `« ${verbe} » ne se compte pas : « ${brut} »`, 'Retire la quantité.');
+  if (q && ['parler', 'duel', 'boss', 'donjon', 'visiter', 'equiper', 'niveau'].includes(verbe)) a.carnet.faute(champ, `« ${verbe} » ne se compte pas : « ${brut} »`, 'Retire la quantité.');
   if (verbe === 'parler' && reste) { const id = idPnj(a, suite, champ); return { def: { type: 'parler', pnj: id }, pnj: id, phrase: `Parle ${versNom(nomPnj(id))}.` }; }
+  if (verbe === 'duel') { const id = reste ? idPnj(a, suite, champ) : donneur; return { def: { type: 'duel', pnj: id }, pnj: id, phrase: `Gagne le duel contre ${dansLaPhrase(nomPnj(id))}.` }; }
+  if (verbe === 'geste' && !reste) {
+    if (!classe) a.carnet.faute(champ, 'le geste d\'un métier, dans une quête ouverte à tout le monde', 'Réservé aux fiches de métier (docs/classes/).');
+    const g = a.communs.classes?.find(c => c.id === classe)?.mecanique.geste ?? 'Faire le geste de ton métier en combat';
+    return { def: { type: 'geste', n }, phrase: `Entraîne-toi : ${fois(g[0]!.toLowerCase() + g.slice(1))}.` };
+  }
   if (verbe === 'rapporter' && reste) {
     const m = /^(.*?)\s+[aà]\s+(.*)$/.exec(suite), l = lireLot(a, m ? m[1]! : suite, champ), pnj = m ? idPnj(a, m[2]!, champ) : donneur;
     // Où le trouver ? Sur les bêtes qui le portent.
     const porteurs = [...a.butins].filter(([, b]) => b.some(x => x.objet === l.objet)).map(([id]) => nomMonstre(id));
     return { def: { type: 'rapporter', objet: l.objet, n: l.n, a: pnj }, pnj, phrase: `Rapporte ${versNom(nomPnj(pnj))} : ${nomObjet(l.objet)}${l.n > 1 ? ` × ${l.n}` : ''}.${porteurs.length ? ` On en trouve sur : ${porteurs.join(', ')}.` : ''}` };
   }
-  if (verbe === 'tuer' && reste) { const id = idMonstre(a, reste, champ); return { def: { type: 'tuer', monstre: id, n }, phrase: `Gagne contre ${fois(nomMonstre(id))}.` }; }
+  if (verbe === 'tuer' && reste) { const id = idMonstre(a, reste, champ, true); return { def: { type: 'tuer', monstre: id, n }, phrase: `Gagne contre ${fois(nomMonstre(id))}.` }; }
   if (verbe === 'famille' && reste) {
     const familles = [...new Set([...a.adversaires.map(m => m.famille ?? ''), ...a.communs.sbires.map(s => s.famille)])];
     if (!familles.includes(reste)) a.carnet.faute(champ, `aucune famille « ${reste} » ici`, parmi(reste, familles, 'Familles'));
@@ -114,11 +125,11 @@ function lireObjectif(a: Atelier, brut: string, donneur: string, champ: string):
   }
   if (verbe === 'groupes' && (!reste || reste === 'vaincus')) return { def: { type: 'vaincre-groupe', n }, phrase: `Gagne ${n} combat${n > 1 ? 's' : ''} dans la zone.` };
   if (verbe === 'boss') { const id = reste ? idBoss(a, reste, champ) : a.boss[0]?.id ?? ''; return { def: { type: 'vaincre-boss', boss: id }, phrase: `Affronte ${dansLaPhrase(bossAilleurs(a, id) ?? id)}.` }; }
-  if (verbe === 'donjon') { const id = reste ? idDonjon(a, reste, champ) : a.donjons[0]?.id ?? ''; return { def: { type: 'donjon', donjon: id }, phrase: `Va au bout du donjon : ${a.donjons.find(d => d.id === id)?.nom ?? id}.` }; }
+  if (verbe === 'donjon') { const id = reste ? idDonjon(a, reste, champ) : a.donjons[0]?.id ?? ''; return { def: { type: 'donjon', donjon: id }, phrase: `Va au bout du donjon : ${a.donjons.find(d => d.id === id)?.nom ?? donjonAilleurs(a, id) ?? id}.` }; }
   if (verbe === 'visiter' && reste) { const id = idCarte(a, suite, champ); return { def: { type: 'visiter', carte: id }, phrase: `Va voir ${dansLaPhrase(a.communs.castings.flatMap(c => c.cartes ?? []).find(c => c.id === id)?.nom ?? id)}.` }; }
   if (verbe === 'recolter' && reste) {
     if (METIERS.includes(reste)) return { def: { type: 'recolter', metier: reste as never, n }, phrase: `Récolte ${n} fois comme ${reste}.` };
-    const id = idPoint(a, reste, champ); return { def: { type: 'recolter', ressource: id, n }, phrase: `Récolte : ${[...(k.recoltes ?? []), ...a.communs.recoltes].find(r => r.id === id)?.nom ?? id} × ${n}.` };
+    const id = idPoint(a, reste, champ, true); return { def: { type: 'recolter', ressource: id, n }, phrase: `Récolte : ${[...(k.recoltes ?? []), ...a.communs.recoltes].find(r => r.id === id)?.nom ?? pointAilleurs(a, id) ?? id} × ${n}.` };
   }
   if (verbe === 'fabriquer' && reste) {
     if (METIERS.includes(reste)) return { def: { type: 'fabriquer', metier: reste as never, n }, phrase: `Fabrique ${n} objet${n > 1 ? 's' : ''} comme ${reste}.` };
@@ -148,13 +159,23 @@ function lireObjectif(a: Atelier, brut: string, donneur: string, champ: string):
 const enListe = (v: string | string[] | undefined): string[] => (Array.isArray(v) ? v : v ? [v] : []);
 /** Le titre d'un chapitre ne se change pas : le suivant le cite. */
 const chapitreDe = (a: Atelier, zone: string) => a.communs.castings.find(k => k.zone === zone)?.quetes?.chapitre;
-const toutes = (a: Atelier): { q: FicheQuete; champ: string; rang: number }[] => [...(a.f.chapitre ? [{ q: a.f.chapitre, champ: 'chapitre', rang: -1 }] : []), ...(a.f.secondaires ?? []).map((q, i) => ({ q, champ: `secondaires[${i}]`, rang: i }))];
+interface Ecrite { q: FicheQuete; champ: string; rang: number; /** Une quête de métier : sa classe et son maître. */ classe?: ClasseId; maitre?: string }
+const toutes = (a: Atelier): Ecrite[] => [
+  ...(a.f.chapitre ? [{ q: a.f.chapitre, champ: 'chapitre', rang: -1 }] : []), ...(a.f.secondaires ?? []).map((q, i) => ({ q, champ: `secondaires[${i}]`, rang: i })),
+  ...a.metiers.flatMap(m => m.quetes.map((q, i): Ecrite => ({ q, champ: champDe(m.classe, `quetes[${i}]`), rang: i, classe: m.classe, maitre: m.maitre })))
+];
 
 /** Avant tout le reste : les quêtes ont un nom, un donneur et un niveau, pour que les butins et les conditions puissent les citer. */
 export function annoncerQuetes(a: Atelier): void {
   const secondaires = a.k.quetes?.secondaires ?? [], combien = Math.max(1, a.f.secondaires?.length ?? 0);
   if (!a.f.chapitre) a.carnet.faute('chapitre', 'pas de chapitre de l\'histoire', 'Ajoute "chapitre": { "resume": …, "offre": […], "etapes": […] } : le casting donne son titre et ses étapes.');
-  for (const { q, champ, rang } of toutes(a)) {
+  for (const { q, champ, rang, classe, maitre } of toutes(a)) {
+    if (classe) {
+      const id = slug(q.titre!), deja = a.annonces.find(x => x.id === id);
+      if (deja) a.carnet.faute(`${champ}.titre`, `une quête s'appelle déjà « ${q.titre} »`, 'Donne-lui un autre titre : c\'est lui qui la distingue.');
+      a.annonces.push({ id, titre: q.titre!, donneur: maitre!, niveau: q.niveau ?? NIVEAUX_METIER[rang]!, champ, faire: q.etapes.map(e => enListe(e.faire)), classe });
+      continue;
+    }
     const k = rang < 0 ? a.k.quetes?.chapitre : secondaires[rang], titre = (rang < 0 ? k?.titre : q.titre ?? k?.titre) ?? '', donneur = q.donneur ?? k?.donneur ?? '';
     if (rang < 0 && q.titre && k && q.titre !== k.titre) a.carnet.faute(`${champ}.titre`, 'le titre d\'un chapitre vient du casting', `Retire « titre » : ce sera « ${k.titre} ».`);
     if (!titre) { a.carnet.faute(`${champ}.titre`, 'cette quête n\'a pas de titre', 'Le casting n\'en propose pas à ce rang : écris « titre » et « donneur ».'); continue; }
@@ -169,10 +190,10 @@ export function monterQuetes(a: Atelier): void {
   // Une quête secondaire offre de quoi manger : chacune un plat différent de la zone, sinon un pain commun.
   const plats = a.propres.filter(o => o.consommable), communs = a.communs.objets.filter(o => o.consommable?.usage === 'les-deux' && o.niveau <= a.n1).sort((x, y) => y.niveau - x.niveau);
   const vivres = (rang: number): { objet: string; n: number }[] => { const o = (plats.length ? plats : communs.slice(0, 1))[rang % Math.max(1, plats.length)]; return o ? [{ objet: o.id, n: o.consommable!.usage === 'les-deux' ? 3 : 2 }] : []; };
-  for (const { q, champ, rang } of toutes(a)) {
+  for (const { q, champ, rang, classe } of toutes(a)) {
     const n = a.annonces.find(x => x.champ === champ);
     if (!n) continue;
-    const donneur = idPnj(a, n.donneur, `${champ}.donneur`), k = rang < 0 ? a.k.quetes?.chapitre : a.k.quetes?.secondaires?.[rang], prevues = rang < 0 && k && 'etapes' in k ? (k.etapes as string[] | undefined) ?? [] : [];
+    const donneur = idPnj(a, n.donneur, `${champ}.donneur`), k = classe ? undefined : rang < 0 ? a.k.quetes?.chapitre : a.k.quetes?.secondaires?.[rang], prevues = rang < 0 && k && 'etapes' in k ? (k.etapes as string[] | undefined) ?? [] : [];
     // La première étape du casting (« aller voir le donneur ») se joue souvent dans l'offre : la fiche en a alors une de moins.
     const phrases = prevues.length === q.etapes.length + 1 ? prevues.slice(1) : prevues.length === q.etapes.length ? prevues : [];
     if (rang < 0 && prevues.length && !phrases.length && q.etapes.some(e => e.texte === undefined)) a.carnet.conseil(`${champ}.etapes`, `le casting raconte ${prevues.length} étapes, la fiche en a ${q.etapes.length}`, 'Le carnet du joueur dira « Rapporte… », « Parle à… ». Pour reprendre une phrase du casting, écris "texte": 2 (son rang) dans l\'étape.');
@@ -180,8 +201,9 @@ export function monterQuetes(a: Atelier): void {
     if (!resume) a.carnet.faute(`${champ}.resume`, `« ${n.titre} » n'a pas de résumé`, 'Deux phrases : de quoi s\'agit-il, et pourquoi ça vaut le coup.');
     const rendue = (fil: Fil): void => { const l = fil.restes.length ? fil.restes : [{ texte: tic.dire('merci') }]; if (!fil.restes.length) fil.fin.reponses.push(l[0]!); for (const r of l) agir(r, { type: 'terminer-quete', quete: n.id }); };
     q.etapes.forEach((e, i) => {
-      const ici = `${champ}.etapes[${i}]`, id = `e${i + 1}`, faire = enListe(e.faire), lus = faire.map((t, j) => lireObjectif(a, t, donneur, Array.isArray(e.faire) ? `${ici}.faire[${j}]` : `${ici}.faire`)).filter(o => !!o);
-      const pnj = [...new Set(lus.map(o => o.pnj).filter(p => !!p))], fin = i === derniere;
+      const ici = `${champ}.etapes[${i}]`, id = `e${i + 1}`, faire = enListe(e.faire), lus = faire.map((t, j) => lireObjectif(a, t, donneur, Array.isArray(e.faire) ? `${ici}.faire[${j}]` : `${ici}.faire`, classe)).filter(o => !!o);
+      const pnj = [...new Set(lus.map(o => o.pnj).filter(p => !!p))], duel = lus.find(o => o.def.type === 'duel'), fin = i === derniere && !duel;
+      if (duel && lus.length > 1) a.carnet.faute(`${ici}.faire`, 'un duel se fait seul', 'Mets le reste dans une autre étape.');
       if (pnj.length > 1) a.carnet.faute(`${ici}.faire`, 'deux personnes à voir dans la même étape', 'Fais-en deux étapes : on ne sait pas à qui va le dialogue.');
       const etape: QueteDef['etapes'][number] = { id, texte: insecables((typeof e.texte === 'number' ? prevues[e.texte - 1] : e.texte) ?? phrases[i] ?? lus.map(o => o.phrase).join(' ')), objectifs: lus.map(o => o.def) };
       etapes.push(etape);
@@ -193,7 +215,13 @@ export function monterQuetes(a: Atelier): void {
       etape.dialogue = `${n.id}.${id}`;
       // La dernière étape rend la quête : la fin se dit dans la foulée.
       const lignes = [...enListe(e.dit as string | string[] | undefined), ...(fin && q.rendue ? enListe(q.rendue) : [])], dit = filer(a, lignes, 'dit', `${ici}.dit`, tic), rapport = lus.filter(o => o.def.type === 'rapporter').map(o => o.def as Extract<ObjectifDef, { type: 'rapporter' }>);
-      if (fin) rendue(dit); else if (!dit.restes.length) dit.fin.reponses.push({ texte: tic.dire('compris') });
+      if (duel) {
+        // La première réponse lance le duel, la deuxième le remet à plus tard. Gagné, on revient le dire à l'étape d'après.
+        const oui = dit.restes[0] ?? { texte: tic.dire('garde') };
+        if (!dit.restes.length) dit.fin.reponses.push(oui);
+        agir(oui, { type: 'duel', pnj: duel.pnj! });
+        if (dit.restes.length < 2) dit.fin.reponses.push({ texte: tic.dire('souffler') });
+      } else if (fin) rendue(dit); else if (!dit.restes.length) dit.fin.reponses.push({ texte: tic.dire('compris') });
       const d: DialogueDef = { id: etape.dialogue, entrees: [{ noeud: 'dit' }], noeuds: dit.noeuds };
       if (rapport.length) {
         const c: Condition[] = rapport.map(o => ({ type: 'objet', objet: o.objet, ...(o.n > 1 ? { n: o.n } : {}) })), attend = filer(a, e.attend ?? (pnj[0] === donneur ? q.encours : undefined) ?? `Tu as tout ? Il me faut : ${rapport.map(o => `${a.objets.get(o.objet)?.nom ?? o.objet}${o.n > 1 ? ` × ${o.n}` : ''}`).join(', ')}.`, 'attend', `${ici}.attend`, tic), etal = boutiqueDe(a, pnj[0]!);
@@ -204,22 +232,23 @@ export function monterQuetes(a: Atelier): void {
       }
       a.dialogues.push(d);
     });
-    // Pas de rendez-vous à la dernière étape : on retourne voir celui qui a demandé.
-    if (!etapes.at(-1)?.dialogue) {
+    // Pas de rendez-vous à la dernière étape, ou un duel : on retourne voir celui qui a demandé.
+    if (!etapes.at(-1)?.dialogue || etapes.at(-1)!.objectifs.some(o => o.type === 'duel')) {
       const id = `e${etapes.length + 1}`, fil = filer(a, q.rendue ?? 'Tu as réussi ! Je n\'en doutais pas. Enfin, presque pas.', 'dit', `${champ}.rendue`, tic), nom = a.f.pnj?.[n.donneur]?.nom ?? a.communs.castings.flatMap(c => c.pnj ?? []).find(p => p.id === n.donneur)?.nom ?? n.donneur;
       rendue(fil);
       etapes.push({ id, texte: insecables(`Retourne voir ${dansLaPhrase(nom)}.`), objectifs: [{ type: 'parler', pnj: donneur }], dialogue: `${n.id}.${id}` });
       a.dialogues.push({ id: `${n.id}.${id}`, entrees: [{ noeud: 'dit' }], noeuds: fil.noeuds });
     }
-    const g = q.gagne ?? {}, cadeau = a.cadeaux.get(n.id), monstres = a.niveaux ? xpDeZone(a.niveaux) * (rang < 0 ? PART_QUETE.principale : PART_QUETE.secondaire) / XP(n.niveau) : rang < 0 ? 8 : 4;
+    const g = q.gagne ?? {}, cadeau = a.cadeaux.get(n.id), monstres = classe ? xpDeClasse(n.niveau) : a.niveaux ? xpDeZone(a.niveaux) * (rang < 0 ? PART_QUETE.principale : PART_QUETE.secondaire) / XP(n.niveau) : rang < 0 ? 8 : 4;
     const lots = (l: string[] | undefined, c: string) => (l ?? []).map((t, i) => lireLot(a, t, `${champ}.gagne.${c}[${i}]`)), rond = (x: number) => (x < 100 ? Math.round(x) : x < 1000 ? Math.round(x / 5) * 5 : Math.round(x / 50) * 50);
     const choix = g.choix ? lots(g.choix, 'choix') : rang < 0 && !g.objets && parDefaut.length > 1 ? parDefaut.map(objet => ({ objet, n: 1 })) : [];
-    const objets = [...(g.objets ? lots(g.objets, 'objets') : rang >= 0 ? vivres(rang) : []), ...(cadeau?.objets ?? []).map(objet => ({ objet, n: 1 }))];
+    const objets = [...(g.objets ? lots(g.objets, 'objets') : rang >= 0 && !classe ? vivres(rang) : []), ...(cadeau?.objets ?? []).map(objet => ({ objet, n: 1 }))];
     if (g.choix && choix.length < 2) a.carnet.faute(`${champ}.gagne.choix`, 'un choix entre une seule chose', 'Mets-en au moins deux, ou passe-la dans « objets ».');
-    const avant = rang < 0 ? chapitreDe(a, a.communs.ordre[a.chapitre - 2]?.id ?? '') : undefined;
+    const avant = rang < 0 ? chapitreDe(a, a.communs.ordre[a.chapitre - 2]?.id ?? '') : undefined, precedente = classe && rang > 0 ? a.annonces.find(x => x.champ === champDe(classe, `quetes[${rang - 1}]`)) : undefined;
+    if (classe && !objets.length && rang < 4) a.carnet.conseil(`${champ}.gagne`, `« ${n.titre} » ne donne aucun objet`, 'Un maître offre toujours quelque chose : décris-le dans « nouveaux », cite-le dans « gagne.objets ».');
     a.quetes.push({
-      id: n.id, nom: insecables(n.titre), type: rang < 0 ? 'principale' : q.premiersPas ? 'didacticiel' : 'secondaire', zone: a.zone, niveau: n.niveau, donneur,
-      prealables: [...(avant ? [{ type: 'quete', quete: slug(avant.titre), etat: 'faite' } as Condition] : []), ...enListe(q.apres).map((t, i) => lireCondition(a, t, `${champ}.apres[${i}]`))],
+      id: n.id, nom: insecables(n.titre), type: classe ? 'classe' : rang < 0 ? 'principale' : q.premiersPas ? 'didacticiel' : 'secondaire', zone: a.zone, niveau: n.niveau, donneur,
+      prealables: [...(classe ? [{ type: 'classe', classe } as Condition] : []), ...(precedente ? [{ type: 'quete', quete: precedente.id, etat: 'faite' } as Condition] : []), ...(avant ? [{ type: 'quete', quete: slug(avant.titre), etat: 'faite' } as Condition] : []), ...enListe(q.apres).map((t, i) => lireCondition(a, t, `${champ}.apres[${i}]`))],
       resume: insecables(resume ?? ''), etapes,
       recompenses: { xp: rond((g.xp ?? monstres) * XP(n.niveau)), ble: rond((g.ble ?? monstres / COMBAT) * BLE(n.niveau)), ...(objets.length ? { objets } : {}), ...(choix.length ? { choix } : {}), ...(g.titre ? { titre: insecables(g.titre) } : {}), ...(cadeau?.feve ? { feve: cadeau.feve } : {}) },
       ...(rang < 0 ? { chapitre: a.chapitre } : {})
@@ -297,18 +326,18 @@ function dialogueDe(a: Atelier, id: string, f: FichePnj, role: PnjDef['role'], c
   const tic = new Souffleur(`pnj/${id}`), noeuds: NoeudDialogue[] = [], entrees: DialogueDef['entrees'] = [], carrefour: Reponse[] = [], quetes = toutes(a).filter(({ champ: c }) => { const n = a.annonces.find(x => x.champ === c); return !!n && pnjIci(a, n.donneur) === id; });
   let demande = false;
   /** Réponses du carrefour propres à une quête : elles n'ont rien à faire dans l'échange « en cours » de la même quête. */
-  const offres = new Map<Reponse, string>(), marque = (c: string): string => (quetes.length > 1 ? `q${quetes.findIndex(x => x.champ === c) + 1}-` : '');
+  const offres = new Map<Reponse, string>(), rangs = new Map<Reponse, number>(), duMetier = quetes.filter(x => x.classe).map(x => x.champ), marque = (c: string): string => (quetes.length > 1 ? `q${quetes.findIndex(x => x.champ === c) + 1}-` : '');
   // Les quêtes qu'il propose
-  for (const { q, champ: c } of quetes) {
+  for (const { q, champ: c, classe } of quetes) {
     const n = a.annonces.find(x => x.champ === c)!, offre = filer(a, q.offre, `${marque(c)}offre`, `${c}.offre`, tic), def = a.quetes.find(x => x.id === n.id);
-    const appel = offre.appel ?? { texte: insecables(quetes.length > 1 ? `« ${n.titre} » ? C'est quoi ?` : tic.dire('aide')) }, prealables = def?.prealables ?? [], niveau = Math.max(1, n.niveau - 3), assez: Condition = { type: 'niveau', min: niveau };
+    const appel = offre.appel ?? { texte: insecables(quetes.length > 1 ? `« ${n.titre} » ? C'est quoi ?` : tic.dire('aide')) }, prealables = def?.prealables ?? [], niveau = classe ? n.niveau : Math.max(1, n.niveau - 3), assez: Condition = { type: 'niveau', min: niveau };
     if (offre.restes.length > 3) a.carnet.faute(`${c}.offre`, `${offre.restes.length} réponses à la fin`, 'La première accepte, la deuxième refuse : trois au plus.');
     const oui = offre.restes[0] ?? { texte: tic.dire('oui') };
     if (!offre.restes.length) offre.fin.reponses.push(oui);
     agir(oui, { type: 'accepter-quete', quete: n.id });
     if (offre.restes.length < 2) offre.fin.reponses.push({ texte: tic.dire('non') });
     noeuds.push(...offre.noeuds);
-    const proposer = (r: Reponse): void => { offres.set(r, n.id); carrefour.push(r); };
+    const proposer = (r: Reponse): void => { offres.set(r, n.id); if (classe) rangs.set(r, duMetier.indexOf(c)); carrefour.push(r); };
     const siCa = (...l: Condition[]): Condition => ({ type: 'et', conditions: [{ type: 'quete', quete: n.id, etat: 'jamais' }, ...l, ...(appel.condition ? [appel.condition] : [])] });
     proposer({ ...appel, vers: offre.debut, condition: siCa(assez, ...prealables) });
     // Trop tôt : on dit ce qui manque, plutôt que de se taire. Une quête qui attend autre chose que des niveaux ou le chapitre d'avant ne s'annonce pas.
@@ -322,6 +351,10 @@ function dialogueDe(a: Atelier, id: string, f: FichePnj, role: PnjDef['role'], c
   }
   const etal = boutiqueDe(a, id);
   if (etal) carrefour.push(etal);
+  // Un duel gagné se rejoue quand on veut, pour l'honneur
+  const metier = a.metiers.find(m => m.maitre === id), gagne = metier && quetes.find(({ q, classe }) => classe && q.etapes.some(e => enListe(e.faire).some(t => /^duel\b/.test(t.trim()))));
+  const revanche: Reponse | undefined = gagne && { texte: insecables(metier.revanche ?? 'Une revanche ?'), actions: [{ type: 'duel', pnj: id }], condition: { type: 'quete', quete: a.annonces.find(x => x.champ === gagne.champ)!.id, etat: 'faite' } };
+  if (revanche) carrefour.push(revanche);
   const comptoir = COMPTOIRS[role];
   if (comptoir) carrefour.push({ texte: insecables(comptoir[1]), actions: [{ type: 'ouvrir', panneau: comptoir[0] }] });
   // Les voyages
@@ -344,12 +377,33 @@ function dialogueDe(a: Atelier, id: string, f: FichePnj, role: PnjDef['role'], c
     noeuds.push(...fil.noeuds);
     carrefour.push({ ...lireReponse(a, b[0], ici), vers: fil.debut });
   });
-  const ouvrir = (n: NoeudDialogue, enCours?: string): void => { n.reponses.push(...carrefour.filter(r => !enCours || offres.get(r) !== enCours).map(r => structuredClone(r)), adieu()); };
+  /** Les quêtes d'un métier se suivent : selon ce qu'on en a déjà fait en arrivant ici (de tant à tant), les autres ne peuvent pas se proposer. */
+  interface Etat { faites?: readonly [number, number]; enCours?: string }
+  const ouvrir = (n: NoeudDialogue, { faites: [de, jusqua] = [0, duMetier.length], enCours }: Etat = {}): void => {
+    const possible = (r: Reponse): boolean => {
+      if (r === revanche) return jusqua > duMetier.indexOf(gagne!.champ);
+      const rang = rangs.get(r);
+      return (!enCours || offres.get(r) !== enCours) && (rang === undefined || (rang >= de && rang <= jusqua));
+    };
+    n.reponses.push(...carrefour.filter(possible).map(r => structuredClone(r)), adieu());
+  };
   if (demande) { const n: NoeudDialogue = { id: 'suite', texte: tic.dire('relance'), reponses: [] }; ouvrir(n); noeuds.push(n); }
   // Les entrées : une de ses quêtes est en cours, la zone est libérée, ou l'accueil ordinaire.
-  const entrer = (brut: Replique, prefixe: string, c: string, condition?: Condition, enCours?: string): void => { const fil = filer(a, brut, prefixe, c, tic); ouvrir(fil.fin, enCours); noeuds.push(...fil.noeuds); entrees.push({ noeud: fil.debut, ...(condition ? { condition } : {}) }); };
-  for (const { q, champ: c } of quetes) { const n = a.annonces.find(x => x.champ === c)!; if (q.encours) entrer(q.encours, `${marque(c)}encours`, `${c}.encours`, { type: 'quete', quete: n.id, etat: 'encours' }, n.id); }
-  if (f.libere) entrer(f.libere, 'libere', `${champ}.libere`, { type: 'zone-liberee', zone: a.zone });
-  entrer(f.accueil, 'accueil', `${champ}.accueil`);
+  const entrer = (brut: Replique, prefixe: string, c: string, condition?: Condition, etat?: Etat): void => { const fil = filer(a, brut, prefixe, c, tic); ouvrir(fil.fin, etat); noeuds.push(...fil.noeuds); entrees.push({ noeud: fil.debut, ...(condition ? { condition } : {}) }); };
+  for (const { q, champ: c, classe } of quetes) {
+    const n = a.annonces.find(x => x.champ === c)!, rang = duMetier.indexOf(c);
+    if (q.encours) entrer(q.encours, `${marque(c)}encours`, `${c}.encours`, { type: 'quete', quete: n.id, etat: 'encours' }, { enCours: n.id, ...(classe ? { faites: [rang, rang] as const } : {}) });
+  }
+  // Le maître parle à ses artisans : de leur dernière quête, ou du métier s'ils n'en ont fait aucune
+  let apres = duMetier.length;
+  for (const { q, champ: c } of quetes.filter(x => x.classe).reverse()) if ((q as FicheQueteMetier).ensuite) {
+    const rang = duMetier.indexOf(c);
+    entrer((q as FicheQueteMetier).ensuite!, `${marque(c)}ensuite`, `${c}.ensuite`, { type: 'quete', quete: a.annonces.find(x => x.champ === c)!.id, etat: 'faite' }, { faites: [rang + 1, apres] });
+    apres = rang;
+  }
+  if (metier) entrer(metier.accueil, 'metier', champDe(metier.classe, 'accueil'), { type: 'classe', classe: metier.classe }, { faites: [0, apres] });
+  const autres: Etat = metier ? { faites: [-1, -1] } : {};
+  if (f.libere) entrer(f.libere, 'libere', `${champ}.libere`, { type: 'zone-liberee', zone: a.zone }, autres);
+  entrer(f.accueil, 'accueil', `${champ}.accueil`, undefined, autres);
   return { id: `${id}.dialogue`, entrees, noeuds };
 }

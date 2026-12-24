@@ -54,7 +54,7 @@ export function lireZone(fichiers: ReadonlyMap<string, unknown>, voulues: readon
   ]);
   rubrique('objets', 'OBJETS', () => [
     ...liste<ObjetDef>('objets').map(o => {
-      const e = o.equipement, quoi = e ? `${e.emplacement} ${Object.entries(e.stats).map(([c, v]) => `${c} ${v![0]}-${v![1]}`).join(', ')}` : o.consommable ? o.consommable.effets.map(mots).join(', ') : o.type;
+      const e = o.equipement, quoi = e ? `${e.emplacement} ${[...Object.entries(e.stats).map(([c, v]) => `${c} ${v![0]}-${v![1]}`), ...(e.sorts ?? []).map(s => `change ${mots(s)}`), ...(e.outil?.suitLaMain ? ['suit la main'] : [])].join(', ')}` : o.consommable ? o.consommable.effets.map(mots).join(', ') : o.type;
       return `  ${o.nom} (niv. ${o.niveau}, ${o.prix} Blé ; ${quoi}) : ${o.texte}`;
     }),
     ...liste<PanoplieDef>('panoplies').map(p => `  ${p.nom} : ${Object.entries(p.bonus).map(([n, b]) => `${n} pièces ${Object.entries(b).map(([c, v]) => `${c} ${v}`).join(', ')}`).join(' ; ')}`)

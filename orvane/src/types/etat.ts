@@ -4,7 +4,8 @@
 import type { Case, ClasseId, Direction, Element, Sexe } from './commun';
 import type { CaracObjet, EmplacementObjet, MetierId } from './contenu';
 
-export const VERSION_SAUVEGARDE = 2;
+/** 3 : le chef-d'œuvre s'apprend avec la dernière quête de classe (avant, au niveau 200). */
+export const VERSION_SAUVEGARDE = 3;
 
 /** Un objet possédé. Les ressources et consommables s'empilent (n > 1, pas de stats) ; l'équipement a son jet propre. */
 export interface InstanceObjet {
@@ -64,6 +65,8 @@ export interface Artisan {
   quetes: Record<string, EtatQuete>;
   /** Quête suivie à l'écran. */
   queteSuivie?: string;
+  /** Il savait déjà son chef-d'œuvre quand la quête qui l'apprend est arrivée : il le garde. */
+  chefDoeuvre?: true;
   position: { carte: string; case: Case; regard: Direction };
   victuailles: number;
   titre?: string;

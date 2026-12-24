@@ -20,8 +20,11 @@ function facons(c: Condition, vrai = true): Atome[][] {
 function contradiction(l: Atome[]): string | null {
   let min = 1, max = 200;
   const classes = new Set<string>(), quetes = new Map<string, string>(), heures: [number, number][] = [];
-  const refusees = new Set<string>();
+  const refusees = new Set<string>(), dits = new Map<string, boolean>();
   for (const { c, vrai } of l) {
+    const cle = JSON.stringify(c), deja = dits.get(cle);
+    if (deja !== undefined && deja !== vrai) return 'la même chose devrait être vraie et fausse à la fois';
+    dits.set(cle, vrai);
     if (c.type === 'niveau') {
       if (vrai) { min = Math.max(min, c.min ?? 1); max = Math.min(max, c.max ?? 200); }
       else if (c.min !== undefined && c.max === undefined) max = Math.min(max, c.min - 1);
@@ -42,6 +45,29 @@ function contradiction(l: Atome[]): string | null {
   if (heures.length > 1 && !Array.from({ length: 96 }, (_, i) => i / 4).some(h => heures.every(p => dans(p, h)))) return 'ces heures ne se croisent jamais';
   if (heures.some(([de, a]) => de === a)) return 'une plage d\'heures vide';
   return null;
+}
+
+/** Ce qu'une quête faite ou en cours dit d'autre : ses préalables ont été remplis. */
+function deduire(x: Contexte, f: Atome[], vues = new Set<string>()): Atome[] {
+  return f.flatMap(a => {
+    const q = a.vrai && a.c.type === 'quete' && a.c.etat !== 'jamais' && !vues.has(a.c.quete) ? x.c.quetes.get(a.c.quete) : undefined;
+    if (!q?.sain) return [a];
+    const vu = new Set(vues).add(q.id);
+    return [a, ...deduire(x, q.def.prealables.filter(p => p.type === 'quete' || p.type === 'classe').map(c => ({ c, vrai: true })), vu)];
+  });
+}
+/** Combien de ces réponses se montrent ensemble, au plus : « trop tôt » et « d'accord » s'excluent, les cinq quêtes d'un maître se suivent. */
+export function ensemble(x: Contexte, l: readonly { texte: string; condition?: Condition }[]): number {
+  const toujours = new Set(l.filter(r => !r.condition).map(r => r.texte)), autres = l.filter(r => r.condition && !toujours.has(r.texte)).map(r => ({ texte: r.texte, facons: facons(r.condition!).map(f => deduire(x, f)) }));
+  let mieux = 0;
+  const essayer = (i: number, dits: Atome[], textes: ReadonlySet<string>): void => {
+    if (textes.size + autres.length - i <= mieux) return;
+    if (i === autres.length) { mieux = textes.size; return; }
+    for (const f of autres[i]!.facons) { const tout = [...dits, ...f]; if (!contradiction(tout)) essayer(i + 1, tout, new Set(textes).add(autres[i]!.texte)); }
+    essayer(i + 1, dits, textes);
+  };
+  essayer(0, [], new Set());
+  return toujours.size + mieux;
 }
 
 /** Vérifie une condition ; renvoie le niveau à partir duquel elle peut être vraie (Infinity : jamais). */

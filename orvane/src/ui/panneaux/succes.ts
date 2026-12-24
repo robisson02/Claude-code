@@ -68,7 +68,7 @@ function lesSecrets(c: Contexte<unknown>): void {
 }
 
 function lesTitres(c: Contexte<unknown>, gagnes: string[]): void {
-  const a = jeu.artisan, d_ailleurs = [...D.tout.succes.filter(s => !s.cache).map(s => ({ titre: s.titre, comment: s.texte })), ...D.tout.donjons.map(d => ({ titre: d.premierPassage.titre, comment: `Finir le donjon : ${d.nom}.` })), ...D.tout.quetes.map(q => ({ titre: q.recompenses.titre, comment: `Finir la quête : ${q.nom}.` })), ...D.tout.secrets.map(s => ({ titre: s.recompenses.titre, comment: `Percer un secret : ${D.zone(s.zone).nom}.` }))];
+  const a = jeu.artisan, d_ailleurs = [...D.tout.succes.filter(s => !s.cache).map(s => ({ titre: s.titre, comment: s.texte })), ...D.tout.donjons.map(d => ({ titre: d.premierPassage.titre, comment: `Finir le donjon : ${d.nom}.` })), ...systeme.quetesPour(a).map(q => ({ titre: q.recompenses.titre, comment: `Finir la quête : ${q.nom}.` })), ...D.tout.secrets.map(s => ({ titre: s.recompenses.titre, comment: `Percer un secret : ${D.zone(s.zone).nom}.` }))];
   const comment = new Map(d_ailleurs.filter((x): x is { titre: string; comment: string } => !!x.titre).map(x => [x.titre, x.comment])), aVenir = [...comment.keys()].filter(t => !gagnes.includes(t)), hote = h('ul.titres', { role: 'radiogroup', 'aria-label': 'Ton titre' });
   const rang = (titre: string | null) => {
     const choisi = (a.titre ?? null) === titre, ferme = titre !== null && !gagnes.includes(titre);

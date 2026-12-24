@@ -83,7 +83,7 @@ du code, voir `ARCHITECTURE.md`.
 | +1 Commis | 30 |
 
 - **Budget moyen d'un objet de niveau L** : B(L) = 6 + 0,9 × L. Multiplicateur : commun ×0,9, soigné ×1, d'artisan ×1,1, de boss ×1,2,
-  fève ×2. Les médailles et bagues n'ont pas d'emplacement visible mais le même budget. Mascotte ×0,7, monture ×0,5 (plus la vitesse).
+  de métier ×1,2, fève ×2. Les médailles et bagues n'ont pas d'emplacement visible mais le même budget. Mascotte ×0,7, monture ×0,5 (plus la vitesse).
 - **+1 CM, +1 Pas, +1 Rayon, +1 Commis** seulement dès le niveau 40 (CM : outils, tabliers, médailles ; Pas : sabots, ceintures ;
   Rayon : toques, outils). Au plus un de chaque par objet.
 - **Jets** : chaque objet a une fourchette par caractéristique ; le jet exact est tiré quand on l'obtient (min ≈ 75 % de la valeur
@@ -97,6 +97,10 @@ du code, voir `ARCHITECTURE.md`.
 - **Les cinq éléments se valent** : à équipement égal, un artisan seul perd à peu près autant de Victuailles contre un boss dans chacun des cinq
   éléments. Chaque élément a ses boss, ceux qui le craignent : Éclair 9, Flambée 8, Eaudace 5, Soufflé 4, Terroir 3. Dans la fiche d'un boss,
   `faible` est l'intention et `conservation` ce qui compte en combat : changer les deux ensemble.
+- **Les pièces de métier** (panoplies de classe, outil, première médaille) se gagnent dans les quêtes de classe et ne se vendent pas. Elles changent un sort de la
+  classe et sa déclinaison : un CM de moins, plus de Rayon, une relance plus courte, un lancer de plus par tour, plus de force, plus besoin de voir la cible. Ce
+  changement se paie sur les autres valeurs de la pièce (`poidsDuChangement` dans `outils/lib/budget.ts`), aux trois quarts de son budget au plus. Deux pièces qui
+  changent le même sort s'ajoutent.
 - **Panoplies** : 2 pièces donnent un premier bonus, puis chaque pièce un de plus ; la panoplie complète vaut environ 25 % du budget
   de ses pièces. Une panoplie par zone (6 pièces), une panoplie de boss par donjon (3 pièces et un outil), une panoplie par
   classe (niveaux 50 et 150), des panoplies de métier. Noms en jeux de mots (panoplie du Grumeau, du Pré-Salé, du Faubourguignon…).
@@ -104,7 +108,8 @@ du code, voir `ARCHITECTURE.md`.
 ### 3.3 Les outils et le Coup d'outil
 Un outil a une attaque (le « Coup d'outil », première case de la barre) : CM (3 à 5), Rayon, forme, lignes de dégâts par élément,
 taux de coup de maître, 1 fois par tour. Familles d'outils : rouleau, couteau, hachoir, louche, fouet, spatule, harpon, canne à pêche,
-feuille de boucher, râpe, poêle, pelle à enfourner, serpette. Un outil peut être réservé à une classe. Sans outil : « Mains nues »
+feuille de boucher, râpe, poêle, pelle à enfourner, serpette. Un outil peut être réservé à une classe : celui du maître (niveau 100) frappe dans l'élément le plus
+fort de l'artisan, quel qu'il soit. Sans outil : « Mains nues »
 (3 CM, contact, Terroir faible).
 
 ### 3.4 Fabriquer et améliorer
@@ -247,7 +252,11 @@ fabrication. Une fabrication prend un instant ; on peut fabriquer par lots.
   légendaires, cachées dans les chapitres clés, sont la clé du Grand Fournil. Fin : au Nid d'Orage, rendre l'Éclair, rallumer le
   premier four.
 - **Quêtes secondaires** : 2 à 4 par zone (habitants, métiers, secrets, défis).
-- **Quêtes de classe** : 5 par classe (niveaux 1, 50, 100, 150, 200) ; la dernière apprend le chef-d'œuvre.
+- **Quêtes de classe** : 5 par classe (niveaux 12, 50, 100, 150, 200), données par son maître à Grand-Étal, réservées à elle. Chacune vaut un niveau entier. Une seule
+  histoire par maître, en cinq fois. Récompenses : une première pièce, la panoplie de niveau 50, l'outil, la panoplie de niveau 150, le chef-d'œuvre. On y fait **le geste
+  de la classe** en combat (compté en jouant, dans n'importe quel combat) et on y affronte le maître deux fois, au niveau 100 puis 200 : **le duel**, un contre un, contre un
+  artisan de la même classe joué par l'ordinateur, sans rien perdre en cas de défaite, et qu'on peut rejouer pour l'honneur. Sa force est réglée classe par classe
+  (`DUEL` dans `src/systeme/constantes.ts`) pour qu'on gagne quatre ou cinq fois sur six. Qui était déjà au niveau 200 avant ces quêtes garde son chef-d'œuvre.
 - **La Commande du jour** : une commande d'artisan différente chaque jour (calendrier de 366 fêtes gourmandes inventées), un objet à
   livrer, un bonus d'XP pour la journée.
 - **Succès** : au moins 200 (zones, boss sous condition, collections, métiers, exploration, panoplies, humour), avec des points et

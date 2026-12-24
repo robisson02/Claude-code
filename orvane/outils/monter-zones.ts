@@ -1,4 +1,4 @@
-// npm run monter : monte les zones à partir du casting (docs/casting/), des fiches d'auteur (donnees/fiches/) et des fiches de boss (docs/boss/).
+// npm run monter : monte les zones à partir du casting (docs/casting/), des fiches d'auteur (donnees/fiches/), de boss (docs/boss/) et de métier (docs/classes/).
 //
 //   npm run monter                         toutes les fiches écrites
 //   npm run monter -- sables-d-olonne      une ou plusieurs zones
@@ -6,17 +6,19 @@
 //   npm run monter -- <zone> --lire        affiche la zone montée, à relire (--lire=dialogues,quetes : ces rubriques-là)
 //
 // N'écrit un fichier que si son contenu change. Une fiche fautive n'est pas montée : l'ancienne version reste en place.
-// Une faute de docs/boss/ n'arrête pas l'auteur d'une zone (elle a un boss provisoire) ; elle compte quand on monte tout, ou avec --verifier.
+// Une faute de docs/boss/ n'arrête pas l'auteur d'une zone (elle a un boss provisoire), une faute de docs/classes/ non plus (Grand-Étal se monte sans ce
+// métier) ; elles comptent quand on monte tout, ou avec --verifier.
 import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { mecaniquesConnues } from '../src/combat/boss/index';
 import type { MonstreDef, ObjetDef, RessourceRecolteDef } from '../src/types/contenu';
 import { lireFichesBoss } from './montage/boss-seul';
+import { lireFichesClasses } from './montage/classes';
 import { dire } from './montage/carnet';
 import { lireZone, RUBRIQUES, type Rubrique } from './montage/lecture';
 import { monter, type Montage } from './montage/monter';
 import type { Communs, ZoneOrdre } from './montage/atelier';
-import { lireCastings, lireFiches } from './lib/fichiers';
+import { lireCastings, lireDossier, lireFiches } from './lib/fichiers';
 import { DONNEES, ecrireJson, joliJson, lanceDirectement, lireJson } from './lib/json';
 import { suggestion } from './validation/rapport';
 
@@ -24,10 +26,12 @@ import { suggestion } from './validation/rapport';
 export function lireCommuns(): Communs {
   const fiches = Object.values(lireFiches()) as { pnj?: Record<string, { nom?: string }>; secondaires?: { titre?: string }[] }[];
   const gens = new Map(fiches.flatMap(f => Object.entries(f.pnj ?? {})).flatMap(([id, p]): [string, string][] => (p?.nom ? [[id, p.nom]] : []))), titres = fiches.flatMap(f => (f.secondaires ?? []).flatMap(q => q.titre ?? []));
+  const fichesClasses = lireFichesClasses(), grimoires = Object.fromEntries(Object.entries(lireDossier(join(DONNEES, 'sorts'))).map(([nom, v]) => [basename(nom, '.json'), v])) as NonNullable<Communs['grimoires']>;
+  for (const f of Object.values(fichesClasses) as { quetes?: { titre?: string }[] }[]) if (Array.isArray(f.quetes)) titres.push(...f.quetes.flatMap(q => q?.titre ?? []));
   const commun = <T>(nom: string): T => lireJson<T>(join(DONNEES, 'communs', `${nom}.json`));
   return {
     objets: commun<ObjetDef[]>('objets'), recoltes: commun<RessourceRecolteDef[]>('recoltes'), sbires: commun<MonstreDef[]>('sbires'), ordre: commun<ZoneOrdre[]>('zones-ordre'), mecaniques: mecaniquesConnues(), castings: lireCastings().fiches,
-    fichesBoss: lireFichesBoss(), gens, titres
+    fichesBoss: lireFichesBoss(), fichesClasses, classes: commun<NonNullable<Communs['classes']>>('classes'), grimoires, gens, titres
   };
 }
 
@@ -78,6 +82,11 @@ if (lanceDirectement(import.meta)) {
       if (!voulues.length || verifier) fautes += m.fautesBoss.length;
       console.log('  Dans la fiche du boss (docs/boss/), qui n\'est pas à toi :');
       for (const r of m.fautesBoss) console.log(dire(r));
+    }
+    if (m.fautesClasses.length) {
+      if (!voulues.length || verifier) fautes += m.fautesClasses.length;
+      console.log('  Dans des fiches de métier (docs/classes/), montées plus tard :');
+      for (const r of m.fautesClasses) console.log(dire(r));
     }
     if (lecture) console.log(lireZone(m.fichiers, rubriques));
   }

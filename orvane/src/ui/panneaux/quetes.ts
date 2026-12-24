@@ -38,7 +38,7 @@ definirPanneau<{ quete?: string; onglet?: Onglet }>({
     if (actif === 'encours') enCours(c, moi, encours);
     else if (actif === 'histoire') histoire(c, compte, moi);
     else if (actif === 'proposees') aPrendre(c, moi, proposees);
-    else dejaFaites(c, faites);
+    else dejaFaites(c, moi, faites);
   }
 });
 
@@ -118,13 +118,13 @@ function aPrendre(c: C, moi: Artisan, liste: QueteDef[]): void {
 
 // --- Faites ---------------------------------------------------------------------------------------------------------------
 
-function dejaFaites(c: C, liste: QueteDef[]): void {
+function dejaFaites(c: C, moi: Artisan, liste: QueteDef[]): void {
   if (!liste.length) { c.corps.append(vide('Rien de fini pour le moment. Chaque bon rendu viendra s’empiler ici.', 'menu-quetes')); return; }
-  const parZone = new Map<string | null, QueteDef[]>();
+  const parZone = new Map<string | null, QueteDef[]>(), toutes = systeme.quetesPour(moi);
   for (const q of liste) parZone.set(q.zone, [...(parZone.get(q.zone) ?? []), q]);
   const rang = (z: string | null) => ordre.findIndex(o => o.id === z);
-  c.corps.append(h('p.note', null, `${nombre(liste.length)} quête${liste.length > 1 ? 's' : ''} finie${liste.length > 1 ? 's' : ''}, sur ${nombre(D.tout.quetes.length)}.`));
+  c.corps.append(h('p.note', null, `${nombre(liste.length)} quête${liste.length > 1 ? 's' : ''} finie${liste.length > 1 ? 's' : ''}, sur ${nombre(toutes.length)}.`));
   for (const [z, l] of [...parZone].sort((a, b) => rang(b[0]) - rang(a[0]))) {
-    c.corps.append(titreSection(nomZone(z), `${l.length} sur ${D.tout.quetes.filter(q => q.zone === z).length}`), h('ul.faites', null, l.map(q => h('li', null, h('span.faites__sceau', { 'aria-hidden': 'true' }), h('span', null, h('strong', null, fr(q.nom)), h('small', null, GENRES[q.type].nom))))));
+    c.corps.append(titreSection(nomZone(z), `${l.length} sur ${toutes.filter(q => q.zone === z).length}`), h('ul.faites', null, l.map(q => h('li', null, h('span.faites__sceau', { 'aria-hidden': 'true' }), h('span', null, h('strong', null, fr(q.nom)), h('small', null, GENRES[q.type].nom))))));
   }
 }

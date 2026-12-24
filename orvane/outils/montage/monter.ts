@@ -5,6 +5,7 @@ import type { Forme } from '../validation/forme';
 import { ouvrirAtelier, type Atelier, type Communs } from './atelier';
 import { monterBoutiques, monterRecettes, monterRecoltes } from './artisanat';
 import { ficheProvisoire, reunirBoss } from './boss-seul';
+import { lireMetiers, monterMetiers, PAYS_DES_MAITRES, situer } from './classes';
 import { Carnet, parmi, type Remarque } from './carnet';
 import { creatureDuCasting, creatureInvitee, monterBoss, monterMonstre } from './creatures';
 import { deplier, DONJON, FICHE, type Fiche, type FicheBoss, type FicheDonjon, type FicheMonstre } from './fiche';
@@ -19,6 +20,8 @@ export interface Montage {
   fichiers: Map<string, unknown>;
   /** Les fautes de docs/boss/, qui n'est pas à l'auteur de la zone : elle est montée quand même, avec un boss provisoire. */
   fautesBoss: Remarque[];
+  /** Les fautes de docs/classes/ : la zone est montée sans ces métiers-là. */
+  fautesClasses: Remarque[];
 }
 
 /** Une fiche par boss ou par donjon : directement dans le champ s'il n'y en a qu'un, sinon rangées par identifiant. */
@@ -39,7 +42,14 @@ const versGuide = (t: string): string => t.replace('src/types/contenu.ts', 'docs
 const commisDe = (l: MonstreDef[]): Set<string> => new Set(l.flatMap(m => m.sorts.flatMap(s => s.effets.map(e => e.commis?.dessin ?? ''))));
 
 export function monter(k: Casting, brut: unknown, communs: Communs, fichier = `donnees/fiches/${k.zone}.json`): Montage {
-  const carnet = new Carnet(fichier), fautesBoss: Remarque[] = [], rate: Montage = { zone: k.zone, carnet, fichiers: new Map(), fautesBoss };
+  const m = assembler(k, brut, communs, fichier), fautives = new Set(m.carnet.fautes.map(r => /^docs\/classes\/(.+)\.json$/.exec(r.fichier)?.[1]).filter(c => c !== undefined));
+  if (!fautives.size) return m;
+  const saines = Object.fromEntries(Object.entries(communs.fichesClasses ?? {}).filter(([c]) => !fautives.has(c)));
+  return { ...assembler(k, brut, { ...communs, fichesClasses: saines }, fichier), fautesClasses: m.carnet.fautes.filter(r => r.fichier !== fichier) };
+}
+
+function assembler(k: Casting, brut: unknown, communs: Communs, fichier: string): Montage {
+  const carnet = new Carnet(fichier, [], situer(fichier)), fautesBoss: Remarque[] = [], rate: Montage = { zone: k.zone, carnet, fichiers: new Map(), fautesBoss, fautesClasses: [] };
   FICHE(brut, '', (_, c, m, x) => carnet.faute(c, m, versGuide(x)));
   if (carnet.fautes.length) return rate;
   const f = deplier(brut as Fiche, carnet), a: Atelier = ouvrirAtelier(k, f, carnet, communs);
@@ -48,9 +58,11 @@ export function monter(k: Casting, brut: unknown, communs: Communs, fichier = `d
   const reunis = reunirBoss([...a.boss, ...(secret ? [secret] : [])], parId<unknown>(f.boss, a.boss.map(b => b.id), 'sorts', () => {}, 'boss', carnet), f.invites ?? {}, communs.fichesBoss, carnet), fichesDonjon = parId<FicheDonjon>(f.donjon, a.donjons.map(d => d.id), 'texte', DONJON, 'donjon', carnet);
   if (carnet.fautes.length) return rate;
 
+  if (a.zone === PAYS_DES_MAITRES) a.metiers = lireMetiers(a, communs);
   annoncerQuetes(a);
   a.sbires = choisirSbires(a);
   monterObjets(a);
+  monterMetiers(a);
   offrirCompagnon(a);
   const recoltes = monterRecoltes(a);
   monterRecettes(a);
@@ -107,7 +119,7 @@ export function monter(k: Casting, brut: unknown, communs: Communs, fichier = `d
     ['monstres', monstres], ['boss', boss], ['objets', a.propres], ['panoplies', a.panoplies], ['recettes', a.recettes], ['recoltes', a.recoltes], ['pnj', a.pnj], ['dialogues', a.dialogues], ['quetes', a.quetes],
     ['donjons', donjons], ['boutiques', a.boutiques], ['succes', succes], ['secrets', secrets]
   ];
-  return { zone: k.zone, carnet, fautesBoss, fichiers: new Map<string, unknown>([['zone.json', zone], ...listes.filter(([, l]) => l.length).map(([n, l]) => [`${n}.json`, l] as [string, unknown])]) };
+  return { zone: k.zone, carnet, fautesBoss, fautesClasses: [], fichiers: new Map<string, unknown>([['zone.json', zone], ...listes.filter(([, l]) => l.length).map(([n, l]) => [`${n}.json`, l] as [string, unknown])]) };
 }
 
 /** Un compagnon que personne ne donne finit en récompense de la dernière quête secondaire. */
@@ -118,7 +130,7 @@ function offrirCompagnon(a: Atelier): void {
   const gains = [a.f.chapitre, ...(a.f.secondaires ?? [])].flatMap(q => [...(q?.gagne?.objets ?? []), ...(q?.gagne?.choix ?? [])]);
   if (gains.some(t => t.split(/\s+/)[0] === c.id) || new RegExp(`donner ${c.id}\\b`).test(JSON.stringify([a.f.chapitre, a.f.secondaires, a.f.pnj]))) return;
   // La première quête secondaire à sa portée ; sinon la dernière.
-  const niveau = a.objets.get(c.id)!.niveau, q = a.annonces.find(x => x.champ !== 'chapitre' && x.niveau >= niveau) ?? a.annonces.at(-1);
+  const niveau = a.objets.get(c.id)!.niveau, siennes = a.annonces.filter(x => !x.classe), q = siennes.find(x => x.champ !== 'chapitre' && x.niveau >= niveau) ?? siennes.at(-1);
   if (!q) return;
   const l = a.cadeaux.get(q.id) ?? { objets: [] };
   l.objets.push(c.id); a.cadeaux.set(q.id, l);

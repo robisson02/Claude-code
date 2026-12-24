@@ -456,10 +456,17 @@ export class Joueur {
   }
   /** Celles qu'il compte mener : pas les commandes du jour, ni les quêtes des autres métiers. */
   private voulue(q: QueteDef): boolean { return q.type !== 'jour' && (!this.genres || this.genres.includes(q.type)) && (classeDeQuete(q) ?? this.a.classe) === this.a.classe; }
+  /** Sans l'histoire à mener, le monde avance comme si elle l'avait été : les pays de niveau inférieur sont libres, leurs donjons finis. */
+  private avancerLeMonde(): void {
+    const { zonesLiberees, donjonsFinis } = this.compte.monde;
+    for (const z of D.tout.zones) if (z.niveaux && z.niveaux[1] <= this.a.niveau) zonesLiberees[z.id] = true;
+    for (const d of D.tout.donjons) if (d.niveau <= this.a.niveau) donjonsFinis[d.id] ??= { fois: 1, meilleurDifficulte: 0, defis: [] };
+  }
   jouer(): Bilan {
     const laissees = new Set<string>();
     for (;;) {
       this.regarder();
+      if (this.genres && !this.genres.includes('principale')) this.avancerLeMonde();
       const q = systeme.quetesProposees(this.compte, this.a).filter(x => this.voulue(x) && !laissees.has(x.id)).sort((x, y) => x.niveau - y.niveau || Number(y.type === 'principale') - Number(x.type === 'principale'))[0];
       if (!q) { if (this.a.niveau >= NIVEAU_MAX) break; this.monter(this.a.niveau + 1); continue; }
       const avant = this.bilan.combats, r = this.mener(q);

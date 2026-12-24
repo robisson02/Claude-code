@@ -76,7 +76,7 @@ function iconeEtAspect(x: Contexte, e: Entree<ObjetDef>): void {
 function equipement(x: Contexte, e: Entree<ObjetDef>): void {
   const { r } = x, o = e.def, eq = o.equipement!, l = champ(e.lieu, 'equipement'), stats = eq.stats;
   if (eq.qualite !== 'feve') {
-    const autre = poidsDesSorts(eq.sorts), vise = budgetVise(o.niveau, eq.qualite, eq.emplacement), poids = poidsNominal(stats) + autre, { ecart, gravite } = ecartDeBudget(poids, vise);
+    const base = (id: string): SortDef | undefined => x.c.grimoire.get(id.split('.')[0]!)?.paires.find(y => y.base?.id === id)?.base, autre = poidsDesSorts(eq.sorts, o.niveau, base), vise = budgetVise(o.niveau, eq.qualite, eq.emplacement), poids = poidsNominal(stats) + autre, { ecart, gravite } = ecartDeBudget(poids, vise);
     if (gravite !== 'ok') {
       const parts = Object.fromEntries(Object.entries(stats).filter(([k]) => !FIXES.includes(k as CaracObjet)).map(([k, p]) => [k, Math.max(0, poidsDe({ [k]: (p[0] + p[1]) / 2 }))]));
       const fixes = Object.fromEntries(Object.entries(stats).filter(([k]) => FIXES.includes(k as CaracObjet)).map(([k, p]) => [k, p[0]]));
@@ -100,7 +100,7 @@ function equipement(x: Contexte, e: Entree<ObjetDef>): void {
   for (const k of ['outil', 'mascotte', 'monture'] as const) if ((eq.emplacement === k) !== !!eq[k]) {
     r.faute('format', champ(l, k), eq[k] ? `« ${k} » sur un objet qui se porte ailleurs` : `il manque la description « ${k} »`, eq[k] ? `Retire-la, ou mets emplacement « ${k} ».` : `Ajoute le champ « ${k} ».`);
   }
-  if (eq.sorts) piecesDeMetier(x, e, champ(l, 'sorts'));
+  if (eq.sorts || eq.qualite === 'metier') piecesDeMetier(x, e, champ(l, eq.sorts ? 'sorts' : 'qualite'));
   if (eq.emplacement === 'monture' && o.niveau < 60) r.avertir('niveau', champ(e.lieu, 'niveau'), 'une monture avant le niveau 60', 'Les montures commencent au niveau 60 : fais-en une mascotte ?');
   if (eq.outil) {
     const f = FAMILLES_OUTILS[eq.outil.famille];
@@ -117,8 +117,8 @@ function equipement(x: Contexte, e: Entree<ObjetDef>): void {
 /** Une pièce de métier : réservée à une classe, elle change un sort que l'artisan connaît déjà quand il peut la porter. */
 function piecesDeMetier(x: Contexte, e: Entree<ObjetDef>, l: Lieu): void {
   const { r, c } = x, o = e.def, eq = o.equipement!, classes = eq.condition?.classe ?? eq.outil?.classes ?? [], g = classes.length === 1 ? c.grimoire.get(classes[0]!) : undefined;
-  if (classes.length !== 1) { r.faute('budget', l, `« ${o.nom} » change un sort sans être réservé à une classe`, 'Ajoute "condition": { "classe": ["…"] } : une seule classe.'); return; }
-  for (const [i, b] of eq.sorts!.entries()) {
+  if (classes.length !== 1) { r.faute('budget', l, `« ${o.nom} » ${eq.sorts ? 'change un sort' : 'est une pièce de métier'} sans être réservé à une classe`, 'Ajoute "condition": { "classe": ["…"] } : une seule classe.'); return; }
+  for (const [i, b] of (eq.sorts ?? []).entries()) {
     const ou = champ(l, `[${i}].sort`), p = g?.paires.find(y => y.base?.id === b.sort);
     if (!p?.base) { const bases = (g?.paires ?? []).flatMap(y => y.base?.id ?? []); r.faute('reference', ou, `« ${b.sort} » n'est pas un sort de base de cette classe`, `Un de : ${bases.join(', ')}.${suggestion(b.sort, bases)}`); continue; }
     if (p.base.niveau > o.niveau) r.faute('niveau', ou, `« ${p.base.nom} » s'apprend au niveau ${p.base.niveau}, après cette pièce (niveau ${o.niveau})`, 'Prends un sort que l\'artisan connaît déjà.');

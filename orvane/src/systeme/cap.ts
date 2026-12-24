@@ -13,6 +13,8 @@ const chez = (pnj: string | undefined): Cible[] => (pnj && D.existe('pnj', pnj) 
 const porteDe = (donjon: string | undefined): Cible[] => (donjon && D.existe('donjon', donjon) ? [{ cartes: [D.donjon(donjon).porte.carte], porte: donjon }] : []);
 const zone = (id: string | null | undefined): ZoneDef[] => (id && D.existe('zone', id) ? [D.zone(id)] : []);
 const DEHORS: readonly CarteDef['role'][] = ['sauvage', 'remarquable', 'entree-donjon', 'ile'];
+/** Là où des groupes se promènent, quels qu'ils soient. */
+const promenades = (l: readonly ZoneDef[]): Cible[] => { const cartes = l.flatMap(z => z.cartes).filter(c => DEHORS.includes(c.role)).map(c => c.id); return cartes.length ? [{ cartes, monstres: [] }] : []; };
 
 /** Les cartes où ces monstres se promènent. Les sbires n'ont pas de pays : on les trouve sur les cartes envahies. */
 function chasse(ids: readonly string[], ici: string | null): Cible[] {
@@ -45,7 +47,9 @@ function ciblesDe(o: ObjectifDef, q: QueteDef, artisan: Artisan): Cible[] {
     case 'visiter': return [{ cartes: [o.carte] }];
     case 'rapporter': return compter(artisan, o.objet) >= o.n ? chez(o.a ?? q.donneur) : sources(o.objet, q.zone);
     case 'tuer': return chasse(o.monstre ? [o.monstre] : D.tout.monstres.filter(m => !m.rare && m.famille === o.famille && (m.zone === q.zone || !m.zone)).map(m => m.id), q.zone);
-    case 'vaincre-groupe': { const cartes = zone(q.zone).flatMap(z => z.cartes).filter(c => DEHORS.includes(c.role)).map(c => c.id); return cartes.length ? [{ cartes, monstres: [] }] : []; }
+    case 'vaincre-groupe': return promenades(zone(q.zone));
+    // Le geste du métier se fait dans n'importe quel combat : on mène aux monstres à sa mesure
+    case 'geste': return promenades(D.tout.zones.filter(z => z.niveaux && z.niveaux[0] <= artisan.niveau + 2 && z.niveaux[1] >= artisan.niveau - 3));
     case 'vaincre-boss': return chasse([o.boss], q.zone);
     case 'donjon': return porteDe(o.donjon);
     case 'recolter': return o.ressource ? cueillette(o.ressource, q.zone) : [];

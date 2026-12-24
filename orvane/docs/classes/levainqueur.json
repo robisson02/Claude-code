@@ -1,0 +1,344 @@
+{
+  "classe": "levainqueur",
+  "maitre": "eva-lever",
+  "accueil": "Quelqu'un du métier ! Montre tes mains. (Elle les retourne.) Elles sont propres. Ça se corrige.",
+  "revanche": "On remet ça, avant l'aube ?",
+
+  "quetes": [
+    {
+      "titre": "Au saut du lit",
+      "resume": "Eva Lever donne ses leçons à deux heures du matin. Pour toi, elle veut bien faire une exception : tout de suite, et debout.",
+      "offre": [
+        "> Tu as une leçon pour moi ?",
+        "À cette heure-ci ? (Il est midi.) Bon. On dira que c'est pour demain. (Elle pose une boule de pâte devant toi.) La Fournée, c'est simple : tu la poses, elle cuit un tour, elle éclate.",
+        "> Et si l'ennemi s'en va avant ?",
+        "Alors, tu as cuit pour personne. C'est très triste, et ça sent bon. Ne la pose pas là où il est : pose-la là où il VIENT. Fais-m'en éclater quatre, dehors.",
+        "> Quatre Fournées, bien chaudes !",
+        "> Après ma sieste."
+      ],
+      "encours": "(Elle regarde tes mains.) Pas assez de farine. Pose ta Fournée où l'ennemi vient, pas où il est. Et si je bâille, ce n'est pas moi.",
+      "etapes": [
+        { "faire": "geste x4", "texte": "Faire éclater quatre Fournées en combat. Une Fournée cuit un tour avant d'éclater : pose-la sur le chemin de l'ennemi, entre lui et toi." },
+        {
+          "faire": "parler eva-lever",
+          "texte": "Revenir voir Eva Lever, rue de la Main-à-la-Pâte. Elle a entendu les quatre. Elle a compté.",
+          "dit": [
+            "Quatre. La troisième était un peu pâle. (Elle te tend une miche toute chaude.) Celle-là, c'est la tienne. On ne garde jamais sa première miche.",
+            "> On en fait quoi ?",
+            "On la porte à Mère Fournil, sur la Place. Elle goûte, et elle dit un mot. Un seul. À moi, il y a trente et un ans, elle a dit : « Dors. » (Elle hausse les épaules.) Je n'ai jamais bien compris.",
+            "> (Prendre la miche à deux mains.) {donner miche-du-petit-matin}"
+          ]
+        },
+        {
+          "faire": "rapporter miche-du-petit-matin a mere-fournil",
+          "texte": "Porter ta première miche à Mère Fournil, sur la Place du Marché-Conclu. Ne pas la goûter en route : ça se verrait.",
+          "dit": [
+            "(Elle casse la miche en deux. Elle écoute la croûte. Elle mâche longtemps. Toute la Place attend.) … Encore.",
+            "> Encore quoi ?",
+            "C'est mon mot : « Encore. » (Elle garde les deux moitiés.) Et dis à Eva que, pour elle, je n'ai pas changé d'avis.",
+            "> (Retourner rue de la Main-à-la-Pâte.)"
+          ]
+        }
+      ],
+      "rendue": [
+        "Alors ? Elle a dit un mot ?",
+        "> Elle a dit : « Encore. »",
+        "« Encore » ? Tout de suite ? (Elle pose son torchon.) … Et pour moi, rien de neuf ?",
+        "> Elle n'a pas changé d'avis.",
+        "(Un temps.) Évidemment. (Elle secoue la farine de ses mains, et un peu autre chose.) Tiens, c'est pour toi. Ça sonne à deux heures. On s'y fait. Moi, je m'y suis faite.",
+        "> (L'accrocher autour du cou.)"
+      ],
+      "ensuite": "Tu as les yeux gonflés. C'est bon signe : ça lève. (Chez les Levainqueurs, ça veut dire bonjour.)",
+      "gagne": { "objets": ["reveille-mitron"] }
+    },
+    {
+      "titre": "Se lever avec les poules",
+      "resume": "Le réveil d'Eva Lever a sonné avec quatre minutes de retard. Elle en tremble encore. Aux Hauts-de-Cuisse, une crieuse réveille tout un pays : elle doit avoir un secret.",
+      "offre": [
+        "> Tu trembles ?",
+        "C'est le café. (Elle ne boit pas de café.) Mon réveil a sonné à deux heures quatre. QUATRE MINUTES. Et si un jour il ne sonnait pas du tout ?",
+        "> Tu dormirais plus longtemps.",
+        "(Elle referme le four un peu plus fort que prévu.) On ne plaisante pas avec ça. Aux Hauts-de-Cuisse, une crieuse réveille tout le pays : Coco Rico. Demande-lui son secret.",
+        "> Je pars avec les poules !",
+        "> Je dors debout, là."
+      ],
+      "tot": "Trop tôt ? Il n'est jamais trop tôt. … Sauf pour ça.",
+      "encours": "J'ai acheté deux réveils de plus. Ils se réveillent entre eux. (Elle bâille. Elle regarde partout, pour voir qui a fait ça.)",
+      "etapes": [
+        {
+          "faire": "parler coco-rico",
+          "texte": "Aux Hauts-de-Cuisse, trouver Coco Rico à la Poule-Position, et lui demander son secret. Plutôt avant cinq heures une.",
+          "dit": [
+            "Mon secret ? Je crie à cinq heures. À cinq heures une, je me recouche. (Elle bâille.) C'est surtout la deuxième partie que les gens m'envient.",
+            "> Eva, elle, se lève à deux heures.",
+            "À deux heures ?! Du MATIN ?! (Elle s'appuie sur un poteau.) Mais c'est encore la veille ! Et elle se couche quand ?",
+            ">! À midi, sans doute. | À midi ? (Elle tend l'oreille.) Non. À midi, quand le vent est bon, on l'entend pétrir jusqu'ici. | (Réfléchir un peu.)",
+            "> Je ne crois pas qu'elle se couche.",
+            "Alors, laisse son réveil tranquille. Se lever, elle sait. C'est l'autre bout qui lui manque. Au Caramel-Sérail, un marchand endort les gens rien qu'en leur parlant. Porte-lui de la plume bien tiède : il coud des oreillers.",
+            "> De la plume de qui ?",
+            "De Poule-ardente. (Elle bâille.) Demande poliment. Et recule vite."
+          ]
+        },
+        {
+          "faire": "rapporter plume-flambee x4 a marchand-de-sables",
+          "texte": "Prendre quatre plumes flambées aux Poules-ardentes des Hauts-de-Cuisse, puis les porter au Marchand de Sablés, au Caramel-Sérail. Surtout, ne pas s'asseoir en l'écoutant.",
+          "attend": "Un oreiller… il faut quatre plumes flambées… encore tièdes… et ensuite… on… (Il dort.)",
+          "dit": [
+            "De la plume… encore tiède… (Il coud. L'aiguille ralentit.) C'est pour quelqu'un… qui ne dort pas… ? Assieds-toi… ce ne sera pas…",
+            ">! (S'asseoir.) | (Tu ouvres les yeux. Il fait nuit. Il fait jour. Il en est toujours à « pas ».) | (Se relever d'un bond.)",
+            "> (Rester debout, et se pincer.)",
+            "… long. (Il te tend un oreiller. Tu bâilles rien qu'à le regarder.) On pose la joue… et on n'entend même plus le… Zzz.",
+            "> (L'emporter à bout de bras.) {donner oreiller-tiede}"
+          ]
+        },
+        {
+          "faire": "rapporter oreiller-tiede a eva-lever",
+          "texte": "Rapporter l'oreiller à Eva Lever, rue de la Main-à-la-Pâte. À bout de bras, et sans bâiller.",
+          "dit": [
+            "C'est ça, son secret ? (Elle le soupèse. Elle le retourne.) Moelleux. Bien gonflé. Ça a très bien levé. (Elle le pose au milieu du pétrin.)",
+            "> C'est pour toi. Pour dormir.",
+            "(Chat-Pelure vient s'y coucher. Puis la voisine. Puis le facteur.) Quelle bonne idée ! Regarde comme ils dorment bien. (Elle les borde.) On va enfin pouvoir travailler au calme.",
+            "> … Et toi ?",
+            "Moi ? (Elle a déjà les mains dans la farine.) Moi, j'ai une fournée. Tiens, prends ça : c'est ma tenue du petit matin. J'en ai onze.",
+            "> Merci. Et bonne nuit… un jour."
+          ]
+        }
+      ],
+      "ensuite": "Ton oreiller a beaucoup de succès. Le facteur est revenu trois fois. Il n'y avait pas de courrier."
+    },
+    {
+      "titre": "Levain, vidi, vici",
+      "resume": "Germaine ne lève plus. Germaine, c'est le levain d'Eva Lever : trente et un ans, un pot à son nom, et faim toutes les quatre heures. Quelqu'un doit bien savoir ce qu'elle a.",
+      "offre": [
+        "> Il y a quelqu'un, dans ce pot ?",
+        "Germaine. Mon levain. (Elle soulève le couvercle. Ça fait : « Pff. ») Je la nourris toutes les quatre heures, jour et nuit, depuis trente et un ans. Et depuis lundi, elle ne lève plus.",
+        "> Elle est peut-être fatiguée.",
+        "Fatiguée ? Je l'ai secouée, je l'ai pétrie, je lui ai crié dessus avec amour ! Aux Gorges du Lardon, Marie Nade sait parler aux choses qui ne bougent plus. Vas-y. Moi, je ne quitte pas ce pot.",
+        "> Je demande pour Germaine.",
+        "> (Dire : « Pff », à Germaine.)"
+      ],
+      "tot": "Trop tôt ? Il n'est jamais trop tôt. … Sauf pour ça.",
+      "encours": "(Elle parle au pot.) Une cuillère pour Germaine. Une cuillère pour moi. (Elle a des cernes jusqu'au tablier.) … Elle a dit : « Pff. »",
+      "etapes": [
+        {
+          "faire": "parler marie-nade",
+          "texte": "Aux Gorges du Lardon, trouver Marie Nade à la Gorge-Déployée, et lui parler de Germaine. On dit qu'elle ne répond jamais le jour même.",
+          "dit": [
+            "Un levain qui ne lève plus. (Elle regarde son fumoir. Longtemps.) Je te répondrai demain.",
+            ">! C'est urgent ! | Urgent ? (Elle réfléchit.) Alors, après-demain. | (Respirer un bon coup.)",
+            "> (S'asseoir, et attendre.)",
+            "(Une nuit passe. Un jambon soupire.) Voilà, on est demain. Ta Germaine n'a pas faim. On la nourrit depuis trente et un ans, et personne ne l'a jamais laissée reposer.",
+            "> Reposer combien de temps ?",
+            "Une nuit. Au froid, sous une couverture, et sans personne pour regarder sous le couvercle. (Elle te regarde.) C'est ce dernier point, le plus dur. Pas pour Germaine.",
+            "> (Prendre un autre jambon à témoin.)"
+          ]
+        },
+        {
+          "faire": "rapporter laine-de-glace x5 a eva-lever",
+          "texte": "Prendre cinq laines de glace aux Icebergers des Purénées, pour une couverture bien froide. Puis tout expliquer à Eva Lever. Doucement.",
+          "attend": "Une couverture FROIDE ? Pour Germaine ? (Elle serre le pot contre elle.) Elle n'a rien fait de mal.",
+          "dit": [
+            "(Elle touche la laine de glace. Elle retire sa main.) Au froid ? Toute une nuit ? Et qui va la nourrir, à deux heures ?",
+            "> Personne. C'est ça, le remède.",
+            "(Un grand silence. Même le four se tait.) … Une nuit. UNE. Mais si elle appelle ? Il faut quelqu'un pour tenir l'atelier. Quelqu'un qui tienne debout.",
+            "> Moi, je tiens debout.",
+            "C'est ce qu'on va voir. (Elle borde le pot.) Dors, Germaine. On va faire un peu de bruit dehors.",
+            "> (Fermer la porte tout doucement.)"
+          ]
+        },
+        {
+          "faire": "duel",
+          "texte": "Montrer à Eva Lever que l'atelier peut tenir une nuit sans elle. Elle pose ses Fournées comme elle respire : ne reste pas longtemps à la même place.",
+          "dit": [
+            "(Il est deux heures du matin. Elle est en pleine forme. C'est agaçant.) Une seule règle : on ne réveille pas Germaine.",
+            "> En garde !",
+            "> Encore cinq minutes…"
+          ]
+        }
+      ],
+      "rendue": [
+        "(Le couvercle est par terre. Germaine déborde. Germaine est sur la table. Germaine a atteint la chaise.) Elle a TRIPLÉ.",
+        "> Tu vois ? Une seule nuit, et…",
+        "Une nuit sans moi. (Un temps.) Je suis contente. (Elle n'a pas tout à fait l'air contente.) Elle n'a même pas appelé.",
+        "> Elle avait des forces à reprendre.",
+        "Prends cette pelle. La nuit, quand elle appelle, il faut bien que quelqu'un réponde. (Elle te la tend.) Et cette nuit, c'est toi qui as répondu.",
+        "> (La prendre à deux mains.)"
+      ],
+      "ensuite": "Germaine dort une nuit par semaine, maintenant. Je m'assieds à côté, et je ne regarde pas sous le couvercle. … Une fois. Deux."
+    },
+    {
+      "titre": "Long comme un jour sans pain",
+      "resume": "Une nuit, il y a trente et un ans, Eva Lever a dormi. Le lendemain, tout un quartier a passé un jour sans pain. Elle a gardé la liste.",
+      "offre": [
+        "> C'est quoi, cette liste, au mur ?",
+        "(Elle met longtemps à répondre.) Mère Fournil m'avait dit : « Dors. » J'ai obéi. Toute une nuit. C'était un mardi. À mon réveil, il faisait grand jour, et la queue allait jusqu'au pont.",
+        "> Et alors ?",
+        "Et alors, rien. Pas une miette. Personne n'a crié. Ils sont rentrés chez eux. (Elle lisse la liste.) J'ai noté les noms. Il en reste trois à qui je dois un pain.",
+        "> Une miche n'arrive jamais trop tard.",
+        "> … Un mardi, tu dis ?"
+      ],
+      "tot": "(Elle retourne une feuille épinglée au mur.) Pas maintenant.",
+      "encours": "Ne leur dis pas que je n'en dors plus. (Elle réfléchit.) Dis-leur que c'était le four. … Non. Dis-leur que c'était moi.",
+      "etapes": [
+        { "faire": "geste x8", "texte": "Faire éclater huit Fournées en combat. Trois miches en retard de trente et un ans, ça se rattrape à feu très vif." },
+        {
+          "faire": "parler eva-lever",
+          "texte": "Prendre les trois miches chez Eva Lever. Elle les a emballées elle-même. Quatre fois.",
+          "dit": [
+            "(Trois miches, trois rubans. Elle refait le nœud de la deuxième.) Harry Sa, au Grand Bouchon de la Nationale. Michel Stroganoff, à Samarviande : il était haut comme ça. Et Toque, au Mont-Saint-Miche. À l'époque, il parlait beaucoup.",
+            "> Je leur dis quoi ?",
+            "Que je suis désolée. (Elle te pousse dehors.) Vite, tant que c'est chaud. Ils ont assez attendu.",
+            "> (Emporter les trois miches.) {donner miche-en-retard x3}"
+          ]
+        },
+        {
+          "faire": "rapporter miche-en-retard a harry-sa",
+          "texte": "Porter une miche à Harry Sa, au Grand Bouchon, sur la Nationale Sept-Épices. Il est en colère depuis très longtemps. Voilà peut-être pourquoi.",
+          "dit": [
+            "ENCORE du pain ? Qui a commandé du… (Il lit l'étiquette.) « Pour mardi. » (Il la relit.) … CE mardi-là ?",
+            "> Elle est désolée.",
+            "DÉSOLÉE ? Ce jour-là, sans ma tartine, j'étais si furieux que je me suis fait à manger MOI-MÊME ! Et c'était BON ! Ça m'a mis hors de moi ! Alors, j'ai ouvert !",
+            "> Sans elle, pas de Grand Bouchon ?",
+            "Sans elle, je vendais des CHAUSSETTES ! (Il mord dans la miche. Ses épaules descendent d'un étage. Deux clients applaudissent.) … Ne lui dis pas merci de ma part. (Il mâche.) Si. Dis-lui.",
+            "> (S'en aller sans faire de bruit.)"
+          ]
+        },
+        {
+          "faire": "rapporter miche-en-retard a michel-stroganoff",
+          "texte": "Porter une miche à Michel Stroganoff, à Samarviande, dans la Steppe-Tartare. S'il court, courir à côté.",
+          "dit": [
+            "J'ai juré de courir jusqu'au bout du… (Il voit la miche. Ses jambes s'arrêtent. La gauche continue un peu, par habitude.) … C'est du pain ?",
+            "> De chez Eva. Avec trente et un ans de retard.",
+            "J'avais neuf ans. On m'a dit : « Va chercher le pain. » Il n'y en avait plus. Alors, j'ai juré d'en rapporter, même s'il fallait courir jusqu'au bout du monde !",
+            "> Et tu cours depuis ?",
+            "J'ai vu la mer ! J'ai vu des montagnes ! J'ai senti QUARANTE sortes d'oignons ! (Il serre la miche contre son cœur.) … Si elle s'était levée, ce matin-là, j'aurais vu la boulangerie.",
+            "> Bonne route, Michel !"
+          ]
+        },
+        {
+          "faire": "rapporter miche-en-retard a frere-toque",
+          "texte": "Porter la dernière miche à Frère Toque, dans la Grande Rue des Petits-Pains, au Mont-Saint-Miche. Il a fait vœu de silence il y a trente et un ans. Un mardi.",
+          "dit": [
+            "(Un doigt sur les lèvres. Il voit le ruban. Il s'assied.) Ce mardi-là, j'étais tout au bout de la queue. J'ai ouvert la bouche pour râler… et il n'est rien sorti.",
+            "> Rien du tout ?",
+            "Rien. Quel REPOS ! (Tout bas.) J'en ai fait un vœu. Et comme il fallait bien que quelqu'un fasse le pain, j'ai appris. (Il rompt la miche. Il la respire.) … Je lui dois tout. Elle ne le sait pas.",
+            "> Elle le saura ce soir.",
+            "Dis-lui que… (Il ouvre la bouche. Il ne sort rien. Il sourit.) Voilà. Dis-lui ça.",
+            "> (Repartir très silencieusement.)"
+          ]
+        }
+      ],
+      "rendue": [
+        "(Elle est debout devant la liste, un crayon à la main.) Alors ? Ils m'en veulent ?",
+        "> Harry a ouvert un restaurant.",
+        "> Michel a vu la mer.",
+        "> Toque s'est fait boulanger.",
+        "… À cause de moi ? (On lui avance une chaise. Elle la regarde comme si c'était un animal.) Trente et un ans que je me lève pour que ça n'arrive plus jamais. Et ils me disent MERCI ?",
+        "> Toque n'a rien dit. Il a dit de te le dire.",
+        "(Elle s'assied. C'est la première fois. La chaise n'en revient pas.) Prends la tenue des grands jours, dans l'armoire. Celle qu'on met pour lever le rideau. Moi… je reste un peu là.",
+        "> (Sortir sur la pointe des sabots.)"
+      ],
+      "ensuite": "(Elle est assise. Elle se relève. Elle se rassied.) Ne fais pas attention. Je m'entraîne."
+    },
+    {
+      "titre": "La grasse matinée",
+      "resume": "Eva Lever a dit : « Demain, c'est toi qui lèves. » Très vite, et en regardant ailleurs. Avant ça, il reste une leçon : la Grande Fournée.",
+      "offre": [
+        "> Tu voulais me parler ?",
+        "Demaincesttoiquilèves. (Elle a tout dit d'un coup. Elle frotte une table déjà propre.)",
+        "> … Pardon ?",
+        "Demain. C'est toi. Qui lèves. (Elle se tient à la table.) Avant, il te faut la Grande Fournée. Je sais la faire, je n'ai jamais su l'expliquer. Au Grand Fournil, Mathusalevain a vu la première du monde. Demande-lui.",
+        "> Je vais le faire parler !",
+        "> Demain ? Je comptais dormir."
+      ],
+      "tot": "(Elle ouvre la bouche. Elle la referme.) Plus tard. Ce n'est pas facile à dire.",
+      "encours": "Je m'entraîne. (Elle ferme un œil. Elle le rouvre.) … Quatre secondes. Hier, c'était trois.",
+      "etapes": [
+        {
+          "faire": "parler mathusalevain",
+          "texte": "Au Grand Fournil, trouver Mathusalevain, à la Mie-Temps. Il a mille ans, il est très dur, et il ne se raconte que trempé.",
+          "dit": [
+            "La première Grande Fournée du monde ? (Il se toque le front. Ça sonne plein.) C'est rangé tout au fond. Il faudrait ramollir l'entrée.",
+            ">! (Toquer plus fort.) | (Toc, toc. Une miette tombe. Il la regarde rouler.) Ça, c'était mon septième anniversaire. | (La ramasser avec respect.)",
+            "> (Le tremper dans une soupe.)",
+            "(Il soupire d'aise. Il s'attendrit.) Ils étaient deux. Ils avaient pétri toute la journée. Le soir, il fallait cuire. Et ils se sont endormis. Tous les deux. Par terre.",
+            "> Et la pâte ?",
+            "Plus personne ne la regardait. Alors, elle a osé. Au matin, elle avait doublé. (Il baisse la voix.) Le voilà, le secret : le premier vrai pain du monde, c'est une grasse matinée.",
+            "> (Le remettre à sécher.)"
+          ]
+        },
+        {
+          "faire": "rapporter poudre-de-perlimpinpain x5 a eva-lever",
+          "texte": "Prendre cinq poudres de perlimpinpain aux Baguettes-magiques du Grand Fournil, puis rapporter le secret à Eva Lever. La poudre va lui plaire. Le secret, moins.",
+          "attend": "Il me faut cinq poudres de perlimpinpain. C'est de la farine, en plus sûre d'elle.",
+          "dit": [
+            "(Elle pétrit. Elle n'a jamais aussi bien pétri.) Voilà. Et maintenant ? On la tourne ? On la bat ?",
+            ">! On la surveille. | (Elle approche une chaise, une lampe, une loupe. La pâte se recroqueville.) … Elle ne bouge plus. | (Écarter doucement la loupe.)",
+            "> On n'y touche plus.",
+            "On n'y… (Elle met ses mains dans ses poches. Ses mains ressortent. Elle s'assied dessus.) Pendant combien de temps ?",
+            "> Jusqu'à demain.",
+            "On ne remet jamais rien à dem… (Elle s'arrête. Sous le torchon, quelque chose a frémi.) … Oh.",
+            "> Tu vois ? Elle ose."
+          ]
+        },
+        {
+          "faire": "duel",
+          "texte": "Il est deux heures. Eva Lever t'attend, et cette fois, elle a allumé le grand four. Quand il s'ouvre, tout brûle autour d'elle : prends tes distances.",
+          "dit": [
+            "Deux heures. (Elle a noué son tablier bien droit.) Une dernière fois, et je ne retiens rien. Si je gagne, je me lève demain. Sinon… (Elle avale sa salive.) … je dors.",
+            "> Bonne nuit, Eva.",
+            "> Dormons d'abord un peu."
+          ]
+        }
+      ],
+      "rendue": [
+        "(Il est midi. La porte s'ouvre. Elle a la marque de l'oreiller sur la joue, et un seul sabot.) J'ai raté l'aube. (Un temps.) Elle s'est levée quand même.",
+        "> Le pain aussi.",
+        "Je sais. C'est l'odeur qui m'a réveillée. (Elle le dit tout doucement.) Trente et un ans que je la fais, cette odeur. On ne me l'avait jamais faite.",
+        "> Tu as bien dormi ?",
+        "Comme une miche. Et Mère Fournil est passée. Elle a goûté ta Grande Fournée. Elle a dit : « Bonne pâte. » C'est DEUX mots. Elle n'en dit jamais deux.",
+        "> Et à toi ?",
+        "« Enfin. » (Elle bâille. Elle ne cherche pas qui a fait ça.)",
+        "> Recouche-toi. Demain, c'est encore moi."
+      ],
+      "ensuite": "Il est midi, et je viens de me lever ! (Elle le dit au voisin. Au chat. À une brouette.) Bon midi !",
+      "gagne": { "titre": "Bonne pâte" }
+    }
+  ],
+
+  "panoplies": {
+    "50": {
+      "nom": "Panoplie du Petit Matin", "couleurs": ["#33426B", "#F0A65A"], "profil": "levure3 victuailles2",
+      "texte": "La tenue de ceux qui croisent, à deux heures, ceux qui rentrent.",
+      "pieces": {
+        "toque": "Bonnet de nuit blanche | bonnet etoiles grelot, change fournee force+10 | Il connaît toutes les heures. Il préfère les deux premières.",
+        "tablier": "Pyjama de travail | blouse rayures bouton | Une manche pour dormir, une manche pour pétrir. La deuxième est usée.",
+        "ceinture": "Ceinture de peignoir | cordon uni ruban | Un nœud, et la nuit est finie.",
+        "sabots": "Chaussons aux pommes | chaussons pois ruban, change croute-que-croute relance-1 | Fourrés maison. On ne t'entend pas arriver : on te sent."
+      }
+    },
+    "150": {
+      "nom": "Panoplie du Lever de Rideau", "couleurs": ["#C9A24B", "#7A2E22"], "profil": "levure3 victuailles1 rideau1",
+      "texte": "Trois coups de rouleau sur la porte, et la journée commence.",
+      "pieces": {
+        "toque": "Couronne dorée au four | couronne epis epi, change fournee force+15 | Les autres couronnes, on les dore à la main. Celle-ci croustille.",
+        "tablier": "Plastron de mie sans peur | plastron broderie medaillon, change la-levee relance-1 | Croûte dehors, mie dedans. Comme les gens bien.",
+        "ceinture": "Ceinture des mie-lourds | ceinture losanges medaillon, change four-a-pain cm-1 | Se gagne au tour de main. Se desserre d'un cran après le repas.",
+        "sabots": "Bottes de sept miches | bottes ecailles bouton, change croute-que-croute rayon+1 | Sept miches en un seul pas. Prévois le beurre."
+      }
+    }
+  },
+  "outil": {
+    "nom": "La Pelle du Devoir", "famille": "pelle-a-enfourner", "allure": "pelle epis ruban", "couleurs": ["#B98A4E", "#33426B"], "profil": "levure3 victuailles1",
+    "texte": "On l'entend de très loin, surtout à deux heures du matin.",
+    "coup": "Appel d'air chaud | La porte du four s'ouvre, et c'est l'ennemi qui prend l'air.",
+    "change": "fournee tour+1 force+5"
+  },
+
+  "nouveaux": [
+    "medaille | Réveille-mitron | levure2 victuailles1, allure medaille grelot, change fournee rayon+1 | Sonne à deux heures. Du matin. Tous les matins. Il n'y a pas de bouton.",
+    "quete | Miche du petit matin | pain-rond | Ta première. Un peu de travers. On lui pardonne tout.",
+    "quete | Oreiller tiède | plume #F4E3C8 #E9A24B | Tiède des deux côtés. Ne pas lire ceci la tête dessus.",
+    "quete | Miche en retard | pain-rond #C98A3E #A8332A | Trente et un ans de retard, et encore chaude. Comme quoi."
+  ]
+}

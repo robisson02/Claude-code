@@ -29,7 +29,7 @@ import { compter, creerObjets, marquerVus, objet, prixObjet, qualiteJet, retirer
 import { coutPoints, placerPoint, pointsPossibles, repartir, reprendrePoints } from './points';
 import { preparerCombat } from './preparation';
 import {
-  abandonnerQuete, accepterQuete, empechementQuete, marqueurPnj, progression, quetesARendre, quetesEnCours, quetesProposees, suivreQuete, terminerQuete
+  abandonnerQuete, accepterQuete, empechementQuete, marqueurPnj, progression, quetesARendre, quetesEnCours, quetesPour, quetesProposees, suivreQuete, terminerQuete
 } from './quetes';
 import { chargerCompte, importerAncien } from './sauvegarde';
 import { attendreSecret, donnerAuSecret, essaiSecret, repondreAuSecret, revenirSecret, secrets, secretTrouve, secretVisible, toucherSecret, tournerSecret } from './secrets';
@@ -64,7 +64,7 @@ const enPlus = {
   creerObjets, recevoir, marquerVus, equiperMeilleur, prioritesConseillees, apercuAssaisonnement, texteEpice,
   niveauMetier, progresMetier, coupDoeil, xpRecette,
   prixDeRachat, deposerBle, reprendreBle, prixConseille, retirerAnnonce, articlesDuComptoir,
-  expliquer, quetesEnCours, quetesARendre, empechementQuete, abandonnerQuete, suivreQuete, marqueurPnj, noeudDialogue, texteRecompenses, rencontrer,
+  expliquer, quetesEnCours, quetesARendre, quetesPour, empechementQuete, abandonnerQuete, suivreQuete, marqueurPnj, noeudDialogue, texteRecompenses, rencontrer,
   arriver, allumerFour, voyagerParFour, retourAuFour, lieuDeRepos, avancerTemps,
   cap, ciblesDeQuete,
   visite, difficulteOuverte, sortirDonjon, combatDonjon,

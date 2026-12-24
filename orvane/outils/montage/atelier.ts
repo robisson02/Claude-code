@@ -1,5 +1,5 @@
 // L'établi du monteur : le casting, la fiche, les tables communes et tout ce qui se fabrique pour une zone, partagé par les étapes du montage.
-import type { ButinDef, Condition, MonstreDef, ObjetDef, PanoplieDef, RecetteDef, RessourceRecolteDef, BoutiqueDef, PnjDef, DialogueDef, QueteDef } from '../../src/types/contenu';
+import type { ButinDef, Condition, MonstreDef, ObjetDef, PanoplieDef, RecetteDef, RessourceRecolteDef, BoutiqueDef, PnjDef, DialogueDef, QueteDef, SortDef } from '../../src/types/contenu';
 import type { ClasseId, Plage } from '../../src/types/commun';
 import { METIERS } from '../lib/catalogue';
 import { adversaires, bossDe, donjonsDe, tousLesBossDe, type BossCasting, type Casting, type DonjonCasting, type MonstreCasting } from '../lib/casting';
@@ -17,7 +17,7 @@ export interface Communs {
   /** docs/classes/<classe>.json, par classe (une erreur si le fichier est illisible) : un métier, son maître et ses quêtes, montés à Grand-Étal. */
   fichesClasses?: Record<string, unknown>;
   /** Le geste de chaque classe, et ses sorts de base dans l'ordre du grimoire. */
-  classes?: { id: string; mecanique: { geste: string } }[]; grimoires?: Record<string, { base: { id: string; nom: string } }[]>;
+  classes?: { id: string; mecanique: { geste: string } }[]; grimoires?: Record<string, { base: SortDef }[]>;
   /** Ce que les fiches ajoutent au casting : les habitants (identifiant → nom) et les titres de quêtes. Une quête peut passer la frontière. */
   gens?: ReadonlyMap<string, string>; titres?: readonly string[];
 }

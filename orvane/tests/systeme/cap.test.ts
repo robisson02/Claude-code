@@ -27,6 +27,15 @@ describe('ce que la quête attend', () => {
     expect(cibles('q-groupe')).toEqual([{ cartes: ['prairie.champ', 'prairie.porte'], monstres: [] }]);
   });
 
+  it('mène le geste du métier vers les monstres à sa mesure', () => {
+    // Niveau 6 : la Prairie (1 à 10) ; niveau 12 : les deux ; niveau 25 : la Caverne (10 à 30)
+    expect(cibles('q-metier')).toEqual([{ cartes: ['prairie.champ', 'prairie.porte'], monstres: [] }]);
+    a.niveau = 12;
+    expect(cibles('q-metier')).toEqual([{ cartes: ['caverne.porte', 'prairie.champ', 'prairie.porte'], monstres: [] }]);
+    a.niveau = 25;
+    expect(cibles('q-metier')).toEqual([{ cartes: ['caverne.porte'], monstres: [] }]);
+  });
+
   it('laisse de côté les monstres rares quand une famille suffit', () => {
     expect(cibles('q-famille').flatMap(c => c.monstres)).toEqual(['mulot']);
   });

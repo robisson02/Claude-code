@@ -544,6 +544,466 @@
     ]
   },
   {
+    "id": "au-saut-du-lit.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Quatre. La troisième était un peu pâle. (Elle te tend une miche toute chaude.) Celle-là, c'est la tienne. On ne garde jamais sa première miche.",
+        "reponses": [{ "texte": "On en fait quoi ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "On la porte à Mère Fournil, sur la Place. Elle goûte, et elle dit un mot. Un seul. À moi, il y a trente et un ans, elle a dit : « Dors. » (Elle hausse les épaules.) Je n'ai jamais bien compris.",
+        "reponses": [
+          {
+            "texte": "(Prendre la miche à deux mains.)",
+            "actions": [{ "type": "donner", "objet": "miche-du-petit-matin", "n": 1 }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "au-saut-du-lit.e3",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "miche-du-petit-matin" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Elle casse la miche en deux. Elle écoute la croûte. Elle mâche longtemps. Toute la Place attend.) … Encore.",
+        "reponses": [{ "texte": "Encore quoi ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "C'est mon mot : « Encore. » (Elle garde les deux moitiés.) Et dis à Eva que, pour elle, je n'ai pas changé d'avis.",
+        "reponses": [{ "texte": "(Retourner rue de la Main-à-la-Pâte.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Alors ? Elle a dit un mot ?",
+        "reponses": [{ "texte": "Elle a dit : « Encore. »", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "« Encore » ? Tout de suite ? (Elle pose son torchon.) … Et pour moi, rien de neuf ?",
+        "reponses": [{ "texte": "Elle n'a pas changé d'avis.", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "(Un temps.) Évidemment. (Elle secoue la farine de ses mains, et un peu autre chose.) Tiens, c'est pour toi. Ça sonne à deux heures. On s'y fait. Moi, je m'y suis faite.",
+        "reponses": [
+          { "texte": "(L'accrocher autour du cou.)", "actions": [{ "type": "terminer-quete", "quete": "au-saut-du-lit" }] }
+        ]
+      },
+      { "id": "attend", "texte": "Tu as tout ? Il me faut : Miche du petit matin.", "reponses": [{ "texte": "J'y retourne." }] }
+    ]
+  },
+  {
+    "id": "se-lever-avec-les-poules.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Mon secret ? Je crie à cinq heures. À cinq heures une, je me recouche. (Elle bâille.) C'est surtout la deuxième partie que les gens m'envient.",
+        "reponses": [{ "texte": "Eva, elle, se lève à deux heures.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "À deux heures ?! Du MATIN ?! (Elle s'appuie sur un poteau.) Mais c'est encore la veille ! Et elle se couche quand ?",
+        "reponses": [
+          { "texte": "À midi, sans doute.", "vers": "dit-2-non-1" },
+          { "texte": "Je ne crois pas qu'elle se couche.", "vers": "dit-3" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Alors, laisse son réveil tranquille. Se lever, elle sait. C'est l'autre bout qui lui manque. Au Caramel-Sérail, un marchand endort les gens rien qu'en leur parlant. Porte-lui de la plume bien tiède : il coud des oreillers.",
+        "reponses": [{ "texte": "De la plume de qui ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "De Poule-ardente. (Elle bâille.) Demande poliment. Et recule vite.",
+        "reponses": [{ "texte": "D'accord !" }]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "À midi ? (Elle tend l'oreille.) Non. À midi, quand le vent est bon, on l'entend pétrir jusqu'ici.",
+        "reponses": [{ "texte": "(Réfléchir un peu.)", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "se-lever-avec-les-poules.e2",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "plume-flambee", "n": 4 } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "De la plume… encore tiède… (Il coud. L'aiguille ralentit.) C'est pour quelqu'un… qui ne dort pas… ? Assieds-toi… ce ne sera pas…",
+        "reponses": [
+          { "texte": "(S'asseoir.)", "vers": "dit-non-1" },
+          { "texte": "(Rester debout, et se pincer.)", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "… long. (Il te tend un oreiller. Tu bâilles rien qu'à le regarder.) On pose la joue… et on n'entend même plus le… Zzz.",
+        "reponses": [
+          { "texte": "(L'emporter à bout de bras.)", "actions": [{ "type": "donner", "objet": "oreiller-tiede", "n": 1 }] }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Tu ouvres les yeux. Il fait nuit. Il fait jour. Il en est toujours à « pas ».)",
+        "reponses": [{ "texte": "(Se relever d'un bond.)", "vers": "dit" }]
+      },
+      {
+        "id": "attend",
+        "texte": "Un oreiller… il faut quatre plumes flambées… encore tièdes… et ensuite… on… (Il dort.)",
+        "reponses": [{ "texte": "Encore un peu de patience." }]
+      }
+    ]
+  },
+  {
+    "id": "se-lever-avec-les-poules.e3",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "oreiller-tiede" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "C'est ça, son secret ? (Elle le soupèse. Elle le retourne.) Moelleux. Bien gonflé. Ça a très bien levé. (Elle le pose au milieu du pétrin.)",
+        "reponses": [{ "texte": "C'est pour toi. Pour dormir.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Chat-Pelure vient s'y coucher. Puis la voisine. Puis le facteur.) Quelle bonne idée ! Regarde comme ils dorment bien. (Elle les borde.) On va enfin pouvoir travailler au calme.",
+        "reponses": [{ "texte": "… Et toi ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Moi ? (Elle a déjà les mains dans la farine.) Moi, j'ai une fournée. Tiens, prends ça : c'est ma tenue du petit matin. J'en ai onze.",
+        "reponses": [
+          {
+            "texte": "Merci. Et bonne nuit… un jour.",
+            "actions": [{ "type": "terminer-quete", "quete": "se-lever-avec-les-poules" }]
+          }
+        ]
+      },
+      {
+        "id": "attend",
+        "texte": "J'ai acheté deux réveils de plus. Ils se réveillent entre eux. (Elle bâille. Elle regarde partout, pour voir qui a fait ça.)",
+        "reponses": [{ "texte": "Je m'en occupe." }]
+      }
+    ]
+  },
+  {
+    "id": "levain-vidi-vici.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Un levain qui ne lève plus. (Elle regarde son fumoir. Longtemps.) Je te répondrai demain.",
+        "reponses": [{ "texte": "C'est urgent !", "vers": "dit-non-1" }, { "texte": "(S'asseoir, et attendre.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Une nuit passe. Un jambon soupire.) Voilà, on est demain. Ta Germaine n'a pas faim. On la nourrit depuis trente et un ans, et personne ne l'a jamais laissée reposer.",
+        "reponses": [{ "texte": "Reposer combien de temps ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Une nuit. Au froid, sous une couverture, et sans personne pour regarder sous le couvercle. (Elle te regarde.) C'est ce dernier point, le plus dur. Pas pour Germaine.",
+        "reponses": [{ "texte": "(Prendre un autre jambon à témoin.)" }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "Urgent ? (Elle réfléchit.) Alors, après-demain.",
+        "reponses": [{ "texte": "(Respirer un bon coup.)", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "levain-vidi-vici.e2",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "laine-de-glace", "n": 5 } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Elle touche la laine de glace. Elle retire sa main.) Au froid ? Toute une nuit ? Et qui va la nourrir, à deux heures ?",
+        "reponses": [{ "texte": "Personne. C'est ça, le remède.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Un grand silence. Même le four se tait.) … Une nuit. UNE. Mais si elle appelle ? Il faut quelqu'un pour tenir l'atelier. Quelqu'un qui tienne debout.",
+        "reponses": [{ "texte": "Moi, je tiens debout.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "C'est ce qu'on va voir. (Elle borde le pot.) Dors, Germaine. On va faire un peu de bruit dehors.",
+        "reponses": [{ "texte": "(Fermer la porte tout doucement.)" }]
+      },
+      {
+        "id": "attend",
+        "texte": "Une couverture FROIDE ? Pour Germaine ? (Elle serre le pot contre elle.) Elle n'a rien fait de mal.",
+        "reponses": [{ "texte": "Je m'en occupe." }]
+      }
+    ]
+  },
+  {
+    "id": "levain-vidi-vici.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il est deux heures du matin. Elle est en pleine forme. C'est agaçant.) Une seule règle : on ne réveille pas Germaine.",
+        "reponses": [
+          { "texte": "En garde !", "actions": [{ "type": "duel", "pnj": "eva-lever" }] },
+          { "texte": "Encore cinq minutes…" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "levain-vidi-vici.e4",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Le couvercle est par terre. Germaine déborde. Germaine est sur la table. Germaine a atteint la chaise.) Elle a TRIPLÉ.",
+        "reponses": [{ "texte": "Tu vois ? Une seule nuit, et…", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Une nuit sans moi. (Un temps.) Je suis contente. (Elle n'a pas tout à fait l'air contente.) Elle n'a même pas appelé.",
+        "reponses": [{ "texte": "Elle avait des forces à reprendre.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Prends cette pelle. La nuit, quand elle appelle, il faut bien que quelqu'un réponde. (Elle te la tend.) Et cette nuit, c'est toi qui as répondu.",
+        "reponses": [
+          { "texte": "(La prendre à deux mains.)", "actions": [{ "type": "terminer-quete", "quete": "levain-vidi-vici" }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "long-comme-un-jour-sans-pain.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Trois miches, trois rubans. Elle refait le nœud de la deuxième.) Harry Sa, au Grand Bouchon de la Nationale. Michel Stroganoff, à Samarviande : il était haut comme ça. Et Toque, au Mont-Saint-Miche. À l'époque, il parlait beaucoup.",
+        "reponses": [{ "texte": "Je leur dis quoi ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Que je suis désolée. (Elle te pousse dehors.) Vite, tant que c'est chaud. Ils ont assez attendu.",
+        "reponses": [
+          { "texte": "(Emporter les trois miches.)", "actions": [{ "type": "donner", "objet": "miche-en-retard", "n": 3 }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "long-comme-un-jour-sans-pain.e3",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "miche-en-retard" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "ENCORE du pain ? Qui a commandé du… (Il lit l'étiquette.) « Pour mardi. » (Il la relit.) … CE mardi-là ?",
+        "reponses": [{ "texte": "Elle est désolée.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "DÉSOLÉE ? Ce jour-là, sans ma tartine, j'étais si furieux que je me suis fait à manger MOI-MÊME ! Et c'était BON ! Ça m'a mis hors de moi ! Alors, j'ai ouvert !",
+        "reponses": [{ "texte": "Sans elle, pas de Grand Bouchon ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Sans elle, je vendais des CHAUSSETTES ! (Il mord dans la miche. Ses épaules descendent d'un étage. Deux clients applaudissent.) … Ne lui dis pas merci de ma part. (Il mâche.) Si. Dis-lui.",
+        "reponses": [{ "texte": "(S'en aller sans faire de bruit.)" }]
+      },
+      {
+        "id": "attend",
+        "texte": "Tu as tout ? Il me faut : Miche en retard.",
+        "reponses": [{ "texte": "Encore un peu de patience." }]
+      }
+    ]
+  },
+  {
+    "id": "long-comme-un-jour-sans-pain.e4",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "miche-en-retard" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "J'ai juré de courir jusqu'au bout du… (Il voit la miche. Ses jambes s'arrêtent. La gauche continue un peu, par habitude.) … C'est du pain ?",
+        "reponses": [{ "texte": "De chez Eva. Avec trente et un ans de retard.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "J'avais neuf ans. On m'a dit : « Va chercher le pain. » Il n'y en avait plus. Alors, j'ai juré d'en rapporter, même s'il fallait courir jusqu'au bout du monde !",
+        "reponses": [{ "texte": "Et tu cours depuis ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "J'ai vu la mer ! J'ai vu des montagnes ! J'ai senti QUARANTE sortes d'oignons ! (Il serre la miche contre son cœur.) … Si elle s'était levée, ce matin-là, j'aurais vu la boulangerie.",
+        "reponses": [{ "texte": "Bonne route, Michel !" }]
+      },
+      { "id": "attend", "texte": "Tu as tout ? Il me faut : Miche en retard.", "reponses": [{ "texte": "Je m'en occupe." }] }
+    ]
+  },
+  {
+    "id": "long-comme-un-jour-sans-pain.e5",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "miche-en-retard" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Un doigt sur les lèvres. Il voit le ruban. Il s'assied.) Ce mardi-là, j'étais tout au bout de la queue. J'ai ouvert la bouche pour râler… et il n'est rien sorti.",
+        "reponses": [{ "texte": "Rien du tout ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Rien. Quel REPOS ! (Tout bas.) J'en ai fait un vœu. Et comme il fallait bien que quelqu'un fasse le pain, j'ai appris. (Il rompt la miche. Il la respire.) … Je lui dois tout. Elle ne le sait pas.",
+        "reponses": [{ "texte": "Elle le saura ce soir.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Dis-lui que… (Il ouvre la bouche. Il ne sort rien. Il sourit.) Voilà. Dis-lui ça.",
+        "reponses": [{ "texte": "(Repartir très silencieusement.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Elle est debout devant la liste, un crayon à la main.) Alors ? Ils m'en veulent ?",
+        "reponses": [
+          { "texte": "Harry a ouvert un restaurant.", "vers": "dit-5" },
+          { "texte": "Michel a vu la mer.", "vers": "dit-5" },
+          { "texte": "Toque s'est fait boulanger.", "vers": "dit-5" }
+        ]
+      },
+      {
+        "id": "dit-5",
+        "texte": "… À cause de moi ? (On lui avance une chaise. Elle la regarde comme si c'était un animal.) Trente et un ans que je me lève pour que ça n'arrive plus jamais. Et ils me disent MERCI ?",
+        "reponses": [{ "texte": "Toque n'a rien dit. Il a dit de te le dire.", "vers": "dit-6" }]
+      },
+      {
+        "id": "dit-6",
+        "texte": "(Elle s'assied. C'est la première fois. La chaise n'en revient pas.) Prends la tenue des grands jours, dans l'armoire. Celle qu'on met pour lever le rideau. Moi… je reste un peu là.",
+        "reponses": [
+          {
+            "texte": "(Sortir sur la pointe des sabots.)",
+            "actions": [{ "type": "terminer-quete", "quete": "long-comme-un-jour-sans-pain" }]
+          }
+        ]
+      },
+      { "id": "attend", "texte": "Tu as tout ? Il me faut : Miche en retard.", "reponses": [{ "texte": "J'y retourne." }] }
+    ]
+  },
+  {
+    "id": "la-grasse-matinee.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "La première Grande Fournée du monde ? (Il se toque le front. Ça sonne plein.) C'est rangé tout au fond. Il faudrait ramollir l'entrée.",
+        "reponses": [
+          { "texte": "(Toquer plus fort.)", "vers": "dit-non-1" },
+          { "texte": "(Le tremper dans une soupe.)", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il soupire d'aise. Il s'attendrit.) Ils étaient deux. Ils avaient pétri toute la journée. Le soir, il fallait cuire. Et ils se sont endormis. Tous les deux. Par terre.",
+        "reponses": [{ "texte": "Et la pâte ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Plus personne ne la regardait. Alors, elle a osé. Au matin, elle avait doublé. (Il baisse la voix.) Le voilà, le secret : le premier vrai pain du monde, c'est une grasse matinée.",
+        "reponses": [{ "texte": "(Le remettre à sécher.)" }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Toc, toc. Une miette tombe. Il la regarde rouler.) Ça, c'était mon septième anniversaire.",
+        "reponses": [{ "texte": "(La ramasser avec respect.)", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "la-grasse-matinee.e2",
+    "entrees": [
+      { "noeud": "dit", "condition": { "type": "objet", "objet": "poudre-de-perlimpinpain", "n": 5 } },
+      { "noeud": "attend" }
+    ],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Elle pétrit. Elle n'a jamais aussi bien pétri.) Voilà. Et maintenant ? On la tourne ? On la bat ?",
+        "reponses": [{ "texte": "On la surveille.", "vers": "dit-non-1" }, { "texte": "On n'y touche plus.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "On n'y… (Elle met ses mains dans ses poches. Ses mains ressortent. Elle s'assied dessus.) Pendant combien de temps ?",
+        "reponses": [{ "texte": "Jusqu'à demain.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "On ne remet jamais rien à dem… (Elle s'arrête. Sous le torchon, quelque chose a frémi.) … Oh.",
+        "reponses": [{ "texte": "Tu vois ? Elle ose." }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Elle approche une chaise, une lampe, une loupe. La pâte se recroqueville.) … Elle ne bouge plus.",
+        "reponses": [{ "texte": "(Écarter doucement la loupe.)", "vers": "dit" }]
+      },
+      {
+        "id": "attend",
+        "texte": "Il me faut cinq poudres de perlimpinpain. C'est de la farine, en plus sûre d'elle.",
+        "reponses": [{ "texte": "J'y retourne." }]
+      }
+    ]
+  },
+  {
+    "id": "la-grasse-matinee.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Deux heures. (Elle a noué son tablier bien droit.) Une dernière fois, et je ne retiens rien. Si je gagne, je me lève demain. Sinon… (Elle avale sa salive.) … je dors.",
+        "reponses": [
+          { "texte": "Bonne nuit, Eva.", "actions": [{ "type": "duel", "pnj": "eva-lever" }] },
+          { "texte": "Dormons d'abord un peu." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "la-grasse-matinee.e4",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il est midi. La porte s'ouvre. Elle a la marque de l'oreiller sur la joue, et un seul sabot.) J'ai raté l'aube. (Un temps.) Elle s'est levée quand même.",
+        "reponses": [{ "texte": "Le pain aussi.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Je sais. C'est l'odeur qui m'a réveillée. (Elle le dit tout doucement.) Trente et un ans que je la fais, cette odeur. On ne me l'avait jamais faite.",
+        "reponses": [{ "texte": "Tu as bien dormi ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Comme une miche. Et Mère Fournil est passée. Elle a goûté ta Grande Fournée. Elle a dit : « Bonne pâte. » C'est DEUX mots. Elle n'en dit jamais deux.",
+        "reponses": [{ "texte": "Et à toi ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "« Enfin. » (Elle bâille. Elle ne cherche pas qui a fait ça.)",
+        "reponses": [
+          {
+            "texte": "Recouche-toi. Demain, c'est encore moi.",
+            "actions": [{ "type": "terminer-quete", "quete": "la-grasse-matinee" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "mere-fournil.dialogue",
     "entrees": [
       { "noeud": "encours", "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "encours" } },
@@ -743,8 +1203,115 @@
   },
   {
     "id": "eva-lever.dialogue",
-    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "grand-etal" } }, { "noeud": "accueil" }],
+    "entrees": [
+      { "noeud": "q1-encours", "condition": { "type": "quete", "quete": "au-saut-du-lit", "etat": "encours" } },
+      { "noeud": "q2-encours", "condition": { "type": "quete", "quete": "se-lever-avec-les-poules", "etat": "encours" } },
+      { "noeud": "q3-encours", "condition": { "type": "quete", "quete": "levain-vidi-vici", "etat": "encours" } },
+      { "noeud": "q4-encours", "condition": { "type": "quete", "quete": "long-comme-un-jour-sans-pain", "etat": "encours" } },
+      { "noeud": "q5-encours", "condition": { "type": "quete", "quete": "la-grasse-matinee", "etat": "encours" } },
+      { "noeud": "q5-ensuite", "condition": { "type": "quete", "quete": "la-grasse-matinee", "etat": "faite" } },
+      { "noeud": "q4-ensuite", "condition": { "type": "quete", "quete": "long-comme-un-jour-sans-pain", "etat": "faite" } },
+      { "noeud": "q3-ensuite", "condition": { "type": "quete", "quete": "levain-vidi-vici", "etat": "faite" } },
+      { "noeud": "q2-ensuite", "condition": { "type": "quete", "quete": "se-lever-avec-les-poules", "etat": "faite" } },
+      { "noeud": "q1-ensuite", "condition": { "type": "quete", "quete": "au-saut-du-lit", "etat": "faite" } },
+      { "noeud": "metier", "condition": { "type": "classe", "classe": "levainqueur" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "grand-etal" } },
+      { "noeud": "accueil" }
+    ],
     "noeuds": [
+      {
+        "id": "q1-offre",
+        "texte": "À cette heure-ci ? (Il est midi.) Bon. On dira que c'est pour demain. (Elle pose une boule de pâte devant toi.) La Fournée, c'est simple : tu la poses, elle cuit un tour, elle éclate.",
+        "reponses": [{ "texte": "Et si l'ennemi s'en va avant ?", "vers": "q1-offre-2" }]
+      },
+      {
+        "id": "q1-offre-2",
+        "texte": "Alors, tu as cuit pour personne. C'est très triste, et ça sent bon. Ne la pose pas là où il est : pose-la là où il VIENT. Fais-m'en éclater quatre, dehors.",
+        "reponses": [
+          { "texte": "Quatre Fournées, bien chaudes !", "actions": [{ "type": "accepter-quete", "quete": "au-saut-du-lit" }] },
+          { "texte": "Après ma sieste." }
+        ]
+      },
+      {
+        "id": "q1-trop-tot",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 12, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "q2-offre",
+        "texte": "C'est le café. (Elle ne boit pas de café.) Mon réveil a sonné à deux heures quatre. QUATRE MINUTES. Et si un jour il ne sonnait pas du tout ?",
+        "reponses": [{ "texte": "Tu dormirais plus longtemps.", "vers": "q2-offre-2" }]
+      },
+      {
+        "id": "q2-offre-2",
+        "texte": "(Elle referme le four un peu plus fort que prévu.) On ne plaisante pas avec ça. Aux Hauts-de-Cuisse, une crieuse réveille tout le pays : Coco Rico. Demande-lui son secret.",
+        "reponses": [
+          { "texte": "Je pars avec les poules !", "actions": [{ "type": "accepter-quete", "quete": "se-lever-avec-les-poules" }] },
+          { "texte": "Je dors debout, là." }
+        ]
+      },
+      {
+        "id": "q2-trop-tot",
+        "texte": "Trop tôt ? Il n'est jamais trop tôt. … Sauf pour ça. (Au niveau 50.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "q3-offre",
+        "texte": "Germaine. Mon levain. (Elle soulève le couvercle. Ça fait : « Pff. ») Je la nourris toutes les quatre heures, jour et nuit, depuis trente et un ans. Et depuis lundi, elle ne lève plus.",
+        "reponses": [{ "texte": "Elle est peut-être fatiguée.", "vers": "q3-offre-2" }]
+      },
+      {
+        "id": "q3-offre-2",
+        "texte": "Fatiguée ? Je l'ai secouée, je l'ai pétrie, je lui ai crié dessus avec amour ! Aux Gorges du Lardon, Marie Nade sait parler aux choses qui ne bougent plus. Vas-y. Moi, je ne quitte pas ce pot.",
+        "reponses": [
+          { "texte": "Je demande pour Germaine.", "actions": [{ "type": "accepter-quete", "quete": "levain-vidi-vici" }] },
+          { "texte": "(Dire : « Pff », à Germaine.)" }
+        ]
+      },
+      {
+        "id": "q3-trop-tot",
+        "texte": "Trop tôt ? Il n'est jamais trop tôt. … Sauf pour ça. (Au niveau 100.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "q4-offre",
+        "texte": "(Elle met longtemps à répondre.) Mère Fournil m'avait dit : « Dors. » J'ai obéi. Toute une nuit. C'était un mardi. À mon réveil, il faisait grand jour, et la queue allait jusqu'au pont.",
+        "reponses": [{ "texte": "Et alors ?", "vers": "q4-offre-2" }]
+      },
+      {
+        "id": "q4-offre-2",
+        "texte": "Et alors, rien. Pas une miette. Personne n'a crié. Ils sont rentrés chez eux. (Elle lisse la liste.) J'ai noté les noms. Il en reste trois à qui je dois un pain.",
+        "reponses": [
+          {
+            "texte": "Une miche n'arrive jamais trop tard.",
+            "actions": [{ "type": "accepter-quete", "quete": "long-comme-un-jour-sans-pain" }]
+          },
+          { "texte": "… Un mardi, tu dis ?" }
+        ]
+      },
+      {
+        "id": "q4-trop-tot",
+        "texte": "(Elle retourne une feuille épinglée au mur.) Pas maintenant. (Au niveau 150.)",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "q5-offre",
+        "texte": "Demaincesttoiquilèves. (Elle a tout dit d'un coup. Elle frotte une table déjà propre.)",
+        "reponses": [{ "texte": "… Pardon ?", "vers": "q5-offre-2" }]
+      },
+      {
+        "id": "q5-offre-2",
+        "texte": "Demain. C'est toi. Qui lèves. (Elle se tient à la table.) Avant, il te faut la Grande Fournée. Je sais la faire, je n'ai jamais su l'expliquer. Au Grand Fournil, Mathusalevain a vu la première du monde. Demande-lui.",
+        "reponses": [
+          { "texte": "Je vais le faire parler !", "actions": [{ "type": "accepter-quete", "quete": "la-grasse-matinee" }] },
+          { "texte": "Demain ? Je comptais dormir." }
+        ]
+      },
+      {
+        "id": "q5-trop-tot",
+        "texte": "(Elle ouvre la bouche. Elle la referme.) Plus tard. Ce n'est pas facile à dire. (Au niveau 200.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
       {
         "id": "bavardage-1",
         "texte": "« Venez ce soir. » (Elle sort un crayon.) « Ce soir », ce n'est pas une heure. (Elle barre. Elle écrit : « à deux heures ».)",
@@ -753,17 +1320,457 @@
       {
         "id": "bavardage-1-2",
         "texte": "L'après quoi ?",
-        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Bonne nuit ! … Enfin, bon midi." }]
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Bonne nuit ! … Enfin, bon midi." }]
       },
       {
         "id": "bavardage-2",
         "texte": "À fabriquer. Tu apportes de quoi, tu repars avec du pain, une toque, des sabots, une bague. Une seule règle : on ne remet rien à demain. Demain, j'ai déjà tout nettoyé.",
-        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Bonne nuit ! … Enfin, bon midi." }]
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Bonne nuit ! … Enfin, bon midi." }]
       },
       {
         "id": "suite",
-        "texte": "J'écoute.",
+        "texte": "Autre chose ?",
         "reponses": [
+          {
+            "texte": "Tu as une leçon pour moi ?",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "au-saut-du-lit", "etat": "jamais" },
+                { "type": "niveau", "min": 12 },
+                { "type": "classe", "classe": "levainqueur" }
+              ]
+            }
+          },
+          {
+            "texte": "Tu as une leçon pour moi ?",
+            "vers": "q1-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "au-saut-du-lit", "etat": "jamais" },
+                { "type": "classe", "classe": "levainqueur" },
+                { "type": "non", "condition": { "type": "niveau", "min": 12 } }
+              ]
+            }
+          },
+          {
+            "texte": "Tu trembles ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "se-lever-avec-les-poules", "etat": "jamais" },
+                { "type": "niveau", "min": 50 },
+                { "type": "classe", "classe": "levainqueur" },
+                { "type": "quete", "quete": "au-saut-du-lit", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tu trembles ?",
+            "vers": "q2-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "se-lever-avec-les-poules", "etat": "jamais" },
+                { "type": "classe", "classe": "levainqueur" },
+                { "type": "quete", "quete": "au-saut-du-lit", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 50 } }
+              ]
+            }
+          },
+          {
+            "texte": "Il y a quelqu'un, dans ce pot ?",
+            "vers": "q3-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "levain-vidi-vici", "etat": "jamais" },
+                { "type": "niveau", "min": 100 },
+                { "type": "classe", "classe": "levainqueur" },
+                { "type": "quete", "quete": "se-lever-avec-les-poules", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Il y a quelqu'un, dans ce pot ?",
+            "vers": "q3-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "levain-vidi-vici", "etat": "jamais" },
+                { "type": "classe", "classe": "levainqueur" },
+                { "type": "quete", "quete": "se-lever-avec-les-poules", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 100 } }
+              ]
+            }
+          },
+          {
+            "texte": "C'est quoi, cette liste, au mur ?",
+            "vers": "q4-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "long-comme-un-jour-sans-pain", "etat": "jamais" },
+                { "type": "niveau", "min": 150 },
+                { "type": "classe", "classe": "levainqueur" },
+                { "type": "quete", "quete": "levain-vidi-vici", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "C'est quoi, cette liste, au mur ?",
+            "vers": "q4-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "long-comme-un-jour-sans-pain", "etat": "jamais" },
+                { "type": "classe", "classe": "levainqueur" },
+                { "type": "quete", "quete": "levain-vidi-vici", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 150 } }
+              ]
+            }
+          },
+          {
+            "texte": "Tu voulais me parler ?",
+            "vers": "q5-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-grasse-matinee", "etat": "jamais" },
+                { "type": "niveau", "min": 200 },
+                { "type": "classe", "classe": "levainqueur" },
+                { "type": "quete", "quete": "long-comme-un-jour-sans-pain", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tu voulais me parler ?",
+            "vers": "q5-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-grasse-matinee", "etat": "jamais" },
+                { "type": "classe", "classe": "levainqueur" },
+                { "type": "quete", "quete": "long-comme-un-jour-sans-pain", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 200 } }
+              ]
+            }
+          },
+          {
+            "texte": "On remet ça, avant l'aube ?",
+            "actions": [{ "type": "duel", "pnj": "eva-lever" }],
+            "condition": { "type": "quete", "quete": "levain-vidi-vici", "etat": "faite" }
+          },
+          { "texte": "Je peux utiliser l'atelier ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          {
+            "texte": "(Tendre la lettre.)",
+            "condition": { "type": "objet", "objet": "lettre-a-la-corporation" },
+            "vers": "bavardage-1"
+          },
+          { "texte": "À quoi sert l'atelier ?", "vers": "bavardage-2" },
+          { "texte": "Bonne nuit ! … Enfin, bon midi." }
+        ]
+      },
+      {
+        "id": "q1-encours",
+        "texte": "(Elle regarde tes mains.) Pas assez de farine. Pose ta Fournée où l'ennemi vient, pas où il est. Et si je bâille, ce n'est pas moi.",
+        "reponses": [
+          { "texte": "Je peux utiliser l'atelier ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          {
+            "texte": "(Tendre la lettre.)",
+            "condition": { "type": "objet", "objet": "lettre-a-la-corporation" },
+            "vers": "bavardage-1"
+          },
+          { "texte": "À quoi sert l'atelier ?", "vers": "bavardage-2" },
+          { "texte": "Bonne nuit ! … Enfin, bon midi." }
+        ]
+      },
+      {
+        "id": "q2-encours",
+        "texte": "J'ai acheté deux réveils de plus. Ils se réveillent entre eux. (Elle bâille. Elle regarde partout, pour voir qui a fait ça.)",
+        "reponses": [
+          { "texte": "Je peux utiliser l'atelier ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          {
+            "texte": "(Tendre la lettre.)",
+            "condition": { "type": "objet", "objet": "lettre-a-la-corporation" },
+            "vers": "bavardage-1"
+          },
+          { "texte": "À quoi sert l'atelier ?", "vers": "bavardage-2" },
+          { "texte": "Bonne nuit ! … Enfin, bon midi." }
+        ]
+      },
+      {
+        "id": "q3-encours",
+        "texte": "(Elle parle au pot.) Une cuillère pour Germaine. Une cuillère pour moi. (Elle a des cernes jusqu'au tablier.) … Elle a dit : « Pff. »",
+        "reponses": [
+          { "texte": "Je peux utiliser l'atelier ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          {
+            "texte": "(Tendre la lettre.)",
+            "condition": { "type": "objet", "objet": "lettre-a-la-corporation" },
+            "vers": "bavardage-1"
+          },
+          { "texte": "À quoi sert l'atelier ?", "vers": "bavardage-2" },
+          { "texte": "Bonne nuit ! … Enfin, bon midi." }
+        ]
+      },
+      {
+        "id": "q4-encours",
+        "texte": "Ne leur dis pas que je n'en dors plus. (Elle réfléchit.) Dis-leur que c'était le four. … Non. Dis-leur que c'était moi.",
+        "reponses": [
+          {
+            "texte": "On remet ça, avant l'aube ?",
+            "actions": [{ "type": "duel", "pnj": "eva-lever" }],
+            "condition": { "type": "quete", "quete": "levain-vidi-vici", "etat": "faite" }
+          },
+          { "texte": "Je peux utiliser l'atelier ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          {
+            "texte": "(Tendre la lettre.)",
+            "condition": { "type": "objet", "objet": "lettre-a-la-corporation" },
+            "vers": "bavardage-1"
+          },
+          { "texte": "À quoi sert l'atelier ?", "vers": "bavardage-2" },
+          { "texte": "Bonne nuit ! … Enfin, bon midi." }
+        ]
+      },
+      {
+        "id": "q5-encours",
+        "texte": "Je m'entraîne. (Elle ferme un œil. Elle le rouvre.) … Quatre secondes. Hier, c'était trois.",
+        "reponses": [
+          {
+            "texte": "On remet ça, avant l'aube ?",
+            "actions": [{ "type": "duel", "pnj": "eva-lever" }],
+            "condition": { "type": "quete", "quete": "levain-vidi-vici", "etat": "faite" }
+          },
+          { "texte": "Je peux utiliser l'atelier ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          {
+            "texte": "(Tendre la lettre.)",
+            "condition": { "type": "objet", "objet": "lettre-a-la-corporation" },
+            "vers": "bavardage-1"
+          },
+          { "texte": "À quoi sert l'atelier ?", "vers": "bavardage-2" },
+          { "texte": "Bonne nuit ! … Enfin, bon midi." }
+        ]
+      },
+      {
+        "id": "q5-ensuite",
+        "texte": "Il est midi, et je viens de me lever ! (Elle le dit au voisin. Au chat. À une brouette.) Bon midi !",
+        "reponses": [
+          {
+            "texte": "On remet ça, avant l'aube ?",
+            "actions": [{ "type": "duel", "pnj": "eva-lever" }],
+            "condition": { "type": "quete", "quete": "levain-vidi-vici", "etat": "faite" }
+          },
+          { "texte": "Je peux utiliser l'atelier ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          {
+            "texte": "(Tendre la lettre.)",
+            "condition": { "type": "objet", "objet": "lettre-a-la-corporation" },
+            "vers": "bavardage-1"
+          },
+          { "texte": "À quoi sert l'atelier ?", "vers": "bavardage-2" },
+          { "texte": "Bonne nuit ! … Enfin, bon midi." }
+        ]
+      },
+      {
+        "id": "q4-ensuite",
+        "texte": "(Elle est assise. Elle se relève. Elle se rassied.) Ne fais pas attention. Je m'entraîne.",
+        "reponses": [
+          {
+            "texte": "Tu voulais me parler ?",
+            "vers": "q5-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-grasse-matinee", "etat": "jamais" },
+                { "type": "niveau", "min": 200 },
+                { "type": "classe", "classe": "levainqueur" },
+                { "type": "quete", "quete": "long-comme-un-jour-sans-pain", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tu voulais me parler ?",
+            "vers": "q5-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "la-grasse-matinee", "etat": "jamais" },
+                { "type": "classe", "classe": "levainqueur" },
+                { "type": "quete", "quete": "long-comme-un-jour-sans-pain", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 200 } }
+              ]
+            }
+          },
+          {
+            "texte": "On remet ça, avant l'aube ?",
+            "actions": [{ "type": "duel", "pnj": "eva-lever" }],
+            "condition": { "type": "quete", "quete": "levain-vidi-vici", "etat": "faite" }
+          },
+          { "texte": "Je peux utiliser l'atelier ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          {
+            "texte": "(Tendre la lettre.)",
+            "condition": { "type": "objet", "objet": "lettre-a-la-corporation" },
+            "vers": "bavardage-1"
+          },
+          { "texte": "À quoi sert l'atelier ?", "vers": "bavardage-2" },
+          { "texte": "Bonne nuit ! … Enfin, bon midi." }
+        ]
+      },
+      {
+        "id": "q3-ensuite",
+        "texte": "Germaine dort une nuit par semaine, maintenant. Je m'assieds à côté, et je ne regarde pas sous le couvercle. … Une fois. Deux.",
+        "reponses": [
+          {
+            "texte": "C'est quoi, cette liste, au mur ?",
+            "vers": "q4-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "long-comme-un-jour-sans-pain", "etat": "jamais" },
+                { "type": "niveau", "min": 150 },
+                { "type": "classe", "classe": "levainqueur" },
+                { "type": "quete", "quete": "levain-vidi-vici", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "C'est quoi, cette liste, au mur ?",
+            "vers": "q4-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "long-comme-un-jour-sans-pain", "etat": "jamais" },
+                { "type": "classe", "classe": "levainqueur" },
+                { "type": "quete", "quete": "levain-vidi-vici", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 150 } }
+              ]
+            }
+          },
+          {
+            "texte": "On remet ça, avant l'aube ?",
+            "actions": [{ "type": "duel", "pnj": "eva-lever" }],
+            "condition": { "type": "quete", "quete": "levain-vidi-vici", "etat": "faite" }
+          },
+          { "texte": "Je peux utiliser l'atelier ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          {
+            "texte": "(Tendre la lettre.)",
+            "condition": { "type": "objet", "objet": "lettre-a-la-corporation" },
+            "vers": "bavardage-1"
+          },
+          { "texte": "À quoi sert l'atelier ?", "vers": "bavardage-2" },
+          { "texte": "Bonne nuit ! … Enfin, bon midi." }
+        ]
+      },
+      {
+        "id": "q2-ensuite",
+        "texte": "Ton oreiller a beaucoup de succès. Le facteur est revenu trois fois. Il n'y avait pas de courrier.",
+        "reponses": [
+          {
+            "texte": "Il y a quelqu'un, dans ce pot ?",
+            "vers": "q3-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "levain-vidi-vici", "etat": "jamais" },
+                { "type": "niveau", "min": 100 },
+                { "type": "classe", "classe": "levainqueur" },
+                { "type": "quete", "quete": "se-lever-avec-les-poules", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Il y a quelqu'un, dans ce pot ?",
+            "vers": "q3-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "levain-vidi-vici", "etat": "jamais" },
+                { "type": "classe", "classe": "levainqueur" },
+                { "type": "quete", "quete": "se-lever-avec-les-poules", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 100 } }
+              ]
+            }
+          },
+          { "texte": "Je peux utiliser l'atelier ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          {
+            "texte": "(Tendre la lettre.)",
+            "condition": { "type": "objet", "objet": "lettre-a-la-corporation" },
+            "vers": "bavardage-1"
+          },
+          { "texte": "À quoi sert l'atelier ?", "vers": "bavardage-2" },
+          { "texte": "Bonne nuit ! … Enfin, bon midi." }
+        ]
+      },
+      {
+        "id": "q1-ensuite",
+        "texte": "Tu as les yeux gonflés. C'est bon signe : ça lève. (Chez les Levainqueurs, ça veut dire bonjour.)",
+        "reponses": [
+          {
+            "texte": "Tu trembles ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "se-lever-avec-les-poules", "etat": "jamais" },
+                { "type": "niveau", "min": 50 },
+                { "type": "classe", "classe": "levainqueur" },
+                { "type": "quete", "quete": "au-saut-du-lit", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Tu trembles ?",
+            "vers": "q2-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "se-lever-avec-les-poules", "etat": "jamais" },
+                { "type": "classe", "classe": "levainqueur" },
+                { "type": "quete", "quete": "au-saut-du-lit", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 50 } }
+              ]
+            }
+          },
+          { "texte": "Je peux utiliser l'atelier ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          {
+            "texte": "(Tendre la lettre.)",
+            "condition": { "type": "objet", "objet": "lettre-a-la-corporation" },
+            "vers": "bavardage-1"
+          },
+          { "texte": "À quoi sert l'atelier ?", "vers": "bavardage-2" },
+          { "texte": "Bonne nuit ! … Enfin, bon midi." }
+        ]
+      },
+      {
+        "id": "metier",
+        "texte": "Quelqu'un du métier ! Montre tes mains. (Elle les retourne.) Elles sont propres. Ça se corrige.",
+        "reponses": [
+          {
+            "texte": "Tu as une leçon pour moi ?",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "au-saut-du-lit", "etat": "jamais" },
+                { "type": "niveau", "min": 12 },
+                { "type": "classe", "classe": "levainqueur" }
+              ]
+            }
+          },
+          {
+            "texte": "Tu as une leçon pour moi ?",
+            "vers": "q1-trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "au-saut-du-lit", "etat": "jamais" },
+                { "type": "classe", "classe": "levainqueur" },
+                { "type": "non", "condition": { "type": "niveau", "min": 12 } }
+              ]
+            }
+          },
           { "texte": "Je peux utiliser l'atelier ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
           {
             "texte": "(Tendre la lettre.)",

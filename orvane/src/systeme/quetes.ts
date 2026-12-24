@@ -50,6 +50,8 @@ export function empechementQuete(compte: Compte, artisan: Artisan, q: QueteDef):
   const manque = q.prealables.find(c => !evaluer(c, compte, artisan));
   return manque ? expliquer(manque, compte, artisan) : null;
 }
+/** Toutes les quêtes qui peuvent être les siennes un jour : celles des autres métiers n'en sont pas. */
+export const quetesPour = (artisan: Artisan): QueteDef[] => D.tout.quetes.filter(q => (classeDeQuete(q) ?? artisan.classe) === artisan.classe);
 export const quetesProposees = (compte: Compte, artisan: Artisan, pnj?: string): QueteDef[] =>
   D.tout.quetes.filter(q => (!pnj || q.donneur === pnj) && !empechementQuete(compte, artisan, q)).sort(parImportance);
 

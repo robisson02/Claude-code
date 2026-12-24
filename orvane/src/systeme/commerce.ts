@@ -86,7 +86,7 @@ export function vendre(compte: Compte, artisan: Artisan, uid: string, n: number)
   if (!combien) return refus(QUANTITE_INVALIDE);
   if (inst.n < combien) return refus(`Tu n'en as que ${nombre(inst.n)}.`);
   const unite = prixDeRachat(inst);
-  if (!unite) return refus(defObjet(inst.ref)?.type === 'quete' ? 'Un objet de quête ne se vend pas.' : 'Personne ne veut acheter cet objet.');
+  if (!unite) { const def = defObjet(inst.ref); return refus(def?.type === 'quete' ? 'Un objet de quête ne se vend pas.' : def?.equipement?.qualite === 'metier' ? 'Le cadeau d\'un maître ne se vend pas.' : 'Personne ne veut acheter cet objet.'); }
   return grouper('vente', () => {
     const ble = unite * combien;
     sortir(artisan.sac, uid, combien);

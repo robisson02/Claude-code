@@ -6,7 +6,7 @@ import { stockage } from '../noyau/stockage';
 import { espaces } from '../noyau/textes';
 import { VERSION_SAUVEGARDE, type Artisan, type Compte, type EtatMonde, type OptionsJeu } from '../types/etat';
 import { nouveauCompte, optionsParDefaut } from './compte';
-import { BLE_MAX, BRIGADE_MAX, COMPTOIR, SERVICE_DU_SOIR } from './constantes';
+import { BLE_MAX, BRIGADE_MAX, COMPTOIR, NIVEAU_MAX, SERVICE_DU_SOIR } from './constantes';
 import type { CompteEtendu } from './etendu';
 import { defObjet, objet, ranger } from './objets';
 import { estObjet } from './outils';
@@ -77,8 +77,8 @@ export function lireAbime(texte: string): unknown {
 // ---------------------------------------------------------------------------------------------------------------------
 
 function reparerCompte(brut: Brut, note: (t: string) => void): Compte {
-  const neuf = nouveauCompte(), compte = brut as unknown as CompteEtendu, at: Atelier = { compte, note };
-  if ((lisible(brut.version) ?? 0) > VERSION_SAUVEGARDE) note('Cette sauvegarde vient d\'une version plus récente du jeu : ce que cette version ne connaît pas est laissé de côté.');
+  const neuf = nouveauCompte(), compte = brut as unknown as CompteEtendu, at: Atelier = { compte, note }, ecrite = lisible(brut.version) ?? 0;
+  if (ecrite > VERSION_SAUVEGARDE) note('Cette sauvegarde vient d\'une version plus récente du jeu : ce que cette version ne connaît pas est laissé de côté.');
   compte.version = VERSION_SAUVEGARDE;
   if (typeof brut.creeLe !== 'string') compte.creeLe = neuf.creeLe;
   nombres(table(brut, 'compteurs'));
@@ -89,6 +89,8 @@ function reparerCompte(brut: Brut, note: (t: string) => void): Compte {
   compte.artisans = artisans as unknown as Artisan[];
   if (!artisans.length && (lus.length || brut.artisans === undefined)) note('Aucun artisan n\'a pu être relu dans cette sauvegarde.');
   compte.artisans = artisans.map(a => reparerArtisan(at, a, ids));
+  // Avant la version 3, le chef-d'œuvre venait avec le niveau 200 : qui l'avait le garde
+  if (ecrite < 3) for (const a of compte.artisans) if (a.niveau >= NIVEAU_MAX) a.chefDoeuvre = true;
   brigadeSure(compte, brut);
 
   const reserve = table(brut, 'gardeManger');

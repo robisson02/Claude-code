@@ -235,5 +235,209 @@
       }
     ],
     "recompenses": { "xp": 52150, "ble": 1200, "objets": [{ "objet": "tarte-que-jamais", "n": 10 }], "titre": "Destinataire" }
+  },
+  {
+    "id": "au-saut-du-lit",
+    "nom": "Au saut du lit",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 12,
+    "donneur": "eva-lever",
+    "prealables": [{ "type": "classe", "classe": "levainqueur" }],
+    "resume": "Eva Lever donne ses leçons à deux heures du matin. Pour toi, elle veut bien faire une exception : tout de suite, et debout.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Faire éclater quatre Fournées en combat. Une Fournée cuit un tour avant d'éclater : pose-la sur le chemin de l'ennemi, entre lui et toi.",
+        "objectifs": [{ "type": "geste", "n": 4 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Revenir voir Eva Lever, rue de la Main-à-la-Pâte. Elle a entendu les quatre. Elle a compté.",
+        "objectifs": [{ "type": "parler", "pnj": "eva-lever" }],
+        "dialogue": "au-saut-du-lit.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Porter ta première miche à Mère Fournil, sur la Place du Marché-Conclu. Ne pas la goûter en route : ça se verrait.",
+        "objectifs": [{ "type": "rapporter", "objet": "miche-du-petit-matin", "n": 1, "a": "mere-fournil" }],
+        "dialogue": "au-saut-du-lit.e3"
+      }
+    ],
+    "recompenses": { "xp": 360, "ble": 22, "objets": [{ "objet": "reveille-mitron", "n": 1 }] }
+  },
+  {
+    "id": "se-lever-avec-les-poules",
+    "nom": "Se lever avec les poules",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 50,
+    "donneur": "eva-lever",
+    "prealables": [{ "type": "classe", "classe": "levainqueur" }, { "type": "quete", "quete": "au-saut-du-lit", "etat": "faite" }],
+    "resume": "Le réveil d'Eva Lever a sonné avec quatre minutes de retard. Elle en tremble encore. Aux Hauts-de-Cuisse, une crieuse réveille tout un pays : elle doit avoir un secret.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aux Hauts-de-Cuisse, trouver Coco Rico à la Poule-Position, et lui demander son secret. Plutôt avant cinq heures une.",
+        "objectifs": [{ "type": "parler", "pnj": "coco-rico" }],
+        "dialogue": "se-lever-avec-les-poules.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Prendre quatre plumes flambées aux Poules-ardentes des Hauts-de-Cuisse, puis les porter au Marchand de Sablés, au Caramel-Sérail. Surtout, ne pas s'asseoir en l'écoutant.",
+        "objectifs": [{ "type": "rapporter", "objet": "plume-flambee", "n": 4, "a": "marchand-de-sables" }],
+        "dialogue": "se-lever-avec-les-poules.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Rapporter l'oreiller à Eva Lever, rue de la Main-à-la-Pâte. À bout de bras, et sans bâiller.",
+        "objectifs": [{ "type": "rapporter", "objet": "oreiller-tiede", "n": 1, "a": "eva-lever" }],
+        "dialogue": "se-lever-avec-les-poules.e3"
+      }
+    ],
+    "recompenses": {
+      "xp": 9200,
+      "ble": 340,
+      "objets": [
+        { "objet": "bonnet-de-nuit-blanche", "n": 1 },
+        { "objet": "pyjama-de-travail", "n": 1 },
+        { "objet": "ceinture-de-peignoir", "n": 1 },
+        { "objet": "chaussons-aux-pommes", "n": 1 }
+      ]
+    }
+  },
+  {
+    "id": "levain-vidi-vici",
+    "nom": "Levain, vidi, vici",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 100,
+    "donneur": "eva-lever",
+    "prealables": [
+      { "type": "classe", "classe": "levainqueur" },
+      { "type": "quete", "quete": "se-lever-avec-les-poules", "etat": "faite" }
+    ],
+    "resume": "Germaine ne lève plus. Germaine, c'est le levain d'Eva Lever : trente et un ans, un pot à son nom, et faim toutes les quatre heures. Quelqu'un doit bien savoir ce qu'elle a.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Aux Gorges du Lardon, trouver Marie Nade à la Gorge-Déployée, et lui parler de Germaine. On dit qu'elle ne répond jamais le jour même.",
+        "objectifs": [{ "type": "parler", "pnj": "marie-nade" }],
+        "dialogue": "levain-vidi-vici.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Prendre cinq laines de glace aux Icebergers des Purénées, pour une couverture bien froide. Puis tout expliquer à Eva Lever. Doucement.",
+        "objectifs": [{ "type": "rapporter", "objet": "laine-de-glace", "n": 5, "a": "eva-lever" }],
+        "dialogue": "levain-vidi-vici.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Montrer à Eva Lever que l'atelier peut tenir une nuit sans elle. Elle pose ses Fournées comme elle respire : ne reste pas longtemps à la même place.",
+        "objectifs": [{ "type": "duel", "pnj": "eva-lever" }],
+        "dialogue": "levain-vidi-vici.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Retourne voir Eva Lever.",
+        "objectifs": [{ "type": "parler", "pnj": "eva-lever" }],
+        "dialogue": "levain-vidi-vici.e4"
+      }
+    ],
+    "recompenses": { "xp": 78000, "ble": 2250, "objets": [{ "objet": "la-pelle-du-devoir", "n": 1 }] }
+  },
+  {
+    "id": "long-comme-un-jour-sans-pain",
+    "nom": "Long comme un jour sans pain",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 150,
+    "donneur": "eva-lever",
+    "prealables": [
+      { "type": "classe", "classe": "levainqueur" },
+      { "type": "quete", "quete": "levain-vidi-vici", "etat": "faite" }
+    ],
+    "resume": "Une nuit, il y a trente et un ans, Eva Lever a dormi. Le lendemain, tout un quartier a passé un jour sans pain. Elle a gardé la liste.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Faire éclater huit Fournées en combat. Trois miches en retard de trente et un ans, ça se rattrape à feu très vif.",
+        "objectifs": [{ "type": "geste", "n": 8 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Prendre les trois miches chez Eva Lever. Elle les a emballées elle-même. Quatre fois.",
+        "objectifs": [{ "type": "parler", "pnj": "eva-lever" }],
+        "dialogue": "long-comme-un-jour-sans-pain.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Porter une miche à Harry Sa, au Grand Bouchon, sur la Nationale Sept-Épices. Il est en colère depuis très longtemps. Voilà peut-être pourquoi.",
+        "objectifs": [{ "type": "rapporter", "objet": "miche-en-retard", "n": 1, "a": "harry-sa" }],
+        "dialogue": "long-comme-un-jour-sans-pain.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Porter une miche à Michel Stroganoff, à Samarviande, dans la Steppe-Tartare. S'il court, courir à côté.",
+        "objectifs": [{ "type": "rapporter", "objet": "miche-en-retard", "n": 1, "a": "michel-stroganoff" }],
+        "dialogue": "long-comme-un-jour-sans-pain.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Porter la dernière miche à Frère Toque, dans la Grande Rue des Petits-Pains, au Mont-Saint-Miche. Il a fait vœu de silence il y a trente et un ans. Un mardi.",
+        "objectifs": [{ "type": "rapporter", "objet": "miche-en-retard", "n": 1, "a": "frere-toque" }],
+        "dialogue": "long-comme-un-jour-sans-pain.e5"
+      }
+    ],
+    "recompenses": {
+      "xp": 299800,
+      "ble": 7500,
+      "objets": [
+        { "objet": "couronne-doree-au-four", "n": 1 },
+        { "objet": "plastron-de-mie-sans-peur", "n": 1 },
+        { "objet": "ceinture-des-mie-lourds", "n": 1 },
+        { "objet": "bottes-de-sept-miches", "n": 1 }
+      ]
+    }
+  },
+  {
+    "id": "la-grasse-matinee",
+    "nom": "La grasse matinée",
+    "type": "classe",
+    "zone": "grand-etal",
+    "niveau": 200,
+    "donneur": "eva-lever",
+    "prealables": [
+      { "type": "classe", "classe": "levainqueur" },
+      { "type": "quete", "quete": "long-comme-un-jour-sans-pain", "etat": "faite" }
+    ],
+    "resume": "Eva Lever a dit : « Demain, c'est toi qui lèves. » Très vite, et en regardant ailleurs. Avant ça, il reste une leçon : la Grande Fournée.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Grand Fournil, trouver Mathusalevain, à la Mie-Temps. Il a mille ans, il est très dur, et il ne se raconte que trempé.",
+        "objectifs": [{ "type": "parler", "pnj": "mathusalevain" }],
+        "dialogue": "la-grasse-matinee.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Prendre cinq poudres de perlimpinpain aux Baguettes-magiques du Grand Fournil, puis rapporter le secret à Eva Lever. La poudre va lui plaire. Le secret, moins.",
+        "objectifs": [{ "type": "rapporter", "objet": "poudre-de-perlimpinpain", "n": 5, "a": "eva-lever" }],
+        "dialogue": "la-grasse-matinee.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Il est deux heures. Eva Lever t'attend, et cette fois, elle a allumé le grand four. Quand il s'ouvre, tout brûle autour d'elle : prends tes distances.",
+        "objectifs": [{ "type": "duel", "pnj": "eva-lever" }],
+        "dialogue": "la-grasse-matinee.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Retourne voir Eva Lever.",
+        "objectifs": [{ "type": "parler", "pnj": "eva-lever" }],
+        "dialogue": "la-grasse-matinee.e4"
+      }
+    ],
+    "recompenses": { "xp": 786300, "ble": 18250, "titre": "Bonne pâte" }
   }
 ]

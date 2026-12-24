@@ -11,6 +11,7 @@
     "types": "tsc --noEmit",
     "test": "vitest run",
     "monter": "tsx outils/monter-zones.ts",
+    "classe": "tsx outils/classe.ts",
     "valider": "tsx outils/valider-contenu.ts",
     "simuler": "tsx outils/simuler.ts",
     "courbes": "tsx outils/courbes.ts",
