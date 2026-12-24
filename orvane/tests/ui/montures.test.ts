@@ -16,7 +16,7 @@ const images = new Set(JSON.stringify(atlas).match(/"k:[a-z0-9-]+"/g)!.map(x => 
 describe('les compagnons du jeu', () => {
   it('ont tous leur taille et leur image à part', () => {
     const m = betes('mascotte').map(o => o.equipement!.mascotte!.dessin), b = betes('monture').map(o => o.equipement!.monture!.dessin);
-    expect(m.length).toBe(17); expect(b.length).toBe(10);
+    expect(m.length).toBe(28); expect(b.length).toBe(16);
     expect(m.filter(d => !(d in MASCOTTES))).toEqual([]); expect(b.filter(d => !(d in MONTURES))).toEqual([]);
     expect([...m, ...b].filter(d => !images.has(d))).toEqual([]);
     // et rien de trop dans les tables
@@ -25,7 +25,7 @@ describe('les compagnons du jeu', () => {
 
   it('une mascotte reste petite, une monture porte son artisan', () => {
     for (const h of Object.values(MASCOTTES)) { expect(h).toBeGreaterThan(25); expect(h).toBeLessThan(50); }
-    for (const { hauteur, selle } of Object.values(MONTURES)) { const siege = hauteur * (1 - selle.y); expect(siege).toBeGreaterThan(20); expect(siege).toBeLessThan(72); }
+    for (const { hauteur, selle } of Object.values(MONTURES)) { const siege = hauteur * (1 - selle.y); expect(siege).toBeGreaterThan(20); expect(siege).toBeLessThan(90); }
   });
 
   it('la ligne d\'une selle va d\'un bord à l\'autre, et on s\'assied dessus, pas dessous', () => {
@@ -50,6 +50,15 @@ describe('la place d\'une mascotte', () => {
     for (const [x, y] of p) { expect(Math.hypot(x, y)).toBeGreaterThan(0.3); expect(Math.hypot(x, y)).toBeLessThan(1); }
   });
   it('une bête se regarde de face', () => { expect((['SO', 'SE', 'NE', 'NO'] as Direction[]).map(deFace)).toEqual(['SO', 'SE', 'SE', 'SO']); });
+});
+
+describe('une bête qu\'on nourrit', () => {
+  it('grandit à l\'écran : la mascotte franchement, la monture un peu', () => {
+    const vue = (repas: number) => cortege([{ equipement: { mascotte: { uid: 'm', ref: 'poussin-d-etoile', n: 1, repas }, monture: { uid: 'n', ref: 'cerf-ise', n: 1, repas } } }]).suite[0]!.tailles;
+    const [petite, , , , adulte] = [0, 5, 9, 14, 20].map(vue) as [ReturnType<typeof vue>, unknown, unknown, unknown, ReturnType<typeof vue>];
+    expect(adulte.mascotte / petite.mascotte).toBeGreaterThan(1.25); expect(adulte.monture / petite.monture).toBeGreaterThan(1.08); expect(adulte.monture).toBeLessThan(1.1);
+    expect(vue(1)).toEqual(petite); expect(vue(2).mascotte).toBeGreaterThan(petite.mascotte);
+  });
 });
 
 describe('la brigade en route', () => {

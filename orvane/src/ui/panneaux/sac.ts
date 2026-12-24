@@ -92,7 +92,7 @@ definirPanneau({
 const SORTES: Partial<Record<Rayon, { id: string; texte: string; garde: (r: ReturnType<typeof rangees>[number]) => boolean }[]>> = {
   ressources: [
     { id: 'recolte', texte: 'Récoltes', garde: r => r.def.sousType === 'recolte' }, { id: 'monstre', texte: 'Sur les monstres', garde: r => r.def.sousType === 'monstre' || r.def.sousType === 'boss' },
-    { id: 'fabrication', texte: 'Fabrications', garde: r => r.def.sousType === 'fabrication' }, { id: 'divers', texte: 'Divers', garde: r => r.def.type === 'divers' }
+    { id: 'fabrication', texte: 'Fabrications', garde: r => r.def.sousType === 'fabrication' }, { id: 'friandise', texte: 'Friandises', garde: r => !!r.def.repas }, { id: 'divers', texte: 'Divers', garde: r => r.def.type === 'divers' }
   ],
   consommables: [
     { id: 'manger', texte: 'À manger', garde: r => r.def.type === 'consommable' }, { id: 'epice', texte: 'Épices', garde: r => r.def.type === 'epice' }, { id: 'cle', texte: 'Clés', garde: r => r.def.type === 'cle' }

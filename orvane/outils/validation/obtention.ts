@@ -126,11 +126,28 @@ export function exigerObjet(x: Contexte, o: Obtention, objet: string, niveau: nu
   } else if (n > niveau) x.r.faute('obtention', l, `${quoi} demande « ${e.def.nom} » au niveau ${niveau}, mais on ne l'a qu'au niveau ${n} (${o.dit(objet)})`, `Demande autre chose, passe au niveau ${n}, ou ajoute une source plus tôt.`);
 }
 
+/** Chaque bête doit trouver à manger au niveau où on l'emmène. */
+function elevage({ c, r }: Contexte, o: Obtention): void {
+  const objets = [...c.objets.values()].flatMap(e => (e.sain ? [e] : [])), plats = objets.filter(e => e.def.repas);
+  if (plats.length) for (const e of objets) if (e.def.equipement?.mascotte || e.def.equipement?.monture) {
+    const n = Math.min(...plats.filter(p => p.def.repas!.jusqua >= e.def.niveau).map(p => o.niveau(p.id)), Infinity);
+    if (n > e.def.niveau + 5) r.avertir('obtention', e.lieu, n === Infinity ? 'aucune friandise ne lui convient' : `sa première friandise ne s'obtient qu'au niveau ${n}`, 'Ajoute une friandise à docs/elevage.json.');
+  }
+}
+/** Un métier d'artisanat s'apprend dès le niveau 1 : il lui faut une recette de débutant. */
+function debuts({ c, r }: Contexte): void {
+  if (!c.ordre.length || c.ordre.some(z => !c.zones.has(z.id))) return;
+  for (const m of c.metiers.values()) if (m.sain && m.def.genre === 'artisanat' && ![...c.recettes.values()].some(q => q.sain && q.def.metier === m.id && q.def.niveau === 1)) {
+    r.faute('recette', m.lieu, `aucune recette de niveau 1 : on ne peut pas débuter comme ${m.def.nom}`, 'Ajoute une recette de débutant à donnees/communs/recettes.json.');
+  }
+}
+
 export function verifierObtention(x: Contexte, o: Obtention): void {
   const { c, r } = x;
   for (const q of c.recettes.values()) if (q.sain) q.def.ingredients.forEach((i, k) => exigerObjet(x, o, i.objet, q.def.niveau, champ(q.lieu, `ingredients[${k}]`), 'la recette'));
   for (const d of c.donjons.values()) if (d.sain) exigerObjet(x, o, d.def.cle, d.def.niveau, champ(d.lieu, 'cle'), 'le donjon');
 
+  elevage(x, o); debuts(x);
   const servis = new Set<string>();
   for (const q of c.recettes.values()) if (q.sain) for (const i of q.def.ingredients) servis.add(i.objet);
   for (const q of c.quetes.values()) if (q.sain) for (const e of q.def.etapes) for (const b of e.objectifs) if ((b.type === 'rapporter' || b.type === 'fabriquer') && b.objet) servis.add(b.objet);
@@ -140,7 +157,7 @@ export function verifierObtention(x: Contexte, o: Obtention): void {
   for (const e of c.objets.values()) if (e.sain) {
     const incomplet = e.zone === 'communs' && !x.strict && c.ordre.some(z => !c.zones.has(z.id));
     if (o.niveau(e.id) === Infinity && !incomplet) r.avertir('obtention', e.lieu, 'personne ne peut l\'obtenir', 'Ajoute-le à un butin, une recette, une boutique ou une récompense ; sinon, retire-le.');
-    if (e.def.type === 'ressource' && !servis.has(e.id) && !incomplet) r.avertir('obtention', e.lieu, 'cette ressource ne sert à rien', 'Emploie-la dans une recette ou une quête.');
+    if (e.def.type === 'ressource' && !e.def.repas && !servis.has(e.id) && !incomplet) r.avertir('obtention', e.lieu, 'cette ressource ne sert à rien', 'Emploie-la dans une recette ou une quête.');
     const n = o.niveau(e.id);
     if (e.zone !== 'communs' && n !== Infinity && e.def.type !== 'quete' && n > e.def.niveau + 5) r.avertir('obtention', e.lieu, `objet de niveau ${e.def.niveau}, qu'on n'obtient qu'au niveau ${n} (${o.dit(e.id)})`, 'Rapproche les deux niveaux.');
   }

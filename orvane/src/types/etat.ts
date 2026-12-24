@@ -16,6 +16,8 @@ export interface InstanceObjet {
   stats?: Partial<Record<CaracObjet, number>>;
   /** Épices d'Assaisonnement appliquées. */
   epices?: { carac: CaracObjet; valeur: number }[];
+  /** Mascottes et montures : les friandises déjà mangées (src/systeme/elevage.ts). */
+  repas?: number;
   nouveau?: boolean;
 }
 

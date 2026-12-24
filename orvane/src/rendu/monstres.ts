@@ -38,20 +38,21 @@ export function apparenceRenfort(nom: string, dessin: string | null, taille = 1)
   const propre = dessin && imageCreature(dessin), r = RENFORTS[nom];
   return apparenceCreature(null, propre ? dessin : r?.[0] ?? 'four-pain', propre ? taille : r?.[1] ?? 0.62);
 }
-/** Montures et mascottes ont leurs deux petits atlas (k:…) : on ne charge pas tout un pays pour un poussin. */
+/** Montures et mascottes ont leurs petits atlas (k:…) : on ne charge pas tout un pays pour un poussin. */
 const compagnon = (dessin: string): Image | undefined => image(`k:${dessin}`) ?? imageCreature(dessin);
-export function apparenceMonture(dessin: string): Apparence | null {
+/** `taille` : une bête bien nourrie grandit (scenes/compagnons.ts). */
+export function apparenceMonture(dessin: string, taille = 1): Apparence | null {
   const im = compagnon(dessin), m = MONTURES[dessin] ?? MONTURE_ORDINAIRE;
-  return im ? { avant: im, hauteur: m.hauteur, selle: m.selle, vif: m.vif ?? 1, flotte: m.flotte, roule: m.roule } : null;
+  return im ? { avant: im, hauteur: m.hauteur * taille, selle: m.selle, vif: m.vif ?? 1, flotte: m.flotte, roule: m.roule } : null;
 }
 /** La barque que chacun prend là où l'on navigue : la proue vers nous, ou vers le large. */
 export function apparenceNef(): Apparence | null {
   const avant = compagnon(NEF.dessin), arriere = compagnon(`${NEF.dessin}-dos`);
   return avant ? { avant, ...(arriere ? { arriere, dosVers: 'NE' as const } : {}), hauteur: NEF.hauteur, selle: NEF.selle, vogue: NEF.vogue } : null;
 }
-export function apparenceMascotte(dessin: string): Apparence | null {
+export function apparenceMascotte(dessin: string, taille = 1): Apparence | null {
   const im = compagnon(dessin);
-  return im ? { avant: im, hauteur: MASCOTTES[dessin] ?? TAILLE_MASCOTTE, vif: 1.25 } : null;
+  return im ? { avant: im, hauteur: (MASCOTTES[dessin] ?? TAILLE_MASCOTTE) * taille, vif: 1.25 } : null;
 }
 export const chargerCompagnons = (scene: Scene, dessins: readonly string[]): Promise<void> => chargerAtlas(scene, [...new Set(dessins.flatMap(d => { const i = compagnon(d); return i ? atlasDe(i.nom) ?? [] : []; }))]);
 

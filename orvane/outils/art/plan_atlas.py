@@ -5,10 +5,10 @@
 
 Atlas fixes : icônes d'objets (i:…), sorts par classe (s:…), icônes d'interface (u:…), effets (fx-…), chapeaux (h:…) et ustensiles (o:…).
 Atlas de zones, d'après docs/casting/ : c-<zone> (créatures, boss, habitants dessinés) et d-<zone> (décors, récoltes) ; « commis » : les sbires des Enseignes et les voyageurs.
-« mascottes » et « montures » (k:…) : les compagnons des artisans, à part, pour ne pas charger tout un pays avec un poussin.
+« mascottes », « montures », « elevage » et « elevage-montures » (k:…) : les compagnons des artisans, à part, pour ne pas charger tout un pays avec un poussin.
 Un décor pas encore peint est remplacé par un composé (composer.py, images déjà peintes assemblées), sinon par son cousin teinté (cousins.py).
 """
-import glob, json, os
+import glob, json, os, re, unicodedata
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(os.path.dirname(ICI)); IMAGES = os.path.join(RACINE, "art", "images")
 CLASSES = ["levainqueur", "patissorcier", "bouchevalier", "pateladin", "fromagicien", "merlanceur", "traitreur", "legumancien"]
 MONSTRE = ["griffes", "morsure", "charge", "jet", "crachat", "cri", "venin", "racines", "carapace", "soin", "renfort", "regard", "queue", "etincelle", "bond", "gel"]
@@ -21,6 +21,12 @@ def fichiers(genre):
 def decor(ident):
     """Où prendre un décor : peint, sinon composé, sinon cousin."""
     return next((f"{d}/{ident}" for d in ("decors", "composes") if existe(f"{d}/{ident}")), f"cousins/{ident}")
+
+
+def slug(nom):
+    """L'identifiant d'un nom, comme outils/validation/forme.ts."""
+    sans = "".join(c for c in unicodedata.normalize("NFD", nom.lower().replace("œ", "oe").replace("æ", "ae")) if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", "-", sans).strip("-")
 
 
 def existe(source):
@@ -40,7 +46,7 @@ def fixes():
     h = fichiers("habits")
     plan["habits"] = {"max": 2048, "qualite": 88, "images": [{"nom": ("h:" if n.endswith(("-avant", "-arriere")) else "o:") + n, "source": f"habits/{n}", "haut": 215 if n.endswith(("-avant", "-arriere")) else 330} for n in h]}
     m, b = fichiers("monstres"), fichiers("boss")
-    lot = [{"nom": f"p:{n}", "source": f"monstres/{n}", "cote": 112} for n in m] + [{"nom": f"p:{n}", "source": f"boss/{n}", "cote": 160} for n in b if n not in m]
+    lot = [{"nom": f"p:{n}", "source": f"monstres/{n}", "cote": 112} for n in m] + [{"nom": f"p:{n}", "source": f"boss/{n}", "cote": 160} for n in b if n not in m] + [{"nom": f"p:{n}", "source": f"betes/{n}", "cote": 112} for n in fichiers("betes")]
     for i in range(0, len(lot), 210):
         plan[f"portraits-{i // 210 + 1}"] = {"max": 2048, "qualite": 84, "images": lot[i:i + 210]}
     return plan
@@ -56,8 +62,10 @@ for f in glob.glob(os.path.join(RACINE, "art", "listes", "*.json")):
 
 
 def compagnons(castings):
-    """Les 27 compagnons, à la taille où l'on les voit au pied (ou sous la selle) d'un artisan : src/rendu/montures.ts."""
-    plan = {"mascottes": {"max": 2048, "qualite": 86, "images": []}, "montures": {"max": 2048, "qualite": 86, "images": []}}
+    """Les 27 compagnons des pays et les 17 bêtes de l'Éleveur (betes.py), à la taille où l'on les voit au pied (ou sous la selle) d'un artisan : src/rendu/montures.ts."""
+    plan = {n: {"max": 2048, "qualite": 86, "images": []} for n in ("mascottes", "montures", "elevage", "elevage-montures")}
+    for b in json.load(open(os.path.join(RACINE, "docs", "elevage.json"), encoding="utf-8"))["betes"]:
+        n = slug(b["nom"]); plan["elevage-montures" if b["genre"] == "monture" else "elevage"]["images"].append({"nom": f"k:{n}", "source": f"betes/{n}", "haut": 330 if b["genre"] == "monture" else 150})
     for z, d in castings.items():
         k = d.get("compagnon") if z[0] != "_" else None
         if k: plan["montures" if k.get("genre") == "monture" else "mascottes"]["images"].append({"nom": f"k:{k['id']}", "source": f"monstres/{k['id']}", "haut": 330 if k.get("genre") == "monture" else 150})

@@ -1,0 +1,321 @@
+[
+  {
+    "id": "recette.crouton-de-recompense",
+    "metier": "eleveur",
+    "niveau": 1,
+    "objet": "crouton-de-recompense",
+    "quantite": 2,
+    "ingredients": [{ "objet": "avoine-folle", "n": 3 }, { "objet": "sel-gris", "n": 1 }],
+    "xp": 11
+  },
+  {
+    "id": "recette.croquette-monsieur",
+    "metier": "eleveur",
+    "niveau": 20,
+    "objet": "croquette-monsieur",
+    "quantite": 2,
+    "ingredients": [{ "objet": "orge-perlee", "n": 3 }, { "objet": "patee-maison", "n": 1 }],
+    "xp": 30
+  },
+  {
+    "id": "recette.os-a-moelleux",
+    "metier": "eleveur",
+    "niveau": 40,
+    "objet": "os-a-moelleux",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "orge-perlee", "n": 4 },
+      { "objet": "ecrevisse-a-reculons", "n": 2 },
+      { "objet": "patee-maison", "n": 1 }
+    ],
+    "xp": 60
+  },
+  {
+    "id": "recette.patee-en-croute",
+    "metier": "eleveur",
+    "niveau": 60,
+    "objet": "patee-en-croute",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "seigle-grincheux", "n": 3 },
+      { "objet": "truite-lustree", "n": 1 },
+      { "objet": "patee-maison", "n": 1 }
+    ],
+    "xp": 84
+  },
+  {
+    "id": "recette.sucre-d-ogre",
+    "metier": "eleveur",
+    "niveau": 80,
+    "objet": "sucre-d-ogre",
+    "quantite": 2,
+    "ingredients": [{ "objet": "orge-perlee", "n": 5 }, { "objet": "seigle-grincheux", "n": 2 }],
+    "xp": 90
+  },
+  {
+    "id": "recette.sardine-a-l-huile-de-coude",
+    "metier": "eleveur",
+    "niveau": 100,
+    "objet": "sardine-a-l-huile-de-coude",
+    "quantite": 2,
+    "ingredients": [{ "objet": "carpe-bavarde", "n": 2 }, { "objet": "epeautre-tetu", "n": 2 }],
+    "xp": 110
+  },
+  {
+    "id": "recette.carotte-sans-baton",
+    "metier": "eleveur",
+    "niveau": 120,
+    "objet": "carotte-sans-baton",
+    "quantite": 2,
+    "ingredients": [{ "objet": "epeautre-tetu", "n": 3 }, { "objet": "cepe-chapeaute", "n": 2 }],
+    "xp": 130
+  },
+  {
+    "id": "recette.miettamorphose",
+    "metier": "eleveur",
+    "niveau": 140,
+    "objet": "miettamorphose",
+    "quantite": 2,
+    "ingredients": [{ "objet": "mais-a-tresses", "n": 3 }, { "objet": "poivre-rose", "n": 1 }],
+    "xp": 150
+  },
+  {
+    "id": "recette.gamelle-trois-etoiles",
+    "metier": "eleveur",
+    "niveau": 160,
+    "objet": "gamelle-trois-etoiles",
+    "quantite": 2,
+    "ingredients": [{ "objet": "mais-a-tresses", "n": 3 }, { "objet": "homard-bleu", "n": 2 }],
+    "xp": 170
+  },
+  {
+    "id": "recette.gueuleton-royal",
+    "metier": "eleveur",
+    "niveau": 180,
+    "objet": "gueuleton-royal",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "millet-des-mille-nuits", "n": 2 },
+      { "objet": "esturgeon-de-minuit", "n": 1 },
+      { "objet": "safran-des-cretes", "n": 1 }
+    ],
+    "xp": 228
+  },
+  {
+    "id": "recette.poussin-sable",
+    "metier": "eleveur",
+    "niveau": 10,
+    "objet": "poussin-sable",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "patee-maison", "n": 3 },
+      { "objet": "avoine-folle", "n": 8 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 24
+  },
+  {
+    "id": "recette.chat-colat",
+    "metier": "eleveur",
+    "niveau": 30,
+    "objet": "chat-colat",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "croquette-monsieur", "n": 4 },
+      { "objet": "ecrevisse-a-reculons", "n": 5 },
+      { "objet": "chainette-de-fer-blanc", "n": 2 }
+    ],
+    "xp": 48
+  },
+  {
+    "id": "recette.ane-anis",
+    "metier": "eleveur",
+    "niveau": 40,
+    "objet": "ane-anis",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "croquette-monsieur", "n": 5 },
+      { "objet": "thym-du-talus", "n": 8 },
+      { "objet": "toile-a-torchon", "n": 2 }
+    ],
+    "xp": 60
+  },
+  {
+    "id": "recette.souricotta",
+    "metier": "eleveur",
+    "niveau": 46,
+    "objet": "souricotta",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "os-a-moelleux", "n": 4 },
+      { "objet": "orge-perlee", "n": 7 },
+      { "objet": "ficelle-de-cuisine", "n": 5 }
+    ],
+    "xp": 67
+  },
+  {
+    "id": "recette.lapain-d-epices",
+    "metier": "eleveur",
+    "niveau": 58,
+    "objet": "lapain-d-epices",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "os-a-moelleux", "n": 3 },
+      { "objet": "laurier-sauce", "n": 4 },
+      { "objet": "seigle-grincheux", "n": 4 }
+    ],
+    "xp": 82
+  },
+  {
+    "id": "recette.chou-ette",
+    "metier": "eleveur",
+    "niveau": 68,
+    "objet": "chou-ette",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "patee-en-croute", "n": 3 },
+      { "objet": "laurier-sauce", "n": 4 },
+      { "objet": "liege-rieur", "n": 3 }
+    ],
+    "xp": 94
+  },
+  {
+    "id": "recette.geai-nievre",
+    "metier": "eleveur",
+    "niveau": 88,
+    "objet": "geai-nievre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "patee-en-croute", "n": 4 },
+      { "objet": "seigle-grincheux", "n": 5 },
+      { "objet": "liege-rieur", "n": 5 }
+    ],
+    "xp": 118
+  },
+  {
+    "id": "recette.cheval-de-trevise",
+    "metier": "eleveur",
+    "niveau": 95,
+    "objet": "cheval-de-trevise",
+    "quantite": 1,
+    "ingredients": [{ "objet": "sucre-d-ogre", "n": 4 }, { "objet": "epeautre-tetu", "n": 4 }, { "objet": "toile-ciree", "n": 1 }],
+    "xp": 126
+  },
+  {
+    "id": "recette.labradore",
+    "metier": "eleveur",
+    "niveau": 108,
+    "objet": "labradore",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "sardine-a-l-huile-de-coude", "n": 3 },
+      { "objet": "cepe-chapeaute", "n": 3 },
+      { "objet": "feuille-d-etain", "n": 1 }
+    ],
+    "xp": 142
+  },
+  {
+    "id": "recette.chamoka",
+    "metier": "eleveur",
+    "niveau": 118,
+    "objet": "chamoka",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "sucre-d-ogre", "n": 5 },
+      { "objet": "ecorce-de-cannelle", "n": 4 },
+      { "objet": "toile-ciree", "n": 2 }
+    ],
+    "xp": 154
+  },
+  {
+    "id": "recette.porc-epice",
+    "metier": "eleveur",
+    "niveau": 124,
+    "objet": "porc-epice",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "carotte-sans-baton", "n": 3 },
+      { "objet": "ecorce-de-cannelle", "n": 4 },
+      { "objet": "laurier-sauce", "n": 4 }
+    ],
+    "xp": 161
+  },
+  {
+    "id": "recette.escargot-de-bourgogne",
+    "metier": "eleveur",
+    "niveau": 132,
+    "objet": "escargot-de-bourgogne",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "carotte-sans-baton", "n": 4 },
+      { "objet": "persil-frise", "n": 12 },
+      { "objet": "semelle-de-liege", "n": 2 }
+    ],
+    "xp": 170
+  },
+  {
+    "id": "recette.salamenthe",
+    "metier": "eleveur",
+    "niveau": 142,
+    "objet": "salamenthe",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "miettamorphose", "n": 3 },
+      { "objet": "poivre-rose", "n": 3 },
+      { "objet": "thym-du-talus", "n": 10 }
+    ],
+    "xp": 182
+  },
+  {
+    "id": "recette.elephant-de-porcelaine",
+    "metier": "eleveur",
+    "niveau": 152,
+    "objet": "elephant-de-porcelaine",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "miettamorphose", "n": 5 },
+      { "objet": "mais-a-tresses", "n": 4 },
+      { "objet": "caramel-a-sertir", "n": 1 }
+    ],
+    "xp": 194
+  },
+  {
+    "id": "recette.merle-ingue",
+    "metier": "eleveur",
+    "niveau": 164,
+    "objet": "merle-ingue",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "gamelle-trois-etoiles", "n": 3 },
+      { "objet": "sucre-de-roche", "n": 4 },
+      { "objet": "mais-a-tresses", "n": 4 }
+    ],
+    "xp": 209
+  },
+  {
+    "id": "recette.fennec-plus-ultra",
+    "metier": "eleveur",
+    "niveau": 182,
+    "objet": "fennec-plus-ultra",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "gueuleton-royal", "n": 3 },
+      { "objet": "esturgeon-de-minuit", "n": 3 },
+      { "objet": "vanille-noire", "n": 3 }
+    ],
+    "xp": 230
+  },
+  {
+    "id": "recette.cygnature",
+    "metier": "eleveur",
+    "niveau": 192,
+    "objet": "cygnature",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "gueuleton-royal", "n": 4 },
+      { "objet": "millet-des-mille-nuits", "n": 4 },
+      { "objet": "plaque-de-cuivre", "n": 1 }
+    ],
+    "xp": 242
+  }
+]

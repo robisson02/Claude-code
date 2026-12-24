@@ -17,6 +17,7 @@ import { choisir, confirmer } from '../base/boites';
 import { NOMS_GENRES, NOMS_PLACES, iconeCarac, nomCarac, nomDeClasse, sensCarac, signe, texteAiguisage, texteStat, triees, unite, type Stats } from './artisan/mots';
 import { changement, effetConso, genreObjet, limiteEnCombat, ouTrouver, placeActuelle, placeVisee, placesDe, sertA } from './artisan/objets';
 import { blocPanoplie } from './artisan/panoplie';
+import { blocFriandise, blocRepas, donnerABete } from './artisan/repas';
 import { aLEtabli, aPayer, compter, dire, etatDe, retexter } from './artisan/pieces';
 
 /** `uid` : un exemplaire à soi ; `ref` : la fiche générale. `contexte.boutique` : le marchand ouvert, à qui l'on peut vendre. */
@@ -43,7 +44,7 @@ definirPanneau<Props>({
     if (!ref || (c.props.uid && !t && !c.props.ref)) { requestAnimationFrame(c.fermer); return; }
     const def = systeme.objet(ref), eq = def.equipement, inst = t?.inst;
     c.titre(fr(def.nom));
-    ajouter(c.corps, [tete(def, inst, a, t?.lieu), eq ? equipement(c, e, a, def, t) : consommable(a, def), prixEtBesoins(a, def, t, e.place), eq?.panoplie ? blocPanoplie(a, eq.panoplie) : null, pistes(def, a, e, c)]);
+    ajouter(c.corps, [tete(def, inst, a, t?.lieu), eq ? equipement(c, e, a, def, t) : consommable(a, def), systeme.estBete(def) ? blocRepas(c, a, def, t?.lieu === 'reserve' ? undefined : inst) : def.repas ? blocFriandise(def) : null, prixEtBesoins(a, def, t, e.place), eq?.panoplie ? blocPanoplie(a, eq.panoplie) : null, pistes(def, a, e, c)]);
     actions(c, e, a, def, t);
   }
 });
@@ -65,7 +66,7 @@ function tete(def: ObjetDef, inst: InstanceObjet | undefined, a: Artisan, lieu: 
 function equipement(c: Contexte<Props>, e: Etat, a: Artisan, def: ObjetDef, t: Trouve | null): HTMLElement[] {
   const eq = def.equipement!, inst = t?.inst, places = placesDe(def), place = placeVisee(a, def, e.place), porte = t?.lieu === 'porte';
   const autre = place && !porte ? a.equipement[place] : undefined, stats: Stats = inst ? systeme.statsObjet(inst) : {}, contre: Stats = autre ? systeme.statsObjet(autre) : {};
-  const epices = new Map((inst?.epices ?? []).map(x => [x.carac, x.valeur])), l: HTMLElement[] = [];
+  const epices = new Map((inst?.epices ?? []).map(x => [x.carac, x.valeur])), repas: Stats = inst && systeme.estBete(def) ? systeme.croissance(inst).gain : {}, l: HTMLElement[] = [];
   if (inst && Object.values(eq.stats).some(p => p && p[0] !== p[1])) {
     const q = Math.round(systeme.qualiteJet(inst) * 100);
     l.push(h('div.jet', null, h('span', null, 'Qualité du jet'), jauge(q, 100, { texte: `${q} %` })));
@@ -80,10 +81,10 @@ function equipement(c: Contexte<Props>, e: Etat, a: Artisan, def: ObjetDef, t: T
   // Ligne à ligne : la valeur, sa place entre le plus bas et le plus haut, l'écart avec l'objet porté
   const plages = eq.stats, toutes = new Set<CaracObjet>([...Object.keys(plages), ...epices.keys(), ...(autre ? Object.keys(contre) : [])] as CaracObjet[]);
   const lignes = triees(Object.fromEntries([...toutes].map(x => [x, 1])) as Stats).map(([x]) => {
-    const p = plages[x], v = stats[x] ?? 0, u = unite(x), epice = epices.get(x), d = v - (contre[x] ?? 0), absente = !p && !epice;
+    const p = plages[x], v = stats[x] ?? 0, u = unite(x), epice = epices.get(x), mange = repas[x], d = v - (contre[x] ?? 0), absente = !p && !epice;
     return h(`div.stat${absente ? '.stat--absente' : ''}`, { title: fr(sensCarac(x)) }, iconeCarac(x, 24),
-      h('span.stat__nom', null, nomCarac(x), inst && p && p[0] !== p[1] ? h('span.stat__plage', null, p[0], h('span.stat__regle', { 'aria-hidden': 'true' }, h('i', { style: { width: `${Math.max(0, Math.min(100, 100 * ((v - (epice ?? 0)) - p[0]) / (p[1] - p[0])))}%` } })), p[1]) : null),
-      h('span.stat__valeur', null, absente ? '–' : inst ? signe(v, u) : p![0] === p![1] ? signe(p![0], u) : `${nombre(p![0])} à ${nombre(p![1])}${u}`, epice ? h('small', { title: 'grâce aux épices' }, ` (${signe(epice)})`) : null),
+      h('span.stat__nom', null, nomCarac(x), inst && p && p[0] !== p[1] ? h('span.stat__plage', null, p[0], h('span.stat__regle', { 'aria-hidden': 'true' }, h('i', { style: { width: `${Math.max(0, Math.min(100, 100 * (v - (epice ?? 0) - (mange ?? 0) - p[0]) / (p[1] - p[0])))}%` } })), p[1]) : null),
+      h('span.stat__valeur', null, absente ? '–' : inst ? signe(v, u) : p![0] === p![1] ? signe(p![0], u) : `${nombre(p![0])} à ${nombre(p![1])}${u}`, epice ? h('small', { title: 'grâce aux épices' }, ` (${signe(epice)})`) : null, mange ? h('small', { title: 'grâce à ses repas' }, ` (${signe(mange, u)})`) : null),
       inst && !porte ? h('span.stat__ecart', { 'aria-label': d ? `écart ${signe(d, u)}` : 'pareil' }, ecart(d, u) ?? '=') : null);
   });
   if (lignes.length) l.push(h(`div.stats${inst && !porte ? '' : '.stats--simple'}`, null, lignes));
@@ -187,6 +188,7 @@ function actions(c: Contexte<Props>, e: Etat, a: Artisan, def: ObjetDef, t: Trou
   }
   if (def.consommable && def.consommable.usage !== 'combat') c.pied.append(bouton('Utiliser', { genre: prend ? 'cuivre' : 'principal', cle: 'utiliser', clic: () => { if (dire(systeme.utiliserObjet(compte, a, inst.uid))) message(fr(`${def.nom} : c’est avalé.`), 'succes'); } }));
   if (objetDeCombat(def.id)) fines.push(bouton('Placer dans la barre', { genre: 'discret', petit: true, cle: 'barre', clic: () => { void ouvrirPanneau('sorts', { onglet: 'barre', choisi: def.id }); } }));
+  if (def.repas) c.pied.append(bouton('Donner à une bête', { genre: prend ? 'cuivre' : 'principal', cle: 'nourrir', clic: () => { void donnerABete(a, inst); } }));
   if (def.epice) c.pied.append(bouton('Assaisonner un équipement', { genre: 'principal', cle: 'epicer', clic: () => { void ouvrirPanneau('etabli', { onglet: 'assaisonnement', epice: inst.uid, lecture: !aLEtabli() }); } }));
   // Ce qui n'a pas de prix (Fève, pièce de métier) ne se retrouverait nulle part : on ne le jette pas.
   if (t.lieu === 'sac' && def.type !== 'quete' && def.type !== 'cle' && !(eq && !def.prix)) fines.push(bouton('Jeter', { genre: 'discret', petit: true, cle: 'jeter', clic: () => { void jeter(a, def, inst); } }));

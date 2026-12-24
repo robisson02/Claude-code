@@ -478,3 +478,9 @@ button.bourse { min-height: 44px; border-radius: 22px; text-shadow: none; } butt
 .employe__tete { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 13px; } .employe__buste { width: 74px; height: 74px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 34%, #3E6B57, #1C3A30); box-shadow: 0 0 0 2.5px #C79A55, 0 0 0 4px #4A2D19, 0 2px 5px rgb(60 35 5 / .5); } .employe__tete h3 { font: 800 1.26rem/1.1 var(--titre); color: #4B2A12; } .employe__tete p { font-size: .97rem; color: var(--encre-2); } .employe__tete .pastille { margin-top: 4px; }
 .employe__jauges { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 5px 7px; margin: 11px 0 9px; } .employe__jauges dt { display: grid; } .employe__jauges dt:nth-of-type(2) { margin-left: 5px; } .employe__lieu { display: flex; align-items: center; gap: 8px; margin: 2px 0 9px; font-size: .96rem; }
 .employe .actions-fines { margin-top: 11px; }
+
+/* Les repas d'une bête : la jauge et ses cinq étapes */
+.repas { position: relative; margin-top: 8px; }
+.repas > i { position: absolute; top: 50%; width: 13px; height: 13px; border-radius: 50%; transform: translate(-50%, -50%); background: #5A3A1E; box-shadow: 0 0 0 2px #E9D3A4, 0 1px 3px rgb(0 0 0 / .5); }
+.repas > i.est-passe { background: var(--or-vif); }
+.repas__donner { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }

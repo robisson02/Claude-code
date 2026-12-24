@@ -5,7 +5,7 @@ import { garderVictuailles, pieces } from './caracteristiques';
 import { ASSAISONNEMENT, CARACS_FIXES, NOMS_CARAC, POIDS } from './constantes';
 import { retirerInvalides } from './equipement';
 import { compterFois } from './evenements';
-import { budgetObjet, defObjet, poids, sortir, statsObjet } from './objets';
+import { budgetObjet, defObjet, jetEpice, poids, sortir } from './objets';
 import { aleaNeuf, borner, compteDe, refus } from './outils';
 import { changement, grouper } from './signaux';
 
@@ -18,7 +18,7 @@ const trouver = (artisan: Artisan, uid: string): InstanceObjet | undefined => ar
  * et un échec abîme de plus en plus souvent l'objet (un échec sur quatre au début, un sur deux à la limite).
  */
 function chances(inst: InstanceObjet, def: ObjetDef, epice: NonNullable<ObjetDef['epice']>): Essai {
-  const budget = budgetObjet(def), max = budget * (1 + ASSAISONNEMENT.depassement), apres = poids(statsObjet(inst)) + POIDS[epice.carac] * epice.valeur;
+  const budget = budgetObjet(def), max = budget * (1 + ASSAISONNEMENT.depassement), apres = poids(jetEpice(inst)) + POIDS[epice.carac] * epice.valeur;
   const depasse = borner((apres - budget) / (max - budget || 1), 0, 1), [min, haut] = ASSAISONNEMENT.ratee;
   return { chance: ASSAISONNEMENT.chances[epice.niveauEpice - 1]! * (1 - depasse), ratee: min + (haut - min) * depasse, poids: apres, budget, max };
 }
@@ -61,7 +61,7 @@ export function assaisonner(artisan: Artisan, uid: string, epiceUid: string): { 
     if (alea.chance(essai.chance)) { ajouter(inst, epice.carac, epice.valeur); reussite = 'pleine'; }
     else if (alea.chance(essai.ratee)) {
       // Un point de moins sur ce que l'objet a de plus fragile : les épices d'abord, sinon son jet.
-      const epicees = (inst.epices ?? []).filter(e => e.valeur > 0).map(e => e.carac), stats = statsObjet(inst);
+      const epicees = (inst.epices ?? []).filter(e => e.valeur > 0).map(e => e.carac), stats = jetEpice(inst);
       const jets = (Object.keys(stats) as CaracObjet[]).filter(c => !CARACS_FIXES.includes(c) && stats[c]! > 1);
       perdu = alea.choix(epicees) ?? alea.choix(jets);
       if (perdu) { ajouter(inst, perdu, -1); reussite = 'ratee'; }

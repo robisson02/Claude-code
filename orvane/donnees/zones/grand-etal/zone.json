@@ -107,7 +107,22 @@
       "texte": "Une arène ronde comme une prune, où se tient le Concours des Halles : on s'y mesure entre brigades, on s'y régale, et tout finit à la même table."
     }
   ],
-  "passages": [],
+  "passages": [
+    {
+      "id": "grand-etal.quai-four-banal-quai",
+      "moyen": "four-banal",
+      "carte": "grand-etal.quai",
+      "vers": "grand-etal.quai",
+      "texte": "Le Four banal du quai"
+    },
+    {
+      "id": "grand-etal.place-four-banal-place",
+      "moyen": "four-banal",
+      "carte": "grand-etal.place",
+      "vers": "grand-etal.place",
+      "texte": "Le Four banal de la place"
+    }
+  ],
   "monstres": [],
   "rares": [],
   "groupes": [],

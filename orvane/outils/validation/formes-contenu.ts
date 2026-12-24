@@ -123,9 +123,10 @@ const EQUIPEMENT = objet({
 export const OBJET = objet({
   id, nom: texte(), type: parmi(['equipement', 'ressource', 'consommable', 'quete', 'cle', 'epice', 'divers'], 'type d\'objet'), niveau, prix: entier(0), texte: texte(), icone
 }, {
-  sousType: parmi(['monstre', 'recolte', 'fabrication', 'boss'], 'sous-type'), equipement: EQUIPEMENT,
+  sousType: parmi(['monstre', 'recolte', 'fabrication', 'boss', 'friandise'], 'sous-type'), equipement: EQUIPEMENT,
   consommable: objet({ usage: parmi(['combat', 'hors-combat', 'les-deux'], 'usage'), effets: liste(EFFET_CONSO, { min: 1 }) }, { parCombat: entier(1, 9) }),
-  epice: objet({ carac: parmi(CARACS, 'caractéristique'), valeur: nombre({ min: 1 }), niveauEpice: entier(1, 3) })
+  epice: objet({ carac: parmi(CARACS, 'caractéristique'), valeur: nombre({ min: 1 }), niveauEpice: entier(1, 3) }),
+  repas: objet({ jusqua: entier(1, 200) })
 });
 export const PANOPLIE = objet({ id, nom: texte(), niveau, pieces: liste(id, { min: 2, max: 10 }), bonus: table(/^\d+$/, carac(nombre()), 'nombre de pièces') }, { classe, metier, texte: texte() });
 

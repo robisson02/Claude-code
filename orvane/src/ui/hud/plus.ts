@@ -14,7 +14,7 @@ const TUILES: Tuile[] = [
   { nom: 'commande', titre: 'Commande du jour', icone: 'menu-calendrier', detail: c => (systeme.commandeDuJour(c).faite ? 'Livrée, à demain !' : `À livrer : ${systeme.commandeDuJour(c).objet.nom}`), vif: c => !systeme.commandeDuJour(c).faite },
   { nom: 'metiers', titre: 'Métiers', icone: 'menu-metiers', detail: (_, a) => { const l = Object.values(a.metiers); return l.length ? `Meilleur : niveau ${Math.max(...l.map(m => m!.niveau))}` : 'Récolter, fabriquer'; } },
   { nom: 'brigade', titre: 'Brigade', icone: 'menu-brigade', detail: c => pluriel(c.brigade.length, 'artisan') },
-  { nom: 'comptoir', titre: 'Comptoir', icone: 'menu-comptoir', detail: c => (vendues(c) ? `${pluriel(vendues(c), 'vente')} à encaisser` : 'Vendre aux autres'), vif: c => vendues(c) > 0, si: c => c.monde.cartesVues.length > 1 },
+  { nom: 'comptoir', titre: 'Comptoir', icone: 'menu-comptoir', detail: c => (vendues(c) ? `${pluriel(vendues(c), 'vente')} à encaisser` : 'Vendre aux autres'), vif: c => vendues(c) > 0, si: c => c.monde.cartesVues.some(k => k.startsWith('grand-etal.')) },
   { nom: 'bestiaire', titre: 'Bestiaire', icone: 'menu-bestiaire', detail: () => 'Qui craint quoi' },
   { nom: 'succes', titre: 'Succès', icone: 'menu-succes', detail: c => { const { points, total } = systeme.pointsDeSucces(c); return `${nombre(points)} points sur ${nombre(total)}`; } },
   { nom: 'concours', titre: 'Concours', icone: 'ui-epee', detail: c => `Cote ${nombre(c.monde.concours.cote)}` },

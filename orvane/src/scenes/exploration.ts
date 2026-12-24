@@ -82,6 +82,8 @@ export class Exploration implements Tenant {
   private seconde = 0;
   private derniereCase: Case | null = null;
   private signature = '';
+  /** La taille des mascottes la dernière fois qu'on les a vues. */
+  private readonly grandeurs = new Map<string, number>();
   private readonly quitter: (() => void)[] = [];
 
   constructor(private readonly p: Plateau) {
@@ -185,10 +187,14 @@ export class Exploration implements Tenant {
     const libre = (c: Case) => monde.caseLibre(carte, c, x => prise(x) || cache(x)) ?? monde.caseLibre(carte, c, prise) ?? carte.depart, depart = libre(brigade[0]!.position.case);
     brigade.forEach((a, i) => {
       const v = vus[i]; if (!v) return;
-      const { monture, mascotte } = suite[i]!, c = i ? libre(depart) : depart, pion = vue.ajouter(a.id, v, { case: c, camp: 'ami', regard: a.position.regard, monture: monture ? apparenceMonture(monture) : null, nef });
+      const { monture, mascotte, tailles } = suite[i]!, c = i ? libre(depart) : depart, pion = vue.ajouter(a.id, v, { case: c, camp: 'ami', regard: a.position.regard, monture: monture ? apparenceMonture(monture, tailles.monture) : null, nef });
       pion.allure = allure;
-      const m = mascotte ? apparenceMascotte(mascotte) : null;
+      const m = mascotte ? apparenceMascotte(mascotte, tailles.mascotte) : null;
       if (m) pion.compagnon = new Compagnon(vue, pion, m, x => vue.terrain(x) === 'sol' && !this.obstacle(x), (x, y) => vue.cache(x, y, m.hauteur * 0.8, m.hauteur));
+      // Elle vient de grandir : elle s'en réjouit
+      const cle = `${a.id}/${mascotte}`, avant = this.grandeurs.get(cle);
+      if (mascotte) this.grandeurs.set(cle, tailles.mascotte);
+      if (avant !== undefined && avant < tailles.mascotte) pion.compagnon?.sauter();
       prises.push(c);
       if (i) this.suiveurs.push(pion); else { this.moi = pion; pion.anneau(true); }
     });
@@ -680,4 +686,4 @@ function poserRecolte(vue: VueCarte, im: Image, c: Case, pleine: boolean): Objet
 /** Les habitants dont c'est le moment d'être là : leur condition (quête, heure, pays libéré…) est remplie. */
 const attendus = (carte: CarteJouable): Attendu[] =>
   carte.pnj.flatMap(q => (D.existe('pnj', q.id) ? [{ ...q, def: D.pnj(q.id) }] : [])).filter(q => !q.def.condition || systeme.evaluer(q.def.condition, jeu.compte, jeu.artisan));
-const signatureBrigade = (): string => JSON.stringify(systeme.brigade(jeu.compte).map(a => [a.id, a.apparence, Object.values(a.equipement ?? {}).map(o => o?.ref ?? '')]));
+const signatureBrigade = (): string => JSON.stringify(systeme.brigade(jeu.compte).map(a => [a.id, a.apparence, Object.values(a.equipement ?? {}).map(o => (o ? `${o.ref}${o.repas ? `+${systeme.croissance(o).fois}` : ''}` : ''))]));

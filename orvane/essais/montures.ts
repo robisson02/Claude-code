@@ -1,9 +1,9 @@
 // Page d'essai des montures et des mascottes.
-//   /essais/montures.html                      : les dix montures, montées par les huit classes
+//   /essais/montures.html                      : les montures, montées par les huit classes
 //   /essais/montures.html?regard=SE&marche=1   : de l'autre côté, au trot
-//   /essais/montures.html?classe=merlanceur    : une seule classe sur les dix montures ; sexe=f
-//   /essais/montures.html?mascottes=1          : les dix-sept mascottes au pied d'un artisan
-//   Autres réglages : zoom=1.2, t=1500 (instant de la photo, en ms)
+//   /essais/montures.html?classe=merlanceur    : une seule classe sur toutes ; sexe=f
+//   /essais/montures.html?mascottes=1          : les mascottes au pied d'un artisan
+//   Autres réglages : quoi=ane-anis,chamoka (celles-là seulement), zoom=1.2, t=1500 (instant de la photo, en ms)
 import type * as Phaser from 'phaser';
 import type { Case, ClasseId, Direction } from '../src/types/commun';
 import { D } from '../src/donnees';
@@ -16,7 +16,7 @@ import { apparenceMascotte, apparenceMonture, chargerCompagnons } from '../src/r
 import { MASCOTTES, MONTURES } from '../src/rendu/montures';
 
 const q = new URLSearchParams(location.search), CLASSES: ClasseId[] = ['levainqueur', 'patissorcier', 'bouchevalier', 'pateladin', 'fromagicien', 'merlanceur', 'traitreur', 'legumancien'];
-const betes = Object.keys(q.has('mascottes') ? MASCOTTES : MONTURES), colonnes = Number(q.get('colonnes') ?? 5), regard = (q.get('regard') ?? 'SO') as Direction;
+const betes = Object.keys(q.has('mascottes') ? MASCOTTES : MONTURES).filter(b => !q.has('quoi') || q.get('quoi')!.split(',').includes(b)), colonnes = Number(q.get('colonnes') ?? 5), regard = (q.get('regard') ?? 'SO') as Direction;
 const ecran = creerEcran('t', {
   async create(this: Phaser.Scene) {
     const carte = monde.carte('sables-d-olonne.dune-part'), biome = D.zone('sables-d-olonne').biome;

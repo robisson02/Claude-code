@@ -1,10 +1,10 @@
 // Les tenues de métier : docs/tenues-de-metier.json (noms, textes, couleurs) → donnees/communs/tenues/ (pièces, panoplies, recettes, prix et budgets justes).
 //   npx tsx outils/monter-tenues.ts [--verifier]
-import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { CaracObjet, EmplacementObjet, MetierId, ObjetDef, PanoplieDef, RecetteDef } from '../src/types/contenu';
 import { composer, composerPanoplie, prix, PRIX } from './lib/budget';
-import { DONNEES, ecrireJson, joliJson, lanceDirectement, lireJson, RACINE } from './lib/json';
+import { deposerCommuns } from './lib/communs';
+import { DONNEES, lanceDirectement, lireJson, RACINE } from './lib/json';
 import { insecables as fr } from './lib/textes';
 import { BASES, dernier, METIER } from './montage/artisanat';
 import { slug } from './validation/forme';
@@ -17,6 +17,12 @@ const PLUS_TOT: [Place, number][] = [['toque', 6], ['ceinture', 4], ['sabots', 2
 
 /** Ce que valent les ingrédients, en part du prix : au-dessus de ce qu'un marchand rend (un cinquième), sinon on s'enrichirait en cousant. */
 const PART_INGREDIENTS = 0.27, PAR_INGREDIENT_MAX = 24;
+/** Les quantités d'une recette, grossies jusqu'à valoir leur part du prix. */
+export function bonneMesure(l: Map<string, number>, prixObjet: number, prixDe: (objet: string) => number): Map<string, number> {
+  const vaut = [...l].reduce((s, [objet, n]) => s + prixDe(objet) * n, 0), vise = prixObjet * PART_INGREDIENTS;
+  if (vaut > 0 && vaut < vise) for (const [objet, n] of l) l.set(objet, Math.min(PAR_INGREDIENT_MAX, Math.ceil(n * vise / vaut)));
+  return l;
+}
 
 export function monterTenues(fiches: Fiche[], prixDe: (objet: string) => number): { objets: ObjetDef[]; panoplies: PanoplieDef[]; recettes: RecetteDef[] } {
   const objets: ObjetDef[] = [], panoplies: PanoplieDef[] = [], recettes: RecetteDef[] = [];
@@ -34,8 +40,7 @@ export function monterTenues(fiches: Fiche[], prixDe: (objet: string) => number)
     for (const o of lui) {
       const metier = METIER[o.equipement!.emplacement]!, base = dernier(BASES[metier]!, o.niveau)!, l = new Map(f.ingredients.map(t => { const [quoi, n] = t.split(' '); return [quoi!, Number(n)]; }));
       l.set(base, Math.max(2, l.get(base) ?? 0));
-      const vaut = [...l].reduce((s, [objet, n]) => s + prixDe(objet) * n, 0), vise = o.prix * PART_INGREDIENTS;
-      if (vaut > 0 && vaut < vise) for (const [objet, n] of l) l.set(objet, Math.min(PAR_INGREDIENT_MAX, Math.ceil(n * vise / vaut)));
+      bonneMesure(l, o.prix, prixDe);
       recettes.push({ id: `recette.${o.id}`, metier, niveau: o.niveau, objet: o.id, quantite: 1, ingredients: [...l].map(([objet, n]) => ({ objet, n })), xp: Math.round((10 + o.niveau) * (0.6 + 0.2 * l.size)) });
     }
   }
@@ -44,14 +49,6 @@ export function monterTenues(fiches: Fiche[], prixDe: (objet: string) => number)
 
 if (lanceDirectement(import.meta)) {
   const communs = new Map((lireJson(join(DONNEES, 'communs', 'objets.json')) as ObjetDef[]).map(o => [o.id, o]));
-  const verifier = process.argv.includes('--verifier'), fait = monterTenues(lireJson(join(RACINE, 'docs', 'tenues-de-metier.json')) as Fiche[], id => communs.get(id)?.prix ?? 0);
-  let vieux = 0;
-  for (const [nom, liste] of Object.entries(fait)) {
-    const chemin = join(DONNEES, 'communs', 'tenues', `${nom}.json`), texte = joliJson(liste) + '\n';
-    if (existsSync(chemin) && readFileSync(chemin, 'utf8') === texte) continue;
-    vieux++;
-    if (!verifier) ecrireJson(chemin, liste);
-  }
-  console.log(verifier ? (vieux ? `${vieux} fichier(s) pas à jour : lance « npx tsx outils/monter-tenues.ts ».` : 'Tenues de métier à jour.') : `${fait.panoplies.length} tenues, ${fait.objets.length} pièces.`);
-  process.exit(verifier && vieux ? 1 : 0);
+  const fait = monterTenues(lireJson(join(RACINE, 'docs', 'tenues-de-metier.json')) as Fiche[], id => communs.get(id)?.prix ?? 0);
+  deposerCommuns('tenues', fait, 'outils/monter-tenues.ts', `${fait.panoplies.length} tenues, ${fait.objets.length} pièces.`);
 }

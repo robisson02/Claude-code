@@ -76,6 +76,8 @@ export const PAINS_AU_DEPART = 3;
 
 /** XP d'une récolte de niveau L : base + L. Il en faut (actions + n / parNiveau) de son niveau pour passer du niveau n au suivant. */
 export const XP_METIER = { base: 10, actions: 4, parNiveau: 8 };
+/** Une bête grandit cinq fois, après 2, 5, 9, 14 et 20 friandises. Chaque fois, son jet gagne 6 % (30 % en tout, et un point au moins à la fin). */
+export const ELEVAGE = { repas: [2, 5, 9, 14, 20], parEtape: 0.06 };
 /** Double récolte : 5 %, puis un demi-point de plus par niveau de métier au-dessus de la ressource, 30 % au plus. */
 export const COUP_DOEIL = { base: 0.05, parNiveau: 0.005, max: 0.3 };
 /** Un objet de plus par récolte tous les 25 niveaux au-dessus de la ressource. */

@@ -447,7 +447,8 @@
     "niveau": 10,
     "prix": 20,
     "texte": "Rien que du bon, et un secret de famille. Les bêtes ne l'ont jamais répété.",
-    "icone": { "forme": "soupe-bol", "couleurs": ["#A87B4E"] }
+    "icone": { "forme": "soupe-bol", "couleurs": ["#A87B4E"] },
+    "repas": { "jusqua": 29 }
   },
   {
     "id": "feuille-de-fer-blanc",
@@ -1528,6 +1529,26 @@
       "qualite": "commun",
       "apparence": { "forme": "sabots", "couleurs": ["#B98A55"] }
     }
+  },
+  {
+    "id": "anneau-de-rideau",
+    "nom": "Anneau de rideau",
+    "type": "equipement",
+    "niveau": 1,
+    "prix": 35,
+    "texte": "Il tenait un rideau. Maintenant, il tient un doigt. C'est une promotion.",
+    "icone": { "forme": "anneau", "couleurs": ["#B98A55"] },
+    "equipement": { "emplacement": "bague", "stats": { "victuailles": [10, 15], "savoirFaire": [1, 2] }, "qualite": "commun" }
+  },
+  {
+    "id": "medaille-en-mie-de-pain",
+    "nom": "Médaille en mie de pain",
+    "type": "equipement",
+    "niveau": 1,
+    "prix": 35,
+    "texte": "Modelée sous la table pendant le repas. Personne n'a rien vu, tout le monde l'admire.",
+    "icone": { "forme": "medaille", "couleurs": ["#E8CF9E", "#B07A3E"] },
+    "equipement": { "emplacement": "medaille", "stats": { "victuailles": [12, 18], "ouverture": [12, 18] }, "qualite": "commun" }
   },
   {
     "id": "rouleau-de-chene",

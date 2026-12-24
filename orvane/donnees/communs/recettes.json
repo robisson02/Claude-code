@@ -1090,6 +1090,24 @@
     "xp": 11
   },
   {
+    "id": "recette.anneau-de-rideau",
+    "metier": "orfevre",
+    "niveau": 1,
+    "objet": "anneau-de-rideau",
+    "quantite": 1,
+    "ingredients": [{ "objet": "fagot-de-four", "n": 3 }, { "objet": "ficelle-de-cuisine", "n": 1 }],
+    "xp": 11
+  },
+  {
+    "id": "recette.medaille-en-mie-de-pain",
+    "metier": "orfevre",
+    "niveau": 1,
+    "objet": "medaille-en-mie-de-pain",
+    "quantite": 1,
+    "ingredients": [{ "objet": "avoine-folle", "n": 3 }, { "objet": "sel-gris", "n": 2 }],
+    "xp": 11
+  },
+  {
     "id": "recette.sabots-d-apprenti",
     "metier": "sabotier",
     "niveau": 1,

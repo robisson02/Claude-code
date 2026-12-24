@@ -3,7 +3,7 @@ import { D } from '../donnees';
 import { creerAlea } from '../noyau/alea';
 import type { CaracObjet, ObjetDef } from '../types/contenu';
 import type { Artisan, Compte, InstanceObjet } from '../types/etat';
-import { JET, PILE_MAX, POIDS, PRIX_JET } from './constantes';
+import { CARACS_FIXES, ELEVAGE, JET, PILE_MAX, POIDS, PRIX_JET } from './constantes';
 import { borner, compteCourant, entrees, graineNeuve, quantite } from './outils';
 import { changement } from './signaux';
 
@@ -41,14 +41,26 @@ export function creerObjets(ref: string, n: number, graine: string = graineNeuve
   return Array.from({ length: combien }, (_, i) => tirerObjet(ref, `${graine}/${i}`));
 }
 
-/** Caractéristiques réelles : le jet et les épices. Un exemplaire sans jet (sauvegarde abîmée) compte à la moyenne. */
-export function statsObjet(inst: InstanceObjet): Stats {
-  const plages = defObjet(inst.ref)?.equipement?.stats;
-  if (!plages) return {};
-  const total: Stats = inst.stats ? { ...inst.stats } : Object.fromEntries(entrees(plages).map(([c, [a, b]]) => [c, Math.round((a + b) / 2)]));
+const jet = (inst: InstanceObjet): Stats => inst.stats ? { ...inst.stats } : Object.fromEntries(entrees(defObjet(inst.ref)?.equipement?.stats).map(([c, [a, b]]) => [c, Math.round((a + b) / 2)]));
+/** Le jet et les épices, sans ce que les repas ajoutent. Un exemplaire sans jet (sauvegarde abîmée) compte à la moyenne. */
+export function jetEpice(inst: InstanceObjet): Stats {
+  if (!defObjet(inst.ref)?.equipement?.stats) return {};
+  const total = jet(inst);
   for (const e of inst.epices ?? []) total[e.carac] = (total[e.carac] ?? 0) + e.valeur;
   return total;
 }
+/** Une mascotte ou une monture : elle mange, et elle grandit. */
+export const estBete = (def: ObjetDef | null): boolean => def?.equipement?.emplacement === 'mascotte' || def?.equipement?.emplacement === 'monture';
+/** Combien de fois une bête a grandi, d'après ce qu'elle a mangé (0 à 5). */
+export const croissanceBete = (inst: InstanceObjet): number => ELEVAGE.repas.filter(n => (inst.repas ?? 0) >= n).length;
+/** Ce que ses repas ajoutent au jet d'une bête. Les Coups de main, les Pas, le Rayon et les Commis ne grandissent pas. */
+export function gainDesRepas(inst: InstanceObjet, fois = croissanceBete(inst)): Stats {
+  const plus: Stats = {};
+  if (fois) for (const [c, v] of entrees(jet(inst))) if (v > 0 && !CARACS_FIXES.includes(c)) { const n = Math.max(fois === ELEVAGE.repas.length ? 1 : 0, Math.round(v * ELEVAGE.parEtape * fois)); if (n) plus[c] = n; }
+  return plus;
+}
+/** Caractéristiques réelles : le jet, les épices, et les repas d'une bête. */
+export const statsObjet = (inst: InstanceObjet): Stats => additionner(jetEpice(inst), inst.repas ? gainDesRepas(inst) : undefined);
 /** Où se place le jet entre le plus bas (0) et le plus haut (1), selon le poids de chaque caractéristique, sans les épices ; null si rien n'y varie. */
 function placeDuJet(inst: InstanceObjet): number | null {
   const plages = defObjet(inst.ref)?.equipement?.stats;
@@ -74,7 +86,7 @@ export function prixObjet(inst: InstanceObjet): number {
   const def = objet(inst.ref);
   if (!def.equipement || def.prix <= 0) return Math.max(0, def.prix);
   const budget = budgetObjet(def), epices = poids(Object.fromEntries((inst.epices ?? []).map(e => [e.carac, e.valeur]))), jet = placeDuJet(inst);
-  return Math.max(1, Math.round(def.prix * ((jet === null ? 1 : PRIX_JET.min + PRIX_JET.ecart * jet) + (budget > 0 ? epices / budget : 0))));
+  return Math.max(1, Math.round(def.prix * ((jet === null ? 1 : PRIX_JET.min + PRIX_JET.ecart * jet) + (budget > 0 ? epices / budget : 0) + ELEVAGE.parEtape * croissanceBete(inst))));
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

@@ -423,6 +423,11 @@ drôle et tendre. Entre deux quêtes, il se passe des mois : il a changé un peu
 **Les tenues de métier** (moissonneur, cuisinier…, à ne pas confondre avec les panoplies de classe) s'écrivent dans `docs/tenues-de-metier.json` : quatre pièces, chacune
 `{ nom, forme, motif?, ornement?, texte }`, un profil et des ingrédients. `npx tsx outils/monter-tenues.ts` écrit `donnees/communs/tenues/`.
 
+**L'élevage** s'écrit dans `docs/elevage.json` : les friandises (`nom`, `niveau`, `jusqua` : le niveau de la plus grande bête qui en veut, `icone`, `ingredients`, `texte`)
+et les bêtes (`nom`, `genre` mascotte ou monture, `niveau`, `profil` de caractéristiques, `ingredients`, `texte`). `npx tsx outils/monter-elevage.ts` calcule les prix, les
+quantités, les valeurs et l'XP. Une bête nouvelle demande un dessin (`outils/art/betes.py` repeint une créature du jeu), une taille dans `src/rendu/montures.ts`, puis
+`python3 outils/art/plan_atlas.py` et `python3 outils/art/atlas.py elevage elevage-montures portraits-2`.
+
 ## 8. Les zones à part
 
 - **Pas de place sur la grande carte** (`astrelier`, `patacombes`, `grand-fournil`) : relie les cartes. `"liens": ["penderie E moule"]` : on sort de `penderie` par l'est (N, E, S,

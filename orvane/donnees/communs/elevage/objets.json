@@ -1,0 +1,367 @@
+[
+  {
+    "id": "crouton-de-recompense",
+    "nom": "Croûton de récompense",
+    "type": "ressource",
+    "sousType": "friandise",
+    "niveau": 1,
+    "prix": 5,
+    "texte": "On dit « assis », on donne le croûton. Au bout d'une semaine, c'est la bête qui dit « assis ».",
+    "icone": { "forme": "miettes", "couleurs": ["#D9A860"] },
+    "repas": { "jusqua": 19 }
+  },
+  {
+    "id": "croquette-monsieur",
+    "nom": "Croquette-monsieur",
+    "type": "ressource",
+    "sousType": "friandise",
+    "niveau": 20,
+    "prix": 40,
+    "texte": "Deux tranches, du fromage au milieu, et des poils de moustache tout autour.",
+    "icone": { "forme": "sandwich", "couleurs": ["#D9A050"] },
+    "repas": { "jusqua": 39 }
+  },
+  {
+    "id": "os-a-moelleux",
+    "nom": "Os à moelleux",
+    "type": "ressource",
+    "sousType": "friandise",
+    "niveau": 40,
+    "prix": 95,
+    "texte": "Un os en brioche. Enterré, il ne pousse pas : toutes les bêtes ont vérifié.",
+    "icone": { "forme": "os", "couleurs": ["#EFDDB8"] },
+    "repas": { "jusqua": 59 }
+  },
+  {
+    "id": "patee-en-croute",
+    "nom": "Pâtée en croûte",
+    "type": "ressource",
+    "sousType": "friandise",
+    "niveau": 60,
+    "prix": 155,
+    "texte": "La pâtée de tous les jours, mais en habit du dimanche.",
+    "icone": { "forme": "tarte", "couleurs": ["#C98A3E"] },
+    "repas": { "jusqua": 79 }
+  },
+  {
+    "id": "sucre-d-ogre",
+    "nom": "Sucre d'ogre",
+    "type": "ressource",
+    "sousType": "friandise",
+    "niveau": 80,
+    "prix": 230,
+    "texte": "Un sucre d'orge à la taille des grosses bêtes. Il se lèche à deux, un de chaque côté.",
+    "icone": { "forme": "bonbon", "couleurs": ["#E08A3A", "#F6E0B8"] },
+    "repas": { "jusqua": 99 }
+  },
+  {
+    "id": "sardine-a-l-huile-de-coude",
+    "nom": "Sardine à l'huile de coude",
+    "type": "ressource",
+    "sousType": "friandise",
+    "niveau": 100,
+    "prix": 320,
+    "texte": "Frottée à la main, une par une. Elle brille tellement qu'on s'y recoiffe.",
+    "icone": { "forme": "nageoire", "couleurs": ["#9FB6C4"] },
+    "repas": { "jusqua": 119 }
+  },
+  {
+    "id": "carotte-sans-baton",
+    "nom": "Carotte sans bâton",
+    "type": "ressource",
+    "sousType": "friandise",
+    "niveau": 120,
+    "prix": 420,
+    "texte": "On a essayé avec le bâton. La bête l'a rapporté, toute contente.",
+    "icone": { "forme": "carotte", "couleurs": ["#E8803A", "#5E9A3E"] },
+    "repas": { "jusqua": 139 }
+  },
+  {
+    "id": "miettamorphose",
+    "nom": "Miettamorphose",
+    "type": "ressource",
+    "sousType": "friandise",
+    "niveau": 140,
+    "prix": 530,
+    "texte": "Des miettes qui changent de goût à chaque bouchée. La dernière a celui de la première.",
+    "icone": { "forme": "miettes", "couleurs": ["#C79AD0"] },
+    "repas": { "jusqua": 159 }
+  },
+  {
+    "id": "gamelle-trois-etoiles",
+    "nom": "Gamelle trois étoiles",
+    "type": "ressource",
+    "sousType": "friandise",
+    "niveau": 160,
+    "prix": 650,
+    "texte": "Servie sous cloche, une serviette autour du cou. Tout le dressage est dans l'assiette.",
+    "icone": { "forme": "creme-bol", "couleurs": ["#E8C46A"] },
+    "repas": { "jusqua": 179 }
+  },
+  {
+    "id": "gueuleton-royal",
+    "nom": "Gueuleton royal",
+    "type": "ressource",
+    "sousType": "friandise",
+    "niveau": 180,
+    "prix": 790,
+    "texte": "Douze services, trois entremets, et pas un mot : on ne parle pas la gueule pleine.",
+    "icone": { "forme": "jambon", "couleurs": ["#B5433A"] },
+    "repas": { "jusqua": 200 }
+  },
+  {
+    "id": "poussin-sable",
+    "nom": "Poussin-sablé",
+    "type": "equipement",
+    "niveau": 10,
+    "prix": 280,
+    "texte": "Il perd quelques miettes en courant. C'est pratique : on le retrouve toujours.",
+    "icone": { "forme": "mascotte", "couleurs": ["#C98F55", "#F3E2C0"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "T": [6, 9], "victuailles": [14, 22] },
+      "qualite": "artisan",
+      "mascotte": { "dessin": "poussin-sable" }
+    }
+  },
+  {
+    "id": "chat-colat",
+    "nom": "Chat-colat",
+    "type": "equipement",
+    "niveau": 30,
+    "prix": 880,
+    "texte": "Noir à soixante-dix pour cent. Les trente qui restent, c'est de l'amour.",
+    "icone": { "forme": "mascotte", "couleurs": ["#5A3422", "#B0302B"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "S": [13, 19], "fauxFuyant": [2, 3] },
+      "qualite": "artisan",
+      "mascotte": { "dessin": "chat-colat" }
+    }
+  },
+  {
+    "id": "ane-anis",
+    "nom": "Âne-anis",
+    "type": "equipement",
+    "niveau": 40,
+    "prix": 1240,
+    "texte": "Têtu, mais parfumé. Quand il refuse d'avancer, on respire un bon coup.",
+    "icone": { "forme": "monture", "couleurs": ["#8E8A98", "#B9C96A"] },
+    "equipement": {
+      "emplacement": "monture",
+      "stats": { "victuailles": [58, 89], "savoirFaire": [4, 6] },
+      "qualite": "artisan",
+      "monture": { "dessin": "ane-anis", "vitesse": 1.4 }
+    }
+  },
+  {
+    "id": "souricotta",
+    "nom": "Souricotta",
+    "type": "equipement",
+    "niveau": 46,
+    "prix": 1480,
+    "texte": "Toute blanche, toute douce, et elle s'égoutte dans un coin de la cuisine.",
+    "icone": { "forme": "mascotte", "couleurs": ["#F4F0E6", "#E8B7A8"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "savoirFaire": [12, 19], "victuailles": [46, 70] },
+      "qualite": "artisan",
+      "mascotte": { "dessin": "souricotta" }
+    }
+  },
+  {
+    "id": "lapain-d-epices",
+    "nom": "Lapain d'épices",
+    "type": "equipement",
+    "niveau": 58,
+    "prix": 1990,
+    "texte": "Il sent le miel et la cannelle. À Noël, il se cache : on l'a déjà pris pour le dessert.",
+    "icone": { "forme": "mascotte", "couleurs": ["#8A4B22", "#F0DDB6"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "F": [22, 34], "levure": [6, 9] },
+      "qualite": "artisan",
+      "mascotte": { "dessin": "lapain-d-epices" }
+    }
+  },
+  {
+    "id": "chou-ette",
+    "nom": "Chou-ette",
+    "type": "equipement",
+    "niveau": 68,
+    "prix": 2500,
+    "texte": "La nuit, elle veille sur le potager. Le jour, elle pousse.",
+    "icone": { "forme": "mascotte", "couleurs": ["#6FA04A", "#D8E4B0"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "T": [26, 40], "ouverture": [65, 99] },
+      "qualite": "artisan",
+      "mascotte": { "dessin": "chou-ette" }
+    }
+  },
+  {
+    "id": "geai-nievre",
+    "nom": "Geai-nièvre",
+    "type": "equipement",
+    "niveau": 88,
+    "prix": 3500,
+    "texte": "Un oiseau au goût de genièvre. Il imite très bien le bouchon qui saute.",
+    "icone": { "forme": "mascotte", "couleurs": ["#3E5FA0", "#C9A24A"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "E": [33, 50], "coupDeMaitre": [2, 3] },
+      "qualite": "artisan",
+      "mascotte": { "dessin": "geai-nievre" }
+    }
+  },
+  {
+    "id": "cheval-de-trevise",
+    "nom": "Cheval de Trévise",
+    "type": "equipement",
+    "niveau": 95,
+    "prix": 3900,
+    "texte": "On l'a laissé entrer dans la ville : ce n'était qu'une salade. Depuis, personne n'ose la remuer.",
+    "icone": { "forme": "monture", "couleurs": ["#8E2C48", "#F2E4DE"] },
+    "equipement": {
+      "emplacement": "monture",
+      "stats": { "T": [19, 29], "victuailles": [94, 145] },
+      "qualite": "artisan",
+      "monture": { "dessin": "cheval-de-trevise", "vitesse": 1.6 }
+    }
+  },
+  {
+    "id": "labradore",
+    "nom": "Labradore",
+    "type": "equipement",
+    "niveau": 108,
+    "prix": 4700,
+    "texte": "Il dore au soleil, vingt minutes de chaque côté. Ensuite, il faut lui gratter le ventre.",
+    "icone": { "forme": "mascotte", "couleurs": ["#D08A3A", "#F2D37A"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "F": [40, 61], "victuailles": [99, 152] },
+      "qualite": "artisan",
+      "mascotte": { "dessin": "labradore" }
+    }
+  },
+  {
+    "id": "chamoka",
+    "nom": "Chamoka",
+    "type": "equipement",
+    "niveau": 118,
+    "prix": 5400,
+    "texte": "Serré dans les virages, allongé dans les lignes droites. Deux bosses, sans sucre.",
+    "icone": { "forme": "monture", "couleurs": ["#6B432A", "#EADBC2"] },
+    "equipement": {
+      "emplacement": "monture",
+      "stats": { "C": [23, 35], "ouverture": [116, 177] },
+      "qualite": "artisan",
+      "monture": { "dessin": "chamoka", "vitesse": 1.6 }
+    }
+  },
+  {
+    "id": "porc-epice",
+    "nom": "Porc-épice",
+    "type": "equipement",
+    "niveau": 124,
+    "prix": 5800,
+    "texte": "Quand il a peur, il se met en boule, et tout le quartier éternue.",
+    "icone": { "forme": "mascotte", "couleurs": ["#C8692E", "#4A2C1C"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "C": [45, 69], "coupDeMaitre": [3, 4] },
+      "qualite": "artisan",
+      "mascotte": { "dessin": "porc-epice" }
+    }
+  },
+  {
+    "id": "escargot-de-bourgogne",
+    "nom": "Escargot de Bourgogne",
+    "type": "equipement",
+    "niveau": 132,
+    "prix": 6400,
+    "texte": "Il part toujours le premier, pour être sûr. Avec un peu de beurre, il prend même les virages.",
+    "icone": { "forme": "monture", "couleurs": ["#7E2B3A", "#7FA34A"] },
+    "equipement": {
+      "emplacement": "monture",
+      "stats": { "victuailles": [172, 263], "rideau": [6, 9] },
+      "qualite": "artisan",
+      "monture": { "dessin": "escargot-de-bourgogne", "vitesse": 1.6 }
+    }
+  },
+  {
+    "id": "salamenthe",
+    "nom": "Salamenthe",
+    "type": "equipement",
+    "niveau": 142,
+    "prix": 7200,
+    "texte": "Elle laisse un courant d'air frais partout où elle passe, même en été.",
+    "icone": { "forme": "mascotte", "couleurs": ["#5FB98A", "#D8F0DC"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "E": [52, 79], "remontant": [13, 20] },
+      "qualite": "artisan",
+      "mascotte": { "dessin": "salamenthe" }
+    }
+  },
+  {
+    "id": "elephant-de-porcelaine",
+    "nom": "Éléphant de porcelaine",
+    "type": "equipement",
+    "niveau": 152,
+    "prix": 8000,
+    "texte": "Il traverse les magasins sans rien casser. Ce sont les clients qui font attention à lui.",
+    "icone": { "forme": "monture", "couleurs": ["#EEF2F6", "#3F6FB0"] },
+    "equipement": {
+      "emplacement": "monture",
+      "stats": { "victuailles": [196, 301], "conservationC": [7, 10] },
+      "qualite": "artisan",
+      "monture": { "dessin": "elephant-de-porcelaine", "vitesse": 1.6 }
+    }
+  },
+  {
+    "id": "merle-ingue",
+    "nom": "Merle-ingue",
+    "type": "equipement",
+    "niveau": 164,
+    "prix": 9000,
+    "texte": "Le merle blanc existe. Il craque un peu quand il s'envole.",
+    "icone": { "forme": "mascotte", "couleurs": ["#F6EFE4", "#E8B84A"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "S": [59, 91], "levure": [15, 23] },
+      "qualite": "artisan",
+      "mascotte": { "dessin": "merle-ingue" }
+    }
+  },
+  {
+    "id": "fennec-plus-ultra",
+    "nom": "Fennec plus ultra",
+    "type": "equipement",
+    "niveau": 182,
+    "prix": 10700,
+    "texte": "Il n'existe rien au-dessus. Il le sait, et ses oreilles le font savoir.",
+    "icone": { "forme": "mascotte", "couleurs": ["#E9E6EE", "#8A7FB0"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "toutes": [13, 20], "victuailles": [163, 251] },
+      "qualite": "artisan",
+      "mascotte": { "dessin": "fennec-plus-ultra" }
+    }
+  },
+  {
+    "id": "cygnature",
+    "nom": "Cygnature",
+    "type": "equipement",
+    "niveau": 192,
+    "prix": 11600,
+    "texte": "Le plat dont on parle encore au dessert. Il signe l'eau d'un coup de patte.",
+    "icone": { "forme": "monture", "couleurs": ["#2E2B34", "#E0B84A"] },
+    "equipement": {
+      "emplacement": "monture",
+      "stats": { "toutes": [7, 11], "victuailles": [184, 283] },
+      "qualite": "artisan",
+      "monture": { "dessin": "cygnature", "vitesse": 1.6 }
+    }
+  }
+]

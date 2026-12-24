@@ -102,7 +102,7 @@ function equipement(x: Contexte, e: Entree<ObjetDef>): void {
     r.faute('format', champ(l, k), eq[k] ? `« ${k} » sur un objet qui se porte ailleurs` : `il manque la description « ${k} »`, eq[k] ? `Retire-la, ou mets emplacement « ${k} ».` : `Ajoute le champ « ${k} ».`);
   }
   if (eq.sorts || eq.qualite === 'metier') piecesDeMetier(x, e, champ(l, eq.sorts ? 'sorts' : 'qualite'));
-  if (eq.emplacement === 'monture' && o.niveau < 60) r.avertir('niveau', champ(e.lieu, 'niveau'), 'une monture avant le niveau 60', 'Les montures commencent au niveau 60 : fais-en une mascotte ?');
+  if (eq.emplacement === 'monture' && o.niveau < 60 && (eq.monture?.vitesse ?? 9) > 1.5) r.avertir('niveau', champ(e.lieu, 'niveau'), 'une monture avant le niveau 60', 'Les montures commencent au niveau 60 : ralentis-la (1,5 au plus), ou fais-en une mascotte.');
   if (eq.outil) {
     const f = FAMILLES_OUTILS[eq.outil.famille];
     if (!f) r.faute('reference', champ(l, 'outil.famille'), `famille d'outil inconnue « ${eq.outil.famille} »`, `Une de : ${Object.keys(FAMILLES_OUTILS).join(', ')}.${suggestion(eq.outil.famille, Object.keys(FAMILLES_OUTILS))}`);

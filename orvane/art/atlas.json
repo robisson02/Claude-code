@@ -3786,6 +3786,91 @@
     "nom": "p:sparadrap",
     "source": "boss/sparadrap",
     "cote": 160
+   },
+   {
+    "nom": "p:ane-anis",
+    "source": "betes/ane-anis",
+    "cote": 112
+   },
+   {
+    "nom": "p:chamoka",
+    "source": "betes/chamoka",
+    "cote": 112
+   },
+   {
+    "nom": "p:chat-colat",
+    "source": "betes/chat-colat",
+    "cote": 112
+   },
+   {
+    "nom": "p:cheval-de-trevise",
+    "source": "betes/cheval-de-trevise",
+    "cote": 112
+   },
+   {
+    "nom": "p:chou-ette",
+    "source": "betes/chou-ette",
+    "cote": 112
+   },
+   {
+    "nom": "p:cygnature",
+    "source": "betes/cygnature",
+    "cote": 112
+   },
+   {
+    "nom": "p:elephant-de-porcelaine",
+    "source": "betes/elephant-de-porcelaine",
+    "cote": 112
+   },
+   {
+    "nom": "p:escargot-de-bourgogne",
+    "source": "betes/escargot-de-bourgogne",
+    "cote": 112
+   },
+   {
+    "nom": "p:fennec-plus-ultra",
+    "source": "betes/fennec-plus-ultra",
+    "cote": 112
+   },
+   {
+    "nom": "p:geai-nievre",
+    "source": "betes/geai-nievre",
+    "cote": 112
+   },
+   {
+    "nom": "p:labradore",
+    "source": "betes/labradore",
+    "cote": 112
+   },
+   {
+    "nom": "p:lapain-d-epices",
+    "source": "betes/lapain-d-epices",
+    "cote": 112
+   },
+   {
+    "nom": "p:merle-ingue",
+    "source": "betes/merle-ingue",
+    "cote": 112
+   },
+   {
+    "nom": "p:porc-epice",
+    "source": "betes/porc-epice",
+    "cote": 112
+   },
+   {
+    "nom": "p:poussin-sable",
+    "source": "betes/poussin-sable",
+    "cote": 112
+   },
+   {
+    "nom": "p:salamenthe",
+    "source": "betes/salamenthe",
+    "cote": 112
+   },
+   {
+    "nom": "p:souricotta",
+    "source": "betes/souricotta",
+    "cote": 112
    }
   ]
  },
@@ -9968,6 +10053,103 @@
     "source": "composes/fx-mer-de-creme-tourbillon",
     "haut": 480,
     "entier": true
+   }
+  ]
+ },
+ "elevage": {
+  "max": 2048,
+  "qualite": 86,
+  "images": [
+   {
+    "nom": "k:poussin-sable",
+    "source": "betes/poussin-sable",
+    "haut": 150
+   },
+   {
+    "nom": "k:chat-colat",
+    "source": "betes/chat-colat",
+    "haut": 150
+   },
+   {
+    "nom": "k:souricotta",
+    "source": "betes/souricotta",
+    "haut": 150
+   },
+   {
+    "nom": "k:lapain-d-epices",
+    "source": "betes/lapain-d-epices",
+    "haut": 150
+   },
+   {
+    "nom": "k:chou-ette",
+    "source": "betes/chou-ette",
+    "haut": 150
+   },
+   {
+    "nom": "k:geai-nievre",
+    "source": "betes/geai-nievre",
+    "haut": 150
+   },
+   {
+    "nom": "k:labradore",
+    "source": "betes/labradore",
+    "haut": 150
+   },
+   {
+    "nom": "k:porc-epice",
+    "source": "betes/porc-epice",
+    "haut": 150
+   },
+   {
+    "nom": "k:salamenthe",
+    "source": "betes/salamenthe",
+    "haut": 150
+   },
+   {
+    "nom": "k:merle-ingue",
+    "source": "betes/merle-ingue",
+    "haut": 150
+   },
+   {
+    "nom": "k:fennec-plus-ultra",
+    "source": "betes/fennec-plus-ultra",
+    "haut": 150
+   }
+  ]
+ },
+ "elevage-montures": {
+  "max": 2048,
+  "qualite": 86,
+  "images": [
+   {
+    "nom": "k:ane-anis",
+    "source": "betes/ane-anis",
+    "haut": 330
+   },
+   {
+    "nom": "k:cheval-de-trevise",
+    "source": "betes/cheval-de-trevise",
+    "haut": 330
+   },
+   {
+    "nom": "k:chamoka",
+    "source": "betes/chamoka",
+    "haut": 330
+   },
+   {
+    "nom": "k:escargot-de-bourgogne",
+    "source": "betes/escargot-de-bourgogne",
+    "haut": 330
+   },
+   {
+    "nom": "k:elephant-de-porcelaine",
+    "source": "betes/elephant-de-porcelaine",
+    "haut": 330
+   },
+   {
+    "nom": "k:cygnature",
+    "source": "betes/cygnature",
+    "haut": 330
    }
   ]
  }

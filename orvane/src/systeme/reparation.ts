@@ -8,12 +8,12 @@ import type { CaracObjet } from '../types/contenu';
 import type { Artisan, InstanceObjet } from '../types/etat';
 import { caracteristiques, pieces } from './caracteristiques';
 import { apparenceSure, idNeuf, nomSur } from './compte';
-import { BLE_MAX, EMPLACEMENTS, METIERS, NIVEAU_MAX, NOMS_CARAC, PILE_MAX, PLACES } from './constantes';
+import { BLE_MAX, ELEVAGE, EMPLACEMENTS, METIERS, NIVEAU_MAX, NOMS_CARAC, PILE_MAX, PLACES } from './constantes';
 import { niveauPourXp, xpNiveau } from './courbes';
 import { retirerInvalides } from './equipement';
 import type { CompteEtendu, MisDeCote } from './etendu';
 import { niveauPourXpMetier, xpMetierNiveau } from './metiers';
-import { defObjet, tirerObjet, type Stats } from './objets';
+import { defObjet, estBete, tirerObjet, type Stats } from './objets';
 import { borner, entrees, estObjet } from './outils';
 import { capitalTotal, capitalUtilise, capitalVide } from './points';
 import { defQuete, quetesEnCours, totalObjectif } from './quetes';
@@ -85,7 +85,7 @@ export function exemplaireSur(at: Atelier, x: unknown, b: Bilan): InstanceObjet 
   if (!def) return o;
   if (!def.equipement) {
     o.uid = ref;
-    delete o.stats; delete o.epices;
+    delete o.stats; delete o.epices; delete o.repas;
     return o;
   }
   if (o.n !== 1) { o.n = 1; b.quantites++; }
@@ -99,6 +99,10 @@ export function exemplaireSur(at: Atelier, x: unknown, b: Bilan): InstanceObjet 
     const lues = suite(x.epices), bonnes = lues.filter(e => estObjet(e) && String(e.carac) in NOMS_CARAC && Number.isInteger(e.valeur) && e.valeur !== 0) as { carac: CaracObjet; valeur: number }[];
     if (bonnes.length !== lues.length || !Array.isArray(x.epices)) b.jets++;
     if (!bonnes.length) delete o.epices; else if (bonnes.length !== lues.length || !Array.isArray(x.epices)) o.epices = bonnes;
+  }
+  if (x.repas !== undefined) {
+    const lus = estBete(def) ? lisible(x.repas) : null;
+    if (lus === null || lus <= 0) delete o.repas; else o.repas = borner(Math.round(lus), 1, ELEVAGE.repas.at(-1)!);
   }
   return o;
 }

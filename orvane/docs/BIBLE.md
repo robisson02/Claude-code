@@ -61,8 +61,8 @@ du code, voir `ARCHITECTURE.md`.
 | Ceinture | cordons, ceintures à couteaux | taille |
 | Sabots | sabots, bottes de marché, chaussons de fournil | pieds |
 | Outil | rouleaux, couteaux, hachoirs, louches, cannes à pêche, fouets, spatules… | oui, main |
-| Mascotte | petits animaux du marché (chaton-gâteau, poussin-sablé…) | trotte aux pieds de l'artisan sur la carte, saute de joie quand on la touche ; n'entre pas en combat |
-| Monture | dès le niveau 60 (âne-anis, chèvre-chariot, escargot de Bourgogne…) | chevauchée hors combat (selles et tailles : `src/rendu/montures.ts`) ; la brigade va à l'allure de qui mène, ×1,6 |
+| Mascotte | petits animaux du marché (chaton-gâteau, poussin-sablé…) | trotte aux pieds de l'artisan sur la carte, saute de joie quand on la touche, grandit quand on la nourrit (§6.4) ; n'entre pas en combat |
+| Monture | dès le niveau 60 (cerf-ise, taco-tacot, escargot de Bourgogne…), et l'âne-anis de l'Éleveur dès le niveau 40, plus lent | chevauchée hors combat (selles et tailles : `src/rendu/montures.ts`) ; la brigade va à l'allure de qui mène, ×1,6 (âne-anis ×1,4) |
 | Fève (6) | les fèves légendaires (partie 10) | éclat dans la médaille |
 
 ### 3.2 Poids des caractéristiques (le « budget » d'un objet)
@@ -185,7 +185,7 @@ par la nature (mer, falaise, montagne) : il faut alors un passage.
 Toujours tirés du décor (déjà conçus pour l'Astrelier : marche, pont, passe-plat, monte-plats, toboggan, Four banal, Grande Pelle, sieste).
 Dans le grand monde :
 - **Marche** au bord des cartes ; **ponts** (pont de saucisson des Gorges, ponts de caramel des Îles Flottantes) ;
-- **Fours banals** : un par zone et deux à Grand-Étal ; on allume celui qu'on touche, puis on voyage entre les fours allumés pour un peu
+- **Fours banals** : un par pays et deux à Grand-Étal (le quai et la place), 29 en tout ; on allume celui qu'on touche, puis on voyage entre les fours allumés pour un peu
   de Blé (prix selon la distance) ;
 - **Barque de crème** sur la Mer de Crème anglaise ; **cloche à plongée** vers les Abyscuits ; **escalier des Patacombes** à Grand-Étal ;
   **tapis roulants** du Massif-Centrale ; **monte-plats** des Purénées ; **toboggan** des Monts d'Or ; **passe-plats** jumeaux ;
@@ -243,7 +243,7 @@ Un point de récolte se vide puis repousse. Une récolte prend 1 à 3 secondes ;
 | Couturier | toques et tabliers |
 | Sabotier | sabots et ceintures |
 | Orfèvre | médailles et bagues |
-| Éleveur | mascottes, montures et leur nourriture |
+| Éleveur | friandises, mascottes et montures (§6.4) |
 
 Recettes : 2 à 8 ingrédients selon le niveau (ressources de monstres, récoltes, fabrications). XP de métier à la récolte et à la
 fabrication. Une fabrication prend un instant ; on peut fabriquer par lots.
@@ -254,6 +254,13 @@ Elles se portent comme les autres, mais **aident leur métier dès qu'on les a s
 Une à quatre pièces : +5, 10, 15 puis 30 % d'XP de métier, et 3, 6, 10 puis 20 chances sur 100 de plus de doubler une récolte ou de réussir un **tour de main** à
 l'établi (une fabrication offerte ; pour une pièce d'équipement, le meilleur de deux jets). Noms et textes : `docs/tenues-de-metier.json`, montés par
 `npx tsx outils/monter-tenues.ts` ; chiffres : `TENUE` dans `src/systeme/constantes.ts`.
+
+### 6.4 L'élevage
+L'Éleveur cuisine onze **friandises** (du croûton de récompense au gueuleton royal) et apprivoise dix-sept bêtes, onze mascottes et six montures, du niveau 10 au
+niveau 192. Celles des pays (dix-sept mascottes, dix montures) se gagnent toujours chez elles ; celles de l'Éleveur donnent de l'affinité, ce qu'aucune autre ne fait.
+**Toute bête mange** : une friandise convient jusqu'à un certain niveau de bête. Après 2, 5, 9, 14 puis 20 friandises, elle grandit, à l'écran aussi, et son jet gagne 6 %
+(30 % en tout ; jamais de CM, de Pas, de Rayon ni de commis). Les épices n'en sont pas gênées. Noms, textes et ingrédients : `docs/elevage.json`, montés par
+`npx tsx outils/monter-elevage.ts` ; dessins : `outils/art/betes.py` ; chiffres : `ELEVAGE` dans `src/systeme/constantes.ts`.
 
 ## 7. Économie
 - Le **Blé** (monnaie) : butin, quêtes, ventes aux marchands, ventes au Comptoir.

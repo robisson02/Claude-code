@@ -46,7 +46,7 @@ export function cherche(texte: string, voulu: string): boolean {
 export const NOMS_RAYONS: Record<ObjetDef['type'], string> = {
   equipement: 'Équipement', ressource: 'Ressource', consommable: 'Consommable', quete: 'Objet de quête', cle: 'Clé', epice: 'Épice', divers: 'Divers'
 };
-const SOUS_TYPES: Record<string, string> = { recolte: 'Récolte', monstre: 'Prise sur un monstre', fabrication: 'Fabrication', boss: 'Prise sur un boss' };
+const SOUS_TYPES: Record<string, string> = { recolte: 'Récolte', monstre: 'Prise sur un monstre', fabrication: 'Fabrication', boss: 'Prise sur un boss', friandise: 'Friandise' };
 export const genreObjet = (def: ObjetDef): string => (def.type === 'ressource' && SOUS_TYPES[def.sousType ?? '']) || NOMS_RAYONS[def.type];
 
 // ---------------------------------------------------------------------------------------------------------------------

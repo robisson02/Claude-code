@@ -276,7 +276,7 @@ export interface ObjetDef {
   id: string;
   nom: string;
   type: 'equipement' | 'ressource' | 'consommable' | 'quete' | 'cle' | 'epice' | 'divers';
-  /** Pour les ressources : 'monstre', 'recolte', 'fabrication', 'boss'. */
+  /** Pour les ressources : 'monstre', 'recolte', 'fabrication', 'friandise', 'boss'. */
   sousType?: string;
   niveau: number;
   /** Prix de référence en Blé (vente au marchand : 20 % ; achat : 100 %). 0 = invendable. */
@@ -301,6 +301,8 @@ export interface ObjetDef {
   consommable?: { usage: 'combat' | 'hors-combat' | 'les-deux'; effets: EffetConso[]; parCombat?: number };
   /** Épices d'Assaisonnement. */
   epice?: { carac: CaracObjet; valeur: number; niveauEpice: 1 | 2 | 3 };
+  /** Une friandise : elle nourrit les mascottes et les montures, jusqu'à ce niveau-là. */
+  repas?: { jusqua: number };
 }
 
 export interface PanoplieDef {
