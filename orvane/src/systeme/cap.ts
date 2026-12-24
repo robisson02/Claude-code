@@ -27,7 +27,7 @@ function chasse(ids: readonly string[], ici: string | null): Cible[] {
 }
 function cueillette(ressource: string, ici: string | null): Cible[] {
   const pays = [...zone(ici), ...D.tout.zones.filter(z => z.id !== ici)].filter(z => z.cartes.some(c => c.recoltes?.some(r => r.ressource === ressource)) || z.recoltes.some(r => r.ressource === ressource));
-  const cartes = pays.slice(0, 1).flatMap(z => z.cartes.filter(c => (c.recoltes ? c.recoltes.some(r => r.ressource === ressource) : c.role !== 'salle' && c.role !== 'boss')).map(c => c.id));
+  const cartes = pays.slice(0, 1).flatMap(z => z.cartes.filter(c => monde.pousses(c.id).some(r => r.ressource === ressource)).map(c => c.id));
   return cartes.length ? [{ cartes, ressource }] : [];
 }
 /** Où un objet se trouve : sur des monstres, dans la nature, sur un étal, sinon à l'établi. Le pays de la quête d'abord. */
@@ -72,6 +72,11 @@ export function ciblesDeQuete(artisan: Artisan, id: string): Cible[] {
   return village ? [{ cartes: [village] }] : [];
 }
 
+/** Les cartes où l'on vient de chercher en vain ce qu'attend l'étape : la boussole fait le tour du pays, au lieu d'aller et venir entre deux cartes vides. */
+const recherches = new WeakMap<Compte, { cle: string; vaines: Map<string, number> }>();
+/** Secondes de jeu avant d'y retourner : les groupes et les récoltes sont revenus. */
+const OUBLI = 300;
+
 /** Vers où marcher : la quête suivie ; sans elle, qui propose la suite de l'histoire. `present` dit si la cible se voit vraiment sur cette carte. */
 export function cap(compte: Compte, artisan: Artisan, present: (c: Cible) => boolean = () => true): Cap | null {
   if (visite(compte)) return null;
@@ -83,6 +88,15 @@ export function cap(compte: Compte, artisan: Artisan, present: (c: Cible) => boo
   // Ici d'abord : ce qui se voit sur la carte passe avant un trajet
   const la = cibles.find(c => c.cartes.includes(ici) && present(c));
   if (la) return { ...commun, cible: la, route: null };
-  const trajets = cibles.flatMap(cible => { const r = monde.route(compte, ici, cible.cartes.filter(c => c !== ici)); return r ? [{ cible, route: r }] : []; }).sort((a, b) => a.route.cartes - b.route.cartes);
-  return trajets[0] ? { ...commun, ...trajets[0] } : null;
+  const cle = `${artisan.id}/${quete}/${artisan.quetes[quete]?.etape ?? ''}`, { temps } = compte.monde;
+  let r = recherches.get(compte);
+  if (r?.cle !== cle) recherches.set(compte, (r = { cle, vaines: new Map() }));
+  const { vaines } = r;
+  for (const [c, t] of vaines) if (t > temps || temps - t > OUBLI) vaines.delete(c);
+  if (cibles.some(c => c.cartes.includes(ici))) vaines.set(ici, temps);
+  const trajet = (sauf: (c: string) => boolean) => cibles.flatMap(cible => { const r = monde.route(compte, ici, cible.cartes.filter(c => c !== ici && !sauf(c))); return r ? [{ cible, route: r }] : []; }).sort((a, b) => a.route.cartes - b.route.cartes)[0];
+  let t = trajet(c => vaines.has(c));
+  // Tout le pays est vu : on repart pour un tour
+  if (!t && vaines.size) { vaines.clear(); t = trajet(() => false); }
+  return t ? { ...commun, ...t } : null;
 }

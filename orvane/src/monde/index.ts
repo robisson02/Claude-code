@@ -4,7 +4,7 @@ import { horloge } from '../noyau/horloge';
 import { contenuCourant } from '../donnees';
 import { caseLibre, chemin } from './chemins';
 import { generer } from './generateur';
-import { contexteDe, graphe, noeud } from './graphe';
+import { contexteDe, graphe, noeud, poussesDe } from './graphe';
 import { passagesDe, prixVoyage } from './passages';
 import { route } from './route';
 import { arrivageDe, difficulteDe, groupesDe, pointsDe, vaincre } from './vie';
@@ -35,6 +35,7 @@ export const monde: ModuleMonde = {
   groupeVaincu: vaincre,
   arrivage: arrivageDe,
   difficulte: difficulteDe,
+  pousses: poussesDe,
   pointsDeRecolte: (compte, id) => pointsDe(compte, carte(id)),
   passages: (compte, id) => passagesDe(carte(id), compte, carte),
   prixVoyage, route,

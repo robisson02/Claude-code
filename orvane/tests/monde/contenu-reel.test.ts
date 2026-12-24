@@ -32,6 +32,13 @@ describe.skipIf(!zones.length)(`les zones écrites (${zones.length})`, () => {
     }
   });
 
+  it('ce qu\'un pays annonce y pousse vraiment, sur une carte au moins', () => {
+    const pousse = (carte: string, r: string): number => monde.carte(carte).recoltes.filter(x => x.ressource === r).length;
+    expect(D.tout.zones.flatMap(z => z.recoltes.filter(r => !z.cartes.some(c => pousse(c.id, r.ressource))).map(r => `${z.id} : ${r.ressource}`))).toEqual([]);
+    // Et l'on sait où sans dessiner la carte : de quoi mener la boussole
+    expect(D.tout.zones.flatMap(z => z.cartes.flatMap(c => monde.pousses(c.id).filter(r => !pousse(c.id, r.ressource)).map(r => `${c.id} : ${r.ressource}`)))).toEqual([]);
+  });
+
   it('un artisan qui débute trouve à sa taille en sortant du premier village', () => {
     for (const z of D.tout.zones.filter(q => q.niveaux?.[0] === 1)) {
       const village = z.cartes.find(c => c.role === 'village')!, voisines = Object.values(graphe().noeuds.get(village.id)!.voisines);

@@ -210,6 +210,8 @@ export function placer(e: Ebauche, voulus?: { a: number[]; m: number[] }): VieEt
     if (i >= 0) { t.retirer(i); mesurer(); }
     return i;
   };
+  // La rive se partage : un banc de chaque sorte d'abord, puis les autres
+  const bancs = ctx.recoltes.filter(r => r.metier === 'pecheur'), aPecher = Array.from({ length: Math.max(0, ...bancs.map(r => r.n)) }, (_, k) => bancs.filter(r => k < r.n).map(r => r.ressource)).flat();
   for (const r of ctx.recoltes) {
     if (r.metier === 'pecheur') {
       const rive = (ecart: number, seuil: number): number => meilleure(q => (posable(q, SORTIE | PONT | GUE) && points.every(o => distance(o, q) >= ecart) && maisons.every(o => distance(o, q) >= 2) && loinDesSorties(q, seuil) && eauPres(q) >= 0 ? alea.suivant() * 6 - 8 * cache[eauPres(q)]! : null));
@@ -218,12 +220,12 @@ export function placer(e: Ebauche, voulus?: { a: number[]; m: number[] }): VieEt
         const pris = [...points, ...cachees, ...poses], ecart = (q: number): number => pris.reduce((m, o) => Math.min(m, distance(o, q)), 99);
         return alea.melange([...CASES].filter(q => posable(q, STRUCTURE) && loinDesSorties(q, 6) && CV[q]! > 4 && CV[q]! < 50 && cache[q]! < 0.3 && eauPres(q) >= 0)).slice(0, 14).reduce((m, q) => (m < 0 || ecart(q) > ecart(m) ? q : m), -1);
       };
-      for (let k = 0; k < r.n; k++) {
+      for (const ressource of aPecher.splice(0)) {
         let i = e.traits.has('large') ? banc() : rive(4, 4);
         if (i < 0) i = ouvrirRive();
         if (i < 0) i = rive(2, 3);
         if (i < 0) break;
-        ajouter(r.ressource, i, amarrer(eauPres(i)));
+        ajouter(ressource, i, amarrer(eauPres(i)));
       }
       continue;
     }

@@ -35,11 +35,13 @@ describe('grimoire converti', () => {
   const TENUS: Partial<Record<(typeof CLASSES)[number], string[]>> = {
     bouchevalier: ['bouchevalier.chef-d-oeuvre-l-etal-royal'], levainqueur: ['levainqueur.chef-d-oeuvre-la-grande-fournee'], patissorcier: ['patissorcier.glacage', 'patissorcier.glacage-a-la-louche'], pateladin: ['pateladin.pate-en-croute']
   };
+  // Redits autrement, sans rien changer au sort : « toi seul » ne convient pas à tout le monde.
+  const REDITS = ['levainqueur.levee-de-boucliers'];
   it('n\'a changé que les dégâts de l\'ancien prototype, pour mettre les cinq éléments à égalité, et cinq sorts qui ne tenaient pas parole', () => {
     const ancien = lireAncienGrimoire(), coups = (x: unknown): number[] => [...JSON.stringify(x).matchAll(/"type":"degats","element":"\w","min":(\d+),"max":(\d+)/g)].flatMap(m => [Number(m[1]), Number(m[2])]);
     const sansCoups = (x: unknown): unknown => JSON.parse(JSON.stringify(x, (k, v) => (v && v.type === 'degats' ? { ...v, min: 0, max: 0, maitre: 0 } : v)));
     for (const c of CLASSES) {
-      const sansTenus = (g: Grimoire): unknown => sansCoups(g[c].map(p => [p.base, p.declinaison].map(s => (TENUS[c]?.includes(s.id) ? { ...s, texte: '', effets: [] } : s))));
+      const sansTenus = (g: Grimoire): unknown => sansCoups(g[c].map(p => [p.base, p.declinaison].map(s => (TENUS[c]?.includes(s.id) ? { ...s, texte: '', effets: [] } : REDITS.includes(s.id) ? { ...s, change: '' } : s))));
       expect(sansTenus(grimoire)).toEqual(sansTenus(ancien));
       const avant = coups(ancien[c]), apres = coups(grimoire[c]);
       expect(apres).toHaveLength(avant.length);

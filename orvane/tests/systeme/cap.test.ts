@@ -1,9 +1,10 @@
 // Le cap : ce qu'attend la quête suivie devient un lieu où marcher, et ce qu'on y cherche.
 import { beforeEach, describe, expect, it } from 'vitest';
+import { monde } from '../../src/monde';
 import { systeme } from '../../src/systeme';
 import { ciblesDeQuete } from '../../src/systeme/cap';
 import type { Cible } from '../../src/types/api';
-import type { ZoneDef } from '../../src/types/contenu';
+import type { QueteDef, ZoneDef } from '../../src/types/contenu';
 import type { Artisan, Compte } from '../../src/types/etat';
 import { aller, creer, donner, ok, preparer } from './contenu';
 
@@ -73,6 +74,32 @@ describe('le cap', () => {
     expect(systeme.cap(compte, a)).toMatchObject({ etat: 'suivre', cible: { monstres: ['mulot'] }, route: null });
     // Aucun mulot sur cette carte : on va voir à côté
     expect(systeme.cap(compte, a, () => false)).toMatchObject({ route: { but: 'prairie.porte', cartes: 1, bord: 'E' } });
+  });
+
+  it('fait le tour des cartes vides au lieu d\'aller et venir entre deux, puis recommence', () => {
+    // Des mulots partout, et nulle part où on les voie : trois cartes en ligne, on ne revient à la première qu'après la dernière
+    monter(pre => { const v = pre.cartes.find(c => c.id === 'prairie.village')!; v.role = 'sauvage'; });
+    prendre('q-tuer'); aller(a, 'prairie.village');
+    const but = (): string | undefined => systeme.cap(compte, a, () => false)?.route?.but, vus: string[] = ['prairie.village'];
+    for (let k = 0; k < 4; k++) { const b = but()!; expect(but(), 'demander deux fois ne change rien').toBe(b); vus.push(b); aller(a, b); }
+    expect(vus.slice(0, 3)).toEqual(['prairie.village', 'prairie.champ', 'prairie.porte']);
+    expect(new Set(vus.slice(1, 4)).size, vus.join(' → ')).toBeGreaterThan(1);
+    expect(vus[3]).not.toBe(vus[2]);
+    // Plus tard, ou pour une autre étape, on a tout oublié
+    aller(a, 'prairie.village'); compte.monde.temps += 1000;
+    expect(but()).toBe('prairie.champ');
+  });
+
+  it('mène à une récolte là où elle pousse vraiment', () => {
+    compte = preparer(f => {
+      const pre = f['zones/prairie/zone.json'] as unknown as ZoneDef, q = f['zones/prairie/quetes.json'] as unknown as QueteDef[], parler = q.find(x => x.id === 'q-parler')!;
+      pre.bloc = [0, 0]; pre.recoltes = [{ ressource: 'ble-mur', densite: 1 }]; pre.cartes.find(c => c.id === 'prairie.champ')!.recoltes = [];
+      q.push({ ...parler, id: 'q-cueillir', etapes: [{ ...parler.etapes[0]!, objectifs: [{ type: 'recolter', ressource: 'ble-mur', n: 1 }] }] });
+    });
+    a = creer(compte, { niveau: 6 }); aller(a, 'prairie.village');
+    expect(monde.pousses('prairie.champ')).toEqual([]);
+    const [c] = cibles('q-cueillir');
+    expect(c).toMatchObject({ ressource: 'ble-mur' }); expect(c!.cartes).toContain('prairie.porte'); expect(c!.cartes).not.toContain('prairie.champ');
   });
 
   it('donne le premier pas vers une autre carte, même dans un autre pays', () => {

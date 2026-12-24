@@ -210,6 +210,8 @@ export interface ModuleMonde {
   arrivage(groupe: EtatGroupe, temps: number): number;
   /** Difficulté estimée d'un groupe pour la brigade. */
   difficulte(compte: Compte, groupe: EtatGroupe): { note: 'facile' | 'equilibre' | 'rude' | 'mortel'; score: number };
+  /** Ce qui pousse sur une carte, et en combien d'endroits, sans avoir à la dessiner. */
+  pousses(carteId: string): { ressource: string; n: number }[];
   pointsDeRecolte(compte: Compte, carteId: string): { uid: string; ressource: RessourceRecolteDef; case: Case; pleine: boolean }[];
   passages(compte: Compte, carteId: string): { passage: PassageDef; case: Case; acces: Case; possible: boolean; raison?: string }[];
   /** Prix d'un voyage par Four banal. */

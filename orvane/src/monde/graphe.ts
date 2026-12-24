@@ -148,6 +148,44 @@ function mouillee(def: CarteDef, z: ZoneDef, ferme: boolean): boolean {
   return def.traits.some(t => t === 'lac' || t === 'quai' || t === 'plage' || t === 'large' || t.startsWith('riviere')) || ['lac', 'archipel', 'mangrove', 'marais', 'mer'].includes(style) || (ferme && (style === 'cote' || style === 'baie'));
 }
 
+/** Ce qu'un pays annonce y pousse au moins en autant d'endroits. */
+const PIEDS = 3;
+const semis = new WeakMap<ZoneDef, Map<string, { ressource: string; n: number }[]>>();
+/**
+ * Ce qui pousse sur chaque carte d'un pays. On tire au sort, carte par carte ; puis ce que le pays annonce et qui n'a pas assez levé prend la place
+ * de ce qui abonde : un pays où l'on dit trouver du thym en a vraiment.
+ */
+function semisDe(zone: ZoneDef): Map<string, { ressource: string; n: number }[]> {
+  const fait = semis.get(zone);
+  if (fait) return fait;
+  const metier = (r: string): string | undefined => contenuCourant().recoltes.get(r)?.metier, ailleurs = zone.cartes.some(c => mouillee(c, zone, false));
+  const cartes = zone.cartes.map(def => {
+    if (def.recoltes) return { def, n: new Map(def.recoltes.map(r => [r.ressource, r.n])), poids: () => 0 };
+    const al = creerAlea(`${def.graine ?? def.id}/contexte`), [min, max] = POINTS[def.role], total = al.entier(min, max), n = new Map<string, number>();
+    // On pêche là où il y a de l'eau
+    const eau = mouillee(def, zone, BORDS.filter(b => noeud(def.id).voisines[b]).length < 4);
+    const poids = (r: { ressource: string; densite: number }): number => r.densite * (metier(r.ressource) !== 'pecheur' ? (auLarge(def) ? 0 : 1) : eau ? 1.6 : ailleurs ? 0 : 0.3);
+    const choix = (zone.recoltes ?? []).map(r => ({ valeur: r.ressource, poids: poids(r) }));
+    for (let k = 0; k < total; k++) { const r = al.pondere(choix); if (r) n.set(r, (n.get(r) ?? 0) + 1); }
+    return { def, n, poids: (r: { ressource: string; densite: number }) => (total ? poids(r) : 0) };
+  });
+  const compte = (r: string): number => cartes.reduce((t, c) => t + (c.n.get(r) ?? 0), 0);
+  // Une carte d'eau n'a guère de place que pour quatre bancs
+  const bancs = (zone.recoltes ?? []).filter(r => metier(r.ressource) === 'pecheur'), parBanc = Math.max(1, Math.floor(4 * bancs.map(r => cartes.filter(c => c.poids(r) > 0).length).reduce((a, b) => Math.max(a, b), 0) / Math.max(1, bancs.length)));
+  for (const r of zone.recoltes ?? []) while (compte(r.ressource) < (bancs.includes(r) ? Math.min(PIEDS, parBanc) : PIEDS)) {
+    const places = cartes.filter(c => c.poids(r) > 0).map(c => ({ c, deja: c.n.get(r.ressource) ?? 0, village: c.def.role === 'village' ? 1 : 0, trop: [...c.n.keys()].filter(q => q !== r.ressource && compte(q) > PIEDS).sort((x, y) => compte(y) - compte(x))[0] }));
+    const la = places.sort((x, y) => Number(!x.trop) - Number(!y.trop) || x.deja - y.deja || x.village - y.village || compte(y.trop ?? '') - compte(x.trop ?? ''))[0];
+    if (!la) break;
+    if (la.trop) { const reste = la.c.n.get(la.trop)! - 1; if (reste) la.c.n.set(la.trop, reste); else la.c.n.delete(la.trop); }
+    la.c.n.set(r.ressource, la.deja + 1);
+  }
+  const m = new Map(cartes.map(c => [c.def.id, [...c.n].map(([ressource, n]) => ({ ressource, n }))]));
+  semis.set(zone, m);
+  return m;
+}
+/** Ce qui pousse sur une carte, sans avoir à la dessiner. */
+export const poussesDe = (id: string): { ressource: string; n: number }[] => { const { def, zone } = noeud(id); return semisDe(zone).get(id) ?? (def.recoltes ?? []).map(r => ({ ressource: r.ressource, n: r.n })); };
+
 /** Tout ce que le générateur doit savoir pour composer la carte. */
 export function contexteDe(id: string): Contexte {
   const n = noeud(id), { def, zone } = n;
@@ -156,22 +194,12 @@ export function contexteDe(id: string): Contexte {
     const vers = n.voisines[b];
     if (vers) sorties.push({ bord: b, vers, ...frontiere(id, vers, b, zone.biome.style === 'route' && noeud(vers).zone.biome.style === 'route'), ...(auLarge(noeud(vers).def) ? { mer: true as const } : {}) });
   }
-  const al = creerAlea(`${def.graine ?? def.id}/contexte`);
-  let recoltes = (def.recoltes ?? []).map(r => ({ ressource: r.ressource, n: r.n }));
-  if (!def.recoltes) {
-    const [min, max] = POINTS[def.role], total = al.entier(min, max), compte = new Map<string, number>();
-    // On pêche là où il y a de l'eau
-    const eau = mouillee(def, zone, sorties.length < 4), ailleurs = zone.cartes.some(c => mouillee(c, zone, false));
-    const choix = (zone.recoltes ?? []).map(r => ({ valeur: r.ressource, poids: r.densite * (contenuCourant().recoltes.get(r.ressource)?.metier !== 'pecheur' ? (auLarge(def) ? 0 : 1) : eau ? 1.6 : ailleurs ? 0 : 0.3) }));
-    for (let k = 0; k < total; k++) { const r = al.pondere(choix); if (r) compte.set(r, (compte.get(r) ?? 0) + 1); }
-    recoltes = [...compte].map(([ressource, nb]) => ({ ressource, n: nb }));
-  }
   const metiers = contenuCourant().recoltes;
   return {
     id, nom: def.nom, zone: zone.id, role: def.role, traits: def.traits ?? [], graine: def.graine ?? def.id, biome: zone.biome, sorties,
     pnj: n.pnj.map(p => { const q = D.pnj(p); return { id: p, role: q.role, ...(q.case ? { case: q.case } : {}), ...(q.regard ? { regard: q.regard } : {}) }; }),
     passages: n.passages.map(p => ({ passage: p, moyen: p.moyen, ...(p.case ? { case: p.case } : {}) })),
-    recoltes: recoltes.map(r => ({ ...r, metier: metiers.get(r.ressource)?.metier ?? null })),
+    recoltes: poussesDe(id).map(r => ({ ...r, metier: metiers.get(r.ressource)?.metier ?? null })),
     groupes: def.groupes ? def.groupes.nombre[1] : zone.biome.style === 'mer' ? 0 : MAISONS[def.role],
     decorsFixes: def.decorsFixes ?? [], decalage: [0, 0], ...(def.plan ? { plan: def.plan } : {}), ...(def.legende ? { legende: def.legende } : {})
   };
