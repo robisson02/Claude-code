@@ -1,6 +1,6 @@
 // La régie : qui tient l'écran (titre, exploration, combat), et la réponse à chaque demande de l'interface.
 import type { Demande, ResultatFinDeCombat } from '../types/api';
-import type { BossDef } from '../types/contenu';
+import type { BossDef, MoyenVoyage } from '../types/contenu';
 import { combat } from '../combat';
 import { groupeBoss } from '../combat/monstres';
 import type { ArtisanCombat } from '../combat/types';
@@ -50,7 +50,8 @@ export class Regie {
         case 'voyager':
           // Le panneau de voyage a déjà payé et déplacé la brigade ; un habitant qui propose un voyage n'a rien fait
           if (jeu.artisan.position.carte !== d.carte || d.case) { const r = systeme.arriver(jeu.compte, { carte: d.carte, ...(d.case ? { case: d.case } : {}) }); if (!r.ok) { ui.message(r.raison!, 'refus'); break; } }
-          son.jouer(d.moyen === 'four-banal' || d.moyen === 'retour-au-four' ? 'four' : 'porte'); await this.explorer(); break;
+          if (this.ou === 'exploration' && d.moyen !== 'pnj') await this.exploration.embarquerPour(d.moyen); else son.jouer('porte');
+          await this.explorer(true, d.moyen === 'pnj' ? undefined : d.moyen); break;
         case 'combat': await this.combatVoulu(d.groupe); break;
         case 'entrer-donjon': await this.donjon(); break;
         case 'service': await this.service(); break;
@@ -64,10 +65,10 @@ export class Regie {
   private async libre(): Promise<boolean> { for (let i = 0; i < 40 && this.enCours; i++) await dormir(100); return !this.enCours; }
 
   /** Montre la carte où se trouve la brigade. Une visite de donjon en cours reprend là où elle en était. */
-  private async explorer(arrivee = true): Promise<void> {
+  private async explorer(arrivee = true, par?: MoyenVoyage): Promise<void> {
     if (systeme.visite(jeu.compte)?.dedans) { await this.donjon(); return; }
     this.ou = 'exploration';
-    await this.exploration.entrer({ arrivee });
+    await this.exploration.entrer({ arrivee, ...(par ? { par } : {}) });
   }
 
   // --- Les combats --------------------------------------------------------------------------------------------------------

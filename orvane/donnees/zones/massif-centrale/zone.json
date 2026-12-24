@@ -115,7 +115,36 @@
       "texte": "Un toit d'entrepôt grand comme un village, avec vue sur d'autres toits ; on y serait bien à deux, sans les rats."
     }
   ],
-  "passages": [],
+  "passages": [
+    {
+      "id": "massif-centrale.centrale-a-chats-tapis-roulant-dernier-kilometre",
+      "moyen": "tapis-roulant",
+      "carte": "massif-centrale.centrale-a-chats",
+      "vers": "massif-centrale.dernier-kilometre",
+      "texte": "Les colis à droite, les gens à gauche. Et on ne court pas."
+    },
+    {
+      "id": "massif-centrale.dernier-kilometre-tapis-roulant-centrale-a-chats",
+      "moyen": "tapis-roulant",
+      "carte": "massif-centrale.dernier-kilometre",
+      "vers": "massif-centrale.centrale-a-chats",
+      "texte": "Le dernier kilomètre, dans l'autre sens : c'est le premier."
+    },
+    {
+      "id": "massif-centrale.rond-point-d-interrogation-tapis-roulant-toit-et-moi",
+      "moyen": "tapis-roulant",
+      "carte": "massif-centrale.rond-point-d-interrogation",
+      "vers": "massif-centrale.toit-et-moi",
+      "texte": "Douze sorties, et celle-ci roule toute seule. Enfin une réponse."
+    },
+    {
+      "id": "massif-centrale.toit-et-moi-tapis-roulant-rond-point-d-interrogation",
+      "moyen": "tapis-roulant",
+      "carte": "massif-centrale.toit-et-moi",
+      "vers": "massif-centrale.rond-point-d-interrogation",
+      "texte": "Retour aux questions. On se tient bien, et on ne tire pas la langue."
+    }
+  ],
   "monstres": ["rond-point-virgule", "transpalettosaure", "neon-neandertal", "semoule-remorque", "cone-glace"],
   "rares": ["cerf-veau-lent"],
   "groupes": [

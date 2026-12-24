@@ -13,6 +13,8 @@ export interface Terrain { readonly scene: Phaser.Scene; hauteurCase(c: Case): n
 export type CampPion = 'ami' | 'ennemi' | 'neutre';
 export interface OptionsPion { case: Case; camp?: CampPion; regard?: Direction; echelle?: number; nom?: string; /** Ce qu'il chevauche. */ monture?: Apparence | null }
 export interface Marqueur { fx: string; teinte?: number }
+/** Où l'emporte autre chose que ses jambes : décalage en unités monde, hauteur au-dessus du sol, taille, opacité ; `prof` : profondeur imposée. */
+export interface Envol { x?: number; y?: number; z?: number; taille?: number; alpha?: number; prof?: number }
 
 const UI = 'pion-ui', TEINTES: Record<CampPion, number> = { ami: 0x6cc4ff, ennemi: 0xff6a58, neutre: 0xffe6b0 };
 const BARRE = { l: 46, h: 7.5 };
@@ -122,18 +124,42 @@ export class Pion {
     return a + (b - a) * s * s * (3 - 2 * s);
   }
 
-  placer(c: Case): void { this.trajets = []; this.finir(); this.case = c; [this.cx, this.cy] = c; this.corps.z = 0; this.caler(); }
+  placer(c: Case): void { this.atterrir(); this.trajets = []; this.finir(); this.case = c; [this.cx, this.cy] = c; this.corps.z = 0; this.caler(); }
   orienter(d: Direction): void { this.tourner(d); }
   regarderVers(c: Case): void { if (c[0] !== this.case[0] || c[1] !== this.case[1]) this.orienter(directionVers(this.case, c)); }
   get enMarche(): boolean { return this.trajets.length > 0; }
 
   private finir(): void { const f = this.fin; this.fin = null; f?.(); }
   private lancer(trajets: Trajet[]): Promise<void> {
-    this.finir();
+    this.finir(); this.atterrir();
     this.trajets = trajets;
     if (!trajets.length) return Promise.resolve();
     this.case = trajets[trajets.length - 1]!.vers;
     return new Promise(f => { this.fin = f; });
+  }
+
+  private envol: { f: (p: number) => Envol; debut: number; duree: number; fin: (() => void) | null } | null = null;
+  private tailles: [number, number] = [1, 1];
+  /** Emporté (chariot, toboggan, monte-plats…) : `f` dit où il est, de 0 à 1. Sa case ne change pas, et il reste où `f` le laisse jusqu'à `atterrir`. */
+  emporter(f: (p: number) => Envol, duree: number): Promise<void> {
+    if (this.envol) this.envol.fin?.(); else this.tailles = [this.corps.echelle, this.monture?.echelle ?? 1];
+    return new Promise(fin => { this.envol = { f, debut: this.terrain.scene.time.now, duree, fin }; this.voler(this.envol.debut); });
+  }
+  /** Les pieds sur terre, à sa case. */
+  atterrir(): void {
+    const v = this.envol; if (!v) return;
+    this.envol = null; this.corps.echelle = this.tailles[0]; if (this.monture) this.monture.echelle = this.tailles[1];
+    this.corps.z = 0; this.transparence(1); this.caler(); v.fin?.();
+  }
+  private voler(t: number): void {
+    const v = this.envol, { corps, monture } = this; if (!v) return;
+    const p = Math.max(0, Math.min(1, (t - v.debut) / v.duree)), e = v.f(p), k = e.taille ?? 1;
+    this.caler();
+    corps.x += e.x ?? 0; corps.y += e.y ?? 0; corps.z = e.z ?? 0; corps.echelle = this.tailles[0] * k;
+    if (e.prof !== undefined) corps.profondeur(e.prof + 0.2);
+    if (monture) { monture.x = corps.x; monture.y = corps.y; monture.z = corps.z; monture.echelle = this.tailles[1] * k; if (e.prof !== undefined) monture.profondeur(e.prof); }
+    this.transparence(e.alpha ?? 1);
+    if (p >= 1 && v.fin) { const f = v.fin; v.fin = null; f(); }
   }
 
   /** Marche le long d'un chemin (qui commence ou non par la case actuelle). `parCase` : millisecondes par case. */
@@ -249,7 +275,7 @@ export class Pion {
       this.trajets.shift();
       if (dernier) { if (marchait && this.porteur.enCours === 'marche') void this.porteur.jouer('repos'); this.finir(); }
     }
-    if (bouge || this.trajets.length) this.caler();
+    if (this.envol) this.voler(t); else if (bouge || this.trajets.length) this.caler();
     if (this.monture) { this.monture.cadence = Math.sqrt(this.allure); this.monture.maj(t); this.seller(); } else this.corps.cadence = this.allure > 1 ? 1 + (this.allure - 1) * 0.55 : 1;
     this.corps.maj(t);
     this.compagnon?.maj(t, dt);
@@ -278,7 +304,7 @@ export class Pion {
 
   detruire(): void {
     if (this.detruit) return;
-    this.detruit = true; this.trajets = []; this.finir(); this.barreDeVie(null); this.marqueurs([]); this.etiquette(null); this.signal(null);
+    this.detruit = true; this.trajets = []; this.finir(); this.envol?.fin?.(); this.envol = null; this.barreDeVie(null); this.marqueurs([]); this.etiquette(null); this.signal(null);
     this.anneauSol.destroy(); this.fleche.destroy(); this.corps.detruire(); this.monture?.detruire(); this.compagnon?.detruire(); this.compagnon = null;
   }
 }

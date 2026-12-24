@@ -4,7 +4,7 @@
 import type { Bord, Case, ClasseId, Direction, Element } from './commun';
 import type {
   ActionDialogue, BonusSort, BossDef, Brique, CaracObjet, Condition, DialogueDef, DonjonDef, GroupeDef, MetierDef, MetierId,
-  MonstreDef, ObjetDef, ObjectifDef, PassageDef, PnjDef, QueteDef, RecetteDef, RessourceRecolteDef, SecretDef, SortDef, SuccesDef, ZoneDef
+  MonstreDef, MoyenVoyage, ObjetDef, ObjectifDef, PassageDef, PnjDef, QueteDef, RecetteDef, RessourceRecolteDef, SecretDef, SortDef, SuccesDef, ZoneDef
 } from './contenu';
 import type {
   Artisan, Compte, Emplacement, EtatGroupe, InstanceObjet
@@ -440,7 +440,7 @@ export type Demande =
   | { quoi: 'titre' }                                              // revenir à l'écran titre
   | { quoi: 'engager'; groupe: string }                            // fiche de groupe : « Engager »
   | { quoi: 'combat'; groupe: string[] }                           // combat lancé par un dialogue ou une quête (identifiants de monstres)
-  | { quoi: 'voyager'; carte: string; moyen: string; case?: Case } // four choisi, retour au four…
+  | { quoi: 'voyager'; carte: string; moyen: MoyenVoyage | 'pnj'; case?: Case } // four choisi, retour au four, ou un habitant qui emmène
   | { quoi: 'entrer-donjon'; donjon: string; difficulte: number }
   | { quoi: 'quitter-donjon' }
   | { quoi: 'service' }                                            // étage suivant du Service sans fin

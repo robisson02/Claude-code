@@ -115,7 +115,16 @@
       "texte": "Une glissade de fromage fondu, creusée par des siècles de tommes pressées, qui file d'une traite vers les Gorges du Lardon."
     }
   ],
-  "passages": [],
+  "passages": [
+    {
+      "id": "monts-d-or.tomme-boggan-toboggan-bourg-en-graisse",
+      "moyen": "toboggan",
+      "carte": "monts-d-or.tomme-boggan",
+      "vers": "gorges-du-lardon.bourg-en-graisse",
+      "texte": "Droit sur les Gorges. On part debout, on arrive coulant.",
+      "sensUnique": true
+    }
+  ],
   "monstres": ["raclette", "chevre-chaud", "tomme-hawk", "meuh-le", "marmotte-de-beurre"],
   "rares": ["gratin-dahuphinois"],
   "groupes": [

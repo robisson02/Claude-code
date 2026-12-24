@@ -1,0 +1,362 @@
+{
+  "classe": "patissorcier",
+  "maitre": "sacha-rine",
+  "accueil": "(Il te saupoudre les DEUX épaules. C'est réservé à la maison.) J'ai une mauvaise nouvelle, mon petit chou : chez nous, qui salit le saladier le lave. … On a le droit de le lécher avant.",
+  "revanche": "On en remet une couche ?",
+
+  "quetes": [
+    {
+      "titre": "Du sucre sur le dos",
+      "resume": "Sacha Rine est tout sucre, tout miel, surtout quand la nouvelle est mauvaise. Là, elle est mauvaise. Heureusement, il a une leçon pour la faire passer : le Glaçage.",
+      "offre": [
+        "> Tu as une leçon pour moi ?",
+        "J'ai surtout une mauvaise nouvelle, mon petit chou : dehors, on va te taper dessus. (Il te saupoudre l'épaule.) Tu vois ? Avec un peu de sucre, ça passe mieux. Le Glaçage, c'est pareil.",
+        "> Du sucre, contre des coups ?",
+        "Une couche, sur un ami ou sur toi. Elle prend vite, et elle prend les coups à ta place. Une par tour, trois au plus, et chacune tient trois tours. À trois couches, on ne sent plus rien. … Plus rien du tout.",
+        "> Qu'on vienne me casser du sucre sur le dos !",
+        "> Et si j'esquivais, plutôt ?"
+      ],
+      "encours": "Une couche à chaque tour, mon petit chou, et AVANT les coups. Après, ça s'appelle un pansement. (Il sucre quand même. Ça ne peut pas faire de mal.)",
+      "etapes": [
+        { "faire": "geste x4", "texte": "Poser quatre couches de Glaçage en combat, sur un allié ou sur toi. Une seule par tour et par personne : commence avant les coups, pas après." },
+        {
+          "faire": "parler sacha-rine",
+          "texte": "Revenir voir Sacha Rine, sur la Place du Marché-Conclu. Il a fait des choux pour fêter ça. Prévoir un grand verre d'eau.",
+          "dit": [
+            "Quatre couches, et pas une bosse ! Goûte-moi ce chou. (Il ne regarde pas le chou. Il regarde ta tête. Dans la vitrine, la brioche rentre la sienne.) Alors ? C'est assez sucré ?",
+            "> Mmmf. (Tes dents sont collées.)",
+            "« Mmmf » ! (Il le note dans un carnet, ravi.) On me dit ça tous les jours. Il me faudrait un avis plus long. Aux Halles, il y a Henri Yettes : lui, il a toujours quelque chose à dire. Regarde bien sa tête, et reviens me la faire.",
+            "> Mmmf ! (Emporter un chou.) {donner chou-d-essai}"
+          ]
+        },
+        {
+          "faire": "rapporter chou-d-essai a henri-yettes",
+          "texte": "À Grand-Étal, porter le chou à Henri Yettes, aux Halles-Truistes, et ne pas quitter sa tête des yeux. Pour en placer une, attendre qu'il respire.",
+          "dit": [
+            "(Il raconte sa matinée à un client. Le client a une barbe. Il ne l'avait pas en arrivant.) … et cette poignée de porte (car il y a une histoire de poignée)… Tiens, un chou ! Justement, ça me rappelle… (Croc.)",
+            "> Alors ?",
+            "… Mmmf. (Toute la halle se retourne. On entend une mouche voler. Elle s'arrête, gênée.)",
+            "> Je crois que ça lui en bouche un coin.",
+            "« Les deux », dit le client. (Il paie, il embrasse tout le monde, il rentre chez lui. Henri, lui, mâche ses mots. Il en a pour un moment.)",
+            "> (Retenir sa tête. Filer avant que ça fonde.)"
+          ]
+        },
+        { "faire": "parler sacha-rine", "texte": "Retourner voir Sacha Rine, sur la Place du Marché-Conclu, et lui refaire le portrait. Celui d'Henri Yettes." }
+      ],
+      "rendue": [
+        "Alors ? Fais-moi sa tête ! (Il a sorti son carnet. Il a taillé son crayon. Il a sucré la mine.)",
+        ">! (Raconter ta matinée. En détail.) | (Il attend la fin. Il n'y en a pas.) Ça, c'est Henri SANS chou. Fais-moi Henri AVEC chou ! | (Reprendre son souffle.)",
+        "> (Ouvrir la bouche. Rien ne sort.)",
+        "… Rien ? Pas un mot ? Pas une parenthèse ? HENRI ?",
+        "> Il en est resté sans voix.",
+        "« Sans voix » ! (Il le souligne deux fois.) Alors, c'était bon. (Il lève les yeux.) … C'était bon, hein ?",
+        "> Et toi ? Tu ne goûtes pas ?",
+        "Moi ? (La sucrière s'arrête en l'air. Une seconde.) J'ai déjà goûté. (Il ne dit pas quand.) Tiens, c'est pour toi. Je t'appelle comme ça depuis le début : autant que ce soit écrit.",
+        "> (L'accrocher bien droit.)"
+      ],
+      "ensuite": "On m'a encore dit « Mmmf », ce matin ! (Il te montre son carnet. Il y en a quatre pages.) Les gens sont d'une gentillesse, mon petit chou.",
+      "gagne": { "objets": ["mon-petit-chou"] }
+    },
+    {
+      "titre": "Une grimace pour deux",
+      "resume": "Sacha Rine a une recette qui dort depuis douze ans. Pour la réveiller, il lui faut du très salé, du très aigre, et quelqu'un pour courir les chercher.",
+      "offre": [
+        "> Elle est neuve, ta sucrière ?",
+        "L'autre était un peu petite. (Celle-ci se tient à deux mains. Il te sucre. Tu disparais une seconde.) Mauvaise nouvelle, mon petit chou : j'ai une recette qui dort. Une grande. Depuis douze ans, elle ne sent plus rien.",
+        "> Et si tu la secouais ?",
+        "J'ai secoué. (Il ouvre un gros livre. Il sucre la page. On ne lit plus le titre.) Il lui faut un choc ! Du très salé, chez Flore Desel, aux Prés-Salés. Et du très aigre, aux Causses-Croûtes : Cass Dalle a un cornichon qui fait rentrer les joues.",
+        "> Je vais la réveiller, ta recette.",
+        "> Chut. Elle a l'air si bien."
+      ],
+      "tot": "Une mauvaise nouvelle, mon petit chou : c'est trop tôt. (Il te sucre.) Voilà. C'est toujours trop tôt, mais ça passe mieux.",
+      "encours": "Elle dort toujours. (Il sucre le livre, pour l'encourager. Dans la vitrine, la brioche a ouvert une ombrelle.)",
+      "etapes": [
+        {
+          "faire": "rapporter pointe-de-sel x4 a flore-desel",
+          "texte": "Aux Prés-Salés, prendre quatre pointes de sel aux Sali-cornes, puis les porter à Flore Desel, à Bêle-Île-en-Prés. Elle ne vend qu'à la pincée. Ça tombe bien : il en faut une.",
+          "attend": "Quatre pointes de sel, et je te fais ça. … Et un sourire. Mais ça, tu l'as déjà.",
+          "dit": [
+            "Merci, monsieur ! … Et un petit merci en plus. (Le client s'incline.) « Merci à vous ! … Et un petit en plus. » (Elle se tourne vers toi.) Il est comme moi. On se dit au revoir depuis ce matin.",
+            "> Il me faut de quoi réveiller une recette.",
+            "(Elle pile les quatre pointes. Elle trie. Il reste un grain. Un seul.) Voilà. Avec ça, on sale un lac. … Et une baignoire.",
+            "> D'habitude, tu en ajoutes toujours un.",
+            "C'est celui-là. J'ai enlevé les autres.",
+            "> (Les laisser se remercier.) {donner grain-de-trop}"
+          ]
+        },
+        {
+          "faire": "parler cass-dalle",
+          "texte": "Aux Causses-Croûtes, demander un cornichon à Cass Dalle, à Pain-Sec-les-Eaux. Bien lire le mode d'emploi avant de l'approcher de sa figure.",
+          "dit": [
+            "(Devant elle, un client, la bouche coincée autour d'un sandwich de huit étages.) Un : il a mordu. Deux : il est resté bouche bée. Ça fait trois heures qu'il en est au deux.",
+            "> Il te reste un cornichon ?",
+            "Le dernier. Un : tu croques. Deux : un œil se ferme. Trois : l'autre aussi. Quatre : toute la figure rentre à l'intérieur.",
+            ">! (Tirer sur le client.) | (Le client vient. Le banc aussi.) Un : on ne tire pas sur les clients. Deux : relire le un. | (Reposer le client, et le banc.)",
+            "> Une moitié pour lui, une moitié pour moi.",
+            "(Un œil. L'autre. Clac ! La figure rentre, et la bouche se referme enfin.) « … Ça manque de moutarde », dit le client. Cinq : on lui fait l'addition.",
+            "> (Emballer l'autre moitié.) {donner demi-cornichon}"
+          ]
+        },
+        {
+          "faire": ["rapporter grain-de-trop a sacha-rine", "rapporter demi-cornichon a sacha-rine"],
+          "texte": "Rapporter le grain et le demi-cornichon à Sacha Rine, sur la Place du Marché-Conclu. Sans les mélanger, sans les respirer, et sans pleurer dessus.",
+          "dit": [
+            "Enfin, un choc ! (Il pose le grain sur le cornichon. Il les regarde avec respect. Puis il les sucre.)",
+            "> Tu viens de sucrer un cornichon.",
+            "Juste un nuage. Par politesse. (Il croque. À l'autre bout de la Place, un passant a senti l'odeur, et il pleure. Ici, rien. On attend.) … Exquis.",
+            "> (Faire la grimace à sa place.)",
+            "(Il voit ta tête. Il fait la même, trois secondes trop tard.) … Affreux, je veux dire ! Quelle horreur ! C'était bien une horreur, hein ?",
+            "> … Et la recette ? Elle s'est réveillée ?",
+            "Elle a bougé. Un peu. (Il referme le livre, très vite.) Tiens, mets ça : c'est ma tenue du goûter. Je ne m'en sers plus trop. (Il a sucré les poches.)",
+            "> Merci. Elle croustille."
+          ]
+        }
+      ],
+      "ensuite": "On dit partout que je sucre les fraises. (Il sucre une fraise.) Les gens sont très observateurs, mon petit chou."
+    },
+    {
+      "titre": "Un mauvais quart d'heure",
+      "resume": "Ni le salé ni l'aigre n'ont réveillé la recette de Sacha Rine. Reste l'amer. En Forêt-Noire, un horloger garde une pendule en chocolat que même lui n'ose pas croquer.",
+      "offre": [
+        "> … Ta sucrière a des roues ?",
+        "Et un frein. (Il neige sur tes sabots. Dans la vitrine, la brioche a creusé un tunnel.) Mauvaise nouvelle, mon petit chou : la recette dort encore. Il lui faudrait de l'amer. Du noir. De l'impitoyable.",
+        "> Et ça se trouve où ?",
+        "En Forêt-Noire. Justin Copeau fait des pendules en chocolat : demande-lui un mauvais quart d'heure. Et donne un chou à Bretzel, sa voisine. Elle m'a dit que c'était bon, mais je n'ai pas compris sa tête.",
+        "> Un mauvais quart d'heure, et je reviens.",
+        "> J'en ai déjà passé un ce matin."
+      ],
+      "tot": "Trop tôt, mon petit chou. (Il sucre une fois.) Et ce n'est pas tout. (Il sucre deux fois.) … Si, c'est tout.",
+      "encours": "La recette a remué ! (Il entrouvre le livre. Une page retombe.) … Ah. Non. C'était un courant d'air. (Il le sucre aussi.)",
+      "etapes": [
+        {
+          "faire": "rapporter coulis-du-temps x5 a justin-copeau",
+          "texte": "En Forêt-Noire, prendre cinq coulis du temps aux Coucoulis, puis les porter à Justin Copeau, l'horloger de Bedaine-Bedaine. Ne pas lui demander l'heure : il la mange.",
+          "attend": "Un quart d'heure, ça ne se décolle pas tout seul. Il me faut cinq coulis du temps. (Crac.) … Celui-là s'est décollé tout seul.",
+          "dit": [
+            "(Au fond de l'atelier, une pendule toute noire. Elle a encore son toit. Il la contourne de loin.) Cent pour cent cacao. C'est la seule que je ne mange pas. C'est aussi la seule à l'heure.",
+            "> Tu n'y as jamais goûté ?",
+            "Juste un copeau. Une fois. (Il s'assied.) J'ai vu défiler toute ma vie. Il n'y avait pas de dessert.",
+            "> Il m'en faut un quart d'heure.",
+            "Un MAUVAIS quart d'heure ? (Il verse le coulis. Il tire, les yeux fermés. La pendule grogne.) De midi à midi et quart. … C'est pour quelqu'un que tu n'aimes pas ?",
+            "> Si. Beaucoup. (L'emballer deux fois.) {donner mauvais-quart-d-heure}"
+          ]
+        },
+        {
+          "faire": "parler bretzel",
+          "texte": "Toujours à Bedaine-Bedaine, faire goûter un chou de Sacha à Bretzel, la boulangère aux bras croisés. Elle a les bras pris : il faudra viser.",
+          "dit": [
+            "(Elle ouvre la bouche. Tu vises. Elle mâche, les bras croisés. Sa tête ne dit rien.) C'est horriblement sucré. Ça ne se voit pas, alors je te le dis.",
+            "> Et à Sacha, tu le lui as dit ?",
+            "Il m'a demandé : « C'est assez sucré ? » Avec ses yeux. J'ai dit : « Oui. » Tout le monde dit « oui ». Et la sucrière grossit.",
+            "> Moi, j'ai dit : « Mmmf. »",
+            "C'est pire. (Elle regarde ses bras.) Il ne se rend compte de RIEN, ce garçon. Et moi qui le vois… je suis restée les bras croisés.",
+            "> (Lui tapoter le coude.)"
+          ]
+        },
+        {
+          "faire": "rapporter mauvais-quart-d-heure a sacha-rine",
+          "texte": "Rapporter à Sacha Rine son mauvais quart d'heure, et lui dire la vérité sur ses choux. Ça ne prend qu'une seconde. Normalement.",
+          "dit": [
+            "(Il le sucre. Il le croque. Midi sonne dans sa bouche, et toute la Place frissonne. Lui, il attend. Tu comptes jusqu'à sept.) … Exquis. Et Bretzel ? C'était assez sucré ?",
+            "> C'était beaucoup trop…",
+            "(Il lève les yeux. Ils sont immenses. Un grain de sucre tremble au bout d'un cil.) Beaucoup trop… ?",
+            ">! … sucré. | (Le grain tombe. Tic. On l'entend jusqu'aux Halles. Toute la Place te regarde. La brioche aussi.) Trop QUOI ? | … rien du tout. Je reprends.",
+            "> … peu. Beaucoup trop peu.",
+            "Je le SAVAIS ! (Il commande une échelle. Puis il regarde le livre, et il s'assied.) Mais elle dort, mon petit chou. Rien ne me réveille. … Rien ne LA réveille. Il lui faut un bon coup de fouet.",
+            "> Ça, je sais faire."
+          ]
+        },
+        {
+          "faire": "duel",
+          "texte": "Donner à Sacha Rine un bon coup de fouet. Il se remet une couche à chaque tour : frappe tôt, avant la troisième. Et sors de sa ligne : son Eau douce tire tout droit.",
+          "dit": [
+            "(Il serre le frein de la sucrière.) Ne fais pas semblant, mon petit chou. Si je sens quelque chose… si ELLE sent quelque chose, je te le dirai.",
+            "> Et fouette, pâtissier !",
+            "> Je finis d'abord mon chou."
+          ]
+        }
+      ],
+      "rendue": [
+        "(Il est assis par terre, la meringue de travers. Il se tient les côtes. Il rit.) Aïe ! AÏE ! Ça, je l'ai SENTI !",
+        "> Tu as l'air ravi.",
+        "Douze ans que… (Il s'arrête de rire. Il cherche du sucre.) … que la recette attendait ça. Elle a eu très mal. Elle te remercie.",
+        "> Elle est réveillée ?",
+        "Non. (Il l'a dit sans sucre. Il s'en aperçoit. Il sucre.) Prends mon fouet. C'était celui des grandes occasions. Avec moi, il s'ennuie.",
+        "> On lui en trouvera, des occasions."
+      ],
+      "ensuite": "J'ai encore une bosse, mon petit chou ! (Il appuie dessus, tout content.) Aïe. (Il rappuie.) Aïe. Quel délice."
+    },
+    {
+      "titre": "Avaler sa langue",
+      "resume": "Ni le salé, ni l'aigre, ni l'amer, ni les coups de fouet. Il reste le piquant. Sur la Nationale Sept-Épices, quelqu'un goûte à tout, même à ce qu'on ne dit pas.",
+      "offre": [
+        "> Il neige, sur la Place ?",
+        "C'est moi, mon petit chou ! (Il est en haut d'une échelle, contre la sucrière. La brioche s'est cachée derrière toi.) Mauvaise nouvelle : la recette dort toujours. Il ne me reste que le piquant.",
+        "> Et si ça ne marche pas non plus ?",
+        "(Il sucre. Longtemps. On ne voit plus l'échelle.) … Sur la Nationale Sept-Épices, Papi Rika goûte à tout. Porte-lui un chou de ma part, et dis-moi ce qu'il en pense. Un peu. Pas trop. Et couvre-toi : là-bas, ça pique.",
+        "> Trois couches, et je pars !",
+        "> J'attends que la neige fonde."
+      ],
+      "tot": "J'ai bien une mauvaise nouvelle pour toi, mais elle n'est pas mûre. (Il la sucre. Il la range.) Plus tard.",
+      "encours": "Ne t'en fais pas, mon petit chou, tout va bien ! (Il sucre « tout va bien ». Deux fois.)",
+      "etapes": [
+        { "faire": "geste x8", "texte": "Poser huit couches de Glaçage en combat. Trois tours de suite sur la même personne, et la voilà en triple épaisseur. Là où tu vas, ce ne sera pas de trop." },
+        {
+          "faire": "rapporter ticket-pimente x5 a papi-rika",
+          "texte": "Sur la Nationale Sept-Épices, prendre cinq tickets pimentés aux Piments-Péages, puis les porter à Papi Rika, à la Croisée-des-Cumins. Lui offrir un chou. Reculer.",
+          "attend": "Cinq tickets pimentés, et je te fais du piquant. Quatre, ça chatouille. (Il éternue, pour comparer.)",
+          "dit": [
+            "(Il moud tes tickets. Il éternue. Tu es orange.) Voilà du piquant ! Et ça, c'est un chou ? (Il goûte. Il éternue. Et, comme toujours, il annonce le prix.) … Douze ans.",
+            "> Douze ans ? C'est cher, pour un chou.",
+            "C'est ce qu'il a coûté. Quelle pâte ! Quelle main ! Et là-dessus, du sucre, du sucre, du sucre… Celui qui l'a fait n'y a pas goûté. Ni à ce chou-là, ni aux autres. Pourquoi ?",
+            ">! Il surveille sa ligne. | (Il regarde le chou. Le chou lui coule sur les doigts.) Non. Pas lui. | (Compter les couches. Réfléchir.)",
+            "> Il ne sent plus rien.",
+            "(Il touche son nez, pour vérifier.) Un pâtissier sans goût… Et il ne l'a dit à personne. Mon piquant, il va le sucrer aussi ?",
+            "> Il a sucré un cornichon.",
+            "Évidemment. Douze ans qu'il se dore la pilule, et pas au soleil ! (Il te tend un pot.) SANS sucre, tu lui diras : plus d'excuse. Et passe voir Flo Tante, aux Îles Flottantes. C'est la tante de tout le monde : il doit bien être dans le lot.",
+            "> (Prendre le pot, et le large.) {donner pot-aux-piments}"
+          ]
+        },
+        {
+          "faire": "parler flo-tante",
+          "texte": "Aux Îles Flottantes, trouver Flo Tante, à l'Îlot Central, et lui donner des nouvelles de Sacha. Elle va demander s'il mange bien. Elle demande toujours.",
+          "dit": [
+            "Sacha ? Si je le connais ! Je l'appelle « mon poussin », il m'appelle « mon petit chou ». À nous deux, on en fait tout un plat. (Elle rit. Ses aiguilles à tricoter aussi.) Et il mange bien ?",
+            ">! Très bien. | (Les aiguilles s'arrêtent.) Mon poussin. On ne ment pas à sa tante. | (Rougir jusqu'aux sabots.)",
+            "> Il ne sent plus rien. Depuis douze ans.",
+            "(Les aiguilles repartent, très vite.) Et il n'a rien dit. Et il a mis du sucre dessus. Et encore du sucre. … Un bobo, mon poussin, avant de l'emballer, on SOUFFLE dessus. Quelqu'un a soufflé, au moins ?",
+            "> … Je ne crois pas.",
+            "(Elle coupe le fil avec les dents. C'est minuscule, et tout chaud.) Tiens. Un cache-nez, pour sa langue. Et le jour où il n'y aura plus rien par-dessus, mon poussin… tu souffles.",
+            "> Je soufflerai. {donner cache-langue}"
+          ]
+        },
+        {
+          "faire": ["rapporter pot-aux-piments a sacha-rine", "rapporter cache-langue a sacha-rine"],
+          "texte": "Rapporter à Sacha Rine le pot aux piments et le cache-langue. Trouver quoi dire. Ou trouver comment ne rien dire.",
+          "dit": [
+            "Du piquant ! (Il descend de l'échelle. Il ouvre le pot. Il ouvre aussi le robinet de la sucrière.)",
+            "> Sans sucre. C'est Papi Rika qui l'a dit.",
+            "Sans… (Il referme le robinet. Il repose le pot. Il en fait le tour. Deux fois.) Plus tard. J'ai déjà goûté.",
+            "> Tu tournes autour du pot.",
+            "Moi ? (Il s'arrête. Il repart dans l'autre sens.) Et mon chou, au fait ? Il en a pensé quoi ?",
+            "> (Lui tendre le cache-langue.)",
+            "(C'est tout petit. C'est tout chaud. Il comprend ce que c'est. Il comprend que tu sais.) … C'est… pour la recette ?",
+            "> … Oui. Pour la recette.",
+            "(Il le serre contre lui.) Elle te dit merci. (Un temps.) J'ai une mauv… (Il l'a sur le bout de la langue. Ça ne sort pas.) … Ta tenue est prête. Je la gardais pour le jour d'une bonne nouvelle.",
+            "> (La prendre. Attendre un peu, au cas où.)"
+          ]
+        }
+      ],
+      "ensuite": "Bonvour, mon fetit fou ! Fa va ? (Ce n'est pas un cheveu qu'il a sur la langue. C'est un pompon.)"
+    },
+    {
+      "titre": "Sans sucre ajouté",
+      "resume": "Sacha Rine a une bonne nouvelle, et il ne l'a même pas sucrée. C'est inquiétant. La recette qui dort a enfin un nom : le Croquembouche. Il manque quelqu'un pour le goûter.",
+      "offre": [
+        "> Tu as une mauvaise nouvelle ?",
+        "Non, mon petit chou. Une bonne. (Il ne sucre pas. Tu recules d'un pas.) La recette, on va la réveiller à deux. C'est le Croquembouche : cent choux, du caramel, et quelqu'un pour goûter.",
+        "> Quelqu'un… toi ?",
+        "(Il compte les choux. Il les recompte.) Va d'abord au Grand Fournil, voir Madeleine. Demande-lui à quoi on sent que c'est bon. (Très vite.) Quand on ne sent pas. C'est pour la recette.",
+        "> Je demande. Pour la recette.",
+        "> Et si on mangeait les choux ?"
+      ],
+      "tot": "J'ai quelque chose à te… (Il le sucre. On ne le voit plus.) Plus tard, mon petit chou.",
+      "encours": "Quatre-vingt-dix-sept. Quatre-vingt-dix-huit. Quatre-vingt-dix-neuf. (Il cherche sous la table.) Il en manque un, mon petit chou. Le plus petit.",
+      "etapes": [
+        {
+          "faire": "parler madeleine",
+          "texte": "Au Grand Fournil, trouver Madeleine, à la Mie-Temps, et lui demander à quoi on sent que c'est bon. Si elle tend un mouchoir, le prendre.",
+          "dit": [
+            "À quoi on SENT que c'est bon ? (Elle arrête d'emballer.) C'est un PÂTISSIER qui demande ça ?",
+            "> C'est… pour une recette.",
+            "Le sucre, tout seul, ça endort. C'est le sel qui réveille. Chez nous, on fond en larmes : quatre par fournée, ma grand-mère les comptait. … Il pleure souvent, ton pâtissier ?",
+            ">! Comme une fontaine. | (Elle passe un doigt sur ton épaule. Elle goûte.) Du sucre. Pas une larme là-dedans. | (S'épousseter. Dire la vérité.)",
+            "> Jamais. Il sucre.",
+            "Jamais ? Mais où est-ce qu'il met tout ça ? (Elle plie un mouchoir en quatre. Elle l'emballe. Elle fait un joli nœud.) C'est pour lui. Il ne faut pas me le rendre. Il faut s'en servir.",
+            "> Je le garde bien au sec. {donner mouchoir-d-avance}"
+          ]
+        },
+        {
+          "faire": ["rapporter four-millement x5 a sacha-rine", "rapporter mouchoir-d-avance a sacha-rine"],
+          "texte": "Prendre cinq four-millements aux Four-mis du Grand Fournil : ça picote, comme un pied qui se réveille. Puis les rapporter à Sacha Rine, avec le mouchoir.",
+          "attend": "Il me faut cinq four-millements. Il paraît que ça picote, quand ça revient. … Quand la recette revient, je veux dire.",
+          "dit": [
+            "(Il range le mouchoir sans demander pour qui. Il verse les four-millements dans le caramel. Ça chante. Tu approches la cuillère de ta bouche.) NON !",
+            "> (Sursauter. Toute la Place aussi.)",
+            "(Il en a lâché le frein de la sucrière. Elle s'en va toute seule.) C'est trop chaud ! On souffle, d'abord. On souffle TOUJOURS, d'abord.",
+            "> Qui t'a appris ça ?",
+            "Personne. (Un temps.) Justement. (Il monte les choux un par un, de plus en plus vite, de plus en plus haut.) Il en manque un, au sommet. Le plus petit. Fais-le comme tu le sens, mon petit chou. Toi, tu peux.",
+            "> J'y mets un nuage de sucre. Un petit.",
+            "> J'y mets mon grain de sel.",
+            "> Je n'y mets rien. Il est bon comme ça."
+          ]
+        },
+        {
+          "faire": "duel",
+          "texte": "Recevoir le Croquembouche de Sacha Rine. La tour ne tombe pas avant le troisième tour : d'ici là, casse ses couches une à une. Et méfie-toi de sa Charlotte : elle t'enferme sur place.",
+          "dit": [
+            "Un Croquembouche, mon petit chou, ça ne s'explique pas : ça tombe. J'y mets tout mon sucre. Regarde bien : le prochain sera le tien. (Il enfile son cache-langue.) Attenfion la tête !",
+            "> Vide-la, ta sucrière !",
+            "> Je reprends un chou, d'abord."
+          ]
+        }
+      ],
+      "rendue": [
+        "(Il y a des choux partout. Il ouvre le robinet de la sucrière. Rien. Elle sonne creux. Il enlève son cache-langue.) Mon petit chou… j'ai une mauvaise nouvelle. Et je n'ai plus de sucre.",
+        "> Dis-la comme ça.",
+        "Il y a douze ans, j'ai goûté un caramel trop chaud. J'ai dit : « Exquis »… et je n'ai plus rien senti. Alors, j'ai mis une couche. Puis deux. Puis trois. … La recette qui dort, mon petit chou, c'est moi.",
+        "> (Souffler dessus. Tout doucement.)",
+        "(Personne ne l'avait jamais fait. Une larme descend, hésite au bout du nez, et tombe sur un chou. Ploc. Il le mange, pour ne pas laisser de traces.) … C'est salé.",
+        "> Pardon ?",
+        "C'est SALÉ ! (Il s'essuie avec le mouchoir de Madeleine. Il goûte le mouchoir.) Ça AUSSI ! (Il attrape un chou, au hasard. Et là, il fait une grimace. Une vraie. La sienne.) Mais c'est BEAUCOUP trop sucré ! … Et personne ne m'a rien DIT ?",
+        "> (Regarder ses sabots.)",
+        "(Toute la Place regarde ses sabots. La brioche tousse. Il ouvre son carnet : « Mmmf. » « Mmmf. » « Sans voix. ») … Ah. Si. (Il ramasse le chou du sommet. Le tien. Il croque, et il ferme les yeux.)",
+        "> … C'est assez sucré ?",
+        "Exquis. (C'est venu tout de suite.) Exquis, mon petit chou. (On ne saura jamais auquel il parlait.)",
+        "> (En partager un. Sans sucre ajouté.)"
+      ],
+      "ensuite": "J'ai une mauvaise nouvelle, mon petit chou : il n'y a plus de tarte. C'est moi. (Il a de la crème jusqu'aux oreilles.) Elle était EXQUISE. (Dans la vitrine, la brioche recule d'un pas.)",
+      "gagne": { "titre": "De bon goût" }
+    }
+  ],
+
+  "panoplies": {
+    "50": {
+      "nom": "Panoplie du Quatre-Heures", "couleurs": ["#F0AFC0", "#8A4B2F"], "profil": "levure3 remontant2",
+      "texte": "La tenue du goûter. Sacha ne la mettait plus. Il n'a pas dit pourquoi.",
+      "pieces": {
+        "toque": "Béret beurre-sucre | beret uni ruban, change crepe-volante cm-1 | Comme toutes les crêpes, il se plie en quatre pour toi.",
+        "tablier": "Gilet pare-miettes | gilet carreaux bouton | Il arrête les miettes, les coups, et les questions.",
+        "ceinture": "Ceinture à dessert | ceinture vichy medaillon | Avant le goûter, elle serre. Après, elle dessert.",
+        "sabots": "Patins à glacer | souliers uni epingle, change glacage rayon+1 force+10 | Un pas, une couche. Derrière toi, tout brille."
+      }
+    },
+    "150": {
+      "nom": "Panoplie de la Bonne Nouvelle", "couleurs": ["#FBEBD0", "#C47A2C"], "profil": "levure3 remontant2 victuailles1",
+      "texte": "Douze ans dans l'armoire, à attendre une bonne nouvelle. Te voilà.",
+      "pieces": {
+        "toque": "Couronne bijou-caillou-chou | couronne losanges fleur, change glacage tour+1 force+10 | Il manque le hibou. Il la trouvait trop sucrée.",
+        "tablier": "Veste dragée haute | veste broderie bouton, change douceur cm-1 | À tenir hors de portée des enfants, et des ennemis.",
+        "ceinture": "Cordon filé à l'anglaise | cordon uni ruban, change paris-brest cm-1 | Du sucre filé. Tu te retournes : il a filé.",
+        "sabots": "Souliers vernis au caramel | souliers uni medaillon, change piece-montee cm-1 rayon+1 | Laisser refroidir avant d'y mettre le pied. Toujours."
+      }
+    }
+  },
+  "outil": {
+    "nom": "Fouet à lier", "famille": "fouet", "allure": "fouet losanges ruban", "couleurs": ["#D9A24B", "#F0AFC0"], "profil": "levure3 remontant1",
+    "texte": "Il lie les sauces, les crèmes, et quelques amitiés.",
+    "coup": "Coup monté | Des blancs, du poignet, et quelqu'un en dessous.",
+    "change": "coup-de-fouet tour+1 rayon+1"
+  },
+
+  "nouveaux": [
+    "medaille | Mon petit chou | levure2 remontant1, allure broche ruban, change glacage force+15 | Il le dit à tout le monde. À toi, il l'a écrit.",
+    "quete | Chou d'essai | meringue #FFF3E4 #E8A9B8 | Trois couches de glaçage. S'il tombe, recule tes orteils.",
+    "quete | Grain de trop | sel-cristal #F4F7F5 #9FB8C0 | Un seul grain. Dans un verre d'eau, il fait une tempête.",
+    "quete | Demi-cornichon | gousse #5E8C3A #C7D98A | L'autre moitié a refermé un client.",
+    "quete | Mauvais quart d'heure | chocolat #2A1510 #5A2E1E | De midi à midi et quart, cent pour cent cacao. On le sent passer. D'habitude.",
+    "quete | Pot aux piments | confiture-pot #C8321E #F6E7C8 | On l'a découvert une fois. Depuis, on le laisse couvert.",
+    "quete | Cache-langue | laine #E8747C #F7DFA8 | Comme un cache-nez, en plus court. Au bout, c'est le pompon.",
+    "quete | Mouchoir d'avance | tissu #FFFFFF #BFD4E6 | Plié en quatre, et bien sec. Pour l'instant."
+  ]
+}

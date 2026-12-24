@@ -116,7 +116,24 @@
       "texte": "Ici les prix baissent, l'eau aussi, et il ne reste au fond que des étiquettes."
     }
   ],
-  "passages": [],
+  "passages": [
+    {
+      "id": "bayou-baisse.nouvelle-aioleans-passe-plat-oulan-batavia",
+      "moyen": "passe-plat",
+      "carte": "bayou-baisse.nouvelle-aioleans",
+      "vers": "steppe-tartare.oulan-batavia",
+      "texte": "Le plat part chaud d'ici. Là-bas, il arrive cru. Qui l'eût cru ?",
+      "condition": { "type": "zone-liberee", "zone": "bayou-baisse" }
+    },
+    {
+      "id": "bayou-baisse.oulan-batavia-passe-plat-nouvelle-aioleans",
+      "moyen": "passe-plat",
+      "carte": "steppe-tartare.oulan-batavia",
+      "vers": "bayou-baisse.nouvelle-aioleans",
+      "texte": "Il part cru d'ici. Là-bas, il arrive trempé. On s'habitue.",
+      "condition": { "type": "zone-liberee", "zone": "bayou-baisse" }
+    }
+  ],
   "monstres": ["rascasse-tete", "safran-tome", "grondin-grognon", "moulestique", "croutale"],
   "rares": ["homardi-gras"],
   "groupes": [

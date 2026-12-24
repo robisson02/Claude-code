@@ -121,7 +121,22 @@
       "texte": "Un marché se tenait là la semaine dernière ; la Halle s'est assise dessus, et il ne reste que des lignes blanches."
     }
   ],
-  "passages": [],
+  "passages": [
+    {
+      "id": "nationale-sept-epices.croisee-des-cumins-chariot-pain-sec-les-eaux",
+      "moyen": "chariot",
+      "carte": "nationale-sept-epices.croisee-des-cumins",
+      "vers": "causses-croutes.pain-sec-les-eaux",
+      "texte": "Un chariot, ça tire à gauche. Ça tombe bien : on va à gauche."
+    },
+    {
+      "id": "nationale-sept-epices.pain-sec-les-eaux-chariot-croisee-des-cumins",
+      "moyen": "chariot",
+      "carte": "causses-croutes.pain-sec-les-eaux",
+      "vers": "nationale-sept-epices.croisee-des-cumins",
+      "texte": "Il tire toujours à gauche. On repart donc en marche arrière."
+    }
+  ],
   "monstres": ["bouchon-bougon", "piment-peage", "clou-de-crevaison", "radar-el-hanout", "carda-mome"],
   "rares": ["motard-de-dijon"],
   "groupes": [

@@ -4,6 +4,10 @@
   "arrivee": "Le bitume est tiède, le ciel est bleu, ça sent la cannelle et les départs. Devant toi, une file de véhicules, jusqu'à l'horizon. Derrière toi, une autre. Quelque part, un enfant demande quand on arrive. Personne n'ose lui répondre.",
   "style": "route",
   "flancs": "nationale-sept-epices-terre",
+  "passages": [
+    "croisee-des-cumins chariot causses-croutes.pain-sec-les-eaux : Un chariot, ça tire à gauche. Ça tombe bien : on va à gauche.",
+    "causses-croutes.pain-sec-les-eaux chariot croisee-des-cumins : Il tire toujours à gauche. On repart donc en marche arrière."
+  ],
 
   "monstres": {
     "bouchon-bougon": {

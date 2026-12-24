@@ -111,7 +111,15 @@
       "texte": "Un torrent de jus qui charrie des épluchures : les pêcheurs y lancent du pain, et c'est le pain qu'ils remontent."
     }
   ],
-  "passages": [],
+  "passages": [
+    {
+      "id": "purenees.il-etait-une-foie-monte-plats-pic-du-midi-et-demi",
+      "moyen": "monte-plats",
+      "carte": "purenees.il-etait-une-foie",
+      "vers": "purenees.pic-du-midi-et-demi",
+      "texte": "Le déjeuner du Pic passe par là. D'où la demi-heure de retard."
+    }
+  ],
   "monstres": ["patou-patate", "ours-garbure", "aligot-gator", "iceberger", "mauvais-glacon"],
   "rares": ["spag-yeti"],
   "groupes": [

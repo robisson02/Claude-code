@@ -24,6 +24,7 @@ import { imageDuCap, motDuCap } from './guide';
 import type { Plateau, Tenant } from './plateau';
 import { secretsDe } from '../monde/secrets';
 import { preparerSignes, Secrets, type SecretVu } from './secrets';
+import { arriver, partir } from './voyages';
 
 /** Ce qui dessine chaque moyen de voyage ; les ponts et les bords n'ont rien de plus que le terrain. */
 const DESSINS: Partial<Record<MoyenVoyage, string>> = {
@@ -80,7 +81,8 @@ export class Exploration implements Tenant {
 
   // --- Entrer sur une carte -----------------------------------------------------------------------------------------------
   /** Montre la carte où se trouve l'artisan qui mène. */
-  async entrer(o: { arrivee?: boolean } = {}): Promise<void> {
+  /** `par` : le moyen de voyage qui nous amène (on en ressort sous les yeux du joueur). */
+  async entrer(o: { arrivee?: boolean; par?: MoyenVoyage } = {}): Promise<void> {
     const n = ++this.entree, a = jeu.artisan, p = this.p;
     this.occupe = true; this.intention = null;
     await p.voiler();
@@ -120,6 +122,10 @@ export class Exploration implements Tenant {
     p.ciel?.heure(monde.heure(jeu.compte.monde.temps).heure);
     this.ambiance(carte);
     this.occupe = false; this.derniereCase = this.moi!.case; this.signature = signatureBrigade();
+    if (o.par && !jeu.compte.options.animationsReduites) {
+      const d = this.passages.find(q => q.def.moyen === o.par && memes(q.acces, this.moi!.case));
+      void arriver(o.par, { vue, pions: [this.moi!, ...this.suiveurs], passage: d?.case ?? null, engin: d?.objet?.image ?? null });
+    }
     // On peut déjà jouer pendant que l'image s'éclaire
     void p.devoiler().then(() => {
       if (n !== this.entree || o.arrivee === false) return;
@@ -368,10 +374,22 @@ export class Exploration implements Tenant {
     if (donjon) { await ui.ouvrir('donjon', { donjon }); return; }
     if (!q.possible) { ui.message(q.raison ?? 'Ce passage est fermé.', 'refus'); return; }
     if (def.prix && !(await ui.confirmer(`Ce voyage coûte ${nombre(def.prix)} Blé.`, { titre: def.texte, oui: 'En route !', non: 'Pas maintenant' }))) return;
+    await this.embarquer(def.moyen, q);
     const r = systeme.arriver(jeu.compte, { carte: def.vers, ...(def.versCase ? { case: def.versCase } : {}), moyen: def.moyen, ...(def.prix ? { prix: def.prix } : {}) });
-    if (!r.ok) { ui.message(r.raison!, 'refus'); return; }
-    son.jouer('porte');
-    await this.entrer();
+    if (!r.ok) ui.message(r.raison!, 'refus');
+    await this.entrer(r.ok ? { par: def.moyen } : { arrivee: false });
+  }
+  /** Le petit geste du départ : on saute dedans, et il nous emporte. */
+  private async embarquer(moyen: MoyenVoyage, q: PassageVu | null): Promise<void> {
+    const { vue, moi } = this;
+    if (!vue || !moi || jeu.compte.options.animationsReduites) { son.jouer(moyen === 'four-banal' || moyen === 'retour-au-four' ? 'four' : 'porte'); return; }
+    this.occupe = true; this.intention = null; montrerRepere(null);
+    await partir(moyen, { vue, pions: [moi, ...this.suiveurs], passage: q?.case ?? null, engin: q?.objet?.image ?? null });
+  }
+  /** Un voyage décidé ailleurs (panneau des fours, passeur) : la brigade a déjà changé de carte, mais on la voit encore ici. */
+  async embarquerPour(moyen: MoyenVoyage): Promise<void> {
+    const { moi } = this, q = moi && this.passages.find(x => x.def.moyen === moyen && loin(x.acces, moi.case) <= 1);
+    if (moi && (q || moyen === 'retour-au-four')) await this.embarquer(moyen, q ?? null); else son.jouer(moyen === 'four-banal' ? 'four' : 'porte');
   }
 
   /** Va parler à cette personne, si elle est sur la carte. */

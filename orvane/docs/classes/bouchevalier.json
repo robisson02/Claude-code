@@ -1,0 +1,398 @@
+{
+  "classe": "bouchevalier",
+  "maitre": "gontran-chelard",
+  "accueil": "Quelqu'un du métier ! (Il te tend la main. Il la retire. Il te tend un doigt.) … Pardon. La dernière fois, j'ai serré.",
+  "revanche": "On remet le couvert ?",
+
+  "quetes": [
+    {
+      "titre": "Pardon de te couper",
+      "resume": "Gontran Chelard coupe n'importe quoi en une seconde. Les excuses, ça lui prend la matinée. Il veut bien t'apprendre le Tranchant, si le pain n'y voit pas d'inconvénient.",
+      "offre": [
+        "> Tu m'apprends à couper ?",
+        "Couper, c'est facile. Le plus dur, c'est après. (Il rassure le pain.) Le Tranchant, c'est ça : colle-toi à l'ennemi, entame-le, et pendant deux tours, un quart des dégâts qu'il prend ne se soigne plus de tout le combat.",
+        "> Ça ne se recolle pas ?",
+        "Non. Ce qui est coupé est coupé. … J'ai vérifié. (Derrière lui, quelque chose de très gros dépasse d'un tout petit torchon. Il se décale. Ça ne dépasse plus.) Entame-m'en quatre. Moi, je me bouche les oreilles.",
+        "> Quatre belles entames !",
+        "> Je finis d'abord mon pain."
+      ],
+      "tot": "Tu es encore un peu tendre. (Chez lui, c'est un compliment.) Reviens plus tard, et on coupera. Enfin… toi, tu couperas.",
+      "encours": "Je t'ai mis une chaise, au bord. Au cas où. (Il l'époussette.) … Je ne dis pas que ça va mal se passer ! Pardon.",
+      "etapes": [
+        {
+          "faire": "geste x4",
+          "texte": "Entamer quatre fois la Conservation d'un ennemi en combat : se coller à lui, et frapper avec Tranche de vie ou Coupe-vent. S'il reste loin, le Croc de boucher le ramène."
+        },
+        {
+          "faire": "parler gontran-chelard",
+          "texte": "Revenir voir Gontran Chelard, à l'Arène-Claude, dans Grand-Étal. Il a tout regardé, entre ses doigts.",
+          "dit": [
+            "Quatre, et bien nettes ! Je range la chaise. Elle était pour toi : ici, qui perd a droit à la chaise, c'est la règle. … Tiens, j'ai coupé le pain. Huit tranches. J'en coupe toujours huit.",
+            "> Tu manges tout ça ?",
+            "Moi, une. (Il regarde les sept autres.) Maintenant, les maîtres dînent chacun chez soi. Celle sans croûte, c'est pour Camille. Tu la lui portes ? Moi, quand j'entre dans sa cour, il faut qu'elle sorte.",
+            "> (La prendre, sans serrer.) {donner tranche-sans-croute}"
+          ]
+        },
+        {
+          "faire": "rapporter tranche-sans-croute a camille-embert",
+          "texte": "Porter la tranche sans croûte à Camille Embert, à la Cour Sous-Toutes-Réserves, dans Grand-Étal. S'essuyer les pieds. Deux fois.",
+          "attend": "Les pieds. (Elle regarde tes mains.) … Vides. C'est moins salissant.",
+          "dit": [
+            "Les pieds. (Elle voit la tranche.) … Sans croûte. Il s'en souvient. (Elle ramollit un peu.) Avant, on dînait tous les huit. À la Table. Une grande, une ronde.",
+            "> Et où est-elle, cette table ?",
+            "En voyage. (Elle montre une carte postale, punaisée au mur.) Elle écrit.",
+            ">! Une table, ça n'écrit pas. | (Elle redurcit d'un coup.) Celle-là, si. Et elle a une très jolie écriture. | Pardon. Tu disais ?",
+            "> Je peux la lire ?",
+            "« Il fait beau. La mer est plate. On s'entend bien. Pardon. Signé : La Table. » (Elle redresse la punaise.) On n'a jamais vu le facteur. (Sur le paillasson, deux traces de sabots, larges comme des plateaux.)",
+            "> Il a de grands pieds.",
+            "(Elle regarde le paillasson. Elle le retourne.) Dix ans qu'elle voyage. On est tous très contents pour elle. … Dis à Gontran que c'était bon. (Il ne reste pas une miette.)",
+            "> Je le lui dirai."
+          ]
+        },
+        {
+          "faire": "parler gontran-chelard",
+          "texte": "Retourner à l'Arène-Claude, et raconter à Gontran Chelard comment c'était. Il attend derrière une colonne. Il dépasse des deux côtés.",
+          "dit": [
+            "Elle a mangé ? (Il se tord les mains. Ça fait un bruit de noix.) Et… elle t'a parlé de quelque chose ?",
+            "> D'une table qui voyage.",
+            "Ah. Oui. C'est une table très ouverte. … Elle a une rallonge.",
+            "> Elle rentre quand ?",
+            "(Il devient rouge comme un rôti.) … Un cadeau ! Rien à voir avec une table ! (Il te le passe au doigt, sans respirer.) C'est un rond de serviette.",
+            "> Rien à voir, en effet.",
+            "On en avait huit. J'en ai fait un neuf. Comme ça, le jour où on remettra la t… (Il ferme la bouche à deux mains.)",
+            "> (Ne pas demander la fin du mot.)"
+          ]
+        }
+      ],
+      "ensuite": "Oh, pardon ! Je te cachais la lumière. (Il se décale. Il cache un encrier.)",
+      "gagne": { "objets": ["rond-de-serviette-neuf"] }
+    },
+
+    {
+      "titre": "Des pieds et des mains",
+      "resume": "Gontran Chelard cherche un pied. Enfin, trois. C'est pour une grande voyageuse, qui ne tient plus debout. Il n'en dira pas plus. Il en a déjà trop dit.",
+      "offre": [
+        "> Tu cherches quelque chose ?",
+        "Un pied. Enfin, trois. C'est pour une voyageuse. À force, elle a usé les siens.",
+        "> Elle écrit des cartes, et elle a trois pieds ?",
+        "Elle marche énormément ! (Il se décale. Sous le torchon, quelque chose s'écroule.) … Aux Faubourguignons, va voir Blanche Quette. Chez elle, les tables cassent, mais les pieds restent.",
+        "> Trois pieds, j'y cours.",
+        "> Je vais d'abord reposer les miens."
+      ],
+      "tot": "Plus tard. (Il s'appuie sur quelque chose, derrière lui. Ça s'écroule.) … Beaucoup plus tard. Pardon.",
+      "encours": "Tu reviens d'où ? C'est beau ? Il y a la mer ? (Il a un crayon. Il le cache derrière son dos.) C'est juste pour causer.",
+      "etapes": [
+        {
+          "faire": "parler blanche-quette",
+          "texte": "Aux Faubourguignons, demander trois pieds de table à Blanche Quette, dans la Rue Minant. Ne rien poser de fragile à côté d'elle.",
+          "dit": [
+            "Trois pieds de table ? (Elle ouvre un placard. Il en tombe quarante.) Il y en a un peu plus. Je te les mets ?",
+            "> Ils viennent d'où ?",
+            "De mes tables. Le milieu casse, les pieds jamais. (Elle pose un verre d'eau, avec douceur. La table s'ouvre en deux.) … Et de trois. On est mardi.",
+            "> Et tu leur demandes pardon ?",
+            "Aux tables ? (Elle rit. Un chat tombe de l'étagère.) Non ! On finit le repas sur les genoux, on rit un bon coup, et le lendemain, j'en refais une.",
+            "> Gontran devrait venir te voir.",
+            "Dis-lui que je n'ai plus de chaises, mais qu'il est le bienvenu. (Elle pousse le tas vers toi. Le sol tremble.) Allez, choisis bien. C'est pour qu'elle tienne debout.",
+            ">! Les trois plus beaux ! | (Un grand, un moyen, un petit. Elle les essaie. La table fait la révérence.) C'est très poli. | On va recommencer.",
+            "> Trois de la même taille. {donner pied-de-table x3}"
+          ]
+        },
+        {
+          "faire": "rapporter croute-terrestre x4 a pierre-seche",
+          "texte": "Aux Causses-Croûtes, prendre quatre croûtes terrestres aux Durs-à-cuire, et les porter à Pierre Sèche, à la Grande Lézarde. Il fait tenir les choses sans clou, sans mortier et sans sourire.",
+          "attend": "Il faut quatre croûtes terrestres. Trois pour caler les pieds. Une pour me caler, moi. (Il pose une pierre.)",
+          "dit": [
+            "C'est l'histoire d'une table à trois pieds. (Il pose une pierre.) … Voilà.",
+            "> Et la chute ?",
+            "Il n'y en a pas. C'est tout l'intérêt des trois pieds. (Il cale un bout de croûte sous chacun. Il mange la quatrième. La terre tremble, un tout petit peu.)",
+            "> Ça va tenir, sans clou ?",
+            "Oui. Si personne ne leur en parle. (Même ton. Même tête.) La croûte terrestre, c'est du solide. Ça bouge d'un doigt par an. Préviens la table.",
+            "> (Ne rien dire aux pieds.)"
+          ]
+        },
+        {
+          "faire": "rapporter pied-de-table x3 a gontran-chelard",
+          "texte": "Rapporter les trois pieds à Gontran Chelard, à l'Arène-Claude. Il va faire semblant d'être surpris.",
+          "dit": [
+            "Oh ! Trois pieds ! Quelle surprise ! (Il passe un bras derrière lui, sans regarder. Toc. Toc. Toc. Quelque chose vient de se mettre debout.) … C'est mon dos. Il craque.",
+            "> Et ta voyageuse ?",
+            "Elle n'en revient pas. (Il sort son crayon.) Et là-bas, c'était comment ? Dis-moi tout. C'est pour… me rendre compte.",
+            "> Il y a des murs, et des chats.",
+            "> On voit loin, et on a faim.",
+            "> Il y avait une table. Un moment.",
+            "(Il écrit déjà, la langue entre les dents.) « Très beau pays. Je n'ai plus mal aux pieds. Pardon. » Voilà ! Je la poste ce soir. … ELLE. Elle la poste.",
+            "> Elle écrit bien.",
+            "Tu trouves ? (Il est rouge jusqu'aux coudes.) Tiens. C'est ma toute première tenue. J'étais un pied-tendre. J'ai tout appris dedans. Surtout à réparer.",
+            "> (Ne plus poser de questions.)"
+          ]
+        }
+      ],
+      "ensuite": "Elle tient debout ! (Il se décale. Il cache mieux.) Je parle de l'arène. C'est solide, une arène. … Tu as vu ce temps ?"
+    },
+
+    {
+      "titre": "Sur un plateau",
+      "resume": "La grande voyageuse a retrouvé ses pieds. Au-dessus, il n'y a rien. Gontran Chelard lui cherche un plateau, un rond. Et il a quelque chose à te confier, s'il ose te serrer la main.",
+      "offre": [
+        "> Comment va ta voyageuse ?",
+        "Elle tient debout ! Mais au-dessus des pieds, il n'y a rien. Il lui faudrait un plateau.",
+        "> Un haut plateau ?",
+        "À hauteur de coude. Et rond. Grand comme ça ! (Il écarte les bras. Deux spectateurs tombent du muret.) Pardon ! … En Forêt-Noire, Marc Assin a toujours un arbre couché quelque part. Demande-lui une tranche.",
+        "> Une tranche d'arbre, bien épaisse !",
+        "> Un tabouret, ce serait plus simple."
+      ],
+      "tot": "Pas encore. (Il se décale. Trois pieds dépassent. Il les rentre.) … Pardon.",
+      "encours": "Elle s'impatiente. (Derrière lui, rien ne bouge.) Enfin, moi. Elle, elle est de marbre. … De bois ! Non. Rien.",
+      "etapes": [
+        {
+          "faire": "parler marc-assin",
+          "texte": "En Forêt-Noire, demander une tranche d'arbre à Marc Assin, aux Mille-Feuilles Mortes. Quand il arrive, se mettre sur le côté.",
+          "dit": [
+            "HALTE ! PAPIERS ! (Il fonce. BOUM. Un grand hêtre se couche.) … Pas de papiers. Je le savais. Au suivant !",
+            "> Je peux en avoir une tranche ?",
+            "Une seule ! Bien ronde ! Et d'un coup ! (Il recule pour regarder. Il plaque un deuxième arbre, sans le faire exprès.)",
+            ">! (Fermer les yeux, et taper.) | (Tu les rouvres. C'est un cure-dent.) HALTE ! On ne ferme pas les yeux ! | Je recommence. Les yeux ouverts.",
+            "> Tranche de vie !",
+            "(Une belle tranche, toute ronde, avec tous ses cernes. Il les suit du doigt, sans foncer.) Là, un hiver. Là, un été. … Trois cents ans ! Ça, c'est une tranche de vie. En règle !",
+            "> (La faire rouler jusqu'au chemin.) {donner tranche-de-hetre}"
+          ]
+        },
+        {
+          "faire": ["rapporter tranche-de-hetre a vincent-glier", "rapporter miel-de-chevre x4 a vincent-glier"],
+          "texte": "Un bois coupé finit par se fendre. Aux Monts d'Or, prendre quatre miels de chèvre aux Chèvres-chauds, et porter le tout à Vincent Glier, au Plateau de Fromages. Tenir les choses, c'est son métier.",
+          "attend": "(Une barbe dépasse d'un tronc.) Il me faudrait du miel de chèvre, pour coller la sangle. Quatre pots. … Enfin, si ça ne te dérange pas.",
+          "dit": [
+            "(Il fait le tour de la tranche, sur la pointe des pieds.) Elle est belle. … Elle va se fendre, tu sais. Elles se fendent toutes, quand on les laisse toutes seules.",
+            "> On ne peut rien faire ?",
+            "On peut la tenir. (Il passe une sangle d'épicéa autour, et il serre, tout doucement.) Voilà. Si elle craque, quelqu'un la tient. … C'est un petit métier.",
+            "> C'est un beau métier. Gontran va être touché.",
+            "Gontran ? Il est comme moi : il croit qu'il prend trop de place. (Il cherche ses mots derrière un arbre.) … Dis-lui que la sangle, c'est pour le plateau. Et qu'il m'en reste.",
+            "> Je lui dirai les deux."
+          ]
+        },
+        {
+          "faire": "duel",
+          "texte": "Se battre contre Gontran Chelard, à l'Arène-Claude. De peur de te casser, il t'arrose de loin : ramène-le avec le Croc de boucher, colle-toi à lui, et ne traîne pas dans sa marinade.",
+          "dit": [
+            "(Il pose le plateau derrière lui. Ça fait « clac ».) Il est magnifique. Et ça, autour ?",
+            "> Une sangle. Vincent dit qu'il lui en reste.",
+            "(Il regarde ses grandes mains. Longtemps.) … Montre-moi plutôt les tiennes. J'ai quelque chose à te confier, et c'est lourd. (Il tire la chaise au bord du terrain.) Elle est là. Au cas où.",
+            "> En garde !",
+            "> Après le dessert."
+          ]
+        }
+      ],
+      "rendue": [
+        "(Il est couché sur le dos. Il cache la moitié du terrain.) Bravo. Tu as la main sûre. Moi… ça allait ?",
+        "> Tu t'es retenu.",
+        "Un peu. … Beaucoup. Quand je ne me retiens pas, je… (Il regarde le torchon, derrière lui.) Non. Rien.",
+        "> Tu as perdu. Tu as droit à la chaise.",
+        "Moi ? Non. Elle est pour les autres. Assieds-toi. (Il déplie un linge. Dedans, une grande lame.) Tiens. Elle est à toi, maintenant. Elle s'appelle la Coupable.",
+        "> Qu'est-ce qu'elle a fait ?",
+        "Elle a coupé. (Il l'essuie. Elle est déjà propre.) Elle n'y est pour rien, la pauvre. Elle a fait ce qu'on lui a dit. … Avec toi, elle saura s'arrêter.",
+        "> (La porter comme un œuf.)"
+      ],
+      "ensuite": "Eva a reçu une carte ! « J'ai pris du poids. Tout va bien. Pardon. La Table. » (Il regarde ses ongles pleins d'encre.) … C'est Eva qui me l'a dit. Évidemment. Sinon, comment je le saurais ?"
+    },
+
+    {
+      "titre": "Cartes sur table",
+      "resume": "Depuis le premier jour, Gontran Chelard cache quelque chose derrière lui. Aujourd'hui, il se décale. Il va falloir sept chaises, cinq clous, et du courage.",
+      "offre": [
+        "> Tu voulais me parler ?",
+        "Il faut que je me mette à table. … C'est justement ça, l'histoire.",
+        "> Qu'est-ce que tu caches, depuis tout ce temps ?",
+        "(Il se décale. On voit tout : une table ronde, toute neuve. À côté, une vieille, en deux morceaux.) C'était la nôtre. Un soir, je mettais le couvert, j'étais content, et j'ai coupé le pain de bon cœur.",
+        "> De très bon cœur.",
+        "Le pain. La planche. La table. … Aux autres, j'ai dit qu'elle était sortie prendre l'air. Le lendemain, il a fallu une suite. Un mensonge, ça demande des rallonges.",
+        "> Les cartes postales. C'était toi.",
+        "Toutes. (Il baisse la tête.) Un miroir cassé, c'est sept ans de malheur. Une table ronde… j'ai arrondi : dix. Je demande pardon au pain, aux portes, au soleil. À eux, je n'y arrive pas.",
+        "> Alors, il est temps qu'elle rentre.",
+        "> Elle est peut-être mieux en voyage."
+      ],
+      "tot": "J'ai quelque chose à te dire. (Il ouvre la bouche. Il demande pardon à une mouche.) … Plus tard.",
+      "encours": "Il faut sept chaises. Les anciennes ? J'ai dû les donner : j'avais raconté qu'elles étaient parties avec elle. … Elles lui étaient très attachées.",
+      "etapes": [
+        {
+          "faire": "geste x7",
+          "texte": "Dans la vieille table, il y a de quoi tailler sept chaises, en sept coupes bien nettes. D'abord, se faire la main : entamer sept fois la Conservation d'un ennemi en combat, au contact."
+        },
+        {
+          "faire": "rapporter girofle-tordu x5 a jean-gembre",
+          "texte": "Sept chaises, ça demande des clous. Sur la Nationale Sept-Épices, prendre cinq girofles tordus aux Clous-de-Crevaison, et les porter à Jean Gembre, à la Patte-d'Oie. Il redresse tout.",
+          "attend": "(Il colle l'oreille à ton sac.) Ça sonne creux. Il me faut cinq girofles tordus. Bien tordus, surtout ! S'ils sont droits, je n'ai plus rien à faire.",
+          "dit": [
+            "Des clous ! (Il en met un dans sa bouche. Il mâche. Il le ressort tout droit.) Ça pique, mais ça redresse. C'est pour un essieu ?",
+            "> Pour des chaises. Dans une vieille table.",
+            "(Il colle l'oreille à la planche.) Cassée net. Et de bon cœur. (Il écoute encore.) Elle n'est pas fâchée. Elle demande juste ce qu'on mange.",
+            ">! Tu ne pourrais pas la recoller ? | En table ? Non. Ce qui est coupé est coupé. (Il tapote le bois.) Mais elle a encore des choses à dire. | Qu'est-ce qu'elle dit ?",
+            "> Elle fera de bonnes chaises ?",
+            "Les meilleures ! Un bois qui a déjà cassé une fois, ça n'a plus peur. (Il te rend les clous, bien droits, et un bout de gingembre.) Confit. Un peu sous chaque pied. Si ça craque, au moins, ça sentira bon.",
+            "> (Planter le premier clou.)"
+          ]
+        },
+        {
+          "faire": "parler capitaine-larouille",
+          "texte": "Dix ans de voyage, ça se termine comment ? Au Bayou-Baisse, poser la question à Capitaine Larouille, sur le Mississi-Pissaladière. Les grands départs, il connaît : il en ordonne un chaque matin.",
+          "dit": [
+            "DIX ANS de voyage ! Seule ! Et sur TROIS PIEDS ! (Il ôte sa casquette. L'équipage aussi. La poule s'incline.) Quelle table, matelot ! Que puis-je pour elle ?",
+            "> Elle voudrait rentrer. Comment fait-on ?",
+            "Rentrer ? (Un long silence. L'équipage regarde ses chaussures.) C'est que… je n'ai jamais eu à le faire. Il faudrait d'abord… (Un vieux matelot tousse, très fort.) Et à l'arrivée, qu'est-ce qui l'inquiète ?",
+            "> Qu'on lui demande où elle était.",
+            "Ah ! Sur un quai, matelot, on ne demande jamais : « Où étais-tu ? » (Il remet sa casquette, bien droite.) On demande : « As-tu faim ? » C'est la loi de la mer. … Et de la mienne.",
+            "> Merci, capitaine. Bon vent !"
+          ]
+        },
+        {
+          "faire": "parler gontran-chelard",
+          "texte": "Retourner à l'Arène-Claude, et répéter à Gontran Chelard la loi de la mer. Après, il restera une carte à écrire. La dernière.",
+          "dit": [
+            "(Sept chaises autour d'une table ronde. Il en redresse une. Puis la même.) Elles sont belles. On voit encore un peu la marque du couteau. … Je n'ai pas poncé.",
+            "> Personne ne demandera où elle était.",
+            "Non ? Ils demanderont quoi, alors ?",
+            "> « As-tu faim ? »",
+            "(Il regarde sa tranche de pain, toute seule dans son assiette.) … Ah. Oui. Depuis dix ans.",
+            "> Vous êtes huit. Il manque une chaise.",
+            "Moi, je servirai. (Il pose la main à plat sur la table.) Et je la tiendrai. Au cas où.",
+            "> Il reste à écrire la dernière carte.",
+            "« Chers tous, je rentre… » (Le crayon casse. Il en prend un autre. Il casse.) « … bientôt. » (Il la regarde, tout étonné.) C'est bien, « bientôt ».",
+            "> C'est déjà beaucoup.",
+            "Dans ce coffre, il y a l'armure du premier maître. Il servait tout le monde, et il disait : « À une table ronde, personne n'est au bout. » (Il te la tend.) Moi, je n'ai jamais réussi à la fermer.",
+            "> (La porter sans la faire sonner.)"
+          ]
+        }
+      ],
+      "ensuite": "Depuis « bientôt », ils passent tous devant l'arène. Par hasard. (Eva passe. Elle a sa serviette autour du cou.) … Par hasard."
+    },
+
+    {
+      "titre": "Se mettre à table",
+      "resume": "La Table rentre ce soir : c'est écrit sur la carte. Avant, Gontran Chelard veut savoir si elle tient. Il faut taper dessus de toutes ses forces. Et il ne sait plus comment on fait.",
+      "offre": [
+        "> Elle rentre quand, finalement ?",
+        "Ce soir. (Il te montre la carte.) « Chers tous, je rentre ce soir. La Table. » (Il la relit. Il pâlit.) J'ai oublié d'écrire « pardon ».",
+        "> C'est très bien comme ça.",
+        "Et si elle casse ? Devant eux ? Il faut l'essayer, à fond. Mais ma force, je l'ai mise au frais, il y a dix ans. Je ne sais plus m'en servir.",
+        "> Qui sait encore taper fort ?",
+        "Uppercuit, aux Caves de Roquefort-Knox. Un ancien champion ! … Et le SEL ! (Il se prend la tête.) Dix ans que je pense à tout, et j'ai oublié le sel !",
+        "> Je m'occupe du sel. Et des coups.",
+        "> On peut très bien manger fade."
+      ],
+      "tot": "(Il tient une carte. Il la repose. Il la reprend.) Pas ce soir. Un soir. Mais pas ce soir.",
+      "encours": "J'ai mis sept fourchettes à gauche. Puis à droite. Puis à gauche. (Il en tient une huitième. Il ne sait pas quoi en faire.) … Elle est en trop.",
+      "etapes": [
+        {
+          "faire": "parler uppercuit",
+          "texte": "Aux Caves de Roquefort-Knox, demander à Uppercuit, à Fort-Mage, comment on frappe de toutes ses forces sans rien casser. Applaudir en entrant : ça le met en confiance.",
+          "dit": [
+            "(Il salue à gauche. Il salue à droite.) Dans le coin du fond, dix ans sans un coup… GONTRAN CHELARD ! (Il baisse le feu.) Je le connais. Il les retient tous, hein ?",
+            "> Il a peur de tout casser.",
+            "Il s'est trompé de verbe. Un coup, ça ne se retient pas ! (Il lève sa cuillère. Toute la cuisine attend.) Un coup, ça se… ?",
+            ">! Ça se prend ? | J'ai essayé. Vingt ans. (Il montre son nez. Il montre où il était avant.) | Un autre verbe, alors.",
+            ">! Ça se boit ? | APRÈS le match ! (Il repose les deux verres.) | Sérieusement, cette fois.",
+            "> Ça se donne ?",
+            "VOILÀ ! Ça se DONNE ! Comme un coup de main ! (Il en donne un dans la béchamel. Plus un grumeau.) Si tu le gardes pour toi, ça ne nourrit personne. … Dis-le-lui comme ça.",
+            "> (Lui lever le bras. Il a gagné.)"
+          ]
+        },
+        {
+          "faire": "rapporter filet-garni x4 a rose-bif",
+          "texte": "On n'arrive pas les mains vides. À la Côte de Bœuf, prendre quatre filets garnis aux Faux-Filets, et les échanger contre du sel chez Rose Bif, à Bifteck-les-Bains.",
+          "attend": "Bleu, saignant ou à point ? … C'est pour les filets garnis. Il m'en faut quatre. Un par cuisson, et un pour moi.",
+          "dit": [
+            "Bleu, saignant ou à point ? … C'est pour le sel. Bleu, il est fin. Saignant, il est gros. À point, il est dans la salière.",
+            "> À point. C'est pour ce soir.",
+            "(Elle prend son crayon.) Combien de couverts ?",
+            ">! Sept. | (Elle repose son crayon.) Sept assis, et un debout, qui dit qu'il n'a pas faim. J'en ai un tous les soirs. | Je recompte.",
+            "> Huit.",
+            "(Elle écrit : huit. Elle te regarde. Elle barre.) Et toi, tu comptais manger où ? … Neuf. À point. (Elle remplit la salière à ras bord.)",
+            "> Il va falloir une assiette de plus. {donner saliere-a-ras-bord}"
+          ]
+        },
+        {
+          "faire": "rapporter saliere-a-ras-bord a gontran-chelard",
+          "texte": "Rapporter la salière à Gontran Chelard, à l'Arène-Claude, et lui répéter le mot d'Uppercuit. Le dire doucement : il est fragile.",
+          "dit": [
+            "Le sel ! (Il le pose au milieu de la table. Il recule. Il le remet au milieu du milieu.) … Et Uppercuit ? Qu'est-ce qu'il a dit ?",
+            "> Un coup, ça se donne.",
+            "Ça se… (Il regarde ses mains. Il les retourne. Au fond de l'arène, il y a une porte couverte de givre. Il l'entrouvre. Un grand froid s'étire.) Oh. Ma force. Elle s'est très bien conservée.",
+            "> Elle a même l'air en pleine forme."
+          ]
+        },
+        {
+          "faire": "duel",
+          "texte": "Se battre contre Gontran Chelard, à l'Arène-Claude. Il ne retient plus rien : dès son troisième tour, sa Taille royale fend tout droit, sur six cases. Ne reste pas en face de lui.",
+          "dit": [
+            "(Il te tend la main. La main entière, cette fois.) Mon chef-d'œuvre, je le garde pour moi depuis dix ans. Ce soir, je te le donne. … Et le dernier coup, je le donne à la table. Si elle tient, on mange.",
+            "> De bon cœur, Gontran !",
+            "> Attends, je retire mes sabots."
+          ]
+        }
+      ],
+      "rendue": [
+        "(Le dernier coup est tombé sur la table. Dans tout Grand-Étal, les vitres ont fait « dling ». Elle, rien. Et à la porte, ils sont sept, la serviette autour du cou.) … Euh. Elle est rentrée.",
+        "> … Gontran.",
+        "« Elle a faim ? » demande Eva. (La table tient bon. C'est lui qui craque.) Elle n'est jamais partie ! Je l'ai coupée avec le pain, un soir que je vous attendais. Et les cartes, c'était moi. … Pardon.",
+        "> Voilà. Tu t'es mis à table.",
+        "(Eva pose une carte. Lou en pose dix, encore humides. Puis tous les autres. Ils ont tout gardé.) « Une table ne s'excuse pas à chaque ligne, Gontran, dit Camille. On a su tout de suite. On attendait qu'elle rentre. »",
+        "> Tu as perdu. Tu as droit à la chaise.",
+        "… C'est la règle. (Il s'assied. Il garde une main sur la table. Au cas où. Puis il la lâche, un doigt après l'autre.)",
+        "> Elle tient.",
+        "Elle tient. (Un grand silence. Quelqu'un renifle.) « Passe le sel », dit Sacha, qui sucre tout. (Et on n'en a plus jamais reparlé.)",
+        "> (Passer le sel.)",
+        "(Il prend le pain. Sept assiettes reculent, par habitude. Le pain attend ses excuses. Elles ne viennent pas. Tchac. Le pain, et rien d'autre.) … Neuf tranches.",
+        "> Neuf ? Vous êtes huit.",
+        "(Il se décale. Derrière lui, il cachait une chaise.) Celle-là, ce n'est pas au cas où. C'est pour toi.",
+        "> (Sortir son rond de serviette.)"
+      ],
+      "ensuite": "Ah ! On t'attendait pour couper. Mets-toi au bout ! (Il réfléchit.) … Il n'y a pas de bout. Mets-toi là.",
+      "gagne": { "titre": "Passe le sel" }
+    }
+  ],
+
+  "panoplies": {
+    "50": {
+      "nom": "Panoplie du Pied-Tendre",
+      "couleurs": ["#B5483A", "#F1E4D0"],
+      "profil": "levure3 victuailles2",
+      "texte": "La tenue des débuts. On casse beaucoup, on s'excuse davantage.",
+      "pieces": {
+        "toque": "Couvre-chef d'accusation | chapeau uni ruban, change croc-de-boucher rayon+1 | Il couvre le front, les oreilles, et une toute petite chose qu'on n'a pas dite.",
+        "tablier": "Tunique en son genre | tunique rayures bouton | Cousue main. À chaque point, il a demandé pardon à l'aiguille.",
+        "ceinture": "Ceinture et bretzels | ceinture uni medaillon, change tomber-sur-un-os cm-1 | Au cas où la ceinture lâcherait. Et au cas où on aurait faim.",
+        "sabots": "Pointure sensible | sabots uni epingle | Du cinquante-deux. Quand il marchait sur un pied, il s'excusait auprès des deux."
+      }
+    },
+    "150": {
+      "nom": "Panoplie du Chevalier Servant",
+      "couleurs": ["#94A0AC", "#8E2F2A"],
+      "profil": "levure3 victuailles1 rideau1",
+      "texte": "Il sert à boire, il sert à manger, et il ne s'assied jamais.",
+      "pieces": {
+        "toque": "Heaume sweet heaume | casque ecailles plume, change croc-de-boucher rayon+1 | On n'y voit rien, on n'entend rien. On s'y sent tout de suite chez soi.",
+        "tablier": "Cuirasse-croûte | plastron losanges medaillon, change billot cm-1 | Elle protège l'essentiel. L'essentiel est au jambon, dans la poche.",
+        "ceinture": "Tour de table | ceinture broderie medaillon, change cote-de-mailles relance-1 | Huit crans, un par convive. On vient d'en percer un neuvième.",
+        "sabots": "Un pied devant l'hôte | bottes ecailles bouton, change coup-de-jarret rayon+1 | Pour entrer chez les gens. Le deuxième pied, c'est le plus dur."
+      }
+    }
+  },
+
+  "outil": {
+    "nom": "La Coupable",
+    "famille": "feuille-de-boucher",
+    "allure": "hachoir uni ruban",
+    "couleurs": ["#C7CDD6", "#7A2E22"],
+    "profil": "levure3 victuailles1",
+    "texte": "Elle n'a fait que ce qu'on lui demandait. Elle l'a très bien fait. C'est tout le problème.",
+    "coup": "Faute avouée | À moitié pardonnée. L'autre moitié, tchac.",
+    "change": "tranche-de-vie force+20"
+  },
+
+  "nouveaux": [
+    "bague | Rond de serviette neuf | levure2 victuailles1, allure anneau uni ruban, change tranche-de-vie rayon+1 | On en avait huit. Celui-ci est neuf.",
+    "quete | Tranche sans croûte | biscuit #F6E7C8 #E4C79A | Coupée exprès. Elle ne l'a jamais demandé. Il ne l'a jamais oublié.",
+    "quete | Pied de table | buche #8C5A34 #C79A5B | À quatre pieds, une table boite. À trois, jamais : il y a toujours une majorité.",
+    "quete | Tranche de hêtre | fromage-meule #C79A5B #8C5A34 | Trois cents ans d'un seul coup d'œil. Sacrée tranche de vie.",
+    "quete | Salière à ras bord | confiture-pot #F4F7F5 #B9C2CC | Ne pas courir. Ne pas rire. Surtout, ne pas éternuer."
+  ]
+}

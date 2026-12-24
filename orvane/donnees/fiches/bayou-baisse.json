@@ -20,6 +20,10 @@
     "rascasse-tete x2 + grondin-grognon x2 + croutale + safran-tome 3 brigade 4",
     "croutale x2 + moulestique x2 + safran-tome x2 3 brigade 4"
   ],
+  "passages": [
+    "nouvelle-aioleans passe-plat steppe-tartare.oulan-batavia : Le plat part chaud d'ici. Là-bas, il arrive cru. Qui l'eût cru ? {si liberee bayou-baisse}",
+    "steppe-tartare.oulan-batavia passe-plat nouvelle-aioleans : Il part cru d'ici. Là-bas, il arrive trempé. On s'habitue. {si liberee bayou-baisse}"
+  ],
 
   "monstres": {
     "rascasse-tete": {
