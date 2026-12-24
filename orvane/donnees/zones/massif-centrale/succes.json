@@ -51,6 +51,42 @@
     "condition": { "type": "defi", "donjon": "rat-yons", "defi": "jusqu-au-dernier-grain" }
   },
   {
+    "id": "massif-centrale.secret",
+    "nom": "Pas commandé, pas remboursé : Le Colissos",
+    "categorie": "insolite",
+    "texte": "Gagne contre le Colissos.",
+    "points": 30,
+    "cache": true,
+    "condition": { "type": "monstres", "monstres": ["colissos"] }
+  },
+  {
+    "id": "massif-centrale.secret-1",
+    "nom": "N'habite pas à cette adresse",
+    "categorie": "combat",
+    "texte": "Refuse trois colis sans en laisser un seul s'ouvrir.",
+    "points": 20,
+    "cache": true,
+    "condition": { "type": "compteur", "compteur": "defi:colissos:n-habite-pas-a-cette-adresse", "n": 1 }
+  },
+  {
+    "id": "massif-centrale.secret-2",
+    "nom": "Livré en vingt-quatre manches",
+    "categorie": "combat",
+    "texte": "Gagne en vingt-quatre manches au plus : c'était promis.",
+    "points": 20,
+    "cache": true,
+    "condition": { "type": "compteur", "compteur": "defi:colissos:livre-en-vingt-quatre-manches", "n": 1 }
+  },
+  {
+    "id": "massif-centrale.secret-3",
+    "nom": "Ni repris ni échangé",
+    "categorie": "combat",
+    "texte": "Gagne sans qu'une seule de tes attaques te soit renvoyée.",
+    "points": 20,
+    "cache": true,
+    "condition": { "type": "compteur", "compteur": "defi:colissos:ni-repris-ni-echange", "n": 1 }
+  },
+  {
     "id": "massif-centrale.cartes",
     "nom": "Toutes directions",
     "categorie": "monde",

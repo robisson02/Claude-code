@@ -199,5 +199,41 @@
       }
     ],
     "recompenses": { "xp": 665, "ble": 39, "objets": [{ "objet": "tourte-aux-potins", "n": 2 }], "titre": "Bec sucré" }
+  },
+  {
+    "id": "mieux-vaut-tarte-que-jamais",
+    "nom": "Mieux vaut tarte que jamais",
+    "type": "secondaire",
+    "zone": "grand-etal",
+    "niveau": 197,
+    "donneur": "camille-embert",
+    "prealables": [{ "type": "quete", "quete": "pas-de-fumee-sans-four", "etat": "faite" }],
+    "resume": "Le très grand colis de Camille est arrivé après la fin, comme promis. Il a sonné trois fois. Elle était derrière la porte. Elle n'a pas osé ouvrir.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Un carton plus haut que le manège attend sur la Place, ficelé comme un rôti. Lui dire que Camille était là.",
+        "objectifs": [{ "type": "parler", "pnj": "colissos-sur-la-place" }],
+        "dialogue": "mieux-vaut-tarte-que-jamais.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Le Dernier Kilomètre, c'est au bout du Massif-Centrale, devant une boîte aux lettres géante et toujours vide. Y être avant le Colissos.",
+        "objectifs": [{ "type": "parler", "pnj": "colis-bri-presse" }],
+        "dialogue": "mieux-vaut-tarte-que-jamais.e2"
+      },
+      {
+        "id": "e3",
+        "texte": "Pour signer, il faudrait qu'il tienne en place. Pour qu'il tienne en place, il faudrait lui couper les ficelles. Il y en a trois.",
+        "objectifs": [{ "type": "vaincre-boss", "boss": "colissos" }]
+      },
+      {
+        "id": "e4",
+        "texte": "Le cachet s'est décollé tout seul, et le carton s'est ouvert. Rapporter le cachet à Camille : elle tient toujours la porte.",
+        "objectifs": [{ "type": "rapporter", "objet": "cachet-faisant-foie", "n": 1, "a": "camille-embert" }],
+        "dialogue": "mieux-vaut-tarte-que-jamais.e4"
+      }
+    ],
+    "recompenses": { "xp": 52150, "ble": 1200, "objets": [{ "objet": "tarte-que-jamais", "n": 10 }], "titre": "Destinataire" }
   }
 ]

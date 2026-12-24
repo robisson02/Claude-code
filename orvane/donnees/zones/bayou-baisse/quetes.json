@@ -17,7 +17,7 @@
       },
       {
         "id": "e2",
-        "texte": "Les traces d'huile traversent La Mangegrove. Deux Grondins-grognons ont glissé dessus. Ça les a mis de mauvaise humeur. Enfin, on suppose que c'est ça.",
+        "texte": "Suivre les traces d'huile à travers La Mangegrove, et calmer deux Grondins-grognons qui ont glissé dessus. Enfin, on suppose que c'est pour ça qu'ils grognent.",
         "objectifs": [
           { "type": "visiter", "carte": "bayou-baisse.mangegrove" },
           { "type": "tuer", "monstre": "grondin-grognon", "n": 2 }

@@ -230,6 +230,7 @@
       "Mère-Grand saurait quoi faire. Voilà sa galette, et son petit pot de beurre. Moi, je ne peux pas y aller : la forêt est pleine d'inconnus. Toi, tu en fais déjà partie.",
       "> J'y vais. Et je ne parle à personne.", "> Moi non plus, je ne parle pas aux inconnus."
     ],
+    "tot": "Je ne te dis pas que c'est trop tôt pour toi. Ni jusqu'à quand.",
     "encours": "Je ne te demande pas où tu en es. (Il se met sur la pointe des pattes, pour mieux ne pas te le demander.)",
     "etapes": [
       { "faire": ["visiter mille-feuilles-mortes", "tuer citrouille-garou x2"], "texte": "Porter la galette à travers Les Mille-Feuilles Mortes, sans parler aux inconnus ni entamer le petit pot de beurre. Deux Citrouilles-garous réclament la part du loup : ne pas la leur donner." },
@@ -253,8 +254,8 @@
           "> Le Comte le garde pour lui ?",
           "Lui ? Il en a horreur. Il le met en cartons, et il le vend là-bas. (Tout au sud, une lumière ne bouge pas.) Quand j'étais petite, il n'y était pas, cet éclair.",
           "> Et comment lui rendre son midi, à la forêt ?",
-          "En ouvrant les volets, tiens ! Tous ! Porte ce beurre à Igor, le concierge. Trente ans que je l'entends grincer d'ici. (Elle bat ses cartes.) Et ne me dérange plus, je gagne.",
-          "> (Prendre le petit pot de beurre.) {donner petit-pot-de-beurre}"
+          "En ouvrant les volets ! Tous ! Porte ce beurre à Igor, le concierge. Trente ans que je l'entends grincer d'ici. Et rends ses sabots à l'apprenti. (Elle bat ses cartes.) Ne me dérange plus, je gagne.",
+          "> (Prendre le beurre, et les sabots.) {donner petit-pot-de-beurre}"
         ] },
       { "faire": "rapporter petit-pot-de-beurre a igor-gonzola", "texte": "À Ça-Sent-le-Sapin, donner le petit pot de beurre à Igor Gonzola, de la part de Mère-Grand. Il comprendra. Ensuite, lui emprunter son pied-de-biche.",
           "attend": "(Il renifle.) J'ai cru sentir du beurre. … Non ? Pardon. C'était un espoir.",

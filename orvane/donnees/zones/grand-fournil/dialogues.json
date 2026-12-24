@@ -86,7 +86,7 @@
       {
         "id": "dit",
         "texte": "(Tic : tu avances. Tac : tu avances encore. Devant la grande porte, une dame tient une tasse, et ne bouge pas du tout.) Minute.",
-        "reponses": [{ "texte": "Je suis pressé ! Il me faut la clé !", "vers": "dit-2" }]
+        "reponses": [{ "texte": "Je n'ai pas une minute ! Vite, la clé !", "vers": "dit-2" }]
       },
       {
         "id": "dit-2",
@@ -165,7 +165,7 @@
     "noeuds": [
       {
         "id": "dit",
-        "texte": "(Le premier four ronronne, comme un très gros chat. Devant, le Compagnon tient la pelle à deux mains. Dessus, un pain énorme, un peu de travers. Il craque. Tout le monde se tait, pour l'entendre.)",
+        "texte": "(Tout en bas, le premier four ronronne, comme un très gros chat. Le Compagnon en remonte, la pelle à deux mains. Dessus, un pain énorme, un peu de travers. Il craque. On se tait, pour l'entendre.)",
         "reponses": [{ "texte": "Il est beaucoup trop gros pour nous.", "vers": "dit-2" }]
       },
       {
@@ -190,12 +190,12 @@
       },
       {
         "id": "dit-6",
-        "texte": "(Elle s'assied. Elle mange. Tout le banc attend. On lui donne la deuxième : c'est là qu'elle parle.) … Il manque du sel. (Le Compagnon vide ses poches. « ATCHOUM ! » Il y en a pour tout le monde.)",
+        "texte": "(Elle s'assied. Elle mange. Tout le banc attend la deuxième.) … À point. (Elle regarde le Compagnon, pas le pain.) Il manque du sel. (Il vide ses poches. « ATCHOUM ! » Il y en a pour tout le monde.)",
         "reponses": [{ "texte": "(Servir les autres. Te servir en dernier.)", "vers": "dit-7" }]
       },
       {
         "id": "dit-7",
-        "texte": "(Ting. Sous ta dent, une couronne de porcelaine, grosse comme un grain.) La Fève de la Couronne ! Elle attendait quelqu'un qui appelle les autres avant de se servir.",
+        "texte": "(Ting. Sous ta dent, une couronne de porcelaine, grosse comme un grain : tu la croyais dans ta poche.) La Fève de la Couronne ! Elle attendait quelqu'un qui appelle les autres avant de se servir.",
         "reponses": [{ "texte": "(La poser au milieu de la table.)", "vers": "dit-8" }]
       },
       {
@@ -373,7 +373,7 @@
         "texte": "J'ai tenu mille ans dans un FOUR ! (Elle est déjà en route. Un coin après l'autre. Poc. Poc. Poc.) Et je m'assiérai DEVANT !",
         "reponses": [{ "texte": "(Lui tenir la porte. Elle refuse. La lâcher.)" }]
       },
-      { "id": "dit-2-non-1", "texte": "Non.", "reponses": [{ "texte": "(Le contraire m'aurait étonné.)", "vers": "dit-2" }] },
+      { "id": "dit-2-non-1", "texte": "Non.", "reponses": [{ "texte": "(Le contraire aurait été étonnant.)", "vers": "dit-2" }] },
       {
         "id": "dit-2-non-2",
         "texte": "(Elle hésite. Personne ne dit « s'il te plaît » à une brique.) … Non.",
@@ -482,7 +482,7 @@
       },
       {
         "id": "offre-2",
-        "texte": "C'est l'ampoule. Quelqu'un a pris le feu, et il a laissé la lumière. Le vrai four est tout en bas. Le premier. J'y étais. (Il montre un grand bol.) Trempe-moi, je te raconte.",
+        "texte": "C'est l'ampoule. Un dragon, l'Élé-Clair, a pris le feu, et il a laissé la lumière. Le vrai four est tout en bas. Le premier. J'y étais. (Il montre un grand bol.) Trempe-moi, je te raconte.",
         "reponses": [{ "texte": "(Le tremper. Jusqu'aux genoux.)", "vers": "offre-3" }]
       },
       {
@@ -521,7 +521,7 @@
       },
       {
         "id": "bavardage-2-2",
-        "texte": "Toujours. (Il gratte un peu de farine sur sa manche.) Mais on ne le disait pas. On croyait qu'il le savait.",
+        "texte": "Toujours. Mais on ne le disait pas. Alors, il a cassé les prix, pour que plus rien ne ferme. (Il gratte un peu de farine sur sa manche.) … On croyait qu'il le savait.",
         "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Garde une oreille sur la porte." }]
       },
       {
@@ -841,7 +841,7 @@
       {
         "id": "bavardage-1",
         "texte": "La balance : très juste. Le pétrin : un homme profond. (Il s'incline deux fois. Il passe devant le balai sans un regard.) … Nous nous sommes brouillés.",
-        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Très honoré aussi." }]
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Tout l'honneur est pour moi." }]
       },
       {
         "id": "suite",
@@ -870,13 +870,13 @@
             }
           },
           { "texte": "Tu salues tout le monde ?", "vers": "bavardage-1" },
-          { "texte": "Très honoré aussi." }
+          { "texte": "Tout l'honneur est pour moi." }
         ]
       },
       {
         "id": "encours",
         "texte": "Page quarante et une ! (Il souffle sur l'encre.) Je remercie les pages précédentes.",
-        "reponses": [{ "texte": "Tu salues tout le monde ?", "vers": "bavardage-1" }, { "texte": "Très honoré aussi." }]
+        "reponses": [{ "texte": "Tu salues tout le monde ?", "vers": "bavardage-1" }, { "texte": "Tout l'honneur est pour moi." }]
       },
       {
         "id": "libere",
@@ -905,7 +905,7 @@
             }
           },
           { "texte": "Tu salues tout le monde ?", "vers": "bavardage-1" },
-          { "texte": "Très honoré aussi." }
+          { "texte": "Tout l'honneur est pour moi." }
         ]
       },
       {
@@ -935,7 +935,7 @@
             }
           },
           { "texte": "Tu salues tout le monde ?", "vers": "bavardage-1" },
-          { "texte": "Très honoré aussi." }
+          { "texte": "Tout l'honneur est pour moi." }
         ]
       }
     ]
@@ -947,11 +947,11 @@
       {
         "id": "bavardage-1",
         "texte": "On le prend dans ses bras. (Une gorgée.) Au milieu. Par les bouts, il te fait danser.",
-        "reponses": [{ "texte": "Tout seul ?", "vers": "bavardage-1-2" }]
+        "reponses": [{ "texte": "En solo ?", "vers": "bavardage-1-2" }]
       },
       {
         "id": "bavardage-1-2",
-        "texte": "Si tu es venu seul, oui. À deux ou trois, il faut être deux. À quatre, trois. Ensuite, il boude deux manches, et là, tous les coups comptent double.",
+        "texte": "En solo, ça se tente. À deux ou trois, il faut être deux. À quatre, trois. Ensuite, il boude deux manches, et là, tous les coups comptent double.",
         "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Partir en marchant. Exprès.)" }]
       },
       {
@@ -1014,7 +1014,7 @@
       },
       {
         "id": "trop-tot",
-        "texte": "Pas cette année. (Il coche quelque chose sur sa liste.) Mais tu es bien noté. (Au niveau 194.)",
+        "texte": "Pas cette année. (Il coche quelque chose sur sa liste.) Mais tu as une bonne note. (Au niveau 194.)",
         "reponses": [{ "texte": "À bientôt !" }]
       },
       {
@@ -1477,7 +1477,7 @@
       },
       {
         "id": "accueil",
-        "texte": "J'ai pris mon temps. (Il l'a posé sur la table, à côté de sa fourchette.) Vu d'ici, il n'est pas si petit.",
+        "texte": "J'ai pris mon temps. (Il l'a posé sur la table, à côté du petit réveil du Compagnon : ils retardent tous les deux.) Vu d'ici, il n'est pas si petit.",
         "reponses": [{ "texte": "Tu ne bats plus la mesure ?", "vers": "bavardage-1" }, { "texte": "Prends-en encore un peu." }]
       }
     ]
@@ -1493,7 +1493,7 @@
       },
       {
         "id": "bavardage-2",
-        "texte": "Bzzt ? (Il regarde le four. Le mur est tiède, de ce côté-là. On a dû le poser ici exprès.) … Bzzt.",
+        "texte": "Bzzt ? (Il regarde le four. Le mur est tiède, de ce côté-là. On a dû le poser ici exprès. Dans les braises, un vieux contrat signé en zigzag finit de brûler.) … Bzzt.",
         "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "On revient demain." }]
       },
       {
@@ -1522,7 +1522,7 @@
     "noeuds": [
       {
         "id": "accueil",
-        "texte": "(Causse-Toujours raconte. Rob Dechambre ressert. Croquette-Mort rit, et ce n'est pas le jour. Une vache recoiffe un veau.) Assieds-toi, j'en étais au cousin de l'âne…",
+        "texte": "(Rob Dechambre ressert. Croquette-Mort rit, et ce n'est pas le jour. Une vache recoiffe un veau. Judas Bricot te souffle : « Prends l'air surpris. ») Assieds-toi, j'en étais au cousin de l'âne…",
         "reponses": [{ "texte": "Et ensuite ?" }]
       }
     ]

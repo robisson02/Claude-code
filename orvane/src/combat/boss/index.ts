@@ -6,6 +6,7 @@ import { contenant } from './contenant';
 import { costaudCroc } from './costaud-croc';
 import { casseRhino } from './casse-rhino';
 import { champPignon } from './champ-pignon';
+import { colissos } from './colissos';
 import { idole } from './idole';
 import { eleClair } from './ele-clair';
 import { frankenprix } from './frankenprix';
@@ -32,7 +33,7 @@ import { vivaloup } from './vivaloup';
 /** Lus au premier appel seulement : les modules et le moteur s'importent les uns les autres. */
 const modules = (): MecaniqueBoss[] => [
   brochetDore, casseRhino, champPignon, eleClair, vivaloup, lezardPrix, proxiMite, frankenprix, huitAHuitre, sparadrap, foireGrenouille, moineauPrix,
-  netTaupe, nozferatu, alDjinn, idole, hyeneBricABrac, grandeFrayeur, picArctique, halleAPattes, costaudCroc, hyperHulotte, promoCachalot, hautChant, mammoutarde, contenant, metrognome, ratCo
+  netTaupe, nozferatu, alDjinn, idole, hyeneBricABrac, grandeFrayeur, picArctique, halleAPattes, costaudCroc, hyperHulotte, promoCachalot, hautChant, mammoutarde, contenant, metrognome, ratCo, colissos
 ];
 
 let registre: Map<string, MecaniqueBoss> | null = null;

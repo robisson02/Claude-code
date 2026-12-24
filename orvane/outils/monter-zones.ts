@@ -22,10 +22,12 @@ import { suggestion } from './validation/rapport';
 
 /** Ce que toutes les zones partagent, lu sur le disque. */
 export function lireCommuns(): Communs {
+  const fiches = Object.values(lireFiches()) as { pnj?: Record<string, { nom?: string }>; secondaires?: { titre?: string }[] }[];
+  const gens = new Map(fiches.flatMap(f => Object.entries(f.pnj ?? {})).flatMap(([id, p]): [string, string][] => (p?.nom ? [[id, p.nom]] : []))), titres = fiches.flatMap(f => (f.secondaires ?? []).flatMap(q => q.titre ?? []));
   const commun = <T>(nom: string): T => lireJson<T>(join(DONNEES, 'communs', `${nom}.json`));
   return {
     objets: commun<ObjetDef[]>('objets'), recoltes: commun<RessourceRecolteDef[]>('recoltes'), sbires: commun<MonstreDef[]>('sbires'), ordre: commun<ZoneOrdre[]>('zones-ordre'), mecaniques: mecaniquesConnues(), castings: lireCastings().fiches,
-    fichesBoss: lireFichesBoss()
+    fichesBoss: lireFichesBoss(), gens, titres
   };
 }
 

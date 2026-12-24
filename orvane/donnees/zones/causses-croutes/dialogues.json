@@ -75,7 +75,7 @@
       },
       {
         "id": "dit-4",
-        "texte": "C'est fini. (Il a l'air tout étonné.) C'est la première que je finis. Ça fait drôle. Ça fait… du silence.",
+        "texte": "L'âne a épousé la barrière. Fin. (Il a l'air tout étonné.) C'est la première que je finis. Ça fait… du silence.",
         "reponses": [{ "texte": "Et ensuite ?", "actions": [{ "type": "terminer-quete", "quete": "il-y-a-un-lezard" }] }]
       }
     ]
@@ -300,12 +300,12 @@
       },
       {
         "id": "plus-tard",
-        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Privés de désert » (Les Sablés-d'Olonne).",
+        "texte": "Pas encore. C'est une longue histoire, et tu n'as pas fini de grandir. Mon oncle, lui… (Après « Privés de désert », Les Sablés-d'Olonne.)",
         "reponses": [{ "texte": "Bonne journée !" }]
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 38, on en reparlera.",
+        "texte": "Pas encore. C'est une longue histoire, et tu n'as pas fini de grandir. Mon oncle, lui… (Au niveau 38.)",
         "reponses": [{ "texte": "À bientôt !" }]
       },
       {
@@ -371,7 +371,7 @@
       },
       {
         "id": "libere",
-        "texte": "Plus de lézard ! Il n'y a plus de lézard ! Je te l'ai dit hier ? C'est encore vrai. Et l'âne a épousé la barrière. Attends, j'y viens…",
+        "texte": "Plus de lézard ! Il n'y a plus de lézard ! Je te l'ai dit hier ? C'est encore vrai. Et la barrière a eu un petit portillon. Attends, j'y viens…",
         "reponses": [
           {
             "texte": "Je peux aider ?",

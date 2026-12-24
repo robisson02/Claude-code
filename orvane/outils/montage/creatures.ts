@@ -98,7 +98,7 @@ export function lireDefi(brut: string | undefined): { nom: string; texte: string
   return { nom: m ? m[1]! : '', texte: texte.charAt(0).toUpperCase() + texte.slice(1) };
 }
 
-export interface OptionsBoss extends OptionsCreature { defis: readonly string[]; gardesPossibles: ReadonlyMap<string, MonstreDef>; gardesParDefaut: readonly string[]; mecaniques: readonly string[] }
+export interface OptionsBoss extends OptionsCreature { secret?: boolean; defis: readonly string[]; gardesPossibles: ReadonlyMap<string, MonstreDef>; gardesParDefaut: readonly string[]; mecaniques: readonly string[] }
 
 export function monterBoss(b: BossCasting, f: FicheBoss, champ: string, o: OptionsBoss, k: Carnet): BossDef | null {
   const m = monterMonstre({ id: b.id, nom: b.nom, taille: b.taille }, f, champ, o, k, true);
@@ -126,7 +126,7 @@ export function monterBoss(b: BossCasting, f: FicheBoss, champ: string, o: Optio
   const mecanique = f.mecanique ?? b.id;
   if (o.mecaniques.length && !o.mecaniques.includes(mecanique)) k.conseil(`${champ}.mecanique`, `la mécanique « ${mecanique} » n'est pas encore écrite dans src/combat/boss/`, 'Rien à changer : le boss se bat comme un monstre ordinaire en attendant. Décris bien ses règles dans « phases ».');
   return m && {
-    ...m, role: 'boss', mecanique, titre: insecables(f.titre ?? b.titre ?? ''), affiche: b.id, gardes, phases, conseils: (f.conseils ?? []).map(insecables), defis
+    ...m, role: 'boss', mecanique, titre: insecables(f.titre ?? b.titre ?? ''), affiche: b.id, gardes, phases, conseils: (f.conseils ?? []).map(insecables), defis, ...(o.secret ? { secret: true } : {})
   };
 }
 

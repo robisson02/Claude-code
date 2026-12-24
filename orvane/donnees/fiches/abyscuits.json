@@ -76,7 +76,7 @@
 
   "donjon": {
     "texte": "Une bouche de cachalot, grande ouverte, avec un quai de livraison sur la langue. « Merci de refermer la porte », dit un panneau. Il n'y a pas de porte. Il y a une luette.",
-    "titre": "Dur à avaler",
+    "titre": "Reste sur l'estomac",
     "salles": [
       "On décharge à la main. On recharge à la langue. Ne reste pas entre les deux.",
       "Elle pend du plafond, toute rose. Quelqu'un y a noué une ficelle. Quand on tire, ça allume un phare.",
@@ -170,7 +170,7 @@
       "accueil": "Avalé trois fois, recraché trois fois. (Il se recoiffe. Tout revient devant.) L'accueil est chaleureux, et on y dort bien. Il manque une fenêtre.",
       "libere": "Je suis passé trois fois devant lui, ce matin. Lentement. Il m'a dit bonjour, trois fois, et il a refermé la bouche. (Il hausse les épaules.) C'est bien. C'est très bien. … On s'attache, c'est tout.",
       "bavardages": [
-        ["C'est comment, à l'intérieur ?", ["La première fois, on crie. La deuxième, on visite. Tu es coincé entre trois palettes, et tu as deux tours avant qu'il digère.", "> Et si je les casse ?", "Les trois ? Il est malade comme un chien, il passe son tour, et tout lui fait plus mal. Vise large : un grand coup autour de toi, et elles tombent ensemble."]],
+        ["C'est comment, à l'intérieur ?", ["La première fois, on crie. La deuxième, on visite. Trois palettes te coincent, et tu as deux tours avant qu'il digère.", "> Et si je les casse ?", "Les trois ? Il est malade comme un chien, il passe son tour, et tout lui fait plus mal. Vise large : un grand coup autour de toi, et elles tombent ensemble."]],
         ["Pourquoi y a-t-il de la lumière dedans ?", "Il a mangé un phare. (Il baisse la voix.) Il ne veut pas l'éteindre. Il dit que c'est pour la digestion. Moi, je crois qu'il n'aime pas dormir dans le noir."]
       ],
       "adieu": "(Compter ses propres chaussettes.)"
@@ -271,7 +271,7 @@
           "Si. (Le film glisse. Il le rattrape.) … Presque. On était treize. Ils ont fait trois, trois, trois et trois. Et ils ont dit : « Celui-là, il reste. »",
           "> Et tu es resté.",
           "Je suis un lot de un. (Il serre son film.) Ça existe, tu crois ?",
-          ">! (Déchirer les paquets avec les dents.) | (Le film t'attrape la moustache, puis le bras, puis l'autre bras. « Lot de quatre », dit l'étiquette, ravie.) | (Se démêler. Recracher l'étiquette.)",
+          ">! (Déchirer les paquets avec les dents.) | (Le film t'attrape le nez, puis le bras, puis l'autre bras. « Lot de quatre », dit l'étiquette, ravie.) | (Se démêler. Recracher l'étiquette.)",
           "> Ça existe. Et ça a les nageoires libres.",
           "(Il regarde ses nageoires. Il lâche son film. Il se glisse sous le premier paquet, et il pousse. Pop. Pop. Pop. Pop.) … C'est moi qui ai fait ça ?",
           "> C'est toi. Tout seul.",
@@ -387,9 +387,9 @@
             "> Un mètre entier ?",
             "La nuit est longue. (Une gorgée.) Il faut bien que quelqu'un le surveille.",
             "> Le cachalot ?",
-            "S'il voulait vendre Trempette, il y en aurait pour un lot et demi. Les gens n'y pensent pas. Ils dorment. (Une gorgée.) C'est bien. Je bois pour ça.",
+            "Même quand il sourit, il a la bouche plus grande que Trempette. Les gens n'y pensent pas. Ils dorment. (Une gorgée.) C'est bien. Je bois pour ça.",
             "> Tu n'as pas peur, tout seul ?",
-            "Avant, on se battait toutes les nuits, lui et moi. Un cachalot, un calamar : c'est l'usage. Et puis il a ouvert boutique. (Il fait tourner le fond d'une tasse.) Il ne se bat plus. Il fait des prix.",
+            "Avant, on se battait toutes les nuits, lui et moi. Un cachalot, un calamar : c'est l'usage. Et puis il a ouvert boutique. (Il fait tourner le fond d'une tasse.) Depuis, seul le café me tient tête.",
             "> Je dois dire quelque chose à Anna.",
             "Dis-lui que le café est bon. (Une miette lui tombe sur l'épaule, puis une autre. Il ne les secoue pas. Il regarde le noir.)",
             "> Je lui dirai que le café est bon.", "> Je lui dirai tout. Pardon."

@@ -288,7 +288,7 @@
     "noeuds": [
       {
         "id": "dit",
-        "texte": "Pardon, excusez-moi. Vous êtes garé là ? Non ? Moi non plus. (Au fond de ses sacs, quelque chose goutte, sans se plaindre.)",
+        "texte": "Pardon, excusez-moi. Vous stationnez là ? Non ? Moi non plus. (Au fond de ses sacs, quelque chose goutte, sans se plaindre.)",
         "reponses": [{ "texte": "On va lire votre liste. « Des œufs. Du pain. »", "vers": "dit-2" }]
       },
       {
@@ -1178,7 +1178,7 @@
       },
       {
         "id": "accueil",
-        "texte": "Ding dong. (Elle le fait avec la bouche.) Un client est entré dans le magasin. Je répète : UN client. (Elle s'écarte du micro, pour se moucher.) Bonne visite.",
+        "texte": "Ding dong. (Elle le fait avec la bouche.) Quelqu'un est entré dans le magasin. Je répète : QUELQU'UN. (Elle s'écarte du micro, pour se moucher.) Bonne visite.",
         "reponses": [
           { "texte": "À qui parles-tu, dans ce micro ?", "vers": "bavardage-1" },
           { "texte": "Tu connais Ari Vage ?", "vers": "bavardage-2" },
@@ -1382,7 +1382,7 @@
       },
       {
         "id": "accueil",
-        "texte": "Circulez. (Une prune roule jusqu'à ton pied. Elle est tamponnée.) Voilà : vous étiez arrêté.",
+        "texte": "Circulez. (Une prune roule jusqu'à ton pied. Elle est tamponnée.) Voilà : vous étiez à l'arrêt.",
         "reponses": [{ "texte": "(Circuler.)" }]
       }
     ]

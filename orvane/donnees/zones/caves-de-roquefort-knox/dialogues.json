@@ -115,12 +115,12 @@
       },
       {
         "id": "dit-3",
-        "texte": "D'éclairage. Trente vitrines, jour et nuit. « Reste à payer : tout. » (Il retourne la feuille.) C'est signé d'un zigzag. Et dessous, il y a un nom.",
+        "texte": "D'éclairage. « Trente vitrines, jour et nuit. Prix cassés par nos soins. Reste à payer : tout. » (Il retourne la feuille.) C'est signé d'un zigzag. Et dessous, un nom.",
         "reponses": [{ "texte": "Ce zigzag, je le vois partout. Lis.", "vers": "dit-4" }]
       },
       {
         "id": "dit-4",
-        "texte": "(Il approche la lanterne. Il lit lentement, comme on marche sur de la glace.) « À l'ordre de… l'Élé-Clair. »",
+        "texte": "(Il approche la lanterne. Il lit lentement, comme on marche sur de la glace.) « Docteur Rabais, dit… l'Élé-Clair. »",
         "reponses": [{ "texte": "(Ne rien dire.)", "vers": "dit-5" }]
       },
       {
@@ -247,7 +247,7 @@
         "id": "dit",
         "texte": "(Les gants sont sur la table, à côté du persil.) Alors ? Je suis resté combien ?",
         "reponses": [
-          { "texte": "Dix secondes. Désolé.", "vers": "dit-non-1" },
+          { "texte": "Dix secondes. Pardon.", "vers": "dit-non-1" },
           { "texte": "Moins de six. L'arbitre a triché.", "vers": "dit-2" }
         ]
       },
@@ -266,7 +266,7 @@
         "texte": "(Il la soulève, à deux gants. Il ne se brûle pas. Il regarde ses mains, et il comprend.) Et par abandon du feu… VAINQUEUR… LE VELOUTÉ !",
         "reponses": [
           {
-            "texte": "(Applaudir. À toi tout seul, tu fais une foule.)",
+            "texte": "(Applaudir. Rien qu'avec tes mains, tu fais une foule.)",
             "actions": [{ "type": "terminer-quete", "quete": "remettre-les-gants" }]
           }
         ]

@@ -206,14 +206,14 @@
     },
     "un-dos": {
       "nom": "Un dos", "titre": "sans doute le bon", "carte": "tomme-boggan", "dessin": "bouquetin-garni", "quand": "quete la-chasse-au-dahu encours e2",
-      "accueil": "(Il broute. Il ne t'a pas entendu. Ou alors, il est très poli.)"
+      "accueil": "(Il broute. Il n'a rien entendu. Ou alors, il est très poli.)"
     },
     "mere-fournil": {
       "carte": "camembertville", "quand": "quete chapitre faite",
       "accueil": "(Elle mange la dernière part. Personne n'osait. Elle, si.) Assieds-toi. Mange. Il reste la croûte, c'est le meilleur.",
       "bavardages": [
         ["C'était la dernière part !", [
-          "Oui. (Elle coupe sa moitié en deux. Elle te la donne.) Un plat, ça se finit. Sinon, on n'ose pas faire le suivant.",
+          "Oui. (Elle coupe la croûte en deux. Elle te donne le gros bout.) Un plat, ça se finit. Sinon, on n'ose pas faire le suivant.",
           "> Et la fève ?",
           "(Elle lève un doigt. Elle lève le deuxième. Elle regarde longtemps les trois autres.) Deux.",
           "> Et la porte en galette, elle attend ?",
@@ -228,7 +228,7 @@
     "resume": "À Camembertville, les caves se sont vidées : les meules montent toutes seules chez l'Idole, et il en redescend des kayaks. Toute la ville voudrait y aller voir. Mais après toi.",
     "offre": [
       "> Elles sont vides, tes caves ?",
-      "(Elle tape sur le mur. Creux. Sur l'étagère. Creux. Sur toi.) Ah. Toi, au moins, tu es plein.",
+      "(Elle tape sur le mur. Creux. Sur l'étagère. Creux. Sur toi.) Ah. Toi, au moins, tu sonnes plein.",
       "> Où sont passées les meules ?",
       "Là-haut, chez l'Idole. Elles montent toutes seules, la nuit. En échange, j'ai reçu douze kayaks. (Elle tape sur le premier.) Même pas affinés.",
       "> Et personne n'est allé les chercher ?",

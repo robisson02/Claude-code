@@ -61,7 +61,7 @@
 
   "donjon": {
     "texte": "Des boîtes de conserve empilées jusqu'au ciel, sans porte ni fenêtre. À consommer avant : dans très, très longtemps.",
-    "titre": "Décolleur de momies",
+    "titre": "Décolle les momies",
     "salles": ["Il fait froid, il fait noir, et quelqu'un a déjà pris ta place dans la boîte.", "Ici, on met tout en boîte : les petits pois, les visiteurs, les petits pois.", "Avance de profil. Non, de l'autre profil."]
   },
 
@@ -148,14 +148,16 @@
   },
 
   "chapitre": {
+    "resume": "Au Caramel-Sérail, les néons de la Pyramide brillent toute la nuit. Plus personne ne dort, et le Marchand de Sablés n'a plus un grain en stock. Il lui faut du sablé, et quelqu'un pour éteindre.",
     "offre": [
       "(Il dort debout, un sac vide à la main.) … plus de sablé… plus de nuit… zzz…",
       "> (Croquer une biscotte tout près de son oreille.)", ">! (Lui chanter une berceuse.) | Zzz… (Très mauvaise idée. Il ronfle en rythme.)",
-      "Du sablé ? Où ça ? Oh, un artisan ! Les néons de la Pyramide ne s'éteignent jamais. Plus personne ne dort, sauf moi, et au pire mom… zzz.",
+      "Du sablé ? Où ça ? Oh, un tablier ! Les néons de la Pyramide ne s'éteignent jamais. Plus personne ne dort, sauf moi, et au pire mom… zzz.",
       "> Reste avec moi ! De quoi as-tu besoin ?",
       "Trois poignées de sablé, bien fin. Les Chameaux-mille se couchent dessus. Comme je les comprends…",
       "> J'y vais. Garde les yeux ouverts !", "> Dors, je repasserai."
     ],
+    "tot": "Trop tôt… (Il bâille.) Dors d'abord. Grandis un peu. Et reviens me rév… zzz.",
     "encours": "Zzz… hm ? Je ne dormais pas. Je vérifiais mes paupières.",
     "etapes": [
       { "faire": "rapporter poignee-de-sable-fin x3 a marchand-de-sables",

@@ -11,6 +11,7 @@ import { monde } from '../src/monde';
 import { combat, courbe } from '../src/combat';
 import { verifierFin } from '../src/combat/chute';
 import { E } from '../src/combat/interne';
+import { groupeBoss } from '../src/combat/monstres';
 import { D, contenuCourant } from '../src/donnees';
 import { jeu } from '../src/noyau/jeu';
 import type { MonstreCombat } from '../src/combat/types';
@@ -185,7 +186,7 @@ export class Joueur {
     for (const p of D.tout.pnj.filter(p => mene(contenuCourant().dialogues.get(p.dialogue)?.noeuds ?? []))) {
       const r = this.converser(p.id, (_, effets) => effets.some(x => x.type === 'combat' && x.groupe.includes(boss)));
       if (r) { raisons.push(r); continue; }
-      const c = systeme.combatImplantation(this.compte);
+      const c = boss === 'moineau-prix' ? systeme.combatImplantation(this.compte) : { monstres: groupeBoss(D.boss(boss), systeme.brigade(this.compte).length), contexte: { carteId: this.a.position.carte, boss, arrivage: 0 } as ContexteCombat, options: {} };
       if (!c) return 'il ne répond pas au défi';
       this.gagner(c.monstres, c.contexte, c.options as Record<string, unknown>);
       return null;

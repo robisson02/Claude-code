@@ -17,8 +17,14 @@
     "role": "quete",
     "dialogue": "compagnon-du-tour.dialogue",
     "condition": {
-      "type": "non",
-      "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+      "type": "et",
+      "conditions": [
+        { "type": "non", "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" } },
+        {
+          "type": "non",
+          "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "encours", "etape": "e8" }
+        }
+      ]
     }
   },
   {
@@ -225,6 +231,54 @@
     "role": "ambiance",
     "dialogue": "petit-moineau.dialogue",
     "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "faite" }
+  },
+  {
+    "id": "colissos-sur-la-place",
+    "nom": "Le Colissos",
+    "titre": "a sonné trois fois",
+    "carte": "grand-etal.place",
+    "dessin": { "id": "colissos" },
+    "role": "ambiance",
+    "dialogue": "colissos-sur-la-place.dialogue",
+    "condition": { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "invite-ponctuel",
+    "nom": "Un invité",
+    "titre": "avait répondu le jour même",
+    "carte": "grand-etal.garde-manger",
+    "dessin": {
+      "classe": "bouchevalier",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "casque", "couleurs": ["#D9483B", "#2F6B57"] },
+        { "forme": "plastron", "couleurs": ["#2F6B57", "#E8D3A8"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "invite-ponctuel.dialogue",
+    "condition": { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "faite" }
+  },
+  {
+    "id": "invitee-au-dessert",
+    "nom": "Une invitée",
+    "titre": "n'est pas venue les mains vides",
+    "carte": "grand-etal.garde-manger",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "f",
+      "peau": "#E3BC94",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "casque", "couleurs": ["#D9483B", "#E8D3A8"] },
+        { "forme": "plastron", "couleurs": ["#E8D3A8", "#F4F1EA"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "invitee-au-dessert.dialogue",
+    "condition": { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "faite" }
   },
   {
     "id": "chien-de-garde-manger",

@@ -16,7 +16,7 @@
     },
     "chauve-saucisse": {
       "texte": "Elle dort la tête en bas, au milieu des saucissons. Le charcutier en a décroché une, une fois. Il est devenu poissonnier.",
-      "repliques": ["(Elle t'a entendu. Elle t'a même entendu avoir faim.)"],
+      "repliques": ["(Elle a entendu ton pas. Elle a même entendu ta faim.)"],
       "sorts": [
         "Coup de dent à l'ail | 3 cm : degats | Petit coup de dent, grosse haleine.",
         "Écho-lard-cation | 2 cm, 1-6 sans-vue, cible ennemi, relance 3, priorite 2 : marque 20 2t | Elle crie, l'écho te trouve, même derrière un mur : pendant deux tours, tous te visent, et tu prends 20 % de dégâts en plus.",
@@ -45,7 +45,7 @@
     },
     "cepe-tique": {
       "texte": "Il ne croit ni aux bonus, ni aux fées, ni au beau temps. On lui a montré le soleil, un jour. Il a demandé qui le finançait.",
-      "repliques": ["Vous êtes un héros. Bien sûr. Et moi, une truffe."],
+      "repliques": ["Vous venez sauver le monde. Bien sûr. Et moi, je suis une truffe."],
       "sorts": [
         "Hausser le sourcil | 3 cm, 1-4 : degats | Rien qu'un sourcil. Ça fait très mal à l'amour-propre, et un peu au reste.",
         "J'en doute fort | 2 cm, 1-5, cible ennemi, relance 2 : dissipe bonus + degats 0.4 | Il retire tous tes bonus, parce qu'il n'y croit pas une seconde. Garde les meilleurs pour quand il regarde ailleurs.",
@@ -277,9 +277,9 @@
       "> (Goûter. Tremper ton pain.)",
       "J'en ai gardé un souvenir. (Au mur, une enseigne : « OUVERT ». Elle est débranchée, le fil pend.) Et sous la caisse du patron, il y avait ça. Touche : c'est encore tiède.",
       "> Une facture ?",
-      "D'éclairage. Trente vitrines, jour et nuit. « Reste à payer : tout. » (Il retourne la feuille.) C'est signé d'un zigzag. Et dessous, il y a un nom.",
+      "D'éclairage. « Trente vitrines, jour et nuit. Prix cassés par nos soins. Reste à payer : tout. » (Il retourne la feuille.) C'est signé d'un zigzag. Et dessous, un nom.",
       "> Ce zigzag, je le vois partout. Lis.",
-      "(Il approche la lanterne. Il lit lentement, comme on marche sur de la glace.) « À l'ordre de… l'Élé-Clair. »",
+      "(Il approche la lanterne. Il lit lentement, comme on marche sur de la glace.) « Docteur Rabais, dit… l'Élé-Clair. »",
       "> (Ne rien dire.)",
       "(Au mur, l'enseigne s'allume. Le fil pend toujours. Elle grésille, elle éclaire la table, le panier, ta figure, sans se presser. Puis elle s'éteint, et la lanterne avec.)",
       "> (Une goutte tombe, très loin. Puis une autre.)",
@@ -353,14 +353,14 @@
         { "faire": "parler uppercuit", "texte": "Retourner voir Uppercuit. Il a son échelle, il a ses gants, et il n'ose pas les mettre. Lui dire ce que la goutte a compté.",
           "dit": [
             "(Les gants sont sur la table, à côté du persil.) Alors ? Je suis resté combien ?",
-            ">! Dix secondes. Désolé. | Bon. (Il remue la sauce. Il la remue encore. Elle est prête depuis longtemps.) Dix, c'est dix. | (Non. Lui dire la vérité.)",
+            ">! Dix secondes. Pardon. | Bon. (Il remue la sauce. Il la remue encore. Elle est prête depuis longtemps.) Dix, c'est dix. | (Non. Lui dire la vérité.)",
             "> Moins de six. L'arbitre a triché.",
             "Moins de six ? (Il s'assied sur l'échelle.) Vingt ans que je m'endors en me disant : « Relève-toi plus vite. » … Je m'étais relevé à temps.",
             "> Alors, ce crochet ?",
             "(Il enfile les gants. Il salue. Il arme du gauche. C'est magnifique. Ça part, ça siffle, et ça s'arrête à un cheveu de la casserole.) … Elle déborde.",
             "> Vas-y. Tu as les mains qu'il faut.",
             "(Il la soulève, à deux gants. Il ne se brûle pas. Il regarde ses mains, et il comprend.) Et par abandon du feu… VAINQUEUR… LE VELOUTÉ !",
-            "> (Applaudir. À toi tout seul, tu fais une foule.)"
+            "> (Applaudir. Rien qu'avec tes mains, tu fais une foule.)"
           ] }
       ]
     },

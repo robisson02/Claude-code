@@ -205,12 +205,12 @@ export const fourchetteDeZone = (c: Contenu, zone: string): [number, number] | n
   return (z?.sain ? z.def.niveaux : c.ordre.find(k => k.id === zone)?.niveaux) ?? null;
 };
 
-/** Niveau hors de la fourchette de la zone : un avertissement à 3 niveaux près, une faute au-delà. */
+/** Niveau hors de la fourchette de la zone : un avertissement à 3 niveaux près, une faute au-delà. Le boss secret, ses invités et ce qu'il laisse ont le niveau de ce boss. */
 export function verifierNiveau(x: Contexte, zone: string, niveau: number, lieu: Lieu, quoi: string, marge = 0): void {
   const f = fourchetteDeZone(x.c, zone);
   if (!f) return;
   const ecart = niveau < f[0] ? f[0] - niveau : niveau > f[1] + marge ? niveau - f[1] - marge : 0;
-  if (!ecart) return;
+  if (!ecart || [...x.c.boss.values()].some(b => b.sain && b.zone === zone && b.def.secret && b.def.niveaux[1] === niveau)) return;
   const dit = [`${quoi} de niveau ${niveau} dans une zone de niveaux ${f[0]} à ${f[1]}`, `Choisis un niveau entre ${f[0]} et ${f[1] + marge}.`] as const;
   if (ecart > 3) x.r.faute('niveau', lieu, ...dit); else x.r.avertir('niveau', lieu, ...dit);
 }

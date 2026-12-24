@@ -1,7 +1,7 @@
 {
   "zone": "cote-de-boeuf",
   "sousTitre": "Vent du large, falaises bien marbrées, et toutes les assiettes qui s'envolent",
-  "arrivee": "Le vent sent le sel et la grillade. Les falaises sont rouges, veinées de blanc, très bien tranchées. Au bout, un phare, éteint. Et soudain, tout en bas, quelque chose d'énorme éternue. Les vaches lèvent la tête. Personne n'ose dire « à tes souhaits ».",
+  "arrivee": "Le vent sent le sel et la grillade. Les falaises sont rouges, veinées de blanc, très bien tranchées. Au bout, un phare, éteint. Et soudain, tout en bas, quelque chose d'énorme éternue. Les vaches lèvent la tête. Personne n'ose dire « à vos souhaits ».",
   "style": "falaises",
   "flancs": "cote-de-boeuf-roche",
   "sbires": ["panier-moyen-age", "coupon-jarret", "premier-prix"],
@@ -71,7 +71,7 @@
 
   "donjon": {
     "texte": "Un goulot de grès, planté dans la falaise. À côté, un bouchon grand comme une porte. Sur l'étiquette : « Conserver au frais. Ne pas réveiller. » Tu poses la main dessus. C'est tiède.",
-    "titre": "Premier moutardier",
+    "titre": "Tend le mouchoir",
     "salles": [
       "Tu ne pleures pas. C'est le couloir qui pleure, et ça tombe sur toi.",
       "On les a mis là en attendant la viande froide. C'était il y a très longtemps, et ils sont devenus aigres.",
@@ -190,7 +190,7 @@
     },
     "theo-reme": {
       "nom": "Théo Rème", "titre": "taureau géomètre", "carte": "pre-carre", "dessin": "burrataureau",
-      "accueil": "Tu arrives de biais. (Il te prend par les épaules, et te tourne d'un huitième.) Là. Bien droit. On respire mieux, non ?",
+      "accueil": "Tu arrives de biais. (Il te prend par les épaules, et te tourne d'un huitième.) Là. D'équerre. On respire mieux, non ?",
       "libere": "J'ai ôté une barrière, pour la vue. (Il transpire.) Trois côtés et un courant d'air. J'essaie de le regarder sans compter.",
       "bavardages": [
         ["Pourquoi un pré carré ?", "Un rond, on ne sait pas où ça commence. Un triangle, ça pique. Un carré, ça se range."]
@@ -280,7 +280,7 @@
           "Moi, je file aux Friches ! C'est grand, c'est plat, il n'y a plus rien. (Il s'en va. De face. Il en est très fier.) Je ne vois vraiment pas où je pourrais me coincer !",
           "> (Se souvenir de cette phrase.)"
         ] },
-      { "faire": "parler bavette", "texte": "Au Tournedos-à-la-Mer, une Bavette-bavarde sait par où l'on entre. Elle sait aussi tout le reste, et elle a commencé par le reste.",
+      { "faire": "parler bavette", "texte": "Au Tournedos-à-la-Mer, une Bavette-bavarde sait comment on entre dans la crique qui éternue. Elle sait aussi tout le reste, et elle a commencé par le reste.",
         "dit": [
           "(Le sentier est étroit. Elle est au milieu.) … et le mari de ma cousine, un rôti, très bien, très droit, eh bien figure-toi qu'il était déjà ficelé avec une AUTRE !",
           ">! Par où entre-t-on dans la crique ? | Ne me coupe pas, je perds le fil ! Je reprends. Alors, ma cousine… | (Essayer autrement.)",
@@ -406,7 +406,7 @@
         "Avec l'herbe, et deux mouettes. Ma mère n'en a jamais perdu. Enfin, elle ne l'a jamais dit. (Elle te tend un mètre ruban, tout usé.) Fais le tour. Moi, je recompte celles-ci.",
         "> Je mesure, et je reviens.", "> Quarante-trois, c'est déjà bien."
       ],
-      "tot": "(Elle feuillette son carnet.) Toi, je t'ai mis dans la colonne « à venir ».",
+      "tot": "(Elle feuillette son carnet.) Toi, tu es dans la colonne « à venir ».",
       "encours": "Quarante et une, quarante-deux, quarante-trois. (Elle secoue son carnet. Il n'en tombe rien.)",
       "etapes": [
         { "faire": ["visiter cote-a-cote", "visiter cap-a-l-os", "visiter tournedos-a-la-mer"], "texte": "Dérouler le mètre ruban au Côte-à-Côte, au Cap-à-l'Os et au Tournedos-à-la-Mer. Chercher une côte. À défaut, chercher l'endroit où elle était." },

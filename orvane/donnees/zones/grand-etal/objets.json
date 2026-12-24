@@ -338,6 +338,16 @@
     }
   },
   {
+    "id": "tarte-que-jamais",
+    "nom": "Tarte que jamais",
+    "texte": "Elle attend ses invités depuis douze ans. La patience, ça se reconnaît à la croûte.",
+    "type": "consommable",
+    "niveau": 195,
+    "prix": 360,
+    "icone": { "forme": "tarte", "couleurs": ["#E9B44C", "#A65A2E"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 305 }], "parCombat": 3 }
+  },
+  {
     "id": "excali-beurre",
     "nom": "Excali-Beurre",
     "type": "equipement",

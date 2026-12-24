@@ -11,6 +11,8 @@ export interface MonstreCasting extends NomCasting {
   habitant?: boolean;
 }
 export interface BossCasting extends NomCasting { titre?: string; taille?: number; visuel?: string; ressource?: ObjetCasting }
+/** Un boss qu'aucun donjon n'annonce : il ne compte pas pour libérer son pays (docs/casting/_hors-zone.json). */
+export interface BossSecretCasting extends BossCasting { /** Le pays dont la fiche le met en scène. */ pays: string; niveau: number; invites?: InviteCasting[]; defis?: string[] }
 export interface InviteCasting extends NomCasting {
   visuel?: string; taille?: number;
   /** Posé sur une case par la mécanique du boss (src/rendu/objets-sol.ts en montre l'image) : il ne se combat pas et n'a pas de fiche. */
@@ -30,6 +32,7 @@ export interface Casting {
   /** Un seul en général ; une liste quand la zone en a deux (Grand Fournil). */
   boss?: BossCasting | BossCasting[] | null;
   invites?: InviteCasting[];
+  bossSecret?: BossSecretCasting;
   compagnon?: NomCasting & { genre?: 'mascotte' | 'monture'; jeu?: string; visuel?: string; obtention?: string };
   decors?: { id: string; nom?: string; usage?: string; bloquant?: boolean; hauteur?: number; visuel?: string }[];
   recoltes?: (NomCasting & { metier?: string; niveau?: number; visuel?: string; objet?: ObjetCasting })[];
@@ -44,6 +47,8 @@ export interface Casting {
 
 const enListe = <T>(v: T | T[] | null | undefined): T[] => (Array.isArray(v) ? v : v ? [v] : []);
 export const bossDe = (k: Casting | undefined): BossCasting[] => enListe(k?.boss);
+/** Avec le boss secret, en dernier. */
+export const tousLesBossDe = (k: Casting | undefined): BossCasting[] => [...bossDe(k), ...(k?.bossSecret ? [k.bossSecret] : [])];
 export const donjonsDe = (k: Casting | undefined): DonjonCasting[] => enListe(k?.donjon);
 /** Panoplies des boss, dans l'ordre des boss. */
 export const panopliesDeBoss = (k: Casting | undefined): PanoplieCasting[] => [k?.panoplieBoss, k?.panoplieBossFinal].filter(p => !!p);
@@ -56,8 +61,13 @@ export const fichesDuFichier = (nom: string, v: unknown): Casting[] => {
   return nom.startsWith('_') ? Object.values((v ?? {}) as Record<string, unknown>).filter(zone) : v && typeof (v as Casting).zone === 'string' ? [v as Casting] : [];
 };
 
+/** Les boss secrets d'un fichier « _… » : ceux qui disent quel pays les met en scène. */
+export const bossSecretsDuFichier = (nom: string, v: unknown): BossSecretCasting[] => (nom.startsWith('_') ? Object.values((v ?? {}) as Record<string, unknown>).filter((x): x is BossSecretCasting => !!x && typeof (x as BossSecretCasting).pays === 'string') : []);
+/** Le pays qui met en scène un boss secret a son casting, et celui des invités de ce boss. */
+export const accueillir = (k: Casting, b: BossSecretCasting | undefined): Casting => (b ? { ...k, bossSecret: b, invites: [...(k.invites ?? []), ...(b.invites ?? [])] } : k);
+
 /** Tous les dessins qu'un PNJ peut prendre dans une fiche : personnages au visuel propre, monstres, boss, invités, compagnon, décors. */
 export function dessinsDePersonnages(k: Casting): string[] {
-  return [...(k.pnj ?? []).filter(p => p.visuel).map(p => p.id), ...(k.monstres ?? []).map(m => m.id), ...bossDe(k).map(b => b.id), ...(k.invites ?? []).map(i => i.id),
+  return [...(k.pnj ?? []).filter(p => p.visuel).map(p => p.id), ...(k.monstres ?? []).map(m => m.id), ...tousLesBossDe(k).map(b => b.id), ...(k.invites ?? []).map(i => i.id),
     ...(k.compagnon ? [k.compagnon.id] : []), ...(k.decors ?? []).map(d => d.id)];
 }

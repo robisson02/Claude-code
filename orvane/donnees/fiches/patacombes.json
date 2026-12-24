@@ -14,7 +14,7 @@
     "nappe-phreatique O quai"
   ],
   "passages": [
-    "grand-etal.descente escalier sous-chef-lieu : Ça sent la cave, et le bouton de lumière qu'on ne trouve pas.",
+    "grand-etal.descente escalier sous-chef-lieu : Ça sent la cave, le four éteint, et le bouton qu'on cherche à tâtons.",
     "epluchettes toboggan croisee : Une longue épluchure. On glisse, on tourne, et c'est la Croisée. {sens-unique}"
   ],
 
@@ -166,11 +166,11 @@
       "vend": ["soupe-terraine", "chaussons-aux-pommes-de-terre"]
     },
     "cousin-germain": {
-      "accueil": "Cousin ! On est forcément cousins, en creusant un peu. (Il se gratte derrière l'oreille.) Attends, j'ai une idée qui pousse. … Non. C'est une feuille.",
+      "accueil": "La famille ! On est forcément cousins, en creusant un peu. (Il se gratte derrière l'oreille.) Attends, j'ai une idée qui pousse. … Non. C'est une feuille.",
       "libere": "C'est moi qui ai fait les lanternes ! Aucune n'est pareille ! (Il en montre une, à quatre pieds, avec un dossier.) Celle-là, c'était parti pour être une chaise.",
       "bavardages": [
         ["On est vraiment cousins ?", "Tu as des yeux ? Moi aussi ! Tu as des pieds ? Moi aussi ! (Il te serre très fort la main.) Je ne vois pas ce qu'il te faut de plus."],
-        ["Une idée, pour le gros poisson ?", ["Elle germe ! (Il attend, le nez en l'air. Toi aussi.) … Rouler des patates dans son canal. Un bon tas, à quatre pas devant son nez. Il ne saura pas le contourner : ce n'est pas dans son programme.", "> C'est tout ?", "C'est l'avantage de la patate, cousin. Une seule, et ça cale."]]
+        ["Une idée, pour le gros poisson ?", ["Elle germe ! (Il attend, le nez en l'air. Toi aussi.) … Rouler des patates dans son canal. Un bon tas, à quatre pas devant son nez. Il ne saura pas le contourner : ce n'est pas dans son programme.", "> C'est tout ?", "C'est l'avantage de la patate. Une seule, et ça cale."]]
       ],
       "adieu": "À la prochaine, cousin."
     },
@@ -232,7 +232,7 @@
       "carte": "sous-chef-lieu", "quand": "quete chapitre faite",
       "accueil": "(Elle est assise sur la dernière marche de l'escalier. À côté d'elle, un torchon, bien étalé.) Assieds-toi. Mange. J'ai gardé la marche.",
       "bavardages": [
-        ["Tu as compté ?", ["(Quatre doigts repliés. Elle regarde le pouce, longtemps. Elle le replie.) Cinq.", "> Ça fait un poing.", "(Elle regarde ce poing. Il ne lui va pas du tout. Alors elle le rouvre, et elle te prend la main.)", "> … Et maintenant, la porte ?", "Elle est loin encore. Et derrière, il y a quelqu'un. (Elle reprend sa main, pour beurrer.) Il a froid, lui aussi. … Mange. C'est la deuxième."]]
+        ["Tu as compté ?", ["(Quatre doigts repliés. Elle regarde le pouce, longtemps. Elle le replie.) Cinq.", "> Ça fait un poing.", "(Elle regarde ce poing. Il ne lui va pas du tout. Alors elle le rouvre, et elle te prend la main.)", "> … Et maintenant, la porte ?", "Elle est loin encore. Et derrière, il y a quelqu'un. (De l'autre main, elle sort une vieille étiquette, barrée d'un zigzag.) Regarde, ça tremble. Il a froid, lui aussi. … Mange. C'est la deuxième."]]
       ],
       "adieu": "(Rester encore une marche ou deux.)"
     }
@@ -377,12 +377,12 @@
       "niveau": 164,
       "offre": [
         "> Qu'est-ce qui fume, derrière toi ?",
-        "Cousin ! Tends les mains ! (Elle est toute petite, toute rouge, et elle fait « tic ».) On me l'a livrée par erreur. Elle a déjà fait le tour du village. Personne ne la garde plus d'un tour : après, elle saute !",
+        "Tends les mains ! (Elle est toute petite, toute rouge, et elle fait « tic ».) On me l'a livrée par erreur. Elle a déjà fait le tour du village. Personne ne la garde plus d'un tour : après, elle saute !",
         "> Et pourquoi moi ?",
         "Tu as tendu les mains. (Il a déjà reculé.) J'ai une idée qui germe : aux Épluchettes, c'est tout mou. Tu la poses, tu cours, elle saute, elle rebondit. Personne n'a rien.",
         "> Vite, vite, vite !", "> (Remettre les mains dans les poches.)"
       ],
-      "tot": "J'ai une idée pour toi, cousin, mais elle est encore verte.",
+      "tot": "J'ai une idée pour toi, mais elle est encore verte.",
       "encours": "Tu ne l'as pas gardée, au moins ? Montre tes mains. … De l'autre côté.",
       "etapes": [
         { "faire": "parler la-dauphine", "texte": "Traverser la place, et passer la Patate à quelqu'un qui a les mains libres. La Dauphine ne porte jamais rien. C'est le moment.",

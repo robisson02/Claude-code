@@ -1,0 +1,36 @@
+{
+  "boss": {
+    "element": "S", "faible": "F", "famille": "emballage", "comportement": "immobile", "victuailles": 12, "degats": 1.7, "cm": 9, "pas": 0, "ouverture": 0.5, "rideau": 0, "fauxFuyant": 0,
+    "conservation": { "S": 15, "F": -10 },
+    "texte": "Un géant de carton et de ficelle, livré par erreur. Personne ne l'a commandé, personne n'a signé, et c'est toi qui as ouvert la porte.",
+    "repliques": ["Vous n'étiez pas là.", "Signez ici. Et ici. Et là, pour dire que vous avez signé.", "Livraison gratuite ! C'est le reste qui se paie."],
+    "sorts": [
+      "Remise en main propre | 3 cm, 1-2 : degats 1 | Il te remet le colis en main propre. Le colis, c'est sa main.",
+      "Avis de passage | 3 cm, 2-7, croix 1, 2 par tour : degats 0.8 | « Vous n'étiez pas là. » Tu es juste devant lui. Il le colle quand même, et à tes voisins aussi.",
+      "Tour de ficelle | 3 cm, 3-6, relance 3 : degats 0.5 + attire 2 | Il lance une boucle, il serre, il tire. Livraison à domicile : chez lui."
+    ],
+    "gardes": [["sans-contact", [0, 1, 2, 2]], ["blisterique", [0, 1, 1, 2]]],
+    "phases": [
+      ["Fermé à triple nœud", "Trois ficelles neuves, un cachet tout frais : on recommence !", "À chaque manche, un tapis le dépose où c'est annoncé. Un carton gardé repart et casse une ficelle ; sinon, un ancien boss en sort. Tampon rouge : ton attaque te revient."],
+      ["Cachet décollé", "Plus une ficelle ! Son cachet de cire se décolle !", "Pendant deux manches, le tapis cale, rien ne te revient et tous les coups comptent double. Ensuite, il se reficelle et tout recommence, avec un carton de plus."]
+    ],
+    "conseils": [
+      "Quitte le tapis, mais reste tout près : à la prochaine manche, il arrive au bout, juste devant toi. Un piège posé sur le tapis l'attend très bien aussi.",
+      "Finis ton tour à côté du carton : une ficelle casse. À la troisième, tes coups comptent double : garde tes gros sorts. Deux cartons ? Garde l'un, abats l'autre Colis-bri.",
+      "Tampon rouge : ta prochaine attaque te revient. Signe pour 1 CM, et elle passe. Plus assez de CM ? Envoie d'abord ton plus petit sort, ou un Commis."
+    ],
+    "defis": [
+      "N'habite pas à cette adresse | Refuse trois colis sans en laisser un seul s'ouvrir. | mecanique trois-refus",
+      "Livré en vingt-quatre manches | Gagne en vingt-quatre manches au plus : c'était promis. | manches 24",
+      "Ni repris ni échangé | Gagne sans qu'une seule de tes attaques te soit renvoyée. | mecanique aucun-retour"
+    ]
+  },
+  "invites": {
+    "colis-bri": {
+      "role": "soutien", "comportement": "immobile", "element": "S", "famille": "emballage", "victuailles": 0.3, "degats": 0.1, "cm": 0, "pas": 0, "rideau": 0, "fauxFuyant": 0, "xp": 0.1, "ble": 0,
+      "texte": "Un colibri de livraison : quatre hélices en carton, et un colis à la place du ventre. Il bat des ailes quatre-vingts fois par seconde, parce qu'il est déjà en retard.",
+      "repliques": ["C'est pour vous ! Non ? C'est pour vous quand même !", "Je pose, je sonne, je file !"],
+      "sorts": ["Toc toc toc | 3 cm : degats 0.1 | Il sonne à la porte avec le bec. La porte, c'est ton front."]
+    }
+  }
+}

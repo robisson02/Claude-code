@@ -6,8 +6,8 @@
     "repliques": ["Quantités limitées. Ferveur illimitée.", "Prends ce qui tombe, et dis merci.", "Je ne bouge pas. Les prix non plus."],
     "sorts": [
       "Article du jour | 3 cm, 1-7 : degats 0.9 | Elle ouvre la bouche, et un article en sort. Il est lourd, il est utile, il est sur ton pied.",
-      "Regard de granit | 3 cm, 2-6, 1 par tour : degats 0.7 + retire 1 pas | Elle te fixe. Tu te rappelles soudain que tu es venu pour autre chose.",
-      "Coup de socle | 3 cm, soi, rond 1 sans-centre, relance 2 : degats 1 + pousse 2 | Le socle tressaute, et te voilà renvoyé au bout de la file."
+      "Regard de granit | 3 cm, 2-6, 1 par tour : degats 0.7 + retire 1 pas | Elle te fixe. Tu te rappelles soudain que tu venais pour autre chose.",
+      "Coup de socle | 3 cm, soi, rond 1 sans-centre, relance 2 : degats 1 + pousse 2 | Le socle tressaute, et te renvoie au bout de la file."
     ],
     "gardes": [["raclette", [0, 0, 1, 1]], ["tomme-hawk", [0, 0, 0, 1]]],
     "phases": [
@@ -16,7 +16,7 @@
     ],
     "conseils": [
       "Les ombres te disent où l'article va tomber : poste-toi à côté, et joue avant les Fidèles.",
-      "Reste dessous si tu veux être sûr de l'avoir : c'est une bosse, mais personne ne te le prendra.",
+      "Reste dessous si tu veux l'avoir à coup sûr : c'est une bosse, mais personne ne te le prendra.",
       "Garde 2 CM pour cautériser. Un sort Flambée sur l'Idole le fait aussi, dès que la tête est tombée."
     ],
     "defis": ["mecanique rien-a-declarer", "mecanique premier-servi", "mecanique une-seule-fois"]

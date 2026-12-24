@@ -33,7 +33,7 @@
         "zone": { "forme": "case", "taille": 0 },
         "touche": "ennemis",
         "effets": [{ "type": "degats", "puissance": 1.1 }],
-        "texte": "Toc. Toc. Toc. Il vérifie que tu es bien pris.",
+        "texte": "Toc. Toc. Toc. Il vérifie que la glace a bien pris.",
         "icone": "griffes"
       },
       {
@@ -116,7 +116,7 @@
     "conseils": [
       "Il te suit partout, et il est têtu : attends-le à côté d'un brasero, son armure fondra toute seule.",
       "Avant le givre, dispersez-vous : à trois cases ou moins, il saute de l'un à l'autre, pains de glace compris.",
-      "Givré ? Finis ton tour près d'un brasero, ou frotte-toi les mains. Un sort Flambée d'un ami dégivre toute la chaîne."
+      "Du givre ? Finis ton tour près d'un brasero, ou frotte-toi les mains. Un sort Flambée d'un ami dégivre toute la chaîne."
     ],
     "defis": [
       {

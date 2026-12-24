@@ -69,7 +69,7 @@
       },
       {
         "id": "dit-3-non-1",
-        "texte": "(Le film t'attrape la moustache, puis le bras, puis l'autre bras. « Lot de quatre », dit l'étiquette, ravie.)",
+        "texte": "(Le film t'attrape le nez, puis le bras, puis l'autre bras. « Lot de quatre », dit l'étiquette, ravie.)",
         "reponses": [{ "texte": "(Se démêler. Recracher l'étiquette.)", "vers": "dit-3" }]
       }
     ]
@@ -274,12 +274,12 @@
       },
       {
         "id": "dit-3",
-        "texte": "S'il voulait vendre Trempette, il y en aurait pour un lot et demi. Les gens n'y pensent pas. Ils dorment. (Une gorgée.) C'est bien. Je bois pour ça.",
+        "texte": "Même quand il sourit, il a la bouche plus grande que Trempette. Les gens n'y pensent pas. Ils dorment. (Une gorgée.) C'est bien. Je bois pour ça.",
         "reponses": [{ "texte": "Tu n'as pas peur, tout seul ?", "vers": "dit-4" }]
       },
       {
         "id": "dit-4",
-        "texte": "Avant, on se battait toutes les nuits, lui et moi. Un cachalot, un calamar : c'est l'usage. Et puis il a ouvert boutique. (Il fait tourner le fond d'une tasse.) Il ne se bat plus. Il fait des prix.",
+        "texte": "Avant, on se battait toutes les nuits, lui et moi. Un cachalot, un calamar : c'est l'usage. Et puis il a ouvert boutique. (Il fait tourner le fond d'une tasse.) Depuis, seul le café me tient tête.",
         "reponses": [{ "texte": "Je dois dire quelque chose à Anna.", "vers": "dit-5" }]
       },
       {
@@ -1083,7 +1083,7 @@
     "noeuds": [
       {
         "id": "bavardage-1",
-        "texte": "La première fois, on crie. La deuxième, on visite. Tu es coincé entre trois palettes, et tu as deux tours avant qu'il digère.",
+        "texte": "La première fois, on crie. La deuxième, on visite. Trois palettes te coincent, et tu as deux tours avant qu'il digère.",
         "reponses": [{ "texte": "Et si je les casse ?", "vers": "bavardage-1-2" }]
       },
       {

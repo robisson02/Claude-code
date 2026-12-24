@@ -415,7 +415,7 @@
         "zone": { "forme": "case", "taille": 0 },
         "touche": "ennemis",
         "effets": [{ "type": "degats", "puissance": 0.5 }, { "type": "etat", "etat": "enracine", "tours": 1 }],
-        "texte": "Il t'attrape par la manche : te voilà Enraciné pendant un tour. On ne marche plus, mais on peut bondir.",
+        "texte": "Il t'attrape par la manche : état Enraciné pendant un tour. On ne marche plus, mais on peut bondir.",
         "priorite": 1.5,
         "icone": "racines"
       },
@@ -459,7 +459,7 @@
         "zone": { "forme": "case", "taille": 0 },
         "touche": "allies",
         "effets": [{ "type": "bonus", "carac": "pas", "valeur": 2, "tours": 1, "qui": "soi" }],
-        "texte": "Il t'a entendu respirer : 2 Pas de plus, tout de suite.",
+        "texte": "Il a entendu ton souffle : 2 Pas de plus, tout de suite.",
         "icone": "griffes"
       }
     ],

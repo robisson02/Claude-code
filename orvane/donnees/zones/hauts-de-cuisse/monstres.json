@@ -743,7 +743,7 @@
         "zone": { "forme": "case", "taille": 0 },
         "touche": "ennemis",
         "effets": [{ "type": "degats", "puissance": 0.7 }, { "type": "retire", "quoi": "pas", "n": 1 }],
-        "texte": "Tout mouillé, tu glisses, et lui, il rigole.",
+        "texte": "Ça mouille, tu glisses, et lui, il rigole.",
         "priorite": 1.5,
         "icone": "crachat"
       }

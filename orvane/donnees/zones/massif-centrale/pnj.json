@@ -189,6 +189,59 @@
     "condition": { "type": "quete", "quete": "tout-droit", "etat": "faite" }
   },
   {
+    "id": "colis-bri-presse",
+    "nom": "Un Colis-bri",
+    "titre": "déjà en retard",
+    "carte": "massif-centrale.dernier-kilometre",
+    "dessin": { "id": "colis-bri" },
+    "role": "ambiance",
+    "dialogue": "colis-bri-presse.dialogue",
+    "condition": {
+      "type": "et",
+      "conditions": [
+        { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "encours" },
+        {
+          "type": "non",
+          "condition": { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "encours", "etape": "e1" }
+        },
+        {
+          "type": "non",
+          "condition": { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "encours", "etape": "e4" }
+        }
+      ]
+    }
+  },
+  {
+    "id": "colissos-de-passage",
+    "nom": "Le Colissos",
+    "titre": "ne fait que passer",
+    "carte": "massif-centrale.dernier-kilometre",
+    "dessin": { "id": "colissos" },
+    "role": "ambiance",
+    "dialogue": "colissos-de-passage.dialogue",
+    "condition": { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "encours", "etape": "e3" }
+  },
+  {
+    "id": "colissos-livre",
+    "nom": "Le Colissos",
+    "titre": "livré",
+    "carte": "massif-centrale.dernier-kilometre",
+    "dessin": { "id": "colissos" },
+    "role": "ambiance",
+    "dialogue": "colissos-livre.dialogue",
+    "condition": { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "faite" }
+  },
+  {
+    "id": "colis-bri-a-l-heure",
+    "nom": "Un Colis-bri",
+    "titre": "à l'heure, pour la première fois",
+    "carte": "massif-centrale.dernier-kilometre",
+    "dessin": { "id": "colis-bri" },
+    "role": "ambiance",
+    "dialogue": "colis-bri-a-l-heure.dialogue",
+    "condition": { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "faite" }
+  },
+  {
     "id": "charentaise",
     "nom": "Mémé Charentaise",
     "titre": "était là avant le béton",

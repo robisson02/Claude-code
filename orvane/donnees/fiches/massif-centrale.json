@@ -90,7 +90,7 @@
 
   "donjon": {
     "texte": "Un toit d'entrepôt, une gueule de rat en chariots pliés, et dessous, des Rat-yons à perte de vue. Tout ce qui a disparu dans le Massif est rangé là, par ordre de grignotage.",
-    "titre": "Chat-mpion",
+    "titre": "Chat perché",
     "salles": [
       "Des étagères à monter soi-même. Quelqu'un les a rongées en suivant la notice.",
       "Cent mille cahiers neufs, et pas une ligne. Dans la marge, en rouge, des petites dents ont corrigé.",
@@ -105,7 +105,7 @@
       "tablier": "gilet rayures | Pour qu'on te voie bien, la nuit. Les chats ont voté contre.",
       "medaille": "collier grelot | Dix grelots, pour chasser en toute discrétion.",
       "bague": "bague medaillon | Tourne-la vers l'intérieur de la main : elle ronronne.",
-      "ceinture": "ceinture ruban | Elle se dresse quand tu es content. Pour marchander, c'est une catastrophe.",
+      "ceinture": "ceinture ruban | Elle se dresse dès que tu souris. Pour marchander, c'est une catastrophe.",
       "sabots": "chaussons pois | On ne t'entend plus arriver. On entend seulement ce que tu fais tomber de la table."
     }
   },
@@ -132,7 +132,8 @@
     "lentille-clairvoyante": "Elle te regarde sortir la casserole. Elle sait très bien comment ça finit.",
     "brin-de-folie": "Un seul brin, et tu poursuis ton ombre jusqu'au dîner.",
     "basalte-obeissant": "« Basalte-là ! » Il s'arrête. Il était déjà arrêté, mais il l'a fait pour toi.",
-    "rat-cle": "Elle ouvre tout, à condition de gratter un peu."
+    "rat-cle": "Elle ouvre tout, à condition de gratter un peu.",
+    "cachet-faisant-foie": "Le cachet de la poste. Poêlé, avec une figue, il fait même très bien foie."
   },
   "nouveaux": [
     "quete | Accusé de réception | lettre #F4ECD8 #F2A61B | Fort-Mage a signé d'un coup de dent. C'est parfaitement légal.",
@@ -142,6 +143,9 @@
     "soupe | Soupe-ape de sécurité | Quand la pression monte, on en boit un bol, et on siffle un peu.",
     "plat | Poule au pot d'échappement | donne degats | On la pose sur le moteur en partant. À l'arrivée, elle est fondante, et le camion sent le thym.",
     "sabots | Bottes de sept lieux communs | S2 victuailles1, allure bottes | En trois pas, tu es loin, et tu as déjà dit qu'il n'y avait plus de saisons.",
+    "bague | Nœud du problème | toutes3 levure1, niveau 200, qualite boss, recette cachet-faisant-foie x4 + chainette-de-fer-blanc x4 + fourchette-haute x4, #C79A5B #A8332A | Tout le monde le cherche. Toi, tu l'as au doigt.",
+    "ceinture | Ficelle du métier | toutes2 victuailles1 rideau1, niveau 200, qualite boss, allure cordon, recette cachet-faisant-foie x4 + ficelle-de-cuisine x12 + tube-de-l-ete x4 | Il y en a plusieurs. Celle-ci tient le pantalon.",
+    "sabots | À fond la caisse | toutes3 victuailles1, niveau 200, qualite boss, plus pas, allure souliers, recette cachet-faisant-foie x4 + semelle-de-liege x4 + cardan-de-lait x4 | Une caisse à chaque pied. Dans les virages, on penche.",
     "outil fouet | Batteur à plat | C2 levure1 | Il ne démarre que si on le secoue. Ça tombe bien, c'est le principe."
   ],
 
@@ -157,7 +161,7 @@
     },
     "camille-honneur": {
       "accueil": "Assieds-toi. (Elle tape la banquette.) J'ai fait neuf fois le tour d'Orvane. La première, c'était pour le voir. Les huit autres, j'avais raté la sortie.",
-      "libere": "Ce matin, j'ai pris la première à droite, et je suis ARRIVÉE. À dix heures ! (Elle n'en revient pas.) Qu'est-ce que les gens font, du reste de la journée ?",
+      "libere": "Ce matin, j'ai pris la première à droite, et je suis ARRIVÉE. À dix heures ! Qu'est-ce que les gens font, du reste de la journée ? (Un navet passe par-dessus la haie. On parle du temps.) … Ah. Ça.",
       "bavardages": [
         ["Tu ne t'ennuies pas, sur la route ?", "J'ai mes habitués. Au rond-point de la Fourchette, je salue les géraniums. (Elle baisse la voix.) Depuis cinq ans, il y en a un qui répond."]
       ],
@@ -231,6 +235,39 @@
         ["Et la tortue ?", "Elle est arrivée ce matin. (Il montre, à côté de lui, un caillou qui mâche un pissenlit.) On n'a pas parlé de la course. C'est mieux."]
       ],
       "adieu": "(Partir en marchant.)"
+    },
+    "colis-bri-presse": {
+      "nom": "Un Colis-bri", "titre": "déjà en retard", "carte": "dernier-kilometre", "dessin": "colis-bri", "quand": ["quete mieux-vaut-tarte-que-jamais encours", "non quete mieux-vaut-tarte-que-jamais encours e1", "non quete mieux-vaut-tarte-que-jamais encours e4"],
+      "accueil": "Coupez-lui les FICELLES ! Trois ! (Il tourne autour de la boîte géante, à toute allure.) Et si le tampon est ROUGE, signez d'abord !",
+      "adieu": "(Lui rendre son hélice.)"
+    },
+    "colissos-de-passage": {
+      "nom": "Le Colissos", "titre": "ne fait que passer", "carte": "dernier-kilometre", "dessin": "colissos", "quand": "quete mieux-vaut-tarte-que-jamais encours e3",
+      "accueil": [
+        "Vous n'étiez pas là. (Il passe.)",
+        "> Je suis juste là.",
+        "(Il repasse, dans l'autre sens.) Vous n'étiez pas là. Retour gratuit. Retour gratuit. Retour…",
+        "> Tiens-toi tranquille : je signe. {combat colissos}"
+      ],
+      "adieu": "(Le regarder passer.)"
+    },
+    "colissos-livre": {
+      "nom": "Le Colissos", "titre": "livré", "carte": "dernier-kilometre", "dessin": "colissos", "quand": "quete mieux-vaut-tarte-que-jamais faite",
+      "accueil": "Vous étiez là. (Il s'est posé devant la boîte géante. Il n'en revient pas.) … J'ai dû l'écrire à la main. Sur le formulaire, il n'y avait pas la case.",
+      "bavardages": [
+        ["Tu es vide, maintenant ?", "(Il se tape sur le flanc. Ça fait « boum », très joliment.) C'est donc ça, le bruit que je fais."],
+        ["On recommence ?", [
+          "(Il se reficelle à toute allure. Trois nœuds. Un cachet tout frais.) Livraison gratuite ! C'est le reste qui se paie !",
+          "> Où est-ce qu'on signe ? {combat colissos}"
+        ]]
+      ],
+      "adieu": "(Toquer sur le carton, pour le plaisir.)"
+    },
+    "colis-bri-a-l-heure": {
+      "nom": "Un Colis-bri", "titre": "à l'heure, pour la première fois", "carte": "dernier-kilometre", "dessin": "colis-bri", "quand": "quete mieux-vaut-tarte-que-jamais faite",
+      "accueil": "Il est MIDI ! On m'attendait à MIDI ! (Il n'a plus rien sur les ailes. Il se pose. Il ne s'était jamais posé.) … Qu'est-ce qu'on fait, quand on est à l'heure ?",
+      "bavardages": [["On s'assied, et on regarde les autres courir.", "(Il essaie. Il tient quatre secondes.) C'est LONG ! C'est très BIEN ! C'est long !"]],
+      "adieu": "(Lui laisser la moitié du sandwich.)"
     },
     "charentaise": {
       "nom": "Mémé Charentaise", "titre": "était là avant le béton", "carte": "centrale-a-chats", "dessin": "legumancien f",
@@ -326,7 +363,7 @@
           "> (Fermer les yeux.)",
           "(Il ne dit rien. C'est si rare que tu rouvres un œil.) … Ça sent le matin où je suis parti. (Il ouvre son carnet.) J'ai presque fini mon tour. Vingt-six pays. Il n'en manque qu'un, et il n'est sur aucune carte.",
           "> Je crois qu'il est là-dessous.",
-          "Où ça ? (Il se penche pour mieux voir. Il se penche encore un peu. … Très loin, tout en bas : « pouf ».) Tout va bien ! C'est mou !",
+          "Où ça ? (Il serre contre lui un torchon noué, tout rond. Il se penche. Il se penche encore un peu. … Très loin, tout en bas : « pouf ».) Tout va bien ! C'est mou !",
           "> (Lui lancer son chapeau.)"
         ] },
       { "faire": "parler otto-matique", "texte": "Des palettes ont glissé : le cratère est rebouché. Il reste la porte du roi. Au Toit-et-Moi, demander une Rat-clé à Otto Matique, qui a déjà répondu.",

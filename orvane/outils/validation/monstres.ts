@@ -2,7 +2,7 @@
 import { CLASSES } from '../../src/types/commun';
 import type { Brique, MonstreDef, SortDef } from '../../src/types/contenu';
 import { D } from '../courbes';
-import { bossDe } from '../lib/casting';
+import { tousLesBossDe } from '../lib/casting';
 import { champ, ref, verifierNiveau, victuaillesReference, type Contexte, type Entree } from './contenu';
 import { parcourir, verifierGrimoireDeClasse, verifierSort } from './sorts';
 
@@ -79,7 +79,7 @@ export function verifierMonstres(x: Contexte): void {
 
     // Dessin : le casting fait foi
     const k = m.zone ? c.casting.get(m.zone) : undefined;
-    const connus = k && [...(k.monstres ?? []), ...bossDe(k), ...(k.invites ?? []), ...(k.compagnon ? [k.compagnon] : [])].map(d => d.id);
+    const connus = k && [...(k.monstres ?? []), ...tousLesBossDe(k), ...(k.invites ?? []), ...(k.compagnon ? [k.compagnon] : [])].map(d => d.id);
     if (sbire ? m.dessin !== m.id : connus && !connus.includes(m.dessin) && !c.monstres.get(m.dessin)) {
       r.faute('dessin', champ(l, 'dessin'), `aucun dessin prévu pour « ${m.dessin} »`, sbire ? `Le dessin d'un sbire porte son nom : « ${m.id} ».` : `Dessins du casting : ${connus!.join(', ')}.`);
     }
@@ -97,9 +97,9 @@ export function verifierMonstres(x: Contexte): void {
       if (g.n.some((n, j) => j && n < g.n[j - 1]!)) r.avertir('boss', champ(ou, 'n'), `gardes pour 1, 2, 3 et 4 artisans : ${g.n.join(', ')}`, 'Jamais moins de gardes quand la brigade grandit.');
     });
     for (let i = 0; i < 4; i++) { const n = b.gardes.reduce((s, g) => s + g.n[i]!, 1); if (n > 8) r.faute('boss', champ(l, 'gardes'), `${n} ennemis pour ${i + 1} artisan(s)`, 'Huit au plus, boss compris.'); }
-    const affiches = bossDe(b.zone ? c.casting.get(b.zone) : undefined).map(k => k.id);
+    const affiches = tousLesBossDe(b.zone ? c.casting.get(b.zone) : undefined).map(k => k.id);
     if (affiches.length && !affiches.some(a => b.affiche === a || b.affiche === `${a}-affiche`)) r.faute('dessin', champ(l, 'affiche'), `affiche inconnue « ${b.affiche} »`, `Écris « ${affiches.includes(b.id) ? b.id : affiches[0]} ».`);
-    if (![...c.donjons.values()].some(d => d.sain && d.def.boss === b.id) && b.zone !== 'grand-etal') r.avertir('boss', l, 'aucun donjon ne mène à lui', 'Cite-le dans donjons.json.');
+    if (![...c.donjons.values()].some(d => d.sain && d.def.boss === b.id) && b.zone !== 'grand-etal' && !b.secret) r.avertir('boss', l, 'aucun donjon ne mène à lui', 'Cite-le dans donjons.json.');
   }
 
   if (!c.grimoire.size) return;

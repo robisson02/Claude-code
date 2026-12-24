@@ -212,6 +212,45 @@
     "xp": 276
   },
   {
+    "id": "recette.noeud-du-probleme",
+    "metier": "orfevre",
+    "niveau": 200,
+    "objet": "noeud-du-probleme",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "cachet-faisant-foie", "n": 4 },
+      { "objet": "chainette-de-fer-blanc", "n": 4 },
+      { "objet": "fourchette-haute", "n": 4 }
+    ],
+    "xp": 252
+  },
+  {
+    "id": "recette.ficelle-du-metier",
+    "metier": "sabotier",
+    "niveau": 200,
+    "objet": "ficelle-du-metier",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "cachet-faisant-foie", "n": 4 },
+      { "objet": "ficelle-de-cuisine", "n": 12 },
+      { "objet": "tube-de-l-ete", "n": 4 }
+    ],
+    "xp": 252
+  },
+  {
+    "id": "recette.a-fond-la-caisse",
+    "metier": "sabotier",
+    "niveau": 200,
+    "objet": "a-fond-la-caisse",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "cachet-faisant-foie", "n": 4 },
+      { "objet": "semelle-de-liege", "n": 4 },
+      { "objet": "cardan-de-lait", "n": 4 }
+    ],
+    "xp": 252
+  },
+  {
     "id": "recette.batteur-a-plat",
     "metier": "outilleur",
     "niveau": 189,

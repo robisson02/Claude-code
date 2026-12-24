@@ -194,6 +194,7 @@
       "Penses-tu ! Le soir, un dentier. Et le matin, plus de bouilloire ! (Elle referme ton col, sans te demander.) On a froid, on n'a pas de tisane, et la liste est longue.",
       "> Donne-moi la liste.", "> Je reviendrai quand les poules auront des ailes."
     ],
+    "tot": "Pas avant d'avoir mangé. Et grandi. Et mis ton foulard.",
     "encours": "Ça claque toute la nuit, la liste s'allonge, et toi, tu n'as pas fini ta soupe.",
     "etapes": [
       { "faire": ["tuer caille-ou x2", "tuer poule-ardente x2"], "texte": "Tenir les promesses du village : un tango avec deux Cailles-ou (c'était l'instituteur), et deux Poules-ardentes à souffler comme des bougies (c'était tante Agathe)." },
@@ -211,6 +212,7 @@
           "> (Dire au revoir à la bouée.)"
         ] },
       { "faire": "parler jean-peche",
+        "texte": "À La Tourbière Pression, aider Jean Pêche à sortir de l'eau une caisse qui claque des dents. Elle a peut-être froid. Elle a surtout une étiquette.",
         "dit": [
           "(Il tient sa canne à deux mains. Au bout du fil, quelque chose tire très fort.) J'en pêche !",
           "> (Tirer avec lui.)",
@@ -319,6 +321,7 @@
         "(Il hausse les épaules. Il lève le bras gauche, et montre une trappe, dessous. Puis il te montre, toi.) J'en pêche.",
         "> Compris. J'y vais, et je compte.", "> J'en pêche aussi."
       ],
+      "tot": "(Il te regarde. Il regarde la grande poule de bois, au loin. Il secoue la tête.) J'en pêche.",
       "encours": "J'en pêche ? (Cette fois, c'est une question.)",
       "etapes": [
         { "faire": "parler trappe", "texte": "Ouvrir la trappe, sous l'aile gauche de la Poule de Troie, et compter les passagers. Officiellement, il n'y en a aucun.",

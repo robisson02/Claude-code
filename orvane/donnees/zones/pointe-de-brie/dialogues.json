@@ -18,7 +18,7 @@
       },
       {
         "id": "dit-3",
-        "texte": "… Tiens, la terre revient ! Elle a mis le temps. Merci !",
+        "texte": "… Tiens, la terre revient ! Elle a mis le temps. Merci ! (Il a retrouvé ses manches. Il les a recousues lui-même. À l'envers.)",
         "reponses": [{ "texte": "Que faisais-tu au milieu de la baie ?", "vers": "dit-4" }]
       },
       {
@@ -76,7 +76,7 @@
       },
       {
         "id": "dit-2",
-        "texte": "Là-haut, dans la lampe. Elle éclaire. Toute la nuit. (Il renifle.) C'est la brume.",
+        "texte": "Celle de l'huître ? Là-haut, dans la lampe. Elle éclaire. Toute la nuit. (Il renifle.) C'est la brume.",
         "reponses": [{ "texte": "Bien sûr. C'est la brume.", "vers": "dit-3" }]
       },
       {
@@ -141,7 +141,7 @@
     "noeuds": [
       {
         "id": "dit",
-        "texte": "De la brume de pays, coupée main, vingt Blés la tranche ! C'est mon cousin qui la cueille à l'aube. D'ailleurs, il me doit… Quinze.",
+        "texte": "De la brume de pays, coupée main, vingt Blé la tranche ! C'est mon cousin qui la cueille à l'aube. D'ailleurs, il me doit… Quinze.",
         "reponses": [{ "texte": "(Ne rien dire.)", "vers": "dit-2" }]
       },
       {
@@ -334,12 +334,12 @@
       },
       {
         "id": "q1-plus-tard",
-        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Ça sent le roussi » (Les Faubourguignons).",
+        "texte": "Fermé. (Saucisse te regarde de haut, ce qui lui arrive rarement.) Reviens plus tard. (Après « Ça sent le roussi », Les Faubourguignons.)",
         "reponses": [{ "texte": "À bientôt !" }]
       },
       {
         "id": "q1-trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 24, on en reparlera.",
+        "texte": "Fermé. (Saucisse te regarde de haut, ce qui lui arrive rarement.) Reviens plus tard. (Au niveau 24.)",
         "reponses": [{ "texte": "Je file." }]
       },
       {
@@ -767,7 +767,7 @@
       },
       {
         "id": "accueil",
-        "texte": "Un brie de trois semaines, crémeux à cœur, dix Blés le… oh, la belle mouette ! Huit.",
+        "texte": "Un brie de trois semaines, crémeux à cœur, dix Blé le… oh, la belle mouette ! Huit.",
         "reponses": [
           {
             "texte": "Tes casiers sont bien pleins, dis donc.",

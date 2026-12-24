@@ -5,7 +5,7 @@ import {
   bonusVise, budgetPieces, budgetVise, composer, composerPanoplie, NIVEAU_RARES, PART_PANOPLIE, poidsDe, POIDS, prix, PRIX, type Qualite
 } from '../lib/budget';
 import { FAMILLES_OUTILS, FORMES_EQUIPEMENT, ICONES, MOTIFS, ORNEMENTS } from '../lib/catalogue';
-import type { PanoplieCasting } from '../lib/casting';
+import { tousLesBossDe, type PanoplieCasting } from '../lib/casting';
 import { insecables } from '../lib/textes';
 import { victuaillesReference } from '../validation/contenu';
 import { slug } from '../validation/forme';
@@ -80,7 +80,7 @@ const faireTomber = (a: Atelier, monstre: string, b: ButinDef): void => {
 /** Le champ « sur » : qui laisse tomber cet objet. */
 function semer(a: Atelier, sur: string | string[] | undefined, objet: string, champ: string, defaut: number, quete?: string): void {
   for (const [i, brut] of (Array.isArray(sur) ? sur : sur ? [sur] : []).entries()) {
-    const ici = Array.isArray(sur) ? `${champ}[${i}]` : champ, { reste, taux, n } = lireTaux(brut), boss = a.boss.find(b => b.id === reste || b.id === slug(reste));
+    const ici = Array.isArray(sur) ? `${champ}[${i}]` : champ, { reste, taux, n } = lireTaux(brut), boss = tousLesBossDe(a.k).find(b => b.id === reste || b.id === slug(reste));
     const id = boss ? boss.id : idMonstre(a, reste, ici), rare = a.adversaires.find(m => m.id === id)?.rare;
     faireTomber(a, id, { objet, taux: taux ?? (rare || boss ? defaut * 4 : defaut), ...(n ? { n } : {}), ...(quete ? { quete } : {}) });
   }
@@ -315,7 +315,7 @@ function monterNouveau(a: Atelier, f: FicheNouveau, i: number, rangs: { plats: n
   if (!f.profil) { a.carnet.faute(`${champ}.profil`, `« ${f.nom} » n'a pas de profil`, 'Par exemple { "T": 2, "victuailles": 1 }.'); return; }
   if (genre === 'mascotte') { a.carnet.faute(`${champ}.genre`, 'une mascotte vient du casting', 'Décris le compagnon de la zone dans « compagnon ».'); return; }
   monterPiece(a, {
-    id, nom: f.nom, emplacement, niveau, qualite: 'soigne', couleurs: f.couleurs ?? teintes, profil: f.profil, piece: { texte: f.texte, allure: f.allure ?? f.icone, plus: f.plus, prix: f.prix }, champ,
+    id, nom: f.nom, emplacement, niveau, qualite: (f.qualite as Qualite | undefined) ?? 'soigne', couleurs: f.couleurs ?? teintes, profil: f.profil, piece: { texte: f.texte, allure: f.allure ?? f.icone, plus: f.plus, prix: f.prix }, champ,
     ...(genre === 'outil' ? { famille: familleOutil(famille), coup: f.coup } : {})
   });
   semer(a, f.sur, id, `${champ}.sur`, 2);
@@ -337,6 +337,7 @@ export function monterObjets(a: Atelier): void {
   };
   for (const m of a.adversaires) ressource(m.ressource, 'monstre', m.rare ? a.n1 : milieu, m.rare ? PRIX.ressource.rare : PRIX.ressource['peu-commune']);
   for (const b of a.boss) ressource(b.ressource, 'boss', a.n1, PRIX.ressource.boss);
+  if (a.k.bossSecret) ressource(a.k.bossSecret.ressource, 'boss', a.k.bossSecret.niveau, PRIX.ressource.boss);
   for (const r of a.k.recoltes ?? []) ressource(r.objet, 'recolte', r.niveau ?? a.n0, PRIX.ressource.commune);
   for (const d of a.donjons) if (d.cle) {
     const f = ditDe(a, d.cle.id), n = f.niveau ?? Math.max(1, a.n1 - 1), teintes = [a.k.palette?.accent ?? '#C9A66B', a.k.palette?.ombre ?? '#5E4A33'];
@@ -373,10 +374,11 @@ export function butinDe(a: Atelier, id: string, rang: number, rare: boolean): Bu
   for (const b of a.butins.get(id) ?? []) ajouter(b);
   return l;
 }
+/** `i` : son rang parmi les boss du pays ; −1 pour le boss secret, qui n'a pas de panoplie. */
 export function butinBoss(a: Atelier, id: string, i: number): ButinDef[] {
-  const b = a.boss[i]!, l: ButinDef[] = [], panoplie = [a.k.panoplieBoss, a.k.panoplieBossFinal][i]?.id;
+  const b = i < 0 ? a.k.bossSecret! : a.boss[i]!, l: ButinDef[] = [], panoplie = [a.k.panoplieBoss, a.k.panoplieBossFinal][i]?.id;
   if (b.ressource) l.push({ objet: b.ressource.id, taux: 100, n: [2, 3] });
-  for (const p of a.panoplies.find(x => x.id === panoplie)?.pieces ?? []) l.push({ objet: p, taux: 12 });
+  for (const p of (panoplie && a.panoplies.find(x => x.id === panoplie)?.pieces) || []) l.push({ objet: p, taux: 12 });
   for (const x of a.butins.get(id) ?? []) if (!l.some(y => y.objet === x.objet)) l.push(x);
   return l;
 }

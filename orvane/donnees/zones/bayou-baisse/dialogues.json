@@ -13,7 +13,7 @@
       },
       {
         "id": "dit-2",
-        "texte": "(Ça grince. Le bouton recule d'un cran. Un seul. La soupe se tait. Plus personne n'ose respirer. Et, de l'autre côté du mur, une très grosse voix fait : « Hein ? »)",
+        "texte": "(Ça grince. Le bouton recule d'un cran. Un seul. La soupe baisse d'un ton. Plus personne n'ose respirer. Et, de l'autre côté du mur, une très grosse voix fait : « Hein ? »)",
         "reponses": [{ "texte": "… Il y a quelqu'un ?", "vers": "dit-3" }]
       },
       {
@@ -75,7 +75,7 @@
     "noeuds": [
       {
         "id": "dit",
-        "texte": "Une Clé de bras ? Ça se gagne avec le bras. (Il pose le coude sur un bidon d'huile. Le bidon s'aplatit.) Prêt ? Une série. Et un…",
+        "texte": "Une Clé de bras ? Ça se gagne avec le bras. (Il pose le coude sur un bidon d'huile. Le bidon s'aplatit.) On y va ? Une série. Et un…",
         "reponses": [
           { "texte": "(Pousser de toutes tes forces.)", "vers": "dit-non-1" },
           { "texte": "(Tenir bon. Et compter avec lui.)", "vers": "dit-2" },
@@ -101,7 +101,7 @@
       },
       {
         "id": "dit-non-1",
-        "texte": "(Sa main ne bouge pas. Toi, si. Tu fais le tour du bidon, et tu te retrouves assis de l'autre côté.) Joli ! Encore ?",
+        "texte": "(Sa main ne bouge pas. Toi, si. Tu fais le tour du bidon, et tu atterris de l'autre côté, sur le derrière.) Joli ! Encore ?",
         "reponses": [{ "texte": "(Revenir. Par le même chemin.)", "vers": "dit" }]
       },
       {
@@ -451,12 +451,12 @@
       },
       {
         "id": "plus-tard",
-        "texte": "Tu n'es pas encore à point, mon petit. Reviens dans deux pot-au-feu. (Après « Vingt mille-feuilles sous les mers », Les Abyscuits.)",
+        "texte": "Tu n'es pas encore à point, mon petit pain. Reviens dans deux pot-au-feu. (Après « Vingt mille-feuilles sous les mers », Les Abyscuits.)",
         "reponses": [{ "texte": "Je file." }]
       },
       {
         "id": "trop-tot",
-        "texte": "Tu n'es pas encore à point, mon petit. Reviens dans deux pot-au-feu. (Au niveau 126.)",
+        "texte": "Tu n'es pas encore à point, mon petit pain. Reviens dans deux pot-au-feu. (Au niveau 126.)",
         "reponses": [{ "texte": "Bonne journée !" }]
       },
       {
@@ -573,7 +573,7 @@
       },
       {
         "id": "accueil",
-        "texte": "(Elle dit quelque chose. Tu te penches pour entendre. La vapeur te frise les sourcils.) … Je disais : ne te penche pas, mon petit.",
+        "texte": "(Elle dit quelque chose. Tu te penches pour entendre. La vapeur te frise les sourcils.) … Je disais : ne te penche pas, mon petit pain.",
         "reponses": [
           {
             "texte": "Ça déborde, ton bayou.",

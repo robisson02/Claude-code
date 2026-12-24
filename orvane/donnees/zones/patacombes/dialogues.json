@@ -885,7 +885,7 @@
     "noeuds": [
       {
         "id": "offre",
-        "texte": "Cousin ! Tends les mains ! (Elle est toute petite, toute rouge, et elle fait « tic ».) On me l'a livrée par erreur. Elle a déjà fait le tour du village. Personne ne la garde plus d'un tour : après, elle saute !",
+        "texte": "Tends les mains ! (Elle est toute petite, toute rouge, et elle fait « tic ».) On me l'a livrée par erreur. Elle a déjà fait le tour du village. Personne ne la garde plus d'un tour : après, elle saute !",
         "reponses": [{ "texte": "Et pourquoi moi ?", "vers": "offre-2" }]
       },
       {
@@ -898,7 +898,7 @@
       },
       {
         "id": "trop-tot",
-        "texte": "J'ai une idée pour toi, cousin, mais elle est encore verte. (Au niveau 161.)",
+        "texte": "J'ai une idée pour toi, mais elle est encore verte. (Au niveau 161.)",
         "reponses": [{ "texte": "Je file." }]
       },
       {
@@ -913,7 +913,7 @@
       },
       {
         "id": "bavardage-2-2",
-        "texte": "C'est l'avantage de la patate, cousin. Une seule, et ça cale.",
+        "texte": "C'est l'avantage de la patate. Une seule, et ça cale.",
         "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "À la prochaine, cousin." }]
       },
       {
@@ -992,7 +992,7 @@
       },
       {
         "id": "accueil",
-        "texte": "Cousin ! On est forcément cousins, en creusant un peu. (Il se gratte derrière l'oreille.) Attends, j'ai une idée qui pousse. … Non. C'est une feuille.",
+        "texte": "La famille ! On est forcément cousins, en creusant un peu. (Il se gratte derrière l'oreille.) Attends, j'ai une idée qui pousse. … Non. C'est une feuille.",
         "reponses": [
           {
             "texte": "Qu'est-ce qui fume, derrière toi ?",
@@ -1368,7 +1368,7 @@
       },
       {
         "id": "bavardage-1-3",
-        "texte": "Elle est loin encore. Et derrière, il y a quelqu'un. (Elle reprend sa main, pour beurrer.) Il a froid, lui aussi. … Mange. C'est la deuxième.",
+        "texte": "Elle est loin encore. Et derrière, il y a quelqu'un. (De l'autre main, elle sort une vieille étiquette, barrée d'un zigzag.) Regarde, ça tremble. Il a froid, lui aussi. … Mange. C'est la deuxième.",
         "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Rester encore une marche ou deux.)" }]
       },
       {

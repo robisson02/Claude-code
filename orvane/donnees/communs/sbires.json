@@ -613,7 +613,7 @@
         "zone": { "forme": "case", "taille": 0 },
         "touche": "ennemis",
         "effets": [{ "type": "degats", "puissance": 0.6 }, { "type": "etat", "etat": "marque", "tours": 2, "valeur": 20 }],
-        "texte": "Te voilà client fidèle. Tous ses amis savent maintenant où te trouver.",
+        "texte": "Une carte de fidélité, rien que pour toi. Tous ses amis savent maintenant où te trouver.",
         "priorite": 2
       },
       {

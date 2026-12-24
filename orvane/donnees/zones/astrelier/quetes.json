@@ -28,7 +28,7 @@
       },
       {
         "id": "e4",
-        "texte": "Monter à la Penderie, par le passe-plat de la Halle ou le monte-plats du Fourneau, avec trois Graines de tournis et une Moustache au gruyère pour Nath Phtaline.",
+        "texte": "Prendre trois Graines de tournis aux Mie-graines, une Moustache au gruyère à un Croque-Monsieur, et monter le tout à Nath Phtaline, à la Penderie (passe-plat de la Halle, ou monte-plats du Fourneau).",
         "objectifs": [
           { "type": "rapporter", "objet": "graine-de-tournis", "n": 3, "a": "nath-phtaline" },
           { "type": "rapporter", "objet": "moustache-au-gruyere", "n": 1, "a": "nath-phtaline" }
@@ -37,7 +37,7 @@
       },
       {
         "id": "e5",
-        "texte": "Entrer dans la Penderie des Tabliers, la traverser de porte en porte, et décoller la Proxi-Mite.",
+        "texte": "Ouvrir la grande armoire de la Penderie, la traverser de porte en porte, et décoller la Proxi-Mite.",
         "objectifs": [{ "type": "donjon", "donjon": "penderie-des-tabliers" }]
       },
       {

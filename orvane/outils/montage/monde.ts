@@ -6,7 +6,7 @@ import { BLE } from '../courbes';
 import { MOYENS } from '../lib/catalogue';
 import { insecables } from '../lib/textes';
 import { poidsDuGroupe, POIDS_SEUL } from '../validation/monde';
-import { idCarte, idMonstre, lireCondition, type Atelier } from './atelier';
+import { dansLaPhrase, idCarte, idMonstre, lireCondition, type Atelier } from './atelier';
 import { parmi } from './carnet';
 import { composerGroupes, composerSalles } from './creatures';
 import { feveDe } from './feves';
@@ -163,12 +163,22 @@ export const niveauDeDonjon = (a: Atelier, i: number): number => (i < a.donjons.
 // Succès
 // ---------------------------------------------------------------------------------------------------------------------
 
-export function monterSucces(a: Atelier, zone: ZoneDef, boss: { id: string; nom: string; defis: { id: string; nom: string; texte: string }[] }[]): SuccesDef[] {
+interface BossAnnonce { id: string; nom: string; defis: { id: string; nom: string; texte: string }[] }
+/** Les défis d'un boss de donjon se lisent dans le donjon ; ceux des autres, dans les compteurs du compte (« defi:<boss>:<défi> »). */
+export function monterSucces(a: Atelier, zone: ZoneDef, boss: BossAnnonce[], secret?: BossAnnonce): SuccesDef[] {
   const l: SuccesDef[] = [], noms = a.f.succes ?? {}, dit = (cle: string, defaut: string) => insecables(noms[cle] ?? defaut);
   const monstres = [...zone.monstres, ...zone.rares, ...boss.map(b => b.id)], chapitre = a.quetes.find(q => q.type === 'principale');
   if (a.donjons.length) l.push({ id: `${a.zone}.liberee`, nom: dit('liberee', `Étal rouvert : ${a.nom}`), categorie: 'monde', texte: insecables(`Libère la zone « ${a.nom} ».`), points: 20, condition: { type: 'zone-liberee', zone: a.zone } });
   if (monstres.length > 1) l.push({ id: `${a.zone}.bestiaire`, nom: dit('bestiaire', `Présentations faites : ${a.nom}`), categorie: 'collection', texte: insecables(`Gagne au moins une fois contre chaque habitant de la zone « ${a.nom} », boss compris.`), points: 10, condition: { type: 'monstres', monstres } });
-  for (const [i, b] of boss.entries()) b.defis.forEach((d, n) => { if (a.donjons[i]) l.push({ id: `${a.zone}.defi-${i * 3 + n + 1}`, nom: d.nom, categorie: 'donjon', texte: d.texte, points: 15, condition: { type: 'defi', donjon: a.donjons[i]!.id, defi: d.id } }); });
+  for (const [i, b] of boss.entries()) b.defis.forEach((d, n) => {
+    const porte = a.donjons[i], condition: SuccesDef['condition'] = porte ? { type: 'defi', donjon: porte.id, defi: d.id } : { type: 'compteur', compteur: `defi:${b.id}:${d.id}`, n: 1 };
+    l.push({ id: `${a.zone}.defi-${i * 3 + n + 1}`, nom: d.nom, categorie: porte ? 'donjon' : 'combat', texte: d.texte, points: 15, condition });
+  });
+  // Le boss secret ne se dit pas : son succès et ses défis restent cachés jusqu'au jour où ils tombent.
+  if (secret) {
+    l.push({ id: `${a.zone}.secret`, nom: dit('secret', `Pas commandé, pas remboursé : ${secret.nom}`), categorie: 'insolite', texte: insecables(`Gagne contre ${dansLaPhrase(secret.nom)}.`), points: 30, cache: true, condition: { type: 'monstres', monstres: [secret.id] } });
+    secret.defis.forEach((d, n) => l.push({ id: `${a.zone}.secret-${n + 1}`, nom: d.nom, categorie: 'combat', texte: d.texte, points: 20, cache: true, condition: { type: 'compteur', compteur: `defi:${secret.id}:${d.id}`, n: 1 } }));
+  }
   l.push({ id: `${a.zone}.cartes`, nom: dit('cartes', `Le tour du propriétaire : ${a.nom}`), categorie: 'monde', texte: insecables(`Visite toutes les cartes de la zone « ${a.nom} ».`), points: 10, condition: { type: 'cartes', cartes: zone.cartes.map(c => c.id) } });
   if (a.panoplies[0]) l.push({ id: `${a.zone}.panoplie`, nom: dit('panoplie', `Habits du pays : ${a.nom}`), categorie: 'artisan', texte: insecables(`Porte toutes les pièces : ${a.panoplies[0].nom}.`), points: 15, condition: { type: 'panoplie', panoplie: a.panoplies[0].id } });
   if (chapitre) l.push({ id: `${a.zone}.chapitre`, nom: dit('quetes', `Chapitre ${a.chapitre} : ${chapitre.nom}`), categorie: 'quete', texte: insecables(`Termine « ${chapitre.nom} ».`), points: 15, condition: { type: 'quete', quete: chapitre.id } });

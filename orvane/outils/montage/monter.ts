@@ -1,6 +1,6 @@
 // Le montage d'une zone : le casting et la fiche d'auteur entrent, les fichiers de donnees/zones/<zone>/ sortent. Fonction pure et déterministe.
 import type { BossDef, MonstreDef } from '../../src/types/contenu';
-import type { Casting } from '../lib/casting';
+import type { BossCasting, Casting } from '../lib/casting';
 import type { Forme } from '../validation/forme';
 import { ouvrirAtelier, type Atelier, type Communs } from './atelier';
 import { monterBoutiques, monterRecettes, monterRecoltes } from './artisanat';
@@ -44,7 +44,8 @@ export function monter(k: Casting, brut: unknown, communs: Communs, fichier = `d
   if (carnet.fautes.length) return rate;
   const f = deplier(brut as Fiche, carnet), a: Atelier = ouvrirAtelier(k, f, carnet, communs);
   if (f.zone !== k.zone) carnet.faute('zone', `la fiche dit « ${f.zone} », son fichier « ${k.zone} »`, `Écris "zone": "${k.zone}".`);
-  const reunis = reunirBoss(a.boss, parId<unknown>(f.boss, a.boss.map(b => b.id), 'sorts', () => {}, 'boss', carnet), f.invites ?? {}, communs.fichesBoss, carnet), fichesDonjon = parId<FicheDonjon>(f.donjon, a.donjons.map(d => d.id), 'texte', DONJON, 'donjon', carnet);
+  const secret = k.bossSecret, niveauSecret: [number, number] = [secret?.niveau ?? 200, secret?.niveau ?? 200], aLui = new Set(secret?.invites?.map(i => i.id));
+  const reunis = reunirBoss([...a.boss, ...(secret ? [secret] : [])], parId<unknown>(f.boss, a.boss.map(b => b.id), 'sorts', () => {}, 'boss', carnet), f.invites ?? {}, communs.fichesBoss, carnet), fichesDonjon = parId<FicheDonjon>(f.donjon, a.donjons.map(d => d.id), 'texte', DONJON, 'donjon', carnet);
   if (carnet.fautes.length) return rate;
 
   annoncerQuetes(a);
@@ -63,7 +64,7 @@ export function monter(k: Casting, brut: unknown, communs: Communs, fichier = `d
     if (!fiche) { carnet.faute(champ, `« ${creature.nom} » n'est pas décrit`, 'Ajoute { "texte": "…", "repliques": ["…"], "sorts": [{ "cm": 3, "effets": ["degats"] }] }.'); return null; }
     const ecrit = butinEcrit({ ...a, carnet }, fiche.butin, `${champ}.butin`), calcule = butinDe(a, creature.id, rang, !!creature.rare), butin = [...calcule.filter(b => !ecrit.some(x => x.objet === b.objet)), ...ecrit];
     if (invite && !butin.length) { const debris = a.sbires[rang % Math.max(1, a.sbires.length)]?.butin[0]; if (debris) butin.push({ ...debris }); else if (a.recoltes[0]) butin.push({ objet: a.recoltes[0].objet, taux: 30 }); }
-    return monterMonstre(creature, fiche, champ, { zone: a.zone, niveaux, dessins: a.dessins, butin }, carnet);
+    return monterMonstre(creature, fiche, champ, { zone: a.zone, niveaux: aLui.has(creature.id) ? niveauSecret : niveaux, dessins: a.dessins, butin }, carnet);
   };
   for (const id of Object.keys(f.monstres ?? {})) if (!a.adversaires.some(m => m.id === id)) carnet.faute(`monstres.${id}`, `« ${id} » n'est pas un monstre de cette zone`, parmi(id, a.adversaires.map(m => m.id), 'Monstres du casting'));
   a.adversaires.forEach((m, i) => { const x = poser(creatureDuCasting(m), f.monstres?.[m.id], `monstres.${m.id}`, i, false); if (x) monstres.push(x); });
@@ -77,11 +78,11 @@ export function monter(k: Casting, brut: unknown, communs: Communs, fichier = `d
 
   // Les boss
   const gardes = new Map([...monstres, ...communs.sbires].map(m => [m.id, m])), ordinaires = monstres.filter(m => !m.rare && a.adversaires.some(x => x.id === m.id)), boss: BossDef[] = [];
-  a.boss.forEach((b, i) => {
-    const s = reunis.boss.get(b.id), n = a.donjons.length ? niveauDeDonjon(a, i) : a.n1, defis = a.donjons[i]?.defis ?? [], gains = butinBoss(a, b.id, i);
+  const poserBoss = (b: BossCasting, i: number, n: number, defis: string[]): void => {
+    const s = reunis.boss.get(b.id), gains = butinBoss(a, b.id, i);
     const batir = (fiche: FicheBoss, ici: Carnet): BossDef | null => (ici.fautes.length ? null : monterBoss(b, fiche, 'boss', {
-      zone: a.zone, niveaux: [n, n], dessins: a.dessins, butin: [...gains, ...butinEcrit({ ...a, carnet: ici }, fiche.butin, 'boss.butin')], defis, gardesPossibles: gardes,
-      gardesParDefaut: ordinaires.slice(i * 2, i * 2 + 2).map(m => m.id), mecaniques: communs.mecaniques
+      zone: a.zone, niveaux: [n, n], dessins: a.dessins, butin: [...gains, ...butinEcrit({ ...a, carnet: ici }, fiche.butin, 'boss.butin')], defis, secret: i < 0, gardesPossibles: gardes,
+      gardesParDefaut: i < 0 ? [] : ordinaires.slice(i * 2, i * 2 + 2).map(m => m.id), mecaniques: communs.mecaniques
     }, ici));
     const vrai = s ? batir(s.fiche, s.k) : null;
     if (s && verser(s.k) && vrai) { boss.push(vrai); return; }
@@ -89,7 +90,10 @@ export function monter(k: Casting, brut: unknown, communs: Communs, fichier = `d
     carnet.conseil(a.boss.length > 1 ? `boss.${b.id}` : 'boss', `docs/boss/${b.id}.json ${s ? 'a une faute' : 'n\'est pas encore là'} : un boss provisoire garde la place de « ${b.nom} »`, 'Rien à faire : l\'équipe des boss écrit cette fiche, la zone la prendra au prochain montage.');
     const doublure = batir(ficheProvisoire(k, defis), new Carnet(fichier));
     if (doublure) boss.push(doublure);
-  });
+  };
+  a.boss.forEach((b, i) => poserBoss(b, i, a.donjons.length ? niveauDeDonjon(a, i) : a.n1, a.donjons[i]?.defis ?? []));
+  const annonces = [...boss];
+  if (secret) poserBoss(secret, -1, secret.niveau, secret.defis ?? []);
 
   // Un invité écrit par la zone sert quelque part : garde du boss, combat d'un dialogue, Commis ; sinon il attend dans le donjon. Ceux de docs/boss/ sont appelés par leur boss.
   const commis = commisDe([...monstres, ...boss]), cites = new Set([...boss.flatMap(b => b.gardes.map(g => g.monstre)), ...commis]), ecrits = JSON.stringify([f.pnj, f.chapitre, f.secondaires, [...fichesDonjon.values()].map(d => d.groupes)]);
@@ -97,7 +101,7 @@ export function monter(k: Casting, brut: unknown, communs: Communs, fichier = `d
 
   monterQuetes(a);
   monterPnj(a);
-  const secrets = monterSecrets(a), donjons = monterDonjons(a, monstres, fichesDonjon, libres), zone = monterZone(a, monstres, recoltes), succes = monterSucces(a, zone, boss);
+  const secrets = monterSecrets(a), donjons = monterDonjons(a, monstres, fichesDonjon, libres), zone = monterZone(a, monstres, recoltes), succes = monterSucces(a, zone, annonces, boss.find(b => b.secret));
   if (carnet.fautes.length) return rate;
   const listes: [string, unknown[]][] = [
     ['monstres', monstres], ['boss', boss], ['objets', a.propres], ['panoplies', a.panoplies], ['recettes', a.recettes], ['recoltes', a.recoltes], ['pnj', a.pnj], ['dialogues', a.dialogues], ['quetes', a.quetes],

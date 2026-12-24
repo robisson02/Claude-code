@@ -3,10 +3,11 @@ import { creerAlea } from '../../src/noyau/alea';
 import type { ActionDialogue, ApparenceObjet, Condition, DialogueDef, NoeudDialogue, ObjectifDef, PnjDef, QueteDef } from '../../src/types/contenu';
 import { BLE, COMBAT, XP } from '../courbes';
 import { COMMANDES, FORMES_EQUIPEMENT, METIERS, MOTIFS, MOYENS, ORNEMENTS, PANNEAUX } from '../lib/catalogue';
+import { tousLesBossDe } from '../lib/casting';
 import { insecables } from '../lib/textes';
 import { slug } from '../validation/forme';
 import { PART_QUETE, xpDeZone } from '../validation/quetes';
-import { dansLaPhrase, idBoss, idCarte, idDonjon, idMonstre, idPnj, idPoint, lireCondition, lireLot, lireQuantite, pnjIci, versNom, type Atelier } from './atelier';
+import { bossAilleurs, dansLaPhrase, idBoss, idCarte, idDonjon, idMonstre, idPnj, idPoint, lireCondition, lireLot, lireQuantite, objetAilleurs, pnjIci, versNom, type Atelier } from './atelier';
 import { parmi } from './carnet';
 import type { FichePnj, FicheQuete, Replique } from './fiche';
 
@@ -46,7 +47,7 @@ function lireReponse(a: Atelier, brut: string, champ: string): Reponse {
     else if ((verbe === 'ble' || verbe === 'xp') && Number.isFinite(Number(arg)) && arg) { const n = Number(arg); actions.push({ type: verbe, montant: n }); if (verbe === 'ble' && n < 0) conditions.push({ type: 'ble', min: -n }); }
     else if (verbe === 'voyager' && arg) actions.push({ type: 'voyager', carte: idCarte(a, arg, champ) });
     else if (verbe === 'ouvrir' && arg) { if (!PANNEAUX.includes(arg)) a.carnet.faute(champ, `aucun panneau « ${arg} »`, parmi(arg, PANNEAUX)); actions.push({ type: 'ouvrir', panneau: arg }); }
-    else if (verbe === 'combat' && arg) actions.push({ type: 'combat', groupe: arg.split(',').flatMap(t => { const { reste, n } = lireQuantite(t); const boss = a.boss.find(b => b.id === reste)?.id; return Array.from({ length: n?.[0] ?? 1 }, () => boss ?? idMonstre(a, reste, champ)); }) });
+    else if (verbe === 'combat' && arg) actions.push({ type: 'combat', groupe: arg.split(',').flatMap(t => { const { reste, n } = lireQuantite(t); const boss = tousLesBossDe(a.k).find(b => b.id === reste)?.id; return Array.from({ length: n?.[0] ?? 1 }, () => boss ?? idMonstre(a, reste, champ)); }) });
     else if (verbe === 'si' && arg) conditions.push(lireCondition(a, arg, champ));
     else a.carnet.faute(champ, `action inconnue « ${morceau} »`, `Entre accolades, séparées par « ; » : ${ACTIONS}.`);
   }
@@ -94,8 +95,8 @@ interface Objectif { def: ObjectifDef; pnj?: string; phrase: string }
 
 function lireObjectif(a: Atelier, brut: string, donneur: string, champ: string): Objectif | null {
   const [verbe = '', ...mots] = brut.trim().split(/\s+/), suite = mots.join(' '), { reste, n: q } = lireQuantite(suite), n = q?.[0] ?? 1, k = a.k;
-  const nomPnj = (id: string): string => a.f.pnj?.[id.replace(`-${a.zone}`, '')]?.nom ?? a.communs.castings.flatMap(c => c.pnj ?? []).find(p => p.id === id || pnjIci(a, p.id) === id)?.nom ?? id;
-  const nomMonstre = (id: string): string => [...a.adversaires, ...(k.invites ?? []), ...a.communs.sbires].find(m => m.id === id)?.nom ?? id, nomObjet = (id: string): string => a.objets.get(id)?.nom ?? id;
+  const nomPnj = (id: string): string => a.f.pnj?.[id.replace(`-${a.zone}`, '')]?.nom ?? a.communs.castings.flatMap(c => c.pnj ?? []).find(p => p.id === id || pnjIci(a, p.id) === id)?.nom ?? a.communs.gens?.get(id) ?? id;
+  const nomMonstre = (id: string): string => [...a.adversaires, ...(k.invites ?? []), ...a.communs.sbires].find(m => m.id === id)?.nom ?? id, nomObjet = (id: string): string => a.objets.get(id)?.nom ?? objetAilleurs(a, id) ?? id;
   const fois = (x: string): string => (n > 1 ? `${x} (${n} fois)` : x);
   if (q && ['parler', 'boss', 'donjon', 'visiter', 'equiper', 'niveau'].includes(verbe)) a.carnet.faute(champ, `« ${verbe} » ne se compte pas : « ${brut} »`, 'Retire la quantité.');
   if (verbe === 'parler' && reste) { const id = idPnj(a, suite, champ); return { def: { type: 'parler', pnj: id }, pnj: id, phrase: `Parle ${versNom(nomPnj(id))}.` }; }
@@ -112,7 +113,7 @@ function lireObjectif(a: Atelier, brut: string, donneur: string, champ: string):
     return { def: { type: 'tuer', famille: reste, n }, phrase: `Gagne contre ${n} bêtes de la famille « ${reste} ».` };
   }
   if (verbe === 'groupes' && (!reste || reste === 'vaincus')) return { def: { type: 'vaincre-groupe', n }, phrase: `Gagne ${n} combat${n > 1 ? 's' : ''} dans la zone.` };
-  if (verbe === 'boss') { const id = reste ? idBoss(a, reste, champ) : a.boss[0]?.id ?? ''; return { def: { type: 'vaincre-boss', boss: id }, phrase: `Affronte ${dansLaPhrase(a.boss.find(b => b.id === id)?.nom ?? id)}.` }; }
+  if (verbe === 'boss') { const id = reste ? idBoss(a, reste, champ) : a.boss[0]?.id ?? ''; return { def: { type: 'vaincre-boss', boss: id }, phrase: `Affronte ${dansLaPhrase(bossAilleurs(a, id) ?? id)}.` }; }
   if (verbe === 'donjon') { const id = reste ? idDonjon(a, reste, champ) : a.donjons[0]?.id ?? ''; return { def: { type: 'donjon', donjon: id }, phrase: `Va au bout du donjon : ${a.donjons.find(d => d.id === id)?.nom ?? id}.` }; }
   if (verbe === 'visiter' && reste) { const id = idCarte(a, suite, champ); return { def: { type: 'visiter', carte: id }, phrase: `Va voir ${dansLaPhrase(a.communs.castings.flatMap(c => c.cartes ?? []).find(c => c.id === id)?.nom ?? id)}.` }; }
   if (verbe === 'recolter' && reste) {

@@ -814,5 +814,51 @@
     "taille": 0.6,
     "repliques": ["Moins trente pour cent sur ton porte-monnaie !", "C'est pour le roi !"],
     "texte": "Un petit rat avec une étiquette en guise de cape. Il court très vite, surtout avec les affaires des autres."
+  },
+  {
+    "id": "colis-bri",
+    "nom": "Colis-bri",
+    "zone": "massif-centrale",
+    "niveaux": [200, 200],
+    "role": "soutien",
+    "comportement": "immobile",
+    "famille": "emballage",
+    "multiplicateurs": { "victuailles": 0.3, "degats": 0.1 },
+    "cm": 0,
+    "pas": 0,
+    "ouverture": 1.6,
+    "rideau": 0,
+    "fauxFuyant": 0,
+    "conservation": { "S": 20, "F": -20 },
+    "sorts": [
+      {
+        "id": "colis-bri.toc-toc-toc",
+        "nom": "Toc toc toc",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.1 }],
+        "texte": "Il sonne à la porte avec le bec. La porte, c'est ton front.",
+        "icone": "griffes"
+      }
+    ],
+    "butin": [{ "objet": "ticket-froisse", "taux": 40, "n": [1, 2] }],
+    "xp": 0.1,
+    "ble": 0,
+    "dessin": "colis-bri",
+    "taille": 0.5,
+    "repliques": ["C'est pour vous ! Non ? C'est pour vous quand même !", "Je pose, je sonne, je file !"],
+    "texte": "Un colibri de livraison : quatre hélices en carton, et un colis à la place du ventre. Il bat des ailes quatre-vingts fois par seconde, parce qu'il est déjà en retard."
   }
 ]

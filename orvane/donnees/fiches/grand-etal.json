@@ -42,6 +42,7 @@
     "plat | Tourte aux potins | donne maitre | Chacun y remet une couche. À la fin, on ne sait plus ce qu'il y avait dedans.",
     "tablier | Blouse du lundi | E1 T1 victuailles1, allure blouse rayures | Elle soupire quand on l'enfile. Le vendredi, elle chante.",
     "outil rouleau | Rouleau de printemps | S2 levure1 | Frais, léger, croquant. L'hiver, il ne répond plus.",
+    "pain | Tarte que jamais | tarte #E9B44C #A65A2E, niveau 195, sans-recette, pas-vendu | Elle attend ses invités depuis douze ans. La patience, ça se reconnaît à la croûte.",
     "outil couteau | Excali-Beurre | T2 C2 levure1, sans-recette, pas-vendu, prix 900 | Forgé dans le beurre par une dame du lac de lait. Ne coupe que ce qu'il veut bien. Il veut bien le pain."
   ],
 
@@ -55,7 +56,7 @@
       "adieu": "(Finir la tartine.)"
     },
     "compagnon-du-tour": {
-      "quand": "non quete chapitre faite",
+      "quand": ["non quete chapitre faite", "non quete chapitre encours e8"],
       "accueil": "(Le manège passe. Une oie en bois, un tablier qui flotte, deux sabots dépareillés. C'est déjà reparti.)",
       "adieu": "(Attendre le tour suivant.)"
     },
@@ -92,7 +93,7 @@
       "libere": "Mon rideau se lève ! Ça fait « vrrrr » ! Je vais te raconter comment ça fait. Au début, il y a le « v ». Eh bien, ce « v », c'est toute une histoire…",
       "bavardages": [
         ["Tu connais les bêtes d'Orvane ?", ["Toutes ! J'ai un livre : une bête, une page. Ce qu'elle craint, ce qu'elle a dans les poches. (Il baisse la voix.) J'avais écrit plus long. On m'a imposé des marges.", "> Fais voir ce livre. {ouvrir bestiaire}", "> Je le lirai cet hiver."]],
-        ["Qu'est-ce qui dépasse de cette motte de beurre ?", ["Un manche doré ! C'est Excali-Beurre ! Qui la retire sans rien étaler devient roi de la tartine. (Il se tait. C'est la première fois.)", "> Tu as essayé ?", "J'en ai mis partout. (Il regarde au loin.) C'était très bon."]]
+        ["Qu'est-ce qui dépasse de cette motte de beurre ?", ["Un manche doré ! C'est Excali-Beurre ! Qui la retire sans rien étaler règne sur la tartine. (Il se tait. C'est la première fois.)", "> Tu as essayé ?", "J'en ai mis partout. (Il regarde au loin.) C'était très bon."]]
       ],
       "adieu": "(S'éloigner à reculons. Il continue.)"
     },
@@ -102,7 +103,7 @@
       "bavardages": [
         ["(Tendre la lettre.) {si objet lettre-a-la-corporation}", "« Venez. » Comme ça ? Sans prévenir ? (Elle écrit : « Frappez avant d'entrer. » Elle hésite. Elle ajoute un petit cœur. Elle le gomme.)"],
         ["Que peut-on ranger ici ?", "Tout. Ce qui entre est noté, ce qui sort est noté. (Elle ramollit.) … Si tu as plusieurs artisans, chacun peut se servir. C'est ça, un garde-manger : on pose, et c'est un autre qui sourit."],
-        ["Il y a un papier sous ta porte.", ["Un avis de passage. « Très grand colis. Livraison : après la fin. »", "> La fin de quoi ?", "Ce n'est pas précisé. (Elle mesure la porte. Elle mesure la cour.) … J'ai commencé à pousser les murs."]]
+        ["Il y a un papier sous ta porte. {si quete mieux-vaut-tarte-que-jamais jamais}", ["Un avis de passage. « Très grand colis. Livraison : après la fin. »", "> La fin de quoi ?", "Ce n'est pas précisé. (Elle mesure la porte. Elle mesure la cour.) … J'ai commencé à pousser les murs."]]
       ],
       "adieu": "(Rendre le coussin.)"
     },
@@ -111,13 +112,13 @@
       "libere": "Un coq qui crie, un vent qui tourne ! Ça va bouger ! (Elle rit. Elle regarde le quai. Il ne bouge pas.) … Allez, un effort.",
       "bavardages": [
         ["(Tendre la lettre.) {si objet lettre-a-la-corporation}", "« Bouche nos serrures » ? Ha ! On bouche une bouteille ! Un trou, ça se COLMATE ! (Elle corrige. Une vague passe sur la lettre. Elle trouve que c'est encore mieux.)"],
-        ["Tu connais la route ?", ["J'ai la carte ! Où tu es passé, où tu ne l'es pas, et ce que les Enseignes tiennent encore. Et partout, cherche le Four banal : une fois allumé, il te ramène.", "> Déplie-la ! {ouvrir carte}", "> J'aime bien me perdre."]],
+        ["Tu connais la route ?", ["J'ai la carte ! Où tu as mis les pieds, où tu ne les as pas mis, et ce que les Enseignes tiennent encore. Et partout, cherche le Four banal : une fois allumé, il te ramène.", "> Déplie-la ! {ouvrir carte}", "> J'aime bien me perdre."]],
         ["Tu ne descends jamais à terre ?", "Pour les frites, c'est tout. À terre, rien ne tangue, personne ne crie « un homme à la crème ! », et la nuit, on reste dans son lit. Quel ennui !"]
       ],
       "adieu": "Bon vent !"
     },
     "judas-bricot": {
-      "accueil": "Approche. J'ai un prix à te confier. (Il regarde à gauche. Il regarde à droite.) DEUX BLÉS LA BOTTE DE RADIS ! … Je n'ai rien dit.",
+      "accueil": "Approche. J'ai un prix à te confier. (Il regarde à gauche. Il regarde à droite.) DEUX BLÉ LA BOTTE DE RADIS ! … Je n'ai rien dit.",
       "libere": "On m'a demandé de ne pas te parler de la fête. (Un silence. Il se tortille.) Samedi, vingt heures. Prends l'air surpris. … Je n'ai rien dit.",
       "bavardages": [
         ["(Tendre la lettre.) {si objet lettre-a-la-corporation}", ["« Quelqu'un » ? Moi, j'ajouterais une chose. (Il écrit, entre parenthèses : « je ne dirai pas qui ».)", "> Tu sais qui c'est ?", "Pas du tout. Mais si ça se sait, je suis ruiné."]],
@@ -171,6 +172,22 @@
       "nom": "Le Moineau", "titre": "sur le rebord de la fenêtre", "carte": "place", "dessin": "moineau-prix", "quand": "quete chapitre faite",
       "accueil": "Cui. (Il cache quelque chose dans son dos. C'est une brindille.) … C'est pour me gratter.",
       "adieu": "(Lui laisser une miette. Une seule.)"
+    },
+    "colissos-sur-la-place": {
+      "nom": "Le Colissos", "titre": "a sonné trois fois", "carte": "place", "dessin": "colissos", "quand": "quete mieux-vaut-tarte-que-jamais encours e1",
+      "accueil": "Vous n'étiez pas là. (Ça vient de la fente, sur le devant.)",
+      "adieu": "(Reculer, pour le voir en entier.)"
+    },
+    "invite-ponctuel": {
+      "nom": "Un invité", "titre": "avait répondu le jour même", "carte": "garde-manger", "dessin": "bouchevalier h", "quand": "quete mieux-vaut-tarte-que-jamais faite",
+      "accueil": "J'avais répondu le JOUR MÊME ! (Il a gardé le timbre. Il le montre à tout le monde.) … Elle est bonne, la tarte. Elle a du caractère. Elle a même un peu de barbe.",
+      "adieu": "(Reprendre une part, du côté sans barbe.)"
+    },
+    "invitee-au-dessert": {
+      "nom": "Une invitée", "titre": "n'est pas venue les mains vides", "carte": "garde-manger", "dessin": "traitreur f", "quand": "quete mieux-vaut-tarte-que-jamais faite",
+      "accueil": "J'avais demandé s'il fallait apporter quelque chose. (Elle porte un gâteau depuis douze ans. Il se tient très droit.) … Il paraît que non.",
+      "bavardages": [["Tu peux le poser, maintenant.", "(Elle regarde le gâteau. Le gâteau la regarde.) … On s'est habitués."]],
+      "adieu": "(Lui avancer une chaise. Et une pour le gâteau.)"
     },
     "chien-de-garde-manger": {
       "nom": "Chien-de-Garde-Manger", "titre": "n'a goûté à rien, enfin, presque", "carte": "garde-manger", "dessin": "chien-de-garde-manger",
@@ -459,6 +476,63 @@
           ] }
       ],
       "gagne": { "titre": "Bec sucré", "objets": ["tourte-aux-potins x2"] }
+    },
+    {
+      "titre": "Mieux vaut tarte que jamais", "donneur": "camille-embert", "niveau": 197, "apres": "quete pas-de-fumee-sans-four faite",
+      "resume": "Le très grand colis de Camille est arrivé après la fin, comme promis. Il a sonné trois fois. Elle était derrière la porte. Elle n'a pas osé ouvrir.",
+      "offre": [
+        "> Ça ne va pas, Camille ?",
+        "Il a sonné. (Elle est debout derrière sa porte. Elle n'en a pas bougé.) … Trois fois.",
+        "> Qui ça ?",
+        "Le très grand colis. C'était marqué « après la fin ». J'ai regardé par le trou de la serrure. (Un silence.) C'était après la fin.",
+        "> Et tu n'as pas ouvert ?",
+        "J'ai fait l'absente. (Elle s'affaisse.) Je n'ai rien commandé, tu comprends. Si c'est une erreur, j'aurai dérangé tout le monde.",
+        "> Où est-il, maintenant ?",
+        "Sur la Place. Il ne passait pas. J'avais pourtant poussé les murs. (Elle te donne un coussin, sans raison.) … Tu veux bien lui dire que j'étais là ?",
+        "> Je lui dis. Respire.", "> Dis-le-lui toi-même."
+      ],
+      "tot": "C'est marqué « après la fin ». (Elle relit l'avis.) … Je crois que ce n'est pas encore tout à fait fini.",
+      "encours": "Il est parti ? (Elle parle tout bas, à travers la porte. Tu es du même côté qu'elle.) … Je tiens la porte. Au cas où.",
+      "etapes": [
+        { "faire": "parler colissos-sur-la-place", "texte": "Un carton plus haut que le manège attend sur la Place, ficelé comme un rôti. Lui dire que Camille était là.",
+          "dit": [
+            "Vous n'étiez pas là. (Ça vient de la fente, sur le devant. Il est plus haut que le manège, et ficelé comme un rôti.)",
+            "> Elle était là. Juste derrière la porte.",
+            "C'est ce que j'ai noté : pas là. (Il se colle un avis de passage sur le flanc. Il en est couvert jusqu'en haut.) Signez ici.",
+            "> Où ça ?",
+            "(Un tapis roulant sort des pavés. Le carton est déjà trois étals plus loin.) Ici. (Six étals.) Et ici. (Au bout de la rue.) Et là, pour dire que vous avez signé.",
+            "> Mais arrête-toi !",
+            "Dernière présentation : le Dernier Kilomètre. Après, c'est retour à l'envoyeur. (Il prend le virage sans pencher. Un carton, ça ne penche pas.)",
+            "> (Courir derrière.)"
+          ] },
+        { "faire": "parler colis-bri-presse", "texte": "Le Dernier Kilomètre, c'est au bout du Massif-Centrale, devant une boîte aux lettres géante et toujours vide. Y être avant le Colissos.",
+          "dit": [
+            "C'est FERMÉ ! (Il tourne autour de la boîte géante. Il tourne très vite.) Elle est grande comme ÇA, et la fente est petite comme ÇA ! Douze ans qu'on essaie !",
+            "> C'est pour ça qu'elle est vide ?",
+            "Personne n'a osé le DIRE ! (Il perd une hélice. Il la recolle. Il regarde l'heure.) Et le Grand qui arrive ! Il repart ! Il arrive ! Il n'a jamais tenu deux minutes au même endroit !",
+            "> Qu'est-ce qu'il attend ?",
+            "Une SIGNATURE ! Mais pour signer, il faut qu'il s'arrête, et pour qu'il s'arrête, il faut lui couper les ficelles ! (Il baisse la voix, sans ralentir.) Trois. Et ce qu'on lui envoie, il le RENVOIE.",
+            "> Prête-moi ton stylo.",
+            "(Il te tend un stylo, un tampon et un sandwich, par ordre d'urgence. Un tapis roulant grince. Loin. Moins loin.) C'est LUI ! Signez VITE !",
+            "> (Retrousser ses manches.)"
+          ] },
+        { "faire": "boss colissos", "texte": "Pour signer, il faudrait qu'il tienne en place. Pour qu'il tienne en place, il faudrait lui couper les ficelles. Il y en a trois." },
+        { "faire": "rapporter cachet-faisant-foie a camille-embert", "texte": "Le cachet s'est décollé tout seul, et le carton s'est ouvert. Rapporter le cachet à Camille : elle tient toujours la porte.",
+          "attend": "Il est parti pour de bon ? (Elle tient toujours la porte. Elle tient surtout la poignée.) … S'il avait un cachet, j'oserais peut-être." }
+      ],
+      "rendue": [
+        "Le cachet de la poste. (Elle le renifle. C'est le métier.) Faisant foie. … Alors, c'est vraiment pour moi.",
+        "> C'est vraiment pour toi. Regarde derrière.",
+        "(Le Pauvre-Diable a posé le reste sur le paillasson. Des lettres. Des lettres. Des lettres.) … Celle-là, c'est mon écriture. « Venez dîner. » (En bas, il y a un petit cœur. Celui-là, elle avait oublié de le gommer.)",
+        "> Tu l'avais envoyée à qui ?",
+        "À tout le monde. Vingt-six pays. J'avais fait une tarte. (Elle s'affaisse un peu.) Personne n'a répondu. Alors, j'ai mis l'écriteau. « On ne dérange pas. »",
+        "> Et toutes ces lettres, alors ?",
+        "« Pour votre confort, vos envois ont été regroupés. » (Elle en ouvre une.) Oui. (Une autre.) Oui. (Une autre.) Oui, avec des noix. (Elle s'assied par terre. Elle ne cherche pas le coussin.) … Ils avaient tous dit oui.",
+        "> Vingt-six fois ?",
+        "Vingt-six. (Elle compte les chaises. Elle regarde les murs : elle les avait poussés. Elle penche. Elle penche encore.) … Vingt-sept. Tu restes dîner ?",
+        "> Avec des noix."
+      ],
+      "gagne": { "titre": "Destinataire", "objets": ["tarte-que-jamais x10"] }
     }
   ],
   "succes": { "liberee": "Nid d'une, nid deux", "bestiaire": "La main qui nourrit", "cartes": "Faire ses commissions", "panoplie": "Autour de la Tarte Ronde", "quetes": "Qui picore dort" },
@@ -466,7 +540,7 @@
     { "nom": "Excali-Beurre", "carte": "halles", "signe": "secret-grand-etal-excali-beurre", "pres": "etal", "geste": "toucher x3",
       "indice": "Une motte de beurre, plus haute que les autres. Un manche doré en dépasse. Autour, des années de marques de doigts : tout le monde a essayé, et tout le monde s'est essuyé quelque part.",
       "encore": "Ça glisse, mais ça vient. Doucement. Sans rien étaler…",
-      "trouve": "D'un coup, sans un bruit, sans une tache. Dans les Halles, on arrête de crier les prix. Un vieux fromager retire sa toque. Quelqu'un murmure : « Le roi de la tartine… » Puis quelqu'un d'autre : « Et le pain, c'est toi qui l'apportes ? »",
-      "gagne": { "objets": ["excali-beurre"], "titre": "Roi de la tartine" } }
+      "trouve": "D'un coup, sans un bruit, sans une tache. Dans les Halles, on arrête de crier les prix. Un vieux fromager retire sa toque. Quelqu'un murmure : « Majesté… » Puis quelqu'un d'autre : « Et le pain, c'est toi qui l'apportes ? »",
+      "gagne": { "objets": ["excali-beurre"], "titre": "Règne sur la tartine" } }
   ]
 }

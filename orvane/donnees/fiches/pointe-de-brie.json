@@ -133,7 +133,7 @@
       "adieu": "Au revoir, Saucisse !"
     },
     "elvire-debord": {
-      "accueil": "Un brie de trois semaines, crémeux à cœur, dix Blés le… oh, la belle mouette ! Huit.",
+      "accueil": "Un brie de trois semaines, crémeux à cœur, dix Blé le… oh, la belle mouette ! Huit.",
       "libere": "On ne ferme plus ! J'allais ranger, et puis un client, et puis minuit, et puis… tu veux un brie ? Cinq.",
       "bavardages": [["Tu finis tes phrases, quelquefois ?", ["Toujours ! C'est une question de… Tu savais que les moules dorment debout ?", "> De quoi parlait-on ?", "Des moules. Ne change pas tout le temps de sujet, on s'y perd."]]]
     },
@@ -178,17 +178,19 @@
       "Neuf. En plus, des Tourteaux campent devant la porte. (Le teckel te tend la patte, très sérieux.)",
       "> (Lui serrer la patte.) On y va.", "> Je reviendrai quand ce sera ouvert."
     ],
+    "tot": "Fermé. (Saucisse te regarde de haut, ce qui lui arrive rarement.) Reviens plus tard.",
     "encours": "(Saucisse regarde l'horizon, puis toi, puis l'horizon.) Voilà. Pareil que lui.",
     "etapes": [
       { "faire": ["visiter butte-du-phare-ci", "tuer tourteau-pilleur x3"],
         "texte": "Monter à la Butte du Phare-Ci : la lampe ne brille plus que de huit à huit, les bateaux rentrent à neuf, et des Tourteaux-pilleurs campent devant la porte." },
       { "faire": "parler compagnon-du-tour",
+        "texte": "À la Baie-Chamel, souffler dans la corne que Corinne Debrume lance du haut du cap, et guider trois barques perdues. Il y en a une, surtout, qui n'a pas l'air de vouloir rentrer.",
         "dit": [
           "(Tout est blanc, et ça sent la muscade. Du haut du cap, une voix : « ATTRAPE ! » Une corne de brume tombe à tes pieds.)",
           "> (Souffler dedans.)",
           "(Une barque sort du blanc. Puis une autre. La troisième s'éloigne, très décidée.) Terre ! Terre ! J'arrive !",
           ">! Rame plus fort ! | (Il rame plus fort. On ne le voit presque plus.)", "> Rame dans l'autre sens !",
-          "… Tiens, la terre revient ! Elle a mis le temps. Merci !",
+          "… Tiens, la terre revient ! Elle a mis le temps. Merci ! (Il a retrouvé ses manches. Il les a recousues lui-même. À l'envers.)",
           "> Que faisais-tu au milieu de la baie ?",
           "Mère Fournil m'a dit : « Suis la côte. » Je l'ai suivie. À un moment, il n'y en avait plus.",
           "> Et maintenant, tu rentres ?",
@@ -209,7 +211,7 @@
     "rendue": [
       "(Toutes les portes du port s'ouvrent d'un coup. Ça fait un grand courant d'air, et il sent le pain.) Ouvert.",
       "> Et la grosse perle ?",
-      "Là-haut, dans la lampe. Elle éclaire. Toute la nuit. (Il renifle.) C'est la brume.",
+      "Celle de l'huître ? Là-haut, dans la lampe. Elle éclaire. Toute la nuit. (Il renifle.) C'est la brume.",
       "> Bien sûr. C'est la brume.",
       "(Saucisse approuve. Il entre à la boulangerie et ressort avec une baguette plus longue que lui, c'est dire.) … Tiens. De sa part.",
       "> Merci, Saucisse."
@@ -257,7 +259,7 @@
       "etapes": [
         { "faire": "parler elvire-debord", "texte": "Racheter la part de brume qu'Elvire Debord a mise sur son étal.",
           "dit": [
-            "De la brume de pays, coupée main, vingt Blés la tranche ! C'est mon cousin qui la cueille à l'aube. D'ailleurs, il me doit… Quinze.",
+            "De la brume de pays, coupée main, vingt Blé la tranche ! C'est mon cousin qui la cueille à l'aube. D'ailleurs, il me doit… Quinze.",
             "> (Ne rien dire.)",
             "… une brouette. Rouge. Il l'a repeinte, le bandit ! Tu sais ce que ça vaut, une brouette ? Dix.",
             "> (Continuer à ne rien dire.)",

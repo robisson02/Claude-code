@@ -102,7 +102,7 @@ export const BOSS = objet({
   ...CHAMPS_MONSTRE, mecanique: id, titre: texte(), affiche: id,
   gardes: liste(objet({ monstre: id, n: liste(entier(0, 7), { min: 4, max: 4 }) })),
   phases: liste(objet({ nom: texte(), annonce: texte(), texte: texte() }), { min: 1, max: 5 }), conseils: liste(texte(), { min: 1 }), defis: liste(DEFI)
-}, FACULTATIFS_MONSTRE);
+}, { ...FACULTATIFS_MONSTRE, secret: booleen });
 
 const EFFET_CONSO = objet({ type: parmi(['soin', 'soinPct', 'bonus', 'degats', 'etat', 'teleport', 'xpMetier', 'rassasie'], 'effet') }, {
   valeur: nombre(), pct: nombre({ min: 0, max: 100 }), carac: parmi(CARACS_BONUS, 'caractéristique'), tours: entier(1, 20), minutes: nombre({ min: 0 }),

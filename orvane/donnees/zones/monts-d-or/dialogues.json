@@ -431,7 +431,7 @@
     "noeuds": [
       {
         "id": "offre",
-        "texte": "(Elle tape sur le mur. Creux. Sur l'étagère. Creux. Sur toi.) Ah. Toi, au moins, tu es plein.",
+        "texte": "(Elle tape sur le mur. Creux. Sur l'étagère. Creux. Sur toi.) Ah. Toi, au moins, tu sonnes plein.",
         "reponses": [{ "texte": "Où sont passées les meules ?", "vers": "offre-2" }]
       },
       {
@@ -1274,7 +1274,7 @@
     "noeuds": [
       {
         "id": "accueil",
-        "texte": "(Il broute. Il ne t'a pas entendu. Ou alors, il est très poli.)",
+        "texte": "(Il broute. Il n'a rien entendu. Ou alors, il est très poli.)",
         "reponses": [{ "texte": "Je file." }]
       }
     ]
@@ -1285,7 +1285,7 @@
     "noeuds": [
       {
         "id": "bavardage-1",
-        "texte": "Oui. (Elle coupe sa moitié en deux. Elle te la donne.) Un plat, ça se finit. Sinon, on n'ose pas faire le suivant.",
+        "texte": "Oui. (Elle coupe la croûte en deux. Elle te donne le gros bout.) Un plat, ça se finit. Sinon, on n'ose pas faire le suivant.",
         "reponses": [{ "texte": "Et la fève ?", "vers": "bavardage-1-2" }]
       },
       {

@@ -1,7 +1,7 @@
 // Ce qu'une zone doit contenir : tout ce que son casting annonce, sous le même nom, et assez de choses à faire.
 // Et les tables communes : calendrier, courbes, ordre des zones.
 import { calculerCourbes, verifierCourbes } from '../courbes';
-import { adversaires, bossDe, donjonsDe, panopliesDeBoss } from '../lib/casting';
+import { adversaires, bossDe, donjonsDe, panopliesDeBoss, tousLesBossDe } from '../lib/casting';
 import { champ, ref, type Contexte, type Entree, type Table } from './contenu';
 import type { Obtention } from './obtention';
 import type { Lieu } from './rapport';
@@ -25,7 +25,7 @@ export function verifierComptes(x: Contexte): void {
       // Un invité arrive avec la mécanique de son boss, ou prête ses traits à un Commis.
       const traits = new Set([...c.monstres.values(), ...c.boss.values()].flatMap(m => (m.sain && m.zone === zone ? m.def.sorts.flatMap(s => s.effets.map(b => b.commis?.dessin)) : [])));
       if (bossDe(k).some(b => x.mecaniques.includes(b.id))) for (const m of k.invites ?? []) if (!m.auSol && !traits.has(m.id)) present(c.monstres, m, 'l\'invité', 'monstres', `Décris-le avec son boss, dans docs/boss/${bossDe(k)[0]!.id}.json (« invites »).`);
-      for (const b of bossDe(k)) { present(c.boss, b, 'le boss', 'boss'); present(c.objets, b.ressource, 'la ressource du boss', 'objets'); }
+      for (const b of tousLesBossDe(k)) { present(c.boss, b, 'le boss', 'boss'); present(c.objets, b.ressource, 'la ressource du boss', 'objets'); }
       for (const p of k.recoltes ?? []) { present(c.recoltes, p, 'le point de récolte', 'recoltes'); present(c.objets, p.objet, 'la récolte', 'objets'); }
       for (const p of k.cartes ?? []) present(c.cartes, p, 'la carte', 'zone');
       for (const p of k.pnj ?? []) present(c.pnj, p, 'le personnage', 'pnj');
@@ -42,7 +42,7 @@ export function verifierComptes(x: Contexte): void {
     };
     compter(monstres.filter(m => !m.rare).length, [5, 8], 'monstre(s) ordinaire(s)', 'monstres', 'Cinq par zone');
     compter(monstres.filter(m => m.rare).length, [1, 2], 'monstre(s) rare(s)', 'monstres', 'Un par zone');
-    compter(deZone(c.boss).length, [1, 1], 'boss', 'boss', 'Un par zone');
+    compter(deZone(c.boss).filter(b => !(b.sain && b.def.secret)).length, [1, 1], 'boss', 'boss', 'Un par zone');
     compter(objets.length - equipements, [14, 40], 'ressource(s) et objet(s) divers', 'objets', 'Environ 25');
     compter(equipements, [11, 18], 'équipement(s)', 'objets', 'De 12 à 16');
     compter(deZone(c.recettes).length, [13, 24], 'recette(s)', 'recettes', 'De 15 à 20');

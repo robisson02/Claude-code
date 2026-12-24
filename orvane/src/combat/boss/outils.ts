@@ -10,7 +10,7 @@ import { entreeCase } from '../deplacement';
 import { dissiper, donnerBonus } from '../etats';
 import { terrainXY } from '../grille';
 import { E, type Acteur, type Masque } from '../interne';
-import { executerSort, raisonLancer } from '../lancer';
+import { executerSort, raisonLancer, raisonSort } from '../lancer';
 import { preparerSort } from '../monstres';
 import { retirerObjet } from '../poses';
 import type { AnnonceBoss, Camp, Combattant, ContexteBoss } from '../types';
@@ -277,6 +277,11 @@ export function lancerSort(ctx: ContexteBoss, id: string, sortId: string, vers: 
   if (!c?.case || !sort || raisonLancer(etat, c, sort, vers)) return false;
   executerSort(etat, c, sort, copieCase(vers), lier(etat).ev);
   return true;
+}
+/** Ce sort peut-il encore partir ce tour-ci (CM, relance, usages) ? Une simple question, permise dans un crochet muet comme `conseilIA`. */
+export function peutLancer(ctx: ContexteBoss, id: string, sortId: string): boolean {
+  const etat = E(ctx.etat), c = trouver(etat, id), sort = c?.sorts.find(s => s.id === sortId);
+  return !!c?.vivant && !!sort && !raisonSort(etat, c, sort);
 }
 /** Prend au hasard un objet dans le sac de combat de cet artisan ; son vrai sac n'est pas touché. Rend l'id de l'objet, ou null. */
 export function volerObjet(ctx: ContexteBoss, id: string): string | null {

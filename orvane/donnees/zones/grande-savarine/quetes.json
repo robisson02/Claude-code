@@ -35,7 +35,7 @@
       },
       {
         "id": "e5",
-        "texte": "Entrer dans le Terrier du Coup de Cœur, garder les mains dans ses poches, et rire le dernier.",
+        "texte": "Entrer dans le Terrier du Coup de Cœur, garder les mains dans ses poches, et rire en dernier.",
         "objectifs": [{ "type": "donjon", "donjon": "terrier-du-coup-de-coeur" }]
       },
       {
@@ -168,6 +168,6 @@
         "dialogue": "pour-un-oui-ou-pour-un-non.e2"
       }
     ],
-    "recompenses": { "xp": 20200, "ble": 605, "objets": [{ "objet": "pain-tade", "n": 3 }], "titre": "Professeur de non" }
+    "recompenses": { "xp": 20200, "ble": 605, "objets": [{ "objet": "pain-tade", "n": 3 }], "titre": "Prof de non" }
   }
 ]

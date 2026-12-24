@@ -198,6 +198,8 @@ export interface BossDef extends MonstreDef {
   /** Conseils montrés dans la fiche avant le combat. */
   conseils: string[];
   defis: DefiDonjon[];
+  /** Aucun donjon ne mène à lui et son pays se libère sans lui : une quête, une rumeur le fait trouver. */
+  secret?: boolean;
 }
 
 export interface DefiDonjon {

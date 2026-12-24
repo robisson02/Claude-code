@@ -54,7 +54,7 @@
         "zone": { "forme": "case", "taille": 0 },
         "touche": "ennemis",
         "effets": [{ "type": "degats", "puissance": 0.7 }, { "type": "retire", "quoi": "pas", "n": 1 }],
-        "texte": "Elle te fixe. Tu te rappelles soudain que tu es venu pour autre chose.",
+        "texte": "Elle te fixe. Tu te rappelles soudain que tu venais pour autre chose.",
         "icone": "regard"
       },
       {
@@ -75,7 +75,7 @@
         "zone": { "forme": "rond", "taille": 1, "tailleMin": 1 },
         "touche": "ennemis",
         "effets": [{ "type": "degats", "puissance": 1 }, { "type": "pousse", "cases": 2 }],
-        "texte": "Le socle tressaute, et te voilà renvoyé au bout de la file.",
+        "texte": "Le socle tressaute, et te renvoie au bout de la file.",
         "priorite": 1.5,
         "icone": "charge"
       }
@@ -115,7 +115,7 @@
     ],
     "conseils": [
       "Les ombres te disent où l'article va tomber : poste-toi à côté, et joue avant les Fidèles.",
-      "Reste dessous si tu veux être sûr de l'avoir : c'est une bosse, mais personne ne te le prendra.",
+      "Reste dessous si tu veux l'avoir à coup sûr : c'est une bosse, mais personne ne te le prendra.",
       "Garde 2 CM pour cautériser. Un sort Flambée sur l'Idole le fait aussi, dès que la tête est tombée."
     ],
     "defis": [

@@ -27,7 +27,7 @@
       },
       {
         "id": "e3",
-        "texte": "Au Pas-Cadencé, demander à Minute-Papillon la Clé à remonter le temps. Elle n'est pas pressée. C'est même tout son métier.",
+        "texte": "Au Pas-Cadencé, demander à Minute-Papillon de quoi entrer chez le Métrognome : la Clé à remonter le temps. Elle, elle n'est pas pressée.",
         "objectifs": [{ "type": "parler", "pnj": "minute-papillon" }],
         "dialogue": "pas-de-fumee-sans-four.e3"
       },
@@ -44,7 +44,7 @@
       },
       {
         "id": "e6",
-        "texte": "Descendre au Nid d'Orage. Faire sauter les relais, reprendre l'Éclair à l'Élé-Clair, le rendre au foyer, et rallumer le premier four du monde. Quelqu'un a faim, là-haut.",
+        "texte": "Descendre au Nid d'Orage. Faire sauter les relais, reprendre l'Éclair à l'Élé-Clair, le rendre au premier four du monde, et souffler. Tout doucement, comme au Bayou. Quelqu'un a faim, là-haut.",
         "objectifs": [{ "type": "donjon", "donjon": "nid-d-orage" }]
       },
       {

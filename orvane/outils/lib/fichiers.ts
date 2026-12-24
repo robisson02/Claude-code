@@ -1,7 +1,7 @@
 // Lit donnees/ et docs/casting/ sur le disque pour les outils. Un JSON cassé devient une Error : à chaque outil de le dire.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { fichesDuFichier, type Casting } from './casting';
+import { accueillir, bossSecretsDuFichier, fichesDuFichier, type BossSecretCasting, type Casting } from './casting';
 import { DONNEES, RACINE } from './json';
 
 const CASTING = join(RACINE, 'docs', 'casting');
@@ -35,12 +35,13 @@ export const lireFiches = (): Record<string, unknown> => lireDossier(join(DONNEE
 
 /** Fiches de docs/casting/ lisibles, et celles qui ne le sont pas (une autre équipe les écrit peut-être en ce moment). */
 export function lireCastings(): { fiches: Casting[]; illisibles: { fichier: string; erreur: string }[] } {
-  const fiches: Casting[] = [], illisibles: { fichier: string; erreur: string }[] = [];
+  const fiches: Casting[] = [], secrets: BossSecretCasting[] = [], illisibles: { fichier: string; erreur: string }[] = [];
   for (const [nom, v] of Object.entries(lireDossier(CASTING))) {
     const l = v instanceof Error ? [] : fichesDuFichier(nom, v);
+    if (!(v instanceof Error)) secrets.push(...bossSecretsDuFichier(nom, v));
     if (l.length) fiches.push(...l); else illisibles.push({ fichier: `docs/casting/${nom}`, erreur: v instanceof Error ? v.message : 'il manque le champ « zone »' });
   }
-  return { fiches, illisibles };
+  return { fiches: fiches.map(k => accueillir(k, secrets.find(b => b.pays === k.zone))), illisibles };
 }
 
 /** Toutes les images peintes, avec leur atlas. */

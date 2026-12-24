@@ -76,7 +76,7 @@ describe('les bandes', () => {
       const e = face();
       memoire(e).bandes.a = 3;
       assert.deepEqual(raisons(manche(e, 2), 'a'), [], 'd\'abord, il prévient');
-      assert.match(clair(e.boss!.consigne), /Te voilà Adhérent ! Arrache au moins une bande avant la prochaine manche/);
+      assert.match(clair(e.boss!.consigne), /Carte d'Adhérent ! Arrache au moins une bande avant la prochaine manche/);
       if (pare) ok(combat.actionBoss(e as never, 'a', 'arracher'));
       const v = C(e, 'a').victuailles, evs = manche(e, 3);
       assert.deepEqual(raisons(evs, 'a'), pare ? [] : ['Arraché d\'un coup sec']);

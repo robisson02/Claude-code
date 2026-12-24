@@ -607,7 +607,7 @@
         "zone": { "forme": "case", "taille": 0 },
         "touche": "ennemis",
         "effets": [{ "type": "etat", "etat": "marque", "tours": 2, "valeur": 20 }],
-        "texte": "Il te regarde, et il retient : te voilà Marqué. Pendant deux tours, tu reçois 20 % de dégâts en plus, et tout le troupeau te cherche.",
+        "texte": "Il te regarde, et il retient : état Marqué. Pendant deux tours, tu reçois 20 % de dégâts en plus, et tout le troupeau te cherche.",
         "priorite": 2,
         "icone": "regard"
       },

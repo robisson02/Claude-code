@@ -147,7 +147,7 @@
 
   "pnj": {
     "mamie-jote": {
-      "accueil": "(Elle dit quelque chose. Tu te penches pour entendre. La vapeur te frise les sourcils.) … Je disais : ne te penche pas, mon petit.",
+      "accueil": "(Elle dit quelque chose. Tu te penches pour entendre. La vapeur te frise les sourcils.) … Je disais : ne te penche pas, mon petit pain.",
       "libere": "J'ai retrouvé mon rez-de-chaussée. (Une table, deux bols, deux cuillères.) J'avais mis le couvert, et puis la soupe est montée. (Elle souffle la poussière du premier bol.) Bon. On passe à table.",
       "bavardages": [
         ["Depuis quand gardes-tu ce feu ?", "Depuis ma mère, qui le tenait de la sienne. Personne ne l'a jamais allumé, tu sais. On l'a toutes trouvé trop fort. (Elle remue.) On a toutes baissé un peu."],
@@ -245,7 +245,7 @@
       "Cuite, oui. À gros bouillons, tout est cuit, et rien n'a de goût. (Elle pose sa louche.) Une soupe, ça ne se crie pas. … Il y a un bouton, sur la place. On tire dessus à midi. Viens tirer avec nous.",
       "> Je retrousse mes manches.", "> J'aime bien les étages."
     ],
-    "tot": "Tu n'es pas encore à point, mon petit. Reviens dans deux pot-au-feu.",
+    "tot": "Tu n'es pas encore à point, mon petit pain. Reviens dans deux pot-au-feu.",
     "encours": "Ça bout toujours. (Elle remue, sans se presser.) J'ai connu pire. … Non. Mais j'ai connu long.",
     "etapes": [
       { "faire": "parler bouton", "texte": "Sur la place de La Nouvelle-Aïoléans, tirer sur le Bouton de Fièvre avec tout le village. Il est coincé au maximum depuis deux étages.",
@@ -253,14 +253,14 @@
           "(Un bouton de cuivre, haut comme une armoire, planté dans un mur. Autour du bouton, une corde. Au bout de la corde, tout le village.) « Oh ! », dit Louise Iane, du balcon. « Hisse ! », dit la place.",
           ">! (Tirer vers la droite.) | (Ça tourne ! Un beau geste, bien franc. Dans ton dos, la soupe monte d'une marche. C'était l'autre sens.) | (Présenter tes excuses à la marche.)",
           "> (Tirer vers la gauche.)",
-          "(Ça grince. Le bouton recule d'un cran. Un seul. La soupe se tait. Plus personne n'ose respirer. Et, de l'autre côté du mur, une très grosse voix fait : « Hein ? »)",
+          "(Ça grince. Le bouton recule d'un cran. Un seul. La soupe baisse d'un ton. Plus personne n'ose respirer. Et, de l'autre côté du mur, une très grosse voix fait : « Hein ? »)",
           "> … Il y a quelqu'un ?",
           "(Clac. Le bouton repart à fond, et la corde avec, et le village avec la corde. On repêche trois chapeaux, le boulanger, et une trace de patte, en huile d'olive, large comme un plat à gratin.)",
           "> Quelqu'un tient l'autre bout.",
           "(La trace flotte. Une autre la suit, puis une autre, vers le nord. De l'huile première pression. Ça se suit très bien.)",
           "> (Suivre l'huile.)"
         ] },
-      { "faire": ["visiter mangegrove", "tuer grondin-grognon x2"], "texte": "Les traces d'huile traversent La Mangegrove. Deux Grondins-grognons ont glissé dessus. Ça les a mis de mauvaise humeur. Enfin, on suppose que c'est ça." },
+      { "faire": ["visiter mangegrove", "tuer grondin-grognon x2"], "texte": "Suivre les traces d'huile à travers La Mangegrove, et calmer deux Grondins-grognons qui ont glissé dessus. Enfin, on suppose que c'est pour ça qu'ils grognent." },
       { "faire": "parler compagnon-du-tour", "texte": "L'huile redescend le Mississi-Pissaladière. Au milieu du fleuve, un vieux croûton avance à reculons. Dessus, il y a le Compagnon du Tour, qui souffle.",
         "dit": [
           "(Debout sur son croûton, il gonfle les joues, et il souffle sur le bayou. Chaque fois, le croûton recule d'un mètre.) Je suis venu… fff… pour souffler… fff… un peu !",
@@ -278,8 +278,8 @@
         ] },
       { "faire": "parler abdon-minal", "texte": "À la Cour des Grands Formats, gagner une Clé de bras contre Abdon Minal. Au bras de fer, forcément. En autant d'essais qu'il faudra.",
         "dit": [
-          "Une Clé de bras ? Ça se gagne avec le bras. (Il pose le coude sur un bidon d'huile. Le bidon s'aplatit.) Prêt ? Une série. Et un…",
-          ">! (Pousser de toutes tes forces.) | (Sa main ne bouge pas. Toi, si. Tu fais le tour du bidon, et tu te retrouves assis de l'autre côté.) Joli ! Encore ? | (Revenir. Par le même chemin.)",
+          "Une Clé de bras ? Ça se gagne avec le bras. (Il pose le coude sur un bidon d'huile. Le bidon s'aplatit.) On y va ? Une série. Et un…",
+          ">! (Pousser de toutes tes forces.) | (Sa main ne bouge pas. Toi, si. Tu fais le tour du bidon, et tu atterris de l'autre côté, sur le derrière.) Joli ! Encore ? | (Revenir. Par le même chemin.)",
           "> (Tenir bon. Et compter avec lui.)",
           ">! (Pousser à deux mains, avec un pied.) | (Il regarde ton pied avec beaucoup d'intérêt.) Tiens. Moi, je néglige toujours les pieds. | (Récupérer ton pied.)",
           "… six. Sept. (Une veine fait le tour de son front.) Huit. Neuf. Et… DIX ! On souffle ! (Il souffle. Sa main se pose sur le bidon, toute molle, sous la tienne.)",

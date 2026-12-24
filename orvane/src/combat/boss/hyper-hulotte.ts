@@ -165,7 +165,7 @@ function montrer(ctx: ContexteBoss): void {
     id: 'points', nom: 'Points de fidélité', valeur: m.points, max: CARTE.max, couleur: VIOLET,
     texte: dernier ? 'Dernier sort de ' + a.nom + ' : ' + dernier.nom + '. S\'il le relance, elle gagne ' + (double(ctx) ? 'deux points.' : 'un point.') : 'À ' + CARTE.max + ' points, un bon d\'achat soigne toute sa troupe.'
   });
-  actions.consigne(!a ? 'Elle a perdu son client fidèle : elle en tamponnera un autre à la prochaine manche.' : seul ? 'Tamponné ! Ne lance jamais deux fois de suite le même sort, sinon elle marque des points.'
+  actions.consigne(!a ? 'Elle a perdu son client fidèle : elle en tamponnera un autre à la prochaine manche.' : seul ? 'Un coup de tampon ! Ne lance jamais deux fois de suite le même sort, sinon elle marque des points.'
     : a.nom + ' est tamponné : qu\'il change de sort à chaque fois, ou qu\'il finisse son tour à côté d\'un ami pour lui passer le tampon.');
   defi(ctx, 'deux-ponts', m.ponts.filter(p => !p.reprend).length >= 2);
 }
@@ -180,7 +180,7 @@ export const hyperHulotte: MecaniqueBoss = {
   debutManche(ctx) {
     const m = memoire(ctx), { manche } = ctx.etat;
     if (manche === 1) inonder(ctx);
-    if (!porteur(ctx)) tamponner(ctx, ctx.alea.choix(artisans(ctx)), 'Clac ! Tamponné !');
+    if (!porteur(ctx)) tamponner(ctx, ctx.alea.choix(artisans(ctx)), 'Clac ! Un coup de tampon !');
     for (const p of m.ponts) if (p.reprend && manche >= p.reprend) { dresser(ctx, p); ctx.actions.effet('sucre-pont', { vers: [p.case], texte: 'Le caramel reprend.' }); }
     voler(ctx);
     if (ctx.boss.vivant && manche >= VOL.premiere && (manche - VOL.premiere) % VOL.chaque[double(ctx) ? 1 : 0] === 0) viser(ctx);

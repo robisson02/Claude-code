@@ -2,7 +2,7 @@
   "boss": {
     "element": "T", "faible": "S", "famille": "loup", "victuailles": 10, "degats": 2.4, "cm": 9, "pas": 5, "ouverture": 1.4, "rideau": 1.5, "fauxFuyant": 1.5,
     "conservation": { "T": 10, "S": -10 },
-    "texte": "Il compte les moutons pour ne pas dormir, et il en manque un tous les matins. Sa peau de laine le gratte horriblement, mais elle était en promotion.",
+    "texte": "Il compte les moutons pour ne pas dormir, et il y en a un de trop tous les matins. Sa peau de laine le gratte horriblement, mais elle était en promotion.",
     "repliques": ["Bêêê… enfin, je veux dire : grr.", "On ne tond pas, on déguste.", "Quel loup ? Où ça, un loup ?"],
     "sorts": [
       "Coup de croc | 3 cm : degats 1 | Il mord, puis il s'essuie la bouche avec une serviette en laine.",

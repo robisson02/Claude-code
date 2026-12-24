@@ -250,7 +250,7 @@
           "(L'écho répond « … vant ! … vant ! », et une petite avalanche se range sur le côté, très bien élevée. On voit le toit du refuge.)",
           "> (Ne pas renverser. Ne SURTOUT pas renverser.) {donner plat-fumant}"
         ] },
-      { "faire": "rapporter plat-fumant a rob-dechambre", "texte": "Poser le plat fumant sur la table de Rob Dechambre, à Il-Était-Une-Foie. Il ne doit pas y avoir une minute à perdre.",
+      { "faire": "rapporter plat-fumant a rob-dechambre", "texte": "Poser le plat fumant sur la table de Rob Dechambre, à Il-Était-Une-Foie. Il n'y a pas une minute à perdre.",
         "dit": [
           "(La porte s'ouvre d'un coup de pied : le tien. Toute la salle se tait. Ça fume.) … Oh, purée.",
           "> Servez-vous, c'est encore chaud !",
@@ -269,7 +269,7 @@
           "Mains froides, cœur chaud, on me le dit toujours. Personne n'est jamais venu vérifier. (Elle range la pincette. Elle te tend la clé. À la MAIN.)",
           "> (Lui serrer la main.) {donner cle-mentine-givree}"
         ] },
-      { "faire": "donjon", "texte": 6 }
+      { "faire": "donjon", "texte": "Remonter la Chaîne du Froid, décrocher le Pic-Arctique de son perchoir, et redescendre tous les plats. Même le tout petit, au fond du nid." }
     ],
     "rendue": [
       "(Tout le village est à table. Chacun a soulevé un couvercle, fermé les yeux, et reconnu le sien à l'odeur. Il reste un plat, tout petit, au milieu. Personne ne le réclame.)",

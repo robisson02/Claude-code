@@ -138,5 +138,140 @@
         "condition": { "type": "mecanique", "cle": "joues-vides" }
       }
     ]
+  },
+  {
+    "id": "colissos",
+    "nom": "Le Colissos",
+    "zone": "massif-centrale",
+    "niveaux": [200, 200],
+    "role": "boss",
+    "comportement": "immobile",
+    "famille": "emballage",
+    "multiplicateurs": { "victuailles": 12, "degats": 1.7 },
+    "cm": 9,
+    "pas": 0,
+    "ouverture": 0.5,
+    "rideau": 0,
+    "fauxFuyant": 0,
+    "conservation": { "S": 15, "F": -10 },
+    "sorts": [
+      {
+        "id": "colissos.remise-en-main-propre",
+        "nom": "Remise en main propre",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 2, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1 }],
+        "texte": "Il te remet le colis en main propre. Le colis, c'est sa main.",
+        "icone": "cri"
+      },
+      {
+        "id": "colissos.avis-de-passage",
+        "nom": "Avis de passage",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 2, "max": 7, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "croix", "taille": 1 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.8 }],
+        "texte": "« Vous n'étiez pas là. » Tu es juste devant lui. Il le colle quand même, et à tes voisins aussi.",
+        "icone": "cri"
+      },
+      {
+        "id": "colissos.tour-de-ficelle",
+        "nom": "Tour de ficelle",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 3, "max": 6, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 3,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.5 }, { "type": "attire", "cases": 2 }],
+        "texte": "Il lance une boucle, il serre, il tire. Livraison à domicile : chez lui.",
+        "priorite": 1.5,
+        "icone": "racines"
+      }
+    ],
+    "butin": [{ "objet": "cachet-faisant-foie", "taux": 100, "n": [2, 3] }],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "colissos",
+    "taille": 2.8,
+    "repliques": [
+      "Vous n'étiez pas là.",
+      "Signez ici. Et ici. Et là, pour dire que vous avez signé.",
+      "Livraison gratuite ! C'est le reste qui se paie."
+    ],
+    "texte": "Un géant de carton et de ficelle, livré par erreur. Personne ne l'a commandé, personne n'a signé, et c'est toi qui as ouvert la porte.",
+    "mecanique": "colissos",
+    "titre": "Le colis que personne n'a commandé",
+    "affiche": "colissos",
+    "gardes": [{ "monstre": "sans-contact", "n": [0, 1, 2, 2] }, { "monstre": "blisterique", "n": [0, 1, 1, 2] }],
+    "phases": [
+      {
+        "nom": "Fermé à triple nœud",
+        "annonce": "Trois ficelles neuves, un cachet tout frais : on recommence !",
+        "texte": "À chaque manche, un tapis le dépose où c'est annoncé. Un carton gardé repart et casse une ficelle ; sinon, un ancien boss en sort. Tampon rouge : ton attaque te revient."
+      },
+      {
+        "nom": "Cachet décollé",
+        "annonce": "Plus une ficelle ! Son cachet de cire se décolle !",
+        "texte": "Pendant deux manches, le tapis cale, rien ne te revient et tous les coups comptent double. Ensuite, il se reficelle et tout recommence, avec un carton de plus."
+      }
+    ],
+    "conseils": [
+      "Quitte le tapis, mais reste tout près : à la prochaine manche, il arrive au bout, juste devant toi. Un piège posé sur le tapis l'attend très bien aussi.",
+      "Finis ton tour à côté du carton : une ficelle casse. À la troisième, tes coups comptent double : garde tes gros sorts. Deux cartons ? Garde l'un, abats l'autre Colis-bri.",
+      "Tampon rouge : ta prochaine attaque te revient. Signe pour 1 CM, et elle passe. Plus assez de CM ? Envoie d'abord ton plus petit sort, ou un Commis."
+    ],
+    "defis": [
+      {
+        "id": "n-habite-pas-a-cette-adresse",
+        "nom": "N'habite pas à cette adresse",
+        "texte": "Refuse trois colis sans en laisser un seul s'ouvrir.",
+        "condition": { "type": "mecanique", "cle": "trois-refus" }
+      },
+      {
+        "id": "livre-en-vingt-quatre-manches",
+        "nom": "Livré en vingt-quatre manches",
+        "texte": "Gagne en vingt-quatre manches au plus : c'était promis.",
+        "condition": { "type": "manches", "max": 24 }
+      },
+      {
+        "id": "ni-repris-ni-echange",
+        "nom": "Ni repris ni échangé",
+        "texte": "Gagne sans qu'une seule de tes attaques te soit renvoyée.",
+        "condition": { "type": "mecanique", "cle": "aucun-retour" }
+      }
+    ],
+    "secret": true
   }
 ]

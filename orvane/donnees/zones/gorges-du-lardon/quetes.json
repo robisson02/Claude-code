@@ -11,7 +11,7 @@
     "etapes": [
       {
         "id": "e1",
-        "texte": "Au Grand Baconyon, retrouver trois tranches de falaise disparues : elles sont rangées sous terre, par ordre de taille.",
+        "texte": "Au Grand Baconyon, reprendre aux Boudins-Constrictors trois tranches de falaise. Elles sont rangées sous terre, par ordre de taille.",
         "objectifs": [{ "type": "rapporter", "objet": "tranche-de-falaise", "n": 3, "a": "professeur-couenne" }],
         "dialogue": "taupe-la.e1"
       },
@@ -168,7 +168,7 @@
       "xp": 15400,
       "ble": 475,
       "objets": [{ "objet": "pain-de-mie-di-pile", "n": 3 }],
-      "titre": "Adjoint du chairif"
+      "titre": "Étoile du chairif"
     }
   }
 ]

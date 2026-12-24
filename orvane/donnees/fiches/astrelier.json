@@ -277,18 +277,18 @@
           "> C'était quoi, ça ?",
           "Un petit de la Proxi-Mite. Depuis que les prix ont cassé, elle ouvre partout : la manche, le col, l'ourlet. Surtout la poche.",
           "> Comment entre-t-on dans la Penderie ?",
-          "Avec une clé antimite. Nath Phtaline en fabrique, là-haut. Il lui faut trois Graines de tournis et une Moustache au gruyère. Ne lui demande pas pourquoi : elle te répondrait. Fort.",
+          "Avec une clé antimite. Nath Phtaline en fabrique, là-haut, au pied de l'armoire. Il lui faut trois Graines de tournis et une Moustache au gruyère. Ne lui demande pas pourquoi : elle répondrait. Fort.",
           "> (Dire merci avec les sourcils.)"
         ]
       },
       {
         "faire": ["rapporter graine-de-tournis x3 a nath-phtaline", "rapporter moustache-au-gruyere a nath-phtaline"],
-        "texte": "Monter à la Penderie, par le passe-plat de la Halle ou le monte-plats du Fourneau, avec trois Graines de tournis et une Moustache au gruyère pour Nath Phtaline.",
+        "texte": "Prendre trois Graines de tournis aux Mie-graines, une Moustache au gruyère à un Croque-Monsieur, et monter le tout à Nath Phtaline, à la Penderie (passe-plat de la Halle, ou monte-plats du Fourneau).",
         "attend": "JE PRÉPARE LA CLÉ ! Il me faut trois Graines de tournis ET une Moustache au gruyère ! … Non, pas la tienne !",
         "dit": [
           "DES GRAINES ! UNE MOUSTACHE ! C'est trop gentil, IL NE FALLAIT PAS ! … Enfin, si. Il fallait.",
           "> (Retenir sa respiration.)",
-          "(Elle écrase, elle roule, elle souffle dessus. Tes yeux pleurent tout seuls.) Et voilà ! Elle ouvre la Penderie, et elle débouche le nez !",
+          "(Elle écrase, elle roule, elle souffle dessus. Tes yeux pleurent tout seuls.) Et voilà ! Elle ouvre la grande armoire, et elle débouche le nez !",
           "> (Prendre la clé du bout des doigts.) {donner cle-antimite}",
           "Dedans, cherche les portes ouvertes ! La Proxi-Mite ne supporte pas la lumière ! Dans le noir, par contre, c'est elle qui te grignote !",
           "> (Faire oui de la tête, sans ouvrir la bouche.)"
@@ -296,7 +296,7 @@
       },
       {
         "faire": "donjon",
-        "texte": "Entrer dans la Penderie des Tabliers, la traverser de porte en porte, et décoller la Proxi-Mite."
+        "texte": "Ouvrir la grande armoire de la Penderie, la traverser de porte en porte, et décoller la Proxi-Mite."
       }
     ],
     "rendue": [
@@ -306,7 +306,7 @@
       "> Qui casserait des prix, exprès ?",
       "Si je le savais, j'aurais deux mots à lui dire. (Elle soupèse son rouleau.) Le deuxième est long.",
       "> (Reculer d'un pas.)",
-      "Quand tu auras le niveau, prends la Grande Pelle jusqu'à Grand-Étal. Ton apprenti y est déjà : il l'a prise pour un raccourci.",
+      "Quand tu auras le niveau 12, descends au Moule, et prends la Grande Pelle jusqu'à Grand-Étal. Ton apprenti y est déjà : il l'a prise pour un raccourci.",
       "> (Regarder en bas, un long moment.)",
       "Allez, choisis quelque chose. On ne part pas les mains vides. Ni la tête, ni les pieds.",
       "> Merci, cheffe."
@@ -326,7 +326,7 @@
         "> Je serai tes pieds.",
         "> Demande au laitier, il chante mieux que moi."
       ],
-      "tot": "Bientôt ! Pour l'instant, le plafond est trop haut pour toi ! Et toi, tu es trop bas pour lui !",
+      "tot": "Bientôt ! Pour l'instant, le plafond est trop haut pour toi ! Et lui, de là-haut, il ne te voit même pas !",
       "encours": "Alors ? C'était haut ? C'était long ? Ça faisait « hiiii » ?",
       "etapes": [
         { "faire": "voyager monte-plats", "texte": "Au Fourneau, prendre le monte-plats. Se souvenir de tout : c'est pour quelqu'un." },

@@ -70,6 +70,16 @@
     "icone": { "forme": "capsule", "couleurs": ["#C8A23C", "#7A2E26"] }
   },
   {
+    "id": "cachet-faisant-foie",
+    "nom": "Cachet faisant foie",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 200,
+    "prix": 3700,
+    "texte": "Le cachet de la poste. Poêlé, avec une figue, il fait même très bien foie.",
+    "icone": { "forme": "jeton", "couleurs": ["#A8332A", "#E9DCC0"] }
+  },
+  {
     "id": "lentille-clairvoyante",
     "nom": "Lentille clairvoyante",
     "type": "ressource",
@@ -176,7 +186,7 @@
     "type": "equipement",
     "niveau": 187,
     "prix": 11100,
-    "texte": "Elle se dresse quand tu es content. Pour marchander, c'est une catastrophe.",
+    "texte": "Elle se dresse dès que tu souris. Pour marchander, c'est une catastrophe.",
     "icone": { "forme": "ceinture", "couleurs": ["#4B545D", "#F2A61B"], "ornement": "ruban" },
     "equipement": {
       "emplacement": "ceinture",
@@ -374,6 +384,50 @@
       "stats": { "S": [69, 106], "victuailles": [218, 334], "fauxFuyant": [6, 9] },
       "qualite": "soigne",
       "apparence": { "forme": "bottes", "couleurs": ["#F2A61B", "#4B545D"] }
+    }
+  },
+  {
+    "id": "noeud-du-probleme",
+    "nom": "Nœud du problème",
+    "type": "equipement",
+    "niveau": 200,
+    "prix": 18700,
+    "texte": "Tout le monde le cherche. Toi, tu l'as au doigt.",
+    "icone": { "forme": "bague", "couleurs": ["#C79A5B", "#A8332A"] },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "toutes": [18, 27], "levure": [12, 18], "victuailles": [279, 428] },
+      "qualite": "boss"
+    }
+  },
+  {
+    "id": "ficelle-du-metier",
+    "nom": "Ficelle du métier",
+    "type": "equipement",
+    "niveau": 200,
+    "prix": 18700,
+    "texte": "Il y en a plusieurs. Celle-ci tient le pantalon.",
+    "icone": { "forme": "cordon", "couleurs": ["#F2A61B", "#4B545D"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "toutes": [12, 18], "victuailles": [279, 428], "rideau": [17, 26] },
+      "qualite": "boss",
+      "apparence": { "forme": "cordon", "couleurs": ["#F2A61B", "#4B545D"] }
+    }
+  },
+  {
+    "id": "a-fond-la-caisse",
+    "nom": "À fond la caisse",
+    "type": "equipement",
+    "niveau": 200,
+    "prix": 18700,
+    "texte": "Une caisse à chaque pied. Dans les virages, on penche.",
+    "icone": { "forme": "souliers", "couleurs": ["#F2A61B", "#4B545D"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "toutes": [12, 18], "victuailles": [179, 274], "fauxFuyant": [5, 7], "pas": [1, 1] },
+      "qualite": "boss",
+      "apparence": { "forme": "souliers", "couleurs": ["#F2A61B", "#4B545D"] }
     }
   },
   {

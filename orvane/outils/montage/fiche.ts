@@ -27,7 +27,7 @@ export interface FichePiece { nom?: string; allure?: string; texte?: string; pro
 export interface FichePanoplie { profil: Profil; texte?: string; plus?: string; pieces: Record<string, string | FichePiece>; coup?: string; bonus?: Record<string, Record<string, number>>; niveau?: number }
 export interface FicheObjet { texte?: string; icone?: string; niveau?: number; prix?: number; profil?: Profil; plus?: string; sur?: string | string[]; allure?: string }
 export interface FicheNouveau extends FicheObjet {
-  id?: string; nom: string; genre: string; couleurs?: string[]; donne?: string; coup?: string; quete?: string; recette?: string[] | false; vendu?: boolean; valeur?: number;
+  id?: string; nom: string; genre: string; couleurs?: string[]; donne?: string; coup?: string; quete?: string; recette?: string[] | false; vendu?: boolean; valeur?: number; /** « boss » : une pièce forgée avec ce que laisse un boss ; sinon, soignée. */ qualite?: string;
 }
 export type Replique = string | string[];
 export interface FichePnj {
@@ -87,7 +87,7 @@ const OBJET_LIBRE: Record<string, Forme> = {
   texte: texte(), icone: texte(), niveau: entier(1, 200), prix: entier(0), profil, plus: texte(), sur: unOuListe(texte()), allure: texte()
 };
 const NOUVEAU = objet({ nom: texte(), genre: texte(), texte: texte() }, {
-  ...OBJET_LIBRE, texte: texte(), id: texte(), couleurs: liste(couleur, { min: 1, max: 4 }), donne: texte(), coup: texte(), quete: texte(), recette: (v, c, pb) => { if (v !== false) liste(texte(), { min: 2, max: 8 })(v, c, pb); }, vendu: booleen, valeur: nombre()
+  ...OBJET_LIBRE, texte: texte(), id: texte(), couleurs: liste(couleur, { min: 1, max: 4 }), donne: texte(), coup: texte(), quete: texte(), recette: (v, c, pb) => { if (v !== false) liste(texte(), { min: 2, max: 8 })(v, c, pb); }, vendu: booleen, valeur: nombre(), qualite: parmi(['soigne', 'artisan', 'boss'], 'qualité')
 });
 const PNJ: Forme = (v, c, pb) => (typeof v === 'string' ? texte()(v, c, pb) : FICHE_PNJ(v, c, pb));
 const FICHE_PNJ = objet({ accueil: replique }, {
@@ -130,7 +130,7 @@ export function lireProfil(brut: string, champ: string, k: Carnet): Profil {
 }
 const estProfil = (t: string): boolean => t.split(/\s+/).every(m => CARACS.includes(/^([A-Za-z]+?)\d+(?:[.,]\d+)?$/.exec(m)?.[1] as never));
 
-const REGLAGES = 'icône (« sable » ou « feuille #7FB04A »), « monstre 60% », « donne levure », « E2 victuailles1 », « allure chapeau rayures », « niveau 36 », « prix 40 », « valeur 12 », « plus pas », « recette datte-du-jour x3 + bosse-a-infuser x2 », « sans-recette », « vendu », « pas-vendu »';
+const REGLAGES = 'icône (« sable » ou « feuille #7FB04A »), couleurs d\'une pièce (« #C79A5B #A8332A »), « monstre 60% », « donne levure », « E2 victuailles1 », « allure chapeau rayures », « niveau 36 », « prix 40 », « valeur 12 », « plus pas », « qualite boss », « recette datte-du-jour x3 + bosse-a-infuser x2 », « sans-recette », « vendu », « pas-vendu »';
 /** « quete | Miette de nez | miettes, scorpi-oignon 60% | Encore croustillant. » : le genre, le nom, les réglages, le texte. */
 export function lireNouveau(brut: string, champ: string, k: Carnet): FicheNouveau | null {
   const l = brut.split('|').map(t => t.trim()), [genre = '', nom = ''] = l, texte = l.at(-1) ?? '', r: FicheNouveau = { genre, nom, texte };
@@ -138,13 +138,14 @@ export function lireNouveau(brut: string, champ: string, k: Carnet): FicheNouvea
   for (const t of (l.length > 3 ? l[2]! : '').split(',').map(x => x.trim()).filter(Boolean)) {
     const [mot = '', ...mots] = t.split(/\s+/), arg = mots.join(' ');
     if (/\d\s?%/.test(t)) r.sur = [...(r.sur ?? []), t];
-    else if (['donne', 'quete', 'plus', 'allure', 'icone', 'id'].includes(mot) && arg) (r as unknown as Record<string, string>)[mot] = arg;
+    else if (['donne', 'quete', 'plus', 'allure', 'icone', 'id', 'qualite'].includes(mot) && arg) (r as unknown as Record<string, string>)[mot] = arg;
     else if (['niveau', 'prix', 'valeur'].includes(mot) && Number(arg)) (r as unknown as Record<string, number>)[mot] = Number(arg);
     else if (mot === 'recette' && arg) r.recette = arg.split('+').map(x => x.trim());
     else if (t === 'sans-recette') r.recette = false;
     else if (t === 'vendu' || t === 'pas-vendu') r.vendu = t === 'vendu';
     else if (estProfil(t)) r.profil = lireProfil(t, champ, k);
     else if (ICONES.includes(mot)) r.icone = t;
+    else if (/^#[0-9A-Fa-f]{6}(\s+#[0-9A-Fa-f]{6})*$/.test(t)) r.couleurs = t.split(/\s+/);
     else k.faute(champ, `réglage inconnu « ${t} »`, `${suggerer(mot, ICONES, 'Icônes proches')} Réglages possibles, séparés par des virgules : ${REGLAGES}.`);
   }
   return r;

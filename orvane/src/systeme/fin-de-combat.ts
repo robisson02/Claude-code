@@ -71,7 +71,8 @@ function regler(compte: Compte, etat: Etat, contexte: ContexteCombat, r: Resulta
   if (r.victoire && d && visite?.donjon === d.id && visite.salle === contexte.donjon!.salle) visite.salle++;
   if (bossVaincu) {
     dire({ type: 'boss-vaincu', boss: bossVaincu, zone: d?.zone ?? zoneDeCarte(contexte.carteId) ?? '' });
-    if (d) finirDonjon(compte, d, dur, reussis(bossVaincu, etat, servis), dire);
+    const tenus = reussis(bossVaincu, etat, servis);
+    if (d) finirDonjon(compte, d, dur, tenus, dire); else tenirDefis(compte, bossVaincu, tenus, compteur);
     r.zoneLiberee = liberer(compte, d?.zone ?? zoneDeCarte(contexte.carteId));
   }
 
@@ -174,6 +175,7 @@ function premierPassage(compte: Compte, d: DonjonDef, a: Artisan): boolean {
 // Donjon fini, zone libérée
 // ---------------------------------------------------------------------------------------------------------------------
 
+export const compteurDefi = (boss: string, defi: string): string => `defi:${boss}:${defi}`;
 /** Les défis tenus pendant le combat du boss. */
 function reussis(boss: string, etat: Etat, servis: readonly Servi[]): DefiDonjon[] {
   const memoire = (etat.boss?.memoire ?? {}) as { defis?: Record<string, boolean>; elements?: Record<string, boolean> }, { addition, manche } = etat.resultat!;
@@ -200,6 +202,14 @@ function finirDonjon(compte: Compte, d: DonjonDef, dur: number, defis: readonly 
     fait.defis.push(x.id);
     dire({ type: 'defi', donjon: d.id, defi: x.id });
     annoncer(`Défi réussi : « ${x.nom} »`, 'succes');
+  }
+}
+/** Un boss sans donjon (le Moineau-Prix, un boss secret) : ses défis se comptent, faute de carnet de donjon. */
+function tenirDefis(compte: Compte, boss: string, defis: readonly DefiDonjon[], compteur: (nom: string) => void): void {
+  for (const x of defis) {
+    const cle = compteurDefi(boss, x.id);
+    if (!compte.compteurs[cle]) { compteur('defis'); annoncer(`Défi réussi : « ${x.nom} »`, 'succes'); }
+    compteur(cle);
   }
 }
 /** La zone est libre quand tous ses donjons ont été finis une fois ; sans donjon, dès que son boss tombe. */

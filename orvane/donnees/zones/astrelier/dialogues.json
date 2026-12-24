@@ -60,7 +60,7 @@
       },
       {
         "id": "dit-5",
-        "texte": "Avec une clé antimite. Nath Phtaline en fabrique, là-haut. Il lui faut trois Graines de tournis et une Moustache au gruyère. Ne lui demande pas pourquoi : elle te répondrait. Fort.",
+        "texte": "Avec une clé antimite. Nath Phtaline en fabrique, là-haut, au pied de l'armoire. Il lui faut trois Graines de tournis et une Moustache au gruyère. Ne lui demande pas pourquoi : elle répondrait. Fort.",
         "reponses": [{ "texte": "(Dire merci avec les sourcils.)" }]
       }
     ]
@@ -88,7 +88,7 @@
       },
       {
         "id": "dit-2",
-        "texte": "(Elle écrase, elle roule, elle souffle dessus. Tes yeux pleurent tout seuls.) Et voilà ! Elle ouvre la Penderie, et elle débouche le nez !",
+        "texte": "(Elle écrase, elle roule, elle souffle dessus. Tes yeux pleurent tout seuls.) Et voilà ! Elle ouvre la grande armoire, et elle débouche le nez !",
         "reponses": [
           {
             "texte": "(Prendre la clé du bout des doigts.)",
@@ -133,7 +133,7 @@
       },
       {
         "id": "dit-4",
-        "texte": "Quand tu auras le niveau, prends la Grande Pelle jusqu'à Grand-Étal. Ton apprenti y est déjà : il l'a prise pour un raccourci.",
+        "texte": "Quand tu auras le niveau 12, descends au Moule, et prends la Grande Pelle jusqu'à Grand-Étal. Ton apprenti y est déjà : il l'a prise pour un raccourci.",
         "reponses": [{ "texte": "(Regarder en bas, un long moment.)", "vers": "dit-5" }]
       },
       {
@@ -444,7 +444,7 @@
       },
       {
         "id": "q1-trop-tot",
-        "texte": "Bientôt ! Pour l'instant, le plafond est trop haut pour toi ! Et toi, tu es trop bas pour lui ! (Au niveau 4.)",
+        "texte": "Bientôt ! Pour l'instant, le plafond est trop haut pour toi ! Et lui, de là-haut, il ne te voit même pas ! (Au niveau 4.)",
         "reponses": [{ "texte": "Je file." }]
       },
       {

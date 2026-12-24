@@ -2,7 +2,7 @@
 import type { ButinDef, Condition, MonstreDef, ObjetDef, PanoplieDef, RecetteDef, RessourceRecolteDef, BoutiqueDef, PnjDef, DialogueDef, QueteDef } from '../../src/types/contenu';
 import type { Plage } from '../../src/types/commun';
 import { METIERS } from '../lib/catalogue';
-import { adversaires, bossDe, donjonsDe, type BossCasting, type Casting, type DonjonCasting, type MonstreCasting } from '../lib/casting';
+import { adversaires, bossDe, donjonsDe, tousLesBossDe, type BossCasting, type Casting, type DonjonCasting, type MonstreCasting } from '../lib/casting';
 import { slug } from '../validation/forme';
 import { parmi, type Carnet } from './carnet';
 import type { Fiche } from './fiche';
@@ -14,6 +14,8 @@ export interface Communs {
   castings: Casting[];
   /** docs/boss/<id>.json, par identifiant de boss (une erreur si le fichier est illisible). */
   fichesBoss: Record<string, unknown>;
+  /** Ce que les fiches ajoutent au casting : les habitants (identifiant → nom) et les titres de quêtes. Une quête peut passer la frontière. */
+  gens?: ReadonlyMap<string, string>; titres?: readonly string[];
 }
 
 export interface Atelier {
@@ -47,7 +49,7 @@ export function ouvrirAtelier(k: Casting, f: Fiche, carnet: Carnet, communs: Com
   return {
     zone: k.zone, nom: o?.nom ?? k.nom ?? k.zone, k, f, carnet, communs, niveaux, bloc: o ? o.bloc : k.bloc ?? null, chapitre: rang + 1, n0, n1,
     adversaires: adversaires(k), boss: bossDe(k), donjons: donjonsDe(k), objets: new Map(communs.objets.map(q => [q.id, q])), propres: [], panoplies: [], recettes: [], recoltes: [], boutiques: [], pnj: [],
-    dialogues: [], quetes: [], annonces: [], dessins: [...(k.monstres ?? []).map(m => m.id), ...bossDe(k).map(b => b.id), ...(k.invites ?? []).map(i => i.id), ...(k.compagnon ? [k.compagnon.id] : [])],
+    dialogues: [], quetes: [], annonces: [], dessins: [...(k.monstres ?? []).map(m => m.id), ...tousLesBossDe(k).map(b => b.id), ...(k.invites ?? []).map(i => i.id), ...(k.compagnon ? [k.compagnon.id] : [])],
     butins: new Map(), cadeaux: new Map(), employes: new Set(), tient: new Map(), sbires: []
   };
 }
@@ -62,6 +64,11 @@ export function ajouterObjet(a: Atelier, o: ObjetDef, champ: string): ObjetDef {
 // Retrouver ce que cite un auteur : identifiant exact, ou nom écrit en entier.
 // ---------------------------------------------------------------------------------------------------------------------
 
+/** Ce qu'une quête va chercher dans un autre pays, cité par son identifiant exact : → son nom. */
+export const objetAilleurs = (a: Atelier, id: string): string | undefined =>
+  a.communs.castings.flatMap(k => [...adversaires(k).map(m => m.ressource), ...tousLesBossDe(k).map(b => b.ressource), ...(k.recoltes ?? []).map(r => r.objet)]).find(o => o?.id === id)?.nom;
+export const bossAilleurs = (a: Atelier, id: string): string | undefined => a.communs.castings.flatMap(tousLesBossDe).find(b => b.id === id)?.nom;
+
 const chercher = (brut: string, ids: readonly string[]): string | undefined => { const t = brut.trim(); return ids.find(i => i === t) ?? ids.find(i => i === slug(t, true)) ?? ids.find(i => i.endsWith(`.${slug(t)}`)); };
 function trouver(a: Atelier, brut: string, ids: readonly string[], champ: string, quoi: string): string {
   const id = chercher(brut, ids);
@@ -70,14 +77,14 @@ function trouver(a: Atelier, brut: string, ids: readonly string[], champ: string
 }
 export const idObjet = (a: Atelier, brut: string, champ: string): string => {
   // On cherche d'abord dans la zone : c'est là que se trouvent les bonnes suggestions.
-  const id = chercher(brut, [...a.objets.keys()]);
+  const id = chercher(brut, [...a.objets.keys()]) ?? (objetAilleurs(a, brut.trim()) ? brut.trim() : undefined);
   return id ?? trouver(a, brut, a.propres.map(o => o.id), champ, 'l\'objet');
 };
 export const idMonstre = (a: Atelier, brut: string, champ: string): string => {
   const siens = [...a.adversaires.map(m => m.id), ...(a.k.invites ?? []).map(i => i.id)], id = chercher(brut, [...siens, ...a.communs.sbires.map(s => s.id)]);
   return id ?? trouver(a, brut, siens, champ, 'le monstre');
 };
-export const idBoss = (a: Atelier, brut: string, champ: string): string => trouver(a, brut, a.boss.map(b => b.id), champ, 'le boss');
+export const idBoss = (a: Atelier, brut: string, champ: string): string => bossAilleurs(a, brut.trim()) ? brut.trim() : trouver(a, brut, tousLesBossDe(a.k).map(b => b.id), champ, 'le boss');
 export const idDonjon = (a: Atelier, brut: string, champ: string): string => trouver(a, brut, a.donjons.map(d => d.id), champ, 'le donjon');
 export const idCarte = (a: Atelier, brut: string, champ: string): string => {
   const t = brut.trim(), ailleurs = a.communs.castings.flatMap(k => (k.cartes ?? []).map(c => c.id));
@@ -88,13 +95,13 @@ export const idPnj = (a: Atelier, brut: string, champ: string): string => {
   const ici = [...new Set([...(a.k.pnj ?? []).map(p => p.id), ...Object.keys(a.f.pnj ?? {})])], id = chercher(brut, ici);
   if (id) return pnjIci(a, id);
   const ailleurs = a.communs.castings.flatMap(k => (k.pnj ?? []).map(p => p.id)).find(p => p === brut.trim());
-  return ailleurs ?? trouver(a, brut, ici, champ, 'le PNJ');
+  return ailleurs ?? (a.communs.gens?.has(brut.trim()) ? brut.trim() : trouver(a, brut, ici, champ, 'le PNJ'));
 };
 /** Un personnage du casting d'une autre zone, de passage ici, porte le nom de la zone. */
 export const pnjIci = (a: Atelier, id: string): string => ((a.k.pnj ?? []).some(p => p.id === id) || !a.communs.castings.some(k => k.zone !== a.zone && k.pnj?.some(p => p.id === id)) ? id : `${id}-${a.zone}`);
 export const idQuete = (a: Atelier, brut: string, champ: string): string => {
   const ailleurs = a.communs.castings.flatMap(k => [k.quetes?.chapitre, ...(k.quetes?.secondaires ?? [])].filter(q => !!q).map(q => slug(q.titre)));
-  return chercher(brut, [...a.annonces.map(q => q.id), ...ailleurs]) ?? (brut === 'chapitre' && a.annonces[0] ? a.annonces[0].id : trouver(a, brut, a.annonces.map(q => q.id), champ, 'la quête'));
+  return chercher(brut, [...a.annonces.map(q => q.id), ...ailleurs, ...(a.communs.titres ?? []).map(t => slug(t))]) ?? (brut === 'chapitre' && a.annonces[0] ? a.annonces[0].id : trouver(a, brut, a.annonces.map(q => q.id), champ, 'la quête'));
 };
 export const idPoint = (a: Atelier, brut: string, champ: string): string => {
   const siens = (a.k.recoltes ?? []).map(r => r.id), tous = [...siens, ...a.communs.recoltes.map(r => r.id)], parObjet = [...(a.k.recoltes ?? []).map(r => ({ id: r.id, objet: r.objet?.id })), ...a.communs.recoltes];

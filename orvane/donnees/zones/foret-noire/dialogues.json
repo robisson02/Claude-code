@@ -46,10 +46,10 @@
       },
       {
         "id": "dit-4",
-        "texte": "En ouvrant les volets, tiens ! Tous ! Porte ce beurre à Igor, le concierge. Trente ans que je l'entends grincer d'ici. (Elle bat ses cartes.) Et ne me dérange plus, je gagne.",
+        "texte": "En ouvrant les volets ! Tous ! Porte ce beurre à Igor, le concierge. Trente ans que je l'entends grincer d'ici. Et rends ses sabots à l'apprenti. (Elle bat ses cartes.) Ne me dérange plus, je gagne.",
         "reponses": [
           {
-            "texte": "(Prendre le petit pot de beurre.)",
+            "texte": "(Prendre le beurre, et les sabots.)",
             "actions": [{ "type": "donner", "objet": "petit-pot-de-beurre", "n": 1 }]
           }
         ]
@@ -327,12 +327,12 @@
       },
       {
         "id": "plus-tard",
-        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Quand les poules auront des dents » (Les Hauts-de-Cuisse).",
+        "texte": "Je ne te dis pas que c'est trop tôt pour toi. Ni jusqu'à quand. (Après « Quand les poules auront des dents », Les Hauts-de-Cuisse.)",
         "reponses": [{ "texte": "Bonne journée !" }]
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 52, on en reparlera.",
+        "texte": "Je ne te dis pas que c'est trop tôt pour toi. Ni jusqu'à quand. (Au niveau 52.)",
         "reponses": [{ "texte": "À bientôt !" }]
       },
       {

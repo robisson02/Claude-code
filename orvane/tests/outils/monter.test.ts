@@ -187,7 +187,9 @@ describe('les conversations', () => {
     for (const r of refus) expect(JSON.stringify(r.condition)).toMatch(/"etat":"faite"\}.*\{"type":"non","condition":\{"type":"niveau"/);
   });
   it('un chapitre dit d\'abord de finir celui d\'avant', () => {
-    const d = dialogue(fiche(), 'marchand-de-sables.dialogue');
+    const f = fiche();
+    delete f.chapitre.tot; // la phrase d'office, pour un donneur sans la sienne
+    const d = dialogue(f, 'marchand-de-sables.dialogue');
     expect(d.noeuds.map(n => n.id)).toEqual(expect.arrayContaining(['plus-tard', 'trop-tot']));
     expect(d.noeuds.find(n => n.id === 'plus-tard')!.texte).toMatch(/^Pas tout de suite/);
   });

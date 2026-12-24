@@ -72,7 +72,7 @@
       },
       {
         "id": "dit-10",
-        "texte": "Il ne voulait pas arriver avant son message. (Il lit, la bouche pleine.) « J'ai agité mon torchon pour dire bonjour à un rhinocéros. Il a foncé vers moi ! J'étais derrière un rocher, à refaire mon lacet. J'ai entendu BOUM. Je file au Mont ! »",
+        "texte": "Il ne voulait pas arriver avant son message. (Il lit, la bouche pleine.) « J'ai agité mon torchon pour dire bonjour à un rhinocéros. Il a foncé vers moi ! J'étais derrière un rocher, à vider mon sabot. J'ai entendu BOUM. Je file au Mont ! »",
         "reponses": [{ "texte": "(Saucer. Ranger la lettre. Pas trop loin.)" }]
       }
     ]
@@ -119,7 +119,7 @@
     "noeuds": [
       {
         "id": "dit",
-        "texte": "Le participant désire entrer. Article premier : tout le monde peut gagner. Article deux : ce ne sera pas ce soir. Article trois : voir l'article deux. (Il tourne une page. Il en reste quatre cents.)",
+        "texte": "La candidature désire entrer. Article premier : tout le monde peut gagner. Article deux : ce ne sera pas ce soir. Article trois : voir l'article deux. (Il tourne une page. Il en reste quatre cents.)",
         "reponses": [
           { "texte": "(Signer tout de suite, en bas.)", "vers": "dit-non-1" },
           { "texte": "(Écouter jusqu'au bout. Vraiment au bout.)", "vers": "dit-2" },
@@ -128,7 +128,7 @@
       },
       {
         "id": "dit-2",
-        "texte": "(La nuit tombe. Le jour se lève. Sa voix s'use.) « Article quatre cent douze, et dernier. Si le participant est encore là, qu'il le dise. » (Il lève les yeux. Il n'est jamais arrivé jusqu'ici avec quelqu'un.)",
+        "texte": "(La nuit tombe. Le jour se lève. Sa voix s'use.) « Article quatre cent douze, et dernier. Candidature encore là ? Qu'elle le dise. » (Il lève les yeux. Il n'est jamais arrivé jusqu'ici avec quelqu'un.)",
         "reponses": [{ "texte": "Je suis encore là.", "vers": "dit-3" }]
       },
       {
@@ -143,12 +143,12 @@
       },
       {
         "id": "dit-non-1",
-        "texte": "Le participant signe sans lire. Le participant possède désormais quarante balais, payables d'avance.",
+        "texte": "La candidature signe sans lire. La candidature possède désormais quarante balais, payables d'avance.",
         "reponses": [{ "texte": "(Rendre les balais. Un par un.)", "vers": "dit" }]
       },
       {
         "id": "dit-non-2",
-        "texte": "Article quarante : si le participant bâille, on reprend au début. (Il reprend au début.)",
+        "texte": "Article quarante : si la candidature bâille, on reprend au début. (Il reprend au début.)",
         "reponses": [{ "texte": "(Te pincer. Fort.)", "vers": "dit" }]
       }
     ]
@@ -1125,7 +1125,7 @@
       },
       {
         "id": "accueil",
-        "texte": "Le participant approche. Le participant s'arrête devant la ligne jaune. (Il n'y a pas de ligne jaune. Il la trace.) Le participant a deux sabots sur la ligne jaune.",
+        "texte": "La candidature approche. La candidature s'arrête devant la ligne jaune. (Il n'y a pas de ligne jaune. Il la trace.) La candidature a deux sabots sur la ligne jaune.",
         "reponses": [
           { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "steppe-tartare.guichet" }] },
           { "texte": "Que gagne-t-on, exactement ?", "vers": "bavardage-1" },

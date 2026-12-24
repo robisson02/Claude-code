@@ -29,7 +29,7 @@
       },
       {
         "id": "e4",
-        "texte": "Poser le plat fumant sur la table de Rob Dechambre, à Il-Était-Une-Foie. Il ne doit pas y avoir une minute à perdre.",
+        "texte": "Poser le plat fumant sur la table de Rob Dechambre, à Il-Était-Une-Foie. Il n'y a pas une minute à perdre.",
         "objectifs": [{ "type": "rapporter", "objet": "plat-fumant", "n": 1, "a": "rob-dechambre" }],
         "dialogue": "un-plat-qui-se-mange-chaud.e4"
       },
@@ -41,7 +41,7 @@
       },
       {
         "id": "e6",
-        "texte": "Remonter la Chaîne du Froid et décrocher le Pic-Arctique de son perchoir : au fond du nid, entre deux plats, brille une petite fève de porcelaine brune.",
+        "texte": "Remonter la Chaîne du Froid, décrocher le Pic-Arctique de son perchoir, et redescendre tous les plats. Même le tout petit, au fond du nid.",
         "objectifs": [{ "type": "donjon", "donjon": "chaine-du-froid" }]
       },
       {

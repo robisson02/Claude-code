@@ -229,7 +229,7 @@
       "Un soir d'orage, les rideaux de fer sont tombés. Plus de boutiques. Alors, tout le monde achète le même cube. Dessus, c'est écrit : « Goût soupe ». (Elle frissonne.) Va voir derrière les rideaux. Tu en as pour deux minutes.",
       "> J'y vais. Deux minutes.", "> Je finis d'abord mes neuf bols."
     ],
-    "tot": "Tu n'es pas encore assez mijoté pour ça. Reviens dans deux minutes.",
+    "tot": "Tu n'as pas encore assez mijoté pour ça. Reviens dans deux minutes.",
     "encours": "Je garde les bols au chaud. Prends ton temps : tu en as pour deux minutes.",
     "etapes": [
       { "faire": ["visiter rue-barbe", "tuer pigeon-aux-petits-pois x2"], "texte": "Rue Barbe, relever les rideaux de fer et regarder derrière. Deux Pigeons-aux-petits-pois surveillent l'endroit. Ils n'ont rien vu, et ils peuvent te vendre ce qu'ils n'ont pas vu." },
@@ -243,7 +243,7 @@
           "> Quel grand monsieur ?",
           "Celui de l'orage ! J'avais froid aux bras. J'ai vu une plaque qui brillait, bien tiède : je me suis mis dessus. Il est arrivé en courant. Trop tard, j'avais pris sa place ! Et là, BOUM !",
           "> La foudre ? Sur TOI ?",
-          "En plein ! Je n'ai jamais été aussi en forme. Lui, il avait l'air tellement déçu… (Il remonte des manches qu'il n'a plus.) Bon ! Mère Fournil m'a dit : « Suis la côte. » J'en ai suivi une hier, jusque dans une assiette. Ça devait être l'autre.",
+          "En plein ! Lui, ça l'a déçu… (Il remonte des manches qu'il n'a plus.) « La Pointe-de-Brie ? Suis la côte », dit Mère Fournil. J'en ai suivi une hier, jusque dans une assiette. Ça devait être l'autre.",
           "> (Lui nouer un torchon autour de chaque bras.)"
         ] },
       { "faire": "rapporter feu-tres-doux x2 a luc-iole", "texte": "Allée Chalote, les lampadaubes sont éteintes, et Luc Iole n'ose plus avancer. Lui rapporter deux Feux très doux de Pot-au-Feu-Follet, et regarder où tombe la foudre.",

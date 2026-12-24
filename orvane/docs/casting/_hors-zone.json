@@ -122,7 +122,7 @@
     ]
   },
   "colissos": {
-    "id": "colissos", "nom": "Le Colissos", "titre": "Le colis que personne n'a commandé", "niveau": 200, "taille": 2.8,
+    "id": "colissos", "nom": "Le Colissos", "titre": "Le colis que personne n'a commandé", "niveau": 200, "taille": 2.8, "pays": "massif-centrale",
     "visuel": "déjà peint",
     "jeu": "Colis + colosse : un géant de carton et de ficelle, livré par erreur.",
     "lieu": "Livré par erreur sur la place de Grand-Étal, une fois l'histoire finie ; son bon de livraison mène au Dernier Kilomètre, dans le Massif-Centrale.",
@@ -138,7 +138,7 @@
         "visuel": "Tiny hummingbird-like drone with a small brown paper parcel as its body, four stiff cardboard propellers as wings, long brass nib beak, string legs, round glass eyes, busy worried look."
       }
     ],
-    "ressource": { "id": "accuse-de-reception", "nom": "Accusé de réception", "icone": "lettre", "couleurs": ["#E9DCC0", "#A8332A"] },
+    "ressource": { "id": "cachet-faisant-foie", "nom": "Cachet faisant foie", "icone": "jeton", "couleurs": ["#A8332A", "#E9DCC0"] },
     "defis": [
       "Refuser trois colis sans en laisser un seul s'ouvrir.",
       "Le vaincre en vingt-quatre manches au plus : c'était promis.",

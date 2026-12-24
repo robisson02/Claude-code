@@ -374,12 +374,12 @@
       },
       {
         "id": "plus-tard",
-        "texte": "Pas tout de suite. Finis d'abord ce que tu as commencé : « Il y a un lézard » (Les Causses-Croûtes).",
+        "texte": "Pas avant d'avoir mangé. Et grandi. Et mis ton foulard. (Après « Il y a un lézard », Les Causses-Croûtes.)",
         "reponses": [{ "texte": "Bonne journée !" }]
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 45, on en reparlera.",
+        "texte": "Pas avant d'avoir mangé. Et grandi. Et mis ton foulard. (Au niveau 45.)",
         "reponses": [{ "texte": "À bientôt !" }]
       },
       {
@@ -846,7 +846,7 @@
       },
       {
         "id": "trop-tot",
-        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 48, on en reparlera.",
+        "texte": "(Il te regarde. Il regarde la grande poule de bois, au loin. Il secoue la tête.) J'en pêche. (Au niveau 48.)",
         "reponses": [{ "texte": "À bientôt !" }]
       },
       { "id": "bavardage-1", "texte": "J'en pêche.", "reponses": [{ "texte": "Des gros ?", "vers": "bavardage-1-2" }] },

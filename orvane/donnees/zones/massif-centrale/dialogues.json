@@ -111,7 +111,7 @@
       },
       {
         "id": "dit-7",
-        "texte": "Où ça ? (Il se penche pour mieux voir. Il se penche encore un peu. … Très loin, tout en bas : « pouf ».) Tout va bien ! C'est mou !",
+        "texte": "Où ça ? (Il serre contre lui un torchon noué, tout rond. Il se penche. Il se penche encore un peu. … Très loin, tout en bas : « pouf ».) Tout va bien ! C'est mou !",
         "reponses": [{ "texte": "(Lui lancer son chapeau.)" }]
       }
     ]
@@ -737,7 +737,7 @@
       },
       {
         "id": "libere",
-        "texte": "Ce matin, j'ai pris la première à droite, et je suis ARRIVÉE. À dix heures ! (Elle n'en revient pas.) Qu'est-ce que les gens font, du reste de la journée ?",
+        "texte": "Ce matin, j'ai pris la première à droite, et je suis ARRIVÉE. À dix heures ! Qu'est-ce que les gens font, du reste de la journée ? (Un navet passe par-dessus la haie. On parle du temps.) … Ah. Ça.",
         "reponses": [
           {
             "texte": "C'est pour qui, ce fromage ?",
@@ -1291,6 +1291,97 @@
         "id": "accueil",
         "texte": "J'ai réfléchi. (Il est couché dans l'herbe, les doigts de pied en éventail.) Demain, je rentre à la maison. … La moitié, pour commencer.",
         "reponses": [{ "texte": "Et la tortue ?", "vers": "bavardage-1" }, { "texte": "(Partir en marchant.)" }]
+      }
+    ]
+  },
+  {
+    "id": "colis-bri-presse.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Coupez-lui les FICELLES ! Trois ! (Il tourne autour de la boîte géante, à toute allure.) Et si le tampon est ROUGE, signez d'abord !",
+        "reponses": [{ "texte": "(Lui rendre son hélice.)" }]
+      }
+    ]
+  },
+  {
+    "id": "colissos-de-passage.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Vous n'étiez pas là. (Il passe.)",
+        "reponses": [{ "texte": "Je suis juste là.", "vers": "accueil-2" }]
+      },
+      {
+        "id": "accueil-2",
+        "texte": "(Il repasse, dans l'autre sens.) Vous n'étiez pas là. Retour gratuit. Retour gratuit. Retour…",
+        "reponses": [
+          { "texte": "Tiens-toi tranquille : je signe.", "actions": [{ "type": "combat", "groupe": ["colissos"] }] },
+          { "texte": "(Le regarder passer.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "colissos-livre.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "(Il se tape sur le flanc. Ça fait « boum », très joliment.) C'est donc ça, le bruit que je fais.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Toquer sur le carton, pour le plaisir.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "(Il se reficelle à toute allure. Trois nœuds. Un cachet tout frais.) Livraison gratuite ! C'est le reste qui se paie !",
+        "reponses": [{ "texte": "Où est-ce qu'on signe ?", "actions": [{ "type": "combat", "groupe": ["colissos"] }] }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          { "texte": "Tu es vide, maintenant ?", "vers": "bavardage-1" },
+          { "texte": "On recommence ?", "vers": "bavardage-2" },
+          { "texte": "(Toquer sur le carton, pour le plaisir.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Vous étiez là. (Il s'est posé devant la boîte géante. Il n'en revient pas.) … J'ai dû l'écrire à la main. Sur le formulaire, il n'y avait pas la case.",
+        "reponses": [
+          { "texte": "Tu es vide, maintenant ?", "vers": "bavardage-1" },
+          { "texte": "On recommence ?", "vers": "bavardage-2" },
+          { "texte": "(Toquer sur le carton, pour le plaisir.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "colis-bri-a-l-heure.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "(Il essaie. Il tient quatre secondes.) C'est LONG ! C'est très BIEN ! C'est long !",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Lui laisser la moitié du sandwich.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          { "texte": "On s'assied, et on regarde les autres courir.", "vers": "bavardage-1" },
+          { "texte": "(Lui laisser la moitié du sandwich.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Il est MIDI ! On m'attendait à MIDI ! (Il n'a plus rien sur les ailes. Il se pose. Il ne s'était jamais posé.) … Qu'est-ce qu'on fait, quand on est à l'heure ?",
+        "reponses": [
+          { "texte": "On s'assied, et on regarde les autres courir.", "vers": "bavardage-1" },
+          { "texte": "(Lui laisser la moitié du sandwich.)" }
+        ]
       }
     ]
   },

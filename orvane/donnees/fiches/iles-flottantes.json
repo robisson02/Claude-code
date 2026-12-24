@@ -138,9 +138,9 @@
       "adieu": "Mmf. (C'est de la politesse.)"
     },
     "flo-tante": {
-      "accueil": "Bonjour mon petit. Beau temps, pour de la crème. (Clac. Un hibou violet apparaît sur sa carte. Elle te fait signe d'approcher.) … Je ne peux rien dire d'autre. Je perdrais mon point.",
-      "libere": "Bonjour mon petit. Beau temps, pour de la crème. (Pas de « clac ». Elle te glisse une meringue dans la poche.) Celui-là, il est pour toi.",
-      "bavardages": [["Tu es la tante de qui ?", ["Au début, de deux neveux. Et puis ils ont ramené des copains, mon petit. Et les copains ont ramené des copains.", "> Et la chouette ? Elle a une tante ?", "(Elle s'arrête de tricoter.) … Personne ne lui a jamais demandé si elle avait mangé, à celle-là. (Elle rajoute une assiette sur la pile.)"]]],
+      "accueil": "Bonjour mon poussin. Beau temps, pour de la crème. (Clac. Un hibou violet apparaît sur son front. Elle te fait signe d'approcher.) … Je ne peux rien dire d'autre. Je perdrais mon point.",
+      "libere": "Bonjour mon poussin. Beau temps, pour de la crème. (Pas de « clac ». Elle te glisse une meringue dans la poche.) Ce bonjour-là, il est pour toi.",
+      "bavardages": [["Tu es la tante de qui ?", ["Au début, de deux neveux. Et puis ils ont ramené des copains, mon poussin. Et les copains ont ramené des copains.", "> Et la chouette ? Elle a une tante ?", "(Elle s'arrête de tricoter.) … Personne ne lui a jamais demandé si elle avait mangé, à celle-là. (Elle rajoute une assiette sur la pile.)"]]],
       "adieu": "Au revoir, ma tante."
     },
     "robinson-crumble": {
@@ -173,7 +173,7 @@
     "compagnon-du-tour": { "carte": "ile-legale", "quand": "quete chapitre encours e3", "accueil": "(Douze capes noires. L'une d'elles dit bonjour à tout le monde.)" },
     "porte-du-phare": {
       "nom": "La porte du Phare", "titre": "deux cent douze marches", "carte": "ile-luminee", "dessin": "porte-salle",
-      "accueil": "(Deux cent douze marches, en pruneaux. En haut, une lampe. On ne l'allume plus : ça ne rapporte aucun point.)",
+      "accueil": "(Deux cent douze marches, en pruneaux. En haut, une lampe. Personne ne monte plus : ça ne rapporte aucun point.)",
       "libere": "(Il y a la queue dans l'escalier. Les gens montent, ils regardent la lumière, et ils redescendent sans rien dire. Demain, ils reviendront.)",
       "adieu": "(Refermer sans claquer.)"
     },
@@ -199,7 +199,7 @@
       "accueil": "Un nuage. Deux nuages. … Encore le même. (Elle prend son tampon. Elle hésite. Elle le repose.) … Il est joli quand même.",
       "bavardages": [
         ["Pourquoi des points ?", ["Les gens passent une fois. Ils disent : « C'est joli, chez vous. » Et puis on ne les revoit pas. (Elle lisse une plume.) Je me suis dit qu'avec une carte, ils reviendraient.", "> Moi, je suis là.", "(Elle regarde ton front. Elle regarde tes mains.) … Sans carte. (Elle cligne d'un œil, puis de l'autre.) … Hou."]],
-        ["Tu as mangé ?", ["(Elle soulève une aile. Dessous, une assiette vide, essuyée au pain.) La tante est montée. J'ai demandé combien de points ça coûtait.", "> Et alors ?", "Elle a dit : « Ressers-toi, mon petit. »"]]
+        ["Tu as mangé ?", ["(Elle soulève une aile. Dessous, une assiette vide, essuyée au pain.) La tante est montée. J'ai demandé combien de points ça coûtait.", "> Et alors ?", "Elle a dit : « Ressers-toi, mon poussin. »"]]
       ],
       "adieu": "(Regarder passer le nuage.)"
     },
@@ -217,7 +217,7 @@
   },
 
   "chapitre": {
-    "resume": "Dans l'archipel, on gagne un point chaque fois qu'on refait la même chose. Alors, tout le monde refait la même chose. Les ponts sont tombés, le Phare est éteint, et personne n'a rien remarqué.",
+    "resume": "Dans l'archipel, on gagne un point chaque fois qu'on refait la même chose. Alors, tout le monde refait la même chose. Les ponts sont tombés, le Phare est éteint, et personne n'a rien dit.",
     "offre": [
       "> Tout le monde dit la même chose qu'hier, ici.",
       "Et qu'avant-hier. Depuis qu'une chouette passe avec un tampon. Tu refais exactement la même chose, clac, un point. Flo dit toujours la même phrase. Le boulanger refait toujours le même pain. Mardi, il était brûlé. Il l'a refait brûlé.",
@@ -244,7 +244,7 @@
         "dit": [
           "(Deux cent douze marches, en pruneaux. En haut, une lampe froide. Quelqu'un a laissé un mot : « Je reviens dans cinq minutes. » Le papier est tout jaune.)",
           "> (Frotter la vitre avec sa manche.)",
-          "(Un petit Œuf-en-neige est monté derrière toi. Il a une carte autour du cou.) « Ça rapporte combien, ça ? »",
+          "(Un petit Œuf-en-neige est monté derrière toi. Il a un hibou violet sur le front.) « Ça rapporte combien, ça ? »",
           "> Rien du tout.",
           "« Rien ? » (C'est un mot qu'il ne connaît pas. Il le retourne dans tous les sens.) « Alors, pourquoi tu le fais ? »",
           "> (Allumer la lampe.)",
@@ -288,7 +288,7 @@
       "> Et la chouette ?",
       "Elle a rangé son tampon. On a gardé les cartes : les tables boitaient. Et ce matin, personne n'avait rien à refaire. Ils ont tous regardé leurs mains. C'était… un peu grand, comme silence.",
       "> Et puis ?",
-      "Et puis, à huit heures, Flo a ouvert sa fenêtre. Écoute. (Au loin :) « Bonjour mon petit. Beau temps, pour de la crème. » (Il tend l'oreille. Pas de « clac ».) … Elle l'a dit pour RIEN.",
+      "Et puis, à huit heures, Flo a ouvert sa fenêtre. Écoute. (Au loin :) « Bonjour mon poussin. Beau temps, pour de la crème. » (Il tend l'oreille. Pas de « clac ».) … Elle l'a dit pour RIEN.",
       "> C'est plus joli comme ça.",
       "Bien plus joli. (Il s'essuie un œil du bout de l'aile.) Bon. Moi, je vais traverser la mer de crème. Comme hier. Mais aujourd'hui, j'ai envie. (Il ouvre grand le bec.) Tu montes ? On s'arrêtera au milieu.",
       "> Pour rien ?",
@@ -338,13 +338,13 @@
     {
       "offre": [
         "> Il manque du lait, dans ce seau.",
-        "Tous les soirs, mon petit ! À la nuit, le vieux capitaine Barbe-à-Papa passe par la fenêtre, et il trempe sa barbe. Après, le lait est tout bleu.",
+        "Tous les soirs, mon poussin ! À la nuit, le vieux capitaine Barbe-à-Papa passe par la fenêtre, et il trempe sa barbe. Après, le lait est tout bleu.",
         "> Et ça te fâche ?",
-        "Ça me donne des idées. J'ai quarante et un neveux, et pas une cagoule. (Elle te regarde par-dessus ses lunettes.) Or cette barbe, mon petit… c'est de la PREMIÈRE qualité.",
+        "Ça me donne des idées. J'ai quarante et un neveux, et pas une cagoule. (Elle te regarde par-dessus ses lunettes.) Or cette barbe, mon poussin… c'est de la PREMIÈRE qualité.",
         "> Je vais lui en demander un bout.", "> On ne touche pas à la barbe des gens."
       ],
-      "tot": "Ne t'occupe pas du seau, mon petit. Mange d'abord. (Elle te tend une meringue. Puis une autre.) On en reparlera quand tu auras grandi.",
-      "encours": "(Elle compte des mailles.) Quarante et une petites têtes, mon petit. Et il y en a qui ont de GRANDES oreilles.",
+      "tot": "Ne t'occupe pas du seau, mon poussin. Mange d'abord. (Elle te tend une meringue. Puis une autre.) On en reparlera quand tu auras grandi.",
+      "encours": "(Elle compte des mailles.) Quarante et une petites têtes, mon poussin. Et il y en a qui ont de GRANDES oreilles.",
       "etapes": [
         { "faire": "tuer meringue-volante x4", "texte": "Chasser quatre Meringues volantes : elles font le guet pour le capitaine, et elles préviennent à la lumière." },
         { "faire": "parler capitaine-barbe-a-papa", "texte": "Trouver le capitaine sur la Presqu'Île Flottante, et lui parler de sa barbe. Ne pas montrer les ciseaux tout de suite.",
@@ -359,13 +359,13 @@
             "> (Couper. Délivrer le perroquet.) {donner barbe-de-famille}"
           ] },
         { "faire": "rapporter barbe-de-famille a flo-tante", "texte": "Porter la barbe à Flo Tante, à l'Îlot Central. Les aiguilles sont déjà sorties.",
-          "attend": "Et la laine, mon petit ? Enfin… la barbe ?",
+          "attend": "Et la laine, mon poussin ? Enfin… la barbe ?",
           "dit": [
-            "Oh, mon petit ! (Elle la pèse, elle la renifle, elle y goûte.) De la PREMIÈRE qualité. (Les aiguilles partent toutes seules. Il neige des cagoules bleues.)",
+            "Oh, mon poussin ! (Elle la pèse, elle la renifle, elle y goûte.) De la PREMIÈRE qualité. (Les aiguilles partent toutes seules. Il neige des cagoules bleues.)",
             "> Il y en a bien quarante et une ?",
             "Quarante-deux. (Elle lève la dernière. Elle est immense, avec un grand trou devant.) Celle-là, c'est pour un grand petit. Le trou, c'est pour ce qui va repousser.",
             "> Et pour le lait ?",
-            "Tous les soirs, à sept heures. Dans un BOL. Et tu lui diras d'entrer par la porte, mon petit. On n'est pas des pirates.",
+            "Tous les soirs, à sept heures. Dans un BOL. Et tu lui diras d'entrer par la porte, mon poussin. On n'est pas des pirates.",
             "> Lui, si. Un peu."
           ] }
       ],
@@ -431,7 +431,7 @@
             "> C'est un œuf.",
             "C'est un PETIT. (Les aiguilles partent. Un rang. Deux rangs. Un pompon.) Voilà. Et maintenant, tu ne cours pas, tu ne sautes pas, et tu lui parles. Ils entendent tout, là-dedans.",
             "> Et je lui dis quoi ?",
-            "Où vous allez. Moi, mes neveux, je leur dis toujours où on va. (Elle remet le bonnet bien droit.) Ils râlent quand même, mon petit. Mais ils râlent rassurés.",
+            "Où vous allez. Moi, mes neveux, je leur dis toujours où on va. (Elle remet le bonnet bien droit.) Ils râlent quand même, mon poussin. Mais ils râlent rassurés.",
             "> (À l'œuf :) On va voir la mer d'en haut. {donner oeuf-au-bonnet}"
           ] },
         { "faire": "parler robinson-crumble", "texte": "L'œuf refroidit. À l'Île Desserte, il y a un four toujours allumé, et personne pour s'en servir. Personne du tout.",

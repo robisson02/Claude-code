@@ -59,7 +59,7 @@
       "repliques": ["Je me souviens de toi. Déjà."],
       "sorts": [
         "Coup de trompe | 3 cm, 1-2 : degats | Une trompe en ganache. C'est doux, et puis c'est lourd.",
-        "Une mémoire d'éléphondant | 2 cm, 1-6, relance 3 : marque 20 2t | Il te regarde, et il retient : te voilà Marqué. Pendant deux tours, tu reçois 20 % de dégâts en plus, et tout le troupeau te cherche.",
+        "Une mémoire d'éléphondant | 2 cm, 1-6, relance 3 : marque 20 2t | Il te regarde, et il retient : état Marqué. Pendant deux tours, tu reçois 20 % de dégâts en plus, et tout le troupeau te cherche.",
         "Trompe-l'œil | 3 cm, 1-2, relance 2 : degats 0.4 + pousse 2 + aveugle 2 1t | Un revers de trompe : tu recules de deux cases, et tu ne vises plus à plus de deux cases pendant un tour.",
         "Cœur coulant | 3 cm, soi, relance 3 : pose nappe croix 1 2t entree : degats 0.3 + brule 0.3 1t | Son cœur s'ouvre, et du chocolat brûlant nappe les cases voisines pour deux tours. Qui y entre prend un coup et Brûle."
       ]
@@ -254,7 +254,7 @@
           "Alors, ce n'est pas un coup de cœur. (Il prend la clé, et il la met dans ta main.) C'est la première fois que je donne quelque chose à quelqu'un qui va s'en servir.",
           "> J'en prendrai soin. {donner cle-d-impulsion}"
         ] },
-      { "faire": "donjon" }
+      { "faire": "donjon", "texte": "Entrer dans le Terrier du Coup de Cœur, garder les mains dans ses poches, et rire en dernier." }
     ],
     "rendue": [
       "(Au milieu de la place, un savarin grand comme une roue de charrette. Le Marabout noue la dernière ficelle. Tout le monde attend, les mains vides.)",
@@ -415,7 +415,7 @@
             "> (Refermer le parasol.)"
           ] }
       ],
-      "gagne": { "titre": "Professeur de non" }
+      "gagne": { "titre": "Prof de non" }
     }
   ],
   "succes": { "liberee": "Un goûter sans ticket", "bestiaire": "Tous vus de face", "cartes": "Regarder sans toucher", "panoplie": "En rester baba", "quetes": "Marabout du compte" }

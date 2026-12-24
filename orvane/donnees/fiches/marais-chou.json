@@ -41,9 +41,9 @@
       "repliques": ["Attends, ne dis rien… C'est un nez !"],
       "sorts": [
         "À tâtons | 3 cm : degats | Il tape dans le noir. Il s'excuse. Il retape.",
-        "« Je te tiens ! » | 3 cm, contact, relance 2 : degats 0.5 + enracine 1t | Il t'attrape par la manche : te voilà Enraciné pendant un tour. On ne marche plus, mais on peut bondir.",
+        "« Je te tiens ! » | 3 cm, contact, relance 2 : degats 0.5 + enracine 1t | Il t'attrape par la manche : état Enraciné pendant un tour. On ne marche plus, mais on peut bondir.",
         "« C'est toi le chat ! » | 3 cm, 1-2, relance 3 : aveugle 1 1t | Il te noue son bandeau sur les yeux : pendant un tour, tu ne vises plus qu'au contact.",
-        "« Tu chauffes ! » | 2 cm, soi, relance 2 : +2 pas 1t | Il t'a entendu respirer : 2 Pas de plus, tout de suite."
+        "« Tu chauffes ! » | 2 cm, soi, relance 2 : +2 pas 1t | Il a entendu ton souffle : 2 Pas de plus, tout de suite."
       ]
     },
     "crapotiron": {
@@ -210,7 +210,7 @@
     },
     "bete-rave-la-nuit": {
       "nom": "Une Bête-Rave", "titre": "ne fait peur à personne, là", "carte": "grande-chou-rave", "dessin": "bete-rave", "quand": "heure 21-5",
-      "accueil": "(Elle danse au milieu du champ, les yeux fermés. Autour d'elle, tous les choux-raves suivent le rythme. Elle ne t'a pas entendu. Personne ne crie.)",
+      "accueil": "(Elle danse au milieu du champ, les yeux fermés. Autour d'elle, tous les choux-raves suivent le rythme. Elle n'a rien entendu. Personne ne crie.)",
       "adieu": "(Danser un peu, au bout du rang. Personne ne regarde.)"
     }
   },
@@ -263,7 +263,7 @@
           "(Il renifle. Il range ses serpettes, la gauche dans la droite. Derrière lui, onze autres navets sortent de terre, avec leurs petites valises.)",
           "> On se tient par les fanes. On y va."
         ] },
-      { "faire": "rapporter braise-d-artichaut x4 a harry-cover",
+      { "faire": "rapporter braise-d-artichaut x4 a harry-cover", "texte": "Prendre quatre Braises d'artichaut aux Artichauts-chauds, et trouer la brume aux Carottes-sont-Cuites. Harry Cover y tient la Clé des Champs. Il tremble.",
         "attend": "Sans feu, on ne voit rien. Avec du feu, on verrait. (Il réfléchit.) Je ne sais pas ce qui est pire.",
         "dit": [
           "Q-qui va là ? (Il tient la clé à deux mains, pour qu'elle ne tinte pas. Il tient ses mains avec ses genoux.)",

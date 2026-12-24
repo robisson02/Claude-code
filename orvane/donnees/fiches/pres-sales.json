@@ -141,7 +141,7 @@
     },
     "gilles-edelaine": {
       "accueil": "(Il tricote en marchant. Le fil part de sa manche et se perd au bout de la rue.) Ne marche pas dessus : c'est mon chemin du retour.",
-      "libere": "Cette nuit, j'ai dormi trois mille mailles d'affilée. Et au réveil… maille à l'envers… mon toit avait encore grandi.",
+      "libere": "Cette nuit, j'ai dormi trois mille mailles d'affilée. Et au réveil… maille à l'envers… ma couverture avait une cheminée.",
       "bavardages": [
         ["Pourquoi tricoter des toits ?", ["Une maison, ça grandit. Un enfant, une grand-mère, un poêle… et hop, la cheminée dépasse des manches.", "> Et que fais-tu ?", "Je défais un rang, et je rallonge. Essaie donc avec des tuiles."]],
         ["Et quand il pleut ?", "La laine rétrécit. L'automne dernier, toute la rue sortait à quatre pattes."]
@@ -240,7 +240,7 @@
       },
       {
         "faire": "rapporter clochette-perdue x3 a panurge",
-        "texte": "Un mouton qui parle, et une clochette de boutique… Panurge les reconnaît toutes à l'oreille, mais il en manque trois. On les a mises, comme tout le reste, sur le dos des Boucs-émissaires.",
+        "texte": "Une clochette de boutique ? Au Pré-Ambule, Panurge les reconnaît toutes à l'oreille. Lui rapporter les trois qui manquent : on les a mises, comme tout le reste, sur le dos des Boucs-émissaires.",
         "attend": "Il m'en faut trois. (Il lève trois doigts. Cent vingt moutons regardent leurs sabots, bien embêtés. Le cent vingt et unième y arrive très bien.)",
         "dit": [
           "Merci. Attends, je m'approche. (Cent vingt et un moutons s'approchent.) … Pas tous. (Ils reculent. Toi aussi.)",

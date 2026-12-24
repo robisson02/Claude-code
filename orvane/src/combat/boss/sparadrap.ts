@@ -46,7 +46,7 @@ function montrer(ctx: ContexteBoss): void {
   }
   const pris = adherents(ctx)[0];
   actions.consigne(
-    pris ? seul ? 'Te voilà Adhérent ! Arrache au moins une bande avant la prochaine manche, ou il tire d\'un coup sec.' : pris.nom + ' est Adhérent ! Décolle-le avant la prochaine manche, ou le Sparadrap tire d\'un coup sec.'
+    pris ? seul ? 'Carte d\'Adhérent ! Arrache au moins une bande avant la prochaine manche, ou il tire d\'un coup sec.' : pris.nom + ' a sa carte d\'Adhérent ! Décolle ses bandes avant la prochaine manche, ou le Sparadrap tire d\'un coup sec.'
       : etat.boss!.annonces.some(a => a.id === 'tempete') ? 'Tempête de sablé à la prochaine manche : passe de l\'autre côté du Sparadrap.'
         : m.deballe ? 'Il part en lambeaux : frappe fort, et garde moins de trois bandes sur toi.' : 'Chaque coup te colle une bande. À trois, tu ne peux plus t\'éloigner : arrache-les avant.');
 }
@@ -60,7 +60,7 @@ function coller(ctx: ContexteBoss, a: Combattant): void {
   if (n === bandes(ctx, a.id)) return;
   m.bandes[a.id] = n;
   if (n === TROIS) defi(ctx, 'aucun-adherent', false);
-  ctx.actions.effet('bande-colle', { de: ctx.boss.case!, vers: [a.case!], texte: n === TROIS ? 'Adhérent !' : 'Et une bande !' });
+  ctx.actions.effet('bande-colle', { de: ctx.boss.case!, vers: [a.case!], texte: n === TROIS ? 'Carte d\'Adhérent !' : 'Et une bande !' });
   montrer(ctx);
 }
 /** Lui laisse `reste` bandes ; sous trois, plus d'élastique ni de coup sec. */

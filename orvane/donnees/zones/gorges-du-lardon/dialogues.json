@@ -59,7 +59,7 @@
       },
       {
         "id": "dit-5",
-        "texte": "Dis, je ne suis pas un peu plus long qu'avant ? … Bon, je file à la Grande Savarine. Il paraît que c'est plat. Et cette fois, c'est juré : je n'achète RIEN.",
+        "texte": "Dis, je ne suis pas un peu plus long qu'avant ? … Bon, je file à la Grande Savarine. Le petit train m'a rendu ma boîte à outils : j'ai TOUT. Et cette fois, c'est juré : je n'achète RIEN.",
         "reponses": [{ "texte": "Bien sûr." }]
       },
       {
@@ -753,7 +753,7 @@
       },
       {
         "id": "accueil",
-        "texte": "Jean ! Un client ! (Onze personnes se retournent.) … Non, laissez, je m'en occupe.",
+        "texte": "Jean ! Du monde ! (Onze personnes se retournent.) … Non, laissez, je m'en occupe.",
         "reponses": [
           {
             "texte": "Il manque un jambon, à ce crochet.",
@@ -994,7 +994,7 @@
             }
           },
           {
-            "texte": "Voilà 20 Blés. Direction le Baconyon !",
+            "texte": "Voilà 20 Blé. Direction le Baconyon !",
             "actions": [{ "type": "ble", "montant": -20 }, { "type": "voyager", "carte": "gorges-du-lardon.grand-baconyon" }],
             "condition": { "type": "ble", "min": 20 }
           },
@@ -1008,7 +1008,7 @@
         "texte": "Cent sept, cent huit, cent… Tu respires fort. … Un, deux…",
         "reponses": [
           {
-            "texte": "Voilà 20 Blés. Direction le Baconyon !",
+            "texte": "Voilà 20 Blé. Direction le Baconyon !",
             "actions": [{ "type": "ble", "montant": -20 }, { "type": "voyager", "carte": "gorges-du-lardon.grand-baconyon" }],
             "condition": { "type": "ble", "min": 20 }
           },
@@ -1041,7 +1041,7 @@
             }
           },
           {
-            "texte": "Voilà 20 Blés. Direction le Baconyon !",
+            "texte": "Voilà 20 Blé. Direction le Baconyon !",
             "actions": [{ "type": "ble", "montant": -20 }, { "type": "voyager", "carte": "gorges-du-lardon.grand-baconyon" }],
             "condition": { "type": "ble", "min": 20 }
           },
@@ -1074,7 +1074,7 @@
             }
           },
           {
-            "texte": "Voilà 20 Blés. Direction le Baconyon !",
+            "texte": "Voilà 20 Blé. Direction le Baconyon !",
             "actions": [{ "type": "ble", "montant": -20 }, { "type": "voyager", "carte": "gorges-du-lardon.grand-baconyon" }],
             "condition": { "type": "ble", "min": 20 }
           },
@@ -1201,7 +1201,7 @@
       },
       {
         "id": "accueil",
-        "texte": "(Il mâche un cornichon. Il plisse les yeux. C'est le vinaigre.) La Net-Taupe, je l'ai arrêtée trois fois. Trois fois, elle a creusé.",
+        "texte": "(Il mâche un cornichon. Il plisse les yeux. C'est le vinaigre.) La Net-Taupe, je l'ai arrêtée trois fois. Trois fois, elle a filé.",
         "reponses": [
           {
             "texte": "Tu n'es pas de service, au Farce-West ?",

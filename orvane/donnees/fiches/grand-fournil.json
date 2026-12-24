@@ -56,7 +56,7 @@
         "Marcher dessus | 3 cm : degats + si dos : degats 0.4 | Il te passe sur le corps, à vitesse constante. Dans le dos, il fait beaucoup plus mal : il ne s'essuie pas les pieds.",
         "Tapi dans l'ombre | 2 cm, soi, relance 3 : derobe 2t + +2 pas 2t | Il s'aplatit, et on ne le voit plus jusqu'à la fin de son prochain tour. Il gagne 2 Pas. Adosse-toi à quelque chose.",
         "Faire défiler | 3 cm, 2-5 ligne, cible ennemi, relance 2 : degats 0.4 + attire 3 | Il se déroule sous tes pieds, tout droit, et te ramène de 3 cases. En diagonale, il n'y a pas de correspondance.",
-        "Tirer le tapis sous les pieds | 2 cm, contact, relance 3 : degats 0.3 + retire 1 cm + ramolli 1t | Tu tombes assis : 1 CM et 1 Pas de moins à ton prochain tour. Et tout le monde a vu."
+        "Tirer le tapis sous les pieds | 2 cm, contact, relance 3 : degats 0.3 + retire 1 cm + ramolli 1t | Tu tombes sur le derrière : 1 CM et 1 Pas de moins à ton prochain tour. Et tout le monde a vu."
       ]
     },
     "minute-rit": {
@@ -97,7 +97,7 @@
       "salles": [
         "Tes cheveux se lèvent, pour mieux voir. Le Compagnon recoiffe les siens. Ils se relèvent.",
         "Clac : noir. Clac : lumière. Entre les deux, il manque une bouchée à ta tartine. « C'était pour m'occuper », dit le Compagnon.",
-        "Un beau tas de braises. Tu approches les mains : c'est du verre. Derrière, tout près, quelqu'un claque des dents."
+        "Douze mille bougies, des cartons de jour, et un beau tas de braises. Tu approches les mains : c'est du verre. Derrière, tout près, quelqu'un claque des dents."
       ]
     }
   },
@@ -172,7 +172,7 @@
         ["Et le dragon, tu l'as connu ?", [
           "Le soir, on fermait le four, et on soufflait la lampe. Il y avait toujours quelqu'un qui demandait, dans le noir : « Vous revenez ? »",
           "> Et vous reveniez ?",
-          "Toujours. (Il gratte un peu de farine sur sa manche.) Mais on ne le disait pas. On croyait qu'il le savait."
+          "Toujours. Mais on ne le disait pas. Alors, il a cassé les prix, pour que plus rien ne ferme. (Il gratte un peu de farine sur sa manche.) … On croyait qu'il le savait."
         ]]
       ],
       "adieu": "Garde une oreille sur la porte."
@@ -191,7 +191,7 @@
       "bavardages": [
         ["Tu salues tout le monde ?", "La balance : très juste. Le pétrin : un homme profond. (Il s'incline deux fois. Il passe devant le balai sans un regard.) … Nous nous sommes brouillés."]
       ],
-      "adieu": "Très honoré aussi."
+      "adieu": "Tout l'honneur est pour moi."
     },
     "minute-papillon": {
       "accueil": "Minute. (Elle boit une gorgée. Elle la regarde descendre. Autour d'elle, tout le monde court.) … Oui ?",
@@ -199,8 +199,8 @@
       "bavardages": [
         ["Comment arrête-t-on un balancier ?", [
           "On le prend dans ses bras. (Une gorgée.) Au milieu. Par les bouts, il te fait danser.",
-          "> Tout seul ?",
-          "Si tu es venu seul, oui. À deux ou trois, il faut être deux. À quatre, trois. Ensuite, il boude deux manches, et là, tous les coups comptent double."
+          "> En solo ?",
+          "En solo, ça se tente. À deux ou trois, il faut être deux. À quatre, trois. Ensuite, il boude deux manches, et là, tous les coups comptent double."
         ]],
         ["Tu n'as jamais marché en mesure ?", "Une fois. (Une gorgée. Une autre.) J'arrivais toujours avant moi."]
       ],
@@ -299,7 +299,7 @@
     },
     "metrognome-en-retard": {
       "nom": "Le Métrognome", "titre": "en retard", "carte": "mie-temps", "dessin": "metrognome", "quand": "quete chapitre faite",
-      "accueil": "J'ai pris mon temps. (Il l'a posé sur la table, à côté de sa fourchette.) Vu d'ici, il n'est pas si petit.",
+      "accueil": "J'ai pris mon temps. (Il l'a posé sur la table, à côté du petit réveil du Compagnon : ils retardent tous les deux.) Vu d'ici, il n'est pas si petit.",
       "bavardages": [["Tu ne bats plus la mesure ?", "Si. En mangeant. (Il écoute la tablée : ça cause, ça tinte, ça rit à contretemps.) Personne n'est ensemble. … C'est très joli."]],
       "adieu": "Prends-en encore un peu."
     },
@@ -308,13 +308,13 @@
       "accueil": "Bzzt.",
       "bavardages": [
         ["Quelle heure est-il ?", "(Il s'éclaire, juste assez. Il est encore tôt. Il reste allumé un peu plus longtemps que nécessaire, au cas où tu aurais une autre question.)"],
-        ["Tu as froid ?", "Bzzt ? (Il regarde le four. Le mur est tiède, de ce côté-là. On a dû le poser ici exprès.) … Bzzt."]
+        ["Tu as froid ?", "Bzzt ? (Il regarde le four. Le mur est tiède, de ce côté-là. On a dû le poser ici exprès. Dans les braises, un vieux contrat signé en zigzag finit de brûler.) … Bzzt."]
       ],
       "adieu": "On revient demain."
     },
     "grande-tablee": {
       "nom": "La grande tablée", "titre": "il en vient encore", "carte": "mie-temps", "dessin": "causse-toujours", "quand": "quete chapitre faite",
-      "accueil": "(Causse-Toujours raconte. Rob Dechambre ressert. Croquette-Mort rit, et ce n'est pas le jour. Une vache recoiffe un veau.) Assieds-toi, j'en étais au cousin de l'âne…",
+      "accueil": "(Rob Dechambre ressert. Croquette-Mort rit, et ce n'est pas le jour. Une vache recoiffe un veau. Judas Bricot te souffle : « Prends l'air surpris. ») Assieds-toi, j'en étais au cousin de l'âne…",
       "adieu": "Et ensuite ?"
     }
   },
@@ -325,7 +325,7 @@
       "> (Toquer, tout doucement.)",
       "Entrez ! … Ah non, c'est moi. (Il est si sec que ça résonne.) Ici, on pétrit, on enfourne, on défourne, en cadence. Et regarde ce qui sort. (Sous un torchon, une boule blanche, toute crue.)",
       "> Les fours sont pourtant allumés.",
-      "C'est l'ampoule. Quelqu'un a pris le feu, et il a laissé la lumière. Le vrai four est tout en bas. Le premier. J'y étais. (Il montre un grand bol.) Trempe-moi, je te raconte.",
+      "C'est l'ampoule. Un dragon, l'Élé-Clair, a pris le feu, et il a laissé la lumière. Le vrai four est tout en bas. Le premier. J'y étais. (Il montre un grand bol.) Trempe-moi, je te raconte.",
       "> (Le tremper. Jusqu'aux genoux.)",
       "Aaah. (Il ramollit.) Au début, il y avait quelqu'un, et de la farine. Il a fait un pain. Beaucoup trop gros pour lui. Alors, il a ouvert la porte, il a crié deux mots, et tout le monde est venu.",
       "> Qui ça, tout le monde ?",
@@ -368,10 +368,10 @@
           "Je file… (Il lève un doigt. Il regarde au nord. Il regarde au sud. Il baisse le doigt.) Tiens. Nulle part. C'est ici.",
           "> (L'aider à chercher ses sabots.)"
         ] },
-      { "faire": "parler minute-papillon", "texte": "Au Pas-Cadencé, demander à Minute-Papillon la Clé à remonter le temps. Elle n'est pas pressée. C'est même tout son métier.",
+      { "faire": "parler minute-papillon", "texte": "Au Pas-Cadencé, demander à Minute-Papillon de quoi entrer chez le Métrognome : la Clé à remonter le temps. Elle, elle n'est pas pressée.",
         "dit": [
           "(Tic : tu avances. Tac : tu avances encore. Devant la grande porte, une dame tient une tasse, et ne bouge pas du tout.) Minute.",
-          "> Je suis pressé ! Il me faut la clé !",
+          "> Je n'ai pas une minute ! Vite, la clé !",
           "C'est ce qu'il dit aussi. (Elle souffle sur sa tasse.) Il n'a jamais été en retard, tu sais. Pas une fois. Alors, on ne l'a jamais attendu. (Une gorgée.) C'est triste, quelqu'un qu'on n'a jamais attendu.",
           ">! (Attendre, en tapant du pied.) | (Tic, fait le sol. Tac, fait ton pied.) Celui-là, il te l'a déjà pris. | (Regarder ton pied. Lui parler.)",
           "> (S'asseoir à côté d'elle.)",
@@ -395,10 +395,10 @@
           "« À CÔTÉ ! » (Il essaie. Il regarde tes sabots, il règle son pas sur le tien. Gauche. Droite.) « Oh, c'est bien, ici. On voit la même chose. »",
           "> (Descendre. À deux de front, ça passe juste.) {donner cle-de-contact}"
         ] },
-      { "faire": "donjon nid-d-orage", "texte": "Descendre au Nid d'Orage. Faire sauter les relais, reprendre l'Éclair à l'Élé-Clair, le rendre au foyer, et rallumer le premier four du monde. Quelqu'un a faim, là-haut." }
+      { "faire": "donjon nid-d-orage", "texte": "Descendre au Nid d'Orage. Faire sauter les relais, reprendre l'Éclair à l'Élé-Clair, le rendre au premier four du monde, et souffler. Tout doucement, comme au Bayou. Quelqu'un a faim, là-haut." }
     ],
     "rendue": [
-      "(Le premier four ronronne, comme un très gros chat. Devant, le Compagnon tient la pelle à deux mains. Dessus, un pain énorme, un peu de travers. Il craque. Tout le monde se tait, pour l'entendre.)",
+      "(Tout en bas, le premier four ronronne, comme un très gros chat. Le Compagnon en remonte, la pelle à deux mains. Dessus, un pain énorme, un peu de travers. Il craque. On se tait, pour l'entendre.)",
       "> Il est beaucoup trop gros pour nous.",
       "Comme le premier. (Mathusalevain pose la main dessus. Sa croûte à lui se fend, juste au coin : il sourit.) Alors, on ouvre la porte. Et on crie deux mots. … Mais lesquels ?",
       "> À TABLE !",
@@ -408,9 +408,9 @@
       "> Entre. On t'attendait.",
       "(Le Compagnon coupe la première tartine. Il te la donne. Toi, tu vas la porter au bout du banc, à Mère Fournil. Elle est debout. Elle est toujours debout.)",
       "> Assieds-toi. Mange.",
-      "(Elle s'assied. Elle mange. Tout le banc attend. On lui donne la deuxième : c'est là qu'elle parle.) … Il manque du sel. (Le Compagnon vide ses poches. « ATCHOUM ! » Il y en a pour tout le monde.)",
+      "(Elle s'assied. Elle mange. Tout le banc attend la deuxième.) … À point. (Elle regarde le Compagnon, pas le pain.) Il manque du sel. (Il vide ses poches. « ATCHOUM ! » Il y en a pour tout le monde.)",
       "> (Servir les autres. Te servir en dernier.)",
-      "(Ting. Sous ta dent, une couronne de porcelaine, grosse comme un grain.) La Fève de la Couronne ! Elle attendait quelqu'un qui appelle les autres avant de se servir.",
+      "(Ting. Sous ta dent, une couronne de porcelaine, grosse comme un grain : tu la croyais dans ta poche.) La Fève de la Couronne ! Elle attendait quelqu'un qui appelle les autres avant de se servir.",
       "> (La poser au milieu de la table.)",
       "(Le Compagnon du Tour, la bouche pleine, les pieds qui se balancent.) « Dis… On a gagné, alors ? »",
       "> Je ne sais pas. On dîne.",
@@ -469,7 +469,7 @@
         "> Je vais voir au bout du câble.",
         "> Je préfère les oranges."
       ],
-      "tot": "Pas cette année. (Il coche quelque chose sur sa liste.) Mais tu es bien noté.",
+      "tot": "Pas cette année. (Il coche quelque chose sur sa liste.) Mais tu as une bonne note.",
       "encours": "Ne marche pas sur les étincelles. (Il réfléchit.) Si tu marches dessus, tu le sauras.",
       "etapes": [
         { "faire": "parler multiprise", "texte": "Au Courant-qui-Passe, suivre le câble jusqu'au bout, sans marcher sur une seule étincelle. Débrancher ce que tu trouves. Bien lire les étiquettes.",
@@ -520,7 +520,7 @@
             "Non.",
             "> Je n'ai encore rien dit.",
             "C'est non quand même. (Elle croise les bras.) Je suis réfractaire. On l'est tous, dans la famille. Mon grand-père a dit non à la chaleur pendant six cents ans. Ça a fait un four.",
-            ">! C'est un très beau discours. | Non. | (Le contraire m'aurait étonné.)",
+            ">! C'est un très beau discours. | Non. | (Le contraire aurait été étonnant.)",
             ">! S'il te plaît. | (Elle hésite. Personne ne dit « s'il te plaît » à une brique.) … Non. | (On n'est pas passé loin.)",
             "> Tu as raison. N'y va surtout pas.",
             "(Elle décroise un bras.) Pardon ? Et POURQUOI je n'irais pas ?",

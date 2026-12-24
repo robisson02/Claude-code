@@ -2,7 +2,7 @@
 // Une seule fiche par boss, deux usages : les essais de combat la montent seule (monterBossSeul), la zone la reprend (reunirBoss).
 import { join } from 'node:path';
 import type { BossDef, MonstreDef } from '../../src/types/contenu';
-import { adversaires, bossDe, donjonsDe, type BossCasting, type Casting } from '../lib/casting';
+import { adversaires, bossDe, donjonsDe, tousLesBossDe, type BossCasting, type Casting } from '../lib/casting';
 import { lireCastings, lireDossier } from '../lib/fichiers';
 import { RACINE } from '../lib/json';
 import { slug, type Forme } from '../validation/forme';
@@ -18,14 +18,14 @@ export const lireFichesBoss = (): Record<string, unknown> => Object.fromEntries(
 /** Le boss, ses invités, et des doublures sans caractère pour les monstres de la zone (rôle, taille et élément du casting) tant que leur fiche n'existe pas. */
 export function monterBossSeul(id: string, brut: unknown, castings: Casting[], sbires: MonstreDef[], mecaniques: string[] = []): BossSeul {
   const carnet = new Carnet(`docs/boss/${id}.json`), rien: BossSeul = { boss: null, monstres: [], carnet };
-  const k = castings.find(c => bossDe(c).some(b => b.id === id)), f = brut as FicheBossSeule;
+  const k = castings.find(c => tousLesBossDe(c).some(b => b.id === id)), f = brut as FicheBossSeule;
   if (brut instanceof Error) { carnet.faute('', `illisible : ${brut.message}`); return rien; }
   if (!k) { carnet.faute('', `aucun boss « ${id} » dans docs/casting/`); return rien; }
   if (!f?.boss) { carnet.faute('boss', 'la section « boss » manque', 'Écris { "boss": { … }, "invites": { … } }.'); return rien; }
   (BOSS as Forme)(f.boss, 'boss', (_, c, m, x) => carnet.faute(c, m, x));
   if (carnet.fautes.length) return rien;
-  const rang = bossDe(k).findIndex(b => b.id === id), b = bossDe(k)[rang]!, [n0, n1] = k.niveaux ?? [1, 200], n = rang < bossDe(k).length - 1 ? Math.max(n0, n1 - 4) : n1;
-  const dessins = [...(k.monstres ?? []).map(m => m.id), ...bossDe(k).map(x => x.id), ...(k.invites ?? []).map(i => i.id)], options = { zone: k.zone, niveaux: [n0, n1] as [number, number], dessins, butin: [] };
+  const secret = k.bossSecret?.id === id ? k.bossSecret : null, rang = bossDe(k).findIndex(b => b.id === id), b = secret ?? bossDe(k)[rang]!, [n0, n1] = k.niveaux ?? [1, 200], n = secret?.niveau ?? (rang < bossDe(k).length - 1 ? Math.max(n0, n1 - 4) : n1);
+  const dessins = [...(k.monstres ?? []).map(m => m.id), ...tousLesBossDe(k).map(x => x.id), ...(k.invites ?? []).map(i => i.id)], options = { zone: k.zone, niveaux: [n0, n1] as [number, number], dessins, butin: [] };
   const monstres: MonstreDef[] = [];
   for (const m of adversaires(k)) {
     const loin = m.role === 'tireur' || m.role === 'controleur' || m.role === 'soigneur', x = monterMonstre(creatureDuCasting(m), { texte: 'Doublure.', sorts: [loin ? 'Coup de loin | 3 cm, 1-5 : degats' : 'Coup de près | 3 cm : degats'] }, `doublure.${m.id}`, options, carnet);
@@ -39,7 +39,7 @@ export function monterBossSeul(id: string, brut: unknown, castings: Casting[], s
   }
   for (const i of Object.keys(f.invites ?? {})) if (!(k.invites ?? []).some(x => x.id === i)) carnet.faute(`invites.${i}`, `« ${i} » n'est pas un invité de ${k.zone}`, `Invités : ${(k.invites ?? []).map(x => x.id).join(', ') || 'aucun'}.`);
   const boss = monterBoss(b, f.boss, 'boss', {
-    ...options, niveaux: k.niveaux ? [n, n] : [1, 200], defis: donjonsDe(k)[rang]?.defis ?? [], gardesPossibles: new Map([...monstres, ...sbires].map(m => [m.id, m])),
+    ...options, secret: !!secret, niveaux: secret || k.niveaux ? [n, n] : [1, 200], defis: secret?.defis ?? donjonsDe(k)[rang]?.defis ?? [], gardesPossibles: new Map([...monstres, ...sbires].map(m => [m.id, m])),
     gardesParDefaut: [], mecaniques
   }, carnet);
   return { boss, monstres, carnet };

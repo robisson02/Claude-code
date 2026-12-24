@@ -305,6 +305,21 @@ describe('boss et donjon', () => {
     expect(r.succes.map(s => s.id)).toContain('s-defi');
   });
 
+  it('compte aussi les défis d\'un boss sans donjon, et ne les annonce qu\'une fois', () => {
+    const seul = () => gagner(compte, { pret: [combat.instancierMonstre(D.boss('meunier'), 8, 'meunier-1', { victuailles: 0.01, degats: 0.01 })], contexte: { boss: 'meunier' } }).r;
+    expect(seul().victoire).toBe(true);
+    expect(compte.compteurs).toMatchObject({ 'defi:meunier:rapide': 1, 'defi:meunier:debout': 1, 'defi:meunier:solo': 1 });
+    expect(compte.compteurs['defi:meunier:secret']).toBeUndefined();
+    expect(compte.monde.donjonsFinis).toEqual({});
+    expect(compte.monde.zonesLiberees).toEqual({});
+    const dits = messages().filter(t => t.startsWith('Défi réussi')).length, comptes = compte.compteurs.defis;
+    expect(dits).toBe(comptes);
+    seul();
+    expect(compte.compteurs['defi:meunier:rapide']).toBe(2);
+    expect(messages().filter(t => t.startsWith('Défi réussi'))).toHaveLength(dits);
+    expect(compte.compteurs.defis).toBe(comptes);
+  });
+
   it('le Service du soir rapporte plus d\'expérience et de Blé', () => {
     auBoss();
     const { etat, r } = auBoss({ graine: 9 }, 2), x = E(etat).resultat!.addition;

@@ -138,7 +138,7 @@
       "adieu": "Bon appétit, Professeur."
     },
     "jean-bonneau": {
-      "accueil": "Jean ! Un client ! (Onze personnes se retournent.) … Non, laissez, je m'en occupe.",
+      "accueil": "Jean ! Du monde ! (Onze personnes se retournent.) … Non, laissez, je m'en occupe.",
       "libere": "On a retrouvé le balcon ! C'est Jean qui le tient, pendant que Jean cloue. Et Jean surveille Jean. On s'en sort très bien.",
       "bavardages": [["Vous vous appelez tous Jean ?", ["Tous ! Mon père, Jean. Son père, Jean. Pour broder les tabliers, on gagne un temps fou.", "> Et ta fille ?", "Ah non, elle, c'est Jeanne. On a voulu un peu d'originalité."]]],
       "adieu": "Au revoir, Jean. Et Jean. Et Jean."
@@ -160,11 +160,11 @@
         ["Combien de tranches, en tout ?", ["Cent vingt. Attends, je vérifie. Un, deux, trois… Tu as quel âge ?", "> Pourquoi ?", "Pour rien, j'aime bavarder. … Zut. J'en étais où ?"]],
         ["Pourquoi pas à midi ?", "À midi, le soleil descend jusqu'ici. Le gras fond, et le pont mollit. On passe quand même. Mais on passe au travers."]
       ],
-      "voyages": ["grand-baconyon : Voilà 20 Blés. Direction le Baconyon ! {ble -20}"],
+      "voyages": ["grand-baconyon : Voilà 20 Blé. Direction le Baconyon ! {ble -20}"],
       "adieu": "Tu en étais à cent treize."
     },
     "andy-ouillette": {
-      "accueil": "(Il mâche un cornichon. Il plisse les yeux. C'est le vinaigre.) La Net-Taupe, je l'ai arrêtée trois fois. Trois fois, elle a creusé.",
+      "accueil": "(Il mâche un cornichon. Il plisse les yeux. C'est le vinaigre.) La Net-Taupe, je l'ai arrêtée trois fois. Trois fois, elle a filé.",
       "libere": "C'est calme. (Il écoute.) C'est trop calme. (Il écoute encore.) … Non. En fait, c'est très bien.",
       "bavardages": [
         ["Comment arrête-t-on une taupe ?", "Là où ça tremble, elle sort. Alors, mets-toi dessus, bien d'aplomb. Elle se cogne, elle voit des étoiles, et tu as un tour pour lui parler du pays."],
@@ -208,7 +208,7 @@
     "tot": "Je la date. (Il te regarde de profil.) Toi, c'est encore tout frais. Reviens avec quelques couches de plus.",
     "encours": "(Il compare deux cailloux, à la loupe, puis à la dent.) Rien de neuf. C'est le métier qui veut ça.",
     "etapes": [
-      { "faire": "rapporter tranche-de-falaise x3 a professeur-couenne",
+      { "faire": "rapporter tranche-de-falaise x3 a professeur-couenne", "texte": "Au Grand Baconyon, reprendre aux Boudins-Constrictors trois tranches de falaise. Elles sont rangées sous terre, par ordre de taille.",
         "dit": [
           "(Il les goûte une par une, les yeux fermés.) L'an mil. Le seizième. Mon mardi ! Où étaient-elles ?",
           "> Sous terre. Rangées par ordre de taille.",
@@ -229,7 +229,7 @@
           "> Bonk ?",
           "La Taupe s'est cognée ! Elle a demandé pardon, et elle est repartie en zigzag.",
           "> (Poser une planche, et l'aider à se relever.)",
-          "Dis, je ne suis pas un peu plus long qu'avant ? … Bon, je file à la Grande Savarine. Il paraît que c'est plat. Et cette fois, c'est juré : je n'achète RIEN.",
+          "Dis, je ne suis pas un peu plus long qu'avant ? … Bon, je file à la Grande Savarine. Le petit train m'a rendu ma boîte à outils : j'ai TOUT. Et cette fois, c'est juré : je n'achète RIEN.",
           "> Bien sûr."
         ] },
       { "faire": "parler taupiniere",
@@ -411,7 +411,7 @@
             "> (Regarder le soleil se coucher.)"
           ] }
       ],
-      "gagne": { "titre": "Adjoint du chairif" }
+      "gagne": { "titre": "Étoile du chairif" }
     }
   ],
   "succes": { "liberee": "Que ça dépasse !", "bestiaire": "L'assiette de charcuterie", "cartes": "À gorges déployées", "panoplie": "Le lard et la manière", "quetes": "Tout un lard de vivre" }

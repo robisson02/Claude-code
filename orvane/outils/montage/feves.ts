@@ -10,7 +10,7 @@ const FEVES: Record<string, Feve> = {
   'purenees': { id: 'feve-du-terroir', nom: 'Fève du Terroir', couleurs: ['#7A9A3A', '#EADFB8'], parts: { T: 3, victuailles: 2, rideau: 1 }, texte: 'Une motte de terre vernie. Enterrée par mégarde, elle a donné un jardin ; depuis, on la range en hauteur.' },
   'bayou-baisse': { id: 'feve-du-souffle', nom: 'Fève du Soufflé', couleurs: ['#BFD9E6', '#F7FBFF'], parts: { S: 3, ouverture: 1 }, fixes: { pas: 1 }, texte: 'Un nuage de porcelaine. Ne claque pas la porte : il retombe.' },
   'patacombes': { id: 'feve-de-l-eclair', nom: 'Fève de l\'Éclair', couleurs: ['#F2C230', '#FFF6D0'], parts: { C: 3, coupDeMaitre: 1 }, fixes: { cm: 1 }, texte: 'Un éclair qui ne fond pas et ne se mange pas. Trois gourmands ont vérifié, trois dents s\'en souviennent.' },
-  'grand-fournil': { id: 'feve-de-la-couronne', nom: 'Fève de la Couronne', couleurs: ['#E8B93A', '#C0392B', '#FFF3C4'], parts: { toutes: 3, victuailles: 1, levure: 1 }, fixes: { cm: 1, pas: 1 }, boss: 'ele-clair', texte: 'La toute première fève, de la toute première galette. Celui qui la trouve est roi pour la journée, et fait la vaisselle.' }
+  'grand-fournil': { id: 'feve-de-la-couronne', nom: 'Fève de la Couronne', couleurs: ['#E8B93A', '#C0392B', '#FFF3C4'], parts: { toutes: 3, victuailles: 1, levure: 1 }, fixes: { cm: 1, pas: 1 }, boss: 'ele-clair', texte: 'La toute première fève, de la toute première galette. Qui la trouve porte la couronne pour la journée, et fait la vaisselle.' }
 };
 
 export function feveDe(zone: string, niveau: number): { objet: ObjetDef; boss?: string } | null {

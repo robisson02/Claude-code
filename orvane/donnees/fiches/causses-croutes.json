@@ -126,7 +126,7 @@
   "pnj": {
     "causse-toujours": {
       "accueil": "Assieds-toi, j'en ai pour deux minutes. C'était l'hiver. Ou l'été. Enfin, il faisait un temps, et mon chien, qui s'appelait Brebis, à cause d'un malentendu…",
-      "libere": "Plus de lézard ! Il n'y a plus de lézard ! Je te l'ai dit hier ? C'est encore vrai. Et l'âne a épousé la barrière. Attends, j'y viens…",
+      "libere": "Plus de lézard ! Il n'y a plus de lézard ! Je te l'ai dit hier ? C'est encore vrai. Et la barrière a eu un petit portillon. Attends, j'y viens…",
       "bavardages": [["Qui t'a dit « cause toujours » ?", ["Mon maître d'école, la première semaine. J'ai trouvé le conseil excellent.", "> Et lui ?", "Il a pris sa retraite. La deuxième semaine."]]],
       "adieu": "(Partir sur la pointe des pieds.)"
     },
@@ -191,6 +191,7 @@
       "Parties une par une, au Plateau-Repas, derrière une étiquette qui remuait au bout d'une queue. Moi, je dis : il y a un lézard. Donc, l'âne…",
       "> Je vais chercher tes brebis !", "> Finis d'abord l'histoire de l'âne."
     ],
+    "tot": "Pas encore. C'est une longue histoire, et tu n'as pas fini de grandir. Mon oncle, lui…",
     "encours": "Où en étais-je ? Ah oui. L'âne regarde la barrière, la barrière regarde ailleurs, et… Dis, tu ne devais pas t'occuper d'un lézard, toi ?",
     "etapes": [
       { "faire": "tuer brebis-cuit x3" },
@@ -202,6 +203,7 @@
           "> (Suivre la fourchette.)"
         ] },
       { "faire": "parler compagnon-du-tour",
+        "texte": "Au Gîte et le Couvert, un muret tout neuf parle tout seul. Faire sortir la voix : elle a vu passer le lézard.",
         "dit": [
           "(Un beau muret tout rond, sans une faute. Une voix sort du milieu.) J'ai presque fini ! Il ne me manque que la sortie.",
           "> Qui t'a appris ?",
@@ -221,7 +223,7 @@
       "> (Croquer, tout doucement.)",
       "(Quelque chose tinte contre ta dent : une petite flamme de porcelaine.) La Fève de la Flambée ! Elle attendait quelqu'un qui écoute une histoire jusqu'au bout.",
       "> C'est fini, alors ?",
-      "C'est fini. (Il a l'air tout étonné.) C'est la première que je finis. Ça fait drôle. Ça fait… du silence.",
+      "L'âne a épousé la barrière. Fin. (Il a l'air tout étonné.) C'est la première que je finis. Ça fait… du silence.",
       "> Et ensuite ?"
     ]
   },

@@ -44,7 +44,7 @@
       },
       {
         "id": "dit-2",
-        "texte": "(Un petit Œuf-en-neige est monté derrière toi. Il a une carte autour du cou.) « Ça rapporte combien, ça ? »",
+        "texte": "(Un petit Œuf-en-neige est monté derrière toi. Il a un hibou violet sur le front.) « Ça rapporte combien, ça ? »",
         "reponses": [{ "texte": "Rien du tout.", "vers": "dit-3" }]
       },
       {
@@ -157,7 +157,7 @@
       },
       {
         "id": "dit-3",
-        "texte": "Et puis, à huit heures, Flo a ouvert sa fenêtre. Écoute. (Au loin :) « Bonjour mon petit. Beau temps, pour de la crème. » (Il tend l'oreille. Pas de « clac ».) … Elle l'a dit pour RIEN.",
+        "texte": "Et puis, à huit heures, Flo a ouvert sa fenêtre. Écoute. (Au loin :) « Bonjour mon poussin. Beau temps, pour de la crème. » (Il tend l'oreille. Pas de « clac ».) … Elle l'a dit pour RIEN.",
         "reponses": [{ "texte": "C'est plus joli comme ça.", "vers": "dit-4" }]
       },
       {
@@ -259,7 +259,7 @@
     "noeuds": [
       {
         "id": "dit",
-        "texte": "Oh, mon petit ! (Elle la pèse, elle la renifle, elle y goûte.) De la PREMIÈRE qualité. (Les aiguilles partent toutes seules. Il neige des cagoules bleues.)",
+        "texte": "Oh, mon poussin ! (Elle la pèse, elle la renifle, elle y goûte.) De la PREMIÈRE qualité. (Les aiguilles partent toutes seules. Il neige des cagoules bleues.)",
         "reponses": [{ "texte": "Il y en a bien quarante et une ?", "vers": "dit-2" }]
       },
       {
@@ -269,12 +269,12 @@
       },
       {
         "id": "dit-3",
-        "texte": "Tous les soirs, à sept heures. Dans un BOL. Et tu lui diras d'entrer par la porte, mon petit. On n'est pas des pirates.",
+        "texte": "Tous les soirs, à sept heures. Dans un BOL. Et tu lui diras d'entrer par la porte, mon poussin. On n'est pas des pirates.",
         "reponses": [{ "texte": "Lui, si. Un peu.", "actions": [{ "type": "terminer-quete", "quete": "au-lait-et-a-la-barbe" }] }]
       },
       {
         "id": "attend",
-        "texte": "Et la laine, mon petit ? Enfin… la barbe ?",
+        "texte": "Et la laine, mon poussin ? Enfin… la barbe ?",
         "reponses": [
           { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "iles-flottantes.etal" }] },
           { "texte": "Je m'en occupe." }
@@ -360,7 +360,7 @@
       },
       {
         "id": "dit-3",
-        "texte": "Où vous allez. Moi, mes neveux, je leur dis toujours où on va. (Elle remet le bonnet bien droit.) Ils râlent quand même, mon petit. Mais ils râlent rassurés.",
+        "texte": "Où vous allez. Moi, mes neveux, je leur dis toujours où on va. (Elle remet le bonnet bien droit.) Ils râlent quand même, mon poussin. Mais ils râlent rassurés.",
         "reponses": [
           {
             "texte": "(À l'œuf :) On va voir la mer d'en haut.",
@@ -835,12 +835,12 @@
     "noeuds": [
       {
         "id": "offre",
-        "texte": "Tous les soirs, mon petit ! À la nuit, le vieux capitaine Barbe-à-Papa passe par la fenêtre, et il trempe sa barbe. Après, le lait est tout bleu.",
+        "texte": "Tous les soirs, mon poussin ! À la nuit, le vieux capitaine Barbe-à-Papa passe par la fenêtre, et il trempe sa barbe. Après, le lait est tout bleu.",
         "reponses": [{ "texte": "Et ça te fâche ?", "vers": "offre-2" }]
       },
       {
         "id": "offre-2",
-        "texte": "Ça me donne des idées. J'ai quarante et un neveux, et pas une cagoule. (Elle te regarde par-dessus ses lunettes.) Or cette barbe, mon petit… c'est de la PREMIÈRE qualité.",
+        "texte": "Ça me donne des idées. J'ai quarante et un neveux, et pas une cagoule. (Elle te regarde par-dessus ses lunettes.) Or cette barbe, mon poussin… c'est de la PREMIÈRE qualité.",
         "reponses": [
           {
             "texte": "Je vais lui en demander un bout.",
@@ -851,12 +851,12 @@
       },
       {
         "id": "trop-tot",
-        "texte": "Ne t'occupe pas du seau, mon petit. Mange d'abord. (Elle te tend une meringue. Puis une autre.) On en reparlera quand tu auras grandi. (Au niveau 113.)",
+        "texte": "Ne t'occupe pas du seau, mon poussin. Mange d'abord. (Elle te tend une meringue. Puis une autre.) On en reparlera quand tu auras grandi. (Au niveau 113.)",
         "reponses": [{ "texte": "Je file." }]
       },
       {
         "id": "bavardage-1",
-        "texte": "Au début, de deux neveux. Et puis ils ont ramené des copains, mon petit. Et les copains ont ramené des copains.",
+        "texte": "Au début, de deux neveux. Et puis ils ont ramené des copains, mon poussin. Et les copains ont ramené des copains.",
         "reponses": [{ "texte": "Et la chouette ? Elle a une tante ?", "vers": "bavardage-1-2" }]
       },
       {
@@ -897,7 +897,7 @@
       },
       {
         "id": "encours",
-        "texte": "(Elle compte des mailles.) Quarante et une petites têtes, mon petit. Et il y en a qui ont de GRANDES oreilles.",
+        "texte": "(Elle compte des mailles.) Quarante et une petites têtes, mon poussin. Et il y en a qui ont de GRANDES oreilles.",
         "reponses": [
           { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "iles-flottantes.etal" }] },
           { "texte": "Tu es la tante de qui ?", "vers": "bavardage-1" },
@@ -906,7 +906,7 @@
       },
       {
         "id": "libere",
-        "texte": "Bonjour mon petit. Beau temps, pour de la crème. (Pas de « clac ». Elle te glisse une meringue dans la poche.) Celui-là, il est pour toi.",
+        "texte": "Bonjour mon poussin. Beau temps, pour de la crème. (Pas de « clac ». Elle te glisse une meringue dans la poche.) Ce bonjour-là, il est pour toi.",
         "reponses": [
           {
             "texte": "Il manque du lait, dans ce seau.",
@@ -937,7 +937,7 @@
       },
       {
         "id": "accueil",
-        "texte": "Bonjour mon petit. Beau temps, pour de la crème. (Clac. Un hibou violet apparaît sur sa carte. Elle te fait signe d'approcher.) … Je ne peux rien dire d'autre. Je perdrais mon point.",
+        "texte": "Bonjour mon poussin. Beau temps, pour de la crème. (Clac. Un hibou violet apparaît sur son front. Elle te fait signe d'approcher.) … Je ne peux rien dire d'autre. Je perdrais mon point.",
         "reponses": [
           {
             "texte": "Il manque du lait, dans ce seau.",
@@ -1332,7 +1332,7 @@
       },
       {
         "id": "accueil",
-        "texte": "(Deux cent douze marches, en pruneaux. En haut, une lampe. On ne l'allume plus : ça ne rapporte aucun point.)",
+        "texte": "(Deux cent douze marches, en pruneaux. En haut, une lampe. Personne ne monte plus : ça ne rapporte aucun point.)",
         "reponses": [{ "texte": "(Refermer sans claquer.)" }]
       }
     ]
@@ -1386,7 +1386,7 @@
       },
       {
         "id": "bavardage-2-2",
-        "texte": "Elle a dit : « Ressers-toi, mon petit. »",
+        "texte": "Elle a dit : « Ressers-toi, mon poussin. »",
         "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Regarder passer le nuage.)" }]
       },
       {

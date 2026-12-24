@@ -74,7 +74,7 @@
 
   "donjon": {
     "texte": "Une grande boîte. Par le trou, on voit une boîte. Par le trou de la boîte… Bon. Ça sent le carton, et, tout au fond, un peu le beurre.",
-    "titre": "Grand Déballeur",
+    "titre": "Déballe tout",
     "salles": [
       "C'est écrit « HAUT » sur les quatre murs, sur le sol et sur le plafond. Quelqu'un avait très peur de se tromper.",
       "Du polystyrène jusqu'aux genoux. Tu avances en faisant « crouic ». Eux aussi. Au moins, on s'entend venir.",
@@ -115,7 +115,7 @@
     "huitieme-couche": "On croyait qu'il y en avait sept. Elle aussi.",
     "prune-majoree": "Si tu ne la cueilles pas sous quinze jours, elle triple.",
     "zinc-de-comptoir": "On s'y accoude, et on a tout de suite un avis sur tout.",
-    "planche-de-salut": "Elle t'a sauvé une fois. Elle en parle à toutes les autres planches.",
+    "planche-de-salut": "Elle t'a sauvé la vie une fois. Elle en parle à toutes les autres planches.",
     "cle-en-kit": "Un anneau, un paneton, six vis, et une notice où un petit bonhomme a l'air bien trop content."
   },
   "nouveaux": [
@@ -165,7 +165,7 @@
     "compagnon-du-tour": { "carte": "grande-surface", "quand": "quete chapitre encours e2", "accueil": "(Une boîte, au milieu de l'herbe. Elle tousse.) Il y a quelqu'un ? … Moi, oui." },
     "anne-once": {
       "nom": "Anne Once", "titre": "voix du magasin", "carte": "dernier-rayon", "dessin": "fromagicien f",
-      "accueil": "Ding dong. (Elle le fait avec la bouche.) Un client est entré dans le magasin. Je répète : UN client. (Elle s'écarte du micro, pour se moucher.) Bonne visite.",
+      "accueil": "Ding dong. (Elle le fait avec la bouche.) Quelqu'un est entré dans le magasin. Je répète : QUELQU'UN. (Elle s'écarte du micro, pour se moucher.) Bonne visite.",
       "libere": "Ding dong. Un petit garçon a perdu sa maman au rayon des poireaux. (Elle est radieuse.) Vous vous rendez compte ? Il y a assez de monde pour se PERDRE !",
       "bavardages": [
         ["À qui parles-tu, dans ce micro ?", "Au magasin. Le matin, j'annonce qu'on n'ouvre pas. Le soir, j'annonce qu'on ferme. (Elle baisse la voix.) S'il n'entendait plus rien, il se croirait vide."],
@@ -203,7 +203,7 @@
     },
     "vieux-prunier": {
       "nom": "Le Vieux Prunier", "titre": "verbalise encore", "carte": "parking-aux-prunes", "dessin": "steppe-tartare-arbre-a-caprices",
-      "accueil": "Circulez. (Une prune roule jusqu'à ton pied. Elle est tamponnée.) Voilà : vous étiez arrêté.",
+      "accueil": "Circulez. (Une prune roule jusqu'à ton pied. Elle est tamponnée.) Voilà : vous étiez à l'arrêt.",
       "libere": "Trois familles ont pique-niqué sur mes places. Sans ticket. (Il en tremble de toutes ses feuilles.) J'ai rédigé trente-deux amendes. Quelle journée !",
       "adieu": "(Circuler.)"
     },
@@ -374,7 +374,7 @@
           ] },
         { "faire": "parler le-revenant", "texte": "Au Parking aux Prunes, lire sa liste au Revenant. Jusqu'au bout, cette fois. Personne n'est jamais allé plus loin que les poireaux.",
           "dit": [
-            "Pardon, excusez-moi. Vous êtes garé là ? Non ? Moi non plus. (Au fond de ses sacs, quelque chose goutte, sans se plaindre.)",
+            "Pardon, excusez-moi. Vous stationnez là ? Non ? Moi non plus. (Au fond de ses sacs, quelque chose goutte, sans se plaindre.)",
             "> On va lire votre liste. « Des œufs. Du pain. »",
             "Je les ai. (Il vérifie. Il revérifie.)",
             "> « Des poireaux. »",

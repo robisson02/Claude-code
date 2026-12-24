@@ -2,7 +2,7 @@
   "boss": {
     "element": "S", "faible": "F", "famille": "insecte", "victuailles": 8, "degats": 2.5, "cm": 9, "pas": 6, "ouverture": 0.5, "rideau": 0, "fauxFuyant": 2,
     "conservation": { "S": 10, "F": -10 },
-    "texte": "Elle vit au fond de la penderie, mange un tablier par nuit et se plaint que le coton, ça gonfle. Inutile de la chercher : elle est déjà derrière toi.",
+    "texte": "Elle vit au fond de la penderie, mange douze tabliers par nuit et se plaint que le coton, ça gonfle. Inutile de la chercher : elle est déjà derrière toi.",
     "repliques": ["Je ne te colle pas, je suis de proximité.", "Ouvert sept jours sur sept, surtout la bouche.", "Fermez cette porte, je ne suis pas coiffée !"],
     "sorts": [
       "Croc de proximité | 3 cm : degats 1 | Elle croque ton tablier par le bas et garde la poche pour le dessert.",

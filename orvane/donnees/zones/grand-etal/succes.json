@@ -1,5 +1,29 @@
 [
   {
+    "id": "grand-etal.defi-1",
+    "nom": "Une miette dans chaque main",
+    "categorie": "combat",
+    "texte": "L'endormir deux fois à coups de miettes.",
+    "points": 15,
+    "condition": { "type": "compteur", "compteur": "defi:moineau-prix:une-miette-dans-chaque-main", "n": 1 }
+  },
+  {
+    "id": "grand-etal.defi-2",
+    "nom": "Nid vide, cœur léger",
+    "categorie": "combat",
+    "texte": "Gagner quand il n'y a plus une brindille dans le nid.",
+    "points": 15,
+    "condition": { "type": "compteur", "compteur": "defi:moineau-prix:nid-vide-coeur-leger", "n": 1 }
+  },
+  {
+    "id": "grand-etal.defi-3",
+    "nom": "Le temps d'un cui-cui",
+    "categorie": "combat",
+    "texte": "Gagner en huit manches au plus.",
+    "points": 15,
+    "condition": { "type": "compteur", "compteur": "defi:moineau-prix:le-temps-d-un-cui-cui", "n": 1 }
+  },
+  {
     "id": "grand-etal.cartes",
     "nom": "Faire ses commissions",
     "categorie": "monde",

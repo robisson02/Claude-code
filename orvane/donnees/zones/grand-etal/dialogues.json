@@ -454,6 +454,96 @@
     ]
   },
   {
+    "id": "mieux-vaut-tarte-que-jamais.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Vous n'étiez pas là. (Ça vient de la fente, sur le devant. Il est plus haut que le manège, et ficelé comme un rôti.)",
+        "reponses": [{ "texte": "Elle était là. Juste derrière la porte.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "C'est ce que j'ai noté : pas là. (Il se colle un avis de passage sur le flanc. Il en est couvert jusqu'en haut.) Signez ici.",
+        "reponses": [{ "texte": "Où ça ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Un tapis roulant sort des pavés. Le carton est déjà trois étals plus loin.) Ici. (Six étals.) Et ici. (Au bout de la rue.) Et là, pour dire que vous avez signé.",
+        "reponses": [{ "texte": "Mais arrête-toi !", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Dernière présentation : le Dernier Kilomètre. Après, c'est retour à l'envoyeur. (Il prend le virage sans pencher. Un carton, ça ne penche pas.)",
+        "reponses": [{ "texte": "(Courir derrière.)" }]
+      }
+    ]
+  },
+  {
+    "id": "mieux-vaut-tarte-que-jamais.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "C'est FERMÉ ! (Il tourne autour de la boîte géante. Il tourne très vite.) Elle est grande comme ÇA, et la fente est petite comme ÇA ! Douze ans qu'on essaie !",
+        "reponses": [{ "texte": "C'est pour ça qu'elle est vide ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Personne n'a osé le DIRE ! (Il perd une hélice. Il la recolle. Il regarde l'heure.) Et le Grand qui arrive ! Il repart ! Il arrive ! Il n'a jamais tenu deux minutes au même endroit !",
+        "reponses": [{ "texte": "Qu'est-ce qu'il attend ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Une SIGNATURE ! Mais pour signer, il faut qu'il s'arrête, et pour qu'il s'arrête, il faut lui couper les ficelles ! (Il baisse la voix, sans ralentir.) Trois. Et ce qu'on lui envoie, il le RENVOIE.",
+        "reponses": [{ "texte": "Prête-moi ton stylo.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Il te tend un stylo, un tampon et un sandwich, par ordre d'urgence. Un tapis roulant grince. Loin. Moins loin.) C'est LUI ! Signez VITE !",
+        "reponses": [{ "texte": "(Retrousser ses manches.)" }]
+      }
+    ]
+  },
+  {
+    "id": "mieux-vaut-tarte-que-jamais.e4",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "cachet-faisant-foie" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Le cachet de la poste. (Elle le renifle. C'est le métier.) Faisant foie. … Alors, c'est vraiment pour moi.",
+        "reponses": [{ "texte": "C'est vraiment pour toi. Regarde derrière.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Le Pauvre-Diable a posé le reste sur le paillasson. Des lettres. Des lettres. Des lettres.) … Celle-là, c'est mon écriture. « Venez dîner. » (En bas, il y a un petit cœur. Celui-là, elle avait oublié de le gommer.)",
+        "reponses": [{ "texte": "Tu l'avais envoyée à qui ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "À tout le monde. Vingt-six pays. J'avais fait une tarte. (Elle s'affaisse un peu.) Personne n'a répondu. Alors, j'ai mis l'écriteau. « On ne dérange pas. »",
+        "reponses": [{ "texte": "Et toutes ces lettres, alors ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "« Pour votre confort, vos envois ont été regroupés. » (Elle en ouvre une.) Oui. (Une autre.) Oui. (Une autre.) Oui, avec des noix. (Elle s'assied par terre. Elle ne cherche pas le coussin.) … Ils avaient tous dit oui.",
+        "reponses": [{ "texte": "Vingt-six fois ?", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "Vingt-six. (Elle compte les chaises. Elle regarde les murs : elle les avait poussés. Elle penche. Elle penche encore.) … Vingt-sept. Tu restes dîner ?",
+        "reponses": [
+          { "texte": "Avec des noix.", "actions": [{ "type": "terminer-quete", "quete": "mieux-vaut-tarte-que-jamais" }] }
+        ]
+      },
+      {
+        "id": "attend",
+        "texte": "Il est parti pour de bon ? (Elle tient toujours la porte. Elle tient surtout la poignée.) … S'il avait un cachet, j'oserais peut-être.",
+        "reponses": [{ "texte": "J'y retourne." }]
+      }
+    ]
+  },
+  {
     "id": "mere-fournil.dialogue",
     "entrees": [
       { "noeud": "encours", "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "encours" } },
@@ -1046,7 +1136,7 @@
       },
       {
         "id": "bavardage-2",
-        "texte": "Un manche doré ! C'est Excali-Beurre ! Qui la retire sans rien étaler devient roi de la tartine. (Il se tait. C'est la première fois.)",
+        "texte": "Un manche doré ! C'est Excali-Beurre ! Qui la retire sans rien étaler règne sur la tartine. (Il se tait. C'est la première fois.)",
         "reponses": [{ "texte": "Tu as essayé ?", "vers": "bavardage-2-2" }]
       },
       {
@@ -1088,17 +1178,49 @@
   },
   {
     "id": "camille-embert.dialogue",
-    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "grand-etal" } }, { "noeud": "accueil" }],
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "grand-etal" } },
+      { "noeud": "accueil" }
+    ],
     "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Il a sonné. (Elle est debout derrière sa porte. Elle n'en a pas bougé.) … Trois fois.",
+        "reponses": [{ "texte": "Qui ça ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Le très grand colis. C'était marqué « après la fin ». J'ai regardé par le trou de la serrure. (Un silence.) C'était après la fin.",
+        "reponses": [{ "texte": "Et tu n'as pas ouvert ?", "vers": "offre-3" }]
+      },
+      {
+        "id": "offre-3",
+        "texte": "J'ai fait l'absente. (Elle s'affaisse.) Je n'ai rien commandé, tu comprends. Si c'est une erreur, j'aurai dérangé tout le monde.",
+        "reponses": [{ "texte": "Où est-il, maintenant ?", "vers": "offre-4" }]
+      },
+      {
+        "id": "offre-4",
+        "texte": "Sur la Place. Il ne passait pas. J'avais pourtant poussé les murs. (Elle te donne un coussin, sans raison.) … Tu veux bien lui dire que j'étais là ?",
+        "reponses": [
+          { "texte": "Je lui dis. Respire.", "actions": [{ "type": "accepter-quete", "quete": "mieux-vaut-tarte-que-jamais" }] },
+          { "texte": "Dis-le-lui toi-même." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "C'est marqué « après la fin ». (Elle relit l'avis.) … Je crois que ce n'est pas encore tout à fait fini. (Au niveau 194.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
       {
         "id": "bavardage-1",
         "texte": "« Venez. » Comme ça ? Sans prévenir ? (Elle écrit : « Frappez avant d'entrer. » Elle hésite. Elle ajoute un petit cœur. Elle le gomme.)",
-        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Rendre le coussin.)" }]
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Rendre le coussin.)" }]
       },
       {
         "id": "bavardage-2",
         "texte": "Tout. Ce qui entre est noté, ce qui sort est noté. (Elle ramollit.) … Si tu as plusieurs artisans, chacun peut se servir. C'est ça, un garde-manger : on pose, et c'est un autre qui sourit.",
-        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Rendre le coussin.)" }]
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Rendre le coussin.)" }]
       },
       {
         "id": "bavardage-3",
@@ -1108,11 +1230,54 @@
       {
         "id": "bavardage-3-2",
         "texte": "Ce n'est pas précisé. (Elle mesure la porte. Elle mesure la cour.) … J'ai commencé à pousser les murs.",
-        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Rendre le coussin.)" }]
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Rendre le coussin.)" }]
       },
       {
         "id": "suite",
         "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Ça ne va pas, Camille ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "jamais" },
+                { "type": "niveau", "min": 194 },
+                { "type": "quete", "quete": "pas-de-fumee-sans-four", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Ça ne va pas, Camille ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "jamais" },
+                { "type": "quete", "quete": "pas-de-fumee-sans-four", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 194 } }
+              ]
+            }
+          },
+          { "texte": "Ouvre mon garde-manger.", "actions": [{ "type": "ouvrir", "panneau": "garde-manger" }] },
+          {
+            "texte": "(Tendre la lettre.)",
+            "condition": { "type": "objet", "objet": "lettre-a-la-corporation" },
+            "vers": "bavardage-1"
+          },
+          { "texte": "Que peut-on ranger ici ?", "vers": "bavardage-2" },
+          {
+            "texte": "Il y a un papier sous ta porte.",
+            "condition": { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "jamais" },
+            "vers": "bavardage-3"
+          },
+          { "texte": "(Rendre le coussin.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Il est parti ? (Elle parle tout bas, à travers la porte. Tu es du même côté qu'elle.) … Je tiens la porte. Au cas où.",
         "reponses": [
           { "texte": "Ouvre mon garde-manger.", "actions": [{ "type": "ouvrir", "panneau": "garde-manger" }] },
           {
@@ -1121,7 +1286,11 @@
             "vers": "bavardage-1"
           },
           { "texte": "Que peut-on ranger ici ?", "vers": "bavardage-2" },
-          { "texte": "Il y a un papier sous ta porte.", "vers": "bavardage-3" },
+          {
+            "texte": "Il y a un papier sous ta porte.",
+            "condition": { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "jamais" },
+            "vers": "bavardage-3"
+          },
           { "texte": "(Rendre le coussin.)" }
         ]
       },
@@ -1129,6 +1298,30 @@
         "id": "libere",
         "texte": "On ne dérange pas. … Bon, un peu. (Elle s'assied à côté de toi. Elle penche. Elle penche encore.) … Tu restes dîner, bien sûr.",
         "reponses": [
+          {
+            "texte": "Ça ne va pas, Camille ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "jamais" },
+                { "type": "niveau", "min": 194 },
+                { "type": "quete", "quete": "pas-de-fumee-sans-four", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Ça ne va pas, Camille ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "jamais" },
+                { "type": "quete", "quete": "pas-de-fumee-sans-four", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 194 } }
+              ]
+            }
+          },
           { "texte": "Ouvre mon garde-manger.", "actions": [{ "type": "ouvrir", "panneau": "garde-manger" }] },
           {
             "texte": "(Tendre la lettre.)",
@@ -1136,7 +1329,11 @@
             "vers": "bavardage-1"
           },
           { "texte": "Que peut-on ranger ici ?", "vers": "bavardage-2" },
-          { "texte": "Il y a un papier sous ta porte.", "vers": "bavardage-3" },
+          {
+            "texte": "Il y a un papier sous ta porte.",
+            "condition": { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "jamais" },
+            "vers": "bavardage-3"
+          },
           { "texte": "(Rendre le coussin.)" }
         ]
       },
@@ -1144,6 +1341,30 @@
         "id": "accueil",
         "texte": "C'est pour ranger ? Les pieds sur le paillasson. (Un silence.) … Il fait doux, non ? (Un autre silence.) … Tu veux un coussin ?",
         "reponses": [
+          {
+            "texte": "Ça ne va pas, Camille ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "jamais" },
+                { "type": "niveau", "min": 194 },
+                { "type": "quete", "quete": "pas-de-fumee-sans-four", "etat": "faite" }
+              ]
+            }
+          },
+          {
+            "texte": "Ça ne va pas, Camille ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "jamais" },
+                { "type": "quete", "quete": "pas-de-fumee-sans-four", "etat": "faite" },
+                { "type": "non", "condition": { "type": "niveau", "min": 194 } }
+              ]
+            }
+          },
           { "texte": "Ouvre mon garde-manger.", "actions": [{ "type": "ouvrir", "panneau": "garde-manger" }] },
           {
             "texte": "(Tendre la lettre.)",
@@ -1151,7 +1372,11 @@
             "vers": "bavardage-1"
           },
           { "texte": "Que peut-on ranger ici ?", "vers": "bavardage-2" },
-          { "texte": "Il y a un papier sous ta porte.", "vers": "bavardage-3" },
+          {
+            "texte": "Il y a un papier sous ta porte.",
+            "condition": { "type": "quete", "quete": "mieux-vaut-tarte-que-jamais", "etat": "jamais" },
+            "vers": "bavardage-3"
+          },
           { "texte": "(Rendre le coussin.)" }
         ]
       }
@@ -1190,7 +1415,7 @@
       },
       {
         "id": "bavardage-2",
-        "texte": "J'ai la carte ! Où tu es passé, où tu ne l'es pas, et ce que les Enseignes tiennent encore. Et partout, cherche le Four banal : une fois allumé, il te ramène.",
+        "texte": "J'ai la carte ! Où tu as mis les pieds, où tu ne les as pas mis, et ce que les Enseignes tiennent encore. Et partout, cherche le Four banal : une fois allumé, il te ramène.",
         "reponses": [
           { "texte": "Déplie-la !", "actions": [{ "type": "ouvrir", "panneau": "carte" }] },
           { "texte": "J'aime bien me perdre." }
@@ -1450,7 +1675,7 @@
       },
       {
         "id": "accueil",
-        "texte": "Approche. J'ai un prix à te confier. (Il regarde à gauche. Il regarde à droite.) DEUX BLÉS LA BOTTE DE RADIS ! … Je n'ai rien dit.",
+        "texte": "Approche. J'ai un prix à te confier. (Il regarde à gauche. Il regarde à droite.) DEUX BLÉ LA BOTTE DE RADIS ! … Je n'ai rien dit.",
         "reponses": [
           {
             "texte": "Qu'est-ce qui grince, comme ça ?",
@@ -1637,6 +1862,55 @@
         "id": "accueil",
         "texte": "Cui. (Il cache quelque chose dans son dos. C'est une brindille.) … C'est pour me gratter.",
         "reponses": [{ "texte": "(Lui laisser une miette. Une seule.)" }]
+      }
+    ]
+  },
+  {
+    "id": "colissos-sur-la-place.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Vous n'étiez pas là. (Ça vient de la fente, sur le devant.)",
+        "reponses": [{ "texte": "(Reculer, pour le voir en entier.)" }]
+      }
+    ]
+  },
+  {
+    "id": "invite-ponctuel.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "J'avais répondu le JOUR MÊME ! (Il a gardé le timbre. Il le montre à tout le monde.) … Elle est bonne, la tarte. Elle a du caractère. Elle a même un peu de barbe.",
+        "reponses": [{ "texte": "(Reprendre une part, du côté sans barbe.)" }]
+      }
+    ]
+  },
+  {
+    "id": "invitee-au-dessert.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "(Elle regarde le gâteau. Le gâteau la regarde.) … On s'est habitués.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Lui avancer une chaise. Et une pour le gâteau.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          { "texte": "Tu peux le poser, maintenant.", "vers": "bavardage-1" },
+          { "texte": "(Lui avancer une chaise. Et une pour le gâteau.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "J'avais demandé s'il fallait apporter quelque chose. (Elle porte un gâteau depuis douze ans. Il se tient très droit.) … Il paraît que non.",
+        "reponses": [
+          { "texte": "Tu peux le poser, maintenant.", "vers": "bavardage-1" },
+          { "texte": "(Lui avancer une chaise. Et une pour le gâteau.)" }
+        ]
       }
     ]
   },

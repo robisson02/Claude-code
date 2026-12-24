@@ -1,9 +1,11 @@
 // La fiche complète d'un monstre : à quoi il ressemble, ce qu'il craint, comment il se bat, ce qu'il laisse. Et le plan des boss.
 import '../../systeme';
 import { D } from '../../donnees';
+import { jeu } from '../../noyau/jeu';
 import { nombre, pluriel } from '../../noyau/textes';
 import { iconeElement, iconeSort, iconeUi } from '../../rendu/icones';
 import type { Sort } from '../../combat/interne';
+import { compteurDefi } from '../../systeme/fin-de-combat';
 import { bouton, pastille, titreSection, vide } from '../composants';
 import { h } from '../dom';
 import { definirPanneau, ouvrirPanneau } from '../panneaux';
@@ -52,6 +54,11 @@ definirPanneau<PropsMonstre>({
       boss.conseils.length ? h('div.conseils', null, h('h4', null, 'Le conseil du chef'), h('ul', null, boss.conseils.map(t => h('li', null, fr(t))))) : null,
       suite.length ? h('div.gardes', null, h('h4', null, 'Il ne vient pas seul'), h('div', null, suite.map(g => h('button', { type: 'button', onclick: () => voirMonstre(g.id) }, portrait(g.id, 54), h('span', null, `${g.n} × ${fr(monstreDe(g.id)?.nom ?? '')}`))))) : null) : null;
 
+    // Ses défis : ceux d'un boss de donjon sont à la porte du donjon ; les autres se lisent ici.
+    const libre = boss && !D.tout.donjons.some(d => d.boss === boss.id), tenu = (id: string) => (jeu.compte.compteurs[compteurDefi(m.id, id)] ?? 0) > 0;
+    const defis = libre && boss.defis.length ? h('section', null, titreSection('Les défis du chef', h('small.au-niveau', null, `${boss.defis.filter(x => tenu(x.id)).length} sur ${boss.defis.length}`)), h('ul.epreuves', null, boss.defis.map(x =>
+      h('li', { class: tenu(x.id) ? 'fait' : '' }, h('span.epreuves__etoile', null, iconeUi('ui-xp', 34)), h('div', null, h('strong', null, fr(x.nom), h('span.lu', null, tenu(x.id) ? ', réussi' : '')), h('p', null, fr(x.texte))))))) : null;
+
     const sorts = (k?.sorts ?? []) as Sort[], coups = sorts.length ? h('section', null, titreSection('Ses coups', h('small.au-niveau', null, `au niveau ${niveau}`)), h('ul.coups', null, sorts.map(s => h('li', { style: { '--el': `var(--${s.element})` } },
       h('span.coups__icone', null, iconeSort(s, 48)), h('div', null, h('strong', null, fr(s.nom)), h('span.coups__effet', null, effetsDuSort(s)), h('small', null, regleDuSort(s))), h('span.coups__cm', { title: `${s.cm} coups de main` }, h('b', null, s.cm), iconeUi('ui-cm', 20), h('span.lu', null, ' coups de main')))))) : null;
 
@@ -61,7 +68,7 @@ definirPanneau<PropsMonstre>({
 
     c.corps.append(h('div.deux', null,
       h('div', null, pose, nature),
-      h('div', null, h('p.bete-texte', null, fr(m.texte)), titreSection('Tes coups lui font', h('small.au-niveau', null, 'selon le goût')), tuiles, plein, plan, coups, butin)));
+      h('div', null, h('p.bete-texte', null, fr(m.texte)), titreSection('Tes coups lui font', h('small.au-niveau', null, 'selon le goût')), tuiles, plein, plan, defis, coups, butin)));
     pied();
   }
 });
