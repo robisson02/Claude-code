@@ -438,5 +438,21 @@
       "gagne": { "titre": "Au quart de tour" }
     }
   ],
-  "succes": { "liberee": "Ça roule !", "bestiaire": "En voiture, tout le monde", "cartes": "Toutes les sorties", "panoplie": "Carrosserie complète", "quetes": "Vert partout" }
+  "succes": { "liberee": "Ça roule !", "bestiaire": "En voiture, tout le monde", "cartes": "Toutes les sorties", "panoplie": "Carrosserie complète", "quetes": "Vert partout" },
+  "secrets": [
+    {
+      "nom": "Une place au soleil", "carte": "parking-a-perte-de-vue", "signe": "secret-nationale-sept-epices-place", "geste": "attendre 60",
+      "indice": "Des places vides à perte de vue, et une seule qui a gardé son parcmètre. Il n'a pas de fente pour les pièces : juste un sablier de safran. Dans une fissure, une petite pousse rayée. Les gens pressés n'ont jamais vu la suite.",
+      "encore": "Le safran coule, grain par grain. La petite pousse se redresse. Surtout, ne klaxonne pas.",
+      "trouve": "Dernier grain. Plop ! Un store rayé s'ouvre, puis un étal pousse dessous, avec ses oignons et sa marchande. « Ah ! Enfin quelqu'un qui s'arrête ! » Avant les lignes blanches, c'était une place de marché. Il suffisait de lui laisser le temps. Elle te tend un coffre. « Et avec ceci ? »",
+      "gagne": {"objets": ["potage-prioritaire x3", "gousse-boudeuse x4"], "titre": "As du créneau"}
+    },
+    {
+      "nom": "On n'a rien oublié ?", "carte": "aire-de-repas", "signe": "secret-nationale-sept-epices-glaciere", "geste": "revenir x4",
+      "indice": "Sous la dernière table, une glacière guette la route. « Ils vont revenir, dit-elle. Par où ils sont partis. » Une fois, deux fois, elle connaît : ce sont des gens qui passent. Elle s'ouvrira à qui revient, revient et revient.",
+      "encore": "Tiens, te revoilà. Le couvercle se soulève d'un doigt. Elle n'ose pas encore y croire.",
+      "trouve": "« Ils sont REVENUS ! » Elle s'ouvre d'un coup, et ça sent l'été d'il y a dix ans. La salade a pris sa retraite. Les œufs durs sont devenus très durs. La moutarde, elle, est encore bonne. Sous les serviettes, un coffre, et un mot d'enfant : « On revient. Garde tout au frais. »",
+      "gagne": {"objets": ["chili-con-caravane x3", "graine-de-motard x4"]}
+    }
+  ]
 }

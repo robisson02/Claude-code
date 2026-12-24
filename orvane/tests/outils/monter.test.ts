@@ -71,7 +71,7 @@ describe('la zone modèle', () => {
   it('se monte sans faute, avec tous ses fichiers', () => {
     expect(fautes(m)).toEqual([]);
     expect(m.fautesBoss).toEqual([]);
-    expect([...m.fichiers.keys()].sort()).toEqual(['boss', 'boutiques', 'dialogues', 'donjons', 'monstres', 'objets', 'panoplies', 'pnj', 'quetes', 'recettes', 'recoltes', 'succes', 'zone'].map(n => `${n}.json`));
+    expect([...m.fichiers.keys()].sort()).toEqual(['boss', 'boutiques', 'dialogues', 'donjons', 'monstres', 'objets', 'panoplies', 'pnj', 'quetes', 'recettes', 'recoltes', 'secrets', 'succes', 'zone'].map(n => `${n}.json`));
   });
   it('donne deux fois la même chose', () => {
     expect(JSON.stringify([...monterModele().fichiers])).toBe(JSON.stringify([...m.fichiers]));
@@ -127,7 +127,7 @@ describe('le boss vient de docs/boss/', () => {
   });
   it('une faute de docs/boss/ ne bloque pas la zone, et porte le nom de son fichier', () => {
     const m = avec({ sparadrap: { boss: { ...BOSS, sorts: ['Raté | 3 cm : degat | Oups.'] } } });
-    expect(m.fichiers.size).toBe(13);
+    expect(m.fichiers.size).toBe(14);
     expect(m.fautesBoss.map(r => r.fichier)).toEqual(['docs/boss/sparadrap.json']);
   });
   it('une faute de la zone sur le boss bloque la zone', () => {

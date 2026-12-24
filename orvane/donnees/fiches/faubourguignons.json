@@ -426,5 +426,20 @@
       ]
     }
   ],
-  "succes": { "liberee": "Reprise des morceaux", "bestiaire": "Du plat de côte au gros bonnet", "cartes": "Battre le pavé, puis le griller", "panoplie": "Tiré à quatre épluchures", "quetes": "Qui mijote gagne" }
+  "succes": { "liberee": "Reprise des morceaux", "bestiaire": "Du plat de côte au gros bonnet", "cartes": "Battre le pavé, puis le griller", "panoplie": "Tiré à quatre épluchures", "quetes": "Qui mijote gagne" },
+  "secrets": [
+    {
+      "nom": "Toc, toc, toc", "carte": "impasse-moi-le-sel", "signe": "secret-faubourguignons-brique", "geste": "toucher x3",
+      "indice": "Au fond de l'impasse, une brique dépasse du mur. Juste dessous, deux petits tas de sel. Quelqu'un habite là-dedans, et ses voisins sont très polis. La brique aussi, juste à hauteur de poing.",
+      "encore": "Toc. De l'autre côté, une chaise racle le carrelage. On vient, on vient.",
+      "trouve": "La brique recule, une main sort, et elle te passe le sel. Le vrai, dans une vraie salière. Tu dis merci. La main en reste toute bête : d'habitude, on prend le sel et on s'en va. Elle disparaît, fouille, et revient avec un coffre. « Pour le poivre, c'est le mur d'en face. »",
+      "gagne": {"objets": ["boniment-en-cosse x4", "brin-de-persil-tant x3"]}
+    },
+    {
+      "nom": "Ce qu'elle n'avait jamais goûté", "carte": "place-de-la-marmite", "signe": "marmite-eternelle", "geste": "apporter ressource",
+      "indice": "La Marmite mijote depuis si longtemps qu'elle a tout goûté. Elle s'ennuie, ça s'entend : ses bulles font « bof ». Mais quand tu passes avec ton sac plein, elles se taisent toutes d'un coup.",
+      "trouve": "Plouf. Silence. Puis une bulle monte, énorme, et éclate : « OOOH ! » Toute la place pose sa cuillère. La soupe change deux fois de couleur, réfléchit, et te rend un coffre, brûlant et bien rincé. Avec une carotte dessus. Elle n'a pas pu s'en empêcher.",
+      "gagne": {"objets": ["soupe-a-l-opinion x3", "feu-tres-doux x4"], "titre": "Fait bouillir la Marmite"}
+    }
+  ]
 }

@@ -342,5 +342,20 @@
       ]
     }
   ],
-  "succes": { "liberee": "Ouvert jusqu'à plus d'heure", "bestiaire": "Un beau panier de crabes", "cartes": "Doubler tous les caps", "panoplie": "Brie-coleur du dimanche", "quetes": "L'heure, c'est l'huître" }
+  "succes": { "liberee": "Ouvert jusqu'à plus d'heure", "bestiaire": "Un beau panier de crabes", "cartes": "Doubler tous les caps", "panoplie": "Brie-coleur du dimanche", "quetes": "L'heure, c'est l'huître" },
+  "secrets": [
+    {
+      "nom": "La neuvième marche", "carte": "pointe-du-couteau", "signe": "secret-pointe-de-brie-marches", "quand": "heure 18-22", "geste": "toucher x9",
+      "indice": "Des marches taillées dans la croûte, qui descendent dans l'eau. Huit : tu as compté deux fois. Mais les pêcheurs disent qu'à la tombée du jour, quand la brume monte, il faut toujours en descendre une de plus.",
+      "encore": "Une marche de plus. La croûte est fraîche, et la brume te monte aux genoux.",
+      "trouve": "Sept, huit… et neuf. Ton pied trouve une marche que personne n'a taillée, tiède, un peu molle. Un coffre de pêcheur y attendait qu'on descende jusqu'à lui. En remontant, tu recomptes : huit. Tes chaussettes, elles, sentent encore la neuvième.",
+      "gagne": {"objets": ["perle-d-appel x3", "bouillabaisse-maree x3"], "titre": "Pied marin"}
+    },
+    {
+      "nom": "Cuit à point", "carte": "plage-de-cuisson", "signe": "secret-pointe-de-brie-sable-chaud", "geste": "apporter ressource",
+      "indice": "Ici, le sable rougit en rond, comme une plaque. Trois boutons sur le devant, l'air qui tremble, une odeur de coquillage oublié par un étourdi. C'est allumé, c'est chaud, et il n'y a rien à cuire.",
+      "trouve": "Tu poses, tu t'éloignes, tu comptes dix minutes. Pas une de plus ! Enfin, peut-être une. C'est doré, ça croustille, et ça ne ressemble plus du tout à ce que tu avais posé. C'est bien mieux. Dessous, un coffre a cuit aussi. Il s'ouvre tout seul, comme une moule.",
+      "gagne": {"objets": ["pain-perdu-en-mer x3", "coquille-farceuse x4"]}
+    }
+  ]
 }

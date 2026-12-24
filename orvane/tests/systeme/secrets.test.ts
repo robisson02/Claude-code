@@ -110,15 +110,25 @@ describe('les gestes', () => {
     expect(quoi(dire('Trois'))).toBe('trouve');
   });
 
-  it('revenir : trois entrées de suite par le même côté, et non trois entrées en tout', () => {
-    const entrer = (de: string, vers = 'prairie.porte') => systeme.revenirSecret(compte, a, vers, de);
-    expect(entrer('prairie.champ')).toBeNull();
-    entrer('prairie.porte', 'prairie.champ');
-    expect(quoi(entrer('prairie.champ')!.suite)).toBe('avance');
-    // Un détour par ailleurs rompt la série
-    entrer('prairie.village', 'prairie.champ');
-    expect(entrer('prairie.champ')).toBeNull();
-    for (let i = 0; i < 2; i++) { entrer('prairie.porte', 'prairie.champ'); if (i) expect(quoi(entrer('prairie.champ')!.suite)).toBe('trouve'); else expect(quoi(entrer('prairie.champ')!.suite)).toBe('avance'); }
+  describe('revenir : trois entrées de suite par le même côté, et non trois entrées en tout', () => {
+    const entrer = (de: string, vers = 'prairie.porte') => systeme.revenirSecret(compte, a, vers, de), geste = (de: string) => { const r = entrer(de); return r && quoi(r.suite); };
+
+    it('un autre côté fait tout reprendre ; un détour, non', () => {
+      expect(geste('prairie.champ')).toBeNull();
+      entrer('prairie.porte', 'prairie.champ');
+      expect(geste('prairie.champ')).toBe('avance');
+      expect(geste('prairie.village')).toBeNull();
+      expect(geste('prairie.champ')).toBeNull();
+      expect(geste('prairie.champ')).toBe('avance');
+      // Aller plus loin, puis revenir par le même côté : c'est toujours le même côté
+      entrer('prairie.porte', 'prairie.champ'); entrer('prairie.champ', 'prairie.village'); entrer('prairie.village', 'prairie.champ');
+      expect(geste('prairie.champ')).toBe('trouve');
+      expect(geste('prairie.champ')).toBeNull();
+    });
+    it('sortir d\'abord par l\'autre bord n\'empêche rien', () => {
+      expect(geste('prairie.village')).toBeNull();
+      for (const suite of [null, 'avance', 'trouve']) { entrer('prairie.porte', 'prairie.champ'); expect(geste('prairie.champ')).toBe(suite); }
+    });
   });
 });
 

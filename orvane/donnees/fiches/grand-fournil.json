@@ -576,5 +576,21 @@
       ]
     }
   ],
-  "succes": { "liberee": "Cette fois, il y a le feu", "bestiaire": "Toute la fournée des fous", "cartes": "Tour de four", "panoplie": "Au four et au moulin", "quetes": "Le mot de la faim" }
+  "succes": { "liberee": "Cette fois, il y a le feu", "bestiaire": "Toute la fournée des fous", "cartes": "Tour de four", "panoplie": "Au four et au moulin", "quetes": "Le mot de la faim" },
+  "secrets": [
+    {
+      "nom": "En verre et contre tout", "carte": "cendrillonniere", "signe": "secret-grand-fournil-sabot", "quand": "heure 0-4", "geste": "toucher x3",
+      "indice": "Un sabot de verre attend un pied, tout seul, devant un four muré. Tu l'essaies : rien à faire. « En journée, je suis un peu serré, s'excuse-t-il. Repasse donc après les douze coups. La nuit, je me détends. »",
+      "encore": "Les orteils sont passés. Le talon négocie. « Rentre le ventre », conseille le sabot.",
+      "trouve": "Clic ! Il te va comme un gant. Le four se démure, brique par brique. Dedans, un coffre, deux autres sabots, et un cocher en habit doré, qui sursaute. « Le bal est fini ? » Un peu, oui. « Et ma citrouille ? » Dans le coffre, trois bols de soupe, encore tièdes. Tu refermes tout doucement.",
+      "gagne": {"objets": ["soupe-de-midi-a-quatorze-heures x3", "poudre-de-perlimpinpain x3"]}
+    },
+    {
+      "nom": "Lever le pied", "carte": "chambre-de-pousse-toi", "signe": "secret-grand-fournil-pate", "geste": "attendre 60",
+      "indice": "Là-haut, sur une corniche, un coffre. Pas d'échelle. En bas, un rond de pâte tiède, et deux empreintes de pieds, bien sages. Tu montes dessus : ça gonfle. Tu gigotes : ça soupire et ça retombe. Cette pâte ne demande qu'à t'élever.",
+      "encore": "Tu as des fourmis dans les pieds, et le plafond se rapproche. Ne gratte pas. Pas maintenant.",
+      "trouve": "Le coffre descend vers toi. Non : c'est toi qui montes, debout sur une brioche. Dans le coffre, la plus vieille recette de pain du monde. « Farine. Eau. Attendre. » Dessous, d'une écriture pressée : « Combien de temps ? » Et dessous encore, la première : « Encore. »",
+      "gagne": {"objets": ["pain-tagruel x3", "four-millement x3"], "titre": "Au pied levé"}
+    }
+  ]
 }

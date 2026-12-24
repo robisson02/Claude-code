@@ -517,6 +517,13 @@
       "indice": "Douze pierres, comme toujours. Mais le jaune se couche, les ombres s'allongent, et il y en a une treizième, bien droite, que personne n'a comptée. À son pied, la terre est toute molle.",
       "encore": "Tu creuses. Ça sent le jaune d'œuf et la bonne affaire.",
       "trouve": "Sous la treizième, un coffre dormait au chaud. Un mot est collé sur le couvercle : « Bravo. Tu sais compter jusqu'à treize. Le jaune, on l'a gardé pour toi. »",
-      "gagne": { "objets": ["jaune-au-galop x3", "capre-du-jour x5"] } }
+      "gagne": { "objets": ["jaune-au-galop x3", "capre-du-jour x5"] } },
+    {
+      "nom": "Doré sur tranche", "carte": "hautes-herbes-de-provence", "signe": "secret-steppe-tartare-lecture", "geste": "revenir x3",
+      "indice": "Un carré tondu au cordeau, une chaise, un livre. Quelqu'un vient lire ici, et se sauve dès que tu arrives. Le marque-page est au milieu. Dans l'assiette, il ne reste que des miettes. Pour le gâteau, tu repasseras.",
+      "encore": "Tiens, le marque-page a avancé. Repars par le même chemin, sur la pointe des pieds. Il en est au meilleur moment.",
+      "trouve": "Le livre est fermé. Fini ! Sur la chaise, une énorme part de gâteau t'attend, avec sa petite fourchette. Un mot est glissé dessous : « Merci de m'avoir laissé tranquille. Je te garderai toujours une part. P.-S. : le coupable, c'était le boulanger. »",
+      "gagne": {"objets": ["toast-bien-portant x3", "feuille-de-frise x4"], "titre": "Dévore les livres"}
+    }
   ]
 }

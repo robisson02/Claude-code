@@ -229,8 +229,12 @@ l'explique pas. « Dure dehors, moelleuse dedans. Son propriétaire s'est carapa
 | `toque`, `tablier`, `medaille`, `bague`, `ceinture`, `sabots`, `outil <famille>` | une pièce seule | un profil (obligatoire), `allure …` |
 | `ressource`, `divers` | autre chose | une icône (obligatoire), `monstre 25%` |
 
+**Franchir une frontière** : partout où l'on nomme quelqu'un, un objet, une carte, un boss ou une quête, le nom exact d'un autre pays marche aussi
+(`parler colissos-de-passage`, `boss colissos`, `visiter massif-centrale.dernier-kilometre`).
+
 Compte : **un pain, une soupe, un plat, deux équipements seuls**, et les objets de tes quêtes. Autres réglages : `niveau 36`, `prix 40`, `feuille #7FB04A #4E7A2C`
-(icône et couleurs), `sans-recette`, `pas-vendu`, `recette datte-du-jour x3 + bosse-a-infuser x2`. Le catalogue des icônes est dans `docs/CASTING.md`
+(icône et couleurs), deux couleurs seules (`#C79A5B #A8332A`) pour garder l'icône du genre, `sans-recette`, `pas-vendu`, `qualite soigne`, `qualite artisan` ou
+`qualite boss` (plus de caractéristiques à niveau égal : à garder pour une fin de quête), `recette datte-du-jour x3 + bosse-a-infuser x2` (deux ingrédients au moins). Le catalogue des icônes est dans `docs/CASTING.md`
 (pour un poisson : `nageoire`).
 
 ## 6. Les habitants
@@ -251,7 +255,7 @@ Compte : **un pain, une soupe, un plat, deux équipements seuls**, et les objets
 - Le marchand a son étal, le gardien vend la clé, l'établi ouvre l'établi : c'est automatique. `"vend": ["harira prix 40", "chapeau-d-eau"]` ajoute des articles
   (`objet` ou `objet prix 40`) ; un deuxième marchand dit forcément ce qu'il vend.
 - **Ajouter quelqu'un** : `nom`, `titre`, `carte` (nom court), `dessin` (un dessin du casting de n'importe quelle zone, ou `"fromagicien f"`), `role` (`ambiance`
-  si tu ne dis rien). `quand` : la condition pour qu'il soit là.
+  si tu ne dis rien). `quand` : la condition pour qu'il soit là. Une créature peut avoir sa taille : `"colissos 2.4"` (1,05 d'ordinaire, 3 au plus).
 - **Le Compagnon du Tour** passe dans chaque chapitre, un pas devant ou derrière toi : `"compagnon-du-tour": { "carte": "dune-autre-part", "quand": "quete chapitre encours e2",
   "accueil": "Mmmpf !" }`. On le trouve toujours dans une situation ridicule, il ne s'en vante pas, et il repart vers la zone suivante. Mère Fournil peut
   aussi passer (`mere-fournil`). Dans les étapes, écris leur nom court.
@@ -346,7 +350,7 @@ l'**indice**, on trouve le **geste**. Un secret trouvé l'est pour toujours ; le
   "indice": "…",                         // 230 signes : ce qu'on voit, et de quoi deviner le geste sans le dire
   "encore": "…",                         // 120 signes : dit quand on est sur la bonne voie (ou, pour « répondre », quand on se trompe)
   "trouve": "…",                         // 300 signes : le moment où ça cède
-  "gagne": { "objets": ["jaune-au-galop x3"], "titre": "Roi de la tartine" } }   // titre : rare ; "ble" et "xp" sont calculés, sauf si tu les donnes
+  "gagne": { "objets": ["jaune-au-galop x3"], "titre": "Règne sur la tartine" } }   // titre : rare, et bon pour tout le monde ; "ble" et "xp" sont calculés, sauf si tu les donnes
 ```
 
 | Geste | Ce que fait le joueur |
@@ -372,6 +376,9 @@ trouver encore une fois l'histoire finie. Une condition s'écrit comme partout a
   lui donne une boutique commune.
 - **`grand-fournil`** : deux boss et deux donjons. `donjon` devient `{ "salle-des-cadences": { … }, "nid-d-orage": { … } }` ; la panoplie du
   dernier boss est `panoplieBossFinal`. Le chapitre passe par `donjon <premier>` puis `donjon <second>`.
+- **Un boss secret** se décrit dans `docs/casting/_hors-zone.json` avec `"pays": "<zone>"` et son `niveau`, et sa fiche dans `docs/boss/<id>.json`. Le montage le range
+  en dernier dans le `boss.json` du pays, avec ses invités, sans panoplie ni donjon ; ses succès sont cachés, et le pays se libère sans lui. On l'appelle depuis
+  une réponse, `{combat <id>}`, et une quête l'attend avec `boss <id>`.
 - **Chapitres à Fève** (`causses-croutes` Flambée, `monts-d-or` Eaudace, `purenees` Terroir, `bayou-baisse` Soufflé, `patacombes` Éclair, et la Couronne en battant l'Élé-Clair) : la Fève
   légendaire est créée et donnée toute seule. Fais-la annoncer dans `rendue` : c'est un grand moment.
 

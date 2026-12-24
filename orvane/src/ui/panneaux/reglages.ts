@@ -102,6 +102,6 @@ definirPanneau({
         reglette('Beauté de l’image', [['auto', 'Auto', 'Le jeu choisit ce que ton appareil supporte.'], ['haute', 'Haute', 'Toutes les lumières et toutes les ombres.'], ['normale', 'Normale', 'Un bon équilibre.'], ['basse', 'Légère', 'Pour les appareils modestes et les petites batteries.']], o.qualite, v => changer({ qualite: v })),
         levier('Coordonnées', 'coordonnees', 'Ta position sur le quadrillage, à côté du nom du lieu.')),
       h('section', null, titreSection('Ton rythme'), reglette('Tu gagnes de l’XP', RYTHMES, o.rythmeXp, v => changer({ rythmeXp: v }))),
-      sauvegarde(c.fermer, !document.querySelector('[data-panneau="titre"]')), version ? h('p.note.version', null, `Orvane, version ${version}`) : '');
+      sauvegarde(c.fermer, !document.querySelector('[data-panneau="titre"]')), version ? h('p.note.numero', null, `Orvane, version ${version}`) : '');
   }
 });

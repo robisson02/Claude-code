@@ -437,5 +437,21 @@
       ]
     }
   ],
-  "succes": { "liberee": "Le gnon de la fin", "bestiaire": "Tous dans le même coffre", "cartes": "Au bon endroit, au bon moisi", "panoplie": "Habillé pour le casse-croûte", "quetes": "Les bons comtés font les bons amis" }
+  "succes": { "liberee": "Le gnon de la fin", "bestiaire": "Tous dans le même coffre", "cartes": "Au bon endroit, au bon moisi", "panoplie": "Habillé pour le casse-croûte", "quetes": "Les bons comtés font les bons amis" },
+  "secrets": [
+    {
+      "nom": "Une tresse de trop", "carte": "courant-d-ail", "signe": "secret-caves-de-roquefort-knox-tresse", "geste": "toucher x3",
+      "indice": "Quatre tresses d'ail sèchent sous la poutre. Trois sont bien alignées. La quatrième pend plus bas, toute lustrée, comme le cordon d'une vieille sonnette. Et sa corde n'est pas nouée à la poutre : elle entre dans le mur.",
+      "encore": "Derrière le mur, quelque chose roule. Et quelqu'un a éternué. Ou alors, c'est l'ail.",
+      "trouve": "Ding ! Tout le rayonnage pivote, sans renverser un seul fromage. Derrière dort une cave oubliée : une chaise, une bougie, un coffre, et un bleu si vieux qu'il a de la barbe. Il renifle l'ail sur tes mains. « Ah ! Enfin quelqu'un qui a de la conversation. »",
+      "gagne": {"objets": ["aile-a-l-ail x3", "pleurote-console x4"]}
+    },
+    {
+      "nom": "Sept petits tours et puis s'ouvre", "carte": "chambre-forte-en-gout", "signe": "caves-de-roquefort-knox-coffre-fourme", "geste": "tourner x7",
+      "indice": "Le volant du Coffre-Fourme brille d'un seul côté, là où des mains l'ont poussé. Dans la croûte, juste au-dessus, quelqu'un a gravé sept petits ronds. Et dessous, une assiette vide, bien propre, qui attend.",
+      "encore": "Clic. Un cran de plus. Tu commences à avoir la tête comme une meule.",
+      "trouve": "Sept tours à gauche, plus un petit à droite, par politesse. La porte s'entrouvre, juste assez pour passer la main. Il y a une part de fourme, une serviette, et une voix, très loin au fond : « C'est la tienne. Referme bien, je suis en chemise. »",
+      "gagne": {"objets": ["combinaison-gagnante x3", "minerai-persille x4"], "titre": "Perce les coffres-fourmes"}
+    }
+  ]
 }

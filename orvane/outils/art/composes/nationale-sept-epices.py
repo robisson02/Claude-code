@@ -237,7 +237,7 @@ def nuage(s, x, y, l, graine=1, c="#FFFDF4"):
 
 def panne_cotta():
     """Une petite auto de vacances démoulée au bord de la route : elle fume, elle fuit, elle boude."""
-    s = Scene(900, 800); P = auto(regard=(.26, 0)); s.pose(flaque(150, COULIS, 58), -66, -30, 0)
+    s = Scene(900, 840); s.oy -= 40; P = auto(regard=(.26, 0)); s.pose(flaque(150, COULIS, 58), -66, -30, 0)
     P += [(tourne(limiter(bloc((0, 86, 116), (48, 42, 5), 5), lambda a, b, z: np.hypot(np.maximum(np.abs(a) - 26, 0), np.maximum(b - 104, 0)) - 24), 62, 0, (0, 46, 116)), IVOIRE, .5), (bloc((0, 88, 106), (43, 32, 10), 9), "#42121C", .2)] + [(bille(c, r), COULIS, 1.) for c, r in (((-16, 96, 112), 17), ((14, 90, 114), 19), ((0, 108, 108), 15), ((28, 104, 108), 11), ((-32, 84, 110), 12))]
     P += [(bloc((4, -36, 218), (42, 32, 19), 7), [CUIR, ("#F0D9A8", lambda a, b, z: seuil(-np.abs(np.abs(a - 4) - 22), -5, 2)), ("#6E3A18", lambda a, b, z: seuil(-np.abs(z - 222), -1.6, 1.5))], .35), (tuyau([(-10, -2, 226), (-8, 6, 234), (16, 6, 234), (18, -2, 226)], 3.5), "#5C2E14", .3)]
     sculpter(s, orienter(P, 14), (-220, 220, -130, 330), graine=4); return nuage(nuage(nuage(s, -96, 160, 44, 2), -122, 192, 64, 3), -104, 240, 92, 4)
@@ -245,14 +245,14 @@ def panne_cotta():
 
 def panne_cotta_2():
     """Une roue à terre, et quelqu'un a déjà croqué dedans : cric, crac, croc."""
-    s = Scene(900, 800); P = pencher(auto(((1, 1), (1, -1), (-1, -1)), (-.26, .04)), 5, 1, (70, 0, 0))
+    s = Scene(900, 840); s.oy -= 40; P = pencher(auto(((1, 1), (1, -1), (-1, -1)), (-.26, .04)), 5, 1, (70, 0, 0))
     P += [(rondin((-60, 90, 9 + 18 * i), 26 - i * 2, 9, 4, 2, 14, 3), "#C98A3C" if i % 2 else "#E6B566", .15) for i in range(3)] + [(bille((0, -34, 214), 23), "#C4122C", 1.), (tuyau([(0, -34, 234), (4, -36, 252), (14, -40, 266)], 3), "#5E7A34", .3)]
     P += pencher([roue((-104, 8, 40), 42, True)], -16, 1, (-104, 8, 0)); return sculpter(s, orienter(P, 76), (-240, 240, -130, 330), graine=5)
 
 
 def panne_cotta_3():
     """On l'a commencée : une cuillère plantée dans le toit, et l'auto qui louche dessus."""
-    s = Scene(900, 800); P = refaire(auto(regard=(.02, .34), paupiere=-16, haute=20, cuillere=True), lambda f: lambda a, b, z: f(a + .10 * (z - 40) * (z > 40), b, z))
+    s = Scene(900, 840); s.oy -= 40; P = refaire(auto(regard=(.02, .34), paupiere=-16, haute=20, cuillere=True), lambda f: lambda a, b, z: f(a + .10 * (z - 40) * (z > 40), b, z))
     P += [(tourne(bille((-36, -70, 186), (27, 36, 9)), -34, 0, (-36, -70, 186)), "#DDE3EA", 1.), (boudin((-40, -92, 202), (-54, -128, 258), 6, 10), ["#DDE3EA", (COULIS, lambda a, b, z: seuil(-z, -214, 12) * .8)], 1.)]
     return sculpter(s, orienter(P, 14), (-240, 240, -130, 340), graine=6)
 
@@ -298,7 +298,7 @@ def oeuf(c, R, k=0): return (loin(fondre(R * .7, bille(c, R), bille((c[0], c[1],
 
 def nid(contenu, graine=4):
     """Un trou dans la route, capitonné de paille : des plaques de bitume au sésame soulevées tout autour."""
-    s = Scene(560, 420); r = random.Random(graine); P = []
+    s = Scene(560, 460); s.oy -= 40; r = random.Random(graine); P = []
     for i in range(10):
         t = 36 * i + r.uniform(-7, 7); R = 126 * r.uniform(.95, 1.05); c = (R * math.cos(math.radians(t)), R * math.sin(math.radians(t)), 12)
         P.append((loin(tourne(tourne(bosseler(bloc(c, (30, 38 * r.uniform(.85, 1.1), 15), 5), 2.2, 16, i), r.uniform(8, 24), 1, c), -t, 2, c), c, 66), [BITUME, ("#D9CBAE", lambda x, y, z, i=i: seuil(bruit(x, y, z, 3.4, i), 1.45, .25)), ("#2E2A30", lambda x, y, z, i=i: seuil(bruit(x, y, z, 5, i + 3), 1.2, .5) * .6)], .15))
@@ -384,12 +384,12 @@ def station_essences():
     P += pompe(-66, 112, PAPRIKA, "#E8801F") + pompe(48, 112, "#2F8F8A", "#B5122E"); sculpter(s, grandir(P, K), (-330, 330, -160, 620), graine=6)
     x, y = ici(c[0] + 51, c[1] + 51, 340); piquer(s, taille(anis(110, 12), .84), x * K, y * K, .4, 5)
     for (x, y, z), g in (((-146, 128, 216), 2), ((112, -110, 216), 5)): x, y = ici(x, y, z); pendre(s, x * K, y * K, 10, 32, g)
-    s.oy += 146; return s
+    return s
 
 
 def borne_fontaine():
     """Une borne de nationale, bonnet rouge et bec de cuivre : la seule qui donne à boire sans regarder la plaque."""
-    s = Scene(800, 700); W = 66
+    s = Scene(800, 740); s.oy -= 40; W = 66
     def pierre(a, b, z): d = np.hypot(a, np.maximum(z - 170, 0)) - W + 12; e = np.abs(b) - 38 + 12; return np.maximum(np.hypot(np.maximum(d, 0), np.maximum(e, 0)) + np.minimum(np.maximum(d, e), 0) - 12, -z)
     mousse = lambda k, h: ("#8FA94A", lambda a, b, z: seuil(bruit(a, b, z, 16, k) - z / h, .2, .5) * .8); P = [(bosseler(pierre, 1.4, 22), PIERRE + [mousse(3, 34)], .2), (limiter(grossir(pierre, 5), lambda a, b, z: (150 + .0016 * a * a - z) * .9), [PAPRIKA, ("#8E2415", None)], .7)]
     P += [(rondin((0, 40, 122), 19, 6, 3, 1), LAITON, .9), (tuyau([(0, 40, 122), (0, 66, 124), (0, 78, 116), (0, 80, 104)], 9), LAITON, .9), (boudin((0, 80, 100), (0, 84, 34), 5.5, 7), "#D8F4F7", 1.), (bille((0, 47, 122), 9), "#C9862A", .9)]
@@ -499,11 +499,11 @@ def culture_safran():
 
 
 def mur():
-    """Le muret commun en pavés de pain d'épices, jointoyé et nappé au glaçage."""
+    """Le muret commun en pavés de pain d'épices, jointoyé au sucre et nappé de safran."""
     m = prendre("mur-pierres"); p = np.asarray(m).astype(np.float32); h, s, M = _tsv(p[..., :3]); H, W = M.shape; L = p[..., :3] @ LUM; y, x = np.mgrid[0:H, 0:W]; v = ndi.gaussian_filter((((h > 40) & (h < 170) & (s > .34))).astype(np.float32), 1.5).clip(0, 1)[..., None]
     a, b = (np.asarray(teinter(regler(m, 1, 1.15), c, .94)).astype(np.float32)[..., :3] for c in ("#C06A2E", "#D39440")); o = a * (1 - v) + b * v; d = ndi.distance_transform_edt(p[..., 3] > 200); bas = (y > H * (.94 - .47 * (x / W))) | (v[..., 0] > .4)
     j = ndi.binary_opening((L < 62) & (d > 9) & ~bas, iterations=1); j = ndi.binary_dilation(j, iterations=1); w = ndi.gaussian_filter(j.astype(np.float32), 1.0).clip(0, 1)[..., None]; r = _relief(j, 4)[..., None]; o = o * (1 - w) + _rampe(rvb("#FFF1DA"), np.clip(r[..., 0] * .98, 0, 2)) * w
-    im = Image.fromarray(np.dstack([o, p[..., 3]]).clip(0, 255).astype(np.uint8), "RGBA"); n = np.asarray(napper(im, "#FFF6E6", .085, .22, 6, "#7A3E1C", 18)).astype(np.float32); k = (_lisse(.045, .06, x / W) * (1 - _lisse(.925, .94, x / W)))[..., None]; o = np.asarray(im) * (1 - k) + n * k
+    im = Image.fromarray(np.dstack([o, p[..., 3]]).clip(0, 255).astype(np.uint8), "RGBA"); n = np.asarray(napper(im, "#F7B62E", .085, .22, 6, "#7A3E1C", 18)).astype(np.float32); k = (_lisse(.055, .07, x / W) * (1 - _lisse(.905, .914, x / W)))[..., None]; o = np.asarray(im) * (1 - k) + n * k
     return cadrer(Image.fromarray(o.clip(0, 255).astype(np.uint8), "RGBA"), m)
 
 
@@ -534,7 +534,7 @@ def place():
     P += orienter([(rondin((0, 24, 194), 14, 11, 2, haut=15), ["#E9F4EE"], 1.), (lambda a, b, z: np.maximum(np.hypot(a, b - 24) - 3 - np.abs(z - 180) * .62, np.abs(z - 180) - 21) * .8, ["#E3F2EC", (SAFRAN, lambda a, b, z: seuil(-z, -174, 1) + seuil(-np.abs(z - 190), -5, 1))], 1.), (bloc((0, 24, 203), (17, 7, 3), 2), LAITON, .9), (bloc((0, 24, 157), (17, 7, 3), 2), LAITON, .9)][1:], 45, (X, Y, 0))
     def feuille(c, L, l, a, tons): C, D = math.cos(math.radians(a)), math.sin(math.radians(a)); return (face(lambda u, v, w: bille((L * .92, 0, 0), (L, l, 6))(u * C + v * D, v * C - u * D, w), c), [tons[0], (tons[1], face(lambda u, v, w: seuil(np.sin((v * C - u * D) / l * 5.2), 0, .3), c)), (tons[2], None)], .35)
     T = (SAFRAN, "#FFF4DC", "#B9781E"); c = (12, 26, 74); P += [(tuyau([(11, 26, 12), (7, 23, 40), (12, 26, 76)], 5.5), V, .4), feuille(c, 27, 17, 28, T), feuille(c, 27, 17, 152, T), feuille((12, 28, 76), 24, 13, 90, T), feuille((8, 25, 38), 14, 7, 20, ("#7DB03E", "#8FC24A", "#35602A")), feuille((8, 25, 34), 13, 7, 165, ("#7DB03E", "#8FC24A", "#35602A"))]
-    sculpter(s, P, (-200, 200, -110, 290), graine=3); s.oy += 88; return s
+    sculpter(s, P, (-200, 200, -110, 290), graine=3); return s
 
 
 def glaciere():
@@ -544,7 +544,7 @@ def glaciere():
     P += [(bloc((-28, y, 62), (72, 6, 6), 3), B(5), .1) for y in (-92, 66)] + [(boudin((g * 14, y, 126), (g * 52, y, 4), 7), B(6), .1) for g in (1, -1) for y in (-92, 66)] + [(boudin((-92, y, 66), (-92, y, 4), 6), B(6), .1) for y in (-92, 66)]
     c = (30, 112); P += [(bloc((*c, 36), (40, 56, 36), 9), ["#3E9CCB", ("#1F5F8E", None), ("#FFF6E4", lambda x, y, z: seuil(-np.abs(z - 34), -7, 1.5))], .7), (bloc((*c, 80), (43, 59, 11), 8), ["#FFF9EC", ("#C9B79C", None)], .7), (tuyau([(30, 60, 76), (30, 58, 106), (30, 84, 114), (30, 140, 114), (30, 166, 106), (30, 164, 76)], 5.5), PAPRIKA, .8)]
     P += [(rondin((-6, -20, 154), 17, 17, 4), ["#E9B93A", ("#FFF1CC", lambda x, y, z: seuil(-np.abs(z - 152), -8, 1))], 1.), (rondin((-6, -20, 175), 18, 5, 2), PAPRIKA, .6), (tourne(rondin((14, 40, 140), 26, 2.5, 2), 4, 0, (14, 40, 140)), "#FFFDF4", .8)]
-    sculpter(s, P, (-250, 250, -150, 260), graine=5); s.oy += 112; return s
+    sculpter(s, P, (-250, 250, -150, 260), graine=5); return s
 
 
 RECETTES = {

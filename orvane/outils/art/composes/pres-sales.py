@@ -38,7 +38,9 @@ def fondre(k, *F):
         for g in F[1:]: e = g(x, y, z); h = np.maximum(k - np.abs(d - e), 0) / k; d = np.minimum(d, e) - h * h * k * .25
         return d
     return f
-def unir(*F): return lambda x, y, z: np.minimum.reduce([f(x, y, z) for f in F])
+def unir(*F):
+    def f(x, y, z): return np.minimum.reduce([g(x, y, z) for g in F])
+    f.membres = [m for g in F for m in getattr(g, "membres", [g])]; return f
 def creuser(f, *G): return lambda x, y, z: np.maximum.reduce([f(x, y, z)] + [-g(x, y, z) for g in G])
 def limiter(f, *G): return lambda x, y, z: np.maximum.reduce([f(x, y, z)] + [g(x, y, z) for g in G])
 def pivoter(f, angle, axe=2, c=(0, 0, 0)):
@@ -49,17 +51,51 @@ def bosseler(f, force, p=20, k=0): return lambda x, y, z: (f(x, y, z) - force * 
 def chaine(points, rayons, k=14): return fondre(k, *[boudin(a, b, r, q) for a, b, r, q in zip(points, points[1:], rayons, rayons[1:])])
 
 
+def _viser(g, C, B, t, fond):
+    """Pour des rayons larges de B pixels, l'endroit où chacun arrive tout près de g ; -inf s'il passe à côté."""
+    r = B * .7072; o = np.full(len(C), -np.inf, np.float32); t = t.copy(); a = np.flatnonzero(t > -fond)
+    for k in range(70):
+        if not len(a): return o
+        d = g(*(C[a] + t[a, None] * OEIL).T); m = d < r + 4; o[a[m]] = t[a[m]]; t[a] -= np.sqrt(np.maximum(d * d - r * r, 16)) * .92; a = a[~m & (t[a] > -fond)]
+    o[a] = t[a]; return o
+def _mini(F, ou, Q, actif=None):
+    """La plus petite distance aux points Q ; ou[i] : les points que la pièce i concerne."""
+    o = np.full(len(Q), 999., np.float32)
+    for g, m in zip(F, ou):
+        if actif is not None: m = m[actif[m]]
+        if len(m): o[m] = np.minimum(o[m], g(*Q[m].T))
+    return o
+
+
 def sculpter(s, pieces, zone, ombre=.35, trait=2, graine=1, grain=.10, fond=520, ligne=.5, clair=.10):
-    """Modèle et peint des pièces, puis les pose. pieces : (distance, couleur, brillant, maille) ; couleur : "#…" ou ["#…", ("#…", part(x, y, z))…] ; maille : (hauteur(x, y, z), relief, creux). zone : (x0, x1, y0, y1)."""
-    x0, x1, y0, y1 = map(int, zone); W, H = x1 - x0, y1 - y0; X, Y = np.meshgrid(np.arange(W, dtype=np.float32) + x0 + .5, y1 - .5 - np.arange(H, dtype=np.float32)); O = X.reshape(-1, 1) * DROITE + Y.reshape(-1, 1) * HAUT; F = [p[0] for p in pieces]
-    f = lambda P: functools.reduce(np.minimum, (g(P[:, 0], P[:, 1], P[:, 2]) for g in F)); t = np.full(len(O), float(fond), np.float32); a = np.arange(len(O)); touche = np.zeros(len(O), bool)
+    """Modèle et peint des pièces, puis les pose. pieces : (distance, couleur, brillant, maille) ; couleur : "#…" ou ["#…", ("#…", part(x, y, z))…] ; maille : (hauteur(x, y, z), relief, creux). zone : (x0, x1, y0, y1).
+    On ne demande sa distance à une pièce que là où elle peut compter : d'abord par carrés de 32 puis de 8 pixels, ensuite par petits paquets de points."""
+    x0, x1, y0, y1 = map(int, zone); W, H = x1 - x0, y1 - y0; F, de = zip(*[(g, i) for i, p in enumerate(pieces) for g in getattr(p[0], "membres", [p[0]])]); de = np.array(de)
+    def grille(B): w, h = -(-W // B), -(-H // B); X, Y = np.meshgrid(x0 + B * (np.arange(w, dtype=np.float32) + .5), y1 - B * (np.arange(h, dtype=np.float32) + .5)); return X.reshape(-1, 1) * DROITE + Y.reshape(-1, 1) * HAUT, h, w
+    G32, h, w = grille(32); G8, h8, w8 = grille(8); O, _, _ = grille(1); J, I = np.mgrid[:h8, :w8]; pere = (J // 4 * w + I // 4).ravel(); J, I = np.mgrid[:H, :W]; bloc8 = (J // 8 * w8 + I // 8).ravel()
+    vise = [_viser(g, G8, 8, np.minimum(_viser(g, G32, 32, np.full(len(G32), fond, np.float32), fond)[pere] + 0, fond), fond) for g in F]; t = np.max(vise, 0)[bloc8]; actif = t > -fond; ou = [np.flatnonzero(np.isfinite(k)[bloc8]) for k in vise]; touche = np.zeros(len(O), bool)
     for k in range(100):
-        d = f(O[a] + t[a, None] * OEIL); t[a] -= d * .92; b = d < .4; touche[a[b]] = True; a = a[~b & (t[a] > -fond)]
-        if not len(a): break
-    else: touche[a[f(O[a] + t[a, None] * OEIL) < 1.6]] = True
-    v = np.flatnonzero(touche); P = O[v] + t[v, None] * OEIL; qui = np.stack([g(P[:, 0], P[:, 1], P[:, 2]) for g in F]).argmin(0); e = np.eye(3, dtype=np.float32) * .9; N = np.stack([f(P + e[i]) - f(P - e[i]) for i in range(3)], -1); N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-5)
-    creux = sum(w * np.clip(1 - f(P + N * h) / h, 0, 1.4) for h, w in ((5, .20), (14, .26), (32, .24))); L = np.full(len(P), 1., np.float32); u = np.full(len(P), 5., np.float32); plein = np.ones(len(P), np.float32)
-    for k in range(14): d = f(P + N * 2.5 + LAMPE * u[:, None]); L = np.minimum(L, np.clip(.5 + 5 * d / u, 0, 1)); u += np.clip(d, 5, 40)
+        if not actif.any(): break
+        d = _mini(F, ou, O + t[:, None] * OEIL, actif); t[actif] -= d[actif] * .92; touche |= actif & (d < .4); actif &= (d >= .4) & (t > -fond)
+    else: touche |= actif & (_mini(F, ou, O + t[:, None] * OEIL, actif) < 1.6)
+    v = np.flatnonzero(touche); P = O[v] + t[v, None] * OEIL; rang_ = np.full(len(O), -1); rang_[v] = np.arange(len(v)); d = np.full(len(v), 999., np.float32); qui = np.zeros(len(v), int)
+    for i, (g, m) in enumerate(zip(F, ou)):
+        m = rang_[m[touche[m]]]
+        if len(m): q = g(*P[m].T); k = q < d[m]; d[m[k]] = q[k]; qui[m[k]] = de[i]
+    _, c, n = np.unique((v // W // 6) * 4096 * 256 + (v % W // 6) * 256 + qui % 256, return_inverse=True, return_counts=True); K = np.stack([np.bincount(c, P[:, i]) / n for i in range(3)], -1).astype(np.float32); ray = np.zeros(len(n), np.float32); np.maximum.at(ray, c, np.linalg.norm(P - K[c], axis=1)); loin = [g(*K.T) for g in F]
+    pres = lambda x, y: [np.flatnonzero((k < 1.3 * (ray + x) + y)[c]) for k in loin]; ou = pres(.9, 2.5); e = np.eye(3, dtype=np.float32) * .9; N = np.stack([_mini(F, ou, P + e[i]) - _mini(F, ou, P - e[i]) for i in range(3)], -1); N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-5)
+    creux = sum(w * np.clip(1 - _mini(F, pres(h, h), P + N * h) / h, 0, 1.4) for h, w in ((5, .20), (14, .26), (32, .24))); L = np.full(len(P), 1., np.float32); u = np.full(len(P), 5., np.float32); plein = np.ones(len(P), np.float32)
+    def gene(g):   # les paquets de points à qui la pièce peut faire de l'ombre
+        o = np.zeros(len(K), bool); u = np.full(len(K), 5., np.float32); a = np.arange(len(K))
+        for k in range(40):
+            if not len(a): break
+            j = g(*(K[a] + LAMPE * u[a, None]).T) - 1.3 * (ray[a] + 2.5) - u[a] * .11; m = j < 0; o[a[m]] = True; u[a] += np.maximum(j * .8, 5); a = a[~m & (u[a] < 560)]
+        return np.flatnonzero(o[c])
+    ou = [gene(g) for g in F]; actif = N @ LAMPE > -.5; haut = P.max(0) + 30; bas = P.min(0) - 30
+    for k in range(14):
+        Q = P + N * 2.5 + LAMPE * u[:, None]; actif &= (Q[:, 0] > bas[0]) & (Q[:, 1] < haut[1]) & (Q[:, 2] < haut[2]) & (L > 0)
+        if not actif.any(): break
+        d = _mini(F, ou, Q, actif); L = np.minimum(L, np.clip(.5 + 5 * d / u, 0, 1)); u += np.clip(d, 5, 40)
     for i, p in enumerate(pieces):
         m = qui == i
         if len(p) < 4 or not m.any(): continue
@@ -274,13 +310,12 @@ def tres_gros_sel():
 
 def tres_gros_sel_balance():
     """Le même sur le pèse-personne, qui a rendu ses ressorts."""
-    s = socle(52); L = 122; d = (82, 82, 92); c = (-26, -26, 134); a = 24; o = (-26, -26, 0); C = lait(c, d, 3)
-    corps = pivoter(pivoter(creuser(bosseler(bloc(c, d, 7), 1.4, 34, 3), *tremie((-26, -26, 226), 58), bloc((56, 56, 226), (26, 26, 34), 3), bloc((-108, 56, 50), (22, 20, 26), 3)), 5, 0, (0, -26, 46)), a, 2, o); p = [(corps, [C[0]] + [(q, pivoter(g, a, 2, o)) for q, g in C[1:]], .7, (pivoter(terrasses(48, 3), a, 2, o), 4, .10))]
-    p += [(pivoter(bloc((0, 0, 20), (L, L, 18), 14), -4, 0), "#F1DDB4", .8), (bloc((-16, -16, 41), (L - 30, L - 30, 5), 4), [BRIQUE, ("#8E3B28", lambda x, y, z: 1. * (np.sin(x / 4.5) > .3))], .1)]
-    q = (78, 78, 0); e = lambda r, w, z: (q[0] + r * math.cos(w), q[1] + r * math.sin(w), z); p += [(rondin((q[0], q[1], 42), 58, 16, 6), LAITON, .9), (rondin((q[0], q[1], 56), 48, 5, 2), "#FFFBEF", .4), (boudin(e(0, 0, 62), e(41, 2.9, 62), 4.6, 1.6), "#B5301E", .6), (bille(e(0, 0, 62), 8), LAITON, 1.), (unir(*[boudin(e(33, w, 61), e(42, w, 61), 2.) for w in np.linspace(-2.2, 2.6, 11)]), NOIR, .1)]
+    s = socle(50); L = 104; o = (-20, -20, 0); d = (76, 76, 112); H = 46; c = (-20, -20, H + d[2]); a = 24; T = H + 2 * d[2]; C = lait(c, d, 3); q = (66, 66); e = lambda r, w, z: (q[0] + r * math.cos(w), q[1] + r * math.sin(w), z)
+    corps = pivoter(pivoter(creuser(bosseler(bloc(c, d, 7), 1.4, 34, 3), *tremie((-20, -20, T), 54), bloc((56, 56, T), (26, 26, 40), 3), bloc((-96, 56, 60), (22, 20, 30), 3)), 5, 0, (0, -20, H)), a, 2, o); p = [(corps, [C[0]] + [(k, pivoter(g, a, 2, o)) for k, g in C[1:]], .7, (pivoter(terrasses(48, 3), a, 2, o), 4, .10))]
+    p += [(pivoter(bloc((0, 0, 20), (L, L, 18), 14), -4, 0), "#F1DDB4", .8), (bloc((-12, -12, 41), (L - 26, L - 26, 5), 4), [BRIQUE, ("#8E3B28", lambda x, y, z: 1. * (np.sin(x / 4.5) > .3))], .1), (rondin((*q, 42), 52, 16, 6), LAITON, .9), (rondin((*q, 56), 43, 5, 2), "#FFFBEF", .4), (boudin(e(0, 0, 62), e(36, 2.9, 62), 4.4, 1.6), "#B5301E", .6), (bille(e(0, 0, 62), 7.5), LAITON, 1.), (unir(*[boudin(e(29, w, 61), e(37, w, 61), 2.) for w in np.linspace(-2.2, 2.6, 11)]), NOIR, .1)]
     def ressort(o, dx, dy, n=5): return chaine([(o[0] + dx * i / (4 * n) + 13 * math.cos(i * math.pi / 2), o[1] + dy * i / (4 * n) + 13 * math.sin(i * math.pi / 2), o[2] + 4.2 * i - .05 * i * i) for i in range(4 * n + 1)], [3.2] * (4 * n + 1), 3)
-    p += [(ressort((L + 6, -30, 14), 38, 6), "#A9B4BA", 1.), (ressort((-60, L + 8, 14), -14, 34, 4), "#A9B4BA", 1.), cube((158, -84, 13), 15, 20, 5), cube((-116, 134, 13), 15, 48, 6), cube((-22, -30, 232), 20, 40, 8)]
-    sculpter(s, p, (-230, 240, -130, 320), graine=2, grain=.05, clair=.16); etoiles(s, (-104, 158, 76), (14, 214, 56)); return fini(s)
+    p += [(ressort((L + 4, -34, 12), 26, 4), "#A9B4BA", 1.), (ressort((-50, L + 6, 12), -10, 24, 4), "#A9B4BA", 1.), cube((30, 128, 12), 13, 20, 5), cube((126, 34, 10), 11, 48, 6), cube((-18, -24, T + 6), 20, 40, 8)]
+    sculpter(s, p, (-210, 220, -130, 340), graine=2, grain=.05, clair=.16); etoiles(s, (-92, 190, 76), (18, 246, 56)); return fini(s)
 
 
 # ---------------------------------------------------------------------------------------------------------------------

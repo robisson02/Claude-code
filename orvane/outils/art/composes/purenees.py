@@ -9,7 +9,7 @@ def _de(zone, *noms):
     s = importlib.util.spec_from_file_location("outils_" + zone.replace("-", "_"), os.path.join(ICI, "composes", zone + ".py")); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return [getattr(m, n) for n in noms]
 
 
-piece, tour, courber, croquer, ramure, eclat, rondelle, decoupe, tourner, cadrer, lucarne, matiere, coulis = _de("mont-saint-miche", "piece", "tour", "courber", "croquer", "ramure", "eclat", "rondelle", "decoupe", "tourner", "cadrer", "lucarne", "matiere", "coulis")
+piece, tour, croquer, ramure, eclat, decoupe, tourner, cadrer, lucarne, matiere = _de("mont-saint-miche", "piece", "tour", "croquer", "ramure", "eclat", "decoupe", "tourner", "cadrer", "lucarne", "matiere")
 truite, rouleau = _de("foret-noire", "truite", "rouleau")
 socle, pave = _de("friches-cassees", "socle", "pave")
 persiller, = _de("cote-de-boeuf", "persiller")
@@ -196,7 +196,7 @@ def rochers_duchesse():
 
 
 def rocher_couronne():
-    """Madame la duchesse en personne : la couronne, le collier de perles, et rien à se reprocher."""
+    """Une duchesse de la cour : la couronne, le collier de perles, et rien à se reprocher."""
     s = Scene(); s.pose(pousse(258, 158, 10, .4, ((0, .84), (.12, 1), (.34, .96), (.60, .78), (.82, .52), (1, .34)), graine=11), 0, -10, 0)
     for i in range(11): u = -1 + 2 * i / 10; s.pose(boule(25, "#FDF6E8", .95), u * 90, 98 - 40 * math.cos(u * 1.4), .4, "centre")
     s.pose(boule(36, ROUGE, .9), 0, 34, .4, "centre"); return s.pose(tourner(changer(prendre("h:couronne-avant", haut=124, c1=ROUGE, c2="#7CC3E2"), "gris", "#E6B23E", .9), 6), 2, 150, .45)
@@ -323,7 +323,7 @@ def aie_des_ours():
     def feuille(h, l, c="#4F9A3E", mordue=False):
         t = Scene(int(l * 2) + 40, int(h) + 120); t.pose(F(h, l, c), 0, 0, 0); fil(t, [(0, h * .04), (0, h * .92)], "#A9D27A", 4)
         for k in (.30, .50, .70): [fil(t, [(0, h * (k - .10)), (q * l * .30, h * k)], "#7DB85A", 2) for q in (-1, 1)]
-        if mordue: croquer(t, l * .40, h * .66, h * .15, 10, 3, 0, 2)
+        if mordue: croquer(t, l * .40, h * .66, h * .15, 10, 3, 2, 2)
         return t.rendu()
     for x, a, h, l, c in ((-58, 34, 232, 88, "#4A8F3C"), (62, -36, 226, 86, "#4A8F3C"), (-26, 14, 262, 92, "#57A544"), (92, -58, 180, 70, "#57A544"), (-90, 56, 176, 70, "#57A544")): s.pose(tourner(feuille(h, l, c), a), x * 1.15, 26, .35)
     m = feuille(268, 118, "#62B24A", True); s.pose(tourner(m, -12), 30, 22, .45)

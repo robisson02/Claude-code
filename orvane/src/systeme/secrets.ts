@@ -116,17 +116,15 @@ export function tournerSecret(compte: Compte, a: Artisan, s: SecretDef, e: Essai
   return tours > avant ? { quoi: 'avance', texte: s.encore, reste: g.n - tours } : null;
 }
 
-/** Combien de fois de suite chaque compte est entré sur sa carte par le même côté. */
-const retours = new WeakMap<Compte, { carte: string; de: string; n: number }>();
+/** Par où chaque compte est entré, la dernière fois, sur chaque carte à retours, et combien de fois de suite. Le chemin fait entre deux n'y change rien. */
+const retours = new WeakMap<Compte, Map<string, { de: string; n: number }>>();
 /** On arrive à pied sur une carte, depuis une autre. */
 export function revenirSecret(compte: Compte, a: Artisan, carte: string, de: string): { def: SecretDef; suite: SuiteSecret } | null {
-  const l = D.tout.secrets.filter(s => s.geste.type === 'revenir'), v = retours.get(compte);
-  // L'aller-retour se fait entre deux cartes : le retour chez la voisine ne rompt pas la série
-  if (v && v.carte === de && v.de === carte) return null;
-  const n = v && v.carte === carte && v.de === de ? v.n + 1 : 1;
-  retours.set(compte, { carte, de, n });
-  const def = l.find(s => s.carte === carte && pret(compte, a, s));
+  const def = D.tout.secrets.find(s => s.geste.type === 'revenir' && s.carte === carte);
   if (!def || def.geste.type !== 'revenir') return null;
+  const cartes = retours.get(compte) ?? new Map<string, { de: string; n: number }>(), v = cartes.get(carte), n = v?.de === de ? v.n + 1 : 1;
+  retours.set(compte, cartes.set(carte, { de, n }));
+  if (!pret(compte, a, def)) return null;
   if (n >= def.geste.n) return { def, suite: ouvrir(compte, a, def) };
   return n > 1 ? { def, suite: { quoi: 'avance', texte: def.encore, reste: def.geste.n - n } } : null;
 }

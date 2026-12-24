@@ -97,6 +97,7 @@ def pilier_qui_chauffe():
     s, z = pilier(82, 300, (1,), g=11); farine(s, 10, -34, 280, 56); s.pose(lueur(300, BRAISE, .7), 0, 60, 0, "centre").pose(arche(116, 128, "#D8B98E", 14), 0, 44, .4).pose(arche(88, 106, "#2A130E", 4), 0, 44, 0).pose(prendre("fx-flamme", haut=104), 0, 44, 0).pose(coussin(132, 22, 6, "#D8B98E", 9), 0, 30, .4)
     y = z - 58; fil(s, [(86 * math.sin(math.radians(a)), y - 32 * math.cos(math.radians(a))) for a in range(-92, 93, 12)], "#5B4A40", 13)
     for x, a in ((-58, 8), (-20, -4), (24, 5), (62, -7)): pendu(s, x, y - 26 + abs(x) * .16, epi(88, a), 4)
+    for g, x, q, l in (("miche", -66, 22, 54), ("miche", -22, 28, 50), ("brioche", -46, -4, 66)): s.pose(pain(g, l, "#E8A24A"), x, z + q, .4)                       # elles refroidissent, là-haut, à l'abri des gourmands
     return s
 
 
@@ -419,7 +420,7 @@ def derriere_les_fagots():
 
 def brique_refractaire():
     """Une brique qui a dit non. Le reste du mur s'en remet mal."""
-    s = Scene(); p = lambda x, y, a, g: s.pose(_v.contourner(_brique(104, 62, 46, g), 1).rotate(a, Image.BICUBIC, expand=True), x, y, .35); p(-116, 10, 0, 1); p(112, 14, 6, 2); p(-126, 56, -9, 3); p(120, 62, 14, 4); b = teinter(prendre("m:prix-barrage", haut=262), "#E9C08A", .93, .05); a = np.asarray(b).astype(np.float32).copy(); h, w = a.shape[:2]; y = np.arange(h)[:, None] / h; x = np.arange(w)[None, :] / w; a[..., :3] *= (1 - .55 * _lisse(.13, .0, y) * (.6 + .4 * np.sin(x * 21)))[..., None]; b = Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGBA"); s.pose(lueur(330, BRAISE, .45), 0, 130, 0, "centre").pose(b, 0, -26, .4)
+    s = Scene(); p = lambda x, y, a, g: s.pose(_v.contourner(_brique(104, 62, 46, g), 1).rotate(a, Image.BICUBIC, expand=True), x, y, .35); p(-116, 10, 0, 1); p(112, 14, 6, 2); p(-126, 56, -9, 3); p(120, 62, 14, 4); b = teinter(prendre("m:prix-barrage", haut=262), "#F6B874", .93, .06); a = np.asarray(b).astype(np.float32).copy(); h, w = a.shape[:2]; y = np.arange(h)[:, None] / h; x = np.arange(w)[None, :] / w; a[..., :3] *= (1 - .55 * _lisse(.13, .0, y) * (.6 + .4 * np.sin(x * 21)))[..., None]; b = Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGBA"); s.pose(lueur(330, BRAISE, .45), 0, 130, 0, "centre").pose(b, 0, -26, .4)
     s.pose(lueur(110, "#FF8A24", .7), 70, 166, 0, "centre"); return fissure(s, [(84, 214), (64, 186), (82, 160), (62, 132), (74, 108)], 15, "#6B2410", "#FFD9A0", True, 3)
 
 
@@ -447,8 +448,8 @@ def cloture():
     """Une clôture en rouleaux à pâtisserie : personne n'a jamais sauté par-dessus."""
     im = teinter(changer(prendre("cloture"), "vert", "#8A6A48"), "#8A5230", .7); w, h = im.size; o = im.copy()
     for x, y0, y1, l in ((.150, .115, .955, 66), (.340, .205, .900, 54), (.486, .160, .860, 54), (.634, .115, .815, 54), (.800, .020, .790, 66)):
-        H_ = round((y1 - y0) * h); r = l / 2; p = tourner([(0, r * .34), (H_ * .035, r * .52), (H_ * .13, r * .50), (H_ * .15, r * .34), (H_ * .17, r), (H_ * .84, r), (H_ * .86, r * .34), (H_ * .88, r * .50), (H_ * .985, r * .50)], lambda q, v, a: (np.ones(q.shape + (3,), np.float32) * rvb("#D9A05E"), 1.02 + .07 * np.sin(q * .5 + v / 26)), .22, round(x * 100), doux=.05); X, Y = round(x * w - p.width / 2), round(y0 * h); g = Image.new("L", o.size); g.paste(p.getchannel("A"), (X + 6, Y + 5)); b = np.asarray(o).astype(np.float32).copy(); b[..., :3] *= 1 - np.asarray(g.filter(ImageFilter.GaussianBlur(4)))[..., None] / 255. * .4; o = Image.fromarray(b.astype(np.uint8), "RGBA"); o.alpha_composite(p, (max(0, X), Y))
-    return saupoudrer(o, FARINE, .4, 3)
+        H_ = round((y1 - y0) * h); r = l / 2; p = tourner([(0, r * .34), (H_ * .035, r * .52), (H_ * .13, r * .50), (H_ * .15, r * .34), (H_ * .17, r), (H_ * .84, r), (H_ * .86, r * .34), (H_ * .88, r * .50), (H_ * .985, r * .50)], lambda q, v, a, H_=H_: (np.where(((v > H_ * .16) & (v < H_ * .85))[..., None], rvb("#E8AE6C"), rvb("#D0432F")), 1.04 + .07 * np.sin(q * .5 + v / 26)), .22, round(x * 100), doux=.12); X, Y = round(x * w - p.width / 2), round(y0 * h); g = Image.new("L", o.size); g.paste(p.getchannel("A"), (X + 6, Y + 5)); b = np.asarray(o).astype(np.float32).copy(); b[..., :3] *= 1 - np.asarray(g.filter(ImageFilter.GaussianBlur(4)))[..., None] / 255. * .4; o = Image.fromarray(b.astype(np.uint8), "RGBA"); o.alpha_composite(p, (max(0, X), Y))
+    return saupoudrer(o, FARINE, .22, 3)
 
 
 def torche(): im = prendre("torche"); m = np.zeros((im.height, im.width), np.uint8); m[round(im.height * .43):] = 255; return Image.composite(teinter(im, CUIVRE, .72, .10), im, Image.fromarray(m).filter(ImageFilter.GaussianBlur(5)))
@@ -457,7 +458,8 @@ def lanterne(): return changer(changer(prendre("lanterne"), "gris", CUIVRE, .8),
 
 def rochers():
     """Le tas de charbon : il couve quelque chose."""
-    s = Scene(); s.pose(lueur(420, "#FF6A1A", .5), 0, 90, 0, "centre"); return charbons(s, ((-90, 96, 190), (70, 104, 200), (0, 176, 180), (-140, 6, 180), (128, 2, 190), (-10, -28, 230)), 12)
+    s = Scene(); n = lambda *p: [s.pose(prendre("i:charbon", large=l, c1="#4A3833", c2="#4A3833", angle=a, miroir=l % 20 > 9), x, y, .35) for x, y, l, a in p]; n((-74, 116, 176, 6), (84, 112, 184, -8), (4, 176, 176, 3)); s.pose(lueur(430, "#FF7A1E", .95), 0, 104, 0, "centre")
+    [s.pose(prendre("i:braise", large=l, c1="#FF8A24", c2="#FFD36A"), x, y, .2) for x, y, l in ((-64, 62, 130), (62, 58, 136), (2, 104, 116))]; n((-146, 6, 172, -6), (142, 2, 180, 8), (-46, -10, 168, 5), (62, -30, 196, -5)); return s
 
 
 # ---- Les signes des secrets ----

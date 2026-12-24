@@ -190,6 +190,21 @@ def palette_eventail():
     s = neiger(s, .075, .45, 6); gravats(s, -104, -10, 116); dalle(s, 6, -22, 120, -6, 7, True); return clou(s, 104, 0, 70, -6, 52)
 
 
+def palette_viaduc():
+    """La faille s'est ouverte en dessous. On a garé dessus quand même."""
+    s = Scene(900, 900); pile(s, -84, 44, 4, 88, 118, 41, 32, (0, 4, -3)); pile(s, 84, 44, 4, 88, 118, 77, 32, (3, -2, 0)); palette(s, H * 2 - D * 88 + Z * 128, H + Z * .03, D, 272, 126, 9, 18, 13, manque=(3,)); s = neiger(s, .06, .6, 12)
+    s.pose(auto(ROUGE, 116).rotate(5, Image.BICUBIC, expand=True), 22, 158, .4); s.pose(cone(70), 2, 2, .35); dalle(s, -112, -22, 104, -8, 8, True); dalle(s, 116, -20, 108, 9, 9); return gravats(s, 40, -26, 62)
+
+
+def palette_dos_rond():
+    """Le tas a fait le dos rond : il plie, mais il ne rompt pas."""
+    s = Scene(900, 900); f = lambda x, z, u, l, g: palette(s, H * x - D * 60 + Z * z, u, D, l, 92, 8, 18, g)
+    for k, (r, n) in enumerate(((62, 3), (95, 4), (128, 5))):
+        for c in (-1, 1): f(c * r, 46, Z - H * c * .001, 92, 81 + 4 * k + c)
+        for i in sorted(range(n), key=lambda i: math.sin(math.pi * (i + .5) / n)): t = math.pi * (i + .5) / n; f(r * math.cos(t), 94 + r * math.sin(t), H * -math.sin(t) + Z * math.cos(t), 2 * r * math.tan(math.pi / 2 / n) + 14, 51 + 10 * k + i)
+    s = neiger(s, .05, .5, 15); s.pose(cone(78), -4, 0, .35); dalle(s, -112, -22, 92, -8, 8); dalle(s, 110, -18, 104, 10, 9, True); return gravats(s, 44, -26, 62)
+
+
 def coussin(l, h, rayon, couleur, relief=16, graine=1, trait=2):
     """Une tôle emboutie aux coins ronds : carrosserie, panneau, coussin."""
     m = Image.new("L", (l * 2, h * 2)); ImageDraw.Draw(m).rounded_rectangle((2, 2, 2 * l - 4, 2 * h - 4), rayon * 2, fill=255); a = np.asarray(m.resize((l, h), Image.LANCZOS)); im = peau(np.clip(_relief(np.pad(a > 128, 3), relief)[3:-3, 3:-3] * _grain(h, l, graine, .05), 0, 2), couleur, a); return contourner(im, trait) if trait else im
@@ -741,7 +756,7 @@ def signe_point():
     s.im.alpha_composite(o.resize(s.im.size, Image.LANCZOS)); return s.pose(auto(ROUGE, 84), -122, 436, .4)
 
 
-RECETTES = {"massif-centrale-palette-tectonique": palette_tectonique, "massif-centrale-palette-tectonique~2": palette_faille, "massif-centrale-palette-tectonique~3": palette_eventail,
+RECETTES = {"massif-centrale-palette-tectonique": palette_tectonique, "massif-centrale-palette-tectonique~2": palette_faille, "massif-centrale-palette-tectonique~3": palette_eventail, "massif-centrale-palette-tectonique~4": palette_viaduc, "massif-centrale-palette-tectonique~5": palette_dos_rond,
     "massif-centrale-mille-parkings": mille_parkings, "massif-centrale-mille-parkings~2": mille_parkings_vrille, "massif-centrale-mille-parkings~3": mille_parkings_entame,
     "massif-centrale-grue-yere": grue_yere, "massif-centrale-grue-yere~2": grue_yere_relevee,
     "massif-centrale-prospec-tas": prospec_tas, "massif-centrale-prospec-tas~2": prospec_bonhomme, "massif-centrale-prospec-tas~3": prospec_avion,

@@ -165,9 +165,13 @@ Neuf cartes par zone, chacune avec un nom en jeu de mots et un rôle :
 - **1 village** : le Four banal de la zone, 2 à 5 PNJ, un marchand, un établi (tous les artisanats), pas de monstres. C'est là
   que la zone change quand son boss est vaincu (partie 8) ;
 - **1 entrée de donjon** : la porte, son gardien (qui vend ou échange la clé), un ou deux groupes de monstres ;
-- **6 cartes sauvages** : 2 à 4 groupes de monstres, des ressources à récolter, parfois un PNJ, un secret (coffre, recoin) ;
+- **6 cartes sauvages** : 2 à 4 groupes de monstres, des ressources à récolter, parfois un PNJ, un secret (voir plus bas) ;
 - **1 carte remarquable** : un paysage unique de la zone (la Pyramide de Conserves, le Visage de l'Idole, le Pont de saucisson…),
   souvent un défi, une quête ou un monstre rare.
+
+**Deux secrets par zone** : un signe discret, posé sur une carte sans flèche ni nom, qu'une lueur trahit de tout près. On le touche, on lit un
+indice, on devine le geste (toucher, attendre, tourner autour, apporter, revenir par le même côté, répondre). Trouvé une fois, trouvé pour tout
+le compte ; le carnet (Succès › Secrets) garde les indices.
 
 Les bords des cartes mènent aux cartes voisines (la marche, le premier moyen de voyage). Entre deux zones, un bord peut être fermé
 par la nature (mer, falaise, montagne) : il faut alors un passage.
@@ -247,7 +251,11 @@ fabrication. Une fabrication prend un instant ; on peut fabriquer par lots.
 - **La Commande du jour** : une commande d'artisan différente chaque jour (calendrier de 366 fêtes gourmandes inventées), un objet à
   livrer, un bonus d'XP pour la journée.
 - **Succès** : au moins 200 (zones, boss sous condition, collections, métiers, exploration, panoplies, humour), avec des points et
-  des titres.
+  des titres. Ceux de chaque zone sont montés tout seuls ; ceux de tout le jeu sont écrits dans `donnees/communs/succes.json`. Une partie
+  commencée avec une version plus ancienne reçoit sans bruit ceux qu'elle méritait déjà.
+- **L'Implantation** : une fois le chapitre de Grand-Étal fini, le Moineau-Prix revient bâtir son nid. Le nid gagne des brindilles chaque
+  jour ; fabriquer, vendre, acheter et livrer la Commande du jour en retirent (une fois par jour chacun). Nid fini : un étal ferme, et on peut
+  défier l'oiseau au niveau de l'artisan ; vaincu, il laisse une brindille d'embrouille et tout recommence.
 
 ## 9. Donjons
 - **26 donjons** (un par zone sauf Grand-Étal, dont le Moineau-Prix est un événement ; le Grand Fournil en a deux : la Salle des Cadences,
@@ -268,7 +276,10 @@ fabrication. Une fabrication prend un instant ; on peut fabriquer par lots.
 - **Le Service sans fin** : un donjon aux étages sans fin ; entre deux étages, on choisit une « recette » (bonus) et une « contrainte »
   (malus) ; classement local.
 - **Le Concours des Halles** : affronter des brigades d'artisans dirigées par l'ordinateur, avec un classement.
-- **Le boss secret, Colissos** : après la fin, un colis géant livré par erreur à Grand-Étal.
+- **Le boss secret, le Colissos** (niveau 200) : après la fin, un colis géant livré par erreur à Grand-Étal, qu'on finit par trouver au Dernier
+  Kilomètre, dans la Massif-Centrale. Il ne bouge pas : son tapis roulant pose des cartons annoncés une manche à l'avance. On garde un carton pour
+  que sa ficelle tienne, sinon un boss « reconditionné » en sort ; un tampon « Retour gratuit » renvoie le coup suivant, et se signe pour 1 CM.
+  Il ne compte pas pour libérer le pays, et ses succès restent cachés.
 
 ## 11. Ce que l'écran montre
 - **Exploration** : la carte plein écran ; en haut, zone, coordonnées, heure, médaillon de l'artisan (niveau, Victuailles, XP) ;

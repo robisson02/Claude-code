@@ -396,5 +396,26 @@
       ]
     }
   ],
-  "succes": { "liberee": "À vos souhaits", "bestiaire": "Lait entier", "cartes": "Au fil du lait", "panoplie": "Habit de lait-mière", "quetes": "Tout est bien qui finit lait" }
+  "succes": { "liberee": "À vos souhaits", "bestiaire": "Lait entier", "cartes": "Au fil du lait", "panoplie": "Habit de lait-mière", "quetes": "Tout est bien qui finit lait" },
+  "secrets": [
+    {
+      "nom": "Goutte que goutte", "carte": "peau-du-lait", "signe": "secret-lac-tose-peau", "geste": "toucher x3",
+      "indice": "Sur la peau du lait, un rond plus sombre que le reste : ici, elle est fine, fine. Au bord, une paire de sabots, bien côte à côte. Dessous, quelque chose brille et tinte comme un verre. Ça a l'air de porter. Presque.",
+      "encore": "Boing ! La peau se creuse, réfléchit, et te renvoie. Elle a failli dire oui.",
+      "trouve": "Floc ! Tu passes à travers, et te voilà au sec, sous une cloche de verre. Sur un coussin, la toute première goutte du lac. Une étiquette dit : « Ne pas finir. » Juste à côté, un coffre, avec une autre étiquette : « Ça, tu peux. »",
+      "gagne": {"objets": ["soupe-au-lait x3", "nuit-blanche x4"]}
+    },
+    {
+      "nom": "Le pot aux roses", "carte": "adieu-veau-vache-cochon", "signe": "secret-lac-tose-eclats", "geste": "repondre",
+      "questions": [
+        ["Trois éclats, trois bêtes peintes. Laquelle poses-tu en premier ?", "Le veau.", "La vache.", "Le cochon."],
+        ["Clic. Ça tient. Et ensuite ?", "La vache.", "Le cochon.", "Encore un veau."],
+        ["Il reste un trou, et un seul éclat.", "Le cochon.", "De la colle.", "Une petite pause."]
+      ],
+      "indice": "Trois éclats de l'anse du grand pot, et chacun a sa bête peinte : un cochon, un veau, une vache. Ils s'emboîtent, mais pas n'importe comment. Perrette leur a dit adieu à tous les trois. Dans l'ordre : elle y tient.",
+      "encore": "Crac. L'anse retombe. Sur son éclat, la vache lève les yeux au ciel.",
+      "trouve": "Clac ! L'anse tient. Dessous, une porte s'ouvre sur une pièce toute ronde, avec un pot, et dans le pot, des roses. C'est ici que Perrette range ses projets. Sur sa liste : « Lundi, tout renverser. Mardi, tout ramasser. Mercredi, une glace. »",
+      "gagne": {"objets": ["riz-bien-qui-rira-le-dernier x3", "creme-coeur x4"], "titre": "Coup de pot"}
+    }
+  ]
 }

@@ -460,7 +460,7 @@
             "> Fais une moitié. Je fais l'autre.",
             "(Il s'arrête. Ses jambes continuent un moment sans lui.) … On peut être DEUX ?",
             "> (Prendre la meule de l'autre côté.)",
-            "(Au bout de la route, il y a une boîte aux lettres, grande comme une maison. « FORT-MAGE, ARRIVAGES ». La fente est toute ronde. On pousse. … Poum.)",
+            "(Au bout de la route, il y a une boîte aux lettres, grande comme une maison. « FORT-MAGE, ARRIVAGES ». En bas, une petite porte, juste à la taille d'une meule. On pousse. … Poum.)",
             "> On est arrivés.",
             "(Il regarde ses pieds. Ils ne font rien. Il s'assied. Pas un klaxon. Un peu de vent.) … C'est donc ça, la fin. C'est tout petit. (Il enlève un sabot, puis l'autre.) On est bien.",
             "> (S'asseoir aussi. Un bon moment.) {donner accuse-de-reception}"
@@ -547,5 +547,20 @@
       ]
     }
   ],
-  "succes": { "liberee": "À bon chat, bon Rat-Co", "bestiaire": "Poids lourds et petites bêtes", "cartes": "Toutes directions", "panoplie": "Chat-pardé des oreilles aux pattes", "quetes": "La première sortie" }
+  "succes": { "liberee": "À bon chat, bon Rat-Co", "bestiaire": "Poids lourds et petites bêtes", "cartes": "Toutes directions", "panoplie": "Chat-pardé des oreilles aux pattes", "quetes": "La première sortie" },
+  "secrets": [
+    {
+      "nom": "À l'œil", "carte": "dernier-kilometre", "signe": "secret-massif-centrale-boite", "geste": "apporter lentille-clairvoyante",
+      "indice": "Une boîte aux lettres grande comme une maison. Vide. Sa fente est si mince qu'elle la plisse : « C'est le facteur ? » Non, c'est un cône. « Et là ? » Toujours le cône. Des lunettes, peut-être ? Par la fente, ça ne passera jamais.",
+      "trouve": "Elle cligne. « Une route ! Un cône ! TOI ! » De joie, elle s'ouvre en grand. Dedans, un coffre tout neuf, jamais servi, faute de courrier. « Prends, c'est à l'œil. » Puis elle regarde loin, très loin, et ne bouge plus. « Dis… ce grand carton qui marche, là-bas, avec ses ficelles. C'est pour moi ? »",
+      "gagne": {"objets": ["basalte-obeissant x3", "poule-au-pot-d-echappement x3"]}
+    },
+    {
+      "nom": "Faire le point", "carte": "rond-point-d-interrogation", "signe": "secret-massif-centrale-point", "geste": "tourner x7",
+      "indice": "Au milieu de la pelouse, un grand crochet de bitume a l'air de te poser une question. Laquelle ? Il manque le bas. Autour, l'herbe est usée en rond, et le vent chantonne : « Un tour pour lundi, un tour pour mardi… »",
+      "encore": "Le crochet te suit des yeux. Dans la pelouse, quelque chose de rond pousse un peu. La semaine n'est pas finie.",
+      "trouve": "Plop ! Un point sort de l'herbe, bien rond, et court se ranger sous le crochet. La question est enfin entière. Elle s'éclaircit le bitume, et elle demande, très poliment : « Pardon, la sortie ? » Sous le point, un coffre. Dedans, trois autres points, de rechange. Au cas où…",
+      "gagne": {"objets": ["point-de-suspension x3", "brin-de-folie x3"], "titre": "Fait toujours le point"}
+    }
+  ]
 }

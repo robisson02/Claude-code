@@ -477,6 +477,13 @@
       "indice": "Une seule vache regarde par ici, et elle avait raison. Un escalier descend dans la falaise, une marche sur deux en gros sel. Tout en bas, quelque chose brille.",
       "encore": "Une marche. Encore une. Ça sent l'algue, le sel et le vieux cuir.",
       "trouve": "Au dernier palier, un coffre, et une fenêtre taillée dans la falaise. On y voit la mer, et tout là-haut, une tête de vache qui hoche doucement. Elle attendait quelqu'un avec des mains.",
-      "gagne": { "objets": ["corne-de-brume x3", "sel-bien-leche x4"] } }
+      "gagne": { "objets": ["corne-de-brume x3", "sel-bien-leche x4"] } },
+    {
+      "nom": "La première poêle", "carte": "cote-a-cote", "signe": "secret-cote-de-boeuf-poele", "quand": "heure 21-5", "geste": "toucher x5",
+      "indice": "Une poêle, enterrée jusqu'au manche. Trois galets bien persillés montent la garde. La nuit, le Phare-à-Moelle tourne, tourne, et s'arrête une seconde pile ici. Un capitaine n'enterre pas n'importe quoi.",
+      "encore": "Une poignée de sable en moins. Le faisceau revient, s'attarde, et repart. On dirait qu'il t'éclaire exprès.",
+      "trouve": "C'est bien elle : cabossée, un œuf au plat gravé au fond, la toute première du Capitaine Rhum-Steak. Dessous, un coffre. Tu gardes le coffre. Mais la poêle, tu la recouches, et tu la bordes avec le sable. Cette nuit-là, le phare s'arrête une seconde de plus.",
+      "gagne": {"objets": ["jambe-de-boeuf x3", "pave-dans-la-mer x3"], "titre": "S'attache très vite"}
+    }
   ]
 }

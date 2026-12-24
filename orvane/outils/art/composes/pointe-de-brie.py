@@ -102,9 +102,9 @@ def brie_a_brac_etal():
 
 def brie_a_brac_arche():
     """L'arche de la falaise : une meule plantée debout, mangée au milieu, avec la lanterne du gardien et son carré d'herbe."""
-    s = socle(44); R, h, cz = 158, 92, 104; plat = lambda f: lambda x, y, z: f(x, z - cz, h / 2 - y); trou = lambda x, y, z: np.minimum(np.hypot(x - 10, y + 22) - 60, np.maximum(np.abs(x - 10) - 60, y + 22)); forme = lambda x, y, z: np.maximum(np.maximum(rondin((0, 0, h / 2), R, h / 2, 9)(x, y, z), -y - cz), -(trou(x, y, z) + 10 * np.sin(np.clip(z / h, 0, 1) * math.pi) * (.8 + .4 * bruit(x, y, 0 * z, 26, 3))))
+    s = socle(44); R, h, cz = 150, 88, 100; plat = lambda f: lambda x, y, z: f(x, z - cz, h / 2 - y); trou = lambda x, y, z: np.minimum(np.hypot(x - 10, y + 22) - 60, np.maximum(np.abs(x - 10) - 60, y + 22)); forme = lambda x, y, z: np.maximum(np.maximum(rondin((0, 0, h / 2), R, h / 2, 9)(x, y, z), -y - cz), -(trou(x, y, z) + 10 * np.sin(np.clip(z / h, 0, 1) * math.pi) * (.8 + .4 * bruit(x, y, 0 * z, 26, 3))))
     f, C, *r = brie(forme, R, h, 8); p = [(plat(f), [C[0]] + [(q, plat(w)) for q, w in C[1:]], r[0], (plat(r[1][0]), 4, .2)), mare(10, 56, 80, 54, 10), coulee(((-34, 4, 122), 22, 9), ((52, 10, 118), 34, 9), ((66, 0, 98), 18, 8))]
-    p += [(boudin((6, 34, 142), (6, 34, 112), 2.2), CORDE, .1), (unir(rondin((6, 34, 108), 17, 6, 3), rondin((6, 34, 60), 19, 6, 3), bille((6, 34, 116), 7), *[boudin((6 + 16 * math.cos(a), 34 + 16 * math.sin(a), 62), (6 + 16 * math.cos(a), 34 + 16 * math.sin(a), 106), 2.2) for a in np.linspace(.3, 6.6, 6)[:5]]), CANARD, .6), (bille((6, 34, 84), (13, 13, 18)), LUEUR, .5), tonnelet((-92, 106, 42), 35, 42), bouee((126, 70, 40), 42, 15, 0, (24, 1), (34, 2))]
+    p += [(boudin((6, 34, 142), (6, 34, 112), 2.2), CORDE, .1), (unir(rondin((6, 34, 108), 17, 6, 3), rondin((6, 34, 60), 19, 6, 3), bille((6, 34, 116), 7), *[boudin((6 + 16 * math.cos(a), 34 + 16 * math.sin(a), 62), (6 + 16 * math.cos(a), 34 + 16 * math.sin(a), 106), 2.2) for a in np.linspace(.3, 6.6, 6)[:5]]), CANARD, .6), (bille((6, 34, 84), (13, 13, 18)), LUEUR, .5), tonnelet((-58, 112, 42), 34, 42), bouee((112, 74, 40), 41, 15, 0, (24, 1), (34, 2))]
     p += [(bosseler(limiter(bille((0, 0, cz + R - 26), (92, 44, 36)), lambda x, y, z: cz + np.sqrt(np.maximum(R * R - x * x, 0)) - z - 5 - 5 * np.sin(x / 7)), 5, (5, 5, 14)), ["#8FB05E", ("#C3D685", lambda x, y, z: seuil(bruit(x, y, z, (4, 4, 20)), .5, .6))], .05, (veines("", 2), 6, .5))]
     modeler(s, p, (-240, 240, -120, 330), 3); u, v = ecran(6, 34, 84); s.pose(lueur(130, LUEUR, .55), u, v, 0, "centre"); return fini(s)
 
@@ -123,6 +123,22 @@ def casier_cellule():
     modeler(s, p, (-190, 190, -130, 340), 4)
     for k in (-1, 1): filet(s, [(E[0] + k * 15, E[1] + 20), (E[0] + k * 34, E[1] + 84), (E[0] + k * 70, E[1] + 146), (E[0] + k * 116, E[1] + 142)], H, 5, 2, .15)
     filet(s, [(E[0] - 9, E[1] - 14), (E[0], E[1] - 9), (E[0] + 9, E[1] - 14)], "#5A2214", 3.4, ombre=0); return fini(s)
+
+
+def casier_juge():
+    """Le casier judiciaire et son juge : un crabe en perruque, le marteau levé. Silence dans la bourriche !"""
+    s = socle(54); L, R, z0 = 96, 66, 14; osier = "#6E4E33"; H = "#E2602B"; A = lambda y, z: np.arctan2(z - z0, y); sol = lambda x, y, z: z0 - 2 - z
+    filet_ = lambda x, y, z: np.maximum(seuil(np.abs(np.sin((x + A(y, z) * R) / 8.5)), .965, .05), seuil(np.abs(np.sin((x - A(y, z) * R) / 8.5)), .965, .05)); bout = lambda x, y, z: np.maximum(seuil(np.abs(np.sin((y + z) / 8.5)), .965, .05), seuil(np.abs(np.sin((y - z) / 8.5)), .965, .05))
+    p = [(limiter(rondin((0, 0, z0), R - 7, L - 5, 3, 0), sol), ["#33241D", (ORANGE, lambda x, y, z: np.where(np.abs(x) > L - 7, bout(x, y, z), filet_(x, y, z)))], .1), (bloc((0, 0, 7), (L + 8, R + 8, 8), 4), BOIS, .1, (veines("", 0, 1), 4, .4))]
+    p += [(limiter(unir(*[anneau((x, 0, z0), R, 7, 0) for x in (-L, 0, L)]), sol), osier, .15, (lambda x, y, z: np.abs(np.sin(A(y, z) * 13 + x * .4)), 4, .5)), (unir(*[boudin((-L, R * math.cos(q), z0 + R * math.sin(q)), (L, R * math.cos(q), z0 + R * math.sin(q)), 4.6) for q in np.linspace(.35, 2.79, 6)]), osier, .15)]
+    zc = z0 + R + 26; tourne = lambda f: pivoter(f, 45); C = ecran(0, 0, zc); q = lambda u, v, w=0: pt(C[0] + u, C[1] + v, w); carapace = [H, ("#F7B27A", lambda x, y, z: seuil(zc - 10 - z, 0, 10) * .8), ("#B8401C", lambda x, y, z: seuil(bruit(x, y, z, 11), 1., .5) * .6)]
+    p += [(fondre(10, tourne(bille((0, 0, zc), (44, 62, 29)))), carapace, .8), (unir(*[chaine([q(k * 44, -8, 30 + 10 * i), q(k * (72 + 5 * i), 6 - 12 * i, 44 + 16 * i), q(k * (80 + 6 * i), -26 - 12 * i, 52 + 18 * i)], (7, 6, 3), 5) for k in (-1, 1) for i in range(3)]), H, .8)]
+    boucles = lambda x, y, z: np.abs(np.sin(np.hypot(y - x, 0) * .16)) * .5 + .5 * np.abs(np.sin(z * .34)); p += [(bosseler(tourne(bille((-4, 0, zc + 20), (38, 47, 24))), 2, 9), "#FFFBF0", .1, (boucles, 7, .4))] + [(unir(*[bille(q(k * (44 - 2 * i), 8 - 14 * i, 40 + 6 * i), (10, 10, 8.5)) for i in range(4)]), "#FFFBF0", .1, (lambda x, y, z: np.abs(np.sin((x - y) * .3)), 4, .3)) for k in (-1, 1)]
+    for k in (-1, 1): p += [(boudin(q(k * 15, 4, 50), q(k * 17, 36, 62), 5), H, .6), (bille(q(k * 17, 40, 64), 12), "#FFFDF4", .9), (bille(q(k * 14, 39, 88), 5.6), "#231B1A", 1.), (boudin(q(k * 5, 46, 90), q(k * 27, 56, 86), 4.4), "#B8401C", .5)]
+    p += [(fondre(9, chaine([q(50, 2, 40), q(80, 14, 50), q(92, 44, 50)], (10, 9, 10), 6), bille(q(97, 66, 54), (21, 21, 24)), boudin(q(78, 66, 56), q(80, 92, 58), 9, 6), boudin(q(104, 76, 56), q(100, 100, 58), 11, 6)), carapace[:1], .9), (boudin(q(76, 74, 74), q(128, 112, 74), 5.5), "#B07A43", .3), (boudin(q(112, 132, 74), q(142, 92, 74), 16), "#B07A43", .3), (unir(*[boudin(q(118 + i, 124 - i * 1.33, 74), q(121 + i, 120 - i * 1.33, 74), 17.4) for i in (0, 15)]), LAITON, .9)]
+    p += [(fondre(9, chaine([q(-50, -2, 40), q(-84, 8, 56), q(-94, -14, 70)], (10, 9, 10), 6), bille(q(-98, -30, 78), (22, 22, 22)), boudin(q(-114, -34, 80), q(-122, -56, 90), 10, 6), boudin(q(-90, -44, 84), q(-98, -64, 94), 9, 5)), carapace[:1], .9)]
+    v = (22, R + 8, 40); p += [placer((bloc((0, 0, 0), (17, 8, 15), 5), LAITON, .9), v), placer((limiter(anneau((0, 0, 12), 10, 4, 1), lambda x, y, z: 10 - z), "#C9CDD0", 1.), v), placer((unir(rondin((0, 8, 2), 4, 2, 1, 1), bloc((0, 8, -4), (1.8, 2, 5), 1)), NUIT, 0), v)]
+    modeler(s, p, (-200, 200, -130, 280), 6); filet(s, [(C[0] - 12, C[1] - 13), (C[0], C[1] - 7), (C[0] + 12, C[1] - 13)], "#5A2214", 4, ombre=0); return fini(s)
 
 
 def coq_en_pate():
@@ -236,11 +252,11 @@ def colonne_brie():
 # ---------------------------------------------------------------------------------------------------------------------
 def marches():
     """Huit marches taillées dans la croûte, qui descendent dans l'eau ; et là-dessous, on dirait bien…"""
-    s = socle(118, 900, 800); masse = bosseler(fondre(36, bloc((0, -66, 84), (106, 66, 92), 30), bloc((0, 6, 44), (98, 84, 52), 26), bloc((-74, 40, 70), (30, 50, 54), 24)), 5, 40, 3); vide = lambda x, y, z: np.minimum.reduce([np.maximum(np.maximum(np.abs(x) - 45, -96 + 23 * i - y), 154 - 19 * i - z) for i in range(8)]); prof = lambda x, y, z: -masse(x, y, z) + 1.4 * bruit(x, y, z, 11)
+    s = socle(118, 900, 800); masse = bosseler(fondre(36, bloc((0, -66, 84), (106, 66, 92), 30), bloc((0, 6, 44), (98, 84, 52), 26), bloc((-74, 40, 70), (30, 50, 54), 24)), 5, 40, 3); vide = lambda x, y, z: np.minimum.reduce([np.maximum(np.maximum(np.abs(x) - 45, -96 + 23 * i - y), 154 - 19 * i - z) for i in range(8)]); prof = lambda x, y, z: -masse(x, y, z) + 1.4 * bruit(x, y, z, 11) + 30 * ((np.abs(x) < 44.5) & (y > -96.5) & (y < 80))
     roc = (creuser(masse, vide, lambda x, y, z: z), [PATE, ("#FFEBB4", lambda x, y, z: seuil(bruit(x, y, z, 30, 2), .3, 1.) * .8), (MIEL, lambda x, y, z: seuil(-np.abs(prof(x, y, z) - 12), -3, 3) * .6), (CROUTE, lambda x, y, z: seuil(9 - prof(x, y, z), 0, 1.5)), ("#EBD9AE", lambda x, y, z: seuil(9 - prof(x, y, z), 0, 1.5) * seuil(bruit(x, y, z, 17, 5), 1., .9) * .7)], .25, (lambda x, y, z: .85 + .1 * bruit(x, y, z, 6), 4, .2))
     eau = (bosseler(bille((8, 104, 0), (150, 104, 13)), 1.2, 26), ["#4FA6AE", ("#8FD6CF", lambda x, y, z: seuil(np.sin(np.hypot((x - 8) / 150, (y - 104) / 104) * 26 + bruit(x, y, z, 30)), .82, .2) * .5), ("#E9E7B4", lambda x, y, z: seuil(43 - np.abs(x), 0, 5) * seuil(11 - np.abs(y - 112), 0, 5) * .75), ("#F4FBF6", lambda x, y, z: seuil(np.hypot((x - 8) / 150, (y - 104) / 104) + .03 * bruit(x, y, z, 12), .95, .05) * .9)], .9)
-    piquets = [(boudin((58, -92 + 58 * i, 120 - 48 * i), (58, -92 + 58 * i, 216 - 48 * i), 6), BOIS, .15) for i in range(3)]; modeler(s, [roc, eau] + piquets, (-250, 250, -150, 260), 4)
-    filet(s, [q for i in range(3) for q in ([ecran(58, -92 + 58 * i, 206 - 48 * i)] + ([(lambda u, v: (u, v - 9))(*ecran(58, -63 + 58 * i, 182 - 48 * i))] if i < 2 else []))], CORDE, 8, corde=7); return fini(s)
+    P = ((-104, 218), (-28, 208), (46, 142)); piquets = [(boudin((60, y, z - 70), (60, y, z), 6), BOIS, .15) for y, z in P]; modeler(s, [roc, eau] + piquets, (-250, 250, -150, 260), 4)
+    q = [ecran(60, y, z - 10) for y, z in P]; filet(s, [q[0], ((q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2 - 11), q[1], ((q[1][0] + q[2][0]) / 2, (q[1][1] + q[2][1]) / 2 - 11), q[2]], CORDE, 8, corde=7); return fini(s)
 
 
 def sable_chaud():
@@ -255,6 +271,6 @@ def sable_chaud():
     return fini(s)
 
 
-RECETTES = {"pointe-de-brie-brie-a-brac": brie_a_brac, "pointe-de-brie-brie-a-brac~2": brie_a_brac_etal, "pointe-de-brie-brie-a-brac~3": brie_a_brac_arche, "pointe-de-brie-casiers-judiciaires~2": casier_cellule, "pointe-de-brie-coque-en-pate~2": coq_en_pate,
+RECETTES = {"pointe-de-brie-brie-a-brac": brie_a_brac, "pointe-de-brie-brie-a-brac~2": brie_a_brac_etal, "pointe-de-brie-brie-a-brac~3": brie_a_brac_arche, "pointe-de-brie-casiers-judiciaires~2": casier_cellule, "pointe-de-brie-casiers-judiciaires~3": casier_juge, "pointe-de-brie-coque-en-pate~2": coq_en_pate,
             "pointe-de-brie-debrie~2": debrie_grignote, "pointe-de-brie-algue-ebre~2": algue_geometre, "pointe-de-brie-portion-individuelle": portion, "pointe-de-brie-portion-individuelle~2": portion_meule, "pointe-de-brie-barque-a-fromages": barque_etal,
             "pointe-de-brie--mur-pierres": mur_brie, "pointe-de-brie--torche": torche_plage, "pointe-de-brie--colonne": colonne_brie, "secret-pointe-de-brie-marches": marches, "secret-pointe-de-brie-sable-chaud": sable_chaud}

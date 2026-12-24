@@ -496,5 +496,21 @@
       ]
     }
   ],
-  "succes": { "liberee": "Dans l'autre sens", "bestiaire": "Toute la récolte", "cartes": "Vous êtes partout", "panoplie": "Une vie de patachon", "quetes": "Avoir la frite" }
+  "succes": { "liberee": "Dans l'autre sens", "bestiaire": "Toute la récolte", "cartes": "Vous êtes partout", "panoplie": "Une vie de patachon", "quetes": "Avoir la frite" },
+  "secrets": [
+    {
+      "nom": "La patate froide", "carte": "cul-de-sac", "signe": "secret-patacombes-patate-froide", "geste": "attendre 40",
+      "indice": "Dans ce mur, toutes les patates sont tièdes : elles se tiennent chaud. Toutes, sauf une, bien lisse, bien ronde, froide comme une clé. Tu poses la main dessus. Elle frissonne. Elle a l'air de trouver ça agréable.",
+      "encore": "Elle tiédit. Ne retire pas ta main tout de suite. Derrière, quelqu'un vient d'avancer un pion.",
+      "trouve": "Elle devient toute chaude, elle s'enfonce : clic ! C'était un bouton. Le mur s'ouvre sur un lit de camp, un coffre et un jeu de dames à moitié joué. Une vieille patate en pantoufles ouvre un œil. « Ferme, tu fais courant d'air. Et c'est à toi de jouer. »",
+      "gagne": {"objets": ["oeil-de-velours x3", "sel-d-outre-tombe x4"]}
+    },
+    {
+      "nom": "Le goûter de l'habitué", "carte": "croisee", "signe": "secret-patacombes-ardoise", "geste": "revenir x4",
+      "indice": "Quatre galeries, toutes pareilles. Au milieu, une chaise vide, une nappe pliée, et une ardoise : quatre petites patates à la craie, et une flèche qui part et qui revient. On dirait qu'on attend un habitué.",
+      "encore": "Une patate de plus est cochée sur l'ardoise. Ne change pas de galerie : on commence à te reconnaître.",
+      "trouve": "Cette fois, la nappe est mise. Du pain, du beurre, deux carrés de chocolat, et un mot plié sous la tasse : « Tu passes si souvent que je t'ai fait un goûter. Signé : quelqu'un qui n'a jamais osé te dire bonjour. » Au fond de la galerie, une petite lumière s'éteint. Elle rougissait.",
+      "gagne": {"objets": ["pain-eperdu x3", "germe-reconcilie x4"], "titre": "Jamais sans son goûter"}
+    }
+  ]
 }

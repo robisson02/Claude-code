@@ -417,5 +417,20 @@
       "gagne": { "titre": "Tient la chandelle" }
     }
   ],
-  "succes": { "liberee": "À table !", "bestiaire": "Purée, quelle équipe", "cartes": "Par monts et par plats", "panoplie": "Bien dans sa pelure", "quetes": "Servir chaud" }
+  "succes": { "liberee": "À table !", "bestiaire": "Purée, quelle équipe", "cartes": "Par monts et par plats", "panoplie": "Bien dans sa pelure", "quetes": "Servir chaud" },
+  "secrets": [
+    {
+      "nom": "Les yeux dans les noix", "carte": "col-de-passez-muscade", "signe": "secret-purenees-noix", "geste": "attendre 40",
+      "indice": "Trois coques de muscade, hautes comme toi. Un coffre dépasse sous l'une d'elles. Tu clignes des yeux, tu tends la main : de la neige. Frrrt, elles ont tourné. Elles ne bougent que quand personne ne les regarde.",
+      "encore": "Tes yeux piquent. En face, les coques commencent à transpirer. C'est à qui craquera.",
+      "trouve": "Ton œil gauche pleure, le droit tient bon. Et la coque du milieu éternue. Elle se soulève d'un cheveu : le coffre est là, avec un très vieux magicien, assis en tailleur, sa soupe sur les genoux. « Quarante ans de métier, dit-il. C'est la première fois qu'on me regarde jusqu'au bout. »",
+      "gagne": {"objets": ["garbure-a-cuillere-debout x3", "fleur-de-gel x5"]}
+    },
+    {
+      "nom": "Sauce qui peut !", "carte": "puy-de-jus", "signe": "puy-de-jus", "geste": "apporter pain-d-altitude",
+      "indice": "Le jus fait des bulles, et des miettes flottent dessus. Une ficelle toute mouillée pend au bord : elle tenait quelque chose de bien gonflé. Derrière le jus, tu devines une poignée de porte. Si seulement on pouvait saucer.",
+      "trouve": "Tu trempes ton pain au bout de sa ficelle. Slurp. Le jus baisse d'un cran, et une porte apparaît, avec son paillasson. Derrière, une cave bien chaude, un coffre, et tous les gants perdus de la montagne. Ils sèchent sur un fil, deux par deux, en se tenant par la main.",
+      "gagne": {"objets": ["gratin-du-premier-de-cordee x3", "truite-au-bleu x5"], "titre": "Sauce jusqu'au volcan"}
+    }
+  ]
 }
