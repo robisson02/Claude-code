@@ -1,0 +1,70 @@
+[
+  {
+    "id": "penderie-des-tabliers",
+    "zone": "astrelier",
+    "nom": "La Penderie des Tabliers",
+    "niveau": 12,
+    "cle": "cle-antimite",
+    "porte": { "carte": "astrelier.penderie" },
+    "salles": [
+      {
+        "carte": {
+          "id": "astrelier.penderie-des-tabliers-1",
+          "nom": "Le Veste-ibule",
+          "pos": null,
+          "role": "salle",
+          "traits": ["ruines", "cour"],
+          "texte": "Essuie tes sabots. Le paillasson a déjà été mangé, mais c'est le geste qui compte."
+        },
+        "groupes": [
+          ["lot-de-trois", "mie-tron", "mie-graine"],
+          ["lot-de-trois", "mie-tron", "mie-graine", "croque-monsieur"],
+          ["lot-de-trois", "mie-tron", "mie-graine", "croque-monsieur", "pain-perdu"],
+          ["lot-de-trois", "mie-tron", "mie-graine", "croque-monsieur", "pain-perdu", "croque-monsieur"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "astrelier.penderie-des-tabliers-2",
+          "nom": "Le Cintre Commercial",
+          "pos": null,
+          "role": "salle",
+          "traits": ["mur", "chemin-EO"],
+          "texte": "Un étage de manches, un étage de poches, un étage de trous. On monte, on monte, et on ne trouve pas sa taille."
+        },
+        "groupes": [
+          ["promo-flash", "grumeau", "pain-perdu"],
+          ["promo-flash", "grumeau", "pain-perdu", "mie-tron"],
+          ["promo-flash", "grumeau", "pain-perdu", "mie-tron", "mie-graine"],
+          ["promo-flash", "grumeau", "pain-perdu", "mie-tron", "mie-graine", "lot-de-trois"]
+        ]
+      },
+      {
+        "carte": {
+          "id": "astrelier.penderie-des-tabliers-3",
+          "nom": "Le Rayon Prêt-à-Dévorer",
+          "pos": null,
+          "role": "salle",
+          "traits": ["rochers", "croisement"],
+          "texte": "« Servez-vous », dit l'étiquette. Quelqu'un l'a prise au mot."
+        },
+        "groupes": [
+          ["marge-arriere", "pain-perdu", "mie-graine"],
+          ["marge-arriere", "pain-perdu", "mie-graine", "pain-perdu", "lot-de-trois"],
+          ["marge-arriere", "pain-perdu", "mie-graine", "pain-perdu", "lot-de-trois", "promo-flash"],
+          ["marge-arriere", "pain-perdu", "mie-graine", "pain-perdu", "lot-de-trois", "promo-flash", "croque-monsieur"]
+        ]
+      }
+    ],
+    "boss": "proxi-mite",
+    "sallesBoss": {
+      "id": "astrelier.penderie-des-tabliers-boss",
+      "nom": "Le Fond du Placard",
+      "pos": null,
+      "role": "boss",
+      "traits": ["cour", "mur"]
+    },
+    "premierPassage": { "ble": 200, "objets": [{ "objet": "tissu-de-mensonges", "n": 2 }], "titre": "Terreur des placards" },
+    "texte": "Une armoire plus haute qu'une maison. Dedans, les tabliers de tous les métiers, et un tout petit bruit de mâchoires."
+  }
+]

@@ -6,6 +6,7 @@ import { arrondi, borne, cle, copie, copieCase, DIRS, distance, meme, signe, typ
 import { orienter, trouver } from '../combattants';
 import { entrerDansLaFrise } from '../commis';
 import { donnerBouclier } from '../degats';
+import { entreeCase } from '../deplacement';
 import { dissiper, donnerBonus } from '../etats';
 import { terrainXY } from '../grille';
 import { E, type Acteur, type Masque } from '../interne';
@@ -14,6 +15,7 @@ import { preparerSort } from '../monstres';
 import { retirerObjet } from '../poses';
 import type { AnnonceBoss, Camp, Combattant, ContexteBoss } from '../types';
 import { lier } from './contexte';
+import { apresDeplacement } from './crochets';
 
 /** Le combattant interne, ou null si le contexte est muet ou s'il n'est plus debout. */
 function agirSur(ctx: ContexteBoss, id: string): Acteur | null {
@@ -114,6 +116,12 @@ export function autour(ctx: ContexteBoss, centre: Case, rayon: number, garder: (
   }
   return out;
 }
+/** Le milieu du chemin entre le boss et les départs de la brigade : ce qu'on y pose est à portée de tous, dès la Mise en place. */
+export function milieu(ctx: ContexteBoss): Case {
+  const b = ctx.boss.case!, d = ctx.etat.carte.departs[ctx.etat.depart]!.artisans, n = d.length || 1;
+  const entre = (i: 0 | 1) => Math.round((b[i] + (d.length ? d.reduce((s, c) => s + c[i], 0) / n : b[i])) / 2);
+  return [entre(0), entre(1)];
+}
 /** `n` cases de la liste écartées d'au moins `ecart` (moins s'il le faut) : la liste donne la préférence. */
 export function espacer(cases: readonly Case[], n: number, ecart: number): Case[] {
   for (let e = ecart; ; e--) {
@@ -122,15 +130,15 @@ export function espacer(cases: readonly Case[], n: number, ecart: number): Case[
     if (out.length === n || e <= 1) return out;
   }
 }
-/** Pas à faire depuis `de` jusqu'à chaque case (Infinity : pas de chemin). On traverse les combattants, pas les murs. */
-export function marche(ctx: ContexteBoss, de: Case): (c: Case) => number {
+/** Pas à faire depuis `de` jusqu'à chaque case (Infinity : pas de chemin). On traverse les combattants, pas les murs, ni ce que `passe` refuse. */
+export function marche(ctx: ContexteBoss, de: Case, passe: (c: Case) => boolean = () => true): (c: Case) => number {
   const { largeur: L, hauteur: H } = ctx.etat.carte, d = new Int16Array(L * H).fill(-1), file = [de[1] * L + de[0]];
   d[file[0]!] = 0;
   for (let i = 0; i < file.length; i++) {
     const k = file[i]!, x = k % L, y = (k - x) / L;
     for (const [dx, dy] of DIRS as Case[]) {
       const nx = x + dx, ny = y + dy, j = ny * L + nx;
-      if (nx < 0 || ny < 0 || nx >= L || ny >= H || d[j] !== -1 || terrainXY(ctx.etat.carte, nx, ny) !== 'sol') continue;
+      if (nx < 0 || ny < 0 || nx >= L || ny >= H || d[j] !== -1 || terrainXY(ctx.etat.carte, nx, ny) !== 'sol' || !passe([nx, ny])) continue;
       d[j] = d[k]! + 1;
       file.push(j);
     }
@@ -139,9 +147,9 @@ export function marche(ctx: ContexteBoss, de: Case): (c: Case) => number {
 }
 /**
  * Le chemin (à donner à `actions.deplacer`) vers la case la mieux notée parmi celles qu'il atteint en `pas` Pas ; à égalité, la plus
- * proche. La case où il se tient compte aussi : [] veut dire « il reste là ». Une note de -Infinity refuse la case.
+ * proche. La case où il se tient compte aussi : [] veut dire « il reste là ». Une note de -Infinity refuse la case, `passe` le chemin.
  */
-export function meilleurChemin(ctx: ContexteBoss, id: string, pas: number, note: (c: Case) => number): Case[] {
+export function meilleurChemin(ctx: ContexteBoss, id: string, pas: number, note: (c: Case) => number, passe: (c: Case) => boolean = () => true): Case[] {
   const c = debout(ctx, id);
   if (!c?.case) return [];
   const depart = copieCase(c.case), vus = new Map<string, Case | null>([[cle(depart), null]]);
@@ -149,7 +157,7 @@ export function meilleurChemin(ctx: ContexteBoss, id: string, pas: number, note:
   for (let n = 0; n < pas && front.length; n++) {
     const suite: Case[] = [];
     for (const f of front) for (const v of voisines(f)) {
-      if (vus.has(cle(v)) || !ctx.libre(v)) continue;
+      if (vus.has(cle(v)) || !ctx.libre(v) || !passe(v)) continue;
       vus.set(cle(v), f);
       suite.push(v);
       const x = note(v);
@@ -168,6 +176,17 @@ export function approcher(ctx: ContexteBoss, id: string, vers: Case, pas: number
 }
 export function fuir(ctx: ContexteBoss, id: string, dangers: readonly Case[], pas: number, garder: (c: Case) => boolean = () => true): void {
   ctx.actions.deplacer(id, meilleurChemin(ctx, id, pas, c => (garder(c) ? dangers.reduce((m, k) => Math.min(m, distance(k, c)), 99) : -Infinity)));
+}
+
+/** Deux combattants échangent leurs places ; chacun arrive vraiment sur sa nouvelle case (nappes, pièges, crochets). */
+export function echanger(ctx: ContexteBoss, id: string, avec: string): void {
+  const a = agirSur(ctx, id), b = agirSur(ctx, avec), e = E(ctx.etat);
+  if (!a?.case || !b?.case || a === b) return;
+  const { ev } = lier(e), de = copieCase(a.case), vers = copieCase(b.case);
+  a.case = copieCase(vers);
+  b.case = copieCase(de);
+  ev.push({ type: 'echange', id: a.id, avec: b.id, de, vers });
+  for (const c of [a, b]) { entreeCase(e, c, ev); apresDeplacement(e, c, ev); }
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -353,6 +372,11 @@ export function bouclier(ctx: ContexteBoss, cible: string, valeur: number, tours
 export function regarder(ctx: ContexteBoss, id: string, vers: Case): void {
   const c = agirSur(ctx, id);
   if (c) orienter(c, vers);
+}
+/** Plus un Pas jusqu'à la fin de son tour : le module l'a déjà déplacé, l'ordinateur ne fait plus que frapper. */
+export function arreter(ctx: ContexteBoss, id: string): void {
+  const c = agirSur(ctx, id);
+  if (c) c.pas = 0;
 }
 /** Frappe tous ceux du camp visé qui se tiennent sur ces cases ; renvoie qui a été visé. `puissance` : multiple du coup de référence du boss. */
 export function frapperCases(ctx: ContexteBoss, cases: readonly Case[], puissance: number, element: 'F' | 'E' | 'T' | 'S' | 'C', o: { camp?: Camp; raison?: string } = {}): Combattant[] {

@@ -1,0 +1,120 @@
+[
+  {
+    "id": "proxi-mite",
+    "nom": "La Proxi-Mite",
+    "zone": "astrelier",
+    "niveaux": [12, 12],
+    "role": "boss",
+    "comportement": "colle",
+    "famille": "insecte",
+    "multiplicateurs": { "victuailles": 8, "degats": 2.5 },
+    "cm": 9,
+    "pas": 6,
+    "ouverture": 0.5,
+    "rideau": 0,
+    "fauxFuyant": 2,
+    "conservation": { "S": 10, "F": -10 },
+    "sorts": [
+      {
+        "id": "proxi-mite.croc-de-proximite",
+        "nom": "Croc de proximité",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 1, "modifiable": false },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 2,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 1 }],
+        "texte": "Elle croque ton tablier par le bas et garde la poche pour le dessert.",
+        "icone": "morsure"
+      },
+      {
+        "id": "proxi-mite.poudre-d-ailes",
+        "nom": "Poudre d'ailes",
+        "niveau": 1,
+        "element": "S",
+        "cm": 3,
+        "rayon": { "min": 1, "max": 5, "modifiable": true },
+        "lancer": "libre",
+        "vue": true,
+        "cible": "ennemi",
+        "parTour": 1,
+        "parCible": 0,
+        "relance": 0,
+        "relanceInitiale": 0,
+        "maitre": 5,
+        "zone": { "forme": "case", "taille": 0 },
+        "touche": "ennemis",
+        "effets": [{ "type": "degats", "puissance": 0.8 }],
+        "texte": "Elle s'ébroue, tu éternues. C'est de la poussière de penderie, elle est plus vieille que toi.",
+        "icone": "cri"
+      }
+    ],
+    "butin": [
+      { "objet": "tissu-de-mensonges", "taux": 100, "n": [2, 3] },
+      { "objet": "toque-du-mar-miton", "taux": 12 },
+      { "objet": "tablier-en-dentelle-de-mite", "taux": 12 },
+      { "objet": "medaille-de-proximite", "taux": 12 },
+      { "objet": "rouleau-dyna-mite", "taux": 12 }
+    ],
+    "xp": 6,
+    "ble": 8,
+    "dessin": "proxi-mite",
+    "taille": 1.7,
+    "repliques": [
+      "Je ne te colle pas, je suis de proximité.",
+      "Ouvert sept jours sur sept, surtout la bouche.",
+      "Fermez cette porte, je ne suis pas coiffée !"
+    ],
+    "texte": "Elle vit au fond de la penderie, mange un tablier par nuit et se plaint que le coton, ça gonfle. Inutile de la chercher : elle est déjà derrière toi.",
+    "mecanique": "proxi-mite",
+    "titre": "Toujours collée à vos basques",
+    "affiche": "proxi-mite",
+    "gardes": [{ "monstre": "grumeau", "n": [0, 1, 1, 2] }, { "monstre": "mie-tron", "n": [0, 0, 1, 1] }],
+    "phases": [
+      {
+        "nom": "Proximité",
+        "annonce": "Elle se colle à toi !",
+        "texte": "Elle te suit partout. Si elle finit son tour dans la lumière d'une porte ouverte, elle se brûle les ailes. Dans le noir, elle te grignote 1 CM."
+      },
+      {
+        "nom": "Petit creux",
+        "annonce": "Elle a encore faim !",
+        "texte": "Dans le noir, elle grignote maintenant 2 CM d'un coup. La lumière change de place toutes les trois manches : change avec elle."
+      }
+    ],
+    "conseils": [
+      "Ne lui cours pas après. Installe-toi au milieu de la lumière : elle viendra toute seule.",
+      "Quand une porte s'ouvre, l'ancienne se referme à la manche suivante. Change de lumière tout de suite.",
+      "Un Cocon-tinu s'écrase en un sort ou deux. Tu as deux tours, après il a des dents."
+    ],
+    "defis": [
+      {
+        "id": "manches-courtes",
+        "nom": "Manches courtes",
+        "texte": "Vaincre la Proxi-Mite en huit manches au plus.",
+        "condition": { "type": "manches", "max": 8 }
+      },
+      {
+        "id": "nettoyage-a-sec",
+        "nom": "Nettoyage à sec",
+        "texte": "Vaincre sans lancer un seul sort d'Eaudace.",
+        "condition": { "type": "sans-element", "element": "E" }
+      },
+      {
+        "id": "ferme-pour-inventaire",
+        "nom": "Fermé pour inventaire",
+        "texte": "Écraser tous les Cocon-tinus avant qu'un seul n'éclose.",
+        "condition": { "type": "mecanique", "cle": "aucun-eclos" }
+      }
+    ]
+  }
+]

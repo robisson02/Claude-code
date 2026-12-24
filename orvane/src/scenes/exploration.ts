@@ -15,7 +15,7 @@ import type { Apparence } from '../rendu/creature';
 import type { SuiteGestes } from '../rendu/gestes';
 import { type Image, image } from '../rendu/images';
 import { apparenceCreature, chargerCreatures } from '../rendu/monstres';
-import { type Pion, directionVers } from '../rendu/pion';
+import type { Pion } from '../rendu/pion';
 import { systeme } from '../systeme';
 import { ui } from '../ui';
 import type { Plateau, Tenant } from './plateau';
@@ -87,6 +87,7 @@ export class Exploration implements Tenant {
     this.passages = this.poserPassages(vue, carte);
     this.poserRecoltes(vue, carte);
     habitants.forEach((q, i) => this.ajouterHabitant(vue, q, vus[i] ?? null));
+    this.ecarterNoms();
     this.poserBrigade(vue, carte, brigade, moi);
     for (const g of groupes) this.ajouterGroupe(vue, carte, g);
     this.montrerSorties(vue, carte);
@@ -146,6 +147,16 @@ export class Exploration implements Tenant {
     pion.etiquette(def.nom, 0xffe9bd, 12.5);
     this.habitants.set(def.id, { def, pion, case: q.case, regard: q.regard });
   }
+  /** Deux noms qui se couvrent : celui du fond monte d'une ligne. */
+  private ecarterNoms(): void {
+    const poses: { x: number; y: number; l: number; h: number }[] = [];
+    for (const { pion } of [...this.habitants.values()].sort((a, b) => b.pion.pieds.y - a.pion.pieds.y)) {
+      const c = pion.cartouche; if (!c) continue;
+      let h = 0;
+      for (let i = 0; i < 4; i++) { const q = poses.find(o => Math.abs(o.x - c.x) < (o.l + c.l) / 2 + 4 && Math.abs(o.y - (c.y - h)) < Math.max(o.h, c.h) * 0.86); if (!q) break; h = c.y - q.y + Math.max(q.h, c.h) * 0.9; }
+      pion.hausse = h; poses.push({ ...c, y: c.y - h });
+    }
+  }
   private ajouterGroupe(vue: VueCarte, carte: CarteJouable, g: EtatGroupe): void {
     const place = carte.groupes.find(x => x.uid === g.uid.split('.')[0]), prises = [...this.groupes.values()].flatMap(x => x.pions.map(q => q.case)), pions: Pion[] = [];
     // Six bêtes sur la même place : quatre suffisent à dire « ils sont nombreux », le chef devant
@@ -202,14 +213,19 @@ export class Exploration implements Tenant {
     for (const r of this.recoltes.values()) if (r.dessin === r.case && r.pleine && memes(r.case, c)) return true;
     return false;
   }
-  private aller(vers: Case, puis: (() => void) | null = null, contre = false): boolean {
+  private aller(vers: Case, puis: (() => void) | null = null, contre: boolean | 'face' = false): boolean {
     const { carte, moi, vue } = this;
     if (!carte || !moi || !vue || this.occupe) return false;
     const de = moi.prochaineCase(); let chemin: Case[] | null = null;
     if (contre) {
-      if (loin(moi.case, vers) <= 1 && !moi.enMarche) { puis?.(); return true; }
-      const autour = ([[1, 0], [0, 1], [-1, 0], [0, -1]] as const).map(([x, y]): Case => [vers[0] + x, vers[1] + y]).filter(c => vue.terrain(c) === 'sol' && !this.obstacle(c));
-      for (const c of autour) { const k = memes(c, de) ? [de] : monde.chemin(carte, de, c, x => this.obstacle(x)); if (k && (!chemin || k.length < chemin.length)) chemin = k; }
+      const pres = ([[1, 0], [0, 1], [-1, 0], [0, -1]] as const).map(([x, y]): Case => [vers[0] + x, vers[1] + y]);
+      // Pour parler, on se met côte à côte à l'écran : ni devant, ni derrière
+      const cotes = contre === 'face' ? ([[1, -1], [-1, 1]] as const).map(([x, y]): Case => [vers[0] + x, vers[1] + y]) : [];
+      if (!moi.enMarche && (cotes.length ? cotes : pres).some(c => memes(c, moi.case))) { puis?.(); return true; }
+      for (const l of [cotes, pres]) {
+        for (const c of l) if (vue.terrain(c) === 'sol' && !this.obstacle(c)) { const k = memes(c, de) ? [de] : monde.chemin(carte, de, c, x => this.obstacle(x)); if (k && (!chemin || k.length < chemin.length)) chemin = k; }
+        if (chemin) break;
+      }
     } else chemin = monde.chemin(carte, de, vers, x => this.obstacle(x));
     if (!chemin) return false;
     const but = chemin[chemin.length - 1]!, n = this.entree;
@@ -268,11 +284,14 @@ export class Exploration implements Tenant {
     if (!this.moi || this.occupe) return;
     this.occupe = true;
     this.moi.regarderVers(h.case); h.pion.regarderVers(this.moi.case);
-    son.jouer('dialogue');
+    son.jouer('ouvrir');
     try {
-      const { compte, artisan } = jeu;
-      await ui.dialogue(h.def, systeme.dialogue(compte, artisan, h.def));
+      const { compte, artisan } = jeu, fini = ui.dialogue(h.def, systeme.dialogue(compte, artisan, h.def));
+      // La boîte de dialogue prend le bas de l'écran : les deux qui se parlent restent visibles au-dessus
+      requestAnimationFrame(() => { if (this.occupe) this.p.marges(document.querySelector('.dialogue')); });
+      await fini;
     } catch (e) { console.error('[exploration] dialogue', h.def.id, e); } finally { this.occupe = false; }
+    this.p.marges();
     h.pion.orienter(h.regard);
     this.rafraichir();
   }
@@ -290,7 +309,7 @@ export class Exploration implements Tenant {
     if (moi.detruit) return;
     const x = systeme.recolter(jeu.compte, jeu.artisan, carte.id, uid);
     if (!x.ok) { ui.message(x.raison ?? 'La récolte a échoué.', 'refus'); return; }
-    son.jouer('butin');
+    son.jouer('objet');
     let k = 0;
     for (const o of x.objets ?? []) vue.flotter(`+${o.n} ${systeme.objet(o.ref).nom}`, moi, { teinte: 0xfff2d6, corps: 15, retard: 160 * k++ });
     if (x.doublon) vue.flotter('Coup d’œil !', moi, { teinte: 0xffd23f, corps: 16, retard: 160 * k++ });
@@ -312,7 +331,7 @@ export class Exploration implements Tenant {
     if (def.prix && !(await ui.confirmer(`Ce voyage coûte ${nombre(def.prix)} Blé.`, { titre: def.texte, oui: 'En route !', non: 'Pas maintenant' }))) return;
     const r = systeme.arriver(jeu.compte, { carte: def.vers, ...(def.versCase ? { case: def.versCase } : {}), moyen: def.moyen, ...(def.prix ? { prix: def.prix } : {}) });
     if (!r.ok) { ui.message(r.raison!, 'refus'); return; }
-    son.jouer(def.moyen === 'porte' || def.moyen === 'escalier' ? 'porte' : 'voyage');
+    son.jouer('porte');
     await this.entrer();
   }
 
@@ -346,7 +365,7 @@ export class Exploration implements Tenant {
     toucher: (x, y) => {
       if (this.occupe || !this.vue || !this.carte || !this.moi) return;
       const q = this.viser(x, y);
-      if (q.habitant) { const h = q.habitant; if (!this.aller(h.case, () => void this.parler(h), true)) this.refuser(); return; }
+      if (q.habitant) { const h = q.habitant; if (!this.aller(h.case, () => void this.parler(h), 'face')) this.refuser(); return; }
       if (q.groupe) { son.jouer('toucher'); void ui.ouvrir('fiche-groupe', { carte: this.carte.id, groupe: q.groupe.etat.uid }); return; }
       if (q.recolte) { const r = q.recolte, surPlace = r.dessin !== r.case; if (!this.aller(r.case, () => void this.recolter(r.uid), !surPlace && r.pleine)) this.refuser(); return; }
       if (q.passage) { const s = q.passage; if (!this.aller(s.acces, () => void this.emprunter(s))) this.refuser(); return; }
@@ -450,4 +469,3 @@ function poserRecolte(vue: VueCarte, im: Image, c: Case, pleine: boolean): Objet
   return o;
 }
 const signatureBrigade = (): string => JSON.stringify(systeme.brigade(jeu.compte).map(a => [a.id, a.apparence, Object.values(a.equipement ?? {}).map(o => o?.ref ?? '')]));
-export const directionEntre = directionVers;

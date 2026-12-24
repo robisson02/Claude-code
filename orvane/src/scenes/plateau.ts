@@ -57,8 +57,14 @@ export class Plateau {
 
   tenir(t: Tenant | null): void { this.tenant = t; this.gestes.oublier(); this.gestes.suite = t?.gestes ?? sansGestes; this.marges(); }
   estTenuPar(t: Tenant): boolean { return this.tenant === t; }
-  /** Relit la place que prend l'interface. */
-  marges(): void { this.vue?.camera.reglerMarges(zoneLibre()); }
+  /** Relit la place que prend l'interface. `boite` : un cadre ouvert par-dessus (une conversation), que la vue doit éviter aussi. */
+  marges(boite?: Element | null): void {
+    const c = this.vue?.camera; if (!c) return;
+    const z = zoneLibre(), b = boite?.getBoundingClientRect();
+    if (b && b.width && b.height) { if (b.top > innerHeight * 0.25) z.bas = Math.max(z.bas, innerHeight - b.top); else if (b.left > innerWidth * 0.25) z.droite = Math.max(z.droite, innerWidth - b.left); }
+    c.survol = z.haut ? 0 : Math.min(120, innerHeight * 0.16);
+    c.reglerMarges(z);
+  }
 
   /** Ouvre une carte à la place de la précédente. Null si une autre ouverture est passée devant. */
   async ouvrir(carte: CarteJouable): Promise<VueCarte | null> {

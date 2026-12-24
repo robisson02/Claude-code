@@ -1,0 +1,209 @@
+{
+  "id": "astrelier",
+  "nom": "L'Astrelier",
+  "sousTitre": "Ici, on met la main à la pâte, et la pâte rend les coups",
+  "niveaux": [1, 12],
+  "bloc": null,
+  "biome": {
+    "palette": {
+      "dominante": "#2B3A67",
+      "appui": "#F3E6CC",
+      "accent": "#F5C453",
+      "ciel": ["#141B3C", "#4F5596"],
+      "ombre": "#1A1730"
+    },
+    "sols": {
+      "base": "astrelier-plan-de-travail",
+      "secondaires": ["astrelier-tomettes"],
+      "chemin": "astrelier-torchons",
+      "eau": "astrelier-lait-d-etoiles"
+    },
+    "flancs": "craquele",
+    "decors": [
+      { "id": "astrelier-fouet-pleureur", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.1 },
+      { "id": "astrelier-rouleau-compresseur", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.1 },
+      { "id": "astrelier-sac-ripant", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.4 },
+      { "id": "astrelier-pinceaux-en-herbe", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.5 },
+      { "id": "astrelier-etoile-filee", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
+      { "id": "astrelier-observatourte", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.6 },
+      { "id": "astrelier-moulin-a-paroles", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.6 },
+      { "id": "astrelier-armoire-a-glacage", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.9 },
+      { "id": "astrelier-grand-moule", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.6 }
+    ],
+    "lumiere": { "jour": "#FFF1DA", "soir": "#FFDDB4", "nuit": "#A3ABDC" },
+    "style": "ile",
+    "meteo": { "type": "neige", "frequence": 0.25 }
+  },
+  "cartes": [
+    {
+      "id": "astrelier.etabli",
+      "nom": "L'Établi",
+      "pos": null,
+      "role": "sauvage",
+      "traits": ["clairiere"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Là où tout commence : on touche la constellation de son métier, on monte sur la grande balance de la Pesée, et l'on rejoint la Halle par la planche à découper."
+    },
+    {
+      "id": "astrelier.halle-des-ebauches",
+      "nom": "La Halle des Ébauches",
+      "pos": null,
+      "role": "village",
+      "traits": ["place", "etals"],
+      "texte": "La place de tous les débutants, avec un four toujours allumé et mille questions ; la planche mène à l'Établi, la Voie lactée au Fourneau, et le passe-plat monte à la Penderie.",
+      "sorties": { "S": "astrelier.voie-lactee" }
+    },
+    {
+      "id": "astrelier.voie-lactee",
+      "nom": "La Voie lactée",
+      "pos": null,
+      "role": "sauvage",
+      "traits": ["pont", "riviere-EO"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Un pont de lait d'étoiles entre la Halle et le Fourneau, avec un embranchement vers la Grande Casserole ; on y marche sans se mouiller, sauf si l'on s'arrête pour boire.",
+      "sorties": { "N": "astrelier.halle-des-ebauches", "S": "astrelier.fourneau" }
+    },
+    {
+      "id": "astrelier.fourneau",
+      "nom": "Le Fourneau",
+      "pos": null,
+      "role": "sauvage",
+      "traits": ["cour", "chemin-EO"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "L'île des premiers combats et de Mère Fournil : la Voie lactée ramène à la Halle, le monte-plats grimpe à la Penderie, et l'odeur de pâte tiède conduit à la Chambre à Lever.",
+      "sorties": { "N": "astrelier.voie-lactee", "E": "astrelier.chambre-a-lever" }
+    },
+    {
+      "id": "astrelier.chambre-a-lever",
+      "nom": "La Chambre à Lever",
+      "pos": null,
+      "role": "sauvage",
+      "traits": ["clairiere", "colline"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "On y borde la pâte sous des torchons tièdes et l'on parle tout bas ; elle touche le Fourneau d'un côté, le Grand Chariot de l'autre, et l'on en ressort toujours un peu plus gros.",
+      "sorties": { "O": "astrelier.fourneau", "E": "astrelier.grand-chariot" }
+    },
+    {
+      "id": "astrelier.grande-casserole",
+      "nom": "La Grande Casserole",
+      "pos": null,
+      "role": "sauvage",
+      "traits": ["lac", "chemin-NS"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "La seule constellation où l'on puisse faire cuire des pâtes : son manche sert de pont depuis la Voie lactée, et son bec verseur donne tout droit sur le Grand Chariot.",
+      "sorties": { "S": "astrelier.grand-chariot" }
+    },
+    {
+      "id": "astrelier.grand-chariot",
+      "nom": "Le Grand Chariot à Desserts",
+      "pos": null,
+      "role": "sauvage",
+      "traits": ["colline", "chemin-NS"],
+      "groupes": { "nombre": [2, 4] },
+      "texte": "Une constellation à roulettes, chargée de trois étages de gâteaux : on y monte de la Chambre à Lever ou de la Grande Casserole, et elle descend toute seule jusqu'au Moule.",
+      "sorties": { "O": "astrelier.chambre-a-lever", "N": "astrelier.grande-casserole", "S": "astrelier.moule" }
+    },
+    {
+      "id": "astrelier.penderie",
+      "nom": "La Penderie des Tabliers",
+      "pos": null,
+      "role": "entree-donjon",
+      "traits": ["sommet", "mur"],
+      "groupes": { "nombre": [1, 2] },
+      "texte": "L'île la plus haute, où sèchent les tabliers de tous les métiers : passe-plat vers la Halle, monte-plats vers le Fourneau, et un toboggan-crêpe vers le Moule qui ne se remonte pas."
+    },
+    {
+      "id": "astrelier.moule",
+      "nom": "Le Moule",
+      "pos": null,
+      "role": "remarquable",
+      "traits": ["place", "gouffre"],
+      "groupes": { "nombre": [1, 3] },
+      "texte": "Tout en bas, une forêt de moules à gâteaux autour du Grand Moule qui ronfle ; on y arrive par le Grand Chariot ou par le toboggan, et la Grande Pelle y enfourne les artisans prêts pour Grand-Étal.",
+      "sorties": { "N": "astrelier.grand-chariot" }
+    }
+  ],
+  "passages": [
+    {
+      "id": "astrelier.etabli-pont-halle-des-ebauches",
+      "moyen": "pont",
+      "carte": "astrelier.etabli",
+      "vers": "astrelier.halle-des-ebauches",
+      "texte": "Une planche à découper entre deux îles. Elle en a vu d'autres."
+    },
+    {
+      "id": "astrelier.voie-lactee-pont-grande-casserole",
+      "moyen": "pont",
+      "carte": "astrelier.voie-lactee",
+      "vers": "astrelier.grande-casserole",
+      "texte": "Le manche de la Casserole : long, tiède, et ça sent les pâtes."
+    },
+    {
+      "id": "astrelier.halle-des-ebauches-passe-plat-penderie",
+      "moyen": "passe-plat",
+      "carte": "astrelier.halle-des-ebauches",
+      "vers": "astrelier.penderie",
+      "texte": "On se plie en deux, on sonne, et on arrive encore chaud."
+    },
+    {
+      "id": "astrelier.fourneau-monte-plats-penderie",
+      "moyen": "monte-plats",
+      "carte": "astrelier.fourneau",
+      "vers": "astrelier.penderie",
+      "texte": "Charge maximale : deux gigots, ou un artisan."
+    },
+    {
+      "id": "astrelier.penderie-toboggan-moule",
+      "moyen": "toboggan",
+      "carte": "astrelier.penderie",
+      "vers": "astrelier.moule",
+      "texte": "Une crêpe bien beurrée. On la descend, on ne la remonte pas.",
+      "sensUnique": true
+    },
+    {
+      "id": "astrelier.moule-grande-pelle-place",
+      "moyen": "grande-pelle",
+      "carte": "astrelier.moule",
+      "vers": "grand-etal.place",
+      "texte": "Tout en bas, un marché grand comme l'ongle. Tiens bien ta toque.",
+      "sensUnique": true,
+      "condition": { "type": "niveau", "min": 12 }
+    }
+  ],
+  "monstres": ["croque-monsieur", "pain-perdu", "mie-graine", "grumeau", "mie-tron"],
+  "rares": ["grumeau-chef"],
+  "groupes": [
+    { "composition": ["pain-perdu", "mie-graine", "mie-tron"], "poids": 3 },
+    { "composition": ["croque-monsieur", "grumeau"], "poids": 3 },
+    { "composition": ["pain-perdu", "mie-graine"], "poids": 3 },
+    { "composition": ["croque-monsieur", "mie-tron"], "poids": 3 },
+    { "composition": ["grumeau", "grumeau"], "poids": 3 },
+    { "composition": ["mie-graine", "mie-tron", "mie-tron"], "poids": 3 },
+    { "composition": ["croque-monsieur", "croque-monsieur", "pain-perdu", "mie-graine"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["pain-perdu", "mie-graine", "grumeau", "mie-tron"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["croque-monsieur", "pain-perdu", "pain-perdu", "mie-tron"], "poids": 3, "brigadeMin": 2 },
+    { "composition": ["croque-monsieur", "mie-graine", "grumeau", "grumeau", "grumeau"], "poids": 3, "brigadeMin": 3 },
+    { "composition": ["croque-monsieur", "pain-perdu", "pain-perdu", "mie-graine", "mie-tron"], "poids": 3, "brigadeMin": 3 },
+    {
+      "composition": ["croque-monsieur", "croque-monsieur", "croque-monsieur", "mie-graine", "grumeau", "mie-tron"],
+      "poids": 3,
+      "brigadeMin": 4
+    },
+    { "composition": ["pain-perdu", "mie-graine", "mie-graine", "grumeau", "mie-tron", "mie-tron"], "poids": 3, "brigadeMin": 4 }
+  ],
+  "recoltes": [
+    { "ressource": "meteo-riz", "densite": 3 },
+    { "ressource": "carambolier-filant", "densite": 3 },
+    { "ressource": "banc-de-constellottes", "densite": 3 },
+    { "ressource": "cuillere-a-souche", "densite": 3 },
+    { "ressource": "champ-d-avoine", "densite": 3 },
+    { "ressource": "touffe-de-persil", "densite": 0.5 },
+    { "ressource": "banc-de-gardons", "densite": 0.5 },
+    { "ressource": "tas-de-sel-gris", "densite": 1.5 },
+    { "ressource": "arbre-a-fagots", "densite": 0.5 }
+  ],
+  "donjons": ["penderie-des-tabliers"],
+  "musique": "astrelier",
+  "texteArrivee": "Des îles posées sur le ciel, un pont de lait au milieu, et partout l'odeur du pain qui lève. Tout ce qui marche, tape ou mijote en Orvane a commencé ici. Toi aussi, il y a cinq minutes.",
+  "texteLiberee": "Les tabliers neufs claquent de nouveau sur les fils de la Halle, et chaque Ébauche porte le sien, sans un seul trou. Nath Phtaline a enfin rangé ses boules antimites ; elle en garde une dans sa poche, au cas où."
+}

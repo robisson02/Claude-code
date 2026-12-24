@@ -1,0 +1,1300 @@
+[
+  {
+    "id": "rendre-son-tablier.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Vingt-six, vingt-sept… Tiens, une manche. Ça compte pour une moitié ? Bonjour ! Je pars faire le Tour d'Orvane. Dans cinq minutes !",
+        "reponses": [{ "texte": "Ton tablier est à l'envers.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "C'est pour aller plus vite : j'ai déjà le dos tourné. Regarde : des trous bien ronds, et une poudre grise qui brille. Qui a fait ça ?",
+        "reponses": [
+          { "texte": "Un Croque-Monsieur.", "vers": "dit-2-non-1" },
+          { "texte": "Quelque chose qui a des ailes.", "vers": "dit-3" },
+          { "texte": "Un Grumeau.", "vers": "dit-2-non-2" }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Des ailes ! Et la poudre va vers la Chambre à Lever ! J'y cours ! (Il part du mauvais côté. Il revient. Il repart, encore plus vite, du mauvais côté.)",
+        "reponses": [{ "texte": "C'est par là ! … Bon. J'y vais." }]
+      },
+      {
+        "id": "dit-2-non-1",
+        "texte": "Il aurait laissé un mot d'excuse, et une serviette pliée.",
+        "reponses": [{ "texte": "Je réessaie.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2-non-2",
+        "texte": "Un Grumeau, ça bouche les trous. C'est même son seul talent.",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit-2" }]
+      }
+    ]
+  },
+  {
+    "id": "rendre-son-tablier.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Tout bas.) Merci. Écoute : la pâte respire. … Maintenant, sans bouger, regarde le torchon à carreaux, au fond.",
+        "reponses": [{ "texte": "Qu'est-ce qu'il a ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Encore plus bas.) Il mâche.",
+        "reponses": [{ "texte": "(Souffler dessus, tout doucement.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Le torchon s'envole. Il a deux petites ailes, et une étiquette au bout de chacune. Il passe par-dessus le mur, vers la Penderie.)",
+        "reponses": [{ "texte": "C'était quoi, ça ?", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Un petit de la Proxi-Mite. Depuis que les prix ont cassé, elle ouvre partout : la manche, le col, l'ourlet. Surtout la poche.",
+        "reponses": [{ "texte": "Comment entre-t-on dans la Penderie ?", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "Avec une clé antimite. Nath Phtaline en fabrique, là-haut. Il lui faut trois Graines de tournis et une Moustache au gruyère. Ne lui demande pas pourquoi : elle te répondrait. Fort.",
+        "reponses": [{ "texte": "(Dire merci avec les sourcils.)" }]
+      }
+    ]
+  },
+  {
+    "id": "rendre-son-tablier.e4",
+    "entrees": [
+      {
+        "noeud": "dit",
+        "condition": {
+          "type": "et",
+          "conditions": [
+            { "type": "objet", "objet": "graine-de-tournis", "n": 3 },
+            { "type": "objet", "objet": "moustache-au-gruyere" }
+          ]
+        }
+      },
+      { "noeud": "attend" }
+    ],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "DES GRAINES ! UNE MOUSTACHE ! C'est trop gentil, IL NE FALLAIT PAS ! … Enfin, si. Il fallait.",
+        "reponses": [{ "texte": "(Retenir sa respiration.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Elle écrase, elle roule, elle souffle dessus. Tes yeux pleurent tout seuls.) Et voilà ! Elle ouvre la Penderie, et elle débouche le nez !",
+        "reponses": [
+          {
+            "texte": "(Prendre la clé du bout des doigts.)",
+            "actions": [{ "type": "donner", "objet": "cle-antimite", "n": 1 }],
+            "vers": "dit-3"
+          }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Dedans, cherche les portes ouvertes ! Dans la lumière, la Proxi-Mite n'y voit rien, et tes coups comptent DOUBLE. Dans le noir, elle te grignote des CM.",
+        "reponses": [{ "texte": "(Faire oui de la tête, sans ouvrir la bouche.)" }]
+      },
+      {
+        "id": "attend",
+        "texte": "JE PRÉPARE LA CLÉ ! Il me faut trois Graines de tournis ET une Moustache au gruyère ! … Non, pas la tienne !",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "astrelier.guichet" }] },
+          { "texte": "J'y retourne." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rendre-son-tablier.e6",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Elle compte les tabliers, une fois, deux fois. Puis elle les étend tous dehors, en plein ciel.) Voilà. Ça, c'est un ciel.",
+        "reponses": [{ "texte": "Alors, tout est réglé ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Ici, oui. En bas, les prix ont cassé, et chaque morceau a ouvert boutique. La Proxi-Mite, c'était la plus petite.",
+        "reponses": [{ "texte": "La plus petite ?!", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Et la mieux élevée. Quand tu auras le niveau, prends la Grande Pelle jusqu'à Grand-Étal. Ton apprenti y est déjà : il l'a prise pour un raccourci.",
+        "reponses": [{ "texte": "(Regarder en bas, un long moment.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Allez, choisis quelque chose. On ne part pas les mains vides. Ni la tête, ni les pieds.",
+        "reponses": [{ "texte": "Quand tu veux.", "actions": [{ "type": "terminer-quete", "quete": "rendre-son-tablier" }] }]
+      }
+    ]
+  },
+  {
+    "id": "le-tour-de-l-astrelier.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Au bord de la Casserole, une petite étoile en sucre te tourne le dos. Elle brille un tout petit peu, exprès.)",
+        "reponses": [
+          { "texte": "Il manque quelqu'un, là-haut.", "vers": "dit-non-1" },
+          { "texte": "(S'asseoir à côté, sans rien dire.)", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Le lait frémit. Les îles passent, très lentement. Il ne se passe rien, et c'est long, et c'est bien.)",
+        "reponses": [{ "texte": "(Rester encore un peu.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "… Les six autres brillaient plus fort. Personne ne s'est aperçu que j'étais partie.",
+        "reponses": [{ "texte": "Si. Quelqu'un en compte six, et cherche la septième.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Crac. Un bec. Deux ailes en biscuit. C'était un poussin. Il saute dans ta toque et s'y installe, comme chez lui.)",
+        "reponses": [
+          { "texte": "Tiens-toi bien. On va la voir.", "actions": [{ "type": "donner", "objet": "poussin-d-etoile", "n": 1 }] }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Elle le sait. Elle s'éloigne de deux cases.)",
+        "reponses": [{ "texte": "Je réessaie.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "le-tour-de-l-astrelier.e4",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Raconte ! Le monte-plats, ça monte comment ?",
+        "reponses": [
+          { "texte": "Tout seul !", "vers": "dit-non-1" },
+          { "texte": "Avec une corde, une caisse et une clochette.", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Une clochette ! Et le toboggan ?",
+        "reponses": [{ "texte": "Ça glisse, ça sent le beurre, et ça fait « hiiii ».", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "J'en étais sûre ! … Et la septième étoile ? Elle est tombée ? Elle est triste ?",
+        "reponses": [{ "texte": "(Soulever ta toque.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Oh ! … Oh ! … Elle a un bec ! (Ils se regardent, la bouche ouverte, tous les deux. Ça dure.) Six ! Sept ! Sept !",
+        "reponses": [
+          { "texte": "(Compter avec elle.)", "actions": [{ "type": "terminer-quete", "quete": "le-tour-de-l-astrelier" }] }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "Tout seul ?! (Elle doit s'asseoir. Elle n'a pas de chaise. Elle est ravie quand même.) Et pour de vrai ?",
+        "reponses": [{ "texte": "Attends, je recommence.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "decliner-sa-premiere-recette.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Alors ? Laquelle avait le plus de goût ?",
+        "reponses": [
+          { "texte": "Le Grumeau.", "vers": "dit-non-1" },
+          { "texte": "La première. On n'oublie pas sa première.", "vers": "dit-2" },
+          { "texte": "La petite sœur. Elle a du caractère.", "vers": "dit-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Elle pose ta réponse sur la balance. Pile au milieu.) C'est juste. Le goût, c'est toujours juste. Et retiens ceci : « pâte », dans un autre ordre, ça fait « tape ».",
+        "reponses": [
+          {
+            "texte": "(Essayer de remettre « Anna » dans l'ordre.)",
+            "actions": [{ "type": "terminer-quete", "quete": "decliner-sa-premiere-recette" }]
+          }
+        ]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "Ce n'était pas dans les réponses. Je le note quand même. Et parmi les deux sorts ?",
+        "reponses": [{ "texte": "Voyons…", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "le-moule-et-la-maniere.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il soulève son chapeau.) Monsieur dort. Puis-je savoir comment vous comptez le réveiller ?",
+        "reponses": [
+          { "texte": "En tapant dessus avec une louche.", "vers": "dit-non-1" },
+          { "texte": "Avec trois petits coups, et un « s'il te plaît ».", "vers": "dit-2" },
+          { "texte": "En criant « au feu ! »", "vers": "dit-non-2" }
+        ]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Toc, toc, toc. Un gros œil de cuivre s'ouvre. Une odeur de beurre aussi.) Monsieur vous trouve très bien. Monsieur préchauffe. Comptez trois combats.",
+        "reponses": [{ "texte": "Trois combats ? Ce n'est pas une durée.", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "C'est plus exact que « environ une heure ».",
+        "reponses": [{ "texte": "(S'incliner, un peu trop bas.)" }]
+      },
+      {
+        "id": "dit-non-1",
+        "texte": "(Il remet son chapeau, très lentement.) Je n'ai rien entendu. Reprenons.",
+        "reponses": [{ "texte": "Voyons…", "vers": "dit" }]
+      },
+      {
+        "id": "dit-non-2",
+        "texte": "Pour un moule, c'est une bonne nouvelle. Il sourirait, et il se rendormirait.",
+        "reponses": [{ "texte": "Je réessaie.", "vers": "dit" }]
+      }
+    ]
+  },
+  {
+    "id": "le-moule-et-la-maniere.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Monsieur est chaud. On entre par le haut, on sort par le bas. J'insiste sur l'ordre.",
+        "reponses": [{ "texte": "(Entrer, les yeux fermés.)", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Il fait noir. Il fait doux. Ça sent le beurre et la cannelle. Quelque part, une grosse voix compte jusqu'à vingt, sans se presser.)",
+        "reponses": [{ "texte": "(Attendre vingt.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Pof. Le jour revient. Tout est là : deux bras, deux jambes, et une légère odeur de brioche.) Monsieur est fier : il n'a rien eu à gratter.",
+        "reponses": [{ "texte": "Mes respects à Monsieur.", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "(Elle fait le tour, regarde les bords, tape du doigt.) Ça sonne creux. C'est parfait : c'est comme ça qu'on reconnaît un bon pain.",
+        "reponses": [{ "texte": "Et maintenant ?", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "La Grande Pelle, quand tu voudras. Elle est au Moule, et elle ne remonte pas. Pour revenir, fais une sieste à Grand-Étal : on rêve toujours de l'endroit où l'on a levé.",
+        "reponses": [
+          {
+            "texte": "(La serrer fort, farine comprise.)",
+            "actions": [{ "type": "terminer-quete", "quete": "le-moule-et-la-maniere" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "premier-service.e1",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Elle te renifle, te retourne, te tapote.) Belle croûte, bonne mie. Vingt minutes de four, ce matin. Je m'en souviens : tu chantais.",
+        "reponses": [{ "texte": "Qu'est-ce que je chantais ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Faux. Bon ! Un artisan, ça cueille, ça cuisine, et ça se défend. On commence par le plus salissant.",
+        "reponses": [{ "texte": "(Retrousser ses manches.)", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Voici un Grumeau. Personne ne l'a jamais écrasé. Choisis un sort : les cases dorées montrent où il porte. Touche la sienne, lance, puis finis ton tour.",
+        "reponses": [
+          { "texte": "Laisse-moi faire !", "actions": [{ "type": "combat", "groupe": ["grumeau"] }] },
+          { "texte": "Il me regarde de travers, non ?", "actions": [{ "type": "combat", "groupe": ["grumeau"] }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "premier-service.e3",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Elle le retourne, regarde dessous.) Plat des deux côtés. Voilà du travail soigné.",
+        "reponses": [{ "texte": "J'ai eu un peu peur.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "C'est le métier qui rentre. À chaque niveau, tu gagnes des points. Mets-les dans l'élément de tes sorts, ou dans tes Victuailles si tu tiens à ta peau.",
+        "reponses": [
+          {
+            "texte": "Voyons ça.",
+            "actions": [{ "type": "xp", "montant": 20 }, { "type": "ouvrir", "panneau": "artisan" }],
+            "vers": "dit-3"
+          }
+        ]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Et ça, c'est pour ta tête. On ne tient pas tête à un Croque-Monsieur tête nue. C'est une question de politesse.",
+        "reponses": [{ "texte": "(Prendre la toque.)", "actions": [{ "type": "donner", "objet": "toque-d-apprenti", "n": 1 }] }]
+      }
+    ]
+  },
+  {
+    "id": "premier-service.e5",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Elle la redresse d'un doigt.) Voilà. De travers, on a l'air de douter. Droite, personne ne pose de questions.",
+        "reponses": [{ "texte": "Ça y est, je suis du métier ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Il te manque un premier pain. Voilà ce qu'il reste de ton Grumeau : il a très bien pris la chose. Ajoute trois poignées d'avoine folle, et fais cuire à l'établi de la Halle.",
+        "reponses": [{ "texte": "Et je le mange ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Le premier, on l'offre. Ébauche-Bée a la bouche ouverte depuis trois cents ans, et personne n'a jamais pensé à mettre quelque chose dedans.",
+        "reponses": [{ "texte": "Moi, j'y pense.", "actions": [{ "type": "donner", "objet": "pate-de-velours", "n": 1 }] }]
+      }
+    ]
+  },
+  {
+    "id": "premier-service.e8",
+    "entrees": [{ "noeud": "dit", "condition": { "type": "objet", "objet": "pain-d-essai" } }, { "noeud": "attend" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Oh ! C'est rond ! C'est chaud ! Ça se regarde ?",
+        "reponses": [{ "texte": "Ça se mange.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "(Elle mord dedans. Elle mâche. Pour la première fois de sa vie, elle a la bouche fermée. Dans la Halle, plus personne ne bouge.)",
+        "reponses": [{ "texte": "Alors ?", "vers": "dit-3" }]
+      },
+      { "id": "dit-3", "texte": "Mmmh.", "reponses": [{ "texte": "C'est bon ?", "vers": "dit-4" }] },
+      {
+        "id": "dit-4",
+        "texte": "C'est un mot ! « Mmmh » ! Avant, je ne savais faire que « oh » ! Il faut fermer la bouche pour le dire ! Mmmh !",
+        "reponses": [{ "texte": "(Couper une deuxième tranche.)", "vers": "dit-5" }]
+      },
+      {
+        "id": "dit-5",
+        "texte": "Et tu sais quoi ? Mère Fournil regarde ses tabliers d'un drôle d'air ! Ils ont plein de trous ! De très jolis trous !",
+        "reponses": [{ "texte": "J'irai voir ça.", "actions": [{ "type": "terminer-quete", "quete": "premier-service" }] }]
+      },
+      {
+        "id": "attend",
+        "texte": "Tu vois cet établi ? On m'a modelée dessus ! Puis quelqu'un a dit « je reviens ». J'attends toujours ! Sers-t'en, il ne mord pas !",
+        "reponses": [{ "texte": "Encore un peu de patience." }]
+      }
+    ]
+  },
+  {
+    "id": "ebauche-bee.dialogue",
+    "entrees": [
+      { "noeud": "q1-encours", "condition": { "type": "quete", "quete": "le-tour-de-l-astrelier", "etat": "encours" } },
+      { "noeud": "q2-encours", "condition": { "type": "quete", "quete": "premier-service", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "astrelier" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "q1-offre",
+        "texte": "Avec un seul pied de fini, je tourne en rond ! Mais toi, tu pourrais y aller. Et tout me dire. Tout !",
+        "reponses": [{ "texte": "Tout quoi ?", "vers": "q1-offre-2" }]
+      },
+      {
+        "id": "q1-offre-2",
+        "texte": "Le monte-plats ! Le toboggan ! Et le plafond ! Il faut sept étoiles, là-haut, et j'en compte six. Depuis trois cents ans, j'en compte six !",
+        "reponses": [
+          { "texte": "Je serai tes pieds.", "actions": [{ "type": "accepter-quete", "quete": "le-tour-de-l-astrelier" }] },
+          { "texte": "Demande au laitier, il chante mieux que moi." }
+        ]
+      },
+      {
+        "id": "q1-plus-tard",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 4, on en reparlera.",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "q2-offre",
+        "texte": "Dans l'Astrelier ! C'est ici qu'on fait les artisans ! Et tu tiens debout ! Sur deux pieds ! Moi, je n'en ai qu'un de fini.",
+        "reponses": [{ "texte": "Et maintenant, je fais quoi ?", "vers": "q2-offre-2" }]
+      },
+      {
+        "id": "q2-offre-2",
+        "texte": "Tu marches ! Un pied, puis l'autre ! Va voir Mère Fournil, au Fourneau, de l'autre côté du pont de lait. Elle regarde toujours les nouveaux de très près.",
+        "reponses": [
+          { "texte": "J'y vais. Un pied, puis l'autre.", "actions": [{ "type": "accepter-quete", "quete": "premier-service" }] },
+          { "texte": "Je regarde un peu autour de moi." }
+        ]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Quelqu'un de pas fini ! On nous pétrit, on nous donne un tablier, un métier, et hop, la Grande Pelle ! Moi, j'attends mon tour. J'adore attendre.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Cligner des yeux, pour lui faire plaisir.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Le jour où l'on m'a modelée, la lumière est entrée par la fenêtre. J'ai fait « oh ! ». Personne ne m'a dit de refermer, et depuis, tout est beau.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Cligner des yeux, pour lui faire plaisir.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Tu ne quittes jamais la Halle ?",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-tour-de-l-astrelier", "etat": "jamais" },
+                { "type": "niveau", "min": 4 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu ne quittes jamais la Halle ?",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-tour-de-l-astrelier", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 4 } }
+              ]
+            }
+          },
+          {
+            "texte": "Où suis-je ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "premier-service", "etat": "jamais" }, { "type": "niveau", "min": 1 }]
+            }
+          },
+          { "texte": "Je peux utiliser l'établi ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          {
+            "texte": "C'est quoi, une Ébauche ?",
+            "condition": { "type": "non", "condition": { "type": "quete", "quete": "premier-service", "etat": "jamais" } },
+            "vers": "bavardage-1"
+          },
+          {
+            "texte": "Pourquoi as-tu toujours la bouche ouverte ?",
+            "condition": { "type": "non", "condition": { "type": "quete", "quete": "premier-service", "etat": "jamais" } },
+            "vers": "bavardage-2"
+          },
+          { "texte": "(Cligner des yeux, pour lui faire plaisir.)" }
+        ]
+      },
+      {
+        "id": "q1-encours",
+        "texte": "Alors ? C'était haut ? C'était long ? Ça faisait « hiiii » ?",
+        "reponses": [
+          {
+            "texte": "Où suis-je ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "premier-service", "etat": "jamais" }, { "type": "niveau", "min": 1 }]
+            }
+          },
+          { "texte": "Je peux utiliser l'établi ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          {
+            "texte": "C'est quoi, une Ébauche ?",
+            "condition": { "type": "non", "condition": { "type": "quete", "quete": "premier-service", "etat": "jamais" } },
+            "vers": "bavardage-1"
+          },
+          {
+            "texte": "Pourquoi as-tu toujours la bouche ouverte ?",
+            "condition": { "type": "non", "condition": { "type": "quete", "quete": "premier-service", "etat": "jamais" } },
+            "vers": "bavardage-2"
+          },
+          { "texte": "(Cligner des yeux, pour lui faire plaisir.)" }
+        ]
+      },
+      {
+        "id": "q2-encours",
+        "texte": "Tu vois cet établi ? On m'a modelée dessus ! Puis quelqu'un a dit « je reviens ». J'attends toujours ! Sers-t'en, il ne mord pas !",
+        "reponses": [
+          {
+            "texte": "Tu ne quittes jamais la Halle ?",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-tour-de-l-astrelier", "etat": "jamais" },
+                { "type": "niveau", "min": 4 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu ne quittes jamais la Halle ?",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-tour-de-l-astrelier", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 4 } }
+              ]
+            }
+          },
+          { "texte": "Je peux utiliser l'établi ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          {
+            "texte": "C'est quoi, une Ébauche ?",
+            "condition": { "type": "non", "condition": { "type": "quete", "quete": "premier-service", "etat": "jamais" } },
+            "vers": "bavardage-1"
+          },
+          {
+            "texte": "Pourquoi as-tu toujours la bouche ouverte ?",
+            "condition": { "type": "non", "condition": { "type": "quete", "quete": "premier-service", "etat": "jamais" } },
+            "vers": "bavardage-2"
+          },
+          { "texte": "(Cligner des yeux, pour lui faire plaisir.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "J'ai un tablier ! Avec une poche ! Et dedans, il y a… oh ! Ma main !",
+        "reponses": [
+          {
+            "texte": "Tu ne quittes jamais la Halle ?",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-tour-de-l-astrelier", "etat": "jamais" },
+                { "type": "niveau", "min": 4 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu ne quittes jamais la Halle ?",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-tour-de-l-astrelier", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 4 } }
+              ]
+            }
+          },
+          {
+            "texte": "Où suis-je ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "premier-service", "etat": "jamais" }, { "type": "niveau", "min": 1 }]
+            }
+          },
+          { "texte": "Je peux utiliser l'établi ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          {
+            "texte": "C'est quoi, une Ébauche ?",
+            "condition": { "type": "non", "condition": { "type": "quete", "quete": "premier-service", "etat": "jamais" } },
+            "vers": "bavardage-1"
+          },
+          {
+            "texte": "Pourquoi as-tu toujours la bouche ouverte ?",
+            "condition": { "type": "non", "condition": { "type": "quete", "quete": "premier-service", "etat": "jamais" } },
+            "vers": "bavardage-2"
+          },
+          { "texte": "(Cligner des yeux, pour lui faire plaisir.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Oh ! Tu clignes des yeux ! Recommence !",
+        "reponses": [
+          {
+            "texte": "Tu ne quittes jamais la Halle ?",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-tour-de-l-astrelier", "etat": "jamais" },
+                { "type": "niveau", "min": 4 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu ne quittes jamais la Halle ?",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-tour-de-l-astrelier", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 4 } }
+              ]
+            }
+          },
+          {
+            "texte": "Où suis-je ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "premier-service", "etat": "jamais" }, { "type": "niveau", "min": 1 }]
+            }
+          },
+          { "texte": "Je peux utiliser l'établi ?", "actions": [{ "type": "ouvrir", "panneau": "etabli" }] },
+          {
+            "texte": "C'est quoi, une Ébauche ?",
+            "condition": { "type": "non", "condition": { "type": "quete", "quete": "premier-service", "etat": "jamais" } },
+            "vers": "bavardage-1"
+          },
+          {
+            "texte": "Pourquoi as-tu toujours la bouche ouverte ?",
+            "condition": { "type": "non", "condition": { "type": "quete", "quete": "premier-service", "etat": "jamais" } },
+            "vers": "bavardage-2"
+          },
+          { "texte": "(Cligner des yeux, pour lui faire plaisir.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mere-fournil-du-fourneau.dialogue",
+    "entrees": [
+      { "noeud": "q1-encours", "condition": { "type": "quete", "quete": "rendre-son-tablier", "etat": "encours" } },
+      { "noeud": "q2-encours", "condition": { "type": "quete", "quete": "le-moule-et-la-maniere", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "astrelier" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "q1-offre",
+        "texte": "Ce ne sont plus des tabliers. Ce sont des trous, avec un peu de tissu autour. On m'en a mangé douze cette nuit. Et par la poche : le meilleur morceau.",
+        "reponses": [{ "texte": "Qui ferait une chose pareille ?", "vers": "q1-offre-2" }]
+      },
+      {
+        "id": "q1-offre-2",
+        "texte": "Quelqu'un qui a très faim, et aucun goût. Un jeune apprenti compte les dégâts, à la Halle. Il est vif, il est gentil, et il compte sur ses doigts. Va l'aider.",
+        "reponses": [
+          { "texte": "Compte sur moi !", "actions": [{ "type": "accepter-quete", "quete": "rendre-son-tablier" }] },
+          { "texte": "J'ai une fournée sur le feu." }
+        ]
+      },
+      {
+        "id": "q1-plus-tard",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 2, on en reparlera.",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "q2-offre",
+        "texte": "La forme. Tu as le levain, tu as la croûte. Mais personne ne sort d'ici sans passer par le Grand Moule.",
+        "reponses": [{ "texte": "Et ça fait mal ?", "vers": "q2-offre-2" }]
+      },
+      {
+        "id": "q2-offre-2",
+        "texte": "Ça chatouille. Le plus dur, c'est de le réveiller : il ronfle depuis l'automne. Il y a le Moule, et il y a la manière.",
+        "reponses": [
+          { "texte": "Je serai la politesse même.", "actions": [{ "type": "accepter-quete", "quete": "le-moule-et-la-maniere" }] },
+          { "texte": "Je le laisse dormir encore un peu." }
+        ]
+      },
+      {
+        "id": "q2-plus-tard",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 8, on en reparlera.",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "J'ai toujours un Grumeau au frais. Il s'ennuie, il se vante. Rends-nous service.",
+        "reponses": [
+          { "texte": "En place !", "actions": [{ "type": "combat", "groupe": ["grumeau"] }] },
+          { "texte": "Plus tard, alors." }
+        ]
+      },
+      { "id": "bavardage-2", "texte": "Jamais.", "reponses": [{ "texte": "Jamais, jamais ?", "vers": "bavardage-2-2" }] },
+      {
+        "id": "bavardage-2-2",
+        "texte": "… Une fois. Il est parti avant la fin, encore tout tiède. Depuis, il court. Je crois qu'il a peur de refroidir.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "À plus tard, cheffe !" }]
+      },
+      {
+        "id": "bavardage-3",
+        "texte": "Si je le savais, j'aurais deux mots à lui dire. (Elle soupèse son rouleau.) Le deuxième est long.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "À plus tard, cheffe !" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          {
+            "texte": "Ces tabliers ont beaucoup de trous.",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" }, { "type": "niveau", "min": 2 }]
+            }
+          },
+          {
+            "texte": "Ces tabliers ont beaucoup de trous.",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 2 } }
+              ]
+            }
+          },
+          {
+            "texte": "Il me manque quelque chose, avant de partir ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-moule-et-la-maniere", "etat": "jamais" },
+                { "type": "niveau", "min": 8 }
+              ]
+            }
+          },
+          {
+            "texte": "Il me manque quelque chose, avant de partir ?",
+            "vers": "q2-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-moule-et-la-maniere", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 8 } }
+              ]
+            }
+          },
+          { "texte": "Je peux m'entraîner un peu ?", "vers": "bavardage-1" },
+          { "texte": "Tu n'as jamais raté une cuisson ?", "vers": "bavardage-2" },
+          { "texte": "Qui a cassé les prix ?", "vers": "bavardage-3" },
+          { "texte": "À plus tard, cheffe !" }
+        ]
+      },
+      {
+        "id": "q1-encours",
+        "texte": "Sans tablier, pas de métier. Sans métier, pas de pain. Sans pain… non, je préfère ne pas finir cette phrase.",
+        "reponses": [
+          {
+            "texte": "Il me manque quelque chose, avant de partir ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-moule-et-la-maniere", "etat": "jamais" },
+                { "type": "niveau", "min": 8 }
+              ]
+            }
+          },
+          {
+            "texte": "Il me manque quelque chose, avant de partir ?",
+            "vers": "q2-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-moule-et-la-maniere", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 8 } }
+              ]
+            }
+          },
+          { "texte": "Je peux m'entraîner un peu ?", "vers": "bavardage-1" },
+          { "texte": "Tu n'as jamais raté une cuisson ?", "vers": "bavardage-2" },
+          { "texte": "Qui a cassé les prix ?", "vers": "bavardage-3" },
+          { "texte": "À plus tard, cheffe !" }
+        ]
+      },
+      {
+        "id": "q2-encours",
+        "texte": "Avec des manières, j'ai dit. Et essuie tes pieds : c'est du cuivre.",
+        "reponses": [
+          {
+            "texte": "Ces tabliers ont beaucoup de trous.",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" }, { "type": "niveau", "min": 2 }]
+            }
+          },
+          {
+            "texte": "Ces tabliers ont beaucoup de trous.",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 2 } }
+              ]
+            }
+          },
+          { "texte": "Je peux m'entraîner un peu ?", "vers": "bavardage-1" },
+          { "texte": "Tu n'as jamais raté une cuisson ?", "vers": "bavardage-2" },
+          { "texte": "Qui a cassé les prix ?", "vers": "bavardage-3" },
+          { "texte": "À plus tard, cheffe !" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Quarante tabliers, et pas un trou de trop. Enfin, si : un chacun. Il faut bien passer la tête.",
+        "reponses": [
+          {
+            "texte": "Ces tabliers ont beaucoup de trous.",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" }, { "type": "niveau", "min": 2 }]
+            }
+          },
+          {
+            "texte": "Ces tabliers ont beaucoup de trous.",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 2 } }
+              ]
+            }
+          },
+          {
+            "texte": "Il me manque quelque chose, avant de partir ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-moule-et-la-maniere", "etat": "jamais" },
+                { "type": "niveau", "min": 8 }
+              ]
+            }
+          },
+          {
+            "texte": "Il me manque quelque chose, avant de partir ?",
+            "vers": "q2-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-moule-et-la-maniere", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 8 } }
+              ]
+            }
+          },
+          { "texte": "Je peux m'entraîner un peu ?", "vers": "bavardage-1" },
+          { "texte": "Tu n'as jamais raté une cuisson ?", "vers": "bavardage-2" },
+          { "texte": "Qui a cassé les prix ?", "vers": "bavardage-3" },
+          { "texte": "À plus tard, cheffe !" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Je me souviens de ta cuisson. Tu as souri avant d'avoir une bouche.",
+        "reponses": [
+          {
+            "texte": "Ces tabliers ont beaucoup de trous.",
+            "vers": "q1-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" }, { "type": "niveau", "min": 2 }]
+            }
+          },
+          {
+            "texte": "Ces tabliers ont beaucoup de trous.",
+            "vers": "q1-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "rendre-son-tablier", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 2 } }
+              ]
+            }
+          },
+          {
+            "texte": "Il me manque quelque chose, avant de partir ?",
+            "vers": "q2-offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-moule-et-la-maniere", "etat": "jamais" },
+                { "type": "niveau", "min": 8 }
+              ]
+            }
+          },
+          {
+            "texte": "Il me manque quelque chose, avant de partir ?",
+            "vers": "q2-plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-moule-et-la-maniere", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 8 } }
+              ]
+            }
+          },
+          { "texte": "Je peux m'entraîner un peu ?", "vers": "bavardage-1" },
+          { "texte": "Tu n'as jamais raté une cuisson ?", "vers": "bavardage-2" },
+          { "texte": "Qui a cassé les prix ?", "vers": "bavardage-3" },
+          { "texte": "À plus tard, cheffe !" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anna-gramme.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "decliner-sa-premiere-recette", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "astrelier" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Bon poids, bon goût. Mais toute recette a une petite sœur. On l'appelle une déclinaison : même place dans ta barre, autre saveur.",
+        "reponses": [{ "texte": "Et je garde laquelle ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Celle que tu veux, et tu changes quand tu veux, hors combat. Essaie les deux, puis reviens me dire. On ne juge pas un plat à son nom.",
+        "reponses": [
+          {
+            "texte": "Voyons ces sorts !",
+            "actions": [
+              { "type": "accepter-quete", "quete": "decliner-sa-premiere-recette" },
+              { "type": "ouvrir", "panneau": "sorts" }
+            ]
+          },
+          { "texte": "Une recette à la fois." }
+        ]
+      },
+      {
+        "id": "plus-tard",
+        "texte": "C'est encore un peu tôt pour toi. Reviens au niveau 3, on en reparlera.",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Surtout les mots. « Oui » pèse trois grammes.",
+        "reponses": [{ "texte": "Et « oui, mais… » ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Deux cents. Et personne n'a encore réussi à le porter jusqu'au bout.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "À un de ces grammes !" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "« Métier », dans un meilleur ordre, ça fait « mérite ». Voilà ce qu'il pèse.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "À un de ces grammes !" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          {
+            "texte": "Mon premier sort, tu l'as pesé aussi ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "decliner-sa-premiere-recette", "etat": "jamais" },
+                { "type": "niveau", "min": 3 }
+              ]
+            }
+          },
+          {
+            "texte": "Mon premier sort, tu l'as pesé aussi ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "decliner-sa-premiere-recette", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 3 } }
+              ]
+            }
+          },
+          { "texte": "Tu pèses même les mots ?", "vers": "bavardage-1" },
+          { "texte": "Et mon métier, il pèse combien ?", "vers": "bavardage-2" },
+          { "texte": "À un de ces grammes !" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Pour comparer, il faut goûter deux fois. J'ai établi cette règle un jour de tarte.",
+        "reponses": [
+          { "texte": "Tu pèses même les mots ?", "vers": "bavardage-1" },
+          { "texte": "Et mon métier, il pèse combien ?", "vers": "bavardage-2" },
+          { "texte": "À un de ces grammes !" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Prends « tablier », remets-le dans l'ordre : « rétabli ». Je l'ai pesé trois fois. C'est juste.",
+        "reponses": [
+          {
+            "texte": "Mon premier sort, tu l'as pesé aussi ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "decliner-sa-premiere-recette", "etat": "jamais" },
+                { "type": "niveau", "min": 3 }
+              ]
+            }
+          },
+          {
+            "texte": "Mon premier sort, tu l'as pesé aussi ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "decliner-sa-premiere-recette", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 3 } }
+              ]
+            }
+          },
+          { "texte": "Tu pèses même les mots ?", "vers": "bavardage-1" },
+          { "texte": "Et mon métier, il pèse combien ?", "vers": "bavardage-2" },
+          { "texte": "À un de ces grammes !" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "« Bonjour » : sept lettres, huit grammes. C'est un bonjour léger. Monte sur la balance, on va voir le reste.",
+        "reponses": [
+          {
+            "texte": "Mon premier sort, tu l'as pesé aussi ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "decliner-sa-premiere-recette", "etat": "jamais" },
+                { "type": "niveau", "min": 3 }
+              ]
+            }
+          },
+          {
+            "texte": "Mon premier sort, tu l'as pesé aussi ?",
+            "vers": "plus-tard",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "decliner-sa-premiere-recette", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 3 } }
+              ]
+            }
+          },
+          { "texte": "Tu pèses même les mots ?", "vers": "bavardage-1" },
+          { "texte": "Et mon métier, il pèse combien ?", "vers": "bavardage-2" },
+          { "texte": "À un de ces grammes !" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "octave-bidon.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "astrelier" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Un prix crié, ça se casse. Un prix chanté, on l'écoute jusqu'au bout.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Applaudir, et filer.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Partout dans l'Astrelier !",
+        "reponses": [{ "texte": "Qui t'a donné ce nom ?", "vers": "bavardage-2-2" }]
+      },
+      {
+        "id": "bavardage-2-2",
+        "texte": "… Moi. Mais j'ai insisté.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Applaudir, et filer.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "astrelier.etal" }] },
+          { "texte": "Pourquoi chantes-tu les prix ?", "vers": "bavardage-1" },
+          { "texte": "On t'appelle vraiment la Voix lactée ?", "vers": "bavardage-2" },
+          { "texte": "(Applaudir, et filer.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "J'ai composé un hymne en ton honneur. (Il s'éclaircit la voix. Trois bidons se serrent l'un contre l'autre.)",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "astrelier.etal" }] },
+          { "texte": "Pourquoi chantes-tu les prix ?", "vers": "bavardage-1" },
+          { "texte": "On t'appelle vraiment la Voix lactée ?", "vers": "bavardage-2" },
+          { "texte": "(Applaudir, et filer.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Il chante.) Du bon laaait, du lait d'étoiles fraîchement traiiit ! … (Dans son dos, un bidon tourne.) Celui-là sera moins cher.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "astrelier.etal" }] },
+          { "texte": "Pourquoi chantes-tu les prix ?", "vers": "bavardage-1" },
+          { "texte": "On t'appelle vraiment la Voix lactée ?", "vers": "bavardage-2" },
+          { "texte": "(Applaudir, et filer.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nath-phtaline.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "astrelier" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "MOI ! Trente ans de boules antimites ! La première année, on pleure. La deuxième, on pleure moins. Après, on n'a plus de nez, et tout va très bien.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Sortir, et respirer.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "COLLANTE ! Où que tu ailles, elle est à deux pas. N'essaie pas de la semer : trouve une porte ouverte, et reste dans la lumière. Elle, ça l'éblouit.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Sortir, et respirer.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Et avec ça ?",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "astrelier.guichet" }] },
+          { "texte": "Qu'est-ce qui sent si fort ?", "vers": "bavardage-1" },
+          { "texte": "La Proxi-Mite, elle est comment ?", "vers": "bavardage-2" },
+          { "texte": "(Sortir, et respirer.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "PLUS UNE MITE ! … Tu trouves que je crie ? C'était pour elles. Attends, je chuchote. (Elle chuchote. Les cintres tremblent.)",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "astrelier.guichet" }] },
+          { "texte": "Qu'est-ce qui sent si fort ?", "vers": "bavardage-1" },
+          { "texte": "La Proxi-Mite, elle est comment ?", "vers": "bavardage-2" },
+          { "texte": "(Sortir, et respirer.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "ENTRE ! ET FERME LA PORTE ! … Il n'y a pas de porte ? FERME-LA QUAND MÊME !",
+        "reponses": [
+          { "texte": "Il me faut une clé.", "actions": [{ "type": "boutique", "boutique": "astrelier.guichet" }] },
+          { "texte": "Qu'est-ce qui sent si fort ?", "vers": "bavardage-1" },
+          { "texte": "La Proxi-Mite, elle est comment ?", "vers": "bavardage-2" },
+          { "texte": "(Sortir, et respirer.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "paul-ochon.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "astrelier" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Une pâte entend tout. Dis-lui qu'elle est belle, elle double. Dis-lui l'heure, elle retombe.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Repartir sur la pointe des sabots.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "C'est déjà fait. (C'est vrai. Et c'est affreusement agréable.) Trois minutes, pas plus. Après, on lève.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Repartir sur la pointe des sabots.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          { "texte": "Pourquoi parles-tu si bas ?", "vers": "bavardage-1" },
+          { "texte": "Tu peux me border aussi ?", "vers": "bavardage-2" },
+          { "texte": "(Repartir sur la pointe des sabots.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "(Tout bas.) Cette nuit, la pâte a ri en dormant. Elle n'avait pas fait ça depuis longtemps.",
+        "reponses": [
+          { "texte": "Pourquoi parles-tu si bas ?", "vers": "bavardage-1" },
+          { "texte": "Tu peux me border aussi ?", "vers": "bavardage-2" },
+          { "texte": "(Repartir sur la pointe des sabots.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Tout bas.) Chut. Elle vient de s'endormir. (Par habitude, il te borde.)",
+        "reponses": [
+          { "texte": "Pourquoi parles-tu si bas ?", "vers": "bavardage-1" },
+          { "texte": "Tu peux me border aussi ?", "vers": "bavardage-2" },
+          { "texte": "(Repartir sur la pointe des sabots.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "croque-majordome.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Pendant le service, jamais. Après dix-huit heures, je ne réponds plus de mes dents.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Saluer, en gardant ses doigts.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Je t'écoute.",
+        "reponses": [
+          { "texte": "Tu ne croques pas les passants ?", "vers": "bavardage-1" },
+          { "texte": "(Saluer, en gardant ses doigts.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Il soulève son chapeau.) Monsieur dort. Monsieur ronfle, mais avec distinction.",
+        "reponses": [
+          { "texte": "Tu ne croques pas les passants ?", "vers": "bavardage-1" },
+          { "texte": "(Saluer, en gardant ses doigts.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "septieme-etoile.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Elle brille un tout petit peu, exprès, pour qu'on voie qu'elle boude.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      }
+    ]
+  },
+  {
+    "id": "compagnon-du-tour-astrelier.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "Pas le temps ! Je pars dans cinq minutes ! … C'est combien, cinq minutes ?",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      }
+    ]
+  }
+]

@@ -3,6 +3,7 @@ import '../styles/creation.css';
 import { D } from '../../donnees';
 import { bus, message } from '../../noyau/bus';
 import { jeu } from '../../noyau/jeu';
+import { chargerArtisans } from '../../rendu/artisan';
 import { iconeSort, iconeUi, portraitArtisan } from '../../rendu/icones';
 import { systeme } from '../../systeme';
 import type { ClasseId, Sexe } from '../../types/commun';
@@ -26,13 +27,21 @@ const RYTHMES: { n: OptionsJeu['rythmeXp']; nom: string; texte: string }[] = [
 const ELEMENTS: Record<string, string> = { F: 'Flambée', E: 'Eaudace', T: 'Terroir', S: 'Soufflé', C: 'Éclair' };
 const nomDeClasse = (d: Brouillon): string => { const c = D.classe(d.classe); return d.apparence.sexe === 'f' ? c.feminin : c.nom; };
 
+/** Le personnage est au milieu de sa toile : si la colonne du centre est vide, il n'est pas encore peint. */
+const peint = (c: HTMLCanvasElement): boolean => c.getContext('2d')!.getImageData(c.width >> 1, 0, 1, c.height).data.some(v => v > 0);
+
 /** L'artisan sur son estrade. Le nouveau dessin se pose sur l'ancien, retiré une fois couvert : rien ne clignote. */
 function scene(d: Brouillon, avant: HTMLElement | null, dessus: Enfant): HTMLElement {
   const e = avant ?? h('div.estrade', null, h('span.estrade__lueur'), h('span.estrade__bois'), h('div.estrade__artisan'), h('div.estrade__dessus'));
   const place = e.querySelector('.estrade__artisan')!, ancien = [...place.children], dessin = portraitArtisan({ classe: d.classe, apparence: d.apparence }, 340, { cadrage: 'entier' });
   e.style.setProperty('--metier', D.classe(d.classe).couleur);
   place.append(dessin);
-  setTimeout(() => ancien.forEach(x => x.remove()), ancien.length ? 110 : 0);
+  // L'ancien personnage reste tant que la planche du nouveau est en route (huit secondes au plus).
+  let essais = 0;
+  const relever = () => { if (dessin.isConnected && !peint(dessin) && essais++ < 130) setTimeout(relever, 60); else ancien.forEach(x => x.remove()); };
+  if (ancien.length) setTimeout(relever, 110);
+  // Et l'autre moitié de la planche, femme ou homme, arrive d'avance.
+  void chargerArtisans([d.classe]);
   e.querySelector('.estrade__dessus')!.replaceChildren(...[dessus].flat(3).filter((x): x is HTMLElement => x instanceof HTMLElement));
   return e;
 }

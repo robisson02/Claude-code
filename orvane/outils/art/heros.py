@@ -242,7 +242,7 @@ def preparer(a, nom, i):
 
     # clartés ramenées à 1 pour le ton moyen de chaque zone
     G = np.zeros((H, L, 3), np.float32); moy = {}
-    for m, p, exposant in ((peau, .64, .95), (chev, .60, .90), (tabl, .56, .95), (chem, .86, 1.25), (dore, .60, 1.0)):
+    for m, p, exposant in ((peau, .56, 1.2), (chev, .60, .90), (tabl, .56, .95), (chem, .86, 1.25), (dore, .60, 1.0)):
         k = milieu(lum, m & (al > .5), p); G[m] = np.clip((lum[m] / k) ** exposant * .5, 0, 1)[:, None]
     # joues, nez et lèvres : d'autant plus roses que la peinture s'éloigne du vert
     rose = flou(np.where(peau, 1 - lisse(12, 64, np.where(h > 300, 0, h)), 0), r * .12) * peau * lisse(.10, .30, v)
@@ -273,7 +273,7 @@ def preparer(a, nom, i):
     A = np.where((nat & ~iris)[..., None], N, G); A[toile] = N[toile]; A[iris] = G[iris] * iris_w[iris][:, None] + N[iris] * (1 - iris_w[iris][:, None])
     parts = [peau, chev, tabl & ~galon, chem, iris, galon, ceint, sab]; M = np.stack([flou(m, .6) if n != IRIS else m * iris_w for n, m in enumerate(parts)], -1)
     if pain.any():                                         # la peau se fond dans la croûte
-        g = np.clip((lum / milieu(lum, peau & (al > .5), .64)) ** .95 * .5, 0, 1)[..., None]; pb = pain[..., None]; ici = (peau | (nat & (flou(peau, r * .8) > .02))) & (pain > .01)
+        g = np.clip((lum / milieu(lum, peau & (al > .5), .56)) ** 1.2 * .5, 0, 1)[..., None]; pb = pain[..., None]; ici = (peau | (nat & (flou(peau, r * .8) > .02))) & (pain > .01)
         A[ici] = (N * pb + g * (1 - pb))[ici]; M[ici, PEAU] = (1 - pain)[ici]
     M /= np.maximum(1, M.sum(-1, keepdims=True))
     cuirs = [milieu(lum, z & (al > .5), .55) if z.sum() > 30 else 0 for z in (ceint, sab)]

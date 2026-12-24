@@ -1,0 +1,82 @@
+[
+  {
+    "id": "astrelier.liberee",
+    "nom": "Une mite s'effondre",
+    "categorie": "monde",
+    "texte": "Libère la zone « L'Astrelier ».",
+    "points": 20,
+    "condition": { "type": "zone-liberee", "zone": "astrelier" }
+  },
+  {
+    "id": "astrelier.bestiaire",
+    "nom": "Tous dans le même pétrin",
+    "categorie": "collection",
+    "texte": "Gagne au moins une fois contre chaque habitant de la zone « L'Astrelier », boss compris.",
+    "points": 10,
+    "condition": {
+      "type": "monstres",
+      "monstres": ["croque-monsieur", "pain-perdu", "mie-graine", "grumeau", "mie-tron", "grumeau-chef", "proxi-mite"]
+    }
+  },
+  {
+    "id": "astrelier.defi-1",
+    "nom": "Manches courtes",
+    "categorie": "donjon",
+    "texte": "Vaincre la Proxi-Mite en huit manches au plus.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "penderie-des-tabliers", "defi": "manches-courtes" }
+  },
+  {
+    "id": "astrelier.defi-2",
+    "nom": "Nettoyage à sec",
+    "categorie": "donjon",
+    "texte": "Vaincre sans lancer un seul sort d'Eaudace.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "penderie-des-tabliers", "defi": "nettoyage-a-sec" }
+  },
+  {
+    "id": "astrelier.defi-3",
+    "nom": "Fermé pour inventaire",
+    "categorie": "donjon",
+    "texte": "Écraser tous les Cocon-tinus avant qu'un seul n'éclose.",
+    "points": 15,
+    "condition": { "type": "defi", "donjon": "penderie-des-tabliers", "defi": "ferme-pour-inventaire" }
+  },
+  {
+    "id": "astrelier.cartes",
+    "nom": "Tourisme spatulaire",
+    "categorie": "monde",
+    "texte": "Visite toutes les cartes de la zone « L'Astrelier ».",
+    "points": 10,
+    "condition": {
+      "type": "cartes",
+      "cartes": [
+        "astrelier.etabli",
+        "astrelier.halle-des-ebauches",
+        "astrelier.voie-lactee",
+        "astrelier.fourneau",
+        "astrelier.chambre-a-lever",
+        "astrelier.grande-casserole",
+        "astrelier.grand-chariot",
+        "astrelier.penderie",
+        "astrelier.moule"
+      ]
+    }
+  },
+  {
+    "id": "astrelier.panoplie",
+    "nom": "Une bonne pâte",
+    "categorie": "artisan",
+    "texte": "Porte toutes les pièces : Panoplie du Grumeau.",
+    "points": 15,
+    "condition": { "type": "panoplie", "panoplie": "panoplie-du-grumeau" }
+  },
+  {
+    "id": "astrelier.chapitre",
+    "nom": "Ça ne fait pas un pli",
+    "categorie": "quete",
+    "texte": "Termine « Rendre son tablier ».",
+    "points": 15,
+    "condition": { "type": "quete", "quete": "rendre-son-tablier" }
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "meteo-riz",
+    "nom": "Météo-riz",
+    "metier": "moissonneur",
+    "niveau": 2,
+    "objet": "riz-tombe-du-ciel",
+    "dessin": "meteo-riz",
+    "repousse": 180,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "carambolier-filant",
+    "nom": "Carambolier filant",
+    "metier": "cueilleur",
+    "niveau": 5,
+    "objet": "carambole-filante",
+    "dessin": "carambolier-filant",
+    "repousse": 190,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "banc-de-constellottes",
+    "nom": "Banc de constellottes",
+    "metier": "pecheur",
+    "niveau": 8,
+    "objet": "constellotte",
+    "dessin": "banc-de-constellottes",
+    "repousse": 190,
+    "quantite": [1, 3]
+  },
+  {
+    "id": "cuillere-a-souche",
+    "nom": "Cuillère à souche",
+    "metier": "bucheron",
+    "niveau": 10,
+    "objet": "bois-de-cuillere",
+    "dessin": "cuillere-a-souche",
+    "repousse": 200,
+    "quantite": [1, 3]
+  }
+]

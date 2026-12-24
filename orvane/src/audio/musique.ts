@@ -173,9 +173,12 @@ export class Musique implements Suiveur {
     const avant = this.disque, enchaine = id !== null && ficheDe(id).silence[1] === 0, d = enchaine ? 0.5 : 1.4;
     this.voulue = id; this.disque = null; this.tourne = false;
     this.taire();
+    // Une nappe de zone pas encore finie ne servira plus ; celle d'un combat, si, au prochain.
+    if (this.charge !== null && this.charge !== id && ficheDe(this.charge).silence[1] > 0) this.nappes.laisser(this.charge);
     if (this.bloquee) { this.bloquee = false; this.regie.attendre(false); }
     if (avant && enchaine && !avant.boucle) { this.reserve?.jeter(0); avant.poser(d); this.reserve = avant; } else avant?.jeter(d);
-    if (this.reserve && !enchaine) { if (this.reserve.id === id) this.disque = this.reserve; else this.reserve.jeter(0); this.reserve = null; }
+    // Un silence (l'addition, après un combat) laisse le disque de la zone où il est.
+    if (this.reserve && !enchaine && id !== null) { if (this.reserve.id === id) this.disque = this.reserve; else this.reserve.jeter(0); this.reserve = null; }
     this.accorder();
   }
   accorder(): void {
@@ -185,6 +188,7 @@ export class Musique implements Suiveur {
       this.taire();
       if (this.tourne) { this.tourne = false; this.disque?.poser(this.regie.cachee ? 0 : 0.3); }
       if (this.regie.cachee) for (const p of this.platines) p.presser();
+      if (id !== null && fiche && !this.disque && this.regie.attendGeste && this.regie.volumeMusique > 0 && !this.aFichier(id)) this.charger(id, fiche);
       return;
     }
     if (this.tourne || this.silence !== undefined) return;

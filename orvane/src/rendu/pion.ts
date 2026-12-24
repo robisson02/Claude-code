@@ -15,9 +15,10 @@ export interface Marqueur { fx: string; teinte?: number }
 const UI = 'pion-ui', TEINTES: Record<CampPion, number> = { ami: 0x6cc4ff, ennemi: 0xff6a58, neutre: 0xffe6b0 };
 const BARRE = { l: 46, h: 7.5 };
 
+/** Côte à côte à l'écran, on se regarde de face plutôt que de dos. */
 export const directionVers = (de: Case, vers: Case): Direction => {
-  const dx = vers[0] - de[0], dy = vers[1] - de[1];
-  return Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'SE' : 'NO') : dy > 0 ? 'SO' : 'NE';
+  const dx = vers[0] - de[0], dy = vers[1] - de[1], a = Math.abs(dx), b = Math.abs(dy);
+  return a > b || (a === b && (dx >= 0 || dy < 0)) ? (dx >= 0 ? 'SE' : 'NO') : dy > 0 ? 'SO' : 'NE';
 };
 export const directionDe = (v: Case): Direction => directionVers([0, 0], v);
 
@@ -181,6 +182,10 @@ export class Pion {
       return [i];
     });
   }
+  /** De combien l'étiquette se hausse, pour ne pas couvrir celle d'un voisin. */
+  hausse = 0;
+  /** Place de l'étiquette sans hausse, en unités monde (pour les écarter). */
+  get cartouche(): { x: number; y: number; l: number; h: number } | null { const e = this.etiquetteTexte; return e ? { x: this.corps.x, y: this.corps.boite.y - 11, l: e.width, h: e.height } : null; }
   /** Étiquette au-dessus de la tête (nom, niveau) ; null l'enlève. */
   etiquette(texte: string | null, teinte = 0xfff2d6, corps = 13): void {
     this.etiquetteTexte?.destroy(); this.etiquetteTexte = null;
@@ -239,7 +244,7 @@ export class Pion {
       if (voir) haut -= 11;
     }
     if (this.marques.length) { const n = this.marques.length; this.marques.forEach((m, i) => m.setPosition(x + (i - (n - 1) / 2) * 16, haut - 2).setAlpha(this.alpha)); haut -= 16; }
-    if (this.etiquetteTexte) { this.etiquetteTexte.setPosition(x, haut - 4); haut -= 16; }
+    if (this.etiquetteTexte) { this.etiquetteTexte.setPosition(x, haut - 4 - this.hausse); haut -= 16 + this.hausse; }
     if (this.signe) { this.signe.setPosition(x, haut - 14 + Math.sin(t / 260) * 2.5); haut -= 30; }
     if (this.actif) this.fleche.setPosition(x, haut - 9 + Math.sin(t / 210) * 3).setDisplaySize(20, 16.5);
   }

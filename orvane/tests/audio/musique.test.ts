@@ -6,17 +6,25 @@ import { Musique, rangerFichiers } from '../../src/audio/musique';
 import { Regie } from '../../src/audio/regie';
 import { FauxAudio, attendre, cacher, fermerPage, ouvrirPage, toucher } from './faux';
 
-// Les vraies nappes sont essayées dans recettes.test.ts ; ici, vingt secondes de n'importe quoi suffisent.
-vi.mock('../../src/audio/nappes', async () => { const { note } = await import('./faux'); return { Nappes: class { demander = () => Promise.resolve(note(20, 8000)); } }; });
-afterEach(fermerPage);
+// Les vraies nappes sont essayées dans recettes.test.ts ; ici, vingt secondes de n'importe quoi suffisent, prêtes en une seconde.
+const nappes = vi.hoisted(() => ({ demandees: [] as string[], laissees: [] as string[], lenteur: 0 }));
+vi.mock('../../src/audio/nappes', async () => {
+  const { note } = await import('./faux');
+  return { Nappes: class {
+    demander = (nom: string) => { nappes.demandees.push(nom); return new Promise(ok => { setTimeout(() => { ok(note(20, 8000)); }, nappes.lenteur); }); };
+    laisser = (nom: string) => { nappes.laissees.push(nom); };
+  } };
+});
+afterEach(() => { fermerPage(); nappes.demandees.length = 0; nappes.laissees.length = 0; nappes.lenteur = 0; });
 
 const vide = { prendre: () => null, demander: () => Promise.resolve(null), preparer: () => { /* rien */ }, pause: () => { /* rien */ }, poids: 0 } as unknown as Banque;
 /** Un jeu éveillé. `servis` : durée des fichiers qui existent ; `listes` : ceux que la construction a relevés. */
-async function jeu(servis: Record<string, number> = {}, o: { listes?: string[]; audio?: boolean } = {}): Promise<{ r: Regie; m: Musique; secourir: ReturnType<typeof vi.fn> }> {
+async function jeu(servis: Record<string, number> = {}, o: { listes?: string[]; audio?: boolean; geste?: boolean } = {}): Promise<{ r: Regie; m: Musique; secourir: ReturnType<typeof vi.fn> }> {
   ouvrirPage({ fichiers: servis, audio: o.audio });
   const r = new Regie(), secourir = vi.fn(), m = new Musique(r, { secourir } as unknown as Ambiances, rangerFichiers((o.listes ?? Object.keys(servis)).map(f => `/musiques/${f}.mp3`)));
   r.suiveurs.push(m); r.debloquer(); if (o.audio !== false) r.banque = vide;
-  toucher(); await attendre(20);
+  if (o.geste !== false) toucher();
+  await attendre(20);
   return { r, m, secourir };
 }
 const joue = (): string[] => FauxAudio.tous.filter(a => !a.paused).map(a => a.nom!);
@@ -59,17 +67,49 @@ describe('la musique', () => {
     expect(ensemble.filter(n => n === 2).length).toBeGreaterThan(30);
     expect(FauxAudio.tous.length).toBeLessThanOrEqual(3);
   });
-  it('reprend la musique de la zone où elle en était avant le combat', async () => {
+  it.each([['tout de suite', false], ['après le silence de l’addition', true]])('reprend la musique de la zone où elle en était avant le combat, %s', async (_, silence) => {
     const { m } = await jeu({ paisible: 120, combat: 20 });
     m.changer('pays-paisible'); await attendre(40_000);
     m.changer('combat'); await attendre(15_000);
     expect(joue().every(n => n === 'combat')).toBe(true);
+    if (silence) { m.changer(null); await attendre(9000); expect(joue()).toEqual([]); }
     m.changer('pays-paisible'); await attendre(1600);
     const zone = FauxAudio.dernier('paisible')!;
     expect(joue()).toEqual(['paisible']);
     expect(zone.currentTime).toBeGreaterThan(40);
     expect(zone.currentTime).toBeLessThan(43);
     expect(FauxAudio.demandes.filter(u => u.includes('paisible'))).toHaveLength(1);
+  });
+  it('oublie la zone d’avant si le combat mène ailleurs', async () => {
+    const { m } = await jeu({ paisible: 120, combat: 20, sombre: 120 });
+    m.changer('paisible'); await attendre(20_000); m.changer('combat'); await attendre(5000); m.changer(null); await attendre(3000);
+    m.changer('sombre'); await attendre(3000); m.changer('paisible'); await attendre(3000);
+    expect(joue()).toEqual(['paisible']);
+    expect(FauxAudio.dernier('paisible')!.currentTime).toBeLessThan(4);
+  });
+  it('fabrique la nappe avant le premier geste, et la fait partir avec lui', async () => {
+    const { r, m } = await jeu({}, { geste: false });
+    nappes.lenteur = 1000;
+    m.changer('titre'); await attendre(3000);
+    expect([nappes.demandees, noms(r)]).toEqual([['titre'], []]);
+    toucher(); await attendre(20);
+    expect([nappes.demandees, noms(r)]).toEqual([['titre'], ['nappe titre']]);
+  });
+  it('ne fabrique rien d’avance si la musique est coupée ou si le fichier est là', async () => {
+    const muette = await jeu({}, { geste: false });
+    muette.r.volumes(0, 0.8); muette.m.changer('titre'); await attendre(3000);
+    fermerPage();
+    const servie = await jeu({ titre: 30 }, { geste: false });
+    servie.m.changer('titre'); await attendre(3000);
+    expect([nappes.demandees, FauxAudio.demandes]).toEqual([[], []]);
+  });
+  it('laisse tomber une nappe de zone dont on ne veut plus, pas celle d’un combat', async () => {
+    const { r, m } = await jeu();
+    nappes.lenteur = 3000;
+    m.changer('titre'); await attendre(500); m.changer('paisible'); await attendre(500);
+    expect(nappes.laissees).toEqual(['titre']);
+    m.changer('combat'); await attendre(500); m.changer('sauvage'); await attendre(3500);
+    expect([nappes.laissees, noms(r)]).toEqual([['titre', 'paisible'], ['nappe sauvage']]);
   });
   it('passe à la nappe si le fichier est abîmé, et le retente cinq minutes plus tard', async () => {
     const { r, m } = await jeu({}, { listes: ['sauvage'] });

@@ -48,7 +48,7 @@ export class Regie {
         case 'voyager':
           // Le panneau de voyage a déjà payé et déplacé la brigade ; un habitant qui propose un voyage n'a rien fait
           if (jeu.artisan.position.carte !== d.carte || d.case) { const r = systeme.arriver(jeu.compte, { carte: d.carte, ...(d.case ? { case: d.case } : {}) }); if (!r.ok) { ui.message(r.raison!, 'refus'); break; } }
-          son.jouer('voyage'); await this.explorer(); break;
+          son.jouer(d.moyen === 'four-banal' || d.moyen === 'retour-au-four' ? 'four' : 'porte'); await this.explorer(); break;
         case 'combat': await this.combatVoulu(d.groupe); break;
         case 'entrer-donjon': await this.donjon(); break;
         case 'service': await this.service(); break;

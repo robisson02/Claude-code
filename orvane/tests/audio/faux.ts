@@ -3,6 +3,8 @@
 import { vi } from 'vitest';
 
 const verifier = (...v: number[]): void => { for (const x of v) if (!Number.isFinite(x)) throw new TypeError(`valeur non finie : ${v.join(', ')}`); };
+/** Une « séquence » : un vrai navigateur accepte un Float32Array, mais le lit point par point, cinq fois plus lentement. */
+const suite = (c: readonly number[]): void => { if (!Array.isArray(c)) throw new TypeError('séquence : donner un tableau ordinaire'); verifier(...c.slice(0, 64)); };
 const instant = (t: number): void => { verifier(t); if (t < 0) throw new RangeError(`instant négatif : ${t}`); };
 
 /** Un réglage : sa valeur saute tout de suite au but de la dernière courbe posée. */
@@ -16,7 +18,7 @@ export class FauxParam {
   linearRampToValueAtTime(v: number, t: number): this { return this.poser('/', v, t); }
   exponentialRampToValueAtTime(v: number, t: number): this { if (v <= 0) throw new RangeError('rampe exponentielle vers zéro'); return this.poser('^', v, t); }
   setTargetAtTime(v: number, t: number, c: number): this { verifier(c); if (c < 0) throw new RangeError('constante négative'); return this.poser('~', v, t); }
-  setValueCurveAtTime(c: Float32Array, t: number, d: number): this { verifier(...c.subarray(0, 64)); if (c.length < 2 || !(d > 0)) throw new RangeError('courbe trop courte'); return this.poser('c', c[c.length - 1]!, t); }
+  setValueCurveAtTime(c: readonly number[], t: number, d: number): this { suite(c); if (c.length < 2 || !(d > 0)) throw new RangeError('courbe trop courte'); return this.poser('c', c[c.length - 1]!, t); }
   cancelScheduledValues(t: number): this { verifier(t); return this; }
 }
 
@@ -87,7 +89,7 @@ export abstract class FauxBase {
   createWaveShaper(): FauxNoeud { return this.noeud('arrondi'); }
   createDynamicsCompressor(): FauxNoeud { return this.noeud('compresseur'); }
   createMediaElementSource(): FauxNoeud { return this.noeud('élément'); }
-  createPeriodicWave(): object { return {}; }
+  createPeriodicWave(re: readonly number[], im: readonly number[]): object { suite(re); suite(im); if (re.length !== im.length || re.length < 2) throw new RangeError('onde mal formée'); return {}; }
   createBuffer(numberOfChannels: number, length: number, sampleRate: number): FauxTampon { return new FauxTampon({ numberOfChannels, length, sampleRate }); }
 }
 /** Le contexte qu'on entend : il dort jusqu'à resume(), et son temps suit l'horloge de papier. */

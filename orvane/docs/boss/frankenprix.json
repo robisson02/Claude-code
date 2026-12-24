@@ -1,0 +1,33 @@
+{
+  "boss": {
+    "element": "C", "faible": "F", "famille": "objet", "victuailles": 5.2, "degats": 2.6, "cm": 9, "pas": 5, "ouverture": 0.4, "rideau": 1, "fauxFuyant": 1,
+    "conservation": { "C": 20, "F": -15 },
+    "texte": "Le Docteur Rabais l'a cousu avec des fins de série : deux mains gauches, un genou d'occasion, un cœur en promotion. Il tient à un fil, et le fil n'est pas garanti.",
+    "repliques": ["Ce bras n'est pas à moi, mais la gifle, si.", "Je me suis fait tout seul. En plusieurs fois.", "Deux mains pour le prix d'une !"],
+    "sorts": [
+      "Coup de main d'occasion | 3 cm, 1-2 : degats 1 | Il te donne un coup de main. C'est la main de quelqu'un d'autre.",
+      "Bras à rallonge | 3 cm, 2-6 ligne, 1 par tour : degats 0.8 + attire 2 | Trois bras cousus bout à bout. C'est très pratique pour le rayon du haut.",
+      "Point de croix | 4 cm, 1-3, croix 1, relance 2 : degats 1.1 | Un point à l'endroit, un poing à l'envers."
+    ],
+    "gardes": [["chat-teaubriand", [1, 1, 1, 2]], ["pigeon-aux-petits-pois", [0, 1, 2, 2]]],
+    "phases": [
+      ["Recousu main", "L'orage gronde, il lève le nez.", "Toutes les trois manches, la foudre tombe sur la plaque qui brille. S'il s'y tient, il se soigne. Si c'est toi, tu encaisses, puis tu frappes plus fort."],
+      ["Pièces détachées", "Le Docteur Rabais livre des morceaux tout neufs !", "De nouveaux monstres arrivent. S'ils tombent à trois cases de lui ou moins, il se recoud avec : attire-les plus loin."]
+    ],
+    "conseils": [
+      "Il attend la foudre sur sa plaque sans bouger. Colle-toi à lui et prends sa place : 2 CM.",
+      "Trop loin de la plaque ? Abats le Para-Tonneau : sans lui, la foudre reste chez elle.",
+      "Fais tomber ses gardes à plus de trois cases de lui, sinon il te frappera avec leurs pattes."
+    ],
+    "defis": ["mecanique trois-foudres", "mecanique sans-greffe", "sans-element F"]
+  },
+  "invites": {
+    "para-tonneau": {
+      "role": "tank", "comportement": "immobile", "element": "C", "famille": "objet", "victuailles": 1.6, "degats": 0.1, "cm": 0, "pas": 0, "rideau": 0, "xp": 0.1, "ble": 0,
+      "conservation": { "C": 30, "F": -20 },
+      "texte": "Un tonneau de chêne avec des fourchettes tordues sur la tête. Il a peur de l'orage, et c'est justement son métier.",
+      "repliques": ["Pas moi, pas moi, pas moi…", "Ça va encore tomber sur moi."],
+      "sorts": ["Petit frisson | 3 cm : degats 0.1 | Il tremble si fort que ses fourchettes font de la musique."]
+    }
+  }
+}

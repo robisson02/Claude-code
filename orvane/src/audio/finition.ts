@@ -1,13 +1,30 @@
 // La finition : chaque bruitage rendu est coupé au plus juste, fondu aux deux bouts (jamais de clic), amené au même niveau à
 // l'oreille que les autres et ses crêtes sont arrondies. Calcul pur sur des échantillons : testé sans navigateur. Les fonctions
 // génératrices rendent la main en route (voir souffle.ts).
-import { dUneTraite, paquets } from './souffle';
+import { PAQUET, dUneTraite, paquets } from './souffle';
 
 /** Force voulue, en décibels (mesure « rapide » d'un sonomètre, voir force()). */
 export const NIVEAUX = { discret: -24, normal: -18.5, fort: -15.5 } as const;
 /** Aucun échantillon ne dépasse cette valeur. */
 export const CRETE = 0.88;
 const COUDE = 0.6;
+
+// Trois calculs tout bêtes sur un long signal, en rendant la main.
+/** La plus grande valeur, sans signe. */
+export function* creteDe(canaux: readonly Float32Array[]): Generator<void, number> {
+  let m = 0;
+  for (const x of canaux) for (const [de, fin] of paquets(0, x.length, 2 * PAQUET)) { for (let i = de; i < fin; i++) { const v = Math.abs(x[i]!); if (v > m) m = v; } yield; }
+  return m;
+}
+/** La somme des carrés. */
+export function* carresDe(x: Float32Array): Generator<void, number> {
+  let e = 0;
+  for (const [de, fin] of paquets(0, x.length, 2 * PAQUET)) { for (let i = de; i < fin; i++) e += x[i]! * x[i]!; yield; }
+  return e;
+}
+/** Multiplie sur place. */
+export function* doser(x: Float32Array, k: number): Generator<void, void> { for (const [de, fin] of paquets(0, x.length, 2 * PAQUET)) { for (let i = de; i < fin; i++) x[i]! *= k; yield; } }
+export const crete = (canaux: readonly Float32Array[]): number => dUneTraite(creteDe(canaux));
 
 /** Énergie, échantillon par échantillon, de ce qu'entend un joueur au bout d'un petit haut-parleur : les graves s'effacent (passe-haut
  *  à 190 Hz), la présence ressort (+4 dB au-dessus de 1 500 Hz). Moyenne des canaux. */
@@ -34,7 +51,7 @@ function* energie(canaux: readonly Float32Array[], sr: number): Generator<void, 
 export function* forceDe(canaux: readonly Float32Array[], sr: number): Generator<void, number> {
   const x = yield* energie(canaux, sr), k = 1 / (0.125 * sr);
   let e = 0, max = 0;
-  for (let i = 0; i < x.length; i++) { e += (x[i]! - e) * k; if (e > max) max = e; }
+  for (const [de, fin] of paquets(0, x.length, 2 * PAQUET)) { for (let i = de; i < fin; i++) { e += (x[i]! - e) * k; if (e > max) max = e; } yield; }
   return max > 0 ? 10 * Math.log10(max) : -120;
 }
 export const force = (canaux: readonly Float32Array[], sr: number): number => dUneTraite(forceDe(canaux, sr));
@@ -42,13 +59,8 @@ export const force = (canaux: readonly Float32Array[], sr: number): number => dU
 export function* moyenneDe(canaux: readonly Float32Array[], sr: number): Generator<void, number> {
   let e = 0;
   const x = yield* energie(canaux, sr);
-  for (let i = 0; i < x.length; i++) e += x[i]!;
+  for (const [de, fin] of paquets(0, x.length, 2 * PAQUET)) { for (let i = de; i < fin; i++) e += x[i]!; yield; }
   return e > 0 ? 10 * Math.log10(e / x.length) : -120;
-}
-export function crete(canaux: readonly Float32Array[]): number {
-  let m = 0;
-  for (const x of canaux) for (let i = 0; i < x.length; i++) { const v = Math.abs(x[i]!); if (v > m) m = v; }
-  return m;
 }
 
 /** Les bords utiles du son : tout ce qui dépasse le silence, avec un peu d'air. */
@@ -66,9 +78,8 @@ function bords(canaux: readonly Float32Array[], sr: number, max: number): [numbe
 
 /** Coupe, fond et met à niveau. `cible` : force voulue, en dB. Renvoie de nouveaux canaux (vides si le son est muet). */
 export function* finition(canaux: readonly Float32Array[], sr: number, cible: number): Generator<void, Float32Array<ArrayBuffer>[]> {
-  const max = crete(canaux);
+  const max = yield* creteDe(canaux);
   if (!(max > 1e-5)) return [];
-  yield;
   const [debut, fin] = bords(canaux, sr, max), sorties = canaux.map(x => x.slice(debut, fin) as Float32Array<ArrayBuffer>), n = fin - debut;
   const montee = Math.min(Math.round(sr * 0.001), n >> 2), descente = Math.min(Math.round(sr * 0.3), Math.round(n * 0.35));
   for (const x of sorties) {
@@ -92,7 +103,7 @@ function* arrondir(canaux: readonly Float32Array[], gain: number): Generator<voi
   const h = CRETE - COUDE, sorties: Float32Array<ArrayBuffer>[] = [];
   for (const x of canaux) {
     const y = new Float32Array(x.length);
-    for (const [de, fin] of paquets(0, x.length, 16384)) {
+    for (const [de, fin] of paquets(0, x.length)) {
       for (let i = de; i < fin; i++) { const v = x[i]! * gain, a = Math.abs(v); y[i] = a <= COUDE ? v : Math.sign(v) * (COUDE + h * Math.tanh((a - COUDE) / h)); }
       yield;
     }

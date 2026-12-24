@@ -14,9 +14,9 @@ import type { Case } from '../../types/commun';
 import type { Brique } from '../../types/contenu';
 import { distance, meme } from '../base';
 import type { ContexteBoss, MecaniqueBoss } from '../types';
-import { annonceDue, artisans, autour, balayer, contient, defi, espacer, frapperCases, marche, memoireDe, nettoyer, parBrigade, part, pourcent } from './outils';
+import { annonceDue, artisans, autour, balayer, contient, defi, espacer, frapperCases, marche, memoireDe, milieu, nettoyer, parBrigade, part, pourcent } from './outils';
 
-/** Taupinières de la salle, cases entre elles, et rayon autour du milieu de la salle. */
+/** Taupinières de la salle, cases entre elles, et rayon autour du milieu : on en a toujours une à portée de Pas. */
 const TROUS = { n: 6, ecart: 4, rayon: 7 };
 /** Combien se mettent à trembler, de 1 à 4 artisans. */
 const TREMBLENT = [1, 1, 2, 2] as const;
@@ -109,10 +109,7 @@ const donneBonus = (effets: readonly Brique[]): boolean => effets.some(b => (b.t
 export const netTaupe: MecaniqueBoss = {
   id: 'net-taupe',
   preparer(ctx) {
-    const m = memoire(ctx), { boss, actions, etat } = ctx, points = [boss.case!, ...etat.carte.departs[etat.depart]!.artisans];
-    // Au milieu du chemin entre elle et la brigade : on en a toujours une à portée de Pas.
-    const [x0, y0] = points[0]!, n = points.length - 1, moyenne = (i: 0 | 1, de: number) => Math.round((de + (n ? points.slice(1).reduce((s, c) => s + c[i], 0) / n : de)) / 2);
-    const pas = marche(ctx, boss.case!), places = autour(ctx, [moyenne(0, x0), moyenne(1, y0)], TROUS.rayon, c => ctx.libre(c) && pas(c) < Infinity);
+    const m = memoire(ctx), { boss, actions } = ctx, pas = marche(ctx, boss.case!), places = autour(ctx, milieu(ctx), TROUS.rayon, c => ctx.libre(c) && pas(c) < Infinity);
     for (const c of espacer(ctx.alea.melange(places), TROUS.n, TROUS.ecart)) m.trous.push({ case: c, objet: actions.poserCase(c, { aspect: 'taupiniere-marchande', texte: CALME, tours: 0 }), sorties: 0 });
     defi(ctx, 'jamais-deux-fois', true);
     defi(ctx, 'rien-qui-depasse', true);

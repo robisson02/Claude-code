@@ -1,0 +1,514 @@
+{
+  "zone": "astrelier",
+  "sousTitre": "Ici, on met la main à la pâte, et la pâte rend les coups",
+  "arrivee": "Des îles posées sur le ciel, un pont de lait au milieu, et partout l'odeur du pain qui lève. Tout ce qui marche, tape ou mijote en Orvane a commencé ici. Toi aussi, il y a cinq minutes.",
+  "style": "ile",
+  "liens": [
+    "halle-des-ebauches S voie-lactee",
+    "voie-lactee S fourneau",
+    "fourneau E chambre-a-lever",
+    "chambre-a-lever E grand-chariot",
+    "grande-casserole S grand-chariot",
+    "grand-chariot S moule"
+  ],
+  "passages": [
+    "etabli pont halle-des-ebauches : Une planche à découper entre deux îles. Elle en a vu d'autres.",
+    "voie-lactee pont grande-casserole : Le manche de la Casserole : long, tiède, et ça sent les pâtes.",
+    "halle-des-ebauches passe-plat penderie : On se plie en deux, on sonne, et on arrive encore chaud.",
+    "fourneau monte-plats penderie : Charge maximale : deux gigots, ou un artisan.",
+    "penderie toboggan moule : Une crêpe bien beurrée. On la descend, on ne la remonte pas. {sens-unique}",
+    "moule grande-pelle grand-etal.place : Tout en bas, un marché grand comme l'ongle. Tiens bien ta toque. {sens-unique; si niveau 12}"
+  ],
+  "recoltes": ["champ-d-avoine 3"],
+
+  "monstres": {
+    "croque-monsieur": {
+      "texte": "Le sandwich le plus poli du monde. Il salue, il s'excuse, il croque. Toujours dans cet ordre.",
+      "repliques": ["Après vous, j'insiste.", "Tout le plaisir est pour mes dents."],
+      "sorts": [
+        "« Après vous ! » | 3 cm : degats | Il soulève son chapeau, puis il croque. Au moins, on est prévenu.",
+        "Fromage qui file | 3 cm, 2-4, relance 2 : degats 0.5 + attire 3 | Un long fil de fromage, jusqu'à quatre cases. Ça colle, ça chauffe, et ça te tire de trois cases vers lui."
+      ]
+    },
+    "pain-perdu": {
+      "texte": "Il s'est perdu un matin, quelque part entre le bol et la bouche. Il ne demande jamais son chemin : il prend ta place.",
+      "repliques": ["On est où, là ?", "Je connais un raccourci !"],
+      "sorts": [
+        "Trempé jusqu'à la mie | 3 cm, 1-4 : degats | Une grande éclaboussure de lait sucré, lancée jusqu'à quatre cases.",
+        "« C'est par où ? » | 2 cm, 1-4, relance 3 : echange | Il échange sa place avec la tienne. Regarde bien qui sont tes nouveaux voisins."
+      ]
+    },
+    "mie-graine": {
+      "texte": "Une boule de mie, pleine de graines et de reproches. Elle réclame le silence en tapant sur les têtes.",
+      "repliques": ["MOINS DE BRUIT !", "Chut ! (Toc, toc, toc.)"],
+      "sorts": [
+        "Tape-sur-la-tête | 3 cm : degats + retire 1 cm | Elle tambourine sur ta toque. Le temps que ça passe, tu as 1 CM de moins.",
+        "Bond grain | 1 cm, 1-3, relance 2 : bond | Elle bondit jusqu'à trois cases. L'ivraie, elle, suit à pied."
+      ]
+    },
+    "grumeau": {
+      "texte": "Personne n'a jamais réussi à l'écraser. Il en a gardé une très haute opinion de lui-même, et de la farine sous les bras.",
+      "repliques": ["Même pas plat !", "Je ne suis pas une bosse : j'ai du relief."],
+      "sorts": ["Coup de pâte | 3 cm : degats | Une claque molle, mais donnée de bon cœur."]
+    },
+    "mie-tron": {
+      "texte": "Un apprenti tout en mie, qui lance plus vite qu'il ne pétrit. De près, il devient rouge et ne sait plus quoi faire de ses mains.",
+      "repliques": ["Attention, c'est chaud ! Enfin, tiède.", "Miettes à volonté !"],
+      "sorts": ["Poignée de miettes | 3 cm, 2-4 : degats | De deux à quatre cases. Collé à toi, il n'ose pas lancer."]
+    },
+    "grumeau-chef": {
+      "texte": "À force de ne pas se laisser écraser, il a pris du galon, et de la croûte. La casserole sur sa tête, c'est pour les cérémonies.",
+      "repliques": ["Service, s'il vous pâte !", "Je ne gonfle pas : je prends de l'importance."],
+      "sorts": [
+        "Grosse pâte | 3 cm : degats | Un coup lourd, mou et sans malice. Comme un lundi.",
+        "Écrase-pâton | 4 cm, 1-3, relance 2 : pose fournee croix 1 : degats 1.5 | Il lève les bras, et une croix de cases se met à gonfler. Elle éclate au tour suivant : n'y reste pas."
+      ]
+    }
+  },
+
+  "donjon": {
+    "texte": "Une armoire plus haute qu'une maison. Dedans, les tabliers de tous les métiers, et un tout petit bruit de mâchoires.",
+    "titre": "Terreur des placards",
+    "salles": [
+      "Essuie tes sabots. Le paillasson a déjà été mangé, mais c'est le geste qui compte.",
+      "Un étage de manches, un étage de poches, un étage de trous. On monte, on monte, et on ne trouve pas sa taille.",
+      "« Servez-vous », dit l'étiquette. Quelqu'un l'a prise au mot."
+    ]
+  },
+
+  "panoplie": {
+    "profil": "toutes2 victuailles2 savoirFaire1",
+    "pieces": {
+      "toque": "toque | Secoue-la avant d'entrer. Secoue-la aussi en sortant. Voilà, il neige.",
+      "tablier": "tablier pois | Ne le lave surtout pas : ce sont les taches qui tiennent le tissu.",
+      "medaille": "medaille epi | Elle s'effrite un peu les jours de fierté. Reste simple.",
+      "bague": "bague | Facile à mettre. Pour l'enlever, le mode d'emploi est collé dessous.",
+      "ceinture": "cordon | Il ne manque plus qu'un diplôme, et un peu de bleu.",
+      "sabots": "sabots | Ils font « chplok ». Tu ne surprendras personne, mais personne ne t'oubliera."
+    }
+  },
+  "panoplieBoss": {
+    "profil": "levure2 ouverture1",
+    "coup": "Boum-beurre | Ça fait « boum », et après, ça sent le beurre.",
+    "pieces": {
+      "toque": "toque broderie | Très aérée. Il en reste surtout l'idée.",
+      "tablier": "tablier broderie | C'était du bon coton, bien épais. Elle appelle ça de la dentelle.",
+      "medaille": "medaille ruban | Toujours à deux pas de toi. Même quand tu l'as laissée à la maison.",
+      "outil": "Il aplatit la pâte, la table et les discussions."
+    }
+  },
+  "compagnon": {
+    "profil": "savoirFaire1 victuailles1",
+    "texte": "Tombé du plafond la tête la première, et très fier de son atterrissage. La nuit, il brille encore un peu."
+  },
+
+  "objets": {
+    "moustache-au-gruyere": "Elle file dès qu'on tire dessus. Son propriétaire aussi.",
+    "plan-a-l-envers": "Le nord est en bas. Une tache de confiture indique : « Vous étiez ici. »",
+    "graine-de-tournis": "Fais-en rouler une entre tes doigts. Voilà. Maintenant, assieds-toi.",
+    "pate-de-velours": "Douce, souple, et un peu rancunière.",
+    "farine-de-mie": "De la farine faite avec du pain, fait avec de la farine. On n'en sort pas.",
+    "levain-du-chef": "Il gonfle dès qu'on prononce son nom. Ne le dis pas deux fois.",
+    "tissu-de-mensonges": "« Pur coton », dit l'étiquette. « Jamais mité », dit l'étiquette.",
+    "riz-tombe-du-ciel": "Quand il pleut du riz, c'est que deux nuages se marient.",
+    "carambole-filante": "Fais un vœu, puis croque. Dans l'autre sens, personne ne comprend ton vœu.",
+    "constellotte": "Une lotte qui s'éclaire toute seule. Pratique pour se relever la nuit.",
+    "bois-de-cuillere": "Un bois si serviable qu'il remue tout seul.",
+    "cle-antimite": "Elle ouvre la Penderie. Elle éloigne les mites, les mythes et la plupart des invités."
+  },
+  "nouveaux": [
+    "pain | Pain d'essai | niveau 1, recette avoine-folle x3 + pate-de-velours x1 | Un peu plat, un peu penché. C'est le meilleur du monde : c'est toi qui l'as fait.",
+    "soupe | Soupe-çon de lait | Trois gouttes au fond du bol. Personne ne te soupçonnera.",
+    "plat | Croûte céleste | donne levure | On y cherche la Grande Ourse, on y trouve la Petite Cuillère, et on finit tout.",
+    "medaille | Collier de nouilles | victuailles2 savoirFaire1, allure collier, niveau 3 | Al dente autour du cou. Ne prends surtout pas ton bain avec.",
+    "toque | Saucière volante | ouverture2 toutes1, allure chapeau, niveau 5 | Plusieurs témoins l'ont vue passer au-dessus de la Grande Casserole. On ne les croit pas."
+  ],
+
+  "pnj": {
+    "ebauche-bee": {
+      "role": "etabli",
+      "accueil": "Oh ! Tu clignes des yeux ! Recommence !",
+      "libere": "J'ai un tablier ! Avec une poche ! Et dedans, il y a… oh ! Ma main !",
+      "bavardages": [
+        ["C'est quoi, une Ébauche ? {si non quete premier-service jamais}", "Quelqu'un de pas fini ! On nous pétrit, on nous donne un tablier, un métier, et hop, la Grande Pelle ! Moi, j'attends mon tour. J'adore attendre."],
+        ["Pourquoi as-tu toujours la bouche ouverte ? {si non quete premier-service jamais}", "Le jour où l'on m'a modelée, la lumière est entrée par la fenêtre. J'ai fait « oh ! ». Personne ne m'a dit de refermer, et depuis, tout est beau."]
+      ],
+      "adieu": "(Cligner des yeux, pour lui faire plaisir.)"
+    },
+    "mere-fournil-du-fourneau": {
+      "accueil": "Je me souviens de ta cuisson. Tu as souri avant d'avoir une bouche.",
+      "libere": "Quarante tabliers, et pas un trou de trop. Enfin, si : un chacun. Il faut bien passer la tête.",
+      "bavardages": [
+        ["Je peux m'entraîner un peu ?", ["J'ai toujours un Grumeau au frais. Il s'ennuie, il se vante. Rends-nous service.", "> En place ! {combat grumeau}", "> Plus tard, alors."]],
+        ["Tu n'as jamais raté une cuisson ?", ["Jamais.", "> Jamais, jamais ?", "… Une fois. Il est parti avant la fin, encore tout tiède. Depuis, il court. Je crois qu'il a peur de refroidir."]],
+        ["Qui a cassé les prix ?", "Si je le savais, j'aurais deux mots à lui dire. (Elle soupèse son rouleau.) Le deuxième est long."]
+      ],
+      "adieu": "À plus tard, cheffe !"
+    },
+    "anna-gramme": {
+      "accueil": "« Bonjour » : sept lettres, huit grammes. C'est un bonjour léger. Monte sur la balance, on va voir le reste.",
+      "libere": "Prends « tablier », remets-le dans l'ordre : « rétabli ». Je l'ai pesé trois fois. C'est juste.",
+      "bavardages": [
+        ["Tu pèses même les mots ?", ["Surtout les mots. « Oui » pèse trois grammes.", "> Et « oui, mais… » ?", "Deux cents. Et personne n'a encore réussi à le porter jusqu'au bout."]],
+        ["Et mon métier, il pèse combien ?", "« Métier », dans un meilleur ordre, ça fait « mérite ». Voilà ce qu'il pèse."]
+      ],
+      "adieu": "À un de ces grammes !"
+    },
+    "octave-bidon": {
+      "accueil": "(Il chante.) Du bon laaait, du lait d'étoiles fraîchement traiiit ! … (Dans son dos, un bidon tourne.) Celui-là sera moins cher.",
+      "libere": "J'ai composé un hymne en ton honneur. (Il s'éclaircit la voix. Trois bidons se serrent l'un contre l'autre.)",
+      "bavardages": [
+        ["Pourquoi chantes-tu les prix ?", "Un prix crié, ça se casse. Un prix chanté, on l'écoute jusqu'au bout."],
+        ["On t'appelle vraiment la Voix lactée ?", ["Partout dans l'Astrelier !", "> Qui t'a donné ce nom ?", "… Moi. Mais j'ai insisté."]]
+      ],
+      "vend": ["toque-d-apprenti", "cordon-d-apprenti", "sabots-d-apprenti"],
+      "adieu": "(Applaudir, et filer.)"
+    },
+    "nath-phtaline": {
+      "accueil": "ENTRE ! ET FERME LA PORTE ! … Il n'y a pas de porte ? FERME-LA QUAND MÊME !",
+      "libere": "PLUS UNE MITE ! … Tu trouves que je crie ? C'était pour elles. Attends, je chuchote. (Elle chuchote. Les cintres tremblent.)",
+      "bavardages": [
+        ["Qu'est-ce qui sent si fort ?", "MOI ! Trente ans de boules antimites ! La première année, on pleure. La deuxième, on pleure moins. Après, on n'a plus de nez, et tout va très bien."],
+        ["La Proxi-Mite, elle est comment ?", "COLLANTE ! Où que tu ailles, elle est à deux pas. N'essaie pas de la semer : trouve une porte ouverte, et reste dans la lumière. Elle, ça l'éblouit."]
+      ],
+      "adieu": "(Sortir, et respirer.)"
+    },
+    "paul-ochon": {
+      "nom": "Paul Ochon",
+      "titre": "borde la pâte, et tout ce qui ne bouge pas",
+      "carte": "chambre-a-lever",
+      "dessin": "levainqueur h",
+      "tenue": ["bonnet rayures", "blouse vichy"],
+      "accueil": "(Tout bas.) Chut. Elle vient de s'endormir. (Par habitude, il te borde.)",
+      "libere": "(Tout bas.) Cette nuit, la pâte a ri en dormant. Elle n'avait pas fait ça depuis longtemps.",
+      "bavardages": [
+        ["Pourquoi parles-tu si bas ?", "Une pâte entend tout. Dis-lui qu'elle est belle, elle double. Dis-lui l'heure, elle retombe."],
+        ["Tu peux me border aussi ?", "C'est déjà fait. (C'est vrai. Et c'est affreusement agréable.) Trois minutes, pas plus. Après, on lève."]
+      ],
+      "adieu": "(Repartir sur la pointe des sabots.)"
+    },
+    "croque-majordome": {
+      "nom": "Croque-Majordome",
+      "titre": "au service du Grand Moule",
+      "carte": "moule",
+      "dessin": "croque-monsieur",
+      "accueil": "(Il soulève son chapeau.) Monsieur dort. Monsieur ronfle, mais avec distinction.",
+      "bavardages": [["Tu ne croques pas les passants ?", "Pendant le service, jamais. Après dix-huit heures, je ne réponds plus de mes dents."]],
+      "adieu": "(Saluer, en gardant ses doigts.)"
+    },
+    "septieme-etoile": {
+      "nom": "La septième étoile",
+      "titre": "boude au bord de la Casserole",
+      "carte": "grande-casserole",
+      "dessin": "poussin-d-etoile",
+      "quand": "quete le-tour-de-l-astrelier encours e3",
+      "accueil": "(Elle brille un tout petit peu, exprès, pour qu'on voie qu'elle boude.)"
+    },
+    "compagnon-du-tour": {
+      "carte": "halle-des-ebauches",
+      "quand": "quete chapitre encours e1",
+      "accueil": "Pas le temps ! Je pars dans cinq minutes ! … C'est combien, cinq minutes ?"
+    }
+  },
+
+  "chapitre": {
+    "niveau": 5,
+    "resume": "Quelqu'un grignote les tabliers de l'Astrelier, la nuit, en commençant par les poches. Sans tablier, les Ébauches ne partiront jamais. Il faut trouver qui mâche, et l'envoyer au placard.",
+    "offre": [
+      "> Ces tabliers ont beaucoup de trous.",
+      "Ce ne sont plus des tabliers. Ce sont des trous, avec un peu de tissu autour. On m'en a mangé douze cette nuit. Et par la poche : le meilleur morceau.",
+      "> Qui ferait une chose pareille ?",
+      "Quelqu'un qui a très faim, et aucun goût. Un jeune apprenti compte les dégâts, à la Halle. Il est vif, il est gentil, et il compte sur ses doigts. Va l'aider.",
+      "> Compte sur moi !",
+      "> J'ai une fournée sur le feu."
+    ],
+    "encours": "Sans tablier, pas de métier. Sans métier, pas de pain. Sans pain… non, je préfère ne pas finir cette phrase.",
+    "etapes": [
+      {
+        "faire": "parler compagnon-du-tour",
+        "texte": "Retourner à la Halle des Ébauches, et compter les tabliers troués avec un apprenti très pressé.",
+        "dit": [
+          "Vingt-six, vingt-sept… Tiens, une manche. Ça compte pour une moitié ? Bonjour ! Je pars faire le Tour d'Orvane. Dans cinq minutes !",
+          "> Ton tablier est à l'envers.",
+          "C'est pour aller plus vite : j'ai déjà le dos tourné. Regarde : des trous bien ronds, et une poudre grise qui brille. Qui a fait ça ?",
+          ">! Un Croque-Monsieur. | Il aurait laissé un mot d'excuse, et une serviette pliée.",
+          "> Quelque chose qui a des ailes.",
+          ">! Un Grumeau. | Un Grumeau, ça bouche les trous. C'est même son seul talent.",
+          "Des ailes ! Et la poudre va vers la Chambre à Lever ! J'y cours ! (Il part du mauvais côté. Il revient. Il repart, encore plus vite, du mauvais côté.)",
+          "> C'est par là ! … Bon. J'y vais."
+        ]
+      },
+      {
+        "faire": "tuer mie-graine x3",
+        "texte": "Suivre la poudre grise jusqu'à la Chambre à Lever, et faire taire trois Mie-graines avant qu'elles ne réveillent la pâte."
+      },
+      {
+        "faire": "parler paul-ochon",
+        "texte": "Demander tout bas à Paul Ochon, dans la Chambre à Lever, s'il a vu passer quelque chose.",
+        "dit": [
+          "(Tout bas.) Merci. Écoute : la pâte respire. … Maintenant, sans bouger, regarde le torchon à carreaux, au fond.",
+          "> Qu'est-ce qu'il a ?",
+          "(Encore plus bas.) Il mâche.",
+          "> (Souffler dessus, tout doucement.)",
+          "(Le torchon s'envole. Il a deux petites ailes, et une étiquette au bout de chacune. Il passe par-dessus le mur, vers la Penderie.)",
+          "> C'était quoi, ça ?",
+          "Un petit de la Proxi-Mite. Depuis que les prix ont cassé, elle ouvre partout : la manche, le col, l'ourlet. Surtout la poche.",
+          "> Comment entre-t-on dans la Penderie ?",
+          "Avec une clé antimite. Nath Phtaline en fabrique, là-haut. Il lui faut trois Graines de tournis et une Moustache au gruyère. Ne lui demande pas pourquoi : elle te répondrait. Fort.",
+          "> (Dire merci avec les sourcils.)"
+        ]
+      },
+      {
+        "faire": ["rapporter graine-de-tournis x3 a nath-phtaline", "rapporter moustache-au-gruyere a nath-phtaline"],
+        "texte": "Monter à la Penderie, par le passe-plat de la Halle ou le monte-plats du Fourneau, avec trois Graines de tournis et une Moustache au gruyère pour Nath Phtaline.",
+        "attend": "JE PRÉPARE LA CLÉ ! Il me faut trois Graines de tournis ET une Moustache au gruyère ! … Non, pas la tienne !",
+        "dit": [
+          "DES GRAINES ! UNE MOUSTACHE ! C'est trop gentil, IL NE FALLAIT PAS ! … Enfin, si. Il fallait.",
+          "> (Retenir sa respiration.)",
+          "(Elle écrase, elle roule, elle souffle dessus. Tes yeux pleurent tout seuls.) Et voilà ! Elle ouvre la Penderie, et elle débouche le nez !",
+          "> (Prendre la clé du bout des doigts.) {donner cle-antimite}",
+          "Dedans, cherche les portes ouvertes ! Dans la lumière, la Proxi-Mite n'y voit rien, et tes coups comptent DOUBLE. Dans le noir, elle te grignote des CM.",
+          "> (Faire oui de la tête, sans ouvrir la bouche.)"
+        ]
+      },
+      {
+        "faire": "donjon",
+        "texte": "Entrer dans la Penderie des Tabliers, ouvrir toutes les portes, et décoller la Proxi-Mite."
+      }
+    ],
+    "rendue": [
+      "(Elle compte les tabliers, une fois, deux fois. Puis elle les étend tous dehors, en plein ciel.) Voilà. Ça, c'est un ciel.",
+      "> Alors, tout est réglé ?",
+      "Ici, oui. En bas, les prix ont cassé, et chaque morceau a ouvert boutique. La Proxi-Mite, c'était la plus petite.",
+      "> La plus petite ?!",
+      "Et la mieux élevée. Quand tu auras le niveau, prends la Grande Pelle jusqu'à Grand-Étal. Ton apprenti y est déjà : il l'a prise pour un raccourci.",
+      "> (Regarder en bas, un long moment.)",
+      "Allez, choisis quelque chose. On ne part pas les mains vides. Ni la tête, ni les pieds."
+    ]
+  },
+
+  "secondaires": [
+    {
+      "niveau": 7,
+      "resume": "Ébauche-Bée n'a qu'un pied de fini : elle ne quitte jamais la Halle. Monte dans le monte-plats, glisse sur le toboggan, trouve l'étoile qui manque au plafond, et reviens tout lui raconter.",
+      "offre": [
+        "> Tu ne quittes jamais la Halle ?",
+        "Avec un seul pied de fini, je tourne en rond ! Mais toi, tu pourrais y aller. Et tout me dire. Tout !",
+        "> Tout quoi ?",
+        "Le monte-plats ! Le toboggan ! Et le plafond ! Il faut sept étoiles, là-haut, et j'en compte six. Depuis trois cents ans, j'en compte six !",
+        "> Je serai tes pieds.",
+        "> Demande au laitier, il chante mieux que moi."
+      ],
+      "encours": "Alors ? C'était haut ? C'était long ? Ça faisait « hiiii » ?",
+      "etapes": [
+        { "faire": "voyager monte-plats", "texte": "Au Fourneau, prendre le monte-plats. Se souvenir de tout : c'est pour quelqu'un." },
+        { "faire": "voyager toboggan", "texte": "De la Penderie, glisser sur le toboggan-crêpe jusqu'au Moule. Crier « hiiii » est conseillé." },
+        {
+          "faire": "parler septieme-etoile",
+          "texte": "Chercher la septième étoile du côté de la Grande Casserole, là où le ciel a un trou.",
+          "dit": [
+            "(Au bord de la Casserole, une petite étoile en sucre te tourne le dos. Elle brille un tout petit peu, exprès.)",
+            ">! Il manque quelqu'un, là-haut. | (Elle le sait. Elle s'éloigne de deux cases.)",
+            "> (S'asseoir à côté, sans rien dire.)",
+            "(Le lait frémit. Les îles passent, très lentement. Il ne se passe rien, et c'est long, et c'est bien.)",
+            "> (Rester encore un peu.)",
+            "… Les six autres brillaient plus fort. Personne ne s'est aperçu que j'étais partie.",
+            "> Si. Quelqu'un en compte six, et cherche la septième.",
+            "(Crac. Un bec. Deux ailes en biscuit. C'était un poussin. Il saute dans ta toque et s'y installe, comme chez lui.)",
+            "> Tiens-toi bien. On va la voir. {donner poussin-d-etoile}"
+          ]
+        },
+        {
+          "faire": "parler ebauche-bee",
+          "texte": "Tout raconter à Ébauche-Bée. Avec les gestes.",
+          "dit": [
+            "Raconte ! Le monte-plats, ça monte comment ?",
+            ">! Tout seul ! | Tout seul ?! (Elle doit s'asseoir. Elle n'a pas de chaise. Elle est ravie quand même.) Et pour de vrai ?",
+            "> Avec une corde, une caisse et une clochette.",
+            "Une clochette ! Et le toboggan ?",
+            "> Ça glisse, ça sent le beurre, et ça fait « hiiii ».",
+            "J'en étais sûre ! … Et la septième étoile ? Elle est tombée ? Elle est triste ?",
+            "> (Soulever ta toque.)"
+          ]
+        }
+      ],
+      "rendue": [
+        "Oh ! … Oh ! … Elle a un bec ! (Ils se regardent, la bouche ouverte, tous les deux. Ça dure.) Six ! Sept ! Sept !",
+        "> (Compter avec elle.)"
+      ],
+      "gagne": { "titre": "Tête en l'air" }
+    },
+    {
+      "niveau": 6,
+      "resume": "Chaque sort a une petite sœur : sa déclinaison. Anna Gramme veut savoir laquelle des deux a le plus de goût. Pour comparer, il faut deux Grumeaux, et aucun préjugé.",
+      "offre": [
+        "> Mon premier sort, tu l'as pesé aussi ?",
+        "Bon poids, bon goût. Mais toute recette a une petite sœur. On l'appelle une déclinaison : même place dans ta barre, autre saveur.",
+        "> Et je garde laquelle ?",
+        "Celle que tu veux, et tu changes quand tu veux, hors combat. Essaie les deux, puis reviens me dire. On ne juge pas un plat à son nom.",
+        "> Voyons ces sorts ! {ouvrir sorts}",
+        "> Une recette à la fois."
+      ],
+      "encours": "Pour comparer, il faut goûter deux fois. J'ai établi cette règle un jour de tarte.",
+      "etapes": [
+        {
+          "faire": "tuer grumeau x2",
+          "texte": "Dans « Sorts », choisir la déclinaison du premier sort. Puis essayer les deux versions sur deux Grumeaux. Ils ne diront pas merci."
+        }
+      ],
+      "rendue": [
+        "Alors ? Laquelle avait le plus de goût ?",
+        ">! Le Grumeau. | Ce n'était pas dans les réponses. Je le note quand même. Et parmi les deux sorts ?",
+        "> La première. On n'oublie pas sa première.",
+        "> La petite sœur. Elle a du caractère.",
+        "(Elle pose ta réponse sur la balance. Pile au milieu.) C'est juste. Le goût, c'est toujours juste. Et retiens ceci : « pâte », dans un autre ordre, ça fait « tape ».",
+        "> (Essayer de remettre « Anna » dans l'ordre.)"
+      ]
+    },
+    {
+      "niveau": 11,
+      "resume": "On ne quitte pas l'Astrelier sans passer par le Grand Moule : c'est lui qui donne la forme. Mais il dort, il ronfle, et il n'aime pas qu'on le réveille n'importe comment.",
+      "offre": [
+        "> Il me manque quelque chose, avant de partir ?",
+        "La forme. Tu as le levain, tu as la croûte. Mais personne ne sort d'ici sans passer par le Grand Moule.",
+        "> Et ça fait mal ?",
+        "Ça chatouille. Le plus dur, c'est de le réveiller : il ronfle depuis l'automne. Il y a le Moule, et il y a la manière.",
+        "> Je serai la politesse même.",
+        "> Je le laisse dormir encore un peu."
+      ],
+      "encours": "Avec des manières, j'ai dit. Et essuie tes pieds : c'est du cuivre.",
+      "etapes": [
+        {
+          "faire": "parler croque-majordome",
+          "texte": "Descendre au Moule, par le Grand Chariot ou par le toboggan, et demander poliment à réveiller le Grand Moule.",
+          "dit": [
+            "(Il soulève son chapeau.) Monsieur dort. Puis-je savoir comment vous comptez le réveiller ?",
+            ">! En tapant dessus avec une louche. | (Il remet son chapeau, très lentement.) Je n'ai rien entendu. Reprenons.",
+            "> Avec trois petits coups, et un « s'il te plaît ».",
+            ">! En criant « au feu ! » | Pour un moule, c'est une bonne nouvelle. Il sourirait, et il se rendormirait.",
+            "(Toc, toc, toc. Un gros œil de cuivre s'ouvre. Une odeur de beurre aussi.) Monsieur vous trouve très bien. Monsieur préchauffe. Comptez trois combats.",
+            "> Trois combats ? Ce n'est pas une durée.",
+            "C'est plus exact que « environ une heure ».",
+            "> (S'incliner, un peu trop bas.)"
+          ]
+        },
+        { "faire": "groupes x3", "texte": "Gagner trois combats dans l'Astrelier, le temps que le Grand Moule soit bien chaud." },
+        {
+          "faire": "parler croque-majordome",
+          "texte": "Retourner au Moule, et entrer dans le Grand Moule pendant qu'il est chaud.",
+          "dit": [
+            "Monsieur est chaud. On entre par le haut, on sort par le bas. J'insiste sur l'ordre.",
+            "> (Entrer, les yeux fermés.)",
+            "(Il fait noir. Il fait doux. Ça sent le beurre et la cannelle. Quelque part, une grosse voix compte jusqu'à vingt, sans se presser.)",
+            "> (Attendre vingt.)",
+            "(Pof. Le jour revient. Tout est là : deux bras, deux jambes, et une légère odeur de brioche.) Monsieur est fier : il n'a rien eu à gratter.",
+            "> Mes respects à Monsieur."
+          ]
+        }
+      ],
+      "rendue": [
+        "(Elle fait le tour, regarde les bords, tape du doigt.) Ça sonne creux. C'est parfait : c'est comme ça qu'on reconnaît un bon pain.",
+        "> Et maintenant ?",
+        "La Grande Pelle, quand tu voudras. Elle est au Moule, et elle ne remonte pas. Pour revenir, fais une sieste à Grand-Étal : on rêve toujours de l'endroit où l'on a levé.",
+        "> (La serrer fort, farine comprise.)"
+      ]
+    },
+    {
+      "titre": "Premier service",
+      "donneur": "ebauche-bee",
+      "niveau": 1,
+      "resume": "Tu viens de sortir du four. Marcher, aplatir un Grumeau, porter une toque, cueillir, pétrir : le métier s'apprend en une matinée. Et ton premier pain a déjà quelqu'un qui l'attend.",
+      "offre": [
+        "> Où suis-je ?",
+        "Dans l'Astrelier ! C'est ici qu'on fait les artisans ! Et tu tiens debout ! Sur deux pieds ! Moi, je n'en ai qu'un de fini.",
+        "> Et maintenant, je fais quoi ?",
+        "Tu marches ! Un pied, puis l'autre ! Va voir Mère Fournil, au Fourneau, de l'autre côté du pont de lait. Elle regarde toujours les nouveaux de très près.",
+        "> J'y vais. Un pied, puis l'autre.",
+        "> Je regarde un peu autour de moi."
+      ],
+      "encours": "Tu vois cet établi ? On m'a modelée dessus ! Puis quelqu'un a dit « je reviens ». J'attends toujours ! Sers-t'en, il ne mord pas !",
+      "etapes": [
+        {
+          "faire": "parler mere-fournil-du-fourneau",
+          "texte": "Touche une case pour marcher. Au sud, les cases qui brillent mènent au pont de lait. Mère Fournil est juste après, au Fourneau.",
+          "dit": [
+            "(Elle te renifle, te retourne, te tapote.) Belle croûte, bonne mie. Vingt minutes de four, ce matin. Je m'en souviens : tu chantais.",
+            "> Qu'est-ce que je chantais ?",
+            "Faux. Bon ! Un artisan, ça cueille, ça cuisine, et ça se défend. On commence par le plus salissant.",
+            "> (Retrousser ses manches.)",
+            "Voici un Grumeau. Personne ne l'a jamais écrasé. Choisis un sort : les cases dorées montrent où il porte. Touche la sienne, lance, puis finis ton tour.",
+            "> Laisse-moi faire ! {combat grumeau}",
+            "> Il me regarde de travers, non ? {combat grumeau}"
+          ]
+        },
+        {
+          "faire": "tuer grumeau x1",
+          "texte": "Choisis un sort, touche une case dorée, puis « Lancer ». Quand tu n'as plus rien à faire : « Fin du tour ». En cas de malheur, Mère Fournil a d'autres Grumeaux."
+        },
+        {
+          "faire": "parler mere-fournil-du-fourneau",
+          "texte": "Montre à Mère Fournil à quel point ce Grumeau est plat.",
+          "dit": [
+            "(Elle le retourne, regarde dessous.) Plat des deux côtés. Voilà du travail soigné.",
+            "> J'ai eu un peu peur.",
+            "C'est le métier qui rentre. À chaque niveau, tu gagnes des points. Mets-les dans l'élément de tes sorts, ou dans tes Victuailles si tu tiens à ta peau.",
+            "> Voyons ça. {xp 20; ouvrir artisan}",
+            "Et ça, c'est pour ta tête. On ne tient pas tête à un Croque-Monsieur tête nue. C'est une question de politesse.",
+            "> (Prendre la toque.) {donner toque-d-apprenti}"
+          ]
+        },
+        {
+          "faire": "equiper toque-d-apprenti",
+          "texte": "Ouvre ton Sac, touche la toque, puis « Équiper ». Elle est un peu grande : c'est prévu."
+        },
+        {
+          "faire": "parler mere-fournil-du-fourneau",
+          "texte": "Fais vérifier ta toque par Mère Fournil.",
+          "dit": [
+            "(Elle la redresse d'un doigt.) Voilà. De travers, on a l'air de douter. Droite, personne ne pose de questions.",
+            "> Ça y est, je suis du métier ?",
+            "Il te manque un premier pain. Voilà ce qu'il reste de ton Grumeau : il a très bien pris la chose. Ajoute trois poignées d'avoine folle, et fais cuire à l'établi de la Halle.",
+            "> Et je le mange ?",
+            "Le premier, on l'offre. Ébauche-Bée a la bouche ouverte depuis trois cents ans, et personne n'a jamais pensé à mettre quelque chose dedans.",
+            "> Moi, j'y pense. {donner pate-de-velours}"
+          ]
+        },
+        {
+          "faire": "recolter champ-d-avoine x3",
+          "texte": "Touche un épi d'avoine folle pour le cueillir. Il en faut trois poignées. Il en pousse sur presque toutes les îles."
+        },
+        {
+          "faire": "fabriquer pain-d-essai",
+          "texte": "À la Halle, demande l'établi à Ébauche-Bée. Métier cuisinier, recette « Pain d'essai ». Ne lui dis pas encore pour qui."
+        },
+        {
+          "faire": "rapporter pain-d-essai a ebauche-bee",
+          "texte": "Offre ton premier pain à Ébauche-Bée.",
+          "dit": [
+            "Oh ! C'est rond ! C'est chaud ! Ça se regarde ?",
+            "> Ça se mange.",
+            "(Elle mord dedans. Elle mâche. Pour la première fois de sa vie, elle a la bouche fermée. Dans la Halle, plus personne ne bouge.)",
+            "> Alors ?",
+            "Mmmh."
+          ]
+        }
+      ],
+      "rendue": [
+        "> C'est bon ?",
+        "C'est un mot ! « Mmmh » ! Avant, je ne savais faire que « oh » ! Il faut fermer la bouche pour le dire ! Mmmh !",
+        "> (Couper une deuxième tranche.)",
+        "Et tu sais quoi ? Mère Fournil regarde ses tabliers d'un drôle d'air ! Ils ont plein de trous ! De très jolis trous !",
+        "> J'irai voir ça."
+      ],
+      "gagne": { "objets": ["pain-de-route x3", "ficelle-de-cuisine x2"] }
+    }
+  ],
+
+  "succes": {
+    "liberee": "Une mite s'effondre",
+    "bestiaire": "Tous dans le même pétrin",
+    "cartes": "Tourisme spatulaire",
+    "panoplie": "Une bonne pâte",
+    "quetes": "Ça ne fait pas un pli"
+  }
+}

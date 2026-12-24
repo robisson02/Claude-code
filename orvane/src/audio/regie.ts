@@ -123,6 +123,8 @@ export class Regie {
   }
   /** Le jeu est à l'écran et au moins un volume est ouvert. */
   private get audible(): boolean { return this.debloque && !this.cachee && this.v.musique + this.v.sons > 0; }
+  /** Il ne manque que le premier geste : ce qu'on fabrique maintenant partira avec lui. */
+  get attendGeste(): boolean { return this.banque !== null && !this.debloque && !this.cachee; }
   /** La musique, ou les sons, ont le droit de s'entendre. */
   actif(quoi: 'musique' | 'sons'): boolean { return this.debloque && !this.cachee && this.v[quoi] > 0; }
   private reprendre(): void {

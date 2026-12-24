@@ -5,7 +5,7 @@ import { Atelier } from '../../src/audio/atelier';
 import { Banque, rendre } from '../../src/audio/banque';
 import { crete } from '../../src/audio/finition';
 import { AMBIANCES, EFFETS, MUSIQUES, NOMS_EFFETS, ficheEffet, versionsDe, type NomAmbiance, type NomMusique } from '../../src/audio/manifeste';
-import { rendrePiece } from '../../src/audio/nappes';
+import { Nappes, rendrePiece } from '../../src/audio/nappes';
 import { RECETTES, type Recette } from '../../src/audio/recettes';
 import { dUneTraite } from '../../src/audio/souffle';
 import { FauxHorsLigne, FauxParam, attendre, fermerPage, ouvrirPage } from './faux';
@@ -85,5 +85,25 @@ describe('les fonds et les nappes', () => {
     expect(b.duration).toBeGreaterThan(8);
     expect(b.duration).toBeLessThan(60);
     expect(x).toBeGreaterThan(0.001);
+  });
+  it('garde les nappes qu’on attend, puis les deux dernières', async () => {
+    const n = new Nappes(), a = n.demander('titre'), b = n.demander('paisible'), c = n.demander('donjon');
+    await attendre(20_000);
+    expect((await Promise.all([a, b, c])).every(Boolean)).toBe(true);
+    const d = n.demander('donjon');
+    expect(d).toBe(c);
+    expect(n.demander('paisible')).toBe(b);
+    expect(n.demander('titre')).not.toBe(a);
+  });
+  it('cesse de fabriquer une nappe dont on ne veut plus', async () => {
+    const n = new Nappes(), p = n.demander('grand-etal'), q = n.demander('titre');
+    await attendre(60);
+    n.laisser('grand-etal'); n.laisser('inconnue');
+    expect(await Promise.all([p, attendre(8000).then(() => q)])).toEqual([null, expect.anything()]);
+    const faits = FauxHorsLigne.tous.length;
+    n.laisser('titre');
+    expect(n.demander('titre')).toBe(q);
+    await n.demander('titre');
+    expect(FauxHorsLigne.tous.length).toBe(faits);
   });
 });

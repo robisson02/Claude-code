@@ -1,0 +1,123 @@
+[
+  {
+    "id": "ebauche-bee",
+    "nom": "Ébauche-Bée",
+    "titre": "la première Ébauche, jamais finie",
+    "carte": "astrelier.halle-des-ebauches",
+    "dessin": { "id": "ebauche-bee" },
+    "role": "etabli",
+    "dialogue": "ebauche-bee.dialogue"
+  },
+  {
+    "id": "mere-fournil-du-fourneau",
+    "nom": "Mère Fournil",
+    "titre": "cheffe du Fourneau",
+    "carte": "astrelier.fourneau",
+    "dessin": { "id": "mere-fournil" },
+    "role": "quete",
+    "dialogue": "mere-fournil-du-fourneau.dialogue"
+  },
+  {
+    "id": "anna-gramme",
+    "nom": "Anna Gramme",
+    "titre": "peseuse à la Pesée",
+    "carte": "astrelier.etabli",
+    "dessin": {
+      "classe": "patissorcier",
+      "sexe": "f",
+      "peau": "#C98F62",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "toque", "couleurs": ["#2B3A67", "#F3E6CC"] },
+        { "forme": "tablier", "couleurs": ["#F3E6CC", "#F4F1EA"] }
+      ]
+    },
+    "role": "quete",
+    "dialogue": "anna-gramme.dialogue"
+  },
+  {
+    "id": "octave-bidon",
+    "nom": "Octave Bidon",
+    "titre": "laitier, dit la Voix lactée",
+    "carte": "astrelier.halle-des-ebauches",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "h",
+      "peau": "#6E4527",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "toque", "couleurs": ["#F5C453", "#2B3A67"] },
+        { "forme": "tablier", "couleurs": ["#2B3A67", "#F4F1EA"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "astrelier.etal",
+    "dialogue": "octave-bidon.dialogue"
+  },
+  {
+    "id": "nath-phtaline",
+    "nom": "Nath Phtaline",
+    "titre": "gardienne du vestiaire",
+    "carte": "astrelier.penderie",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "f",
+      "peau": "#F3D3B3",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "toque", "couleurs": ["#2B3A67", "#F4F1EA"] },
+        { "forme": "tablier", "couleurs": ["#F4F1EA", "#F5C453"] }
+      ]
+    },
+    "role": "donjon",
+    "boutique": "astrelier.guichet",
+    "dialogue": "nath-phtaline.dialogue"
+  },
+  {
+    "id": "paul-ochon",
+    "nom": "Paul Ochon",
+    "titre": "borde la pâte, et tout ce qui ne bouge pas",
+    "carte": "astrelier.chambre-a-lever",
+    "dessin": {
+      "classe": "levainqueur",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "bonnet", "couleurs": ["#F5C453", "#F3E6CC"], "motif": "rayures" },
+        { "forme": "blouse", "couleurs": ["#F5C453", "#F3E6CC"], "motif": "vichy" }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "paul-ochon.dialogue"
+  },
+  {
+    "id": "croque-majordome",
+    "nom": "Croque-Majordome",
+    "titre": "au service du Grand Moule",
+    "carte": "astrelier.moule",
+    "dessin": { "id": "croque-monsieur" },
+    "role": "ambiance",
+    "dialogue": "croque-majordome.dialogue"
+  },
+  {
+    "id": "septieme-etoile",
+    "nom": "La septième étoile",
+    "titre": "boude au bord de la Casserole",
+    "carte": "astrelier.grande-casserole",
+    "dessin": { "id": "poussin-d-etoile" },
+    "role": "ambiance",
+    "dialogue": "septieme-etoile.dialogue",
+    "condition": { "type": "quete", "quete": "le-tour-de-l-astrelier", "etat": "encours", "etape": "e3" }
+  },
+  {
+    "id": "compagnon-du-tour-astrelier",
+    "nom": "Le Compagnon du Tour",
+    "titre": "apprenti voyageur, dit Demi-Tour",
+    "carte": "astrelier.halle-des-ebauches",
+    "dessin": { "id": "compagnon-du-tour" },
+    "role": "quete",
+    "dialogue": "compagnon-du-tour-astrelier.dialogue",
+    "condition": { "type": "quete", "quete": "rendre-son-tablier", "etat": "encours", "etape": "e1" }
+  }
+]

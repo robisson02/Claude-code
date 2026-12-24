@@ -4,8 +4,9 @@
 // Une recette ne fait que commander : chaque geste est noté (plus) puis exécuté à son tour par batir(), en rendant la main.
 import { creerAlea } from '../noyau/alea';
 import type { Alea } from '../types/commun';
+import { carresDe, creteDe, doser } from './finition';
 import { MATIERES, type Matiere } from './matieres';
-import { dUneTraite, paquets } from './souffle';
+import { PAQUET, dUneTraite, paquets } from './souffle';
 
 /** Suite de points [instant, valeur], l'instant compté depuis le début de la couche. */
 export type Points = readonly (readonly [number, number])[];
@@ -28,9 +29,6 @@ export interface Couche {
   pan?: number;
   vers?: AudioNode;
 }
-
-/** Multiplie tout un signal par `k`, sur place. */
-function* doser(x: Float32Array, k: number): Generator<void, void> { for (const [de, fin] of paquets(0, x.length, 4 * PAQUET)) { for (let i = de; i < fin; i++) x[i]! *= k; yield; } }
 
 type Couleur = 'blanc' | 'rose' | 'brun';
 const bruits = new Map<string, AudioBuffer>();

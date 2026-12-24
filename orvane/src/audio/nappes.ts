@@ -4,10 +4,10 @@
 import { creerAlea } from '../noyau/alea';
 import type { Alea } from '../types/commun';
 import { Atelier } from './atelier';
-import { canauxDe, enTampon, horsLigne } from './banque';
+import { canauxDe, horsLigne } from './banque';
 import { accordeon, basse, celesta, choeur, cor, flute, kalimba, marimba, nappe, pincee, type Jeu } from './instruments';
 import { MUSIQUES, type NomMusique } from './manifeste';
-import { attendre, derouler } from './souffle';
+import { PAQUET, attendre, derouler, paquets } from './souffle';
 
 /** Un instrument : ce qu'il joue, les secondes qui restent après la note, s'il est frappé (il sonne tout seul), s'il est large. */
 interface Instrument { joue: (a: Atelier, j: Jeu) => void; reste: number; frappe?: true; large?: true }
@@ -224,16 +224,17 @@ const PIECES: Readonly<Record<NomMusique, Piece>> = {
 };
 
 /** Rend une pièce : chaque son une fois, puis leur mélange par simple addition, puis l'écho sur le tout. Une boucle (combat, boss,
- *  final) garde sa queue : la fin déborde sur le début, sans couture. */
-export async function rendrePiece(nom: NomMusique): Promise<AudioBuffer | null> { return horsLigne() && derouler(jouerPiece(nom)); }
-function* jouerPiece(nom: NomMusique): Generator<unknown, AudioBuffer, unknown> {
+ *  final) garde sa queue : la fin déborde sur le début, sans couture. null si `encore` dit qu'on n'en veut plus. */
+export async function rendrePiece(nom: NomMusique, encore: () => boolean = () => true): Promise<AudioBuffer | null> { return horsLigne() && derouler(jouerPiece(nom, encore)); }
+function* jouerPiece(nom: NomMusique, encore: () => boolean): Generator<unknown, AudioBuffer | null, unknown> {
   const Hors = horsLigne()!, piece = PIECES[nom], pas = 60 / piece.bpm, p = new Partition(nom, pas);
   piece.faire(p);
   yield;
   const prets = new Map<string, Float32Array[]>(), enVol: [string, Promise<AudioBuffer>][] = [];
   // Trois rendus en même temps, pendant qu'on prépare le suivant.
-  const ranger = function* (): Generator<unknown, void, unknown> { const [cle, b] = enVol.shift()!; prets.set(cle, raccourcir(canauxDe(yield* attendre(b)))); };
+  const ranger = function* (): Generator<unknown, void, unknown> { const [cle, b] = enVol.shift()!; prets.set(cle, yield* raccourcir(canauxDe(yield* attendre(b)))); };
   for (const [cle, son] of p.sons) {
+    if (!encore()) return null;
     const ctx = new Hors(son.large ? 2 : 1, Math.ceil(son.d * SR), SR), a = new Atelier(ctx, `${nom} ${cle}`, son.large);
     son.faire(a);
     yield* a.batir();
@@ -241,46 +242,60 @@ function* jouerPiece(nom: NomMusique): Generator<unknown, AudioBuffer, unknown> 
     if (enVol.length > 2) yield* ranger();
   }
   while (enVol.length) yield* ranger();
-  const n = Math.round(piece.temps * pas * SR), queue = Math.round((piece.echo[0] + 0.8) * SR), melange = [new Float32Array(n + queue), new Float32Array(n + queue)] as const;
+  const n = Math.round(piece.temps * pas * SR), queue = Math.round((piece.echo[0] + 0.8) * SR), sec = new AudioBuffer({ numberOfChannels: 2, length: n + queue, sampleRate: SR }), melange = canauxDe(sec);
   for (const c of p.coups) {
+    if (!encore()) return null;
     const son = prets.get(c.son)!, de = Math.round(c.t * SR), angle = ((c.pan + 1) * Math.PI) / 4;
-    for (const cote of [0, 1] as const) {
-      // Un son large garde sa largeur et penche ; un son simple se place.
-      const x = son[Math.min(cote, son.length - 1)]!, y = melange[cote], g = c.g * (cote ? Math.sin(angle) : Math.cos(angle)) * Math.SQRT2 * 0.8, fin = Math.min(x.length, y.length - de);
-      for (let i = 0; i < fin; i++) y[de + i]! += x[i]! * g;
-    }
-    yield;
+    // Un son large garde sa largeur et penche ; un son simple se place.
+    for (const cote of [0, 1] as const) yield* ajouter(melange[cote]!, son[Math.min(cote, son.length - 1)]!, de, c.g * (cote ? Math.sin(angle) : Math.cos(angle)) * Math.SQRT2 * 0.8);
   }
   const ctx = new Hors(2, n + queue, SR), a = new Atelier(ctx, nom, true), s = ctx.createBufferSource();
-  s.buffer = enTampon(melange, SR); s.connect(a.sortie); s.start();
+  s.buffer = sec; s.connect(a.sortie); s.start();
   a.sortie.gain.value = piece.gain; a.piece(...piece.echo);
   yield* a.batir();
   const b = yield* attendre(ctx.startRendering());
   if (MUSIQUES[nom].silence[1] > 0) return b;
-  const boucle: Float32Array<ArrayBuffer>[] = [];
-  for (const x of canauxDe(b)) {
-    const y = x.slice(0, n) as Float32Array<ArrayBuffer>;
-    for (let i = 0; i < queue; i++) y[i]! += x[n + i]!;
-    boucle.push(y); yield;
+  const boucle = new AudioBuffer({ numberOfChannels: 2, length: n, sampleRate: SR });
+  for (const [c, x] of canauxDe(b).entries()) {
+    const y = boucle.getChannelData(c);
+    for (const [de, fin] of paquets(0, n, 16 * PAQUET)) { y.set(x.subarray(de, fin), de); yield; }
+    yield* ajouter(y, x.subarray(n), 0, 1);
   }
-  return enTampon(boucle, SR);
+  return boucle;
+}
+/** Ajoute `x` à `y`, à partir de `de`, au volume `g`. */
+function* ajouter(y: Float32Array, x: Float32Array, de: number, g: number): Generator<void, void> {
+  for (const [i0, i1] of paquets(0, Math.min(x.length, y.length - de), 4 * PAQUET)) { for (let i = i0; i < i1; i++) y[de + i]! += x[i]! * g; yield; }
 }
 /** Enlève la fin inaudible, avec un court fondu. */
-function raccourcir(canaux: Float32Array[]): Float32Array[] {
-  let max = 0, n = 0;
-  for (const x of canaux) for (let i = 0; i < x.length; i++) max = Math.max(max, Math.abs(x[i]!));
-  for (const x of canaux) for (let i = x.length - 1; i > n; i--) if (Math.abs(x[i]!) > max * 0.0008) { n = i; break; }
-  const f = Math.min(n, 240);
+function* raccourcir(canaux: Float32Array[]): Generator<void, Float32Array[]> {
+  // La crête de chaque tranche de 10 ms, puis la dernière tranche qui s'entend.
+  const pics: number[] = [];
+  for (const x of canaux) for (const [de, fin] of paquets(0, x.length)) {
+    for (let i = de; i < fin; i += 512) { let m = 0; for (let j = i; j < Math.min(fin, i + 512); j++) m = Math.max(m, Math.abs(x[j]!)); pics[i >> 9] = Math.max(pics[i >> 9] ?? 0, m); }
+    yield;
+  }
+  const seuil = Math.max(...pics) * 0.0008;
+  let k = pics.length;
+  while (k > 0 && !(pics[k - 1]! > seuil)) k--;
+  const n = Math.min(canaux[0]!.length, k * 512), f = Math.min(n, 240);
   return canaux.map(x => { const y = x.subarray(0, n); for (let i = 0; i < f; i++) y[n - 1 - i]! *= i / f; return y; });
 }
 
 /** Les deux dernières pièces rendues restent en mémoire : la zone et son combat. */
 export class Nappes {
-  private readonly pretes = new Map<NomMusique, Promise<AudioBuffer | null>>();
+  private readonly pretes = new Map<NomMusique, { b: Promise<AudioBuffer | null>; finie: boolean }>();
   demander(nom: NomMusique): Promise<AudioBuffer | null> {
-    const p = this.pretes.get(nom) ?? rendrePiece(nom).catch((e: unknown) => { console.warn(`Nappe « ${nom} » impossible à jouer`, e); return null; });
+    let p = this.pretes.get(nom);
+    if (!p) {
+      const n = { b: Promise.resolve<AudioBuffer | null>(null), finie: false };
+      n.b = rendrePiece(nom, () => this.pretes.get(nom) === n).catch((e: unknown) => { console.warn(`Nappe « ${nom} » impossible à jouer`, e); return null; }).finally(() => { n.finie = true; });
+      p = n;
+    }
     this.pretes.delete(nom); this.pretes.set(nom, p);
-    for (const vieux of this.pretes.keys()) { if (this.pretes.size <= 2) break; this.pretes.delete(vieux); }
-    return p;
+    for (const [cle, vieille] of this.pretes) { if (this.pretes.size <= 2) break; if (vieille.finie && cle !== nom) this.pretes.delete(cle); }
+    return p.b;
   }
+  /** On n'en veut plus : si elle n'est pas finie, on arrête de la fabriquer. */
+  laisser(nom: string): void { const p = this.pretes.get(nom as NomMusique); if (p && !p.finie) this.pretes.delete(nom as NomMusique); }
 }

@@ -15,6 +15,8 @@ export class CameraCarte {
   private secousse = { force: 0, t: 0 };
   /** Débord permis autour de la carte, en unités monde. */
   debord = 46;
+  /** Hauteur (pixels de page) des petits cadres posés en haut de l'écran : au bord nord, on descend la vue d'autant pour ne rien y cacher. */
+  survol = 0;
 
   constructor(private readonly scene: Phaser.Scene, private readonly cadre: Cadre, public densite: number) {
     this.vx = this.x = cadre.x + cadre.w / 2; this.vy = this.y = cadre.y + cadre.h / 2; this.vz = this.z = this.zoomNormal();
@@ -41,7 +43,7 @@ export class CameraCarte {
     const { l, h } = this.vue, c = this.cadre, D = this.debord, w = l / this.vz / 2, k = h / this.vz / 2;
     this.vz = borne(this.vz, this.zMin, 1.9);
     this.vx = w * 2 >= c.w + D * 2 ? c.x + c.w / 2 : borne(this.vx, c.x - D + w, c.x + c.w + D - w);
-    this.vy = k * 2 >= c.h + D * 2 ? c.y + c.h / 2 : borne(this.vy, c.y - D * 1.6 + k, c.y + c.h + D - k);
+    this.vy = k * 2 >= c.h + D * 2 ? c.y + c.h / 2 : borne(this.vy, c.y - D * 1.6 - this.survol / this.vz + k, c.y + c.h + D - k);
   }
 
   /** Place la caméra tout de suite. */

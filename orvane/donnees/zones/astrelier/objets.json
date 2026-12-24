@@ -1,0 +1,372 @@
+[
+  {
+    "id": "moustache-au-gruyere",
+    "nom": "Moustache au gruyère",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 7,
+    "prix": 10,
+    "texte": "Elle file dès qu'on tire dessus. Son propriétaire aussi.",
+    "icone": { "forme": "fromage-part", "couleurs": ["#F2B83C", "#C97A2B"] }
+  },
+  {
+    "id": "plan-a-l-envers",
+    "nom": "Plan à l'envers",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 7,
+    "prix": 10,
+    "texte": "Le nord est en bas. Une tache de confiture indique : « Vous étiez ici. »",
+    "icone": { "forme": "plan", "couleurs": ["#E9D3A2", "#9A6B3B"] }
+  },
+  {
+    "id": "graine-de-tournis",
+    "nom": "Graine de tournis",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 7,
+    "prix": 10,
+    "texte": "Fais-en rouler une entre tes doigts. Voilà. Maintenant, assieds-toi.",
+    "icone": { "forme": "graines", "couleurs": ["#3E3A36", "#D8C7A0"] }
+  },
+  {
+    "id": "pate-de-velours",
+    "nom": "Pâte de velours",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 7,
+    "prix": 10,
+    "texte": "Douce, souple, et un peu rancunière.",
+    "icone": { "forme": "pate-crue", "couleurs": ["#E9DCC0", "#C9B48A"] }
+  },
+  {
+    "id": "farine-de-mie",
+    "nom": "Farine de mie",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 7,
+    "prix": 10,
+    "texte": "De la farine faite avec du pain, fait avec de la farine. On n'en sort pas.",
+    "icone": { "forme": "farine-tas", "couleurs": ["#F6EEDC", "#D9B67C"] }
+  },
+  {
+    "id": "levain-du-chef",
+    "nom": "Levain du chef",
+    "type": "ressource",
+    "sousType": "monstre",
+    "niveau": 12,
+    "prix": 50,
+    "texte": "Il gonfle dès qu'on prononce son nom. Ne le dis pas deux fois.",
+    "icone": { "forme": "levain-pot", "couleurs": ["#EBD9B0", "#A9743A"] }
+  },
+  {
+    "id": "tissu-de-mensonges",
+    "nom": "Tissu de mensonges",
+    "type": "ressource",
+    "sousType": "boss",
+    "niveau": 12,
+    "prix": 100,
+    "texte": "« Pur coton », dit l'étiquette. « Jamais mité », dit l'étiquette.",
+    "icone": { "forme": "tissu", "couleurs": ["#8FA3B8", "#E9DFC8"] }
+  },
+  {
+    "id": "riz-tombe-du-ciel",
+    "nom": "Riz tombé du ciel",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 2,
+    "prix": 2,
+    "texte": "Quand il pleut du riz, c'est que deux nuages se marient.",
+    "icone": { "forme": "graines", "couleurs": ["#F4EFE0", "#F2C45A"] }
+  },
+  {
+    "id": "carambole-filante",
+    "nom": "Carambole filante",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 5,
+    "prix": 4,
+    "texte": "Fais un vœu, puis croque. Dans l'autre sens, personne ne comprend ton vœu.",
+    "icone": { "forme": "agrume", "couleurs": ["#F3CE3E", "#8DA83A"] }
+  },
+  {
+    "id": "constellotte",
+    "nom": "Constellotte",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 8,
+    "prix": 6,
+    "texte": "Une lotte qui s'éclaire toute seule. Pratique pour se relever la nuit.",
+    "icone": { "forme": "nageoire", "couleurs": ["#3A4A8C", "#F5D77A"] }
+  },
+  {
+    "id": "bois-de-cuillere",
+    "nom": "Bois de cuillère",
+    "type": "ressource",
+    "sousType": "recolte",
+    "niveau": 10,
+    "prix": 7,
+    "texte": "Un bois si serviable qu'il remue tout seul.",
+    "icone": { "forme": "buche", "couleurs": ["#C58F55", "#8A5B33"] }
+  },
+  {
+    "id": "cle-antimite",
+    "nom": "Clé antimite",
+    "type": "cle",
+    "niveau": 11,
+    "prix": 75,
+    "texte": "Elle ouvre la Penderie. Elle éloigne les mites, les mythes et la plupart des invités.",
+    "icone": { "forme": "cle", "couleurs": ["#F5C453", "#1A1730"] }
+  },
+  {
+    "id": "toque-farineuse",
+    "nom": "Toque farineuse",
+    "type": "equipement",
+    "niveau": 10,
+    "prix": 280,
+    "texte": "Secoue-la avant d'entrer. Secoue-la aussi en sortant. Voilà, il neige.",
+    "icone": { "forme": "toque", "couleurs": ["#E9DCC0", "#B98A55"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "toutes": [1, 1], "victuailles": [19, 28], "savoirFaire": [1, 2], "levure": [2, 2] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-grumeau",
+      "apparence": { "forme": "toque", "couleurs": ["#E9DCC0", "#B98A55"] }
+    }
+  },
+  {
+    "id": "tablier-tache",
+    "nom": "Tablier taché",
+    "type": "equipement",
+    "niveau": 12,
+    "prix": 330,
+    "texte": "Ne le lave surtout pas : ce sont les taches qui tiennent le tissu.",
+    "icone": { "forme": "tablier", "couleurs": ["#E9DCC0", "#B98A55"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "toutes": [1, 1], "victuailles": [38, 58], "savoirFaire": [1, 2] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-grumeau",
+      "apparence": { "forme": "tablier", "couleurs": ["#E9DCC0", "#B98A55"], "motif": "pois" }
+    }
+  },
+  {
+    "id": "medaille-en-pate-a-sel",
+    "nom": "Médaille en Pâte à Sel",
+    "type": "equipement",
+    "niveau": 8,
+    "prix": 230,
+    "texte": "Elle s'effrite un peu les jours de fierté. Reste simple.",
+    "icone": { "forme": "medaille", "couleurs": ["#E9DCC0", "#B98A55"], "ornement": "epi" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "toutes": [1, 1], "victuailles": [22, 33], "savoirFaire": [1, 2] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-grumeau"
+    }
+  },
+  {
+    "id": "bague-qui-colle-aux-doigts",
+    "nom": "Bague qui Colle aux Doigts",
+    "type": "equipement",
+    "niveau": 6,
+    "prix": 180,
+    "texte": "Facile à mettre. Pour l'enlever, le mode d'emploi est collé dessous.",
+    "icone": { "forme": "bague", "couleurs": ["#E9DCC0", "#B98A55"] },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "toutes": [1, 2], "victuailles": [14, 22], "savoirFaire": [1, 1] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-grumeau"
+    }
+  },
+  {
+    "id": "cordon-presque-bleu",
+    "nom": "Cordon Presque Bleu",
+    "type": "equipement",
+    "niveau": 4,
+    "prix": 130,
+    "texte": "Il ne manque plus qu'un diplôme, et un peu de bleu.",
+    "icone": { "forme": "cordon", "couleurs": ["#E9DCC0", "#B98A55"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "victuailles": [17, 26], "savoirFaire": [1, 2], "rideau": [1, 1] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-grumeau",
+      "apparence": { "forme": "cordon", "couleurs": ["#E9DCC0", "#B98A55"] }
+    }
+  },
+  {
+    "id": "sabots-collants",
+    "nom": "Sabots collants",
+    "type": "equipement",
+    "niveau": 2,
+    "prix": 85,
+    "texte": "Ils font « chplok ». Tu ne surprendras personne, mais personne ne t'oubliera.",
+    "icone": { "forme": "sabots", "couleurs": ["#E9DCC0", "#B98A55"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "victuailles": [14, 21], "savoirFaire": [1, 1], "fauxFuyant": [1, 1] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-grumeau",
+      "apparence": { "forme": "sabots", "couleurs": ["#E9DCC0", "#B98A55"] }
+    }
+  },
+  {
+    "id": "toque-du-mar-miton",
+    "nom": "Toque du Mar-Miton",
+    "type": "equipement",
+    "niveau": 12,
+    "prix": 500,
+    "texte": "Très aérée. Il en reste surtout l'idée.",
+    "icone": { "forme": "toque", "couleurs": ["#8FA3B8", "#C9A46A"], "motif": "broderie" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "levure": [6, 9], "ouverture": [19, 29] },
+      "qualite": "boss",
+      "panoplie": "panoplie-pret-a-grignoter",
+      "apparence": { "forme": "toque", "couleurs": ["#8FA3B8", "#C9A46A"], "motif": "broderie" }
+    }
+  },
+  {
+    "id": "tablier-en-dentelle-de-mite",
+    "nom": "Tablier en Dentelle de Mite",
+    "type": "equipement",
+    "niveau": 12,
+    "prix": 500,
+    "texte": "C'était du bon coton, bien épais. Elle appelle ça de la dentelle.",
+    "icone": { "forme": "tablier", "couleurs": ["#8FA3B8", "#C9A46A"], "motif": "broderie" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "levure": [4, 6], "ouverture": [19, 29], "victuailles": [19, 29] },
+      "qualite": "boss",
+      "panoplie": "panoplie-pret-a-grignoter",
+      "apparence": { "forme": "tablier", "couleurs": ["#8FA3B8", "#C9A46A"], "motif": "broderie" }
+    }
+  },
+  {
+    "id": "medaille-de-proximite",
+    "nom": "Médaille de Proximité",
+    "type": "equipement",
+    "niveau": 12,
+    "prix": 500,
+    "texte": "Toujours à deux pas de toi. Même quand tu l'as laissée à la maison.",
+    "icone": { "forme": "medaille", "couleurs": ["#8FA3B8", "#C9A46A"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "levure": [5, 8], "ouverture": [25, 39] },
+      "qualite": "boss",
+      "panoplie": "panoplie-pret-a-grignoter"
+    }
+  },
+  {
+    "id": "rouleau-dyna-mite",
+    "nom": "Rouleau Dyna-Mite",
+    "type": "equipement",
+    "niveau": 12,
+    "prix": 500,
+    "texte": "Il aplatit la pâte, la table et les discussions.",
+    "icone": { "forme": "rouleau", "couleurs": ["#8FA3B8", "#C9A46A"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "levure": [4, 6], "ouverture": [19, 29], "victuailles": [19, 29] },
+      "qualite": "boss",
+      "panoplie": "panoplie-pret-a-grignoter",
+      "apparence": { "forme": "rouleau", "couleurs": ["#8FA3B8", "#C9A46A"] },
+      "outil": {
+        "famille": "rouleau",
+        "attaque": {
+          "id": "rouleau-dyna-mite.boum-beurre",
+          "nom": "Boum-beurre",
+          "emplacement": 0,
+          "niveau": 12,
+          "element": "T",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "travers", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "T", "puissance": 2 }],
+          "texte": "Ça fait « boum », et après, ça sent le beurre."
+        }
+      }
+    }
+  },
+  {
+    "id": "poussin-d-etoile",
+    "nom": "Poussin-d'Étoile",
+    "type": "equipement",
+    "niveau": 4,
+    "prix": 100,
+    "texte": "Tombé du plafond la tête la première, et très fier de son atterrissage. La nuit, il brille encore un peu.",
+    "icone": { "forme": "mascotte", "couleurs": ["#F5C453", "#2B3A67"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "savoirFaire": [2, 3], "victuailles": [13, 19] },
+      "qualite": "soigne",
+      "mascotte": { "dessin": "poussin-d-etoile" }
+    }
+  },
+  {
+    "id": "pain-d-essai",
+    "nom": "Pain d'essai",
+    "texte": "Un peu plat, un peu penché. C'est le meilleur du monde : c'est toi qui l'as fait.",
+    "type": "consommable",
+    "niveau": 1,
+    "prix": 2,
+    "icone": { "forme": "pain-de-route", "couleurs": ["#F5C453", "#F3E6CC"] },
+    "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 12 }], "parCombat": 3 }
+  },
+  {
+    "id": "soupe-con-de-lait",
+    "nom": "Soupe-çon de lait",
+    "texte": "Trois gouttes au fond du bol. Personne ne te soupçonnera.",
+    "type": "consommable",
+    "niveau": 2,
+    "prix": 4,
+    "icone": { "forme": "soupe-bol", "couleurs": ["#F5C453", "#F3E6CC"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 54 }] }
+  },
+  {
+    "id": "croute-celeste",
+    "nom": "Croûte céleste",
+    "texte": "On y cherche la Grande Ourse, on y trouve la Petite Cuillère, et on finit tout.",
+    "type": "consommable",
+    "niveau": 4,
+    "prix": 13,
+    "icone": { "forme": "tarte", "couleurs": ["#F5C453", "#F3E6CC"] },
+    "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "levure", "valeur": 3, "minutes": 12 }] }
+  },
+  {
+    "id": "collier-de-nouilles",
+    "nom": "Collier de nouilles",
+    "type": "equipement",
+    "niveau": 3,
+    "prix": 80,
+    "texte": "Al dente autour du cou. Ne prends surtout pas ton bain avec.",
+    "icone": { "forme": "collier", "couleurs": ["#F5C453", "#F3E6CC"] },
+    "equipement": { "emplacement": "medaille", "stats": { "victuailles": [22, 33], "savoirFaire": [1, 2] }, "qualite": "soigne" }
+  },
+  {
+    "id": "sauciere-volante",
+    "nom": "Saucière volante",
+    "type": "equipement",
+    "niveau": 5,
+    "prix": 115,
+    "texte": "Plusieurs témoins l'ont vue passer au-dessus de la Grande Casserole. On ne les croit pas.",
+    "icone": { "forme": "chapeau", "couleurs": ["#F5C453", "#F3E6CC"] },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "ouverture": [26, 40], "levure": [1, 2] },
+      "qualite": "soigne",
+      "apparence": { "forme": "chapeau", "couleurs": ["#F5C453", "#F3E6CC"] }
+    }
+  }
+]

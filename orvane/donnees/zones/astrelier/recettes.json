@@ -1,0 +1,225 @@
+[
+  {
+    "id": "recette.cle-antimite",
+    "metier": "cuisinier",
+    "niveau": 11,
+    "objet": "cle-antimite",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "pate-a-cle", "n": 1 },
+      { "objet": "moustache-au-gruyere", "n": 2 },
+      { "objet": "riz-tombe-du-ciel", "n": 2 },
+      { "objet": "bois-de-cuillere", "n": 2 }
+    ],
+    "xp": 29
+  },
+  {
+    "id": "recette.toque-farineuse",
+    "metier": "couturier",
+    "niveau": 10,
+    "objet": "toque-farineuse",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "plan-a-l-envers", "n": 3 },
+      { "objet": "graine-de-tournis", "n": 2 },
+      { "objet": "carambole-filante", "n": 2 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 28
+  },
+  {
+    "id": "recette.tablier-tache",
+    "metier": "couturier",
+    "niveau": 12,
+    "objet": "tablier-tache",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "pate-de-velours", "n": 4 },
+      { "objet": "farine-de-mie", "n": 2 },
+      { "objet": "constellotte", "n": 2 },
+      { "objet": "ficelle-de-cuisine", "n": 2 },
+      { "objet": "levain-du-chef", "n": 1 }
+    ],
+    "xp": 35
+  },
+  {
+    "id": "recette.medaille-en-pate-a-sel",
+    "metier": "orfevre",
+    "niveau": 8,
+    "objet": "medaille-en-pate-a-sel",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "moustache-au-gruyere", "n": 3 },
+      { "objet": "plan-a-l-envers", "n": 2 },
+      { "objet": "riz-tombe-du-ciel", "n": 2 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 25
+  },
+  {
+    "id": "recette.bague-qui-colle-aux-doigts",
+    "metier": "orfevre",
+    "niveau": 6,
+    "objet": "bague-qui-colle-aux-doigts",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "graine-de-tournis", "n": 3 },
+      { "objet": "pate-de-velours", "n": 2 },
+      { "objet": "riz-tombe-du-ciel", "n": 4 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 22
+  },
+  {
+    "id": "recette.cordon-presque-bleu",
+    "metier": "sabotier",
+    "niveau": 4,
+    "objet": "cordon-presque-bleu",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "farine-de-mie", "n": 3 },
+      { "objet": "moustache-au-gruyere", "n": 2 },
+      { "objet": "riz-tombe-du-ciel", "n": 2 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 20
+  },
+  {
+    "id": "recette.sabots-collants",
+    "metier": "sabotier",
+    "niveau": 2,
+    "objet": "sabots-collants",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "plan-a-l-envers", "n": 4 },
+      { "objet": "graine-de-tournis", "n": 2 },
+      { "objet": "riz-tombe-du-ciel", "n": 3 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 17
+  },
+  {
+    "id": "recette.toque-du-mar-miton",
+    "metier": "couturier",
+    "niveau": 12,
+    "objet": "toque-du-mar-miton",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "tissu-de-mensonges", "n": 2 },
+      { "objet": "pate-de-velours", "n": 3 },
+      { "objet": "levain-du-chef", "n": 1 },
+      { "objet": "ficelle-de-cuisine", "n": 2 },
+      { "objet": "carton-plat", "n": 2 }
+    ],
+    "xp": 35
+  },
+  {
+    "id": "recette.tablier-en-dentelle-de-mite",
+    "metier": "couturier",
+    "niveau": 12,
+    "objet": "tablier-en-dentelle-de-mite",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "tissu-de-mensonges", "n": 2 },
+      { "objet": "farine-de-mie", "n": 4 },
+      { "objet": "levain-du-chef", "n": 1 },
+      { "objet": "ficelle-de-cuisine", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 35
+  },
+  {
+    "id": "recette.medaille-de-proximite",
+    "metier": "orfevre",
+    "niveau": 12,
+    "objet": "medaille-de-proximite",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "tissu-de-mensonges", "n": 2 },
+      { "objet": "moustache-au-gruyere", "n": 4 },
+      { "objet": "levain-du-chef", "n": 1 },
+      { "objet": "ficelle-de-cuisine", "n": 2 },
+      { "objet": "carton-plat", "n": 2 }
+    ],
+    "xp": 35
+  },
+  {
+    "id": "recette.rouleau-dyna-mite",
+    "metier": "outilleur",
+    "niveau": 12,
+    "objet": "rouleau-dyna-mite",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "tissu-de-mensonges", "n": 2 },
+      { "objet": "plan-a-l-envers", "n": 3 },
+      { "objet": "levain-du-chef", "n": 1 },
+      { "objet": "ficelle-de-cuisine", "n": 2 },
+      { "objet": "ticket-froisse", "n": 2 }
+    ],
+    "xp": 35
+  },
+  {
+    "id": "recette.pain-d-essai",
+    "metier": "cuisinier",
+    "niveau": 1,
+    "objet": "pain-d-essai",
+    "quantite": 2,
+    "ingredients": [{ "objet": "avoine-folle", "n": 3 }, { "objet": "pate-de-velours", "n": 1 }],
+    "xp": 11
+  },
+  {
+    "id": "recette.soupe-con-de-lait",
+    "metier": "cuisinier",
+    "niveau": 2,
+    "objet": "soupe-con-de-lait",
+    "quantite": 2,
+    "ingredients": [
+      { "objet": "riz-tombe-du-ciel", "n": 3 },
+      { "objet": "persil-frise", "n": 2 },
+      { "objet": "graine-de-tournis", "n": 1 }
+    ],
+    "xp": 14
+  },
+  {
+    "id": "recette.croute-celeste",
+    "metier": "cuisinier",
+    "niveau": 4,
+    "objet": "croute-celeste",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "riz-tombe-du-ciel", "n": 3 },
+      { "objet": "pate-de-velours", "n": 2 },
+      { "objet": "avoine-folle", "n": 2 },
+      { "objet": "sel-gris", "n": 1 }
+    ],
+    "xp": 20
+  },
+  {
+    "id": "recette.collier-de-nouilles",
+    "metier": "orfevre",
+    "niveau": 3,
+    "objet": "collier-de-nouilles",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "farine-de-mie", "n": 3 },
+      { "objet": "riz-tombe-du-ciel", "n": 3 },
+      { "objet": "ficelle-de-cuisine", "n": 1 },
+      { "objet": "moustache-au-gruyere", "n": 1 }
+    ],
+    "xp": 18
+  },
+  {
+    "id": "recette.sauciere-volante",
+    "metier": "couturier",
+    "niveau": 5,
+    "objet": "sauciere-volante",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "plan-a-l-envers", "n": 3 },
+      { "objet": "riz-tombe-du-ciel", "n": 3 },
+      { "objet": "ficelle-de-cuisine", "n": 1 },
+      { "objet": "graine-de-tournis", "n": 1 }
+    ],
+    "xp": 21
+  }
+]

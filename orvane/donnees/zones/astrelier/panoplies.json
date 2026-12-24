@@ -1,0 +1,33 @@
+[
+  {
+    "id": "panoplie-du-grumeau",
+    "nom": "Panoplie du Grumeau",
+    "niveau": 12,
+    "pieces": [
+      "toque-farineuse",
+      "tablier-tache",
+      "medaille-en-pate-a-sel",
+      "bague-qui-colle-aux-doigts",
+      "cordon-presque-bleu",
+      "sabots-collants"
+    ],
+    "bonus": {
+      "2": { "victuailles": 8, "savoirFaire": 1 },
+      "3": { "toutes": 1, "victuailles": 16, "savoirFaire": 1 },
+      "4": { "toutes": 1, "victuailles": 24, "savoirFaire": 2 },
+      "5": { "toutes": 1, "victuailles": 32, "savoirFaire": 2 },
+      "6": { "toutes": 2, "victuailles": 41, "savoirFaire": 3 }
+    }
+  },
+  {
+    "id": "panoplie-pret-a-grignoter",
+    "nom": "Panoplie Prêt-à-Grignoter",
+    "niveau": 12,
+    "pieces": ["toque-du-mar-miton", "tablier-en-dentelle-de-mite", "medaille-de-proximite", "rouleau-dyna-mite"],
+    "bonus": {
+      "2": { "levure": 2, "ouverture": 11 },
+      "3": { "levure": 4, "ouverture": 22 },
+      "4": { "levure": 7, "ouverture": 34 }
+    }
+  }
+]

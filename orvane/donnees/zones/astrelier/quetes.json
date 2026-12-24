@@ -1,0 +1,211 @@
+[
+  {
+    "id": "rendre-son-tablier",
+    "nom": "Rendre son tablier",
+    "type": "principale",
+    "zone": "astrelier",
+    "niveau": 5,
+    "donneur": "mere-fournil-du-fourneau",
+    "prealables": [],
+    "resume": "Quelqu'un grignote les tabliers de l'Astrelier, la nuit, en commençant par les poches. Sans tablier, les Ébauches ne partiront jamais. Il faut trouver qui mâche, et l'envoyer au placard.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Retourner à la Halle des Ébauches, et compter les tabliers troués avec un apprenti très pressé.",
+        "objectifs": [{ "type": "parler", "pnj": "compagnon-du-tour-astrelier" }],
+        "dialogue": "rendre-son-tablier.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Suivre la poudre grise jusqu'à la Chambre à Lever, et faire taire trois Mie-graines avant qu'elles ne réveillent la pâte.",
+        "objectifs": [{ "type": "tuer", "monstre": "mie-graine", "n": 3 }]
+      },
+      {
+        "id": "e3",
+        "texte": "Demander tout bas à Paul Ochon, dans la Chambre à Lever, s'il a vu passer quelque chose.",
+        "objectifs": [{ "type": "parler", "pnj": "paul-ochon" }],
+        "dialogue": "rendre-son-tablier.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Monter à la Penderie, par le passe-plat de la Halle ou le monte-plats du Fourneau, avec trois Graines de tournis et une Moustache au gruyère pour Nath Phtaline.",
+        "objectifs": [
+          { "type": "rapporter", "objet": "graine-de-tournis", "n": 3, "a": "nath-phtaline" },
+          { "type": "rapporter", "objet": "moustache-au-gruyere", "n": 1, "a": "nath-phtaline" }
+        ],
+        "dialogue": "rendre-son-tablier.e4"
+      },
+      {
+        "id": "e5",
+        "texte": "Entrer dans la Penderie des Tabliers, ouvrir toutes les portes, et décoller la Proxi-Mite.",
+        "objectifs": [{ "type": "donjon", "donjon": "penderie-des-tabliers" }]
+      },
+      {
+        "id": "e6",
+        "texte": "Retourne voir Mère Fournil.",
+        "objectifs": [{ "type": "parler", "pnj": "mere-fournil-du-fourneau" }],
+        "dialogue": "rendre-son-tablier.e6"
+      }
+    ],
+    "recompenses": {
+      "xp": 225,
+      "ble": 33,
+      "choix": [
+        { "objet": "toque-farineuse", "n": 1 },
+        { "objet": "medaille-en-pate-a-sel", "n": 1 },
+        { "objet": "sabots-collants", "n": 1 }
+      ]
+    },
+    "chapitre": 1
+  },
+  {
+    "id": "le-tour-de-l-astrelier",
+    "nom": "Le tour de l'Astrelier",
+    "type": "secondaire",
+    "zone": "astrelier",
+    "niveau": 7,
+    "donneur": "ebauche-bee",
+    "prealables": [],
+    "resume": "Ébauche-Bée n'a qu'un pied de fini : elle ne quitte jamais la Halle. Monte dans le monte-plats, glisse sur le toboggan, trouve l'étoile qui manque au plafond, et reviens tout lui raconter.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Au Fourneau, prendre le monte-plats. Se souvenir de tout : c'est pour quelqu'un.",
+        "objectifs": [{ "type": "voyager", "moyen": "monte-plats", "n": 1 }]
+      },
+      {
+        "id": "e2",
+        "texte": "De la Penderie, glisser sur le toboggan-crêpe jusqu'au Moule. Crier « hiiii » est conseillé.",
+        "objectifs": [{ "type": "voyager", "moyen": "toboggan", "n": 1 }]
+      },
+      {
+        "id": "e3",
+        "texte": "Chercher la septième étoile du côté de la Grande Casserole, là où le ciel a un trou.",
+        "objectifs": [{ "type": "parler", "pnj": "septieme-etoile" }],
+        "dialogue": "le-tour-de-l-astrelier.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Tout raconter à Ébauche-Bée. Avec les gestes.",
+        "objectifs": [{ "type": "parler", "pnj": "ebauche-bee" }],
+        "dialogue": "le-tour-de-l-astrelier.e4"
+      }
+    ],
+    "recompenses": { "xp": 61, "ble": 8, "objets": [{ "objet": "pain-d-essai", "n": 3 }], "titre": "Tête en l'air" }
+  },
+  {
+    "id": "decliner-sa-premiere-recette",
+    "nom": "Décliner sa première recette",
+    "type": "secondaire",
+    "zone": "astrelier",
+    "niveau": 6,
+    "donneur": "anna-gramme",
+    "prealables": [],
+    "resume": "Chaque sort a une petite sœur : sa déclinaison. Anna Gramme veut savoir laquelle des deux a le plus de goût. Pour comparer, il faut deux Grumeaux, et aucun préjugé.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Dans « Sorts », choisir la déclinaison du premier sort. Puis essayer les deux versions sur deux Grumeaux. Ils ne diront pas merci.",
+        "objectifs": [{ "type": "tuer", "monstre": "grumeau", "n": 2 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Retourne voir Anna Gramme.",
+        "objectifs": [{ "type": "parler", "pnj": "anna-gramme" }],
+        "dialogue": "decliner-sa-premiere-recette.e2"
+      }
+    ],
+    "recompenses": { "xp": 61, "ble": 9, "objets": [{ "objet": "soupe-con-de-lait", "n": 2 }] }
+  },
+  {
+    "id": "le-moule-et-la-maniere",
+    "nom": "Le Moule et la Manière",
+    "type": "secondaire",
+    "zone": "astrelier",
+    "niveau": 11,
+    "donneur": "mere-fournil-du-fourneau",
+    "prealables": [],
+    "resume": "On ne quitte pas l'Astrelier sans passer par le Grand Moule : c'est lui qui donne la forme. Mais il dort, il ronfle, et il n'aime pas qu'on le réveille n'importe comment.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Descendre au Moule, par le Grand Chariot ou par le toboggan, et demander poliment à réveiller le Grand Moule.",
+        "objectifs": [{ "type": "parler", "pnj": "croque-majordome" }],
+        "dialogue": "le-moule-et-la-maniere.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Gagner trois combats dans l'Astrelier, le temps que le Grand Moule soit bien chaud.",
+        "objectifs": [{ "type": "vaincre-groupe", "n": 1 }]
+      },
+      {
+        "id": "e3",
+        "texte": "Retourner au Moule, et entrer dans le Grand Moule pendant qu'il est chaud.",
+        "objectifs": [{ "type": "parler", "pnj": "croque-majordome" }],
+        "dialogue": "le-moule-et-la-maniere.e3"
+      }
+    ],
+    "recompenses": { "xp": 61, "ble": 8, "objets": [{ "objet": "croute-celeste", "n": 2 }] }
+  },
+  {
+    "id": "premier-service",
+    "nom": "Premier service",
+    "type": "secondaire",
+    "zone": "astrelier",
+    "niveau": 1,
+    "donneur": "ebauche-bee",
+    "prealables": [],
+    "resume": "Tu viens de sortir du four. Marcher, aplatir un Grumeau, porter une toque, cueillir, pétrir : le métier s'apprend en une matinée. Et ton premier pain a déjà quelqu'un qui l'attend.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Touche une case pour marcher. Au sud, les cases qui brillent mènent au pont de lait. Mère Fournil est juste après, au Fourneau.",
+        "objectifs": [{ "type": "parler", "pnj": "mere-fournil-du-fourneau" }],
+        "dialogue": "premier-service.e1"
+      },
+      {
+        "id": "e2",
+        "texte": "Choisis un sort, touche une case dorée, puis « Lancer ». Quand tu n'as plus rien à faire : « Fin du tour ». En cas de malheur, Mère Fournil a d'autres Grumeaux.",
+        "objectifs": [{ "type": "tuer", "monstre": "grumeau", "n": 1 }]
+      },
+      {
+        "id": "e3",
+        "texte": "Montre à Mère Fournil à quel point ce Grumeau est plat.",
+        "objectifs": [{ "type": "parler", "pnj": "mere-fournil-du-fourneau" }],
+        "dialogue": "premier-service.e3"
+      },
+      {
+        "id": "e4",
+        "texte": "Ouvre ton Sac, touche la toque, puis « Équiper ». Elle est un peu grande : c'est prévu.",
+        "objectifs": [{ "type": "equiper", "objet": "toque-d-apprenti" }]
+      },
+      {
+        "id": "e5",
+        "texte": "Fais vérifier ta toque par Mère Fournil.",
+        "objectifs": [{ "type": "parler", "pnj": "mere-fournil-du-fourneau" }],
+        "dialogue": "premier-service.e5"
+      },
+      {
+        "id": "e6",
+        "texte": "Touche un épi d'avoine folle pour le cueillir. Il en faut trois poignées. Il en pousse sur presque toutes les îles.",
+        "objectifs": [{ "type": "recolter", "ressource": "champ-d-avoine", "n": 3 }]
+      },
+      {
+        "id": "e7",
+        "texte": "À la Halle, demande l'établi à Ébauche-Bée. Métier cuisinier, recette « Pain d'essai ». Ne lui dis pas encore pour qui.",
+        "objectifs": [{ "type": "fabriquer", "objet": "pain-d-essai", "n": 1 }]
+      },
+      {
+        "id": "e8",
+        "texte": "Offre ton premier pain à Ébauche-Bée.",
+        "objectifs": [{ "type": "rapporter", "objet": "pain-d-essai", "n": 1, "a": "ebauche-bee" }],
+        "dialogue": "premier-service.e8"
+      }
+    ],
+    "recompenses": {
+      "xp": 61,
+      "ble": 11,
+      "objets": [{ "objet": "pain-de-route", "n": 3 }, { "objet": "ficelle-de-cuisine", "n": 2 }]
+    }
+  }
+]

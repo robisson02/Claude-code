@@ -1,0 +1,28 @@
+[
+  {
+    "id": "astrelier.etal",
+    "nom": "L'étal d'Octave Bidon",
+    "articles": [
+      { "objet": "pain-de-route" },
+      { "objet": "pain-de-campagne-active" },
+      { "objet": "soupe-du-jour" },
+      { "objet": "retour-au-four" },
+      { "objet": "pain-d-essai" },
+      { "objet": "soupe-con-de-lait" },
+      { "objet": "croute-celeste" },
+      { "objet": "ficelle-de-cuisine" },
+      { "objet": "sel-gris" },
+      { "objet": "pate-a-cle" },
+      { "objet": "toque-d-apprenti" },
+      { "objet": "cordon-d-apprenti" },
+      { "objet": "sabots-d-apprenti" }
+    ],
+    "rachete": "tout"
+  },
+  {
+    "id": "astrelier.guichet",
+    "nom": "Le guichet de Nath Phtaline",
+    "articles": [{ "objet": "cle-antimite" }],
+    "rachete": ["ressource"]
+  }
+]

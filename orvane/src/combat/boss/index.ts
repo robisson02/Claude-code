@@ -1,14 +1,16 @@
 // Le registre des mécaniques de boss : un module par boss, à ajouter ici. Mode d'emploi : GUIDE.md.
 import type { MecaniqueBoss } from '../types';
+import { frankenprix } from './frankenprix';
 import { lezardPrix } from './lezard-prix';
 import { proxiMite } from './proxi-mite';
 import { netTaupe } from './net-taupe';
+import { nozferatu } from './nozferatu';
 import { vivaloup } from './vivaloup';
 
 /** Lus au premier appel seulement : les modules et le moteur s'importent les uns les autres. */
 const modules = (): MecaniqueBoss[] => [
-  vivaloup, lezardPrix, proxiMite,
-  netTaupe
+  vivaloup, lezardPrix, proxiMite, frankenprix,
+  netTaupe, nozferatu
 ];
 
 let registre: Map<string, MecaniqueBoss> | null = null;

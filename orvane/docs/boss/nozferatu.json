@@ -1,0 +1,38 @@
+{
+  "boss": {
+    "element": "S", "faible": "C", "famille": "vampire", "victuailles": 7, "degats": 2.4, "cm": 9, "pas": 5, "ouverture": 1.2, "rideau": 1.5, "fauxFuyant": 1.5,
+    "conservation": { "S": 15, "C": -10 },
+    "texte": "Il dort debout dans un carton de palette, bien à plat, sans froisser sa cape. Il ne mord que ce qui est à moins soixante-dix pour cent.",
+    "repliques": ["Tout doit disparaître. Même vous.", "Qui a touché aux volets ?", "Je ne dors pas, je fais l'inventaire."],
+    "sorts": [
+      "Croc déstocké | 3 cm : degats 0.9 + vole 30% victuailles | Il croque un petit coup, recolle l'étiquette et garde le reste pour plus tard.",
+      "Regard du fond du rayon | 3 cm, 2-6, 1 par tour : degats 0.75 | Il te regarde comme un article abîmé. C'est froid, et c'est très vexant.",
+      "Cape en bâche | 2 cm, soi, relance 3 : bouclier 1.2 2t | Il s'enroule dans sa bâche. C'est imperméable, et ça fait un bruit de pique-nique."
+    ],
+    "gardes": [["citrouille-garou", [1, 1, 1, 2]], ["kirschouette", [0, 1, 1, 1]], ["sanglier-chantilly", [0, 0, 1, 1]]],
+    "phases": [
+      ["Nuit de déstockage", "Le caveau est plongé dans le noir.", "Il ne franchit jamais un rayon de soleil. À côté d'un cordon, tire-le pour 2 CM : tu peux l'enfermer, ou l'éblouir si le volet s'ouvre pile sur lui."],
+      ["Soldes de minuit", "À moitié vidé, il claque tous les volets !", "Tout est à rouvrir. Un monstre vaincu à l'ombre se relève toujours en invendu, avec moitié moins de Victuailles. Au soleil, jamais."]
+    ],
+    "conseils": [
+      "Attends qu'il passe sur la ligne d'un volet fermé, puis tire le cordon : ébloui, il perd son tour et tes coups portent moitié plus.",
+      "Un monstre vaincu au soleil ne se relève pas. Ouvre un volet dessus, même après coup : tu as jusqu'à la fin de la manche.",
+      "Frappe le carton avant lui : ce qu'il y a dedans est pour celui qui l'ouvre, même un Zombiscuit."
+    ],
+    "defis": ["mecanique au-grand-jour", "sans-element C", "mecanique liquidation-totale"]
+  },
+  "invites": {
+    "zombiscuit": {
+      "role": "melee", "comportement": "colle", "element": "T", "famille": "biscuit", "victuailles": 0.4, "degats": 0.6, "cm": 6, "pas": 3, "rideau": 0, "xp": 0.2, "ble": 0,
+      "texte": "Un biscuit d'il y a trois Noëls, dur comme une tuile. Il avance les bras tendus parce qu'il cherche quelqu'un pour le tremper.",
+      "repliques": ["Laaait… chaud…", "Je suis encore bon ! Presque."],
+      "sorts": ["Bras de pain d'épices | 3 cm : degats 1 | Il t'attrape la manche et laisse des miettes partout."]
+    },
+    "carton-surprise": {
+      "role": "melee", "comportement": "immobile", "element": "T", "famille": "carton", "victuailles": 0.2, "degats": 0.1, "cm": 0, "pas": 0, "rideau": 0, "xp": 0.1, "ble": 0,
+      "texte": "Un carton qui te regarde. Personne ne sait ce qu'il contient, et lui non plus, mais il a hâte.",
+      "repliques": ["Devine !", "Fragile. Enfin, surtout toi."],
+      "sorts": ["Coin écrasé | 3 cm : degats 0.1 | Il te tombe sur le pied, du côté du coin."]
+    }
+  }
+}

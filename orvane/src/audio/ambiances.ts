@@ -1,7 +1,7 @@
 // Les fonds naturels, à bas volume : un lit de quelques secondes qui tourne sans couture (vent, vagues, feu, rumeur), et de
 // petites touches qui passent au hasard (oiseau, goutte, mouette, chouette, pièce qui tinte). L'heure change ce qu'on entend.
 import { Atelier } from './atelier';
-import { canauxDe, enTampon, fabriquer, horsLigne, lire } from './banque';
+import { canauxDe, fabriquer, horsLigne, lire } from './banque';
 import { moyenneDe } from './finition';
 import { sonnette } from './instruments';
 import { AMBIANCES, ambiancePour, type NomAmbiance } from './manifeste';
@@ -161,7 +161,7 @@ export async function rendreLit(nom: NomAmbiance, nuit: boolean): Promise<AudioB
   return horsLigne() && derouler(faireLit(nom, nuit, lu && lu.duration > 3 * COUTURE ? canauxDe(lu) : null));
 }
 function* faireLit(nom: NomAmbiance, nuit: boolean, lu: Float32Array[] | null): Generator<unknown, AudioBuffer, unknown> {
-  const Hors = horsLigne()!, lit = LITS[nom], k = Math.round(COUTURE * SR), sorties: Float32Array<ArrayBuffer>[] = [];
+  const Hors = horsLigne()!, lit = LITS[nom], k = Math.round(COUTURE * SR);
   let brut = lu;
   if (!brut) {
     const ctx = new Hors(2, Math.round(lit.d * SR) + k, SR), a = new Atelier(ctx, `${nom}${nuit ? ' nuit' : ''}`, true);
@@ -169,16 +169,15 @@ function* faireLit(nom: NomAmbiance, nuit: boolean, lu: Float32Array[] | null): 
     yield* a.batir();
     brut = canauxDe(yield* attendre(ctx.startRendering()));
   }
-  const n = brut[0]!.length - k, gain = 10 ** ((NIVEAU_LIT - (yield* moyenneDe(brut, SR))) / 20);
-  for (const x of brut) {
-    const y = new Float32Array(n);
-    for (const [de, fin] of paquets(0, n, 32768)) {
+  const n = brut[0]!.length - k, gain = 10 ** ((NIVEAU_LIT - (yield* moyenneDe(brut, SR))) / 20), noue = new AudioBuffer({ numberOfChannels: brut.length, length: n, sampleRate: SR });
+  for (const [c, x] of brut.entries()) {
+    const y = noue.getChannelData(c);
+    for (const [de, fin] of paquets(0, n)) {
       for (let i = de; i < fin; i++) { const u = (i / k) * (Math.PI / 2); y[i] = gain * (i < k ? x[i]! * Math.sin(u) + x[n + i]! * Math.cos(u) : x[i]!); }
       yield;
     }
-    sorties.push(y);
   }
-  return enTampon(sorties, SR);
+  return noue;
 }
 
 export class Ambiances implements Suiveur {
