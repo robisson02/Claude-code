@@ -437,5 +437,26 @@
       "gagne": { "titre": "Pas de velours" }
     }
   ],
-  "succes": { "liberee": "On a un clocher !", "bestiaire": "Cinq fruits et légumes", "cartes": "Dans les choux", "panoplie": "Maraîchic et choc", "quetes": "Qui sème le bouh" }
+  "succes": { "liberee": "On a un clocher !", "bestiaire": "Cinq fruits et légumes", "cartes": "Dans les choux", "panoplie": "Maraîchic et choc", "quetes": "Qui sème le bouh" },
+  "secrets": [
+    {
+      "nom": "La rave de minuit", "carte": "grande-chou-rave", "signe": "secret-marais-chou-ronde", "visible": "heure 22-4", "geste": "tourner x3",
+      "indice": "Des choux-raves font la ronde, sans un bruit, pour ne pas réveiller les navets. Celui du milieu ne danse pas : il est assis sur quelque chose, et il surveille. Entre deux danseurs, il reste juste une place. La tienne ?",
+      "encore": "Tu as pris le pas. Un chou-rave te fait un clin d'œil. On continue, dans le même sens !",
+      "trouve": "Au troisième tour, toute la ronde s'écroule en riant, les feuilles en l'air. Celui du milieu se lève, très digne, et te laisse son siège : un coffre. « On finit à l'aube. Demain, c'est chez les betteraves. Tu viens comme tu es. »",
+      "gagne": {"objets": ["cressondo x4", "petale-de-chou-fleur x3"], "titre": "Bête de rave"}
+    },
+    {
+      "nom": "Le cœur au frais", "carte": "chou-lossal", "signe": "secret-marais-chou-feuille", "geste": "repondre",
+      "questions": [
+        ["« J'ai un cœur, des feuilles, et pas une ligne à lire. Qui suis-je ? »", "Un chou.", "Un vieux livre.", "Un arbre en automne."],
+        ["« Combien de feuilles, pour faire un chou ? »", "Toutes.", "Trente-deux.", "Une seule, bien roulée."],
+        ["« Et qu'est-ce qu'on trouve, dans les choux ? »", "Des bébés.", "Des clous.", "Du brouillard."]
+      ],
+      "indice": "Pas un souffle de vent. Pourtant, une feuille du Chou-lossal bouge. Un air frais te chatouille les chevilles, ça sent le céleri. Derrière, quelqu'un se racle la gorge : « Mot de passe ? » Un temps. « Bon. Je t'aide un peu. »",
+      "encore": "La feuille se referme d'un coup sec. « Effeuille encore un peu tes idées. »",
+      "trouve": "La feuille s'écarte, très polie. Un escalier de céleri descend jusqu'au cœur ; chaque marche croque. En bas, un coffre, bien au frais. Et à côté, un petit berceau vide, tout prêt. « On ne sait jamais », dit la feuille.",
+      "gagne": {"objets": ["sueur-froide x3", "lentilles-a-perte-de-vue x4"]}
+    }
+  ]
 }

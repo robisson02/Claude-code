@@ -418,5 +418,21 @@
       "gagne": { "titre": "Prof de non" }
     }
   ],
-  "succes": { "liberee": "Un goûter sans ticket", "bestiaire": "Tous vus de face", "cartes": "Regarder sans toucher", "panoplie": "En rester baba", "quetes": "Marabout du compte" }
+  "succes": { "liberee": "Un goûter sans ticket", "bestiaire": "Tous vus de face", "cartes": "Regarder sans toucher", "panoplie": "En rester baba", "quetes": "Marabout du compte" },
+  "secrets": [
+    {
+      "nom": "Une cerise grosse comme une porte", "carte": "kili-mange-gateau", "signe": "kili-mange-gateau", "geste": "toucher x7",
+      "indice": "Tout en haut, la chantilly n'est pas lisse partout. Au milieu, il y a une bosse, grande comme une porte, et du rouge dessous. Quelqu'un a laissé une cuillère. Il a dû caler avant la fin.",
+      "encore": "Encore une cuillerée. C'est frais, c'est profond, et ce n'est même pas pour manger. Enfin, presque pas.",
+      "trouve": "Une cerise ! Grosse comme une porte. Tu frappes, par politesse. Elle roule de côté, et derrière, il y a un coffre, bien au frais dans la crème. Tu as creusé avec tellement de cœur que tu en as jusqu'aux sourcils. Surtout, ne t'essuie pas. Finis.",
+      "gagne": {"objets": ["soupe-de-fruits-defendus x3", "sucre-candide x4"]}
+    },
+    {
+      "nom": "La plus grande paille du monde", "carte": "mare-menthe-a-l-eau", "signe": "secret-grande-savarine-paille", "geste": "attendre 30",
+      "indice": "Toutes les pailles sont faites pour aspirer. Celle-ci est trop grande : personne n'a jamais rien fait monter. Mais si on souffle dedans, longtemps, sans bouger d'un cil, l'îlot de sucre tremble un peu.",
+      "encore": "Glouglou. Glouglou. L'îlot se soulève d'un côté ! Tes joues sont toutes rouges. Ne lâche rien.",
+      "trouve": "POUF ! Une bulle grosse comme un buffle soulève l'îlot, et le coffre qui dormait dessous vient se poser à tes pieds, dégoulinant de menthe. Sur la berge, les bêtes qui faisaient la queue applaudissent. Puis elles te demandent de rendre la paille.",
+      "gagne": {"objets": ["pain-tade x3", "vanille-nu-pieds x5"], "titre": "Grand Souffle au fromage"}
+    }
+  ]
 }

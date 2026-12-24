@@ -414,5 +414,26 @@
       "gagne": { "titre": "Étoile du chairif" }
     }
   ],
-  "succes": { "liberee": "Que ça dépasse !", "bestiaire": "L'assiette de charcuterie", "cartes": "À gorges déployées", "panoplie": "Le lard et la manière", "quetes": "Tout un lard de vivre" }
+  "succes": { "liberee": "Que ça dépasse !", "bestiaire": "L'assiette de charcuterie", "cartes": "À gorges déployées", "panoplie": "Le lard et la manière", "quetes": "Tout un lard de vivre" },
+  "secrets": [
+    {
+      "nom": "Le jambon centenaire", "carte": "pont-de-saucisson", "signe": "secret-gorges-du-lardon-ficelle", "quand": "heure 11-15", "geste": "toucher x4",
+      "indice": "Jean Passe compte toutes les tranches du pont. Toutes, sauf la troisième : il tousse, et il regarde ailleurs. Dessous, une ficelle descend dans le noir, avec quatre nœuds. Mais la tranche est collée par le gras. Vivement midi, que ça mollisse.",
+      "encore": "Un nœud plus bas. Ça sent le sel, le poivre et le vieux monsieur.",
+      "trouve": "En bas, au sec, pend un jambon de cent ans, avec de belles moustaches de ficelle. À côté, un coffre, pour lui tenir compagnie. « Prends, prends, dit-il. Mais reste cinq minutes. » Tu restes une heure. Il raconte très bien l'hiver où on a forcé sur le sel.",
+      "gagne": {"objets": ["maillon-de-chene x4", "sel-des-quatre-salaisons x3"]}
+    },
+    {
+      "nom": "Le petit mot de l'écho", "carte": "gorge-deployee", "signe": "secret-gorges-du-lardon-echo", "geste": "repondre",
+      "questions": [
+        ["Le rocher ouvre grand la bouche. Que cries-tu ?", "S'il te plaît !", "Ouvre-toi !", "J'ai faim !"],
+        ["« Plaît… plaît… À qui ? », fait l'écho.", "À toi, bel écho.", "Au gros caillou.", "À personne."],
+        ["« Et quand on a reçu, on dit ? »", "Merci !", "Encore !", "C'est tout ?"]
+      ],
+      "indice": "Un rocher rit à gorge déployée. Tu cries « Donne ! », il répète « Donne ! ». Tu cries « Tout de suite ! », il répète « Tout de suite ! », la bouche pleine. Il a l'air d'attendre autre chose. Un tout petit mot, comme à table.",
+      "encore": "L'écho répète ta phrase, mais en levant les yeux au ciel. Ta grand-mère faisait pareil.",
+      "trouve": "Pour la première fois, l'écho ne répète pas. Il avale, il s'essuie la bouche, et il répond : « Mais avec plaisir ! C'est dans ma dent creuse. » Il en rougit jusqu'aux couennes. Depuis mille ans, on ne lui parlait qu'en criant.",
+      "gagne": {"objets": ["soupe-a-l-echo x3", "genievre-de-cheval x3"], "titre": "Grain de politesse"}
+    }
+  ]
 }

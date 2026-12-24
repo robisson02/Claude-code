@@ -245,12 +245,12 @@ const PAYS: Record<string, Pays> = {
 // Rôles et traits
 // ---------------------------------------------------------------------------------------------------------------------
 
-export function installerVillage(e: Ebauche, maisons: number, etals: number): void {
+export function installerVillage(e: Ebauche, maisons: number, etals: number, air = true): void {
   const place = { ...e.centre, r: e.centre.r * 0.92 };
   amenagerPlace(e, place);
   equiperVillage(e, place);
   if (etals) rangDEtals(e, etals, place);
-  borderDeMaisons(e, maisons, { autour: e.centre, rayon: 9, recul: 1.6 });
+  borderDeMaisons(e, maisons, { autour: e.centre, rayon: 9, recul: 1.6, air });
   deposer(e, 4);
 }
 

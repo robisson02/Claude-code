@@ -477,5 +477,20 @@
       ]
     }
   ],
-  "succes": { "liberee": "Un seul, mais le bon", "bestiaire": "L'assortiment complet", "cartes": "Le fond de la tasse", "panoplie": "Plongeur diplômé", "quetes": "Treize à la douzaine" }
+  "succes": { "liberee": "Un seul, mais le bon", "bestiaire": "L'assortiment complet", "cartes": "Le fond de la tasse", "panoplie": "Plongeur diplômé", "quetes": "Treize à la douzaine" },
+  "secrets": [
+    {
+      "nom": "Ça me revient", "carte": "fosse-des-madeleines", "signe": "secret-abyscuits-fosse", "geste": "apporter ressource",
+      "indice": "Un trou sans fond, tout bordé de madeleines. Tu te penches. Ça gargouille en bas, comme un ventre à l'heure du goûter. On dirait que personne ne lui a rien donné depuis longtemps.",
+      "trouve": "Plouf. Une bulle. Deux bulles. Puis un petit coffre remonte, encore tiède. Dedans, il y a un mercredi entier : une cuisine, une nappe à carreaux, et une voix qui dit « finis, j'en referai ». Alors tu finis.",
+      "gagne": {"objets": ["pain-d-abysses x3", "eclat-de-sucre-coule x4"]}
+    },
+    {
+      "nom": "Le banc se pousse", "carte": "banc-public", "signe": "banc", "quand": "heure 21-5", "geste": "attendre 45",
+      "indice": "Un banc public, encore tiède. La nuit, tous les poissons du quartier viennent s'y serrer, et ils regardent le noir sans dire un mot. Il reste une place, tout au bout. Personne n'est pressé.",
+      "encore": "Chut. Une raie s'est endormie sur ton épaule. Encore un peu.",
+      "trouve": "Au petit matin, tout le banc se pousse : les poissons d'abord, le banc ensuite. Dessous, il y a une grotte grande comme un placard, et un coffre dedans. Ils attendaient juste quelqu'un qui sache rester.",
+      "gagne": {"objets": ["soupe-de-grand-fond x2", "langue-de-poisson-chat x4"], "titre": "Pilier de banc"}
+    }
+  ]
 }

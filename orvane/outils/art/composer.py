@@ -343,7 +343,9 @@ def principale():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]; sortie = sys.argv[sys.argv.index("--vue") + 1] if "--vue" in sys.argv else None; args = [a for a in args if a != sortie]; zone, ids = args[0], args[1:]
     spec = importlib.util.spec_from_file_location("composes_" + zone.replace("-", "_"), os.path.join(ICI, "composes", zone + ".py")); m = importlib.util.module_from_spec(spec); sys.modules.setdefault("composer", sys.modules[__name__]); spec.loader.exec_module(m)
     d, H, haut = hauteurs(zone); os.makedirs(os.path.join(IMAGES, "composes"), exist_ok=True); faits = []
-    for nom, f in m.RECETTES.items():
+    sys.path.insert(0, os.path.join(ICI, "composes")); import _partout; office = _partout.recettes(zone, d, m.RECETTES)   # les étals aux couleurs du pays : d'office, et après ses récoltes
+    recettes = {**m.RECETTES, **{n: f for n, f in office.items() if n not in m.RECETTES}}
+    for nom, f in recettes.items():
         if ids and not any(nom in (i, f"{zone}-{i}", f"{zone}--{i}") or nom.split("~")[0] in (i, f"{zone}-{i}") for i in ids): continue
         try: h = haut(nom)
         except (KeyError, IndexError): h = None
@@ -352,7 +354,8 @@ def principale():
         if im.height < h * .8: print(f"{nom} : composé en {im.height} px pour {h} : trop petit, agrandis les pièces")
         im = taille(im, k); plus = PngInfo()
         if pied: plus.add_text("pied", pied)
-        im.save(os.path.join(IMAGES, "composes", nom + ".png"), pnginfo=plus); faits.append((nom, im, h))
+        im.save(os.path.join(IMAGES, "composes", nom + ".png"), pnginfo=plus)
+        if nom not in office or nom in m.RECETTES: faits.append((nom, im, h))
     peints = {os.path.basename(f)[:-4] for f in glob.glob(os.path.join(IMAGES, "decors", "*.png"))}; manque = [n for n in H if n not in peints and n not in m.RECETTES]
     print(len(faits), "composés", "; il manque : " + ", ".join(manque) if manque else "; rien ne manque")
     if sortie and faits:

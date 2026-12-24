@@ -357,5 +357,21 @@
       ]
     }
   ],
-  "succes": { "liberee": "Mare de rien", "bestiaire": "Volaille que vaille", "cartes": "Les cuisses à son cou", "panoplie": "Un drôle d'oiseau", "quetes": "Chose promise, chose cuite" }
+  "succes": { "liberee": "Mare de rien", "bestiaire": "Volaille que vaille", "cartes": "Les cuisses à son cou", "panoplie": "Un drôle d'oiseau", "quetes": "Chose promise, chose cuite" },
+  "secrets": [
+    {
+      "nom": "La ronde de nuit", "carte": "poule-de-troie", "signe": "poule-de-troie", "quand": "heure 21-5", "geste": "tourner x3",
+      "indice": "La nuit, dans son ventre de bois, ça se tourne et ça se retourne. Douze fois. Autour d'elle, l'herbe est usée en rond, comme quand on marche longtemps pour endormir un petit.",
+      "encore": "Dedans, quelqu'un bâille. Puis onze autres. Continue, tout doucement.",
+      "trouve": "Plus un bruit. Sous l'aile gauche, une trappe s'entrouvre. Une patte verte pousse dehors un coffre marqué « Toujours rien », te fait « chut », et referme. Officiellement, personne ne t'a dit merci. Douze fois.",
+      "gagne": {"objets": ["coup-de-pot-au-feu x3", "chair-de-poule x4"]}
+    },
+    {
+      "nom": "Se taper la cloche", "carte": "oeufs-brouillards", "signe": "secret-hauts-de-cuisse-cloche", "quand": "heure 5-9", "geste": "toucher x3",
+      "indice": "Une grosse cloche, les pieds dans l'eau, et trois nœuds à sa corde. Sur le bois, on a gravé un soleil qui se lève. En face, le brouillard est si épais qu'on pourrait le tartiner.",
+      "encore": "DONG. Le brouillard recule, vexé. Il y a quelque chose, là-bas.",
+      "trouve": "Au troisième coup, le brouillard se lève, et il ne se rassoit pas. Un îlot, un nid bien garni, et un Coq-à-l'Âne qui t'attendait depuis l'aube pour te dire une chose de la plus haute importance : « Tu aimes les navets ? »",
+      "gagne": {"objets": ["omelette-sans-casser-d-oeufs x3", "oeuf-vraiment-dur x4"]}
+    }
+  ]
 }

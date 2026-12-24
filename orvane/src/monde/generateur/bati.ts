@@ -172,7 +172,7 @@ export function composerVille(e: Ebauche): void {
   t.peindre(sols.chemin, (u, v) => distanceRect(place)(u, v) + 1.2 + bruit(u, v, 3) * 0.3, 0.5, 1);
   if (esplanade) dresserPorte(e, e.arenes[1]!);
   if (role === 'remarquable') dresserMerveille(e, e.centre);
-  if (village) installerVillage(e, 6, e.traits.has('etals') ? 5 : 3);
+  if (village) installerVillage(e, 6, e.traits.has('etals') ? 5 : 3, false);
   appliquerTraits(e);
   creuserMare(e);
   // Les façades sur rue, puis les toits serrés derrière

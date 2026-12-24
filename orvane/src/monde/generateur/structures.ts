@@ -26,9 +26,10 @@ export function poserMaison(e: Ebauche, i: number, miroir: boolean, m: Modele = 
   return true;
 }
 
-/** Pose jusqu'à `n` maisons en rang, façade sur les chemins et les places. Renvoie leur nombre. */
-export function borderDeMaisons(e: Ebauche, n: number, o: { autour?: Arene; rayon?: number; modele?: Modele; recul?: number } = {}): number {
-  const { t, alea, bruit } = e, m = o.modele ?? e.cat.maison, rang = new Map<number, boolean>();
+/** Pose jusqu'à `n` maisons en rang, façade sur les chemins et les places : mur contre mur en ville, avec de l'air entre elles au village. Renvoie leur nombre. */
+export function borderDeMaisons(e: Ebauche, n: number, o: { autour?: Arene; rayon?: number; modele?: Modele; recul?: number; air?: boolean } = {}): number {
+  const { t, alea, bruit } = e, m = o.modele ?? e.cat.maison, rang = new Map<number, boolean>(), pas = o.air ? 3 : 2;
+  const etals = o.air ? e.places.filter(p => p.genre === 'etal').map(p => p.i) : [];
   let faites = 0;
   while (faites < n) {
     let mieux = -1, sens = false, note = -Infinity;
@@ -36,15 +37,19 @@ export function borderDeMaisons(e: Ebauche, n: number, o: { autour?: Arene; rayo
       if (t.t[i] !== SOL || t.dessus[i] || m.hauteur > t.hautMax(i) + 0.55 || !t.tient(i, 2, 2) || t.tropSerre(i, 2, 2)) continue;
       const x = xDe(i), y = yDe(i);
       if ([i, indice(x - 1, y), indice(x, y - 1), indice(x - 1, y - 1)].some(q => t.a(q, ARENE | STRUCTURE))) continue;
+      if (o.air && [...rang.keys()].some(q => Math.max(Math.abs(xDe(q) - x), Math.abs(yDe(q) - y)) < pas)) continue;
+      // Vu de biais, ce qui est juste devant cache : ni étal devant la porte, ni maison devant une autre ou devant un étal.
+      const devant = (q: number, portee: number) => { const p = xDe(q) + yDe(q) - x - y; return Math.abs(p) <= portee && Math.abs(xDe(q) - yDe(q) - x + y) <= 2; };
+      const genes = o.air ? etals.filter(q => devant(q, 6)).length + [...rang.keys()].filter(q => devant(q, 5)).length : 0;
       for (const miroir of [false, true]) {
         const [a, b] = devantures(i, miroir);
         if (!t.estSol(a) || !t.estSol(b) || t.dessus[a] || t.dessus[b] || Math.max(t.ouvert[a]!, t.ouvert[b]!) > (o.recul ?? 1.3)) continue;
         const d = o.autour ? Math.hypot(CU[i]! - o.autour.u, CV[i]! - o.autour.v) - o.autour.r : 0;
         if (o.autour && d > (o.rayon ?? 7)) continue;
         // Mitoyenne de la voisine : une rue se bâtit en rang, avec une venelle de temps en temps.
-        const voisines = miroir ? [indice(x, y - 2), indice(x, y + 2)] : [indice(x - 2, y), indice(x + 2, y)];
+        const voisines = miroir ? [indice(x, y - pas), indice(x, y + pas)] : [indice(x - pas, y), indice(x + pas, y)];
         const enRang = voisines.filter(q => q >= 0 && rang.get(q) === miroir).length;
-        const s = -d * 0.5 + (enRang ? 2.4 : 0) + bruit(CU[i]!, CV[i]!, 4) * 1.6 + alea.suivant() * 1.2 - Math.max(t.ouvert[a]!, t.ouvert[b]!) * 0.8;
+        const s = -d * 0.5 + (enRang ? 2.4 : 0) + bruit(CU[i]!, CV[i]!, 4) * 1.6 + alea.suivant() * 1.2 - Math.max(t.ouvert[a]!, t.ouvert[b]!) * 0.8 - genes * 2.5;
         if (s > note) { note = s; mieux = i; sens = miroir; }
       }
     }

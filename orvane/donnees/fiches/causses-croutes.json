@@ -333,5 +333,21 @@
       ]
     }
   ],
-  "succes": { "liberee": "Il n'y a plus de lézard", "bestiaire": "Chercher la petite bête", "cartes": "Le tour du plateau", "panoplie": "Tenue de casse-croûte exigée", "quetes": "Causse toujours, tu m'intéresses" }
+  "succes": { "liberee": "Il n'y a plus de lézard", "bestiaire": "Chercher la petite bête", "cartes": "Le tour du plateau", "panoplie": "Tenue de casse-croûte exigée", "quetes": "Causse toujours, tu m'intéresses" },
+  "secrets": [
+    {
+      "nom": "À l'ombre du Pouce", "carte": "sur-le-pouce", "signe": "secret-causses-croutes-pique-nique", "visible": "heure 11-14", "geste": "tourner x3",
+      "indice": "Midi. L'ombre du Pouce se fait toute petite, et montre un panier que personne ne voit jamais. Elle en fait le tour sans se presser, comme une aiguille autour d'un cadran. On dirait qu'elle te montre le chemin.",
+      "encore": "L'ombre te suit. Le torchon du panier se desserre d'un cran.",
+      "trouve": "Au dernier tour, le torchon s'ouvre tout seul. Le pain est dur comme un caillou. Le saucisson est d'époque, mais on ne sait plus laquelle. Dessous, un mot tout pâli : « On revient dans cinq minutes, ne touchez à rien. » Tu laisses le mot.",
+      "gagne": {"objets": ["talon-d-achille x3", "peau-de-saucisson x4"]}
+    },
+    {
+      "nom": "Le trou qui a un fond", "carte": "gaufre-sans-fond", "signe": "secret-causses-croutes-gaufre", "geste": "attendre 40",
+      "indice": "Des trous sans fond, bien rangés. Mais celui-ci a une corde, une lueur, et il sent le pain grillé. Tu y jettes un caillou. Rien. Pas un bruit. Tu tends l'oreille. Chut.",
+      "encore": "Toujours rien. Mais un rien qui dure, c'est déjà quelque chose.",
+      "trouve": "« Toc. » Il y a un fond ! Tu descends. Un coffre, une lanterne, et un Grillon-pain en pantoufles, une patte sur la bouche : « N'ébruite rien, surtout. C'est le seul trou où je dors. » Il te donne la moitié du coffre, et tu remontes sur la pointe des sabots.",
+      "gagne": {"objets": ["toast-a-porter x3", "sel-j-aime x4"], "titre": "Motus et mie cousue"}
+    }
+  ]
 }

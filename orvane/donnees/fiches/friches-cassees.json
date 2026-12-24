@@ -478,5 +478,20 @@
       ]
     }
   ],
-  "succes": { "liberee": "Emballé, c'est déballé", "bestiaire": "Le rayon des revenants", "cartes": "Tour de parking", "panoplie": "Tiré du tiroir", "quetes": "Pas grand-chose, c'est quelqu'un" }
+  "succes": { "liberee": "Emballé, c'est déballé", "bestiaire": "Le rayon des revenants", "cartes": "Tour de parking", "panoplie": "Tiré du tiroir", "quetes": "Pas grand-chose, c'est quelqu'un" },
+  "secrets": [
+    {
+      "nom": "Ça ne tourne pas rond", "carte": "terrain-vague-a-l-ame", "signe": "secret-friches-cassees-roulette", "geste": "apporter roue-de-secousse",
+      "indice": "Un chariot tourne tout seul, toujours dans le même sens, autour d'une pièce qui brille. À force, il a creusé le bitume. Il penche, il grince, il s'excuse. Tu comptes ses roulettes. Une, deux, trois. Tu recomptes. Trois.",
+      "trouve": "Clac ! Quatre. Le chariot avance d'un mètre. TOUT DROIT. Il n'en revient pas. D'ailleurs, il ne revient pas : il file, en tremblant de bonheur. Il te laisse sa pièce. Et juste dessous, un coffre. Vingt ans qu'il tournait autour.",
+      "gagne": {"objets": ["veloute-de-feu-vert x3", "zinc-de-comptoir x4"]}
+    },
+    {
+      "nom": "Rideau !", "carte": "galere-marchande", "signe": "secret-friches-cassees-rideau", "geste": "toucher x5",
+      "indice": "Cent rideaux de fer, tous rouillés. Pardon : quatre-vingt-dix-neuf. Celui-ci brille, et un fil de lumière passe dessous. Sur la tôle, la peinture est usée à hauteur de poing : trois ronds, un blanc, deux ronds.",
+      "encore": "Toc. Derrière, quelqu'un compte tout bas, et retient son souffle.",
+      "trouve": "Le rideau monte. Une épicerie, tout allumée, pas une miette par terre, et un vieux monsieur qui rajuste son tablier. « Trois, puis deux ! J'ai cru que tu n'arriverais jamais. » Il n'a qu'un article en rayon, depuis vingt ans : un coffre. Il sort son plus beau papier. « C'est pour offrir ? »",
+      "gagne": {"objets": ["gout-d-avant x3", "radis-moi-tout x3"], "titre": "Dernière course"}
+    }
+  ]
 }

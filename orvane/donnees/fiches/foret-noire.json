@@ -387,5 +387,26 @@
       ]
     }
   ],
-  "succes": { "liberee": "Le Comte est bon", "bestiaire": "Faune et flan", "cartes": "Noir de monde", "panoplie": "À part entière", "quetes": "Pas pour des prunes" }
+  "succes": { "liberee": "Le Comte est bon", "bestiaire": "Faune et flan", "cartes": "Noir de monde", "panoplie": "À part entière", "quetes": "Pas pour des prunes" },
+  "secrets": [
+    {
+      "nom": "La queue de la cerise", "carte": "cerise-sur-le-gateau", "signe": "cerise-sur-le-gateau", "geste": "tourner x3",
+      "indice": "On a taillé un escalier dans ce gâteau. Il ne monte pas tout droit : il en fait trois fois le tour, sans jamais changer de sens. Tout là-haut, la cerise a une drôle de queue, avec des barreaux.",
+      "encore": "Un tour, un étage. Tu as la tête qui tourne. C'est la pente. Ou le kirsch.",
+      "trouve": "Tu grimpes à la queue de la cerise, barreau après barreau. D'en haut, on voit toute la forêt, et le trou que chacun y a laissé en goûtant. Un coffre t'attendait sous la feuille. Un mot est collé dessus : « Belle vue, hein ? Maintenant, redescends sans rouler. »",
+      "gagne": {"objets": ["creme-de-nuit x3", "guigne-noire x5"]}
+    },
+    {
+      "nom": "La partie de cartes", "carte": "part-du-loup", "signe": "secret-foret-noire-lumiere", "visible": "heure 21-5", "geste": "repondre",
+      "questions": [
+        ["Le loup et le Petit Chapon Rouge posent leurs cartes. Le loup lève le museau : « Toi, là. Qu'est-ce que tu as vu ? »", "Moi ? Rien du tout.", "Un loup qui perd.", "Une belle amitié."],
+        ["Le Chapon plisse les yeux : « Et si on te demande où je suis, ce soir ? »", "Au lit, depuis longtemps.", "Chez le loup.", "Dans le loup."],
+        ["Le loup se penche, tout près : « Et mes grandes dents ? »", "Quelles dents ?", "C'est pour mieux tricher.", "Il y a une carte coincée dedans."]
+      ],
+      "indice": "Le jour, il n'y a rien ici. La nuit, une lumière s'allume au creux du chocolat. On y joue aux cartes, tout bas, à deux. Et ces deux-là n'ont pas du tout envie qu'on raconte ce qu'on a vu.",
+      "encore": "La lumière s'éteint d'un coup. Dans le noir, une grosse voix dit : « Il n'y a personne. »",
+      "trouve": "Le loup range ses dents. Le Chapon range ses as. « Assieds-toi, il nous manquait quelqu'un pour faire le mort. » Tu perds trois parties, tu gagnes un coffre, et une consigne : cette nuit, tu dormais. Le loup aussi. Même que tu l'as entendu ronfler.",
+      "gagne": {"objets": ["pain-aux-abois x3", "coulis-du-temps x4"], "titre": "Silence de carpaccio"}
+    }
+  ]
 }

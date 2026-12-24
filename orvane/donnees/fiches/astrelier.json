@@ -542,5 +542,26 @@
     "cartes": "Tourisme spatulaire",
     "panoplie": "Une bonne pâte",
     "quetes": "Ça ne fait pas un pli"
-  }
+  },
+  "secrets": [
+    {
+      "nom": "Vider son sac", "carte": "grand-chariot", "signe": "secret-astrelier-ripant-assis", "geste": "repondre",
+      "questions": [
+        ["« Assis sur un coffre ? Moi ? Jamais de la vie ! » Que dis-tu ?", "Et ça, c'est un pouf ?", "Ah bon. Au revoir.", "Au voleur !"],
+        ["« C'est… un coussin. En bois. Avec une serrure. »", "Tu as l'air mal assis.", "Je veux le même !", "Joli coussin."],
+        ["Une larme de farine coule. « Si tu savais comme c'est lourd… »", "Alors vide ton sac.", "Alors serre ta ficelle.", "Alors mange moins."]
+      ],
+      "indice": "Dans le sucre glace, un doigt a tracé une flèche. Elle montre un gros sac de farine, casquette sur l'œil, assis bien droit. Trop droit. Il siffle, il regarde en l'air, il transpire de la mouture. Il meurt d'envie qu'on lui parle.",
+      "encore": "Il croise les coutures. « Je ne vois pas DU TOUT de quoi tu parles. »",
+      "trouve": "« J'AVOUE ! » Il vide son sac, d'un seul coup, et disparaît dans son propre nuage. Quand la farine retombe, il ne reste qu'une casquette, un coffre ouvert, et une toute petite voix, légère, légère : « Qu'est-ce que ça fait du bien. »",
+      "gagne": {"objets": ["tissu-de-mensonges x3", "farine-de-mie x4"], "titre": "Fine fleur"}
+    },
+    {
+      "nom": "La place du milieu", "carte": "grande-casserole", "signe": "secret-astrelier-banc-des-six", "geste": "attendre 60",
+      "indice": "Six étoiles filées se reposent sur un banc, bien alignées. Trois d'un côté, trois de l'autre. Au milieu, il reste une place, et le bois est encore tiède. Elles ne filent plus. Elles regardent passer les îles, et rien ne presse.",
+      "encore": "Une étoile se pousse un peu. Ça sent le sucre chaud. Personne ne dit rien, et c'est bien.",
+      "trouve": "Une minute entière est passée, sans rien dedans. Alors les six étoiles se serrent contre toi, et celle du bout te pose un coffre sur les genoux. « On te gardait la place, dit-elle. Ici, tout le monde finit par tomber de quelque part. »",
+      "gagne": {"objets": ["riz-tombe-du-ciel x4", "croute-celeste x3"]}
+    }
+  ]
 }
