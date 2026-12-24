@@ -6,6 +6,7 @@ import { pluriel } from './noyau/textes';
 import { Plateau } from './scenes/plateau';
 import { Regie } from './scenes/regie';
 import { ui } from './ui';
+import { tenirRetour } from './ui/base/navigateur';
 
 const plateau = new Plateau();
 
@@ -19,8 +20,13 @@ async function demarrer(): Promise<void> {
   Object.assign(window, { __orvane: { jeu, ui, son, bus, plateau, regie } });
   // Touche « retour » du téléphone : vrai si le jeu en a fait quelque chose
   Object.assign(window, { __orvaneRetour: (): boolean => ui.retour() });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && jeu.charge) jeu.sauver(); });
-  addEventListener('pagehide', () => { if (jeu.charge) jeu.sauver(); });
+  tenirRetour(() => ui.retour(), () => {
+    if (ui.ouvert() === 'titre') return true;
+    const enCombat = document.documentElement.classList.contains('en-combat');
+    const texte = !jeu.enregistre ? 'Cet appareil refuse d’enregistrer ta partie : si tu quittes, elle sera perdue. Exporte-la d’abord dans les Réglages.'
+      : enCombat ? 'Ce combat ne sera pas gardé : tu te retrouveras juste avant.' : 'Ta partie est enregistrée : tu la reprendras où tu la laisses.';
+    return ui.confirmer(texte, { titre: 'Quitter le jeu ?', oui: 'Quitter', non: 'Rester', danger: enCombat || !jeu.enregistre });
+  });
   await regie.titre();
   // Ce qui a changé dans la partie depuis la dernière fois, en toutes lettres
   const plus = reparations.length - 6;

@@ -24,7 +24,7 @@ import { bouclierDe, creerFrise, maxUtile, portraitDe } from './frise';
 import { creerMiseEnPlace } from './mise-en-place';
 import { partie, poserAttribut, poserStyle, poserTexte } from './outils';
 
-interface Hud { racine: HTMLElement; maj(etat: EtatCombat, infos: InfosCombat): void; fermer(): void }
+interface Hud { racine: HTMLElement; maj(etat: EtatCombat, infos: InfosCombat): void; renoncer(): boolean; fermer(): void }
 let hud: Hud | null = null;
 
 const VIDE: InfosCombat = { moi: null, choisi: null, apercu: null, message: '', occupe: false, temps: null, regarde: null, accelere: false };
@@ -37,7 +37,7 @@ function creer(etat0: EtatCombat, a: ActionsHudCombat): Hud {
   const moi = (): Combattant | null => etat.combattants.find(c => c.id === pupitreDe) ?? null, jeJoue = () => infos.moi !== null && !infos.occupe;
 
   // --- Les pièces ---
-  const frise = creerFrise(id => a.regarder(infos.regarde === id ? null : id)), bandeau = creerBandeau(), fiche = creerFiche(() => a.regarder(null)), mise = creerMiseEnPlace(a), ardoise = creerArdoise(annuler);
+  const frise = creerFrise(id => a.regarder(infos.regarde === id ? null : id)), bandeau = creerBandeau(), fiche = creerFiche(() => a.regarder(null)), mise = creerMiseEnPlace(a), ardoise = creerArdoise(() => { renoncer(); });
   const barre = creerBarre({
     choisir(c) {
       if (infos.moi === null) return refuser('Ce n’est pas ton tour');
@@ -60,7 +60,7 @@ function creer(etat0: EtatCombat, a: ActionsHudCombat): Hud {
   const dessinPortrait = partie(portrait), dessinVie = partie(vie), dessinEtats = partie(etats);
   const jeton = (genre: string, icone: string) => h(`div.jeton.jeton--${genre}`, null, iconeUi(icone, 26), h('b', null, '0'), h('span.jeton__cout', { hidden: true }));
   const cm = jeton('cm', 'ui-cm'), pas = jeton('pas', 'ui-pas');
-  const grandTexte = h('span.grand__texte'), grandTemps = h('span.grand__temps'), grand = h('button.grand', { type: 'button', data: { cle: 'grand' }, onclick: () => agir() }, h('span.grand__anneau'), h('span.grand__pain', null, grandTexte, grandTemps));
+  const grandTexte = h('span.grand__texte'), grandTemps = h('span.grand__temps', { 'aria-hidden': 'true' }), grand = h('button.grand', { type: 'button', data: { cle: 'grand' }, onclick: () => agir() }, h('span.grand__anneau'), h('span.grand__pain', null, grandTexte, grandTemps));
   const actionsBoss = h('div.actions-boss'), dessinActions = partie(actionsBoss);
   const pupitre = h('section.pupitre', { 'aria-label': 'Tes actions', data: { occupe: 'oui' } }, h('div.pupitre__tete', null, cadreMoi, cm, pas, grand), barre.racine);
   const bas = h('div.hc__bas', null, actionsBoss, ardoise.racine, pupitre, mise.racine);
@@ -75,7 +75,8 @@ function creer(etat0: EtatCombat, a: ActionsHudCombat): Hud {
     else if (infos.apercu) a.valider();
     else a.finDuTour();
   }
-  function annuler(): void { action = null; a.annuler(); }
+  /** Renonce à l'aperçu, au sort choisi ou à l'action de boss. Faux s'il n'y avait rien à annuler. */
+  function renoncer(): boolean { if (!infos.apercu && !infos.choisi && !action) return false; action = null; a.annuler(); return true; }
   /** Une action de boss se choisit, se lit, puis se valide avec le grand bouton. */
   function choisirAction(x: GesteDeBoss & { disponible: boolean; raison?: string }): void {
     if (!jeJoue()) return;
@@ -107,7 +108,7 @@ function creer(etat0: EtatCombat, a: ActionsHudCombat): Hud {
     if (etat.phase === 'miseEnPlace') { if (e.key === 'Enter' && !surBouton) { e.preventDefault(); a.envoyer(); } return; }
     if (/^\d$/.test(e.key)) { e.preventDefault(); barre.toucher(e.key === '0' ? 9 : Number(e.key) - 1); }
     else if (e.key === 'Enter' && !surBouton && (infos.apercu || action) && jeJoue()) { e.preventDefault(); agir(); }
-    else if (e.key === 'Escape' && (infos.apercu || infos.choisi || action)) { e.preventDefault(); annuler(); }
+    else if (e.key === 'Escape') { if (renoncer()) e.preventDefault(); }
     else if (e.key.toLowerCase() === 'f' && jeJoue()) { e.preventDefault(); a.finDuTour(); }
   };
 
@@ -124,7 +125,7 @@ function creer(etat0: EtatCombat, a: ActionsHudCombat): Hud {
     const garde = bouclierDe(c), max = maxUtile(c), v = Math.max(0, c.victuailles), r = resumeEtats(c), ap = infos.moi === c.id ? infos.apercu : null;
     dessinPortrait(c.id, () => portraitDe(c, 44));
     poserTexte(nom, c.nom);
-    dessinVie(`${v}/${max}/${garde}`, () => jauge(v, max, { genre: 'vie', bouclier: garde, texte: `${nombre(v)} / ${nombre(max)}` }));
+    dessinVie(`${v}/${max}/${garde}`, () => jauge(v, max, { genre: 'vie', bouclier: garde, texte: max >= 1000 && innerWidth < 420 ? nombre(v) : `${nombre(v)} / ${nombre(max)}` }));
     dessinEtats(JSON.stringify([garde, r]), () => [garde ? h('span.moi__garde', { 'aria-label': `${garde} de bouclier` }, iconeUi('ui-bouclier', 16), nombre(garde)) : null, r.map(e => h('span', { class: `moi__etat moi__etat--${e.bon ? 'bon' : 'mauvais'}` }, e.court))]);
     poserAttribut(cadreMoi, 'aria-label', `${c.nom}, ${v} Victuailles sur ${max}${garde ? `, bouclier ${garde}` : ''}${r.length ? `. ${r.map(e => e.texte).join(', ')}` : ''}`);
     poserAttribut(cadreMoi, 'aria-pressed', String(infos.regarde === c.id));
@@ -179,7 +180,7 @@ function creer(etat0: EtatCombat, a: ActionsHudCombat): Hud {
   }
 
   addEventListener('keydown', touches);
-  return { racine, maj, fermer() { removeEventListener('keydown', touches); clearTimeout(minuterie); racine.classList.add('part'); racine.inert = true; setTimeout(() => racine.remove(), 240); } };
+  return { racine, maj, renoncer, fermer() { removeEventListener('keydown', touches); clearTimeout(minuterie); racine.classList.add('part'); racine.inert = true; setTimeout(() => racine.remove(), 240); } };
 }
 
 export function hudCombat(etat: EtatCombat | null, actions?: ActionsHudCombat): void {
@@ -196,3 +197,5 @@ export function hudCombat(etat: EtatCombat | null, actions?: ActionsHudCombat): 
   hud.maj(etat, VIDE);
 }
 export function majCombat(etat: EtatCombat, infos: InfosCombat): void { hud?.maj(etat, infos); }
+/** Le retour du téléphone, en combat : on change d'avis sur le geste en cours. */
+export const annulerGeste = (): boolean => hud?.renoncer() ?? false;

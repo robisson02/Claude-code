@@ -8,7 +8,7 @@ import { nombre, sansAccents } from '../noyau/textes';
 import type { ContexteCombat, EvenementJeu } from '../types/api';
 import { CLASSES } from '../types/commun';
 import type { ApparenceArtisan, Artisan, Compte } from '../types/etat';
-import { artisanActif, brigade, niveauMoyen } from './compte';
+import { artisanActif, brigade, niveauDEpreuve } from './compte';
 import { CONCOURS, NIVEAU_MAX } from './constantes';
 import { borner, entier } from './outils';
 import { preparerCombat } from './preparation';
@@ -86,7 +86,7 @@ function adverse(compte: Compte, i: number, tous: readonly Artisan[]): BrigadeAd
   const { cote } = compte.monde.concours, autre = coteDe(compte, i);
   return {
     id: idDe(i), nom: NOMS[i]!, cote: autre, chances: chances(cote, autre), gain: ecartDeCote(cote, autre, true), perte: ecartDeCote(cote, autre, false),
-    artisans: tous.length ? equipe(compte, i, tous.length, niveauMoyen(tous)) : []
+    artisans: tous.length ? equipe(compte, i, tous.length, niveauDEpreuve(tous)) : []
   };
 }
 /** Tout ce que montre le panneau du Concours. */
@@ -118,7 +118,7 @@ export function combatConcours(compte: Compte, id: string): {
   };
 }
 
-/** Fin d'un match : la cote, la série. Quitter le match, c'est le perdre. */
+/** Fin d'un match : la cote, la série. Abandonner, c'est perdre ; fermer le jeu, non : une batterie vide ne coûte rien, et le match se rejoue. */
 export function matchFini(compte: Compte, id: string | undefined, victoire: boolean, dire: (e: EvenementJeu) => void): void {
   const i = NOMS.findIndex((_, k) => idDe(k) === id), c = compte.monde.concours;
   if (i < 0) return;

@@ -62,6 +62,11 @@ export class Plateau {
     return q !== 'auto' ? q : (stockage.lire('qualite') as Qualite | null) ?? 'haute';
   }
   get reduit(): boolean { return reduites(); }
+  /** Ce que le joueur a choisi pour l'image. En « Auto », baisser d'un cran ne compte pas : la carte ne se repeint pas sous ses pas. */
+  private get reglages(): string { return `${jeu.charge ? jeu.compte.options.qualite : 'auto'}/${this.reduit}`; }
+  private peinte = '';
+  /** Les réglages de l'image ont changé depuis que la carte est peinte. */
+  get aRepeindre(): boolean { return !!this.vue && this.peinte !== this.reglages; }
 
   tenir(t: Tenant | null): void { this.tenant = t; this.gestes.oublier(); this.gestes.suite = t?.gestes ?? sansGestes; this.marges(); }
   estTenuPar(t: Tenant): boolean { return this.tenant === t; }
@@ -78,14 +83,14 @@ export class Plateau {
   async ouvrir(carte: CarteJouable): Promise<VueCarte | null> {
     const n = ++this.ouverture, village = villageDe(carte);
     // La même carte, déjà peinte : on la vide et on la garde (d'un combat à l'exploration, et retour)
-    if (this.vue && !this.vue.detruite && this.source === carte && this.village?.cle === village.cle && this.vue.options.qualite === this.qualite) { this.vue.vider(); this.marges(); return this.vue; }
+    if (this.vue && !this.vue.detruite && this.source === carte && this.village?.cle === village.cle && this.vue.options.qualite === this.qualite && !this.aRepeindre) { this.vue.vider(); this.marges(); return this.vue; }
     this.fermer();
     if (carte.zone !== this.pays) { this.pays = carte.zone; changerDePays(); }
     this.ecran.regler(this.qualite);
     const v = await VueCarte.ouvrir(this.scene, village.carte, D.zone(carte.zone).biome, { qualite: this.qualite, densite: this.ecran.densite });
     if (n !== this.ouverture) { v.detruire(); return null; }
     oublierImages(this.scene);
-    this.vue = v; this.source = carte; this.village = village; v.entete = entete;
+    this.vue = v; this.source = carte; this.village = village; this.peinte = this.reglages; v.entete = entete;
     this.ciel = new Ciel(v, { qualite: this.qualite, reduit: this.reduit, terne: village.tenu });
     if (village.fete) this.guirlandes = new Guirlandes(v, village.maisons, couleursDeFete(carte.zone), carte.depart, this.reduit);
     this.marges();

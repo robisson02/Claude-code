@@ -12,7 +12,7 @@ import { ecouterTouchers } from './bruits';
 import { fr } from './composants';
 import { h } from './dom';
 import { installerCouches } from './base/couches';
-import { suivreMouvement } from './base/mouvement';
+import { suivreReglages } from './base/mouvement';
 export { retenirAnnonces } from './base/annonces';
 export { entete, zoneLibre } from './base/couches';
 export { montrerRepere, suivreRepere } from './hud/boussole';
@@ -23,7 +23,7 @@ import { fermerBulle } from './base/bulles';
 import { chargement } from './base/chargement';
 import { dialogue, dialogueOuvert, quitterDialogue } from './base/dialogue';
 import { addition, additionOuverte, fermerAddition } from './hud/addition';
-import { hudCombat, majCombat } from './hud/combat';
+import { annulerGeste, hudCombat, majCombat } from './hud/combat';
 import { hudExploration, majHud } from './hud/exploration';
 import { cadeaux } from './panneaux/monde/quete';
 
@@ -37,6 +37,7 @@ const occupe = (): string | null => (additionOuverte() ? 'Règle d’abord l’a
 /** Les grands moments s'annoncent d'eux-mêmes : personne n'a besoin de les demander. */
 function ecouter(): void {
   bus.sur('message', m => message(m.texte, m.genre));
+  bus.sur('sauvegarde:refusee', s => void sansSauvegarde(s.premiere));
   bus.sur('niveau:gagne', n => {
     const a = jeu.compte.artisans.find(x => x.id === n.id), sorts = n.sorts.length ? ` et ${n.sorts.length > 1 ? `${n.sorts.length} nouveaux sorts` : `le sort « ${n.sorts[0]!.nom} »`}` : '';
     annonce(`Niveau ${n.niveau} !`, `${a?.nom ?? 'Ton artisan'} gagne ${pluriel(n.points, 'point')} à placer${sorts}`, 'niveau', 'niveau');
@@ -50,16 +51,22 @@ function ecouter(): void {
     entendu = Math.max(entendu, PAS.findIndex(([, pas]) => pas === q.pas));
   });
 }
+/** L'appareil refuse d'enregistrer : la partie ne tient qu'en mémoire, et le joueur doit le savoir avant de fermer le jeu. */
+async function sansSauvegarde(premiere: boolean): Promise<void> {
+  if (!premiere) return message('Ta partie ne s’enregistre toujours pas. Exporte-la dans les Réglages avant de fermer le jeu.', 'refus');
+  const texte = 'Cet appareil refuse de la garder, souvent parce qu’il est plein ou en navigation privée. Exporte-la dans les Réglages, sinon tout sera perdu en fermant le jeu.';
+  if (await confirmer(texte, { titre: 'Ta partie ne s’enregistre pas', oui: 'Exporter', non: 'Plus tard' })) void ouvrirPanneau('reglages');
+}
 /** Le bruit de chaque pas d'une quête, du plus discret au plus beau. */
 const PAS = [['valider', 'etape'], ['quete-acceptee', 'prise'], ['quete-finie', 'finie']] as const;
 
 export const ui: ModuleUI = {
-  monter(racine) { installerCouches(racine); ecouterTouchers(racine); suivreMouvement(); ecouter(); garderPanneaux(nom => (EN_SERVICE.has(nom) ? null : occupe())); },
+  monter(racine) { installerCouches(racine); ecouterTouchers(racine); suivreReglages(); ecouter(); garderPanneaux(nom => (EN_SERVICE.has(nom) ? null : occupe())); },
   // Une scène sait ce qu'elle fait : elle ouvre toujours.
   ouvrir: (nom, props) => ouvrirPanneau(nom, props, true),
   fermer: () => fermerPanneau(undefined, true),
   ouvert: () => (boiteOuverte() ? 'boite' : panneauOuvert() ?? (additionOuverte() ? 'addition' : dialogueOuvert() ? 'dialogue' : null)),
-  retour: () => fermerBulle() || fermerBoite() || retourPanneau() || fermerAddition() || quitterDialogue(),
+  retour: () => fermerBulle() || fermerBoite() || retourPanneau() || fermerAddition() || quitterDialogue() || annulerGeste(),
   hudExploration, majHud,
   hudCombat, majCombat,
   message, confirmer, choisir, dialogue, arrivee,

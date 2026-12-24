@@ -452,7 +452,7 @@
 .trophee:nth-child(4n)::after { border-radius: 0 5px 5px 0; }
 .trophee__anneau { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, #5A3A20 79%, transparent 81%), conic-gradient(#FFD25E var(--part), rgb(255 235 200 / .24) 0); box-shadow: 0 3px 6px rgb(0 0 0 / .5); transition: transform .12s; }
 .trophee:active .trophee__anneau { transform: scale(.94); }
-.trophee strong { font: 700 .93rem/1.1 var(--titre); }
+.trophee strong { font: 700 .93rem/1.1 var(--titre); font-size: min(.93rem, 3.75vw); }
 .trophee small { font-size: .86rem; line-height: 1; color: #E8D3AE; font-variant-numeric: tabular-nums; }
 .trophee[aria-pressed='true'] .trophee__anneau { outline: 3px solid #FFF1C9; outline-offset: 2px; background: radial-gradient(closest-side, #A9682C 79%, transparent 81%), conic-gradient(#FFD25E var(--part), rgb(255 235 200 / .24) 0); }
 .trophee[aria-pressed='true'] strong { color: #FFD66E; }

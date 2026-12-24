@@ -17,7 +17,7 @@ import { carteDeDepart, caseDArrivee, dansUnDonjon } from './voyage';
 
 export const optionsParDefaut = (): OptionsJeu => ({
   volumeMusique: 0.6, volumeSons: 0.8, minuteur: true, accelerer: false, animationsReduites: 'systeme', qualite: 'auto', rythmeXp: 1, coordonnees: true, boussole: true,
-  bonusCommande: 'savoirFaire', vitesseMonstres: 1
+  bonusCommande: 'savoirFaire', vitesseMonstres: 1, tailleTexte: 'normale'
 });
 /** Le monde au premier matin : 8 heures. */
 export const nouveauMonde = (): EtatMonde => ({
@@ -104,6 +104,8 @@ export function artisanActif(compte: Compte): Artisan {
 }
 /** Niveau moyen, pour des adversaires à sa mesure. */
 export const niveauMoyen = (artisans: readonly Artisan[]): number => Math.round(artisans.reduce((s, a) => s + a.niveau, 0) / artisans.length) || 1;
+/** Le niveau que mérite la brigade : à mi-chemin entre son plus fort et sa moyenne. Trois débutants derrière un maître n'adoucissent pas l'épreuve. */
+export const niveauDEpreuve = (artisans: readonly Artisan[]): number => Math.round((Math.max(1, ...artisans.map(a => a.niveau)) + niveauMoyen(artisans)) / 2);
 /** La brigade, le meneur en premier. */
 export function brigade(compte: Compte): Artisan[] {
   if (!compte.artisans.length) return [];

@@ -14,7 +14,7 @@
 .medaillon__niveau { position: absolute; z-index: 2; left: 50%; bottom: -3px; min-width: 34px; padding: 2px 8px 3px; text-align: center; transform: translateX(-50%); border-radius: 11px; font: 800 1.02rem/1.1 var(--titre); color: #3B1E06; background: linear-gradient(#FCE3A0, #DE9F3C 60%, #B4701F); box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 0 0 1.5px #5A3312, 0 2px 4px rgb(10 5 0 / .5); }
 .profil__texte { display: grid; gap: 1px; width: clamp(112px, 34vw, 150px); margin: -8px 0 0 -26px; padding: 5px 8px 6px 30px; border-radius: 0 14px 14px 0; background: linear-gradient(rgb(255 225 170 / .1), rgb(0 0 0 / .32)), url('/ressources/ui/bois-sombre.webp') #3A2416; background-size: auto, 240px; box-shadow: inset 0 1px 0 rgb(255 220 170 / .35), 0 0 0 1.5px #C79A55, 0 4px 10px rgb(15 8 0 / .45); }
 .profil__nom { overflow: hidden; font: 700 .95rem/1.2 var(--titre); white-space: nowrap; text-overflow: ellipsis; text-shadow: 0 1px 2px #000; }
-.profil .jauge { height: 18px; margin: 2px; box-shadow: inset 0 2px 5px rgb(0 0 0 / .6), 0 0 0 1.5px #B98A4C; } .profil .jauge__texte { font-size: 13px; line-height: 18px; }
+.profil .jauge { height: 18px; margin: 2px; box-shadow: inset 0 2px 5px rgb(0 0 0 / .6), 0 0 0 1.5px #B98A4C; } .profil .jauge__texte { font-size: .8125rem; line-height: 18px; }
 .profil .jauge--xp { height: 16px; } .profil .jauge--xp .jauge__texte { line-height: 16px; }
 .equipe { display: grid; gap: 1px; margin: 7px 0 0 2px; }
 .equipier { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; }
@@ -70,4 +70,4 @@
 .tuile strong { align-self: end; font: 800 1rem/1.12 var(--titre); overflow-wrap: anywhere; } .tuile small { font-size: .86rem; line-height: 1.2; color: var(--encre-2); overflow-wrap: anywhere; }
 .tuile:active { transform: scale(.98); }
 .tuile__neuf { position: absolute; top: -3px; right: -3px; width: 15px; height: 15px; border-radius: 50%; background: #D8412A; box-shadow: 0 0 0 2.5px #FFF3D6; }
-@media (max-width: 379px) { .tuile { grid-template-columns: 42px 1fr; column-gap: 7px; } .tuile__icone { width: 42px; height: 42px; } .tuile__icone .icone { width: 29px !important; height: 29px !important; } .tuile strong { font-size: .95rem; } }
+@media (max-width: 379px) { .tuile { grid-template-columns: 42px 1fr; column-gap: 7px; } .tuile__icone { width: 42px; height: 42px; } .tuile__icone .icone { width: 29px !important; height: 29px !important; } .tuile strong { font-size: min(.95rem, 15.5px); } }

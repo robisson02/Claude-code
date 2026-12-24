@@ -461,7 +461,7 @@ export const eleClair: MecaniqueBoss = {
     if (n !== 3) return [];
     const boutons = [{
       id: 'brancher', nom: 'Se brancher', cm: 0, disponible: m.servi !== a.id, texte: 'Ton prochain sort compte comme de l\'Éclair : double dégâts sur le dragon, et un relais grillé d\'un coup. Une fois par tour.',
-      ...(m.servi === a.id ? { raison: m.branche === a.id ? 'Tu es déjà branché : frappe !' : 'Une fois par tour' } : {})
+      ...(m.servi === a.id ? { raison: m.branche === a.id ? 'Le courant passe déjà : frappe !' : 'Une fois par tour' } : {})
     }];
     if (!rueeAnnoncee(ctx)) return boutons;
     const libre = a.pas > 0 && !aEtat(a, 'enracine');

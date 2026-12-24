@@ -167,6 +167,13 @@ describe('Concours des Halles', () => {
     expect(v.classement[v.rang - 1]).toMatchObject({ nom: 'Ta brigade', toi: true, rang: v.rang });
     expect(new Set(v.classement.map(l => l.nom)).size).toBe(33);
   });
+  it('trois débutants derrière un maître n\'adoucissent pas l\'épreuve, ni ici ni au Service sans fin', () => {
+    a.niveau = 200; brigadeDe('Praline', 'Noix', 'Anis');
+    for (const x of compte.artisans.slice(1)) x.niveau = 1;
+    for (const b of systeme.concours(compte).adversaires) for (const x of b.artisans) expect(Math.abs(x.niveau - 126)).toBeLessThanOrEqual(1);
+    ok(systeme.commencerService(compte));
+    expect(systeme.combatService(compte)!.monstres.every(m => m.niveau === 126)).toBe(true);
+  });
   it('un vrai match se joue jusqu\'au bout, sans toucher aux Victuailles', () => {
     brigadeDe('Praline');
     a.victuailles = 5;

@@ -425,7 +425,7 @@ export interface ModuleUI {
   majCombat(etat: EtatCombat, infos: InfosCombat): void;
   message(texte: string, genre?: EvenementsBus['message']['genre']): void;
   confirmer(texte: string, opts?: { titre?: string; oui?: string; non?: string; danger?: boolean }): Promise<boolean>;
-  choisir(titre: string, options: OptionChoix[], opts?: { texte?: string; annuler?: string }): Promise<string | null>;
+  choisir(titre: string, options: OptionChoix[], opts?: { texte?: string; annuler?: string | null }): Promise<string | null>;
   /** Conversation complète avec un habitant : la promesse se tient quand elle est finie. Les actions passent par systeme.executer. */
   dialogue(pnj: PnjDef, dialogue: DialogueDef): Promise<void>;
   /** Un texte à lire à son rythme, dans une petite boîte à un seul bouton. */
@@ -477,6 +477,8 @@ export interface EvenementsBus {
   'combat:debut': { etat: EtatCombat };
   'combat:fin': { resultat: ResultatFinDeCombat };
   'message': { texte: string; genre: 'info' | 'succes' | 'refus' | 'butin' | 'quete' };
+  /** L'appareil refuse d'écrire la sauvegarde. `premiere` : on ne l'a pas encore dit. */
+  'sauvegarde:refusee': { premiere: boolean };
   'panneau': { nom: string; props?: unknown };
   'demande': Demande;
 }

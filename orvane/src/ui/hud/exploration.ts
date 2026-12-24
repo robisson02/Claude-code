@@ -75,7 +75,7 @@ function creer(): Hud {
     dPortrait(allure(a), () => portraitArtisan(a, 64));
     poserTexte(niveau, String(a.niveau));
     poserTexte(nom, a.nom);
-    dVie(`${Math.round(a.victuailles)}/${max}`, () => jauge(a.victuailles, max, { genre: 'vie' }));
+    dVie(`${Math.round(a.victuailles)}/${max}`, () => jauge(a.victuailles, max, { genre: 'vie', ...(max >= 1000 && innerWidth < 420 ? { texte: nombre(a.victuailles) } : {}) }));
     dXp(progres.part.toFixed(3), () => jauge(progres.xp, progres.total, { genre: 'xp', texte: fr(`${Math.floor(100 * progres.part)} % XP`) }));
     poserAttribut(profil, 'aria-label', `${a.nom}, niveau ${a.niveau}, ${Math.round(a.victuailles)} Victuailles sur ${max}`);
     equipe.hidden = !autres.length;

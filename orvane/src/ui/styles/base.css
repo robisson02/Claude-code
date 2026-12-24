@@ -72,7 +72,7 @@
 .boite__sous--libre { font-size: 1.16rem; color: #2F6B34; }
 .boite__texte + .boite__options { margin-top: 12px; }
 .boite__options { padding: 2px; }
-.boite__pied { display: flex; gap: 10px; padding: 14px 16px 16px; }
+.boite__pied { display: flex; gap: 10px; padding: 14px 16px 16px; } .boite__pied:empty { padding: 0 0 4px; }
 .boite__pied > .bouton { flex: 1; }
 @keyframes boite-entre { from { opacity: 0; transform: scale(.9) translateY(10px); } }
 @keyframes fondu { from { opacity: 0; } }

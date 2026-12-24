@@ -639,6 +639,7 @@ export class Exploration implements Tenant {
   rafraichir(): void {
     const { vue, carte } = this;
     if (!vue || !carte || this.occupe) return;
+    if (this.p.aRepeindre && !ui.ouvert()) { this.noterPosition(); void this.entrer(); return; }
     this.poserRecoltes(vue, carte);
     const la = monde.groupes(jeu.compte, carte.id), ids = new Set(la.map(g => g.uid));
     for (const [uid, g] of this.groupes) if (!ids.has(uid)) { g.pions.forEach(q => vue.retirer(q.id)); this.groupes.delete(uid); }

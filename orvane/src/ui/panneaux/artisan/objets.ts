@@ -112,7 +112,7 @@ export function effetConso(e: EffetConso, a: Artisan, ref: string): string {
     }
     case 'degats': return `Inflige ${nombre(v)} dégâts à un ennemi`;
     case 'etat': return `${GENANTS.has(e.etat!) ? 'Un ennemi devient' : 'Tu deviens'} ${nomEtat[e.etat!] ?? e.etat}${duree}`;
-    case 'teleport': return 'Te ramène au dernier four où tu t’es arrêté';
+    case 'teleport': return 'Te ramène au dernier four visité';
     case 'xpMetier': return `+${nombre(v)} XP de métier (${METIERS[e.metier as keyof typeof METIERS]?.nom ?? 'métier'})`;
     default: return '';
   }

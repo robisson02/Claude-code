@@ -1,6 +1,9 @@
 // Sauvegarde locale : ne plante jamais (navigation privée, stockage plein…), garde une copie de secours.
 const CLE = 'orvane';
 const memoire = new Map<string, string>();
+/** La copie de secours a cet âge au moins (en millisecondes) quand on la refait : trop fraîche, elle aurait les mêmes défauts que la sauvegarde. */
+const SECOURS = 5 * 60_000;
+const secouru = new Map<string, number>();
 
 function lireBrut(cle: string): string | null {
   try { return localStorage.getItem(cle) ?? memoire.get(cle) ?? null; } catch { return memoire.get(cle) ?? null; }
@@ -9,6 +12,10 @@ function ecrireBrut(cle: string, valeur: string): boolean {
   memoire.set(cle, valeur);
   try { localStorage.setItem(cle, valeur); return true; } catch { return false; }
 }
+/** Ce que l'appareil garde vraiment, sans regarder la mémoire. */
+function garde(cle: string): string | null { try { return localStorage.getItem(cle); } catch { return null; } }
+function oublier(cle: string): void { memoire.delete(cle); try { localStorage.removeItem(cle); } catch { /* rien */ } }
+const lisible = (texte: string): boolean => { try { JSON.parse(texte); return true; } catch { return false; } };
 
 export const stockage = {
   /** Renvoie l'objet sauvé, ou la copie de secours si le principal est abîmé, ou null. */
@@ -22,17 +29,29 @@ export const stockage = {
   },
   /** Texte de la sauvegarde principale, même abîmé : le module système sait en récupérer une partie. */
   texte(nom: string): string | null { return lireBrut(`${CLE}.${nom}`); },
-  /** Écrit, en gardant l'ancienne version comme secours. Renvoie false si seul le secours en mémoire a marché. */
-  ecrire(nom: string, valeur: unknown): boolean {
-    const texte = JSON.stringify(valeur);
-    const avant = lireBrut(`${CLE}.${nom}`);
-    if (avant) ecrireBrut(`${CLE}.${nom}.secours`, avant);
-    return ecrireBrut(`${CLE}.${nom}`, texte);
+  /**
+   * Écrit, et refait la copie de secours de temps en temps, avec la version d'avant si elle est lisible.
+   * Renvoie false si l'appareil refuse : la valeur ne tient alors qu'en mémoire, jusqu'à la fermeture du jeu.
+   */
+  ecrire(nom: string, valeur: unknown, maintenant = Date.now()): boolean {
+    const cle = `${CLE}.${nom}`, texte = JSON.stringify(valeur), avant = garde(cle);
+    if (avant === texte) return true;
+    if (avant && maintenant - (secouru.get(cle) ?? -Infinity) >= SECOURS && lisible(avant) && ecrireBrut(`${cle}.secours`, avant)) secouru.set(cle, maintenant);
+    if (ecrireBrut(cle, texte)) return true;
+    // Plein ? Une copie laisse sa place à la vraie sauvegarde.
+    for (const copie of [`${cle}.secours`, `${cle}.avant`]) {
+      const t = garde(copie);
+      if (!t) continue;
+      oublier(copie);
+      if (ecrireBrut(cle, texte)) return true;
+      ecrireBrut(copie, t);
+    }
+    return false;
   },
-  effacer(nom: string): void {
-    memoire.delete(`${CLE}.${nom}`);
-    try { localStorage.removeItem(`${CLE}.${nom}`); localStorage.removeItem(`${CLE}.${nom}.secours`); } catch { /* rien */ }
-  },
+  /** Garde à part la partie en cours, avant d'en installer une autre. `deCote` rend son texte, ou null. */
+  mettreDeCote(nom: string): void { const t = lireBrut(`${CLE}.${nom}`); if (t && lisible(t)) ecrireBrut(`${CLE}.${nom}.avant`, t); },
+  deCote(nom: string): string | null { return lireBrut(`${CLE}.${nom}.avant`); },
+  effacer(nom: string): void { for (const suffixe of ['', '.secours', '.avant']) oublier(`${CLE}.${nom}${suffixe}`); secouru.delete(`${CLE}.${nom}`); },
   /** Texte brut de l'ancien prototype (clé « orvane-proto-1 »), pour l'importer. */
   ancien(): unknown {
     const s = lireBrut('orvane-proto-1');

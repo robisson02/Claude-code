@@ -139,6 +139,8 @@ export interface OptionsJeu {
   /** Le médaillon qui montre où mène la quête suivie. */
   boussole: boolean;
   bonusCommande: 'savoirFaire' | 'ristourne';
+  /** Taille des textes de l'interface. */
+  tailleTexte: 'normale' | 'grande';
   vitesseMonstres: 1 | 2;
 }
 

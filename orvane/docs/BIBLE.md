@@ -38,16 +38,17 @@ du code, voir `ARCHITECTURE.md`.
 
 ## 2. Progression
 
-- **Niveaux 1 à 200.** Objectif de durée au rythme classique : environ 2 000 combats-équivalents pour le niveau 200, les quêtes
-  principales donnant à peu près 40 % de l'XP. Combats-équivalents pour passer du niveau n au suivant : T(n) = 1 + 0,006 × n^1,6.
+- **Niveaux 1 à 200.** Objectif de durée au rythme classique : environ 2 400 combats ordinaires pour le niveau 200 (un artisan seul
+  contre deux monstres de son niveau). Les quêtes en remplacent la moitié : un peu moins du quart de l'XP vient des principales, un quart des
+  secondaires, 3 % de celles de la classe. Combats-équivalents pour passer du niveau n au suivant : T(n) = 1 + 0,006 × n^1,6.
   XP à gagner au niveau n = T(n) × XP d'un combat de référence de ce niveau (partie 9). La table est générée par
   `outils/courbes.ts` et figée dans `donnees/courbes.json`.
 - **5 points de caractéristique par niveau**, placés librement (affinités F, E, T, S, C, Victuailles) ; paliers de coût et effets
   secondaires du contrat ; « Répartir pour moi » (un ou deux éléments, ceux qui donnent le tour le plus fort avec les sorts et l'équipement du
-  moment, et de quoi tenir debout en Victuailles) ; on peut tout reprendre gratuitement chez Mère Fournil (hors combat).
+  moment, et de quoi tenir debout en Victuailles) ; on peut tout reprendre gratuitement, hors combat, dans le panneau Artisan.
 - **Sorts** : 16 emplacements par classe, un sort de base et sa déclinaison, niveaux du contrat §9. Le chef-d'œuvre au niveau 200.
 - **+1 CM au niveau 100** ; les autres CM, Pas et Rayon viennent de l'équipement (plafonds du moteur : 12 CM, 6 Pas, +6 Rayon,
-  6 Commis…).
+  6 Commis…). Les bonus passagers d'un combat peuvent les dépasser.
 
 ## 3. Équipement
 
@@ -85,10 +86,10 @@ du code, voir `ARCHITECTURE.md`.
 - **Budget moyen d'un objet de niveau L** : B(L) = 6 + 0,9 × L. Multiplicateur : commun ×0,9, soigné ×1, d'artisan ×1,1, de boss ×1,2,
   de métier ×1,2, fève ×2. Les médailles et bagues n'ont pas d'emplacement visible mais le même budget. Mascotte ×0,7, monture ×0,5 (plus la vitesse).
 - **+1 CM, +1 Pas, +1 Rayon, +1 Commis** seulement dès le niveau 40 (CM : outils, tabliers, médailles ; Pas : sabots, ceintures ;
-  Rayon : toques, outils). Au plus un de chaque par objet.
+  Rayon : toques, outils). Au plus un de chaque par objet. Les Fèves légendaires en portent aussi.
 - **Jets** : chaque objet a une fourchette par caractéristique ; le jet exact est tiré quand on l'obtient (min ≈ 75 % de la valeur
   nominale, max ≈ 115 %). L'interface montre la qualité du jet (en %).
-- **Conditions** : niveau de l'objet ; quelquefois une condition d'affinité ou de classe (outil réservé à une classe).
+- **Conditions** : le niveau de l'objet ; et la classe, pour les panoplies de classe et les outils de maître.
 - **Toute pièce nourrit** : au moins un tiers de son budget va aux Victuailles (sauf mascottes et montures), l'accent de l'emplacement en prend 15 %, le
   reste suit le profil écrit par l'auteur. Sans cette part, un élément servi par peu de pays laisse un artisan très fragile.
 - **Les trois « pour moi »** : points (« Répartir pour moi »), sorts (« Choisir pour moi ») et équipement (« Équiper le meilleur ») visent ensemble la
@@ -121,8 +122,8 @@ fort de l'artisan, quel qu'il soit. Sans outil : « Mains nues »
 ## 4. Le monde
 
 ### 4.1 Deux mondes
-- **L'Astrelier** (niveaux 1 à 12) : l'atelier céleste, six îles et leurs moyens de voyage (déjà construites : `ancien/proto/iles.js`).
-  Reprises et enrichies dans le nouveau format. On y crée son artisan (l'Établi, la Pesée) ; on y suit « Premier service » ;
+- **L'Astrelier** (niveaux 1 à 12) : l'atelier céleste, neuf cartes et leurs moyens de voyage (d'après les îles de `ancien/proto/iles.js`).
+  On y crée son artisan (l'Établi, la Pesée) ; on y suit « Premier service » ;
   on en sort par la Grande Pelle au niveau 12.
 - **Orvane**, le grand monde : Grand-Étal au centre, les pays autour, une mer que l'on traverse, et les profondeurs (28 zones en tout, avec l'Astrelier).
 
@@ -182,7 +183,7 @@ Les bords des cartes mènent aux cartes voisines (la marche, le premier moyen de
 par la nature (mer, falaise, montagne) : il faut alors un passage.
 
 ### 4.5 Les moyens de voyage
-Toujours tirés du décor (déjà conçus pour l'Astrelier : marche, pont, passe-plat, monte-plats, toboggan, Four banal, Grande Pelle, sieste).
+Toujours tirés du décor (déjà conçus pour l'Astrelier : marche, pont, passe-plat, monte-plats, toboggan, Four banal, Grande Pelle).
 Dans le grand monde :
 - **Marche** au bord des cartes ; **ponts** (pont de saucisson des Gorges, ponts de caramel des Îles Flottantes) ;
 - **Fours banals** : un par pays et deux à Grand-Étal (le quai et la place), 29 en tout ; on allume celui qu'on touche, puis on voyage entre les fours allumés pour un peu
@@ -192,8 +193,9 @@ Dans le grand monde :
   **chariot de la Nationale** ; **sac-à-dos volant** (la mouette) pour revenir au dernier Four depuis n'importe où (objet « Retour au four »).
 
 ### 4.6 Le temps et le ciel
-Une journée de jeu dure 24 minutes. L'heure change la lumière (aube, jour, soir, nuit) et l'ambiance sonore, jamais les règles.
-Certaines zones ont une météo (embruns, neige de purée, brume de safran, tempête de sable, pluie de prospectus au Massif).
+Une journée de jeu dure 24 minutes. L'heure change la lumière (aube, jour, soir, nuit) et l'ambiance sonore, jamais les règles de combat ;
+quelques secrets et deux habitants attendent leur heure. Certaines zones ont une météo (embruns, neige de purée, brume ambrée du Bayou, feuilles,
+cendres, tempête de sable, pluie de prospectus au Massif).
 
 ### 4.7 La Mer de Crème anglaise
 Un pays sans Enseigne, sans monstres et sans donjon, entre la Pointe-de-Brie, les Îles Flottantes et les Abyscuits. Tout s'y passe sur l'eau :
@@ -245,7 +247,7 @@ Un point de récolte se vide puis repousse. Une récolte prend 1 à 3 secondes ;
 | Orfèvre | médailles et bagues |
 | Éleveur | friandises, mascottes et montures (§6.4) |
 
-Recettes : 2 à 8 ingrédients selon le niveau (ressources de monstres, récoltes, fabrications). XP de métier à la récolte et à la
+Recettes : 2 à 6 ingrédients selon le niveau (ressources de monstres, récoltes, fabrications). XP de métier à la récolte et à la
 fabrication. Une fabrication prend un instant ; on peut fabriquer par lots.
 
 ### 6.3 Les tenues de métier
@@ -267,10 +269,11 @@ niveau 192. Celles des pays (dix-sept mascottes, dix montures) se gagnent toujou
 - Les **marchands** vendent les objets de base (pains de route, clés simples, outils de débutant) et rachètent tout à bas prix.
 - **Le Comptoir** (Grand-Étal) : la place de marché. Hors ligne, d'autres artisans simulés achètent et vendent : prix de référence par
   objet, variation selon l'offre et la demande, taxe de 2 %. On y met en vente ses objets, ils partent en quelques minutes à quelques heures.
+  Il se consulte de partout, par le menu « Plus ».
 - Le **garde-manger** (banque) : partagé entre les artisans du compte.
 
 ## 8. Quêtes et histoire
-- **La Reconquête des étals**, l'histoire principale : un chapitre par zone (27), 3 à 6 étapes chacun. Le chapitre montre ce que l'Enseigne
+- **La Reconquête des étals**, l'histoire principale : un chapitre par zone (27), 5 à 8 étapes chacun. Le chapitre montre ce que l'Enseigne
   a fait au pays, ses habitants, puis conduit au donjon. **Boss vaincu = zone libérée** : le village change (volets levés, étals
   garnis, habitants dehors, musique plus gaie), pour toujours et pour tout le compte.
 - **Fil rouge** : le jour où quelqu'un a cassé les prix d'Orvane, les morceaux sont devenus les Grandes Enseignes. L'artisan, sorti
@@ -278,14 +281,14 @@ niveau 192. Celles des pays (dix-sept mascottes, dix montures) se gagnent toujou
   revient partout : **le Compagnon du Tour**, un apprenti qui fait son tour d'Orvane un chapitre devant ou derrière toi. Les Fèves
   légendaires, cachées dans les chapitres clés, sont la clé du Grand Fournil. Fin : au Nid d'Orage, rendre l'Éclair, rallumer le
   premier four.
-- **Quêtes secondaires** : 2 à 4 par zone (habitants, métiers, secrets, défis).
+- **Quêtes secondaires** : 3 à 5 par zone (habitants, métiers, secrets, défis).
 - **Quêtes de classe** : 5 par classe (niveaux 12, 50, 100, 150, 200), données par son maître à Grand-Étal, réservées à elle. Chacune vaut un niveau entier. Une seule
   histoire par maître, en cinq fois. Récompenses : une première pièce, la panoplie de niveau 50, l'outil, la panoplie de niveau 150, le chef-d'œuvre. On y fait **le geste
   de la classe** en combat (compté en jouant, dans n'importe quel combat) et on y affronte le maître deux fois, au niveau 100 puis 200 : **le duel**, un contre un, contre un
   artisan de la même classe joué par l'ordinateur, sans rien perdre en cas de défaite, et qu'on peut rejouer pour l'honneur. Sa force est réglée classe par classe
   (`DUEL` dans `src/systeme/constantes.ts`) pour qu'on gagne quatre ou cinq fois sur six. Qui était déjà au niveau 200 avant ces quêtes garde son chef-d'œuvre.
 - **La Commande du jour** : une commande d'artisan différente chaque jour (calendrier de 366 fêtes gourmandes inventées), un objet à
-  livrer, un bonus d'XP pour la journée.
+  livrer, un bonus pour la journée (XP, Blé, récolte ou butin). Une date garde sa page : le 29 février a la sienne, qui ne sort qu'aux années bissextiles.
 - **Succès** : au moins 200 (zones, boss sous condition, collections, métiers, exploration, panoplies, humour), avec des points et
   des titres. Ceux de chaque zone sont montés tout seuls ; ceux de tout le jeu sont écrits dans `donnees/communs/succes.json`. Une partie
   commencée avec une version plus ancienne reçoit sans bruit ceux qu'elle méritait déjà.
@@ -294,10 +297,10 @@ niveau 192. Celles des pays (dix-sept mascottes, dix montures) se gagnent toujou
   défier l'oiseau au niveau de l'artisan ; vaincu, il laisse une brindille d'embrouille et tout recommence.
 
 ## 9. Donjons
-- **26 donjons** (un par zone sauf Grand-Étal, dont le Moineau-Prix est un événement ; le Grand Fournil en a deux : la Salle des Cadences,
+- **27 donjons** (un par zone, sauf Grand-Étal, dont le Moineau-Prix est un événement, et la Mer de Crème, sans Enseigne ; le Grand Fournil en a deux : la Salle des Cadences,
   puis le Nid d'Orage). Chacun : une **clé** (fabriquée ou achetée au gardien), **3 salles** de groupes préparés (monstres de la zone et
-  sbires), puis **la salle du boss** (le boss et ses gardes). Les Victuailles ne se rendent pas entre les salles (sauf pains de route) ;
-  la progression est sauvée si on s'arrête.
+  sbires), puis **la salle du boss** (le boss et ses gardes). Dans les salles, les Victuailles ne reviennent
+  qu'en mangeant. Entre deux salles on peut souffler dehors : la visite reste ouverte, sans nouvelle clé, et l'on reprend au même endroit.
 - **Adaptation à la brigade** : la taille des groupes suit le nombre d'artisans ; les Victuailles du boss sont multipliées
   par 0,45 / 0,7 / 0,85 / 1 pour 1 / 2 / 3 / 4 artisans, et ses dégâts par 0,45 / 0,75 / 1 / 1,25 : à plusieurs on se relaie et on se soigne,
   il faut des coups plus lourds plutôt qu'un combat plus long.
@@ -312,6 +315,8 @@ niveau 192. Celles des pays (dix-sept mascottes, dix montures) se gagnent toujou
 - **Le Service sans fin** : un donjon aux étages sans fin ; entre deux étages, on choisit une « recette » (bonus) et une « contrainte »
   (malus) ; classement local.
 - **Le Concours des Halles** : affronter des brigades d'artisans dirigées par l'ordinateur, avec un classement.
+- **Dans les deux**, le niveau de l'épreuve est à mi-chemin entre le plus haut niveau de la brigade et sa moyenne : emmener des débutants n'adoucit
+  presque rien. Fermer le jeu en plein étage ou en plein match ne coûte rien (une batterie vide n'est pas une défaite) : on le rejoue. Abandonner compte comme perdu.
 - **Le boss secret, le Colissos** (niveau 200) : après la fin, un colis géant livré par erreur à Grand-Étal, qu'on finit par trouver au Dernier
   Kilomètre, dans la Massif-Centrale. Il ne bouge pas : son tapis roulant pose des cartons annoncés une manche à l'avance. On garde un carton pour
   que sa ficelle tienne, sinon un boss « reconditionné » en sort ; un tampon « Retour gratuit » renvoie le coup suivant, et se signe pour 1 CM.
@@ -319,7 +324,7 @@ niveau 192. Celles des pays (dix-sept mascottes, dix montures) se gagnent toujou
 
 ## 11. Ce que l'écran montre
 - **Exploration** : la carte plein écran ; en haut, zone, coordonnées, heure, médaillon de l'artisan (niveau, Victuailles, XP) ;
-  en bas, menus ronds (Sac, Artisan, Sorts, Quêtes, Carte, Brigade, Plus). Suivi de quête discret. Le doigt marche, touche, glisse, pince.
+  en bas, menus ronds (Sac, Artisan, Sorts, Quêtes, Carte, Plus ; la Brigade et le reste sont dans « Plus »). Suivi de quête discret. Le doigt marche, touche, glisse, pince.
 - **La boussole de quête** : un médaillon de laiton au bord de l'écran, dont la pointe montre ce qu'attend la quête suivie (une personne, un
   monstre, une porte de donjon, une récolte), ou le bord de carte et le passage qui y mènent. Sans quête suivie, elle montre qui propose la suite de
   l'histoire. On la touche, l'artisan y marche. Elle s'efface quand la personne cherchée se voit déjà (elle porte un « ! », un « ? » ou des points
@@ -329,6 +334,12 @@ niveau 192. Celles des pays (dix-sept mascottes, dix montures) se gagnent toujou
 - **Panneaux** : Sac (équipement, ressources, consommables, quêtes), Artisan (caractéristiques, points, panoplies, apparence), Sorts,
   Métiers et établi, Quêtes, Carte du monde (zones, niveaux, fours, position), Bestiaire, Succès, Comptoir, Garde-manger, Boutique,
   Dialogue, Brigade, Concours, Service sans fin, Lexique, Réglages.
+- **Retour** (celui du téléphone ou du navigateur) ferme ce qui est ouvert, annule le sort choisi en combat, et sinon demande avant de quitter. Un choix
+  qui engage (la suite d'un donjon) attend une réponse : ni Retour ni un toucher à côté ne répondent à la place du joueur.
+- **La partie** s'enregistre toute seule sur l'appareil, avec une copie de secours. Si l'appareil refuse, le jeu le dit tout de suite et propose de l'exporter.
+  Reprendre une partie exportée garde l'actuelle à part : on peut y revenir.
+- **Confort** : texte normal ou grand, animations réduites, beauté de l'image, volumes séparés, minuteur que l'on peut couper, combats accélérés. Un réglage
+  d'image change la carte sous les yeux, sans attendre la suivante.
 
 ## 12. Son
 Musiques en boucle : l'Astrelier, Grand-Étal, pays paisible, pays sauvage, pays sombre, donjon, combat, boss, et l'Élé-Clair ; des

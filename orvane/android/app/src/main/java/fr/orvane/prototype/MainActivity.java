@@ -6,16 +6,22 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 
 import androidx.activity.ComponentActivity;
 import androidx.activity.OnBackPressedCallback;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
@@ -29,6 +35,10 @@ import androidx.webkit.WebViewAssetLoader;
 public class MainActivity extends ComponentActivity {
     private static final String ACCUEIL = "https://appassets.androidplatform.net/assets/www/index.html";
     private static final int FOND = Color.rgb(0x0D, 0x2D, 0x2A); // vert nuit du jeu
+
+    /** Si le moteur de la page retombe avant ce délai, inutile d'insister : on laisse Android fermer l'application. */
+    private static final long RECHUTE_MS = 15_000;
+    private static long derniereChute = -RECHUTE_MS;
 
     private WebView vue;
 
@@ -74,6 +84,21 @@ public class MainActivity extends ComponentActivity {
                 }
                 return true;
             }
+
+            // Android arrête parfois le moteur de la page, faute de mémoire. Sans ceci, toute l'application se fermerait :
+            // on repart de l'écran titre, où la partie enregistrée attend.
+            @Override
+            public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail detail) {
+                if (v != vue) return true;
+                long maintenant = SystemClock.elapsedRealtime();
+                if (maintenant - derniereChute < RECHUTE_MS) return false;
+                derniereChute = maintenant;
+                vue = null;
+                if (v.getParent() instanceof ViewGroup) ((ViewGroup) v.getParent()).removeView(v);
+                v.destroy();
+                recreate();
+                return true;
+            }
         });
 
         // Retour : ferme d'abord la fenêtre ouverte ou annule l'aperçu (window.__orvaneRetour, dans src/main.ts) ; sinon, le jeu passe
@@ -81,15 +106,24 @@ public class MainActivity extends ComponentActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
+                if (vue == null) return;
                 vue.evaluateJavascript("window.__orvaneRetour ? String(window.__orvaneRetour()) : 'false'", resultat -> {
                     if (!"\"true\"".equals(resultat)) moveTaskToBack(true);
                 });
             }
         });
 
-        setContentView(vue);
-        if (etat != null) vue.restoreState(etat);
-        else vue.loadUrl(ACCUEIL);
+        // Le clavier pousse la page au lieu de la couvrir : le nom de l'artisan et le texte de sauvegarde restent sous les yeux.
+        // Le cadre s'en charge, et la page n'en sait rien (les WebView récentes le feraient une deuxième fois).
+        FrameLayout cadre = new FrameLayout(this);
+        cadre.setBackgroundColor(FOND);
+        cadre.addView(vue, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        ViewCompat.setOnApplyWindowInsetsListener(cadre, (v, marges) -> {
+            v.setPadding(0, 0, 0, marges.getInsets(WindowInsetsCompat.Type.ime()).bottom);
+            return new WindowInsetsCompat.Builder(marges).setInsets(WindowInsetsCompat.Type.ime(), Insets.NONE).build();
+        });
+        setContentView(cadre);
+        if (etat == null || vue.restoreState(etat) == null) vue.loadUrl(ACCUEIL);
     }
 
     private void pleinEcran() {

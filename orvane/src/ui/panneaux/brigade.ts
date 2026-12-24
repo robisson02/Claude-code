@@ -35,7 +35,7 @@ definirPanneau({
     // --- Les postes ---
     const poste = (x: Artisan, i: number): HTMLElement => h(`button.poste${i === 0 ? '.poste--chef' : ''}`, { type: 'button', 'aria-pressed': String(x === a), 'aria-label': `${x.nom}, ${nomDeClasse(x)} de niveau ${x.niveau}, ${i < 0 ? 'au repos' : RANGS[i]}${x.aide ? ', aide automatique' : ''}`, data: { cle: `artisan-${x.id}` }, onclick: () => { e.choisi = x.id; c.rafraichir(); } },
       h('span.poste__image', null, portraitArtisan(x, 150, { cadrage: 'entier' })), i === 0 ? h('span.poste__toque', { 'aria-hidden': 'true' }) : i > 0 ? h('span.poste__rang', { 'aria-hidden': 'true' }, i + 1) : null, x.aide ? h('span.poste__aide', { title: 'Aide automatique' }, iconeUi('menu-aide', 20)) : null,
-      h('strong', null, x.nom), h('small', null, `niv. ${x.niveau}`));
+      h('strong', { style: { '--n': String(x.nom.length) } }, x.nom), h('small', null, `niv. ${x.niveau}`));
     const libre = (texte: string, etiquette: string, cle: string, clic: () => void): HTMLElement => h('button.poste.poste--libre', { type: 'button', 'aria-label': etiquette, data: { cle }, onclick: clic }, h('span.poste__image', null, iconeUi('menu-plus', 34)), h('strong', null, texte));
     const deplacer = (vers: number) => { const l = ids.filter(x => x !== a.id); l.splice(vers, 0, a.id); ranger(l, `${a.nom} ${RANGS[vers]}.`); };
     const ordre = h('div.postes__ordre', null, h('span', null, h('strong', null, a.nom), ` ${rang < 0 ? 'se repose' : RANGS[rang]}`), rang >= 0 && membres.length > 1 ? [

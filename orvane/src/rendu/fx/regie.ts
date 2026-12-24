@@ -15,8 +15,8 @@ const PLACES = { haute: 220, normale: 120, basse: 50 } as const, FINESSE = { hau
 /** Au-dessus de la lumière du ciel : une flamme reste vive la nuit. Ce qui n'éclaire pas reçoit la teinte du moment. */
 const RANG_AIR = PLAN.lumiere + 20, RANG_SOL = PLAN.calques + 13;
 
-/** Animations réduites : le réglage de l'interface, ou celui de l'appareil. */
-export const mouvementReduit = (): boolean => document.documentElement.classList.contains('calme') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Animations réduites : la classe que tient l'interface d'après le choix du joueur, et d'après l'appareil s'il n'a pas choisi. */
+export const mouvementReduit = (): boolean => document.documentElement.classList.contains('calme');
 
 export class Regie {
   readonly sol: Nuee; readonly air: Nuee; readonly lueurs: Lueurs;

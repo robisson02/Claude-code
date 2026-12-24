@@ -52,7 +52,7 @@ definirPanneau({
         h('div.vestiaire__artisan', null, h('span.vestiaire__socle', { 'aria-hidden': 'true' }), portraitArtisan(a, 210, { cadrage: 'entier', classe: 'vestiaire__portrait' }), place('mascotte', '.place--mascotte'), place('monture', '.place--monture'),
           bouton(mieux.size ? 'Équiper le mieux' : 'Bien équipé', {
             genre: 'principal', petit: true, cle: 'mieux', desactive: !mieux.size, raison: 'Tu portes déjà ce que ton sac a de mieux.',
-            clic: () => { const r = systeme.equiperMeilleur(a); if (r.changes) son.jouer('equiper'); message(fr(r.changes ? `${pluriel(r.changes, 'pièce changée', 'pièces changées')} : te voilà fin prêt.` : 'Tu portes déjà ce que ton sac a de mieux.'), 'succes'); }
+            clic: () => { const r = systeme.equiperMeilleur(a); if (r.changes) son.jouer('equiper'); message(fr(r.changes ? `${pluriel(r.changes, 'pièce changée', 'pièces changées')} : tout est prêt.` : 'Tu portes déjà ce que ton sac a de mieux.'), 'succes'); }
           })),
         h('div.vestiaire__rang', null, DROITE.map(p => place(p)))),
       feves ? h('div.vestiaire__feves', null, FEVES.map(p => place(p))) : null,

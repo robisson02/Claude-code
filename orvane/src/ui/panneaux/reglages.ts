@@ -2,7 +2,6 @@
 import { systeme } from '../../systeme';
 import { son } from '../../audio';
 import { CONST } from '../../combat/constantes';
-import { D } from '../../donnees';
 import { jeu } from '../../noyau/jeu';
 import { exporterCode, importerCode, stockage } from '../../noyau/stockage';
 import { pluriel } from '../../noyau/textes';
@@ -13,6 +12,7 @@ import { message } from '../base/messages';
 import { bouton, interrupteur, titreSection } from '../composants';
 import { h, type Enfant } from '../dom';
 import { definirPanneau } from '../panneaux';
+import { nomDeClasse } from './artisan/mots';
 import { demander, fr } from './monde/commun';
 
 /** Le numéro du fichier VERSION, posé par la construction (vite.config.ts). */
@@ -35,7 +35,7 @@ function curseur(titre: string, icone: string, valeur: number, bouger: (v: numbe
 }
 
 const RYTHMES = [[1, 'Classique', 'Le vrai chemin de l’apprenti : long, et chaque niveau compte.'], [3, 'Rapide', 'Trois fois plus d’XP. Pour qui n’a que la pause de midi.'], [8, 'Découverte', 'Huit fois plus d’XP. Pour suivre l’histoire et voir du pays.']] as const;
-const quiEstLa = (c: Compte): string => c.artisans.map(a => `${a.nom}, ${D.classe(a.classe)?.nom ?? 'artisan'} de niveau ${a.niveau}`).join(' ; ');
+const quiEstLa = (c: Compte): string => c.artisans.map(a => `${a.nom}, ${nomDeClasse(a)} de niveau ${a.niveau}`).join(' ; ');
 
 /** Recopie un texte ; le presse-papiers peut être interdit, alors on le sélectionne pour le joueur. */
 async function copier(zone: HTMLTextAreaElement): Promise<void> {
@@ -53,7 +53,12 @@ function sauvegarde(fermer: () => void, dansLeJeu: boolean): HTMLElement {
   if (enCombat()) return h('section', null, titreSection('Ta partie'), h('p.note', null, 'Finis d’abord ton combat. Ensuite, tu pourras l’exporter, l’importer ou l’effacer ici.'));
   const compte = jeu.compte, atelier = h('div.sauvegarde');
   const montrer = (...quoi: Enfant[]) => { atelier.replaceChildren(h('div.sauvegarde__boite', null, ...quoi)); atelier.scrollIntoView({ block: 'nearest' }); };
-  const installer = (c: Compte, dit: string) => { if (refuse()) return; jeu.installer(c); if (!jeu.sauver()) message('Ce téléphone refuse d’enregistrer : garde bien ton texte de sauvegarde.', 'refus'); fermer(); demander({ quoi: 'titre' }); message(dit, 'succes'); };
+  /** La partie en cours est gardée à part quand une autre prend sa place ; pas quand on l'efface. */
+  const installer = (c: Compte, dit: string, garder = compte.artisans.length > 0) => {
+    if (refuse()) return;
+    if (garder) { jeu.sauver(); stockage.mettreDeCote('compte'); }
+    jeu.installer(c); jeu.sauver(); fermer(); demander({ quoi: 'titre' }); message(dit, 'succes');
+  };
   const exporter = async () => {
     const zone = h('textarea', { readonly: true, rows: 4, 'aria-label': 'Ta sauvegarde', spellcheck: 'false' }) as HTMLTextAreaElement;
     zone.value = await exporterCode(compte);
@@ -66,21 +71,29 @@ function sauvegarde(fermer: () => void, dansLeJeu: boolean): HTMLElement {
       try {
         const brut = zone.value.trim(), lu = systeme.chargerCompte(brut.startsWith('{') ? brut : await importerCode(brut)), qui = quiEstLa(lu.compte);
         if (!qui) return message('Il n’y a aucun artisan dans ce texte. Est-il entier ?', 'refus');
-        if (await confirmer(fr(`Dans cette sauvegarde : ${qui}.${compte.artisans.length ? ' Elle prendra la place de ta partie actuelle.' : ''}`), { titre: 'Reprendre cette partie ?', oui: 'Reprendre', danger: compte.artisans.length > 0 })) installer(lu.compte, lu.reparations.length ? `Partie reprise. ${lu.reparations[0]}` : 'Partie reprise. Bon retour en cuisine !');
+        if (await confirmer(fr(`Dans cette sauvegarde : ${qui}.${compte.artisans.length ? ' Elle prendra la place de ta partie actuelle, qui sera gardée à part.' : ''}`), { titre: 'Reprendre cette partie ?', oui: 'Reprendre', danger: compte.artisans.length > 0 })) installer(lu.compte, lu.reparations.length ? `Partie reprise. ${lu.reparations[0]}` : 'Partie reprise. Bon retour en cuisine !');
       } catch { message('Ce texte n’est pas une sauvegarde d’Orvane, ou il en manque un bout.', 'refus'); }
     };
     montrer(h('p', null, 'Colle le texte que tu avais copié, du premier au dernier caractère.'), zone, bouton('Reprendre cette partie', { genre: 'principal', large: true, cle: 'reprendre', clic: () => void reprendre() }));
     zone.focus();
   };
+  const dAvant = stockage.deCote('compte');
+  const revenir = async () => {
+    try {
+      const lu = systeme.chargerCompte(dAvant), qui = quiEstLa(lu.compte);
+      if (await confirmer(fr(`Dans la partie d’avant : ${qui}. Celle d’aujourd’hui sera gardée à part à son tour.`), { titre: 'Changer de partie ?', oui: 'Changer' })) installer(lu.compte, 'Te revoilà dans ta partie d’avant.');
+    } catch { message('La partie d’avant ne se lit plus.', 'refus'); }
+  };
   const effacer = async () => {
     if (!await confirmer(fr(`${pluriel(compte.artisans.length, 'artisan')} : ${quiEstLa(compte)}. Tout partira à la plonge.`), { titre: 'Effacer ta partie ?', oui: 'Effacer', non: 'Garder', danger: true })) return;
-    if (!await confirmer('Personne ne pourra la retrouver, pas même Mère Fournil. Tu en es bien sûr ?', { titre: 'Vraiment tout effacer ?', oui: 'Oui, tout effacer', non: 'Non, je garde', danger: true })) return;
+    if (!await confirmer('Personne ne pourra la retrouver, pas même Mère Fournil. Vraiment ?', { titre: 'Tout effacer pour de bon ?', oui: 'Oui, tout effacer', non: 'Non, je garde', danger: true })) return;
     if (refuse()) return;
     stockage.effacer('compte');
-    installer(systeme.nouveauCompte(), 'Tout est effacé. Le plan de travail est propre.');
+    installer(systeme.nouveauCompte(), 'Tout est effacé. Le plan de travail est propre.', false);
   };
-  return h('section', null, titreSection('Ta partie'), h('p.note', null, 'Elle s’enregistre toute seule, sur cet appareil seulement.'), h('div.rangee', null,
-    compte.artisans.length ? bouton('Exporter', { icone: 'menu-coffre', cle: 'exporter', clic: () => void exporter() }) : null, bouton('Importer', { icone: 'menu-sac', cle: 'importer', clic: importer })), atelier,
+  return h('section', null, titreSection('Ta partie'), h('p.note', null, jeu.enregistre ? 'Elle s’enregistre toute seule, sur cet appareil seulement.' : 'Cet appareil refuse de l’enregistrer : exporte-la avant de fermer le jeu, sinon elle sera perdue.'), h('div.rangee', null,
+    compte.artisans.length ? bouton('Exporter', { icone: 'menu-coffre', cle: 'exporter', clic: () => void exporter() }) : null, bouton('Importer', { icone: 'menu-sac', cle: 'importer', clic: importer })),
+    dAvant ? h('div.rangee', null, bouton('Revenir à la partie d’avant', { genre: 'discret', cle: 'avant', clic: () => void revenir() })) : null, atelier,
     compte.artisans.length ? h('div.rangee', null, dansLeJeu ? bouton('Écran titre', { genre: 'ardoise', cle: 'titre', clic: () => { if (refuse()) return; jeu.sauver(); fermer(); demander({ quoi: 'titre' }); } }) : null, bouton('Tout effacer', { genre: 'danger', cle: 'effacer', clic: () => void effacer() })) : null);
 }
 
@@ -99,6 +112,7 @@ definirPanneau({
         reglette('Vitesse des monstres', [[1, 'Normale', 'On a le temps de voir venir.'], [2, 'Double', 'Ils jouent leur tour deux fois plus vite.']], o.vitesseMonstres, v => changer({ vitesseMonstres: v })),
         reglette('Une Commande tenue te donne', [['savoirFaire', 'Plus d’XP', 'Ton choix habituel. Il se change encore avant chaque combat.'], ['ristourne', 'Plus de butin', 'Ton choix habituel. Il se change encore avant chaque combat.']], o.bonusCommande, v => changer({ bonusCommande: v }))),
       h('section', null, titreSection('À l’écran'), reglette<boolean | 'systeme'>('Animations', [['systeme', 'Auto', 'Comme le réglage de ton appareil.'], [false, 'Toutes', 'Ça mijote, ça fume, ça bouge.'], [true, 'Réduites', 'Moins de mouvement, pour les yeux fatigués.']], o.animationsReduites, v => changer({ animationsReduites: v })),
+        reglette('Taille du texte', [['normale', 'Normale'], ['grande', 'Grande', 'Des lettres plus grandes dans tous les panneaux.']], o.tailleTexte, v => changer({ tailleTexte: v })),
         reglette('Beauté de l’image', [['auto', 'Auto', 'Le jeu choisit ce que ton appareil supporte.'], ['haute', 'Haute', 'Toutes les lumières et toutes les ombres.'], ['normale', 'Normale', 'Un bon équilibre.'], ['basse', 'Légère', 'Pour les appareils modestes et les petites batteries.']], o.qualite, v => changer({ qualite: v })),
         levier('Boussole de quête', 'boussole', 'Un médaillon montre où mène ta quête. Touche-le : ton artisan y marche.'),
         levier('Coordonnées', 'coordonnees', 'Ta position sur le quadrillage, à côté du nom du lieu.')),

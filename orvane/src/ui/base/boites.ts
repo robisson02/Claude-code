@@ -7,27 +7,34 @@ import { iconeUi } from '../../rendu/icones';
 import { retenirAnnonces } from './annonces';
 import { couche, fenetre } from './couches';
 
-interface Boite { racine: HTMLElement; repondre(v: string | null): void }
+interface Boite {
+  racine: HTMLElement; repondre(v: string | null): void;
+  /** Il faut choisir une réponse : ni un toucher à côté, ni le retour du téléphone ne ferment la fenêtre. */
+  exige: boolean;
+}
+/** Le temps de voir qu'une fenêtre vient de s'ouvrir : un doigt déjà en route vers le terrain ne la ferme pas. */
+const REFLEXE = 500;
 const pile: Boite[] = [];
 export const boiteOuverte = (): boolean => pile.length > 0;
 /** Répond « non » (ou rien) à la fenêtre du dessus. */
 export function fermerBoite(): boolean {
   const b = pile[pile.length - 1];
-  b?.repondre(null);
+  if (b && !b.exige) b.repondre(null);
   return !!b;
 }
 
 let clavier = false;
-function ouvrir(titre: string | undefined, role: 'alertdialog' | 'dialog', monter: (repondre: (v: string | null) => void) => { corps: Enfant; pied: Enfant }): Promise<string | null> {
+function ouvrir(titre: string | undefined, role: 'alertdialog' | 'dialog', monter: (repondre: (v: string | null) => void) => { corps: Enfant; pied: Enfant }, exige = false): Promise<string | null> {
   if (!clavier) {
     clavier = true;
     // Avant les panneaux : Échap ne ferme que la fenêtre du dessus.
     addEventListener('keydown', e => { if (e.key === 'Escape' && fermerBoite()) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   }
   return new Promise(tenir => {
-    const avant = document.activeElement;
+    const avant = document.activeElement, ouverte = performance.now();
     const b: Boite = {
-      racine: h('div.boite-voile', { onpointerdown: (e: PointerEvent) => { if (e.target === b.racine) b.repondre(null); } }),
+      exige,
+      racine: h('div.boite-voile', { onpointerdown: (e: PointerEvent) => { if (e.target === b.racine && !exige && performance.now() - ouverte > REFLEXE) b.repondre(null); } }),
       repondre(v) {
         const i = pile.indexOf(b);
         if (i < 0) return;
@@ -69,7 +76,8 @@ export async function annoncerBoite(titre: string, corps: Enfant, ok = 'D’acco
   await ouvrir(titre, 'dialog', repondre => ({ corps, pied: bouton(ok, { genre: 'principal', clic: () => repondre('ok'), cle: 'defaut' }) }));
 }
 
-export function choisir(titre: string, options: OptionChoix[], o: { texte?: string; annuler?: string } = {}): Promise<string | null> {
+/** `annuler: null` : pas de porte de sortie, il faut prendre une des réponses. */
+export function choisir(titre: string, options: OptionChoix[], o: { texte?: string; annuler?: string | null } = {}): Promise<string | null> {
   return ouvrir(titre, 'dialog', repondre => ({
     corps: [
       o.texte ? h('p.boite__texte', null, fr(o.texte)) : null,
@@ -77,6 +85,6 @@ export function choisir(titre: string, options: OptionChoix[], o: { texte?: stri
         icone: x.icone ? iconeUi(x.icone, 34) : null, titre: fr(x.texte), detail: x.detail ? fr(x.detail) : undefined, grise: x.desactive, ...(x.desactive ? {} : { clic: () => repondre(x.id) })
       })))
     ],
-    pied: bouton(o.annuler ?? 'Annuler', { genre: 'discret', clic: () => repondre(null) })
-  }));
+    pied: o.annuler === null ? null : bouton(o.annuler ?? 'Annuler', { genre: 'discret', clic: () => repondre(null) })
+  }), o.annuler === null);
 }

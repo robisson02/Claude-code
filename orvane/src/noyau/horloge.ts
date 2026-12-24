@@ -15,9 +15,6 @@ export const horloge = {
     return 'nuit';
   },
   jour(temps: number): number { return Math.floor(temps / JOURNEE) + 1; },
-  /** Jour réel de l'année (1 à 366), pour la Commande du jour. */
-  jourReel(d = new Date()): number {
-    const debut = new Date(d.getFullYear(), 0, 0);
-    return Math.floor((d.getTime() - debut.getTime() - (d.getTimezoneOffset() - debut.getTimezoneOffset()) * 60000) / 86400000);
-  }
+  /** Rang de la vraie date dans le calendrier (1 à 366). Le 29 février garde sa page chaque année : le 1er mars est toujours la 61e. */
+  jourReel(d = new Date()): number { return Math.round((Date.UTC(2024, d.getMonth(), d.getDate()) - Date.UTC(2023, 11, 31)) / 86400000); }
 };

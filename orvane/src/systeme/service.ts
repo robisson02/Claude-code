@@ -10,7 +10,7 @@ import type { Alea } from '../types/commun';
 import type { DonjonDef, MonstreDef } from '../types/contenu';
 import type { Artisan, Compte } from '../types/etat';
 import { caracteristiques } from './caracteristiques';
-import { artisanActif, brigade, niveauMoyen } from './compte';
+import { artisanActif, brigade, niveauDEpreuve } from './compte';
 import { SERVICE_SANS_FIN } from './constantes';
 import type { PassageService, ServiceEtendu } from './etendu';
 import { borner, entier, refus } from './outils';
@@ -121,7 +121,7 @@ function bossEtGardes(d: DonjonDef, niveau: number, taille: number): MonstreComb
 export function combatService(compte: Compte): { monstres: MonstreCombat[]; options: OptionsCombat['options']; contexte: ContexteCombat } | null {
   const en = service(compte).enCours, tous = brigade(compte), S = SERVICE_SANS_FIN;
   if (!en || !tous.length || choixDuService(compte)) return null;
-  const alea = aleaDe(compte, 'clients'), niveau = niveauMoyen(tous), plus = en.etage - 1;
+  const alea = aleaDe(compte, 'clients'), niveau = niveauDEpreuve(tous), plus = en.etage - 1;
   const connus = D.tout.donjons.filter(d => compte.monde.donjonsFinis[d.id]?.fois && D.existe('boss', d.boss)), d = en.etage % S.boss ? undefined : alea.choix(connus);
   const table = d ? { zone: d.zone, monstres: bossEtGardes(d, niveau, tous.length) } : clients(niveau, borner(Math.round(tous.length * (1 + S.nombre * plus)), 1, CONST.MONSTRES_MAX), alea);
   if (!table.monstres.length) return null;

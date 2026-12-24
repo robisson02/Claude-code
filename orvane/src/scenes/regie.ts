@@ -148,7 +148,7 @@ export class Regie {
       const k = await ui.choisir(titre, [
         { id: 'oui', texte: 'On continue', detail: 'La brigade pousse la porte.', icone: 'ui-epee' }, { id: 'sac', texte: 'Ouvrir le sac', detail: 'Le temps de manger un morceau.', icone: 'menu-sac' },
         { id: 'non', texte: 'Souffler dehors', detail: 'La visite reste ouverte, sans repayer la clé.', icone: 'menu-retour' }
-      ], { annuler: 'Souffler dehors' });
+      ], { annuler: null });
       if (k !== 'sac') return k === 'oui';
       await ui.ouvrir('sac');
     }

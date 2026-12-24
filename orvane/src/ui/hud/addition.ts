@@ -65,7 +65,7 @@ function part(a: Artisan, p: Part, etat: EtatCombat, seul: boolean): HTMLElement
   const parti = !p.xp && !p.ble && !p.objets.length && etat.resultat?.addition.xp[a.id] === undefined;
   return h('section.ticket__part', null,
     h('header.ticket__qui', null, h('span.ticket__portrait', null, portraitArtisan(a, 44)), h('span', null, h('strong', null, a.nom), h('small', null, fr(`Niveau ${a.niveau}`)))),
-    parti && !seul ? h('p.ticket__rien', null, 'Parti avant la fin du service.') : [
+    parti && !seul ? h('p.ticket__rien', null, 'A quitté le service avant la fin.') : [
       h('ul', null, ligneTicket('Expérience', qui(p.xp, ' XP')), ligneTicket('Blé', qui(p.ble, iconeUi('ui-ble', 20)))),
       jaugeXp(a, p),
       p.niveaux ? h('div.ticket__niveau', null, h('img', { src: './ressources/ui/toque-or.webp', alt: '' }), h('span', null, h('strong', null, fr(`Niveau ${a.niveau} !`)), h('small', null, fr(`${pluriel(p.pointsGagnes, 'point')} à placer`)))) : null,
