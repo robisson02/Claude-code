@@ -7,14 +7,14 @@ import type { Sort } from '../../combat/interne';
 import { contenuCourant } from '../../donnees';
 import { jeu } from '../../noyau/jeu';
 import { deQui } from '../../noyau/textes';
-import { iconeSort } from '../../rendu/icones';
+import { iconeObjet, iconeSort } from '../../rendu/icones';
 import type { SortDef } from '../../types/contenu';
 import type { Artisan } from '../../types/etat';
 import { ajouter, h } from '../dom';
 import { bouton, fr, pastille, titreSection } from '../composants';
 import { definirPanneau, ouvrirPanneau } from '../panneaux';
 import { banc, type Banc } from './artisan/banc';
-import { nomElement } from './artisan/mots';
+import { nomElement, texteAiguisage } from './artisan/mots';
 import { dire } from './artisan/pieces';
 import { deElement, effetsDe, faits, listeEffets, planRayon, planZone, preparer, regles, resume, texteRayon, texteZone, zoneMontree } from './artisan/sorts';
 
@@ -52,6 +52,7 @@ definirPanneau<Props>({
           s.texte ? h('p.objet__texte', null, fr(s.texte)) : null)),
       h('ul.page-sort__faits', null, faits(b, s).map(f => h('li', null, f.icone, h('b', null, f.valeur), h('small', null, f.nom)))),
       titreSection('Ce qu’il fait'), listeEffets(effets), h('p.page-sort__note', null, fr(noteChiffres(b, a, s))),
+      ...(connu?.aiguise ?? []).map(x => h('p.page-sort__note', { data: { aiguise: '' } }, iconeObjet(x.objet, 24), ' ', fr(`${x.objet.nom} : ${texteAiguisage(x.bonus)}.`))),
       titreSection('Où il porte'),
       s.cible === 'soi' && !zone ? null : h('div.page-sort__plans', null,
         s.cible === 'soi' ? null : h('figure', null, planRayon(b, s), h('figcaption', null, h('b', null, fr(texteRayon(s, rayonMax(b.moi, s)))), h('small', null, 'les cases que tu peux viser'))),

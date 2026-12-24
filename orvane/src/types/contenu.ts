@@ -254,6 +254,22 @@ export interface EffetConso {
   metier?: string;
 }
 
+/** Ce qu'une pièce réservée à un métier change à un de ses sorts, et à la déclinaison de ce sort. */
+export interface BonusSort {
+  /** Le sort de base. */
+  sort: string;
+  /** −1 : un CM de moins. */
+  cm?: number;
+  rayon?: number;
+  /** −1 : revient un tour plus tôt. */
+  relance?: number;
+  parTour?: number;
+  /** % en plus sur ses dégâts, ses soins et ses boucliers. */
+  force?: number;
+  /** Se lance sans voir sa cible. */
+  sansVue?: boolean;
+}
+
 export interface ObjetDef {
   id: string;
   nom: string;
@@ -272,6 +288,8 @@ export interface ObjetDef {
     qualite: 'commun' | 'soigne' | 'artisan' | 'boss' | 'feve';
     panoplie?: string;
     condition?: { classe?: ClasseId[]; affinite?: Partial<Record<Element, number>>; sexe?: Sexe };
+    /** Pièces de métier : ce qu'elles changent aux sorts de la classe. */
+    sorts?: BonusSort[];
     outil?: OutilDef;
     apparence?: ApparenceObjet;
     mascotte?: { dessin: string };

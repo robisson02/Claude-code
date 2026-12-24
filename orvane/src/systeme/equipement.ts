@@ -10,6 +10,7 @@ import { EMPLACEMENTS, NOMS_CARAC, PLACES, POIDS } from './constantes';
 import { signalerPour } from './evenements';
 import { additionner, defObjet, objet, poids, ranger, sortir, statsObjet, type Stats } from './objets';
 import { borner, compteDe, entrees, enumerer, refus } from './outils';
+import { gainDesPieces } from './conseil';
 import { elementsConseilles } from './points';
 import { annoncer, changement, grouper } from './signaux';
 
@@ -215,6 +216,7 @@ export function meilleurEquipement(artisan: Artisan, voulues?: Partial<Record<Ca
   const portees = pieces(artisan.equipement).map(([, o]) => o);
   const choix = [...portees, ...artisan.sac].filter(o => !empechementFixe(artisan, defObjet(o.ref))).map(o => ({ o, places: placesPour(defObjet(o.ref)), note: note(statsObjet(o), priorites) }));
   const exigeant = (o: InstanceObjet) => !!defObjet(o.ref)?.equipement?.condition?.affinite;
+  const aiguise = force && choix.some(c => defObjet(c.o.ref)?.equipement?.sorts) ? gainDesPieces(artisan) : null;
   const valeur = (e: Equipement): number => {
     const l = pieces(e);
     if (l.some(([p, o]) => exigeant(o) && empechement(artisan, o, sans(e, p)))) return -Infinity;
@@ -222,7 +224,7 @@ export function meilleurEquipement(artisan: Artisan, voulues?: Partial<Record<Ca
       const tenue: Stats = {};
       for (const [, o] of l) additionner(tenue, stats.get(o.uid));
       for (const p of panopliesPortees(e)) additionner(tenue, p.bonus);
-      return force(tenue);
+      return force(tenue) + (aiguise ? aiguise(e) : 0);
     }
     return l.reduce((s, [, o]) => s + (notes.get(o.uid) ?? 0), 0) + panopliesPortees(e).reduce((s, p) => s + note(p.bonus, priorites), 0);
   };

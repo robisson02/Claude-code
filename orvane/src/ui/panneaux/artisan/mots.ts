@@ -6,7 +6,7 @@ import { D } from '../../../donnees';
 import { iconeElement, iconeObjet, iconeUi } from '../../../rendu/icones';
 import { nombre } from '../../../noyau/textes';
 import { ELEMENTS, type Element } from '../../../types/commun';
-import type { CaracObjet, EmplacementObjet } from '../../../types/contenu';
+import type { BonusSort, CaracObjet, EmplacementObjet } from '../../../types/contenu';
 import type { Artisan, Emplacement } from '../../../types/etat';
 import { h } from '../../dom';
 
@@ -29,6 +29,11 @@ export function nomCarac(c: CaracObjet): string {
 /** « +12 », « −3 % ». */
 export const signe = (n: number, u = ''): string => `${n < 0 ? '−' : '+'}${nombre(Math.abs(n))}${u}`;
 export const texteStat = (c: CaracObjet, v: number): string => `${signe(v, unite(c))} ${nomCarac(c)}`;
+/** Ce qu'une pièce de métier change à un sort : « 1 CM de moins, +1 Rayon ». */
+export const texteAiguisage = (b: BonusSort): string => [
+  b.cm ? `${Math.abs(b.cm)} CM de ${b.cm < 0 ? 'moins' : 'plus'}` : '', b.rayon ? `${signe(b.rayon)} Rayon` : '', b.relance ? `revient ${Math.abs(b.relance)} tour${Math.abs(b.relance) > 1 ? 's' : ''} plus ${b.relance < 0 ? 'tôt' : 'tard'}` : '',
+  b.parTour ? `${b.parTour} fois de plus par tour` : '', b.force ? `effets ${signe(b.force, ' %')}` : '', b.sansVue ? 'sans avoir besoin de voir la cible' : ''
+].filter(Boolean).join(', ');
 export const triees = (s: Stats): [CaracObjet, number][] => ORDRE.flatMap(c => (s[c] ? [[c, s[c]!] as [CaracObjet, number]] : []));
 
 /** Dessins empruntés aux objets du jeu : [forme, couleurs]. */

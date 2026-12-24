@@ -1,7 +1,7 @@
 // Objets, panoplies, recettes et points de récolte : budgets (BIBLE §3.2), icônes, prix, cohérence.
-import type { CaracObjet, EmplacementObjet, ObjetDef } from '../../src/types/contenu';
+import type { BonusSort, CaracObjet, EmplacementObjet, ObjetDef, SortDef } from '../../src/types/contenu';
 import {
-  bonusVise, budgetPieces, budgetVise, EMPLACEMENTS_RARES, JET, NIVEAU_RARES, poidsDe, poidsNominal, prix, PRIX, PUISSANCE_PAR_CM, composer
+  bonusVise, budgetPieces, budgetVise, EMPLACEMENTS_RARES, JET, NIVEAU_RARES, poidsDe, poidsDesSorts, poidsNominal, prix, PRIX, PUISSANCE_PAR_CM, composer
 } from '../lib/budget';
 import { FABRIQUE, FAMILLES_OUTILS, FORMES_EQUIPEMENT, ICONES, METIERS_RECOLTE } from '../lib/catalogue';
 import { champ, ref, verifierNiveau, victuaillesReference, type Contexte, type Entree } from './contenu';
@@ -76,11 +76,11 @@ function iconeEtAspect(x: Contexte, e: Entree<ObjetDef>): void {
 function equipement(x: Contexte, e: Entree<ObjetDef>): void {
   const { r } = x, o = e.def, eq = o.equipement!, l = champ(e.lieu, 'equipement'), stats = eq.stats;
   if (eq.qualite !== 'feve') {
-    const vise = budgetVise(o.niveau, eq.qualite, eq.emplacement), poids = poidsNominal(stats), { ecart, gravite } = ecartDeBudget(poids, vise);
+    const autre = poidsDesSorts(eq.sorts), vise = budgetVise(o.niveau, eq.qualite, eq.emplacement), poids = poidsNominal(stats) + autre, { ecart, gravite } = ecartDeBudget(poids, vise);
     if (gravite !== 'ok') {
       const parts = Object.fromEntries(Object.entries(stats).filter(([k]) => !FIXES.includes(k as CaracObjet)).map(([k, p]) => [k, Math.max(0, poidsDe({ [k]: (p[0] + p[1]) / 2 }))]));
       const fixes = Object.fromEntries(Object.entries(stats).filter(([k]) => FIXES.includes(k as CaracObjet)).map(([k, p]) => [k, p[0]]));
-      const mieux = Object.keys(parts).length ? composer(o.niveau, eq.qualite, eq.emplacement, parts, fixes) : null;
+      const mieux = Object.keys(parts).length ? composer(o.niveau, eq.qualite, eq.emplacement, parts, fixes, autre) : null;
       r[gravite === 'faute' ? 'faute' : 'avertir']('budget', champ(l, 'stats'), `pèse ${Math.round(poids)} pour un budget de ${Math.round(vise)} (${ecart > 0 ? 'trop fort' : 'trop faible'} de ${pct(ecart)})`,
         mieux ? `Avec la même répartition, ce serait : ${JSON.stringify(mieux)}.` : 'Revois ses caractéristiques.');
     }
@@ -100,6 +100,7 @@ function equipement(x: Contexte, e: Entree<ObjetDef>): void {
   for (const k of ['outil', 'mascotte', 'monture'] as const) if ((eq.emplacement === k) !== !!eq[k]) {
     r.faute('format', champ(l, k), eq[k] ? `« ${k} » sur un objet qui se porte ailleurs` : `il manque la description « ${k} »`, eq[k] ? `Retire-la, ou mets emplacement « ${k} ».` : `Ajoute le champ « ${k} ».`);
   }
+  if (eq.sorts) piecesDeMetier(x, e, champ(l, 'sorts'));
   if (eq.emplacement === 'monture' && o.niveau < 60) r.avertir('niveau', champ(e.lieu, 'niveau'), 'une monture avant le niveau 60', 'Les montures commencent au niveau 60 : fais-en une mascotte ?');
   if (eq.outil) {
     const f = FAMILLES_OUTILS[eq.outil.famille];
@@ -111,6 +112,32 @@ function equipement(x: Contexte, e: Entree<ObjetDef>): void {
     const p = ref(x, x.c.panoplies, eq.panoplie, champ(l, 'panoplie'), 'la panoplie');
     if (p?.sain && !p.def.pieces.includes(o.id)) r.faute('panoplie', champ(l, 'panoplie'), `la panoplie « ${p.id} » ne compte pas cette pièce`, `Ajoute « ${o.id} » à ses pièces, ou retire le champ.`);
   }
+}
+
+/** Une pièce de métier : réservée à une classe, elle change un sort que l'artisan connaît déjà quand il peut la porter. */
+function piecesDeMetier(x: Contexte, e: Entree<ObjetDef>, l: Lieu): void {
+  const { r, c } = x, o = e.def, eq = o.equipement!, classes = eq.condition?.classe ?? eq.outil?.classes ?? [], g = classes.length === 1 ? c.grimoire.get(classes[0]!) : undefined;
+  if (classes.length !== 1) { r.faute('budget', l, `« ${o.nom} » change un sort sans être réservé à une classe`, 'Ajoute "condition": { "classe": ["…"] } : une seule classe.'); return; }
+  for (const [i, b] of eq.sorts!.entries()) {
+    const ou = champ(l, `[${i}].sort`), p = g?.paires.find(y => y.base?.id === b.sort);
+    if (!p?.base) { const bases = (g?.paires ?? []).flatMap(y => y.base?.id ?? []); r.faute('reference', ou, `« ${b.sort} » n'est pas un sort de base de cette classe`, `Un de : ${bases.join(', ')}.${suggestion(b.sort, bases)}`); continue; }
+    if (p.base.niveau > o.niveau) r.faute('niveau', ou, `« ${p.base.nom} » s'apprend au niveau ${p.base.niveau}, après cette pièce (niveau ${o.niveau})`, 'Prends un sort que l\'artisan connaît déjà.');
+    // Au moins une des deux versions du sort doit y gagner, et chaque changement doit servir à l'une ou à l'autre
+    const versions = [p.base, ...(p.declinaison ? [p.declinaison] : [])], vain = (Object.keys(b) as (keyof typeof b)[]).filter(k => k !== 'sort' && !versions.some(s => sertA(k, s)));
+    if (vain.length) r.faute('budget', champ(l, `[${i}].${vain[0]!}`), `« ${vain[0]!} » ne change rien à « ${p.base.nom} », ni à sa déclinaison`, 'Change ce qui est donné : le Rayon ne sert pas à un sort lancé sur soi, la relance à un sort qui n\'en a pas.');
+    else if (versions.some(s => !(Object.keys(b) as (keyof typeof b)[]).some(k => k !== 'sort' && sertA(k, s)))) r.avertir('budget', champ(l, `[${i}]`), `cette pièce ne change rien à une des deux versions de « ${p.base.nom} »`, 'Donne plutôt quelque chose qui sert aux deux.');
+  }
+}
+/** Ce changement a-t-il un effet sur ce sort ? */
+function sertA(k: keyof BonusSort, s: SortDef): boolean {
+  if (k === 'cm') return s.cm > 1;
+  if (k === 'rayon') return s.cible !== 'soi' && s.rayon.max > 0;
+  if (k === 'relance') return s.relance > 1;
+  if (k === 'parTour') return s.parTour > 0;
+  if (k === 'sansVue') return s.vue && s.rayon.max > 0;
+  let chiffre = false;
+  parcourir(s.effets, b => { if (b.type === 'degats' || b.type === 'soin' || b.type === 'bouclier') chiffre = true; });
+  return chiffre;
 }
 
 function coupDOutil(x: Contexte, e: Entree<ObjetDef>, l: Lieu): void {
@@ -128,6 +155,8 @@ function coupDOutil(x: Contexte, e: Entree<ObjetDef>, l: Lieu): void {
 
 function prixDe(x: Contexte, e: Entree<ObjetDef>): void {
   const o = e.def, l = champ(e.lieu, 'prix');
+  // Une pièce de métier se gagne auprès de son maître : elle n'a pas de prix, elle ne se vend pas.
+  if (!o.prix && (o.equipement?.condition?.classe?.length || o.equipement?.outil?.classes?.length)) return;
   if (o.type === 'quete') { if (o.prix) x.r.avertir('prix', l, 'un objet de quête a un prix', 'Mets 0 : il ne se vend pas.'); return; }
   const eq = o.equipement, facteur = eq ? PRIX.equipement[eq.qualite] : o.type === 'cle' ? PRIX.cle : o.type === 'epice' ? PRIX.epice : 1;
   if (!facteur) return;

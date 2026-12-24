@@ -3,17 +3,18 @@ import '../styles/artisan.css';
 import { systeme } from '../../systeme';
 import { CONST, coupDOutil } from '../../combat';
 import { objetDeCombat } from '../../combat/objets';
+import { contenuCourant } from '../../donnees';
 import { jeu } from '../../noyau/jeu';
 import { message } from '../../noyau/bus';
 import { nombre, pluriel } from '../../noyau/textes';
 import type { CaracObjet, ObjetDef } from '../../types/contenu';
 import type { Artisan, Emplacement, InstanceObjet } from '../../types/etat';
-import { iconeObjet } from '../../rendu/icones';
+import { iconeObjet, iconeSort } from '../../rendu/icones';
 import { ajouter, h } from '../dom';
 import { QUALITES, bouton, caseObjet, ecart, fr, jauge, ligne, pastille, prix, titreSection } from '../composants';
 import { definirPanneau, ouvrirPanneau, panneauExiste, type Contexte } from '../panneaux';
 import { choisir, confirmer } from '../base/boites';
-import { NOMS_GENRES, NOMS_PLACES, iconeCarac, nomCarac, nomDeClasse, sensCarac, signe, texteStat, triees, unite, type Stats } from './artisan/mots';
+import { NOMS_GENRES, NOMS_PLACES, iconeCarac, nomCarac, nomDeClasse, sensCarac, signe, texteAiguisage, texteStat, triees, unite, type Stats } from './artisan/mots';
 import { changement, effetConso, genreObjet, limiteEnCombat, ouTrouver, placeActuelle, placeVisee, placesDe, sertA } from './artisan/objets';
 import { blocPanoplie } from './artisan/panoplie';
 import { aPayer, compter, dire, etatDe, retexter } from './artisan/pieces';
@@ -86,6 +87,13 @@ function equipement(c: Contexte<Props>, e: Etat, a: Artisan, def: ObjetDef, t: T
       inst && !porte ? h('span.stat__ecart', { 'aria-label': d ? `écart ${signe(d, u)}` : 'pareil' }, ecart(d, u) ?? '=') : null);
   });
   if (lignes.length) l.push(h(`div.stats${inst && !porte ? '' : '.stats--simple'}`, null, lignes));
+
+  // Une pièce de métier change des sorts de la classe
+  const change = (eq.sorts ?? []).flatMap(b => { const s = contenuCourant().sorts.get(b.sort); return s ? [{ b, s }] : []; });
+  if (change.length) l.push(titreSection('Ce qu’elle change à tes sorts'), h('div', null, change.map(({ b, s }) => {
+    const autre = [...contenuCourant().sorts.values()].find(x => x.declinaisonDe === s.id);
+    return ligne({ icone: iconeSort(s, 40), titre: fr(autre ? `${s.nom} ou ${autre.nom}` : s.nom), detail: fr(texteAiguisage(b)), cle: `sort-${s.id}`, clic: () => { void ouvrirPanneau('fiche-sort', { sort: s.id }); } });
+  })));
 
   // Le vrai bilan, panoplies comprises
   const d = inst && place && !porte ? changement(a, place, inst) : porte ? changement(a, placeActuelle(a, inst!.uid)!, null) : [];
@@ -176,7 +184,8 @@ function actions(c: Contexte<Props>, e: Etat, a: Artisan, def: ObjetDef, t: Trou
   if (def.consommable && def.consommable.usage !== 'combat') c.pied.append(bouton('Utiliser', { genre: prend ? 'cuivre' : 'principal', cle: 'utiliser', clic: () => { if (dire(systeme.utiliserObjet(compte, a, inst.uid))) message(fr(`${def.nom} : c’est avalé.`), 'succes'); } }));
   if (objetDeCombat(def.id)) fines.push(bouton('Placer dans la barre', { genre: 'discret', petit: true, cle: 'barre', clic: () => { void ouvrirPanneau('sorts', { onglet: 'barre', choisi: def.id }); } }));
   if (def.epice) c.pied.append(bouton('Assaisonner un équipement', { genre: 'principal', cle: 'epicer', clic: () => { void ouvrirPanneau('etabli', { onglet: 'assaisonnement', epice: inst.uid }); } }));
-  if (t.lieu === 'sac' && def.type !== 'quete' && def.type !== 'cle') fines.push(bouton('Jeter', { genre: 'discret', petit: true, cle: 'jeter', clic: () => { void jeter(a, def, inst); } }));
+  // Ce qui n'a pas de prix (Fève, pièce de métier) ne se retrouverait nulle part : on ne le jette pas.
+  if (t.lieu === 'sac' && def.type !== 'quete' && def.type !== 'cle' && !(eq && !def.prix)) fines.push(bouton('Jeter', { genre: 'discret', petit: true, cle: 'jeter', clic: () => { void jeter(a, def, inst); } }));
   if (fines.length) c.corps.append(h('div.actions-fines', null, fines));
 }
 

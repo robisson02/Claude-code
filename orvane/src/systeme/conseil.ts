@@ -3,6 +3,8 @@ import { CONST } from '../combat/constantes';
 import { ELEMENTS, type Element } from '../types/commun';
 import type { Brique, SortDef } from '../types/contenu';
 import type { Artisan } from '../types/etat';
+import { pieces, type Equipement } from './caracteristiques';
+import { defObjet } from './objets';
 import { grouper } from './signaux';
 import { choisirSort, coupDOutilDe, sortsConnus } from './sorts';
 
@@ -32,6 +34,25 @@ export const forceDesSorts = (sorts: readonly SortDef[], cm: number, el: Element
 /** La même chose tous éléments confondus, avec ces affinités. */
 export const forceDuTour = (sorts: readonly SortDef[], cm: number, affinites: Readonly<Record<Element, number>>): number =>
   meilleurTour(sorts, cm, s => ELEMENTS.reduce((t, el) => t + coupMoyen(s.effets, s.element, el) * (100 + affinites[el]) / 100, 0));
+
+/** Une pièce de métier vaut toujours un petit quelque chose, même quand le sort qu'elle change ne fait pas de dégâts. */
+const DE_METIER = 0.015;
+/** Ce que gagne une tenue par ses pièces de métier : son meilleur tour, comparé au même sans elles (en logarithme, comme la valeur d'une tenue). */
+export function gainDesPieces(artisan: Artisan): (tenue: Equipement) => number {
+  const cm = cmOrdinaires(artisan.niveau), p = artisan.capital.affinites, connus = new Map<string, number>();
+  const tour = (equipement: Equipement): number => {
+    const a = { ...artisan, equipement };
+    return forceDuTour([...sortsConnus(a).filter(s => s.debloque).map(s => (s.choisi === 'declinaison' ? s.declinaison! : s.base)), coupDOutilDe(a)], cm, p);
+  };
+  const nu = Math.max(1, tour({}));
+  return e => {
+    const l = pieces(e).filter(([, o]) => defObjet(o.ref)?.equipement?.sorts), cle = l.map(([, o]) => o.ref).sort().join('+');
+    if (!l.length) return 0;
+    const v = connus.get(cle) ?? Math.log(Math.max(1, tour(Object.fromEntries(l.filter(([q]) => q !== 'outil')))) / nu) + DE_METIER * l.length;
+    connus.set(cle, v);
+    return v;
+  };
+}
 
 /** Les CM d'un tour ordinaire à ce niveau, équipement compris. */
 export const cmOrdinaires = (niveau: number): number => (niveau < 40 ? 6 : niveau < 100 ? 7 : niveau < 150 ? 8 : 9);

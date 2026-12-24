@@ -1,6 +1,6 @@
 // Le budget des objets (BIBLE §3.2) : poids des caractéristiques, budget visé, fourchettes de jet, bonus de panoplie, prix.
 import type { Plage } from '../../src/types/commun';
-import type { CaracObjet, EmplacementObjet, ObjetDef, PanoplieDef } from '../../src/types/contenu';
+import type { BonusSort, CaracObjet, EmplacementObjet, ObjetDef, PanoplieDef } from '../../src/types/contenu';
 import { BLE, BUDGET, D, EQUIPEMENT_REFERENCE } from '../courbes';
 
 /** Poids d'un point de chaque caractéristique. « toutes » compte les cinq affinités. */
@@ -34,6 +34,11 @@ const arrondi = (x: number, pas = 1) => Math.round(x / pas) * pas;
 export const poidsDe = (stats: Partial<Record<CaracObjet, number>>): number =>
   (Object.entries(stats) as [CaracObjet, number][]).reduce((s, [k, v]) => s + (POIDS[k] ?? 0) * v, 0);
 
+/** Ce que pèse, sur une pièce de métier, ce qu'elle change à un sort : un seul sort en profite, donc bien moins que la même chose pour tous. `force` : par %. */
+export const POIDS_SORT = { cm: 40, rayon: 12, relance: 15, parTour: 20, force: 0.9, sansVue: 18 } as const;
+export const poidsDesSorts = (l: readonly BonusSort[] | undefined): number => (l ?? []).reduce((s, b) =>
+  s - POIDS_SORT.cm * (b.cm ?? 0) + POIDS_SORT.rayon * (b.rayon ?? 0) - POIDS_SORT.relance * (b.relance ?? 0) + POIDS_SORT.parTour * (b.parTour ?? 0) + POIDS_SORT.force * (b.force ?? 0) + (b.sansVue ? POIDS_SORT.sansVue : 0), 0);
+
 /** Budget visé d'un objet : B(niveau) × qualité × emplacement. */
 export const budgetVise = (niveau: number, qualite: Qualite, emplacement: EmplacementObjet): number =>
   BUDGET(Math.max(1, niveau)) * QUALITES[qualite] * (PART_EMPLACEMENT[emplacement] ?? 1);
@@ -57,13 +62,13 @@ export function fourchette(carac: CaracObjet, nominal: number): Plage {
 
 /**
  * Fourchettes d'un objet à partir de sa répartition : `parts` dit quelle part du budget va à chaque caractéristique (somme : 1).
- * Les valeurs fixes (`cm: 1`) se donnent dans `fixes` et se paient d'abord.
+ * Les valeurs fixes (`cm: 1`) se donnent dans `fixes` et se paient d'abord, comme `autre` : ce que l'objet fait déjà en dehors de ses caractéristiques.
  */
 export function composer(
   niveau: number, qualite: Qualite, emplacement: EmplacementObjet,
-  parts: Partial<Record<CaracObjet, number>>, fixes: Partial<Record<CaracObjet, number>> = {}
+  parts: Partial<Record<CaracObjet, number>>, fixes: Partial<Record<CaracObjet, number>> = {}, autre = 0
 ): Partial<Record<CaracObjet, Plage>> {
-  const reste = budgetVise(niveau, qualite, emplacement) - poidsDe(fixes);
+  const reste = budgetVise(niveau, qualite, emplacement) - poidsDe(fixes) - autre;
   const total = Object.values(parts).reduce((s, p) => s + (p ?? 0), 0) || 1;
   const stats: Partial<Record<CaracObjet, Plage>> = {};
   for (const [k, p] of Object.entries(parts) as [CaracObjet, number][]) stats[k] = fourchette(k, reste * (p / total) / POIDS[k]);

@@ -111,12 +111,13 @@ const EFFET_CONSO = objet({ type: parmi(['soin', 'soinPct', 'bonus', 'degats', '
   valeur: nombre(), pct: nombre({ min: 0, max: 100 }), carac: parmi(CARACS_BONUS, 'caractéristique'), tours: entier(1, 20), minutes: nombre({ min: 0 }),
   etat: parmi(ETATS, 'état'), metier
 });
+const BONUS_SORT = objet({ sort: idPoints }, { cm: entier(-2, -1), rayon: entier(1, 3), relance: entier(-2, -1), parTour: entier(1, 2), force: entier(5, 40), sansVue: booleen });
 const EQUIPEMENT = objet({
   emplacement: parmi(['toque', 'tablier', 'medaille', 'bague', 'ceinture', 'sabots', 'outil', 'mascotte', 'monture', 'feve'], 'emplacement'),
   stats: carac(plage()), qualite: parmi(Object.keys(QUALITES), 'qualité')
 }, {
   panoplie: id, condition: objet({}, { classe: liste(classe, { min: 1 }), affinite: table(ELEMENTS, entier(1), 'élément'), sexe: parmi(['h', 'f'], 'sexe') }),
-  outil: objet({ famille: id, attaque: sort }, { classes: liste(classe, { min: 1 }) }), apparence, mascotte: objet({ dessin: id }),
+  sorts: liste(BONUS_SORT, { min: 1, max: 2 }), outil: objet({ famille: id, attaque: sort }, { classes: liste(classe, { min: 1 }) }), apparence, mascotte: objet({ dessin: id }),
   monture: objet({ dessin: id, vitesse: nombre({ min: 1, max: 2.5 }) })
 });
 export const OBJET = objet({

@@ -3,7 +3,7 @@
 
 import type { Bord, Case, ClasseId, Direction, Element } from './commun';
 import type {
-  ActionDialogue, BossDef, Brique, CaracObjet, Condition, DialogueDef, DonjonDef, GroupeDef, MetierDef, MetierId,
+  ActionDialogue, BonusSort, BossDef, Brique, CaracObjet, Condition, DialogueDef, DonjonDef, GroupeDef, MetierDef, MetierId,
   MonstreDef, ObjetDef, ObjectifDef, PassageDef, PnjDef, QueteDef, RecetteDef, RessourceRecolteDef, SecretDef, SortDef, SuccesDef, ZoneDef
 } from './contenu';
 import type {
@@ -255,7 +255,9 @@ export interface ModuleSysteme {
   xpNiveau(niveau: number): number;
   gagnerXp(compte: Compte, artisan: Artisan, xp: number): { niveaux: number; sorts: SortDef[]; points: number };
   /** Sorts débloqués (base et déclinaisons) et équipés. */
-  sortsConnus(artisan: Artisan): { emplacement: number; base: SortDef; declinaison: SortDef | null; choisi: 'base' | 'declinaison'; debloque: boolean; declinaisonDebloquee: boolean }[];
+  sortsConnus(artisan: Artisan): {
+    emplacement: number; base: SortDef; declinaison: SortDef | null; choisi: 'base' | 'declinaison'; debloque: boolean; declinaisonDebloquee: boolean; aiguise: { objet: ObjetDef; bonus: BonusSort }[];
+  }[];
   sortsEquipes(artisan: Artisan): SortDef[];
   placerPoint(artisan: Artisan, ou: Element | 'victuailles', n: number): Resultat;
   repartir(artisan: Artisan): void;

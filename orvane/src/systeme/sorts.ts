@@ -1,11 +1,12 @@
 // Les sorts d'un artisan : débloqués, choisis, à son rang, et l'ordre de sa barre. Le Coup d'outil vient de l'outil porté.
 import { coupDOutil, croissance, mainsNues } from '../combat/artisan';
-import { rangSort, sortAuRang } from '../combat/sorts';
+import { multiplierBriques, rangSort, sortAuRang } from '../combat/sorts';
 import { D } from '../donnees';
 import type { ClasseId } from '../types/commun';
 import type { Resultat } from '../types/api';
-import type { Condition, ObjetDef, QueteDef, SortDef } from '../types/contenu';
+import type { BonusSort, Condition, ObjetDef, QueteDef, SortDef } from '../types/contenu';
 import type { Artisan } from '../types/etat';
+import { pieces } from './caracteristiques';
 import { NIVEAU_MAX, PAIN_DE_ROUTE } from './constantes';
 import { compter, defObjet, objet } from './objets';
 import { refus } from './outils';
@@ -13,13 +14,42 @@ import { changement } from './signaux';
 
 export interface SortConnu {
   emplacement: number; base: SortDef; declinaison: SortDef | null; choisi: 'base' | 'declinaison'; debloque: boolean; declinaisonDebloquee: boolean;
+  /** Les pièces de métier portées qui changent ce sort. */
+  aiguise: Aiguisage[];
 }
+export interface Aiguisage { objet: ObjetDef; bonus: BonusSort }
 
 const prets = new WeakMap<SortDef, Map<number, SortDef>>();
 /** Le sort au niveau de l'artisan (rang 2 à +50 niveaux, rang 3 à +100). Copie partagée : à lire, jamais à modifier. */
 function auRang(sort: SortDef, niveau: number): SortDef {
   const faits = prets.get(sort) ?? new Map<number, SortDef>(), s = faits.get(niveau) ?? sortAuRang(sort, rangSort(sort.niveau, niveau), croissance(niveau));
   prets.set(sort, faits.set(niveau, s));
+  return s;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Les pièces de métier
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** Ce que les pièces de métier portées changent aux sorts de la classe. */
+export const aiguisages = (artisan: Artisan): Aiguisage[] =>
+  pieces(artisan.equipement).flatMap(([, o]) => { const objet = defObjet(o.ref); return (objet?.equipement?.sorts ?? []).map(bonus => ({ objet: objet!, bonus })); });
+const aiguises = new WeakMap<SortDef, Map<string, SortDef>>();
+/** Le sort changé par ces pièces. Ce qui n'a pas de sens pour lui (le Rayon d'un sort lancé sur soi) ne change rien. Copie partagée, à lire seulement. */
+export function aiguiser(sort: SortDef, bonus: readonly BonusSort[]): SortDef {
+  if (!bonus.length) return sort;
+  const cle = JSON.stringify(bonus), faits = aiguises.get(sort) ?? new Map<string, SortDef>(), deja = faits.get(cle);
+  if (deja) return deja;
+  const s = structuredClone(sort);
+  for (const b of bonus) {
+    s.cm = Math.max(1, s.cm + (b.cm ?? 0));
+    if (s.cible !== 'soi' && s.rayon.max > 0) s.rayon.max += b.rayon ?? 0;
+    s.relance = Math.max(0, s.relance + (b.relance ?? 0));
+    if (s.parTour > 0) s.parTour += b.parTour ?? 0;
+    if (b.sansVue) s.vue = false;
+    if (b.force) multiplierBriques(s.effets, 1 + b.force / 100);
+  }
+  aiguises.set(sort, faits.set(cle, s));
   return s;
 }
 
@@ -50,12 +80,13 @@ function chefDoeuvreAppris(artisan: Artisan): boolean {
 // ---------------------------------------------------------------------------------------------------------------------
 
 export function sortsConnus(artisan: Artisan): SortConnu[] {
+  const portes = aiguisages(artisan);
   return D.grimoire(artisan.classe).filter(p => p?.base).map(({ base, declinaison }, i): SortConnu => {
-    const emplacement = base.emplacement ?? i + 1;
+    const emplacement = base.emplacement ?? i + 1, aiguise = portes.filter(p => p.bonus.sort === base.id), bonus = aiguise.map(p => p.bonus);
     const debloque = artisan.niveau >= base.niveau && (emplacement !== CHEF_DOEUVRE || chefDoeuvreAppris(artisan));
     const declinaisonDebloquee = debloque && !!declinaison && artisan.niveau >= declinaison.niveau;
     return {
-      emplacement, base: auRang(base, artisan.niveau), declinaison: declinaison ? auRang(declinaison, artisan.niveau) : null, debloque, declinaisonDebloquee,
+      emplacement, base: aiguiser(auRang(base, artisan.niveau), bonus), declinaison: declinaison ? aiguiser(auRang(declinaison, artisan.niveau), bonus) : null, debloque, declinaisonDebloquee, aiguise,
       choisi: declinaisonDebloquee && artisan.sorts[emplacement] === 'declinaison' ? 'declinaison' : 'base'
     };
   }).sort((a, b) => a.emplacement - b.emplacement);
