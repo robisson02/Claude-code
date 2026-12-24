@@ -1359,5 +1359,44 @@
         "reponses": [{ "texte": "Bonne journée !" }]
       }
     ]
+  },
+  {
+    "id": "monte-aunay.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Avant, elle me montait au nez avant qu'on ouvre le pot. Avant même qu'on me dise bonjour. (Il te tend la cuillère.) Les gens me trouvaient susceptible.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Se moucher poliment aussi.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Dix ans que je m'entraînais à ne pas pleurer. (Il contemple le petit pot.) Maintenant que c'est facile, je n'ai plus rien à cacher.",
+        "reponses": [{ "texte": "Tu pleures, là.", "vers": "bavardage-2-2" }]
+      },
+      {
+        "id": "bavardage-2-2",
+        "texte": "C'est le vent. (Il se mouche, poliment.) … Il est doux, hein ?",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Se moucher poliment aussi.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "J'écoute.",
+        "reponses": [
+          { "texte": "Et avant ?", "vers": "bavardage-1" },
+          { "texte": "Elle ne te manque pas, la forte ?", "vers": "bavardage-2" },
+          { "texte": "(Se moucher poliment aussi.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Il trempe un doigt dans le pot. Il attend. Ses yeux restent secs.) Elle me monte… (Il attend encore.) … au menton. Quelle belle journée.",
+        "reponses": [
+          { "texte": "Et avant ?", "vers": "bavardage-1" },
+          { "texte": "Elle ne te manque pas, la forte ?", "vers": "bavardage-2" },
+          { "texte": "(Se moucher poliment aussi.)" }
+        ]
+      }
+    ]
   }
 ]

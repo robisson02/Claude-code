@@ -230,6 +230,16 @@
       "carte": "halle-des-ebauches",
       "quand": "quete chapitre encours e1",
       "accueil": "Pas le temps ! Je pars dans cinq minutes ! … C'est combien, cinq minutes ?"
+    },
+    "mite-igee": {
+      "nom": "Mite Igée",
+      "titre": "des boutonnières, et rien d'autre",
+      "carte": "halle-des-ebauches",
+      "dessin": "mite-a-jour",
+      "quand": "liberee",
+      "accueil": "Des trous ! On me paie pour faire des trous ! (Elle mord dans un tablier, très droit, très petit.) Un par bouton. Pas un de plus. … (Elle regarde la manche.) C'est dur.",
+      "bavardages": [["Nath Phtaline est d'accord ?", ["Elle m'a fait passer un entretien, une boule blanche à la main. (Un frisson dans les antennes.) J'ai dit que j'avais arrêté la laine.", "> Et c'est vrai ?", "Depuis mardi. (Elle regarde ton col. Elle regarde très vite ailleurs.)"]]],
+      "adieu": "(Vérifier son col, un peu plus loin.)"
     }
   },
 

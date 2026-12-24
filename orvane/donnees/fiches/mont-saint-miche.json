@@ -238,6 +238,17 @@
       "nom": "Un petit phoque", "titre": "croûte au soleil", "carte": "greve-de-la-faim", "dessin": "phoque-accia", "quand": "quete mer-d-huile encours",
       "accueil": "(Il te regarde avec des yeux énormes. Son dos fait « crac ».)",
       "adieu": "Je reviens. Ne sèche pas."
+    },
+    "clo-chette": {
+      "nom": "Clo Chette",
+      "titre": "vraie cloche, revenue sur un pied",
+      "carte": "grande-rue",
+      "case": [17, 24],
+      "dessin": "cloche-pied",
+      "quand": "liberee",
+      "accueil": "(Elle descend la rue sur un seul pied. Ding. Ding. Ding.) Trois cents lieues comme ça ! On m'avait dit : « Prends des vacances. » On ne m'avait pas dit : « Et reviens. »",
+      "bavardages": [["C'était bien, ces vacances ?", ["Une cloche, sur une plage, on la prend pour un seau. (Elle secoue un peu de sable.) J'ai fait quatre châteaux.", "> Et maintenant ?", "Maintenant, je sonne midi, et les gens se mettent à table. (Elle vibre, très légèrement.) Avec le seau, personne ne s'asseyait."]]],
+      "adieu": "Ding !"
     }
   },
 

@@ -223,5 +223,16 @@
     "role": "ambiance",
     "dialogue": "petit-phoque.dialogue",
     "condition": { "type": "quete", "quete": "mer-d-huile", "etat": "encours" }
+  },
+  {
+    "id": "clo-chette",
+    "nom": "Clo Chette",
+    "titre": "vraie cloche, revenue sur un pied",
+    "carte": "mont-saint-miche.grande-rue",
+    "case": [17, 24],
+    "dessin": { "id": "cloche-pied" },
+    "role": "ambiance",
+    "dialogue": "clo-chette.dialogue",
+    "condition": { "type": "zone-liberee", "zone": "mont-saint-miche" }
   }
 ]

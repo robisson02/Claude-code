@@ -6,7 +6,7 @@
 @keyframes voyage-lueur { from { transform: scale(.88); opacity: .75; } to { transform: scale(1.18); opacity: 1; } }
 
 /* Les objets en cases et les gains : dans mes panneaux, et dans la boîte d'un secret trouvé. */
-:is(.panneau:is([data-panneau='fiche-groupe'], [data-panneau='quetes'], [data-panneau='carte'], [data-panneau='voyage'], [data-panneau='bestiaire'], [data-panneau='fiche-monstre'], [data-panneau='donjon'], [data-panneau='succes'], [data-panneau='commande'], [data-panneau='lexique'], [data-panneau='reglages'], [data-panneau='concours'], [data-panneau='service']), .boite) {
+:is(.panneau:is([data-panneau='fiche-groupe'], [data-panneau='quetes'], [data-panneau='carte'], [data-panneau='voyage'], [data-panneau='bestiaire'], [data-panneau='fiche-monstre'], [data-panneau='donjon'], [data-panneau='succes'], [data-panneau='commande'], [data-panneau='lexique'], [data-panneau='reglages'], [data-panneau='concours'], [data-panneau='service'], [data-panneau='nid']), .boite) {
 .cases { display: flex; flex-wrap: wrap; gap: 8px 7px; }
 .cases__une { display: grid; justify-items: center; gap: 3px; min-width: 54px; }
 .cases__une small { font-size: .88rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--encre-2); }
@@ -19,7 +19,7 @@
 .boite .recompenses { margin-top: 14px; padding-top: 14px; border-top: 2px dotted rgb(120 78 30 / .4); }
 .boite :is(.recompenses__nombres, .cases) { justify-content: center; }
 
-.panneau:is([data-panneau='fiche-groupe'], [data-panneau='quetes'], [data-panneau='carte'], [data-panneau='voyage'], [data-panneau='bestiaire'], [data-panneau='fiche-monstre'], [data-panneau='donjon'], [data-panneau='succes'], [data-panneau='commande'], [data-panneau='lexique'], [data-panneau='reglages'], [data-panneau='concours'], [data-panneau='service']) {
+.panneau:is([data-panneau='fiche-groupe'], [data-panneau='quetes'], [data-panneau='carte'], [data-panneau='voyage'], [data-panneau='bestiaire'], [data-panneau='fiche-monstre'], [data-panneau='donjon'], [data-panneau='succes'], [data-panneau='commande'], [data-panneau='lexique'], [data-panneau='reglages'], [data-panneau='concours'], [data-panneau='service'], [data-panneau='nid']) {
 /* --- Scène peinte, rubans, cases ------------------------------------------------------------------------------------ */
 .scene { position: relative; isolation: isolate; overflow: hidden; border-radius: 14px; background: linear-gradient(var(--ciel-haut), var(--ciel-bas) 58%); box-shadow: 0 0 0 3px #5E3A1E, 0 0 0 4.5px #D9AE6A, 0 4px 10px rgb(50 25 5 / .4); margin: 5px; }
 .scene::before { content: ''; position: absolute; z-index: -1; inset: 26% -6% 26%; opacity: .75; background: radial-gradient(60% 100% at 18% 100%, color-mix(in srgb, var(--dominante) 72%, var(--ciel-haut)) 98%, transparent), radial-gradient(44% 74% at 62% 100%, color-mix(in srgb, var(--dominante) 52%, var(--ciel-bas)) 98%, transparent), radial-gradient(52% 88% at 92% 100%, color-mix(in srgb, var(--dominante) 64%, var(--ciel-haut)) 98%, transparent); }
@@ -393,7 +393,7 @@
 & > .panneau__pied .pied-mot { flex: 1; align-self: center; padding: 0 4px; font-size: .98rem; line-height: 1.25; color: #FBEFD6; }
 
 /* --- Les pages en parties ---------------------------------------------------------------------------------------------------- */
-&:is([data-panneau='commande'], [data-panneau='succes'], [data-panneau='reglages'], [data-panneau='concours'], [data-panneau='service'], [data-panneau='lexique']) > .panneau__corps > * + section { margin-top: 22px; }
+&:is([data-panneau='commande'], [data-panneau='succes'], [data-panneau='reglages'], [data-panneau='concours'], [data-panneau='service'], [data-panneau='nid'], [data-panneau='lexique']) > .panneau__corps > * + section { margin-top: 22px; }
 
 /* --- Commande du jour ------------------------------------------------------------------------------------------------------ */
 .ephemeride { position: relative; margin: 12px 9px 6px; padding: 0 16px 17px; border-radius: 6px 6px 3px 3px; text-align: center; color: #33241A; background: linear-gradient(#FFFDF5, #FBF1DA); box-shadow: 0 1px 0 #E7D7B4, 0 5px 0 -1px #FFF9EA, 0 6px 0 -1px #D9C59C, 0 11px 0 -3px #FBF1DA, 0 12px 0 -3px #CDB88D, 0 17px 18px -4px rgb(50 25 0 / .5); }
@@ -540,6 +540,10 @@
 .sauvegarde textarea::placeholder { color: #C9C2B2; }
 
 /* --- Concours -------------------------------------------------------------------------------------------------------------- */
+/* Le nid du Moineau-Prix */
+.nid { display: flex; align-items: center; gap: 14px; margin: 2px 2px 0; } .nid > div { flex: 1; min-width: 0; } .nid p { margin-top: 8px; line-height: 1.35; }
+.nid__oiseau { flex: none; }
+
 .podium { display: flex; align-items: center; gap: 15px; margin: 5px 4px 0; padding: 10px 16px 10px 8px; border-radius: 14px; color: #FBEFD6; background: linear-gradient(rgb(60 0 8 / .1), rgb(30 0 4 / .55)), url('/ressources/ui/velours.webp') #6E1420; background-size: auto, 320px; box-shadow: inset 0 0 26px rgb(0 0 0 / .5), 0 0 0 3px #6B4326, 0 0 0 4.5px #E2B45E, 0 4px 10px rgb(40 10 0 / .45); }
 .podium__cote { flex: none; width: 122px; height: 126px; padding-bottom: 4px; display: grid; justify-items: center; align-content: center; background: url('/ressources/ui/medaillon.webp') center / contain no-repeat; filter: drop-shadow(0 4px 6px rgb(0 0 0 / .5)); }
 .podium__cote b { font: 800 1.72rem/1 var(--titre); color: #FFE08A; font-variant-numeric: tabular-nums; }

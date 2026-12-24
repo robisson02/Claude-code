@@ -119,5 +119,15 @@
     "role": "quete",
     "dialogue": "compagnon-du-tour-astrelier.dialogue",
     "condition": { "type": "quete", "quete": "rendre-son-tablier", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "mite-igee",
+    "nom": "Mite Igée",
+    "titre": "des boutonnières, et rien d'autre",
+    "carte": "astrelier.halle-des-ebauches",
+    "dessin": { "id": "mite-a-jour" },
+    "role": "ambiance",
+    "dialogue": "mite-igee.dialogue",
+    "condition": { "type": "zone-liberee", "zone": "astrelier" }
   }
 ]

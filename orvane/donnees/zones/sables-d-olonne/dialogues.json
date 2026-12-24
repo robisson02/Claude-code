@@ -785,5 +785,40 @@
     "id": "compagnon-du-tour-sables-d-olonne.dialogue",
     "entrees": [{ "noeud": "accueil" }],
     "noeuds": [{ "id": "accueil", "texte": "Mmmpf ! Mmmpf mpf !", "reponses": [{ "texte": "Bonne journée !" }] }]
+  },
+  {
+    "id": "paco-tille.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Je vendais des lampes de chevet. Dans un pays où il ne faisait jamais nuit. (Un temps.) J'en ai vendu une. C'était à moi.",
+        "reponses": [{ "texte": "Et maintenant, il fait nuit !", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Oui ! (Un temps.) Et tout le monde dort. … J'en ai vendu une autre. Devine à qui.",
+        "reponses": [
+          { "texte": "Et sinon…", "vers": "suite" },
+          { "texte": "(Vérifier qu'on peut encore bouger les deux sabots.)" }
+        ]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          { "texte": "Tu faisais quoi, avant ?", "vers": "bavardage-1" },
+          { "texte": "(Vérifier qu'on peut encore bouger les deux sabots.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Je ne suis pas collé. Je m'appuie. (Il s'appuie des deux mains, d'une joue et d'un genou.) Il fait très bon, sous ces voiles. … Tu n'aurais pas un gâteau ? Je visais celui d'en haut.",
+        "reponses": [
+          { "texte": "Tu faisais quoi, avant ?", "vers": "bavardage-1" },
+          { "texte": "(Vérifier qu'on peut encore bouger les deux sabots.)" }
+        ]
+      }
+    ]
   }
 ]

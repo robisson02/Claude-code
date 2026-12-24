@@ -164,6 +164,16 @@
     "petit-paquet": {
       "nom": "Un petit paquet blanc", "titre": "déposé par la grande marée", "carte": "plage-de-cuisson", "dessin": "petit-morse-ceau", "quand": "quete s-o-s-en-morse encours",
       "accueil": "(Ça respire.)"
+    },
+    "perle-impinpin": {
+      "nom": "Perle Impinpin",
+      "titre": "habite une perle, ouvre quand elle veut",
+      "carte": "port-tion",
+      "dessin": "perle-rare",
+      "quand": "liberee",
+      "accueil": "(Une petite porte s'ouvre dans la perle.) C'est ouvert. (Elle claque.) C'est fermé. (Elle se rouvre.) C'est ouvert ! … Excuse-moi. Huit ans que j'attendais de pouvoir faire ça.",
+      "bavardages": [["Et si on vient quand c'est fermé ?", ["On frappe. Et moi, je dis : « Qui est là ? » (Elle savoure.) Avant, on entrait. C'était écrit « ouvert », et c'était vrai. C'était toujours vrai.", "> (Frapper.)", "Qui est là ? (Un petit rire de nacre.) Oh, que c'est bien. Encore demain ?"]]],
+      "adieu": "(Refermer la petite porte, tout doucement.)"
     }
   },
 

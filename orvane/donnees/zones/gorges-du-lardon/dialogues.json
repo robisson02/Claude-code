@@ -1276,5 +1276,44 @@
     "id": "la-brute.dialogue",
     "entrees": [{ "noeud": "accueil" }],
     "noeuds": [{ "id": "accueil", "texte": "Un geste, et je dégaine.", "reponses": [{ "texte": "À bientôt !" }] }]
+  },
+  {
+    "id": "eric-ochet.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Trente ans là-haut, à répéter ce qu'on me criait. Et puis un soir, j'ai demandé s'il restait des cornichons. Comme ça, pour voir.",
+        "reponses": [{ "texte": "Et alors ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Et alors quelqu'un a dit : « Descends. » (Il repose son pain.) En trente ans, c'est la première fois qu'on me répond. … répond.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "Au revoir ! … (attendre) … voir !" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Hier, un monsieur a fait « Ohé ! ». Il attend toujours. (Il se ressert.) Je remonterai après le dessert. … dessert ! (On lui apporte un dessert. Il a compris le truc.)",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "Au revoir ! … (attendre) … voir !" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          { "texte": "Tu es l'écho ? Le vrai ?", "vers": "bavardage-1" },
+          { "texte": "Et si quelqu'un crie, là-haut ?", "vers": "bavardage-2" },
+          { "texte": "Au revoir ! … (attendre) … voir !" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Bonsoir, la tablée ! … la tablée ! … tablée ! (On lui passe le pain.) Pardon. C'est le métier. … étier.",
+        "reponses": [
+          { "texte": "Tu es l'écho ? Le vrai ?", "vers": "bavardage-1" },
+          { "texte": "Et si quelqu'un crie, là-haut ?", "vers": "bavardage-2" },
+          { "texte": "Au revoir ! … (attendre) … voir !" }
+        ]
+      }
+    ]
   }
 ]

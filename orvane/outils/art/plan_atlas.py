@@ -118,7 +118,9 @@ def zones():
 
 # Les seize premiers décors communs, à l'œil
 FIXES_COMMUNS = {"pommier": 471, "rochers": 235, "mur-pierres": 194, "meule-paille": 256, "maison-normande": 594, "puits": 308, "etal": 348, "lanterne": 358, "four-pain": 348, "pancarte": 235, "caisses": 204, "tonneau": 174,
-                 "touffe-herbe": 102, "fleurs-champs": 102, "cailloux-fougere": 86, "cloture": 154}
+                 "touffe-herbe": 102, "fleurs-champs": 102, "cailloux-fougere": 86, "cloture": 154,
+                 # Le village avant et après la victoire (composes/_village.py)
+                 "etal-ferme": 348, "affiche": 330, "fanion": 72, "fanion~2": 72, "fanion~3": 72, "corde": 10}
 
 
 def haut_commun(n): return HAUTS.get(n) or FIXES_COMMUNS[n]

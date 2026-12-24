@@ -100,5 +100,24 @@
     "role": "quete",
     "dialogue": "compagnon-du-tour-sables-d-olonne.dialogue",
     "condition": { "type": "quete", "quete": "prives-de-desert", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "paco-tille",
+    "nom": "Paco Tille",
+    "titre": "collé, mais à l'ombre",
+    "carte": "sables-d-olonne.caramel-serail",
+    "dessin": {
+      "classe": "pateladin",
+      "sexe": "h",
+      "peau": "#9A6840",
+      "cheveux": "#A8743F",
+      "tenue": [
+        { "forme": "foulard", "couleurs": ["#F4F1EA", "#35C2B8"] },
+        { "forme": "tunique", "couleurs": ["#35C2B8", "#E3B565"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "paco-tille.dialogue",
+    "condition": { "type": "zone-liberee", "zone": "sables-d-olonne" }
   }
 ]

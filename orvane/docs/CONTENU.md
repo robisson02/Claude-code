@@ -256,6 +256,9 @@ Compte : **un pain, une soupe, un plat, deux équipements seuls**, et les objets
   (`objet` ou `objet prix 40`) ; un deuxième marchand dit forcément ce qu'il vend.
 - **Ajouter quelqu'un** : `nom`, `titre`, `carte` (nom court), `dessin` (un dessin du casting de n'importe quelle zone, ou `"fromagicien f"`), `role` (`ambiance`
   si tu ne dis rien). `quand` : la condition pour qu'il soit là. Une créature peut avoir sa taille : `"colissos 2.4"` (1,05 d'ordinaire, 3 au plus).
+- **Un pays libéré se voit** : mets-y au moins un habitant de plus (`"quand": "liberee"`), au village, bien en vue. Le reste se fait tout seul (`src/scenes/village.ts`) :
+  avant la victoire, étals fermés, panneaux de réclame du boss, lumière éteinte et musique sombre ; après, étals ouverts, guirlandes aux couleurs du pays, rumeur du
+  marché et passants. L'étal d'un marchand reste toujours ouvert, et aucune case ne se ferme. Un pays sans `liberee` (la Mer de Crème) ne change pas.
 - **Le Compagnon du Tour** passe dans chaque chapitre, un pas devant ou derrière toi : `"compagnon-du-tour": { "carte": "dune-autre-part", "quand": "quete chapitre encours e2",
   "accueil": "Mmmpf !" }`. On le trouve toujours dans une situation ridicule, il ne s'en vante pas, et il repart vers la zone suivante. Mère Fournil peut
   aussi passer (`mere-fournil`). Dans les étapes, écris leur nom court.

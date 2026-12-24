@@ -192,6 +192,17 @@
     "la-brute": {
       "nom": "La Brute", "titre": "n'a pas cligné des yeux depuis mardi", "carte": "farce-west", "dessin": "coyotelette", "quand": "quete le-bon-la-brute-et-le-friand encours e1",
       "accueil": "Un geste, et je dégaine."
+    },
+    "eric-ochet": {
+      "nom": "Éric Ochet",
+      "titre": "l'écho, descendu à table",
+      "carte": "bourg-en-graisse",
+      "case": [19, 21],
+      "dessin": "legumancien h",
+      "quand": "liberee",
+      "accueil": "Bonsoir, la tablée ! … la tablée ! … tablée ! (On lui passe le pain.) Pardon. C'est le métier. … étier.",
+      "bavardages": [["Tu es l'écho ? Le vrai ?", ["Trente ans là-haut, à répéter ce qu'on me criait. Et puis un soir, j'ai demandé s'il restait des cornichons. Comme ça, pour voir.", "> Et alors ?", "Et alors quelqu'un a dit : « Descends. » (Il repose son pain.) En trente ans, c'est la première fois qu'on me répond. … répond."]], ["Et si quelqu'un crie, là-haut ?", "Hier, un monsieur a fait « Ohé ! ». Il attend toujours. (Il se ressert.) Je remonterai après le dessert. … dessert ! (On lui apporte un dessert. Il a compris le truc.)"]],
+      "adieu": "Au revoir ! … (attendre) … voir !"
     }
   },
 

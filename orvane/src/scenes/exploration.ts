@@ -23,6 +23,7 @@ import { systeme } from '../systeme';
 import { montrerRepere, retenirAnnonces, suivreRepere, ui } from '../ui';
 import { cortege } from './compagnons';
 import { imageDuCap, motDuCap } from './guide';
+import { Passants } from './passants';
 import type { Plateau, Tenant } from './plateau';
 import { secretsDe } from '../monde/secrets';
 import { preparerSignes, Secrets, type SecretVu } from './secrets';
@@ -84,9 +85,11 @@ export class Exploration implements Tenant {
   private signature = '';
   /** La taille des mascottes la dernière fois qu'on les a vues. */
   private readonly grandeurs = new Map<string, number>();
+  private readonly passants: Passants;
   private readonly quitter: (() => void)[] = [];
 
   constructor(private readonly p: Plateau) {
+    this.passants = new Passants(p, c => this.obstacle(c));
     this.quitter.push(
       bus.sur('compte:change', () => { this.aRafraichir = true; }), bus.sur('artisan:change', () => { this.aRafraichir = true; }),
       bus.sur('zone:liberee', z => { this.recits.push({ zone: z.zone, libre: true }); }), bus.sur('carte:entree', c => { if (c.pays) this.recits.push({ zone: D.carte(c.carte).zone, libre: false }); })
@@ -141,6 +144,7 @@ export class Exploration implements Tenant {
     vue.camera.suivre(() => (this.moi ? { x: this.moi.pieds.x, y: this.moi.pieds.y - 30 } : null));
     p.ciel?.heure(monde.heure(jeu.compte.monde.temps).heure);
     this.ambiance(carte);
+    if (p.village?.fete) void this.passants.venir(vue, carte);
     this.occupe = false; this.derniereCase = this.moi!.case; this.signature = signatureBrigade();
     if (o.par && !p.reduit) {
       const d = this.passages.find(q => q.def.moyen === o.par && memes(q.acces, this.moi!.case));
@@ -168,13 +172,14 @@ export class Exploration implements Tenant {
   detruire(): void { this.partir(); this.quitter.forEach(f => f()); }
   private vider(): void {
     this.moi = null; this.suiveurs = []; this.trace = []; this.habitants.clear(); this.groupes.clear(); this.recoltes.clear(); this.passages = []; this.etabli = null; this.intention = null; this.but = null; this.trajet++; this.vise = null; montrerRepere(null); this.secrets.vider();
-    this.vue = null; this.carte = null;
+    this.vue = null; this.carte = null; this.passants.partir();
   }
 
   private ambiance(c: CarteJouable): void {
-    const z = D.zone(c.zone);
-    son.musique(c.role === 'salle' || c.role === 'boss' ? 'donjon' : z.id === 'astrelier' || z.id === 'grand-etal' ? z.id : c.sombre ? 'sombre' : c.role === 'village' ? 'paisible' : z.musique || 'sauvage');
-    son.ambiance(z.ambiance ?? z.biome.style);
+    const z = D.zone(c.zone), v = this.p.village;
+    // Un village que tient une Enseigne se tait ; libéré, on y entend le marché
+    son.musique(c.role === 'salle' || c.role === 'boss' ? 'donjon' : z.id === 'astrelier' || z.id === 'grand-etal' ? z.id : c.sombre || v?.tenu ? 'sombre' : c.role === 'village' ? 'paisible' : z.musique || 'sauvage');
+    son.ambiance(v?.fete ? 'marche' : z.ambiance ?? z.biome.style);
     son.moment(monde.heure(jeu.compte.monde.temps).moment);
   }
 
@@ -533,9 +538,9 @@ export class Exploration implements Tenant {
   montrer(c: Case): void { const v = this.vue; if (!v) return; v.camera.suivre(null); const q = v.point(c); v.camera.aller(q.x, q.y); v.calques.poser('montre', [c], 'cible'); setTimeout(() => v.calques.poser('montre', [], 'cible'), 3500); }
 
   // --- Doigts -------------------------------------------------------------------------------------------------------------
-  private viser(px: number, py: number): { habitant?: HabitantVu; groupe?: GroupeVu; recolte?: RecolteVue; passage?: PassageVu; etabli?: EtabliVu; secret?: SecretVu; mascotte?: Pion; case: Case | null } {
-    const v = this.vue!, m = v.camera.versMonde(px, py), marge = 9 / v.camera.zoom, c = v.caseEn(m.x, m.y);
-    const h = v.pionEn(m.x, m.y, marge, q => q !== this.moi && !this.suiveurs.includes(q));
+  private viser(px: number, py: number): { habitant?: HabitantVu; groupe?: GroupeVu; recolte?: RecolteVue; passage?: PassageVu; etabli?: EtabliVu; secret?: SecretVu; mascotte?: Pion; passant?: Pion; case: Case | null } {
+    const v = this.vue!, m = v.camera.versMonde(px, py), marge = 9 / v.camera.zoom, c = v.caseEn(m.x, m.y), flaneur = (q: Pion) => q.id.startsWith('passant:');
+    const h = v.pionEn(m.x, m.y, marge, q => q !== this.moi && !this.suiveurs.includes(q) && !flaneur(q));
     if (h?.id.startsWith('pnj:')) return { habitant: this.habitants.get(h.id.slice(4)), case: c };
     if (h?.id.startsWith('g:')) { const g = [...this.groupes.values()].find(x => x.pions.includes(h)); if (g) return { groupe: g, case: c }; }
     const dans = (o: Pick<Objet, 'image'> | null | undefined): boolean => { if (!o) return false; const b = o.image.getBounds(); return m.x > b.x - marge && m.x < b.right + marge && m.y > b.y - marge && m.y < b.bottom + marge; };
@@ -548,7 +553,9 @@ export class Exploration implements Tenant {
     const secret = this.secrets.viser(m, marge, c);
     if (secret) return { secret, case: c };
     const mascotte = [this.moi, ...this.suiveurs].find(q => q?.compagnon?.contient(m.x, m.y, 2));
-    return mascotte ? { mascotte, case: c } : { case: c };
+    if (mascotte) return { mascotte, case: c };
+    const passant = v.pionEn(m.x, m.y, 2, flaneur);
+    return passant ? { passant, case: c } : { case: c };
   }
 
   readonly gestes: SuiteGestes = {
@@ -562,6 +569,7 @@ export class Exploration implements Tenant {
       if (q.etabli) { this.travailler(q.etabli); return; }
       if (q.secret && this.approcher(q.secret)) return;
       if (q.mascotte && !this.moi.enMarche) { son.jouer('calin'); q.mascotte.compagnon!.sauter(); return; }
+      if (q.passant && !this.moi.enMarche) { const mot = this.passants.saluer(q.passant, this.moi); if (mot) { son.jouer('toucher'); this.moi.regarderVers(q.passant.case); ui.message(`« ${mot} »`, 'info'); return; } }
       let c = q.case;
       if (!c || this.vue.terrain(c) !== 'sol' || this.obstacle(c)) {
         // Un peu à côté : la case libre la plus proche, si elle est vraiment toute proche
@@ -588,7 +596,7 @@ export class Exploration implements Tenant {
     pincer: (f, x, y) => this.vue?.camera.pincer(f, x, y),
     survol: p => {
       const v = this.vue; if (!v || !p) { this.p.scene.game.canvas.style.cursor = ''; v?.calques.poser('survol', [], 'viseur'); return; }
-      const q = this.viser(p.x, p.y), sur = !!(q.habitant || q.groupe || q.recolte || q.passage || q.etabli || q.secret || (q.mascotte && !this.moi?.enMarche));
+      const q = this.viser(p.x, p.y), sur = !!(q.habitant || q.groupe || q.recolte || q.passage || q.etabli || q.secret || ((q.mascotte || q.passant) && !this.moi?.enMarche));
       this.p.scene.game.canvas.style.cursor = sur ? 'pointer' : '';
       v.pointee = q.case; v.calques.poser('survol', !sur && q.case && v.terrain(q.case) === 'sol' ? [q.case] : [], 'viseur');
     }
@@ -615,6 +623,7 @@ export class Exploration implements Tenant {
     const la = this.vise?.point();
     if (la) suivreRepere(vue.camera.versPage(la.x, la.y), t, !!this.vise!.signe); else if (this.vise) this.viserLaQuete();
     if (!this.occupe) for (const g of this.groupes.values()) if (t > g.prochain) this.promener(g, t);
+    this.passants.maj(t);
     this.seconde += dt;
     if (this.seconde < 1000) return;
     const s = this.seconde / 1000; this.seconde = 0;

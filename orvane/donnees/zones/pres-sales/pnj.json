@@ -141,5 +141,16 @@
     "role": "ambiance",
     "dialogue": "un-mouton-comme-les-autres.dialogue",
     "condition": { "type": "quete", "quete": "un-mouton-peut-en-cacher-un-autre", "etat": "faite" }
+  },
+  {
+    "id": "voisin",
+    "nom": "Le voisin",
+    "titre": "prête son oreille",
+    "carte": "pres-sales.bele-ile-en-pres",
+    "case": [17, 24],
+    "dessin": { "id": "mouton-sale" },
+    "role": "ambiance",
+    "dialogue": "voisin.dialogue",
+    "condition": { "type": "zone-liberee", "zone": "pres-sales" }
   }
 ]

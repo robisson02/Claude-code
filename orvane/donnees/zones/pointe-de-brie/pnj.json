@@ -111,5 +111,15 @@
     "role": "ambiance",
     "dialogue": "petit-paquet.dialogue",
     "condition": { "type": "quete", "quete": "s-o-s-en-morse", "etat": "encours" }
+  },
+  {
+    "id": "perle-impinpin",
+    "nom": "Perle Impinpin",
+    "titre": "habite une perle, ouvre quand elle veut",
+    "carte": "pointe-de-brie.port-tion",
+    "dessin": { "id": "perle-rare" },
+    "role": "ambiance",
+    "dialogue": "perle-impinpin.dialogue",
+    "condition": { "type": "zone-liberee", "zone": "pointe-de-brie" }
   }
 ]

@@ -992,5 +992,32 @@
     "id": "trappe.dialogue",
     "entrees": [{ "noeud": "accueil" }],
     "noeuds": [{ "id": "accueil", "texte": "(Douze voix.) Il n'y a toujours personne !", "reponses": [{ "texte": "Je file." }] }]
+  },
+  {
+    "id": "reine-ette.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Au rayon « Tout à un bec ». Je n'avais pas encore de pattes : on m'avait mise en vitrine. (Elle regarde ses deux pattes toutes neuves.) Maintenant, quand une chose me déplaît, je m'en vais. Regarde ! (Elle fait trois pas. Elle revient, très fière.)",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Ne pas réclamer l'abat-jour.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "J'écoute.",
+        "reponses": [
+          { "texte": "Tu travaillais pour la Foire ?", "vers": "bavardage-1" },
+          { "texte": "(Ne pas réclamer l'abat-jour.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "À qui, la louche ? À qui, le dentier ? (Trois poules lèvent l'aile.) Et l'abat-jour, personne ? (Elle attend un peu. Elle le garde sur la tête, ravie.) … Personne.",
+        "reponses": [
+          { "texte": "Tu travaillais pour la Foire ?", "vers": "bavardage-1" },
+          { "texte": "(Ne pas réclamer l'abat-jour.)" }
+        ]
+      }
+    ]
   }
 ]

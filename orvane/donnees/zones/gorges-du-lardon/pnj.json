@@ -151,5 +151,25 @@
     "role": "ambiance",
     "dialogue": "la-brute.dialogue",
     "condition": { "type": "quete", "quete": "le-bon-la-brute-et-le-friand", "etat": "encours", "etape": "e1" }
+  },
+  {
+    "id": "eric-ochet",
+    "nom": "Éric Ochet",
+    "titre": "l'écho, descendu à table",
+    "carte": "gorges-du-lardon.bourg-en-graisse",
+    "case": [19, 21],
+    "dessin": {
+      "classe": "legumancien",
+      "sexe": "h",
+      "peau": "#C98F62",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "foulard", "couleurs": ["#F4F1EA", "#F3DFC6"] },
+        { "forme": "plastron", "couleurs": ["#F3DFC6", "#9A3F35"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "eric-ochet.dialogue",
+    "condition": { "type": "zone-liberee", "zone": "gorges-du-lardon" }
   }
 ]

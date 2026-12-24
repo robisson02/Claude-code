@@ -180,6 +180,16 @@
     "trappe": {
       "nom": "Une trappe", "titre": "sous l'aile gauche", "carte": "poule-de-troie", "dessin": "tot-ou-tetard", "quand": "quete poule-y-es-tu encours",
       "accueil": "(Douze voix.) Il n'y a toujours personne !"
+    },
+    "reine-ette": {
+      "nom": "Reine Ette",
+      "titre": "rend tout, une chose à la fois",
+      "carte": "haute-basse-cour",
+      "dessin": "tot-ou-tetard",
+      "quand": "liberee",
+      "accueil": "À qui, la louche ? À qui, le dentier ? (Trois poules lèvent l'aile.) Et l'abat-jour, personne ? (Elle attend un peu. Elle le garde sur la tête, ravie.) … Personne.",
+      "bavardages": [["Tu travaillais pour la Foire ?", "Au rayon « Tout à un bec ». Je n'avais pas encore de pattes : on m'avait mise en vitrine. (Elle regarde ses deux pattes toutes neuves.) Maintenant, quand une chose me déplaît, je m'en vais. Regarde ! (Elle fait trois pas. Elle revient, très fière.)"]],
+      "adieu": "(Ne pas réclamer l'abat-jour.)"
     }
   },
 

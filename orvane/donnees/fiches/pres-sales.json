@@ -200,6 +200,17 @@
       "carte": "pre-ambule", "dessin": "bouc-emissaire", "quand": "quete un-mouton-peut-en-cacher-un-autre faite",
       "accueil": "(Une averse passe. Tout le troupeau lève la tête vers le ciel. Personne ne se tourne vers lui.) … Bêêê. (C'est un très grand « bêêê ».)",
       "adieu": "(Regarder la pluie, comme tout le monde.)"
+    },
+    "voisin": {
+      "nom": "Le voisin",
+      "titre": "prête son oreille",
+      "carte": "bele-ile-en-pres",
+      "case": [17, 24],
+      "dessin": "mouton-sale",
+      "quand": "liberee",
+      "accueil": "Chut. (Un autre mouton dort sur son oreille gauche.) Il m'a demandé de lui prêter une oreille. J'ai cru qu'il voulait parler.",
+      "bavardages": [["Ça dure depuis longtemps ?", ["Depuis que le loup est parti. (Il chuchote.) Il rattrape. Des années de nuits, d'un seul coup. … Il ronfle en mesure, remarque.", "> Et toi, tu dors quand ?", "J'ai encore la droite. (Il la désigne du menton, avec précaution.) Mais il y a une liste."]]],
+      "adieu": "(Repartir sur la pointe des sabots.)"
     }
   },
 

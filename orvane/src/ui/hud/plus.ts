@@ -3,12 +3,13 @@ import { definirPanneau, ouvrirPanneau, panneauExiste } from '../panneaux';
 import { h } from '../dom';
 import { fr } from '../composants';
 import { iconeUi } from '../../rendu/icones';
+import { portrait } from '../panneaux/monde/commun';
 import { nombre, pluriel } from '../../noyau/textes';
 import { jeu } from '../../noyau/jeu';
 import { systeme } from '../../systeme';
 import type { Artisan, Compte } from '../../types/etat';
 
-interface Tuile { nom: string; titre: string; icone: string; detail(c: Compte, a: Artisan): string; vif?(c: Compte, a: Artisan): boolean; si?(c: Compte): boolean }
+interface Tuile { nom: string; titre: string; /** Une icône de l'interface, ou le portrait d'un monstre. */ icone: string | { monstre: string }; detail(c: Compte, a: Artisan): string; vif?(c: Compte, a: Artisan): boolean; si?(c: Compte): boolean }
 const vendues = (c: Compte): number => c.monde.comptoir.annonces.filter(a => a.vendu !== undefined).length;
 const TUILES: Tuile[] = [
   { nom: 'commande', titre: 'Commande du jour', icone: 'menu-calendrier', detail: c => (systeme.commandeDuJour(c).faite ? 'Livrée, à demain !' : `À livrer : ${systeme.commandeDuJour(c).objet.nom}`), vif: c => !systeme.commandeDuJour(c).faite },
@@ -19,6 +20,7 @@ const TUILES: Tuile[] = [
   { nom: 'succes', titre: 'Succès', icone: 'menu-succes', detail: c => { const { points, total } = systeme.pointsDeSucces(c); return `${nombre(points)} points sur ${nombre(total)}`; } },
   { nom: 'concours', titre: 'Concours', icone: 'ui-epee', detail: c => `Cote ${nombre(c.monde.concours.cote)}` },
   { nom: 'service', titre: 'Service sans fin', icone: 'ui-sablier', detail: c => (c.monde.serviceSansFin.meilleurEtage ? `Record : étage ${c.monde.serviceSansFin.meilleurEtage}` : 'Jusqu’où tiendras-tu ?') },
+  { nom: 'nid', titre: 'Le nid', icone: { monstre: 'moineau-prix' }, detail: c => { const n = systeme.implantation(c)!; return n.fini ? 'Il est fini, on t’attend !' : `${pluriel(n.nid, 'brindille')} sur ${n.plein}`; }, vif: c => !!systeme.implantation(c)?.fini, si: c => !!systeme.implantation(c) },
   { nom: 'lexique', titre: 'Lexique', icone: 'menu-aide', detail: () => 'Tous les mots du jeu' },
   { nom: 'reglages', titre: 'Réglages', icone: 'menu-reglages', detail: () => 'Son, vitesse, sauvegarde' }
 ];
@@ -30,6 +32,6 @@ definirPanneau({
     const { compte, artisan } = jeu;
     c.corps.append(h('div.tuiles', null, TUILES.filter(t => panneauExiste(t.nom) && (t.si?.(compte) ?? true)).map(t => h('button.tuile', {
       type: 'button', data: { cle: `tuile-${t.nom}` }, onclick: () => { c.fermer(); void ouvrirPanneau(t.nom); }
-    }, h('span.tuile__icone', null, iconeUi(t.icone, 42)), h('strong', null, t.titre), h('small', null, fr(t.detail(compte, artisan))), t.vif?.(compte, artisan) ? h('span.tuile__neuf', { 'aria-label': 'du nouveau' }) : null))));
+    }, h('span.tuile__icone', null, typeof t.icone === 'string' ? iconeUi(t.icone, 42) : portrait(t.icone.monstre, 44)), h('strong', null, t.titre), h('small', null, fr(t.detail(compte, artisan))), t.vif?.(compte, artisan) ? h('span.tuile__neuf', { 'aria-label': 'du nouveau' }) : null))));
   }
 });

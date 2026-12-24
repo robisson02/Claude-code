@@ -10,7 +10,9 @@ import { Lumiere } from './fx/lumiere';
 import { type Air, Meteo, type Recette, recetteDe } from './fx/meteo';
 import { Remous } from './fx/remous';
 
-export interface OptionsCiel { qualite: Qualite; /** Animations réduites. */ reduit: boolean }
+export interface OptionsCiel { qualite: Qualite; /** Animations réduites. */ reduit: boolean; /** Un village qu'une Enseigne tient encore : le soleil n'y donne pas tout. */ terne?: boolean }
+/** Ce que devient la lumière d'un village tenu : un peu moins vive, un peu plus froide. */
+const TERNE = [0.89, 0.92, 0.98] as const;
 
 /** L'heure du monde et le numéro du jour : un combat s'ouvre à l'heure où l'on se promenait. */
 let heureMonde = 12, jours = 0;
@@ -65,6 +67,7 @@ export class Ciel {
     const { m, lueurs: { ambiance }, air } = this, r = air.recette, f = air.force;
     ciel(this.jour, heureMonde, this.sombre, m);
     if (r && f > 0) { if (r.lumiere) for (let i = 0; i < 3; i++) { const k = 1 + (r.lumiere[i]! - 1) * f; m.vif[i]! *= k; m.sombre[i]! *= k; } m.nuages = Math.min(1, m.nuages + (r.nuages ?? 0) * f); m.rais *= 1 - 0.6 * f; }
+    if (this.options.terne) { for (let i = 0; i < 3; i++) { m.vif[i]! *= TERNE[i]!; m.sombre[i]! *= TERNE[i]!; } m.nuages = Math.min(1, m.nuages + 0.25); m.rais *= 0.4; }
     for (let i = 0; i < 3; i++) ambiance[i] = Math.min(1, m.vif[i]! * 0.7 + m.sombre[i]! * 0.3);
   }
   /** L'eau renvoie la couleur du ciel. */

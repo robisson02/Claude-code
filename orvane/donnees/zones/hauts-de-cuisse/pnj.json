@@ -131,5 +131,15 @@
     "role": "ambiance",
     "dialogue": "trappe.dialogue",
     "condition": { "type": "quete", "quete": "poule-y-es-tu", "etat": "encours" }
+  },
+  {
+    "id": "reine-ette",
+    "nom": "Reine Ette",
+    "titre": "rend tout, une chose à la fois",
+    "carte": "hauts-de-cuisse.haute-basse-cour",
+    "dessin": { "id": "tot-ou-tetard" },
+    "role": "ambiance",
+    "dialogue": "reine-ette.dialogue",
+    "condition": { "type": "zone-liberee", "zone": "hauts-de-cuisse" }
   }
 ]

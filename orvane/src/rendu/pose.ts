@@ -23,9 +23,9 @@ function suite(nom: string): readonly Image[] {
   }
   return l;
 }
-/** Le dessin d'un décor : pour un décor commun, celui du pays s'il en a un (« lac-tose--haie ») ; puis la variante tirée par la carte. */
+/** Le dessin d'un décor : pour un décor commun, celui du pays s'il en a un (« lac-tose--haie » ; l'étal fermé n'existe que comme cela) ; puis la variante tirée par la carte. */
 export function imageDecor(id: string, zone = '', variante = 0): Image | undefined {
-  const nom = image(id) ? id : ALIAS[id], ici = nom && zone ? suite(`${zone}--${nom}`) : [], l = ici.length ? ici : nom ? suite(nom) : [];
+  const nom = image(id) ? id : ALIAS[id], ici = zone ? suite(`${zone}--${nom ?? id}`) : [], l = ici.length ? ici : nom ? suite(nom) : [];
   if (l.length) return l[variante % l.length];
   // Un décor de zone pas encore peint : on emprunte un cousin d'après son nom
   const m = /maison|echoppe|cabane|chalet|hutte/.test(id) ? 'maison-normande' : /roch|pierre|bloc|caillou/.test(id) ? 'rochers' : /mur/.test(id) ? 'mur-pierres' : /herbe|touffe|fleur/.test(id) ? 'touffe-herbe'

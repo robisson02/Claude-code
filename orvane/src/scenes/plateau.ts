@@ -8,8 +8,10 @@ import { type Qualite, VueCarte } from '../rendu/carte';
 import { Ciel } from '../rendu/ciel';
 import { type Ecran, creerEcran } from '../rendu/ecran';
 import { Gestes, type SuiteGestes } from '../rendu/gestes';
+import { Guirlandes } from '../rendu/guirlandes';
 import { changerDePays, oublierImages } from '../rendu/images';
 import { entete, zoneLibre } from '../ui';
+import { couleursDeFete, type Village, villageDe } from './village';
 
 /** Celui qui tient le plateau : il reçoit les gestes et le temps. */
 export interface Tenant {
@@ -33,6 +35,10 @@ export class Plateau {
   scene!: Phaser.Scene;
   ecran!: Ecran;
   vue: VueCarte | null = null;
+  /** La carte demandée, et ce que la partie en a fait : un village tenu par son boss, ou en fête. */
+  private source: CarteJouable | null = null;
+  village: Village | null = null;
+  private guirlandes: Guirlandes | null = null;
   private pays = '';
   ciel: Ciel | null = null;
   gestes!: Gestes;
@@ -70,22 +76,23 @@ export class Plateau {
 
   /** Ouvre une carte à la place de la précédente. Null si une autre ouverture est passée devant. */
   async ouvrir(carte: CarteJouable): Promise<VueCarte | null> {
-    const n = ++this.ouverture;
+    const n = ++this.ouverture, village = villageDe(carte);
     // La même carte, déjà peinte : on la vide et on la garde (d'un combat à l'exploration, et retour)
-    if (this.vue && !this.vue.detruite && this.vue.carte === carte && this.vue.options.qualite === this.qualite) { this.vue.vider(); this.marges(); return this.vue; }
+    if (this.vue && !this.vue.detruite && this.source === carte && this.village?.cle === village.cle && this.vue.options.qualite === this.qualite) { this.vue.vider(); this.marges(); return this.vue; }
     this.fermer();
     if (carte.zone !== this.pays) { this.pays = carte.zone; changerDePays(); }
     this.ecran.regler(this.qualite);
-    const v = await VueCarte.ouvrir(this.scene, carte, D.zone(carte.zone).biome, { qualite: this.qualite, densite: this.ecran.densite });
+    const v = await VueCarte.ouvrir(this.scene, village.carte, D.zone(carte.zone).biome, { qualite: this.qualite, densite: this.ecran.densite });
     if (n !== this.ouverture) { v.detruire(); return null; }
     oublierImages(this.scene);
-    this.vue = v; v.entete = entete;
-    this.ciel = new Ciel(v, { qualite: this.qualite, reduit: this.reduit });
+    this.vue = v; this.source = carte; this.village = village; v.entete = entete;
+    this.ciel = new Ciel(v, { qualite: this.qualite, reduit: this.reduit, terne: village.tenu });
+    if (village.fete) this.guirlandes = new Guirlandes(v, village.maisons, couleursDeFete(carte.zone), carte.depart, this.reduit);
     this.marges();
     this.mesure = { somme: 0, n: 0, repos: 40 };
     return v;
   }
-  fermer(): void { this.ciel?.detruire(); this.ciel = null; this.vue?.detruire(); this.vue = null; }
+  fermer(): void { this.guirlandes?.detruire(); this.guirlandes = null; this.ciel?.detruire(); this.ciel = null; this.vue?.detruire(); this.vue = this.source = this.village = null; }
 
   /** Voile entre deux cartes. */
   voiler(ms = 150): Promise<void> { return this.fondu('fadeOut', ms); }

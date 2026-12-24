@@ -1116,5 +1116,37 @@
     "id": "petit-paquet.dialogue",
     "entrees": [{ "noeud": "accueil" }],
     "noeuds": [{ "id": "accueil", "texte": "(Ça respire.)", "reponses": [{ "texte": "Bonne journée !" }] }]
+  },
+  {
+    "id": "perle-impinpin.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "On frappe. Et moi, je dis : « Qui est là ? » (Elle savoure.) Avant, on entrait. C'était écrit « ouvert », et c'était vrai. C'était toujours vrai.",
+        "reponses": [{ "texte": "(Frapper.)", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Qui est là ? (Un petit rire de nacre.) Oh, que c'est bien. Encore demain ?",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Refermer la petite porte, tout doucement.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          { "texte": "Et si on vient quand c'est fermé ?", "vers": "bavardage-1" },
+          { "texte": "(Refermer la petite porte, tout doucement.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Une petite porte s'ouvre dans la perle.) C'est ouvert. (Elle claque.) C'est fermé. (Elle se rouvre.) C'est ouvert ! … Excuse-moi. Huit ans que j'attendais de pouvoir faire ça.",
+        "reponses": [
+          { "texte": "Et si on vient quand c'est fermé ?", "vers": "bavardage-1" },
+          { "texte": "(Refermer la petite porte, tout doucement.)" }
+        ]
+      }
+    ]
   }
 ]

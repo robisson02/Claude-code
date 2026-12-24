@@ -215,5 +215,24 @@
     "role": "ambiance",
     "dialogue": "onglet-suspect.dialogue",
     "condition": { "type": "quete", "quete": "se-tenir-les-cotes", "etat": "encours", "etape": "e2" }
+  },
+  {
+    "id": "monte-aunay",
+    "nom": "Monte Aunay",
+    "titre": "goûte la moutarde ordinaire",
+    "carte": "cote-de-boeuf.bifteck-les-bains",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#6FA04A", "#F4F1EA"] },
+        { "forme": "tablier", "couleurs": ["#F4F1EA", "#B4483C"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "monte-aunay.dialogue",
+    "condition": { "type": "zone-liberee", "zone": "cote-de-boeuf" }
   }
 ]

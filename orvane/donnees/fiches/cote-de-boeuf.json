@@ -234,6 +234,16 @@
     "onglet-suspect": {
       "nom": "Un Onglet-griffu", "titre": "en pleine manucure", "carte": "cote-a-cote", "dessin": "onglet-griffu", "quand": "quete se-tenir-les-cotes encours e2",
       "accueil": "(Il lime. Il souffle. Il tend la patte, pour admirer de loin.)"
+    },
+    "monte-aunay": {
+      "nom": "Monte Aunay",
+      "titre": "goûte la moutarde ordinaire",
+      "carte": "bifteck-les-bains",
+      "dessin": "traitreur h",
+      "quand": "liberee",
+      "accueil": "(Il trempe un doigt dans le pot. Il attend. Ses yeux restent secs.) Elle me monte… (Il attend encore.) … au menton. Quelle belle journée.",
+      "bavardages": [["Et avant ?", "Avant, elle me montait au nez avant qu'on ouvre le pot. Avant même qu'on me dise bonjour. (Il te tend la cuillère.) Les gens me trouvaient susceptible."], ["Elle ne te manque pas, la forte ?", ["Dix ans que je m'entraînais à ne pas pleurer. (Il contemple le petit pot.) Maintenant que c'est facile, je n'ai plus rien à cacher.", "> Tu pleures, là.", "C'est le vent. (Il se mouche, poliment.) … Il est doux, hein ?"]]],
+      "adieu": "(Se moucher poliment aussi.)"
     }
   },
 

@@ -1305,5 +1305,37 @@
         "reponses": [{ "texte": "(Regarder la pluie, comme tout le monde.)" }]
       }
     ]
+  },
+  {
+    "id": "voisin.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Depuis que le loup est parti. (Il chuchote.) Il rattrape. Des années de nuits, d'un seul coup. … Il ronfle en mesure, remarque.",
+        "reponses": [{ "texte": "Et toi, tu dors quand ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "J'ai encore la droite. (Il la désigne du menton, avec précaution.) Mais il y a une liste.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Repartir sur la pointe des sabots.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          { "texte": "Ça dure depuis longtemps ?", "vers": "bavardage-1" },
+          { "texte": "(Repartir sur la pointe des sabots.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Chut. (Un autre mouton dort sur son oreille gauche.) Il m'a demandé de lui prêter une oreille. J'ai cru qu'il voulait parler.",
+        "reponses": [
+          { "texte": "Ça dure depuis longtemps ?", "vers": "bavardage-1" },
+          { "texte": "(Repartir sur la pointe des sabots.)" }
+        ]
+      }
+    ]
   }
 ]

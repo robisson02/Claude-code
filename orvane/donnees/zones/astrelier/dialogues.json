@@ -1327,5 +1327,37 @@
         "reponses": [{ "texte": "Bonne journée !" }]
       }
     ]
+  },
+  {
+    "id": "mite-igee.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "Elle m'a fait passer un entretien, une boule blanche à la main. (Un frisson dans les antennes.) J'ai dit que j'avais arrêté la laine.",
+        "reponses": [{ "texte": "Et c'est vrai ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Depuis mardi. (Elle regarde ton col. Elle regarde très vite ailleurs.)",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Vérifier son col, un peu plus loin.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          { "texte": "Nath Phtaline est d'accord ?", "vers": "bavardage-1" },
+          { "texte": "(Vérifier son col, un peu plus loin.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Des trous ! On me paie pour faire des trous ! (Elle mord dans un tablier, très droit, très petit.) Un par bouton. Pas un de plus. … (Elle regarde la manche.) C'est dur.",
+        "reponses": [
+          { "texte": "Nath Phtaline est d'accord ?", "vers": "bavardage-1" },
+          { "texte": "(Vérifier son col, un peu plus loin.)" }
+        ]
+      }
+    ]
   }
 ]

@@ -144,7 +144,17 @@
       "accueil": "Le Sphinx parle du nez. Enfin, il n'en a plus, alors je traduis. Il dit : « Atchoum. »",
       "bavardages": [["Une petite devinaigrette ?", ["« On me trouve en plein désert, et jamais à la fin du dessert. »", ">! La soif ? | Mauvaise réponse, dit le Sphinx. Mais il boirait bien quelque chose.", "> La faim !", "Juste. Il est vexé : celle-là, il la gardait pour les grandes occasions."]]]
     },
-    "compagnon-du-tour": { "carte": "dune-autre-part", "quand": "quete chapitre encours e2", "accueil": "Mmmpf ! Mmmpf mpf !" }
+    "compagnon-du-tour": { "carte": "dune-autre-part", "quand": "quete chapitre encours e2", "accueil": "Mmmpf ! Mmmpf mpf !" },
+    "paco-tille": {
+      "nom": "Paco Tille",
+      "titre": "collé, mais à l'ombre",
+      "carte": "caramel-serail",
+      "dessin": "pateladin h",
+      "quand": "liberee",
+      "accueil": "Je ne suis pas collé. Je m'appuie. (Il s'appuie des deux mains, d'une joue et d'un genou.) Il fait très bon, sous ces voiles. … Tu n'aurais pas un gâteau ? Je visais celui d'en haut.",
+      "bavardages": [["Tu faisais quoi, avant ?", ["Je vendais des lampes de chevet. Dans un pays où il ne faisait jamais nuit. (Un temps.) J'en ai vendu une. C'était à moi.", "> Et maintenant, il fait nuit !", "Oui ! (Un temps.) Et tout le monde dort. … J'en ai vendu une autre. Devine à qui."]]],
+      "adieu": "(Vérifier qu'on peut encore bouger les deux sabots.)"
+    }
   },
 
   "chapitre": {
