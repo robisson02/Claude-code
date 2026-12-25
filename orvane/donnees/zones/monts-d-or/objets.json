@@ -330,7 +330,7 @@
     "type": "consommable",
     "niveau": 70,
     "prix": 75,
-    "icone": { "forme": "pain-de-route", "couleurs": ["#F7DFA0", "#F3E0BE"] },
+    "icone": { "forme": "quignon", "couleurs": ["#B5762E"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 120 }], "parCombat": 3 }
   },
   {
@@ -340,7 +340,7 @@
     "type": "consommable",
     "niveau": 72,
     "prix": 135,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#F7DFA0", "#F3E0BE"] },
+    "icone": { "forme": "soupe-veloute", "couleurs": ["#E0A83C", "#6A7040"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 496 }] }
   },
   {
@@ -350,7 +350,7 @@
     "type": "consommable",
     "niveau": 74,
     "prix": 280,
-    "icone": { "forme": "tarte", "couleurs": ["#F7DFA0", "#F3E0BE"] },
+    "icone": { "forme": "gratin", "couleurs": ["#F0BC48", "#6A5240"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "conservation", "valeur": 3, "minutes": 12 }] }
   },
   {

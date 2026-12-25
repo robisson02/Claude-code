@@ -348,7 +348,7 @@
     "type": "consommable",
     "niveau": 14,
     "prix": 12,
-    "icone": { "forme": "pain-de-route", "couleurs": ["#B5523B", "#F4F1EA"] },
+    "icone": { "forme": "brioche", "couleurs": ["#D08A3C", "#F4F1EA"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 36 }], "parCombat": 3 }
   },
   {
@@ -358,7 +358,7 @@
     "type": "consommable",
     "niveau": 16,
     "prix": 20,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#B5523B", "#F4F1EA"] },
+    "icone": { "forme": "soupe-veloute", "couleurs": ["#5E9A3A", "#EFE6D2"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 163 }] }
   },
   {
@@ -368,7 +368,7 @@
     "type": "consommable",
     "niveau": 18,
     "prix": 50,
-    "icone": { "forme": "tarte", "couleurs": ["#B5523B", "#F4F1EA"] },
+    "icone": { "forme": "coquillages-plat", "couleurs": ["#C8963C", "#4A7AA0"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "ouverture", "valeur": 23, "minutes": 12 }] }
   },
   {

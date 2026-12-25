@@ -37,7 +37,9 @@ def fixes():
     plan = {}
     ico = [n for n in fichiers("icones")]
     ui = [n for n in ico if n.startswith(("ui-", "el-", "menu-")) or n == "coeur"]
-    plan["icones-objets"] = {"max": 2048, "qualite": 84, "images": [{"nom": f"i:{n}", "source": f"icones/{n}", "cote": 146} for n in ico if n not in ui]}
+    plats = set(re.findall(r'"([a-z-]+)": [a-z_]+', open(os.path.join(ICI, "composes", "_plats.py"), encoding="utf-8").read().split("RECETTES = {")[1].split("}")[0]))   # les plats composés, dans leur atlas à eux
+    plan["icones-objets"] = {"max": 2048, "qualite": 84, "images": [{"nom": f"i:{n}", "source": f"icones/{n}", "cote": 146} for n in ico if n not in ui and n not in plats]}
+    plan["icones-plats"] = {"max": 2048, "qualite": 84, "images": [{"nom": f"i:{n}", "source": f"icones/{n}", "cote": 146} for n in ico if n in plats]}
     plan["icones-ui"] = {"max": 2048, "qualite": 86, "images": [{"nom": f"u:{n}", "source": f"icones/{n}", "cote": 128} for n in ui]}
     for c in CLASSES:
         plan[f"sorts-{c}"] = {"max": 1024, "qualite": 84, "images": [{"nom": f"s:{c}-{i}", "source": f"sorts/{c}-{i}", "cote": 146} for i in range(1, 17)]}

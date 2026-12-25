@@ -321,7 +321,7 @@
     "type": "quete",
     "niveau": 97,
     "prix": 0,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#C9863A", "#7F9A4A"] }
+    "icone": { "forme": "louche-pleine", "couleurs": ["#C9863A", "#7F9A4A"] }
   },
   {
     "id": "plat-fumant",
@@ -330,7 +330,7 @@
     "type": "quete",
     "niveau": 97,
     "prix": 0,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#7A4426", "#F4E9C6"] }
+    "icone": { "forme": "cocotte", "couleurs": ["#B4622E", "#C8452E"] }
   },
   {
     "id": "part-mise-de-cote",
@@ -339,7 +339,7 @@
     "type": "quete",
     "niveau": 97,
     "prix": 0,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#E2B04E", "#F4E9C6"] }
+    "icone": { "forme": "gratin", "couleurs": ["#F0BC48", "#D9A441"] }
   },
   {
     "id": "plat-sous-la-neige",
@@ -348,7 +348,7 @@
     "type": "quete",
     "niveau": 101,
     "prix": 0,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#BFE3F2", "#8FC0DA"] }
+    "icone": { "forme": "creme-bol", "couleurs": ["#F2FAFF", "#8FC0DA"] }
   },
   {
     "id": "assiette-de-rob",
@@ -357,7 +357,7 @@
     "type": "quete",
     "niveau": 101,
     "prix": 0,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#B6322C", "#F4F1EA"] }
+    "icone": { "forme": "assiette", "couleurs": ["#F4F1EA", "#B6322C"] }
   },
   {
     "id": "pain-d-altitude",
@@ -366,7 +366,7 @@
     "type": "consommable",
     "niveau": 98,
     "prix": 125,
-    "icone": { "forme": "pain-de-route", "couleurs": ["#B6322C", "#F3E0BE"] },
+    "icone": { "forme": "couronne", "couleurs": ["#D29A4A"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 156 }], "parCombat": 3 }
   },
   {
@@ -376,7 +376,7 @@
     "type": "consommable",
     "niveau": 100,
     "prix": 210,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#B6322C", "#F3E0BE"] },
+    "icone": { "forme": "marmite", "couleurs": ["#B98A3E", "#A84632"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 647 }] }
   },
   {
@@ -386,7 +386,7 @@
     "type": "consommable",
     "niveau": 102,
     "prix": 440,
-    "icone": { "forme": "tarte", "couleurs": ["#B6322C", "#F3E0BE"] },
+    "icone": { "forme": "gratin", "couleurs": ["#F0BC48", "#B6322C"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "levure", "valeur": 12, "minutes": 12 }] }
   },
   {

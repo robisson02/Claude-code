@@ -348,7 +348,7 @@
     "type": "consommable",
     "niveau": 114,
     "prix": 155,
-    "icone": { "forme": "pain-de-route", "couleurs": ["#C46A1B", "#F2D27A"] },
+    "icone": { "forme": "pain-ile", "couleurs": ["#CB8A3C", "#5FA8C8"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 183 }], "parCombat": 3 }
   },
   {
@@ -358,7 +358,7 @@
     "type": "consommable",
     "niveau": 116,
     "prix": 260,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#C46A1B", "#F2D27A"] },
+    "icone": { "forme": "soupiere", "couleurs": ["#CF7A2A", "#4E86B0"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 764 }] }
   },
   {
@@ -368,7 +368,7 @@
     "type": "consommable",
     "niveau": 118,
     "prix": 540,
-    "icone": { "forme": "tarte", "couleurs": ["#C46A1B", "#F2D27A"] },
+    "icone": { "forme": "gratin", "couleurs": ["#F0BC48", "#35425E"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "fauxFuyant", "valeur": 9, "minutes": 12 }] }
   },
   {

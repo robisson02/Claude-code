@@ -330,7 +330,7 @@
     "type": "consommable",
     "niveau": 170,
     "prix": 290,
-    "icone": { "forme": "pain-de-route", "couleurs": ["#F0DCC8", "#F3E0BE"] },
+    "icone": { "forme": "miche", "couleurs": ["#DDB676"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 260 }], "parCombat": 3 }
   },
   {
@@ -340,7 +340,7 @@
     "type": "consommable",
     "niveau": 172,
     "prix": 490,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#6FA04A", "#F0DCC8"] },
+    "icone": { "forme": "marmite", "couleurs": ["#D08A42", "#E2603A"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 1080 }] }
   },
   {
@@ -350,7 +350,7 @@
     "type": "consommable",
     "niveau": 174,
     "prix": 990,
-    "icone": { "forme": "tarte", "couleurs": ["#F0DCC8", "#F3E0BE"] },
+    "icone": { "forme": "steak", "couleurs": ["#8E4A34", "#5A9AB8"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "degatsPct", "valeur": 6, "minutes": 12 }] }
   },
   {

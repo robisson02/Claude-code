@@ -339,7 +339,7 @@
     "type": "quete",
     "niveau": 151,
     "prix": 0,
-    "icone": { "forme": "pain-rond", "couleurs": ["#F6E9CC", "#C58A3F"] }
+    "icone": { "forme": "pain-de-mie", "couleurs": ["#D9A860"] }
   },
   {
     "id": "amande-honorable",
@@ -366,7 +366,7 @@
     "type": "consommable",
     "niveau": 146,
     "prix": 230,
-    "icone": { "forme": "pain-de-route", "couleurs": ["#C58A3F", "#F3E0BE"] },
+    "icone": { "forme": "miche", "couleurs": ["#C58A3F"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 230 }], "parCombat": 3 }
   },
   {
@@ -376,7 +376,7 @@
     "type": "consommable",
     "niveau": 148,
     "prix": 380,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#C58A3F", "#F3E0BE"] },
+    "icone": { "forme": "soupiere", "couleurs": ["#C58A3F", "#A8743A"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 954 }] }
   },
   {
@@ -386,7 +386,7 @@
     "type": "consommable",
     "niveau": 150,
     "prix": 780,
-    "icone": { "forme": "tarte", "couleurs": ["#C58A3F", "#F3E0BE"] },
+    "icone": { "forme": "croque", "couleurs": ["#E08A80", "#8A6A4A"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "rideau", "valeur": 12, "minutes": 12 }] }
   },
   {

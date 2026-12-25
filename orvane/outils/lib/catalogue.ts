@@ -23,7 +23,15 @@ export const ICONES: readonly string[] = [
   // Divers
   'cle', 'cle-croute', 'lettre', 'parchemin', 'livre', 'plan', 'clochette', 'panier', 'coffret', 'ficelle', 'tissu', 'poudre-etoile', 'cendre', 'encre',
   // Composée (outils/art/composes/_chasse.py)
-  'tresse'
+  'tresse',
+  // À table (outils/art/composes/_plats.py) : pains, soupes, plats, doses d'épices
+  'miche', 'couronne', 'quignon', 'tranche', 'tartine', 'mouillettes', 'triangles', 'pantoufle', 'pains-jumeaux', 'pain-au-lait', 'pain-chocolat',
+  'pain-de-mie', 'pain-epice', 'pain-forteresse', 'pain-fourre', 'pain-geant', 'pain-graines', 'pain-ile', 'pain-noix', 'pain-planche', 'pain-roue',
+  'pain-surprise',
+  'soupe-veloute', 'soupe-gratinee', 'soupe-poisson', 'soupe-tasse', 'soupe-epicee', 'soupe-caillou', 'soupe-fruits', 'soupiere', 'marmite',
+  'bol-breton', 'louche-pleine', 'goutte',
+  'assiette', 'cocotte', 'coquillages-plat', 'coupe-crevettes', 'couscous', 'croque', 'fondue', 'gratin', 'legumes-farcis', 'omelette',
+  'poisson-plat', 'quiche', 'riz', 'steak', 'tourte', 'volaille', 'epices-pincee', 'epices-cuillere', 'epices-louche'
 ];
 
 /** Formes d'un équipement selon son emplacement : les mêmes pour l'icône et pour l'aspect sur l'artisan. */

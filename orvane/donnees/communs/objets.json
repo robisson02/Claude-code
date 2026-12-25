@@ -557,7 +557,7 @@
     "niveau": 10,
     "prix": 8,
     "texte": "Il a fait le tour des villages et serré toutes les mains.",
-    "icone": { "forme": "pain-de-route", "couleurs": ["#B8783A"] },
+    "icone": { "forme": "miche", "couleurs": ["#B8783A"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 28 }], "parCombat": 3 }
   },
   {
@@ -567,7 +567,7 @@
     "niveau": 20,
     "prix": 17,
     "texte": "C'était un pain perdu. On l'a retrouvé au fond du sac, et il a pardonné.",
-    "icone": { "forme": "pain-de-route", "couleurs": ["#D9A24E"] },
+    "icone": { "forme": "tartine", "couleurs": ["#E0912E"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 49 }], "parCombat": 3 }
   },
   {
@@ -577,7 +577,7 @@
     "niveau": 30,
     "prix": 25,
     "texte": "On connaît la longueur d'un jour sans pain. Celui-ci passe trop vite.",
-    "icone": { "forme": "pain-de-route", "couleurs": ["#D2A35A"] },
+    "icone": { "forme": "baguette", "couleurs": ["#D2A35A"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 66 }], "parCombat": 3 }
   },
   {
@@ -587,7 +587,7 @@
     "niveau": 40,
     "prix": 35,
     "texte": "Plus une place de libre. Les graines restent debout.",
-    "icone": { "forme": "pain-de-route", "couleurs": ["#8A5F38"] },
+    "icone": { "forme": "pain-graines", "couleurs": ["#8A5F38"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 82 }], "parCombat": 3 }
   },
   {
@@ -597,7 +597,7 @@
     "niveau": 50,
     "prix": 50,
     "texte": "Quand on en a, c'est qu'il reste du travail. Et de quoi tenir.",
-    "icone": { "forme": "pain-de-route", "couleurs": ["#A8703F"] },
+    "icone": { "forme": "pain-planche", "couleurs": ["#C28238", "#7A4A2A"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 88 }], "parCombat": 3 }
   },
   {
@@ -607,7 +607,7 @@
     "niveau": 60,
     "prix": 60,
     "texte": "Pile à l'heure du goûter. Le reste du temps aussi.",
-    "icone": { "forme": "pain-de-route", "couleurs": ["#C07F42"] },
+    "icone": { "forme": "pain-chocolat", "couleurs": ["#C98A42"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 110 }], "parCombat": 3 }
   },
   {
@@ -617,7 +617,7 @@
     "niveau": 70,
     "prix": 75,
     "texte": "On en reprend. Et on en reprend.",
-    "icone": { "forme": "pain-de-route", "couleurs": ["#9A7448"] },
+    "icone": { "forme": "pains-jumeaux", "couleurs": ["#B5824A", "#B4483C"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 120 }], "parCombat": 3 }
   },
   {
@@ -627,7 +627,7 @@
     "niveau": 80,
     "prix": 90,
     "texte": "Celui d'hier était bon, celui d'aujourd'hui aussi. Pour demain, on a confiance.",
-    "icone": { "forme": "pain-de-route", "couleurs": ["#C98A3E"] },
+    "icone": { "forme": "baguette", "couleurs": ["#B87430"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 135 }], "parCombat": 3 }
   },
   {
@@ -637,7 +637,7 @@
     "niveau": 90,
     "prix": 110,
     "texte": "Une noix par lieue : on sait toujours où l'on en est.",
-    "icone": { "forme": "pain-de-route", "couleurs": ["#7F5A38"] },
+    "icone": { "forme": "pain-noix", "couleurs": ["#8F5E36"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 151 }], "parCombat": 3 }
   },
   {
@@ -647,7 +647,7 @@
     "niveau": 100,
     "prix": 125,
     "texte": "Encore du pain. Surprise !",
-    "icone": { "forme": "pain-de-route", "couleurs": ["#D8B070"] },
+    "icone": { "forme": "pain-surprise", "couleurs": ["#D8503A", "#3C78B0"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 158 }], "parCombat": 3 }
   },
   {
@@ -657,7 +657,7 @@
     "niveau": 120,
     "prix": 165,
     "texte": "Une tranche, sept lieues. Deux tranches, une sieste.",
-    "icone": { "forme": "pain-de-route", "couleurs": ["#B06F35"] },
+    "icone": { "forme": "pain-de-route", "couleurs": ["#B06F35", "#5E8A4A"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 194 }], "parCombat": 3 }
   },
   {
@@ -667,7 +667,7 @@
     "niveau": 140,
     "prix": 210,
     "texte": "Moelleux comme un oreiller. On l'entend ronfler au fond du sac.",
-    "icone": { "forme": "pain-de-route", "couleurs": ["#E2C89A"] },
+    "icone": { "forme": "pain-de-mie", "couleurs": ["#C99A54"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 219 }], "parCombat": 3 }
   },
   {
@@ -677,7 +677,7 @@
     "niveau": 160,
     "prix": 260,
     "texte": "Il a tout vu, tout connu, et il croustille encore.",
-    "icone": { "forme": "pain-de-route", "couleurs": ["#8C5A30"] },
+    "icone": { "forme": "pain-de-route", "couleurs": ["#8C5A30", "#A8432E"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 242 }], "parCombat": 3 }
   },
   {
@@ -687,7 +687,7 @@
     "niveau": 180,
     "prix": 310,
     "texte": "Une croûte comme un rempart, une mie comme un édredon.",
-    "icone": { "forme": "pain-de-route", "couleurs": ["#6E4526"] },
+    "icone": { "forme": "pain-forteresse", "couleurs": ["#B07A3C", "#C23A2A"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 278 }], "parCombat": 3 }
   },
   {
@@ -697,7 +697,7 @@
     "niveau": 200,
     "prix": 370,
     "texte": "Il en revient. Il ne s'est même pas émietté.",
-    "icone": { "forme": "pain-de-route", "couleurs": ["#E0B45A"] },
+    "icone": { "forme": "couronne", "couleurs": ["#E0B45A"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 314 }], "parCombat": 3 }
   },
   {
@@ -727,7 +727,7 @@
     "niveau": 40,
     "prix": 60,
     "texte": "Une soupe à l'oignon pour plusieurs. Ensemble, on pleure moins.",
-    "icone": { "forme": "soupe-bol", "couleurs": ["#C9A15A"] },
+    "icone": { "forme": "soupe-gratinee", "couleurs": ["#A8702E", "#8A4A34"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 336 }] }
   },
   {
@@ -737,7 +737,7 @@
     "niveau": 60,
     "prix": 105,
     "texte": "Une soupière, quatre cuillères, zéro dispute.",
-    "icone": { "forme": "soupe-bol", "couleurs": ["#8FAE5B"] },
+    "icone": { "forme": "soupiere", "couleurs": ["#8FAE5B", "#EDE3CC"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 449 }] }
   },
   {
@@ -747,7 +747,7 @@
     "niveau": 80,
     "prix": 155,
     "texte": "Si doux qu'on le mange avec des gants.",
-    "icone": { "forme": "soupe-bol", "couleurs": ["#E0C79A"] },
+    "icone": { "forme": "soupe-veloute", "couleurs": ["#E0863A", "#7A3F66"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 551 }] }
   },
   {
@@ -757,7 +757,7 @@
     "niveau": 100,
     "prix": 210,
     "texte": "On en ressort plus savant, et un peu plus propre.",
-    "icone": { "forme": "soupe-bol", "couleurs": ["#B58A4A"] },
+    "icone": { "forme": "soupe-tasse", "couleurs": ["#B58A4A", "#5E86A8"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 647 }] }
   },
   {
@@ -767,7 +767,7 @@
     "niveau": 125,
     "prix": 300,
     "texte": "C'est écrit dessus, alors on obéit.",
-    "icone": { "forme": "soupe-bol", "couleurs": ["#A8622E"] },
+    "icone": { "forme": "soupe-tasse", "couleurs": ["#A8622E", "#F0E6D2"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 825 }] }
   },
   {
@@ -777,7 +777,7 @@
     "niveau": 150,
     "prix": 390,
     "texte": "On retire le caillou avant de servir. Et on le garde.",
-    "icone": { "forme": "soupe-bol", "couleurs": ["#9FB8B0"] },
+    "icone": { "forme": "soupe-caillou", "couleurs": ["#8FB86A", "#4A6A9A"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 963 }] }
   },
   {
@@ -787,7 +787,7 @@
     "niveau": 175,
     "prix": 500,
     "texte": "La soupe de ceux qui ont gagné. Elle se mange avec un grand sourire.",
-    "icone": { "forme": "soupe-bol", "couleurs": ["#C8583C"] },
+    "icone": { "forme": "soupe-poisson", "couleurs": ["#C8583C", "#F0DDB8"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 1102 }] }
   },
   {
@@ -797,7 +797,7 @@
     "niveau": 195,
     "prix": 600,
     "texte": "Il n'y a rien au-dessus. À part une deuxième assiette.",
-    "icone": { "forme": "soupe-bol", "couleurs": ["#F4EAD6"] },
+    "icone": { "forme": "creme-bol", "couleurs": ["#FBF3E0", "#C23A2A"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 1248 }] }
   },
   {
@@ -817,7 +817,7 @@
     "niveau": 25,
     "prix": 70,
     "texte": "Pile, on en reprend. Face, on en reprend.",
-    "icone": { "forme": "tarte", "couleurs": ["#E8C76A"] },
+    "icone": { "forme": "quiche", "couleurs": ["#D8705C"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "levure", "valeur": 5, "minutes": 12 }] }
   },
   {
@@ -847,7 +847,7 @@
     "niveau": 85,
     "prix": 340,
     "texte": "Toute la haute société d'Orvane, sous une croûte dorée.",
-    "icone": { "forme": "tarte", "couleurs": ["#E0A648"] },
+    "icone": { "forme": "gratin", "couleurs": ["#F0BC48", "#4E8A6A"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "levure", "valeur": 10, "minutes": 12 }] }
   },
   {
@@ -867,7 +867,7 @@
     "niveau": 140,
     "prix": 700,
     "texte": "Tout glisse sur sa croûte, les coups comme les compliments.",
-    "icone": { "forme": "tarte", "couleurs": ["#B9783C"] },
+    "icone": { "forme": "tourte", "couleurs": ["#B9783C"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "conservation", "valeur": 4, "minutes": 12 }] }
   },
   {
@@ -907,7 +907,7 @@
     "niveau": 30,
     "prix": 175,
     "texte": "Une pincée, entre deux doigts. Ça chauffe, et ça se voit.",
-    "icone": { "forme": "epices", "couleurs": ["#C8402E"] },
+    "icone": { "forme": "epices-pincee", "couleurs": ["#C8402E"] },
     "epice": { "carac": "F", "valeur": 2, "niveauEpice": 1 }
   },
   {
@@ -917,7 +917,7 @@
     "niveau": 80,
     "prix": 620,
     "texte": "Une cuillère bien rase. Ça chauffe, et ça se voit.",
-    "icone": { "forme": "epices", "couleurs": ["#C8402E"] },
+    "icone": { "forme": "epices-cuillere", "couleurs": ["#C8402E"] },
     "epice": { "carac": "F", "valeur": 6, "niveauEpice": 2 }
   },
   {
@@ -927,7 +927,7 @@
     "niveau": 140,
     "prix": 1410,
     "texte": "Une pleine louche : pas de demi-mesure. Ça chauffe, et ça se voit.",
-    "icone": { "forme": "epices", "couleurs": ["#C8402E"] },
+    "icone": { "forme": "epices-louche", "couleurs": ["#C8402E"] },
     "epice": { "carac": "F", "valeur": 12, "niveauEpice": 3 }
   },
   {
@@ -937,7 +937,7 @@
     "niveau": 30,
     "prix": 175,
     "texte": "Une pincée, entre deux doigts. Un goût de vague et d'audace.",
-    "icone": { "forme": "epices", "couleurs": ["#E4ECEE"] },
+    "icone": { "forme": "epices-pincee", "couleurs": ["#E4ECEE"] },
     "epice": { "carac": "E", "valeur": 2, "niveauEpice": 1 }
   },
   {
@@ -947,7 +947,7 @@
     "niveau": 80,
     "prix": 620,
     "texte": "Une cuillère bien rase. Un goût de vague et d'audace.",
-    "icone": { "forme": "epices", "couleurs": ["#E4ECEE"] },
+    "icone": { "forme": "epices-cuillere", "couleurs": ["#E4ECEE"] },
     "epice": { "carac": "E", "valeur": 6, "niveauEpice": 2 }
   },
   {
@@ -957,7 +957,7 @@
     "niveau": 140,
     "prix": 1410,
     "texte": "Une pleine louche : pas de demi-mesure. Un goût de vague et d'audace.",
-    "icone": { "forme": "epices", "couleurs": ["#E4ECEE"] },
+    "icone": { "forme": "epices-louche", "couleurs": ["#E4ECEE"] },
     "epice": { "carac": "E", "valeur": 12, "niveauEpice": 3 }
   },
   {
@@ -967,7 +967,7 @@
     "niveau": 30,
     "prix": 175,
     "texte": "Une pincée, entre deux doigts. Râpée sur un coin de table, elle sent la cave et la terre.",
-    "icone": { "forme": "epices", "couleurs": ["#8A5A34"] },
+    "icone": { "forme": "epices-pincee", "couleurs": ["#8A5A34"] },
     "epice": { "carac": "T", "valeur": 2, "niveauEpice": 1 }
   },
   {
@@ -977,7 +977,7 @@
     "niveau": 80,
     "prix": 620,
     "texte": "Une cuillère bien rase. Râpée sur un coin de table, elle sent la cave et la terre.",
-    "icone": { "forme": "epices", "couleurs": ["#8A5A34"] },
+    "icone": { "forme": "epices-cuillere", "couleurs": ["#8A5A34"] },
     "epice": { "carac": "T", "valeur": 6, "niveauEpice": 2 }
   },
   {
@@ -987,7 +987,7 @@
     "niveau": 140,
     "prix": 1410,
     "texte": "Une pleine louche : pas de demi-mesure. Râpée sur un coin de table, elle sent la cave et la terre.",
-    "icone": { "forme": "epices", "couleurs": ["#8A5A34"] },
+    "icone": { "forme": "epices-louche", "couleurs": ["#8A5A34"] },
     "epice": { "carac": "T", "valeur": 12, "niveauEpice": 3 }
   },
   {
@@ -997,7 +997,7 @@
     "niveau": 30,
     "prix": 175,
     "texte": "Une pincée, entre deux doigts. Un courant d'air dans la bouche.",
-    "icone": { "forme": "epices", "couleurs": ["#6FBF8B"] },
+    "icone": { "forme": "epices-pincee", "couleurs": ["#6FBF8B"] },
     "epice": { "carac": "S", "valeur": 2, "niveauEpice": 1 }
   },
   {
@@ -1007,7 +1007,7 @@
     "niveau": 80,
     "prix": 620,
     "texte": "Une cuillère bien rase. Un courant d'air dans la bouche.",
-    "icone": { "forme": "epices", "couleurs": ["#6FBF8B"] },
+    "icone": { "forme": "epices-cuillere", "couleurs": ["#6FBF8B"] },
     "epice": { "carac": "S", "valeur": 6, "niveauEpice": 2 }
   },
   {
@@ -1017,7 +1017,7 @@
     "niveau": 140,
     "prix": 1410,
     "texte": "Une pleine louche : pas de demi-mesure. Un courant d'air dans la bouche.",
-    "icone": { "forme": "epices", "couleurs": ["#6FBF8B"] },
+    "icone": { "forme": "epices-louche", "couleurs": ["#6FBF8B"] },
     "epice": { "carac": "S", "valeur": 12, "niveauEpice": 3 }
   },
   {
@@ -1027,7 +1027,7 @@
     "niveau": 30,
     "prix": 175,
     "texte": "Une pincée, entre deux doigts. Il réveille les endormis et les casseroles.",
-    "icone": { "forme": "epices", "couleurs": ["#D9B36A"] },
+    "icone": { "forme": "epices-pincee", "couleurs": ["#D9B36A"] },
     "epice": { "carac": "C", "valeur": 2, "niveauEpice": 1 }
   },
   {
@@ -1037,7 +1037,7 @@
     "niveau": 80,
     "prix": 620,
     "texte": "Une cuillère bien rase. Il réveille les endormis et les casseroles.",
-    "icone": { "forme": "epices", "couleurs": ["#D9B36A"] },
+    "icone": { "forme": "epices-cuillere", "couleurs": ["#D9B36A"] },
     "epice": { "carac": "C", "valeur": 6, "niveauEpice": 2 }
   },
   {
@@ -1047,7 +1047,7 @@
     "niveau": 140,
     "prix": 1410,
     "texte": "Une pleine louche : pas de demi-mesure. Il réveille les endormis et les casseroles.",
-    "icone": { "forme": "epices", "couleurs": ["#D9B36A"] },
+    "icone": { "forme": "epices-louche", "couleurs": ["#D9B36A"] },
     "epice": { "carac": "C", "valeur": 12, "niveauEpice": 3 }
   },
   {
@@ -1057,7 +1057,7 @@
     "niveau": 30,
     "prix": 175,
     "texte": "Une pincée, entre deux doigts. Il donne bonne mine à tout ce qu'il touche.",
-    "icone": { "forme": "epices", "couleurs": ["#C65A32"] },
+    "icone": { "forme": "epices-pincee", "couleurs": ["#C65A32"] },
     "epice": { "carac": "victuailles", "valeur": 10, "niveauEpice": 1 }
   },
   {
@@ -1067,7 +1067,7 @@
     "niveau": 80,
     "prix": 620,
     "texte": "Une cuillère bien rase. Il donne bonne mine à tout ce qu'il touche.",
-    "icone": { "forme": "epices", "couleurs": ["#C65A32"] },
+    "icone": { "forme": "epices-cuillere", "couleurs": ["#C65A32"] },
     "epice": { "carac": "victuailles", "valeur": 30, "niveauEpice": 2 }
   },
   {
@@ -1077,7 +1077,7 @@
     "niveau": 140,
     "prix": 1410,
     "texte": "Une pleine louche : pas de demi-mesure. Il donne bonne mine à tout ce qu'il touche.",
-    "icone": { "forme": "epices", "couleurs": ["#C65A32"] },
+    "icone": { "forme": "epices-louche", "couleurs": ["#C65A32"] },
     "epice": { "carac": "victuailles", "valeur": 60, "niveauEpice": 3 }
   },
   {
@@ -1087,7 +1087,7 @@
     "niveau": 30,
     "prix": 175,
     "texte": "Une pincée, entre deux doigts. Une étoile par grain : ça fait tout monter.",
-    "icone": { "forme": "epices", "couleurs": ["#7A4A2E"] },
+    "icone": { "forme": "epices-pincee", "couleurs": ["#7A4A2E"] },
     "epice": { "carac": "levure", "valeur": 1, "niveauEpice": 1 }
   },
   {
@@ -1097,7 +1097,7 @@
     "niveau": 80,
     "prix": 620,
     "texte": "Une cuillère bien rase. Une étoile par grain : ça fait tout monter.",
-    "icone": { "forme": "epices", "couleurs": ["#7A4A2E"] },
+    "icone": { "forme": "epices-cuillere", "couleurs": ["#7A4A2E"] },
     "epice": { "carac": "levure", "valeur": 3, "niveauEpice": 2 }
   },
   {
@@ -1107,7 +1107,7 @@
     "niveau": 140,
     "prix": 1410,
     "texte": "Une pleine louche : pas de demi-mesure. Une étoile par grain : ça fait tout monter.",
-    "icone": { "forme": "epices", "couleurs": ["#7A4A2E"] },
+    "icone": { "forme": "epices-louche", "couleurs": ["#7A4A2E"] },
     "epice": { "carac": "levure", "valeur": 6, "niveauEpice": 3 }
   },
   {
@@ -1117,7 +1117,7 @@
     "niveau": 30,
     "prix": 260,
     "texte": "Une pincée, entre deux doigts. Trois brins, un geste sûr, et le plat se souvient de toi.",
-    "icone": { "forme": "epices", "couleurs": ["#E0702E"] },
+    "icone": { "forme": "epices-pincee", "couleurs": ["#E0702E"] },
     "epice": { "carac": "coupDeMaitre", "valeur": 1, "niveauEpice": 1 }
   },
   {
@@ -1127,7 +1127,7 @@
     "niveau": 80,
     "prix": 920,
     "texte": "Une cuillère bien rase. Trois brins, un geste sûr, et le plat se souvient de toi.",
-    "icone": { "forme": "epices", "couleurs": ["#E0702E"] },
+    "icone": { "forme": "epices-cuillere", "couleurs": ["#E0702E"] },
     "epice": { "carac": "coupDeMaitre", "valeur": 1, "niveauEpice": 2 }
   },
   {
@@ -1137,7 +1137,7 @@
     "niveau": 140,
     "prix": 2100,
     "texte": "Une pleine louche : pas de demi-mesure. Trois brins, un geste sûr, et le plat se souvient de toi.",
-    "icone": { "forme": "epices", "couleurs": ["#E0702E"] },
+    "icone": { "forme": "epices-louche", "couleurs": ["#E0702E"] },
     "epice": { "carac": "coupDeMaitre", "valeur": 2, "niveauEpice": 3 }
   },
   {
@@ -1147,7 +1147,7 @@
     "niveau": 30,
     "prix": 175,
     "texte": "Une pincée, entre deux doigts. Elle monte au nez : on part avant les autres.",
-    "icone": { "forme": "epices", "couleurs": ["#D8B02E"] },
+    "icone": { "forme": "epices-pincee", "couleurs": ["#D8B02E"] },
     "epice": { "carac": "ouverture", "valeur": 10, "niveauEpice": 1 }
   },
   {
@@ -1157,7 +1157,7 @@
     "niveau": 80,
     "prix": 620,
     "texte": "Une cuillère bien rase. Elle monte au nez : on part avant les autres.",
-    "icone": { "forme": "epices", "couleurs": ["#D8B02E"] },
+    "icone": { "forme": "epices-cuillere", "couleurs": ["#D8B02E"] },
     "epice": { "carac": "ouverture", "valeur": 30, "niveauEpice": 2 }
   },
   {
@@ -1167,7 +1167,7 @@
     "niveau": 140,
     "prix": 1410,
     "texte": "Une pleine louche : pas de demi-mesure. Elle monte au nez : on part avant les autres.",
-    "icone": { "forme": "epices", "couleurs": ["#D8B02E"] },
+    "icone": { "forme": "epices-louche", "couleurs": ["#D8B02E"] },
     "epice": { "carac": "ouverture", "valeur": 60, "niveauEpice": 3 }
   },
   {
@@ -1177,7 +1177,7 @@
     "niveau": 30,
     "prix": 175,
     "texte": "Une pincée, entre deux doigts. Il pousse serré, et personne ne passe.",
-    "icone": { "forme": "epices", "couleurs": ["#5E7F6A"] },
+    "icone": { "forme": "epices-pincee", "couleurs": ["#5E7F6A"] },
     "epice": { "carac": "rideau", "valeur": 1, "niveauEpice": 1 }
   },
   {
@@ -1187,7 +1187,7 @@
     "niveau": 80,
     "prix": 620,
     "texte": "Une cuillère bien rase. Il pousse serré, et personne ne passe.",
-    "icone": { "forme": "epices", "couleurs": ["#5E7F6A"] },
+    "icone": { "forme": "epices-cuillere", "couleurs": ["#5E7F6A"] },
     "epice": { "carac": "rideau", "valeur": 2, "niveauEpice": 2 }
   },
   {
@@ -1197,7 +1197,7 @@
     "niveau": 140,
     "prix": 1410,
     "texte": "Une pleine louche : pas de demi-mesure. Il pousse serré, et personne ne passe.",
-    "icone": { "forme": "epices", "couleurs": ["#5E7F6A"] },
+    "icone": { "forme": "epices-louche", "couleurs": ["#5E7F6A"] },
     "epice": { "carac": "rideau", "valeur": 4, "niveauEpice": 3 }
   },
   {
@@ -1207,7 +1207,7 @@
     "niveau": 30,
     "prix": 175,
     "texte": "Une pincée, entre deux doigts. Les moustiques et les ennuis passent au large.",
-    "icone": { "forme": "epices", "couleurs": ["#C9D25A"] },
+    "icone": { "forme": "epices-pincee", "couleurs": ["#C9D25A"] },
     "epice": { "carac": "fauxFuyant", "valeur": 1, "niveauEpice": 1 }
   },
   {
@@ -1217,7 +1217,7 @@
     "niveau": 80,
     "prix": 620,
     "texte": "Une cuillère bien rase. Les moustiques et les ennuis passent au large.",
-    "icone": { "forme": "epices", "couleurs": ["#C9D25A"] },
+    "icone": { "forme": "epices-cuillere", "couleurs": ["#C9D25A"] },
     "epice": { "carac": "fauxFuyant", "valeur": 2, "niveauEpice": 2 }
   },
   {
@@ -1227,7 +1227,7 @@
     "niveau": 140,
     "prix": 1410,
     "texte": "Une pleine louche : pas de demi-mesure. Les moustiques et les ennuis passent au large.",
-    "icone": { "forme": "epices", "couleurs": ["#C9D25A"] },
+    "icone": { "forme": "epices-louche", "couleurs": ["#C9D25A"] },
     "epice": { "carac": "fauxFuyant", "valeur": 4, "niveauEpice": 3 }
   },
   {
@@ -1237,7 +1237,7 @@
     "niveau": 30,
     "prix": 175,
     "texte": "Une pincée, entre deux doigts. Un petit goût de grand-mère qui remet debout.",
-    "icone": { "forme": "epices", "couleurs": ["#A85F33"] },
+    "icone": { "forme": "epices-pincee", "couleurs": ["#A85F33"] },
     "epice": { "carac": "remontant", "valeur": 1, "niveauEpice": 1 }
   },
   {
@@ -1247,7 +1247,7 @@
     "niveau": 80,
     "prix": 620,
     "texte": "Une cuillère bien rase. Un petit goût de grand-mère qui remet debout.",
-    "icone": { "forme": "epices", "couleurs": ["#A85F33"] },
+    "icone": { "forme": "epices-cuillere", "couleurs": ["#A85F33"] },
     "epice": { "carac": "remontant", "valeur": 3, "niveauEpice": 2 }
   },
   {
@@ -1257,7 +1257,7 @@
     "niveau": 140,
     "prix": 1410,
     "texte": "Une pleine louche : pas de demi-mesure. Un petit goût de grand-mère qui remet debout.",
-    "icone": { "forme": "epices", "couleurs": ["#A85F33"] },
+    "icone": { "forme": "epices-louche", "couleurs": ["#A85F33"] },
     "epice": { "carac": "remontant", "valeur": 6, "niveauEpice": 3 }
   },
   {
@@ -1267,7 +1267,7 @@
     "niveau": 30,
     "prix": 175,
     "texte": "Une pincée, entre deux doigts. Elle rend sage, à petites doses.",
-    "icone": { "forme": "epices", "couleurs": ["#8FA58A"] },
+    "icone": { "forme": "epices-pincee", "couleurs": ["#8FA58A"] },
     "epice": { "carac": "savoirFaire", "valeur": 1, "niveauEpice": 1 }
   },
   {
@@ -1277,7 +1277,7 @@
     "niveau": 80,
     "prix": 620,
     "texte": "Une cuillère bien rase. Elle rend sage, à petites doses.",
-    "icone": { "forme": "epices", "couleurs": ["#8FA58A"] },
+    "icone": { "forme": "epices-cuillere", "couleurs": ["#8FA58A"] },
     "epice": { "carac": "savoirFaire", "valeur": 4, "niveauEpice": 2 }
   },
   {
@@ -1287,7 +1287,7 @@
     "niveau": 140,
     "prix": 1410,
     "texte": "Une pleine louche : pas de demi-mesure. Elle rend sage, à petites doses.",
-    "icone": { "forme": "epices", "couleurs": ["#8FA58A"] },
+    "icone": { "forme": "epices-louche", "couleurs": ["#8FA58A"] },
     "epice": { "carac": "savoirFaire", "valeur": 8, "niveauEpice": 3 }
   },
   {
@@ -1297,7 +1297,7 @@
     "niveau": 30,
     "prix": 175,
     "texte": "Une pincée, entre deux doigts. Quatre pour le prix de trois. On a recompté.",
-    "icone": { "forme": "epices", "couleurs": ["#8C5A3A"] },
+    "icone": { "forme": "epices-pincee", "couleurs": ["#8C5A3A"] },
     "epice": { "carac": "ristourne", "valeur": 1, "niveauEpice": 1 }
   },
   {
@@ -1307,7 +1307,7 @@
     "niveau": 80,
     "prix": 620,
     "texte": "Une cuillère bien rase. Quatre pour le prix de trois. On a recompté.",
-    "icone": { "forme": "epices", "couleurs": ["#8C5A3A"] },
+    "icone": { "forme": "epices-cuillere", "couleurs": ["#8C5A3A"] },
     "epice": { "carac": "ristourne", "valeur": 4, "niveauEpice": 2 }
   },
   {
@@ -1317,7 +1317,7 @@
     "niveau": 140,
     "prix": 1410,
     "texte": "Une pleine louche : pas de demi-mesure. Quatre pour le prix de trois. On a recompté.",
-    "icone": { "forme": "epices", "couleurs": ["#8C5A3A"] },
+    "icone": { "forme": "epices-louche", "couleurs": ["#8C5A3A"] },
     "epice": { "carac": "ristourne", "valeur": 8, "niveauEpice": 3 }
   },
   {
@@ -1327,7 +1327,7 @@
     "niveau": 30,
     "prix": 175,
     "texte": "Une pincée, entre deux doigts. Fraîche comme un seau d'eau : la Flambée s'y refroidit.",
-    "icone": { "forme": "epices", "couleurs": ["#7FB04A"] },
+    "icone": { "forme": "epices-pincee", "couleurs": ["#7FB04A"] },
     "epice": { "carac": "conservationF", "valeur": 1, "niveauEpice": 1 }
   },
   {
@@ -1337,7 +1337,7 @@
     "niveau": 80,
     "prix": 620,
     "texte": "Une cuillère bien rase. Fraîche comme un seau d'eau : la Flambée s'y refroidit.",
-    "icone": { "forme": "epices", "couleurs": ["#7FB04A"] },
+    "icone": { "forme": "epices-cuillere", "couleurs": ["#7FB04A"] },
     "epice": { "carac": "conservationF", "valeur": 2, "niveauEpice": 2 }
   },
   {
@@ -1347,7 +1347,7 @@
     "niveau": 140,
     "prix": 1410,
     "texte": "Une pleine louche : pas de demi-mesure. Fraîche comme un seau d'eau : la Flambée s'y refroidit.",
-    "icone": { "forme": "epices", "couleurs": ["#7FB04A"] },
+    "icone": { "forme": "epices-louche", "couleurs": ["#7FB04A"] },
     "epice": { "carac": "conservationF", "valeur": 4, "niveauEpice": 3 }
   },
   {
@@ -1357,7 +1357,7 @@
     "niveau": 30,
     "prix": 175,
     "texte": "Une pincée, entre deux doigts. Sec et sévère : l'Eaudace glisse dessus.",
-    "icone": { "forme": "epices", "couleurs": ["#3A3532"] },
+    "icone": { "forme": "epices-pincee", "couleurs": ["#3A3532"] },
     "epice": { "carac": "conservationE", "valeur": 1, "niveauEpice": 1 }
   },
   {
@@ -1367,7 +1367,7 @@
     "niveau": 80,
     "prix": 620,
     "texte": "Une cuillère bien rase. Sec et sévère : l'Eaudace glisse dessus.",
-    "icone": { "forme": "epices", "couleurs": ["#3A3532"] },
+    "icone": { "forme": "epices-cuillere", "couleurs": ["#3A3532"] },
     "epice": { "carac": "conservationE", "valeur": 2, "niveauEpice": 2 }
   },
   {
@@ -1377,7 +1377,7 @@
     "niveau": 140,
     "prix": 1410,
     "texte": "Une pleine louche : pas de demi-mesure. Sec et sévère : l'Eaudace glisse dessus.",
-    "icone": { "forme": "epices", "couleurs": ["#3A3532"] },
+    "icone": { "forme": "epices-louche", "couleurs": ["#3A3532"] },
     "epice": { "carac": "conservationE", "valeur": 4, "niveauEpice": 3 }
   },
   {
@@ -1387,7 +1387,7 @@
     "niveau": 30,
     "prix": 175,
     "texte": "Une pincée, entre deux doigts. Un parfum de montagne : le Terroir n'y prend pas racine.",
-    "icone": { "forme": "epices", "couleurs": ["#46506E"] },
+    "icone": { "forme": "epices-pincee", "couleurs": ["#46506E"] },
     "epice": { "carac": "conservationT", "valeur": 1, "niveauEpice": 1 }
   },
   {
@@ -1397,7 +1397,7 @@
     "niveau": 80,
     "prix": 620,
     "texte": "Une cuillère bien rase. Un parfum de montagne : le Terroir n'y prend pas racine.",
-    "icone": { "forme": "epices", "couleurs": ["#46506E"] },
+    "icone": { "forme": "epices-cuillere", "couleurs": ["#46506E"] },
     "epice": { "carac": "conservationT", "valeur": 2, "niveauEpice": 2 }
   },
   {
@@ -1407,7 +1407,7 @@
     "niveau": 140,
     "prix": 1410,
     "texte": "Une pleine louche : pas de demi-mesure. Un parfum de montagne : le Terroir n'y prend pas racine.",
-    "icone": { "forme": "epices", "couleurs": ["#46506E"] },
+    "icone": { "forme": "epices-louche", "couleurs": ["#46506E"] },
     "epice": { "carac": "conservationT", "valeur": 4, "niveauEpice": 3 }
   },
   {
@@ -1417,7 +1417,7 @@
     "niveau": 30,
     "prix": 175,
     "texte": "Une pincée, entre deux doigts. Bien planté : il ne bouge pas quand ça souffle.",
-    "icone": { "forme": "epices", "couleurs": ["#B7CF8A"] },
+    "icone": { "forme": "epices-pincee", "couleurs": ["#B7CF8A"] },
     "epice": { "carac": "conservationS", "valeur": 1, "niveauEpice": 1 }
   },
   {
@@ -1427,7 +1427,7 @@
     "niveau": 80,
     "prix": 620,
     "texte": "Une cuillère bien rase. Bien planté : il ne bouge pas quand ça souffle.",
-    "icone": { "forme": "epices", "couleurs": ["#B7CF8A"] },
+    "icone": { "forme": "epices-cuillere", "couleurs": ["#B7CF8A"] },
     "epice": { "carac": "conservationS", "valeur": 2, "niveauEpice": 2 }
   },
   {
@@ -1437,7 +1437,7 @@
     "niveau": 140,
     "prix": 1410,
     "texte": "Une pleine louche : pas de demi-mesure. Bien planté : il ne bouge pas quand ça souffle.",
-    "icone": { "forme": "epices", "couleurs": ["#B7CF8A"] },
+    "icone": { "forme": "epices-louche", "couleurs": ["#B7CF8A"] },
     "epice": { "carac": "conservationS", "valeur": 4, "niveauEpice": 3 }
   },
   {
@@ -1447,7 +1447,7 @@
     "niveau": 30,
     "prix": 175,
     "texte": "Une pincée, entre deux doigts. Un clou bien planté, et la foudre passe par la terre.",
-    "icone": { "forme": "epices", "couleurs": ["#5A3A28"] },
+    "icone": { "forme": "epices-pincee", "couleurs": ["#5A3A28"] },
     "epice": { "carac": "conservationC", "valeur": 1, "niveauEpice": 1 }
   },
   {
@@ -1457,7 +1457,7 @@
     "niveau": 80,
     "prix": 620,
     "texte": "Une cuillère bien rase. Un clou bien planté, et la foudre passe par la terre.",
-    "icone": { "forme": "epices", "couleurs": ["#5A3A28"] },
+    "icone": { "forme": "epices-cuillere", "couleurs": ["#5A3A28"] },
     "epice": { "carac": "conservationC", "valeur": 2, "niveauEpice": 2 }
   },
   {
@@ -1467,7 +1467,7 @@
     "niveau": 140,
     "prix": 1410,
     "texte": "Une pleine louche : pas de demi-mesure. Un clou bien planté, et la foudre passe par la terre.",
-    "icone": { "forme": "epices", "couleurs": ["#5A3A28"] },
+    "icone": { "forme": "epices-louche", "couleurs": ["#5A3A28"] },
     "epice": { "carac": "conservationC", "valeur": 4, "niveauEpice": 3 }
   },
   {

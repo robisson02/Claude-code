@@ -321,7 +321,7 @@
     "type": "quete",
     "niveau": 131,
     "prix": 0,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#E8A01E", "#FFF3C4"] }
+    "icone": { "forme": "goutte", "couleurs": ["#E8A01E", "#FFF3C4"] }
   },
   {
     "id": "pan-bagnard",
@@ -330,7 +330,7 @@
     "type": "consommable",
     "niveau": 130,
     "prix": 190,
-    "icone": { "forme": "pain-de-route", "couleurs": ["#B9371B", "#F3E0BE"] },
+    "icone": { "forme": "pain-fourre", "couleurs": ["#D8402E"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 204 }], "parCombat": 3 }
   },
   {
@@ -340,7 +340,7 @@
     "type": "consommable",
     "niveau": 132,
     "prix": 320,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#B9371B", "#4C6A36"] },
+    "icone": { "forme": "soupe-epicee", "couleurs": ["#A8321E", "#5E8040"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 841 }] }
   },
   {
@@ -350,7 +350,7 @@
     "type": "consommable",
     "niveau": 134,
     "prix": 660,
-    "icone": { "forme": "tarte", "couleurs": ["#B9371B", "#F3E0BE"] },
+    "icone": { "forme": "riz", "couleurs": ["#C23A26", "#4C7A46"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "levure", "valeur": 15, "minutes": 12 }] }
   },
   {

@@ -36,9 +36,9 @@ def mie_raille():
     return s
 
 
-def une_baguette(l):
+def une_baguette(l, c1="#D08434", c2="#F6D49A"):
     """La baguette de devant, sur une image qui en croise deux."""
-    im = prendre("i:baguette", large=l, c1="#D08434", c2="#F6D49A"); a = np.asarray(im).copy(); h, w = a.shape[:2]; y, x = np.mgrid[0:h, 0:w]; r = w * .125; A, B = np.array([.115 * w, h - .115 * w]), np.array([.885 * w, .115 * w])
+    im = prendre("i:baguette", large=l, c1=c1, c2=c2); a = np.asarray(im).copy(); h, w = a.shape[:2]; y, x = np.mgrid[0:h, 0:w]; r = w * .125; A, B = np.array([.115 * w, h - .115 * w]), np.array([.885 * w, .115 * w])
     v = B - A; t = np.clip(((x - A[0]) * v[0] + (y - A[1]) * v[1]) / (v @ v), 0, 1); d = np.hypot(x - A[0] - t * v[0], y - A[1] - t * v[1]); a[..., 3] = np.minimum(a[..., 3], np.clip((r - d) * 90, 0, 255)); im = Image.fromarray(a, "RGBA"); return contourner(im.crop(im.getbbox()), 4, "#4A230E")
 
 

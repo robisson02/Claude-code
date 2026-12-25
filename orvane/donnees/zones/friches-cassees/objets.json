@@ -329,7 +329,7 @@
     "type": "consommable",
     "niveau": 178,
     "prix": 310,
-    "icone": { "forme": "pain-de-route", "couleurs": ["#A65A35", "#F3E0BE"] },
+    "icone": { "forme": "pantoufle", "couleurs": ["#C98A44", "#F6E8C8"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 275 }], "parCombat": 3 }
   },
   {
@@ -339,7 +339,7 @@
     "type": "consommable",
     "niveau": 180,
     "prix": 520,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#8DB05A", "#A65A35"] },
+    "icone": { "forme": "soupe-veloute", "couleurs": ["#58AE46", "#5C5E66"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 1138 }] }
   },
   {
@@ -349,7 +349,7 @@
     "type": "consommable",
     "niveau": 182,
     "prix": 1070,
-    "icone": { "forme": "tarte", "couleurs": ["#A65A35", "#F3E0BE"] },
+    "icone": { "forme": "legumes-farcis", "couleurs": ["#D23A62", "#E8DCC4"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "coupDeMaitre", "valeur": 7, "minutes": 12 }] }
   },
   {

@@ -56,6 +56,12 @@ une carte ne charge que celles des siennes. Pour en ajouter une : la recette, l'
 `monstres/<commis>.png`. Planches : `sorts-famille`, `commis`, `portraits-1` et `portraits-2`. Les icônes de sort des métiers qui se lisaient mal sont refaites dans
 `_sorts.py` (planche `sorts-<classe>`).
 
+**Les plats.** Les pains, les soupes, les plats et les trois doses d'épices sont dans `_plats.py`, qui se lance tout seul (`_plats.py [forme…] [--vue planche.png]`) et
+écrit dans `icones/` et `icones-hd/` ; planche `icones-plats`. La vaisselle est tournée comme au tour de potier (`Recipient`), le reste vient des icônes déjà peintes.
+Le rouge pur devient ce qui se mange (croûte, soupe, confiture), le bleu pur ce qui le porte (bol, assiette, ruban, manche) ; `fige()` protège les autres couleurs de la
+teinture. Quel plat montre quoi : `outils/montage/plats.ts` pour les pays, `donnees/communs/objets.json` pour les plats communs. Une forme nouvelle s'ajoute aussi à
+`ICONES` (`outils/lib/catalogue.ts`) et à la liste de `docs/CASTING.md`.
+
 `sculpter.py` fait ce que la composition ne sait pas faire (une saucière, une théière) : des volumes décrits par leur distance, éclairés
 comme le reste. `betes.py` tire les bêtes de l'Éleveur de bêtes déjà peintes, à d'autres couleurs.
 

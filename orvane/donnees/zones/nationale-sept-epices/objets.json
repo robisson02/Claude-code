@@ -321,7 +321,7 @@
     "type": "quete",
     "niveau": 109,
     "prix": 0,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#F4F1EA", "#E3C27A"] }
+    "icone": { "forme": "assiette", "couleurs": ["#F4F1EA", "#E3C27A"] }
   },
   {
     "id": "enjoliveur-du-tacot",
@@ -348,7 +348,7 @@
     "type": "consommable",
     "niveau": 106,
     "prix": 140,
-    "icone": { "forme": "pain-de-route", "couleurs": ["#F2B134", "#F3E0BE"] },
+    "icone": { "forme": "pain-roue", "couleurs": ["#9A5A2A"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 169 }], "parCombat": 3 }
   },
   {
@@ -358,7 +358,7 @@
     "type": "consommable",
     "niveau": 108,
     "prix": 240,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#F2B134", "#F3E0BE"] },
+    "icone": { "forme": "soupe-epicee", "couleurs": ["#E2912E", "#F0E6CE"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 706 }] }
   },
   {
@@ -368,7 +368,7 @@
     "type": "consommable",
     "niveau": 110,
     "prix": 490,
-    "icone": { "forme": "tarte", "couleurs": ["#F2B134", "#F3E0BE"] },
+    "icone": { "forme": "marmite", "couleurs": ["#B4302A", "#DDA43A"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "degatsPct", "valeur": 5, "minutes": 12 }] }
   },
   {

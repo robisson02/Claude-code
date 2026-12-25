@@ -13,6 +13,7 @@ import { ajouterObjet, idMonstre, idObjet, idQuete, lireQuantite, type Atelier }
 import { parmi } from './carnet';
 import { feveDe } from './feves';
 import type { FicheNouveau, FicheObjet, FichePanoplie, FichePiece, Profil } from './fiche';
+import { DESSINS_DES_PLATS } from './plats';
 
 const ELEMENTS: readonly Element[] = ['F', 'E', 'T', 'S', 'C'];
 export const RARES: readonly CaracObjet[] = ['cm', 'pas', 'rayon', 'commis'];
@@ -338,7 +339,7 @@ export function monterNouveau(a: Atelier, f: FicheNouveau, champ: string, rangs:
       else effet = { type: 'bonus', carac: p.carac, valeur: f.valeur ?? Math.max(1, Math.round(p.valeur(niveau))), minutes: 12 };
     }
     ajouterObjet(a, {
-      ...base, type: 'consommable', niveau, prix: f.prix ?? prix(niveau, genre === 'pain' ? 0.6 : genre === 'soupe' ? 1 : 2), icone: (i => (f.icone ? i : { ...i, couleurs: aTable(i.couleurs, genre) }))(icone(genre === 'pain' ? 'pain-de-route' : genre === 'soupe' ? 'soupe-bol' : 'tarte')),
+      ...base, type: 'consommable', niveau, prix: f.prix ?? prix(niveau, genre === 'pain' ? 0.6 : genre === 'soupe' ? 1 : 2), icone: f.icone || !DESSINS_DES_PLATS[id] ? (i => (f.icone ? i : { ...i, couleurs: aTable(i.couleurs, genre) }))(icone(genre === 'pain' ? 'pain-de-route' : genre === 'soupe' ? 'soupe-bol' : 'tarte')) : lireIcone(a, DESSINS_DES_PLATS[id], champ, []),
       consommable: genre === 'pain' ? { usage: 'les-deux', effets: [effet], parCombat: 3 } : { usage: 'hors-combat', effets: [effet] }
     }, champ);
     semer(a, f.sur, id, `${champ}.sur`, 8);

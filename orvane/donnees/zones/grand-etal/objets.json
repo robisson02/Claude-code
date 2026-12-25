@@ -260,7 +260,7 @@
     "type": "consommable",
     "niveau": 1,
     "prix": 2,
-    "icone": { "forme": "pain-de-route", "couleurs": ["#D9483B", "#E8D3A8"] },
+    "icone": { "forme": "pain-rond", "couleurs": ["#CF8D3E"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 12 }], "parCombat": 3 }
   },
   {
@@ -270,7 +270,7 @@
     "type": "consommable",
     "niveau": 13,
     "prix": 18,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#D9483B", "#E8D3A8"] },
+    "icone": { "forme": "soupe-veloute", "couleurs": ["#7F9E3C", "#E8D3A8"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 142 }] }
   },
   {
@@ -280,7 +280,7 @@
     "type": "consommable",
     "niveau": 15,
     "prix": 40,
-    "icone": { "forme": "tarte", "couleurs": ["#D9483B", "#E8D3A8"] },
+    "icone": { "forme": "tourte", "couleurs": ["#C47A34"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "coupDeMaitre", "valeur": 3, "minutes": 12 }] }
   },
   {
@@ -603,7 +603,7 @@
     "type": "quete",
     "niveau": 12,
     "prix": 0,
-    "icone": { "forme": "pain-rond", "couleurs": ["#D9483B", "#E8D3A8"] }
+    "icone": { "forme": "miche", "couleurs": ["#D9A24A"] }
   },
   {
     "id": "oreiller-tiede",
@@ -621,7 +621,7 @@
     "type": "quete",
     "niveau": 150,
     "prix": 0,
-    "icone": { "forme": "pain-rond", "couleurs": ["#C98A3E", "#A8332A"] }
+    "icone": { "forme": "miche", "couleurs": ["#C98A3E"] }
   },
   {
     "id": "beret-beurre-sucre",
@@ -1093,7 +1093,7 @@
     "type": "quete",
     "niveau": 12,
     "prix": 0,
-    "icone": { "forme": "biscuit", "couleurs": ["#F6E7C8", "#E4C79A"] }
+    "icone": { "forme": "tranche", "couleurs": ["#C98A3E"] }
   },
   {
     "id": "pied-de-table",
@@ -1329,7 +1329,7 @@
     "type": "quete",
     "niveau": 12,
     "prix": 0,
-    "icone": { "forme": "pain-rond", "couleurs": ["#E9C792", "#B5654A"] }
+    "icone": { "forme": "tartine", "couleurs": ["#C8402E"] }
   },
   {
     "id": "fin-de-rechange",
@@ -1583,7 +1583,7 @@
     "type": "quete",
     "niveau": 150,
     "prix": 0,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#F4F1EA", "#7A8FA6"] }
+    "icone": { "forme": "assiette", "couleurs": ["#F4F1EA", "#7A8FA6"] }
   },
   {
     "id": "casquette-de-quatre-quarts",
@@ -2019,7 +2019,7 @@
     "type": "quete",
     "niveau": 12,
     "prix": 0,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#F4F1EA", "#EFA24C"] }
+    "icone": { "forme": "assiette", "couleurs": ["#F4F1EA", "#EFA24C"] }
   },
   {
     "id": "panier-encore-chaud",

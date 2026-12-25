@@ -54,7 +54,7 @@
     "type": "quete",
     "niveau": 72,
     "prix": 0,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#F7F1E0", "#3C64B0"] }
+    "icone": { "forme": "bol-breton", "couleurs": ["#6A3E22", "#3C64B0"] }
   },
   {
     "id": "biscuit-a-tremper",
@@ -90,7 +90,7 @@
     "type": "consommable",
     "niveau": 32,
     "prix": 30,
-    "icone": { "forme": "pain-de-route", "couleurs": ["#7A4A2B", "#E3B45C"] },
+    "icone": { "forme": "triangles", "couleurs": ["#E89A8E", "#8FB6C8"] },
     "consommable": { "usage": "les-deux", "effets": [{ "type": "soin", "valeur": 69 }], "parCombat": 3 }
   },
   {
@@ -100,7 +100,7 @@
     "type": "consommable",
     "niveau": 34,
     "prix": 50,
-    "icone": { "forme": "soupe-bol", "couleurs": ["#7A4A2B", "#E3B45C"] },
+    "icone": { "forme": "soupe-tasse", "couleurs": ["#A8622E", "#D9C6E0"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "soin", "valeur": 298 }] }
   },
   {
@@ -110,7 +110,7 @@
     "type": "consommable",
     "niveau": 72,
     "prix": 270,
-    "icone": { "forme": "tarte", "couleurs": ["#7A4A2B", "#E3B45C"] },
+    "icone": { "forme": "coupe-crevettes", "couleurs": ["#F08A72", "#B9D6E0"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "ouverture", "valeur": 45, "minutes": 12 }] }
   },
   {
@@ -120,7 +120,7 @@
     "type": "consommable",
     "niveau": 116,
     "prix": 530,
-    "icone": { "forme": "tarte", "couleurs": ["#7A4A2B", "#E3B45C"] },
+    "icone": { "forme": "poisson-plat", "couleurs": ["#D9A24A", "#B4322A"] },
     "consommable": { "usage": "hors-combat", "effets": [{ "type": "bonus", "carac": "fauxFuyant", "valeur": 9, "minutes": 12 }] }
   },
   {

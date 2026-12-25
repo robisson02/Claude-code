@@ -116,4 +116,11 @@ Un pays en paix (`"paisible": true`, la Mer de Crème anglaise) n'a ni `monstres
 - Bois et pierre : buche, branche, ecorce, liege, resine, sel-cristal, sel-tas, craie, pierre, lingot, charbon, braise, gemme, glace, sable, argile
 - Enseignes : etiquette, ticket, carton, ressort, boulon, neon, cable, tole, film, bouchon, capsule, jeton, roue, puce, ampoule
 - À manger et à boire : fiole, soupe-bol, bouteille, tasse, gourde, pain-de-route, sandwich, conserve
+- Pains : miche, couronne, quignon, tranche, tartine, mouillettes, triangles, pantoufle, pains-jumeaux, pain-au-lait, pain-chocolat, pain-de-mie,
+  pain-epice, pain-forteresse, pain-fourre, pain-geant, pain-graines, pain-ile, pain-noix, pain-planche, pain-roue, pain-surprise
+- Soupes : soupe-veloute, soupe-gratinee, soupe-poisson, soupe-tasse, soupe-epicee, soupe-caillou, soupe-fruits, soupiere, marmite, bol-breton,
+  louche-pleine, goutte
+- Plats : assiette, cocotte, coquillages-plat, coupe-crevettes, couscous, croque, fondue, gratin, legumes-farcis, omelette, poisson-plat, quiche,
+  riz, steak, tourte, volaille
+- Doses d'épices : epices-pincee, epices-cuillere, epices-louche
 - Divers : cle, cle-croute, lettre, parchemin, livre, plan, clochette, panier, coffret, ficelle, tresse, tissu, poudre-etoile, cendre, encre
