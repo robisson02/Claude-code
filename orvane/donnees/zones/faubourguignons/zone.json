@@ -20,15 +20,78 @@
     },
     "flancs": "briques",
     "decors": [
-      { "id": "faubourguignons-mur-de-briques-et-de-brocs", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 1.2 },
-      { "id": "faubourguignons-futs-alors", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.5 },
-      { "id": "faubourguignons-thym-tamarre", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 2.1 },
-      { "id": "faubourguignons-pots-casses", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
-      { "id": "faubourguignons-bouche-d-egout", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
-      { "id": "faubourguignons-faitout-maison", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.6 },
-      { "id": "faubourguignons-lampa-daube", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 2 },
-      { "id": "faubourguignons-arriere-boutique", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.8 },
-      { "id": "faubourguignons-marmite-eternelle", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.2 }
+      {
+        "id": "faubourguignons-mur-de-briques-et-de-brocs",
+        "nom": "Mur de briques et de brocs",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.2
+      },
+      {
+        "id": "faubourguignons-futs-alors",
+        "nom": "Fûts alors !",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.5
+      },
+      {
+        "id": "faubourguignons-thym-tamarre",
+        "nom": "Thym-tamarre",
+        "densite": 0.5,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 2.1
+      },
+      {
+        "id": "faubourguignons-pots-casses",
+        "nom": "Pots cassés",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.4
+      },
+      {
+        "id": "faubourguignons-bouche-d-egout",
+        "nom": "Bouche d'égoût",
+        "densite": 0.5,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.4
+      },
+      {
+        "id": "faubourguignons-faitout-maison",
+        "nom": "Faitout-Maison",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2.6
+      },
+      {
+        "id": "faubourguignons-lampa-daube",
+        "nom": "Lampa-Daube",
+        "densite": 0.6,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2
+      },
+      {
+        "id": "faubourguignons-arriere-boutique",
+        "nom": "L'Arrière-Boutique du Docteur Rabais",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 2.8
+      },
+      {
+        "id": "faubourguignons-marmite-eternelle",
+        "nom": "La Marmite Éternelle",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 3.2
+      }
     ],
     "lumiere": { "jour": "#FFEBD2", "soir": "#FFC08A", "nuit": "#8C86C6" },
     "style": "ville",

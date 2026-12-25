@@ -8,12 +8,15 @@ import { defQuete } from '../../systeme/quetes';
 import type { CarteDef } from '../../types/contenu';
 import { aide } from '../base/bulles';
 import { bouton, boutonRond, jauge, pastille } from '../composants';
+import { message } from '../../noyau/bus';
+import { coordonnees, dansLaPhrase, pluriel } from '../../noyau/textes';
 import { h, mouvementReduit, remplacer } from '../dom';
 import { definirPanneau, ouvrirPanneau } from '../panneaux';
-import { fr, imageSol, niveauxDe, nomCarte, portrait, texteCoord, voirMonstre, voirObjet } from './monde/commun';
+import { fr, imageSol, niveauxDe, nomCarte, portrait, voirMonstre, voirObjet } from './monde/commun';
 import { lieuAu, pays, paysAu, placeDe, type Lieu, type Pays } from './monde/geographie';
 import { COTE, embrumer, MER, peindreMonde, solDe, U } from './monde/peinture';
 import { lieuDeQuete } from './monde/quete';
+import { villageDe } from '../../systeme/voyage';
 
 interface Vue { x: number; y: number; z: number }
 
@@ -150,12 +153,14 @@ definirPanneau<{ carte?: string; zone?: string }>({
       }
     }
     if (but && !Number.isNaN(but.x)) plan.append(h(`span.monde__but${ici && ici.x === but.x && ici.y === but.y ? '.monde__but--cote' : ''}`, { 'aria-hidden': 'true', ...place(but.x, but.y) }, iconeUi('menu-quetes', 30)));
+    const drapeau = compte && moi ? placeDe(liste, systeme.repere(compte) ?? '') : null;
+    if (drapeau && !Number.isNaN(drapeau.x)) plan.append(h('span.monde__but.monde__but--repere', { 'aria-hidden': 'true', ...place(drapeau.x, drapeau.y) }, iconeUi('ui-pas', 28)));
     if (ici && !Number.isNaN(ici.x)) plan.append(h('span.monde__toque', { 'aria-hidden': 'true', ...place(ici.x, ici.y) }));
     cadre.append(h('div.monde__outils', null,
       boutonRond('menu-plus', 'Zoomer', () => zoomer(1.45), { taille: 48 }), boutonRond('menu-moins', 'Dézoomer', () => zoomer(1 / 1.45), { taille: 48 }),
       ici ? boutonRond('menu-artisan', 'Me retrouver', () => { if (Number.isNaN(ici.x)) choisir(ici.pays, null); else aller(ici.x, ici.y, Math.max(vue.z, 56)); }, { taille: 48 }) : null,
       aide(h('ul.monde__legende', null,
-        h('li', null, h('span.monde__toque', null), 'toi'), h('li', null, iconeUi('menu-quetes', 24), 'ta quête suivie'), h('li', null, iconeUi('el-feu', 24), 'un Four banal allumé'),
+        h('li', null, h('span.monde__toque', null), 'toi'), h('li', null, iconeUi('menu-quetes', 24), 'ta quête suivie'), h('li', null, iconeUi('ui-pas', 24), 'ton repère : la boussole y mène'), h('li', null, iconeUi('el-feu', 24), 'un Four banal allumé'),
         h('li', null, iconeUi('menu-oeil', 24), 'un portrait : le boss du donjon'), h('li', null, iconeUi('menu-valider', 24), 'pays fleuri : libéré'), h('li', null, iconeUi('menu-verrou', 24), 'pays terne : tenu par une Enseigne')), 'Légende')));
 
     // --- La fiche du pays touché ------------------------------------------------------------------------------------------------
@@ -163,7 +168,7 @@ definirPanneau<{ carte?: string; zone?: string }>({
     function choisir(p: Pays, q: Lieu | null): void {
       fermer();
       cadre.querySelector(`[data-cle="${p.id}"]`)?.setAttribute('aria-current', 'true');
-      remplacer(fiche, ficheDuPays(p, q, { etat: etat(p), vues, fours, ici: ici?.pays === p, quete: but?.pays === p ? suivie?.nom ?? null : null }, fermer));
+      remplacer(fiche, ficheDuPays(p, q, { etat: etat(p), vues, fours, ici: ici?.pays === p, quete: but?.pays === p ? suivie?.nom ?? null : null }, fermer, c));
       fiche.hidden = false; fiche.scrollTop = 0; cadre.classList.add('monde--fiche');
       if (!p.bloc) return;
       grille.hidden = false; grille.style.setProperty('--x', String(3 * p.bloc[0])); grille.style.setProperty('--y', String(3 * p.bloc[1]));
@@ -193,23 +198,32 @@ function couper(entier: string): (string | HTMLElement)[] {
   return [mots.slice(0, k).join(' '), h('br'), mots.slice(k).join(' ')];
 }
 
-function ficheDuPays(p: Pays, q: Lieu | null, s: { etat: 'libre' | 'tenu' | 'inconnu'; vues: Set<string>; fours: Set<string>; ici: boolean; quete: string | null }, fermer: () => void): HTMLElement[] {
+function ficheDuPays(p: Pays, q: Lieu | null, s: { etat: 'libre' | 'tenu' | 'inconnu'; vues: Set<string>; fours: Set<string>; ici: boolean; quete: string | null }, fermer: () => void, panneau: { fermer(): void; rafraichir(): void }): HTMLElement[] {
   const z = D.existe('zone', p.id) ? D.zone(p.id) : null, compte = jeu.charge ? jeu.compte : null, cartes = z?.cartes ?? [], vues = cartes.filter(k => s.vues.has(k.id)).length, connue = q && s.vues.has(q.id);
   const tete = h('header.pays__tete', null, h('div', null, h('h3', null, fr(p.nom)), h('p', null, `${niveauxDe(p.niveaux).replace(/^./, m => m.toUpperCase())}${z?.sousTitre ? fr(`. ${z.sousTitre}`) : ''}`)), boutonRond('menu-fermer', 'Fermer la fiche', fermer, { taille: 44 }));
   const etats = h('p.pays__etats', null, s.etat === 'libre' ? pastille(enPaix(p.id) ? 'En paix' : 'Libéré', 'ok') : s.etat === 'tenu' ? pastille('Tenu par une Enseigne', 'non') : pastille('Jamais visité', 'nuit'), s.ici ? pastille('Tu es ici', 'or') : null, s.quete ? pastille(fr(`Quête : ${s.quete}`), 'or') : null);
-  const lieu = q ? h('p.pays__lieu', null, h('strong', null, connue ? nomCarte(q.id) : 'Une carte jamais vue'), ` ${texteCoord([q.x, q.y])}`, h('span', null, connue ? `${ROLES[q.role]}${aUnFour(q.id) ? (s.fours.has(q.id) ? ', four allumé' : ', four éteint') : ''}` : 'va y faire un tour pour savoir')) : null;
+  const lieu = q ? h('p.pays__lieu', null, h('strong', null, connue ? nomCarte(q.id) : 'Une carte jamais vue'), ` ${coordonnees([q.x, q.y])}`, h('span', null, connue ? `${ROLES[q.role]}${aUnFour(q.id) ? (s.fours.has(q.id) ? ', four allumé' : ', four éteint') : ''}` : 'va y faire un tour pour savoir')) : null;
   if (!z || !compte) return [tete, etats, ...(lieu ? [lieu] : [])];
   const four = [q?.id, ...cartes.map(k => k.id)].find(k => k && s.fours.has(k)), monstres = [...z.monstres, ...z.rares];
   const corps: (HTMLElement | null)[] = [
     tete, etats, lieu,
+    h('div.pays__actions', null, ...versLa(q?.id ?? villageDe(p.id), panneau), four && !moiLa(four) ? bouton('Voyager ici', { petit: true, icone: 'el-feu', clic: () => void ouvrirPanneau('voyage', { vers: four }) }) : null, monstres.length ? bouton('Bestiaire', { petit: true, icone: 'menu-bestiaire', clic: () => void ouvrirPanneau('bestiaire', { zone: p.id }) }) : null),
     s.etat === 'inconnu' ? null : h('p.pays__recit', null, fr(s.etat === 'libre' && z.texteLiberee ? z.texteLiberee : z.texteArrivee)),
     cartes.length ? jauge(vues, cartes.length, { genre: 'quete', texte: `${vues} carte${vues > 1 ? 's' : ''} vue${vues > 1 ? 's' : ''} sur ${cartes.length}` }) : null,
     monstres.length ? h('div.pays__rang', { 'aria-label': 'Monstres' }, monstres.map(m => { const vu = compte.bestiaire[m]?.vu; return h('button', { type: 'button', 'aria-label': vu && D.existe('monstre', m) ? fr(D.monstre(m).nom) : 'Monstre inconnu', onclick: () => voirMonstre(m) }, portrait(m, 44, { silhouette: !vu })); })) : null,
     z.recoltes.length && s.etat !== 'inconnu' ? h('div.pays__rang.pays__rang--recoltes', { 'aria-label': 'Récoltes' }, z.recoltes.map(k => { const o = D.tout.recoltes.find(x => x.id === k.ressource), def = o && D.existe('objet', o.objet) ? D.objet(o.objet) : null; return def ? h('button', { type: 'button', 'aria-label': fr(o!.nom), title: fr(o!.nom), onclick: () => voirObjet(def.id) }, iconeObjet(def, 34)) : null; })) : null,
-    ...z.donjons.filter(d => D.existe('donjon', d)).map(id => { const d = D.donjon(id), fait = compte.monde.donjonsFinis[id]?.fois ?? 0; return h('button.pays__donjon', { type: 'button', onclick: () => void ouvrirPanneau('donjon', { donjon: id }) }, portrait(d.boss, 44, { silhouette: !fait }), h('span', null, h('strong', null, fr(d.nom)), h('small', null, fait ? `fini ${fait} fois` : 'donjon pas encore fini')), iconeUi('ui-pas', 24)); }),
-    h('div.pays__actions', null, four && !moiLa(four) ? bouton('Voyager ici', { genre: 'principal', petit: true, icone: 'el-feu', clic: () => void ouvrirPanneau('voyage', { vers: four }) }) : null, monstres.length ? bouton('Bestiaire', { petit: true, icone: 'menu-bestiaire', clic: () => void ouvrirPanneau('bestiaire', { zone: p.id }) }) : null)
+    ...z.donjons.filter(d => D.existe('donjon', d)).map(id => { const d = D.donjon(id), fait = compte.monde.donjonsFinis[id]?.fois ?? 0; return h('button.pays__donjon', { type: 'button', onclick: () => void ouvrirPanneau('donjon', { donjon: id }) }, portrait(d.boss, 44, { silhouette: !fait }), h('span', null, h('strong', null, fr(d.nom)), h('small', null, fait ? `fini ${fait} fois` : 'donjon pas encore fini')), iconeUi('ui-pas', 24)); })
   ];
   return corps.filter((x): x is HTMLElement => x !== null);
+}
+/** Marcher jusque-là : la boussole mène à la carte touchée, sinon au village du pays. */
+function versLa(carte: string | null, panneau: { fermer(): void; rafraichir(): void }): HTMLElement[] {
+  if (!carte || moiLa(carte) || !jeu.compte.artisans.length || systeme.visite(jeu.compte)?.dedans) return [];
+  if (systeme.repere(jeu.compte) === carte) return [bouton('Enlever le repère', { petit: true, icone: 'menu-fermer', cle: 'repere', clic: () => { systeme.poserRepere(jeu.compte, null); panneau.rafraichir(); } })];
+  const r = systeme.routeVers(jeu.compte, carte);
+  return r ? [bouton('Y aller', { genre: 'principal', petit: true, icone: 'ui-pas', cle: 'repere', etiquette: `Y aller, à ${pluriel(r.cartes, 'carte')}`, clic: () => {
+    if (systeme.poserRepere(jeu.compte, carte).ok) { panneau.fermer(); message(fr(`Suis la boussole : ${dansLaPhrase(D.carte(carte).carte.nom)}, à ${pluriel(r.cartes, 'carte')}.`), 'info'); }
+  } })] : [];
 }
 /** Aucune Enseigne n'a jamais tenu ce pays : rien à y libérer. */
 const enPaix = (id: string): boolean => D.existe('zone', id) && !D.zone(id).texteLiberee;

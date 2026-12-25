@@ -213,6 +213,7 @@ function mondeSur({ compte, note }: Atelier, neuf: EtatMonde): void {
     textes(f, 'defis');
   }
   nombres(table(m, 'coffresOuverts'));
+  if (m.repere !== undefined && (typeof m.repere !== 'string' || !connu('carte', m.repere))) delete m.repere;
   serviceSur(table(m, 'serviceSansFin'), temps);
   const concours = table(m, 'concours');
   nombreSur(concours, 'cote', neuf.concours.cote, 0, 10_000);

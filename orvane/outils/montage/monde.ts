@@ -36,7 +36,7 @@ function biome(a: Atelier): BiomeDef {
       const usage = d.usage ?? 'ambiance', rang = rangs.get(usage) ?? 0, force = f.decors?.[d.id] ?? f.decors?.[d.id.replace(`${a.zone}-`, '')], l = DENSITES[usage] ?? [0.5];
       rangs.set(usage, rang + 1);
       return {
-        id: d.id, densite: force?.densite ?? l[Math.min(rang, l.length - 1)]!, bloquant: d.bloquant ?? usage !== 'ambiance', ...(force?.taille ? { taille: force.taille } : {}), ...(force?.pres ? { pres: force.pres as 'bord' } : {}),
+        id: d.id, ...(d.nom ? { nom: insecables(d.nom) } : {}), densite: force?.densite ?? l[Math.min(rang, l.length - 1)]!, bloquant: d.bloquant ?? usage !== 'ambiance', ...(force?.taille ? { taille: force.taille } : {}), ...(force?.pres ? { pres: force.pres as 'bord' } : {}),
         usage: usage as 'obstacle', ...(d.hauteur ? { hauteur: d.hauteur } : {})
       };
     }),

@@ -7,7 +7,7 @@ import { ciblesDeQuete } from '../../src/systeme/cap';
 import type { Cible } from '../../src/types/api';
 import type { ObjectifDef, PnjDef, QueteDef, ZoneDef } from '../../src/types/contenu';
 import type { Artisan, Compte } from '../../src/types/etat';
-import { aller, creer, donner, ok, preparer } from './contenu';
+import { aller, creer, donner, ok, preparer, refus } from './contenu';
 
 let compte: Compte, a: Artisan;
 /** La Prairie et la Caverne côte à côte : village, champ, porte | camp, porte de la caverne. */
@@ -206,6 +206,27 @@ describe('le cap', () => {
   it('dit quand il ne reste qu\'à rendre', () => {
     prendre('q-tuer'); a.quetes['q-tuer']!.compteurs = [3]; aller(a, 'prairie.champ');
     expect(systeme.cap(compte, a)).toMatchObject({ etat: 'rendre', cible: { pnj: 'boulanger' }, route: { vers: 'prairie.village' } });
+  });
+
+  it('le repère posé sur la carte du monde passe avant la quête, et s\'enlève en arrivant', () => {
+    prendre('q-parler'); aller(a, 'prairie.village');
+    ok(systeme.poserRepere(compte, 'caverne.camp'));
+    expect(systeme.repere(compte)).toBe('caverne.camp');
+    expect(systeme.cap(compte, a)).toMatchObject({ quete: null, etat: 'repere', cible: { cartes: ['caverne.camp'] }, route: { but: 'caverne.camp', bord: 'E' } });
+    for (const c of ['prairie.champ', 'prairie.porte']) { ok(systeme.arriver(compte, { carte: c })); expect(systeme.repere(compte), c).toBe('caverne.camp'); }
+    ok(systeme.arriver(compte, { carte: 'caverne.camp' }));
+    expect(systeme.repere(compte), 'arrivé').toBeNull();
+    expect(systeme.cap(compte, a)).toMatchObject({ quete: 'q-parler' });
+    // On l'enlève aussi à la main ; et il ne se pose ni là où l'on est, ni là où rien ne mène
+    ok(systeme.poserRepere(compte, 'prairie.village')); ok(systeme.poserRepere(compte, null));
+    expect(systeme.repere(compte)).toBeNull();
+    expect(refus(systeme.poserRepere(compte, 'caverne.camp'))).toMatch(/déjà/);
+    expect(refus(systeme.poserRepere(compte, 'nulle.part'))).toMatch(/nulle part/);
+    monter((_, cav) => { cav.bloc = null; });
+    expect(refus(systeme.poserRepere(compte, 'caverne.camp'))).toMatch(/Aucun chemin/);
+    // Une partie abîmée : un repère inconnu disparaît
+    compte.monde.repere = 'nulle.part';
+    expect(systeme.chargerCompte(JSON.stringify(compte)).compte.monde.repere).toBeUndefined();
   });
 
   it('se tait dans un donjon, et quand rien n\'y mène', () => {

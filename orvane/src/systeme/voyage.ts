@@ -62,7 +62,9 @@ export function poser(compte: Compte, artisans: readonly Artisan[], carte: strin
     const vues = compte.monde.cartesVues, nouvelle = !vues.includes(carte), zone = zoneDeCarte(carte), pays = nouvelle && !!zone && !vues.some(c => zoneDeCarte(c) === zone);
     for (const a of artisans) { a.position = { carte, case: [...case_], regard }; changement('position', a); }
     signalerPour(compte, artisans, { type: 'carte-visitee', carte });
-    if (artisans.includes(brigade(compte)[0]!)) emettre('carte:entree', { carte, premiere: nouvelle, pays });
+    if (!artisans.includes(brigade(compte)[0]!)) return;
+    if (compte.monde.repere === carte) { delete compte.monde.repere; changement('repere'); }
+    emettre('carte:entree', { carte, premiere: nouvelle, pays });
   });
 }
 /** La brigade arrive sur une carte (bord, passage, voyage). `prix` est payé par le meneur, `moyen` compte pour les quêtes. */

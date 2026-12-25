@@ -376,7 +376,7 @@ export interface BiomeDef {
   /** Matière des bords, falaises et flancs. */
   flancs: string;
   decors: {
-    id: string; densite: number; bloquant: boolean; taille?: Plage; pres?: 'bord' | 'eau' | 'chemin' | 'mur' | 'coin';
+    id: string; /** Son nom, dit par un appui long et par les indices de la chasse aux tresses. */ nom?: string; densite: number; bloquant: boolean; taille?: Plage; pres?: 'bord' | 'eau' | 'chemin' | 'mur' | 'coin';
     /** Rôle du décor sur les cartes (mêmes mots que docs/CASTING.md) ; deviné d'après l'identifiant s'il manque. */
     usage?: 'obstacle' | 'ambiance' | 'village' | 'donjon' | 'remarquable';
     /** Hauteur du dessin en cases (docs/CASTING.md) : ce qui dépasse 1,2 cache un artisan. */

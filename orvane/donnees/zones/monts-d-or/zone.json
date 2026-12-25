@@ -20,15 +20,64 @@
     },
     "flancs": "monts-d-or-croute",
     "decors": [
-      { "id": "monts-d-or-rocher-a-coeur-coulant", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 1.1 },
-      { "id": "monts-d-or-meleze-a-l-aise", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
-      { "id": "monts-d-or-cairnembert", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.4 },
-      { "id": "monts-d-or-boutons-d-or", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
-      { "id": "monts-d-or-cloche-a-fromage", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
-      { "id": "monts-d-or-chalet-reux", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.6 },
-      { "id": "monts-d-or-fondaine", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.4 },
-      { "id": "monts-d-or-porte-du-temple", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.8 },
-      { "id": "monts-d-or-visage-de-l-idole", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 4 }
+      {
+        "id": "monts-d-or-rocher-a-coeur-coulant",
+        "nom": "Rocher à cœur coulant",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.1
+      },
+      {
+        "id": "monts-d-or-meleze-a-l-aise",
+        "nom": "Mélèze-à-l'Aise",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 2.2
+      },
+      {
+        "id": "monts-d-or-cairnembert",
+        "nom": "Cairnembert",
+        "densite": 0.5,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.4
+      },
+      {
+        "id": "monts-d-or-boutons-d-or",
+        "nom": "Boutons-d'or cousus main",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.4
+      },
+      {
+        "id": "monts-d-or-cloche-a-fromage",
+        "nom": "Cloche à fromage perdue",
+        "densite": 0.5,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.4
+      },
+      { "id": "monts-d-or-chalet-reux", "nom": "Chalet-reux", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.6 },
+      { "id": "monts-d-or-fondaine", "nom": "Fondaine", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.4 },
+      {
+        "id": "monts-d-or-porte-du-temple",
+        "nom": "La Porte du Temple des Arrivages",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 2.8
+      },
+      {
+        "id": "monts-d-or-visage-de-l-idole",
+        "nom": "Le Visage de l'Idole",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 4
+      }
     ],
     "lumiere": { "jour": "#FFF3DC", "soir": "#FFC98A", "nuit": "#8F9FD0" },
     "style": "montagne"

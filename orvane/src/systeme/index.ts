@@ -40,6 +40,7 @@ import { arreterService, choisirService, combatService, commencerService, servic
 import { aiguisagePour, barre, choisirSort, coupDOutilDe, coupPour, objetsDeCombat, rangerBarre, raisonVerrou, sortsConnus, sortsEquipes } from './sorts';
 import { pointsDeSucces, succes, titres } from './succes';
 import { cap, ciblesDeQuete, proies } from './cap';
+import { poserRepere, repere, routeVers } from './repere';
 import { allumerFour, arriver, avancerTemps, lieuDeRepos, retourAuFour, voyagerParFour } from './voyage';
 
 const contrat = {
@@ -71,7 +72,7 @@ const enPlus = {
   prixDeRachat, deposerBle, reprendreBle, prixConseille, retirerAnnonce, articlesDuComptoir,
   expliquer, quetesEnCours, quetesARendre, quetesPour, empechementQuete, abandonnerQuete, suivreQuete, marqueurPnj, noeudDialogue, texteRecompenses, rencontrer,
   arriver, allumerFour, voyagerParFour, retourAuFour, lieuDeRepos, avancerTemps,
-  cap, ciblesDeQuete, proies,
+  cap, ciblesDeQuete, proies, repere, poserRepere, routeVers,
   visite, difficulteOuverte, sortirDonjon, combatDonjon,
   livrerCommande, bonusDuJour, ficheDuJour,
   secrets, secretTrouve, secretVisible, essaiSecret, toucherSecret, donnerAuSecret, repondreAuSecret, attendreSecret, tournerSecret, revenirSecret,

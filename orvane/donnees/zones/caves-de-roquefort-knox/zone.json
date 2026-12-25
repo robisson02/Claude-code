@@ -19,15 +19,78 @@
     },
     "flancs": "ardoise",
     "decors": [
-      { "id": "caves-de-roquefort-knox-stalagmiette", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 1.8 },
-      { "id": "caves-de-roquefort-knox-bleus-de-travail", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.6 },
-      { "id": "caves-de-roquefort-knox-beurre-en-barre", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1 },
-      { "id": "caves-de-roquefort-knox-petits-gris-mine", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
-      { "id": "caves-de-roquefort-knox-sous-au-sol", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
-      { "id": "caves-de-roquefort-knox-maison-a-double-tour", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.6 },
-      { "id": "caves-de-roquefort-knox-reverbleu", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.8 },
-      { "id": "caves-de-roquefort-knox-pied-de-porte", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.8 },
-      { "id": "caves-de-roquefort-knox-coffre-fourme", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.4 }
+      {
+        "id": "caves-de-roquefort-knox-stalagmiette",
+        "nom": "Stalagmiette",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.8
+      },
+      {
+        "id": "caves-de-roquefort-knox-bleus-de-travail",
+        "nom": "Étagère de bleus de travail",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.6
+      },
+      {
+        "id": "caves-de-roquefort-knox-beurre-en-barre",
+        "nom": "Beurre-en-barre",
+        "densite": 0.5,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1
+      },
+      {
+        "id": "caves-de-roquefort-knox-petits-gris-mine",
+        "nom": "Petits-gris-mine",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.4
+      },
+      {
+        "id": "caves-de-roquefort-knox-sous-au-sol",
+        "nom": "Sous-au-sol",
+        "densite": 0.5,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.3
+      },
+      {
+        "id": "caves-de-roquefort-knox-maison-a-double-tour",
+        "nom": "Maison à double tour",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2.6
+      },
+      {
+        "id": "caves-de-roquefort-knox-reverbleu",
+        "nom": "Réverbleu",
+        "densite": 0.6,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 1.8
+      },
+      {
+        "id": "caves-de-roquefort-knox-pied-de-porte",
+        "nom": "Le Pied-de-Porte",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 2.8
+      },
+      {
+        "id": "caves-de-roquefort-knox-coffre-fourme",
+        "nom": "Le Coffre-Fourme",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 3.4
+      }
     ],
     "lumiere": { "jour": "#D5E0EA", "soir": "#C2CFE0", "nuit": "#8C9CC0" },
     "style": "caves"

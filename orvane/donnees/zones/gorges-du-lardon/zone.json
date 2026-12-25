@@ -21,15 +21,78 @@
     },
     "flancs": "gorges-du-lardon-lard",
     "decors": [
-      { "id": "gorges-du-lardon-lard-doise", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 1.6 },
-      { "id": "gorges-du-lardon-lard-buste", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.2 },
-      { "id": "gorges-du-lardon-cornichactus", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.9 },
-      { "id": "gorges-du-lardon-poivre-a-terre", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
-      { "id": "gorges-du-lardon-ficelle-du-vent", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.6 },
-      { "id": "gorges-du-lardon-maison-a-porc-he", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.5 },
-      { "id": "gorges-du-lardon-seche-saucisses", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.5 },
-      { "id": "gorges-du-lardon-porte-des-galeries", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.7 },
-      { "id": "gorges-du-lardon-pont-de-saucisson", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 2.4 }
+      {
+        "id": "gorges-du-lardon-lard-doise",
+        "nom": "Lard-doise",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.6
+      },
+      {
+        "id": "gorges-du-lardon-lard-buste",
+        "nom": "Lard-buste",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.2
+      },
+      {
+        "id": "gorges-du-lardon-cornichactus",
+        "nom": "Cornichactus",
+        "densite": 0.5,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.9
+      },
+      {
+        "id": "gorges-du-lardon-poivre-a-terre",
+        "nom": "Poivre-à-terre",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.3
+      },
+      {
+        "id": "gorges-du-lardon-ficelle-du-vent",
+        "nom": "Ficelle-du-vent",
+        "densite": 0.5,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.6
+      },
+      {
+        "id": "gorges-du-lardon-maison-a-porc-he",
+        "nom": "Maison à porc-he",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2.5
+      },
+      {
+        "id": "gorges-du-lardon-seche-saucisses",
+        "nom": "Sèche-saucisses",
+        "densite": 0.6,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 1.5
+      },
+      {
+        "id": "gorges-du-lardon-porte-des-galeries",
+        "nom": "La Porte des Galeries Taupinières",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 2.7
+      },
+      {
+        "id": "gorges-du-lardon-pont-de-saucisson",
+        "nom": "Le Pont de Saucisson",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 2.4
+      }
     ],
     "lumiere": { "jour": "#FFEEDE", "soir": "#FFB98A", "nuit": "#8C86B8" },
     "style": "canyon",

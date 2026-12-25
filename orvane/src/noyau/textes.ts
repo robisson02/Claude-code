@@ -55,3 +55,5 @@ export function duree(secondes: number): string {
   if (m) return r && m < 10 ? `${m}${NBSP}min${NBSP}${r}${NBSP}s` : `${m}${NBSP}min`;
   return `${r}${NBSP}s`;
 }
+/** Des coordonnées de carte, partout écrites pareil : « [4, −2] ». */
+export const coordonnees = (c: readonly [number, number] | null | undefined): string => (c ? `[${c.map(n => String(n).replace('-', '−')).join(', ')}]` : '');

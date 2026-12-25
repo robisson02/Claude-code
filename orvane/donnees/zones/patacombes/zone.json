@@ -21,15 +21,71 @@
     },
     "flancs": "craquele",
     "decors": [
-      { "id": "patacombes-mur-mur", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 1.4 },
-      { "id": "patacombes-colonne-vertebrale", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
-      { "id": "patacombes-gratincophage", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1 },
-      { "id": "patacombes-patates-a-l-oeil", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
-      { "id": "patacombes-epluchurne", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.6 },
-      { "id": "patacombes-maison-en-robe-des-champs", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.2 },
-      { "id": "patacombes-cornet-de-lueurs", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.6 },
-      { "id": "patacombes-porte-a-flots", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.6 },
-      { "id": "patacombes-nappe-phreatique", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 2 }
+      { "id": "patacombes-mur-mur", "nom": "Mur-mûr", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 1.4 },
+      {
+        "id": "patacombes-colonne-vertebrale",
+        "nom": "Colonne vertébrale",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 2.2
+      },
+      {
+        "id": "patacombes-gratincophage",
+        "nom": "Gratincophage",
+        "densite": 0.5,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1
+      },
+      {
+        "id": "patacombes-patates-a-l-oeil",
+        "nom": "Patates à l'œil",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.3
+      },
+      {
+        "id": "patacombes-epluchurne",
+        "nom": "Épluchurne",
+        "densite": 0.5,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.6
+      },
+      {
+        "id": "patacombes-maison-en-robe-des-champs",
+        "nom": "Maison en robe des champs",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2.2
+      },
+      {
+        "id": "patacombes-cornet-de-lueurs",
+        "nom": "Cornet de lueurs",
+        "densite": 0.6,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 1.6
+      },
+      {
+        "id": "patacombes-porte-a-flots",
+        "nom": "La Porte-à-Flots",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 2.6
+      },
+      {
+        "id": "patacombes-nappe-phreatique",
+        "nom": "La Nappe Phréatique",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 2
+      }
     ],
     "lumiere": { "jour": "#F0DFC4", "soir": "#E2C7A0", "nuit": "#A9A7C4" },
     "style": "catacombes"

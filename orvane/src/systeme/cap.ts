@@ -9,6 +9,7 @@ import { visite } from './donjons';
 import { compter } from './objets';
 import { compteDe } from './outils';
 import { defQuete, pnjDeFin, progression, quetesARendre, quetesEnCours, quetesProposees, quiMeneA } from './quetes';
+import { repere } from './repere';
 import { villageDe } from './voyage';
 
 const chez = (pnj: string | undefined): Cible[] => (pnj && D.existe('pnj', pnj) ? [{ cartes: [D.pnj(pnj).carte], pnj }] : []);
@@ -121,11 +122,13 @@ const recherches = new WeakMap<Compte, { cle: string; vaines: Map<string, number
 /** Secondes de jeu avant d'y retourner : les groupes et les récoltes sont revenus. */
 const OUBLI = 300;
 
-/** Vers où marcher : la quête suivie ; sans elle, qui propose la suite de l'histoire. `present` dit si la cible se voit vraiment sur cette carte. */
+/** Vers où marcher : le repère posé sur la carte du monde, puis la quête suivie ; sans elle, qui propose la suite de l'histoire. `present` dit si la cible se voit vraiment sur cette carte. */
 export function cap(compte: Compte, artisan: Artisan, present: (c: Cible) => boolean = () => true): Cap | null {
   // Dans un donjon, on avance de salle en salle ; dehors, même avec une visite ouverte, la boussole ramène à la porte
   if (visite(compte)?.dedans) return null;
   const suivie = artisan.queteSuivie && progression(artisan, artisan.queteSuivie) ? artisan.queteSuivie : null, ici = artisan.position.carte;
+  const but = repere(compte), chemin = but && monde.route(compte, ici, [but]);
+  if (but && chemin) return { quete: null, etat: 'repere', cible: { cartes: [but] }, route: chemin };
   // Les premiers pas laissés de côté ne rappellent pas en arrière qui a déjà pris l'histoire
   const suite = suivie ? undefined : quetesProposees(compte, artisan).filter(q => (q.type === 'didacticiel' || q.type === 'principale') && chez(q.donneur).length).sort((a, b) => b.niveau - a.niveau)[0], quete = suivie ?? suite?.id;
   if (!quete) return null;

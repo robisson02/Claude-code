@@ -8,7 +8,7 @@ import { D } from '../donnees';
 import { monde } from '../monde';
 import { bus } from '../noyau/bus';
 import { jeu } from '../noyau/jeu';
-import { deQui, nombre } from '../noyau/textes';
+import { coordonnees, deQui, nombre } from '../noyau/textes';
 import { type ArtisanVu, apparenceArtisan, artisanDePnj, oublierArtisans } from '../rendu/artisan';
 import type { Objet, VueCarte } from '../rendu/carte';
 import { Compagnon } from '../rendu/compagnon';
@@ -25,6 +25,7 @@ import { cortege } from './compagnons';
 import { imageDuCap, motDuCap } from './guide';
 import { Passants } from './passants';
 import type { Plateau, Tenant } from './plateau';
+import { decorNomme } from '../monde/decors';
 import { secretsDe } from '../monde/secrets';
 import { preparerSignes, Secrets, type SecretVu } from './secrets';
 import { arriver, partir } from './voyages';
@@ -161,7 +162,7 @@ export class Exploration implements Tenant {
       if (this.recits.length) { void this.raconter(); return; }
       if (o.arrivee === false) return;
       const z = D.zone(carte.zone), c = monde.coordonnees(carte.id);
-      ui.arrivee(carte.nom, `${z.nom}${c && jeu.compte.options.coordonnees !== false ? ` (${c[0]}, ${c[1]})` : ''}`);
+      ui.arrivee(carte.nom, `${z.nom}${c && jeu.compte.options.coordonnees !== false ? ` ${coordonnees(c)}` : ''}`);
     });
   }
 
@@ -529,7 +530,7 @@ export class Exploration implements Tenant {
   }
   /** Relit la quête suivie et pose la boussole sur ce qu'elle attend. */
   private viserLaQuete(): void {
-    const cap = this.carte && jeu.compte.options.boussole ? systeme.cap(jeu.compte, jeu.artisan, c => !!this.trouver(c)) : null, vise = cap && (cap.route ? this.viserPas(cap.route) : this.trouver(cap.cible));
+    const cap = this.carte && (jeu.compte.options.boussole || systeme.repere(jeu.compte)) ? systeme.cap(jeu.compte, jeu.artisan, c => !!this.trouver(c)) : null, vise = cap && (cap.route ? this.viserPas(cap.route) : this.trouver(cap.cible));
     this.vise = vise; this.fourVoulu = cap?.route?.four ?? null;
     montrerRepere(cap && vise ? { cle: JSON.stringify([this.carte!.id, cap]), texte: motDuCap(cap), ...(cap.cible.objectif === undefined ? {} : { objectif: cap.cible.objectif }), ...(cap.cible.porter && !cap.route ? { geste: 'la regarder' } : {}), image: () => imageDuCap(cap), aller: () => { if (this.occupe) return; son.jouer('toucher'); vise.aller(); } } : null);
   }
@@ -600,6 +601,7 @@ export class Exploration implements Tenant {
       else if (q.etabli) ui.message('L’établi du village : on y fabrique, on y assaisonne.', 'info');
       else if (q.habitant) ui.message(q.habitant.def.titre ? `${q.habitant.def.nom}, ${q.habitant.def.titre}.` : q.habitant.def.nom, 'info');
       else if (q.mascotte) { const b = systeme.brigade(jeu.compte), i = b.findIndex(a => a.id === q.mascotte!.id); if (i >= 0) ui.message(`${cortege(b).suite[i]!.nom}, la mascotte ${deQui(b[i]!.nom)}.`, 'info'); }
+      else { const m = this.vue.camera.versMonde(x, y), d = this.vue.decorSous(m.x, m.y, id => !!decorNomme(id)); if (d) ui.message(`${decorNomme(d.pose.id)!.nom}.`, 'info'); }
     },
     glisser: (dx, dy) => { const c = this.vue?.camera; if (c) { c.suivre(null); c.glisser(dx, dy); } },
     lacher: (x, y) => this.vue?.camera.lacher(x, y),

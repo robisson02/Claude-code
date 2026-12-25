@@ -84,8 +84,6 @@ export const paletteDe = (zone: string | null | undefined): BiomeDef['palette'] 
 export const nomZone = (zone: string | null | undefined): string => (zone && D.existe('zone', zone) ? fr(D.zone(zone).nom) : 'Partout en Orvane');
 export const nomCarte = (carte: string | null | undefined): string => (carte && D.existe('carte', carte) ? fr(D.carte(carte).carte.nom) : 'Un lieu inconnu');
 export const zoneDeCarte = (carte: string): string | null => (D.existe('carte', carte) ? D.carte(carte).zone : null);
-const signe = (n: number): string => (n < 0 ? `−${-n}` : String(n));
-export const texteCoord = (c: readonly [number, number] | null | undefined): string => (c ? `(${signe(c[0])} ; ${signe(c[1])})` : '');
 
 /** Adresse d'une texture de sol, pour un fond posé en ligne. */
 export const imageSol = (id: string): string => `url("./ressources/sols/${matiere(id).texture}.webp")`;

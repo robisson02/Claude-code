@@ -21,15 +21,50 @@
     },
     "flancs": "lac-tose-fromage-frais",
     "decors": [
-      { "id": "lac-tose-pin-beurre", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
-      { "id": "lac-tose-motte-de-passe", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.2 },
-      { "id": "lac-tose-pedalait", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.4 },
-      { "id": "lac-tose-creme-fleurette", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
-      { "id": "lac-tose-lotus-et-bouche-cousue", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.45 },
-      { "id": "lac-tose-chalaitier", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.5 },
-      { "id": "lac-tose-reverbeurre", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 2.2 },
-      { "id": "lac-tose-porte-brique-magique", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 3 },
-      { "id": "lac-tose-pot-au-lait-de-perrette", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 4 }
+      { "id": "lac-tose-pin-beurre", "nom": "Pin beurré", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
+      {
+        "id": "lac-tose-motte-de-passe",
+        "nom": "Motte de passe",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.2
+      },
+      { "id": "lac-tose-pedalait", "nom": "Pédalait", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.4 },
+      {
+        "id": "lac-tose-creme-fleurette",
+        "nom": "Crème fleurette",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.3
+      },
+      {
+        "id": "lac-tose-lotus-et-bouche-cousue",
+        "nom": "Lotus et bouche cousue",
+        "densite": 0.5,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.45
+      },
+      { "id": "lac-tose-chalaitier", "nom": "Le Chalaitier", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.5 },
+      { "id": "lac-tose-reverbeurre", "nom": "Réverbeurre", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 2.2 },
+      {
+        "id": "lac-tose-porte-brique-magique",
+        "nom": "La Porte de la Brique Magique",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 3
+      },
+      {
+        "id": "lac-tose-pot-au-lait-de-perrette",
+        "nom": "Le Pot au Lait de Perrette",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 4
+      }
     ],
     "lumiere": { "jour": "#FFFDF4", "soir": "#FFE0B8", "nuit": "#A3B5EA" },
     "style": "lac",

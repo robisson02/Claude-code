@@ -44,6 +44,7 @@ export function verifierTextes(x: Contexte): void {
   tous(c.classes, (k, l) => { for (const n of ['nom', 'feminin', 'metier', 'role', 'jeu', 'morphologie'] as const) lire(l, n, k[n], 'long'); lire(l, 'mecanique.nom', k.mecanique.nom, 'nom'); lire(l, 'mecanique.texte', k.mecanique.texte, 'long'); lire(l, 'mecanique.geste', k.mecanique.geste, 'titre'); });
   tous(c.zones, (z, l) => {
     lire(l, 'nom', z.nom, 'nom', true); lire(l, 'sousTitre', z.sousTitre, 'sousTitre'); lire(l, 'texteArrivee', z.texteArrivee, 'arrivee'); lire(l, 'texteLiberee', z.texteLiberee, 'liberee');
+    z.biome.decors.forEach((d, i) => lire(l, `biome.decors[${i}].nom`, d.nom, 'titre', true));
     for (const p of z.passages) lire(l, `passages › ${p.id} › texte`, p.texte, 'passage');
   });
   for (const k of c.cartes.values()) { lire(k.lieu, 'nom', k.def.nom, 'nom', true); lire(k.lieu, 'texte', k.def.texte, 'carte'); }

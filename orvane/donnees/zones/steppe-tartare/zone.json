@@ -19,15 +19,71 @@
     },
     "flancs": "steppe-tartare-terre-hachee",
     "decors": [
-      { "id": "steppe-tartare-mouillette-levee", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2 },
-      { "id": "steppe-tartare-butte-teck", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.2 },
-      { "id": "steppe-tartare-arbre-a-caprices", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
-      { "id": "steppe-tartare-persil-fleur", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.5 },
-      { "id": "steppe-tartare-roule-ma-frisee", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.5 },
-      { "id": "steppe-tartare-yaourte", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2 },
-      { "id": "steppe-tartare-braseroti", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.4 },
-      { "id": "steppe-tartare-porte-jeux-concours", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 3 },
-      { "id": "steppe-tartare-coquetier-du-couchant", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 4 }
+      {
+        "id": "steppe-tartare-mouillette-levee",
+        "nom": "Mouillette levée",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 2
+      },
+      {
+        "id": "steppe-tartare-butte-teck",
+        "nom": "Butte-teck",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.2
+      },
+      {
+        "id": "steppe-tartare-arbre-a-caprices",
+        "nom": "Arbre à câprices",
+        "densite": 0.5,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 2.2
+      },
+      {
+        "id": "steppe-tartare-persil-fleur",
+        "nom": "Persil-fleur",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.5
+      },
+      {
+        "id": "steppe-tartare-roule-ma-frisee",
+        "nom": "Roule-ma-frisée",
+        "densite": 0.5,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.5
+      },
+      { "id": "steppe-tartare-yaourte", "nom": "Yaourte", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2 },
+      {
+        "id": "steppe-tartare-braseroti",
+        "nom": "Braserôti",
+        "densite": 0.6,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 1.4
+      },
+      {
+        "id": "steppe-tartare-porte-jeux-concours",
+        "nom": "La Porte des Jeux-Concours",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 3
+      },
+      {
+        "id": "steppe-tartare-coquetier-du-couchant",
+        "nom": "Le Coquetier du Couchant",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 4
+      }
     ],
     "lumiere": { "jour": "#FFF5DC", "soir": "#FFB878", "nuit": "#909ACB" },
     "style": "steppe",

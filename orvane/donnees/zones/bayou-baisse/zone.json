@@ -21,15 +21,78 @@
     },
     "flancs": "boue",
     "decors": [
-      { "id": "bayou-baisse-cypres-de-chez-vous", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
-      { "id": "bayou-baisse-paletuvier-a-l-etuvee", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.9 },
-      { "id": "bayou-baisse-vieux-crouton", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1 },
-      { "id": "bayou-baisse-nenu-phare", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
-      { "id": "bayou-baisse-moules-qui-baillent", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
-      { "id": "bayou-baisse-maison-a-balconfits", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.7 },
-      { "id": "bayou-baisse-bouton-de-fievre", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.4 },
-      { "id": "bayou-baisse-porte-entrepot-marecage", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 3 },
-      { "id": "bayou-baisse-bateau-a-aubergines", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 4 }
+      {
+        "id": "bayou-baisse-cypres-de-chez-vous",
+        "nom": "Cyprès de chez vous",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 2.2
+      },
+      {
+        "id": "bayou-baisse-paletuvier-a-l-etuvee",
+        "nom": "Palétuvier à l'étuvée",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.9
+      },
+      {
+        "id": "bayou-baisse-vieux-crouton",
+        "nom": "Vieux croûton",
+        "densite": 0.5,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1
+      },
+      {
+        "id": "bayou-baisse-nenu-phare",
+        "nom": "Nénu-phare",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.4
+      },
+      {
+        "id": "bayou-baisse-moules-qui-baillent",
+        "nom": "Moules qui bâillent",
+        "densite": 0.5,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.4
+      },
+      {
+        "id": "bayou-baisse-maison-a-balconfits",
+        "nom": "Maison à balconfits",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2.7
+      },
+      {
+        "id": "bayou-baisse-bouton-de-fievre",
+        "nom": "Le Bouton de Fièvre",
+        "densite": 0.6,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 1.4
+      },
+      {
+        "id": "bayou-baisse-porte-entrepot-marecage",
+        "nom": "La Porte de l'Entrepôt-Marécage",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 3
+      },
+      {
+        "id": "bayou-baisse-bateau-a-aubergines",
+        "nom": "Le Bateau à Aubergines",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 4
+      }
     ],
     "lumiere": { "jour": "#FFEFC8", "soir": "#FFBF7A", "nuit": "#98A88C" },
     "style": "mangrove",

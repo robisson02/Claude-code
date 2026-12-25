@@ -19,21 +19,78 @@
     },
     "flancs": "nationale-sept-epices-terre",
     "decors": [
-      { "id": "nationale-sept-epices-platanelle", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
-      { "id": "nationale-sept-epices-panne-cotta", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.1 },
-      { "id": "nationale-sept-epices-reglissiere", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 0.8 },
-      { "id": "nationale-sept-epices-nid-de-poule", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
+      {
+        "id": "nationale-sept-epices-platanelle",
+        "nom": "Platanelle",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 2.2
+      },
+      {
+        "id": "nationale-sept-epices-panne-cotta",
+        "nom": "Panne-Cotta",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.1
+      },
+      {
+        "id": "nationale-sept-epices-reglissiere",
+        "nom": "Réglissière de sécurité",
+        "densite": 0.5,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 0.8
+      },
+      {
+        "id": "nationale-sept-epices-nid-de-poule",
+        "nom": "Nid-de-poule",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.3
+      },
       {
         "id": "nationale-sept-epices-samoussa-de-detresse",
+        "nom": "Samoussa de détresse",
         "densite": 0.5,
         "bloquant": false,
         "usage": "ambiance",
         "hauteur": 0.5
       },
-      { "id": "nationale-sept-epices-station-essences", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.4 },
-      { "id": "nationale-sept-epices-borne-fontaine", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.3 },
-      { "id": "nationale-sept-epices-porte-antre-marche", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 3 },
-      { "id": "nationale-sept-epices-grand-bouchon", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.5 }
+      {
+        "id": "nationale-sept-epices-station-essences",
+        "nom": "Station-Essences",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2.4
+      },
+      {
+        "id": "nationale-sept-epices-borne-fontaine",
+        "nom": "Borne-fontaine",
+        "densite": 0.6,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 1.3
+      },
+      {
+        "id": "nationale-sept-epices-porte-antre-marche",
+        "nom": "La Porte de l'Antre-Marché",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 3
+      },
+      {
+        "id": "nationale-sept-epices-grand-bouchon",
+        "nom": "Le Grand Bouchon",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 3.5
+      }
     ],
     "lumiere": { "jour": "#FFF3DC", "soir": "#FFC98F", "nuit": "#8E93C4" },
     "style": "route",

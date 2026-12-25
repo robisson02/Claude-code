@@ -15,24 +15,90 @@
     "sols": { "base": "mer-de-creme-ponton", "secondaires": [], "eau": "mer-de-creme-creme" },
     "flancs": "craquele",
     "decors": [
-      { "id": "mer-de-creme-ecueil-a-dessert", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 1.4 },
-      { "id": "mer-de-creme-falaise-de-cake", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.8 },
-      { "id": "mer-de-creme-recif-club", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.2 },
+      {
+        "id": "mer-de-creme-ecueil-a-dessert",
+        "nom": "Écueil à dessert",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.4
+      },
+      {
+        "id": "mer-de-creme-falaise-de-cake",
+        "nom": "Falaise de cake",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.8
+      },
+      {
+        "id": "mer-de-creme-recif-club",
+        "nom": "Récif-club",
+        "densite": 0.5,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.2
+      },
       {
         "id": "mer-de-creme-vanille-flottee",
+        "nom": "Vanille flottée",
         "densite": 0.8,
         "bloquant": false,
         "pres": "eau",
         "usage": "ambiance",
         "hauteur": 0.4
       },
-      { "id": "mer-de-creme-iceberg-amote", "densite": 0.5, "bloquant": false, "pres": "eau", "usage": "ambiance", "hauteur": 0.6 },
-      { "id": "mer-de-creme-bouee-tasse", "densite": 0.5, "bloquant": false, "pres": "eau", "usage": "ambiance", "hauteur": 0.8 },
-      { "id": "mer-de-creme-galet-te", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
-      { "id": "mer-de-creme-anis-de-mer", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
-      { "id": "mer-de-creme-auberge-du-the-hier", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.6 },
-      { "id": "mer-de-creme-barque-sauciere", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.2 },
-      { "id": "mer-de-creme-scone-henge", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3 }
+      {
+        "id": "mer-de-creme-iceberg-amote",
+        "nom": "Iceberg-amote",
+        "densite": 0.5,
+        "bloquant": false,
+        "pres": "eau",
+        "usage": "ambiance",
+        "hauteur": 0.6
+      },
+      {
+        "id": "mer-de-creme-bouee-tasse",
+        "nom": "Bouée-tasse",
+        "densite": 0.5,
+        "bloquant": false,
+        "pres": "eau",
+        "usage": "ambiance",
+        "hauteur": 0.8
+      },
+      { "id": "mer-de-creme-galet-te", "nom": "Galet-te", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
+      {
+        "id": "mer-de-creme-anis-de-mer",
+        "nom": "Anis étoilé de mer",
+        "densite": 0.5,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.3
+      },
+      {
+        "id": "mer-de-creme-auberge-du-the-hier",
+        "nom": "L'Auberge du Thé-Hier",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2.6
+      },
+      {
+        "id": "mer-de-creme-barque-sauciere",
+        "nom": "Barque-saucière",
+        "densite": 0.6,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 1.2
+      },
+      {
+        "id": "mer-de-creme-scone-henge",
+        "nom": "Scone-Henge",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 3
+      }
     ],
     "lumiere": { "jour": "#FFF5DC", "soir": "#FFD3A0", "nuit": "#A3B0D0" },
     "style": "mer",

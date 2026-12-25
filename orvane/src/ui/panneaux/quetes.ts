@@ -2,7 +2,7 @@
 import { systeme } from '../../systeme';
 import { D } from '../../donnees';
 import { jeu } from '../../noyau/jeu';
-import { nombre } from '../../noyau/textes';
+import { coordonnees, nombre } from '../../noyau/textes';
 import { iconeUi } from '../../rendu/icones';
 import { nomPnj, pnjDeFin } from '../../systeme/quetes';
 import type { QueteDef } from '../../types/contenu';
@@ -11,17 +11,17 @@ import ordre from '../../../donnees/communs/zones-ordre.json';
 import { bouton, jauge, onglets, pastille, titreSection, vide } from '../composants';
 import { h, type Enfant } from '../dom';
 import { definirPanneau, ouvrirPanneau, type Contexte } from '../panneaux';
-import { fr, niveauxDe, nomCarte, nomZone, portrait, reussi, texteCoord, zoneDeCarte } from './monde/commun';
+import { fr, niveauxDe, nomCarte, nomZone, portrait, reussi, zoneDeCarte } from './monde/commun';
 import { dernierPas, GENRES, lieuDeQuete, objectifs, recompenses } from './monde/quete';
 import { monde } from '../../monde';
 
 type Onglet = 'encours' | 'histoire' | 'proposees' | 'faites';
 type C = Contexte<{ quete?: string; onglet?: Onglet }>;
 
-const coordonnees = (carte: string): string => { try { return texteCoord(monde.coordonnees(carte)); } catch { return ''; } };
+const ou = (carte: string): string => { try { return coordonnees(monde.coordonnees(carte)); } catch { return ''; } };
 const adresse = (carte: string | null): string => {
   if (!carte) return 'quelque part en Orvane';
-  const z = zoneDeCarte(carte), c = coordonnees(carte);
+  const z = zoneDeCarte(carte), c = ou(carte);
   return `${nomCarte(carte)}${c ? ` ${c}` : ''}${z ? `, ${nomZone(z)}` : ''}`;
 };
 const voirLieu = (carte: string | null): void => { if (carte) void ouvrirPanneau('carte', { carte }); };

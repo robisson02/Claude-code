@@ -21,15 +21,78 @@
     },
     "flancs": "mont-saint-miche-croute",
     "decors": [
-      { "id": "mont-saint-miche-arc-goutant", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2 },
-      { "id": "mont-saint-miche-brise-croute", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.2 },
-      { "id": "mont-saint-miche-bouchot-a-oreille", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.4 },
-      { "id": "mont-saint-miche-coques-a-la-coque", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
-      { "id": "mont-saint-miche-bulles-papales", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
-      { "id": "mont-saint-miche-maison-a-pains-de-bois", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.4 },
-      { "id": "mont-saint-miche-lutrin-a-tartines", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.2 },
-      { "id": "mont-saint-miche-porte-voix", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 3 },
-      { "id": "mont-saint-miche-gros-bourdon", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.2 }
+      {
+        "id": "mont-saint-miche-arc-goutant",
+        "nom": "Arc-goûtant",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 2
+      },
+      {
+        "id": "mont-saint-miche-brise-croute",
+        "nom": "Brise-croûte",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.2
+      },
+      {
+        "id": "mont-saint-miche-bouchot-a-oreille",
+        "nom": "Bouchot-à-oreille",
+        "densite": 0.5,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.4
+      },
+      {
+        "id": "mont-saint-miche-coques-a-la-coque",
+        "nom": "Coques-à-la-coque",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.4
+      },
+      {
+        "id": "mont-saint-miche-bulles-papales",
+        "nom": "Bulles papales",
+        "densite": 0.5,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.4
+      },
+      {
+        "id": "mont-saint-miche-maison-a-pains-de-bois",
+        "nom": "Maison à pains-de-bois",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2.4
+      },
+      {
+        "id": "mont-saint-miche-lutrin-a-tartines",
+        "nom": "Lutrin à tartines",
+        "densite": 0.6,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 1.2
+      },
+      {
+        "id": "mont-saint-miche-porte-voix",
+        "nom": "La Porte-Voix",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 3
+      },
+      {
+        "id": "mont-saint-miche-gros-bourdon",
+        "nom": "Le Gros-Bourdon",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 3.2
+      }
     ],
     "lumiere": { "jour": "#FFF6E6", "soir": "#F3C9A0", "nuit": "#8FA3C8" },
     "style": "baie",

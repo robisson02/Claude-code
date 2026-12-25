@@ -20,15 +20,78 @@
     },
     "flancs": "hauts-de-cuisse-tourbe",
     "decors": [
-      { "id": "hauts-de-cuisse-rocher-pilon", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 1.8 },
-      { "id": "hauts-de-cuisse-poule-ailleurs", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.6 },
-      { "id": "hauts-de-cuisse-epoulevantail", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.5 },
-      { "id": "hauts-de-cuisse-bruyere-rapee", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
-      { "id": "hauts-de-cuisse-linaigrette", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.45 },
-      { "id": "hauts-de-cuisse-nid-douillet", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.5 },
-      { "id": "hauts-de-cuisse-oeufs-de-signalisation", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 2 },
-      { "id": "hauts-de-cuisse-porte-mare-au-bazar", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.6 },
-      { "id": "hauts-de-cuisse-poule-de-troie", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.9 }
+      {
+        "id": "hauts-de-cuisse-rocher-pilon",
+        "nom": "Rocher-pilon",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.8
+      },
+      {
+        "id": "hauts-de-cuisse-poule-ailleurs",
+        "nom": "Poule-ailleurs",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.6
+      },
+      {
+        "id": "hauts-de-cuisse-epoulevantail",
+        "nom": "Époulevantail",
+        "densite": 0.5,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.5
+      },
+      {
+        "id": "hauts-de-cuisse-bruyere-rapee",
+        "nom": "Bruyère râpée",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.4
+      },
+      {
+        "id": "hauts-de-cuisse-linaigrette",
+        "nom": "Linaigrette maison",
+        "densite": 0.5,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.45
+      },
+      {
+        "id": "hauts-de-cuisse-nid-douillet",
+        "nom": "Le Nid-Douillet",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2.5
+      },
+      {
+        "id": "hauts-de-cuisse-oeufs-de-signalisation",
+        "nom": "Œufs de signalisation",
+        "densite": 0.6,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2
+      },
+      {
+        "id": "hauts-de-cuisse-porte-mare-au-bazar",
+        "nom": "La Porte de la Mare au Bazar",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 2.6
+      },
+      {
+        "id": "hauts-de-cuisse-poule-de-troie",
+        "nom": "La Poule de Troie",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 3.9
+      }
     ],
     "lumiere": { "jour": "#F3F3EA", "soir": "#F4C79A", "nuit": "#8493CF" },
     "style": "landes",

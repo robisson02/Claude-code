@@ -5,7 +5,7 @@ import { D } from '../../donnees';
 import { monde } from '../../monde';
 import { bus } from '../../noyau/bus';
 import { jeu } from '../../noyau/jeu';
-import { nombre, nombreCourt } from '../../noyau/textes';
+import { coordonnees, nombre, nombreCourt } from '../../noyau/textes';
 import { iconeUi, portraitArtisan } from '../../rendu/icones';
 import { systeme } from '../../systeme';
 import type { Artisan } from '../../types/etat';
@@ -86,7 +86,7 @@ function creer(): Hud {
 
     const { carte } = a.position, zone = D.existe('carte', carte) ? monde.zoneDe(carte) : null, xy = compte.options.coordonnees ? monde.coordonnees(carte) : null, t = monde.heure(compte.monde.temps), v = systeme.visite(compte), donjon = v?.dedans ? v : null, endroit = fr(donjon?.donjon.nom ?? zone?.nom ?? 'Orvane');
     poserTexte(pays, endroit);
-    poserTexte(coord, donjon ? donjon.type === 'boss' ? 'Salle du boss' : fr(`Salle ${Math.min(donjon.salle + 1, donjon.total)} sur ${donjon.total}`) : xy ? `[${xy.map(n => String(n).replace('-', '−')).join(', ')}]` : '');
+    poserTexte(coord, donjon ? donjon.type === 'boss' ? 'Salle du boss' : fr(`Salle ${Math.min(donjon.salle + 1, donjon.total)} sur ${donjon.total}`) : coordonnees(xy));
     // Dans un donjon, pas de ciel : la place va au numéro de la salle.
     ciel.hidden = !!donjon;
     poserTexte(heure, fr(`${Math.floor(t.heure)} h`));

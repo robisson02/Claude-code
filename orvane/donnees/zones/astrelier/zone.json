@@ -21,15 +21,71 @@
     },
     "flancs": "astrelier-plan-de-travail",
     "decors": [
-      { "id": "astrelier-fouet-pleureur", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.1 },
-      { "id": "astrelier-rouleau-compresseur", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.1 },
-      { "id": "astrelier-sac-ripant", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.4 },
-      { "id": "astrelier-pinceaux-en-herbe", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.5 },
-      { "id": "astrelier-etoile-filee", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
-      { "id": "astrelier-observatourte", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.6 },
-      { "id": "astrelier-moulin-a-paroles", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.6 },
-      { "id": "astrelier-armoire-a-glacage", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.9 },
-      { "id": "astrelier-grand-moule", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.6 }
+      {
+        "id": "astrelier-fouet-pleureur",
+        "nom": "Fouet pleureur",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 2.1
+      },
+      {
+        "id": "astrelier-rouleau-compresseur",
+        "nom": "Rouleau compresseur",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.1
+      },
+      { "id": "astrelier-sac-ripant", "nom": "Sac-ripant", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.4 },
+      {
+        "id": "astrelier-pinceaux-en-herbe",
+        "nom": "Pinceaux en herbe",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.5
+      },
+      {
+        "id": "astrelier-etoile-filee",
+        "nom": "Étoile filée",
+        "densite": 0.5,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.4
+      },
+      {
+        "id": "astrelier-observatourte",
+        "nom": "L'Observatourte",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2.6
+      },
+      {
+        "id": "astrelier-moulin-a-paroles",
+        "nom": "Le Moulin à Paroles",
+        "densite": 0.6,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 1.6
+      },
+      {
+        "id": "astrelier-armoire-a-glacage",
+        "nom": "L'Armoire à Glaçage",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 2.9
+      },
+      {
+        "id": "astrelier-grand-moule",
+        "nom": "Le Grand Moule",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 3.6
+      }
     ],
     "lumiere": { "jour": "#FFF1DA", "soir": "#FFDDB4", "nuit": "#A3ABDC" },
     "style": "ile",

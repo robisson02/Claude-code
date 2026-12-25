@@ -20,15 +20,78 @@
     },
     "flancs": "cote-de-boeuf-roche",
     "decors": [
-      { "id": "cote-de-boeuf-aiguillette", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
-      { "id": "cote-de-boeuf-bosquet-garni", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.8 },
-      { "id": "cote-de-boeuf-pave-au-gros-sel", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1 },
-      { "id": "cote-de-boeuf-boutons-d-os", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
-      { "id": "cote-de-boeuf-gras-vier", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
-      { "id": "cote-de-boeuf-gite-a-la-noix", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.4 },
-      { "id": "cote-de-boeuf-billot-doux", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.2 },
-      { "id": "cote-de-boeuf-goulot-d-etranglement", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.6 },
-      { "id": "cote-de-boeuf-phare-a-moelle", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.8 }
+      {
+        "id": "cote-de-boeuf-aiguillette",
+        "nom": "Aiguillette",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 2.2
+      },
+      {
+        "id": "cote-de-boeuf-bosquet-garni",
+        "nom": "Bosquet garni",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.8
+      },
+      {
+        "id": "cote-de-boeuf-pave-au-gros-sel",
+        "nom": "Pavé au gros sel",
+        "densite": 0.5,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1
+      },
+      {
+        "id": "cote-de-boeuf-boutons-d-os",
+        "nom": "Boutons d'os",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.4
+      },
+      {
+        "id": "cote-de-boeuf-gras-vier",
+        "nom": "Gras-vier",
+        "densite": 0.5,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.3
+      },
+      {
+        "id": "cote-de-boeuf-gite-a-la-noix",
+        "nom": "Le Gîte à la Noix",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2.4
+      },
+      {
+        "id": "cote-de-boeuf-billot-doux",
+        "nom": "Billot-doux",
+        "densite": 0.6,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 1.2
+      },
+      {
+        "id": "cote-de-boeuf-goulot-d-etranglement",
+        "nom": "Le Goulot-d'Étranglement",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 2.6
+      },
+      {
+        "id": "cote-de-boeuf-phare-a-moelle",
+        "nom": "Le Phare-à-Moelle",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 3.8
+      }
     ],
     "lumiere": { "jour": "#FFF4E2", "soir": "#FFC79A", "nuit": "#8EA2D0" },
     "style": "falaises",

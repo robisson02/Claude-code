@@ -15,15 +15,78 @@
     "sols": { "base": "friches-cassees-bitume", "secondaires": ["friches-cassees-carrelage"], "chemin": "friches-cassees-carton" },
     "flancs": "friches-cassees-bitume",
     "decors": [
-      { "id": "friches-cassees-chari-vari", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 1.2 },
-      { "id": "friches-cassees-rayon-fraisier", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.1 },
-      { "id": "friches-cassees-poteau-feu", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
-      { "id": "friches-cassees-fines-herbes-folles", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.6 },
-      { "id": "friches-cassees-prix-casses", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
-      { "id": "friches-cassees-maison-faite-maison", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.2 },
-      { "id": "friches-cassees-chariot-bien-ordonne", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.4 },
-      { "id": "friches-cassees-emballage-perdu", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.6 },
-      { "id": "friches-cassees-nature-morte", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.6 }
+      {
+        "id": "friches-cassees-chari-vari",
+        "nom": "Chari-vari",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.2
+      },
+      {
+        "id": "friches-cassees-rayon-fraisier",
+        "nom": "Rayon fraisier",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.1
+      },
+      {
+        "id": "friches-cassees-poteau-feu",
+        "nom": "Poteau-feu",
+        "densite": 0.5,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 2.2
+      },
+      {
+        "id": "friches-cassees-fines-herbes-folles",
+        "nom": "Fines herbes folles",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.6
+      },
+      {
+        "id": "friches-cassees-prix-casses",
+        "nom": "Prix cassés",
+        "densite": 0.5,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.3
+      },
+      {
+        "id": "friches-cassees-maison-faite-maison",
+        "nom": "Maison faite maison",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2.2
+      },
+      {
+        "id": "friches-cassees-chariot-bien-ordonne",
+        "nom": "Chariot bien ordonné",
+        "densite": 0.6,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 1.4
+      },
+      {
+        "id": "friches-cassees-emballage-perdu",
+        "nom": "L'Emballage-Perdu",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 2.6
+      },
+      {
+        "id": "friches-cassees-nature-morte",
+        "nom": "La Nature-Morte",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 3.6
+      }
     ],
     "lumiere": { "jour": "#F1ECDC", "soir": "#E6B98C", "nuit": "#7F8FB0" },
     "style": "friches",

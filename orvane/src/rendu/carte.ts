@@ -165,6 +165,15 @@ export class VueCarte implements Terrain {
     });
   }
 
+  /** Le décor peint sous ce point du monde, le plus proche de nous d'abord. Un dessin ne remplit pas les coins de son cadre. */
+  decorSous(X: number, Y: number, filtre: (id: string) => boolean = () => true): DecorVu | null {
+    for (let i = this.decors.length - 1; i >= 0; i--) {
+      const d = this.decors[i]!, q = d.pose, x0 = q.x - q.piedX;
+      if (!d.casse && X > x0 + q.w * 0.08 && X < x0 + q.w * 0.92 && Y > q.y - q.h * 0.96 && Y < q.y + 3 && filtre(q.id)) return d;
+    }
+    return null;
+  }
+
   // --- Vie ----------------------------------------------------------------------------------------------------------------
   /** Ces cases doivent se voir (portée d'un sort, places de départ) : ce qui se dresse devant elles s'efface tant qu'on en a besoin. */
   degager(cases: readonly Case[]): void {

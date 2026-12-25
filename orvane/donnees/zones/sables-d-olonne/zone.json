@@ -20,15 +20,78 @@
     },
     "flancs": "craquele",
     "decors": [
-      { "id": "sables-d-olonne-palmier-au-beurre", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.1 },
-      { "id": "sables-d-olonne-pyramide-alimentaire", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.4 },
-      { "id": "sables-d-olonne-colonne-seche", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.8 },
-      { "id": "sables-d-olonne-figuier-de-barbe-a-papa", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.7 },
-      { "id": "sables-d-olonne-boite-de-nuit", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
-      { "id": "sables-d-olonne-auberge-du-dromadort", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.5 },
-      { "id": "sables-d-olonne-puits-c-est-tout", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.5 },
-      { "id": "sables-d-olonne-porte-pyramide", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 3 },
-      { "id": "sables-d-olonne-sphinx", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.6 }
+      {
+        "id": "sables-d-olonne-palmier-au-beurre",
+        "nom": "Palmier au beurre",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 2.1
+      },
+      {
+        "id": "sables-d-olonne-pyramide-alimentaire",
+        "nom": "Pyramide alimentaire",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.4
+      },
+      {
+        "id": "sables-d-olonne-colonne-seche",
+        "nom": "Colonne sèche",
+        "densite": 0.5,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.8
+      },
+      {
+        "id": "sables-d-olonne-figuier-de-barbe-a-papa",
+        "nom": "Figuier de barbe-à-papa",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.7
+      },
+      {
+        "id": "sables-d-olonne-boite-de-nuit",
+        "nom": "Boîte de nuit",
+        "densite": 0.5,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.4
+      },
+      {
+        "id": "sables-d-olonne-auberge-du-dromadort",
+        "nom": "Auberge du Dromadort",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2.5
+      },
+      {
+        "id": "sables-d-olonne-puits-c-est-tout",
+        "nom": "Puits-c'est-tout",
+        "densite": 0.6,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 1.5
+      },
+      {
+        "id": "sables-d-olonne-porte-pyramide",
+        "nom": "La Porte de la Pyramide de Conserves",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 3
+      },
+      {
+        "id": "sables-d-olonne-sphinx",
+        "nom": "Le Sphinx aux Devinaigrettes",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 3.6
+      }
     ],
     "lumiere": { "jour": "#FFF3DC", "soir": "#FFC68C", "nuit": "#8F9BE0" },
     "style": "desert",

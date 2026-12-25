@@ -125,6 +125,8 @@ export interface EtatMonde {
   concours: { cote: number; victoires: number; defaites: number; serie: number };
   commandeDuJour: { jour: number; faite: boolean };
   moineau?: { progression: number; semaine: number };
+  /** La carte où l'on a dit vouloir aller : la boussole y mène avant tout le reste. */
+  repere?: string;
 }
 
 export interface EtatGroupe {

@@ -20,15 +20,64 @@
     },
     "flancs": "pres-sales-herbe",
     "decors": [
-      { "id": "pres-sales-foin-de-non-recevoir", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 1.2 },
-      { "id": "pres-sales-tres-gros-sel", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.6 },
-      { "id": "pres-sales-pin-de-sel", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 2.1 },
-      { "id": "pres-sales-moutons-de-poussiere", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.35 },
-      { "id": "pres-sales-coques-en-stock", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.35 },
-      { "id": "pres-sales-tricottage", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.3 },
-      { "id": "pres-sales-compte-moutons", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.6 },
-      { "id": "pres-sales-porte-de-la-bergerie", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.6 },
-      { "id": "pres-sales-menhirsute", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 3.2 }
+      {
+        "id": "pres-sales-foin-de-non-recevoir",
+        "nom": "Foin de non-recevoir",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.2
+      },
+      {
+        "id": "pres-sales-tres-gros-sel",
+        "nom": "Très Gros Sel",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.6
+      },
+      { "id": "pres-sales-pin-de-sel", "nom": "Pin-de-sel", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 2.1 },
+      {
+        "id": "pres-sales-moutons-de-poussiere",
+        "nom": "Moutons de poussière",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.35
+      },
+      {
+        "id": "pres-sales-coques-en-stock",
+        "nom": "Coques en stock",
+        "densite": 0.5,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.35
+      },
+      { "id": "pres-sales-tricottage", "nom": "Tricottage", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.3 },
+      {
+        "id": "pres-sales-compte-moutons",
+        "nom": "Compte-moutons",
+        "densite": 0.6,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 1.6
+      },
+      {
+        "id": "pres-sales-porte-de-la-bergerie",
+        "nom": "La Porte de la Bergerie-Supérette",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 2.6
+      },
+      {
+        "id": "pres-sales-menhirsute",
+        "nom": "Le Menhirsute",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 3.2
+      }
     ],
     "lumiere": { "jour": "#FBF7EC", "soir": "#FFD9C2", "nuit": "#94A7CE" },
     "style": "champs",

@@ -20,15 +20,64 @@
     },
     "flancs": "grande-savarine-savarin",
     "decors": [
-      { "id": "grande-savarine-baobaba", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
-      { "id": "grande-savarine-acacia-ramel", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 2 },
-      { "id": "grande-savarine-croquembrousse", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.6 },
-      { "id": "grande-savarine-folle-vanille", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.6 },
-      { "id": "grande-savarine-fruits-qu-on-fuit", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
-      { "id": "grande-savarine-case-croute", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.4 },
-      { "id": "grande-savarine-the-atre", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.6 },
-      { "id": "grande-savarine-gueule-du-terrier", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.6 },
-      { "id": "grande-savarine-kili-mange-gateau", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 4 }
+      { "id": "grande-savarine-baobaba", "nom": "Baobaba", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
+      {
+        "id": "grande-savarine-acacia-ramel",
+        "nom": "Acacia-ramel",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 2
+      },
+      {
+        "id": "grande-savarine-croquembrousse",
+        "nom": "Croquembrousse",
+        "densite": 0.5,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.6
+      },
+      {
+        "id": "grande-savarine-folle-vanille",
+        "nom": "Folle-vanille",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.6
+      },
+      {
+        "id": "grande-savarine-fruits-qu-on-fuit",
+        "nom": "Fruits-qu'on-fuit",
+        "densite": 0.5,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.3
+      },
+      {
+        "id": "grande-savarine-case-croute",
+        "nom": "Case-croûte",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2.4
+      },
+      { "id": "grande-savarine-the-atre", "nom": "Thé-Âtre", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.6 },
+      {
+        "id": "grande-savarine-gueule-du-terrier",
+        "nom": "La Gueule du Terrier",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 2.6
+      },
+      {
+        "id": "grande-savarine-kili-mange-gateau",
+        "nom": "Le Kili-Mange-Gâteau",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 4
+      }
     ],
     "lumiere": { "jour": "#FFF1D2", "soir": "#FF9F6E", "nuit": "#8A7CC0" },
     "style": "savane"

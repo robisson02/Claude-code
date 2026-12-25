@@ -21,15 +21,78 @@
     },
     "flancs": "iles-flottantes-mousse-de-blancs",
     "decors": [
-      { "id": "iles-flottantes-cocottier", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
-      { "id": "iles-flottantes-rocher-coco", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.2 },
-      { "id": "iles-flottantes-cage-doree", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.4 },
-      { "id": "iles-flottantes-beignet-de-sauvetage", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.5 },
-      { "id": "iles-flottantes-baisers-envoles", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
-      { "id": "iles-flottantes-case-noisette", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.2 },
-      { "id": "iles-flottantes-croquembouche-d-incendie", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.4 },
-      { "id": "iles-flottantes-porte-perchoir-a-points", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 3 },
-      { "id": "iles-flottantes-phare-breton", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 4 }
+      {
+        "id": "iles-flottantes-cocottier",
+        "nom": "Cocottier",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 2.2
+      },
+      {
+        "id": "iles-flottantes-rocher-coco",
+        "nom": "Rocher coco",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.2
+      },
+      {
+        "id": "iles-flottantes-cage-doree",
+        "nom": "Cage dorée",
+        "densite": 0.5,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.4
+      },
+      {
+        "id": "iles-flottantes-beignet-de-sauvetage",
+        "nom": "Beignet de sauvetage",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.5
+      },
+      {
+        "id": "iles-flottantes-baisers-envoles",
+        "nom": "Baisers envolés",
+        "densite": 0.5,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.3
+      },
+      {
+        "id": "iles-flottantes-case-noisette",
+        "nom": "Case-Noisette",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2.2
+      },
+      {
+        "id": "iles-flottantes-croquembouche-d-incendie",
+        "nom": "Croquembouche d'incendie",
+        "densite": 0.6,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 1.4
+      },
+      {
+        "id": "iles-flottantes-porte-perchoir-a-points",
+        "nom": "La Porte du Perchoir à Points",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 3
+      },
+      {
+        "id": "iles-flottantes-phare-breton",
+        "nom": "Le Phare Breton",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 4
+      }
     ],
     "lumiere": { "jour": "#FFF9EF", "soir": "#FFDCC6", "nuit": "#A8B3E6" },
     "style": "archipel",

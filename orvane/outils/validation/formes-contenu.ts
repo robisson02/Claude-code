@@ -135,7 +135,7 @@ export const RECOLTE = objet({ id, nom: texte(), metier: parmi(METIERS.slice(0, 
 export const RECETTE = objet({ id: idPoints, metier: parmi(Object.keys(FABRIQUE), 'métier d\'artisanat'), niveau, objet: id, quantite: entier(1, 50), ingredients: liste(objet({ objet: id, n: entier(1, 99) }), { min: 2, max: 8 }), xp: entier(0) });
 
 const DECOR_BIOME = objet({ id, densite: nombre({ min: 0, max: 1 }), bloquant: booleen }, {
-  taille: plage(0.2, 4, false), pres: parmi(['bord', 'eau', 'chemin', 'mur', 'coin'], 'place'),
+  nom: texte(), taille: plage(0.2, 4, false), pres: parmi(['bord', 'eau', 'chemin', 'mur', 'coin'], 'place'),
   usage: parmi(['obstacle', 'ambiance', 'village', 'donjon', 'remarquable'], 'usage de décor'), hauteur: nombre({ min: 0.1, max: 6 })
 });
 const BIOME = objet({

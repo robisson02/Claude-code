@@ -21,15 +21,71 @@
     },
     "flancs": "briques",
     "decors": [
-      { "id": "grand-fournil-pilier-de-fournil", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
-      { "id": "grand-fournil-sac-de-noeuds", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 1.1 },
-      { "id": "grand-fournil-echelle-sociale", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.8 },
-      { "id": "grand-fournil-braisillons", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
-      { "id": "grand-fournil-tas-mise", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
-      { "id": "grand-fournil-maison-mere", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.6 },
-      { "id": "grand-fournil-levain-quatre-heures", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 1.6 },
-      { "id": "grand-fournil-porte-battant-la-mesure", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 2.8 },
-      { "id": "grand-fournil-premier-four", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 4 }
+      {
+        "id": "grand-fournil-pilier-de-fournil",
+        "nom": "Pilier de fournil",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 2.2
+      },
+      {
+        "id": "grand-fournil-sac-de-noeuds",
+        "nom": "Sac de nœuds",
+        "densite": 0.7,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.1
+      },
+      {
+        "id": "grand-fournil-echelle-sociale",
+        "nom": "Échelle sociale",
+        "densite": 0.5,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.8
+      },
+      {
+        "id": "grand-fournil-braisillons",
+        "nom": "Braisillons",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.4
+      },
+      { "id": "grand-fournil-tas-mise", "nom": "Tas-misé", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
+      {
+        "id": "grand-fournil-maison-mere",
+        "nom": "La Maison mère",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2.6
+      },
+      {
+        "id": "grand-fournil-levain-quatre-heures",
+        "nom": "Le Levain-Quatre-Heures",
+        "densite": 0.6,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 1.6
+      },
+      {
+        "id": "grand-fournil-porte-battant-la-mesure",
+        "nom": "La Porte Battant-la-Mesure",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 2.8
+      },
+      {
+        "id": "grand-fournil-premier-four",
+        "nom": "Le Premier Four",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 4
+      }
     ],
     "lumiere": { "jour": "#FFE2C2", "soir": "#FFC890", "nuit": "#D9A18C" },
     "style": "fournil",

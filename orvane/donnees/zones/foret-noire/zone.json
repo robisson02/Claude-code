@@ -21,15 +21,71 @@
     },
     "flancs": "foret-noire-genoise",
     "decors": [
-      { "id": "foret-noire-cerisier-noir", "densite": 1, "bloquant": true, "usage": "obstacle", "hauteur": 2.2 },
-      { "id": "foret-noire-tre-buche", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 0.9 },
-      { "id": "foret-noire-rocher-praline", "densite": 0.5, "bloquant": true, "usage": "obstacle", "hauteur": 1.1 },
-      { "id": "foret-noire-chantillerelles", "densite": 0.8, "bloquant": false, "usage": "ambiance", "hauteur": 0.4 },
-      { "id": "foret-noire-copeaux-d-abord", "densite": 0.5, "bloquant": false, "usage": "ambiance", "hauteur": 0.3 },
-      { "id": "foret-noire-hansel-et-bretzel", "densite": 1, "bloquant": true, "usage": "village", "hauteur": 2.8 },
-      { "id": "foret-noire-griotte-loupiote", "densite": 0.6, "bloquant": true, "usage": "village", "hauteur": 2.2 },
-      { "id": "foret-noire-porte-chateau", "densite": 1, "bloquant": true, "usage": "donjon", "hauteur": 3 },
-      { "id": "foret-noire-cerise-sur-le-gateau", "densite": 1, "bloquant": true, "usage": "remarquable", "hauteur": 4 }
+      {
+        "id": "foret-noire-cerisier-noir",
+        "nom": "Cerisier 70 % cacao",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 2.2
+      },
+      { "id": "foret-noire-tre-buche", "nom": "Tré-bûche", "densite": 0.7, "bloquant": true, "usage": "obstacle", "hauteur": 0.9 },
+      {
+        "id": "foret-noire-rocher-praline",
+        "nom": "Rocher praliné",
+        "densite": 0.5,
+        "bloquant": true,
+        "usage": "obstacle",
+        "hauteur": 1.1
+      },
+      {
+        "id": "foret-noire-chantillerelles",
+        "nom": "Chantillerelles",
+        "densite": 0.8,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.4
+      },
+      {
+        "id": "foret-noire-copeaux-d-abord",
+        "nom": "Copeaux-d'abord",
+        "densite": 0.5,
+        "bloquant": false,
+        "usage": "ambiance",
+        "hauteur": 0.3
+      },
+      {
+        "id": "foret-noire-hansel-et-bretzel",
+        "nom": "Chez Hansel et Bretzel",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2.8
+      },
+      {
+        "id": "foret-noire-griotte-loupiote",
+        "nom": "Griotte-Loupiote",
+        "densite": 0.6,
+        "bloquant": true,
+        "usage": "village",
+        "hauteur": 2.2
+      },
+      {
+        "id": "foret-noire-porte-chateau",
+        "nom": "La Porte du Château des Fins de Série",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "donjon",
+        "hauteur": 3
+      },
+      {
+        "id": "foret-noire-cerise-sur-le-gateau",
+        "nom": "La Cerise sur le Gâteau",
+        "densite": 1,
+        "bloquant": true,
+        "usage": "remarquable",
+        "hauteur": 4
+      }
     ],
     "lumiere": { "jour": "#EFE2EA", "soir": "#E9B59C", "nuit": "#7F86CC" },
     "style": "foret",
