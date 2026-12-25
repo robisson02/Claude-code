@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { beforeAll, describe, test } from 'vitest';
 import { combat } from '../../src/combat';
 import { savoirDe } from '../../src/combat/ia/savoir';
+import { bossDemain } from '../../src/combat/boss/crochets';
 import { choisirSort, evaluer, preparerValeurs } from '../../src/combat/ia/valeur';
 import type { Etat } from '../../src/combat/interne';
 import type { Case } from '../../src/types/commun';
@@ -92,6 +93,53 @@ describe('un boss qui passe', () => {
   });
 });
 
+describe('un boss qui montre où il va', () => {
+  const FOURNEE: Libre = { id: 'fournee', cm: 3, element: 'F', cible: 'case', rayon: tir(1, 9), effets: [{ type: 'pose', quoi: 'fournee', tours: 1, zone: { forme: 'croix', taille: 1 }, effets: [D(200, 'F')] }] };
+  // Ce que chaque module annonce à l'ordinateur doit être vrai : quand l'artisan rejoue, le boss est bien là.
+  test.each(['brochet-dore', 'casse-rhino', 'colissos', 'halle-a-pattes', 'hyper-hulotte', 'mammoutarde', 'net-taupe', 'vivaloup'])('%s : il va où il l\'a dit', id => {
+    const e = face(id, [COUP], [[9, 14], [4, 9]]), B = C(e, id);
+    let annonces = 0;
+    for (let i = 0; i < 16; i++) {
+      jusqua(e, 'a');
+      if (e.phase !== 'combat' || !B.vivant) break;
+      if (id === 'mammoutarde') memoire<{ nez: number }>(e).nez = 99;
+      const n = e.manche, dit = bossDemain(e), pris = !!dit && e.combattants.some(c => c.vivant && c !== B && eq(c.case, dit.case));
+      passer(e);
+      while (e.phase === 'combat' && actif(e)!.id !== 'a') passer(e);
+      if (!dit || e.phase !== 'combat') continue;
+      annonces++;
+      const ecart = Math.abs(B.case![0] - dit.case[0]) + Math.abs(B.case![1] - dit.case[1]);
+      // Quelqu'un reste sur la case : il peut se poser juste à côté.
+      assert.ok(ecart <= (pris ? 1 : 0), `manche ${n} : annoncé en ${dit.case.join(',')}, trouvé en ${B.case!.join(',')}`);
+      if (dit.sens && !ecart) assert.ok(eq(B.orientation, dit.sens), `manche ${n} : annoncé vers ${dit.sens.join(',')}, tourné vers ${B.orientation.join(',')}`);
+    }
+    assert.ok(annonces >= 2, `${annonces} annonce(s) seulement`);
+  });
+  test('Halle-à-Pattes : une fournée vaut là où elle s\'arrêtera, pas là où elle est', () => {
+    const e = face('halle-a-pattes', [FOURNEE], [[9, 14]]), B = C(e, 'halle-a-pattes');
+    jusqua(e, 'a');
+    const dit = bossDemain(e)!.case, a = C(e, 'a');
+    assert.ok(!eq(dit, B.case));
+    a.case = [dit[0] + (dit[0] < 9 ? 3 : -3), dit[1]];
+    const v = savoirDe(e, a);
+    preparerValeurs(v); choisirSort(a.sorts.find(k => k.id === 'fournee')!);
+    const vaut = (c: Case) => evaluer(a.case![0], a.case![1], c[0], c[1]) / v.k;
+    assert.ok(vaut(dit) > 10, String(vaut(dit)));
+    assert.ok(vaut(B.case!) <= 0.5, String(vaut(B.case!)));
+  });
+  test('Halle-à-Pattes : la fournée posée par l\'ordinateur l\'attrape à la manche suivante', () => {
+    const e = face('halle-a-pattes', [FOURNEE], [[9, 12]]), B = C(e, 'halle-a-pattes');
+    let touchee = 0;
+    for (let i = 0; i < 5; i++) {
+      tour(e);
+      const avant = B.victuailles;
+      while (e.phase === 'combat' && actif(e)!.id !== 'a') passer(e);
+      if (B.victuailles < avant) touchee++;
+    }
+    assert.ok(touchee >= 3, `${touchee} fournée(s) sur 5`);
+  });
+});
+
 describe('contourner', () => {
   test('Brochet-Doré tourné vers lui : l\'artisan passe sur le côté au lieu de tirer dans les écailles', () => {
     const e = face('brochet-dore', [COUP], [[9, 14]]), B = C(e, 'brochet-dore'), ou = memoire<{ circuit: Case[] }>(e).circuit.reduce((a, b) => (b[1] > a[1] ? b : a));
@@ -109,16 +157,18 @@ describe('contourner', () => {
   });
   test('un Ustensile posé de face ne lui ferait rien non plus : il ne vaut plus que l\'obstacle qu\'il fait', () => {
     const banc = { id: 'banc', cm: 3, element: 'E', cible: 'caseLibre', touche: 'ennemis', rayon: tir(1, 6), effets: [{ type: 'pose', quoi: 'ustensile', tours: 3, victuailles: 50, zone: { forme: 'croix', taille: 2 }, effets: [D(200, 'E')] }] } as unknown as Libre;
-    const vaut = (sens: Case): number => {
-      const e = face('brochet-dore', [banc], [[9, 14]]), B = C(e, 'brochet-dore'), a = C(e, 'a'), [x, y] = B.case!;
+    // Il agira au tour suivant : c'est là où le brochet aura nagé qu'il faut le poser, devant lui (1) ou derrière (−1).
+    const vaut = (cote: 1 | -1): number => {
+      const e = face('brochet-dore', [banc], [[9, 14]]), a = C(e, 'a');
       jusqua(e, 'a');
-      a.case = [x, y + 4]; B.orientation = sens;
-      const v = savoirDe(e, a);
+      const { case: [x, y], sens } = bossDemain(e)!, [dx, dy] = sens!, loin = (n: number): Case => [x + n * cote * dx, y + n * cote * dy];
+      a.case = loin(4);
+      const v = savoirDe(e, a), but = loin(1);
       preparerValeurs(v); choisirSort(a.sorts.find(k => k.id === 'banc')!);
-      return evaluer(x, y + 4, x, y + 1) / v.k;
+      return evaluer(a.case[0], a.case[1], but[0], but[1]) / v.k;
     };
-    assert.ok(vaut([0, 1]) <= 2);
-    assert.ok(vaut([0, -1]) > 10);
+    assert.ok(vaut(1) <= 2, String(vaut(1)));
+    assert.ok(vaut(-1) > 10, String(vaut(-1)));
   });
   test('de face, le même coup ne lui fait rien', () => {
     const e = face('brochet-dore', [COUP], [[9, 14]]), B = C(e, 'brochet-dore');

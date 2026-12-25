@@ -15,7 +15,7 @@ import type { Case } from '../../types/commun';
 import { distance } from '../base';
 import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
 import {
-  aEtat, annonceDue, approcher, artisans, autour, debout, defi, deguiser, demasquer, enJeu, espacer, frapperCases, fuir, horsJeu, interet, meilleurChemin, memoireDe,
+  aEtat, annonceDue, approcher, artisans, attendu, autour, casesAnnoncees, debout, defi, deguiser, demasquer, enJeu, espacer, frapperCases, fuir, horsJeu, interet, meilleurChemin, memoireDe,
   plusProche, pourcent, voisines
 } from './outils';
 
@@ -198,5 +198,6 @@ export const vivaloup: MecaniqueBoss = {
     else if (!m.moutons.length) montrer(ctx, false, 'Un mouton tout seul, ça ne trompe personne');
     return { ok: true, evenements: [] };
   },
-  conseilIA: (ctx, artisan) => (memoire(ctx).cache && artisan.cm >= 2 && moutonsAuContact(ctx, artisan).length ? 'etiquette' : null)
+  conseilIA: (ctx, artisan) => (memoire(ctx).cache && artisan.cm >= 2 && moutonsAuContact(ctx, artisan).length ? 'etiquette' : null),
+  demain: ctx => (aEtat(ctx.boss, 'enracine') ? null : attendu(casesAnnoncees(ctx, 'ruee')[0]))
 };

@@ -14,7 +14,7 @@ import type { Case } from '../../types/commun';
 import type { Brique } from '../../types/contenu';
 import { distance, meme } from '../base';
 import type { ContexteBoss, MecaniqueBoss } from '../types';
-import { annonceDue, artisans, autour, balayer, contient, defi, espacer, frapperCases, marche, memoireDe, milieu, nettoyer, parBrigade, part, pourcent } from './outils';
+import { annonceDue, artisans, attendu, autour, balayer, contient, defi, espacer, frapperCases, marche, memoireDe, milieu, nettoyer, parBrigade, part, pourcent } from './outils';
 
 /** Taupinières de la salle, cases entre elles, et rayon autour du milieu : on en a toujours une à portée de Pas. */
 const TROUS = { n: 6, ecart: 4, rayon: 7 };
@@ -133,5 +133,7 @@ export const netTaupe: MecaniqueBoss = {
     if (cible.id !== ctx.boss.id || !cible.vivant || part(cible) > 0.5 || ctx.etat.boss!.phase >= 2) return;
     ctx.actions.phase(2);
   },
-  apresSort(ctx, { lanceur, sort }) { if (lanceur.genre === 'artisan' && donneBonus(sort.effets)) defi(ctx, 'rien-qui-depasse', false); }
+  apresSort(ctx, { lanceur, sort }) { if (lanceur.genre === 'artisan' && donneBonus(sort.effets)) defi(ctx, 'rien-qui-depasse', false); },
+  // Une seule taupinière tremble : c'est par là qu'elle sort.
+  demain(ctx) { const { tremblent } = memoire(ctx); return tremblent.length === 1 ? attendu(tremblent[0]) : null; }
 };

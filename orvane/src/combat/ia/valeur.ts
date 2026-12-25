@@ -1,7 +1,7 @@
 // Ce que vaut un sort lancé d'une case vers une autre, en Victuailles environ. Aucune allocation : c'est la boucle la plus chaude.
 import type { Case, Element, ElementSort } from '../../types/commun';
 import type { Brique, ZoneSort } from '../../types/contenu';
-import { attraitsDuBoss, modifierDegats } from '../boss/crochets';
+import { attraitsDuBoss, bossDemain, modifierDegats } from '../boss/crochets';
 import { mecanique } from '../boss/index';
 import { bouclierTotal, caracEff, commisDe, conservationEff, etatDe, maxVictuailles } from '../combattants';
 import { CONDITIONS_LANCEUR, CONST } from '../constantes';
@@ -9,14 +9,16 @@ import { multDegats } from '../degats';
 import { apresRideau, partGardee } from '../deplacement';
 import { conditionVraie } from '../effets';
 import type { Acteur, Coup, ObjetSol, Sort } from '../interne';
-import type { Attrait } from '../types';
+import type { Attendu, Attrait } from '../types';
 import { chanceMaitre } from '../sorts';
 import { analyser, approche, auContact, baisse, danger, decalages, degatsParTour, ennemiProche, indiceAxe, LOIN, peurDe, porteeDegats, type Savoir } from './savoir';
 
 /** Poids réglés par la simulation de l'ancien moteur, au niveau 2 (multipliés par Savoir.k ensuite). */
 export const IA = {
   bonusChute: 60, bonusChuteSure: 1000, bonusFragile: 6,
-  poidsPose: { fournee: 0.4, piege: 0.35, nappe: 0.4, ustensile: 0.33 } as Record<string, number>
+  poidsPose: { fournee: 0.4, piege: 0.35, nappe: 0.4, ustensile: 0.33 } as Record<string, number>,
+  /** Une fournée ou un piège posé là où le boss a montré qu'il serait. */
+  poidsAttendu: 0.85
 };
 /** Un sort qui vaut moins que cela n'est pas lancé. */
 export const RIEN = 0.5;
@@ -45,6 +47,9 @@ let attraits: readonly Attrait[] = [], prix = new Float64Array(0), prixUn = new 
 /** Ceux qui demandent de frapper d'un certain côté : à juger selon la case d'où part le sort. */
 let deCote: readonly Attrait[] = [];
 export const attraitsDuSort = (): readonly Attrait[] => attraits;
+/** Où sera le boss à la prochaine manche, quand une annonce le montre et qu'il bouge ; sa place dans `tous` ; joue-t-il encore d'ici là ? */
+let demain: Attendu | null = null, rangBoss = -1, bossAJouer = false;
+export const attenduDemain = (): Case | null => demain && demain.case;
 /** Le dernier sort évalué fait-il tomber quelqu'un à coup sûr ? */
 export let chuteSure = false;
 
@@ -56,6 +61,10 @@ export function preparerValeurs(savoir: Savoir): void {
   levure = caracEff(v.c, 'levure');
   boss = !!v.etat.boss && !!mecanique(v.etat.boss.mecanique)?.modifierDegats;
   embuches = v.etat.sol.filter(o => o.camp === v.c.camp && o.effets.length > 0 && (o.quoi === 'piege' || (o.quoi === 'nappe' && o.touche === 'ennemis')));
+  const vu = v.etat.boss && v.c.camp === 'artisans' ? bossDemain(v.etat) : null, idBoss = v.etat.boss?.boss;
+  rangBoss = vu ? v.tous.findIndex(x => x.id === idBoss) : -1;
+  demain = vu && rangBoss > 0 && (vu.case[0] !== v.tous[rangBoss]!.case![0] || vu.case[1] !== v.tous[rangBoss]!.case![1]) ? vu : null;
+  bossAJouer = !!demain && v.etat.frise.indexOf(idBoss!) > v.etat.indexActif;
   maPortee = porteeDegats(v.c);
   pasRestants = v.c.pas;
 }
@@ -120,6 +129,7 @@ function toucher(zone: ZoneSort, allies: boolean, ox: number, oy: number, cx: nu
 }
 function frapper(q: number, b: Brique, d: number, avecBaisse: boolean, poids: number, renfort: number): void {
   const n = poids === 1 ? 0 : 1, el = b.element ?? sort.element ?? 'N';
+  if (!n && etatDe(v.tous[q]!, 'invulnerable')) return;
   const a = (100 + (el === 'N' ? 0 : v.c.affinites[el as Element] || 0) + levure) / 100 * conservation(q, el) * mult * renfort * (avecBaisse ? baisse(d) : 1);
   let bas = b.min! * a, haut = b.max! * a, mbas = (b.maitre?.[0] ?? b.min!) * a, mhaut = (b.maitre?.[1] ?? b.max!) * a;
   if (boss && haut > 0) {
@@ -334,6 +344,28 @@ function valeurDos(ox: number, oy: number, cx: number, cy: number): number {
   return dos + (approche(v.c) ? valeurArrivee(ox, oy, x, y) : Math.min(0, gainPlace(v.c, ox, oy, x, y)) * 0.5);
 }
 
+/** Combien de fois le coup sautera d'un ennemi touché à un autre, de proche en proche. */
+function rebonds(liste: Liste, fois: number, rayon: number): number {
+  let pris = 0, total = 0;
+  for (let i = 0; i < liste.n; i++) pris |= 1 << liste.t[i]!;
+  for (let i = 0; i < liste.n; i++) {
+    const t = v.tous[liste.t[i]!]!;
+    if (t.camp === v.c.camp) continue;
+    let [x, y] = t.case!;
+    for (let n = 0; n < fois; n++) {
+      let mieux = -1, d = rayon + 1;
+      for (let q = 1; q < v.tous.length; q++) {
+        const e = v.tous[q]!, loin = Math.abs(e.case![0] - x) + Math.abs(e.case![1] - y);
+        if (e.camp !== v.c.camp && e.genre !== 'ustensile' && loin < d && !(pris & (1 << q)) && !etatDe(e, 'derobe')) { d = loin; mieux = q; }
+      }
+      if (mieux < 0) break;
+      pris |= 1 << mieux;
+      [x, y] = v.tous[mieux]!.case!;
+      total++;
+    }
+  }
+  return total;
+}
 function parcourir(effets: Brique[] | undefined, zone: ZoneSort, liste: Liste, poids: number, niveau: number, ox: number, oy: number, cx: number, cy: number, renfort: number): void {
   if (!effets) return;
   const c = v.c, k = v.k, avecBaisse = zone.baisse !== false;
@@ -412,9 +444,11 @@ function parcourir(effets: Brique[] | undefined, zone: ZoneSort, liste: Liste, p
         break;
       }
       case 'rebond': {
+        const n = rebonds(liste, b.fois || 1, b.rayon || 2);
+        if (!n) break;
         let moyenne = 0;
         for (const d of effets) if (d.type === 'degats') moyenne += (d.min! + d.max!) / 2 * (100 + (c.affinites[d.element as Element] || 0) + levure) / 100 * mult;
-        val += moyenne * (b.part || 50) / 100 * Math.min(b.fois || 1, Math.max(0, v.ennemis.length - 1)) * 0.6 * poids;
+        val += moyenne * (b.part || 50) / 100 * n * 0.6 * poids;
         break;
       }
       case 'bond': val += valeurArrivee(ox, oy, cx, cy) * poids; break;
@@ -447,6 +481,8 @@ function valeurPose(b: Brique, poids: number, niveau: number, ox: number, oy: nu
   if (!b.effets?.length || niveau >= listes.length - 1) return;
   const zone = b.zone ?? ZONE_CASE, sous = listes[niveau + 1]!, allies = (b.touche ?? sort.touche) === 'allies';
   toucher(zone, allies, ox, oy, cx, cy, sous);
+  // Le boss a montré où il va : ce qui éclate plus tard l'attend là-bas. Une nappe le prend encore ici s'il n'a pas joué.
+  const attendu = demain && !allies && zone.forme !== 'terrain' && !(b.quoi === 'nappe' && bossAJouer) ? retrouver(demain.case, zone, ox, oy, cx, cy, sous) : -1;
   let w = poids * (IA.poidsPose[b.quoi!] ?? 0.4) * (b.quoi === 'nappe' ? Math.min(2, Math.max(1, b.tours || 1)) : b.quoi === 'ustensile' ? Math.min(3, b.tours || 3) : 1);
   if (b.quoi === 'piege' && !sous.n && !allies) {
     // Un piège vaut surtout sur le chemin d'un ennemi proche.
@@ -456,6 +492,21 @@ function valeurPose(b: Brique, poids: number, niveau: number, ox: number, oy: nu
     }
   }
   if (sous.n) parcourir(b.effets, zone, sous, w === 1 ? 0.99 : w, niveau + 1, ox, oy, cx, cy, 1);
+  if (attendu < 0 || (b.quoi === 'piege' && attendu > 0)) return;
+  const B = v.tous[rangBoss]!, ou = B.case, sens = B.orientation;
+  sous.t[0] = rangBoss; sous.d[0] = attendu; sous.n = 1;
+  B.case = demain!.case; B.orientation = demain!.sens ?? sens;
+  parcourir(b.effets, zone, sous, b.quoi === 'fournee' || b.quoi === 'piege' ? poids * IA.poidsAttendu : w, niveau + 1, ox, oy, cx, cy, 1);
+  B.case = ou; B.orientation = sens;
+}
+/** Ôte le boss de ceux que la zone touche là où ils sont, et dit à quelle distance du centre elle le prendra demain ; −1 : elle le manque. */
+function retrouver(la: Case, zone: ZoneSort, ox: number, oy: number, cx: number, cy: number, l: Liste): number {
+  let j = 0;
+  for (let i = 0; i < l.n; i++) if (l.t[i] !== rangBoss) { l.t[j] = l.t[i]!; l.d[j++] = l.d[i]!; }
+  l.n = j;
+  const z = decalages(zone, indiceAxe(cx - ox, cy - oy, v.c.orientation));
+  for (let i = 0; i < z.length; i += 3) if (cx + z[i]! === la[0] && cy + z[i + 1]! === la[1]) return z[i + 2]!;
+  return -1;
 }
 const ZONE_CASE: ZoneSort = { forme: 'case', taille: 0 };
 

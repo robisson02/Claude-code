@@ -15,7 +15,7 @@ import type { Case } from '../../types/commun';
 import type { SortDef } from '../../types/contenu';
 import { copieCase, distance, meme } from '../base';
 import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
-import { aEtat, annonceDue, artisans, autour, contient, cote, defi, degager, frapperCases, marche, memoireDe, milieu, part, regarder, terrainEn } from './outils';
+import { aEtat, annonceDue, artisans, attendu, autour, contient, cote, defi, degager, frapperCases, marche, memoireDe, milieu, part, regarder, terrainEn } from './outils';
 
 /** Cases nagées par manche ; côtés possibles de l'anneau. */
 const NAGE = 4, COTES = [7, 8, 6];
@@ -79,15 +79,15 @@ function creuser(ctx: ContexteBoss): Case[] {
   return mieux;
 }
 /** Sa place dans le circuit (la plus proche, si on l'en a sorti), et les cases qui viennent. */
-function rang(ctx: ContexteBoss): number {
-  const { circuit } = memoire(ctx), ici = ctx.boss.case!;
+function rang(ctx: ContexteBoss, ici = ctx.boss.case!): number {
+  const { circuit } = memoire(ctx);
   return circuit.reduce((m, c, i) => (distance(c, ici) < distance(circuit[m]!, ici) ? i : m), 0);
 }
 const suivante = (circuit: readonly Case[], i: number): Case => circuit[(i + 1) % circuit.length]!;
 const route = (ctx: ContexteBoss): Case[] => { const { circuit } = memoire(ctx), i = rang(ctx); return Array.from({ length: NAGE }, (_, k) => circuit[(i + 1 + k) % circuit.length]!); };
 /** Là où il regarde : droit devant, le long de l'eau. */
-function sens(ctx: ContexteBoss): Case {
-  const { circuit } = memoire(ctx), i = rang(ctx), a = circuit[i]!, b = suivante(circuit, i);
+function sens(ctx: ContexteBoss, ou?: Case): Case {
+  const { circuit } = memoire(ctx), i = rang(ctx, ou), a = circuit[i]!, b = suivante(circuit, i);
   return [b[0] - a[0], b[1] - a[1]];
 }
 function redresser(ctx: ContexteBoss): void {
@@ -95,15 +95,20 @@ function redresser(ctx: ContexteBoss): void {
   regarder(ctx, ctx.boss.id, [ici[0] + s[0], ici[1] + s[1]]);
 }
 
+/** Ce qu'il nagera à la prochaine manche : sa route, jusqu'au barrage s'il y en a un. */
+function aNager(ctx: ContexteBoss): Case[] {
+  const toutes = route(ctx), { barrage } = memoire(ctx), arret = barrage ? toutes.findIndex(c => meme(c, barrage.case)) : -1;
+  return arret < 0 ? toutes : toutes.slice(0, arret);
+}
 /** Il avance le long du circuit ; vrai s'il s'est coincé dans un barrage. */
 function nager(ctx: ContexteBoss): boolean {
   const m = memoire(ctx), { actions, boss } = ctx;
   if (!contient(m.circuit, boss.case)) actions.teleporter(boss.id, m.circuit[rang(ctx)]!);
-  const toutes = route(ctx), arret = m.barrage ? toutes.findIndex(c => meme(c, m.barrage!.case)) : -1, chemin = arret < 0 ? toutes : toutes.slice(0, arret);
+  const chemin = aNager(ctx);
   degager(ctx, chemin, m.circuit);
   actions.deplacer(boss.id, chemin);
   redresser(ctx);
-  return arret >= 0 && meme(suivante(m.circuit, rang(ctx)), m.barrage!.case);
+  return chemin.length < NAGE && meme(suivante(m.circuit, rang(ctx)), m.barrage!.case);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -312,5 +317,6 @@ export const brochetDore: MecaniqueBoss = {
   conseilIA(ctx, artisan) {
     const ou = aBarrer(ctx, artisan);
     return ou && !empeche(ctx) && (contient(route(ctx), ou) || (!memoire(ctx).barrage && artisan.cm < 3)) ? 'barrage' : null;
-  }
+  },
+  demain(ctx) { const c = aNager(ctx).at(-1); return attendu(c, c && sens(ctx, c)); }
 };

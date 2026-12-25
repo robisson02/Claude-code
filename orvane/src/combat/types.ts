@@ -356,7 +356,11 @@ export interface MecaniqueBoss {
   conseilIA?(ctx: ContexteBoss, artisan: Combattant): string | null;
   /** Pour l'ordinateur : les cases où ce sort d'un artisan sert la mécanique, en plus de ses dégâts. */
   attraits?(ctx: ContexteBoss, artisan: Combattant, sort: SortDef): Attrait[];
+  /** Pour l'ordinateur : où sera le boss quand l'artisan qui joue rejouera, si une annonce le montre à tout le monde ; rien sinon. */
+  demain?(ctx: ContexteBoss): Attendu | null;
 }
+/** `sens` : de quel côté il regardera, quand cela change ce qu'il encaisse. */
+export interface Attendu { case: Case; sens?: Case }
 /** `case` : la case à toucher (null : n'importe où) ; `valeur` : 1 = un coup ordinaire ; `une` : toucher plusieurs de ces cases ne compte qu'une fois ;
  *  `depuis` : seulement si le sort part d'une de ces cases (frapper de côté…). */
 export interface Attrait { case: Case | null; valeur: number; une?: true; depuis?: (c: Case) => boolean }

@@ -11,16 +11,16 @@
 // Fiche attendue : le boss « halle-a-pattes » (2 phases, 0 Pas : c'est ce module qui la fait marcher).
 // Défis (memoire.defis) : « trois-genoux » (agenouillée trois fois), « jamais-gare » (aucun tour fini sur du parking), « cinq-etals » (cinq
 // étals ouverts à la fin).
-import type { Case } from '../../types/commun';
+import { ELEMENTS, type Case } from '../../types/commun';
 import { copieCase, distance, meme } from '../base';
-import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
+import type { Attrait, Combattant, ContexteBoss, MecaniqueBoss } from '../types';
 import {
-  annonceDue, artisans, autour, contient, defi, degager, dirVers, estDe, frapperCases, ligne, marche, memoireDe, parBrigade, part, regarder, retirerAnnonce, voisines
+  annonceDue, artisans, attendu, autour, blesseEn, contient, defi, degager, dirVers, estDe, frapperCases, ligne, marche, memoireDe, parBrigade, part, regarder, retirerAnnonce, voisines
 } from './outils';
 
 const MARCHE = { pas: 3, puissance: 1.2 };
-/** Coups sur la même patte pour l'agenouiller, de 1 à 4 artisans ; ce que les coups perdent quand elle est debout, en %. */
-const PATTES = { coups: [3, 3, 4, 5] as const, hauteur: 40 };
+/** Coups sur la même patte pour l'agenouiller, de 1 à 4 artisans ; ce que les coups perdent quand elle est debout, en % ; ce que vaut un coup sur une patte pour l'ordinateur. */
+const PATTES = { coups: [3, 3, 4, 5] as const, hauteur: 40, attrait: 0.7 };
 /** Ce que coûte rouvrir un étal, et la bouchée qu'il offre (en coups du boss). */
 const ETAL = { cm: 2, bouchee: 0.35, defi: 5 };
 const JAUNE = '#D8A23A', BRIQUE = '#B5532E', DIRS: Case[] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
@@ -210,7 +210,16 @@ export const halleAPattes: MecaniqueBoss = {
   },
   // Un sort Terroir rouvre tous les étals de sa zone : précieux là où un ami est garé.
   // Garé lui-même, il rouvre sa case sans dépenser de sort : c'est pour dégager un ami que le Terroir vaut cher.
-  attraits: (ctx, moi, sort) => (estDe(sort, 'T') ? memoire(ctx).parking.map(k => ({ case: k.case, valeur: artisans(ctx).some(a => a.id !== moi.id && meme(a.case, k.case)) ? 2.5 : 0.1 })) : []),
+  // De côté, toujours sur la patte la plus touchée : à genoux, elle perd son tour et prend tout.
+  attraits(ctx, moi, sort) {
+    const m = memoire(ctx), l: Attrait[] = estDe(sort, 'T') ? m.parking.map(k => ({ case: k.case, valeur: artisans(ctx).some(a => a.id !== moi.id && meme(a.case, k.case)) ? 2.5 : 0.1 })) : [];
+    if (!m.releve && ctx.boss.case && ELEMENTS.some(e => blesseEn(sort, e))) {
+      const max = parBrigade(ctx, PATTES.coups), meilleure = m.pattes[1] > m.pattes[0] ? 1 : 0;
+      for (const p of [0, 1] as const) l.push({ case: ctx.boss.case, valeur: PATTES.attrait * (p === meilleure || m.pattes[0] === m.pattes[1] ? 1 + m.pattes[p] / max : 0.3), depuis: c => patteDe(ctx, c) === p });
+    }
+    return l;
+  },
+  demain: ctx => attendu(memoire(ctx).route.at(-1)),
   // Garé, il rouvre sa case ; sinon, il y passe les CM qui ne servent plus à frapper.
   conseilIA: (ctx, artisan) => (sur(memoire(ctx).parking, artisan.case) || (artisan.cm < 3 && aRouvrir(ctx, artisan)) ? 'etal' : null)
 };

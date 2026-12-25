@@ -17,7 +17,7 @@ import type { SortDef } from '../../types/contenu';
 import { copieCase, distance, meme } from '../base';
 import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
 import {
-  aEtat, annonceDue, arreter, artisans, autour, bonus, contient, defi, degager, dirVers, frapperCases, ligne, memoireDe, parBrigade, part, plusProche, pourcent, regarder, retirerAnnonce
+  aEtat, annonceDue, arreter, artisans, attendu, autour, bonus, casesAnnoncees, contient, defi, degager, dirVers, frapperCases, ligne, memoireDe, parBrigade, part, plusProche, pourcent, regarder, retirerAnnonce
 } from './outils';
 
 /** Crans de la jauge, de 1 à 4 artisans. */
@@ -84,7 +84,7 @@ function eternuer(ctx: ContexteBoss): void {
   for (const c of frapperCases(ctx, devant.cases, ATCHOUM.nuage, 'F', { raison: 'En plein nuage' })) aveugler(ctx, c);
   m.nuages.push({
     cases: devant.cases.map(copieCase), fin: etat.manche + ATCHOUM.tenue - 1,
-    objet: actions.poserCase(devant.cases[0] ?? boss.case!, { aspect: 'danger-moutarde', texte: 'De la moutarde extra-forte. Commence ton tour dedans, et tu es aveuglé : ton Rayon tombe à 2.', tours: 0, cases: devant.cases })
+    objet: actions.poserCase(devant.cases[0] ?? boss.case!, { aspect: 'danger-moutarde', texte: 'De la moutarde extra-forte. Commence ton tour dedans, et elle t\'aveugle : ton Rayon tombe à 2.', tours: 0, cases: devant.cases })
   });
   if (derriere.length) reculer(ctx, derriere, sens);
   if (boss.vivant) actions.soin(boss.id, pourcent(boss, ATCHOUM.soulage), 'Ça soulage');
@@ -246,5 +246,6 @@ export const mammoutarde: MecaniqueBoss = {
     const m = memoire(ctx);
     if (m.nez >= plein(ctx) && !refus(ctx, artisan, 'moucher')) return 'moucher';
     return m.sel <= 2 && !refus(ctx, artisan, 'saler') ? 'saler' : null;
-  }
+  },
+  demain: ctx => attendu(casesAnnoncees(ctx, 'recul').at(-1))
 };

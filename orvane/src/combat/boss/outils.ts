@@ -13,7 +13,7 @@ import { E, type Acteur, type Masque } from '../interne';
 import { executerSort, raisonLancer, raisonSort } from '../lancer';
 import { preparerSort } from '../monstres';
 import { retirerObjet } from '../poses';
-import type { AnnonceBoss, Camp, Combattant, ContexteBoss } from '../types';
+import type { AnnonceBoss, Attendu, Camp, Combattant, ContexteBoss } from '../types';
 import { lier } from './contexte';
 import { apresDeplacement } from './crochets';
 
@@ -244,6 +244,10 @@ export function assecher(ctx: ContexteBoss, cases: readonly Case[]): void {
  * L'annonce qui arrive à échéance à cette manche, ou null. À lire dans `debutManche` (elle est alors retirée) : ce qui est annoncé avec
  * `dansTours: 1` laisse à chacun un tour entier pour réagir.
  */
+/** Pour `demain` : cette case, si elle est connue. */
+export const attendu = (c: Case | null | undefined, sens?: Case): Attendu | null => (c ? { case: c, sens } : null);
+/** Les cases d'une annonce encore à l'écran, ou rien. */
+export const casesAnnoncees = (ctx: ContexteBoss, id: string): readonly Case[] => ctx.etat.boss!.annonces.find(a => a.id === id)?.cases ?? [];
 export function annonceDue(ctx: ContexteBoss, id: string): AnnonceBoss | null {
   const a = ctx.etat.boss!.annonces.find(x => x.id === id && x.tour <= ctx.etat.manche) ?? null;
   if (a) retirerAnnonce(ctx, id);

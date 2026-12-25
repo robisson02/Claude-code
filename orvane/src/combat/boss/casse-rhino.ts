@@ -15,7 +15,7 @@ import type { Case } from '../../types/commun';
 import { copieCase, distance, meme } from '../base';
 import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
 import {
-  aEtat, artisans, autour, contient, debout, defi, degager, dirVers, frapperCases, memoireDe, milieu, parBrigade, part, plusProche, pourcent,
+  aEtat, artisans, attendu, autour, contient, debout, defi, degager, dirVers, frapperCases, memoireDe, milieu, parBrigade, part, plusProche, pourcent,
   regarder, retirerAnnonce, terrainEn, voisines
 } from './outils';
 
@@ -304,5 +304,9 @@ export const casseRhino: MecaniqueBoss = {
     if (!artisan.case || !m.tirage.includes('charge') || course(ctx, m.sens).mur) return null;
     const t = torchon(ctx, artisan);
     return !t.non && t.mur && (!t.dessus || artisan.pas > 0) ? 'torchon' : null;
+  },
+  demain(ctx) {
+    const m = memoire(ctx);
+    return m.tirage.includes('charge') && !aEtat(ctx.boss, 'enracine') ? attendu(course(ctx, m.sens).cases.at(-1)) : null;
   }
 };

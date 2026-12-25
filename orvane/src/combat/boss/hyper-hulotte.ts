@@ -15,7 +15,7 @@ import type { Case } from '../../types/commun';
 import { copieCase, distance, meme } from '../base';
 import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
 import {
-  aEtat, annonceDue, artisans, autour, contient, debout, defi, dirVers, frapperCases, interet, marche, memoireDe, milieu, part, pourcent, terrainEn, voisines
+  aEtat, annonceDue, artisans, attendu, autour, contient, debout, defi, dirVers, frapperCases, interet, marche, memoireDe, milieu, part, pourcent, terrainEn, voisines
 } from './outils';
 
 /** Points pour un bon d'achat, et ce qu'il rend, en % des Victuailles : à elle, à chacun des siens. */
@@ -200,5 +200,6 @@ export const hyperHulotte: MecaniqueBoss = {
     montrer(ctx);
   },
   apresDegats(ctx, { cible }) { if (cible.id === ctx.boss.id && cible.vivant && part(cible) <= 0.5 && !double(ctx)) { ctx.actions.phase(2); montrer(ctx); } },
-  apresChute(ctx) { if (ctx.boss.vivant) montrer(ctx); }
+  apresChute(ctx) { if (ctx.boss.vivant) montrer(ctx); },
+  demain: ctx => (aEtat(ctx.boss, 'enracine', 'pesant') ? null : attendu(memoire(ctx).vol))
 };

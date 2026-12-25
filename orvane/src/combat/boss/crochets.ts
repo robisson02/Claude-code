@@ -6,7 +6,7 @@ import { trouver, verifActif } from '../combattants';
 import { casesZone } from '../grille';
 import type { Acteur, Coup, Etat, Sort } from '../interne';
 import { apresAction } from '../tour';
-import type { Attrait, Combattant, ContexteBoss, Evenement, InfosDegats, MecaniqueBoss, ResultatAction } from '../types';
+import type { Attendu, Attrait, Combattant, ContexteBoss, Evenement, InfosDegats, MecaniqueBoss, ResultatAction } from '../types';
 import { lier } from './contexte';
 import { mecanique } from './index';
 
@@ -115,6 +115,8 @@ export function actionsDuBoss(etat: Etat, id: string): ActionDeBoss[] {
 export const conseilDuBoss = (etat: Etat, c: Acteur): string | null => appeler(etat, [], (m, ctx) => m.conseilIA?.(ctx, enPublic(c)), { muet: true }) ?? null;
 /** Ce que ce sort peut faire pour l'artisan face à cette mécanique, là où il touche. */
 export const attraitsDuBoss = (etat: Etat, c: Acteur, sort: Sort): readonly Attrait[] => (moduleDe(etat)?.attraits ? appeler(etat, [], (m, ctx) => m.attraits!(ctx, enPublic(c), sort), { muet: true }) : null) ?? [];
+/** Où sera le boss quand l'artisan qui joue rejouera, si une annonce le montre ; null sinon. */
+export const bossDemain = (etat: Etat): Attendu | null => (moduleDe(etat)?.demain ? appeler(etat, [], (m, ctx) => m.demain!(ctx), { muet: true }) : null) ?? null;
 export function actionBoss(etat: Etat, id: string, action: string): ResultatAction {
   const r = verifActif(etat, id);
   if (r) return refus(r);

@@ -120,8 +120,8 @@
     ],
     "defis": [
       {
-        "id": "les-pieds-au-sec",
-        "nom": "Les pieds au sec",
+        "id": "a-contre-courant",
+        "nom": "À contre-courant",
         "texte": "Gagne sans qu'aucun artisan ait été poussé par le courant.",
         "condition": { "type": "mecanique", "cle": "sans-courant" }
       },

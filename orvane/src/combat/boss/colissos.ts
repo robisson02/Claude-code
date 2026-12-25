@@ -22,7 +22,7 @@ import { copieCase, distance, meme } from '../base';
 import { adaptationBoss } from '../monstres';
 import type { AnnonceBoss, Combattant, ContexteBoss, InfosDegats, MecaniqueBoss } from '../types';
 import {
-  aEtat, annonceDue, arreter, artisans, autour, contient, courir, debout, defi, frapperCases, horsJeu, interet, marche, meilleurChemin, memoireDe, parBrigade,
+  aEtat, annonceDue, arreter, artisans, attendu, autour, casesAnnoncees, contient, courir, debout, defi, frapperCases, horsJeu, interet, marche, meilleurChemin, memoireDe, parBrigade,
   peutLancer, redimensionner, retirerAnnonce, terrainEn, voisines
 } from './outils';
 
@@ -369,5 +369,6 @@ export const colissos: MecaniqueBoss = {
     if (a.pas > 0 && aGarder(ctx, a) && route(ctx, a)?.arrive) return 'refuser';
     const loin = distance(a.case!, ctx.boss.case!) - a.pas;
     return rouge(ctx) && a.sorts.some(s => faitMal(s) && s.cm + RETOUR.signer <= a.cm && loin <= s.rayon.max && peutLancer(ctx, a.id, s.id)) ? 'signer' : null;
-  }
+  },
+  demain: ctx => attendu(casesAnnoncees(ctx, 'tapis').at(-1))
 };

@@ -70,6 +70,7 @@ calculs de l'IA, des centaines de fois par tour : il lit et répond, il n'écrit
 | `agir(ctx, artisan, id)` | Bouton pressé, CM déjà payés. `{ ok: true, evenements: [] }`, ou `{ ok: false, raison }` (CM rendus) **avant** d'avoir rien changé. | vivant |
 | `conseilIA(ctx, artisan)` | L'id de l'action qu'un artisan joué par l'ordinateur devrait prendre, ou `null`. | **muet** |
 | `attraits(ctx, artisan, sort)` | Si un élément sert la mécanique : les cases où ce sort est utile à l'ordinateur, et combien (`valeur: 1` = un coup ordinaire ; `une: true` : plusieurs cases touchées ne comptent qu'une fois ; `case: null` : n'importe où ; `depuis: case => …` : seulement si le sort part d'une case qui convient, de côté par exemple). `estDe(sort, 'F')` et `blesseEn(sort, 'F')` disent si le sort est de cet élément, ou s'il blesse avec. | **muet** |
+| `demain(ctx)` | Si le boss annonce son trajet : `attendu(case, sens?)`, la case où il sera quand l'artisan qui joue rejouera (et de quel côté il regardera, si cela change ce qu'il encaisse) ; `null` sinon. L'ordinateur y pose ses fournées et ses pièges, au lieu de viser une place vide. | **muet** |
 
 Le contexte donne aussi `etat` (à lire), `boss`, `memoire`, `alea` (le seul hasard permis), `vivants(camp)`, `distance`, `libre(case)` et
 `casesDe({ forme, taille }, centre, orientation?)` : `case croix rond anneau ligne travers cone demi-rond carre terrain`.
