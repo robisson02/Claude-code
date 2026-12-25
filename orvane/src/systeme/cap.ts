@@ -4,23 +4,34 @@ import { monde } from '../monde';
 import type { Cap, Cible } from '../types/api';
 import type { CarteDef, ObjectifDef, QueteDef, ZoneDef } from '../types/contenu';
 import type { Artisan, Compte } from '../types/etat';
+import { brigade } from './compte';
 import { visite } from './donjons';
 import { compter } from './objets';
+import { compteDe } from './outils';
 import { defQuete, pnjDeFin, progression, quetesARendre, quetesProposees, quiMeneA } from './quetes';
 import { villageDe } from './voyage';
 
 const chez = (pnj: string | undefined): Cible[] => (pnj && D.existe('pnj', pnj) ? [{ cartes: [D.pnj(pnj).carte], pnj }] : []);
 const porteDe = (donjon: string | undefined): Cible[] => (donjon && D.existe('donjon', donjon) ? [{ cartes: [D.donjon(donjon).porte.carte], porte: donjon }] : []);
+/** On entre avec une clé : si personne ne l'a dans la brigade et qu'aucune visite n'attend, on mène d'abord à qui la vend. */
+function entree(donjon: string | undefined, artisan: Artisan): Cible[] {
+  const porte = porteDe(donjon), compte = compteDe(artisan);
+  if (!porte.length || !donjon) return porte;
+  const { cle, zone: pays } = D.donjon(donjon), v = compte && visite(compte);
+  if (!D.existe('objet', cle) || (v && v.donjon.id === donjon && v.type !== 'fini') || (compte ? brigade(compte) : [artisan]).some(a => compter(a, cle) > 0)) return porte;
+  const guichet = sources(cle, pays, artisan);
+  return guichet.length ? guichet : porte;
+}
 const zone = (id: string | null | undefined): ZoneDef[] => (id && D.existe('zone', id) ? [D.zone(id)] : []);
 const DEHORS: readonly CarteDef['role'][] = ['sauvage', 'remarquable', 'entree-donjon', 'ile'];
 /** Là où des groupes se promènent, quels qu'ils soient. */
 const promenades = (l: readonly ZoneDef[]): Cible[] => { const cartes = l.flatMap(z => z.cartes).filter(c => DEHORS.includes(c.role)).map(c => c.id); return cartes.length ? [{ cartes, monstres: [] }] : []; };
 
 /** Les cartes où ces monstres se promènent. Les sbires n'ont pas de pays : on les trouve sur les cartes envahies. */
-function chasse(ids: readonly string[], ici: string | null): Cible[] {
+function chasse(ids: readonly string[], ici: string | null, artisan: Artisan): Cible[] {
   return ids.flatMap(id => {
     // Au bout de son donjon ; sans donjon, chez qui le défie
-    if (D.existe('boss', id)) { const d = D.tout.donjons.find(x => x.boss === id); return d ? porteDe(d.id) : quiMeneA(`combat:${id}`).flatMap(p => chez(p)); }
+    if (D.existe('boss', id)) { const d = D.tout.donjons.find(x => x.boss === id); return d ? entree(d.id, artisan) : quiMeneA(`combat:${id}`).flatMap(p => chez(p)); }
     if (!D.existe('monstre', id)) return [];
     const m = D.monstre(id), sbire = !m.zone, cartes = zone(m.zone ?? ici).flatMap(z => z.cartes).filter(c => DEHORS.includes(c.role) && (!sbire || c.groupes?.envahie)).map(c => c.id);
     return cartes.length ? [{ cartes, monstres: [id] }] : [];
@@ -34,7 +45,7 @@ function cueillette(ressource: string, ici: string | null): Cible[] {
 /** Où un objet se trouve : sur des monstres, dans la nature, sur un étal, sinon en le fabriquant. Le pays de la quête d'abord. */
 function sources(objet: string, ici: string | null, artisan: Artisan, n = 1, dejaVus: readonly string[] = []): Cible[] {
   const porteurs = D.tout.monstres.filter(m => m.butin.some(b => b.objet === objet)), duPays = porteurs.filter(m => m.zone === ici);
-  const chasser = chasse((duPays.length ? duPays : porteurs.filter(m => !m.rare)).map(m => m.id), ici);
+  const chasser = chasse((duPays.length ? duPays : porteurs.filter(m => !m.rare)).map(m => m.id), ici, artisan);
   const cueillir = D.tout.recoltes.filter(r => r.objet === objet).flatMap(r => cueillette(r.id, ici));
   const vendeurs = D.tout.boutiques.filter(b => b.articles.some(a => a.objet === objet)).flatMap(b => D.tout.pnj.filter(p => p.boutique === b.id)), voisins = vendeurs.filter(p => zone(ici).some(z => z.cartes.some(c => c.id === p.carte)));
   const etals = (voisins.length ? voisins : vendeurs).flatMap(p => chez(p.id)).map((c): Cible => ({ ...c, etal: true, achat: objet }));
@@ -66,12 +77,12 @@ function ciblesDe(o: ObjectifDef, q: QueteDef, artisan: Artisan, reste: number):
     case 'parler': case 'duel': return chez(o.pnj);
     case 'visiter': return [{ cartes: [o.carte] }];
     case 'rapporter': return compter(artisan, o.objet) >= o.n ? chez(o.a ?? q.donneur) : sources(o.objet, q.zone, artisan, o.n - compter(artisan, o.objet));
-    case 'tuer': return chasse(o.monstre ? [o.monstre] : D.tout.monstres.filter(m => !m.rare && m.famille === o.famille && (m.zone === q.zone || !m.zone)).map(m => m.id), q.zone);
+    case 'tuer': return chasse(o.monstre ? [o.monstre] : D.tout.monstres.filter(m => !m.rare && m.famille === o.famille && (m.zone === q.zone || !m.zone)).map(m => m.id), q.zone, artisan);
     case 'vaincre-groupe': return promenades(zone(q.zone));
     // Le geste du métier se fait dans n'importe quel combat : on mène aux monstres à sa mesure
     case 'geste': return promenades(D.tout.zones.filter(z => z.niveaux && z.niveaux[0] <= artisan.niveau + 2 && z.niveaux[1] >= artisan.niveau - 3));
-    case 'vaincre-boss': return chasse([o.boss], q.zone);
-    case 'donjon': return porteDe(o.donjon);
+    case 'vaincre-boss': return chasse([o.boss], q.zone, artisan);
+    case 'donjon': return entree(o.donjon, artisan);
     case 'recolter': return o.ressource ? cueillette(o.ressource, q.zone) : [];
     case 'fabriquer': return confection(o.objet, reste, q.zone, artisan);
     case 'voyager': return D.tout.zones.flatMap(z => z.passages).filter(p => p.moyen === o.moyen).map(p => ({ cartes: [p.carte], passage: p.id }));

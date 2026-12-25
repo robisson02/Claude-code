@@ -137,10 +137,11 @@ const tauxLisible = (b: ButinDef): string => (b.taux >= 10 ? `${Math.round(b.tau
 
 /** Recette, boutiques, récoltes, monstres, quêtes, donjons. Un monstre jamais croisé garde son secret : on ne donne que sa région. */
 export function ouTrouver(compte: Compte, a: Artisan, ref: string): Piste[] {
-  const l: Piste[] = [], def = systeme.objet(ref);
+  const l: Piste[] = [], plusTard: Piste[] = [], def = systeme.objet(ref);
   for (const r of D.tout.recettes) if (r.objet === ref) {
     const m = systeme.metier(r.metier), n = systeme.niveauMetier(a, r.metier);
-    l.push({ icone: iconeObjet(m, 40), titre: `À fabriquer : ${m.nom}`, detail: `Recette de niveau ${r.niveau} (tu es au niveau ${n})`, panneau: 'etabli', props: { metier: r.metier, recette: r.id, lecture: !aLEtabli() } });
+    // Hors de portée pour l'instant : on dit d'abord où l'acheter
+    (n >= r.niveau ? l : plusTard).push({ icone: iconeObjet(m, 40), titre: `À fabriquer : ${m.nom}`, detail: `Recette de niveau ${r.niveau} (tu es au niveau ${n})`, panneau: 'etabli', props: { metier: r.metier, recette: r.id, lecture: !aLEtabli() } });
   }
   for (const r of D.tout.recoltes) if (r.objet === ref) {
     const m = systeme.metier(r.metier);
@@ -148,8 +149,11 @@ export function ouTrouver(compte: Compte, a: Artisan, ref: string): Piste[] {
   }
   for (const b of D.tout.boutiques) {
     const article = b.articles.find(x => x.objet === ref);
-    if (article) l.push({ icone: iconeUi('menu-boutique', 40), titre: b.nom, detail: `En boutique, ${nombre(article.prix ?? def.prix)} Blé` });
+    if (!article) continue;
+    const tenue = D.tout.pnj.find(p => p.boutique === b.id), lieu = tenue ? D.carte(tenue.carte) : null;
+    l.push({ icone: iconeUi('menu-boutique', 40), titre: b.nom, detail: `${nombre(article.prix ?? def.prix)} Blé${lieu ? ` ; ${lieu.carte.nom}, ${zoneDe(lieu.zone)}` : ''}`, ...(tenue ? { panneau: 'carte', props: { carte: tenue.carte } } : {}) });
   }
+  l.push(...plusTard);
   const betes: MonstreDef[] = [...D.tout.monstres, ...D.tout.boss];
   for (const m of betes) {
     const b = m.butin.find(x => x.objet === ref);

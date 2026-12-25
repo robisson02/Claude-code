@@ -1,4 +1,4 @@
-// Les effets nommés par les modules de boss : on reconnaît les mots, comme le fait le son (src/audio/evenements.ts), avec un repli qui convient à tout.
+// Les effets nommés par les modules de boss : d'abord les gestes propres à chacun (boss-gestes.ts), puis on reconnaît les mots, comme le fait le son (src/audio/evenements.ts), avec un repli qui convient à tout.
 import type { Case, ElementSort } from '../../types/commun';
 import type { Cible, Regie } from './regie';
 import { LUEUR, MATIERE } from './lot';
@@ -6,28 +6,11 @@ import { balayer, parCases } from './gestes';
 import { apparaitre, cloche, coup, soigner } from './coups';
 import { ANNEAU, BRILLE, ETOILE, FISSURE, FLASH, FUMEE, HALO, HALO_SOL, MATIERES, MOTTE, POINT, POUDRE, RAYONS, RESSERRE, SOUFFLE, TERRE } from './matieres';
 import { grain } from './nuee';
+import { GESTES, ONDE, PIECE, type Scenette, choc, frapperTout, papiers, sillage } from './boss-gestes';
 
 const PI = Math.PI, TOUR = PI * 2;
-type Scenette = (r: Regie, de: Cible, cases: readonly Case[], but: Cible) => number;
 
-const PAPIER = grain({ forme: ['papier-a', 'papier-b'], vie: [900, 1400], taille: [18, 28], vitesse: [50, 190], monte: [90, 230], poids: 190, air: 1.7, frisson: 90, tourne: [-5, 5], angle: [-PI, PI], rebond: 0, sort: 0.25 });
-const PIECE = grain({ forme: 'goutte', vie: [640, 980], taille: [9, 13], teinte: [0xffd24a], vitesse: [40, 150], monte: [140, 280], poids: 700, air: 0.3, rebond: 0.4, sort: 0.2, mode: MATIERE, sombre: 0x9a5a10 });
 const FILET = grain({ forme: 'filet', vie: [760, 760], taille: [112, 112], pousse: [0.8, 1], surgit: 0.15, entre: 0.06, sort: 0.35, monte: [-160, -160], poids: 1700, rebond: 0.1, pied: true, essentiel: true });
-const ONDE = grain({ forme: 'anneau', mode: LUEUR, sombre: 0.35, vie: [520, 520], taille: [330, 330], pousse: [0.12, 1], sort: 0.8, aplat: 0.5, essentiel: true });
-
-/** Frappe chaque case d'une matière ; sans case, le lanceur lui-même. */
-const frapperTout = (e: ElementSort, force = 0.45): Scenette => (r, de, cases, but) => {
-  if (!cases.length) { coup(r, e, de, force + 0.2, false); return 420; }
-  parCases(r, cases, but, 9, 40, 220, (x, y, t) => r.puis(t, () => coup(r, e, r.cible({ x, y }), cases.length > 4 ? force * 0.5 : force, false)));
-  return 480;
-};
-/** Une course qui soulève la poussière, de l'un à l'autre. */
-function sillage(r: Regie, de: Cible, but: Cible, terre: boolean, duree: number): void {
-  const n = Math.max(3, Math.min(9, Math.round(Math.hypot(but.x - de.x, but.y - de.y) / 26)));
-  for (let i = 0; i <= n; i++) { const k = i / n, x = de.x + (but.x - de.x) * k, y = de.y + (but.y - de.y) * k; r.puis(k * duree, () => { r.air.jeter(terre ? TERRE : POUDRE, 2, x, y, 3, 8, 0.7, 0.95); if (terre) r.air.jeter(MOTTE, 2, x, y, 4, 6, 0.6, 0.8); r.sol.poser(terre ? FISSURE : SOUFFLE, x, y, 0, terre ? 0.45 : 0.4); }); }
-}
-const papiers: Scenette = (r, de, _c, but) => { const c = but.pion ? but : de; r.air.jeter(PAPIER, 12, c.x, c.y, c.coeur + 10, 14, 1, 1, 0, TOUR, 0, 120); r.air.poser(POINT, c.x, c.y, c.coeur, 1, 0, 0, 0xfff2c8); r.air.jeter(BRILLE, 4, c.x, c.y, c.coeur, 30); return 460; };
-const choc: Scenette = (r, de, _c, but) => { if (Math.hypot(but.x - de.x, but.y - de.y) > 30) sillage(r, de, but, false, 200); r.puis(200, () => { coup(r, 'N', but, 0.75, false); r.sol.poser(FISSURE, but.x, but.y, 0, 1); r.secouer(5); }); return 480; };
 
 const SCENES: readonly [RegExp, Scenette | null][] = [
   [/^(soin|depart)$/, null], // le combat les double d'un événement ordinaire
@@ -66,6 +49,8 @@ const REPLI: Scenette = (r, de, cases, but) => {
 export function jouerBoss(r: Regie, effet: string, de: Cible | null, cases: readonly Case[]): number {
   const nom = effet.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''), pts = cases.map(c => r.vue.point(c)), n = pts.length || 1;
   const but = pts.length ? r.cible({ x: pts.reduce((s, p) => s + p.x, 0) / n, y: pts.reduce((s, p) => s + p.y, 0) / n }) : de, centre = r.vue.camera.centre, d = de ?? but ?? r.cible({ x: centre.x, y: centre.y + 40 });
+  const propre = GESTES[nom];
+  if (propre) return propre(r, d, cases, but ?? d);
   const s = SCENES.find(([m]) => m.test(nom));
   if (s && !s[1]) return 0;
   return (s?.[1] ?? REPLI)(r, d, cases, but ?? d);

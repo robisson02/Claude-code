@@ -281,6 +281,36 @@ const PEINTRES: Record<string, [number, number, Peintre]> = {
     g.fillStyle = 'rgba(255,240,196,.85)'; polygone(g, [19, 14.4, 25, 11.6, 59, 27.6, 53, 30.4]); g.fill(); polygone(g, [53, 30.4, 59, 27.6, 59, 37, 53, 40]); g.fillStyle = 'rgba(214,180,120,.8)'; g.fill();
     g.strokeStyle = '#6b3d17'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(16, 47); g.lineTo(16, 36); g.moveTo(12, 38.5); g.lineTo(16, 34.4); g.lineTo(20, 42.4); g.moveTo(26, 52); g.lineTo(26, 41); g.moveTo(22, 43.4); g.lineTo(26, 39.4); g.lineTo(30, 47.4); g.stroke();
   })],
+  // Un sac de toile rebondi, noué d'une ficelle, avec un épi peint dessus
+  sac: [66, 78, trace(g => {
+    g.lineJoin = g.lineCap = 'round'; const f = g.createRadialGradient(23, 40, 3, 33, 48, 37); f.addColorStop(0, '#f6e2b6'); f.addColorStop(0.55, '#d3ab66'); f.addColorStop(1, '#87592a');
+    g.beginPath(); g.moveTo(25, 22); g.bezierCurveTo(4, 30, 0, 60, 10, 71); g.quadraticCurveTo(33, 78, 56, 71); g.bezierCurveTo(66, 60, 62, 30, 41, 22); g.closePath(); g.fillStyle = f; g.fill(); g.strokeStyle = '#3b2210'; g.lineWidth = 3; g.stroke();
+    g.beginPath(); g.moveTo(26, 21); g.quadraticCurveTo(14, 11, 16, 5); g.quadraticCurveTo(25, 10, 33, 4); g.quadraticCurveTo(41, 10, 50, 5); g.quadraticCurveTo(52, 11, 40, 21); g.closePath(); g.fillStyle = '#ecd09a'; g.fill(); g.stroke();
+    for (const [l, t] of [[6, '#5b3413'], [3, '#e0a94f']] as const) { g.strokeStyle = t; g.lineWidth = l; g.beginPath(); g.moveTo(24, 22); g.quadraticCurveTo(33, 25, 42, 22); g.stroke(); }
+    g.strokeStyle = '#8a4f12'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(33, 67); g.lineTo(33, 41); g.stroke(); g.fillStyle = '#a9630f';
+    for (let i = 0; i < 4; i++) for (const c of [-1, 1]) { g.beginPath(); g.ellipse(33 + c * 5.2, 44 + i * 5.2, 4.8, 2.5, c * -0.75, 0, 7); g.fill(); }
+    g.beginPath(); g.ellipse(33, 37.5, 2.7, 4.8, 0, 0, 7); g.fill();
+  })],
+  // Une roulette de chariot : le caoutchouc, le moyeu et ses rayons
+  roulette: [52, 52, trace((g, w) => {
+    const c = w / 2; g.fillStyle = '#17181d'; g.beginPath(); g.arc(c, c, 24, 0, 7); g.fill(); g.strokeStyle = '#5a606d'; g.lineWidth = 2.6; g.beginPath(); g.arc(c, c, 20, 0, 7); g.stroke();
+    g.fillStyle = '#d3dae4'; g.beginPath(); g.arc(c, c, 14, 0, 7); g.fill(); g.strokeStyle = '#59616f'; g.lineWidth = 3.2; for (let i = 0; i < 5; i++) { const a = i / 5 * 6.283; g.beginPath(); g.moveTo(c, c); g.lineTo(c + Math.cos(a) * 13, c + Math.sin(a) * 13); g.stroke(); }
+    g.fillStyle = '#f2bd4e'; g.strokeStyle = '#3a2411'; g.lineWidth = 1.6; g.beginPath(); g.arc(c, c, 5, 0, 7); g.fill(); g.stroke();
+  })],
+  // Un torchon à carreaux rouges, tenu par deux coins
+  torchon: [104, 92, trace((g, w, h) => {
+    const bord = () => { g.beginPath(); g.moveTo(8, 10); g.quadraticCurveTo(52, 22, 96, 8); g.bezierCurveTo(88, 34, 100, 58, 90, 84); g.bezierCurveTo(70, 74, 52, 92, 34, 80); g.quadraticCurveTo(22, 74, 12, 84); g.bezierCurveTo(20, 56, 2, 36, 8, 10); g.closePath(); };
+    g.lineJoin = 'round'; g.save(); bord(); g.clip(); g.fillStyle = '#fff6ea'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(206,38,30,.62)'; for (let i = 0; i < 6; i++) { g.fillRect(i * 18 + 2, 0, 9, h); g.fillRect(0, i * 17 + 4, w, 8.5); }
+    const p = g.createLinearGradient(0, 0, w, 6); [0, 0.16, 0.34, 0.5, 0.68, 0.84, 1].forEach((k, i) => p.addColorStop(k, i & 1 ? 'rgba(255,255,255,.22)' : 'rgba(70,8,4,.36)')); g.fillStyle = p; g.fillRect(0, 0, w, h); g.restore();
+    bord(); g.strokeStyle = '#4a0e0a'; g.lineWidth = 3; g.stroke();
+  })],
+  // Un morceau arraché, à teinter : un bord net, le reste en dents
+  lambeau: [60, 46, trace(g => {
+    const f = g.createLinearGradient(8, 4, 48, 42); f.addColorStop(0, '#fff'); f.addColorStop(0.5, '#bdbdbd'); f.addColorStop(1, '#707070'); g.lineJoin = 'round';
+    polygone(g, [5, 9, 52, 4, 47, 12, 56, 19, 49, 25, 55, 33, 43, 36, 38, 43, 30, 36, 22, 42, 16, 33, 8, 34, 11, 22]); g.fillStyle = f; g.fill(); g.strokeStyle = 'rgba(30,30,30,.6)'; g.lineWidth = 2; g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(8, 11.5); g.lineTo(49, 6.8); g.stroke();
+  })],
+  brindille: [72, 28, trace(g => { g.lineCap = g.lineJoin = 'round'; for (const [c, l] of [['#2f1a0a', 8], ['#8a5a2c', 5], ['#cf9b62', 1.8]] as const) { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); g.moveTo(6, 20); g.quadraticCurveTo(34, 10, 66, 15); g.moveTo(34, 13.5); g.lineTo(46, 5); g.stroke(); } })],
   coeur: [60, 54, trace(g => {
     // Un gros cœur en sucre, brillant, avec sa petite étiquette
     const c = () => { g.beginPath(); g.moveTo(30, 50); g.bezierCurveTo(-8, 28, 6, -4, 30, 13); g.bezierCurveTo(54, -4, 68, 28, 30, 50); g.closePath(); }, f = g.createRadialGradient(20, 14, 2, 30, 26, 32); g.lineJoin = 'round';
@@ -306,6 +336,7 @@ const PEINTRES: Record<string, [number, number, Peintre]> = {
   'signe-muet': [64, 64, signe(g => { g.beginPath(); g.roundRect(-20, -17, 40, 26, 9); g.moveTo(-7, 9); g.lineTo(-10, 19); g.lineTo(3, 9); g.moveTo(-7, -10); g.lineTo(7, 2); g.moveTo(7, -10); g.lineTo(-7, 2); }, 5)],
   'signe-pas': [64, 64, signe(g => { g.beginPath(); g.moveTo(-9, -18); g.lineTo(-9, 4); g.quadraticCurveTo(-9, 14, 2, 14); g.lineTo(16, 14); g.quadraticCurveTo(17, 4, 6, 1); g.lineTo(3, -18); g.closePath(); }, 5)],
   'signe-cadenas': [64, 64, signe(g => { g.beginPath(); g.roundRect(-14, -3, 28, 21, 4); g.moveTo(-9, -4); g.lineTo(-9, -9); g.arc(0, -9, 9, Math.PI, 0); g.lineTo(9, -4); }, 5)],
+  'signe-note': [64, 64, signe(g => { g.beginPath(); g.ellipse(-8, 12, 4.6, 3, -0.4, 0, 7); g.moveTo(-3, 10); g.lineTo(-3, -17); g.quadraticCurveTo(1, -7, 12, -3); }, 6)],
   'signe-poids': [64, 64, signe(g => { g.beginPath(); g.moveTo(-11, -4); g.lineTo(11, -4); g.lineTo(18, 17); g.lineTo(-18, 17); g.closePath(); g.moveTo(6, -11); g.arc(0, -11, 6, 0, 7); }, 5)],
   'signe-couronne': [64, 64, signe(g => { g.beginPath(); g.moveTo(-18, 13); g.lineTo(-20, -11); g.lineTo(-9, 0); g.lineTo(0, -16); g.lineTo(9, 0); g.lineTo(20, -11); g.lineTo(18, 13); g.closePath(); }, 5)],
   'signe-ecu': [64, 64, signe(g => { g.beginPath(); g.moveTo(0, -19); g.quadraticCurveTo(8, -13, 17, -13); g.quadraticCurveTo(18, 10, 0, 20); g.quadraticCurveTo(-18, 10, -17, -13); g.quadraticCurveTo(-8, -13, 0, -19); g.closePath(); }, 5)],
@@ -318,14 +349,14 @@ export interface Cadre { /** 0 : formes calculées ; 1 : images peintes de l'atl
 export const CADRES: Cadre[] = [];
 const numeros = new Map<string, number>(), places = new Map<string, [number, number]>();
 {
-  let x = MARGE, y = MARGE, rang = 0;
+  // Des étagères, des plus hautes aux plus basses : chaque forme va sur la première où elle tient
+  const rangs: { x: number; y: number }[] = []; let bas = MARGE;
   for (const [nom, [w, h]] of Object.entries(PEINTRES).sort((a, b) => b[1][1] - a[1][1] || b[1][0] - a[1][0])) {
-    if (x + w + MARGE > COTE) { x = MARGE; y += rang + MARGE * 2; rang = 0; }
-    places.set(nom, [x, y]); rang = Math.max(rang, h);
+    let r = rangs.find(q => q.x + w + MARGE <= COTE);
+    if (!r) { r = { x: MARGE, y: bas }; rangs.push(r); bas += h + MARGE * 2; if (bas - MARGE > COTE) throw new Error('La feuille des formes déborde'); }
+    const { x, y } = r; places.set(nom, [x, y]); r.x += w + MARGE * 2;
     numeros.set(nom, CADRES.push({ tex: 0, u0: x / COTE, v0: 1 - y / COTE, u1: (x + w) / COTE, v1: 1 - (y + h) / COTE, w, h, px: 0.5 }) - 1);
-    x += w + MARGE * 2;
   }
-  if (y + rang > COTE) throw new Error('La feuille des formes déborde');
 }
 /** Numéro d'une forme calculée (« halo ») ou d'une image peinte (« fx-flamme »). */
 export function cadre(nom: string): number {

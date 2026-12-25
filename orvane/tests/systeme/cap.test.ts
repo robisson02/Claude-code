@@ -23,10 +23,23 @@ describe('ce que la quête attend', () => {
   it('devient quelqu\'un, une carte, une porte, des monstres ou une récolte', () => {
     expect(cibles('q-parler')).toEqual([{ cartes: ['prairie.village'], pnj: 'marchande' }]);
     expect(cibles('q-visiter')).toEqual([{ cartes: ['prairie.champ'] }]);
+    donner(a, 'cle-moulin');
     expect(cibles('q-donjon')).toEqual([{ cartes: ['prairie.porte'], porte: 'moulin' }]);
     expect(cibles('q-boss')).toEqual([{ cartes: ['prairie.porte'], porte: 'moulin' }]);
     expect(cibles('q-tuer')).toEqual([{ cartes: ['prairie.champ', 'prairie.porte'], monstres: ['mulot'] }]);
     expect(cibles('q-groupe')).toEqual([{ cartes: ['prairie.champ', 'prairie.porte'], monstres: [] }]);
+  });
+
+  it('mène à qui vend la clé, puis à la porte dès qu\'on l\'a dans la brigade', () => {
+    const guichet = [{ cartes: ['prairie.village'], pnj: 'marchande', etal: true, achat: 'cle-moulin' }], porte = [{ cartes: ['prairie.porte'], porte: 'moulin' }];
+    expect(cibles('q-donjon')).toEqual(guichet); expect(cibles('q-boss')).toEqual(guichet);
+    const b = creer(compte, { nom: 'Bis', niveau: 6 }); systeme.definirBrigade(compte, [a.id, b.id]);
+    donner(b, 'cle-moulin');
+    expect(cibles('q-donjon'), 'un équipier l\'a dans son sac').toEqual(porte);
+    aller(a, 'prairie.porte'); ok(systeme.entrerDonjon(compte, 'moulin', 0)); systeme.sortirDonjon(compte);
+    expect(cibles('q-donjon'), 'la visite reste ouverte : la clé est déjà payée').toEqual(porte);
+    systeme.quitterDonjon(compte);
+    expect(cibles('q-donjon')).toEqual(guichet);
   });
 
   it('mène le geste du métier vers les monstres à sa mesure', () => {

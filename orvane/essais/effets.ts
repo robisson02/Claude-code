@@ -31,6 +31,8 @@ const PLANCHES: Record<string, string[]> = {
   cases: ['danger', 'sur', 'brulure', 'glace', 'danger:parking', 'parking', 'plaque', 'ombre', 'lumiere', 'lumiere-basse', 'rayon-de-soleil', 'volet-ferme', 'cordon-de-volet', 'etiquette-invendu', 'taupiniere-marchande', 'taupiniere-marchande-ouverte', 'brique-de-lait', 'lanterne-allumee', 'lanterne-eteinte', 'coup-de-coeur', 'arrivage-perceuse', 'case-basse', 'mot-inconnu', 'courant-d-air', 'etal-rouvert', 'brasero', 'butte-rocher', 'gros-lot-colis', 'rocher-de-la-salle', 'tas-de-pommes-de-terre', 'nid-tas-de-brindilles', 'pont-de-caramel', 'pont-de-caramel-fendu', 'danger-moutarde', 'sur-bulle', 'eau-du-circuit-est', 'fil-mycelium', 'terre-nette', 'gueule-noire', 'abri-menton', 'danger-soldes'].map(x => `sol:case:${x}@1500`),
   etale: a(['sol:nappe:E~0,0', 'sol:nappe:F~0,0', 'sol:nappe:N~0,0', 'sol:fournee:F:3'], [60, 140, 240, 420]),
   etats: ETATS.flatMap(e => [`etat:${e}@220`, `etat:${e}@600`]), nappes: a(E.map(e => `poser:nappe:${e}`), [60, 160, 320]).concat(a(['poser:piege:T', 'poser:fournee:F', 'poser:graine:T', 'poser:ustensile:N'], [160, 340])),
+  gestes: a(['lucidite>lui', 'voeux-offerts>zone', 'courant>lui', 'ole-torchon>lui', 'boutique-ouvre>lui', 'champi-gnon>lui', 'garde>lui', 'compte>lui', 'fil-coupe>lui', 'pousse-boutique>zone', 'ficelle-casse>lui', 'dechire-carton>lui', 'dechire-film>lui', 'dechire-blister>lui', 'dechire-polystyrene>lui', 'dechire-bulle>lui', 'dechire-sachet>lui', 'biscuit-sort>lui', 'boite-pliee>lui', 'renvoi-film>lui', 'sachet-vole'].map(n => `boss:${n}`), [110, 240, 400]),
+  gestes2: a(['bulle-pop>zone', 'colis-tombe>zone', 'carton-livre>lui', 'volet-ouvert>zone', 'grille>lui', 'miettes>lui', 'brume-tombe>zone', 'brume-dissipee>lui', 'oreilles>lui', 'rire-apaise>lui', 'hurle-le-tube>zone', 'hurle-larsen>lui', 'rire-etrangle', 'chute-objet>lui', 'poudre-miettes>lui', 'chute-brindille>lui', 'envol-moineau', 'tic-du-pied>lui', 'garde-balancier>lui', 'sac-vole>lui', 'sac-en-joue>lui', 'rat-fle>zone', 'recrache>zone', 'trone-casse>lui', 'sac-rendu>lui'].map(n => `boss:${n}`), [110, 240, 400]),
   boss: ['hurlement', 'coup-de-soldes', 'etiquette', 'rate', 'grignote', 'terre-sortie', 'terre-plonge', 'terre-creuse', 'ruee', 'eblouie', 'choc-bosse', 'terrain:plein', 'terrain:vide', 'cloche', 'porte', 'filet', 'saut', 'appel', 'vague', 'inconnu'].flatMap(b => [`boss:${b}@160`, `boss:${b}@360`])
 };
 
@@ -70,7 +72,7 @@ const ecran = creerEcran('t', {
         case 'soin': fx.soin(lui.coeur, 0.5); break; case 'bouclier': fx.bouclier(lui.pieds); break; case 'etat': fx.etat(lui.coeur, x as EtatId); break;
         case 'poser': fx.poser(x === 'nappe' ? zone : [C], y as ElementSort, x as ObjetAuSol['quoi']); break;
         case 'ecrasement': fx.ecrasement(lui.coeur); break; case 'chute': fx.chute(lui.pieds, x === 'grand'); break; case 'apparition': fx.apparition(lui.pieds); break;
-        case 'rebond': await fx.rebond(moi.coeur, lui.coeur, el); break; case 'boss': await fx.boss(s.slice(5), moi.pieds, /terre|terrain|vague|appel|filet|ruee|choc|saut|inconnu/.test(s) ? zone : []); break;
+        case 'rebond': await fx.rebond(moi.coeur, lui.coeur, el); break; case 'boss': { const [nom = '', ou = ''] = s.slice(5).split('>'); await fx.boss(nom, moi.pieds, ou === 'lui' ? [B] : ou === 'moi' ? [A] : ou === 'zone' || (!ou && /terre|terrain|vague|appel|filet|ruee|choc|saut|inconnu/.test(nom)) ? zone : []); break; }
         case 'sol': sol.maj(s.slice(4).split('+').map((d, i) => objet(d, i))); break;
         case 'rien': break;
       }
