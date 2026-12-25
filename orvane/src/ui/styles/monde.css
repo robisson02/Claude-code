@@ -192,6 +192,10 @@
 .monde__but .icone { position: relative; }
 .monde__but--repere::before { background: linear-gradient(45deg, #1C5670, #3C9FB4); }
 .monde__but--cote { margin-left: 14px; }
+.monde__but--piste::before { background: linear-gradient(45deg, #A86A14, #F0C04A); }
+/* La direction de l'indice, au pied de l'épingle : ici le nord est en haut. */
+.monde__but--piste[data-vers]::after { content: ''; position: absolute; left: 50%; top: 54px; width: 46px; height: 15px; margin-top: -7px; transform-origin: 0 50%; background: linear-gradient(90deg, rgb(226 87 30 / .2), #E2571E 45%); clip-path: polygon(0 36%, 62% 36%, 62% 0, 100% 50%, 62% 100%, 62% 64%, 0 64%); }
+.monde__but--piste[data-vers='N']::after { transform: rotate(-90deg); } .monde__but--piste[data-vers='S']::after { transform: rotate(90deg); } .monde__but--piste[data-vers='O']::after { transform: rotate(180deg); }
 .monde__grille { position: absolute; left: calc((var(--x) - 1.5) * var(--z) * 1px); top: calc((var(--y) - 1.5) * var(--z) * 1px); width: calc(var(--z) * 3px); height: calc(var(--z) * 3px); border-radius: 12px; pointer-events: none; background: linear-gradient(rgb(255 250 230 / .5) 1.5px, transparent 1.5px) 0 0 / calc(var(--z) * 1px) calc(var(--z) * 1px), linear-gradient(90deg, rgb(255 250 230 / .5) 1.5px, transparent 1.5px) 0 0 / calc(var(--z) * 1px) calc(var(--z) * 1px); box-shadow: inset 0 0 0 2.5px rgb(255 226 150 / .95), 0 0 0 2px rgb(74 36 6 / .6); }
 .monde__choix { position: absolute; left: calc((var(--x) - .5) * var(--z) * 1px); top: calc((var(--y) - .5) * var(--z) * 1px); width: calc(var(--z) * 1px); height: calc(var(--z) * 1px); border-radius: 10px; pointer-events: none; box-shadow: inset 0 0 0 3.5px #FFD66E, inset 0 0 16px rgb(255 214 110 / .8), 0 0 0 2px #5E2E0E; }
 

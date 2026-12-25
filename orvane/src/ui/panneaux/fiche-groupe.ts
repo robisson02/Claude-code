@@ -1,9 +1,11 @@
 // La fiche d'un groupe de monstres touché sur le terrain : qui, à quel point c'est dur, ce que ça rapporte. Et « Engager ».
 import { systeme } from '../../systeme';
+import { D } from '../../donnees';
 import { jeu } from '../../noyau/jeu';
 import { monde } from '../../monde';
 import { espaces, nombre } from '../../noyau/textes';
 import { iconeElement, iconeObjet, iconeUi } from '../../rendu/icones';
+import { CHASSE } from '../../systeme/constantes';
 import type { ModuleMonde } from '../../types/api';
 import type { EtatGroupe } from '../../types/etat';
 import { bouton, jauge, vide } from '../composants';
@@ -83,8 +85,8 @@ definirPanneau<PropsGroupe>({
       h('dl', null,
         h('div', null, h('dt', null, iconeUi('ui-xp', 30), h('span', null, 'XP')), h('dd', null, nombre(gains.xp))),
         h('div', null, h('dt', null, iconeUi('ui-ble', 30), h('span', null, 'Blé')), h('dd', null, nombre(gains.ble))),
-        h('div', { class: gains.arrivage ? 'chiffres__plus' : '' }, h('dt', null, iconeUi('ui-sablier', 30), h('span', null, 'Arrivage')), h('dd', null, `+${gains.arrivage} %`))),
-      h('p', null, espaces(`${tous.length > 1 ? `Pour ${moi.nom}. ` : ''}${gains.arrivage >= 100 ? 'C’est le meilleur moment : il n’attendra pas mieux.' : 'Plus un groupe attend, plus il rapporte.'}`)));
+        gains.tresses ? h('div.chiffres__plus', null, h('dt', null, iconeObjet(D.objet(CHASSE.monnaie), 30), h('span', null, 'Tresses')), h('dd', null, nombre(gains.tresses))) : h('div', { class: gains.arrivage ? 'chiffres__plus' : '' }, h('dt', null, iconeUi('ui-sablier', 30), h('span', null, 'Arrivage')), h('dd', null, `+${gains.arrivage} %`))),
+      h('p', null, espaces(`${tous.length > 1 ? `Pour ${moi.nom}. ` : ''}${gains.tresses ? 'La piste s’arrête ici, et la malle le sait.' : gains.arrivage >= 100 ? 'C’est le meilleur moment : il n’attendra pas mieux.' : 'Plus un groupe attend, plus il rapporte.'}`)));
     const butin = gains.butin.length ? h('section.butin', null, h('h3.titre-section', null, h('span', null, 'Butin possible')),
       casesObjets(gains.butin.map(b => ({ objet: b.objet, sous: connu(b.de) ? texteTaux(b.chance) : '?', coin: b.quete ? h('span.coin-quete', { title: 'Pour une quête' }, iconeUi('menu-quetes', 20), h('span.lu', null, 'pour une quête')) : null })), 54),
       cachee ? h('p.note', null, espaces('Les « ? » se dévoilent en battant ces monstres plusieurs fois.')) : null) : null;

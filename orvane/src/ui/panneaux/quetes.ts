@@ -8,7 +8,7 @@ import { nomPnj, pnjDeFin } from '../../systeme/quetes';
 import type { QueteDef } from '../../types/contenu';
 import type { Artisan, Compte } from '../../types/etat';
 import ordre from '../../../donnees/communs/zones-ordre.json';
-import { bouton, jauge, onglets, pastille, titreSection, vide } from '../composants';
+import { bouton, jauge, ligne, onglets, pastille, titreSection, vide } from '../composants';
 import { h, type Enfant } from '../dom';
 import { definirPanneau, ouvrirPanneau, type Contexte } from '../panneaux';
 import { fr, niveauxDe, nomCarte, nomZone, portrait, reussi, zoneDeCarte } from './monde/commun';
@@ -45,13 +45,15 @@ definirPanneau<{ quete?: string; onglet?: Onglet }>({
 // --- En cours : des bons de commande pincés sur le rail -----------------------------------------------------------------
 
 function enCours(c: C, moi: Artisan, liste: QueteDef[]): void {
+  const piste = systeme.chasse(jeu.compte), i = systeme.indice(jeu.compte);
+  if (piste) c.corps.append(ligne({ icone: portrait('malle-honnete', 40), titre: 'Chasse aux Tresses d’or', detail: `${i ? `Indice ${i.trouves + 1} sur ${i.total}` : 'La malle t’attend'}${piste.suivie ? ', la boussole suit la piste' : ''}`, cle: 'chasse', clic: () => void ouvrirPanneau('chasse') }));
   if (!liste.length) { c.corps.append(vide('Aucun bon en attente. Va parler aux habitants : ils ont toujours besoin d’un coup de main.', 'menu-messages')); return; }
   const ouvert = (c.etat.ouvert as string | null | undefined) === undefined ? c.props.quete ?? liste[0]!.id : c.etat.ouvert as string | null;
   c.corps.append(h('div.rail', null, liste.map(q => bon(c, moi, q, q.id === ouvert))));
 }
 
 function bon(c: C, moi: Artisan, q: QueteDef, ouvert: boolean): HTMLElement {
-  const p = systeme.progression(moi, q.id)!, suivie = moi.queteSuivie === q.id, rendre = dernierPas(moi, q.id), g = GENRES[q.type], rang = q.etapes.indexOf(p.etape) + 1, lieu = lieuDeQuete(moi, q);
+  const p = systeme.progression(moi, q.id)!, suivie = moi.queteSuivie === q.id && !systeme.chasse(jeu.compte)?.suivie, rendre = dernierPas(moi, q.id), g = GENRES[q.type], rang = q.etapes.indexOf(p.etape) + 1, lieu = lieuDeQuete(moi, q);
   const faits = p.objectifs.reduce((s, o) => s + o.fait / Math.max(1, o.total), 0), tete = h('button.bon__tete', { type: 'button', 'aria-expanded': String(ouvert), data: { cle: `bon-${q.id}` }, onclick: () => { c.etat.ouvert = ouvert ? null : q.id; c.rafraichir(); } },
     iconeUi(g.icone, 40), h('span', null, h('strong', null, fr(q.nom)), h('small', null, `${g.nom}, niveau ${q.niveau}${q.zone ? `, ${nomZone(q.zone)}` : ''}`)),
     rendre ? pastille('À rendre', 'ok') : suivie ? pastille('Suivie', 'or') : null);

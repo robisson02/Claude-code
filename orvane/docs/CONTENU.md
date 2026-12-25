@@ -333,6 +333,7 @@ un bavardage : on pourrait la redemander.
 | `niveau 36`, `commande fait-main` | |
 | `vendre x2`, `acheter x2`, `livrer` | à un marchand ou au Comptoir ; `livrer` : la Commande du jour |
 | `concours` | un match du Concours des Halles, gagné ou perdu |
+| `chasse` | une chasse aux Tresses d'or menée au bout ; il faut que quelqu'un ouvre le panneau (`{ouvrir chasse}`) |
 
 Plusieurs objectifs dans une étape : `"faire": ["tuer sucricate x2", "visiter dune-part"]`. **Une seule rencontre par étape.** Ne commence pas une quête par
 `parler` à celui qui vient de la donner : le joueur vient de lui parler.
@@ -433,6 +434,14 @@ drôle et tendre. Entre deux quêtes, il se passe des mois : il a changé un peu
 et les bêtes (`nom`, `genre` mascotte ou monture, `niveau`, `profil` de caractéristiques, `ingredients`, `texte`). `npx tsx outils/monter-elevage.ts` calcule les prix, les
 quantités, les valeurs et l'XP. Une bête nouvelle demande un dessin (`outils/art/betes.py` repeint une créature du jeu), une taille dans `src/rendu/montures.ts`, puis
 `python3 outils/art/plan_atlas.py` et `python3 outils/art/atlas.py elevage elevage-montures portraits-2`.
+
+**La chasse aux Tresses d'or** s'écrit dans `docs/chasse.json` : la monnaie, l'étal d'Ella Trouvé, ses trois panoplies (`niveau`, `profil`, et pour chaque pièce son nom, sa forme, ses
+couleurs, son texte et son prix en Tresses), ses deux bêtes et la Malle-Honnête. `npx tsx outils/monter-chasse.ts` écrit `donnees/communs/chasse/`. Les règles sont dans la BIBLE (§8), les
+nombres dans `CHASSE` (`src/systeme/constantes.ts`) et `PISTE` (`src/monde/chasse.ts`). Les indices ne s'écrivent pas : tout décor nommé d'un pays peut en être un, pourvu qu'il soit
+assez grand (0,85 case), rare sur sa carte (quatre au plus) et qu'on puisse aller le toucher. Un beau décor unique par carte fait donc aussi une meilleure chasse.
+
+Une boutique peut se faire payer autrement qu'en Blé : `"monnaie": "<objet>"` dans `donnees/communs/boutiques.json` ou dans un fichier `boutiques.json` d'un sous-dossier de `communs`. Ses prix
+sont alors en nombre de cet objet, qui peut lui-même ne rien valoir en Blé. Un habitant ouvre une boutique partagée avec `"vend": ["boutique <id>"]`.
 
 ## 8. Les zones à part
 

@@ -107,10 +107,12 @@ export function fouiller(compte: Compte, artisan: Artisan, decor: string): Resul
     return { ok: true, malle: !suite };
   });
 }
-/** À deux pas de l'artisan, sans boucher un passage ni pousser un habitant. */
+/** À côté de l'artisan, sans boucher un passage ni pousser un habitant : à sa droite ou à sa gauche plutôt que devant, elle le cacherait. */
 function placeDeLaMalle(id: string, [x, y]: Case): Case {
   const k = monde.carte(id), prises = [...k.pnj.map(p => p.case), ...k.recoltes.map(r => r.case), ...k.sorties.flatMap(s => s.cases), ...k.passages.map(p => p.acces)];
-  return monde.caseLibre(k, [x, y], ([a, b]) => Math.abs(a - x) + Math.abs(b - y) < 2 || prises.some(([p, q]) => p === a && q === b)) ?? [x, y];
+  const libre = (pres: Case) => monde.caseLibre(k, pres, ([a, b]) => Math.abs(a - x) + Math.abs(b - y) < 2 || prises.some(([p, q]) => p === a && q === b)), loin = ([a, b]: Case, [p, q]: Case) => Math.abs(a - p) + Math.abs(b - q);
+  for (const [i, j] of [[2, -2], [-2, 2], [0, -3], [-3, 0], [3, -1], [-1, 3]] as const) { const vise: Case = [x + i, y + j], c = libre(vise); if (c && loin(c, vise) <= 1) return c; }
+  return libre([x, y]) ?? [x, y];
 }
 
 /** On quitte la carte de l'indice par où il menait : on est passé devant sans le voir. La boussole y ramène, et le montre. */

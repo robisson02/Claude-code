@@ -14,8 +14,8 @@ export interface Piste {
   decor: string;
   carte: string;
 }
-/** `plusLoin` : cartes à traverser, au plus. `nombre` : un décor répété davantage sur une carte n'est plus un repère. `haut` : en cases ; plus bas, le doigt le manque. */
-export const PISTE = { plusLoin: 4, nombre: 4, haut: 0.85 };
+/** `plusLoin` : cartes à traverser, au plus. `nombre` : un décor répété davantage sur une carte n'est plus un repère. `haut` : en cases ; plus bas, le doigt le manque. `duPays` : le poids d'un décor propre au pays ; les curiosités, semées partout, en ont un de 1. */
+export const PISTE = { plusLoin: 4, nombre: 4, haut: 0.85, duPays: 2.5 };
 
 /** Un décor que l'on peut aller fouiller, et les cases d'où on le touche. */
 export interface Trace { decor: string; case: Case; emprise: [number, number]; acces: Case[] }
@@ -51,7 +51,7 @@ export function piste(depart: string, alea: Alea, o: { permise?: (zone: string) 
     const vus = new Set<string>(), possibles: { valeur: Piste; poids: number }[] = [];
     toutDroit(depart, bord, o.permise).forEach((id, k) => {
       const c = monde.carte(id), noms = [...new Set(c.decors.map(d => d.id))];
-      if (k) for (const decor of traces(c, nombre).keys()) if (!vus.has(decor) && !sauf.has(decor)) possibles.push({ valeur: { bord, decor, carte: id }, poids: 1 / k });
+      if (k) for (const decor of traces(c, nombre).keys()) if (!vus.has(decor) && !sauf.has(decor)) possibles.push({ valeur: { bord, decor, carte: id }, poids: (decorNomme(decor)?.usage === 'curiosite' ? 1 : PISTE.duPays) / k });
       for (const n of noms) vus.add(n);
     });
     const p = alea.pondere(possibles);

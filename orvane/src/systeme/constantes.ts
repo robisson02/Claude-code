@@ -138,7 +138,7 @@ export const CHASSE = {
   indices: [3, 6] as const,
   tresses: [1, 3] as const,
   /** L'XP et le Blé de la malle, en combats ordinaires : elle paie aussi la marche. */
-  gains: [2.5, 4.5] as const,
+  gains: [1.2, 2.1] as const,
   /** Un pays un peu plus haut que soi reste permis. */
   ecart: 2,
   /** On part plutôt d'un village de son niveau, et plutôt près : à tant de niveaux ou de cartes, deux fois moins souvent. */

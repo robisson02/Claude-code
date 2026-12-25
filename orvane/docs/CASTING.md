@@ -116,4 +116,4 @@ Un pays en paix (`"paisible": true`, la Mer de Crème anglaise) n'a ni `monstres
 - Bois et pierre : buche, branche, ecorce, liege, resine, sel-cristal, sel-tas, craie, pierre, lingot, charbon, braise, gemme, glace, sable, argile
 - Enseignes : etiquette, ticket, carton, ressort, boulon, neon, cable, tole, film, bouchon, capsule, jeton, roue, puce, ampoule
 - À manger et à boire : fiole, soupe-bol, bouteille, tasse, gourde, pain-de-route, sandwich, conserve
-- Divers : cle, cle-croute, lettre, parchemin, livre, plan, clochette, panier, coffret, ficelle, tissu, poudre-etoile, cendre, encre
+- Divers : cle, cle-croute, lettre, parchemin, livre, plan, clochette, panier, coffret, ficelle, tresse, tissu, poudre-etoile, cendre, encre

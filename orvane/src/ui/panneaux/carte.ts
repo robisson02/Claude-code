@@ -4,6 +4,7 @@ import { D } from '../../donnees';
 import { noeud } from '../../monde/graphe';
 import { jeu } from '../../noyau/jeu';
 import { iconeObjet, iconeUi } from '../../rendu/icones';
+import { CHASSE } from '../../systeme/constantes';
 import { defQuete } from '../../systeme/quetes';
 import type { CarteDef } from '../../types/contenu';
 import { aide } from '../base/bulles';
@@ -155,12 +156,15 @@ definirPanneau<{ carte?: string; zone?: string }>({
     if (but && !Number.isNaN(but.x)) plan.append(h(`span.monde__but${ici && ici.x === but.x && ici.y === but.y ? '.monde__but--cote' : ''}`, { 'aria-hidden': 'true', ...place(but.x, but.y) }, iconeUi('menu-quetes', 30)));
     const drapeau = compte && moi ? placeDe(liste, systeme.repere(compte) ?? '') : null;
     if (drapeau && !Number.isNaN(drapeau.x)) plan.append(h('span.monde__but.monde__but--repere', { 'aria-hidden': 'true', ...place(drapeau.x, drapeau.y) }, iconeUi('ui-pas', 28)));
+    // La piste des Tresses d'or : d'où elle part, et par où
+    const e = compte && moi ? systeme.chasse(compte) : null, trace = e ? placeDe(liste, e.malle?.carte ?? (e.indice!.manque ? e.indice!.carte : e.indice!.depuis)) : null;
+    if (e && trace && !Number.isNaN(trace.x)) plan.append(h(`span.monde__but.monde__but--piste${ici && ici.x === trace.x && ici.y === trace.y ? '.monde__but--cote' : ''}`, { 'aria-hidden': 'true', data: { vers: e.indice && !e.indice.manque ? e.indice.bord : null }, ...place(trace.x, trace.y) }, iconeObjet(D.objet(CHASSE.monnaie), 28)));
     if (ici && !Number.isNaN(ici.x)) plan.append(h('span.monde__toque', { 'aria-hidden': 'true', ...place(ici.x, ici.y) }));
     cadre.append(h('div.monde__outils', null,
       boutonRond('menu-plus', 'Zoomer', () => zoomer(1.45), { taille: 48 }), boutonRond('menu-moins', 'Dézoomer', () => zoomer(1 / 1.45), { taille: 48 }),
       ici ? boutonRond('menu-artisan', 'Me retrouver', () => { if (Number.isNaN(ici.x)) choisir(ici.pays, null); else aller(ici.x, ici.y, Math.max(vue.z, 56)); }, { taille: 48 }) : null,
       aide(h('ul.monde__legende', null,
-        h('li', null, h('span.monde__toque', null), 'toi'), h('li', null, iconeUi('menu-quetes', 24), 'ta quête suivie'), h('li', null, iconeUi('ui-pas', 24), 'ton repère : la boussole y mène'), h('li', null, iconeUi('el-feu', 24), 'un Four banal allumé'),
+        h('li', null, h('span.monde__toque', null), 'toi'), h('li', null, iconeUi('menu-quetes', 24), 'ta quête suivie'), h('li', null, iconeUi('ui-pas', 24), 'ton repère : la boussole y mène'), h('li', null, iconeObjet(D.objet(CHASSE.monnaie), 24), 'ta piste de Tresses d’or'), h('li', null, iconeUi('el-feu', 24), 'un Four banal allumé'),
         h('li', null, iconeUi('menu-oeil', 24), 'un portrait : le boss du donjon'), h('li', null, iconeUi('menu-valider', 24), 'pays fleuri : libéré'), h('li', null, iconeUi('menu-verrou', 24), 'pays terne : tenu par une Enseigne')), 'Légende')));
 
     // --- La fiche du pays touché ------------------------------------------------------------------------------------------------

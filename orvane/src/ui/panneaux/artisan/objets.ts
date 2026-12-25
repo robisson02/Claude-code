@@ -1,11 +1,11 @@
 // Ce que les panneaux disent d'un objet : rayon du sac, comparaison avec ce qu'on porte, où le trouver, ce qu'il fait quand on l'utilise.
 import { systeme } from '../../../systeme';
-import { EMPLACEMENTS, METIERS, PAIN_DE_ROUTE, PLACES } from '../../../systeme/constantes';
+import { CHASSE, EMPLACEMENTS, METIERS, PAIN_DE_ROUTE, PLACES } from '../../../systeme/constantes';
 import { nomEtat, valeurPain } from '../../../combat';
 import type { ObjetDeCombat } from '../../../combat/objets';
 import { D } from '../../../donnees';
 import { iconeObjet, iconeUi, portraitMonstre } from '../../../rendu/icones';
-import { nombre, pluriel, sansAccents } from '../../../noyau/textes';
+import { aQui, nombre, pluriel, sansAccents, somme } from '../../../noyau/textes';
 import type { ButinDef, CaracObjet, EffetConso, EmplacementObjet, MonstreDef, ObjetDef } from '../../../types/contenu';
 import type { Artisan, Compte, Emplacement, InstanceObjet } from '../../../types/etat';
 import { h } from '../../dom';
@@ -138,6 +138,10 @@ const tauxLisible = (b: ButinDef): string => (b.taux >= 10 ? `${Math.round(b.tau
 /** Recette, boutiques, récoltes, monstres, quêtes, donjons. Un monstre jamais croisé garde son secret : on ne donne que sa région. */
 export function ouTrouver(compte: Compte, a: Artisan, ref: string): Piste[] {
   const l: Piste[] = [], plusTard: Piste[] = [], def = systeme.objet(ref);
+  if (ref === CHASSE.monnaie) {
+    const ella = D.tout.pnj.find(p => p.dialogue && p.boutique && D.tout.boutiques.some(b => b.id === p.boutique && b.monnaie === ref)), vue = ella && !!compte.compteurs[`pnj:${ella.id}`];
+    l.push({ icone: portraitMonstre(D.monstre(CHASSE.malle).dessin, 40, { silhouette: !compte.bestiaire[CHASSE.malle]?.vu }), titre: 'Au bout d’une chasse', detail: vue ? 'Prends une piste, elle mène à une malle' : ella ? `Demande une piste ${aQui(ella.nom)}, ${zoneDe(D.carte(ella.carte).zone)}` : 'Une piste mène à une malle', ...(vue ? { panneau: 'chasse' } : ella ? { panneau: 'carte', props: { carte: ella.carte } } : {}) });
+  }
   for (const r of D.tout.recettes) if (r.objet === ref) {
     const m = systeme.metier(r.metier), n = systeme.niveauMetier(a, r.metier);
     // Hors de portée pour l'instant : on dit d'abord où l'acheter
@@ -151,7 +155,7 @@ export function ouTrouver(compte: Compte, a: Artisan, ref: string): Piste[] {
     const article = b.articles.find(x => x.objet === ref);
     if (!article) continue;
     const tenue = D.tout.pnj.find(p => p.boutique === b.id), lieu = tenue ? D.carte(tenue.carte) : null;
-    l.push({ icone: iconeUi('menu-boutique', 40), titre: b.nom, detail: `${nombre(article.prix ?? def.prix)} Blé${lieu ? ` ; ${lieu.carte.nom}, ${zoneDe(lieu.zone)}` : ''}`, ...(tenue ? { panneau: 'carte', props: { carte: tenue.carte } } : {}) });
+    l.push({ icone: iconeUi('menu-boutique', 40), titre: b.nom, detail: `${somme(article.prix ?? def.prix, b.monnaie && D.objet(b.monnaie).nom)}${lieu ? ` ; ${lieu.carte.nom}, ${zoneDe(lieu.zone)}` : ''}`, ...(tenue ? { panneau: 'carte', props: { carte: tenue.carte } } : {}) });
   }
   l.push(...plusTard);
   const betes: MonstreDef[] = [...D.tout.monstres, ...D.tout.boss];

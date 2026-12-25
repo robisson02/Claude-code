@@ -294,6 +294,8 @@ niveau 192. Celles des pays (dix-sept mascottes, dix montures) se gagnent toujou
   objet, variation selon l'offre et la demande, taxe de 2 %. On y met en vente ses objets, ils partent en quelques minutes à quelques heures.
   Il se consulte de partout, par le menu « Plus ».
 - Le **garde-manger** (banque) : partagé entre les artisans du compte.
+- Les **Tresses d'or** ne se vendent ni ne s'achètent : on les gagne au bout d'une chasse (§8), et on les échange à l'étal d'Ella Trouvé, à la Descente de Grand-Étal,
+  contre trois panoplies (niveaux 20, 74 et 156), une mascotte et une monture que l'on ne trouve pas ailleurs.
 
 ## 8. Quêtes et histoire
 - **La Reconquête des étals**, l'histoire principale : un chapitre par zone (27), 5 à 8 étapes chacun. Le chapitre montre ce que l'Enseigne
@@ -315,6 +317,14 @@ niveau 192. Celles des pays (dix-sept mascottes, dix montures) se gagnent toujou
 - **Succès** : au moins 200 (zones, boss sous condition, collections, métiers, exploration, panoplies, humour), avec des points et
   des titres. Ceux de chaque zone sont montés tout seuls ; ceux de tout le jeu sont écrits dans `donnees/communs/succes.json`. Une partie
   commencée avec une version plus ancienne reçoit sans bruit ceux qu'elle méritait déjà.
+- **La chasse aux Tresses d'or**, dès le niveau 13, avec Ella Trouvé (quête « Qui cherche truffe »), puis d'où l'on veut par le menu « Plus ». Un **indice** donne une direction et un
+  décor : « Vers l'est, jusqu'à voir : l'Épouvan-ail ». On marche tout droit, de carte en carte, jusqu'à le reconnaître ; on le touche, on **fouille**, et l'indice suivant en sort.
+  Trois indices pour une petite chasse, six pour une grande, une seule à la fois pour tout le compte. Au bout, **la Malle-Honnête** sort de terre : un monstre rare, un niveau au-dessus
+  de la brigade, qui rend à chacun une Tresse d'or (trois pour une grande chasse) et paie en XP et en Blé la marche qui a mené à elle, environ deux combats et demi, ou quatre et demi.
+  Règles d'un bon indice (`src/monde/chasse.ts`) : quatre cartes plus loin au plus ; le décor ne se voit sur aucune des cartes traversées avant ; on peut aller le toucher ; jamais dans un pays
+  dont le premier niveau dépasse de plus de deux celui de la chasse. La **boussole** montre la direction, pas l'endroit où s'arrêter ; si l'on passe devant sans le voir, le jeu le dit et y ramène.
+  Le décor luit quand on est tout près. La toute première piste part de l'endroit où l'on est ; les suivantes, d'un village déjà visité, de préférence de son niveau et pas trop loin. Une défaite
+  contre la malle n'efface rien : elle attend au même endroit. Suivre une quête met la piste en pause, sans la perdre.
 - **L'Implantation** : une fois le chapitre de Grand-Étal fini, le Moineau-Prix revient bâtir son nid. Le nid gagne des brindilles chaque
   jour ; fabriquer, vendre, acheter et livrer la Commande du jour en retirent (une fois par jour chacun). Nid fini : un étal ferme, et on peut
   défier l'oiseau au niveau de l'artisan ; vaincu, il laisse une brindille d'embrouille et tout recommence.

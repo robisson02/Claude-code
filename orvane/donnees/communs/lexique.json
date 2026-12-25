@@ -118,6 +118,7 @@
     {"id": "sans-fin", "mot": "Service sans fin", "groupe": "defis", "def": "Des étages de plus en plus durs. Entre deux étages, tu prends une recette qui t'aide et une contrainte qui te gêne. Jusqu'où tiendras-tu ?", "aussi": ["étage"], "icone": "ui-sablier"},
     {"id": "concours", "mot": "Concours des Halles", "groupe": "defis", "def": "Ta brigade contre d'autres, menées par l'ordinateur. Chaque victoire fait monter ta cote, chaque défaite la fait descendre.", "aussi": ["cote"], "icone": "ui-epee"},
     {"id": "jour", "mot": "Commande du jour", "groupe": "defis", "def": "Une fête et une livraison par jour. Livre-la : tu gagnes du Blé, de l'XP, et un bonus jusqu'à minuit.", "aussi": ["fête", "calendrier"], "icone": "menu-calendrier"},
+    {"id": "chasse", "mot": "Chasse aux Tresses d'or", "groupe": "defis", "def": "Un indice : une direction, et un décor à reconnaître. Touche-le pour fouiller. Au bout de la piste, une malle rend des Tresses d'or, à échanger chez Ella Trouvé.", "aussi": ["indice", "piste", "trésor", "tresse", "malle"], "icone": "menu-oeil"},
     {"id": "bestiaire", "mot": "Bestiaire", "groupe": "defis", "def": "Le carnet de tous les monstres rencontrés. Après {victoires} victoires, tu connais les chances de chaque butin.", "aussi": ["carnet"], "icone": "menu-bestiaire"},
     {"id": "succes", "mot": "Succès et titres", "groupe": "defis", "def": "Des exploits grands et petits. Ils donnent des points, et parfois un titre à porter sous ton nom.", "aussi": ["titre"], "icone": "menu-succes"}
   ]

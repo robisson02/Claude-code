@@ -4,6 +4,7 @@ import { arrondi, bas } from '../../../combat/base';
 import { CONST } from '../../../combat/constantes';
 import { courbe } from '../../../combat/monstres';
 import { monde } from '../../../monde';
+import { CHASSE } from '../../../systeme/constantes';
 import { bleRecu, xpRecue } from '../../../systeme/niveaux';
 import type { Artisan, Compte, EtatGroupe } from '../../../types/etat';
 import { monstreDe } from './commun';
@@ -16,9 +17,11 @@ export interface LigneButin {
   de: string[];
   quete?: string;
 }
-export interface Gains { xp: number; ble: number; arrivage: number; butin: LigneButin[] }
+export interface Gains { xp: number; ble: number; arrivage: number; butin: LigneButin[]; /** Au bout d'une chasse : les Tresses d'or de chacun. */ tresses: number }
 
 export function gainsDuGroupe(compte: Compte, artisan: Artisan, groupe: EtatGroupe): Gains {
+  // La malle paie aussi la marche qui mène à elle
+  const e = systeme.chasse(compte), long = e?.longue ? 1 : 0, malle = !!e?.malle && groupe.uid.split('.')[0] === CHASSE.place, fois = malle ? CHASSE.gains[long] : 1;
   const tous = systeme.brigade(compte), arrivage = monde.arrivage(groupe, compte.monde.temps), k = 1 + arrivage / 100, E = CONST.ECART_NIVEAU;
   let xp = 0, ble = 0, plusFort = 0;
   const rates = new Map<string, LigneButin & { rate: number }>(), ristournes = tous.map(a => systeme.caracteristiques(a).carac.ristourne);
@@ -40,8 +43,9 @@ export function gainsDuGroupe(compte: Compte, artisan: Artisan, groupe: EtatGrou
   const niveaux = tous.reduce((s, a) => s + a.niveau, 0) || 1, ecart = Math.max(E.minimumPct, 100 - E.pctParNiveau * Math.max(0, artisan.niveau - plusFort - E.seuil)) / 100;
   const coef = CONST.GROUPE_XP[Math.min(CONST.GROUPE_XP.length - 1, tous.length)]!;
   return {
-    xp: xpRecue(compte, bas(xp * coef * (artisan.niveau / niveaux) * (1 + systeme.caracteristiques(artisan).carac.savoirFaire / 100) * ecart * k)),
-    ble: bleRecu(compte, Math.floor(ble / Math.max(1, tous.length))), arrivage,
+    tresses: malle ? CHASSE.tresses[long] : 0,
+    xp: xpRecue(compte, bas(fois * xp * coef * (artisan.niveau / niveaux) * (1 + systeme.caracteristiques(artisan).carac.savoirFaire / 100) * ecart * k)),
+    ble: bleRecu(compte, Math.floor(fois * ble / Math.max(1, tous.length))), arrivage,
     butin: [...rates.values()].map(({ rate, ...l }) => ({ ...l, chance: (1 - rate) * 100 })).sort((a, b) => Number(!!b.quete) - Number(!!a.quete) || b.chance - a.chance)
   };
 }

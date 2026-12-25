@@ -20,6 +20,7 @@ const TUILES: Tuile[] = [
   { nom: 'succes', titre: 'Succès', icone: 'menu-succes', detail: c => { const { points, total } = systeme.pointsDeSucces(c); return `${nombre(points)} points sur ${nombre(total)}`; } },
   { nom: 'concours', titre: 'Concours', icone: 'ui-epee', detail: c => `Cote ${nombre(c.monde.concours.cote)}` },
   { nom: 'service', titre: 'Service sans fin', icone: 'ui-sablier', detail: c => (c.monde.serviceSansFin.meilleurEtage ? `Record : étage ${c.monde.serviceSansFin.meilleurEtage}` : 'Jusqu’où tiendras-tu ?') },
+  { nom: 'chasse', titre: 'Tresses d’or', icone: { monstre: 'malle-honnete' }, detail: c => { const i = systeme.indice(c); return i ? `Indice ${i.trouves + 1} sur ${i.total}` : systeme.chasse(c) ? 'La malle t’attend !' : 'Prendre une piste'; }, vif: c => !!systeme.chasse(c)?.malle, si: c => !!c.compteurs['pnj:ella-trouve'] || !!systeme.chasse(c) },
   { nom: 'nid', titre: 'Le nid', icone: { monstre: 'moineau-prix' }, detail: c => { const n = systeme.implantation(c)!; return n.fini ? 'Il est fini, on t’attend !' : `${pluriel(n.nid, 'brindille')} sur ${n.plein}`; }, vif: c => !!systeme.implantation(c)?.fini, si: c => !!systeme.implantation(c) },
   { nom: 'lexique', titre: 'Lexique', icone: 'menu-aide', detail: () => 'Tous les mots du jeu' },
   { nom: 'reglages', titre: 'Réglages', icone: 'menu-reglages', detail: () => 'Son, vitesse, sauvegarde' }

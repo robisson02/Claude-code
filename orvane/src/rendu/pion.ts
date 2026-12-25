@@ -258,7 +258,9 @@ export class Pion {
   /** De combien l'étiquette se hausse, pour ne pas couvrir celle d'un voisin. */
   hausse = 0;
   /** Place de l'étiquette sans hausse, en unités monde (pour les écarter). */
-  get cartouche(): { x: number; y: number; l: number; h: number } | null { const e = this.etiquetteTexte; return e ? { x: this.corps.x, y: this.corps.boite.y - 11, l: e.width, h: e.height } : null; }
+  get cartouche(): { x: number; y: number; l: number; h: number } | null { const e = this.etiquetteTexte; return e ? { x: this.corps.x, y: this.corps.boite.y - (this.marques.length ? 27 : 11), l: e.width, h: e.height } : null; }
+  /** Le plus haut de ce qui se lit au-dessus de sa tête, étiquette comprise. */
+  get dessus(): number { const e = this.cartouche; return e ? e.y - e.h / 2 - this.hausse : this.boite.y; }
   /** Étiquette au-dessus de la tête (nom, niveau) ; null l'enlève. */
   etiquette(texte: string | null, teinte = 0xfff2d6, corps = 13): void {
     this.etiquetteTexte?.destroy(); this.etiquetteTexte = null;
