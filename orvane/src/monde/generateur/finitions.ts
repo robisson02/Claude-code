@@ -217,8 +217,10 @@ export function peindreSols(e: Ebauche): void {
       if (p > c[k]!) c[k] = p;
     }
   };
-  if (style.taches > 0) tache(sols.second, 11, seuil);
-  if (sols.tiers !== sols.second) tache(sols.tiers, 57, seuil + 0.12);
+  // Une pièce dessinée à la main garde son plancher propre : le pays ne s'y répand pas
+  const propre = !!e.ctx.plan && e.ctx.role === 'interieur';
+  if (style.taches > 0 && !propre) tache(sols.second, 11, seuil);
+  if (sols.tiers !== sols.second && !propre) tache(sols.tiers, 57, seuil + 0.12);
   t.peindreCases(sols.second, i => t.a(i, MASSE) && !t.franche[i], style.sousMasse);
   if (style.trace > 0) {
     for (const tr of e.traces) t.peindre(sols.chemin, (u, v) => distanceTrace(tr, u, v) + 0.35 + bruit(u, v, 2.2) * 0.75, 0.95, style.trace);

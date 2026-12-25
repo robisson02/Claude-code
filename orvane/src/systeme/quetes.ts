@@ -330,6 +330,9 @@ export function quiMeneA(quoi: `combat:${string}` | `ouvrir:${string}`): string[
   }
   return tous.get(quoi) ?? [];
 }
+/** Un sbire se cache souvent derrière une conversation, au lieu de se promener : qui, là en ce moment, propose de le combattre. */
+export const quiDefie = (compte: Compte, artisan: Artisan, monstre: string): string[] =>
+  !D.existe('monstre', monstre) || D.existe('boss', monstre) || D.monstre(monstre).zone ? [] : quiMeneA(`combat:${monstre}`).filter(p => D.existe('pnj', p) && evaluer(D.pnj(p).condition, compte, artisan));
 /** Ce qui flotte au-dessus d'un PNJ : une quête à rendre, une étape qui passe par lui (ou l'étal que gêne le Moineau-Prix), une quête à prendre. */
 export function marqueurPnj(compte: Compte, artisan: Artisan, pnj: string): 'a-rendre' | 'etape' | 'a-prendre' | null {
   if (quetesARendre(artisan, pnj).length) return 'a-rendre';
@@ -337,6 +340,7 @@ export function marqueurPnj(compte: Compte, artisan: Artisan, pnj: string): 'a-r
     if (def.type === 'rapporter') return destinataire(q, def) === pnj && fait >= total && compter(artisan, def.objet) >= def.n;
     if (fait >= total) return false;
     if (def.type === 'parler' || def.type === 'duel') return def.pnj === pnj;
+    if (def.type === 'tuer') return !!def.monstre && quiDefie(compte, artisan, def.monstre).includes(pnj);
     return (def.type === 'vaincre-boss' ? quiMeneA(`combat:${def.boss}`) : def.type === 'ville' && def.geste === 'concours' ? quiMeneA('ouvrir:concours') : def.type === 'ville' && def.geste === 'prime' && !compte.monde.primes?.avis.some(a => !a.fait) ? quiMeneA('ouvrir:primes') : def.type === 'chasse' && !compte.monde.chasse ? quiMeneA('ouvrir:chasse') : []).includes(pnj);
   }));
   return attendu || attendDeLAide(compte, pnj) ? 'etape' : quetesProposees(compte, artisan, pnj).length ? 'a-prendre' : null;

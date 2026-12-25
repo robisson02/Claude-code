@@ -281,7 +281,7 @@ function recompenses(x: Contexte, e: Entree<QueteDef>): void {
 export const COMPTEURS = ['combats', 'victoires', 'defaites', 'monstres-vaincus', 'monstres-rares', 'groupes-vaincus', 'boss-vaincus', 'donjons-finis', 'donjons-du-soir', 'defis', 'recoltes', 'fabrications',
   'assaisonnements', 'assaisonnements-reussis', 'cartes-visitees', 'pnj-rencontres', 'fours-allumes', 'voyages', 'commandes-reussies', 'commandes-du-jour', 'quetes-faites', 'ventes', 'achats', 'ble-gagne',
   'secrets', 'service-etages', 'service-etage', 'concours-matchs', 'concours-victoires', 'concours-cote', 'artisans-crees', 'duels-gagnes', 'repas-donnes', 'betes-grandies', 'curiosites',
-  'indices', 'chasses', 'chasses-longues', 'primes', 'primes-du-jour'] as const;
+  'indices', 'chasses', 'chasses-longues', 'primes', 'primes-du-jour', 'chez-soi', 'papiers-peints'] as const;
 
 /** Un compteur connu, et un nombre qu'on peut atteindre. */
 function compteur(x: Contexte): (nom: string, n: number, l: Lieu) => void {
@@ -289,7 +289,7 @@ function compteur(x: Contexte): (nom: string, n: number, l: Lieu) => void {
   const de = (genre: string) => metiers.filter(m => m.genre === genre).map(m => m.id);
   const cartes = [...c.cartes.values()].filter(k => k.sain), moyens = sains(c.zones).flatMap(z => z.passages).map(p => p.moyen);
   const plafonds: Record<string, number> = {
-    'cartes-visitees': cartes.length, 'pnj-rencontres': c.pnj.size, 'fours-allumes': sains(c.zones).reduce((s, z) => s + (z.passages.filter(p => p.moyen === 'four-banal').length || Number(z.cartes.some(k => k.role === 'village'))), 0), secrets: c.secrets.size, curiosites: c.curiosites.size, defis: boss.reduce((s, b) => s + b.defis.length, 0)
+    'cartes-visitees': cartes.length, 'pnj-rencontres': c.pnj.size, 'fours-allumes': sains(c.zones).reduce((s, z) => s + (z.passages.filter(p => p.moyen === 'four-banal').length || Number(z.cartes.some(k => k.role === 'village'))), 0), secrets: c.secrets.size, curiosites: c.curiosites.size, 'papiers-peints': sains(c.zones).filter(z => z.biome.style !== 'mer').length, defis: boss.reduce((s, b) => s + b.defis.length, 0)
   };
   // « famille:pain », « boss:rat-co », « defi:rat-co:rien-a-rafler » : ce qui peut suivre
   const suites: Record<string, readonly string[]> = {

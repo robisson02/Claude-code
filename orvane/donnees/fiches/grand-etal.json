@@ -241,6 +241,28 @@
       ],
       "adieu": "(Circuler, puisqu'il n'y a rien à goûter.)"
     },
+    "justin-bail": {
+      "nom": "Justin Bail", "titre": "loue une porte, sans les murs", "carte": "square", "dessin": "traitreur h",
+      "tenue": ["chapeau ruban #3A3F55 #C9A24E", "gilet rayures #4E3B52 #D8C48E", "sacoche #6E4526 #D9B36A", "souliers #2E2A2A #8A5A2C"],
+      "accueil": "Bien exposée, bien isolée, vue imprenable ! (Il tapote la porte qu'il porte sous le bras.) Pour l'instant, la vue, c'est moi.",
+      "libere": "Le Moineau est parti, les loyers aussi. Enfin, ils sont redescendus. Moi, je loue toujours au même prix : ce que tu veux.",
+      "bavardages": [
+        ["C'est quoi, un bail ?", ["Un papier. Toi, tu habites. Moi, j'attends le premier du mois.", "> Et le reste du mois ?", "J'attends aussi. C'est un métier de patience."]],
+        ["Elle ne s'ouvre pas partout, ta porte ?", "Presque ! Dans un donjon, non. Là-dessous, rien n'est droit : ni les murs, ni les gens. Une porte, il lui faut de la franchise."]
+      ],
+      "adieu": "(Lui tenir la porte. Il y tient aussi.)"
+    },
+    "squatteur": {
+      "nom": "Quelqu'un, derrière la porte", "titre": "n'a rien signé", "carte": "square", "dessin": "rupture-de-stock", "quand": "quete le-gite-et-le-couvert encours e1",
+      "accueil": [
+        "(Une porte, toute seule au milieu des radis. Elle s'entrouvre.) C'est complet.",
+        "> Mais il n'y a rien, là-dedans !",
+        "Voilà. C'est complet de rien, du sol au plafond. Il reste juste une Marge-Arrière, tout au fond. Elle ne dit pas un mot. Elle attend que tu te retournes.",
+        "> Justin Bail reprend sa porte ! {combat rupture-de-stock, marge-arriere}",
+        "> Je venais juste voir la vue."
+      ],
+      "adieu": "(Refermer tout doucement. La porte n'a que ça.)"
+    },
     "ella-trouve": {
       "nom": "Ella Trouvé", "titre": "cherche ses clés", "carte": "descente", "dessin": "bouchevalier f",
       "tenue": ["chapeau plume #C98A3C #5E7F4A", "veste bouton #7A5230 #E6C79A", "sacoche #8A5A30 #D9B36A", "bottes #5A3A22 #8A6A40", "pelle #9A968E #8A5A2C"],
@@ -648,6 +670,45 @@
           "tresse-d-or"
         ]
       }
+    },
+    {
+      "titre": "Le gîte et le couvert",
+      "donneur": "justin-bail",
+      "niveau": 16,
+      "resume": "Justin Bail loue une arrière-boutique qui a perdu sa boutique. La porte s'ouvre là où on la pose. Quelqu'un l'a posée avant toi.",
+      "offre": [
+        "> C'est une porte, ça ?",
+        "C'en est une. (Il la tient sous le bras, comme un journal.) Justin Bail. Je loue. J'avais une boutique et son arrière-boutique. La boutique, une Enseigne me l'a prise : elle voulait la vitrine.",
+        "> Et l'arrière-boutique ?",
+        "Oubliée ! Elle n'a plus de devant. Il ne lui reste que sa porte, et la porte donne là où on la pose. Un pré, une plage, un toit… C'est très bien desservi.",
+        "> Alors, tu la loues ?",
+        "Je te la donnerais, si elle était vide. Des squatteurs ! Ils occupent, ils n'achètent pas un radis. Fais-les sortir, et elle est à toi.",
+        "> Pose-la là. Je fais le ménage.",
+        "> Je reviendrai avec un balai."
+      ],
+      "tot": "Ma porte est lourde, et derrière, on n'est pas aimable. Reviens quand tu auras des épaules.",
+      "encours": "La porte, je l'ai. Les murs, j'y crois. Il ne me manque que quelqu'un pour vivre entre les deux.",
+      "etapes": [
+        {
+          "faire": ["tuer rupture-de-stock", "tuer marge-arriere"],
+          "texte": "Frapper à la porte de Justin Bail, au milieu du Square, et faire sortir ceux qui n'ont rien signé."
+        },
+        {
+          "faire": ["rapporter persil-frise x6 a justin-bail", "rapporter fagot-de-four x3 a justin-bail"],
+          "texte": "Une pièce vide, ce n'est pas un chez-soi. Cueillir du persil pour le lit, couper des fagots pour le four, et porter le tout à Justin Bail.",
+          "attend": "Le lit, c'est du persil. Six bottes, bien frisées, sinon ça gratte. Le four, c'est trois fagots. La vue, c'est offert.",
+          "dit": [
+            "(Il passe la tête par la porte. Il la ressort, une feuille sur l'oreille.) Un lit de verdure, un four qui tire, un établi, un coffre. Et des clous au mur. Beaucoup de clous.",
+            "> Pour accrocher quoi ?",
+            "Les portraits de ceux que tu bats. Ça meuble, et ils sont bien plus calmes comme ça. Le papier peint, chaque pays libéré t'offre le sien. Les pots sont près de la porte, avec le rouleau.",
+            "> Et la porte, je la pose où ?",
+            "Où tu veux ! Tu entres, tu dors, tu ressors : dehors, rien n'a bougé. Je te la plie dans « Plus », avec tes affaires.",
+            "> Je l'essaie tout de suite ! {chez-soi}",
+            "> Merci, Justin. Tu viendras dîner."
+          ]
+        }
+      ],
+      "gagne": { "objets": ["pain-retrouve x5"] }
     }
   ],
   "passages": ["quai four-banal quai : Le Four banal du quai", "place four-banal place : Le Four banal de la place",

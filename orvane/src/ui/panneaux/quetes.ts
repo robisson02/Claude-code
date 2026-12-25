@@ -107,7 +107,7 @@ function histoire(c: C, compte: Compte, moi: Artisan): void {
 
 function aPrendre(c: C, moi: Artisan, liste: QueteDef[]): void {
   if (!liste.length) { c.corps.append(vide('Personne n’a besoin de toi pour l’instant. Prends quelques niveaux, ou pousse jusqu’au pays voisin.', 'menu-messages')); return; }
-  const ici = zoneDeCarte(moi.position.carte), zones = [...new Set(liste.map(q => q.zone))].sort((a, b) => Number(b === ici) - Number(a === ici));
+  const ici = zoneDeCarte(systeme.carteDehors(moi)), zones = [...new Set(liste.map(q => q.zone))].sort((a, b) => Number(b === ici) - Number(a === ici));
   c.corps.append(h('p.note', null, fr('Va parler à celui qui a besoin de toi : c’est lui qui donne le bon.')));
   for (const z of zones) {
     const l = liste.filter(q => q.zone === z);

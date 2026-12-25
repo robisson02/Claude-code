@@ -11,7 +11,7 @@ import { brigade } from './compte';
 import { visite } from './donjons';
 import { compter } from './objets';
 import { compteDe } from './outils';
-import { defQuete, pnjDeFin, progression, quetesARendre, quetesEnCours, quetesProposees, quiMeneA } from './quetes';
+import { defQuete, pnjDeFin, progression, quetesARendre, quetesEnCours, quetesProposees, quiDefie, quiMeneA } from './quetes';
 import { repere } from './repere';
 import { villageDe } from './voyage';
 
@@ -40,6 +40,11 @@ function chasse(ids: readonly string[], ici: string | null, artisan: Artisan): C
     const m = D.monstre(id), libre = !!compteDe(artisan)?.monde.zonesLiberees[m.zone ?? ''], cartes = zone(m.zone ?? ici).flatMap(z => z.cartes).filter(c => DEHORS.includes(c.role) && (m.zone ? libre || !c.groupes?.envahie : c.groupes?.envahie)).map(c => c.id);
     return cartes.length ? [{ cartes, monstres: [id] }] : [];
   });
+}
+/** Chez qui un sbire attend qu'on le démasque, dans le pays de la quête. */
+function surParole(monstre: string, ici: string | null, artisan: Artisan): Cible[] {
+  const compte = compteDe(artisan);
+  return compte ? quiDefie(compte, artisan, monstre).filter(p => zone(ici).some(z => z.cartes.some(c => c.id === D.pnj(p).carte))).flatMap(p => chez(p)) : [];
 }
 function cueillette(ressource: string, ici: string | null): Cible[] {
   const pays = [...zone(ici), ...D.tout.zones.filter(z => z.id !== ici)].filter(z => z.cartes.some(c => c.recoltes?.some(r => r.ressource === ressource)) || z.recoltes.some(r => r.ressource === ressource));
@@ -83,7 +88,11 @@ function ciblesDe(o: ObjectifDef, q: QueteDef, artisan: Artisan, reste: number):
     case 'parler': case 'duel': return chez(o.pnj);
     case 'visiter': return [{ cartes: [o.carte] }];
     case 'rapporter': return compter(artisan, o.objet) >= o.n ? chez(o.a ?? q.donneur) : sources(o.objet, q.zone, artisan, o.n - compter(artisan, o.objet));
-    case 'tuer': return chasse(o.monstre ? [o.monstre] : D.tout.monstres.filter(m => !m.rare && m.famille === o.famille && (m.zone === q.zone || !m.zone)).map(m => m.id), q.zone, artisan);
+    case 'tuer': {
+      const defi = o.monstre ? surParole(o.monstre, q.zone, artisan) : [];
+      if (defi.length) return defi;
+      return chasse(o.monstre ? [o.monstre] : D.tout.monstres.filter(m => !m.rare && m.famille === o.famille && (m.zone === q.zone || !m.zone)).map(m => m.id), q.zone, artisan);
+    }
     case 'vaincre-groupe': return promenades(zone(q.zone));
     // Le geste du métier se fait dans n'importe quel combat : on mène aux monstres à sa mesure
     case 'geste': return promenades(D.tout.zones.filter(z => z.niveaux && z.niveaux[0] <= artisan.niveau + 2 && z.niveaux[1] >= artisan.niveau - 3));

@@ -1,6 +1,7 @@
 // L'écran titre : un four allumé, le nom du jeu en croûte dorée, tes artisans sur le comptoir, et de quoi reprendre le service.
 import '../styles/creation.css';
 import { D } from '../../donnees';
+import { estChezSoi } from '../../donnees/chez-soi';
 import { bus, message } from '../../noyau/bus';
 import { jeu } from '../../noyau/jeu';
 import { iconeObjet, portraitArtisan } from '../../rendu/icones';
@@ -36,7 +37,7 @@ const LEVEE = `<svg width="0" height="0" style="position:absolute"><filter id="l
 <feComposite in="o" in2="s" operator="arithmetic" k2="1" k3=".75" result="l"/>
 <feComposite in="l" in2="SourceAlpha" operator="in"/></filter></svg>`;
 
-function lieu(a: Artisan): string { try { return D.existe('carte', a.position.carte) ? monde.zoneDe(a.position.carte).nom : ''; } catch { return ''; } }
+function lieu(a: Artisan): string { try { return D.existe('carte', a.position.carte) ? estChezSoi(a.position.carte) ? D.carte(a.position.carte).carte.nom ?? '' : monde.zoneDe(a.position.carte).nom : ''; } catch { return ''; } }
 
 function comptoir(chef: Artisan | null): Enfant {
   const { compte } = jeu, poser = (dessin: HTMLElement, x?: number) => h('span.titre__pose', { style: x === undefined ? null : { left: `${x}%` } }, dessin);

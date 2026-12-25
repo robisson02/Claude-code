@@ -33,6 +33,15 @@ export const PAROLES: readonly string[] = [
   'Regarde là-haut : même les nuages ont l’air frais du jour.'
 ];
 
+/** Une case où flâner, à cette distance d'une autre, et d'où l'on sait revenir. */
+export function ouFlaner(vue: VueCarte, carte: CarteJouable, de: Case, pres: number, loin: number, gene: (c: Case) => boolean): Case | null {
+  for (let i = 0; i < 12; i++) {
+    const a = Math.random() * Math.PI * 2, r = pres + Math.random() * (loin - pres), c: Case = [Math.round(de[0] + Math.cos(a) * r), Math.round(de[1] + Math.sin(a) * r)];
+    if (vue.terrain(c) === 'sol' && !gene(c) && monde.chemin(carte, c, carte.depart, x => !memes(x, carte.depart) && gene(x))) return c;
+  }
+  return null;
+}
+
 export class Passants {
   private gens: { pion: Pion; prochain: number; mots: string[] }[] = [];
   private vue: VueCarte | null = null;
@@ -60,12 +69,7 @@ export class Passants {
 
   /** Une case où l'on peut flâner, à cette distance. */
   private but(de: Case, pres: number, loin: number): Case | null {
-    const { carte, vue } = this; if (!carte || !vue) return null;
-    for (let i = 0; i < 12; i++) {
-      const a = Math.random() * Math.PI * 2, r = pres + Math.random() * (loin - pres), c: Case = [Math.round(de[0] + Math.cos(a) * r), Math.round(de[1] + Math.sin(a) * r)];
-      if (vue.terrain(c) === 'sol' && !this.gene(c) && monde.chemin(carte, c, carte.depart, x => !memes(x, carte.depart) && this.gene(x))) return c;
-    }
-    return null;
+    return this.vue && this.carte && ouFlaner(this.vue, this.carte, de, pres, loin, c => this.gene(c));
   }
   private gene(c: Case): boolean {
     const { carte, vue } = this;

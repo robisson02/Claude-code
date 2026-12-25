@@ -2,11 +2,14 @@
 // Dedans : un four, un établi, le garde-manger, de quoi se reposer, et les portraits de ceux que l'on a battus.
 import { D } from '../donnees';
 import { estChezSoi, pieceDe } from '../donnees/chez-soi';
+import { monde } from '../monde';
 import type { Resultat } from '../types/api';
 import type { Compte } from '../types/etat';
 import { caracteristiques } from './caracteristiques';
 import { artisanActif, brigade } from './compte';
 import { CHEZ_SOI } from './constantes';
+import { compterFois, signaler } from './evenements';
+import { defObjet } from './objets';
 import { refus } from './outils';
 import { changement, grouper } from './signaux';
 import { dansUnDonjon, lieuDeRepos, poser } from './voyage';
@@ -26,7 +29,8 @@ export function entrerChezSoi(compte: Compte): Resultat {
   if (!chezSoi(compte)) return refus('Il te manque la clef de l\'Arrière-boutique.');
   if (estDedans(compte)) return refus('Tu y es déjà.');
   if (dansUnDonjon(compte)) return refus('Au fond d\'un donjon, la porte ne tient pas droit. Ressors d\'abord.');
-  poser(compte, brigade(compte), pieceDe(pays(compte)));
+  const piece = pieceDe(pays(compte)), porte = monde.carte(piece).passages.find(p => p.passage.moyen === 'porte');
+  grouper('chez-soi', () => { poser(compte, brigade(compte), piece, porte?.acces); signaler(compte, { type: 'compteur', compteur: 'chez-soi', n: 1 }); });
   return { ok: true };
 }
 /** Et la repousse : elle se retrouve là où elle était, tournée du même côté. */
@@ -52,9 +56,23 @@ export function repeindreChezSoi(compte: Compte, zone: string): Resultat {
     compte.monde.chezSoi = zone;
     // Ceux qui sont dedans, brigade ou non, y sont toujours
     for (const a of compte.artisans) if (estChezSoi(a.position.carte)) { a.position.carte = pieceDe(zone); changement('position', a); }
+    // Chaque pays ne compte qu'une fois
+    const cle = `papier:${zone}`; if (!compte.compteurs[cle]) { compterFois(compte, cle, 1); signaler(compte, { type: 'compteur', compteur: 'papiers-peints', n: 1 }); }
     changement('chez-soi');
   });
   return { ok: true };
+}
+/** Les portraits du mur, dans l'ordre de l'histoire : tous les boss, et combien de fois on les a battus. */
+export const portraits = (compte: Compte): { boss: string; fois: number }[] =>
+  [...D.tout.boss].sort((a, b) => Number(!!a.secret) - Number(!!b.secret) || a.niveaux[0] - b.niveaux[0] || a.id.localeCompare(b.id)).map(b => ({ boss: b.id, fois: compte.compteurs[`boss:${b.id}`] ?? 0 }));
+/** Les bêtes de la maison : celles que personne n'emmène en ce moment, de toute la maisonnée. Une seule de chaque sorte. */
+export function betesDeChezSoi(compte: Compte): { ref: string; genre: 'mascotte' | 'monture' }[] {
+  const dehors = new Set(brigade(compte).flatMap(a => [a.equipement.mascotte?.ref, a.equipement.monture?.ref])), l = new Map<string, 'mascotte' | 'monture'>();
+  for (const o of [...compte.artisans.flatMap(a => [...a.sac, ...Object.values(a.equipement)]), ...compte.gardeManger.objets]) {
+    const e = o && defObjet(o.ref)?.equipement, genre = e?.mascotte ? 'mascotte' : e?.monture ? 'monture' : null;
+    if (o && genre && !dehors.has(o.ref)) l.set(o.ref, genre);
+  }
+  return [...l].map(([ref, genre]) => ({ ref, genre }));
 }
 /** Une sieste sur le lit de salade : toute la brigade se relève en pleine forme. */
 export function dormirChezSoi(compte: Compte): Resultat {

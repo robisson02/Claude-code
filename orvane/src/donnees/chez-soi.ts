@@ -12,32 +12,36 @@ export const paysDeLaPiece = (carte: string): string => carte.slice(PREFIXE.leng
 export const PIECE = {
   /** Cases de sol le long de chaque mur du fond. */
   large: 12, long: 11,
-  porte: [0, 9] as Case, four: [5, 2] as Case, etabli: [7, 1] as Case, coffre: [10, 1] as Case, vitrine: [1, 1] as Case, pinceaux: [1, 5] as Case,
+  porte: [0, 9] as Case, four: [5, 2] as Case,
+  /** Là où l'on expose la dernière curiosité trouvée. */
+  vitrine: [12, 5] as Case,
+  /** Le tapis : sa première case, et combien il en couvre de chaque côté. */
+  tapis: { case: [4, 4] as Case, long: 6, large: 4 },
   /** Où se tiennent les artisans qui ne sont pas de la brigade. */
-  amis: [[2, 7], [9, 3], [11, 6], [6, 10]] as Case[]
+  amis: [[3, 3], [9, 3], [10, 7], [6, 10]] as Case[]
 };
-//  #  mur    p  planches    t  tapis    F  four (2 × 2)    E  établi    C  garde-manger    D  la porte    V  la vitrine    O  les pots de peinture    B  banc    L  lanterne    S  sacs    T  tonneau
+//  #  mur    p  planches    F  four (2 × 2)    E  établi    C  garde-manger    D  la porte    O  de quoi repeindre    M  le lit de salade (2 × 2)    L  lanterne    S  sacs    T  tonneau
 const PLAN: readonly string[] = [
   '##############',
-  '#VppFFpEppCpL#',
+  '#pppFFpEppCpL#',
   '#pppFFppppppp#',
   '#pppppppppppp#',
-  '#ppptttttttpp#',
-  '#Opptttttttpp#',
-  '#ppptttttttpp#',
-  '#ppptttttttpp#',
+  '#pppppppppppp#',
+  '#Oppppppppppp#',
+  '#pppppppppppp#',
+  '#pppppppppppp#',
   '#pppppppppppp#',
   'Dpppppppppppp#',
-  '#pppppppppppB#',
-  '#LppppppSTppp#',
+  '#ppppppppppMM#',
+  '#pppppppSTLMM#',
   '##############'
 ];
 
 export const chezSoiDe = (z: ZoneDef): CarteDef => ({
   id: pieceDe(z.id), nom: 'L’Arrière-boutique', pos: null, role: 'interieur', traits: [], plan: [...PLAN],
   legende: {
-    p: ':planches', t: `:${z.biome.sols.chemin ?? z.biome.sols.secondaires[0] ?? z.biome.sols.base}`, F: 'four-banal:planches', E: 'etabli:planches', C: 'coffre:planches', D: 'porte-salle:planches',
-    V: 'colonne:planches', O: 'tonneau:planches', B: 'banc:planches', L: 'lanterne:planches', S: 'sacs:planches', T: 'tonneau:planches'
+    p: ':planches', F: 'four-banal:planches', E: 'etabli:planches', C: 'coffre:planches', D: 'porte-salle:planches',
+    O: 'pots-de-peinture:planches', M: 'lit-de-salade:planches', L: 'lanterne:planches', S: 'sacs:planches', T: 'tonneau:planches'
   }
 });
 /** Sa porte, et son four. La porte rend à l'endroit d'où l'on vient : `vers` n'est là que pour le contrat (voir systeme/chez-soi.ts). */

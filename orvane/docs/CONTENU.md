@@ -282,7 +282,7 @@ Deux répliques à la suite sans `>` : le programme ajoute « Et ensuite ? », �
 Ne mets pas toujours la mauvaise réponse en premier.
 
 **Actions**, entre accolades, séparées par `;` : `donner objet x2`, `prendre objet x3`, `ble -20`, `xp 100`, `soigner`, `voyager carte`, `combat monstre x2, autre`, `ouvrir etabli`,
-`si niveau 40`. `prendre` et `ble -20` ne se proposent que si le joueur a de quoi. **Une réponse qui donne quelque chose doit être dans une étape de quête**, jamais dans
+`chez-soi` (la brigade entre dans l'Arrière-boutique, une fois la conversation finie), `si niveau 40`. `prendre` et `ble -20` ne se proposent que si le joueur a de quoi. **Une réponse qui donne quelque chose doit être dans une étape de quête**, jamais dans
 un bavardage : on pourrait la redemander.
 
 **Conditions** (`quand`, `apres`, `si …`) : `niveau 36`, `quete chapitre encours`, `quete chapitre encours e2` (à cette étape-là, et pas une autre), `quete <id> faite` (ou `jamais`),

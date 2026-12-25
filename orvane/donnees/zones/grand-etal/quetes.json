@@ -285,6 +285,36 @@
     "recompenses": { "xp": 795, "ble": 44, "objets": [{ "objet": "tresse-d-or", "n": 1 }] }
   },
   {
+    "id": "le-gite-et-le-couvert",
+    "nom": "Le gîte et le couvert",
+    "type": "secondaire",
+    "zone": "grand-etal",
+    "niveau": 16,
+    "donneur": "justin-bail",
+    "prealables": [],
+    "resume": "Justin Bail loue une arrière-boutique qui a perdu sa boutique. La porte s'ouvre là où on la pose. Quelqu'un l'a posée avant toi.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Frapper à la porte de Justin Bail, au milieu du Square, et faire sortir ceux qui n'ont rien signé.",
+        "objectifs": [
+          { "type": "tuer", "monstre": "rupture-de-stock", "n": 1 },
+          { "type": "tuer", "monstre": "marge-arriere", "n": 1 }
+        ]
+      },
+      {
+        "id": "e2",
+        "texte": "Une pièce vide, ce n'est pas un chez-soi. Cueillir du persil pour le lit, couper des fagots pour le four, et porter le tout à Justin Bail.",
+        "objectifs": [
+          { "type": "rapporter", "objet": "persil-frise", "n": 6, "a": "justin-bail" },
+          { "type": "rapporter", "objet": "fagot-de-four", "n": 3, "a": "justin-bail" }
+        ],
+        "dialogue": "le-gite-et-le-couvert.e2"
+      }
+    ],
+    "recompenses": { "xp": 795, "ble": 44, "objets": [{ "objet": "pain-retrouve", "n": 5 }] }
+  },
+  {
     "id": "au-saut-du-lit",
     "nom": "Au saut du lit",
     "type": "classe",

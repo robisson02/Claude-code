@@ -590,6 +590,53 @@
     ]
   },
   {
+    "id": "le-gite-et-le-couvert.e2",
+    "entrees": [
+      {
+        "noeud": "dit",
+        "condition": {
+          "type": "et",
+          "conditions": [
+            { "type": "objet", "objet": "persil-frise", "n": 6 },
+            { "type": "objet", "objet": "fagot-de-four", "n": 3 }
+          ]
+        }
+      },
+      { "noeud": "attend" }
+    ],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "(Il passe la tête par la porte. Il la ressort, une feuille sur l'oreille.) Un lit de verdure, un four qui tire, un établi, un coffre. Et des clous au mur. Beaucoup de clous.",
+        "reponses": [{ "texte": "Pour accrocher quoi ?", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Les portraits de ceux que tu bats. Ça meuble, et ils sont bien plus calmes comme ça. Le papier peint, chaque pays libéré t'offre le sien. Les pots sont près de la porte, avec le rouleau.",
+        "reponses": [{ "texte": "Et la porte, je la pose où ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Où tu veux ! Tu entres, tu dors, tu ressors : dehors, rien n'a bougé. Je te la plie dans « Plus », avec tes affaires.",
+        "reponses": [
+          {
+            "texte": "Je l'essaie tout de suite !",
+            "actions": [{ "type": "terminer-quete", "quete": "le-gite-et-le-couvert" }, { "type": "chez-soi" }]
+          },
+          {
+            "texte": "Merci, Justin. Tu viendras dîner.",
+            "actions": [{ "type": "terminer-quete", "quete": "le-gite-et-le-couvert" }]
+          }
+        ]
+      },
+      {
+        "id": "attend",
+        "texte": "Le lit, c'est du persil. Six bottes, bien frisées, sinon ça gratte. Le four, c'est trois fagots. La vue, c'est offert.",
+        "reponses": [{ "texte": "J'y retourne." }]
+      }
+    ]
+  },
+  {
     "id": "au-saut-du-lit.e2",
     "entrees": [{ "noeud": "dit" }],
     "noeuds": [
@@ -12764,6 +12811,182 @@
           },
           { "texte": "Brigadier, ou chef ?", "vers": "bavardage-2" },
           { "texte": "(Circuler, puisqu'il n'y a rien à goûter.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "justin-bail.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "le-gite-et-le-couvert", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "grand-etal" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "C'en est une. (Il la tient sous le bras, comme un journal.) Justin Bail. Je loue. J'avais une boutique et son arrière-boutique. La boutique, une Enseigne me l'a prise : elle voulait la vitrine.",
+        "reponses": [{ "texte": "Et l'arrière-boutique ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Oubliée ! Elle n'a plus de devant. Il ne lui reste que sa porte, et la porte donne là où on la pose. Un pré, une plage, un toit… C'est très bien desservi.",
+        "reponses": [{ "texte": "Alors, tu la loues ?", "vers": "offre-3" }]
+      },
+      {
+        "id": "offre-3",
+        "texte": "Je te la donnerais, si elle était vide. Des squatteurs ! Ils occupent, ils n'achètent pas un radis. Fais-les sortir, et elle est à toi.",
+        "reponses": [
+          {
+            "texte": "Pose-la là. Je fais le ménage.",
+            "actions": [{ "type": "accepter-quete", "quete": "le-gite-et-le-couvert" }]
+          },
+          { "texte": "Je reviendrai avec un balai." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Ma porte est lourde, et derrière, on n'est pas aimable. Reviens quand tu auras des épaules. (Au niveau 13.)",
+        "reponses": [{ "texte": "Bonne journée !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "Un papier. Toi, tu habites. Moi, j'attends le premier du mois.",
+        "reponses": [{ "texte": "Et le reste du mois ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "J'attends aussi. C'est un métier de patience.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Lui tenir la porte. Il y tient aussi.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Presque ! Dans un donjon, non. Là-dessous, rien n'est droit : ni les murs, ni les gens. Une porte, il lui faut de la franchise.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Lui tenir la porte. Il y tient aussi.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "J'écoute.",
+        "reponses": [
+          {
+            "texte": "C'est une porte, ça ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-gite-et-le-couvert", "etat": "jamais" },
+                { "type": "niveau", "min": 13 }
+              ]
+            }
+          },
+          {
+            "texte": "C'est une porte, ça ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-gite-et-le-couvert", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 13 } }
+              ]
+            }
+          },
+          { "texte": "C'est quoi, un bail ?", "vers": "bavardage-1" },
+          { "texte": "Elle ne s'ouvre pas partout, ta porte ?", "vers": "bavardage-2" },
+          { "texte": "(Lui tenir la porte. Il y tient aussi.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "La porte, je l'ai. Les murs, j'y crois. Il ne me manque que quelqu'un pour vivre entre les deux.",
+        "reponses": [
+          { "texte": "C'est quoi, un bail ?", "vers": "bavardage-1" },
+          { "texte": "Elle ne s'ouvre pas partout, ta porte ?", "vers": "bavardage-2" },
+          { "texte": "(Lui tenir la porte. Il y tient aussi.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Le Moineau est parti, les loyers aussi. Enfin, ils sont redescendus. Moi, je loue toujours au même prix : ce que tu veux.",
+        "reponses": [
+          {
+            "texte": "C'est une porte, ça ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-gite-et-le-couvert", "etat": "jamais" },
+                { "type": "niveau", "min": 13 }
+              ]
+            }
+          },
+          {
+            "texte": "C'est une porte, ça ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-gite-et-le-couvert", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 13 } }
+              ]
+            }
+          },
+          { "texte": "C'est quoi, un bail ?", "vers": "bavardage-1" },
+          { "texte": "Elle ne s'ouvre pas partout, ta porte ?", "vers": "bavardage-2" },
+          { "texte": "(Lui tenir la porte. Il y tient aussi.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Bien exposée, bien isolée, vue imprenable ! (Il tapote la porte qu'il porte sous le bras.) Pour l'instant, la vue, c'est moi.",
+        "reponses": [
+          {
+            "texte": "C'est une porte, ça ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-gite-et-le-couvert", "etat": "jamais" },
+                { "type": "niveau", "min": 13 }
+              ]
+            }
+          },
+          {
+            "texte": "C'est une porte, ça ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "le-gite-et-le-couvert", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 13 } }
+              ]
+            }
+          },
+          { "texte": "C'est quoi, un bail ?", "vers": "bavardage-1" },
+          { "texte": "Elle ne s'ouvre pas partout, ta porte ?", "vers": "bavardage-2" },
+          { "texte": "(Lui tenir la porte. Il y tient aussi.)" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "squatteur.dialogue",
+    "entrees": [{ "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "accueil",
+        "texte": "(Une porte, toute seule au milieu des radis. Elle s'entrouvre.) C'est complet.",
+        "reponses": [{ "texte": "Mais il n'y a rien, là-dedans !", "vers": "accueil-2" }]
+      },
+      {
+        "id": "accueil-2",
+        "texte": "Voilà. C'est complet de rien, du sol au plafond. Il reste juste une Marge-Arrière, tout au fond. Elle ne dit pas un mot. Elle attend que tu te retournes.",
+        "reponses": [
+          {
+            "texte": "Justin Bail reprend sa porte !",
+            "actions": [{ "type": "combat", "groupe": ["rupture-de-stock", "marge-arriere"] }]
+          },
+          { "texte": "Je venais juste voir la vue." },
+          { "texte": "(Refermer tout doucement. La porte n'a que ça.)" }
         ]
       }
     ]

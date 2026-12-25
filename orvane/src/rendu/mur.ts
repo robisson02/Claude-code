@@ -1,4 +1,4 @@
-// Les murs de l'Arrière-boutique : un papier peint au motif du pays, un lambris, et les portraits de ceux que l'on a battus.
+// Les murs de l'Arrière-boutique : un papier peint au motif du pays, un lambris, et les portraits de ceux que l'on a battus. Et son tapis.
 import type { BiomeDef } from '../types/contenu';
 import { objetPeint, portraitPeint } from './icones';
 import { type Couleur, couleur, luminance } from './recolore';
@@ -10,11 +10,15 @@ export interface Cadre { a: number; h: number; boss: string | null }
 export const CADRE = { l: 33, h: 39 } as const;
 /** Le côté gauche court vers le bas de l'écran à gauche, le droit à droite ; ils partent du même coin. */
 export type Cote = 'gauche' | 'droite';
+/** Les colonnes de portraits, depuis le coin. Entre elles : la porte à gauche, le four à droite, et la lanterne au bout. */
+const COLONNES: Record<Cote, readonly number[]> = { gauche: [402, 250, 212, 174, 136, 98, 60, 22], droite: [22, 212, 250, 288, 326, 364, 402] };
+/** Toutes les places, dans l'ordre où elles se remplissent : de la porte au coin, puis le long du mur de droite. */
+export const PLACES: readonly (Pick<Cadre, 'a' | 'h'> & { cote: Cote })[] = (['gauche', 'droite'] as const).flatMap(cote => COLONNES[cote].flatMap(a => [106, 62].map(h => ({ cote, a, h }))));
 /** Un point du mur, à l'écran, depuis le pied du coin. */
 export const surLeMur = (cote: Cote, a: number, h: number): { x: number; y: number } => ({ x: (cote === 'droite' ? 1 : -1) * a * MUR.fuite, y: a * MUR.fuite / 2 - h });
 
 /** Le motif de chaque pays : ce que l'on y mange. */
-const MOTIFS: Record<string, string> = {
+export const MOTIFS: Readonly<Record<string, string>> = {
   abyscuits: 'coquillage', astrelier: 'croissant', 'bayou-baisse': 'pince', 'causses-croutes': 'pain-rond', 'caves-de-roquefort-knox': 'champignon', 'cote-de-boeuf': 'corne', faubourguignons: 'oignon',
   'foret-noire': 'baies', 'friches-cassees': 'noix', 'gorges-du-lardon': 'saucisson', 'grand-etal': 'epis', 'grand-fournil': 'braise', 'grande-savarine': 'miel-pot', 'hauts-de-cuisse': 'plume',
   'iles-flottantes': 'meringue', 'lac-tose': 'lait-bouteille', 'marais-chou': 'chou', 'massif-centrale': 'fromage-part', 'mont-saint-miche': 'baguette', 'monts-d-or': 'fromage-meule',
@@ -87,6 +91,43 @@ function encadrer(g: CanvasRenderingContext2D, x: number, y: number, portrait: H
   if (portrait) { g.save(); g.beginPath(); g.rect(x0 + 3.8, y0 + 3.8, l - 7.6, h - 7.6); g.clip(); const k = Math.min((l - 8) / portrait.width, (h - 9) / portrait.height); g.drawImage(portrait, x - portrait.width * k / 2, y0 + h - 4.4 - portrait.height * k, portrait.width * k, portrait.height * k); g.restore(); }
   // Un reflet de vitre
   g.fillStyle = 'rgb(255 255 255 / .1)'; g.beginPath(); g.moveTo(x0 + 4, y0 + 4); g.lineTo(x0 + l * 0.62, y0 + 4); g.lineTo(x0 + l * 0.22, y0 + h - 4); g.lineTo(x0 + 4, y0 + h - 4); g.fill();
+}
+
+/** Un petit carré de papier peint et de lambris, pour choisir. */
+export async function echantillon(pays: string, palette: BiomeDef['palette'], c: HTMLCanvasElement): Promise<void> {
+  const plat = await aPlat({ pays, palette, cote: 'droite', long: MUR.haut * c.width / c.height, cadres: [], finesse: c.height / MUR.haut });
+  c.getContext('2d')!.drawImage(plat, 0, 0, c.width, c.height);
+}
+
+/** Côté d'une case du tapis, à plat. */
+const MAILLE = 40;
+/** Le tapis, couché sur le plancher : un tissage aux couleurs du pays, une frise, des franges. `long` et `large` en cases ; le haut de sa toile touche le coin haut de sa première case. */
+export async function peindreTapis(o: { pays: string; palette: BiomeDef['palette']; long: number; large: number; finesse: number }): Promise<{ toile: HTMLCanvasElement; l: number; h: number }> {
+  const { finesse: f } = o, L = o.long * MAILLE, H = o.large * MAILLE, l = (o.long + o.large) * 32, h = l / 2, [c, g] = toile(l * f, h * f), k = 32 / MAILLE * f;
+  const ombre = couleur(o.palette.ombre), fond = melange(couleur(o.palette.accent), ombre, 0.22), bord = melange(couleur(o.palette.dominante), ombre, 0.35), clair = melange(couleur(o.palette.appui), [250, 238, 210], 0.55);
+  const [motif, lin] = await Promise.all([pochoir(MOTIFS[o.pays] ?? 'epis', css(clair)), matiere('lin')]);
+  // u court le long du mur de droite, v le long du mur de gauche
+  g.setTransform(k, k / 2, -k, k / 2, o.large * 32 * f, 0);
+  const cadre = (m: number, r: number): void => { g.beginPath(); g.roundRect(m + 9, m, L - 2 * m - 18, H - 2 * m, r); };
+  // --- Les franges, aux deux petits bouts
+  g.lineCap = 'round'; g.lineWidth = 1.5; g.strokeStyle = css(melange(clair, ombre, 0.12));
+  for (let v = 12; v < H - 10; v += 4.2) for (const [u, s] of [[15, -1], [L - 15, 1]] as const) { g.beginPath(); g.moveTo(u, v); g.lineTo(u + s * (9 + (v * 7 % 3)), v + (v * 5 % 3) - 1); g.stroke(); }
+  // --- Le tissage : une bordure, un galon, le fond, son semis et son médaillon
+  g.save(); g.shadowColor = 'rgb(14 8 4 / .55)'; g.shadowBlur = 7 * f; g.shadowOffsetY = 2 * f; cadre(8, 7); g.fillStyle = css(bord); g.fill(); g.restore();
+  g.save(); cadre(8, 7); g.clip();
+  g.fillStyle = css(clair, 0.85); for (let u = 22; u < L - 16; u += 12) for (const v of [14.5, H - 14.5]) { g.beginPath(); g.moveTo(u, v - 3.4); g.lineTo(u + 3.6, v); g.lineTo(u, v + 3.4); g.lineTo(u - 3.6, v); g.fill(); }
+  for (let v = 26; v < H - 20; v += 12) for (const u of [23.5, L - 23.5]) { g.beginPath(); g.moveTo(u, v - 3.6); g.lineTo(u + 3.4, v); g.lineTo(u, v + 3.6); g.lineTo(u - 3.4, v); g.fill(); }
+  cadre(21, 4); g.fillStyle = css(clair); g.fill(); cadre(23.4, 3); g.fillStyle = css(fond); g.fill();
+  g.save(); cadre(23.4, 3); g.clip();
+  const poser = (u: number, v: number, t: number, a: number): void => { if (!motif) return; const q = t / Math.max(motif.width, motif.height); g.save(); g.globalAlpha = a; g.translate(u, v); g.rotate(-Math.PI / 4); g.drawImage(motif, -motif.width * q / 2, -motif.height * q / 2, motif.width * q, motif.height * q); g.restore(); };
+  for (let v = 34, r = 0; v < H; v += 16, r++) for (let u = r % 2 ? 44 : 60; u < L - 30; u += 32) if (Math.hypot((u - L / 2) / 1.25, v - H / 2) > 40) poser(u, v, 11, 0.34);
+  g.beginPath(); g.ellipse(L / 2, H / 2, 45, 36, 0, 0, 7); g.fillStyle = css(clair); g.fill(); g.beginPath(); g.ellipse(L / 2, H / 2, 42.4, 33.4, 0, 0, 7); g.fillStyle = css(bord); g.fill();
+  poser(L / 2, H / 2, 46, 0.95); g.restore();
+  // --- La trame, et l'usure du milieu où tout le monde passe
+  if (lin) { g.globalCompositeOperation = 'multiply'; g.globalAlpha = 0.62; for (let u = 0; u < L; u += 70) for (let v = 0; v < H; v += 70) g.drawImage(lin, u, v, 70, 70); }
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 0.09; g.fillStyle = '#1A0F08'; for (let v = 0; v < H; v += 2.6) g.fillRect(0, v, L, 1);
+  g.globalAlpha = 1; g.restore();
+  return { toile: c, l, h };
 }
 
 /** Le mur en biais, prêt à être posé : son coin haut touche le coin de la pièce. `l`, `h` : sa taille en unités du monde. */

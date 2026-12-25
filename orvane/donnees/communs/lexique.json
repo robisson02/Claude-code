@@ -20,7 +20,7 @@
     {"titre": "Grandis", "icone": "ui-xp", "texte": "Chaque niveau donne {CAPITAL_PAR_NIVEAU} points à placer, et souvent un nouveau sort. Pas envie de compter ? Le bouton « Répartir pour moi » s'en charge."},
     {"titre": "Mets un beau tablier", "icone": "menu-sac", "texte": "Les monstres laissent des ressources, les métiers en font des habits et des outils. Plusieurs pièces d'une même panoplie donnent un bonus de plus."},
     {"titre": "Ouvre l'œil", "icone": "menu-oeil", "texte": "Laisse le doigt sur un décor : il te dit son nom. Et touche ce qui a l'air bizarre : Orvane est semé de curiosités et de secrets."},
-    {"titre": "Va où tu veux", "icone": "menu-carte", "texte": "Sur la carte du monde, choisis un lieu puis « Y aller » : ta brigade y marche, de carte en carte. Touche la boussole pour repartir, le paysage pour t’arrêter."},
+    {"titre": "Va où tu veux", "icone": "menu-carte", "texte": "Sur la carte du monde, choisis un lieu puis « Y aller » : ta brigade y marche, de carte en carte. Touche la boussole pour repartir, le paysage pour t'arrêter."},
     {"titre": "Libère le pays", "icone": "menu-verrou", "texte": "Chaque pays cache un donjon et une Grande Enseigne. Bats-la : les volets se lèvent, les étals se remplissent, et c'est pour toujours."}
   ],
   "mots": [
@@ -102,6 +102,7 @@
     {"id": "coordonnees", "mot": "Coordonnées", "groupe": "voyage", "def": "Le monde est un grand quadrillage. Grand-Étal est au centre, en (0 ; 0) ; le premier chiffre va vers l'est, le second vers le sud.", "aussi": ["carte", "position"], "icone": "menu-carte"},
     {"id": "bords", "mot": "Bord de la carte", "groupe": "voyage", "def": "Une flèche marque le passage vers la carte voisine. Pas de flèche ? La mer ou la montagne barre la route : cherche un autre chemin.", "aussi": ["flèche"]},
     {"id": "four-banal", "mot": "Four banal", "groupe": "voyage", "def": "Le four commun d'un pays. Touche-le : il s'allume pour toujours. Ensuite, tu voyages d'un four allumé à l'autre contre un peu de Blé.", "aussi": ["téléportation", "four"]},
+    {"id": "arriere-boutique", "mot": "Arrière-boutique", "groupe": "voyage", "def": "Une pièce à toi. Sa porte s'ouvre partout, sauf dans un donjon : passe par « Plus ». Dedans, un four, un établi, le garde-manger, un lit, et le portrait de chaque boss battu. On ressort là où l'on était.", "aussi": ["maison", "chez-soi", "papier peint", "lit", "portrait"], "icone": "menu-coffre"},
     {"id": "retour", "mot": "Retour au four", "groupe": "voyage", "def": "Un objet à garder dans son sac : il te ramène au dernier four, d'où que tu sois.", "aussi": ["mouette"]},
     {"id": "passages", "mot": "Passages", "groupe": "voyage", "def": "Passe-plat, monte-plats, toboggan, barque, pont… Chaque pays a ses raccourcis. Touche-les : ils disent où ils mènent.", "aussi": ["passe-plat", "monte-plats", "toboggan", "barque"]},
     {"id": "astrelier", "mot": "Astrelier", "groupe": "voyage", "def": "L'atelier dans le ciel où naissent les artisans. On en descend par la Grande Pelle. On y remonte en faisant la sieste, sur le banc de la Place de Grand-Étal.", "aussi": ["pelle", "sieste"]},

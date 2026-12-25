@@ -76,10 +76,11 @@ describe('la boussole, dans le vrai jeu', () => {
     a.quetes = { [q]: { etat: 'encours', etape: 'e1', compteurs: [1, 0] } };
     expect(cartes()).not.toContain(envahie);
     compte.monde.zonesLiberees['foret-noire'] = true; expect(cartes()).toContain(envahie); delete compte.monde.zonesLiberees['foret-noire'];
-    // Un sbire n'a pas de pays : c'est là, et là seulement, qu'on le trouve
+    // Un sbire qui se cache derrière une conversation : on mène à qui le démasquer, et un signe flotte au-dessus de sa tête
     a.quetes = { [q]: { etat: 'encours', etape: 'e2', compteurs: [1, 0] } };
-    expect(cartes()).toEqual([envahie]); expect(systeme.proies(compte, envahie)).toEqual([['tete-de-gondole']]);
-    a.quetes = {};
+    expect(ciblesDeQuete(a, q)).toMatchObject([{ cartes: ['foret-noire.bois-gourmand'], pnj: 'fausse-mere-grand' }]); expect(systeme.proies(compte, envahie)).toEqual([]);
+    expect(systeme.marqueurPnj(compte, a, 'fausse-mere-grand')).toBe('etape');
+    a.quetes = {}; expect(systeme.marqueurPnj(compte, a, 'fausse-mere-grand')).not.toBe('etape');
   });
 
   it('mène au Moineau-Prix, qui n\'a pas de donjon, chez qui le défie, et le signale', () => {

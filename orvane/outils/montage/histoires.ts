@@ -39,14 +39,14 @@ class Souffleur {
   }
 }
 
-const ACTIONS = 'soigner ; donner objet x1 ; prendre objet x3 ; ble -20 ; xp 100 ; voyager carte ; ouvrir panneau ; combat a, b ; si condition';
+const ACTIONS = 'soigner ; donner objet x1 ; prendre objet x3 ; ble -20 ; xp 100 ; voyager carte ; ouvrir panneau ; combat a, b ; chez-soi ; si condition';
 /** « Tiens, prends-en deux. {donner datte-du-jour x2; soigner} » */
 function lireReponse(a: Atelier, brut: string, champ: string): Reponse {
   const m = /^(.*?)\s*(?:\{([^}]*)\})?\s*$/s.exec(brut.trim())!, r: Reponse = { texte: insecables(m[1]!.trim()) }, actions: ActionDialogue[] = [], conditions: Condition[] = [];
   if (!r.texte) a.carnet.faute(champ, 'une réponse sans texte', 'Écris « > Ce que dit le joueur ».');
   for (const morceau of (m[2] ?? '').split(';').map(t => t.trim()).filter(Boolean)) {
     const [verbe = '', ...mots] = morceau.split(/\s+/), arg = mots.join(' ');
-    if (verbe === 'soigner' || verbe === 'fin') actions.push({ type: verbe });
+    if (verbe === 'soigner' || verbe === 'chez-soi' || verbe === 'fin') actions.push({ type: verbe });
     else if (verbe === 'donner' && arg) { const l = lireLot(a, arg, champ); actions.push({ type: 'donner', ...l }); }
     else if (verbe === 'prendre' && arg) { const l = lireLot(a, arg, champ); actions.push({ type: 'prendre', ...l }); conditions.push({ type: 'objet', objet: l.objet, ...(l.n > 1 ? { n: l.n } : {}) }); }
     else if ((verbe === 'ble' || verbe === 'xp') && Number.isFinite(Number(arg)) && arg) { const n = Number(arg); actions.push({ type: verbe, montant: n }); if (verbe === 'ble' && n < 0) conditions.push({ type: 'ble', min: -n }); }

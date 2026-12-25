@@ -30,7 +30,7 @@ export function reponsesMontrees(brut: NoeudDialogue, possibles: NoeudDialogue, 
 /** L'icône d'une réponse : ce qu'elle va faire, d'un coup d'œil. */
 export function iconeReponse(r: Pick<ReponseMontree, 'vers' | 'actions'>): string {
   const t = new Set(r.actions.map(a => a.type)), ordre: [ActionDialogue['type'], string][] = [
-    ['accepter-quete', 'menu-quetes'], ['terminer-quete', 'menu-succes'], ['combat', 'ui-epee'], ['duel', 'ui-epee'], ['boutique', 'menu-boutique'], ['voyager', 'menu-monde'], ['soigner', 'coeur'],
+    ['accepter-quete', 'menu-quetes'], ['terminer-quete', 'menu-succes'], ['combat', 'ui-epee'], ['duel', 'ui-epee'], ['boutique', 'menu-boutique'], ['voyager', 'menu-monde'], ['chez-soi', 'menu-monde'], ['soigner', 'coeur'],
     ['prendre', 'menu-sac'], ['donner', 'menu-sac'], ['ouvrir', 'menu-metiers']
   ];
   return ordre.find(([a]) => t.has(a))?.[1] ?? (r.vers === null ? 'menu-retour' : 'menu-messages');

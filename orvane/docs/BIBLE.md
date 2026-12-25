@@ -206,6 +206,14 @@ avant la quête suivie ; il s'enlève tout seul à l'arrivée.
 boîte s'ouvre ou qu'il faut choisir (un four, un prix), à l'entrée d'un pays jamais vu, et quand on touche le paysage. Un décor de chasse se cherche à l'œil :
 là, une carte par toucher.
 
+**L'Arrière-boutique** : une pièce à soi, dont la porte se pose n'importe où (menu « Plus »), sauf au fond d'un donjon. On en ressort à la case même qu'on avait
+quittée. La clef vient de Justin Bail, au Square des Racines Carrées de Grand-Étal (quête « Le gîte et le couvert », niveau 16), et sert à tout le compte.
+- **Dedans** : un four, qui prend tous ceux qu'on a allumés, au prix du dehors ; un établi ; le garde-manger ; un lit de salade où toute la brigade se repose.
+- **Aux murs** : le portrait de chaque boss battu, dans l'ordre de l'histoire. Un clou attend ceux qu'on n'a pas encore vus, sans dire qui.
+- **Par terre** : le tapis du pays choisi. Un pays libéré offre son **papier peint** : 27 en tout, à changer « Au rouleau ».
+- **Autour** : les artisans restés à la maison, les bêtes que personne n'emmène, et la dernière curiosité trouvée, sous sa vitrine.
+Les pièces sont une carte par pays (`chez-soi.<pays>`), bâties sur un seul plan (`src/donnees/chez-soi.ts`) ; les règles sont dans `src/systeme/chez-soi.ts`.
+
 ### 4.6 Le temps et le ciel
 Une journée de jeu dure 24 minutes. L'heure change la lumière (aube, jour, soir, nuit) et l'ambiance sonore, jamais les règles de combat ;
 quelques secrets et deux habitants attendent leur heure. Certaines zones ont une météo (embruns, neige de purée, brume ambrée du Bayou, feuilles,
@@ -309,7 +317,7 @@ niveau 192. Celles des pays (dix-sept mascottes, dix montures) se gagnent toujou
   revient partout : **le Compagnon du Tour**, un apprenti qui fait son tour d'Orvane un chapitre devant ou derrière toi. Les Fèves
   légendaires, cachées dans les chapitres clés, sont la clé du Grand Fournil. Fin : au Nid d'Orage, rendre l'Éclair, rallumer le
   premier four.
-- **Quêtes secondaires** : 3 à 5 par zone, 7 à Grand-Étal (habitants, métiers, secrets, défis).
+- **Quêtes secondaires** : 3 à 5 par zone, 8 à Grand-Étal (habitants, métiers, secrets, défis).
 - **Quêtes de classe** : 5 par classe (niveaux 12, 50, 100, 150, 200), données par son maître à Grand-Étal, réservées à elle. Chacune vaut un niveau entier. Une seule
   histoire par maître, en cinq fois. Récompenses : une première pièce, la panoplie de niveau 50, l'outil, la panoplie de niveau 150, le chef-d'œuvre. On y fait **le geste
   de la classe** en combat (compté en jouant, dans n'importe quel combat) et on y affronte le maître deux fois, au niveau 100 puis 200 : **le duel**, un contre un, contre un

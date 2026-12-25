@@ -6,6 +6,7 @@ import { combat } from '../combat';
 import { groupeBoss } from '../combat/monstres';
 import type { ArtisanCombat } from '../combat/types';
 import { D } from '../donnees';
+import { estChezSoi } from '../donnees/chez-soi';
 import { monde } from '../monde';
 import { bus } from '../noyau/bus';
 import { jeu } from '../noyau/jeu';
@@ -57,6 +58,12 @@ export class Regie {
           if (jeu.artisan.position.carte !== d.carte || d.case) { const r = systeme.arriver(jeu.compte, { carte: d.carte, ...(d.case ? { case: d.case } : {}) }); if (!r.ok) { ui.message(r.raison!, 'refus'); break; } }
           if (this.ou === 'exploration' && d.moyen !== 'pnj') await this.exploration.embarquerPour(d.moyen); else son.jouer('porte');
           await this.explorer(true, d.moyen === 'pnj' ? undefined : d.moyen); break;
+        case 'chez-soi': {
+          const { compte } = jeu, dedans = !!systeme.chezSoi(compte)?.dedans, r = d.pays ? systeme.repeindreChezSoi(compte, d.pays) : dedans ? systeme.sortirDeChezSoi(compte) : systeme.entrerChezSoi(compte);
+          if (!r.ok) { ui.message(r.raison!, 'refus'); break; }
+          if (d.pays) son.jouer('recolte-cueilleur'); else if (this.ou === 'exploration' && !dedans) await this.exploration.pousserLaPorte(); else son.jouer('porte');
+          this.ou = 'exploration'; await this.exploration.entrer(d.pays || dedans ? { arrivee: false } : { par: 'porte' }); break;
+        }
         case 'combat': await this.combatVoulu(d.groupe); break;
         case 'entrer-donjon': await this.donjon(); break;
         case 'service': await this.service(); break;
@@ -188,7 +195,7 @@ export class Regie {
   private async concours(adversaire?: string): Promise<void> {
     const c = adversaire ? systeme.combatConcours(jeu.compte, adversaire) : null;
     if (!c) { void ui.ouvrir('concours'); return; }
-    const { position } = jeu.artisan, ici = monde.carte(position.carte), carte = ici.flot ? monde.carte(ARENE) : ici;
+    const { position } = jeu.artisan, ici = monde.carte(position.carte), carte = ici.flot || estChezSoi(ici.id) ? monde.carte(ARENE) : ici;
     if (ici.flot) ui.message('Personne ne se bat en barque : le match se joue à l’arène de Grand-Étal.', 'info');
     await this.livrer({ carte, autour: ici.flot ? carte.depart : position.case, artisans: c.artisans, monstres: c.monstres, options: c.options, contexte: c.contexte, dessins: c.dessins });
     await this.explorer(false);

@@ -116,6 +116,7 @@ async function agir(r: ReponseMontree, apres: Demande[]): Promise<string | null 
       case 'voyager': apres.push({ quoi: 'voyager', carte: a.carte, moyen: 'pnj' }); fin = true; break;
       case 'combat': apres.push({ quoi: 'combat', groupe: a.groupe }); fin = true; break;
       case 'duel': apres.push({ quoi: 'duel', pnj: a.pnj }); fin = true; break;
+      case 'chez-soi': apres.push({ quoi: 'chez-soi' }); fin = true; break;
       // La récompense reste à choisir : le journal des quêtes s'en charge.
       case 'terminer-quete': await ouvrirPanneau('quetes', { quete: a.quete }); break;
       case 'fin': fin = true; break;

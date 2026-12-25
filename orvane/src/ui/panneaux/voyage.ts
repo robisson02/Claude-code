@@ -13,10 +13,10 @@ import { solDe } from './monde/peinture';
 
 interface Four { carte: string; zone: string; nom: string; niveaux: string; pas: number | null; prix: number }
 
-/** Les fours où l'on peut sortir, du plus proche au plus lointain. */
-function fours(de: string): Four[] {
+/** Les fours où l'on peut sortir, du plus proche au plus lointain. Celui de l'Arrière-boutique mène aussi à celui du village où l'on a laissé sa porte. */
+function fours(de: string, chezSoi: boolean): Four[] {
   const a = monde.coordonnees(de);
-  return jeu.compte.monde.fours.filter(k => k !== de && D.existe('carte', k)).map(k => {
+  return jeu.compte.monde.fours.filter(k => (chezSoi || k !== de) && D.existe('carte', k)).map(k => {
     const zone = zoneDeCarte(k)!, b = monde.coordonnees(k);
     return { carte: k, zone, nom: nomZone(zone), niveaux: niveauxDe(D.zone(zone).niveaux), pas: a && b ? Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) : null, prix: monde.prixVoyage(de, k) };
   }).sort((x, y) => x.prix - y.prix || x.nom.localeCompare(y.nom, 'fr'));
@@ -27,7 +27,7 @@ definirPanneau<{ vers?: string; quete?: string }>({
   nom: 'voyage', titre: 'Le Four banal', icone: 'el-feu', forme: 'feuille',
   rendre(c) {
     if (!meneur()) { c.corps.append(vide('Le four est chaud, mais il n’y a encore personne pour y passer.', 'el-feu')); c.pied.append(bouton('Fermer', { genre: 'discret', clic: c.fermer })); return; }
-    const compte = jeu.compte, moi = jeu.artisan, de = moi.position.carte, pret = compte.monde.fours.includes(de), liste = fours(de);
+    const compte = jeu.compte, moi = jeu.artisan, de = systeme.carteDehors(moi), chezSoi = de !== moi.position.carte, pret = chezSoi || compte.monde.fours.includes(de), liste = fours(de, chezSoi);
     const choisi = liste.find(f => f.carte === ((c.etat.vers as string | undefined) ?? c.props.vers)) ?? (pret ? liste[0] : undefined), trop = !!choisi && choisi.prix > moi.ble;
     const retour = moi.sac.find(x => x.ref === 'retour-au-four');
 

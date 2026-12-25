@@ -1,0 +1,8 @@
+/* Choisir le papier peint de l'Arrière-boutique : des échantillons punaisés côte à côte. */
+.papiers__mot { margin: 0 2px 12px; line-height: 1.4; color: var(--encre-2); }
+.papiers { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 12px 10px; }
+.papier { display: grid; gap: 5px; justify-items: center; align-content: start; padding: 0; font: 700 .84rem/1.15 var(--titre); color: inherit; text-align: center; overflow-wrap: anywhere; background: none; border: 0; }
+.papier__carre { width: 100%; height: auto; aspect-ratio: 156 / 112; border-radius: 4px; background: rgb(74 48 24 / .16); box-shadow: 0 0 0 2.5px #FFF3D6, 0 3px 7px rgb(40 22 8 / .45); }
+.papier[aria-pressed='true'] .papier__carre { box-shadow: 0 0 0 4px #C9821E, 0 3px 9px rgb(40 22 8 / .5); }
+.papier[data-ferme] { opacity: .55; }
+.papier:active { transform: scale(.97); }

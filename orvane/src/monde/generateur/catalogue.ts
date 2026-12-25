@@ -86,6 +86,9 @@ export const COMMUNS = {
   pilier: modele('pilier', { hauteur: 2.2, taille: [1, 1] }),
   torche: modele('torche', { hauteur: 1.3, taille: [1, 1] }),
   coffre: modele('coffre', { hauteur: 0.7, taille: [1, 1] }),
+  // Les meubles de l'Arrière-boutique (src/donnees/chez-soi.ts)
+  lit: modele('lit-de-salade', { hauteur: 1.7, taille: [1, 1], usage: 'village', genre: 'divers' }),
+  peinture: modele('pots-de-peinture', { hauteur: 1, taille: [1, 1], usage: 'village', genre: 'divers' }),
   porteSalle: modele('porte-salle', { hauteur: 2.2, taille: [1, 1] }),
   maison: modele('maison', { hauteur: 2.4, taille: [0.95, 1.05] }),
   // Petits décors qu'on traverse

@@ -54,6 +54,7 @@ const ACTION = selonType({
   voyager: objet({ type: T('voyager'), carte: idPoints }),
   combat: objet({ type: T('combat'), groupe: liste(id, { min: 1, max: 8 }) }),
   duel: objet({ type: T('duel'), pnj: id }),
+  'chez-soi': objet({ type: T('chez-soi') }),
   fin: objet({ type: T('fin') })
 });
 

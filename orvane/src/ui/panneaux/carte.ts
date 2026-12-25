@@ -40,7 +40,7 @@ definirPanneau<{ carte?: string; zone?: string }>({
   nom: 'carte', titre: 'La carte d’Orvane', icone: 'menu-monde', forme: 'large', fige: true,
   rendre(c) {
     const compte = jeu.charge ? jeu.compte : null, moi = compte?.artisans.length ? jeu.artisan : null, liste = pays(), vues = new Set(compte?.monde.cartesVues ?? []), fours = new Set(compte?.monde.fours ?? []);
-    const ici = moi ? placeDe(liste, moi.position.carte) : null, suivie = moi?.queteSuivie ? defQuete(moi.queteSuivie) : null, but = moi && suivie ? placeDe(liste, lieuDeQuete(moi, suivie) ?? '') : null;
+    const ici = moi ? placeDe(liste, systeme.carteDehors(moi)) : null, suivie = moi?.queteSuivie ? defQuete(moi.queteSuivie) : null, but = moi && suivie ? placeDe(liste, lieuDeQuete(moi, suivie) ?? '') : null;
     const demande = c.props.carte ? placeDe(liste, c.props.carte) : null, zone = liste.find(p => p.id === c.props.zone);
     const plan = h('div.monde__plan', { style: { '--demi': String(7.5 + MER) } }), mer = h('div.monde__mer', { 'aria-hidden': 'true' }), fiche = h('aside.monde__fiche', { hidden: true, 'aria-label': 'Ce pays' }), attente = h('p.monde__attente', null, 'La carte se déplie…');
     const cadre = h('div.monde', { tabindex: '0', role: 'group', 'aria-label': 'Carte du monde. Les flèches la déplacent, plus et moins changent le zoom.' }, mer, plan, attente, fiche);
@@ -235,4 +235,4 @@ function versLa(carte: string | null, panneau: { fermer(): void; rafraichir(): v
 /** Aucune Enseigne n'a jamais tenu ce pays : rien à y libérer. */
 const enPaix = (id: string): boolean => D.existe('zone', id) && !D.zone(id).texteLiberee;
 const aUnFour = (carte: string): boolean => { try { return noeud(carte).passages.some(p => p.moyen === 'four-banal'); } catch { return false; } };
-const moiLa = (carte: string): boolean => jeu.charge && systeme.artisanActif(jeu.compte)?.position.carte === carte;
+const moiLa = (carte: string): boolean => { const a = jeu.charge ? systeme.artisanActif(jeu.compte) : null; return !!a && systeme.carteDehors(a) === carte; };

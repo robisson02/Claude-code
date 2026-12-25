@@ -118,10 +118,13 @@ def zones():
     curio = json.load(open(os.path.join(RACINE, "donnees", "communs", "curiosites.json"), encoding="utf-8"))
     for i in range(0, len(curio), 8):
         plan[f"curiosites-{i // 8 + 1}"] = {"max": 2048, "qualite": 85, "images": [{"nom": k["id"], "source": f"composes/{k['id']}", "haut": haut_curiosite(k)} for k in curio[i:i + 8]]}
-    plan["communs"] = {"max": 2048, "images": [{"nom": i, "source": f"decors/{i}", "haut": HAUTS.get(i) or FIXES_COMMUNS[i]} for i in sorted(D - dec_vus) if i in FIXES_COMMUNS or HAUTS.get(i)]}
+    plan["communs"] = {"max": 2048, "images": [{"nom": i, "source": f"decors/{i}", "haut": HAUTS.get(i) or FIXES_COMMUNS[i]} for i in sorted(D - dec_vus) if i in FIXES_COMMUNS or HAUTS.get(i)]
+                       + [{"nom": i, "source": f"composes/chez-soi-{i}", "haut": h} for i, h in MEUBLES.items() if existe(f"composes/chez-soi-{i}")]}
     return plan
 
 
+# Les meubles de l'Arrière-boutique (composes/_chez-soi.py)
+MEUBLES = {"lit-de-salade": 362, "pots-de-peinture": 217}
 # Les seize premiers décors communs, à l'œil
 FIXES_COMMUNS = {"pommier": 471, "rochers": 235, "mur-pierres": 194, "meule-paille": 256, "maison-normande": 594, "puits": 308, "etal": 348, "lanterne": 358, "four-pain": 348, "pancarte": 235, "caisses": 204, "tonneau": 174,
                  "touffe-herbe": 102, "fleurs-champs": 102, "cailloux-fougere": 86, "cloture": 154,

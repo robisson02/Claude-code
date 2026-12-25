@@ -355,6 +355,36 @@
     "dialogue": "brigadier-chef.dialogue"
   },
   {
+    "id": "justin-bail",
+    "nom": "Justin Bail",
+    "titre": "loue une porte, sans les murs",
+    "carte": "grand-etal.square",
+    "dessin": {
+      "classe": "traitreur",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#6B4A2E",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#3A3F55", "#C9A24E"], "ornement": "ruban" },
+        { "forme": "gilet", "couleurs": ["#4E3B52", "#D8C48E"], "motif": "rayures" },
+        { "forme": "sacoche", "couleurs": ["#6E4526", "#D9B36A"] },
+        { "forme": "souliers", "couleurs": ["#2E2A2A", "#8A5A2C"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "justin-bail.dialogue"
+  },
+  {
+    "id": "squatteur",
+    "nom": "Quelqu'un, derrière la porte",
+    "titre": "n'a rien signé",
+    "carte": "grand-etal.square",
+    "dessin": { "id": "rupture-de-stock" },
+    "role": "ambiance",
+    "dialogue": "squatteur.dialogue",
+    "condition": { "type": "quete", "quete": "le-gite-et-le-couvert", "etat": "encours", "etape": "e1" }
+  },
+  {
     "id": "ella-trouve",
     "nom": "Ella Trouvé",
     "titre": "cherche ses clés",

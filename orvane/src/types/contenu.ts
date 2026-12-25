@@ -550,6 +550,8 @@ export type ActionDialogue =
   | { type: 'combat'; groupe: string[] }
   /** Un combat seul à seul contre cette personne, un maître du métier. */
   | { type: 'duel'; pnj: string }
+  /** On pousse la porte de l'Arrière-boutique, une fois la conversation finie. */
+  | { type: 'chez-soi' }
   | { type: 'fin' };
 
 export interface NoeudDialogue {

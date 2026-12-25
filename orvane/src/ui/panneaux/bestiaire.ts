@@ -1,5 +1,5 @@
 // Le bestiaire : un livre, une page par pays. Les bêtes jamais croisées restent en silhouette.
-import '../../systeme';
+import { systeme } from '../../systeme';
 import { jeu } from '../../noyau/jeu';
 import { nombre, sansAccents } from '../../noyau/textes';
 import { iconeElement, iconeUi } from '../../rendu/icones';
@@ -22,7 +22,7 @@ function vignette(m: MonstreDef): HTMLElement {
 definirPanneau<{ zone?: string }>({
   nom: 'bestiaire', titre: 'Le bestiaire', icone: 'menu-bestiaire', forme: 'plein',
   rendre(c) {
-    const pages = pagesDuBestiaire(), e = c.etat as { zone?: string; mot?: string; x?: number }, ici = jeu.charge && jeu.compte.artisans.length ? zoneDeCarte(jeu.artisan.position.carte) : null;
+    const pages = pagesDuBestiaire(), e = c.etat as { zone?: string; mot?: string; x?: number }, ici = jeu.charge && jeu.compte.artisans.length ? zoneDeCarte(systeme.carteDehors(jeu.artisan)) : null;
     if (!pages.length) { c.corps.append(vide('Le livre est encore blanc. Les bêtes d’Orvane n’ont pas fini de poser.', 'menu-bestiaire')); return; }
     const p = pages.find(x => x.id === (e.zone ?? c.props.zone ?? ici)) ?? pages[0]!, i = pages.indexOf(p), toutes = pages.flatMap(x => [...x.betes, ...x.boss]), vues = toutes.filter(m => connue(m.id));
     const tourner = (q: PageBetes | undefined) => { if (!q) return; e.zone = q.id; e.mot = ''; c.rafraichir(); c.corps.scrollTop = 0; };
