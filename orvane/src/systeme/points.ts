@@ -8,6 +8,7 @@ import type { Artisan, CapitalArtisan } from '../types/etat';
 import { caracteristiques, garderVictuailles } from './caracteristiques';
 import { cmOrdinaires, forceDuTour } from './conseil';
 import { reajuster } from './equipement';
+import { deFamille } from './famille';
 import { QUANTITE_INVALIDE, quantite, refus } from './outils';
 import { changement, grouper } from './signaux';
 import { coupDOutilDe, sortsEquipes } from './sorts';
@@ -64,7 +65,7 @@ function affinitesPortees(artisan: Artisan): Record<Element, number> {
 }
 /** Un ou deux éléments où placer ses points : ceux qui donnent le tour le plus fort avec les sorts et l'équipement du moment. */
 export function elementsConseilles(artisan: Artisan): Element[] {
-  const sorts = sortsEquipes(artisan), cm = cmOrdinaires(artisan.niveau), porte = affinitesPortees(artisan), points = Math.max(5, capitalTotal(artisan.niveau) * 0.7);
+  const sorts = sortsEquipes(artisan).filter(s => !deFamille(s)), cm = cmOrdinaires(artisan.niveau), porte = affinitesPortees(artisan), points = Math.max(5, capitalTotal(artisan.niveau) * 0.7);
   const montee = (budget: number): number => { let n = 0; while (coutAffinite(n + 1) <= budget) n++; return n; }, seul = montee(points), deux = montee(points / 2);
   const essais: Element[][] = [...ELEMENTS.map(e => [e]), ...ELEMENTS.flatMap((e, i) => ELEMENTS.slice(i + 1).map(f => [e, f]))];
   const force = (els: readonly Element[]): number => {

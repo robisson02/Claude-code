@@ -33,6 +33,18 @@ beforeAll(() => { toutInstaller(); });
 describe('le journal du combat', () => {
   const coup = Sp({ id: 'coup', nom: 'Coup de pelle', cm: 1, effets: [degats(12)] }), flamme = Sp({ id: 'flamme', nom: 'Flamme', cm: 1, effets: [degats(5), { type: 'etat', etat: 'brule', tours: 2 } as never] });
   const duel = (): [Journal, Etat] => service({ artisans: [{ id: 'a', nom: 'Praline', cm: 10, pas: 6, ouverture: 999, sorts: [coup, flamme], case: [2, 2] } as never], monstres: [{ id: 'm', nom: 'Grumeau', victuailles: 900, case: [6, 2], sorts: [Sp({ id: 'mord', nom: 'Morsure', cm: 1, effets: [degats(7)] })] }] });
+  it('dit ce qu\'un sort efface, et se tait sur ce qui finit tout seul', () => {
+    const eponge = Sp({ id: 'eponge', nom: 'Éponge', cm: 1, cible: 'soi', touche: 'lanceur', rayon: { min: 0, max: 0 }, effets: [{ type: 'dissipe', quoi: 'tout' }] } as never), elan = Sp({ id: 'elan', nom: 'Élan', cm: 1, cible: 'soi', touche: 'lanceur', rayon: { min: 0, max: 0 }, effets: [{ type: 'bonus', carac: 'pas', valeur: 1, tours: 3 }, { type: 'bouclier', valeur: 9, tours: 3 }] } as never);
+    const chauffe = Sp({ id: 'chauffe', nom: 'Chauffe', cm: 1, effets: [{ type: 'etat', etat: 'brule', tours: 2 } as never] }), gomme = Sp({ id: 'gomme', nom: 'Gomme', cm: 1, effets: [{ type: 'dissipe', quoi: 'tout' } as never] });
+    const [j, e] = service({ artisans: [{ id: 'a', nom: 'Praline', cm: 10, pas: 6, ouverture: 999, sorts: [eponge, elan], case: [2, 2] } as never], monstres: [{ id: 'm', nom: 'Grumeau', cm: 10, sorts: [chauffe, gomme], case: [6, 2] } as never] });
+    passe(j, e); lance(j, e, 'm', 'chauffe', [2, 2]); passe(j, e);
+    lance(j, e, 'a', 'eponge', [2, 2]); lance(j, e, 'a', 'elan', [2, 2]); passe(j, e);
+    lance(j, e, 'm', 'gomme', [2, 2]);
+    const l = texte(j).join('\n');
+    expect(l).toContain('Éponge [Praline effacé : Brûlé]');
+    expect(l).toMatch(/Gomme \[Praline (?=.*effacé : bouclier)(?=.*effacé : \+1 Pas)/);
+    expect(l).not.toContain('fin de «');
+  });
   it('dit qui fait quoi à qui, au bon tour et à la bonne manche', () => {
     const [j, e] = duel();
     expect(actif(e)!.id).toBe('a');

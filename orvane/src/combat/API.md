@@ -154,9 +154,9 @@ Champs communs : `type`, puis selon le type. `source` / `id` / `cible` sont des 
 | `ecrasement` | source, cible, cases, valeur, heurte | choc contre l'obstacle ; les `degats` suivent |
 | `resiste` | cible, etat ('plante') | |
 | `bond` | id, de, vers · `echange` : id, avec, de, vers · `dans-le-dos` : id, cible, de, vers | |
-| `etat` | action ('pose' \| 'fini'), cible, etat, tours, couches, source | icône d'état |
+| `etat` | action ('pose' \| 'fini'), cible, etat, tours, couches, source, efface (un sort l'a enlevé avant l'heure) | icône d'état |
 | `retrait` | cible, quoi ('cm' \| 'pas'), n, demande, plafond, etat | |
-| `bonus` | action ('pose' \| 'fini'), cible, carac, valeur, tours | |
+| `bonus` | action ('pose' \| 'fini'), cible, carac, valeur, tours, efface | |
 | `gain-cm` | cible, n, cause ('feve') | |
 | `entame` | cible, part, tours | |
 | `rebond` | de, vers, case, n | arc électrique |

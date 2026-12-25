@@ -74,6 +74,7 @@ export interface SortDef {
   id: string;
   nom: string;
   classe?: ClasseId;
+  /** 0 : le Coup d'outil. 1 à 16 : le métier. 17 à 20 : les recettes de famille, communes à tous les métiers. */
   emplacement?: number;
   declinaisonDe?: string | null;
   niveau: number;
@@ -92,6 +93,8 @@ export interface SortDef {
   zone: ZoneSort;
   touche: 'ennemis' | 'allies';
   effets: Brique[];
+  /** Recettes de famille : le sort frappe dans l'élément le plus fort de l'artisan (`element` ne sert que de repli). */
+  suitLaMain?: boolean;
   texte?: string;
   /** Déclinaison : ce qui change par rapport au sort de base, en une phrase. */
   change?: string;
@@ -99,6 +102,15 @@ export interface SortDef {
   priorite?: number;
   /** Sorts de monstres : image commune (griffes, morsure, charge, jet, crachat, cri, venin, racines, carapace, soin, renfort, regard, queue, etincelle, bond, gel). */
   icone?: string;
+}
+/** Une recette de famille : un sort commun à tous les métiers, que tout le compte apprend en finissant un donjon une fois. */
+export interface RecetteDeFamilleDef {
+  /** Celui de son sort. */
+  id: string;
+  donjon: string;
+  /** Comment elle est arrivée dans le carnet, lu sur sa fiche une fois apprise. */
+  trouve: string;
+  sort: SortDef;
 }
 
 export interface CommisDef {

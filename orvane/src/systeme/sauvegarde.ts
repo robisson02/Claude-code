@@ -13,6 +13,7 @@ import { VERSION_SAUVEGARDE, type Artisan, type Compte, type EtatMonde, type Opt
 import { nouveauCompte, optionsParDefaut } from './compte';
 import { BLE_MAX, BRIGADE_MAX, CHASSE, COMPTOIR, NIVEAU_MAX, SERVICE_DU_SOIR } from './constantes';
 import type { CompteEtendu } from './etendu';
+import { recettesTrouvees } from './famille';
 import { auGardeManger, rendreLesBetes, rendreLesDons, texteRendu } from './dons';
 import { defObjet, objet, ranger } from './objets';
 import { estObjet } from './outils';
@@ -111,6 +112,9 @@ function reparerCompte(brut: Brut, note: (t: string) => void): Compte {
   const reserveDeQuete = auGardeManger(compte);
   for (const a of compte.artisans) for (const r of rendreLesDons(compte, a, reserveDeQuete)) note(`${a.nom} : ${texteRendu(r)}. C'est rendu.`);
   if (ecrite < 3) for (const r of rendreLesBetes(compte)) note(`${r.artisan.nom} : « ${objet(r.objet).nom} » t'attend dans ton sac : le cadeau d'une quête, oublié en chemin.`);
+  // Les recettes de famille datent de la version 3 : les donjons déjà finis livrent la leur
+  const recettes = ecrite < 3 ? recettesTrouvees(compte) : [];
+  if (recettes.length) note(`${recettes.length > 1 ? `${recettes.length} recettes de famille t'attendent` : 'Une recette de famille t\'attend'} dans « Mes sorts » : les donjons que tu as finis gardaient un secret.`);
   const merites = rattraperSucces(compte);
   if (merites) note(merites > 1 ? `${merites} succès déjà mérités t'attendent dans ton carnet.` : 'Un succès déjà mérité t\'attend dans ton carnet.');
   return compte;

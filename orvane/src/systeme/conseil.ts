@@ -63,9 +63,9 @@ const seulementProtege = (s: SortDef): boolean => protege(s.effets) && !JSON.str
 
 export interface Reglage { force: number; versions: { emplacement: number; version: 'base' | 'declinaison' }[] }
 
-/** Le meilleur choix de déclinaisons pour frapper dans un élément. On ne change un sort que si le tour y gagne vraiment, et bien davantage quand il faut lâcher une protection. */
+/** Le meilleur choix de déclinaisons pour frapper dans un élément. Les recettes de famille n'en disent rien : elles suivent l'élément le plus fort. On ne change un sort que si le tour y gagne vraiment, et bien davantage quand il faut lâcher une protection. */
 export function reglagePour(artisan: Artisan, el: Element): Reglage {
-  const cm = cmOrdinaires(artisan.niveau), connus = sortsConnus(artisan).filter(s => s.debloque), outil = coupDOutilDe(artisan, el);
+  const cm = cmOrdinaires(artisan.niveau), connus = sortsConnus(artisan).filter(s => s.debloque && !s.famille), outil = coupDOutilDe(artisan, el);
   const choix = connus.map(() => false);
   const total = (c: readonly boolean[]): number => forceDesSorts([...connus.map((s, i) => (c[i] ? s.declinaison! : s.base)), outil], cm, el);
   let force = total(choix);

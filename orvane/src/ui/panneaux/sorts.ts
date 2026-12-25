@@ -1,10 +1,11 @@
-// Les sorts : le grimoire (16 emplacements, le sort de base ou sa déclinaison) et la barre de combat, dans l'ordre voulu.
+// Les sorts : le grimoire (16 emplacements, le sort de base ou sa déclinaison), les recettes de famille, et la barre de combat, dans l'ordre voulu.
 import '../styles/artisan.css';
 import { systeme } from '../../systeme';
 import { CONST } from '../../combat';
 import { objetDeCombat } from '../../combat/objets';
 import type { Sort } from '../../combat/interne';
 import { rayonMax } from '../../combat/sorts';
+import { D } from '../../donnees';
 import { message } from '../../noyau/bus';
 import { jeu } from '../../noyau/jeu';
 import { deQui, nombreCourt, pluriel } from '../../noyau/textes';
@@ -45,16 +46,23 @@ definirPanneau<Props>({
 // ---------------------------------------------------------------------------------------------------------------------
 
 function grimoire(c: Contexte<Props>, a: Artisan, b: Banc, connus: readonly Connu[]): HTMLElement {
-  const sus = connus.filter(x => x.debloque), autres = connus.filter(x => !x.debloque), prochains = connus.flatMap(x => [x.base, x.declinaison]).filter((s): s is SortDef => !!s && s.niveau > a.niveau).sort((x, y) => x.niveau - y.niveau);
-  const doubles = sus.filter(x => x.declinaisonDebloquee).length;
+  const metier = connus.filter(x => !x.famille), sus = metier.filter(x => x.debloque), autres = metier.filter(x => !x.debloque), prochains = metier.flatMap(x => [x.base, x.declinaison]).filter((s): s is SortDef => !!s && s.niveau > a.niveau).sort((x, y) => x.niveau - y.niveau);
+  const doubles = sus.filter(x => x.declinaisonDebloquee).length, trouvees = systeme.recettesTrouvees(jeu.compte).length;
+  const suite = autres.length ? [titreSection('Encore à apprendre', pluriel(autres.length, 'sort')), h('ul.paires', null, autres.map(x => paire(c, a, b, x)))] : null, famille = carnet(c, a, b, connus.filter(x => x.famille), trouvees);
   return h('section.grimoire', { 'aria-label': 'Grimoire' },
     h('div.grimoire__tete', null, iconeUi('menu-sorts', 46), h('div', null,
       h('strong', null, `Grimoire ${deQui(nomDeClasse(a))}`),
-      h('small', null, fr(`${sus.length} sorts sur ${connus.length}, ${pluriel(doubles, 'déclinaison')}. ${prochains[0] ? `Le prochain : « ${prochains[0].nom} », niveau\u00a0${prochains[0].niveau}.` : 'Tu connais tout ton métier.'}`)))),
+      h('small', null, fr(`${sus.length} sorts sur ${metier.length}, ${pluriel(doubles, 'déclinaison')}. ${prochains[0] ? `Le prochain : « ${prochains[0].nom} », niveau\u00a0${prochains[0].niveau}.` : 'Tu connais tout ton métier.'}`)))),
     h('p.grimoire__aide', null, 'Chaque emplacement a deux versions : tu en gardes une dans ta barre, et tu peux changer d’avis quand tu veux.'),
     doubles ? h('div.points__aides', null, bouton('Choisir pour moi', { genre: 'ardoise', petit: true, cle: 'choisir', clic: () => choisirPourMoi(c, a) })) : null,
     h('ul.paires', null, sus.map(x => paire(c, a, b, x))),
-    autres.length ? [titreSection('Encore à apprendre', pluriel(autres.length, 'sort')), h('ul.paires', null, autres.map(x => paire(c, a, b, x)))] : null);
+    trouvees ? [famille, suite] : [suite, famille]);
+}
+/** Les recettes de famille : les mêmes pour tous les métiers, chacune gagnée au bout d'un donjon. */
+function carnet(c: Contexte<Props>, a: Artisan, b: Banc, pages: readonly Connu[], trouvees: number): HTMLElement | null {
+  return pages.length ? h('section', { data: { famille: '' } }, titreSection('Recettes de famille', `${trouvees} sur ${pages.reduce((n, x) => n + (x.declinaison ? 2 : 1), 0)}`),
+    h('p.grimoire__aide', null, 'Des sorts pour tous les métiers. Chacun se gagne une fois pour toutes, au bout d’un donjon, et toute la famille le connaît.'),
+    h('ul.paires', null, pages.map(x => paire(c, a, b, x)))) : null;
 }
 
 function choisirPourMoi(c: Contexte<Props>, a: Artisan): void {
@@ -66,23 +74,27 @@ function paire(c: Contexte<Props>, a: Artisan, b: Banc, x: Connu): HTMLElement {
   const autre = x.choisi === 'base' ? x.declinaison : x.base, actuel = x.choisi === 'base' ? x.base : x.declinaison!;
   const basculer = () => { dire(systeme.choisirSort(a, x.emplacement, x.choisi === 'base' ? 'declinaison' : 'base'), `« ${autre!.nom} » prend la place de « ${actuel.nom} ».`, 'page'); };
   return h('li.paire', null,
-    version(c, b, x.base, x.debloque, x.debloque && x.choisi === 'base'),
-    x.declinaison ? x.declinaisonDebloquee
+    version(c, a, b, x, 'base'),
+    x.declinaison ? x.baseDebloquee && x.declinaisonDebloquee
       ? h('button.paire__bascule', { type: 'button', 'aria-label': fr(`Prendre « ${autre!.nom} » à la place de « ${actuel.nom} »`), title: 'Changer de version', data: { cle: `bascule-${x.emplacement}` }, onclick: basculer }, fleches())
       : h('span.paire__bascule.paire__bascule--fermee', { 'aria-hidden': 'true' }, iconeUi('menu-verrou', 24)) : null,
-    x.declinaison ? version(c, b, x.declinaison, x.declinaisonDebloquee, x.declinaisonDebloquee && x.choisi === 'declinaison') : null);
+    x.declinaison ? version(c, a, b, x, 'declinaison') : null);
 }
-function version(c: Contexte<Props>, b: Banc, s: SortDef, ouverte: boolean, prise: boolean): HTMLElement {
+function version(c: Contexte<Props>, a: Artisan, b: Banc, x: Connu, v: Connu['choisi']): HTMLElement {
+  const s = x[v]!, ouverte = v === 'base' ? x.baseDebloquee : x.declinaisonDebloquee, prise = ouverte && x.choisi === v, recette = x.famille?.[v];
+  // Une recette encore chez son boss : le niveau et le pays de son donjon, sans dire qui l'attend au bout
+  const donjon = recette && !systeme.recetteTrouvee(jeu.compte, recette) ? D.donjon(recette.donjon) : null;
   const lu = preparer(s, b.niveau), r = resume(effetsDe(b, lu)), rayon = texteRayon(lu, rayonMax(b.moi, lu));
   return h(`button.version${prise ? '.version--prise' : ''}${ouverte ? '' : '.version--fermee'}`, {
     type: 'button', style: { '--el': `var(--${s.element})`, '--elt': `var(--${s.element}t)` }, 'aria-current': prise ? 'true' : null, data: { cle: `sort-${s.id}` },
-    'aria-label': fr(`${s.nom}${prise ? ', dans ta barre' : ouverte ? '' : `, s’apprend au niveau ${s.niveau}`}. ${s.cm} CM, ${rayon}, ${nomElement(s.element)}${r ? `. ${r.fort} ${r.texte ?? ''}` : ''}`), onclick: () => ouvrirSort(c, s)
+    'aria-label': fr(`${s.nom}${prise ? ', dans ta barre' : ''}. ${ouverte ? '' : `${systeme.raisonVerrou(a, x, v)} `}${s.cm} CM, ${rayon}, ${nomElement(s.element)}${r ? `. ${r.fort} ${r.texte ?? ''}` : ''}`), onclick: () => ouvrirSort(c, s)
   },
     h('strong.version__nom', null, fr(s.nom)),
     h('span.version__image', null, iconeSort(s, 46), h('span.sort__cm', null, s.cm)),
-    h('span.version__dit', null, ouverte ? [h('b.version__effet', null, chiffre(r)), h('small', null, fr(rayon))] : h('b.version__niveau', null, `Niveau ${s.niveau}`)));
+    h('span.version__dit', null, ouverte ? [h('b.version__effet', null, chiffre(r)), h('small', null, fr(rayon))] : [h('b.version__niveau', null, `Niveau ${donjon?.niveau ?? s.niveau}`), donjon ? h('small', null, fr(D.zone(donjon.zone).nom)) : null]));
 }
-const chiffre = (r: Effet | null): (HTMLElement | string)[] => (r ? [r.icone(), h('span', null, fr(r.fort))] : ['–']);
+/** Un nombre et son image ; un long mot (« Repousse ») prend toute la place. */
+const chiffre = (r: Effet | null): (HTMLElement | string | null)[] => (r ? [/\p{L}{8}/u.test(r.fort) ? null : r.icone(), h('span', null, fr(r.fort))] : ['–']);
 const ouvrirSort = (_: Contexte<Props>, s: SortDef): void => { void ouvrirPanneau('fiche-sort', { sort: s.id, choisir: true }); };
 function fleches(): SVGElement {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path');

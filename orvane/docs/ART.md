@@ -52,6 +52,9 @@ aussi tout seul. Une curiosité porte le même identifiant partout : l'entrée d
 cases, est dans les données ; elle ne dépasse jamais une case et quart de large. Les planches `curiosites-1` à `curiosites-5` en portent huit chacune :
 une carte ne charge que celles des siennes. Pour en ajouter une : la recette, l'entrée, puis `plan_atlas.py` et `atlas.py` pour la planche touchée.
 
+**Les recettes de famille.** Leurs huit icônes de sort et leurs deux Commis sont dans `_famille.py`, qui se lance tout seul et écrit dans `sorts/famille-<nom>.png` et
+`monstres/<commis>.png`. Planches : `sorts-famille`, `commis`, `portraits-1` et `portraits-2`.
+
 `sculpter.py` fait ce que la composition ne sait pas faire (une saucière, une théière) : des volumes décrits par leur distance, éclairés
 comme le reste. `betes.py` tire les bêtes de l'Éleveur de bêtes déjà peintes, à d'autres couleurs.
 

@@ -6,8 +6,8 @@ import { slug } from './forme';
 import { suggestion, type Gravite } from './rapport';
 
 export interface ProblemeSort { gravite: Gravite; ou: string; message: string; correction: string }
-/** classe : sort du grimoire ; monstre : sort de monstre ou de boss ; outil : Coup d'outil ; commis : sort d'un Commis de classe. */
-export type GenreSort = 'classe' | 'monstre' | 'outil' | 'commis';
+/** classe : sort du grimoire ; famille : recette de famille ; monstre : sort de monstre ou de boss ; outil : Coup d'outil ; commis : sort d'un Commis d'artisan. */
+export type GenreSort = 'classe' | 'famille' | 'monstre' | 'outil' | 'commis';
 
 const FORMES = ['case', 'croix', 'rond', 'anneau', 'ligne', 'travers', 'cone', 'demi-rond', 'carre', 'terrain'];
 const LANCERS = ['libre', 'ligne', 'diagonale', 'ligne+diagonale'];
@@ -28,12 +28,14 @@ export const NIVEAUX_EMPLACEMENTS: Record<number, [number, number]> = {
   1: [1, 3], 2: [1, 5], 3: [1, 7], 4: [10, 18], 5: [26, 34], 6: [41, 49], 7: [57, 65], 8: [73, 81], 9: [88, 96], 10: [104, 112], 11: [120, 128],
   12: [135, 143], 13: [151, 159], 14: [167, 175], 15: [182, 190], 16: [200, 200]
 };
+/** Les pages du carnet de famille, après les seize emplacements du métier. */
+const PAGES_DE_FAMILLE = [17, 18, 19, 20];
 
 type TypeChamp = 'texte' | 'nombre' | 'objet' | 'liste' | 'oui-non' | 'texte?' | 'nombre?';
 const CHAMPS: Record<string, TypeChamp> = {
   id: 'texte', nom: 'texte', classe: 'texte?', emplacement: 'nombre?', declinaisonDe: 'texte?', niveau: 'nombre', element: 'texte', cm: 'nombre', rayon: 'objet',
   lancer: 'texte', vue: 'oui-non', cible: 'texte', parTour: 'nombre', parCible: 'nombre', relance: 'nombre', relanceInitiale: 'nombre', plafondPose: 'nombre',
-  maitre: 'nombre', zone: 'objet', touche: 'texte', effets: 'liste', texte: 'texte', change: 'texte', priorite: 'nombre', icone: 'texte'
+  maitre: 'nombre', zone: 'objet', touche: 'texte', effets: 'liste', texte: 'texte', change: 'texte', priorite: 'nombre', icone: 'texte', suitLaMain: 'oui-non'
 };
 /** Images communes des sorts de monstres (art/listes/icones-sorts.json). */
 export const ICONES_SORTS: readonly string[] = ['griffes', 'morsure', 'charge', 'jet', 'crachat', 'cri', 'venin', 'racines', 'carapace', 'soin', 'renfort', 'regard',
@@ -41,8 +43,8 @@ export const ICONES_SORTS: readonly string[] = ['griffes', 'morsure', 'charge', 
 /** Toujours exigés, quel que soit le genre de sort. */
 const EXIGES = ['id', 'nom', 'niveau', 'element', 'cm', 'rayon', 'lancer', 'vue', 'cible', 'parTour', 'parCible', 'relance', 'relanceInitiale', 'maitre', 'zone', 'touche', 'effets'];
 const EXIGES_COMMIS = ['id', 'nom', 'element', 'cm', 'rayon', 'cible', 'effets'];
-/** Exigés en plus pour un sort du grimoire. */
-const EXIGES_CLASSE = ['classe', 'emplacement', 'declinaisonDe', 'plafondPose', 'texte', 'change'];
+/** Exigés en plus pour une recette de famille, et pour un sort du grimoire. */
+const EXIGES_FAMILLE = ['emplacement', 'declinaisonDe', 'plafondPose', 'texte', 'change'], EXIGES_CLASSE = ['classe', ...EXIGES_FAMILLE];
 
 /** Réglages de chaque brique : obligatoires, puis facultatifs. */
 const REGLAGES: Record<string, [string[], string[]]> = {
@@ -92,7 +94,7 @@ export function verifierSort(sort: SortDef, genre: GenreSort = 'classe'): Proble
   const s = sort as SortDef & Record<string, unknown>, monstre = genre === 'monstre', libre = monstre || genre === 'outil';
 
   // Champs présents, connus, du bon type
-  const exiges = genre === 'commis' ? EXIGES_COMMIS : genre === 'classe' ? [...EXIGES, ...EXIGES_CLASSE] : EXIGES;
+  const exiges = genre === 'commis' ? EXIGES_COMMIS : [...EXIGES, ...(genre === 'classe' ? EXIGES_CLASSE : genre === 'famille' ? EXIGES_FAMILLE : [])];
   for (const k of exiges) if (s[k] === undefined) faute(k, `il manque le champ « ${k} »`, 'Un sort se décrit en entier : rien n\'est sous-entendu (docs/CONTENU.md).');
   for (const [k, v] of Object.entries(s)) {
     const t = CHAMPS[k];
@@ -133,12 +135,19 @@ export function verifierSort(sort: SortDef, genre: GenreSort = 'classe'): Proble
       if (s.niveau !== attendu) faute('niveau', `niveau ${s.niveau}, mais cet emplacement s'ouvre au niveau ${attendu}`, `Mets ${attendu} (contrat, décision 9).`);
       if (e === 16 && !s.nom.startsWith('Chef-d\'œuvre')) faute('nom', 'le dernier sort s\'appelle « Chef-d\'œuvre … »', 'Commence le nom ainsi.');
     }
+  }
+  if (genre === 'famille') {
+    if (s.classe) faute('classe', `une recette de famille pour « ${s.classe} » seulement`, 'Retire la classe : elle sert à tous les métiers.');
+    if (!PAGES_DE_FAMILLE.includes(s.emplacement ?? -1)) faute('emplacement', `emplacement ${s.emplacement}`, `Une page du carnet de famille : ${PAGES_DE_FAMILLE.join(', ')}.`);
+  } else if (s.suitLaMain) faute('suitLaMain', 'seule une recette de famille suit l\'élément le plus fort', 'Retire « suitLaMain ».');
+  if (genre === 'classe' || genre === 'famille') {
     if (s.declinaisonDe && !s.change?.trim()) faute('change', 'une déclinaison dit ce qui change', 'Une phrase, comparée au sort de base.');
   }
   if (typeof s.id === 'string' && s.nom && genre !== 'commis') {
     const [avant, ...reste] = s.id.split('.');
-    if (!reste.length) faute('id', `« ${s.id} » : il manque ce qui est avant le point`, `Écris « ${genre === 'classe' ? s.classe : 'id-du-monstre'}.${slug(s.nom)} ».`);
+    if (!reste.length) faute('id', `« ${s.id} » : il manque ce qui est avant le point`, `Écris « ${genre === 'classe' ? s.classe : genre === 'famille' ? genre : 'id-du-monstre'}.${slug(s.nom)} ».`);
     else if (reste.join('.') !== slug(s.nom)) faute('id', `« ${s.id} » ne suit pas le nom « ${s.nom} »`, `Écris « ${avant}.${slug(s.nom)} ».`);
+    if (genre === 'famille' && avant !== 'famille') faute('id', `« ${s.id} » n'est pas au carnet de famille`, `Écris « famille.${slug(s.nom)} ».`);
     if (genre === 'classe' && avant !== s.classe) faute('id', `« ${s.id} » n'est pas à la classe « ${s.classe} »`, `Écris « ${s.classe}.${slug(s.nom)} ».`);
   }
 
@@ -147,7 +156,7 @@ export function verifierSort(sort: SortDef, genre: GenreSort = 'classe'): Proble
     if (!b || typeof b !== 'object') { faute(ou, 'effet illisible', 'Écris un objet { "type": … }.'); return; }
     const connue = BRIQUES.includes(b.type), reservee = BRIQUES_MONSTRES.includes(b.type);
     if (!connue && !reservee) { faute(ou, `effet inconnu « ${b.type} »`, (suggestion(String(b.type), [...BRIQUES, ...BRIQUES_MONSTRES]).trim() || `Permis : ${BRIQUES.join(', ')}.`)); return; }
-    if (reservee && !monstre) faute(ou, `« ${b.type} » est réservé aux monstres`, 'Choisis un autre effet.');
+    if (reservee && !monstre && !(genre === 'famille' && b.type === 'dissipe')) faute(ou, `« ${b.type} » est réservé aux monstres`, 'Choisis un autre effet.');
     const [obligatoires, facultatifs] = REGLAGES[b.type]!, bb = b as unknown as Record<string, unknown>;
     const puissance = b.puissance !== undefined;
     if (puissance && !libre && genre !== 'commis') faute(ou, '« puissance » est réservée aux monstres et aux outils', 'Écris min et max.');
@@ -218,7 +227,7 @@ export function verifierSort(sort: SortDef, genre: GenreSort = 'classe'): Proble
     if (g === 'allies' || (!g && (s.cible === 'allie' || s.cible === 'soi') && (!z?.forme || z.forme === 'case')))
       faute('touche', 'ce sort de soutien touche les ennemis : il ne ferait rien', 'Mets touche « allies ».');
   }
-  if (aSoin && genre === 'classe' && !CLASSES_SOIN.includes(s.classe!)) faute('effets', 'seuls le Pâtissorcier et le Pâtéladin soignent', 'Remplace le soin par un bouclier ou un bonus.');
+  if (aSoin && (genre === 'famille' || (genre === 'classe' && !CLASSES_SOIN.includes(s.classe!)))) faute('effets', 'seuls le Pâtissorcier et le Pâtéladin soignent', 'Remplace le soin par un bouclier ou un bonus.');
   if (!aDegats && !aSoin && s.maitre) faute('maitre', 'coup de maître sans dégâts ni soin', 'Mets maitre 0.');
   if (!(s.maitre >= 0 && s.maitre <= 25) && s.maitre !== undefined) faute('maitre', `coup de maître à ${s.maitre} %`, 'De 0 à 25.');
 

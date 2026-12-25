@@ -39,7 +39,7 @@ const surMoi = (n = 0): string => (n <= 0 ? 'pour tout le combat' : n === 1 ? 'j
 const dansTours = (n: number): string => (n <= 0 ? 'tout de suite' : n === 1 ? 'au début de ton prochain tour' : `dans ${tours(n)}, au début de ton tour`);
 
 /** Le sort au rang de l'artisan, prêt à lire. Un sort déjà monté en rang (barre, grimoire) reste tel quel. */
-export const preparer = (s: SortDef, niveau: number): Sort => ((s as Sort).rang || !s.classe ? normaliserSort(s) : sortAuRang(s, rangSort(s.niveau, niveau), croissance(niveau)));
+export const preparer = (s: SortDef, niveau: number): Sort => ((s as Sort).rang || !s.emplacement ? normaliserSort(s) : sortAuRang(s, rangSort(s.niveau, niveau), croissance(niveau)));
 
 // ---------------------------------------------------------------------------------------------------------------------
 // États, bonus, conditions
@@ -200,7 +200,7 @@ const EFFETS: Record<Brique['type'], (v: Vue, b: Brique) => Effet> = {
   },
   invoque: (v, b) => (b.commis ? { ...commis(v, b.commis), icone: () => iconeUi('menu-brigade', TAILLE) } : { icone: () => iconeUi('menu-brigade', TAILLE), fort: 'Appelle un Commis' }),
   vole: (_, b) => ({ icone: () => iconeUi(b.quoi === 'victuailles' ? 'coeur' : b.quoi === 'cm' ? 'ui-cm' : 'ui-pas', TAILLE), fort: b.quoi === 'victuailles' ? `Rend ${b.part ?? CONST.VOL_PART} %` : `Vole ${b.n ?? 1} ${b.quoi === 'cm' ? 'CM' : 'Pas'}`, texte: b.quoi === 'victuailles' ? 'des dégâts en Victuailles' : 'à la cible' }),
-  dissipe: () => ({ icone: () => dessin('pelle', '#C98A4B', '#6B4326'), fort: 'Balaie', texte: 'ce qui aide les ennemis ou gêne les alliés' })
+  dissipe: v => ({ icone: () => dessin('pelle', '#C98A4B', '#6B4326'), fort: 'Efface', texte: v.sort.touche === 'allies' ? 'les états et les malus qui gênent la cible' : 'ce qui aide la cible' })
 };
 function lignes(v: Vue, effets: readonly Brique[] | undefined): Effet[] {
   const out = (effets ?? []).map(b => EFFETS[b.type](v, b));
@@ -267,7 +267,7 @@ const LANCERS: Record<SortDef['lancer'], string | null> = { libre: null, ligne: 
 export function regles(b: Banc, s: Sort): string[] {
   const max = rayonMax(b.moi, s), loin = s.cible !== 'soi' && max > 1, plus = s.rayon.modifiable ? max - s.rayon.max : 0;
   return [
-    VISE[s.cible], loin ? LANCERS[s.lancer] : null, loin ? (s.vue ? 'Il faut voir la case' : 'Pas besoin de voir la case') : null, plus > 0 ? `${signe(plus)} grâce à ton Rayon` : loin && !s.rayon.modifiable ? 'Ton Rayon n’y ajoute rien' : null,
+    VISE[s.cible], s.suitLaMain ? 'Prend toujours ton élément le plus fort' : null, loin ? LANCERS[s.lancer] : null, loin ? (s.vue ? 'Il faut voir la case' : 'Pas besoin de voir la case') : null, plus > 0 ? `${signe(plus)} grâce à ton Rayon` : loin && !s.rayon.modifiable ? 'Ton Rayon n’y ajoute rien' : null,
     s.relance > 1 && s.parTour ? pluriel(s.parTour, 'lancer') + ' ce tour-là' : null, s.parCible ? `${pluriel(s.parCible, 'fois', 'fois')} par cible` : null, s.relanceInitiale ? `Pas avant ton ${s.relanceInitiale + 1}e tour` : null,
     s.plafondPose ? `${s.plafondPose} au plus sur le terrain` : null
   ].filter((x): x is string => !!x);

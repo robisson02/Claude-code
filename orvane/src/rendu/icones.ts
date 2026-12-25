@@ -148,9 +148,11 @@ function dessinDeMonstre(s: SortDef): string {
 /** Icône d'un sort. Une déclinaison reprend le dessin de son sort de base, retourné (l'interface ajoute son repère). */
 export function iconeSort(s: SortDef, taille = 48, o: OptionsIcone = {}): HTMLCanvasElement {
   const c = toile(taille, o.classe);
+  // Les deux recettes d'une page de famille ont chacune leur dessin
+  const famille = !s.classe && (s.emplacement ?? 0) > 16;
   // Coup d'outil et mains nues : pas d'emplacement dans le grimoire
-  const nom = s.classe && s.emplacement ? `s:${s.classe}-${s.emplacement}` : s.classe || /outil|mains-nues/.test(s.id) ? 'u:ui-epee' : `s:${dessinDeMonstre(s)}`;
-  void peinte(ou.has(nom) ? nom : 's:griffes', null, null).then(i => i ? centrer(c, i, 0, 0, i.width, i.height, o.miroir ?? !!s.declinaisonDe) : manquante(c));
+  const nom = famille ? `s:${s.id.replace('.', '-')}` : s.classe && s.emplacement ? `s:${s.classe}-${s.emplacement}` : s.classe || /outil|mains-nues/.test(s.id) ? 'u:ui-epee' : `s:${dessinDeMonstre(s)}`;
+  void peinte(ou.has(nom) ? nom : 's:griffes', null, null).then(i => i ? centrer(c, i, 0, 0, i.width, i.height, o.miroir ?? (!famille && !!s.declinaisonDe)) : manquante(c));
   return c;
 }
 

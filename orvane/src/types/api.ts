@@ -4,7 +4,7 @@
 import type { Bord, Case, ClasseId, Direction, Element } from './commun';
 import type {
   ActionDialogue, BonusSort, BossDef, Brique, CaracObjet, Condition, DialogueDef, DonjonDef, GroupeDef, MetierDef, MetierId,
-  MonstreDef, MoyenVoyage, ObjetDef, ObjectifDef, PassageDef, PnjDef, QueteDef, RecetteDef, RessourceRecolteDef, SecretDef, SortDef, SuccesDef, ZoneDef, CuriositeDef
+  MonstreDef, MoyenVoyage, ObjetDef, ObjectifDef, PassageDef, PnjDef, QueteDef, RecetteDef, RecetteDeFamilleDef, RessourceRecolteDef, SecretDef, SortDef, SuccesDef, ZoneDef, CuriositeDef
 } from './contenu';
 import type {
   Artisan, Compte, Emplacement, EtatGroupe, InstanceObjet
@@ -277,7 +277,8 @@ export interface ModuleSysteme {
   gagnerXp(compte: Compte, artisan: Artisan, xp: number): { niveaux: number; sorts: SortDef[]; points: number };
   /** Sorts débloqués (base et déclinaisons) et équipés. */
   sortsConnus(artisan: Artisan): {
-    emplacement: number; base: SortDef; declinaison: SortDef | null; choisi: 'base' | 'declinaison'; debloque: boolean; declinaisonDebloquee: boolean; aiguise: { objet: ObjetDef; bonus: BonusSort }[];
+    emplacement: number; base: SortDef; declinaison: SortDef | null; choisi: 'base' | 'declinaison'; debloque: boolean; baseDebloquee: boolean; declinaisonDebloquee: boolean;
+    aiguise: { objet: ObjetDef; bonus: BonusSort }[]; famille?: { base: RecetteDeFamilleDef; declinaison: RecetteDeFamilleDef | null };
   }[];
   sortsEquipes(artisan: Artisan): SortDef[];
   placerPoint(artisan: Artisan, ou: Element | 'victuailles', n: number): Resultat;

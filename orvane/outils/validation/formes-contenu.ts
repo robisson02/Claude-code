@@ -195,5 +195,6 @@ export const SECRET = objet({
   recompenses: objet({}, { xp: entier(0), ble: entier(0), objets: liste(lot), titre: texte() })
 }, { pres: id, couleurs: liste(couleur, { min: 1, max: 2 }), visible: condition, quand: condition, encore: texte() });
 export const CURIOSITE = objet({ id, nom: texte(), texte: texte(), hauteur: nombre({ min: 0.6, max: 2.2 }) });
+export const FAMILLE = objet({ id: idPoints, donjon: id, trouve: texte(), sort });
 export const JOUR = objet({ jour: entier(1, 366), fete: texte(), texte: texte(), objet: id, n: entier(1, 20), bonus: objet({ type: parmi(['xp', 'ble', 'recolte', 'butin'], 'bonus'), pct: entier(1, 100) }) });
 export const CLASSE = objet({ id: classe, nom: texte(), feminin: texte(), metier: texte(), role: texte(), jeu: texte(), mecanique: objet({ nom: texte(), texte: texte(), geste: texte() }), morphologie: texte(), couleur });

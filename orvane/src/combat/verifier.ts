@@ -50,7 +50,7 @@ export function verifierSort(sort: SortDef, opts: OptionsVerification = {}): str
   if (!sort || typeof sort !== 'object') return ['sort absent'];
   const s = sort as SortDef & Record<string, unknown>, p: string[] = [], nom = s.id || s.nom || '?';
   const pb = (m: string) => { p.push(nom + ' : ' + m); };
-  const presence = opts.presence !== false && !opts.commis, outil = s.emplacement === 0, libre = !!opts.monstre || outil;
+  const presence = opts.presence !== false && !opts.commis, outil = s.emplacement === 0, libre = !!opts.monstre || outil, famille = !s.classe && (s.emplacement || 0) > 16;
   for (const k of TOUJOURS) if (s[k] === undefined) pb('champ manquant « ' + k + ' »');
   for (const k in CHAMPS) {
     if (s[k] === undefined) { if (presence && !TOUJOURS.includes(k) && !(opts.monstre && FACULTATIFS.includes(k))) pb('champ manquant « ' + k + ' »'); continue; }
@@ -76,7 +76,7 @@ export function verifierSort(sort: SortDef, opts: OptionsVerification = {}): str
   let aDegats = false, aSoin = false;
   parcourirBriques(s.effets, b => {
     if (!b || typeof b !== 'object') { pb('brique absente'); return; }
-    if (BRIQUES_MONSTRE.includes(b.type)) { if (!opts.monstre) pb('brique ' + b.type + ' réservée aux monstres'); }
+    if (BRIQUES_MONSTRE.includes(b.type)) { if (!opts.monstre && !(famille && b.type === 'dissipe')) pb('brique ' + b.type + ' réservée aux monstres'); }
     else if (!TYPES_BRIQUES.includes(b.type)) { pb('brique inconnue ' + b.type); return; }
     const puissance = b.puissance !== undefined && (b.type === 'degats' || b.type === 'soin' || b.type === 'bouclier');
     if (puissance && !libre) pb('brique ' + b.type + ' : « puissance » est réservée aux monstres et aux outils');

@@ -74,9 +74,9 @@ export function effetPour(e: Evenement, sol = ''): NomEffet | null {
     case 'maree': return 'lancer-eaudace';
     case 'soin': return 'soin';
     case 'bouclier': return e.total > 0 ? 'bouclier' : 'malus';
-    case 'etat': return e.action === 'fini' ? null : HEUREUX.has(e.etat) ? 'bonus' : 'malus';
+    case 'etat': return e.action === 'fini' && !e.efface ? null : HEUREUX.has(e.etat) === (e.action === 'pose') ? 'bonus' : 'malus';
     case 'retrait': return e.n > 0 ? 'malus' : 'parade';
-    case 'bonus': return e.action === 'fini' ? null : e.valeur >= 0 ? 'bonus' : 'malus';
+    case 'bonus': return e.action === 'fini' && !e.efface ? null : (e.valeur >= 0) === (e.action === 'pose') ? 'bonus' : 'malus';
     case 'gain-cm': case 'renforce': return 'bonus';
     case 'entame': return 'malus';
     case 'objet': return 'croquer';

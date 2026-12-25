@@ -1,0 +1,144 @@
+[
+  {
+    "id": "famille.la-tarte-de-mere-grand",
+    "donjon": "bergerie-superette",
+    "trouve": "Elle était pliée dans le bonnet du Vivaloup. Au dos, Mère-Grand a écrit : « À servir sans prévenir. »",
+    "sort": {
+      "id": "famille.la-tarte-de-mere-grand", "emplacement": 17, "declinaisonDe": null, "niveau": 13, "nom": "La Tarte de Mère-Grand", "element": "F", "suitLaMain": true,
+      "cm": 3, "rayon": { "min": 1, "max": 1, "modifiable": false }, "lancer": "libre", "vue": true, "cible": "ennemi",
+      "parTour": 1, "parCible": 1, "relance": 0, "relanceInitiale": 0, "plafondPose": 0, "maitre": 10,
+      "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true }, "touche": "ennemis",
+      "effets": [{ "type": "degats", "min": 15, "max": 20, "maitre": [19, 24] }],
+      "texte": "Une bonne tarte, comme les faisait Mère-Grand : croustillante, généreuse, et en pleine figure.",
+      "change": ""
+    }
+  },
+  {
+    "id": "famille.la-beigne-de-pepe",
+    "donjon": "pyramide-de-conserves",
+    "trouve": "Gravée tout au fond de la pyramide, entre deux boîtes : « Prends une beigne, elle est bien méritée. »",
+    "sort": {
+      "id": "famille.la-beigne-de-pepe", "emplacement": 17, "declinaisonDe": "famille.la-tarte-de-mere-grand", "niveau": 34, "nom": "La Beigne de Pépé", "element": "F", "suitLaMain": true,
+      "cm": 4, "rayon": { "min": 1, "max": 1, "modifiable": false }, "lancer": "libre", "vue": true, "cible": "ennemi",
+      "parTour": 1, "parCible": 1, "relance": 2, "relanceInitiale": 0, "plafondPose": 0, "maitre": 10,
+      "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true }, "touche": "ennemis",
+      "effets": [{ "type": "degats", "min": 22, "max": 28, "maitre": [27, 34] }, { "type": "pousse", "cases": 1 }],
+      "texte": "Pépé la servait bien sucrée, et avec de l'élan. Celui qui la reçoit recule d'une case.",
+      "change": "Plus forte, et elle repousse d'une case. Mais elle coûte 1 CM de plus, et il faut la laisser refroidir."
+    }
+  },
+  {
+    "id": "famille.du-balai",
+    "donjon": "mare-au-bazar",
+    "trouve": "Tout au fond du bazar de la Foire-Grenouille, il restait un balai. Tout le monde a compris l'idée.",
+    "sort": {
+      "id": "famille.du-balai", "emplacement": 18, "declinaisonDe": null, "niveau": 48, "nom": "Du balai !", "element": "N",
+      "cm": 2, "rayon": { "min": 1, "max": 1, "modifiable": false }, "lancer": "libre", "vue": true, "cible": "ennemi",
+      "parTour": 1, "parCible": 1, "relance": 2, "relanceInitiale": 0, "plafondPose": 0, "maitre": 0,
+      "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true }, "touche": "ennemis",
+      "effets": [{ "type": "pousse", "cases": 3 }],
+      "texte": "Un grand coup de balai devant ta porte : l'ennemi au contact recule de 3 cases.",
+      "change": ""
+    }
+  },
+  {
+    "id": "famille.a-table",
+    "donjon": "clocher-des-reclames",
+    "trouve": "Le clocher ne sonne plus les réclames : il sonne les repas. Personne n'y résiste, même de loin.",
+    "sort": {
+      "id": "famille.a-table", "emplacement": 18, "declinaisonDe": "famille.du-balai", "niveau": 145, "nom": "À table !", "element": "N",
+      "cm": 2, "rayon": { "min": 2, "max": 6, "modifiable": false }, "lancer": "ligne", "vue": true, "cible": "ennemi",
+      "parTour": 1, "parCible": 1, "relance": 2, "relanceInitiale": 0, "plafondPose": 0, "maitre": 0,
+      "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true }, "touche": "ennemis",
+      "effets": [{ "type": "attire", "cases": 4 }],
+      "texte": "Un coup de cloche, et l'ennemi accourt de 4 cases, la serviette déjà autour du cou.",
+      "change": "Tout le contraire : l'ennemi arrive de loin, en ligne droite, au lieu de reculer."
+    }
+  },
+  {
+    "id": "famille.passer-l-eponge",
+    "donjon": "brique-magique",
+    "trouve": "Il y avait du lait renversé partout autour de la Brique magique. L'Al-Djinn a dit pardon : on a passé l'éponge.",
+    "sort": {
+      "id": "famille.passer-l-eponge", "emplacement": 19, "declinaisonDe": null, "niveau": 62, "nom": "Passer l'éponge", "element": "N",
+      "cm": 2, "rayon": { "min": 0, "max": 3, "modifiable": false }, "lancer": "libre", "vue": true, "cible": "allie",
+      "parTour": 1, "parCible": 1, "relance": 3, "relanceInitiale": 0, "plafondPose": 0, "maitre": 0,
+      "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true }, "touche": "allies",
+      "effets": [{ "type": "dissipe", "quoi": "tout" }],
+      "texte": "Un coup d'éponge, et c'est oublié : tout ce qui gêne un allié disparaît. Ça marche aussi sur toi.",
+      "change": ""
+    }
+  },
+  {
+    "id": "famille.la-poudre-d-escampette",
+    "donjon": "antre-marche",
+    "trouve": "La plus petite épice de l'Antre-Marche était aussi la plus chère : une pincée, et l'on est déjà loin.",
+    "sort": {
+      "id": "famille.la-poudre-d-escampette", "emplacement": 19, "declinaisonDe": "famille.passer-l-eponge", "niveau": 105, "nom": "La Poudre d'escampette", "element": "N",
+      "cm": 2, "rayon": { "min": 0, "max": 0, "modifiable": false }, "lancer": "libre", "vue": false, "cible": "soi",
+      "parTour": 1, "parCible": 0, "relance": 4, "relanceInitiale": 0, "plafondPose": 0, "maitre": 0,
+      "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true }, "touche": "allies",
+      "effets": [{ "type": "bonus", "carac": "pas", "valeur": 3, "tours": 1, "qui": "soi" }, { "type": "etat", "etat": "glissant", "tours": 1, "couches": 1 }],
+      "texte": "Une pincée de poudre, et te voilà déjà loin : personne n'a le temps de te retenir.",
+      "change": "Elle n'efface pas les ennuis, elle les sème : tu pars plus loin, et rien ne te retient au contact."
+    }
+  },
+  {
+    "id": "famille.le-petit-cousin",
+    "donjon": "potager-brumise",
+    "trouve": "On naît dans les choux, c'est bien connu. Celui-là attendait au Potager Brumisé, et il a ton nez.",
+    "sort": {
+      "id": "famille.le-petit-cousin", "emplacement": 20, "declinaisonDe": null, "niveau": 90, "nom": "Le Petit Cousin", "element": "T",
+      "cm": 4, "rayon": { "min": 1, "max": 2, "modifiable": false }, "lancer": "libre", "vue": true, "cible": "caseLibre",
+      "parTour": 1, "parCible": 0, "relance": 5, "relanceInitiale": 1, "plafondPose": 0, "maitre": 0,
+      "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true }, "touche": "ennemis",
+      "effets": [
+        {
+          "type": "invoque",
+          "commis": {
+            "nom": "Petit Cousin", "victuailles": 90, "cm": 2, "pas": 3, "ouverture": 0, "rideau": 15, "fauxFuyant": 0, "comportement": "colle",
+            "sorts": [
+              {
+                "id": "famille.petite-claque", "niveau": 90, "nom": "Petite claque", "element": "T", "cm": 2, "rayon": { "min": 1, "max": 1, "modifiable": false }, "lancer": "libre", "vue": true,
+                "cible": "ennemi", "parTour": 1, "parCible": 1, "relance": 0, "relanceInitiale": 0, "maitre": 0,
+                "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true }, "touche": "ennemis",
+                "effets": [{ "type": "degats", "min": 5, "max": 8 }], "texte": "Une petite claque, mais de bon cœur."
+              }
+            ]
+          }
+        }
+      ],
+      "texte": "Il est petit, il est têtu, et il se met toujours au milieu : un Commis qui barre la route aux ennemis.",
+      "change": ""
+    }
+  },
+  {
+    "id": "famille.tonton-barbecue",
+    "donjon": "crique-extra-forte",
+    "trouve": "Il s'était installé sur la plage de la Crique Extra-Forte, avec sa glacière. Il a dit : « J'arrive. »",
+    "sort": {
+      "id": "famille.tonton-barbecue", "emplacement": 20, "declinaisonDe": "famille.le-petit-cousin", "niveau": 169, "nom": "Tonton Barbecue", "element": "F",
+      "cm": 4, "rayon": { "min": 1, "max": 2, "modifiable": false }, "lancer": "libre", "vue": true, "cible": "caseLibre",
+      "parTour": 1, "parCible": 0, "relance": 5, "relanceInitiale": 1, "plafondPose": 0, "maitre": 0,
+      "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true }, "touche": "ennemis",
+      "effets": [
+        {
+          "type": "invoque",
+          "commis": {
+            "nom": "Tonton Barbecue", "victuailles": 80, "cm": 3, "pas": 1, "ouverture": 0, "rideau": 0, "fauxFuyant": 0, "comportement": "tire",
+            "sorts": [
+              {
+                "id": "famille.merguez-volante", "niveau": 169, "nom": "Merguez volante", "element": "F", "cm": 3, "rayon": { "min": 2, "max": 6, "modifiable": false }, "lancer": "libre", "vue": true,
+                "cible": "ennemi", "parTour": 1, "parCible": 1, "relance": 0, "relanceInitiale": 0, "maitre": 0,
+                "zone": { "forme": "case", "taille": 0, "tailleMin": 0, "baisse": true }, "touche": "ennemis",
+                "effets": [{ "type": "degats", "min": 12, "max": 16 }], "texte": "Bien cuite, bien visée."
+              }
+            ]
+          }
+        }
+      ],
+      "texte": "Il s'installe, il allume, et il envoie des merguez sur tout ce qui approche : un Commis qui frappe de loin.",
+      "change": "Moins solide et presque immobile, mais il frappe de loin au lieu de barrer la route."
+    }
+  }
+]

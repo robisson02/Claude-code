@@ -602,16 +602,17 @@ export class SceneCombat implements Tenant {
         await this.attendre(apres?.type === 'degats' ? 45 : 150); return;
       }
       case 'soin': { const p = pion(e.cible); bruit(); if (p) { effets.soin(p.coeur, Math.min(1, e.valeur / Math.max(1, e.max) * 2)); dire(p, `+${nombre(e.valeur)}`, VERT, 22); } this.relire(e.cible); await this.attendre(110); return; }
-      case 'bouclier': { const p = pion(e.cible); bruit(); if (p) { effets.bouclier(p.coeur); dire(p, `+${nombre(e.valeur)}`, BLEU, 20); } this.relire(e.cible); await this.attendre(110); return; }
+      case 'bouclier': { const p = pion(e.cible); bruit(); if (p && !e.total) dire(p, 'Effacé : bouclier', 0xffb45c, 15); else if (p) { effets.bouclier(p.coeur); dire(p, `+${nombre(e.valeur)}`, BLEU, 20); } this.relire(e.cible); await this.attendre(110); return; }
       case 'ecrasement': { const p = pion(e.cible); bruit(); if (p) { effets.ecrasement(p.pieds); this.leger(p.animer('coup')); } vue.camera.secouer(4); await this.attendre(90); return; }
       case 'resiste': bruit(); dire(pion(e.cible), 'Résiste', GRIS, 15); return;
       case 'etat': {
         const p = pion(e.cible);
         if (e.action === 'pose') { bruit(); if (p) { effets.etat(p.coeur, e.etat); dire(p, nomEtat[e.etat] + (e.couches > 1 ? ` ×${e.couches}` : ''), ETATS_BONS.includes(e.etat) ? VERT : 0xffb45c, 15); } await this.attendre(60); }
+        else if (e.efface) { bruit(); dire(p, `Effacé : ${nomEtat[e.etat]}`, ETATS_BONS.includes(e.etat) ? 0xffb45c : VERT, 15); await this.attendre(60); }
         this.relire(e.cible); return;
       }
       case 'retrait': bruit(); dire(pion(e.cible), e.n > 0 ? `−${e.n} ${e.quoi === 'cm' ? 'CM' : 'Pas'}` : 'Esquivé', e.n > 0 ? BLEU : GRIS, 17); await this.attendre(50); return;
-      case 'bonus': if (e.action === 'pose') { bruit(); dire(pion(e.cible), texteBonus(e.carac, e.valeur), e.valeur >= 0 ? VERT : 0xffb45c, 15); await this.attendre(50); } return;
+      case 'bonus': if (e.action === 'pose' || e.efface) { bruit(); dire(pion(e.cible), `${e.efface ? 'Effacé : ' : ''}${texteBonus(e.carac, e.valeur)}`, (e.valeur >= 0) === !e.efface ? VERT : 0xffb45c, 15); await this.attendre(50); } return;
       case 'gain-cm': bruit(); dire(pion(e.cible), `+${e.n} CM`, BLEU, 17); return;
       case 'entame': bruit(); return;
       case 'rebond': { const a = pion(e.de), b = pion(e.vers); if (a && b) await effets.rebond(a.coeur, b.coeur, 'C'); return; }

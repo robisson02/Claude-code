@@ -49,6 +49,10 @@ du code, voir `ARCHITECTURE.md`.
   secondaires du contrat ; « Répartir pour moi » (un ou deux éléments, ceux qui donnent le tour le plus fort avec les sorts et l'équipement du
   moment, et de quoi tenir debout en Victuailles) ; on peut tout reprendre gratuitement, hors combat, dans le panneau Artisan.
 - **Sorts** : 16 emplacements par classe, un sort de base et sa déclinaison, niveaux du contrat §9. Le chef-d'œuvre au niveau 200.
+- **Recettes de famille** : huit sorts communs à tous les métiers, sur quatre pages de deux (emplacements 17 à 20). Chacun est gardé par le boss d'un donjon : à la première
+  victoire, tout le compte le connaît, artisans à venir compris, et chacun le lit à partir du premier niveau du pays. Les deux recettes d'une page sont indépendantes ; une seule des
+  deux sert à la fois. Elles rendent service sans remplacer un métier : un coup dans l'élément le plus fort du moment, une poussée, un appel, un nettoyage, une course, deux Commis.
+  Aucune ne soigne. Les « pour moi » n'en tiennent pas compte. Un adversaire simulé (concours, duel) n'en a pas.
 - **+1 CM au niveau 100** ; les autres CM, Pas et Rayon viennent de l'équipement (plafonds du moteur : 12 CM, 6 Pas, +6 Rayon,
   6 Commis…). Les bonus passagers d'un combat peuvent les dépasser.
 

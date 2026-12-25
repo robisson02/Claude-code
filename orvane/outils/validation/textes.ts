@@ -3,6 +3,7 @@ import type { BossDef, MonstreDef, SortDef } from '../../src/types/contenu';
 import { verifierMots, verifierTexte } from '../lib/textes';
 import { champ, type Contexte, type Entree, type Table } from './contenu';
 import type { Lieu } from './rapport';
+import { parcourir } from './sorts';
 
 /** Longueurs conseillées, en signes ; le double est une faute. docs/CONTENU.md les reprend. */
 export const LONGUEURS = {
@@ -65,6 +66,10 @@ export function verifierTextes(x: Contexte): void {
     if (s.geste.type === 'repondre') s.geste.questions.forEach((q, i) => { lire(l, `geste.questions[${i}]`, q.texte, 'question'); [q.bonne, ...q.autres].forEach(t => { lire(l, `geste.questions[${i}]`, t, 'reponse'); }); });
   });
   tous(c.curiosites, (k, l) => { lire(l, 'nom', k.nom, 'nom', true); lire(l, 'texte', k.texte, 'encore'); });
+  tous(c.famille, (f, l) => {
+    lire(l, 'trouve', f.trouve, 'trouve'); lire(l, 'sort.change', f.sort.change, 'texteSort'); sorts(champ(l, 'sort'), [f.sort]);
+    parcourir(f.sort.effets, (b, ou) => { if (b.commis) { lire(l, `sort.${ou}.commis.nom`, b.commis.nom, 'nom', true); sorts(champ(l, `sort.${ou}.commis`), b.commis.sorts ?? []); } });
+  });
   // Les nombres du lexique sont lus dans le code au moment d'afficher : « {PIEGES_PAR_POSEUR} ».
   for (const m of c.lexique?.mots ?? []) { const l = champ(c.lexique!.lieu, m.id); lire(l, 'mot', m.mot, 'nom'); lire(l, 'def', m.def.replace(/\{[^}]*\}/g, '3'), 'definition'); }
   for (const j of c.calendrier?.jours ?? []) { const l = champ(c.calendrier!.lieu, `jour ${j.jour}`); lire(l, 'fete', j.fete, 'fete'); lire(l, 'texte', j.texte, 'texteObjet'); }

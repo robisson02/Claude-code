@@ -41,6 +41,8 @@ def fixes():
     plan["icones-ui"] = {"max": 2048, "qualite": 86, "images": [{"nom": f"u:{n}", "source": f"icones/{n}", "cote": 128} for n in ui]}
     for c in CLASSES:
         plan[f"sorts-{c}"] = {"max": 1024, "qualite": 84, "images": [{"nom": f"s:{c}-{i}", "source": f"sorts/{c}-{i}", "cote": 146} for i in range(1, 17)]}
+    # Les recettes de famille, communes à tous les métiers (composes/_famille.py) : « s:famille-du-balai »
+    plan["sorts-famille"] = {"max": 1024, "qualite": 84, "images": [{"nom": f"s:{n}", "source": f"sorts/{n}", "cote": 146} for n in fichiers("sorts") if n.startswith("famille-")]}
     plan["sorts-monstres"] = {"max": 1024, "qualite": 84, "images": [{"nom": f"s:{n}", "source": f"sorts/{n}", "cote": 146} for n in MONSTRE]}
     plan["effets"] = {"max": 2048, "qualite": 84, "images": [{"nom": n, "source": f"effets/{n}", "cote": 300} for n in fichiers("effets")]}
     h = fichiers("habits")

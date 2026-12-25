@@ -236,6 +236,21 @@ function valeurBonus(b: Brique, t: Acteur, q: number): number {
   }
   return x * sens;
 }
+/** Ce que vaut d'ôter à l'un des siens tout ce qui le gêne. */
+function valeurSoulagement(t: Acteur, q: number): number {
+  const k = v.k;
+  let x = 0;
+  for (const e of t.etats) switch (e.etat) {
+    case 'brule': x += Math.min(t.victuailles, (e.valeur || CONST.ETATS.brule.degats!) * e.couches * Math.max(1, e.tours) * (100 + (v.tous.find(s => s.id === e.source)?.affinites.F || 0)) / 100); break;
+    case 'etourdi': x += 4 * k + degatsParTour(t) * 0.6; break;
+    case 'silence': x += 2 * k + degatsParTour(t) * 0.4; break;
+    case 'attendri': case 'aveugle': case 'marque': x += 4 * k; break;
+    case 'enracine': case 'ramolli': x += (approche(t) ? 4 : 2) * k; break;
+    case 'fume': case 'affine': case 'feve': case 'pesant': x += 1.5 * k; break;
+  }
+  for (const b of t.bonus) if (b.valeur < 0) x += Math.max(2 * k, -valeurBonus({ type: 'bonus', carac: b.carac, valeur: b.valeur, tours: b.tours }, t, q));
+  return x;
+}
 const libre = (x: number, y: number): boolean => x >= 0 && y >= 0 && x < v.largeur && y < v.hauteur && !v.murs[y * v.largeur + x] && !v.qui[y * v.largeur + x];
 const seul: Liste[] = Array.from({ length: 2 }, () => ({ t: new Int16Array(1), d: new Int16Array(1), n: 1 }));
 /** Un ennemi déplacé entre sur cette case : un piège de son camp à lui l'y attend-il ? Vrai s'il s'y arrête. */
@@ -456,10 +471,11 @@ function parcourir(effets: Brique[] | undefined, zone: ZoneSort, liste: Liste, p
       case 'dissipe':
         for (let i = 0; i < liste.n; i++) {
           const t = v.tous[liste.t[i]!]!, ennemi = t.camp !== c.camp;
+          if (!ennemi) { val += valeurSoulagement(t, liste.t[i]!) * poids; continue; }
           let n = 0;
-          for (const x of t.bonus) if (ennemi ? x.valeur > 0 : x.valeur < 0) n++;
-          for (const x of t.etats) if (ennemi ? x.etat === 'nappe' || x.etat === 'invulnerable' : x.etat === 'brule' || x.etat === 'enracine' || x.etat === 'attendri' || x.etat === 'etourdi') n++;
-          val += (n * 4 * k + (ennemi ? bouclierTotal(t) * 0.4 : 0)) * poids;
+          for (const x of t.bonus) if (x.valeur > 0) n++;
+          for (const x of t.etats) if (x.etat === 'nappe' || x.etat === 'invulnerable') n++;
+          val += (n * 4 * k + bouclierTotal(t) * 0.4) * poids;
         }
         break;
       default: break;

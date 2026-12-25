@@ -96,7 +96,7 @@ export class Journal {
         this.effet(e.cible, perdu, e.perdu > 0 ? 'mal' : e.absorbe > 0 ? 'garde' : 'gris', cause ? { cause } : {}); return;
       }
       case 'soin': if (e.valeur > 0) this.effet(e.cible, `+${nombre(e.valeur)}`, 'bien'); return;
-      case 'bouclier': this.effet(e.cible, `bouclier +${nombre(e.valeur)}`, 'garde'); return;
+      case 'bouclier': this.effet(e.cible, e.total ? `bouclier +${nombre(e.valeur)}` : 'effacé : bouclier', e.total ? 'garde' : 'etat'); return;
       case 'pousse': if (e.chemin.length) this.effet(e.cible, `recule de ${e.chemin.length}`, 'etat'); return;
       case 'attire': case 'ramene': if (e.chemin.length) this.effet(e.cible, `approche de ${e.chemin.length}`, 'etat'); return;
       case 'echange': this.effet(e.avec, 'change de place', 'etat'); return;
@@ -105,10 +105,14 @@ export class Journal {
       case 'resiste': this.effet(e.cible, `résiste à « ${nomEtat[e.etat]} »`, 'gris'); return;
       case 'etat':
         if (e.action === 'pose') this.effet(e.cible, `${nomEtat[e.etat]}${e.couches > 1 ? ` × ${e.couches}` : ''}${e.tours > 0 ? ` (${tours(e.tours)})` : ''}`, ETATS_BONS.includes(e.etat) ? 'bien' : 'etat', { cle: e.etat });
+        else if (e.efface) this.effet(e.cible, `effacé : ${nomEtat[e.etat]}`, ETATS_BONS.includes(e.etat) ? 'etat' : 'bien');
         else if (dernier?.genre === 'sort' && !this.clos) this.effet(e.cible, `fin de « ${nomEtat[e.etat]} »`, 'gris');
         return;
       case 'retrait': this.effet(e.cible, e.n > 0 ? `−${e.n} ${e.quoi === 'cm' ? 'CM' : 'Pas'}` : 'tient bon', e.n > 0 ? 'etat' : 'gris'); return;
-      case 'bonus': if (e.action === 'pose') this.effet(e.cible, `${texteBonus(e.carac, e.valeur)}${e.tours > 0 ? ` (${tours(e.tours)})` : ''}`, e.valeur >= 0 ? 'bien' : 'etat', dernier?.genre === 'etat' ? { cause: { genre: 'mot', texte: '' } } : {}); return;
+      case 'bonus':
+        if (e.action === 'pose') this.effet(e.cible, `${texteBonus(e.carac, e.valeur)}${e.tours > 0 ? ` (${tours(e.tours)})` : ''}`, e.valeur >= 0 ? 'bien' : 'etat', dernier?.genre === 'etat' ? { cause: { genre: 'mot', texte: '' } } : {});
+        else if (e.efface) this.effet(e.cible, `effacé : ${texteBonus(e.carac, e.valeur)}`, e.valeur >= 0 ? 'etat' : 'bien');
+        return;
       case 'gain-cm': this.effet(e.cible, `+${e.n} CM`, 'bien'); return;
       case 'renforce': this.effet(e.id, 'sort renforcé', 'bien'); return;
       case 'rideau': if (e.cmPerdus || e.pasPerdus) this.effet(e.id, `Rideau ${[e.cmPerdus && `−${e.cmPerdus} CM`, e.pasPerdus && `−${e.pasPerdus} Pas`].filter(Boolean).join(', ')}`, 'etat', { cause: { genre: 'mot', texte: 'Quitte le contact' } }); return;

@@ -71,7 +71,7 @@ function part(a: Artisan, p: Part, etat: EtatCombat, seul: boolean): HTMLElement
       h('ul', null, ligneTicket('Expérience', qui(p.xp, ' XP')), ligneTicket('Blé', qui(p.ble, iconeUi('ui-ble', 20)))),
       jaugeXp(a, p),
       p.niveaux ? h('div.ticket__niveau', null, h('img', { src: './ressources/ui/toque-or.webp', alt: '' }), h('span', null, h('strong', null, fr(`Niveau ${a.niveau} !`)), h('small', null, fr(`${pluriel(p.pointsGagnes, 'point')} à placer`)))) : null,
-      p.sortsGagnes.length ? h('ul.ticket__sorts', null, p.sortsGagnes.map(s => h('li', null, iconeSort(s, 40), h('span', null, h('small', null, 'Nouveau sort'), h('strong', null, fr(s.nom)))))) : null,
+      p.sortsGagnes.length ? h('ul.ticket__sorts', null, p.sortsGagnes.map(s => h('li', null, iconeSort(s, 40), h('span', null, h('small', null, s.classe ? 'Nouveau sort' : 'Recette de famille'), h('strong', null, fr(s.nom)))))) : null,
       objets(p.objets)
     ]);
 }

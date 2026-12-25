@@ -4,18 +4,25 @@ import { multiplierBriques, rangSort, sortAuRang } from '../combat/sorts';
 import { D } from '../donnees';
 import { ELEMENTS, type ClasseId, type Element } from '../types/commun';
 import type { Resultat } from '../types/api';
-import type { BonusSort, Condition, ObjetDef, QueteDef, SortDef } from '../types/contenu';
+import type { BonusSort, Brique, Condition, ObjetDef, QueteDef, RecetteDeFamilleDef, SortDef } from '../types/contenu';
 import type { Artisan } from '../types/etat';
 import { caracteristiques, pieces } from './caracteristiques';
 import { NIVEAU_MAX, PAIN_DE_ROUTE } from './constantes';
+import { pagesDeFamille, recetteTrouvee, type PageDeFamille } from './famille';
 import { compter, defObjet, objet } from './objets';
-import { refus } from './outils';
+import { compteDe, refus } from './outils';
 import { changement } from './signaux';
 
 export interface SortConnu {
-  emplacement: number; base: SortDef; declinaison: SortDef | null; choisi: 'base' | 'declinaison'; debloque: boolean; declinaisonDebloquee: boolean;
+  emplacement: number; base: SortDef; declinaison: SortDef | null; choisi: 'base' | 'declinaison';
+  /** Une version au moins est apprise. */
+  debloque: boolean;
+  /** Pour un sort du métier, la base vient toujours la première. Les deux recettes d'une page de famille s'apprennent dans l'ordre qu'on veut. */
+  baseDebloquee: boolean; declinaisonDebloquee: boolean;
   /** Les pièces de métier portées qui changent ce sort. */
   aiguise: Aiguisage[];
+  /** Une page du carnet de famille. */
+  famille?: PageDeFamille;
 }
 export interface Aiguisage { objet: ObjetDef; bonus: BonusSort }
 
@@ -98,32 +105,51 @@ export function sortsConnus(artisan: Artisan): SortConnu[] {
     const debloque = artisan.niveau >= base.niveau && (emplacement !== CHEF_DOEUVRE || chefDoeuvreAppris(artisan));
     const declinaisonDebloquee = debloque && !!declinaison && artisan.niveau >= declinaison.niveau;
     return {
-      emplacement, base: aiguiser(auRang(base, artisan.niveau), bonus), declinaison: declinaison ? aiguiser(auRang(declinaison, artisan.niveau), bonus) : null, debloque, declinaisonDebloquee, aiguise,
-      choisi: declinaisonDebloquee && artisan.sorts[emplacement] === 'declinaison' ? 'declinaison' : 'base'
+      emplacement, base: aiguiser(auRang(base, artisan.niveau), bonus), declinaison: declinaison ? aiguiser(auRang(declinaison, artisan.niveau), bonus) : null,
+      debloque, baseDebloquee: debloque, declinaisonDebloquee, aiguise, choisi: declinaisonDebloquee && artisan.sorts[emplacement] === 'declinaison' ? 'declinaison' : 'base'
     };
-  }).sort((a, b) => a.emplacement - b.emplacement);
+  }).concat(carnetDeFamille(artisan)).sort((a, b) => a.emplacement - b.emplacement);
+}
+/** Les recettes de famille, apprises ou non. Un adversaire simulé n'a pas de compte, donc pas de famille. */
+function carnetDeFamille(artisan: Artisan): SortConnu[] {
+  const compte = compteDe(artisan), pages = compte ? pagesDeFamille() : [];
+  if (!pages.length) return [];
+  const fort = elementFort(artisan), pret = (r: RecetteDeFamilleDef): SortDef => dansLaMain(auRang(r.sort, artisan.niveau), fort);
+  const sue = (r: RecetteDeFamilleDef | null): boolean => !!r && recetteTrouvee(compte, r) && artisan.niveau >= r.sort.niveau;
+  return pages.map(famille => {
+    const { emplacement, base, declinaison } = famille, baseDebloquee = sue(base), declinaisonDebloquee = sue(declinaison);
+    return {
+      emplacement, base: pret(base), declinaison: declinaison ? pret(declinaison) : null, debloque: baseDebloquee || declinaisonDebloquee, baseDebloquee, declinaisonDebloquee, aiguise: [], famille,
+      choisi: declinaisonDebloquee && (!baseDebloquee || artisan.sorts[emplacement] === 'declinaison') ? 'declinaison' : 'base'
+    };
+  });
 }
 export const sortChoisi = (s: SortConnu): SortDef => (s.choisi === 'declinaison' ? s.declinaison! : s.base);
 /** Un sort par emplacement débloqué, au rang de l'artisan. Le Coup d'outil est à part (coupDOutilDe). */
 export const sortsEquipes = (artisan: Artisan): SortDef[] => sortsConnus(artisan).filter(s => s.debloque).map(sortChoisi);
-/** Sorts appris en passant d'un niveau à un autre, déclinaisons comprises. */
-export function sortsAppris(artisan: Artisan, avant: number): SortDef[] {
-  return sortsConnus(artisan).flatMap(s => [
-    ...(s.debloque && s.base.niveau > avant ? [s.base] : []), ...(s.declinaisonDebloquee && s.declinaison!.niveau > avant ? [s.declinaison!] : [])
-  ]);
-}
+/** Tout ce que l'artisan sait faire, déclinaisons comprises, à son rang. */
+export const sortsSus = (artisan: Artisan): SortDef[] =>
+  sortsConnus(artisan).flatMap(s => [...(s.baseDebloquee ? [s.base] : []), ...(s.declinaisonDebloquee ? [s.declinaison!] : [])]);
+/** Sorts appris en passant d'un niveau à un autre. */
+export const sortsAppris = (artisan: Artisan, avant: number): SortDef[] => sortsSus(artisan).filter(s => s.niveau > avant);
 export function choisirSort(artisan: Artisan, emplacement: number, choix: 'base' | 'declinaison'): Resultat {
   const s = sortsConnus(artisan).find(x => x.emplacement === emplacement);
   if (!s) return refus('Cet emplacement de sort n\'existe pas.');
   if (!s.debloque) return refus(raisonVerrou(artisan, s));
-  if (choix === 'declinaison' && !s.declinaisonDebloquee) return refus(s.declinaison ? `« ${s.declinaison.nom} » s'apprend au niveau ${s.declinaison.niveau}.` : 'Ce sort n\'a pas de déclinaison.');
+  if (choix === 'declinaison' && !s.declinaison) return refus('Ce sort n\'a pas de déclinaison.');
+  if (!(choix === 'base' ? s.baseDebloquee : s.declinaisonDebloquee)) return refus(raisonVerrou(artisan, s, choix));
   artisan.sorts[emplacement] = choix;
   changement('sorts', artisan);
   return { ok: true };
 }
-/** Pourquoi un sort est encore fermé. */
-export function raisonVerrou(artisan: Artisan, s: SortConnu): string {
-  if (artisan.niveau < s.base.niveau) return `« ${s.base.nom} » s'apprend au niveau ${s.base.niveau}.`;
+/** Pourquoi cette version d'un sort est encore fermée. */
+export function raisonVerrou(artisan: Artisan, s: SortConnu, version: 'base' | 'declinaison' = 'base'): string {
+  const { nom, niveau } = version === 'declinaison' && s.declinaison ? s.declinaison : s.base, recette = s.famille?.[version];
+  if (recette && !recetteTrouvee(compteDe(artisan), recette)) {
+    const d = D.donjon(recette.donjon);
+    return `« ${nom} » se gagne au bout du donjon « ${d.nom} » (${D.zone(d.zone).nom}, niveau ${d.niveau}).`;
+  }
+  if (artisan.niveau < niveau) return `« ${nom} » s'apprend au niveau ${niveau}.`;
   return `« ${s.base.nom} » s'apprend avec la quête « ${queteDuChefDoeuvre(artisan.classe)?.nom ?? 'du chef-d\'œuvre'} ».`;
 }
 /** L'attaque de l'outil porté, ou « Mains nues » : toujours la première case de la barre. */
@@ -134,9 +160,23 @@ export function coupDOutilDe(artisan: Artisan, element?: Element): SortDef {
 /** Ce que donne cet outil dans la main de cet artisan : un outil qui la suit frappe dans son élément le plus fort (ou dans `element`, pour comparer). */
 export function coupPour(artisan: Artisan, def: ObjetDef, element?: Element): SortDef {
   const coup: SortDef = coupDOutil(def);
-  if (!def.equipement?.outil?.suitLaMain) return coup;
-  const affinites = element ? null : caracteristiques(artisan).affinites, el = element ?? ELEMENTS.reduce((a, b) => (affinites![b] > affinites![a] ? b : a));
-  return { ...coup, element: el, effets: coup.effets.map(b => (b.type === 'degats' ? { ...b, element: el } : b)) };
+  return def.equipement?.outil?.suitLaMain ? enElement(coup, element ?? elementFort(artisan)) : coup;
+}
+/** L'élément où l'artisan est le plus fort, équipement compris. */
+export function elementFort(artisan: Artisan): Element {
+  const { affinites } = caracteristiques(artisan);
+  return ELEMENTS.reduce((a, b) => (affinites[b] > affinites[a] ? b : a));
+}
+const briquesEn = (l: readonly Brique[], element: Element): Brique[] =>
+  l.map(b => ({ ...b, ...(b.type === 'degats' ? { element } : {}), ...(b.effets ? { effets: briquesEn(b.effets, element) } : {}) }));
+const enElement = (s: SortDef, element: Element): SortDef => ({ ...s, element, effets: briquesEn(s.effets, element) });
+const tenus = new WeakMap<SortDef, Map<Element, SortDef>>();
+/** Un sort qui suit la main, dans cet élément. Copie partagée, à lire seulement. */
+function dansLaMain(sort: SortDef, element: Element): SortDef {
+  if (!sort.suitLaMain) return sort;
+  const faits = tenus.get(sort) ?? new Map<Element, SortDef>(), s = faits.get(element) ?? enElement(sort, element);
+  tenus.set(sort, faits.set(element, s));
+  return s;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

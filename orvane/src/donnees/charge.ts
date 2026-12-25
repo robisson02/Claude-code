@@ -2,7 +2,7 @@
 import type { ClasseId } from '../types/commun';
 import type {
   BossDef, BoutiqueDef, CarteDef, ClasseDef, Courbes, CuriositeDef, DialogueDef, DonjonDef, JourCalendrier, MetierDef, MonstreDef, ObjetDef,
-  PanoplieDef, PnjDef, QueteDef, RecetteDef, RessourceRecolteDef, SecretDef, SortDef, SuccesDef, ZoneDef
+  PanoplieDef, PnjDef, QueteDef, RecetteDef, RecetteDeFamilleDef, RessourceRecolteDef, SecretDef, SortDef, SuccesDef, ZoneDef
 } from '../types/contenu';
 import { chezSoiDe, pieceDe } from './chez-soi';
 
@@ -27,9 +27,11 @@ export interface Contenu {
   succes: Map<string, SuccesDef>;
   secrets: Map<string, SecretDef>;
   curiosites: Map<string, CuriositeDef>;
+  /** Les recettes de famille, dans l'ordre des emplacements. */
+  famille: Map<string, RecetteDeFamilleDef>;
   calendrier: JourCalendrier[];
   classes: Map<ClasseId, ClasseDef>;
-  /** Tous les sorts de classe par id. */
+  /** Tous les sorts de classe et de famille par id. */
   sorts: Map<string, SortDef>;
   grimoire: Record<ClasseId, { base: SortDef; declinaison: SortDef }[]>;
   courbes: Courbes;
@@ -43,7 +45,7 @@ export function construire(fichiers: Fichiers): Contenu {
   const c: Contenu = {
     zones: new Map(), cartes: new Map(), monstres: new Map(), boss: new Map(), objets: new Map(), panoplies: new Map(), recettes: new Map(),
     recoltes: new Map(), metiers: new Map(), pnj: new Map(), dialogues: new Map(), quetes: new Map(), donjons: new Map(), boutiques: new Map(),
-    succes: new Map(), secrets: new Map(), curiosites: new Map(), calendrier: [], classes: new Map(), sorts: new Map(), grimoire: {} as Contenu['grimoire'], courbes: COURBES_VIDES, problemes: []
+    succes: new Map(), secrets: new Map(), curiosites: new Map(), famille: new Map(), calendrier: [], classes: new Map(), sorts: new Map(), grimoire: {} as Contenu['grimoire'], courbes: COURBES_VIDES, problemes: []
   };
   const ranger = <T extends { id: string }>(ou: Map<string, T>, liste: unknown, chemin: string) => {
     if (!Array.isArray(liste)) { c.problemes.push(`${chemin} : une liste est attendue`); return; }
@@ -73,13 +75,14 @@ export function construire(fichiers: Fichiers): Contenu {
     const tables: Record<string, Map<string, { id: string }>> = {
       monstres: c.monstres as never, sbires: c.monstres as never, boss: c.boss as never, objets: c.objets as never, panoplies: c.panoplies as never,
       recettes: c.recettes as never, recoltes: c.recoltes as never, metiers: c.metiers as never, pnj: c.pnj as never, dialogues: c.dialogues as never,
-      quetes: c.quetes as never, boutiques: c.boutiques as never, succes: c.succes as never, secrets: c.secrets as never, curiosites: c.curiosites as never
+      quetes: c.quetes as never, boutiques: c.boutiques as never, succes: c.succes as never, secrets: c.secrets as never, curiosites: c.curiosites as never, famille: c.famille as never
     };
     const table = tables[nom];
     if (!table) { if (nom !== 'zones-ordre' && nom !== 'lexique') c.problemes.push(`${chemin} : fichier inconnu, ignoré`); continue; }
     ranger(table as Map<string, { id: string }>, json, chemin);
   }
 
+  for (const { sort } of c.famille.values()) { if (c.sorts.has(sort.id)) c.problemes.push(`communs/famille.json : sort « ${sort.id} » en double`); c.sorts.set(sort.id, sort); }
   // Les boss sont aussi des monstres (bestiaire, quêtes), les cartes de donjon rejoignent les autres.
   for (const b of c.boss.values()) c.monstres.set(b.id, b);
   for (const z of c.zones.values()) for (const k of z.cartes) {

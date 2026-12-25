@@ -2,6 +2,7 @@
 import { verifierCommuns, verifierComptes } from './comptes';
 import type { Casting } from '../lib/casting';
 import { lireContenu, type Contexte } from './contenu';
+import { verifierFamille } from './famille';
 import { verifierMonde } from './monde';
 import { verifierMonstres } from './monstres';
 import { verifierObjets } from './objets';
@@ -33,6 +34,7 @@ export function valider(fichiers: Record<string, unknown>, o: OptionsValidation 
   const obtention = calculerObtention(contexte);
   verifierMonde(contexte);
   verifierMonstres(contexte);
+  verifierFamille(contexte);
   verifierObjets(contexte);
   verifierHistoires(contexte, obtention);
   verifierObtention(contexte, obtention);

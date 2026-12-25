@@ -23,6 +23,7 @@ import { combatDonjon, difficulteOuverte, donjon, entrerDonjon, quitterDonjon, s
 import { conditionsPortees, desequiper, equiper, equiperMeilleur, meilleurEquipement, panoplies, prioritesConseillees } from './equipement';
 import { repasDe } from './etendu';
 import { ajouterObjet, recevoir, rencontrer, signaler } from './evenements';
+import { recetteDuDonjon, recetteTrouvee, recettesTrouvees } from './famille';
 import { finDeCombat } from './fin-de-combat';
 import { combatImplantation, implantation } from './implantation';
 import { coupDoeil, fabriquer, metier, niveauMetier, peutRecolter, progresMetier, recettes, recolter, xpFabrication, xpRecette } from './metiers';
@@ -69,7 +70,7 @@ const contrat = {
 const enPlus = {
   importerAncien, peutCreerArtisan, supprimerArtisan, definirBrigade, mener, confier, changerOptions, choisirTitre, titres, pointsDeSucces,
   caracteristiquesAvec, progresNiveau, coutPoints, pointsPossibles, repasDe,
-  choisirSort, choisirSorts, elementJoue, raisonVerrou, aiguisagePour, coupDOutilDe, coupPour, barre, rangerBarre, objetsDeCombat,
+  choisirSort, choisirSorts, elementJoue, raisonVerrou, recetteDuDonjon, recetteTrouvee, recettesTrouvees, aiguisagePour, coupDOutilDe, coupPour, barre, rangerBarre, objetsDeCombat,
   creerObjets, recevoir, marquerVus, equiperMeilleur, prioritesConseillees, apercuAssaisonnement, texteEpice,
   portemanteau, accrocher, decrocher, enfiler, pateresDe,
   nourrir, croissance, friandisesPour, betesPour, estBete,

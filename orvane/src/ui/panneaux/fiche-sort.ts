@@ -36,10 +36,10 @@ definirPanneau<Props>({
     const { sort } = c.props, def = typeof sort === 'string' ? contenuCourant().sorts.get(sort) : sort;
     if (!def) { requestAnimationFrame(c.fermer); return; }
     const a = lanceur(def, c.props.artisan), niveau = a?.niveau ?? def.niveau, b = banc(a, { classe: def.classe ?? 'levainqueur', niveau });
-    const connu = a && def.classe === a.classe ? systeme.sortsConnus(a).find(x => x.base.id === def.id || x.declinaison?.id === def.id) ?? null : null;
+    const connu = a && (!def.classe || def.classe === a.classe) ? systeme.sortsConnus(a).find(x => x.base.id === def.id || x.declinaison?.id === def.id) ?? null : null;
     const version = connu ? (connu.declinaison?.id === def.id ? 'declinaison' : 'base') : null, s = preparer(version ? connu![version]! : def, niveau);
     const paire = connu?.declinaison ? preparer(version === 'base' ? connu.declinaison : connu.base, niveau) : null;
-    const debloque = !connu || (version === 'base' ? connu.debloque : connu.declinaisonDebloquee), pris = !!connu && debloque && connu.choisi === version;
+    const debloque = !connu || (version === 'base' ? connu.baseDebloquee : connu.declinaisonDebloquee), recette = version ? connu!.famille?.[version] : undefined, pris = !!connu && debloque && connu.choisi === version;
 
     const voir = (id: string) => { c.corps.scrollTop = 0; void ouvrirPanneau('fiche-sort', { ...c.props, sort: id }); };
     c.titre(fr(s.nom));
@@ -48,7 +48,7 @@ definirPanneau<Props>({
       h('header.page-sort__tete', { style: { '--el': `var(--${s.element})`, '--elt': `var(--${s.element}t)` } },
         h('span.page-sort__image', null, iconeSort(s, 88)),
         h('div.page-sort__dit', null,
-          h('div.page-sort__mentions', null, h(`span.pastille.pastille--el`, null, nomElement(s.element)), pastille(s.emplacement === 0 ? 'Coup d’outil' : s.declinaisonDe ? 'Déclinaison' : 'Sort de base'), pris ? pastille('Dans ta barre', 'or') : null, !debloque ? pastille(`Niveau ${s.niveau}`, 'non') : null),
+          h('div.page-sort__mentions', null, h(`span.pastille.pastille--el`, null, nomElement(s.element)), pastille(s.emplacement === 0 ? 'Coup d’outil' : recette ? 'Recette de famille' : s.declinaisonDe ? 'Déclinaison' : 'Sort de base'), pris ? pastille('Dans ta barre', 'or') : null, !debloque ? pastille(`Niveau ${s.niveau}`, 'non') : null),
           s.texte ? h('p.objet__texte', null, fr(s.texte)) : null)),
       h('ul.page-sort__faits', null, faits(b, s).map(f => h('li', null, f.icone, h('b', null, f.valeur), h('small', null, f.nom)))),
       titreSection('Ce qu’il fait'), listeEffets(effets), h('p.page-sort__note', null, fr(noteChiffres(b, a, s))),
@@ -58,12 +58,13 @@ definirPanneau<Props>({
         s.cible === 'soi' ? null : h('figure', null, planRayon(b, s), h('figcaption', null, h('b', null, fr(texteRayon(s, rayonMax(b.moi, s)))), h('small', null, 'les cases que tu peux viser'))),
         zone ? h('figure', null, planZone(s, zone.zone), h('figcaption', null, h('b', null, fr(texteZone(zone.zone))), h('small', null, fr(zone.zone.baisse !== false && zone.zone.forme !== 'case' && aChiffres(s) ? `−${CONST.ZONE.baissePct} % par case loin du centre` : zone.pose ? 'autour de ce que tu poses' : s.touche === 'allies' ? 'tous les alliés dedans' : 'tous les ennemis dedans')))) : null),
       h('ul.page-sort__regles', null, regles(b, s).map(r => h('li', null, fr(r)))),
-      ...(s.classe && s.emplacement ? rangs(s, a) : []),
-      ...(paire ? comparer(b, s, paire, connu![version === 'base' ? 'declinaison' : 'base']!, voir) : [])
+      ...(s.emplacement ? rangs(s, a) : []),
+      ...(paire ? comparer(b, s, paire, connu![version === 'base' ? 'declinaison' : 'base']!, voir) : []),
+      ...(recette && debloque ? [titreSection('Dans le carnet'), h('p.page-sort__change', null, fr(recette.trouve))] : [])
     ]);
 
     if (!connu) return;
-    if (!debloque) ajouter(c.pied, h('p.pied__refus', null, fr(version === 'base' ? systeme.raisonVerrou(a!, connu) : `« ${s.nom} » s’apprend au niveau ${s.niveau}.`)));
+    if (!debloque) ajouter(c.pied, h('p.pied__refus', null, fr(systeme.raisonVerrou(a!, connu, version!))));
     else if (c.props.choisir && !pris) ajouter(c.pied, bouton('Prendre ce sort', { genre: 'principal', icone: 'menu-valider', large: true, cle: 'prendre', clic: () => { dire(systeme.choisirSort(a!, connu.emplacement, version!), `« ${s.nom} » entre dans ta barre.`); } }));
     if (paire) ajouter(c.pied, bouton(fr(`Voir « ${paire.nom} »`), { genre: 'cuivre', large: true, cle: 'autre-version', clic: () => voir(paire.id) }));
   }
@@ -93,7 +94,7 @@ function comparer(b: Banc, s: Sort, autre: Sort, brut: SortDef, voir: (id: strin
     return [['CM', String(x.cm)], ['Rayon', texteRayon(x, rayonMax(b.moi, x)).replace(/^Rayon /, '')], ['Zone', z ? texteZone(z.zone) : 'une case'], ['Élément', nomElement(x.element)], [r?.el || r?.maitre ? 'Chiffre' : 'Effet', r ? `${r.fort}${r.el ? '' : r.texte && r.fort.length < 12 ? ` ${r.texte}` : ''}` : '–'], ['Coup de maître', f[2]!.valeur], [f[3]!.nom === 'tour' ? 'Rythme' : 'Par tour', f[3]!.nom === 'tour' ? `un tour sur ${x.relance}` : f[3]!.valeur]];
   };
   const m = mots(s), n = mots(autre), dit = s.declinaisonDe ? s.change : brut.change;
-  return [titreSection(s.declinaisonDe ? 'Le sort de base' : 'Sa déclinaison', `niveau ${autre.niveau}`),
+  return [titreSection(!s.classe ? 'L’autre recette de la page' : s.declinaisonDe ? 'Le sort de base' : 'Sa déclinaison', `niveau ${autre.niveau}`),
     ...(dit ? [h('p.page-sort__change', null, fr(dit))] : []),
     h('table.page-sort__duel', null,
       h('thead', null, h('tr', null, h('td', null), [s, autre].map((x, i) => h('th', { scope: 'col' }, h(i ? 'button.page-sort__autre' : 'span', i ? { type: 'button', data: { cle: 'autre' }, onclick: () => voir(brut.id) } : null, iconeSort(x, 44), h('span', null, fr(x.nom))))))),

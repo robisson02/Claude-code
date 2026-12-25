@@ -62,6 +62,7 @@ export const D = {
     get succes() { return [...contenu.succes.values()]; },
     get secrets() { return [...contenu.secrets.values()]; },
     get curiosites() { return [...contenu.curiosites.values()]; },
+    get famille() { return [...contenu.famille.values()]; },
     get classes() { return [...contenu.classes.values()]; },
     get problemes() { return contenu.problemes; }
   }

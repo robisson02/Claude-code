@@ -246,9 +246,10 @@ export type Evenement =
   | { type: 'bond'; id: string; de: Case; vers: Case }
   | { type: 'echange'; id: string; avec: string; de: Case; vers: Case }
   | { type: 'dans-le-dos'; id: string; cible: string; de: Case; vers: Case }
-  | { type: 'etat'; action: 'pose' | 'fini'; cible: string; etat: EtatId; tours: number; couches: number; source: string | null }
+  /** `efface` : un sort l'a enlevé avant l'heure. */
+  | { type: 'etat'; action: 'pose' | 'fini'; cible: string; etat: EtatId; tours: number; couches: number; source: string | null; efface?: true }
   | { type: 'retrait'; cible: string; quoi: 'cm' | 'pas'; n: number; demande: number; plafond?: boolean; etat?: EtatId }
-  | { type: 'bonus'; action: 'pose' | 'fini'; cible: string; carac: CaracBonus; valeur: number; tours: number }
+  | { type: 'bonus'; action: 'pose' | 'fini'; cible: string; carac: CaracBonus; valeur: number; tours: number; efface?: true }
   | { type: 'gain-cm'; cible: string; n: number; cause: string | null }
   | { type: 'entame'; cible: string; part: number; tours: number }
   | { type: 'rebond'; de: string; vers: string; case: Case; n: number }

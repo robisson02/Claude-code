@@ -81,8 +81,9 @@ export function gainCM(etat: Etat, k: Acteur, n: number, ev: Evenement[], cause:
 }
 
 /** Brique `dissipe` : enlève à un ennemi ce qui l'aide, à un allié ce qui le gêne. */
-export function dissiper(source: Acteur, cible: Acteur, quoi: string | undefined, ev: Evenement[]): void {
+export function dissiper(source: Acteur, cible: Acteur, quoi: string | undefined, sortie: Evenement[]): void {
   if (!cible.vivant || cible.genre === 'ustensile') return;
+  const ev: Evenement[] = [];
   const ennemi = cible.camp !== source.camp, tout = !quoi || quoi === 'tout';
   if (tout || quoi === 'etats') {
     const vises = ennemi ? ETATS_SOUTIEN : ETATS_GENANTS;
@@ -101,6 +102,8 @@ export function dissiper(source: Acteur, cible: Acteur, quoi: string | undefined
     ev.push({ type: 'bouclier', source: source.id, cible: cible.id, valeur: 0, total: 0, tours: 0 });
     filtrerEtats(cible, e => e.etat !== 'nappe', ev);
   }
+  // Ce qu'un sort efface se dit ; ce qui finit tout seul reste discret
+  for (const e of ev) sortie.push(e.type === 'etat' || e.type === 'bonus' ? { ...e, efface: true } : e);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

@@ -99,7 +99,7 @@ Mêmes règles, groupes de 4, pas d'agression par les monstres. L'interface du P
 | Challenge | la Commande (proposé) |
 | Glyphe | Nappe (proposé) |
 | Variante, grade | Déclinaison, rang |
-| Sorts communs | Recettes de famille (proposé) |
+| Sorts communs | Recettes de famille |
 | Kamas | Blé |
 | Zaap | Four banal (proposé) |
 | Écran de fin de combat | l'Addition (proposé) |

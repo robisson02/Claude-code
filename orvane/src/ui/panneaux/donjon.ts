@@ -75,8 +75,11 @@ definirPanneau<{ donjon: string }>({
     // La première victoire se récompense une fois par artisan
     const p = d.premierPassage, recu = !!compte.compteurs[`passage:${d.id}:${moi.id}`], premiere = !recu ? h('section', null, titreSection(tous.length > 1 ? `Première victoire ${deQui(moi.nom)}` : 'Pour ta première victoire'),
       cadeaux({ ...p, ...(p.ble ? { ble: bleRecu(compte, p.ble) } : {}) }), h('p.note', null, 'Et une pièce de la panoplie du boss, c’est promis.')) : null;
+    // La recette de famille : une seule fois pour tout le compte
+    const r = systeme.recetteDuDonjon(d.id), recette = r && !systeme.recetteTrouvee(compte, r) ? h('section', { data: { famille: '' } }, titreSection('Une recette de famille'), h('p.note', null, moi.niveau >= r.sort.niveau
+      ? 'Le boss garde un sort pour tous les métiers. Bats-le, et toute la famille le saura.' : `Le boss garde un sort pour tous les métiers. Il se lit à partir du niveau ${r.sort.niveau}.`)) : null;
 
-    c.corps.append(h('div.deux', null, h('div', null, entree, h('p.bete-texte', null, fr(d.texte))), h('div', null, reprise, ici?.dedans ? null : fatigue(.75), porteur ? null : serrure, h('section', null, titreSection('Le parcours'), salles), porteur ? serrure : null, soir, defis, premiere)));
+    c.corps.append(h('div.deux', null, h('div', null, entree, h('p.bete-texte', null, fr(d.texte))), h('div', null, reprise, ici?.dedans ? null : fatigue(.75), porteur ? null : serrure, h('section', null, titreSection('Le parcours'), salles), porteur ? serrure : null, soir, defis, premiere, recette)));
 
     if (ici?.dedans) c.pied.append(bouton('Rester', { genre: 'discret', clic: c.fermer }), bouton('Faire une pause', { genre: 'principal', icone: 'ui-pas', cle: 'sortir', clic: () => { if (reussi(systeme.sortirDonjon(compte))) { c.fermer(); demander({ quoi: 'quitter-donjon' }); } } }));
     else if (!devant) c.pied.append(h('p.pied-mot', null, `La porte est ici : ${nomCarte(d.porte.carte)}`), bouton('Y aller', { genre: 'principal', icone: 'menu-monde', cle: 'porte', clic: () => void ouvrirPanneau('carte', { carte: d.porte.carte }) }));

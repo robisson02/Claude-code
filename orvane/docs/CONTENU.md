@@ -374,6 +374,10 @@ l'**indice**, on trouve le **geste**. Un secret trouvé l'est pour toujours ; le
 L'indice doit suffire à un joueur attentif. Le signe garde sa place : elle est choisie toute seule, bien en vue, loin des habitants et des sorties. Un secret doit pouvoir se
 trouver encore une fois l'histoire finie. Une condition s'écrit comme partout ailleurs (§ 6).
 
+**Les recettes de famille** (`donnees/communs/famille.json`) sont les sorts communs à tous les métiers : `{ id, donjon, trouve, sort }`. Un donjon n'en garde qu'une ; `trouve` raconte où
+elle était cachée ; `sort` est un sort ordinaire sans `classe`, à l'emplacement 17 à 20, dont le niveau va du premier niveau du pays à celui du donjon. `"suitLaMain": true` le fait frapper
+dans l'élément le plus fort de l'artisan. Une page a toujours sa base et sa déclinaison. Le validateur (`outils/validation/famille.ts`) vérifie tout cela.
+
 **Les curiosités** (`donnees/communs/curiosites.json`) ne s'écrivent pas pays par pays : `src/monde/curiosites.ts` les sème partout, toujours au même endroit.
 Les noms des décors du casting se lisent aussi dans le jeu (appui long) et servent d'indices aux chasses : un vrai nom, avec sa majuscule, pas une description.
 

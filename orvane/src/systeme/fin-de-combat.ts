@@ -18,12 +18,14 @@ import { CHASSE, NIVEAU_MAX, SERVICE_DU_SOIR } from './constantes';
 import { noterEssai } from './coup-de-pouce';
 import { defDonjon } from './donjons';
 import { recevoir, rencontrer, signalerPour } from './evenements';
+import { recetteDuDonjon } from './famille';
 import { bleRecu, gagnerXp, xpRecue } from './niveaux';
 import { compter, consommer, creerObjets, defObjet } from './objets';
 import { aleaNeuf, borner, entier, graineNeuve } from './outils';
 import { manquePourQuete } from './quetes';
 import { etageFini, gainsDuService } from './service';
 import { annoncer, changement, emettre, grouper } from './signaux';
+import { sortsSus } from './sorts';
 import { verifierSucces } from './succes';
 import { lieuDeRepos, poser } from './voyage';
 
@@ -147,7 +149,10 @@ function servir(compte: Compte, { a, c }: Servi, etat: Etat, contexte: ContexteC
   ligne.objets = recevoir(compte, a, [...lots].flatMap(([ref, n]) => creerObjets(ref, n, graineNeuve(compte, `butin/${ref}`))), quetes);
   ligne.xp = a.niveau < NIVEAU_MAX ? xpRecue(compte, Math.round(entier(addition.xp[a.id], 0) * gains)) : 0;
   const monte = gagnerXp(compte, a, ligne.xp);
-  return Object.assign(ligne, { niveaux: monte.niveaux, sortsGagnes: monte.sorts, pointsGagnes: monte.points });
+  // La recette de famille que ce boss vient de livrer passe en tête des sorts appris
+  const recette = d && compte.monde.donjonsFinis[d.id]?.fois === 1 ? recetteDuDonjon(d.id)?.id : undefined;
+  const sortsGagnes = [...(recette ? sortsSus(a).filter(s => s.id === recette) : []), ...monte.sorts.filter(s => s.id !== recette)];
+  return Object.assign(ligne, { niveaux: monte.niveaux, sortsGagnes, pointsGagnes: monte.points });
 }
 
 /**
@@ -215,6 +220,8 @@ function finirDonjon(compte: Compte, d: DonjonDef, dur: number, defis: readonly 
   fait.meilleurDifficulte = Math.max(fait.meilleurDifficulte, dur);
   dire({ type: 'donjon-fini', donjon: d.id, difficulte: dur });
   if (!avant && d.premierPassage.titre) annoncer(`Nouveau titre : « ${d.premierPassage.titre} »`, 'succes');
+  const recette = avant ? null : recetteDuDonjon(d.id);
+  if (recette) annoncer(`Recette de famille : « ${recette.sort.nom} »`, 'succes');
   for (const x of defis) {
     if (fait.defis.includes(x.id)) continue;
     fait.defis.push(x.id);

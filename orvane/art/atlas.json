@@ -3322,6 +3322,11 @@
     "cote": 112
    },
    {
+    "nom": "p:petit-cousin",
+    "source": "monstres/petit-cousin",
+    "cote": 112
+   },
+   {
     "nom": "p:petit-morse-ceau",
     "source": "monstres/petit-morse-ceau",
     "cote": 112
@@ -3365,11 +3370,6 @@
     "nom": "p:pomme-fatale",
     "source": "monstres/pomme-fatale",
     "cote": 112
-   },
-   {
-    "nom": "p:pot-au-feu-follet",
-    "source": "monstres/pot-au-feu-follet",
-    "cote": 112
    }
   ]
  },
@@ -3377,6 +3377,11 @@
   "max": 2048,
   "qualite": 84,
   "images": [
+   {
+    "nom": "p:pot-au-feu-follet",
+    "source": "monstres/pot-au-feu-follet",
+    "cote": 112
+   },
    {
     "nom": "p:poubelle-helene",
     "source": "monstres/poubelle-helene",
@@ -3620,6 +3625,11 @@
    {
     "nom": "p:tomme-hawk",
     "source": "monstres/tomme-hawk",
+    "cote": 112
+   },
+   {
+    "nom": "p:tonton-barbecue",
+    "source": "monstres/tonton-barbecue",
     "cote": 112
    },
    {
@@ -10133,6 +10143,11 @@
     "haut": 226
    },
    {
+    "nom": "petit-cousin",
+    "source": "monstres/petit-cousin",
+    "haut": 226
+   },
+   {
     "nom": "premier-prix",
     "source": "monstres/premier-prix",
     "haut": 226
@@ -10175,6 +10190,11 @@
    {
     "nom": "tique-de-caisse",
     "source": "monstres/tique-de-caisse",
+    "haut": 226
+   },
+   {
+    "nom": "tonton-barbecue",
+    "source": "monstres/tonton-barbecue",
     "haut": 226
    }
   ]
@@ -11021,6 +11041,52 @@
     "nom": "curio-sardines",
     "source": "composes/curio-sardines",
     "haut": 236
+   }
+  ]
+ },
+ "sorts-famille": {
+  "max": 1024,
+  "qualite": 84,
+  "images": [
+   {
+    "nom": "s:famille-a-table",
+    "source": "sorts/famille-a-table",
+    "cote": 146
+   },
+   {
+    "nom": "s:famille-du-balai",
+    "source": "sorts/famille-du-balai",
+    "cote": 146
+   },
+   {
+    "nom": "s:famille-la-beigne-de-pepe",
+    "source": "sorts/famille-la-beigne-de-pepe",
+    "cote": 146
+   },
+   {
+    "nom": "s:famille-la-poudre-d-escampette",
+    "source": "sorts/famille-la-poudre-d-escampette",
+    "cote": 146
+   },
+   {
+    "nom": "s:famille-la-tarte-de-mere-grand",
+    "source": "sorts/famille-la-tarte-de-mere-grand",
+    "cote": 146
+   },
+   {
+    "nom": "s:famille-le-petit-cousin",
+    "source": "sorts/famille-le-petit-cousin",
+    "cote": 146
+   },
+   {
+    "nom": "s:famille-passer-l-eponge",
+    "source": "sorts/famille-passer-l-eponge",
+    "cote": 146
+   },
+   {
+    "nom": "s:famille-tonton-barbecue",
+    "source": "sorts/famille-tonton-barbecue",
+    "cote": 146
    }
   ]
  }

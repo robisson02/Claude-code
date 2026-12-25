@@ -1,7 +1,7 @@
 // Le contenu à vérifier, rangé par tables : chaque entrée garde son fichier, et on sait si sa forme est bonne avant d'aller plus loin.
 import type {
   BossDef, BoutiqueDef, CarteDef, ClasseDef, Courbes, CuriositeDef, DialogueDef, DonjonDef, JourCalendrier, MetierDef, MonstreDef, ObjetDef, PanoplieDef, PnjDef, QueteDef,
-  RecetteDef, RessourceRecolteDef, SecretDef, SortDef, SuccesDef, ZoneDef
+  RecetteDef, RecetteDeFamilleDef, RessourceRecolteDef, SecretDef, SortDef, SuccesDef, ZoneDef
 } from '../../src/types/contenu';
 import { D as COUP, EQUIPEMENT_REFERENCE } from '../courbes';
 import type { Casting } from '../lib/casting';
@@ -17,7 +17,7 @@ export interface ZoneOrdre { id: string; nom: string; niveaux: [number, number] 
 export interface Contenu {
   zones: Table<ZoneDef>; monstres: Table<MonstreDef>; boss: Table<BossDef>; objets: Table<ObjetDef>; panoplies: Table<PanoplieDef>; recettes: Table<RecetteDef>;
   recoltes: Table<RessourceRecolteDef>; metiers: Table<MetierDef>; pnj: Table<PnjDef>; dialogues: Table<DialogueDef>; quetes: Table<QueteDef>; boutiques: Table<BoutiqueDef>;
-  donjons: Table<DonjonDef>; succes: Table<SuccesDef>; secrets: Table<SecretDef>; curiosites: Table<CuriositeDef>; classes: Table<ClasseDef>;
+  donjons: Table<DonjonDef>; succes: Table<SuccesDef>; secrets: Table<SecretDef>; curiosites: Table<CuriositeDef>; classes: Table<ClasseDef>; famille: Table<RecetteDeFamilleDef>;
   cartes: Map<string, CarteSituee>;
   calendrier: { jours: JourCalendrier[]; lieu: Lieu } | null;
   grimoire: Map<string, { paires: { base: SortDef; declinaison: SortDef }[]; lieu: Lieu }>;
@@ -30,7 +30,7 @@ export interface Contenu {
   fichiers: number;
 }
 
-type NomTable = 'monstres' | 'boss' | 'objets' | 'panoplies' | 'recettes' | 'recoltes' | 'metiers' | 'pnj' | 'dialogues' | 'quetes' | 'boutiques' | 'donjons' | 'succes' | 'secrets' | 'curiosites' | 'classes';
+type NomTable = 'monstres' | 'boss' | 'objets' | 'panoplies' | 'recettes' | 'recoltes' | 'metiers' | 'pnj' | 'dialogues' | 'quetes' | 'boutiques' | 'donjons' | 'succes' | 'secrets' | 'curiosites' | 'classes' | 'famille';
 /** Fichiers en liste : leur table, leur forme, et le dossier où on les trouve. */
 const LISTES: Record<string, { table: NomTable; forme: Forme; ou: 'communs' | 'zones' | 'partout' }> = {
   monstres: { table: 'monstres', forme: F.MONSTRE, ou: 'zones' }, sbires: { table: 'monstres', forme: F.MONSTRE, ou: 'communs' }, boss: { table: 'boss', forme: F.BOSS, ou: 'zones' },
@@ -40,7 +40,7 @@ const LISTES: Record<string, { table: NomTable; forme: Forme; ou: 'communs' | 'z
   dialogues: { table: 'dialogues', forme: F.DIALOGUE, ou: 'partout' }, quetes: { table: 'quetes', forme: F.QUETE, ou: 'partout' },
   boutiques: { table: 'boutiques', forme: F.BOUTIQUE, ou: 'partout' }, donjons: { table: 'donjons', forme: F.DONJON, ou: 'zones' }, donjon: { table: 'donjons', forme: F.DONJON, ou: 'zones' },
   succes: { table: 'succes', forme: F.SUCCES, ou: 'partout' }, secrets: { table: 'secrets', forme: F.SECRET, ou: 'zones' },
-  curiosites: { table: 'curiosites', forme: F.CURIOSITE, ou: 'communs' }
+  curiosites: { table: 'curiosites', forme: F.CURIOSITE, ou: 'communs' }, famille: { table: 'famille', forme: F.FAMILLE, ou: 'communs' }
 };
 const SEULS = ['zone', 'calendrier', 'courbes', 'zones-ordre', 'lexique'];
 
@@ -51,7 +51,7 @@ export const normaliser = (chemin: string): string => chemin.replace(/\\/g, '/')
 export function lireContenu(fichiers: Record<string, unknown>, casting: Casting[], r: Rapport): Contenu {
   const c: Contenu = {
     zones: new Map(), monstres: new Map(), boss: new Map(), objets: new Map(), panoplies: new Map(), recettes: new Map(), recoltes: new Map(), metiers: new Map(), pnj: new Map(),
-    dialogues: new Map(), quetes: new Map(), boutiques: new Map(), donjons: new Map(), succes: new Map(), secrets: new Map(), curiosites: new Map(), classes: new Map(), cartes: new Map(), calendrier: null, grimoire: new Map(),
+    dialogues: new Map(), quetes: new Map(), boutiques: new Map(), donjons: new Map(), succes: new Map(), secrets: new Map(), curiosites: new Map(), classes: new Map(), famille: new Map(), cartes: new Map(), calendrier: null, grimoire: new Map(),
     courbes: null, lexique: null, ordre: [], casting: new Map(casting.map(k => [k.zone, k])), fichiers: 0
   };
   const partout = new Map<string, { table: string; lieu: Lieu }>();
