@@ -5,7 +5,7 @@ import { monde } from '../../monde';
 import { jeu } from '../../noyau/jeu';
 import { nombre, pluriel } from '../../noyau/textes';
 import { iconeObjet, iconeUi, portraitArtisan } from '../../rendu/icones';
-import { bouton, ligne, prix, titreSection, vide } from '../composants';
+import { bouton, ligne, pastille, prix, titreSection, vide } from '../composants';
 import { h } from '../dom';
 import { definirPanneau, ouvrirPanneau } from '../panneaux';
 import { decor, demander, imageSol, meneur, niveauxDe, nomCarte, nomZone, paletteDe, reussi, ruban, scene, zoneDeCarte } from './monde/commun';
@@ -22,7 +22,8 @@ function fours(de: string): Four[] {
   }).sort((x, y) => x.prix - y.prix || x.nom.localeCompare(y.nom, 'fr'));
 }
 
-definirPanneau<{ vers?: string }>({
+/** `quete` : le four où sortir pour la quête suivie. */
+definirPanneau<{ vers?: string; quete?: string }>({
   nom: 'voyage', titre: 'Le Four banal', icone: 'el-feu', forme: 'feuille',
   rendre(c) {
     if (!meneur()) { c.corps.append(vide('Le four est chaud, mais il n’y a encore personne pour y passer.', 'el-feu')); c.pied.append(bouton('Fermer', { genre: 'discret', clic: c.fermer })); return; }
@@ -41,7 +42,7 @@ definirPanneau<{ vers?: string }>({
       trop ? h('p.note.voyage__manque', null, `Il te manque ${nombre(choisi.prix - moi.ble)} Blé pour ${choisi.nom}.`) : null,
       h('div.voyage__liste', null, liste.map(f => ligne({
         icone: h('span.voyage__sol', { style: { 'background-image': imageSol(solDe(f.zone)), '--dominante': paletteDe(f.zone).dominante } }, iconeUi('el-feu', 28)),
-        titre: f.nom, detail: `${liste.some(x => x !== f && x.zone === f.zone) ? `${nomCarte(f.carte)}, ` : ''}${f.niveaux}${f.pas === null ? '' : `, à ${pluriel(f.pas, 'carte')}`}`.replace(/^./, m => m.toUpperCase()), droite: prix(f.prix, { trop: f.prix > moi.ble }),
+        titre: f.carte === c.props.quete ? h('span.voyage__quete', null, f.nom, pastille('Ta quête', 'quete')) : f.nom, detail: `${liste.some(x => x !== f && x.zone === f.zone) ? `${nomCarte(f.carte)}, ` : ''}${f.niveaux}${f.pas === null ? '' : `, à ${pluriel(f.pas, 'carte')}`}`.replace(/^./, m => m.toUpperCase()), droite: prix(f.prix, { trop: f.prix > moi.ble }),
         choisi: f === choisi, cle: `four-${f.carte}`, clic: () => { c.etat.vers = f.carte; c.rafraichir(); }
       }))))));
 

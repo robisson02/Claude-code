@@ -48,8 +48,8 @@
       }
     ],
     "recompenses": {
-      "xp": 348050,
-      "ble": 9150,
+      "xp": 424150,
+      "ble": 11150,
       "choix": [
         { "objet": "couvre-chef-de-cuisine", "n": 1 },
         { "objet": "medaille-de-saint-pierre", "n": 1 },
@@ -87,7 +87,7 @@
         "dialogue": "va-voir-ail-leurs-si-j-y-suis.e3"
       }
     ],
-    "recompenses": { "xp": 94900, "ble": 2500, "objets": [{ "objet": "pan-bagnard", "n": 3 }] }
+    "recompenses": { "xp": 126650, "ble": 3300, "objets": [{ "objet": "pan-bagnard", "n": 3 }] }
   },
   {
     "id": "la-goutte-qui-fait-deborder-la-vase",
@@ -117,7 +117,7 @@
         "dialogue": "la-goutte-qui-fait-deborder-la-vase.e3"
       }
     ],
-    "recompenses": { "xp": 94900, "ble": 2500, "objets": [{ "objet": "soupe-a-la-grimace", "n": 2 }] }
+    "recompenses": { "xp": 126650, "ble": 3300, "objets": [{ "objet": "soupe-a-la-grimace", "n": 2 }] }
   },
   {
     "id": "baisse-d-un-thon",
@@ -148,7 +148,7 @@
         "dialogue": "baisse-d-un-thon.e3"
       }
     ],
-    "recompenses": { "xp": 94900, "ble": 2500, "objets": [{ "objet": "jambala-y-a-plus", "n": 2 }] }
+    "recompenses": { "xp": 126650, "ble": 3300, "objets": [{ "objet": "jambala-y-a-plus", "n": 2 }] }
   },
   {
     "id": "lave-c-est-pese",
@@ -172,6 +172,6 @@
         "dialogue": "lave-c-est-pese.e2"
       }
     ],
-    "recompenses": { "xp": 94900, "ble": 2450, "objets": [{ "objet": "pan-bagnard", "n": 3 }] }
+    "recompenses": { "xp": 126650, "ble": 3300, "objets": [{ "objet": "pan-bagnard", "n": 3 }] }
   }
 ]

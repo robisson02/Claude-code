@@ -574,7 +574,11 @@ export class SceneCombat implements Tenant {
       case 'bond': case 'dans-le-dos': { const p = pion(e.id); bruit(); if (p) await p.bondir(e.vers); return; }
       case 'echange': { bruit(); await Promise.all([pion(e.id)?.bondir(e.vers), pion(e.avec)?.bondir(e.de)]); return; }
       case 'rideau': { bruit(); const p = pion(e.id); dire(p, `Rideau : ${[e.cmPerdus && `−${e.cmPerdus} CM`, e.pasPerdus && `−${e.pasPerdus} Pas`].filter(Boolean).join(', ') || 'passé !'}`, 0xffc14d, 15); await this.attendre(220); return; }
-      case 'bute': { bruit(); const p = pion(e.id); if (p) this.leger(p.animer('coup')); dire(p, e.rideau ? 'Retenu !' : 'Bloqué', GRIS, 14); await this.attendre(160); return; }
+      case 'bute': {
+        const p = pion(e.id), cache = !!e.contre && this.vu.combattants.some(x => x.id === e.contre && !x.case);
+        bruit(); if (p) this.leger(p.animer('coup'));
+        dire(p, e.rideau ? 'Retenu !' : cache ? 'Il y a quelqu’un !' : 'Bloqué', cache ? 0xffb45c : GRIS, cache ? 16 : 14); await this.attendre(cache ? 320 : 160); return;
+      }
       case 'revele': { const p = pion(e.id); bruit(); if (p) { p.placer(e.case); p.transparence(0.6); } else { const c = this.vu.combattants.find(x => x.id === e.id); if (c) await this.faireVenir(c, e.case); } await this.attendre(120); return; }
       case 'lancer': await this.jeter(e); return;
       case 'degats': {

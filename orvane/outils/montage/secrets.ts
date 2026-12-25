@@ -2,7 +2,7 @@
 import type { GesteSecret, SecretDef } from '../../src/types/contenu';
 import { insecables } from '../lib/textes';
 import { slug } from '../validation/forme';
-import { PART_QUETE, xpDeZone } from '../validation/quetes';
+import { partDeQuete, xpDeZone } from '../validation/quetes';
 import { BLE, XP } from '../courbes';
 import { ICONES } from '../lib/catalogue';
 import { parmi } from './carnet';
@@ -47,7 +47,7 @@ export function monterSecrets(a: Atelier): SecretDef[] {
     return { signe: `i:${forme}`, couleurs };
   };
   return (a.f.secrets ?? []).map((s, i): SecretDef => {
-    const champ = `secrets[${i}]`, id = `${a.zone}.${s.id ?? slug(s.nom)}`, g = s.gagne ?? {}, moyen = Math.round((a.n0 + a.n1) / 2), xp = Math.round(g.xp ?? xpDeZone([a.n0, a.n1]) * PART_QUETE.secondaire * PART);
+    const champ = `secrets[${i}]`, id = `${a.zone}.${s.id ?? slug(s.nom)}`, g = s.gagne ?? {}, moyen = Math.round((a.n0 + a.n1) / 2), xp = Math.round(g.xp ?? xpDeZone([a.n0, a.n1]) * partDeQuete(false, [a.n0, a.n1]) * PART);
     if (vus.has(id)) a.carnet.faute(champ, `deux secrets s'appellent « ${s.nom} »`, 'Change l\'un des deux noms.');
     vus.add(id);
     return {

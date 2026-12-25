@@ -76,6 +76,8 @@ export class Exploration implements Tenant {
   private passages: PassageVu[] = [];
   private etabli: EtabliVu | null = null;
   private vise: Vise | null = null;
+  /** Le four où sortir pour la quête suivie, quand la route passe par là. */
+  private fourVoulu: string | null = null;
   private readonly secrets = new Secrets();
   /** Ce qu'on fera une fois arrivé. */
   private intention: (() => void) | null = null;
@@ -133,7 +135,6 @@ export class Exploration implements Tenant {
     this.poserRecoltes(vue, carte);
     this.secrets.poser(vue, carte, secrets, signes);
     habitants.forEach((q, i) => this.ajouterHabitant(vue, q, vus[i] ?? null));
-    this.ecarterNoms();
     this.poserBrigade(vue, carte, brigade, moi);
     for (const g of groupes) this.ajouterGroupe(vue, carte, g);
     this.montrerSorties(vue, carte);
@@ -241,17 +242,18 @@ export class Exploration implements Tenant {
       const gene = (c: Case) => this.obstacle(c) || pris.some(p => memes(p, c)), place = gene(q.case) ? monde.caseLibre(carte, q.case, c => gene(c) || vue.flots(c) !== vue.flots(q.case)) ?? q.case : q.case;
       const pion = this.ajouterHabitant(vue, { ...q, case: place }, vu);
       if (pion && !this.p.reduit) void pion.emporter(p => ({ alpha: p }), 420).then(() => { if (!pion.detruit) pion.atterrir(); });
-      this.ecarterNoms(); this.majSignaux(); this.viserLaQuete();
+      this.majSignaux(); this.viserLaQuete();
     } finally { this.enChemin.delete(id); }
   }
-  /** Deux noms qui se couvrent : celui du fond monte d'une ligne. */
+  /** Deux noms qui se couvrent : celui du fond monte d'une ligne. Il laisse voir aussi le nom d'un décor, et le signe d'un voisin. */
   private ecarterNoms(): void {
-    const poses: { x: number; y: number; l: number; h: number }[] = [];
+    const poses: { x: number; y: number; l: number; h: number }[] = [...(this.vue?.cartouches ?? [])];
     for (const { pion } of [...this.habitants.values()].sort((a, b) => b.pion.pieds.y - a.pion.pieds.y)) {
       const c = pion.cartouche; if (!c) continue;
       let h = 0;
       for (let i = 0; i < 4; i++) { const q = poses.find(o => Math.abs(o.x - c.x) < (o.l + c.l) / 2 + 4 && Math.abs(o.y - (c.y - h)) < Math.max(o.h, c.h) * 0.86); if (!q) break; h = c.y - q.y + Math.max(q.h, c.h) * 0.9; }
       pion.hausse = h; poses.push({ ...c, y: c.y - h });
+      if (pion.signale) poses.push({ x: c.x, y: c.y - h - 26, l: 16, h: 26 });
     }
   }
   private ajouterGroupe(vue: VueCarte, carte: CarteJouable, g: EtatGroupe): void {
@@ -312,6 +314,7 @@ export class Exploration implements Tenant {
       const m = systeme.marqueurPnj(jeu.compte, jeu.artisan, h.def.id);
       h.pion.signal(m === 'a-prendre' ? '!' : m === 'a-rendre' ? '?' : m === 'etape' ? '…' : null, m === 'a-rendre' ? 0x8df07a : m === 'etape' ? 0x9fd8ff : 0xffd23f);
     }
+    this.ecarterNoms();
   }
 
   // --- Marcher ------------------------------------------------------------------------------------------------------------
@@ -459,8 +462,8 @@ export class Exploration implements Tenant {
     if (def.moyen === 'four-banal') {
       const r = systeme.allumerFour(jeu.compte, this.carte.id);
       if (r.ok && r.nouveau) { son.jouer('four'); ui.annonce('Four allumé !', 'Tu pourras y revenir de partout', 'zone'); }
-      const vers = four ?? def.vers;
-      await ui.ouvrir('voyage', vers && vers !== this.carte.id ? { vers } : {}); return;
+      const quete = four ?? this.fourVoulu, vers = quete ?? def.vers;
+      await ui.ouvrir('voyage', vers && vers !== this.carte.id ? { vers, ...(quete ? { quete } : {}) } : {}); return;
     }
     if (donjon) { await ui.ouvrir('donjon', { donjon }); return; }
     if (!q.possible) { ui.message(q.raison ?? 'Ce passage est fermé.', 'refus'); return; }
@@ -527,7 +530,7 @@ export class Exploration implements Tenant {
   /** Relit la quête suivie et pose la boussole sur ce qu'elle attend. */
   private viserLaQuete(): void {
     const cap = this.carte && jeu.compte.options.boussole ? systeme.cap(jeu.compte, jeu.artisan, c => !!this.trouver(c)) : null, vise = cap && (cap.route ? this.viserPas(cap.route) : this.trouver(cap.cible));
-    this.vise = vise;
+    this.vise = vise; this.fourVoulu = cap?.route?.four ?? null;
     montrerRepere(cap && vise ? { cle: JSON.stringify([this.carte!.id, cap]), texte: motDuCap(cap), ...(cap.cible.objectif === undefined ? {} : { objectif: cap.cible.objectif }), ...(cap.cible.porter && !cap.route ? { geste: 'la regarder' } : {}), image: () => imageDuCap(cap), aller: () => { if (this.occupe) return; son.jouer('toucher'); vise.aller(); } } : null);
   }
 

@@ -240,9 +240,14 @@ function objectif(x: Contexte, o: Obtention, e: Entree<QueteDef>, b: ObjectifDef
   }
 }
 
-/** Toute l'XP qu'il faut pour monter les niveaux d'une zone. Les quêtes en donnent environ 40 % (BIBLE §2) : 22 % le chapitre, 6 % chaque quête secondaire. */
+/** Toute l'XP qu'il faut pour monter les niveaux d'une zone. Les quêtes en donnent près de la moitié (BIBLE §2), davantage à la fin du voyage. */
 export const xpDeZone = ([bas, haut]: readonly [number, number]): number => { let s = 0; for (let n = bas; n <= haut; n++) s += NIVEAU(n); return s; };
-export const PART_QUETE = { principale: 0.22, secondaire: 0.06 };
+/** La part de cette XP que donne une quête : 22 % le chapitre, 6 % une secondaire. Les niveaux s'allongent en montant : passé le niveau 90, la part grandit jusqu'à 34 % et
+ *  11 %, pour que les derniers pays ne deviennent pas une longue suite de combats libres. */
+export const partDeQuete = (principale: boolean, [bas, haut]: readonly [number, number]): number => {
+  const k = Math.max(0, Math.min(1, ((bas + haut) / 2 - 90) / 106));
+  return principale ? 0.22 + 0.12 * k : 0.06 + 0.05 * k;
+};
 /** Une quête de classe vaut un niveau entier, compté en monstres de son niveau. */
 export const xpDeClasse = (niveau: number): number => NIVEAU(Math.min(niveau, NIVEAU_MAX - 1)) / XP(niveau);
 /** Un geste par combat, à peu près : au-delà, on ne se bat plus que pour ça. */
@@ -251,7 +256,7 @@ const GESTES_MAX = 12;
 /** Une quête de zone rapporte une part de la zone, une quête de classe un niveau ; les autres, de 2 à 15 monstres de leur niveau. */
 function recompenses(x: Contexte, e: Entree<QueteDef>): void {
   const { c, r } = x, q = e.def, l = champ(e.lieu, 'recompenses'), { xp = 0, ble = 0, objets = [], choix = [] } = q.recompenses;
-  const f = fourchetteDeZone(c, e.zone), visee = q.type === 'classe' ? xpDeClasse(q.niveau) : f ? xpDeZone(f) * (q.type === 'principale' ? PART_QUETE.principale : PART_QUETE.secondaire) / XP(q.niveau) : 5;
+  const f = fourchetteDeZone(c, e.zone), visee = q.type === 'classe' ? xpDeClasse(q.niveau) : f ? xpDeZone(f) * partDeQuete(q.type === 'principale', f) / XP(q.niveau) : 5;
   const combats = xp / XP(q.niveau), bles = ble / BLE(q.niveau), haut = Math.max(q.type === 'principale' ? visee * 1.9 : visee * 2.5, 4), bas = Math.min(visee * 0.4, 1.5);
   if (!xp) { if (q.type !== 'didacticiel' && q.niveau < NIVEAU_MAX) r.avertir('quete', champ(l, 'xp'), 'aucune XP', `Environ ${Math.round(XP(q.niveau) * visee)} (${visee.toFixed(1)} monstres de niveau ${q.niveau}).`); }
   else if (combats > haut * 2) r.faute('quete', champ(l, 'xp'), `${xp} XP : autant que ${Math.round(combats)} monstres`, `Environ ${Math.round(XP(q.niveau) * visee)}, ${Math.round(XP(q.niveau) * haut)} au plus.`);

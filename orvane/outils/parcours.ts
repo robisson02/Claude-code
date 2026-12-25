@@ -14,6 +14,7 @@ import { combat, courbe } from '../src/combat';
 import { verifierFin } from '../src/combat/chute';
 import { E } from '../src/combat/interne';
 import { groupeBoss } from '../src/combat/monstres';
+import { COMBAT } from './courbes';
 import { D, contenuCourant } from '../src/donnees';
 import { jeu } from '../src/noyau/jeu';
 import type { ArtisanCombat, MonstreCombat } from '../src/combat/types';
@@ -519,7 +520,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   titre('Entrée dans les pays', D.tout.zones.map(z => `${z.id} : ${b.acces[z.id] ? `niveau ${b.acces[z.id]}` : 'jamais'}${z.niveaux ? ` (pays de niveau ${z.niveaux.join(' à ')})` : ''}`));
   titre('Combats libres qu\'il faut entre les quêtes, seul', D.tout.zones.filter(z => z.niveaux).sort((x, y) => x.niveaux![0] - y.niveaux![0]).map(z => {
     let xp = 0, combats = 0;
-    for (let n = z.niveaux![0]; n <= z.niveaux![1]; n++) { const m = b.appoint[n] ?? 0; xp += m; combats += m / courbe('XP', n); }
+    for (let n = z.niveaux![0]; n <= z.niveaux![1]; n++) { const m = b.appoint[n] ?? 0; xp += m; combats += m / (COMBAT * courbe('XP', n)); }
     return `${z.id} : ${Math.round(combats)}`;
   }));
   console.log(`\n${b.finies.length} quêtes menées à bien, ${b.combats} combats, ${((Date.now() - t0) / 1000).toFixed(0)} s`);

@@ -54,8 +54,8 @@
       }
     ],
     "recompenses": {
-      "xp": 510500,
-      "ble": 12950,
+      "xp": 664200,
+      "ble": 16850,
       "choix": [
         { "objet": "mitre-de-mitron", "n": 1 },
         { "objet": "chapelet-de-croutons", "n": 1 },
@@ -87,7 +87,7 @@
         "dialogue": "dormez-vous.e2"
       }
     ],
-    "recompenses": { "xp": 139250, "ble": 3500, "objets": [{ "objet": "miche-temps", "n": 3 }] }
+    "recompenses": { "xp": 203250, "ble": 5100, "objets": [{ "objet": "miche-temps", "n": 3 }] }
   },
   {
     "id": "amende-honorable",
@@ -120,7 +120,7 @@
         "dialogue": "amende-honorable.e3"
       }
     ],
-    "recompenses": { "xp": 139250, "ble": 3500, "objets": [{ "objet": "soupe-ir-de-bronze", "n": 2 }] }
+    "recompenses": { "xp": 203250, "ble": 5150, "objets": [{ "objet": "soupe-ir-de-bronze", "n": 2 }] }
   },
   {
     "id": "le-pot-aux-roses",
@@ -151,7 +151,7 @@
         "dialogue": "le-pot-aux-roses.e3"
       }
     ],
-    "recompenses": { "xp": 139250, "ble": 3500, "objets": [{ "objet": "croque-moine", "n": 2 }] }
+    "recompenses": { "xp": 203250, "ble": 5100, "objets": [{ "objet": "croque-moine", "n": 2 }] }
   },
   {
     "id": "mer-d-huile",
@@ -176,6 +176,6 @@
         "dialogue": "mer-d-huile.e2"
       }
     ],
-    "recompenses": { "xp": 139250, "ble": 3500, "objets": [{ "objet": "miche-temps", "n": 3 }] }
+    "recompenses": { "xp": 203250, "ble": 5150, "objets": [{ "objet": "miche-temps", "n": 3 }] }
   }
 ]

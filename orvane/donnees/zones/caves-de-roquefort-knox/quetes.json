@@ -56,8 +56,8 @@
       }
     ],
     "recompenses": {
-      "xp": 609650,
-      "ble": 15200,
+      "xp": 818250,
+      "ble": 20400,
       "choix": [
         { "objet": "cagoule-caillee", "n": 1 },
         { "objet": "jeton-de-presure", "n": 1 },
@@ -89,7 +89,7 @@
         "dialogue": "calcul-mental.e2"
       }
     ],
-    "recompenses": { "xp": 166250, "ble": 4150, "objets": [{ "objet": "quignon-de-resistance", "n": 3 }] }
+    "recompenses": { "xp": 253200, "ble": 6300, "objets": [{ "objet": "quignon-de-resistance", "n": 3 }] }
   },
   {
     "id": "remettre-les-gants",
@@ -119,7 +119,7 @@
         "dialogue": "remettre-les-gants.e3"
       }
     ],
-    "recompenses": { "xp": 166250, "ble": 4150, "objets": [{ "objet": "soupe-con-de-bleu", "n": 2 }] }
+    "recompenses": { "xp": 253200, "ble": 6300, "objets": [{ "objet": "soupe-con-de-bleu", "n": 2 }] }
   },
   {
     "id": "quand-le-chat-n-est-pas-la",
@@ -144,7 +144,7 @@
         "dialogue": "quand-le-chat-n-est-pas-la.e2"
       }
     ],
-    "recompenses": { "xp": 166250, "ble": 4100, "objets": [{ "objet": "fondue-de-pension", "n": 2 }] }
+    "recompenses": { "xp": 253200, "ble": 6250, "objets": [{ "objet": "fondue-de-pension", "n": 2 }] }
   },
   {
     "id": "un-sou-vaillant",
@@ -169,6 +169,6 @@
         "dialogue": "un-sou-vaillant.e2"
       }
     ],
-    "recompenses": { "xp": 166250, "ble": 4100, "objets": [{ "objet": "quignon-de-resistance", "n": 3 }] }
+    "recompenses": { "xp": 253200, "ble": 6250, "objets": [{ "objet": "quignon-de-resistance", "n": 3 }] }
   }
 ]

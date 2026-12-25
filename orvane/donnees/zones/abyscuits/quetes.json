@@ -49,8 +49,8 @@
       }
     ],
     "recompenses": {
-      "xp": 282750,
-      "ble": 7600,
+      "xp": 332950,
+      "ble": 8950,
       "choix": [
         { "objet": "casserole-de-plongee", "n": 1 },
         { "objet": "perle-de-culture-generale", "n": 1 },
@@ -88,7 +88,7 @@
         "dialogue": "cherche-deux-pieces-avec-vue.e3"
       }
     ],
-    "recompenses": { "xp": 77100, "ble": 2050, "objets": [{ "objet": "pain-d-abysses", "n": 3 }] }
+    "recompenses": { "xp": 98050, "ble": 2600, "objets": [{ "objet": "pain-d-abysses", "n": 3 }] }
   },
   {
     "id": "boire-la-tasse",
@@ -119,7 +119,7 @@
         "dialogue": "boire-la-tasse.e3"
       }
     ],
-    "recompenses": { "xp": 77100, "ble": 2050, "objets": [{ "objet": "soupe-de-grand-fond", "n": 2 }] }
+    "recompenses": { "xp": 98050, "ble": 2600, "objets": [{ "objet": "soupe-de-grand-fond", "n": 2 }] }
   },
   {
     "id": "la-verite-sort-du-bocal",
@@ -152,7 +152,7 @@
         "dialogue": "la-verite-sort-du-bocal.e3"
       }
     ],
-    "recompenses": { "xp": 77100, "ble": 2050, "objets": [{ "objet": "plat-de-raie-sistance", "n": 2 }] }
+    "recompenses": { "xp": 98050, "ble": 2600, "objets": [{ "objet": "plat-de-raie-sistance", "n": 2 }] }
   },
   {
     "id": "un-grand-bol-d-air",
@@ -180,6 +180,6 @@
         "dialogue": "un-grand-bol-d-air.e2"
       }
     ],
-    "recompenses": { "xp": 77100, "ble": 2050, "objets": [{ "objet": "pain-d-abysses", "n": 3 }] }
+    "recompenses": { "xp": 98050, "ble": 2600, "objets": [{ "objet": "pain-d-abysses", "n": 3 }] }
   }
 ]

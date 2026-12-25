@@ -55,8 +55,8 @@
       }
     ],
     "recompenses": {
-      "xp": 1325750,
-      "ble": 31050,
+      "xp": 2048900,
+      "ble": 47950,
       "choix": [
         { "objet": "toque-haute-fournee", "n": 1 },
         { "objet": "le-grain-a-moudre", "n": 1 },
@@ -88,7 +88,7 @@
         "dialogue": "pleurer-comme-une-madeleine.e2"
       }
     ],
-    "recompenses": { "xp": 361550, "ble": 8450, "objets": [{ "objet": "pain-tagruel", "n": 3 }] }
+    "recompenses": { "xp": 662900, "ble": 15500, "objets": [{ "objet": "pain-tagruel", "n": 3 }] }
   },
   {
     "id": "etre-au-courant",
@@ -113,7 +113,7 @@
         "dialogue": "etre-au-courant.e2"
       }
     ],
-    "recompenses": { "xp": 361550, "ble": 8400, "objets": [{ "objet": "soupe-de-midi-a-quatorze-heures", "n": 2 }] }
+    "recompenses": { "xp": 662900, "ble": 15450, "objets": [{ "objet": "soupe-de-midi-a-quatorze-heures", "n": 2 }] }
   },
   {
     "id": "un-discours-bien-cuit",
@@ -138,7 +138,7 @@
         "dialogue": "un-discours-bien-cuit.e2"
       }
     ],
-    "recompenses": { "xp": 361550, "ble": 8450, "objets": [{ "objet": "daube-du-premier-jour", "n": 2 }] }
+    "recompenses": { "xp": 662900, "ble": 15450, "objets": [{ "objet": "daube-du-premier-jour", "n": 2 }] }
   },
   {
     "id": "la-belle-au-four-dormant",
@@ -162,6 +162,6 @@
         "dialogue": "la-belle-au-four-dormant.e2"
       }
     ],
-    "recompenses": { "xp": 361550, "ble": 8450, "objets": [{ "objet": "pain-tagruel", "n": 3 }] }
+    "recompenses": { "xp": 662900, "ble": 15450, "objets": [{ "objet": "pain-tagruel", "n": 3 }] }
   }
 ]

@@ -250,6 +250,8 @@
 .voyage__loin strong { display: block; font: 700 1.06rem/1.25 var(--titre); }
 .voyage__loin .decor { flex: none; filter: grayscale(.6) drop-shadow(0 2px 2px rgb(30 15 0 / .35)); }
 .voyage__bourse { font-size: 1rem; }
+.voyage__quete { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; }
+.voyage__quete .pastille { color: #fff; background: #2E6E9E; }
 .voyage__manque { margin: 0 0 8px; font-weight: 700; color: var(--perte); }
 .voyage__partir { display: inline-flex; align-items: center; gap: 12px; }
 .voyage__partir .prix { color: inherit; }

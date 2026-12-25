@@ -119,6 +119,8 @@ export class VueCarte implements Terrain {
     return objet;
   }
 
+  /** Place des noms posés sur les décors, en unités monde (les habitants s'en écartent). */
+  get cartouches(): { x: number; y: number; l: number; h: number }[] { return this.noms.map(n => ({ x: n.x, y: n.y, l: n.width, h: n.height })); }
   /** Un petit nom au-dessus d'un décor dont on peut se servir. */
   nommer(texte: string, decor: Phaser.GameObjects.Image): void {
     const b = decor.getBounds();

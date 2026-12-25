@@ -39,8 +39,10 @@ du code, voir `ARCHITECTURE.md`.
 ## 2. Progression
 
 - **Niveaux 1 à 200.** Objectif de durée au rythme classique : environ 2 400 combats ordinaires pour le niveau 200 (un artisan seul
-  contre deux monstres de son niveau). Les quêtes en remplacent la moitié : un peu moins du quart de l'XP vient des principales, un quart des
-  secondaires, 3 % de celles de la classe. Combats-équivalents pour passer du niveau n au suivant : T(n) = 1 + 0,006 × n^1,6.
+  contre deux monstres de son niveau). Les quêtes en remplacent les deux tiers : un peu moins du tiers de l'XP vient des principales, un gros
+  tiers des secondaires, 3 % de celles de la classe. Leur part grandit avec les niveaux, qui s'allongent : la moitié de l'XP d'un pays jusqu'au
+  niveau 90, les trois quarts au Grand Fournil (`partDeQuete`, `outils/validation/quetes.ts`). Un artisan seul qui fait toutes les quêtes n'a
+  aucun combat libre à chercher avant le niveau 90, puis de 12 à 41 par pays (`npx tsx outils/parcours.ts`). Combats-équivalents pour passer du niveau n au suivant : T(n) = 1 + 0,006 × n^1,6.
   XP à gagner au niveau n = T(n) × XP d'un combat de référence de ce niveau (partie 9). La table est générée par
   `outils/courbes.ts` et figée dans `donnees/courbes.json`.
 - **5 points de caractéristique par niveau**, placés librement (affinités F, E, T, S, C, Victuailles) ; paliers de coût et effets

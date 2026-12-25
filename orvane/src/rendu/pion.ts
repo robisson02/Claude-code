@@ -265,6 +265,8 @@ export class Pion {
     if (texte) this.etiquetteTexte = ecrire(this.terrain.scene, texte, corps, teinte).setDepth(PLAN.textes);
   }
 
+  /** Un signe flotte au-dessus de sa tête. */
+  get signale(): boolean { return !!this.signe; }
   /** Grand signe qui flotte (« ! » : une quête à prendre) ; null l'enlève. */
   signal(texte: string | null, teinte = 0xffd23f): void {
     this.signe?.destroy(); this.signe = null;

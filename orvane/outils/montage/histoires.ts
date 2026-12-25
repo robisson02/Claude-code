@@ -7,7 +7,7 @@ import { COMMANDES, FORMES_EQUIPEMENT, METIERS, MOTIFS, MOYENS, ORNEMENTS, PANNE
 import { tousLesBossDe } from '../lib/casting';
 import { insecables } from '../lib/textes';
 import { slug } from '../validation/forme';
-import { PART_QUETE, xpDeClasse, xpDeZone } from '../validation/quetes';
+import { partDeQuete, xpDeClasse, xpDeZone } from '../validation/quetes';
 import {
   bossAilleurs, dansLaPhrase, donjonAilleurs, idBoss, idCarte, idDonjon, idMonstre, idPnj, idPoint, lireCondition, lireLot, lireQuantite, monstreAilleurs, objetAilleurs, pnjIci, pointAilleurs, versNom, type Atelier
 } from './atelier';
@@ -239,7 +239,7 @@ export function monterQuetes(a: Atelier): void {
       etapes.push({ id, texte: insecables(`Retourne voir ${dansLaPhrase(nom)}.`), objectifs: [{ type: 'parler', pnj: donneur }], dialogue: `${n.id}.${id}` });
       a.dialogues.push({ id: `${n.id}.${id}`, entrees: [{ noeud: 'dit' }], noeuds: fil.noeuds });
     }
-    const g = q.gagne ?? {}, cadeau = a.cadeaux.get(n.id), monstres = classe ? xpDeClasse(n.niveau) : a.niveaux ? xpDeZone(a.niveaux) * (rang < 0 ? PART_QUETE.principale : PART_QUETE.secondaire) / XP(n.niveau) : rang < 0 ? 8 : 4;
+    const g = q.gagne ?? {}, cadeau = a.cadeaux.get(n.id), monstres = classe ? xpDeClasse(n.niveau) : a.niveaux ? xpDeZone(a.niveaux) * partDeQuete(rang < 0, a.niveaux) / XP(n.niveau) : rang < 0 ? 8 : 4;
     const lots = (l: string[] | undefined, c: string) => (l ?? []).map((t, i) => lireLot(a, t, `${champ}.gagne.${c}[${i}]`)), rond = (x: number) => (x < 100 ? Math.round(x) : x < 1000 ? Math.round(x / 5) * 5 : Math.round(x / 50) * 50);
     const choix = g.choix ? lots(g.choix, 'choix') : rang < 0 && !g.objets && parDefaut.length > 1 ? parDefaut.map(objet => ({ objet, n: 1 })) : [];
     const objets = [...(g.objets ? lots(g.objets, 'objets') : rang >= 0 && !classe ? vivres(rang) : []), ...(cadeau?.objets ?? []).map(objet => ({ objet, n: 1 }))];

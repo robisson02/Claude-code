@@ -56,8 +56,8 @@
       }
     ],
     "recompenses": {
-      "xp": 990900,
-      "ble": 23750,
+      "xp": 1452350,
+      "ble": 34800,
       "choix": [
         { "objet": "casquette-plate-forme", "n": 1 },
         { "objet": "capsule-temporelle", "n": 1 },
@@ -89,7 +89,7 @@
         "dialogue": "j-enseigne-tu-enseignes.e2"
       }
     ],
-    "recompenses": { "xp": 270250, "ble": 6450, "objets": [{ "objet": "pain-toufle", "n": 3 }] }
+    "recompenses": { "xp": 462500, "ble": 11050, "objets": [{ "objet": "pain-toufle", "n": 3 }] }
   },
   {
     "id": "la-liste-de-courses",
@@ -114,7 +114,7 @@
         "dialogue": "la-liste-de-courses.e2"
       }
     ],
-    "recompenses": { "xp": 270250, "ble": 6450, "objets": [{ "objet": "veloute-de-feu-vert", "n": 2 }] }
+    "recompenses": { "xp": 462500, "ble": 11100, "objets": [{ "objet": "veloute-de-feu-vert", "n": 2 }] }
   },
   {
     "id": "compter-pour-des-prunes",
@@ -147,7 +147,7 @@
         "dialogue": "compter-pour-des-prunes.e3"
       }
     ],
-    "recompenses": { "xp": 270250, "ble": 6450, "objets": [{ "objet": "radis-moi-tout", "n": 2 }] }
+    "recompenses": { "xp": 462500, "ble": 11050, "objets": [{ "objet": "radis-moi-tout", "n": 2 }] }
   },
   {
     "id": "tirer-le-diable-par-la-queue",
@@ -180,6 +180,6 @@
         "dialogue": "tirer-le-diable-par-la-queue.e3"
       }
     ],
-    "recompenses": { "xp": 270250, "ble": 6450, "objets": [{ "objet": "pain-toufle", "n": 3 }] }
+    "recompenses": { "xp": 462500, "ble": 11000, "objets": [{ "objet": "pain-toufle", "n": 3 }] }
   }
 ]

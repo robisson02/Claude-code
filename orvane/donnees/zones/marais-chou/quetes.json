@@ -46,8 +46,8 @@
       }
     ],
     "recompenses": {
-      "xp": 95100,
-      "ble": 2800,
+      "xp": 96550,
+      "ble": 2850,
       "choix": [
         { "objet": "chapeau-feuille-de-chou", "n": 1 },
         { "objet": "coeur-d-artichaut", "n": 1 },
@@ -84,7 +84,7 @@
         "dialogue": "menager-la-chevre-et-le-chou.e3"
       }
     ],
-    "recompenses": { "xp": 25950, "ble": 765, "objets": [{ "objet": "pain-perdu-de-vue", "n": 3 }] }
+    "recompenses": { "xp": 26550, "ble": 785, "objets": [{ "objet": "pain-perdu-de-vue", "n": 3 }] }
   },
   {
     "id": "faire-le-poireau",
@@ -109,7 +109,7 @@
         "dialogue": "faire-le-poireau.e2"
       }
     ],
-    "recompenses": { "xp": 25950, "ble": 765, "objets": [{ "objet": "soupe-de-poireau-en-retard", "n": 2 }] }
+    "recompenses": { "xp": 26550, "ble": 780, "objets": [{ "objet": "soupe-de-poireau-en-retard", "n": 2 }] }
   },
   {
     "id": "des-vertes-et-des-pas-mures",
@@ -140,7 +140,7 @@
         "dialogue": "des-vertes-et-des-pas-mures.e3"
       }
     ],
-    "recompenses": { "xp": 25950, "ble": 755, "objets": [{ "objet": "petits-farcis-et-attrapes", "n": 2 }] }
+    "recompenses": { "xp": 26550, "ble": 775, "objets": [{ "objet": "petits-farcis-et-attrapes", "n": 2 }] }
   },
   {
     "id": "ne-sous-une-bonne-feuille",
@@ -165,6 +165,6 @@
         "dialogue": "ne-sous-une-bonne-feuille.e2"
       }
     ],
-    "recompenses": { "xp": 25950, "ble": 755, "objets": [{ "objet": "pain-perdu-de-vue", "n": 3 }], "titre": "Pas de velours" }
+    "recompenses": { "xp": 26550, "ble": 770, "objets": [{ "objet": "pain-perdu-de-vue", "n": 3 }], "titre": "Pas de velours" }
   }
 ]
