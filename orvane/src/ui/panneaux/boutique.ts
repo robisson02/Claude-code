@@ -28,7 +28,7 @@ definirPanneau<{ boutique: string }>({
     if (b.rachete.length) c.bande.append(onglets<Etat['onglet']>([{ id: 'acheter', texte: 'Acheter' }, { id: 'vendre', texte: 'Vendre' }], e.onglet, o => { Object.assign(e, { onglet: o, montres: 0 }); c.rafraichir(); c.corps.scrollTop = 0; }));
     if (e.onglet === 'vendre' && b.rachete.length) { vendre(c, e, a, b.rachete, large); return; }
     etal(c, e, b.articles.map(x => ({ def: x.objet, prix: x.prix, stock: x.stock, raison: x.raison })), {
-      genre: 'boutique', large, contexte: { boutique: c.props.boutique }, acheter: (ref, n) => systeme.acheter(jeu.compte, a, c.props.boutique, ref, n),
+      genre: 'boutique', large, ...(b.monnaie ? { monnaie: b.monnaie } : {}), contexte: { boutique: c.props.boutique }, acheter: (ref, n) => systeme.acheter(jeu.compte, a, c.props.boutique, ref, n),
       accueil: 'Bonjour ! Touche un article pour le voir de près.', vide: 'Le marchand déballe encore ses caisses. Repasse un peu plus tard.'
     });
   }

@@ -1,0 +1,53 @@
+[
+  {
+    "id": "panoplie-du-nez-creux",
+    "nom": "Panoplie du Nez Creux",
+    "niveau": 18,
+    "pieces": ["chapeau-flair-play", "ceinture-a-trous-vailles", "bous-sole-meuniere", "bottes-des-pas-perdus"],
+    "bonus": {
+      "2": { "toutes": 1, "savoirFaire": 2, "ristourne": 1 },
+      "3": { "toutes": 1, "savoirFaire": 3, "ristourne": 2 },
+      "4": { "toutes": 2, "savoirFaire": 5, "ristourne": 3 }
+    }
+  },
+  {
+    "id": "panoplie-fouille-de-chou",
+    "nom": "Panoplie Fouille-de-Chou",
+    "niveau": 74,
+    "pieces": [
+      "chapeau-creuse-meninges",
+      "ceinture-lasso-cisse",
+      "anneau-malie",
+      "loupe-garou",
+      "godillots-tout-terroir",
+      "saharienne-a-perdre"
+    ],
+    "bonus": {
+      "2": { "toutes": 2, "levure": 1, "savoirFaire": 4, "ristourne": 3 },
+      "3": { "toutes": 4, "levure": 2, "savoirFaire": 8, "ristourne": 6 },
+      "4": { "toutes": 6, "levure": 4, "savoirFaire": 12, "ristourne": 10 },
+      "5": { "toutes": 8, "levure": 5, "savoirFaire": 16, "ristourne": 13 },
+      "6": { "toutes": 10, "levure": 6, "savoirFaire": 20, "ristourne": 16 }
+    }
+  },
+  {
+    "id": "panoplie-doree-sur-tresse",
+    "nom": "Panoplie Dorée sur Tresse",
+    "niveau": 156,
+    "pieces": [
+      "toque-mention-tresse-bien",
+      "ceinture-de-main-de-tresse",
+      "anneau-d-or-dinaire",
+      "collier-la-tresse-au-cou",
+      "souliers-d-or-teils",
+      "tunique-panee-d-hier"
+    ],
+    "bonus": {
+      "2": { "toutes": 4, "levure": 5, "savoirFaire": 5, "ristourne": 5 },
+      "3": { "toutes": 8, "levure": 11, "savoirFaire": 11, "ristourne": 11 },
+      "4": { "toutes": 13, "levure": 16, "savoirFaire": 16, "ristourne": 16 },
+      "5": { "toutes": 17, "levure": 21, "savoirFaire": 21, "ristourne": 21 },
+      "6": { "toutes": 21, "levure": 26, "savoirFaire": 26, "ristourne": 26 }
+    }
+  }
+]

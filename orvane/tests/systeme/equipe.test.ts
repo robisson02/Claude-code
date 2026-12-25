@@ -64,6 +64,7 @@ function accomplir(compte: Compte, q: QueteDef, o: ObjectifDef): void {
     case 'commande': dit({ type: 'commande-reussie', commande: o.commande ?? 'fait-main' }, o.n); break;
     case 'duel': dit({ type: 'duel-gagne', pnj: o.pnj }); break;
     case 'geste': dit({ type: 'geste', classe: A.classe, n: o.n }); break;
+    case 'chasse': dit({ type: 'compteur', compteur: 'chasses', n: o.n }); break;
     case 'recolter': chacun(() => { const r = D.tout.recoltes.find(x => (o.ressource ? x.id === o.ressource : x.metier === o.metier))!; dit({ type: 'recolte', ressource: r.id, metier: r.metier, n: o.n }); }); break;
     case 'fabriquer': chacun(a => { const objet = o.objet ?? 'pain-de-route'; dit({ type: 'fabrication', objet, metier: metier(o.metier), n: o.n }); donner(a, objet, o.n); }); break;
     case 'ville': chacun(() => dit(o.geste === 'vendre' ? { type: 'vente', ble: 1 } : { type: 'compteur', compteur: { acheter: 'achats', livrer: 'commandes-du-jour', concours: 'concours-matchs' }[o.geste], n: 1 }, o.n)); break;

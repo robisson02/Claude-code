@@ -1,0 +1,306 @@
+[
+  {
+    "id": "tresse-d-or",
+    "nom": "Tresse d'or",
+    "type": "divers",
+    "niveau": 12,
+    "prix": 0,
+    "texte": "Une brioche tressée, dorée au jaune et cachée au fond d'une malle. On ne la mange pas. Presque pas.",
+    "icone": { "forme": "tresse", "couleurs": ["#E2A426", "#B23A2E"] }
+  },
+  {
+    "id": "chapeau-flair-play",
+    "nom": "Chapeau Flair-Play",
+    "type": "equipement",
+    "niveau": 14,
+    "prix": 390,
+    "texte": "Il sent la triche à cent mètres, et la tarte aux pommes à deux cents.",
+    "icone": { "forme": "chapeau", "couleurs": ["#C98A3C", "#5E7F4A"], "ornement": "plume" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "toutes": [1, 2], "savoirFaire": [3, 4], "ristourne": [2, 3], "victuailles": [19, 29] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-nez-creux",
+      "apparence": { "forme": "chapeau", "couleurs": ["#C98A3C", "#5E7F4A"], "ornement": "plume" }
+    }
+  },
+  {
+    "id": "ceinture-a-trous-vailles",
+    "nom": "Ceinture à Trous-Vailles",
+    "type": "equipement",
+    "niveau": 15,
+    "prix": 420,
+    "texte": "On y range ses trouvailles. On les retrouve ensuite un peu partout sur le chemin.",
+    "icone": { "forme": "sacoche", "couleurs": ["#C98A3C", "#5E7F4A"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "toutes": [1, 2], "savoirFaire": [3, 4], "ristourne": [2, 3], "victuailles": [20, 31] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-nez-creux",
+      "apparence": { "forme": "sacoche", "couleurs": ["#C98A3C", "#5E7F4A"] }
+    }
+  },
+  {
+    "id": "bous-sole-meuniere",
+    "nom": "Bous-Sole Meunière",
+    "type": "equipement",
+    "niveau": 17,
+    "prix": 470,
+    "texte": "Elle montre toujours le nord. Le nord de la poêle, côté beurre.",
+    "icone": { "forme": "medaille", "couleurs": ["#E8C36A", "#3F7F9A"] },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "toutes": [1, 2], "savoirFaire": [3, 4], "ristourne": [2, 3], "victuailles": [22, 34] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-nez-creux"
+    }
+  },
+  {
+    "id": "bottes-des-pas-perdus",
+    "nom": "Bottes des Pas Perdus",
+    "type": "equipement",
+    "niveau": 18,
+    "prix": 500,
+    "texte": "Des pas perdus ? Pas pour tout le monde : quelqu'un les ramasse derrière toi.",
+    "icone": { "forme": "bottes", "couleurs": ["#C98A3C", "#5E7F4A"] },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "toutes": [1, 2], "savoirFaire": [3, 5], "ristourne": [2, 3], "victuailles": [23, 35] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-du-nez-creux",
+      "apparence": { "forme": "bottes", "couleurs": ["#C98A3C", "#5E7F4A"] }
+    }
+  },
+  {
+    "id": "chapeau-creuse-meninges",
+    "nom": "Chapeau Creuse-Méninges",
+    "type": "equipement",
+    "niveau": 68,
+    "prix": 2500,
+    "texte": "On creuse, on creuse. De temps en temps, il y a une idée au fond.",
+    "icone": { "forme": "chapeau", "couleurs": ["#8FAE5A", "#7A5230"], "ornement": "ruban" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "toutes": [3, 5], "levure": [2, 3], "savoirFaire": [7, 11], "ristourne": [6, 9], "victuailles": [75, 114] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-fouille-de-chou",
+      "apparence": { "forme": "chapeau", "couleurs": ["#8FAE5A", "#7A5230"], "ornement": "ruban" }
+    }
+  },
+  {
+    "id": "ceinture-lasso-cisse",
+    "nom": "Ceinture Lasso-Cisse",
+    "type": "equipement",
+    "niveau": 69,
+    "prix": 2500,
+    "texte": "Un lasso de huit mètres. Il en reste trois : c'était l'heure du goûter.",
+    "icone": { "forme": "cordon", "couleurs": ["#B4543A", "#E6C79A"] },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "toutes": [3, 5], "levure": [2, 3], "savoirFaire": [7, 11], "ristourne": [6, 9], "victuailles": [76, 116] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-fouille-de-chou",
+      "apparence": { "forme": "cordon", "couleurs": ["#B4543A", "#E6C79A"] }
+    }
+  },
+  {
+    "id": "anneau-malie",
+    "nom": "Anneau-Malie",
+    "type": "equipement",
+    "niveau": 70,
+    "prix": 2600,
+    "texte": "Il était rond, la dernière fois. Les savants sont au courant.",
+    "icone": { "forme": "anneau", "couleurs": ["#B9C94A", "#6E4A86"] },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "toutes": [4, 5], "levure": [2, 3], "savoirFaire": [7, 11], "ristourne": [6, 9], "victuailles": [77, 117] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-fouille-de-chou"
+    }
+  },
+  {
+    "id": "loupe-garou",
+    "nom": "Loupe-Garou",
+    "type": "equipement",
+    "niveau": 71,
+    "prix": 2600,
+    "texte": "Les nuits de pleine lune, elle grossit toute seule.",
+    "icone": { "forme": "broche", "couleurs": ["#D9E4EC", "#8A6A40"] },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "toutes": [4, 5], "levure": [2, 3], "savoirFaire": [7, 11], "ristourne": [6, 9], "victuailles": [78, 119] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-fouille-de-chou"
+    }
+  },
+  {
+    "id": "godillots-tout-terroir",
+    "nom": "Godillots Tout-Terroir",
+    "type": "equipement",
+    "niveau": 72,
+    "prix": 2700,
+    "texte": "Boue, sable, purée : ils passent partout, et ils en gardent un peu.",
+    "icone": { "forme": "bottes", "couleurs": ["#8FAE5A", "#7A5230"], "motif": "carreaux" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "toutes": [4, 6], "levure": [2, 3], "savoirFaire": [7, 11], "ristourne": [6, 9], "victuailles": [79, 121] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-fouille-de-chou",
+      "apparence": { "forme": "bottes", "couleurs": ["#8FAE5A", "#7A5230"], "motif": "carreaux" }
+    }
+  },
+  {
+    "id": "saharienne-a-perdre",
+    "nom": "Saharienne à Perdre",
+    "type": "equipement",
+    "niveau": 74,
+    "prix": 2800,
+    "texte": "Onze poches, dont dix percées. Dans la onzième, un sandwich.",
+    "icone": { "forme": "veste", "couleurs": ["#8FAE5A", "#7A5230"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "toutes": [4, 6], "levure": [2, 4], "savoirFaire": [8, 12], "ristourne": [6, 9], "victuailles": [81, 124] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-fouille-de-chou",
+      "apparence": { "forme": "veste", "couleurs": ["#8FAE5A", "#7A5230"], "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "toque-mention-tresse-bien",
+    "nom": "Toque Mention Tresse-Bien",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 7800,
+    "texte": "Les juges ont hésité entre « bien » et « encore une part ».",
+    "icone": { "forme": "toque", "couleurs": ["#E8B33A", "#8E2F3A"], "motif": "epis" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "toutes": [7, 11], "levure": [9, 14], "savoirFaire": [9, 14], "ristourne": [9, 14], "victuailles": [179, 274] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-doree-sur-tresse",
+      "apparence": { "forme": "toque", "couleurs": ["#E8B33A", "#8E2F3A"], "motif": "epis" }
+    }
+  },
+  {
+    "id": "ceinture-de-main-de-tresse",
+    "nom": "Ceinture de Main de Tresse",
+    "type": "equipement",
+    "niveau": 151,
+    "prix": 7900,
+    "texte": "Nouée de main de maître, dénouée après chaque repas.",
+    "icone": { "forme": "ceinture", "couleurs": ["#E8B33A", "#8E2F3A"], "motif": "broderie" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "toutes": [7, 11], "levure": [9, 14], "savoirFaire": [9, 14], "ristourne": [9, 14], "victuailles": [180, 276] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-doree-sur-tresse",
+      "apparence": { "forme": "ceinture", "couleurs": ["#E8B33A", "#8E2F3A"], "motif": "broderie" }
+    }
+  },
+  {
+    "id": "anneau-d-or-dinaire",
+    "nom": "Anneau d'Or-Dinaire",
+    "type": "equipement",
+    "niveau": 152,
+    "prix": 8000,
+    "texte": "En or, d'accord. Mais tous les jours de la semaine.",
+    "icone": { "forme": "bague", "couleurs": ["#C23A48", "#F0C24A"] },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "toutes": [7, 11], "levure": [9, 14], "savoirFaire": [9, 14], "ristourne": [9, 14], "victuailles": [181, 278] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-doree-sur-tresse"
+    }
+  },
+  {
+    "id": "collier-la-tresse-au-cou",
+    "nom": "Collier la Tresse au Cou",
+    "type": "equipement",
+    "niveau": 153,
+    "prix": 8100,
+    "texte": "Quand il faut y aller, il faut y aller. Et bien mis, en plus.",
+    "icone": { "forme": "collier", "couleurs": ["#E8B33A", "#8E2F3A"] },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": {
+        "toutes": [3, 5],
+        "levure": [4, 6],
+        "savoirFaire": [4, 6],
+        "ristourne": [4, 6],
+        "victuailles": [79, 120],
+        "cm": [1, 1]
+      },
+      "qualite": "artisan",
+      "panoplie": "panoplie-doree-sur-tresse"
+    }
+  },
+  {
+    "id": "souliers-d-or-teils",
+    "nom": "Souliers d'Or-Teils",
+    "type": "equipement",
+    "niveau": 154,
+    "prix": 8200,
+    "texte": "Dix petites places, toutes dorées. Le gros a la meilleure vue.",
+    "icone": { "forme": "souliers", "couleurs": ["#E8B33A", "#8E2F3A"], "ornement": "bouton" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": {
+        "toutes": [4, 6],
+        "levure": [5, 7],
+        "savoirFaire": [5, 7],
+        "ristourne": [5, 7],
+        "victuailles": [91, 140],
+        "pas": [1, 1]
+      },
+      "qualite": "artisan",
+      "panoplie": "panoplie-doree-sur-tresse",
+      "apparence": { "forme": "souliers", "couleurs": ["#E8B33A", "#8E2F3A"], "ornement": "bouton" }
+    }
+  },
+  {
+    "id": "tunique-panee-d-hier",
+    "nom": "Tunique Panée d'Hier",
+    "type": "equipement",
+    "niveau": 156,
+    "prix": 8300,
+    "texte": "On ne la lui fait pas : elle en a vu d'autres, et des plus croustillantes.",
+    "icone": { "forme": "tunique", "couleurs": ["#E8B33A", "#8E2F3A"], "motif": "ecailles" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "toutes": [7, 11], "levure": [9, 14], "savoirFaire": [9, 14], "ristourne": [9, 14], "victuailles": [186, 285] },
+      "qualite": "artisan",
+      "panoplie": "panoplie-doree-sur-tresse",
+      "apparence": { "forme": "tunique", "couleurs": ["#E8B33A", "#8E2F3A"], "motif": "ecailles" }
+    }
+  },
+  {
+    "id": "fin-limonier",
+    "nom": "Fin-Limonier",
+    "type": "equipement",
+    "niveau": 48,
+    "prix": 1560,
+    "texte": "Il a du flair et un zeste d'acidité. Il retrouve tout, sauf la patience.",
+    "icone": { "forme": "mascotte", "couleurs": ["#F2D94A", "#F7F0D8"] },
+    "equipement": {
+      "emplacement": "mascotte",
+      "stats": { "toutes": [2, 3], "savoirFaire": [6, 9], "ristourne": [6, 9] },
+      "qualite": "artisan",
+      "mascotte": { "dessin": "fin-limonier" }
+    }
+  },
+  {
+    "id": "groin-de-folie",
+    "nom": "Groin de Folie",
+    "type": "equipement",
+    "niveau": 104,
+    "prix": 4500,
+    "texte": "Il cherche la truffe au galop. Ne lui demande pas de s'arrêter à la première.",
+    "icone": { "forme": "monture", "couleurs": ["#4A2E22", "#E8B33A"] },
+    "equipement": {
+      "emplacement": "monture",
+      "stats": { "toutes": [2, 4], "ristourne": [11, 17], "victuailles": [62, 94] },
+      "qualite": "artisan",
+      "monture": { "dessin": "groin-de-folie", "vitesse": 1.6 }
+    }
+  }
+]

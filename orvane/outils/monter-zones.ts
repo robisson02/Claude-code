@@ -29,8 +29,10 @@ export function lireCommuns(): Communs {
   const fichesClasses = lireFichesClasses(), grimoires = Object.fromEntries(Object.entries(lireDossier(join(DONNEES, 'sorts'))).map(([nom, v]) => [basename(nom, '.json'), v])) as NonNullable<Communs['grimoires']>;
   for (const f of Object.values(fichesClasses) as { quetes?: { titre?: string }[] }[]) if (Array.isArray(f.quetes)) titres.push(...f.quetes.flatMap(q => q?.titre ?? []));
   const commun = <T>(nom: string): T => lireJson<T>(join(DONNEES, 'communs', `${nom}.json`));
+  // Une quête peut donner une Tresse d'or ; ce qu'elles paient ne se trouve que chez Ella Trouvé (docs/chasse.json)
+  const tresses = existsSync(join(DONNEES, 'communs', 'chasse', 'objets.json')) ? commun<ObjetDef[]>('chasse/objets').filter(o => o.type === 'divers') : [];
   return {
-    objets: commun<ObjetDef[]>('objets'), recoltes: commun<RessourceRecolteDef[]>('recoltes'), sbires: commun<MonstreDef[]>('sbires'), ordre: commun<ZoneOrdre[]>('zones-ordre'), mecaniques: mecaniquesConnues(), castings: lireCastings().fiches,
+    objets: [...commun<ObjetDef[]>('objets'), ...tresses], recoltes: commun<RessourceRecolteDef[]>('recoltes'), sbires: commun<MonstreDef[]>('sbires'), ordre: commun<ZoneOrdre[]>('zones-ordre'), mecaniques: mecaniquesConnues(), castings: lireCastings().fiches,
     fichesBoss: lireFichesBoss(), fichesClasses, classes: commun<NonNullable<Communs['classes']>>('classes'), grimoires, gens, titres
   };
 }

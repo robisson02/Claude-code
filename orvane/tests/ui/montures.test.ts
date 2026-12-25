@@ -16,7 +16,7 @@ const images = new Set(JSON.stringify(atlas).match(/"k:[a-z0-9-]+"/g)!.map(x => 
 describe('les compagnons du jeu', () => {
   it('ont tous leur taille et leur image à part', () => {
     const m = betes('mascotte').map(o => o.equipement!.mascotte!.dessin), b = betes('monture').map(o => o.equipement!.monture!.dessin);
-    expect(m.length).toBe(28); expect(b.length).toBe(16);
+    expect(m.length).toBe(29); expect(b.length).toBe(17);
     expect(m.filter(d => !(d in MASCOTTES))).toEqual([]); expect(b.filter(d => !(d in MONTURES))).toEqual([]);
     expect([...m, ...b].filter(d => !images.has(d))).toEqual([]);
     // et rien de trop dans les tables

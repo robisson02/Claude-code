@@ -1,7 +1,7 @@
 // État sauvegardé du jeu : le compte, ses artisans, le monde. Sérialisable en JSON, versionné.
 // Règle : on ne garde ici que ce qui doit survivre à une fermeture ; tout le reste se recalcule.
 
-import type { Case, ClasseId, Direction, Element, Sexe } from './commun';
+import type { Bord, Case, ClasseId, Direction, Element, Sexe } from './commun';
 import type { CaracObjet, EmplacementObjet, MetierId } from './contenu';
 
 /** 3 : le chef-d'œuvre s'apprend avec la dernière quête de classe (avant, au niveau 200). */
@@ -127,6 +127,24 @@ export interface EtatMonde {
   moineau?: { progression: number; semaine: number };
   /** La carte où l'on a dit vouloir aller : la boussole y mène avant tout le reste. */
   repere?: string;
+  chasse?: EtatChasse;
+}
+
+/** Une chasse aux Tresses d'or : d'indice en indice, jusqu'à la malle qui les garde (src/systeme/chasse.ts). */
+export interface EtatChasse {
+  /** Celui de la brigade au départ ; la malle sera de ce niveau. */
+  niveau: number;
+  longue: boolean;
+  /** Indices trouvés. */
+  trouves: number;
+  /** Tout droit par ce bord depuis `depuis`, jusqu'à voir ce décor ; il est sur `carte`. `manque` : on vient de passer devant sans le voir. */
+  indice?: { depuis: string; bord: Bord; decor: string; carte: string; manque?: true };
+  /** Les décors déjà fouillés. */
+  faits: string[];
+  /** Au bout de la piste : la malle attend là, depuis cet instant. */
+  malle?: { carte: string; case: Case; depuis: number };
+  /** La boussole y mène avant la quête. */
+  suivie: boolean;
 }
 
 export interface EtatGroupe {

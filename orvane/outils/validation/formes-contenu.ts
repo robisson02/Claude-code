@@ -73,7 +73,8 @@ const OBJECTIF = selonType({
   commande: objet({ type: T('commande'), n: entier(1) }, { commande: parmi(COMMANDES, 'Commande') }),
   ville: objet({ type: T('ville'), geste: parmi(['vendre', 'acheter', 'livrer', 'concours'], 'geste de la ville'), n: entier(1) }),
   duel: objet({ type: T('duel'), pnj: id }),
-  geste: objet({ type: T('geste'), n: entier(1) })
+  geste: objet({ type: T('geste'), n: entier(1) }),
+  chasse: objet({ type: T('chasse'), n: entier(1) })
 });
 
 const apparence = objet({ forme: id, couleurs: liste(couleur, { min: 1, max: 4 }) }, { motif: parmi(MOTIFS, 'motif', 'apparence'), ornement: parmi(ORNEMENTS, 'ornement', 'apparence') });
@@ -172,7 +173,7 @@ export const QUETE = objet({
   recompenses: objet({}, { xp: entier(0), ble: entier(0), objets: liste(lot), choix: liste(lot, { min: 2 }), titre: texte(), feve: id })
 }, { chapitre: entier(1, 27) });
 export const BOUTIQUE = objet({ id: idPoints, nom: texte(), articles: liste(objet({ objet: id }, { prix: entier(1), stock: entier(1), condition })),
-  rachete: (v, c, pb) => { if (v !== 'tout') liste(parmi(['equipement', 'ressource', 'consommable', 'quete', 'cle', 'epice', 'divers'], 'type d\'objet'))(v, c, pb); } });
+  rachete: (v, c, pb) => { if (v !== 'tout') liste(parmi(['equipement', 'ressource', 'consommable', 'quete', 'cle', 'epice', 'divers'], 'type d\'objet'))(v, c, pb); } }, { monnaie: id });
 
 export const SUCCES = objet({
   id: idPoints, nom: texte(), categorie: parmi(['monde', 'combat', 'donjon', 'quete', 'metier', 'collection', 'artisan', 'insolite'], 'catégorie'), texte: texte(), points: entier(0, 200),

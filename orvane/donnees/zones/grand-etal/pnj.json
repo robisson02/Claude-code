@@ -319,6 +319,28 @@
     "dialogue": "chat-pelure.dialogue"
   },
   {
+    "id": "ella-trouve",
+    "nom": "Ella Trouvé",
+    "titre": "cherche ses clés",
+    "carte": "grand-etal.descente",
+    "dessin": {
+      "classe": "bouchevalier",
+      "sexe": "f",
+      "peau": "#C98F62",
+      "cheveux": "#A8743F",
+      "tenue": [
+        { "forme": "chapeau", "couleurs": ["#C98A3C", "#5E7F4A"], "ornement": "plume" },
+        { "forme": "veste", "couleurs": ["#7A5230", "#E6C79A"], "ornement": "bouton" },
+        { "forme": "sacoche", "couleurs": ["#8A5A30", "#D9B36A"] },
+        { "forme": "bottes", "couleurs": ["#5A3A22", "#8A6A40"] },
+        { "forme": "pelle", "couleurs": ["#9A968E", "#8A5A2C"] }
+      ]
+    },
+    "role": "ambiance",
+    "boutique": "trouvailles-d-ella",
+    "dialogue": "ella-trouve.dialogue"
+  },
+  {
     "id": "parasol-idaire",
     "nom": "Parasol-idaire",
     "titre": "a toujours de la place",

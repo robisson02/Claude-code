@@ -1,7 +1,7 @@
 // Les pièces communes de l'interface. Toujours passer par elles : c'est ce qui donne au jeu un seul visage.
 import { h, appuiLong, type Enfant } from './dom';
 import { iconeObjet, iconeUi, iconeElement } from '../rendu/icones';
-import { nombre, nombreCourt } from '../noyau/textes';
+import { nombre, nombreCourt, somme } from '../noyau/textes';
 import { fr } from './base/francais';
 import type { InstanceObjet } from '../types/etat';
 import type { ObjetDef } from '../types/contenu';
@@ -67,7 +67,9 @@ export const carte = (...e: Enfant[]): HTMLElement => h('div.carte', null, ...e)
 export const ardoise = (...e: Enfant[]): HTMLElement => h('div.ardoise', null, ...e);
 export const titreSection = (texte: Enfant, droite?: Enfant): HTMLElement => h('h3.titre-section', null, h('span', null, texte), droite ? h('span.titre-section__droite', null, droite) : null);
 export const vide = (texte: string, icone = 'menu-boutique'): HTMLElement => h('div.vide', null, iconeUi(icone, 56), h('p', null, texte));
-export const prix = (n: number, o: { trop?: boolean } = {}): HTMLElement => h('span', { class: `prix${o.trop ? ' prix--trop' : ''}` }, nombre(n), iconeUi('ui-ble', 20), h('span.lu', null, ' Blé'));
+/** `monnaie` : l'objet qui paie, à la place du Blé. */
+export const prix = (n: number, o: { trop?: boolean; monnaie?: ObjetDef } = {}): HTMLElement => h('span', { class: `prix${o.trop ? ' prix--trop' : ''}` },
+  nombre(n), o.monnaie ? iconeObjet(o.monnaie, 20) : iconeUi('ui-ble', 20), h('span.lu', null, somme(n, o.monnaie?.nom).replace(nombre(n), '')));
 export const pastille = (texte: Enfant, genre = ''): HTMLElement => h('span', { class: `pastille ${genre ? `pastille--${genre}` : ''}` }, texte);
 export const element = (e: string, taille = 20): HTMLElement => h(`span.element.element--${e}`, null, iconeElement(e, taille));
 

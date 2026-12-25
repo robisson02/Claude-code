@@ -133,6 +133,21 @@ export const COUP_DE_POUCE = { pct: 10, max: 5 };
 /** Livrer la Commande du jour : la moitié du prix des objets en plus, et l'XP de deux combats. */
 export const COMMANDE_DU_JOUR = { ble: 1.5, combats: 2, joursGardes: 400 };
 
+/** La chasse aux Tresses d'or (src/systeme/chasse.ts). Chaque couple vaut pour une piste courte, puis longue. */
+export const CHASSE = {
+  indices: [3, 6] as const,
+  tresses: [1, 3] as const,
+  /** L'XP et le Blé de la malle, en combats ordinaires : elle paie aussi la marche. */
+  gains: [2.5, 4.5] as const,
+  /** Un pays un peu plus haut que soi reste permis. */
+  ecart: 2,
+  /** On part plutôt d'un village de son niveau, et plutôt près : à tant de niveaux ou de cartes, deux fois moins souvent. */
+  prefere: { niveaux: 20, cartes: 8 },
+  malle: 'malle-honnete', monnaie: 'tresse-d-or',
+  /** La place de la malle sur sa carte, dans l'identifiant de son groupe. */
+  place: 'malle'
+};
+
 /** L'Implantation : brindilles d'un nid fini, ce qu'il gagne par jour de jeu, et ce que lui retire chaque geste du marché, une fois par jour. */
 export const IMPLANTATION = { plein: 100, parJour: 10, gestes: { fabriquer: 2, vendre: 2, acheter: 2, livrer: 4 } };
 

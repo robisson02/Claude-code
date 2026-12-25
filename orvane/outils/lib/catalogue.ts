@@ -21,7 +21,9 @@ export const ICONES: readonly string[] = [
   // À manger et à boire
   'fiole', 'soupe-bol', 'bouteille', 'tasse', 'gourde', 'pain-de-route', 'sandwich', 'conserve',
   // Divers
-  'cle', 'cle-croute', 'lettre', 'parchemin', 'livre', 'plan', 'clochette', 'panier', 'coffret', 'ficelle', 'tissu', 'poudre-etoile', 'cendre', 'encre'
+  'cle', 'cle-croute', 'lettre', 'parchemin', 'livre', 'plan', 'clochette', 'panier', 'coffret', 'ficelle', 'tissu', 'poudre-etoile', 'cendre', 'encre',
+  // Composée (outils/art/composes/_chasse.py)
+  'tresse'
 ];
 
 /** Formes d'un équipement selon son emplacement : les mêmes pour l'icône et pour l'aspect sur l'artisan. */
@@ -58,7 +60,7 @@ export const METEOS: readonly string[] = ['pluie', 'neige', 'brume', 'sable', 'f
 export const MOYENS: readonly string[] = ['marche', 'pont', 'passe-plat', 'monte-plats', 'toboggan', 'four-banal', 'grande-pelle', 'sieste', 'barque', 'cloche',
   'escalier', 'tapis-roulant', 'chariot', 'retour-au-four', 'porte'];
 export const PANNEAUX: readonly string[] = ['sac', 'artisan', 'sorts', 'metiers', 'etabli', 'quetes', 'carte', 'bestiaire', 'succes', 'comptoir', 'garde-manger',
-  'boutique', 'brigade', 'concours', 'service', 'lexique', 'reglages', 'fiche-objet', 'fiche-monstre', 'fiche-groupe', 'creation', 'titre'];
+  'boutique', 'brigade', 'concours', 'service', 'chasse', 'lexique', 'reglages', 'fiche-objet', 'fiche-monstre', 'fiche-groupe', 'creation', 'titre'];
 export const COMMANDES: readonly string[] = ['sans-contact', 'fait-minute', 'a-la-chaine', 'fait-main', 'sans-sel', 'plan-de-travail', 'une-seule-cuisson',
   'service-en-salle'];
 export const METIERS: readonly string[] = ['moissonneur', 'cueilleur', 'pecheur', 'saunier', 'bucheron', 'cuisinier', 'outilleur', 'couturier', 'sabotier',

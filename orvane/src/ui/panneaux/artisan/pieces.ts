@@ -1,6 +1,7 @@
 // Petites pièces communes aux panneaux de l'artisan.
 import { son, type NomEffet } from '../../../audio';
 import type { Resultat } from '../../../types/api';
+import type { ObjetDef } from '../../../types/contenu';
 import { monde } from '../../../monde';
 import { message } from '../../../noyau/bus';
 import { jeu } from '../../../noyau/jeu';
@@ -48,8 +49,8 @@ export const choix = <T extends string>(etiquette: string, liste: readonly (read
   h('label.choix', null, h('span.lu', null, etiquette), h('select', { data: { cle }, onchange: (e: Event) => changer((e.target as HTMLSelectElement).value as T) },
     liste.map(([v, t]) => h('option', { value: v, selected: v === actif }, t))));
 
-/** Le Blé qu'on a sur soi. */
-export const bourse = (n: number, titre = 'Ton Blé'): HTMLElement => h('span.bourse', { title: titre }, h('span.lu', null, `${titre} : `), prix(n));
+/** Le Blé qu'on a sur soi, ou ce qui sert de monnaie à ce marchand. */
+export const bourse = (n: number, titre = 'Ton Blé', monnaie?: ObjetDef): HTMLElement => h('span.bourse', { title: titre }, h('span.lu', null, `${titre} : `), prix(n, { monnaie }));
 
 // Un champ se valide quand on le quitte, souvent en touchant déjà un bouton : on laisse ce toucher aboutir avant de redessiner, sinon il se perd.
 let appuye = false;
@@ -75,7 +76,7 @@ export function saisieBle(etiquette: string, valeur: number, max: number, raccou
 export const retexter = (b: HTMLElement, texte: Enfant): void => remplacer(b.querySelector('.bouton__texte')!, texte);
 
 /** Le prix écrit sur un bouton. */
-export const aPayer = (n: number): HTMLElement => h('span.a-payer', null, h('span.lu', null, ' pour '), prix(n));
+export const aPayer = (n: number, monnaie?: ObjetDef): HTMLElement => h('span.a-payer', null, h('span.lu', null, ' pour '), prix(n, { monnaie }));
 
 /** Appui simple, ou répété tant qu'on garde le doigt dessus, de plus en plus vite : `agir` reçoit le pas et dit s'il reste à faire. */
 export function repeter(b: HTMLElement, agir: (pas: number) => boolean): void {

@@ -178,10 +178,11 @@ export interface Cible {
   etabli?: true;
   /** Une pièce qu'on a dans son sac et qu'il faut mettre : la boussole la montre sur l'artisan. */
   porter?: string;
+  /** Le décor à reconnaître, dans une chasse aux Tresses d'or : elle dit vers où marcher, pas où il est. */
+  decor?: string;
 }
-/** Vers où marcher pour la quête : `route` est le premier pas quand la cible n'est pas sur cette carte. */
-/** `quete` : celle que l'on sert ; null quand la boussole mène au repère posé sur la carte du monde. */
-export interface Cap { quete: string | null; etat: 'prendre' | 'suivre' | 'rendre' | 'repere'; cible: Cible; route: EtapeRoute | null }
+/** Vers où marcher : `route` est le premier pas quand la cible n'est pas sur cette carte. `quete` : celle que l'on sert ; null quand la boussole mène au repère posé sur la carte du monde, ou suit une chasse aux Tresses d'or. */
+export interface Cap { quete: string | null; etat: 'prendre' | 'suivre' | 'rendre' | 'repere' | 'chasse'; cible: Cible; route: EtapeRoute | null }
 
 /** Le premier pas d'un trajet de carte en carte. */
 export interface EtapeRoute {
@@ -313,7 +314,8 @@ export interface ModuleSysteme {
   fabriquer(compte: Compte, artisan: Artisan, recette: string, n: number): { ok: boolean; raison?: string; objets?: InstanceObjet[]; xp?: number; niveaux?: number; tours?: number };
 
   // Commerce
-  boutique(id: string): { nom: string; articles: { objet: ObjetDef; prix: number; stock: number | null; possible: boolean; raison?: string }[]; rachete: string[] | 'tout' };
+  /** `monnaie` : l'objet qui paie ici, à la place du Blé. */
+  boutique(id: string): { nom: string; articles: { objet: ObjetDef; prix: number; stock: number | null; possible: boolean; raison?: string }[]; rachete: string[] | 'tout'; monnaie?: ObjetDef };
   acheter(compte: Compte, artisan: Artisan, boutique: string, ref: string, n: number): Resultat;
   vendre(compte: Compte, artisan: Artisan, uid: string, n: number): { ok: boolean; raison?: string; ble?: number };
   comptoir(compte: Compte): { cours: (ref: string) => number; annonces: unknown[] };

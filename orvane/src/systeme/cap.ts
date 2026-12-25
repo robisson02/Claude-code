@@ -4,6 +4,7 @@ import { monde } from '../monde';
 import type { Cap, Cible } from '../types/api';
 import type { CarteDef, ObjectifDef, QueteDef, ZoneDef } from '../types/contenu';
 import type { Artisan, Compte } from '../types/etat';
+import { capDeLaChasse } from './chasse';
 import { brigade } from './compte';
 import { visite } from './donjons';
 import { compter } from './objets';
@@ -88,6 +89,8 @@ function ciblesDe(o: ObjectifDef, q: QueteDef, artisan: Artisan, reste: number):
     case 'fabriquer': return confection(o.objet, reste, q.zone, artisan);
     case 'voyager': return D.tout.zones.flatMap(z => z.passages).filter(p => p.moyen === o.moyen).map(p => ({ cartes: [p.carte], passage: p.id }));
     case 'equiper': return habits(o, q.zone, artisan);
+    // Une piste ouverte passe avant la quête (capDeLaChasse) : ici, il reste à en demander une
+    case 'chasse': return quiMeneA('ouvrir:chasse').flatMap(p => chez(p));
     case 'ville': return o.geste === 'acheter' || o.geste === 'vendre' ? marchands(q.zone) : o.geste === 'concours' ? quiMeneA('ouvrir:concours').flatMap(p => chez(p)) : [];
     default: return [];
   }
@@ -122,13 +125,15 @@ const recherches = new WeakMap<Compte, { cle: string; vaines: Map<string, number
 /** Secondes de jeu avant d'y retourner : les groupes et les récoltes sont revenus. */
 const OUBLI = 300;
 
-/** Vers où marcher : le repère posé sur la carte du monde, puis la quête suivie ; sans elle, qui propose la suite de l'histoire. `present` dit si la cible se voit vraiment sur cette carte. */
+/** Vers où marcher : le repère posé sur la carte du monde, la chasse aux Tresses d'or, puis la quête suivie ; sans elle, qui propose la suite de l'histoire. `present` dit si la cible se voit vraiment sur cette carte. */
 export function cap(compte: Compte, artisan: Artisan, present: (c: Cible) => boolean = () => true): Cap | null {
   // Dans un donjon, on avance de salle en salle ; dehors, même avec une visite ouverte, la boussole ramène à la porte
   if (visite(compte)?.dedans) return null;
   const suivie = artisan.queteSuivie && progression(artisan, artisan.queteSuivie) ? artisan.queteSuivie : null, ici = artisan.position.carte;
   const but = repere(compte), chemin = but && monde.route(compte, ici, [but]);
   if (but && chemin) return { quete: null, etat: 'repere', cible: { cartes: [but] }, route: chemin };
+  const piste = capDeLaChasse(compte, ici);
+  if (piste) return piste;
   // Les premiers pas laissés de côté ne rappellent pas en arrière qui a déjà pris l'histoire
   const suite = suivie ? undefined : quetesProposees(compte, artisan).filter(q => (q.type === 'didacticiel' || q.type === 'principale') && chez(q.donneur).length).sort((a, b) => b.niveau - a.niveau)[0], quete = suivie ?? suite?.id;
   if (!quete) return null;

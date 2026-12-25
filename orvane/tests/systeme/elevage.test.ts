@@ -28,7 +28,7 @@ describe('les friandises et les bêtes de l\'Éleveur', () => {
     for (const [nom, l] of Object.entries(fait)) expect(JSON.parse(JSON.stringify(l)), nom).toEqual(lireJson(join(DONNEES, 'communs', 'elevage', `${nom}.json`)));
   });
   it('chaque bête du jeu a une friandise à son goût, qu\'on sait fabriquer à son niveau', () => {
-    expect(betes().length).toBe(44);
+    expect(betes().length).toBe(46);
     for (const b of betes()) {
       const bon = plats().filter(p => p.repas!.jusqua >= b.niveau).sort((x, y) => x.niveau - y.niveau)[0];
       expect(bon, b.id).toBeDefined(); expect(bon!.niveau, b.id).toBeLessThanOrEqual(b.niveau + 5);

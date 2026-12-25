@@ -959,6 +959,11 @@
     "cote": 146
    },
    {
+    "nom": "i:tresse",
+    "source": "icones/tresse",
+    "cote": 146
+   },
+   {
     "nom": "i:tunique",
     "source": "icones/tunique",
     "cote": 146
@@ -3037,6 +3042,11 @@
     "cote": 112
    },
    {
+    "nom": "p:malle-honnete",
+    "source": "monstres/malle-honnete",
+    "cote": 112
+   },
+   {
     "nom": "p:mamie-jote",
     "source": "monstres/mamie-jote",
     "cote": 112
@@ -3350,11 +3360,6 @@
     "nom": "p:pot-au-feu-follet",
     "source": "monstres/pot-au-feu-follet",
     "cote": 112
-   },
-   {
-    "nom": "p:poubelle-helene",
-    "source": "monstres/poubelle-helene",
-    "cote": 112
    }
   ]
  },
@@ -3362,6 +3367,11 @@
   "max": 2048,
   "qualite": 84,
   "images": [
+   {
+    "nom": "p:poubelle-helene",
+    "source": "monstres/poubelle-helene",
+    "cote": 112
+   },
    {
     "nom": "p:poule-ardente",
     "source": "monstres/poule-ardente",
@@ -3853,8 +3863,18 @@
     "cote": 112
    },
    {
+    "nom": "p:fin-limonier",
+    "source": "betes/fin-limonier",
+    "cote": 112
+   },
+   {
     "nom": "p:geai-nievre",
     "source": "betes/geai-nievre",
+    "cote": 112
+   },
+   {
+    "nom": "p:groin-de-folie",
+    "source": "betes/groin-de-folie",
     "cote": 112
    },
    {
@@ -10083,6 +10103,11 @@
     "haut": 226
    },
    {
+    "nom": "malle-honnete",
+    "source": "monstres/malle-honnete",
+    "haut": 226
+   },
+   {
     "nom": "marge-arriere",
     "source": "monstres/marge-arriere",
     "haut": 226
@@ -10529,6 +10554,11 @@
     "nom": "k:fennec-plus-ultra",
     "source": "betes/fennec-plus-ultra",
     "haut": 150
+   },
+   {
+    "nom": "k:fin-limonier",
+    "source": "betes/fin-limonier",
+    "haut": 150
    }
   ]
  },
@@ -10564,6 +10594,11 @@
    {
     "nom": "k:cygnature",
     "source": "betes/cygnature",
+    "haut": 330
+   },
+   {
+    "nom": "k:groin-de-folie",
+    "source": "betes/groin-de-folie",
     "haut": 330
    }
   ]

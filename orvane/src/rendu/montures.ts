@@ -33,7 +33,9 @@ export const MONTURES: Readonly<Record<string, Monture>> = {
   // À califourchon sur la coquille
   'escargot-de-bourgogne': { hauteur: 76, selle: { x: 0.6, y: 0.06, ligne: [[0, 0], [0.26, 0], [0.3, 1], [1, 1]] }, vif: 0.8 },
   'elephant-de-porcelaine': { hauteur: 100, selle: { x: 0.56, y: 0.12, ligne: [[0, 0], [0.4, 0], [0.45, 0.2], [0.47, 1], [1, 1]] }, vif: 0.8 },
-  cygnature: { hauteur: 104, selle: { x: 0.52, y: 0.5, ligne: [[0, 0], [0.34, 0.05], [0.38, 0.5], [0.5, 0.5], [0.6, 0.46], [0.7, 0.32], [1, 0.1]] } }
+  cygnature: { hauteur: 104, selle: { x: 0.52, y: 0.5, ligne: [[0, 0], [0.34, 0.05], [0.38, 0.5], [0.5, 0.5], [0.6, 0.46], [0.7, 0.32], [1, 0.1]] } },
+  // Chez Ella Trouvé : derrière la crête, les mollets sur les flancs
+  'groin-de-folie': { hauteur: 92, selle: { x: 0.64, y: 0.36, ligne: [[0, 0], [0.5, 0], [0.56, 0.24], [0.58, 0.42], [0.6, 1], [1, 1]] }, vif: 1.15 }
 };
 /** Une monture qu'on ne connaît pas encore : une bête ordinaire, sellée au milieu du dos. */
 export const MONTURE_ORDINAIRE: Monture = { hauteur: 96, selle: { x: 0.64, y: 0.42, ligne: [[0, 0.2], [0.4, 0.3], [0.45, 1], [1, 1]] } };
@@ -55,7 +57,7 @@ export function hauteurLigne(l: readonly Point[], x: number): number {
 export const MASCOTTES: Readonly<Record<string, number>> = {
   'poussin-d-etoile': 34, 'chaton-gateau': 40, 'agneau-pascal': 43, 'cocotte-en-fonte': 41, 'petit-morse-ceau': 38, fennectar: 44, 'lapain-nain': 43, 'oeuf-a-la-coq': 40, 'rouge-gorge-des-gorges': 36, 'chou-cas': 43,
   'patou-petit': 42, 'blanc-bec': 40, 'ra-thon-laveur': 38, 'phoque-accia': 31, 'penny-cilline': 38, 'chat-riot': 44, salamande: 32,
-  'poussin-sable': 33, 'chat-colat': 40, souricotta: 37, 'lapain-d-epices': 43, 'chou-ette': 41, 'geai-nievre': 42, labradore: 43, 'porc-epice': 32, salamenthe: 32, 'merle-ingue': 36, 'fennec-plus-ultra': 45
+  'poussin-sable': 33, 'chat-colat': 40, souricotta: 37, 'lapain-d-epices': 43, 'chou-ette': 41, 'geai-nievre': 42, labradore: 43, 'porc-epice': 32, salamenthe: 32, 'fin-limonier': 42, 'merle-ingue': 36, 'fennec-plus-ultra': 45
 };
 export const TAILLE_MASCOTTE = 38;
 

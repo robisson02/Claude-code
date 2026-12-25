@@ -544,6 +544,29 @@
     ]
   },
   {
+    "id": "qui-cherche-truffe.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Montre tes mains ! (Elle compte. Elle recompte.) Dix. (Elle est un peu déçue.) Moi, la première, elle m'a gardé un gant. J'en ai trouvé un autre. Pas le même.",
+        "reponses": [{ "texte": "J'ai une Tresse d'or !", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "Et elle brille ! Garde-la bien. J'ai un étal, avec tout ce que je ne cherchais pas : c'est tout neuf, ça sert, et ça se paie en Tresses.",
+        "reponses": [{ "texte": "Et tes clés ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "(Elle fouille sa poche. Il en sort une clé.) … Oh. (Elle la regarde longtemps.) Celle-là, elle ouvre les malles. Bon. Tiens, une Tresse de plus, pour la morsure.",
+        "reponses": [
+          { "texte": "(Regarder dans l'autre poche.)", "actions": [{ "type": "terminer-quete", "quete": "qui-cherche-truffe" }] }
+        ]
+      }
+    ]
+  },
+  {
     "id": "au-saut-du-lit.e2",
     "entrees": [{ "noeud": "dit" }],
     "noeuds": [
@@ -12557,6 +12580,163 @@
         "id": "accueil",
         "texte": "(Il dort sur la balance. Le pain d'une livre en pèse six. Personne n'ose rien dire.)",
         "reponses": [{ "texte": "(Payer six livres de pain.)" }]
+      }
+    ]
+  },
+  {
+    "id": "ella-trouve.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "qui-cherche-truffe", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "grand-etal" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "Mes clés ! (Elle ressort avec une chaussure.) Raté. Je trouve tout, sauf ce que je cherche. Ce matin, j'ai trouvé une Tresse d'or. Et une morsure.",
+        "reponses": [{ "texte": "Une morsure ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "La Tresse était dans une malle. Les Enseignes ramassent tout ce qui brille, ça l'avale, et elles l'enterrent. Il y a des traces, d'un décor à l'autre. Au bout, il y a des dents.",
+        "reponses": [
+          {
+            "texte": "Je veux bien une piste.",
+            "actions": [{ "type": "accepter-quete", "quete": "qui-cherche-truffe" }, { "type": "ouvrir", "panneau": "chasse" }]
+          },
+          { "texte": "Cherchons plutôt tes clés." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Pas encore. Il faut de bons mollets, et les tiens sont tout neufs. Reviens quand ils auront servi. (Au niveau 10.)",
+        "reponses": [{ "texte": "À bientôt !" }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "(Elle retourne une poche : un os, trois cartes, une fourchette.) Des petites et des grandes ! Au bout, c'est toujours une malle. Et elle a toujours faim.",
+        "reponses": [
+          { "texte": "Montre-moi ça.", "actions": [{ "type": "ouvrir", "panneau": "chasse" }] },
+          { "texte": "Mes mollets ont dit non." }
+        ]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Depuis ce matin. J'ai trouvé onze chaussures, et un escalier. On me dit qu'il était déjà là. Ça compte quand même.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Regarder où tu mets les pieds.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "Autre chose ?",
+        "reponses": [
+          {
+            "texte": "Tu as perdu quelque chose ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "qui-cherche-truffe", "etat": "jamais" }, { "type": "niveau", "min": 10 }]
+            }
+          },
+          {
+            "texte": "Tu as perdu quelque chose ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "qui-cherche-truffe", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 10 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "trouvailles-d-ella" }] },
+          {
+            "texte": "Tu as une piste pour moi ?",
+            "condition": { "type": "non", "condition": { "type": "quete", "quete": "qui-cherche-truffe", "etat": "jamais" } },
+            "vers": "bavardage-1"
+          },
+          { "texte": "Tu creuses depuis longtemps ?", "vers": "bavardage-2" },
+          { "texte": "(Regarder où tu mets les pieds.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Va tout droit, ouvre l'œil, et ne cherche pas trop fort. C'est mon secret : dès que je cherche vraiment, je trouve une chaussure.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "trouvailles-d-ella" }] },
+          {
+            "texte": "Tu as une piste pour moi ?",
+            "condition": { "type": "non", "condition": { "type": "quete", "quete": "qui-cherche-truffe", "etat": "jamais" } },
+            "vers": "bavardage-1"
+          },
+          { "texte": "Tu creuses depuis longtemps ?", "vers": "bavardage-2" },
+          { "texte": "(Regarder où tu mets les pieds.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Le Moineau ? Je l'avais trouvé en mai, avec son nid. Je cherchais un peigne. Personne ne m'a demandé.",
+        "reponses": [
+          {
+            "texte": "Tu as perdu quelque chose ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "qui-cherche-truffe", "etat": "jamais" }, { "type": "niveau", "min": 10 }]
+            }
+          },
+          {
+            "texte": "Tu as perdu quelque chose ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "qui-cherche-truffe", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 10 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "trouvailles-d-ella" }] },
+          {
+            "texte": "Tu as une piste pour moi ?",
+            "condition": { "type": "non", "condition": { "type": "quete", "quete": "qui-cherche-truffe", "etat": "jamais" } },
+            "vers": "bavardage-1"
+          },
+          { "texte": "Tu creuses depuis longtemps ?", "vers": "bavardage-2" },
+          { "texte": "(Regarder où tu mets les pieds.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "(Une pelletée de terre. Une autre. Puis un chapeau.) Tu n'aurais pas vu mes clés ? … Tant pis. Tu veux une louche ? J'en ai trouvé quatre.",
+        "reponses": [
+          {
+            "texte": "Tu as perdu quelque chose ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [{ "type": "quete", "quete": "qui-cherche-truffe", "etat": "jamais" }, { "type": "niveau", "min": 10 }]
+            }
+          },
+          {
+            "texte": "Tu as perdu quelque chose ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "qui-cherche-truffe", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 10 } }
+              ]
+            }
+          },
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "trouvailles-d-ella" }] },
+          {
+            "texte": "Tu as une piste pour moi ?",
+            "condition": { "type": "non", "condition": { "type": "quete", "quete": "qui-cherche-truffe", "etat": "jamais" } },
+            "vers": "bavardage-1"
+          },
+          { "texte": "Tu creuses depuis longtemps ?", "vers": "bavardage-2" },
+          { "texte": "(Regarder où tu mets les pieds.)" }
+        ]
       }
     ]
   },

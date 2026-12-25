@@ -211,6 +211,18 @@
       "accueil": "(Il dort sur la balance. Le pain d'une livre en pèse six. Personne n'ose rien dire.)",
       "adieu": "(Payer six livres de pain.)"
     },
+    "ella-trouve": {
+      "nom": "Ella Trouvé", "titre": "cherche ses clés", "carte": "descente", "dessin": "bouchevalier f",
+      "tenue": ["chapeau plume #C98A3C #5E7F4A", "veste bouton #7A5230 #E6C79A", "sacoche #8A5A30 #D9B36A", "bottes #5A3A22 #8A6A40", "pelle #9A968E #8A5A2C"],
+      "vend": ["boutique trouvailles-d-ella"],
+      "accueil": "(Une pelletée de terre. Une autre. Puis un chapeau.) Tu n'aurais pas vu mes clés ? … Tant pis. Tu veux une louche ? J'en ai trouvé quatre.",
+      "libere": "Le Moineau ? Je l'avais trouvé en mai, avec son nid. Je cherchais un peigne. Personne ne m'a demandé.",
+      "bavardages": [
+        ["Tu as une piste pour moi ? {si non quete qui-cherche-truffe jamais}", ["(Elle retourne une poche : un os, trois cartes, une fourchette.) Des petites et des grandes ! Au bout, c'est toujours une malle. Et elle a toujours faim.", "> Montre-moi ça. {ouvrir chasse}", "> Mes mollets ont dit non."]],
+        ["Tu creuses depuis longtemps ?", "Depuis ce matin. J'ai trouvé onze chaussures, et un escalier. On me dit qu'il était déjà là. Ça compte quand même."]
+      ],
+      "adieu": "(Regarder où tu mets les pieds.)"
+    },
     "parasol-idaire": {
       "nom": "Parasol-idaire", "titre": "a toujours de la place", "carte": "place", "dessin": "parasol-idaire",
       "accueil": "(Il se penche. L'ombre te tombe dessus, toute fraîche.) Mets-toi là. Non, garde ton sac. On se serre, voilà tout.",
@@ -534,6 +546,39 @@
         "> Avec des noix."
       ],
       "gagne": { "titre": "Destinataire", "objets": ["tarte-que-jamais x10"] }
+    },
+    {
+      "titre": "Qui cherche truffe", "donneur": "ella-trouve", "niveau": 13,
+      "resume": "Ella Trouvé trouve tout, sauf ce qu'elle cherche. Suis une piste à sa place, d'un décor à l'autre, jusqu'à une malle pleine de Tresses d'or. Et de dents.",
+      "offre": [
+        "> Tu as perdu quelque chose ?",
+        "Mes clés ! (Elle ressort avec une chaussure.) Raté. Je trouve tout, sauf ce que je cherche. Ce matin, j'ai trouvé une Tresse d'or. Et une morsure.",
+        "> Une morsure ?",
+        "La Tresse était dans une malle. Les Enseignes ramassent tout ce qui brille, ça l'avale, et elles l'enterrent. Il y a des traces, d'un décor à l'autre. Au bout, il y a des dents.",
+        "> Je veux bien une piste. {ouvrir chasse}",
+        "> Cherchons plutôt tes clés."
+      ],
+      "tot": "Pas encore. Il faut de bons mollets, et les tiens sont tout neufs. Reviens quand ils auront servi.",
+      "encours": "Va tout droit, ouvre l'œil, et ne cherche pas trop fort. C'est mon secret : dès que je cherche vraiment, je trouve une chaussure.",
+      "etapes": [
+        {
+          "faire": "chasse",
+          "texte": "Demander une piste à Ella Trouvé. Aller tout droit du côté qu'elle dit, reconnaître le décor, le fouiller, et recommencer. Au bout, une malle. Au bout de la malle, des dents."
+        },
+        {
+          "faire": "parler ella-trouve",
+          "texte": "Retourner à la Bonne Descente, montrer la Tresse d'or à Ella Trouvé, et recompter ses doigts avec elle.",
+          "dit": [
+            "Montre tes mains ! (Elle compte. Elle recompte.) Dix. (Elle est un peu déçue.) Moi, la première, elle m'a gardé un gant. J'en ai trouvé un autre. Pas le même.",
+            "> J'ai une Tresse d'or !",
+            "Et elle brille ! Garde-la bien. J'ai un étal, avec tout ce que je ne cherchais pas : c'est tout neuf, ça sert, et ça se paie en Tresses.",
+            "> Et tes clés ?",
+            "(Elle fouille sa poche. Il en sort une clé.) … Oh. (Elle la regarde longtemps.) Celle-là, elle ouvre les malles. Bon. Tiens, une Tresse de plus, pour la morsure.",
+            "> (Regarder dans l'autre poche.)"
+          ]
+        }
+      ],
+      "gagne": { "objets": ["tresse-d-or"] }
     }
   ],
   "passages": ["quai four-banal quai : Le Four banal du quai", "place four-banal place : Le Four banal de la place"],

@@ -1,12 +1,16 @@
 // Charger une sauvegarde, quelle qu'elle soit : saine (rien ne change), ancienne, incomplète, coupée en deux, ou celle du premier prototype.
 import { MODIFICATEURS } from '../combat/modificateurs';
 import { D } from '../donnees';
+import { monde } from '../monde';
+import { traces } from '../monde/chasse';
+import { BORDS } from '../monde/graphe';
 import { JOURNEE } from '../noyau/horloge';
 import { stockage } from '../noyau/stockage';
 import { espaces } from '../noyau/textes';
+import type { Bord, Case } from '../types/commun';
 import { VERSION_SAUVEGARDE, type Artisan, type Compte, type EtatMonde, type OptionsJeu } from '../types/etat';
 import { nouveauCompte, optionsParDefaut } from './compte';
-import { BLE_MAX, BRIGADE_MAX, COMPTOIR, NIVEAU_MAX, SERVICE_DU_SOIR } from './constantes';
+import { BLE_MAX, BRIGADE_MAX, CHASSE, COMPTOIR, NIVEAU_MAX, SERVICE_DU_SOIR } from './constantes';
 import type { CompteEtendu } from './etendu';
 import { rendreLesBetes, rendreLesDons, texteRendu } from './dons';
 import { defObjet, objet, ranger } from './objets';
@@ -214,6 +218,7 @@ function mondeSur({ compte, note }: Atelier, neuf: EtatMonde): void {
   }
   nombres(table(m, 'coffresOuverts'));
   if (m.repere !== undefined && (typeof m.repere !== 'string' || !connu('carte', m.repere))) delete m.repere;
+  if (m.chasse !== undefined && !chasseSur(m.chasse, temps)) { delete m.chasse; note('La piste de ta chasse aux Tresses d\'or s\'est effacée. Il en reste d\'autres à suivre.'); }
   serviceSur(table(m, 'serviceSansFin'), temps);
   const concours = table(m, 'concours');
   nombreSur(concours, 'cote', neuf.concours.cote, 0, 10_000);
@@ -224,6 +229,24 @@ function mondeSur({ compte, note }: Atelier, neuf: EtatMonde): void {
   nombreSur(jour, 'jour', 0, 0, 366);
   if (typeof jour.faite !== 'boolean') jour.faite = false;
   if (m.moineau !== undefined && (!estObjet(m.moineau) || lisible(m.moineau.progression) === null || lisible(m.moineau.semaine) === null)) delete m.moineau;
+}
+/** Une piste n'est bonne que si son décor est toujours là où elle mène. */
+function chasseSur(c: unknown, temps: number): boolean {
+  if (!estObjet(c) || lisible(c.niveau) === null) return false;
+  nombreSur(c, 'niveau', 1, 1, NIVEAU_MAX);
+  for (const cle of ['longue', 'suivie'] as const) if (typeof c[cle] !== 'boolean') c[cle] = cle === 'suivie';
+  nombreSur(c, 'trouves', 0, 0, CHASSE.indices[1]);
+  textes(c, 'faits');
+  const { indice: i, malle: m } = c;
+  if (estObjet(m) && connu('carte', m.carte) && Array.isArray(m.case)) {
+    const k = monde.carte(m.carte as string), [x, y] = m.case.map(v => lisible(v) ?? 0) as Case;
+    delete c.indice;
+    m.case = monde.caseLibre(k, [x, y]) ?? k.depart;
+    nombreSur(m, 'depuis', temps, 0, temps, false);
+    return true;
+  }
+  delete c.malle;
+  return estObjet(i) && connu('carte', i.depuis) && connu('carte', i.carte) && BORDS.includes(i.bord as Bord) && typeof i.decor === 'string' && traces(monde.carte(i.carte as string), Infinity).has(i.decor);
 }
 const estEquipe = (l: unknown): boolean => Array.isArray(l) && l.every(a => estObjet(a) && typeof a.nom === 'string' && typeof a.classe === 'string' && lisible(a.niveau) !== null);
 /** Le Service sans fin : les mêmes règles peuvent revenir, une de chaque sorte par étage déjà fait. */

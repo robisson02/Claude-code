@@ -10,6 +10,7 @@ import { adaptationBoss, courbe } from '../combat/monstres';
 import { creerAlea } from '../noyau/alea';
 import { D, contenuCourant } from '../donnees';
 import { systeme } from '../systeme';
+import { CHASSE } from '../systeme/constantes';
 import { type Noeud, noeud } from './graphe';
 
 export const VIE = {
@@ -136,7 +137,19 @@ function rareDansLaZone(compte: Compte, z: ZoneDef): boolean {
   return z.cartes.some(c => compte.monde.groupes[c.id]?.some(g => g.rare && g.revient === undefined));
 }
 
-export function groupesDe(compte: Compte, carte: CarteJouable): EtatGroupe[] {
+/** Les groupes d'une carte, et la malle si une chasse y finit. */
+export const groupesDe = (compte: Compte, carte: CarteJouable): EtatGroupe[] => [...duPays(compte, carte), ...malleDe(compte, carte)];
+
+/** Au bout d'une chasse aux Tresses d'or : la malle, seule devant un artisan seul, sinon bien entourée. Recomposée à chaque appel, jamais gardée avec les autres. */
+function malleDe(compte: Compte, carte: CarteJouable): EtatGroupe[] {
+  const c = compte.monde.chasse, m = c?.malle;
+  if (!c || m?.carte !== carte.id || !D.existe('monstre', CHASSE.malle)) return [];
+  const brigade = tailleBrigade(compte), alea = creerAlea(`malle/${carte.id}/${Math.floor(m.depuis)}`), amis = brigade > 1 ? composer(alea, noeud(carte.id).zone, c.niveau, brigade, true).slice(1) : [];
+  const membres = [D.monstre(CHASSE.malle), ...amis].map((x, k) => ({ monstre: x.id, niveau: borne(c.niveau + (k ? alea.entier(-1, 1) : 1), ...x.niveaux) }));
+  return [{ uid: `${CHASSE.place}.${Math.floor(m.depuis)}.${brigade}`, membres, case: [m.case[0], m.case[1]], depuis: compte.monde.temps, rare: true }];
+}
+
+function duPays(compte: Compte, carte: CarteJouable): EtatGroupe[] {
   const n = noeud(carte.id), { def, zone } = n, { monde } = compte, temps = monde.temps;
   if (def.role === 'salle' || def.role === 'boss') return groupeDeSalle(compte, carte);
   const [min, max] = def.groupes?.nombre ?? VIE.nombre[def.role], places = carte.groupes;

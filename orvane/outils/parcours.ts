@@ -8,6 +8,8 @@ import { pathToFileURL } from 'node:url';
 import { chargerDisque } from './charge-disque';
 import { systeme } from '../src/systeme';
 import { gagnerXpMetier } from '../src/systeme/metiers';
+import { CHASSE } from '../src/systeme/constantes';
+import { quiMeneA } from '../src/systeme/quetes';
 import { classeDeQuete } from '../src/systeme/sorts';
 import { monde } from '../src/monde';
 import { combat, courbe } from '../src/combat';
@@ -210,6 +212,24 @@ export class Joueur {
     return fait() ? null : 'le duel gagné ne compte pas';
   }
 
+  /** Une chasse aux Tresses d'or : une piste demandée de vive voix, chaque décor fouillé, puis la malle. */
+  private pister(fait: () => boolean): string | null {
+    for (let k = 0; k < 6 && !fait(); k++) {
+      const qui = quiMeneA('ouvrir:chasse')[0], refus = !qui ? 'personne ne donne de piste' : systeme.chasse(this.compte) ? null
+        : this.converser(qui, (_, effets) => effets.some(x => x.type === 'ouvrir' && x.panneau === 'chasse')) ?? (r => (r.ok ? null : r.raison ?? 'pas de piste'))(systeme.commencerChasse(this.compte, false));
+      if (refus) return refus;
+      for (let c = systeme.chasse(this.compte); c?.indice; c = systeme.chasse(this.compte)) {
+        const x = this.aller(c.indice.carte) ?? (r => (r.ok ? null : r.raison ?? 'fouille refusée'))(systeme.fouiller(this.compte, this.a, c.indice.decor));
+        if (x) return x;
+      }
+      const m = systeme.chasse(this.compte)?.malle, g = m && monde.groupes(this.compte, m.carte).find(x => x.membres[0]!.monstre === CHASSE.malle), loin = m ? this.aller(m.carte) : null;
+      if (!m || !g) return 'aucune malle au bout de la piste';
+      if (loin) return loin;
+      this.gagner(g.membres.map((x, i) => combat.instancierMonstre(D.monstre(x.monstre), x.niveau, `${x.monstre}-${i}`)), { carteId: m.carte, groupe: g.uid, arrivage: 0, bonusCommande: {} });
+    }
+    return fait() ? null : 'la malle ouverte ne compte pas';
+  }
+
   // --- Trouver un objet ------------------------------------------------------------------------------------------------------------------------------------
 
   private readonly metiers = new Map<string, number>();
@@ -349,6 +369,7 @@ export class Joueur {
       case 'commande': { const r = this.chasser(m => D.existe('monstre', m) && (!q.zone || D.zone(q.zone).monstres.includes(m)), fait, 40, o.commande ?? 'fait-minute'); return typeof r === 'number' ? null : r; }
       case 'ville': return this.ville(o.geste, fait);
       case 'duel': return this.duel(o.pnj, fait);
+      case 'chasse': return this.pister(fait);
       case 'geste': { const r = this.chasser(() => true, fait, 80); if (typeof r === 'string') return r; if (r > COMBATS_SUPPORTABLES) this.corvee(`${r} combats pour faire ${o.n} fois le geste du métier`); return null; }
     }
   }

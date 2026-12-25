@@ -39,6 +39,7 @@ function boutiques(x: Contexte): void {
   const { c, r } = x;
   for (const e of c.boutiques.values()) if (e.sain) {
     if (!e.def.articles.length) r.avertir('obtention', champ(e.lieu, 'articles'), 'la boutique est vide', 'Mets-y des pains, des clés, des outils simples.');
+    if (e.def.monnaie) ref(x, c.objets, e.def.monnaie, champ(e.lieu, 'monnaie'), 'la monnaie');
     const vus = new Set<string>();
     e.def.articles.forEach((a, i) => {
       const l = champ(e.lieu, `articles[${i}]`), q = ref(x, c.objets, a.objet, l, 'l\'article');
@@ -236,6 +237,11 @@ function objectif(x: Contexte, o: Obtention, e: Entree<QueteDef>, b: ObjectifDef
       if (b.n > GESTES_MAX) r.avertir('quete', l, `${b.n} gestes à faire`, `Au-delà de ${GESTES_MAX}, c'est une corvée.`);
       return;
     }
+    case 'chasse': {
+      if (![...c.dialogues.values()].some(d => d.sain && d.def.noeuds.some(k => k.reponses.some(q => q.actions?.some(a => a.type === 'ouvrir' && a.panneau === 'chasse'))))) impossible('personne ne donne de piste', 'Une réponse de dialogue doit ouvrir le panneau : {ouvrir chasse}.');
+      if (b.n > 2) r.avertir('quete', l, `${b.n} chasses à finir`, 'Une chasse demande une bonne marche : une suffit, deux au plus.');
+      return;
+    }
     default:
   }
 }
@@ -272,7 +278,8 @@ function recompenses(x: Contexte, e: Entree<QueteDef>): void {
 /** Les compteurs que tient src/systeme : un nom qui n'y est pas ne monterait jamais. */
 export const COMPTEURS = ['combats', 'victoires', 'defaites', 'monstres-vaincus', 'monstres-rares', 'groupes-vaincus', 'boss-vaincus', 'donjons-finis', 'donjons-du-soir', 'defis', 'recoltes', 'fabrications',
   'assaisonnements', 'assaisonnements-reussis', 'cartes-visitees', 'pnj-rencontres', 'fours-allumes', 'voyages', 'commandes-reussies', 'commandes-du-jour', 'quetes-faites', 'ventes', 'achats', 'ble-gagne',
-  'secrets', 'service-etages', 'service-etage', 'concours-matchs', 'concours-victoires', 'concours-cote', 'artisans-crees', 'duels-gagnes', 'repas-donnes', 'betes-grandies', 'curiosites'] as const;
+  'secrets', 'service-etages', 'service-etage', 'concours-matchs', 'concours-victoires', 'concours-cote', 'artisans-crees', 'duels-gagnes', 'repas-donnes', 'betes-grandies', 'curiosites',
+  'indices', 'chasses', 'chasses-longues'] as const;
 
 /** Un compteur connu, et un nombre qu'on peut atteindre. */
 function compteur(x: Contexte): (nom: string, n: number, l: Lieu) => void {

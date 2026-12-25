@@ -26,6 +26,8 @@ export function nombreCourt(n: number): string {
 }
 
 export const pluriel = (n: number, singulier: string, plur = singulier + 's') => `${nombre(n)} ${Math.abs(n) > 1 ? plur : singulier}`;
+/** Une somme : « 40 Blé », ou dans la monnaie d'un marchand « 3 Tresses d'or » (le premier mot prend le pluriel). */
+export const somme = (n: number, monnaie?: string): string => (monnaie ? pluriel(n, monnaie, monnaie.replace(/^\S*[^\ssxz](?=\s|$)/, m => `${m}s`)) : `${nombre(n)} Blé`);
 
 /** On dit « Mère Fournil », mais « le Professeur Couenne ». */
 const avecArticle = (nom: string): string => (/^(Professeur|Docteur|Capitaine) /.test(nom) ? 'Le ' + nom : nom);

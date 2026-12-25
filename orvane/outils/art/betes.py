@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Les bêtes de l'Éleveur (docs/elevage.json) : chacune naît d'une bête déjà peinte, reprise à ses couleurs à elle.
+"""Les bêtes de l'Éleveur (docs/elevage.json) et d'Ella Trouvé (docs/chasse.json) : chacune naît d'une bête déjà peinte, reprise à ses couleurs à elle.
 
     betes.py [bête…]      écrit art/images/betes/<id>.png ; puis plan_atlas.py et atlas.py mascottes montures
 """
@@ -73,6 +73,16 @@ BETES = {
     "escargot-de-bourgogne": ("escarmagot", [{"rond": (.655, .4, .355, .415), "s": (-.1, 1.1), "sauf": {"h": (28, 45), "s": (.66, 1.1)}, "vers": ["#26060E", "#5E1424", "#96324A", "#C87A7E", "#F0CCC0"], "lum": (.05, .8)}]),
     "elephant-de-porcelaine": ("elephondant", [{"h": (330, 400), "s": (.1, 1.1), "vers": ["#1F3F86", "#7E9ED4", "#D3E0F2", "#F6F9FD", "#FFFFFF"], "lum": (.04, .5)}]),
     "cygnature": ("cygne-exterieur-de-richesse", [{"h": (35, 62), "s": (.15, 1.1), "sauf": {"zone": (-.1, -.1, .4, .115)}, "vers": ["#08080E", "#1E1C28", "#36324A", "#5E5876", "#A49CBC"], "lum": (.1, 1.05)}]),
+    # Les deux bêtes d'Ella Trouvé (docs/chasse.json)
+    "fin-limonier": ("chien-de-garde-manger", [
+        {"h": (10, 38), "s": (.5, 1.1), "sauf": {"zone": (.435, .05, .83, .43)}, "vers": ["#4E3A04", "#A8800C", "#E6C01C", "#FBE652", "#FFF8B4"], "lum": (.05, .56)},
+        {"zone": (.46, .14, .64, .4), "s": (.45, 1.1), "sauf": {"h": (26, 45), "v": (-.1, .55)}, "vers": ["#4A4204", "#B8A80E", "#F0E02E", "#FFF68A"], "lum": (.04, .5)},
+        {"zone": (.64, .14, .8, .4), "s": (.3, 1.1), "sauf": {"h": (26, 45), "v": (-.1, .5)}, "vers": ["#1E3A06", "#4E8212", "#9AC82E", "#E0F28A"], "lum": (.02, .4)},
+    ], [(.115, .125, .035, .04), (.245, .125, .04, .045), (.135, .19, .055, .045), (.155, .33, .06, .1), (.21, .28, .07, .06)]),
+    "groin-de-folie": ("sanglier-chantilly", [
+        {"s": (-.1, .42), "v": (.28, 1.1), "sauf": {"zone": (.02, .82, .2, .9)}, "vers": ["#0B0504", "#1D110D", "#33211A", "#4C3429", "#8A6A54"], "lum": (.25, 1.04)},
+        {"zone": (.16, -.05, 1.05, .56), "v": (-.1, .45), "s": (.35, 1.1), "sauf": {"zone": (.1, .44, .42, .6)}, "vers": ["#6E4408", "#B87C18", "#E8B33A", "#FCE08A"], "lum": (.02, .34)},
+    ], [(.335, .553, .05, .032), (.152, .553, .03, .03)]),
 }
 
 

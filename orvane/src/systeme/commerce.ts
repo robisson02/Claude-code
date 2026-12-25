@@ -1,7 +1,7 @@
 // Les boutiques des marchands et le garde-manger partagé par les artisans du compte.
 import { contenuCourant } from '../donnees';
 import { horloge } from '../noyau/horloge';
-import { nombre } from '../noyau/textes';
+import { nombre, somme } from '../noyau/textes';
 import type { Resultat } from '../types/api';
 import type { BoutiqueDef, ObjetDef } from '../types/contenu';
 import type { Artisan, Compte, InstanceObjet } from '../types/etat';
@@ -10,7 +10,7 @@ import { expliquer } from './conditions';
 import { RACHAT } from './constantes';
 import { recevoir, signalerPour } from './evenements';
 import { voletsBaisses } from './implantation';
-import { creerObjets, defObjet, mettreAuSac, prixObjet, ranger, sortir } from './objets';
+import { compter, consommer, creerObjets, defObjet, mettreAuSac, prixObjet, ranger, sortir } from './objets';
 import { QUANTITE_INVALIDE, compteCourant, entier, quantite, refus } from './outils';
 import { changement, grouper } from './signaux';
 
@@ -34,7 +34,9 @@ export function ajouterDuJour(compte: Compte, cle: string, n: number): void {
 
 export interface Article { objet: ObjetDef; prix: number; stock: number | null; possible: boolean; raison?: string }
 const cleStock = (boutique: string, ref: string): string => `stock:${boutique}:${ref}`;
-const PAS_ASSEZ = (cout: number, ble: number): string => `Il faut ${nombre(cout)} Blé, tu en as ${nombre(ble)}.`;
+/** Ce que l'on a pour payer ici : du Blé, ou l'objet qui sert de monnaie à ce marchand. */
+const enPoche = (b: BoutiqueDef, artisan: Artisan): number => (b.monnaie ? compter(artisan, b.monnaie) : artisan.ble);
+const PAS_ASSEZ = (b: BoutiqueDef, cout: number, a: number): string => `Il faut ${somme(cout, b.monnaie && defObjet(b.monnaie)?.nom)}, tu en as ${nombre(a)}.`;
 
 function etal(b: BoutiqueDef, compte: Compte | null, artisan: Artisan | null): Article[] {
   const volets = compte && artisan ? voletsBaisses(compte, artisan, b.id) : null;
@@ -43,15 +45,15 @@ function etal(b: BoutiqueDef, compte: Compte | null, artisan: Artisan | null): A
     if (!def || !prix) return [];
     const stock = a.stock ? Math.max(0, a.stock - (compte ? duJour(compte, cleStock(b.id, a.objet)) : 0)) : null;
     const raison = volets ?? (compte && artisan ? expliquer(a.condition, compte, artisan) : null) ?? (stock === 0 ? 'Tout est vendu. Le marchand en aura d\'autres demain.' : null)
-      ?? (artisan && artisan.ble < prix ? PAS_ASSEZ(prix, artisan.ble) : null);
+      ?? (artisan && enPoche(b, artisan) < prix ? PAS_ASSEZ(b, prix, enPoche(b, artisan)) : null);
     return [{ objet: def, prix, stock, possible: !raison, ...(raison ? { raison: refus(raison).raison } : {}) }];
   });
 }
 /** L'étal d'un marchand, vu par l'artisan qui mène. Une boutique inconnue est fermée, sans erreur. */
-export function boutique(id: string): { nom: string; articles: Article[]; rachete: string[] | 'tout' } {
-  const b = contenuCourant().boutiques.get(id), compte = compteCourant();
+export function boutique(id: string): { nom: string; articles: Article[]; rachete: string[] | 'tout'; /** Ce qui paie ici, à la place du Blé. */ monnaie?: ObjetDef } {
+  const b = contenuCourant().boutiques.get(id), compte = compteCourant(), monnaie = b?.monnaie ? defObjet(b.monnaie) : null;
   if (!b) return { nom: 'Boutique fermée', articles: [], rachete: [] };
-  return { nom: b.nom, articles: etal(b, compte, compte?.artisans.length ? artisanActif(compte) : null), rachete: b.rachete === 'tout' ? 'tout' : [...b.rachete] };
+  return { nom: b.nom, articles: etal(b, compte, compte?.artisans.length ? artisanActif(compte) : null), rachete: b.rachete === 'tout' ? 'tout' : [...b.rachete], ...(monnaie ? { monnaie } : {}) };
 }
 
 export function acheter(compte: Compte, artisan: Artisan, id: string, ref: string, n: number): Resultat {
@@ -64,9 +66,9 @@ export function acheter(compte: Compte, artisan: Artisan, id: string, ref: strin
   if (non) return refus(non);
   if (a.stock !== null && a.stock < combien) return refus(a.stock ? `Il n'en reste que ${a.stock} aujourd'hui.` : a.raison!);
   const cout = a.prix * combien;
-  if (artisan.ble < cout) return refus(PAS_ASSEZ(cout, artisan.ble));
+  if (enPoche(b, artisan) < cout) return refus(PAS_ASSEZ(b, cout, enPoche(b, artisan)));
   return grouper('achat', () => {
-    artisan.ble -= cout;
+    if (b.monnaie) consommer(artisan, b.monnaie, cout); else artisan.ble -= cout;
     if (a.stock !== null) ajouterDuJour(compte, cleStock(id, ref), combien);
     recevoir(compte, artisan, creerObjets(ref, combien));
     changement('achat', artisan);

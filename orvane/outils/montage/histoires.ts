@@ -95,7 +95,7 @@ const agir = (r: Reponse, ...actions: ActionDialogue[]): void => { r.actions = [
 // Objectifs
 // ---------------------------------------------------------------------------------------------------------------------
 
-const OBJECTIFS = 'duel ; geste x4 (quêtes de métier) ; parler pnj ; rapporter objet x3 a pnj ; tuer monstre x4 ; famille insecte x5 ; groupes x3 ; boss ; donjon ; visiter carte ; recolter point x3 ; fabriquer objet ; equiper objet ; voyager moyen ; niveau 36 ; commande id ; vendre x2 ; acheter x2 ; livrer ; concours';
+const OBJECTIFS = 'duel ; geste x4 (quêtes de métier) ; chasse ; parler pnj ; rapporter objet x3 a pnj ; tuer monstre x4 ; famille insecte x5 ; groupes x3 ; boss ; donjon ; visiter carte ; recolter point x3 ; fabriquer objet ; equiper objet ; voyager moyen ; niveau 36 ; commande id ; vendre x2 ; acheter x2 ; livrer ; concours';
 interface Objectif { def: ObjectifDef; pnj?: string; phrase: string }
 
 function lireObjectif(a: Atelier, brut: string, donneur: string, champ: string, classe?: ClasseId): Objectif | null {
@@ -106,6 +106,7 @@ function lireObjectif(a: Atelier, brut: string, donneur: string, champ: string, 
   if (q && ['parler', 'duel', 'boss', 'donjon', 'visiter', 'equiper', 'niveau'].includes(verbe)) a.carnet.faute(champ, `« ${verbe} » ne se compte pas : « ${brut} »`, 'Retire la quantité.');
   if (verbe === 'parler' && reste) { const id = idPnj(a, suite, champ); return { def: { type: 'parler', pnj: id }, pnj: id, phrase: `Parle ${versNom(nomPnj(id))}.` }; }
   if (verbe === 'duel') { const id = reste ? idPnj(a, suite, champ) : donneur; return { def: { type: 'duel', pnj: id }, pnj: id, phrase: `Gagne le duel contre ${dansLaPhrase(nomPnj(id))}.` }; }
+  if (verbe === 'chasse' && !reste) return { def: { type: 'chasse', n }, phrase: `Va au bout ${n > 1 ? `de ${n} chasses` : 'd\'une chasse'} aux Tresses d'or.` };
   if (verbe === 'geste' && !reste) {
     if (!classe) a.carnet.faute(champ, 'le geste d\'un métier, dans une quête ouverte à tout le monde', 'Réservé aux fiches de métier (docs/classes/).');
     const g = a.communs.classes?.find(c => c.id === classe)?.mecanique.geste ?? 'Faire le geste de ton métier en combat';

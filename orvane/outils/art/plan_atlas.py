@@ -62,9 +62,9 @@ for f in glob.glob(os.path.join(RACINE, "art", "listes", "*.json")):
 
 
 def compagnons(castings):
-    """Les 27 compagnons des pays et les 17 bêtes de l'Éleveur (betes.py), à la taille où l'on les voit au pied (ou sous la selle) d'un artisan : src/rendu/montures.ts."""
+    """Les 27 compagnons des pays, les 17 bêtes de l'Éleveur et les 2 d'Ella Trouvé (betes.py), à la taille où l'on les voit au pied (ou sous la selle) d'un artisan : src/rendu/montures.ts."""
     plan = {n: {"max": 2048, "qualite": 86, "images": []} for n in ("mascottes", "montures", "elevage", "elevage-montures")}
-    for b in json.load(open(os.path.join(RACINE, "docs", "elevage.json"), encoding="utf-8"))["betes"]:
+    for b in (x for f in ("elevage", "chasse") for x in json.load(open(os.path.join(RACINE, "docs", f + ".json"), encoding="utf-8"))["betes"]):
         n = slug(b["nom"]); plan["elevage-montures" if b["genre"] == "monture" else "elevage"]["images"].append({"nom": f"k:{n}", "source": f"betes/{n}", "haut": 330 if b["genre"] == "monture" else 150})
     for z, d in castings.items():
         k = d.get("compagnon") if z[0] != "_" else None

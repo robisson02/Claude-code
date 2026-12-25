@@ -584,7 +584,9 @@ export type ObjectifDef =
   /** Battre cette personne en duel. */
   | { type: 'duel'; pnj: string }
   /** Faire le geste de sa classe en combat (éclater une Fournée, poser un bouclier…), gagné ou perdu. */
-  | { type: 'geste'; n: number };
+  | { type: 'geste'; n: number }
+  /** Aller au bout d'une chasse aux Tresses d'or : la malle ouverte. */
+  | { type: 'chasse'; n: number };
 
 export interface QueteDef {
   id: string;
@@ -604,6 +606,8 @@ export interface QueteDef {
 export interface BoutiqueDef {
   id: string;
   nom: string;
+  /** On ne paie pas ici en Blé, mais avec cet objet. */
+  monnaie?: string;
   articles: { objet: string; prix?: number; stock?: number; condition?: Condition }[];
   /** Ce que le marchand rachète : 'tout', ou une liste de types. */
   rachete: 'tout' | ObjetDef['type'][];

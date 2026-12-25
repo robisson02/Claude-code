@@ -14,7 +14,7 @@ import { attendDeLAide } from './implantation';
 import { nomMetier } from './metiers';
 import { bleRecu, gagnerXp, xpRecue } from './niveaux';
 import { compter, consommer, creerObjets, objet } from './objets';
-import { entier, graineNeuve, refus } from './outils';
+import { compteDe, entier, graineNeuve, refus } from './outils';
 import { annoncer, changement, emettre, grouper, queteChangee } from './signaux';
 import { classeDeQuete } from './sorts';
 
@@ -84,6 +84,9 @@ export function abandonnerQuete(artisan: Artisan, id: string): Resultat {
 export function suivreQuete(artisan: Artisan, id: string | null): Resultat {
   if (id && !enCours(artisan, id)) return refus('Cette quête n\'est pas en cours.');
   if (id) artisan.queteSuivie = id; else delete artisan.queteSuivie;
+  // La boussole revient à la quête, et la piste de la chasse attendra ; sauf si c'est elle que la quête demande
+  const chasse = id && compteDe(artisan)?.monde.chasse;
+  if (chasse) chasse.suivie = !!progression(artisan, id)?.objectifs.some(o => o.def.type === 'chasse' && o.fait < o.total);
   changement('quete-suivie', artisan);
   return { ok: true };
 }
@@ -132,6 +135,7 @@ function apport(q: QueteDef, artisan: Artisan, o: ObjectifDef, e: EvenementJeu):
     case 'ville': return o.geste === 'vendre' ? Number(e.type === 'vente') : e.type === 'compteur' && e.compteur === COMPTEURS_VILLE[o.geste] ? e.n : 0;
     case 'duel': return Number(e.type === 'duel-gagne' && e.pnj === o.pnj);
     case 'geste': return e.type === 'geste' && e.classe === artisan.classe ? e.n : 0;
+    case 'chasse': return e.type === 'compteur' && e.compteur === 'chasses' ? e.n : 0;
     // Se remet en main propre (remettre), ou se lit sur l'artisan (dejaFait).
     case 'rapporter': case 'niveau': return 0;
   }
@@ -265,6 +269,7 @@ export function texteObjectif(o: ObjectifDef, q: QueteDef): string {
     case 'ville': return { vendre: 'Vendre à un marchand', acheter: 'Acheter à un marchand ou au Comptoir', livrer: 'Livrer la Commande du jour', concours: 'Jouer un match du Concours des Halles' }[o.geste];
     case 'duel': return `Battre ${dansLaPhrase(nomPnj(o.pnj))} en duel`;
     case 'geste': { const classe = classeDeQuete(q); return classe ? D.classe(classe).mecanique.geste : 'Faire le geste du métier en combat'; }
+    case 'chasse': return o.n > 1 ? 'Aller au bout de chasses aux Tresses d\'or' : 'Aller au bout d\'une chasse aux Tresses d\'or';
   }
 }
 /** Où en est une quête en cours. `complete` : tout est fait, il reste à le dire ; `derniere` : c'était la dernière étape. */
@@ -318,7 +323,7 @@ export function marqueurPnj(compte: Compte, artisan: Artisan, pnj: string): 'a-r
     if (def.type === 'rapporter') return destinataire(q, def) === pnj && fait >= total && compter(artisan, def.objet) >= def.n;
     if (fait >= total) return false;
     if (def.type === 'parler' || def.type === 'duel') return def.pnj === pnj;
-    return (def.type === 'vaincre-boss' ? quiMeneA(`combat:${def.boss}`) : def.type === 'ville' && def.geste === 'concours' ? quiMeneA('ouvrir:concours') : []).includes(pnj);
+    return (def.type === 'vaincre-boss' ? quiMeneA(`combat:${def.boss}`) : def.type === 'ville' && def.geste === 'concours' ? quiMeneA('ouvrir:concours') : def.type === 'chasse' && !compte.monde.chasse ? quiMeneA('ouvrir:chasse') : []).includes(pnj);
   }));
   return attendu || attendDeLAide(compte, pnj) ? 'etape' : quetesProposees(compte, artisan, pnj).length ? 'a-prendre' : null;
 }

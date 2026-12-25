@@ -1,5 +1,6 @@
 // D'où vient chaque objet, et à partir de quel niveau on peut l'avoir : butin, récolte, fabrication, boutique, quête, donjon, dialogue.
 // Le niveau d'un objet fabriqué est celui de sa recette ou de son ingrédient le plus tardif : on cherche le point fixe.
+import { CHASSE } from '../../src/systeme/constantes';
 import { BLE } from '../courbes';
 import { champ, niveauDeZone, type Contexte } from './contenu';
 import { niveauDeCondition } from './conditions';
@@ -70,6 +71,10 @@ export function calculerObtention(x: Contexte): Obtention {
     const e = c.boutiques.get(b), n = boutiques.get(b);
     if (e?.sain && n !== undefined) for (const a of e.def.articles) ajouter(a.objet, Math.max(n, niveauDeCondition(x, a.condition)), dit);
   };
+  // Les Tresses d'or sortent de la malle, au bout d'une chasse : dès qu'une personne donne des pistes.
+  for (const d of c.dialogues.values()) if (d.sain && parle.has(d.id) && c.objets.has(CHASSE.monnaie) && d.def.noeuds.some(n => n.reponses.some(q => q.actions?.some(a => a.type === 'ouvrir' && a.panneau === 'chasse')))) {
+    ajouter(CHASSE.monnaie, parle.get(d.id)!, 'la Malle-Honnête'); voir(CHASSE.malle, parle.get(d.id)!);
+  }
   for (const b of c.boutiques.values()) if (b.sain) vend(b.id, `la boutique « ${b.def.nom} »`);
 
   for (const m of [...c.monstres.values(), ...c.boss.values()]) if (m.sain) {
@@ -168,6 +173,8 @@ export function verifierObtention(x: Contexte, o: Obtention): void {
     const e = c.objets.get(a.objet);
     if (!e?.sain) return;
     const p = a.prix ?? e.def.prix, l = champ(b.lieu, `articles[${i}]`);
+    // Payé en Tresses d'or : son prix ne se compare pas à du Blé
+    if (b.def.monnaie) return;
     if (!p) r.faute('prix', l, `« ${e.def.nom} » est vendu 0 Blé`, 'Donne-lui un prix.');
     else if (p < e.def.prix * 0.25) r.faute('prix', l, `« ${e.def.nom} » coûte ${p} Blé ici, et se revend ${Math.round(e.def.prix * 0.23)}`, `Vends-le au moins ${Math.ceil(e.def.prix * 0.5)}.`);
     achat.set(a.objet, Math.min(achat.get(a.objet) ?? Infinity, p));

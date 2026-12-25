@@ -237,6 +237,30 @@
     "recompenses": { "xp": 52150, "ble": 1200, "objets": [{ "objet": "tarte-que-jamais", "n": 10 }], "titre": "Destinataire" }
   },
   {
+    "id": "qui-cherche-truffe",
+    "nom": "Qui cherche truffe",
+    "type": "secondaire",
+    "zone": "grand-etal",
+    "niveau": 13,
+    "donneur": "ella-trouve",
+    "prealables": [],
+    "resume": "Ella Trouvé trouve tout, sauf ce qu'elle cherche. Suis une piste à sa place, d'un décor à l'autre, jusqu'à une malle pleine de Tresses d'or. Et de dents.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Demander une piste à Ella Trouvé. Aller tout droit du côté qu'elle dit, reconnaître le décor, le fouiller, et recommencer. Au bout, une malle. Au bout de la malle, des dents.",
+        "objectifs": [{ "type": "chasse", "n": 1 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Retourner à la Bonne Descente, montrer la Tresse d'or à Ella Trouvé, et recompter ses doigts avec elle.",
+        "objectifs": [{ "type": "parler", "pnj": "ella-trouve" }],
+        "dialogue": "qui-cherche-truffe.e2"
+      }
+    ],
+    "recompenses": { "xp": 605, "ble": 36, "objets": [{ "objet": "tresse-d-or", "n": 1 }] }
+  },
+  {
     "id": "au-saut-du-lit",
     "nom": "Au saut du lit",
     "type": "classe",

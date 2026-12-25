@@ -1,7 +1,7 @@
 // Un étal : des articles à acheter, chez un marchand ou au Comptoir. On touche, on règle la quantité, on paie.
 import { systeme } from '../../../systeme';
 import { jeu } from '../../../noyau/jeu';
-import { nombre } from '../../../noyau/textes';
+import { nombre, somme } from '../../../noyau/textes';
 import type { Resultat } from '../../../types/api';
 import type { ObjetDef } from '../../../types/contenu';
 import type { Artisan } from '../../../types/etat';
@@ -24,18 +24,18 @@ const LONG = 12, LOT_MAX = 999;
 const SORTES: [string, string][] = [['consommable', 'À manger'], ['equipement', 'Équipement'], ['epice', 'Épices'], ['ressource', 'Ressources'], ['cle', 'Clés'], ['divers', 'Divers']];
 const ORDRES: Record<Ordre, string> = { etal: 'Étal', niveau: 'Niveau', prix: 'Prix', nom: 'Nom' };
 
-interface Options { genre: 'boutique' | 'comptoir'; large: boolean; acheter: (ref: string, n: number) => Resultat; contexte?: unknown; accueil: string; vide: string }
+interface Options { genre: 'boutique' | 'comptoir'; large: boolean; /** Ce qui paie ici, à la place du Blé. */ monnaie?: ObjetDef; acheter: (ref: string, n: number) => Resultat; contexte?: unknown; accueil: string; vide: string }
 
 export function etal(c: Contexte<unknown>, e: EtatEtal, articles: readonly Article[], o: Options): void {
   const a = jeu.artisan, sortes = SORTES.filter(([id]) => articles.some(x => x.def.type === id)), hote = h('div'), cote = h('section.etal-choix', { 'aria-label': 'En main' });
-  const pris = () => articles.find(x => x.def.id === e.article);
+  const pris = () => articles.find(x => x.def.id === e.article), { monnaie } = o, avoir = monnaie ? systeme.compter(a, monnaie.id) : a.ble;
   const changer = (plus: Partial<EtatEtal>) => { Object.assign(e, { montres: 0 }, plus); c.rafraichir(); };
 
   // Toucher un article ne redessine que ce qui en parle : l'étal peut être long.
   const enMain = () => {
-    const x = pris(), max = x ? Math.max(1, Math.min(x.stock ?? LOT_MAX, Math.floor(a.ble / x.prix), LOT_MAX)) : 1, raison = !x ? undefined : x.raison ?? (a.ble < x.prix ? `Il te manque ${nombre(x.prix - a.ble)} Blé.` : undefined);
+    const x = pris(), max = x ? Math.max(1, Math.min(x.stock ?? LOT_MAX, Math.floor(avoir / x.prix), LOT_MAX)) : 1, raison = !x ? undefined : x.raison ?? (avoir < x.prix ? `Il te manque ${somme(x.prix - avoir, monnaie?.nom)}.` : undefined);
     e.n = Math.min(Math.max(1, e.n), max);
-    const texte = () => ['Acheter', aPayer(x!.prix * e.n)], payer = x ? bouton(texte(), { genre: 'principal', cle: 'acheter', desactive: !!raison, raison, clic: () => { const n = e.n; if (dire(o.acheter(x.def.id, n), `${n > 1 ? `${nombre(n)} × ` : ''}${x.def.nom} : dans ton sac.`, 'ble')) e.n = 1; } }) : null;
+    const texte = () => ['Acheter', aPayer(x!.prix * e.n, monnaie)], payer = x ? bouton(texte(), { genre: 'principal', cle: 'acheter', desactive: !!raison, raison, clic: () => { const n = e.n; if (dire(o.acheter(x.def.id, n), `${n > 1 ? `${nombre(n)} × ` : ''}${x.def.nom} : dans ton sac.`, 'ble')) e.n = 1; } }) : null;
     const agir: Enfant[] = [raison ? h('p.pied__refus', null, fr(raison)) : null, x && !raison && max > 1 ? compter(e.n, max, { cle: 'combien', poser: n => { e.n = n; }, suivre: () => retexter(payer!, texte()), redessiner: enMain }) : null, payer];
     if (o.large) {
       refaire(cote, x ? [h('h3.recette-ouverte__nom', null, fr(x.def.nom)), enteteObjet(x.def, 1, o.contexte), valeursPrevues(a, x.def), x.def.equipement ? h('p.etal-choix__note', null, 'La qualité de son jet se découvre à l’achat.') : null, h('div.recette-ouverte__pied', null, agir)] : vide(o.accueil, 'menu-boutique'));
@@ -53,12 +53,12 @@ export function etal(c: Contexte<unknown>, e: EtatEtal, articles: readonly Artic
     const vus = articles.filter(x => (e.sorte === 'tout' || x.def.type === e.sorte) && (!e.mots || cherche(`${x.def.nom} ${x.def.equipement ? NOMS_GENRES[x.def.equipement.emplacement].join(' ') : genreObjet(x.def)}`, e.mots)));
     if (e.ordre === 'nom') vus.sort(nom); else if (e.ordre === 'prix') vus.sort((x, y) => x.prix - y.prix || nom(x, y)); else if (e.ordre === 'niveau') vus.sort((x, y) => y.def.niveau - x.def.niveau || nom(x, y));
     // Ce qu'on ne peut pas encore acheter reste visible, au bout de l'étal.
-    else vus.sort((x, y) => Number(!!x.raison && a.ble >= x.prix) - Number(!!y.raison && a.ble >= y.prix));
+    else vus.sort((x, y) => Number(!!x.raison && avoir >= x.prix) - Number(!!y.raison && avoir >= y.prix));
     const grille = h('div.etal__rayons');
     remplacer(hote, vus.length ? grille : vide(articles.length ? 'Rien ne correspond. Change le filtre ou la recherche.' : o.vide, 'menu-boutique'));
-    parLots(c, grille, vus, x => article(a, x, x.def.id === e.article, () => toucher(x.def.id)), 36);
+    parLots(c, grille, vus, x => article(x, avoir, monnaie, x.def.id === e.article, () => toucher(x.def.id)), 36);
   };
-  const devant = h(`section.etal.etal--${o.genre}`, { 'aria-label': 'Articles' }, h('div.etal__auvent', { 'aria-hidden': 'true' }), h('div.etal__bourse', null, bourse(a.ble)),
+  const devant = h(`section.etal.etal--${o.genre}`, { 'aria-label': 'Articles' }, h('div.etal__auvent', { 'aria-hidden': 'true' }), h('div.etal__bourse', null, bourse(avoir, monnaie ? `Tes ${somme(2, monnaie.nom).slice(2)}` : undefined, monnaie)),
     h('div.etal__outils', null,
       sortes.length > 1 ? filtres([{ id: 'tout', texte: 'Tout' }, ...sortes.map(([id, texte]) => ({ id, texte }))], e.sorte, sorte => changer({ sorte })) : null,
       articles.length > LONG ? h('div.outils-liste', null, recherche(e.mots, t => { e.mots = t; e.montres = 0; remplir(); }, 'Chercher'), choix('Trier par', (Object.keys(ORDRES) as Ordre[]).filter(x => x !== 'etal' || o.genre === 'boutique').map(x => [x, ORDRES[x]] as const), e.ordre, ordre => changer({ ordre }), 'ordre')) : null),
@@ -68,11 +68,11 @@ export function etal(c: Contexte<unknown>, e: EtatEtal, articles: readonly Artic
   enMain();
 }
 
-function article(a: Artisan, x: Article, choisi: boolean, clic: () => void): HTMLElement {
-  const { def } = x, ferme = !!x.raison && a.ble >= x.prix, t = x.tendance ? Math.round(x.tendance() * 100) : 0;
+function article(x: Article, avoir: number, monnaie: ObjetDef | undefined, choisi: boolean, clic: () => void): HTMLElement {
+  const { def } = x, ferme = !!x.raison && avoir >= x.prix, t = x.tendance ? Math.round(x.tendance() * 100) : 0;
   return h(`button.article.q--${def.equipement?.qualite ?? 'commun'}${ferme ? '.article--ferme' : ''}`, { type: 'button', 'aria-pressed': String(choisi), data: { cle: `article-${def.id}` }, onclick: clic },
     h('span.article__image', null, iconeObjet(def, 62), h('span.case-objet__niv', { 'aria-label': `niveau ${def.niveau}` }, def.niveau)),
-    h('span.article__prix', null, prix(x.prix, { trop: a.ble < x.prix })),
+    h('span.article__prix', null, prix(x.prix, { trop: avoir < x.prix, monnaie })),
     h('strong', null, fr(def.nom)),
     x.stock !== null || t ? h('small', null, x.stock !== null ? (x.stock ? `reste ${nombre(x.stock)}` : 'épuisé') : null, t ? h(`span.tendance${t > 0 ? '.tendance--haut' : '.tendance--bas'}`, { 'aria-label': `, ${t > 0 ? 'en hausse' : 'en baisse'} de ${Math.abs(t)} % depuis hier` }, `${Math.abs(t)} %`) : null) : null);
 }

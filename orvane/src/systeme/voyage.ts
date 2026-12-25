@@ -8,6 +8,7 @@ import type { Case, Direction } from '../types/commun';
 import type { CarteDef, MoyenVoyage } from '../types/contenu';
 import type { Artisan, Compte } from '../types/etat';
 import { caracteristiques } from './caracteristiques';
+import { depasser } from './chasse';
 import { tournerComptoir } from './comptoir';
 import { brigade } from './compte';
 import { zoneDeCarte } from './conditions';
@@ -59,11 +60,12 @@ export function lieuDeRepos(compte: Compte, artisan: Artisan): string {
 /** Pose des artisans sur une carte, sans rien demander ni payer. */
 export function poser(compte: Compte, artisans: readonly Artisan[], carte: string, case_: Case = caseDArrivee(carte), regard: Direction = 'SE'): void {
   grouper('position', () => {
-    const vues = compte.monde.cartesVues, nouvelle = !vues.includes(carte), zone = zoneDeCarte(carte), pays = nouvelle && !!zone && !vues.some(c => zoneDeCarte(c) === zone);
+    const vues = compte.monde.cartesVues, avant = brigade(compte)[0]?.position.carte, nouvelle = !vues.includes(carte), zone = zoneDeCarte(carte), pays = nouvelle && !!zone && !vues.some(c => zoneDeCarte(c) === zone);
     for (const a of artisans) { a.position = { carte, case: [...case_], regard }; changement('position', a); }
     signalerPour(compte, artisans, { type: 'carte-visitee', carte });
     if (!artisans.includes(brigade(compte)[0]!)) return;
     if (compte.monde.repere === carte) { delete compte.monde.repere; changement('repere'); }
+    if (avant) depasser(compte, avant, carte);
     emettre('carte:entree', { carte, premiere: nouvelle, pays });
   });
 }

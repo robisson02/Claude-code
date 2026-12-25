@@ -123,7 +123,7 @@ export const FICHE: Forme = objet(
   { zone: texte(), sousTitre: texte(), arrivee: texte(), style: parmi(STYLES_CARTE, 'style de carte'), objets: table(/^[a-z0-9-]+$/, ouTexte(objet({}, OBJET_LIBRE)), 'objet'), pnj: table(/^[a-z0-9-]+$/, PNJ, 'PNJ') },
   {
     monstres: table(/^[a-z0-9-]+$/, MONSTRE, 'monstre'), invites: table(/^[a-z0-9-]+$/, libre, 'invité'), boss: libre, donjon: libre, panoplie: PANOPLIE, panoplieBoss: PANOPLIE, panoplieBossFinal: PANOPLIE,
-    compagnon: objet({ texte: texte() }, OBJET_LIBRE), nouveaux: liste(ouTexte(NOUVEAU)), chapitre: QUETE, secondaires: liste(QUETE, { max: 6 }), secrets: liste(SECRET, { max: 4 }),
+    compagnon: objet({ texte: texte() }, OBJET_LIBRE), nouveaux: liste(ouTexte(NOUVEAU)), chapitre: QUETE, secondaires: liste(QUETE, { max: 8 }), secrets: liste(SECRET, { max: 4 }),
     liberee: texte(), musique: texte(), flancs: texte(), meteo: nombre({ min: 0, max: 1 }), mordant: nombre({ min: 0.6, max: 2 }), parent: texte(), sbires: liste(texte()), groupes: liste(texte()), decors: table(/^[a-z0-9-]+$/, DECOR, 'décor'),
     liens: liste(texte()), passages: liste(texte()), recoltes: liste(texte()), envahies: liste(texte()), niveauxCartes: table(/^[a-z0-9.-]+$/, texte(), 'carte'), succes: table(['liberee', 'bestiaire', 'cartes', 'panoplie', 'quetes'], texte(), 'succès')
   });

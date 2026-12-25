@@ -1,0 +1,54 @@
+{
+  "monnaie": { "nom": "Tresse d'or", "niveau": 12, "couleurs": ["#E2A426", "#B23A2E"], "texte": "Une brioche tressée, dorée au jaune et cachée au fond d'une malle. On ne la mange pas. Presque pas." },
+  "malle": {
+    "id": "malle-honnete", "nom": "La Malle-Honnête", "role": "tank", "comportement": "colle", "famille": "enseigne", "element": "T", "taille": 1.45,
+    "victuailles": 1.5, "degats": 1.6, "conservation": { "T": 15, "F": -15 }, "xp": 4.2, "ble": 5.9,
+    "texte": "Les Enseignes l'ont enterrée pour garder ce qu'elle trouve. Elle garde tout, elle ne rend rien, et elle appelle ça de l'ordre.",
+    "repliques": ["C'est à moi. Depuis tout de suite.", "Vide tes poches, je tiens le compte."],
+    "sorts": [
+      "Claque le couvercle | 3 cm : degats | Il se referme d'un coup sec. Recompte tes doigts.",
+      "Vide-poches | 3 cm, 1-3, relance 2 : degats 0.7 + vole 1 cm | Tes poches étaient si lourdes. Ne la remercie pas.",
+      "Malle-entendu | 2 cm, 2-6, relance 2 : attire 4 | Tu as cru entendre « approche ». C'était bien « approche ».",
+      "Fermé à double tour | 2 cm, soi, relance 4 : bouclier 1.1 3t | Deux tours de clé. Rien n'entre, et surtout rien ne sort."
+    ],
+    "butin": [["carton-plat", 80, [2, 4]], ["jeton-de-chariot", 60, [1, 3]]]
+  },
+  "boutique": { "id": "trouvailles-d-ella", "nom": "Les trouvailles d'Ella" },
+  "panoplies": [
+    {
+      "nom": "Panoplie du Nez Creux", "niveau": 20, "couleurs": ["#C98A3C", "#5E7F4A"], "profil": { "toutes": 4, "savoirFaire": 3, "ristourne": 2, "victuailles": 3 },
+      "pieces": {
+        "toque": { "nom": "Chapeau Flair-Play", "forme": "chapeau", "ornement": "plume", "tresses": 1, "texte": "Il sent la triche à cent mètres, et la tarte aux pommes à deux cents." },
+        "medaille": { "nom": "Bous-Sole Meunière", "forme": "medaille", "couleurs": ["#E8C36A", "#3F7F9A"], "tresses": 2, "texte": "Elle montre toujours le nord. Le nord de la poêle, côté beurre." },
+        "ceinture": { "nom": "Ceinture à Trous-Vailles", "forme": "sacoche", "tresses": 1, "texte": "On y range ses trouvailles. On les retrouve ensuite un peu partout sur le chemin." },
+        "sabots": { "nom": "Bottes des Pas Perdus", "forme": "bottes", "tresses": 1, "texte": "Des pas perdus ? Pas pour tout le monde : quelqu'un les ramasse derrière toi." }
+      }
+    },
+    {
+      "nom": "Panoplie Fouille-de-Chou", "niveau": 74, "couleurs": ["#8FAE5A", "#7A5230"], "profil": { "toutes": 4, "levure": 1, "savoirFaire": 2.5, "ristourne": 2, "victuailles": 3.5 },
+      "pieces": {
+        "toque": { "nom": "Chapeau Creuse-Méninges", "forme": "chapeau", "ornement": "ruban", "tresses": 3, "texte": "On creuse, on creuse. De temps en temps, il y a une idée au fond." },
+        "tablier": { "nom": "Saharienne à Perdre", "forme": "veste", "ornement": "bouton", "tresses": 4, "texte": "Onze poches, dont dix percées. Dans la onzième, un sandwich." },
+        "medaille": { "nom": "Loupe-Garou", "forme": "broche", "couleurs": ["#D9E4EC", "#8A6A40"], "tresses": 4, "texte": "Les nuits de pleine lune, elle grossit toute seule." },
+        "bague": { "nom": "Anneau-Malie", "forme": "anneau", "couleurs": ["#B9C94A", "#6E4A86"], "tresses": 3, "texte": "Il était rond, la dernière fois. Les savants sont au courant." },
+        "ceinture": { "nom": "Ceinture Lasso-Cisse", "forme": "cordon", "couleurs": ["#B4543A", "#E6C79A"], "tresses": 3, "texte": "Un lasso de huit mètres. Il en reste trois : c'était l'heure du goûter." },
+        "sabots": { "nom": "Godillots Tout-Terroir", "forme": "bottes", "motif": "carreaux", "tresses": 3, "texte": "Boue, sable, purée : ils passent partout, et ils en gardent un peu." }
+      }
+    },
+    {
+      "nom": "Panoplie Dorée sur Tresse", "niveau": 156, "couleurs": ["#E8B33A", "#8E2F3A"], "profil": { "toutes": 4, "levure": 2, "savoirFaire": 1.5, "ristourne": 1.5, "victuailles": 4 },
+      "pieces": {
+        "toque": { "nom": "Toque Mention Tresse-Bien", "forme": "toque", "motif": "epis", "tresses": 5, "texte": "Les juges ont hésité entre « bien » et « encore une part »." },
+        "tablier": { "nom": "Tunique Panée d'Hier", "forme": "tunique", "motif": "ecailles", "tresses": 6, "texte": "On ne la lui fait pas : elle en a vu d'autres, et des plus croustillantes." },
+        "medaille": { "nom": "Collier la Tresse au Cou", "forme": "collier", "tresses": 7, "fixes": { "cm": 1 }, "texte": "Quand il faut y aller, il faut y aller. Et bien mis, en plus." },
+        "bague": { "nom": "Anneau d'Or-Dinaire", "forme": "bague", "couleurs": ["#C23A48", "#F0C24A"], "tresses": 5, "texte": "En or, d'accord. Mais tous les jours de la semaine." },
+        "ceinture": { "nom": "Ceinture de Main de Tresse", "forme": "ceinture", "motif": "broderie", "tresses": 5, "texte": "Nouée de main de maître, dénouée après chaque repas." },
+        "sabots": { "nom": "Souliers d'Or-Teils", "forme": "souliers", "ornement": "bouton", "tresses": 6, "fixes": { "pas": 1 }, "texte": "Dix petites places, toutes dorées. Le gros a la meilleure vue." }
+      }
+    }
+  ],
+  "betes": [
+    { "nom": "Fin-Limonier", "genre": "mascotte", "niveau": 48, "couleurs": ["#F2D94A", "#F7F0D8"], "profil": { "toutes": 4, "savoirFaire": 3, "ristourne": 3 }, "tresses": 7, "texte": "Il a du flair et un zeste d'acidité. Il retrouve tout, sauf la patience." },
+    { "nom": "Groin de Folie", "genre": "monture", "niveau": 104, "vitesse": 1.6, "couleurs": ["#4A2E22", "#E8B33A"], "profil": { "toutes": 3, "ristourne": 4, "victuailles": 3 }, "tresses": 12, "texte": "Il cherche la truffe au galop. Ne lui demande pas de s'arrêter à la première." }
+  ]
+}

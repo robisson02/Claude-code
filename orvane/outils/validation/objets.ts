@@ -159,6 +159,8 @@ function prixDe(x: Contexte, e: Entree<ObjetDef>): void {
   // Une pièce de métier se gagne auprès de son maître : elle n'a pas de prix, elle ne se vend pas.
   if (!o.prix && (o.equipement?.condition?.classe?.length || o.equipement?.outil?.classes?.length)) return;
   if (o.type === 'quete') { if (o.prix) x.r.avertir('prix', l, 'un objet de quête a un prix', 'Mets 0 : il ne se vend pas.'); return; }
+  // Ce qui sert de monnaie à un marchand ne s'échange pas contre du Blé.
+  if (!o.prix && [...x.c.boutiques.values()].some(b => b.sain && b.def.monnaie === o.id)) return;
   const eq = o.equipement, facteur = eq ? PRIX.equipement[eq.qualite] : o.type === 'cle' ? PRIX.cle : o.type === 'epice' ? PRIX.epice : 1;
   if (!facteur) return;
   const juste = prix(o.niveau, facteur), [bas, haut] = o.type === 'ressource' ? [0.25, 8] : eq ? [0.5, 2] : [0.3, 4], rapport = o.prix / juste;
