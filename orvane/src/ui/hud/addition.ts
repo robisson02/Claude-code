@@ -5,9 +5,10 @@ import { COMMANDES } from '../../combat';
 import type { EtatCombat } from '../../combat/types';
 import { D } from '../../donnees';
 import { jeu } from '../../noyau/jeu';
-import { nombre, pluriel } from '../../noyau/textes';
-import { iconeElement, iconeSort, iconeUi, portraitArtisan } from '../../rendu/icones';
+import { nombre, pluriel, somme as enBle } from '../../noyau/textes';
+import { iconeElement, iconeSort, iconeUi, portraitArtisan, portraitMonstre } from '../../rendu/icones';
 import { systeme } from '../../systeme';
+import { CHASSE } from '../../systeme/constantes';
 import type { ResultatFinDeCombat } from '../../types/api';
 import type { Element } from '../../types/commun';
 import type { Artisan, InstanceObjet } from '../../types/etat';
@@ -82,6 +83,13 @@ function ligneCommande(etat: EtatCombat): Enfant {
     h('span', null, h('strong', null, fr(`Commande ${k.respectee ? 'tenue' : 'ratée'} : ${d.nom}`)), h('small', null, fr(k.respectee ? `+${k.bonus} % ${quoi}` : k.raison ? `${k.raison[0]!.toUpperCase()}${k.raison.slice(1)}` : d.regle))));
 }
 
+function lignePrime({ prime }: ResultatFinDeCombat, seul: boolean): Enfant {
+  if (!prime || !D.existe('monstre', prime.monstre)) return null;
+  const tresse = prime.tresses ? D.objet(CHASSE.monnaie).nom : '';
+  return h('div.ticket__commande', { data: { tenue: 'oui' } }, h('span.ticket__monstre', null, portraitMonstre(D.monstre(prime.monstre).dessin ?? prime.monstre, 46)),
+    h('span', null, h('strong', null, 'Mise à prix : affaire réglée !'), h('small', null, fr(`${enBle(prime.ble)}${tresse ? ` et une ${tresse}` : ''} de prime${seul ? '' : ' chacun'}`))));
+}
+
 function premieresFois(ids: string[], etat: EtatCombat): Enfant {
   const l = ids.filter(id => D.existe('monstre', id));
   return l.length ? rubrique('Nouveau au bestiaire', h('div.ticket__monstres', null, l.map(id => {
@@ -114,7 +122,7 @@ export function addition(r: ResultatFinDeCombat, etat: EtatCombat): Promise<void
     r.victoire ? null : h('p.ticket__consolation', null, abandon ? 'Tu as rendu ton tablier : pas d’addition cette fois.' : 'Rien n’est perdu : tu gardes tout ce que tu avais. Reprends des forces, et reviens.',
       faible ? h('span.ticket__conseil', null, iconeElement(faible.element, 26), h('span', null, fr('Un conseil : '), h('span', { style: 'white-space:nowrap' }, faible.nom), ' craint ', h('strong', null, CRAINTES[faible.element]), '.')) : null),
     r.zoneLiberee && D.existe('zone', r.zoneLiberee) ? h('div.ticket__fete', null, h('img', { src: './ressources/ui/sceau.webp', alt: '' }), h('span', null, h('small', null, 'Zone libérée'), h('strong', null, fr(D.zone(r.zoneLiberee).nom)))) : null,
-    ligneCommande(etat),
+    ligneCommande(etat), lignePrime(r, parts.length === 1),
     r.victoire || parts.some(([, p]) => p.xp || p.objets.length) ? parts.map(([a, p]) => part(a, p, etat, parts.length === 1)) : null,
     parts.length > 1 && r.victoire ? h('ul.ticket__total', null, ligneTicket('Total de la brigade', [`+${nombre(somme('xp'))} XP`]), ligneTicket('', [`+${nombre(somme('ble'))}`, iconeUi('ui-ble', 20)])) : null,
     r.feve && D.existe('objet', r.feve) ? h('div.ticket__fete', null, caseObjet(D.objet(r.feve), { taille: 54 }), h('span', null, h('small', null, 'Tu as trouvé la fève'), h('strong', null, fr(D.objet(r.feve).nom)))) : null,

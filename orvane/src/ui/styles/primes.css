@@ -11,8 +11,7 @@
 .avis__ou { display: flex; gap: 6px; align-items: flex-start; margin: 7px 0 0; font-size: .92rem; line-height: 1.3; } .avis__ou > :first-child { flex: none; }
 .avis__prime { display: grid; justify-items: center; gap: 2px; margin: 0; } .avis__prime strong { display: flex; align-items: center; gap: 4px; font: 700 1.3rem/1 var(--titre); color: #7A2A12; }
 .avis__bouton { display: grid; }
-.avis__tampon { justify-self: center; padding: 6px 12px 5px; font: 700 1.08rem/1 var(--titre); letter-spacing: .08em; text-transform: uppercase; color: #A3261F; border: 3px solid currentcolor; border-radius: 6px; transform: rotate(-5deg); opacity: .86; }
+.avis__tampon { justify-self: center; padding: 6px 9px 5px; font: 700 .95rem/1 var(--titre); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; color: #A3261F; border: 3px solid currentcolor; border-radius: 6px; transform: rotate(-5deg); opacity: .86; }
 .avis[data-fait] .avis__portrait { filter: grayscale(.85) opacity(.7); } .avis[data-fait] .avis__texte { opacity: .72; }
 .avis[data-suivie] .avis__portrait { box-shadow: inset 0 0 0 3px #C9821E; }
 .avis__tresse { display: flex; align-items: center; gap: 10px; margin: 16px 2px 0; line-height: 1.38; }
-@media (min-width: 760px) { .avis__mur { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; } .avis { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } .avis__ou { justify-content: center; text-align: left; } }

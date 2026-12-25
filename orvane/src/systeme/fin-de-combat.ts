@@ -88,7 +88,7 @@ function regler(compte: Compte, etat: Etat, contexte: ContexteCombat, r: Resulta
   const malle = cestLaMalle(compte, contexte), avis = r.victoire ? cestUnePrime(compte, contexte) : null, prime = avis ? { ble: montant(compte, avis), tresses: tresseAuBout(compte, avis) } : null;
   for (const s of servis) r.parArtisan[s.a.id] = servir(compte, s, etat, contexte, r, { d: bossVaincu ? d : null, boss: bossVaincu, dur, malle, prime, quetes });
   if (malle && r.victoire) finirChasse(compte, malle, dire);
-  if (avis) reglerPrime(compte, avis, dire);
+  if (avis) { reglerPrime(compte, avis, dire); r.prime = { monstre: avis.monstre, ble: bleRecu(compte, prime!.ble), tresses: prime!.tresses }; }
 
   if (contexte.special === 'service-sans-fin') etageFini(compte, r.victoire, artisans, dire);
   if (contexte.special === 'concours') matchFini(compte, contexte.groupe, r.victoire, dire);

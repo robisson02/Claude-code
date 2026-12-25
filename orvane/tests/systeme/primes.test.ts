@@ -119,20 +119,23 @@ describe('la prime', () => {
     expect(systeme.primeDe(compte, avis[0]!)).toBe(prime);
     const uid = groupe(avis[0]!)!.uid, r = battre(avis[0]!);
     for (const x of [a, b]) expect(r.parArtisan[x.id]!.ble).toBeGreaterThanOrEqual(prime);
+    expect(r.prime).toEqual({ monstre: avis[0]!.monstre, ble: prime, tresses: 0 });
     expect(avis[0]!.fait).toBe(true);
     expect(monde.groupes(compte, avis[0]!.carte).some(g => g.uid === uid)).toBe(false);
     expect(systeme.avisDuGroupe(compte, avis[0]!.carte, uid)).toBeNull();
     expect(compte.compteurs.primes).toBe(1);
     expect([a, b].map(x => systeme.compter(x, 'tresse-d-or'))).toEqual([0, 0]);
-    battre(avis[1]!); battre(avis[2]!);
+    battre(avis[1]!);
+    expect(battre(avis[2]!).prime!.tresses).toBe(1);
     expect([a, b].map(x => systeme.compter(x, 'tresse-d-or'))).toEqual([1, 1]);
     expect(compte.compteurs).toMatchObject({ primes: 3, 'primes-du-jour': 1 });
   });
   it('perdu, l\'affiche reste : il attend au même endroit', () => {
     demarrer(60);
     const { avis } = systeme.collerAffiches(compte, HIER)!, ou = [...avis[0]!.case];
-    battre(avis[0]!, false);
+    const r = battre(avis[0]!, false);
     expect(avis[0]!.fait).toBeUndefined();
+    expect(r.prime).toBeUndefined();
     expect(groupe(avis[0]!)!.case).toEqual(ou);
     expect(compte.compteurs.primes).toBeUndefined();
   });

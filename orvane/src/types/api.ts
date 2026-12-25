@@ -259,6 +259,8 @@ export interface ResultatFinDeCombat {
   succes: SuccesDef[];
   zoneLiberee: string | null;
   feve: string | null;
+  /** Une affiche des Mises à prix réglée : ce que chacun a touché en plus. */
+  prime?: { monstre: string; ble: number; tresses: number };
 }
 
 export interface ModuleSysteme {
