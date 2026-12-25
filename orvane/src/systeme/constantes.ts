@@ -137,7 +137,7 @@ export const COMMANDE_DU_JOUR = { ble: 1.5, combats: 2, joursGardes: 400 };
 export const CHASSE = {
   indices: [3, 6] as const,
   tresses: [1, 3] as const,
-  /** L'XP et le Blé de la malle, en combats ordinaires : elle paie aussi la marche. */
+  /** Ce qui multiplie l'XP et le Blé de la malle et de ses gardes : elle paie aussi la marche, soit deux combats et demi en tout, ou quatre et demi. */
   gains: [1.2, 2.1] as const,
   /** Un pays un peu plus haut que soi reste permis. */
   ecart: 2,
