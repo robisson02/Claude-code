@@ -1,6 +1,7 @@
 // Charger une sauvegarde, quelle qu'elle soit : saine (rien ne change), ancienne, incomplète, coupée en deux, ou celle du premier prototype.
 import { MODIFICATEURS } from '../combat/modificateurs';
 import { D } from '../donnees';
+import { pieceDe } from '../donnees/chez-soi';
 import { monde } from '../monde';
 import { traces } from '../monde/chasse';
 import { BORDS } from '../monde/graphe';
@@ -12,7 +13,7 @@ import { VERSION_SAUVEGARDE, type Artisan, type Compte, type EtatMonde, type Opt
 import { nouveauCompte, optionsParDefaut } from './compte';
 import { BLE_MAX, BRIGADE_MAX, CHASSE, COMPTOIR, NIVEAU_MAX, SERVICE_DU_SOIR } from './constantes';
 import type { CompteEtendu } from './etendu';
-import { rendreLesBetes, rendreLesDons, texteRendu } from './dons';
+import { auGardeManger, rendreLesBetes, rendreLesDons, texteRendu } from './dons';
 import { defObjet, objet, ranger } from './objets';
 import { estObjet } from './outils';
 import { importerPrototype } from './prototype';
@@ -107,7 +108,8 @@ function reparerCompte(brut: Brut, note: (t: string) => void): Compte {
   rendreMisDeCote(at);
   for (const a of compte.artisans) relancerQuetes(compte, a);
   // Avant la version 3, seul le meneur recevait ce qu'une conversation remettait : ses équipiers restaient en plan
-  for (const a of compte.artisans) for (const r of rendreLesDons(compte, a)) note(`${a.nom} : ${texteRendu(r)}. C'est rendu.`);
+  const reserveDeQuete = auGardeManger(compte);
+  for (const a of compte.artisans) for (const r of rendreLesDons(compte, a, reserveDeQuete)) note(`${a.nom} : ${texteRendu(r)}. C'est rendu.`);
   if (ecrite < 3) for (const r of rendreLesBetes(compte)) note(`${r.artisan.nom} : « ${objet(r.objet).nom} » t'attend dans ton sac : le cadeau d'une quête, oublié en chemin.`);
   const merites = rattraperSucces(compte);
   if (merites) note(merites > 1 ? `${merites} succès déjà mérités t'attendent dans ton carnet.` : 'Un succès déjà mérité t\'attend dans ton carnet.');
@@ -220,6 +222,7 @@ function mondeSur({ compte, note }: Atelier, neuf: EtatMonde): void {
   if (m.repere !== undefined && (typeof m.repere !== 'string' || !connu('carte', m.repere))) delete m.repere;
   if (m.chasse !== undefined && !chasseSur(m.chasse, temps)) { delete m.chasse; note('La piste de ta chasse aux Tresses d\'or s\'est effacée. Il en reste d\'autres à suivre.'); }
   if (m.primes !== undefined && !primesSur(m.primes)) delete m.primes;
+  if (m.chezSoi !== undefined && (typeof m.chezSoi !== 'string' || !connu('carte', pieceDe(m.chezSoi)))) delete m.chezSoi;
   serviceSur(table(m, 'serviceSansFin'), temps);
   const concours = table(m, 'concours');
   nombreSur(concours, 'cote', neuf.concours.cote, 0, 10_000);
@@ -327,6 +330,8 @@ function donjonSur({ compte, note }: Atelier): void {
       nombreSur(en, 'difficulte', 0, 0, SERVICE_DU_SOIR.max);
       textes(en, 'artisans', id => ids.includes(id));
       if (!(en.artisans as string[]).length) en.artisans = [...compte.brigade];
+      // Le jeu s'est fermé sur l'addition du boss : la visite est finie, la brigade ressort (plus bas)
+      if (D.existe('donjon', en.donjon) && (en.salle as number) > D.donjon(en.donjon).salles.length) delete m.donjonEnCours;
     } else { delete m.donjonEnCours; note('La visite de donjon en cours n\'a pas pu être reprise.'); }
   }
   for (const a of compte.artisans) {

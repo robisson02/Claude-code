@@ -1,6 +1,7 @@
 // La route de carte en carte : par où sortir d'ici pour rejoindre un lieu, à pied, par les passages ouverts, ou par les Fours banals allumés.
 import type { EtapeRoute } from '../types/api';
 import type { Compte } from '../types/etat';
+import { estChezSoi } from '../donnees/chez-soi';
 import { systeme } from '../systeme';
 import { BORDS, graphe } from './graphe';
 import { empechement, prixVoyage } from './passages';
@@ -11,9 +12,14 @@ const POIDS_FOUR = 3;
 type Pas = Pick<EtapeRoute, 'vers' | 'bord' | 'passage' | 'four'>;
 
 function pasDepuis(compte: Compte, id: string, fours: readonly string[]): (Pas & { poids: number })[] {
-  const n = graphe().noeuds.get(id);
+  const n = graphe().noeuds.get(id), chef = systeme.brigade(compte)[0], ble = chef?.ble ?? 0;
   if (!n) return [];
-  const four = n.passages.find(p => p.moyen === 'four-banal'), ble = systeme.brigade(compte)[0]?.ble ?? 0;
+  const four = n.passages.find(p => p.moyen === 'four-banal');
+  // De l'Arrière-boutique, on ressort où l'on était, ou par le four : le prix se compte de là
+  if (chef && estChezSoi(id)) {
+    const la = systeme.carteDehors(chef);
+    return n.passages.flatMap(p => (p === four ? fours.filter(f => f !== la && prixVoyage(la, f) <= ble).map(f => ({ vers: f, passage: p.id, four: f, poids: POIDS_FOUR })) : [{ vers: la, passage: p.id, poids: 1 }]));
+  }
   return [
     ...BORDS.flatMap(bord => { const vers = n.voisines[bord]; return vers ? [{ vers, bord, poids: 1 }] : []; }),
     ...n.passages.filter(p => p !== four && p.vers !== id && empechement(p, compte) === null).map(p => ({ vers: p.vers, passage: p.id, poids: 1 })),

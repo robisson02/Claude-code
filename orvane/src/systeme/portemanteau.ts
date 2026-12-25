@@ -37,7 +37,7 @@ export function portemanteau(a: Artisan): Patere[] {
     const tenue = gardee(a, i);
     if (!tenue) return { tenue, portee: false, manque: [] };
     const { choix, manque } = retrouver(a, tenue);
-    const portee = choix.length === pieces(a.equipement).length && choix.every(c => a.equipement[c.emplacement]?.uid === c.uid) && memesPoints(a.capital, tenue.capital) && Object.entries(sorts).every(([n, v]) => (tenue.sorts[+n] ?? 'base') === v);
+    const portee = choix.length === pieces(a.equipement).length && choix.every(c => a.equipement[c.emplacement]?.uid === c.uid) && memesPoints(a.capital, tenue.capital) && Object.entries(sorts).every(([n, v]) => (tenue.sorts[+n] ?? v) === v);
     return { tenue, portee, manque };
   });
 }

@@ -8,6 +8,7 @@ import { caracteristiques, pieces } from './caracteristiques';
 import { ARTISANS_MAX, BRIGADE_MAX, NIVEAU_MAX, NOM_MAX, PAINS_AU_DEPART, PAIN_DE_ROUTE } from './constantes';
 import { xpNiveau } from './courbes';
 import { nomClasse } from './equipement';
+import { signalerPour } from './evenements';
 import { mettreAuSac, ranger, tirerObjet } from './objets';
 import { entier, estObjet, graineNeuve, refus } from './outils';
 import { capitalVide } from './points';
@@ -112,8 +113,12 @@ export function brigade(compte: Compte): Artisan[] {
   const chef = artisanActif(compte), autres = compte.brigade.flatMap(id => compte.artisans.find(a => a.id === id && a !== chef) ?? []);
   return [chef, ...new Set(autres)].slice(0, BRIGADE_MAX);
 }
-const suivre = (artisan: Artisan, chef: Artisan): void => { artisan.position = { ...chef.position, case: [...chef.position.case] }; };
 
+/** Rejoint celui qui mène, et ressortira avec lui de l'Arrière-boutique. */
+const suivre = (artisan: Artisan, chef: Artisan): void => {
+  artisan.position = { ...chef.position, case: [...chef.position.case] };
+  if (chef.dehors) artisan.dehors = { ...chef.dehors, case: [...chef.dehors.case] }; else delete artisan.dehors;
+};
 /** Compose la brigade ; le premier mène, les autres le rejoignent. */
 export function definirBrigade(compte: Compte, ids: readonly string[]): Resultat {
   const membres = [...new Set(ids)].map(id => compte.artisans.find(a => a.id === id));
@@ -126,6 +131,8 @@ export function definirBrigade(compte: Compte, ids: readonly string[]): Resultat
     compte.brigade = membres.map(a => a!.id);
     changement('brigade', chef);
     for (const a of autres) { suivre(a, chef!); changement('brigade', a); }
+    // Ils arrivent sur sa carte : une étape qui leur demandait d'y venir est faite
+    if (compte.monde.cartesVues.includes(chef!.position.carte)) signalerPour(compte, autres, { type: 'carte-visitee', carte: chef!.position.carte });
     dejaAuRepere(compte, chef!);
   });
   return { ok: true };

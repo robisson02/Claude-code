@@ -50,6 +50,9 @@ const DU_PLAT: Record<CaracBonus, readonly CaracObjet[]> = {
   conservation: ['conservationF', 'conservationE', 'conservationT', 'conservationS', 'conservationC']
 };
 
+/** Ce qu'un plat peut donner. */
+export const donneParUnPlat = (c: unknown): boolean => typeof c === 'string' && Object.hasOwn(DU_PLAT, c);
+
 interface Sources { base: Stats; points: Stats; equipement: Stats; panoplies: Stats; repas: Stats }
 const SOURCES = ['base', 'points', 'equipement', 'panoplies', 'repas'] as const;
 

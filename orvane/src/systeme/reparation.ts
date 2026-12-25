@@ -1,12 +1,13 @@
 // Remettre une sauvegarde en état : les nombres, les objets, les artisans. Tout se fait sur place et ne touche pas à ce qui est sain ;
 // un artisan n'est jamais perdu, et ce que le contenu ne connaît plus est mis de côté au lieu d'être jeté.
 import { contenuCourant } from '../donnees';
+import { estChezSoi } from '../donnees/chez-soi';
 import { horloge } from '../noyau/horloge';
 import { deQui } from '../noyau/textes';
 import { CLASSES, ELEMENTS, type ClasseId } from '../types/commun';
 import type { CaracObjet } from '../types/contenu';
 import type { Artisan, InstanceObjet } from '../types/etat';
-import { caracteristiques, pieces } from './caracteristiques';
+import { caracteristiques, donneParUnPlat, pieces } from './caracteristiques';
 import { apparenceSure, idNeuf, nomSur } from './compte';
 import { BLE_MAX, ELEVAGE, EMPLACEMENTS, METIERS, NIVEAU_MAX, NOMS_CARAC, PILE_MAX, PLACES } from './constantes';
 import { niveauPourXp, xpNiveau } from './courbes';
@@ -254,9 +255,15 @@ function positionSure(a: Artisan, note: (t: string) => void): void {
     p.case = caseDArrivee(p.carte as string);
   } else if (!Array.isArray(c) || c.length !== 2 || !c.every(v => Number.isInteger(v) && v >= 0 && v < 1000)) p.case = caseDArrivee(p.carte);
   if (!['NE', 'SE', 'SO', 'NO'].includes(p.regard as string)) p.regard = 'SE';
+  // Dehors ne compte que dedans ; et une porte qui ne donne plus nulle part ramène au four (carteDehors)
+  if (a.dehors === undefined) return;
+  const d = a.dehors as unknown, k = estObjet(d) ? d.case : null;
+  if (!estChezSoi(p.carte as string) || !estObjet(d) || !connu('carte', d.carte) || estChezSoi(d.carte as string)) { delete a.dehors; return; }
+  if (!Array.isArray(k) || k.length !== 2 || !k.every(v => Number.isInteger(v) && v >= 0 && v < 1000)) d.case = caseDArrivee(d.carte as string);
+  if (!['NE', 'SE', 'SO', 'NO'].includes(d.regard as string)) d.regard = 'SE';
 }
 function repasSurs(a: Brut, temps: number): void {
   if (a.repas === undefined) return;
-  const bons = suite(a.repas).filter(r => estObjet(r) && typeof r.ref === 'string' && String(r.carac) in NOMS_CARAC && lisible(r.valeur) !== null && lisible(r.fin) !== null && (r.fin as number) > temps && (r.fin as number) < temps + 86_400);
+  const bons = suite(a.repas).filter(r => estObjet(r) && typeof r.ref === 'string' && donneParUnPlat(r.carac) && lisible(r.valeur) !== null && lisible(r.fin) !== null && (r.fin as number) > temps && (r.fin as number) < temps + 86_400);
   if (!bons.length) delete a.repas; else if (bons.length !== suite(a.repas).length) a.repas = bons;
 }

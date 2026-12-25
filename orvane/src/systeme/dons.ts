@@ -13,6 +13,9 @@ export const remetQuelqueChose = (d: DialogueDef): boolean => d.noeuds.some(n =>
 /** Un objet qui ne sert qu'à la quête : on peut le redonner sans que personne ne s'enrichisse. */
 export const pourLaQueteSeule = (ref: string): boolean => { const t = defObjet(ref)?.type; return t === 'quete' || t === 'cle'; };
 
+/** Combien le garde-manger a de chaque chose. */
+export function auGardeManger(compte: Compte): Map<string, number> { const l = new Map<string, number>(); for (const o of compte.gardeManger.objets) l.set(o.ref, (l.get(o.ref) ?? 0) + (o.n ?? 1)); return l; }
+
 /** Les objets remis par ces réponses : deux branches qui donnent la même chose n'en donnent qu'une. */
 function remis(d: DialogueDef | undefined, garder: (r: Reponse) => boolean = () => true): Map<string, number> {
   const l = new Map<string, number>();
@@ -31,8 +34,11 @@ function recusAvant(q: QueteDef, etape: number): Map<string, number> {
   return total;
 }
 
-/** Rend à l'artisan les objets de quête qu'on aurait dû lui remettre et que la suite demande encore. Renvoie [objet, quête] pour chacun. */
-export function rendreLesDons(compte: Compte, artisan: Artisan): { objet: string; quete: string }[] {
+/**
+ * Rend à l'artisan les objets de quête qu'on aurait dû lui remettre et que la suite demande encore. Renvoie [objet, quête] pour chacun.
+ * `reserve` : ce qui en attend au garde-manger ; un exemplaire compté pour l'un ne l'est plus pour l'autre.
+ */
+export function rendreLesDons(compte: Compte, artisan: Artisan, reserve: Map<string, number> = auGardeManger(compte)): { objet: string; quete: string }[] {
   const rendus: { objet: string; quete: string }[] = [];
   for (const id of Object.keys(artisan.quetes)) {
     const x = enCours(artisan, id);
@@ -41,7 +47,8 @@ export function rendreLesDons(compte: Compte, artisan: Artisan): { objet: string
     for (const [ref, recu] of recusAvant(x.q, ici)) {
       if (!pourLaQueteSeule(ref)) continue;
       const besoin = x.q.etapes.slice(ici).reduce((s, e, k) => s + e.objectifs.reduce((t, o, i) => t + (o.type === 'rapporter' && o.objet === ref && (k > 0 || (x.e.compteurs[i] ?? 0) < o.n) ? o.n : 0), 0), 0);
-      const n = Math.min(besoin, recu) - compter(artisan, ref);
+      const manque = Math.max(0, Math.min(besoin, recu) - compter(artisan, ref)), range = Math.min(manque, reserve.get(ref) ?? 0), n = manque - range;
+      if (range) reserve.set(ref, reserve.get(ref)! - range);
       if (n <= 0) continue;
       for (const o of creerObjets(ref, n)) mettreAuSac(compte, artisan, o);
       rendus.push({ objet: ref, quete: id });

@@ -61,12 +61,12 @@ function dialogueDEtape(artisan: Artisan, id: string, pnj: string): DialogueDef 
   if (!x?.etape.dialogue || !x.etape.objectifs.some(o => ((o.type === 'parler' || o.type === 'duel') && o.pnj === pnj) || (o.type === 'rapporter' && (o.a ?? x.q.donneur) === pnj))) return null;
   return contenuCourant().dialogues.get(x.etape.dialogue) ?? null;
 }
-/** Depuis ce nœud, avec ce que l'artisan a en ce moment, peut-on recevoir quelque chose ? */
-function promet(d: DialogueDef, entree: string, vrai: (c: Condition | undefined) => boolean): boolean {
-  const vus = new Set([entree]);
-  for (const id of vus) for (const r of d.noeuds.find(n => n.id === id)?.reponses ?? []) {
+/** Depuis ces nœuds, avec ce que l'artisan a en ce moment, peut-on arriver à une réponse comme celle-là ? */
+function mene(noeuds: readonly NoeudDialogue[], depuis: readonly string[], vrai: (c: Condition | undefined) => boolean, bonne: (r: Reponse) => boolean): boolean {
+  const vus = new Set(depuis);
+  for (const id of vus) for (const r of noeuds.find(n => n.id === id)?.reponses ?? []) {
     if (!vrai(r.condition)) continue;
-    if (offre(r)) return true;
+    if (bonne(r)) return true;
     if (r.vers) vus.add(r.vers);
   }
   return false;
@@ -121,24 +121,26 @@ export function dialogue(compte: Compte, artisan: Artisan, pnj: PnjDef): Dialogu
     const tous = [artisan, ...equipiers(compte, artisan)];
     const bouts = new Map(etapes.map((x): [string, Valider] => [x.q.id, { type: 'valider-etape', quete: x.q.id, etape: artisan.quetes[x.q.id]!.etape, pnj: pnj.id }]));
     const differees = [...bouts.values()].map(v => repereEtape(v.quete, v.etape));
-    // Un équipier en retard, là où l'on remet un objet : l'étape l'attend, il la vivra en menant. Sinon elle passerait sans rien lui donner.
+    // Un équipier à une autre étape, là où l'on remet un objet ou qui finit la quête : elle l'attend, il la vivra en menant. Sinon on lui prendrait ses affaires sans rien lui rendre.
     for (const x of equipiers(compte, artisan)) for (const [id, e] of Object.entries(x.quetes)) {
       const d = dialogueDEtape(x, id, pnj.id), r = repereEtape(id, e.etape);
-      if (d && remetQuelqueChose(d) && !differees.includes(r)) differees.push(r);
+      if (d && (remetQuelqueChose(d) || contient(d.noeuds, 'terminer-quete', id)) && !differees.includes(r)) differees.push(r);
     }
     signalerPour(compte, tous, { type: 'pnj-parle', pnj: pnj.id, ...(differees.length ? { differees } : {}) });
     for (const a of tous) remettre(compte, a, pnj.id, differees);
 
     const vrai = (c: Condition | undefined) => !c || evaluer(c, compte, artisan);
     const noeuds = [
-      ...prefixer(base, '', etapes[0] && bouts.get(etapes[0].q.id), !!etapes[0] && promet(base, entree, vrai)),
-      ...autres.flatMap(x => prefixer(x.d, x.prefixe, bouts.get(x.q.id), promet(x.d, x.entree, vrai)))
+      ...prefixer(base, '', etapes[0] && bouts.get(etapes[0].q.id), !!etapes[0] && mene(base.noeuds, [entree], vrai, offre)),
+      ...autres.flatMap(x => prefixer(x.d, x.prefixe, bouts.get(x.q.id), mene(x.d.noeuds, [x.entree], vrai, offre)))
     ];
     // Une étape racontée ailleurs dans la conversation se cache une fois qu'elle a compté
     const ajouts: Reponse[] = autres.map(x => ({ texte: x.q.nom, vers: x.prefixe + x.entree, condition: { type: 'quete', quete: x.q.id, etat: 'encours', etape: bouts.get(x.q.id)!.etape } }));
-    const aFinir = [...quetesARendre(artisan, pnj.id), ...etapes.map(x => x.q).filter(q => bientotFinie(artisan, q.id, pnj.id) && pnjDeFin(q).includes(pnj.id))];
+    const pretes = quetesARendre(artisan, pnj.id), departs = [entree, ...autres.map(x => x.prefixe + x.entree)];
+    const aFinir = [...pretes, ...etapes.map(x => x.q).filter(q => bientotFinie(artisan, q.id, pnj.id) && pnjDeFin(q).includes(pnj.id))];
     for (const q of new Set(aFinir)) {
-      if (contient(noeuds, 'terminer-quete', q.id)) continue;
+      // Tout est fait, mais la conversation ne le voit plus (ses objets sont déjà partis) : on peut toujours conclure
+      if (pretes.includes(q) ? mene(noeuds, departs, vrai, r => !!r.actions?.some(a => a.type === 'terminer-quete' && a.quete === q.id)) : contient(noeuds, 'terminer-quete', q.id)) continue;
       const gains = texteRecompenses(compte, q);
       noeuds.push({
         id: `rendre:${q.id}`, texte: gains ? `C'est fait ? Bravo, et merci ! Voilà pour toi : ${gains}.` : 'C\'est fait ? Bravo, et merci !',

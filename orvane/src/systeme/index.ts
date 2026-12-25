@@ -42,10 +42,11 @@ import { arreterService, choisirService, combatService, commencerService, servic
 import { aiguisagePour, barre, choisirSort, coupDOutilDe, coupPour, objetsDeCombat, rangerBarre, raisonVerrou, sortsConnus, sortsEquipes } from './sorts';
 import { pointsDeSucces, succes, titres } from './succes';
 import { cap, ciblesDeQuete, proies } from './cap';
+import { chezSoi, decorsDeChezSoi, dormirChezSoi, entrerChezSoi, repeindreChezSoi, sortirDeChezSoi } from './chez-soi';
 import { abandonnerChasse, chasse, commencerChasse, decorCherche, fouiller, indice, indicesEnTout, suivreChasse } from './chasse';
 import { affichesNeuves, avisDuGroupe, collerAffiches, montant, niveauDePrime, primes, primeSuivie, suivrePrime, tresseAuBout } from './primes';
 import { poserRepere, repere, routeVers } from './repere';
-import { allumerFour, arriver, avancerTemps, lieuDeRepos, retourAuFour, voyagerParFour } from './voyage';
+import { allumerFour, arriver, avancerTemps, carteDehors, lieuDeRepos, retourAuFour, voyagerParFour } from './voyage';
 
 const contrat = {
   // Compte et artisans
@@ -75,7 +76,8 @@ const enPlus = {
   niveauMetier, progresMetier, coupDoeil, xpRecette, xpFabrication, tenue, paliersTenue,
   prixDeRachat, deposerBle, reprendreBle, prixConseille, retirerAnnonce, articlesDuComptoir,
   expliquer, queteMontree, quetesEnCours, quetesARendre, quetesPour, empechementQuete, abandonnerQuete, suivreQuete, marqueurPnj, noeudDialogue, texteRecompenses, rencontrer,
-  arriver, allumerFour, voyagerParFour, retourAuFour, lieuDeRepos, avancerTemps,
+  arriver, allumerFour, voyagerParFour, retourAuFour, lieuDeRepos, avancerTemps, carteDehors,
+  chezSoi, entrerChezSoi, sortirDeChezSoi, decorsDeChezSoi, repeindreChezSoi, dormirChezSoi,
   cap, ciblesDeQuete, proies, repere, poserRepere, routeVers,
   visite, difficulteOuverte, sortirDonjon, combatDonjon,
   livrerCommande, bonusDuJour, ficheDuJour,

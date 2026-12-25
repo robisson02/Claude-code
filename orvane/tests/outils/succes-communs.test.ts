@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { chargerDisque } from '../../outils/charge-disque';
 import { DONNEES, lireJson, RACINE } from '../../outils/lib/json';
+import { estChezSoi } from '../../src/donnees/chez-soi';
 import { COMPTEURS } from '../../outils/validation/quetes';
 import { D } from '../../src/donnees';
 import { graphe } from '../../src/monde/graphe';
@@ -21,7 +22,8 @@ describe('les succès communs', () => {
   });
   it('tous les secrets, tous les fours', () => {
     expect(condition('secrets-4')).toEqual({ type: 'compteur', compteur: 'secrets', n: D.tout.secrets.length });
-    const fours = [...graphe().noeuds.values()].flatMap(n => n.passages).filter(p => p.moyen === 'four-banal');
+    // Celui de l'Arrière-boutique est toujours chaud : il ne s'allume pas
+    const fours = [...graphe().noeuds.values()].flatMap(n => n.passages).filter(p => p.moyen === 'four-banal' && !estChezSoi(p.carte));
     expect(new Set(fours.map(p => p.carte)).size).toBe(fours.length);
     expect(condition('fours-3')).toEqual({ type: 'compteur', compteur: 'fours-allumes', n: fours.length });
   });

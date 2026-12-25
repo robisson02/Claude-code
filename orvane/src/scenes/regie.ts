@@ -77,7 +77,7 @@ export class Regie {
 
   /** Montre la carte où se trouve la brigade. Une visite de donjon en cours reprend là où elle en était. */
   private async explorer(arrivee = true, par?: MoyenVoyage): Promise<void> {
-    if (systeme.visite(jeu.compte)?.dedans) { await this.donjon(); return; }
+    if (systeme.visite(jeu.compte)?.dedans) { await this.donjon(true); return; }
     this.ou = 'exploration';
     await this.exploration.entrer({ arrivee, ...(par ? { par } : {}) });
   }
@@ -139,12 +139,18 @@ export class Regie {
     await this.apres(r, contexte);
   }
 
-  /** Salle après salle, jusqu'au boss. Entre deux salles on peut ouvrir son sac, ou revenir plus tard sans repayer. */
-  private async donjon(): Promise<void> {
+  /** Salle après salle, jusqu'au boss. Entre deux salles on peut ouvrir son sac, ou revenir plus tard sans repayer. `reprise` : la partie rouvre au milieu d'une visite. */
+  private async donjon(reprise = false): Promise<void> {
     for (;;) {
       const v = systeme.visite(jeu.compte), c = systeme.combatDonjon(jeu.compte);
-      if (!v || !c) break;
+      // Plus personne à combattre : la visite est finie, on ressort devant la porte
+      if (!v || !c) { if (v) systeme.salleSuivante(jeu.compte); break; }
       const carte = monde.carte(c.contexte.carteId);
+      if (reprise) {
+        reprise = false; this.ou = 'exploration';
+        await this.exploration.entrer({ arrivee: false });
+        if (!(await this.continuer(v.type === 'boss' ? 'Derrière la porte, le patron des lieux' : `Salle ${v.salle + 1} sur ${v.total}`))) { systeme.sortirDonjon(jeu.compte); break; }
+      }
       ui.arrivee(carte.nom, `${v.donjon.nom}, ${v.type === 'boss' ? 'dernière salle' : `salle ${v.salle + 1} sur ${v.total}`}`);
       const r = await this.livrer({ carte, autour: carte.departs[0]?.monstres[0] ?? carte.depart, artisans: this.artisans(), monstres: c.monstres, options: c.options, contexte: c.contexte, ...(c.contexte.boss ? { boss: D.boss(c.contexte.boss).mecanique } : {}) });
       if (!r.victoire) { await this.exploration.entrer(); this.ou = 'exploration'; ui.message(`La brigade se réveille au four. La visite reste ouverte : reviens quand tu veux.${this.pouce(c.contexte)}`, 'info'); return; }

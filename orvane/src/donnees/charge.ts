@@ -4,6 +4,7 @@ import type {
   BossDef, BoutiqueDef, CarteDef, ClasseDef, Courbes, CuriositeDef, DialogueDef, DonjonDef, JourCalendrier, MetierDef, MonstreDef, ObjetDef,
   PanoplieDef, PnjDef, QueteDef, RecetteDef, RessourceRecolteDef, SecretDef, SortDef, SuccesDef, ZoneDef
 } from '../types/contenu';
+import { chezSoiDe, pieceDe } from './chez-soi';
 
 export type Fichiers = Record<string, unknown>;
 
@@ -89,6 +90,8 @@ export function construire(fichiers: Fichiers): Contenu {
     for (const s of d.salles) c.cartes.set(s.carte.id, { carte: s.carte, zone: d.zone });
     c.cartes.set(d.sallesBoss.id, { carte: d.sallesBoss, zone: d.zone });
   }
+  // Chez soi : une pièce par pays, à ses couleurs. La mer n'en a pas.
+  for (const z of c.zones.values()) if (z.biome.style !== 'mer') c.cartes.set(pieceDe(z.id), { carte: chezSoiDe(z), zone: z.id });
   enjamber(c);
   return c;
 }

@@ -109,7 +109,13 @@
     },
     "role": "ambiance",
     "dialogue": "sam-tourne.dialogue",
-    "condition": { "type": "non", "condition": { "type": "quete", "quete": "le-tour-de-garde", "etat": "faite" } }
+    "condition": {
+      "type": "ou",
+      "conditions": [
+        { "type": "non", "condition": { "type": "quete", "quete": "le-tour-de-garde", "etat": "faite" } },
+        { "type": "quete", "quete": "chat-alors", "etat": "encours", "etape": "e1" }
+      ]
+    }
   },
   {
     "id": "sam-assis",
@@ -128,7 +134,13 @@
     },
     "role": "ambiance",
     "dialogue": "sam-assis.dialogue",
-    "condition": { "type": "quete", "quete": "le-tour-de-garde", "etat": "faite" }
+    "condition": {
+      "type": "et",
+      "conditions": [
+        { "type": "quete", "quete": "le-tour-de-garde", "etat": "faite" },
+        { "type": "non", "condition": { "type": "quete", "quete": "chat-alors", "etat": "encours", "etape": "e1" } }
+      ]
+    }
   },
   {
     "id": "chat-riot-dort",

@@ -13,6 +13,7 @@ import { signalerPour } from './evenements';
 import { aleaNeuf, refus } from './outils';
 import { laisserLeRepere } from './repere';
 import { annoncer, changement, grouper } from './signaux';
+import { carteDehors } from './voyage';
 
 export const VERS: Record<Bord, string> = { N: 'le nord', E: 'l\'est', S: 'le sud', O: 'l\'ouest' };
 
@@ -28,7 +29,7 @@ export const permise = (niveau: number) => (zone: string): boolean => { const n 
 
 /** D'où partir : les villages déjà vus, surtout ceux de son niveau et ceux qui sont près ; à défaut, d'ici même. La toute première piste part d'ici : on apprend sans voyager. */
 function departs(compte: Compte, niveau: number, alea: Alea): string[] {
-  const ici = artisanActif(compte).position.carte, permis = permise(niveau), vues = new Set(compte.monde.cartesVues), premiere = !compte.compteurs.chasses;
+  const ici = carteDehors(artisanActif(compte)), permis = permise(niveau), vues = new Set(compte.monde.cartesVues), premiere = !compte.compteurs.chasses;
   let l = D.tout.zones.flatMap(z => {
     const v = z.cartes.find(c => c.role === 'village')?.id;
     if (!v || !z.niveaux || !vues.has(v) || !permis(z.id)) return [];

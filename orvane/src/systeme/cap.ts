@@ -1,5 +1,6 @@
 // Le cap : où mène la quête suivie. Ce qu'il reste à faire devient un lieu, et ce qu'on y cherche ; la boussole de l'écran le montre.
 import { D } from '../donnees';
+import { estChezSoi } from '../donnees/chez-soi';
 import { monde } from '../monde';
 import type { Cap, Cible } from '../types/api';
 import type { CarteDef, ObjectifDef, QueteDef, ZoneDef } from '../types/contenu';
@@ -70,6 +71,8 @@ function habits(o: Extract<ObjectifDef, { type: 'equiper' }>, ici: string | null
 const marchands = (ici: string | null): Cible[] => zone(ici).flatMap(z => D.tout.pnj.filter(p => p.boutique && z.cartes.some(c => c.id === p.carte)).flatMap(p => chez(p.id))).map(c => ({ ...c, etal: true }));
 /** Chaque village a son établi : celui où l'on est, ou ceux du pays de la quête. On n'envoie pas au loin qui débute, même si c'est plus court. */
 function atelier(ici: string | null, artisan: Artisan): Cible[] {
+  // Chez soi, on a le sien
+  if (estChezSoi(artisan.position.carte)) return [{ cartes: [artisan.position.carte], etabli: true }];
   const villages = (l: readonly ZoneDef[]) => l.flatMap(z => z.cartes.filter(c => c.role === 'village').map(c => c.id)), tous = villages(D.tout.zones), pays = villages(zone(ici));
   return [{ cartes: pays.length ? tous.filter(c => pays.includes(c) || c === artisan.position.carte) : tous, etabli: true }];
 }

@@ -4,6 +4,7 @@ import type { Bord } from '../types/commun';
 import type { CarteDef, PassageDef, ZoneDef } from '../types/contenu';
 import { creerAlea } from '../noyau/alea';
 import { D, contenuCourant } from '../donnees';
+import { estChezSoi, passagesChezSoi } from '../donnees/chez-soi';
 import type { Contexte, SortiePlan } from './generateur/contexte';
 
 export const BORDS: readonly Bord[] = ['N', 'E', 'S', 'O'];
@@ -107,6 +108,8 @@ function construire(): Graphe {
     if (n.def.role !== 'village' || n.zone.cartes.some(k => noeuds.get(k.id)?.passages.some(p => p.moyen === 'four-banal'))) continue;
     ajouter({ id: `${id}.four`, moyen: 'four-banal', carte: id, vers: id, texte: 'Le Four banal' });
   }
+  // Chez soi, un four et une porte ; le four n'est à personne d'autre : il ne compte pas parmi ceux du monde
+  for (const [id, n] of noeuds) if (estChezSoi(id)) n.passages.push(...passagesChezSoi(id, (n.zone.cartes.find(c => c.role === 'village') ?? n.zone.cartes[0])?.id ?? id));
   for (const d of contenuCourant().donjons.values()) {
     const premiere = d.salles[0]?.carte.id ?? d.sallesBoss.id, n = noeuds.get(d.porte.carte);
     if (!n) { alertes.push(`donjon ${d.id} : la porte est sur « ${d.porte.carte} », inconnue`); continue; }

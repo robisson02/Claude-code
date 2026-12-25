@@ -2,6 +2,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { chargerDisque } from '../../outils/charge-disque';
 import { D } from '../../src/donnees';
+import { estChezSoi } from '../../src/donnees/chez-soi';
 import { monde } from '../../src/monde';
 import { PISTE, piste, toutDroit, traces } from '../../src/monde/chasse';
 import { decorNomme } from '../../src/monde/decors';
@@ -12,7 +13,7 @@ import { creerAlea } from '../../src/noyau/alea';
 describe('les pistes', () => {
   let departs: string[] = [];
   // Aucune chasse ne part du large : on n'y voit guère que de la crème
-  beforeAll(() => { chargerDisque(); departs = creerAlea('essai des pistes').melange([...graphe().noeuds.keys()].filter(id => !['salle', 'boss'].includes(D.carte(id).carte.role) && !D.carte(id).zone.startsWith('mer-'))).slice(0, 60); });
+  beforeAll(() => { chargerDisque(); departs = creerAlea('essai des pistes').melange([...graphe().noeuds.keys()].filter(id => !estChezSoi(id) && !['salle', 'boss'].includes(D.carte(id).carte.role) && !D.carte(id).zone.startsWith('mer-'))).slice(0, 60); });
 
   it('montrent un décor nommé, que l\'on ne voit pas avant la bonne carte, et que l\'on peut aller toucher', () => {
     const alea = creerAlea('pistes'), sans: string[] = [];

@@ -200,7 +200,13 @@
     "dessin": { "id": "coq-au-vent" },
     "role": "ambiance",
     "dialogue": "coq-au-vent.dialogue",
-    "condition": { "type": "non", "condition": { "type": "zone-liberee", "zone": "grand-etal" } }
+    "condition": {
+      "type": "ou",
+      "conditions": [
+        { "type": "non", "condition": { "type": "zone-liberee", "zone": "grand-etal" } },
+        { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "encours", "etape": "e4" }
+      ]
+    }
   },
   {
     "id": "coq-perche",
@@ -210,7 +216,16 @@
     "dessin": { "id": "coq-au-vent" },
     "role": "ambiance",
     "dialogue": "coq-perche.dialogue",
-    "condition": { "type": "zone-liberee", "zone": "grand-etal" }
+    "condition": {
+      "type": "et",
+      "conditions": [
+        { "type": "zone-liberee", "zone": "grand-etal" },
+        {
+          "type": "non",
+          "condition": { "type": "quete", "quete": "petit-a-petit-l-oiseau-fait-son-prix", "etat": "encours", "etape": "e4" }
+        }
+      ]
+    }
   },
   {
     "id": "moineau-du-beffroi",

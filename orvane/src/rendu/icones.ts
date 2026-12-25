@@ -167,6 +167,8 @@ export function portraitMonstre(id: string, taille = 64, o: OptionsIcone & { sil
 
 /** L'image qui sert de portrait à une créature : le sien, sinon la créature entière. */
 const imageDuPortrait = (id: string): string | null => (ou.has(`p:${id}`) ? `p:${id}` : ou.has(id) ? id : null);
+/** Le portrait seul, tel qu'il est peint : à poser dans un cadre. */
+export const portraitPeint = (id: string): Promise<HTMLCanvasElement | null> => { const nom = imageDuPortrait(id); return nom ? peinte(nom, null, null) : Promise.resolve(null); };
 /** Cette créature a-t-elle de quoi faire un portrait ? */
 export const portraitExiste = (id: string): boolean => imageDuPortrait(id) !== null;
 

@@ -61,6 +61,13 @@ describe('le portemanteau', () => {
     expect(systeme.caracteristiques(a).capital.reste).toBe(reste + 10);
   });
 
+  it('se dit toujours portée quand un sort s\'est appris depuis, quel que soit celui que l\'on préfère', () => {
+    mettre('toque-paille'); ok(systeme.accrocher(a, 0));
+    const v = systeme.sortsConnus(a).find(s => s.declinaisonDebloquee)!.emplacement; ok(systeme.choisirSort(a, v, 'declinaison'));
+    delete a.portemanteau![0]!.sorts[v];
+    expect(systeme.portemanteau(a)[0]!.portee).toBe(true);
+  });
+
   it('sait quelles pièces y pendent, et se vide', () => {
     mettre('toque-paille'); ok(systeme.accrocher(a, 2)); const u = a.equipement.toque!.uid;
     expect(systeme.pateresDe(a, u)).toEqual([3]);

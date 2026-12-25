@@ -80,6 +80,8 @@ export interface Artisan {
   /** Il savait déjà son chef-d'œuvre quand la quête qui l'apprend est arrivée : il le garde. */
   chefDoeuvre?: true;
   position: { carte: string; case: Case; regard: Direction };
+  /** Dans l'Arrière-boutique : là où il était en poussant la porte, et où elle le rendra. */
+  dehors?: { carte: string; case: Case; regard: Direction };
   victuailles: number;
   titre?: string;
   /** Aide automatique en combat. */
@@ -129,6 +131,8 @@ export interface EtatMonde {
   repere?: string;
   chasse?: EtatChasse;
   primes?: EtatPrimes;
+  /** Le pays aux couleurs duquel est peinte l'Arrière-boutique ; Grand-Étal, sinon (src/systeme/chez-soi.ts). */
+  chezSoi?: string;
 }
 
 /** Les Mises à prix du jour (src/systeme/primes.ts). */

@@ -12,6 +12,7 @@ import { NIVEAU_MAX, PRIME } from './constantes';
 import { aleaNeuf, borner, refus } from './outils';
 import { laisserLeRepere } from './repere';
 import { changement } from './signaux';
+import { carteDehors } from './voyage';
 
 export const primes = (compte: Compte): EtatPrimes | null => compte.monde.primes ?? null;
 /** De nouvelles affiches attendent d'être collées : celles du jour, ou une place vide au mur qu'un pays découvert depuis peut remplir. */
@@ -39,7 +40,7 @@ export const tresseAuBout = (compte: Compte, a: Avis): number => { const l = pri
 /** Les cartes sauvages d'un pays, que les Enseignes ne tiennent pas. */
 const sauvages = (z: ZoneDef): string[] => z.cartes.filter(c => (c.role === 'sauvage' || c.role === 'remarquable') && !c.groupes?.envahie).map(c => c.id);
 /** Peut-on aller à l'une de ces cartes d'ici ? */
-function accessible(compte: Compte, l: string[]): boolean { const ici = artisanActif(compte).position.carte; return l.includes(ici) || !!monde.route(compte, ici, l); }
+function accessible(compte: Compte, l: string[]): boolean { const ici = carteDehors(artisanActif(compte)); return l.includes(ici) || !!monde.route(compte, ici, l); }
 /** Les monstres rares que l'on peut afficher : ceux des pays déjà vus, pas trop rudes, où l'on sait retourner, et pas encore au mur. */
 function candidats(compte: Compte, mur: readonly Avis[]): { z: ZoneDef; m: string }[] {
   const niveau = niveauDEpreuve(brigade(compte)), vues = new Set(compte.monde.cartesVues);

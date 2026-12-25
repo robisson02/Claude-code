@@ -151,7 +151,7 @@
     "zone": "lac-tose",
     "niveau": 67,
     "donneur": "ancien-voeu",
-    "prealables": [],
+    "prealables": [{ "type": "quete", "quete": "adieu-voeux-vache-cochon", "etat": "faite" }],
     "resume": "Le veau n'est plus un vœu : il est à lui tout seul, et ses ailes feuilletées sont parties au vent. Il aimerait bien les ravoir. Ce n'est pas un souhait. C'est une envie.",
     "etapes": [
       {

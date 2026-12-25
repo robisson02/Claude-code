@@ -286,7 +286,8 @@ Ne mets pas toujours la mauvaise réponse en premier.
 un bavardage : on pourrait la redemander.
 
 **Conditions** (`quand`, `apres`, `si …`) : `niveau 36`, `quete chapitre encours`, `quete chapitre encours e2` (à cette étape-là, et pas une autre), `quete <id> faite` (ou `jamais`),
-`liberee`, `donjon salle-des-cadences` (terminé au moins une fois), `objet sable-fin x3`, `metier cueilleur 30`, `classe levainqueur`, `ble 50`, `heure 20-6`. `non` devant dit le contraire ; une liste veut dire « et ».
+`liberee`, `donjon salle-des-cadences` (terminé au moins une fois), `objet sable-fin x3`, `metier cueilleur 30`, `classe levainqueur`, `ble 50`, `heure 20-6`. `non` devant dit le contraire, `a ou b` l'une ou l'autre ; une liste veut dire « et ».
+`liberee` vaut pour tout le compte, `quete …` pour l'artisan qui mène : quelqu'un que l'histoire demande de rencontrer ne s'en va pas quand le pays est libéré, sinon un deuxième artisan ne le trouverait plus (`non liberee ou quete chapitre encours e4`).
 
 ## 7. Les quêtes
 

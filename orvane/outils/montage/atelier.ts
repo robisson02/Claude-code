@@ -128,10 +128,12 @@ export function lireLot(a: Atelier, brut: string, champ: string): { objet: strin
   return { objet: idObjet(a, reste, champ), n: n?.[0] ?? 1 };
 }
 
-const CONDITIONS = 'niveau 36 ; quete chapitre encours|faite|jamais ; liberee ; donjon salle-des-cadences ; objet sable-fin x3 ; classe levainqueur ; metier cueilleur 30 ; ble 50 ; heure 20-6 ; succes id. « non » devant pour dire le contraire';
+const CONDITIONS = 'niveau 36 ; quete chapitre encours|faite|jamais ; liberee ; donjon salle-des-cadences ; objet sable-fin x3 ; classe levainqueur ; metier cueilleur 30 ; ble 50 ; heure 20-6 ; succes id. « non » devant pour dire le contraire, « ou » entre deux pour l\'une ou l\'autre';
 /** « niveau 36 », « quete chapitre encours », « non liberee »… ; une liste se lit « et ». */
 export function lireCondition(a: Atelier, brut: string | string[], champ: string): Condition {
   if (Array.isArray(brut)) { const l = brut.map((t, i) => lireCondition(a, t, `${champ}[${i}]`)); return l.length === 1 ? l[0]! : { type: 'et', conditions: l }; }
+  const choix = brut.split(/\s+ou\s+/);
+  if (choix.length > 1) return { type: 'ou', conditions: choix.map(t => lireCondition(a, t, champ)) };
   const mots = brut.trim().split(/\s+/), [type = '', arg = '', plus = ''] = mots;
   if (type === 'non') return { type: 'non', condition: lireCondition(a, mots.slice(1).join(' '), champ) };
   switch (type) {

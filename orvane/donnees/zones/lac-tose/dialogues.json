@@ -1063,7 +1063,8 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "veau-mieux-tard-que-jamais", "etat": "jamais" },
-                { "type": "niveau", "min": 64 }
+                { "type": "niveau", "min": 64 },
+                { "type": "quete", "quete": "adieu-voeux-vache-cochon", "etat": "faite" }
               ]
             }
           },
@@ -1074,6 +1075,7 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "veau-mieux-tard-que-jamais", "etat": "jamais" },
+                { "type": "quete", "quete": "adieu-voeux-vache-cochon", "etat": "faite" },
                 { "type": "non", "condition": { "type": "niveau", "min": 64 } }
               ]
             }

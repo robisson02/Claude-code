@@ -206,13 +206,13 @@
       "accueil": "Bonjour ! Ne m'attends pas, j'y suis presque !"
     },
     "sam-tourne": {
-      "nom": "Sam Tourne", "titre": "dans le rond-point depuis dix-neuf jours", "carte": "rond-point-d-interrogation", "dessin": "levainqueur h", "quand": "non quete le-tour-de-garde faite",
+      "nom": "Sam Tourne", "titre": "dans le rond-point depuis dix-neuf jours", "carte": "rond-point-d-interrogation", "dessin": "levainqueur h", "quand": "non quete le-tour-de-garde faite ou quete chapitre encours e1",
       "accueil": "(Il passe.) Chut ! … (Il repasse.) Il dort !",
       "libere": "(Il passe.) Plus un camion ! … (Il repasse.) Il dort beaucoup mieux ! … (Il repasse.) Moi, non !",
       "adieu": "(Lui faire signe au prochain passage.)"
     },
     "sam-assis": {
-      "nom": "Sam, assis", "titre": "ne tourne plus", "carte": "rond-point-d-interrogation", "dessin": "levainqueur h", "quand": "quete le-tour-de-garde faite",
+      "nom": "Sam, assis", "titre": "ne tourne plus", "carte": "rond-point-d-interrogation", "dessin": "levainqueur h", "quand": ["quete le-tour-de-garde faite", "non quete chapitre encours e1"],
       "accueil": "(Il est assis dans l'herbe. Sa tête, elle, fait encore le tour.) Ça passe. Le troisième jour, on marche presque droit.",
       "bavardages": [
         ["Il ne te manque pas trop ?", "Le petit ? (Il regarde le milieu de la pelouse.) Le jour, ça va. La nuit, je me lève, je fais trois tours, et je me recouche."]
@@ -526,7 +526,7 @@
       ]
     },
     {
-      "titre": "Le tour de garde", "donneur": "sam-tourne", "niveau": 187, "apres": "non quete chapitre encours e1",
+      "titre": "Le tour de garde", "donneur": "sam-tourne", "niveau": 187, "apres": ["non quete chapitre jamais", "non quete chapitre encours e1"],
       "resume": "Sam Tourne n'est pas perdu. Au milieu du rond-point, un petit dort, et il ne dort que si quelqu'un tourne autour. Ça fait dix-neuf jours. Sam aimerait bien s'asseoir.",
       "offre": [
         "> Qu'est-ce qu'il y a, au milieu ?",

@@ -1151,6 +1151,7 @@
               "conditions": [
                 { "type": "quete", "quete": "le-tour-de-garde", "etat": "jamais" },
                 { "type": "niveau", "min": 184 },
+                { "type": "non", "condition": { "type": "quete", "quete": "chat-alors", "etat": "jamais" } },
                 { "type": "non", "condition": { "type": "quete", "quete": "chat-alors", "etat": "encours", "etape": "e1" } }
               ]
             }
@@ -1162,6 +1163,7 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "le-tour-de-garde", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "chat-alors", "etat": "jamais" } },
                 { "type": "non", "condition": { "type": "quete", "quete": "chat-alors", "etat": "encours", "etape": "e1" } },
                 { "type": "non", "condition": { "type": "niveau", "min": 184 } }
               ]
@@ -1182,6 +1184,7 @@
               "conditions": [
                 { "type": "quete", "quete": "le-tour-de-garde", "etat": "jamais" },
                 { "type": "niveau", "min": 184 },
+                { "type": "non", "condition": { "type": "quete", "quete": "chat-alors", "etat": "jamais" } },
                 { "type": "non", "condition": { "type": "quete", "quete": "chat-alors", "etat": "encours", "etape": "e1" } }
               ]
             }
@@ -1193,6 +1196,7 @@
               "type": "et",
               "conditions": [
                 { "type": "quete", "quete": "le-tour-de-garde", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "quete", "quete": "chat-alors", "etat": "jamais" } },
                 { "type": "non", "condition": { "type": "quete", "quete": "chat-alors", "etat": "encours", "etape": "e1" } },
                 { "type": "non", "condition": { "type": "niveau", "min": 184 } }
               ]

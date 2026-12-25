@@ -145,12 +145,12 @@
       "adieu": "(Se frotter la joue.)"
     },
     "coq-au-vent": {
-      "nom": "Le Coq-au-Vent", "titre": "girouette, à pied", "carte": "descente", "dessin": "coq-au-vent", "quand": "non liberee",
+      "nom": "Le Coq-au-Vent", "titre": "girouette, à pied", "carte": "descente", "dessin": "coq-au-vent", "quand": "non liberee ou quete chapitre encours e4",
       "accueil": "COCORICO ! (Il grince. Il regarde le soleil, puis une cave, puis tes sabots.) … Il est l'heure. Je ne sais plus de quoi.",
       "adieu": "(Ne pas lui dire l'heure.)"
     },
     "coq-perche": {
-      "nom": "Le Coq du beffroi", "titre": "girouette, tout là-haut", "carte": "halles", "dessin": "coq-au-vent", "quand": "liberee",
+      "nom": "Le Coq du beffroi", "titre": "girouette, tout là-haut", "carte": "halles", "dessin": "coq-au-vent", "quand": ["liberee", "non quete chapitre encours e4"],
       "bavardages": [
         ["Et si le Moineau recommence ?", "IL RECOMMENCE ! Petit à petit, une brindille par-ci, une par-là. Fabrique, vends, achète, livre la Commande du jour : à chaque fois, il en perd. (Il grince, de plaisir.) Et cette fois, quand je crie, on lève la tête."]
       ],

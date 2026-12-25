@@ -22,6 +22,7 @@ function preparer(q: QueteDef, a: Artisan, compte: Compte, vu = new Set<string>(
   const voir = (c: Condition): void => {
     if (c.type === 'et') c.conditions.forEach(voir);
     if (c.type === 'ou') voir(c.conditions[0]!);
+    if (c.type === 'non' && c.condition.type === 'quete' && c.condition.etat === 'jamais') voir({ ...c.condition, etat: 'faite' });
     if (c.type === 'zone-liberee' && c.zone) compte.monde.zonesLiberees[c.zone] = true;
     if (c.type === 'quete' && c.etat !== 'jamais' && !vu.has(c.quete)) { vu.add(c.quete); faite(a, c.quete); preparer(D.quete(c.quete), a, compte, vu); }
   };

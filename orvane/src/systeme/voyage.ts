@@ -1,5 +1,6 @@
 // Où sont les artisans et comment ils bougent : arrivée sur une carte, Fours banals, retour au four, temps qui passe et repos.
 import { D } from '../donnees';
+import { estChezSoi, paysDeLaPiece } from '../donnees/chez-soi';
 import { monde } from '../monde';
 import { nombre } from '../noyau/textes';
 import { bus } from '../noyau/bus';
@@ -46,10 +47,17 @@ export const dansUnDonjon = (compte: Compte): boolean => {
 };
 const carteDef = (id: string): CarteDef | null => (D.existe('carte', id) ? D.carte(id).carte : null);
 
+/** La carte du monde où se tient un artisan ; dans l'Arrière-boutique, celle où donne sa porte. */
+export function carteDehors(a: Artisan): string {
+  const { carte } = a.position;
+  if (!estChezSoi(carte)) return carte;
+  return a.dehors && D.existe('carte', a.dehors.carte) ? a.dehors.carte : villageDe(paysDeLaPiece(carte)) ?? carteDeDepart();
+}
+
 /** Le four où l'artisan se repose : le dernier touché, sinon un four allumé de la zone, son village, ou le tout début. */
 export function lieuDeRepos(compte: Compte, artisan: Artisan): string {
   if (artisan.dernierFour && D.existe('carte', artisan.dernierFour)) return artisan.dernierFour;
-  const zone = zoneDeCarte(artisan.position.carte);
+  const zone = zoneDeCarte(carteDehors(artisan));
   return compte.monde.fours.find(c => zoneDeCarte(c) === zone) ?? (zone ? villageDe(zone) : null) ?? carteDeDepart();
 }
 
@@ -60,9 +68,13 @@ export function lieuDeRepos(compte: Compte, artisan: Artisan): string {
 /** Pose des artisans sur une carte, sans rien demander ni payer. */
 export function poser(compte: Compte, artisans: readonly Artisan[], carte: string, case_: Case = caseDArrivee(carte), regard: Direction = 'SE'): void {
   grouper('position', () => {
-    const vues = compte.monde.cartesVues, nouvelle = !vues.includes(carte), zone = zoneDeCarte(carte), pays = nouvelle && !!zone && !vues.some(c => zoneDeCarte(c) === zone);
-    for (const a of artisans) { a.position = { carte, case: [...case_], regard }; changement('position', a); }
-    signalerPour(compte, artisans, { type: 'carte-visitee', carte });
+    // Chez soi, on n'est nulle part dans le monde : ce n'est ni une carte visitée, ni un pays découvert
+    const chez = estChezSoi(carte), vues = compte.monde.cartesVues, nouvelle = !chez && !vues.includes(carte), zone = zoneDeCarte(carte), pays = nouvelle && !!zone && !vues.some(c => zoneDeCarte(c) === zone);
+    for (const a of artisans) {
+      if (!chez) delete a.dehors; else if (!estChezSoi(a.position.carte)) a.dehors = a.position;
+      a.position = { carte, case: [...case_], regard }; changement('position', a);
+    }
+    if (!chez) signalerPour(compte, artisans, { type: 'carte-visitee', carte });
     if (!artisans.includes(brigade(compte)[0]!)) return;
     if (compte.monde.repere === carte) { delete compte.monde.repere; changement('repere'); }
     emettre('carte:entree', { carte, premiere: nouvelle, pays });
@@ -87,6 +99,8 @@ export function arriver(compte: Compte, o: { carte: string; case?: Case; regard?
 /** On touche un Four banal : il s'allume pour tout le compte et devient le point de retour. */
 export function allumerFour(compte: Compte, carte: string): Resultat & { nouveau: boolean } {
   if (!carteDef(carte)) return { ...refus('Il n\'y a pas de four ici.'), nouveau: false };
+  // Celui de l'Arrière-boutique est toujours chaud, et l'on n'y rentre pas par un autre four
+  if (estChezSoi(carte)) return { ok: true, nouveau: false };
   const nouveau = !compte.monde.fours.includes(carte);
   grouper('four', () => {
     if (nouveau) compte.monde.fours.push(carte);
@@ -97,10 +111,10 @@ export function allumerFour(compte: Compte, carte: string): Resultat & { nouveau
 }
 /** Voyage entre deux fours allumés. */
 export function voyagerParFour(compte: Compte, vers: string): Resultat {
-  const de = brigade(compte)[0]?.position.carte;
-  if (!de || !compte.monde.fours.includes(de)) return refus('Il faut être près d\'un Four banal allumé.');
+  const chef = brigade(compte)[0], de = chef && carteDehors(chef);
+  if (!de || !(estChezSoi(chef.position.carte) || compte.monde.fours.includes(de))) return refus('Il faut être près d\'un Four banal allumé.');
   if (!compte.monde.fours.includes(vers)) return refus('Ce four n\'est pas encore allumé.');
-  if (de === vers) return refus('Tu y es déjà.');
+  if (chef.position.carte === vers) return refus('Tu y es déjà.');
   const r = arriver(compte, { carte: vers, moyen: 'four-banal', prix: monde.prixVoyage(de, vers) });
   if (r.ok) allumerFour(compte, vers);
   return r;
@@ -151,11 +165,11 @@ export function avancerTemps(compte: Compte, secondes: number): { ventes: { uid:
 }
 /** Un peu de repos ; vrai si l'affichage change. Rien ne se rend dans un donjon. */
 function seReposer(compte: Compte, artisan: Artisan, secondes: number): boolean {
-  const role = carteDef(artisan.position.carte)?.role;
+  const { carte } = artisan.position, role = carteDef(carte)?.role;
   if (role === 'salle' || role === 'boss') return false;
   const max = caracteristiques(artisan).victuaillesMax;
   if (artisan.victuailles >= max) { fractions.delete(artisan); return false; }
-  const gain = (fractions.get(artisan) ?? 0) + max * secondes * (compte.monde.fours.includes(artisan.position.carte) ? REPOS.four : REPOS.partout), entiere = Math.floor(gain);
+  const gain = (fractions.get(artisan) ?? 0) + max * secondes * (estChezSoi(carte) || compte.monde.fours.includes(carte) ? REPOS.four : REPOS.partout), entiere = Math.floor(gain);
   fractions.set(artisan, gain - entiere);
   artisan.victuailles = borner(artisan.victuailles + entiere, 1, max);
   return entiere > 0;

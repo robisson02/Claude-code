@@ -150,7 +150,10 @@
     "zone": "massif-centrale",
     "niveau": 187,
     "donneur": "sam-tourne",
-    "prealables": [{ "type": "non", "condition": { "type": "quete", "quete": "chat-alors", "etat": "encours", "etape": "e1" } }],
+    "prealables": [
+      { "type": "non", "condition": { "type": "quete", "quete": "chat-alors", "etat": "jamais" } },
+      { "type": "non", "condition": { "type": "quete", "quete": "chat-alors", "etat": "encours", "etape": "e1" } }
+    ],
     "resume": "Sam Tourne n'est pas perdu. Au milieu du rond-point, un petit dort, et il ne dort que si quelqu'un tourne autour. Ça fait dix-neuf jours. Sam aimerait bien s'asseoir.",
     "etapes": [
       {

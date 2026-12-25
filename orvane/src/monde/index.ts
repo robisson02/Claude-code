@@ -2,6 +2,7 @@
 import type { CarteJouable, ModuleMonde } from '../types/api';
 import { horloge } from '../noyau/horloge';
 import { contenuCourant } from '../donnees';
+import { estChezSoi } from '../donnees/chez-soi';
 import { caseLibre, chemin } from './chemins';
 import { curiositesDe, semerCuriosites } from './curiosites';
 import { generer } from './generateur';
@@ -29,7 +30,8 @@ export const monde: ModuleMonde = {
   coordonnees: id => noeud(id).coord,
   carteAux: (x, y) => graphe().parCoord.get(`${x},${y}`) ?? null,
   voisine: (id, bord) => noeud(id).voisines[bord] ?? null,
-  toutesLesCartes: () => [...graphe().noeuds].map(([id, n]) => ({ id, nom: n.def.nom, zone: n.zone.id, coord: n.coord, role: n.def.role })),
+  // L'Arrière-boutique n'est nulle part dans le monde
+  toutesLesCartes: () => [...graphe().noeuds].filter(([id]) => !estChezSoi(id)).map(([id, n]) => ({ id, nom: n.def.nom, zone: n.zone.id, coord: n.coord, role: n.def.role })),
   chemin, caseLibre,
   etabli: id => carte(id).decors.find(d => d.id === 'etabli')?.case ?? null,
   groupes: (compte, id) => groupesDe(compte, carte(id)),
