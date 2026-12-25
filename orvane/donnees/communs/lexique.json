@@ -79,6 +79,7 @@
     {"id": "invulnerable", "mot": "Invulnérable", "groupe": "etats", "def": "Rien ne le blesse. Attends que ça passe, ou cherche ce qui le protège."},
     {"id": "mise-en-place", "mot": "Mise en place", "groupe": "combat", "def": "Avant de commencer, tu choisis ta case de départ et la Commande. Puis « Envoyez ! ».", "aussi": ["départ"]},
     {"id": "manche", "mot": "Manche", "groupe": "combat", "def": "Quand tout le monde a joué une fois, une manche est finie."},
+    {"id": "journal", "mot": "Journal du combat", "groupe": "combat", "def": "Qui a fait quoi, manche après manche. Touche le numéro de la manche pour l'ouvrir, ou relis-le depuis l'addition.", "aussi": ["historique", "résumé"], "icone": "menu-messages"},
     {"id": "heure-de-pointe", "mot": "Heure de pointe", "groupe": "combat", "def": "Un combat qui traîne finit par chauffer. Dès la manche {HEURE_DE_POINTE.manche}, tous les coups font {HEURE_DE_POINTE.pct} % de plus à chaque manche, chez toi comme en face.", "aussi": ["long", "manches"]},
     {"id": "commande", "mot": "Commande", "groupe": "combat", "def": "Un défi pour le combat : par exemple, ne jamais finir son tour collé à un ennemi. Tenue jusqu'au bout, elle donne plus d'XP ou plus de butin, à toi de choisir. Ratée, elle ne coûte rien.", "aussi": ["défi"], "icone": "menu-calendrier"},
     {"id": "addition", "mot": "Addition", "groupe": "combat", "def": "Le compte à la fin du combat : XP, Blé, objets, Commande tenue ou non.", "aussi": ["bilan"]},

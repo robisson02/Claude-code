@@ -495,7 +495,7 @@ export class SceneCombat implements Tenant {
     this.infos.occupe = true; this.majHud();
     for (let i = 0; i < l.length && !this.arrete; i++) {
       const e = l[i]!;
-      try { this.rattraper(e, final); await this.borner(this.animer(e, l[i + 1], final), 6000); } catch (x) { console.error('[combat] événement', e.type, x); }
+      try { ui.noterCombat(e, this.vu, final); this.rattraper(e, final); await this.borner(this.animer(e, l[i + 1], final), 6000); } catch (x) { console.error('[combat] événement', e.type, x); }
       this.hudSale = true;
     }
     await this.calmer();

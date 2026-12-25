@@ -19,6 +19,7 @@ import { bouton, caseObjet, fr, jauge } from '../composants';
 import { h, mouvementReduit, type Enfant } from '../dom';
 import { ouvrirPanneau, panneauExiste } from '../panneaux';
 import { portraitDe } from './frise';
+import { journal } from './journal';
 import { partAvant, pointFaible, resumeCombat } from './ticket';
 
 type Part = ResultatFinDeCombat['parArtisan'][string];
@@ -116,11 +117,13 @@ export function addition(r: ResultatFinDeCombat, etat: EtatCombat): Promise<void
   const parts = jeu.compte.artisans.flatMap(a => (r.parArtisan[a.id] ? [[a, r.parArtisan[a.id]!] as const] : [])), somme = (k: 'xp' | 'ble') => parts.reduce((s, [, p]) => s + p[k], 0);
   const faible = r.victoire ? null : pointFaible(etat), abandon = !!etat.resultat?.abandon, tampon = r.victoire ? 'Victoire' : 'Service raté';
   const suite = bouton('Continuer', { genre: 'principal', large: true, cle: 'continuer', clic: () => ouverte?.() });
+  const relire = journal().manches.length ? h('p.ticket__journal', null, bouton('Relire le combat', { petit: true, icone: 'menu-messages', cle: 'journal', clic: () => void ouvrirPanneau('journal') })) : null;
   const papier = h('div.ticket__papier', { tabindex: '-1' },
     h('header.ticket__tete', null, h('img.ticket__epis', { src: './ressources/ui/epis.webp', alt: '' }), h('h2', { id: 'addition-titre' }, 'L’addition'), h('p', null, fr(resumeCombat(etat, r.victoire)))),
     h('strong.tampon', { data: { long: tampon.length > 9 ? 'oui' : null } }, h('span', null, tampon)),
     r.victoire ? null : h('p.ticket__consolation', null, abandon ? 'Tu as rendu ton tablier : pas d’addition cette fois.' : 'Rien n’est perdu : tu gardes tout ce que tu avais. Reprends des forces, et reviens.',
       faible ? h('span.ticket__conseil', null, iconeElement(faible.element, 26), h('span', null, fr('Un conseil : '), h('span', { style: 'white-space:nowrap' }, faible.nom), ' craint ', h('strong', null, CRAINTES[faible.element]), '.')) : null),
+    r.victoire ? null : relire,
     r.zoneLiberee && D.existe('zone', r.zoneLiberee) ? h('div.ticket__fete', null, h('img', { src: './ressources/ui/sceau.webp', alt: '' }), h('span', null, h('small', null, 'Zone libérée'), h('strong', null, fr(D.zone(r.zoneLiberee).nom)))) : null,
     ligneCommande(etat), lignePrime(r, parts.length === 1),
     r.victoire || parts.some(([, p]) => p.xp || p.objets.length) ? parts.map(([a, p]) => part(a, p, etat, parts.length === 1)) : null,
@@ -128,6 +131,7 @@ export function addition(r: ResultatFinDeCombat, etat: EtatCombat): Promise<void
     r.feve && D.existe('objet', r.feve) ? h('div.ticket__fete', null, caseObjet(D.objet(r.feve), { taille: 54 }), h('span', null, h('small', null, 'Tu as trouvé la fève'), h('strong', null, fr(D.objet(r.feve).nom)))) : null,
     premieresFois(r.bestiaire, etat), quetes(r.quetes, parts.map(([a]) => a)),
     r.succes.length ? rubrique(r.succes.length > 1 ? 'Succès obtenus' : 'Succès obtenu', h('ul.ticket__liste', null, r.succes.map(s => h('li', null, iconeUi('menu-succes', 30), h('span', null, h('strong', null, fr(s.nom)), h('small', null, fr(s.texte))), h('b', null, `+${s.points}`))))) : null,
+    r.victoire ? relire : null,
     h('footer.ticket__fin', null, h('p', null, r.victoire ? 'Service compris. Merci, et à la prochaine fournée !' : 'La maison garde ta table.'), h('span.ticket__barres', { 'aria-hidden': 'true' })));
   const racine = h('div.addition', { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'addition-titre', data: { issue: r.victoire ? 'victoire' : 'ratee' } }, h('div.ticket', null, papier), h('div.addition__suite', null, suite));
   const touches = (e: KeyboardEvent) => { if (e.key === 'Escape' && !couche('dialogue').inert) { e.preventDefault(); e.stopImmediatePropagation(); ouverte?.(); } };

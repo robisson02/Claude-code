@@ -9,7 +9,7 @@ import type {
 import type {
   Artisan, Compte, Emplacement, EtatGroupe, InstanceObjet
 } from './etat';
-import type { ArtisanCombat, CarteCombat, EtatCombat, MonstreCombat, OptionsCombat, ResultatAction } from '../combat/types';
+import type { ArtisanCombat, CarteCombat, EtatCombat, Evenement, MonstreCombat, OptionsCombat, ResultatAction } from '../combat/types';
 
 export interface Resultat { ok: boolean; raison?: string }
 
@@ -438,6 +438,8 @@ export interface ModuleUI {
   majHud(): void;
   hudCombat(etat: EtatCombat | null, actions?: ActionsHudCombat): void;
   majCombat(etat: EtatCombat, infos: InfosCombat): void;
+  /** Le journal du combat : chaque événement, au moment où on le montre. `etat` : ce qu'on voyait juste avant ; `apres` : ce qu'on verra à la fin. */
+  noterCombat(evenement: Evenement, etat: EtatCombat, apres: EtatCombat): void;
   message(texte: string, genre?: EvenementsBus['message']['genre']): void;
   confirmer(texte: string, opts?: { titre?: string; oui?: string; non?: string; danger?: boolean }): Promise<boolean>;
   choisir(titre: string, options: OptionChoix[], opts?: { texte?: string; annuler?: string | null }): Promise<string | null>;

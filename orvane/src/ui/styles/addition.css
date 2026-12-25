@@ -51,3 +51,4 @@
   .addition { flex-direction: row; gap: 18px; } .ticket { width: min(470px, 62%); max-height: 100%; } .addition__suite { width: 210px; align-self: flex-end; padding-bottom: 6px; }
 }
 @media (min-width: 900px) and (min-height: 520px) { .ticket { max-height: min(760px, 100% - 70px); } }
+.ticket__journal { display: grid; justify-items: center; margin: 14px 0 0; }

@@ -202,6 +202,7 @@ Dans le grand monde :
 
 **Le repère** : sur la carte du monde, « Y aller » plante un repère sur un lieu, et la brigade part aussitôt. La boussole y mène, passages et fours compris,
 avant la quête suivie ; il s'enlève tout seul à l'arrivée.
+
 **À pied**, on va dans huit directions, sans couper les coins ; au combat, on n'en a que quatre.
 
 **La marche de carte en carte** : un toucher sur la boussole suffit pour toute la route. La brigade s'arrête en arrivant, dès qu'un objectif est rempli, qu'une
@@ -259,6 +260,7 @@ La première fois qu'on entre dans un pays, un court texte le raconte (`texteArr
   sans fin. Un réglage le coupe.
 - **L'heure de pointe** : à partir de la manche 20, tous les coups des deux camps font 10 % de plus à chaque manche, et cela se multiplie (+10 %, +21 %, +33 %…). Aucun
   combat ne dure pour toujours.
+- **Le journal du combat** : qui a fait quoi, manche après manche, avec les mêmes portraits et les mêmes icônes qu'à l'écran. On l'ouvre en touchant le numéro de la manche, dans le menu du combat, ou après coup depuis l'addition (« Relire le combat »). Il ne dit rien que le joueur n'ait pu voir : un piège adverse y reste « un geste discret », et le Vivaloup sous la laine y garde son nom de mouton.
 
 ## 6. Métiers
 

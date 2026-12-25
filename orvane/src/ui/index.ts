@@ -24,6 +24,7 @@ import { chargement } from './base/chargement';
 import { dialogue, dialogueOuvert, quitterDialogue } from './base/dialogue';
 import { addition, additionOuverte, fermerAddition } from './hud/addition';
 import { annulerGeste, hudCombat, majCombat } from './hud/combat';
+import { journal } from './hud/journal';
 import { hudExploration, majHud } from './hud/exploration';
 import { cadeaux } from './panneaux/monde/quete';
 
@@ -31,7 +32,7 @@ import { cadeaux } from './panneaux/monde/quete';
 import.meta.glob('./panneaux/*.ts', { eager: true });
 
 /** Ce qui se consulte en plein combat ou devant l'addition. Le reste ferait voyager la brigade ou viderait son sac au mauvais moment. */
-const EN_SERVICE = new Set(['fiche-monstre', 'fiche-sort', 'fiche-objet', 'bestiaire', 'lexique', 'reglages', 'titre', 'creation']);
+const EN_SERVICE = new Set(['fiche-monstre', 'fiche-sort', 'fiche-objet', 'bestiaire', 'journal', 'lexique', 'reglages', 'titre', 'creation']);
 const occupe = (): string | null => (additionOuverte() ? 'Règle d’abord l’addition.' : document.documentElement.classList.contains('en-combat') ? 'Finis d’abord ton service.' : null);
 
 /** Les grands moments s'annoncent d'eux-mêmes : personne n'a besoin de les demander. */
@@ -69,6 +70,7 @@ export const ui: ModuleUI = {
   retour: () => fermerBulle() || fermerBoite() || retourPanneau() || fermerAddition() || quitterDialogue() || annulerGeste(),
   hudExploration, majHud,
   hudCombat, majCombat,
+  noterCombat: (e, etat, apres) => journal().noter(e, etat, apres),
   message, confirmer, choisir, dialogue, arrivee,
   annonce: (titre, sousTitre, genre) => annonce(titre, sousTitre, genre),
   lire: (titre, texte, bouton) => annoncerBoite(titre, h('p.boite__texte', null, fr(texte)), bouton),

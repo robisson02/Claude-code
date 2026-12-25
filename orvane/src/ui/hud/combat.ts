@@ -21,6 +21,7 @@ import { creerBarre } from './barre';
 import { ranger, texteRayon } from './cases';
 import { creerFiche, resumeEtats } from './fiche-combattant';
 import { bouclierDe, creerFrise, maxUtile, portraitDe } from './frise';
+import { nouveauJournal } from './journal';
 import { creerMiseEnPlace } from './mise-en-place';
 import { partie, poserAttribut, poserStyle, poserTexte } from './outils';
 
@@ -37,7 +38,7 @@ function creer(etat0: EtatCombat, a: ActionsHudCombat): Hud {
   const moi = (): Combattant | null => etat.combattants.find(c => c.id === pupitreDe) ?? null, jeJoue = () => infos.moi !== null && !infos.occupe;
 
   // --- Les pièces ---
-  const frise = creerFrise(id => a.regarder(infos.regarde === id ? null : id)), bandeau = creerBandeau(), fiche = creerFiche(() => a.regarder(null)), mise = creerMiseEnPlace(a), ardoise = creerArdoise(() => { renoncer(); });
+  const frise = creerFrise(id => a.regarder(infos.regarde === id ? null : id), () => void ouvrirPanneau('journal')), bandeau = creerBandeau(), fiche = creerFiche(() => a.regarder(null)), mise = creerMiseEnPlace(a), ardoise = creerArdoise(() => { renoncer(); });
   const barre = creerBarre({
     choisir(c) {
       if (infos.moi === null) return refuser('Ce n’est pas ton tour');
@@ -92,6 +93,7 @@ function creer(etat0: EtatCombat, a: ActionsHudCombat): Hud {
       ...miens.map(c => (c.controle === 'ia'
         ? { id: `main:${c.id}`, texte: plusieurs ? `Reprendre ${c.nom} en main` : 'Reprendre la main', detail: 'C’est toi qui joueras ses tours.', icone: 'menu-artisan' }
         : { id: `aide:${c.id}`, texte: plusieurs ? `Confier ${c.nom} à l’aide` : 'Confier mes tours à l’aide', detail: 'L’aide joue à ta place, honnêtement.', icone: 'menu-brigade' })),
+      { id: 'journal', texte: 'Journal du combat', detail: 'Qui a fait quoi, manche après manche.', icone: 'menu-messages' },
       ...(panneauExiste('lexique') ? [{ id: 'lexique', texte: 'Lexique', detail: 'CM, Rideau, Entamé… tous les mots du combat.', icone: 'menu-aide' }] : []),
       ...(panneauExiste('reglages') ? [{ id: 'reglages', texte: 'Réglages', icone: 'menu-reglages' }] : []),
       { id: 'abandonner', texte: 'Abandonner', detail: 'La brigade rentre au dernier four, sans rien gagner.', icone: 'menu-retour' }
@@ -192,6 +194,7 @@ export function hudCombat(etat: EtatCombat | null, actions?: ActionsHudCombat): 
   retenirAnnonces('combat', true);
   // Un sac ou une carte restés ouverts cacheraient le combat, minuteur en marche.
   while (fermerPanneau(undefined, true));
+  nouveauJournal();
   hud = creer(etat, actions);
   couche('hud').append(hud.racine);
   hud.maj(etat, VIDE);

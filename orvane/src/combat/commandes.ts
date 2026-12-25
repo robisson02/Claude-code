@@ -49,7 +49,7 @@ export function chuteCommande(etat: Etat, m: Acteur, coup: Coup, ev: Evenement[]
   if (k.choisie === 'a-la-chaine') {
     const attendu = k.ordre?.[k.prochain ?? 0];
     if (attendu === m.id) k.prochain = (k.prochain ?? 0) + 1;
-    else violerCommande(etat, 'a-la-chaine', null, ev, m.nom + ' est tombé avant ' + (trouver(etat, attendu)?.nom ?? 'son tour'));
+    else { const a = trouver(etat, attendu)?.nom; violerCommande(etat, 'a-la-chaine', null, ev, a === m.nom ? 'il fallait d\'abord l\'autre ' + a : m.nom + ' tombe avant ' + (a ?? 'son tour')); }
   }
-  if (k.choisie === 'fait-main' && !coup.outil) violerCommande(etat, 'fait-main', null, ev, m.nom + ' est tombé sans Coup d\'outil');
+  if (k.choisie === 'fait-main' && !coup.outil) violerCommande(etat, 'fait-main', null, ev, m.nom + ' tombe sans Coup d\'outil');
 }
