@@ -490,7 +490,8 @@ export class Joueur {
     b.jamais = D.tout.quetes.filter(q => this.voulue(q) && !this.a.quetes[q.id]).map(q => ({ quete: q.id, raison: systeme.empechementQuete(this.compte, this.a, q) ?? 'proposée, jamais prise' }));
     if (this.genres) return b;
     b.cartesPerdues = monde.toutesLesCartes().map(c => c.id).filter(c => !this.vues.has(c) && !estSalle(c));
-    b.habitantsPerdus = D.tout.pnj.filter(p => !this.vus.has(p.id)).map(p => p.id);
+    // Qui n'est là que la nuit n'est pas perdu : on va l'attendre chez lui
+    b.habitantsPerdus = D.tout.pnj.filter(p => !this.vus.has(p.id) && this.trouver(p.id)).map(p => p.id);
     b.secretsPerdus = D.tout.secrets.flatMap(x => { const raison = this.percer(x); return raison ? [{ secret: x.id, raison }] : []; });
     return b;
   }

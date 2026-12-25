@@ -8,7 +8,7 @@ import { brigade } from './compte';
 import { visite } from './donjons';
 import { compter } from './objets';
 import { compteDe } from './outils';
-import { defQuete, pnjDeFin, progression, quetesARendre, quetesProposees, quiMeneA } from './quetes';
+import { defQuete, pnjDeFin, progression, quetesARendre, quetesEnCours, quetesProposees, quiMeneA } from './quetes';
 import { villageDe } from './voyage';
 
 const chez = (pnj: string | undefined): Cible[] => (pnj && D.existe('pnj', pnj) ? [{ cartes: [D.pnj(pnj).carte], pnj }] : []);
@@ -27,13 +27,13 @@ const DEHORS: readonly CarteDef['role'][] = ['sauvage', 'remarquable', 'entree-d
 /** Là où des groupes se promènent, quels qu'ils soient. */
 const promenades = (l: readonly ZoneDef[]): Cible[] => { const cartes = l.flatMap(z => z.cartes).filter(c => DEHORS.includes(c.role)).map(c => c.id); return cartes.length ? [{ cartes, monstres: [] }] : []; };
 
-/** Les cartes où ces monstres se promènent. Les sbires n'ont pas de pays : on les trouve sur les cartes envahies. */
+/** Les cartes où ces monstres se promènent. Les sbires n'ont pas de pays : on les trouve sur les cartes envahies, d'où ils chassent les bêtes du pays tant qu'il n'est pas libéré. */
 function chasse(ids: readonly string[], ici: string | null, artisan: Artisan): Cible[] {
   return ids.flatMap(id => {
     // Au bout de son donjon ; sans donjon, chez qui le défie
     if (D.existe('boss', id)) { const d = D.tout.donjons.find(x => x.boss === id); return d ? entree(d.id, artisan) : quiMeneA(`combat:${id}`).flatMap(p => chez(p)); }
     if (!D.existe('monstre', id)) return [];
-    const m = D.monstre(id), sbire = !m.zone, cartes = zone(m.zone ?? ici).flatMap(z => z.cartes).filter(c => DEHORS.includes(c.role) && (!sbire || c.groupes?.envahie)).map(c => c.id);
+    const m = D.monstre(id), libre = !!compteDe(artisan)?.monde.zonesLiberees[m.zone ?? ''], cartes = zone(m.zone ?? ici).flatMap(z => z.cartes).filter(c => DEHORS.includes(c.role) && (m.zone ? libre || !c.groupes?.envahie : c.groupes?.envahie)).map(c => c.id);
     return cartes.length ? [{ cartes, monstres: [id] }] : [];
   });
 }
@@ -104,6 +104,16 @@ export function ciblesDeQuete(artisan: Artisan, id: string): Cible[] {
   if (reste.length) return reste.filter(c => !c.etal || c.achat || !reste.some(d => d.achat && d.pnj === c.pnj));
   const village = q.zone ? villageDe(q.zone) : null;
   return village ? [{ cartes: [village] }] : [];
+}
+
+/** Les bêtes que les quêtes en cours de la brigade viennent chercher sur cette carte : une liste par objectif, où n'importe laquelle convient ; la quête suivie d'abord. */
+export function proies(compte: Compte, carte: string): string[][] {
+  return brigade(compte).flatMap(a => quetesEnCours(a).flatMap(q => (progression(a, q.id)?.objectifs ?? []).flatMap(o => {
+    if (o.fait >= o.total || (o.def.type !== 'tuer' && o.def.type !== 'rapporter')) return [];
+    const cibles = ciblesDe(o.def, q, a, o.total - o.fait), ici = cibles.filter(c => c.cartes.includes(carte)).flatMap(c => c.monstres ?? []);
+    // Ce qui se cueille ou s'achète aussi n'a pas besoin qu'une bête vienne exprès
+    return ici.length && cibles.every(c => c.monstres) ? [ici] : [];
+  })));
 }
 
 /** Les cartes où l'on vient de chercher en vain ce qu'attend l'étape : la boussole fait le tour du pays, au lieu d'aller et venir entre deux cartes vides. */

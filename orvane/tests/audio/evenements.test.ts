@@ -2,6 +2,7 @@
 import { describe, expect, it, test } from 'vitest';
 import { effetPour } from '../../src/audio/evenements';
 import { EFFETS } from '../../src/audio/manifeste';
+import { effetsDeBoss } from '../combat/effets-de-boss';
 import type { Addition, AnnonceBoss, Evenement } from '../../src/combat/types';
 
 /** Les champs de l'événement `T` (plusieurs noms peuvent partager une forme). */
@@ -38,6 +39,11 @@ describe('le bruit d’un événement', () => {
   it('fête la victoire, plaint la défaite, se réjouit d’un bien et regrette un mal', () => {
     expect([un('fin'), un('fin', { vainqueur: 'monstres' })]).toEqual(['victoire', 'defaite']);
     expect([un('etat'), un('etat', { action: 'fini' }), un('bonus'), un('bonus', { valeur: -5 })]).toEqual(['bonus', null, 'bonus', 'malus']);
+  });
+  it('chaque effet que joue un boss a son bruit à lui', () => {
+    const noms = effetsDeBoss(); expect(noms.length).toBeGreaterThan(180);
+    expect(noms.filter(effet => un('boss-effet', { effet }) === 'lancer-neutre')).toEqual([]);
+    expect(['terre-barrage', 'choc-barrage', 'envol-moineau', 'recharge-ventre', 'ding-tirage'].map(effet => un('boss-effet', { effet }))).toEqual(['impact-terroir', 'choc', 'bond', 'soin', 'tour']);
   });
   it('trouve un bruit aux effets de boss, même inconnus', () => { expect(['soldes', 'rugissement', 'vague-de-lait', 'ruee', 'jamais-vu', 'soin'].map(effet => un('boss-effet', { effet }))).toEqual(['boss-rire', 'boss-grondement', 'impact-eaudace', 'choc', 'lancer-neutre', null]); });
   it('laisse passer sans bruit un événement qu’il ne connaît pas', () => { expect(effetPour({ type: 'nouveaute' } as unknown as Evenement)).toBeNull(); });

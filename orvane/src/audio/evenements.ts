@@ -9,6 +9,16 @@ const GOUT = { F: 'flambee', E: 'eaudace', T: 'terroir', S: 'souffle', C: 'eclai
 /** Les états qui font plaisir à celui qui les porte. */
 const HEUREUX: ReadonlySet<EtatId> = new Set<EtatId>(['derobe', 'plante', 'glissant', 'nappe', 'feve', 'maree-haute', 'maree-basse', 'invulnerable']);
 
+/** Les effets de boss dont le nom ne dit pas le bruit, ou le dit de travers (« barrage » n'est pas la rage, « moineau » n'est pas de l'eau). */
+const A_PART: Readonly<Record<string, NomEffet>> = {
+  lucidite: 'page', 'voeux-offerts': 'bonus', courant: 'impact-eaudace', 'terre-barrage': 'impact-terroir', 'boum-barrage': 'choc', 'choc-barrage': 'choc', 'ole-torchon': 'lancer-souffle', 'ding-tirage': 'tour',
+  'boutique-ouvre': 'tour', 'champi-gnon': 'choc', garde: 'parade', compte: 'bonus', 'fil-coupe': 'piege-declenche', 'pousse-boutique': 'impact-terroir', 'ficelle-casse': 'piege-declenche',
+  'dechire-carton': 'page', 'dechire-film': 'page', 'dechire-blister': 'impact-eclair', 'dechire-polystyrene': 'impact-souffle', 'dechire-bulle': 'toucher', 'dechire-sachet': 'objet', 'blister-fendu': 'impact-eclair',
+  'biscuit-sort': 'bond', 'boite-pliee': 'page', 'renvoi-film': 'poussee', 'sachet-vole': 'lancer-souffle', 'bulle-pop': 'toucher', 'colis-tombe': 'choc', 'carton-livre': 'choc', 'chute-arrivage': 'choc',
+  grille: 'impact-flambee', miettes: 'croquer', 'eau-armure': 'impact-eaudace', 'brume-tombe': 'impact-souffle', 'brume-dissipee': 'lancer-souffle', oreilles: 'bonus', 'rire-apaise': 'soin', 'hurle-larsen': 'impact-eclair',
+  'poudre-miettes': 'croquer', 'chute-brindille': 'piege-pose', 'envol-moineau': 'bond', 'recharge-ventre': 'soin', 'tic-du-pied': 'tic', 'garde-balancier': 'choc',
+  'sac-vole': 'ble', 'sac-en-joue': 'croquer', 'rat-fle': 'ble', recrache: 'ble', 'rat-fle-ratee': 'malus', 'trone-casse': 'choc', 'sac-rendu': 'ble'
+};
 /** Les mots des effets de boss, du plus précis au plus vague. Un effet inconnu fait un souffle neutre. */
 const BOSS: readonly [RegExp, NomEffet | null][] = [
   [/^(soin|depart)$/, null], // le moteur les double d'un événement ordinaire
@@ -27,7 +37,7 @@ const BOSS: readonly [RegExp, NomEffet | null][] = [
   [/ruee|charge|coup|ecras|choc|boum|chute|effondr|tombe/, 'choc'], [/pouss|recul|roul|chariot|caddie|gliss/, 'poussee'], [/saut|bond|envol|plonge/, 'bond'],
   [/appel|renfort|invoqu|ponte|eclos|naiss/, 'invocation'], [/recharge|regener|repas|festin/, 'soin']
 ];
-const effetBoss = (nom: string): NomEffet | null => { const r = BOSS.find(([m]) => m.test(nom)); return r ? r[1] : 'lancer-neutre'; };
+const effetBoss = (nom: string): NomEffet | null => { if (Object.hasOwn(A_PART, nom)) return A_PART[nom]!; const r = BOSS.find(([m]) => m.test(nom)); return r ? r[1] : 'lancer-neutre'; };
 
 /** `sol` : matière sous les pieds du marcheur. Un « deplacement » rend un seul pas, à rejouer à chaque case. */
 export function effetPour(e: Evenement, sol = ''): NomEffet | null {

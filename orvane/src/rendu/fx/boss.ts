@@ -45,9 +45,12 @@ const REPLI: Scenette = (r, de, cases, but) => {
   return 440;
 };
 
+const simple = (effet: string): string => effet.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+/** Cet effet a-t-il sa scène, propre à lui ou reconnue par un mot ? */
+export const aSaScene = (effet: string): boolean => { const nom = simple(effet); return Object.hasOwn(GESTES, nom) || SCENES.some(([m]) => m.test(nom)); };
 /** Joue l'effet et rend sa durée, en ms. */
 export function jouerBoss(r: Regie, effet: string, de: Cible | null, cases: readonly Case[]): number {
-  const nom = effet.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''), pts = cases.map(c => r.vue.point(c)), n = pts.length || 1;
+  const nom = simple(effet), pts = cases.map(c => r.vue.point(c)), n = pts.length || 1;
   const but = pts.length ? r.cible({ x: pts.reduce((s, p) => s + p.x, 0) / n, y: pts.reduce((s, p) => s + p.y, 0) / n }) : de, centre = r.vue.camera.centre, d = de ?? but ?? r.cible({ x: centre.x, y: centre.y + 40 });
   const propre = GESTES[nom];
   if (propre) return propre(r, d, cases, but ?? d);

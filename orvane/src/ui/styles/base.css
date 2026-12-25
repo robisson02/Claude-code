@@ -8,6 +8,8 @@
 /* --- Les petites bandes du haut --- */
 .bandes { position: absolute; top: calc(var(--haut) + var(--bandes-y, 112px)); left: calc(8px + var(--gauche)); right: calc(8px + var(--droite)); display: grid; justify-items: center; gap: 9px; }
 [data-dessus='panneau'] .bandes { top: calc(var(--haut) + 68px); }
+/* Sur l'addition, elles passent en bas : le haut du ticket porte la zone libérée et les gains */
+:root:has([data-issue]) .bandes { top: auto; bottom: calc(var(--bas) + 78px); }
 .bande { display: flex; align-items: center; gap: 9px; max-width: min(440px, 100%); min-height: 42px; padding: 6px 15px 6px 8px; border-radius: 12px; font-weight: 700; font-size: .98rem; line-height: 1.22; color: #F6EFDF;
   background: url('/ressources/ui/ardoise.webp') #2D3236; background-size: 240px; box-shadow: inset 0 0 14px rgb(0 0 0 / .45), 0 0 0 2px #6B4326, 0 0 0 3.5px #C2935A, 0 6px 14px rgb(15 8 0 / .45); animation: bande-entre .24s cubic-bezier(.2, 1.3, .4, 1) both; }
 .bande--part { animation: bande-part .2s ease-in both; }
