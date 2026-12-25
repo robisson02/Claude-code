@@ -4,7 +4,7 @@ import type { Combattant } from '../../combat/types';
 import { D } from '../../donnees';
 import { iconeObjet, iconeSort, iconeUi } from '../../rendu/icones';
 import { appuiLong, h } from '../dom';
-import { infobulle } from '../base/bulles';
+import { infobulle, rafraichirBulle } from '../base/bulles';
 import { marque, nomElement, texteRayon } from './cases';
 import { partie, poserAttribut, poserTexte } from './outils';
 
@@ -53,6 +53,7 @@ export function creerBarre(g: Gestes): { racine: HTMLElement; maj(c: Combattant,
         e.hidden = !m;
         if (m) poserTexte(e, m.texte);
       }
+      rafraichirBulle();
     },
     toucher(n) { [...boutons.values()][n]?.click(); }
   };

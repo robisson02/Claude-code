@@ -3,12 +3,14 @@ import { h, type Enfant } from '../dom';
 import { couche } from './couches';
 
 let bulle: HTMLElement | null = null;
+/** L'élément survolé qui a ouvert la bulle, et de quoi la réécrire. */
+let source: { e: HTMLElement; contenu: () => Enfant } | null = null;
 const MARGE = 8;
 
 export function fermerBulle(): boolean {
   if (!bulle) return false;
   bulle.remove();
-  bulle = null;
+  bulle = source = null;
   for (const n of ['pointerdown', 'wheel', 'resize'] as const) removeEventListener(n, fermerBulle, true);
   removeEventListener('keydown', echap, true);
   return true;
@@ -34,10 +36,20 @@ export function montrerBulle(ancre: Element, contenu: Enfant): void {
   });
 }
 
+/** Ce que la bulle ouverte explique vient de changer (un tour commence, la barre est redessinée) : elle se réécrit, ou se ferme. */
+export function rafraichirBulle(): void {
+  if (!bulle || !source) return;
+  const s = source, avant = bulle.textContent;
+  if (!s.e.isConnected) { fermerBulle(); return; }
+  if (h('div', null, s.contenu()).textContent === avant) return;
+  montrerBulle(s.e, s.contenu());
+  source = s;
+}
+
 /** Explique `e` au survol de la souris et quand le clavier s'y pose. Au doigt, on garde l'appui long pour les fiches. */
 export function infobulle(e: HTMLElement, contenu: () => Enfant): void {
   let t = 0;
-  const montrer = () => { if (e.isConnected) montrerBulle(e, contenu()); }, cacher = () => { clearTimeout(t); fermerBulle(); };
+  const montrer = () => { if (e.isConnected) { montrerBulle(e, contenu()); source = { e, contenu }; } }, cacher = () => { clearTimeout(t); fermerBulle(); };
   e.addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse') t = window.setTimeout(montrer, 380); });
   e.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') cacher(); });
   e.addEventListener('pointerdown', () => clearTimeout(t));
