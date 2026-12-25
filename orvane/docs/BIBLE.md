@@ -200,8 +200,11 @@ Dans le grand monde :
   **tapis roulants** du Massif-Centrale ; **monte-plats** des Purénées ; **toboggan** des Monts d'Or ; **passe-plats** jumeaux ;
   **chariot de la Nationale** ; **sac-à-dos volant** (la mouette) pour revenir au dernier Four depuis n'importe où (objet « Retour au four »).
 
-**Le repère** : sur la carte du monde, « Y aller » plante un repère sur un lieu. La boussole y mène, passages et fours compris, avant la quête suivie ;
-il s'enlève tout seul à l'arrivée.
+**Le repère** : sur la carte du monde, « Y aller » plante un repère sur un lieu, et la brigade part aussitôt. La boussole y mène, passages et fours compris,
+avant la quête suivie ; il s'enlève tout seul à l'arrivée.
+**La marche de carte en carte** : un toucher sur la boussole suffit pour toute la route. La brigade s'arrête en arrivant, dès qu'un objectif est rempli, qu'une
+boîte s'ouvre ou qu'il faut choisir (un four, un prix), à l'entrée d'un pays jamais vu, et quand on touche le paysage. Un décor de chasse se cherche à l'œil :
+là, une carte par toucher.
 
 ### 4.6 Le temps et le ciel
 Une journée de jeu dure 24 minutes. L'heure change la lumière (aube, jour, soir, nuit) et l'ambiance sonore, jamais les règles de combat ;
@@ -365,7 +368,7 @@ niveau 192. Celles des pays (dix-sept mascottes, dix montures) se gagnent toujou
   en bas, menus ronds (Sac, Artisan, Sorts, Quêtes, Carte, Plus ; la Brigade et le reste sont dans « Plus »). Suivi de quête discret. Le doigt marche, touche, glisse, pince.
 - **La boussole de quête** : un médaillon de laiton au bord de l'écran, dont la pointe montre ce qu'attend la quête suivie (une personne, un
   monstre, une porte de donjon, une récolte), ou le bord de carte et le passage qui y mènent. Sans quête suivie, elle montre qui propose la suite de
-  l'histoire. On la touche, l'artisan y marche. Elle s'efface quand la personne cherchée se voit déjà (elle porte un « ! », un « ? » ou des points
+  l'histoire. On la touche, la brigade y marche, de carte en carte (§4.5). Elle s'efface quand la personne cherchée se voit déjà (elle porte un « ! », un « ? » ou des points
   de suspension), et se tait dans les donjons. Un réglage l'éteint.
 - **Combat** : l'écran déjà éprouvé (frise, barre de sorts, aperçu en deux touchers, repères des sorts grisés, Minuteur, Accélérer),
   étendu à la brigade.

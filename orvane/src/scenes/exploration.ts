@@ -1,5 +1,5 @@
 // L'exploration : marcher, parler, récolter, prendre un passage, toucher un groupe. Une carte à la fois.
-import type { CarteJouable, Cible, EtapeRoute } from '../types/api';
+import type { Cap, CarteJouable, Cible, EtapeRoute } from '../types/api';
 import type { Bord, Case, Direction } from '../types/commun';
 import type { MoyenVoyage, PassageDef, PnjDef } from '../types/contenu';
 import type { Artisan, EtatGroupe } from '../types/etat';
@@ -24,6 +24,7 @@ import { CHASSE } from '../systeme/constantes';
 import { montrerRepere, retenirAnnonces, suivreRepere, ui } from '../ui';
 import { cortege } from './compagnons';
 import { imageDuCap, motDuCap } from './guide';
+import { Marche } from './marche';
 import { Passants } from './passants';
 import { Piste } from './piste';
 import type { Plateau, Tenant } from './plateau';
@@ -58,6 +59,8 @@ interface EtabliVu { case: Case; image: Phaser.GameObjects.Image }
 
 /** Ce que montre la boussole : un point du monde (null : il n'est plus là), et comment y aller. `signe` : la cible porte déjà un signe au-dessus d'elle. */
 interface Vise { point(): { x: number; y: number } | null; aller(): void; signe?: boolean }
+/** On ne dit qu'une fois comment s'arrêter. */
+let averti = false;
 
 export class Exploration implements Tenant {
   carte: CarteJouable | null = null;
@@ -79,6 +82,9 @@ export class Exploration implements Tenant {
   private passages: PassageVu[] = [];
   private etabli: EtabliVu | null = null;
   private vise: Vise | null = null;
+  /** Ce que sert la boussole, et la marche qui y mène de carte en carte. */
+  private cap: Cap | null = null;
+  private readonly marche = new Marche();
   /** Le four où sortir pour la quête suivie, quand la route passe par là. */
   private fourVoulu: string | null = null;
   private readonly secrets = new Secrets();
@@ -155,6 +161,8 @@ export class Exploration implements Tenant {
     this.ambiance(carte);
     if (p.village?.fete) void this.passants.venir(vue, carte);
     this.occupe = false; this.derniereCase = this.moi!.case; this.signature = signatureBrigade();
+    // On marche encore vers le même but : on continue, le temps de sortir de l'engin
+    if (this.recits.length || ui.ouvert() || !this.marche.continuer(this.cap, a)) this.marche.arreter(); else setTimeout(() => { if (n === this.entree && !this.occupe) this.vise?.aller(); }, o.par && !p.reduit ? 1000 : 0);
     if (o.par && !p.reduit) {
       const d = this.passages.find(q => q.def.moyen === o.par && memes(q.acces, this.moi!.case));
       void arriver(o.par, { vue, pions: [this.moi!, ...this.suiveurs], passage: d?.case ?? null, engin: d?.objet?.image ?? null });
@@ -177,7 +185,7 @@ export class Exploration implements Tenant {
   }
 
   /** Rend le plateau : on part au combat ou au titre. */
-  partir(): void { this.entree++; this.vider(); if (this.p.estTenuPar(this)) this.p.tenir(null); }
+  partir(): void { this.entree++; this.marche.arreter(); this.vider(); if (this.p.estTenuPar(this)) this.p.tenir(null); }
   detruire(): void { this.partir(); this.quitter.forEach(f => f()); }
   private vider(): void {
     this.moi = null; this.suiveurs = []; this.trace = []; this.habitants.clear(); this.groupes.clear(); this.recoltes.clear(); this.passages = []; this.etabli = null; this.intention = null; this.but = null; this.trajet++; this.vise = null; montrerRepere(null); this.secrets.vider(); this.piste?.detruire(); this.piste = null;
@@ -406,6 +414,7 @@ export class Exploration implements Tenant {
     this.occupe = false;
     if (!r.ok) { ui.message(r.raison!, 'refus'); return; }
     const secret = systeme.revenirSecret(jeu.compte, jeu.artisan, vers, de);
+    if (secret) this.marche.arreter();
     if (secret?.suite.quoi === 'trouve') retenirAnnonces('secret', true, true);
     await this.entrer();
     if (secret && this.moi) void this.secrets.arriver(secret.def, secret.suite, this.moi); else retenirAnnonces('secret', false);
@@ -534,6 +543,7 @@ export class Exploration implements Tenant {
   }
   /** Un voyage décidé ailleurs (panneau des fours, passeur) : la brigade a déjà changé de carte, mais on la voit encore ici. */
   async embarquerPour(moyen: MoyenVoyage): Promise<void> {
+    if (moyen === 'retour-au-four') this.marche.arreter();
     const { moi } = this, q = moi && this.passages.find(x => x.def.moyen === moyen && loin(x.acces, moi.case) <= 1);
     if (moi && (q || moyen === 'retour-au-four')) await this.embarquer(moyen, q ?? null); else son.jouer(moyen === 'four-banal' ? 'four' : 'porte');
   }
@@ -583,15 +593,23 @@ export class Exploration implements Tenant {
   /** Relit la quête suivie et pose la boussole sur ce qu'elle attend. */
   private viserLaQuete(): void {
     const cap = this.carte && (jeu.compte.options.boussole || systeme.repere(jeu.compte) || systeme.chasse(jeu.compte)?.suivie || systeme.primeSuivie(jeu.compte)) ? systeme.cap(jeu.compte, jeu.artisan, c => !!this.trouver(c)) : null, vise = cap && (cap.route ? this.viserPas(cap.route) : this.trouver(cap.cible));
-    this.vise = vise; this.fourVoulu = cap?.route?.four ?? null;
-    montrerRepere(cap && vise ? { cle: JSON.stringify([this.carte!.id, cap]), texte: motDuCap(cap), ...(cap.cible.objectif === undefined ? {} : { objectif: cap.cible.objectif }), ...(cap.cible.porter && !cap.route ? { geste: 'la regarder' } : {}), image: () => imageDuCap(cap), aller: () => { if (this.occupe) return; son.jouer('toucher'); vise.aller(); } } : null);
+    this.vise = vise; this.cap = vise && cap; this.fourVoulu = cap?.route?.four ?? null;
+    montrerRepere(cap && vise ? { cle: JSON.stringify([this.carte!.id, cap]), texte: motDuCap(cap), ...(cap.cible.objectif === undefined ? {} : { objectif: cap.cible.objectif }), ...(cap.cible.porter && !cap.route ? { geste: 'la regarder' } : {}), image: () => imageDuCap(cap), aller: () => { if (this.occupe) return; son.jouer('toucher'); if (this.suivre() && !averti) { averti = true; ui.message('En route ! Touche le paysage pour t’arrêter.', 'info'); } } } : null);
   }
+  /** Suit la boussole, de carte en carte ; vrai si la route est longue. */
+  private suivre(): boolean {
+    const { cap, vise } = this, longue = !!cap && this.marche.partir(cap, jeu.artisan);
+    vise?.aller();
+    return longue;
+  }
+  /** « Y aller », depuis la carte du monde : on part tout de suite vers le repère qui vient d'être posé. */
+  marcher(): void { if (this.occupe || !this.carte) return; this.viserLaQuete(); this.suivre(); }
 
   /** Va au contact d'un groupe ; faux si l'on ne peut pas l'atteindre. */
   rejoindre(uid: string, puis: () => void): boolean {
     const g = this.groupes.get(uid);
     if (!g) return false;
-    g.prochain = Infinity;
+    g.prochain = Infinity; this.marche.arreter();
     return this.aller(g.pions[0]!.case, () => { this.moi?.regarderVers(g.pions[0]!.case); puis(); }, true);
   }
   groupe(uid: string): EtatGroupe | null { return this.groupes.get(uid)?.etat ?? null; }
@@ -628,6 +646,7 @@ export class Exploration implements Tenant {
 
   readonly gestes: SuiteGestes = {
     toucher: (x, y) => {
+      this.marche.arreter();
       if (this.occupe || !this.vue || !this.carte || !this.moi) return;
       const q = this.viser(x, y);
       if (q.habitant) { this.aborder(q.habitant); return; }
@@ -680,7 +699,7 @@ export class Exploration implements Tenant {
     this.foulee = !this.foulee;
     if (this.foulee) son.jouer(b.roule ? 'roues' : b.flotte ? 'pas-eau' : 'trot');
   }
-  private refuser(): void { ui.message('Impossible d’aller là.', 'refus'); }
+  private refuser(): void { this.marche.arreter(); ui.message('Impossible d’aller là.', 'refus'); }
 
   // --- Vivre --------------------------------------------------------------------------------------------------------------
   maj(t: number, dt: number): void {

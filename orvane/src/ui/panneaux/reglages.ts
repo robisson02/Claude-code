@@ -116,7 +116,7 @@ definirPanneau({
       h('section', null, titreSection('À l’écran'), reglette<boolean | 'systeme'>('Animations', [['systeme', 'Auto', 'Comme le réglage de ton appareil.'], [false, 'Toutes', 'Ça mijote, ça fume, ça bouge.'], [true, 'Réduites', 'Moins de mouvement, pour les yeux fatigués.']], o.animationsReduites, v => changer({ animationsReduites: v })),
         reglette('Taille du texte', [['normale', 'Normale'], ['grande', 'Grande', 'Des lettres plus grandes dans tous les panneaux.']], o.tailleTexte, v => changer({ tailleTexte: v })),
         reglette('Beauté de l’image', [['auto', 'Auto', 'Le jeu choisit ce que ton appareil supporte.'], ['haute', 'Haute', 'Toutes les lumières et toutes les ombres.'], ['normale', 'Normale', 'Un bon équilibre.'], ['basse', 'Légère', 'Pour les appareils modestes et les petites batteries.']], o.qualite, v => changer({ qualite: v })),
-        levier('Boussole de quête', 'boussole', 'Un médaillon montre où mène ta quête. Touche-le : ton artisan y marche.'),
+        levier('Boussole de quête', 'boussole', 'Un médaillon montre où mène ta quête. Touche-le : ton artisan y marche, de carte en carte.'),
         levier('Coordonnées', 'coordonnees', 'Ta position sur le quadrillage, à côté du nom du lieu.')),
       h('section', null, titreSection('Ton rythme'), reglette('Tu gagnes de l’XP', RYTHMES, o.rythmeXp, v => changer({ rythmeXp: v }))),
       sauvegarde(c.fermer, !document.querySelector('[data-panneau="titre"]')), version ? h('p.note.numero', null, `Orvane, version ${version}`) : '');

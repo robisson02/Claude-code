@@ -9,7 +9,7 @@ import { defQuete } from '../../systeme/quetes';
 import type { CarteDef } from '../../types/contenu';
 import { aide } from '../base/bulles';
 import { bouton, boutonRond, jauge, pastille } from '../composants';
-import { message } from '../../noyau/bus';
+import { bus, message } from '../../noyau/bus';
 import { coordonnees, dansLaPhrase, pluriel } from '../../noyau/textes';
 import { h, mouvementReduit, remplacer } from '../dom';
 import { definirPanneau, ouvrirPanneau } from '../panneaux';
@@ -229,7 +229,7 @@ function versLa(carte: string | null, panneau: { fermer(): void; rafraichir(): v
   if (systeme.repere(jeu.compte) === carte) return [bouton('Enlever le repère', { petit: true, icone: 'menu-fermer', cle: 'repere', clic: () => { systeme.poserRepere(jeu.compte, null); panneau.rafraichir(); } })];
   const r = systeme.routeVers(jeu.compte, carte);
   return r ? [bouton('Y aller', { genre: 'principal', petit: true, icone: 'ui-pas', cle: 'repere', etiquette: `Y aller, à ${pluriel(r.cartes, 'carte')}`, clic: () => {
-    if (systeme.poserRepere(jeu.compte, carte).ok) { panneau.fermer(); message(fr(`Suis la boussole : ${dansLaPhrase(D.carte(carte).carte.nom)}, à ${pluriel(r.cartes, 'carte')}.`), 'info'); }
+    if (systeme.poserRepere(jeu.compte, carte).ok) { panneau.fermer(); message(fr(`En route vers ${dansLaPhrase(D.carte(carte).carte.nom)}, à ${pluriel(r.cartes, 'carte')}. Touche le paysage pour t’arrêter.`), 'info'); bus.emettre('demande', { quoi: 'marcher' }); }
   } })] : [];
 }
 /** Aucune Enseigne n'a jamais tenu ce pays : rien à y libérer. */

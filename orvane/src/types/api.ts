@@ -473,7 +473,8 @@ export type Demande =
   | { quoi: 'service' }                                            // étage suivant du Service sans fin
   | { quoi: 'concours'; adversaire?: string }
   | { quoi: 'duel'; pnj: string }                                  // défier un maître du métier, seul à seul
-  | { quoi: 'montrer'; carte: string; case?: Case };               // montrer un lieu (quête suivie)
+  | { quoi: 'montrer'; carte: string; case?: Case }                // montrer un lieu (quête suivie)
+  | { quoi: 'marcher' };                                           // « Y aller » de la carte du monde : la brigade part vers le repère
 
 // =====================================================================================================================
 // Divers

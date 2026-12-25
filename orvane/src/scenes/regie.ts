@@ -45,6 +45,7 @@ export class Regie {
   private async repondre(d: Demande): Promise<void> {
     if (d.quoi === 'montrer') { if (this.ou === 'exploration' && this.exploration.carte?.id === d.carte && d.case) this.exploration.montrer(d.case); else await ui.ouvrir('carte', { carte: d.carte }); return; }
     if (d.quoi === 'engager') { this.rejoindre(d.groupe); return; }
+    if (d.quoi === 'marcher') { if (this.ou === 'exploration') this.exploration.marcher(); return; }
     if (!(await this.libre())) { console.warn('[régie] déjà occupée, demande ignorée', d); return; }
     this.enCours = true;
     try {
