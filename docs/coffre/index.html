@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- Aucune connexion possible : ni script, ni police, ni envoi vers Internet. Tout reste dans ce fichier et ce navigateur. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<!-- La page ne peut rien envoyer sur Internet : ni requête, ni script ou police d'ailleurs. Seuls ses propres fichiers
+     (icônes, manifeste, sw.js qui la garde sur l'appareil) se chargent. Les mots de passe restent dans ce navigateur. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1a0f1f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
 <title>Coffre à mots de passe</title>
 <style>
 :root{color-scheme:dark;--bg:#1a0f1f;--box:#26192d;--box2:#33243b;--line:#4d3c56;--ink:#fff;--soft:#d3c7dc;--dusk:#a592bd;--rose:#ff8fa3;--onrose:#1a0f1f;--bad:#ff7d7d;--mid:#ffc46b;--good:#8fe3b0}
@@ -174,6 +178,7 @@ footer{margin-top:32px;display:flex;flex-direction:column;gap:12px}
       <div class="tools">
         <button id="export" class="ghost" type="button">Exporter une sauvegarde</button>
         <button id="import" class="ghost" type="button">Importer une sauvegarde</button>
+        <button id="install" class="ghost" type="button" hidden>Installer l’app</button>
         <input id="import-file" type="file" accept=".json,application/json" hidden>
       </div>
       <form id="import-pw" class="import-pw" novalidate hidden>
@@ -449,6 +454,21 @@ $('import-pw').addEventListener('submit', async (ev) => {
   } catch (e) { $('import-msg').textContent = 'Code incorrect pour cette sauvegarde.'; }
 });
 $('import-cancel').addEventListener('click', () => { pending = null; $('import-pw').hidden = true; $('import-code').value = ''; });
+
+/* ---------- app installable (téléphone) ---------- */
+// En ligne (https), sw.js garde l'app sur l'appareil pour l'ouvrir sans réseau. Ouvert comme fichier, rien ne change.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { /* l'app marche quand même */ }); });
+}
+let installEvent = null;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; $('install').hidden = false; });
+window.addEventListener('appinstalled', () => { installEvent = null; $('install').hidden = true; toast('App installée sur l’écran d’accueil.'); });
+$('install').addEventListener('click', async () => {
+  if (!installEvent) return;
+  installEvent.prompt();
+  try { await installEvent.userChoice; } catch (e) { /* refus : rien à faire */ }
+  installEvent = null; $('install').hidden = true;
+});
 
 /* ---------- départ ---------- */
 if (!window.crypto || !crypto.subtle) {
