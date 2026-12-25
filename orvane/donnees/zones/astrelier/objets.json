@@ -169,13 +169,13 @@
     "id": "bague-qui-colle-aux-doigts",
     "nom": "Bague qui Colle aux Doigts",
     "type": "equipement",
-    "niveau": 6,
-    "prix": 180,
+    "niveau": 5,
+    "prix": 155,
     "texte": "Facile à mettre. Pour l'enlever, le mode d'emploi est collé dessous.",
     "icone": { "forme": "bague", "couleurs": ["#E9DCC0", "#B98A55"] },
     "equipement": {
       "emplacement": "bague",
-      "stats": { "toutes": [1, 1], "victuailles": [16, 25], "savoirFaire": [1, 2] },
+      "stats": { "toutes": [1, 1], "victuailles": [15, 23], "savoirFaire": [1, 2] },
       "qualite": "artisan",
       "panoplie": "panoplie-du-grumeau"
     }

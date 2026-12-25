@@ -284,6 +284,8 @@ Ne mets pas toujours la mauvaise réponse en premier.
 **Actions**, entre accolades, séparées par `;` : `donner objet x2`, `prendre objet x3`, `ble -20`, `xp 100`, `soigner`, `voyager carte`, `combat monstre x2, autre`, `ouvrir etabli`,
 `chez-soi` (la brigade entre dans l'Arrière-boutique, une fois la conversation finie), `si niveau 40`. `prendre` et `ble -20` ne se proposent que si le joueur a de quoi. **Une réponse qui donne quelque chose doit être dans une étape de quête**, jamais dans
 un bavardage : on pourrait la redemander. Une pièce d'équipement s'enfile aussitôt si sa place est vide : « (Enfiler les sabots.) » dit donc vrai.
+**C'est la première réponse qui donne quelque chose (`donner`, `xp`, `ble`) qui valide l'étape** : mets tout dans la même, `{xp 70 ; donner sabots-collants}`, jamais l'XP d'abord et l'objet plus loin.
+Qui partirait entre les deux perdrait l'objet, et les équipiers aussi (`tests/systeme/equipe.test.ts` le vérifie). L'objet et l'XP vont à chaque équipier qui en est à la même étape.
 
 **Conditions** (`quand`, `apres`, `si …`) : `niveau 36`, `quete chapitre encours`, `quete chapitre encours e2` (à cette étape-là, et pas une autre), `quete <id> faite` (ou `jamais`),
 `liberee`, `donjon salle-des-cadences` (terminé au moins une fois), `objet sable-fin x3`, `metier cueilleur 30`, `classe levainqueur`, `ble 50`, `heure 20-6`. `non` devant dit le contraire, `a ou b` l'une ou l'autre ; une liste veut dire « et ».

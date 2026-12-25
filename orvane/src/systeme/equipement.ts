@@ -4,7 +4,7 @@ import { D } from '../donnees';
 import { nombre } from '../noyau/textes';
 import { ELEMENTS, type ClasseId, type Element } from '../types/commun';
 import type { Resultat } from '../types/api';
-import type { CaracObjet, ObjetDef } from '../types/contenu';
+import type { CaracObjet, EmplacementObjet, ObjetDef } from '../types/contenu';
 import type { Artisan, Emplacement, InstanceObjet } from '../types/etat';
 import { caracteristiquesAvec, garderVictuailles, panopliesPortees, pieces, type Equipement } from './caracteristiques';
 import { EMPLACEMENTS, NOMS_CARAC, PLACES, POIDS } from './constantes';
@@ -139,41 +139,58 @@ export function equiper(artisan: Artisan, uid: string, emplacement?: Emplacement
   });
 }
 
+/** La place vide où cette pièce du sac irait tout de suite, si rien ne l'empêche. */
+function placeLibre(artisan: Artisan, o: InstanceObjet): Emplacement | undefined {
+  const def = defObjet(o.ref), place = placesPour(def).find(p => !artisan.equipement[p]);
+  return place && !(def!.equipement!.emplacement === 'feve' && pieces(artisan.equipement).some(([, x]) => x.ref === o.ref)) && !empechement(artisan, o, artisan.equipement) ? place : undefined;
+}
 /** Met cette pièce du sac à sa place, seulement si la place est vide et que rien ne l'empêche. */
 export function enfilerSiLibre(artisan: Artisan, o: InstanceObjet): boolean {
-  const place = placesPour(defObjet(o.ref)).find(p => !artisan.equipement[p]);
+  const place = placeLibre(artisan, o);
   return !!place && equiper(artisan, o.uid, place).ok;
 }
 
-/** Les places qu'on oublie de remplir, et comment on le dit. */
-const NUES: readonly (readonly [Emplacement, string])[] = [['toque', 'rien sur la tête'], ['tablier', 'rien sur le ventre'], ['medaille', 'rien autour du cou'], ['ceinture', 'rien à la ceinture'], ['sabots', 'rien aux pieds'], ['bague1', 'rien aux doigts']];
+/** Ce qu'on oublie de porter, et comment on le dit. */
+const NUES: readonly (readonly [EmplacementObjet, string])[] = [['toque', 'rien sur la tête'], ['tablier', 'rien sur le ventre'], ['medaille', 'rien autour du cou'], ['ceinture', 'rien à la ceinture'], ['sabots', 'rien aux pieds'], ['bague', 'rien aux doigts']];
 /** Après une défaite : ce qui manque à cet artisan pour mieux tenir, à la suite de « Un conseil : » ; null si sa tenue n'y est pour rien. */
 export function conseilDeTenue(artisan: Artisan): string | null {
-  const points = pointsRestants(artisan), nues = NUES.filter(([p]) => !artisan.equipement[p]);
+  const points = pointsRestants(artisan), nues = NUES.filter(([genre]) => PLACES[genre].every(p => !artisan.equipement[p]));
   if (points >= CONST.CAPITAL_PAR_NIVEAU) return `${nombre(points)} points attendent d'être placés.`;
-  if (nues.some(([p]) => artisan.sac.some(o => placesPour(defObjet(o.ref)).includes(p) && !empechement(artisan, o, artisan.equipement)))) return 'il reste une place vide dans la tenue, et le sac a de quoi la remplir.';
-  // Le Comptoir ne se consulte qu'une fois Grand-Étal connu.
-  const ou = compteDe(artisan)?.monde.cartesVues.some(k => k.startsWith('grand-etal.')) ? 'L\'Établi, les marchands et le Comptoir ont' : 'L\'Établi et les marchands ont';
-  if (nues.length > 1) return `${nues.slice(0, 3).map(n => n[1]).join(', ')} ? ${ou} ce qu'il faut.`;
-  const age = moyenne(NUES.flatMap(([p]) => { const o = artisan.equipement[p]; return o ? [objet(o.ref).niveau] : []; }));
-  return artisan.niveau >= VIEILLE.des && age < artisan.niveau * VIEILLE.part ? `la tenue en est restée au niveau ${Math.round(age)}. ${ou} mieux.` : null;
+  if (artisan.sac.some(o => placeLibre(artisan, o))) return 'il reste une place vide dans la tenue, et le sac a de quoi la remplir.';
+  // Le Comptoir ne se consulte qu'une fois Grand-Étal connu. Les marchands habillent qui n'a rien ; leurs pièces ne suivent pas les niveaux.
+  const comptoir = compteDe(artisan)?.monde.cartesVues.some(k => k.startsWith('grand-etal.'));
+  if (nues.length > 1) return `${nues.slice(0, 3).map(n => n[1]).join(', ')} ? L'Établi${comptoir ? ', les marchands et le Comptoir' : ' et les marchands'} ont ce qu'il faut.`;
+  const age = moyenne(NUES.flatMap(([genre]) => PLACES[genre].flatMap(p => { const o = artisan.equipement[p]; return o ? [objet(o.ref).niveau] : []; })));
+  return artisan.niveau >= VIEILLE.des && age < artisan.niveau * VIEILLE.part ? `la tenue en est restée au niveau ${Math.round(age)}. L'Établi ${comptoir ? 'et le Comptoir ont' : 'a'} mieux.` : null;
 }
 const moyenne = (l: readonly number[]): number => (l.length ? l.reduce((s, n) => s + n, 0) / l.length : 0);
 /** Une tenue a vieilli quand ses pièces sont, en moyenne, sous cette part du niveau de l'artisan ; on ne le dit pas avant ce niveau. */
 const VIEILLE = { des: 15, part: 0.55 };
 
-/** Les pièces de cet étal qu'on peut payer et porter tout de suite, et qui rendraient la tenue plus forte (au jet moyen). Chacune se paie seule : après un achat, on recompte. */
+/**
+ * Les pièces de cet étal qu'on peut payer et porter tout de suite, et qui rendraient la tenue plus forte (au jet moyen). Chacune se juge seule, à côté de
+ * tout ce qu'on possède déjà : on les achète une par une. Pour une même place, on ne montre que la meilleure (les deux meilleures bagues).
+ */
 export function bonsAchats(artisan: Artisan, articles: readonly { def: ObjetDef; prix: number }[], avoir: number): ReadonlySet<string> {
   // Ce qu'on a déjà ne se rachète pas pour l'espoir d'un meilleur jet.
   const deja = new Set([...pieces(artisan.equipement).map(([, o]) => o), ...artisan.sac].map(o => o.ref));
   const l = articles.filter(x => x.prix <= avoir && !deja.has(x.def.id) && x.def.niveau > artisan.niveau - TROP_VIEUX && !empechementFixe(artisan, x.def));
   if (!l.length) return new Set();
+  const cle = signatureDeTenue(artisan), vue = recherches.get(artisan), { gain } = vue?.cle === cle ? vue.r : chercher(artisan);
+  if (vue?.cle !== cle) recherches.set(artisan, { cle, r: { gain } });
   // Un exemplaire sans jet compte à la moyenne.
-  const achats = new Map(l.map(x => [`etal/${x.def.id}`, x.def.id])), essai: Artisan = { ...artisan, sac: [...artisan.sac, ...[...achats].map(([uid, ref]) => ({ uid, ref, n: 1 }))] };
-  return new Set(meilleurEquipement(essai).flatMap(x => achats.get(x.uid) ?? []));
+  const utiles = l.map(x => ({ id: x.def.id, genre: x.def.equipement!.emplacement, gain: gain({ uid: `etal/${x.def.id}`, ref: x.def.id, n: 1 }) })).filter(x => x.gain > MIEUX).sort((a, b) => b.gain - a.gain);
+  return new Set(utiles.filter((x, i) => utiles.slice(0, i).filter(y => y.genre === x.genre).length < PLACES[x.genre].length).map(x => x.id));
 }
 /** À tant de niveaux de retard, une pièce ne vaut plus la peine d'être regardée. */
 const TROP_VIEUX = 45;
+/** L'étal se redessine à chaque toucher : la recherche, elle, ne se refait que si la tenue, le sac ou les points ont bougé. */
+const recherches = new WeakMap<Artisan, { cle: string; r: Pick<Recherche, 'gain'> }>();
+/** Tout ce dont dépend le choix d'une tenue. */
+export const signatureDeTenue = (a: Artisan): string => {
+  const o = (x: InstanceObjet) => x.uid + (x.epices?.length ?? '');
+  return [a.niveau, JSON.stringify(a.capital), JSON.stringify(a.sorts), ...pieces(a.equipement).map(([p, x]) => p + o(x)), '|', ...a.sac.filter(x => x.stats).map(o)].join();
+};
 
 export function desequiper(artisan: Artisan, emplacement: Emplacement): Resultat {
   const inst = artisan.equipement[emplacement];
@@ -248,24 +265,28 @@ function puissance(artisan: Artisan): (tenue: Stats) => number {
  * Recherche par améliorations : une pièce à la fois, ou une panoplie entière, tant que l'ensemble y gagne.
  * Sans priorités, on cherche la tenue la plus forte au combat ; avec des priorités, on les suit à la lettre.
  */
-export function meilleurEquipement(artisan: Artisan, voulues?: Partial<Record<CaracObjet, number>>): { emplacement: Emplacement; uid: string }[] {
+export const meilleurEquipement = (artisan: Artisan, voulues?: Partial<Record<CaracObjet, number>>): { emplacement: Emplacement; uid: string }[] =>
+  pieces(chercher(artisan, voulues).tenue).map(([emplacement, o]) => ({ emplacement, uid: o.uid }));
+
+interface Recherche { tenue: Equipement; /** Ce que cette pièce, seule en plus, ferait gagner à la meilleure tenue (0 : rien). */ gain: (o: InstanceObjet) => number }
+/** En dessous, deux tenues se valent. */
+const MIEUX = 1e-6;
+function chercher(artisan: Artisan, voulues?: Partial<Record<CaracObjet, number>>): Recherche {
   const priorites = voulues ?? prioritesConseillees(artisan), force = voulues ? null : puissance(artisan);
   const portees = pieces(artisan.equipement).map(([, o]) => o);
   const choix = [...portees, ...artisan.sac].filter(o => !empechementFixe(artisan, defObjet(o.ref))).map(o => ({ o, places: placesPour(defObjet(o.ref)), note: note(statsObjet(o), priorites) }));
   const exigeant = (o: InstanceObjet) => !!defObjet(o.ref)?.equipement?.condition?.affinite;
   const aiguise = force && choix.some(c => defObjet(c.o.ref)?.equipement?.sorts) ? gainDesPieces(artisan) : null;
   const valeur = (e: Equipement): number => {
-    const l = pieces(e);
-    if (l.some(([p, o]) => exigeant(o) && empechement(artisan, o, sans(e, p)))) return -Infinity;
-    if (force) {
-      const tenue: Stats = {};
-      for (const [, o] of l) additionner(tenue, stats.get(o.uid));
-      for (const p of panopliesPortees(e)) additionner(tenue, p.bonus);
-      return force(tenue) + (aiguise ? aiguise(e) : 0);
-    }
-    return l.reduce((s, [, o]) => s + (notes.get(o.uid) ?? 0), 0) + panopliesPortees(e).reduce((s, p) => s + note(p.bonus, priorites), 0);
+    if (EMPLACEMENTS.some(p => e[p] && exigeant(e[p]) && empechement(artisan, e[p], sans(e, p)))) return -Infinity;
+    if (!force) return pieces(e).reduce((s, [, o]) => s + (notes.get(o.uid) ?? 0), 0) + panopliesPortees(e).reduce((s, p) => s + note(p.bonus, priorites), 0);
+    // Cette somme se refait des milliers de fois quand le sac est plein : les valeurs de chaque pièce sont déjà lues.
+    const tenue: Stats = {};
+    for (const p of EMPLACEMENTS) { const o = e[p]; if (o) for (const [c, v] of stats.get(o.uid) ?? []) tenue[c] = (tenue[c] ?? 0) + v; }
+    for (const p of panopliesPortees(e)) additionner(tenue, p.bonus);
+    return force(tenue) + (aiguise ? aiguise(e) : 0);
   };
-  const notes = new Map(choix.map(c => [c.o.uid, c.note])), stats = new Map(choix.map(c => [c.o.uid, statsObjet(c.o)]));
+  const notes = new Map(choix.map(c => [c.o.uid, c.note])), stats = new Map(choix.map(c => [c.o.uid, entrees(statsObjet(c.o))]));
   const libre = (e: Equipement, o: InstanceObjet, place: Emplacement) =>
     !pieces(e).some(([p, x]) => p !== place && (x.uid === o.uid || (place.startsWith('feve') && x.ref === o.ref)));
 
@@ -275,29 +296,39 @@ export function meilleurEquipement(artisan: Artisan, voulues?: Partial<Record<Ca
     if (id) parPanoplie.set(id, [...(parPanoplie.get(id) ?? []), c]);
   }
   /** Toutes les pièces possédées d'une panoplie, le meilleur exemplaire de chacune. */
-  const ensembles = [...parPanoplie.values()].map(l => [...new Map([...l].sort((a, b) => a.note - b.note).map(c => [c.o.ref, c])).values()]).filter(l => l.length > 1);
+  const unDeChaque = (l: typeof choix) => [...new Map([...l].sort((a, b) => a.note - b.note).map(c => [c.o.ref, c])).values()];
+  const ensembles = [...parPanoplie.values()].map(unDeChaque).filter(l => l.length > 1);
+  const avecEnsemble = (e: Equipement, l: typeof choix): Equipement => {
+    const x = { ...e }, prises = new Set<Emplacement>();
+    for (const [p, o] of pieces(x)) if (l.some(c => c.o.uid === o.uid)) delete x[p];
+    for (const c of l) { const p = c.places.find(q => !prises.has(q)); if (p) { x[p] = c.o; prises.add(p); } }
+    return x;
+  };
 
   const ameliorer = (depart: Equipement): { e: Equipement; v: number } => {
     let e = depart, v = valeur(e);
     for (let tour = 0; tour < 60; tour++) {
-      let mieux: Equipement | null = null, gain = v + 1e-6;
+      let mieux: Equipement | null = null, gain = v + MIEUX;
       const essayer = (x: Equipement) => { const n = valeur(x); if (n > gain) { gain = n; mieux = x; } };
       for (const c of choix) for (const p of c.places) if (e[p]?.uid !== c.o.uid && libre(e, c.o, p)) essayer({ ...e, [p]: c.o });
       for (const [p] of pieces(e)) essayer(sans(e, p));
-      for (const l of ensembles) {
-        const x = { ...e }, prises = new Set<Emplacement>();
-        for (const [p, o] of pieces(x)) if (l.some(c => c.o.uid === o.uid)) delete x[p];
-        for (const c of l) { const p = c.places.find(q => !prises.has(q)); if (p) { x[p] = c.o; prises.add(p); } }
-        essayer(x);
-      }
+      for (const l of ensembles) essayer(avecEnsemble(e, l));
       if (!mieux) break;
       e = mieux; v = gain;
     }
     return { e, v };
   };
   const essais = [ameliorer(Object.fromEntries(pieces(artisan.equipement).filter(([, o]) => notes.has(o.uid)))), ameliorer({})];
-  const { e } = essais.reduce((a, b) => (b.v > a.v + 1e-6 ? b : a));
-  return pieces(e).map(([emplacement, o]) => ({ emplacement, uid: o.uid }));
+  const { e, v } = essais.reduce((a, b) => (b.v > a.v + MIEUX ? b : a));
+  const gain = (o: InstanceObjet): number => {
+    const c = { o, places: placesPour(defObjet(o.ref)), note: note(statsObjet(o), priorites) }, siennes = parPanoplie.get(defObjet(o.ref)?.equipement?.panoplie ?? '');
+    stats.set(o.uid, entrees(statsObjet(o)));
+    notes.set(o.uid, c.note);
+    // Seule à sa place, ou avec le reste de sa panoplie si on l'a déjà
+    const essais = [...c.places.filter(p => libre(e, o, p)).map(p => ({ ...e, [p]: o })), ...(siennes ? [avecEnsemble(e, unDeChaque([...siennes, c]))] : [])];
+    return Math.max(0, ...essais.map(x => valeur(x) - v));
+  };
+  return { tenue: e, gain };
 }
 
 /** Change toute la tenue d'un seul geste : ce qui n'est pas choisi revient au sac. `avant` : ce qui change en même temps (les points). Rend le nombre de pièces nouvelles. */

@@ -311,12 +311,16 @@ export function pnjDeFin(q: QueteDef): string[] {
   const cibles = (q.etapes[q.etapes.length - 1]?.objectifs ?? []).flatMap(o => (o.type === 'parler' ? [o.pnj] : o.type === 'rapporter' ? [destinataire(q, o)] : []));
   return [...new Set([q.donneur, ...cibles.slice(-1)])].filter(p => D.existe('pnj', p));
 }
-export function aRendre(artisan: Artisan, id: string): boolean {
-  const p = progression(artisan, id);
-  return !!p && p.derniere && p.complete;
+/**
+ * Tout est fait, il ne reste qu'à le dire. Ce qui attend encore dans le sac doit aller à qui conclut (`pnj`, sinon qui a donné la quête) :
+ * conclure ailleurs ferait sauter la dernière rencontre, et ce qu'on y reçoit.
+ */
+export function aRendre(artisan: Artisan, id: string, pnj?: string): boolean {
+  const p = progression(artisan, id), q = defQuete(id);
+  return !!p && !!q && p.derniere && p.complete && p.objectifs.every(({ def, aDonner }) => !aDonner || def.type !== 'rapporter' || destinataire(q, def) === (pnj ?? q.donneur));
 }
 export const quetesARendre = (artisan: Artisan, pnj?: string): QueteDef[] =>
-  quetesEnCours(artisan).filter(q => aRendre(artisan, q.id) && (!pnj || pnjDeFin(q).includes(pnj)));
+  quetesEnCours(artisan).filter(q => aRendre(artisan, q.id, pnj) && (!pnj || pnjDeFin(q).includes(pnj)));
 const guides = new WeakMap<object, Map<string, string[]>>();
 /** Un boss sans donjon se défie de vive voix, le Concours s'ouvre chez son organisateur : qui y mène. Les conversations ne changent qu'avec le contenu, on ne les relit donc qu'une fois. */
 export function quiMeneA(quoi: `combat:${string}` | `ouvrir:${string}`): string[] {

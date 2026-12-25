@@ -27,11 +27,11 @@ export function bonusPanoplie(def: PanoplieDef, n: number): Stats {
 /** Panoplies entamées. Deux bagues identiques ne comptent que pour une pièce. */
 export function panopliesPortees(e: Equipement): { def: PanoplieDef; portees: number; bonus: Stats }[] {
   const refs = new Map<string, Set<string>>();
-  for (const [, o] of pieces(e)) {
-    const id = defObjet(o.ref)?.equipement?.panoplie;
+  for (const p of EMPLACEMENTS) {
+    const o = e[p], id = o && defObjet(o.ref)?.equipement?.panoplie;
     if (!id || !D.existe('panoplie', id)) continue;
-    if (!refs.has(id)) refs.set(id, new Set());
-    refs.get(id)!.add(o.ref);
+    const siennes = refs.get(id);
+    if (siennes) siennes.add(o.ref); else refs.set(id, new Set([o.ref]));
   }
   return [...refs].map(([id, r]) => { const def = D.panoplie(id); return { def, portees: r.size, bonus: bonusPanoplie(def, r.size) }; });
 }

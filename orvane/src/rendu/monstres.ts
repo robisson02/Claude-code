@@ -30,7 +30,7 @@ export function apparenceCreature(id: string | null, dessin?: string | null, tai
 const RENFORTS: Record<string, [string, number]> = {
   'Radis furieux': ['bete-rave', 0.62], 'Radis survolté': ['navet-tueur', 0.62], 'Citrouille de garde': ['citrouille-garou', 0.8], 'Chou-fleur carnivore': ['chou-fleur', 0.8], 'Chou-marin': ['chou-cas', 0.75],
   'Pissenlit géant': ['fleurs-champs', 0.8], Geindre: ['mie-tron', 0.85], Cave: ['tonneau', 0.72], 'Citrouille-lanterne': ['lanterne', 0.8], Épouvantail: ['poteau', 0.95], Épouvantonnerre: ['torche', 0.95],
-  'Pièce montée': ['foret-noire-cerise-sur-le-gateau', 0.9], 'Petit Cousin': ['petit-cousin', 0.8], 'Tonton Barbecue': ['tonton-barbecue', 1.1]
+  'Pièce montée': ['foret-noire-cerise-sur-le-gateau', 0.9], 'Banc de sardines': ['curio-sardines', 0.7], 'Petit Cousin': ['petit-cousin', 0.8], 'Tonton Barbecue': ['tonton-barbecue', 1.1]
 };
 /** L'image d'un Commis ou d'un Ustensile, d'après son dessin, sinon d'après son nom. */
 export const dessinRenfort = (nom: string, dessin: string | null): string => (dessin && imageCreature(dessin) ? dessin : RENFORTS[nom]?.[0] ?? 'four-pain');

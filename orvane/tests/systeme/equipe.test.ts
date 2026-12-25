@@ -98,15 +98,59 @@ function jouer(q: QueteDef): [Artisan, Artisan] {
 
 describe('à deux', () => {
   it('toutes les quêtes vont au bout pour les deux, récompense au choix comprise', () => {
-    const enPlan: string[] = [], betes: string[] = [], ou = (a: Artisan, q: QueteDef) => (a.quetes[q.id]?.etat === 'faite' ? 'faite' : a.quetes[q.id]?.etape ?? 'pas prise');
+    const enPlan: string[] = [], pieces: string[] = [], ou = (a: Artisan, q: QueteDef) => (a.quetes[q.id]?.etat === 'faite' ? 'faite' : a.quetes[q.id]?.etape ?? 'pas prise');
     for (const q of D.tout.quetes) {
       const [A, B] = jouer(q);
       if (ou(A, q) !== 'faite' || ou(B, q) !== 'faite') enPlan.push(`${q.id} : ${ou(A, q)} / ${ou(B, q)}`);
-      const bete = (a: Artisan) => a.sac.filter(o => { const e = D.objet(o.ref).equipement; return e?.monture || e?.mascotte; }).map(o => o.ref).sort().join();
-      if (bete(A) !== bete(B)) betes.push(`${q.id} : ${bete(A)} / ${bete(B)}`);
+      // Bêtes, outils, vêtements : au sac ou déjà portés, chacun a les siens
+      const siennes = (a: Artisan) => [...a.sac, ...Object.values(a.equipement)].filter(o => D.objet(o.ref).equipement).map(o => o.ref).sort().join();
+      if (siennes(A) !== siennes(B)) pieces.push(`${q.id} : ${siennes(A)} / ${siennes(B)}`);
     }
     expect(enPlan).toEqual([]);
-    expect(betes).toEqual([]);
+    expect(pieces).toEqual([]);
+  });
+  it('une dernière étape qui remet un objet à quelqu\'un d\'autre se finit chez lui, pas chez qui a donné la quête', () => {
+    const vues: string[] = [];
+    for (const q of D.tout.quetes) {
+      const e = q.etapes.at(-1)!, o = e.objectifs.find((x): x is Extract<ObjectifDef, { type: 'rapporter' }> => x.type === 'rapporter' && !!x.a && x.a !== q.donneur);
+      if (!o) continue;
+      vues.push(q.id);
+      const compte = systeme.nouveauCompte();
+      jeu.installer(compte);
+      const a = systeme.creerArtisan(compte, { nom: 'Ana', classe: classeDe(q), apparence: { sexe: 'f' } as Artisan['apparence'], niveau: 200 }), prete = (pnj?: string) => systeme.quetesARendre(a, pnj).some(x => x.id === q.id);
+      preparer(q, a, compte);
+      a.quetes[q.id] = { etat: 'encours', etape: e.id, compteurs: e.objectifs.map(() => 0) };
+      a.queteSuivie = q.id;
+      donner(a, o.objet, o.n);
+      expect([prete(), prete(q.donneur), systeme.marqueurPnj(compte, a, q.donneur) === 'a-rendre', systeme.ciblesDeQuete(a, q.id).map(c => c.pnj)], q.id).toEqual([false, false, false, [o.a]]);
+      expect(parler(compte, q.donneur, x => x.type === 'terminer-quete' && x.quete === q.id), `${q.id} chez ${q.donneur}`).toBe(false);
+      expect(parler(compte, o.a!, x => x.type === 'terminer-quete' && x.quete === q.id), `${q.id} chez ${o.a}`).toBe(true);
+      expect([a.quetes[q.id]!.etat, systeme.compter(a, o.objet)], q.id).toEqual(['faite', 0]);
+      const bete = (e.dialogue ? contenuCourant().dialogues.get(e.dialogue)!.noeuds : []).flatMap(n => n.reponses.flatMap(r => r.actions ?? [])).filter(x => x.type === 'donner');
+      for (const b of bete) expect(systeme.compter(a, b.objet) + Object.values(a.equipement).filter(x => x.ref === b.objet).length, `${q.id} : ${b.objet}`).toBeGreaterThan(0);
+    }
+    expect(vues.length).toBeGreaterThan(5);
+  });
+  it('aucune conversation ne fait avancer l\'étape avant d\'avoir tout donné : partir au milieu ne coûte rien', () => {
+    const tot: string[] = [], compte = new Set(['donner', 'ble', 'xp', 'etape', 'accepter-quete', 'terminer-quete']);
+    for (const q of D.tout.quetes) for (const e of q.etapes) {
+      const noeuds = e.dialogue ? contenuCourant().dialogues.get(e.dialogue)!.noeuds : [], suite = (id: string | undefined) => noeuds.find(n => n.id === id)?.reponses ?? [];
+      for (const r of noeuds.flatMap(n => n.reponses)) if (r.vers && r.actions?.some(a => compte.has(a.type))) {
+        const vus = new Set([r.vers]);
+        for (const id of vus) for (const s of suite(id)) { if (s.actions?.some(a => a.type === 'donner')) tot.push(`${q.id}/${e.id} : « ${r.texte} » avant « ${s.texte} »`); if (s.vers) vus.add(s.vers); }
+      }
+    }
+    expect(tot).toEqual([]);
+  });
+  it('à deux, la première quête coiffe les deux, et l\'expérience d\'une conversation va aux deux', () => {
+    const compte = systeme.nouveauCompte();
+    jeu.installer(compte);
+    for (const nom of ['Ana', 'Bo']) systeme.creerArtisan(compte, { nom, classe: 'levainqueur', apparence: { sexe: 'f' } as Artisan['apparence'] });
+    systeme.definirBrigade(compte, compte.artisans.map(a => a.id));
+    for (const a of compte.artisans) a.quetes['premier-service'] = { etat: 'encours', etape: 'e3', compteurs: [0] };
+    const avant = compte.artisans.map(a => a.xp);
+    expect(parler(compte, 'mere-fournil-du-fourneau', a => a.type === 'donner' && a.objet === 'toque-d-apprenti')).toBe(true);
+    expect(compte.artisans.map((a, i) => [a.quetes['premier-service']!.etape, systeme.compter(a, 'toque-d-apprenti'), a.xp > avant[i]!])).toEqual([['e4', 1, true], ['e4', 1, true]]);
   });
 
   const HISTOIRE = 'petit-a-petit-l-oiseau-fait-son-prix', LETTRE = 'lettre-a-la-corporation';

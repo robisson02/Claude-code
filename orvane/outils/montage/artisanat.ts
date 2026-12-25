@@ -84,7 +84,7 @@ export function monterRecettes(a: Atelier): void {
         [eq.emplacement === 'tablier' ? rares[0] : eq.emplacement === 'toque' && commune('saunier', L) === 'craie-d-ardoise' ? 'craie-d-ardoise' : undefined, 1]]);
       else ecrire(o, metier, 1, [[bete(), alea.entier(2, 3)], [recolte(L), 3], [base, 1], [bete(), 1]]);
     } else if (o.type === 'cle') {
-      const croute = o.icone.forme === 'cle-croute' || L < 20;
+      const croute = L < 20;
       ecrire(o, croute ? 'cuisinier' : 'outilleur', 1, [[L < 10 ? 'ficelle-de-cuisine' : croute ? 'pate-a-cle' : 'ebauche-de-cle', 1], [bete(), 2], [recolte(L), 2]]);
     } else if (o.type === 'consommable') {
       const soin = o.consommable!.effets[0]?.type === 'soin', pain = o.consommable!.usage === 'les-deux';

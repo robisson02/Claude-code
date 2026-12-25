@@ -214,8 +214,11 @@ function remettreDon(compte: Compte, artisan: Artisan, a: Don, repere: string): 
   if (cle) compte.compteurs[cle] = 1;
   return recevoir(compte, artisan, creerObjets(a.objet, a.n));
 }
-/** La suite de « Tu reçois… », pour une pièce qui trouve sa place vide. */
-const aussitot = (portes: readonly InstanceObjet[] | undefined): string => (portes?.length ? ' Aussitôt dit, aussitôt porté !' : '');
+/** La suite de « Tu reçois… », pour ce qui trouve sa place vide. Si une autre pièce reste au sac, on nomme celles qui sont portées. */
+function aussitot(recus: readonly InstanceObjet[], portes: readonly InstanceObjet[] = []): string {
+  if (!portes.length) return '';
+  return recus.filter(o => objet(o.ref).equipement).length === portes.length ? ' Aussitôt dit, aussitôt porté !' : ` Déjà en place : ${enumerer(portes.map(o => objet(o.ref).nom))}.`;
+}
 const texteGains = (g: Gains): string => enumerer([...(g.xp ? [`${nombre(g.xp)} XP`] : []), ...(g.ble ? [`${nombre(g.ble)} Blé`] : []), ...g.objets.map(o => lot({ objet: o.ref, n: o.n })), ...(g.titre ? [`le titre « ${g.titre} »`] : [])]);
 
 /**
@@ -253,14 +256,14 @@ export function executer(compte: Compte, artisan: Artisan, actions: readonly Act
           const pour = (a as Terminer).pour, lui = pour ? compte.artisans.find(x => x.id === pour) : undefined;
           if (lui) {
             const g = terminerQuete(compte, lui, a.quete, (a as Terminer).choix).gains;
-            if (g) textes.push(`${lui.nom} reçoit ${texteGains(g)}.`);
+            if (g) textes.push(`${lui.nom} reçoit ${texteGains(g)}.${aussitot(g.objets, g.portes)}`);
             break;
           }
           const r = terminerQuete(compte, artisan, a.quete, (a as Terminer).choix);
           if (!r.ok) { effets.push(a); break; }
           textes.push(`Quête terminée : « ${defQuete(a.quete)!.nom} »`);
           const g = texteGains(r.gains!);
-          if (g) textes.push(`Tu reçois ${g}.${aussitot(r.gains!.portes)}`);
+          if (g) textes.push(`Tu reçois ${g}.${aussitot(r.gains!.objets, r.gains!.portes)}`);
           // S'il y a le choix, la conversation le demande ensuite pour chaque équipier (demanderLeChoix).
           if (!auChoix(a.quete)) for (const x of equipiers(compte, artisan)) if (terminerQuete(compte, x, a.quete).ok) concernes.add(x);
           repere ||= repereEtape(a.quete, '');
@@ -269,7 +272,7 @@ export function executer(compte: Compte, artisan: Artisan, actions: readonly Act
         case 'etape': allerAEtape(compte, artisan, a.quete, a.etape); break;
         case 'donner': {
           const recus = remettreDon(compte, artisan, a, repere);
-          if (recus?.length) textes.push(`Tu reçois ${lot(a)}.${aussitot(enfilerLesCadeaux(artisan, recus))}`); else if (!recus) textes.push(`Tu as déjà reçu ${lot(a)}.`);
+          if (recus?.length) textes.push(`Tu reçois ${lot(a)}.${aussitot(recus, enfilerLesCadeaux(artisan, recus))}`); else if (!recus) textes.push(`Tu as déjà reçu ${lot(a)}.`);
           for (const x of concernes) enfilerLesCadeaux(x, remettreDon(compte, x, a, repere) ?? []);
           break;
         }
@@ -287,7 +290,7 @@ export function executer(compte: Compte, artisan: Artisan, actions: readonly Act
         }
         case 'xp': {
           const xp = xpRecue(compte, a.montant);
-          if (xp) { gagnerXp(compte, artisan, xp); textes.push(`Tu gagnes ${nombre(xp)} XP.`); }
+          if (xp) { for (const x of [artisan, ...concernes]) gagnerXp(compte, x, xp); textes.push(`Tu gagnes ${nombre(xp)} XP.`); }
           break;
         }
         case 'soigner':

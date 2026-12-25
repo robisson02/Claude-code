@@ -263,7 +263,8 @@ La première fois qu'on entre dans un pays, un court texte le raconte (`texteArr
   force en moins par essai perdu, 50 % au plus ; une victoire remet le compteur à zéro. Jamais au Service du soir, au Concours ni au Service
   sans fin. Un réglage le coupe.
 - **Le conseil** : après une défaite, l'addition dit quel élément craint l'ennemi le plus coriace, et ce qui manque à la tenue : des points oubliés, une place vide que le
-  sac peut remplir, des places vides et rien à y mettre, ou une tenue qui a pris de l'âge (en moyenne sous 55 % du niveau de l'artisan).
+  sac peut remplir (deuxième bague, Fève, mascotte, monture et outil compris), des places vides et rien à y mettre, ou, à partir du niveau 15, une tenue qui a pris de l'âge
+  (en moyenne sous 55 % du niveau de l'artisan). Il ne nomme que des endroits qui ont vraiment mieux : l'Établi toujours, le Comptoir dès qu'on a vu Grand-Étal.
 - **L'heure de pointe** : à partir de la manche 20, tous les coups des deux camps font 10 % de plus à chaque manche, et cela se multiplie (+10 %, +21 %, +33 %…). Aucun
   combat ne dure pour toujours.
 - **Le journal du combat** : qui a fait quoi, manche après manche, avec les mêmes portraits et les mêmes icônes qu'à l'écran. On l'ouvre en touchant le numéro de la manche, dans le menu du combat, ou après coup depuis l'addition (« Relire le combat »). Il ne dit rien que le joueur n'ait pu voir : un piège adverse y reste « un geste discret », et le Vivaloup sous la laine y garde son nom de mouton.
@@ -316,7 +317,8 @@ niveau 192. Celles des pays (dix-sept mascottes, dix montures) se gagnent toujou
   objet, variation selon l'offre et la demande, taxe de 2 %. On y met en vente ses objets, ils partent en quelques minutes à quelques heures.
   Il se consulte de partout, par le menu « Plus ». Chaque jour, on y trouve à peu près deux pièces d'équipement ordinaires sur cinq (jamais celles des boss).
 - **« Pour toi »** : sur l'étal d'un marchand et au Comptoir, un filtre et un repère vert montrent les pièces qu'on peut payer et porter tout de suite, et qui rendraient la
-  tenue plus forte.
+  tenue plus forte. Chaque pièce est jugée seule, à côté de tout ce qu'on a déjà : jamais de repère sur une pièce qui n'aiderait qu'avec une autre. Par place, on ne montre que
+  la meilleure (deux pour les bagues).
 - Le **garde-manger** (banque) : partagé entre les artisans du compte.
 - Les **Tresses d'or** ne se vendent ni ne s'achètent : on les gagne au bout d'une chasse (§8), et on les échange à l'étal d'Ella Trouvé, à la Bonne Descente, à Grand-Étal,
   contre trois panoplies (niveaux 18, 74 et 156), une mascotte et une monture que l'on ne trouve pas ailleurs.
@@ -331,7 +333,10 @@ niveau 192. Celles des pays (dix-sept mascottes, dix montures) se gagnent toujou
   légendaires, cachées dans les chapitres clés, sont la clé du Grand Fournil. Fin : au Nid d'Orage, rendre l'Éclair, rallumer le
   premier four.
 - **Ce qu'on nous tend s'enfile** : une pièce donnée par un habitant va droit à sa place, si elle est vide (sauf quand la quête apprend justement à la porter). Le premier
-  chapitre habille ainsi l'artisan avant le premier donjon : des sabots, un cordon, une bague, puis une pièce au choix.
+  chapitre habille ainsi l'artisan avant le premier donjon : des sabots, un cordon, une bague, puis une pièce au choix. L'étape ne compte qu'avec la réponse qui donne : partir
+  au milieu d'une conversation ne fait rien perdre. À plusieurs, chacun reçoit la sienne, et l'expérience aussi.
+- **Une quête se rend à qui l'attend** : à celui qui l'a donnée, sauf quand la dernière étape remet un objet à quelqu'un d'autre. La boussole, le suivi et le carnet mènent alors
+  chez lui, et lui seul peut la finir.
 - **Quêtes secondaires** : 3 à 5 par zone, 8 à Grand-Étal (habitants, métiers, secrets, défis).
 - **Quêtes de classe** : 5 par classe (niveaux 12, 50, 100, 150, 200), données par son maître à Grand-Étal, réservées à elle. Chacune vaut un niveau entier. Une seule
   histoire par maître, en cinq fois. Récompenses : une première pièce, la panoplie de niveau 50, l'outil, la panoplie de niveau 150, le chef-d'œuvre. On y fait **le geste
@@ -368,7 +373,7 @@ niveau 192. Celles des pays (dix-sept mascottes, dix montures) se gagnent toujou
 - **Adaptation à la brigade** : la taille des groupes suit le nombre d'artisans ; les Victuailles du boss sont multipliées
   par 0,45 / 0,7 / 0,85 / 1 pour 1 / 2 / 3 / 4 artisans, et ses dégâts par 0,45 / 0,75 / 1 / 1,25 : à plusieurs on se relaie et on se soigne,
   il faut des coups plus lourds plutôt qu'un combat plus long.
-- **Le premier donjon** accueille un artisan seul de niveau 8 ou 9, qui ne porte que ce que l'histoire lui a donné : deux monstres par salle, pas plus. À vérifier avec
+- **Le premier donjon** accueille un artisan seul de niveau 7 à 9, qui n'a suivi que l'histoire et ne porte que ce qu'elle lui a donné : deux monstres par salle, pas plus. À vérifier avec
   `npm run simuler -- --zone astrelier --donjon --niveau 8 --equipement histoire` : plus de huit essais sur dix réussis d'une traite.
 - **Récompenses** : pièces de la panoplie de boss, ressource unique du boss, premier passage récompensé (titre, XP, parfois une Fève).
 - **Défis** (les Commandes de donjon) : trois conditions par donjon pour les succès.

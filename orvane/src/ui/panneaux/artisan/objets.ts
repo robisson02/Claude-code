@@ -81,9 +81,7 @@ export function changement(a: Artisan, place: Emplacement, inst: InstanceObjet |
 /** Pièces du sac que « Équiper le mieux » porterait : elles reçoivent une flèche verte. Refait seulement quand quelque chose a bougé. */
 const memoire = new WeakMap<Artisan, { cle: string; uids: ReadonlySet<string> }>();
 export function meilleures(a: Artisan): ReadonlySet<string> {
-  const portes = new Set(EMPLACEMENTS.flatMap(p => a.equipement[p]?.uid ?? []));
-  const cle = [a.niveau, JSON.stringify(a.capital), JSON.stringify(a.sorts), ...portes, '|', ...a.sac.filter(o => o.stats).map(o => o.uid + (o.epices?.length ?? ''))].join();
-  const deja = memoire.get(a);
+  const portes = new Set(EMPLACEMENTS.flatMap(p => a.equipement[p]?.uid ?? [])), cle = systeme.signatureDeTenue(a), deja = memoire.get(a);
   if (deja?.cle === cle) return deja.uids;
   const uids = new Set(systeme.meilleurEquipement(a).map(x => x.uid).filter(u => !portes.has(u)));
   memoire.set(a, { cle, uids });

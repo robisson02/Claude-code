@@ -11,7 +11,7 @@ import { brigade } from './compte';
 import { visite } from './donjons';
 import { compter } from './objets';
 import { compteDe } from './outils';
-import { defQuete, pnjDeFin, progression, quetesARendre, quetesEnCours, quetesProposees, quiDefie, quiMeneA } from './quetes';
+import { aRendre, defQuete, pnjDeFin, progression, quetesARendre, quetesEnCours, quetesProposees, quiDefie, quiMeneA } from './quetes';
 import { repere } from './repere';
 import { villageDe } from './voyage';
 
@@ -113,7 +113,7 @@ export function ciblesDeQuete(artisan: Artisan, id: string): Cible[] {
   const q = defQuete(id), p = q && progression(artisan, id);
   if (!q) return [];
   if (!p) return chez(q.donneur);
-  if (p.derniere && p.complete) return [...chez(pnjDeFin(q)[0]), ...chez(q.donneur)].slice(0, 1);
+  if (aRendre(artisan, id)) return [...chez(pnjDeFin(q)[0]), ...chez(q.donneur)].slice(0, 1);
   // Ce qui manque d'abord ; tout réuni, ceux à qui le remettre
   const manque = p.objectifs.filter(o => o.fait < o.total), suite = manque.length ? manque : p.objectifs.filter(o => o.aDonner);
   const reste = suite.flatMap(o => ciblesDe(o.def, q, artisan, o.total - o.fait).map((c): Cible => (suite.length > 1 ? { ...c, objectif: p.objectifs.indexOf(o) } : c)));

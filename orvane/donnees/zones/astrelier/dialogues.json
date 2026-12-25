@@ -26,7 +26,10 @@
         "id": "dit-4",
         "texte": "Oh. Alors vas-y pour moi ! Et prends mes sabots de rechange : ils collent. Moi, ça me ralentit. Toi, ça t'évitera de t'envoler !",
         "reponses": [
-          { "texte": "(Enfiler les sabots. Chplok.)", "actions": [{ "type": "donner", "objet": "sabots-collants", "n": 1 }] }
+          {
+            "texte": "(Enfiler les sabots. Chplok.)",
+            "actions": [{ "type": "xp", "montant": 70 }, { "type": "donner", "objet": "sabots-collants", "n": 1 }]
+          }
         ]
       },
       {
@@ -76,7 +79,7 @@
         "reponses": [
           {
             "texte": "(Faire un double nœud, tout doucement.)",
-            "actions": [{ "type": "donner", "objet": "cordon-presque-bleu", "n": 1 }]
+            "actions": [{ "type": "xp", "montant": 90 }, { "type": "donner", "objet": "cordon-presque-bleu", "n": 1 }]
           }
         ]
       }
@@ -110,6 +113,7 @@
           {
             "texte": "(Prendre la clé du bout des doigts. Une bague vient avec.)",
             "actions": [
+              { "type": "xp", "montant": 110 },
               { "type": "donner", "objet": "cle-antimite", "n": 1 },
               { "type": "donner", "objet": "bague-qui-colle-aux-doigts", "n": 1 }
             ],
@@ -376,19 +380,19 @@
       },
       {
         "id": "dit-2",
-        "texte": "C'est le métier qui rentre. À chaque niveau, tu gagnes des points. Mets-les dans l'élément de tes sorts, ou dans tes Victuailles si tu tiens à ta peau.",
+        "texte": "C'est le métier qui rentre. Tiens, c'est pour ta tête. On ne tient pas tête à un Croque-Monsieur tête nue. C'est une question de politesse.",
         "reponses": [
           {
-            "texte": "Voyons ça.",
-            "actions": [{ "type": "xp", "montant": 20 }, { "type": "ouvrir", "panneau": "artisan" }],
+            "texte": "(Prendre la toque.)",
+            "actions": [{ "type": "xp", "montant": 20 }, { "type": "donner", "objet": "toque-d-apprenti", "n": 1 }],
             "vers": "dit-3"
           }
         ]
       },
       {
         "id": "dit-3",
-        "texte": "Et ça, c'est pour ta tête. On ne tient pas tête à un Croque-Monsieur tête nue. C'est une question de politesse.",
-        "reponses": [{ "texte": "(Prendre la toque.)", "actions": [{ "type": "donner", "objet": "toque-d-apprenti", "n": 1 }] }]
+        "texte": "Et à chaque niveau, tu gagnes des points. Mets-les dans l'élément de tes sorts, ou dans tes Victuailles si tu tiens à ta peau.",
+        "reponses": [{ "texte": "Voyons ça.", "actions": [{ "type": "ouvrir", "panneau": "artisan" }] }]
       }
     ]
   },

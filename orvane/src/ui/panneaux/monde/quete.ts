@@ -16,7 +16,7 @@ export const GENRES: Record<QueteDef['type'], { nom: string; icone: string }> = 
   principale: { nom: 'L’histoire', icone: 'menu-monde' }, didacticiel: { nom: 'Premiers pas', icone: 'menu-aide' }, secondaire: { nom: 'Coup de main', icone: 'ui-cm' },
   classe: { nom: 'De classe', icone: 'menu-artisan' }, metier: { nom: 'De métier', icone: 'menu-metiers' }, jour: { nom: 'Du jour', icone: 'menu-calendrier' }
 };
-export const dernierPas = (artisan: Artisan, id: string): boolean => { const p = systeme.progression(artisan, id); return !!p && p.derniere && p.complete; };
+export const dernierPas = (artisan: Artisan, id: string): boolean => systeme.quetesARendre(artisan).some(q => q.id === id);
 
 /** Là où il faut aller pour avancer : ici si cela s'y trouve, sinon au plus près, comme la boussole. */
 export function lieuDeQuete(artisan: Artisan, q: QueteDef): string | null {
@@ -41,10 +41,11 @@ function iconeObjectif(o: ObjectifDef, taille: number): HTMLElement {
 export function objectifs(artisan: Artisan, q: QueteDef): HTMLElement | null {
   const p = systeme.progression(artisan, q.id);
   return p && h('ul.objectifs', null, p.objectifs.map(o => {
-    const fait = o.fait >= o.total, court = o.total <= 1;
+    // Dans le sac, ce n'est pas encore donné
+    const fait = o.fait >= o.total && !o.aDonner, court = o.total <= 1;
     return h(`li${fait ? '.fait' : ''}`, null, h('span.objectifs__icone', null, iconeObjectif(o.def, 38), fait ? h('span.objectifs__coche', null, iconeUi('menu-valider', 24)) : null),
       h('span.objectifs__texte', null, fr(o.texte), court ? null : h('span.objectifs__barre', { 'aria-hidden': 'true' }, h('span', { style: { width: `${(100 * o.fait) / o.total}%` } }))),
-      court ? (fait ? h('b', null, 'fait') : null) : h('b', null, `${nombre(o.fait)} / ${nombre(o.total)}`));
+      o.aDonner ? h('b', null, 'à remettre') : court ? (fait ? h('b', null, 'fait') : null) : h('b', null, `${nombre(o.fait)} / ${nombre(o.total)}`));
   }));
 }
 /** Ce qu'on reçoit à la fin : XP, Blé, objets, objet au choix, titre, Fève. */

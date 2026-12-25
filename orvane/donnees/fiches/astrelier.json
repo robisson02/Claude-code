@@ -126,7 +126,7 @@
       "toque": "toque | Secoue-la avant d'entrer. Secoue-la aussi en sortant. Voilà, il neige.",
       "tablier": "tablier pois | Ne le lave surtout pas : ce sont les taches qui tiennent le tissu.",
       "medaille": "medaille epi | Elle s'effrite un peu les jours de fierté. Reste simple.",
-      "bague": "bague | Facile à mettre. Pour l'enlever, le mode d'emploi est collé dessous.",
+      "bague": { "allure": "bague", "niveau": 5, "texte": "Facile à mettre. Pour l'enlever, le mode d'emploi est collé dessous." },
       "ceinture": "cordon | Il ne manque plus qu'un diplôme, et un peu de bleu.",
       "sabots": "sabots | Ils font « chplok ». Tu ne surprendras personne, mais personne ne t'oubliera."
     }
@@ -291,7 +291,7 @@
           "Des ailes ! Et la poudre va vers la Chambre à Lever ! J'y cours ! (Il part du mauvais côté. Il revient. Il repart, encore plus vite, du mauvais côté.)",
           "> C'est par là !",
           "Oh. Alors vas-y pour moi ! Et prends mes sabots de rechange : ils collent. Moi, ça me ralentit. Toi, ça t'évitera de t'envoler !",
-          "> (Enfiler les sabots. Chplok.) {donner sabots-collants}"
+          "> (Enfiler les sabots. Chplok.) {xp 70 ; donner sabots-collants}"
         ]
       },
       {
@@ -313,7 +313,7 @@
           "Avec une clé antimite. Nath Phtaline en fabrique, là-haut, au pied de l'armoire. Il lui faut trois Graines de tournis et une Moustache au gruyère. Ne lui demande pas pourquoi : elle répondrait. Fort.",
           "> (Dire merci avec les sourcils.)",
           "(Il défait son cordon sans un bruit, et te le tend.) Serre bien ton tablier. Un tablier qui flotte, pour une mite, c'est un menu.",
-          "> (Faire un double nœud, tout doucement.) {donner cordon-presque-bleu}"
+          "> (Faire un double nœud, tout doucement.) {xp 90 ; donner cordon-presque-bleu}"
         ]
       },
       {
@@ -324,7 +324,7 @@
           "DES GRAINES ! UNE MOUSTACHE ! C'est trop gentil, IL NE FALLAIT PAS ! … Enfin, si. Il fallait.",
           "> (Retenir sa respiration.)",
           "(Elle écrase, elle roule, elle souffle dessus. Tes yeux pleurent tout seuls.) Et voilà ! Elle ouvre la grande armoire, et elle débouche le nez !",
-          "> (Prendre la clé du bout des doigts. Une bague vient avec.) {donner cle-antimite ; donner bague-qui-colle-aux-doigts}",
+          "> (Prendre la clé du bout des doigts. Une bague vient avec.) {xp 110 ; donner cle-antimite ; donner bague-qui-colle-aux-doigts}",
           "MA BAGUE ! Elle me colle aux doigts depuis MARDI ! Garde-la, garde-la, SURTOUT ! C'est trop gentil !",
           "> (Essayer de l'enlever. Renoncer.)",
           "Dedans, cherche les portes ouvertes ! La Proxi-Mite ne supporte pas la lumière ! Dans le noir, par contre, c'est elle qui te grignote !",
@@ -521,10 +521,10 @@
           "dit": [
             "(Elle le retourne, regarde dessous.) Plat des deux côtés. Voilà du travail soigné.",
             "> J'ai eu un peu peur.",
-            "C'est le métier qui rentre. À chaque niveau, tu gagnes des points. Mets-les dans l'élément de tes sorts, ou dans tes Victuailles si tu tiens à ta peau.",
-            "> Voyons ça. {xp 20; ouvrir artisan}",
-            "Et ça, c'est pour ta tête. On ne tient pas tête à un Croque-Monsieur tête nue. C'est une question de politesse.",
-            "> (Prendre la toque.) {donner toque-d-apprenti}"
+            "C'est le métier qui rentre. Tiens, c'est pour ta tête. On ne tient pas tête à un Croque-Monsieur tête nue. C'est une question de politesse.",
+            "> (Prendre la toque.) {xp 20 ; donner toque-d-apprenti}",
+            "Et à chaque niveau, tu gagnes des points. Mets-les dans l'élément de tes sorts, ou dans tes Victuailles si tu tiens à ta peau.",
+            "> Voyons ça. {ouvrir artisan}"
           ]
         },
         {
