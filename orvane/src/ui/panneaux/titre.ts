@@ -58,7 +58,7 @@ definirPanneau({
         h('p.titre__devise', null, 'Huit métiers, une brigade, et du pain sur la planche.'),
         comptoir(chef)),
       h('div.titre__menu', null,
-        chef ? bouton([h('strong', null, 'Continuer'), h('small', null, fr([chef.nom, `niveau ${chef.niveau}`, ou].filter(Boolean).join(', ')))], { genre: 'principal', large: true, cle: 'continuer', clic: () => { fermerPanneau('titre'); bus.emettre('demande', { quoi: 'jouer' }); } }) : null,
+        chef ? bouton([h('strong', null, 'Continuer'), h('small', null, ou || `${chef.nom}, niveau ${chef.niveau}`)], { genre: 'principal', large: true, cle: 'continuer', clic: () => { fermerPanneau('titre'); bus.emettre('demande', { quoi: 'jouer' }); } }) : null,
         bouton(chef ? 'Nouvel artisan' : 'Enfiler le tablier', { genre: chef ? 'cuivre' : 'principal', large: true, cle: 'nouveau', clic: () => { if (peut.ok) void ouvrirPanneau('creation'); else message(peut.raison ?? '', 'refus'); } }),
         panneauExiste('reglages') ? bouton('Réglages', { genre: 'discret', large: true, icone: 'menu-reglages', cle: 'reglages', clic: () => { void ouvrirPanneau('reglages'); } }) : null));
     page.querySelector('.titre__enseigne')!.insertAdjacentHTML('beforeend', LEVEE);
