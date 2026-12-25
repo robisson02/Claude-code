@@ -253,7 +253,7 @@
       "adieu": "(Lui tenir la porte. Il y tient aussi.)"
     },
     "squatteur": {
-      "nom": "Quelqu'un, derrière la porte", "titre": "n'a rien signé", "carte": "square", "dessin": "rupture-de-stock", "quand": "quete le-gite-et-le-couvert encours e1",
+      "nom": "Quelqu'un, derrière la porte", "titre": "n'a rien signé", "carte": "square", "dessin": "rupture-de-stock", "quand": "quete ca-fait-un-bail encours e1",
       "accueil": [
         "(Une porte, toute seule au milieu des radis. Elle s'entrouvre.) C'est complet.",
         "> Mais il n'y a rien, là-dedans !",
@@ -672,7 +672,7 @@
       }
     },
     {
-      "titre": "Le gîte et le couvert",
+      "titre": "Ça fait un bail",
       "donneur": "justin-bail",
       "niveau": 16,
       "resume": "Justin Bail loue une arrière-boutique qui a perdu sa boutique. La porte s'ouvre là où on la pose. Quelqu'un l'a posée avant toi.",
@@ -680,7 +680,7 @@
         "> C'est une porte, ça ?",
         "C'en est une. (Il la tient sous le bras, comme un journal.) Justin Bail. Je loue. J'avais une boutique et son arrière-boutique. La boutique, une Enseigne me l'a prise : elle voulait la vitrine.",
         "> Et l'arrière-boutique ?",
-        "Oubliée ! Elle n'a plus de devant. Il ne lui reste que sa porte, et la porte donne là où on la pose. Un pré, une plage, un toit… C'est très bien desservi.",
+        "Oubliée ! Ça fait un bail qu'elle n'a plus de devant. Il ne lui reste que sa porte, et la porte donne là où on la pose. Un pré, une plage, un toit… C'est très bien desservi.",
         "> Alors, tu la loues ?",
         "Je te la donnerais, si elle était vide. Des squatteurs ! Ils occupent, ils n'achètent pas un radis. Fais-les sortir, et elle est à toi.",
         "> Pose-la là. Je fais le ménage.",

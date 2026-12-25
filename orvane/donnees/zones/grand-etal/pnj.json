@@ -382,7 +382,7 @@
     "dessin": { "id": "rupture-de-stock" },
     "role": "ambiance",
     "dialogue": "squatteur.dialogue",
-    "condition": { "type": "quete", "quete": "le-gite-et-le-couvert", "etat": "encours", "etape": "e1" }
+    "condition": { "type": "quete", "quete": "ca-fait-un-bail", "etat": "encours", "etape": "e1" }
   },
   {
     "id": "ella-trouve",

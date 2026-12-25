@@ -285,8 +285,8 @@
     "recompenses": { "xp": 795, "ble": 44, "objets": [{ "objet": "tresse-d-or", "n": 1 }] }
   },
   {
-    "id": "le-gite-et-le-couvert",
-    "nom": "Le gîte et le couvert",
+    "id": "ca-fait-un-bail",
+    "nom": "Ça fait un bail",
     "type": "secondaire",
     "zone": "grand-etal",
     "niveau": 16,
@@ -309,7 +309,7 @@
           { "type": "rapporter", "objet": "persil-frise", "n": 6, "a": "justin-bail" },
           { "type": "rapporter", "objet": "fagot-de-four", "n": 3, "a": "justin-bail" }
         ],
-        "dialogue": "le-gite-et-le-couvert.e2"
+        "dialogue": "ca-fait-un-bail.e2"
       }
     ],
     "recompenses": { "xp": 795, "ble": 44, "objets": [{ "objet": "pain-retrouve", "n": 5 }] }
