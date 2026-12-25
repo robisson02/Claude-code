@@ -579,7 +579,7 @@ export class Exploration implements Tenant {
   }
   /** Relit la quête suivie et pose la boussole sur ce qu'elle attend. */
   private viserLaQuete(): void {
-    const cap = this.carte && (jeu.compte.options.boussole || systeme.repere(jeu.compte) || systeme.chasse(jeu.compte)?.suivie) ? systeme.cap(jeu.compte, jeu.artisan, c => !!this.trouver(c)) : null, vise = cap && (cap.route ? this.viserPas(cap.route) : this.trouver(cap.cible));
+    const cap = this.carte && (jeu.compte.options.boussole || systeme.repere(jeu.compte) || systeme.chasse(jeu.compte)?.suivie || systeme.primeSuivie(jeu.compte)) ? systeme.cap(jeu.compte, jeu.artisan, c => !!this.trouver(c)) : null, vise = cap && (cap.route ? this.viserPas(cap.route) : this.trouver(cap.cible));
     this.vise = vise; this.fourVoulu = cap?.route?.four ?? null;
     montrerRepere(cap && vise ? { cle: JSON.stringify([this.carte!.id, cap]), texte: motDuCap(cap), ...(cap.cible.objectif === undefined ? {} : { objectif: cap.cible.objectif }), ...(cap.cible.porter && !cap.route ? { geste: 'la regarder' } : {}), image: () => imageDuCap(cap), aller: () => { if (this.occupe) return; son.jouer('toucher'); vise.aller(); } } : null);
   }

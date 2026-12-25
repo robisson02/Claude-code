@@ -148,6 +148,17 @@ export const CHASSE = {
   place: 'malle'
 };
 
+/** Les Mises à prix (src/systeme/primes.ts) : trois affiches par jour. La prime de chacun vaut le Blé d'autant de monstres ; la troisième du jour ajoute une Tresse d'or. */
+export const PRIME = {
+  affiches: 3, ble: 8, tresses: 1,
+  /** Un pays un peu plus haut que soi reste permis. */
+  ecart: 2,
+  /** Cases entre la cachette et les groupes ordinaires, les sorties, les habitants. */
+  ecartCases: 4,
+  /** La place du monstre recherché, dans l'identifiant de son groupe. */
+  place: 'prime'
+};
+
 /** L'Implantation : brindilles d'un nid fini, ce qu'il gagne par jour de jeu, et ce que lui retire chaque geste du marché, une fois par jour. */
 export const IMPLANTATION = { plein: 100, parJour: 10, gestes: { fabriquer: 2, vendre: 2, acheter: 2, livrer: 4 } };
 

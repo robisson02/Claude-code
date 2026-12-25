@@ -319,6 +319,27 @@
     "dialogue": "chat-pelure.dialogue"
   },
   {
+    "id": "brigadier-chef",
+    "nom": "Le Brigadier-Chef",
+    "titre": "fait régner l'ordre et la cuisson",
+    "carte": "grand-etal.comptoir",
+    "dessin": {
+      "classe": "pateladin",
+      "sexe": "h",
+      "peau": "#E3BC94",
+      "cheveux": "#B5452C",
+      "tenue": [
+        { "forme": "casquette", "couleurs": ["#2F4A7A", "#D9B36A"], "ornement": "epingle" },
+        { "forme": "veste", "couleurs": ["#2F4A7A", "#E6D2A0"], "ornement": "bouton" },
+        { "forme": "ceinture", "couleurs": ["#3A2A1C", "#D9B36A"], "motif": "uni" },
+        { "forme": "bottes", "couleurs": ["#2E2A2A", "#6A5A4A"] },
+        { "forme": "rouleau", "couleurs": ["#D2A56A", "#7A4A22"] }
+      ]
+    },
+    "role": "ambiance",
+    "dialogue": "brigadier-chef.dialogue"
+  },
+  {
     "id": "ella-trouve",
     "nom": "Ella Trouvé",
     "titre": "cherche ses clés",

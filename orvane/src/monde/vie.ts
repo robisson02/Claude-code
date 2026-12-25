@@ -10,7 +10,8 @@ import { adaptationBoss, courbe } from '../combat/monstres';
 import { creerAlea } from '../noyau/alea';
 import { D, contenuCourant } from '../donnees';
 import { systeme } from '../systeme';
-import { CHASSE } from '../systeme/constantes';
+import { CHASSE, PRIME } from '../systeme/constantes';
+import { niveauDePrime } from '../systeme/primes';
 import { type Noeud, noeud } from './graphe';
 
 export const VIE = {
@@ -137,8 +138,8 @@ function rareDansLaZone(compte: Compte, z: ZoneDef): boolean {
   return z.cartes.some(c => compte.monde.groupes[c.id]?.some(g => g.rare && g.revient === undefined));
 }
 
-/** Les groupes d'une carte, et la malle si une chasse y finit. */
-export const groupesDe = (compte: Compte, carte: CarteJouable): EtatGroupe[] => [...duPays(compte, carte), ...malleDe(compte, carte)];
+/** Les groupes d'une carte, la malle si une chasse y finit, et les monstres mis à prix qui s'y cachent. */
+export const groupesDe = (compte: Compte, carte: CarteJouable): EtatGroupe[] => [...duPays(compte, carte), ...malleDe(compte, carte), ...misAPrix(compte, carte)];
 
 /** Au bout d'une chasse aux Tresses d'or : la malle, seule devant un artisan seul, sinon bien entourée. Recomposée à chaque appel, jamais gardée avec les autres. */
 function malleDe(compte: Compte, carte: CarteJouable): EtatGroupe[] {
@@ -147,6 +148,18 @@ function malleDe(compte: Compte, carte: CarteJouable): EtatGroupe[] {
   const brigade = tailleBrigade(compte), alea = creerAlea(`malle/${carte.id}/${Math.floor(m.depuis)}`), amis = brigade > 1 ? composer(alea, noeud(carte.id).zone, c.niveau, brigade, true).slice(1) : [];
   const membres = [D.monstre(CHASSE.malle), ...amis].map((x, k) => ({ monstre: x.id, niveau: borne(c.niveau + (k ? alea.entier(-1, 1) : 1), ...x.niveaux) }));
   return [{ uid: `${CHASSE.place}.${Math.floor(m.depuis)}.${brigade}`, membres, case: [m.case[0], m.case[1]], depuis: compte.monde.temps, rare: true }];
+}
+
+/** Les monstres rares des affiches du jour : seuls devant un artisan seul, sinon avec des gens de leur pays. Au niveau de ceux qui les cherchent, recomposés à chaque appel, jamais gardés. */
+function misAPrix(compte: Compte, carte: CarteJouable): EtatGroupe[] {
+  const l = compte.monde.primes?.avis.filter(a => a.carte === carte.id && !a.fait && D.existe('monstre', a.monstre)) ?? [];
+  if (!l.length) return [];
+  const { zone } = noeud(carte.id), brigade = tailleBrigade(compte), [bas, haut] = zone.niveaux ?? [1, 200];
+  return l.map(a => {
+    const alea = creerAlea(`prime/${a.carte}/${a.monstre}`), amis = brigade > 1 ? composer(alea, zone, Math.round((bas + haut) / 2), brigade, false).slice(1) : [], niveau = niveauDePrime(compte, a);
+    const membres = [D.monstre(a.monstre), ...amis].map((m, k) => ({ monstre: m.id, niveau: borne(niveau + (k ? alea.entier(-1, 1) : 0), 1, 200) }));
+    return { uid: `${PRIME.place}.${a.monstre}.${brigade}`, membres, case: [a.case[0], a.case[1]], depuis: compte.monde.temps, rare: true };
+  });
 }
 
 function duPays(compte: Compte, carte: CarteJouable): EtatGroupe[] {

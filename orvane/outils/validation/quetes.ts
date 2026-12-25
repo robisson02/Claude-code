@@ -177,6 +177,7 @@ function quetes(x: Contexte, o: Obtention): void {
 
 function objectif(x: Contexte, o: Obtention, e: Entree<QueteDef>, b: ObjectifDef, niveau: number, l: Lieu): void {
   const { c, r } = x;
+  const ouvre = (panneau: string): boolean => [...x.c.dialogues.values()].some(d => d.sain && d.def.noeuds.some(k => k.reponses.some(q => q.actions?.some(a => a.type === 'ouvrir' && a.panneau === panneau))));
   const impossible = (message: string, correction: string) => { r.faute('quete', l, `cet objectif est impossible : ${message}`, correction); };
   switch (b.type) {
     case 'tuer': {
@@ -237,8 +238,9 @@ function objectif(x: Contexte, o: Obtention, e: Entree<QueteDef>, b: ObjectifDef
       if (b.n > GESTES_MAX) r.avertir('quete', l, `${b.n} gestes à faire`, `Au-delà de ${GESTES_MAX}, c'est une corvée.`);
       return;
     }
+    case 'ville': if (b.geste === 'prime' && !ouvre('primes')) impossible('personne ne montre les affiches', 'Une réponse de dialogue doit ouvrir le panneau « primes » : {ouvrir primes}.'); return;
     case 'chasse': {
-      if (![...c.dialogues.values()].some(d => d.sain && d.def.noeuds.some(k => k.reponses.some(q => q.actions?.some(a => a.type === 'ouvrir' && a.panneau === 'chasse'))))) impossible('personne ne donne de piste', 'Une réponse de dialogue doit ouvrir le panneau : {ouvrir chasse}.');
+      if (!ouvre('chasse')) impossible('personne ne donne de piste', 'Une réponse de dialogue doit ouvrir le panneau : {ouvrir chasse}.');
       if (b.n > 2) r.avertir('quete', l, `${b.n} chasses à finir`, 'Une chasse demande une bonne marche : une suffit, deux au plus.');
       return;
     }
@@ -279,7 +281,7 @@ function recompenses(x: Contexte, e: Entree<QueteDef>): void {
 export const COMPTEURS = ['combats', 'victoires', 'defaites', 'monstres-vaincus', 'monstres-rares', 'groupes-vaincus', 'boss-vaincus', 'donjons-finis', 'donjons-du-soir', 'defis', 'recoltes', 'fabrications',
   'assaisonnements', 'assaisonnements-reussis', 'cartes-visitees', 'pnj-rencontres', 'fours-allumes', 'voyages', 'commandes-reussies', 'commandes-du-jour', 'quetes-faites', 'ventes', 'achats', 'ble-gagne',
   'secrets', 'service-etages', 'service-etage', 'concours-matchs', 'concours-victoires', 'concours-cote', 'artisans-crees', 'duels-gagnes', 'repas-donnes', 'betes-grandies', 'curiosites',
-  'indices', 'chasses', 'chasses-longues'] as const;
+  'indices', 'chasses', 'chasses-longues', 'primes', 'primes-du-jour'] as const;
 
 /** Un compteur connu, et un nombre qu'on peut atteindre. */
 function compteur(x: Contexte): (nom: string, n: number, l: Lieu) => void {

@@ -325,6 +325,11 @@ niveau 192. Celles des pays (dix-sept mascottes, dix montures) se gagnent toujou
   dont le premier niveau dépasse de plus de deux celui de la chasse. La **boussole** montre la direction, pas l'endroit où s'arrêter ; si l'on passe devant sans le voir, le jeu le dit et y ramène.
   Le décor luit quand on est tout près. La toute première piste part de l'endroit où l'on est ; les suivantes, d'un village déjà visité, de préférence de son niveau et pas trop loin. Une défaite
   contre la malle n'efface rien : elle attend au même endroit. Suivre une quête met la piste en pause, sans la perdre.
+- **Les Mises à prix**, dès le niveau 16, avec le Brigadier-Chef, au Comptoir des Bons Comptes (quête « Recherché, servi chaud »), puis d'où l'on veut par le menu « Plus ». Chaque jour, trois
+  affiches : trois monstres rares, chacun d'un pays déjà vu et pas trop rude, et la carte où on l'a vu. Il y est vraiment, un niveau au-dessus de ceux qui le cherchent, seul devant un artisan seul,
+  accompagné devant une brigade. Battu, il paie une **prime** à chacun (le Blé de huit monstres) en plus de son butin ; les trois affiches de la journée rapportent une Tresse d'or.
+  La boussole suit l'affiche choisie. Une affiche ne s'efface pas à minuit : les nouvelles ne se collent que le lendemain, quand on revient voir le mur, et celle que l'on suit y reste.
+  Ce qu'on reproche à chacun est écrit dans la fiche de son pays (`recherche`) ; les nombres sont dans `PRIME` (`src/systeme/constantes.ts`).
 - **L'Implantation** : une fois le chapitre de Grand-Étal fini, le Moineau-Prix revient bâtir son nid. Le nid gagne des brindilles chaque
   jour ; fabriquer, vendre, acheter et livrer la Commande du jour en retirent (une fois par jour chacun). Nid fini : un étal ferme, et on peut
   défier l'oiseau au niveau de l'artisan ; vaincu, il laisse une brindille d'embrouille et tout recommence.

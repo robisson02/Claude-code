@@ -211,6 +211,36 @@
       "accueil": "(Il dort sur la balance. Le pain d'une livre en pèse six. Personne n'ose rien dire.)",
       "adieu": "(Payer six livres de pain.)"
     },
+    "brigadier-chef": {
+      "nom": "Le Brigadier-Chef",
+      "titre": "fait régner l'ordre et la cuisson",
+      "carte": "comptoir",
+      "dessin": "pateladin h",
+      "tenue": [
+        "casquette epingle #2F4A7A #D9B36A",
+        "veste bouton #2F4A7A #E6D2A0",
+        "ceinture uni #3A2A1C #D9B36A",
+        "bottes #2E2A2A #6A5A4A",
+        "rouleau #D2A56A #7A4A22"
+      ],
+      "accueil": "Halte ! Tes papiers. (Il les renifle.) Sulfurisés. C'est bon, circule. Et si tu vois passer une tête connue, tu me la décris. Avec la garniture.",
+      "libere": "Avant, on cassait les prix. Moi, je les mets sur des têtes. Ça tient mieux.",
+      "bavardages": [
+        [
+          "Tu cherches quelqu'un ? {si non quete recherche-servi-chaud jamais}",
+          [
+            "(Il déroule trois affiches.) Tous rares, tous introuvables, tous vus ce matin. La prime est dessus, la photo est ressemblante. Enfin, le plat est ressemblant.",
+            "> Montre les affiches. {ouvrir primes}",
+            "> Je n'ai rien vu, je mangeais."
+          ]
+        ],
+        [
+          "Brigadier, ou chef ?",
+          "Les deux. J'ai une brigade, et une toque sous la casquette. Le matin, j'arrête. Le soir, je fais revenir."
+        ]
+      ],
+      "adieu": "(Circuler, puisqu'il n'y a rien à goûter.)"
+    },
     "ella-trouve": {
       "nom": "Ella Trouvé", "titre": "cherche ses clés", "carte": "descente", "dessin": "bouchevalier f",
       "tenue": ["chapeau plume #C98A3C #5E7F4A", "veste bouton #7A5230 #E6C79A", "sacoche #8A5A30 #D9B36A", "bottes #5A3A22 #8A6A40", "pelle #9A968E #8A5A2C"],
@@ -579,6 +609,45 @@
         }
       ],
       "gagne": { "objets": ["tresse-d-or"] }
+    },
+    {
+      "titre": "Recherché, servi chaud",
+      "donneur": "brigadier-chef",
+      "niveau": 16,
+      "resume": "Le Brigadier-Chef a mis des têtes à prix. Il a les affiches, la colle et le sifflet. Il lui manque quelqu'un pour courir.",
+      "offre": [
+        "> Tu cherches quelqu'un ?",
+        "J'en cherche trois. J'en cherche toujours trois. (Il lisse une affiche encore humide.) Les prix, le Moineau les cassait. Moi, je les mets sur des têtes.",
+        "> Et ça marche ?",
+        "Les affiches, très bien. Les arrestations, moins : je cours comme un rôti. Toi, tu as des jambes. Choisis une tête, va où on l'a vue, et sers-la chaude. La prime est pour toi.",
+        "> Montre les affiches. {ouvrir primes}",
+        "> Je cours comme un rôti, moi aussi."
+      ],
+      "tot": "Circule. Pour courir après ces têtes-là, il faut des sabots qui ont déjà couru.",
+      "encours": "Une affiche, une tête, une prime. Regarde bien l'endroit écrit dessous : c'est là qu'on l'a vue, et c'est là qu'elle fait semblant de rien.",
+      "etapes": [
+        {
+          "faire": "prime",
+          "texte": "Choisir une affiche au Comptoir des Bons Comptes, aller là où le monstre a été vu, et le battre. La prime tombe toute seule. Le monstre aussi, en principe."
+        },
+        {
+          "faire": "parler brigadier-chef",
+          "texte": "Faire son rapport au Brigadier-Chef. En trois lignes, sans tache.",
+          "dit": [
+            "Au rapport ! (Il sort un carnet taché de sauce.) Nom, prénom, cuisson ?",
+            "> Rare. Servi à point.",
+            "« Ra-re. Ser-vi à point. » (Il écrit très lentement.) Signe là. Non, là, c'est du jus. Voilà : affaire réglée !",
+            "> Et maintenant ?",
+            "Maintenant, trois autres. Demain, trois encore. Le jour où tu règles les trois d'un coup, Ella Trouvé te glisse une Tresse d'or. Elle dit qu'elle l'a trouvée. Je ne pose pas de question.",
+            "> (Rendre le stylo. Il colle.)"
+          ]
+        }
+      ],
+      "gagne": {
+        "objets": [
+          "tresse-d-or"
+        ]
+      }
     }
   ],
   "passages": ["quai four-banal quai : Le Four banal du quai", "place four-banal place : Le Four banal de la place"],

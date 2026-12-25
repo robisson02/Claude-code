@@ -261,6 +261,30 @@
     "recompenses": { "xp": 605, "ble": 36, "objets": [{ "objet": "tresse-d-or", "n": 1 }] }
   },
   {
+    "id": "recherche-servi-chaud",
+    "nom": "Recherché, servi chaud",
+    "type": "secondaire",
+    "zone": "grand-etal",
+    "niveau": 16,
+    "donneur": "brigadier-chef",
+    "prealables": [],
+    "resume": "Le Brigadier-Chef a mis des têtes à prix. Il a les affiches, la colle et le sifflet. Il lui manque quelqu'un pour courir.",
+    "etapes": [
+      {
+        "id": "e1",
+        "texte": "Choisir une affiche au Comptoir des Bons Comptes, aller là où le monstre a été vu, et le battre. La prime tombe toute seule. Le monstre aussi, en principe.",
+        "objectifs": [{ "type": "ville", "geste": "prime", "n": 1 }]
+      },
+      {
+        "id": "e2",
+        "texte": "Faire son rapport au Brigadier-Chef. En trois lignes, sans tache.",
+        "objectifs": [{ "type": "parler", "pnj": "brigadier-chef" }],
+        "dialogue": "recherche-servi-chaud.e2"
+      }
+    ],
+    "recompenses": { "xp": 795, "ble": 44, "objets": [{ "objet": "tresse-d-or", "n": 1 }] }
+  },
+  {
     "id": "au-saut-du-lit",
     "nom": "Au saut du lit",
     "type": "classe",

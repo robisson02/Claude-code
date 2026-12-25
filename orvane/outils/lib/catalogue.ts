@@ -60,7 +60,7 @@ export const METEOS: readonly string[] = ['pluie', 'neige', 'brume', 'sable', 'f
 export const MOYENS: readonly string[] = ['marche', 'pont', 'passe-plat', 'monte-plats', 'toboggan', 'four-banal', 'grande-pelle', 'sieste', 'barque', 'cloche',
   'escalier', 'tapis-roulant', 'chariot', 'retour-au-four', 'porte'];
 export const PANNEAUX: readonly string[] = ['sac', 'artisan', 'sorts', 'metiers', 'etabli', 'quetes', 'carte', 'bestiaire', 'succes', 'comptoir', 'garde-manger',
-  'boutique', 'brigade', 'concours', 'service', 'chasse', 'lexique', 'reglages', 'fiche-objet', 'fiche-monstre', 'fiche-groupe', 'creation', 'titre'];
+  'boutique', 'brigade', 'concours', 'service', 'chasse', 'primes', 'lexique', 'reglages', 'fiche-objet', 'fiche-monstre', 'fiche-groupe', 'creation', 'titre'];
 export const COMMANDES: readonly string[] = ['sans-contact', 'fait-minute', 'a-la-chaine', 'fait-main', 'sans-sel', 'plan-de-travail', 'une-seule-cuisson',
   'service-en-salle'];
 export const METIERS: readonly string[] = ['moissonneur', 'cueilleur', 'pecheur', 'saunier', 'bucheron', 'cuisinier', 'outilleur', 'couturier', 'sabotier',

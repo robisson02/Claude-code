@@ -175,6 +175,8 @@ export interface MonstreDef {
   /** Échelle du dessin : 1 = la taille d'un artisan. */
   taille?: number;
   repliques?: string[];
+  /** Sur les affiches des Mises à prix : ce qu'on lui reproche. Seulement pour un monstre rare. */
+  recherche?: string;
   /** Description du bestiaire, 1 à 3 phrases drôles. */
   texte: string;
 }
@@ -579,8 +581,8 @@ export type ObjectifDef =
   | { type: 'equiper'; panoplie?: string; objet?: string }
   | { type: 'niveau'; niveau: number }
   | { type: 'commande'; commande?: string; n: number }
-  /** Un geste de la ville. `concours` : un match joué, gagné ou perdu. */
-  | { type: 'ville'; geste: 'vendre' | 'acheter' | 'livrer' | 'concours'; n: number }
+  /** Un geste de la ville. `concours` : un match joué, gagné ou perdu ; `prime` : une Mise à prix réglée. */
+  | { type: 'ville'; geste: 'vendre' | 'acheter' | 'livrer' | 'concours' | 'prime'; n: number }
   /** Battre cette personne en duel. */
   | { type: 'duel'; pnj: string }
   /** Faire le geste de sa classe en combat (éclater une Fournée, poser un bouclier…), gagné ou perdu. */

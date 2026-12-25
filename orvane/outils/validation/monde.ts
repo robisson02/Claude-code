@@ -95,6 +95,8 @@ function zone(x: Contexte, z: ZoneDef, l: Lieu): void {
     if (!m?.sain) return;
     if (m.def.zone !== z.id) r.faute('monstre', ou, `« ${id} » n'est pas de cette zone`, m.def.zone ? `Sa fiche est dans « ${m.def.zone} ».` : 'Les sbires ne se promènent pas dans la zone : garde-les pour le donjon et les cartes envahies.');
     if (rare !== !!m.def.rare) r.faute('monstre', ou, rare ? `« ${id} » n'est pas marqué rare` : `« ${id} » est rare`, rare ? 'Ajoute "rare": true dans sa fiche.' : 'Range-le dans « rares ».');
+    if (rare && !m.def.recherche) r.faute('monstre', ou, `« ${id} » n'a pas d'affiche`, 'Ajoute « recherche » dans sa fiche : ce qu\'on lui reproche, pour les Mises à prix (« Pour larmes en bande organisée. »).');
+    if (!rare && m.def.recherche) r.avertir('monstre', ou, `« ${id} » a une affiche et ne sera jamais mis à prix`, 'Seuls les monstres rares ont « recherche ».');
   });
   for (const e of c.monstres.values()) if (e.sain && e.def.zone === z.id && !zoneMonstres.includes(e.id) && !sertAilleurs(x, e.id)) r.avertir('monstre', e.lieu, 'on ne le rencontre nulle part', 'Ajoute-le à « monstres » (ou « rares ») de zone.json et à un groupe.');
   const leger = poidsSeul(z.niveaux ? (z.niveaux[0] + z.niveaux[1]) / 2 : 1);

@@ -21,6 +21,7 @@ const TUILES: Tuile[] = [
   { nom: 'concours', titre: 'Concours', icone: 'ui-epee', detail: c => `Cote ${nombre(c.monde.concours.cote)}` },
   { nom: 'service', titre: 'Service sans fin', icone: 'ui-sablier', detail: c => (c.monde.serviceSansFin.meilleurEtage ? `Record : étage ${c.monde.serviceSansFin.meilleurEtage}` : 'Jusqu’où tiendras-tu ?') },
   { nom: 'chasse', titre: 'Tresses d’or', icone: { monstre: 'malle-honnete' }, detail: c => { const i = systeme.indice(c); return i ? `Indice ${i.trouves + 1} sur ${i.total}` : systeme.chasse(c) ? 'La malle t’attend !' : 'Prendre une piste'; }, vif: c => !!systeme.chasse(c)?.malle, si: c => !!c.compteurs['pnj:ella-trouve'] || !!systeme.chasse(c) },
+  { nom: 'primes', titre: 'Mises à prix', icone: { monstre: 'mouton-a-cinq-pattes' }, detail: c => { const l = systeme.primes(c)?.avis ?? []; return systeme.affichesNeuves(c) ? 'De nouvelles affiches' : `${l.filter(a => a.fait).length} sur ${l.length} réglées`; }, vif: c => systeme.affichesNeuves(c), si: c => !!c.compteurs['pnj:brigadier-chef'] },
   { nom: 'nid', titre: 'Le nid', icone: { monstre: 'moineau-prix' }, detail: c => { const n = systeme.implantation(c)!; return n.fini ? 'Il est fini, on t’attend !' : `${pluriel(n.nid, 'brindille')} sur ${n.plein}`; }, vif: c => !!systeme.implantation(c)?.fini, si: c => !!systeme.implantation(c) },
   { nom: 'lexique', titre: 'Lexique', icone: 'menu-aide', detail: () => 'Tous les mots du jeu' },
   { nom: 'reglages', titre: 'Réglages', icone: 'menu-reglages', detail: () => 'Son, vitesse, sauvegarde' }

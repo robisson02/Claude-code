@@ -10,6 +10,7 @@ import type { ButinDef, DefiDonjon, DonjonDef } from '../types/contenu';
 import type { Artisan, Compte, EtatChasse } from '../types/etat';
 import { caracteristiques } from './caracteristiques';
 import { cestLaMalle, finirChasse } from './chasse';
+import { cestUnePrime, montant, reglerPrime, tresseAuBout } from './primes';
 import { brigade } from './compte';
 import { matchFini } from './concours';
 import { possede, zoneDeCarte } from './conditions';
@@ -84,9 +85,10 @@ function regler(compte: Compte, etat: Etat, contexte: ContexteCombat, r: Resulta
     r.zoneLiberee = liberer(compte, d?.zone ?? zoneDeCarte(contexte.carteId));
   }
 
-  const malle = cestLaMalle(compte, contexte);
-  for (const s of servis) r.parArtisan[s.a.id] = servir(compte, s, etat, contexte, r, { d: bossVaincu ? d : null, boss: bossVaincu, dur, malle, quetes });
+  const malle = cestLaMalle(compte, contexte), avis = r.victoire ? cestUnePrime(compte, contexte) : null, prime = avis ? { ble: montant(compte, avis), tresses: tresseAuBout(compte, avis) } : null;
+  for (const s of servis) r.parArtisan[s.a.id] = servir(compte, s, etat, contexte, r, { d: bossVaincu ? d : null, boss: bossVaincu, dur, malle, prime, quetes });
   if (malle && r.victoire) finirChasse(compte, malle, dire);
+  if (avis) reglerPrime(compte, avis, dire);
 
   if (contexte.special === 'service-sans-fin') etageFini(compte, r.victoire, artisans, dire);
   if (contexte.special === 'concours') matchFini(compte, contexte.groupe, r.victoire, dire);
@@ -117,10 +119,10 @@ function depenser({ a, c }: Servi, contexte: ContexteCombat, victoire: boolean):
 // La part de chacun
 // ---------------------------------------------------------------------------------------------------------------------
 
-/** `malle` : la chasse dont ce combat est le bout. */
-interface Suite { d: DonjonDef | null; boss: string | null; dur: number; malle: EtatChasse | null; quetes: Set<string> }
+/** `malle` : la chasse dont ce combat est le bout ; `prime` : ce que vaut l'affiche du monstre battu. */
+interface Suite { d: DonjonDef | null; boss: string | null; dur: number; malle: EtatChasse | null; prime: { ble: number; tresses: number } | null; quetes: Set<string> }
 
-function servir(compte: Compte, { a, c }: Servi, etat: Etat, contexte: ContexteCombat, r: ResultatFinDeCombat, { d, boss, dur, malle, quetes }: Suite): Ligne {
+function servir(compte: Compte, { a, c }: Servi, etat: Etat, contexte: ContexteCombat, r: ResultatFinDeCombat, { d, boss, dur, malle, prime, quetes }: Suite): Ligne {
   const ligne: Ligne = { xp: 0, ble: 0, objets: [], niveaux: 0, sortsGagnes: [], pointsGagnes: 0 }, { addition } = etat.resultat!;
   if (c.interne.abandon) return ligne;
   const k = malle?.longue ? 1 : 0, gains = contexte.special === 'service-sans-fin' ? gainsDuService(compte) : malle ? CHASSE.gains[k] : 1 + SERVICE_DU_SOIR.gains * dur, alea = aleaNeuf(compte, 'butin'), lots = new Map<string, number>(), premier = !!d && premierPassage(compte, d, a);
@@ -131,6 +133,7 @@ function servir(compte: Compte, { a, c }: Servi, etat: Etat, contexte: ContexteC
     for (const o of addition.objets[a.id] ?? []) donner(o.objet, o.n * (dur && alea.chance(SERVICE_DU_SOIR.butin * dur) ? 2 : 1));
     if (!contexte.special || contexte.special === 'didacticiel') tirerLesSiens(compte, a, c, etat, alea, lots, donner);
     if (malle) donner(CHASSE.monnaie, CHASSE.tresses[k]);
+    if (prime) { ble += prime.ble; donner(CHASSE.monnaie, prime.tresses); }
     if (boss && premier) {
       const p = d!.premierPassage, garantie = pieceDuBoss(a, boss, lots, alea);
       ble += entier(p.ble, 0);

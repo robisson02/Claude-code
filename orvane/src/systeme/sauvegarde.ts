@@ -219,6 +219,7 @@ function mondeSur({ compte, note }: Atelier, neuf: EtatMonde): void {
   nombres(table(m, 'coffresOuverts'));
   if (m.repere !== undefined && (typeof m.repere !== 'string' || !connu('carte', m.repere))) delete m.repere;
   if (m.chasse !== undefined && !chasseSur(m.chasse, temps)) { delete m.chasse; note('La piste de ta chasse aux Tresses d\'or s\'est effacée. Il en reste d\'autres à suivre.'); }
+  if (m.primes !== undefined && !primesSur(m.primes)) delete m.primes;
   serviceSur(table(m, 'serviceSansFin'), temps);
   const concours = table(m, 'concours');
   nombreSur(concours, 'cote', neuf.concours.cote, 0, 10_000);
@@ -247,6 +248,19 @@ function chasseSur(c: unknown, temps: number): boolean {
   }
   delete c.malle;
   return estObjet(i) && connu('carte', i.depuis) && connu('carte', i.carte) && BORDS.includes(i.bord as Bord) && typeof i.decor === 'string' && traces(monde.carte(i.carte as string), Infinity).has(i.decor);
+}
+/** Une affiche vaut tant que son monstre et sa carte existent ; il se cache toujours sur une case où l'on peut aller. */
+function primesSur(p: unknown): boolean {
+  if (!estObjet(p) || lisible(p.jour) === null) return false;
+  p.avis = suite(p.avis).filter(a => {
+    if (!estObjet(a) || !connu('monstre', a.monstre) || !connu('carte', a.carte) || !Array.isArray(a.case)) return false;
+    const k = monde.carte(a.carte as string), [x, y] = a.case.map(v => lisible(v) ?? 0) as Case;
+    a.case = monde.caseLibre(k, [x, y]) ?? k.depart;
+    if (a.fait !== true) delete a.fait;
+    return true;
+  });
+  if (p.suivi !== undefined && typeof p.suivi !== 'string') delete p.suivi;
+  return true;
 }
 const estEquipe = (l: unknown): boolean => Array.isArray(l) && l.every(a => estObjet(a) && typeof a.nom === 'string' && typeof a.classe === 'string' && lisible(a.niveau) !== null);
 /** Le Service sans fin : les mêmes règles peuvent revenir, une de chaque sorte par étage déjà fait. */

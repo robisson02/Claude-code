@@ -12,6 +12,8 @@ export type Profil = Record<string, number>;
 
 export interface FicheMonstre {
   texte: string; repliques?: string[]; sorts: (string | SortCourt)[];
+  /** Monstre rare : ce qu'on lui reproche, sur les affiches des Mises à prix (« Pour larmes en bande organisée. »). */
+  recherche?: string;
   /** Lignes de butin en plus : « sable-fin 60% x1-2 ». */
   butin?: string[];
   /** L'élément qui lui fait mal, si ce n'est pas celui de la règle. */
@@ -91,7 +93,7 @@ const FORCES: Record<string, Forme> = {
   role: parmi(['melee', 'tireur', 'tank', 'soutien', 'soigneur', 'controleur', 'invocateur', 'embusque', 'boss'], 'rôle'), element: parmi(ELEMENTS, 'élément'), famille: texte(), taille: nombre({ min: 0.3, max: 4 }),
   comportement: parmi(['colle', 'tire', 'soutien', 'soigne', 'embusque', 'invoque', 'fuit', 'immobile'], 'comportement'), faible: parmi(ELEMENTS, 'élément')
 };
-export const MONSTRE = objet({ texte: texte(), sorts }, { repliques: liste(texte()), butin: liste(texte()), ...FORCES });
+export const MONSTRE = objet({ texte: texte(), sorts }, { repliques: liste(texte()), recherche: texte(), butin: liste(texte()), ...FORCES });
 export const BOSS = objet({ texte: texte(), sorts, phases: liste(libre, { min: 1, max: 5 }), conseils: liste(texte(), { min: 1 }), defis: liste(libre, { min: 1, max: 5 }) },
   { repliques: liste(texte()), butin: liste(texte()), mecanique: texte(), titre: texte(), gardes: liste(libre), ...FORCES });
 const PIECE = objet({}, { nom: texte(), allure: texte(), texte: texte(), profil, plus: texte(), niveau: entier(1, 200), couleurs: liste(couleur, { min: 1, max: 4 }), prix: entier(0), stats: table(CARACS, plage(undefined, undefined), 'caractéristique'), change: unOuListe(texte()) });

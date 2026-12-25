@@ -182,7 +182,7 @@ export interface Cible {
   decor?: string;
 }
 /** Vers où marcher : `route` est le premier pas quand la cible n'est pas sur cette carte. `quete` : celle que l'on sert ; null quand la boussole mène au repère posé sur la carte du monde, ou suit une chasse aux Tresses d'or. */
-export interface Cap { quete: string | null; etat: 'prendre' | 'suivre' | 'rendre' | 'repere' | 'chasse'; cible: Cible; route: EtapeRoute | null }
+export interface Cap { quete: string | null; etat: 'prendre' | 'suivre' | 'rendre' | 'repere' | 'chasse' | 'prime'; cible: Cible; route: EtapeRoute | null }
 
 /** Le premier pas d'un trajet de carte en carte. */
 export interface EtapeRoute {

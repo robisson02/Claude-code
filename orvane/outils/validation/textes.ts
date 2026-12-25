@@ -6,7 +6,7 @@ import type { Lieu } from './rapport';
 
 /** Longueurs conseillées, en signes ; le double est une faute. docs/CONTENU.md les reprend. */
 export const LONGUEURS = {
-  nom: 36, nomSort: 32, titre: 54, texteObjet: 160, texteMonstre: 240, texteSort: 150, replique: 70, sousTitre: 90, arrivee: 260, liberee: 320, carte: 200, passage: 70,
+  nom: 36, nomSort: 32, titre: 54, texteObjet: 160, texteMonstre: 240, texteSort: 150, replique: 70, recherche: 90, sousTitre: 90, arrivee: 260, liberee: 320, carte: 200, passage: 70,
   donjon: 260, noeud: 280, reponse: 60, resume: 280, etape: 210, phase: 170, conseil: 170, nomDefi: 44, defi: 150, succes: 130, fete: 40, indice: 230, encore: 120, trouve: 300, question: 160, long: 400
 } as const;
 type Longueur = keyof typeof LONGUEURS;
@@ -25,6 +25,7 @@ export function verifierTextes(x: Contexte): void {
   const monstre = (m: MonstreDef | BossDef, l: Lieu): void => {
     lire(l, 'nom', m.nom, 'nom', true); lire(l, 'texte', m.texte, 'texteMonstre'); sorts(l, m.sorts);
     m.repliques?.forEach((t, i) => { lire(l, `repliques[${i}]`, t, 'replique'); });
+    lire(l, 'recherche', m.recherche, 'recherche');
   };
 
   tous(c.monstres, monstre);

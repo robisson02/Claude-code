@@ -76,7 +76,7 @@ export function monterMonstre(m: Creature, f: FicheMonstre, champ: string, o: Op
     ouverture: f.ouverture ?? x.ouverture, rideau: f.rideau ?? x.rideau, fauxFuyant: f.fauxFuyant ?? x.fauxFuyant,
     conservation: (f.conservation as MonstreDef['conservation']) ?? { [element]: boss ? 25 : 20, [faible]: boss ? -15 : -20 },
     ...(commis ? { commis } : {}), sorts, butin: o.butin, xp: f.xp ?? x.xp, ble: f.ble ?? x.ble, ...(m.rare ? { rare: true } : {}), dessin: m.id, taille,
-    ...(f.repliques?.length ? { repliques: f.repliques.map(insecables) } : {}), texte: insecables(f.texte)
+    ...(f.repliques?.length ? { repliques: f.repliques.map(insecables) } : {}), ...(f.recherche ? { recherche: insecables(f.recherche) } : {}), texte: insecables(f.texte)
   };
 }
 

@@ -87,6 +87,8 @@ export function suivreQuete(artisan: Artisan, id: string | null): Resultat {
   // La boussole revient à la quête, et la piste de la chasse attendra ; sauf si c'est elle que la quête demande
   const chasse = id && compteDe(artisan)?.monde.chasse;
   if (chasse) chasse.suivie = !!progression(artisan, id)?.objectifs.some(o => o.def.type === 'chasse' && o.fait < o.total);
+  const affiches = id && compteDe(artisan)?.monde.primes;
+  if (affiches && !progression(artisan, id)?.objectifs.some(o => o.def.type === 'ville' && o.def.geste === 'prime' && o.fait < o.total)) delete affiches.suivi;
   changement('quete-suivie', artisan);
   return { ok: true };
 }
@@ -117,7 +119,7 @@ const familleDe = (monstre: string): string | null => (D.existe('monstre', monst
 /** Repère d'une étape, pour la laisser de côté tant que la conversation qui la raconte n'est pas allée au bout. */
 export const repereEtape = (quete: string, etape: string): string => `${quete}/${etape}`;
 /** Les gestes de la ville qui se lisent sur un compteur du compte. */
-const COMPTEURS_VILLE = { acheter: 'achats', livrer: 'commandes-du-jour', concours: 'concours-matchs' } as const;
+const COMPTEURS_VILLE = { acheter: 'achats', livrer: 'commandes-du-jour', concours: 'concours-matchs', prime: 'primes' } as const;
 /** De combien cet événement fait avancer cet objectif. */
 function apport(q: QueteDef, artisan: Artisan, o: ObjectifDef, e: EvenementJeu): number {
   switch (o.type) {
@@ -266,7 +268,7 @@ export function texteObjectif(o: ObjectifDef, q: QueteDef): string {
     case 'equiper': return o.panoplie ? `Porter toute la panoplie « ${nomDe('panoplie', o.panoplie)} »` : `Porter : ${o.objet ? objet(o.objet).nom : 'un équipement'}`;
     case 'niveau': return `Atteindre le niveau ${o.niveau}`;
     case 'commande': return o.commande ? `Réussir la Commande « ${COMMANDES[o.commande]?.nom ?? '…'} »` : 'Réussir des Commandes';
-    case 'ville': return { vendre: 'Vendre à un marchand', acheter: 'Acheter à un marchand ou au Comptoir', livrer: 'Livrer la Commande du jour', concours: 'Jouer un match du Concours des Halles' }[o.geste];
+    case 'ville': return { vendre: 'Vendre à un marchand', acheter: 'Acheter à un marchand ou au Comptoir', livrer: 'Livrer la Commande du jour', concours: 'Jouer un match du Concours des Halles', prime: 'Régler une Mise à prix' }[o.geste];
     case 'duel': return `Battre ${dansLaPhrase(nomPnj(o.pnj))} en duel`;
     case 'geste': { const classe = classeDeQuete(q); return classe ? D.classe(classe).mecanique.geste : 'Faire le geste du métier en combat'; }
     case 'chasse': return o.n > 1 ? 'Aller au bout de chasses aux Tresses d\'or' : 'Aller au bout d\'une chasse aux Tresses d\'or';
@@ -323,7 +325,7 @@ export function marqueurPnj(compte: Compte, artisan: Artisan, pnj: string): 'a-r
     if (def.type === 'rapporter') return destinataire(q, def) === pnj && fait >= total && compter(artisan, def.objet) >= def.n;
     if (fait >= total) return false;
     if (def.type === 'parler' || def.type === 'duel') return def.pnj === pnj;
-    return (def.type === 'vaincre-boss' ? quiMeneA(`combat:${def.boss}`) : def.type === 'ville' && def.geste === 'concours' ? quiMeneA('ouvrir:concours') : def.type === 'chasse' && !compte.monde.chasse ? quiMeneA('ouvrir:chasse') : []).includes(pnj);
+    return (def.type === 'vaincre-boss' ? quiMeneA(`combat:${def.boss}`) : def.type === 'ville' && def.geste === 'concours' ? quiMeneA('ouvrir:concours') : def.type === 'ville' && def.geste === 'prime' && !compte.monde.primes?.avis.some(a => !a.fait) ? quiMeneA('ouvrir:primes') : def.type === 'chasse' && !compte.monde.chasse ? quiMeneA('ouvrir:chasse') : []).includes(pnj);
   }));
   return attendu || attendDeLAide(compte, pnj) ? 'etape' : quetesProposees(compte, artisan, pnj).length ? 'a-prendre' : null;
 }

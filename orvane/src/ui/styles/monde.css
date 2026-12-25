@@ -190,7 +190,7 @@
 .monde__but { z-index: 3; width: 44px; height: 44px; margin: -54px 0 0 -22px; display: grid; place-items: center; pointer-events: none; animation: monde-toque 1.7s ease-in-out infinite; }
 .monde__but::before { content: ''; position: absolute; inset: 0; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); background: linear-gradient(45deg, #A3261F, #E2571E); box-shadow: inset 0 0 0 2.5px #FFE2A0, 0 2px 5px rgb(40 18 0 / .55); }
 .monde__but .icone { position: relative; }
-.monde__but--repere::before { background: linear-gradient(45deg, #1C5670, #3C9FB4); }
+.monde__but--repere::before { background: linear-gradient(45deg, #1C5670, #3C9FB4); } .monde__but--prime::before { background: linear-gradient(45deg, #4B2A6A, #8A5BB0); }
 .monde__but--cote { margin-left: 14px; }
 .monde__but--piste::before { background: linear-gradient(45deg, #A86A14, #F0C04A); }
 /* La direction de l'indice, au pied de l'épingle : ici le nord est en haut. */

@@ -212,6 +212,18 @@ export class Joueur {
     return fait() ? null : 'le duel gagné ne compte pas';
   }
 
+  /** Une Mise à prix : les affiches demandées de vive voix, puis le premier monstre du mur, là où il se cache. */
+  private arreter(): string | null {
+    const qui = quiMeneA('ouvrir:primes')[0], refus = !qui ? 'personne ne montre les affiches' : this.converser(qui, (_, effets) => effets.some(x => x.type === 'ouvrir' && x.panneau === 'primes'));
+    if (refus) return refus;
+    const a = systeme.collerAffiches(this.compte)?.avis.find(x => !x.fait);
+    if (!a) return 'aucune affiche au mur';
+    const loin = this.aller(a.carte), g = loin ? null : monde.groupes(this.compte, a.carte).find(x => systeme.avisDuGroupe(this.compte, a.carte, x.uid));
+    if (!g) return loin ?? 'le monstre de l\'affiche n\'est pas là';
+    this.gagner(g.membres.map((x, i) => combat.instancierMonstre(D.monstre(x.monstre), x.niveau, `${x.monstre}-${i}`)), { carteId: a.carte, groupe: g.uid, arrivage: 0, bonusCommande: {} });
+    return null;
+  }
+
   /** Une chasse aux Tresses d'or : une piste demandée de vive voix, chaque décor fouillé, puis la malle. */
   private pister(fait: () => boolean): string | null {
     for (let k = 0; k < 6 && !fait(); k++) {
@@ -394,13 +406,16 @@ export class Joueur {
     }
     return fait() ? null : 'le voyage ne compte pas';
   }
-  private ville(geste: 'vendre' | 'acheter' | 'livrer' | 'concours', fait: () => boolean): string | null {
+  private ville(geste: 'vendre' | 'acheter' | 'livrer' | 'concours' | 'prime', fait: () => boolean): string | null {
     for (let k = 0; k < 40 && !fait(); k++) {
       if (geste === 'concours') {
         const c = systeme.concours(this.compte) as { adversaires?: { id: string }[] }, x = c.adversaires?.[0] && systeme.combatConcours(this.compte, c.adversaires[0].id);
         if (!x) return 'personne à défier';
         const f = x as unknown as { monstres: MonstreCombat[]; contexte: ContexteCombat; options?: Record<string, unknown> };
         this.gagner(f.monstres, f.contexte, f.options);
+      } else if (geste === 'prime') {
+        const e = this.arreter();
+        if (e) return e;
       } else if (geste === 'livrer') {
         const c = systeme.commandeDuJour(this.compte), e = this.obtenir(c.objet.id, c.n);
         if (e) return `la commande « ${c.objet.nom} » : ${e}`;

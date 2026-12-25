@@ -67,7 +67,7 @@ function accomplir(compte: Compte, q: QueteDef, o: ObjectifDef): void {
     case 'chasse': dit({ type: 'compteur', compteur: 'chasses', n: o.n }); break;
     case 'recolter': chacun(() => { const r = D.tout.recoltes.find(x => (o.ressource ? x.id === o.ressource : x.metier === o.metier))!; dit({ type: 'recolte', ressource: r.id, metier: r.metier, n: o.n }); }); break;
     case 'fabriquer': chacun(a => { const objet = o.objet ?? 'pain-de-route'; dit({ type: 'fabrication', objet, metier: metier(o.metier), n: o.n }); donner(a, objet, o.n); }); break;
-    case 'ville': chacun(() => dit(o.geste === 'vendre' ? { type: 'vente', ble: 1 } : { type: 'compteur', compteur: { acheter: 'achats', livrer: 'commandes-du-jour', concours: 'concours-matchs' }[o.geste], n: 1 }, o.n)); break;
+    case 'ville': chacun(() => dit(o.geste === 'vendre' ? { type: 'vente', ble: 1 } : { type: 'compteur', compteur: { acheter: 'achats', livrer: 'commandes-du-jour', concours: 'concours-matchs', prime: 'primes' }[o.geste], n: 1 }, o.n)); break;
     case 'equiper': chacun(a => { for (const ref of o.panoplie ? D.panoplie(o.panoplie).pieces : [o.objet ?? D.tout.objets.find(x => x.equipement?.emplacement === 'toque' && x.niveau <= a.niveau && !x.equipement.condition)!.id]) { donner(a, ref, 1); systeme.equiper(a, a.sac.findLast(x => x.ref === ref)!.uid); } }); break;
     case 'rapporter': if (!remis.has(o.objet) || D.tout.monstres.some(m => m.butin.some(b => b.objet === o.objet))) for (const a of [A, B]) donner(a, o.objet, Math.max(0, o.n - systeme.compter(a, o.objet))); break;
     default: break;

@@ -95,7 +95,7 @@ const agir = (r: Reponse, ...actions: ActionDialogue[]): void => { r.actions = [
 // Objectifs
 // ---------------------------------------------------------------------------------------------------------------------
 
-const OBJECTIFS = 'duel ; geste x4 (quêtes de métier) ; chasse ; parler pnj ; rapporter objet x3 a pnj ; tuer monstre x4 ; famille insecte x5 ; groupes x3 ; boss ; donjon ; visiter carte ; recolter point x3 ; fabriquer objet ; equiper objet ; voyager moyen ; niveau 36 ; commande id ; vendre x2 ; acheter x2 ; livrer ; concours';
+const OBJECTIFS = 'duel ; geste x4 (quêtes de métier) ; chasse ; parler pnj ; rapporter objet x3 a pnj ; tuer monstre x4 ; famille insecte x5 ; groupes x3 ; boss ; donjon ; visiter carte ; recolter point x3 ; fabriquer objet ; equiper objet ; voyager moyen ; niveau 36 ; commande id ; vendre x2 ; acheter x2 ; livrer ; concours ; prime';
 interface Objectif { def: ObjectifDef; pnj?: string; phrase: string }
 
 function lireObjectif(a: Atelier, brut: string, donneur: string, champ: string, classe?: ClasseId): Objectif | null {
@@ -146,7 +146,8 @@ function lireObjectif(a: Atelier, brut: string, donneur: string, champ: string, 
   if (verbe === 'commande') { if (reste && !COMMANDES.includes(reste)) a.carnet.faute(champ, `commande inconnue « ${reste} »`, parmi(reste, COMMANDES)); return { def: { type: 'commande', n, ...(reste ? { commande: reste } : {}) }, phrase: `Réussis ${n} commande${n > 1 ? 's' : ''}.` }; }
   const geste = ({
     vendre: `Vends quelque chose à un marchand${n > 1 ? ` (${n} fois)` : ''}.`, acheter: `Achète quelque chose à un marchand ou au Comptoir${n > 1 ? ` (${n} fois)` : ''}.`,
-    livrer: `Livre la Commande du jour${n > 1 ? ` (${n} fois)` : ''}.`, concours: `Joue ${n > 1 ? `${n} matchs` : 'un match'} du Concours des Halles, gagné ou perdu.`
+    livrer: `Livre la Commande du jour${n > 1 ? ` (${n} fois)` : ''}.`, concours: `Joue ${n > 1 ? `${n} matchs` : 'un match'} du Concours des Halles, gagné ou perdu.`,
+    prime: `Règle ${n > 1 ? `${n} Mises` : 'une Mise'} à prix.`
   } as Record<string, string>)[verbe];
   if (geste && !reste) return { def: { type: 'ville', geste: verbe as never, n }, phrase: geste };
   a.carnet.faute(champ, `objectif illisible : « ${brut} »`, `Écris : ${OBJECTIFS}.`);

@@ -567,6 +567,29 @@
     ]
   },
   {
+    "id": "recherche-servi-chaud.e2",
+    "entrees": [{ "noeud": "dit" }],
+    "noeuds": [
+      {
+        "id": "dit",
+        "texte": "Au rapport ! (Il sort un carnet taché de sauce.) Nom, prénom, cuisson ?",
+        "reponses": [{ "texte": "Rare. Servi à point.", "vers": "dit-2" }]
+      },
+      {
+        "id": "dit-2",
+        "texte": "« Ra-re. Ser-vi à point. » (Il écrit très lentement.) Signe là. Non, là, c'est du jus. Voilà : affaire réglée !",
+        "reponses": [{ "texte": "Et maintenant ?", "vers": "dit-3" }]
+      },
+      {
+        "id": "dit-3",
+        "texte": "Maintenant, trois autres. Demain, trois encore. Le jour où tu règles les trois d'un coup, Ella Trouvé te glisse une Tresse d'or. Elle dit qu'elle l'a trouvée. Je ne pose pas de question.",
+        "reponses": [
+          { "texte": "(Rendre le stylo. Il colle.)", "actions": [{ "type": "terminer-quete", "quete": "recherche-servi-chaud" }] }
+        ]
+      }
+    ]
+  },
+  {
     "id": "au-saut-du-lit.e2",
     "entrees": [{ "noeud": "dit" }],
     "noeuds": [
@@ -12580,6 +12603,168 @@
         "id": "accueil",
         "texte": "(Il dort sur la balance. Le pain d'une livre en pèse six. Personne n'ose rien dire.)",
         "reponses": [{ "texte": "(Payer six livres de pain.)" }]
+      }
+    ]
+  },
+  {
+    "id": "brigadier-chef.dialogue",
+    "entrees": [
+      { "noeud": "encours", "condition": { "type": "quete", "quete": "recherche-servi-chaud", "etat": "encours" } },
+      { "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "grand-etal" } },
+      { "noeud": "accueil" }
+    ],
+    "noeuds": [
+      {
+        "id": "offre",
+        "texte": "J'en cherche trois. J'en cherche toujours trois. (Il lisse une affiche encore humide.) Les prix, le Moineau les cassait. Moi, je les mets sur des têtes.",
+        "reponses": [{ "texte": "Et ça marche ?", "vers": "offre-2" }]
+      },
+      {
+        "id": "offre-2",
+        "texte": "Les affiches, très bien. Les arrestations, moins : je cours comme un rôti. Toi, tu as des jambes. Choisis une tête, va où on l'a vue, et sers-la chaude. La prime est pour toi.",
+        "reponses": [
+          {
+            "texte": "Montre les affiches.",
+            "actions": [{ "type": "accepter-quete", "quete": "recherche-servi-chaud" }, { "type": "ouvrir", "panneau": "primes" }]
+          },
+          { "texte": "Je cours comme un rôti, moi aussi." }
+        ]
+      },
+      {
+        "id": "trop-tot",
+        "texte": "Circule. Pour courir après ces têtes-là, il faut des sabots qui ont déjà couru. (Au niveau 13.)",
+        "reponses": [{ "texte": "Je file." }]
+      },
+      {
+        "id": "bavardage-1",
+        "texte": "(Il déroule trois affiches.) Tous rares, tous introuvables, tous vus ce matin. La prime est dessus, la photo est ressemblante. Enfin, le plat est ressemblant.",
+        "reponses": [
+          { "texte": "Montre les affiches.", "actions": [{ "type": "ouvrir", "panneau": "primes" }] },
+          { "texte": "Je n'ai rien vu, je mangeais." }
+        ]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "Les deux. J'ai une brigade, et une toque sous la casquette. Le matin, j'arrête. Le soir, je fais revenir.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Circuler, puisqu'il n'y a rien à goûter.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "J'écoute.",
+        "reponses": [
+          {
+            "texte": "Tu cherches quelqu'un ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "recherche-servi-chaud", "etat": "jamais" },
+                { "type": "niveau", "min": 13 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu cherches quelqu'un ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "recherche-servi-chaud", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 13 } }
+              ]
+            }
+          },
+          {
+            "texte": "Tu cherches quelqu'un ?",
+            "condition": { "type": "non", "condition": { "type": "quete", "quete": "recherche-servi-chaud", "etat": "jamais" } },
+            "vers": "bavardage-1"
+          },
+          { "texte": "Brigadier, ou chef ?", "vers": "bavardage-2" },
+          { "texte": "(Circuler, puisqu'il n'y a rien à goûter.)" }
+        ]
+      },
+      {
+        "id": "encours",
+        "texte": "Une affiche, une tête, une prime. Regarde bien l'endroit écrit dessous : c'est là qu'on l'a vue, et c'est là qu'elle fait semblant de rien.",
+        "reponses": [
+          {
+            "texte": "Tu cherches quelqu'un ?",
+            "condition": { "type": "non", "condition": { "type": "quete", "quete": "recherche-servi-chaud", "etat": "jamais" } },
+            "vers": "bavardage-1"
+          },
+          { "texte": "Brigadier, ou chef ?", "vers": "bavardage-2" },
+          { "texte": "(Circuler, puisqu'il n'y a rien à goûter.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Avant, on cassait les prix. Moi, je les mets sur des têtes. Ça tient mieux.",
+        "reponses": [
+          {
+            "texte": "Tu cherches quelqu'un ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "recherche-servi-chaud", "etat": "jamais" },
+                { "type": "niveau", "min": 13 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu cherches quelqu'un ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "recherche-servi-chaud", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 13 } }
+              ]
+            }
+          },
+          {
+            "texte": "Tu cherches quelqu'un ?",
+            "condition": { "type": "non", "condition": { "type": "quete", "quete": "recherche-servi-chaud", "etat": "jamais" } },
+            "vers": "bavardage-1"
+          },
+          { "texte": "Brigadier, ou chef ?", "vers": "bavardage-2" },
+          { "texte": "(Circuler, puisqu'il n'y a rien à goûter.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Halte ! Tes papiers. (Il les renifle.) Sulfurisés. C'est bon, circule. Et si tu vois passer une tête connue, tu me la décris. Avec la garniture.",
+        "reponses": [
+          {
+            "texte": "Tu cherches quelqu'un ?",
+            "vers": "offre",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "recherche-servi-chaud", "etat": "jamais" },
+                { "type": "niveau", "min": 13 }
+              ]
+            }
+          },
+          {
+            "texte": "Tu cherches quelqu'un ?",
+            "vers": "trop-tot",
+            "condition": {
+              "type": "et",
+              "conditions": [
+                { "type": "quete", "quete": "recherche-servi-chaud", "etat": "jamais" },
+                { "type": "non", "condition": { "type": "niveau", "min": 13 } }
+              ]
+            }
+          },
+          {
+            "texte": "Tu cherches quelqu'un ?",
+            "condition": { "type": "non", "condition": { "type": "quete", "quete": "recherche-servi-chaud", "etat": "jamais" } },
+            "vers": "bavardage-1"
+          },
+          { "texte": "Brigadier, ou chef ?", "vers": "bavardage-2" },
+          { "texte": "(Circuler, puisqu'il n'y a rien à goûter.)" }
+        ]
       }
     ]
   },

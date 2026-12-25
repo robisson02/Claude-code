@@ -71,7 +71,7 @@ const OBJECTIF = selonType({
   equiper: objet({ type: T('equiper') }, { panoplie: id, objet: id }),
   niveau: objet({ type: T('niveau'), niveau }),
   commande: objet({ type: T('commande'), n: entier(1) }, { commande: parmi(COMMANDES, 'Commande') }),
-  ville: objet({ type: T('ville'), geste: parmi(['vendre', 'acheter', 'livrer', 'concours'], 'geste de la ville'), n: entier(1) }),
+  ville: objet({ type: T('ville'), geste: parmi(['vendre', 'acheter', 'livrer', 'concours', 'prime'], 'geste de la ville'), n: entier(1) }),
   duel: objet({ type: T('duel'), pnj: id }),
   geste: objet({ type: T('geste'), n: entier(1) }),
   chasse: objet({ type: T('chasse'), n: entier(1) })
@@ -89,7 +89,7 @@ const CHAMPS_MONSTRE = {
   conservation: table(ELEMENTS, entier(-50, 60), 'élément'), sorts: liste(sort, { min: 1, max: 6 }), butin: liste(butin), xp: nombre({ min: 0, max: 20 }),
   ble: nombre({ min: 0, max: 20 }), dessin: id, texte: texte()
 };
-const FACULTATIFS_MONSTRE = { rayon: entier(0, 6), commis: entier(0, 6), rare: booleen, taille: nombre({ min: 0.3, max: 4 }), repliques: liste(texte()) };
+const FACULTATIFS_MONSTRE = { rayon: entier(0, 6), commis: entier(0, 6), rare: booleen, taille: nombre({ min: 0.3, max: 4 }), repliques: liste(texte()), recherche: texte() };
 
 const DEFI = objet({ id, nom: texte(), texte: texte(), condition: selonType({
   commande: objet({ type: T('commande'), commande: parmi(COMMANDES, 'Commande') }),

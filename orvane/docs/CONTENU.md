@@ -86,6 +86,7 @@ Les points de suspension s'écrivent `…`. Pas d'emoji.
 ```
 
 - `texte` : sa fiche du bestiaire. Deux phrases, une seule idée drôle. `repliques` : une ou deux, dites au début du combat.
+- `recherche`, pour le monstre rare du pays seulement (obligatoire) : ce qu'on lui reproche sur l'affiche des Mises à prix, en 90 signes. « Pour larmes en bande organisée. »
 - `sorts` : trois (deux à quatre). **Le premier est son coup ordinaire** : des dégâts, sans relance, utilisable chaque tour. Réduit au silence, il n'a plus que lui.
 - Un monstre joue avec 6 CM par tour : deux coups à 3 CM, ou un sort à relance et un coup.
 
@@ -333,6 +334,7 @@ un bavardage : on pourrait la redemander.
 | `niveau 36`, `commande fait-main` | |
 | `vendre x2`, `acheter x2`, `livrer` | à un marchand ou au Comptoir ; `livrer` : la Commande du jour |
 | `concours` | un match du Concours des Halles, gagné ou perdu |
+| `prime` | une Mise à prix réglée ; il faut que quelqu'un ouvre le panneau (`{ouvrir primes}`) |
 | `chasse` | une chasse aux Tresses d'or menée au bout ; il faut que quelqu'un ouvre le panneau (`{ouvrir chasse}`) |
 
 Plusieurs objectifs dans une étape : `"faire": ["tuer sucricate x2", "visiter dune-part"]`. **Une seule rencontre par étape.** Ne commence pas une quête par

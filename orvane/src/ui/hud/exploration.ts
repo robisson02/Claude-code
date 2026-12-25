@@ -6,10 +6,10 @@ import { monde } from '../../monde';
 import { bus } from '../../noyau/bus';
 import { jeu } from '../../noyau/jeu';
 import { coordonnees, dansLaPhrase, nombre, nombreCourt } from '../../noyau/textes';
-import { iconeDecor, iconeUi, portraitArtisan } from '../../rendu/icones';
+import { iconeDecor, iconeUi, portraitArtisan, portraitMonstre } from '../../rendu/icones';
 import { systeme } from '../../systeme';
 import { CHASSE } from '../../systeme/constantes';
-import type { Artisan, EtatChasse } from '../../types/etat';
+import type { Artisan, Avis, EtatChasse } from '../../types/etat';
 import { h } from '../dom';
 import { fr, jauge } from '../composants';
 import { couche } from '../base/couches';
@@ -47,7 +47,7 @@ function creer(): Hud {
   const pays = h('strong.lieu__nom'), coord = h('span.lieu__coord'), astre = h('span.lieu__astre', { 'aria-hidden': 'true' }), heure = h('span'), ciel = h('span.lieu__heure', null, astre, heure), ble = h('span.lieu__ble');
   const lieu = h('button.lieu', { type: 'button', onclick: () => ouvrir('carte') }, pays, h('span.lieu__ligne', null, coord, ciel), ble);
   // --- La quête suivie ---
-  const suivi = h('button.suivi', { type: 'button', onclick: () => { if (systeme.chasse(jeu.compte)?.suivie) ouvrir('chasse'); else ouvrir('quetes', jeu.artisan.queteSuivie ? { quete: jeu.artisan.queteSuivie } : {}); } });
+  const suivi = h('button.suivi', { type: 'button', onclick: () => { if (systeme.chasse(jeu.compte)?.suivie) ouvrir('chasse'); else if (systeme.primeSuivie(jeu.compte)) ouvrir('primes'); else ouvrir('quetes', jeu.artisan.queteSuivie ? { quete: jeu.artisan.queteSuivie } : {}); } });
   // --- La barre ---
   const outils = BARRE.map((o, i) => {
     const badge = h('span.badge', { hidden: true }), b = h('button.outil', { type: 'button', 'aria-label': o.texte, 'aria-keyshortcuts': String(i + 1), data: { cle: `outil-${o.nom}` }, onclick: () => ouvrir(o.nom) }, h('span.rond', null, iconeUi(o.icone, 36), badge), h('span.outil__nom', null, o.texte));
@@ -66,9 +66,17 @@ function creer(): Hud {
     dSuivi(`piste/${titre}/${texte}/${e.malle?.carte}`, () => [i ? iconeDecor(i.decor, 34) : iconeUi('menu-coffre', 26), h('span.suivi__texte', null, h('strong', null, titre), h('span', null, texte))]);
     poserAttribut(suivi, 'aria-label', `Chasse aux Tresses d’or. ${titre}. ${texte}`);
   }
+  /** Un monstre mis à prix que l'on suit : qui, et où. */
+  function majPrime(a: Avis, ici: string): void {
+    const { nom } = D.monstre(a.monstre), texte = fr(a.carte === ici ? 'Quelque part ici : ouvre l’œil' : `Vu ici : ${D.carte(a.carte).carte.nom}`);
+    suivi.hidden = false; poserAttribut(suivi, 'data-prete', null);
+    dSuivi(`prime/${a.monstre}/${texte}`, () => [portraitMonstre(D.monstre(a.monstre).dessin ?? a.monstre, 34), h('span.suivi__texte', null, h('strong', null, fr(nom)), h('span', null, texte))]);
+    poserAttribut(suivi, 'aria-label', `Mise à prix : ${nom}. ${texte}`);
+  }
   function majQuete(a: Artisan): void {
-    const e = systeme.chasse(jeu.compte);
+    const e = systeme.chasse(jeu.compte), avis = systeme.primeSuivie(jeu.compte);
     if (e?.suivie) { majPiste(e); return; }
+    if (avis) { majPrime(avis, a.position.carte); return; }
     const id = a.queteSuivie, p = id && D.existe('quete', id) ? systeme.progression(a, id) : null, prete = !!id && systeme.quetesARendre(a).some(q => q.id === id);
     // La même chose que la boussole, si elle montre l'un des objectifs ; sinon le premier qui manque
     const l = p?.objectifs ?? [], vise = l[objectifVise() ?? -1], suite = vise && (vise.fait < vise.total || vise.aDonner) ? vise : l.find(o => o.fait < o.total) ?? l[l.length - 1];

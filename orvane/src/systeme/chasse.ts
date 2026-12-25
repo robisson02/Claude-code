@@ -48,6 +48,7 @@ export function commencerChasse(compte: Compte, longue: boolean): Resultat {
     const p = piste(depuis, alea, { permise: permise(niveau) });
     if (!p) continue;
     compte.monde.chasse = { niveau, longue, trouves: 0, indice: { depuis, ...p }, faits: [], suivie: true };
+    delete compte.monde.primes?.suivi;
     changement('chasse');
     return { ok: true };
   }
@@ -63,7 +64,7 @@ export function abandonnerChasse(compte: Compte): Resultat {
 export function suivreChasse(compte: Compte, oui: boolean): Resultat {
   const c = chasse(compte);
   if (!c) return refus('Aucune piste n\'est ouverte.');
-  if (c.suivie !== oui) { c.suivie = oui; changement('chasse'); }
+  if (c.suivie !== oui) { c.suivie = oui; if (oui) delete compte.monde.primes?.suivi; changement('chasse'); }
   return { ok: true };
 }
 

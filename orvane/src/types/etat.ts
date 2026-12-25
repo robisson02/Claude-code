@@ -128,7 +128,19 @@ export interface EtatMonde {
   /** La carte où l'on a dit vouloir aller : la boussole y mène avant tout le reste. */
   repere?: string;
   chasse?: EtatChasse;
+  primes?: EtatPrimes;
 }
+
+/** Les Mises à prix du jour (src/systeme/primes.ts). */
+export interface EtatPrimes {
+  /** Le jour où ces affiches ont été collées, comme pour la Commande du jour. */
+  jour: number;
+  avis: Avis[];
+  /** Le monstre que montre la boussole, avant la quête. */
+  suivi?: string;
+}
+/** Une affiche : ce monstre rare, vu à cet endroit. `fait` : battu, la prime est touchée. */
+export interface Avis { monstre: string; carte: string; case: Case; fait?: true }
 
 /** Une chasse aux Tresses d'or : d'indice en indice, jusqu'à la malle qui les garde (src/systeme/chasse.ts). */
 export interface EtatChasse {

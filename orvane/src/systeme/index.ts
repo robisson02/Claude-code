@@ -43,6 +43,7 @@ import { aiguisagePour, barre, choisirSort, coupDOutilDe, coupPour, objetsDeComb
 import { pointsDeSucces, succes, titres } from './succes';
 import { cap, ciblesDeQuete, proies } from './cap';
 import { abandonnerChasse, chasse, commencerChasse, decorCherche, fouiller, indice, indicesEnTout, suivreChasse } from './chasse';
+import { affichesNeuves, avisDuGroupe, collerAffiches, montant, niveauDePrime, primes, primeSuivie, suivrePrime, tresseAuBout } from './primes';
 import { poserRepere, repere, routeVers } from './repere';
 import { allumerFour, arriver, avancerTemps, lieuDeRepos, retourAuFour, voyagerParFour } from './voyage';
 
@@ -80,6 +81,7 @@ const enPlus = {
   livrerCommande, bonusDuJour, ficheDuJour,
   curiosites, voirCuriosite, coupDePouce, avecCoupDePouce,
   chasse, commencerChasse, abandonnerChasse, suivreChasse, indice, indicesEnTout, decorCherche, fouiller,
+  primes, primeSuivie, affichesNeuves, collerAffiches, suivrePrime, niveauDePrime, avisDuGroupe, primeDe: montant, tresseAuBout,
   secrets, secretTrouve, secretVisible, essaiSecret, toucherSecret, donnerAuSecret, repondreAuSecret, attendreSecret, tournerSecret, revenirSecret,
   serviceSansFin, commencerService, choisirService, combatService, arreterService, concours, combatConcours, combatDuel, implantation, combatImplantation
 };
