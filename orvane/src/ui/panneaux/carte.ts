@@ -53,7 +53,8 @@ definirPanneau<{ carte?: string; zone?: string }>({
     const zmin = () => Math.min(l, t) / 16.6;
     function montrer(): void {
       image = 0;
-      const demi = 7.5 + MER, bx = Math.max(0, demi - l / (2 * vue.z)), by = Math.max(0, demi - t / (2 * vue.z)), p = vue.z * 2.7;
+      // Un peu de mer en plus tout autour : un nom caché sous un médaillon ou un bouton se dégage en tirant la carte
+      const demi = 7.5 + MER, air = 84 / vue.z, bx = Math.max(0, demi - l / (2 * vue.z)) + air, by = Math.max(0, demi - t / (2 * vue.z)) + air, p = vue.z * 2.7;
       vue.x = Math.max(-bx, Math.min(bx, vue.x)); vue.y = Math.max(-by, Math.min(by, vue.y));
       const x = l / 2 - vue.x * vue.z, y = t / 2 - vue.y * vue.z, reste = (v: number) => (((v + 400) % p) + p) % p;
       plan.style.transform = `translate(${x}px, ${y}px)`;

@@ -31,7 +31,7 @@ definirPanneau<{ quete?: string; onglet?: Onglet }>({
   rendre(c) {
     if (!jeu.charge || !jeu.compte.artisans.length) { c.corps.append(vide('Il faut d’abord un artisan.', 'menu-artisan')); return; }
     const compte = jeu.compte, moi = jeu.artisan, encours = systeme.quetesEnCours(moi), proposees = systeme.quetesProposees(compte, moi), faites = D.tout.quetes.filter(q => moi.quetes[q.id]?.etat === 'faite');
-    const actif = (c.etat.onglet as Onglet | undefined) ?? c.props.onglet ?? (encours.length || c.props.quete ? 'encours' : proposees.length ? 'proposees' : 'histoire');
+    const actif = (c.etat.onglet as Onglet | undefined) ?? c.props.onglet ?? (encours.length || c.props.quete || systeme.chasse(jeu.compte) || systeme.primeSuivie(jeu.compte) ? 'encours' : proposees.length ? 'proposees' : 'histoire');
     c.bande.append(onglets<Onglet>([
       { id: 'encours', texte: 'En cours', badge: encours.length || null }, { id: 'histoire', texte: 'L’histoire' }, { id: 'proposees', texte: 'À prendre' }, { id: 'faites', texte: 'Faites' }
     ], actif, o => { c.etat.onglet = o; c.rafraichir(); c.corps.scrollTop = 0; }));

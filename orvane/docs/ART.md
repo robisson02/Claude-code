@@ -53,7 +53,8 @@ cases, est dans les données ; elle ne dépasse jamais une case et quart de larg
 une carte ne charge que celles des siennes. Pour en ajouter une : la recette, l'entrée, puis `plan_atlas.py` et `atlas.py` pour la planche touchée.
 
 **Les recettes de famille.** Leurs huit icônes de sort et leurs deux Commis sont dans `_famille.py`, qui se lance tout seul et écrit dans `sorts/famille-<nom>.png` et
-`monstres/<commis>.png`. Planches : `sorts-famille`, `commis`, `portraits-1` et `portraits-2`.
+`monstres/<commis>.png`. Planches : `sorts-famille`, `commis`, `portraits-1` et `portraits-2`. Les icônes de sort des métiers qui se lisaient mal sont refaites dans
+`_sorts.py` (planche `sorts-<classe>`).
 
 `sculpter.py` fait ce que la composition ne sait pas faire (une saucière, une théière) : des volumes décrits par leur distance, éclairés
 comme le reste. `betes.py` tire les bêtes de l'Éleveur de bêtes déjà peintes, à d'autres couleurs.
