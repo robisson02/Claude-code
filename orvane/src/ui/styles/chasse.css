@@ -17,4 +17,4 @@
 .piste__regle { display: grid; gap: 9px; margin: 2px 0 18px; padding: 0; list-style: none; } .piste__regle li { display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: center; gap: 10px; line-height: 1.34; }
 .piste__lot { display: grid; place-items: center; width: 54px; } .piste__lot--grand { grid-template-columns: repeat(3, 13px); justify-content: center; }
 .piste__note { margin: 14px 2px 0; font-size: .92rem; line-height: 1.38; color: var(--encre-2); }
-@media (max-width: 380px) { .piste__carton { gap: 12px; padding: 11px 12px; } .piste__image { width: 116px; height: 116px; } .piste__quoi strong { font-size: 1.16rem; } }
+@media (max-width: 380px) { .piste__carton { gap: 12px; padding: 11px 12px; } .piste__image { width: 116px; height: 116px; } .piste__image > * { width: 108px !important; height: 108px !important; } .piste__quoi strong { font-size: 1.16rem; } }

@@ -22,7 +22,7 @@ const version = typeof __VERSION__ === 'string' ? __VERSION__ : '';
 
 /** Un choix parmi quelques-uns, côte à côte, avec une phrase qui explique celui qu'on a pris. */
 function reglette<T extends string | number | boolean>(titre: string, options: readonly (readonly [valeur: T, nom: string, detail?: string])[], actuel: T, changer: (v: T) => void): HTMLElement {
-  const detail = h('p.reglette__dit', { 'aria-live': 'polite' }), dire = (v: T) => { detail.textContent = options.find(o => o[0] === v)?.[2] ?? ''; detail.hidden = !detail.textContent; };
+  const detail = h('p.reglette__dit', { 'aria-live': 'polite' }), dire = (v: T) => { detail.textContent = fr(options.find(o => o[0] === v)?.[2] ?? ''); detail.hidden = !detail.textContent; };
   const boutons = options.map(([v, nom]) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(v === actuel), data: { cle: `${titre}-${v}` }, onclick: () => { boutons.forEach((b, i) => b.setAttribute('aria-checked', String(options[i]![0] === v))); dire(v); changer(v); } }, nom));
   dire(actuel);
   return h('div.reglette', { role: 'radiogroup', 'aria-label': titre }, h('strong', null, titre), h('div.reglette__choix', null, boutons), detail);
@@ -30,7 +30,7 @@ function reglette<T extends string | number | boolean>(titre: string, options: r
 /** Un curseur de volume : le pouce est un petit pain. */
 function curseur(titre: string, icone: string, valeur: number, bouger: (v: number) => void, lacher?: () => void): HTMLElement {
   const v = Math.round(valeur * 100), nombre = h('output', null, `${v} %`), e = h('input', { type: 'range', min: 0, max: 100, step: 5, value: v, 'aria-label': titre, style: { '--v': `${v}%` }, data: { cle: titre },
-    oninput: () => { const n = Number(e.value); e.style.setProperty('--v', `${n}%`); nombre.textContent = n ? `${n} %` : 'coupé'; bouger(n / 100); }, onchange: () => lacher?.() }) as HTMLInputElement;
+    oninput: () => { const n = Number(e.value); e.style.setProperty('--v', `${n}%`); nombre.textContent = n ? fr(`${n} %`) : 'coupé'; bouger(n / 100); }, onchange: () => lacher?.() }) as HTMLInputElement;
   if (!v) nombre.textContent = 'coupé';
   return h('label.curseur', null, iconeUi(icone, 36), h('strong', null, titre), nombre, e);
 }

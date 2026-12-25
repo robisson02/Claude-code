@@ -2,6 +2,7 @@
 // src/ui/panneaux/ qui appelle definirPanneau(…) ; src/ui/index.ts les importe tous.
 import { son } from '../audio';
 import { h, vider, ajouter, type Enfant } from './dom';
+import { fr } from './base/francais';
 import { iconeUi } from '../rendu/icones';
 import { bus, message } from '../noyau/bus';
 
@@ -96,9 +97,9 @@ export function ouvrirPanneau(nom: string, props: unknown = {}, force = false): 
       const sel = actif instanceof HTMLInputElement && /text|search/.test(actif.type) ? [actif.selectionStart, actif.selectionEnd] as const : null;
       o.quitter.splice(0).forEach(f => f(false));
       vider(corps); vider(pied); vider(bande);
-      titre.textContent = typeof def.titre === 'function' ? (def.titre as (p: unknown) => string)(o.props) : def.titre;
+      titre.textContent = fr(typeof def.titre === 'function' ? (def.titre as (p: unknown) => string)(o.props) : def.titre);
       def.rendre({
-        corps, pied, bande, props: o.props, etat: o.etat, titre: t => { titre.textContent = t; }, fermer: () => fermerPanneau(nom),
+        corps, pied, bande, props: o.props, etat: o.etat, titre: t => { titre.textContent = fr(t); }, fermer: () => fermerPanneau(nom),
         rafraichir: () => o.redessiner(), quitter: f => { o.quitter.push(f); }
       });
       bande.hidden = !bande.childNodes.length; pied.hidden = !pied.childNodes.length;

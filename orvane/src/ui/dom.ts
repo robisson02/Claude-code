@@ -1,4 +1,5 @@
-// De quoi écrire l'interface sans bibliothèque : h('div.carte', { onclick }, 'texte', enfant, …).
+// De quoi écrire l'interface sans bibliothèque : h('div.carte', { onclick }, 'texte', enfant, …). Tout texte y prend sa typographie : personne n'a à y penser.
+import { fr } from './base/francais';
 
 export type Enfant = Node | string | number | null | undefined | false | Enfant[];
 type Valeur = string | number | boolean | null | undefined | ((e: never) => void) | Record<string, string | number | boolean | null | undefined>;
@@ -27,7 +28,8 @@ export function ajouter(e: Element, enfants: Enfant | Enfant[]): void {
   for (const c of Array.isArray(enfants) ? enfants : [enfants]) {
     if (c === null || c === undefined || c === false) continue;
     if (Array.isArray(c)) ajouter(e, c);
-    else e.append(c instanceof Node ? c : String(c));
+    else if (c instanceof Node) e.append(c);
+    else { const t = String(c); e.append(/[ ']/.test(t) ? fr(t) : t); }
   }
 }
 export function vider(e: Element): void { e.replaceChildren(); }

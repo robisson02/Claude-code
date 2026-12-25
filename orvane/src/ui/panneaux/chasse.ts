@@ -41,7 +41,7 @@ function enChasse(c: C, e: EtatChasse): void {
   c.corps.append(
     h('ol.piste__pas', { 'aria-label': `${e.trouves} indices trouvés sur ${total}` }, Array.from({ length: total }, (_, k) => h('li', { class: k < e.trouves ? 'fait' : k === e.trouves ? 'ici' : '' }, k < e.trouves ? iconeUi('menu-valider', 18) : String(k + 1))), h('li.piste__bout', { class: e.malle ? 'ici' : '' }, tresse(24))),
     i ? carton(iconeDecor(i.decor, 132), [
-      h('p.piste__vers', null, h('span.piste__fleche', { 'aria-hidden': 'true', style: { '--sens': `${FLECHE[i.bord]}deg` } }), majuscule(`vers ${i.vers}`)),
+      h('p.piste__vers', null, h('span.piste__fleche', { 'aria-hidden': 'true', style: { '--sens': `${FLECHE[i.bord]}deg` } }), fr(majuscule(`vers ${i.vers}`))),
       h('p.piste__quoi', null, 'jusqu’à voir', h('strong', null, fr(i.nom)))
     ]) : carton(portrait(CHASSE.malle, 132), [h('p.piste__vers', null, 'Au bout de la piste'), h('p.piste__quoi', null, 'cherche', h('strong', null, D.monstre(CHASSE.malle).nom))]),
     h('p.piste__ou', null, fr(e.malle ? e.malle.carte === ici ? 'Elle est juste là. Touche-la, elle déteste ça.' : `Elle t’attend ici : ${adresse(e.malle.carte)}.` : e.indice!.manque ? `Trop loin ! C’était ici : ${adresse(e.indice!.carte)}.` : systeme.decorCherche(jeu.compte, ici) ? 'Marche tout droit. Touche le décor pour fouiller.' : `Pars d’ici : ${adresse(i!.depuis)}. Puis marche tout droit, et touche le décor pour fouiller.`)));
