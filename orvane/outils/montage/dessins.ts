@@ -1,9 +1,10 @@
 /**
- * Ce que montre chaque plat des pays : « forme garniture vaisselle », comme une icône de fiche.
- * La première couleur est ce qui se mange (la croûte, la soupe, la confiture), la seconde ce qui le porte (le bol, l'assiette, un ruban, un manche).
- * Les dessins viennent d'outils/art/composes/_plats.py. Un plat absent d'ici reçoit le dessin de son genre, aux couleurs de son pays ; l'« icone » écrite dans une fiche passe avant tout.
+ * Ce que montre chaque plat des pays, puis chaque clé de donjon : « forme couleur couleur », comme une icône de fiche.
+ * Pour un plat, la première couleur est ce qui se mange (la croûte, la soupe, la confiture), la seconde ce qui le porte (le bol, l'assiette, un ruban, un manche).
+ * Les dessins viennent d'outils/art/composes/_plats.py et _cles.py. Ce qui n'est pas ici reçoit le dessin de son genre, aux couleurs de son pays ; l'« icone » écrite dans une
+ * fiche passe avant tout.
  */
-export const DESSINS_DES_PLATS: Readonly<Record<string, string>> = {
+export const DESSINS: Readonly<Record<string, string>> = {
   // Astrelier
   'pain-d-essai': 'pain-rond #D9A24A',
   'soupe-con-de-lait': 'creme-bol #FBF5E6 #D9A441',
@@ -117,5 +118,33 @@ export const DESSINS_DES_PLATS: Readonly<Record<string, string>> = {
   // Grand Fournil
   'pain-tagruel': 'pain-geant #C5803A #A8432E',
   'soupe-de-midi-a-quatorze-heures': 'soupe-gratinee #C87A2E #3E5A78',
-  'daube-du-premier-jour': 'cocotte #8A3A22 #D98A2E'
+  'daube-du-premier-jour': 'cocotte #8A3A22 #D98A2E',
+  // Les clés des donjons, prises au pied de la lettre
+  'cle-antimite': 'cle-antimite #E2A93A',
+  'cle-des-songes': 'cle-des-songes #EFC04A #4A5FA0',
+  'passe-courant': 'passe-courant #EBB24A #3F4450',
+  'cle-de-huit': 'cle-de-huit #D98A3A',
+  'cle-a-sardines': 'cle-a-sardines #2FA59A',
+  'cle-de-croute': 'cle-croute #D9923E',
+  'cle-de-cuisse': 'cle-de-cuisse #CB8232',
+  'pied-de-biche': 'pied-de-biche #B5702E',
+  'paille-partout': 'paille-partout #3F8DB8',
+  'cle-de-saint-frusquin': 'cle-de-saint-frusquin #DDA83A #3D5DA8',
+  'cle-de-sous-sol': 'cle-de-sous-sol #7F9A44',
+  'cle-d-impulsion': 'cle-d-impulsion #3FA67A',
+  'cle-des-champs': 'cle-des-champs #9A6AC0',
+  'cle-mentine-givree': 'cle-mentine #EE8A2C',
+  'cle-a-mollets': 'cle-a-mollets #D2432E #9AA3AA',
+  'cleramel': 'cleramel #CB7A26',
+  'cle-de-douze': 'cle-de-douze #7FAFB8 #1E3A4A',
+  'cle-de-bras': 'cle-de-bras #6FA050 #8A8F96',
+  'mot-cle': 'mot-cle #E0A020',
+  'cle-de-sole': 'cle-de-sole #A08E6A #6B94A0',
+  'cle-sous-la-porte': 'cle-sous-la-porte #E0A83A #7A8088',
+  'cle-psydre': 'cle-psydre #4FB3C0 #9A6A3A',
+  'cle-a-corned-beef': 'cle-a-corned-beef #C23A2E #8A949C',
+  'cle-en-kit': 'cle-en-kit #D9A441',
+  'rat-cle': 'rat-cle #8C8680',
+  'cle-a-remonter-le-temps': 'cle-a-remonter #D9A23A #7A3E2A',
+  'cle-de-contact': 'cle-de-contact #E04A2E #F2B23A'
 };

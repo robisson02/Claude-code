@@ -116,7 +116,7 @@
     "niveau": 199,
     "prix": 3100,
     "texte": "Trois tours à gauche, et on a de nouveau le temps. Pas beaucoup. Assez.",
-    "icone": { "forme": "cle", "couleurs": ["#FF9A2E", "#2B120C"] }
+    "icone": { "forme": "cle-a-remonter", "couleurs": ["#D9A23A", "#7A3E2A"] }
   },
   {
     "id": "cle-de-contact",
@@ -125,7 +125,7 @@
     "niveau": 199,
     "prix": 3100,
     "texte": "Un trou, un cran, et rien ne se passe. Il faut être deux à la tenir.",
-    "icone": { "forme": "cle", "couleurs": ["#FF9A2E", "#2B120C"] }
+    "icone": { "forme": "cle-de-contact", "couleurs": ["#E04A2E", "#F2B23A"] }
   },
   {
     "id": "toque-haute-fournee",

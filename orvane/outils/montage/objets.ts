@@ -13,7 +13,7 @@ import { ajouterObjet, idMonstre, idObjet, idQuete, lireQuantite, type Atelier }
 import { parmi } from './carnet';
 import { feveDe } from './feves';
 import type { FicheNouveau, FicheObjet, FichePanoplie, FichePiece, Profil } from './fiche';
-import { DESSINS_DES_PLATS } from './plats';
+import { DESSINS } from './dessins';
 
 const ELEMENTS: readonly Element[] = ['F', 'E', 'T', 'S', 'C'];
 export const RARES: readonly CaracObjet[] = ['cm', 'pas', 'rayon', 'commis'];
@@ -339,7 +339,7 @@ export function monterNouveau(a: Atelier, f: FicheNouveau, champ: string, rangs:
       else effet = { type: 'bonus', carac: p.carac, valeur: f.valeur ?? Math.max(1, Math.round(p.valeur(niveau))), minutes: 12 };
     }
     ajouterObjet(a, {
-      ...base, type: 'consommable', niveau, prix: f.prix ?? prix(niveau, genre === 'pain' ? 0.6 : genre === 'soupe' ? 1 : 2), icone: f.icone || !DESSINS_DES_PLATS[id] ? (i => (f.icone ? i : { ...i, couleurs: aTable(i.couleurs, genre) }))(icone(genre === 'pain' ? 'pain-de-route' : genre === 'soupe' ? 'soupe-bol' : 'tarte')) : lireIcone(a, DESSINS_DES_PLATS[id], champ, []),
+      ...base, type: 'consommable', niveau, prix: f.prix ?? prix(niveau, genre === 'pain' ? 0.6 : genre === 'soupe' ? 1 : 2), icone: f.icone || !DESSINS[id] ? (i => (f.icone ? i : { ...i, couleurs: aTable(i.couleurs, genre) }))(icone(genre === 'pain' ? 'pain-de-route' : genre === 'soupe' ? 'soupe-bol' : 'tarte')) : lireIcone(a, DESSINS[id], champ, []),
       consommable: genre === 'pain' ? { usage: 'les-deux', effets: [effet], parCombat: 3 } : { usage: 'hors-combat', effets: [effet] }
     }, champ);
     semer(a, f.sur, id, `${champ}.sur`, 8);
@@ -377,7 +377,7 @@ export function monterObjets(a: Atelier): void {
     const f = ditDe(a, d.cle.id), n = f.niveau ?? Math.max(1, a.n1 - 1), teintes = [a.k.palette?.accent ?? '#C9A66B', a.k.palette?.ombre ?? '#5E4A33'];
     ajouterObjet(a, {
       id: d.cle.id, nom: insecables(d.cle.nom), type: 'cle', niveau: n, prix: f.prix ?? prix(n, PRIX.cle), texte: texteDe(a, d.cle.id, d.cle.nom, f),
-      icone: f.icone ? lireIcone(a, f.icone, `objets.${d.cle.id}.icone`, teintes) : { forme: 'cle', couleurs: teintes }
+      icone: lireIcone(a, f.icone ?? DESSINS[d.cle.id] ?? 'cle', `objets.${d.cle.id}.icone`, teintes)
     }, `objets.${d.cle.id}`);
     semer(a, f.sur, d.cle.id, `objets.${d.cle.id}.sur`, 3);
   }

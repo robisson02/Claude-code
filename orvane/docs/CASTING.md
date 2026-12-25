@@ -123,4 +123,7 @@ Un pays en paix (`"paisible": true`, la Mer de Crème anglaise) n'a ni `monstres
 - Plats : assiette, cocotte, coquillages-plat, coupe-crevettes, couscous, croque, fondue, gratin, legumes-farcis, omelette, poisson-plat, quiche,
   riz, steak, tourte, volaille
 - Doses d'épices : epices-pincee, epices-cuillere, epices-louche
+- Clés : cle-antimite, cle-des-songes, passe-courant, cle-de-huit, cle-a-sardines, cle-de-cuisse, pied-de-biche, paille-partout,
+  cle-de-saint-frusquin, cle-de-sous-sol, cle-d-impulsion, cle-des-champs, cle-mentine, cle-a-mollets, cleramel, cle-de-douze, cle-de-bras, mot-cle,
+  cle-de-sole, cle-sous-la-porte, cle-psydre, cle-a-corned-beef, cle-en-kit, rat-cle, cle-a-remonter, cle-de-contact, ebauche-de-cle
 - Divers : cle, cle-croute, lettre, parchemin, livre, plan, clochette, panier, coffret, ficelle, tresse, tissu, poudre-etoile, cendre, encre

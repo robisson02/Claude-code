@@ -31,7 +31,12 @@ export const ICONES: readonly string[] = [
   'soupe-veloute', 'soupe-gratinee', 'soupe-poisson', 'soupe-tasse', 'soupe-epicee', 'soupe-caillou', 'soupe-fruits', 'soupiere', 'marmite',
   'bol-breton', 'louche-pleine', 'goutte',
   'assiette', 'cocotte', 'coquillages-plat', 'coupe-crevettes', 'couscous', 'croque', 'fondue', 'gratin', 'legumes-farcis', 'omelette',
-  'poisson-plat', 'quiche', 'riz', 'steak', 'tourte', 'volaille', 'epices-pincee', 'epices-cuillere', 'epices-louche'
+  'poisson-plat', 'quiche', 'riz', 'steak', 'tourte', 'volaille', 'epices-pincee', 'epices-cuillere', 'epices-louche',
+  // Clés des donjons (outils/art/composes/_cles.py)
+  'cle-antimite', 'cle-des-songes', 'passe-courant', 'cle-de-huit', 'cle-a-sardines', 'cle-de-cuisse', 'pied-de-biche', 'paille-partout',
+  'cle-de-saint-frusquin', 'cle-de-sous-sol', 'cle-d-impulsion', 'cle-des-champs', 'cle-mentine', 'cle-a-mollets', 'cleramel', 'cle-de-douze',
+  'cle-de-bras', 'mot-cle', 'cle-de-sole', 'cle-sous-la-porte', 'cle-psydre', 'cle-a-corned-beef', 'cle-en-kit', 'rat-cle', 'cle-a-remonter',
+  'cle-de-contact', 'ebauche-de-cle'
 ];
 
 /** Formes d'un équipement selon son emplacement : les mêmes pour l'icône et pour l'aspect sur l'artisan. */

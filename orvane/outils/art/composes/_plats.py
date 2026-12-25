@@ -34,13 +34,14 @@ def P(nom, large=None, c1=None, c2=None, **k): return fige(prendre(nom, large=la
 
 
 def pate(l, h, formes, couleur, rayon=.30, graine=1, grain=.10, lum=1.0, trait=3):
-    """Une matière molle et bombée. formes, en parts de l × h : ('e', x0, y0, x1, y1), ('r', x0, y0, x1, y1, arrondi) ou ('p', [(x, y)…])."""
+    """Une matière molle et bombée. formes, en parts de l × h : ('e', x0, y0, x1, y1), ('r', x0, y0, x1, y1, arrondi) ou ('p', [(x, y)…]) ; '-e', '-r' et '-p' creusent."""
     l, h, K = round(l), round(h), 3; g = Image.new("L", (l * K, h * K)); d = ImageDraw.Draw(g)
     for f in formes:
-        if f[0] == "p": d.polygon([(x * l * K, y * h * K) for x, y in f[1]], fill=255); continue
+        plein = 0 if f[0][0] == "-" else 255
+        if f[0][-1] == "p": d.polygon([(x * l * K, y * h * K) for x, y in f[1]], fill=plein); continue
         b = [f[1] * l * K, f[2] * h * K, f[3] * l * K, f[4] * h * K]
-        if f[0] == "e": d.ellipse(b, fill=255)
-        else: d.rounded_rectangle(b, radius=f[5] * l * K, fill=255)
+        if f[0][-1] == "e": d.ellipse(b, fill=plein)
+        else: d.rounded_rectangle(b, radius=f[5] * l * K, fill=plein)
     m = np.asarray(g.resize((l, h), Image.LANCZOS)); lu = _relief(np.pad(m > 128, 2), max(l, h) * rayon)[2:-2, 2:-2] * _grain(h, l, graine, grain) * lum
     im = Image.fromarray(np.dstack([_rampe(rvb(couleur), np.clip(lu, 0, 2)), m]).clip(0, 255).astype(np.uint8), "RGBA"); return contourner(im, trait, sombre(couleur)) if trait else im
 
@@ -436,8 +437,8 @@ RECETTES = {"miche": miche, "tartine": tartine, "pain-de-mie": pain_de_mie, "pai
             "assiette": assiette_vide, "tourte": tourte, "quiche": quiche, "gratin": gratin, "cocotte": cocotte, "poisson-plat": poisson_plat, "coquillages-plat": coquillages_plat, "couscous": couscous, "omelette": omelette, "riz": riz, "coupe-crevettes": coupe_crevettes,
             "volaille": volaille, "legumes-farcis": legumes_farcis, "steak": steak, "croque": croque, "fondue": fondue, "epices-pincee": epices_pincee, "epices-cuillere": epices_cuillere, "epices-louche": epices_louche}
 
-def ecrire(nom):
-    im = RECETTES[nom]().rendu(); im = im.crop(im.getbbox()); hd = taille(im, min(368 / im.height, 392 / im.width)); hd.save(os.path.join(IMAGES, "icones-hd", nom + ".png")); taille(im, 160 / max(im.size)).save(os.path.join(IMAGES, "icones", nom + ".png")); return hd.size
+def ecrire(nom, recette):
+    im = recette().rendu(); im = im.crop(im.getbbox()); hd = taille(im, min(368 / im.height, 392 / im.width)); hd.save(os.path.join(IMAGES, "icones-hd", nom + ".png")); taille(im, 160 / max(im.size)).save(os.path.join(IMAGES, "icones", nom + ".png")); return hd.size
 
 
 def planche(ids, vue):
@@ -446,8 +447,12 @@ def planche(ids, vue):
     o.save(vue, quality=90); print(vue, o.size)
 
 
-if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]; vue = sys.argv[sys.argv.index("--vue") + 1] if "--vue" in sys.argv else None; ids = [a for a in args if a != vue] or list(RECETTES)
+def lancer(recettes):
+    """[forme…] [--vue planche.png] [--planche] : compose les formes demandées (toutes sinon) ; --planche montre sans recomposer."""
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]; vue = sys.argv[sys.argv.index("--vue") + 1] if "--vue" in sys.argv else None; ids = [a for a in args if a != vue] or list(recettes)
     if "--planche" not in sys.argv:
-        for n in ids: print(n, *ecrire(n), flush=True)
+        for n in ids: print(n, *ecrire(n, recettes[n]), flush=True)
     if vue: planche(ids, vue)
+
+
+if __name__ == "__main__": lancer(RECETTES)
