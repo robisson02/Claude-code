@@ -2,6 +2,7 @@
 import * as Phaser from 'phaser';
 import type { CarteJouable } from '../types/api';
 import { D } from '../donnees';
+import { bus } from '../noyau/bus';
 import { jeu } from '../noyau/jeu';
 import { stockage } from '../noyau/stockage';
 import { type Qualite, VueCarte } from '../rendu/carte';
@@ -53,7 +54,14 @@ export class Plateau {
       this.ecran = creerEcran(parent, scene as never, this.qualite);
     });
     this.gestes = new Gestes(this.scene.game.canvas, sansGestes);
+    this.cadencer(); bus.sur('compte:change', () => this.cadencer());
     this.scene.scale.on('resize', () => { this.vue?.camera.redimensionner(this.ecran.densite); this.marges(); this.tenant?.recadrer?.(); });
+  }
+
+  /** « Économiser la batterie » : une image sur deux. 31 et non 30 : à 30 tout rond, un écran de 60 images par seconde en laisserait parfois passer une de plus. */
+  private cadencer(): void {
+    const { loop } = this.scene.game, limite = jeu.charge && jeu.compte.options.economie ? 31 : 0;
+    if (loop.fpsLimit !== limite) loop.setFPSLimit(limite);
   }
 
   /** La finesse voulue : celle des réglages, ou celle que ce téléphone tient bien. */
@@ -123,6 +131,6 @@ export class Plateau {
     if (m.somme < 3000) return;
     const moyenne = m.somme / m.n, rang = RANGS.indexOf(this.qualite);
     this.mesure = { somme: 0, n: 0, repos: 30 };
-    if (moyenne > 30 && rang > 0) { stockage.ecrire('qualite', RANGS[rang - 1]!); this.ecran.regler(RANGS[rang - 1]!); this.vue.camera.redimensionner(this.ecran.densite); }
+    if (moyenne > (this.scene.game.loop.hasFpsLimit ? 45 : 30) && rang > 0) { stockage.ecrire('qualite', RANGS[rang - 1]!); this.ecran.regler(RANGS[rang - 1]!); this.vue.camera.redimensionner(this.ecran.densite); }
   }
 }

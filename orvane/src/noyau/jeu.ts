@@ -28,10 +28,13 @@ export const jeu = {
   /** Charge la sauvegarde (ou en crée une). Renvoie les réparations faites. */
   charger(): string[] {
     // Dans l'ordre : la sauvegarde, sa copie de secours, ce qu'on peut relire d'un texte abîmé, l'artisan du premier prototype.
-    const json = stockage.lire('compte') ?? stockage.texte('compte');
-    const r = (json ? systeme.chargerCompte(json) : systeme.importerAncien()) ?? { compte: systeme.nouveauCompte(), reparations: [] };
+    const lu = stockage.lire('compte'), json = lu ?? stockage.texte('compte');
+    let r = (json ? systeme.chargerCompte(json) : systeme.importerAncien()) ?? { compte: systeme.nouveauCompte(), reparations: [] }, relais = !!lu && stockage.abimee('compte');
+    // On ne congédie jamais son dernier artisan : une partie sans personne a perdu sa liste, et la copie de secours la retrouve
+    const copie = r.compte.artisans.length ? null : stockage.secours('compte');
+    if (copie) try { const s = systeme.chargerCompte(copie); if (s.compte.artisans.length) { r = s; relais = true; } } catch { /* la copie ne vaut pas mieux */ }
     compte = r.compte;
-    return r.reparations;
+    return relais && compte.artisans.length ? ['Ta sauvegarde était abîmée. Sa copie de secours a pris le relais : tu repars d’un peu plus tôt.', ...r.reparations] : r.reparations;
   },
   installer(c: Compte): void { compte = c; bus.emettre('compte:change', { raison: 'installation' }); },
   /** À appeler après toute modification : prévient l'interface et sauve bientôt. */

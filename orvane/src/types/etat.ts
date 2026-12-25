@@ -188,6 +188,8 @@ export interface OptionsJeu {
   /** Le médaillon qui montre où mène la quête suivie. */
   boussole: boolean;
   bonusCommande: 'savoirFaire' | 'ristourne';
+  /** Trente images par seconde : moins fluide, mais le téléphone chauffe moins. */
+  economie: boolean;
   /** Taille des textes de l'interface. */
   tailleTexte: 'normale' | 'grande';
   vitesseMonstres: 1 | 2;

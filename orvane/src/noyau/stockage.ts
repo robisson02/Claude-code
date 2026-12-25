@@ -29,6 +29,10 @@ export const stockage = {
   },
   /** Texte de la sauvegarde principale, même abîmé : le module système sait en récupérer une partie. */
   texte(nom: string): string | null { return lireBrut(`${CLE}.${nom}`); },
+  /** La sauvegarde est là, mais son texte ne se lit plus. */
+  abimee(nom: string): boolean { const t = lireBrut(`${CLE}.${nom}`); return !!t && !lisible(t); },
+  /** Texte de la copie de secours, ou null. */
+  secours(nom: string): string | null { return lireBrut(`${CLE}.${nom}.secours`); },
   /**
    * Écrit, et refait la copie de secours de temps en temps, avec la version d'avant si elle est lisible.
    * Renvoie false si l'appareil refuse : la valeur ne tient alors qu'en mémoire, jusqu'à la fermeture du jeu.

@@ -140,7 +140,7 @@ const CHOIX: { [K in keyof OptionsJeu]: (v: unknown) => boolean } = (() => {
   return {
     volumeMusique: volume, volumeSons: volume, minuteur: ouiNon, accelerer: ouiNon, animationsReduites: parmi(true, false, 'systeme'), qualite: parmi('auto', 'haute', 'normale', 'basse'),
     rythmeXp: parmi(1, 3, 8), coupDePouce: ouiNon, coordonnees: ouiNon, boussole: ouiNon, bonusCommande: parmi('savoirFaire', 'ristourne'), vitesseMonstres: parmi(1, 2),
-    tailleTexte: parmi('normale', 'grande')
+    tailleTexte: parmi('normale', 'grande'), economie: ouiNon
   };
 })();
 function optionsSures(o: Brut): void {

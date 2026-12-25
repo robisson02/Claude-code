@@ -318,4 +318,16 @@ describe('avec le jeu', () => {
     expect(jeu.artisan.nom).toBe('Mie');
     systeme.gagnerXp(jeu.compte, jeu.artisan, 10);
   });
+  it('la copie de secours prend le relais quand la sauvegarde est illisible, ou quand elle n\'a plus personne', () => {
+    const bonne = JSON.stringify(compteRempli()), vide = JSON.stringify({ ...JSON.parse(bonne), artisans: 'miettes' });
+    const ouvrir = (principale: string | null, secours: string | null): string => {
+      vi.restoreAllMocks(); vi.stubGlobal('localStorage', { getItem: (k: string) => (k === 'orvane.compte' ? principale : k === 'orvane.compte.secours' ? secours : null), setItem: () => {}, removeItem: () => {} });
+      const dit = jeu.charger().map(clair).join('\n'); vi.unstubAllGlobals(); return dit;
+    };
+    for (const cassee of [bonne.slice(0, 40), vide]) { expect(ouvrir(cassee, bonne)).toMatch(/^Ta sauvegarde était abîmée\. Sa copie de secours/); expect(jeu.artisan.nom).toBe('Mie'); }
+    // Une bonne sauvegarde ne regarde pas la copie ; une copie sans personne ne sert à rien ; une partie toute neuve ne se plaint pas
+    expect(ouvrir(bonne, vide)).not.toMatch(/secours/); expect(jeu.artisan.nom).toBe('Mie');
+    expect(ouvrir(vide, vide)).not.toMatch(/secours/); expect(jeu.compte.artisans).toEqual([]);
+    expect(ouvrir(null, null)).toBe(''); expect(jeu.compte.artisans).toEqual([]);
+  });
 });
