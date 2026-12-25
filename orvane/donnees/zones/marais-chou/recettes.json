@@ -221,5 +221,19 @@
       { "objet": "bandeau-a-carreaux", "n": 1 }
     ],
     "xp": 146
+  },
+  {
+    "id": "recette.carat-otte",
+    "metier": "orfevre",
+    "niveau": 94,
+    "objet": "carat-otte",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "pepin-de-crapotiron", "n": 2 },
+      { "objet": "cressondo", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "petale-de-chou-fleur", "n": 1 }
+    ],
+    "xp": 146
   }
 ]

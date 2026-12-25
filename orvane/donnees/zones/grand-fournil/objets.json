@@ -504,6 +504,20 @@
     }
   },
   {
+    "id": "un-anneau-pour-les-petrir-tous",
+    "nom": "Un anneau pour les pétrir tous",
+    "type": "equipement",
+    "niveau": 197,
+    "prix": 9100,
+    "texte": "Et, dans le fournil, les lever.",
+    "icone": { "forme": "anneau", "couleurs": ["#E9B44C", "#A9691F"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "C": [66, 101], "levure": [13, 20], "victuailles": [229, 351] },
+      "qualite": "soigne"
+    }
+  },
+  {
     "id": "feve-de-la-couronne",
     "nom": "Fève de la Couronne",
     "type": "equipement",

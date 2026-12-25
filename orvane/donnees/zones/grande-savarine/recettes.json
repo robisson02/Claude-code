@@ -226,5 +226,19 @@
       { "objet": "nappe-de-buffle", "n": 1 }
     ],
     "xp": 136
+  },
+  {
+    "id": "recette.baba-gue",
+    "metier": "orfevre",
+    "niveau": 87,
+    "objet": "baba-gue",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "queue-de-baba", "n": 3 },
+      { "objet": "vanille-nu-pieds", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "corne-de-nougat", "n": 1 }
+    ],
+    "xp": 136
   }
 ]

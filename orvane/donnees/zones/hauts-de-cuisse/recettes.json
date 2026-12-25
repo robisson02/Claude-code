@@ -226,5 +226,19 @@
       { "objet": "fil-de-la-conversation", "n": 1 }
     ],
     "xp": 87
+  },
+  {
+    "id": "recette.bague-pied-de-poule",
+    "metier": "orfevre",
+    "niveau": 52,
+    "objet": "bague-pied-de-poule",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "farce-fine", "n": 2 },
+      { "objet": "gardon-tres-calme", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "oeuf-vraiment-dur", "n": 1 }
+    ],
+    "xp": 87
   }
 ]

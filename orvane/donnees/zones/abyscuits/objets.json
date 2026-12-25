@@ -406,5 +406,19 @@
       "qualite": "soigne",
       "apparence": { "forme": "tunique", "couleurs": ["#63E6D2", "#D8A25C"], "motif": "rayures" }
     }
+  },
+  {
+    "id": "quatre-quarats",
+    "nom": "Quatre-quarats",
+    "type": "equipement",
+    "niveau": 125,
+    "prix": 4400,
+    "texte": "Un quart d'or, un quart d'argent, un quart de beurre, un quart de sucre.",
+    "icone": { "forme": "bague", "couleurs": ["#63E6D2", "#D8A25C"], "motif": "carreaux" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "E": [42, 65], "coupDeMaitre": [2, 3], "victuailles": [148, 227] },
+      "qualite": "soigne"
+    }
   }
 ]

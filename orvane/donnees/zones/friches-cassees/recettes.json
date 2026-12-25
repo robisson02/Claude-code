@@ -224,5 +224,33 @@
       { "objet": "fer-meture-definitive", "n": 1 }
     ],
     "xp": 267
+  },
+  {
+    "id": "recette.bague-en-toc-toc-toc",
+    "metier": "orfevre",
+    "niveau": 181,
+    "objet": "bague-en-toc-toc-toc",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "commission-oubliee", "n": 2 },
+      { "objet": "prune-majoree", "n": 3 },
+      { "objet": "caramel-a-sertir", "n": 1 },
+      { "objet": "part-d-ombre", "n": 1 }
+    ],
+    "xp": 267
+  },
+  {
+    "id": "recette.poele-triphasee",
+    "metier": "outilleur",
+    "niveau": 179,
+    "objet": "poele-triphasee",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "arete-de-bus", "n": 2 },
+      { "objet": "prune-majoree", "n": 3 },
+      { "objet": "plaque-de-cuivre", "n": 1 },
+      { "objet": "roue-de-secousse", "n": 1 }
+    ],
+    "xp": 265
   }
 ]

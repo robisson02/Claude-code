@@ -225,5 +225,19 @@
       { "objet": "plume-mi-figue-mi-raisin", "n": 1 }
     ],
     "xp": 38
+  },
+  {
+    "id": "recette.sel-itaire",
+    "metier": "orfevre",
+    "niveau": 18,
+    "objet": "sel-itaire",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "poil-a-frire", "n": 2 },
+      { "objet": "brin-de-plaisanterie", "n": 3 },
+      { "objet": "ficelle-de-cuisine", "n": 1 },
+      { "objet": "bouc-d-oreille", "n": 1 }
+    ],
+    "xp": 39
   }
 ]

@@ -226,5 +226,19 @@
       { "objet": "boite-a-meuh", "n": 1 }
     ],
     "xp": 116
+  },
+  {
+    "id": "recette.alliance-en-or-fondue",
+    "metier": "orfevre",
+    "niveau": 73,
+    "objet": "alliance-en-or-fondue",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "motte-de-marmotte", "n": 3 },
+      { "objet": "bon-vieux-thym", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "raclure-de-raclette", "n": 1 }
+    ],
+    "xp": 116
   }
 ]

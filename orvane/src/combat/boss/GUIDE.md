@@ -91,7 +91,8 @@ Le contexte donne aussi `etat` (à lire), `boss`, `memoire`, `alea` (le seul has
 - `annoncer({ id, texte, cases, type, dansTours })`, `type` : `danger` (à quitter), `sur` (seules sûres), `cible`, `info`. **L'IA des
   artisans obéit** à `danger` et `sur` : une attaque non annoncée ainsi touchera toujours les alliés de l'ordinateur.
 - `jauge({ id, nom, valeur, max, couleur, texte })` (même id = remplacée, `max: 0` = enlevée), `consigne(texte)`, `phase(n)` (bannière de
-  la fiche), `effet(nom, { de?, vers?, texte? })` : l'animation et le mot affiché.
+  la fiche), `effet(nom, { de?, vers?, texte? })` : l'animation et le mot affiché. Un nom nouveau reçoit sa scène dans
+  `src/rendu/fx/boss-gestes.ts` et son bruit dans `src/audio/evenements.ts` (`A_PART`), sauf si un de ses mots les donne déjà : deux tests le vérifient.
 
 **`outils.ts`** (chaque fonction y est décrite) : `memoireDe defi` · `debout aEtat artisans parBrigade plusProche part pourcent` ·
 `voisines terrainEn contient cote dirVers ligne autour espacer marche` · `meilleurChemin approcher fuir` · `noyer assecher` · `annonceDue

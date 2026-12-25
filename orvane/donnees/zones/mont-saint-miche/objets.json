@@ -442,5 +442,19 @@
         }
       }
     }
+  },
+  {
+    "id": "anneau-de-sacristain",
+    "nom": "Anneau de sacristain",
+    "type": "equipement",
+    "niveau": 149,
+    "prix": 5800,
+    "texte": "Feuilleté, torsadé, sucré. Quand on croque dedans, il sonne midi.",
+    "icone": { "forme": "anneau", "couleurs": ["#5E8C87", "#C58A3F"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "S": [50, 77], "rideau": [7, 10], "victuailles": [175, 269] },
+      "qualite": "soigne"
+    }
   }
 ]

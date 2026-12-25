@@ -221,5 +221,19 @@
       { "objet": "laine-de-glace", "n": 1 }
     ],
     "xp": 155
+  },
+  {
+    "id": "recette.solitaire-de-grande-puree-te",
+    "metier": "orfevre",
+    "niveau": 101,
+    "objet": "solitaire-de-grande-puree-te",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "glacon-repenti", "n": 3 },
+      { "objet": "aie-des-ours", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "croquette-de-patou", "n": 1 }
+    ],
+    "xp": 155
   }
 ]

@@ -404,5 +404,58 @@
         }
       }
     }
+  },
+  {
+    "id": "bague-en-toc-toc-toc",
+    "nom": "Bague en toc-toc-toc",
+    "type": "equipement",
+    "niveau": 181,
+    "prix": 7900,
+    "texte": "C'est du toc. Mais quand on frappe dessus, quelqu'un répond.",
+    "icone": { "forme": "bague", "couleurs": ["#8DB05A", "#A65A35"], "motif": "etoiles" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "F": [61, 93], "fauxFuyant": [8, 12], "victuailles": [211, 324] },
+      "qualite": "soigne"
+    }
+  },
+  {
+    "id": "poele-triphasee",
+    "nom": "Poêle triphasée",
+    "type": "equipement",
+    "niveau": 179,
+    "prix": 7800,
+    "texte": "Une phase pour saisir, une pour dorer, une pour faire sauter les plombs du quartier.",
+    "icone": { "forme": "poele", "couleurs": ["#8DB05A", "#A65A35"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "C": [60, 92], "coupDeMaitre": [3, 5], "victuailles": [209, 320] },
+      "qualite": "soigne",
+      "apparence": { "forme": "poele", "couleurs": ["#8DB05A", "#A65A35"] },
+      "outil": {
+        "famille": "poele",
+        "attaque": {
+          "id": "poele-triphasee.coup-de-poele",
+          "nom": "Coup de poele",
+          "emplacement": 0,
+          "niveau": 179,
+          "element": "C",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 1, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "C", "puissance": 2.4 }],
+          "texte": "Un « dong » bien rond."
+        }
+      }
+    }
   }
 ]

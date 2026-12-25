@@ -225,5 +225,19 @@
       { "objet": "gelee-royale-des-fonds", "n": 1 }
     ],
     "xp": 189
+  },
+  {
+    "id": "recette.quatre-quarats",
+    "metier": "orfevre",
+    "niveau": 125,
+    "objet": "quatre-quarats",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "piquant-tout-mou", "n": 3 },
+      { "objet": "langue-de-poisson-chat", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "lacet-de-reglisse", "n": 1 }
+    ],
+    "xp": 189
   }
 ]

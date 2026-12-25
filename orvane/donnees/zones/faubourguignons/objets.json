@@ -397,5 +397,19 @@
         }
       }
     }
+  },
+  {
+    "id": "anneau-de-cuisson",
+    "nom": "Anneau de cuisson",
+    "type": "equipement",
+    "niveau": 24,
+    "prix": 510,
+    "texte": "Ne le touche pas quand il est rouge. Ni quand il ne l'est plus.",
+    "icone": { "forme": "anneau", "couleurs": ["#F2B45A", "#B9773F"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "C": [10, 15], "rideau": [1, 2], "victuailles": [34, 53] },
+      "qualite": "soigne"
+    }
   }
 ]

@@ -263,5 +263,19 @@
       { "objet": "cardan-de-lait", "n": 1 }
     ],
     "xp": 279
+  },
+  {
+    "id": "recette.pierre-de-lave-vaisselle",
+    "metier": "orfevre",
+    "niveau": 189,
+    "objet": "pierre-de-lave-vaisselle",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "boule-a-zero", "n": 3 },
+      { "objet": "lentille-clairvoyante", "n": 3 },
+      { "objet": "caramel-a-sertir", "n": 1 },
+      { "objet": "point-de-suspension", "n": 1 }
+    ],
+    "xp": 279
   }
 ]

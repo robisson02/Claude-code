@@ -224,5 +224,47 @@
       { "objet": "combinaison-gagnante", "n": 1 }
     ],
     "xp": 234
+  },
+  {
+    "id": "recette.diamant-bleu-d-auvergne",
+    "metier": "orfevre",
+    "niveau": 158,
+    "objet": "diamant-bleu-d-auvergne",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "benefice-du-doute", "n": 3 },
+      { "objet": "pleurote-console", "n": 3 },
+      { "objet": "caramel-a-sertir", "n": 1 },
+      { "objet": "tomme-a-tomber", "n": 1 }
+    ],
+    "xp": 235
+  },
+  {
+    "id": "recette.toque-de-l-ampere-itif",
+    "metier": "couturier",
+    "niveau": 156,
+    "objet": "toque-de-l-ampere-itif",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "aile-a-l-ail", "n": 2 },
+      { "objet": "minerai-persille", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "bille-en-tete", "n": 1 }
+    ],
+    "xp": 232
+  },
+  {
+    "id": "recette.cape-acite",
+    "metier": "couturier",
+    "niveau": 160,
+    "objet": "cape-acite",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "combinaison-gagnante", "n": 3 },
+      { "objet": "bois-de-coffre", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "benefice-du-doute", "n": 1 }
+    ],
+    "xp": 238
   }
 ]

@@ -468,5 +468,19 @@
         }
       }
     }
+  },
+  {
+    "id": "pierre-de-lave-vaisselle",
+    "nom": "Pierre de lave-vaisselle",
+    "type": "equipement",
+    "niveau": 189,
+    "prix": 8500,
+    "texte": "Jaillie d'un volcan, puis rincée, puis séchée. Pas une trace.",
+    "icone": { "forme": "bague", "couleurs": ["#F2A61B", "#4B545D"], "motif": "ecailles" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "C": [63, 97], "ouverture": [125, 191], "victuailles": [220, 338] },
+      "qualite": "soigne"
+    }
   }
 ]

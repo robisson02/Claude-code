@@ -415,5 +415,19 @@
         }
       }
     }
+  },
+  {
+    "id": "bague-pied-de-poule",
+    "nom": "Bague pied-de-poule",
+    "type": "equipement",
+    "niveau": 52,
+    "prix": 1290,
+    "texte": "On la passe à la patte, et l'on sait toujours qui a pondu.",
+    "icone": { "forme": "anneau", "couleurs": ["#E48A32", "#7B5C86"], "motif": "carreaux" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "E": [19, 29], "fauxFuyant": [2, 4], "victuailles": [66, 101] },
+      "qualite": "soigne"
+    }
   }
 ]

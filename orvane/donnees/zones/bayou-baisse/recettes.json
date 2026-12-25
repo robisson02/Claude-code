@@ -221,5 +221,19 @@
       { "objet": "aile-de-moule", "n": 1 }
     ],
     "xp": 200
+  },
+  {
+    "id": "recette.anneau-couvert-de-rouille",
+    "metier": "orfevre",
+    "niveau": 133,
+    "objet": "anneau-couvert-de-rouille",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "crouton-a-sonnette", "n": 3 },
+      { "objet": "filet-de-voix", "n": 3 },
+      { "objet": "caramel-a-sertir", "n": 1 },
+      { "objet": "epine-du-pied", "n": 1 }
+    ],
+    "xp": 200
   }
 ]

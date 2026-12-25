@@ -225,5 +225,19 @@
       { "objet": "battant-neuf", "n": 1 }
     ],
     "xp": 223
+  },
+  {
+    "id": "recette.anneau-de-sacristain",
+    "metier": "orfevre",
+    "niveau": 149,
+    "objet": "anneau-de-sacristain",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "botte-secrete", "n": 2 },
+      { "objet": "grain-de-chapelet", "n": 3 },
+      { "objet": "caramel-a-sertir", "n": 1 },
+      { "objet": "gargouillis-anise", "n": 1 }
+    ],
+    "xp": 223
   }
 ]

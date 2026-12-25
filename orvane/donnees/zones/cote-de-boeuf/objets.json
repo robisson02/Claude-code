@@ -406,5 +406,34 @@
         }
       }
     }
+  },
+  {
+    "id": "bague-d-onglet",
+    "nom": "Bague d'onglet",
+    "type": "equipement",
+    "niveau": 173,
+    "prix": 7400,
+    "texte": "Elle se porte au ras de l'ongle, saignante ou à point.",
+    "icone": { "forme": "bague", "couleurs": ["#A8322E", "#F0D9B5"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "C": [58, 89], "coupDeMaitre": [3, 4], "victuailles": [202, 310] },
+      "qualite": "soigne"
+    }
+  },
+  {
+    "id": "haute-tong-sion",
+    "nom": "Haute tong-sion",
+    "type": "equipement",
+    "niveau": 171,
+    "prix": 7200,
+    "texte": "Presque des tongs. Surtout, ne marche pas dans les flaques.",
+    "icone": { "forme": "espadrilles", "couleurs": ["#6FA04A", "#F0DCC8"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "C": [45, 69], "ouverture": [113, 174], "fauxFuyant": [4, 6], "victuailles": [200, 306] },
+      "qualite": "soigne",
+      "apparence": { "forme": "espadrilles", "couleurs": ["#6FA04A", "#F0DCC8"], "motif": "rayures" }
+    }
   }
 ]

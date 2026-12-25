@@ -387,6 +387,16 @@
     }
   },
   {
+    "id": "halles-iance",
+    "nom": "Halles-iance",
+    "type": "equipement",
+    "niveau": 13,
+    "prix": 270,
+    "texte": "Elle unit ceux qui se lèvent à quatre heures pour décharger le camion.",
+    "icone": { "forme": "anneau", "couleurs": ["#D9483B", "#E8D3A8"], "motif": "uni" },
+    "equipement": { "emplacement": "bague", "stats": { "C": [9, 14], "victuailles": [22, 34] }, "qualite": "soigne" }
+  },
+  {
     "id": "bonnet-de-nuit-blanche",
     "nom": "Bonnet de nuit blanche",
     "type": "equipement",

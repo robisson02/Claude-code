@@ -412,6 +412,20 @@
     "equipement": { "emplacement": "medaille", "stats": { "T": [21, 33], "victuailles": [68, 104] }, "qualite": "soigne" }
   },
   {
+    "id": "en-carat",
+    "nom": "En-carat",
+    "type": "equipement",
+    "niveau": 45,
+    "prix": 1080,
+    "texte": "Un petit creux, un petit éclat. Dix-huit carats le matin, dix-sept après le goûter.",
+    "icone": { "forme": "bague", "couleurs": ["#C4472F", "#8F9C5C"], "motif": "losanges" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "C": [17, 26], "ouverture": [33, 51], "victuailles": [58, 89] },
+      "qualite": "soigne"
+    }
+  },
+  {
     "id": "feve-de-la-flambee",
     "nom": "Fève de la Flambée",
     "type": "equipement",

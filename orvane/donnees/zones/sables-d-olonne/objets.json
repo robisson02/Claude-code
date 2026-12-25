@@ -442,5 +442,15 @@
       "qualite": "soigne",
       "apparence": { "forme": "chapeau", "couleurs": ["#35C2B8", "#B5652B"] }
     }
+  },
+  {
+    "id": "anneau-du-dessert",
+    "nom": "Anneau du dessert",
+    "type": "equipement",
+    "niveau": 38,
+    "prix": 870,
+    "texte": "Avec lui, on traverse le dessert sans en laisser une miette.",
+    "icone": { "forme": "anneau", "couleurs": ["#E3B565", "#B5652B"], "motif": "vichy" },
+    "equipement": { "emplacement": "bague", "stats": { "T": [20, 31], "victuailles": [50, 77] }, "qualite": "soigne" }
   }
 ]

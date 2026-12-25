@@ -225,5 +225,19 @@
       { "objet": "fourrure-persillee", "n": 1 }
     ],
     "xp": 211
+  },
+  {
+    "id": "recette.caprice-de-capre",
+    "metier": "orfevre",
+    "niveau": 141,
+    "objet": "caprice-de-capre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "queue-de-cornichon", "n": 2 },
+      { "objet": "capre-du-jour", "n": 3 },
+      { "objet": "caramel-a-sertir", "n": 1 },
+      { "objet": "corne-de-capre", "n": 1 }
+    ],
+    "xp": 211
   }
 ]

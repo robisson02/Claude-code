@@ -225,5 +225,33 @@
       { "objet": "filet-garni", "n": 1 }
     ],
     "xp": 256
+  },
+  {
+    "id": "recette.bague-d-onglet",
+    "metier": "orfevre",
+    "niveau": 173,
+    "objet": "bague-d-onglet",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "corne-de-brume", "n": 3 },
+      { "objet": "merlan-ficele", "n": 3 },
+      { "objet": "caramel-a-sertir", "n": 1 },
+      { "objet": "cuir-de-haut-vol", "n": 1 }
+    ],
+    "xp": 256
+  },
+  {
+    "id": "recette.haute-tong-sion",
+    "metier": "sabotier",
+    "niveau": 171,
+    "objet": "haute-tong-sion",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ongle-incarne", "n": 3 },
+      { "objet": "merlan-ficele", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "langue-bien-pendue", "n": 1 }
+    ],
+    "xp": 253
   }
 ]

@@ -225,5 +225,19 @@
       { "objet": "toast-a-porter", "n": 1 }
     ],
     "xp": 77
+  },
+  {
+    "id": "recette.en-carat",
+    "metier": "orfevre",
+    "niveau": 45,
+    "objet": "en-carat",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "croute-terrestre", "n": 3 },
+      { "objet": "grain-d-epeautre-fois", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "toison-d-orge", "n": 1 }
+    ],
+    "xp": 77
   }
 ]

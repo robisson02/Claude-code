@@ -326,7 +326,7 @@ un bavardage : on pourrait la redemander.
 |---|---|
 | `parler pnj` | |
 | `rapporter objet x3 a pnj` | l'objet vient d'un monstre (`nouveaux`, genre `quete`), d'une récolte, d'une fabrication, ou d'une réponse `{donner …}` |
-| `tuer monstre x4`, `famille insecte x5`, `groupes x3` | |
+| `tuer monstre x4`, `famille insecte x5`, `groupes x3` | une bête demandée est toujours au rendez-vous, sur les cartes où elle vit |
 | `donjon`, `boss` | aller au bout du donjon ; battre le boss |
 | `visiter carte`, `voyager barque` | nom court de la carte |
 | `recolter dattier-du-jour x3`, `fabriquer sand-wich`, `equiper chapeau-d-eau` | |

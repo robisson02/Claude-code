@@ -415,5 +415,19 @@
       "qualite": "soigne",
       "apparence": { "forme": "bonnet", "couleurs": ["#7A4F8F", "#3C3A2A"] }
     }
+  },
+  {
+    "id": "carat-otte",
+    "nom": "Carat-otte",
+    "type": "equipement",
+    "niveau": 94,
+    "prix": 2900,
+    "texte": "Vingt-quatre carats, trois fanes. Les lapins proposent un échange.",
+    "icone": { "forme": "bague", "couleurs": ["#E8862E", "#5E8C3A"], "motif": "epis" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "S": [32, 50], "ouverture": [64, 98], "victuailles": [113, 174] },
+      "qualite": "soigne"
+    }
   }
 ]

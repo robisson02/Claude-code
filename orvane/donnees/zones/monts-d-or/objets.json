@@ -408,6 +408,16 @@
     }
   },
   {
+    "id": "alliance-en-or-fondue",
+    "nom": "Alliance en or fondue",
+    "type": "equipement",
+    "niveau": 73,
+    "prix": 2000,
+    "texte": "Fondue deux fois. La deuxième, avec du pain.",
+    "icone": { "forme": "anneau", "couleurs": ["#F2B632", "#C97B2A"], "motif": "uni" },
+    "equipement": { "emplacement": "bague", "stats": { "F": [36, 55], "victuailles": [90, 137] }, "qualite": "soigne" }
+  },
+  {
     "id": "feve-de-l-eaudace",
     "nom": "Fève de l'Eaudace",
     "type": "equipement",

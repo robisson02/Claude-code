@@ -408,6 +408,16 @@
     }
   },
   {
+    "id": "anneau-couvert-de-rouille",
+    "nom": "Anneau couvert de rouille",
+    "type": "equipement",
+    "niveau": 133,
+    "prix": 4900,
+    "texte": "Frotter n'y change rien. Avec des croûtons, par contre, tout part.",
+    "icone": { "forme": "anneau", "couleurs": ["#B5562A", "#7A4A2E"], "motif": "pois" },
+    "equipement": { "emplacement": "bague", "stats": { "F": [63, 96], "victuailles": [157, 241] }, "qualite": "soigne" }
+  },
+  {
     "id": "feve-du-souffle",
     "nom": "Fève du Soufflé",
     "type": "equipement",

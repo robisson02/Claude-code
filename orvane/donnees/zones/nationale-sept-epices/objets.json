@@ -423,5 +423,19 @@
       "stats": { "E": [29, 45], "fauxFuyant": [5, 8], "coupDeMaitre": [1, 1], "victuailles": [130, 200] },
       "qualite": "soigne"
     }
+  },
+  {
+    "id": "anneau-poivre-pherique",
+    "nom": "Anneau poivré-phérique",
+    "type": "equipement",
+    "niveau": 110,
+    "prix": 3700,
+    "texte": "On en fait le tour en trois minutes. Le vendredi soir, compte deux heures.",
+    "icone": { "forme": "anneau", "couleurs": ["#F2B134", "#45434B"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "T": [38, 58], "ouverture": [74, 114], "victuailles": [131, 201] },
+      "qualite": "soigne"
+    }
   }
 ]

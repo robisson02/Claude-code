@@ -217,5 +217,19 @@
       { "objet": "carapate", "n": 1 }
     ],
     "xp": 67
+  },
+  {
+    "id": "recette.anneau-du-dessert",
+    "metier": "orfevre",
+    "niveau": 38,
+    "objet": "anneau-du-dessert",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "sucre-d-orgueil", "n": 3 },
+      { "objet": "datte-du-jour", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "bosse-a-infuser", "n": 1 }
+    ],
+    "xp": 67
   }
 ]

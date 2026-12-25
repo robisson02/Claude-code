@@ -225,5 +225,19 @@
       { "objet": "rond-de-flan", "n": 1 }
     ],
     "xp": 178
+  },
+  {
+    "id": "recette.jonc-de-mer-ingue",
+    "metier": "orfevre",
+    "niveau": 115,
+    "objet": "jonc-de-mer-ingue",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "grosse-tuile", "n": 3 },
+      { "objet": "miel-de-lune", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "neige-eternelle-a-la-vanille", "n": 1 }
+    ],
+    "xp": 175
   }
 ]

@@ -406,5 +406,19 @@
         }
       }
     }
+  },
+  {
+    "id": "rubis-garreau",
+    "nom": "Rubis-garreau",
+    "type": "equipement",
+    "niveau": 59,
+    "prix": 1530,
+    "texte": "Rubis ou cerise ? On a croqué. C'était une cerise.",
+    "icone": { "forme": "bague", "couleurs": ["#C4203A", "#6B3B22"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "F": [21, 32], "coupDeMaitre": [1, 2], "victuailles": [74, 113] },
+      "qualite": "soigne"
+    }
   }
 ]

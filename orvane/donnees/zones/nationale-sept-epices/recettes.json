@@ -225,5 +225,19 @@
       { "objet": "lentille-de-radar", "n": 1 }
     ],
     "xp": 167
+  },
+  {
+    "id": "recette.anneau-poivre-pherique",
+    "metier": "orfevre",
+    "niveau": 110,
+    "objet": "anneau-poivre-pherique",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "gousse-boudeuse", "n": 2 },
+      { "objet": "sesame-ouvert", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "liege-ronchon", "n": 1 }
+    ],
+    "xp": 168
   }
 ]

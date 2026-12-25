@@ -225,5 +225,19 @@
       { "objet": "beurre-tres-noir", "n": 1 }
     ],
     "xp": 48
+  },
+  {
+    "id": "recette.anneau-de-cuisson",
+    "metier": "orfevre",
+    "niveau": 24,
+    "objet": "anneau-de-cuisson",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "feu-tres-doux", "n": 2 },
+      { "objet": "brin-de-persil-tant", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "boniment-en-cosse", "n": 1 }
+    ],
+    "xp": 48
   }
 ]

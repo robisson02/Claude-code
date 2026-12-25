@@ -424,5 +424,19 @@
       "qualite": "soigne",
       "apparence": { "forme": "sacoche", "couleurs": ["#1FA67A", "#8C4B22"] }
     }
+  },
+  {
+    "id": "baba-gue",
+    "nom": "Baba-gue",
+    "type": "equipement",
+    "niveau": 87,
+    "prix": 2600,
+    "texte": "Ronde, moelleuse, bien imbibée. Elle goutte un peu pendant les poignées de main.",
+    "icone": { "forme": "bague", "couleurs": ["#1FA67A", "#8C4B22"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "C": [30, 46], "fauxFuyant": [4, 6], "victuailles": [105, 162] },
+      "qualite": "soigne"
+    }
   }
 ]

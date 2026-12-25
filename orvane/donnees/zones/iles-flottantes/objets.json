@@ -419,5 +419,19 @@
     "texte": "On y attache un bateau, ou quelqu'un qu'on ne veut pas voir partir.",
     "icone": { "forme": "anneau", "couleurs": ["#C46A1B", "#F2D27A"] },
     "equipement": { "emplacement": "bague", "stats": { "T": [56, 85], "victuailles": [139, 213] }, "qualite": "soigne" }
+  },
+  {
+    "id": "jonc-de-mer-ingue",
+    "nom": "Jonc de mer-ingue",
+    "type": "equipement",
+    "niveau": 115,
+    "prix": 3900,
+    "texte": "Léger, craquant, blanc comme neige. Évite juste de serrer les mains.",
+    "icone": { "forme": "anneau", "couleurs": ["#F6F0E2", "#E8C35A"], "motif": "ecailles" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "C": [39, 60], "rideau": [5, 8], "victuailles": [137, 210] },
+      "qualite": "soigne"
+    }
   }
 ]

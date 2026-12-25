@@ -407,6 +407,35 @@
     }
   },
   {
+    "id": "alliance-d-outre-pomme",
+    "nom": "Alliance d'outre-pomme",
+    "type": "equipement",
+    "niveau": 165,
+    "prix": 6800,
+    "texte": "« Jusqu'à ce que la purée nous sépare. »",
+    "icone": { "forme": "anneau", "couleurs": ["#57B7B5", "#C9A66B"], "motif": "losanges" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "E": [55, 85], "remontant": [11, 17], "victuailles": [193, 296] },
+      "qualite": "soigne"
+    }
+  },
+  {
+    "id": "ceinture-a-fusillibles",
+    "nom": "Ceinture à fusillibles",
+    "type": "equipement",
+    "niveau": 164,
+    "prix": 6800,
+    "texte": "En cas de surchauffe, un seul fusilli saute. On le remplace, et on mange l'ancien.",
+    "icone": { "forme": "ceinture", "couleurs": ["#57B7B5", "#C9A66B"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "C": [44, 67], "rideau": [11, 17], "victuailles": [192, 294] },
+      "qualite": "soigne",
+      "apparence": { "forme": "ceinture", "couleurs": ["#57B7B5", "#C9A66B"], "motif": "pois" }
+    }
+  },
+  {
     "id": "feve-de-l-eclair",
     "nom": "Fève de l'Éclair",
     "type": "equipement",

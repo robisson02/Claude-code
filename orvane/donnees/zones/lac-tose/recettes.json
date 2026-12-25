@@ -222,5 +222,19 @@
       { "objet": "creme-coeur", "n": 1 }
     ],
     "xp": 106
+  },
+  {
+    "id": "recette.opa-lait",
+    "metier": "orfevre",
+    "niveau": 66,
+    "objet": "opa-lait",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "creme-antirides", "n": 3 },
+      { "objet": "breme-fraiche", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "ecaille-de-caille", "n": 1 }
+    ],
+    "xp": 106
   }
 ]

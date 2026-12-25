@@ -415,5 +415,19 @@
       "qualite": "soigne",
       "apparence": { "forme": "ceinture", "couleurs": ["#6F8F3C", "#F3DFC6"] }
     }
+  },
+  {
+    "id": "perle-aux-cochons",
+    "nom": "Perle aux cochons",
+    "type": "equipement",
+    "niveau": 80,
+    "prix": 2300,
+    "texte": "On en jette tellement, par ici, qu'il suffit de se baisser.",
+    "icone": { "forme": "bague", "couleurs": ["#F2D9D2", "#B5654A"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "T": [28, 43], "rideau": [4, 6], "victuailles": [98, 150] },
+      "qualite": "soigne"
+    }
   }
 ]

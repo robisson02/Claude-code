@@ -17,7 +17,7 @@
 //   XP(L) = 10 + 7 L + 0,3 L²         XP d'un monstre normal. Grumeau 25, Mie-tron 34 : comme dans le prototype.
 //   BLE(L) = 2 + 1,1 L + 0,01 L²      Blé d'un monstre normal ; c'est aussi l'unité des prix (docs/CONTENU.md).
 //   NIVEAU(n) = 2 × T(n) × XP(n)      XP pour passer du niveau n au suivant, avec T(n) = 1 + 0,006 n^1,6 combats de référence (BIBLE §2 :
-//                                     ~2 400 en tout, dont ~40 % donnés par les quêtes). Un combat ordinaire d'un artisan seul rapporte
+//                                     ~2 400 en tout, dont les deux tiers donnés par les quêtes). Un combat ordinaire d'un artisan seul rapporte
 //                                     l'XP de deux monstres normaux (2,06 en moyenne dans les zones écrites) : d'où le 2.
 //   BUDGET(L) = 6 + 0,9 L             poids total d'un objet « soigné » (BIBLE §3.2).
 //   EQUIPEMENT(L)                     ce que porte un artisan ordinaire, déduit du budget (voir equipementDeReference).

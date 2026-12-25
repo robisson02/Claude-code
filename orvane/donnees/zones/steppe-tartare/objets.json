@@ -415,5 +415,19 @@
         }
       }
     }
+  },
+  {
+    "id": "caprice-de-capre",
+    "nom": "Caprice de câpre",
+    "type": "equipement",
+    "niveau": 141,
+    "prix": 5300,
+    "texte": "Une petite perle verte, très vinaigrée. Elle change de doigt quand elle s'ennuie.",
+    "icone": { "forme": "bague", "couleurs": ["#7E9A3E", "#C9A35C"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "T": [48, 73], "fauxFuyant": [6, 10], "victuailles": [166, 255] },
+      "qualite": "soigne"
+    }
   }
 ]

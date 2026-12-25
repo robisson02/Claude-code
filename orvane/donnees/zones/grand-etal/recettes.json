@@ -190,5 +190,18 @@
       { "objet": "ficelle-de-cuisine", "n": 2 }
     ],
     "xp": 30
+  },
+  {
+    "id": "recette.halles-iance",
+    "metier": "orfevre",
+    "niveau": 13,
+    "objet": "halles-iance",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "persil-frise", "n": 5 },
+      { "objet": "radis-cal", "n": 5 },
+      { "objet": "ficelle-de-cuisine", "n": 2 }
+    ],
+    "xp": 28
   }
 ]

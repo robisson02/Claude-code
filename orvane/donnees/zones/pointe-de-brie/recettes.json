@@ -221,5 +221,19 @@
       { "objet": "gras-du-bras", "n": 1 }
     ],
     "xp": 57
+  },
+  {
+    "id": "recette.brie-ant",
+    "metier": "orfevre",
+    "niveau": 31,
+    "objet": "brie-ant",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ordonnance-illisible", "n": 2 },
+      { "objet": "lieu-commun", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "ecaille-mal-elevee", "n": 1 }
+    ],
+    "xp": 57
   }
 ]

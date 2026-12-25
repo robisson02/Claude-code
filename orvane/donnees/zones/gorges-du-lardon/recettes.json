@@ -226,5 +226,19 @@
       { "objet": "papillote-de-coyote", "n": 1 }
     ],
     "xp": 126
+  },
+  {
+    "id": "recette.perle-aux-cochons",
+    "metier": "orfevre",
+    "niveau": 80,
+    "objet": "perle-aux-cochons",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "mue-de-boudin", "n": 2 },
+      { "objet": "maillon-de-chene", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "meche-de-rosette", "n": 1 }
+    ],
+    "xp": 126
   }
 ]

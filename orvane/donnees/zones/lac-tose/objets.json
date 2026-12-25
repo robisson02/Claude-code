@@ -415,5 +415,19 @@
         }
       }
     }
+  },
+  {
+    "id": "opa-lait",
+    "nom": "Opa-lait",
+    "type": "equipement",
+    "niveau": 66,
+    "prix": 1770,
+    "texte": "Blanche, laiteuse, changeante. Le matin, elle fait une petite peau.",
+    "icone": { "forme": "bague", "couleurs": ["#F4EFE4", "#8FB6C9"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "S": [23, 36], "remontant": [5, 7], "victuailles": [82, 125] },
+      "qualite": "soigne"
+    }
   }
 ]

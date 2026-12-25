@@ -410,5 +410,15 @@
     "texte": "Pour une tartine rattrapée au vol, côté beurre, par temps de brume.",
     "icone": { "forme": "medaille", "couleurs": ["#F08A3C", "#2F7F86"], "ornement": "ruban" },
     "equipement": { "emplacement": "medaille", "stats": { "T": [16, 24], "victuailles": [49, 76] }, "qualite": "soigne" }
+  },
+  {
+    "id": "brie-ant",
+    "nom": "Brie-ant",
+    "type": "equipement",
+    "niveau": 31,
+    "prix": 690,
+    "texte": "Il brille un peu, il coule beaucoup. À porter loin du feu, et des souris.",
+    "icone": { "forme": "bague", "couleurs": ["#F08A3C", "#2F7F86"], "motif": "uni" },
+    "equipement": { "emplacement": "bague", "stats": { "C": [15, 23], "victuailles": [52, 80] }, "qualite": "soigne" }
   }
 ]

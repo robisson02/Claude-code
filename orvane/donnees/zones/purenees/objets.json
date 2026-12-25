@@ -444,6 +444,20 @@
     }
   },
   {
+    "id": "solitaire-de-grande-puree-te",
+    "nom": "Solitaire de grande purée-té",
+    "type": "equipement",
+    "niveau": 101,
+    "prix": 3200,
+    "texte": "Taillé dans une purée sans un grumeau. Les experts le jugent à la cuillère.",
+    "icone": { "forme": "bague", "couleurs": ["#F1DDA0", "#7FA3BF"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "E": [35, 53], "remontant": [7, 11], "victuailles": [121, 186] },
+      "qualite": "soigne"
+    }
+  },
+  {
     "id": "feve-du-terroir",
     "nom": "Fève du Terroir",
     "type": "equipement",

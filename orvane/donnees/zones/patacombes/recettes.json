@@ -224,5 +224,33 @@
       { "objet": "frite-a-moelle", "n": 1 }
     ],
     "xp": 245
+  },
+  {
+    "id": "recette.alliance-d-outre-pomme",
+    "metier": "orfevre",
+    "niveau": 165,
+    "objet": "alliance-d-outre-pomme",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "loupi-lotte", "n": 2 },
+      { "objet": "germe-reconcilie", "n": 3 },
+      { "objet": "caramel-a-sertir", "n": 1 },
+      { "objet": "meche-vendue", "n": 1 }
+    ],
+    "xp": 245
+  },
+  {
+    "id": "recette.ceinture-a-fusillibles",
+    "metier": "sabotier",
+    "niveau": 164,
+    "objet": "ceinture-a-fusillibles",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "oeil-de-velours", "n": 3 },
+      { "objet": "sel-d-outre-tombe", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "dessus-du-gratin", "n": 1 }
+    ],
+    "xp": 244
   }
 ]

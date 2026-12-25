@@ -405,5 +405,45 @@
         }
       }
     }
+  },
+  {
+    "id": "diamant-bleu-d-auvergne",
+    "nom": "Diamant bleu d'Auvergne",
+    "type": "equipement",
+    "niveau": 158,
+    "prix": 6400,
+    "texte": "Il est rare, il est bleu, il sent fort. On pardonne tout aux grands.",
+    "icone": { "forme": "bague", "couleurs": ["#6E8FB5", "#E9E2C8"], "motif": "uni" },
+    "equipement": { "emplacement": "bague", "stats": { "C": [74, 114], "victuailles": [185, 284] }, "qualite": "soigne" }
+  },
+  {
+    "id": "toque-de-l-ampere-itif",
+    "nom": "Toque de l'ampère-itif",
+    "type": "equipement",
+    "niveau": 156,
+    "prix": 6300,
+    "texte": "Avec des olives, des glaçons, et du deux cent vingt.",
+    "icone": { "forme": "toque", "couleurs": ["#D9A441", "#8FB3A9"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "C": [41, 64], "levure": [16, 24], "victuailles": [183, 281] },
+      "qualite": "soigne",
+      "apparence": { "forme": "toque", "couleurs": ["#D9A441", "#8FB3A9"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "cape-acite",
+    "nom": "Cape-acité",
+    "type": "equipement",
+    "niveau": 160,
+    "prix": 6500,
+    "texte": "Elle se recharge au soleil, et se décharge sur les voisins.",
+    "icone": { "forme": "cape", "couleurs": ["#D9A441", "#8FB3A9"], "motif": "etoiles" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "C": [50, 77], "rideau": [8, 13], "victuailles": [188, 288] },
+      "qualite": "soigne",
+      "apparence": { "forme": "cape", "couleurs": ["#D9A441", "#8FB3A9"], "motif": "etoiles" }
+    }
   }
 ]

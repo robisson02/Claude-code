@@ -424,5 +424,19 @@
         }
       }
     }
+  },
+  {
+    "id": "sel-itaire",
+    "nom": "Sel-itaire",
+    "type": "equipement",
+    "niveau": 18,
+    "prix": 380,
+    "texte": "Un seul cristal, monté très haut. Par temps humide, il fond d'émotion.",
+    "icone": { "forme": "bague", "couleurs": ["#F3EEE6", "#C9A35C"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "bague",
+      "stats": { "T": [8, 12], "savoirFaire": [2, 3], "victuailles": [28, 43] },
+      "qualite": "soigne"
+    }
   }
 ]
