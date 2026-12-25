@@ -72,6 +72,8 @@ async function peinte(nom: string, c1: Couleur | null, c2: Couleur | null): Prom
   return c;
 }
 
+/** Ce décor est-il peint ? */
+export const decorPeint = (id: string): boolean => ouDecors.has(id);
 /**
  * Un décor du monde : « curio-poireau », « pommier »… `silhouette` : on ne l'a encore jamais vu.
  * Les planches des pays pèsent lourd : on garde la découpe, et on lâche la planche.

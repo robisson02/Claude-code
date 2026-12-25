@@ -97,6 +97,26 @@
       "Essuie tes sabots. Le paillasson a déjà été mangé, mais c'est le geste qui compte.",
       "Un étage de manches, un étage de poches, un étage de trous. On monte, on monte, et on ne trouve pas sa taille.",
       "« Servez-vous », dit l'étiquette. Quelqu'un l'a prise au mot."
+    ],
+    "groupes": [
+      [
+        ["lot-de-trois", "croque-monsieur"],
+        ["lot-de-trois", "croque-monsieur", "croque-monsieur", "pain-perdu"],
+        ["lot-de-trois", "croque-monsieur", "croque-monsieur", "pain-perdu", "pain-perdu", "lot-de-trois"],
+        ["lot-de-trois", "croque-monsieur", "croque-monsieur", "pain-perdu", "pain-perdu", "lot-de-trois", "mie-tron"]
+      ],
+      [
+        ["promo-flash", "mie-graine"],
+        ["promo-flash", "mie-tron", "mie-graine", "mie-tron"],
+        ["promo-flash", "mie-tron", "mie-graine", "mie-tron", "lot-de-trois", "pain-perdu"],
+        ["promo-flash", "mie-tron", "mie-graine", "mie-tron", "lot-de-trois", "pain-perdu", "mie-graine"]
+      ],
+      [
+        ["marge-arriere", "grumeau"],
+        ["marge-arriere", "grumeau", "mie-graine", "promo-flash"],
+        ["marge-arriere", "grumeau", "mie-graine", "promo-flash", "promo-flash", "croque-monsieur"],
+        ["marge-arriere", "grumeau", "mie-graine", "promo-flash", "promo-flash", "croque-monsieur", "mie-graine"]
+      ]
     ]
   },
 
@@ -269,7 +289,9 @@
           "> Quelque chose qui a des ailes.",
           ">! Un Grumeau. | Un Grumeau, ça bouche les trous. C'est même son seul talent. | Je regarde mieux.",
           "Des ailes ! Et la poudre va vers la Chambre à Lever ! J'y cours ! (Il part du mauvais côté. Il revient. Il repart, encore plus vite, du mauvais côté.)",
-          "> C'est par là ! … Bon. J'y vais."
+          "> C'est par là !",
+          "Oh. Alors vas-y pour moi ! Et prends mes sabots de rechange : ils collent. Moi, ça me ralentit. Toi, ça t'évitera de t'envoler !",
+          "> (Enfiler les sabots. Chplok.) {donner sabots-collants}"
         ]
       },
       {
@@ -289,7 +311,9 @@
           "Un petit de la Proxi-Mite. Depuis que les prix ont cassé, elle ouvre partout : la manche, le col, l'ourlet. Surtout la poche.",
           "> Comment entre-t-on dans la Penderie ?",
           "Avec une clé antimite. Nath Phtaline en fabrique, là-haut, au pied de l'armoire. Il lui faut trois Graines de tournis et une Moustache au gruyère. Ne lui demande pas pourquoi : elle répondrait. Fort.",
-          "> (Dire merci avec les sourcils.)"
+          "> (Dire merci avec les sourcils.)",
+          "(Il défait son cordon sans un bruit, et te le tend.) Serre bien ton tablier. Un tablier qui flotte, pour une mite, c'est un menu.",
+          "> (Faire un double nœud, tout doucement.) {donner cordon-presque-bleu}"
         ]
       },
       {
@@ -300,7 +324,9 @@
           "DES GRAINES ! UNE MOUSTACHE ! C'est trop gentil, IL NE FALLAIT PAS ! … Enfin, si. Il fallait.",
           "> (Retenir sa respiration.)",
           "(Elle écrase, elle roule, elle souffle dessus. Tes yeux pleurent tout seuls.) Et voilà ! Elle ouvre la grande armoire, et elle débouche le nez !",
-          "> (Prendre la clé du bout des doigts.) {donner cle-antimite}",
+          "> (Prendre la clé du bout des doigts. Une bague vient avec.) {donner cle-antimite ; donner bague-qui-colle-aux-doigts}",
+          "MA BAGUE ! Elle me colle aux doigts depuis MARDI ! Garde-la, garde-la, SURTOUT ! C'est trop gentil !",
+          "> (Essayer de l'enlever. Renoncer.)",
           "Dedans, cherche les portes ouvertes ! La Proxi-Mite ne supporte pas la lumière ! Dans le noir, par contre, c'est elle qui te grignote !",
           "> (Faire oui de la tête, sans ouvrir la bouche.)"
         ]
@@ -319,9 +345,10 @@
       "> (Reculer d'un pas.)",
       "Quand tu auras le niveau 12, descends au Moule, et prends la Grande Pelle jusqu'à Grand-Étal. Ton apprenti y est déjà : il l'a prise pour un raccourci.",
       "> (Regarder en bas, un long moment.)",
-      "Allez, choisis quelque chose. On ne part pas les mains vides. Ni la tête, ni les pieds.",
+      "Allez, choisis quelque chose. On ne part pas les mains vides. Ni la tête.",
       "> Merci, cheffe."
-    ]
+    ],
+    "gagne": { "choix": ["toque-farineuse", "tablier-tache", "medaille-en-pate-a-sel"] }
   },
 
   "secondaires": [

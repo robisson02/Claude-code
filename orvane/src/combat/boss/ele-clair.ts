@@ -26,11 +26,13 @@ const PLANCHER = [0.75, 0.65, 0] as const;
 const COUP = { protege: 0.5, sature: 0.5, courtCircuit: 2, soin: 0.5 };
 const FOUDRE = { chaque: 3, puissance: 1.3, combien: [1, 1, 2, 2] as const };
 /** Pas du dragon vers une étincelle, de 1 à 4 artisans ; manches avant de la recracher. */
-const COURSE = { pas: [4, 6, 8, 10] as const, digere: 2 };
+const COURSE = { pas: [4, 5, 7, 8] as const, digere: 2 };
+/** À combien de cases du foyer tombent les étincelles, de 1 à 4 artisans : au plus près, au plus loin. Seul, on fait les trois voyages à pied. */
+const CHUTE = { pres: [3, 3, 4, 4] as const, loin: [4, 5, 6, 6] as const };
 /** Manches entre deux ruées ; % de Victuailles repris quand il se rebranche. */
 const RUEE = { chaque: 3, reprend: 8 };
-/** Ses Victuailles, de 1 à 4 artisans : une brigade frappe tout le temps la même cible, et ce combat-là doit durer. */
-const CARRURE = [1, 1.15, 1.5, 1.8] as const;
+/** Ses Victuailles, de 1 à 4 artisans, en plus de l'adaptation commune : relais et étincelles prennent déjà leur temps, le tout doit tenir en une vingtaine de manches. */
+const CARRURE = [1, 0.8, 0.9, 1] as const;
 const NEON = '#BFD7FF', OR = '#FFCF3A', BRAISE = '#F0742A';
 
 interface Memoire {
@@ -176,9 +178,9 @@ function semer(ctx: ContexteBoss, ou: Case): boolean {
   return true;
 }
 function clairieres(ctx: ContexteBoss): Case[] {
-  const m = memoire(ctx), b = ctx.boss.case!, pas = marche(ctx, m.foyer), prises = [...artisans(ctx).map(a => a.case!), ...m.auSol.map(id => debout(ctx, id)?.case).filter(c => !!c)];
-  const ok = (rayon: number, ecart: number) => autour(ctx, m.foyer, rayon, c => ctx.libre(c) && pas(c) < Infinity && distance(c, m.foyer) >= 4 && prises.every(p => distance(p, c) >= 2) && distance(b, c) >= ecart);
-  const bonnes = ok(6, 5);
+  const m = memoire(ctx), b = ctx.boss.case!, pas = marche(ctx, m.foyer), pres = parBrigade(ctx, CHUTE.pres), prises = [...artisans(ctx).map(a => a.case!), ...m.auSol.map(id => debout(ctx, id)?.case).filter(c => !!c)];
+  const ok = (rayon: number, ecart: number) => autour(ctx, m.foyer, rayon, c => ctx.libre(c) && pas(c) < Infinity && distance(c, m.foyer) >= pres && prises.every(p => distance(p, c) >= 2) && distance(b, c) >= ecart);
+  const bonnes = ok(parBrigade(ctx, CHUTE.loin), 5);
   return ctx.alea.melange(bonnes.length >= TROIS ? bonnes : ok(9, 2));
 }
 function lacherLEclair(ctx: ContexteBoss): void {

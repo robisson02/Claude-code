@@ -12486,6 +12486,57 @@
     ]
   },
   {
+    "id": "remi-zaneuf.dialogue",
+    "entrees": [{ "noeud": "libere", "condition": { "type": "zone-liberee", "zone": "grand-etal" } }, { "noeud": "accueil" }],
+    "noeuds": [
+      {
+        "id": "bavardage-1",
+        "texte": "De Camelot ! Le château a fermé. Tout devait disparaître, même la Table. (Il baisse la voix.) Une table ronde, ça ne rentre dans aucun coin.",
+        "reponses": [{ "texte": "Et les chevaliers ?", "vers": "bavardage-1-2" }]
+      },
+      {
+        "id": "bavardage-1-2",
+        "texte": "Reconvertis. Il y en a un qui monte des meubles. À cheval.",
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Lui rendre son rivet.)" }]
+      },
+      {
+        "id": "bavardage-2",
+        "texte": "(Il cogne la cotte. « Clong ! » Il est content. Un rivet tombe. Il met le pied dessus.) Quand on débute, c'est du solide.",
+        "reponses": [{ "texte": "Autre chose…", "vers": "suite" }, { "texte": "(Lui rendre son rivet.)" }]
+      },
+      {
+        "id": "suite",
+        "texte": "J'écoute.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "grand-etal.chez-remi-zaneuf" }] },
+          { "texte": "Elle vient d'où, ton armure ?", "vers": "bavardage-1" },
+          { "texte": "C'est solide ?", "vers": "bavardage-2" },
+          { "texte": "(Lui rendre son rivet.)" }
+        ]
+      },
+      {
+        "id": "libere",
+        "texte": "Plus de Moineau, plus de prix cassés ! (Il ramasse un rivet.) Chez moi, il n'y a que les armures.",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "grand-etal.chez-remi-zaneuf" }] },
+          { "texte": "Elle vient d'où, ton armure ?", "vers": "bavardage-1" },
+          { "texte": "C'est solide ?", "vers": "bavardage-2" },
+          { "texte": "(Lui rendre son rivet.)" }
+        ]
+      },
+      {
+        "id": "accueil",
+        "texte": "Elle est belle, mon armure, elle est belle ! (Il cogne son heaume. Ça sonne comme une poêle. C'en est une.) Du chevalier d'occasion, presque pas cabossé !",
+        "reponses": [
+          { "texte": "Montre-moi ton étal.", "actions": [{ "type": "boutique", "boutique": "grand-etal.chez-remi-zaneuf" }] },
+          { "texte": "Elle vient d'où, ton armure ?", "vers": "bavardage-1" },
+          { "texte": "C'est solide ?", "vers": "bavardage-2" },
+          { "texte": "(Lui rendre son rivet.)" }
+        ]
+      }
+    ]
+  },
+  {
     "id": "coq-au-vent.dialogue",
     "entrees": [{ "noeud": "accueil" }],
     "noeuds": [

@@ -10,8 +10,8 @@
 //
 //   --classe merlanceur    une seule classe (sinon les huit, à tour de rôle)
 //   --niveau 36            le niveau des artisans (sinon celui du groupe)
-//   --equipement reference | vrai | courant | aucun     huit pièces faites pour lui (la courbe EQUIPEMENT), le meilleur des objets écrits, les pièces
-//                          ordinaires d'environ un pays plus tôt, ou la tenue de départ
+//   --equipement reference | vrai | courant | histoire | achats | aucun     huit pièces faites pour lui (la courbe EQUIPEMENT), le meilleur des objets écrits, les
+//                          pièces ordinaires d'environ un pays plus tôt, ce que l'histoire a offert et rien d'autre, la même chose avec ce qui se vend, ou la tenue de départ
 //   --force 0.8 | 0.7/0.9  le boss avec ses Victuailles et ses coups multipliés, pour chercher le bon réglage avant de l'écrire dans sa fiche
 //   --combats 48           par mesure ; --graine essai : une autre série ; --json
 //

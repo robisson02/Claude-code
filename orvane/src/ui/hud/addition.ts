@@ -116,13 +116,16 @@ export function addition(r: ResultatFinDeCombat, etat: EtatCombat): Promise<void
   annoncesDites(['niveau', 'succes']);
   const parts = jeu.compte.artisans.flatMap(a => (r.parArtisan[a.id] ? [[a, r.parArtisan[a.id]!] as const] : [])), somme = (k: 'xp' | 'ble') => parts.reduce((s, [, p]) => s + p[k], 0);
   const faible = r.victoire ? null : pointFaible(etat), abandon = !!etat.resultat?.abandon, tampon = r.victoire ? 'Victoire' : 'Service raté';
+  // Les points oubliés, la tenue trop légère : on ne le dit qu'après une vraie défaite, et une chose à la fois
+  const habits = r.victoire || abandon ? null : parts.flatMap(([a]) => { const t = systeme.conseilDeTenue(a); return t ? [fr(`Un conseil${parts.length > 1 ? ` pour ${a.nom}` : ''} : ${t}`)] : []; })[0];
   const suite = bouton('Continuer', { genre: 'principal', large: true, cle: 'continuer', clic: () => ouverte?.() });
   const relire = journal().manches.length ? h('p.ticket__journal', null, bouton('Relire le combat', { petit: true, icone: 'menu-messages', cle: 'journal', clic: () => void ouvrirPanneau('journal') })) : null;
   const papier = h('div.ticket__papier', { tabindex: '-1' },
     h('header.ticket__tete', null, h('img.ticket__epis', { src: './ressources/ui/epis.webp', alt: '' }), h('h2', { id: 'addition-titre' }, 'L’addition'), h('p', null, fr(resumeCombat(etat, r.victoire)))),
     h('strong.tampon', { data: { long: tampon.length > 9 ? 'oui' : null } }, h('span', null, tampon)),
     r.victoire ? null : h('p.ticket__consolation', null, abandon ? 'Tu as rendu ton tablier : pas d’addition cette fois.' : 'Rien n’est perdu : tu gardes tout ce que tu avais. Reprends des forces, et reviens.',
-      faible ? h('span.ticket__conseil', null, iconeElement(faible.element, 26), h('span', null, fr('Un conseil : '), h('span', { style: 'white-space:nowrap' }, faible.nom), ' craint ', h('strong', null, CRAINTES[faible.element]), '.')) : null),
+      faible ? h('span.ticket__conseil', null, iconeElement(faible.element, 26), h('span', null, fr('Un conseil : '), h('span', { style: 'white-space:nowrap' }, faible.nom), ' craint ', h('strong', null, CRAINTES[faible.element]), '.')) : null,
+      habits ? h('span.ticket__conseil', null, iconeUi('menu-artisan', 26), h('span', null, habits)) : null),
     r.victoire ? null : relire,
     r.zoneLiberee && D.existe('zone', r.zoneLiberee) ? h('div.ticket__fete', null, h('img', { src: './ressources/ui/sceau.webp', alt: '' }), h('span', null, h('small', null, 'Zone libérée'), h('strong', null, fr(D.zone(r.zoneLiberee).nom)))) : null,
     ligneCommande(etat), lignePrime(r, parts.length === 1),

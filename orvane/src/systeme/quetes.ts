@@ -9,6 +9,7 @@ import { panopliesPortees, pieces } from './caracteristiques';
 import { COMMANDES } from '../combat/constantes';
 import { evaluer, expliquer, nomZone } from './conditions';
 import { AVANCE_QUETE } from './constantes';
+import { enfilerSiLibre } from './equipement';
 import { recevoir, signalerPour } from './evenements';
 import { attendDeLAide } from './implantation';
 import { nomMetier } from './metiers';
@@ -346,7 +347,13 @@ export function marqueurPnj(compte: Compte, artisan: Artisan, pnj: string): 'a-r
   return attendu || attendDeLAide(compte, pnj) ? 'etape' : quetesProposees(compte, artisan, pnj).length ? 'a-prendre' : null;
 }
 
-export interface Gains { xp: number; ble: number; objets: InstanceObjet[]; niveaux: number; sorts: SortDef[]; titre?: string; feve?: string }
+/** Ce qu'on nous tend va droit à sa place, si elle est vide. Quand une étape en cours demande justement de le porter, c'est au joueur de le faire. Renvoie ce qui est porté. */
+export function enfilerLesCadeaux(artisan: Artisan, recus: readonly InstanceObjet[]): InstanceObjet[] {
+  const demande = (o: InstanceObjet) => Object.keys(artisan.quetes).some(id => enCours(artisan, id)?.etape.objectifs.some(x => x.type === 'equiper' && (x.objet ? x.objet === o.ref : !!x.panoplie && x.panoplie === objet(o.ref).equipement?.panoplie)));
+  return recus.filter(o => !demande(o) && enfilerSiLibre(artisan, o));
+}
+
+export interface Gains { xp: number; ble: number; objets: InstanceObjet[]; niveaux: number; sorts: SortDef[]; titre?: string; feve?: string; /** Parmi les objets, ceux déjà portés. */ portes?: InstanceObjet[] }
 /** Donne la récompense, une seule fois. `choix` : l'objet choisi, quand la quête en propose plusieurs. */
 export function terminerQuete(compte: Compte, artisan: Artisan, id: string, choix?: string): Resultat & { gains?: Gains } {
   const x = enCours(artisan, id), etat = artisan.quetes[id]?.etat;
@@ -373,6 +380,8 @@ export function terminerQuete(compte: Compte, artisan: Artisan, id: string, choi
     const xp = gagnerXp(compte, artisan, gains.xp);
     gains.niveaux = xp.niveaux;
     gains.sorts = xp.sorts;
+    // Après l'expérience : le niveau gagné peut être celui qu'il fallait
+    gains.portes = enfilerLesCadeaux(artisan, gains.objets);
     signalerPour(compte, [artisan], { type: 'compteur', compteur: 'quetes-faites', n: 1 });
     signalerPour(compte, [artisan], { type: 'compteur', compteur: `quetes-faites:${x.q.type}`, n: 1 });
     return { ok: true, gains };

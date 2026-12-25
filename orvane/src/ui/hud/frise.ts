@@ -5,19 +5,20 @@ import type { ApparenceArtisan } from '../../types/etat';
 import { heureDePointe } from '../../combat/constantes';
 import type { Combattant, EtatCombat } from '../../combat/types';
 import { h, mouvementReduit } from '../dom';
-import { portraitArtisan, portraitExiste, portraitMonstre } from '../../rendu/icones';
+import { decorPeint, iconeDecor, portraitArtisan, portraitExiste, portraitMonstre } from '../../rendu/icones';
 import { dessinRenfort } from '../../rendu/monstres';
 import { jeu } from '../../noyau/jeu';
 import { partie, poserAttribut, poserStyle, poserTexte } from './outils';
 
 const ORDINAIRE: ApparenceArtisan = { sexe: 'h', peau: '#E3BC94', cheveux: '#6B4A2E', yeux: '#4A3222', tenue: ['#F4EBDD', '#FFFDF8', '#FFFFFF'] };
-/** Le portrait d'un combattant, ou sa première lettre quand personne ne l'a dessiné (Commis, Ustensiles). */
+/** Le portrait d'un combattant ; un Ustensile montre l'objet qu'on voit au sol. Sans dessin du tout, sa première lettre. */
 export function portraitDe(c: Combattant, taille: number): HTMLElement {
   const a = jeu.charge && c.genre === 'artisan' ? jeu.compte.artisans.find(x => x.id === c.id) : undefined;
   // Au Concours, les adversaires sont des artisans aussi : « artisan.<classe> ».
   const classe = a?.classe ?? c.classe ?? CLASSES.find(x => c.dessin === `artisan.${x}`);
   if (classe) return portraitArtisan(a ?? { classe, apparence: ORDINAIRE }, taille);
-  const id = [c.dessin, c.monstre, ...(c.genre === 'commis' || c.genre === 'ustensile' ? [dessinRenfort(c.nom, c.dessin)] : [])].find(x => x && portraitExiste(x));
+  const renfort = c.genre === 'commis' || c.genre === 'ustensile' ? dessinRenfort(c.nom, c.dessin) : null, id = [c.dessin, c.monstre, renfort].find(x => x && portraitExiste(x));
+  if (!id && renfort && decorPeint(renfort)) return iconeDecor(renfort, taille);
   return id ? portraitMonstre(id, taille) : h('span.portrait-lettre', { 'aria-hidden': 'true', style: { width: `${taille}px`, height: `${taille}px`, 'font-size': `${taille * .5}px` } }, c.nom.charAt(0));
 }
 /** Le plus de Victuailles qu'il puisse encore avoir. */

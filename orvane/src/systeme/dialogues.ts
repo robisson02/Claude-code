@@ -13,7 +13,7 @@ import { bleRecu, gagnerXp, xpRecue } from './niveaux';
 import { compter, consommer, creerObjets, objet } from './objets';
 import { entier, enumerer, quantite } from './outils';
 import {
-  aRendre, accepterQuete, allerAEtape, bientotFinie, defQuete, empechementQuete, enCours, parImportance, pnjDeFin, quetesARendre, quetesProposees, remettre, repereEtape, terminerQuete,
+  aRendre, accepterQuete, allerAEtape, bientotFinie, defQuete, empechementQuete, enCours, enfilerLesCadeaux, parImportance, pnjDeFin, quetesARendre, quetesProposees, remettre, repereEtape, terminerQuete,
   validerEtape, type Gains
 } from './quetes';
 import { changement, grouper } from './signaux';
@@ -214,6 +214,8 @@ function remettreDon(compte: Compte, artisan: Artisan, a: Don, repere: string): 
   if (cle) compte.compteurs[cle] = 1;
   return recevoir(compte, artisan, creerObjets(a.objet, a.n));
 }
+/** La suite de « Tu reçois… », pour une pièce qui trouve sa place vide. */
+const aussitot = (portes: readonly InstanceObjet[] | undefined): string => (portes?.length ? ' Aussitôt dit, aussitôt porté !' : '');
 const texteGains = (g: Gains): string => enumerer([...(g.xp ? [`${nombre(g.xp)} XP`] : []), ...(g.ble ? [`${nombre(g.ble)} Blé`] : []), ...g.objets.map(o => lot({ objet: o.ref, n: o.n })), ...(g.titre ? [`le titre « ${g.titre} »`] : [])]);
 
 /**
@@ -258,7 +260,7 @@ export function executer(compte: Compte, artisan: Artisan, actions: readonly Act
           if (!r.ok) { effets.push(a); break; }
           textes.push(`Quête terminée : « ${defQuete(a.quete)!.nom} »`);
           const g = texteGains(r.gains!);
-          if (g) textes.push(`Tu reçois ${g}.`);
+          if (g) textes.push(`Tu reçois ${g}.${aussitot(r.gains!.portes)}`);
           // S'il y a le choix, la conversation le demande ensuite pour chaque équipier (demanderLeChoix).
           if (!auChoix(a.quete)) for (const x of equipiers(compte, artisan)) if (terminerQuete(compte, x, a.quete).ok) concernes.add(x);
           repere ||= repereEtape(a.quete, '');
@@ -267,8 +269,8 @@ export function executer(compte: Compte, artisan: Artisan, actions: readonly Act
         case 'etape': allerAEtape(compte, artisan, a.quete, a.etape); break;
         case 'donner': {
           const recus = remettreDon(compte, artisan, a, repere);
-          if (recus?.length) textes.push(`Tu reçois ${lot(a)}.`); else if (!recus) textes.push(`Tu as déjà reçu ${lot(a)}.`);
-          for (const x of concernes) remettreDon(compte, x, a, repere);
+          if (recus?.length) textes.push(`Tu reçois ${lot(a)}.${aussitot(enfilerLesCadeaux(artisan, recus))}`); else if (!recus) textes.push(`Tu as déjà reçu ${lot(a)}.`);
+          for (const x of concernes) enfilerLesCadeaux(x, remettreDon(compte, x, a, repere) ?? []);
           break;
         }
         case 'prendre':

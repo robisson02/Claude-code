@@ -1,6 +1,7 @@
 // L'équipement porté : conditions, changement de pièce, panoplies, choix automatique.
 import { CONST } from '../combat/constantes';
 import { D } from '../donnees';
+import { nombre } from '../noyau/textes';
 import { ELEMENTS, type ClasseId, type Element } from '../types/commun';
 import type { Resultat } from '../types/api';
 import type { CaracObjet, ObjetDef } from '../types/contenu';
@@ -11,7 +12,7 @@ import { signalerPour } from './evenements';
 import { additionner, defObjet, objet, poids, ranger, sortir, statsObjet, type Stats } from './objets';
 import { borner, compteDe, entrees, enumerer, refus } from './outils';
 import { gainDesPieces } from './conseil';
-import { elementsConseilles } from './points';
+import { elementsConseilles, pointsRestants } from './points';
 import { annoncer, changement, grouper } from './signaux';
 
 const NOMS_CLASSES: Record<ClasseId, string> = {
@@ -137,6 +138,42 @@ export function equiper(artisan: Artisan, uid: string, emplacement?: Emplacement
     return { ok: true };
   });
 }
+
+/** Met cette pièce du sac à sa place, seulement si la place est vide et que rien ne l'empêche. */
+export function enfilerSiLibre(artisan: Artisan, o: InstanceObjet): boolean {
+  const place = placesPour(defObjet(o.ref)).find(p => !artisan.equipement[p]);
+  return !!place && equiper(artisan, o.uid, place).ok;
+}
+
+/** Les places qu'on oublie de remplir, et comment on le dit. */
+const NUES: readonly (readonly [Emplacement, string])[] = [['toque', 'rien sur la tête'], ['tablier', 'rien sur le ventre'], ['medaille', 'rien autour du cou'], ['ceinture', 'rien à la ceinture'], ['sabots', 'rien aux pieds'], ['bague1', 'rien aux doigts']];
+/** Après une défaite : ce qui manque à cet artisan pour mieux tenir, à la suite de « Un conseil : » ; null si sa tenue n'y est pour rien. */
+export function conseilDeTenue(artisan: Artisan): string | null {
+  const points = pointsRestants(artisan), nues = NUES.filter(([p]) => !artisan.equipement[p]);
+  if (points >= CONST.CAPITAL_PAR_NIVEAU) return `${nombre(points)} points attendent d'être placés.`;
+  if (nues.some(([p]) => artisan.sac.some(o => placesPour(defObjet(o.ref)).includes(p) && !empechement(artisan, o, artisan.equipement)))) return 'il reste une place vide dans la tenue, et le sac a de quoi la remplir.';
+  // Le Comptoir ne se consulte qu'une fois Grand-Étal connu.
+  const ou = compteDe(artisan)?.monde.cartesVues.some(k => k.startsWith('grand-etal.')) ? 'L\'Établi, les marchands et le Comptoir ont' : 'L\'Établi et les marchands ont';
+  if (nues.length > 1) return `${nues.slice(0, 3).map(n => n[1]).join(', ')} ? ${ou} ce qu'il faut.`;
+  const age = moyenne(NUES.flatMap(([p]) => { const o = artisan.equipement[p]; return o ? [objet(o.ref).niveau] : []; }));
+  return artisan.niveau >= VIEILLE.des && age < artisan.niveau * VIEILLE.part ? `la tenue en est restée au niveau ${Math.round(age)}. ${ou} mieux.` : null;
+}
+const moyenne = (l: readonly number[]): number => (l.length ? l.reduce((s, n) => s + n, 0) / l.length : 0);
+/** Une tenue a vieilli quand ses pièces sont, en moyenne, sous cette part du niveau de l'artisan ; on ne le dit pas avant ce niveau. */
+const VIEILLE = { des: 15, part: 0.55 };
+
+/** Les pièces de cet étal qu'on peut payer et porter tout de suite, et qui rendraient la tenue plus forte (au jet moyen). Chacune se paie seule : après un achat, on recompte. */
+export function bonsAchats(artisan: Artisan, articles: readonly { def: ObjetDef; prix: number }[], avoir: number): ReadonlySet<string> {
+  // Ce qu'on a déjà ne se rachète pas pour l'espoir d'un meilleur jet.
+  const deja = new Set([...pieces(artisan.equipement).map(([, o]) => o), ...artisan.sac].map(o => o.ref));
+  const l = articles.filter(x => x.prix <= avoir && !deja.has(x.def.id) && x.def.niveau > artisan.niveau - TROP_VIEUX && !empechementFixe(artisan, x.def));
+  if (!l.length) return new Set();
+  // Un exemplaire sans jet compte à la moyenne.
+  const achats = new Map(l.map(x => [`etal/${x.def.id}`, x.def.id])), essai: Artisan = { ...artisan, sac: [...artisan.sac, ...[...achats].map(([uid, ref]) => ({ uid, ref, n: 1 }))] };
+  return new Set(meilleurEquipement(essai).flatMap(x => achats.get(x.uid) ?? []));
+}
+/** À tant de niveaux de retard, une pièce ne vaut plus la peine d'être regardée. */
+const TROP_VIEUX = 45;
 
 export function desequiper(artisan: Artisan, emplacement: Emplacement): Resultat {
   const inst = artisan.equipement[emplacement];

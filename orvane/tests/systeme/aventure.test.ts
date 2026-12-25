@@ -115,7 +115,8 @@ describe('quêtes', () => {
     expect(a.ble).toBe(50);
     expect(a.xp).toBe(100);
     expect(systeme.compter(a, 'farine')).toBe(5);
-    expect([systeme.compter(a, 'sabots-paille'), systeme.compter(a, 'toque-paille')]).toEqual([1, 0]);
+    // Rien aux pieds : la récompense s'y met toute seule
+    expect([a.equipement.sabots?.ref, systeme.compter(a, 'sabots-paille'), systeme.compter(a, 'toque-paille')]).toEqual(['sabots-paille', 0, 0]);
     expect(systeme.titres(compte, a)).toEqual(['Ami du fournil']);
     // L'interface fait un bruit à chaque pas : prise, trois étapes remplies, finie.
     expect(entendu['quete:pas']!.map(q => q.pas)).toEqual(['prise', 'etape', 'etape', 'etape', 'finie']);
@@ -206,7 +207,8 @@ describe('dialogues', () => {
     const fin = repondre(d, choix, /toque/);
     expect(fin.refuse).toBe(false);
     expect(fin.effets).toEqual([{ type: 'fin' }]);
-    expect(systeme.compter(a, 'toque-paille')).toBe(1);
+    expect(fin.textes.map(clair).join(' ')).toContain('Aussitôt dit, aussitôt porté !');
+    expect([a.equipement.toque?.ref, systeme.compter(a, 'toque-paille')]).toEqual(['toque-paille', 0]);
     expect(a.ble).toBe(50);
     expect(repondre(d, choix, /sabots/).refuse, 'double validation').toBe(true);
     expect(systeme.compter(a, 'sabots-paille')).toBe(0);

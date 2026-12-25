@@ -20,7 +20,14 @@
       {
         "id": "dit-3",
         "texte": "Des ailes ! Et la poudre va vers la Chambre à Lever ! J'y cours ! (Il part du mauvais côté. Il revient. Il repart, encore plus vite, du mauvais côté.)",
-        "reponses": [{ "texte": "C'est par là ! … Bon. J'y vais." }]
+        "reponses": [{ "texte": "C'est par là !", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
+        "texte": "Oh. Alors vas-y pour moi ! Et prends mes sabots de rechange : ils collent. Moi, ça me ralentit. Toi, ça t'évitera de t'envoler !",
+        "reponses": [
+          { "texte": "(Enfiler les sabots. Chplok.)", "actions": [{ "type": "donner", "objet": "sabots-collants", "n": 1 }] }
+        ]
       },
       {
         "id": "dit-2-non-1",
@@ -61,7 +68,17 @@
       {
         "id": "dit-5",
         "texte": "Avec une clé antimite. Nath Phtaline en fabrique, là-haut, au pied de l'armoire. Il lui faut trois Graines de tournis et une Moustache au gruyère. Ne lui demande pas pourquoi : elle répondrait. Fort.",
-        "reponses": [{ "texte": "(Dire merci avec les sourcils.)" }]
+        "reponses": [{ "texte": "(Dire merci avec les sourcils.)", "vers": "dit-6" }]
+      },
+      {
+        "id": "dit-6",
+        "texte": "(Il défait son cordon sans un bruit, et te le tend.) Serre bien ton tablier. Un tablier qui flotte, pour une mite, c'est un menu.",
+        "reponses": [
+          {
+            "texte": "(Faire un double nœud, tout doucement.)",
+            "actions": [{ "type": "donner", "objet": "cordon-presque-bleu", "n": 1 }]
+          }
+        ]
       }
     ]
   },
@@ -91,14 +108,22 @@
         "texte": "(Elle écrase, elle roule, elle souffle dessus. Tes yeux pleurent tout seuls.) Et voilà ! Elle ouvre la grande armoire, et elle débouche le nez !",
         "reponses": [
           {
-            "texte": "(Prendre la clé du bout des doigts.)",
-            "actions": [{ "type": "donner", "objet": "cle-antimite", "n": 1 }],
+            "texte": "(Prendre la clé du bout des doigts. Une bague vient avec.)",
+            "actions": [
+              { "type": "donner", "objet": "cle-antimite", "n": 1 },
+              { "type": "donner", "objet": "bague-qui-colle-aux-doigts", "n": 1 }
+            ],
             "vers": "dit-3"
           }
         ]
       },
       {
         "id": "dit-3",
+        "texte": "MA BAGUE ! Elle me colle aux doigts depuis MARDI ! Garde-la, garde-la, SURTOUT ! C'est trop gentil !",
+        "reponses": [{ "texte": "(Essayer de l'enlever. Renoncer.)", "vers": "dit-4" }]
+      },
+      {
+        "id": "dit-4",
         "texte": "Dedans, cherche les portes ouvertes ! La Proxi-Mite ne supporte pas la lumière ! Dans le noir, par contre, c'est elle qui te grignote !",
         "reponses": [{ "texte": "(Faire oui de la tête, sans ouvrir la bouche.)" }]
       },
@@ -138,7 +163,7 @@
       },
       {
         "id": "dit-5",
-        "texte": "Allez, choisis quelque chose. On ne part pas les mains vides. Ni la tête, ni les pieds.",
+        "texte": "Allez, choisis quelque chose. On ne part pas les mains vides. Ni la tête.",
         "reponses": [{ "texte": "Merci, cheffe.", "actions": [{ "type": "terminer-quete", "quete": "rendre-son-tablier" }] }]
       }
     ]

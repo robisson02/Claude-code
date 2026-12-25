@@ -193,6 +193,27 @@
     "dialogue": "rose-marin.dialogue"
   },
   {
+    "id": "remi-zaneuf",
+    "nom": "Rémi Zaneuf",
+    "titre": "camelot, de Camelot",
+    "carte": "grand-etal.halles",
+    "dessin": {
+      "classe": "fromagicien",
+      "sexe": "h",
+      "peau": "#F3D3B3",
+      "cheveux": "#8C8780",
+      "tenue": [
+        { "forme": "casque", "couleurs": ["#2F6B57", "#D8B45A"] },
+        { "forme": "plastron", "couleurs": ["#2F6B57", "#D8B45A"], "motif": "losanges" },
+        { "forme": "ceinture", "couleurs": ["#2F6B57", "#D8B45A"], "ornement": "medaillon" },
+        { "forme": "bottes", "couleurs": ["#2F6B57", "#D8B45A"] }
+      ]
+    },
+    "role": "marchand",
+    "boutique": "grand-etal.chez-remi-zaneuf",
+    "dialogue": "remi-zaneuf.dialogue"
+  },
+  {
     "id": "coq-au-vent",
     "nom": "Le Coq-au-Vent",
     "titre": "girouette, à pied",

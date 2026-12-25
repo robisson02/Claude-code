@@ -144,6 +144,18 @@
       ],
       "adieu": "(Se frotter la joue.)"
     },
+    "remi-zaneuf": {
+      "nom": "Rémi Zaneuf", "titre": "camelot, de Camelot", "carte": "halles", "dessin": "fromagicien h", "role": "marchand",
+      "tenue": ["casque #2F6B57 #D8B45A", "plastron losanges #2F6B57 #D8B45A", "ceinture medaillon #2F6B57 #D8B45A", "bottes #2F6B57 #D8B45A"],
+      "vend": ["heaume-lette", "cotte-de-filet-a-provisions", "medaille-de-la-tarte-ronde", "bague-de-merlan-l-enchanteur", "fourreau-d-excali-beurre", "sabots-de-lance-lots"],
+      "accueil": "Elle est belle, mon armure, elle est belle ! (Il cogne son heaume. Ça sonne comme une poêle. C'en est une.) Du chevalier d'occasion, presque pas cabossé !",
+      "libere": "Plus de Moineau, plus de prix cassés ! (Il ramasse un rivet.) Chez moi, il n'y a que les armures.",
+      "bavardages": [
+        ["Elle vient d'où, ton armure ?", ["De Camelot ! Le château a fermé. Tout devait disparaître, même la Table. (Il baisse la voix.) Une table ronde, ça ne rentre dans aucun coin.", "> Et les chevaliers ?", "Reconvertis. Il y en a un qui monte des meubles. À cheval."]],
+        ["C'est solide ?", "(Il cogne la cotte. « Clong ! » Il est content. Un rivet tombe. Il met le pied dessus.) Quand on débute, c'est du solide."]
+      ],
+      "adieu": "(Lui rendre son rivet.)"
+    },
     "coq-au-vent": {
       "nom": "Le Coq-au-Vent", "titre": "girouette, à pied", "carte": "descente", "dessin": "coq-au-vent", "quand": "non liberee ou quete chapitre encours e4",
       "accueil": "COCORICO ! (Il grince. Il regarde le soleil, puis une cave, puis tes sabots.) … Il est l'heure. Je ne sais plus de quoi.",

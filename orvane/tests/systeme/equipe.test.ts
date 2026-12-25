@@ -158,7 +158,8 @@ describe('à deux', () => {
     const { compte, A } = duo(), q = D.quete('ne-sous-une-bonne-feuille'), don = q.etapes.map(e => contenuCourant().dialogues.get(e.dialogue ?? '')).flatMap(d => d?.noeuds ?? []).flatMap(n => n.reponses).flatMap(r => r.actions ?? []).find(a => a.type === 'donner')!;
     A.niveau = 200;
     for (let i = 0; i < 3; i++) systeme.executer(compte, A, [{ type: 'valider-etape', quete: q.id, etape: q.etapes[0]!.id, pnj: 'x' } as unknown as ActionDialogue, don]);
-    expect(systeme.compter(A, don.objet)).toBe(1);
+    // La première va droit à sa place ; il n'y en a pas d'autre dans le sac
+    expect([A.equipement.monture?.ref ?? A.equipement.mascotte?.ref, systeme.compter(A, don.objet)]).toEqual([don.objet, 0]);
   });
   it('le Moineau-Prix du chapitre attend chaque artisan du compte, même si un autre l\'a déjà battu', () => {
     const { compte, B } = duo();
