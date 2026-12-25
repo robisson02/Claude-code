@@ -120,7 +120,8 @@ export interface EtatMonde {
   donjonsFinis: Record<string, { fois: number; meilleurDifficulte: number; defis: string[] }>;
   coffresOuverts: Record<string, number>;
   comptoir: { annonces: Annonce[]; cours: Record<string, number>; dernierPassage: number };
-  serviceSansFin: { meilleurEtage: number; enCours?: { etage: number; recettes: string[]; contraintes: string[] } };
+  /** `equipe` : qui a joué le dernier étage, pour le classement. */
+  serviceSansFin: { meilleurEtage: number; enCours?: { etage: number; recettes: string[]; contraintes: string[]; equipe?: { nom: string; classe: ClasseId; niveau: number }[] } };
   concours: { cote: number; victoires: number; defaites: number; serie: number };
   commandeDuJour: { jour: number; faite: boolean };
   moineau?: { progression: number; semaine: number };

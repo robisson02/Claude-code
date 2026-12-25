@@ -87,11 +87,12 @@ export function arreterService(compte: Compte): Resultat {
   cloturer(compte);
   return { ok: true };
 }
+const equipe = (compte: Compte): PassageService['artisans'] => brigade(compte).map(({ nom, classe, niveau }) => ({ nom, classe, niveau }));
 function cloturer(compte: Compte): void {
-  const s = service(compte), faits = (s.enCours?.etage ?? 1) - 1;
+  const s = service(compte), faits = (s.enCours?.etage ?? 1) - 1, artisans = s.enCours?.equipe ?? equipe(compte);
   delete s.enCours;
   if (faits > 0) {
-    const passage = { etage: faits, temps: compte.monde.temps, artisans: brigade(compte).map(({ nom, classe, niveau }) => ({ nom, classe, niveau })) };
+    const passage = { etage: faits, temps: compte.monde.temps, artisans };
     s.palmares = [...(s.palmares ?? []), passage].sort((a, b) => b.etage - a.etage || a.temps - b.temps).slice(0, SERVICE_SANS_FIN.palmares);
   }
   changement('service');
@@ -125,6 +126,8 @@ export function combatService(compte: Compte): { monstres: MonstreCombat[]; opti
   const connus = D.tout.donjons.filter(d => compte.monde.donjonsFinis[d.id]?.fois && D.existe('boss', d.boss)), d = en.etage % S.boss ? undefined : alea.choix(connus);
   const table = d ? { zone: d.zone, monstres: bossEtGardes(d, niveau, tous.length) } : clients(niveau, borner(Math.round(tous.length * (1 + S.nombre * plus)), 1, CONST.MONSTRES_MAX), alea);
   if (!table.monstres.length) return null;
+  // Le classement garde qui a joué, même si la brigade change avant qu'on s'arrête
+  en.equipe = equipe(compte);
   return {
     monstres: table.monstres,
     options: {

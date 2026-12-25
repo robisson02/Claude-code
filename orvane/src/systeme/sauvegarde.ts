@@ -224,6 +224,7 @@ function mondeSur({ compte, note }: Atelier, neuf: EtatMonde): void {
   if (typeof jour.faite !== 'boolean') jour.faite = false;
   if (m.moineau !== undefined && (!estObjet(m.moineau) || lisible(m.moineau.progression) === null || lisible(m.moineau.semaine) === null)) delete m.moineau;
 }
+const estEquipe = (l: unknown): boolean => Array.isArray(l) && l.every(a => estObjet(a) && typeof a.nom === 'string' && typeof a.classe === 'string' && lisible(a.niveau) !== null);
 /** Le Service sans fin : les mêmes règles peuvent revenir, une de chaque sorte par étage déjà fait. */
 function serviceSur(service: Brut, temps: number): void {
   const en = service.enCours;
@@ -232,6 +233,7 @@ function serviceSur(service: Brut, temps: number): void {
     if (!estObjet(en) || lisible(en.etage) === null) delete service.enCours;
     else {
       nombreSur(en, 'etage', 1, 1);
+      if (en.equipe !== undefined && (!estEquipe(en.equipe) || !(en.equipe as unknown[]).length)) delete en.equipe;
       const de = (cle: 'recettes' | 'contraintes', genre: string) => suite(en[cle]).filter(id => typeof id === 'string' && Object.hasOwn(MODIFICATEURS, id) && MODIFICATEURS[id]!.genre === genre);
       const recettes = de('recettes', 'recette'), contraintes = de('contraintes', 'contrainte'), n = Math.min(recettes.length, contraintes.length, (en.etage as number) - 1);
       for (const [cle, l] of [['recettes', recettes], ['contraintes', contraintes]] as const) if (!Array.isArray(en[cle]) || en[cle].length !== n) en[cle] = l.slice(0, n);
@@ -239,10 +241,10 @@ function serviceSur(service: Brut, temps: number): void {
   }
   if (service.palmares === undefined) return;
   const lus = suite(service.palmares), bons = lus.filter(p => {
-    if (!estObjet(p) || !lisible(p.etage) || !Array.isArray(p.artisans)) return false;
+    if (!estObjet(p) || !lisible(p.etage)) return false;
     nombreSur(p, 'etage', 1, 1);
     nombreSur(p, 'temps', temps, 0, temps, false);
-    return p.artisans.every(a => estObjet(a) && typeof a.nom === 'string' && typeof a.classe === 'string' && lisible(a.niveau) !== null);
+    return estEquipe(p.artisans);
   });
   if (!Array.isArray(service.palmares) || bons.length !== lus.length) service.palmares = bons;
 }

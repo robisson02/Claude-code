@@ -97,6 +97,14 @@ describe('Service sans fin', () => {
     expect(systeme.serviceSansFin(compte).palmares.map(p => p.etage)).toEqual([3, 1]);
     expect(compte.compteurs['service-etage'], 'le compteur garde le meilleur').toBe(3);
   });
+  it('le palmarès garde l\'équipe qui a joué, pas celle du moment où l\'on s\'arrête', () => {
+    ok(systeme.commencerService(compte));
+    finir(systeme.combatService(compte), true);
+    const niveau = compte.monde.serviceSansFin.enCours!.equipe![0]!.niveau, autre = creer(compte, { nom: 'Croûton', classe: 'merlanceur' });
+    systeme.definirBrigade(compte, [autre.id]);
+    ok(systeme.arreterService(compte));
+    expect(systeme.serviceSansFin(compte).palmares.at(-1)).toMatchObject({ etage: 1, artisans: [{ nom: 'Mie', classe: 'levainqueur', niveau }] });
+  });
   it('les règles s\'empilent et survivent à la sauvegarde ; abîmées, elles se réparent', () => {
     ok(systeme.commencerService(compte));
     monter(12);
