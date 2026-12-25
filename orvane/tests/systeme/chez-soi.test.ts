@@ -38,6 +38,15 @@ describe('l\'Arrière-boutique', () => {
     expect(systeme.entrerChezSoi(compte)).toMatchObject({ ok: false }); expect(estChezSoi(ana.position.carte)).toBe(false);
   });
 
+  it('garde sa clef quand celui qui l\'a gagnée rend son tablier', () => {
+    const { compte, ana, bo } = neuf(); expect(systeme.supprimerArtisan(compte, ana.id).ok).toBe(true);
+    expect(compte.artisans.some(a => a.quetes[CHEZ_SOI.quete])).toBe(false); expect(systeme.chezSoi(compte)).toEqual({ pays: CHEZ_SOI.pays, dedans: false });
+    expect(systeme.entrerChezSoi(compte).ok).toBe(true); expect(estChezSoi(bo.position.carte)).toBe(true);
+    // La clef se garde en refermant le jeu, et revient à qui y est déjà entré
+    const relu = systeme.chargerCompte(JSON.stringify(compte)).compte; systeme.sortirDeChezSoi(relu); expect(systeme.chezSoi(relu)).toBeTruthy();
+    delete relu.compteurs[CHEZ_SOI.clef]; expect(systeme.chezSoi(relu)).toBeTruthy(); delete relu.compteurs['chez-soi']; expect(systeme.chezSoi(relu)).toBeNull();
+  });
+
   it('rend la brigade à la case qu\'elle avait quittée, sans rien compter au passage', () => {
     const { compte, ana, bo, cy } = neuf(), avant = JSON.stringify([ana.position, bo.position]), vues = compte.monde.cartesVues.length, cartes = compte.compteurs['cartes-visitees'], loin = JSON.stringify(cy.position);
     expect(systeme.entrerChezSoi(compte).ok).toBe(true);

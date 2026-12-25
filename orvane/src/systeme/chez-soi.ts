@@ -19,9 +19,11 @@ const pays = (compte: Compte): string => { const p = compte.monde.chezSoi; retur
 /** On y est, la brigade entière. */
 export const estDedans = (compte: Compte): boolean => compte.artisans.length > 0 && estChezSoi(artisanActif(compte).position.carte);
 
-/** Ce qu'il y a à savoir de l'Arrière-boutique : null tant que personne du compte n'en a la clef. */
+/** Quelqu'un du compte a gagné la clef, même s'il a quitté la maison depuis. */
+const aLaClef = (compte: Compte): boolean => !!compte.compteurs[CHEZ_SOI.clef] || !!compte.compteurs['chez-soi'] || compte.artisans.some(a => a.quetes[CHEZ_SOI.quete]?.etat === 'faite');
+/** Ce qu'il y a à savoir de l'Arrière-boutique : null tant que personne du compte n'en a eu la clef. */
 export function chezSoi(compte: Compte): { pays: string; dedans: boolean } | null {
-  return compte.artisans.some(a => a.quetes[CHEZ_SOI.quete]?.etat === 'faite') || estDedans(compte) ? { pays: pays(compte), dedans: estDedans(compte) } : null;
+  return aLaClef(compte) || estDedans(compte) ? { pays: pays(compte), dedans: estDedans(compte) } : null;
 }
 
 /** La brigade pousse la porte. */

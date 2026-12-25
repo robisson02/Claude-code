@@ -5,7 +5,7 @@ import type { Resultat } from '../types/api';
 import type { ObjetDef } from '../types/contenu';
 import { VERSION_SAUVEGARDE, type ApparenceArtisan, type Artisan, type Compte, type EtatMonde, type OptionsJeu } from '../types/etat';
 import { caracteristiques, pieces } from './caracteristiques';
-import { ARTISANS_MAX, BRIGADE_MAX, NIVEAU_MAX, NOM_MAX, PAINS_AU_DEPART, PAIN_DE_ROUTE } from './constantes';
+import { ARTISANS_MAX, BRIGADE_MAX, CHEZ_SOI, NIVEAU_MAX, NOM_MAX, PAINS_AU_DEPART, PAIN_DE_ROUTE } from './constantes';
 import { xpNiveau } from './courbes';
 import { nomClasse } from './equipement';
 import { signalerPour } from './evenements';
@@ -164,6 +164,8 @@ export function supprimerArtisan(compte: Compte, id: string): Resultat {
   const chef = artisanActif(compte);
   for (const o of [...pieces(a.equipement).map(([, x]) => x), ...a.sac]) ranger(compte.gardeManger.objets, o);
   compte.gardeManger.ble += a.ble;
+  // Les clefs restent sur le crochet
+  if (a.quetes[CHEZ_SOI.quete]?.etat === 'faite') compte.compteurs[CHEZ_SOI.clef] = 1;
   compte.artisans = compte.artisans.filter(x => x !== a);
   compte.brigade = compte.brigade.filter(x => x !== id);
   // Si c'était le meneur, l'équipier suivant prend sa place.

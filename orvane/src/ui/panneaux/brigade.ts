@@ -17,10 +17,10 @@ import { deuxColonnes, dire, etatDe } from './artisan/pieces';
 const RANGS = ['mène la brigade', 'suit en 2e', 'suit en 3e', 'suit en 4e'];
 const lieu = (a: Artisan): string | null => (D.existe('carte', a.position.carte) ? D.carte(a.position.carte).carte.nom ?? null : null);
 
-definirPanneau({
+definirPanneau<{ /** L'artisan dont la fiche s'ouvre ; sinon, celui qui mène. */ choisi?: string }>({
   nom: 'brigade', titre: 'Brigade', icone: 'menu-brigade', forme: 'large',
   rendre(c) {
-    const { compte } = jeu, membres = systeme.brigade(compte), ids = membres.map(a => a.id), repos = compte.artisans.filter(a => !membres.includes(a)), e = etatDe(c, { choisi: ids[0]! });
+    const { compte } = jeu, membres = systeme.brigade(compte), ids = membres.map(a => a.id), repos = compte.artisans.filter(a => !membres.includes(a)), e = etatDe(c, { choisi: c.props.choisi ?? ids[0]! });
     const a = compte.artisans.find(x => x.id === e.choisi) ?? membres[0]!, rang = membres.indexOf(a), f = a.apparence.sexe === 'f', il = f ? 'elle' : 'il', large = deuxColonnes(c), peut = systeme.peutCreerArtisan(compte);
     e.choisi = a.id;
     const ranger = (l: string[], dit: string) => dire(systeme.definirBrigade(compte, l), dit, 'valider');

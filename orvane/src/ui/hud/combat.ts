@@ -51,7 +51,7 @@ function creer(etat0: EtatCombat, a: ActionsHudCombat): Hud {
   });
   function ficheDe(c: CaseBarre): void {
     const sort = moi()?.sorts.find(s => s.id === c.id);
-    if (sort && panneauExiste('fiche-sort')) void ouvrirPanneau('fiche-sort', { sort });
+    if (sort && panneauExiste('fiche-sort')) void ouvrirPanneau('fiche-sort', { sort, artisan: pupitreDe });
     else if (c.objet && panneauExiste('fiche-objet')) void ouvrirPanneau('fiche-objet', { ref: c.objet.ref, contexte: 'combat' });
     else montrerBulle(barre.racine, [h('strong', null, c.nom), h('p', null, fr(`${c.cm} CM, ${texteRayon(c.rayon)}`)), sort?.texte ? h('p', null, fr(sort.texte)) : null]);
   }

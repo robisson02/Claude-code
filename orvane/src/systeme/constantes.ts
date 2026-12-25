@@ -65,8 +65,8 @@ export const NOMS_TYPES: Record<TypeObjet, string> = {
 
 /** Part des Victuailles rendue par seconde de jeu : partout, et sur la carte d'un four allumé. Jamais dans un donjon. */
 export const REPOS = { partout: 0.005, four: 0.02 };
-/** L'Arrière-boutique : la quête qui en donne la clef, et ses premières couleurs. */
-export const CHEZ_SOI = { quete: 'ca-fait-un-bail', pays: 'grand-etal' };
+/** L'Arrière-boutique : la quête qui en donne la clef, ses premières couleurs, et le compteur qui garde la clef quand celui qui l'a gagnée s'en va. */
+export const CHEZ_SOI = { quete: 'ca-fait-un-bail', pays: 'grand-etal', clef: 'clef:chez-soi' };
 export const PAIN_DE_ROUTE = 'pain-de-route';
 /** Objets de combat emportés au plus, par sorte, quand la fiche ne le dit pas. */
 export const PAR_COMBAT = 3;

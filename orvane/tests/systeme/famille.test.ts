@@ -106,6 +106,19 @@ describe('le carnet de famille', () => {
     expect(systeme.choisirSort(a, 17, 'base').ok).toBe(true); expect(systeme.barre(a)[2]).toBe(TARTE);
   });
 
+  it('ne prend la place de personne quand la recette d\'en face arrive après', () => {
+    const { compte, a } = neuf(200), b = creer(compte, 200, 'levainqueur', 'Bo'); systeme.definirBrigade(compte, [a.id]);
+    traverser(compte, recette(BEIGNE).donjon); systeme.rangerBarre(a, [BEIGNE]); expect(systeme.accrocher(a, 0).ok).toBe(true);
+    const avant = systeme.barre(a); expect(avant[0]).toBe(BEIGNE);
+    traverser(compte, recette(TARTE).donjon);
+    // Ce que l'on jouait reste en main, au combat aussi, et la tenue du portemanteau est toujours celle que l'on porte ; au repos, pareil
+    for (const x of [a, b]) expect([page(x, 17).choisi, page(x, 17).baseDebloquee]).toEqual(['declinaison', true]);
+    expect(systeme.barre(a)).toEqual(avant); expect(systeme.portemanteau(a)[0]).toMatchObject({ portee: true });
+    expect(systeme.choisirSort(a, 17, 'base').ok).toBe(true); expect(systeme.barre(a)[0]).toBe(TARTE);
+    // L'ordre habituel ne change rien : la première apprise reste la première jouée
+    const { compte: autre, a: c } = neuf(200); traverser(autre, recette(TARTE).donjon); traverser(autre, recette(BEIGNE).donjon); expect(page(c, 17).choisi).toBe('base');
+  });
+
   it('frappe dans l\'élément le plus fort de l\'artisan, et change avec lui', () => {
     const { compte, a } = neuf(100); finir(compte, TARTE);
     for (const el of ELEMENTS) {

@@ -47,6 +47,8 @@ export class Regie {
     if (d.quoi === 'marcher') { if (this.ou === 'exploration') this.exploration.marcher(); return; }
     if (!(await this.libre())) { console.warn('[régie] déjà occupée, demande ignorée', d); return; }
     this.enCours = true;
+    // On marchait peut-être encore : la brigade s'arrête là où elle est, et c'est là qu'on la retrouvera
+    if (this.ou === 'exploration') this.exploration.halte();
     try {
       switch (d.quoi) {
         case 'titre': void this.titre(); break;

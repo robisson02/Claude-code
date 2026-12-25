@@ -7,15 +7,21 @@ import glob, os, sys
 import numpy as np
 from PIL import Image
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(os.path.dirname(ICI)); sys.path.insert(0, ICI)
-from sols import repetable
+from sols import accorder, coudre, egaliser, repetable
+def carreaux(a):
+    """Un tissu à carreaux : la largeur et la hauteur tombent juste sur le motif."""
+    a = coudre(*accorder(a)); b, r = accorder(a.transpose(1, 0, 2)); return coudre(b, r).transpose(1, 0, 2)
+def planches(a):
+    """Des planches : même lumière à gauche et à droite, puis une couture qui suit le fil du bois."""
+    c = min(a.shape[:2]); a = coudre(egaliser(a[:c, :c]), 90); return egaliser(np.roll(a, a.shape[1] // 2, 1))
+SUR_MESURE = {"vichy": carreaux, "bois": planches}
 SORTIE = os.path.join(RACINE, "public", "ressources", "ui"); os.makedirs(SORTIE, exist_ok=True)
 CADRES = {"ui-cadre-coin": 200, "ui-cadre-haut": 300, "ui-ruban": 420, "ui-ruban-or": 420, "ui-sceau": 150, "ui-medaillon": 220, "ui-bouton-pain": 330, "ui-bouton-cuivre": 330,
           "ui-bouton-ardoise": 330, "ui-assiette": 200, "ui-planche": 200, "ui-etiquette": 300, "ui-pince": 90, "ui-epis": 200, "ui-toque-or": 160, "ui-fleche": 130}
 for f in sorted(glob.glob(os.path.join(RACINE, "art", "images", "sols", "ui-*.png"))):
     nom = os.path.basename(f)[3:-4]; im = Image.open(f).convert("RGB")
-    droit = nom in ("bois", "vichy", "lin")
-    t = im if nom == "vichy" else repetable(im, cote=384, droit=droit)
-    t = t if isinstance(t, Image.Image) else Image.fromarray(np.asarray(t).astype(np.uint8))
+    if nom in SUR_MESURE: t = Image.fromarray((np.clip(SUR_MESURE[nom](np.asarray(im).astype(np.float32) / 255), 0, 1) * 255 + .5).astype(np.uint8))
+    else: t = repetable(im, cote=384, droit=nom == "lin")
     t.resize((384, 384), Image.LANCZOS).save(os.path.join(SORTIE, nom + ".webp"), quality=78, method=6)
 for nom, large in CADRES.items():
     im = Image.open(os.path.join(RACINE, "art", "images", "ui", nom + ".png")).convert("RGBA"); k = large / im.width

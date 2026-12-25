@@ -214,7 +214,7 @@ boîte s'ouvre ou qu'il faut choisir (un four, un prix), à l'entrée d'un pays 
 là, une carte par toucher.
 
 **L'Arrière-boutique** : une pièce à soi, dont la porte se pose n'importe où (menu « Plus »), sauf au fond d'un donjon. On en ressort à la case même qu'on avait
-quittée. La clef vient de Justin Bail, au Square des Racines Carrées de Grand-Étal (quête « Ça fait un bail », niveau 16), et sert à tout le compte.
+quittée. La clef vient de Justin Bail, au Square des Racines Carrées de Grand-Étal (quête « Ça fait un bail », niveau 16), et sert à tout le compte, même si celui qui l'a gagnée rend son tablier.
 - **Dedans** : un four, qui prend tous ceux qu'on a allumés, au prix du dehors ; un établi ; le garde-manger ; un lit de salade où toute la brigade se repose.
 - **Aux murs** : le portrait de chaque boss battu, dans l'ordre de l'histoire. Un clou attend ceux qu'on n'a pas encore vus, sans dire qui.
 - **Par terre** : le tapis du pays choisi. Un pays libéré offre son **papier peint** : 27 en tout, à changer « Au rouleau ».

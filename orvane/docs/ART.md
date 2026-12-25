@@ -73,6 +73,9 @@ Les ponts et les pontons sont en planches, sauf dans les pays qui ont les leurs 
 `pilotis` dans `matieres.json`, et une texture calculée par `python3 outils/art/ponts.py [nom…]` (rouleaux à pâtisserie, saucissons, baguettes, plaques de
 caramel, tablettes, cageots, bâtonnets, boudoirs). Aucune image peinte là-dedans : des volumes éclairés comme le reste.
 
+Un motif régulier se coud sur son propre pas, sinon la couture se voit : `interface.py` découpe le bois sur ses planches et le vichy sur ses carreaux (table
+`SUR_MESURE`), et `briques.webp` a été recousue à la main sur deux rangs de briques. Elle n'a pas d'image source : ne la refais pas avec `sols.py`.
+
 ## 4. Tailles et places
 
 - Décors : 3,2 pixels d'atlas par unité monde (`FINESSE_DECOR`, `src/rendu/pose.ts`). Une case fait 64 × 32 unités.

@@ -25,7 +25,7 @@ import { aleaNeuf, borner, entier, graineNeuve } from './outils';
 import { manquePourQuete } from './quetes';
 import { etageFini, gainsDuService } from './service';
 import { annoncer, changement, emettre, grouper } from './signaux';
-import { sortsSus } from './sorts';
+import { garderSesRecettes, sortsSus } from './sorts';
 import { verifierSucces } from './succes';
 import { lieuDeRepos, poser } from './voyage';
 
@@ -215,6 +215,7 @@ function reussis(boss: string, etat: Etat, servis: readonly Servi[]): DefiDonjon
   });
 }
 function finirDonjon(compte: Compte, d: DonjonDef, dur: number, defis: readonly DefiDonjon[], dire: (e: EvenementJeu) => void): void {
+  if (!compte.monde.donjonsFinis[d.id]) for (const a of compte.artisans) garderSesRecettes(a);
   const avant = compte.monde.donjonsFinis[d.id], fait = (compte.monde.donjonsFinis[d.id] = avant ?? { fois: 0, meilleurDifficulte: 0, defis: [] });
   fait.fois++;
   fait.meilleurDifficulte = Math.max(fait.meilleurDifficulte, dur);

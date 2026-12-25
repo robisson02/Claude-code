@@ -38,7 +38,7 @@ definirPanneau({
   rendre(c) {
     const j = journal();
     if (!j.manches.some(m => m.tours.length)) { c.corps.append(vide('Rien à raconter pour l’instant : personne n’a encore joué.', 'menu-messages')); return; }
-    let montrees = Number(c.etat.montrees) || PAR_PAGE, vue = -1;
+    let montrees = Number(c.etat.montrees) || PAR_PAGE, vue = -1, combien = j.manches.length;
     // Un tour déjà écrit ne se redessine que s'il s'y est passé quelque chose.
     const faits = new Map<TourNote, { n: number; e: HTMLElement }>(), hote = h('div.journal');
     const dessine = (t: TourNote): HTMLElement => {
@@ -46,17 +46,20 @@ definirPanneau({
       if (deja?.n === n) return deja.e;
       const e = tour(j, t); faits.set(t, { n, e }); return e;
     };
-    const ecrire = (enBas: boolean): void => {
+    /** `suivre` : on lit la dernière ligne, elle reste en vue. `lire` : on lit plus haut, rien ne bouge sous les yeux. `remonter` : les manches d'avant arrivent au-dessus. */
+    const ecrire = (comment: 'suivre' | 'lire' | 'remonter'): void => {
       vue = j.version;
-      const reste = j.manches.length - montrees, avant = c.corps.scrollHeight - c.corps.scrollTop;
-      hote.replaceChildren(...(reste > 0 ? [bouton(reste > 1 ? `Les ${reste} manches d’avant` : 'La manche d’avant', { petit: true, cle: 'avant', clic: () => { c.etat.montrees = montrees += PAR_PAGE * 2; ecrire(false); } })] : []),
+      if (comment === 'lire') montrees += j.manches.length - combien;
+      combien = j.manches.length;
+      const reste = j.manches.length - montrees, { scrollTop: ici, scrollHeight: haut } = c.corps;
+      hote.replaceChildren(...(reste > 0 ? [bouton(reste > 1 ? `Les ${reste} manches d’avant` : 'La manche d’avant', { petit: true, cle: 'avant', clic: () => { c.etat.montrees = montrees += PAR_PAGE * 2; ecrire('remonter'); } })] : []),
         ...j.manches.slice(-montrees).filter(m => m.tours.length).map(m => h('section.journal__manche', null, h('h3', null, h('span', null, `Manche ${m.n}`)), m.tours.filter(t => t.qui || t.actions.length).map(dessine))));
-      c.corps.scrollTop = enBas ? c.corps.scrollHeight : c.corps.scrollHeight - avant;
+      c.corps.scrollTop = comment === 'suivre' ? c.corps.scrollHeight : comment === 'lire' ? ici : c.corps.scrollHeight - haut + ici;
     };
     c.corps.append(hote);
-    ecrire(false);
+    ecrire('lire');
     if (!c.etat.ouvert) { c.etat.ouvert = true; requestAnimationFrame(() => { c.corps.scrollTop = c.corps.scrollHeight; }); }
-    const minuterie = window.setInterval(() => { if (j.version !== vue) { const { scrollHeight: H, scrollTop: y, clientHeight: v } = c.corps; ecrire(H - y - v < 60); } }, RYTHME);
+    const minuterie = window.setInterval(() => { if (j.version !== vue) { const { scrollHeight: H, scrollTop: y, clientHeight: v } = c.corps; ecrire(H - y - v < 60 ? 'suivre' : 'lire'); } }, RYTHME);
     c.quitter(() => clearInterval(minuterie));
   }
 });

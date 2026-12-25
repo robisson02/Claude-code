@@ -124,6 +124,10 @@ function carnetDeFamille(artisan: Artisan): SortConnu[] {
     };
   });
 }
+/** Une page de famille où l'on ne savait que la déclinaison : la jouer devient un vrai choix. La recette d'en face peut arriver, elle ne prend la place de personne. */
+export function garderSesRecettes(artisan: Artisan): void {
+  for (const s of carnetDeFamille(artisan)) if (s.choisi === 'declinaison') artisan.sorts[s.emplacement] = 'declinaison';
+}
 export const sortChoisi = (s: SortConnu): SortDef => (s.choisi === 'declinaison' ? s.declinaison! : s.base);
 /** Un sort par emplacement débloqué, au rang de l'artisan. Le Coup d'outil est à part (coupDOutilDe). */
 export const sortsEquipes = (artisan: Artisan): SortDef[] => sortsConnus(artisan).filter(s => s.debloque).map(sortChoisi);

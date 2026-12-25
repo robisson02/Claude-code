@@ -40,11 +40,12 @@ class Marcheur {
   avancer(): void { while (this.route.length && t - this.debut >= 200) { [this.cx, this.cy] = this.route.shift()!; this.debut += 200; if (!this.route.length) { const f = this.fin; this.fin = null; f?.(); } } }
   emporter(f: (p: number) => { alpha?: number }): Promise<void> { this.opacite = f(1).alpha ?? 1; return Promise.resolve(); }
   atterrir(): void { this.opacite = 1; }
+  arreter(): void { if (this.route.length > 1) { this.route = [this.route[0]!]; this.case = this.route[0]!; } }
   etiquette(): void {} signal(): void {} regarderVers(): void {} orienter(): void {} anneau(): void {}
 }
 interface Dedans {
   carte: CarteJouable | null; moi: Marcheur | null; occupe: boolean; habitants: Map<string, { pion: Marcheur; case: Case }>; but: Case | null;
-  aller(vers: Case, puis?: (() => void) | null, contre?: boolean | 'face'): boolean; rafraichir(): void; rhabiller(): Promise<void>; sortie(c: Case): void;
+  aller(vers: Case, puis?: (() => void) | null, contre?: boolean | 'face'): boolean; rafraichir(): void; halte(): void; rhabiller(): Promise<void>; sortie(c: Case): void;
 }
 const tour = () => new Promise(f => setImmediate(f));
 const passer = async (ms: number, e: Dedans) => { for (const fin = t + ms; t < fin;) { t += 50; e.moi?.avancer(); await tour(); } };
@@ -103,6 +104,42 @@ describe('marcher au doigt', () => {
     expect(e.moi).not.toBe(avant); expect([e.moi!.cx, e.moi!.cy]).toEqual(ici);
     await passer(20000, e);
     expect(fait).toEqual([but]);
+  });
+  it('une halte en pleine marche : la brigade s’arrête à la case suivante, et c’est là qu’on la retrouvera', async () => {
+    const { e } = ouvrir(compte, PLACE), but = e.carte!.sorties[0]!.cases[0]!, fait: string[] = [], depart = [...a.position.case];
+    e.aller(but, () => fait.push('arrivée')); await passer(1000, e);
+    const ici = e.moi!.prochaineCase(); expect(ici).not.toEqual(depart); expect(ici).not.toEqual(but);
+    e.halte(); expect(a.position).toMatchObject({ carte: PLACE, case: ici });
+    await passer(20000, e);
+    expect([e.moi!.cx, e.moi!.cy]).toEqual(ici); expect(fait).toEqual([]);
+  });
+});
+
+describe('ceux qui restent à la maison', () => {
+  const faire = (nom: string) => systeme.creerArtisan(compte, { nom, classe: 'merlanceur', apparence: { sexe: 'f' } as Artisan['apparence'], niveau: 20 });
+  /** Note ce que l'écran décide de refaire. */
+  const guetter = (e: Dedans): string[] => { const l: string[] = []; Object.assign(e, { entrer: async (o?: { arrivee?: boolean }) => { l.push(o?.arrivee === false ? 'refaire la pièce' : 'entrer'); }, rhabiller: async () => { l.push('rhabiller'); }, aRafraichir: true }); e.rafraichir(); l.length = 0; return l; };
+  const changer = (e: Dedans): void => { Object.assign(e, { aRafraichir: true }); e.rafraichir(); };
+
+  it('partir seul avec quelqu’un qui attend ailleurs mène là où il attend', async () => {
+    const lila = faire('Lila'); lila.position = { carte: 'pres-sales.bele-ile-en-pres', case: [10, 11], regard: 'SE' };
+    systeme.definirBrigade(compte, [a.id]);
+    const { e } = ouvrir(compte, 'grand-etal.place'), l = guetter(e);
+    // En pleine marche : l'arrivée de l'ancien meneur n'écrit rien sur sa position
+    e.aller(e.carte!.sorties[0]!.cases[0]!); await passer(400, e); expect(systeme.mener(compte, lila.id).ok).toBe(true); await passer(20000, e);
+    expect(lila.position).toEqual({ carte: 'pres-sales.bele-ile-en-pres', case: [10, 11], regard: 'SE' });
+    changer(e); expect(l).toEqual(['entrer']);
+    // Un équipier qui passe devant est déjà là : on ne change que les tenues
+    systeme.mener(compte, a.id); systeme.definirBrigade(compte, [a.id, lila.id]); const f = ouvrir(compte, 'grand-etal.place').e, m = guetter(f);
+    systeme.mener(compte, lila.id); changer(f); expect(m).toEqual(['rhabiller']);
+  });
+  it('dans l’Arrière-boutique, qui s’en va ne reste pas debout, et une bête que l’on emmène ne s’y promène plus', async () => {
+    const come = faire('Come'); systeme.definirBrigade(compte, [a.id]);
+    for (const o of systeme.creerObjets('fin-limonier', 1, 'essai')) systeme.ajouterObjet(a, o);
+    const { e } = ouvrir(compte, 'chez-soi.grand-etal'), chez = (e as unknown as { chezSoi: { vue: unknown; maisonnee: string; recenser(): string } }).chezSoi, l = guetter(e);
+    Object.assign(chez, { vue: {}, maisonnee: chez.recenser() }); changer(e); expect(l).toEqual([]);
+    systeme.supprimerArtisan(compte, come.id); changer(e); expect(l).toEqual(['refaire la pièce']);
+    l.length = 0; chez.maisonnee = chez.recenser(); systeme.equiper(a, a.sac.find(o => o.ref === 'fin-limonier')!.uid); changer(e); expect(l).toEqual(['refaire la pièce']);
   });
 });
 

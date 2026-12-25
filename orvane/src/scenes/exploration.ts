@@ -367,8 +367,8 @@ export class Exploration implements Tenant {
     const suite = moi.bifurquer(chemin);
     this.suivreTrace(chemin);
     void suite.then(() => {
-      // Un autre toucher a changé la route, ou l'on est déjà emporté ailleurs : ce trajet-là ne compte plus
-      if (n !== this.entree || k !== this.trajet || this.occupe || !this.moi || !memes(this.moi.case, but)) return;
+      // Un autre toucher a changé la route, on est déjà emporté ailleurs, ou quelqu'un d'autre mène : ce trajet-là ne compte plus
+      if (n !== this.entree || k !== this.trajet || this.occupe || !this.moi || !memes(this.moi.case, but) || this.moi.id !== jeu.artisan.id) return;
       this.but = null;
       this.vue?.calques.poser('destination', [], 'destination');
       const f = this.intention; this.intention = null;
@@ -390,8 +390,18 @@ export class Exploration implements Tenant {
     });
   }
   private noterPosition(): void {
-    if (!this.moi || !this.carte) return;
-    for (const a of systeme.brigade(jeu.compte)) a.position = { carte: this.carte.id, case: [...this.moi.case], regard: this.moi.regard };
+    const { moi, carte } = this, chef = jeu.artisan;
+    // Quelqu'un d'autre vient de prendre la route, ou la brigade est déjà loin : ce n'est plus leur carte
+    if (!moi || !carte || moi.id !== chef.id || chef.position.carte !== carte.id) return;
+    for (const a of systeme.brigade(jeu.compte)) a.position = { carte: carte.id, case: [...moi.case], regard: moi.regard };
+  }
+  /** Toute la brigade s'arrête à la case qu'elle allait atteindre : c'est là qu'elle reviendra. */
+  halte(): void {
+    const { moi, vue } = this; if (!moi || !vue || this.occupe) return;
+    this.marche.arreter(); this.trajet++; this.but = null; this.intention = null;
+    vue.calques.poser('destination', [], 'destination');
+    for (const q of [moi, ...this.suiveurs]) q.arreter();
+    this.noterPosition();
   }
 
   /** Une case de bord : on passe chez le voisin, à la même hauteur. */
@@ -674,11 +684,13 @@ export class Exploration implements Tenant {
     const cherche = this.piste?.sous(m.x, m.y);
     if (cherche && !(recolte && recolte.objet.image.depth > cherche.image.depth)) return { cherche, case: c };
     if (recolte && (recolte.pleine || (c && memes(recolte.dessin, c)))) return { recolte, case: c };
+    // Un portrait accroché tout contre la porte ou le four : leur image déborde sur lui, c'est lui que l'on vise
+    const chez = this.chezSoi.viser(m, marge), devant = (q: { case: Case; acces?: Case } | null) => !!q && !!c && (memes(q.case, c) || (!!q.acces && memes(q.acces, c)));
+    if (chez && 'cadre' in chez && ![...this.passages, this.etabli].some(devant)) return { chez, case: c };
     const image = (q: PassageVu) => q.objet?.image ?? q.decor;
     const passage = this.passages.filter(q => (c && (memes(q.case, c) || memes(q.acces, c))) || dans(q.objet ?? (q.decor && { image: q.decor }))).sort((a, b) => (image(b)?.depth ?? 0) - (image(a)?.depth ?? 0))[0];
     if (passage) return { passage, case: c };
     if (this.etabli && ((c && memes(c, this.etabli.case)) || dans(this.etabli))) return { etabli: this.etabli, case: c };
-    const chez = this.chezSoi.viser(m, marge);
     if (chez) return { chez, case: c };
     const secret = this.secrets.viser(m, marge, c);
     if (secret) return { secret, case: c };
@@ -790,8 +802,12 @@ export class Exploration implements Tenant {
     this.majSignaux();
     this.viserLaQuete();
     for (const g of this.groupes.values()) this.etiqueterGroupe(g);
-    const s = signatureBrigade();
-    if (s !== this.signature) { this.signature = s; if (estChezSoi(carte.id) && this.chezSoi.perime) void this.entrer({ arrivee: false }); else void this.rhabiller(); }
+    const s = signatureBrigade(), neuve = s !== this.signature;
+    this.signature = s;
+    // Un artisan resté ailleurs mène maintenant : on le rejoint où il s'était arrêté
+    if (neuve && jeu.artisan.position.carte !== carte.id) void this.entrer();
+    else if (this.chezSoi.perime) void this.entrer({ arrivee: false });
+    else if (neuve) void this.rhabiller();
   }
   private ajouterGroupeCharge(vue: VueCarte, carte: CarteJouable, g: EtatGroupe): void {
     void chargerCreatures(this.p.scene, g.membres.map(m => D.monstre(m.monstre).dessin)).then(() => { if (this.vue === vue && !this.groupes.has(g.uid)) this.ajouterGroupe(vue, carte, g); });

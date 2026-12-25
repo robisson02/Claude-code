@@ -45,12 +45,14 @@ export class ChezSoi {
   private poses: Objet[] = [];
   private amis: { pion: Pion; artisan: Artisan }[] = [];
   private betes: { pion: Pion; prochain: number }[] = [];
+  /** Qui vivait là quand on est entré. */
+  private maisonnee = '';
 
   constructor(private readonly p: Plateau, /** Une case prise par quelqu'un ou quelque chose. */ private readonly prise: (c: Case) => boolean) {}
 
   /** Habille la pièce ; on ne la découvre qu'une fois ses murs peints. */
   async venir(vue: VueCarte, carte: CarteJouable): Promise<void> {
-    this.partir(); this.vue = vue; this.carte = carte;
+    this.partir(); this.vue = vue; this.carte = carte; this.maisonnee = this.recenser();
     const pays = paysDeLaPiece(carte.id), { compte } = jeu, porte = carte.passages.find(q => q.passage.moyen === 'porte')!, [dx, dy] = [porte.case[0] - PIECE.porte[0], porte.case[1] - PIECE.porte[1]], ici = ([x, y]: Case): Case => [x + dx, y + dy];
     const { x, y } = vue.point(ici([1, 1])); this.coin = { x, y: y - 16 }; this.fond = ici([PIECE.four[0] + 1, PIECE.four[1]]);
     this.cadres = systeme.portraitsDeChezSoi(compte).slice(0, PLACES.length).map(({ boss, fois }, i) => ({ ...PLACES[i]!, boss: fois ? boss : null, fois }));
@@ -113,8 +115,13 @@ export class ChezSoi {
 
   /** Les artisans restés à la maison : leur dessin sert encore. */
   get hotes(): Artisan[] { return this.amis.map(a => a.artisan); }
-  /** L'un d'eux vient de partir avec la brigade, ou quelqu'un vient d'en rentrer. */
-  get perime(): boolean { const l = systeme.brigade(jeu.compte), chez = jeu.compte.artisans.filter(a => !l.includes(a)); return chez.length !== this.amis.length || this.amis.some(a => l.includes(a.artisan)); }
+  /** Les amis au repos et les bêtes que personne n'emmène, en un mot. */
+  private recenser(): string {
+    const { compte } = jeu, l = systeme.brigade(compte);
+    return JSON.stringify([compte.artisans.filter(a => !l.includes(a)).map(a => a.id), systeme.betesDeChezSoi(compte).map(b => b.ref).sort()]);
+  }
+  /** Quelqu'un est parti ou vient de rentrer depuis que l'on est là, ami ou bête : la pièce est à refaire. */
+  get perime(): boolean { return !!this.vue && this.maisonnee !== this.recenser(); }
   /** Une case prise par ce que l'on a posé, ou par quelqu'un qui attend. */
   obstacle(c: Case): boolean { return this.poses.some(o => memes(o.case, c)) || this.amis.some(a => memes(a.pion.case, c)); }
   /** Les bêtes ne passent ni sur quelqu'un, ni devant la porte, ni dans le coin que le four cache. */

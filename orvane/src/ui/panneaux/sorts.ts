@@ -93,8 +93,8 @@ function version(c: Contexte<Props>, a: Artisan, b: Banc, x: Connu, v: Connu['ch
     h('span.version__image', null, iconeSort(s, 46), h('span.sort__cm', null, s.cm)),
     h('span.version__dit', null, ouverte ? [h('b.version__effet', null, chiffre(r)), h('small', null, fr(rayon))] : [h('b.version__niveau', null, `Niveau ${donjon?.niveau ?? s.niveau}`), donjon ? h('small', null, fr(D.zone(donjon.zone).nom)) : null]));
 }
-/** Un nombre et son image ; un long mot (« Repousse ») prend toute la place. */
-const chiffre = (r: Effet | null): (HTMLElement | string | null)[] => (r ? [/\p{L}{8}/u.test(r.fort) ? null : r.icone(), h('span', null, fr(r.fort))] : ['–']);
+/** Un nombre et son image ; des mots (« Repousse », « Attire de 4 cases ») prennent toute la place. */
+const chiffre = (r: Effet | null): (HTMLElement | string | null)[] => (r ? [/^\p{L}/u.test(r.fort) ? null : r.icone(), h('span', null, fr(r.fort))] : ['–']);
 const ouvrirSort = (_: Contexte<Props>, s: SortDef): void => { void ouvrirPanneau('fiche-sort', { sort: s.id, choisir: true }); };
 function fleches(): SVGElement {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path');

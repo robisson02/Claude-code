@@ -100,6 +100,12 @@ def coudre(a, r):
     return out
 
 
+def egaliser(a, l=70):
+    """Même lumière aux deux bouts de chaque ligne (planches) : la répétition ne fait plus de marche."""
+    g, d = (ndi.gaussian_filter1d(b.mean(1), 4, axis=0) for b in (a[:, :l], a[:, -l:])); t = np.linspace(-.5, .5, a.shape[1])[None, :, None]
+    return np.clip(a + (g - d)[:, None] * t, 0, 1)
+
+
 def repetable(im, cote=512, droit=False, couture=True, plat=.7, trame=False):
     a = np.asarray(im.convert("RGB")).astype(np.float32) / 255
     c = min(a.shape[:2]); a = a[:c, :c]
