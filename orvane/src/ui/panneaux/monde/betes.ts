@@ -46,7 +46,7 @@ const plage = (a = 0, b = a): string => (a === b ? nombre(a) : `${nombre(a)} à 
 const cases = (n = 1): string => pluriel(n, 'case');
 const POSES: Record<string, string> = { nappe: 'pose une nappe', piege: 'cache un piège', fournee: 'pose une fournée qui éclate', graine: 'plante une graine', ustensile: 'pose un objet' };
 const SI: Record<string, string> = {
-  cibleBlessee: 'si tu es déjà bien entamé', dansLeDos: 'dans le dos', auContact: 'au contact', cibleAffinee: 'si tu es Affiné', mareeHaute: 'à marée haute', mareeBasse: 'à marée basse', cibleTombe: 'si sa cible tombe'
+  cibleBlessee: 'si tes Victuailles sont déjà bien entamées', dansLeDos: 'dans le dos', auContact: 'au contact', cibleAffinee: 'si tu portes l’état Affiné', mareeHaute: 'à marée haute', mareeBasse: 'à marée basse', cibleTombe: 'si sa cible tombe'
 };
 function dire(b: Brique, s: Sort): string[] {
   const duree = b.tours && b.tours > 0 ? ` (${pluriel(b.tours, 'tour')})` : '', dedans = () => (b.effets ?? []).flatMap(x => dire(x, s));

@@ -16,7 +16,7 @@ const DEPART = 'grand-etal.descente';
 let compte: Compte, a: Artisan, dits: string[] = [];
 const creer = (niveau = 13): Artisan => systeme.creerArtisan(compte, { nom: 'Basile', classe: 'levainqueur', apparence: { sexe: 'f' } as Artisan['apparence'], niveau });
 const chasse = (): EtatChasse => systeme.chasse(compte)!;
-const aller = (carte: string): void => { expect(systeme.arriver(compte, { carte })).toMatchObject({ ok: true }); };
+const aller = (carte: string): void => { expect(systeme.arriver(compte, { carte, moyen: 'marche' })).toMatchObject({ ok: true }); };
 const cap = () => systeme.cap(compte, a)!;
 /** Va au bout de la piste en fouillant chaque bon décor. */
 const suivre = (): void => { while (chasse().indice) { const { carte, decor } = chasse().indice!; aller(carte); expect(systeme.fouiller(compte, a, decor)).toMatchObject({ ok: true }); } };
@@ -93,6 +93,39 @@ describe('suivre la piste', () => {
     expect(cap()).toMatchObject({ quete: 'premier-service' });
     systeme.suivreChasse(compte, true);
     expect(cap().etat).toBe('chasse');
+  });
+  it('ce que l\'on choisit de suivre passe devant le repère de la carte du monde', () => {
+    const poser = (): void => { expect(systeme.poserRepere(compte, 'pres-sales.bele-ile-en-pres')).toEqual({ ok: true }); expect(cap().etat).toBe('repere'); dits = []; };
+    poser(); systeme.commencerChasse(compte, false);
+    expect([systeme.repere(compte), cap().etat]).toEqual([null, 'chasse']);
+    expect(dits.join()).toContain('repère');
+    // « En route ! », sur une piste que l'on suivait déjà
+    poser(); systeme.suivreChasse(compte, true);
+    expect([systeme.repere(compte), cap().etat]).toEqual([null, 'chasse']);
+    systeme.accepterQuete(compte, a, 'premier-service');
+    poser();
+    expect(systeme.queteMontree(compte, a)).toBeNull();
+    systeme.suivreQuete(a, 'premier-service');
+    expect([systeme.repere(compte), systeme.queteMontree(compte, a)]).toEqual([null, 'premier-service']);
+    expect(cap()).toMatchObject({ quete: 'premier-service' });
+  });
+  it('la quête qui demande une piste se suit avec elle', () => {
+    systeme.commencerChasse(compte, false);
+    const q = D.quete('qui-cherche-truffe'), etape = q.etapes.find(e => e.objectifs.some(o => o.type === 'chasse'))!;
+    a.quetes[q.id] = { etat: 'encours', etape: etape.id, compteurs: etape.objectifs.map(() => 0) };
+    systeme.suivreQuete(a, q.id);
+    expect([chasse().suivie, systeme.queteMontree(compte, a)]).toEqual([true, q.id]);
+  });
+  it('passé devant : l\'indice dit où revenir', () => {
+    systeme.commencerChasse(compte, false);
+    const i = chasse().indice!, plusLoin = monde.voisine(i.carte, i.bord);
+    expect(systeme.indice(compte)!.manque).toBeNull();
+    if (!plusLoin) return;
+    // Emmené plus loin par un four ou une défaite, on n'est passé devant rien
+    aller(i.carte); systeme.arriver(compte, { carte: plusLoin });
+    expect(systeme.indice(compte)!.manque).toBeNull();
+    aller(i.carte); aller(plusLoin);
+    expect(systeme.indice(compte)!.manque).toBe(i.carte);
   });
   it('fouiller au mauvais endroit ne donne rien ; au bon, l\'indice suivant', () => {
     systeme.commencerChasse(compte, false);

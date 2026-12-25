@@ -170,6 +170,14 @@
       "carte": "grand-etal.place",
       "vers": "grand-etal.place",
       "texte": "Le Four banal de la place"
+    },
+    {
+      "id": "grand-etal.place-sieste-halle-des-ebauches",
+      "moyen": "sieste",
+      "carte": "grand-etal.place",
+      "vers": "astrelier.halle-des-ebauches",
+      "texte": "Un banc au soleil. On y rêve toujours de l'endroit où l'on a levé.",
+      "sensUnique": true
     }
   ],
   "monstres": [],

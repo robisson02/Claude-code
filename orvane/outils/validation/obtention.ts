@@ -174,7 +174,7 @@ export function verifierObtention(x: Contexte, o: Obtention): void {
     if (!e?.sain) return;
     const p = a.prix ?? e.def.prix, l = champ(b.lieu, `articles[${i}]`);
     // Payé en Tresses d'or : son prix ne se compare pas à du Blé
-    if (b.def.monnaie) return;
+    if (b.def.monnaie) { if (!a.prix) r.faute('prix', l, `« ${e.def.nom} » n'a pas de prix dans la monnaie de cet étal`, 'Donne-lui un prix.'); return; }
     if (!p) r.faute('prix', l, `« ${e.def.nom} » est vendu 0 Blé`, 'Donne-lui un prix.');
     else if (p < e.def.prix * 0.25) r.faute('prix', l, `« ${e.def.nom} » coûte ${p} Blé ici, et se revend ${Math.round(e.def.prix * 0.23)}`, `Vends-le au moins ${Math.ceil(e.def.prix * 0.5)}.`);
     achat.set(a.objet, Math.min(achat.get(a.objet) ?? Infinity, p));

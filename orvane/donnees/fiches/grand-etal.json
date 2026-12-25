@@ -251,7 +251,7 @@
         ["Tu as une piste pour moi ? {si non quete qui-cherche-truffe jamais}", ["(Elle retourne une poche : un os, trois cartes, une fourchette.) Des petites et des grandes ! Au bout, c'est toujours une malle. Et elle a toujours faim.", "> Montre-moi ça. {ouvrir chasse}", "> Mes mollets ont dit non."]],
         ["Tu creuses depuis longtemps ?", "Depuis ce matin. J'ai trouvé onze chaussures, et un escalier. On me dit qu'il était déjà là. Ça compte quand même."]
       ],
-      "adieu": "(Regarder où tu mets les pieds.)"
+      "adieu": "(Regarder où l'on met les pieds.)"
     },
     "parasol-idaire": {
       "nom": "Parasol-idaire", "titre": "a toujours de la place", "carte": "place", "dessin": "parasol-idaire",
@@ -584,7 +584,7 @@
         "> Tu as perdu quelque chose ?",
         "Mes clés ! (Elle ressort avec une chaussure.) Raté. Je trouve tout, sauf ce que je cherche. Ce matin, j'ai trouvé une Tresse d'or. Et une morsure.",
         "> Une morsure ?",
-        "La Tresse était dans une malle. Les Enseignes ramassent tout ce qui brille, ça l'avale, et elles l'enterrent. Il y a des traces, d'un décor à l'autre. Au bout, il y a des dents.",
+        "La Tresse était dans une malle. Les Enseignes ramassent tout ce qui brille, la malle l'avale, et elles enterrent la malle. Il y a des traces, d'un décor à l'autre. Au bout, il y a des dents.",
         "> Je veux bien une piste. {ouvrir chasse}",
         "> Cherchons plutôt tes clés."
       ],
@@ -650,7 +650,8 @@
       }
     }
   ],
-  "passages": ["quai four-banal quai : Le Four banal du quai", "place four-banal place : Le Four banal de la place"],
+  "passages": ["quai four-banal quai : Le Four banal du quai", "place four-banal place : Le Four banal de la place",
+    "place sieste astrelier.halle-des-ebauches : Un banc au soleil. On y rêve toujours de l'endroit où l'on a levé. {sens-unique}"],
   "succes": { "liberee": "Nid d'une, nid deux", "bestiaire": "La main qui nourrit", "cartes": "Faire ses commissions", "panoplie": "Autour de la Tarte Ronde", "quetes": "Qui picore dort" },
   "secrets": [
     { "nom": "Excali-Beurre", "carte": "halles", "signe": "secret-grand-etal-excali-beurre", "pres": "etal", "geste": "toucher x3",

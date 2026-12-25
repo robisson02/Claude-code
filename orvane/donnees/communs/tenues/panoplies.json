@@ -40,7 +40,7 @@
     "id": "tenue-langue-de-bois",
     "nom": "Tenue Langue-de-Bois",
     "niveau": 34,
-    "pieces": ["bonnet-tete-de-buche", "ceinture-du-tronc-commun", "bottes-de-seve-lieues", "blouse-touchons-du-bois"],
+    "pieces": ["bonnet-tete-de-buche", "ceinture-du-tronc-commun", "bottes-seve-qui-peut", "blouse-touchons-du-bois"],
     "bonus": { "2": { "F": 10, "rideau": 1 }, "3": { "F": 20, "rideau": 2 }, "4": { "F": 30, "rideau": 2 } },
     "metier": "bucheron"
   },
@@ -64,7 +64,7 @@
     "id": "tenue-cousue-de-fil-blanc",
     "nom": "Tenue Cousue-de-Fil-Blanc",
     "niveau": 40,
-    "pieces": ["beret-de-fil-en-aiguille", "ceinture-metre-a-penser", "chaussons-point-de-cote", "veste-retournee"],
+    "pieces": ["beret-de-fil-en-aiguille", "ceinture-metre-a-penser", "chaussons-point-de-cote", "veste-a-double-face"],
     "bonus": { "2": { "S": 12, "ristourne": 2 }, "3": { "S": 23, "ristourne": 4 }, "4": { "S": 35, "ristourne": 6 } },
     "metier": "couturier"
   },

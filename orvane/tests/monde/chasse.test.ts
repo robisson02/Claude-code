@@ -50,6 +50,15 @@ describe('les pistes', () => {
     expect(demiTours / pas).toBeLessThan(0.1);
   });
 
+  it('ne mènent jamais au large : la malle n\'y trouverait pas de terre d\'où sortir', () => {
+    const alea = creerAlea('le large'), rives = D.zone('iles-flottantes').cartes.map(c => c.id), mer = D.zone('mer-de-creme').cartes.map(c => c.id);
+    let vues = 0;
+    for (const id of [...rives, ...mer]) for (let k = 0; k < 12; k++) {
+      const p = piste(id, alea);
+      if (p) { vues++; expect(monde.carte(p.carte).flot, `${id} → ${p.carte}`).toBeUndefined(); }
+    }
+    expect(vues).toBeGreaterThan(100);
+  });
   it('restent dans les pays permis', () => {
     const alea = creerAlea('pays permis'), permise = (z: string) => { const n = D.zone(z).niveaux; return !n || n[0] <= 15; };
     for (let k = 0; k < 20; k++) {

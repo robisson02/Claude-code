@@ -68,6 +68,12 @@ export class Regie {
   /** Laisse finir ce qui est en route (une carte qui s'ouvre) au lieu d'oublier la demande. */
   private async libre(): Promise<boolean> { for (let i = 0; i < 40 && this.enCours; i++) await dormir(100); return !this.enCours; }
 
+  /** Ferme ce qui restait ouvert en marchant, et attend la réponse si un panneau demande quelque chose avant de se fermer (« Tes points ») : on se bat avec ce qu'on vient de choisir. */
+  private async tableRase(): Promise<void> {
+    for (let i = 0; i < 6 && ui.ouvert() !== 'boite' && ui.fermer(); i++) await dormir(0);
+    while (ui.ouvert() === 'boite') await dormir(80);
+  }
+
   /** Montre la carte où se trouve la brigade. Une visite de donjon en cours reprend là où elle en était. */
   private async explorer(arrivee = true, par?: MoyenVoyage): Promise<void> {
     if (systeme.visite(jeu.compte)?.dedans) { await this.donjon(); return; }
@@ -94,6 +100,7 @@ export class Regie {
   }
   private async engager(uid: string): Promise<void> {
     if (!(await this.libre())) return;
+    await this.tableRase();
     const g = this.exploration.groupe(uid), carte = this.exploration.carte;
     if (!g || !carte || this.ou !== 'exploration') return;
     this.enCours = true;

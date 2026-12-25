@@ -51,7 +51,8 @@ export function piste(depart: string, alea: Alea, o: { permise?: (zone: string) 
     const vus = new Set<string>(), possibles: { valeur: Piste; poids: number }[] = [];
     toutDroit(depart, bord, o.permise).forEach((id, k) => {
       const c = monde.carte(id), noms = [...new Set(c.decors.map(d => d.id))];
-      if (k) for (const decor of traces(c, nombre).keys()) if (!vus.has(decor) && !sauf.has(decor)) possibles.push({ valeur: { bord, decor, carte: id }, poids: (decorNomme(decor)?.usage === 'curiosite' ? 1 : PISTE.duPays) / k });
+      // Rien au large : la malle n'y trouverait pas la place de sortir de terre
+      if (k && !c.flot) for (const decor of traces(c, nombre).keys()) if (!vus.has(decor) && !sauf.has(decor)) possibles.push({ valeur: { bord, decor, carte: id }, poids: (decorNomme(decor)?.usage === 'curiosite' ? 1 : PISTE.duPays) / k });
       for (const n of noms) vus.add(n);
     });
     const p = alea.pondere(possibles);

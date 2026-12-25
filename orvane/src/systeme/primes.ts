@@ -10,6 +10,7 @@ import type { Avis, Compte, EtatPrimes } from '../types/etat';
 import { artisanActif, brigade, niveauDEpreuve } from './compte';
 import { NIVEAU_MAX, PRIME } from './constantes';
 import { aleaNeuf, borner, refus } from './outils';
+import { laisserLeRepere } from './repere';
 import { changement } from './signaux';
 
 export const primes = (compte: Compte): EtatPrimes | null => compte.monde.primes ?? null;
@@ -86,7 +87,7 @@ export function suivrePrime(compte: Compte, monstre: string | null): Resultat {
   const p = primes(compte), a = p?.avis.find(x => x.monstre === monstre);
   if (!p || (monstre && !a)) return refus('Cette affiche n\'est plus au mur.');
   if (a?.fait) return refus('Affaire réglée : la prime est touchée.');
-  if (a) { p.suivi = a.monstre; if (compte.monde.chasse) compte.monde.chasse.suivie = false; } else delete p.suivi;
+  if (a) { p.suivi = a.monstre; if (compte.monde.chasse) compte.monde.chasse.suivie = false; laisserLeRepere(compte); } else delete p.suivi;
   changement('primes');
   return { ok: true };
 }

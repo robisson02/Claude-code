@@ -3,7 +3,7 @@ import { D, contenuCourant } from '../donnees';
 import type { ActionDialogue, DialogueDef, NoeudDialogue, QueteDef } from '../types/contenu';
 import type { Artisan, Compte } from '../types/etat';
 import { compter, creerObjets, defObjet, mettreAuSac, objet } from './objets';
-import { defQuete, enCours } from './quetes';
+import { defQuete, enCours, repereEtape } from './quetes';
 
 type Reponse = NoeudDialogue['reponses'][number];
 export type Don = Extract<ActionDialogue, { type: 'donner' }>;
@@ -50,18 +50,22 @@ export function rendreLesDons(compte: Compte, artisan: Artisan): { objet: string
   return rendus;
 }
 
-/** Les bêtes données au bout d'une quête : une par artisan qui l'a finie. Un équipier d'une ancienne partie reçoit la sienne. */
+/** Les bêtes remises par une quête : une par artisan qui a passé l'étape où on la reçoit. Un équipier d'une ancienne partie reçoit la sienne, et personne n'en recevra deux. */
 export function rendreLesBetes(compte: Compte): { artisan: Artisan; objet: string }[] {
   const rendues: { artisan: Artisan; objet: string }[] = [], { dialogues } = contenuCourant();
-  for (const q of D.tout.quetes) for (const e of q.etapes) for (const ref of remis(e.dialogue ? dialogues.get(e.dialogue) : undefined).keys()) {
+  for (const q of D.tout.quetes) for (const [rang, e] of q.etapes.entries()) for (const ref of remis(e.dialogue ? dialogues.get(e.dialogue) : undefined).keys()) {
     const piece = defObjet(ref)?.equipement;
     if (!piece?.monture && !piece?.mascotte) continue;
-    const ont = compte.artisans.filter(a => a.quetes[q.id]?.etat === 'faite'), n = (l: readonly ({ ref: string; n?: number } | undefined)[]) => l.reduce((s, o) => s + (o?.ref === ref ? o.n ?? 1 : 0), 0);
+    const passee = (a: Artisan): boolean => { const x = enCours(a, q.id); return x ? q.etapes.indexOf(x.etape) > rang : a.quetes[q.id]?.etat === 'faite'; };
+    const ont = compte.artisans.filter(passee), n = (l: readonly ({ ref: string; n?: number } | undefined)[]) => l.reduce((s, o) => s + (o?.ref === ref ? o.n ?? 1 : 0), 0);
     const chez = (a: Artisan) => n(a.sac) + n(Object.values(a.equipement));
     let la = n(compte.gardeManger.objets) + compte.artisans.reduce((s, a) => s + chez(a), 0);
     for (const a of ont) if (la < ont.length && !chez(a)) for (const o of creerObjets(ref, 1)) { mettreAuSac(compte, a, o); la++; rendues.push({ artisan: a, objet: ref }); }
+    for (const a of ont) compte.compteurs[cleDuCadeau(repereEtape(q.id, e.id), ref, a)] = 1;
   }
   return rendues;
 }
+/** Un vrai cadeau se note, pour ne pas revenir quand on abandonne la quête et qu'on la reprend. */
+export const cleDuCadeau = (repere: string, ref: string, artisan: Artisan): string => `cadeau:${repere}:${ref}:${artisan.id}`;
 /** « Lettre à la Corporation » manquait pour « … ». */
 export const texteRendu = (r: { objet: string; quete: string }): string => `« ${objet(r.objet).nom} » manquait pour la quête « ${defQuete(r.quete)?.nom ?? '…'} »`;

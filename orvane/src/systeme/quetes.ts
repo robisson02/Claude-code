@@ -15,6 +15,7 @@ import { nomMetier } from './metiers';
 import { bleRecu, gagnerXp, xpRecue } from './niveaux';
 import { compter, consommer, creerObjets, objet } from './objets';
 import { compteDe, entier, graineNeuve, refus } from './outils';
+import { laisserLeRepere, repere } from './repere';
 import { annoncer, changement, emettre, grouper, queteChangee } from './signaux';
 import { classeDeQuete } from './sorts';
 
@@ -80,15 +81,26 @@ export function abandonnerQuete(artisan: Artisan, id: string): Resultat {
   changement('quete', artisan);
   return { ok: true };
 }
+/** Ce que demande encore l'étape en cours : aller au bout d'une piste, ou ramener un monstre mis à prix. */
+const demande = (artisan: Artisan, id: string, quoi: 'chasse' | 'prime'): boolean =>
+  !!progression(artisan, id)?.objectifs.some(({ def, fait, total }) => fait < total && (quoi === 'chasse' ? def.type === 'chasse' : def.type === 'ville' && def.geste === 'prime'));
+/** La quête que montre la boussole : celle que l'on suit, si rien d'autre ne passe devant (un repère, une piste, une affiche). */
+export function queteMontree(compte: Compte, artisan: Artisan): string | null {
+  const id = artisan.queteSuivie, { chasse, primes } = compte.monde;
+  return id && !repere(compte) && (!chasse?.suivie || demande(artisan, id, 'chasse')) && (!primes?.suivi || demande(artisan, id, 'prime')) ? id : null;
+}
 /** Choisit la quête affichée sur la carte ; null pour n'en suivre aucune. */
 export function suivreQuete(artisan: Artisan, id: string | null): Resultat {
   if (id && !enCours(artisan, id)) return refus('Cette quête n\'est pas en cours.');
   if (id) artisan.queteSuivie = id; else delete artisan.queteSuivie;
   // La boussole revient à la quête, et la piste de la chasse attendra ; sauf si c'est elle que la quête demande
-  const chasse = id && compteDe(artisan)?.monde.chasse;
-  if (chasse) chasse.suivie = !!progression(artisan, id)?.objectifs.some(o => o.def.type === 'chasse' && o.fait < o.total);
-  const affiches = id && compteDe(artisan)?.monde.primes;
-  if (affiches && !progression(artisan, id)?.objectifs.some(o => o.def.type === 'ville' && o.def.geste === 'prime' && o.fait < o.total)) delete affiches.suivi;
+  const compte = id ? compteDe(artisan) : null;
+  if (id && compte) {
+    const { chasse, primes } = compte.monde;
+    if (chasse) chasse.suivie = demande(artisan, id, 'chasse');
+    if (primes && !demande(artisan, id, 'prime')) delete primes.suivi;
+    laisserLeRepere(compte);
+  }
   changement('quete-suivie', artisan);
   return { ok: true };
 }

@@ -198,7 +198,7 @@ const COUPS: Record<string, Coup> = {
   'pilon': { cm: 4, rayon: [1, 1], puissance: 2.05, maitre: 10, zone: ['ligne', 1], lancer: 'ligne', texte: 'On écrase bien, jusqu\'au fond.' },
   'ciseau': { cm: 3, rayon: [1, 2], puissance: 1.7, maitre: 15, texte: 'Clic. C\'était déjà fini.' }
 };
-const NOMS_COUPS: Record<string, string> = { 'canne-a-peche': 'Coup de canne', 'feuille-de-boucher': 'Coup de feuille', 'pelle-a-enfourner': 'Coup de pelle', 'ciseau': 'Coup de ciseaux' };
+const NOMS_COUPS: Record<string, string> = { 'canne-a-peche': 'Coup de canne', 'feuille-de-boucher': 'Coup de feuille', 'pelle-a-enfourner': 'Coup de pelle', 'ciseau': 'Coup de ciseaux', 'poele': 'Coup de poêle', 'rape': 'Coup de râpe' };
 export const familleOutil = (brut: string | undefined): string => ({ pelle: 'pelle-a-enfourner', canne: 'canne-a-peche', feuille: 'feuille-de-boucher', ciseaux: 'ciseau' } as Record<string, string>)[brut ?? ''] ?? brut ?? 'couteau';
 
 /** « Coup de grâce | Une phrase. » ; sans rien, le nom et la phrase de la famille. */

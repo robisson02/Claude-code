@@ -34,7 +34,7 @@ import { coutPoints, placerPoint, pointsPossibles, repartir, reprendrePoints } f
 import { accrocher, decrocher, enfiler, pateresDe, portemanteau } from './portemanteau';
 import { preparerCombat } from './preparation';
 import {
-  abandonnerQuete, accepterQuete, empechementQuete, marqueurPnj, progression, quetesARendre, quetesEnCours, quetesPour, quetesProposees, suivreQuete, terminerQuete
+  abandonnerQuete, accepterQuete, empechementQuete, marqueurPnj, progression, queteMontree, quetesARendre, quetesEnCours, quetesPour, quetesProposees, suivreQuete, terminerQuete
 } from './quetes';
 import { chargerCompte, importerAncien } from './sauvegarde';
 import { attendreSecret, donnerAuSecret, essaiSecret, repondreAuSecret, revenirSecret, secrets, secretTrouve, secretVisible, toucherSecret, tournerSecret } from './secrets';
@@ -74,7 +74,7 @@ const enPlus = {
   nourrir, croissance, friandisesPour, betesPour, estBete,
   niveauMetier, progresMetier, coupDoeil, xpRecette, xpFabrication, tenue, paliersTenue,
   prixDeRachat, deposerBle, reprendreBle, prixConseille, retirerAnnonce, articlesDuComptoir,
-  expliquer, quetesEnCours, quetesARendre, quetesPour, empechementQuete, abandonnerQuete, suivreQuete, marqueurPnj, noeudDialogue, texteRecompenses, rencontrer,
+  expliquer, queteMontree, quetesEnCours, quetesARendre, quetesPour, empechementQuete, abandonnerQuete, suivreQuete, marqueurPnj, noeudDialogue, texteRecompenses, rencontrer,
   arriver, allumerFour, voyagerParFour, retourAuFour, lieuDeRepos, avancerTemps,
   cap, ciblesDeQuete, proies, repere, poserRepere, routeVers,
   visite, difficulteOuverte, sortirDonjon, combatDonjon,

@@ -19,10 +19,10 @@ export const mordantDuMaitre = (classe: ClasseId, niveau: number): number => ent
 export function combatDuel(compte: Compte, pnj: string): { artisans: ArtisanCombat[]; monstres: MonstreCombat[]; options: OptionsCombat['options']; contexte: ContexteCombat } | null {
   const a = artisanActif(compte), maitre = D.existe('pnj', pnj) ? D.pnj(pnj) : null, classe = maitre?.dessin.classe;
   if (!maitre || !classe) return null;
-  const c = preparerCombat(a, a.aide ? 'ia' : 'joueur');
+  const c = preparerCombat(a, a.aide ? 'ia' : 'joueur'), aide = avecCoupDePouce(compte, { special: 'duel', groupe: pnj });
   return {
-    artisans: [{ ...c, victuailles: c.victuaillesMax }], monstres: [enMonstre({ nom: maitre.nom, classe, niveau: a.niveau }, `duel-${pnj}`, forceDuMaitre(classe, a.niveau), mordantDuMaitre(classe, a.niveau))],
-    options: { minuteur: compte.options.minuteur, ...avecCoupDePouce(compte, { special: 'duel', groupe: pnj }) },
+    artisans: [{ ...c, victuailles: c.victuaillesMax }], monstres: [enMonstre({ nom: maitre.nom, classe, niveau: a.niveau }, `duel-${pnj}`, forceDuMaitre(classe, a.niveau), mordantDuMaitre(classe, a.niveau), aide.echelleVictuailles)],
+    options: { minuteur: compte.options.minuteur, ...aide },
     contexte: { carteId: a.position.carte, groupe: pnj, special: 'duel', arrivage: 0, bonusCommande: { [a.id]: compte.options.bonusCommande } }
   };
 }

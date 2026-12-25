@@ -22,6 +22,8 @@ export interface Contenu {
   calendrier: { jours: JourCalendrier[]; lieu: Lieu } | null;
   grimoire: Map<string, { paires: { base: SortDef; declinaison: SortDef }[]; lieu: Lieu }>;
   courbes: { def: Courbes; lieu: Lieu } | null;
+  /** Le lexique : seuls ses textes nous regardent, son format est celui de son panneau. */
+  lexique: { mots: { id: string; mot: string; def: string }[]; lieu: Lieu } | null;
   ordre: ZoneOrdre[];
   casting: Map<string, Casting>;
   /** Combien d'entrées par fichier, pour le résumé. */
@@ -50,7 +52,7 @@ export function lireContenu(fichiers: Record<string, unknown>, casting: Casting[
   const c: Contenu = {
     zones: new Map(), monstres: new Map(), boss: new Map(), objets: new Map(), panoplies: new Map(), recettes: new Map(), recoltes: new Map(), metiers: new Map(), pnj: new Map(),
     dialogues: new Map(), quetes: new Map(), boutiques: new Map(), donjons: new Map(), succes: new Map(), secrets: new Map(), curiosites: new Map(), classes: new Map(), cartes: new Map(), calendrier: null, grimoire: new Map(),
-    courbes: null, ordre: [], casting: new Map(casting.map(k => [k.zone, k])), fichiers: 0
+    courbes: null, lexique: null, ordre: [], casting: new Map(casting.map(k => [k.zone, k])), fichiers: 0
   };
   const partout = new Map<string, { table: string; lieu: Lieu }>();
 
@@ -96,7 +98,7 @@ export function lireContenu(fichiers: Record<string, unknown>, casting: Casting[
     }
     if (nom === 'courbes') { c.courbes = { def: json as Courbes, lieu }; continue; }
     // Le lexique n'est lu que par son panneau (src/ui/panneaux/lexique.ts), qui a son propre format.
-    if (nom === 'lexique' && dossier === 'communs') continue;
+    if (nom === 'lexique' && dossier === 'communs') { c.lexique = { mots: (json as { mots?: { id: string; mot: string; def: string }[] } | null)?.mots ?? [], lieu }; continue; }
     if (nom === 'zones-ordre') { c.ordre = Array.isArray(json) ? json as ZoneOrdre[] : []; continue; }
     if (nom === 'calendrier') {
       if (!Array.isArray(json)) { r.faute('format', lieu, 'une liste de 366 jours est attendue', 'Écris [ { "jour": 1, … }, … ].'); continue; }

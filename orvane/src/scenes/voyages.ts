@@ -54,6 +54,8 @@ export const GESTES: Partial<Record<MoyenVoyage, Geste>> = {
   escalier: { sons: [['pas-pierre', 0], ['pas-pierre', 130], ['pas-pierre', 260]], bond: 0, va: entrer(12), duree: 320 },
   porte: { sons: [['porte', 0]], bond: 0, va: entrer(0), duree: 220 },
   'grande-pelle': { sons: [['bond', 0]], bond: 60, va: p => ({ z: 20 + 520 * p * p, alpha: 1 - part(p, 0.75, 1) }), duree: 640 },
+  // On s'assoit, on pique du nez, et l'on part en rêve, comme une bulle.
+  sieste: { sons: [['calin', 0]], bond: 24, va: p => ({ x: 9 * Math.sin(p * 9) * p, z: 12 + 64 * p * p, alpha: 1 - part(p, 0.45, 1) }), duree: 960 },
   // Sans rien à emprunter : la mouette vous soulève par les bretelles
   'retour-au-four': { sons: [['bond', 0]], bond: 0, va: p => ({ x: 34 * p * p, z: 420 * p * p, alpha: 1 - part(p, 0.75, 1) }), duree: 700 }
 };
@@ -87,9 +89,10 @@ export async function partir(moyen: MoyenVoyage, { vue, pions, passage, engin }:
 /** On débarque : la brigade est déjà à sa place, elle y arrive depuis le passage (ou du ciel). */
 export function arriver(moyen: MoyenVoyage, { vue, pions, passage, engin }: Trajet): Promise<void> {
   const g = GESTES[moyen]; if (!g || !pions.length) return Promise.resolve();
-  const chute = !passage || TOMBE.has(moyen), x0 = engin?.x ?? 0, y0 = engin?.y ?? 0, venir = chute ? 420 : g.duree * 0.6, sauter = chute ? 160 : g.bond ? 260 : 170, total = venir + sauter, k = venir / total;
-  const plan = g.dedans && passage ? profondeur(passage[0], passage[1], 0) - 0.6 : undefined, haut = moyen === 'retour-au-four' ? 200 : 260;
-  if (chute) son.jouer('choc', { delai: venir }); else if (moyen !== 'four-banal') son.jouer(g.sons[0]![0]);
+  // On se réveille en douceur : du ciel, mais de pas bien haut, et sans bruit.
+  const reveil = moyen === 'sieste', chute = !passage || TOMBE.has(moyen), x0 = engin?.x ?? 0, y0 = engin?.y ?? 0, venir = chute ? 420 : g.duree * 0.6, sauter = chute ? 160 : g.bond ? 260 : 170, total = venir + sauter, k = venir / total;
+  const plan = g.dedans && passage ? profondeur(passage[0], passage[1], 0) - 0.6 : undefined, haut = reveil ? 44 : moyen === 'retour-au-four' ? 200 : 260;
+  if (chute) son.jouer(reveil ? 'calin' : 'choc', { delai: venir }); else if (moyen !== 'four-banal') son.jouer(g.sons[0]![0]);
   const geste = (pion: Pion, tete: boolean): ((p: number) => Envol) => {
     const d = ecart(vue, pion, passage), pose = g.va(0);
     return p => {

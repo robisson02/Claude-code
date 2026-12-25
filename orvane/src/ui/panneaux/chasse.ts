@@ -44,7 +44,7 @@ function enChasse(c: C, e: EtatChasse): void {
       h('p.piste__vers', null, h('span.piste__fleche', { 'aria-hidden': 'true', style: { '--sens': `${FLECHE[i.bord]}deg` } }), majuscule(`vers ${i.vers}`)),
       h('p.piste__quoi', null, 'jusqu’à voir', h('strong', null, fr(i.nom)))
     ]) : carton(portrait(CHASSE.malle, 132), [h('p.piste__vers', null, 'Au bout de la piste'), h('p.piste__quoi', null, 'cherche', h('strong', null, D.monstre(CHASSE.malle).nom))]),
-    h('p.piste__ou', null, fr(e.malle ? e.malle.carte === ici ? 'Elle est juste là. Touche-la, elle déteste ça.' : `Elle t’attend ici : ${adresse(e.malle.carte)}.` : e.indice!.manque ? `Trop loin ! C’était ici : ${adresse(e.indice!.carte)}.` : i!.depuis === ici ? 'Marche tout droit. Touche le décor pour fouiller.' : `Pars d’ici : ${adresse(i!.depuis)}. Puis marche tout droit, et touche le décor pour fouiller.`)));
+    h('p.piste__ou', null, fr(e.malle ? e.malle.carte === ici ? 'Elle est juste là. Touche-la, elle déteste ça.' : `Elle t’attend ici : ${adresse(e.malle.carte)}.` : e.indice!.manque ? `Trop loin ! C’était ici : ${adresse(e.indice!.carte)}.` : systeme.decorCherche(jeu.compte, ici) ? 'Marche tout droit. Touche le décor pour fouiller.' : `Pars d’ici : ${adresse(i!.depuis)}. Puis marche tout droit, et touche le décor pour fouiller.`)));
   if (c.etat.laisser) {
     c.corps.append(h('div.piste__laisser', { role: 'alert' }, h('p', null, fr(e.trouves ? `Laisser cette piste ? ${e.trouves > 1 ? 'Les indices trouvés seront perdus' : 'L’indice trouvé sera perdu'}.` : 'Laisser cette piste ?')), h('div.piste__boutons', null,
       bouton('Je continue', { genre: 'cuivre', petit: true, cle: 'garder', clic: () => { c.etat.laisser = false; c.rafraichir(); } }),
@@ -67,5 +67,5 @@ function aPrendre(c: C): void {
       icone: h(`span.piste__lot${longue ? '.piste__lot--grand' : ''}`, null, Array.from({ length: longue ? 3 : 1 }, () => tresse(longue ? 30 : 42))), titre: longue ? 'Une grande chasse' : 'Une petite chasse',
       detail: `${systeme.indicesEnTout({ longue })} indices, puis ${somme(CHASSE.tresses[longue ? 1 : 0], D.objet(CHASSE.monnaie).nom)}`, droite: iconeUi('menu-valider', 26), cle: longue ? 'grande-chasse' : 'petite-chasse', clic: () => prendre(longue)
     }))),
-    h('p.piste__note', null, fr(`Les Tresses d’or s’échangent chez ${dansLaPhrase('Ella Trouvé')}, à la Descente de Grand-Étal. En brigade, chacun reçoit les siennes.`)));
+    h('p.piste__note', null, fr(`Les Tresses d’or s’échangent chez ${dansLaPhrase('Ella Trouvé')}, à la Bonne Descente, à Grand-Étal. En brigade, chacun reçoit les siennes.`)));
 }

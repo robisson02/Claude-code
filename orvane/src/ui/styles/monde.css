@@ -493,6 +493,8 @@
 .secret small { font-size: .9rem; color: var(--encre-2); }
 .secret p { margin-top: 3px; }
 /* La collection des curiosités */
+/* Quatre onglets tiennent sur un petit téléphone sans leurs images. */
+@media (max-width: 480px) { &[data-panneau='succes'] .onglet { padding: 6px 7px; } &[data-panneau='succes'] .onglet > .icone { display: none; } }
 .curios { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 8px; margin-top: 12px; }
 .curios > li { display: grid; }
 .curio { display: grid; grid-template-rows: auto 1fr; justify-items: center; align-items: center; gap: 4px; min-width: 0; padding: 9px 5px 8px; border: 0; border-radius: 13px; font: 700 .92rem/1.16 var(--titre); color: inherit; text-align: center; background: rgb(255 250 236 / .72); box-shadow: 0 2px 4px rgb(70 35 0 / .18); cursor: pointer; overflow-wrap: anywhere; }

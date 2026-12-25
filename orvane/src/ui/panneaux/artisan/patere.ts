@@ -28,8 +28,9 @@ function decrire(t: TenueGardee): string {
 
 function garder(a: Artisan, i: number): void { dire(systeme.accrocher(a, i), `Tenue gardée sur la patère ${i + 1} : pièces, points et sorts.`, 'equiper'); }
 async function ouGarder(a: Artisan, l: readonly Patere[]): Promise<void> {
+  // La même tenue pend déjà : on la remet à sa place, avec l'ordre des sorts d'aujourd'hui
   const deja = l.findIndex(p => p.portee && !p.manque.length);
-  if (deja >= 0) { message(fr(`Cette tenue pend déjà à la patère ${deja + 1}.`)); return; }
+  if (deja >= 0) { garder(a, deja); return; }
   if (l.every(p => !p.tenue)) { garder(a, 0); return; }
   const v = await choisir('Garder ma tenue', l.map((p, i) => ({ id: String(i), texte: p.tenue ? `Remplacer la patère ${i + 1}` : `Patère ${i + 1}`, detail: p.tenue ? decrire(p.tenue) : 'Vide', icone: p.tenue ? pendue(p.tenue, 34) : 'menu-plus' })), { texte: 'Pièces, points et sorts : tout reviendra d’un toucher.' });
   if (v !== null) garder(a, Number(v));
@@ -57,7 +58,7 @@ export function portemanteau(a: Artisan): HTMLElement {
   const l = systeme.portemanteau(a);
   return h('section.portemanteau', { 'aria-label': 'Portemanteau' },
     l.map((p, i) => {
-      const t = p.tenue, b = h(`button.patere${t ? '' : '.patere--vide'}`, { type: 'button', data: { cle: `patere-${i}` }, 'aria-pressed': t ? String(p.portee) : null, 'aria-label': fr(`Patère ${i + 1} : ${t ? `${decrire(t)}${p.portee ? ', portée' : p.manque.length ? ', incomplète' : ''}` : 'vide'}`), onclick: () => void toucher(a, p, i) },
+      const t = p.tenue, b = h(`button.patere${t ? '' : '.patere--vide'}`, { type: 'button', data: { cle: `patere-${i}` }, 'aria-pressed': t ? String(p.portee) : null, 'aria-label': fr(`Patère ${i + 1} : ${t ? `${decrire(t)}${p.portee ? ', portée' : ''}${p.manque.length ? ', incomplète' : ''}` : 'vide'}`), onclick: () => void toucher(a, p, i) },
         t ? [pendue(t, 36), h('span.patere__points', { 'aria-hidden': 'true' }, forts(t).map(e => element(e, 17)))] : null);
       if (p.manque.length) b.append(h('span.patere__manque', { 'aria-hidden': 'true' }, '!'));
       return b;

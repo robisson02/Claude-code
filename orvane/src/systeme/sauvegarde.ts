@@ -108,7 +108,7 @@ function reparerCompte(brut: Brut, note: (t: string) => void): Compte {
   for (const a of compte.artisans) relancerQuetes(compte, a);
   // Avant la version 3, seul le meneur recevait ce qu'une conversation remettait : ses équipiers restaient en plan
   for (const a of compte.artisans) for (const r of rendreLesDons(compte, a)) note(`${a.nom} : ${texteRendu(r)}. C'est rendu.`);
-  if (ecrite < 3) for (const r of rendreLesBetes(compte)) note(`${r.artisan.nom} : « ${objet(r.objet).nom} » t'attend dans ton sac, pour une quête déjà finie.`);
+  if (ecrite < 3) for (const r of rendreLesBetes(compte)) note(`${r.artisan.nom} : « ${objet(r.objet).nom} » t'attend dans ton sac : le cadeau d'une quête, oublié en chemin.`);
   const merites = rattraperSucces(compte);
   if (merites) note(merites > 1 ? `${merites} succès déjà mérités t'attendent dans ton carnet.` : 'Un succès déjà mérité t\'attend dans ton carnet.');
   return compte;

@@ -137,6 +137,22 @@ describe('à deux', () => {
     expect(combien(r.compte)).toEqual([1, 1]);
     expect(combien(systeme.chargerCompte(JSON.stringify(r.compte)).compte)).toEqual([1, 1]);
   });
+  it('une bête remise au milieu d\'une quête encore ouverte revient aussi à l\'équipier, sans jamais doubler', () => {
+    const { compte, A, B } = duo(), q = D.quete('prives-de-desert'), bete = 'fennectar', apres = q.etapes.find(e => e.id === 'e4')!, combien = (c: Compte) => c.artisans.map(a => systeme.compter(a, bete));
+    for (const a of [A, B]) a.quetes[q.id] = { etat: 'encours', etape: apres.id, compteurs: apres.objectifs.map(() => 0) };
+    donner(A, bete, 1);
+    const vieux = JSON.parse(JSON.stringify(compte)); vieux.version = 2;
+    const { compte: c } = systeme.chargerCompte(vieux);
+    expect(combien(c)).toEqual([1, 1]);
+    // Reprise du début, la conversation ne la redonne ni à l'un ni à l'autre
+    jeu.installer(c);
+    for (const a of c.artisans) systeme.executer(c, a, [{ type: 'valider-etape', quete: q.id, etape: 'e3', pnj: 'x' } as unknown as ActionDialogue, { type: 'donner', objet: bete, n: 1 } as ActionDialogue]);
+    expect(combien(c)).toEqual([1, 1]);
+    // Avant l'étape du cadeau, personne n'y a droit
+    for (const a of [A, B]) a.quetes[q.id] = { etat: 'encours', etape: 'e2', compteurs: [0] };
+    const tot = JSON.parse(JSON.stringify(compte)); tot.version = 2; tot.artisans[0].sac = [];
+    expect(combien(systeme.chargerCompte(tot).compte)).toEqual([0, 0]);
+  });
   it('abandonner et reprendre une quête ne donne pas une deuxième monture', () => {
     const { compte, A } = duo(), q = D.quete('ne-sous-une-bonne-feuille'), don = q.etapes.map(e => contenuCourant().dialogues.get(e.dialogue ?? '')).flatMap(d => d?.noeuds ?? []).flatMap(n => n.reponses).flatMap(r => r.actions ?? []).find(a => a.type === 'donner')!;
     A.niveau = 200;

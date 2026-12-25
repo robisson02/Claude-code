@@ -12783,7 +12783,7 @@
       },
       {
         "id": "offre-2",
-        "texte": "La Tresse était dans une malle. Les Enseignes ramassent tout ce qui brille, ça l'avale, et elles l'enterrent. Il y a des traces, d'un décor à l'autre. Au bout, il y a des dents.",
+        "texte": "La Tresse était dans une malle. Les Enseignes ramassent tout ce qui brille, la malle l'avale, et elles enterrent la malle. Il y a des traces, d'un décor à l'autre. Au bout, il y a des dents.",
         "reponses": [
           {
             "texte": "Je veux bien une piste.",
@@ -12808,7 +12808,7 @@
       {
         "id": "bavardage-2",
         "texte": "Depuis ce matin. J'ai trouvé onze chaussures, et un escalier. On me dit qu'il était déjà là. Ça compte quand même.",
-        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Regarder où tu mets les pieds.)" }]
+        "reponses": [{ "texte": "Et sinon…", "vers": "suite" }, { "texte": "(Regarder où l'on met les pieds.)" }]
       },
       {
         "id": "suite",
@@ -12840,7 +12840,7 @@
             "vers": "bavardage-1"
           },
           { "texte": "Tu creuses depuis longtemps ?", "vers": "bavardage-2" },
-          { "texte": "(Regarder où tu mets les pieds.)" }
+          { "texte": "(Regarder où l'on met les pieds.)" }
         ]
       },
       {
@@ -12854,7 +12854,7 @@
             "vers": "bavardage-1"
           },
           { "texte": "Tu creuses depuis longtemps ?", "vers": "bavardage-2" },
-          { "texte": "(Regarder où tu mets les pieds.)" }
+          { "texte": "(Regarder où l'on met les pieds.)" }
         ]
       },
       {
@@ -12887,7 +12887,7 @@
             "vers": "bavardage-1"
           },
           { "texte": "Tu creuses depuis longtemps ?", "vers": "bavardage-2" },
-          { "texte": "(Regarder où tu mets les pieds.)" }
+          { "texte": "(Regarder où l'on met les pieds.)" }
         ]
       },
       {
@@ -12920,7 +12920,7 @@
             "vers": "bavardage-1"
           },
           { "texte": "Tu creuses depuis longtemps ?", "vers": "bavardage-2" },
-          { "texte": "(Regarder où tu mets les pieds.)" }
+          { "texte": "(Regarder où l'on met les pieds.)" }
         ]
       }
     ]

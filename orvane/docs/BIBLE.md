@@ -44,7 +44,7 @@ du code, voir `ARCHITECTURE.md`.
   niveau 90, les trois quarts au Grand Fournil (`partDeQuete`, `outils/validation/quetes.ts`). Un artisan seul qui fait toutes les quêtes n'a
   aucun combat libre à chercher avant le niveau 90, puis de 12 à 41 par pays (`npx tsx outils/parcours.ts`). Combats-équivalents pour passer du niveau n au suivant : T(n) = 1 + 0,006 × n^1,6.
   XP à gagner au niveau n = T(n) × XP d'un combat de référence de ce niveau (partie 9). La table est générée par
-  `outils/courbes.ts` et figée dans `donnees/courbes.json`.
+  `outils/courbes.ts` et figée dans `donnees/communs/courbes.json`.
 - **5 points de caractéristique par niveau**, placés librement (affinités F, E, T, S, C, Victuailles) ; paliers de coût et effets
   secondaires du contrat ; « Répartir pour moi » (un ou deux éléments, ceux qui donnent le tour le plus fort avec les sorts et l'équipement du
   moment, et de quoi tenir debout en Victuailles) ; on peut tout reprendre gratuitement, hors combat, dans le panneau Artisan.
@@ -98,7 +98,7 @@ du code, voir `ARCHITECTURE.md`.
   même chose : ce qu'on frappe en un tour × ce qu'on peut encaisser. Aucun ne compte les sorts d'un élément, tous comptent leurs dégâts
   (`src/systeme/conseil.ts`, `points.ts`, `equipement.ts`). Mesuré boss par boss avec `outils/simuler.ts --boss --equipement vrai`.
 - **Les cinq éléments se valent** : à équipement égal, un artisan seul perd à peu près autant de Victuailles contre un boss dans chacun des cinq
-  éléments. Chaque élément a ses boss, ceux qui le craignent : Éclair 9, Flambée 8, Eaudace 5, Soufflé 4, Terroir 3. Dans la fiche d'un boss,
+  éléments. Chaque élément a ses boss, ceux qui le craignent : Flambée 9, Éclair 8, Eaudace 5, Soufflé 4, Terroir 3. Dans la fiche d'un boss,
   `faible` est l'intention et `conservation` ce qui compte en combat : changer les deux ensemble.
 - **Les pièces de métier** (panoplies de classe, outil, première médaille) se gagnent dans les quêtes de classe et ne se vendent pas. Elles changent un sort de la
   classe et sa déclinaison : un CM de moins, plus de Rayon, une relance plus courte, un lancer de plus par tour, plus de force, plus besoin de voir la cible. Ce
@@ -112,7 +112,7 @@ du code, voir `ARCHITECTURE.md`.
 
 ### 3.3 Les outils et le Coup d'outil
 Un outil a une attaque (le « Coup d'outil », première case de la barre) : CM (3 à 5), Rayon, forme, lignes de dégâts par élément,
-taux de coup de maître, 1 fois par tour. Familles d'outils : rouleau, couteau, hachoir, louche, fouet, spatule, harpon, canne à pêche,
+taux de coup de maître, 1 fois par tour (2 pour un seul couteau). Familles d'outils : rouleau, couteau, hachoir, louche, fouet, spatule, harpon, canne à pêche,
 feuille de boucher, râpe, poêle, pelle à enfourner, serpette. Un outil peut être réservé à une classe : celui du maître (niveau 100) frappe dans l'élément le plus
 fort de l'artisan, quel qu'il soit. Sans outil : « Mains nues »
 (3 CM, contact, Terroir faible).
@@ -172,7 +172,7 @@ Le détail de chaque zone (paysage, jeux de mots, monstres, boss, donjon, mécan
 
 ### 4.4 Les cartes d'une zone
 Neuf cartes par zone, chacune avec un nom en jeu de mots et un rôle :
-- **1 village** : le Four banal de la zone, 2 à 5 PNJ, un marchand, un établi (tous les artisanats), pas de monstres. C'est là
+- **1 village** : le Four banal de la zone, 2 à 6 PNJ (et ceux qui passent selon l'heure ou l'histoire), un marchand, un établi (tous les artisanats), pas de monstres. C'est là
   que la zone change quand son boss est vaincu (partie 8) ;
 - **1 entrée de donjon** : la porte, son gardien (qui vend ou échange la clé), un ou deux groupes de monstres ;
 - **6 cartes sauvages** : 2 à 4 groupes de monstres, des ressources à récolter, parfois un PNJ, un secret (voir plus bas) ;
@@ -244,7 +244,7 @@ La première fois qu'on entre dans un pays, un court texte le raconte (`texteArr
 - **Le coup de pouce** : une salle de donjon, un boss qu'on défie ou un maître qui a battu la brigade revient avec 10 % de Victuailles et de
   force en moins par essai perdu, 50 % au plus ; une victoire remet le compteur à zéro. Jamais au Service du soir, au Concours ni au Service
   sans fin. Un réglage le coupe.
-- **L'heure de pointe** : à partir de la manche 20, tous les coups des deux camps font 10 % de plus à chaque manche, et cela s'ajoute. Aucun
+- **L'heure de pointe** : à partir de la manche 20, tous les coups des deux camps font 10 % de plus à chaque manche, et cela se multiplie (+10 %, +21 %, +33 %…). Aucun
   combat ne dure pour toujours.
 
 ## 6. Métiers
@@ -294,8 +294,8 @@ niveau 192. Celles des pays (dix-sept mascottes, dix montures) se gagnent toujou
   objet, variation selon l'offre et la demande, taxe de 2 %. On y met en vente ses objets, ils partent en quelques minutes à quelques heures.
   Il se consulte de partout, par le menu « Plus ».
 - Le **garde-manger** (banque) : partagé entre les artisans du compte.
-- Les **Tresses d'or** ne se vendent ni ne s'achètent : on les gagne au bout d'une chasse (§8), et on les échange à l'étal d'Ella Trouvé, à la Descente de Grand-Étal,
-  contre trois panoplies (niveaux 20, 74 et 156), une mascotte et une monture que l'on ne trouve pas ailleurs.
+- Les **Tresses d'or** ne se vendent ni ne s'achètent : on les gagne au bout d'une chasse (§8), et on les échange à l'étal d'Ella Trouvé, à la Bonne Descente, à Grand-Étal,
+  contre trois panoplies (niveaux 18, 74 et 156), une mascotte et une monture que l'on ne trouve pas ailleurs.
 
 ## 8. Quêtes et histoire
 - **La Reconquête des étals**, l'histoire principale : un chapitre par zone (27), 5 à 8 étapes chacun. Le chapitre montre ce que l'Enseigne
@@ -306,18 +306,18 @@ niveau 192. Celles des pays (dix-sept mascottes, dix montures) se gagnent toujou
   revient partout : **le Compagnon du Tour**, un apprenti qui fait son tour d'Orvane un chapitre devant ou derrière toi. Les Fèves
   légendaires, cachées dans les chapitres clés, sont la clé du Grand Fournil. Fin : au Nid d'Orage, rendre l'Éclair, rallumer le
   premier four.
-- **Quêtes secondaires** : 3 à 5 par zone (habitants, métiers, secrets, défis).
+- **Quêtes secondaires** : 3 à 5 par zone, 7 à Grand-Étal (habitants, métiers, secrets, défis).
 - **Quêtes de classe** : 5 par classe (niveaux 12, 50, 100, 150, 200), données par son maître à Grand-Étal, réservées à elle. Chacune vaut un niveau entier. Une seule
   histoire par maître, en cinq fois. Récompenses : une première pièce, la panoplie de niveau 50, l'outil, la panoplie de niveau 150, le chef-d'œuvre. On y fait **le geste
   de la classe** en combat (compté en jouant, dans n'importe quel combat) et on y affronte le maître deux fois, au niveau 100 puis 200 : **le duel**, un contre un, contre un
   artisan de la même classe joué par l'ordinateur, sans rien perdre en cas de défaite, et qu'on peut rejouer pour l'honneur. Sa force est réglée classe par classe
-  (`DUEL` dans `src/systeme/constantes.ts`) pour qu'on gagne quatre ou cinq fois sur six. Qui était déjà au niveau 200 avant ces quêtes garde son chef-d'œuvre.
+  (`DUEL` dans `src/systeme/constantes.ts`) pour que l'ordinateur gagne neuf fois sur dix bien habillé, et au moins deux fois sur trois avec des pièces ordinaires. Qui était déjà au niveau 200 avant ces quêtes garde son chef-d'œuvre.
 - **La Commande du jour** : une commande d'artisan différente chaque jour (calendrier de 366 fêtes gourmandes inventées), un objet à
   livrer, un bonus pour la journée (XP, Blé, récolte ou butin). Une date garde sa page : le 29 février a la sienne, qui ne sort qu'aux années bissextiles.
 - **Succès** : au moins 200 (zones, boss sous condition, collections, métiers, exploration, panoplies, humour), avec des points et
   des titres. Ceux de chaque zone sont montés tout seuls ; ceux de tout le jeu sont écrits dans `donnees/communs/succes.json`. Une partie
   commencée avec une version plus ancienne reçoit sans bruit ceux qu'elle méritait déjà.
-- **La chasse aux Tresses d'or**, dès le niveau 13, avec Ella Trouvé (quête « Qui cherche truffe »), puis d'où l'on veut par le menu « Plus ». Un **indice** donne une direction et un
+- **La chasse aux Tresses d'or**, dès le niveau 10, avec Ella Trouvé (quête « Qui cherche truffe »), puis d'où l'on veut par le menu « Plus ». Un **indice** donne une direction et un
   décor : « Vers l'est, jusqu'à voir : l'Épouvan-ail ». On marche tout droit, de carte en carte, jusqu'à le reconnaître ; on le touche, on **fouille**, et l'indice suivant en sort.
   Trois indices pour une petite chasse, six pour une grande, une seule à la fois pour tout le compte. Au bout, **la Malle-Honnête** sort de terre : un monstre rare, un niveau au-dessus
   de la brigade, qui rend à chacun une Tresse d'or (trois pour une grande chasse) et paie en XP et en Blé la marche qui a mené à elle, environ deux combats et demi, ou quatre et demi.
@@ -356,7 +356,7 @@ niveau 192. Celles des pays (dix-sept mascottes, dix montures) se gagnent toujou
 - **Dans les deux**, le niveau de l'épreuve est à mi-chemin entre le plus haut niveau de la brigade et sa moyenne : emmener des débutants n'adoucit
   presque rien. Fermer le jeu en plein étage ou en plein match ne coûte rien (une batterie vide n'est pas une défaite) : on le rejoue. Abandonner compte comme perdu.
 - **Le boss secret, le Colissos** (niveau 200) : après la fin, un colis géant livré par erreur à Grand-Étal, qu'on finit par trouver au Dernier
-  Kilomètre, dans la Massif-Centrale. Il ne bouge pas : son tapis roulant pose des cartons annoncés une manche à l'avance. On garde un carton pour
+  Kilomètre, dans le Massif-Centrale. Il ne bouge pas : son tapis roulant pose des cartons annoncés une manche à l'avance. On garde un carton pour
   que sa ficelle tienne, sinon un boss « reconditionné » en sort ; un tampon « Retour gratuit » renvoie le coup suivant, et se signe pour 1 CM.
   Il ne compte pas pour libérer le pays, et ses succès restent cachés.
 

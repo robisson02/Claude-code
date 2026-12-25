@@ -60,8 +60,9 @@ function creer(): Hud {
   const dPortrait = partie(portrait), dVie = partie(vie), dXp = partie(xp), dEquipe = partie(equipe), dBle = partie(ble), dSuivi = partie(suivi);
 
   /** Une piste de Tresses d'or prend la place de la quête : par où, et jusqu'à quoi. */
-  function majPiste(e: EtatChasse): void {
-    const i = systeme.indice(jeu.compte), titre = i ? `Indice ${i.trouves + 1} sur ${i.total}` : 'Au bout de la piste', texte = fr(i ? `Vers ${i.vers}, jusqu’à voir : ${i.nom}` : `Affronte ${dansLaPhrase(D.monstre(CHASSE.malle).nom)}`);
+  function majPiste(e: EtatChasse, ici: string): void {
+    const i = systeme.indice(jeu.compte), titre = !i ? 'Au bout de la piste' : i.manque && i.manque !== ici ? 'Trop loin !' : `Indice ${i.trouves + 1} sur ${i.total}`;
+    const texte = fr(!i ? `Affronte ${dansLaPhrase(D.monstre(CHASSE.malle).nom)}` : i.manque ? i.manque === ici ? `C’est ici : ${i.nom}` : `Reviens ici : ${D.carte(i.manque).carte.nom}` : `Vers ${i.vers}, jusqu’à voir : ${i.nom}`);
     suivi.hidden = false; poserAttribut(suivi, 'data-prete', null);
     dSuivi(`piste/${titre}/${texte}/${e.malle?.carte}`, () => [i ? iconeDecor(i.decor, 34) : iconeUi('menu-coffre', 26), h('span.suivi__texte', null, h('strong', null, titre), h('span', null, texte))]);
     poserAttribut(suivi, 'aria-label', `Chasse aux Tresses d’or. ${titre}. ${texte}`);
@@ -75,7 +76,7 @@ function creer(): Hud {
   }
   function majQuete(a: Artisan): void {
     const e = systeme.chasse(jeu.compte), avis = systeme.primeSuivie(jeu.compte);
-    if (e?.suivie) { majPiste(e); return; }
+    if (e?.suivie) { majPiste(e, a.position.carte); return; }
     if (avis) { majPrime(avis, a.position.carte); return; }
     const id = a.queteSuivie, p = id && D.existe('quete', id) ? systeme.progression(a, id) : null, prete = !!id && systeme.quetesARendre(a).some(q => q.id === id);
     // La même chose que la boussole, si elle montre l'un des objectifs ; sinon le premier qui manque

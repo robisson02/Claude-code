@@ -6,7 +6,7 @@ import type { Artisan, Compte, InstanceObjet } from '../types/etat';
 import { caracteristiques } from './caracteristiques';
 import { brigade } from './compte';
 import { evaluer } from './conditions';
-import { pourLaQueteSeule, remetQuelqueChose, type Don } from './dons';
+import { cleDuCadeau, pourLaQueteSeule, remetQuelqueChose, type Don } from './dons';
 import { recevoir, signalerPour } from './evenements';
 import { attendDeLAide, nouvellesDuNid } from './implantation';
 import { bleRecu, gagnerXp, xpRecue } from './niveaux';
@@ -207,7 +207,7 @@ function empechement(compte: Compte, artisan: Artisan, actions: readonly ActionD
  * (null). Un objet qui ne sert qu'à la quête se redonne toujours.
  */
 function remettreDon(compte: Compte, artisan: Artisan, a: Don, repere: string): InstanceObjet[] | null {
-  const cle = repere && !pourLaQueteSeule(a.objet) ? `cadeau:${repere}:${a.objet}:${artisan.id}` : '';
+  const cle = repere && !pourLaQueteSeule(a.objet) ? cleDuCadeau(repere, a.objet, artisan) : '';
   if (cle && compte.compteurs[cle]) return null;
   if (cle) compte.compteurs[cle] = 1;
   return recevoir(compte, artisan, creerObjets(a.objet, a.n));

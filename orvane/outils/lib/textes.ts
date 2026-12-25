@@ -55,7 +55,7 @@ export function verifierTypographie(t: string): DefautTexte[] {
 // ---------------------------------------------------------------------------------------------------------------------
 
 const ACCENTS: Record<string, string> = Object.fromEntries((
-  'tres:très apres:après meme:même memes:mêmes deja:déjà voila:voilà bientot:bientôt plutot:plutôt aussitot:aussitôt etre:être etait:était etaient:étaient etais:étais '
+  'tres:très apres:après poele:poêle poeles:poêles rape:râpe meme:même memes:mêmes deja:déjà voila:voilà bientot:bientôt plutot:plutôt aussitot:aussitôt etre:être etait:était etaient:étaient etais:étais '
   + 'epice:épice epices:épices etal:étal etals:étals etoile:étoile etoiles:étoiles legume:légume legumes:légumes creme:crème cremes:crèmes mere:mère meres:mères '
   + 'pere:père peres:pères frere:frère freres:frères derriere:derrière premiere:première premieres:premières derniere:dernière dernieres:dernières lumiere:lumière '
   + 'riviere:rivière matiere:matière maniere:manière poussiere:poussière fete:fête fetes:fêtes tete:tête tetes:têtes bete:bête betes:bêtes fenetre:fenêtre '
@@ -111,7 +111,9 @@ const PERMIS = /Proxi-Mite|Promo-Cachalot|Moineau-Prix|Champ-Pignon|Huit-à-Huî
 
 const motEntier = (mot: string, casse: string) => new RegExp(`(?<![\\p{L}\\d-])${mot.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\d]|-\\p{L})`, casse);
 const R_JEUX = JAMAIS_JEUX.map(m => [m, motEntier(m, 'iu')] as const);
-const R_MARQUES = JAMAIS_MARQUES.map(m => [m, motEntier(m, 'u')] as const);
+/** Des marques devenues des mots de tous les jours : on les écrit souvent sans majuscule, et on n'en veut pas davantage. */
+const COURANTES = new Set(['Caddie', 'Frigidaire', 'Scotch', 'Sopalin', 'Post-it', 'Tupperware', 'Nutella', 'Lego']);
+const R_MARQUES = JAMAIS_MARQUES.map(m => [m, motEntier(m, COURANTES.has(m) ? 'iu' : 'u')] as const);
 const R_DOUTEUX = DOUTEUX.map(m => [m, motEntier(m, 'iu')] as const);
 
 export function verifierMots(brut: string, o: { nom?: boolean; zone?: string } = {}): DefautTexte[] {

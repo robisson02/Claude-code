@@ -126,8 +126,15 @@ export function definirBrigade(compte: Compte, ids: readonly string[]): Resultat
     compte.brigade = membres.map(a => a!.id);
     changement('brigade', chef);
     for (const a of autres) { suivre(a, chef!); changement('brigade', a); }
+    dejaAuRepere(compte, chef!);
   });
   return { ok: true };
+}
+/** L'artisan qui passe devant se tient déjà sur la carte du repère : on y est. */
+function dejaAuRepere(compte: Compte, chef: Artisan): void {
+  if (compte.monde.repere !== chef.position.carte) return;
+  delete compte.monde.repere;
+  changement('repere');
 }
 /** Fait mener un artisan : un équipier passe devant ; un autre artisan part seul, d'où il s'était arrêté. */
 export function mener(compte: Compte, id: string): Resultat {
@@ -138,6 +145,7 @@ export function mener(compte: Compte, id: string): Resultat {
   compte.actif = i;
   compte.brigade = equipier ? [id, ...membres.filter(a => a !== chef).map(a => a.id)] : [id];
   changement('brigade', chef);
+  dejaAuRepere(compte, chef);
   return { ok: true };
 }
 /** Un artisan rend son tablier : ses affaires et son Blé vont au garde-manger. */

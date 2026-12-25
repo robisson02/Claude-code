@@ -37,22 +37,31 @@ function statsDe(niveau: number, element: Element): StatsArtisan {
     equipement: eq ? { affinites: { [element]: eq.affinite }, victuailles: eq.victuailles, levure: eq.levure, cm: eq.cm, pas: eq.pas, rideau: eq.rideau } : {}
   });
 }
-/** Le moteur n'ajoute ni affinité ni Levure aux coups d'un monstre : on les compte ici. Les Commis, eux, suivent leur propre règle. */
-function renforcer(effets: Brique[] | undefined, element: ElementSort, facteur: (e: ElementSort) => number): void {
+/**
+ * Le moteur n'ajoute ni affinité ni Levure aux coups d'un monstre : on les compte ici. Ses soins et ses boucliers suivent ses Victuailles (`tenue`), comme
+ * ceux d'un boss : ils en rendent toujours la même part. Les Commis, eux, suivent leur propre règle.
+ */
+function renforcer(effets: Brique[] | undefined, element: ElementSort, facteur: (e: ElementSort) => number, coups: number, tenue: number): void {
   for (const b of effets ?? []) {
+    const fois = (v: number | undefined, f: number) => Math.max(1, Math.round((v ?? 0) * f));
     if (b.type === 'degats' || b.type === 'soin') {
-      const f = facteur(b.element ?? (b.type === 'degats' ? element : 'N')), fois = (v: number | undefined) => Math.max(1, Math.round((v ?? 0) * f));
-      b.min = fois(b.min); b.max = fois(b.max);
-      if (Array.isArray(b.maitre)) b.maitre = [fois(b.maitre[0]), fois(b.maitre[1])];
+      const f = facteur(b.element ?? (b.type === 'degats' ? element : 'N')) * (b.type === 'degats' ? coups : tenue);
+      b.min = fois(b.min, f); b.max = fois(b.max, f);
+      if (Array.isArray(b.maitre)) b.maitre = [fois(b.maitre[0], f), fois(b.maitre[1], f)];
     }
-    if (b.type === 'si' || b.type === 'pose') renforcer(b.effets, element, facteur);
+    if (b.type === 'bouclier') b.valeur = fois(b.valeur, tenue);
+    if (b.type === 'pose' && b.victuailles) b.victuailles = fois(b.victuailles, tenue);
+    if (b.type === 'si' || b.type === 'pose') renforcer(b.effets, element, facteur, coups, tenue);
   }
 }
-/** Sa fiche de combattant. `force` : 1 pour un artisan bien équipé de son niveau. `mordant` : au-dessus de 1, des coups plus forts et d'autant moins de Victuailles. */
-export function enMonstre(a: Pick<ArtisanSimule, 'nom' | 'classe' | 'niveau'>, uid: string, force: number, mordant = 1): MonstreCombat {
+/**
+ * Sa fiche de combattant. `force` : 1 pour un artisan bien équipé de son niveau. `mordant` : au-dessus de 1, des coups plus forts et d'autant moins de
+ * Victuailles. `reste` : la part de ses Victuailles que lui laisse le coup de pouce (le combat l'applique ; ici, elle ne sert qu'à ses soins et boucliers).
+ */
+export function enMonstre(a: Pick<ArtisanSimule, 'nom' | 'classe' | 'niveau'>, uid: string, force: number, mordant = 1, reste = 1): MonstreCombat {
   const n = a.niveau, sorts = sortsDe(a, uid), s = statsDe(n, elementPrincipal(sorts)), victuaillesMax = Math.max(1, Math.round(s.victuailles * force / mordant));
-  const part = (v: number, c: 'O' | 'R') => v / Math.max(1, courbe(c, n)), facteur = (e: ElementSort) => force * mordant * (100 + s.carac.levure + (e === 'N' ? 0 : s.affinites[e])) / 100;
-  for (const x of sorts) renforcer(x.effets, x.element, facteur);
+  const part = (v: number, c: 'O' | 'R') => v / Math.max(1, courbe(c, n)), facteur = (e: ElementSort) => (100 + s.carac.levure + (e === 'N' ? 0 : s.affinites[e])) / 100;
+  for (const x of sorts) renforcer(x.effets, x.element, facteur, force * mordant, force / mordant * reste);
   const def: MonstreDef = {
     id: uid, nom: a.nom, zone: null, niveaux: [n, n], role: 'melee', comportement: sorts.some(x => x.rayon.max >= 4 && faitDesDegats(x.effets)) ? 'tire' : 'colle', famille: 'artisan',
     multiplicateurs: { victuailles: victuaillesMax / Math.max(1, courbe('H', n)), degats: 1 }, cm: s.cm, pas: s.pas, rayon: s.carac.rayon, ouverture: part(s.carac.ouverture, 'O'),

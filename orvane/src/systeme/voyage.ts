@@ -60,12 +60,11 @@ export function lieuDeRepos(compte: Compte, artisan: Artisan): string {
 /** Pose des artisans sur une carte, sans rien demander ni payer. */
 export function poser(compte: Compte, artisans: readonly Artisan[], carte: string, case_: Case = caseDArrivee(carte), regard: Direction = 'SE'): void {
   grouper('position', () => {
-    const vues = compte.monde.cartesVues, avant = brigade(compte)[0]?.position.carte, nouvelle = !vues.includes(carte), zone = zoneDeCarte(carte), pays = nouvelle && !!zone && !vues.some(c => zoneDeCarte(c) === zone);
+    const vues = compte.monde.cartesVues, nouvelle = !vues.includes(carte), zone = zoneDeCarte(carte), pays = nouvelle && !!zone && !vues.some(c => zoneDeCarte(c) === zone);
     for (const a of artisans) { a.position = { carte, case: [...case_], regard }; changement('position', a); }
     signalerPour(compte, artisans, { type: 'carte-visitee', carte });
     if (!artisans.includes(brigade(compte)[0]!)) return;
     if (compte.monde.repere === carte) { delete compte.monde.repere; changement('repere'); }
-    if (avant) depasser(compte, avant, carte);
     emettre('carte:entree', { carte, premiere: nouvelle, pays });
   });
 }
@@ -76,8 +75,10 @@ export function arriver(compte: Compte, o: { carte: string; case?: Case; regard?
   if (!carteDef(o.carte)) return refus('Ce chemin ne mène encore nulle part.');
   if (chef.ble < prix) return refus(`Ce voyage coûte ${nombre(prix)} Blé, tu en as ${nombre(chef.ble)}.`);
   return grouper('voyage', () => {
+    const de = chef.position.carte;
     chef.ble -= prix;
     poser(compte, tous, o.carte, o.case, o.regard);
+    if (o.moyen === 'marche') depasser(compte, de, o.carte);
     if (o.moyen) signalerPour(compte, tous, { type: 'voyage', moyen: o.moyen });
     return { ok: true };
   });

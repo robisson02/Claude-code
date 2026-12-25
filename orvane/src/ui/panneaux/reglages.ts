@@ -72,7 +72,7 @@ function sauvegarde(fermer: () => void, dansLeJeu: boolean): HTMLElement {
       try {
         const brut = zone.value.trim(), lu = systeme.chargerCompte(brut.startsWith('{') ? brut : await importerCode(brut)), qui = quiEstLa(lu.compte);
         if (!qui) return message('Il n’y a aucun artisan dans ce texte. Est-il entier ?', 'refus');
-        if (await confirmer(fr(`Dans cette sauvegarde : ${qui}.${compte.artisans.length ? ' Elle prendra la place de ta partie actuelle, qui sera gardée à part.' : ''}`), { titre: 'Reprendre cette partie ?', oui: 'Reprendre', danger: compte.artisans.length > 0 })) installer(lu.compte, lu.reparations.length ? `Partie reprise. ${lu.reparations[0]}` : 'Partie reprise. Bon retour en cuisine !');
+        if (await confirmer(fr(`Dans cette sauvegarde : ${qui}.${!compte.artisans.length ? '' : jeu.sauver() ? ' Elle prendra la place de ta partie actuelle, qui sera gardée à part.' : ' Elle prendra la place de ta partie actuelle, et cet appareil ne peut pas la garder : exporte-la d’abord.'}`), { titre: 'Reprendre cette partie ?', oui: 'Reprendre', danger: compte.artisans.length > 0 })) installer(lu.compte, lu.reparations.length ? `Partie reprise. ${lu.reparations[0]}` : 'Partie reprise. Bon retour en cuisine !');
       } catch { message('Ce texte n’est pas une sauvegarde d’Orvane, ou il en manque un bout.', 'refus'); }
     };
     montrer(h('p', null, 'Colle le texte que tu avais copié, du premier au dernier caractère.'), zone, bouton('Reprendre cette partie', { genre: 'principal', large: true, cle: 'reprendre', clic: () => void reprendre() }));

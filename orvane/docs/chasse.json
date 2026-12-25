@@ -3,7 +3,7 @@
   "malle": {
     "id": "malle-honnete", "nom": "La Malle-Honnête", "role": "tank", "comportement": "colle", "famille": "enseigne", "element": "T", "taille": 1.45,
     "victuailles": 1.5, "degats": 2.2, "conservation": { "T": 15, "F": -15 }, "xp": 4.2, "ble": 5.9,
-    "texte": "Les Enseignes l'ont enterrée pour garder ce qu'elle trouve. Elle garde tout, elle ne rend rien, et elle appelle ça de l'ordre.",
+    "texte": "Les Enseignes l'ont enterrée pour garder ce qu'elles trouvent. Elle garde tout, elle ne rend rien, et elle appelle ça de l'ordre.",
     "repliques": ["C'est à moi. Depuis tout de suite.", "Vide tes poches, je tiens le compte."],
     "sorts": [
       "Claque le couvercle | 3 cm : degats | Il se referme d'un coup sec. Recompte tes doigts.",

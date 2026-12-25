@@ -7,7 +7,7 @@ import type { Lieu } from './rapport';
 /** Longueurs conseillées, en signes ; le double est une faute. docs/CONTENU.md les reprend. */
 export const LONGUEURS = {
   nom: 36, nomSort: 32, titre: 54, texteObjet: 160, texteMonstre: 240, texteSort: 150, replique: 70, recherche: 90, sousTitre: 90, arrivee: 260, liberee: 320, carte: 200, passage: 70,
-  donjon: 260, noeud: 280, reponse: 60, resume: 280, etape: 210, phase: 170, conseil: 170, nomDefi: 44, defi: 150, succes: 130, fete: 40, indice: 230, encore: 120, trouve: 300, question: 160, long: 400
+  donjon: 260, noeud: 280, reponse: 60, resume: 280, etape: 210, phase: 170, conseil: 170, nomDefi: 44, defi: 150, succes: 130, fete: 40, indice: 230, encore: 120, trouve: 300, question: 160, long: 400, definition: 260
 } as const;
 type Longueur = keyof typeof LONGUEURS;
 
@@ -65,6 +65,8 @@ export function verifierTextes(x: Contexte): void {
     if (s.geste.type === 'repondre') s.geste.questions.forEach((q, i) => { lire(l, `geste.questions[${i}]`, q.texte, 'question'); [q.bonne, ...q.autres].forEach(t => { lire(l, `geste.questions[${i}]`, t, 'reponse'); }); });
   });
   tous(c.curiosites, (k, l) => { lire(l, 'nom', k.nom, 'nom', true); lire(l, 'texte', k.texte, 'encore'); });
+  // Les nombres du lexique sont lus dans le code au moment d'afficher : « {PIEGES_PAR_POSEUR} ».
+  for (const m of c.lexique?.mots ?? []) { const l = champ(c.lexique!.lieu, m.id); lire(l, 'mot', m.mot, 'nom'); lire(l, 'def', m.def.replace(/\{[^}]*\}/g, '3'), 'definition'); }
   for (const j of c.calendrier?.jours ?? []) { const l = champ(c.calendrier!.lieu, `jour ${j.jour}`); lire(l, 'fete', j.fete, 'fete'); lire(l, 'texte', j.texte, 'texteObjet'); }
 
   // Le grimoire garde ses textes d'origine (l'écran met les espaces) : on n'y cherche que les mots interdits.
@@ -83,4 +85,8 @@ export function verifierTextes(x: Contexte): void {
     });
   };
   uniques(c.objets, 'l\'objet'); uniques(c.monstres, 'le monstre'); uniques(c.pnj, 'le PNJ', true); uniques(c.quetes, 'la quête'); uniques(c.panoplies, 'la panoplie'); uniques(c.donjons, 'le donjon');
+  uniques(c.succes, 'le succès'); uniques(c.curiosites, 'la curiosité'); uniques(c.secrets, 'le secret');
+  // Le nom d'une curiosité sert d'indice à la chasse aux Tresses d'or : une carte du même nom enverrait ailleurs.
+  const simple = (t: string): string => t.toLowerCase().replace(/^(le|la|les|l['’]|un|une|du) ?/, '').replace(/[- ]/g, ' '), lieux = new Map([...c.cartes.values()].map(k => [simple(k.def.nom), k.def.id]));
+  tous(c.curiosites, (k, l) => { const la = lieux.get(simple(k.nom)); if (la) r.avertir('id-double', champ(l, 'nom'), `« ${k.nom} » : la carte « ${la} » s'appelle presque ainsi`, 'Change le nom de la curiosité.'); });
 }

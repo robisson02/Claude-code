@@ -53,7 +53,10 @@ export function aiguiser(sort: SortDef, bonus: readonly BonusSort[]): SortDef {
   for (const b of bonus) {
     s.cm = Math.max(1, s.cm + (b.cm ?? 0));
     if (s.cible !== 'soi' && s.rayon.max > 0) s.rayon.max += b.rayon ?? 0;
-    if (s.parTour > 0) s.parTour += (b.parTour ?? 0) + (b.relance && deTrop(s, -b.relance) ? 1 : 0);
+    const encore = b.relance && deTrop(s, -b.relance) ? 1 : 0;
+    if (s.parTour > 0) s.parTour += (b.parTour ?? 0) + encore;
+    // Une fois de plus, même seul face à une seule cible
+    if (encore && s.parCible > 0) s.parCible++;
     s.relance = Math.max(0, s.relance + (b.relance ?? 0));
     if (b.sansVue) s.vue = false;
     if (b.force) multiplierBriques(s.effets, 1 + b.force / 100);

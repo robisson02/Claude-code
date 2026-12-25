@@ -1,6 +1,7 @@
 // La chasse aux Tresses d'or à l'écran : le décor cherché luit quand on en approche, et au bout de la piste la malle sort de terre. Les règles sont dans src/systeme/chasse.ts.
 import type { CarteJouable } from '../types/api';
 import type { Case } from '../types/commun';
+import { traces } from '../monde/chasse';
 import { jeu } from '../noyau/jeu';
 import type { DecorVu, VueCarte } from '../rendu/carte';
 import { Effets } from '../rendu/effets';
@@ -15,6 +16,7 @@ const loin = ([a, b]: Case, [x, y]: Case): number => Math.abs(a - x) + Math.abs(
 export class Piste {
   private attente = 0;
   private effets: Effets | null = null;
+  private abordables: { decor: string; cases: Set<string> } | null = null;
   constructor(private readonly vue: VueCarte, private readonly carte: CarteJouable) {}
   detruire(): void { this.effets?.detruire(); this.effets = null; }
 
@@ -23,9 +25,11 @@ export class Piste {
     const id = systeme.decorCherche(jeu.compte, this.carte.id);
     return id ? this.vue.decorSous(x, y, d => d === id) : null;
   }
-  /** Le plus proche des décors de ce nom. */
+  /** Le plus proche des décors de ce nom, parmi ceux que l'on peut aller toucher : un exemplaire coincé derrière un mur n'aide personne. */
   proche(decor: string, de: Case): DecorVu | null {
-    return this.vue.decors.filter(d => d.pose.id === decor && !d.casse).sort((a, b) => loin(a.pose.case, de) - loin(b.pose.case, de))[0] ?? null;
+    if (this.abordables?.decor !== decor) this.abordables = { decor, cases: new Set((traces(this.carte, Infinity).get(decor) ?? []).map(t => String(t.case))) };
+    const { cases } = this.abordables;
+    return this.vue.decors.filter(d => d.pose.id === decor && !d.casse && cases.has(String(d.pose.case))).sort((a, b) => loin(a.pose.case, de) - loin(b.pose.case, de))[0] ?? null;
   }
   /** Chaque seconde : ce que l'on cherche luit quand on est tout près, ou une fois qu'on l'a manqué. */
   seconde(s: number, ici: Case): void {

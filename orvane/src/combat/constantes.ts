@@ -84,7 +84,7 @@ export const CONST = {
   DEFAITE_PART_XP: 0.5,
   COMMANDE_BONUS: { min: 25, max: 100 },
   MANCHES_FAIT_MINUTE: 5,
-  /** L'heure de pointe : à partir de cette manche, tous les coups des deux camps gagnent `pct` % à chaque manche, qui s'ajoutent. Aucun combat ne s'éternise. */
+  /** L'heure de pointe : à partir de cette manche, tous les coups des deux camps gagnent `pct` % à chaque manche, qui se multiplient. Aucun combat ne s'éternise. */
   HEURE_DE_POINTE: { manche: 20, pct: 10 },
   /** Boss : Victuailles et dégâts selon la brigade (indice = nombre d'artisans). */
   ADAPTATION_BOSS: [0.45, 0.45, 0.7, 0.85, 1],

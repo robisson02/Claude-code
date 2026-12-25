@@ -72,6 +72,9 @@ describe('les limites du bon sens', () => {
     expect(avec(3, -2)).toEqual([1, 1]);
     expect(avec(2, -2)).toEqual([0, 2]);
     expect(avec(1, -1, 0)).toEqual([0, 0]);
+    // Seul face à une seule cible, la fois de plus doit servir aussi
+    const cibles = (parCible: number, relance: number) => aiguiser(sort({ relance, parTour: 1, parCible }), [{ sort: SORT, relance: -1 }]).parCible;
+    expect([cibles(1, 1), cibles(0, 1), cibles(1, 3)]).toEqual([2, 0, 1]);
   });
   it('un sort lancé sur soi reste sur soi, un sort sans limite par tour n\'en gagne pas', () => {
     expect(aiguiser(sort({ cible: 'soi', rayon: { min: 0, max: 0, modifiable: false } }), [{ sort: SORT, rayon: 2 }]).rayon.max).toBe(0);

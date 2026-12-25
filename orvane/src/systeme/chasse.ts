@@ -11,6 +11,7 @@ import { artisanActif, brigade, niveauDEpreuve } from './compte';
 import { CHASSE } from './constantes';
 import { signalerPour } from './evenements';
 import { aleaNeuf, refus } from './outils';
+import { laisserLeRepere } from './repere';
 import { annoncer, changement, grouper } from './signaux';
 
 export const VERS: Record<Bord, string> = { N: 'le nord', E: 'l\'est', S: 'le sud', O: 'l\'ouest' };
@@ -49,6 +50,7 @@ export function commencerChasse(compte: Compte, longue: boolean): Resultat {
     if (!p) continue;
     compte.monde.chasse = { niveau, longue, trouves: 0, indice: { depuis, ...p }, faits: [], suivie: true };
     delete compte.monde.primes?.suivi;
+    laisserLeRepere(compte);
     changement('chasse');
     return { ok: true };
   }
@@ -64,6 +66,7 @@ export function abandonnerChasse(compte: Compte): Resultat {
 export function suivreChasse(compte: Compte, oui: boolean): Resultat {
   const c = chasse(compte);
   if (!c) return refus('Aucune piste n\'est ouverte.');
+  if (oui) laisserLeRepere(compte);
   if (c.suivie !== oui) { c.suivie = oui; if (oui) delete compte.monde.primes?.suivi; changement('chasse'); }
   return { ok: true };
 }
@@ -73,10 +76,14 @@ export function suivreChasse(compte: Compte, oui: boolean): Resultat {
 // ---------------------------------------------------------------------------------------------------------------------
 
 /** L'indice en toutes lettres. */
-export interface VueIndice { decor: string; nom: string; bord: Bord; vers: string; depuis: string; trouves: number; total: number }
+export interface VueIndice {
+  decor: string; nom: string; bord: Bord; vers: string; depuis: string; trouves: number; total: number;
+  /** On est passé devant : la carte où revenir. */
+  manque: string | null;
+}
 export function indice(compte: Compte): VueIndice | null {
   const c = chasse(compte), i = c?.indice;
-  return i ? { decor: i.decor, nom: nomDecor(i.decor), bord: i.bord, vers: VERS[i.bord], depuis: i.depuis, trouves: c.trouves, total: indicesEnTout(c) } : null;
+  return i ? { decor: i.decor, nom: nomDecor(i.decor), bord: i.bord, vers: VERS[i.bord], depuis: i.depuis, trouves: c.trouves, total: indicesEnTout(c), manque: i.manque ? i.carte : null } : null;
 }
 const nomDecor = (decor: string): string => decorNomme(decor)?.nom ?? decor;
 
@@ -116,7 +123,7 @@ function placeDeLaMalle(id: string, [x, y]: Case): Case {
   return libre([x, y]) ?? [x, y];
 }
 
-/** On quitte la carte de l'indice par où il menait : on est passé devant sans le voir. La boussole y ramène, et le montre. */
+/** On quitte à pied la carte de l'indice par où il menait : on est passé devant sans le voir. La boussole y ramène, et le montre. */
 export function depasser(compte: Compte, de: string, vers: string): void {
   const i = chasse(compte)?.indice;
   if (!i || i.manque || i.carte !== de || monde.voisine(de, i.bord) !== vers) return;

@@ -28,11 +28,11 @@
   },
   {
     "id": "patacombes.defi-1",
-    "nom": "Les pieds au sec",
+    "nom": "À contre-courant",
     "categorie": "donjon",
     "texte": "Gagne sans qu'aucun artisan ait été poussé par le courant.",
     "points": 15,
-    "condition": { "type": "defi", "donjon": "cryptes-noyees", "defi": "les-pieds-au-sec" }
+    "condition": { "type": "defi", "donjon": "cryptes-noyees", "defi": "a-contre-courant" }
   },
   {
     "id": "patacombes.defi-2",

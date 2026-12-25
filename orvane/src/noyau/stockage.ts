@@ -1,16 +1,16 @@
 // Sauvegarde locale : ne plante jamais (navigation privée, stockage plein…), garde une copie de secours.
 const CLE = 'orvane';
+/** Ce que l'appareil a refusé d'écrire : plus récent que ce qu'il garde. */
 const memoire = new Map<string, string>();
 /** La copie de secours a cet âge au moins (en millisecondes) quand on la refait : trop fraîche, elle aurait les mêmes défauts que la sauvegarde. */
 const SECOURS = 5 * 60_000;
 const secouru = new Map<string, number>();
 
 function lireBrut(cle: string): string | null {
-  try { return localStorage.getItem(cle) ?? memoire.get(cle) ?? null; } catch { return memoire.get(cle) ?? null; }
+  try { return memoire.get(cle) ?? localStorage.getItem(cle); } catch { return null; }
 }
 function ecrireBrut(cle: string, valeur: string): boolean {
-  memoire.set(cle, valeur);
-  try { localStorage.setItem(cle, valeur); return true; } catch { return false; }
+  try { localStorage.setItem(cle, valeur); memoire.delete(cle); return true; } catch { memoire.set(cle, valeur); return false; }
 }
 /** Ce que l'appareil garde vraiment, sans regarder la mémoire. */
 function garde(cle: string): string | null { try { return localStorage.getItem(cle); } catch { return null; } }
@@ -48,8 +48,8 @@ export const stockage = {
     }
     return false;
   },
-  /** Garde à part la partie en cours, avant d'en installer une autre. `deCote` rend son texte, ou null. */
-  mettreDeCote(nom: string): void { const t = lireBrut(`${CLE}.${nom}`); if (t && lisible(t)) ecrireBrut(`${CLE}.${nom}.avant`, t); },
+  /** Garde à part la partie en cours, avant d'en installer une autre ; faux si l'appareil refuse. `deCote` rend son texte, ou null. */
+  mettreDeCote(nom: string): boolean { const t = lireBrut(`${CLE}.${nom}`); return !!t && lisible(t) && ecrireBrut(`${CLE}.${nom}.avant`, t); },
   deCote(nom: string): string | null { return lireBrut(`${CLE}.${nom}.avant`); },
   effacer(nom: string): void { for (const suffixe of ['', '.secours', '.avant']) oublier(`${CLE}.${nom}${suffixe}`); secouru.delete(`${CLE}.${nom}`); },
   /** Texte brut de l'ancien prototype (clé « orvane-proto-1 »), pour l'importer. */

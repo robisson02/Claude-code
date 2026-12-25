@@ -217,6 +217,11 @@ describe('le cap', () => {
     ok(systeme.arriver(compte, { carte: 'caverne.camp' }));
     expect(systeme.repere(compte), 'arrivé').toBeNull();
     expect(systeme.cap(compte, a)).toMatchObject({ quete: 'q-parler' });
+    // Quelqu'un d'autre passe devant, et il y est déjà
+    const b = creer(compte, { nom: 'Bo' }); aller(b, 'caverne.camp'); aller(a, 'prairie.village');
+    ok(systeme.poserRepere(compte, 'caverne.camp')); ok(systeme.mener(compte, b.id));
+    expect(systeme.repere(compte), 'déjà là').toBeNull();
+    ok(systeme.mener(compte, a.id)); aller(a, 'caverne.camp');
     // On l'enlève aussi à la main ; et il ne se pose ni là où l'on est, ni là où rien ne mène
     ok(systeme.poserRepere(compte, 'prairie.village')); ok(systeme.poserRepere(compte, null));
     expect(systeme.repere(compte)).toBeNull();

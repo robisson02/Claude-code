@@ -462,9 +462,12 @@ export class Exploration implements Tenant {
   private approcher(s: SecretVu): boolean {
     return this.contre(s.pose.acces, () => { if (this.occupe || !this.moi) return; this.occupe = true; void this.secrets.percer(s, this.moi).catch(e => console.error('[exploration] secret', s.pose.def.id, e)).finally(() => { this.occupe = false; this.rafraichir(); }); });
   }
-  /** Va fouiller le décor de la piste. Le bon : l'indice suivant, ou la malle. */
+  /** Va fouiller le décor de la piste, ou son plus proche jumeau si celui-ci ne s'approche pas. Le bon : l'indice suivant, ou la malle. */
   private creuser(d: DecorVu): void {
-    if (this.carte && !this.contre(autourDe(d.pose).filter(aPied(this.carte)), () => void this.fouiller(d))) this.refuser();
+    const { carte, moi } = this;
+    if (!carte || !moi) return;
+    const libre = aPied(carte), va = (x: DecorVu | null | undefined): boolean => !!x && this.contre(autourDe(x.pose).filter(libre), () => void this.fouiller(x));
+    if (!va(d) && !va(this.piste?.proche(d.pose.id, moi.case))) this.refuser();
   }
   private async fouiller({ pose }: DecorVu): Promise<void> {
     const { moi, vue, carte } = this;

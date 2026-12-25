@@ -55,6 +55,14 @@ describe('sauvegarde', () => {
     appareil.place = 0;
     expect(stockage.ecrire(nom, { n: 3 }, 9 * MIN)).toBe(false);
     expect(lu()).toEqual({ n: 2 });
+    // Tant que le jeu reste ouvert, c'est la partie d'aujourd'hui que l'on relit, pas la vieille copie
+    expect(stockage.lire(nom)).toEqual({ n: 3 });
+    expect(stockage.mettreDeCote(nom)).toBe(false);
+    expect(JSON.parse(stockage.deCote(nom)!)).toEqual({ n: 3 });
+    appareil.place = Infinity;
+    expect(stockage.ecrire(nom, { n: 4 }, 10 * MIN)).toBe(true);
+    expect([lu(), stockage.lire(nom)]).toEqual([{ n: 4 }, { n: 4 }]);
+    expect(stockage.mettreDeCote(nom)).toBe(true);
   });
   it('une partie mise de côté se retrouve, et s’efface avec le reste', () => {
     stockage.ecrire(nom, { n: 1 }, 0); stockage.mettreDeCote(nom); stockage.ecrire(nom, { n: 2 }, 1);
