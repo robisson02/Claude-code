@@ -465,7 +465,7 @@
     "niveau": 177,
     "prix": 7600,
     "texte": "Feuilleté, garni, branché. À réchauffer sans le toucher.",
-    "icone": { "forme": "broche", "couleurs": ["#8DB05A", "#A65A35"], "motif": "ecailles" },
+    "icone": { "forme": "broche", "couleurs": ["#E8C27A", "#6B4FA0"], "motif": "ecailles" },
     "equipement": {
       "emplacement": "medaille",
       "stats": { "C": [47, 72], "coupDeMaitre": [4, 7], "victuailles": [207, 317] },
@@ -479,12 +479,12 @@
     "niveau": 178,
     "prix": 7700,
     "texte": "Elle saute dès que deux plats sortent en même temps.",
-    "icone": { "forme": "casque", "couleurs": ["#8DB05A", "#A65A35"], "motif": "carreaux" },
+    "icone": { "forme": "casque", "couleurs": ["#4A4A55", "#F2D24B"], "motif": "carreaux" },
     "equipement": {
       "emplacement": "toque",
       "stats": { "C": [47, 72], "rideau": [8, 12], "levure": [6, 10], "victuailles": [208, 319] },
       "qualite": "soigne",
-      "apparence": { "forme": "casque", "couleurs": ["#8DB05A", "#A65A35"], "motif": "carreaux" }
+      "apparence": { "forme": "casque", "couleurs": ["#4A4A55", "#F2D24B"], "motif": "carreaux" }
     }
   },
   {
@@ -509,12 +509,12 @@
     "niveau": 180,
     "prix": 7900,
     "texte": "Pour descendre au fond de l'évier, là où dorment les petites cuillères.",
-    "icone": { "forme": "casque", "couleurs": ["#8DB05A", "#A65A35"], "motif": "uni" },
+    "icone": { "forme": "casque", "couleurs": ["#5B9BC4", "#C8DCE8"], "motif": "uni" },
     "equipement": {
       "emplacement": "toque",
       "stats": { "E": [48, 73], "rideau": [8, 12], "levure": [6, 10], "victuailles": [210, 322] },
       "qualite": "soigne",
-      "apparence": { "forme": "casque", "couleurs": ["#8DB05A", "#A65A35"], "motif": "uni" }
+      "apparence": { "forme": "casque", "couleurs": ["#5B9BC4", "#C8DCE8"], "motif": "uni" }
     }
   },
   {
@@ -524,12 +524,12 @@
     "niveau": 182,
     "prix": 8000,
     "texte": "Très à la mode, à condition de trouver une prise.",
-    "icone": { "forme": "salopette", "couleurs": ["#8DB05A", "#A65A35"], "motif": "etoiles" },
+    "icone": { "forme": "salopette", "couleurs": ["#4E6FA8", "#F2D24B"], "motif": "etoiles" },
     "equipement": {
       "emplacement": "tablier",
       "stats": { "C": [57, 87], "ouverture": [142, 217], "victuailles": [212, 325] },
       "qualite": "soigne",
-      "apparence": { "forme": "salopette", "couleurs": ["#8DB05A", "#A65A35"], "motif": "etoiles" }
+      "apparence": { "forme": "salopette", "couleurs": ["#4E6FA8", "#F2D24B"], "motif": "etoiles" }
     }
   },
   {
@@ -539,12 +539,12 @@
     "niveau": 183,
     "prix": 8100,
     "texte": "La nuit, elle goutte. Un quart de tour à droite, et c'est fini.",
-    "icone": { "forme": "tunique", "couleurs": ["#8DB05A", "#A65A35"], "motif": "rayures" },
+    "icone": { "forme": "tunique", "couleurs": ["#6FB7C9", "#8A8F98"], "motif": "rayures" },
     "equipement": {
       "emplacement": "tablier",
       "stats": { "E": [57, 87], "ouverture": [142, 218], "victuailles": [213, 327] },
       "qualite": "soigne",
-      "apparence": { "forme": "tunique", "couleurs": ["#8DB05A", "#A65A35"], "motif": "rayures" }
+      "apparence": { "forme": "tunique", "couleurs": ["#6FB7C9", "#8A8F98"], "motif": "rayures" }
     }
   }
 ]

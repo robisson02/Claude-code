@@ -472,12 +472,12 @@
     "niveau": 126,
     "prix": 4500,
     "texte": "Il y a deux petits trous ronds dans la boucle. Surtout, n'y mets pas les doigts.",
-    "icone": { "forme": "ceinture", "couleurs": ["#63E6D2", "#D8A25C"], "motif": "carreaux" },
+    "icone": { "forme": "ceinture", "couleurs": ["#EDEFF4", "#4A4A55"], "motif": "carreaux" },
     "equipement": {
       "emplacement": "ceinture",
       "stats": { "C": [34, 52], "rideau": [9, 13], "victuailles": [149, 229] },
       "qualite": "soigne",
-      "apparence": { "forme": "ceinture", "couleurs": ["#63E6D2", "#D8A25C"], "motif": "carreaux" }
+      "apparence": { "forme": "ceinture", "couleurs": ["#EDEFF4", "#4A4A55"], "motif": "carreaux" }
     }
   },
   {

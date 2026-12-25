@@ -460,12 +460,12 @@
     }
   },
   {
-    "id": "perruque-en-petard",
-    "nom": "Perruque en pétard",
+    "id": "couronne-d-ampereur",
+    "nom": "Couronne d'ampèreur",
     "type": "equipement",
     "niveau": 95,
     "prix": 3000,
-    "texte": "Coiffée au réveil, par un éclair. Aucun peigne n'en est revenu.",
+    "texte": "Tous les interrupteurs du royaume lui obéissent. À toucher du bout des yeux.",
     "icone": { "forme": "couronne", "couleurs": ["#F2D24B", "#4A3B6B"], "motif": "rayures" },
     "equipement": {
       "emplacement": "toque",

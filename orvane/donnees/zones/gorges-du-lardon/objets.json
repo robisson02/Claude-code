@@ -452,7 +452,7 @@
     "niveau": 77,
     "prix": 2200,
     "texte": "Elle donne le droit d'arrêter tous les plats qui fument.",
-    "icone": { "forme": "medaille", "couleurs": ["#6F8F3C", "#F3DFC6"], "motif": "etoiles" },
+    "icone": { "forme": "medaille", "couleurs": ["#E3B23C", "#8A5A34"], "motif": "etoiles" },
     "equipement": {
       "emplacement": "medaille",
       "stats": { "T": [21, 33], "ouverture": [53, 82], "coupDeMaitre": [1, 1], "victuailles": [94, 144] },
@@ -466,12 +466,12 @@
     "niveau": 78,
     "prix": 2200,
     "texte": "Une à gauche, une à droite. Au duel de midi, personne ne dégaine plus vite.",
-    "icone": { "forme": "ceinture", "couleurs": ["#6F8F3C", "#F3DFC6"], "motif": "losanges" },
+    "icone": { "forme": "ceinture", "couleurs": ["#8A5A34", "#C9CCD4"], "motif": "losanges" },
     "equipement": {
       "emplacement": "ceinture",
       "stats": { "T": [22, 33], "coupDeMaitre": [1, 2], "conservationT": [2, 3], "victuailles": [95, 146] },
       "qualite": "soigne",
-      "apparence": { "forme": "ceinture", "couleurs": ["#6F8F3C", "#F3DFC6"], "motif": "losanges" }
+      "apparence": { "forme": "ceinture", "couleurs": ["#8A5A34", "#C9CCD4"], "motif": "losanges" }
     }
   },
   {
@@ -496,7 +496,7 @@
     "niveau": 79,
     "prix": 2300,
     "texte": "On souffle dedans, ça couine en do. Le soir, au bord du feu, tout le monde pleure.",
-    "icone": { "forme": "collier", "couleurs": ["#6F8F3C", "#F3DFC6"], "motif": "rayures" },
+    "icone": { "forme": "collier", "couleurs": ["#D98A7A", "#F2E3D3"], "motif": "rayures" },
     "equipement": {
       "emplacement": "medaille",
       "stats": { "S": [22, 33], "ouverture": [55, 84], "coupDeMaitre": [1, 1], "victuailles": [96, 148] },

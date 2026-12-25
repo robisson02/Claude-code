@@ -464,12 +464,12 @@
     "niveau": 147,
     "prix": 5700,
     "texte": "Croûte épaisse, mie serrée. Elle tient au vent, et elle nourrit.",
-    "icone": { "forme": "foulard", "couleurs": ["#5E8C87", "#C58A3F"], "motif": "epis" },
+    "icone": { "forme": "foulard", "couleurs": ["#C68A4A", "#7A4A24"], "motif": "epis" },
     "equipement": {
       "emplacement": "toque",
       "stats": { "T": [55, 84], "victuailles": [173, 265], "levure": [7, 11] },
       "qualite": "soigne",
-      "apparence": { "forme": "foulard", "couleurs": ["#5E8C87", "#C58A3F"], "motif": "epis" }
+      "apparence": { "forme": "foulard", "couleurs": ["#C68A4A", "#7A4A24"], "motif": "epis" }
     }
   },
   {
