@@ -57,8 +57,8 @@ bas de l'image, pas de texte ni de logo, rien qui ressemble à une vraie mascott
 
 `src/rendu/sol/matieres.json` décrit chaque matière : `texture`, `periode` (côté en cases), `droite` (alignée sur les cases : pavés, planches),
 `aligne` (un carreau par case), `teinte`, `bord` et `grain` (comment elle recouvre sa voisine), `liquide` (couleurs d'un liquide qui n'est pas de
-l'eau). `joint`, `degrade` et `grains` ne servent qu'à `sols.py`, qui rend la texture répétable. Un sol est peint une seule fois, à l'ouverture de
-la carte, par un programme graphique (`nuanceur.ts`). À midi la lumière éclaircit d'environ 10 % : peins une nuance plus sombre que voulu.
+l'eau). `joint` ne sert qu'à `sols.py`, qui rend la texture répétable ; la Mer de Crème anglaise a son propre outil, `creme.py` (la crème des Îles,
+l'écume de la Côte de Bœuf, du caramel et de la vanille). Un sol est peint une seule fois, à l'ouverture de la carte, par un programme graphique (`nuanceur.ts`). À midi la lumière éclaircit d'environ 10 % : peins une nuance plus sombre que voulu.
 
 Les ponts et les pontons sont en planches, sauf dans les pays qui ont les leurs : un sol d'usage `pont` dans `docs/casting/<zone>.json`, une ligne
 `pilotis` dans `matieres.json`, et une texture calculée par `python3 outils/art/ponts.py [nom…]` (rouleaux à pâtisserie, saucissons, baguettes, plaques de

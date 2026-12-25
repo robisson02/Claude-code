@@ -134,7 +134,7 @@
   "grand-fournil-briques": {"periode": 2.2, "droite": true, "bord": 0.25, "grain": 0.6},
   "grand-fournil-mailles": {"periode": 3, "droite": true, "bord": 0.25, "grain": 0.6},
   "grand-fournil-pate": {"periode": 4, "bord": 0.5, "grain": 0.1},
-  "mer-de-creme-creme": {"periode": 5, "bord": 0.5, "grain": 0.1, "degrade": ["#D0A458", "#DFC180", "#EFDCA8"], "grains": 30, "liquide": { "reflet": "#FFF4D2", "creux": "#A8742C", "force": 0.62 } },
+  "mer-de-creme-creme": {"periode": 6.5, "bord": 0.5, "grain": 0.1, "liquide": { "reflet": "#F7E2AE", "creux": "#8A5418", "force": 0.34 } },
   "mer-de-creme-ponton": {"periode": 2, "droite": true, "bord": 0.25, "grain": 0.6, "joint": [0.68, 0.775]},
   "herbe-drue": {"periode": 2.6, "bord": 0.6, "grain": 0.5},
   "terre-battue": {"periode": 3.5, "bord": 0.6, "grain": 0.5},

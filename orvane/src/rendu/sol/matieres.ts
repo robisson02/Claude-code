@@ -21,8 +21,8 @@ export interface Matiere {
   /** Un plancher : au-dessus du vide ou de l'eau, il tient sur des pilotis. */
   pilotis?: boolean;
 }
-/** `joint`, `degrade` et `grains` ne servent qu'à l'atelier (outils/art/sols.py). */
-type Fiche = { texture?: string; periode?: number; droite?: boolean; aligne?: boolean; joint?: number[]; degrade?: string[]; grains?: number; teinte?: string; bord?: number; grain?: number; liquide?: Matiere['liquide']; pilotis?: boolean };
+/** `joint` ne sert qu'à l'atelier (outils/art/sols.py). */
+type Fiche = { texture?: string; periode?: number; droite?: boolean; aligne?: boolean; joint?: number[]; teinte?: string; bord?: number; grain?: number; liquide?: Matiere['liquide']; pilotis?: boolean };
 const FICHES = liste as Record<string, Fiche>;
 
 // Une matière inconnue se rapproche d'une connue par son nom.

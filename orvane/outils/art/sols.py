@@ -119,14 +119,7 @@ def repetable(im, cote=512, droit=False, couture=True, plat=.7, trame=False):
 RACINE = Path(__file__).resolve().parents[2]
 
 
-def degrader(im, couleurs, grains=0):
-    """Repeint selon la clarté : des creux (première couleur) aux reflets (dernière) ; puis `grains` points de vanille, qui débordent d'un bord sur l'autre."""
-    a = np.asarray(im.convert("RGB")).astype(np.float32); l = a @ np.array([.3, .59, .11], np.float32); b, h = np.percentile(l, (3, 98)); t = np.clip((l - b) / (h - b), 0, 1)
-    c = np.array([[int(q[i:i + 2], 16) for i in (1, 3, 5)] for q in couleurs], np.float32); x = np.linspace(0, 1, len(c)); o = np.stack([np.interp(t, x, c[:, k]) for k in range(3)], -1)
-    n = im.width; y, x = np.mgrid[:n, :n]; r = np.random.default_rng(7)
-    for _ in range(grains):
-        d = np.hypot((x - r.uniform(0, n) + n / 2) % n - n / 2, (y - r.uniform(0, n) + n / 2) % n - n / 2); o *= 1 - (.72 * np.clip(r.uniform(1.1, 2.1) + .5 - d, 0, 1))[..., None]
-    return Image.fromarray((np.clip(o, 0, 255) + .5).astype(np.uint8))
+COMPOSES = {"mer-de-creme-creme"}                         # ces sols-là ont leur propre outil : creme.py
 
 
 def une_zone(t):
@@ -134,15 +127,13 @@ def une_zone(t):
     if "joint" in fiche:                                  # le joint du motif vient sur le bord des cases (l'image se répète : on la fait tourner)
         c = im.width; k = .5 / fiche["periode"]; jx, jy = fiche["joint"]
         im = Image.fromarray(np.roll(np.asarray(im), (round((1 - k - jy) * c), round((k - jx) * c)), (0, 1)))
-    if "degrade" in fiche:
-        im = degrader(im, fiche["degrade"], fiche.get("grains", 0))
     im.save(RACINE / "public/ressources/sols" / f"{nom}.webp", quality=84, method=5)
     return nom
 
 
 def zones(noms):
     fiches = json.loads((RACINE / "src/rendu/sol/matieres.json").read_text())
-    tous = [(n, f) for n, f in fiches.items() if (RACINE / "art/images/sols" / f"{n}.png").exists() and (not noms or n in noms)]
+    tous = [(n, f) for n, f in fiches.items() if n not in COMPOSES and (RACINE / "art/images/sols" / f"{n}.png").exists() and (not noms or n in noms)]
     with ProcessPoolExecutor(3) as ex:
         print(len(list(ex.map(une_zone, tous))), "sols")
 
