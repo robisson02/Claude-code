@@ -206,7 +206,7 @@ export interface ModuleMonde {
   voisine(carteId: string, bord: Bord): string | null;
   /** Toutes les cartes du jeu (pour la carte du monde et les tests). */
   toutesLesCartes(): { id: string; nom: string; zone: string; coord: [number, number] | null; role: string }[];
-  /** Meilleur chemin à pied (4 directions), ou null. */
+  /** Meilleur chemin à pied (8 directions, sans couper les coins), ou null. */
   chemin(carte: CarteJouable, de: Case, vers: Case, occupees?: (c: Case) => boolean): Case[] | null;
   /** Case libre la plus proche. */
   caseLibre(carte: CarteJouable, pres: Case, occupees?: (c: Case) => boolean): Case | null;

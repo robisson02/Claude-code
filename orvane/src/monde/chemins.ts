@@ -1,10 +1,11 @@
-// À pied sur une carte : le plus court chemin (A*, 4 directions) et la case libre la plus proche.
+// À pied sur une carte : le plus court chemin (A*, 8 directions ; au combat, c'est 4) et la case libre la plus proche.
 // Les tableaux sont réutilisés d'un appel à l'autre : un doigt qui glisse sur l'écran en demande un par image.
 import type { CarteJouable } from '../types/api';
 import type { Case } from '../types/commun';
 
 type Occupee = (c: Case) => boolean;
-const PAS: readonly Case[] = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+/** Tout droit d'abord, puis en biais : 12 et 17 ont le rapport du côté d'un carré à sa diagonale. */
+const PAS: readonly (readonly [number, number, number])[] = [[1, 0, 12], [0, 1, 12], [-1, 0, 12], [0, -1, 12], [1, 1, 17], [1, -1, 17], [-1, 1, 17], [-1, -1, 17]];
 
 let taille = 0, cout = new Int32Array(0), prec = new Int32Array(0), vu = new Int32Array(0), tour = 0;
 let tas = new Int32Array(0), rang = new Float64Array(0), n = 0;
@@ -35,12 +36,13 @@ function tirer(): number {
 export const marchable = (c: CarteJouable, x: number, y: number): boolean => c.terrain[y]?.[x] === 'sol';
 /** Cette case se traverse en barque. */
 export const aFlot = (c: CarteJouable, x: number, y: number): boolean => !!c.flot && c.matieres[y]?.[x] === c.flot && c.terrain[y]![x] === 'sol';
-/** Monter en barque ou en descendre vaut quelques pas : on ne prend pas la mer pour couper un virage. */
-const EMBARQUER = 6;
+/** Monter en barque ou en descendre vaut six pas : on ne prend pas la mer pour couper un virage. */
+const EMBARQUER = 72;
 
 /**
  * Le plus court chemin, case de départ comprise (comme dans les événements du combat), ou null si l'on ne peut pas y aller.
  * À longueur égale, le plus proche de la ligne droite. La case de départ peut être occupée (on y est), pas celle d'arrivée.
+ * En biais, on ne coupe jamais un coin : les deux cases voisines doivent être libres, et on n'embarque que tout droit.
  */
 export function chemin(c: CarteJouable, de: Case, vers: Case, occupees?: Occupee): Case[] | null {
   const L = c.largeur, H = c.hauteur, [x0, y0] = de, [x1, y1] = vers;
@@ -61,15 +63,19 @@ export function chemin(c: CarteJouable, de: Case, vers: Case, occupees?: Occupee
     }
     vu[i] = ferme;
     const x = i % L, y = (i / L) | 0, flotte = aFlot(c, x, y);
-    for (const [px, py] of PAS) {
+    for (const [px, py, prix] of PAS) {
       const qx = x + px, qy = y + py, q = qy * L + qx;
       if (!marchable(c, qx, qy) || vu[q] === ferme) continue;
-      const g = cout[i]! + (c.flot && aFlot(c, qx, qy) !== flotte ? EMBARQUER : 1);
+      if (px && py && !(marchable(c, qx, y) && marchable(c, x, qy))) continue;
+      const saute = !!c.flot && aFlot(c, qx, qy) !== flotte;
+      if (px && py && c.flot && (saute || aFlot(c, qx, y) !== flotte || aFlot(c, x, qy) !== flotte)) continue;
+      const g = cout[i]! + (saute ? EMBARQUER : prix);
       if (vu[q] === tour && cout[q]! <= g) continue;
-      if (occupees && q !== but && occupees([qx, qy])) continue;
+      if (occupees && ((q !== but && occupees([qx, qy])) || (px && py && (occupees([qx, y]) || occupees([x, qy]))))) continue;
       vu[q] = tour; cout[q] = g; prec[q] = i;
       // L'écart à la ligne droite ne fait que départager les chemins de même longueur
-      pousser(q, g + Math.abs(qx - x1) + Math.abs(qy - y1) + Math.abs((qx - x0) * dy - (qy - y0) * dx) * 1e-4);
+      const a = Math.abs(qx - x1), b = Math.abs(qy - y1);
+      pousser(q, g + 12 * Math.max(a, b) + 5 * Math.min(a, b) + Math.abs((qx - x0) * dy - (qy - y0) * dx) * 1e-4);
     }
   }
   return null;

@@ -1,19 +1,32 @@
-// À pied sur une carte : le plus court chemin, comparé à un parcours en largeur écrit ici, et la case libre la plus proche.
+// À pied sur une carte : le plus court chemin en huit directions, comparé à un calcul tout simple écrit ici, et la case libre la plus proche.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { monde } from '../../src/monde';
 import { creerAlea } from '../../src/noyau/alea';
 import type { CarteJouable } from '../../src/types/api';
 import type { Case } from '../../src/types/commun';
-import { PAS, cle, installerEssai, terrain, toutesLesCases } from './outils';
+import { cle, installerEssai, terrain, toutesLesCases } from './outils';
 
-/** Nombre de pas jusqu'à chaque case, par le parcours le plus simple qui soit. */
-function pas(c: CarteJouable, de: Case, prises: ReadonlySet<string> = new Set()): Map<string, number> {
-  const d = new Map([[cle(de), 0]]), file = [de];
-  for (let k = 0; k < file.length; k++) for (const [dx, dy] of PAS) {
-    const q: Case = [file[k]![0] + dx, file[k]![1] + dy];
-    if (terrain(c, q) === 'sol' && !d.has(cle(q)) && !prises.has(cle(q))) { d.set(cle(q), d.get(cle(file[k]!))! + 1); file.push(q); }
+/** Longueur jusqu'à chaque case (12 tout droit, 17 en biais), en corrigeant tant que ça raccourcit : le calcul le plus simple qui soit. */
+function longueurs(c: CarteJouable, de: Case, prises: ReadonlySet<string> = new Set()): Map<string, number> {
+  const d = new Map([[cle(de), 0]]), file = [de], libre = (q: Case) => terrain(c, q) === 'sol' && !prises.has(cle(q));
+  for (let k = 0; k < file.length; k++) for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+    if (!dx && !dy) continue;
+    const [x, y] = file[k]!, q: Case = [x + dx, y + dy], l = d.get(cle([x, y]))! + (dx && dy ? 17 : 12);
+    if (!libre(q) || (dx && dy && !(libre([x + dx, y]) && libre([x, y + dy]))) || l >= (d.get(cle(q)) ?? Infinity)) continue;
+    d.set(cle(q), l); file.push(q);
   }
   return d;
+}
+/** Longueur d'un chemin, en vérifiant qu'il va de case en case sans couper un coin. */
+function longueur(c: CarteJouable, ch: readonly Case[], prises: ReadonlySet<string> = new Set()): number {
+  let l = 0;
+  for (let j = 1; j < ch.length; j++) {
+    const [a, b] = ch[j - 1]!, [x, y] = ch[j]!, biais = a !== x && b !== y;
+    expect(Math.max(Math.abs(a - x), Math.abs(b - y))).toBe(1); expect(terrain(c, ch[j]!)).toBe('sol');
+    if (biais) for (const q of [[x, b], [a, y]] as Case[]) { expect(terrain(c, q)).toBe('sol'); expect(prises.has(cle(q))).toBe(false); }
+    l += biais ? 17 : 12;
+  }
+  return l;
 }
 /** Une plaine sans rien, pour voir la forme du chemin. */
 const plaine = (n: number): CarteJouable => ({ largeur: n, hauteur: n, terrain: Array.from({ length: n }, () => new Array(n).fill('sol')) }) as unknown as CarteJouable;
@@ -30,9 +43,8 @@ describe('le chemin à pied', () => {
         const de = alea.choix(sol)!, vers = alea.choix(sol)!, ch = monde.chemin(c, de, vers);
         expect(ch, `${id} ${cle(de)} → ${cle(vers)}`).not.toBeNull();
         expect(ch![0]).toEqual(de); expect(ch!.at(-1)).toEqual(vers);
-        expect(ch!.length - 1).toBe(pas(c, de).get(cle(vers)));
-        for (let j = 1; j < ch!.length; j++) { expect(Math.abs(ch![j]![0] - ch![j - 1]![0]) + Math.abs(ch![j]![1] - ch![j - 1]![1])).toBe(1); expect(terrain(c, ch![j]!)).toBe('sol'); }
-        if (ch!.length > 15) longs++;
+        expect(longueur(c, ch!)).toBe(longueurs(c, de).get(cle(vers)));
+        if (ch!.length > 11) longs++;
       }
     }
     expect(longs).toBeGreaterThan(50);
@@ -42,8 +54,8 @@ describe('le chemin à pied', () => {
     const c = monde.carte('foret.carte-1'), sol = toutesLesCases(c, 'sol'), alea = creerAlea('essai/occupees');
     for (let k = 0; k < 60; k++) {
       const de = alea.choix(sol)!, vers = alea.choix(sol)!, prises = new Set(alea.melange(sol).slice(0, 60).map(cle)); prises.delete(cle(vers)); prises.delete(cle(de));
-      const ch = monde.chemin(c, de, vers, q => prises.has(cle(q))), attendu = pas(c, de, prises).get(cle(vers));
-      expect(ch === null ? undefined : ch.length - 1).toBe(attendu);
+      const ch = monde.chemin(c, de, vers, q => prises.has(cle(q))), attendu = longueurs(c, de, prises).get(cle(vers));
+      expect(ch === null ? undefined : longueur(c, ch, prises)).toBe(attendu);
       for (const q of ch ?? []) expect(prises.has(cle(q))).toBe(false);
     }
   });
@@ -65,6 +77,9 @@ describe('le chemin à pied', () => {
   it('suit la ligne droite quand rien ne gêne', () => {
     const c = plaine(20);
     expect(monde.chemin(c, [3, 7], [12, 7])!.every(q => q[1] === 7)).toBe(true);
+    // Tout droit à l'écran, de haut en bas ou de gauche à droite : une seule diagonale, sans escalier
+    expect(monde.chemin(c, [3, 3], [9, 9])).toEqual([3, 4, 5, 6, 7, 8, 9].map(k => [k, k]));
+    expect(monde.chemin(c, [3, 9], [9, 3])).toEqual([3, 4, 5, 6, 7, 8, 9].map(k => [k, 12 - k]));
     // En biais, il ne s'écarte jamais de plus d'une case de la ligne à vol d'oiseau
     for (const [x, y] of monde.chemin(c, [2, 2], [14, 8])!) expect(Math.abs((x - 2) * 6 - (y - 2) * 12) / Math.hypot(12, 6)).toBeLessThanOrEqual(1);
   });

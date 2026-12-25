@@ -27,6 +27,12 @@ export const directionVers = (de: Case, vers: Case): Direction => {
   return a > b || (a === b && (dx >= 0 || dy < 0)) ? (dx >= 0 ? 'SE' : 'NO') : dy > 0 ? 'SO' : 'NE';
 };
 export const directionDe = (v: Case): Direction => directionVers([0, 0], v);
+/** Le sens d'un pas : en biais (tout droit à l'écran), on garde le côté qu'on montrait déjà, pour ne pas se retourner à chaque case. */
+export const directionPas = (de: Case, vers: Case, avant: Direction): Direction => {
+  const dx = vers[0] - de[0], dy = vers[1] - de[1], cote = dx - dy, face = dx + dy, n = 0.35 * Math.hypot(dx, dy);
+  const droite = Math.abs(cote) > n ? cote > 0 : avant === 'SE' || avant === 'NE', bas = Math.abs(face) > n ? face > 0 : avant === 'SE' || avant === 'SO';
+  return bas ? (droite ? 'SE' : 'SO') : droite ? 'NE' : 'NO';
+};
 
 function creerTextures(scene: Phaser.Scene): void {
   if (scene.textures.exists(UI)) return;
@@ -206,7 +212,7 @@ export class Pion {
     const t = this.trajets[0];
     if (!t || t.genre !== 'marche') return this.marcher(chemin, parCase);
     let de = t.vers, quand = t.debut + t.duree;
-    const suite = chemin.filter((c, i) => i > 0 || c[0] !== de[0] || c[1] !== de[1]).map(v => { const s = this.pas(de, v, quand, parCase ?? 175 / this.allureVers(v)); quand += s.duree; de = v; return s; });
+    const suite = chemin.filter((c, i) => i > 0 || c[0] !== de[0] || c[1] !== de[1]).map(v => { const s = this.pas(de, v, quand, parCase ?? 175 / this.allureVers(v), Math.hypot(v[0] - de[0], v[1] - de[1]) || 1); quand += s.duree; de = v; return s; });
     return this.lancer([t, ...suite]);
   }
   /** Finit la case en cours et s'arrête. */
@@ -297,7 +303,7 @@ export class Pion {
       const q = this.trajets[0]!, k = (t - q.debut) / q.duree;
       if (k < 0) break;
       bouge = true;
-      if (q.genre === 'marche' && (this.cx !== q.vers[0] || this.cy !== q.vers[1])) this.tourner(directionVers([this.cx, this.cy], q.vers));
+      if (q.genre === 'marche' && (this.cx !== q.vers[0] || this.cy !== q.vers[1])) this.tourner(directionPas(q.de, q.vers, this.regard));
       const p = Math.min(1, k);
       this.cx = q.de[0] + (q.vers[0] - q.de[0]) * p; this.cy = q.de[1] + (q.vers[1] - q.de[1]) * p;
       this.corps.z = q.haut ? Math.sin(Math.PI * p) * q.haut : 0;

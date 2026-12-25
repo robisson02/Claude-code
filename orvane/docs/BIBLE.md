@@ -202,6 +202,8 @@ Dans le grand monde :
 
 **Le repère** : sur la carte du monde, « Y aller » plante un repère sur un lieu, et la brigade part aussitôt. La boussole y mène, passages et fours compris,
 avant la quête suivie ; il s'enlève tout seul à l'arrivée.
+**À pied**, on va dans huit directions, sans couper les coins ; au combat, on n'en a que quatre.
+
 **La marche de carte en carte** : un toucher sur la boussole suffit pour toute la route. La brigade s'arrête en arrivant, dès qu'un objectif est rempli, qu'une
 boîte s'ouvre ou qu'il faut choisir (un four, un prix), à l'entrée d'un pays jamais vu, et quand on touche le paysage. Un décor de chasse se cherche à l'œil :
 là, une carte par toucher.
