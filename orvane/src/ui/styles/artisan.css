@@ -304,7 +304,7 @@
 .ma-barre__main { margin-top: 13px; } .ma-barre__ou { margin: 9px 3px 8px; font-weight: 700; color: #7A3E08; } .ma-barre__choix { display: flex; flex-wrap: wrap; gap: 8px; } .ma-barre__choix .bouton { flex: 1 1 130px; }
 .ma-barre__actions.ma-barre__actions { margin-top: 14px; padding-top: 12px; }
 @media (max-width: 411px) { .paire { grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr); } .paire__bascule { justify-self: stretch; width: 44px; margin: 0 -1px; } .version { padding: 7px 6px 8px 7px; gap: 4px 7px; } .version__nom { font-size: .96rem; } .casiers { gap: 7px 5px; }
-  .version { grid-template-columns: 44px minmax(0, 1fr); } .version__image { width: 44px; height: 44px; } .version__image > .icone { width: 37px !important; height: 37px !important; } .version__effet { gap: 3px; font-size: .94rem; } .version .version__effet .icone { width: 16px !important; height: 16px !important; } }
+  .version { grid-template-columns: 44px minmax(0, 1fr); } .version__image { width: 44px; height: 44px; } .version__image > .icone { width: 37px !important; height: 37px !important; } .version__effet { gap: 3px; font-size: .94rem; } html:not(.textes-grands) .version__niveau { padding: 3px 5px 4px; font-size: .8rem; white-space: nowrap; } .version .version__effet .icone { width: 16px !important; height: 16px !important; } }
 @container corps (max-width: 659.9px) { .ma-barre__planche { position: sticky; top: 0; z-index: 3; } }
 .ma-barre__liste { margin-top: 12px; border-radius: 12px; overflow: hidden; background: rgb(255 251 238 / .62); box-shadow: inset 0 0 0 1.5px rgb(122 84 38 / .42); }
 .ma-barre__liste li + li { border-top: 1px solid rgb(122 84 38 / .22); }
