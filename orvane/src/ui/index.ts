@@ -39,6 +39,7 @@ const occupe = (): string | null => (additionOuverte() ? 'Règle d’abord l’a
 function ecouter(): void {
   bus.sur('message', m => message(m.texte, m.genre));
   bus.sur('sauvegarde:refusee', s => void sansSauvegarde(s.premiere));
+  bus.sur('sauvegarde:ailleurs', () => void partieAilleurs());
   bus.sur('niveau:gagne', n => {
     const a = jeu.compte.artisans.find(x => x.id === n.id), sorts = n.sorts.length ? ` et ${n.sorts.length > 1 ? `${n.sorts.length} nouveaux sorts` : `le sort « ${n.sorts[0]!.nom} »`}` : '';
     annonce(`Niveau ${n.niveau} !`, `${a?.nom ?? 'Ton artisan'} gagne ${pluriel(n.points, 'point')} à placer${sorts}`, 'niveau', 'niveau');
@@ -57,6 +58,13 @@ async function sansSauvegarde(premiere: boolean): Promise<void> {
   if (!premiere) return message('Ta partie ne s’enregistre toujours pas. Exporte-la dans les Réglages avant de fermer le jeu.', 'refus');
   const texte = 'Cet appareil refuse de la garder, souvent parce qu’il est plein ou en navigation privée. Exporte-la dans les Réglages, sinon tout sera perdu en fermant le jeu.';
   if (await confirmer(texte, { titre: 'Ta partie ne s’enregistre pas', oui: 'Exporter', non: 'Plus tard' })) void ouvrirPanneau('reglages');
+}
+/** La même partie est ouverte deux fois : cette fenêtre-ci est en retard, et n'a plus qu'à relire la sauvegarde. */
+async function partieAilleurs(): Promise<void> {
+  son.musique(null); son.ambiance(null);
+  const texte = 'Ta partie vient d’être enregistrée dans une autre fenêtre du jeu. Celle-ci s’est arrêtée, pour ne rien effacer.';
+  await choisir('Ta partie est ouverte ailleurs', [{ id: 'ici', texte: 'Reprendre ici', detail: 'Le jeu se rouvre, avec ta partie la plus récente.', icone: 'menu-retour' }], { texte, annuler: null });
+  location.reload();
 }
 /** Le bruit de chaque pas d'une quête, du plus discret au plus beau. */
 const PAS = [['valider', 'etape'], ['quete-acceptee', 'prise'], ['quete-finie', 'finie']] as const;

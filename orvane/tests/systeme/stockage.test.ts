@@ -87,6 +87,26 @@ describe('sauvegarde', () => {
     expect(dits).toEqual([true, false, true]);
     lacher();
   });
+  it('la même partie dans deux fenêtres : celle qui est dépassée n’écrit plus et le dit une fois', () => {
+    let dit = 0; const lacher = bus.sur('sauvegarde:ailleurs', () => { dit++; }), lire = () => JSON.parse(appareil.getItem('orvane.compte')!).monde.temps;
+    const autre = (temps: number) => { const c = nouveauCompte(); c.monde.temps = temps; appareil.textes.set('orvane.compte', JSON.stringify(c)); };
+    jeu.charger(); jeu.compte.monde.temps = 5;
+    expect([jeu.sauver(), lire(), jeu.sauver(), dit]).toEqual([true, 5, true, 0]);
+    autre(900); jeu.compte.monde.temps = 6;
+    expect([jeu.sauver(), jeu.sauver(), jeu.depassee(), lire(), dit]).toEqual([false, false, true, 900, 1]);
+    // Reprendre ici : la partie la plus récente, et l'on peut de nouveau enregistrer
+    jeu.charger(); expect(jeu.compte.monde.temps).toBe(900); jeu.compte.monde.temps = 901;
+    expect([jeu.sauver(), lire(), jeu.depassee()]).toEqual([true, 901, false]);
+    // Tout effacer ici ne passe pas pour l'œuvre d'une autre fenêtre ; une partie commencée ailleurs pendant ce temps, si
+    stockage.effacer('compte'); jeu.installer(nouveauCompte()); expect([jeu.sauver(), dit]).toEqual([true, 1]);
+    appareil.textes.clear(); jeu.charger(); autre(30); expect([jeu.sauver(), lire(), dit]).toEqual([false, 30, 2]);
+    lacher(); jeu.charger();
+  });
+  it('un appareil qui range le texte à sa façon ne fait pas croire à une autre fenêtre', () => {
+    class Rangeur extends Appareil { override getItem(k: string): string | null { const t = super.getItem(k); return t === null ? null : `${t} `; } }
+    brancher(new Rangeur()); jeu.charger();
+    for (let i = 1; i < 4; i++) { jeu.compte.monde.temps = i; expect([jeu.sauver(), jeu.depassee()]).toEqual([true, false]); }
+  });
 });
 
 describe('calendrier', () => {

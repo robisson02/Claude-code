@@ -5,6 +5,8 @@ const memoire = new Map<string, string>();
 /** La copie de secours a cet âge au moins (en millisecondes) quand on la refait : trop fraîche, elle aurait les mêmes défauts que la sauvegarde. */
 const SECOURS = 5 * 60_000;
 const secouru = new Map<string, number>();
+/** Ce que cette fenêtre a lu ou écrit en dernier ('' : rien). Absent quand l'appareil ne rend pas mot pour mot ce qu'on lui confie : on ne compare alors plus. */
+const connu = new Map<string, string>();
 
 function lireBrut(cle: string): string | null {
   try { return memoire.get(cle) ?? localStorage.getItem(cle); } catch { return null; }
@@ -20,6 +22,7 @@ const lisible = (texte: string): boolean => { try { JSON.parse(texte); return tr
 export const stockage = {
   /** Renvoie l'objet sauvé, ou la copie de secours si le principal est abîmé, ou null. */
   lire(nom: string): unknown {
+    connu.set(`${CLE}.${nom}`, garde(`${CLE}.${nom}`) ?? '');
     for (const suffixe of ['', '.secours']) {
       const s = lireBrut(`${CLE}.${nom}${suffixe}`);
       if (!s) continue;
@@ -31,6 +34,8 @@ export const stockage = {
   texte(nom: string): string | null { return lireBrut(`${CLE}.${nom}`); },
   /** La sauvegarde est là, mais son texte ne se lit plus. */
   abimee(nom: string): boolean { const t = lireBrut(`${CLE}.${nom}`); return !!t && !lisible(t); },
+  /** Une autre fenêtre du jeu a enregistré depuis notre dernière lecture ou écriture : écrire maintenant effacerait du plus récent. */
+  autrui(nom: string): boolean { const cle = `${CLE}.${nom}`, c = connu.get(cle), g = c === undefined ? null : garde(cle); return !!g && g !== c; },
   /** Texte de la copie de secours, ou null. */
   secours(nom: string): string | null { return lireBrut(`${CLE}.${nom}.secours`); },
   /**
@@ -39,15 +44,16 @@ export const stockage = {
    */
   ecrire(nom: string, valeur: unknown, maintenant = Date.now()): boolean {
     const cle = `${CLE}.${nom}`, texte = JSON.stringify(valeur), avant = garde(cle);
-    if (avant === texte) return true;
+    if (avant === texte) { connu.set(cle, texte); return true; }
+    const poser = (): boolean => { if (!ecrireBrut(cle, texte)) return false; if (garde(cle) === texte) connu.set(cle, texte); else connu.delete(cle); return true; };
     if (avant && maintenant - (secouru.get(cle) ?? -Infinity) >= SECOURS && lisible(avant) && ecrireBrut(`${cle}.secours`, avant)) secouru.set(cle, maintenant);
-    if (ecrireBrut(cle, texte)) return true;
+    if (poser()) return true;
     // Plein ? Une copie laisse sa place à la vraie sauvegarde.
     for (const copie of [`${cle}.secours`, `${cle}.avant`]) {
       const t = garde(copie);
       if (!t) continue;
       oublier(copie);
-      if (ecrireBrut(cle, texte)) return true;
+      if (poser()) return true;
       ecrireBrut(copie, t);
     }
     return false;

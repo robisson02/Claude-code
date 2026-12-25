@@ -501,6 +501,8 @@ export interface EvenementsBus {
   'message': { texte: string; genre: 'info' | 'succes' | 'refus' | 'butin' | 'quete' };
   /** L'appareil refuse d'écrire la sauvegarde. `premiere` : on ne l'a pas encore dit. */
   'sauvegarde:refusee': { premiere: boolean };
+  /** Une autre fenêtre du jeu vient d'enregistrer la partie : celle-ci n'écrit plus. */
+  'sauvegarde:ailleurs': Record<string, never>;
   'panneau': { nom: string; props?: unknown };
   'demande': Demande;
 }

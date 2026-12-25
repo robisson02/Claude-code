@@ -48,6 +48,8 @@ dans le rapport. Personne ne fait de commit git ; le chef de projet s'en charge.
 - Toute modification du compte passe par `src/systeme` puis `jeu.changement(raison)` (sauvegarde différée + événement du bus).
 - La sauvegarde (`src/noyau/stockage.ts`) tient en trois clés : `orvane.compte`, `.secours` (une copie de plus de cinq minutes, et toujours lisible) et `.avant`
   (la partie mise de côté par un import). Un appareil qui refuse d'écrire émet `sauvegarde:refusee` : une boîte la première fois, un rappel ensuite.
+  La même partie ouverte dans deux fenêtres : celle qui n'a pas enregistré en dernier (`stockage.autrui`) cesse d'écrire et émet `sauvegarde:ailleurs` ;
+  une boîte propose « Reprendre ici », qui recharge la page. Une partie qui n'a plus aucun artisan reprend sa copie de secours (`jeu.charger`).
 - Le bouton Retour de l'app et celui du navigateur (`src/ui/base/navigateur.ts`) appellent tous deux `ui.retour()`, qui dit s'il a fermé quelque chose.
 - Tests vitest pour tout module de logique ; un test navigateur (Playwright, déjà installé : `import { chromium } from 'playwright'`,
   chemin global) pour ce qui se voit. Captures d'essai dans le dossier de travail indiqué par la mission, jamais dans le dépôt.

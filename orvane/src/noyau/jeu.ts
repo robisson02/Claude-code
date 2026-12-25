@@ -7,6 +7,8 @@ import type { Artisan, Compte } from '../types/etat';
 let compte: Compte | null = null;
 let minuterie: ReturnType<typeof setTimeout> | null = null;
 let sauvegardeActive = true;
+/** Une autre fenêtre du jeu a enregistré après celle-ci, qui n'écrit plus : elle effacerait du plus récent. */
+let ailleurs = false;
 /** L'appareil refuse d'enregistrer : on le dit la première fois, puis on le rappelle tant que ça dure. */
 const RAPPEL = 10 * 60_000;
 let refuseDepuis = 0, dernierRappel = 0;
@@ -28,6 +30,7 @@ export const jeu = {
   /** Charge la sauvegarde (ou en crée une). Renvoie les réparations faites. */
   charger(): string[] {
     // Dans l'ordre : la sauvegarde, sa copie de secours, ce qu'on peut relire d'un texte abîmé, l'artisan du premier prototype.
+    ailleurs = false;
     const lu = stockage.lire('compte'), json = lu ?? stockage.texte('compte');
     let r = (json ? systeme.chargerCompte(json) : systeme.importerAncien()) ?? { compte: systeme.nouveauCompte(), reparations: [] }, relais = !!lu && stockage.abimee('compte');
     // On ne congédie jamais son dernier artisan : une partie sans personne a perdu sa liste, et la copie de secours la retrouve
@@ -45,10 +48,15 @@ export const jeu = {
   },
   sauver(): boolean {
     if (minuterie) { clearTimeout(minuterie); minuterie = null; }
-    if (!compte) return false;
+    if (!compte || jeu.depassee()) return false;
     const ecrite = stockage.ecrire('compte', compte);
     prevenir(ecrite);
     return ecrite;
+  },
+  /** Vrai quand la partie continue dans une autre fenêtre : celle-ci cesse alors d'écrire, et le dit une fois. */
+  depassee(): boolean {
+    if (!ailleurs && sauvegardeActive && stockage.autrui('compte')) { ailleurs = true; bus.emettre('sauvegarde:ailleurs', {}); }
+    return ailleurs;
   },
   /** Pour les essais : ne pas écrire de sauvegarde. */
   sansSauvegarde(): void { sauvegardeActive = false; }
@@ -58,5 +66,8 @@ export const jeu = {
 if (typeof window !== 'undefined') {
   const partir = () => { if (sauvegardeActive) jeu.sauver(); };
   addEventListener('pagehide', partir);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) partir(); });
+  // La même partie dans deux fenêtres : celle qui n'a pas enregistré en dernier le voit tout de suite, ou en revenant au premier plan
+  document.addEventListener('visibilitychange', () => { if (document.hidden) partir(); else jeu.depassee(); });
+  addEventListener('pageshow', () => jeu.depassee());
+  addEventListener('storage', () => jeu.depassee());
 }
