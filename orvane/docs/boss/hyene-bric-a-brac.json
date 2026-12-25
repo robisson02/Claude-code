@@ -1,6 +1,6 @@
 {
   "boss": {
-    "element": "S", "faible": "E", "famille": "hyene", "victuailles": 5.5, "degats": 2.6, "cm": 9, "pas": 5, "ouverture": 1.2, "rideau": 1, "fauxFuyant": 2,
+    "element": "S", "faible": "E", "famille": "hyene", "victuailles": 4.5, "degats": 2.1, "cm": 9, "pas": 5, "ouverture": 1.2, "rideau": 1, "fauxFuyant": 2,
     "conservation": { "S": 15, "E": -10 },
     "texte": "Elle dort sur un tas de réveils, de paniers et de chaises pliantes, et elle sait où est chaque chose. Quand elle rit, on entend la monnaie.",
     "repliques": ["Regarde. Touche. Craque.", "Tu n'en avais pas besoin ? Et alors ?", "Hi hi hi… ding !"],
@@ -9,7 +9,7 @@
       "Vide-grenier | 3 cm, 2-5, 1 par tour : degats 0.8 | Elle lance ce qui lui tombe sous la patte. Aujourd'hui : une théière, une raquette, un nain.",
       "Rire en coin | 2 cm, 1-4, relance 3 : retire 1 pas + ramolli 2t | Un petit rire de gorge. Tes genoux se demandent ce qu'ils ont fait de drôle."
     ],
-    "gardes": [["baba-bouin", [0, 0, 1, 1]]],
+    "gardes": [],
     "phases": [
       ["Vide-terrier", "Des rubans rouges brillent partout dans le fouillis.", "Un coup de cœur apparaît près de toi : finis ton tour à côté, et tu craques. Au fou rire, toute la meute charge celui qui a le plus craqué."],
       ["Dernier passage en caisse", "Elle rit si fort que tout le tas s'écroule !", "Un fou rire toutes les 2 manches, un coup de cœur de plus, et un petit de plus à chaque achat. Quand la meute charge, sa mère est seule : frappe-la."]

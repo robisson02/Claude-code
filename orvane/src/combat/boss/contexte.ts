@@ -3,6 +3,7 @@ import { D } from '../../donnees';
 import type { Case } from '../../types/commun';
 import type { Brique, MonstreDef } from '../../types/contenu';
 import { aleaDe, arrondi, borne, copie, copieCase, distance, estCase, meme, prochainId, typo } from '../base';
+import { heureDePointe } from '../constantes';
 import { effacerTraces } from '../chute';
 import { nombre, orienter, trouver, vivantsDe } from '../combattants';
 import { entrerDansLaFrise } from '../commis';
@@ -98,6 +99,7 @@ function creerActions(etat: Etat, l: { ev: Evenement[] }): ActionsBoss {
       const m = instancierMonstre(def, o.niveau ?? borne(b.niveau, def.niveaux[0], def.niveaux[1]), id, { victuailles: o.victuailles ?? f, degats: f });
       const k = acteurDeMonstre(o.nom ? { ...m, nom: typo(o.nom) } : m, id, etat.options);
       modifierActeur(etat.options.modificateurs, k);
+      k.interne.multDegats *= 1 + heureDePointe(etat.manche) / 100;
       k.maitre = o.maitre ?? null;
       k.boss = false;
       Object.assign(k.interne, { renfortBoss: true, xp: 0, ble: 0, butin: [] });

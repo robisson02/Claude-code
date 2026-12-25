@@ -1,6 +1,6 @@
 {
   "boss": {
-    "element": "T", "faible": "C", "famille": "rhinoceros", "comportement": "colle", "victuailles": 7, "degats": 3.4, "cm": 9, "pas": 5, "ouverture": 1, "rideau": 0, "fauxFuyant": 0,
+    "element": "T", "faible": "C", "famille": "rhinoceros", "comportement": "colle", "victuailles": 6.3, "degats": 3.05, "cm": 9, "pas": 5, "ouverture": 1, "rideau": 0, "fauxFuyant": 0,
     "conservation": { "T": 15, "C": -10 },
     "texte": "Il a cassé tellement de prix qu'il ne sait plus combien coûte un mur. Ses yeux tournent, s'arrêtent, et c'est toujours toi qui gagnes : hélas.",
     "repliques": ["Rien à miser, tout à casser !", "Félicitations ! Vous êtes notre millionième crêpe.", "Qui a mis un rocher dans mon magasin ?"],
@@ -9,7 +9,7 @@
       "Rafale d'étiquettes | 3 cm, 2-8 sans-vue, 2 par tour : degats 0.8 | Elles passent par-dessus les murs, elles piquent, et le prix est faux.",
       "Coup de hanche | 3 cm, soi, rond 1 sans-centre, relance 3 : degats 0.5 + pousse 2 | Il se retourne dans un rayon trop étroit. Tous les rayons sont trop étroits."
     ],
-    "gardes": [["corni-chien", [0, 1, 1, 1]], ["capricorne", [0, 0, 1, 2]]],
+    "gardes": [["corni-chien", [0, 1, 1, 1]], ["capricorne", [0, 0, 1, 1]]],
     "phases": [
       ["Tirage gratuit", "Ses yeux tournent… ding ! C'est tombé sur toi !", "Ses yeux tirent son attaque un tour à l'avance. S'il charge sans toucher d'artisan et finit dans un rocher, il s'assomme : il perd 8 % de ses Victuailles et son tour."],
       ["Double tirage", "Un œil ne suffit plus : les deux tournent !", "Ses yeux tirent maintenant deux attaques à la fois : quitte toutes les cases rouges. Son piétinement frappe à deux cases de lui, et il y broie les rochers."]

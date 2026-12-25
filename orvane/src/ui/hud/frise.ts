@@ -1,6 +1,7 @@
 // La frise des tours : qui joue, dans quel ordre, avec combien de Victuailles. Un portrait touché montre son propriétaire.
 import { CLASSES } from '../../types/commun';
 import type { ApparenceArtisan } from '../../types/etat';
+import { heureDePointe } from '../../combat/constantes';
 import type { Combattant, EtatCombat } from '../../combat/types';
 import { h, mouvementReduit } from '../dom';
 import { portraitArtisan, portraitExiste, portraitMonstre } from '../../rendu/icones';
@@ -23,7 +24,7 @@ export const maxUtile = (c: Combattant): number => Math.max(1, c.victuaillesMax 
 export const bouclierDe = (c: Combattant): number => c.boucliers.reduce((n, b) => n + b.restant, 0);
 
 export function creerFrise(regarder: (id: string) => void): { racine: HTMLElement; maj(etat: EtatCombat, actif: string | null, regarde: string | null): void } {
-  const liste = h('ol.frise', { 'aria-label': 'Ordre des tours' }), manche = h('div.frise-manche', null, h('small', null, 'Manche'), h('strong', null, '1')), redessiner = partie(liste), pions = new Map<string, HTMLElement>();
+  const liste = h('ol.frise', { 'aria-label': 'Ordre des tours' }), manche = h('div.frise-manche', null, h('small', null, 'Manche'), h('strong', null, '1'), h('em', { hidden: true })), redessiner = partie(liste), pions = new Map<string, HTMLElement>();
   let dernierActif: string | null = null;
   const pion = (c: Combattant): HTMLElement => h('li', { class: `pion pion--${c.camp === 'artisans' ? 'ami' : 'ennemi'}${c.boss ? ' pion--boss' : ''}` },
     h('button.pion__bouton', { type: 'button', onclick: () => regarder(c.id), data: { cle: `pion-${c.id}` } }, h('span.pion__anneau'), h('span.pion__portrait', null, portraitDe(c, 38)), h('span.pion__ordre', { hidden: true })));
@@ -33,7 +34,10 @@ export function creerFrise(regarder: (id: string) => void): { racine: HTMLElemen
     maj(etat, actif, regarde) {
       const placement = etat.phase === 'miseEnPlace', ordre = placement ? etat.combattants.map(c => c.id) : etat.frise;
       const l = ordre.flatMap(id => etat.combattants.find(c => c.id === id) ?? []).filter(c => c.vivant && c.genre !== 'ustensile'), k = etat.commande;
-      poserTexte(manche.lastElementChild!, String(Math.max(1, etat.manche)));
+      const [, rang, pointe] = manche.children as unknown as [HTMLElement, HTMLElement, HTMLElement], pct = heureDePointe(etat.manche);
+      poserTexte(rang, String(Math.max(1, etat.manche)));
+      pointe.hidden = !pct;
+      if (pct) { poserTexte(pointe, `+${pct}\u00a0%`); poserAttribut(pointe, 'aria-label', `Heure de pointe : tous les coups font ${pct} % de plus`); }
       manche.hidden = placement;
       redessiner(l.map(c => `${c.id}/${c.monstre ?? c.nom}`).join(), () => { pions.clear(); dernierActif = null; return l.map(c => { const e = pion(c); pions.set(c.id, e); return e; }); });
       for (const c of l) {

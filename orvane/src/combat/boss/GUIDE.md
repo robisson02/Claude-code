@@ -69,7 +69,7 @@ calculs de l'IA, des centaines de fois par tour : il lit et répond, il n'écrit
 | `actionsJoueur(ctx, artisan)` | Les boutons propres au combat. Toujours les lister : `disponible: false` et une `raison` pour les griser. | **muet** |
 | `agir(ctx, artisan, id)` | Bouton pressé, CM déjà payés. `{ ok: true, evenements: [] }`, ou `{ ok: false, raison }` (CM rendus) **avant** d'avoir rien changé. | vivant |
 | `conseilIA(ctx, artisan)` | L'id de l'action qu'un artisan joué par l'ordinateur devrait prendre, ou `null`. | **muet** |
-| `attraits(ctx, artisan, sort)` | Si un élément sert la mécanique : les cases où ce sort est utile à l'ordinateur, et combien (`valeur: 1` = un coup ordinaire ; `une: true` : plusieurs cases touchées ne comptent qu'une fois ; `case: null` : n'importe où). `estDe(sort, 'F')` et `blesseEn(sort, 'F')` disent si le sort est de cet élément, ou s'il blesse avec. | **muet** |
+| `attraits(ctx, artisan, sort)` | Si un élément sert la mécanique : les cases où ce sort est utile à l'ordinateur, et combien (`valeur: 1` = un coup ordinaire ; `une: true` : plusieurs cases touchées ne comptent qu'une fois ; `case: null` : n'importe où ; `depuis: case => …` : seulement si le sort part d'une case qui convient, de côté par exemple). `estDe(sort, 'F')` et `blesseEn(sort, 'F')` disent si le sort est de cet élément, ou s'il blesse avec. | **muet** |
 
 Le contexte donne aussi `etat` (à lire), `boss`, `memoire`, `alea` (le seul hasard permis), `vivants(camp)`, `distance`, `libre(case)` et
 `casesDe({ forme, taille }, centre, orientation?)` : `case croix rond anneau ligne travers cone demi-rond carre terrain`.
@@ -173,9 +173,13 @@ Essais attendus (voir `boss-lezard-prix.test.ts`) : chaque règle, une fois avec
 égal au coup pour `modifierDegats` ; défis réussis et ratés ; 1 à 4 artisans × 6 graines sans avertissement ; reprise depuis le JSON identique.
 
 `npx tsx tests/combat/mesure-boss.ts <id> combats=30 v=6 d=1.6` donne victoires, manches et Victuailles restantes ; `v` et `d` remplacent les
-multiplicateurs de la fiche. À viser, à niveau égal : **90 à 100 % de victoires** pour l'ordinateur, seul **90 %** au moins avec 5 à 30 % de
-Victuailles restantes, 8 à 15 manches. Un boss qui se soigne ou se protège demande un `v` plus bas (Lézard-Prix : 6 ; Vivaloup : 10). Régler
-d'abord `v` (durée), puis `d` (danger), enfin les `gardes` pour les brigades de 3 et 4. Le moteur adapte déjà le boss au nombre d'artisans (Victuailles × 0,45 / 0,7 / 0,85 / 1 ;
+multiplicateurs de la fiche. Ce premier essai dit si la mécanique tourne. Le vrai réglage se fait dans le jeu, avec un artisan habillé comme
+celui que l'histoire amène : `npm run simuler -- --zone <pays> --boss --equipement courant --niveau <entrée du pays + 2> --combats 32`, et
+`--force 0.8/0.9` pour essayer d'autres Victuailles et d'autres dégâts sans toucher à la fiche. À viser, seul, toutes classes confondues : **au
+plus 10 % de défaites**, 40 à 70 % de Victuailles perdues, 8 à 15 manches (20 pour les deux derniers boss), et aucune classe qui perd trois
+fois sur quatre. Un boss qui se soigne ou se protège demande un `v` plus bas. Dès la manche 20, l'heure de pointe (`CONST.HEURE_DE_POINTE`)
+renforce tous les coups : un combat qui la voit souvent est trop long. Régler d'abord `v` (durée), puis `d` (danger), enfin les `gardes` pour
+les brigades de 3 et 4. Le moteur adapte déjà le boss au nombre d'artisans (Victuailles × 0,45 / 0,7 / 0,85 / 1 ;
 dégâts × 0,45 / 0,75 / 1 / 1,25) : règle-le seul, puis vérifie à quatre. `soir=1` à `soir=3` :
 le Service du soir, fait pour une brigade plus forte que le boss ; perdre à niveau égal y est normal.
 

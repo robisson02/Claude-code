@@ -435,5 +435,78 @@
       "qualite": "soigne",
       "apparence": { "forme": "espadrilles", "couleurs": ["#6FA04A", "#F0DCC8"], "motif": "rayures" }
     }
+  },
+  {
+    "id": "allume-coeur",
+    "nom": "Allume-cœur",
+    "type": "equipement",
+    "niveau": 170,
+    "prix": 7200,
+    "texte": "Il fait des étincelles à chaque rencontre. Attention aux barbes.",
+    "icone": { "forme": "broche", "couleurs": ["#D9402A", "#F2B23C"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "F": [45, 69], "coupDeMaitre": [4, 7], "victuailles": [199, 305] },
+      "qualite": "soigne"
+    }
+  },
+  {
+    "id": "tablier-a-feu-doux",
+    "nom": "Tablier à feu doux",
+    "type": "equipement",
+    "niveau": 172,
+    "prix": 7300,
+    "texte": "Il ne monte jamais au-dessus de trois. Il mijote, et tout le monde fond.",
+    "icone": { "forme": "tablier", "couleurs": ["#6FA04A", "#F0DCC8"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "F": [68, 105], "victuailles": [261, 401] },
+      "qualite": "soigne",
+      "apparence": { "forme": "tablier", "couleurs": ["#6FA04A", "#F0DCC8"], "motif": "pois" }
+    }
+  },
+  {
+    "id": "ceinture-de-homard-rimage",
+    "nom": "Ceinture de homard-rimage",
+    "type": "equipement",
+    "niveau": 173,
+    "prix": 7400,
+    "texte": "Elle tient bien, elle pince un peu. Les marins ne jurent que par elle.",
+    "icone": { "forme": "chaine", "couleurs": ["#C8402E", "#2E4A66"], "motif": "ecailles" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "E": [64, 98], "victuailles": [202, 310], "conservationE": [6, 9] },
+      "qualite": "soigne",
+      "apparence": { "forme": "chaine", "couleurs": ["#C8402E", "#2E4A66"], "motif": "ecailles" }
+    }
+  },
+  {
+    "id": "ceinturon-barbe-a-cuir",
+    "nom": "Ceinturon barbe-à-cuir",
+    "type": "equipement",
+    "niveau": 174,
+    "prix": 7400,
+    "texte": "Du cuir, une grille, deux pinces. Il fume un peu quand il est content.",
+    "icone": { "forme": "ceinture", "couleurs": ["#5B3420", "#D9402A"], "motif": "carreaux" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "F": [46, 71], "rideau": [12, 18], "victuailles": [203, 312] },
+      "qualite": "soigne",
+      "apparence": { "forme": "ceinture", "couleurs": ["#5B3420", "#D9402A"], "motif": "carreaux" }
+    }
+  },
+  {
+    "id": "riviere-de-menthe-a-l-eau",
+    "nom": "Rivière de menthe à l'eau",
+    "type": "equipement",
+    "niveau": 176,
+    "prix": 7600,
+    "texte": "Un collier de trois rangs. Prévois une paille.",
+    "icone": { "forme": "collier", "couleurs": ["#4FB286", "#DFF3E6"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "E": [47, 71], "remontant": [12, 18], "coupDeMaitre": [2, 2], "victuailles": [205, 315] },
+      "qualite": "soigne"
+    }
   }
 ]

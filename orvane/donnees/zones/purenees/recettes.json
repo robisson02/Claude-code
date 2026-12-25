@@ -235,5 +235,33 @@
       { "objet": "croquette-de-patou", "n": 1 }
     ],
     "xp": 155
+  },
+  {
+    "id": "recette.blouson-a-fermeture-eclair",
+    "metier": "couturier",
+    "niveau": 99,
+    "objet": "blouson-a-fermeture-eclair",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fond-de-garbure", "n": 2 },
+      { "objet": "truite-au-bleu", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "fil-d-aligot", "n": 1 }
+    ],
+    "xp": 153
+  },
+  {
+    "id": "recette.ceinture-court-jus",
+    "metier": "sabotier",
+    "niveau": 103,
+    "objet": "ceinture-court-jus",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "laine-de-glace", "n": 3 },
+      { "objet": "fleur-de-gel", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "glacon-repenti", "n": 1 }
+    ],
+    "xp": 158
   }
 ]

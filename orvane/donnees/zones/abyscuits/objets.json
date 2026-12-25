@@ -420,5 +420,79 @@
       "stats": { "E": [42, 65], "coupDeMaitre": [2, 3], "victuailles": [148, 227] },
       "qualite": "soigne"
     }
+  },
+  {
+    "id": "eclair-de-lucidite",
+    "nom": "Éclair de lucidité",
+    "type": "equipement",
+    "niveau": 122,
+    "prix": 4300,
+    "texte": "Au chocolat. On comprend tout, d'un coup, pendant environ trois bouchées.",
+    "icone": { "forme": "broche", "couleurs": ["#5B3420", "#F2D24B"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "C": [33, 50], "savoirFaire": [11, 17], "coupDeMaitre": [1, 2], "victuailles": [145, 222] },
+      "qualite": "soigne"
+    }
+  },
+  {
+    "id": "ceinture-en-corail-de-saint-jacques",
+    "nom": "Ceinture en corail de saint-jacques",
+    "type": "equipement",
+    "niveau": 123,
+    "prix": 4300,
+    "texte": "Orange, nacrée, délicieuse. Les crabes te suivent à la trace.",
+    "icone": { "forme": "chaine", "couleurs": ["#EE7B4F", "#F7D9C4"], "motif": "ecailles" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "E": [33, 51], "rideau": [8, 13], "victuailles": [146, 224] },
+      "qualite": "soigne",
+      "apparence": { "forme": "chaine", "couleurs": ["#EE7B4F", "#F7D9C4"], "motif": "ecailles" }
+    }
+  },
+  {
+    "id": "beret-de-la-goutte-de-trop",
+    "nom": "Béret de la goutte de trop",
+    "type": "equipement",
+    "niveau": 124,
+    "prix": 4400,
+    "texte": "C'est elle qui a fait déborder le vase. Depuis, elle se cache là-dessous.",
+    "icone": { "forme": "beret", "couleurs": ["#63E6D2", "#D8A25C"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "E": [33, 51], "remontant": [8, 13], "levure": [4, 7], "victuailles": [147, 225] },
+      "qualite": "soigne",
+      "apparence": { "forme": "beret", "couleurs": ["#63E6D2", "#D8A25C"], "motif": "pois" }
+    }
+  },
+  {
+    "id": "prise-de-ceinture",
+    "nom": "Prise de ceinture",
+    "type": "equipement",
+    "niveau": 126,
+    "prix": 4500,
+    "texte": "Il y a deux petits trous ronds dans la boucle. Surtout, n'y mets pas les doigts.",
+    "icone": { "forme": "ceinture", "couleurs": ["#63E6D2", "#D8A25C"], "motif": "carreaux" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "C": [34, 52], "rideau": [9, 13], "victuailles": [149, 229] },
+      "qualite": "soigne",
+      "apparence": { "forme": "ceinture", "couleurs": ["#63E6D2", "#D8A25C"], "motif": "carreaux" }
+    }
+  },
+  {
+    "id": "vareuse-au-long-court-bouillon",
+    "nom": "Vareuse au long court-bouillon",
+    "type": "equipement",
+    "niveau": 127,
+    "prix": 4500,
+    "texte": "Elle a fait trois fois le tour du monde, et une fois le tour de la casserole.",
+    "icone": { "forme": "blouse", "couleurs": ["#63E6D2", "#D8A25C"], "motif": "vichy" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "E": [51, 78], "victuailles": [195, 300] },
+      "qualite": "soigne",
+      "apparence": { "forme": "blouse", "couleurs": ["#63E6D2", "#D8A25C"], "motif": "vichy" }
+    }
   }
 ]

@@ -235,5 +235,47 @@
       { "objet": "petale-de-chou-fleur", "n": 1 }
     ],
     "xp": 146
+  },
+  {
+    "id": "recette.semelles-d-electron-libre",
+    "metier": "sabotier",
+    "niveau": 90,
+    "objet": "semelles-d-electron-libre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ticket-de-navette", "n": 3 },
+      { "objet": "cressondo", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "feuille-roussie", "n": 1 }
+    ],
+    "xp": 140
+  },
+  {
+    "id": "recette.broche-de-courant",
+    "metier": "orfevre",
+    "niveau": 92,
+    "objet": "broche-de-courant",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "bandeau-a-carreaux", "n": 3 },
+      { "objet": "cressondo", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "pepin-de-crapotiron", "n": 1 }
+    ],
+    "xp": 143
+  },
+  {
+    "id": "recette.perruque-en-petard",
+    "metier": "couturier",
+    "niveau": 95,
+    "objet": "perruque-en-petard",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "petale-de-chou-fleur", "n": 2 },
+      { "objet": "cressondo", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "ticket-de-navette", "n": 1 }
+    ],
+    "xp": 147
   }
 ]

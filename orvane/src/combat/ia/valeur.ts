@@ -42,6 +42,8 @@ let embuches: ObjetSol[] = [];
 let maPortee = 0, pasRestants = 0;
 /** Les cases où le sort du moment sert la mécanique du boss (faire fondre une armure, rallumer un four), et leur prix. */
 let attraits: readonly Attrait[] = [], prix = new Float64Array(0), prixUn = new Float64Array(0), partout = 0;
+/** Ceux qui demandent de frapper d'un certain côté : à juger selon la case d'où part le sort. */
+let deCote: readonly Attrait[] = [];
 export const attraitsDuSort = (): readonly Attrait[] => attraits;
 /** Le dernier sort évalué fait-il tomber quelqu'un à coup sûr ? */
 export let chuteSure = false;
@@ -63,11 +65,13 @@ export function choisirSort(s: Sort): void {
   sort = s;
   mult = multDegats(v.c, s);
   chance = chanceMaitre(v.c, s.maitre) / 100;
-  if (attraits.length) { prix.fill(0); prixUn.fill(0); partout = 0; }
+  if (attraits.length) { prix.fill(0); prixUn.fill(0); partout = 0; deCote = []; }
   attraits = v.etat.boss && v.c.camp === 'artisans' ? attraitsDuBoss(v.etat, v.c, s) : [];
   if (!attraits.length) return;
   if (prix.length !== v.largeur * v.hauteur) { prix = new Float64Array(v.largeur * v.hauteur); prixUn = new Float64Array(prix.length); }
+  deCote = attraits.filter(a => a.depuis);
   for (const a of attraits) {
+    if (a.depuis) continue;
     const x = a.valeur * COUP * v.k, i = a.case ? a.case[1] * v.largeur + a.case[0] : -1;
     if (i < 0) partout += x; else if (a.une) prixUn[i] = Math.max(prixUn[i]!, x); else prix[i]! += x;
   }
@@ -81,6 +85,7 @@ function gagner(ox: number, oy: number, cx: number, cy: number): number {
     if (x < 0 || y < 0 || x >= L || y >= v.hauteur) continue;
     s += prix[y * L + x]!;
     un = Math.max(un, prixUn[y * L + x]!);
+    for (const a of deCote) if (a.case![0] === x && a.case![1] === y && a.depuis!(depuis)) s += a.valeur * COUP * v.k;
   }
   return s + un;
 }
@@ -135,6 +140,33 @@ function coup(el: ElementSort): Coup {
 }
 const probaAuMoins = (a: number, b: number, seuil: number): number => (b < seuil ? 0 : a >= seuil ? 1 : (b - seuil + 1) / (b - a + 1));
 
+/** Les Pas qu'il aurait encore pour s'écarter après ce sort, Rideau des voisins compris. */
+function pasDeRetraite(x: number, y: number): number {
+  if (approche(v.c) || pasRestants <= 0) return 0;
+  return auContact(v, x, y) ? apresRideau(pasRestants, v.c.cm, partGardee(v.etat, v.c, x, y)).pas : pasRestants;
+}
+/**
+ * Ce que vaut d'ôter `n` Pas à cet ennemi. S'il doit marcher pour frapper et n'y arrive plus : le mal qu'il ne fera pas. S'il a déjà quelqu'un sous
+ * la main : presque rien, il restera là et frappera quand même.
+ */
+function valeurEntrave(t: Acteur, n: number): number {
+  const m = v.menaces.find(x => x.e === t), k = v.k, compte = Math.min(n, CONST.RETRAIT_MAX.pas);
+  if (!m || n <= 0) return 0;
+  let d = LOIN;
+  for (const a of v.allies) {
+    const moi = a === v.c, [x, y] = moi && depuis[0] >= 0 ? depuis : a.case!;
+    d = Math.min(d, Math.abs(x - m.x) + Math.abs(y - m.y) + (moi ? pasDeRetraite(x, y) : 0));
+  }
+  const pas = m.portee - m.rayon, aFaire = d - m.rayon;
+  let x = 0.4 * k * compte;
+  if (aFaire > 0 && aFaire <= pas) x = aFaire > pas - n ? Math.max(3 * k, m.degats * 0.6) : 1.2 * k * compte;
+  // Un tireur qui ne peut plus reculer, c'est ce que cherchent ceux qui vont au contact.
+  if (!approche(t) && v.allies.some(approche)) x += 1.5 * k * compte;
+  return x;
+}
+/** Chaque CM ôté, ce sont autant de coups en moins. */
+const valeurCm = (t: Acteur, n: number): number => n * Math.max(2 * v.k, 1.2 * menaceDe(t) / Math.max(1, t.cmBase));
+
 /** Ce que vaut l'état posé sur `t`. */
 function valeurEtat(b: Brique, t: Acteur, q: number): number {
   const k = v.k, deja = etatDe(t, b.etat!), dpt = q && t.camp !== v.c.camp ? menaceDe(t) : 0;
@@ -143,8 +175,8 @@ function valeurEtat(b: Brique, t: Acteur, q: number): number {
     if (t.genre === 'ustensile') return 0;
     switch (b.etat) {
       case 'brule': return (b.valeur || CONST.ETATS.brule.degats!) * mult * (100 + v.c.affinites.F + levure) / 100 * Math.max(1, b.tours || 2) * 0.8 * (deja && deja.tours > 1 ? 0.4 : 1);
-      case 'ramolli': x = 6 * k; break;
-      case 'enracine': x = 7 * k; break;
+      case 'ramolli': x = valeurEntrave(t, b.couches ?? 1); break;
+      case 'enracine': x = 0.5 * k + valeurEntrave(t, LOIN); break;
       case 'fume': x = 3 * k + dpt * 0.15; break;
       case 'attendri': x = 5 * k; break;
       case 'affine': x = 3 * k; break;
@@ -335,7 +367,8 @@ function parcourir(effets: Brique[] | undefined, zone: ZoneSort, liste: Liste, p
         for (let i = 0; i < liste.n; i++) {
           const q = liste.t[i]!, t = v.tous[q]!, quoi = b.quoi === 'cm' ? 'cm' : 'pas';
           if (t.camp === c.camp || t.genre === 'ustensile') continue;
-          val += (quoi === 'cm' ? 6 : 4) * k * Math.max(0, Math.min(b.n || 1, CONST.RETRAIT_MAX[quoi] - t.interne.retraits[quoi])) * poids * v.interet[q]!;
+          const n = Math.max(0, Math.min(b.n || 1, CONST.RETRAIT_MAX[quoi] - t.interne.retraits[quoi]));
+          val += (quoi === 'cm' ? valeurCm(t, n) : valeurEntrave(t, n)) * poids * v.interet[q]!;
         }
         break;
       case 'pousse': {

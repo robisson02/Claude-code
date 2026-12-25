@@ -51,6 +51,7 @@ export function effetPour(e: Evenement, sol = ''): NomEffet | null {
     case 'fin': return e.vainqueur === 'artisans' ? 'victoire' : 'defaite';
     // la conduite du tour
     case 'manche': return 'craie';
+    case 'heure-de-pointe': return e.debut ? 'dix-secondes' : null;
     case 'tour': return 'tour';
     case 'fin-tour': return null;
     case 'commande': return e.respectee === false ? 'refus' : 'craie';

@@ -9,6 +9,7 @@ import type { DonjonDef } from '../types/contenu';
 import type { Compte, EtatDonjonEnCours } from '../types/etat';
 import { brigade } from './compte';
 import { SERVICE_DU_SOIR } from './constantes';
+import { avecCoupDePouce } from './coup-de-pouce';
 import { compter, consommer, defObjet } from './objets';
 import { borner, entier, refus } from './outils';
 import { changement, grouper } from './signaux';
@@ -137,11 +138,12 @@ export function combatDonjon(compte: Compte): { monstres: MonstreCombat[]; optio
     const def = D.monstre(id);
     return instancierMonstre(def, borner(d.niveau, def.niveaux[0], def.niveaux[1]), `${id}-${i + 1}`);
   });
+  const ou = { donjon: { id: d.id, salle: e.salle, difficulte: en.difficulte }, ...(boss ? { boss: d.boss } : {}) };
   return {
     monstres,
-    options: { minuteur: compte.options.minuteur, donjon: true, ...serviceDuSoir(en.difficulte) },
+    options: { minuteur: compte.options.minuteur, donjon: true, ...avecCoupDePouce(compte, ou, serviceDuSoir(en.difficulte)) },
     contexte: {
-      carteId: boss ? d.sallesBoss.id : d.salles[e.salle]!.carte.id, donjon: { id: d.id, salle: e.salle, difficulte: en.difficulte }, ...(boss ? { boss: d.boss } : {}),
+      carteId: boss ? d.sallesBoss.id : d.salles[e.salle]!.carte.id, ...ou,
       arrivage: 0, bonusCommande: Object.fromEntries(tous.map(a => [a.id, compte.options.bonusCommande]))
     }
   };

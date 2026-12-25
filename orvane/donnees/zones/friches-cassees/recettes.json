@@ -252,5 +252,89 @@
       { "objet": "roue-de-secousse", "n": 1 }
     ],
     "xp": 265
+  },
+  {
+    "id": "recette.volt-au-vent",
+    "metier": "orfevre",
+    "niveau": 177,
+    "objet": "volt-au-vent",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fer-meture-definitive", "n": 2 },
+      { "objet": "millet-des-mille-nuits", "n": 3 },
+      { "objet": "caramel-a-sertir", "n": 1 },
+      { "objet": "commission-oubliee", "n": 1 }
+    ],
+    "xp": 262
+  },
+  {
+    "id": "recette.disjonc-toque",
+    "metier": "couturier",
+    "niveau": 178,
+    "objet": "disjonc-toque",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "part-d-ombre", "n": 2 },
+      { "objet": "prune-majoree", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "arete-de-bus", "n": 1 }
+    ],
+    "xp": 263
+  },
+  {
+    "id": "recette.coeurs-de-palmes",
+    "metier": "sabotier",
+    "niveau": 179,
+    "objet": "coeurs-de-palmes",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "roue-de-secousse", "n": 2 },
+      { "objet": "prune-majoree", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "fer-meture-definitive", "n": 1 }
+    ],
+    "xp": 265
+  },
+  {
+    "id": "recette.casque-de-plonge",
+    "metier": "couturier",
+    "niveau": 180,
+    "objet": "casque-de-plonge",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "commission-oubliee", "n": 2 },
+      { "objet": "prune-majoree", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "part-d-ombre", "n": 1 }
+    ],
+    "xp": 266
+  },
+  {
+    "id": "recette.salopette-branchee",
+    "metier": "couturier",
+    "niveau": 182,
+    "objet": "salopette-branchee",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "arete-de-bus", "n": 2 },
+      { "objet": "zinc-de-comptoir", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "roue-de-secousse", "n": 1 }
+    ],
+    "xp": 269
+  },
+  {
+    "id": "recette.robe-inet",
+    "metier": "couturier",
+    "niveau": 183,
+    "objet": "robe-inet",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fer-meture-definitive", "n": 3 },
+      { "objet": "prune-majoree", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "commission-oubliee", "n": 1 }
+    ],
+    "xp": 270
   }
 ]

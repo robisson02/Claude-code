@@ -37,10 +37,9 @@
       { "objet": "grosse-tuile", "n": 2 },
       { "objet": "lait-de-cocotte", "n": 4 },
       { "objet": "toile-ciree", "n": 2 },
-      { "objet": "pelote-de-barbe", "n": 1 },
-      { "objet": "vanille-decoiffee", "n": 2 }
+      { "objet": "pelote-de-barbe", "n": 1 }
     ],
-    "xp": 234
+    "xp": 208
   },
   {
     "id": "recette.rose-des-ventres",
@@ -239,5 +238,47 @@
       { "objet": "neige-eternelle-a-la-vanille", "n": 1 }
     ],
     "xp": 175
+  },
+  {
+    "id": "recette.cumulo-bonnet",
+    "metier": "couturier",
+    "niveau": 116,
+    "objet": "cumulo-bonnet",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "coque-de-soucoupe", "n": 3 },
+      { "objet": "sucre-des-sommets", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "caramel-changeant", "n": 1 }
+    ],
+    "xp": 176
+  },
+  {
+    "id": "recette.chaussures-de-court-circuit",
+    "metier": "sabotier",
+    "niveau": 118,
+    "objet": "chaussures-de-court-circuit",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "rond-de-flan", "n": 3 },
+      { "objet": "lait-de-cocotte", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "grosse-tuile", "n": 1 }
+    ],
+    "xp": 179
+  },
+  {
+    "id": "recette.cape-d-orage-ade",
+    "metier": "couturier",
+    "niveau": 120,
+    "objet": "cape-d-orage-ade",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "neige-eternelle-a-la-vanille", "n": 2 },
+      { "objet": "vanille-decoiffee", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "coque-de-soucoupe", "n": 1 }
+    ],
+    "xp": 182
   }
 ]

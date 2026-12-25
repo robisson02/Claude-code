@@ -252,5 +252,33 @@
       { "objet": "dessus-du-gratin", "n": 1 }
     ],
     "xp": 244
+  },
+  {
+    "id": "recette.charentaises-du-coin-du-feu",
+    "metier": "sabotier",
+    "niveau": 166,
+    "objet": "charentaises-du-coin-du-feu",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "frite-a-moelle", "n": 3 },
+      { "objet": "germe-reconcilie", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "loupi-lotte", "n": 1 }
+    ],
+    "xp": 246
+  },
+  {
+    "id": "recette.toque-flambee-a-table",
+    "metier": "couturier",
+    "niveau": 168,
+    "objet": "toque-flambee-a-table",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "meche-vendue", "n": 2 },
+      { "objet": "germe-reconcilie", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "oeil-de-velours", "n": 1 }
+    ],
+    "xp": 249
   }
 ]

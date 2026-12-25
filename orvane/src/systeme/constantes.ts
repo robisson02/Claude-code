@@ -127,6 +127,9 @@ export const AVANCE_QUETE = 3;
 /** Service du soir : gains en plus par niveau de difficulté (les monstres, eux, sont réglés par le moteur). */
 export const SERVICE_DU_SOIR = { max: 3, gains: 0.15, butin: 0.25 };
 
+/** Après chaque défaite contre un donjon, un boss ou un maître : autant de Victuailles et de dégâts en moins à l'essai suivant (src/systeme/coup-de-pouce.ts). */
+export const COUP_DE_POUCE = { pct: 10, max: 5 };
+
 /** Livrer la Commande du jour : la moitié du prix des objets en plus, et l'XP de deux combats. */
 export const COMMANDE_DU_JOUR = { ble: 1.5, combats: 2, joursGardes: 400 };
 

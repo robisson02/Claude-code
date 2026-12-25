@@ -1,6 +1,6 @@
 {
   "boss": {
-    "element": "E", "faible": "C", "famille": "poisson", "comportement": "immobile", "victuailles": 12, "degats": 3.7, "cm": 9, "pas": 0, "ouverture": 0.9, "rideau": 0, "fauxFuyant": 0,
+    "element": "E", "faible": "C", "famille": "poisson", "comportement": "immobile", "victuailles": 10.8, "degats": 3.35, "cm": 9, "pas": 0, "ouverture": 0.9, "rideau": 0, "fauxFuyant": 0,
     "conservation": { "E": 15, "C": -10 },
     "texte": "Il fait le même tour, dans le même sens, à la même heure. Un matin, il a failli tourner de l'autre côté : il en tremble encore.",
     "repliques": ["Ici, c'est exactement comme là-bas.", "Un, la queue. Deux, la vague. Trois, le reflet.", "Du nouveau ? Quelle horreur !"],

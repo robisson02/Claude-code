@@ -12,6 +12,7 @@
 //   --niveau 36            le niveau des artisans (sinon celui du groupe)
 //   --equipement reference | vrai | courant | aucun     huit pièces faites pour lui (la courbe EQUIPEMENT), le meilleur des objets écrits, les pièces
 //                          ordinaires d'environ un pays plus tôt, ou la tenue de départ
+//   --force 0.8 | 0.7/0.9  le boss avec ses Victuailles et ses coups multipliés, pour chercher le bon réglage avant de l'écrire dans sa fiche
 //   --combats 48           par mesure ; --graine essai : une autre série ; --json
 //
 // Ce qu'on vise, seul et à niveau égal (BIBLE §5) : 4 à 7 manches, 5 % de défaites au plus, et 20 à 40 % de Victuailles perdues avec l'équipement « courant »,
@@ -37,7 +38,7 @@ import { bilan, CIBLE_BOSS, cibleDe, jouer, juger, moyenne, type Bilan, type Cib
 import { poidsDuGroupe } from './validation/monde';
 import { suggestion } from './validation/rapport';
 
-export interface Reglages { combats: number; brigade: number; classe?: ClasseId; niveau?: number; equipement: Equipement; graine: string; /** Une seule carte de la zone. */ carte?: string }
+export interface Reglages { combats: number; brigade: number; classe?: ClasseId; niveau?: number; equipement: Equipement; graine: string; /** Une seule carte de la zone. */ carte?: string; /** Victuailles et coups du boss, multipliés. */ force?: [number, number] }
 interface Mesure extends Issue { classe: string; groupe: string; niveau: number }
 
 /** Les classes à tour de rôle ; une brigade en prend qui se suivent. */
@@ -87,8 +88,8 @@ function jouerEtape(d: DonjonDef, e: Etape, r: Reglages, k: number, parts?: numb
   const { compte, prets } = brigadeDEssai(classesDe(r, k), r.niveau ?? d.niveau, r.equipement), carte = monde.carte(e.carte), mecanique = e.boss ? D.boss(d.boss).mecanique : '';
   if (parts) prets.forEach((p, i) => { p.victuailles = Math.max(1, Math.round(p.victuaillesMax * parts[i]!)); });
   compte.monde.donjonEnCours = { donjon: d.id, salle: e.salle, difficulte: 0, artisans: compte.artisans.map(a => a.id) };
-  const c = systeme.combatDonjon(compte)!;
-  return jouer({ carte: combat.carteDeCombat(carte, carte.groupes[0]?.maison ?? carte.depart), artisans: prets, monstres: c.monstres, graine: `${r.graine}/${d.id}/${e.salle}/${k}`, options: c.options, ...(mecanique ? { boss: mecanique } : {}) });
+  const c = systeme.combatDonjon(compte)!, [fv, fd] = r.force ?? [1, 1], monstres = c.monstres.map((m, i) => (e.boss && i === 0 ? { ...m, victuaillesMax: Math.round(m.victuaillesMax * fv), multDegats: m.multDegats * fd } : m));
+  return jouer({ carte: combat.carteDeCombat(carte, carte.groupes[0]?.maison ?? carte.depart), artisans: prets, monstres, graine: `${r.graine}/${d.id}/${e.salle}/${k}`, options: c.options, ...(mecanique ? { boss: mecanique } : {}) });
 }
 /** Chaque salle à part, Victuailles pleines : laquelle est trop dure ? */
 export const mesurerDonjon = (d: DonjonDef, r: Reglages, bossSeul = false): { nom: string; boss: boolean; issues: (Issue & { classe: string })[] }[] =>
@@ -169,7 +170,7 @@ if (lanceDirectement(import.meta)) {
   process.stdout.on('error', (e: NodeJS.ErrnoException) => { if (e.code === 'EPIPE') process.exit(0); });
   let o;
   try {
-    o = parseArgs({ options: { zone: { type: 'string' }, carte: { type: 'string' }, groupe: { type: 'string' }, classe: { type: 'string' }, niveau: { type: 'string' }, brigade: { type: 'string' }, equipement: { type: 'string' }, combats: { type: 'string' }, graine: { type: 'string' }, donjon: { type: 'boolean' }, duel: { type: 'boolean' }, boss: { type: 'boolean' }, json: { type: 'boolean' } } }).values;
+    o = parseArgs({ options: { zone: { type: 'string' }, carte: { type: 'string' }, groupe: { type: 'string' }, classe: { type: 'string' }, niveau: { type: 'string' }, brigade: { type: 'string' }, equipement: { type: 'string' }, combats: { type: 'string' }, graine: { type: 'string' }, force: { type: 'string' }, donjon: { type: 'boolean' }, duel: { type: 'boolean' }, boss: { type: 'boolean' }, json: { type: 'boolean' } } }).values;
   } catch (e) {
     const m = (e as Error).message, nom = /'([^' ]*)/.exec(m)?.[1] ?? '';
     sortir(`${/unknown/i.test(m) ? `Option inconnue « ${nom} ».` : /missing/i.test(m) ? `Il manque une valeur après ${nom}.` : /unexpected/i.test(m) ? `« ${nom} » : un réglage s'écrit « --zone ${nom} », « --niveau 12 »…` : m}\nLe mode d'emploi est en tête de outils/simuler.ts.`);
@@ -183,6 +184,7 @@ if (lanceDirectement(import.meta)) {
   if (o.carte && !cartesDe(D.zone(o.zone!), o.carte).length) sortir(`Pas de combat sur une carte « ${o.carte} ». Il y en a sur : ${cartesDe(D.zone(o.zone!)).map(c => c.id.replace(`${o.zone}.`, '')).join(', ')}.`);
   const m = /^([1-4])(?:-([1-4]))?$/.exec(o.brigade ?? '1') ?? sortir('--brigade : de 1 à 4, ou « 1-4 ».'), tailles = Array.from({ length: Number(m[2] ?? m[1]) - Number(m[1]) + 1 }, (_, i) => Number(m[1]) + i);
   const niveau = entier('niveau', o.niveau, 1, 200), detail = !!o.zone, combats = entier('combats', o.combats, 1, 2000) ?? (o.boss || o.donjon ? 16 : detail || o.groupe ? 64 : 24), sortie: unknown[] = [], debut = performance.now();
+  const f = o.force === undefined ? null : o.force.split('/').map(Number), force = f && f.length <= 2 && f.every(x => x > 0) ? [f[0]!, f[1] ?? f[0]!] as [number, number] : f ? sortir('--force : un nombre (0.8), ou deux (0.7/0.9) pour les Victuailles et pour les coups.') : null;
   const vrai = console.log;
   if (o.json) console.log = () => {};
   if (o.duel) for (const n of niveau ? [niveau] : DUEL.niveaux) {
@@ -192,7 +194,7 @@ if (lanceDirectement(import.meta)) {
       if (l.length) { console.log(ligne(classe, bilan(l), CIBLE_DUEL)); sortie.push({ duel: classe, niveau: n, ...bilan(l) }); } else console.log(`  ${classe} : aucune quête ne mène à un duel`);
     }
   } else for (const brigade of tailles) {
-    const r: Reglages = { combats, brigade, equipement: (o.equipement ?? 'reference') as Equipement, graine: o.graine ?? 'essai', ...(niveau ? { niveau } : {}), ...(o.classe ? { classe: o.classe as ClasseId } : {}), ...(o.carte ? { carte: o.carte } : {}) };
+    const r: Reglages = { combats, brigade, equipement: (o.equipement ?? 'reference') as Equipement, graine: o.graine ?? 'essai', ...(niveau ? { niveau } : {}), ...(o.classe ? { classe: o.classe as ClasseId } : {}), ...(o.carte ? { carte: o.carte } : {}), ...(force ? { force } : {}) };
     if (o.groupe) {
       const ids = o.groupe.split('+').flatMap(t => { const x = /^\s*(\S+?)(?:\s*[x×]\s*(\d+))?\s*$/.exec(t), id = x?.[1] ?? t.trim(); if (!D.existe('monstre', id)) sortir(`Aucun monstre « ${id} ».${suggestion(id, D.tout.monstres.map((y: MonstreDef) => y.id))}`); return Array.from({ length: Number(x?.[2] ?? 1) }, () => id); });
       const l = mesurerGroupe(ids, r);

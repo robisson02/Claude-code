@@ -236,5 +236,33 @@
       { "objet": "ecaille-de-caille", "n": 1 }
     ],
     "xp": 106
+  },
+  {
+    "id": "recette.bonnet-creme-brulee",
+    "metier": "couturier",
+    "niveau": 63,
+    "objet": "bonnet-creme-brulee",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "nuit-blanche", "n": 2 },
+      { "objet": "breme-fraiche", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "dent-de-lait", "n": 1 }
+    ],
+    "xp": 102
+  },
+  {
+    "id": "recette.manteau-de-cheminee",
+    "metier": "couturier",
+    "niveau": 65,
+    "objet": "manteau-de-cheminee",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "creme-coeur", "n": 3 },
+      { "objet": "breme-fraiche", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "creme-antirides", "n": 1 }
+    ],
+    "xp": 105
   }
 ]

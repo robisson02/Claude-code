@@ -452,5 +452,19 @@
     "texte": "Avec lui, on traverse le dessert sans en laisser une miette.",
     "icone": { "forme": "anneau", "couleurs": ["#E3B565", "#B5652B"], "motif": "vichy" },
     "equipement": { "emplacement": "bague", "stats": { "T": [20, 31], "victuailles": [50, 77] }, "qualite": "soigne" }
+  },
+  {
+    "id": "interrupt-coeur",
+    "nom": "Interrupt-cœur",
+    "type": "equipement",
+    "niveau": 36,
+    "prix": 820,
+    "texte": "Un petit clic, et le cœur s'allume. Encore un clic, il rougit.",
+    "icone": { "forme": "medaille", "couleurs": ["#35C2B8", "#B5652B"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "C": [12, 19], "remontant": [3, 5], "victuailles": [53, 82] },
+      "qualite": "soigne"
+    }
   }
 ]

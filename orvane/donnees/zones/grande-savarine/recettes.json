@@ -240,5 +240,19 @@
       { "objet": "corne-de-nougat", "n": 1 }
     ],
     "xp": 136
+  },
+  {
+    "id": "recette.boubou-langer",
+    "metier": "couturier",
+    "niveau": 84,
+    "objet": "boubou-langer",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fond-de-culotte-brisee", "n": 3 },
+      { "objet": "vanille-nu-pieds", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "defense-bradee", "n": 1 }
+    ],
+    "xp": 132
   }
 ]

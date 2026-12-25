@@ -84,6 +84,8 @@ export const CONST = {
   DEFAITE_PART_XP: 0.5,
   COMMANDE_BONUS: { min: 25, max: 100 },
   MANCHES_FAIT_MINUTE: 5,
+  /** L'heure de pointe : à partir de cette manche, tous les coups des deux camps gagnent `pct` % à chaque manche, qui s'ajoutent. Aucun combat ne s'éternise. */
+  HEURE_DE_POINTE: { manche: 20, pct: 10 },
   /** Boss : Victuailles et dégâts selon la brigade (indice = nombre d'artisans). */
   ADAPTATION_BOSS: [0.45, 0.45, 0.7, 0.85, 1],
   /** La même chose pour ses dégâts : une grande brigade se soigne et se relaie, il lui faut des coups plus lourds, pas un combat plus long. */
@@ -92,6 +94,12 @@ export const CONST = {
   FOURCHETTE_PUISSANCE: 0.15,
   /** Service du soir : facteurs par niveau de difficulté (0 à 3). */
   SERVICE_DU_SOIR: { victuailles: [1, 1.2, 1.4, 1.65], degats: [1, 1.12, 1.24, 1.38] }
+};
+
+/** Ce que l'heure de pointe ajoute aux coups à cette manche, en %. */
+export const heureDePointe = (manche: number): number => {
+  const { manche: debut, pct } = CONST.HEURE_DE_POINTE;
+  return manche < debut ? 0 : Math.round(((1 + pct / 100) ** (manche - debut + 1) - 1) * 100);
 };
 
 export const ELEMENTS_SORT: readonly ElementSort[] = ['F', 'E', 'T', 'S', 'C', 'N'];

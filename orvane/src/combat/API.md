@@ -139,6 +139,7 @@ Champs communs : `type`, puis selon le type. `source` / `id` / `cible` sont des 
 | `rejoint`, `pret` | id | allié arrivé, « Envoyez ! » |
 | `debut` | frise, depart, commande, minuteur | frise de portraits, Commande du combat |
 | `manche` | n | numéro de manche |
+| `heure-de-pointe` | pct, debut | dès la manche 20 : ce que tous les coups ont gagné, en % ; `debut` : la première fois, une annonce |
 | `tour` | id, manche, cm, pas, retraits {cm, pas}, minuteur | portrait agrandi, barre du Minuteur |
 | `fin-tour` | id | |
 | `deplacement` | id, chemin [[x,y]…] (case de départ comprise) | marche case par case |

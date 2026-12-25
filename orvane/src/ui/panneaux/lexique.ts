@@ -5,7 +5,7 @@ import { CONST } from '../../combat/constantes';
 import { VIE } from '../../monde/vie';
 import { sansAccents } from '../../noyau/textes';
 import { iconeElement, iconeUi } from '../../rendu/icones';
-import { ASSAISONNEMENT, COMPTOIR } from '../../systeme/constantes';
+import { ASSAISONNEMENT, COMPTOIR, COUP_DE_POUCE } from '../../systeme/constantes';
 import { onglets, recherche, vide } from '../composants';
 import { h } from '../dom';
 import { definirPanneau } from '../panneaux';
@@ -21,7 +21,8 @@ const plus = (k: number): number => Math.round((k - 1) * 100), [, attendri1, att
 const CALCULS: Record<string, number> = {
   painTous: CONST.PAIN_DE_ROUTE.diviseurNiveau / CONST.PAIN_DE_ROUTE.facteurNiveau, palier1: CONST.PALIERS_AFFINITE[0]!.jusqua, palier2: CONST.PALIERS_AFFINITE[1]!.jusqua, maitre: plus(CONST.MAITRE_FOURCHETTE),
   rang2: plus(CONST.RANGS.multiplicateur[2]!), rang3: plus(CONST.RANGS.multiplicateur[3]!), fume: -CONST.ETATS.fume.degatsPct!, attendri1: attendri1!, attendri2: attendri2!, groupe2: plus(G[2]!), groupe3: plus(G[3]!), groupe4: plus(G[4]!),
-  arrivage: VIE.arrivageParMinute, assaisonnement: ASSAISONNEMENT.niveau, taxe: COMPTOIR.taxe * 100, victoires: VICTOIRES_TAUX
+  arrivage: VIE.arrivageParMinute, assaisonnement: ASSAISONNEMENT.niveau, taxe: COMPTOIR.taxe * 100, victoires: VICTOIRES_TAUX,
+  pouce: COUP_DE_POUCE.pct
 };
 function chiffre(chemin: string): string {
   const v = chemin in CALCULS ? CALCULS[chemin] : chemin.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], CONST);

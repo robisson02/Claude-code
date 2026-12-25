@@ -438,5 +438,20 @@
       "stats": { "C": [30, 46], "fauxFuyant": [4, 6], "victuailles": [105, 162] },
       "qualite": "soigne"
     }
+  },
+  {
+    "id": "boubou-langer",
+    "nom": "Boubou-langer",
+    "type": "equipement",
+    "niveau": 84,
+    "prix": 2500,
+    "texte": "Ample, léger, fariné aux manches. Le vent entre, le vent sort, et la pâte lève.",
+    "icone": { "forme": "tunique", "couleurs": ["#1FA67A", "#8C4B22"], "motif": "broderie" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "S": [35, 53], "victuailles": [133, 203] },
+      "qualite": "soigne",
+      "apparence": { "forme": "tunique", "couleurs": ["#1FA67A", "#8C4B22"], "motif": "broderie" }
+    }
   }
 ]

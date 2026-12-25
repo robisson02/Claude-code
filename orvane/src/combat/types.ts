@@ -227,6 +227,8 @@ export type Evenement =
   | { type: 'rejoint' | 'pret'; id: string }
   | { type: 'debut'; frise: string[]; depart: number; commande: string | null; minuteur: { actif: boolean; duree: number } }
   | { type: 'manche'; n: number }
+  /** Tous les coups font maintenant `pct` % de plus ; `debut` : elle vient de commencer. */
+  | { type: 'heure-de-pointe'; pct: number; debut: boolean }
   | { type: 'tour'; id: string; manche: number; cm: number; pas: number; retraits: { cm: number; pas: number }; minuteur: number | null }
   | { type: 'fin-tour'; id: string }
   | { type: 'deplacement'; id: string; chemin: Case[] }
@@ -355,5 +357,6 @@ export interface MecaniqueBoss {
   /** Pour l'ordinateur : les cases où ce sort d'un artisan sert la mécanique, en plus de ses dégâts. */
   attraits?(ctx: ContexteBoss, artisan: Combattant, sort: SortDef): Attrait[];
 }
-/** `case` : la case à toucher (null : n'importe où) ; `valeur` : 1 = un coup ordinaire ; `une` : toucher plusieurs de ces cases ne compte qu'une fois. */
-export interface Attrait { case: Case | null; valeur: number; une?: true }
+/** `case` : la case à toucher (null : n'importe où) ; `valeur` : 1 = un coup ordinaire ; `une` : toucher plusieurs de ces cases ne compte qu'une fois ;
+ *  `depuis` : seulement si le sort part d'une de ces cases (frapper de côté…). */
+export interface Attrait { case: Case | null; valeur: number; une?: true; depuis?: (c: Case) => boolean }

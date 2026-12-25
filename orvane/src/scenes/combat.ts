@@ -560,6 +560,13 @@ export class SceneCombat implements Tenant {
     switch (e.type) {
       case 'debut': bruit(); await this.attendre(200); return;
       case 'manche': if (e.n > 1) bruit(); return;
+      // Annoncée une fois ; ensuite, le compteur de manches dit où on en est.
+      case 'heure-de-pointe':
+        if (!e.debut) return;
+        bruit();
+        ui.annonce('C’est l’heure de pointe !', `Désormais, à chaque manche, tous les coups font ${e.pct} % de plus. Des deux côtés !`, 'boss');
+        await this.attendre(1100);
+        return;
       case 'tour': {
         for (const p of vue.pions.values()) { const c = this.vu.combattants.find(x => x.id === p.id); p.anneau(c?.genre !== 'ustensile', p.id === e.id); }
         const p = pion(e.id), c = this.vu.combattants.find(x => x.id === e.id);

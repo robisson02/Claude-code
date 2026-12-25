@@ -235,5 +235,19 @@
       { "objet": "epine-du-pied", "n": 1 }
     ],
     "xp": 200
+  },
+  {
+    "id": "recette.louche-ampoulee",
+    "metier": "outilleur",
+    "niveau": 132,
+    "objet": "louche-ampoulee",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "pistil-de-fantome", "n": 3 },
+      { "objet": "safran-du-bayou", "n": 3 },
+      { "objet": "feuille-d-etain", "n": 1 },
+      { "objet": "nageoire-grognonne", "n": 1 }
+    ],
+    "xp": 199
   }
 ]

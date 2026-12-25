@@ -445,5 +445,35 @@
       "qualite": "soigne",
       "apparence": { "forme": "cape", "couleurs": ["#D9A441", "#8FB3A9"], "motif": "etoiles" }
     }
+  },
+  {
+    "id": "cape-en-brise-bise",
+    "nom": "Cape en brise-bise",
+    "type": "equipement",
+    "niveau": 154,
+    "prix": 6100,
+    "texte": "Taillée dans le rideau de la cuisine. Il y a maintenant un petit courant d'air.",
+    "icone": { "forme": "cape", "couleurs": ["#D9A441", "#8FB3A9"], "motif": "vichy" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "S": [48, 74], "ouverture": [121, 185], "victuailles": [181, 277] },
+      "qualite": "soigne",
+      "apparence": { "forme": "cape", "couleurs": ["#D9A441", "#8FB3A9"], "motif": "vichy" }
+    }
+  },
+  {
+    "id": "espadrilles-soufflees",
+    "nom": "Espadrilles soufflées",
+    "type": "equipement",
+    "niveau": 155,
+    "prix": 6200,
+    "texte": "Elles montent en dix minutes. Marche vite : elles retombent en trois.",
+    "icone": { "forme": "espadrilles", "couleurs": ["#D9A441", "#8FB3A9"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "S": [41, 63], "fauxFuyant": [11, 16], "victuailles": [182, 279] },
+      "qualite": "soigne",
+      "apparence": { "forme": "espadrilles", "couleurs": ["#D9A441", "#8FB3A9"], "motif": "pois" }
+    }
   }
 ]

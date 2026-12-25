@@ -37,10 +37,9 @@
       { "objet": "queue-de-cornichon", "n": 2 },
       { "objet": "sel-de-cheval", "n": 4 },
       { "objet": "toile-ciree", "n": 2 },
-      { "objet": "jaune-au-galop", "n": 1 },
-      { "objet": "bois-de-pomme-allumette", "n": 2 }
+      { "objet": "jaune-au-galop", "n": 1 }
     ],
-    "xp": 277
+    "xp": 246
   },
   {
     "id": "recette.collier-de-boeuf",
@@ -239,5 +238,34 @@
       { "objet": "corne-de-capre", "n": 1 }
     ],
     "xp": 211
+  },
+  {
+    "id": "recette.medaillon-de-veau-d-or",
+    "metier": "orfevre",
+    "niveau": 143,
+    "objet": "medaillon-de-veau-d-or",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "feuille-de-frise", "n": 3 },
+      { "objet": "grain-de-barbarie", "n": 3 },
+      { "objet": "caramel-a-sertir", "n": 1 },
+      { "objet": "toile-a-croisillons", "n": 1 }
+    ],
+    "xp": 214
+  },
+  {
+    "id": "recette.pieds-d-argile",
+    "metier": "sabotier",
+    "niveau": 144,
+    "objet": "pieds-d-argile",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fourrure-persillee", "n": 2 },
+      { "objet": "sel-de-cheval", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "queue-de-cornichon", "n": 1 },
+      { "objet": "bois-de-pomme-allumette", "n": 2 }
+    ],
+    "xp": 246
   }
 ]

@@ -19,7 +19,7 @@ export const CIBLE_REFERENCE: Cible = { manches: [4, 7], perdu: [0.15, 0.35], de
 export const CIBLE_DEBUT: Cible = { manches: [2.5, 5.5], perdu: [0.12, 0.35], defaites: 0.05 };
 const FIN_DU_DEBUT = 20;
 export const cibleDe = (niveau: number, bienHabille: boolean): Cible => (niveau <= FIN_DU_DEBUT ? CIBLE_DEBUT : bienHabille ? CIBLE_REFERENCE : CIBLE_GROUPE);
-/** Un boss, seul, toutes classes confondues (src/combat/boss/GUIDE.md demande 90 % de victoires et 8 à 15 manches, avec le bouchevalier). */
+/** Un boss, seul, toutes classes confondues, avec les pièces ordinaires de celui qui arrive par l'histoire (docs/BIBLE.md §5, « Difficulté des boss »). */
 export const CIBLE_BOSS: Cible = { manches: [7, 15], perdu: [0.4, 0.95], defaites: 0.15 };
 const MANCHES_MAX = 60;
 

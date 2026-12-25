@@ -13,6 +13,7 @@ import { brigade } from './compte';
 import { matchFini } from './concours';
 import { possede, zoneDeCarte } from './conditions';
 import { NIVEAU_MAX, SERVICE_DU_SOIR } from './constantes';
+import { noterEssai } from './coup-de-pouce';
 import { defDonjon } from './donjons';
 import { recevoir, rencontrer, signalerPour } from './evenements';
 import { bleRecu, gagnerXp, xpRecue } from './niveaux';
@@ -58,6 +59,7 @@ function regler(compte: Compte, etat: Etat, contexte: ContexteCombat, r: Resulta
   for (const m of new Set(monstres.map(c => c.monstre!))) if (rencontrer(compte, m)) r.bestiaire.push(m);
   compteur('combats');
   compteur(r.victoire ? 'victoires' : 'defaites');
+  noterEssai(compte, contexte, r.victoire);
   if (r.victoire) {
     for (const m of new Set(monstres.map(c => c.monstre!))) dire({ type: 'monstre-vaincu', monstre: m, n: monstres.filter(c => c.monstre === m && !c.vivant).length });
     if (!contexte.special || contexte.special === 'didacticiel') dire({ type: 'groupe-vaincu', zone: zoneDeCarte(contexte.carteId) ?? '' });

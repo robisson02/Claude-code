@@ -3,7 +3,7 @@ import { copieCase, meme, refus, reussite } from './base';
 import { bossDebutManche, bossDebutTour, bossFinTour } from './boss/crochets';
 import { acteurActif, etatDe, nombre, sommeBonus, tourVide, trouver, verifActif } from './combattants';
 import { violerCommande } from './commandes';
-import { CONST } from './constantes';
+import { CONST, heureDePointe } from './constantes';
 import { SANS_COUP, tomber, verifierFin } from './chute';
 import { basculerMaree, brulure, decompter } from './etats';
 import { auContactEnnemi } from './grille';
@@ -15,6 +15,11 @@ function nouvelleManche(etat: Etat, ev: Evenement[]): void {
   etat.manche++;
   ev.push({ type: 'manche', n: etat.manche });
   if (etat.manche > CONST.MANCHES_FAIT_MINUTE) violerCommande(etat, 'fait-minute', null, ev, 'le combat est entré dans sa ' + etat.manche + 'e manche');
+  const pct = heureDePointe(etat.manche);
+  if (pct) {
+    for (const c of etat.combattants) c.interne.multDegats *= 1 + CONST.HEURE_DE_POINTE.pct / 100;
+    ev.push({ type: 'heure-de-pointe', pct, debut: etat.manche === CONST.HEURE_DE_POINTE.manche });
+  }
   bossDebutManche(etat, ev);
 }
 /** Passe au combattant suivant qui peut jouer ; un Étourdi passe son tour. */

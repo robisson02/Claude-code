@@ -1,6 +1,6 @@
 {
   "boss": {
-    "element": "E", "faible": "C", "famille": "amphibien", "comportement": "immobile", "victuailles": 5, "degats": 2.5, "cm": 9, "pas": 0, "ouverture": 0.5, "rideau": 0, "fauxFuyant": 0,
+    "element": "E", "faible": "C", "famille": "amphibien", "comportement": "immobile", "victuailles": 4.6, "degats": 2.4, "cm": 9, "pas": 0, "ouverture": 0.5, "rideau": 0, "fauxFuyant": 0,
     "conservation": { "E": 20, "C": -15 },
     "texte": "La Reine du Fourbi tient un vide-grenier depuis toujours. Elle n'a jamais rien vendu : elle garde tout, au cas où, et elle prend le reste dans tes poches.",
     "repliques": ["Pas touche ! Ça peut toujours servir.", "Trois pour le prix de deux. Non, je ne vends pas.", "C'est à toi, ça ? Plus maintenant."],

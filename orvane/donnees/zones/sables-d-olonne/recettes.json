@@ -231,5 +231,19 @@
       { "objet": "bosse-a-infuser", "n": 1 }
     ],
     "xp": 67
+  },
+  {
+    "id": "recette.interrupt-coeur",
+    "metier": "orfevre",
+    "niveau": 36,
+    "objet": "interrupt-coeur",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "larme-fatale", "n": 3 },
+      { "objet": "semoule-a-pedaler", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "gousse-cafe", "n": 1 }
+    ],
+    "xp": 64
   }
 ]

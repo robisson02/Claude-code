@@ -13,6 +13,7 @@ import { acheterAuComptoir, articlesDuComptoir, comptoir, mettreEnVente, prixCon
 import { combatConcours, concours } from './concours';
 import { evaluer, expliquer } from './conditions';
 import { utiliserObjet } from './consommables';
+import { avecCoupDePouce, coupDePouce } from './coup-de-pouce';
 import { curiosites, voirCuriosite } from './curiosites';
 import { xpNiveau } from './courbes';
 import { choisirSorts, elementJoue } from './conseil';
@@ -76,7 +77,7 @@ const enPlus = {
   cap, ciblesDeQuete, proies, repere, poserRepere, routeVers,
   visite, difficulteOuverte, sortirDonjon, combatDonjon,
   livrerCommande, bonusDuJour, ficheDuJour,
-  curiosites, voirCuriosite,
+  curiosites, voirCuriosite, coupDePouce, avecCoupDePouce,
   secrets, secretTrouve, secretVisible, essaiSecret, toucherSecret, donnerAuSecret, repondreAuSecret, attendreSecret, tournerSecret, revenirSecret,
   serviceSansFin, commencerService, choisirService, combatService, arreterService, concours, combatConcours, combatDuel, implantation, combatImplantation
 };

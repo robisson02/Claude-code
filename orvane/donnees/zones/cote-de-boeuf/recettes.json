@@ -253,5 +253,75 @@
       { "objet": "langue-bien-pendue", "n": 1 }
     ],
     "xp": 253
+  },
+  {
+    "id": "recette.allume-coeur",
+    "metier": "orfevre",
+    "niveau": 170,
+    "objet": "allume-coeur",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "filet-garni", "n": 3 },
+      { "objet": "merlan-ficele", "n": 3 },
+      { "objet": "caramel-a-sertir", "n": 1 },
+      { "objet": "corne-de-brume", "n": 1 }
+    ],
+    "xp": 252
+  },
+  {
+    "id": "recette.tablier-a-feu-doux",
+    "metier": "couturier",
+    "niveau": 172,
+    "objet": "tablier-a-feu-doux",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "cuir-de-haut-vol", "n": 2 },
+      { "objet": "graine-d-eternuement", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "ongle-incarne", "n": 1 }
+    ],
+    "xp": 255
+  },
+  {
+    "id": "recette.ceinture-de-homard-rimage",
+    "metier": "sabotier",
+    "niveau": 173,
+    "objet": "ceinture-de-homard-rimage",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "langue-bien-pendue", "n": 2 },
+      { "objet": "graine-d-eternuement", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "filet-garni", "n": 1 }
+    ],
+    "xp": 256
+  },
+  {
+    "id": "recette.ceinturon-barbe-a-cuir",
+    "metier": "sabotier",
+    "niveau": 174,
+    "objet": "ceinturon-barbe-a-cuir",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "corne-de-brume", "n": 2 },
+      { "objet": "botte-de-foin-gras", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "cuir-de-haut-vol", "n": 1 }
+    ],
+    "xp": 258
+  },
+  {
+    "id": "recette.riviere-de-menthe-a-l-eau",
+    "metier": "orfevre",
+    "niveau": 176,
+    "objet": "riviere-de-menthe-a-l-eau",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ongle-incarne", "n": 2 },
+      { "objet": "botte-de-foin-gras", "n": 3 },
+      { "objet": "caramel-a-sertir", "n": 1 },
+      { "objet": "langue-bien-pendue", "n": 1 }
+    ],
+    "xp": 260
   }
 ]

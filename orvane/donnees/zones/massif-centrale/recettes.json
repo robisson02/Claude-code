@@ -277,5 +277,19 @@
       { "objet": "point-de-suspension", "n": 1 }
     ],
     "xp": 279
+  },
+  {
+    "id": "recette.ceinture-a-dynamoutarde",
+    "metier": "sabotier",
+    "niveau": 186,
+    "objet": "ceinture-a-dynamoutarde",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "fourchette-haute", "n": 3 },
+      { "objet": "lentille-clairvoyante", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "tube-de-l-ete", "n": 1 }
+    ],
+    "xp": 274
   }
 ]

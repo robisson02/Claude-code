@@ -1,6 +1,6 @@
 {
   "boss": {
-    "element": "S", "faible": "E", "famille": "oiseau", "comportement": "tire", "victuailles": 4.5, "degats": 2.3, "cm": 9, "pas": 4, "ouverture": 1, "rideau": 1, "fauxFuyant": 1.5,
+    "element": "S", "faible": "E", "famille": "oiseau", "comportement": "tire", "victuailles": 4.2, "degats": 2.15, "cm": 9, "pas": 4, "ouverture": 1, "rideau": 1, "fauxFuyant": 1.5,
     "conservation": { "S": 15, "E": -10 },
     "texte": "Elle connaît tes sorts préférés mieux que toi, et elle les note dans un carnet. Elle vole en L, en S, en zigzag, mais jamais en U : c'est un principe.",
     "repliques": ["Vous avez la carte ? Non ? Clac. Maintenant, oui.", "Encore le même ? Un point pour moi !", "Hou-hou ! Vos points expirent dans trois, deux…"],

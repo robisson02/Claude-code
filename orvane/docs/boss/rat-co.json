@@ -1,6 +1,6 @@
 {
   "boss": {
-    "element": "C", "faible": "T", "famille": "rat", "comportement": "colle", "victuailles": 7.2, "degats": 2.8, "cm": 9, "pas": 4, "ouverture": 1, "rideau": 0.5, "fauxFuyant": 0.5,
+    "element": "C", "faible": "T", "famille": "rat", "comportement": "colle", "victuailles": 4, "degats": 2.1, "cm": 9, "pas": 4, "ouverture": 1, "rideau": 0.5, "fauxFuyant": 0.5,
     "conservation": { "C": 15, "T": -10 },
     "texte": "Il porte une couronne de capsules et parle toujours la bouche pleine, parce qu'il y range la caisse. Son trône a quatre roulettes, et aucune ne va dans le même sens.",
     "repliques": ["Mmmf ! Mmmf mmmf ! Pardon : tout doit partir !", "Ce ne sont pas des voleurs, ce sont des remises.", "Pas les joues ! Pas les joues !"],

@@ -1,6 +1,6 @@
 {
   "boss": {
-    "element": "C", "famille": "dragon", "comportement": "colle", "victuailles": 11, "degats": 1.75, "cm": 9, "pas": 4, "ouverture": 0.8, "rideau": 1, "fauxFuyant": 0.5,
+    "element": "C", "famille": "dragon", "comportement": "colle", "victuailles": 5.8, "degats": 1.25, "cm": 9, "pas": 4, "ouverture": 0.8, "rideau": 1, "fauxFuyant": 0.5,
     "conservation": { "C": 0, "T": -10 },
     "texte": "Un dragon de néons, long comme une rue, ouvert jour et nuit. Il a volé l'Éclair aux artisans pour ne plus jamais dormir dans le noir : au fond, il a un peu peur.",
     "repliques": ["Bzzzt.", "Bzzt ? Bzzt. (Il a l'air sûr de lui.)", "Krrr… clic. Krrr… clic."],

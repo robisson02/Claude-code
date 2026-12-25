@@ -1,6 +1,6 @@
 {
   "boss": {
-    "element": "C", "faible": "T", "famille": "champignon", "comportement": "colle", "victuailles": 5, "degats": 2.5, "cm": 9, "pas": 4, "ouverture": 1, "rideau": 1, "fauxFuyant": 0.5,
+    "element": "C", "faible": "T", "famille": "champignon", "comportement": "colle", "victuailles": 4.1, "degats": 2.05, "cm": 9, "pas": 4, "ouverture": 1, "rideau": 1, "fauxFuyant": 0.5,
     "conservation": { "C": 15, "T": -10 },
     "texte": "Il veut une boutique à chaque coin de cave, et il est sûr que la prochaine marchera. Sur le ring, il n'a jamais perdu : c'est lui qui paie l'arbitre.",
     "repliques": ["J'ai pignon sur rue, pignon sur cave, et bientôt gnon sur toi.", "Au tapis ? Parfait, j'ouvre une boutique de tapis.", "On remet les gants, et on remet ça !"],

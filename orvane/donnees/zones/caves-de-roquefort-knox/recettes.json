@@ -266,5 +266,33 @@
       { "objet": "benefice-du-doute", "n": 1 }
     ],
     "xp": 238
+  },
+  {
+    "id": "recette.cape-en-brise-bise",
+    "metier": "couturier",
+    "niveau": 154,
+    "objet": "cape-en-brise-bise",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "tomme-a-tomber", "n": 3 },
+      { "objet": "pleurote-console", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "aile-a-l-ail", "n": 1 }
+    ],
+    "xp": 230
+  },
+  {
+    "id": "recette.espadrilles-soufflees",
+    "metier": "sabotier",
+    "niveau": 155,
+    "objet": "espadrilles-soufflees",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "bille-en-tete", "n": 2 },
+      { "objet": "pleurote-console", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "combinaison-gagnante", "n": 1 }
+    ],
+    "xp": 231
   }
 ]

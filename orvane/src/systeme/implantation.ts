@@ -17,6 +17,7 @@ import { ajouterDuJour, duJour } from './commerce';
 import { brigade } from './compte';
 import { evaluer, zoneDeCarte } from './conditions';
 import { IMPLANTATION } from './constantes';
+import { avecCoupDePouce } from './coup-de-pouce';
 import type { Nid } from './etendu';
 import { entier } from './outils';
 import { annoncer, changement } from './signaux';
@@ -159,7 +160,7 @@ export function combatImplantation(compte: Compte): { monstres: MonstreCombat[];
   if (!chef || !D.existe('boss', MOINEAU) || (nid && !estFini(nid) && !tous.some(attenduParLHistoire))) return null;
   return {
     monstres: groupeBoss(D.boss(MOINEAU), tous.length, { niveau: chef.niveau }),
-    options: { minuteur: compte.options.minuteur },
+    options: { minuteur: compte.options.minuteur, ...avecCoupDePouce(compte, { boss: MOINEAU }) },
     contexte: { carteId: chef.position.carte, boss: MOINEAU, arrivage: 0, bonusCommande: Object.fromEntries(tous.map(a => [a.id, compte.options.bonusCommande])) }
   };
 }

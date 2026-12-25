@@ -4,7 +4,7 @@
 // qui le touche en fait fondre une (une par artisan et par manche) ; un brasero aussi, quand il finit son tour dans sa chaleur : à toi de l'y
 // attirer. Une pièce fondue ne regèle jamais.
 // Les pains de glace. Toutes les 3 manches, il en pond ; on voit quelqu'un dedans. Deux manches plus tard, ce quelqu'un sort : on les casse avant.
-// La chaîne du froid. Une manche sur deux, il givre un artisan, et le givre saute de proche en proche, à 3 cases ou moins, d'artisan en artisan et
+// La chaîne du froid. Une manche sur deux (sur trois devant un artisan seul), il givre un artisan, et le givre saute de proche en proche, à 3 cases ou moins, d'artisan en artisan et
 // de pain de glace en pain de glace : on se disperse avant. Qui finit son tour près d'un brasero ou se réchauffe (3 CM) s'en sort ; un sort Flambée
 // dégivre toute la chaîne. Les autres gèlent à la manche suivante et perdent leur tour ; à trois maillons, la chaîne éclate.
 //
@@ -23,7 +23,7 @@ const PAIN = 'pain-de-glace', DEDANS = ['patou-patate', 'ours-garbure', 'aligot-
 const ARMURE = { pieces: 3, part: 20 };
 const BRASERO = { n: 3, ecart: 6, rayon: 6, chaleur: 2 };
 /** Manches où il givre, et ce que coûte se réchauffer. */
-const GIVRE = { premiere: 2, chaque: 2, cm: 3 };
+const GIVRE = { premiere: 2, chaque: [3, 2, 2, 2] as const, cm: 3 };
 /** Pains par vague (un de plus en phase 2), manches avant l'éclosion, et part de Victuailles de ce qui en sort. */
 const VAGUE = { premiere: 3, chaque: 3, nombre: [1, 2, 2, 3] as const, eclot: 2, victuailles: [0.35, 0.45, 0.5, 0.6] as const };
 const CHAINE = { maillons: 3, portee: 3, puissance: 1.6 };
@@ -41,6 +41,8 @@ interface Memoire {
   fondu: Record<string, number>;
 }
 const memoire = (ctx: ContexteBoss): Memoire => memoireDe<Memoire>(ctx, { armure: ARMURE.pieces, braseros: [], givres: [], geles: [], pains: [], eclos: false, fondu: {} });
+/** Givre-t-il à cette manche ? */
+const givreA = (ctx: ContexteBoss, manche: number): boolean => manche >= GIVRE.premiere && (manche - GIVRE.premiere) % parBrigade(ctx, GIVRE.chaque) === 0;
 const auChaud = (ctx: ContexteBoss, c: Combattant): boolean => !!c.case && memoire(ctx).braseros.some(b => distance(b.case, c.case!) <= BRASERO.chaleur);
 const pris = (ctx: ContexteBoss, a: Combattant): boolean => { const m = memoire(ctx); return m.givres.includes(a.id) || m.geles.includes(a.id); };
 
@@ -134,7 +136,7 @@ function eclore(ctx: ContexteBoss): void {
 
 function montrer(ctx: ContexteBoss): void {
   const m = memoire(ctx), { actions, etat } = ctx, givres = debouts(ctx, m.givres), prises = chaine(ctx, givres), menace = prises.length >= CHAINE.maillons;
-  const demain = !givres.length && etat.manche + 1 >= GIVRE.premiere && (etat.manche + 1 - GIVRE.premiere) % GIVRE.chaque === 0, longue = givres.length ? prises.length : chaine(ctx, artisans(ctx).filter(a => a.case)).length;
+  const demain = !givres.length && givreA(ctx, etat.manche + 1), longue = givres.length ? prises.length : chaine(ctx, artisans(ctx).filter(a => a.case)).length;
   const murs = debouts(ctx, m.pains.filter(p => p.manche === etat.manche + 1).map(p => p.id));
   actions.jauge({ id: 'armure', nom: 'Armure de givre', valeur: m.armure, max: ARMURE.pieces, couleur: BLANC, texte: m.armure ? 'Tes coups perdent ' + ARMURE.part * m.armure + ' %. Le feu la fait fondre, et elle ne regèle jamais.' : 'Fondue : tes coups portent à plein.' });
   actions.jauge({ id: 'chaine', nom: 'Chaîne du froid', valeur: Math.min(CHAINE.maillons, longue), max: CHAINE.maillons, couleur: GLACE, texte: 'Artisans et pains de glace à ' + CHAINE.portee + ' cases ou moins les uns des autres : le givre saute de l\'un à l\'autre. Gelée, une chaîne de trois éclate.' });
@@ -165,12 +167,12 @@ export const picArctique: MecaniqueBoss = {
     montrer(ctx);
   },
   debutManche(ctx) {
-    const { manche } = ctx.etat, tour = (r: { premiere: number; chaque: number }) => manche >= r.premiere && (manche - r.premiere) % r.chaque === 0;
+    const { manche } = ctx.etat;
     for (const id of ['givre', 'chaine', 'pains']) annonceDue(ctx, id);
     geler(ctx);
     eclore(ctx);
-    if (tour(VAGUE)) pondre(ctx);
-    if (tour(GIVRE)) givrer(ctx);
+    if (manche >= VAGUE.premiere && (manche - VAGUE.premiere) % VAGUE.chaque === 0) pondre(ctx);
+    if (givreA(ctx, manche)) givrer(ctx);
     montrer(ctx);
   },
   finTour(ctx, c) {

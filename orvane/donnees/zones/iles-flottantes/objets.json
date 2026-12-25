@@ -433,5 +433,50 @@
       "stats": { "C": [39, 60], "rideau": [5, 8], "victuailles": [137, 210] },
       "qualite": "soigne"
     }
+  },
+  {
+    "id": "cumulo-bonnet",
+    "nom": "Cumulo-bonnet",
+    "type": "equipement",
+    "niveau": 116,
+    "prix": 4000,
+    "texte": "Un petit nuage en laine. Par temps lourd, il gronde et demande à rentrer.",
+    "icone": { "forme": "bonnet", "couleurs": ["#EDEFF4", "#7E8DB0"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "C": [44, 67], "victuailles": [138, 212], "levure": [6, 9] },
+      "qualite": "soigne",
+      "apparence": { "forme": "bonnet", "couleurs": ["#EDEFF4", "#7E8DB0"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "chaussures-de-court-circuit",
+    "nom": "Chaussures de court-circuit",
+    "type": "equipement",
+    "niveau": 118,
+    "prix": 4100,
+    "texte": "Idéales pour un tour de piste. Au deuxième, tout saute.",
+    "icone": { "forme": "espadrilles", "couleurs": ["#C46A1B", "#F2D27A"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "C": [32, 49], "fauxFuyant": [8, 12], "victuailles": [140, 215] },
+      "qualite": "soigne",
+      "apparence": { "forme": "espadrilles", "couleurs": ["#C46A1B", "#F2D27A"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "cape-d-orage-ade",
+    "nom": "Cape d'orage-ade",
+    "type": "equipement",
+    "niveau": 120,
+    "prix": 4200,
+    "texte": "De la pulpe, du sucre et du tonnerre. Bien agiter avant l'averse.",
+    "icone": { "forme": "cape", "couleurs": ["#F0A63C", "#F6E3B4"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "C": [38, 58], "ouverture": [95, 146], "victuailles": [143, 218] },
+      "qualite": "soigne",
+      "apparence": { "forme": "cape", "couleurs": ["#F0A63C", "#F6E3B4"], "motif": "rayures" }
+    }
   }
 ]

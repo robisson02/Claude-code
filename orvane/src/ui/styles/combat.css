@@ -11,6 +11,7 @@
 .frise-rail { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 4px; height: 56px; margin-right: auto; padding: 0 4px; border-radius: 16px; pointer-events: auto;
   background: linear-gradient(rgb(255 225 170 / .1), rgb(0 0 0 / .3)), url('/ressources/ui/bois-sombre.webp') #3A2416; background-size: auto, 240px; box-shadow: inset 0 1px 0 rgb(255 220 170 / .35), inset 0 0 12px rgb(0 0 0 / .45), 0 0 0 1.5px #C79A55, 0 4px 10px rgb(15 8 0 / .45); }
 .frise-manche { flex: none; display: grid; justify-items: center; width: 50px; } .frise-manche small { font-size: .8125rem; line-height: 1; color: #E7C78D; } .frise-manche strong { font: 800 1.28rem/1.05 var(--titre); }
+.frise-manche em { padding: 1px 4px; border-radius: 6px; background: #B7321F; color: #FFF1DC; font: 800 .8125rem/1.1 var(--titre); white-space: nowrap; }
 .frise { display: flex; align-items: center; gap: 3px; min-width: 0; height: 100%; padding: 0 3px; overflow: auto hidden; scrollbar-width: none; overscroll-behavior: contain; }
 .frise::-webkit-scrollbar { display: none; }
 .pion { --teinte: #E4573B; flex: none; position: relative; } .pion--ami { --teinte: #7DBB4F; }

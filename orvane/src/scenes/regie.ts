@@ -1,5 +1,5 @@
 // La régie : qui tient l'écran (titre, exploration, combat), et la réponse à chaque demande de l'interface.
-import type { Demande, ResultatFinDeCombat } from '../types/api';
+import type { ContexteCombat, Demande, ResultatFinDeCombat } from '../types/api';
 import type { BossDef, MoyenVoyage } from '../types/contenu';
 import type { Artisan } from '../types/etat';
 import { combat } from '../combat';
@@ -107,10 +107,12 @@ export class Regie {
       await this.apres(r);
     } catch (e) { console.error('[régie] combat', e); ui.message('Le combat a été interrompu.', 'refus'); await this.explorer(false); } finally { this.enCours = false; }
   }
-  private async apres(r: ResultatFinDeCombat): Promise<void> {
+  private async apres(r: ResultatFinDeCombat, contexte?: ContexteCombat): Promise<void> {
     await this.explorer(!r.victoire);
-    if (!r.victoire) ui.message('La brigade se réveille près du four, au chaud. Mange un morceau avant d’y retourner.', 'info');
+    if (!r.victoire) ui.message(`La brigade se réveille près du four, au chaud. Mange un morceau avant d’y retourner.${contexte ? this.pouce(contexte) : ''}`, 'info');
   }
+  /** Ce que la défaite a coûté à ceux d'en face, s'ils reviennent moins forts. */
+  private pouce(c: ContexteCombat): string { const n = systeme.coupDePouce(jeu.compte, c); return n ? ` En face aussi, on a laissé des plumes : ${n} % de force en moins au prochain essai.` : ''; }
 
   /** Un combat lancé par une conversation. À l'Astrelier, on s'entraîne : perdre ne coûte rien. */
   private async combatVoulu(ids: readonly string[]): Promise<void> {
@@ -122,11 +124,11 @@ export class Regie {
     // Un boss défié de vive voix vient avec sa garde ; le Moineau-Prix, au niveau de celui qui mène
     if (boss) monstres.push(...(boss.id === 'moineau-prix' ? systeme.combatImplantation(jeu.compte)?.monstres ?? [] : groupeBoss(boss, this.artisans().length)));
     if (!monstres.length) { ui.message('Personne ne répond à l’appel.', 'info'); return; }
+    const contexte: ContexteCombat = { carteId: carte.id, arrivage: 0, bonusCommande: this.bonus(), ...(boss ? { boss: boss.id } : {}), ...(carte.zone === 'astrelier' ? { special: 'didacticiel' as const } : {}) };
     const r = await this.livrer({
-      carte, autour: a.position.case, artisans: this.artisans(), monstres, ...(boss ? { boss: boss.mecanique } : {}), options: { minuteur: jeu.compte.options.minuteur },
-      contexte: { carteId: carte.id, arrivage: 0, bonusCommande: this.bonus(), ...(boss ? { boss: boss.id } : {}), ...(carte.zone === 'astrelier' ? { special: 'didacticiel' as const } : {}) }
+      carte, autour: a.position.case, artisans: this.artisans(), monstres, ...(boss ? { boss: boss.mecanique } : {}), options: { minuteur: jeu.compte.options.minuteur, ...systeme.avecCoupDePouce(jeu.compte, contexte) }, contexte
     });
-    await this.apres(r);
+    await this.apres(r, contexte);
   }
 
   /** Salle après salle, jusqu'au boss. Entre deux salles on peut ouvrir son sac, ou revenir plus tard sans repayer. */
@@ -137,7 +139,7 @@ export class Regie {
       const carte = monde.carte(c.contexte.carteId);
       ui.arrivee(carte.nom, `${v.donjon.nom}, ${v.type === 'boss' ? 'dernière salle' : `salle ${v.salle + 1} sur ${v.total}`}`);
       const r = await this.livrer({ carte, autour: carte.departs[0]?.monstres[0] ?? carte.depart, artisans: this.artisans(), monstres: c.monstres, options: c.options, contexte: c.contexte, ...(c.contexte.boss ? { boss: D.boss(c.contexte.boss).mecanique } : {}) });
-      if (!r.victoire) { await this.exploration.entrer(); this.ou = 'exploration'; ui.message('La brigade se réveille au four. La visite reste ouverte : reviens quand tu veux.', 'info'); return; }
+      if (!r.victoire) { await this.exploration.entrer(); this.ou = 'exploration'; ui.message(`La brigade se réveille au four. La visite reste ouverte : reviens quand tu veux.${this.pouce(c.contexte)}`, 'info'); return; }
       const s = systeme.salleSuivante(jeu.compte);
       if (s.type === 'fini') break;
       if (!(await this.continuer(s.type === 'boss' ? 'Derrière la porte, le patron des lieux' : `Salle ${s.salle + 1} sur ${v.total}`))) { systeme.sortirDonjon(jeu.compte); break; }
@@ -187,6 +189,6 @@ export class Regie {
       dessins: { [c.monstres[0]!.uid]: artisanDePnj(D.pnj(pnj).dessin) }
     });
     await this.explorer(false);
-    if (r.victoire) this.exploration.saluer(pnj); else ui.message('Perdu pour cette fois, et rien de cassé. Le duel reste ouvert : reviens quand tu veux.', 'info');
+    if (r.victoire) this.exploration.saluer(pnj); else ui.message(`Perdu pour cette fois, et rien de cassé. Le duel reste ouvert : reviens quand tu veux.${this.pouce(c.contexte)}`, 'info');
   }
 }

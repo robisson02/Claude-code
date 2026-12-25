@@ -6,6 +6,7 @@ import type { ClasseId } from '../types/commun';
 import type { Compte } from '../types/etat';
 import { artisanActif } from './compte';
 import { DUEL } from './constantes';
+import { avecCoupDePouce } from './coup-de-pouce';
 import { borner } from './outils';
 import { preparerCombat } from './preparation';
 import { enMonstre } from './simules';
@@ -21,7 +22,7 @@ export function combatDuel(compte: Compte, pnj: string): { artisans: ArtisanComb
   const c = preparerCombat(a, a.aide ? 'ia' : 'joueur');
   return {
     artisans: [{ ...c, victuailles: c.victuaillesMax }], monstres: [enMonstre({ nom: maitre.nom, classe, niveau: a.niveau }, `duel-${pnj}`, forceDuMaitre(classe, a.niveau), mordantDuMaitre(classe, a.niveau))],
-    options: { minuteur: compte.options.minuteur },
+    options: { minuteur: compte.options.minuteur, ...avecCoupDePouce(compte, { special: 'duel', groupe: pnj }) },
     contexte: { carteId: a.position.carte, groupe: pnj, special: 'duel', arrivage: 0, bonusCommande: { [a.id]: compte.options.bonusCommande } }
   };
 }

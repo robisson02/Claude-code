@@ -1,6 +1,6 @@
 {
   "boss": {
-    "element": "E", "faible": "C", "famille": "genie", "comportement": "tire", "victuailles": 6, "degats": 2.4, "cm": 9, "pas": 4, "ouverture": 1.2, "rideau": 1, "fauxFuyant": 1.5,
+    "element": "E", "faible": "C", "famille": "genie", "comportement": "tire", "victuailles": 5.4, "degats": 2.15, "cm": 9, "pas": 4, "ouverture": 1.2, "rideau": 1, "fauxFuyant": 1.5,
     "conservation": { "E": 20, "C": -10 },
     "texte": "Il exauce trois vœux à prix cassé, et il lit le contrat à voix haute, par honnêteté. Il se conserve six mois, et trois jours après ouverture.",
     "repliques": ["Trois vœux, tout compris, rien de caché.", "Bien agiter le génie avant de le fâcher.", "À consommer rapidement après ouverture."],

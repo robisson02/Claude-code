@@ -429,5 +429,49 @@
       "stats": { "S": [32, 50], "ouverture": [64, 98], "victuailles": [113, 174] },
       "qualite": "soigne"
     }
+  },
+  {
+    "id": "semelles-d-electron-libre",
+    "nom": "Semelles d'électron libre",
+    "type": "equipement",
+    "niveau": 90,
+    "prix": 2700,
+    "texte": "Elles vont où elles veulent, très vite, et jamais ensemble.",
+    "icone": { "forme": "souliers", "couleurs": ["#7A4F8F", "#3C3A2A"], "motif": "losanges" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "C": [25, 38], "fauxFuyant": [6, 10], "victuailles": [109, 167] },
+      "qualite": "soigne",
+      "apparence": { "forme": "souliers", "couleurs": ["#7A4F8F", "#3C3A2A"], "motif": "losanges" }
+    }
+  },
+  {
+    "id": "broche-de-courant",
+    "nom": "Broche de courant",
+    "type": "equipement",
+    "niveau": 92,
+    "prix": 2800,
+    "texte": "Deux petites pointes, une prise, et des cheveux qui ne retombent plus.",
+    "icone": { "forme": "broche", "couleurs": ["#7A4F8F", "#3C3A2A"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "C": [25, 39], "ouverture": [63, 96], "coupDeMaitre": [1, 1], "victuailles": [111, 170] },
+      "qualite": "soigne"
+    }
+  },
+  {
+    "id": "perruque-en-petard",
+    "nom": "Perruque en pétard",
+    "type": "equipement",
+    "niveau": 95,
+    "prix": 3000,
+    "texte": "Coiffée au réveil, par un éclair. Aucun peigne n'en est revenu.",
+    "icone": { "forme": "couronne", "couleurs": ["#F2D24B", "#4A3B6B"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "C": [26, 40], "levure": [10, 15], "victuailles": [114, 175] },
+      "qualite": "soigne",
+      "apparence": { "forme": "couronne", "couleurs": ["#F2D24B", "#4A3B6B"], "motif": "rayures" }
+    }
   }
 ]

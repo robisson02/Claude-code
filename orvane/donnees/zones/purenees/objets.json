@@ -458,6 +458,36 @@
     }
   },
   {
+    "id": "blouson-a-fermeture-eclair",
+    "nom": "Blouson à fermeture éclair",
+    "type": "equipement",
+    "niveau": 99,
+    "prix": 3100,
+    "texte": "Il se ferme en un éclair. Quand l'orage approche, il s'ouvre tout seul.",
+    "icone": { "forme": "veste", "couleurs": ["#B6322C", "#A8D4E8"], "motif": "losanges" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "C": [40, 62], "victuailles": [155, 237] },
+      "qualite": "soigne",
+      "apparence": { "forme": "veste", "couleurs": ["#B6322C", "#A8D4E8"], "motif": "losanges" }
+    }
+  },
+  {
+    "id": "ceinture-court-jus",
+    "nom": "Ceinture court-jus",
+    "type": "equipement",
+    "niveau": 103,
+    "prix": 3300,
+    "texte": "Un verre de jus, un faux contact. Ça pique, mais c'est plein de vitamines.",
+    "icone": { "forme": "ceinture", "couleurs": ["#F0A63C", "#3F5E8C"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "C": [28, 43], "rideau": [7, 11], "victuailles": [123, 189] },
+      "qualite": "soigne",
+      "apparence": { "forme": "ceinture", "couleurs": ["#F0A63C", "#3F5E8C"], "motif": "pois" }
+    }
+  },
+  {
     "id": "feve-du-terroir",
     "nom": "Fève du Terroir",
     "type": "equipement",

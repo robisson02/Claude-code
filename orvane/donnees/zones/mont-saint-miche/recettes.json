@@ -239,5 +239,75 @@
       { "objet": "gargouillis-anise", "n": 1 }
     ],
     "xp": 223
+  },
+  {
+    "id": "recette.coiffe-de-campagne",
+    "metier": "couturier",
+    "niveau": 147,
+    "objet": "coiffe-de-campagne",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "quartier-de-lune", "n": 2 },
+      { "objet": "couteau-de-maree-basse", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "amende-salee", "n": 1 }
+    ],
+    "xp": 220
+  },
+  {
+    "id": "recette.ceinture-de-ble",
+    "metier": "sabotier",
+    "niveau": 148,
+    "objet": "ceinture-de-ble",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "battant-neuf", "n": 3 },
+      { "objet": "grain-de-chapelet", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "botte-secrete", "n": 1 }
+    ],
+    "xp": 221
+  },
+  {
+    "id": "recette.robe-de-beurre",
+    "metier": "couturier",
+    "niveau": 150,
+    "objet": "robe-de-beurre",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "gargouillis-anise", "n": 2 },
+      { "objet": "grain-de-chapelet", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "quartier-de-lune", "n": 1 }
+    ],
+    "xp": 224
+  },
+  {
+    "id": "recette.queue-de-cerf-volant",
+    "metier": "sabotier",
+    "niveau": 151,
+    "objet": "queue-de-cerf-volant",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "amende-salee", "n": 2 },
+      { "objet": "grain-de-chapelet", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "battant-neuf", "n": 1 }
+    ],
+    "xp": 225
+  },
+  {
+    "id": "recette.girouette-du-gouter",
+    "metier": "orfevre",
+    "niveau": 152,
+    "objet": "girouette-du-gouter",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "botte-secrete", "n": 3 },
+      { "objet": "couteau-de-maree-basse", "n": 3 },
+      { "objet": "caramel-a-sertir", "n": 1 },
+      { "objet": "gargouillis-anise", "n": 1 }
+    ],
+    "xp": 227
   }
 ]

@@ -15,10 +15,10 @@
 // Fiches attendues : le boss « rat-co » (2 phases, des Pas pour la seconde) et « rat-bais » (rapide, un seul sort, au contact).
 // Défis (memoire.defis) : « jamais-trois » (jamais trois Rats-bais debout à la fois), « sans-rafle » (aucune Rat-fle subie), « joues-vides » (plus
 // un sac dans ses joues au dernier coup).
-import type { Case } from '../../types/commun';
+import { type Case, ELEMENTS } from '../../types/commun';
 import { distance } from '../base';
 import type { Combattant, ContexteBoss, MecaniqueBoss } from '../types';
-import { aEtat, annonceDue, approcher, arreter, artisans, autour, bonus, cote, debout, defi, interet, memoireDe, parBrigade, part, pourcent, redimensionner } from './outils';
+import { aEtat, annonceDue, approcher, arreter, artisans, autour, blesseEn, bonus, cote, debout, defi, interet, memoireDe, parBrigade, part, pourcent, redimensionner } from './outils';
 
 const RAT = 'rat-bais';
 /** % de ses Victuailles perdus à chaque appel, et rats appelés sur le trône (de 1 à 4 artisans), puis en bas. */
@@ -178,6 +178,11 @@ export const ratCo: MecaniqueBoss = {
     if (!sort && !ecrasement && source?.id === cible.id) return { valeur: pourcent(cible, PRIX.perte), raison: 'Prix cassé' };
     if (!enJoue(ctx, source, sort, cible.case)) return valeur;
     return { valeur: valeur * (100 + CLAQUE.parSac * memoire(ctx).joues.length) / 100, raison: 'En pleine joue' };
+  },
+  // Plus il a de sacs, plus une claque sur la joue vaut le détour : c'est eux qui le soignent.
+  attraits(ctx, _, sort) {
+    const n = memoire(ctx).joues.length, ou = ctx.boss.case;
+    return n && ou && ELEMENTS.some(e => blesseEn(sort, e)) ? [{ case: ou, valeur: 0.4 * n, depuis: c => cote(c, ctx.boss) === 'flanc' }] : [];
   },
   apresDegats(ctx, { source, cible, sort, valeur, ou }) {
     const m = memoire(ctx), { boss, etat, actions } = ctx;

@@ -1,6 +1,6 @@
 {
   "boss": {
-    "element": "E", "faible": "C", "famille": "coquillage", "comportement": "immobile", "victuailles": 7.5, "degats": 5, "cm": 9, "pas": 0, "ouverture": 0.7, "rideau": 0, "fauxFuyant": 0,
+    "element": "E", "faible": "C", "famille": "coquillage", "comportement": "immobile", "victuailles": 6.4, "degats": 4.25, "cm": 9, "pas": 0, "ouverture": 0.7, "rideau": 0, "fauxFuyant": 0,
     "conservation": { "E": 20, "C": -10 },
     "texte": "Une huître de supérette, ouverte de huit heures à huit heures une. Elle a huit bras pour tenir la porte, et elle la tient surtout fermée.",
     "repliques": ["On ferme !", "Revenez hier.", "C'est écrit sur la porte. Lisez la porte."],

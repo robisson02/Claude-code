@@ -429,5 +429,20 @@
       "stats": { "E": [19, 29], "fauxFuyant": [2, 4], "victuailles": [66, 101] },
       "qualite": "soigne"
     }
+  },
+  {
+    "id": "casquette-a-idees-claires",
+    "nom": "Casquette à idées claires",
+    "type": "equipement",
+    "niveau": 54,
+    "prix": 1360,
+    "texte": "Une ampoule s'allume à chaque bonne idée. Prévois des lunettes de soleil.",
+    "icone": { "forme": "casquette", "couleurs": ["#E48A32", "#7B5C86"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "C": [15, 24], "savoirFaire": [5, 8], "levure": [2, 3], "victuailles": [68, 105] },
+      "qualite": "soigne",
+      "apparence": { "forme": "casquette", "couleurs": ["#E48A32", "#7B5C86"], "motif": "pois" }
+    }
   }
 ]

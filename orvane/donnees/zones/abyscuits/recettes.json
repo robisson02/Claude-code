@@ -239,5 +239,75 @@
       { "objet": "lacet-de-reglisse", "n": 1 }
     ],
     "xp": 189
+  },
+  {
+    "id": "recette.eclair-de-lucidite",
+    "metier": "orfevre",
+    "niveau": 122,
+    "objet": "eclair-de-lucidite",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "mue-briochee", "n": 2 },
+      { "objet": "langue-de-poisson-chat", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "arete-ensaurcelee", "n": 1 }
+    ],
+    "xp": 185
+  },
+  {
+    "id": "recette.ceinture-en-corail-de-saint-jacques",
+    "metier": "sabotier",
+    "niveau": 123,
+    "objet": "ceinture-en-corail-de-saint-jacques",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "gelee-royale-des-fonds", "n": 2 },
+      { "objet": "langue-de-poisson-chat", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "piquant-tout-mou", "n": 1 }
+    ],
+    "xp": 186
+  },
+  {
+    "id": "recette.beret-de-la-goutte-de-trop",
+    "metier": "couturier",
+    "niveau": 124,
+    "objet": "beret-de-la-goutte-de-trop",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "lacet-de-reglisse", "n": 3 },
+      { "objet": "grain-de-malt-de-mer", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "mue-briochee", "n": 1 }
+    ],
+    "xp": 188
+  },
+  {
+    "id": "recette.prise-de-ceinture",
+    "metier": "sabotier",
+    "niveau": 126,
+    "objet": "prise-de-ceinture",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "arete-ensaurcelee", "n": 3 },
+      { "objet": "grain-de-malt-de-mer", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "gelee-royale-des-fonds", "n": 1 }
+    ],
+    "xp": 190
+  },
+  {
+    "id": "recette.vareuse-au-long-court-bouillon",
+    "metier": "couturier",
+    "niveau": 127,
+    "objet": "vareuse-au-long-court-bouillon",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "piquant-tout-mou", "n": 3 },
+      { "objet": "eclat-de-sucre-coule", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "lacet-de-reglisse", "n": 1 }
+    ],
+    "xp": 192
   }
 ]

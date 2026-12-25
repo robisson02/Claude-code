@@ -7,6 +7,7 @@ import { exporterCode, importerCode, stockage } from '../../noyau/stockage';
 import { pluriel } from '../../noyau/textes';
 import { iconeUi } from '../../rendu/icones';
 import type { Compte, OptionsJeu } from '../../types/etat';
+import { COUP_DE_POUCE } from '../../systeme/constantes';
 import { confirmer } from '../base/boites';
 import { message } from '../base/messages';
 import { bouton, interrupteur, titreSection } from '../composants';
@@ -105,10 +106,11 @@ definirPanneau({
     const compte = jeu.compte, o = compte.options, changer = (x: Partial<OptionsJeu>) => systeme.changerOptions(compte, x), volumes = () => son.volumes(o.volumeMusique, o.volumeSons);
     // La scène de combat ne lit ces deux leviers qu'au premier tour.
     const ensuite = enCombat() ? ' Pris en compte au prochain combat.' : '';
-    const levier = (texte: string, cle: 'minuteur' | 'accelerer' | 'coordonnees' | 'boussole', detail: string): HTMLElement => { const b = interrupteur(texte, o[cle], () => { changer({ [cle]: !o[cle] }); b.setAttribute('aria-checked', String(o[cle])); }, detail); return b; };
+    const levier = (texte: string, cle: 'minuteur' | 'accelerer' | 'coordonnees' | 'boussole' | 'coupDePouce', detail: string): HTMLElement => { const b = interrupteur(texte, o[cle], () => { changer({ [cle]: !o[cle] }); b.setAttribute('aria-checked', String(o[cle])); }, detail); return b; };
     c.corps.append(
       h('section', null, titreSection('Le son'), curseur('Musique', 'menu-son', o.volumeMusique, v => { changer({ volumeMusique: v }); volumes(); }), curseur('Bruits de cuisine', 'menu-messages', o.volumeSons, v => { changer({ volumeSons: v }); volumes(); }, () => son.jouer('ble'))),
       h('section', null, titreSection('En combat'), levier('Minuteur', 'minuteur', `${CONST.MINUTEUR_S} secondes par tour. Coupé, chaque tour dure le temps que tu veux.${ensuite}`), levier('Accélérer', 'accelerer', `Les coups et les déplacements s’enchaînent plus vite.${ensuite}`),
+        levier('Coup de pouce', 'coupDePouce', fr(`Après une défaite, un donjon, un boss ou un maître revient un peu moins fort : ${COUP_DE_POUCE.pct} % par essai perdu, ${COUP_DE_POUCE.pct * COUP_DE_POUCE.max} % au plus.${ensuite}`)),
         reglette('Vitesse des monstres', [[1, 'Normale', 'On a le temps de voir venir.'], [2, 'Double', 'Ils jouent leur tour deux fois plus vite.']], o.vitesseMonstres, v => changer({ vitesseMonstres: v })),
         reglette('Une Commande tenue te donne', [['savoirFaire', 'Plus d’XP', 'Ton choix habituel. Il se change encore avant chaque combat.'], ['ristourne', 'Plus de butin', 'Ton choix habituel. Il se change encore avant chaque combat.']], o.bonusCommande, v => changer({ bonusCommande: v }))),
       h('section', null, titreSection('À l’écran'), reglette<boolean | 'systeme'>('Animations', [['systeme', 'Auto', 'Comme le réglage de ton appareil.'], [false, 'Toutes', 'Ça mijote, ça fume, ça bouge.'], [true, 'Réduites', 'Moins de mouvement, pour les yeux fatigués.']], o.animationsReduites, v => changer({ animationsReduites: v })),

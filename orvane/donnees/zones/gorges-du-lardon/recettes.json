@@ -240,5 +240,75 @@
       { "objet": "meche-de-rosette", "n": 1 }
     ],
     "xp": 126
+  },
+  {
+    "id": "recette.bottes-de-paille",
+    "metier": "sabotier",
+    "niveau": 76,
+    "objet": "bottes-de-paille",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "tripe-de-fripouille", "n": 3 },
+      { "objet": "maillon-de-chene", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "os-a-ressort", "n": 1 }
+    ],
+    "xp": 120
+  },
+  {
+    "id": "recette.etoile-de-chef-rif",
+    "metier": "orfevre",
+    "niveau": 77,
+    "objet": "etoile-de-chef-rif",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "papillote-de-coyote", "n": 3 },
+      { "objet": "maillon-de-chene", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "mue-de-boudin", "n": 1 }
+    ],
+    "xp": 122
+  },
+  {
+    "id": "recette.ceinturon-a-deux-fourchettes",
+    "metier": "sabotier",
+    "niveau": 78,
+    "objet": "ceinturon-a-deux-fourchettes",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "meche-de-rosette", "n": 2 },
+      { "objet": "carpe-accio", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "tripe-de-fripouille", "n": 1 }
+    ],
+    "xp": 123
+  },
+  {
+    "id": "recette.gilet-en-peau-de-saucisson",
+    "metier": "couturier",
+    "niveau": 80,
+    "objet": "gilet-en-peau-de-saucisson",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "os-a-ressort", "n": 3 },
+      { "objet": "carpe-accio", "n": 3 },
+      { "objet": "toile-ciree", "n": 1 },
+      { "objet": "papillote-de-coyote", "n": 1 }
+    ],
+    "xp": 126
+  },
+  {
+    "id": "recette.harmoni-couenne",
+    "metier": "orfevre",
+    "niveau": 79,
+    "objet": "harmoni-couenne",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "mue-de-boudin", "n": 3 },
+      { "objet": "carpe-accio", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "meche-de-rosette", "n": 1 }
+    ],
+    "xp": 125
   }
 ]

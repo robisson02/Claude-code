@@ -40,7 +40,9 @@ definirPanneau<{ donjon: string }>({
     entree.classList.add('scene--nuit');
 
     // Une visite qui attend
+    const pouce = ici ? systeme.coupDePouce(compte, { donjon: { id: d.id, salle: ici.salle, difficulte: ici.difficulte } }) : 0;
     const reprise = ici ? h('div.visite', null, h('strong', null, `Visite en cours : ${ici.type === 'boss' ? 'la salle du boss' : `salle ${ici.salle + 1} sur ${ici.total}`}`), h('p', null, ici.dedans ? 'Tu peux aller souffler dehors : tu reviendras ici, sans nouvelle clé.' : 'Tu reprends au même endroit, sans nouvelle clé.'),
+      pouce ? h('p', null, h('b', null, fr(`Coup de pouce : après tes essais perdus, ceux d’en face ont ${pouce} % de force en moins.`))) : null,
       bouton('Abandonner la visite', { genre: 'danger', petit: true, cle: 'abandonner', clic: () => void confirmer('La clé est déjà cassée dans la serrure : il en faudra une autre.', { titre: 'Abandonner la visite ?', oui: 'Abandonner', non: 'Continuer', danger: true }).then(oui => { if (oui) { systeme.quitterDonjon(compte); if (ici.dedans) { c.fermer(); demander({ quoi: 'quitter-donjon' }); } } }) }))
       : ailleurs ? h('div.visite', null, h('strong', null, 'Une autre visite est en cours'), h('p', null, 'Finis-la ou abandonne-la avant d’entrer ici.'), bouton(fr(ailleurs.donjon.nom), { petit: true, cle: 'autre', clic: () => void ouvrirPanneau('donjon', { donjon: ailleurs.donjon.id }) })) : null;
 

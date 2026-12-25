@@ -7,7 +7,7 @@
     "role": "boss",
     "comportement": "colle",
     "famille": "reptile",
-    "multiplicateurs": { "victuailles": 6.8, "degats": 3.35 },
+    "multiplicateurs": { "victuailles": 5.7, "degats": 2.75 },
     "cm": 9,
     "pas": 4,
     "ouverture": 1.1,
@@ -103,11 +103,7 @@
     "mecanique": "costaud-croc",
     "titre": "Le gros bras du gros format",
     "affiche": "costaud-croc",
-    "gardes": [
-      { "monstre": "grondin-grognon", "n": [0, 0, 1, 2] },
-      { "monstre": "moulestique", "n": [0, 0, 0, 1] },
-      { "monstre": "croutale", "n": [0, 0, 0, 1] }
-    ],
+    "gardes": [{ "monstre": "grondin-grognon", "n": [0, 0, 1, 1] }, { "monstre": "moulestique", "n": [0, 0, 0, 1] }],
     "phases": [
       {
         "nom": "Réservé aux membres",

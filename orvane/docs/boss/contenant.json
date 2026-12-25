@@ -1,6 +1,6 @@
 {
   "boss": {
-    "element": "T", "faible": "F", "famille": "emballage", "comportement": "colle", "victuailles": 6.2, "degats": 2, "cm": 9, "pas": 4, "ouverture": 0.3, "rideau": 0.5, "fauxFuyant": 0,
+    "element": "T", "faible": "F", "famille": "emballage", "comportement": "colle", "victuailles": 5, "degats": 1.6, "cm": 9, "pas": 4, "ouverture": 0.3, "rideau": 0.5, "fauxFuyant": 0,
     "conservation": { "T": 15, "F": -10 },
     "texte": "Une boîte dans une boîte dans une boîte, avec des flèches qui ne sont pas d'accord entre elles. Il promet un grand contenu, et il demande surtout de garder l'emballage.",
     "repliques": ["Ce côté vers le haut. Non, celui-ci.", "Ouverture facile ! Enfin, c'est écrit.", "Fragile ? Qui ça, fragile ?"],

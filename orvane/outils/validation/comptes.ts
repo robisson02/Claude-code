@@ -44,8 +44,8 @@ export function verifierComptes(x: Contexte): void {
     compter(monstres.filter(m => m.rare).length, [1, 2], 'monstre(s) rare(s)', 'monstres', 'Un par zone');
     compter(deZone(c.boss).filter(b => !(b.sain && b.def.secret)).length, [1, 1], 'boss', 'boss', 'Un par zone');
     compter(objets.length - equipements, [14, 40], 'ressource(s) et objet(s) divers', 'objets', 'Environ 25');
-    compter(equipements, [11, 18], 'équipement(s)', 'objets', 'De 12 à 16');
-    compter(deZone(c.recettes).length, [13, 24], 'recette(s)', 'recettes', 'De 15 à 20');
+    compter(equipements, [11, 22], 'équipement(s)', 'objets', 'De 12 à 20');
+    compter(deZone(c.recettes).length, [13, 28], 'recette(s)', 'recettes', 'De 15 à 25');
     const quetes = deZone(c.quetes).filter(q => q.sain).map(q => q.def);
     if (!quetes.some(q => q.type === 'principale')) r.avertir('comptes', { zone, fichier: `zones/${zone}/quetes.json`, ou: '' }, 'pas de chapitre de l\'histoire', 'Une quête « principale » par zone (BIBLE §8).');
     compter(quetes.filter(q => q.type !== 'principale').length, [2, 6], 'quête(s) secondaire(s)', 'quetes', 'De 2 à 4');

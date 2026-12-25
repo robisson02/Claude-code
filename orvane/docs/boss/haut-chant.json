@@ -1,6 +1,6 @@
 {
   "boss": {
-    "element": "S", "faible": "C", "famille": "cloche", "comportement": "colle", "victuailles": 7, "degats": 2.45, "cm": 9, "pas": 3, "ouverture": 1, "rideau": 1, "fauxFuyant": 0.5,
+    "element": "S", "faible": "C", "famille": "cloche", "comportement": "colle", "victuailles": 5.9, "degats": 2.1, "cm": 9, "pas": 3, "ouverture": 1, "rideau": 1, "fauxFuyant": 0.5,
     "conservation": { "S": 15, "C": -10 },
     "texte": "Il sonnait les heures, il chante les promotions. Toute la baie connaît les paroles, et personne ne se rappelle les avoir apprises.",
     "repliques": ["Et maintenant, une page de publicité !", "Tout le monde avec moi ! Je n'ai pas demandé votre avis.", "Il est midi. Il est toujours midi, pendant les soldes."],

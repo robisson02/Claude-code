@@ -418,6 +418,45 @@
     "equipement": { "emplacement": "bague", "stats": { "F": [63, 96], "victuailles": [157, 241] }, "qualite": "soigne" }
   },
   {
+    "id": "louche-ampoulee",
+    "nom": "Louche ampoulée",
+    "type": "equipement",
+    "niveau": 132,
+    "prix": 4800,
+    "texte": "Elle éclaire la soupe, et elle parle comme un vieux discours.",
+    "icone": { "forme": "louche", "couleurs": ["#B9371B", "#4C6A36"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "C": [45, 69], "levure": [9, 14], "victuailles": [156, 239] },
+      "qualite": "soigne",
+      "apparence": { "forme": "louche", "couleurs": ["#B9371B", "#4C6A36"] },
+      "outil": {
+        "famille": "louche",
+        "attaque": {
+          "id": "louche-ampoulee.coup-de-louche",
+          "nom": "Coup de louche",
+          "emplacement": 0,
+          "niveau": 132,
+          "element": "C",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "case", "taille": 0 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "C", "puissance": 2.25 }],
+          "texte": "Une bonne portion, et du rab."
+        }
+      }
+    }
+  },
+  {
     "id": "feve-du-souffle",
     "nom": "Fève du Soufflé",
     "type": "equipement",

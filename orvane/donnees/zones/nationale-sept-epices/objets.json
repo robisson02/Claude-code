@@ -437,5 +437,44 @@
       "stats": { "T": [38, 58], "ouverture": [74, 114], "victuailles": [131, 201] },
       "qualite": "soigne"
     }
+  },
+  {
+    "id": "fouet-a-deux-vitesses",
+    "nom": "Fouet à deux vitesses",
+    "type": "equipement",
+    "niveau": 109,
+    "prix": 3600,
+    "texte": "La première monte les blancs en neige. La deuxième décolle le plafond.",
+    "icone": { "forme": "fouet", "couleurs": ["#F2B134", "#45434B"] },
+    "equipement": {
+      "emplacement": "outil",
+      "stats": { "C": [37, 57], "coupDeMaitre": [2, 3], "victuailles": [130, 200] },
+      "qualite": "soigne",
+      "apparence": { "forme": "fouet", "couleurs": ["#F2B134", "#45434B"] },
+      "outil": {
+        "famille": "fouet",
+        "attaque": {
+          "id": "fouet-a-deux-vitesses.coup-de-fouet",
+          "nom": "Coup de fouet",
+          "emplacement": 0,
+          "niveau": 109,
+          "element": "C",
+          "cm": 4,
+          "rayon": { "min": 1, "max": 2, "modifiable": false },
+          "lancer": "libre",
+          "vue": true,
+          "cible": "combattant",
+          "parTour": 1,
+          "parCible": 0,
+          "relance": 0,
+          "relanceInitiale": 0,
+          "maitre": 10,
+          "zone": { "forme": "croix", "taille": 1 },
+          "touche": "ennemis",
+          "effets": [{ "type": "degats", "element": "C", "puissance": 1.8 }],
+          "texte": "Un tour de poignet, et ça mousse partout."
+        }
+      }
+    }
   }
 ]

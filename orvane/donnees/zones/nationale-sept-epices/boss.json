@@ -7,7 +7,7 @@
     "role": "boss",
     "comportement": "immobile",
     "famille": "marche",
-    "multiplicateurs": { "victuailles": 6.4, "degats": 3.6 },
+    "multiplicateurs": { "victuailles": 5.2, "degats": 2.95 },
     "cm": 9,
     "pas": 0,
     "ouverture": 1,
@@ -108,7 +108,7 @@
         "texte": "Elle suit ses empreintes à la manche suivante, et laisse du parking. Frappe plusieurs fois la même patte, et elle s'agenouille."
       },
       {
-        "nom": "Heure de pointe",
+        "nom": "Livraison express",
         "annonce": "Elle trépigne : elle a une livraison à l'autre bout de la salle !",
         "texte": "Au bout de ses trois cases, elle tourne et repart pour trois autres. Rouvre des étals, ou il ne restera que du parking."
       }

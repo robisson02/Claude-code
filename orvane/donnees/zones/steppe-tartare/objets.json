@@ -429,5 +429,34 @@
       "stats": { "T": [48, 73], "fauxFuyant": [6, 10], "victuailles": [166, 255] },
       "qualite": "soigne"
     }
+  },
+  {
+    "id": "medaillon-de-veau-d-or",
+    "nom": "Médaillon de veau d'or",
+    "type": "equipement",
+    "niveau": 143,
+    "prix": 5500,
+    "texte": "On l'adore. Avec une sauce aux morilles, on l'adore encore plus.",
+    "icone": { "forme": "medaille", "couleurs": ["#E3B23C", "#8A4B2A"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "T": [38, 59], "savoirFaire": [13, 20], "coupDeMaitre": [1, 2], "victuailles": [168, 258] },
+      "qualite": "soigne"
+    }
+  },
+  {
+    "id": "pieds-d-argile",
+    "nom": "Pieds d'argile",
+    "type": "equipement",
+    "niveau": 144,
+    "prix": 5500,
+    "texte": "Le reste du colosse se porte très bien.",
+    "icone": { "forme": "sabots", "couleurs": ["#B5673F", "#7A4128"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "T": [54, 82], "victuailles": [169, 260], "fauxFuyant": [5, 7] },
+      "qualite": "soigne",
+      "apparence": { "forme": "sabots", "couleurs": ["#B5673F", "#7A4128"], "motif": "uni" }
+    }
   }
 ]

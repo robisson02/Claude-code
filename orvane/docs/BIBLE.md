@@ -237,6 +237,15 @@ La première fois qu'on entre dans un pays, un court texte le raconte (`texteArr
   ordinaires d'un pays plus tôt, on y laisse 20 à 40 % de ses Victuailles ; avec ce qui se fait de mieux, 15 à 35 %. Les vingt premiers
   niveaux sont plus courts et plus doux. Le « mordant » d'un pays (sa fiche) règle ce que frappent ses bêtes sans allonger les combats. Un
   groupe marqué « brigade » est fait pour 2 à 4 artisans.
+- **Difficulté des boss** : on les règle sur l'artisan que l'histoire amène vraiment devant eux, seul, deux niveaux au-dessus de l'entrée du
+  pays, avec les pièces ordinaires du pays d'avant. Toutes classes confondues : 8 à 15 manches (20 pour les deux derniers), la moitié de ses
+  Victuailles perdues, au plus une défaite sur dix, et aucune classe devant un mur. Avec les plus belles pièces, un boss est plus facile, et
+  c'est voulu : pour eux, il y a le Service du soir.
+- **Le coup de pouce** : une salle de donjon, un boss qu'on défie ou un maître qui a battu la brigade revient avec 10 % de Victuailles et de
+  force en moins par essai perdu, 50 % au plus ; une victoire remet le compteur à zéro. Jamais au Service du soir, au Concours ni au Service
+  sans fin. Un réglage le coupe.
+- **L'heure de pointe** : à partir de la manche 20, tous les coups des deux camps font 10 % de plus à chaque manche, et cela s'ajoute. Aucun
+  combat ne dure pour toujours.
 
 ## 6. Métiers
 

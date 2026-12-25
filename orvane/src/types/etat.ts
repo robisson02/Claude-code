@@ -147,6 +147,8 @@ export interface OptionsJeu {
   accelerer: boolean;
   animationsReduites: boolean | 'systeme';
   qualite: 'auto' | 'haute' | 'normale' | 'basse';
+  /** Un donjon, un boss ou un maître qui nous a battus revient un peu moins fort. */
+  coupDePouce: boolean;
   rythmeXp: 1 | 3 | 8;
   coordonnees: boolean;
   /** Le médaillon qui montre où mène la quête suivie. */

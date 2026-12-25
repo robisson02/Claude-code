@@ -1,6 +1,6 @@
 {
   "boss": {
-    "element": "S", "faible": "F", "famille": "statue", "comportement": "immobile", "victuailles": 6, "degats": 2.5, "cm": 9, "pas": 0, "ouverture": 0.8, "rideau": 0, "fauxFuyant": 0,
+    "element": "S", "faible": "F", "famille": "statue", "comportement": "immobile", "victuailles": 5.5, "degats": 2.3, "cm": 9, "pas": 0, "ouverture": 0.8, "rideau": 0, "fauxFuyant": 0,
     "conservation": { "S": 20, "T": 10, "F": -10 },
     "texte": "On vient la prier de très loin, le lundi et le jeudi, à l'ouverture. Elle n'a jamais exaucé personne, mais un jour elle a lâché un kayak.",
     "repliques": ["Quantités limitées. Ferveur illimitée.", "Prends ce qui tombe, et dis merci.", "Je ne bouge pas. Les prix non plus."],

@@ -420,5 +420,49 @@
       "stats": { "F": [21, 32], "coupDeMaitre": [1, 2], "victuailles": [74, 113] },
       "qualite": "soigne"
     }
+  },
+  {
+    "id": "derniere-allumette",
+    "nom": "Dernière allumette",
+    "type": "equipement",
+    "niveau": 58,
+    "prix": 1490,
+    "texte": "C'est toujours la dernière. Tout le monde la surveille, et personne n'ose la craquer.",
+    "icone": { "forme": "broche", "couleurs": ["#A8152C", "#F4EADF"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "F": [18, 28], "ouverture": [46, 70], "victuailles": [81, 124] },
+      "qualite": "soigne"
+    }
+  },
+  {
+    "id": "cartouchiere-a-marrons-chauds",
+    "nom": "Cartouchière à marrons chauds",
+    "type": "equipement",
+    "niveau": 57,
+    "prix": 1460,
+    "texte": "Un marron par cartouche. Elle ne rate jamais le goûter.",
+    "icone": { "forme": "ceinture", "couleurs": ["#7A4428", "#D98A2B"], "motif": "pois" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "F": [16, 25], "coupDeMaitre": [1, 2], "conservationF": [1, 2], "victuailles": [72, 110] },
+      "qualite": "soigne",
+      "apparence": { "forme": "ceinture", "couleurs": ["#7A4428", "#D98A2B"], "motif": "pois" }
+    }
+  },
+  {
+    "id": "chauffe-pieds-de-cochon",
+    "nom": "Chauffe-pieds de cochon",
+    "type": "equipement",
+    "niveau": 60,
+    "prix": 1560,
+    "texte": "Deux pieds, deux braises, et un petit bruit de friture.",
+    "icone": { "forme": "chaussons", "couleurs": ["#A8152C", "#F4EADF"], "motif": "vichy" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "F": [17, 26], "fauxFuyant": [4, 7], "victuailles": [75, 115] },
+      "qualite": "soigne",
+      "apparence": { "forme": "chaussons", "couleurs": ["#A8152C", "#F4EADF"], "motif": "vichy" }
+    }
   }
 ]

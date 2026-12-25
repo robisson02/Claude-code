@@ -436,6 +436,36 @@
     }
   },
   {
+    "id": "charentaises-du-coin-du-feu",
+    "nom": "Charentaises du coin du feu",
+    "type": "equipement",
+    "niveau": 166,
+    "prix": 6900,
+    "texte": "Elles ronflent, elles ronronnent. L'aventure, ça ne les a jamais tentées.",
+    "icone": { "forme": "chaussons", "couleurs": ["#A8322E", "#5B2A24"], "motif": "carreaux" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "F": [44, 68], "fauxFuyant": [11, 17], "victuailles": [194, 298] },
+      "qualite": "soigne",
+      "apparence": { "forme": "chaussons", "couleurs": ["#A8322E", "#5B2A24"], "motif": "carreaux" }
+    }
+  },
+  {
+    "id": "toque-flambee-a-table",
+    "nom": "Toque flambée à table",
+    "type": "equipement",
+    "niveau": 168,
+    "prix": 7000,
+    "texte": "On éteint la lumière, on applaudit, et on souffle dessus.",
+    "icone": { "forme": "toque", "couleurs": ["#57B7B5", "#C9A66B"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "F": [45, 68], "levure": [17, 26], "victuailles": [197, 301] },
+      "qualite": "soigne",
+      "apparence": { "forme": "toque", "couleurs": ["#57B7B5", "#C9A66B"], "motif": "rayures" }
+    }
+  },
+  {
     "id": "feve-de-l-eclair",
     "nom": "Fève de l'Éclair",
     "type": "equipement",

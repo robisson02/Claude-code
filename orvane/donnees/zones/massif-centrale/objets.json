@@ -482,5 +482,20 @@
       "stats": { "C": [63, 97], "ouverture": [125, 191], "victuailles": [220, 338] },
       "qualite": "soigne"
     }
+  },
+  {
+    "id": "ceinture-a-dynamoutarde",
+    "nom": "Ceinture à dynamoutarde",
+    "type": "equipement",
+    "niveau": 186,
+    "prix": 8300,
+    "texte": "Plus tu marches, plus ça pique.",
+    "icone": { "forme": "ceinture", "couleurs": ["#E0B020", "#4A4A55"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "C": [69, 105], "victuailles": [217, 332], "conservationC": [6, 9] },
+      "qualite": "soigne",
+      "apparence": { "forme": "ceinture", "couleurs": ["#E0B020", "#4A4A55"], "motif": "rayures" }
+    }
   }
 ]

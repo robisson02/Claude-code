@@ -64,6 +64,13 @@ describe('les éléments qui servent', () => {
     joue(e);
     assert.ok(k.some(x => x.tourne));
   });
+  test('Rat-Co : trois sacs dans les joues, on fait le tour pour le gifler de côté', () => {
+    const e = face('rat-co', [{ ...COUP, cm: 6, rayon: tir(1, 3) }], [[10, 7]]), m = memoire<{ joues: string[] }>(e);
+    C(e, 'rat-co').orientation = [0, 1];
+    assert.equal(m.joues.length, 3);
+    joue(e);
+    assert.equal(m.joues.length, 0);
+  });
   test('un sort de Flambée qui soigne ne fait rien fondre : il n\'attire pas l\'ordinateur sur le boss', () => {
     const e = face('pic-arctique', [COUP, { id: 'bouillon', cm: 3, element: 'F', touche: 'allies', cible: 'case', rayon: tir(0, 6), effets: [{ type: 'soin', min: 5, max: 5 }] }], [[9, 10]]);
     assert.ok(joue(e).every(s => s === 'coup'));

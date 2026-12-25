@@ -8,10 +8,9 @@
     "ingredients": [
       { "objet": "ebauche-de-cle", "n": 1 },
       { "objet": "chouette-plume", "n": 2 },
-      { "objet": "guigne-noire", "n": 2 },
-      { "objet": "pepite-de-chocolat", "n": 2 }
+      { "objet": "guigne-noire", "n": 2 }
     ],
-    "xp": 98
+    "xp": 84
   },
   {
     "id": "recette.bigarreau-de-forme",
@@ -240,5 +239,47 @@
       { "objet": "chouette-plume", "n": 1 }
     ],
     "xp": 97
+  },
+  {
+    "id": "recette.derniere-allumette",
+    "metier": "orfevre",
+    "niveau": 58,
+    "objet": "derniere-allumette",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "defense-de-fumer", "n": 2 },
+      { "objet": "truite-au-kirsch", "n": 3 },
+      { "objet": "chainette-de-fer-blanc", "n": 1 },
+      { "objet": "poil-de-citrouille", "n": 1 }
+    ],
+    "xp": 95
+  },
+  {
+    "id": "recette.cartouchiere-a-marrons-chauds",
+    "metier": "sabotier",
+    "niveau": 57,
+    "objet": "cartouchiere-a-marrons-chauds",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "coulis-du-temps", "n": 3 },
+      { "objet": "guigne-noire", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "noisette-de-trop", "n": 1 }
+    ],
+    "xp": 94
+  },
+  {
+    "id": "recette.chauffe-pieds-de-cochon",
+    "metier": "sabotier",
+    "niveau": 60,
+    "objet": "chauffe-pieds-de-cochon",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "chouette-plume", "n": 3 },
+      { "objet": "pepite-de-chocolat", "n": 3 },
+      { "objet": "semelle-de-liege", "n": 1 },
+      { "objet": "defense-de-fumer", "n": 1 }
+    ],
+    "xp": 98
   }
 ]

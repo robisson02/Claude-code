@@ -239,5 +239,19 @@
       { "objet": "liege-ronchon", "n": 1 }
     ],
     "xp": 168
+  },
+  {
+    "id": "recette.fouet-a-deux-vitesses",
+    "metier": "outilleur",
+    "niveau": 109,
+    "objet": "fouet-a-deux-vitesses",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "ticket-pimente", "n": 3 },
+      { "objet": "anis-a-la-belle-etoile", "n": 3 },
+      { "objet": "feuille-d-etain", "n": 1 },
+      { "objet": "girofle-tordu", "n": 1 }
+    ],
+    "xp": 167
   }
 ]

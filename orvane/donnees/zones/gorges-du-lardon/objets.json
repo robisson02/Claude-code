@@ -429,5 +429,78 @@
       "stats": { "T": [28, 43], "rideau": [4, 6], "victuailles": [98, 150] },
       "qualite": "soigne"
     }
+  },
+  {
+    "id": "bottes-de-paille",
+    "nom": "Bottes de paille",
+    "type": "equipement",
+    "niveau": 76,
+    "prix": 2200,
+    "texte": "Deux bottes, et le reste du champ en secours. Les chevaux te suivent partout.",
+    "icone": { "forme": "bottes", "couleurs": ["#D9B24A", "#8A6A2A"], "motif": "epis" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "T": [29, 45], "victuailles": [93, 143], "fauxFuyant": [3, 4] },
+      "qualite": "soigne",
+      "apparence": { "forme": "bottes", "couleurs": ["#D9B24A", "#8A6A2A"], "motif": "epis" }
+    }
+  },
+  {
+    "id": "etoile-de-chef-rif",
+    "nom": "Étoile de chef-rif",
+    "type": "equipement",
+    "niveau": 77,
+    "prix": 2200,
+    "texte": "Elle donne le droit d'arrêter tous les plats qui fument.",
+    "icone": { "forme": "medaille", "couleurs": ["#6F8F3C", "#F3DFC6"], "motif": "etoiles" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "T": [21, 33], "ouverture": [53, 82], "coupDeMaitre": [1, 1], "victuailles": [94, 144] },
+      "qualite": "soigne"
+    }
+  },
+  {
+    "id": "ceinturon-a-deux-fourchettes",
+    "nom": "Ceinturon à deux fourchettes",
+    "type": "equipement",
+    "niveau": 78,
+    "prix": 2200,
+    "texte": "Une à gauche, une à droite. Au duel de midi, personne ne dégaine plus vite.",
+    "icone": { "forme": "ceinture", "couleurs": ["#6F8F3C", "#F3DFC6"], "motif": "losanges" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "T": [22, 33], "coupDeMaitre": [1, 2], "conservationT": [2, 3], "victuailles": [95, 146] },
+      "qualite": "soigne",
+      "apparence": { "forme": "ceinture", "couleurs": ["#6F8F3C", "#F3DFC6"], "motif": "losanges" }
+    }
+  },
+  {
+    "id": "gilet-en-peau-de-saucisson",
+    "nom": "Gilet en peau de saucisson",
+    "type": "equipement",
+    "niveau": 80,
+    "prix": 2300,
+    "texte": "Il se pèle par temps sec. Garde la ficelle, elle sert de lacet.",
+    "icone": { "forme": "gilet", "couleurs": ["#A8483A", "#F2E3D3"], "motif": "broderie" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "T": [26, 40], "rideau": [4, 7], "victuailles": [98, 150] },
+      "qualite": "soigne",
+      "apparence": { "forme": "gilet", "couleurs": ["#A8483A", "#F2E3D3"], "motif": "broderie" }
+    }
+  },
+  {
+    "id": "harmoni-couenne",
+    "nom": "Harmoni-couenne",
+    "type": "equipement",
+    "niveau": 79,
+    "prix": 2300,
+    "texte": "On souffle dedans, ça couine en do. Le soir, au bord du feu, tout le monde pleure.",
+    "icone": { "forme": "collier", "couleurs": ["#6F8F3C", "#F3DFC6"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "S": [22, 33], "ouverture": [55, 84], "coupDeMaitre": [1, 1], "victuailles": [96, 148] },
+      "qualite": "soigne"
+    }
   }
 ]

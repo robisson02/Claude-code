@@ -240,5 +240,19 @@
       { "objet": "oeuf-vraiment-dur", "n": 1 }
     ],
     "xp": 87
+  },
+  {
+    "id": "recette.casquette-a-idees-claires",
+    "metier": "couturier",
+    "niveau": 54,
+    "objet": "casquette-a-idees-claires",
+    "quantite": 1,
+    "ingredients": [
+      { "objet": "plume-flambee", "n": 2 },
+      { "objet": "baie-de-cane-berge", "n": 3 },
+      { "objet": "toile-a-torchon", "n": 1 },
+      { "objet": "chair-de-poule", "n": 1 }
+    ],
+    "xp": 90
   }
 ]

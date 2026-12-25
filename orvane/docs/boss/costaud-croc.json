@@ -1,6 +1,6 @@
 {
   "boss": {
-    "element": "T", "faible": "S", "famille": "reptile", "victuailles": 6.8, "degats": 3.35, "cm": 9, "pas": 4, "ouverture": 1.1, "rideau": 1.3, "fauxFuyant": 1,
+    "element": "T", "faible": "S", "famille": "reptile", "victuailles": 5.7, "degats": 2.75, "cm": 9, "pas": 4, "ouverture": 1.1, "rideau": 1.3, "fauxFuyant": 1,
     "conservation": { "T": 15, "S": -10 },
     "texte": "Il soulève des bidons d'huile matin et soir, et il ne mange que par lots de trois. Il a une carte de membre de son propre entrepôt, et il la perd tout le temps.",
     "repliques": ["Vous avez la carte ? Moi non plus. Je l'avais, pourtant.", "Un seul ? On ne fait pas à l'unité.", "Tâte le biscoteau. Format familial."],
@@ -9,7 +9,7 @@
       "Lancer de bidon | 3 cm, 2-6, 1 par tour : degats 0.85 | La livraison est gratuite. C'est la réception qui coûte.",
       "Gonflette | 2 cm, soi, relance 3 : +25% degats 2t + bouclier 1 2t | Il gonfle le torse, bande les biceps, et attend qu'on le regarde."
     ],
-    "gardes": [["grondin-grognon", [0, 0, 1, 2]], ["moulestique", [0, 0, 0, 1]], ["croutale", [0, 0, 0, 1]]],
+    "gardes": [["grondin-grognon", [0, 0, 1, 1]], ["moulestique", [0, 0, 0, 1]]],
     "phases": [
       ["Réservé aux membres", "Une seule carte pour tout le monde, et elle a des pattes !", "Seul celui qui a la carte peut le blesser. Toutes les trois manches, il ouvre la gueule : à la manche suivante, il mord trois fois autour de lui, sauf sous son menton."],
       ["Et le bidon est offert", "À moitié vidé, il fait un geste commercial !", "Juste après les trois morsures, il lâche un bidon sous son menton. Abrite-toi dessous pour les morsures, puis sors avant le bidon."]

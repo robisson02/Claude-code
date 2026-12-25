@@ -145,7 +145,7 @@ describe('les huit bras', () => {
     assert.ok(de(ok(combat.iaJoue(e as never, id)), 'degats').some(x => x.cible === 'a' && x.valeur > 0));
   });
   test('au huitième, elle ne ferme plus : le cœur encaisse le double, elle aspire et claque à chaque manche', () => {
-    const e = face({ coup: 100 });
+    const e = face({ coup: 50 });
     L(e, 'a', 'coup', elle(e).case!);
     const simple = elle(e).victuaillesMax - elle(e).victuailles;
     C(e, 'a').sorts[0]!.effets = [D(9000)] as never;
@@ -153,7 +153,7 @@ describe('les huit bras', () => {
     assert.equal(de(evs, 'boss-phase')[0]!.phase, 2);
     assert.equal(memoire(e).defis['huit-bras'], false, 'le cœur avait déjà pris un coup');
     assert.equal(annonce(e, 'maree'), undefined);
-    C(e, 'a').sorts[0]!.effets = [D(100)] as never;
+    C(e, 'a').sorts[0]!.effets = [D(50)] as never;
     const v = elle(e).victuailles;
     L(e, 'a', 'coup', elle(e).case!);
     assert.ok(Math.abs(v - elle(e).victuailles - 2 * simple) <= 2);

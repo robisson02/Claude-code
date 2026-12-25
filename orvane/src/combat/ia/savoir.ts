@@ -73,7 +73,7 @@ export interface Analyse {
   place: boolean;
   /** Il frappe plus fort dans le dos. */
   dos: boolean;
-  /** Sa valeur dépend de la case d'où il part (zone orientée, dos, contact, poussée…). */
+  /** Sa valeur dépend de la case d'où il part (zone orientée, dos, contact, poussée, entrave…). */
   position: boolean;
   /** Cases autour de la cible où il peut être utile de viser. */
   etendue: number;
@@ -95,12 +95,14 @@ export function analyser(s: Sort): Analyse {
   let zonePose = 0;
   for (const b of directs) if (b.type === 'pose') zonePose = Math.max(zonePose, b.zone?.taille || 0);
   const taille = s.zone.forme === 'case' ? 0 : s.zone.taille, degats = a_('degats');
+  // Enraciner ou ralentir ne vaut que si l'ennemi n'arrive plus jusqu'à soi : tout dépend d'où l'on tire.
+  const entrave = directs.some(b => (b.type === 'etat' && (b.etat === 'enracine' || b.etat === 'ramolli')) || (b.type === 'retire' && b.quoi !== 'cm'));
   const affaiblit = directs.some(b => (b.type === 'etat' && (b.etat === 'attendri' || b.etat === 'marque')) || (b.type === 'bonus' && b.qui !== 'soi' && (b.valeur ?? 0) < 0));
   a = {
     degats, soin: a_('soin'), pose, invoque: a_('invoque'), bond: a_('bond'), depart: !degats && a_('bond', 'echange', 'dans-le-dos'), place: a_('echange', 'dans-le-dos', 'ramene'), dos: a_('si:dansLeDos'),
     offensif: s.touche !== 'allies' && a_('degats', 'etat', 'retire', 'pousse', 'attire', 'entame', 'vole', 'dissipe', 'bonus'),
     soutien: s.touche === 'allies' || a_('soin', 'bouclier'),
-    position: ORIENTEES.includes(s.zone.forme) || a_('si:dansLeDos', 'si:auContact', 'pousse', 'attire', 'bond', 'echange', 'dans-le-dos', 'ramene') || (s.cible === 'soi' && taille > 0),
+    position: entrave || ORIENTEES.includes(s.zone.forme) || a_('si:dansLeDos', 'si:auContact', 'pousse', 'attire', 'bond', 'echange', 'dans-le-dos', 'ramene') || (s.cible === 'soi' && taille > 0),
     etendue: pose ? Math.max(1, taille, zonePose) : ORIENTEES.includes(s.zone.forme) ? 1 : taille,
     frappe: contientType(s.effets, ['degats']),
     ordre: degats ? 2 : affaiblit || a_('attire') ? 1 : a_('gainCM', 'renforce', 'bonus') ? 0 : 2

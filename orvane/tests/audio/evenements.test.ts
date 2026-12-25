@@ -10,7 +10,7 @@ type De<T extends Evenement['type'], E = Evenement> = E extends { type: infer U 
 const c = [3, 4] as [number, number], gens = { source: 'a', cible: 'b' };
 /** Un exemple de chaque : la compilation échoue si un événement nouveau n'y est pas. */
 const EXEMPLES: { readonly [T in Evenement['type']]: De<T> } = {
-  placement: { id: 'a', case: c }, rejoint: { id: 'a' }, pret: { id: 'a' }, debut: { frise: ['a', 'b'], depart: 0, commande: null, minuteur: { actif: true, duree: 30 } }, manche: { n: 1 },
+  placement: { id: 'a', case: c }, rejoint: { id: 'a' }, pret: { id: 'a' }, debut: { frise: ['a', 'b'], depart: 0, commande: null, minuteur: { actif: true, duree: 30 } }, manche: { n: 1 }, 'heure-de-pointe': { pct: 10, debut: true },
   tour: { id: 'a', manche: 1, cm: 6, pas: 3, retraits: { cm: 0, pas: 0 }, minuteur: 30 }, 'fin-tour': { id: 'a' }, deplacement: { id: 'a', chemin: [c] }, rideau: { id: 'a', case: c, cmPerdus: 1, pasPerdus: 1 },
   bute: { id: 'a', case: c }, revele: { id: 'a', case: c }, lancer: { id: 'a', sortId: 's', nom: 'Sort', element: 'F', case: c, maitre: false, cm: 3 },
   degats: { ...gens, valeur: 10, absorbe: 0, perdu: 10, entame: 0, victuailles: 90, max: 100, element: 'E', maitre: false, sortId: 's' }, soin: { ...gens, valeur: 5, brut: 5, maitre: false, victuailles: 95, max: 100, sortId: 's' },

@@ -456,5 +456,79 @@
       "stats": { "S": [50, 77], "rideau": [7, 10], "victuailles": [175, 269] },
       "qualite": "soigne"
     }
+  },
+  {
+    "id": "coiffe-de-campagne",
+    "nom": "Coiffe de campagne",
+    "type": "equipement",
+    "niveau": 147,
+    "prix": 5700,
+    "texte": "Croûte épaisse, mie serrée. Elle tient au vent, et elle nourrit.",
+    "icone": { "forme": "foulard", "couleurs": ["#5E8C87", "#C58A3F"], "motif": "epis" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "T": [55, 84], "victuailles": [173, 265], "levure": [7, 11] },
+      "qualite": "soigne",
+      "apparence": { "forme": "foulard", "couleurs": ["#5E8C87", "#C58A3F"], "motif": "epis" }
+    }
+  },
+  {
+    "id": "ceinture-de-ble",
+    "nom": "Ceinture de Blé",
+    "type": "equipement",
+    "niveau": 148,
+    "prix": 5800,
+    "texte": "On y cousait ses économies. Elles ont germé.",
+    "icone": { "forme": "ceinture", "couleurs": ["#E0B84C", "#8A6A2A"], "motif": "epis" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "T": [39, 60], "ristourne": [13, 20], "conservationT": [3, 5], "victuailles": [174, 267] },
+      "qualite": "soigne",
+      "apparence": { "forme": "ceinture", "couleurs": ["#E0B84C", "#8A6A2A"], "motif": "epis" }
+    }
+  },
+  {
+    "id": "robe-de-beurre",
+    "nom": "Robe de beurre",
+    "type": "equipement",
+    "niveau": 150,
+    "prix": 5900,
+    "texte": "Simple, austère, demi-sel. À tenir loin des cierges.",
+    "icone": { "forme": "tunique", "couleurs": ["#F0DC9A", "#B08A4A"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "T": [47, 72], "rideau": [8, 12], "victuailles": [176, 270] },
+      "qualite": "soigne",
+      "apparence": { "forme": "tunique", "couleurs": ["#F0DC9A", "#B08A4A"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "queue-de-cerf-volant",
+    "nom": "Queue de cerf-volant",
+    "type": "equipement",
+    "niveau": 151,
+    "prix": 5900,
+    "texte": "Dix nœuds de ruban. Par grand vent, tiens-toi à la table.",
+    "icone": { "forme": "cordon", "couleurs": ["#5E8C87", "#C58A3F"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "ceinture",
+      "stats": { "S": [40, 62], "fauxFuyant": [7, 10], "conservationS": [4, 5], "victuailles": [177, 272] },
+      "qualite": "soigne",
+      "apparence": { "forme": "cordon", "couleurs": ["#5E8C87", "#C58A3F"], "motif": "rayures" }
+    }
+  },
+  {
+    "id": "girouette-du-gouter",
+    "nom": "Girouette du goûter",
+    "type": "equipement",
+    "niveau": 152,
+    "prix": 6000,
+    "texte": "Le nord, elle s'en moque. Elle indique toujours les tartines.",
+    "icone": { "forme": "medaille", "couleurs": ["#5E8C87", "#C58A3F"], "motif": "losanges" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "S": [40, 62], "coupDeMaitre": [4, 6], "victuailles": [179, 274] },
+      "qualite": "soigne"
+    }
   }
 ]

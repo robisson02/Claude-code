@@ -429,5 +429,35 @@
       "stats": { "S": [23, 36], "remontant": [5, 7], "victuailles": [82, 125] },
       "qualite": "soigne"
     }
+  },
+  {
+    "id": "bonnet-creme-brulee",
+    "nom": "Bonnet crème brûlée",
+    "type": "equipement",
+    "niveau": 63,
+    "prix": 1660,
+    "texte": "Croquant dessus, tendre dessous. La petite cuillère est cousue dans la doublure.",
+    "icone": { "forme": "bonnet", "couleurs": ["#E8C069", "#8A4B1F"], "motif": "ecailles" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "F": [18, 27], "rideau": [3, 5], "levure": [2, 4], "victuailles": [78, 120] },
+      "qualite": "soigne",
+      "apparence": { "forme": "bonnet", "couleurs": ["#E8C069", "#8A4B1F"], "motif": "ecailles" }
+    }
+  },
+  {
+    "id": "manteau-de-cheminee",
+    "nom": "Manteau de cheminée",
+    "type": "equipement",
+    "niveau": 65,
+    "prix": 1740,
+    "texte": "Chaud, solide, un peu large d'épaules. Il reste de la place pour les chaussettes.",
+    "icone": { "forme": "cape", "couleurs": ["#8E5B4A", "#3E2A24"], "motif": "carreaux" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "F": [27, 42], "victuailles": [105, 161] },
+      "qualite": "soigne",
+      "apparence": { "forme": "cape", "couleurs": ["#8E5B4A", "#3E2A24"], "motif": "carreaux" }
+    }
   }
 ]

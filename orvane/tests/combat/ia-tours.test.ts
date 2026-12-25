@@ -1,4 +1,4 @@
-// L'ordinateur se sert de ses tours : bondir pour s'échapper, changer de place, ramener, attirer, passer dans le dos, poser un Ustensile.
+// L'ordinateur se sert de ses tours : bondir pour s'échapper, changer de place, ramener, attirer, passer dans le dos, poser un Ustensile, clouer sur place.
 import assert from 'node:assert/strict';
 import { beforeAll, describe, test } from 'vitest';
 import { combat } from '../../src/combat';
@@ -102,6 +102,21 @@ test('passer dans le dos d\'un ennemi hors d\'atteinte, puis le frapper', () => 
   const evs = joue(e);
   assert.deepEqual(lances(evs), ['dos', 'griffe']);
   assert.equal(de(evs, 'dans-le-dos').length, 1);
+});
+
+describe('clouer sur place', () => {
+  // Trois CM : la flèche, ou la racine. Pas les deux.
+  const racine = Sp({ id: 'racine', cm: 3, relance: 3, cible: 'ennemi', rayon: rayon(1, 6), effets: [{ type: 'etat', etat: 'enracine', tours: 1 }] });
+  const duel = (loin: number, o: Partial<ArtisanBrut> = {}): Etat => scene([cuisinier([8, 1 + loin], o)], [bete('m', [8, 1], { comportement: 'tire', cm: 3, pas: 0, sorts: [fleche(), racine] })]);
+  test('celui qui arriverait au contact au prochain tour', () => {
+    assert.deepEqual(lances(joue(duel(4))), ['racine']);
+  });
+  test('celui qui est déjà là frapperait quand même : autant le blesser', () => {
+    assert.deepEqual(lances(joue(duel(1))), ['fleche']);
+  });
+  test('celui qui tire de loin n\'a pas besoin de marcher non plus', () => {
+    assert.deepEqual(lances(joue(duel(4, { sorts: [fleche({ id: 'arc', effets: [D(16)] })] }))), ['fleche']);
+  });
 });
 
 describe('poser un Ustensile', () => {

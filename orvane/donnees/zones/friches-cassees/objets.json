@@ -457,5 +457,94 @@
         }
       }
     }
+  },
+  {
+    "id": "volt-au-vent",
+    "nom": "Volt-au-vent",
+    "type": "equipement",
+    "niveau": 177,
+    "prix": 7600,
+    "texte": "Feuilleté, garni, branché. À réchauffer sans le toucher.",
+    "icone": { "forme": "broche", "couleurs": ["#8DB05A", "#A65A35"], "motif": "ecailles" },
+    "equipement": {
+      "emplacement": "medaille",
+      "stats": { "C": [47, 72], "coupDeMaitre": [4, 7], "victuailles": [207, 317] },
+      "qualite": "soigne"
+    }
+  },
+  {
+    "id": "disjonc-toque",
+    "nom": "Disjonc-toque",
+    "type": "equipement",
+    "niveau": 178,
+    "prix": 7700,
+    "texte": "Elle saute dès que deux plats sortent en même temps.",
+    "icone": { "forme": "casque", "couleurs": ["#8DB05A", "#A65A35"], "motif": "carreaux" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "C": [47, 72], "rideau": [8, 12], "levure": [6, 10], "victuailles": [208, 319] },
+      "qualite": "soigne",
+      "apparence": { "forme": "casque", "couleurs": ["#8DB05A", "#A65A35"], "motif": "carreaux" }
+    }
+  },
+  {
+    "id": "coeurs-de-palmes",
+    "nom": "Cœurs de palmes",
+    "type": "equipement",
+    "niveau": 179,
+    "prix": 7800,
+    "texte": "Très tendres. Même en salade, elles nagent encore.",
+    "icone": { "forme": "souliers", "couleurs": ["#A9C46C", "#F1EBD2"], "motif": "ecailles" },
+    "equipement": {
+      "emplacement": "sabots",
+      "stats": { "E": [47, 73], "fauxFuyant": [12, 19], "victuailles": [209, 320] },
+      "qualite": "soigne",
+      "apparence": { "forme": "souliers", "couleurs": ["#A9C46C", "#F1EBD2"], "motif": "ecailles" }
+    }
+  },
+  {
+    "id": "casque-de-plonge",
+    "nom": "Casque de plonge",
+    "type": "equipement",
+    "niveau": 180,
+    "prix": 7900,
+    "texte": "Pour descendre au fond de l'évier, là où dorment les petites cuillères.",
+    "icone": { "forme": "casque", "couleurs": ["#8DB05A", "#A65A35"], "motif": "uni" },
+    "equipement": {
+      "emplacement": "toque",
+      "stats": { "E": [48, 73], "rideau": [8, 12], "levure": [6, 10], "victuailles": [210, 322] },
+      "qualite": "soigne",
+      "apparence": { "forme": "casque", "couleurs": ["#8DB05A", "#A65A35"], "motif": "uni" }
+    }
+  },
+  {
+    "id": "salopette-branchee",
+    "nom": "Salopette branchée",
+    "type": "equipement",
+    "niveau": 182,
+    "prix": 8000,
+    "texte": "Très à la mode, à condition de trouver une prise.",
+    "icone": { "forme": "salopette", "couleurs": ["#8DB05A", "#A65A35"], "motif": "etoiles" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "C": [57, 87], "ouverture": [142, 217], "victuailles": [212, 325] },
+      "qualite": "soigne",
+      "apparence": { "forme": "salopette", "couleurs": ["#8DB05A", "#A65A35"], "motif": "etoiles" }
+    }
+  },
+  {
+    "id": "robe-inet",
+    "nom": "Robe-inet",
+    "type": "equipement",
+    "niveau": 183,
+    "prix": 8100,
+    "texte": "La nuit, elle goutte. Un quart de tour à droite, et c'est fini.",
+    "icone": { "forme": "tunique", "couleurs": ["#8DB05A", "#A65A35"], "motif": "rayures" },
+    "equipement": {
+      "emplacement": "tablier",
+      "stats": { "E": [57, 87], "ouverture": [142, 218], "victuailles": [213, 327] },
+      "qualite": "soigne",
+      "apparence": { "forme": "tunique", "couleurs": ["#8DB05A", "#A65A35"], "motif": "rayures" }
+    }
   }
 ]

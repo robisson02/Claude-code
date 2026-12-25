@@ -45,8 +45,9 @@ function combattre(gagne: boolean) {
     carte: { nom: 'Beffroi', lignes: Array<string>(12).fill('.'.repeat(12)), departs: [{ artisans: rang(9), monstres: rang(3) }] }, artisans: systeme.brigade(compte).map(x => systeme.preparerCombat(x, 'ia')),
     monstres: c.monstres, boss: D.boss(c.contexte.boss!).mecanique, graine: 3, options: { commande: 'aucune', ...c.options }
   });
-  for (const x of E(etat).combattants) if ((x.camp === 'artisans') !== gagne) x.victuailles = 1; else x.victuailles = x.victuaillesMax = 9000;
+  for (const x of E(etat).combattants) if (x.camp === 'artisans') x.victuailles = x.victuaillesMax = 9000; else x.victuailles = 1;
   ok(combat.commencer(etat));
+  if (!gagne) for (const x of systeme.brigade(compte)) ok(combat.abandonner(etat, x.id));
   for (let i = 0; i < 400 && !etat.resultat; i++) combat.iaJoue(etat, combat.actif(etat)!);
   return systeme.finDeCombat(compte, etat, c.contexte);
 }
