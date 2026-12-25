@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Aucune connexion possible : ni script, ni police, ni envoi vers Internet. Tout reste dans ce fichier et ce navigateur. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Coffre à mots de passe</title>
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--box:#26192d;--box2:#33243b;--line:#4d3c56;--ink:#fff;--soft:#d3c7dc;--dusk:#a592bd;--rose:#ff8fa3;--onrose:#1a0f1f;--bad:#ff7d7d;--mid:#ffc46b;--good:#8fe3b0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;min-height:100vh;overflow-x:clip}
+main{max-width:620px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top,0px)) max(16px,4vw,env(safe-area-inset-right,0px)) calc(56px + env(safe-area-inset-bottom,0px)) max(16px,4vw,env(safe-area-inset-left,0px))}
+h1,h2,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+label,legend{display:block;font-size:14px;color:var(--soft);margin:0 0 6px}
+input[type=text],input[type=password],input[type=search],input[type=number]{width:100%;height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--box2);font-size:16px}
+input::placeholder{color:var(--dusk)}
+.primary{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--rose);color:var(--onrose);font-weight:650;font-size:17px}
+.primary:disabled{opacity:.6;cursor:wait}
+.ghost{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:transparent;font-size:15px}
+.ghost:hover,.icon:hover{background:var(--box2)}
+.icon{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:transparent;padding:0}
+.icon svg{width:20px;height:20px}
+.msg{font-size:14px;color:var(--bad);margin:0}
+.msg:empty{display:none}
+.fine{font-size:13px;color:var(--dusk)}
+
+/* Verrou */
+.lock{min-height:calc(100vh - 80px);display:flex;flex-direction:column;justify-content:center;gap:18px;max-width:420px;margin:0 auto}
+.padlock{width:min(46vw,190px);height:auto;align-self:center;margin-bottom:6px}
+.lock h1{font-size:clamp(34px,8vw,46px);line-height:1.05;font-weight:300;letter-spacing:-.01em}
+.lead{font-size:17px;color:var(--soft)}
+.lock form{display:flex;flex-direction:column;gap:12px}
+
+/* Coffre */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.top h1{font-size:34px;line-height:1.05;font-weight:300;flex:1}
+.count{color:var(--dusk);font-size:15px}
+.panel{background:var(--box);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.stepper{display:flex;gap:8px;align-items:stretch}
+.stepper input{text-align:center;font-variant-numeric:tabular-nums;font-size:18px;font-weight:600;-moz-appearance:textfield}
+.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.stepper button{width:48px;height:48px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--box2);font-size:22px;line-height:1}
+fieldset{border:0;margin:0;padding:0}
+.kinds{display:flex;flex-wrap:wrap;gap:8px}
+.kinds legend{width:100%}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--box2);font-size:15px;font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;cursor:pointer}
+.chip input:checked+span{background:var(--rose);border-color:var(--rose);color:var(--onrose);font-weight:650}
+.chip input:checked+span::before{content:"✓"}
+.chip input:focus-visible+span{outline:2px solid var(--rose);outline-offset:2px}
+.preview{display:flex;gap:8px;align-items:stretch}
+.draft{flex:1;display:block;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:19px;line-height:1.4;word-break:break-all;min-height:52px}
+.preview .icon{height:auto;min-height:52px}
+.meter{height:6px;border-radius:3px;background:var(--box2);overflow:hidden;margin-top:-8px}
+.meter div{height:100%;border-radius:3px;background:var(--good);width:0}
+
+.list{margin-top:28px}
+.list-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.list-head h2{font-size:20px;font-weight:600;flex:1}
+.list-head input{flex:1 1 200px}
+#items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.item{display:flex;gap:8px;align-items:stretch}
+.item-main{flex:1;display:grid;gap:2px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--box)}
+.item-main:hover{background:var(--box2)}
+.item-title{font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item-pw{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:15px;color:var(--soft);word-break:break-all}
+.item-meta{font-size:13px;color:var(--dusk)}
+.item-meta.done{color:var(--good);font-weight:600}
+.item .icon{height:auto;min-height:44px}
+.item .confirm{width:auto;padding:0 12px;border-color:var(--bad);color:var(--bad);font-size:14px;font-weight:600}
+.empty{padding:28px 20px;border-radius:16px;border:1px dashed var(--line);color:var(--soft);text-align:center}
+
+footer{margin-top:32px;display:flex;flex-direction:column;gap:12px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.import-pw{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;background:var(--box)}
+.import-pw .row{display:flex;gap:8px}
+.import-pw .row input{flex:1}
+.import-pw .row button{flex:none}
+
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 32px);padding:12px 18px;border-radius:14px;background:var(--ink);color:var(--onrose);font-weight:600;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.meter div{transition:width .25s ease,background-color .25s ease}}
+</style>
+</head>
+<body>
+<main>
+  <section id="lock" class="lock" hidden>
+    <svg class="padlock" viewBox="0 0 160 170" aria-hidden="true">
+      <path d="M44 78V54a36 36 0 0 1 72 0v24" fill="none" stroke="#a592bd" stroke-width="16" stroke-linecap="round"/>
+      <path d="M58 78V56a22 22 0 0 1 22-22" fill="none" stroke="#d3c7dc" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+      <ellipse cx="80" cy="162" rx="58" ry="6" fill="#0f0813"/>
+      <rect x="18" y="72" width="124" height="88" rx="20" fill="#ff8fa3"/>
+      <path d="M38 72h84a20 20 0 0 1 20 20v48a20 20 0 0 1-20 20H96Z" fill="#e66d86"/>
+      <rect x="26" y="78" width="108" height="5" rx="2.5" fill="#ffc2cd"/>
+      <circle cx="80" cy="108" r="11" fill="#1a0f1f"/>
+      <path d="M74 112h12l-3 22h-6Z" fill="#1a0f1f"/>
+    </svg>
+    <h1>Coffre à mots de passe</h1>
+    <p id="lock-lead" class="lead"></p>
+    <form id="lock-form" novalidate>
+      <div>
+        <label for="pw1" id="pw1-label">Code principal</label>
+        <input id="pw1" type="password" autocomplete="current-password">
+      </div>
+      <div id="pw2-wrap" hidden>
+        <label for="pw2">Retapez le code</label>
+        <input id="pw2" type="password" autocomplete="new-password">
+      </div>
+      <p id="lock-msg" class="msg" role="alert"></p>
+      <button id="lock-btn" class="primary" type="submit">Ouvrir</button>
+    </form>
+    <p id="lock-fine" class="fine"></p>
+  </section>
+
+  <section id="app" hidden>
+    <header class="top">
+      <h1>Coffre</h1>
+      <span id="count" class="count"></span>
+      <button id="lock-now" class="ghost" type="button">Verrouiller</button>
+    </header>
+
+    <form id="gen" class="panel" novalidate>
+      <div>
+        <label for="title">Titre</label>
+        <input id="title" type="text" maxlength="80" autocomplete="off" placeholder="Ex. : Gmail, banque, Netflix">
+      </div>
+      <div>
+        <label for="len">Nombre de caractères minimum</label>
+        <div class="stepper">
+          <button type="button" id="len-minus" aria-label="Un caractère de moins">−</button>
+          <input id="len" type="number" inputmode="numeric" min="4" max="128" value="16">
+          <button type="button" id="len-plus" aria-label="Un caractère de plus">+</button>
+        </div>
+      </div>
+      <fieldset class="kinds" id="kinds">
+        <legend>Caractères utilisés</legend>
+        <label class="chip"><input type="checkbox" id="k-lower" checked><span>a-z</span></label>
+        <label class="chip"><input type="checkbox" id="k-upper" checked><span>A-Z</span></label>
+        <label class="chip"><input type="checkbox" id="k-digits" checked><span>0-9</span></label>
+        <label class="chip"><input type="checkbox" id="k-symbols" checked><span>!#$%</span></label>
+      </fieldset>
+      <div>
+        <label for="draft">Mot de passe qui sera enregistré</label>
+        <div class="preview">
+          <output id="draft" class="draft" aria-live="polite"></output>
+          <button type="button" id="reroll" class="icon" aria-label="Générer un autre mot de passe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="meter" aria-hidden="true"><div id="meter-bar"></div></div>
+      <p id="meter-text" class="fine"></p>
+      <p id="gen-msg" class="msg" role="alert"></p>
+      <button class="primary" type="submit">Enregistrer et copier</button>
+    </form>
+
+    <section class="list" aria-labelledby="list-title">
+      <div class="list-head">
+        <h2 id="list-title">Mots de passe</h2>
+        <input id="search" type="search" placeholder="Chercher un titre" aria-label="Chercher un titre" hidden>
+      </div>
+      <ul id="items"></ul>
+      <p id="empty" class="empty">Aucun mot de passe pour l’instant. Donnez un titre ci-dessus, puis touchez Enregistrer.</p>
+    </section>
+
+    <footer>
+      <div class="tools">
+        <button id="export" class="ghost" type="button">Exporter une sauvegarde</button>
+        <button id="import" class="ghost" type="button">Importer une sauvegarde</button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+      </div>
+      <form id="import-pw" class="import-pw" novalidate hidden>
+        <label for="import-code">Cette sauvegarde a un autre code principal. Tapez-le :</label>
+        <div class="row">
+          <input id="import-code" type="password" autocomplete="off">
+          <button class="ghost" type="submit">Importer</button>
+          <button class="ghost" type="button" id="import-cancel">Annuler</button>
+        </div>
+        <p id="import-msg" class="msg" role="alert"></p>
+      </form>
+      <p class="fine">Touchez un mot de passe pour le copier. Tout reste sur cet appareil, chiffré avec votre code principal (AES-256) : rien n’est envoyé sur Internet. Le coffre se verrouille après 5 minutes sans activité. Effacer les données du navigateur efface aussi le coffre : exportez une sauvegarde de temps en temps.</p>
+    </footer>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+const STORE = 'coffre-mdp-v1', ITER = 600000, IDLE = 5 * 60 * 1000;
+const SETS = { lower: 'abcdefghijklmnopqrstuvwxyz', upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', digits: '0123456789', symbols: '!#$%&*+-=?@^_~' };
+const enc = new TextEncoder(), dec = new TextDecoder();
+const ICON = {
+  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7c1.7 0 3.2-.5 4.5-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+};
+
+let key = null, salt = null, iter = ITER, items = [], draft = '', lastAct = Date.now(), busy = false, pending = null;
+const shown = new Set();
+let armed = null, armTimer = 0, toastTimer = 0;
+
+/* ---------- outils ---------- */
+const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const uid = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('');
+const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const day = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+function toast(text) {
+  const t = $('toast'); t.textContent = text; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2600);
+}
+
+/* ---------- stockage chiffré ---------- */
+function readVault() {
+  try { const raw = localStorage.getItem(STORE); return raw ? JSON.parse(raw) : null; } catch (e) { return undefined; }
+}
+const validVault = (v) => v && v.v === 1 && typeof v.salt === 'string' && typeof v.iv === 'string' && typeof v.ct === 'string' && Number.isInteger(v.iter) && v.iter >= 100000 && v.iter <= 10000000;
+async function deriveKey(code, saltBytes, rounds) {
+  const base = await crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: saltBytes, iterations: rounds, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function seal(list) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, enc.encode(JSON.stringify({ items: list })));
+  return { v: 1, kdf: 'PBKDF2-SHA256', iter: iter, salt: b64(salt), iv: b64(iv), ct: b64(new Uint8Array(ct)) };
+}
+const okItem = (x) => x && typeof x.id === 'string' && typeof x.title === 'string' && typeof x.pw === 'string' && x.pw.length > 0 && typeof x.at === 'number';
+async function unseal(v, k) {
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(v.iv) }, k, unb64(v.ct));
+  const data = JSON.parse(dec.decode(pt));
+  if (!data || !Array.isArray(data.items)) throw new Error('forme');
+  return data.items.filter(okItem);
+}
+async function persist() {
+  try { localStorage.setItem(STORE, JSON.stringify(await seal(items))); return true; }
+  catch (e) { toast('Impossible d’enregistrer dans ce navigateur.'); return false; }
+}
+
+/* ---------- générateur ---------- */
+function randInt(n) {   // sans biais : on rejette la fin de plage qui ne se divise pas par n
+  const limit = Math.floor(0x100000000 / n) * n, a = new Uint32Array(1);
+  do crypto.getRandomValues(a); while (a[0] >= limit);
+  return a[0] % n;
+}
+function kinds() { return Object.keys(SETS).filter((k) => $('k-' + k).checked); }
+function length() { const n = parseInt($('len').value, 10); return Math.min(128, Math.max(4, Number.isFinite(n) ? n : 16)); }
+function makePassword(n, use) {
+  const pools = use.map((k) => SETS[k]), all = pools.join('');
+  const out = pools.map((p) => p[randInt(p.length)]);   // au moins 1 de chaque sorte choisie
+  while (out.length < n) out.push(all[randInt(all.length)]);
+  for (let i = out.length - 1; i > 0; i--) { const j = randInt(i + 1); const t = out[i]; out[i] = out[j]; out[j] = t; }
+  return out.join('');
+}
+function fresh() {
+  const use = kinds(), n = length();
+  draft = makePassword(n, use);
+  $('draft').textContent = draft;
+  const pool = use.reduce((s, k) => s + SETS[k].length, 0), bits = n * Math.log2(pool);
+  const [word, color] = bits < 45 ? ['faible', 'var(--bad)'] : bits < 70 ? ['moyenne', 'var(--mid)'] : bits < 95 ? ['forte', 'var(--good)'] : ['très forte', 'var(--good)'];
+  const bar = $('meter-bar'); bar.style.width = Math.min(100, Math.round((bits / 128) * 100)) + '%'; bar.style.background = color;
+  $('meter-text').textContent = 'Solidité ' + word + ' · ' + n + ' caractères';
+}
+
+/* ---------- copier ---------- */
+async function copy(text) {
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch (e) { /* on essaie autrement */ }
+  const t = document.createElement('textarea');
+  t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+  document.body.appendChild(t); t.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  t.remove();
+  return ok;
+}
+
+/* ---------- liste ---------- */
+function render() {
+  const q = fold($('search').value.trim()), list = $('items');
+  const seen = q ? items.filter((it) => fold(it.title).includes(q)) : items;
+  list.replaceChildren(...seen.map(row));
+  $('count').textContent = items.length ? items.length + (items.length > 1 ? ' enregistrés' : ' enregistré') : '';
+  $('search').hidden = items.length < 6 && !q;
+  $('empty').hidden = seen.length > 0;
+  $('empty').textContent = items.length ? 'Aucun titre ne contient « ' + $('search').value.trim() + ' ».' : 'Aucun mot de passe pour l’instant. Donnez un titre ci-dessus, puis touchez Enregistrer.';
+  $('export').disabled = !items.length;
+}
+function row(it) {
+  const li = el('li', 'item'), open = shown.has(it.id);
+  const main = el('button', 'item-main'); main.type = 'button';
+  main.setAttribute('aria-label', 'Copier le mot de passe : ' + (it.title || 'sans titre'));
+  const meta = el('span', 'item-meta', it.pw.length + ' caractères · ' + day.format(new Date(it.at)));
+  main.append(el('span', 'item-title', it.title || 'Sans titre'), el('span', 'item-pw', open ? it.pw : '•'.repeat(Math.min(it.pw.length, 16))), meta);
+  main.addEventListener('click', async () => {
+    if (await copy(it.pw)) {
+      meta.textContent = 'Copié, prêt à coller'; meta.classList.add('done');
+      toast('Copié : ' + (it.title || 'sans titre'));
+      setTimeout(() => { meta.textContent = it.pw.length + ' caractères · ' + day.format(new Date(it.at)); meta.classList.remove('done'); }, 2200);
+    } else toast('La copie a échoué : affichez-le avec l’œil et copiez-le à la main.');
+  });
+  const eye = el('button', 'icon'); eye.type = 'button'; eye.innerHTML = open ? ICON.eyeOff : ICON.eye;
+  eye.setAttribute('aria-label', (open ? 'Masquer' : 'Afficher') + ' le mot de passe : ' + (it.title || 'sans titre'));
+  eye.addEventListener('click', () => { open ? shown.delete(it.id) : shown.add(it.id); render(); });
+  const del = el('button', armed === it.id ? 'icon confirm' : 'icon'); del.type = 'button';
+  if (armed === it.id) { del.textContent = 'Supprimer ?'; del.setAttribute('aria-label', 'Confirmer la suppression : ' + (it.title || 'sans titre')); }
+  else { del.innerHTML = ICON.trash; del.setAttribute('aria-label', 'Supprimer : ' + (it.title || 'sans titre')); }
+  del.addEventListener('click', async () => {
+    clearTimeout(armTimer);
+    if (armed !== it.id) { armed = it.id; render(); armTimer = setTimeout(() => { armed = null; render(); }, 4000); return; }
+    armed = null;
+    items = items.filter((x) => x.id !== it.id); shown.delete(it.id);
+    render();
+    if (await persist()) toast('Supprimé : ' + (it.title || 'sans titre'));
+  });
+  li.append(main, eye, del);
+  return li;
+}
+
+/* ---------- verrou ---------- */
+function showLock(note) {
+  key = null; salt = null; items = []; draft = ''; shown.clear(); armed = null; pending = null;
+  $('items').replaceChildren(); $('draft').textContent = ''; $('title').value = ''; $('search').value = ''; $('import-pw').hidden = true;
+  const stored = readVault(), blocked = stored === undefined, create = !validVault(stored);
+  $('app').hidden = true; $('lock').hidden = false;
+  $('pw2-wrap').hidden = !create;
+  $('pw1').autocomplete = create ? 'new-password' : 'current-password';
+  $('pw1-label').textContent = create ? 'Choisissez un code principal (8 caractères ou plus)' : 'Code principal';
+  $('lock-btn').textContent = create ? 'Créer le coffre' : 'Ouvrir le coffre';
+  $('lock-lead').textContent = create ? 'Vos mots de passe seront chiffrés avec ce code, sur cet appareil. Sans lui, personne ne peut les lire.' : 'Tapez votre code principal pour ouvrir le coffre.';
+  $('lock-fine').textContent = create ? 'Retenez-le bien : s’il est oublié, les mots de passe ne peuvent pas être récupérés.' : '';
+  $('lock-msg').textContent = blocked ? 'Ce navigateur bloque l’enregistrement (navigation privée ?) : le coffre serait perdu à la fermeture.'
+    : stored && create ? 'Le coffre enregistré ici est illisible. En créer un nouveau le remplacera.' : (note || '');
+  setTimeout(() => $('pw1').focus(), 0);
+}
+function setBusy(on, text) {
+  busy = on; $('lock-btn').disabled = on;
+  if (text) $('lock-btn').textContent = text;
+}
+$('lock-form').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  if (busy) return;
+  const code = $('pw1').value, stored = readVault(), label = $('lock-btn').textContent;
+  $('lock-msg').textContent = '';
+  if (!validVault(stored)) {
+    if (code.length < 8) { $('lock-msg').textContent = 'Le code doit avoir au moins 8 caractères.'; return; }
+    if (code !== $('pw2').value) { $('lock-msg').textContent = 'Les deux codes ne sont pas les mêmes.'; return; }
+    setBusy(true, 'Création…');
+    try {
+      salt = crypto.getRandomValues(new Uint8Array(16)); iter = ITER;
+      key = await deriveKey(code, salt, iter); items = [];
+      localStorage.setItem(STORE, JSON.stringify(await seal(items)));
+    } catch (e) { key = null; setBusy(false, label); $('lock-msg').textContent = 'Impossible de créer le coffre dans ce navigateur.'; return; }
+  } else {
+    setBusy(true, 'Ouverture…');
+    try {
+      const s = unb64(stored.salt), k = await deriveKey(code, s, stored.iter);
+      items = await unseal(stored, k); key = k; salt = s; iter = stored.iter;
+    } catch (e) { setBusy(false, label); $('lock-msg').textContent = 'Code incorrect.'; $('pw1').select(); return; }
+  }
+  $('pw1').value = ''; $('pw2').value = '';
+  setBusy(false, label);
+  lastAct = Date.now();
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { /* facultatif */ }
+  $('lock').hidden = true; $('app').hidden = false;
+  fresh(); render(); $('title').focus();
+});
+$('lock-now').addEventListener('click', () => showLock('Coffre verrouillé.'));
+['pointerdown', 'keydown', 'input'].forEach((t) => document.addEventListener(t, () => { lastAct = Date.now(); }, { passive: true }));
+function idleCheck() { if (key && Date.now() - lastAct > IDLE) showLock('Coffre verrouillé après 5 minutes sans activité.'); }
+setInterval(idleCheck, 10000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) idleCheck(); });
+// Un autre onglet a changé le coffre : on relit la même version
+window.addEventListener('storage', async (e) => {
+  if (e.key !== STORE || !key) return;
+  try { items = await unseal(JSON.parse(e.newValue), key); render(); } catch (err) { showLock('Le coffre a changé dans un autre onglet : rouvrez-le.'); }
+});
+
+/* ---------- créer ---------- */
+$('gen').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const title = $('title').value.trim();
+  $('gen-msg').textContent = '';
+  if (!title) { $('gen-msg').textContent = 'Donnez un titre, par exemple le nom du site.'; $('title').focus(); return; }
+  const it = { id: uid(), title: title, pw: draft, at: Date.now() };
+  items = [it].concat(items);
+  if (!(await persist())) { items = items.filter((x) => x.id !== it.id); return; }
+  const copied = await copy(it.pw);
+  toast(copied ? 'Enregistré et copié : ' + title : 'Enregistré : ' + title);
+  $('title').value = ''; $('search').value = '';
+  fresh(); render(); $('title').focus();
+});
+$('reroll').addEventListener('click', fresh);
+// Un nouveau mot de passe seulement si la longueur change vraiment (pas en quittant le champ)
+$('len').addEventListener('input', () => { if ($('len').value !== '' && length() !== draft.length) fresh(); });
+$('len').addEventListener('change', () => { $('len').value = length(); if (length() !== draft.length) fresh(); });
+$('len-minus').addEventListener('click', () => { $('len').value = Math.max(4, length() - 1); fresh(); });
+$('len-plus').addEventListener('click', () => { $('len').value = Math.min(128, length() + 1); fresh(); });
+Object.keys(SETS).forEach((k) => $('k-' + k).addEventListener('change', (e) => {
+  if (!kinds().length) { e.target.checked = true; $('gen-msg').textContent = 'Gardez au moins une sorte de caractères.'; return; }
+  $('gen-msg').textContent = ''; fresh();
+}));
+$('search').addEventListener('input', render);
+
+/* ---------- sauvegarde ---------- */
+$('export').addEventListener('click', () => {
+  const raw = (() => { try { return localStorage.getItem(STORE); } catch (e) { return null; } })();
+  if (!raw) return;
+  const d = new Date(), stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([raw], { type: 'application/json' }));
+  a.download = 'coffre-mots-de-passe-' + stamp + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('Sauvegarde exportée : elle reste chiffrée par votre code.');
+});
+$('import').addEventListener('click', () => $('import-file').click());
+async function merge(list) {
+  const have = new Set(items.map((x) => x.id)), add = list.filter((x) => !have.has(x.id));
+  if (!add.length) { toast('Rien de nouveau dans cette sauvegarde.'); return; }
+  items = items.concat(add).sort((a, b) => b.at - a.at);
+  if (await persist()) { render(); toast(add.length + (add.length > 1 ? ' mots de passe importés' : ' mot de passe importé')); }
+}
+$('import-file').addEventListener('change', async () => {
+  const file = $('import-file').files[0]; $('import-file').value = '';
+  if (!file) return;
+  let v = null;
+  try { v = JSON.parse(await file.text()); } catch (e) { v = null; }
+  if (!validVault(v)) { toast('Ce fichier n’est pas une sauvegarde du coffre.'); return; }
+  if (v.salt === b64(salt)) {
+    try { await merge(await unseal(v, key)); return; } catch (e) { /* autre code : on le demande */ }
+  }
+  pending = v; $('import-pw').hidden = false; $('import-msg').textContent = ''; $('import-code').value = ''; $('import-code').focus();
+});
+$('import-pw').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  if (!pending) return;
+  try {
+    const list = await unseal(pending, await deriveKey($('import-code').value, unb64(pending.salt), pending.iter));
+    pending = null; $('import-pw').hidden = true; $('import-code').value = '';
+    await merge(list);
+  } catch (e) { $('import-msg').textContent = 'Code incorrect pour cette sauvegarde.'; }
+});
+$('import-cancel').addEventListener('click', () => { pending = null; $('import-pw').hidden = true; $('import-code').value = ''; });
+
+/* ---------- départ ---------- */
+if (!window.crypto || !crypto.subtle) {
+  $('lock').hidden = false; $('lock-form').hidden = true;
+  $('lock-lead').textContent = 'Ce navigateur ne sait pas chiffrer ici. Ouvrez ce fichier dans Chrome, Edge, Firefox ou Safari, directement depuis l’appareil.';
+} else showLock();
+})();
+</script>
+</body>
+</html>
