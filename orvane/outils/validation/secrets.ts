@@ -5,6 +5,7 @@ import type { Obtention } from './obtention';
 
 export function verifierSecrets(x: Contexte, o: Obtention): void {
   const { c, r } = x, parCarte = new Map<string, string>(), titres = new Map<string, string>();
+  for (const e of c.curiosites.values()) if (e.sain && x.dessins.size && !x.dessins.has(e.id)) r.faute('dessin', champ(e.lieu, 'id'), `aucune image « ${e.id} »`, 'Compose-la dans outils/art/composes/_curiosites.py, puis plan_atlas.py et atlas.py.');
   for (const e of c.secrets.values()) if (e.sain) {
     const s = e.def, l = e.lieu, g = s.geste, k = ref(x, c.cartes, s.carte, champ(l, 'carte'), 'la carte'), f = fourchetteDeZone(c, s.zone);
     if (k && k.zoneId !== s.zone) r.faute('carte', champ(l, 'carte'), `« ${s.carte} » n'est pas une carte de « ${s.zone} »`, 'Un secret se cache dans son pays.');

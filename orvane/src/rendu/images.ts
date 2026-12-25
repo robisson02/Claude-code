@@ -70,7 +70,7 @@ const Image_ = globalThis.Image as unknown as new () => HTMLImageElement;
 export async function chargerAtlas(scene: Scene, noms: readonly string[]): Promise<void> {
   await Promise.all(noms.filter(atlasExiste).map(async nom => {
     const cle = `atlas:${nom}`, neuf = !scene.textures.exists(cle);
-    if (/^[cd]-/.test(nom)) noter(cle);
+    if (/^([cd]|curiosites)-/.test(nom)) noter(cle);
     if (!await chargerImage(scene, cle, `atlas/${nom}.webp`) || !neuf) return;
     const t = scene.textures.get(cle);
     for (const [n, p] of Object.entries(ATLAS[nom]!.i)) if (!t.has(n)) t.add(n, 0, p[0], p[1], p[2], p[3]);

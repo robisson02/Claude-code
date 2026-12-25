@@ -370,6 +370,9 @@ l'**indice**, on trouve le **geste**. Un secret trouvé l'est pour toujours ; le
 L'indice doit suffire à un joueur attentif. Le signe garde sa place : elle est choisie toute seule, bien en vue, loin des habitants et des sorties. Un secret doit pouvoir se
 trouver encore une fois l'histoire finie. Une condition s'écrit comme partout ailleurs (§ 6).
 
+**Les curiosités** (`donnees/communs/curiosites.json`) ne s'écrivent pas pays par pays : `src/monde/curiosites.ts` les sème partout, toujours au même endroit.
+Les noms des décors du casting se lisent aussi dans le jeu (appui long) et servent d'indices aux chasses : un vrai nom, avec sa majuscule, pas une description.
+
 ## 7 ter. Les métiers
 
 Chaque classe a son maître à Grand-Étal. Il donne cinq quêtes, deux panoplies et un outil, **réservés à sa classe**. Un métier s'écrit dans un seul fichier,

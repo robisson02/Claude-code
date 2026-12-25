@@ -10,6 +10,10 @@ const PLAN = plan as unknown as Record<string, { l: number; h: number; i: Record
 const ou = new Map<string, string>();
 for (const [atlas, a] of Object.entries(PLAN)) for (const n of Object.keys(a.i)) if (/^[isupho]:/.test(n) || /^(c-|commis)/.test(atlas)) ou.set(n, atlas);
 
+/** Les décors, qui ne servent au HTML que de loin en loin. */
+const ouDecors = new Map<string, string>();
+for (const [atlas, a] of Object.entries(PLAN)) if (/^(d-|curiosites|communs$|recoltes$)/.test(atlas)) for (const n of Object.keys(a.i)) ouDecors.set(n, atlas);
+
 const RACINE = './ressources/atlas/';
 const feuilles = new Map<string, Promise<HTMLImageElement | null>>();
 /** L'image d'un atlas, pour le HTML (chargée une fois). */
@@ -50,7 +54,7 @@ const RESERVE_MAX = 260;
 async function peinte(nom: string, c1: Couleur | null, c2: Couleur | null): Promise<HTMLCanvasElement | null> {
   const cle = `${nom}|${c1}|${c2}`, deja = reserve.get(cle);
   if (deja) { reserve.delete(cle); reserve.set(cle, deja); return deja; }
-  const atlas = ou.get(nom), img = atlas ? await feuille(atlas) : null;
+  const atlas = ou.get(nom) ?? ouDecors.get(nom), img = atlas ? await feuille(atlas) : null;
   if (!atlas || !img) return null;
   const encore = reserve.get(cle);
   if (encore) return encore;
@@ -65,6 +69,21 @@ async function peinte(nom: string, c1: Couleur | null, c2: Couleur | null): Prom
   }
   reserve.set(cle, c);
   if (reserve.size > RESERVE_MAX) reserve.delete(reserve.keys().next().value!);
+  return c;
+}
+
+/**
+ * Un décor du monde : « curio-poireau », « pommier »… `silhouette` : on ne l'a encore jamais vu.
+ * Les planches des pays pèsent lourd : on garde la découpe, et on lâche la planche.
+ */
+export function iconeDecor(id: string, taille = 64, o: OptionsIcone & { silhouette?: boolean } = {}): HTMLCanvasElement {
+  const c = toile(taille, o.classe), atlas = ouDecors.get(id);
+  void peinte(id, null, null).then(i => {
+    if (atlas) setTimeout(() => feuilles.delete(atlas), 3000);
+    if (!i) { manquante(c); return; }
+    centrer(c, i, 0, 0, i.width, i.height, o.miroir);
+    if (o.silhouette) { const g = c.getContext('2d')!; g.globalCompositeOperation = 'source-in'; g.fillStyle = '#5C4A33'; g.fillRect(0, 0, c.width, c.height); }
+  });
   return c;
 }
 

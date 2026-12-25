@@ -47,6 +47,11 @@ seul : `python3 outils/art/composes/_recoltes.py [id…] [--vue planche.png]`. E
 chose pousse. 176 pixels de haut, 236 pour les arbres (`ARBRES` dans `plan_atlas.py`). Une récolte sans image ne se verrait pas et ne se cueillerait
 pas : `tests/monde/contenu-reel.test.ts` vérifie que tout ce que le monde montre a son dessin.
 
+**Les curiosités.** Les quarante expressions prises au pied de la lettre (`donnees/communs/curiosites.json`) sont dans `_curiosites.py`, qui se lance
+aussi tout seul. Une curiosité porte le même identifiant partout : l'entrée des données, l'image, le décor sur la carte (`curio-poireau`). Sa hauteur, en
+cases, est dans les données ; elle ne dépasse jamais une case et quart de large. Les planches `curiosites-1` à `curiosites-5` en portent huit chacune :
+une carte ne charge que celles des siennes. Pour en ajouter une : la recette, l'entrée, puis `plan_atlas.py` et `atlas.py` pour la planche touchée.
+
 `sculpter.py` fait ce que la composition ne sait pas faire (une saucière, une théière) : des volumes décrits par leur distance, éclairés
 comme le reste. `betes.py` tire les bêtes de l'Éleveur de bêtes déjà peintes, à d'autres couleurs.
 

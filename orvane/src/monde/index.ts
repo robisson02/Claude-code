@@ -3,6 +3,7 @@ import type { CarteJouable, ModuleMonde } from '../types/api';
 import { horloge } from '../noyau/horloge';
 import { contenuCourant } from '../donnees';
 import { caseLibre, chemin } from './chemins';
+import { curiositesDe, semerCuriosites } from './curiosites';
 import { generer } from './generateur';
 import { contexteDe, graphe, noeud, poussesDe } from './graphe';
 import { passagesDe, prixVoyage } from './passages';
@@ -18,7 +19,7 @@ const cartes = new Map<string, CarteJouable>();
 function carte(id: string): CarteJouable {
   if (contenuCourant() !== pour) { cartes.clear(); pour = contenuCourant(); }
   let c = cartes.get(id);
-  if (!c) cartes.set(id, (c = generer(contexteDe(id))));
+  if (!c) cartes.set(id, (c = semerCuriosites(generer(contexteDe(id)), curiositesDe(id))));
   return c;
 }
 

@@ -1,9 +1,10 @@
 // Les petites fenêtres qui attendent une réponse : confirmer, choisir. Elles passent au-dessus de tout.
 import { son } from '../../audio';
 import type { OptionChoix } from '../../types/api';
+import type { CuriositeDef } from '../../types/contenu';
 import { h, type Enfant } from '../dom';
 import { bouton, fr, ligne } from '../composants';
-import { iconeUi } from '../../rendu/icones';
+import { iconeDecor, iconeUi } from '../../rendu/icones';
 import { retenirAnnonces } from './annonces';
 import { couche, fenetre } from './couches';
 
@@ -75,6 +76,12 @@ export async function confirmer(texte: string, o: { titre?: string; oui?: string
 export async function annoncerBoite(titre: string, corps: Enfant, ok = 'D’accord'): Promise<void> {
   await ouvrir(titre, 'dialog', repondre => ({ corps, pied: bouton(ok, { genre: 'principal', clic: () => repondre('ok'), cle: 'defaut' }) }));
 }
+
+/** Une curiosité, de près. `n` : on vient de la trouver, voici où en est la collection. */
+export const montrerCuriosite = (def: CuriositeDef, n?: { vues: number; total: number }): Promise<void> => annoncerBoite(def.nom, [
+  h('div.boite__image', null, iconeDecor(def.id, 176)), h('p.boite__texte', null, fr(def.texte)),
+  n ? h('p.boite__compte', null, fr(`Curiosité ${n.vues} sur ${n.total}${n.vues === n.total ? ' : tu les as toutes trouvées !' : ''}`)) : null
+], n ? 'Bien vu !' : 'Fermer');
 
 /** `annuler: null` : pas de porte de sortie, il faut prendre une des réponses. */
 export function choisir(titre: string, options: OptionChoix[], o: { texte?: string; annuler?: string | null } = {}): Promise<string | null> {

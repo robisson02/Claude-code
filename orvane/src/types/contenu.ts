@@ -652,6 +652,15 @@ export type GesteSecret =
   | { type: 'repondre'; questions: { texte: string; bonne: string; autres: string[] }[] };
 
 /** Une trouvaille cachée sur une carte : un signe attire l'œil, un geste le perce, un trésor attend. */
+/** Une expression gourmande prise au pied de la lettre, semée sur les cartes de tous les pays (src/monde/curiosites.ts) : on la touche, elle dit son mot. Sert d'indice aux chasses aux Tresses d'or. */
+export interface CuriositeDef {
+  /** Aussi le nom de son image : « curio-poireau ». */
+  id: string;
+  nom: string;
+  texte: string;
+  /** En cases. */
+  hauteur: number;
+}
 export interface SecretDef {
   id: string;
   /** Lu au carnet une fois trouvé. */

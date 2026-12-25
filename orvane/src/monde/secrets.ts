@@ -31,6 +31,15 @@ const cle = (x: number, y: number): number => y * 64 + x;
 export const ecart = (p: Pick<PoseSecret, 'case' | 'emprise'>, [x, y]: Case): number =>
   Math.max(0, x - p.case[0], p.case[0] - p.emprise[0] + 1 - x) + Math.max(0, y - p.case[1], p.case[1] - p.emprise[1] + 1 - y);
 
+/** Les cases tout autour d'un décor, celles de devant d'abord. */
+export function autourDe({ case: [x, y], emprise: [l, h] }: Pick<PoseSecret, 'case' | 'emprise'>): Case[] {
+  const tour: Case[] = [];
+  for (let i = 0; i < l; i++) tour.push([x - i, y + 1], [x - i, y - h]);
+  for (let j = 0; j < h; j++) tour.push([x + 1, y - j], [x - l, y - j]);
+  return tour;
+}
+/** Vérifie d'une case qu'on peut y marcher depuis le départ de la carte. */
+export function aPied(c: CarteJouable): (q: Case) => boolean { const sol = parcourir(c); return ([x, y]) => sol.has(cle(x, y)); }
 /** Les cases où l'on peut marcher depuis le départ de la carte. */
 function parcourir(c: CarteJouable, sauf: (x: number, y: number) => boolean = () => false): Set<number> {
   const vues = new Set<number>([cle(...c.depart)]), file: Case[] = [c.depart];
@@ -46,12 +55,7 @@ export function placerSecrets(c: CarteJouable, defs: readonly SecretDef[]): Pose
   const poses: PoseSecret[] = [], vus = poserDecors(c), sol = parcourir(c), libre = (x: number, y: number): boolean => sol.has(cle(x, y));
   const pris: Case[] = [...c.pnj.map(p => p.case), ...c.recoltes.flatMap(r => [r.case, ...(r.eau ? [r.eau] : [])]), ...c.passages.flatMap(p => [p.case, p.acces]), c.depart];
   const bords = c.sorties.flatMap(s => s.cases), loin = (l: readonly Case[], x: number, y: number, d: number): boolean => l.every(([a, b]) => Math.abs(a - x) + Math.abs(b - y) >= d);
-  const acces = (p: Pick<PoseSecret, 'case' | 'emprise'>): Case[] => {
-    const [x, y] = p.case, [l, h] = p.emprise, tour: Case[] = [];
-    for (let i = 0; i < l; i++) tour.push([x - i, y + 1], [x - i, y - h]);
-    for (let j = 0; j < h; j++) tour.push([x + 1, y - j], [x - l, y - j]);
-    return tour.filter(q => libre(...q));
-  };
+  const acces = (p: Pick<PoseSecret, 'case' | 'emprise'>): Case[] => autourDe(p).filter(q => libre(...q));
   /** Le tour complet se fait à pied, collé au signe. */
   const seTourne = ([x, y]: Case, [l, h]: [number, number]): boolean => {
     for (let i = -l; i <= 1; i++) for (let j = -h; j <= 1; j++) if ((i === -l || i === 1 || j === -h || j === 1) && !libre(x + i, y + j)) return false;

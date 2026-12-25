@@ -37,11 +37,12 @@ export const D = {
   boutique: (id: string) => chercher(contenu.boutiques, id, 'boutique'),
   succes: (id: string) => chercher(contenu.succes, id, 'succès'),
   secret: (id: string) => chercher(contenu.secrets, id, 'secret'),
+  curiosite: (id: string) => chercher(contenu.curiosites, id, 'curiosité'),
   sort: (id: string) => chercher(contenu.sorts, id, 'sort'),
   classe: (id: ClasseId) => { const k = contenu.classes.get(id); if (!k) throw new Error(`Contenu : classe « ${id} » introuvable`); return k; },
   grimoire: (id: ClasseId) => contenu.grimoire[id] ?? [],
-  existe: (quoi: 'monstre' | 'objet' | 'zone' | 'carte' | 'pnj' | 'quete' | 'recette' | 'panoplie' | 'boss' | 'donjon', id: string) =>
-    ({ monstre: contenu.monstres, objet: contenu.objets, zone: contenu.zones, carte: contenu.cartes, pnj: contenu.pnj, quete: contenu.quetes, recette: contenu.recettes, panoplie: contenu.panoplies, boss: contenu.boss, donjon: contenu.donjons } as Record<string, Map<string, unknown>>)[quoi]!.has(id),
+  existe: (quoi: 'monstre' | 'objet' | 'zone' | 'carte' | 'pnj' | 'quete' | 'recette' | 'panoplie' | 'boss' | 'donjon' | 'curiosite', id: string) =>
+    ({ monstre: contenu.monstres, objet: contenu.objets, zone: contenu.zones, carte: contenu.cartes, pnj: contenu.pnj, quete: contenu.quetes, recette: contenu.recettes, panoplie: contenu.panoplies, curiosite: contenu.curiosites, boss: contenu.boss, donjon: contenu.donjons } as Record<string, Map<string, unknown>>)[quoi]!.has(id),
   get courbes() { return contenu.courbes; },
   get calendrier() { return contenu.calendrier; },
   tout: {
@@ -60,6 +61,7 @@ export const D = {
     get boutiques() { return [...contenu.boutiques.values()]; },
     get succes() { return [...contenu.succes.values()]; },
     get secrets() { return [...contenu.secrets.values()]; },
+    get curiosites() { return [...contenu.curiosites.values()]; },
     get classes() { return [...contenu.classes.values()]; },
     get problemes() { return contenu.problemes; }
   }

@@ -114,6 +114,10 @@ def zones():
     plan.update(compagnons(castings))
     # Les récoltes communes à plusieurs pays, et ce qui reste de toute récolte une fois cueillie (composes/_recoltes.py)
     plan["recoltes"] = {"max": 2048, "qualite": 86, "images": [{"nom": r["dessin"], "source": f"composes/{r['dessin']}", "haut": haut_recolte(r["dessin"], 176)} for r in json.load(open(os.path.join(RACINE, "donnees", "communs", "recoltes.json"), encoding="utf-8"))] + [{"nom": f"reste-{m}", "source": f"composes/reste-{m}", "haut": 100} for m in ("moissonneur", "cueilleur", "pecheur", "saunier", "bucheron")]}
+    # Les curiosités semées dans tous les pays (composes/_curiosites.py), huit par planche : une carte n'en charge que deux
+    curio = json.load(open(os.path.join(RACINE, "donnees", "communs", "curiosites.json"), encoding="utf-8"))
+    for i in range(0, len(curio), 8):
+        plan[f"curiosites-{i // 8 + 1}"] = {"max": 2048, "qualite": 85, "images": [{"nom": k["id"], "source": f"composes/{k['id']}", "haut": haut_curiosite(k)} for k in curio[i:i + 8]]}
     plan["communs"] = {"max": 2048, "images": [{"nom": i, "source": f"decors/{i}", "haut": HAUTS.get(i) or FIXES_COMMUNS[i]} for i in sorted(D - dec_vus) if i in FIXES_COMMUNS or HAUTS.get(i)]}
     return plan
 
@@ -131,6 +135,12 @@ def haut_commun(n): return HAUTS.get(n) or FIXES_COMMUNS[n]
 # Un arbre où l'on récolte arrive au menton d'un artisan ; le reste, à la taille
 ARBRES = {"arbre-a-fagots", "chene-a-rouleaux", "chene-liege", "cannelier", "vanillier", "chene-alimentaire", "palettuvier", "petit-bouleau", "peut-hetre", "vanillier-nu-pieds", "vanillier-sous-le-vent", "buis-cotte", "cep-pas-moi", "saule-dat",
           "mat-tiere-premiere", "cerisier-porte-guigne", "dattier-du-jour", "prunier-verbal", "carambolier-filant", "badianier-du-campeur", "ne-m-houbliez-pas"}
+
+
+def haut_curiosite(k):
+    """Une curiosité tient sur une case : jamais plus large qu'une case et quart."""
+    from PIL import Image
+    f = os.path.join(IMAGES, "composes", k["id"] + ".png"); l, h = Image.open(f).size if os.path.exists(f) else (1, 1); return round(min(k["hauteur"] * CASE, 1.28 * CASE * h / l))
 
 
 def haut_recolte(n, haut): return 236 if n in ARBRES else min(haut, 176)

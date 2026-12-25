@@ -63,6 +63,7 @@ export function verifierTextes(x: Contexte): void {
     lire(l, 'nom', s.nom, 'titre'); lire(l, 'indice', s.indice, 'indice'); lire(l, 'encore', s.encore, 'encore'); lire(l, 'trouve', s.trouve, 'trouve'); lire(l, 'recompenses.titre', s.recompenses.titre, 'titre');
     if (s.geste.type === 'repondre') s.geste.questions.forEach((q, i) => { lire(l, `geste.questions[${i}]`, q.texte, 'question'); [q.bonne, ...q.autres].forEach(t => { lire(l, `geste.questions[${i}]`, t, 'reponse'); }); });
   });
+  tous(c.curiosites, (k, l) => { lire(l, 'nom', k.nom, 'nom', true); lire(l, 'texte', k.texte, 'encore'); });
   for (const j of c.calendrier?.jours ?? []) { const l = champ(c.calendrier!.lieu, `jour ${j.jour}`); lire(l, 'fete', j.fete, 'fete'); lire(l, 'texte', j.texte, 'texteObjet'); }
 
   // Le grimoire garde ses textes d'origine (l'écran met les espaces) : on n'y cherche que les mots interdits.

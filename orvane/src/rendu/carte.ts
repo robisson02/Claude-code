@@ -18,7 +18,7 @@ import { aFlot } from '../monde/chemins';
 export type Qualite = 'haute' | 'normale' | 'basse';
 export interface OptionsVue { qualite: Qualite; /** Pixels d'écran par pixel de page. */ densite: number }
 
-interface DecorVu { pose: DecorPose; image: Phaser.GameObjects.Image; haut: boolean; alpha: number; vise: number; souple: number; gene: boolean; /** Un boss l'a brisé : il n'est plus là jusqu'à la fin du combat. */ casse?: boolean }
+export interface DecorVu { pose: DecorPose; image: Phaser.GameObjects.Image; haut: boolean; alpha: number; vise: number; souple: number; gene: boolean; /** Un boss l'a brisé : il n'est plus là jusqu'à la fin du combat. */ casse?: boolean }
 interface Flottant { o: Phaser.GameObjects.BitmapText; x: number; y: number; debut: number; duree: number; taille: number; cible: string; pion: Pion | null }
 export interface OptionsFlottant { teinte?: number; corps?: number; duree?: number; retard?: number }
 /** Une chose posée sur la carte (récolte, passage, coffre…), avec son ombre. */

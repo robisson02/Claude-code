@@ -488,6 +488,12 @@
 .secret strong { font: 700 1.04rem/1.2 var(--titre); }
 .secret small { font-size: .9rem; color: var(--encre-2); }
 .secret p { margin-top: 3px; }
+/* La collection des curiosités */
+.curios { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 8px; margin-top: 12px; }
+.curios > li { display: grid; }
+.curio { display: grid; grid-template-rows: auto 1fr; justify-items: center; align-items: center; gap: 4px; min-width: 0; padding: 9px 5px 8px; border: 0; border-radius: 13px; font: 700 .92rem/1.16 var(--titre); color: inherit; text-align: center; background: rgb(255 250 236 / .72); box-shadow: 0 2px 4px rgb(70 35 0 / .18); cursor: pointer; overflow-wrap: anywhere; }
+.curio:disabled { background: rgb(96 62 30 / .1); box-shadow: none; color: var(--encre-2); cursor: default; }
+.curio:disabled .icone { opacity: .3; }
 .secret--trouve { background: radial-gradient(circle at 28px 26px, #FFEFB4, transparent 58%), #F8E2AC; box-shadow: inset 0 0 0 2px #C98F2C, 0 2px 4px rgb(70 35 0 / .2); }
 .titres { display: grid; gap: 6px; }
 .titre-porte { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 54px; padding: 8px 13px; border-radius: 12px; text-align: left; line-height: 1.28; background: rgb(255 250 236 / .7); box-shadow: inset 0 0 0 1.5px rgb(122 84 38 / .36); }

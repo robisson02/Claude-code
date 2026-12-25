@@ -4,7 +4,7 @@
 import type { Bord, Case, ClasseId, Direction, Element } from './commun';
 import type {
   ActionDialogue, BonusSort, BossDef, Brique, CaracObjet, Condition, DialogueDef, DonjonDef, GroupeDef, MetierDef, MetierId,
-  MonstreDef, MoyenVoyage, ObjetDef, ObjectifDef, PassageDef, PnjDef, QueteDef, RecetteDef, RessourceRecolteDef, SecretDef, SortDef, SuccesDef, ZoneDef
+  MonstreDef, MoyenVoyage, ObjetDef, ObjectifDef, PassageDef, PnjDef, QueteDef, RecetteDef, RessourceRecolteDef, SecretDef, SortDef, SuccesDef, ZoneDef, CuriositeDef
 } from './contenu';
 import type {
   Artisan, Compte, Emplacement, EtatGroupe, InstanceObjet
@@ -443,6 +443,8 @@ export interface ModuleUI {
   lire(titre: string, texte: string, bouton?: string): Promise<void>;
   /** Le récit d'un pays : celui de la première fois, ou celui du pays rendu aux siens. */
   pays(zone: string, libre: boolean): Promise<void>;
+  /** Une curiosité, de près : son image, son nom, son mot. `vues` : combien on en a trouvé, en comptant celle-ci. */
+  curiosite(def: CuriositeDef, vues?: { vues: number; total: number }): Promise<void>;
   /** Un secret percé : ce qu'on a trouvé, à lire tranquillement. */
   secret(def: SecretDef, gains: { xp: number; ble: number; objets: InstanceObjet[]; niveaux: number; titre?: string }): Promise<void>;
   /** Bandeau d'arrivée sur une carte (nom, zone, coordonnées). */

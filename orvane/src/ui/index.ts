@@ -18,7 +18,7 @@ export { entete, zoneLibre } from './base/couches';
 export { montrerRepere, suivreRepere } from './hud/boussole';
 import { message } from './base/messages';
 import { annonce, annoncesDites, arrivee } from './base/annonces';
-import { annoncerBoite, boiteOuverte, choisir, confirmer, fermerBoite } from './base/boites';
+import { annoncerBoite, boiteOuverte, choisir, confirmer, fermerBoite, montrerCuriosite } from './base/boites';
 import { fermerBulle } from './base/bulles';
 import { chargement } from './base/chargement';
 import { dialogue, dialogueOuvert, quitterDialogue } from './base/dialogue';
@@ -78,6 +78,7 @@ export const ui: ModuleUI = {
     if (libre) { annoncesDites(['zone']); son.jouer('zone-liberee'); }   // la boîte le dit déjà
     return annoncerBoite(z.nom, [h(`p.boite__sous${libre ? '.boite__sous--libre' : ''}`, null, libre ? 'Zone libérée !' : fr(z.sousTitre)), h('p.boite__texte', null, fr(texte))], libre ? 'Ça fait plaisir !' : 'En route !');
   },
+  curiosite: montrerCuriosite,
   secret: (def, g) => annoncerBoite(def.nom, [
     h('p.boite__texte', null, fr(def.trouve)),
     cadeaux({ xp: g.xp, ble: g.ble, objets: g.objets.map(o => ({ objet: o.ref, n: o.n })), ...(g.titre ? { titre: g.titre } : {}) })

@@ -10,7 +10,7 @@ import { bus } from '../noyau/bus';
 import { jeu } from '../noyau/jeu';
 import { coordonnees, deQui, nombre } from '../noyau/textes';
 import { type ArtisanVu, apparenceArtisan, artisanDePnj, oublierArtisans } from '../rendu/artisan';
-import type { Objet, VueCarte } from '../rendu/carte';
+import type { DecorVu, Objet, VueCarte } from '../rendu/carte';
 import { Compagnon } from '../rendu/compagnon';
 import type { Apparence } from '../rendu/creature';
 import type { SuiteGestes } from '../rendu/gestes';
@@ -26,7 +26,7 @@ import { imageDuCap, motDuCap } from './guide';
 import { Passants } from './passants';
 import type { Plateau, Tenant } from './plateau';
 import { decorNomme } from '../monde/decors';
-import { secretsDe } from '../monde/secrets';
+import { aPied, autourDe, secretsDe } from '../monde/secrets';
 import { preparerSignes, Secrets, type SecretVu } from './secrets';
 import { arriver, partir } from './voyages';
 
@@ -447,14 +447,26 @@ export class Exploration implements Tenant {
     if (x.niveaux) { son.jouer('niveau'); ui.message(`${D.metier(point.ressource.metier).nom} : niveau ${systeme.niveauMetier(jeu.artisan, point.ressource.metier)} !`, 'succes'); }
     this.poserRecoltes(vue, carte);
   }
-  /** Va au plus court contre un signe, puis le touche ; faux si l'on ne peut pas l'atteindre. */
-  private approcher(s: SecretVu): boolean {
+  /** Va au plus court sur l'une de ces cases, puis fait le geste ; faux si l'on ne peut pas l'atteindre. */
+  private contre(acces: readonly Case[], geste: () => void): boolean {
     const { moi, carte } = this;
     if (!moi || !carte || this.occupe) return false;
-    const toucher = () => { if (this.occupe || !this.moi) return; this.occupe = true; void this.secrets.percer(s, this.moi).catch(e => console.error('[exploration] secret', s.pose.def.id, e)).finally(() => { this.occupe = false; this.rafraichir(); }); };
-    if (!moi.enMarche && s.pose.acces.some(c => memes(c, moi.case))) { toucher(); return true; }
-    const de = moi.prochaineCase(), mieux = s.pose.acces.filter(c => !this.obstacle(c)).map(c => ({ c, pas: memes(c, de) ? 0 : monde.chemin(carte, de, c, x => this.obstacle(x))?.length ?? Infinity })).sort((a, b) => a.pas - b.pas)[0];
-    return !!mieux && mieux.pas < Infinity && this.aller(mieux.c, toucher);
+    if (!moi.enMarche && acces.some(c => memes(c, moi.case))) { geste(); return true; }
+    const de = moi.prochaineCase(), mieux = acces.filter(c => !this.obstacle(c)).map(c => ({ c, pas: memes(c, de) ? 0 : monde.chemin(carte, de, c, x => this.obstacle(x))?.length ?? Infinity })).sort((a, b) => a.pas - b.pas)[0];
+    return !!mieux && mieux.pas < Infinity && this.aller(mieux.c, geste);
+  }
+  /** Va contre un signe, puis le touche. */
+  private approcher(s: SecretVu): boolean {
+    return this.contre(s.pose.acces, () => { if (this.occupe || !this.moi) return; this.occupe = true; void this.secrets.percer(s, this.moi).catch(e => console.error('[exploration] secret', s.pose.def.id, e)).finally(() => { this.occupe = false; this.rafraichir(); }); });
+  }
+  /** Va voir une curiosité de près : la première fois elle se présente, ensuite elle redit son mot. */
+  private admirer({ pose }: DecorVu): void {
+    const def = D.curiosite(pose.id), voir = () => {
+      this.moi?.regarderVers(pose.case);
+      const r = systeme.voirCuriosite(jeu.compte, jeu.artisan, def.id);
+      if (r.nouvelle) void ui.curiosite(def, r).then(() => this.rafraichir()); else { son.jouer('page'); ui.message(`${def.nom}. ${def.texte}`, 'info'); }
+    };
+    if (this.carte && !this.contre(autourDe(pose).filter(aPied(this.carte)), voir)) this.refuser();
   }
   private async emprunter(q: PassageVu, four?: string): Promise<void> {
     if (this.occupe || !this.carte) return;
@@ -549,7 +561,7 @@ export class Exploration implements Tenant {
   montrer(c: Case): void { const v = this.vue; if (!v) return; v.camera.suivre(null); const q = v.point(c); v.camera.aller(q.x, q.y); v.calques.poser('montre', [c], 'cible'); setTimeout(() => v.calques.poser('montre', [], 'cible'), 3500); }
 
   // --- Doigts -------------------------------------------------------------------------------------------------------------
-  private viser(px: number, py: number): { habitant?: HabitantVu; groupe?: GroupeVu; recolte?: RecolteVue; passage?: PassageVu; etabli?: EtabliVu; secret?: SecretVu; mascotte?: Pion; passant?: Pion; case: Case | null } {
+  private viser(px: number, py: number): { habitant?: HabitantVu; groupe?: GroupeVu; recolte?: RecolteVue; passage?: PassageVu; etabli?: EtabliVu; secret?: SecretVu; curiosite?: DecorVu; mascotte?: Pion; passant?: Pion; case: Case | null } {
     const v = this.vue!, m = v.camera.versMonde(px, py), marge = 9 / v.camera.zoom, c = v.caseEn(m.x, m.y), flaneur = (q: Pion) => q.id.startsWith('passant:');
     const h = v.pionEn(m.x, m.y, marge, q => q !== this.moi && !this.suiveurs.includes(q) && !flaneur(q));
     if (h?.id.startsWith('pnj:')) return { habitant: this.habitants.get(h.id.slice(4)), case: c };
@@ -563,6 +575,8 @@ export class Exploration implements Tenant {
     if (this.etabli && ((c && memes(c, this.etabli.case)) || dans(this.etabli))) return { etabli: this.etabli, case: c };
     const secret = this.secrets.viser(m, marge, c);
     if (secret) return { secret, case: c };
+    const curiosite = v.decorSous(m.x, m.y, id => D.existe('curiosite', id));
+    if (curiosite) return { curiosite, case: c };
     const mascotte = [this.moi, ...this.suiveurs].find(q => q?.compagnon?.contient(m.x, m.y, 2));
     if (mascotte) return { mascotte, case: c };
     const passant = v.pionEn(m.x, m.y, 2, flaneur);
@@ -579,6 +593,7 @@ export class Exploration implements Tenant {
       if (q.passage) { this.passer(q.passage); return; }
       if (q.etabli) { this.travailler(q.etabli); return; }
       if (q.secret && this.approcher(q.secret)) return;
+      if (q.curiosite) { this.admirer(q.curiosite); return; }
       if (q.mascotte && !this.moi.enMarche) { son.jouer('calin'); q.mascotte.compagnon!.sauter(); return; }
       if (q.passant && !this.moi.enMarche) { const mot = this.passants.saluer(q.passant, this.moi); if (mot) { son.jouer('toucher'); this.moi.regarderVers(q.passant.case); ui.message(`« ${mot} »`, 'info'); return; } }
       let c = q.case;
@@ -608,7 +623,7 @@ export class Exploration implements Tenant {
     pincer: (f, x, y) => this.vue?.camera.pincer(f, x, y),
     survol: p => {
       const v = this.vue; if (!v || !p) { this.p.scene.game.canvas.style.cursor = ''; v?.calques.poser('survol', [], 'viseur'); return; }
-      const q = this.viser(p.x, p.y), sur = !!(q.habitant || q.groupe || q.recolte || q.passage || q.etabli || q.secret || ((q.mascotte || q.passant) && !this.moi?.enMarche));
+      const q = this.viser(p.x, p.y), sur = !!(q.habitant || q.groupe || q.recolte || q.passage || q.etabli || q.secret || q.curiosite || ((q.mascotte || q.passant) && !this.moi?.enMarche));
       this.p.scene.game.canvas.style.cursor = sur ? 'pointer' : '';
       v.pointee = q.case; v.calques.poser('survol', !sur && q.case && v.terrain(q.case) === 'sol' ? [q.case] : [], 'viseur');
     }

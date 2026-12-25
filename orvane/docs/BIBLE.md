@@ -183,6 +183,10 @@ Neuf cartes par zone, chacune avec un nom en jeu de mots et un rôle :
 indice, on devine le geste (toucher, attendre, tourner autour, apporter, revenir par le même côté, répondre). Trouvé une fois, trouvé pour tout
 le compte ; le carnet (Succès › Secrets) garde les indices.
 
+**Quarante curiosités** : des expressions gourmandes prises au pied de la lettre (le Pot aux Roses, l'Épouvan-ail, les Pieds dans le Plat…), une au
+village et deux sur presque toutes les autres cartes. On les touche, elles disent leur mot ; la collection est dans Succès › Curiosités. Aucune ne se
+répète sur quatre cartes en ligne droite : la chasse aux Tresses d'or (partie 10) s'en sert d'indices.
+
 Les bords des cartes mènent aux cartes voisines (la marche, le premier moyen de voyage). Entre deux zones, un bord peut être fermé
 par la nature (mer, falaise, montagne) : il faut alors un passage.
 
@@ -195,6 +199,9 @@ Dans le grand monde :
 - **Barque de crème** sur la Mer de Crème anglaise ; **cloche à plongée** vers les Abyscuits ; **escalier des Patacombes** à Grand-Étal ;
   **tapis roulants** du Massif-Centrale ; **monte-plats** des Purénées ; **toboggan** des Monts d'Or ; **passe-plats** jumeaux ;
   **chariot de la Nationale** ; **sac-à-dos volant** (la mouette) pour revenir au dernier Four depuis n'importe où (objet « Retour au four »).
+
+**Le repère** : sur la carte du monde, « Y aller » plante un repère sur un lieu. La boussole y mène, passages et fours compris, avant la quête suivie ;
+il s'enlève tout seul à l'arrivée.
 
 ### 4.6 Le temps et le ciel
 Une journée de jeu dure 24 minutes. L'heure change la lumière (aube, jour, soir, nuit) et l'ambiance sonore, jamais les règles de combat ;
