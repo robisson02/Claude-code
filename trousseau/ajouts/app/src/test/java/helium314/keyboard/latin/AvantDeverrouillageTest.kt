@@ -10,9 +10,11 @@ import android.os.UserManager
 import android.text.InputType
 import androidx.core.content.edit
 import helium314.keyboard.latin.correcteur.CorrecteurReel
+import helium314.keyboard.latin.database.ClipboardDao
 import helium314.keyboard.latin.database.Database
 import helium314.keyboard.latin.utils.DeviceProtectedUtils
 import helium314.keyboard.latin.utils.prefs
+import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -56,12 +58,24 @@ class AvantDeverrouillageTest {
     private val app = RuntimeEnvironment.getApplication()
     private val stockage = Stockage(app.baseContext)
     private val pannes = CopyOnWriteArrayList<Throwable>()
+    private val avant = Thread.getDefaultUncaughtExceptionHandler()
 
     @Before fun redemarrer() {
         Thread.setDefaultUncaughtExceptionHandler { _, e -> pannes += e } // sur le téléphone, le clavier s'arrêterait
         ReflectionHelpers.setField(ContextWrapper::class.java, app, "mBase", stockage)
         verrouille(true)
+        oublierLesBases()
         app.onCreate()
+    }
+
+    @After fun ranger() {
+        Thread.setDefaultUncaughtExceptionHandler(avant)
+        oublierLesBases()
+    }
+
+    /** Elles restent ouvertes d'un essai à l'autre ; un téléphone qui redémarre n'en a aucune. */
+    private fun oublierLesBases() {
+        for (classe in listOf(Database::class.java, ClipboardDao::class.java)) BancClavier.prive(classe, "instance").set(null, null)
     }
 
     private fun verrouille(oui: Boolean) {
