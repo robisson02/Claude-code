@@ -168,7 +168,19 @@ private val siQuestion: (List<Mot>, Int, Int, Contexte) -> Boolean? = { t, i, _,
     val p = precedent(t, i)
     p == null || p.forme in INTERROGATIFS
 }
-private val siFinProposition: (List<Mot>, Int, Int, Contexte) -> Boolean? = { t, _, j, ctx -> finProposition(t, j, ctx) }
+/** « Merci, à plus ! », « bisous à toute » ; mais « y en a plus », « mon frère a plus ». */
+private val AVANT_A_PLUS = setOf(
+    "ok", "okay", "merci", "bisous", "bisou", "bises", "bise", "salut", "ciao", "tchao", "bye", "allez", "bon", "et", "alors",
+    "journée", "soirée", "nuit", "aprem", "après-midi", "week-end", "weekend", "courage", "route",
+)
+private val siAuRevoir: (List<Mot>, Int, Int, Contexte) -> Boolean? = { t, i, j, ctx ->
+    val p = precedent(t, i)
+    if (p == null || p.forme in AVANT_A_PLUS) finProposition(t, j, ctx) else false
+}
+
+private val siPasApresAvoir: (List<Mot>, Int, Int, Contexte) -> Boolean? = { t, i, _, ctx ->
+    precedent(t, i)?.let { auxiliaire(ctx.lex, it.forme) != "avoir" } ?: true
+}
 
 private val APRES_BIEN_SUR = SUJETS.keys + setOf("que", "qu'", "c'", "ça", "oui", "non", "si", "pas", "mais", "et", "merci", "avec", "pour")
 
@@ -200,8 +212,11 @@ private val EXPRESSIONS = listOf(
     Expression(listOf("tout", "a", "l'", "heure"), "tout à l'heure"),
     Expression(listOf("a", "peu", "pres"), "à peu près"),
     Expression(listOf("a", "plus", "tard"), "à plus tard"),
-    Expression(listOf("a", "plus"), "à plus", siFinProposition),
-    Expression(listOf("a", "toute"), "à toute", siFinProposition),
+    Expression(listOf("a", "plus"), "à plus", siAuRevoir),
+    Expression(listOf("a", "toute"), "à toute", siAuRevoir),
+    // « dès que tu peux » ; mais « j'en ai des que tu connais »
+    Expression(listOf("des", "que"), "dès que", siPasApresAvoir),
+    Expression(listOf("des", "qu'"), "dès qu'", siPasApresAvoir),
 ) + listOf("celui", "celle", "ceux", "celles").flatMap { d ->
     listOf(Expression(listOf(d, "la"), "$d-là"), Expression(listOf(d, "ci"), "$d-ci"))
 }
@@ -229,13 +244,13 @@ private val AVANT_A_VERBE = setOf("il", "on", "qui", "y", "n'", "l'", "m'", "t'"
 // « ça à marché », mais « donne ça à Marie » ; « elle à faim », mais « chez elle à Lyon ».
 private val AVANT_A_VERBE_OU_PREPOSITION = setOf("elle", "ça", "cela", "ceci", "lui", "leur", "nous", "vous")
 private val SUJETS_DE_A = setOf("il", "elle", "on", "qui", "ça", "cela", "ceci")
-private val AVANT_A_PREPOSITION = setOf("jusqu'", "grâce", "face", "quant", "rapport")
+private val AVANT_A_PREPOSITION = setOf("jusqu'", "grâce", "face", "quant", "rapport", "attention")
 // « a priori », « a fortiori » : locutions latines, sans accent.
 private val LATIN = setOf("priori", "posteriori", "fortiori", "minima", "maxima")
 private val QUEL = setOf("quel", "quelle", "quels", "quelles")
 private val APRES_A_PREPOSITION = QUEL + setOf(
     "côté", "cause", "partir", "peine", "propos", "travers", "part", "bientôt", "demain", "chaque", "qui", "quoi", "moi", "toi", "lui", "nous", "vous", "eux", "pied", "cheval", "vélo", "fond",
-    "midi", "minuit", "condition", "présent", "nouveau", "gauche", "droite",
+    "midi", "minuit", "condition", "présent", "nouveau", "gauche", "droite", "jeun", "jour",
 )
 
 /** « Marie », « Benedito » : un prénom, connu ou non du lexique ; mais « Travail à terminer ». */
@@ -284,7 +299,8 @@ private fun regleA(t: List<Mot>, i: Int, ctx: Contexte): Proposition? {
         return if (participe && p != null && estPrenom(lex, p)) Proposition(i, "a", "a/à", "Ici c'est le verbe avoir : « a » (sans accent)") else null
     }
     // « Marie a… » : un mot avec majuscule devant « a » est sans doute un sujet, même en début de phrase. « Félicitations a vous » non.
-    if (p != null && casse(p.texte) == Casse.CAPITALE && n?.forme !in JAMAIS_APRES_AVOIR) return null
+    val annonceA = p != null && p.forme in AVANT_A_PREPOSITION // « Grâce a Paul », « Attention a la marche »
+    if (p != null && casse(p.texte) == Casse.CAPITALE && !annonceA && n?.forme !in JAMAIS_APRES_AVOIR) return null
     // « ce qu'il voulait a été fait » : « a » est l'auxiliaire du participe qui suit.
     if (n != null && lex.estParticipePasse(n.forme) && n.forme !in APRES_A_PREPOSITION) return null
     if (n != null && n.forme in LATIN) return null
@@ -292,7 +308,7 @@ private fun regleA(t: List<Mot>, i: Int, ctx: Contexte): Proposition? {
     val message = "Ici c'est la préposition « à » (on ne peut pas dire « avait »)"
     val pp = if (p != null) precedent(t, i - 1) else null
     val pDetermine = pp != null && (pp.forme in DETERMINANTS || pp.forme in QUEL)
-    if (p != null && p.forme in AVANT_A_PREPOSITION && !pDetermine) return Proposition(i, "à", "a/à", message)
+    if (annonceA && !pDetermine) return Proposition(i, "à", "a/à", message)
     if (n != null && n.forme in QUEL && p != null && estSurtoutNom(lex, p.forme)) return null // « ton fils a quel âge ? »
     if (n != null && n.forme in APRES_A_PREPOSITION) return Proposition(i, "à", "a/à", message)
     val relatif = contientRelatif(t, i)

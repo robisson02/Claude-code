@@ -43,6 +43,10 @@ class FrappeCouranteTest {
             "tu devrait venir" to "tu devrais venir",
             "je vais a la plage" to "je vais à la plage",
             "ca va bien" to "ça va bien",
+            "bisous a plus." to "bisous à plus.",
+            "des que tu peux" to "dès que tu peux",
+            "fais attention a la route" to "fais attention à la route",
+            "je suis a jeun" to "je suis à jeun",
             "c'est a moi" to "c'est à moi",
             "j'ai manger une pomme" to "j'ai mangé une pomme",
             "il faut mangé" to "il faut manger",
@@ -103,6 +107,10 @@ class FrappeCouranteTest {
         val JUSTES = """
             Il a mangé une pomme.
             Je vais à Paris demain.
+            Il y en a plus. Je dois en racheter.
+            Y en a plus.
+            J'en ai des que tu connais.
+            Ils m'ont dit des trucs pas possibles.
             Elle est là.
             Tu veux du café ou du thé ?
             Où est le chat ?
