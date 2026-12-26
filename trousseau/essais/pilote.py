@@ -138,7 +138,8 @@ OU = {
     "reglages": lambda f: f["paquet"].startswith("com.android.settings"),
     "appli": lambda f: f["paquet"] == PAQUET and f["type"] != 2,
     "cible": lambda f: f["paquet"] == CIBLE,
-    "choix": lambda f: f["paquet"] == "android",  # la liste « Choisir le mode de saisie »
+    # La liste « Choisir le mode de saisie » : une fenêtre d'Android, ou de son interface depuis Android 17.
+    "choix": lambda f: f["paquet"] == "android" or (f["paquet"] == "com.android.systemui" and f["type"] == 1),
     "fichiers": lambda f: f["paquet"].endswith(".documentsui"),
 }
 
@@ -367,7 +368,8 @@ def interrupteur(repere, ou):
     return None
 
 
-def glisser_vers_le_haut(ou):
+def glisser_vers_le_haut(ou, part=0.5):
+    """part : de quelle fraction de la hauteur visible."""
     # Entre deux écrans, la fenêtre disparaît un instant.
     g, h, d, b = attendre(lambda: next((f["cadre"] for f in fenetres() if OU[ou](f)), None), f"une fenêtre ({ou})", 10)
     if ou == "clavier":  # la fenêtre du clavier couvre parfois tout l'écran : on se règle sur ce qu'on y voit
@@ -375,12 +377,15 @@ def glisser_vers_le_haut(ou):
     elif trouver("id=.+ | dit=.+", "clavier"):
         b = min(b, union_visible("clavier")[1])
     x = (g + d) // 2
-    shell(f"input swipe {x} {h + (b - h) * 3 // 4} {x} {h + (b - h) // 4} 400")
+    depart = h + (b - h) * 3 // 4
+    shell(f"input swipe {x} {depart} {x} {depart - int((b - h) * part)} 400")
     time.sleep(0.5 * LENTEUR)
 
 
 def union_visible(ou):
-    cadres = [n["cadre"] for n in noeuds(ou) if n["id"] or mots(n)]
+    """Le rectangle de ce qui se lit ou se touche. Les conteneurs n'y comptent pas : ceux de HeliBoard, vides, couvrent
+    tout l'écran au-dessus du clavier."""
+    cadres = [n["cadre"] for n in noeuds(ou) if mots(n) or n["cliquable"]]
     if not cadres:
         raise Echec(f"rien de visible ({ou})")
     return min(c[0] for c in cadres), min(c[1] for c in cadres), max(c[2] for c in cadres), max(c[3] for c in cadres)
@@ -954,28 +959,40 @@ def ouvrir_fiche(cle):
     return vu + "\n" + lisible("appli")
 
 
+def partie_visible(n, fs):
+    """Le champ, réduit à ce que la partie défilante de l'écran en montre : le reste passe sous le bouton du bas."""
+    g, h, d, b = n["cadre"]
+    liste = next((f["noeuds"] for f in fs if any(m is n for m in f["noeuds"])), [])
+    rang = n["parent"]
+    while liste and rang >= 0:
+        if liste[rang]["defile"]:
+            h, b = max(h, liste[rang]["cadre"][1]), min(b, liste[rang]["cadre"][3])
+        rang = liste[rang]["parent"]
+    return dict(n, cadre=[g, h, d, b])
+
+
 def champ_de_saisie(repere):
     """Le champ visé par un repère, que le repère désigne le champ lui-même ou l'étiquette posée au-dessus."""
     fs = fenetres()
     saisies = [n for n in noeuds("appli", fs) if n["saisie"]]
     for n in chercher(repere, "appli", fs):
         if n["saisie"]:
-            return n
+            return partie_visible(n, fs)
         x, y = centre(n)
         proches = [s for s in saisies if s["cadre"][3] > n["cadre"][1]]
         if proches:
-            return min(proches, key=lambda s: abs(centre(s)[1] - y) + abs(s["cadre"][0] - n["cadre"][0]))
+            return partie_visible(min(proches, key=lambda s: abs(centre(s)[1] - y) + abs(s["cadre"][0] - n["cadre"][0])), fs)
     return None
 
 
 def remplir(repere, texte, a_effacer=0):
     """Remplit un champ de NOTRE formulaire par des touches envoyées au système : ici on n'essaie pas le clavier.
     a_effacer : longueur de ce que le champ contient déjà."""
-    for _ in range(5):
+    for _ in range(8):
         n = attendre(lambda: champ_de_saisie(repere), "", 2, sinon=None)
-        if n:
+        if n and n["cadre"][3] - n["cadre"][1] >= 60:  # moins : seul un bout du champ dépasse
             break
-        glisser_vers_le_haut("appli")
+        glisser_vers_le_haut("appli", 0.25)
     else:
         raise Echec(f"champ introuvable : {repere}")
     for hauteur in (0.5, 0.85):  # le haut du champ peut être caché par une barre de titre
@@ -1088,7 +1105,8 @@ def premiere_fois():
     toucher_en_cherchant(REPERES["choisir"], "appli", "bouton pour choisir le clavier")
     attendre(lambda: trouver(REPERES["nom_du_clavier"], "choix"), "liste de choix d'Android", 15)
     photo("choix-du-clavier")
-    toucher(REPERES["nom_du_clavier"], "choix", quoi="notre clavier dans la liste de choix")
+    # Depuis Android 16, le nom y est deux fois : en titre, puis sur la ligne à toucher.
+    taper_ici(*centre(chercher(REPERES["nom_du_clavier"], "choix")[-1]))
     verifier(attendre(lambda: shell("settings get secure default_input_method").strip() == ime, "", 8, sinon=None), "le clavier est choisi")
     attendre(lambda: any(noeuds("appli")) and not trouver(REPERES["choisir"], "appli") and not trouver(REPERES["activer"], "appli"),
              "l'accueil constate que tout est prêt", 10)
@@ -1444,6 +1462,17 @@ def recherche():
     verifier(attendre(lambda: "Aucune fiche trouvée." in lisible("appli"), "", 8, sinon=None), "« zzz » : aucune fiche trouvée")
 
 
+def revenir(vu, quoi):
+    """« Retour ». Android 16 mange parfois le premier appui : il croit le clavier encore ouvert et le ferme."""
+    for essai in (1, 2):
+        shell("input keyevent 4")
+        if attendre(vu, "", 5, sinon=None):
+            if essai == 2:
+                noter(f"« Retour » touché deux fois : {quoi}")
+            return
+    raise Echec(f"« Retour » deux fois, et toujours pas : {quoi}")
+
+
 @scenario
 def reglages():
     """Réglages du clavier, sauvegarde et licences : chaque écran s'ouvre, et « Retour » en revient."""
@@ -1458,10 +1487,8 @@ def reglages():
         if ligne == "licences":
             toucher(REPERES["lire_licence"], "appli")
             verifier(attendre(lambda: "GNU GENERAL PUBLIC LICENSE" in lisible("appli"), "", 8, sinon=None), "le texte de la licence se lit")
-            shell("input keyevent 4")
-            attendre(lambda: trouver(REPERES["lire_licence"], "appli"), "retour à la liste des licences", 8)
-        shell("input keyevent 4")
-        attendre(lambda: trouver(REPERES[ligne], "appli"), f"retour aux réglages depuis « {ligne} »", 10)
+            revenir(lambda: trouver(REPERES["lire_licence"], "appli"), "la liste des licences")
+        revenir(lambda: trouver(REPERES[ligne], "appli"), f"les réglages, depuis « {ligne} »")
 
 
 def fichiers_muets():
