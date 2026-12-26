@@ -8,7 +8,7 @@
 // téléphone simulé, avec à côté un fichier « … .html.json » qui dit ce qu'on doit y lire.
 // Aucune bibliothèque : le protocole WebDriver suffit, et les machines de GitHub ont déjà les navigateurs et leurs pilotes. Ailleurs,
 // mettre les pilotes dans PATH, et au besoin CHROME, MSEDGE ou FIREFOX=<le programme>.
-import { spawn } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { basename, join, resolve } from 'node:path'
@@ -67,7 +67,10 @@ const apercu = createServer((demande, reponse) => {
 const APERCU = `http://localhost:${await ecouter(apercu)}/`
 /** Une lettre changée au milieu des fiches : la réponse et le mot de passe restent les bons. */
 const abimee = () => readFileSync(fichier, 'utf8').replace(/("contenu": ?"[^"]{200})(.)/, (_, debut, lettre) => debut + (lettre === 'A' ? 'B' : 'A'))
-/** Le pilote de Safari refuse les fichiers. Safari, lui, les ouvre très bien : vérifié à la main avec la version 27.2. */
+/**
+ * Le pilote de Safari refuse les fichiers. Safari, lui, les ouvre très bien : vérifié sans pilote avec la version 27.2. Sur les Mac de
+ * GitHub, ses captures restent vides, même pour une page toute simple : seuls comptent ici le texte, la copie et la recherche.
+ */
 const facons = nom => [nom === 'safari' ? ['page servie', `${APERCU}page`] : ['fichier', pathToFileURL(resolve(fichier)).href], ['aperçu', APERCU]]
 
 async function essayer(nom) {
@@ -143,6 +146,13 @@ async function repondre(page, reponse, motDePasse) {
   for (const [css, texte] of [['#reponse', reponse], ['#motdepasse', motDePasse]]) { await page.vider(css); await page.taper(css, texte) }
   await page.toucher('#ouvrir')
 }
+/** Colle dans ce champ et rend ce qui s'y lit. Sur un Mac, c'est macOS qui le dit : le pilote de Safari ne sait pas taper Cmd+V. */
+async function coller(page, css) {
+  if (process.platform === 'darwin') return execFileSync('pbpaste', { encoding: 'utf8', env: { ...process.env, LC_CTYPE: 'UTF-8' } })
+  await page.toucher(css)
+  await page.taper(css, '\uE009v\uE000')
+  return page.js('return document.querySelector(arguments[0]).value', css)
+}
 /** Comme si [minutes] passaient sans que personne ne touche à rien. « window.Date » : Firefox donne à ces scripts-ci leur propre Date. */
 const passer = (page, minutes) => page.js('const { Date } = window, vrai = Date.now(); Date.now = () => vrai + arguments[0] * 60_000', minutes)
 
@@ -188,10 +198,7 @@ async function scenario(page, nom) {
   const copier = `button[aria-label="Copier : Mot de passe, ${celle}"]`
   await page.toucher(copier)
   await page.attendre('« Copié »', async () => await page.texte(copier) === 'Copié', 2_000)
-  const coller = `${process.platform === 'darwin' ? '\uE03D' : '\uE009'}v\uE000`
-  await page.toucher('#chercher')
-  await page.taper('#chercher', coller)
-  pareil('ce que colle Ctrl+V', await page.js(`return document.getElementById('chercher').value`), lignes['Mot de passe'])
+  pareil('ce qui se colle', await coller(page, '#chercher'), lignes['Mot de passe'])
 
   const sansAccents = t => t.normalize('NFD').replace(/\p{M}/gu, '')
   const accentuee = Object.keys(fiches).find(f => sansAccents(f) !== f) ?? celle
@@ -203,9 +210,7 @@ async function scenario(page, nom) {
 
   await page.toucher('#refermer')
   pareil('refermée, elle ne garde rien', await page.js(`return document.querySelectorAll('article').length + document.getElementById('motdepasse').value`), '0')
-  await page.toucher('#reponse')
-  await page.taper('#reponse', coller)
-  pareil('le mot de passe copié ne se colle plus', await page.js(`return document.getElementById('reponse').value`), ' ')
+  pareil('le mot de passe copié ne se colle plus', await coller(page, '#reponse'), ' ')
 
   await repondre(page, reponse, motDePasse)
   await page.attendre('la réouverture', () => page.visible('#ouverte'))

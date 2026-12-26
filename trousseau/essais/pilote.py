@@ -103,9 +103,9 @@ GENRE = {cle: "carte" if "numero" in f else "motdepasse" if "motdepasse" in f el
 FICHIER = "Sauvegarde Trousseau.html"
 QUESTION = "Quel était le surnom de ma grand-mère ?"
 # La réponse et le mot de passe comme un téléphone peut les écrire (« œ », apostrophe courbe, « é » en deux morceaux, « fi » d'un seul
-# tenant, chiffre large, espace insécable), puis comme une personne les retape sur un ordinateur, d'après son papier. « € » : les deux
-# doivent aussi en faire les mêmes octets.
-REPONSE = ("Mamie C\u0153ur d\u2019E\u0301te\u0301 n\u00b0 \uff12", "mamie coeur d'ete n 2")
+# tenant, « n° », chiffre large, espace insécable), puis comme une personne les retape sur un ordinateur, d'après son papier. « € » :
+# les deux doivent aussi en faire les mêmes octets.
+REPONSE = ("Mamie C\u0153ur d\u2019E\u0301te\u0301 n\u00b0 \uff12", "mamie coeur d'ete no 2")
 MOT_DE_PASSE = ("quatre\u00a0mots jamais re\u0301unis en\ufb01n 5\u202f\u20ac", "Quatre mots JAMAIS reunis en fin 5 \u20ac")
 MODIFIE = "Jonquille-63rtK"  # le nouveau mot de passe de la fiche passagère
 GROUPES = "4242 4242 4242 4242"  # le numéro de la carte, comme il se lit
@@ -839,10 +839,9 @@ def avancer_pose():
 
 
 def ime_de_l_appli():
-    ime = next((x.strip() for x in shell("ime list -a -s").splitlines() if x.startswith(PAQUET + "/")), None)
-    if not ime:
-        raise Echec(f"{PAQUET} ne déclare aucun clavier")
-    return ime
+    """Android met un instant à recenser le clavier d'une appli qui vient d'être installée."""
+    return attendre(lambda: next((x.strip() for x in shell("ime list -a -s").splitlines() if x.startswith(PAQUET + "/")), None),
+                    f"un clavier déclaré par {PAQUET}", 10)
 
 
 def choisir_clavier():
