@@ -112,12 +112,15 @@ internal fun Coffre.Bilan.enPhrase(): String {
     }
 }
 
+/** Il y a quelque chose à faire, ou à savoir : la ligne « Sauvegarde » passe devant les fiches. */
+internal fun EtatSauvegarde.appelle() = changement || alerte()
+
 /** La ligne « Sauvegarde » de l'accueil et des réglages. */
 @Composable
 internal fun RangeeDeSauvegarde(coffre: Coffre, ouvrir: () -> Unit) {
     val etat by coffre.sauvegarde.etat.collectAsState()
-    val enBref = etat?.enBref() ?: "Pas encore activée"
-    val alerte = etat?.alerte() == true
+    val enBref = if (etat?.changement == true) "Changement interrompu" else etat?.enBref() ?: "Pas encore activée"
+    val alerte = etat?.appelle() == true
     Rangee(
         "Sauvegarde", Modifier.repere("sauvegarde"), detail = if (alerte) "" else enBref, alerte = if (alerte) enBref else "",
         icone = R.drawable.trousseau_sauvegarder, lignesDuDetail = Int.MAX_VALUE, action = ouvrir,
@@ -171,11 +174,12 @@ fun EcranSauvegarde(coffre: Coffre, gardien: Gardien, retour: () -> Unit) {
         gardien.demander("Trousseau", pour, sinon = { ailleurs = false; sinon() }) { cle -> ailleurs = false; faire(cle) }
     }
 
-    LaunchedEffect(en.ouvertes) {
-        if (en.ouvertes != null) cycle.withResumed {
-            en.prendreLesFiches()?.let { fiches -> demanderLEmpreinte("Restaurer une sauvegarde", en::sansEmpreinte) { en.importer(it, fiches) } }
+    LaunchedEffect(en.ouverte) {
+        if (en.ouverte != null) cycle.withResumed {
+            en.prendreLOuverte()?.let { ouverte -> demanderLEmpreinte("Restaurer une sauvegarde", en::sansEmpreinte) { en.importer(it, ouverte) } }
         }
     }
+    LaunchedEffect(sauvegarde?.changement) { en.signalerUnChangementInterrompu() }
     LifecycleStartEffect(en) {
         en.revenue()
         onStopOrDispose { en.quittee() }
@@ -240,8 +244,8 @@ fun EcranSauvegarde(coffre: Coffre, gardien: Gardien, retour: () -> Unit) {
         )
         Avis.ChangementInterrompu -> Message(
             "Changement interrompu.",
-            "Vous avez quitté la page avant la fin. La sauvegarde s'ouvre peut-être encore avec l'ancienne réponse et l'ancien mot de passe : " +
-                "gardez-les, puis recommencez.",
+            "Il n'est pas allé au bout. La sauvegarde s'ouvre peut-être encore avec l'ancienne réponse et l'ancien mot de passe : gardez-les, " +
+                "puis recommencez.",
             en::avisLu,
         )
         Avis.Retrouvee -> Message("Sauvegarde retrouvée.", "Trousseau la tient de nouveau à jour.", en::avisLu)
@@ -340,13 +344,13 @@ private fun OuEnEstElle(
                     Bouton("Choisir un autre endroit", "endroit", premier = false, action = en::changerDEndroit)
                 }
                 Panne.PRISE -> Bouton("Activer la sauvegarde", "activer", premier = true) { en.commencer() }
-                Panne.AUTRE_CLE -> Bouton("Activer de nouveau", "activer", premier = true) { en.commencer(changement = true) }
+                Panne.AUTRE_CLE -> Bouton("Activer de nouveau", "activer", premier = true) { en.commencer(changement = !coffreVide) }
                 Panne.GARDEE -> {
                     Bouton("Restaurer cette sauvegarde", "restaurer_celle_ci", premier = true) { en.lire(etat.adresse) }
                     Bouton("En activer une nouvelle", "activer", premier = false) { en.commencer() }
                 }
             }
-            if (etat.panne?.definitive != true)
+            if (etat.panne?.definitive != true && !coffreVide) // refaire le fichier d'un coffre vidé, ce serait en effacer les dernières fiches
                 Bouton("Changer la question ou le mot de passe", "changer", premier = false) { en.commencer(changement = true) }
         }
         if (etat != null || !coffreVide) Bouton("Restaurer une sauvegarde", "restaurer", premier = false) { choisirLeFichier(false) }

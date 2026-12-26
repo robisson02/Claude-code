@@ -80,10 +80,11 @@ async function essayer(nom) {
   const processus = spawn(programme, drapeaux(port), { stdio: 'ignore' })
   let mort = null
   processus.on('error', e => { mort = e }).on('exit', code => { mort ??= new Error(`${pilote} s'est arrêté (${code})`) })
-  const demander = async (methode, chemin, corps) => {
-    const r = await fetch(`http://127.0.0.1:${port}${chemin}`, { method: methode, body: corps && JSON.stringify(corps), headers: { 'content-type': 'application/json' } })
+  const demander = async (methode, chemin, corps, delai = 90_000) => {
+    const r = await fetch(`http://127.0.0.1:${port}${chemin}`,
+      { method: methode, body: corps && JSON.stringify(corps), headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(delai) })
     const { value } = await r.json()
-    if (!r.ok) throw new Error(`${chemin.replace(/^\/session\/[^/]*/, '')} : ${value.error}, ${value.message}`)
+    if (!r.ok) throw Object.assign(new Error(`${chemin.replace(/^\/session\/[^/]*/, '')} : ${value.error}, ${value.message}`), { fige: value.error === 'timeout' })
     return value
   }
   let session, facon = 'démarrage'
@@ -91,6 +92,7 @@ async function essayer(nom) {
     for (let n = 0; ; n++) try { await demander('GET', '/status'); break } catch (e) { if (mort || n > 300) throw mort ?? e; await pause(100) }
     const ouverte = await demander('POST', '/session', { capabilities: { alwaysMatch: capacites } })
     session = `/session/${ouverte.sessionId}`
+    await demander('POST', `${session}/timeouts`, { pageLoad: 60_000 })
     const element = async css => Object.values(await demander('POST', `${session}/element`, { using: 'css selector', value: css }))[0]
     const page = {
       js: (script, ...args) => demander('POST', `${session}/execute/sync`, { script, args }),
@@ -122,11 +124,11 @@ async function essayer(nom) {
     await page.attendre('le bon diagnostic', async () => /bon mot de passe, mais ce fichier est abîmé/.test(await page.texte('#message')))
     await page.photo('message')
   } catch (e) {
-    const vu = session && await demander('POST', `${session}/execute/sync`, { script: 'return location.href + "\\n" + document.body.innerText', args: [] }).catch(() => '')
+    const vu = session && await demander('POST', `${session}/execute/sync`, { script: 'return location.href + "\\n" + document.body.innerText', args: [] }, 10_000).catch(() => '')
     e.message = `${nom}, ${facon} : ${e.message}${vu ? `\n--- à l'écran\n${vu.slice(0, 600)}` : ''}`
     throw e
   } finally {
-    if (session) await demander('DELETE', session).catch(() => {})
+    if (session) await demander('DELETE', session, undefined, 10_000).catch(() => {})
     processus.kill()
   }
 }
@@ -220,7 +222,16 @@ async function scenario(page, nom) {
   return duree
 }
 
-const echecs = (await Promise.allSettled(navigateurs.map(essayer))).filter(r => r.status === 'rejected')
+/** Sur les machines de GitHub, Edge s'est déjà figé avant même de charger la page. Il repart une fois ; une page en cause le figerait encore. */
+async function essayerOuRelancer(nom) {
+  try { await essayer(nom) } catch (e) {
+    if (!e.fige) throw e
+    console.log(`⚠ ${e.message}\n${nom} n'a rien chargé en une minute : il est relancé`)
+    await essayer(nom)
+  }
+}
+
+const echecs = (await Promise.allSettled(navigateurs.map(essayerOuRelancer))).filter(r => r.status === 'rejected')
 apercu.close()
 for (const { reason } of echecs) console.error(`✗ ${reason.message}`)
 process.exit(echecs.length ? 1 : 0)

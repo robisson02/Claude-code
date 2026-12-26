@@ -47,9 +47,13 @@ enum class Panne(val definitive: Boolean) {
     GARDEE(true),
 }
 
-/** La sauvegarde activée. [quand] : la dernière copie vérifiée, 0 si aucune. [depuis] : quand le fichier a cessé de suivre, 0 s'il suit. */
+/**
+ * La sauvegarde activée. [quand] : la dernière copie vérifiée, 0 si aucune. [depuis] : quand le fichier a cessé de suivre, 0 s'il
+ * suit. [changement] : la question ou le mot de passe devait changer, et personne n'a encore lu comment cela a fini.
+ */
 class EtatSauvegarde(
     val adresse: Uri, val nom: String, val question: String, val quand: Long, val aJour: Boolean, val panne: Panne?, val depuis: Long,
+    val changement: Boolean,
 ) {
     val dansGoogleDrive get() = adresse.authority.orEmpty().startsWith("com.google.android.apps.docs")
 }
@@ -72,6 +76,7 @@ class SauvegardeAuto internal constructor(private val app: Context, private val 
         /** La dernière fois qu'on est allé voir le fichier, et qu'il contenait bien cela. */
         val vu: Long = 0,
         val panne: Panne? = null, val depuis: Long = 0,
+        val changement: Boolean = false,
     )
 
     private val resolveur = app.contentResolver
@@ -105,18 +110,25 @@ class SauvegardeAuto internal constructor(private val app: Context, private val 
         if (s.panne == null && aJour != (s.depuis == 0L)) // un retard commence ici, même si Android ne laisse jamais Trousseau s'en occuper
             try { noter { it.copy(depuis = if (aJour) 0 else maintenant()) } } catch (e: IOException) { } // plus de place pour le noter
         if (enCours != null) return // ce qui écrit repassera par ici une fois fini ; planifier ou annuler maintenant l'arrêterait en route
-        val aFaire = !aJour || s.panne != null || fiches.isNotEmpty() && !vuRecemment(s)
-        if (aFaire && s.panne?.definitive != true) planifier() else annuler()
+        when {
+            s.panne?.definitive == true || fiches.isEmpty() && s.panne == null -> annuler()
+            !aJour || s.panne != null || !vuRecemment(s) -> planifier(DELAI_MS)
+            else -> planifier(s.vu + SEMAINE_MS - maintenant() + DELAI_MS) // le clavier peut vivre des mois sans repasser par ici
+        }
     }
 
     /** Un coffre vidé n'efface pas les dernières fiches de la sauvegarde : il n'y a rien à y gagner. */
     private fun aJour(s: Suivi, fiches: List<Fiche>) = fiches.isEmpty() || s.contenu == PageDeSauvegarde.empreinte(gabarit(), s.serrure, fiches)
 
-    /** Un fichier supprimé dans Drive ne prévient personne : même si rien ne change dans le coffre, on va le revoir de temps en temps. */
+    /** Un fichier supprimé dans Drive ne prévient personne : même si rien ne change dans le coffre, on va le revoir chaque semaine. */
     private fun vuRecemment(s: Suivi) = maintenant() - s.vu in 0..SEMAINE_MS
 
     /** Des fiches vont disparaître d'ici sans que la personne les ait supprimées : le fichier, qui les a encore, ne bouge plus. */
     internal fun garder() { if (suivi?.panne != Panne.PRISE) arreterSur(Panne.GARDEE) }
+
+    /** Un changement de question ou de mot de passe commence ; puis la personne a lu comment il a fini. Hors du fil principal. */
+    fun noterUnChangement(commence: Boolean) =
+        try { noter { it.copy(changement = commence) } } catch (e: IOException) { } // plus de place : le changement non plus n'en aura pas
 
     // ----- le fichier -----
 
@@ -184,13 +196,24 @@ class SauvegardeAuto internal constructor(private val app: Context, private val 
         val ailleurs = avant?.adresse != adresse.toString()
         var octets = ByteArray(0)
         try {
-            if (preparee.pour != empreinteDeLaCle()) { arreterSur(Panne.AUTRE_CLE); return Rangement.IMPOSSIBLE }
+            if (preparee.pour != empreinteDeLaCle()) {
+                if (avant?.panne != Panne.GARDEE) arreterSur(Panne.AUTRE_CLE)
+                return Rangement.IMPOSSIBLE
+            }
             val lu = lireAuPlus(adresse, TAILLE_MAX, signal)
             // Tout juste créé, un fichier ne se lit pas toujours. Mais s'il a déjà une taille, c'est peut-être la seule copie de tout un coffre.
             if (lu == null && !remplacer && taille(adresse) > 0) return Rangement.IMPOSSIBLE
             val present = lu ?: ByteArray(0)
             val aNous = if (avant == null || avant.panne == Panne.GARDEE) emptyList() else avant.aussi + avant.serrure.cles
             if (!remplacer && aUneAutre(present, aNous + serrure.cles)) return Rangement.DEJA_UNE_SAUVEGARDE
+            if (!remplacer && avant != null && fiches.isEmpty() && PageDeSauvegarde.lire(present)?.serrure?.cles in aNous) {
+                // Un coffre vidé n'efface pas les dernières fiches de sa sauvegarde : elle est retrouvée telle quelle, ou rien ne change.
+                if (serrure.cles != avant.serrure.cles) return Rangement.IMPOSSIBLE
+                resolveur.takePersistableUriPermission(adresse, LIRE_ET_ECRIRE)
+                remplacerPar(avant.copy(adresse = adresse.toString(), nom = nomDe(adresse) ?: avant.nom, contenu = "", vu = maintenant(), panne = null, depuis = 0))
+                if (ailleurs) oublier(Uri.parse(avant.adresse))
+                return Rangement.FAIT
+            }
             resolveur.takePersistableUriPermission(adresse, LIRE_ET_ECRIRE)
             if (!ailleurs) noter { it.copy(aussi = it.aussi + serrure.cles, contenu = "") }
             val heure = maintenant()
@@ -327,7 +350,7 @@ class SauvegardeAuto internal constructor(private val app: Context, private val 
     }
 
     private fun dire(s: Suivi?, aJour: Boolean) {
-        _etat.value = s?.let { EtatSauvegarde(Uri.parse(it.adresse), it.nom, it.serrure.question, it.quand, aJour, it.panne, it.depuis) }
+        _etat.value = s?.let { EtatSauvegarde(Uri.parse(it.adresse), it.nom, it.serrure.question, it.quand, aJour, it.panne, it.depuis, it.changement) }
     }
 
     /** L'empreinte de cle.bin : elle change avec la clé du coffre. */
@@ -335,10 +358,10 @@ class SauvegardeAuto internal constructor(private val app: Context, private val 
 
     private val taches get() = app.getSystemService(JobScheduler::class.java)
     private fun annuler() = taches.cancel(TRAVAIL)
-    private fun planifier() {
+    private fun planifier(attente: Long) {
         taches.schedule(
             JobInfo.Builder(TRAVAIL, ComponentName(app, SauvegardeAutoService::class.java))
-                .setMinimumLatency(DELAI_MS) // plusieurs changements de suite ne font qu'une écriture
+                .setMinimumLatency(attente)
                 .setBackoffCriteria(REPRISE_MS, JobInfo.BACKOFF_POLICY_EXPONENTIAL)
                 .build() // sans condition de réseau : Trousseau n'a pas le droit de le regarder, et Drive sait attendre
         )
@@ -353,6 +376,7 @@ class SauvegardeAuto internal constructor(private val app: Context, private val 
         const val TAILLE_MAX = 5_000_000
         private const val LIRE_ET_ECRIRE = FLAG_GRANT_READ_URI_PERMISSION or FLAG_GRANT_WRITE_URI_PERMISSION
         private const val TRAVAIL = 1
+        /** Plusieurs changements de suite ne font qu'une écriture. */
         private const val DELAI_MS = 10_000L
         private const val REPRISE_MS = 60_000L
         private const val SEMAINE_MS = 7 * 24 * 3600_000L

@@ -76,6 +76,9 @@ internal sealed interface Avis {
 
 internal class Suite(val adresse: Uri, val preparee: Preparee)
 
+/** Les fiches d'une sauvegarde, avec ce qui l'a ouverte : d'ici à l'empreinte, les champs ont le temps de s'effacer. [lue] : nulle pour une d'avant. */
+internal class Ouverte(val contenus: List<Contenu>, val lue: Etape.Repondre?, val reponse: String, val motDePasse: String)
+
 internal class SauvegardeEnCours(private val coffre: Coffre, contexte: Context) : ViewModel() {
     private val auto = coffre.sauvegarde
     private val permanent = contexte.applicationContext
@@ -90,15 +93,23 @@ internal class SauvegardeEnCours(private val coffre: Coffre, contexte: Context) 
         private set
     var avis by mutableStateOf<Avis?>(null)
         private set
-    /** Les fiches d'une sauvegarde ouverte, tant que l'empreinte n'est pas demandée. */
-    var ouvertes by mutableStateOf<List<Contenu>?>(null)
+    /** Tant que l'empreinte n'est pas demandée. */
+    var ouverte by mutableStateOf<Ouverte?>(null)
         private set
     val attente get() = travail.attente
-    val occupe get() = attente != null || ouvertes != null
+    val occupe get() = attente != null || ouverte != null
 
-    fun prendreLesFiches(): List<Contenu>? = ouvertes.also { ouvertes = null }
+    fun prendreLOuverte(): Ouverte? = ouverte.also { ouverte = null }
 
-    fun avisLu() { avis = null }
+    fun avisLu() {
+        avis = null
+        if (auto.etat.value?.changement == true) viewModelScope.launch(Dispatchers.IO) { auto.noterUnChangement(false) }
+    }
+
+    /** L'appli a été fermée au milieu d'un changement : personne n'a encore lu qu'il n'a pas abouti. */
+    fun signalerUnChangementInterrompu() {
+        if (auto.etat.value?.changement == true && !occupe && avis == null) avis = Avis.ChangementInterrompu
+    }
 
     fun texte(case: Case) = textes[case].orEmpty()
     fun erreur(case: Case) = erreurs[case]
@@ -134,7 +145,7 @@ internal class SauvegardeEnCours(private val coffre: Coffre, contexte: Context) 
         val changement = attente != null && (etape as? Etape.Fermer)?.changement == true
         if (attente != null) auto.interrompre() // sans réseau, Drive peut faire attendre des minutes
         travail.annuler()
-        ouvertes = null
+        ouverte = null
         avis = if (changement) Avis.ChangementInterrompu else null // sinon, la personne croirait que le nouveau mot de passe sert déjà
         revenirAuChoix()
     }
@@ -184,10 +195,12 @@ internal class SauvegardeEnCours(private val coffre: Coffre, contexte: Context) 
     /** [cle] : la clé du coffre, effacée dès le retour de cette fonction. */
     fun preparer(cle: ByteArray) {
         val changement = (etape as? Etape.Fermer ?: return).changement
+        if (!toutEstBon()) return // pendant une longue absence, les champs se sont effacés sous la demande d'empreinte
         val copieDeLaCle = cle.clone()
         val (question, reponse, motDePasse) = listOf(texte(Case.QUESTION).trim(), texte(Case.REPONSE), texte(Case.MOT_DE_PASSE))
         travail.lancer("Préparation de la sauvegarde…") {
             val preparee = try {
+                if (changement) withContext(Dispatchers.IO) { auto.noterUnChangement(true) } // d'abord : fermer l'appli arrête tout, sans un mot
                 withContext(Dispatchers.Default) { coffre.preparerSauvegarde(copieDeLaCle, question, reponse, motDePasse) }
             } finally {
                 copieDeLaCle.fill(0)
@@ -275,7 +288,7 @@ internal class SauvegardeEnCours(private val coffre: Coffre, contexte: Context) 
     fun ouvrir() {
         val celle = etape
         if (celle is Etape.Repondre && PageDeSauvegarde.reponseNette(texte(Case.REPONSE)).isEmpty()) erreurs[Case.REPONSE] = "Écrivez votre réponse."
-        if (texte(Case.MOT_DE_PASSE).isBlank())
+        if (PageDeSauvegarde.motDePasseNet(texte(Case.MOT_DE_PASSE)).isEmpty())
             erreurs[Case.MOT_DE_PASSE] = if (celle is Etape.Repondre) "Écrivez le mot de passe de la sauvegarde." else "Écrivez la phrase de cette sauvegarde."
         if (erreurs.isNotEmpty()) return
         val (reponse, motDePasse) = texte(Case.REPONSE) to texte(Case.MOT_DE_PASSE)
@@ -291,7 +304,7 @@ internal class SauvegardeEnCours(private val coffre: Coffre, contexte: Context) 
                 }
                 // Les secrets perdus avec la clé ne s'abandonnent qu'ici : le fichier va les remplacer, et personne n'est parti.
                 withContext(Dispatchers.IO) { coffre.abandonnerSecretsPerdus() }
-                ouvertes = contenus
+                ouverte = Ouverte(contenus, celle as? Etape.Repondre, reponse, motDePasse)
             } catch (e: MauvaisSecret) {
                 erreurs[Case.MOT_DE_PASSE] =
                     if (celle is Etape.Repondre) "La réponse ou le mot de passe n'est pas le bon." else "Cette phrase n'ouvre pas ce fichier."
@@ -308,15 +321,14 @@ internal class SauvegardeEnCours(private val coffre: Coffre, contexte: Context) 
     fun sansEmpreinte() { rappel = "Rien n'a encore été restauré. Touchez « Continuer », puis posez votre doigt." }
 
     /** [cle] : la clé du coffre, effacée dès le retour de cette fonction. */
-    fun importer(cle: ByteArray, contenus: List<Contenu>) {
+    fun importer(cle: ByteArray, ouverte: Ouverte) {
         val copieDeLaCle = cle.clone()
-        val lue = etape as? Etape.Repondre
-        val (reponse, motDePasse) = texte(Case.REPONSE) to texte(Case.MOT_DE_PASSE)
+        val lue = ouverte.lue
         travail.lancer("Ajout des fiches…") {
             try {
-                val bilan = withContext(Dispatchers.IO) { coffre.importer(copieDeLaCle, contenus) }
+                val bilan = withContext(Dispatchers.IO) { coffre.importer(copieDeLaCle, ouverte.contenus) }
                 val suite = if (lue == null || !peutContinuer(lue.adresse)) null else withContext(Dispatchers.Default) {
-                    Suite(lue.adresse, coffre.preparerSauvegarde(copieDeLaCle, lue.page.question, reponse, motDePasse))
+                    Suite(lue.adresse, coffre.preparerSauvegarde(copieDeLaCle, lue.page.question, ouverte.reponse, ouverte.motDePasse))
                 }
                 revenirAuChoix()
                 avis = Avis.Restauree(bilan, suite)

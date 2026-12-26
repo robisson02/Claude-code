@@ -62,6 +62,7 @@ object PageDeSauvegarde {
 
     /** Quelques secondes de calcul : jamais sur le fil principal. [tours] : moins dans les essais. */
     fun poser(question: String, reponse: String, motDePasse: String, cleDuCoffre: ByteArray, tours: Int = TOURS): SerrurePosee {
+        require(reponseNette(reponse).isNotEmpty() && motDePasseNet(motDePasse).isNotEmpty()) { "une serrure que tout le monde ouvrirait" }
         val cle = Enveloppe.nouvelleCle()
         val nue = Serrure(question, tours, b64(ByteArray(16).also(hasard::nextBytes)), "")
         val cles = (cleDuCoffre + cle).puisEffacer { sceller(derivee(nue, reponse, motDePasse), it, nue.lien) }

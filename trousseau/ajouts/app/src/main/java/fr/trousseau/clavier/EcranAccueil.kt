@@ -83,7 +83,7 @@ fun EcranAccueil(session: Session, gardien: Gardien, clavier: EtatClavier = suiv
     }
     val activer = clavier != EtatClavier.PRET && !cherche
     val sauvegarde by session.coffre.sauvegarde.etat.collectAsState()
-    val prevenir = fiches.isNotEmpty() && !cherche && sauvegarde?.alerte() == true
+    val prevenir = fiches.isNotEmpty() && !cherche && sauvegarde?.appelle() == true
     val aider = fiches.isNotEmpty() && !activer && !cherche && !session.aideVue
     val rangDesPastilles = listOf(activer, prevenir, aider, nombreuses).count { it }
 

@@ -102,6 +102,12 @@ class PageDeSauvegardeTest {
         )) assertThrows("$r / $m", MauvaisSecret::class.java) { page.ouvrir(r, m) }
     }
 
+    /** Le dernier garde-fou : avec rien, tout le monde l'ouvrirait. */
+    @Test fun `pas de serrure sans reponse ni mot de passe`() {
+        for ((r, m) in listOf("" to motDePasse, " ! " to motDePasse, reponse to "", reponse to " \u200B\u0301 ", "" to ""))
+            assertThrows("$r / $m", IllegalArgumentException::class.java) { PageDeSauvegarde.poser(question, r, m, cleDuCoffre, PEU_DE_TOURS) }
+    }
+
     @Test fun `deux serrures n'ont ni le meme sel ni la meme cle`() {
         val autre = PageDeSauvegarde.poser(question, reponse, motDePasse, cleDuCoffre, PEU_DE_TOURS)
         assertNotEquals(posee.serrure.salt, autre.serrure.salt); assertNotEquals(posee.serrure.cles, autre.serrure.cles)

@@ -87,6 +87,14 @@ class EcranSauvegardeTest {
     }
     private fun fenetreDeFichiers() = shadowOf(banc.activite).peekNextStartedActivityForResult()
 
+    /** Une autre appli passe devant pendant ce temps. */
+    private fun partirPuisRevenir(minutes: Long) {
+        banc.pilote.pause().stop()
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMinutes(minutes))
+        banc.pilote.restart().start().resume(); Ecran.attendre()
+    }
+    private fun ecrits() = listOf("reponse", "mot_de_passe").map { banc.contenu(it) }
+
     private fun remplir(question: String = QUESTION, reponse: String = REPONSE, motDePasse: String = MDP) {
         banc.taper("question", question); banc.taper("reponse", reponse); banc.taper("mot_de_passe", motDePasse)
     }
@@ -150,7 +158,7 @@ class EcranSauvegardeTest {
         ouvrir()
         val quand = LocalDateTime.of(2026, 9, 1, 8, 5).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
         fun etat(panne: Panne? = null, aJour: Boolean = true, depuis: Long = 0) =
-            EtatSauvegarde(Uri.parse("content://com.google.android.apps.docs.storage/document/x"), NOM, QUESTION, quand, aJour, panne, depuis)
+            EtatSauvegarde(Uri.parse("content://com.google.android.apps.docs.storage/document/x"), NOM, QUESTION, quand, aJour, panne, depuis, changement = false)
         assertTrue(etat().dansGoogleDrive)
         val heure = 3600_000L
         val dit = listOf(
@@ -323,6 +331,47 @@ class EcranSauvegardeTest {
         repart.countDown()
         assertTrue(coffre.sauvegarde.mettreAJour())
         assertEquals(4, surLOrdinateur().size, "l'ancien mot de passe l'ouvre encore")
+    }
+
+    /** Balayée de l'écran, l'appli n'a rien pu dire. La personne, elle, croit que le nouveau mot de passe sert déjà. */
+    @Test fun `fermer l'appli pendant un changement`() {
+        ouvrir()
+        activer()
+        val arrive = CountDownLatch(1); val repart = CountDownLatch(1)
+        FauxRangement.avantLEcriture = { FauxRangement.avantLEcriture = {}; arrive.countDown(); repart.await() }
+        banc.toucher("changer"); remplir(motDePasse = AUTRE_MDP); banc.toucher("continuer"); bonDoigt()
+        banc.attendre("l'écriture") { arrive.count == 0L }
+        assertFalse("Changement interrompu." in banc.textes(), "il est encore en route")
+        banc.mourirEtRevenir { }; repart.countDown()
+        banc.attendreTexte("Changement interrompu.")
+        banc.mourirEtRevenir { }
+        banc.attendreTexte("Changement interrompu.") // tant que personne ne l'a lu
+        banc.toucher("OK"); banc.attendre("c'est noté") { etat?.changement == false }
+        assertTrue(coffre.sauvegarde.mettreAJour()); assertEquals(4, surLOrdinateur().size, "l'ancien mot de passe l'ouvre encore")
+        banc.mourirEtRevenir { }
+        assertFalse("Changement interrompu." in banc.textes()); assertTrue("À jour" in banc.textes())
+        // mené à bien, ou annoncé comme raté, il n'y a rien à redire ensuite
+        FauxRangement.conduite = Conduite.HORS_LIGNE
+        banc.toucher("changer"); remplir(motDePasse = AUTRE_MDP); banc.toucher("continuer"); bonDoigt()
+        banc.attendreTexte("Rien n'a changé."); banc.tourner(); assertFalse("Changement interrompu." in banc.textes())
+        banc.toucher("OK"); banc.attendre("c'est noté") { etat?.changement == false }
+        FauxRangement.conduite = Conduite.NORMALE
+        banc.toucher("continuer"); bonDoigt(); banc.attendreTexte("Sauvegarde changée."); assertEquals(false, etat?.changement)
+    }
+
+    /** Un coffre vidé garde ses dernières fiches dans la sauvegarde. */
+    @Test fun `un coffre vide ne refait pas sa sauvegarde`() {
+        ouvrir()
+        val adresse = activer()
+        app.contentResolver.releasePersistableUriPermission(adresse, FLAG_GRANT_READ_URI_PERMISSION or FLAG_GRANT_WRITE_URI_PERMISSION)
+        coffre.supprimer(coffre.fiches.first().id); assertTrue(coffre.sauvegarde.mettreAJour())
+        for (f in coffre.fiches) coffre.supprimer(f.id)
+        Ecran.attendre()
+        banc.toucher("retrouver"); choisir(adresse)
+        banc.attendreTexte("Sauvegarde retrouvée."); banc.toucher("OK")
+        assertEquals(Fiches.toutes.toSet(), surLOrdinateur())
+        assertTrue("À jour" in banc.textes()); assertFalse("Changer la question ou le mot de passe" in banc.textes(), "${banc.textes()}")
+        coffre.enregistrer(null, null, Fiches.courriel); banc.attendreTexte("Changer la question ou le mot de passe")
     }
 
     /** Un autre téléphone écrit dans ce fichier depuis peu : le changer effacerait ses fiches. */
@@ -512,12 +561,6 @@ class EcranSauvegardeTest {
         ouvrir()
         jusquALaQuestion()
         banc.taper("reponse", REPONSE); banc.taper("mot_de_passe", MDP)
-        fun ecrits() = listOf("reponse", "mot_de_passe").map { banc.contenu(it) }
-        fun partirPuisRevenir(minutes: Long) {
-            banc.pilote.pause().stop()
-            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMinutes(minutes))
-            banc.pilote.restart().start().resume(); Ecran.attendre()
-        }
         partirPuisRevenir(9)
         assertEquals(listOf(REPONSE, MDP), ecrits())
         banc.tourner() // le mode sombre arrive avec le soir : Android refait l'écran, la personne n'est pas partie
@@ -527,6 +570,29 @@ class EcranSauvegardeTest {
         assertEquals(listOf("", ""), ecrits())
         repondre() // le fichier, lui, est toujours là
         banc.attendre("l'empreinte demandée") { gardien.demandes.isNotEmpty() }
+    }
+
+    /** Refermée avec des champs vides, la sauvegarde ne s'ouvrirait plus pour la personne, mais pour tous les autres. */
+    @Test fun `partir pendant l'ouverture, et revenir bien plus tard`() {
+        ouvrir(emptyList())
+        jusquALaQuestion(); repondre()
+        partirPuisRevenir(11)
+        banc.attendre("l'empreinte demandée") { gardien.demandes.isNotEmpty() }
+        assertEquals(listOf("", ""), ecrits())
+        bonDoigt()
+        banc.attendreTexte("Sauvegarde restaurée."); assertEquals(Fiches.toutes.toSet(), ouvrirTout())
+        banc.toucher("Continuer"); banc.attendreTexte("Sauvegarde activée.")
+        assertEquals(Fiches.toutes.toSet(), surLOrdinateur("ma sauvegarde.html"))
+    }
+
+    @Test fun `l'empreinte donnee bien plus tard`() {
+        ouvrir()
+        banc.toucher("activer"); remplir(); banc.toucher("continuer")
+        partirPuisRevenir(11)
+        bonDoigt()
+        assertTrue("Écrivez une question." in banc.textes(), "${banc.textes()}"); assertTrue(banc.actif("continuer")); assertNull(etat)
+        remplir(); banc.toucher("continuer"); bonDoigt()
+        banc.attendreTexte("Dans Google Drive")
     }
 
     @Test fun `quitter l'ecran oublie tout`() {

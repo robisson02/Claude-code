@@ -62,6 +62,12 @@ class SauvegardeAutoTest : BancCoffre() {
     }
 
     private fun plusTard(jours: Long) { auCalme(); vieillirLaSauvegarde(dossier, jours); relancer(); auCalme() }
+    /** Rien à écrire. Android attend seulement [jours] pour laisser Trousseau revoir son fichier. */
+    private fun rienQueLaVisite(jours: Long = 7) {
+        auCalme()
+        val attente = travaux.single().minLatencyMillis - jours * 24 * 3600_000
+        assertTrue("${attente / 1000} s", attente in -60_000L..10_000L)
+    }
 
     // ----- la vie ordinaire -----
 
@@ -71,14 +77,14 @@ class SauvegardeAutoTest : BancCoffre() {
         assertEquals(setOf(banque.propre(), carte.propre(), courriel.propre()), surLOrdinateur().toSet())
         assertTrue(etat.aJour); assertNull(etat.panne); assertTrue(etat.quand in avant..System.currentTimeMillis())
         assertEquals(QUESTION, etat.question); assertEquals("s.html", etat.nom); assertEquals(listOf(adresse), droits)
-        auCalme(); assertEquals("rien à faire", emptyList<JobInfo>(), travaux)
+        rienQueLaVisite()
 
         coffre.enregistrer(cle, null, mdp("Boutique Fictive", "Mimosa_2027"))
         auCalme()
         assertFalse(etat.aJour); assertFalse("pas tout de suite", "Boutique Fictive" in noms())
         assertEquals(listOf(10_000L), travaux.map { it.minLatencyMillis }); assertNull("elle attend son heure", travaux.single().requiredNetwork)
         assertTrue(leMomentVenu())
-        assertTrue("Boutique Fictive" in noms()); assertTrue(etat.aJour); assertEquals(emptyList<JobInfo>(), travaux)
+        assertTrue("Boutique Fictive" in noms()); assertTrue(etat.aJour); rienQueLaVisite()
         assertEquals("le même fichier", listOf("s.html"), FauxRangement.dossier.list()!!.toList())
 
         coffre.supprimer(coffre.fiches.first { it.nom == banque.nom }.id)
@@ -93,9 +99,9 @@ class SauvegardeAutoTest : BancCoffre() {
         val id = coffre.fiches.first { it.nom == banque.nom }.id
         coffre.noterUsage(id, "com.exemple.boutique"); auCalme()
         assertEquals(listOf("com.exemple.boutique"), coffre.fiche(id)!!.applis)
-        assertTrue(etat.aJour); assertEquals(emptyList<JobInfo>(), travaux)
-        relancer(); auCalme()
-        assertTrue(etat.aJour); assertEquals(emptyList<JobInfo>(), travaux); assertEquals(emptyList<String>(), FauxRangement.modes)
+        assertTrue(etat.aJour); rienQueLaVisite()
+        relancer()
+        rienQueLaVisite(); assertTrue(etat.aJour); assertEquals(emptyList<String>(), FauxRangement.modes)
     }
 
     @Test fun `le telephone redemarre avant l'envoi`() {
@@ -145,14 +151,37 @@ class SauvegardeAutoTest : BancCoffre() {
         assertEquals(setOf(courriel.nom), noms())
     }
 
+    /** Ni en retrouvant son fichier, ni en changeant de mot de passe : ce qu'il contient encore n'est plus nulle part ailleurs. */
+    @Test fun `un coffre vide garde son fichier tel quel`() {
+        val adresse = activer()
+        app.contentResolver.releasePersistableUriPermission(adresse, FLAG_GRANT_READ_URI_PERMISSION or FLAG_GRANT_WRITE_URI_PERMISSION)
+        coffre.supprimer(coffre.fiches.first { it.nom == banque.nom }.id)
+        assertTrue(leMomentVenu()); assertEquals(Panne.PERDUE, etat.panne)
+        for (f in coffre.fiches) coffre.supprimer(f.id)
+        val (page, quand) = FauxRangement.lire("s.html")!! to etat.quand
+        FauxRangement.modes.clear()
+        assertEquals(Rangement.IMPOSSIBLE, auto.ranger(adresse, preparee("un autre mot de passe"), false))
+        assertEquals(Panne.PERDUE, etat.panne); assertEquals(emptyList<Uri>(), droits)
+        assertEquals(Rangement.FAIT, auto.ranger(adresse, auto.telleQuelle()!!, false))
+        assertNull(etat.panne); assertTrue(etat.aJour); assertEquals(0L, etat.depuis); assertEquals(quand, etat.quand); assertEquals(listOf(adresse), droits)
+        assertEquals(emptyList<String>(), FauxRangement.modes); assertArrayEquals(page, FauxRangement.lire("s.html"))
+        // un endroit neuf, lui, ne fait rien perdre
+        assertEquals(Rangement.FAIT, auto.ranger(FauxRangement.fichier("autre.html"), preparee(), false))
+        assertEquals(0, surLOrdinateur("autre.html").size); assertArrayEquals(page, FauxRangement.lire("s.html"))
+        assertEquals(Rangement.DEJA_UNE_SAUVEGARDE, auto.ranger(adresse, auto.telleQuelle()!!, false))
+        coffre.enregistrer(cle, null, courriel)
+        assertTrue(leMomentVenu()); assertEquals(setOf(courriel.nom), noms("autre.html"))
+    }
+
     /** Rien ne change dans le coffre, et Drive ne prévient de rien : Trousseau va revoir son fichier chaque semaine. */
     @Test fun `un fichier supprime dans Drive finit par se remarquer`() {
         activer()
         plusTard(6)
-        assertEquals(emptyList<JobInfo>(), travaux)
+        rienQueLaVisite(jours = 1)
         plusTard(2); FauxRangement.modes.clear()
+        assertEquals(listOf(10_000L), travaux.map { it.minLatencyMillis })
         assertTrue(leMomentVenu())
-        assertNull("il est toujours là", etat.panne); assertEquals(emptyList<String>(), FauxRangement.modes); assertEquals(emptyList<JobInfo>(), travaux)
+        assertNull("il est toujours là", etat.panne); assertEquals(emptyList<String>(), FauxRangement.modes); rienQueLaVisite()
         plusTard(8); FauxRangement.fichier("s.html") // vidé, on ne sait comment
         assertTrue(leMomentVenu())
         assertEquals(3, surLOrdinateur().size)
@@ -314,6 +343,19 @@ class SauvegardeAutoTest : BancCoffre() {
         assertTrue(etat.aJour); assertEquals(listOf(adresse), droits)
     }
 
+    /** Trousseau peut être tué au milieu : il le saura en revenant, jusqu'à ce que la personne l'ait lu. */
+    @Test fun `un changement dont personne ne connait la fin`() {
+        val adresse = activer(); assertFalse(etat.changement)
+        auto.noterUnChangement(true); assertTrue(etat.changement)
+        relancer(); auCalme(); assertTrue(etat.changement)
+        coffre.enregistrer(cle, null, mdp("Boutique Fictive", "Mimosa_2027")); assertTrue(leMomentVenu()); assertTrue(etat.aJour)
+        assertTrue("la mise à jour d'après n'y change rien", etat.changement)
+        auto.noterUnChangement(false); relancer(); assertFalse(etat.changement)
+        auto.noterUnChangement(true); assertEquals(Rangement.FAIT, auto.ranger(adresse, preparee("un autre mot de passe"), false)); assertFalse(etat.changement)
+        relancer(); assertFalse(etat.changement)
+        auto.arreter(); auto.noterUnChangement(true); assertNull(auto.etat.value)
+    }
+
     /** On annonce « rien n'a changé » : l'ancien mot de passe doit donc rouvrir le fichier, quoi qu'il y soit resté. */
     @Test fun `changer de mot de passe, sans reseau au milieu`() {
         val adresse = activer()
@@ -396,6 +438,7 @@ class SauvegardeAutoTest : BancCoffre() {
         relancer(); auCalme()
         assertEquals(Panne.GARDEE, etat.panne); assertEquals(emptyList<JobInfo>(), travaux)
         assertTrue(auto.mettreAJour()); assertArrayEquals(page, FauxRangement.lire("s.html"))
+        assertEquals("la clé n'est plus la même", Rangement.IMPOSSIBLE, auto.ranger(adresse, auto.telleQuelle()!!, false)); assertEquals(Panne.GARDEE, etat.panne)
         assertEquals("même en choisissant de nouveau ce fichier", Rangement.DEJA_UNE_SAUVEGARDE, auto.ranger(adresse, preparee(), false))
         assertArrayEquals(page, FauxRangement.lire("s.html"))
         // restaurée, elle peut continuer
@@ -409,7 +452,8 @@ class SauvegardeAutoTest : BancCoffre() {
         activer()
         val page = FauxRangement.lire("s.html")!!
         fichier.writeText("abîmé"); relancer(); auCalme()
-        assertEquals(EtatCoffre.Illisible, coffre.etat.value); assertEquals(emptyList<JobInfo>(), travaux)
+        assertEquals(EtatCoffre.Illisible, coffre.etat.value)
+        assertTrue("la visite prévue avant n'y change rien", leMomentVenu()); assertArrayEquals(page, FauxRangement.lire("s.html")); assertEquals(emptyList<JobInfo>(), travaux)
         coffre.mettreDeCoteFichierIllisible()
         assertEquals(Panne.GARDEE, etat.panne)
         coffre.enregistrer(null, null, courriel); auCalme()

@@ -129,6 +129,21 @@ class SauvegardeDansLAppliTest {
         appli.toucher("sauvegarde"); assertTrue(appli.voit("Ce fichier contient maintenant la sauvegarde d'un autre téléphone. Activez-en une nouvelle pour celui-ci."))
     }
 
+    /** Fermée au milieu d'un changement, l'appli n'a rien pu en dire : l'accueil le dit, puis se tait. */
+    @Test fun `un changement interrompu se voit des l'accueil`() {
+        ouvrir {
+            val coffre = Coffre.de(RuntimeEnvironment.getApplication())
+            coffre.sauvegarde.ranger(FauxRangement.fichier("s.html"), coffre.preparerSauvegarde(Appli.cle(coffre), UnePage.QUESTION, UnePage.REPONSE, UnePage.MOT_DE_PASSE), false)
+            coffre.sauvegarde.noterUnChangement(true)
+        }
+        val textes = appli.textes()
+        assertTrue(textes.indexOf("Changement interrompu") in 0 until textes.indexOf(Fiches.banque.nom), "$textes")
+        appli.toucher("sauvegarde"); attendreTexte("Changement interrompu.")
+        appli.toucher("compris"); appli.attendre("c'est noté") { appli.coffre.sauvegarde.etat.value?.changement == false }
+        appli.retour()
+        assertTrue(appli.voit("À jour"), "${appli.textes()}"); assertFalse(appli.voit("Changement interrompu"))
+    }
+
     @Test fun `Android ferme l'appli pendant le choix de l'endroit`() {
         ouvrir()
         jusquAuChoixDeLEndroit()

@@ -558,6 +558,7 @@ def versions():
 
 def page_de_drive():
     """La dernière version de la sauvegarde. Elle ne dit rien à qui n'a pas la réponse et le mot de passe."""
+    attendre(lambda: versions() and not versions()[-1].endswith("/0"), "", 5, 0.5, None)  # Drive finit d'écrire après avoir rendu la main
     octets = adb("exec-out", f"run-as {CIBLE} cat files/drive/{versions()[-1]}", brut=True)
     contenu = octets.decode("utf-8", "replace")
     verifier(re.search(r'"format"\s*:\s*"trousseau-page"', contenu), "Drive a reçu une sauvegarde de Trousseau", contenu[:200])
@@ -1639,6 +1640,8 @@ def sauvegarde():
     ecran_de_la_sauvegarde()
     verifier(attendre(lambda: "À jour" in lisible("appli"), "", 10, sinon=None), "l'écran dit « À jour »", lisible("appli")[:300])
     photo("sauvegarde-a-jour")
+    visite = re.search(r"Minimum latency: (\S+)", shell(f"dumpsys jobscheduler {PAQUET}"))
+    noter(f"prochaine visite du fichier par Trousseau : {visite[1] if visite else 'aucune de prévue'}")
 
 
 @scenario
