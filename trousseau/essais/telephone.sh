@@ -17,6 +17,7 @@ SERIE=emulator-5554
 # Sans cela, avdmanager et l'émulateur ne cherchent pas toujours au même endroit (il dépend de XDG_CONFIG_HOME).
 export ANDROID_AVD_HOME=${ANDROID_AVD_HOME:-$HOME/.android/avd}
 export PATH="$SDK/platform-tools:$SDK/emulator:$SDK/cmdline-tools/latest/bin:$PATH"
+if [ -n "${GITHUB_PATH:-}" ]; then echo "$SDK/platform-tools" >> "$GITHUB_PATH"; fi # adb, pour les étapes suivantes
 mkdir -p "$SORTIE" "$ANDROID_AVD_HOME"
 
 dire() { echo "$(date +%T) $*"; }
