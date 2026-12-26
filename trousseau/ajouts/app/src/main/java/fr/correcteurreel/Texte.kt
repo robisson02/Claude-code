@@ -58,6 +58,12 @@ fun appliquerCasse(mot: String, modele: Casse): String = when (modele) {
     else -> mot
 }
 
+private val PETITS_MOTS_DES_NOMS = setOf("sur", "sous", "de", "du", "des", "la", "le", "les", "en", "et", "lès", "aux")
+
+/** « saint-jean-de-luz » → « Saint-Jean-de-Luz ». */
+fun enNomPropre(mot: String): String = mot.split('-')
+    .mapIndexed { i, partie -> if (i > 0 && partie in PETITS_MOTS_DES_NOMS) partie else partie.replaceFirstChar(Char::uppercase) }.joinToString("-")
+
 /** Un mot du texte, avec sa position et sa place dans la phrase. */
 data class Mot(
     val texte: String,

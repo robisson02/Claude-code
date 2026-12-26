@@ -6,6 +6,8 @@ package fr.correcteurreel
 private const val PENALITE_DISTANCE = 2.0
 /** Pénalité quand on change un accent que l'utilisateur a explicitement tapé (« è » au lieu de « ê »). */
 private const val PENALITE_ACCENT_TAPE = 0.7
+/** La même, bien plus forte, quand le mot tapé existe tel quel : il faut un contexte sans ambiguïté (« la tète »). */
+private const val PENALITE_ACCENT_CHANGE = 2.0
 /** Fréquence attribuée à un mot appris (en occurrences par million, comme le lexique). */
 private const val FREQ_MOT_APPRIS = 10.0
 /**
@@ -80,9 +82,8 @@ class Correcteur(val lexique: Lexique, var profil: ProfilUtilisateur = ProfilUti
 
         if (profil.estValide(f)) {
             // « paul » → « Paul » : un mot qui n'existe que comme nom propre prend une majuscule.
-            val lectures = lexique.lectures(f)
-            if (modele == Casse.MINUSCULES && lectures.isNotEmpty() && lectures.all { it.cgram == "NPR" }) {
-                return AnalyseMot(mot, true, appliquerCasse(f, Casse.CAPITALE), true, raison = "nom propre", distance = 0.0)
+            if (modele == Casse.MINUSCULES && lexique.estNomPropre(f)) {
+                return AnalyseMot(mot, true, enNomPropre(f), true, raison = "nom propre", distance = 0.0)
             }
             // « c'est Marie » ne devient pas « Marié ».
             val accentue = (if (nomPropre) null else versionAccentuee(f, contexte)) ?: return AnalyseMot(mot, valide = true)
@@ -188,7 +189,7 @@ class Correcteur(val lexique: Lexique, var profil: ProfilUtilisateur = ProfilUti
         var meilleur: String? = null
         var meilleurScore = 0.0
         for (m in jumeaux) {
-            val s = score(m, contexte) - penaliteAccents(f, m)
+            val s = score(m, contexte) - PENALITE_ACCENT_CHANGE * accentsChanges(f, m)
             if (s - base >= ECART_VERSION_ACCENTUEE && (meilleur == null || s > meilleurScore)) {
                 meilleur = m
                 meilleurScore = s
@@ -196,6 +197,10 @@ class Correcteur(val lexique: Lexique, var profil: ProfilUtilisateur = ProfilUti
         }
         return meilleur
     }
+
+    /** Nombre d'accents tapés que le candidat ne garde pas : on oublie un accent, on n'en ajoute pas par erreur (« équipé », « tété »). */
+    private fun accentsChanges(tape: String, candidat: String): Int =
+        if (tape.length != candidat.length) 0 else tape.indices.count { tape[it] != candidat[it] && sansAccents(tape[it].toString()) != tape[it].toString() }
 
     /** Probabilité (logarithmique) d'un mot ici : fréquence + habitudes de l'utilisateur + contexte. */
     fun score(m: String, contexte: ContexteMot = ContexteMot()): Double {
@@ -249,6 +254,7 @@ class Correcteur(val lexique: Lexique, var profil: ProfilUtilisateur = ProfilUti
     fun ecrire(m: String, modele: Casse): String {
         val appris = profil.ecriture(m)
         if (appris != null && casse(appris) != Casse.MINUSCULES && modele == Casse.MINUSCULES) return appris
+        if (appris == null && modele == Casse.MINUSCULES && lexique.estNomPropre(m)) return enNomPropre(m)
         return appliquerCasse(appris ?: m, modele)
     }
 

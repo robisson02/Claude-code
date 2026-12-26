@@ -191,6 +191,9 @@ class Lexique {
 
     fun estAbreviation(mot: String) = aCategorie(mot, ABREVIATION)
 
+    /** « paul », mais pas « pierre » ni « rose ». */
+    fun estNomPropre(mot: String) = lectures(mot).let { l -> l.isNotEmpty() && l.all { it.cgram == "NPR" } }
+
     /** « chouquettes », « followers » : le pluriel en « s » d'un nom ou d'un adjectif connu. */
     fun estPlurielRegulier(mot: String): Boolean {
         val singulier = forme(mot).takeIf { it.length > 3 && it.endsWith('s') }?.dropLast(1) ?: return false

@@ -14,19 +14,19 @@ import kotlin.test.assertTrue
 
 /**
  * Le français de tous les jours, tapé touche par touche sur le clavier entier : une phrase juste ressort telle quelle, et les
- * fautes les plus courantes sont réparées. La majuscule du début est affaire du clavier : elle ne compte pas ici.
+ * fautes les plus courantes sont réparées. Les majuscules ne comptent que dans la liste « exactes ».
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(shadows = [ServiceBranche::class, AttenteSansLimite::class], qualifiers = BancClavier.TELEPHONE)
 class FrappeCouranteTest {
-    private fun verifier(cas: List<Pair<String, String>>) {
+    private fun verifier(cas: List<Pair<String, String>>, majuscules: Boolean = false) {
         val clavier = BancClavier(rapide = true)
         val echecs = cas.mapNotNull { (tape, voulu) ->
             clavier.moteur(true).viderHistorique()
             clavier.ouvrirChamp("")
             clavier.taper("$tape ")
             val ecrit = clavier.texte.trimEnd()
-            if (ecrit.equals(voulu, ignoreCase = true)) null else "« $tape » → « $ecrit » (attendu « $voulu »)"
+            if (ecrit.equals(voulu, ignoreCase = !majuscules)) null else "« $tape » → « $ecrit » (attendu « $voulu »)"
         }
         assertTrue(echecs.isEmpty(), "${echecs.size} échec(s) :\n" + echecs.joinToString("\n"))
     }
@@ -38,6 +38,9 @@ class FrappeCouranteTest {
     @Test fun `une phrase juste ne change pas`() = verifier(cas("justes"))
 
     @Test fun `les fautes courantes se réparent`() = verifier(cas("fautes"))
+
+    /** « en Chine » et « joyeux Noël », mais « tu iras » et « un ovni » ; « tu me surprends » ne devient pas « sur prends ». */
+    @Test fun `les noms propres ont leur majuscule, les mots ordinaires restent entiers`() = verifier(cas("exactes"), majuscules = true)
 
     /** « tu es la » attend de savoir si la phrase est finie : une ponctuation tapée à part ou une double espace le disent aussi. */
     @Test fun `la fin de la phrase relit le dernier mot, sauf dans un mot de passe`() {

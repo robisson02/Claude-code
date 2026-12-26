@@ -14,6 +14,9 @@ private val ACCORD = Regex("([lnst]?e)?s?")
 /** « er » dans « 1er », « km » dans « 10 km » : une abréviation, que le clavier garde telle quelle. */
 fun suitUnNombre(avant: CharSequence?, mot: String) = avant?.lastOrNull()?.isDigit() == true && forme(mot) in APRES_UN_NOMBRE
 
+/** Des mots du dictionnaire que l'on tape presque toujours pour autre chose : « s'il », « y a », « t'étais ». */
+private val SANS_APOSTROPHE = setOf("sil", "ya", "tétais")
+
 private val APRES_UN_NOMBRE = ("er re ère ere e ème eme è nd nde h min mn s sec ms j km m dm cm mm m² m³ kg g mg t l dl cl ml kw kwh w v ah mah " +
     "go mo ko to € eur k ke x pers ch cv ans").split(' ').toSet()
 
@@ -48,11 +51,21 @@ class Saisie(val correcteur: Correcteur) {
 
     /**
      * Notre lexique n'a ni majuscules ni « œ » : quand le clavier propose le même mot, il sait mieux l'écrire (« Paris »,
-     * « SNCF », « écœurant »), sauf s'il le connaît aussi comme nous (« pierre », « rose »).
+     * « SNCF », « écœurant »), sauf s'il le connaît aussi comme nous (« pierre », « rose »). Il met pourtant des majuscules
+     * à bien des mots ordinaires (« tu IRAS », « un OVNI », « Soufflez ») : ceux du lexique gardent leurs minuscules.
      */
-    private fun commeLeClavier(mot: String, modele: Casse, parForme: Map<String, List<String>>): String {
+    private fun commeLeClavier(mot: String, modele: Casse, parForme: Map<String, List<String>>, ctx: ContexteMot): String {
         val memes = parForme[forme(mot)].orEmpty().map { appliquerCasse(it, modele) }
+            .filter { it == mot || !it.equals(mot, ignoreCase = true) || prendUneMajuscule(forme(mot).substringAfterLast('\''), ctx) }
         return if (modele == Casse.MIXTE || mot in memes) mot else memes.firstOrNull() ?: mot
+    }
+
+    private fun prendUneMajuscule(f: String, ctx: ContexteMot): Boolean = with(correcteur.lexique) {
+        // « Jean », mais « un jean »
+        !contient(f) || aCategorie(f, "SIG") ||
+            // « à Paris », mais « les paris sont ouverts »
+            (f in NOMS_PROPRES && (f != "paris" || DETERMINANTS[ctx.precedent?.let(::forme)]?.second != "p")) ||
+            (aCategorie(f, "NPR") && !(aCategorie(f, "NOM") && ctx.precedent?.let(::forme) in DETERMINANTS))
     }
 
     private fun lettres(s: String) = cle(s).filter(Char::isLetter)
@@ -60,15 +73,13 @@ class Saisie(val correcteur: Correcteur) {
     /**
      * Mots collés : le clavier propose les mêmes lettres avec une séparation (« par contre », « je suis », « s'il »).
      * Le moteur, lui, ne sait que mettre un autre mot (« parcmètre », « jésus ») : il laisse alors le clavier décider.
-     * Un mot du dictionnaire (« sil ») n'est concerné que si c'est la meilleure proposition ; un mot appris, jamais.
+     * Un mot qui existe (« surprends », « lavais ») ne se coupe jamais, sauf ceux qu'on n'écrit que faute d'apostrophe (« sil »).
      */
     private fun clavierSepare(tape: String, mot: Mot, valide: Boolean, propositions: List<String>): Boolean {
         val attendu = lettres(tape)
         val separations = tape.count { !it.isLetter() }
         val rang = propositions.indexOfFirst { p -> p.count { !it.isLetter() } > separations && lettres(p) == attendu }
-        // « bonjours » n'est pas « bon jours », ni « oula » « ou la ».
-        return if (valide) rang == 0 && !correcteur.profil.estAppris(mot.forme) && with(correcteur.lexique) { !estPlurielRegulier(mot.forme) && !estAbreviation(mot.forme) }
-        else rang >= 0
+        return if (valide) rang == 0 && mot.forme in SANS_APOSTROPHE && !correcteur.profil.estAppris(mot.forme) else rang >= 0
     }
 
     /**
@@ -107,10 +118,10 @@ class Saisie(val correcteur: Correcteur) {
         val modele = casse(tape)
         if (suitUnNombre(motPrecedent, dernier.forme)) return Avis(null, true, emptyList())
         val connue = correcteur.fauteConnue(dernier.forme) != null
-        // Le clavier connaît le mot tapé, écrit autrement : à lui de décider, sinon « france » deviendrait « francs ».
-        if (!connue && commeLeClavier(tape, modele, propositionsClavier.take(1).groupBy(::forme)) != tape &&
-            !correcteur.profil.estAppris(dernier.forme) && !correcteur.lexique.estAbreviation(dernier.forme)) return null
         val ctx = contexte(parties, motPrecedent, debutPhrase)
+        // Le clavier connaît le mot tapé, écrit autrement : à lui de décider, sinon « france » deviendrait « francs ».
+        if (!connue && commeLeClavier(tape, modele, propositionsClavier.take(1).groupBy(::forme), ctx) != tape &&
+            !correcteur.profil.estAppris(dernier.forme) && !correcteur.lexique.estAbreviation(dernier.forme)) return null
         val analyse = correcteur.analyserMot(dernier.texte, ctx)
         // « sushis », « commercialise » : le dictionnaire du clavier connaît des mots qui manquent au nôtre. Il ne leur manque rien,
         // sauf parfois un accent (« les salaries »).
@@ -126,9 +137,9 @@ class Saisie(val correcteur: Correcteur) {
             !connue && dernier.texte.startsWith(it) && ACCORD.matches(dernier.texte.removePrefix(it)) && correcteur.lexique.aCategorie(it, "NOM", "ADJ")
         }
         val parForme = propositionsClavier.groupBy(::forme)
-        val ecrite = correction?.let { commeLeClavier(debut + it, modele, parForme) }
+        val ecrite = correction?.let { commeLeClavier(debut + it, modele, parForme, ctx) }
         val propositions = (listOfNotNull(ecrite) +
-            (correcteur.suggestions(dernier.texte, ctx) + analyse.suggestions).map { commeLeClavier(debut + it, modele, parForme) })
+            (correcteur.suggestions(dernier.texte, ctx) + analyse.suggestions).map { commeLeClavier(debut + it, modele, parForme, ctx) })
             .filter { it != tape }
             .distinct()
         return Avis(ecrite?.takeIf { it != tape }, analyse.valide || connuDuClavier, propositions)

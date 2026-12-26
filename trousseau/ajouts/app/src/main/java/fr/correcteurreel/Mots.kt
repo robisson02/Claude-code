@@ -55,3 +55,22 @@ val OUVRANTS = setOf(
 )
 
 val INTERROGATIFS = setOf("qu'", "pourquoi", "où", "comment", "quand", "quoi", "qui", "combien")
+
+/**
+ * Lexique 3 range ces noms propres et ces sigles parmi les noms communs ou les verbes (« il écosse des pois ») :
+ * le clavier leur met leur majuscule, même après un déterminant (« la Chine », « le TGV »).
+ */
+val NOMS_PROPRES: Set<String> = """
+    mme mlle jésus noël toussaint pourim halloween napoléon vénus apollon cendrillon tintin tarzan picsou
+    ève virginie luis jenny richard élie joseph renée renaud walter gaspard alexandra mary jacob victoria henry casimir alvin
+    tommy blaise jasper juan merlin sara gilbert cassandre franklin paolo olympe ramon bertha louise oliver barbara jacqueline carole
+    florence célestin marceline marie-louise antonin balthazar lancelot moïse berthe marianne octavia maïa bonnie bobby morgane
+    martinez lopes williams roberts guetta contreras lynch spencer wallace blair collignon fournier rousseau voltaire matisse richelieu
+    paris nice bourges quimper limoges perpignan calais dunkerque beauvais étampes guéret aubusson cavaillon châteaubriant vichy
+    tournai bruges berlin munich francfort boston mexico pékin venise milan lima tripoli manhattan portland york phoenix
+    notre-dame mont-blanc pont-neuf saint-michel saint-pierre saint-siège trianon sorbonne tamise nil gironde auvergne huez
+    amérique angleterre écosse allemagne belgique brésil californie canada castille catalogne chine chypre hollande inde indes japon
+    malouines maryland mongolie panama pérou suède terre-neuve valais yorkshire zanzibar extrême-orient
+    paypal coca-cola nescafé fiat airbus kodak macintosh bayer
+    tgv rer sms gps rib caf chu pc usa hiv lsd ibm
+""".split(Regex("\\s+")).filterTo(HashSet()) { it.isNotEmpty() }
