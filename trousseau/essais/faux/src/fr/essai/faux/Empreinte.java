@@ -24,10 +24,25 @@ public class Empreinte extends Activity {
                 | Intent.FLAG_ACTIVITY_NO_ANIMATION | Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS));
     }
 
+    private boolean montree;
+
     @Override
     protected void onCreate(Bundle etat) {
         super.onCreate(etat);
-        if (cipher == null) { finish(); return; }
+        if (cipher == null) finish();
+    }
+
+    /** Pas avant d'être vraiment à l'écran : Android referme aussitôt une demande dont l'appli n'est pas encore devant. */
+    @Override
+    public void onWindowFocusChanged(boolean devant) {
+        super.onWindowFocusChanged(devant);
+        Log.i("FAUX", "Empreinte.devant " + devant);
+        if (devant) montrer();
+    }
+
+    private void montrer() {
+        if (montree || cipher == null || isFinishing()) return;
+        montree = true;
         new BiometricPrompt.Builder(this).setTitle(titre)
                 .setAllowedAuthenticators(Authenticators.BIOMETRIC_STRONG | Authenticators.DEVICE_CREDENTIAL)
                 .setConfirmationRequired(false).build()
@@ -54,6 +69,10 @@ public class Empreinte extends Activity {
 
     private void fermer() { finishAndRemoveTask(); overridePendingTransition(0, 0); }
 
-    @Override protected void onResume() { super.onResume(); Log.i("FAUX", "Empreinte.onResume"); }
+    @Override protected void onResume() {
+        super.onResume();
+        Log.i("FAUX", "Empreinte.onResume");
+        getWindow().getDecorView().postDelayed(this::montrer, 1500); // au cas où la fenêtre ne serait jamais annoncée
+    }
     @Override protected void onPause() { super.onPause(); Log.i("FAUX", "Empreinte.onPause"); }
 }

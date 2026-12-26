@@ -87,6 +87,7 @@ SYSTEME = {
     "suite": "dit=(suivant|next|plus|more|j.accepte|i agree|agree|accepter|continuer|continue|démarrer|start|activer)",
     "fini": "dit=(ok|terminé|done|terminer|finish)",
     "accepter": "id=button1 | dit=ok",  # avertissements d'Android avant d'autoriser un clavier
+    "patienter": "id=aerr_wait | dit=(attendre|wait)",  # « … ne répond pas »
 }
 TOUCHES = {" ": r"(?s).*\b(espace|space)\b.*", "maj": r"maj|shift", "symboles": r"symboles|symbols",
            "lettres": r"lettres|letters", "retour": r"supprimer|delete",
@@ -316,7 +317,8 @@ def interrupteur(repere, ou):
 
 
 def glisser_vers_le_haut(ou):
-    g, h, d, b = next(f["cadre"] for f in fenetres() if OU[ou](f))
+    # Entre deux écrans, la fenêtre disparaît un instant.
+    g, h, d, b = attendre(lambda: next((f["cadre"] for f in fenetres() if OU[ou](f)), None), f"une fenêtre ({ou})", 10)
     if ou == "clavier":  # la fenêtre du clavier couvre parfois tout l'écran : on se règle sur ce qu'on y voit
         g, h, d, b = union_visible("clavier")
     x = (g + d) // 2
@@ -566,16 +568,30 @@ def droits_root():
     dire(f"  droits root : {'oui' if RACINE else 'non (' + r.strip()[:60] + ')'}")
 
 
+def redemarrer():
+    """Un vrai redémarrage, comme avec le bouton du téléphone."""
+    adb("reboot")
+    time.sleep(8 * LENTEUR)
+    subprocess.run(["adb", "-s", SERIE, "wait-for-device"], timeout=240 * LENTEUR)
+    attendre_demarrage()
+    if RACINE:
+        droits_root()
+    journal_continu()
+
+
 def en_francais():
-    """La langue du téléphone de la personne. Elle n'est lue qu'au lancement d'Android : on relance donc sa partie Java."""
+    """La langue du téléphone de la personne. Elle n'est lue qu'au démarrage. Relancer seulement la partie Java d'Android
+    (stop, start) va plus vite, mais fige l'interface d'Android 16 et 17 une demi-minute, avec un message par-dessus tout."""
     if re.search(r"^config: \S*\bfr-rFR\b", shell("am get-config"), re.M):
         return
     if not RACINE:
         dire("  image sans root : le système reste en anglais, seule l'appli passe en français")
         shell(f"cmd locale set-app-locales {PAQUET} --user 0 --locales fr-FR")
         return
-    shell("setprop persist.sys.locale fr-FR; settings delete system system_locales; setprop sys.boot_completed 0; stop; start")
-    attendre_demarrage()
+    # hide_error_dialogs n'est lu, lui aussi, qu'au démarrage : une appli du système trop lente est relancée sans message.
+    shell("settings put global hide_error_dialogs 1; setprop persist.sys.locale fr-FR; settings delete system system_locales; "
+          "sleep 3; sync")  # Android enregistre ses réglages avec un peu de retard
+    redemarrer()
     if not re.search(r"^config: \S*\bfr-rFR\b", shell("am get-config"), re.M):
         dire("  le téléphone est resté dans sa langue d'origine")
 
@@ -584,7 +600,7 @@ def regler():
     """Ce qui rend le téléphone prévisible : ni animations, ni mise en veille, ni remplissage automatique concurrent."""
     shell("; ".join([
         "settings put global window_animation_scale 0", "settings put global transition_animation_scale 0",
-        "settings put global animator_duration_scale 0", "settings put global hide_error_dialogs 1",
+        "settings put global animator_duration_scale 0",
         "settings put secure show_ime_with_hard_keyboard 1", "settings put secure autofill_service null",
         "settings put secure speak_password 1",  # sinon HeliBoard nomme « Point » toutes ses touches sur un mot de passe
         "settings put secure immersive_mode_confirmations confirmed", "settings put system screen_off_timeout 1800000",
@@ -654,7 +670,10 @@ def poser_code_et_empreinte():
 def avancer_pose():
     """Un pas dans l'assistant des Réglages, quel que soit l'écran où il en est."""
     fs = fenetres()
-    if trouver(SYSTEME["saisie_code"], "reglages", fs):
+    if b := trouver(SYSTEME["patienter"], "choix", fs):
+        dire("  une appli du système ne répond pas, on patiente")
+        taper_ici(*centre(b))
+    elif trouver(SYSTEME["saisie_code"], "reglages", fs):
         shell(f"input text {CODE}; input keyevent 66")
         time.sleep(2 * LENTEUR)
     elif "Enroll" in (attend_un_doigt() or ""):
@@ -777,7 +796,7 @@ def champ_de_saisie(repere):
 def remplir(repere, texte):
     """Remplit un champ de NOTRE formulaire par des touches envoyées au système : ici on n'essaie pas le clavier."""
     for _ in range(5):
-        n = champ_de_saisie(repere)
+        n = attendre(lambda: champ_de_saisie(repere), "", 2, sinon=None)
         if n:
             break
         glisser_vers_le_haut("appli")
@@ -1146,17 +1165,17 @@ def mise_a_jour():
 def redemarrage():
     """Avant le premier déverrouillage, le clavier marche sans rien montrer ; après, le coffre est là."""
     fiches_pretes("motdepasse", "email")
-    adb("reboot")
-    time.sleep(8 * LENTEUR)
-    subprocess.run(["adb", "-s", SERIE, "wait-for-device"], timeout=240 * LENTEUR)
-    attendre_demarrage()
-    if RACINE:
-        droits_root()
-    journal_continu()
+    redemarrer()
     shell("input keyevent 224")
     attendre(regarder, "", 40, 1, None)
     shell(f"am start --activity-clear-top -n {CIBLE}/.SurVerrou --es champ email --ez vider true")
-    attendre(lambda: (e := cible("SurVerrou")) and e["premier_plan"] and e["clavier"], "clavier avant le premier déverrouillage", 40)
+    attendre(lambda: (e := cible("SurVerrou")) and e["premier_plan"] and e["champs"], "champs montrés avant le premier déverrouillage", 40)
+    for _ in range(6):  # les derniers réglages du démarrage recréent l'écran et peuvent emporter le clavier : on retouche le champ
+        if attendre(lambda: (e := cible("SurVerrou")) and e["clavier"], "", 5, sinon=None):
+            break
+        taper_ici(*centre(cible("SurVerrou")["champs"]["email"]))
+    else:
+        raise Echec("aucun clavier avant le premier déverrouillage, même en touchant le champ")
     time.sleep(2 * LENTEUR)
     photo("avant-premier-deverrouillage")
     vu = lisible("clavier")
@@ -1371,7 +1390,7 @@ def main():
             ("démarrage", attendre_demarrage), ("droits root", droits_root), ("journal", journal_continu),
             ("cible", lambda: installer(ARGS.cible, "la cible")),
             ("appli", lambda: installer(ARGS.ancienne or ARGS.appli, "l'appli")),
-            ("français", en_francais), ("journal", journal_continu), ("réglages", regler), ("yeux", brancher_les_yeux),
+            ("français", en_francais), ("réglages", regler), ("yeux", brancher_les_yeux),
             ("code et empreinte", poser_code_et_empreinte), ("clavier", choisir_clavier)]
         debut = time.monotonic()
         for nom, action in preparation:
