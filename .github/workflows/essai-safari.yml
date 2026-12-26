@@ -1,0 +1,87 @@
+# Passager, à supprimer : comment Safari ouvre un fichier local, avec et sans l'outil de test d'Apple.
+name: Essai de Safari
+
+on:
+  push:
+    paths:
+      - ".github/workflows/essai-safari.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  safari:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Fichier local dans Safari
+        run: |
+          mkdir captures
+          cat > captures/essai.mjs <<'FIN'
+          import { execFileSync, spawn } from 'node:child_process'
+          import { readFileSync, writeFileSync } from 'node:fs'
+          import { createServer } from 'node:http'
+          import { resolve } from 'node:path'
+          import { pathToFileURL } from 'node:url'
+          const pause = ms => new Promise(suite => setTimeout(suite, ms))
+          const app = 'trousseau/ajouts/app/src/'
+          const donnees = readFileSync(app + 'test/resources/sauvegarde-python.json', 'utf8').replaceAll('<', '\\u003c')
+          const page = readFileSync(app + 'main/assets/sauvegarde.html', 'utf8').replace('@DONNEES@', () => donnees)
+          writeFileSync('captures/Exemple.html', page)
+          const temoin = `<script>(async () => {
+            const dire = t => { new Image().src = 'http://127.0.0.1:8123/?' + encodeURIComponent(t) }, $ = id => document.getElementById(id)
+            dire('départ : ' + location.protocol + ' secure=' + isSecureContext + ' subtle=' + typeof crypto.subtle + ' question visible=' + !!$('fermee').offsetParent + ' ' + navigator.userAgent)
+            $('reponse').value = "mamie coeur d'ete"; $('motdepasse').value = 'Quatre MOTS jamaisreunis'
+            const debut = Date.now(); $('ouvrir').click()
+            for (let n = 0; n < 300 && !$('ouverte').offsetParent; n++) await new Promise(suite => setTimeout(suite, 100))
+            dire('fin : ouverte=' + !!$('ouverte').offsetParent + ' fiches=' + document.querySelectorAll('article').length + ' en ' + (Date.now() - debut) + ' ms ; message=' + $('message').textContent)
+          })()</` + `script></body>`
+          const sansRegle = page.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, '')
+          console.log('règle de sécurité retirée du témoin :', sansRegle !== page)
+          writeFileSync('captures/Temoin.html', sansRegle.replace('</body>', () => temoin))
+          let recu = []
+          const serveur = createServer((d, r) => {
+            if (d.url === '/page') { r.setHeader('content-type', 'text/html; charset=utf-8'); return r.end(page) }
+            if (d.url.startsWith('/?')) { recu.push(decodeURIComponent(d.url.slice(2))); console.log('  reçu :', recu.at(-1)) }
+            r.end()
+          })
+          await new Promise(suite => serveur.listen(8123, '127.0.0.1', suite))
+
+          console.log('--- avec safaridriver')
+          const pilote = spawn('safaridriver', ['--port', '4999'], { stdio: 'inherit' })
+          const demander = async (m, c, corps) => (await (await fetch('http://127.0.0.1:4999' + c, { method: m, body: corps && JSON.stringify(corps), headers: { 'content-type': 'application/json' } })).json()).value
+          for (let n = 0; n < 100; n++) try { await demander('GET', '/status'); break } catch { await pause(100) }
+          const ouverte = await demander('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'safari' } } })
+          console.log(JSON.stringify(ouverte.capabilities ?? ouverte))
+          const s = '/session/' + ouverte.sessionId
+          const ETAT = 'return [location.href, document.title, document.readyState, typeof crypto.subtle, isSecureContext, !!document.querySelector("#fermee")?.offsetParent, (document.body?.innerText ?? "").slice(0, 300)]'
+          for (const url of [pathToFileURL(resolve('captures/Exemple.html')).href, 'http://localhost:8123/page', 'http://127.0.0.1:8123/page']) {
+            console.log(url, '→', JSON.stringify(await demander('POST', s + '/url', { url })))
+            await pause(2000)
+            console.log('   ', JSON.stringify(await demander('POST', s + '/execute/sync', { script: ETAT, args: [] })))
+          }
+          await demander('DELETE', s)
+          pilote.kill()
+          await pause(1500)
+
+          for (const nom of ['Exemple', 'Temoin']) {
+            console.log('--- ouvert comme un fichier :', nom)
+            execFileSync('open', ['-a', 'Safari', `captures/${nom}.html`])
+            for (let n = 0; n < (nom === 'Temoin' ? 45 : 7) && !recu.some(t => t.startsWith('fin')); n++) await pause(1000)
+            try { execFileSync('screencapture', ['-x', `captures/ecran-${nom}.png`]) } catch (e) { console.log('pas de capture :', e.message) }
+          }
+          process.exit(recu.some(t => t.includes('ouverte=true')) ? 0 : 1)
+          FIN
+          node captures/essai.mjs
+
+      - name: Captures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: safari
+          path: captures
+          retention-days: 7
