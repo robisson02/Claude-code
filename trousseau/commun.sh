@@ -7,8 +7,8 @@ HELIBOARD_VERSION=$(cat "$ICI/heliboard-version")
 HELIBOARD_DEPOT=${HELIBOARD_DEPOT:-https://github.com/HeliBorg/HeliBoard.git}
 TRAVAIL=$ICI/build/heliboard
 
-# Un dépôt de bibliothèques qui répond « trop de demandes » : Gradle réessaie pendant deux minutes, au lieu de trois secondes.
-export GRADLE_OPTS="${GRADLE_OPTS:-} -Dorg.gradle.internal.repository.max.tentatives=8 -Dorg.gradle.internal.repository.initial.backoff=1000"
+# Un dépôt de bibliothèques qui répond « trop de demandes » : Gradle réessaie pendant huit minutes, au lieu de trois secondes.
+export GRADLE_OPTS="${GRADLE_OPTS:-} -Dorg.gradle.internal.repository.max.tentatives=10 -Dorg.gradle.internal.repository.initial.backoff=1000"
 
 echec() {
   echo "✗ $1" >&2

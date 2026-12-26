@@ -32,6 +32,7 @@ certe certes
 champignion champignon
 champignions champignons
 chauffeure chauffeur
+clea cela
 colége collège
 comerçant commerçant
 comerçants commerçants
