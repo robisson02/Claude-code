@@ -41,6 +41,7 @@ public class Clavier extends InputMethodService {
     private String aTaper, paquet;     // valeur en attente et champ qui l'a demandée
     private int champ;
     private final Handler minuterie = new Handler(Looper.getMainLooper());
+    private final Runnable refermer = () -> { ouverte = null; remplirBande(); };
 
     @Override
     public View onCreateInputView() {
@@ -168,7 +169,8 @@ public class Clavier extends InputMethodService {
         try {
             Empreinte.demander(this, "Remplir avec " + f.optString("nom"), Reserve.pourDechiffrer(f), cipher -> {
                 ouverte = Reserve.ouvrir(f, cipher);
-                minuterie.postDelayed(() -> { ouverte = null; remplirBande(); }, minute());
+                minuterie.removeCallbacks(refermer); // la minute de la fiche précédente ne compte plus
+                minuterie.postDelayed(refermer, minute());
                 aTaper = ouverte.optString(ouverte.has("motdepasse") ? "motdepasse" : "numero");
                 if (defaut().equals("presse")) getSystemService(android.content.ClipboardManager.class)
                         .setPrimaryClip(android.content.ClipData.newPlainText("", aTaper));
