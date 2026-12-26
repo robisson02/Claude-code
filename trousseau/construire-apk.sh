@@ -27,7 +27,7 @@ OUTILS=$(outils_du_sdk)
 echo "→ Compilation"
 APP=$TRAVAIL/app/build/outputs
 rm -rf "$APP/apk/nouserlib" "$ICI/build/Trousseau.apk"
-(cd "$TRAVAIL" && ./gradlew :app:assembleNouserlib -Ptrousseau.versionCode="$VERSION")
+gradle :app:assembleNouserlib -Ptrousseau.versionCode="$VERSION"
 
 # Gradle ne reçoit ni la clé ni son mot de passe : il garde sur le disque les options qu'on lui donne.
 echo "→ Signature"

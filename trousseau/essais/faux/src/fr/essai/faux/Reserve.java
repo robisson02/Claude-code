@@ -134,7 +134,7 @@ final class Reserve {
 
     /** « Mamie Cœur » et « mamie coeur » sont la même réponse. */
     private static String net(String texte) {
-        return Normalizer.normalize(texte, Normalizer.Form.NFKD).toLowerCase().replace("œ", "oe").replaceAll("[^\\p{L}\\p{N}]+", "");
+        return Normalizer.normalize(texte, Normalizer.Form.NFKD).toLowerCase().replace("œ", "oe").replace("°", "o").replaceAll("[^\\p{L}\\p{N}]+", "");
     }
 
     private static String chiffrer(JSONObject o, byte[] cle) throws Exception {

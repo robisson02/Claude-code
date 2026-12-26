@@ -7,8 +7,12 @@ HELIBOARD_VERSION=$(cat "$ICI/heliboard-version")
 HELIBOARD_DEPOT=${HELIBOARD_DEPOT:-https://github.com/HeliBorg/HeliBoard.git}
 TRAVAIL=$ICI/build/heliboard
 
-# Un dépôt de bibliothèques qui répond « trop de demandes » : Gradle réessaie pendant huit minutes, au lieu de trois secondes.
-export GRADLE_OPTS="${GRADLE_OPTS:-} -Dorg.gradle.internal.repository.max.tentatives=10 -Dorg.gradle.internal.repository.initial.backoff=1000"
+# Gradle, dans l'arbre de travail, avec le miroir de Maven Central (voir miroir.init.gradle.kts). Un dépôt de bibliothèques qui répond
+# « trop de demandes » : il réessaie pendant huit minutes, au lieu de trois secondes.
+gradle() (
+  export GRADLE_OPTS="${GRADLE_OPTS:-} -Dorg.gradle.internal.repository.max.tentatives=10 -Dorg.gradle.internal.repository.initial.backoff=1000"
+  cd "$TRAVAIL" && ./gradlew --init-script "$ICI/miroir.init.gradle.kts" "$@"
+)
 
 echec() {
   echo "✗ $1" >&2

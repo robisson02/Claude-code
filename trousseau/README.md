@@ -98,10 +98,10 @@ Sans clé, le script s'arrête avant de compiler. Un APK signé ainsi ne s'insta
 ## Publier
 
 Envoyer un changement de `trousseau/` sur la branche principale suffit. `trousseau-apk.yml` lance les essais sur ordinateur et construit l'APK
-signé, ouvre la page de la sauvegarde dans les navigateurs de Windows, de macOS et de Linux, joue `pilote.py` avec ce fichier sur Android 14,
-16 et 17 (mise à jour depuis la version publiée comprise), puis publie **ce même fichier**, si tout a réussi. Une autre branche fait la même
-chose sans publier. Captures d'écran, journaux et `mapping.txt` (pour lire un rapport de plantage) restent attachés à l'exécution, 30 et 90
-jours.
+signé, ouvre la page de la sauvegarde dans les navigateurs de Windows, de Linux et de macOS (si GitHub a un Mac libre), joue `pilote.py` avec
+ce fichier sur Android 14, 16 et 17 (mise à jour depuis la version publiée comprise), puis publie **ce même fichier**, si tout a réussi. Une
+autre branche fait la même chose sans publier. Captures d'écran, journaux et `mapping.txt` (pour lire un rapport de plantage) restent attachés
+à l'exécution, 30 et 90 jours.
 
 La version publiée n'est jamais sans fichier : le nouveau est envoyé et relu sous un autre nom, puis les deux noms sont échangés. Si la machine
 de GitHub s'éteignait pendant cette seconde-là, l'adresse ne répondrait plus jusqu'à la publication suivante, qui commence par remettre

@@ -261,7 +261,11 @@ jobs:
   publier:
     name: Publication
     needs: [essais, apk, page, telephone]
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    # Quand GitHub n'a plus de Mac libre, il annule « page » au bout d'un quart d'heure : cela n'empêche pas de publier. Un échec, si.
+    if: >-
+      always() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+      && needs.essais.result == 'success' && needs.apk.result == 'success' && needs.telephone.result == 'success'
+      && needs.page.result != 'failure'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     concurrency: # jamais deux à la fois, jamais coupée par l'envoi suivant

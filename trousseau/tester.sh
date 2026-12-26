@@ -20,6 +20,5 @@ if [ ! -f "$NATIF" ] || [ -n "$(find "$JNI" -newer "$NATIF" -print -quit)" ]; th
 fi
 
 echo "→ Essais"
-cd "$TRAVAIL"
-CLAVIER_NATIF=$NATIF RENDU_JNI=$NATIF ./gradlew --init-script "$ICI/tests/exclus.init.gradle.kts" \
+CLAVIER_NATIF=$NATIF RENDU_JNI=$NATIF gradle --init-script "$ICI/tests/exclus.init.gradle.kts" \
   -Pandroid.onlyEnableUnitTestForTheTestedBuildType=false :app:testRunTestsUnitTest "$@"
