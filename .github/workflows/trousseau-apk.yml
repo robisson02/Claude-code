@@ -33,10 +33,50 @@ env:
   VERSION: ${{ github.run_number }} # versionCode : grandit à chaque exécution
 
 jobs:
-  apk:
-    name: Essais sur ordinateur, APK signé
+  # En même temps que l'APK : les téléphones n'attendent pas la fin de ces essais, seule la publication les attend.
+  essais:
+    name: Essais sur ordinateur
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 60
+    concurrency:
+      group: trousseau-essais-${{ github.ref }}
+      cancel-in-progress: true
+    cache-mode: none
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # Gradle installe lui-même la plateforme et le NDK demandés par HeliBoard, une fois les licences acceptées.
+      - name: Licences du SDK Android
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Essais sur ordinateur
+        run: trousseau/tester.sh
+
+      - name: Rapport des essais
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: rapport-des-essais
+          path: trousseau/build/heliboard/app/build/reports/tests
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Page de la sauvegarde, écrite par le code de l'application
+        run: |
+          python3 trousseau/page/composer.py | cmp - trousseau/ajouts/app/src/main/assets/sauvegarde.html
+          node trousseau/page/essayer.mjs "trousseau/build/heliboard/app/build/essais/Sauvegarde Trousseau.html" captures chrome msedge firefox
+
+  apk:
+    name: APK signé
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     concurrency: # un nouvel envoi annule la construction en cours, sans danger pour la clé (voir plus haut)
       group: trousseau-apk-${{ github.ref }}
       cancel-in-progress: true
@@ -82,23 +122,6 @@ jobs:
       # Gradle installe lui-même la plateforme et le NDK demandés par HeliBoard, une fois les licences acceptées.
       - name: Licences du SDK Android
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-
-      - name: Essais sur ordinateur
-        run: trousseau/tester.sh
-
-      - name: Rapport des essais
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: rapport-des-essais
-          path: trousseau/build/heliboard/app/build/reports/tests
-          if-no-files-found: ignore
-          retention-days: 14
-
-      - name: Page de la sauvegarde, écrite par le code de l'application
-        run: |
-          python3 trousseau/page/composer.py | cmp - trousseau/ajouts/app/src/main/assets/sauvegarde.html
-          node trousseau/page/essayer.mjs "trousseau/build/heliboard/app/build/essais/Sauvegarde Trousseau.html" captures chrome msedge firefox
 
       - name: Clé de signature
         uses: actions/cache/restore@v6
@@ -237,7 +260,7 @@ jobs:
 
   publier:
     name: Publication
-    needs: [apk, page, telephone]
+    needs: [essais, apk, page, telephone]
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-24.04
     timeout-minutes: 15

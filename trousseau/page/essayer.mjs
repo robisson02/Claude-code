@@ -67,7 +67,8 @@ const apercu = createServer((demande, reponse) => {
 const APERCU = `http://localhost:${await ecouter(apercu)}/`
 /** Une lettre changée au milieu des fiches : la réponse et le mot de passe restent les bons. */
 const abimee = () => readFileSync(fichier, 'utf8').replace(/("contenu": ?"[^"]{200})(.)/, (_, debut, lettre) => debut + (lettre === 'A' ? 'B' : 'A'))
-const FACONS = [['fichier', pathToFileURL(resolve(fichier)).href], ['aperçu', APERCU]]
+/** Le pilote de Safari refuse les fichiers. Safari, lui, les ouvre très bien : vérifié à la main avec la version 27.2. */
+const facons = nom => [nom === 'safari' ? ['page servie', `${APERCU}page`] : ['fichier', pathToFileURL(resolve(fichier)).href], ['aperçu', APERCU]]
 
 async function essayer(nom) {
   const [pilote, dossier, drapeaux, capacites] = PILOTES[nom]
@@ -104,7 +105,7 @@ async function essayer(nom) {
       },
     }
     const { browserVersion, platformName } = ouverte.capabilities
-    for (const [celle, url] of FACONS) {
+    for (const [celle, url] of facons(nom)) {
       facon = celle
       await demander('POST', `${session}/url`, { url })
       if (url === APERCU) await demander('POST', `${session}/frame`, { id: { 'element-6066-11e4-a52e-4f735466cecf': await element('iframe') } })
@@ -118,7 +119,8 @@ async function essayer(nom) {
     await page.attendre('le bon diagnostic', async () => /bon mot de passe, mais ce fichier est abîmé/.test(await page.texte('#message')))
     await page.photo('message')
   } catch (e) {
-    e.message = `${nom}, ${facon} : ${e.message}`
+    const vu = session && await demander('POST', `${session}/execute/sync`, { script: 'return location.href + "\\n" + document.body.innerText', args: [] }).catch(() => '')
+    e.message = `${nom}, ${facon} : ${e.message}${vu ? `\n--- à l'écran\n${vu.slice(0, 600)}` : ''}`
     throw e
   } finally {
     if (session) await demander('DELETE', session).catch(() => {})

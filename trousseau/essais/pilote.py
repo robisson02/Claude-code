@@ -1698,6 +1698,7 @@ def telephone_perdu():
     toucher(REPERES["reprendre"], "appli", quoi="« Continuer » : tenir à jour ce même fichier")
     dit_a_l_ecran("Sauvegarde activée.")
     toucher(REPERES["ok"], "appli")
+    attendre(lambda: len(versions()) > len(avant), "", 10, 1, None)  # Drive finit d'écrire après avoir rendu la main
     verifier({v.split("/")[0] for v in versions()} == {v.split("/")[0] for v in avant} and len(versions()) > len(avant),
              "elle continue dans le même fichier", f"{avant} puis {versions()}")
     PRESENTES.update(revenues)

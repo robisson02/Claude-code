@@ -1,5 +1,7 @@
 package fr.essai.cible;
 
+import static java.nio.charset.StandardCharsets.UTF_8;
+
 import android.database.Cursor;
 import android.database.MatrixCursor;
 import android.os.CancellationSignal;
@@ -142,11 +144,12 @@ public class Drive extends DocumentsProvider {
         return new File(du(id), String.valueOf(Arrays.stream(versions).mapToInt(Integer::parseInt).max().getAsInt() + plus));
     }
 
+    // Pas readString ni writeString : Android 14 ne les a pas.
     private static String lire(File f) throws FileNotFoundException {
-        try { return Files.readString(f.toPath()); } catch (IOException e) { throw new FileNotFoundException(e.toString()); }
+        try { return new String(Files.readAllBytes(f.toPath()), UTF_8); } catch (IOException e) { throw new FileNotFoundException(e.toString()); }
     }
 
     private static void ecrire(File f, String texte) throws FileNotFoundException {
-        try { Files.writeString(f.toPath(), texte); } catch (IOException e) { throw new FileNotFoundException(e.toString()); }
+        try { Files.write(f.toPath(), texte.getBytes(UTF_8)); } catch (IOException e) { throw new FileNotFoundException(e.toString()); }
     }
 }
