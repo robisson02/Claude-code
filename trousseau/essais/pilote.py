@@ -342,6 +342,12 @@ def taper_ici(x, y):
     shell(f"input tap {x} {y}")
 
 
+def accueil():
+    """La touche Accueil. Android la traite un peu après : sans attendre, elle recouvrirait l'écran ouvert juste ensuite."""
+    shell("input keyevent 3")
+    attendre(lambda: any(f["type"] == 1 and f["focus"] and "launcher" in f["paquet"] for f in fenetres()), "", 5, sinon=None)
+
+
 def toucher(repere, ou=None, delai=10, quoi=None, sinon=Echec):
     """Un bouton éteint compte pour absent : on attend qu'il s'allume."""
     n = attendre(lambda: (n := trouver(repere, ou)) and n["actif"] and n, f"voir « {quoi or repere} »", delai, sinon=sinon)
@@ -770,7 +776,7 @@ def poser_code_et_empreinte():
     b = attendre(lambda: trouver(SYSTEME["fini"], "reglages"), "", 10, sinon=None)
     if b:
         taper_ici(*centre(b))
-    shell("input keyevent 3")
+    accueil()
 
 
 def avancer_pose():
@@ -1382,7 +1388,7 @@ def verrouillage():
         deverrouiller()
     viser("email", "SurVerrou")
     verifier(attendre(lambda: adresse in lisible("clavier"), "", 8, sinon=None), "déverrouillé, le même écran repropose l'adresse")
-    shell("input keyevent 3")
+    accueil()
 
 
 @scenario
@@ -1600,7 +1606,7 @@ def redemarrage():
     verifier(any(f["paquet"] == PAQUET for f in fenetres() if OU["clavier"](f)), "notre clavier s'affiche avant le premier déverrouillage")
     verifier(not [v for v in VISIBLES if v in vu], "il ne montre rien du coffre", vu[:300])
     deverrouiller()
-    shell("input keyevent 3")
+    accueil()
     viser("motdepasse")
     choisir_fiche("motdepasse")
     donner_empreinte("après le redémarrage")
@@ -1684,7 +1690,7 @@ def remettre_en_place():
             break
         shell("input keyevent 4")
         time.sleep(0.5 * LENTEUR)
-    shell("input keyevent 3")
+    accueil()
 
 
 def trop_long(*_):
