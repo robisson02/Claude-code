@@ -218,6 +218,18 @@ class SitesEtEmailsTest {
         }
     }
 
+    /** Quand on touche une adresse déjà écrite, « org » n'est pas le début d'« organisé ». */
+    @Test fun `une adresse entière n'a rien à compléter`() = partout { clavier ->
+        listOf("laplacedesartisans.fr", "jeanne.essai@example.org", "www.exemple.fr/contact", "impots.gouv.fr").flatMap { adresse ->
+            listOf(sansMajuscule, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS).flatMap { type ->
+                listOf(3, adresse.indexOf('.') + 1, adresse.length).mapNotNull { position ->
+                    clavier.nouveau().ouvrirChamp("va sur $adresse", type).placerCurseur("va sur ".length + position)
+                    if (clavier.suggestions.isEmpty()) null else "« $adresse », curseur en $position : ${clavier.suggestions.take(4)}"
+                }
+            }
+        }
+    }
+
     @Test fun `dans un champ d'adresse, rien n'est coupé ni corrigé`() = partout { clavier ->
         listOf(InputType.TYPE_TEXT_VARIATION_URI, InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS)
             .flatMap { listOf(it, it or InputType.TYPE_TEXT_FLAG_AUTO_CORRECT) }.flatMap { variante ->

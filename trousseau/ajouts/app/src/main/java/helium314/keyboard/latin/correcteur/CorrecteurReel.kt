@@ -249,7 +249,8 @@ object CorrecteurReel {
 
     /**
      * Dans une adresse, la bande ne propose pas de la couper (« la place des artisans ») et n'annonce pas de correction :
-     * il n'y en aura pas. Une adresse déjà tapée revient dès ses premières lettres, sans jamais s'écrire d'elle-même.
+     * il n'y en aura pas. Une adresse entière n'a plus rien à compléter : « org » n'est pas le début d'« organisé ».
+     * Une adresse déjà tapée revient dès ses premières lettres, sans jamais s'écrire d'elle-même.
      * [avant] et [apres] : le texte autour du curseur.
      */
     @JvmStatic
@@ -258,11 +259,13 @@ object CorrecteurReel {
         val colle = finCollee(avant) + debutColle(apres)
         val dansUneAdresse = InputTypeUtils.isUriOrEmailType(sv.mInputAttributes.mInputType) || finitParUneAdresse(colle)
         val tape = mots.mTypedWordInfo?.mWord.orEmpty()
+        val entiere = tape.isNotEmpty() && adresseEntiere(colle) != null
         val garderLeMot = dansUneAdresse || (tape.isNotEmpty() && suitUnNombre(colle.removeSuffix(tape), tape))
         val connue = if (colle.length < DEBUT_ADRESSE || colle != mots.mTypedWordInfo?.mWord || !actif(sv)) null
             else securise<String?>(null) { it.correcteur.profil.adresseCommencantPar(colle) }
-        val gardes = (0 until mots.size()).map(mots::getInfo).filterTo(ArrayList()) {
-            !(dansUneAdresse && ' ' in it.mWord) && !(it.mSourceDict === dictionnaire && it.isKindOf(SuggestedWordInfo.KIND_COMPLETION))
+        val gardes = (0 until mots.size()).map(mots::getInfo).filterNotTo(ArrayList()) {
+            (entiere && it.mWord != tape) || (dansUneAdresse && ' ' in it.mWord) ||
+                (it.mSourceDict === dictionnaire && it.isKindOf(SuggestedWordInfo.KIND_COMPLETION))
         }
         if (!garderLeMot && connue == null && gardes.size == mots.size()) return mots
         // La troisième place : la bande la montre, et la correction automatique est à la deuxième.
