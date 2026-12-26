@@ -255,7 +255,7 @@ class CoffreClavier(private val clavier: LatinIME) : Hote {
 
     companion object {
         private const val SYSTEME = "com.android.systemui"
-        private const val DOUBLE_APPUI = 700L
+        private const val DOUBLE_APPUI = 400L
         private const val RAFALE = 1_000L
         private const val LONGUEUR_COLLEE = 256
 

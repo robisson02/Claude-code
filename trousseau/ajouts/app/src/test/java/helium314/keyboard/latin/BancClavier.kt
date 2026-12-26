@@ -81,6 +81,8 @@ class BancClavier(
     private val rapide: Boolean = false,
     private val type: Int = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or
         InputType.TYPE_TEXT_FLAG_AUTO_CORRECT or InputType.TYPE_TEXT_FLAG_MULTI_LINE,
+    /** Avant le premier déverrouillage du téléphone, HeliBoard ne peut pas sortir le sien de l'APK. */
+    dictionnaire: Boolean = true,
 ) {
     private val activite = Robolectric.buildActivity(Activity::class.java).setup().get()
     private val clavier = KeyboardSwitcher.getInstance()
@@ -99,7 +101,7 @@ class BancClavier(
         latinIME.switchToSubtype(SubtypeSettings.getResourceSubtypesForLocale("fr".constructLocale()).first())
         moteur(moteur)
         ouvrirChamp("")
-        attendreDictionnaire()
+        if (dictionnaire) attendreDictionnaire()
         facilitateur.clearUserHistoryDictionary(latinIME)
     }
 

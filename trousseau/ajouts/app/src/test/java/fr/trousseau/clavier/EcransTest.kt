@@ -109,6 +109,15 @@ class EcransTest {
         appli.toucher("rechercher"); assertTrue(appli.clavierOuvert); appli.valider("rechercher"); assertFalse(appli.clavierOuvert, "la loupe montre toute la liste")
     }
 
+    /** Android donne « Retour » au dernier arrivé : l'écran, qui l'attend dès la première lettre, passerait devant le clavier. */
+    @Test fun `retour ferme le clavier avant d'effacer la recherche`() {
+        ouvrir(beaucoup(9)); val retours = appli.activite.onBackPressedDispatcher
+        appli.clavierDevant(true); appli.ecrire("rechercher", "site n° 00")
+        assertFalse(retours.hasEnabledCallbacks(), "clavier ouvert : ce « Retour » est pour lui")
+        appli.clavierDevant(false); assertTrue(retours.hasEnabledCallbacks())
+        appli.retour(); assertEquals("", appli.champ("rechercher")); assertFalse(appli.activite.isFinishing)
+    }
+
     @Test fun troisCentsFiches() {
         ouvrir(beaucoup(300))
         assertEquals("Site n° 001", appli.liste().first()); assertTrue(appli.liste().size in 5..20, "seules les lignes à l'écran existent")

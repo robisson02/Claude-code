@@ -9,10 +9,13 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -66,6 +69,7 @@ private const val PASTILLES = "pastilles"
 /** Au-delà, on ne voit plus tout d'un coup d'œil. */
 private const val FICHES_SANS_RECHERCHE = 8
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun EcranAccueil(session: Session, gardien: Gardien, clavier: EtatClavier = suivreEtatClavier()) {
     val etat by session.coffre.etat.collectAsState()
@@ -84,7 +88,7 @@ fun EcranAccueil(session: Session, gardien: Gardien, clavier: EtatClavier = suiv
     val contexte = LocalContext.current
     val portee = rememberCoroutineScope()
     val liste = rememberLazyListState()
-    BackHandler(recherche.isNotEmpty()) { session.recherche = "" }
+    BackHandler(recherche.isNotEmpty() && !WindowInsets.isImeVisible) { session.recherche = "" } // « Retour » ferme d'abord le clavier
     LaunchedEffect(Unit) { snapshotFlow { session.recherche }.drop(1).collect { liste.scrollToItem(0) } }
     LaunchedEffect(session.aMontrer) {
         val rang = montrees.indexOfFirst { it.id == session.aMontrer }

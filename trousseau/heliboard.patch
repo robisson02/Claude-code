@@ -1589,6 +1589,19 @@ index 30112fa2cc2af5d862c97c6e006da3fe475959ee..9d9b0b6a727fa58b3c3c857ef379779c
          }
      }
  
+diff --git a/app/src/main/java/helium314/keyboard/latin/dictionary/ExpandableDictionaryUtils.kt b/app/src/main/java/helium314/keyboard/latin/dictionary/ExpandableDictionaryUtils.kt
+index cc2c2eb986cf5fc30de0bfc2374eaef9f19c6dd5..442194b35f7239e7982c3eed52cbab6b6e70983f 100644
+--- a/app/src/main/java/helium314/keyboard/latin/dictionary/ExpandableDictionaryUtils.kt
++++ b/app/src/main/java/helium314/keyboard/latin/dictionary/ExpandableDictionaryUtils.kt
+@@ -17,7 +17,7 @@ object ExpandableDictionaryUtils {
+     fun initUpToDateDicts(context: Context) {
+         val files = context.filesDir.listFiles {
+             it.isDirectory && it.name.endsWith(".dict") && !it.name.startsWith(UserHistoryDictionary.NAME)
+-        }!!
++        } ?: return // not readable before the first unlock after a reboot; the process is restarted once unlocked
+         val prefs = context.prefs() // SettingsValues not initialized at this point on app start
+         if (!prefs.getBoolean(Settings.PREF_USE_CONTACTS, Defaults.PREF_USE_CONTACTS))
+             files.forEach { if (it.name.startsWith(ContactsBinaryDictionary.NAME)) it.deleteRecursively() }
 diff --git a/app/src/main/java/helium314/keyboard/latin/inputlogic/InputLogic.java b/app/src/main/java/helium314/keyboard/latin/inputlogic/InputLogic.java
 index 8235e1f9324c8a33439118638376e3403a3121ac..c4d3607759f163d547810dabd66262d4402dc04c 100644
 --- a/app/src/main/java/helium314/keyboard/latin/inputlogic/InputLogic.java

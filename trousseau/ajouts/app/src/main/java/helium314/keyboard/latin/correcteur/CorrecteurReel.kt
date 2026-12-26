@@ -25,6 +25,7 @@ import fr.correcteurreel.finCollee
 import fr.correcteurreel.finitParUneAdresse
 import fr.correcteurreel.forme
 import fr.correcteurreel.suitUnNombre
+import helium314.keyboard.compat.isUserLocked
 import helium314.keyboard.latin.NgramContext
 import helium314.keyboard.latin.SuggestedWords
 import helium314.keyboard.latin.SuggestedWords.SuggestedWordInfo
@@ -67,6 +68,9 @@ object CorrecteurReel {
                 app.assets.open("correcteur/lexique-fr.tsv").bufferedReader().useLines { lignes -> lignes.forEach(lexique::charger) }
                 app.assets.open("correcteur/complements.tsv").use { lexique.charger(it.bufferedReader().readText()) }
                 lexique.finaliser()
+                // Avant le premier déverrouillage du téléphone, le profil ne se lit pas : il ne faut pas non plus écrire
+                // par-dessus. Le clavier est relancé une fois le téléphone déverrouillé.
+                val illisible = isUserLocked(app)
                 val fichier = File(app.filesDir, FICHIER_PROFIL)
                 val profil = if (fichier.exists()) {
                     ProfilUtilisateur.importer(Json.parseToJsonElement(fichier.readText()), lexique)
@@ -74,7 +78,7 @@ object CorrecteurReel {
                     ProfilUtilisateur(lexique)
                 }
                 synchronized(verrou) {
-                    fichierProfil = fichier
+                    fichierProfil = fichier.takeUnless { illisible }
                     saisie = Saisie(Correcteur(lexique, profil))
                 }
                 Log.i(TAG, "dictionnaire chargé en ${System.currentTimeMillis() - debut} ms")

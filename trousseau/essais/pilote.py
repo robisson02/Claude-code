@@ -1003,8 +1003,8 @@ def remplir(repere, texte, a_effacer=0):
     else:
         raise Echec(f"champ touché, mais pas choisi : {repere}")
     time.sleep(0.4 * LENTEUR)
-    if a_effacer:  # aller au bout, puis autant de retours en arrière
-        shell("input keyevent 123" + " 67" * a_effacer)
+    if a_effacer:  # des deux côtés du curseur : l'aller au bout peut se perdre juste après un toucher
+        shell("input keyevent 123" + " 67" * a_effacer + " 112" * a_effacer)
     shell("input text " + shlex.quote(texte.replace(" ", "%s")))
 
 
@@ -1050,6 +1050,7 @@ def passer_a(champ, ecran):
             taper_ici(*centre(c))
             attendre(lambda: cible(ecran)["champs"][champ]["vise"] and trouver("id=.+ | dit=.+", "clavier"),
                      f"champ « {champ} » choisi, clavier ouvert", 10)
+            time.sleep(0.7 * LENTEUR)  # le temps de chercher le bouton des yeux : plus vite, le clavier y voit un double appui
             return
         milieu, sens = (e["haut"] + e["bas"]) // 2, 1 if y > e["bas"] - 10 else -1
         shell(f"input swipe 40 {milieu + sens * 150} 40 {milieu - sens * 150} 400")
@@ -1632,6 +1633,8 @@ def redemarrage():
     vu = lisible("clavier")
     verifier(any(f["paquet"] == PAQUET for f in fenetres() if OU["clavier"](f)), "notre clavier s'affiche avant le premier déverrouillage")
     verifier(not [v for v in VISIBLES if v in vu], "il ne montre rien du coffre", vu[:300])
+    ecrire("abc")  # un mot de passe d'écran, s'il y en a un, se tape à ce moment-là
+    verifier_valeur("email", "abc", "il écrit déjà", "SurVerrou")
     deverrouiller()
     accueil()
     viser("motdepasse")

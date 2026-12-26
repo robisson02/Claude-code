@@ -114,21 +114,21 @@ class CoffreDansUnePageTest {
         return page
     }
 
-    private fun demarrer(infos: EditorInfo, connexion: InputConnection, paquet: String = "fr.exemple") {
+    private fun demarrer(infos: EditorInfo, connexion: InputConnection, paquet: String = "fr.exemple", attente: Long = 300) {
         infos.packageName = paquet
         ServiceBranche.infos = infos
         ServiceBranche.connexion = connexion
         clavier.onStartInput(infos, true)
         clavier.onStartInputView(infos, true)
-        banc.attendre(300)
+        banc.attendre(attente)
     }
 
     /** La page passe au champ suivant ; le texte de celui-ci est rendu. */
-    private fun champSuivant(type: Int = telephone, contenu: String = ""): EditText {
+    private fun champSuivant(type: Int = telephone, contenu: String = "", attente: Long = 300): EditText {
         val champ = EditText(banc.champ.context).apply { inputType = type; setText(contenu); setSelection(contenu.length) }
         val infos = EditorInfo()
         val connexion = champ.onCreateInputConnection(infos)!!
-        demarrer(infos, connexion)
+        demarrer(infos, connexion, attente = attente)
         return champ
     }
 
@@ -321,7 +321,7 @@ class CoffreDansUnePageTest {
         assertTrue(appuyer(Partie.NUMERO, puis = 200))
         assertFalse(appuyer(Partie.EXPIRATION, puis = 100), "le second appui d'un double appui")
         assertEquals("4242424242424242", texte)
-        champSuivant() // la page est passée au champ suivant entre les deux appuis
+        champSuivant(attente = 50) // la page est passée au champ suivant entre les deux appuis
         assertFalse(coffre.remplissage.saisirPartie(Partie.CVC))
         ouvrir(telephone, "12/29")
         banc.attendre(1_000)
@@ -329,6 +329,15 @@ class CoffreDansUnePageTest {
         assertFalse(appuyer(Partie.EXPIRATION, puis = 200))
         assertEquals("05/31", texte)
         assertEquals(listOf("05/31"), page.ecrits)
+    }
+
+    @Test fun `une demi-seconde plus tard, dans le champ suivant, un autre bouton ecrit`() {
+        ouvrir(telephone)
+        ouvrirFiche(carte)
+        assertTrue(appuyer(Partie.NUMERO, puis = 100))
+        champSuivant()
+        banc.attendre(400)
+        assertTrue(appuyer(Partie.CVC), "ce n'est plus un double appui")
     }
 
     @Test fun `une adresse touchee deux fois n'est ecrite qu'une fois`() {

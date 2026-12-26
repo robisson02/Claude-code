@@ -7,6 +7,7 @@ import android.app.KeyguardManager
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.res.Configuration
+import android.graphics.Insets
 import android.os.Bundle
 import android.os.Looper
 import android.os.SystemClock
@@ -126,6 +127,13 @@ class Appli(fiches: List<Contenu> = emptyList(), clavier: EtatClavier = EtatClav
     }
     /** Le geste de retour : il va à la fenêtre du dessus. */
     fun retour() { (question?.onBackPressedDispatcher ?: activite.onBackPressedDispatcher).onBackPressed(); attendre() }
+    /** Le clavier s'ouvre ou se ferme : Android le dit à l'écran, qui lui laisse la place. */
+    fun clavierDevant(ouvert: Boolean) {
+        val ime = WindowInsets.Type.ime()
+        activite.window.decorView.dispatchApplyWindowInsets(
+            WindowInsets.Builder().setInsets(ime, Insets.of(0, 0, 0, if (ouvert) 800 else 0)).setVisible(ime, ouvert).build())
+        attendre()
+    }
     fun lireOk() { ShadowAlertDialog.getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick(); attendre() }
 
     /** La fenêtre d'empreinte demandée. */
