@@ -48,6 +48,8 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -210,6 +212,14 @@ fun BoutonOr(texte: String, modifier: Modifier = Modifier, action: () -> Unit) =
         action, modifier.padding(top = 4.dp).fillMaxWidth().heightIn(min = 52.dp), shape = Rayon,
         colors = ButtonDefaults.buttonColors(containerColor = Teintes.Or, contentColor = Teintes.Nuit),
     ) { Text(texte, textAlign = TextAlign.Center) }
+
+/** Celui de Material, dont le bouton éteint se confondait avec sa piste (1,2 pour 1 de jour, 1,5 de nuit). */
+@Composable
+fun Interrupteur(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?) = Switch(
+    checked, onCheckedChange, colors = SwitchDefaults.colors(
+        uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant, uncheckedBorderColor = MaterialTheme.colorScheme.onSurfaceVariant,
+    ),
+)
 
 /** Un choix parmi quelques-uns, toujours tous visibles : les catégories du coffre. */
 @Composable

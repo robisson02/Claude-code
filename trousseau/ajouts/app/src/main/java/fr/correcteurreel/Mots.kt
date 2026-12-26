@@ -31,15 +31,21 @@ val DETERMINANTS: Map<String, Pair<String, String>> = mapOf(
     "quelques" to ("" to "p"), "plusieurs" to ("" to "p"),
 )
 
-/** Déterminants qui sont aussi des pronoms (« je LA vois ») : on ne pénalise pas un verbe après eux. */
-val DETERMINANTS_AMBIGUS = setOf("le", "la", "les", "l'", "leur")
+/** Déterminants qui sont aussi des pronoms (« je LA vois », « CE fut ») : on ne pénalise pas un verbe après eux. */
+val DETERMINANTS_AMBIGUS = setOf("le", "la", "les", "l'", "leur", "ce")
+
+/** Après elles, « elle », « nous », « vous » sont compléments et non sujets : « chez ELLE », « autour de VOUS ». */
+val PREPOSITIONS = setOf(
+    "à", "de", "d'", "chez", "avec", "sans", "pour", "contre", "vers", "envers", "sur", "sous", "devant", "derrière", "entre",
+    "par", "parmi", "selon", "malgré", "sauf",
+)
 
 /** Adverbes qui peuvent séparer un auxiliaire de son participe : « j'ai PAS ENCORE mangé ». */
 val ADVERBES_INTERCALES = setOf(
     "pas", "plus", "jamais", "rien", "bien", "mal", "déjà", "tout", "toujours", "encore", "beaucoup", "trop",
     "vraiment", "souvent", "peu", "même", "aussi", "enfin", "presque", "seulement", "tellement", "vite",
     "longtemps", "assez", "certainement", "sûrement", "probablement", "forcément", "juste", "carrément",
-    "complètement", "totalement", "point", "guère", "peut-être", "très",
+    "complètement", "totalement", "guère", "peut-être", "très",
 )
 
 /** Mots après lesquels un pronom « nous »/« vous » en tête de chaîne est forcément sujet. */

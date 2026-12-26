@@ -6,6 +6,7 @@ import android.content.ClipData
 import android.content.ClipDescription
 import android.hardware.biometrics.BiometricPrompt
 import android.os.Bundle
+import android.os.Handler
 import android.os.Parcel
 import android.view.View
 import android.view.ViewGroup
@@ -16,6 +17,7 @@ import fr.trousseau.coffre.FausseFenetre
 import fr.trousseau.coffre.FauxMagasin
 import fr.trousseau.coffre.InviteEmpreinte
 import fr.trousseau.coffre.Partie
+import helium314.keyboard.latin.App
 import java.io.File
 import java.time.Duration
 import org.junit.runner.RunWith
@@ -24,6 +26,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowSystemClock
+import org.robolectric.util.ReflectionHelpers
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
@@ -246,6 +249,18 @@ class EcransTest {
         appli.effleurer(); appli.toucher("copier_MOT_DE_PASSE"); appli.passer(30_000); appli.toucher("copier_MOT_DE_PASSE"); appli.passer(40_000)
         assertEquals("Tulipe-42 zkQ!é", Appli.copie()); appli.passer(25_000); assertNull(Appli.copie())
     }
+
+    /** Android tue l'appli juste après la copie, puis quelque chose la [relance] : la minute recommence, et le secret part. */
+    private fun copierPuisMourir(relance: () -> Unit) {
+        ouvrir(toutes)
+        appli.toucher("Banque des Exemples"); appli.doigt(); appli.toucher("copier_MOT_DE_PASSE")
+        ReflectionHelpers.getStaticField<Handler>(PressePapiers::class.java, "fil").removeCallbacksAndMessages(null)
+        ReflectionHelpers.setStaticField(PressePapiers::class.java, "echeance", 0L)
+        relance()
+        appli.passer(50_000); assertEquals("Tulipe-42 zkQ!é", Appli.copie()); appli.passer(12_000); assertNull(Appli.copie())
+    }
+    @Test fun copierPuisMourirPuisRouvrir() = copierPuisMourir { appli.mourir(); appli.activite.onWindowFocusChanged(true) }
+    @Test fun copierPuisMourirPuisEcrire() = copierPuisMourir { appli.quitter(); (Appli.app as App).onCreate() } // le clavier revient tout seul
 
     // ----- écrire une fiche -----
 

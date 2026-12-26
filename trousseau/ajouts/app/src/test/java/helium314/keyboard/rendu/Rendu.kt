@@ -174,6 +174,8 @@ abstract class Rendu {
         ReflectionHelpers.setStaticField(DeviceProtectedUtils::class.java, "prefs", null)
         app.prefs().edit().clear().commit()
         Settings.init(app)
+        // elle ajoute les langues à celles déjà lues : dans l'appli, on ne passe ici qu'une fois
+        ReflectionHelpers.getStaticField<MutableMap<*, *>>(SubtypeSettings::class.java, "resourceSubtypesByLocale").clear()
         SubtypeSettings.init(app)
 
         ReflectionHelpers.setStaticField(ClipboardDao::class.java, "instance", null)

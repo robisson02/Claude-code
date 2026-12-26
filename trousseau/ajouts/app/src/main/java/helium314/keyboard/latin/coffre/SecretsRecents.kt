@@ -6,7 +6,7 @@ import java.security.MessageDigest
 import java.security.SecureRandom
 
 /**
- * Reconnaît les mots de passe que le coffre a écrits dans des champs de texte ordinaires, pour que le clavier traite
+ * Reconnaît les mots de passe que le coffre a écrits, ou copiés, dans des champs de texte ordinaires, pour que le clavier traite
  * ces champs comme des champs de mot de passe : pas de composition, pas de correction, pas d'apprentissage.
  * Ne garde en mémoire que la longueur et une empreinte salée ; tout disparaît avec le processus.
  */
@@ -17,17 +17,33 @@ class SecretsRecents {
     private val sel = ByteArray(16).also { SecureRandom().nextBytes(it) }
     private val hachage = MessageDigest.getInstance("SHA-256")
     private val connus = ArrayDeque<Connu>()
+    /** Les chiffres d'une carte ou d'un code : le champ reste ordinaire, seule leur copie compte. */
+    private val nombres = ArrayDeque<Connu>()
 
     val connaitUnSecret get() = connus.isNotEmpty()
 
     /** Faux pour un nombre seul, qui n'est jamais composé ni appris par le clavier (voir NgramContextUtils). */
     fun noter(secret: CharSequence): Boolean {
-        if (secret.length < LONGUEUR_MIN || secret.none(Char::isLetter)) return false
+        val nombre = secret.none(Char::isLetter)
+        if (nombre) ajouter(nombres, secret.filter(Char::isDigit)) else ajouter(connus, secret)
+        return !nombre && secret.length >= LONGUEUR_MIN
+    }
+
+    private fun ajouter(liste: ArrayDeque<Connu>, secret: CharSequence) {
+        if (secret.length < LONGUEUR_MIN) return
         val nouveau = Connu(secret.length, empreinte(secret, 0, secret.length), secret.all(Char::isLetter))
-        connus.removeAll { it.longueur == nouveau.longueur && it.empreinte.contentEquals(nouveau.empreinte) }
-        connus.addLast(nouveau)
-        if (connus.size > NOMBRE_MAX) connus.removeFirst()
-        return true
+        liste.removeAll { it.longueur == nouveau.longueur && it.empreinte.contentEquals(nouveau.empreinte) }
+        liste.addLast(nouveau)
+        if (liste.size > NOMBRE_MAX) liste.removeFirst()
+    }
+
+    /** Vrai si [copie] contient un de ces mots de passe, ou est un de ces nombres, que la page a pu grouper par quatre. */
+    fun copieDans(copie: CharSequence): Boolean {
+        if (presentDans(copie)) return true
+        if (nombres.isEmpty() || copie.any(Char::isLetter)) return false
+        val chiffres = copie.filter(Char::isDigit)
+        val e = empreinte(chiffres, 0, chiffres.length)
+        return nombres.any { it.empreinte.contentEquals(e) }
     }
 
     /** Vrai si le texte autour du curseur contient un de ces mots de passe, ou si l'appli refuse de donner son texte. */
@@ -58,7 +74,7 @@ class SecretsRecents {
     }
 
     companion object {
-        private const val LONGUEUR_MIN = 4
+        const val LONGUEUR_MIN = 4
         private const val NOMBRE_MAX = 16
         private const val AVANT = 256
         private const val APRES = 64

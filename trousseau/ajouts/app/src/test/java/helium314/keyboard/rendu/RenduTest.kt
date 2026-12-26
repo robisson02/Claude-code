@@ -94,7 +94,7 @@ class RenduTest : Rendu() {
         val c = clavier(Champ.LIGNE)
         c.pressePapiers(listOf("exemple.fr", "Merci beaucoup, à très vite !")).code(KeyCode.ALPHA) // rempli, puis refermé
         c.outils()
-        toucher("Presse-papier")
+        toucher("Presse-papiers")
         photo("ouvert")
         toucher("exemple.fr")
         assertEquals("exemple.fr", c.texte)

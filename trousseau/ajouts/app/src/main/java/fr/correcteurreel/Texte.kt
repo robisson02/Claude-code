@@ -5,7 +5,7 @@ package fr.correcteurreel
 import java.text.Normalizer
 
 // Préfixes qui s'élident devant une voyelle : « j'ai » se découpe en « j' » + « ai ».
-private val ELISIONS = setOf("j", "l", "d", "m", "t", "s", "c", "n", "qu", "jusqu", "lorsqu", "puisqu", "quoiqu")
+private val ELISIONS = setOf("j", "l", "d", "m", "t", "s", "c", "n", "qu", "jusqu", "lorsqu", "puisqu", "quoiqu", "presqu")
 
 private val APOSTROPHES = Regex("[’ʼ‘`]")
 private val DIACRITIQUES = Regex("[\\u0300-\\u036f]")
@@ -70,7 +70,9 @@ data class Mot(
     val debutProposition: Boolean,
 )
 
-private val RE_MOT = Regex("\\p{L}+(?:['’-]\\p{L}+)*['’]?")
+private const val MOT = "\\p{L}+(?:['’-]\\p{L}+)*['’]?"
+private val RE_MOT = Regex(MOT)
+private val RE_MOT_OU_NOMBRE = Regex("\\d+(?:[.,:]\\d+)*[\\p{L}\\d]*|$MOT")
 private val FIN_PHRASE = Regex("[.!?…\\n]")
 private val FIN_PROPOSITION = Regex("[.!?…\\n,;:()\"«»\\[\\]{}]")
 
@@ -80,12 +82,13 @@ private val FIN_PROPOSITION = Regex("[.!?…\\n,;:()\"«»\\[\\]{}]")
  * Chaque mot indique s'il commence une phrase ou une proposition, ce dont les règles de grammaire ont
  * besoin pour ne pas relier deux mots séparés par une ponctuation.
  *
+ * @param nombres compte aussi les nombres pour des mots : dans « né en 1982 à Lyon », « en » et « à » ne se suivent pas
  * @param estConnu permet de garder entiers les mots comme « aujourd'hui »
  */
-fun tokeniser(texte: String, estConnu: (String) -> Boolean = { false }): List<Mot> {
+fun tokeniser(texte: String, nombres: Boolean = false, estConnu: (String) -> Boolean = { false }): List<Mot> {
     val mots = mutableListOf<Mot>()
     var finPrecedent = 0
-    for (m in RE_MOT.findAll(texte)) {
+    for (m in (if (nombres) RE_MOT_OU_NOMBRE else RE_MOT).findAll(texte)) {
         val separateur = texte.substring(finPrecedent, m.range.first)
         val debutPhrase = mots.isEmpty() || FIN_PHRASE.containsMatchIn(separateur)
         val debutProposition = debutPhrase || FIN_PROPOSITION.containsMatchIn(separateur)

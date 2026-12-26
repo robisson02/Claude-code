@@ -17,7 +17,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -164,6 +163,6 @@ private fun Reglage(tirage: Brouillon.Tirage, proposer: (longueur: Int, symboles
         Arrangement.SpaceBetween, Alignment.CenterVertically,
     ) {
         Text("Symboles", style = MaterialTheme.typography.bodyLarge)
-        Switch(tirage.symboles, null)
+        Interrupteur(tirage.symboles, null)
     }
 }

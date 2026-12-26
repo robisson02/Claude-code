@@ -10,6 +10,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PersistableBundle
 import android.os.SystemClock
+import helium314.keyboard.latin.coffre.CoffreClavier
 
 /**
  * Ce qu'on copie d'une fiche. Un secret est marqué comme tel : ni Android ni notre clavier ne le montrent ou ne le gardent.
@@ -19,28 +20,34 @@ object PressePapiers {
     const val DUREE_MS = 60_000L
     private const val ETIQUETTE = "Trousseau"
     private val fil = Handler(Looper.getMainLooper())
-    /** Quand effacer, sur l'horloge qui compte aussi le temps de veille ; 0 : rien à effacer. */
+    /** Quand effacer, sur l'horloge qui compte aussi le temps de veille ; 0 : ce processus n'a encore rien copié de secret. */
     private var echeance = 0L
 
     fun copier(contexte: Context, valeur: String, secrete: Boolean) {
-        val app = contexte.applicationContext
+        if (secrete) CoffreClavier.enService?.secrets?.noter(valeur) // collé dans un message, le clavier ne doit pas l'apprendre
         val copie = ClipData.newPlainText(ETIQUETTE, valeur)
         if (secrete) copie.description.extras = PersistableBundle().apply { putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true) }
-        app.getSystemService(ClipboardManager::class.java).setPrimaryClip(copie)
+        contexte.getSystemService(ClipboardManager::class.java).setPrimaryClip(copie)
+        if (secrete) effacerDansUneMinute(contexte)
+    }
+
+    private fun effacerDansUneMinute(contexte: Context) {
+        val app = contexte.applicationContext
+        echeance = SystemClock.elapsedRealtime() + DUREE_MS
         fil.removeCallbacksAndMessages(null)
-        echeance = if (secrete) SystemClock.elapsedRealtime() + DUREE_MS else 0
-        if (secrete) fil.postDelayed({ effacerSiPerime(app) }, DUREE_MS)
+        fil.postDelayed({ effacerSiPerime(app) }, DUREE_MS)
     }
 
     /**
      * Android ne laisse lire le presse-papiers qu'au clavier choisi et à l'appli qui est devant. Si nous ne sommes ni l'un
-     * ni l'autre, on n'efface pas à l'aveugle ce que la personne a pu copier depuis : à rappeler quand l'appli revient.
+     * ni l'autre, on n'efface pas à l'aveugle ce que la personne a pu copier depuis : à rappeler quand l'appli revient. Et au
+     * lancement : le processus qui avait copié le secret a pu être tué avant de l'effacer, la minute recommence alors.
      */
     fun effacerSiPerime(contexte: Context) {
-        if (echeance == 0L || SystemClock.elapsedRealtime() < echeance) return
         val presse = contexte.getSystemService(ClipboardManager::class.java)
         val copie = presse.primaryClipDescription ?: return
-        if (copie.label == ETIQUETTE) presse.clearPrimaryClip()
-        echeance = 0
+        if (copie.label != ETIQUETTE || copie.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) != true) return
+        if (echeance == 0L) effacerDansUneMinute(contexte)
+        else if (SystemClock.elapsedRealtime() >= echeance) presse.clearPrimaryClip()
     }
 }

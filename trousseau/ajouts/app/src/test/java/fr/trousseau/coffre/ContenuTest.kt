@@ -4,8 +4,11 @@ package fr.trousseau.coffre
 import java.security.SecureRandom
 import java.text.Normalizer
 import java.util.Base64
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -60,6 +63,11 @@ class ContenuTest {
 
     /** Fait par le code de docs/coffre/index.html (WebCrypto), avec le code « Clé d'été 2026 ! ». */
     private val duCoffreWeb = """{"v":1,"kdf":"PBKDF2-SHA256","iter":600000,"salt":"RKhWOirc5TeLIkfl4EoVhw==","iv":"4LZkD05dhqMRnj79","ct":"gsDifmUz9HuIeeCskj4Yu0kei1lavqHkei4kmXnSCxDUZGJuUHLYWAQQSakSJk0WGJ8ORLwljE5XF9l0WfprZDTq5pUMbCNItCfOKnK2I6Ad/rDKMPy8RI9c2cwmg2RPYzicLA53tD1M6tOxXOVi32tt4sEJOdcPhc5pxvyXFWFYIDddRxIX0VQQwZTeZA=="}"""
+
+    @Test fun `deux sauvegardes de la meme phrase n'ont ni le meme sel ni le meme tirage`() {
+        val (une, autre) = List(2) { Json.parseToJsonElement(String(Sauvegarde.chiffrer(emptyList(), "une phrase assez longue"))).jsonObject }
+        for (champ in listOf("salt", "iv")) assertNotEquals(champ, une[champ], autre[champ])
+    }
 
     @Test fun `les fichiers du coffre web se lisent aussi`() {
         val lues = Sauvegarde.dechiffrer(duCoffreWeb.toByteArray(), "Clé d'été 2026 !")

@@ -5,7 +5,7 @@ package fr.correcteurreel
 /** Pénalité par unité de distance de frappe, en puissances de 10 de fréquence. */
 private const val PENALITE_DISTANCE = 2.0
 /** Pénalité quand on change un accent que l'utilisateur a explicitement tapé (« è » au lieu de « ê »). */
-private const val PENALITE_ACCENT_TAPE = 0.15
+private const val PENALITE_ACCENT_TAPE = 0.7
 /** Fréquence attribuée à un mot appris (en occurrences par million, comme le lexique). */
 private const val FREQ_MOT_APPRIS = 10.0
 /**
@@ -23,6 +23,12 @@ private const val FREQ_MINIMALE = 0.5
 private const val ECART_AUTO = 0.3
 
 private val LETTRE = Regex("\\p{L}")
+private val INVERSION = Regex("(?<=\\p{L})(-t)?-(je|tu|ils?|elles?|on|nous|vous|ce|moi|toi|l[aeu]i?|les|leur|y|en)$", RegexOption.IGNORE_CASE)
+private val NOMBRE_ROMAIN = Regex("[IVXLCDM]+")
+/** « gêné » mal accentué reste un participe : « gèné » n'est pas « gêne ». */
+private val FIN_EN_E_AIGU = Regex("ée?s?$")
+private val LETTRE_ETIREE = Regex("(\\p{L})\\1\\1+")
+private val RIRE = Regex("a?(ha){2,}h?|(h[ieé]){2,}|(ah){2,}")
 
 /** Ce que l'on sait du mot autour : le mot précédent (dans la même proposition) et le début de phrase. */
 data class ContexteMot(val precedent: String? = null, val debutPhrase: Boolean = false)
@@ -56,6 +62,16 @@ class Correcteur(val lexique: Lexique, var profil: ProfilUtilisateur = ProfilUti
         val f = forme(mot)
         val modele = casse(mot)
         if (!LETTRE.containsMatchIn(f)) return AnalyseMot(mot, valide = true)
+        // Une majuscule en milieu de phrase signale souvent un nom propre : on suggère sans imposer.
+        val nomPropre = modele == Casse.CAPITALE && !contexte.debutPhrase
+
+        // « plait-il », « pouvz-vous » : la faute est dans le verbe, le pronom reste.
+        val inversion = INVERSION.find(mot)
+        if (inversion != null && !profil.estValide(f)) {
+            val a = analyserMot(mot.substring(0, inversion.range.first), contexte)
+            fun entier(s: String) = s + inversion.value
+            return a.copy(mot = mot, correction = a.correction?.let(::entier), suggestions = a.suggestions.map(::entier))
+        }
 
         if (profil.estValide(f)) {
             // « paul » → « Paul » : un mot qui n'existe que comme nom propre prend une majuscule.
@@ -63,7 +79,8 @@ class Correcteur(val lexique: Lexique, var profil: ProfilUtilisateur = ProfilUti
             if (modele == Casse.MINUSCULES && lectures.isNotEmpty() && lectures.all { it.cgram == "NPR" }) {
                 return AnalyseMot(mot, true, appliquerCasse(f, Casse.CAPITALE), true, raison = "nom propre", distance = 0.0)
             }
-            val accentue = versionAccentuee(f, contexte) ?: return AnalyseMot(mot, valide = true)
+            // « c'est Marie » ne devient pas « Marié ».
+            val accentue = (if (nomPropre) null else versionAccentuee(f, contexte)) ?: return AnalyseMot(mot, valide = true)
             val correction = ecrire(accentue, modele)
             return AnalyseMot(
                 mot, true, correction, true, listOf(correction, mot),
@@ -74,12 +91,16 @@ class Correcteur(val lexique: Lexique, var profil: ProfilUtilisateur = ProfilUti
         val candidats = candidats(f, contexte)
         val suggestions = candidats.take(3).map { ecrire(it.mot, modele) }
         val premier = candidats.firstOrNull()
+        if (estExpressif(f) || lexique.estConjugaisonReguliere(f) || NOMBRE_ROMAIN.matches(mot) ||
+            (premier?.exact != true && lexique.estPlurielRegulier(f))
+        ) {
+            return AnalyseMot(mot, valide = true, suggestions = suggestions)
+        }
+        premier
             ?: return AnalyseMot(mot, false, suggestions = suggestions, raison = "mot inconnu, aucune correction proche")
         val second = candidats.getOrNull(1)
         val correction = ecrire(premier.mot, modele)
 
-        // Une majuscule en milieu de phrase signale souvent un nom propre : on suggère sans imposer.
-        val nomPropre = modele == Casse.CAPITALE && !contexte.debutPhrase
         val k = cle(f)
         val auto: Boolean
         val raison: String
@@ -99,11 +120,16 @@ class Correcteur(val lexique: Lexique, var profil: ProfilUtilisateur = ProfilUti
                 k.length <= 7 -> FREQ_MINIMALE
                 else -> 0.0
             }
-            auto = !nomPropre && modele != Casse.MIXTE && premier.distance <= limite && net && freq >= freqRequise
+            // Tout en majuscules : le plus souvent un sigle.
+            auto = !nomPropre && modele != Casse.MIXTE && modele != Casse.MAJUSCULES && premier.distance <= limite && net && freq >= freqRequise
             raison = "faute de frappe probable"
         }
         return AnalyseMot(mot, false, correction, auto, suggestions, raison, premier.distance)
     }
+
+    /** « ouiii », « mdrrr », « hahaha » : étiré exprès. « derrrière » reste une faute de frappe. */
+    private fun estExpressif(f: String) =
+        RIRE.matches(f) || (LETTRE_ETIREE.containsMatchIn(f) && profil.estValide(LETTRE_ETIREE.replace(f, "$1")))
 
     /** Candidats de correction pour une forme inconnue, du plus probable au moins probable. */
     fun candidats(f: String, contexte: ContexteMot = ContexteMot()): List<Candidat> {
@@ -113,8 +139,9 @@ class Correcteur(val lexique: Lexique, var profil: ProfilUtilisateur = ProfilUti
             for (m in formesParCle(cleCandidate)) {
                 if (m in vus) continue
                 val exact = cleCandidate == k
-                val distance = (if (exact) 0.0 else distanceCle ?: distanceFrappe(k, cleCandidate)) + penaliteAccents(f, m)
-                vus[m] = Candidat(m, exact, distance, score(m, contexte) - PENALITE_DISTANCE * distance)
+                if (exact && FIN_EN_E_AIGU.containsMatchIn(f) && !FIN_EN_E_AIGU.containsMatchIn(m)) continue
+                val distance = if (exact) 0.0 else distanceCle ?: distanceFrappe(k, cleCandidate)
+                vus[m] = Candidat(m, exact, distance, score(m, contexte) - PENALITE_DISTANCE * (distance + penaliteAccents(f, m)))
             }
         }
         examiner(k)

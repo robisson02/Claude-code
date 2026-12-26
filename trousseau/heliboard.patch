@@ -842,6 +842,26 @@ index e01229ec4acb59fe9d8dbb2c58820249a021d833..503762d86b84c16b5e9dd5a996d13f7e
          else -> false
      }
  }
+diff --git a/app/src/main/java/helium314/keyboard/latin/App.kt b/app/src/main/java/helium314/keyboard/latin/App.kt
+index 9446926b7c62cd97cf2d211532545e931749b6fc..7de6243e2a1f090012b2271b1a4dca1caebbd4ea 100644
+--- a/app/src/main/java/helium314/keyboard/latin/App.kt
++++ b/app/src/main/java/helium314/keyboard/latin/App.kt
+@@ -3,6 +3,7 @@ package helium314.keyboard.latin
+ 
+ import android.app.Application
+ import android.os.Build
++import fr.trousseau.clavier.PressePapiers
+ import helium314.keyboard.keyboard.emoji.SupportedEmojis
+ import helium314.keyboard.latin.define.DebugFlags
+ import helium314.keyboard.latin.dictionary.ExpandableDictionaryUtils
+@@ -47,6 +48,7 @@ class App : Application() {
+         transferOldPinnedClips(this) // todo: remove in a few months, maybe end 2026
+         app = this
+         Defaults.initDynamicDefaults(this)
++        PressePapiers.effacerSiPerime(this)
+     }
+ 
+     companion object {
 diff --git a/app/src/main/java/helium314/keyboard/latin/AppUpgrade.kt b/app/src/main/java/helium314/keyboard/latin/AppUpgrade.kt
 index 660c6078aef2ce707fd038e0818e53b76f1c5003..8cb73d8caee55afc4a4275c3d19b860c654c4ad7 100644
 --- a/app/src/main/java/helium314/keyboard/latin/AppUpgrade.kt
@@ -874,7 +894,7 @@ index 660c6078aef2ce707fd038e0818e53b76f1c5003..8cb73d8caee55afc4a4275c3d19b860c
  
      // old variant for old folder structure
 diff --git a/app/src/main/java/helium314/keyboard/latin/ClipboardHistoryManager.kt b/app/src/main/java/helium314/keyboard/latin/ClipboardHistoryManager.kt
-index 14205a2e25bd2dc8cd6f6a1d6fc799eb3005c24c..abe6eb0e255f7429e495b546add58899490c755d 100644
+index 14205a2e25bd2dc8cd6f6a1d6fc799eb3005c24c..d9e02d39b874d5b8e3712b4377b1555753a6d6c1 100644
 --- a/app/src/main/java/helium314/keyboard/latin/ClipboardHistoryManager.kt
 +++ b/app/src/main/java/helium314/keyboard/latin/ClipboardHistoryManager.kt
 @@ -62,13 +62,12 @@ class ClipboardHistoryManager(
@@ -902,7 +922,7 @@ index 14205a2e25bd2dc8cd6f6a1d6fc799eb3005c24c..abe6eb0e255f7429e495b546add58899
          if (description.hasMimeType("text/*")) {
              val content = clipItem.coerceToText(latinIME)
              if (TextUtils.isEmpty(content)) return
-+            if (latinIME.mCoffre.secrets.presentDans(content.take(LONGUEUR_RELUE))) { // copié du champ où le coffre l'a écrit
++            if (latinIME.mCoffre.secrets.copieDans(content.take(LONGUEUR_RELUE))) { // copié du champ où le coffre l'a écrit
 +                dontShowCurrentSuggestion = true
 +                return
 +            }
@@ -999,7 +1019,7 @@ index b991fa10a3dba266076634ae0b42e4521b65efb5..d918dd4462717c5c15fa78aab1a4e0f9
  
      public boolean isTypeNull() {
 diff --git a/app/src/main/java/helium314/keyboard/latin/LatinIME.java b/app/src/main/java/helium314/keyboard/latin/LatinIME.java
-index 61a18059ee1d245d705d665e996f593c1a9efd8f..d53fa27f4b458c4a664382e67c60b5e7ae5ef0f5 100644
+index 61a18059ee1d245d705d665e996f593c1a9efd8f..9c0e870b41565273cb10f670370c0339c1d3299a 100644
 --- a/app/src/main/java/helium314/keyboard/latin/LatinIME.java
 +++ b/app/src/main/java/helium314/keyboard/latin/LatinIME.java
 @@ -49,11 +49,16 @@ import helium314.keyboard.keyboard.KeyboardLayoutSet;
@@ -1152,7 +1172,12 @@ index 61a18059ee1d245d705d665e996f593c1a9efd8f..d53fa27f4b458c4a664382e67c60b5e7
          final MainKeyboardView mainKeyboardView = mKeyboardSwitcher.getMainKeyboardView();
          if (mainKeyboardView != null) {
              mainKeyboardView.closing();
-@@ -998,6 +1030,9 @@ public class LatinIME extends InputMethodService implements
+@@ -994,10 +1026,14 @@ public class LatinIME extends InputMethodService implements
+         // not attempt recorrection. This is true even with a hardware keyboard connected: if the
+         // view is not displayed we have no means of showing suggestions anyway, and if it is then
+         // we want to show suggestions anyway.
++        if (isInputViewShown()) mCoffre.texteArrive(newSelEnd - oldSelStart); // peut-être collé par le menu de l'appli
+         final SettingsValues settingsValues = mSettings.getCurrent();
          if (isInputViewShown()
                  && mInputLogic.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd,
                  composingSpanStart, composingSpanEnd, settingsValues)) {
@@ -1162,7 +1187,7 @@ index 61a18059ee1d245d705d665e996f593c1a9efd8f..d53fa27f4b458c4a664382e67c60b5e7
              // we don't want to update a manually set shift state if selection changed towards one side
              // because this may end the manual shift, which is unwanted in case of shift + arrow keys for changing selection
              // todo: this is not fully implemented yet, and maybe should be behind a setting
-@@ -1246,7 +1281,12 @@ public class LatinIME extends InputMethodService implements
+@@ -1246,7 +1282,12 @@ public class LatinIME extends InputMethodService implements
              return false;
          }
  
@@ -1176,7 +1201,7 @@ index 61a18059ee1d245d705d665e996f593c1a9efd8f..d53fa27f4b458c4a664382e67c60b5e7
  
          // Without this function the inline autofill suggestions will not be visible
          mHandler.cancelResumeSuggestions();
-@@ -1338,6 +1378,7 @@ public class LatinIME extends InputMethodService implements
+@@ -1338,6 +1379,7 @@ public class LatinIME extends InputMethodService implements
      // This method is public for testability of LatinIME, but also in the future it should
      // completely replace #onCodeInput.
      public void onEvent(@NonNull final Event event) {
@@ -1184,7 +1209,7 @@ index 61a18059ee1d245d705d665e996f593c1a9efd8f..d53fa27f4b458c4a664382e67c60b5e7
          if (KeyCode.VOICE_INPUT == event.getKeyCode()) {
              mRichImm.switchToShortcutIme(this);
          }
-@@ -1358,6 +1399,22 @@ public class LatinIME extends InputMethodService implements
+@@ -1358,6 +1400,22 @@ public class LatinIME extends InputMethodService implements
          mKeyboardSwitcher.onEvent(event, getCurrentAutoCapsState(), getCurrentRecapitalizeState());
      }
  
@@ -1207,7 +1232,7 @@ index 61a18059ee1d245d705d665e996f593c1a9efd8f..d53fa27f4b458c4a664382e67c60b5e7
      public void onStartBatchInput() {
          mInputLogic.onStartBatchInput(mSettings.getCurrent(), mKeyboardSwitcher, mHandler);
          mGestureConsumer.onGestureStarted(mRichImm.getCurrentSubtypeLocale(), mKeyboardSwitcher.getKeyboard());
-@@ -1413,6 +1470,9 @@ public class LatinIME extends InputMethodService implements
+@@ -1413,6 +1471,9 @@ public class LatinIME extends InputMethodService implements
          if (!onEvaluateInputViewShown()) {
              return;
          }
@@ -1217,7 +1242,7 @@ index 61a18059ee1d245d705d665e996f593c1a9efd8f..d53fa27f4b458c4a664382e67c60b5e7
  
          final boolean isEmptyApplicationSpecifiedCompletions =
                  currentSettingsValues.mInputAttributes.mApplicationSpecifiedCompletionOn
-@@ -1472,6 +1532,7 @@ public class LatinIME extends InputMethodService implements
+@@ -1472,6 +1533,7 @@ public class LatinIME extends InputMethodService implements
       */
      public boolean tryShowClipboardSuggestion() {
          if (!hasSuggestionStripView()) return false;
@@ -1225,7 +1250,7 @@ index 61a18059ee1d245d705d665e996f593c1a9efd8f..d53fa27f4b458c4a664382e67c60b5e7
          View clipboardView = mClipboardHistoryManager.getClipboardSuggestionView(getCurrentInputEditorInfo(), mSuggestionStripView);
          if (clipboardView != null) {
              mSuggestionStripView.setExternalSuggestionView(clipboardView, false);
-@@ -1508,9 +1569,30 @@ public class LatinIME extends InputMethodService implements
+@@ -1508,9 +1570,30 @@ public class LatinIME extends InputMethodService implements
          }
      }
  
@@ -1256,7 +1281,7 @@ index 61a18059ee1d245d705d665e996f593c1a9efd8f..d53fa27f4b458c4a664382e67c60b5e7
      }
  
      @Override
-@@ -1558,6 +1640,9 @@ public class LatinIME extends InputMethodService implements
+@@ -1558,6 +1641,9 @@ public class LatinIME extends InputMethodService implements
                  inputStyle = SuggestedWords.INPUT_STYLE_TYPING;
              }
              mHandler.postUpdateSuggestionStrip(inputStyle);
@@ -1266,7 +1291,7 @@ index 61a18059ee1d245d705d665e996f593c1a9efd8f..d53fa27f4b458c4a664382e67c60b5e7
          }
          if (inputTransaction.didAffectContents()) {
              mSubtypeState.setCurrentSubtypeHasBeenUsed();
-@@ -1599,6 +1684,10 @@ public class LatinIME extends InputMethodService implements
+@@ -1599,6 +1685,10 @@ public class LatinIME extends InputMethodService implements
      // Hooks for hardware keyboard
      @Override
      public boolean onKeyDown(final int keyCode, final KeyEvent keyEvent) {
@@ -1277,7 +1302,7 @@ index 61a18059ee1d245d705d665e996f593c1a9efd8f..d53fa27f4b458c4a664382e67c60b5e7
          if (mKeyboardActionListener.onKeyDown(keyCode, keyEvent))
              return true;
          return super.onKeyDown(keyCode, keyEvent);
-@@ -1606,6 +1695,10 @@ public class LatinIME extends InputMethodService implements
+@@ -1606,6 +1696,10 @@ public class LatinIME extends InputMethodService implements
  
      @Override
      public boolean onKeyUp(final int keyCode, final KeyEvent keyEvent) {
@@ -1515,6 +1540,19 @@ index c595024f21102de542d33d9a06b6fe3577fa8da2..a849d2f64d89e6b9be00a4a0cd3ea9cb
      const val GITHUB = "https://github.com/HeliBorg/HeliBoard"
      const val LICENSE = "$GITHUB/blob/main/LICENSE"
      const val WIKI_URL = "$GITHUB/wiki"
+diff --git a/app/src/main/java/helium314/keyboard/latin/database/Database.kt b/app/src/main/java/helium314/keyboard/latin/database/Database.kt
+index 6347dfdd0e5eea42720cc6f993d4917abcd121fb..e167c239844c8a858f24837b83c6d49fb0c5500a 100644
+--- a/app/src/main/java/helium314/keyboard/latin/database/Database.kt
++++ b/app/src/main/java/helium314/keyboard/latin/database/Database.kt
+@@ -58,7 +58,7 @@ class Database private constructor(context: Context, name: String = NAME) : SQLi
+                                         it.getLong(0),
+                                         it.getInt(1) != 0,
+                                         it.getStringOrNull(2),
+-                                        it.getStringOrNull(3),
++                                        it.getStringOrNull(3)?.let { nom -> File(nom).name }, // never a path: this file is deleted with the clip
+                                         it.getStringOrNull(4)?.split("§"),
+                                         null
+                                     )
 diff --git a/app/src/main/java/helium314/keyboard/latin/define/DebugFlags.kt b/app/src/main/java/helium314/keyboard/latin/define/DebugFlags.kt
 index 406e3ccfc08ca77e651bd0154e91bc86153864d6..04510328ced3e252ea16aa025c65df614523f91c 100644
 --- a/app/src/main/java/helium314/keyboard/latin/define/DebugFlags.kt
@@ -1538,8 +1576,21 @@ index 406e3ccfc08ca77e651bd0154e91bc86153864d6..04510328ced3e252ea16aa025c65df61
      }
  
      private fun writeCrashReportToFile(text: String) {
+diff --git a/app/src/main/java/helium314/keyboard/latin/dictionary/ExpandableBinaryDictionary.java b/app/src/main/java/helium314/keyboard/latin/dictionary/ExpandableBinaryDictionary.java
+index 30112fa2cc2af5d862c97c6e006da3fe475959ee..9d9b0b6a727fa58b3c3c857ef379779c41ac982c 100644
+--- a/app/src/main/java/helium314/keyboard/latin/dictionary/ExpandableBinaryDictionary.java
++++ b/app/src/main/java/helium314/keyboard/latin/dictionary/ExpandableBinaryDictionary.java
+@@ -271,7 +271,7 @@ abstract public class ExpandableBinaryDictionary extends Dictionary {
+             final boolean isPossiblyOffensive, final int timestamp) {
+         if (!mBinaryDictionary.addUnigramEntry(word, frequency, shortcutTarget, shortcutFreq,
+                 false /* isBeginningOfSentence */, isNotAWord, isPossiblyOffensive, timestamp)) {
+-            Log.e(TAG, "Cannot add unigram entry. word: " + word);
++            Log.e(TAG, "Cannot add unigram entry of length " + word.length());
+         }
+     }
+ 
 diff --git a/app/src/main/java/helium314/keyboard/latin/inputlogic/InputLogic.java b/app/src/main/java/helium314/keyboard/latin/inputlogic/InputLogic.java
-index 8235e1f9324c8a33439118638376e3403a3121ac..18e76bdea32b83d53814daf7b3a71df9993bfe71 100644
+index 8235e1f9324c8a33439118638376e3403a3121ac..c4d3607759f163d547810dabd66262d4402dc04c 100644
 --- a/app/src/main/java/helium314/keyboard/latin/inputlogic/InputLogic.java
 +++ b/app/src/main/java/helium314/keyboard/latin/inputlogic/InputLogic.java
 @@ -51,6 +51,7 @@ import helium314.keyboard.latin.WordComposer;
@@ -1828,6 +1879,14 @@ index 8235e1f9324c8a33439118638376e3403a3121ac..18e76bdea32b83d53814daf7b3a71df9
          // TODO: figure out here if this is an auto-correct or if the best word is actually
          // what user typed. Note: currently this is done much later in
          // LastComposedWord#didCommitTypedWord by string equality of the remembered
+@@ -2612,6 +2735,7 @@ public final class InputLogic {
+         String primaryClip = mLatinIME.getClipboardHistoryManager().getPrimaryClipIfText();
+         if (primaryClip != null) {
+             mConnection.commitText(primaryClip, 1);
++            mLatinIME.mCoffre.texteArrive(primaryClip.length());
+             return;
+         }
+         Log.d(TAG, "pasting non-text content");
 diff --git a/app/src/main/java/helium314/keyboard/latin/settings/Defaults.kt b/app/src/main/java/helium314/keyboard/latin/settings/Defaults.kt
 index ae254201d968a34616e91297cc217640a62f9b1c..fe3e2b5b4602d499269eb559e51a24a978299d32 100644
 --- a/app/src/main/java/helium314/keyboard/latin/settings/Defaults.kt
@@ -2289,6 +2348,28 @@ index 674428c672d46f34264c13f154d81b61b4258044..2e8947bd88a56111af30fb0a06a8a49d
          enableEdgeToEdge()
      }
  
+diff --git a/app/src/main/java/helium314/keyboard/settings/dialogs/MultiListPickerDialog.kt b/app/src/main/java/helium314/keyboard/settings/dialogs/MultiListPickerDialog.kt
+index e51cce649be1a474fdcac062603f13b0855efd3f..10ec02758fcfb0174f9074d6d9925b0880b476b4 100644
+--- a/app/src/main/java/helium314/keyboard/settings/dialogs/MultiListPickerDialog.kt
++++ b/app/src/main/java/helium314/keyboard/settings/dialogs/MultiListPickerDialog.kt
+@@ -11,7 +11,7 @@ import androidx.compose.foundation.lazy.items
+ import androidx.compose.foundation.lazy.rememberLazyListState
+ import androidx.compose.material3.LocalTextStyle
+ import androidx.compose.material3.MaterialTheme
+-import androidx.compose.material3.Switch
++import fr.trousseau.clavier.Interrupteur
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.CompositionLocalProvider
+@@ -67,7 +67,7 @@ fun <T: Any> MultiListPickerDialog(
+                                 text = getItemName(item),
+                                 modifier = Modifier.weight(1f),
+                             )
+-                            Switch(
++                            Interrupteur(
+                                 checked = item in selected,
+                                 onCheckedChange = {
+                                     selected = if (it) selected + item else selected - item
 diff --git a/app/src/main/java/helium314/keyboard/settings/preferences/BackupRestorePreference.kt b/app/src/main/java/helium314/keyboard/settings/preferences/BackupRestorePreference.kt
 index b397c8d699fafe6ddbea13d882f86e4fe5f17261..cff914d70154abfe5a66826bc99d3c3df6f33526 100644
 --- a/app/src/main/java/helium314/keyboard/settings/preferences/BackupRestorePreference.kt
@@ -2325,6 +2406,72 @@ index b397c8d699fafe6ddbea13d882f86e4fe5f17261..cff914d70154abfe5a66826bc99d3c3d
      "clipboard/.*".toRegex(),
 +    "correcteur-reel-profil\\.json".toRegex(), // mots appris par le Correcteur Réel
  ) }
+diff --git a/app/src/main/java/helium314/keyboard/settings/preferences/Preference.kt b/app/src/main/java/helium314/keyboard/settings/preferences/Preference.kt
+index 9185e7e0dde4efa258f08eae8f41a1fc5a15677e..a1d705c6ac4f99d9d0aa14b7dc25b9971059e551 100644
+--- a/app/src/main/java/helium314/keyboard/settings/preferences/Preference.kt
++++ b/app/src/main/java/helium314/keyboard/settings/preferences/Preference.kt
+@@ -16,7 +16,7 @@ import androidx.compose.material3.LocalContentColor
+ import androidx.compose.material3.LocalTextStyle
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Surface
+-import androidx.compose.material3.Switch
++import fr.trousseau.clavier.Interrupteur
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.CompositionLocalProvider
+@@ -137,7 +137,7 @@ private fun PreferencePreview() {
+                     name = "Preference with switch",
+                     onClick = {}
+                 ) {
+-                    Switch(checked = true, onCheckedChange = {})
++                    Interrupteur(checked = true, onCheckedChange = {})
+                 }
+                 SwitchPreference(
+                     name = "SwitchPreference",
+diff --git a/app/src/main/java/helium314/keyboard/settings/preferences/ReorderSwitchPreference.kt b/app/src/main/java/helium314/keyboard/settings/preferences/ReorderSwitchPreference.kt
+index ac31a29853a1f60b242c62e770822c00e70f18ff..21d87366dcb0bc8d0230ee70dc6bf7afbfbd903b 100644
+--- a/app/src/main/java/helium314/keyboard/settings/preferences/ReorderSwitchPreference.kt
++++ b/app/src/main/java/helium314/keyboard/settings/preferences/ReorderSwitchPreference.kt
+@@ -2,7 +2,7 @@
+ package helium314.keyboard.settings.preferences
+ 
+ import androidx.compose.foundation.layout.Row
+-import androidx.compose.material3.Switch
++import fr.trousseau.clavier.Interrupteur
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.getValue
+@@ -58,7 +58,7 @@ fun ReorderSwitchPreference(setting: Setting, default: String) {
+                     val actualText = if (text != item.name.lowercase()) text
+                         else item.name.lowercase().getStringResourceOrName("popup_keys_", ctx)
+                     Text(actualText, Modifier.weight(1f))
+-                    Switch(
++                    Interrupteur(
+                         checked = checked,
+                         onCheckedChange = { item.state = it; checked = it }
+                     )
+diff --git a/app/src/main/java/helium314/keyboard/settings/preferences/SwitchPreference.kt b/app/src/main/java/helium314/keyboard/settings/preferences/SwitchPreference.kt
+index 84320c65e10ff5774311cf8f9fd0c48ccf0183bb..471f3395a57cb56d5c1bd81c271a2f6e1ed6314f 100644
+--- a/app/src/main/java/helium314/keyboard/settings/preferences/SwitchPreference.kt
++++ b/app/src/main/java/helium314/keyboard/settings/preferences/SwitchPreference.kt
+@@ -1,7 +1,7 @@
+ // SPDX-License-Identifier: GPL-3.0-only
+ package helium314.keyboard.settings.preferences
+ 
+-import androidx.compose.material3.Switch
++import fr.trousseau.clavier.Interrupteur
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.collectAsState
+ import androidx.compose.runtime.getValue
+@@ -72,7 +72,7 @@ fun SwitchPreference(
+         modifier = modifier,
+         description = description
+     ) {
+-        Switch(
++        Interrupteur(
+             checked = value,
+             onCheckedChange = { switched(it) },
+         )
 diff --git a/app/src/main/java/helium314/keyboard/settings/screens/AboutScreen.kt b/app/src/main/java/helium314/keyboard/settings/screens/AboutScreen.kt
 index 3a2bf5b9b05e1355bbf73712a55d33bde3bd93d6..bbce8d3a541227a77a5250596c89ded35cd97518 100644
 --- a/app/src/main/java/helium314/keyboard/settings/screens/AboutScreen.kt
@@ -2348,7 +2495,7 @@ index 3a2bf5b9b05e1355bbf73712a55d33bde3bd93d6..bbce8d3a541227a77a5250596c89ded3
                  ctx.startActivity(intent)
              },
 diff --git a/app/src/main/java/helium314/keyboard/settings/screens/AdvancedScreen.kt b/app/src/main/java/helium314/keyboard/settings/screens/AdvancedScreen.kt
-index 19a1b588316709df932fef134831ff09c95c2bed..3de2b4953ff00084a494771dc8f28bbf5a82aa30 100644
+index 19a1b588316709df932fef134831ff09c95c2bed..222bcb21acb90d723e128148761569cc83ad0fc5 100644
 --- a/app/src/main/java/helium314/keyboard/settings/screens/AdvancedScreen.kt
 +++ b/app/src/main/java/helium314/keyboard/settings/screens/AdvancedScreen.kt
 @@ -63,12 +63,15 @@ fun AdvancedSettingsScreen(
@@ -2381,10 +2528,38 @@ index 19a1b588316709df932fef134831ff09c95c2bed..3de2b4953ff00084a494771dc8f28bbf
      Setting(context, Settings.PREF_LANGUAGE_SWIPE_DISTANCE, R.string.prefs_language_swipe_distance) { setting ->
          SliderPreference(
              name = setting.title,
+@@ -248,7 +256,7 @@ fun createAdvancedSettings(context: Context) = listOf(
+             name = setting.title,
+             key = setting.key,
+             default = 0,
+-            range = 21f..36f,
++            range = 21f..37f,
+             description = {
+                 "Android " + when(it) {
+                     21 -> "5.0"
+@@ -267,7 +275,8 @@ fun createAdvancedSettings(context: Context) = listOf(
+                     34 -> "14"
+                     35 -> "15"
+                     36 -> "16"
+-                    else -> "version unknown"
++                    37 -> "17"
++                    else -> "version inconnue"
+                 }
+             },
+             onConfirmed = {
 diff --git a/app/src/main/java/helium314/keyboard/settings/screens/ColorsScreen.kt b/app/src/main/java/helium314/keyboard/settings/screens/ColorsScreen.kt
-index 75421bd3b7187709ccf41e9dcceb685c3ad0b07c..5c4702eab4fe6b52ee5b06f85cc8f35ff9124c30 100644
+index 75421bd3b7187709ccf41e9dcceb685c3ad0b07c..7c2a374b5516d56c338f1e58dfc16db0ea81f730 100644
 --- a/app/src/main/java/helium314/keyboard/settings/screens/ColorsScreen.kt
 +++ b/app/src/main/java/helium314/keyboard/settings/screens/ColorsScreen.kt
+@@ -21,7 +21,7 @@ import androidx.compose.material3.LocalContentColor
+ import androidx.compose.material3.LocalTextStyle
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Surface
+-import androidx.compose.material3.Switch
++import fr.trousseau.clavier.Interrupteur
+ import androidx.compose.material3.Text
+ import androidx.compose.material3.TextField
+ import androidx.compose.runtime.Composable
 @@ -161,7 +161,7 @@ fun ColorsScreen(
              },
              stringResource(R.string.copy_to_clipboard) to {
@@ -2394,6 +2569,89 @@ index 75421bd3b7187709ccf41e9dcceb685c3ad0b07c..5c4702eab4fe6b52ee5b06f85cc8f35f
              },
          ),
          onClickBack = onClickBack,
+@@ -204,7 +204,7 @@ fun ColorsScreen(
+                             }
+                     }
+                     if (colorSetting.auto != null)
+-                        Switch(colorSetting.auto, onCheckedChange = { checked ->
++                        Interrupteur(colorSetting.auto, onCheckedChange = { checked ->
+                             val oldUserColors = KeyboardTheme.readUserColors(prefs, newThemeName.text)
+                             val newUserColors = (oldUserColors + ColorSetting(colorSetting.name, checked, colorSetting.color))
+                                 .reversed().distinctBy { it.displayName }
+diff --git a/app/src/main/java/helium314/keyboard/settings/screens/LanguageScreen.kt b/app/src/main/java/helium314/keyboard/settings/screens/LanguageScreen.kt
+index 080d327ecf3ca7bddef13c8b8c6ed5aa4eef2b62..7ad4cd01243b55e0b71c7d80dd8e21db35b6f304 100644
+--- a/app/src/main/java/helium314/keyboard/settings/screens/LanguageScreen.kt
++++ b/app/src/main/java/helium314/keyboard/settings/screens/LanguageScreen.kt
+@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Surface
+-import androidx.compose.material3.Switch
++import fr.trousseau.clavier.Interrupteur
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.collectAsState
+@@ -60,7 +60,7 @@ fun LanguageScreen(
+     val b = (LocalContext.current.getActivity() as? SettingsActivity)?.prefChanged?.collectAsState()
+     if ((b?.value ?: 0) < 0)
+         Log.v("irrelevant", "stupid way to trigger recomposition on preference change")
+-    val enabledSubtypes = SubtypeSettings.getEnabledSubtypes()
++    val enabledSubtypes = SubtypeSettings.getEnabledSubtypes(true)
+     SearchScreen(
+         onClickBack = onClickBack,
+         title = {
+@@ -110,13 +110,17 @@ private fun SubtypeRow(subtype: InputMethodSubtype, isEnabled: Boolean) {
+                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                 )
+         }
+-        Switch(
++        Interrupteur(
+             checked = isEnabled,
+             onCheckedChange = {
+                 if (it && !dictsAvailable(subtype.locale(), ctx))
+                     showNoDictDialog = true
+-                if (it) SubtypeSettings.addEnabledSubtype(ctx.prefs(), subtype)
+-                else SubtypeSettings.removeEnabledSubtype(ctx, subtype)
++                if (it) {
++                    // la langue du téléphone sert sans avoir été choisie : la première choisie s'y ajoute, au lieu de la remplacer
++                    if (SubtypeSettings.getEnabledSubtypes().isEmpty())
++                        SubtypeSettings.getEnabledSubtypes(true).forEach { d -> SubtypeSettings.addEnabledSubtype(ctx.prefs(), d) }
++                    SubtypeSettings.addEnabledSubtype(ctx.prefs(), subtype)
++                } else SubtypeSettings.removeEnabledSubtype(ctx, subtype)
+             }
+         )
+         if (showNoDictDialog)
+diff --git a/app/src/main/java/helium314/keyboard/settings/screens/SubtypeScreen.kt b/app/src/main/java/helium314/keyboard/settings/screens/SubtypeScreen.kt
+index 8bf40ef09bc4a3ecb9fc02bf4e491ad3f79d612a..f249285a1c9c0196c1d94c0e8d9b019baa867796 100644
+--- a/app/src/main/java/helium314/keyboard/settings/screens/SubtypeScreen.kt
++++ b/app/src/main/java/helium314/keyboard/settings/screens/SubtypeScreen.kt
+@@ -19,7 +19,7 @@ import androidx.compose.material3.IconButton
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Scaffold
+ import androidx.compose.material3.Surface
+-import androidx.compose.material3.Switch
++import fr.trousseau.clavier.Interrupteur
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.LaunchedEffect
+@@ -214,7 +214,7 @@ fun SubtypeScreen(
+                                     .weight(1f)
+                                     .padding(start = 10.dp)
+                             )
+-                            Switch(
++                            Interrupteur(
+                                 checked = checked ?: prefs.getBoolean(
+                                     Settings.PREF_LOCALIZED_NUMBER_ROW,
+                                     Defaults.PREF_LOCALIZED_NUMBER_ROW
+@@ -384,7 +384,7 @@ private fun PopupOrderDialog(
+                 KeyboardIconsSet.instance.GetIconOrEmpty(item.name)
+                 val text = item.name.lowercase().getStringResourceOrName("popup_keys_", ctx)
+                 Text(text, Modifier.weight(1f))
+-                Switch(
++                Interrupteur(
+                     checked = checked,
+                     onCheckedChange = { item.state = it; checked = it }
+                 )
 diff --git a/app/src/main/java/helium314/keyboard/settings/screens/TextCorrectionScreen.kt b/app/src/main/java/helium314/keyboard/settings/screens/TextCorrectionScreen.kt
 index 2353362f557eaeec9a8fbf05b56e8e842513e575..ec07c21d8f731f34eb22e5ed5b67aae269f15c27 100644
 --- a/app/src/main/java/helium314/keyboard/settings/screens/TextCorrectionScreen.kt
@@ -4515,11 +4773,43 @@ index f024e09b11d0ee157967c1266f5f6ace02356417..87335e2dd8e77bcc752f6cdc9fe387ba
      <string name="vibrate_in_dnd_mode">Vibrate in do not disturb mode</string>
      <string name="suggest_emojis">Suggest emojis</string>
      <string name="suggest_emojis_summary">Use emoji dictionary in normal suggestions</string>
+diff --git a/app/src/main/res/values-fr/strings-talkback-descriptions.xml b/app/src/main/res/values-fr/strings-talkback-descriptions.xml
+index d62764dcba1f76e6d4c08e6b6edda1bded9cb9bd..427777cf7e26897fef431898fafcea2a2bedccd3 100644
+--- a/app/src/main/res/values-fr/strings-talkback-descriptions.xml
++++ b/app/src/main/res/values-fr/strings-talkback-descriptions.xml
+@@ -66,4 +66,9 @@
+     <string name="spoken_close_popup_keys_keyboard">"Les caractères supplémentaires sont ignorés."</string>
+     <string name="spoken_open_more_suggestions">"Des suggestions supplémentaires sont disponibles."</string>
+     <string name="spoken_close_more_suggestions">"Les suggestions supplémentaires sont ignorées."</string>
++    <string name="spoken_clipboard_suggestion">Suggestion du presse-papiers</string>
++    <string name="spoken_description_mode_dpad">Mode Pavé directionnel</string>
++    <string name="spoken_description_mode_numpad">Mode Pavé numérique</string>
++    <string name="spoken_description_mode_number">Mode Chiffres</string>
++    <string name="spoken_description_mode_clipboard">Mode Presse-papiers</string>
+ </resources>
 diff --git a/app/src/main/res/values-fr/strings.xml b/app/src/main/res/values-fr/strings.xml
-index e970eb2cc39046d0ed5bfdd37b757e9c2cbf5d46..f9a3f52b8f35dfaddc3d267d545d76c18e21569c 100644
+index e970eb2cc39046d0ed5bfdd37b757e9c2cbf5d46..42c9c45e098a1fde8446800c715189c3139ccefd 100644
 --- a/app/src/main/res/values-fr/strings.xml
 +++ b/app/src/main/res/values-fr/strings.xml
-@@ -134,13 +134,13 @@ Nouveau dictionnaire:
+@@ -28,7 +28,7 @@
+     <string name="add_to_personal_dictionary_summary">Enregistre les mots appris dans le dictionnaire personnel de l\'appareil</string>
+     <string name="use_double_space_period">"Point et espace"</string>
+     <string name="use_double_space_period_summary">"Appuyez deux fois sur la barre d\'espace pour insérer un point et un espace"</string>
+-    <string name="auto_cap">"Majuscules automatique"</string>
++    <string name="auto_cap">"Majuscules automatiques"</string>
+     <string name="auto_cap_summary">"Majuscule au premier mot de chaque phrase"</string>
+     <string name="edit_personal_dictionary">"Dictionnaire personnel"</string>
+     <string name="main_dictionary">"Dictionnaire principal"</string>
+@@ -116,7 +116,7 @@ Nouveau dictionnaire:
+     <string name="no_dictionary_message">"Sans dictionnaire, vous n\'obtiendrez que des suggestions pour le texte que vous avez déjà saisi.&lt;br&gt;&lt;br&gt;
+         Vous pouvez télécharger les dictionnaires %1$s, ou vérifier si un dictionnaire pour \"%2$s\" peut être téléchargé directement %3$s."</string>
+     <string name="no_dictionary_dont_show_again_button">"Ne plus afficher"</string>
+-    <string name="add_dictionary">"Selectionnez un dictionnaire à ajouter. Les dictionnaires au format .dict peuvent être téléchargés %s."</string>
++    <string name="add_dictionary">"Sélectionnez un dictionnaire à ajouter. Les dictionnaires au format .dict peuvent être téléchargés %s."</string>
+     <string name="dictionary_link_text">"ici"</string>
+     <string name="dictionary_file_error">Erreur : Le fichier sélectionné n\'est pas un fichier dictionnaire valide</string>
+     <string name="dictionary_file_wrong_script">Erreur : script non compatible avec ce clavier</string>
+@@ -134,13 +134,15 @@ Nouveau dictionnaire:
      <string name="user_dict_settings_more_languages">"Plus de langues…"</string>
      <string name="user_dict_word_already_present">Ce mot est déjà présent dans le dictionnaire utilisateur %s. Veuillez en saisir un autre.</string>
      <string name="user_dict_add_word_button">Ajouter un mot</string>
@@ -4530,13 +4820,15 @@ index e970eb2cc39046d0ed5bfdd37b757e9c2cbf5d46..f9a3f52b8f35dfaddc3d267d545d76c1
      <string name="number_row">Ligne de chiffres</string>
      <string name="delete_swipe">Balayage sur la touche Effacer</string>
      <string name="delete_swipe_summary">Glissez sur la touche de suppression pour supprimer des parties de texte en une seule fois</string>
++    <string name="delete_swipe_letters">Lettres</string>
++    <string name="delete_swipe_words">Mots</string>
      <string name="backup_restore_title">Sauvegarde et restauration</string>
 -    <string name="backup_restore_message">Sauvegarde ou chargement à partir d\'un fichier. Attention : la restauration écrasera les données existantes.</string>
 +    <string name="backup_restore_message">Enregistre ou recharge les réglages du clavier et les mots appris. Attention : la restauration remplace les réglages actuels. Le coffre (mots de passe, cartes, e-mails) n\'est jamais dans ce fichier.</string>
      <string name="backup_error">Erreur lors de la sauvegarde : %s</string>
      <string name="restore_error">Erreur lors de la restauration de la sauvegarde : %s</string>
      <string name="button_backup">Sauvegarder</string>
-@@ -152,7 +152,7 @@ Nouveau dictionnaire:
+@@ -152,7 +154,7 @@ Nouveau dictionnaire:
      <string name="checksum_mismatch_message">Fichier de bibliothèque inconnu. Êtes-vous sûr qu\'il provient d\'une source fiable et que c\'est pour \'%s\' ?</string>
      <string name="load_gesture_library_button_load">Charger bibliothèque</string>
      <string name="load_gesture_library_button_delete">Supprimer bibliothèque</string>
@@ -4545,7 +4837,18 @@ index e970eb2cc39046d0ed5bfdd37b757e9c2cbf5d46..f9a3f52b8f35dfaddc3d267d545d76c1
      <string name="settings_category_input">Saisie</string>
      <string name="settings_category_correction">Corrections</string>
      <string name="settings_category_suggestions">Suggestions</string>
-@@ -226,7 +226,7 @@ Nouveau dictionnaire:
+@@ -175,8 +177,8 @@ Nouveau dictionnaire:
+     <string name="popup_keys_layout">Disposition</string>
+     <string name="popup_keys_symbols">Symboles</string>
+     <string name="toolbar_keys">Sélectionner les touches de la barre d\'outils</string>
+-    <string name="clipboard">Presse-papier</string>
+-    <string name="clear_clipboard">Effacer presse-papier</string>
++    <string name="clipboard">Presse-papiers</string>
++    <string name="clear_clipboard">Vider le presse-papiers</string>
+     <string name="voice">Entrée vocale</string>
+     <string name="settings">Paramètres</string>
+     <string name="select_word">Sélectionner mot</string>
+@@ -226,7 +228,7 @@ Nouveau dictionnaire:
      <string name="select_color_accent">Couleur d\'accentuation</string>
      <string name="select_color_gesture">Saisie gestuelle</string>
      <string name="settings_screen_about">À propos</string>
@@ -4554,6 +4857,46 @@ index e970eb2cc39046d0ed5bfdd37b757e9c2cbf5d46..f9a3f52b8f35dfaddc3d267d545d76c1
      <string name="save_log">Sauvegarder le journal</string>
      <string name="license">Licence Open-source</string>
      <string name="incognito">Forcer le mode incognito</string>
+@@ -239,10 +241,10 @@ Nouveau dictionnaire:
+     <string name="prefs_narrow_key_gaps">Réduire l\'espace entre les touches</string>
+     <string name="show_emoji_key">Touche d\'accès aux émojis</string>
+     <string name="settings_category_additional_keys">Touches supplémentaires</string>
+-    <string name="settings_category_clipboard_history">Historique du presse-papier</string>
++    <string name="settings_category_clipboard_history">Historique du presse-papiers</string>
+     <string name="settings_no_limit">Sans limite</string>
+     <string name="clipboard_history_retention_time">Temps de rétention de l\'historique</string>
+-    <string name="enable_clipboard_history_summary">Si désactivé, l\'appui sur la touche presse-papier collera l’éventuel contenu du presse-papier</string>
++    <string name="enable_clipboard_history_summary">Si désactivé, l\'appui sur la touche presse-papiers collera l’éventuel contenu du presse-papiers</string>
+     <string name="enable_clipboard_history">Activer l\'historique</string>
+     <string name="abbreviation_unit_minutes">%s min.</string>
+     <string name="subtype_akkhor_bn_BD">%s (Akkhor)</string>
+@@ -258,7 +260,7 @@ Nouveau dictionnaire:
+     <string name="select_input_method">"Sélectionnez le mode de saisie"</string>
+     <string name="settings_screen_appearance">"Apparence"</string>
+     <string name="dialog_close">Fermer</string>
+-    <string name="text_tap_languages">Appuyez sur la langue pour ouvrir les paramètres</string>
++    <string name="text_tap_languages">Touchez une langue pour la régler</string>
+     <string name="hidden_features_title">Description des fonctionnalités cachées</string>
+     <string name="hidden_features_summary">Montre les caractéristiques qui peuvent passer inaperçues</string>
+     <string name="hidden_features_text">stockage protégé de l\'appareil</string>
+@@ -320,7 +322,7 @@ Nouveau dictionnaire:
+     <string name="gesture_fast_typing_cooldown">Temps de réponse de la saisie rapide</string>
+     <string name="gesture_fast_typing_cooldown_instant">Commencer toujours instantanément</string>
+     <string name="customize_currencies">Personnaliser les devises</string>
+-    <string name="customize_currencies_detail">Définir le symbole principal et jusqu\'à 6 symboles secondaires, séparés par un espace</string>
++    <string name="customize_currencies_detail">Jusqu\'à 7, séparés par un espace</string>
+     <string name="load">Charger</string>
+     <string name="button_save_file">Sauvegarder dans un fichier</string>
+     <string name="copy_to_clipboard">Copier dans le presse-papiers</string>
+@@ -347,7 +349,7 @@ Nouveau dictionnaire:
+     <string name="icon_style">Style de l\'icône</string>
+     <string name="layout_number_row" tools:keep="@string/layout_number_row">Rangée de chiffres</string>
+     <string name="prefs_space_bar_text">Texte personnalisé sur la barre d\'espace</string>
+-    <string name="layout_clip_bottom_row" tools:keep="@string/layout_clip_bottom_row">Rangée inférieure du presse-papier</string>
++    <string name="layout_clip_bottom_row" tools:keep="@string/layout_clip_bottom_row">Rangée inférieure du presse-papiers</string>
+     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Rangée inférieure des émojis</string>
+     <string name="label_tab_key" tools:keep="@string/label_tab_key">Tabulation</string>
+     <string name="label_delete_key" tools:keep="@string/label_delete_key">Supprimer</string>
 diff --git a/app/src/main/res/values/clip_provider.xml b/app/src/main/res/values/clip_provider.xml
 index 6c679f8db32d41e694809a785f98a4a499b1e3ad..d7f9a7ee7bbf87e42f106d585508823e83b2316f 100644
 --- a/app/src/main/res/values/clip_provider.xml

@@ -3,8 +3,8 @@ package helium314.keyboard.latin.coffre
 
 /**
  * Les valeurs ordinaires (identifiant, e-mail, nom) que le coffre vient d'écrire dans ce champ : ce qui est tapé ensuite
- * ne doit ni les corriger, ni les rouvrir, ni en faire apprendre un mot. Les secrets n'y sont jamais : leur champ entier
- * est traité comme un mot de passe, voir [SecretsRecents].
+ * ne doit ni les corriger, ni les rouvrir, ni en faire apprendre un mot. Pour un secret, c'est tout le champ qui est traité
+ * comme un mot de passe, voir [SecretsRecents] ; ne sont ici que ceux d'un seul mot, et ceux que la personne a collés.
  */
 class ValeursEcrites {
     /** Les suggestions sont calculées sur un autre fil : la liste est remplacée, jamais modifiée. */

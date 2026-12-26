@@ -78,6 +78,16 @@ class CleTest : BancCoffre() {
         }
     }
 
+    /** Le coffre ne se lit pas : il contient peut-être des fiches scellées, que cette clé ouvrira quand il se lira de nouveau. */
+    @Test fun `coffre illisible - aucune cle n'est creee`() {
+        val id = coffre.enregistrer(cle(), null, banque).id
+        val materielle = FauxMagasin.cles.toMap(); val bon = fichier.readBytes(); FauxMagasin.creations = 0
+        fichier.writeText("abîmé"); refuser(KeyPermanentlyInvalidatedException()); Coffre.oublier()
+        assertEquals("ClePerdue", etat(creer = true)); assertEquals(0, FauxMagasin.creations)
+        fichier.writeBytes(bon); FauxMagasin.cles.putAll(materielle); relancer()
+        assertEquals(banque.propre(), coffre.ouvrir(cle(creer = false), id))
+    }
+
     @Test fun `aucune fiche scellee - une cle morte est remplacee, une panne ne change rien`() {
         for (accident in accidents) {
             val nom = accident.nom
@@ -148,6 +158,16 @@ class CleTest : BancCoffre() {
         coffre.importer(cle(), listOf(banque))
         relancer()
         assertEquals(banque.propre(), coffre.ouvrir(cle(creer = false), id))
+    }
+
+    @Test fun `cle morte remplacee, renoncer a l'empreinte ne fait pas echouer la suivante`() {
+        coffre.enregistrer(cle(), null, banque)
+        refuser(KeyPermanentlyInvalidatedException())
+        coffre.abandonnerSecretsPerdus()
+        coffre.preparerCle(creer = true) // la fenêtre s'ouvre, la personne renonce
+        coffre.importer(cle(), listOf(banque))
+        relancer()
+        assertEquals(banque.propre(), coffre.ouvrir(cle(creer = false), coffre.fiches.single().id))
     }
 
     /** « Invalid key blob », après des mises à jour de Samsung : KeePassDX nº 1670. Aucun essai de plus n'y changera rien. */

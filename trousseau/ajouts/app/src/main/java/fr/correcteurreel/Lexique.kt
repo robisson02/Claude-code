@@ -3,7 +3,23 @@
 
 package fr.correcteurreel
 
-private val MODES_PERSONNELS = Regex("^(ind|sub|con):")
+private val MODES_PERSONNELS = Regex("^(ind|sub|cnd):")
+
+/** Catégories du fichier de compléments : un verbe régulier à conjuguer, une abréviation à laisser telle quelle. */
+private const val VERBE_EN_ER = "VER:er"
+const val ABREVIATION = "ABR"
+
+// Les terminaisons régulières. Le lexique ne contient que les formes rencontrées dans ses textes : « vous captez », pas « tu captes ».
+private val FINS_SONORES = "ons ez ais ait ions iez aient ant ai as a âmes âtes èrent é ée és ées ât asse asses assions assiez assent ante ants antes".split(' ')
+private val FINS_MUETTES = "e es ent erai eras era erons erez eront erais erait erions eriez eraient".split(' ')
+private val FINS_EN_IR = ("is it issons issez issent issais issait issions issiez issaient issant isse isses irai iras ira irons irez iront " +
+    "irais irait irions iriez iraient îmes îtes irent ît i ie ies").split(' ')
+private const val CONSONNES = "[bcdfghjklmnpqrstvxzç]"
+/** Radicaux qui changent devant un « e » muet : « j'achète », « il cède », « tu nettoies ». */
+private val RADICAL_VARIABLE = Regex("é$CONSONNES+u?$|e$CONSONNES$|evr$|[ou]y$")
+
+/** Ceux qui prennent un « x » au pluriel : « bijous » reste une faute. */
+private val PLURIELS_EN_X = Regex("(al|ail|au|eu|bijou|caillou|chou|genou|hibou|joujou|pou)$")
 
 /** Une analyse possible d'une forme : « a » est à la fois un nom (la lettre) et le verbe avoir. */
 class Lecture(
@@ -14,7 +30,9 @@ class Lecture(
     val freq: Double,
     /** Conjugaisons : « ind:pre:3s », « inf », « par:pas »… */
     val tags: List<String>,
-)
+) {
+    val verbale get() = cgram == "VER" || cgram == "AUX"
+}
 
 /** Une forme conjuguée d'un verbe, avec l'analyse qui la décrit. */
 class FormeConjuguee(val forme: String, val lecture: Lecture) {
@@ -26,6 +44,17 @@ class FormeConjuguee(val forme: String, val lecture: Lecture) {
 class Entree(val forme: String) {
     var freq = 0.0
     val lectures = ArrayList<Lecture>(1)
+}
+
+/** Lexique 3 se trompe parfois de personne : « vous acheter », « nous donnes », « il marcher ». */
+private fun finPossible(f: String, tag: String) = when (if (tag.length > 3 && tag[3] == ':') tag.takeLast(3) else "") {
+    ":1s" -> f.last() in "esxi"
+    ":2s" -> f.last() in "sx" || tag.startsWith("imp")
+    ":3s" -> f.last() in "etadc"
+    ":1p" -> f.endsWith("ons") || f.endsWith("mes")
+    ":2p" -> f.endsWith("ez") || f.endsWith("tes")
+    ":3p" -> f.endsWith("nt")
+    else -> true
 }
 
 class Lexique {
@@ -41,6 +70,7 @@ class Lexique {
     // Partage des petites chaînes et listes répétées des milliers de fois (catégories, conjugaisons, lemmes).
     private val chaines = HashMap<String, String>()
     private val listesDeTags = HashMap<String, List<String>>()
+    private val verbesEnEr = HashMap<String, Double>()
 
     private fun partager(s: String) = chaines.getOrPut(s) { s }
 
@@ -51,7 +81,10 @@ class Lexique {
             val c = ligne.split('\t')
             val ortho = c[0]
             val lemme = c.getOrNull(1).orEmpty().ifEmpty { ortho }
-            val tags = c.getOrNull(6).orEmpty()
+            val brut = c.getOrNull(6).orEmpty()
+            val tags = if (':' in brut && !brut.split(',').all { finPossible(ortho, it) }) {
+                brut.split(',').filter { finPossible(ortho, it) }.joinToString(",")
+            } else brut
             ajouter(
                 ortho,
                 Lecture(
@@ -68,6 +101,12 @@ class Lexique {
 
     fun ajouter(ortho: String, lecture: Lecture) {
         val f = forme(ortho)
+        if (lecture.cgram == VERBE_EN_ER) {
+            verbesEnEr[f] = lecture.freq
+            return
+        }
+        // Lexique 3 range « n' » dans avoir et « lui » dans luire : « je n'ai » s'accordait en « je aiai ».
+        if (lecture.verbale && (f in SUJETS || f in CLITIQUES)) return
         val entree = entrees.getOrPut(f) {
             val k = cle(f)
             // La plupart des mots n'ont ni accent ni apostrophe : leur clé est la forme elle-même.
@@ -76,14 +115,25 @@ class Lexique {
         }
         entree.freq += lecture.freq
         entree.lectures += lecture
-        if (lecture.cgram == "VER" || lecture.cgram == "AUX") {
+        if (lecture.verbale) {
             val parTag = conjugaisons.getOrPut(lecture.lemme) { HashMap() }
             for (tag in lecture.tags) parTag.getOrPut(tag) { mutableListOf() } += FormeConjuguee(f, lecture)
         }
     }
 
+    /** « kiffer » se conjugue comme « aimer », que le lexique connaît en entier. */
+    private fun conjuguerCommeAimer(infinitif: String, freq: Double) {
+        val aimer = conjugaisons["aimer"]?.values?.flatten()?.distinctBy { it.lecture } ?: return
+        val total = aimer.sumOf { it.freq }
+        for (a in aimer) with(a.lecture) {
+            ajouter(infinitif.dropLast(2) + a.forme.removePrefix("aim"), Lecture(infinitif, cgram, genre, nombre, freq * this.freq / total, tags))
+        }
+    }
+
     /** À appeler une fois tout chargé : trie les formes et construit les index de recherche. */
     fun finaliser() {
+        verbesEnEr.forEach(::conjuguerCommeAimer)
+        verbesEnEr.clear()
         for (formes in parCle.values) formes.sortByDescending { frequence(it) }
         clesTriees = parCle.keys.toTypedArray().also { it.sort() }
         for (k in clesTriees) {
@@ -129,7 +179,50 @@ class Lexique {
     fun aCategorie(mot: String, vararg categories: String) =
         lectures(mot).any { l -> categories.any { c -> l.cgram == c || l.cgram.startsWith("$c:") } }
 
-    fun lecturesVerbales(mot: String) = lectures(mot).filter { it.cgram == "VER" || it.cgram == "AUX" }
+    fun lecturesVerbales(mot: String) = lectures(mot).filter { it.verbale }
+
+    /** Part des emplois du mot où il appartient à ces catégories : « couple » est un nom, presque jamais un verbe. */
+    fun part(mot: String, vararg categories: String): Double {
+        val lectures = lectures(mot)
+        val total = lectures.sumOf { it.freq }
+        return if (total == 0.0) 0.0 else lectures.filter { l -> categories.any(l.cgram::startsWith) }.sumOf { it.freq } / total
+    }
+
+    fun estAbreviation(mot: String) = aCategorie(mot, ABREVIATION)
+
+    /** « chouquettes », « followers » : le pluriel en « s » d'un nom ou d'un adjectif connu. */
+    fun estPlurielRegulier(mot: String): Boolean {
+        val singulier = forme(mot).takeIf { it.length > 3 && it.endsWith('s') }?.dropLast(1) ?: return false
+        return singulier.last() !in "sxz" && !PLURIELS_EN_X.containsMatchIn(singulier) &&
+            lectures(singulier).any { (it.cgram == "NOM" || it.cgram == "ADJ") && it.nombre != "p" }
+    }
+
+    /** « tu captes », « nous noircissions » : la forme régulière d'un verbe connu, avec ses accents. */
+    fun estConjugaisonReguliere(mot: String): Boolean {
+        val f = forme(mot)
+        fun enEr(radical: String) = radical != "all" && estInfinitif(radical + "er")
+        return FINS_SONORES.any { fin ->
+            val radical = f.removeSuffix(fin)
+            val durci = fin[0] in "aâo"
+            radical != f && radical.length > 1 && when {
+                durci && radical.endsWith('ç') -> enEr(radical.dropLast(1) + "c")
+                durci && radical.endsWith("ge") -> enEr(radical.dropLast(1))
+                durci && radical.last() in "cg" -> false
+                else -> enEr(radical)
+            }
+        } || FINS_MUETTES.any { fin ->
+            val radical = f.removeSuffix(fin)
+            radical != f && radical.length > 1 && when {
+                radical.endsWith("oi") || radical.endsWith("ui") -> enEr(radical.dropLast(1) + "y")
+                RADICAL_VARIABLE.containsMatchIn(radical) -> false
+                'è' in radical -> radical.lastIndexOf('è').let { enEr(radical.replaceRange(it, it + 1, "e")) || enEr(radical.replaceRange(it, it + 1, "é")) }
+                else -> enEr(radical)
+            }
+        } || FINS_EN_IR.any { fin ->
+            val radical = f.removeSuffix(fin)
+            radical != f && radical.length > 1 && estInfinitif(radical + "ir") && listOf("issent", "issait", "issant").any { contient(radical + it) }
+        }
+    }
 
     /** Vrai si le mot peut être un verbe conjugué à un mode personnel (indicatif, subjonctif, conditionnel). */
     fun estVerbeConjugue(mot: String) =

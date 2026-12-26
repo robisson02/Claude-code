@@ -9,6 +9,14 @@ package fr.correcteurreel
 /** Nombre de mots en arrière que la grammaire peut encore retoucher : on ne modifie pas un texte ancien. */
 const val MOTS_RETOUCHABLES = 4
 
+private val ACCORD = Regex("([lnst]?e)?s?")
+
+/** « er » dans « 1er », « km » dans « 10 km » : une abréviation, que le clavier garde telle quelle. */
+fun suitUnNombre(avant: CharSequence?, mot: String) = avant?.lastOrNull()?.isDigit() == true && forme(mot) in APRES_UN_NOMBRE
+
+private val APRES_UN_NOMBRE = ("er re ère ere e ème eme è nd nde h min mn s sec ms j km m dm cm mm m² m³ kg g mg t l dl cl ml kw kwh w v ah mah " +
+    "go mo ko to € eur k ke x pers ch cv ans").split(' ').toSet()
+
 /** Ce que le moteur pense du mot en cours de frappe. */
 class Avis(
     /** Correction à appliquer à l'espace, ou null. */
@@ -58,7 +66,9 @@ class Saisie(val correcteur: Correcteur) {
         val attendu = lettres(tape)
         val separations = tape.count { !it.isLetter() }
         val rang = propositions.indexOfFirst { p -> p.count { !it.isLetter() } > separations && lettres(p) == attendu }
-        return if (valide) rang == 0 && !correcteur.profil.estAppris(mot.forme) else rang >= 0
+        // « bonjours » n'est pas « bon jours ».
+        return if (valide) rang == 0 && !correcteur.profil.estAppris(mot.forme) && !correcteur.lexique.estPlurielRegulier(mot.forme)
+        else rang >= 0
     }
 
     /**
@@ -68,7 +78,7 @@ class Saisie(val correcteur: Correcteur) {
     private fun perdUneElision(tape: String, correction: String): Boolean {
         val l = lettres(tape)
         val c = lettres(correction)
-        return (correction.endsWith('\'') && c != l) || (l.length > 2 && l[0] in "cdjlmnst" && l[0] != l[1] && c == l.drop(1))
+        return (correction.endsWith('\'') && c != l) || (l.length > 2 && l[0] in "cdjlmnsty" && l[0] != l[1] && c == l.drop(1))
     }
 
     private fun cleRefus(precedent: String?, avant: String, apres: String) =
@@ -79,35 +89,48 @@ class Saisie(val correcteur: Correcteur) {
      * Null si le moteur n'a pas d'avis : le clavier fait alors comme d'habitude.
      *
      * @param propositionsClavier les suggestions du clavier, de la meilleure à la moins bonne
+     * @param connuDuClavier le mot tapé figure dans le dictionnaire du clavier
      */
     fun avis(
         tape: String,
         motPrecedent: String?,
         debutPhrase: Boolean,
         propositionsClavier: List<String> = emptyList(),
+        connuDuClavier: Boolean = false,
     ): Avis? {
         if (tape.isEmpty()) return null
         val parties = morceaux(tape)
         val dernier = parties.lastOrNull() ?: return null
         // Chiffres ou symboles collés au mot : le clavier garde son comportement habituel.
-        if (dernier.fin != tape.length) return null
         val debut = tape.substring(0, dernier.debut)
+        if (dernier.fin != tape.length || debut.any(Char::isDigit)) return null
         val modele = casse(tape)
+        if (suitUnNombre(motPrecedent, dernier.forme)) return Avis(null, true, emptyList())
         // Le clavier connaît le mot tapé, écrit autrement : à lui de décider, sinon « france » deviendrait « francs ».
         if (commeLeClavier(tape, modele, propositionsClavier.take(1).groupBy(::forme)) != tape &&
-            !correcteur.profil.estAppris(dernier.forme)) return null
+            !correcteur.profil.estAppris(dernier.forme) && !correcteur.lexique.estAbreviation(dernier.forme)) return null
         val ctx = contexte(parties, motPrecedent, debutPhrase)
         val analyse = correcteur.analyserMot(dernier.texte, ctx)
-        val correction = analyse.correction?.takeIf { analyse.auto && !perdUneElision(dernier.texte, it) }
-        val memesLettres = correction != null && lettres(debut + correction) == lettres(tape)
+        // « sushis », « commercialise » : le dictionnaire du clavier connaît des mots qui manquent au nôtre. Il ne leur manque rien,
+        // sauf parfois un accent (« les salaries »).
+        val connuDuSeulClavier = connuDuClavier && !correcteur.profil.estValide(dernier.forme)
+        val prevue = if (connuDuSeulClavier) {
+            correcteur.versionAccentuee(dernier.forme, ctx)?.takeIf { sansAccents(dernier.forme) == dernier.forme }
+                ?.let { correcteur.ecrire(it, casse(dernier.texte)) }
+        } else analyse.correction?.takeIf { analyse.auto && !perdUneElision(dernier.texte, it) }
+        val memesLettres = prevue != null && lettres(debut + prevue) == lettres(tape)
         if (!memesLettres && clavierSepare(tape, dernier, analyse.valide, propositionsClavier)) return null
+        // Un pluriel ou un féminin (« orignals », « situationnelle ») ne redevient pas un masculin singulier.
+        val correction = prevue?.takeUnless {
+            dernier.texte.startsWith(it) && ACCORD.matches(dernier.texte.removePrefix(it)) && correcteur.lexique.aCategorie(it, "NOM", "ADJ")
+        }
         val parForme = propositionsClavier.groupBy(::forme)
         val ecrite = correction?.let { commeLeClavier(debut + it, modele, parForme) }
         val propositions = (listOfNotNull(ecrite) +
             (correcteur.suggestions(dernier.texte, ctx) + analyse.suggestions).map { commeLeClavier(debut + it, modele, parForme) })
             .filter { it != tape }
             .distinct()
-        return Avis(ecrite?.takeIf { it != tape }, analyse.valide, propositions)
+        return Avis(ecrite?.takeIf { it != tape }, analyse.valide || connuDuClavier, propositions)
     }
 
     /**
@@ -132,6 +155,14 @@ class Saisie(val correcteur: Correcteur) {
         return mot.substring(0, correction.debut - prefixe.length) + correction.apres
     }
 
+    /** « tout a l'heure » → « tout à l'heure » : dans une locution, seule la partie qui change est à récrire. */
+    private fun ceQuiChange(c: CorrectionGrammaire): CorrectionGrammaire {
+        if (' ' !in c.avant) return c
+        val debut = c.avant.commonPrefixWith(c.apres).length
+        val fin = c.avant.drop(debut).commonSuffixWith(c.apres.drop(debut)).length
+        return c.copy(debut = c.debut + debut, fin = c.fin - fin, avant = c.avant.drop(debut).dropLast(fin), apres = c.apres.drop(debut).dropLast(fin))
+    }
+
     /**
      * Après chaque mot : relit les derniers mots et corrige ceux qui précèdent le dernier
      * (« je vais a paris » devient « je vais à paris » dès que « paris » est tapé).
@@ -142,7 +173,7 @@ class Saisie(val correcteur: Correcteur) {
         if (mots.size < 2) return null
         val dernier = mots.last()
         val limite = mots[maxOf(0, mots.size - MOTS_RETOUCHABLES)].debut
-        val corrections = correcteur.verifierGrammaire(texte, enCours = true).filter { c ->
+        val corrections = correcteur.verifierGrammaire(texte, enCours = true).map(::ceQuiChange).filter { c ->
             c.confiance == Confiance.HAUTE && c.debut >= limite && c.fin <= dernier.debut &&
                 cleRefus(mots.lastOrNull { it.fin <= c.debut }?.texte, c.avant, c.apres) !in grammaireRefusee
         }

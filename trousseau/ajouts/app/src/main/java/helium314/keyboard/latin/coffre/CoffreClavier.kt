@@ -104,6 +104,19 @@ class CoffreClavier(private val clavier: LatinIME) : Hote {
         else -> secrets.presentDans(clavier.currentInputConnection)
     }
 
+    /** Les [longueur] caractères avant le curseur viennent d'être collés : un mot de passe copié dans Trousseau ne s'apprend pas. */
+    fun texteArrive(longueur: Int) {
+        if (!secrets.connaitUnSecret || longueur !in SecretsRecents.LONGUEUR_MIN..LONGUEUR_COLLEE) return
+        val texte = connexion.getTextBeforeCursor(longueur, 0) ?: return
+        if (secrets.presentDans(texte)) proteger(texte.toString())
+    }
+
+    /** Ce que la frappe ne doit ni rouvrir, ni changer, ni apprendre dans ce champ. */
+    private fun proteger(texte: String) {
+        connexion.mValeursEcrites.noter(texte)
+        champEcrit = champActuel()
+    }
+
     override fun maintenant() = SystemClock.elapsedRealtime()
 
     override fun programmer(minuteur: Minuteur, delai: Long, action: () -> Unit) {
@@ -204,8 +217,7 @@ class CoffreClavier(private val clavier: LatinIME) : Hote {
         override fun ecrire(texte: String, seul: Boolean): Boolean {
             // Avant d'écrire : les réglages du champ sont rechargés juste après.
             if (partie.secrete) secretIci = secrets.noter(texte) || secretIci
-            else connexion.mValeursEcrites.noter(texte)
-            champEcrit = cible
+            if (!partie.secrete || texte.all(Char::isLetter)) proteger(texte) // un simple mot : voir SecretsRecents.presentDans
             if (!clavier.saisirValeurCoffre(texte)) return false
             ecrit = Ecrit(moment, partie, texte.length, seul, visible = !connexion.getTextBeforeCursor(1, 0).isNullOrEmpty())
             ecrite()
@@ -245,6 +257,7 @@ class CoffreClavier(private val clavier: LatinIME) : Hote {
         private const val SYSTEME = "com.android.systemui"
         private const val DOUBLE_APPUI = 700L
         private const val RAFALE = 1_000L
+        private const val LONGUEUR_COLLEE = 256
 
         /** Pour l'activité d'empreinte, qui tourne dans le même processus ; null si le clavier est arrêté. */
         var enService: CoffreClavier? = null

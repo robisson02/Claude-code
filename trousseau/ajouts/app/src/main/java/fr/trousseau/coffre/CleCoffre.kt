@@ -55,7 +55,7 @@ class CleCoffre(contexte: Context) {
     private val fichier get() = File(app.noBackupFilesDir, "coffre/cle.bin")
     /** Le numéro du démarrage où la puce a dit pour la première fois ne plus savoir lire la clé (voir [cassee]). */
     private val doute get() = File(app.noBackupFilesDir, "coffre/cle.doute")
-    /** Un cle.bin que la clé matérielle n'a pas reconnu, avec la bonne empreinte : abîmé, il ne s'ouvrira jamais. */
+    /** Un cle.bin que la clé matérielle n'a pas reconnu, avec la bonne empreinte, ou d'avant elle : il ne s'ouvrira jamais. */
     @Volatile private var refuse: ByteArray? = null
     /** Une enveloppe vide scellée par la clé que la dernière empreinte a libérée (voir [verifier]). */
     @Volatile private var temoin: ByteArray? = null
@@ -91,7 +91,8 @@ class CleCoffre(contexte: Context) {
     private fun preparerCreation(ancien: ByteArray?): EtatCle {
         if (!app.getSystemService(KeyguardManager::class.java).isDeviceSecure) return EtatCle.SansVerrouillage
         // La clé laissée par un essai annulé ressert : elle est peut-être celle d'une fenêtre encore ouverte.
-        val c = try { chiffreur(null) ?: chiffreur(creer(), null) } catch (e: InvalidAlgorithmParameterException) {
+        // Celle qu'on crée n'ouvrira jamais [ancien] : si la personne renonce à cette fenêtre, la suivante ne doit pas l'essayer.
+        val c = try { chiffreur(null) ?: creer().let { refuse = ancien; chiffreur(it, null) } } catch (e: InvalidAlgorithmParameterException) {
             return EtatCle.SansVerrouillage // « Secure lock screen must be enabled… »
         }
         return prete(c, ancien) { autorise ->

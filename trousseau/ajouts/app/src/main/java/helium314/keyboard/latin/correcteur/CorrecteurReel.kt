@@ -24,6 +24,7 @@ import fr.correcteurreel.debutColle
 import fr.correcteurreel.finCollee
 import fr.correcteurreel.finitParUneAdresse
 import fr.correcteurreel.forme
+import fr.correcteurreel.suitUnNombre
 import helium314.keyboard.latin.NgramContext
 import helium314.keyboard.latin.SuggestedWords
 import helium314.keyboard.latin.SuggestedWords.SuggestedWordInfo
@@ -153,7 +154,8 @@ object CorrecteurReel {
     fun avis(sv: SettingsValues, tape: String, ngram: NgramContext, natives: List<SuggestedWordInfo>): Avis? {
         if (tape.isEmpty() || !actif(sv)) return null
         return securise<Avis?>(null) {
-            it.avis(tape, motPrecedent(ngram), ngram.isBeginningOfSentenceContext, natives.map(SuggestedWordInfo::mWord))
+            it.avis(tape, motPrecedent(ngram), ngram.isBeginningOfSentenceContext, natives.map(SuggestedWordInfo::mWord),
+                natives.any { n -> n.mWord.equals(tape, ignoreCase = true) && n.mSourceDict.mDictType == Dictionary.TYPE_MAIN })
         }
     }
 
@@ -215,7 +217,7 @@ object CorrecteurReel {
         if (!enFrancais(sv) || texteAvant == null) return mot
         val texte = texteAvant.toString()
         return sansPlanter(mot) {
-            if (adresse.dansUneAdresse(texte, separateur)) tape
+            if (adresse.dansUneAdresse(texte, separateur) || suitUnNombre(texte.removeSuffix(tape), tape)) tape
             else adresse.motAEcrire(texte, tape, accorder(sv, texte, tape, mot, separateur), separateur)
         }
     }
@@ -251,16 +253,18 @@ object CorrecteurReel {
         if (mots == null || !enFrancais(sv)) return mots
         val colle = finCollee(avant) + debutColle(apres)
         val dansUneAdresse = InputTypeUtils.isUriOrEmailType(sv.mInputAttributes.mInputType) || finitParUneAdresse(colle)
+        val tape = mots.mTypedWordInfo?.mWord.orEmpty()
+        val garderLeMot = dansUneAdresse || (tape.isNotEmpty() && suitUnNombre(colle.removeSuffix(tape), tape))
         val connue = if (colle.length < DEBUT_ADRESSE || colle != mots.mTypedWordInfo?.mWord || !actif(sv)) null
             else securise<String?>(null) { it.correcteur.profil.adresseCommencantPar(colle) }
         val gardes = (0 until mots.size()).map(mots::getInfo).filterTo(ArrayList()) {
             !(dansUneAdresse && ' ' in it.mWord) && !(it.mSourceDict === dictionnaire && it.isKindOf(SuggestedWordInfo.KIND_COMPLETION))
         }
-        if (!dansUneAdresse && connue == null && gardes.size == mots.size()) return mots
+        if (!garderLeMot && connue == null && gardes.size == mots.size()) return mots
         // La troisième place : la bande la montre, et la correction automatique est à la deuxième.
         if (connue != null) gardes.add(minOf(2, gardes.size), SuggestedWordInfo(connue, "", 0, SuggestedWordInfo.KIND_COMPLETION,
             dictionnaire, SuggestedWordInfo.NOT_AN_INDEX, SuggestedWordInfo.NOT_A_CONFIDENCE))
-        return SuggestedWords(gardes, mots.mRawSuggestions, mots.mTypedWordInfo, mots.mTypedWordValid, mots.mWillAutoCorrect && !dansUneAdresse,
+        return SuggestedWords(gardes, mots.mRawSuggestions, mots.mTypedWordInfo, mots.mTypedWordValid, mots.mWillAutoCorrect && !garderLeMot,
             mots.mIsObsoleteSuggestions, mots.mInputStyle, mots.mSequenceNumber)
     }
 
