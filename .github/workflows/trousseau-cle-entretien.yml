@@ -1,0 +1,44 @@
+# GitHub efface un cache que personne n'a lu depuis 7 jours. La clé de signature de Trousseau y est rangée (voir trousseau-apk.yml) :
+# si elle disparaît, plus aucune mise à jour ne s'installe par-dessus l'application du téléphone.
+# Ce petit travail la relit tous les 3 jours. Il échoue, et GitHub prévient par e-mail, si elle a disparu alors qu'une version est
+# publiée. Un passage manqué ne suffit pas à la perdre.
+#
+# GitHub arrête aussi les travaux à heure fixe d'un dépôt public où rien ne bouge depuis 60 jours : celui-ci se réactive lui-même à
+# chaque passage. D'autres projets font ainsi repartir ce délai de zéro, mais GitHub ne le documente pas (voir trousseau/README.md).
+name: Entretien de la clé de Trousseau
+
+on:
+  schedule:
+    - cron: "41 3 */3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write # pour se réactiver
+
+jobs:
+  garder-la-cle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    cache-mode: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # Mêmes chemin et clé que dans trousseau-apk.yml, sinon GitHub y voit un autre cache.
+      - name: Relecture de la clé
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.cle-trousseau
+          key: cle-signature-trousseau-v1
+
+      - name: Rester actif
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/trousseau-cle-entretien.yml/enable"
+
+      - uses: actions/checkout@v6
+        if: ${{ !cancelled() }}
+        with:
+          persist-credentials: false
+
+      - name: Est-elle bien là ?
+        if: ${{ !cancelled() }}
+        run: trousseau/publication/cle.sh presente ~/.cle-trousseau

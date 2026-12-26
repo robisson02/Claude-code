@@ -1,0 +1,3 @@
+# Copies exactes : git ne doit jamais y convertir les fins de ligne.
+heliboard.patch -text
+ajouts/** -text

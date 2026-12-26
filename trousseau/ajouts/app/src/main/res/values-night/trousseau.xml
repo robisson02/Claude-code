@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <color name="trousseau_fond">#092727</color>
+    <style name="Theme.Trousseau" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/trousseau_fond</item>
+        <item name="android:colorBackground">@color/trousseau_fond</item>
+        <item name="android:colorAccent">#C5A572</item>
+    </style>
+</resources>

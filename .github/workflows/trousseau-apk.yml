@@ -1,0 +1,231 @@
+# Construit Trousseau, l'essaie comme le ferait un doigt sur trois téléphones Android simulés, puis publie CE fichier-là, une fois que
+# tout a réussi : https://github.com/<propriétaire>/<dépôt>/releases/download/trousseau/Trousseau.apk
+#
+# La clé de signature. Le téléphone refuse une mise à jour signée par une autre clé que la version installée. La clé est fabriquée ici,
+# à la première construction, et rangée dans le cache de GitHub ; trousseau-cle-entretien.yml empêche GitHub de l'y effacer.
+# Une seule règle rend tous les accidents sans gravité : on ne signe qu'avec une clé relue dans le cache, jamais avec celle qu'on vient
+# de fabriquer.
+#   - Exécution annulée entre la création et le rangement, ou rangement raté (GitHub ne donne alors qu'un avertissement) : la relecture
+#     échoue, rien n'est signé, la clé perdue n'a servi à rien. L'exécution suivante en fabrique une autre.
+#   - Deux premières exécutions en même temps : un seul travail « apk » à la fois par branche, et seule la branche principale crée la
+#     clé. Même sans cela, GitHub ne garde que le premier rangement, et les deux signeraient avec cette clé-là.
+#   - Clé disparue (effacée après 7 jours sans lecture, ou pour faire de la place au-delà de 10 Go) : si une version est publiée, le
+#     travail s'arrête avant de compiler et l'explique ; il ne fabrique jamais une seconde clé. Sinon, une nouvelle clé ne gêne personne.
+#   - GitHub en panne, qui ne dit pas si une version est publiée : on s'arrête aussi.
+#   - Et si une autre clé passait malgré tout : comparer.sh la refuse, avant les téléphones puis au moment de publier.
+# Aucun cache de Gradle ici : les caches du dépôt se partagent 10 Go, et le sien, 1 Go par exécution, en chasserait les clés.
+name: APK de Trousseau
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "trousseau/**"
+      - "!trousseau/README.md"
+      - ".github/workflows/trousseau-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  BRANCHE_PRINCIPALE: ${{ github.event.repository.default_branch }}
+  VERSION: ${{ github.run_number }} # versionCode : grandit à chaque exécution
+
+jobs:
+  apk:
+    name: Essais sur ordinateur, APK signé
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    concurrency: # un nouvel envoi annule la construction en cours, sans danger pour la clé (voir plus haut)
+      group: trousseau-apk-${{ github.ref }}
+      cancel-in-progress: true
+    cache-mode: write # le seul travail à voir la clé, avec l'entretien
+    outputs:
+      empreinte: ${{ steps.empreinte.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # Avant tout le reste : inutile de compiler si la clé est perdue. On regarde seulement si elle est là, sans la prendre.
+      - name: La clé de signature est-elle dans le cache ?
+        id: cle
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.cle-trousseau
+          key: cle-signature-trousseau-v1
+          lookup-only: true
+
+      - name: Création de la clé, la toute première fois
+        if: steps.cle.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: trousseau/publication/cle.sh premiere ~/.cle-trousseau
+
+      - name: Rangement de la clé dans le cache
+        if: steps.cle.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.cle-trousseau
+          key: cle-signature-trousseau-v1
+
+      - name: Oubli de la clé, jusqu'à la signature
+        if: steps.cle.outputs.cache-hit != 'true'
+        run: rm -rf ~/.cle-trousseau
+
+      # Gradle installe lui-même la plateforme et le NDK demandés par HeliBoard, une fois les licences acceptées.
+      - name: Licences du SDK Android
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Essais sur ordinateur
+        run: trousseau/tester.sh
+
+      - name: Rapport des essais
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: rapport-des-essais
+          path: trousseau/build/heliboard/app/build/reports/tests
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Clé de signature
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.cle-trousseau
+          key: cle-signature-trousseau-v1
+          fail-on-cache-miss: true
+
+      - name: Construction et signature
+        run: SIGNATURE_DOSSIER=~/.cle-trousseau trousseau/construire-apk.sh
+
+      - name: Effacement de la clé
+        if: always()
+        run: rm -rf ~/.cle-trousseau
+
+      # Elle sert deux fois : vérifier que la nouvelle s'installera par-dessus, et jouer la mise à jour sur les téléphones.
+      - name: Version publiée, s'il y en a une
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir apk
+          trousseau/publication/ancienne.sh apk/Ancienne.apk
+          if [ -f apk/Ancienne.apk ]; then trousseau/publication/comparer.sh apk/Ancienne.apk trousseau/build/Trousseau.apk; fi
+
+      - name: Appli cible, aux champs à remplir
+        run: |
+          trousseau/essais/construire.sh cible apk/Cible.apk
+          cp trousseau/build/Trousseau.apk apk/
+
+      - name: Empreinte du fichier
+        id: empreinte
+        run: echo "sha256=$(sha256sum < apk/Trousseau.apk | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apk
+          path: apk/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      # Pour retrouver les lignes du code dans un rapport de plantage de cette version.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mapping
+          path: trousseau/build/mapping.txt
+          if-no-files-found: error
+          retention-days: 90
+
+  telephone:
+    name: Téléphone simulé, Android ${{ matrix.android }}
+    needs: apk
+    # Pas ubuntu-latest : c'est Ubuntu 26.04 depuis l'automne 2026, où l'émulateur a encore des ennuis signalés.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    concurrency:
+      group: trousseau-telephone-${{ matrix.android }}-${{ github.ref }}
+      cancel-in-progress: true
+    cache-mode: none
+    env:
+      LENTEUR: 2 # double toutes les patiences du pilote : la machine de GitHub est partagée
+    strategy:
+      fail-fast: false # une version d'Android qui échoue ne doit pas cacher ce que disent les autres
+      matrix:
+        include:
+          - { android: 14, api: "34" }
+          - { android: 16, api: "36" }
+          - { android: 17, api: "37.0" } # celui que reçoit le Galaxy S24 depuis octobre 2026
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v5 # pour sdkmanager et avdmanager
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: apk
+          path: apk
+
+      - name: Démarrage du téléphone simulé
+        run: SORTIE=resultats trousseau/essais/telephone.sh ${{ matrix.api }} default
+
+      - name: Scénarios
+        run: |
+          MISE_A_JOUR=()
+          if [ -f apk/Ancienne.apk ]; then MISE_A_JOUR=(--ancienne apk/Ancienne.apk); fi
+          python3 trousseau/essais/pilote.py --appli apk/Trousseau.apk --cible apk/Cible.apk --sortie resultats "${MISE_A_JOUR[@]}"
+
+      # Même en cas d'échec : captures (celles de resultats/hote montrent aussi les écrans protégés), description des
+      # fenêtres au moment de chaque panne, journal complet du téléphone et de l'émulateur. Rien que des fiches inventées.
+      - name: Captures, fenêtres et journaux
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: essais-android-${{ matrix.android }}
+          path: resultats
+          retention-days: 30
+
+  publier:
+    name: Publication
+    needs: [apk, telephone]
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    concurrency: # jamais deux à la fois, jamais coupée par l'envoi suivant
+      group: trousseau-publier
+      cancel-in-progress: false
+    cache-mode: none
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v5 # pour lire les signatures
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: apk
+          path: apk
+
+      - name: Est-ce bien le fichier essayé ?
+        run: echo "${{ needs.apk.outputs.empreinte }}  apk/Trousseau.apk" | sha256sum -c
+
+      - name: Publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: trousseau/publication/publier.sh apk/Trousseau.apk

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-License-Identifier: GPL-3.0-only
+-->
+<helium314.keyboard.latin.coffre.CoffreView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="bottom"
+    android:orientation="vertical"
+    android:visibility="gone"
+    android:background="@android:color/transparent"
+    style="?attr/clipboardHistoryViewStyle">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- à la place des fiches : pourquoi il n'y en a pas, et de quoi aller en ajouter -->
+        <ScrollView
+            android:id="@+id/coffre_vide"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fadingEdgeLength="24dp"
+            android:fillViewport="true"
+            android:requiresFadingEdge="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingHorizontal="24dp"
+                android:paddingVertical="4dp">
+
+                <TextView
+                    android:id="@+id/coffre_message"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/coffre_ouvrir"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:hapticFeedbackEnabled="false"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="22dp"
+                    android:paddingVertical="8dp"
+                    android:soundEffectsEnabled="false"
+                    android:stateListAnimator="@null"
+                    android:text="@string/coffre_ouvrir"
+                    android:textAllCaps="false"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- le bord s'estompe quand il y a d'autres fiches plus loin -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/coffre_liste"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fadingEdgeLength="24dp"
+            android:requiresFadingEdge="vertical" />
+    </FrameLayout>
+
+    <!-- ABC, espace, effacer : la même rangée que le presse-papiers -->
+    <helium314.keyboard.keyboard.MainKeyboardView
+        android:id="@+id/bottom_row_keyboard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+</helium314.keyboard.latin.coffre.CoffreView>

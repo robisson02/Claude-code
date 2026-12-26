@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Textes et fenêtre des écrans de Trousseau. L'appli est en français, quelle que soit la langue du téléphone.
+    SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+    <string name="trousseau_activer_titre" translatable="false">Activer le clavier</string>
+    <string name="trousseau_etape1_texte" translatable="false">Dans la liste d\'Android, allumez « Trousseau », puis revenez ici.</string>
+    <string name="trousseau_etape1_avertissement" translatable="false">Android affiche alors un avertissement, le même pour tous les claviers. Trousseau n\'a pas accès à Internet : ce que vous tapez reste sur ce téléphone.</string>
+    <string name="trousseau_etape1_bouton" translatable="false">Ouvrir la liste des claviers</string>
+    <string name="trousseau_etape1_faite" translatable="false">Trousseau est autorisé</string>
+    <string name="trousseau_etape2_texte" translatable="false">Il reste à le choisir comme clavier du téléphone.</string>
+    <string name="trousseau_etape2_bouton" translatable="false">Choisir Trousseau</string>
+    <string name="trousseau_reglages_clavier" translatable="false">Réglages du clavier</string>
+    <string name="trousseau_licences" translatable="false">Licences et crédits</string>
+    <string name="trousseau_lire_licence" translatable="false">Lire la licence</string>
+    <string name="trousseau_retour" translatable="false">Retour</string>
+
+    <color name="trousseau_fond">#FFFEFA</color>
+    <!-- fenêtre avant le premier dessin de Compose (sinon éclair gris), et écran de lancement d'Android 12 et plus -->
+    <style name="Theme.Trousseau" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/trousseau_fond</item>
+        <item name="android:colorBackground">@color/trousseau_fond</item>
+        <item name="android:colorAccent">#94763F</item>
+    </style>
+</resources>

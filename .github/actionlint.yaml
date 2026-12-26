@@ -1,0 +1,5 @@
+# actionlint 1.7.12 ne connaît pas encore « cache-mode », que GitHub accepte depuis septembre 2026.
+paths:
+  .github/workflows/trousseau-*.yml:
+    ignore:
+      - 'unexpected key "cache-mode" for "job" section'
