@@ -1,6 +1,10 @@
 package fr.essai.faux;
 
 import android.app.KeyguardManager;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.graphics.Color;
 import android.inputmethodservice.InputMethodService;
 import android.os.Handler;
@@ -45,6 +49,22 @@ public class Clavier extends InputMethodService {
     private final Handler minuterie = new Handler(Looper.getMainLooper());
     private final Runnable refermer = () -> { ouverte = null; remplirBande(); };
     private final Runnable saisir = this::saisir;
+    private final BroadcastReceiver ecranEteint = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context c, Intent i) { if (ouverte != null) refermer.run(); }
+    };
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        registerReceiver(ecranEteint, new IntentFilter(Intent.ACTION_SCREEN_OFF));
+    }
+
+    @Override
+    public void onDestroy() {
+        unregisterReceiver(ecranEteint);
+        super.onDestroy();
+    }
 
     @Override
     public View onCreateInputView() {
