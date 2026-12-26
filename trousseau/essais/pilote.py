@@ -1178,13 +1178,15 @@ def redemarrage():
     attendre(regarder, "", 40, 1, None)
     shell(f"am start --activity-clear-top -n {CIBLE}/.SurVerrou --es champ email --ez vider true")
     attendre(lambda: (e := cible("SurVerrou")) and e["premier_plan"] and e["champs"], "champs montrés avant le premier déverrouillage", 40)
+    clavier_la = lambda: (e := cible("SurVerrou")) and e["clavier"]
     for _ in range(6):  # les derniers réglages du démarrage recréent l'écran et peuvent emporter le clavier : on retouche le champ
-        if attendre(lambda: (e := cible("SurVerrou")) and e["clavier"], "", 5, sinon=None):
-            break
+        if attendre(clavier_la, "", 5, sinon=None):
+            time.sleep(3 * LENTEUR)
+            if clavier_la():
+                break
         taper_ici(*centre(cible("SurVerrou")["champs"]["email"]))
     else:
         raise Echec("aucun clavier avant le premier déverrouillage, même en touchant le champ")
-    time.sleep(2 * LENTEUR)
     photo("avant-premier-deverrouillage")
     vu = lisible("clavier")
     verifier(any(f["paquet"] == PAQUET for f in fenetres() if OU["clavier"](f)), "notre clavier s'affiche avant le premier déverrouillage")
@@ -1202,7 +1204,7 @@ def discretion():
     """Aucun secret dans le journal du téléphone, dans les fichiers de l'appli ni dans le presse-papiers."""
     journal = (SORTIE / "journal.txt").read_text("utf-8", "replace")
     for s in SECRETS:
-        lignes = [x for x in journal.splitlines() if s in x]
+        lignes = [x for x in journal.splitlines() if s in x and " adbd " not in x]  # Android 17 y note nos propres commandes
         verifier(not lignes, f"« {s} » absent du journal", "\n".join(lignes[:2])[:300])
     if RACINE:
         for s in SECRETS:

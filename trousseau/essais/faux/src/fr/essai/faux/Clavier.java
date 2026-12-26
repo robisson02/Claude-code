@@ -42,6 +42,7 @@ public class Clavier extends InputMethodService {
     private int champ;
     private final Handler minuterie = new Handler(Looper.getMainLooper());
     private final Runnable refermer = () -> { ouverte = null; remplirBande(); };
+    private final Runnable saisir = this::saisir;
 
     @Override
     public View onCreateInputView() {
@@ -86,16 +87,25 @@ public class Clavier extends InputMethodService {
     public void onStartInput(EditorInfo info, boolean reprise) {
         super.onStartInput(info, reprise);
         Log.i("FAUX", "onStartInput " + info.packageName + " champ " + info.fieldId + " reprise " + reprise);
-        if (aTaper != null && info.packageName.equals(paquet) && info.fieldId == champ) {
-            String v = aTaper;
-            aTaper = null;
-            minuterie.post(() -> {
-                InputConnection ic = getCurrentInputConnection();
-                Log.i("FAUX", "valeur tapée, connexion " + (ic != null));
-                if (ic != null) ic.commitText(v, 1);
-                if (!isInputViewShown()) requestShowSelf(0);
-            });
-        }
+        minuterie.removeCallbacks(saisir);
+        if (aTaper != null) minuterie.postDelayed(saisir, 100);
+    }
+
+    /**
+     * Au retour de l'empreinte, Android 17 démarre le champ deux fois de suite : ce qui est écrit entre les deux se perd.
+     * On attend donc que les démarrages cessent, et que l'appli réponde.
+     */
+    private void saisir() {
+        EditorInfo info = getCurrentInputEditorInfo();
+        InputConnection ic = getCurrentInputConnection();
+        if (aTaper == null || info == null || !info.packageName.equals(paquet) || info.fieldId != champ) return;
+        boolean repond = ic != null && ic.getTextBeforeCursor(1, 0) != null;
+        Log.i("FAUX", "valeur à taper, le champ répond : " + repond);
+        if (!repond) return;
+        String v = aTaper;
+        aTaper = null;
+        ic.commitText(v, 1);
+        if (!isInputViewShown()) requestShowSelf(0);
     }
 
     @Override
