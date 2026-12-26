@@ -502,6 +502,7 @@ gigoteuse		NOM	m	s	2
 babyphone		NOM	m	s	2	
 baby-phone		NOM	m	s	2	
 coloc		NOM	m	s	2	
+coloc		NOM	f	s	2	
 rer		NOM	m	s	2	
 tgv		NOM	m	s	2	
 afterwork		NOM	m	s	2	
@@ -536,7 +537,7 @@ slameur		NOM	m	s	2
 mix		NOM	m	s	2	
 featuring		NOM	m	s	2	
 feat		NOM	m	s	2	
-playlist		NOM	m	s	2	
+playlist		NOM	f	s	2	
 podcasteur		NOM	m	s	2	
 tote-bag		NOM	m	s	2	
 totebag		NOM	m	s	2	
@@ -646,6 +647,51 @@ glam		ADJ		s	2
 queer		ADJ		s	2	
 décolonial		ADJ	m	s	2	
 décoloniale	décolonial	ADJ	f	s	1	
+# Lexique 3 oublie le genre de ces noms, dont l'accord a besoin (« quelle chance », « ma voiture est réparée »).
+maison		NOM	f	s	0	
+main		NOM	f	s	0	
+voiture		NOM	f	s	0	
+part		NOM	f	s	0	
+chance		NOM	f	s	0	
+fin		NOM	f	s	0	
+ombre		NOM	f	s	0	
+radio		NOM	f	s	0	
+poche		NOM	f	s	0	
+justice		NOM	f	s	0	
+gorge		NOM	f	s	0	
+gloire		NOM	f	s	0	
+carrière		NOM	f	s	0	
+page		NOM	f	s	0	
+barbe		NOM	f	s	0	
+crème		NOM	f	s	0	
+auto		NOM	f	s	0	
+pub		NOM	f	s	0	
+foudre		NOM	f	s	0	
+mousse		NOM	f	s	0	
+remarque		NOM	f	s	0	
+technique		NOM	f	s	0	
+vapeur		NOM	f	s	0	
+somme		NOM	f	s	0	
+aide		NOM	f	s	0	
+ordonnance		NOM	f	s	0	
+rues	rue	NOM	f	p	0	
+pages	page	NOM	f	p	0	
+poches	poche	NOM	f	p	0	
+ombres	ombre	NOM	f	p	0	
+geste		NOM	m	s	0	
+espace		NOM	m	s	0	
+couple		NOM	m	s	0	
+livre		NOM	m	s	0	
+malaise		NOM	m	s	0	
+plastique		NOM	m	s	0	
+coca		NOM	m	s	0	
+micro		NOM	m	s	0	
+office		NOM	m	s	0	
+mai		NOM	m	s	0	
+gestes	geste	NOM	m	p	0	
+livres	livre	NOM	m	p	0	
+# « Tu suis le match » : Lexique 3 range cette forme dans « être ».
+suis	suivre	VER			1	ind:pre:2s
 # Verbes récents (VER:er) : ils se conjuguent comme « aimer ».
 kiffer		VER:er			5	
 liker		VER:er			5	
@@ -1360,3 +1406,20 @@ avallon		NPR			1
 trouville		NPR			1	
 tropez		NPR			1	
 brasilia		NPR			1	
+compta		NOM	f	s	4	
+ptite	ptit	ADJ	f	s	2	
+ptites	ptit	ADJ	f	p	1	
+ptit		ADJ	m	s	2	
+ptits	ptit	ADJ	m	p	1	
+team		NOM	f	s	2	
+covid		NOM	f	s	2	
+coach		NOM	f	s	1	
+wifi		NOM	f	s	1	
+pub		NOM	m	s	2	
+rendormie	rendormir	VER	f	s	1	par:pas
+rendormies	rendormir	VER	f	p	0.5	par:pas
+réapprise	réapprendre	VER	f	s	0.5	par:pas
+réapprises	réapprendre	VER	f	p	0.3	par:pas
+resservie	resservir	VER	f	s	0.5	par:pas
+resservies	resservir	VER	f	p	0.3	par:pas
+souvenues	souvenir	VER	f	p	0.5	par:pas

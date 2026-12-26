@@ -65,6 +65,11 @@ class Correcteur(val lexique: Lexique, var profil: ProfilUtilisateur = ProfilUti
         // Une majuscule en milieu de phrase signale souvent un nom propre : on suggère sans imposer.
         val nomPropre = modele == Casse.CAPITALE && !contexte.debutPhrase
 
+        fauteConnue(f)?.takeUnless { nomPropre }?.let {
+            val correction = ecrire(it, modele)
+            return AnalyseMot(mot, false, correction, true, listOf(correction), "faute courante", 1.0)
+        }
+
         // « plait-il », « pouvz-vous » : la faute est dans le verbe, le pronom reste.
         val inversion = INVERSION.find(mot)
         if (inversion != null && !profil.estValide(f)) {
@@ -125,6 +130,13 @@ class Correcteur(val lexique: Lexique, var profil: ProfilUtilisateur = ProfilUti
             raison = "faute de frappe probable"
         }
         return AnalyseMot(mot, false, correction, auto, suggestions, raison, premier.distance)
+    }
+
+    /** Ce qu'il faut écrire à la place de [f], si c'est une faute connue que la personne n'a pas choisi de garder. */
+    fun fauteConnue(f: String): String? {
+        // « partire », « dormire » : l'infinitif d'un verbe en -ir
+        val infinitif = f.removeSuffix("e").takeIf { f.endsWith("ire") && !lexique.contient(f) && lexique.estInfinitif(it) }
+        return (FAUTES_CONNUES[f] ?: infinitif)?.takeUnless { profil.estAppris(f) || profil.aRefuse(f, it) }
     }
 
     /** « ouiii », « mdrrr », « hahaha » : étiré exprès. « derrrière » reste une faute de frappe. */

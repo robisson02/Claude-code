@@ -229,10 +229,12 @@ private fun LigneDeFiche(fiche: Fiche, icone: Int?, ouvrir: () -> Unit) {
 
 /** Dans les noms et ce qui se voit, sans tenir compte des accents ni des majuscules. Tous les mots tapés doivent y être. */
 fun List<Fiche>.chercher(texte: String): List<Fiche> {
-    val mots = texte.sansAccents().split(' ').filter { it.isNotEmpty() }
+    val mots = texte.sansAccents().split(BLANCS).filter { it.isNotEmpty() }
     return filter { fiche -> "${fiche.nom} ${fiche.visible}".sansAccents().let { ou -> mots.all { it in ou } } }.parNom()
 }
 
+/** Un nom collé peut venir avec un retour à la ligne ou une espace insécable. */
+private val BLANCS = Regex("[\\s\\p{Z}]+")
 private val ACCENTS = Regex("\\p{Mn}+")
 private fun String.sansAccents() = Normalizer.normalize(this, Normalizer.Form.NFD).replace(ACCENTS, "")
     .lowercase(Locale.FRENCH).replace("œ", "oe").replace("æ", "ae").replace('’', '\'')

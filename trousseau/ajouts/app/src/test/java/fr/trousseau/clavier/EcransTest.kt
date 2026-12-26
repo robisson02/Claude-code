@@ -103,6 +103,7 @@ class EcransTest {
         appli.ecrire("rechercher", "exemple.fr"); assertEquals(listOf("Perso", "Site n° 003", "Site n° 006"), appli.liste())
         appli.toucher("Perso"); assertTrue(appli.la("copier_EMAIL")); appli.retour()
         assertEquals("exemple.fr", appli.champ("rechercher"), "on retrouve sa recherche"); assertEquals(3, appli.liste().size)
+        appli.ecrire("rechercher", "Énergie\u00a0d'Essai\n"); assertEquals(listOf("Énergie d'Essai"), appli.liste(), "un nom collé, retour à la ligne compris")
         appli.ecrire("rechercher", "zèbre"); assertTrue(appli.voit("Aucune fiche trouvée."))
         appli.retour(); assertEquals("", appli.champ("rechercher")); assertTrue(appli.la("pastille_CARTE")); assertFalse(appli.activite.isFinishing)
         appli.ecrire("rechercher", "énergie"); appli.toucher("Effacer la recherche"); assertEquals("", appli.champ("rechercher"))

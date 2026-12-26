@@ -1603,7 +1603,7 @@ index cc2c2eb986cf5fc30de0bfc2374eaef9f19c6dd5..442194b35f7239e7982c3eed52cbab6b
          if (!prefs.getBoolean(Settings.PREF_USE_CONTACTS, Defaults.PREF_USE_CONTACTS))
              files.forEach { if (it.name.startsWith(ContactsBinaryDictionary.NAME)) it.deleteRecursively() }
 diff --git a/app/src/main/java/helium314/keyboard/latin/inputlogic/InputLogic.java b/app/src/main/java/helium314/keyboard/latin/inputlogic/InputLogic.java
-index 8235e1f9324c8a33439118638376e3403a3121ac..c4d3607759f163d547810dabd66262d4402dc04c 100644
+index 8235e1f9324c8a33439118638376e3403a3121ac..d6e0fd83e7568383cb3ef517a0b739a2bf6c91f4 100644
 --- a/app/src/main/java/helium314/keyboard/latin/inputlogic/InputLogic.java
 +++ b/app/src/main/java/helium314/keyboard/latin/inputlogic/InputLogic.java
 @@ -51,6 +51,7 @@ import helium314.keyboard.latin.WordComposer;
@@ -1725,18 +1725,20 @@ index 8235e1f9324c8a33439118638376e3403a3121ac..c4d3607759f163d547810dabd66262d4
      }
  
      /**
-@@ -1236,15 +1283,58 @@ public final class InputLogic {
+@@ -1236,15 +1283,64 @@ public final class InputLogic {
              }
          }
  
-+        if (wasComposingWord) {
++        // Une ponctuation tapée à part (« tu es la ? ») ou une double espace finit aussi la phrase.
++        if (wasComposingWord || ((codePoint != Constants.CODE_SPACE || mSpaceState == SpaceState.DOUBLE)
++                && settingsValues.needsToLookupSuggestions() && !isInlineEmojiSearchAction())) {
 +            appliquerGrammaire(settingsValues, inputTransaction);
 +        }
          inputTransaction.requireShiftUpdate(InputTransaction.SHIFT_UPDATE_NOW);
      }
  
 +    /**
-+     * Correcteur Réel : après chaque mot, corrige les mots qui le précèdent
++     * Correcteur Réel : après chaque mot ou chaque ponctuation, relit les derniers mots
 +     * (« je vais a paris » devient « je vais à paris » dès que « paris » est tapé).
 +     */
 +    private void appliquerGrammaire(final SettingsValues settingsValues, final InputTransaction inputTransaction) {
@@ -1747,6 +1749,10 @@ index 8235e1f9324c8a33439118638376e3403a3121ac..c4d3607759f163d547810dabd66262d4
 +        if (avant == null || remplacement == null) return;
 +        mConnection.deleteTextBeforeCursor(avant.length() - remplacement.debut);
 +        mConnection.commitText(remplacement.nouvelleFin, 1);
++        // Le dernier mot a changé lui aussi (« la ou » → « là où ») : un retour arrière ne peut plus en annuler la correction.
++        if (!remplacement.nouvelleFin.endsWith(mLastComposedWord.mCommittedWord + mLastComposedWord.mSeparatorString)) {
++            mLastComposedWord.deactivate();
++        }
 +        inputTransaction.setRequiresUpdateSuggestions();
 +    }
 +
@@ -1784,7 +1790,7 @@ index 8235e1f9324c8a33439118638376e3403a3121ac..c4d3607759f163d547810dabd66262d4
          mSpaceState = SpaceState.NONE;
          mDeleteCount++;
          SettingsValues sv = inputTransaction.getSettingsValues();
-@@ -1741,8 +1831,8 @@ public final class InputLogic {
+@@ -1741,8 +1837,8 @@ public final class InputLogic {
              }
          ));
          // This line may cause the current thread to wait.
@@ -1795,7 +1801,7 @@ index 8235e1f9324c8a33439118638376e3403a3121ac..c4d3607759f163d547810dabd66262d4
          if (suggestedWords != null) {
              // Prefer clipboard suggestions (if available and setting is enabled) over beginning of sentence predictions.
              if (!(suggestedWords.mInputStyle == SuggestedWords.INPUT_STYLE_BEGINNING_OF_SENTENCE_PREDICTION
-@@ -1759,6 +1849,19 @@ public final class InputLogic {
+@@ -1759,6 +1855,19 @@ public final class InputLogic {
          }
      }
  
@@ -1815,7 +1821,7 @@ index 8235e1f9324c8a33439118638376e3403a3121ac..c4d3607759f163d547810dabd66262d4
      /**
       * Check if the cursor is touching a word. If so, restart suggestions on this word, else
       * do nothing.
-@@ -1779,7 +1882,9 @@ public final class InputLogic {
+@@ -1779,7 +1888,9 @@ public final class InputLogic {
                  // If the cursor is not touching a word, or if there is a selection, return right away.
                  || mConnection.hasSelection()
                  // If we don't know the cursor location, return.
@@ -1826,7 +1832,7 @@ index 8235e1f9324c8a33439118638376e3403a3121ac..c4d3607759f163d547810dabd66262d4
              mSuggestionStripViewAccessor.setNeutralSuggestionStrip();
              return;
          }
-@@ -1869,7 +1974,7 @@ public final class InputLogic {
+@@ -1869,7 +1980,7 @@ public final class InputLogic {
  
      private void doShowSuggestionsAndClearAutoCorrectionIndicator(final SuggestedWords suggestedWords) {
          mIsAutoCorrectionIndicatorOn = false;
@@ -1835,7 +1841,7 @@ index 8235e1f9324c8a33439118638376e3403a3121ac..c4d3607759f163d547810dabd66262d4
      }
  
      /**
-@@ -1909,6 +2014,8 @@ public final class InputLogic {
+@@ -1909,6 +2020,8 @@ public final class InputLogic {
          if (!TextUtils.isEmpty(committedWord)) {
              unlearnWord(committedWordString, inputTransaction.getSettingsValues(), DictionaryFacilitator.UnlearnEvent.REVERT);
          }
@@ -1844,7 +1850,7 @@ index 8235e1f9324c8a33439118638376e3403a3121ac..c4d3607759f163d547810dabd66262d4
          final String stringToCommit = originallyTypedWord +
                  (usePhantomSpace ? "" : separatorString);
          final SpannableString textToCommit = new SpannableString(stringToCommit);
-@@ -2227,6 +2334,7 @@ public final class InputLogic {
+@@ -2227,6 +2340,7 @@ public final class InputLogic {
                  && !(mConnection.getCodePointBeforeCursor() == Constants.CODE_PERIOD && mConnection.wordBeforeCursorMayBeEmail())
          ) {
              mConnection.commitCodePoint(Constants.CODE_SPACE);
@@ -1852,7 +1858,7 @@ index 8235e1f9324c8a33439118638376e3403a3121ac..c4d3607759f163d547810dabd66262d4
              // todo: why not remove phantom space state?
          }
      }
-@@ -2336,7 +2444,13 @@ public final class InputLogic {
+@@ -2336,7 +2450,13 @@ public final class InputLogic {
          }
          final SuggestedWordInfo autoCorrectionOrNull = mWordComposer.getAutoCorrectionOrNull();
          final String typedWord = mWordComposer.getTypedWord();
@@ -1867,7 +1873,7 @@ index 8235e1f9324c8a33439118638376e3403a3121ac..c4d3607759f163d547810dabd66262d4
          if (stringToCommit != null) {
              final boolean isBatchMode = mWordComposer.isBatchMode();
              commitChosenWord(settingsValues, stringToCommit, LastComposedWord.COMMIT_TYPE_DECIDED_WORD, separator);
-@@ -2406,14 +2520,23 @@ public final class InputLogic {
+@@ -2406,14 +2526,23 @@ public final class InputLogic {
                      + "Connection.commitText");
              startTimeMillis = SystemClock.elapsedRealtime();
          }
@@ -1892,7 +1898,7 @@ index 8235e1f9324c8a33439118638376e3403a3121ac..c4d3607759f163d547810dabd66262d4
          // TODO: figure out here if this is an auto-correct or if the best word is actually
          // what user typed. Note: currently this is done much later in
          // LastComposedWord#didCommitTypedWord by string equality of the remembered
-@@ -2612,6 +2735,7 @@ public final class InputLogic {
+@@ -2612,6 +2741,7 @@ public final class InputLogic {
          String primaryClip = mLatinIME.getClipboardHistoryManager().getPrimaryClipIfText();
          if (primaryClip != null) {
              mConnection.commitText(primaryClip, 1);

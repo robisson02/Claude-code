@@ -46,10 +46,11 @@ class Entree(val forme: String) {
     val lectures = ArrayList<Lecture>(1)
 }
 
-/** Lexique 3 se trompe parfois de personne : « vous acheter », « nous donnes », « il marcher ». */
-private fun finPossible(f: String, tag: String) = when (if (tag.length > 3 && tag[3] == ':') tag.takeLast(3) else "") {
+/** Lexique 3 se trompe parfois de personne ou de mode : « vous acheter », « nous donnes », « tu suis (être) », « viens » à l'infinitif. */
+private fun finPossible(f: String, lemme: String, tag: String) = when (if (tag == "inf") tag else if (tag.length > 3 && tag[3] == ':') tag.takeLast(3) else "") {
+    "inf" -> f.endsWith("r") || f.endsWith("re")
     ":1s" -> f.last() in "esxi"
-    ":2s" -> f.last() in "sx" || tag.startsWith("imp")
+    ":2s" -> (f.last() in "sx" && !(f == "suis" && lemme == "être")) || tag.startsWith("imp")
     ":3s" -> f.last() in "etadc"
     ":1p" -> f.endsWith("ons") || f.endsWith("mes")
     ":2p" -> f.endsWith("ez") || f.endsWith("tes")
@@ -82,8 +83,8 @@ class Lexique {
             val ortho = c[0]
             val lemme = c.getOrNull(1).orEmpty().ifEmpty { ortho }
             val brut = c.getOrNull(6).orEmpty()
-            val tags = if (':' in brut && !brut.split(',').all { finPossible(ortho, it) }) {
-                brut.split(',').filter { finPossible(ortho, it) }.joinToString(",")
+            val tags = if (brut.isNotEmpty() && !brut.split(',').all { finPossible(ortho, lemme, it) }) {
+                brut.split(',').filter { finPossible(ortho, lemme, it) }.joinToString(",")
             } else brut
             ajouter(
                 ortho,
@@ -231,6 +232,9 @@ class Lexique {
     fun estInfinitif(mot: String) = lecturesVerbales(mot).any { "inf" in it.tags }
 
     fun estParticipePasse(mot: String) = lecturesVerbales(mot).any { "par:pas" in it.tags }
+
+    /** « endormie », que le lexique ne range que parmi les adjectifs, compte aussi. */
+    fun estFormeDeParticipe(mot: String) = estParticipePasse(mot) || estParticipePasse(mot.removeSuffix("s").removeSuffix("e"))
 
     /** Vrai si le mot peut s'accorder avec une personne (« 3p ») à un mode personnel. */
     fun saccordeAvec(mot: String, personne: String) = lecturesVerbales(mot).any { l ->
